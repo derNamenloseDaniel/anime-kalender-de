@@ -390,3 +390,38 @@
   sources:
     - https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/
     - https://www.amazon.de/gp/video/detail/B0DYF8BKVP
+
+# Sammelartikel-Abarbeitung 12.12.2026 (Wochenwache 11.12.: offene Aussagen aus data/proposals/aussagen.json).
+# Der Leser ordnete „Pentagram“ (Artikelschreibweise) nicht dem Titel „Pentagramm“ zu; der Bestand führte für Film 27 keinen Joyn- und keinen TV-Weg.
+# Anime2You 1080994 (05.12.2026): „ab sofort wieder kostenlos auf Deutsch“, „Sprache: Deutsch“, Stream Joyn (kostenlos); Anime2You 1079563: ProSieben MAXX 04.12. 20:15, „Sprache: Deutsch“.
+# Der genaue Tag des Joyn-Starts steht nicht im Artikel („ab sofort“ = Tag der Meldung, 05.12.), daher estimated.
+- slug: detektiv-conan-film-27-joyn
+  anilistId: 169754
+  platform: joyn
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-05", estimated: true }
+  hinweis: "Deutsche Fassung, kostenlos; im Angebot spätestens seit dem Meldetag (Anime2You nennt „ab sofort“)."
+  sources:
+    - https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/
+- slug: detektiv-conan-film-27-prosieben-maxx
+  anilistId: 169754
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-04", time: "20:15" }
+  hinweis: "Wiederholung am 05.12.2026 um 01:10 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/
+
+# Anime2You 1080994 (05.12.2026): die ersten drei der zwölf Folgen „ebenfalls auf Deutsch“ bei Joyn, „Sprache: Deutsch“; weitere Folgen freitags nach der TV-Ausstrahlung auf ProSieben MAXX.
+# Nur der belegte Start ist eingetragen (drei Folgen am Meldetag); die TV-Termine (je Freitag drei Folgen, Uhrzeit uneinheitlich 22:10/22:25/22:55) bleiben ohne Eintrag, solange kein Modell für drei Folgen je Sendetag besteht.
+- slug: elainas-reise-joyn
+  anilistId: 112609
+  platform: joyn
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-05", episodeCount: 3, estimated: true }
+  hinweis: "Folgen 1–3 deutsch; weitere Folgen jeweils freitags nach der TV-Ausstrahlung auf ProSieben MAXX."
+  sources:
+    - https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/

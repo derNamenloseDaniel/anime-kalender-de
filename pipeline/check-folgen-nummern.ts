@@ -3,7 +3,7 @@
  * Ergänzende Zeilen werden eine, widersprechende (echte Doppelungen) bleiben beide; der Bestandswächter kennt nur die vermerkten.
  */
 import assert from 'node:assert/strict'
-import { doppelteNummern, eineZeileJeNummer, unerlaubteDoppelte, type NummernFolge } from './bau/folgen-nummern.ts'
+import { doppelteNummern, eineZeileJeNummer, ohneKeineFolge, unerlaubteDoppelte, type NummernFolge } from './bau/folgen-nummern.ts'
 
 const siebenSchatten: NummernFolge[] = [
   { nr: 1, datum: '2022-10-27', minuten: 2, ja: 'Operation 1: Shichi Kage wa Sakusen o Seikou Sasetai! (オペレーション.1「七陰は作戦を成功させたい!」)' },
@@ -34,7 +34,7 @@ const teile: NummernFolge[] = [
 ]
 const c = eineZeileJeNummer(teile)
 assert.deepEqual([c.folgen.length, c.verschmolzen], [2, 0])
-/* Nur der Titel widerspricht (16205, Folge 10 zweimal ausgestrahlt, gleiche Minuten). */
+/* Nur der Titel widerspricht (16205, Nummer 10 zweimal, gleiche Minuten; die zweite ist eine Zusammenfassung, sie fällt über `KEINE_FOLGE`, nicht hier). */
 const d = eineZeileJeNummer([
   { nr: 10, datum: '2021-12-26', minuten: 24, de: 'Alles, was übrig ist' },
   { nr: 10, datum: '2022-03-05', minuten: 24, de: 'Ich will wenigstens ein Mensch sein' },
@@ -55,10 +55,28 @@ assert.deepEqual(eineZeileJeNummer([]), { folgen: [], verschmolzen: 0 })
 assert.deepEqual(doppelteNummern([1, 2, 3, 3, 4, 4, 4]), [3, 4])
 assert.deepEqual(doppelteNummern([1, 2, 3]), [])
 assert.deepEqual(unerlaubteDoppelte(999999, [1, 2, 2]), [2])
-assert.deepEqual(unerlaubteDoppelte(131586, [9, 10, 10, 11]), [])
-assert.deepEqual(unerlaubteDoppelte(131586, [9, 10, 10, 11, 11]), [11])
+assert.deepEqual(unerlaubteDoppelte(151126, [12, 13, 13, 14]), [])
+assert.deepEqual(unerlaubteDoppelte(151126, [12, 13, 13, 14, 14]), [14])
 assert.deepEqual(unerlaubteDoppelte(151126, [10, 10]), [10])
 assert.deepEqual(unerlaubteDoppelte(131586, [13, 13]), [13])
+assert.deepEqual(unerlaubteDoppelte(131586, [10, 10]), [10])
 assert.deepEqual(unerlaubteDoppelte(877, [11, 11]), [11])
+
+/* Zeilen, die keine Folge sind (N-220): Zeilen wörtlich aus data/anisearch-folgen.json (16205, 17327, 12294). */
+const zeile = (nr: number, rest: Partial<NummernFolge> = {}): NummernFolge => ({ nr, ...rest })
+/* 131586: Folge 10 zweimal; nur die Zusammenfassung vom 05.03.2022 fällt, die Ausstrahlung vom 26.12.2021 bleibt. */
+const bis86 = [zeile(10, { datum: '2021-12-26', minuten: 24, de: 'Alles, was übrig ist' }), zeile(10, { datum: '2022-03-05', minuten: 24, de: 'Ich will wenigstens ein Mensch sein' }), zeile(11, { datum: '2022-03-12', minuten: 24, de: 'Shin' })]
+assert.deepEqual(ohneKeineFolge(131586, bis86).map((x) => x.datum), ['2021-12-26', '2022-03-12'])
+/* Dieselben Zeilen unter einem anderen Titel bleiben alle. */
+assert.equal(ohneKeineFolge(999999, bis86).length, 3)
+/* 151126: nur die leeren Zeilen 1 und 2; ein Teil mit Feldern (Nummer 13) und eine Nummer 1 mit Titel bleiben. */
+const ovas = [zeile(1), zeile(13, { datum: '2022-06-24', minuten: 15, de: 'Teil 1' }), zeile(13, { datum: '2022-08-24', minuten: 9, de: 'Teil 2' }), zeile(2)]
+assert.deepEqual(ohneKeineFolge(151126, ovas).map((x) => x.nr), [13, 13])
+assert.deepEqual(ohneKeineFolge(151126, [zeile(1, { de: 'Titel' }), zeile(2, { minuten: 14 })]).map((x) => x.nr), [1, 2])
+/* 188055: die leere Zeile 26 fällt, 25 und 27 mit Titel bleiben. */
+const tayo = [zeile(25, { minuten: 11, de: 'Unser erster Tag im Schnee' }), zeile(26), zeile(27, { minuten: 11, de: 'Hanas besonderer Tag' })]
+assert.deepEqual(ohneKeineFolge(188055, tayo).map((x) => x.nr), [25, 27])
+assert.deepEqual(ohneKeineFolge(188055, [zeile(26, { de: 'x' })]).length, 1)
+assert.equal(ohneKeineFolge(188055, [zeile(5)]).length, 1, 'eine leere Zeile mit anderer Nummer bleibt')
 
 console.log('check-folgen-nummern: ok (Zusammenführen, echte Doppelungen, Wächter-Regel)')

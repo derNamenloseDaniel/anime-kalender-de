@@ -1,0 +1,14 @@
+[
+  {
+    "datei": ".github/workflows/pr-pruefer-nachtrag.yml",
+    "grund": "Workflow-Auslöser und Gruppe per startsWith auf den Präfix; ein Workflow kann den Helfer nicht importieren und wird in diesem Auftrag nur gelesen. Prüft keinen Kopf."
+  },
+  {
+    "datei": "tools/pr-pruefer-neustart.mjs",
+    "grund": "Erkennt nur, ob der Kommentar eine Abnahme ist, um keinen Prüfer-Neustart auszulösen; kein Kopf, keine Freigabe."
+  },
+  {
+    "datei": "tools/uebersicht-regeln.mjs",
+    "grund": "Anzeige-Regel der Übersicht (Label „lokal“ bei Abnahme des Eigners), ohne Kopf und ohne Wirkung auf Freigabe oder Merge."
+  }
+]

@@ -36,9 +36,9 @@ function baum(name, dateien, ungetrackt = {}) {
   return wurzel
 }
 
-const grenzen = (n, indirekt = 99, vorgabe = 99, laufzeit = 99, pipeline = 99) => {
-  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}-${laufzeit}-${pipeline}.json`)
-  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe, erlaubtLaufzeit: laufzeit, erlaubtPipeline: pipeline }))
+const grenzen = (n, indirekt = 99, vorgabe = 99, laufzeit = 99, pipeline = 99, intern = 99) => {
+  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}-${laufzeit}-${pipeline}-${intern}.json`)
+  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe, erlaubtLaufzeit: laufzeit, erlaubtPipeline: pipeline, erlaubtIntern: intern }))
   return datei
 }
 
@@ -462,6 +462,67 @@ try {
   const inListe = { ...pipelineBaum, 'pipeline/check-x.ts': 'stand(1)\n', 'tools/check-logic-liste.txt': 'pipeline/check-x.ts\n' }
   assert.equal(lauf(baum(`pipeline${zaehler++}`, inListe), grenzen(99, 99, 99, 99, 4)).status, 0, 'Listen-Prüfung zählt nicht unter Pipeline')
   assert.equal(lauf(baum(`pipeline${zaehler++}`, inListe), grenzen(99, 99, 0, 99, 4)).status, 1, 'sondern unter Vorgabe')
+
+  // Uhr im Rumpf (12.12.2026, Vorschlag N-166): Funktionen aus web/src/ oder shared/ OHNE Uhr-Parameter, die im Rumpf new Date()/Date.now() lesen,
+  // und Aufrufe aus pipeline/. Zwei Glieder je Rolle: Funktion mit/ohne Uhr im Rumpf (exportiert/nicht, Parameter/Vorgabe), Aufrufer pipeline/ vs. andere.
+  const internBaum = {
+    'web/src/lib/stand.ts':
+      'export function jetztStand(x: number) { return x + +new Date() }\n' +
+      'export const alterJetzt = () => Date.now()\n' +
+      'export function reinesStand(x: number, jetzt: Date) { return x + +jetzt }\n' +
+      'export function mitVorgabe(x: number, jetzt: Date = new Date()) { return x + +jetzt + +new Date() }\n' +
+      'export function festesDatum() { return new Date(0) }\n' +
+      'function privat() { return new Date() }\n' +
+      'export const ruftPrivat = () => privat()\n' +
+      'export function doppelt() { return new Date() }\n',
+    'shared/s.ts': 'export function schluss() { return new Date().getFullYear() }\n',
+    'shared/time.ts': 'export function todayIso() { return new Date().toISOString() }\n',
+    'tools/doppelt.ts': 'export function doppelt() { return 1 }\ndoppelt()\n',
+    'tools/uhr.ts': 'export function werkzeugJetzt() { return Date.now() }\n',
+    'pipeline/lib/eigen.ts': 'export function eigenJetzt() { return Date.now() }\n',
+    'pipeline/bau.ts':
+      'jetztStand(1)\n' + // 1: Treffer
+      'jetztStand(1, JETZT)\n' + // 2: Treffer (auch ein überzähliges Argument legt die Uhr nicht fest)
+      'alterJetzt()\n' + // 3: Treffer (Pfeilfunktion, Date.now)
+      'x.schluss()\n' + // 4: Treffer (Methodenform, shared/)
+      'reinesStand(1, JETZT)\n' + // 5: Funktion ohne Uhr im Rumpf
+      'mitVorgabe(1)\n' + // 6: Uhr-Vorgabe, zählt unter erlaubtPipeline
+      'festesDatum()\n' + // 7: Date mit Argument
+      'ruftPrivat()\n' + // 8: Uhr erst in einer Hilfsfunktion, nicht erfasst
+      'privat()\n' + // 9: nicht exportiert
+      'doppelt()\n' + // 10: Name in tools/ ohne Uhr noch einmal definiert, nicht zuzuordnen
+      'todayIso()\n' + // 11: gewollte Uhrquelle (zählt in Tests unter erlaubtIndirekt)
+      'werkzeugJetzt()\n' + // 12: Definition in tools/, nicht web/src oder shared
+      'eigenJetzt()\n', // 13: Definition in pipeline/ selbst
+    'pipeline/ausnahme.ts': 'jetztStand(1) // uhr-echt: Bestandsprüfung gegen den echten Tag\n',
+    'pipeline/lokal.ts': 'function alterJetzt() { return Date.now() }\nalterJetzt()\n', // eigene Definition: der Aufruf hier meint sie, nicht die aus web/src
+    'pipeline/bau.test.ts': 'jetztStand(1)\n',
+    'pipeline/check-y.ts': 'alterJetzt()\n',
+    'tools/check-logic-liste.txt': 'pipeline/check-y.ts\n',
+    'web/src/lib/andere.ts': 'jetztStand(1)\nalterJetzt()\n',
+    'tools/werkzeug.mjs': 'jetztStand(1)\n',
+  }
+  const internLauf = (internGrenze, ...optionen) => lauf(baum(`intern${zaehler++}`, internBaum), grenzen(99, 99, 99, 99, 99, internGrenze), ...optionen)
+  assert.equal(internLauf(5).status, 0, 'fünf Treffer genau an der Grenze grün')
+  const internRot = internLauf(4)
+  assert.equal(internRot.status, 1, 'ein Treffer über der Grenze rot')
+  assert.match(internRot.stderr, /im Rumpf die echte Uhr lesen.*5 statt höchstens 4/s, 'Meldung nennt die Grenze Uhr im Rumpf')
+  assert.deepEqual(
+    internLauf(5, '--liste').stdout.split('\n').filter(Boolean),
+    ['pipeline/bau.ts:6', 'pipeline/bau.ts:1', 'pipeline/bau.ts:2', 'pipeline/bau.ts:3', 'pipeline/bau.ts:4', 'pipeline/check-y.ts:1'],
+    '--liste nennt (Zeile 6 zuerst: Uhr-Vorgabe, die Grenze erlaubtPipeline) genau die Aufrufe aus pipeline/; Funktion ohne Uhr, Hilfsfunktion, Ausnahme, eigene Definition, Definition außerhalb web/src und shared, Testdatei und web/tools zählen nicht',
+  )
+  const ohneIntern = join(ordner, 'ohne-intern.json')
+  writeFileSync(ohneIntern, JSON.stringify({ erlaubt: 5, erlaubtIndirekt: 5, erlaubtVorgabe: 5, erlaubtLaufzeit: 5, erlaubtPipeline: 5 }))
+  const internFehlt = lauf(baum(`intern${zaehler++}`, internBaum), ohneIntern)
+  assert.equal(internFehlt.status, 1, 'ohne erlaubtIntern: rot statt stillschweigend ungeprüft')
+  assert.match(internFehlt.stderr, /erlaubtIntern/)
+  const internDatei = grenzen(5, 5, 5, 5, 9, 9)
+  assert.equal(lauf(baum(`intern${zaehler++}`, internBaum), internDatei, '--festschreiben').status, 0)
+  assert.equal(JSON.parse(readFileSync(internDatei, 'utf8')).erlaubtIntern, 5, '--festschreiben senkt die Grenze Uhr im Rumpf auf den Bestand')
+  assert.equal(lauf(baum(`intern${zaehler++}`, { ...internBaum, 'pipeline/neu.ts': 'schluss()\n' }), internDatei, '--festschreiben').status, 1, '--festschreiben erhöht die Grenze nie')
+  assert.equal(JSON.parse(readFileSync(internDatei, 'utf8')).erlaubtIntern, 5)
+  assert.equal(lauf(baum(`intern${zaehler++}`, internBaum), grenzen(0, 0, 0, 0, 1, 5)).status, 0, 'die anderen Grenzen verdecken nichts: Uhr im Rumpf steht für sich')
 
   // Der Wächter in tools/commit-data.sh (läuft auf main): Zeilenpaar „festschreiben → hinzu“.
   const zeilen = readFileSync(join(tools, 'commit-data.sh'), 'utf8').split('\n').map((z) => z.trim())

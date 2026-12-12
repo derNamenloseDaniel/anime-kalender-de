@@ -1198,7 +1198,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 237,
+        "zeile": 239,
         "nr": 1
       }
     ],
@@ -1244,7 +1244,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 237,
+        "zeile": 239,
         "nr": 2
       }
     ],

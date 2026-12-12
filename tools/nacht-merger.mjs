@@ -241,9 +241,10 @@ export function stillstandWarnung(gemergt, unentschieden) {
  * Erste Runde eines Laufs über die offenen PRs (`offene`, von `lauf` gelesen): Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
  * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
  * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3). PRs, die nur DIRTY sind (`nurDirty`), gehen ohne Zeile in `dirty`: sie kommen nach der
- * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Rückgabe { vorKandidaten, dirty }.
+ * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Ein Abruffehler der Übernahme-Prüfung trifft nur seinen PR: er kommt mit Grund ins Protokoll und in
+ * `unentschieden` (Liste von `lauf`), die Runde geht weiter (N-224). Rückgabe { vorKandidaten, dirty }.
  */
-function sammleVorKandidaten(welt, trocken, offene) {
+function sammleVorKandidaten(welt, trocken, offene, unentschieden) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const vorKandidaten = []
   const dirty = []
@@ -255,7 +256,15 @@ function sammleVorKandidaten(welt, trocken, offene) {
     }
     const vorab = vorabGrund(pr)
     if (vorab !== null) {
-      const u = pr.reviewDecision === 'REVIEW_REQUIRED' ? uebernahmeFall(welt, pr, { trocken, frei: uebernahmen < UEBERNAHMEN_JE_LAUF }) : { fall: false }
+      let u
+      try {
+        u = pr.reviewDecision === 'REVIEW_REQUIRED' ? uebernahmeFall(welt, pr, { trocken, frei: uebernahmen < UEBERNAHMEN_JE_LAUF }) : { fall: false }
+      } catch (e) {
+        // Ein Abruffehler der Übernahme-Prüfung trifft nur diesen PR (technisch unentschieden), die Runde geht weiter
+        unentschieden.push(`#${pr.nummer}`)
+        abgewiesen(pr, `${vorab}; Abruf fehlgeschlagen bei der Übernahme-Prüfung (${ersteZeile(e)}), nur dieser PR kommt im nächsten Lauf dran`)
+        continue
+      }
       if (u.angestossen) uebernahmen += 1
       if (!u.fall) abgewiesen(pr, vorab)
       continue
@@ -474,7 +483,14 @@ export function unionNachzugFall(welt, pr, z) {
   const ueber = (grund) => ohneNachzug(`ÜBERSPRUNGEN #${pr.nummer}: Mergestatus DIRTY, nicht CLEAN; ${grund}`)
   if (welt.jetzt() - z.start > z.budgetMs) return ueber(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, Nachzug im nächsten Lauf`)
   if (z.nachzuege >= NACHZUEGE_JE_LAUF) return ohneNachzug(`NACHZUG RIEGEL ${wo}: Mergestatus DIRTY, höchstens ${NACHZUEGE_JE_LAUF} Nachzüge je Lauf, kommt im nächsten Lauf dran`)
-  let voll = welt.leicht(pr)
+  let voll
+  try {
+    voll = welt.leicht(pr)
+  } catch (e) {
+    // Ein Abruffehler trifft nur diesen PR (technisch unentschieden), der Nachzug-Platz bleibt frei für den nächsten
+    z.unentschieden.push(`#${pr.nummer}`)
+    return ueber(`Abruf fehlgeschlagen (${ersteZeile(e)}), nur dieser PR kommt im nächsten Lauf dran`)
+  }
   if (nachzugGrund(voll)?.startsWith('nicht abgenommen')) voll = mitVorgaengern(welt, voll)
   const grund = nachzugGrund(voll)
   if (grund !== null) return ueber(grund)
@@ -579,7 +595,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   const { prs, zeile } = auswahl(offene, ereignis)
   if (zeile !== null) welt.zeile(zeile)
   if (prs.length === 0) return { gemergt: [], fehler: 0, stillstand: false }
-  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken, prs)
+  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken, prs, z.unentschieden)
   z.offene = offene
   konfliktLabelAufraeumen(welt, prs, z)
   z.bestandRot = welt.bestandRot()

@@ -1,0 +1,8 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-prime-kanal.ts"]},
+  {"name":"prime-kanal.ts:42 quelleBereiche zählt nach Systemuhr","aenderungen":[{"datei":"web/src/components/detail/prime-kanal.ts","suche":"expandEvents(r)), jetzt)","ersetze":"expandEvents(r)), new Date())","zeile":42}],"tests":["npx tsx pipeline/check-prime-kanal.ts"]},
+  {"name":"prime-kanal.ts:61 Uhr nicht an quelleBereiche gereicht","aenderungen":[{"datei":"web/src/components/detail/prime-kanal.ts","suche":"quelleBereiche(quelle, releases, jetzt)","ersetze":"quelleBereiche(quelle, releases, new Date())","zeile":61}],"tests":["npx tsx pipeline/check-prime-kanal.ts"]},
+  {"name":"stream-bereiche.ts:8 ergaenzteFolgen nach Systemuhr","aenderungen":[{"datei":"web/src/components/detail/stream-bereiche.ts","suche":"s.platform, jetzt, titelFolgen","ersetze":"s.platform, new Date(), titelFolgen","zeile":8}],"tests":["npx tsx pipeline/check-prime-kanal.ts"]},
+  {"name":"stream-bereiche.ts:24 Uhr nicht an wegMitTermin gereicht","aenderungen":[{"datei":"web/src/components/detail/stream-bereiche.ts","suche":"titel.episodes, jetzt)","ersetze":"titel.episodes, new Date())","zeile":24}],"tests":["npx tsx pipeline/check-prime-kanal.ts"]},
+  {"name":"stream-bereiche.ts:26 Uhr nicht an streamsMitKanalBestand gereicht","aenderungen":[{"datei":"web/src/components/detail/stream-bereiche.ts","suche":"streamsMitKanalBestand(mitTermin, releases, jetzt)","ersetze":"streamsMitKanalBestand(mitTermin, releases)","zeile":26}],"tests":["npx tsx pipeline/check-prime-kanal.ts"]}
+]

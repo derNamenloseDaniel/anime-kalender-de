@@ -174,6 +174,8 @@ pruefe('Filmkollektion an einem Film-Titel: beide Termine', lauf(filmkoll, { tit
 const hinweisJeTag = (l: ReturnType<typeof lauf>): string => l.releases.map((x) => `${x.schedule.firstEpisodeDate}=${x.quellen?.[0]?.ausgabeHinweis ?? '-'}`).sort().join()
 pruefe('zwei Termine eines Artikels: je Zitat die eigene Ausgabe (Ordnungszahl vor „-Box“, „fünfte Volume“)', hinweisJeTag(dbzLauf) === '2027-02-12=Box 4,2027-02-19=Vol 5', hinweisJeTag(dbzLauf))
 pruefe('Zitat ohne Nummer: kein Hinweis (nichts erfunden)', hinweisJeTag(conanFilm) === '2026-12-11=-', hinweisJeTag(conanFilm))
+const quelleBox4 = dbzLauf.releases.find((x) => x.schedule.firstEpisodeDate === '2027-02-12')?.quellen?.[0]
+pruefe('die Quelle trägt Adresse, Anzeigename, Fundtag, Termintag, Stand und Hinweis', JSON.stringify(quelleBox4) === JSON.stringify({ url: 'https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/', name: 'anime2you.de', gesehenAm: '2026-12-05', sagt: '2027-02-12', stand: 'aktuell', ausgabeHinweis: 'Box 4' }), quelleBox4)
 const boxZwei = lauf([discVon('Dragon Ball Z', { zitat: 'Dragon Ball Z Box 4 und Box 5 erscheinen am 12.02.2027.', datum: '2027-02-12' })], { titel: dbzSerie })
 pruefe('Zitat mit zwei verschiedenen Nummern: kein Hinweis', hinweisJeTag(boxZwei) === '2027-02-12=-', hinweisJeTag(boxZwei))
 const tvMitBox = lauf([{ ...basis, zitat: '24. Dezember um 19:55 Uhr: »Prinzessin Mononoke« Box 3' }], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'MOVIE' })] })

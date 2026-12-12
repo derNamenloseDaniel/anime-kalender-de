@@ -133,7 +133,7 @@ function unionStaende(gh, repo, { basis, kopf, vorfahr }, pfade, speicher) {
 /** Ableitung ohne gültigen Test-Merge (siehe Kopfkommentar, Weg 2): { unklar, fehler } wie `ankerRotAmTestMerge`. */
 function ueberlagert(gh, repo, pr, basis, speicher) {
   const aus = basisDateien(gh, repo, pr.kopf, basis)
-  if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [] }
+  if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [], dauerhaft: true }
   const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher)
   const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
   const union = relevant.length > 0 ? unionPfade(liesAm(gh, repo, '.gitattributes', basis, speicher) ?? '', relevant) : []

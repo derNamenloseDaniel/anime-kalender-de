@@ -12,14 +12,6 @@ export interface PruefTitelStaffel {
   format?: string
 }
 
-/** Ein Titel der Prüfliste (`ladePruefTitel`), wie der Abholer ihn braucht. */
-export interface ListenTitel extends PruefTitelStaffel {
-  titleRomaji?: string
-  /** Die Reihe, zu der der Titel gehört — der Bau rechnet sie aus den AniList-Relationen aus. */
-  franchiseId?: number
-  streams?: Array<{ platform: string; url: string; seite?: string }>
-}
-
 export interface Pruefung {
   id: number
   plattform: string
@@ -182,4 +174,12 @@ export const istDisneyStaffelNein = (p: { plattform: string; befund: string; sta
 export function gruppenSchluessel(p: { plattform: string; url: string; seiten_kennung?: string | null; befund: string; staffel: number | null; titel_id?: number | null }): string {
   const staffelTeil = (p.plattform === 'netflix' && typeof p.staffel === 'number') || istDisneyStaffelNein(p) ? `\u0000S${p.staffel}` : ''
   return `${p.plattform}\u0000${p.url}\u0000${p.seiten_kennung ?? ''}${staffelTeil}`
+}
+
+/** Ein Titel der Prüfliste (`ladePruefTitel`), wie der Abholer ihn braucht. */
+export interface ListenTitel extends PruefTitelStaffel {
+  titleRomaji?: string
+  /** Die Reihe, zu der der Titel gehört — der Bau rechnet sie aus den AniList-Relationen aus. */
+  franchiseId?: number
+  streams?: Array<{ platform: string; url: string; seite?: string }>
 }

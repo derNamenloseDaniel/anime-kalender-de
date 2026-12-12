@@ -8,6 +8,7 @@
  * blockierenden Handlung (Favoriten-Klick), die übrigen bleiben darunter; ohne Favoriten-Knopf / ohne Auswahlfeld fehlen genau deren Zeilen;
  * verschwindet die Checkbox nach dem Sortieren, entfällt „Katalog-Toggle aus“; Dateitypen der Auslieferung (Modul-Skript und Stil kommen
  * an: Skript hängt die Handler an, Stil versteckt das erste Auswahlfeld).
+ * Die Dauergrenzen des Grundfalls (Favoriten ≥ 400 ms, übrige unter 400 ms) gelten je Versuch; bis zu drei Versuche (Last-Rauschen, N-160).
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -17,6 +18,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
+import { ersterGelungener } from './zeit-wiederholung.mjs'
 
 if (process.platform === 'win32') {
   console.log('filter-messung.test: übersprungen (feste Windows-Wurzel im Werkzeug)')
@@ -92,7 +94,14 @@ const GRUND = [
   'Katalog-Toggle aus',
 ]
 
-const gut = fahre({})
+/* Die Dauern hängen von der Last des Rechners ab (lange Tasks der CI-Kette, N-160): Last macht Messungen nur länger, nie kürzer. Bis zu drei Versuche; hält
+   kein Versuch die Grenzen ein, bleibt der Test rot und meldet den letzten. Grenzen unverändert: Favoriten-Klicks 400 bis 3000 ms, übrige Handlungen unter 400 ms. */
+const GRENZE = 400
+const dauernOk = (r) => {
+  const ms = r.messzeilen.map((m) => m.ms)
+  return ms.length === GRUND.length && ms[1] >= GRENZE && ms[2] >= GRENZE && ms[1] < 3000 && ms[2] < 3000 && [ms[0], ms[3], ms[4]].every((d) => d < GRENZE)
+}
+const gut = ersterGelungener(() => fahre({}), dauernOk).ergebnis
 assert.equal(gut.status, 0, gut.aus)
 assert.deepEqual(namen(gut), GRUND, gut.aus)
 assert.ok(gut.aus.startsWith('Blockade je Handlung in der Datenbank-Ansicht:\n'), gut.aus)
@@ -102,7 +111,7 @@ for (const m of gut.messzeilen) assert.equal(m.zeile, `  ${String(m.ms).padStart
 const [toggle, favAn, favAus, sort, toggleAus] = gut.messzeilen.map((m) => m.ms)
 assert.ok(favAn >= 400 && favAus >= 400, `Favoriten-Klicks ≥ 400 ms (${favAn}, ${favAus})`)
 assert.ok(favAn < 3000 && favAus < 3000, 'Favoriten-Klicks nicht absurd lang')
-for (const [was, ms] of [['Toggle an', toggle], ['Sortierung', sort], ['Toggle aus', toggleAus]]) assert.ok(ms < 400, `${was} unter 400 ms (${ms})`)
+for (const [was, ms] of [['Toggle an', toggle], ['Sortierung', sort], ['Toggle aus', toggleAus]]) assert.ok(ms < GRENZE, `${was} unter ${GRENZE} ms (${ms})`)
 
 /* ohne Favoriten-Knopf */
 const ohneFav = fahre({ ohneFavoriten: true })

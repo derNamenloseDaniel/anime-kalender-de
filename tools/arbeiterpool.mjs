@@ -23,6 +23,28 @@ export function dauerZeilen(namen, sekunden, n = 25) {
   return [...spitze.map((a) => `${a.s.toFixed(1).padStart(7)} s  ${a.name}`), `${summe.toFixed(1).padStart(7)} s  Summe aller ${gelaufen.length} Prüfungen`]
 }
 
+/**
+ * Die Zeile(n) „Nicht gestartet (N): a, b, …“ für Aufträge, die nach dem Abbruch nie liefen: alphabetisch (Codepunkte), nach `breite` Zeichen umbrochen
+ * (Folgezeilen mit zwei Leerzeichen eingerückt). Leere Liste: keine Zeile. Damit unterscheidet der Leser „lief nicht“ von „fehlt“.
+ */
+export function nichtGestartetZeilen(namen, breite = 110) {
+  if (namen.length === 0) return []
+  const sortiert = [...namen].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+  const zeilen = []
+  let zeile = `Nicht gestartet (${sortiert.length}):`
+  let leer = true
+  sortiert.forEach((name, i) => {
+    const stueck = `${name}${i < sortiert.length - 1 ? ',' : ''}`
+    if (!leer && zeile.length + 1 + stueck.length > breite) {
+      zeilen.push(zeile)
+      zeile = `  ${stueck}`
+    } else zeile += ` ${stueck}`
+    leer = false
+  })
+  zeilen.push(zeile)
+  return zeilen
+}
+
 // Frist je Auftrag. Gemessen 03.11.2026: langsamste Prüfung in check:logic (CI-Lauf 41693405921) 26,1 s,
 // langsamster Test lokal unter Windows (`quellen-pr-pruefung.test.mjs`) 146,7 s; 600 s = gut das Vierfache davon.
 // Ein Hänger endet so nach 10 min statt am Job-Timeout von 30 min.
@@ -72,7 +94,7 @@ function starte(auftrag, fristS) {
  * Ohne `alle` startet nach dem ersten roten Auftrag keiner mehr. `meldung(i, sekunden)` kommt vor der Ausgabe von Auftrag i (mit seiner Laufzeit).
  * Mit `wurzel` (Git-Arbeitsbaum) wird nach dem Lauf geprüft, ob getrackte Dateien verändert wurden (`veraendert`).
  * Jeder Auftrag hat `fristS` Sekunden (Standard `FRIST_S`), danach wird er samt Kindern beendet und ist rot.
- * Liefert `rote` (Indizes in Reihenfolge, mit Exit-Code in `status` und den letzten Ausgabezeilen in `ende`), die Zahl der gelaufenen Aufträge und `veraendert`.
+ * Liefert `rote` (Indizes in Reihenfolge, mit Exit-Code in `status` und den letzten Ausgabezeilen in `ende`), die Zahl der gelaufenen Aufträge, `ungestartet` (Indizes der Aufträge, die nie liefen) und `veraendert`.
  */
 export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE, meldung, wurzel, fristS = FRIST_S }) {
   const reihe = [...anfang, ...auftraege.keys()].filter((v, i, a) => a.indexOf(v) === i)
@@ -111,5 +133,5 @@ export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE,
   const rote = [...auftraege.keys()].filter((i) => ergebnisse[i]?.rot).map((i) => ({ index: i, status: ergebnisse[i].status, ende: letzteZeilen(ergebnisse[i].teile) }))
   const veraendert = wurzel ? veraenderte(standVorher, gitStand(wurzel)) : []
   if (veraendert.length) console.error(`Der Lauf hat getrackte Dateien verändert (eine Prüfung schreibt ins Repo): ${veraendert.join(', ')}`)
-  return { rote, gelaufen: ergebnisse.filter(Boolean).length, veraendert, sekunden: auftraege.map((_, i) => ergebnisse[i]?.sekunden) }
+  return { rote, gelaufen: ergebnisse.filter(Boolean).length, ungestartet: [...auftraege.keys()].filter((i) => !ergebnisse[i]), veraendert, sekunden: auftraege.map((_, i) => ergebnisse[i]?.sekunden) }
 }

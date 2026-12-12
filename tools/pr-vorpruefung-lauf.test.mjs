@@ -40,7 +40,7 @@ function lauf(name, liste, testText = 'export const x = 1\n', erlaubt = 0, opt =
   copyFileSync(resolve(import.meta.dirname, 'ratsche-main.mjs'), join(arbeit, 'tools/ratsche-main.mjs')) // Import von uhr-in-tests.mjs
   copyFileSync(KIND_FRIST, join(arbeit, 'tools/test-kind-frist.mjs'))
   writeFileSync(join(arbeit, 'tools/test-kind-frist-stand.json'), '{}\n')
-  writeFileSync(join(arbeit, 'tools/uhr-in-tests-grenzen.json'), JSON.stringify({ erlaubt, erlaubtIndirekt: 99, erlaubtVorgabe: 99, erlaubtLaufzeit: 99, erlaubtPipeline: 99 }))
+  writeFileSync(join(arbeit, 'tools/uhr-in-tests-grenzen.json'), JSON.stringify({ erlaubt, erlaubtIndirekt: 99, erlaubtVorgabe: 99, erlaubtLaufzeit: 99, erlaubtPipeline: 99, erlaubtIntern: 99 }))
   writeFileSync(join(arbeit, 'tools/pr-nachrechnen-bot-pfade.test.mjs'), opt.waechter ?? "console.log('Bot-Pfade grün')\n")
   writeFileSync(join(arbeit, 'README.md'), 'k\na b\n')
   writeFileSync(join(arbeit, '.gitignore'), 'node_modules\n')

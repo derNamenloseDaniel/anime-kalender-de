@@ -33,6 +33,8 @@ const WEGWERF_WURZEL = {
   'pipeline/check-rtlplus-gattung.ts': ['data/rtlplus-katalog.json'],
   'pipeline/check-tmdb-von-hand-abgeleitet.ts': ['data/tmdb-poster-grund.json'],
   'pipeline/check-vorfaelle-ablauf.ts': ['daniel-zum-abarbeiten/listen/17-vorfaelle.md'],
+  'pipeline/check-fetch-pruefungen-bausteine.ts': ['data/anbieter-vorschlaege.json'],
+  'pipeline/check-fetch-pruefungen-nahtstellen.ts': ['data/anbieter-vorschlaege.json'],
   'pipeline/check-fetch-pruefungen-fremde-adresse.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
   'pipeline/check-fetch-pruefungen-unbekannt.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
   'tools/bau-eingaben.test.mjs': ['data/bestand-historie.jsonl'],

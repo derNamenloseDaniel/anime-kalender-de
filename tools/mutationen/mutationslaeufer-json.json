@@ -1,0 +1,209 @@
+[
+  {
+    "name": "Kontrolle",
+    "aenderungen": [],
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "--json: Schalter wird nicht gelesen",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "a === \"--json\"",
+    "ersetze": "a === \"--jsonX\"",
+    "zeile": 262,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "--json: Ziel nicht übernommen",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "opt.json = resolve(argv[++i] ?? \".\")",
+    "ersetze": "opt.json = \"\"",
+    "zeile": 262,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "--json: Schreiben nie",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "if (opt.json) writeFileSync",
+    "ersetze": "if (false) writeFileSync",
+    "zeile": 599,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "--json: Schreiben immer (auch ohne Schalter)",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "if (opt.json) writeFileSync(opt.json",
+    "ersetze": "if (true) writeFileSync(opt.json || join(opt.cwd, 'json-immer.json')",
+    "zeile": 599,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: name fehlt",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "name: z.m.name,",
+    "ersetze": "name: '',",
+    "zeile": 375,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: datei immer null",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "datei: erste?.datei ?? null,",
+    "ersetze": "datei: null,",
+    "zeile": 376,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: zeile immer null",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "zeile: erste?.zeile ?? null,",
+    "ersetze": "zeile: null,",
+    "zeile": 377,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: ergebnis fest",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "ergebnis: z.urteil,",
+    "ersetze": "ergebnis: 'rot',",
+    "zeile": 378,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: kontrolle fest",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "kontrolle: z.kontrolle,",
+    "ersetze": "kontrolle: false,",
+    "zeile": 379,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: faengt immer leer",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "faengt: z.fangend ? [z.fangend] : [],",
+    "ersetze": "faengt: [],",
+    "zeile": 380,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: faengt ohne Bedingung",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "faengt: z.fangend ? [z.fangend] : [],",
+    "ersetze": "faengt: [z.fangend ?? ''],",
+    "zeile": 380,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: detail leer",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "detail: z.detail ?? \"\",",
+    "ersetze": "detail: \"\",",
+    "zeile": 381,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: dauerMs 0",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "dauerMs: z.dauerMs ?? 0,",
+    "ersetze": "dauerMs: 0,",
+    "zeile": 382,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "jsonEintraege: Stelle aus Liste statt aus Plan",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "z.stellen?.[0] ?? z.m.aenderungen[0]",
+    "ersetze": "z.m.aenderungen[0]",
+    "zeile": 373,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "lauf: dauerMs Vorzeichen",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "dauerMs: Date.now() - beginn",
+    "ersetze": "dauerMs: Date.now() + beginn",
+    "zeile": 420,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "lauf: dauerMs nie gesetzt",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "z = { ...z, dauerMs: Date.now() - beginn }",
+    "ersetze": "z = { ...z }",
+    "zeile": 420,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "planeMutant: stellen nicht zurückgegeben",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "  return { texte, diff, hinweise, stellen }",
+    "ersetze": "  return { texte, diff, hinweise }",
+    "zeile": 128,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "planeMutant: Zeile der Stelle um 1 verschoben",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "stellen.push({ datei: a.datei, zeile: zeileVon(orig, s.index) })",
+    "ersetze": "stellen.push({ datei: a.datei, zeile: zeileVon(orig, s.index) + 1 })",
+    "zeile": 113,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "planeMutant: Datei der Stelle fest",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "stellen.push({ datei: a.datei, zeile:",
+    "ersetze": "stellen.push({ datei: 'x', zeile:",
+    "zeile": 113,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  },
+  {
+    "name": "main: Exit-Code bei Überlebenden ignoriert",
+    "datei": "tools/mutationslaeufer.mjs",
+    "suche": "return schlecht > 0 ? 1 : 0",
+    "ersetze": "return 0",
+    "zeile": 604,
+    "tests": [
+      "node tools/mutationslaeufer-json.test.mjs"
+    ]
+  }
+]

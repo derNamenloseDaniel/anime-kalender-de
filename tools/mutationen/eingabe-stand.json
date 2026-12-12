@@ -11,6 +11,9 @@
         "suche": "Date.parse(jetzt) < Date.parse(vorher)",
         "ersetze": "Date.parse(jetzt) <= Date.parse(vorher)"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -21,6 +24,9 @@
         "suche": "Date.parse(jetzt) < Date.parse(vorher)",
         "ersetze": "Date.parse(jetzt) > Date.parse(vorher)"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -31,6 +37,9 @@
         "suche": "Date.parse(jetzt) < Date.parse(vorher)",
         "ersetze": "jetzt < vorher"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -41,6 +50,9 @@
         "suche": "gefunden.push({ eingabe, alt: vorher, neu: jetzt })",
         "ersetze": "gefunden.push({ eingabe, alt: jetzt, neu: vorher })"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -51,6 +63,9 @@
         "suche": "Object.entries(alt ?? {})",
         "ersetze": "Object.entries(alt!)"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -71,6 +86,9 @@
         "suche": "Object.entries(alt ?? {})",
         "ersetze": "[]"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -81,6 +99,9 @@
         "suche": "typeof wert === 'string' && ",
         "ersetze": ""
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -91,6 +112,9 @@
         "suche": " && !Number.isNaN(Date.parse(wert))",
         "ersetze": ""
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -101,6 +125,9 @@
         "suche": "null | undefined)?.[feld]",
         "ersetze": "null | undefined)![feld]"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -111,6 +138,9 @@
         "suche": ".replace(/^data\\//, '')",
         "ersetze": ""
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -121,6 +151,9 @@
         "suche": ".replace(/\\.json$/, '')",
         "ersetze": ""
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -131,6 +164,9 @@
         "suche": "  { datei: 'data/cache/anilist-katalog.json', feld: 'geholtAm' },\n",
         "ersetze": ""
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -141,6 +177,9 @@
         "suche": "return { stand, zurueck:",
         "ersetze": "return { stand: {}, zurueck:"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -151,6 +190,9 @@
         "suche": "findeRueckschritte(vorige?.stand, stand)",
         "ersetze": "findeRueckschritte(stand, stand)"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -161,6 +203,9 @@
         "suche": "vorige?.stand",
         "ersetze": "vorige!.stand"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -171,6 +216,9 @@
         "suche": "`⚠ WARNUNG Eingabestand zurück:",
         "ersetze": "`Eingabestand zurück:"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -181,6 +229,9 @@
         "suche": "for (const r of datei.zurueck) log(rueckschrittZeile(r))",
         "ersetze": "void datei.zurueck"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -191,6 +242,9 @@
         "suche": "ladeVorstand<Partial<EingabeStandDatei>>(pfad)",
         "ersetze": "null"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -201,6 +255,9 @@
         "suche": "writeJson(pfad, datei, true)",
         "ersetze": "void datei"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -211,6 +268,9 @@
         "suche": "  schreibeEingabeStand(",
         "ersetze": "  0 && schreibeEingabeStand("
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -221,6 +281,9 @@
         "suche": "${OUT}/eingabe-stand.json",
         "ersetze": "${OUT}/eingabe-stand-x.json"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -231,6 +294,9 @@
         "suche": "  schreibeEingabeStand(`${OUT}/eingabe-stand.json`)\n",
         "ersetze": "  schreibeEingabeStand(`${OUT}/eingabe-stand.json`)\n  meta.eingabeStand = {}\n"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -241,6 +307,9 @@
         "suche": "inhalt === undefined) return ['",
         "ersetze": "inhalt === null) return ['"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -251,6 +320,9 @@
         "suche": "return warnungen.length ? warnungen :",
         "ersetze": "return false ? warnungen :"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -261,6 +333,9 @@
         "suche": "eintraege === 0 || !Array.isArray",
         "ersetze": "eintraege < 0 || !Array.isArray"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -271,6 +346,9 @@
         "suche": " || !Array.isArray(datei.zurueck)",
         "ersetze": ""
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -281,6 +359,9 @@
         "suche": "return ['  ⚠ WARNUNG Eingabestand: eingabe-stand.json nicht lesbar']",
         "ersetze": "return ['  ✓ Eingabestand: nicht lesbar']"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -291,6 +372,9 @@
         "suche": "console.log(z)\n  console.log",
         "ersetze": "void z\n  console.log"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -301,6 +385,9 @@
         "suche": "data/cache/anilist-katalog.json', feld: 'geholtAm'",
         "ersetze": "data/cache/anilist-katalog.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -311,6 +398,9 @@
         "suche": "data/adn-catalog.json', feld: 'scrapedAt'",
         "ersetze": "data/adn-catalog.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -321,6 +411,9 @@
         "suche": "data/adn-news.json', feld: 'geholtAm'",
         "ersetze": "data/adn-news.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -331,6 +424,9 @@
         "suche": "data/adn.json', feld: 'scrapedAt'",
         "ersetze": "data/adn.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -341,6 +437,9 @@
         "suche": "data/anime-ids.json', feld: 'updatedAt'",
         "ersetze": "data/anime-ids.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -351,6 +450,9 @@
         "suche": "data/ann-ids.json', feld: 'updatedAt'",
         "ersetze": "data/ann-ids.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -361,6 +463,9 @@
         "suche": "data/cinestar.json', feld: 'geholtAm'",
         "ersetze": "data/cinestar.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -371,6 +476,9 @@
         "suche": "data/cr-katalog-de.json', feld: 'geholtAm'",
         "ersetze": "data/cr-katalog-de.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -381,6 +489,9 @@
         "suche": "data/crunchyroll-dub.json', feld: 'scrapedAt'",
         "ersetze": "data/crunchyroll-dub.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -391,6 +502,9 @@
         "suche": "data/crunchyroll-neu.json', feld: 'geholtAm'",
         "ersetze": "data/crunchyroll-neu.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -401,6 +515,9 @@
         "suche": "data/crunchyroll-series-ids.json', feld: 'aufgeloestAm'",
         "ersetze": "data/crunchyroll-series-ids.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -411,6 +528,9 @@
         "suche": "data/crunchyroll-woche.json', feld: 'geholtAm'",
         "ersetze": "data/crunchyroll-woche.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -421,6 +541,9 @@
         "suche": "data/crunchyroll.json', feld: 'scrapedAt'",
         "ersetze": "data/crunchyroll.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -431,6 +554,9 @@
         "suche": "data/motn-changes.json', feld: 'fetchedAt'",
         "ersetze": "data/motn-changes.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -441,6 +567,9 @@
         "suche": "data/motn.json', feld: 'fetchedAt'",
         "ersetze": "data/motn.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -451,6 +580,9 @@
         "suche": "data/rtlplus-folgen.json', feld: 'geholtAm'",
         "ersetze": "data/rtlplus-folgen.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -461,6 +593,9 @@
         "suche": "data/toggo.json', feld: 'geholtAm'",
         "ersetze": "data/toggo.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -471,6 +606,9 @@
         "suche": "data/tv-programm.json', feld: 'geholtAm'",
         "ersetze": "data/tv-programm.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -481,6 +619,9 @@
         "suche": "data/wikipedia-folgen.json', feld: 'geholtAm'",
         "ersetze": "data/wikipedia-folgen.json', feld: 'x'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -491,6 +632,9 @@
         "suche": "'data/adn-catalog.json', feld: 'scrapedAt'",
         "ersetze": "'data/adn-catalog-x.json', feld: 'scrapedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -501,6 +645,9 @@
         "suche": "'data/adn-news.json', feld: 'geholtAm'",
         "ersetze": "'data/adn-news-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -511,6 +658,9 @@
         "suche": "'data/adn.json', feld: 'scrapedAt'",
         "ersetze": "'data/adn-x.json', feld: 'scrapedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -521,6 +671,9 @@
         "suche": "'data/anime-ids.json', feld: 'updatedAt'",
         "ersetze": "'data/anime-ids-x.json', feld: 'updatedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -531,6 +684,9 @@
         "suche": "'data/ann-ids.json', feld: 'updatedAt'",
         "ersetze": "'data/ann-ids-x.json', feld: 'updatedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -541,6 +697,9 @@
         "suche": "'data/cinestar.json', feld: 'geholtAm'",
         "ersetze": "'data/cinestar-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -551,6 +710,9 @@
         "suche": "'data/cr-katalog-de.json', feld: 'geholtAm'",
         "ersetze": "'data/cr-katalog-de-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -561,6 +723,9 @@
         "suche": "'data/crunchyroll-dub.json', feld: 'scrapedAt'",
         "ersetze": "'data/crunchyroll-dub-x.json', feld: 'scrapedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -571,6 +736,9 @@
         "suche": "'data/crunchyroll-neu.json', feld: 'geholtAm'",
         "ersetze": "'data/crunchyroll-neu-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -581,6 +749,9 @@
         "suche": "'data/crunchyroll-series-ids.json', feld: 'aufgeloestAm'",
         "ersetze": "'data/crunchyroll-series-ids-x.json', feld: 'aufgeloestAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -591,6 +762,9 @@
         "suche": "'data/crunchyroll-woche.json', feld: 'geholtAm'",
         "ersetze": "'data/crunchyroll-woche-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -601,6 +775,9 @@
         "suche": "'data/crunchyroll.json', feld: 'scrapedAt'",
         "ersetze": "'data/crunchyroll-x.json', feld: 'scrapedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -611,6 +788,9 @@
         "suche": "'data/motn-changes.json', feld: 'fetchedAt'",
         "ersetze": "'data/motn-changes-x.json', feld: 'fetchedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -621,6 +801,9 @@
         "suche": "'data/motn.json', feld: 'fetchedAt'",
         "ersetze": "'data/motn-x.json', feld: 'fetchedAt'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -631,6 +814,9 @@
         "suche": "'data/rtlplus-folgen.json', feld: 'geholtAm'",
         "ersetze": "'data/rtlplus-folgen-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -641,6 +827,9 @@
         "suche": "'data/toggo.json', feld: 'geholtAm'",
         "ersetze": "'data/toggo-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -651,6 +840,9 @@
         "suche": "'data/tv-programm.json', feld: 'geholtAm'",
         "ersetze": "'data/tv-programm-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   },
   {
@@ -661,6 +853,9 @@
         "suche": "'data/wikipedia-folgen.json', feld: 'geholtAm'",
         "ersetze": "'data/wikipedia-folgen-x.json', feld: 'geholtAm'"
       }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-eingabe-stand.ts"
     ]
   }
 ]

@@ -16,41 +16,46 @@
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
-import { mitWegVermerk, urteilsMeldung, urteilsZeilen, wegGiltGanzerAdresse, wegWiderspruchtSich } from './lib/weg-entwerten.ts'
+import { wegGiltGanzerAdresse, wegWiderspruchtSich } from './lib/weg-entwerten.ts'
 import { amazonTitelAdresse, echteAmazonAdresse } from './lib/amazon-adresse.js'
-import { wegAusMeldung } from './lib/weg-aus-meldung.js'
 import { resolve } from 'node:path'
 import {
   beschreibeBereiche,
   begrenzeAufFolgenzahl,
-  bildeBereiche,
-  ordneNachStaffelliste,
+  bildeBereiche
 } from './lib/folgenbereiche.ts'
 import { bereicheDerStaffel, bereicheJeAdnTitel } from './lib/meldungen-bereiche.ts'
 import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
 import { leseAnbieterStaffeln, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
 import { ergaenzeUmEntfernte, mitEntfernten, staffelnMitAdresse } from './lib/entfernte-verweise.ts'
 import { log, ROOT, warn } from './lib/util.ts'
-import { netflixTitelAdresse } from './lib/netflix-adresse.ts'
 import { bekannteNetflixStaffeln } from './lib/netflix-staffeln-bekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
 import { kanalOhneAussage, ladeKanalJa } from './lib/kanal-nachmessung-laden.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
 import { ratePerName } from './lib/namens-zuordnung.ts'
-import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, widerspruchZumTitel, zaehlzeile } from './lib/unbekannte-seite.ts'
+import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, widerspruchZumTitel } from './lib/unbekannte-seite.ts'
 import { reiheJeTitel, staffelNummern, type Reiheneintrag } from './lib/staffel-nummern.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
-import { seiteFremd, zaehleSeiteFremd } from './lib/meldung-seite.ts'
+import { seiteFremd } from './lib/meldung-seite.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
 import { schalterOderAbbruch } from './lib/schalter.ts'
-import { pruefeFolgenzahl, schreibeAuffaelligkeiten, titelMitName, trifftNochZu, warnungsText } from './lib/meldungs-auffaelligkeiten.ts'
+import { pruefeFolgenzahl, titelMitName } from './lib/meldungs-auffaelligkeiten.ts'
 import { ladeMeldungen, legeAbhakenAb, sperreAufPruefungen } from './lib/meldungen-stapel.ts'
 import { baueNachUrl } from './lib/nach-url.ts'
 import { berlinDatum, ladeBesitz, zieheFremdeBelegeZurueck } from './lib/beleg-fremd-zugeordnet.ts'
-import { type Pruefung, ausSuchadresse, ausgabenart, gruppenSchluessel, staffelnDerAdresse } from './lib/pruefungen-hilfen.ts'
+import { type ListenTitel, type Pruefung, ausSuchadresse, gruppenSchluessel, staffelnDerAdresse } from './lib/pruefungen-hilfen.ts'
+import { berichteLauf } from './lib/pruefungen-bericht.ts'
+import { urteilsZeilenDerGruppe } from './lib/pruefungen-eintrag.ts'
+import { kopfZeilenDerGruppe } from './lib/pruefungen-eintrag-kopf.ts'
+import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
+import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
+import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
+import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
+import { sammleAmazonGti } from './lib/amazon-gti-sammeln.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
 const TOKEN = process.env.LAUF_TOKEN
@@ -103,22 +108,7 @@ const { pruefungen, gesperrt } = sperreAufPruefungen(((await antwort.json()) as 
   um, wenn diese gti mit JustWatchs übereinstimmt.
 */
 {
-  const datei = resolve(ROOT, 'data/amazon-gti-belegt.json')
-  const bisher = existsSync(datei) ? (JSON.parse(readFileSync(datei, 'utf8')) as Record<string, string>) : {}
-  let neu = 0
-  for (const p of pruefungen) {
-    const gti = /\bgti=(amzn1\.dv\.gti\.[0-9a-f-]{36})/.exec(p.notiz ?? '')?.[1]
-    const kennung = String(p.seiten_kennung ?? '').trim()
-    if (p.plattform !== 'primevideo' || !gti || !/^[A-Z0-9]{10,26}$/i.test(kennung)) continue
-    const k = adressKern(`https://www.amazon.de/dp/${kennung}`)
-    if (bisher[k] === gti) continue
-    bisher[k] = gti
-    neu++
-  }
-  if (neu && !TROCKEN) {
-    writeFileSync(datei, JSON.stringify(bisher, null, 2) + '\n')
-    log(`${neu} Amazon-Seiten mit abgelesener gti`)
-  }
+  sammleAmazonGti({ pruefungen, TROCKEN })
 }
 
 if (!pruefungen.length && !gesperrt.length) {
@@ -134,19 +124,7 @@ if (!pruefungen.length && !gesperrt.length) {
  * sich fünf AniList-Einträge eine Netflix-Adresse, und eine Prüfung belegt dann
  * alle fünf.
  */
-const liste: Array<{
-  id: number
-  titleDe?: string
-  titleEn?: string
-  titleRomaji?: string
-  episodes?: number
-  jpYear?: number
-  /** Die Reihe, zu der der Titel gehört — der Bau rechnet sie aus den AniList-Relationen aus. */
-  franchiseId?: number
-  jpSeason?: string
-  format?: string
-  streams?: Array<{ platform: string; url: string; seite?: string }>
-}> = ladePruefTitel(ROOT)
+const liste: ListenTitel[] = ladePruefTitel(ROOT)
 
 const nachUrl = baueNachUrl(liste)
 
@@ -171,79 +149,7 @@ const entferntJeAdresse = ergaenzeUmEntfernte(nachUrl, resolve(ROOT, 'data/verwe
  * Stellen.
  */
 {
-  const datei = resolve(ROOT, 'data/anbieter-vorschlaege.json')
-  if (existsSync(datei)) {
-    const vorschlaege = JSON.parse(readFileSync(datei, 'utf8')) as Array<{
-      id: number
-      titel: string
-      anbieter?: string[]
-    }>
-    for (const v of vorschlaege) {
-      if (!v.anbieter?.includes('primevideo') || !v.titel || !v.id) continue
-      const k = schluesselAdresse(
-        'https://www.amazon.de/s?k=' + encodeURIComponent(v.titel) + '&i=instant-video',
-      )
-      const bisher = nachUrl.get(k) ?? []
-      if (!bisher.includes(v.id)) nachUrl.set(k, [...bisher, v.id])
-    }
-  }
-
-  /*
-    **Und dieselbe Brücke für die Wiedervorlagen mit eigener Adresse.**
-
-    `tools/extension-offene-amazon.mjs` führt unter `ERNEUT` Adressen, die
-    unser Datensatz **nicht** kennt — eine zweite Prime-Ausgabe etwa, die es
-    dort gibt und bei uns nicht. Die Erweiterung meldet unter genau dieser
-    Adresse, und der Lauf fand keinen Anker: „B0GPD4GNLL — im Datensatz nicht
-    gefunden", die Meldung vom 01.09.2026 blieb liegen.
-
-    Der Eintrag nennt seine `anilistId` selbst; sie steht dort, weil sie sich
-    aus der Adresse nicht ableiten lässt.
-  */
-  const listenDatei = resolve(ROOT, 'extension/offene-amazon.js')
-  if (existsSync(listenDatei)) {
-    try {
-      const roh = readFileSync(listenDatei, 'utf8')
-      const daten = JSON.parse(roh.slice(roh.indexOf('{'), roh.lastIndexOf('}') + 1)) as Record<
-        string,
-        { url?: string; anilistId?: number; eintraege?: { id?: number | null }[] }
-      >
-      /*
-        **Die Kennung steht zweimal in dieser Datei, und meistens nur an einer Stelle.**
-
-        `anilistId` auf der äußeren Ebene trägt ein Auftrag nur, wenn sie von Hand
-        ergänzt wurde — sie ist der Sonderfall für Adressen, die sich sonst nicht
-        auflösen lassen. Der Regelfall ist `eintraege[].id`: Dort steht, welche
-        Werke unter dieser Adresse zu prüfen sind, und das ist die Kennung, die der
-        Bau braucht.
-
-        **Derselbe Griff hat schon einmal drei Tage gekostet.** Am 28.08.2026 sendete
-        die Erweiterung ein Feld `titelId`, das sie aus `eintrag?.id` las — auch dort
-        die äußere Ebene, auch dort immer `undefined` (CLAUDE.md, „Ein neues Feld ist
-        erst eingebaut, wenn es am Ziel angekommen ist"). Hier stand der gleiche
-        Zugriff noch, und er ist am 02.09.2026 aufgefallen, als „Karakai Jouzu no
-        Takagi-san 2" gemeldet wurde: saubere Meldung, Adresse in keinem Verweis des
-        Datensatzes, Kennung 107068 im Auftrag — und niemand las sie.
-
-        Gelesen werden deshalb beide. Mehrere Werke unter einer Adresse sind der
-        Normalfall (eine Serienseite führt alle Staffeln); welches gemeint ist,
-        entscheidet danach die Folgenzahl, nicht diese Liste.
-      */
-      for (const eintrag of Object.values(daten)) {
-        if (!eintrag?.url) continue
-        const k = schluesselAdresse(eintrag.url)
-        const kennungen = [
-          ...(eintrag.anilistId ? [eintrag.anilistId] : []),
-          ...(eintrag.eintraege ?? []).map((e) => e?.id).filter((n): n is number => Number.isFinite(n)),
-        ]
-        if (!kennungen.length) continue
-        const bisher = nachUrl.get(k) ?? []
-        nachUrl.set(k, [...bisher, ...kennungen.filter((id) => !bisher.includes(id))])
-      }
-    } catch {
-      /* Ohne lesbare Liste bleibt es bei den Ankern aus dem Datensatz. */
-    }
-  }
+  ergaenzeVorschlagsAdressen({ nachUrl })
 }
 
 /**
@@ -446,48 +352,10 @@ for (const gruppe of jeAdresse.values()) {
    * Adresse, hat die Adresse selbst die bessere Auskunft, und `verteileAufStaffeln`
    * arbeitet damit weiter wie bisher.
    */
-  /**
-   * **Nennt der Folgentitel die Ausgabenart, gehört die Meldung der Nebenausgabe.**
-   *
-   * Daniel am 10.09.2026: „das einzige problem war das netflix hier ova
-   * reingemischt hat, aber diese info ist ohne in player reinzugehen bereits
-   * scrape-bar … du musst doch eig nur die titel aller episoden kennen, um es
-   * beim abgleich später korrekt zuordnen zu können?"
-   *
-   * Er hat recht, und die Information war die ganze Zeit unterwegs: Die
-   * Erweiterung schickt `folge` mit, bei Haikyu!! Staffel 1 Folge 26 steht dort
-   * „Haikyu! OVA". Der Worker speichert sie seit Migration 028.
-   *
-   * **Warum Zahlen es nicht können:** Netflix' Staffel 1 hat 26 Folgen, unsere
-   * 25 — die 26. ist die OVA. Über Nummern ist das nicht von einer
-   * 26-teiligen Serie zu unterscheiden, und zwei Zerlegungen mit derselben
-   * Summe schon gar nicht (am selben Tag real: vier falsche Belege). Ein Wort
-   * im Titel entscheidet es.
-   *
-   * **Zwei Bedingungen, beide notwendig:** Der Folgentitel nennt die Art, und
-   * an der Adresse hängt **genau ein** Titel dieser Art. Sonst bleibt es beim
-   * bisherigen Weg — ein erzwungener Treffer wäre schlimmer als keiner.
-   */
-  {
-    const gemeldeteArt = gruppe
-      .map((x) => (x.folge ? ausgabenart(String(x.folge)) : null))
-      .find((a): a is 'OVA' | 'SPECIAL' => Boolean(a))
-    if (gemeldeteArt && ids.length) {
-      /* Alle Titel dieser Adresse — auch die, die der Namensweg nicht fand. */
-      const kandidaten = (nachUrl.get(schluesselAdresse(p.url)) ?? ids)
-        .map((n) => liste.find((x) => x.id === n))
-        .filter((t): t is NonNullable<typeof t> => Boolean(t))
-        .filter((t) => t.format === gemeldeteArt)
-      if (kandidaten.length === 1 && !ids.includes(kandidaten[0]!.id)) {
-        log(
-          `Folgentitel „${gruppe.find((x) => x.folge)?.folge}" nennt ${gemeldeteArt} — ` +
-            `Meldung geht an ${kandidaten[0]!.id} („${kandidaten[0]!.titleDe ?? kandidaten[0]!.titleEn}") ` +
-            `statt an ${ids.join(', ')}`,
-        )
-        ids = [kandidaten[0]!.id]
-        nachFolgentitelZugeordnet++
-      }
-    }
+  const nebenausgabe = ordneNachFolgentitel(gruppe, p, ids, liste, nachUrl)
+  if (nebenausgabe) {
+    ids = nebenausgabe
+    nachFolgentitelZugeordnet++
   }
 
   /*
@@ -718,78 +586,9 @@ for (const gruppe of jeAdresse.values()) {
    * auf eine Seite, die sie nicht enthält. Das ist Netflix' eigene Auskunft,
    * kein Rückschluss, und wird wie die Tonspuren behandelt.
    */
-  // Was der Anbieter über sich sagt, wird behalten, auch bei gescheiterter Zuordnung (Grundlage der nächsten Prüfrunde).
-  const kennungHier = /\/title\/(\d+)/.exec(netflixTitelAdresse(p.url))?.[1]
-  if (anbieterStaffeln?.length) {
-    if (kennungHier) {
-      anbieterStruktur[kennungHier] = { staffeln: anbieterStaffeln, gemeldetAm: heute }
-    }
-  } else if (kennungHier && !anbieterStruktur[kennungHier]) {
-    /**
-     * **Wie viele Folgen der Anbieter führt — auch ohne Staffelangabe.**
-     *
-     * „Eyeshield 21" hat 145 Folgen; Netflix zeigt 36. Nach dem Melden standen
-     * 1–36 als geprüft in der Liste und 37–145 als offen, obwohl es sie dort
-     * gar nicht gibt. Daniel am 31.08.2026: „145 erwartet, 36 existieren, was
-     * jetzt?"
-     *
-     * Die Staffelstruktur kommt aus dem Player und fehlt bei vielen Meldungen —
-     * für „Eyeshield 21" und „7 Seeds" stand in `anbieter-staffeln.json` gar
-     * nichts. Die **Zahl** dagegen kennt der Durchlauf immer: Es ist die Länge
-     * seiner eigenen Folgenliste, und die Erweiterung schickt sie seit 4.8.1
-     * als `folgen` mit.
-     *
-     * Daraus wird ein Block: ein Eintrag mit dieser Folgenzahl. Das genügt für
-     * die Frage, die offen war — führt der Anbieter alles oder nur einen Teil.
-     */
-    const zahl = Math.max(...gruppe.map((x) => (typeof x.folgen === 'number' ? x.folgen : 0)), 0)
-    if (zahl > 0) {
-      anbieterStruktur[kennungHier] = {
-        staffeln: [{ seq: 1, name: 'Staffel 1', folgen: zahl, erste: 1 }],
-        gemeldetAm: heute,
-        /* Kein Staffelblock, nur eine Zahl — die Herkunft gehört dazu. */
-        nurFolgenzahl: true,
-      }
-    }
-  }
+  merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })
 
-  const zuordnung =
-    anbieterStaffeln && staffeln.length ? ordneNachStaffelliste(anbieterStaffeln, staffeln) : undefined
-  const nichtGefuehrt = new Set(zuordnung?.ohneEntsprechung.map((x) => x.id) ?? [])
-  /**
-   * **„Keine eigene Staffel" heißt nicht „läuft dort nicht".**
-   *
-   * Der Zweig weiter unten macht aus einem Eintrag ohne Entsprechung ein
-   * `available: false` und entfernt damit den Verweis. Das ist richtig, wo der
-   * Anbieter die Staffel wirklich nicht hat — und falsch, wo er sie der
-   * **Vorstaffel zurechnet**.
-   *
-   * Widerlegt am 10.09.2026 an „HAIKYU!! TO THE TOP Part 2" (Daniel, mit vier
-   * Bildern): Netflix führt Staffel 4 mit **27** Folgen. Unsere TO THE TOP hat
-   * 13, die OVA „LAND VS. AIR" 2, Part 2 zwölf — zusammen genau 27. Der Titel
-   * läuft dort sehr wohl; der Anbieter fasst nur zusammen, was AniList trennt.
-   * Der Verweis war seit dem 22.08.2026 entfernt, und weil er fehlte, ging die
-   * Folgenrechnung der Prüfliste nicht mehr auf: vier Haikyu!!-OVAs blieben
-   * unzuordenbar.
-   *
-   * Gemessen standen **sechs** solcher Belege in `dub-confirmed.yaml`, alle
-   * nach demselben Muster (eine Fortsetzung, die der Anbieter der Vorstaffel
-   * zurechnet): SAO Alicization War of Underworld und Part 2, BEASTARS Final
-   * Season Part 2, Dr. STONE New World und Part 2, HAIKYU!! Part 2.
-   *
-   * **Die Rechnung, die beide Fälle trennt:** Wie viele Folgen führt der
-   * Anbieter mehr, als die gepaarten Titel hergeben? Passt der überzählige
-   * Titel in diesen Platz, ist er dort — nur anders geschnitten. Sonst bleibt
-   * es beim bisherigen Schluss.
-   */
-  if (nichtGefuehrt.size && zuordnung?.paare.length) {
-    const platz = zuordnung.paare.reduce(
-      (n, paar) => n + Math.max(0, (paar.anbieter.folgen ?? 0) - (paar.unser.folgen ?? 0)),
-      0,
-    )
-    const fehlend = zuordnung.ohneEntsprechung.reduce((n, u) => n + (u.folgen ?? 0), 0)
-    if (fehlend > 0 && platz >= fehlend) nichtGefuehrt.clear()
-  }
+  const { zuordnung, nichtGefuehrt } = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
 
   /**
    * Eine Meldung, die niemand zuordnen kann, ist trotzdem Arbeit gewesen.
@@ -891,128 +690,8 @@ for (const gruppe of jeAdresse.values()) {
       continue
     }
 
-    zeilen.push('')
-    zeilen.push(`- anilistId: ${id}`)
-    if (t?.titleDe || t?.titleEn) zeilen.push(`  title: ${JSON.stringify(t.titleDe ?? t.titleEn)}`)
-    zeilen.push(`  platform: ${p.plattform}`)
-    /**
-     * **Die Adresse steht immer dabei — seit dem 10.09.2026.**
-     *
-     * Vorher wurde sie nur geschrieben, wenn unser Datensatz sie **nicht**
-     * kannte. Der Gedanke war: Was ohnehin bekannt ist, muss nicht wiederholt
-     * werden. Genau umgekehrt wird ein Beleg gebraucht — er sagt, **woran**
-     * gemessen wurde, und das ist bei einer bekannten Adresse genauso wichtig
-     * wie bei einer neuen.
-     *
-     * **Der Fall ist real eingetreten.** 854 Belege nennen in ihrer Notiz eine
-     * Amazon-Kennung („Amazon-Seite B07L1CMH2D: alle 0 Folgen geprüft"), 497
-     * davon ohne `url`-Feld — und ohne das gilt der Befund für **jede**
-     * Adresse dieser Plattform, auch für später hinzukommende. Bei 47 ist das
-     * folgenreich, weil ihr Urteil den Verweis **entfernt**. „Haikyu!! 3rd
-     * Season" bekam am 10.09.2026 die Prime-Adresse `B0D544CDK6`, und ein
-     * Beleg vom 25.08. zu einer ganz anderen Seite warf sie sofort wieder
-     * hinaus.
-     *
-     * **Warum das gefahrlos ist:** `loadDubChecks()` unterscheidet seit dem
-     * 07.09.2026 selbst, was die Adresse im Beleg bedeutet — bei einem Titel
-     * mit **einem** Verweis dieser Plattform ist sie eine **Korrektur**, ab
-     * zwei Wegen eine **Unterscheidung**. Ein erster, strengerer Anlauf hätte
-     * damals 60 Belege weggeworfen, darunter lauter berechtigte Korrekturen;
-     * die Leseseite trägt beide Fälle also längst.
-     */
-    const echte = echteAmazonAdresse(p)
-    /*
-      `wegAusMeldung()` löst eine Suchadresse über die `seiten_kennung` auf — die
-      Kennung der Seite, auf der wirklich nachgesehen wurde. Ohne sie stünde im
-      Beleg eine Amazon-Suche, und die beantwortet die Frage nicht, die dieses
-      Projekt stellt.
-    */
-    zeilen.push(`  url: ${echte ?? wegAusMeldung(p)}`)
-    /*
-      Der Teilbereich steht vor dem Befund: Er sagt, worüber der Befund
-      überhaupt spricht. Gemeldet wird er einmal je Adresse; die neueste
-      Meldung gewinnt, wie bei allem anderen hier auch.
-    */
-    const teil = gruppe.map((x) => x).reverse().find((x) => x.teil_von && x.teil_bis)
-    if (teil) zeilen.push(`  teilBereich: { von: ${teil.teil_von}, bis: ${teil.teil_bis} }`)
-    /*
-      **Aus einem Kanal-Titel wird nie ein Nein.**
-
-      Prime führt zweierlei unter derselben Oberfläche: eigene Inhalte und
-      Kanal-Abos (ADN, aniverse, Crunchyroll). Bei einem Kanal-Titel zeigt
-      Amazon die Sprachen, die der **Kanal** führt, nicht die der Folge —
-      gemessen an „Kill Blue": Amazon sagte 12 deutsche Folgen, ADN und Netflix
-      unabhängig je 4 (CLAUDE.md, 24.08.2026). Die Erweiterung markiert solche
-      Meldungen seitdem mit „⚠ Kanal" und schreibt die Warnung in die Notiz.
-
-      **Nur ist hier nie etwas daraus gefolgt.** Am 29.08.2026 gemessen: 239
-      Handbelege tragen die Warnung, **19 davon ein `dub: false`** — und ein Nein
-      entfernt den Verweis. „Fullmetal Alchemist" verlor so seinen letzten Weg,
-      obwohl die Notiz desselben Eintrags sagt, dass die Angabe kein Beleg ist.
-
-      Ein Ja aus dem Kanal belegt seit dem 11.10.2026 ebenfalls nichts: der Lader
-      lässt es weg (lib/kanal-titel.ts). Ein Nein wäre eine Aussage über die
-      ganze Staffel, gestützt auf eine Quelle, die über die Folge nichts sagt —
-      dieselbe Asymmetrie wie bei jedem Ausschnitt.
-
-      Ohne `dub`-Zeile bleibt der Verweis mit „🇩🇪 ?" stehen. Das ist die
-      ehrliche Antwort und besser als beides: besser als ein erfundenes Ja und
-      besser als ein Nein, das einen richtigen Weg löscht.
-    */
-    const ueberKanal = gruppe.some((x) => /Kanal-Titel/.test(x.notiz ?? ''))
-    const neinAusKanal = ueberKanal && !eigene.some((b) => b.dub) && p.befund !== 'dub'
-
-    if (weg) {
-      zeilen.push('  available: false')
-    } else if (neinAusKanal) {
-      /*
-        **Kein Urteil — aber der Eintrag braucht trotzdem eine Aussage.**
-
-        `dub-confirmed.yaml` verlangt je Eintrag mindestens `dub`, `available`
-        oder eine `url`; ohne das überspringt der Bau ihn mit einer Warnung. Am
-        29.08.2026 hat das den Tageslauf rot gemacht — und zwar nicht wegen der
-        Warnung, sondern wegen ihrer Folge: „Fullmetal Alchemist" hat zwei
-        Belege (24.08. und 27.08.), der jüngere wurde übersprungen, und die
-        Zusicherung „es gilt immer der jüngste" schlug zu Recht an.
-
-        Ein übersprungener Eintrag verschwindet also nicht — er verdeckt einen
-        anderen. Die Adresse macht ihn zu einem gültigen Eintrag ohne Urteil,
-        und sie ist die nützlichste Angabe, die eine Kanal-Meldung hat: Sie sagt,
-        **welche Seite** angesehen wurde.
-      */
-      /* Die Adresse steht seit dem 10.09.2026 weiter oben — bei jedem Beleg. */
-    } else if (eigene.length) {
-      const ganz = eigene.length === 1 && eigene[0]!.von === 1 && eigene[0]!.bis === (t?.episodes ?? -1)
-      zeilen.push(`  dub: ${eigene.some((b) => b.dub)}`)
-      // Deckt ein einziger Bereich die Staffel vollständig, sagt `dub` schon
-      // alles — dann wären Bereiche nur Rauschen.
-      if (!ganz) {
-        zeilen.push('  dubRanges:')
-        for (const b of eigene) {
-          zeilen.push(`    - from: ${b.von}`)
-          zeilen.push(`      to: ${b.bis}`)
-          zeilen.push(`      dub: ${b.dub}`)
-          if (b.belegt.length) zeilen.push(`      checked: [${b.belegt.join(', ')}]`)
-        }
-      }
-    } else {
-      zeilen.push(...urteilsZeilen(gruppe))
-    }
-    // Ortszeit, nicht UTC: Eine Meldung um 00:41 Uhr trug sonst das Datum
-    // des Vortags (22.08.2026).
-    if (ueberKanal && !weg) zeilen.push(`  kanalMessung: ${neinAusKanal ? 'nein' : 'ja'}`)
-    zeilen.push(`  checkedAt: '${berlinDatum(p.gemeldet_am)}'`)
-    const notiz = [
-      eigene.length ? beschreibeBereiche(eigene) : '',
-      verteilbar && !adnJeTitel ? `Anbieter zählt durch, hier auf die Staffel umgerechnet` : '',
-      sprachen.length ? `Tonspuren: ${sprachen.join(', ')}` : '',
-      widerspruch.length ? `Widersprüchliche Meldungen zu Folge ${widerspruch.join(', ')}` : '',
-      mitWegVermerk(notizJeStaffel.get(id) ?? p.notiz ?? '', !weg && !urteilsMeldung(gruppe)),
-      summe?.ok ? summe.vermerk : '',
-    ]
-      .filter(Boolean)
-      .join(' — ')
-    if (notiz) zeilen.push(`  note: ${JSON.stringify(notiz)}`)
+    kopfZeilenDerGruppe({ zeilen, id, t, p, gruppe })
+    urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe })
     uebernommen++
     geschrieben++
   }
@@ -1034,43 +713,7 @@ if (Object.keys(anbieterStruktur).length && !TROCKEN) {
   log(`Staffelaufteilung von ${Object.keys(anbieterStruktur).length} Adressen gesichert`)
 }
 
-log(
-  `${pruefungen.length} Prüfungen abgeholt, ${uebernommen - besitz.verschoben} Einträge geschrieben` +
-    (ausMeldungZugeordnet ? `, ${ausMeldungZugeordnet} von der Meldung selbst benannt` : '') +
-    (selbstZugeordnet ? `, ${selbstZugeordnet} über den Namen zugeordnet` : '') +
-    (ueberFolgentitel ? `, ${ueberFolgentitel} Folge(n) über den Folgentitel` : '') +
-    (ausSuchadresseZugeordnet
-      ? `, ${ausSuchadresseZugeordnet} über den Titel in der Suchadresse`
-      : '') +
-    (nachStaffelZugeordnet
-      ? `, ${nachStaffelZugeordnet} über die Staffelnummer an den Titel der Reihe`
-      : '') +
-    (nachFolgentitelZugeordnet
-      ? `, ${nachFolgentitelZugeordnet} über den Folgentitel an die Nebenausgabe`
-      : '') +
-    (besitz.verschoben ? `, ${besitz.verschoben} Beleg(e) an der Adresse eines anderen Titels nicht geschrieben (Meldung bleibt liegen)` : '') +
-    (zaehleSeiteFremd(offenGeblieben) ? `, ${zaehleSeiteFremd(offenGeblieben)} Meldung(en) von einer Seite, die nicht zum Titel gehört, nicht angehängt (bleiben liegen)` : '') +
-    (ausgelassenKanal
-      ? `, ${ausgelassenKanal} Kanal-Meldung(en) ohne Urteil ausgelassen (sie würden nur einen jüngeren Beleg verdecken)`
-      : ''),
-)
-if (zaehlzeile(unbekanntZaehler)) log(zaehlzeile(unbekanntZaehler))
-log([...folgenUngeprueft, `Folgenzahl nicht geprüft (mehrere Staffeln, Titelstaffel unbestimmbar): ${folgenUngeprueft.length} Adresse(n)`].join('\n'))
-for (const o of offenGeblieben) warn(o)
-for (const a of auffaellig) warn(`Auffällig: ${a}`)
-if (!TROCKEN) {
-  /* Momentaufnahme (19.10.2026): ein Eintrag bleibt, solange sein Befund am geladenen Bestand zutrifft, auch nach dem Abhaken der Meldung. */
-  const staffelNr = (id: number): number | undefined => {
-    const reihe = reiheVon.get(id)
-    return reihe ? staffelNummern(reihe).get(id) : undefined
-  }
-  const offen = (text: string): boolean => trifftNochZu(text, liste, staffelNr)
-  const { jetzt, neue } = schreibeAuffaelligkeiten(resolve(ROOT, 'data/meldungs-auffaelligkeiten.json'), auffaellig, heute, offen)
-  if (process.env.GITHUB_ENV && neue.length) {
-    const alt = process.env.DATEN_WARNUNG ? process.env.DATEN_WARNUNG + ' · ' : ''
-    appendFileSync(process.env.GITHUB_ENV, `DATEN_WARNUNG=${alt}${warnungsText(neue.length, jetzt.length, neue)}\n`)
-  }
-}
+berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })
 if (TROCKEN) {
   console.log(zeilen.join('\n'))
   log(String(erledigteIds.size) + " Meldungen waeren abgehakt worden (Trockenlauf: der Briefkasten bleibt, wie er ist)")

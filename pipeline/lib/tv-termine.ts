@@ -193,7 +193,7 @@ export function sendungenAnhaengen(
     const nummern = eigene?.folgen.length ? nummernNachTitel(eigene.folgen, !eigene.url) : undefined
     // Der aniSearch-Ersatz nummeriert nur die Sendung; Staffelzuordnung und Termine (`nummeriereGruppe`) bleiben bei der führenden Liste, eine andere Nummer dort verschöbe Staffeln.
     const ersatzNummern = eigene?.ersatz ? nummernNachTitel(eigene.ersatz, false) : undefined
-    r.sendungen = liste
+    r.sendungen = lueckeSchliessen(liste
       .sort((a, b) => a.start.localeCompare(b.start))
       .map((s) => {
         const ersatzNr = s.folge ? nummerFuer(ersatzNummern, s.folge) : undefined
@@ -214,7 +214,7 @@ export function sendungenAnhaengen(
           ...(nr ? { nr } : {}),
           ...(url ? { url } : {}),
         }
-      })
+      }), eigene)
   }
 }
 
@@ -544,4 +544,42 @@ export function einzigeJeSlug(releases: Release[]): Release[] {
     if (zahl(r) > zahl(alt)) je.set(r.slug, r)
   }
   return [...je.values()]
+}
+
+/** Höchstanteil des längeren Kerns, den ein Folgentitel in der Liste abweichen darf, damit die Lücke zwischen zwei Nachbarnummern ihn trägt. */
+const LUECKE_ANTEIL = 0.2
+const LUECKE_MIN_KERN = 10
+
+type SendungNr = { folge?: string; nr?: number }
+
+/** Folgentitel der Liste an der Nummer `n` (in der Zählung der Sendungsnummern: Wikipedia relativ ab der ersten Folge, die übrigen ab 1); nur wenn die Nummer einmal vorkommt. */
+function titelBeiNummer(liste: WikiFolge[] | undefined, relativ: boolean, n: number): string | undefined {
+  const erste = relativ && liste?.length ? Math.min(...liste.map((f) => f.nr)) : 1
+  const treffer = (liste ?? []).filter((f) => f.nr - erste + 1 === n)
+  return treffer.length === 1 ? treffer[0]!.dt : undefined
+}
+
+/**
+ * **Lückenschluss (12.12.2026, Eyeshield 21):** Eine Sendung ohne Nummer, die in der Sendereihenfolge genau zwischen zwei nummerierten steht, deren
+ * Nummern sich um 2 unterscheiden (vor ihr n−1, nach ihr n+1), ist Folge n — wenn zugleich eine der Listen des Titels an Nummer n einen Folgentitel führt,
+ * der dem Sendetitel bis auf höchstens 20 % des längeren Kerns gleicht (gleiches Zählwort am Ende, `ersatzNummerGilt`). Beides muss stimmen: Lage allein
+ * trägt keine Nummer (Wiederholungen und Programmwechsel verschieben sie), Titelähnlichkeit allein wäre die Heuristik, die `aehnlicherKern` bewusst eng hält (2 Zeichen)
+ *. Sonst bleibt die Sendung ohne Nummer.
+ */
+export function lueckeSchliessen<T extends SendungNr>(sendungen: T[], eigene: WikiListen[string] | undefined): T[] {
+  if (!eigene) return sendungen
+  return sendungen.map((s, i) => {
+    const vor = sendungen[i - 1]?.nr
+    const nach = sendungen[i + 1]?.nr
+    if (!s.folge || s.nr !== undefined || vor === undefined || nach !== vor + 2) return s
+    const n = vor + 1
+    const kern = folgenKern(s.folge)
+    const dt = [titelBeiNummer(eigene.folgen, !eigene.url, n), titelBeiNummer(eigene.ersatz, false, n), titelBeiNummer(eigene.adn, false, n)].find((t) => {
+      if (t === undefined) return false
+      const k = folgenKern(t)
+      const grenze = Math.floor(Math.max(k.length, kern.length) * LUECKE_ANTEIL)
+      return Math.min(k.length, kern.length) >= LUECKE_MIN_KERN && editAbstand(k, kern, grenze) <= grenze && ersatzNummerGilt([{ nr: n, dt: t }], n, s.folge!)
+    })
+    return dt === undefined || sendungen.some((x) => x.nr === n) ? s : { ...s, nr: n }
+  })
 }

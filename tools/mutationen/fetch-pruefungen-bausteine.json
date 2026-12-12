@@ -1,0 +1,63 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"] },
+  {
+    "name": "Folgentitel: ein Treffer genügt nicht mehr (zwei OVA-Kandidaten)",
+    "aenderungen": [{ "datei": "pipeline/lib/folgentitel-nebenausgabe.ts", "suche": "kandidaten.length !== 1 ||", "ersetze": "kandidaten.length < 1 ||" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Folgentitel: schon zugeordneter Titel wird erneut zugeordnet",
+    "aenderungen": [{ "datei": "pipeline/lib/folgentitel-nebenausgabe.ts", "suche": "|| ids.includes(kandidaten[0]!.id)) return undefined", "ersetze": ") return undefined" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Folgentitel: Meldung ohne Kennungen wird zugeordnet",
+    "aenderungen": [{ "datei": "pipeline/lib/folgentitel-nebenausgabe.ts", "suche": "if (!gemeldeteArt || !ids.length) return undefined", "ersetze": "if (!gemeldeteArt) return undefined" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Anbieterstruktur: vorhandener Eintrag wird überschrieben",
+    "aenderungen": [{ "datei": "pipeline/lib/anbieter-struktur-merken.ts", "suche": "} else if (kennungHier && !anbieterStruktur[kennungHier]) {", "ersetze": "} else if (kennungHier) {" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Anbieterstruktur: Folgenzahl 0 wird gemerkt",
+    "aenderungen": [{ "datei": "pipeline/lib/anbieter-struktur-merken.ts", "suche": "if (zahl > 0) {", "ersetze": "if (zahl >= 0) {" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Nicht geführt: Platz genau gleich fehlend reicht nicht mehr",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-nicht-gefuehrt.ts", "suche": "platz >= fehlend", "ersetze": "platz > fehlend" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Vorschläge: Eintrag ohne Kennung wird übernommen",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-adressen-ergaenzen.ts", "suche": "|| !v.titel || !v.id) continue", "ersetze": "|| !v.titel) continue" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Offene Amazon-Adressen: Kennung ohne Zahl (null) wird übernommen",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-adressen-ergaenzen.ts", "suche": ".filter((n): n is number => Number.isFinite(n))", "ersetze": ".filter((n): n is number => true)" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "gti: Kennung-Prüfung der Seite entfernt",
+    "aenderungen": [{ "datei": "pipeline/lib/amazon-gti-sammeln.ts", "suche": " || !/^[A-Z0-9]{10,26}$/i.test(kennung)", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Kopfzeilen: Teilbereich ohne neueste Meldung zuerst",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-eintrag-kopf.ts", "suche": "gruppe.map((x) => x).reverse().find", "ersetze": "gruppe.map((x) => x).find" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts", "npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]
+  },
+  {
+    "name": "Urteil: Teilbereich nicht ausgeschrieben, wenn ein Bereich die Staffel deckt",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-eintrag.ts", "suche": "if (!ganz) {", "ersetze": "if (true) {" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Urteil: Kanal-Nein wird geschrieben",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-eintrag.ts", "suche": "const neinAusKanal = ueberKanal && !eigene.some((b) => b.dub) && p.befund !== 'dub'", "ersetze": "const neinAusKanal = false" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  }
+]

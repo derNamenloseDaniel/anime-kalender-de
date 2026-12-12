@@ -1,0 +1,83 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"] },
+  {
+    "name": "Abholer: gti-Sammlung nicht aufgerufen",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "sammleAmazonGti({ pruefungen, TROCKEN })", "ersetze": "void 0" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "gti: auch im Trockenlauf geschrieben",
+    "aenderungen": [{ "datei": "pipeline/lib/amazon-gti-sammeln.ts", "suche": "if (neu && !TROCKEN) {", "ersetze": "if (neu) {" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "gti: Seite ohne Prime-Plattform mitgezählt",
+    "aenderungen": [{ "datei": "pipeline/lib/amazon-gti-sammeln.ts", "suche": "p.plattform !== 'primevideo' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]
+  },
+  {
+    "name": "Abholer: Vorschlagsadressen nicht ergänzt",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "ergaenzeVorschlagsAdressen({ nachUrl })", "ersetze": "void 0" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Vorschläge: nur Prime zählt nicht mehr",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-adressen-ergaenzen.ts", "suche": "!v.anbieter?.includes('primevideo') || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Abholer: Anbieterstruktur nicht gemerkt",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })", "ersetze": "void 0" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Anbieterstruktur: Herkunft nurFolgenzahl fehlt",
+    "aenderungen": [{ "datei": "pipeline/lib/anbieter-struktur-merken.ts", "suche": "nurFolgenzahl: true", "ersetze": "nurFolgenzahl: false" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Abholer: Folgentitel-Weg nicht aufgerufen",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "const nebenausgabe = ordneNachFolgentitel(gruppe, p, ids, liste, nachUrl)", "ersetze": "const nebenausgabe = undefined" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Abholer: Folgentitel-Weg ohne Adressanker der Reihe",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "ordneNachFolgentitel(gruppe, p, ids, liste, nachUrl)", "ersetze": "ordneNachFolgentitel(gruppe, p, ids, liste, new Map())" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Folgentitel: Art nicht verglichen",
+    "aenderungen": [{ "datei": "pipeline/lib/folgentitel-nebenausgabe.ts", "suche": ".filter((t) => t.format === gemeldeteArt)", "ersetze": ".filter((t) => t.format !== gemeldeteArt)" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Abholer: Titel ohne Entsprechung nicht ermittelt",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })", "ersetze": "{ zuordnung: undefined, nichtGefuehrt: new Set<number>() }" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Nicht geführt: Überzähligen Platz nicht gegengerechnet (immer behalten)",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-nicht-gefuehrt.ts", "suche": "if (fehlend > 0 && platz >= fehlend) nichtGefuehrt.clear()", "ersetze": "if (fehlend > 0) nichtGefuehrt.clear()" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]
+  },
+  {
+    "name": "Abholer: Kopfzeilen des Eintrags nicht geschrieben",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "kopfZeilenDerGruppe({ zeilen, id, t, p, gruppe })", "ersetze": "void 0" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Abholer: Urteilszeilen des Eintrags nicht geschrieben",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe })", "ersetze": "void 0" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Abholer: Schlussbericht nicht aufgerufen",
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })", "ersetze": "void 0" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  },
+  {
+    "name": "Bericht: Zahl der Einträge ohne Abzug der verschobenen",
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-bericht.ts", "suche": "${uebernommen - besitz.verschoben} Einträge geschrieben", "ersetze": "${uebernommen + 1} Einträge geschrieben" }],
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
+  }
+]

@@ -7,18 +7,17 @@
 import { pathToFileURL } from 'node:url'
 import { ghMitLimit, ghRoh, neuesKonto, warteSync } from './gh-ratelimit.mjs'
 import { holeLauf } from './pr-kettenlog.mjs'
+import { abnahmeKoepfe } from './abnahme-freigabe.mjs'
 import { CI_BOT, NACHTRAG, VERTRAUT } from './pr-nachtraege.mjs'
 import { PRUEFER_WORKFLOW, laeufeVon, starte } from './pr-pruefer-start.mjs'
 
-const ABNAHME = /Abnahme Dirigent/i
-
 /** Ja/Nein samt Grund: zählt der Kommentar als Prüfauftrag? `pr` = Antwort der API für den PR. */
 export function entscheide({ body, kommentarLogin, assoziation, pr }) {
-  const erste = String(body ?? '').split('\n')[0]
   if (!pr) return { los: false, grund: 'kein PR' }
   if (kommentarLogin === CI_BOT) return { los: false, grund: 'Kommentar des Prüfers selbst' }
   if (!NACHTRAG.test(body ?? '')) return { los: false, grund: 'kein Nachtrag' }
-  if (ABNAHME.test(erste)) return { los: false, grund: 'Abnahme des Dirigenten, kein Prüfauftrag' }
+  // Die eine Abnahme-Regel (abnahme-freigabe.mjs): Inhaber, OWNER, Text beginnt mit dem Präfix; ein Kopf-sha ist dafür nicht nötig.
+  if (abnahmeKoepfe({ autor: kommentarLogin, assoziation, text: body }) !== null) return { los: false, grund: 'Abnahme des Dirigenten, kein Prüfauftrag' }
   if (kommentarLogin !== pr.user?.login && !VERTRAUT.has(assoziation)) return { los: false, grund: 'Autor ohne Schreibrecht' }
   if (pr.state !== 'open') return { los: false, grund: 'PR nicht offen' }
   if (pr.draft) return { los: false, grund: 'Entwurf' }

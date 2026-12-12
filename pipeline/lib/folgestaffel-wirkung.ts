@@ -1,4 +1,4 @@
-import { stripAffiliate } from '../../shared/mappings.ts'
+import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { type Title } from '../../shared/types.ts'
 import { mitFolgestaffelEintraegen } from '../bau/11-2-6-folgestaffel-eintraege.ts'
 import { type JwEintrag } from '../bau/11-2-2-wege-ohne-weg.ts'

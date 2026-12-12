@@ -1,4 +1,5 @@
-import { GENRE_DE, KEYWORD_DE } from '@shared/mappings.ts'
+import { GENRE_DE } from '@shared/mappings.ts'
+import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
 import type { ReleaseType } from '@shared/types.ts'
 import { TEXTE_SEITEN } from './i18n-seiten.ts'
 import { TEXTE_KALENDER } from './i18n-kalender.ts'
@@ -343,6 +344,7 @@ const TEXTE = {
   'einstellungen.titel': 'Einstellungen',
   'antwort.fskAnbieter': 'FSK {n} laut Anbieter',
   'antwort.fskFranchise': '≈ FSK {n}, wie die anderen Teile',
+  'antwort.fskTmdbGeteilt': '≈ FSK {n}, wie der gemeinsame Film bei TMDB',
   'detail.lastEpisode': 'Letzte Folge',
   // Ein Knopf sagt, was der Klick bewirkt, nicht wohin er zeigt (Daniel,
   // 24.08.2026: „das button-label sollte lieber sagen was der effekt des

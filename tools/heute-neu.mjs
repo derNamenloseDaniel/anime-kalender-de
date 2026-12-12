@@ -124,6 +124,18 @@ function vergleicheBestehenden(o, t, out) {
   }
 }
 
+/**
+ * Folgenangabe eines neuen Termins. Bei TV-Terminen (`episodeCountNurGesichtet`) ist `episodeCount` die Spanne bis zur
+ * höchsten gesichteten Nummer, keine Zahl der Folgen: dann `gesichtet` (Anzahl in `observed`) und `bisFolge` getrennt.
+ */
+function folgenAngabe(schedule) {
+  if (schedule?.episodeCountNurGesichtet) {
+    const nummern = Object.keys(schedule.observed || {}).map(Number)
+    return { gesichtet: nummern.length, bisFolge: nummern.length ? Math.max(...nummern) : schedule.episodeCount || null }
+  }
+  return { folgen: schedule?.episodeCount || null }
+}
+
 /** Neue Termine (Schlüssel slug) und geänderte Zeitpläne. */
 export function vergleicheTermine(alt, neu) {
   const am = new Map(alt.map((r) => [r.slug, r]))
@@ -131,7 +143,7 @@ export function vergleicheTermine(alt, neu) {
   for (const r of neu) {
     const o = am.get(r.slug)
     const kurz = { slug: r.slug, name: r.name, plattform: r.platform, art: r.releaseType }
-    if (!o) out.termineNeu.push({ ...kurz, ab: r.schedule?.firstEpisodeDate || null, folgen: r.schedule?.episodeCount || null, quelle: (r.sources || [])[0] || null })
+    if (!o) out.termineNeu.push({ ...kurz, ab: r.schedule?.firstEpisodeDate || null, ...folgenAngabe(r.schedule), quelle: (r.sources || [])[0] || null })
     else if (JSON.stringify(o.schedule || {}) !== JSON.stringify(r.schedule || {})) {
       out.termineGeaendert.push({ ...kurz, alt: o.schedule || null, neu: r.schedule || null })
     }

@@ -1,0 +1,9 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-ausserhalb-umfang.ts"]},
+  {"name":"Treffer: nichts fällt heraus (alter Stand, Sonic 2 bleibt auf der Liste)","aenderungen":[{"datei":"pipeline/lib/ausserhalb-umfang.ts","suche":"(namen.has(glatt(e.titel)) ? raus : bleibt)","ersetze":"(false ? raus : bleibt)","zeile":38}],"tests":["npx tsx pipeline/check-ausserhalb-umfang.ts"]},
+  {"name":"Treffer: alles fällt heraus","aenderungen":[{"datei":"pipeline/lib/ausserhalb-umfang.ts","suche":"(namen.has(glatt(e.titel)) ? raus : bleibt)","ersetze":"(true ? raus : bleibt)","zeile":38}],"tests":["npx tsx pipeline/check-ausserhalb-umfang.ts"]},
+  {"name":"Treffer: nur Namensanfang statt voller Name (Sonic the Hedgehog 3 fiele mit heraus)","aenderungen":[{"datei":"pipeline/lib/ausserhalb-umfang.ts","suche":"namen.has(glatt(e.titel))","ersetze":"[...namen].some((n) => glatt(e.titel).startsWith(n))","zeile":38}],"tests":["npx tsx pipeline/check-ausserhalb-umfang.ts"]},
+  {"name":"Leser: Eintrag ohne Quelle zählt","aenderungen":[{"datei":"pipeline/lib/ausserhalb-umfang.ts","suche":"Boolean(e.titel && e.art && e.sources?.length)","ersetze":"Boolean(e.titel && e.art)","zeile":27}],"tests":["npx tsx pipeline/check-ausserhalb-umfang.ts"]},
+  {"name":"Leser: fehlende Datei wirft statt leer","aenderungen":[{"datei":"pipeline/lib/ausserhalb-umfang.ts","suche":"if (!existsSync(pfad)) return []","ersetze":"","zeile":25}],"tests":["npx tsx pipeline/check-sammel-unzugeordnet.ts"]},
+  {"name":"Verdrahtung: Schreiber liest die Datei nicht (Standard leer)","aenderungen":[{"datei":"pipeline/lib/sammel-unzugeordnet.ts","suche":"ausschluss: Ausserhalb[] = ausserhalbVonHand()","ersetze":"ausschluss: Ausserhalb[] = []","zeile":88}],"tests":["npx tsx pipeline/check-ausserhalb-umfang.ts"]}
+]

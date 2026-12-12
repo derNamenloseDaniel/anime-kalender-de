@@ -9,7 +9,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 
 Flagge „Deutsch“: 55 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 10, Mehrteiler 33.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 7, Mehrteiler 41.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (800)
+### Kandidaten für neue Wege (796)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -582,8 +582,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Ippon Again! (136435) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.f0ca3475-6ef4-40ed-bfca-65fa7a6e110b | ja |
 | Parallel World Pharmacy (136707) | Crunchyroll | crunchyroll:G7PU4Z537 | nein |
 | Parallel World Pharmacy (136707) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.86d05742-e263-4744-9a23-72e34fbb903a | nein |
-| Bluelock (137822) | Crunchyroll | crunchyroll:GE00257767PLPL | nein |
-| Bluelock (137822) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.78f98b64-9012-42ce-962f-8b58c68fb5e0 | ja |
 | Sword of the Demon Hunter: Kijin Gentôshô (143598) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.becab3a4-5f13-4ead-bd13-1ec519370f1c | ja |
 | Fairy Tail: 100 Years Quest (139095) | Crunchyroll | crunchyroll:GZ7UVGEG4 | nein |
 | Fairy Tail: 100 Years Quest (139095) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f0264417-5fbc-429e-a7f3-3152c9cfb882 | nein |
@@ -663,8 +661,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Detektiv Conan: Das schwarze U-Boot (156841) | Crunchyroll | crunchyroll:G14UVQPPV | nein |
 | The Weakest Tamer Began a Journey to Pick Up Trash (156891) | Crunchyroll | crunchyroll:GX9UQWV1P | nein |
 | The Weakest Tamer Began a Journey to Pick Up Trash (156891) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7fabddbb-6860-430e-91d7-984f71aeccbc | nein |
-| Dead Mount Death Play (157198) | Crunchyroll | crunchyroll:G50UMNDJK | nein |
-| Dead Mount Death Play (157198) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4b407f44-3959-45ba-b7a4-a6268cd7ee2d | nein |
 | The Dreaming Boy Is a Realist (157397) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.579071e8-8048-42d9-babd-a1b24b492c4c | ja |
 | I’m in Love with the Villainess (158704) | Crunchyroll | crunchyroll:GEVUW3N3G | nein |
 | I’m in Love with the Villainess (158704) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.18324b6d-9d3c-49e5-8fb9-23a9570cd28e | nein |

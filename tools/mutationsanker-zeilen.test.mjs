@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { basisZeile, git } from './ratsche-basis.mjs'
-import { VERRUTSCHT_PFAD, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
+import { VERRUTSCHT_PFAD, basisRefWaehlen, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -91,9 +91,66 @@ try {
   rmSync(wurzelOrdner, { recursive: true, force: true })
 }
 
-// Bestand: keine echte Liste über dem Stand von origin/main (ohne erreichbares main: über der eigenen Datei).
+// Basiswahl (reine Funktion, feste Werte): Merge-Basen als Kennungen. zug-Kopf: Merge-Basis mit zug (z1) liegt hinter der mit main nicht, main (m1) ist Vorfahr von z1.
+const kulisse = (tabelle) => (args) => tabelle[args.join(' ')] ?? null
+const vonZug = kulisse({ 'merge-base origin/zug K': 'z1', 'merge-base origin/main K': 'm1', 'merge-base --is-ancestor m1 z1': '' })
+const vonMain = kulisse({ 'merge-base origin/zug K': 'm1', 'merge-base origin/main K': 'm1', 'merge-base --is-ancestor m1 m1': '' }) // Kopf genau auf dem Abzweig: beide Merge-Basen gleich, m1 ist Vorfahr von sich
+const vonMainWeiter = kulisse({ 'merge-base origin/zug K': 'm1', 'merge-base origin/main K': 'm2' })
+const waehle = (arg, aktiv, g) => basisRefWaehlen(arg, 'K', aktiv, g)
+pruefe('Basiswahl: Argument gewinnt (Kopf von zug und Kopf von main)', waehle('origin/main', true, vonZug).ref === 'origin/main' && waehle('abc123', true, vonMain).ref === 'abc123')
+pruefe('Basiswahl: zug aktiv, Kopf von zug = origin/zug (auch wenn main weiterzog)', waehle(undefined, true, vonZug).ref === 'origin/zug' && waehle(undefined, true, kulisse({ 'merge-base origin/zug K': 'z1', 'merge-base origin/main K': 'm1', 'merge-base --is-ancestor m1 z1': '' })).ref === 'origin/zug')
+pruefe('Basiswahl: zug aktiv, Kopf von main = origin/main (zwei Stände von main)', waehle(undefined, true, vonMain).ref === 'origin/main' && waehle(undefined, true, vonMainWeiter).ref === 'origin/main')
+pruefe('Basiswahl: zug inaktiv = origin/main, auch bei Kopf von zug', waehle(undefined, false, vonZug).ref === 'origin/main' && waehle(undefined, false, vonMain).ref === 'origin/main')
+pruefe('Basiswahl: Git-Fehler (null) = origin/main', waehle(undefined, true, () => null).ref === 'origin/main')
+
+// Prozess-nah mit echtem git: main ohne Grenze, zug mit fremdem Commit (Quelle verschoben, Grenze 2). Die Arbeitskopie ist der Kopf des PR (Ist 2, Grenze 2).
+const zugOrdner = mkdtempSync(join(tmpdir(), 'zeilen-zug-'))
+try {
+  const quelle = join(zugOrdner, 'quelle')
+  const klon = join(zugOrdner, 'klon')
+  mkdirSync(quelle)
+  git(['init', '-q', '-b', 'main'], quelle)
+  schreibe(quelle, 'eins\nzwei\ndrei\n', {}, [3, 1])
+  gitT(['add', '.'], quelle)
+  gitT(['commit', '-q', '-m', 'main 1'], quelle)
+  git(['switch', '-q', '-c', 'zug'], quelle)
+  schreibe(quelle, 'neu\neins\nzwei\ndrei\n', { 'l.json': 2 }, [3, 1])
+  gitT(['add', '.'], quelle)
+  gitT(['commit', '-q', '-m', 'zug fremd'], quelle)
+  git(['switch', '-q', 'main'], quelle)
+  gitT(['commit', '-q', '--allow-empty', '-m', 'main 2'], quelle)
+  git(['clone', '-q', pathToFileURL(quelle).href, klon], zugOrdner)
+  gitT(['branch', 'von-zug', 'origin/zug'], klon)
+  gitT(['branch', 'von-main', 'origin/main'], klon)
+  schreibe(klon, 'neu\neins\nzwei\ndrei\n', { 'l.json': 2 }, [3, 1])
+  const mitSchalter = (aktiv) => writeFileSync(join(klon, 'tools', 'zug-aktiv.json'), JSON.stringify({ aktiv }))
+  mitSchalter(true)
+  const zugKopf = verrutschtBestand(klon, {}, { kopf: 'von-zug' })
+  pruefe('Wegwerf-Repo: zug aktiv, Kopf von zug = Basis zug, grün (der fremde zug-Commit zählt nicht)', zugKopf.ref === 'origin/zug' && zugKopf.basis?.['l.json'] === 2 && zugKopf.rot.length === 0)
+  const zugKopf2 = verrutschtBestand(klon, {}, { kopf: 'origin/zug' })
+  pruefe('Wegwerf-Repo: zug aktiv, zweiter Kopf von zug (origin/zug selbst) = Basis zug', zugKopf2.ref === 'origin/zug' && zugKopf2.rot.length === 0)
+  const mainKopf = verrutschtBestand(klon, {}, { kopf: 'von-main' })
+  pruefe('Wegwerf-Repo: zug aktiv, Kopf von main = Basis main, rot (Ist 2, Grenze main 0)', mainKopf.ref === 'origin/main' && mainKopf.rot.length === 2)
+  const mainKopf2 = verrutschtBestand(klon, {}, { kopf: 'origin/main' })
+  pruefe('Wegwerf-Repo: zug aktiv, zweiter Kopf von main (origin/main selbst) = Basis main', mainKopf2.ref === 'origin/main' && mainKopf2.rot.length === 2)
+  const abzweig = verrutschtBestand(klon, {}, { kopf: 'origin/main~1' })
+  pruefe('Wegwerf-Repo: zug aktiv, Kopf genau auf dem Abzweig von main (beide Merge-Basen gleich) = Basis main', abzweig.ref === 'origin/main' && abzweig.rot.length === 2)
+  mitSchalter(false)
+  const aus = verrutschtBestand(klon, {}, { kopf: 'von-zug' })
+  pruefe('Wegwerf-Repo: zug inaktiv, Kopf von zug = Basis main, rot', aus.ref === 'origin/main' && aus.rot.length === 2)
+  mitSchalter(true)
+  const argZug = verrutschtBestand(klon, {}, { kopf: 'von-main', argument: 'origin/zug' })
+  pruefe('Wegwerf-Repo: Argument origin/zug gewinnt gegen Kopf von main, grün', argZug.ref === 'origin/zug' && argZug.grund === 'Argument' && argZug.rot.length === 0)
+  const argMain = verrutschtBestand(klon, {}, { kopf: 'von-zug', argument: 'origin/main' })
+  pruefe('Wegwerf-Repo: Argument origin/main gewinnt gegen Kopf von zug, rot', argMain.ref === 'origin/main' && argMain.rot.length === 2)
+} finally {
+  rmSync(zugOrdner, { recursive: true, force: true })
+}
+
+// Bestand: keine echte Liste über dem Stand der Basis (ohne erreichbare Basis: über der eigenen Datei). Optionales Argument: Basis-Ref (`node tools/mutationsanker-zeilen.test.mjs origin/main`).
 const wurzelRepo = fileURLToPath(new URL('../', import.meta.url))
-const bestand = verrutschtBestand(wurzelRepo)
+const bestand = verrutschtBestand(wurzelRepo, process.env, { argument: process.argv[2] })
+console.log(`Ratsche-Basis-Ref: ${bestand.ref} (${bestand.grund})`)
 console.log(basisZeile(bestand.basis))
 const summe = Object.values(bestand.ist).reduce((x, y) => x + y, 0)
 pruefe(`Bestand: verrutschte Anker nur sinkend (${bestand.rot.join('; ') || 'ok'})`, bestand.rot.length === 0)

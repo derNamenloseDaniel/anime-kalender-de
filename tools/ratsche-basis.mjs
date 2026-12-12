@@ -51,13 +51,20 @@ function basisImMergeCommit(cwd, pfad) {
  * Basis im Git-Ordner `cwd`: im PR-Ereignis der erste Elternteil des Merge-Commits (läuft die Kette, während main weiterzieht,
  * stammen Grenze und Baum sonst aus zwei Ständen), sonst origin/main, bei flachem Checkout flach nachgeholt.
  */
-export const basisImOrdner = (cwd, env = process.env, pfad = BEKANNT_PFAD) =>
+export const basisImOrdner = (cwd, env = process.env, pfad = BEKANNT_PFAD, ref = 'origin/main') =>
   env.GITHUB_EVENT_NAME === 'pull_request'
     ? basisImMergeCommit(cwd, pfad)
     : basisBekannt(
-        () => leseVonMain(() => git(['show', `origin/main:${pfad}`], cwd)),
-        () => git(['fetch', '--no-tags', '--depth=1', 'origin', 'main:refs/remotes/origin/main'], cwd),
+        () => leseVonMain(() => git(['show', `${ref}:${pfad}`], cwd)),
+        () => holeZweig(cwd, ref),
       )
+
+/** Holt `origin/<zweig>` flach nach; andere Refs (Hash, HEAD~3) gibt es lokal oder nie. */
+function holeZweig(cwd, ref) {
+  const zweig = /^origin\/(.+)$/.exec(ref)?.[1]
+  if (!zweig) throw new Error(`Basis ${ref} nicht lesbar`)
+  git(['fetch', '--no-tags', '--depth=1', 'origin', `${zweig}:refs/remotes/${ref}`], cwd)
+}
 
 /** Listen, deren Wert in der eigenen Datei über dem Stand von main liegt (Anheben); neue Listen zählen ab 0. */
 export const angehobeneListen = (eigen, basis) =>

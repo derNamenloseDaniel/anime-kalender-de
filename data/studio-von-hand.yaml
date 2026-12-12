@@ -82,3 +82,41 @@
   quellen:
     - https://myanimelist.net/anime/45605
     - https://www.livechart.me/anime/10308
+# Nachtrag Abruf 12.12.2026 (Wikipedia-Infobox bzw. Werkliste des Studios; Auftrag N-217).
+- id: 2578
+  studios: [Tsuchida Productions]
+  quellen:
+    - https://en.wikipedia.org/wiki/Taotao_(TV_series)
+- id: 5167
+  studios: [Mobanimation]
+  quellen:
+    - https://en.wikipedia.org/wiki/Cream_Lemon
+- id: 6072
+  studios: [Group TAC]
+  quellen:
+    - https://en.wikipedia.org/wiki/11_Piki_no_Neko
+    - https://en.wikipedia.org/wiki/Group_TAC
+- id: 6671
+  studios: [Sunwoo Production]
+  quellen:
+    - https://ko.wikipedia.org/wiki/%EB%B3%84%EB%82%98%EB%9D%BC_%EC%82%BC%EC%B4%9D%EC%82%AC
+- id: 19959
+  studios: [Topcraft]
+  quellen:
+    - https://en.wikipedia.org/wiki/Barbapapa
+- id: 99717
+  studios: [Studio 4°C]
+  quellen:
+    - https://en.wikipedia.org/wiki/Tekkonkinkreet
+- id: 141166
+  studios: [Dream Search C&C, Olive Studio]
+  quellen:
+    - https://en.wikipedia.org/wiki/Speckles:_The_Tarbosaurus
+- id: 187053
+  studios: [Shogakukan Music & Digital Entertainment]
+  quellen:
+    - https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%83%90%E3%83%8B%E3%82%A2%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC
+- id: 187055
+  studios: [Shogakukan Music & Digital Entertainment]
+  quellen:
+    - https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%83%90%E3%83%8B%E3%82%A2%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC

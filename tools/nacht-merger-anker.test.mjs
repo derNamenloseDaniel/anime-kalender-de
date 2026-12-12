@@ -178,6 +178,10 @@ const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWE
   const r = ankerRotAmTestMerge(gh, 'o/r', pr)
   const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
   pruefe('Vergleich mit 300 Dateien kann abgeschnitten sein: unklar; mit 299 wird geprüft', typeof r.unklar === 'string' && r.fehler.length === 0 && knapp.unklar === null && knapp.fehler.length === 2, JSON.stringify([r.unklar, knapp.unklar]))
+  // N-149: ein abgeschnittener Vergleich ändert sich durch Warten nicht: der Merger wiederholt die Frage nicht (`ankerTor`); ein anderes „unklar“ (Test-Merge) schon
+  pruefe('Vergleich mit 300 Dateien: dauerhaft (nicht durch Warten lösbar)', r.dauerhaft === true && knapp.dauerhaft === undefined)
+  const ziel = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'a.ts' }, { filename: 'neu1.md' }], dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
+  pruefe('„unklar“ wegen gemeinsamer Datei ist nicht als dauerhaft gekennzeichnet', typeof ziel.unklar === 'string' && ziel.dauerhaft === undefined, JSON.stringify(ziel))
 }
 {
   // Der PR löscht eine Liste der Basis (y.json: 404 am Kopf) und legt eine neue mit totem Anker an: nur die neue wird gemeldet

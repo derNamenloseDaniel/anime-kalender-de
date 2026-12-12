@@ -3310,6 +3310,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1083192": {
+      "am": "2026-12-12",
+      "vorschlaege": 1
+    },
     "1083193": {
       "am": "2026-12-10",
       "vorschlaege": 0,
@@ -3323,6 +3327,11 @@
     "1083239": {
       "am": "2026-12-10",
       "vorschlaege": 2
+    },
+    "1083248": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "grund": "Marktstudie zu YouTube/TV-Nutzung, kein Anime-Bezug"
     },
     "1083259": {
       "am": "2026-12-10",
@@ -3407,6 +3416,10 @@
       "vorschlaege": 0,
       "grund": "nur japanische TV-Ausstrahlung 2027 angekündigt"
     },
+    "1083984": {
+      "am": "2026-12-12",
+      "vorschlaege": 3
+    },
     "1084002": {
       "am": "2026-12-11",
       "vorschlaege": 2
@@ -3458,6 +3471,11 @@
     "1084173": {
       "am": "2026-12-12",
       "vorschlaege": 6
+    },
+    "1084412": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1084449": {
       "am": "2026-12-12",
@@ -26377,6 +26395,90 @@
       "artikelId": "1084173",
       "artikel": "Sechs Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
       "quelle": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Der rund 119-minütige Kinofilm mit dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame«, der eine komplett neue Geschichte von Serienschöpferin Natsu Hyuuga erzählt, läuft seit dem 11. Dezember 2026 in Japan und kommt am 30. März 2027 in die deutschen Lichtspielhäuser.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1083984",
+      "artikel": "Zweite »Apothecary Diaries«-Staffel erhält Sonderfassung mit neuen Szenen",
+      "quelle": "https://www.anime2you.de/news/1083984/apothecary-diaries-staffel-2-sonderfassung-neue-szenen/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
+    },
+    {
+      "titel": "Apothecary Diaries",
+      "zitat": "Seit dem 2. Oktober 2026 erscheint jeden Freitag eine neue Episode des insgesamt zwölfteiligen ersten Parts der dritten Staffel im Simulcast bei Crunchyroll.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-02",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": "jeden Freitag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1083984",
+      "artikel": "Zweite »Apothecary Diaries«-Staffel erhält Sonderfassung mit neuen Szenen",
+      "quelle": "https://www.anime2you.de/news/1083984/apothecary-diaries-staffel-2-sonderfassung-neue-szenen/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
+    },
+    {
+      "titel": "Apothecary Diaries",
+      "zitat": "Die Ausstrahlung der zweiten Hälfte soll im April 2027 beginnen.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083984",
+      "artikel": "Zweite »Apothecary Diaries«-Staffel erhält Sonderfassung mit neuen Szenen",
+      "quelle": "https://www.anime2you.de/news/1083984/apothecary-diaries-staffel-2-sonderfassung-neue-szenen/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
+    },
+    {
+      "titel": "THE ONE PIECE",
+      "zitat": "»THE ONE PIECE« erscheint am 4. Februar 2027 weltweit auf Netflix.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-02-04",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1083192",
+      "artikel": "Ruffy-Sprecherin wollte eigentlich nicht am »One Piece«-Reboot mitwirken",
+      "quelle": "https://www.anime2you.de/news/1083192/ruffy-sprecherin-wollte-nicht-am-one-piece-reboot-mitwirken/",
       "veroeffentlicht": "2026-12-12",
       "gelesenAm": "2026-12-12"
     }

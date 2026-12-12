@@ -1509,3 +1509,7 @@ Die Beispiele stützen keine einheitliche Änderung, die AniList-Marke trifft Ec
 - Duel Masters (1685): drei Teile mit `beiwerk` (1685, 10525, 98378) neben 13 ohne.
 
 Folge: ein pauschaler Fix (TV mit `beiwerk` nicht zählen) wäre falsch; sinnvoll wäre nur eine Einzelzuordnung (Ausnahmeliste) oder eine bessere Herkunft der Marke. Kein Code geändert. Offene Frage: gewollt? (Haupteinträge mit `beiwerk` und Fumoffu sprechen für „TV zählt immer“.) Die Messung ist ein Wegwerfskript über die Datei, kein Wächter.
+
+## Sammelzeile „Episode N bis M“ bei Titel ohne Folgenzahl wird ein Termin mit Folgenbereich (12.12.2026, Auftrag N-302)
+
+Anime2You 1082980 meldete für Detektiv Conan „Episode 151 bis 235“; AniList führt die Serie als einen Titel (235) ohne Folgenzahl, `sammelVerwurf` warf die Zeile als „Staffel unklar“ weg, drei Handtermine in vier Wochen waren die Folge. Jetzt trägt `Vorschlag.folgenBereich` (`pipeline/lib/folgenbereich-meldung.ts`) den Bereich bis `releasesAus`: ein Titel ohne Folgenzahl oder mit mindestens M Folgen, ohne zweiten Titel gleichen Namens, bekommt einen Stapel „im Angebot ab“ mit `firstEpisodeNumber` und `episodeCount`; sonst bleibt die Meldung offen (`ohneTeil`, Liste „nicht zugeordnet“). Der Bereich hat einen eigenen Beleg-Schlüssel (Titel, Anbieter, Bereich): ein Handtermin, der Anfang und Ende deckt, belegt ihn, der nächste Bereich („Episode 236 bis …“) bleibt frei. Mit Folgenzahl („komplett“), „ersten N Folgen“ oder Wochentakt in derselben Zeile bleibt der Zusatz unklar.

@@ -65,9 +65,9 @@ function reineFunktionen(): void {
   pruefe('Ein zweiter Titel gleichen Namens: der Bereich passt zu keinem', !bereichPasst(titel(1, 'A'), b, [titel(1, 'A'), titel(2, 'a')]))
   pruefe('Ein zweiter Titel anderen Namens stört nicht', bereichPasst(titel(1, 'A'), b, [titel(1, 'A'), titel(2, 'B')]))
   pruefe('Ein einzelner Tag „Episode 5 bis 5“ ist ein Bereich', JSON.stringify(folgenbereichAusZusatz('Episode 5 bis 5')) === '{"von":5,"bis":5}')
-  const r = { slug: 'auto-1-x', schedule: { firstEpisodeDate: '2026-12-09', episodeCount: 13, episodeCountAssumed: true } } as unknown as Release
+  const r = { slug: 'auto-1-x', schedule: { firstEpisodeDate: '2026-12-09', episodeCount: 13, episodeCountAssumed: true, episodeCountSource: 'anisearch' } } as unknown as Release
   const m = mitFolgenbereich(r, { folgenBereich: { von: 1, bis: 150 } })
-  pruefe('Bereich ab Folge 1: Anzahl, keine Startnummer, keine Annahme', m.schedule.episodeCount === 150 && m.schedule.firstEpisodeNumber === undefined && m.schedule.episodeCountAssumed === undefined, m.schedule)
+  pruefe('Bereich ab Folge 1: Anzahl, keine Startnummer, keine Annahme', m.schedule.episodeCount === 150 && m.schedule.firstEpisodeNumber === undefined && m.schedule.episodeCountAssumed === undefined && m.schedule.episodeCountSource === undefined, m.schedule)
   pruefe('Ohne Bereich bleibt der Termin', mitFolgenbereich(r, {}) === r)
 }
 

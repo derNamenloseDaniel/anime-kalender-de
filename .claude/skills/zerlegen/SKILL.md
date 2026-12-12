@@ -44,12 +44,21 @@ Verwendung), ergänzt Importe auf beiden Seiten und räumt sie auf. Zu wissen:
   importieren, zeigen danach aufs Ziel (Zeile „N Importeur(e) umgeschrieben“; Namensraum-Importe nur
   gewarnt, von Hand prüfen). Was das Ziel aus der Quelle noch braucht, importiert es von dort, die Quelle
   exportiert es (Zyklus, gewarnt: besser mitverschieben). Die Zählung nennt auch Mitgenommene.
+  **Pflicht nach „N Importeur(e) umgeschrieben“ (N-193, Befund N-186/PR 6599):** Das Umschreiben ändert
+  Zeilen in fremden Dateien (z. B. `titel-hilfen.ts`) und verschiebt so Anker fremder Mutantenlisten.
+  Sofort `node tools/mutationsanker-zeilen.test.mjs` und `node tools/mutationsanker-alle.test.mjs`
+  fahren; rot → je betroffener Datei `node tools/mutationsanker.mjs --schieben <datei> <ab> <n>`
+  (die umgeschriebene Quelldatei, nicht die Liste), danach beide erneut, erst dann weiter.
 - **Ziel nie gleich Quelle** (12.11.2026): `abschnitt <datei> … <datei> fn` überschreibt die
   Datei und verliert die neue Funktion. Teilschritte einer schon ausgelagerten Funktion zuerst in
   der Ursprungsdatei herauslösen (Zieldatei = neue Datei), dann die große Funktion dorthin.
 - **Tote Mutationsanker nach dem Verschieben** (13.11.2026): `node tools/mutationsanker.mjs --alle --umhaengen`
   trägt bei totem Anker die einzige Quelldatei ein, die die `suche` enthält (Tests zählen nicht);
   mehrere oder keine Treffer meldet es nur (`→`-Zeile), die trägst du von Hand um. Der Exit-Code bleibt im selben Lauf 1; danach erneut laufen lassen.
+  **Warnung (N-193, Befund N-186):** Kommt die `suche` in mehreren Dateien oder mehrfach vor, hängt
+  `--umhaengen` mitunter falsch um und trägt eine unbeteiligte Datei ein (2 Fälle bei N-186). Jedes
+  Ergebnis je Anker (Datei und Zeile) mit `git diff` der Listen von Hand prüfen, bei mehrdeutigem
+  Suchtext lieber `--schieben` oder von Hand eintragen.
 - Zeilennummern nach jedem Schritt per `grep -n` auf einen Ankertext neu bestimmen — der neue
   Import kommt als eigene Zeile oder in einen vorhandenen Importsatz, die Verschiebung ist 0 oder 1.
 - **`<bis>` ist die letzte Zeile einer ganzen Anweisung**: Endet der Bereich auf `if (x)`, dessen

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/abnahme-freigabe.test.mjs"]
+  },
+  {
+    "name": "Nachrechnen ignoriert die Abnahme (Zeile in prueferSperre entfernt)",
+    "datei": "tools/pr-nachrechnen-pruefer.mjs",
+    "suche": "if (abnahmeFrei(kommentareAusPrView(comments), kopf)) return null",
+    "ersetze": "if (false) return null",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs"]
+  },
+  {
+    "name": "kommentareAusPrView: Assoziation fest OWNER statt aus dem Kommentar",
+    "datei": "tools/abnahme-freigabe.mjs",
+    "suche": "assoc: c.authorAssociation",
+    "ersetze": "assoc: 'OWNER'",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs"]
+  },
+  {
+    "name": "Inhaber-Prüfung ohne OWNER-Assoziation",
+    "datei": "tools/abnahme-freigabe.mjs",
+    "suche": "if (autor !== INHABER || assoziation !== 'OWNER') return null",
+    "ersetze": "if (autor !== INHABER) return null",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/abnahme-freigabe.test.mjs"]
+  },
+  {
+    "name": "Inhaber-Prüfung ohne Login-Vergleich",
+    "datei": "tools/abnahme-freigabe.mjs",
+    "suche": "if (autor !== INHABER || assoziation !== 'OWNER') return null",
+    "ersetze": "if (assoziation !== 'OWNER') return null",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/abnahme-freigabe.test.mjs"]
+  },
+  {
+    "name": "Präfix nicht verlangt",
+    "datei": "tools/abnahme-freigabe.mjs",
+    "suche": "if (typeof text !== 'string' || !text.startsWith(PRAEFIX)) return null",
+    "ersetze": "if (typeof text !== 'string') return null",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/abnahme-freigabe.test.mjs"]
+  },
+  {
+    "name": "Kopf-Präfix ab 8 Zeichen",
+    "datei": "tools/abnahme-freigabe.mjs",
+    "suche": "return text.match(/\\b[0-9a-f]{9,40}\\b/g) ?? []",
+    "ersetze": "return text.match(/\\b[0-9a-f]{8,40}\\b/g) ?? []",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/abnahme-freigabe.test.mjs"]
+  },
+  {
+    "name": "Kopf wird nicht verglichen",
+    "datei": "tools/abnahme-freigabe.mjs",
+    "suche": "const treffer = kandidaten.find((h) => kopf.startsWith(h))",
+    "ersetze": "const treffer = kandidaten.find(() => true)",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/abnahme-freigabe.test.mjs"]
+  },
+  {
+    "name": "Nacht-Merger-Wahl kennt keine Abnahme",
+    "datei": "tools/nacht-merger-wahl.mjs",
+    "suche": "export const hatNachtrag = abnahmeFrei",
+    "ersetze": "export const hatNachtrag = () => false",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/nacht-merger.test.mjs"]
+  },
+  {
+    "name": "Zug-Sperre (liegegut): Assoziation fest OWNER",
+    "datei": "tools/liegegut.mjs",
+    "suche": "assoziation: c.authorAssociation",
+    "ersetze": "assoziation: 'OWNER'",
+    "tests": ["node tools/abnahme-eine-regel.test.mjs", "node tools/liegegut.test.mjs"]
+  }
+]

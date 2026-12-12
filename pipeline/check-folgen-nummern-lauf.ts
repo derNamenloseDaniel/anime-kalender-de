@@ -36,12 +36,17 @@ assert.equal(doppelt.code, 1)
 assert.match(doppelt.err, /FEHLER: 800002: Nummer 2 steht mehrfach/)
 assert.match(doppelt.out, /VERSTÖSSE: 1/)
 
-const echt = lauf({ 131586: [[10, 'a'], [10, 'b']], 151126: [[13, 'a'], [13, 'b']] })
+const echt = lauf({ 151126: [[13, 'a'], [13, 'b']] })
 assert.equal(echt.code, 0, echt.err)
 
-const falscheNummer = lauf({ 131586: [[11, 'a'], [11, 'b']] })
+const falscheNummer = lauf({ 151126: [[11, 'a'], [11, 'b']] })
 assert.equal(falscheNummer.code, 1)
-assert.match(falscheNummer.err, /FEHLER: 131586: Nummer 11/)
+assert.match(falscheNummer.err, /FEHLER: 151126: Nummer 11/)
+
+/* 131586 (Folge 10 zweimal) war bis N-220 vermerkt; die Zusammenfassung fällt jetzt im Bau (`KEINE_FOLGE`), eine doppelte 10 ist wieder ein Fehler. */
+const zusammenfassung = lauf({ 131586: [[10, 'a'], [10, 'b']] })
+assert.equal(zusammenfassung.code, 1)
+assert.match(zusammenfassung.err, /FEHLER: 131586: Nummer 10/)
 
 const leer = (() => {
   const wurzel = mkdtempSync(join(tmpdir(), 'folgen-nummern-'))

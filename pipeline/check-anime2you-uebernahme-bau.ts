@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs'
 import type { readJson } from './lib/util.ts'
 import type { Release, Title } from '../shared/types.ts'
-import { termineAusClaude } from './bau/claude-termine.ts'
+import { claudeDiscDoppelteEntfernen, termineAusClaude } from './bau/claude-termine.ts'
 import { autoReleaseFehler } from './bau/13-5-kerndateien.ts'
 import { uebernahmeAus } from './lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
@@ -96,6 +96,26 @@ const stelle = (s: string): number => quelle08.indexOf(s)
 pruefe('der Aufruf steht hinter den Feed-Meldungen und vor den Eigenen Titeln', stelle('releases.push(...ausMeldungen)') >= 0 && stelle('termineAusClaude(titles, releases)') > stelle('releases.push(...ausMeldungen)') && stelle('termineAusClaude(titles, releases)') < stelle('termineAusEigenen(ladeEigeneTitel(), releases)'))
 pruefe('die Termine werden in `releases` aufgenommen', quelle08.includes('releases.push(...ausClaude.releases)'))
 pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])'))
+pruefe('der Nachlauf steht hinter den Disc-Schritten (Verschiebungen, aniSearch-Datum): erst dann tragen die Handeinträge ihren Tag', stelle('claudeDiscDoppelteEntfernen(releases)') > stelle('aniSearchDatumAnwenden(releases') && stelle('aniSearchDatumAnwenden(releases') > stelle('verschiebungenAnwenden(releases') && stelle('verschiebungenAnwenden(releases') > stelle('termineAusClaude(titles, releases)'))
+
+console.log('\nBau: claudeDiscDoppelteEntfernen (Nachlauf nach den Disc-Schritten, N-169)')
+const discTermin = (slug: string, titleId: number, tag: string, extra: Partial<Release> = {}): Release =>
+  ({ slug, titleId, name: `Titel ${titleId}`, platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: tag }, year: 2026, sources: ['https://x/'], ...extra }) as Release
+const nachlauf = (rs: Release[]) => ({ entfernt: claudeDiscDoppelteEntfernen(rs).map((r) => r.slug), bleibt: rs.map((r) => r.slug) })
+const gleich = nachlauf([discTermin('bocchi-vol1', 7, '2026-12-18'), discTermin('auto-a2y-7-disc-2026-12-18', 7, '2026-12-18'), discTermin('bocchi-vol2', 7, '2027-01-15')])
+pruefe('Handeintrag und Lesung am selben Tag: die Lesung entfällt, der Handeintrag und der andere Band bleiben', gleich.entfernt.join() === 'auto-a2y-7-disc-2026-12-18' && gleich.bleibt.join() === 'bocchi-vol1,bocchi-vol2', gleich)
+const anderer = nachlauf([discTermin('sakamoto-vol1', 8, '2026-12-18'), discTermin('auto-a2y-8-disc-2026-12-11', 8, '2026-12-11')])
+pruefe('anderer Tag: beide bleiben (zwei Quellen, zwei Tage, nichts ohne Beleg gestrichen)', anderer.entfernt.length === 0 && anderer.bleibt.length === 2, anderer)
+const fremderTitel = nachlauf([discTermin('hand-9', 9, '2026-12-18'), discTermin('auto-a2y-10-disc-2026-12-18', 10, '2026-12-18')])
+pruefe('gleicher Tag bei anderem Titel: beide bleiben', fremderTitel.entfernt.length === 0, fremderTitel)
+const andereArt = nachlauf([discTermin('hand-tv', 7, '2026-12-18', { platform: 'tv', releaseType: 'movie' }), discTermin('auto-a2y-7-disc-2026-12-18', 7, '2026-12-18')])
+pruefe('gleicher Tag, aber der andere Eintrag ist keine Disc: die Lesung bleibt', andereArt.entfernt.length === 0, andereArt)
+const zweiLesungen = nachlauf([discTermin('auto-a2y-7-disc-2026-12-18', 7, '2026-12-18'), discTermin('auto-a2y-7-disc-2026-12-18-2', 7, '2026-12-18')])
+pruefe('zwei Lesungen am selben Tag ohne Handeintrag: keine entfällt (beide Claude, nichts belegt den Handeintrag)', zweiLesungen.entfernt.length === 0, zweiLesungen)
+const zweiHand = nachlauf([discTermin('hand-vol1', 7, '2026-12-18'), discTermin('hand-vol2', 7, '2026-12-18')])
+pruefe('zwei Handeinträge desselben Titels am selben Tag (zwei Bände): keiner entfällt, nur Lesungen werden entfernt', zweiHand.entfernt.length === 0, zweiHand)
+const feedTermin = nachlauf([discTermin('auto-7-disc', 7, '2026-12-18'), discTermin('auto-a2y-7-disc-2026-12-18', 7, '2026-12-18')])
+pruefe('ein Feed-Termin (auto-<Zahl>-disc) am selben Tag zählt wie ein Handeintrag', feedTermin.entfernt.join() === 'auto-a2y-7-disc-2026-12-18', feedTermin)
 
 console.log('\nFolgeläufe („Tag 2“): der Bau rechnet bei jedem Lauf neu')
 const lauf = (v: GespeicherterVorschlag[], vorhanden: Release[] = [], hoechstens?: number) => uebernahmeAus({ vorschlaege: v, titel: [mononoke], vorhanden, heute: '2026-12-05', hoechstens })

@@ -2,6 +2,8 @@
 
 Daniels Vorschlag: `dev.anime-kalender.de` ist nur für ihn und die Agenten erreichbar; dort landet jedes Inkrement **ohne Freigabe**; auf `anime-kalender.de` (Prod) kommt es erst nach seiner Abnahme. Claude übernimmt Projektleitung (Aufträge schneiden, Review, Abnahme für Dev, Vorlage an Daniel); günstigere Agenten machen die Fleißarbeit (Auftrag → Code → Pull Request → Review-Kommentare abarbeiten).
 
+**Stand 11.12.2026: nicht gebaut (Abschnitte 1, 2 und 5).** Belege gegen `origin/zug`: `git grep -n "dev\.anime-kalender\|anime-kalender-dev" origin/zug -- ':!docs/wissen/konzept-dev-prod-und-agenten.md'` ist leer; `git ls-remote --heads origin dev` liefert 0 Zweige; unter `.github/workflows/` gibt es keinen Dev-Deploy (nur `deploy.yml` für Prod). Die Wartepunkte stehen weiter in `status.md` (Zeile „Queue (04.10.2026): Dev-Umgebung, Freigabe und Agenten-Team“). Was an die Stelle getreten ist: der Sammelzug (Zweig `zug`, aktiv laut `tools/zug-aktiv.json`) mit dem CI-Prüfer (`.github/workflows/pr-pruefer.yml`); die Abnahme gibt seit dem 26.10.2026 der Dirigent per Kommentar „## Nachtrag (Abnahme Dirigent …“ frei (`tools/abnahme-freigabe.mjs`, Kopfkommentar), nicht Daniel per `/freigabe`.
+
 ## 1. Umgebungen
 
 | | Prod | Dev |
@@ -56,6 +58,6 @@ Pilot mit **einem** kleinen Inkrement (Phase 0: Bauprüfung schärfen) als Pull 
 
 ### Zweite Probe (05.10.2026): DeepSeek untersucht die Magilumière-Lücke
 
-Auftrag `daniel-zum-abarbeiten/agent-auftrag-magilumiere.md` (nur lesen, Bericht schreiben), Start mit `tools/agent-lauf.cjs <Worktree> <Auftrag> <Ausgabe>`. **Ergebnis: „Reached max turns (60)", kein Bericht.** Der Agent kam in 60 Zügen nicht
+Auftrag `daniel-zum-abarbeiten/agent-auftrag-magilumiere.md` (nur lesen, Bericht schreiben), Start mit `tools/agent-lauf.cjs <Worktree> <Auftrag> <Ausgabe>` (Stand 11.12.2026: das Skript gibt es unverändert, es setzt `CLAUDE_CONFIG_DIR` und löscht `ANTHROPIC_API_KEY`/`CLAUDE_CODE_OAUTH_TOKEN`, Zeilen 2, 16, 26–27; die Auftragsdatei ist seit Commit `c6474c3601` gelöscht). **Ergebnis: „Reached max turns (60)", kein Bericht.** Der Agent kam in 60 Zügen nicht
 zu einem Befund; ich habe die Frage danach selbst in unter zehn Abfragen beantwortet. Merke: Offene Untersuchungen mit vielen Dateien taugen für das Modell nicht; abgegrenzte Aufgaben mit festen Befehlen
 und Abnahme (wie die Konsistenzprüfung am 04.10.) schon. Nächster Versuch nur mit enger Aufgabe (eine Funktion, ein Test) und `--max-turns`.

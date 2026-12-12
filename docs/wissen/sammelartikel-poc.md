@@ -7,6 +7,8 @@ Weg trägt. **Nichts davon ist in den Bau eingehängt**; der Code liegt in `pipe
 und `pipeline/lib/aussagen*.ts`, die Zusicherungen in `pipeline/check-sammelartikel.ts`, die Ausgabe in
 `data/proposals/aussagen.json` (ohne Handlungstexte, siehe Rechte).
 
+**Stand 11.12.2026:** Der Leser läuft weiter im Vorschlagsmodus, aber der Bau liest `data/proposals/aussagen.json` seit PR 6057: `pipeline/bau/claude-termine.ts:26` stellt die Aussagen als Schatten neben Claudes Vorschläge (Protokoll `data/proposals/anime2you-leser-schatten.json`); scharf, also als Termine, werden sie nur mit `ANIME2YOU_LESER_SCHARF=1` (Vorgabe aus, kein Treffer unter `.github`; Abschnitt „Leser-Aussagen neben Claude“ in `quellen.md`). Abschnitte „Vorschlagslauf“ und „Leser erweitert“ unten beschreiben den Vorschlagslauf davor. Die Bausteine liegen heute so: Aussage und `konfidenz()` in `pipeline/lib/aussagen.ts:164`, `ordneZu` in `pipeline/lib/aussagen-zuordnung.ts:179`, `bestandZu()` in `pipeline/lib/aussagen-abgleich.ts:63` (nicht mehr in `sammelartikel-poc.ts`), der Lauf in `pipeline/lib/sammelartikel-lauf.ts` (`aussagenAusAnime2You`, Zeile 190), die Zusicherungen in `pipeline/check-sammelartikel.ts` und `pipeline/check-sammelartikel-tabellen.ts`. Zahlen und Tabellen unten sind der Lauf vom 08.10.2026 und bleiben Geschichte.
+
 Aufruf: `npx tsx pipeline/sammelartikel-poc.ts --roh <Ordner mit HTML-Kopien>` (ohne Kopie holt er live;
 Anime2You per `fetch`, Crunchyroll per Playwright). Alle Zahlen unten: Lauf vom 08.10.2026 gegen
 `public/data/*` vom Stand `e18cb9e74`.
@@ -30,7 +32,7 @@ Anime2You per `fetch`, Crunchyroll per Playwright). Alle Zahlen unten: Lauf vom 
    desselben Jahres neben dem AniList-Titel fällt weg. Was nicht eindeutig ist, bleibt **offen** mit Grund und
    Kandidaten; ein Zusatz, der keine Staffel benennt („Staffel 4 bis 8", „Episode 121 bis 240",
    „Sonderfolgen"), wird zum `vorbehalt` an der Zuordnung.
-3. **Abgleichen** (`sammelartikel-poc.ts`, `bestandZu()`): `bekannt` (Release desselben Anbieters am
+3. **Abgleichen** (`bestandZu()`, Stand 11.12.2026 in `lib/aussagen-abgleich.ts`, am 08.10.2026 in `sammelartikel-poc.ts`): `bekannt` (Release desselben Anbieters am
    selben Tag bzw. Ankündigung/Synchro-Beleg vorhanden), `abweichend` (anderer Tag), `neu`.
 
 Kein Schritt braucht ein Sprachmodell: Die Artikel folgen einer festen Vorlage (Kopfzeile in Guillemets,
@@ -146,6 +148,7 @@ Nötig oder hilfreich, heute an einen Menschen zu geben (im Korpus 8 von 221 Aus
    (`sammelartikelNachholen`), `releasesAus` bekommt die Aussagen als Vorschläge; `ordneZu` arbeitet im Bau
    mit der `jpStart`-Karte aus `bau/02-titel.ts` statt mit `franchises.json`. Umbau und Verhaltensänderung
    getrennt: erst der Leser mit Bau-Vergleich (`tools/bau-vergleich.mjs`), dann die Übernahme.
+   *Stand 11.12.2026: so nicht gebaut, anders gelöst.* `scrape-anime2you.ts` importiert weiter `leseSammelartikel` (Zeile 29, Aufruf Zeile 223); `aussagenAusAnime2You` läuft nur im Vorschlagslauf (`lib/sammelartikel-lauf.ts:190`; `git grep -n "aussagenAusAnime2You" origin/zug -- pipeline/bau` ist leer). Die Übernahme ging stattdessen über `termineAusClaude` (`pipeline/bau/claude-termine.ts`, Schatten und Schalter `ANIME2YOU_LESER_SCHARF`, siehe oben). Die Analyse dazu steht in `daniel-zum-abarbeiten/berichte/2026-12/anime2you-automatisch-2026-12-05.md`.
 6. **Wiederlesen bei Änderung**: Crunchyroll pflegt den Lineup-Artikel nach (`dateModified` 05.10. bei
    Veröffentlichung 15.09.), Anime2You trägt Titel nach (`modified` in der REST-Antwort). Gelesen wird, wenn
    sich das Änderungsdatum bewegt — dieselbe Regel wie in `belege-lesen.ts`.
@@ -196,6 +199,43 @@ Weiter Vorschlagsmodus, nichts geht in den Bau. Der Leser (`lib/aussagen-anime2y
 - **Grenze:** Wie die Tabellenzellen im echten WordPress-HTML stehen, ist von hier nicht prüfbar (anime2you.de ist aus der Cloud gesperrt):
   Der Leser nimmt eine Zeile „Titel 05.02. Blu-ray“ (so liegen die Volltexte im Repo) oder je drei Zeilen unter dem Kopf „Titel“ / „Termin“ / „Format“.
   Der erste Tageslauf nach dem Merge zeigt es an `verworfen` (viele `disc-zeile-unlesbar` oder `tabelle-ohne-verlagskopf` = andere Zellform).
+
+## Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)
+
+Zählbasis: `data/proposals/aussagen.json` am Stand `origin/zug` 615cbca166, `erstGesehen` nach 04.12.2026 = 103 Aussagen, davon `offenOderUnklar` = 43 (die Zahl der Wochenwache vom 11.12.). Alle 13 Artikel am 12.12.2026 von `www.anime2you.de` gelesen (robots.txt ohne `Crawl-delay`, Sperre nur `/wp-admin/`, `/wp-includes/`, `/media/partner/`; 3 s Abstand); Gegenprobe je Aussage an `public/data/releases.json`.
+
+**Ergebnis (43 = 23 + 2 + 2 + 2 + 10 + 4):** 23 bestätigt und schon im Bestand (9 Disc-Zeilen, 14 TV- und Streamzeilen), 2 neu angelegt (Conan Film 27: Joyn und ProSieben MAXX, `data/curated/streaming-nachtrag-2026.yaml`), 2 Elainas-Reise-Zeilen (Joyn-Eintrag neu, TV-Weg offen), 2 Zuordnungs- oder Deutungsfehler des Lesers (Suzume-Steelbook, Solo Leveling), 10 nicht anzulegen (kein deutscher Ton, kein Tag oder Realfilm), 4 unklar (Pokémon Horizonte: Wunder in Sicht ×2, Cyborg 009, World’s Finest Assassin). Warum der Leser sie als offen führt: Disc-Tabellen nennen nie eine Sprache, TV-Guide-Zeilen nur den Sender, dazu kommt ein Zuordnungsmangel bei Schreibweisen („Pentagram“ gegen „Pentagramm“).
+
+| # | Aussage (Artikel) | Ergebnis | Beleg |
+|---|---|---|---|
+| 0 | Conan Film 27 bei Joyn, ab sofort (1080994) | bestätigt, neu angelegt (`detektiv-conan-film-27-joyn`, `estimated`) | „Sprache: Deutsch, Stream: Joyn (kostenlos)“; Titel 169754 hatte keinen Weg |
+| 1 | Conan Film 27 TV 04.12. (1079563) | bestätigt, neu angelegt (`detektiv-conan-film-27-prosieben-maxx`, 20:15) | „Sprache: Deutsch“, Wiederholung 05.12. 01:10 |
+| 2, 3 | MHA Two Heroes 11.12. / Heroes Rising 18.12., ProSieben MAXX (1079563) | bestätigt, im Bestand | „Sprache: Deutsch“; `auto-a2y-100723-tv-prosieben-maxx`, Heroes Rising 18.12. 20:15 |
+| 4 | Suzume „ab sofort“ bei Crunchyroll (1080740) | widerlegt als Stream: Steelbook-Disc (4K), kein Streamingstart | Artikel „Acht limitierte Blu-ray-Steelbooks“; Disc 04.12. steht im Bestand |
+| 5 | Naruto Shippuden Staffel 5, Disney+ (1079509) | bestätigt, im Bestand | Bestand Disney+ Staffel 5, 01.12. (`estimated`, „seit Kurzem“); der Leser fand die Staffel nicht |
+| 6, 13 | Elainas Reise, ProSieben MAXX freitags (TV-Guide 49/50) | TV unklar, nicht angelegt; Joyn-Start bestätigt, neu angelegt (`elainas-reise-joyn`, Folgen 1–3) | Joyn „Episoden: 3 von 12, Sprache: Deutsch“; TV: drei Folgen je Freitag, Uhrzeit uneinheitlich (22:10 / 22:25 / 22:55), kein Modell für mehrere Folgen je Sendetag |
+| 7, 14 | Akame ga Kill! ProSieben FUN, Mo (TV-Guide) | bestätigt, im Bestand | Bestand TV ProSieben FUN weekly ab 16.11. |
+| 8, 15 | Dororo ProSieben FUN, Mo (TV-Guide) | bestätigt, im Bestand (Leser: ohne Zuordnung) | Bestand TV ProSieben FUN weekly ab 11.10. |
+| 9, 16 | Pokémon Horizonte: Wunder in Sicht, SUPER RTL Sa (TV-Guide) | unklar: Staffelzuordnung offen | Leser: `name-teil`; Bestand führt Titel 158871 ohne diese Staffel getrennt |
+| 10, 17 | Beyblade X, TOGGO plus Sa (TV-Guide) | bestätigt, im Bestand | Bestand TV TOGGO plus weekly ab 19.09. |
+| 11 | Pokémon Reisen, letzte Folge Mo (TV-Guide 49) | bestätigt, im Bestand | Bestand TV TOGGO plus, Titel 112153 |
+| 12 | Pokémon Horizonte, Staffelfinale Do (TV-Guide 49) | bestätigt, im Bestand | Bestand TV Super RTL weekly ab 16.09. |
+| 18 | MHA Two Heroes, Fr (TV-Guide 50) | bestätigt, im Bestand | siehe 2 |
+| 19 | Tokyo Godfathers, ZDFneo So 13.12. 16:00 (TV-Guide 50) | bestätigt, im Bestand | `auto-a2y-759-tv-zdfneo` |
+| 20 | YAIBA, ProSieben MAXX, Folge 24 am 11.12. (TV-Guide 50) | bestätigt, im Bestand | Bestand TV und Joyn |
+| 21 | Solo Leveling, Folge 25 am 11.12. (TV-Guide 50) | Zuordnungsfehler des Lesers: gehört zu Staffel 2 (176496), im Bestand | Bestand TV ProSieben MAXX ab 25.09. |
+| 22 | Lord of Mysteries Staffel 2, Januar 2027 (1081807) | nicht anlegen: „Sprache: Chinesisch (UT)“, kein Tag | Artikel |
+| 23, 24, 26, 27, 28, 29, 30, 31, 32 | Prinzessin Mononoke, Burst Angel, Petals of Reincarnation, Snowball Earth, Arte, Infinite Stratos (zwei Zeilen), Kill Blue, SHIBOYUGI als Disc (1082972) | bestätigt, im Bestand; Jahr 2027 richtig ergänzt (Meldung 09.12.) | Bestand `auto-164-disc`, `auto-a2y-109/179950/196144/110547/9041/198113/180746-disc-…`; Arte, Infinite Stratos und Kill Blue haben zusätzlich 22.01. (polyband-Shop, Artikel 1080935, 1075784, 1080696) neben 29.01. (Handel) |
+| 25 | Cyborg 009: Call of Justice, Komplettbox inkl. Film, 25.03. (1082972) | unklar, nicht angelegt | im Bestand nur drei Film-Titel (87481–87483), keine Serie; Zuordnung wäre geraten |
+| 33 | Conan Episode 151–235 „ab sofort“ (1082980) | nicht anlegen: neue OmU-Fassung, Ton war zuvor schon deutsch | Artikel: „Die Episoden waren zuvor nur mit deutscher Synchronisation verfügbar“ |
+| 34 | Fafner Special und Spin-off (1082980) | nicht anlegen: „Japanisch mit englischen Untertiteln“ | Artikel |
+| 35 | Huo Wang (1082980) | nicht anlegen: „Chinesisch (UT)“ | Artikel |
+| 36 | I Got a Cheat Skill Staffel 2, Januar 2027 (1081807, 1081668) | nicht anlegen: „Japanisch (UT)“, kein Tag | Artikel |
+| 37 | The World’s Finest Assassin Staffel 2, Januar 2027 (1081668) | unklar: Sprache und Tag fehlen | Artikel nennt nur „Januar 2027“ und die Lizenz bei Crunchyroll |
+| 38, 39, 40 | Sonic the Hedgehog 1–3 (Kinostart Teil 4, 18.03.2027; 1083096) | kein Animationsfilm (Realfilm mit CGI-Figur): nicht anlegen | `titles.json` führt keinen dieser Filme; ein Ausschlussweg ist nicht nötig, solange sie nie im Titelbestand stehen |
+| 41, 42 | Sonic the Hedgehog 2 bei Netflix am 31.12. (1083454, 1073600) | wie 38–40 | wie 38–40 |
+
+Überschneidung mit dem Zweig „detektiv-wochenwache-1112“ (Daten-Detektiv): nur dieselben Disc-Kennungen (`auto-110547-disc`, `auto-198113-disc`, `auto-a2y-109-disc-2027-03-25`) in `data/detektiv-bekannt.json` (Kaufweg-Hinweis, anderes Feld); dieser PR fasst keine davon an.
 
 ## Bestandsabgleich für Disc- und TV-Zeilen (11.12.2026, N-170 aus N-156)
 

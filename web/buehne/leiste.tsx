@@ -24,7 +24,7 @@ export function Leiste({ def, zustand, faelle }: { def: MockupDef; zustand: Zust
   const aendere = (teil: Partial<Zustand>) => {
     location.hash = hashVon({ ...zustand, ...teil })
   }
-  const geraete: [Geraet, string][] = [...geraeteFuer(def.ausschnitt).map((g): [Geraet, string] => [g, GROESSE[g].name]), ['beide', 'beide']]
+  const geraete: [Geraet, string][] = [...geraeteFuer(def.ausschnitt, def.mit360).map((g): [Geraet, string] => [g, GROESSE[g].name]), ['beide', 'beide']]
   return (
     <header className="leiste">
       <a href="#" className="zurueck">Bühne</a>

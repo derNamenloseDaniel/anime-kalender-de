@@ -733,6 +733,7 @@ export const TEXTE_SPAET = {
   'verpasst.termineSeit': '{n} Termine seit {d}',
   'verpasst.kinostart': 'Kinostart {d}',
   'verpasst.gesehen': 'Gesehen',
+  'verpasst.heute': 'Heute',
   'verpasst.frisch': 'Neu in den letzten 24 Stunden:',
   'verpasst.gesehenLabel': '„{name}“ als gesehen eintragen',
   'verpasst.eingetragen': '„{name}“ als gesehen eingetragen.',

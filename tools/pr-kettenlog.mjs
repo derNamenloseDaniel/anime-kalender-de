@@ -17,6 +17,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ghMitLimit } from './gh-ratelimit.mjs'
 import { budgetHinweise } from './pr-kettenlog-budget.mjs'
+import { ERGEBNIS_MUSTER } from './ergebnis-muster.mjs'
 import { basisNummer, basisZeile } from './pr-pruefer-basis-offen.mjs'
 import { baueZitateDatei, zitateAusBeschreibung } from './pr-kettenlog-zitate.mjs'
 import { leseZip } from './zip-lesen.mjs'
@@ -27,7 +28,7 @@ export const LOG_PAUSE_MS = 20_000
 const FEHL_LOG = '##[error]Log nicht abrufbar:'
 export const JE_JOB_ERGEBNIS = 450
 export const ZEILE_MAX = 300
-const ERGEBNIS = /(alles in Ordnung|Prüfungen grün|: (ok|grün)\b|\b\d+ von \d+\b|\b\d+ Fehler\b|\bFEHL\b|##\[error\]|^\s*[✖✕✗]|Process completed with exit code|(^|\]|\s)start-budget: )/
+const ERGEBNIS = ERGEBNIS_MUSTER // Muster in tools/ergebnis-muster.mjs: dieselbe Quelle für den Pool, der stumme Prüfungen markiert
 // Ein Name landet in einer Textdatei, die der Prüfer liest: Steuerzeichen raus.
 const sauber = (text) => String(text).replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, 80)
 

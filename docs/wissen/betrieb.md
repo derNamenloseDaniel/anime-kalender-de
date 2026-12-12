@@ -2981,6 +2981,7 @@ Anlass: Quelle 6 der Nacht 10./11.12.2026 (Analyse N-107, Auftrag B, Aufgabe N-1
 | `tools/wissen-namen.mjs` | docs | prüft Namensbelege der Doku gegen die echte Datei |
 | `tools/wissen-npm-skripte.mjs` | docs | prüft `npm run`-Namen in Doku, Wurzel-Markdown und Agenten gegen `package.json` |
 | `tools/wissen-bezeichner.mjs` | docs | prüft Code-Namen in Backticks in `docs/wissen` gegen die versionierten Dateien außerhalb von `docs/` |
+| `tools/wissen-hook-pfade.mjs` | docs | prüft Rechner-Hook-Pfade in Doku, Wissensbaum, Regeln, Skills und `CLAUDE.md` gegen `.claude/hooks` im Repo |
 | `tools/design-kontrast.mjs` | docs | die Kontrasttabelle in der Design-Doku ist erzeugt und muss zur Quelle passen |
 | `pipeline/check-tbt-drift.ts` | docs | liest die feste Lighthouse-Tabelle unter `docs/wissen` |
 | `tools/zugangs-waechter.test.mjs` | docs | zählt die Befunde in dieser Datei gegen das Zugangsregister |

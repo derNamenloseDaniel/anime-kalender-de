@@ -13,8 +13,8 @@ import { findeStelle, normalisiereListe, parseListeText } from './mutationslaeuf
 
 export const VERRUTSCHT_PFAD = 'tools/mutationsanker-verrutscht-bekannt.json'
 
-/** Zeilen „Mutant: Datei: zeile N, Anker steht auf M“ je Anker der Liste, dessen Suchtext eindeutig gefunden wird, aber nicht auf `zeile` steht. `lies(datei)` liefert Text oder null. */
-export function verrutschteAnker(listeText, lies) {
+/** Je Anker der Liste, dessen Suchtext eindeutig gefunden wird, aber nicht auf `zeile` steht: `{ name, datei, soll, ist }`. `lies(datei)` liefert Text oder null. */
+export function verrutschteStellen(listeText, lies) {
   const roh = parseListeText(listeText) // kaputtes JSON oder ungültiger Mutant wirft: laut statt still (ankerFehler meldet es ebenfalls)
   if (Array.isArray(roh) && roh.length > 0 && roh.every(Array.isArray)) return [] // Paar-Listen gehören zu mutationsprobe.mjs, nicht zum Läufer
   const liste = normalisiereListe(roh)
@@ -24,11 +24,14 @@ export function verrutschteAnker(listeText, lies) {
       const quelle = lies(a.datei)
       if (quelle === null) continue
       const stelle = findeStelle(quelle, a)
-      if (stelle.verrutscht) zeilen.push(`„${m.name}“: ${a.datei}: zeile ${stelle.verrutscht.soll}, Anker steht auf ${stelle.verrutscht.ist}`)
+      if (stelle.verrutscht) zeilen.push({ name: m.name, datei: a.datei, soll: stelle.verrutscht.soll, ist: stelle.verrutscht.ist })
     }
   }
   return zeilen
 }
+
+/** Zeilen „Mutant: Datei: zeile N, Anker steht auf M“ je verrutschtem Anker (Stellen: `verrutschteStellen`). */
+export const verrutschteAnker = (listeText, lies) => verrutschteStellen(listeText, lies).map((v) => `„${v.name}“: ${v.datei}: zeile ${v.soll}, Anker steht auf ${v.ist}`)
 
 /** Zahl verrutschter Anker je Liste (Schlüssel: Dateiname ohne Ordner), auch 0. `lies(pfad)` liefert Listen- und Quelltext. */
 export const verrutschtJeListe = (listen, lies) => Object.fromEntries(listen.map((name) => [basename(name), verrutschteAnker(lies(name) ?? '[]', lies).length]))

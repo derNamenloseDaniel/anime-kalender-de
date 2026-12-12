@@ -83,6 +83,29 @@ try {
   rmSync(FIX, { recursive: true, force: true })
 }
 
+// --- Lesefehler: fehlende Wurzel wird übersprungen, jeder andere Fehler bricht ab (kein stilles Überspringen) ---
+const LESE = join(wurzel, `.abnahme-kopie-lese-${process.pid}`)
+const fehlercode = (f) => { try { f(); return null } catch (e) { return e.code ?? String(e) } }
+try {
+  // Glied 1/2: nur `tools` vorhanden, `pipeline` und `.github` fehlen (ENOENT) → keine Ausnahme, die vorhandene Wurzel wird gelesen
+  mkdirSync(join(LESE, 'a/tools'), { recursive: true })
+  writeFileSync(join(LESE, 'a/tools/x.mjs'), 'export const x = 1\n')
+  mkdirSync(join(LESE, 'b/tools'), { recursive: true })
+  writeFileSync(join(LESE, 'b/tools/y.mjs'), 'export const y = 2\n')
+  gleich('Lesefehler: fehlende Wurzeln pipeline und .github (ENOENT) werden übersprungen', dateien(join(LESE, 'a')), ['tools/x.mjs'])
+  gleich('Lesefehler: zweite Wurzel ohne pipeline, gleiches Ergebnis', dateien(join(LESE, 'b')), ['tools/y.mjs'])
+  // Glied 1/2: Wurzel `tools` ist eine Datei statt Ordner (ENOTDIR) → Abbruch statt Überspringen
+  mkdirSync(join(LESE, 'c'), { recursive: true })
+  writeFileSync(join(LESE, 'c/tools'), 'keine Ordner\n')
+  gleich('Lesefehler: unlesbare Wurzel (ENOTDIR) bricht ab', fehlercode(() => dateien(join(LESE, 'c'))), 'ENOTDIR')
+  // Glied 2/2: `tools` heil, aber `pipeline` ist eine Datei → ebenfalls Abbruch
+  mkdirSync(join(LESE, 'd/tools'), { recursive: true })
+  writeFileSync(join(LESE, 'd/pipeline'), 'keine Ordner\n')
+  gleich('Lesefehler: auch eine spätere unlesbare Wurzel (pipeline) bricht ab', fehlercode(() => dateien(join(LESE, 'd'))), 'ENOTDIR')
+} finally {
+  rmSync(LESE, { recursive: true, force: true })
+}
+
 // --- Echter Bestand gegen die Bekannt-Liste ---
 const bekannt = JSON.parse(readFileSync(join(wurzel, 'tools/abnahme-kopie-waechter-bekannt.json'), 'utf8'))
 const echt = urteil(findeKopien(wurzel), bekannt)

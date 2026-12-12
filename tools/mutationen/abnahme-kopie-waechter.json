@@ -50,6 +50,12 @@
     "suche": "veraltet: bekannt.filter((b) => !(b.datei in funde)).map((b) => b.datei),", "ersetze": "veraltet: bekannt.filter(() => false).map((b) => b.datei),", "tests": ["node tools/abnahme-kopie-waechter.test.mjs"] },
   { "name": "Begründung nicht verlangt (Mindestlänge 0)", "datei": "tools/abnahme-kopie-waechter.mjs", "zeile": 78,
     "suche": "b.grund.trim().length < 20", "ersetze": "b.grund.trim().length < 0", "tests": ["node tools/abnahme-kopie-waechter.test.mjs"] },
+  { "name": "Lesefehler wieder still übersprungen (alte Fehlerzeile: catch ohne Wurf)", "datei": "tools/abnahme-kopie-waechter.mjs", "zeile": 30,
+    "suche": "catch (e) { if (e.code === 'ENOENT') return; throw e }", "ersetze": "catch (e) { return }", "tests": ["node tools/abnahme-kopie-waechter.test.mjs"] },
+  { "name": "Lesefehler: auch fehlende Wurzel (ENOENT) bricht ab", "datei": "tools/abnahme-kopie-waechter.mjs", "zeile": 30,
+    "suche": "catch (e) { if (e.code === 'ENOENT') return; throw e }", "ersetze": "catch (e) { throw e }", "tests": ["node tools/abnahme-kopie-waechter.test.mjs"] },
+  { "name": "Lesefehler: jeder Fehlercode zählt als fehlende Wurzel (ENOENT-Prüfung ohne Wirkung)", "datei": "tools/abnahme-kopie-waechter.mjs", "zeile": 30,
+    "suche": "if (e.code === 'ENOENT') return; throw e", "ersetze": "if (e.code !== 'XX') return; throw e", "tests": ["node tools/abnahme-kopie-waechter.test.mjs"] },
   { "name": "Fundstelle in der Datei wird nicht gezählt (Fund nur bei mehr als einem)", "datei": "tools/abnahme-kopie-waechter.mjs", "zeile": 64,
     "suche": "if (funde.length > 0) aus[d] = funde", "ersetze": "if (funde.length > 1) aus[d] = funde", "tests": ["node tools/abnahme-kopie-waechter.test.mjs"] }
 ]

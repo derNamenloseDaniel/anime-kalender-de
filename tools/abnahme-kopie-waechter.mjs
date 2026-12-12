@@ -22,12 +22,12 @@ const MUSTER_KOPF_HEX = /Kopf\W{0,6}\[0-9a-f\]/i
 const istKommentar = (zeile) => /^\s*(\/\/|\*|\/\*|#)/.test(zeile)
 const istTest = (pfad) => /\.test\.|-test\.|\/mutationen\/|\/wissensbaum\//.test(pfad)
 
-/** Alle prüfbaren Dateien (relativ, mit `/`) unter den Wurzeln von `wurzel`; fehlt eine Wurzel, wird sie übersprungen. */
+/** Alle prüfbaren Dateien (relativ, mit `/`) unter den Wurzeln von `wurzel`; fehlt eine Wurzel (ENOENT), wird sie übersprungen, jeder andere Lesefehler bricht ab (kein stilles Überspringen). */
 export function dateien(wurzel) {
   const aus = []
   const gehe = (rel) => {
     let eintraege
-    try { eintraege = readdirSync(join(wurzel, rel), { withFileTypes: true }) } catch { return }
+    try { eintraege = readdirSync(join(wurzel, rel), { withFileTypes: true }) } catch (e) { if (e.code === 'ENOENT') return; throw e }
     for (const e of eintraege) {
       if (e.name === 'node_modules' || e.name === 'cache') continue
       const p = `${rel}/${e.name}`

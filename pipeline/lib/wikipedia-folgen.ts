@@ -111,6 +111,16 @@ function zeilenNummern(zellen: string[], zahlen: number, lauf: number): { nr: nu
 }
 
 /**
+ * Die Zeilen nach der letzten `!`-Kopfzeile im Stück vor dem ersten `|-`: steht die erste Datenzeile direkt hinter dem Kopf
+ * (ohne `|-`), ist sie hier. Ohne `!`-Zeile (Kopf aus fetten `|`-Zellen, Super Wings) bleibt es leer: Kopfzellen sind keine Daten.
+ */
+function zeilenNachKopf(anfang: string): string {
+  const zeilen = anfang.split('\n')
+  const kopf = zeilen.findLastIndex((l) => l.startsWith('!'))
+  return kopf < 0 ? '' : zeilen.slice(kopf + 1).join('\n')
+}
+
+/**
  * **Episodenlisten als Tabelle** (Detektiv Conan, 19.09.2026): je Zeile japanische und
  * deutsche Nummer, deutscher Titel, Originaltitel, Erstausstrahlung Japan und deutschsprachig.
  * Gelesen werden nur Tabellen mit einer Spalte „Deutscher Titel". Die Nummer ist die erste
@@ -127,7 +137,8 @@ export function folgenAusTabellen(text: string): WikiFolge[] {
     if (!/Deutscher Titel/i.test(koerper.split(/^\|-/m).slice(0, 3).join(''))) continue
     const lauf = laufnummerSpalte(koerper)
     const offen = new Map<number, { inhalt: string; rest: number }>()
-    for (const zeile of koerper.split(/^\|-.*$/m).slice(1)) {
+    const teile = koerper.split(/^\|-.*$/m)
+    for (const zeile of [zeilenNachKopf(teile[0]!), ...teile.slice(1)]) {
       const roh = zeile
         .split('\n')
         .filter((l) => l.startsWith('|') && !l.startsWith('|+'))

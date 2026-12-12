@@ -258,6 +258,30 @@ gleich(
   [{ nr: 1, dt: 'Eins' }],
 )
 
+// ---------- folgenAusTabellen: erste Datenzeile ohne `|-` hinter dem Kopf (N-178, Vorsorge) ----------
+gleich(
+  'Tabelle: erste Datenzeile direkt hinter dem Kopf ohne |- wird gelesen',
+  folgenAusTabellen(['{| class="wikitable"', '! Nr.', '! Deutscher Titel', '|1', '|Titel A', '|-', '|2', '|Titel B', '|}'].join('\n')),
+  [{ nr: 1, dt: 'Titel A' }, { nr: 2, dt: 'Titel B' }],
+)
+gleich(
+  'Tabelle: erste Datenzeile ohne |- mit Überschrift |+ und zwei Daten',
+  folgenAusTabellen(['{| class="wikitable"', '|+ Staffel 1', '! Nr. !! Deutscher Titel !! A !! B', '| 7 || Sieben || 1. Jan. 1999 || 2. Feb. 2000', '|-', '| 8 || Acht', '|}'].join('\n')),
+  [{ nr: 7, dt: 'Sieben', ead: '2000-02-02' }, { nr: 8, dt: 'Acht' }],
+)
+gleich(
+  'Tabelle: mit |- hinter dem Kopf bleibt es bei den zwei Folgen',
+  folgenAusTabellen(['{| class="wikitable"', '! Nr.', '! Deutscher Titel', '|-', '|1', '|Titel A', '|-', '|2', '|Titel B', '|}'].join('\n')),
+  [{ nr: 1, dt: 'Titel A' }, { nr: 2, dt: 'Titel B' }],
+)
+gleich(
+  'Tabelle: Kopf aus |-Zellen (fett) wird keine Datenzeile',
+  folgenAusTabellen(['{| class="wikitable"', "|'''Folge''' || '''Deutscher Titel'''", '|-', '|1', '|Titel A', '|}'].join('\n')),
+  [{ nr: 1, dt: 'Titel A' }],
+)
+gleich('Tabelle: nur Kopf, keine Daten, keine Folge', folgenAusTabellen(['{| class="wikitable"', '! Nr.', '! Deutscher Titel', '|}'].join('\n')), [])
+gleich('Tabelle: nur Kopf mit |+ davor, keine Folge', folgenAusTabellen(['{| class="wikitable"', '|+ Staffel 1', '! Nr. !! Deutscher Titel', '|}'].join('\n')), [])
+
 if (fehler.length) {
   console.error(`✖ ${fehler.length} Fehler:\n${fehler.map((f) => `  - ${f}`).join('\n')}`)
   process.exit(1)

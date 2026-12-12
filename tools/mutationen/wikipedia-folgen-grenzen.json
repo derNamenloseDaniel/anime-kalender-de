@@ -503,7 +503,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "/^\\{\\|/m",
     "ersetze": "/\\{\\|/m",
-    "zeile": 125
+    "zeile": 135
    }
   ],
   "tests": [
@@ -517,7 +517,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": ".slice(1)",
     "ersetze": ".slice(0)",
-    "zeile": 125
+    "zeile": 135
    }
   ],
   "tests": [
@@ -531,7 +531,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "tabelle.split(/^\\|\\}/m)[0]!",
     "ersetze": "tabelle",
-    "zeile": 126
+    "zeile": 136
    }
   ],
   "tests": [
@@ -545,7 +545,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "!/Deutscher Titel/i.test(koerper.split(/^\\|-/m).slice(0, 3).join(''))",
     "ersetze": "false",
-    "zeile": 127
+    "zeile": 137
    }
   ],
   "tests": [
@@ -559,7 +559,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "/Deutscher Titel/i",
     "ersetze": "/Deutscher Titel/",
-    "zeile": 127
+    "zeile": 137
    }
   ],
   "tests": [
@@ -573,7 +573,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "slice(0, 3)",
     "ersetze": "slice(0, 2)",
-    "zeile": 127
+    "zeile": 137
    }
   ],
   "tests": [
@@ -587,7 +587,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "slice(0, 3)",
     "ersetze": "slice(0, 4)",
-    "zeile": 127
+    "zeile": 137
    }
   ],
   "tests": [
@@ -601,7 +601,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": " && !l.startsWith('|+')",
     "ersetze": "",
-    "zeile": 133
+    "zeile": 144
    }
   ],
   "tests": [
@@ -615,7 +615,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "l.startsWith('|') && ",
     "ersetze": "",
-    "zeile": 133
+    "zeile": 144
    }
   ],
   "tests": [
@@ -629,7 +629,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "split('||')",
     "ersetze": "split('|||')",
-    "zeile": 134
+    "zeile": 145
    }
   ],
   "tests": [
@@ -643,7 +643,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "<= 0",
     "ersetze": "< 0",
-    "zeile": 140
+    "zeile": 151
    }
   ],
   "tests": [
@@ -657,7 +657,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "if (--o.rest <= 0) offen.delete(zellen.length)",
     "ersetze": "--o.rest",
-    "zeile": 140
+    "zeile": 151
    }
   ],
   "tests": [
@@ -671,7 +671,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "zellen.push(o.inhalt)",
     "ersetze": "zellen.push('')",
-    "zeile": 141
+    "zeile": 152
    }
   ],
   "tests": [
@@ -699,7 +699,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "/rowspan\\s*=\\s*\"?(\\d+)/i",
     "ersetze": "/rowspan\\s*=\\s*\"?(\\d+)/",
-    "zeile": 147
+    "zeile": 158
    }
   ],
   "tests": [
@@ -713,7 +713,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "\"?(\\d+)",
     "ersetze": "\"(\\d+)",
-    "zeile": 147
+    "zeile": 158
    }
   ],
   "tests": [
@@ -727,7 +727,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "spannt > 1",
     "ersetze": "spannt > 0",
-    "zeile": 148
+    "zeile": 159
    }
   ],
   "tests": [
@@ -741,7 +741,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "spannt > 1",
     "ersetze": "spannt > 2",
-    "zeile": 148
+    "zeile": 159
    }
   ],
   "tests": [
@@ -755,7 +755,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "rest: spannt - 1",
     "ersetze": "rest: spannt",
-    "zeile": 148
+    "zeile": 159
    }
   ],
   "tests": [
@@ -769,7 +769,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "uebernehmen()",
     "ersetze": "void 0",
-    "zeile": 151
+    "zeile": 162
    }
   ],
   "tests": [
@@ -783,7 +783,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "findIndex",
     "ersetze": "findLastIndex",
-    "zeile": 152
+    "zeile": 163
    }
   ],
   "tests": [
@@ -797,7 +797,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "zahlen < 1",
     "ersetze": "zahlen < 0",
-    "zeile": 153
+    "zeile": 164
    }
   ],
   "tests": [
@@ -811,7 +811,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "zahlen < 1",
     "ersetze": "zahlen < 2",
-    "zeile": 153
+    "zeile": 164
    }
   ],
   "tests": [
@@ -825,7 +825,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "zellen[zahlen]!",
     "ersetze": "zellen[zahlen + 1]!",
-    "zeile": 155
+    "zeile": 166
    }
   ],
   "tests": [
@@ -839,7 +839,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": ".filter((d): d is string => Boolean(d))",
     "ersetze": "",
-    "zeile": 156
+    "zeile": 167
    }
   ],
   "tests": [
@@ -853,7 +853,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "if (!dt || !nummern) continue",
     "ersetze": "if (!nummern) continue",
-    "zeile": 157
+    "zeile": 168
    }
   ],
   "tests": [
@@ -909,7 +909,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "daten.length >= 2",
     "ersetze": "daten.length >= 1",
-    "zeile": 158
+    "zeile": 169
    }
   ],
   "tests": [
@@ -923,7 +923,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "daten.length >= 2",
     "ersetze": "daten.length >= 3",
-    "zeile": 158
+    "zeile": 169
    }
   ],
   "tests": [
@@ -937,7 +937,7 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "daten.at(-1)!",
     "ersetze": "daten[0]!",
-    "zeile": 158
+    "zeile": 169
    }
   ],
   "tests": [
@@ -951,13 +951,83 @@
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "const aus: WikiFolge[] = []",
     "ersetze": "const aus: WikiFolge[] = []; const offen = new Map<number, { inhalt: string; rest: number }>()",
-    "zeile": 124
+    "zeile": 134
    },
    {
     "datei": "pipeline/lib/wikipedia-folgen.ts",
     "suche": "const offen = new Map<number, { inhalt: string; rest: number }>()",
     "ersetze": "void 0",
-    "zeile": 129
+    "zeile": 139
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 141: erste Datenzeile hinter dem Kopf wird wieder verworfen (alte Fehlerzeile)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "[zeilenNachKopf(teile[0]!), ...teile.slice(1)]",
+    "ersetze": "teile.slice(1)",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Tabelle 141: zweite Zeile nach |- fällt weg",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "...teile.slice(1)",
+    "ersetze": "...teile.slice(2)",
+    "zeile": 141
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Kopf 120: erste Datenzeile nie gelesen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "return kopf < 0 ? '' : zeilen.slice(kopf + 1).join('\\n')",
+    "ersetze": "return ''",
+    "zeile": 120
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Kopf 120: erste Datenzeile um eine Zeile verschoben",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "zeilen.slice(kopf + 1)",
+    "ersetze": "zeilen.slice(kopf + 2)",
+    "zeile": 120
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wikipedia-folgen-grenzen.ts"
+  ]
+ },
+ {
+  "name": "Kopf 119: Kopfzeile ist die erste Zeile mit |",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wikipedia-folgen.ts",
+    "suche": "l.startsWith('!')",
+    "ersetze": "l.startsWith('|')",
+    "zeile": 119
    }
   ],
   "tests": [

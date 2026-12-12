@@ -1,3 +1,4 @@
+const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 /**
  * Alarm „Nachtprüfung rot“ (`nachtAlarmZeile`, `nachtText` in tools/bestand-rot-alarm.mjs, 18.11.2026): Die Nachtprüfung (nacht-pruefung.yml) ist das Netz unter den aus der PR-Kette
  * verschobenen Prüfungen. Dieser Test bleibt in der PR-Kette (anders als tools/bestand-rot-alarm.test.mjs, das nachts läuft). Fälle: Grenze 26 h genau und eine Sekunde mehr,
@@ -92,7 +93,7 @@ try {
   writeFileSync(join(synchro, 'katalog.json'), '{"serien":[]}')
   writeFileSync(join(synchro, 'releases.json'), '[]')
   const fahre = (laeufe) =>
-    spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
+    spawnSync(process.execPath, ['--import', stub(laeufe), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
       windowsHide: true,

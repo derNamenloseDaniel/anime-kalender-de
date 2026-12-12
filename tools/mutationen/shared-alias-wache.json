@@ -1,0 +1,16 @@
+[
+  { "name": "Kontrolle: unmutiert", "aenderungen": [], "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:11 Endung .mjs entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 11, "suche": "ts|tsx|mts|cts|js|mjs|cjs", "ersetze": "ts|tsx|mts|cts|js|cjs", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:11 Endung .ts entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 11, "suche": "(ts|tsx|", "ersetze": "(tsx|", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:12 from-Zweig entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 12, "suche": "\\bfrom\\s*|", "ersetze": "", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:12 dynamischer import() entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 12, "suche": "\\bimport\\s*\\(\\s*|", "ersetze": "", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:12 Seiteneffekt-import entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 12, "suche": "\\bimport\\s+|", "ersetze": "", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:12 require() entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 12, "suche": "|\\brequire\\s*\\(\\s*", "ersetze": "", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:12 Alias nur @shared (ohne Schrägstrich)", "datei": "tools/shared-alias-wache.mjs", "zeile": 12, "suche": "@shared\\/", "ersetze": "@shared", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:18 Unterordner nicht durchsucht", "datei": "tools/shared-alias-wache.mjs", "zeile": 18, "suche": "if (e.isDirectory()) liste.push(...dateien(pfad))", "ersetze": "if (e.isDirectory()) continue", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:19 Endungsfilter entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 19, "suche": "else if (ENDUNGEN.test(e.name))", "ersetze": "else", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:32 Kommentarzeilen zählen mit", "datei": "tools/shared-alias-wache.mjs", "zeile": 32, "suche": "if (/^\\s*(\\/\\/|\\*|\\/\\*)/.test(text)) return", "ersetze": "", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:33 Zeilennummer um 1 zu klein", "datei": "tools/shared-alias-wache.mjs", "zeile": 33, "suche": "zeile: i + 1", "ersetze": "zeile: i", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:36 Sortierung nach Datei umgekehrt", "datei": "tools/shared-alias-wache.mjs", "zeile": 36, "suche": "a.datei < b.datei ? -1 : a.datei > b.datei ? 1 : 0", "ersetze": "a.datei < b.datei ? 1 : a.datei > b.datei ? -1 : 0", "tests": ["node tools/shared-alias-wache.test.mjs"] },
+  { "name": "shared-alias-wache.mjs:42 Exit bei Fund entfällt", "datei": "tools/shared-alias-wache.mjs", "zeile": 42, "suche": "if (funde.length) process.exit(1)", "ersetze": "", "tests": ["node tools/shared-alias-wache.test.mjs"] }
+]

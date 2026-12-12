@@ -11,20 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:tokyo-revengers-s3-disneyplus@2026-12-04@anime-kalender-de
-DTSTAMP:20261211T191850Z
-DTSTART:20261204T170000Z
-DTEND:20261204T173000Z
-SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 10/13
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nGesch
- ätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus ode
- r Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15957
- /
-CATEGORIES:Disney+
-END:VEVENT
-BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-11@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T132257Z
 DTSTART:20261211T170000Z
 DTEND:20261211T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 11/13
@@ -36,7 +24,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-18@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T132257Z
 DTSTART:20261218T170000Z
 DTEND:20261218T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 12/13
@@ -48,7 +36,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-25@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T132257Z
 DTSTART:20261225T170000Z
 DTEND:20261225T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 13/13

@@ -5,6 +5,8 @@
  * Prüfstufen-Kommentare tragen keines. Ohne Prüfer-Kommentar (Stufe 0) gibt es keine Sperre. Ein Urteil „ok“ für einen anderen als den jetzigen Kopf zählt nur,
  * wenn sein eigener Diff gleich ist (`gleich`, pr-eigener-diff.mjs; 21.11.2026: reiner main-Nachzug kostet keine neue Freigabe).
  */
+import { abnahmeFrei, kommentareAusPrView } from './abnahme-freigabe.mjs'
+
 export const AENDERN = ['ändern', 'aendern']
 export const FREI = ['ok', 'freigegeben', 'freigeben']
 const DIRIGENT_ENTSCHEIDET = 'Dirigent entscheidet'
@@ -50,6 +52,8 @@ function wiederholtOffen(u, vorher, kopf, gleich) {
 /** null = frei; sonst die Meldung samt Zeiten. `comments` und `commits` wie von `gh pr view --json comments,commits`, `gleich` siehe `geltendeUrteile`. */
 export function prueferSperre(comments = [], commits = [], gleich = () => false) {
   const kopf = commits.length === 0 ? '' : commits[commits.length - 1].oid
+  // Abnahme des Inhabers zu genau diesem Kopf gibt frei, wie beim Nacht-Merger (eine Regel: abnahme-freigabe.mjs; N-148, Anlass PR 6566)
+  if (abnahmeFrei(kommentareAusPrView(comments), kopf)) return null
   const urteile = geltendeUrteile(comments, kopf, gleich)
   const letztes = urteile[urteile.length - 1]
   if (letztes === undefined || !AENDERN.includes(letztes.wort)) return null

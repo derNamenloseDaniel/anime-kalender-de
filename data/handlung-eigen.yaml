@@ -1640,3 +1640,91 @@
       url: https://de.wikipedia.org/wiki/Girls_und_Panzer
     - name: AniList
       url: https://anilist.co/anime/202390
+
+- id: 10016095 # Hyperventilation (2017, ONA, sehr kurze Folgen; Folgenzahl: anime2you 6, TMDB 7 — im Text nicht genannt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Koreanische Animationsserie von 2017 aus sehr kurzen Folgen, nach einem Boys-Love-Manhwa; in Deutschland bei Altraverse lizenziert. Der schüchterne Myeongyi ist heimlich in seinen früheren Mitschüler Seonho verliebt und geht zu einem Klassentreffen, um ihn wiederzusehen. Als er draußen eine Zigarette rauchen will, kommt Seonho ihm nach. Romantisches Drama.
+  quellen:
+    - name: Anime2You
+      url: https://www.anime2you.de/news/435260/hyperventilation-erhaelt-disc-release-bei-altraverse/
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/137478
+
+- id: 87488 # Fate/Kaleid Liner Prisma Illya 3rei!! Mini-Episoden (2016, Special; Text beschreibt die Reihe, Zahl der Mini-Episoden nur bei Anime2You)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Kurze Zusatzfolgen zur vierten Staffel „Fate/kaleid liner Prisma Illya 3rei!!“ (Silver Link, 2016), die der deutschen Disc-Ausgabe beiliegen. Die Reihe erzählt von der Schülerin Illyasviel von Einzbern, die zum Magical Girl wird, als ihr der magische Zauberstab Ruby einen Vertrag anbietet.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Fate/kaleid_liner_Prisma_Illya
+    - name: Anime2You
+      url: https://www.anime2you.de/news/585711/fate-kaleid-staffel-3-und-4-disc-termin/
+
+- id: 177166 # Bakugan (2023, ONA, 26 Folgen; Neuauflage der Reihe, Netflix-Start 2023)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Neue Kinderserie der Bakugan-Reihe aus dem Jahr 2023 mit 26 Folgen, bei Netflix gestartet. In der Vestroia-Galaxie leben auf sechs Planeten verschiedene Bakugan-Arten, die ständig Krieg gegeneinander führen. Durch Versuchswaffen gelangen sie auf die Erde, wo Menschen sie aufnehmen. Als Jugendliche Partnerschaften mit ihnen eingehen, wachsen die Bakugan zu riesiger Größe und beunruhigen die Welt.
+  quellen:
+    - name: Anime2You
+      url: https://www.anime2you.de/news/725651/toggo-zeigt-neuen-bakugan-anime/
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/233783-bakugan
+
+- id: 188067 # Titipo Titipo 2 (2019, TV-Kurzfolgen, 26 Folgen; zweite Staffel)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel (2019, 26 Folgen) der südkoreanischen Kinder-Animationsserie „Titipo Titipo“ von Iconix Entertainment, im Original beim Sender EBS gelaufen. Im Mittelpunkt steht die kleine rote Diesellok Titipo, die den Bewohnern von Train Village beweisen will, dass sie sicher und zuverlässig für sie fahren kann.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Titipo_Titipo
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/87858
+
+- id: 188055 # Tayo: Der kleine Bus 2 (2011, TV-Kurzfolgen, 26 Folgen; zweite Staffel)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel (2011, 26 Folgen) der südkoreanischen Computeranimations-Kinderserie „Tayo, der kleine Bus“ von Iconix Entertainment und dem Sender EBS. Im Mittelpunkt stehen die kleinen Busse Tayo, Rogi, Lani und Gani, die im Alltag einer Stadt unterwegs sind. In dieser Staffel spielt unter anderem eine zweiteilige Weltraumreise von Tayo, Rogi spielt Detektiv, und im Winter fällt der erste Schnee.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/List_of_Tayo_the_Little_Bus_episodes
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/45039-tayo-the-little-bus/season/2
+
+- id: 188056 # Tayo: Der kleine Bus 3 (2014, TV-Kurzfolgen, 26 Folgen; dritte Staffel)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Dritte Staffel (2014, 26 Folgen) der südkoreanischen Computeranimations-Kinderserie „Tayo, der kleine Bus“ von Iconix Entertainment und dem Sender EBS. Im Mittelpunkt stehen die kleinen Busse Tayo, Rogi, Lani und Gani. Neu dabei ist gleich zu Beginn Heart, ein junges Auto-Mädchen mit frischem Führerschein. Außerdem gibt es unter anderem ein zweiteiliges Abenteuer zur Verteidigung der Erde und eine Weihnachtsfolge.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/List_of_Tayo_the_Little_Bus_episodes
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/45039-tayo-the-little-bus/season/3
+
+- id: 188058 # Tayo: Der kleine Bus 4 (2016, TV-Kurzfolgen, 26 Folgen; vierte Staffel)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Vierte Staffel (2016, 26 Folgen) der südkoreanischen Computeranimations-Kinderserie „Tayo, der kleine Bus“ von Iconix Entertainment und dem Sender EBS. Im Mittelpunkt stehen die kleinen Busse Tayo, Rogi, Lani und Gani. Gleich die erste Folge stellt den neuen Bus Peanut vor; später gibt es unter anderem ein neues Notfallzentrum.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/List_of_Tayo_the_Little_Bus_episodes
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/45039-tayo-the-little-bus/season/4
+
+- id: 188059 # Tayo: Der kleine Bus 5 (2018, TV-Kurzfolgen, 26 Folgen; fünfte Staffel)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fünfte Staffel (ab 2018, 26 Folgen) der südkoreanischen Computeranimations-Kinderserie „Tayo, der kleine Bus“ von Iconix Entertainment und dem Sender EBS. Im Mittelpunkt stehen weiterhin die kleinen Busse Tayo, Rogi, Lani und Gani, die in einer Stadt Alltag und kleine Abenteuer erleben.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Tayo_the_Little_Bus
+    - name: TMDB
+      url: https://www.themoviedb.org/tv/45039-tayo-the-little-bus/season/5

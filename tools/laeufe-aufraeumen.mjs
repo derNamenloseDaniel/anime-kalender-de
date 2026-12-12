@@ -42,6 +42,8 @@ import { zugHaltZeilen } from './zug-halt.mjs'
 import { zugFrachtZeilen } from './zug-fracht.mjs'
 import { weichWache } from './wache-weicher-schritt.mjs'
 import { serienWache } from './wache-weicher-serie.mjs'
+import { waechterAlarmZeilen } from './waechter-alarm-zeilen.mjs'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -126,6 +128,12 @@ function wurzel() {
   return i >= 0 ? args[i + 1] : fileURLToPath(new URL('..', import.meta.url))
 }
 
+/** `--waechter-alarme <datei>` (Test): die Antwort des Endpunkts `/waechter-alarme` aus einer Datei statt aus dem Netz; sonst der echte Abruf. */
+function waechterAbruf() {
+  const i = args.indexOf('--waechter-alarme')
+  return i >= 0 ? async () => new Response(readFileSync(args[i + 1], 'utf8')) : fetch
+}
+
 /** `--weich-speicher <datei>` (Test) oder eine Datei im Temp-Ordner: nur Zwischenspeicher, kein Repo-Inhalt. */
 function weichSpeicher() {
   const i = args.indexOf('--weich-speicher')
@@ -152,6 +160,9 @@ async function main() {
   // abgelaufene Frist verwirft die schon eingetroffene Antwort („Wartezeit nicht lesbar: timeout“, 09.11.2026).
   // Ein hängender Server verzögert die ALARM-Zeilen dafür um höchstens 30 s; die Zeilen selbst erscheinen weiter nach allen Alarmen.
   const synchroZeilen = await synchroWartezeitZeilen(holeSynchroJson, Date.now())
+  // Alarme der Worker-Wächter (seit 12.12.2026 statt Mail an Daniel, worker/src/waechter-alarm.ts); ein nicht lesbarer Endpunkt ist selbst eine ALARM-Zeile.
+  const waechterZeilen = await waechterAlarmZeilen(waechterAbruf(), new URL('/waechter-alarme', WORKER).href)
+  for (const zeile of waechterZeilen) console.log(zeile)
   meldeRoteSammlerPrs()
   meldeLiegt((a) => gh(...a), git, console.log, Date.now())
   await stillstandMelden()
@@ -175,7 +186,7 @@ async function main() {
     await laeufePruefen(erledigt)
   } finally {
     for (const zeile of synchroZeilen) console.log(zeile)
-    for (const zeile of wacheZeilen([...rotZeilen, ...haltZeilen, ...frachtZeilen, ...synchroZeilen], quellenZeilen)) console.log(zeile)
+    for (const zeile of wacheZeilen([...rotZeilen, ...haltZeilen, ...frachtZeilen, ...synchroZeilen, ...waechterZeilen], quellenZeilen)) console.log(zeile)
   }
 }
 

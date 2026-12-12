@@ -8,9 +8,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { spawnSync } from 'node:child_process'
-import { angehobeneListen, basisImOrdner } from './ratsche-basis.mjs'
-import { leseZugAktiv } from './zug-aktiv.mjs'
+import { angehobeneListen, basisImOrdner, basisRefImOrdner } from './ratsche-basis.mjs'
 import { findeStelle, normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
 
 export const VERRUTSCHT_PFAD = 'tools/mutationsanker-verrutscht-bekannt.json'
@@ -45,20 +43,6 @@ export function zeilenRatscheRot(ist, eigen, basis) {
   return basis ? [...ueber, ...angehobeneListen(eigen, basis)] : ueber
 }
 
-/**
- * Basis-Ref der Ratsche außerhalb des PR-Ereignisses (dort gilt der erste Elternteil des Merge-Commits). Ein Argument gewinnt; sonst origin/zug,
- * wenn der Sammelzug aktiv ist und der Kopf von zug abstammt (Merge-Basis mit zug liegt hinter der mit main), sonst origin/main.
- * `git(args)` liefert die getrimmte Ausgabe oder null bei Fehler (gleiche Regel wie `basisWaehlen` in tools/merge-verlust-probe.mjs).
- */
-export function basisRefWaehlen(argument, kopf, zugAktiv, git) {
-  if (argument) return { ref: argument, grund: 'Argument' }
-  if (!zugAktiv) return { ref: 'origin/main', grund: 'Standard, Sammelzug aus' }
-  const mbZug = git(['merge-base', 'origin/zug', kopf])
-  const mbMain = git(['merge-base', 'origin/main', kopf])
-  if (mbZug && mbMain && mbZug !== mbMain && git(['merge-base', '--is-ancestor', mbMain, mbZug]) !== null) return { ref: 'origin/zug', grund: 'Kopf stammt von zug' }
-  return { ref: 'origin/main', grund: 'Standard, Kopf stammt nicht von zug' }
-}
-
 /** Bestand eines Repo-Ordners: Ist je Liste, eigene Datei, Basis (samt gewähltem Ref und Grund) und die roten Zeilen. `optionen`: `argument` (Basis-Ref), `kopf` (Standard HEAD). */
 export function verrutschtBestand(wurzel, env = process.env, optionen = {}) {
   const eigen = JSON.parse(readFileSync(join(wurzel, VERRUTSCHT_PFAD), 'utf8'))
@@ -66,12 +50,7 @@ export function verrutschtBestand(wurzel, env = process.env, optionen = {}) {
   const lies = (pfad) => (existsSync(join(wurzel, pfad)) ? readFileSync(join(wurzel, pfad), 'utf8') : null)
   const namen = readdirSync(ordner).filter((n) => n.endsWith('.json'))
   const ist = verrutschtJeListe(namen.map((n) => `tools/mutationen/${n}`), lies)
-  const gitAus = (args) => {
-    const r = spawnSync('git', args, { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true })
-    return r.error || r.status !== 0 ? null : r.stdout.trim()
-  }
-  const zugAktiv = leseZugAktiv(join(wurzel, 'tools', 'zug-aktiv.json'))
-  const gewaehlt = basisRefWaehlen(optionen.argument, optionen.kopf ?? 'HEAD', zugAktiv, gitAus)
+  const gewaehlt = basisRefImOrdner(wurzel, optionen)
   const basis = basisImOrdner(wurzel, env, VERRUTSCHT_PFAD, gewaehlt.ref)
   return { eigen, ist, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: zeilenRatscheRot(ist, eigen, basis) }
 }

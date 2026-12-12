@@ -8,6 +8,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { ohneTestsEintrag, ratscheLuecken } from './mutationsanker.mjs'
 import { ladeBasis } from './pr-basis.mjs'
+import { leseZugAktiv } from './zug-aktiv.mjs'
 
 export const BEKANNT_PFAD = 'tools/mutationen-ohne-tests-bekannt.json'
 const FRIST_MS = 60000
@@ -58,6 +59,32 @@ export const basisImOrdner = (cwd, env = process.env, pfad = BEKANNT_PFAD, ref =
         () => leseVonMain(() => git(['show', `${ref}:${pfad}`], cwd)),
         () => holeZweig(cwd, ref),
       )
+
+/**
+ * Basis-Ref der Ratsche außerhalb des PR-Ereignisses (dort gilt der erste Elternteil des Merge-Commits). Ein Argument gewinnt; sonst origin/zug,
+ * wenn der Sammelzug aktiv ist und der Kopf von zug abstammt (Merge-Basis mit zug liegt hinter der mit main), sonst origin/main.
+ * `git(args)` liefert die getrimmte Ausgabe oder null bei Fehler (gleiche Regel wie `basisWaehlen` in tools/merge-verlust-probe.mjs).
+ */
+export function basisRefWaehlen(argument, kopf, zugAktiv, git) {
+  if (argument) return { ref: argument, grund: 'Argument' }
+  if (!zugAktiv) return { ref: 'origin/main', grund: 'Standard, Sammelzug aus' }
+  const mbZug = git(['merge-base', 'origin/zug', kopf])
+  const mbMain = git(['merge-base', 'origin/main', kopf])
+  if (mbZug && mbMain && mbZug !== mbMain && git(['merge-base', '--is-ancestor', mbMain, mbZug]) !== null) return { ref: 'origin/zug', grund: 'Kopf stammt von zug' }
+  return { ref: 'origin/main', grund: 'Standard, Kopf stammt nicht von zug' }
+}
+
+/** `basisRefWaehlen` im Git-Ordner `wurzel`: liest den Schalter tools/zug-aktiv.json und fragt git (Fehler = null). `optionen`: `argument` (Basis-Ref), `kopf` (Standard HEAD). */
+export function basisRefImOrdner(wurzel, optionen = {}) {
+  const gitAus = (args) => {
+    try {
+      return git(args, wurzel).trim()
+    } catch {
+      return null
+    }
+  }
+  return basisRefWaehlen(optionen.argument, optionen.kopf ?? 'HEAD', leseZugAktiv(join(wurzel, 'tools', 'zug-aktiv.json')), gitAus)
+}
 
 /** Holt `origin/<zweig>` flach nach; andere Refs (Hash, HEAD~3) gibt es lokal oder nie. */
 function holeZweig(cwd, ref) {

@@ -4,7 +4,7 @@
  * nachgebaut, damit die Prüfung nicht von `public/data` abhängt. Gegenproben: ähnlicher, aber anderer Titel bleibt unzugeordnet.
  */
 import type { Title } from '../shared/types.ts'
-import { ohneProduktzusatz } from './lib/anime2you-produktzusatz.ts'
+import { bandImSatz, ohneProduktzusatz, volNummer } from './lib/anime2you-produktzusatz.ts'
 import { uebernahmeAus } from './lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 
@@ -92,6 +92,18 @@ const saison2 = lauf([disc('Sakamoto Days – Staffel 2 (Komplettbox)', '2027-03
 pruefe('Sakamoto Days – Staffel 2: der Titel trägt keine 2, also ohneTeil statt Termin an Staffel 1', saison2.releases.length === 0 && saison2.verluste[0]?.grund === 'ohneTeil', saison2.gezaehlt)
 const aehnlich = lauf([disc('Horimiya: The Missing Pieces – Vol. 1 (Limited Edition)', '2027-02-05')])
 pruefe('ähnlicher Titel („Horimiya: The Missing Pieces“) bleibt unzugeordnet', aehnlich.releases.length === 0 && aehnlich.verluste[0]?.grund === 'ohneTitel', aehnlich.gezaehlt)
+
+console.log('\nBand: „Vol. N“ im Namen, „das erste Volume“ im Satz (N-169)')
+pruefe('Vol. 2 hinter dem Titel', volNummer('Bocchi the Rock! – Vol. 2 (Limited Edition)') === 2)
+pruefe('Vol.3 ohne Leerzeichen', volNummer('Clevatess Vol.3') === 3)
+pruefe('Gegenprobe: ohne Band (Box 5, Komplettbox) kein Band', volNummer('Dragon Ball Z – Box 5') === undefined && volNummer('Eureka Seven (Komplettbox)') === undefined)
+pruefe('Gegenprobe: „Volume“ als Wortteil („Volumen“) ist kein Band', volNummer('Volumen 3') === undefined)
+pruefe('Satz: „Das erste Volume von …“ = 1', bandImSatz('Das erste Volume von »Yamada-kun« erscheint am 6. November.') === 1)
+pruefe('Satz: „das zweite Volume“ = 2, „dritte“ = 3', bandImSatz('Darauf folgt das zweite Volume der Filmkollektion.') === 2 && bandImSatz('Das dritte Volume kommt im Januar.') === 3)
+pruefe('Satz: „Vol. 4“ = 4', bandImSatz('Bocchi the Rock! Vol. 4 erscheint im Februar.') === 4)
+pruefe('Satz mit zwei verschiedenen Bänden: kein Band', bandImSatz('Das erste Volume erscheint am 6. November, das zweite Volume folgt.') === undefined)
+pruefe('Satz mit demselben Band zweimal: dieser Band', bandImSatz('Das erste Volume (Vol. 1) erscheint am 6. November.') === 1)
+pruefe('Satz ohne Band („zwei Volumes“): kein Band', bandImSatz('Die Gesamtausgabe enthält alle zwölf Episoden in zwei Volumes mit Sammelschuber.') === undefined)
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

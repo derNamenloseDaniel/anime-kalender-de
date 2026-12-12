@@ -30,12 +30,16 @@
  * tools/), geht nur `namen` (Quelle per `ts.createSourceFile`, ohne Typprüfer); `abschnitt` und `jsx`
  * brechen dort mit Hinweis ab. Importeure werden syntaktisch umgeschrieben, Namensraum-Importe gewarnt.
  *
+ * Nach `namen` zählt es die verrutschten Mutationsanker (tools/mutationen/*.json unter dem aktuellen Ordner) vor und nach dem Lauf, meldet die
+ * neuen mit dem passenden Nachzieh-Befehl und endet dann mit Exit 1 (tools/modul-umzug-anker.mjs); umgeschrieben wird nichts.
+ *
  * Danach entfernt es unbenutzte Importe (TypeScript „Organize Imports", nur Entfernen) — der
  * Aufrufer prüft mit `npm run typecheck` und dem passenden Vergleich (Skill `zerlegen`).
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import ts from 'typescript'
+import { mitAnkerPruefung } from './modul-umzug-anker.mjs'
 
 const [modus, ...args] = process.argv.slice(2)
 const OPTIONEN = {
@@ -673,7 +677,7 @@ function verschiebeJsx(quellPfad, von, bis, zielPfad, name) {
   console.log(`  Props: ${namen.join(', ') || '—'}`)
 }
 
-if (modus === 'namen' && args.length === 3) verschiebeNamen(resolve(args[0]), resolve(args[1]), args[2].split(','))
+if (modus === 'namen' && args.length === 3) process.exitCode = mitAnkerPruefung(process.cwd(), () => verschiebeNamen(resolve(args[0]), resolve(args[1]), args[2].split(',')))
 else if (modus === 'abschnitt' && args.length === 5)
   verschiebeAbschnitt(resolve(args[0]), Number(args[1]), Number(args[2]), resolve(args[3]), args[4])
 else if (modus === 'jsx' && args.length === 5)

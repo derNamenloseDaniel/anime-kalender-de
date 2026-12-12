@@ -925,7 +925,7 @@ Tageskontingent von fünf — die Unterabfrage hat den Ausfall nur vorgezogen.
 **Was den Takt billig macht, ist nicht ein Index, sondern dass niemand zweimal
 dasselbe liest.** Die Antwort ist für alle Fragenden dieselbe und ändert sich
 nur, wenn jemand schreibt. Sie liegt seit dem 01.09.2026 im Cache der Edge
-(`ausCache` in `worker/src/index.ts`) und wird bei jedem Schreibzugriff
+(`ausCacheFuer` in `worker/src/cache-kurz.ts`) und wird bei jedem Schreibzugriff
 verworfen: 331.000 Zeilen am Tag statt 9,9 Millionen, **ohne** dass eine Meldung
 später sichtbar wird.
 
@@ -2946,6 +2946,7 @@ Anlass: Nachtbericht 07.12.2026 (Kommentar 7478509675 an Issue 4420). 11 abgenom
 Anlass: In PR 6420 lud ein Mutant die Live-Seite (`route.continue()` in `ausDistLiefern`), der Proxy blockte 20 Bildabrufe; in PR 6423 schrieben Mutanten mit veränderter Pfad-Wurzel in die echte `data/cr-vorschlaege.json`.
 - **Tempo-Messungen mit `--dist`:** `tools/tempo-kern.mjs` `ausDistLiefern` bricht Anfragen unter der Live-Adresse, die der Build nicht hat (Datei fehlt oder Pfad ohne Endung), mit `route.abort()` ab und zählt sie; `filter-tempo`, `handy-tempo`, `leerlauf-tempo` und `bereich-auge-messen` melden „Fehlend im Build (abgebrochen, nicht ins Netz): N“ und enden bei N > 0 mit Exit 1. Cover und andere Fremdhosts liegen nicht unter der Live-Adresse und sind davon nicht berührt (sie gehen weiter ins Netz; `ladezeiten-lauf.mjs` ersetzt sie selbst). Test: `tools/dist-weiche.test.mjs` (je Werkzeug gegen einen Wegwerf-Build), Mutanten `tools/mutationen/mutanten-ohne-netz-und-daten.json`.
 - **Datenwache des Läufers:** `tools/mutationslaeufer.mjs` vergleicht nach jedem Mutanten `git status` von `data/` mit dem Stand davor (nur wenn `--cwd` ein git-Arbeitsverzeichnis ist), setzt neue oder geänderte Pfade zurück (nie ganz `data/`; schon vorher geänderte Dateien auf ihre Bytes von vorher) und meldet sie als Fehler des Laufs: Zeile „schreibt in data/: …“, Schlusszeile „N schreiben in data/ (Fehler des Laufs)“, Exit 1. Gewählt statt einer Wegwerf-Wurzel je Testlauf, weil sie für jede Liste ohne Eingriff in die Tests wirkt.
+- **Maschinenlesbares Ergebnis des Läufers (N-121, 11.12.2026):** `tools/mutationslaeufer.mjs <liste> … --json <datei>` schreibt zusätzlich eine JSON-Liste, je Mutant `{ name, datei, zeile, ergebnis, kontrolle, faengt, detail, dauerMs }` (`ergebnis` = Urteil des Läufers: `rot`, `GRÜN` = überlebt, `nicht gefunden`, `mehrdeutig`, `wirkungslos`, `unbrauchbar`; `faengt` = der erste rote Testbefehl, `[]` bei Überlebenden). Für `tests`-Einträge aus dem Lauf lesen, nie aus der gekürzten Tabelle (Namen mit `||` brechen sie); Test `tools/mutationslaeufer-json.test.mjs`.
 
 ## Zweige aufräumen: Wochenlauf und Löschen nach der Abgabe (10.12.2026, E158)
 
@@ -2957,6 +2958,56 @@ Anlass: Daniel entschied am 10.12.2026 („E158 ja - permanent lösen“), alte 
 - **Wiederherstellen:** Zweigname und Kopf-sha stehen in der Summary und in `loeschliste.json` im Artefakt (90 Tage): `gh api -X POST repos/<repo>/git/refs -f ref=refs/heads/<zweig> -f sha=<kopf-sha>`. Die Commit-Objekte bleiben auf GitHub: PR-Köpfe dauerhaft unter `refs/pull/<n>/head`, Zweige ohne PR bis zur GitHub-Aufräumung (Wochen; sicher nur über das Artefakt innerhalb der ersten Wochen).
 - **Messung am 10.12.2026 (Basis origin/zug, Zweigliste per `git ls-remote`, Commit-Zeiten per Fetch, PRs der letzten 300 über REST):** von den 216 Zweigen würde ein erster Lauf 143 löschen (b 119, c 24, a 0): `prtext/*` 119 von 121 (zwei sind jünger als 2 Tage), `bilder/*` 14, `daten/*` 4, `fix/*` 3, je 1 `wip/*`, `belege/*`, `docs/*`. Regel a trifft nichts, weil die einmalige Räumung schon alle geschlossenen PR-Köpfe nahm. Bleiben: 54 zu jung, 12 mit offenem PR, 6 `archiv/*`, `main`, `zug`.
 
+## Prüfungen, die Doku lesen (Stand 11.12.2026)
+
+Anlass: Quelle 6 der Nacht 10./11.12.2026 (Analyse N-107, Auftrag B, Aufgabe N-112). Bei der Messung der Runnerzeit liefen sieben bis neun reine Doku-PRs der Nacht (Doku, Patchnotes, Skill-Markdown) die volle Prüfkette: geschätzt 210 bis 270 Runnerminuten von rund 2000, Schätzung, nicht je Lauf nachgerechnet. Dieser Schritt baut nur das Werkzeug und das Inventar; **verdrahtet ist nichts**. Der Schnellweg selbst (ein Job nach dem Vorbild `modschnell`, Sollfassung in `tools/pr-kette-schnellweg.mjs`, Urteil in `tools/kette-urteil.mjs`) ist ein späterer Workflow-PR des Dirigenten (Auftrag D).
+
+**Werkzeug:** `tools/pr-nur-doku.mjs <ref-a> <ref-b>` gibt `nur_doku=1` oder `nur_doku=0` aus, im Format von `tools/pr-nur-mod.mjs` (dessen `leseRaw` es mitbenutzt). `1` nur, wenn jede geänderte Datei (auch Umbenennungsquelle) unter `docs/`, unter `data/patchnotes/` oder als Markdown unter `.claude/skills/` liegt. Symlink, Moduswechsel, nicht lesbarer Pfad, `..` im Pfad, Anführungszeichen oder Rückstrich im Pfad, leerer Diff und ein Fehler von `git diff`: immer `0` (im Zweifel volle Kette). Skill-Code und alles andere unter `.claude/` (Regeln, Agenten, Baum, Hooks, Mods) ist keine Doku. Test: `tools/pr-nur-doku.test.mjs` (Regelfälle und echtes Wegwerf-Repo, auch flacher Klon), Mutationsliste `tools/mutationen/doku-weiche.json`.
+
+**Zwei Dinge, die der Schnellweg beachten muss (für Auftrag D):**
+- `data/patchnotes/` wird im Bau zur Patchnotes-Ausgabedatei (`pipeline/bau/13-9-patchnotes.ts`) und geht in die Datenbilanz ein. `betrifftPatchnotes` in `tools/pr-nur-doku.mjs` sagt, ob der Diff Patchnotes berührt; dann müssen Bau und Datenbilanz im Schnellweg bleiben, sonst bliebe ein kaputter Eintrag bis nach dem Merge unentdeckt (die Patchnotes-Prüfungen unten laufen auf dem Quelltext, nicht auf der Bauausgabe).
+- `tools/pr-stufe.mjs` stuft Dateien unter `docs/` mit anderer Endung als Text und Bild (mockups mit Seitencode) höher ein, weil `docs/` einen Deploy auslöst. Die Weiche zählt, wie der Auftrag es verlangt, jede Datei unter `docs/` als Doku. Ob der Schnellweg das enger fassen soll, entscheidet der Dirigent bei der Verdrahtung.
+
+**Inventar:** Eine Prüfung ist ein Eintrag aus `tools/check-logic-liste.txt` oder `tools/check-bestand-liste.txt` oder ein Test von `tools/tests-alle.mjs`. Sie „liest Doku“, wenn ihr Quelltext (ohne Kommentare) einen Doku-Pfad nennt, per `git ls-files` oder `git grep` alle getrackten Dateien auflistet oder ein Modul einführt, das den Patchnotes-Ordner liest (Muster in `tools/pr-nur-doku-inventar.mjs`). Messung am 11.12.2026 (Basis `origin/zug`): die erste, breitere Zählung nach dem Muster der Analyse (`git grep -l` über `tools` und `pipeline`) fand 194 Dateien, davon viele Erzeuger, Messwerkzeuge und Archiv; auf die Prüfungen der Kette eingeengt blieben 17 Einträge in der Liste und 56 Ausnahmen. Jeder Treffer wurde am Quelltext entschieden.
+
+**Wächter:** `tools/pr-nur-doku-inventar.test.mjs` läuft in `check:tests` und wird rot, wenn eine Prüfung Doku liest und weder in `DOKU_PRUEFUNGEN` noch in `DOKU_AUSNAHMEN` (beide in `tools/pr-nur-doku.mjs`) steht, wenn ein Eintrag keine Prüfung der Kette mehr ist, wenn eine Ausnahme keinen Fund mehr hat oder wenn dieser Abschnitt eine Prüfung der Liste nicht nennt. **Grenze:** ein Pfad, der erst zur Laufzeit zusammengesetzt wird, fällt durch das Netz; so ein Leser kommt von Hand in die Liste (Beispiel unten: der Test der Privat-Schwarzliste für `.claude/`).
+
+**Prüfungen im Schnellweg (`DOKU_PRUEFUNGEN`, `liest` in der zweiten Spalte):**
+
+| Prüfung | liest | Warum sie bei Doku-PRs laufen muss |
+|---|---|---|
+| `tools/wissen-pfade.mjs` | docs | prüft jeden Pfad in Doku und Wurzel-Markdown gegen `git ls-files` (Doku-PR kann einen toten Pfad einführen) |
+| `tools/wissen-zeilen.mjs` | docs | prüft Zeilenbelege der Doku gegen die echte Datei |
+| `tools/wissen-namen.mjs` | docs | prüft Namensbelege der Doku gegen die echte Datei |
+| `tools/wissen-npm-skripte.mjs` | docs | prüft `npm run`-Namen in Doku, Wurzel-Markdown und Agenten gegen `package.json` |
+| `tools/wissen-bezeichner.mjs` | docs | prüft Code-Namen in Backticks in `docs/wissen` gegen die versionierten Dateien außerhalb von `docs/` |
+| `tools/design-kontrast.mjs` | docs | die Kontrasttabelle in der Design-Doku ist erzeugt und muss zur Quelle passen |
+| `pipeline/check-tbt-drift.ts` | docs | liest die feste Lighthouse-Tabelle unter `docs/wissen` |
+| `tools/zugangs-waechter.test.mjs` | docs | zählt die Befunde in dieser Datei gegen das Zugangsregister |
+| `tools/pr-nur-doku-inventar.test.mjs` | docs | der Wächter dieser Weiche liest diesen Abschnitt |
+| `tools/check-patchnotes-pflicht.mjs` | patchnotes | Patch-Notes-Pflicht: neue Datei oder begründete „keine“-Zeile |
+| `pipeline/check-patchnotes.ts` | patchnotes | Pflichtfelder, Titel, Länge und Auslieferung der Einträge |
+| `pipeline/check-patchnotes-stempel.ts` | patchnotes | Stempel „überarbeitet bis“ gegen die echten Einträge |
+| `pipeline/check-patchnotes-stempel-regel.ts` | patchnotes | Stempelregel der PR-Kette liest die echten Einträge |
+| `pipeline/check-patchnotes-titel.ts` | patchnotes | Titel der geänderten Einträge gegen die Titel der Basis |
+| `tools/claude-global-privat.test.mjs` | skills | liest jede Datei unter `.claude/` (auch Skill-Texte) auf private Namen; Pfad entsteht zur Laufzeit, von Hand eingetragen |
+| `pipeline/check-privatkennungen.ts` | alles | `git grep` über jede getrackte Datei: keine privaten Namen oder lokalen Pfade, auch nicht in Doku |
+| `tools/prtext-im-baum.mjs` | alles | kein getrackter Pfad unter dem Übergabeordner der Cloud-Abgabe, auch nicht unter `docs/` |
+| `tools/check-pfade.mjs` | alles | Pfadlänge und doppelte Ordnernamen für jede getrackte Datei (neue Doku-Dateien); steht nicht in der Liste, sondern als npm-Skript `check:pfade` im Daten-Job |
+
+Dazu kommen, unabhängig von dieser Liste, die Teile der Kette, die ein Schnellweg ohnehin hat: Umfang, Kettenurteil und, bei Patchnotes im Diff, Bau und Datenbilanz (siehe oben).
+
+**Ausgenommen (`DOKU_AUSNAHMEN`, 56 Einträge, Grund je Eintrag im Werkzeug):** neun Prüfungen, die per `git ls-files` nur Code-Dateien lesen (Beispiele `tools/uhr-in-tests.mjs`, `tools/werkzeug-ohne-test-wache.mjs`; die Skript-Aufrufer-Wache schließt `docs/` ausdrücklich aus); zwei, die nur den Wissensbaum und die Agenten lesen (`tools/wissensbaum-pruefen.mjs`, `tools/wissensbaum-erhalt.test.mjs`), beides außerhalb des Doku-Bereichs; `tools/design-klassen.mjs` (nennt die Design-Doku nur im Meldungstext, prüft die Seite); `tools/akroot-schreibziel.test.mjs` (vergleicht Größe und Zeit vor und nach einem Lauf); 18 mit Wegwerf-Wurzel oder Fixture (Bildwerkzeug-Tests, `tools/patchnotes-gestagt.test.mjs`, fünf Patchnotes-Prüfungen und eine weitere in `pipeline/` mit Kulisse); 25, die einen Doku-Pfad nur als Eingabewert nennen (zum Beispiel `tools/pr-stufe.test.mjs`, `tools/pr-vorpruefung.test.mjs`, `tools/wissen-pfade.test.mjs`, die Hook-Tests). Ein Doku-PR ändert kein Werkzeug und keinen Test, also nie ihr Urteil.
+
 ## Läufe senken: Merger nur vom Prüfer-Ende, Nachtrag-Job nur mit Kopf (10.12.2026)
 
 Anlass: 1823 Läufe am 10.12. bei Budget 500 (workflow_run 760, workflow_dispatch 394, pull_request 174, push 144, issue_comment 109). GitHub filtert `workflow_run` und `issue_comment` nicht nach Ergebnis oder Text: jedes Ereignis ist ein Lauf, auch wenn der Job-`if` ihn überspringt. Gespart wird nur, wo der Auslöser entfällt. `nacht-merger.yml` hört deshalb nur noch auf „PR-Prüfer“ (ein Merge braucht das Urteil; Kettenende und Nachtrag-Workflow starten den Prüfer, dessen Ende zählt); der Wecker (20 min) bleibt das Netz. Stichprobe 10.12. (100 Merger-Läufe workflow_run): 76 success, 14 skipped, 9 cancelled, 1 failure. `neustart` läuft nur bei Kommentaren mit „## Nachtrag“/„## Nachbesserung“ am Anfang (spart den Job, nicht den Lauf). Offen: Läufe je Auslöser nach dem Merge erneut messen (`node tools/tageskennzahlen.mjs --schreiblast`).
+
+## Gestapelte PRs nach dem Squash des Basis-PR nachziehen (12.12.2026, N-222, Anlass N-211 / PR 6614)
+
+Wird ein Basis-PR per Squash nach `zug` gemergt, wird jeder darauf gestapelte PR DIRTY: Der Squash-Commit trägt die Änderungen des Basis-PR, der gestapelte Zweig trägt sie als Einzelcommits, und was der gestapelte PR an denselben Stellen ändert, steht als Konflikt da, obwohl nur der eigene Diff fehlt. `node tools/stapel-nachzug.mjs --basis-pr <N> [--trocken]` löst das im Worktree des gestapelten Zweigs (Test `tools/stapel-nachzug.test.mjs`, Mutationsliste `tools/mutationen/stapel-nachzug.json`).
+
+- **Ablauf:** Zustand, `head.sha` und `merge_commit_sha` des Basis-PR per `gh api repos/{owner}/{repo}/pulls/<N>` (REST, kein GraphQL). Ist der PR nicht gemergt, liegt der Squash-Commit nicht auf `origin/zug` oder fehlt der Kopf lokal: Exit 2 mit Hinweis (`git fetch origin` ohne Zweigliste, `git fetch origin refs/pull/<N>/head`). Der eigene Diff ist Kopf des Basis-PR gegen HEAD; die eigenen Commits (Ausgabe) sind die, die weder im Kopf des Basis-PR noch auf `zug` (`git cherry`, Patch-Gleichheit) liegen. Dann `git merge --no-commit --no-ff origin/zug`.
+- **Automatisch gelöst wird nur,** wenn die Konfliktdatei auf `origin/zug` byte-gleich (gleiche Blob-Kennung, nicht leer) zum Kopf des Basis-PR ist: Stand von `origin/zug` holen, den eigenen Diff dieser Datei per `git apply --3way` auflegen. Jede andere Konfliktdatei (zug hat sie seit dem Squash weiter geändert) bleibt Konflikt und wird als `Datei:Zeile` der ersten Konfliktmarke gemeldet (`?` bei Binär- oder Löschkonflikt), Exit 1.
+- **`--trocken`** ändert nichts (nutzt `git merge-tree --write-tree`, braucht Git ab 2.38) und zeigt je Konfliktdatei „wird aufgelegt“ oder „bleibt Konflikt“; Exit 1, wenn mindestens ein Konflikt bleibt.
+- **Grenzen:** Das Werkzeug committet, pusht und rebased nie; nach Exit 0 prüft der Mensch den Stand und committet den Merge (`git commit`), dann normal pushen (kein Force). Der Arbeitsstand muss sauber sein (trocken nicht). Scheitert das Auflegen unerwartet, bricht es per `git merge --abort` ab (Exit 2, Stand wie vorher; dieser Pfad ist nicht durch einen Test belegt, er ist nur mit kaputtem Git erreichbar). Listen, die nur sinken dürfen, löst das Werkzeug nicht: Dort bleibt der Konflikt (zug hat die Datei meist weiter geändert).

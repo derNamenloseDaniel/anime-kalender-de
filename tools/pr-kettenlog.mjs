@@ -17,7 +17,9 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ghMitLimit } from './gh-ratelimit.mjs'
 import { budgetHinweise } from './pr-kettenlog-budget.mjs'
+import { ERGEBNIS_MUSTER } from './ergebnis-muster.mjs'
 import { basisNummer, basisZeile } from './pr-pruefer-basis-offen.mjs'
+import { rotKopfzeilen } from './pr-kettenlog-rot.mjs'
 import { baueZitateDatei, zitateAusBeschreibung } from './pr-kettenlog-zitate.mjs'
 import { leseZip } from './zip-lesen.mjs'
 
@@ -27,7 +29,7 @@ export const LOG_PAUSE_MS = 20_000
 const FEHL_LOG = '##[error]Log nicht abrufbar:'
 export const JE_JOB_ERGEBNIS = 450
 export const ZEILE_MAX = 300
-const ERGEBNIS = /(alles in Ordnung|Prüfungen grün|: (ok|grün)\b|\b\d+ von \d+\b|\b\d+ Fehler\b|\bFEHL\b|##\[error\]|^\s*[✖✕✗]|Process completed with exit code|(^|\]|\s)start-budget: )/
+const ERGEBNIS = ERGEBNIS_MUSTER // Muster in tools/ergebnis-muster.mjs: dieselbe Quelle für den Pool, der stumme Prüfungen markiert
 // Ein Name landet in einer Textdatei, die der Prüfer liest: Steuerzeichen raus.
 const sauber = (text) => String(text).replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, 80)
 
@@ -72,7 +74,7 @@ export function kopfZeilen({ kopf, lauf, jobs, fehler = '' }) {
 export function baueDateien({ kopf, lauf, jobs, fehler = '', basis = '' }) {
   // Die Basiszeile steht vor dem Lauf-Satz: kettenOffen liest nur die ersten drei Zeilen.
   const kopfz = [HINWEIS, ...(basis ? [basis] : []), ...kopfZeilen({ kopf, lauf, jobs, fehler })]
-  const uebersicht = [...kopfz, ...budgetHinweise(jobs, (j) => bereinige(j.log ?? ''), sauber)]
+  const uebersicht = [...kopfz, ...(lauf ? rotKopfzeilen(jobs, (j) => bereinige(j.log ?? ''), sauber) : []), ...budgetHinweise(jobs, (j) => bereinige(j.log ?? ''), sauber)]
   const voll = [...kopfz]
   for (const j of jobs) {
     if (j.status !== 'completed') continue

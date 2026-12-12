@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path'
 import { nichtGestartetZeilen } from './arbeiterpool.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
-const KOPIEN = ['tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'pr-basis.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
+const KOPIEN = ['tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'pr-basis.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
 const GRUEN = ['b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'z'].map((k) => `${k}-langsam`)
 const ALLE = ['a-rot', ...GRUEN]
 const testText = (name, exit, warte) => `import { mkdirSync, writeFileSync } from 'node:fs'

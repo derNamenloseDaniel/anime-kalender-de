@@ -1,11 +1,14 @@
 /**
  * Merge-Verlust-Probe: zeigt vor dem Push, welche Zeilen von main der Kopf verloren hat.
- * Aufruf: node tools/merge-verlust-probe.mjs [basis=origin/main] [kopf=HEAD]
+ * Aufruf: node tools/merge-verlust-probe.mjs [basis] [kopf=HEAD]
+ * Ohne Basis: origin/zug, wenn der Sammelzug aktiv ist (tools/zug-aktiv.json) und der Kopf von zug abstammt, sonst origin/main
+ * (N-212; auf Zug-Zweigen meldete die Probe sonst Zeilen, die zug gegenüber main schon geändert hat). Ein Argument gewinnt immer.
  * Eine Zeile gilt als verloren, wenn ihr Text (ohne führendes `-`, getrimmt, nicht leer)
  * nirgends im Inhalt der Datei auf <kopf> steht. Exit 1 bei Verlust oder gelöschter Datei.
  */
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { leseZugAktiv } from './zug-aktiv.mjs'
 
 const FRIST_MS = 60_000
 
@@ -72,9 +75,28 @@ export function bericht(befunde) {
   return aus.join('\n')
 }
 
+/**
+ * Standardbasis ohne Argument. `git(args)` liefert die getrimmte Ausgabe oder null bei Fehler.
+ * origin/zug nur, wenn der Schalter aktiv ist und die Merge-Basis mit main ein echter Vorfahr der Merge-Basis mit zug ist.
+ */
+export function basisWaehlen(argument, kopf, zugAktiv, git) {
+  if (argument) return { ref: argument, grund: 'Argument' }
+  if (!zugAktiv) return { ref: 'origin/main', grund: 'Standard, Sammelzug aus' }
+  const mbZug = git(['merge-base', 'origin/zug', kopf])
+  const mbMain = git(['merge-base', 'origin/main', kopf])
+  if (mbZug && mbMain && mbZug !== mbMain && git(['merge-base', '--is-ancestor', mbMain, mbZug]) !== null) return { ref: 'origin/zug', grund: 'Kopf stammt von zug' }
+  return { ref: 'origin/main', grund: 'Standard, Kopf stammt nicht von zug' }
+}
+
 function main() {
-  const [basis = 'origin/main', kopf = 'HEAD'] = process.argv.slice(2)
-  const befunde = pruefe(basis, kopf, process.cwd())
+  const [argument, kopf = 'HEAD'] = process.argv.slice(2)
+  const gitAus = (args) => {
+    const r = spawnSync('git', args, { cwd: process.cwd(), encoding: 'utf8', timeout: FRIST_MS, windowsHide: true })
+    return r.error || r.status !== 0 ? null : r.stdout.trim()
+  }
+  const basis = basisWaehlen(argument, kopf, leseZugAktiv(), gitAus)
+  console.log(`Merge-Verlust-Probe: Basis ${basis.ref} (${basis.grund})`)
+  const befunde = pruefe(basis.ref, kopf, process.cwd())
   console.log(bericht(befunde))
   return befunde.length ? 1 : 0
 }

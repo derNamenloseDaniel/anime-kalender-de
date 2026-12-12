@@ -1,0 +1,47 @@
+/**
+ * Urteil über einen Lauf von tools/leistung-messen.mjs für die Wiederholung in tools/leistung-messen.test.mjs (Lehre N-251, 12.12.2026):
+ * Ein ausgelasteter CI-Rechner liefert gelegentlich einen Lauf OHNE Trace-Ereignisse („lange Tasks 0, Summe 0, max 0“, Lauf 48932209752).
+ * Ein Lauf gilt deshalb erst als gelungen, wenn das Zeitverhältnis (Handy-Summe > 2 × Desktop-Summe) UND die langen Tasks beider Zeilen
+ * passen (Anzahl ≥ 1, größter ≥ 25 ms, Summe ≥ größter). Eine echte Panne (in allen Versuchen keine langen Tasks) bleibt rot.
+ *
+ * `m` ist ein gelesener Lauf: `{ r: { code }, desktop, handy }`; `desktop`/`handy` sind die Treffer des Zeilenmusters
+ * (Index 6 = Summe in ms, 5 = Anzahl, 7 = größter Task) oder null.
+ */
+import { ersterGelungener } from './zeit-wiederholung.mjs'
+
+export const MIN_TASK_MS = 25
+
+/** Lange Tasks einer Zeile stimmen: mindestens einer, der größte ≥ 25 ms, Summe nicht kleiner als der größte. */
+export function langeTasksOk(z) {
+  if (!z) return false
+  const [anzahl, summe, max] = [Number(z[5]), Number(z[6]), Number(z[7])]
+  return anzahl >= 1 && max >= MIN_TASK_MS && summe >= max
+}
+
+/** Handy-Summe mehr als doppelt so lang wie die am Desktop (4× CPU-Drosselung). */
+export function verhaeltnisOk(m) {
+  return Boolean(m.r.code === 0 && m.desktop && m.handy && Number(m.handy[6]) > 2 * Number(m.desktop[6]))
+}
+
+/** Lauf gelungen: Verhältnis und lange Tasks beider Zeilen. */
+export function laufGelungen(m) {
+  return verhaeltnisOk(m) && langeTasksOk(m.desktop) && langeTasksOk(m.handy)
+}
+
+/** Wiederholt die Messung `messe` (bis VERSUCHE-mal), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion. */
+export function messeLeistung(messe) {
+  return ersterGelungener(messe, laufGelungen)
+}
+
+/**
+ * Namen der Zeilen, die ein Werkzeug als „ZU LANGSAM“ meldet (`zeilen`: Name → { langsam }, so liest tools/ladezeiten-messen.test.mjs die Tabelle).
+ * Eine Quelle für die Zusicherung (welche Zeile reißt) und für das Gelingen-Prädikat der Wiederholung.
+ */
+export function langsameNamen(zeilen) {
+  return Object.entries(zeilen).filter(([, z]) => z.langsam).map(([n]) => n)
+}
+
+/** Lauf gelungen, wenn das Werkzeug mit `code` endet und allein die Zeile `name` zu langsam ist (Last kann eine zweite Zeile über ihre Grenze schieben). */
+export function nurDieseLangsam(l, zeilen, code, name) {
+  return l.code === code && langsameNamen(zeilen).join() === name
+}

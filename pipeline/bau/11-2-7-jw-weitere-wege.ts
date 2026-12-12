@@ -1,6 +1,6 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { type WatchLink, type Title } from '../../shared/types.ts'
-import { providerName, stripAffiliate } from '../../shared/mappings.ts'
+import { providerName, stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { providerToPlatform } from './titel-hilfen.ts'
 import { PHYSISCHE_SHOPS, ohneBelegDeutsch } from './11-2-2-wege-ohne-weg.ts'
 

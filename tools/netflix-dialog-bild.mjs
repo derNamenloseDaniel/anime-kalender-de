@@ -113,6 +113,8 @@ const kopfDaten = {
 await seite.setContent(`<!doctype html><meta charset="utf-8">
 <style>html{background:#141414}body{margin:0;font:13px/1.45 system-ui,sans-serif}${css}
 .ak-dialog{position:static}</style>`)
+/* Laut Manifest steht `netflix-erinnern.js` vor der Ansicht; sie ruft `akNetflixStandardFrist` daraus auf (ohne die Datei brach der Lauf ab). */
+await seite.addScriptTag({ content: readFileSync('extension/netflix-erinnern.js', 'utf8') })
 await seite.addScriptTag({ content: readFileSync('extension/netflix-liste-ansicht.js', 'utf8') })
 await seite.evaluate(({ zeilen, kopfDaten }) => {
   const dialog = document.createElement('div')

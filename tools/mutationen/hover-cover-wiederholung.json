@@ -1,0 +1,5 @@
+[
+  {"name":"Kontrolle (unmutiert, muss grün bleiben)","aenderungen":[],"tests":["node tools/ansicht-hover-cover.test.mjs"]},
+  {"name":"Worker-Fehler beendet das Warten nicht (stummer Worker, Ausweichfrist): in jedem Versuch über 1800 ms, bleibt rot","aenderungen":[{"datei":"tools/ansicht-hover-cover.test.mjs","suche":"ohneWorker = await miss(seite, FRIST, 800, '}{')","ersetze":"ohneWorker = await miss(seite, FRIST, 800, 'onmessage = () => {}')","zeile":135}],"tests":["node tools/ansicht-hover-cover.test.mjs"]},
+  {"name":"Grenze des Wartens auf 0 ms gesenkt (Versuche reichen nie): rot","aenderungen":[{"datei":"tools/ansicht-hover-cover.test.mjs","suche":"assert.ok(dauern[dauern.length - 1] < 1800,","ersetze":"assert.ok(dauern[dauern.length - 1] < 0,","zeile":139}],"tests":["node tools/ansicht-hover-cover.test.mjs"]}
+]

@@ -4,12 +4,13 @@ import App from './App.tsx'
 import { applyDocumentLanguage } from './lib/i18n.tsx'
 import { registerServiceWorker } from './lib/pwa.ts'
 import { akUmleitung } from './lib/ak-umleitung.ts'
+import { speicherLesen } from './lib/speicher.ts'
 import { TippzieleSchalter } from './components/tippziele.tsx'
 import { pruefeVersionBeimLaden } from './lib/aktualisierung.ts'
 import './styles.css'
 
 // Theme-Wahl vor dem ersten Rendern anwenden, damit es nicht kurz aufblitzt.
-const stored = localStorage.getItem('theme')
+const stored = speicherLesen('theme') // gesperrter Speicher: undefined statt weißer Seite
 const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
 const dark = stored ? stored === 'dark' : !prefersLight
 document.documentElement.classList.toggle('dark', dark)

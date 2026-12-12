@@ -6,6 +6,7 @@ import type { NichtZugeordnet } from '../lib/sammel-unzugeordnet.ts'
 import { uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
 import type { Bestand } from '../lib/anime2you-bestand.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
+import { istClaudeLesung } from '../lib/claude-lesung.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { Release, Title } from '../../shared/types.ts'
 
@@ -52,6 +53,23 @@ export function termineAusClaude(
     })),
   ]
   return { releases: erg.releases, nichtZugeordnet, leser }
+}
+
+/**
+ * Nach den Disc-Schritten (`verschiebungenAnwenden`, aniSearch-Datum) von Phase 08 aufgerufen: eine Disc-Lesung (`auto-a2y-…`) entfällt, wenn derselbe Titel
+ * einen anderen Disc-Termin ohne Claude-Slug (Handeintrag, Feed-Termin) am selben Tag führt. Erst nach diesen Schritten tragen die Handeinträge ihren
+ * endgültigen Tag; vorher sah `termineAusClaude` noch den Tag aus `data/curated/` und baute zum selben Band einen zweiten Eintrag. Ein anderer Tag
+ * bleibt stehen (zwei Quellen, zwei Tage: nichts wird ohne Beleg gestrichen). Ändert `releases` in place und gibt die entfernten Termine zurück.
+ */
+export function claudeDiscDoppelteEntfernen(releases: Release[]): Release[] {
+  const entfernt: Release[] = []
+  for (let i = releases.length - 1; i >= 0; i--) {
+    const r = releases[i]!
+    if (r.platform !== 'disc' || !istClaudeLesung(r)) continue
+    const tag = r.schedule.firstEpisodeDate
+    if (releases.some((o) => o !== r && o.platform === 'disc' && !istClaudeLesung(o) && o.titleId === r.titleId && o.schedule.firstEpisodeDate === tag)) entfernt.push(...releases.splice(i, 1))
+  }
+  return entfernt
 }
 
 /** Die Tageszeile des Leser-Schattens in `LESER_DATEI`; ein Fehler beim Schreiben stoppt den Bau nicht (er wird gemeldet), die Datei ist nur Messung. */

@@ -461,7 +461,7 @@ export interface Title {
   scoreQuelle?: 'tmdb' | 'anilist'
   /** Gesetzt = `genres` stammen aus TMDB (Rückfall, grob), nicht aus AniList/aniSearch (`bau/genre-aus-tmdb.ts`). */
   genreQuelle?: 'tmdb'
-  fsk?: Fsk; fskQuelle?: 'justwatch' | 'franchise' // fskQuelle gesetzt = abgeleitet (JustWatch-Anbieter bzw. andere Teile der Reihe), keine FSK-Freigabe
+  fsk?: Fsk; fskQuelle?: 'justwatch' | 'franchise' | 'tmdb-geteilt' // fskQuelle gesetzt = abgeleitet (JustWatch-Anbieter, andere Teile der Reihe bzw. der von mehreren Titeln geteilte TMDB-Film), keine FSK-Freigabe
   dubConfidence: DubConfidence; einzelquelle?: boolean // alte Stufe low (true) bzw. nicht low (false), nur wo sie von dubConfidence abweicht (09.10.2026)
   /**
    * true bei Titeln **ohne** belegte deutsche Synchro.

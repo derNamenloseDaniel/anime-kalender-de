@@ -1,0 +1,203 @@
+/** Tests zu `tools/wissen-bezeichner.mjs`: Aufruf `node tools/wissen-bezeichner.test.mjs` (reine Logik, dazu ein Prozesslauf im Wegwerf-Repo). */
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { AUSGENOMMEN, ausgenommen, basisFehler, bezeichnerVon, kandidaten, neueGrenze, urteil, veraltet, woerter } from './wissen-bezeichner.mjs'
+
+assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
+const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
+
+// Code-Name: camelCase/PascalCase oder mit Klammern; gewöhnliches Wort, Pfad, Option, Konstante nicht.
+assert.equal(bezeichnerVon('folgeNachTakt'), 'folgeNachTakt')
+assert.equal(bezeichnerVon('folgeAmVerpasstenTermin()'), 'folgeAmVerpasstenTermin', 'Klammern werden abgeschnitten')
+assert.equal(bezeichnerVon('DetailPanel'), 'DetailPanel', 'PascalCase')
+assert.equal(bezeichnerVon('$deltaX'), '$deltaX')
+assert.equal(bezeichnerVon('  alphaEins '), 'alphaEins', 'Leerraum am Rand')
+assert.equal(bezeichnerVon('holen()'), 'holen', 'Klammern: ab drei Zeichen')
+assert.equal(bezeichnerVon('get()'), 'get', 'Klammern: genau drei Zeichen genügen')
+assert.equal(bezeichnerVon('ok()'), null, 'Klammern: zwei Zeichen sind ein Wort')
+assert.equal(bezeichnerVon('Daten'), null, 'ein Wort')
+assert.equal(bezeichnerVon('check'), null)
+assert.equal(bezeichnerVon('GRENZE_PFAD'), null, 'KONSTANTE: kein Großbuchstabe nach Kleinbuchstabe')
+assert.equal(bezeichnerVon('beta_zwei'), null, 'snake_case ohne Großbuchstaben')
+assert.equal(bezeichnerVon('tools/a.ts'), null, 'Pfad')
+assert.equal(bezeichnerVon('a.bC'), null, 'Punkt')
+assert.equal(bezeichnerVon('--festSchreiben'), null, 'Option')
+assert.equal(bezeichnerVon('foo Bar'), null, 'Leerraum innen')
+assert.equal(bezeichnerVon('fooBar(1)'), null, 'Aufruf mit Argument')
+assert.equal(bezeichnerVon('1fooBar'), null, 'beginnt mit Ziffer')
+assert.equal(bezeichnerVon(''), null)
+console.log('  ✓ Code-Name: camelCase, PascalCase, mit Klammern; kein Wort, Pfad, Option, Konstante')
+
+// Wörter und Ausnahmen.
+assert.deepEqual([...woerter('const a = fooBar($x) + fooBar_zwei; a.b')].sort(), ['$x', 'a', 'b', 'const', 'fooBar', 'fooBar_zwei'], 'ganze Wörter mit _ und $')
+assert.equal(woerter('prefooBar fooBarBis').has('fooBar'), false, 'nur ganze Wörter')
+assert.equal(woerter('').size, 0)
+assert.equal(ausgenommen('docs/wissen/a.md'), true)
+assert.equal(ausgenommen('data/titles.json'), true)
+assert.equal(ausgenommen('public/data/pruefstand.json'), true)
+assert.equal(ausgenommen('tools/wissen-bezeichner.test.mjs'), true, 'der Test nennt Beispielnamen')
+assert.equal(ausgenommen('tools/wissen-bezeichner.mjs'), false, 'das Werkzeug selbst ist Code')
+assert.equal(ausgenommen('tools/wissen-namen.mjs'), false)
+assert.equal(ausgenommen('docsextra/x.ts'), false, 'Präfix nur als Ordner')
+assert.equal(ausgenommen('pipeline/lib/ausgeblieben.ts'), false)
+assert.ok(AUSGENOMMEN.every((a) => !a.endsWith('/')))
+console.log('  ✓ Wörter ganz; Ausnahmen: Doku, Daten, Beispieldateien')
+
+// Code der Fixture: folgeAmVerpasstenTermin und alphaEins gibt es, folgeNachTakt und gammaDrei nicht.
+const code = woerter('export function folgeAmVerpasstenTermin() {}\nexport const alphaEins = 1\nfunction hilfeFuerMich() {}\nconst prefixGammaDrei = 2\n')
+
+const text = [
+  '# Titel (Stand 01.10.2026)', // 1: Datum nur auf Ebene 1: erbt nicht
+  '',
+  'Gut `alphaEins` und `folgeAmVerpasstenTermin()` gibt es.', // 3: beide im Code
+  'Der Name `folgeNachTakt` steht in der Doku.', // 4: veraltet (Basisfall PR 6488)
+  'Das Wort `Daten` und der Pfad `tools/a.ts` sind kein Name.', // 5: kein Code-Name
+  'Dazu `gammaDrei()` und `prefixGammaDrei`.', // 6: gammaDrei veraltet (nur als Teil eines Wortes im Code), prefixGammaDrei gut
+  'Früher hieß sie `folgeNachTakt`.', // 7: Vergangenheitswort: kein Urteil
+  'Das ist `gammaVier` und nicht mehr gültig.', // 8: „nicht mehr“: kein Urteil
+  '| Spalte | `gammaDrei` | `alphaEins` |', // 9: Tabelle: nur gammaDrei veraltet
+  '```',
+  'Zaun `gammaDrei`', // 11
+  '```',
+  '## Lehre (12.11.2026)', // 13
+  'Datiert `gammaDrei`.', // 14: veraltet, datiert
+  '### Unterpunkt ohne Datum',
+  'Erbt `gammaDrei`.', // 16: datiert (Überschrift darüber trägt Datum)
+  '## Neuer Abschnitt',
+  'Undatiert `gammaDrei`. Zweiter Satz mit `alphaEins`.', // 18: veraltet, nicht datiert
+  'Ein Satz früher `gammaDrei`. Der nächste `gammaDrei`.', // 19: erster Satz Vermerk, zweiter zählt
+  '~~~',
+  'Zaun `gammaDrei`', // 21
+  '~~~',
+  '## Überschrift mit `gammaDrei`', // 23: eine Überschrift ist kein Satz
+  'Mit `a.alphaEins` und `alphaEins`.', // 24: `a.alphaEins` ist kein Name, alphaEins gut
+  'Alternativ `alphaEinsBis`.', // 25: ganzes Wort: alphaEinsBis gibt es nicht
+  'Der Wert `bisher` und `gammaDrei`.', // 26: das Vermerkwort steht nur im Backtick: zählt nicht
+].join('\n')
+assert.equal(z(veraltet(text, code)), '4:folgeNachTakt 6:gammaDrei 9:gammaDrei 14:gammaDrei* 16:gammaDrei* 18:gammaDrei 19:gammaDrei 25:alphaEinsBis 26:gammaDrei')
+assert.equal(z(veraltet(text, new Set([...code, 'gammaDrei', 'alphaEinsBis', 'folgeNachTakt']))), '', 'steht ein Name im Code, gibt es keinen Befund')
+assert.equal(z(veraltet(text, new Set())), '3:alphaEins 3:folgeAmVerpasstenTermin 4:folgeNachTakt 6:gammaDrei 6:prefixGammaDrei 9:gammaDrei 9:alphaEins 14:gammaDrei* 16:gammaDrei* 18:gammaDrei 18:alphaEins 19:gammaDrei 24:alphaEins 25:alphaEinsBis 26:gammaDrei', 'ohne Code ist jeder Name veraltet')
+assert.equal(kandidaten(text).length, 15)
+// Basisbeleg PR 6488: die Zeile aus news-plan.md, die es nach dem Umbau nicht mehr geben darf.
+assert.equal(z(veraltet('Nummer nach `folgeNachTakt`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '1:folgeNachTakt')
+assert.equal(z(veraltet('Nummer nach `folgeAmVerpasstenTermin()`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '', 'der heutige Name ist in Ordnung')
+console.log('  ✓ Text: veraltet, im Code, kein Code-Name, Vergangenheitswort, Zelle, Zaun, Überschrift, datierter Abschnitt getrennt')
+
+// Ratsche.
+assert.deepEqual(urteil(4, 4), { rot: false, senkbar: false })
+assert.deepEqual(urteil(5, 4), { rot: true, senkbar: false })
+assert.deepEqual(urteil(3, 4), { rot: false, senkbar: true })
+assert.equal(neueGrenze(3, 4), 3)
+assert.equal(neueGrenze(9, 4), 4, 'festschreiben hebt nie')
+assert.match(basisFehler(5, { veraltet: 4 }), /veraltet 5 > Basis 4/)
+assert.equal(basisFehler(4, { veraltet: 4 }), null)
+assert.equal(basisFehler(3, { veraltet: 4 }), null)
+assert.equal(basisFehler(9, null), null)
+assert.equal(basisFehler(9, {}), null, 'Basis ohne Zahl: kein Vergleich')
+const liste = lies(join(dirname(fileURLToPath(import.meta.url)), 'check-logic-liste.txt'), 'utf8').split(/\r?\n/)
+assert.ok(liste.includes('tools/wissen-bezeichner.mjs'), 'in check-logic-liste.txt')
+console.log('  ✓ Ratsche: Urteil, Festschreiben, Vergleich mit der Basis; Verdrahtung in check:logic')
+
+// Prozess: echtes git im Wegwerf-Repo (AK_ROOT).
+const werkzeug = join(dirname(fileURLToPath(import.meta.url)), 'wissen-bezeichner.mjs')
+let ereignis = ''
+const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: wurzel, GITHUB_EVENT_NAME: ereignis } })
+const wegwerf = mkdtempSync(join(tmpdir(), 'wissen-bezeichner-'))
+const git = (wurzel, ...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-C', wurzel, ...a], { timeout: 60000 }).status, 0, a.join(' '))
+const schreibe = (wurzel, dat) => {
+  for (const [n, inhalt] of Object.entries(dat)) {
+    mkdirSync(dirname(join(wurzel, n)), { recursive: true })
+    writeFileSync(join(wurzel, n), inhalt)
+  }
+}
+try {
+  schreibe(wegwerf, {
+    'tools/a.ts': 'export function alphaEins() {}\n',
+    'tools/b.ts': 'export const betaZwei = 1\n',
+    'data/x.json': '{ "nurInDaten": 1 }\n',
+    'tools/bin.dat': 'nurInBinaer\0\n',
+    'docs/wissen/x.md': 'Weg `gammaDrei` und gut `alphaEins`.\nGut `betaZwei()`.\n## Lehre (01.12.2026)\nWeg `deltaVier`.\nNur in Daten `nurInDaten`.\nBinär `nurInBinaer`.\nNur in Doku `nurInDoku`.\n',
+    'docs/wissen/unter/y.md': 'Weg `gammaDrei`.\n',
+    'docs/wissen/z.md': 'Nur hier `nurInDoku` und `nurInDoku()`.\n',
+  })
+  git(wegwerf, 'init', '-q')
+  git(wegwerf, 'add', '-A')
+  writeFileSync(join(wegwerf, 'tools/lokal.ts'), 'export const gammaDrei = 1\n') // nicht versioniert: zählt nicht als Fundort
+  const bericht = lauf(wegwerf, '--bericht')
+  assert.equal(bericht.status, 0, `--bericht Exit 0 (${bericht.stderr})`)
+  const zeilen = bericht.stdout.split('\n')
+  assert.ok(zeilen.includes('  docs/wissen/x.md:1 veraltet (gammaDrei)'), bericht.stdout)
+  assert.ok(zeilen.includes('  docs/wissen/x.md:4 veraltet (deltaVier) [datierter Abschnitt]'), bericht.stdout)
+  assert.ok(zeilen.includes('  docs/wissen/x.md:5 veraltet (nurInDaten) [datierter Abschnitt]'), `Daten sind kein Fundort: ${bericht.stdout}`)
+  assert.ok(zeilen.includes('  docs/wissen/x.md:7 veraltet (nurInDoku) [datierter Abschnitt]'), `Doku ist kein Fundort: ${bericht.stdout}`)
+  assert.ok(zeilen.includes('docs/wissen/x.md: veraltet 5'), bericht.stdout)
+  assert.ok(zeilen.includes('docs/wissen/z.md: veraltet 2'), bericht.stdout)
+  assert.ok(!bericht.stdout.includes('alphaEins)') && !bericht.stdout.includes('betaZwei)'), `Namen im Code: kein Befund (${bericht.stdout})`)
+  assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
+  assert.ok(zeilen.includes('Summe: veraltet 7, davon in datierten Abschnitten 4 (7 verschiedene Namen geprüft)'), bericht.stdout)
+  const grenzDatei = join(wegwerf, 'tools', 'wissen-bezeichner-grenze.json')
+  const ohne = lauf(wegwerf)
+  assert.equal(ohne.status, 1, 'ohne Grenzdatei: 0, rot')
+  assert.ok(ohne.stderr.includes('7 (erlaubt 0)'), ohne.stderr)
+  writeFileSync(grenzDatei, '{ "veraltet": 7 }\n')
+  assert.equal(lauf(wegwerf).status, 0, 'an der Grenze grün')
+  writeFileSync(grenzDatei, '{ "veraltet": 6 }\n')
+  assert.equal(lauf(wegwerf).status, 1, 'über der Grenze rot')
+  writeFileSync(grenzDatei, '{ "veraltet": 9 }\n')
+  assert.ok(lauf(wegwerf).stdout.includes('Die Grenze kann sinken'), 'darunter: Hinweis')
+  assert.equal(lauf(wegwerf, '--festschreiben').status, 0)
+  assert.equal(JSON.parse(lies(grenzDatei, 'utf8')).veraltet, 7, 'festschreiben senkt auf den Stand')
+  assert.match(lies(grenzDatei, 'utf8'), /^\{\n {2}"_hinweis": "Nur durch --festschreiben gesenkt[^"]*",\n {2}"veraltet": 7\n\}\n$/, 'Format der Grenzdatei')
+  writeFileSync(join(wegwerf, 'docs/wissen/x.md'), `${lies(join(wegwerf, 'docs/wissen/x.md'), 'utf8')}Noch \`epsilonFuenf\`.\n`)
+  writeFileSync(grenzDatei, '{ "veraltet": 7 }\n')
+  const nie = lauf(wegwerf, '--festschreiben')
+  assert.equal(nie.status, 0)
+  assert.equal(lies(grenzDatei, 'utf8'), '{ "veraltet": 7 }\n', 'festschreiben hebt nie und schreibt bei gleichem Stand nichts')
+  assert.ok(nie.stdout.includes('Grenze veraltet 7 → 7.'), nie.stdout)
+  assert.equal(lauf(wegwerf).status, 1, 'ein neuer veralteter Name über der Grenze ist rot')
+  for (const kaputt of ['{ "veraltet": "x" }', '{ "veraltet": -1 }', '{ "veraltet": 1.5 }']) {
+    writeFileSync(grenzDatei, `${kaputt}\n`)
+    const k = lauf(wegwerf)
+    assert.notEqual(k.status, 0, `kaputte Grenze ${kaputt} ist kein Grün`)
+    assert.ok(k.stderr.includes('„veraltet“ ist keine ganze Zahl ≥ 0'), k.stderr)
+  }
+  console.log('  ✓ Prozess: Bericht, Gate gegen die Grenzdatei, Festschreiben')
+
+  // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
+  const pr = join(wegwerf, 'pr')
+  schreibe(pr, { 'tools/a.ts': 'export function alphaEins() {}\n', 'docs/wissen/x.md': 'Weg `gammaDrei`.\n', 'tools/wissen-bezeichner-grenze.json': '{ "veraltet": 1 }\n' })
+  git(pr, 'init', '-q')
+  git(pr, 'add', '-A')
+  git(pr, 'commit', '-q', '-m', 'basis')
+  git(pr, 'checkout', '-q', '-b', 'seite')
+  writeFileSync(join(pr, 'tools', 'wissen-bezeichner-grenze.json'), '{ "veraltet": 5 }\n')
+  git(pr, 'commit', '-q', '-am', 'seite')
+  git(pr, 'checkout', '-q', '-')
+  writeFileSync(join(pr, 'README.md'), 'x\n')
+  git(pr, 'add', '-A')
+  git(pr, 'commit', '-q', '-m', 'basis weiter')
+  git(pr, 'merge', '-q', '--no-ff', '-m', 'merge', 'seite')
+  ereignis = 'pull_request'
+  const hoeher = lauf(pr)
+  assert.equal(hoeher.status, 1, `höhere Grenze als auf der Basis: rot (${hoeher.stdout}${hoeher.stderr})`)
+  assert.ok(hoeher.stderr.includes('veraltet 5 > Basis 1'), hoeher.stderr)
+  // Ohne Merge-Commit: kein Grün, weil die Basis fehlt.
+  const leer = join(wegwerf, 'leer')
+  schreibe(leer, { 'docs/wissen/x.md': 'Nichts.\n', 'tools/wissen-bezeichner-grenze.json': '{ "veraltet": 0 }\n' })
+  git(leer, 'init', '-q')
+  git(leer, 'add', '-A')
+  git(leer, 'commit', '-q', '-m', 'eins')
+  ereignis = ''
+  assert.equal(lauf(leer).status, 0, 'Grenze 0 ohne Treffer ist grün')
+  ereignis = 'pull_request'
+  const unlesbar = lauf(leer)
+  assert.equal(unlesbar.status, 1, `ohne Merge-Commit im PR-Ereignis: kein Grün (${unlesbar.stdout})`)
+  assert.ok(unlesbar.stderr.includes('wissen-bezeichner: Basis nicht lesbar'), unlesbar.stderr)
+  console.log('  ✓ PR-Ereignis: höhere Grenze als auf der Basis rot, Basis nicht lesbar rot')
+} finally {
+  rmSync(wegwerf, { recursive: true, force: true })
+}

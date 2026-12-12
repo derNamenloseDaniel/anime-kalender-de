@@ -1,0 +1,12 @@
+[
+  { "name": "M1 Marke nur bei Ergebniszeile statt ohne", "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "!ergebnisse[i].rot && !hatErgebniszeile(ergebnisse[i].teile)", "ersetze": "!ergebnisse[i].rot && hatErgebniszeile(ergebnisse[i].teile)" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M2 Marke auch hinter roten Prüfungen", "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "stummZeile && !ergebnisse[i].rot && ", "ersetze": "stummZeile && " }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M3 Marke ohne stummZeile-Option (tests-alle)", "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "if (stummZeile && !ergebnisse", "ersetze": "if (!ergebnisse" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M4 check-logic-alle reicht stummZeile nicht weiter", "aenderungen": [{ "datei": "tools/check-logic-alle.mjs", "suche": "  stummZeile: (i) => `[${name} ${i + 1}/${dateien.length}] ${dateien[i]}: ok (Prüfung druckte keine eigene Ergebniszeile)`,", "ersetze": "" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M5 Marke trägt nicht „: ok“", "aenderungen": [{ "datei": "tools/check-logic-alle.mjs", "suche": "${dateien[i]}: ok (Prüfung druckte", "ersetze": "${dateien[i]} fertig (Prüfung druckte" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M6 Farbcode wird nicht entfernt", "aenderungen": [{ "datei": "tools/ergebnis-muster.mjs", "suche": ".replace(/\\u001b\\[[0-9;]*m/g, '')", "ersetze": "" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M7 jede statt mindestens eine Zeile", "aenderungen": [{ "datei": "tools/ergebnis-muster.mjs", "suche": ".some((z) => ERGEBNIS_MUSTER", "ersetze": ".every((z) => ERGEBNIS_MUSTER" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M8 Teile zeilenweise statt zusammengesetzt", "aenderungen": [{ "datei": "tools/ergebnis-muster.mjs", "suche": "    .join('')\n", "ersetze": "    .join('\\n')\n" }], "tests": ["node tools/ergebnis-muster.test.mjs"] },
+  { "name": "M9 Auszug nutzt das Muster nicht", "aenderungen": [{ "datei": "tools/pr-kettenlog.mjs", "suche": "const ERGEBNIS = ERGEBNIS_MUSTER", "ersetze": "const ERGEBNIS = /nie-treffer-xyz/" }], "tests": ["node tools/ergebnis-muster.test.mjs", "node tools/pr-kettenlog.test.mjs"] },
+  { "name": "M10 Muster kennt „: ok“ nicht", "aenderungen": [{ "datei": "tools/ergebnis-muster.mjs", "suche": ": (ok|grün)\\b", "ersetze": ": (grün)\\b" }], "tests": ["node tools/ergebnis-muster.test.mjs"] }
+]

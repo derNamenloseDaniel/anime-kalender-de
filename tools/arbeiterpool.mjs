@@ -5,6 +5,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process'
 import { availableParallelism } from 'node:os'
+import { hatErgebniszeile } from './ergebnis-muster.mjs'
 import { gitStand, veraenderte } from './git-stand-wache.mjs'
 
 export const POOLGROESSE = Math.min(6, availableParallelism())
@@ -96,7 +97,7 @@ function starte(auftrag, fristS) {
  * Jeder Auftrag hat `fristS` Sekunden (Standard `FRIST_S`), danach wird er samt Kindern beendet und ist rot.
  * Liefert `rote` (Indizes in Reihenfolge, mit Exit-Code in `status` und den letzten Ausgabezeilen in `ende`), die Zahl der gelaufenen Aufträge, `ungestartet` (Indizes der Aufträge, die nie liefen) und `veraendert`.
  */
-export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE, meldung, wurzel, fristS = FRIST_S }) {
+export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE, meldung, stummZeile, wurzel, fristS = FRIST_S }) {
   const reihe = [...anfang, ...auftraege.keys()].filter((v, i, a) => a.indexOf(v) === i)
   const ergebnisse = new Array(auftraege.length)
   let naechster = 0
@@ -105,6 +106,8 @@ export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE,
   const gib = (i) => {
     meldung(i, ergebnisse[i].sekunden)
     for (const [kanal, d] of ergebnisse[i].teile) (kanal === 1 ? process.stdout : process.stderr).write(d)
+    // Grüner Auftrag ohne Zeile, die der Kettenlog-Auszug übernimmt (tools/ergebnis-muster.mjs): eigene Ergebniszeile dahinter.
+    if (stummZeile && !ergebnisse[i].rot && !hatErgebniszeile(ergebnisse[i].teile)) process.stdout.write(`${stummZeile(i)}\n`)
   }
   const ausgeben = () => {
     while (ausgegeben < auftraege.length && ergebnisse[ausgegeben]) gib(ausgegeben++)

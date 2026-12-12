@@ -2,6 +2,8 @@
 
 Alle Quellen am 07.10.2026 abgerufen. **unsicher** = nicht auf der Anbieterseite selbst bestätigt (Drittquelle, Suchsnippet) oder nicht abgerufen. Der Suchdienst war zeitweise gedrosselt (429), daher sind einige Felder offen. Nichts davon wurde mit einer Bestellung geprüft.
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug` 77b6a1cbd0): nicht gebaut, Entscheidung offen.** Die Seite wird weiter über GitHub Pages ausgeliefert (`.github/workflows/deploy.yml:196` `actions/upload-pages-artifact`, `:546` und `:631` `actions/deploy-pages`). Weder Setup A noch Setup B ist umgesetzt: `git grep -n -i -e hetzner -e netcup -e forgejo -e restic -- ':!docs'` auf `origin/zug` liefert 0 Treffer, von Cloudflare gibt es nur Wecker und Worker (`worker/src/wecker.ts`, `shared/weckplan.ts`), nicht die Auslieferung der Seite. Forgejo, auf das Setup A verweist, kommt im Code nirgends vor (`git grep -n -i forgejo origin/zug -- ':!docs'` 0 Treffer). Die Entscheidungsvorlage mit der Empfehlung „Pages vorerst behalten, Cloudflare als zweites Deploy-Ziel vorbereiten“ steht in `docs/wissen/hosting-vergleich-2026-10-06.md` (Zusammenfassung in `status.md`, Zeile „Hosting prüfen“). Preise, Zusagen und Statusmeldungen unten sind Stand 07.10.2026 und nicht nachgeführt.
+
 ## Vergleich
 
 | Anbieter | SLA und Gutschrift | Standorte | Redundanz-Bausteine | Zertifikate | DDoS | 4 vCPU/8 GB/160 GB + Backup (netto, Monat) | Statusseite, letzte Tage |

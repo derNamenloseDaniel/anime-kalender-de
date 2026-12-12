@@ -26,6 +26,8 @@ pipeline/check-adn-kuratiert-ton.ts
 pipeline/check-adn-kuratiert.ts
 pipeline/check-adn-laufend-archiv.ts
 pipeline/check-adn-lesetag.ts
+pipeline/check-adn-kalender-leer.ts
+pipeline/check-adn-kalender-lauf.ts
 pipeline/check-adn-mehrfachstart.ts
 pipeline/check-adn-neuzugaenge.ts
 pipeline/check-adn-news-lauf.ts
@@ -259,10 +261,12 @@ pipeline/check-disc-folgewirkung.ts
 pipeline/check-disc-geschwister.ts
 pipeline/check-disc-haendler-weg.ts
 pipeline/check-disc-handlinks.ts
+pipeline/check-disc-hinweis-termin.ts
 pipeline/check-disc-kaufweg-auto.ts
 pipeline/check-disc-nachlese.ts
 pipeline/check-disc-reine-titel.ts
 pipeline/check-disc-suchlinks.ts
+pipeline/check-disc-synopse-negative-kennung.ts
 pipeline/check-disc-teil-hinweis.ts
 pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
@@ -313,6 +317,7 @@ pipeline/check-erscheint-erst.ts
 pipeline/check-erstausgabe-entscheidungen.ts
 pipeline/check-erstausgabe-laufzeit.ts
 pipeline/check-erstausgabe-ohne-weg.ts
+pipeline/check-erstausgabe-ankuendigung.ts
 pipeline/check-erstausgabe.ts
 pipeline/check-erwartet-wort.ts
 pipeline/check-escape-hoerer-faelle.ts
@@ -322,6 +327,8 @@ pipeline/check-favoriten-abgleich.ts
 pipeline/check-favoriten-feed-faelle.ts
 pipeline/check-fetch-pruefungen-fremde-adresse.ts
 pipeline/check-fetch-pruefungen-laufzeit.ts
+pipeline/check-fetch-pruefungen-nahtstellen.ts
+pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
 pipeline/check-film-ohne-weg.ts
@@ -372,6 +379,7 @@ pipeline/check-fsk-franchise.ts
 pipeline/check-fsk-justwatch-bilanz.ts
 pipeline/check-fsk-kopf-hinweis.ts
 pipeline/check-fsk-kopf-render.ts
+pipeline/check-fsk-tmdb-geteilt.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
 pipeline/check-genre-aus-tmdb.ts
@@ -472,6 +480,7 @@ pipeline/check-kalender-filter.ts
 pipeline/check-kalender-listen-speicher.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
+pipeline/check-kalender-tasten.ts
 pipeline/check-kanal-abgehakt.ts
 pipeline/check-kanal-anbieter-eigen.ts
 pipeline/check-kanal-anbieter-weg.ts
@@ -500,6 +509,7 @@ pipeline/check-katalogstart-kasten.ts
 pipeline/check-katalogstart-tag.ts
 pipeline/check-kein-weg-trotz-quelle.ts
 pipeline/check-kern-angebot-seit-lauf.ts
+pipeline/check-kern-angebot-seit-verdrahtung.ts
 pipeline/check-kern-angebot-seit.ts
 pipeline/check-kino-zuletzt.ts
 pipeline/check-kopf-menue.ts
@@ -741,6 +751,7 @@ pipeline/check-sammel-erste-folgen.ts
 pipeline/check-sammel-part.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
+pipeline/check-sammelartikel-bestandsabgleich.ts
 pipeline/check-sammelartikel-tabellen.ts
 pipeline/check-sammelartikel.ts
 pipeline/check-sammeleintrag-synchro.ts
@@ -1037,6 +1048,7 @@ tools/quelltext-lesungen.mjs
 tools/quittung-nach-commit-waechter.mjs
 tools/reihen-synchro-zuerst.test.ts
 tools/sammler-pruefschritt-waechter.mjs
+tools/shared-alias-wache.mjs
 tools/shared-ungetestet.mjs
 tools/skript-aufrufer-wache.mjs
 tools/start-pruefung-wacht.mjs
@@ -1055,6 +1067,7 @@ tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
+tools/wissen-hook-pfade.mjs
 tools/wissen-namen.mjs
 tools/wissen-pfade.mjs
 tools/wissen-zeilen.mjs
@@ -1087,9 +1100,17 @@ pipeline/check-pille-folgen-kalender.ts
 pipeline/check-folgentitel-gegenprobe.ts
 tools/wissen-npm-skripte.mjs
 pipeline/check-pille-ab-luecken.ts
+pipeline/check-wikipedia-laufnummer.ts
 pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
+tools/wissen-bezeichner.mjs
+pipeline/check-speicher-geschuetzt.ts
+pipeline/check-speicher-gesperrt.ts
+tools/cinestar-gesundheit.test.ts
+pipeline/check-tv-luecke.ts
+pipeline/check-ausserhalb-umfang.ts
+pipeline/check-nein-nach-start-bestand-regel.ts

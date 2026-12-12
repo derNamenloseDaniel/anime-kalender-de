@@ -252,10 +252,37 @@ export function ketteArt({ status, conclusion }) {
  * Nächster Schritt für das Ergebnis einer Fahrt-Kette. `ff`: Ergebnis von ffEntscheidung (nur bei grün gebraucht).
  * Rot ohne Probe → 'probe-starten' (main allein prüfen, sonst ist die Schuldsuche blind); rot mit Probe → 'schuldsuche'.
  */
-export function fahrtSchritt({ kette, ff, mainAllein }) {
+export function fahrtSchritt({ kette, ff, mainAllein, probe }) {
   if (kette === 'offen') return { art: 'abwarten' }
   if (kette === 'gruen') return ff.art === 'ff' ? { art: 'ff-pruefen' } : { art: ff.art, grund: ff.grund }
-  return mainAllein === undefined ? { art: 'probe-starten' } : { art: 'schuldsuche' }
+  if (mainAllein === undefined) return { art: 'probe-starten' }
+  // V39 (12.12.2026): Ein Zufallsrot in „main allein“ darf den Zug nicht anhalten. Nur die erste Probe wiederholt sich; ist die Nummer unlesbar, gilt das alte Urteil.
+  if (mainAllein === 'rot' && probe === 1) return { art: 'probe-wiederholen', grund: 'erste Probe main allein rot, einmal wiederholen' }
+  if (mainAllein === 'gruen' && probe === PROBE_MAX) return { art: 'ausreisser', grund: 'erste Probe rot, zweite grün: kein Halt, die nächste Fahrt prüft neu' }
+  return { art: 'schuldsuche' }
+}
+
+export const PROBE_MAX = 2 // „main allein“ läuft höchstens zweimal je Fahrt
+const PROBE_ROT = '; erste Probe rot: '
+
+/** Commit-Nachricht der Probe Nr. `nr`; die zweite trägt die rote Prüfung der ersten (`rot`), damit sie ohne Zwischenspeicher lesbar bleibt. */
+export const probeNachricht = (nr, rot = []) => `Probe ${nr}: main allein (Sammelzug)${rot.length ? `${PROBE_ROT}${rot.join(', ').replace(/\s+/g, ' ')}` : ''}`
+
+/** Nummer der Probe aus der Commit-Nachricht (`probeNachricht`); unlesbar → undefined. */
+export function probeNummer(nachricht) {
+  const m = /^Probe (\d+): main allein/.exec(String(nachricht ?? ''))
+  return m ? Number(m[1]) : undefined
+}
+
+/** Rote Prüfung der ersten Probe aus der Nachricht der zweiten, sonst ''. */
+export const ersteProbeRot = (nachricht) => String(nachricht ?? '').split('\n')[0].split(PROBE_ROT)[1] ?? ''
+
+/** Rote Prüfungen als Lesetext je Job: `Job (Testdatei, …)`, die Testdateien aus der Fehlermeldung (bis zu drei, sonst nur der Job). */
+export function rotePruefungen(jobs) {
+  return jobs.map((j) => {
+    const dateien = [...new Set(String(j.meldung ?? '').match(/[\w.-]+\.test\.m?js/g) ?? [])].slice(0, 3)
+    return dateien.length ? `${j.name} (${dateien.join(', ')})` : j.name
+  })
 }
 
 /** Basisstand für die Grenzen der Ratschen: der Zug vor dem Hereinholen von main (erster Elternteil des Merge-Commits), sonst main selbst. */
@@ -279,8 +306,10 @@ export function ratschenZustand(jobs, grenzeBasis) {
 const FALL_TEXT = { ok: 'eingehalten', ratsche: 'Senkung auf main (nicht der Zug)', zug: 'vom Zug gerissen', 'ratsche-pruefen': 'Basisgrenze unbekannt' }
 
 /** Zeilen für das Fahrt-Log (Schrittzusammenfassung und PR-Kommentar). `kopf`: Zug-Kopf der Fahrt; `urteil`: Ergebnis von schuldsuche oder null. */
-export function fahrtLog({ kopf, kette, schritt, ratschen = [], grenzeBasis = {}, urteil = null }) {
+export function fahrtLog({ kopf, kette, schritt, ratschen = [], grenzeBasis = {}, urteil = null, rot = [] }) {
   const zeilen = [`## Fahrt ${String(kopf).slice(0, 9)}: Kette ${kette}, Schritt ${schritt.art}${schritt.grund ? ` (${schritt.grund})` : ''}`]
+  if (rot.length) zeilen.push(`Roter Check: ${rot.join('; ')}`)
+  if (schritt.art === 'ausreisser') zeilen.push('Ausreißer: „main allein“ war einmal rot und danach grün, ein Zufallsrot; der Zug hält nicht an, diese Fahrt fährt nicht.')
   if (urteil) zeilen.push(`Schuldsuche: ${JSON.stringify(urteil)}`)
   zeilen.push(`Ratschen am Basisstand: ${Object.keys(grenzeBasis).length === 0 ? 'keine gelesen' : Object.entries(grenzeBasis).map(([k, v]) => `${k}=${v}`).join(', ')}`)
   if (ratschen.length === 0) zeilen.push('Ratschen im Fehlschlag: keine gemeldet')

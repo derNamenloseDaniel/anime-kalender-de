@@ -68,6 +68,10 @@ function zeige(favoriten: number[]): string {
   assert.ok(karte('Zwei Termine').includes('border-ak-favorit-rand ring-1 ring-ak-favorit-rand'), 'frisch: goldener Rand und Ring')
   assert.ok(karte('Zwei Termine').includes('<span class="sr-only">Neu in den letzten 24 Stunden:</span>'), 'frisch: Vorlesetext')
   assert.equal(karten.filter((k) => k.includes('data-frisch')).length, 1, 'nur eine Karte ist frisch')
+  /* Reiter „Heute“ (11.12.2026): nur „Zwei Termine“, dessen jüngster Termin heute ist; „Ein Neuer“ (05.12.) bekommt keinen. */
+  assert.ok(karte('Zwei Termine').includes('>Heute</span>'), 'Karte mit heutigem jüngstem Termin: Reiter „Heute“')
+  assert.equal(html.split('>Heute</span>').length - 1, 1, 'genau ein Reiter')
+  assert.ok(!karte('Ein Neuer').includes('>Heute<'), 'früher als heute: kein Reiter')
   assert.ok(!karte('Ein Neuer').includes('favorit-rand') && !karte('Ein Neuer').includes('sr-only'), 'nicht frisch: kein Goldrand, kein Vorlesetext')
 }
 {

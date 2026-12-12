@@ -1,7 +1,7 @@
 /**
  * Führt jede `tools/*.test.mjs` und `.claude/hooks/*-test.mjs` aus: bis zu 6 gleichzeitig (`tools/arbeiterpool.mjs`), Ausgabe je Test gepuffert und alphabetisch.
  * Die langsamsten Tests starten zuerst (sonst läuft am Ende einer allein, Messung 15.10.2026: zusammen 110 s).
- * Ohne `--alle` startet nach dem ersten roten Test keiner mehr; mit `--alle` laufen alle durch, am Ende steht die Liste der roten (Exit 1).
+ * Ohne `--alle` startet nach dem ersten roten Test keiner mehr, und die Zeile „Nicht gestartet (N): …“ nennt alle, die nie liefen (lief nicht ≠ fehlt); mit `--alle` laufen alle durch, am Ende steht die Liste der roten (Exit 1).
  * Alle Tests laufen unter der Bestandssperre (`tools/bestand-sperre.cjs`, wie `check:logic`); sie dürfen `public/data` nicht lesen.
  * Mit `--teil k/n` nur Teil k von n (`tools/tests-teil.mjs`; die PR-Kette fährt zwei Teile in zwei Jobs).
  * Ohne `--nachts` fehlen die Tests, die `tools/pruefung-ort.json` für die Nacht nennt; `--nachts` fährt nur sie (`npm run check:nachts`).
@@ -11,7 +11,7 @@
  */
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { laufePool } from './arbeiterpool.mjs'
+import { laufePool, nichtGestartetZeilen } from './arbeiterpool.mjs'
 import { ohneCiToken } from './bau-umgebung.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
@@ -27,13 +27,13 @@ const alleTests = nachOrt(findeTests(tools, wurzel), leseOrt(wurzel), 'tests', m
 const nachtsMit = alleTests.filter((t) => leseOrt(wurzel).tests?.[`tools/${t}`]?.ort === 'nachts')
 if (modus === 'pr' && nachtsMit.length > 0) console.log(`tests-alle: Nacht-Tests mit berührter Lesedatei laufen im PR mit: ${nachtsMit.join(', ')}`)
 const alle = process.argv.includes('--alle')
-const LANGSAM = ['quellen-pr.test.mjs', 'quellen-pr-pruefung.test.mjs', 'bash-an-angehaengtes-log.test.mjs', 'commit-data.test.mjs', 'akroot-schreibziel.test.mjs']
+const LANGSAM = ['quellen-pr.test.mjs', 'quellen-pr-pruefung.test.mjs', 'bash-an-angehaengtes-log.test.mjs', 'commit-data.test.mjs', 'akroot-schreibziel.test.mjs', 'akroot-schreibziel-2.test.mjs', 'kopf-pruefen.test.mjs', 'ladezeiten-messen.test.mjs', 'ladezeiten-lauf.test.mjs', 'lauf-status-pillen-bild.test.mjs']
 const teil = leseTeil(process.argv)
 const tests = teil ? waehleTeil(alleTests, teil, LANGSAM) : alleTests
 if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von ${alleTests.length} Tests.`)
 
 const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: ohneCiToken(sperreUmgebung()) }))
-const { rote, gelaufen, veraendert } = await laufePool(auftraege, {
+const { rote, gelaufen, ungestartet, veraendert } = await laufePool(auftraege, {
   wurzel,
   alle,
   anfang: LANGSAM.map((t) => tests.indexOf(t)).filter((i) => i >= 0),
@@ -42,6 +42,7 @@ const { rote, gelaufen, veraendert } = await laufePool(auftraege, {
 if (rote.length > 0 && !alle) {
   console.error(`tests-alle: tools/${tests[rote[0].index]} ist rot.`)
   console.error('Weitere Fehler dahinter bleiben verdeckt. Alle roten Tests auf einmal: `node tools/tests-alle.mjs --alle`.')
+  for (const z of nichtGestartetZeilen(ungestartet.map((i) => `tools/${tests[i]}`))) console.error(z)
   process.exit(rote[0].status)
 }
 if (rote.length > 0) {

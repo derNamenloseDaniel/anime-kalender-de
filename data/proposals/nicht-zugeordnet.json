@@ -1,15 +1,6 @@
 {
-  "stand": "2026-12-10",
+  "stand": "2026-12-12",
   "eintraege": [
-    {
-      "titel": "Naruto Shippuden",
-      "artikel": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
-      "tag": "2026-11-25",
-      "anbieter": [
-        "disneyplus"
-      ],
-      "quelle": "Sammelartikel"
-    },
     {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
@@ -29,14 +20,14 @@
       "quelle": "Einzelartikel"
     },
     {
-      "titel": "Sonic the Hedgehog 2",
-      "artikel": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
-      "tag": "2026-12-31",
+      "titel": "The Apothecary Diaries",
+      "artikel": "https://www.anime2you.de/news/1083973/the-apothecary-diaries-zeichnerinnen-feiern-kinostart/",
+      "tag": "2027-03-30",
       "anbieter": [
-        "netflix"
+        "kino"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
       "titel": "Infinite Stratos – Staffel 2 (Komplettbox)",
@@ -197,6 +188,16 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "artikel": "https://www.anime2you.de/news/1073232/dragon-ball-z-blu-ray-box-5-termin/",
+      "tag": "2027-01-15",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
       "titel": "Mushoku Tensei: Jobless Reincarnation",

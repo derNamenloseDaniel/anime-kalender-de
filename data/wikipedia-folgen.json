@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2026-12-10T04:13:16.486Z",
+  "geholtAm": "2026-12-12T04:16:38.579Z",
   "titel": {
     "21": {
       "seite": "One Piece (Anime)/Episodenliste",
@@ -17000,12 +17000,13 @@
         {
           "nr": 1374,
           "st": 4,
-          "dt": "Minithings großer Auftritt"
+          "dt": "Minithings großer Auftritt",
+          "ead": "2026-12-11"
         },
         {
           "nr": 1375,
           "st": 5,
-          "dt": "—"
+          "dt": "Unite-Kampf"
         },
         {
           "nr": 1376,
@@ -17100,6 +17101,16 @@
         {
           "nr": 1394,
           "st": 24,
+          "dt": "—"
+        },
+        {
+          "nr": 1395,
+          "st": 25,
+          "dt": "—"
+        },
+        {
+          "nr": 1396,
+          "st": 26,
           "dt": "—"
         }
       ]
@@ -17359,578 +17370,722 @@
       "folgen": [
         {
           "nr": 1,
+          "st": 1,
           "dt": "Drachenfliegen leicht gemacht"
         },
         {
           "nr": 2,
+          "st": 2,
           "dt": "Schattenspiele"
         },
         {
           "nr": 3,
+          "st": 3,
           "dt": "Einladung zum Maskenball"
         },
         {
           "nr": 4,
+          "st": 4,
           "dt": "Ein Lava spuckender Vulkan"
         },
         {
           "nr": 5,
+          "st": 5,
           "dt": "Königliche Hundebabys"
         },
         {
           "nr": 6,
+          "st": 6,
           "dt": "Schlittenfahren in der Wüste"
         },
         {
           "nr": 7,
+          "st": 7,
           "dt": "Monster im Garten"
         },
         {
           "nr": 8,
+          "st": 8,
           "dt": "Seeungeheuerliches Schottland"
         },
         {
           "nr": 9,
+          "st": 9,
           "dt": "Karneval in Rio"
         },
         {
           "nr": 10,
+          "st": 10,
           "dt": "Eine Jurte voller Sterne"
         },
         {
           "nr": 11,
+          "st": 11,
           "dt": "Schnelllaufschuhe"
         },
         {
           "nr": 12,
+          "st": 12,
           "dt": "Im Land der Pyramiden"
         },
         {
           "nr": 13,
+          "st": 13,
           "dt": "Lampenfieber auf dem Eis"
         },
         {
           "nr": 14,
+          "st": 14,
           "dt": "Trommelfest"
         },
         {
           "nr": 15,
+          "st": 15,
           "dt": "Allein auf großer Bühne"
         },
         {
           "nr": 16,
+          "st": 16,
           "dt": "Papierfliegerei"
         },
         {
           "nr": 17,
+          "st": 17,
           "dt": "Im Wikingercamp"
         },
         {
           "nr": 18,
+          "st": 18,
           "dt": "Schlittenhunderennen"
         },
         {
           "nr": 19,
+          "st": 19,
           "dt": "Fliegende Riesentorte"
         },
         {
           "nr": 20,
+          "st": 20,
           "dt": "Auf Gespensterjagd"
         },
         {
           "nr": 21,
+          "st": 21,
           "dt": "Lieblingsstar hautnah"
         },
         {
           "nr": 22,
+          "st": 22,
           "dt": "Scheue Paradiesvögel"
         },
         {
           "nr": 23,
+          "st": 23,
           "dt": "Schwingt die Pinsel!"
         },
         {
           "nr": 24,
+          "st": 24,
           "dt": "Geburtstagsfeier in Mexiko"
         },
         {
           "nr": 25,
+          "st": 25,
           "dt": "Elefantenbabybad"
         },
         {
           "nr": 26,
+          "st": 26,
           "dt": "Essen mit Familie"
         },
         {
           "nr": 27,
+          "st": 27,
           "dt": "Show vor großem Publikum"
         },
         {
           "nr": 28,
+          "st": 28,
           "dt": "Seifenkistenrennen"
         },
         {
           "nr": 29,
+          "st": 29,
           "dt": "Käsejagd"
         },
         {
           "nr": 30,
+          "st": 30,
           "dt": "Entlaufener Dinosaurier"
         },
         {
           "nr": 31,
+          "st": 31,
           "dt": "Verlorene Fundstücke"
         },
         {
           "nr": 32,
+          "st": 32,
           "dt": "Australische Tiere"
         },
         {
           "nr": 33,
+          "st": 33,
           "dt": "Verirrte Pinguine"
         },
         {
           "nr": 34,
+          "st": 34,
           "dt": "Moritz, der Zauberer"
         },
         {
           "nr": 35,
+          "st": 35,
           "dt": "Ausflug ins All"
         },
         {
           "nr": 36,
+          "st": 36,
           "dt": "Feuer im Wald"
         },
         {
           "nr": 37,
+          "st": 37,
           "dt": "Auf der Suche nach Marek"
         },
         {
           "nr": 38,
+          "st": 38,
           "dt": "Alle Farben der Welt"
         },
         {
           "nr": 39,
+          "st": 39,
           "dt": "Piratenschatzsuche"
         },
         {
           "nr": 40,
+          "st": 40,
           "dt": "Echte Piloten"
         },
         {
           "nr": 41,
+          "st": 41,
           "dt": "Verschwundenes Spielzeug"
         },
         {
           "nr": 42,
+          "st": 42,
           "dt": "Löwentanz"
         },
         {
           "nr": 43,
+          "st": 43,
           "dt": "Rasante Fahrt im Dunkeln"
         },
         {
           "nr": 44,
+          "st": 44,
           "dt": "Gigantischer Schneemann"
         },
         {
           "nr": 45,
+          "st": 45,
           "dt": "Endlich ein Fahrrad"
         },
         {
           "nr": 46,
+          "st": 46,
           "dt": "Rasender Inselzug"
         },
         {
           "nr": 47,
+          "st": 47,
           "dt": "Fliegender Teddybär"
         },
         {
           "nr": 48,
+          "st": 48,
           "dt": "Freunde unter Wasser"
         },
         {
           "nr": 49,
+          "st": 49,
           "dt": "Fühl die Musik!"
         },
         {
           "nr": 50,
+          "st": 50,
           "dt": "Ritterspiele"
         },
         {
           "nr": 51,
+          "st": 51,
           "dt": "Wünsche aus der Wunderlampe"
         },
         {
           "nr": 52,
+          "st": 52,
           "dt": "Chaos auf dem Bauernhof"
         },
         {
-          "nr": 1,
+          "nr": 53,
+          "st": 1,
           "dt": "Chaos in Hong Kong"
         },
         {
-          "nr": 2,
+          "nr": 54,
+          "st": 2,
           "dt": "Die Suche nach dem Yeti"
         },
         {
-          "nr": 3,
+          "nr": 55,
+          "st": 3,
           "dt": "Schwimmende Schweinchen"
         },
         {
-          "nr": 4,
+          "nr": 56,
+          "st": 4,
           "dt": "Das Muskelpaket"
         },
         {
-          "nr": 5,
+          "nr": 57,
+          "st": 5,
           "dt": "Team Tango"
         },
         {
-          "nr": 6,
+          "nr": 58,
+          "st": 6,
           "dt": "Eisbären und Eisberge"
         },
         {
-          "nr": 7,
+          "nr": 59,
+          "st": 7,
           "dt": "Hilfe in den Alpen"
         },
         {
-          "nr": 8,
+          "nr": 60,
+          "st": 8,
           "dt": "Eine große Idee"
         },
         {
-          "nr": 9,
+          "nr": 61,
+          "st": 9,
           "dt": "Gefahr auf der Baustelle"
         },
         {
-          "nr": 10,
+          "nr": 62,
+          "st": 10,
           "dt": "Riesige Roboter"
         },
         {
-          "nr": 11,
+          "nr": 63,
+          "st": 11,
           "dt": "Ein pelziger Ausreißer"
         },
         {
-          "nr": 12,
+          "nr": 64,
+          "st": 12,
           "dt": "Das Riesenbaby"
         },
         {
-          "nr": 13,
+          "nr": 65,
+          "st": 13,
           "dt": "Trickreiche Trolle"
         },
         {
-          "nr": 14,
+          "nr": 66,
+          "st": 14,
           "dt": "Der Riesendino"
         },
         {
-          "nr": 15,
+          "nr": 67,
+          "st": 15,
           "dt": "Reise in die Vergangenheit (1)"
         },
         {
-          "nr": 16,
+          "nr": 68,
+          "st": 16,
           "dt": "Reise in die Vergangenheit (2)"
         },
         {
-          "nr": 17,
+          "nr": 69,
+          "st": 17,
           "dt": "Fröhliches Halloween"
         },
         {
-          "nr": 18,
+          "nr": 70,
+          "st": 18,
           "dt": "Der kleine Detektiv"
         },
         {
-          "nr": 19,
+          "nr": 71,
+          "st": 19,
           "dt": "Julios Homerun"
         },
         {
-          "nr": 20,
+          "nr": 72,
+          "st": 20,
           "dt": "Die Waffelteig-Welle"
         },
         {
-          "nr": 21,
+          "nr": 73,
+          "st": 21,
           "dt": "Sheriff Susanna"
         },
         {
-          "nr": 22,
+          "nr": 74,
+          "st": 22,
           "dt": "Jett und der Wal"
         },
         {
-          "nr": 23,
+          "nr": 75,
+          "st": 23,
           "dt": "Verschwunden im Bermuda-Dreieck"
         },
         {
-          "nr": 24,
+          "nr": 76,
+          "st": 24,
           "dt": "Verschwunden im Bermuda-Dreieck"
         },
         {
-          "nr": 25,
+          "nr": 77,
+          "st": 25,
           "dt": "Lach, Prinz, lach!"
         },
         {
-          "nr": 26,
+          "nr": 78,
+          "st": 26,
           "dt": "Das Piano Problem"
         },
         {
-          "nr": 27,
+          "nr": 79,
+          "st": 27,
           "dt": "Die Brieffreundin vom Mars"
         },
         {
-          "nr": 28,
+          "nr": 80,
+          "st": 28,
           "dt": "Weihnachten in Australien"
         },
         {
-          "nr": 29,
+          "nr": 81,
+          "st": 29,
           "dt": "Von Singapur nach Ecuador"
         },
         {
-          "nr": 30,
+          "nr": 82,
+          "st": 30,
           "dt": "Der Drache fliegt"
         },
         {
-          "nr": 31,
+          "nr": 83,
+          "st": 31,
           "dt": "Immer der Nase nach"
         },
         {
-          "nr": 32,
+          "nr": 84,
+          "st": 32,
           "dt": "Der rollende Riesenkürbis"
         },
         {
-          "nr": 33,
+          "nr": 85,
+          "st": 33,
           "dt": "Verzwickter Zwillings-Zwist"
         },
         {
-          "nr": 34,
+          "nr": 86,
+          "st": 34,
           "dt": "Schnee in der Wüste"
         },
         {
-          "nr": 35,
+          "nr": 87,
+          "st": 35,
           "dt": "Die Suche nach der Meerjungfrau"
         },
         {
-          "nr": 36,
+          "nr": 88,
+          "st": 36,
           "dt": "Dalmatiner-Hundesport"
         },
         {
-          "nr": 37,
+          "nr": 89,
+          "st": 37,
           "dt": "Ein Vogelhaus in Barcelona"
         },
         {
-          "nr": 38,
+          "nr": 90,
+          "st": 38,
           "dt": "Der Kater im Karton"
         },
         {
-          "nr": 39,
+          "nr": 91,
+          "st": 39,
           "dt": "Die Ruhe vor dem Sturm"
         },
         {
-          "nr": 40,
+          "nr": 92,
+          "st": 40,
           "dt": "Eine ganz besondere Lieferung (1)"
         },
         {
-          "nr": 41,
+          "nr": 93,
+          "st": 41,
           "dt": "Eine ganz besondere Lieferung (2)"
         },
         {
-          "nr": 42,
+          "nr": 94,
+          "st": 42,
           "dt": "Das große Ballett"
         },
         {
-          "nr": 43,
+          "nr": 95,
+          "st": 43,
           "dt": "Der Hirte und seine Schafe"
         },
         {
-          "nr": 44,
+          "nr": 96,
+          "st": 44,
           "dt": "Dinos im Regen"
         },
         {
-          "nr": 45,
+          "nr": 97,
+          "st": 45,
           "dt": "Das Kreisel-Chaos"
         },
         {
-          "nr": 46,
+          "nr": 98,
+          "st": 46,
           "dt": "Gewirbelt und gefischt!"
         },
         {
-          "nr": 47,
+          "nr": 99,
+          "st": 47,
           "dt": "Mit der Kutsche durch Rom"
         },
         {
-          "nr": 48,
+          "nr": 100,
+          "st": 48,
           "dt": "Das Kamel im Kostüm"
         },
         {
-          "nr": 49,
+          "nr": 101,
+          "st": 49,
           "dt": "Jett, der Spion"
         },
         {
-          "nr": 50,
+          "nr": 102,
+          "st": 50,
           "dt": "Das große Gokart Rennen"
         },
         {
-          "nr": 51,
+          "nr": 103,
+          "st": 51,
           "dt": "Der Hindernisparcours"
         },
         {
-          "nr": 52,
+          "nr": 104,
+          "st": 52,
           "dt": "Loch Ness friert zu!"
         },
         {
-          "nr": 1,
+          "nr": 105,
+          "st": 1,
           "dt": "Auf den Spuren der Wildpferde"
         },
         {
-          "nr": 2,
+          "nr": 106,
+          "st": 2,
           "dt": "Baumhaus in Gefahr"
         },
         {
-          "nr": 3,
+          "nr": 107,
+          "st": 3,
           "dt": "Mission auf dem Mond"
         },
         {
-          "nr": 4,
+          "nr": 108,
+          "st": 4,
           "dt": "Der mutige Pilot"
         },
         {
-          "nr": 5,
+          "nr": 109,
+          "st": 5,
           "dt": "Das Gepäck ist weg!"
         },
         {
-          "nr": 6,
+          "nr": 110,
+          "st": 6,
           "dt": "Helden der heißen Quellen"
         },
         {
-          "nr": 7,
+          "nr": 111,
+          "st": 7,
           "dt": "Das Computervirus"
         },
         {
-          "nr": 8,
+          "nr": 112,
+          "st": 8,
           "dt": "Spaß auf den Philippinen"
         },
         {
-          "nr": 9,
+          "nr": 113,
+          "st": 9,
           "dt": "Die Entenpolizei"
         },
         {
-          "nr": 10,
+          "nr": 114,
+          "st": 10,
           "dt": "Rauf und runter"
         },
         {
-          "nr": 11,
+          "nr": 115,
+          "st": 11,
           "dt": "Basketball im All"
         },
         {
-          "nr": 12,
+          "nr": 116,
+          "st": 12,
           "dt": "Jett, der Surfer"
         },
         {
-          "nr": 13,
+          "nr": 117,
+          "st": 13,
           "dt": "Das Riesenkäfer-Problem (Teil 1)"
         },
         {
-          "nr": 14,
+          "nr": 118,
+          "st": 14,
           "dt": "Das Riesenkäfer-Problem (Teil 2)"
         },
         {
-          "nr": 15,
+          "nr": 119,
+          "st": 15,
           "dt": "Die unterirdische Stadt"
         },
         {
-          "nr": 16,
+          "nr": 120,
+          "st": 16,
           "dt": "Der Damm der Biber"
         },
         {
-          "nr": 17,
+          "nr": 121,
+          "st": 17,
           "dt": "Trubel in Thailand"
         },
         {
-          "nr": 18,
+          "nr": 122,
+          "st": 18,
           "dt": "Die größte Sandburg der Welt"
         },
         {
-          "nr": 19,
+          "nr": 123,
+          "st": 19,
           "dt": "Theater in China"
         },
         {
-          "nr": 20,
+          "nr": 124,
+          "st": 20,
           "dt": "Regenzeit in Kenia"
         },
         {
-          "nr": 21,
+          "nr": 125,
+          "st": 21,
           "dt": "Galileas Sternbild"
         },
         {
-          "nr": 22,
+          "nr": 126,
+          "st": 22,
           "dt": "Moskaus Metro"
         },
         {
-          "nr": 23,
+          "nr": 127,
+          "st": 23,
           "dt": "Die Geigerin von Budapest"
         },
         {
-          "nr": 24,
+          "nr": 128,
+          "st": 24,
           "dt": "Chaos am Imbisswagen"
         },
         {
-          "nr": 25,
+          "nr": 129,
+          "st": 25,
           "dt": "Mutig wie ein Löwe"
         },
         {
-          "nr": 26,
+          "nr": 130,
+          "st": 26,
           "dt": "Geburtstagsparty am Leuchtturm"
         },
         {
-          "nr": 27,
+          "nr": 131,
+          "st": 27,
           "dt": "Welpen im Ballsaal"
         },
         {
-          "nr": 28,
+          "nr": 132,
+          "st": 28,
           "dt": "Die Suche nach dem Mantarochen"
         },
         {
-          "nr": 29,
+          "nr": 133,
+          "st": 29,
           "dt": "Jett und die Fata Morgana"
         },
         {
-          "nr": 30,
+          "nr": 134,
+          "st": 30,
           "dt": "Königliche Kutschfahrt"
         },
         {
-          "nr": 31,
+          "nr": 135,
+          "st": 31,
           "dt": "Jett, das Stuntflugzeug (Teil 1)"
         },
         {
-          "nr": 32,
+          "nr": 136,
+          "st": 32,
           "dt": "Jett, das Stuntflugzeug (Teil 2)"
         },
         {
-          "nr": 33,
+          "nr": 137,
+          "st": 33,
           "dt": "Elefantöses Bauchweh"
         },
         {
-          "nr": 34,
+          "nr": 138,
+          "st": 34,
           "dt": "Abenteuer im Schnee"
         },
         {
-          "nr": 35,
+          "nr": 139,
+          "st": 35,
           "dt": "Hochzeit unter Wasser"
         },
         {
-          "nr": 36,
+          "nr": 140,
+          "st": 36,
           "dt": "Klebriges Chaos in Kanada"
         },
         {
-          "nr": 37,
+          "nr": 141,
+          "st": 37,
           "dt": "Helfer für die Helfer"
         },
         {
-          "nr": 38,
+          "nr": 142,
+          "st": 38,
           "dt": "Ein Wiedersehen im Weltall"
         },
         {
-          "nr": 39,
+          "nr": 143,
+          "st": 39,
           "dt": "Der Riesen-Burrito"
         },
         {
-          "nr": 40,
+          "nr": 144,
+          "st": 40,
           "dt": "Die Kiwi-Katastrophe"
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-10T18:03:16.822Z",
+  "scrapedAt": "2026-12-12T10:01:43.700Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -53106,7 +53106,7 @@
       "seriesId": "G3KHEVDJ7",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-04",
+      "geprueftAm": "2026-12-11",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -53422,10 +53422,10 @@
         {
           "name": "Die Tagebücher der Apothekerin Staffel 3",
           "staffelId": "GS00384044JAJP",
-          "folgen": 10,
-          "kacheln": 10,
-          "deutsch": 7,
-          "fremd": 0,
+          "folgen": 11,
+          "kacheln": 11,
+          "deutsch": 8,
+          "fremd": 1,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
@@ -53469,11 +53469,18 @@
               "guid": "GE00384333DEDE",
               "laufend": 7,
               "verfuegbarAb": "2026-12-04T15:00:00Z"
+            },
+            {
+              "nummer": 56,
+              "guid": "GE00384334DEDE",
+              "laufend": 8,
+              "verfuegbarAb": "2026-12-11T15:10:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384334DEDE",
         "GE00384333DEDE",
         "GE00384332DEDE",
         "GE00384331DEDE",
@@ -168972,16 +168979,16 @@
       "seriesId": "GT00383999",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-04",
+      "geprueftAm": "2026-12-11",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "Staffel 1",
           "staffelId": "GS00384024JAJP",
-          "folgen": 9,
-          "kacheln": 9,
-          "deutsch": 6,
-          "fremd": 0,
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 7,
+          "fremd": 1,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
@@ -169019,11 +169026,18 @@
               "guid": "GE00384160DEDE",
               "laufend": 6,
               "verfuegbarAb": "2026-12-04T16:00:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GE00384161DEDE",
+              "laufend": 7,
+              "verfuegbarAb": "2026-12-11T16:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384161DEDE",
         "GE00384160DEDE",
         "GE00384159DEDE",
         "GE00384158DEDE",
@@ -169037,15 +169051,15 @@
       "seriesId": "GT00384015",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-05",
+      "geprueftAm": "2026-12-12",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "Staffel 1",
           "staffelId": "GS00384047JAJP",
-          "folgen": 9,
-          "kacheln": 9,
-          "deutsch": 6,
+          "folgen": 10,
+          "kacheln": 10,
+          "deutsch": 7,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -169084,11 +169098,18 @@
               "guid": "GE00384368DEDE",
               "laufend": 6,
               "verfuegbarAb": "2026-12-05T09:30:00Z"
+            },
+            {
+              "nummer": 7,
+              "guid": "GE00384369DEDE",
+              "laufend": 7,
+              "verfuegbarAb": "2026-12-12T09:30:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384369DEDE",
         "GE00384368DEDE",
         "GE00384367DEDE",
         "GE00384366DEDE",

@@ -24,6 +24,8 @@ export interface Quelle {
   gelesenAm?: string
   /** Mit `gelesenAm`: das Datum des Termins, das jener Abruf gezeigt hat. Nicht `sagt`: das hält die erste Aussage fest, oft unseren Termin von damals. */
   bestaetigt?: string
+  /** Nur Disc-Termine aus den News (N-215): die Ausgabe, die das Zitat dieses einen Termins nennt („Box 5“, „Vol 2“); fehlt, wenn es keine eindeutige nennt. Leser: `pipeline/lib/disc-termin.ts`. */
+  ausgabeHinweis?: string
   /** Was die Quelle sagt, sofern auslesbar — etwa ein Datum. */
   sagt?: string
   /** Laut Artikel (Beleg-Lesung); `ausgabeAm`: bei einer Produktseite der Erscheinungstag der Ausgabe, kein Textdatum. */

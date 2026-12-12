@@ -2,7 +2,7 @@ import { log, readJson } from '../lib/util.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import type { Fsk, Title } from '../../shared/types.ts'
 
-const FSK_STUFEN: readonly number[] = [0, 6, 12, 16, 18]
+export const FSK_STUFEN: readonly number[] = [0, 6, 12, 16, 18]
 
 /**
  * JustWatchs Altersangabe → FSK-Stufe. Erkannt werden nur „12", „12+" und „FSK 12"; alles andere
@@ -16,14 +16,17 @@ export function stufeAusJustwatch(roh: string | null | undefined): Fsk | undefin
 
 /**
  * Zusicherung: `fskQuelle: 'justwatch'` steht nur bei einem Wert in {0,6,12,16,18}, und nie bei einem Titel,
- * für den TMDB eine Freigabe liefert (`tmdbFsk`) — die Anbieter-Angabe ist nur Rückfall.
+ * für den TMDB eine Freigabe liefert (`tmdbFsk`) — die Anbieter-Angabe ist nur Rückfall. Ausnahme `tmdb-geteilt`: dort **ist** der Wert
+ * die TMDB-Freigabe des geteilten Films (der Bau verwirft sie sonst), er muss ihr entsprechen.
  */
 export function fskQuelleFehler(titles: Iterable<Title>, tmdbFsk: (id: number) => Fsk | undefined): string[] {
   const fehler: string[] = []
   for (const t of titles) {
     if (t.fskQuelle === undefined) continue
     if (t.fsk === undefined || !FSK_STUFEN.includes(t.fsk)) fehler.push(`Anime ${t.id}: fskQuelle ${t.fskQuelle} ohne gültige FSK-Stufe (${t.fsk})`)
-    if (tmdbFsk(t.id) !== undefined) fehler.push(`Anime ${t.id}: fskQuelle ${t.fskQuelle}, obwohl TMDB eine Freigabe liefert`)
+    if (t.fskQuelle === 'tmdb-geteilt') {
+      if (tmdbFsk(t.id) !== t.fsk) fehler.push(`Anime ${t.id}: fskQuelle tmdb-geteilt, aber TMDB sagt ${tmdbFsk(t.id)} statt ${t.fsk}`)
+    } else if (tmdbFsk(t.id) !== undefined) fehler.push(`Anime ${t.id}: fskQuelle ${t.fskQuelle}, obwohl TMDB eine Freigabe liefert`)
   }
   return fehler
 }

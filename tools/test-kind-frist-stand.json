@@ -1,5 +1,6 @@
 {
   "tools/abnahme-freigabe.test.mjs": 1,
+  "tools/akroot-schreibziel-2.test.mjs": 0,
   "tools/akroot-schreibziel.test.mjs": 5,
   "tools/apt-fremdquelle.test.mjs": 1,
   "tools/bash-an-angehaengtes-log.test.mjs": 1,
@@ -75,7 +76,6 @@
   "tools/pruefgrund.test.mjs": 1,
   "tools/pruefliste-asid.test.mjs": 1,
   "tools/pruefrunden-hook.test.mjs": 1,
-  "tools/quarantaene-pruefungen.test.ts": 1,
   "tools/quarantaene.test.mjs": 1,
   "tools/quellen-aufsetzen-belege.test.mjs": 1,
   "tools/quellen-aufsetzen.test.mjs": 1,

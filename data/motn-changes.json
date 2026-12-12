@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 21
+    "2026-12": 27
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1372,7 +1372,7 @@
       "imdbId": "tt13468658",
       "tmdbId": "tv/112659",
       "dienst": "prime",
-      "am": "2026-11-26",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -1471,7 +1471,7 @@
       "imdbId": "tt6075088",
       "tmdbId": "tv/91445",
       "dienst": "prime",
-      "am": "2026-11-18",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -1482,7 +1482,7 @@
       "imdbId": "tt31589662",
       "tmdbId": "tv/243875",
       "dienst": "prime",
-      "am": "2026-12-01",
+      "am": "2026-12-10",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -1504,7 +1504,7 @@
       "imdbId": "tt9812666",
       "tmdbId": "tv/101666",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -1592,7 +1592,7 @@
       "imdbId": "tt0348913",
       "tmdbId": "tv/2566",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -1636,7 +1636,7 @@
       "imdbId": "tt7587890",
       "tmdbId": "tv/79744",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2109,7 +2109,7 @@
       "imdbId": "tt8503572",
       "tmdbId": "tv/115150",
       "dienst": "prime",
-      "am": "2026-11-18",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2365,8 +2365,8 @@
       "imdbId": "tt29921437",
       "tmdbId": "tv/240459",
       "dienst": "prime",
-      "am": "2026-11-26",
-      "deutsch": false,
+      "am": "2026-12-12",
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:23354635:prime": {
@@ -2438,8 +2438,9 @@
       "imdbId": "tt4542568",
       "tmdbId": "tv/63087",
       "dienst": "prime",
-      "am": "2026-09-01",
-      "deutsch": false
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:15415526:prime": {
       "art": "removed",
@@ -2562,7 +2563,7 @@
       "imdbId": "tt11192306",
       "tmdbId": "tv/95057",
       "dienst": "prime",
-      "am": "2026-11-29",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -2681,7 +2682,7 @@
       "imdbId": "tt32634020",
       "tmdbId": "tv/313173",
       "dienst": "prime",
-      "am": "2026-11-14",
+      "am": "2026-12-11",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -2801,8 +2802,9 @@
       "imdbId": "tt1945937",
       "tmdbId": "tv/74866",
       "dienst": "prime",
-      "am": "2026-09-01",
-      "deutsch": false
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:10458:prime": {
       "art": "removed",
@@ -2937,7 +2939,7 @@
       "imdbId": "tt11165808",
       "tmdbId": "tv/205475",
       "dienst": "prime",
-      "am": "2026-11-27",
+      "am": "2026-12-10",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -3013,8 +3015,9 @@
       "imdbId": "tt6470478",
       "tmdbId": "tv/71712",
       "dienst": "prime",
-      "am": "2026-10-18",
-      "deutsch": true
+      "am": "2026-12-11",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "removed:8:prime": {
       "art": "removed",
@@ -3423,8 +3426,9 @@
       "imdbId": "tt38346228",
       "tmdbId": "tv/331731",
       "dienst": "prime",
-      "am": "2026-09-25",
-      "deutsch": true
+      "am": "2026-12-10",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:83:prime": {
       "art": "removed",
@@ -4986,7 +4990,7 @@
       "imdbId": "tt2261391",
       "tmdbId": "tv/44006",
       "dienst": "prime",
-      "am": "2026-12-08",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -5570,7 +5574,7 @@
       "imdbId": "tt0427042",
       "tmdbId": "tv/11157",
       "dienst": "prime",
-      "am": "2026-09-27",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -5724,7 +5728,7 @@
       "imdbId": "tt32150711",
       "tmdbId": "tv/280184",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -5774,13 +5778,13 @@
     },
     "removed:58781:prime": {
       "art": "removed",
-      "titel": "Meine Freundin Conni",
+      "titel": "Conni",
       "originalTitel": "Meine Freundin Conni",
       "imdbId": "tt2194356",
       "tmdbId": "tv/70272",
       "dienst": "prime",
-      "am": "2026-11-13",
-      "deutsch": false,
+      "am": "2026-12-12",
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:5054643:prime": {
@@ -7014,7 +7018,7 @@
       "imdbId": "tt7269100",
       "tmdbId": "tv/74538",
       "dienst": "prime",
-      "am": "2026-10-19",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -7078,8 +7082,9 @@
       "imdbId": "tt0163503",
       "tmdbId": "tv/4498",
       "dienst": "prime",
-      "am": "2026-10-14",
-      "deutsch": false
+      "am": "2026-12-10",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "new:25980564:netflix": {
       "art": "new",
@@ -7141,7 +7146,7 @@
       "imdbId": "tt38639909",
       "tmdbId": "tv/331582",
       "dienst": "prime",
-      "am": "2026-11-24",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -7874,7 +7879,7 @@
       "imdbId": "tt13138972",
       "tmdbId": "tv/115771",
       "dienst": "prime",
-      "am": "2026-11-06",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -8246,8 +8251,9 @@
       "imdbId": "tt10720724",
       "tmdbId": "tv/93794",
       "dienst": "prime",
-      "am": "2026-10-12",
-      "deutsch": false
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": false
     },
     "removed:1559:prime": {
       "art": "removed",
@@ -8586,7 +8592,7 @@
       "imdbId": "tt1486217",
       "tmdbId": "tv/10283",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -8984,7 +8990,7 @@
       "imdbId": "tt2983290",
       "tmdbId": "tv/62459",
       "dienst": "prime",
-      "am": "2026-10-19",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -9061,7 +9067,7 @@
       "imdbId": "tt4687892",
       "tmdbId": "tv/66869",
       "dienst": "prime",
-      "am": "2026-10-19",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -9072,7 +9078,7 @@
       "imdbId": "tt4947608",
       "tmdbId": "tv/67709",
       "dienst": "prime",
-      "am": "2026-10-19",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -9094,7 +9100,7 @@
       "imdbId": "tt2275990",
       "tmdbId": "tv/59312",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -9443,7 +9449,7 @@
       "imdbId": "tt2098220",
       "tmdbId": "tv/46298",
       "dienst": "prime",
-      "am": "2026-12-06",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -10301,7 +10307,7 @@
       "imdbId": "tt2575684",
       "tmdbId": "tv/46004",
       "dienst": "prime",
-      "am": "2026-11-29",
+      "am": "2026-12-11",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -10312,7 +10318,7 @@
       "imdbId": "tt4577466",
       "tmdbId": "tv/64043",
       "dienst": "prime",
-      "am": "2026-11-26",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -10389,7 +10395,7 @@
       "imdbId": "tt1076942",
       "tmdbId": "tv/36651",
       "dienst": "prime",
-      "am": "2026-10-31",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -12325,7 +12331,7 @@
       "imdbId": "tt0098769",
       "tmdbId": "tv/9693",
       "dienst": "prime",
-      "am": "2026-11-14",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -12908,8 +12914,8 @@
       "imdbId": "tt33513531",
       "tmdbId": "tv/273096",
       "dienst": "prime",
-      "am": "2026-11-18",
-      "deutsch": false,
+      "am": "2026-12-12",
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:80693:prime": {
@@ -12952,7 +12958,7 @@
       "imdbId": "tt2622982",
       "tmdbId": "tv/45997",
       "dienst": "prime",
-      "am": "2026-11-27",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13612,7 +13618,7 @@
       "imdbId": "tt2294076",
       "tmdbId": "tv/43967",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13678,7 +13684,7 @@
       "imdbId": "tt1532495",
       "tmdbId": "tv/91746",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-11",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13689,7 +13695,7 @@
       "imdbId": "tt0103442",
       "tmdbId": "tv/4414",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13964,7 +13970,7 @@
       "imdbId": "tt1872328",
       "tmdbId": "tv/38560",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -15405,7 +15411,7 @@
       "imdbId": "tt9128874",
       "tmdbId": "tv/97085",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -15493,7 +15499,7 @@
       "imdbId": "tt3132738",
       "tmdbId": "tv/49157",
       "dienst": "prime",
-      "am": "2026-11-25",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -15779,7 +15785,7 @@
       "imdbId": "tt7684260",
       "tmdbId": "tv/83256",
       "dienst": "prime",
-      "am": "2026-11-26",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -15790,9 +15796,9 @@
       "imdbId": "tt2399794",
       "tmdbId": "tv/60803",
       "dienst": "prime",
-      "am": "2026-11-26",
-      "deutsch": false,
-      "deutschBeiDienst": false
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "removed:20933338:prime": {
       "art": "removed",
@@ -16296,7 +16302,7 @@
       "imdbId": "tt32332970",
       "tmdbId": "tv/248866",
       "dienst": "prime",
-      "am": "2026-11-27",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -16879,7 +16885,7 @@
       "imdbId": "tt0329829",
       "tmdbId": "tv/5200",
       "dienst": "prime",
-      "am": "2026-11-29",
+      "am": "2026-12-11",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -17759,7 +17765,7 @@
       "imdbId": "tt27502465",
       "tmdbId": "tv/212989",
       "dienst": "prime",
-      "am": "2026-12-08",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -19082,7 +19088,348 @@
       "am": "2026-12-09",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:13850:disney": {
+      "art": "new",
+      "titel": "Snow Angels",
+      "originalTitel": "Snöänglar",
+      "imdbId": "tt11385266",
+      "tmdbId": "tv/121950",
+      "dienst": "disney",
+      "am": "2026-12-11",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:26635370:netflix": {
+      "art": "new",
+      "titel": "The Murder of JonBenét Ramsey",
+      "originalTitel": "The Murder of JonBenét Ramsey",
+      "imdbId": "tt31614143",
+      "tmdbId": "tv/270596",
+      "dienst": "netflix",
+      "am": "2026-12-10",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:72533:prime": {
+      "art": "removed",
+      "titel": "Les Roses de Dublin",
+      "originalTitel": "Les Roses de Dublin",
+      "imdbId": "tt0280306",
+      "tmdbId": "tv/72285",
+      "dienst": "prime",
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:11923:prime": {
+      "art": "removed",
+      "titel": "Inazuma Eleven",
+      "originalTitel": "イナズマイレブン",
+      "imdbId": "tt2189248",
+      "tmdbId": "tv/42912",
+      "dienst": "prime",
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:38757:prime": {
+      "art": "removed",
+      "titel": "Mother at Fourteen",
+      "originalTitel": "14才の母",
+      "imdbId": "tt0969666",
+      "tmdbId": "tv/4645",
+      "dienst": "prime",
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:49945:prime": {
+      "art": "new",
+      "titel": "Originalos",
+      "originalTitel": "Originalos?",
+      "imdbId": "tt1704499",
+      "tmdbId": "tv/92606",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:23354613:prime": {
+      "art": "new",
+      "titel": "Takumi-kun Series: Drama",
+      "originalTitel": "タクミくんシリーズ －Drama－",
+      "imdbId": "tt38493316",
+      "tmdbId": "tv/299056",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:25872140:prime": {
+      "art": "new",
+      "titel": "Minibods",
+      "originalTitel": "Minibods",
+      "imdbId": "tt27516539",
+      "tmdbId": "tv/233472",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:19839369:prime": {
+      "art": "new",
+      "titel": "The Child Snatcher: Manhunt",
+      "originalTitel": "The Child Snatcher: Manhunt",
+      "imdbId": "tt34319348",
+      "tmdbId": "tv/232258",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:25861908:netflix": {
+      "art": "new",
+      "titel": "Tantara",
+      "originalTitel": "천천히 강렬하게",
+      "imdbId": "tt35685457",
+      "tmdbId": "tv/256726",
+      "dienst": "netflix",
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:29438:netflix": {
+      "art": "new",
+      "titel": "Life's Punchline",
+      "originalTitel": "コントが始まる",
+      "imdbId": "tt15073094",
+      "tmdbId": "tv/121854",
+      "dienst": "netflix",
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:7936:netflix": {
+      "art": "new",
+      "titel": "Schooled",
+      "originalTitel": "Schooled",
+      "imdbId": "tt6546758",
+      "tmdbId": "tv/81924",
+      "dienst": "netflix",
+      "am": "2026-12-11",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:44001:prime": {
+      "art": "removed",
+      "titel": "Trotro",
+      "originalTitel": "L'Âne Trotro",
+      "imdbId": "tt1074443",
+      "tmdbId": "tv/63775",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:17646:prime": {
+      "art": "removed",
+      "titel": "Vella Raja",
+      "originalTitel": "வெள்ள ராஜா",
+      "imdbId": "tt9377880",
+      "tmdbId": "tv/84755",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:14338:prime": {
+      "art": "removed",
+      "titel": "Tales from the Cryptkeeper",
+      "originalTitel": "Tales from the Cryptkeeper",
+      "imdbId": "tt0122837",
+      "tmdbId": "tv/13455",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:10675:prime": {
+      "art": "removed",
+      "titel": "Darknet",
+      "originalTitel": "Darknet",
+      "imdbId": "tt3120568",
+      "tmdbId": "tv/62987",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:5471:prime": {
+      "art": "removed",
+      "titel": "Unsolved Mysteries",
+      "originalTitel": "Unsolved Mysteries",
+      "imdbId": "tt0094574",
+      "tmdbId": "tv/126",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:70489:prime": {
+      "art": "removed",
+      "titel": "Reporter Blues",
+      "originalTitel": "Reporter Blues",
+      "imdbId": "tt0296401",
+      "tmdbId": "tv/45003",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:66664:prime": {
+      "art": "removed",
+      "titel": "Trakehnerblut",
+      "originalTitel": "Trakehnerblut",
+      "imdbId": "tt7645474",
+      "tmdbId": "tv/76525",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:9588:prime": {
+      "art": "removed",
+      "titel": "Curious George",
+      "originalTitel": "Curious George",
+      "imdbId": "tt0449545",
+      "tmdbId": "tv/656",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:2449048:prime": {
+      "art": "removed",
+      "titel": "Gecko's Garage 3D",
+      "originalTitel": "Gecko's Garage 3D",
+      "imdbId": "tt14865674",
+      "tmdbId": "tv/219000",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:16829:prime": {
+      "art": "removed",
+      "titel": "SHIROBAKO",
+      "originalTitel": "SHIROBAKO",
+      "imdbId": "tt3985228",
+      "tmdbId": "tv/64492",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10727:prime": {
+      "art": "removed",
+      "titel": "Lucky Star",
+      "originalTitel": "らき☆すた",
+      "imdbId": "tt1086236",
+      "tmdbId": "tv/42500",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7172:prime": {
+      "art": "removed",
+      "titel": "NANA",
+      "originalTitel": "NANA",
+      "imdbId": "tt0810705",
+      "tmdbId": "tv/56568",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19858:prime": {
+      "art": "removed",
+      "titel": "Chasing the Moon",
+      "originalTitel": "Chasing the Moon",
+      "imdbId": "tt7728082",
+      "tmdbId": "tv/91463",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:5366:prime": {
+      "art": "removed",
+      "titel": "Romanzo Criminale: The Series",
+      "originalTitel": "Romanzo criminale - La serie",
+      "imdbId": "tt1242773",
+      "tmdbId": "tv/41597",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:16169:prime": {
+      "art": "removed",
+      "titel": "The Lady Musketeer",
+      "originalTitel": "La Femme Musketeer",
+      "imdbId": "tt0341855",
+      "tmdbId": "tv/76518",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:8727:prime": {
+      "art": "removed",
+      "titel": "The Virgin Queen",
+      "originalTitel": "The Virgin Queen",
+      "imdbId": "tt0481459",
+      "tmdbId": "tv/13710",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:5386:prime": {
+      "art": "removed",
+      "titel": "Legend of Earthsea",
+      "originalTitel": "Legend of Earthsea",
+      "imdbId": "tt0407384",
+      "tmdbId": "tv/13278",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7145:prime": {
+      "art": "removed",
+      "titel": "Yona of the Dawn",
+      "originalTitel": "暁のヨナ",
+      "imdbId": "tt3957196",
+      "tmdbId": "tv/61461",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:4290:prime": {
+      "art": "removed",
+      "titel": "Mad Dogs",
+      "originalTitel": "Mad Dogs",
+      "imdbId": "tt2805574",
+      "tmdbId": "tv/61922",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-10T04:12:23.934Z"
+  "fetchedAt": "2026-12-12T04:15:45.690Z"
 }

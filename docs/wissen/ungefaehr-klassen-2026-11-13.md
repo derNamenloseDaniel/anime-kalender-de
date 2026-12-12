@@ -2,6 +2,8 @@
 
 Anlass: Steel Ball Run (Netflix) zeigte „≈ 09:00“, obwohl die Uhrzeit durch eine eigene Sichtung belegt war; der Beleg stand nur als Kommentar in `shared/logic.ts:258`, nicht als `time` + `timeSighting` im Eintrag (PR 3766, noch offen). Daniel: „guck an weiteren stellen wo ein ~ steht und wir eig sicher sind“.
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug` 77b6a1cbd0):** PR 3766 ist gemergt (Commit 9152910a97): Steel Ball Run 2nd & 3rd STAGE trägt `time: "10:00"` und `timeSighting` in `data/curated/batch-2026.yaml:188–209` (Zeile 188 Slug, 204 Uhrzeit, 205–209 Sichtung); die Regel steht nun in `shared/logic.ts:269–276` (`NETFLIX_UHRZEIT_UTC`; Belegsatz Zeile 271). Die Zeilenangaben unten (`shared/logic.ts:258`, `batch-2026.yaml:173`, `disc-herbst-2026.yaml:660` jetzt :661, `disc-anisearch.yaml:197` jetzt :204) sind die vom 13.11.; „noch offen“ bei PR 3766 gilt nicht mehr. Der Text bleibt sonst als Bericht vom 13.11. stehen.
+
 Grundlage: `public/data/events.json` (Stand `e4f182ed`), Termine ab 13.11.2026; dazu `data/curated/*.yaml`, `data/proposals/aussagen.json` (Anime2You-Aussagen), `data/crunchyroll-woche.json`, `data/tv-programm.json`, `data/tmdb-folgen.json`, `data/anisearch-folgen.json`, `data/kitsu-folgen.json`, `data/wikipedia-folgen.json`. Keine Abrufe bei Joyn, RTL+, Amazon, aniSearch-Seiten oder Netflix-Serienseiten.
 
 ## Zahlen
@@ -11,6 +13,8 @@ Grundlage: `public/data/events.json` (Stand `e4f182ed`), Termine ab 13.11.2026; 
 | `timeEstimated` (Uhrzeit ≈) | 4 | 1 |
 | `estimated` (Datum fortgeschrieben) | 314 | 35 |
 | `episodeCountAssumed` (Folgenzahl angenommen) | 94 | 15 |
+
+Stand 11.12.2026: gleiche Zählung an `public/data/events.json` (`origin/zug` 77b6a1cbd0), Termine mit `date >= 2026-12-11`, je Marke `true`: `timeEstimated` 0 Termine / 0 Titel, `estimated` 189 / 32, `episodeCountAssumed` 45 / 10. Aufruf: die Datei laden, `events.filter(e => e.date >= '2026-12-11' && e[feld])` zählen, Titel über `titleId`. `git grep -n timeEstimated origin/zug -- 'data/curated/*.yaml'` liefert 0 Treffer; `timeSighting` steht in `data/curated/batch-2026.yaml` und `data/curated/streaming-herbst-2026.yaml`.
 
 ## Fälle mit vorhandenem Beleg
 
@@ -45,6 +49,8 @@ Es bleibt ≈ nach Ursache: Fortschreibung 301 Termine, Disc-Einzelquelle 13, Fo
 3. **Überholt (15.11.2026): nicht bauen.** PR 3838 hat gezeigt, dass eine Ankündigung keine Beobachtung ist (`pipeline/lib/verpasst-ankuendigung.ts`); ohne „≈“ bliebe Folge 7 von Space Mercenary ab 15:00 „erschienen“, obwohl sie erst 15:19 kam. Die Wurzel (ein verstrichener Termin ohne Sichtung zählte als erschienen) löst der PR „Crunchyroll-Wochentermin ohne Sichtung ist fällig“ (`shared/termin-zustand.ts`, Wächter `pipeline/check-cr-faellig.ts`); die „≈“ an der Pille entfällt dort von selbst. Ursprünglicher Vorschlag: **Wochenprogramm als Beleg des Tages.** Termine im Fenster von `crunchyroll-woche.json` mit Eintrag für Serie, Tag, Folge und passender Sprache trügen kein `estimated` (Wochenplan des Anbieters, laut `docs/wissen/datensatz.md` „Wochenplan des Anbieters“ ohne ≈). Heute 2 Termine betroffen; Wächter in `check:logic`: Anzahl Crunchyroll-Termine im Wochenfenster mit ≈ und passendem Wochen-Eintrag = 0. Das ist eine Bau-Änderung (`pipeline/bau/04-cr-sendeplaetze.ts`), eigener PR, vorher/nachher am Bau messen.
 4. **Folgenzahl aus Aussagen.** Wächter: Titel mit `episodeCountAssumed`, zu dem `aussagen.json` eine `folgen`-Zahl oder „N von M“ trägt, ist ein Fehler (heute 0 Fälle; die Zählung steht in diesem Bericht).
 5. **Wiederholung dieser Zählung.** Die Klassenzählung (Zahlen oben) als Zeile in `tools/datenqualitaet-messen.mjs`, damit ein Anstieg der Klassen auffällt und nicht erst jemand ein „≈“ sieht.
+
+Stand 11.12.2026 zu den Vorschlägen: 1 (Kommentar-Beleg-Wächter) und 2 (kein Beleg in `shared/*.ts`-Kommentaren): nicht gebaut; `git grep -n -i "Sichtung" origin/zug -- tools/check-logic-liste.txt` nennt nur `pipeline/check-folgenzahl-sichtung.ts`, `pipeline/check-sichtung-folge.ts`, `pipeline/check-sichtungsfenster.ts` und `pipeline/check-tv-sichtungen-vor-start.ts`, keinen Kommentar-Wächter; der Anlass entfällt (`timeEstimated` in `data/curated/` 0 Treffer, Belege tragen `timeSighting`), daher überholt. 3: überholt (siehe dort). 4 (Folgenzahl aus Aussagen): nicht gebaut; `git grep -n episodeCountAssumed origin/zug -- 'pipeline/check-*.ts' 'tools/*.mjs'` nennt nur Fälle in `pipeline/check-beleg-api.ts` und `pipeline/check-cr-batch-phase.ts`, keinen Wächter gegen `aussagen.json`; der Anlass (0 Fälle) bleibt, überholt. 5 (Klassenzählung in `tools/datenqualitaet-messen.mjs`): nicht gebaut; die Datei kennt nur die Zeitart „abgeleitet“ (Zeile 70, `text.startsWith('≈')`), keine Zählung von `timeEstimated`, `estimated` oder `episodeCountAssumed`.
 
 ## Prüfung
 

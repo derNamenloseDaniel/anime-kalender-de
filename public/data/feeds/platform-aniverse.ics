@@ -11,13 +11,14 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:auto-a2y-133845-aniverse@2026-12-03@anime-kalender-de
-DTSTAMP:20261210T222533Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:Overlord: The Sacred Kingdom
-DESCRIPTION:Plattform: Aniverse\nRelease-Art: Film\nUhrzeit noch nicht best
- ätigt.\nDetails: https://anime-kalender.de/t/12999/
+UID:auto-a2y-60-aniverse@2026-12-10@anime-kalender-de
+DTSTAMP:20261212T132257Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Chrono Crusade (neu bei Aniverse)
+DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit 
+ noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/42/
 CATEGORIES:Aniverse
 END:VEVENT
 END:VCALENDAR

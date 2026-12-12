@@ -690,3 +690,36 @@
   sources:
     - https://www.anime2you.de/news/1031746/attack-on-titan-final-chapters-auf-prosieben-maxx/
     - https://www.anime2you.de/news/1041492/attack-on-titan-finale-heute-auf-prosieben-maxx/
+
+# Cloud-Lauf 12.12.2026 (N-223), Anime2You über die Schnittstelle und de.wikipedia über /wiki/…?action=raw gelesen (Abruf 12.12.2026).
+# Digimon Adventure tri. Chapter 5: de.wikipedia „Digimon Adventure tri.“ nennt in der Tabelle für Deutschland Kino 07.10.2018 und DVD/BD 15.11.2018 (limitierte und normale
+# Ausgabe), KSM Anime sicherte sich laut Artikel für den vierten und fünften Film die deutschen Dialogbücher, deutsche Sprecher für Kapitel 4–6 stehen im Abschnitt „Synchronisation“;
+# Anime2You 29.11.2026 nennt für die TV-Premiere am 25.12.2026 (ProSieben MAXX, danach Joyn) ausdrücklich „in der deutschen Sprachfassung“, Block „Sprache: Deutsch“.
+# Datum = Disc laut Wikipedia; der Kinostart am 07.10.2018 liegt früher, ob er deutsch synchronisiert lief, nennt keine gelesene Quelle. Aussage zur deutschen Fassung des Films,
+# nicht zu einem bestimmten Anbieter (der TV-Termin liegt in der Zukunft).
+- anilistId: 98402
+  title: 'Digimon Adventure tri. Chapter 5: Coexistance'
+  von: '2018-11-15'
+  publisher: 'KSM Anime'
+  sources:
+    - https://de.wikipedia.org/wiki/Digimon_Adventure_tri.
+    - https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/
+# Kubo Won’t Let Me Be Invisible: Anime2You 09.12.2026 (Synchro-Trailer von KSM Anime): „Morgen“ erscheint die Blu-ray-Komplettbox „nach einer Verschiebung am 10. Dezember 2026“
+# mit allen zwölf Episoden „mit deutscher und japanischer Sprachausgabe“; Anime2You 31.08.2026 nennt dieselbe Sprachausgabe. aniverse führt die Serie laut Anime2You nur im
+# Originalton mit deutschen Untertiteln: der Beleg gilt der Disc, nicht einem Streaming-Anbieter. Ob die Box am 10.12. wirklich im Handel lag, steht in keiner gelesenen Quelle.
+- anilistId: 148969
+  title: 'Kubo Won’t Let Me Be Invisible'
+  von: '2026-12-10'
+  publisher: 'KSM Anime'
+  sources:
+    - https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/
+    - https://www.anime2you.de/news/1044503/kubo-wont-let-me-be-invisible-blu-ray-komplettbox/
+# Haikyu!! Movie 2 „Gewinner und Verlierer“: Anime2You 31.05.2021: Der Compilation-Film läuft am 25.06.2021 um 20:15 Uhr „wieder mit deutscher Synchronisation“ auf ProSieben MAXX (Wiederholung);
+# de.wikipedia „Haikyu!!“: „Die ersten beiden Filme erschienen bei Peppermint Anime“. Datum = frühester gelesener Termin der deutschen Fassung; die Disc von Peppermint Anime lag früher, ihr Tag steht in keiner gelesenen Quelle.
+- anilistId: 21244
+  title: 'Haikyuu!! the Movie: The Winner and the Loser'
+  von: '2021-06-25'
+  publisher: 'ProSieben MAXX'
+  sources:
+    - https://www.anime2you.de/news/483667/prosieben-maxx-filme-juni-2021/
+    - https://de.wikipedia.org/wiki/Haikyu!!

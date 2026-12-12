@@ -18,7 +18,7 @@ import { anbieterName, type PlatformId, type Release, type ReleaseEvent } from '
 import { addDays } from '../../shared/time.ts'
 import { handleFavoritenFeed } from './favoriten-feed.ts'
 import { tagesstand } from './mail-zaehler.ts'
-import { istWochenSlot, meldeStoerung, meldeWoche, pruefeMitNachpruefung, schreibeLauf, type MeldeKontext } from './monitor-lauf.ts'
+import { istWochenSlot, meldeStoerung, monitorAlarm, meldeWoche, pruefeMitNachpruefung, schreibeLauf, type MeldeKontext } from './monitor-lauf.ts'
 import {
   type NeuMitSynchro,
   type ReleaseLink
@@ -45,6 +45,7 @@ import { handleBeleg } from './beleg.ts'
 import { handleStand } from './stand.ts'
 import { loescheAbgelaufenes } from './loeschfristen.ts'
 import { frischeWache } from './frische-wache.ts'
+import { handleWaechterAlarme } from './waechter-alarm.ts'
 import { starteFaelligeLaeufe, starteSchnelleLaeufe } from './wecker.ts'
 import { cors, json } from './antwort.ts'
 import { handleSubscribe, imRahmen, handleRestore, handleSync, handleRhythmus, handleRestoreConfirm, handleConfirm, handleFavoritesGet, handleFavorites, handlePrefsGet, handlePrefsPost, handleUnsubscribeByPref, handleUnsubscribe, handleFeedToken } from './abo-routen.ts'
@@ -260,6 +261,8 @@ export async function runMonitor(
   const confirmed = lines.filter((l) => !l.ok)
   // Wie viele sich beim Nachprüfen wieder gefangen haben — nur fürs Protokoll.
   const erholt = ersterLauf.filter((r) => !r.ok).length - confirmed.length
+  // Seit 12.12.2026 geht die Störung als Alarm an Claude (`waechter-alarm.ts`), nicht mehr als Mail an Daniel; nur ein erzwungener Lauf (`/debug/monitor?alert`) mailt noch.
+  await monitorAlarm(env, confirmed, now)
   const to = env.MONITOR_EMAIL
   if (!to) return `${confirmed.length}/${lines.length} gestört — MONITOR_EMAIL nicht gesetzt, keine Mail`
 
@@ -269,9 +272,10 @@ export async function runMonitor(
   ]
   const kontext: MeldeKontext = { env, to, lines, confirmed, iso, nowIso, force }
 
-  // Störungsmeldung, höchstens einmal am Tag.
-  if (confirmed.length > 0 || force === 'alert') {
+  if (force === 'alert') {
     log.push(await meldeStoerung(kontext))
+  } else if (confirmed.length > 0) {
+    log.push('Störung als Alarm für Claude abgelegt, keine Mail')
   } else if (erholt > 0) {
     log.push(`${erholt} kurzzeitig rot, beim Nachprüfen wieder erreichbar — keine Mail`)
   }
@@ -681,6 +685,8 @@ async function routeBetrieb(request: Request, env: Env, ctx: ExecutionContext, u
       return await handlePruefung(request, env, ctx)
     case '/lauf':
       return handleLauf(request, env, ctx)
+    case '/waechter-alarme':
+      return request.method === 'GET' ? handleWaechterAlarme(env, new Date()) : json(env, { error: 'GET erwartet' }, 405)
     case '/health':
       return gesundheit(env, ctx)
   }

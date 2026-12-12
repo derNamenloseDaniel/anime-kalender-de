@@ -1,14 +1,15 @@
 /**
  * **Frischewache des Weckers** (01.12.2026): `generatedAt` der live ausgelieferten `data/meta.json` darf höchstens 360 min alt sein; `meta.json`
  * muss 200 liefern (die Startseite prüft schon der Monitor). Reine Entscheidung (`frischeBefund`) mit je zwei Gliedern je Rolle, dazu der echte
- * `scheduled`-Einstieg: ALARM-Zeile, Mail nur in UTC-Stunden 0/6/12/18, nur der Stunden-Cron prüft (nicht Digest-Trigger, nicht 5-Minuten-Cron).
+ * `scheduled`-Einstieg: ALARM-Zeile und Alarm in der Ablage für Claude (seit 12.12.2026 keine Mail an Daniel), nur der Stunden-Cron prüft (nicht Digest-Trigger, nicht 5-Minuten-Cron).
  *
  * Aufruf: `npx tsx tools/worker-frische-wache.test.ts`
  */
 import worker from '../worker/src/index.ts'
 import { frischeBefund } from '../worker/src/frische-wache.ts'
 import type { Env } from '../worker/src/env.ts'
-import { fetchAttrappe, neueDatenbank, testEnv } from './worker-unteraufrufe-attrappe.ts'
+import { fetchAttrappe, neueDatenbank, r2Attrappe, testEnv } from './worker-unteraufrufe-attrappe.ts'
+import { offeneAlarme } from '../worker/src/waechter-alarm.ts'
 import { festeUhr } from './feste-uhr.ts'
 
 let fehler = 0
@@ -48,6 +49,8 @@ let metaStatus: number | 'netz' = 200
 let metaAlter = 10
 let metaAbrufe = 0
 const mails: string[] = []
+let ablage = r2Attrappe()
+const gespeichert = (): { seit: string; zuletzt: string; befund: string } | null => (ablage.inhalt.has('waechter/frische') ? JSON.parse(ablage.inhalt.get('waechter/frische')!) : null)
 globalThis.fetch = (async (e: RequestInfo | URL, i?: RequestInit) => {
   const url = typeof e === 'string' ? e : e instanceof URL ? e.href : e.url
   if (url === 'https://anime-kalender.de/data/meta.json') {
@@ -65,7 +68,7 @@ async function takt(cron: string, zeit: Date, ohneMonitorMail = false): Promise<
   metaAbrufe = 0
   const offen: Promise<unknown>[] = []
   const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
-  const umgebung = { ...testEnv(neueDatenbank(), 25), ...(ohneMonitorMail ? { MONITOR_EMAIL: undefined } : {}) } as Env
+  const umgebung = { ...testEnv(neueDatenbank(), 25), BELEGE: ablage, ...(ohneMonitorMail ? { MONITOR_EMAIL: undefined } : {}) } as Env
   await worker.scheduled({ cron, scheduledTime: zeit.getTime(), noRetry: () => {} }, umgebung, ctx)
   await Promise.allSettled(offen)
 }
@@ -75,16 +78,20 @@ const SIEBEN = new Date('2026-12-01T13:00:00.000Z')
 
 await takt('0 * * * *', SECHS)
 pruefe(metaAbrufe === 1 && frischAlarme().length === 0 && mails.length === 0, 'Stunden-Cron, frisch: ein Abruf, kein Alarm, keine Mail')
+ablage = r2Attrappe()
 metaAlter = 400
 await takt('0 * * * *', SECHS)
 pruefe(metaAbrufe === 1 && frischAlarme().length === 1 && frischAlarme()[0].includes('Datenstand'), 'Stunden-Cron, Stand 400 min: eine ALARM-Zeile')
-pruefe(mails.length === 1 && mails[0].includes('nicht frisch'), `12 Uhr UTC: eine Alarmmail (${mails.length})`)
+pruefe(mails.length === 0 && /Datenstand ist 400 min alt/.test(gespeichert()?.befund ?? ''), '12 Uhr UTC: keine Mail an Daniel, der Alarm liegt in der Ablage')
+pruefe(/Bestandsbau/.test(gespeichert()?.befund ?? '') && /Signal zum Nachsehen/.test(gespeichert()?.befund ?? ''), 'Befund nennt, wo nachzusehen ist (Bestandsbau-Läufe)')
+const seit1 = gespeichert()?.seit
 await takt('0 * * * *', SIEBEN)
 pruefe(frischAlarme().length === 1 && mails.length === 0, '13 Uhr UTC: ALARM-Zeile, keine Mail')
+pruefe(gespeichert()?.seit === seit1 && gespeichert()?.zuletzt === SIEBEN.toISOString(), '13 Uhr UTC: seit bleibt, zuletzt rückt vor')
 await takt('0 * * * *', SECHS, true)
 pruefe(frischAlarme().length === 1 && mails.length === 0, '12 Uhr UTC ohne MONITOR_EMAIL: ALARM-Zeile, keine Mail')
 await takt('0 * * * *', new Date('2026-12-01T18:00:00.000Z'))
-pruefe(frischAlarme().length === 1 && mails.length === 1, '18 Uhr UTC: wieder eine Alarmmail')
+pruefe(frischAlarme().length === 1 && mails.length === 0, '18 Uhr UTC: weiterhin keine Mail')
 await takt('0 5,6 * * *', SECHS)
 pruefe(metaAbrufe === 0 && frischAlarme().length === 0, 'Digest-Trigger: keine Prüfung')
 await takt('*/5 * * * *', SECHS)
@@ -97,10 +104,12 @@ for (const s of [404, 503] as const) {
 }
 metaStatus = 'netz'
 await takt('0 * * * *', SECHS)
-pruefe(frischAlarme().length === 1 && mails.length === 1, 'meta.json nicht erreichbar: ALARM-Zeile und (12 Uhr) Mail')
+pruefe(frischAlarme().length === 1 && mails.length === 0 && /keiner Antwort/.test(gespeichert()?.befund ?? ''), 'meta.json nicht erreichbar: ALARM-Zeile und Alarm in der Ablage, keine Mail')
 metaStatus = 200
 await takt('0 * * * *', SIEBEN)
 pruefe(frischAlarme().length === 0, 'wieder gesund: kein Alarm')
+pruefe((await offeneAlarme(ablage, new Date(SIEBEN.getTime() + 60_000))).length === 1, 'wieder gesund: der Alarm läuft ab, statt gelöscht zu werden (kein Budget im Stunden-Trigger)')
+pruefe((await offeneAlarme(ablage, new Date(SIEBEN.getTime() + 3 * 3600_000))).length === 0, 'drei Stunden nach dem letzten roten Durchlauf: kein offener Alarm mehr')
 globalThis.fetch = weiterFetch
 
 if (fehler) {

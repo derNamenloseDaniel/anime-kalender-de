@@ -33,6 +33,6 @@
   { "name": "halt zugHaltZeilen: Lesefehler als Ruhe", "tests": ["node tools/zug-halt.test.mjs"], "aenderungen": [{ "datei": "tools/zug-halt.mjs", "suche": "return [`ALARM? Sammelzug-Halt nicht lesbar: ${fehlerText(e)}`]", "ersetze": "return ['Sammelzug: kein Halt']" }] },
 
   { "name": "aufraeumen: Halt-Zeile nicht gedruckt", "tests": ["node tools/zug-halt.test.mjs"], "aenderungen": [{ "datei": "tools/laeufe-aufraeumen.mjs", "suche": "  for (const zeile of haltZeilen) console.log(zeile)\n", "ersetze": "" }] },
-  { "name": "aufraeumen: Halt nicht in der Wache-Bilanz", "tests": ["node tools/zug-halt.test.mjs", "node tools/wache-bilanz.test.mjs"], "aenderungen": [{ "datei": "tools/laeufe-aufraeumen.mjs", "suche": "[...rotZeilen, ...haltZeilen, ...frachtZeilen, ...synchroZeilen]", "ersetze": "[...rotZeilen, ...frachtZeilen, ...synchroZeilen]" }] },
+  { "name": "aufraeumen: Halt nicht in der Wache-Bilanz", "tests": ["node tools/zug-halt.test.mjs", "node tools/wache-bilanz.test.mjs"], "aenderungen": [{ "datei": "tools/laeufe-aufraeumen.mjs", "suche": "[...rotZeilen, ...haltZeilen, ...frachtZeilen, ...synchroZeilen, ...waechterZeilen]", "ersetze": "[...rotZeilen, ...frachtZeilen, ...synchroZeilen, ...waechterZeilen]" }] },
   { "name": "wache-bilanz: Sammelzug nicht als Prüfung", "tests": ["node tools/wache-bilanz.test.mjs"], "aenderungen": [{ "datei": "tools/wache-bilanz.mjs", "suche": "  ['Sammelzug', 'ALARM? Sammelzug-Halt nicht lesbar: '],\n", "ersetze": "" }] }
 ]

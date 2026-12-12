@@ -7,8 +7,8 @@
 import type { DatabaseSync } from 'node:sqlite'
 import worker, { runDigest, runMonitor } from '../worker/src/index.ts'
 import { sendeUndZaehle } from '../worker/src/mail-zaehler.ts'
-import { runSchnellmessung } from '../worker/src/schnellmessung.ts'
-import { abonnenten, fetchAttrappe, neueDatenbank, testEnv, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
+import { alarmSetzen, alarmSicherung } from '../worker/src/waechter-alarm.ts'
+import { abonnenten, fetchAttrappe, neueDatenbank, r2Attrappe, testEnv, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
 
 let fehler = 0
 const zeige = console.log
@@ -81,11 +81,15 @@ await aufrufer('Anmeldung (handleSubscribe)', 1, (_d, e) => ruf(e, '/subscribe',
 await aufrufer('Abo-Wiederherstellung (handleRestore)', 1, (d, e) => (abonnenten(d, 1), ruf(e, '/restore', { email: 'a0@example.invalid' })))
 await aufrufer('Störungsmail (runMonitor alert)', 1, (_d, e) => runMonitor(e, JETZT, 'alert'))
 await aufrufer('Wochenübersicht (runMonitor weekly)', 1, (_d, e) => runMonitor(e, JETZT, 'weekly'))
-await aufrufer('Seiten-Alarm (alarmPruefen), 2 Proben', 2, async (_d, e) => {
-  const attrappe = globalThis.fetch
-  globalThis.fetch = (async (u: unknown, i?: unknown) =>
-    String(u).startsWith('https://anime-kalender.de/') ? new Response('kaputt', { status: 500 }) : attrappe(u as string, i as RequestInit)) as typeof fetch
-  for (const minute of ['00', '05', '10']) await runSchnellmessung(e as never, new Date(`2026-10-15T08:${minute}:00Z`))
+// Seit 12.12.2026 mailen die Wächter nicht mehr; die einzige Mail ist die 24-h-Sicherung (waechter-alarm.ts).
+await aufrufer('24-h-Sicherung der Wächter-Alarme (alarmSetzen), 1 Mail je Alarm und Tag', 1, async (_d, e) => {
+  const env = { ...e, BELEGE: r2Attrappe() } as never
+  // stündlich rot von 15.10. 08:00 bis 16.10. 09:00 UTC: die Mail kommt bei 24:00 (16.10. 08:00), eine zweite am selben Tag nicht
+  for (let h = 0; h <= 25; h++) {
+    const t = new Date(Date.UTC(2026, 9, 15, 8 + h))
+    await alarmSetzen(env, 'frische', 'befund', t)
+    await alarmSicherung(env, new Date(t.getTime() + 30 * 60_000)) // die Sicherung läuft zur halben Stunde in der Schnellmessung
+  }
 })
 globalThis.fetch = echterFetch
 

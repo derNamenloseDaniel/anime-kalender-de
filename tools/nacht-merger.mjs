@@ -14,6 +14,9 @@
  * seit F176 (11.12.2026) nur noch bei Überschneidung: ohne sie wird ein PR hinter der Spitze gemergt, auf zug bis `ZUG_MERGES_JE_LAUF` je Lauf.
  * Auf zug gilt EIN Nachzug je Lauf für update-branch und Union zusammen, keiner, solange ein Kandidat unterwegs ist oder die Fahrt-Kette läuft
  * (`zugNachzugSperre`, Zeile `NACHZUG WARTET`; Auftrag C, 07.12.2026). Fristen für „unterwegs“ (Kette fehlt, Urteil fehlt): `ketteFehltFall`. Basis main: bis `NACHZUEGE_JE_LAUF` wie bisher.
+ * Zeit je PR (N-149, 12.12.2026, Lauf 48868666275 mit 0 Merges in 15 min): jeder PR bekommt eine Zeile `ZEIT #n: lesen …, nachrechnen …, status …, anker …, bau …, merge …`
+ * (`nacht-merger-zeit.mjs`); billig gelesen wird zuerst, absehbar langsame Bereite (Kopf hinter der zug-Spitze) kommen nach allen anderen an die teuren Tore, ein Abruffehler
+ * oder eine Überschreitung von `PR_LIMIT_MS` überspringt nur den einen PR, und ein dauerhaftes „unklar“ der Ankerprüfung wird nicht nach 20 s wiederholt.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
  */
 import { pathToFileURL } from 'node:url'
@@ -22,6 +25,7 @@ import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
+import { PR_LIMIT_MS, messe, neueZeiten, summe, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
@@ -128,7 +132,8 @@ export function ankerTor(welt, pr) {
     }
   }
   let a = frage()
-  if (a.unklar) {
+  // Dauerhaftes „unklar“ (z. B. Vergleich mit 300 oder mehr Dateien) ändert sich durch Warten nicht: keine zweite Frage (Lauf 48868666275: 14 PR je 20 s Wartezeit umsonst)
+  if (a.unklar && a.dauerhaft !== true) {
     welt.warte(UNKNOWN_WARTE_MS)
     a = frage()
   }
@@ -157,21 +162,23 @@ function bauBlockiert(welt, z) {
  * Mergestatus erneut). Rückgabe null (alle offen), `{ erledigt: true }` (Nachzug) oder `{ grund, unentschieden }` (Abweisung).
  */
 function toreVorMerge(welt, pr, z) {
-  const r = nachrechnenMitWiederholung(welt, pr.nummer)
+  const zeiten = zeitenVon(z, pr.nummer)
+  const r = messe(welt, zeiten, 'nachrechnen', () => nachrechnenMitWiederholung(welt, pr.nummer))
   // Exit 6: zug ist seit der Einzelprüfung weitergerückt, nur der Nachzug fehlt (`zugNachzug`)
   if (r.exit === EXIT_HINTER_ZUG) return { grund: `nachrechnen Exit ${r.exit}: ${r.text}`, hinterZug: true }
   if (r.exit !== 0) {
     return { grund: `nicht als mergebar bestätigt (nachrechnen Exit ${r.exit}): ${r.text}`, unentschieden: r.exit === 2 && NOCH_NICHT_BERECHNET.test(r.text) }
   }
-  const status = statusTor(welt, pr, z)
+  const status = messe(welt, zeiten, 'status', () => statusTor(welt, pr, z))
   if (status !== null) return status
-  const anker = ankerTor(welt, pr)
+  const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
-  const bau = bauBlockiert(welt, z)
+  if (summe(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
+  const bau = messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
     return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }
   }
-  return bau.gewartet ? statusTor(welt, pr, z) : null
+  return bau.gewartet ? messe(welt, zeiten, 'status', () => statusTor(welt, pr, z)) : null
 }
 
 /** Gemergter Stufe-2-PR bekommt das Label (Daniel 27.11.2026: Prüfung nach dem Merge statt Tor davor); scheitert es, steht der Fehler im Protokoll, der Merge gilt. */
@@ -234,12 +241,14 @@ export function stillstandWarnung(gemergt, unentschieden) {
  * Erste Runde eines Laufs über die offenen PRs (`offene`, von `lauf` gelesen): Übernahme-Fälle anstoßen, die PRs sammeln, die schon die Liste nicht abweist (Vor-Kandidaten, ohne weitere Abrufe);
  * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
  * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3). PRs, die nur DIRTY sind (`nurDirty`), gehen ohne Zeile in `dirty`: sie kommen nach der
- * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Rückgabe { vorKandidaten, dirty }.
+ * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Ein Abruffehler der Übernahme-Prüfung trifft nur seinen PR: er kommt mit Grund ins Protokoll und in
+ * `unentschieden` (von `lauf` in die Liste des Laufs übernommen), die Runde geht weiter (N-224). Rückgabe { vorKandidaten, dirty, unentschieden }.
  */
 function sammleVorKandidaten(welt, trocken, offene) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const vorKandidaten = []
   const dirty = []
+  const unentschieden = []
   let uebernahmen = 0
   for (const pr of offene) {
     if (nurDirty(pr)) {
@@ -248,14 +257,22 @@ function sammleVorKandidaten(welt, trocken, offene) {
     }
     const vorab = vorabGrund(pr)
     if (vorab !== null) {
-      const u = pr.reviewDecision === 'REVIEW_REQUIRED' ? uebernahmeFall(welt, pr, { trocken, frei: uebernahmen < UEBERNAHMEN_JE_LAUF }) : { fall: false }
+      let u
+      try {
+        u = pr.reviewDecision === 'REVIEW_REQUIRED' ? uebernahmeFall(welt, pr, { trocken, frei: uebernahmen < UEBERNAHMEN_JE_LAUF }) : { fall: false }
+      } catch (e) {
+        // Ein Abruffehler der Übernahme-Prüfung trifft nur diesen PR (technisch unentschieden), die Runde geht weiter
+        unentschieden.push(`#${pr.nummer}`)
+        abgewiesen(pr, `${vorab}; Abruf fehlgeschlagen bei der Übernahme-Prüfung (${ersteZeile(e)}), nur dieser PR kommt im nächsten Lauf dran`)
+        continue
+      }
       if (u.angestossen) uebernahmen += 1
       if (!u.fall) abgewiesen(pr, vorab)
       continue
     }
     vorKandidaten.push(pr)
   }
-  return { vorKandidaten, dirty }
+  return { vorKandidaten, dirty, unentschieden }
 }
 
 /**
@@ -277,7 +294,7 @@ export function mitVorgaengern(welt, voll) {
  * zug-Spitze im Kopf (`hinterZug`), kommt der PR ohne Zeile in `z.hinterZug`: `zugNachzug` zieht nach der Merge-Runde den ersten nach und meldet alle.
  */
 function pruefeKandidat(welt, pr, z) {
-  let voll = welt.details(pr)
+  let voll = messe(welt, zeitenVon(z, pr.nummer), 'lesen', () => welt.details(pr))
   let urteil = kandidat(voll)
   if (urteil.freigabeFehlt === true) {
     voll = mitVorgaengern(welt, voll)
@@ -295,6 +312,12 @@ function moeglichUnterwegs(z, ausser) {
   const prs = (z.offene ?? []).filter((p) => p.zugAktiv === true && p.basis === ZUG && !p.entwurf && !p.zweig.startsWith('daten/') && !ausser.has(p.nummer))
   const ungelesen = (p) => (z.gelesen?.has(p.nummer) ? 0 : 1)
   return prs.sort((a, b) => ungelesen(a) - ungelesen(b))
+}
+
+/** Zeitstand (Schritt -> ms) des PR in diesem Lauf. */
+function zeitenVon(z, nummer) {
+  if (!z.zeiten.has(nummer)) z.zeiten.set(nummer, neueZeiten())
+  return z.zeiten.get(nummer)
 }
 
 const ersteZeile = (e) => String(e?.message ?? e).split('\n')[0]
@@ -400,12 +423,20 @@ function mergeKandidat(welt, pr, z) {
     abgewiesen(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, kommt im nächsten Lauf dran`)
     return false
   }
-  const kopf = welt.kopfVon(pr.nummer)
-  if (kopf !== pr.kopf) {
-    abgewiesen(`Kopf hat sich geändert (${pr.kopf.slice(0, 9)} -> ${kopf.slice(0, 9)}), nächster Lauf`)
+  let tor
+  try {
+    const kopf = welt.kopfVon(pr.nummer)
+    if (kopf !== pr.kopf) {
+      abgewiesen(`Kopf hat sich geändert (${pr.kopf.slice(0, 9)} -> ${kopf.slice(0, 9)}), nächster Lauf`)
+      return false
+    }
+    tor = toreVorMerge(welt, pr, z)
+  } catch (e) {
+    // Ein Abruffehler trifft nur diesen PR (Lauf 48705069916 endete ganz an einem einzigen): übersprungen, der nächste PR kommt dran
+    z.unentschieden.push(`#${pr.nummer}`)
+    abgewiesen(`Abruf fehlgeschlagen (${ersteZeile(e)}), nur dieser PR kommt im nächsten Lauf dran`)
     return false
   }
-  const tor = toreVorMerge(welt, pr, z)
   if (tor !== null) {
     if (tor.hinterZug === true) z.hinterZug.push({ pr, grund: tor.grund })
     else if (tor.erledigt !== true) {
@@ -420,7 +451,7 @@ function mergeKandidat(welt, pr, z) {
     return false
   }
   try {
-    welt.merge(pr)
+    messe(welt, zeitenVon(z, pr.nummer), 'merge', () => welt.merge(pr))
   } catch (e) {
     welt.zeile(`MERGE FEHLGESCHLAGEN #${pr.nummer}: ${String(e.message).split('\n')[0]}`)
     return true
@@ -453,7 +484,14 @@ export function unionNachzugFall(welt, pr, z) {
   const ueber = (grund) => ohneNachzug(`ÜBERSPRUNGEN #${pr.nummer}: Mergestatus DIRTY, nicht CLEAN; ${grund}`)
   if (welt.jetzt() - z.start > z.budgetMs) return ueber(`Zeitbudget ${Math.round(z.budgetMs / 60_000)} min erschöpft, Nachzug im nächsten Lauf`)
   if (z.nachzuege >= NACHZUEGE_JE_LAUF) return ohneNachzug(`NACHZUG RIEGEL ${wo}: Mergestatus DIRTY, höchstens ${NACHZUEGE_JE_LAUF} Nachzüge je Lauf, kommt im nächsten Lauf dran`)
-  let voll = welt.leicht(pr)
+  let voll
+  try {
+    voll = welt.leicht(pr)
+  } catch (e) {
+    // Ein Abruffehler trifft nur diesen PR (technisch unentschieden), der Nachzug-Platz bleibt frei für den nächsten
+    z.unentschieden.push(`#${pr.nummer}`)
+    return ueber(`Abruf fehlgeschlagen (${ersteZeile(e)}), nur dieser PR kommt im nächsten Lauf dran`)
+  }
   if (nachzugGrund(voll)?.startsWith('nicht abgenommen')) voll = mitVorgaengern(welt, voll)
   const grund = nachzugGrund(voll)
   if (grund !== null) return ueber(grund)
@@ -476,6 +514,72 @@ export function unionNachzugFall(welt, pr, z) {
   return true
 }
 
+/** Die Zeile `ZEIT #n: …` eines PR ins Protokoll (Zeitprotokoll, N-149); ohne Zeitstand (der PR wurde in diesem Lauf nie gelesen) keine Zeile. */
+function zeigeZeit(welt, z, nummer) {
+  const zeiten = z.zeiten.get(nummer)
+  if (zeiten !== undefined) welt.zeile(zeitZeile(nummer, zeiten, welt.jetzt() - z.start))
+}
+
+/** `pruefeKandidat` für einen PR; ein Abruffehler trifft nur diesen PR (Zeile, unentschieden), nie den ganzen Lauf. Rückgabe wie `pruefeKandidat`. */
+function lesePr(welt, z, vor) {
+  try {
+    return pruefeKandidat(welt, vor, z)
+  } catch (e) {
+    z.unentschieden.push(`#${vor.nummer}`)
+    welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Abruf fehlgeschlagen beim Lesen (${ersteZeile(e)}), nur dieser PR kommt im nächsten Lauf dran`)
+    return null
+  }
+}
+
+/**
+ * Nach dem Lesen absehbar langsam: der Kopf liegt hinter der zug-Spitze (`hinterZug` = behind_by > 0). Dann gilt der Test-Merge von GitHub nicht gegen die
+ * jetzige Basis, und die Ankerprüfung liest die Überlagerung selbst (mehr Abrufe; bei 300 und mehr Dateien im Vergleich ohne Ergebnis, Lauf 48868666275:
+ * 14 PR je 35 s). Solche Bereiten kommen erst nach allen anderen an die teuren Tore.
+ */
+export const erwartetLangsam = (pr) => Number.isInteger(pr.hinterZug) && pr.hinterZug > 0
+
+/**
+ * Ein Vor-Kandidat im Merge: Riegel, billige Bereitschaftsprüfung (Lesen), teure Tore und Merge, je PR mit Zeitzeile. `e` = { vor, pr?, gemergtBeimLesen? }; mit
+ * `erste` wird ein absehbar langsamer PR (`erwartetLangsam`) nur gelesen und zurückgestellt. Rückgabe 'fehler' (Merge scheiterte, der Lauf endet), 'spaeter' oder null.
+ */
+function bearbeite(welt, z, e, zugHoechstens, erste) {
+  const riegel = mergeRiegel(e.vor, z.hoechstens, zugHoechstens)
+  if (z.gemergt.length >= riegel) {
+    // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
+    welt.zeile(`ÜBERSPRUNGEN #${e.vor.nummer}: Riegel: höchstens ${riegel} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)
+    zeigeZeit(welt, z, e.vor.nummer)
+    z.ungeprueft += 1
+    return null
+  }
+  // Ein Merge dieses Laufs bewegt die Basis: der zug-Stand (`hinterZugFeld`) eines schon gelesenen PR auf zug wird dann frisch gelesen
+  const veraltet = e.pr !== undefined && e.vor.zugAktiv === true && e.vor.basis === ZUG && z.gemergt.length > e.gemergtBeimLesen
+  if (e.pr === undefined || veraltet) {
+    e.pr = lesePr(welt, z, e.vor)
+    e.gemergtBeimLesen = z.gemergt.length
+  }
+  if (e.pr === null) {
+    zeigeZeit(welt, z, e.vor.nummer)
+    return null
+  }
+  if (erste && erwartetLangsam(e.pr)) return 'spaeter'
+  z.kandidaten += 1
+  const gescheitert = mergeKandidat(welt, e.pr, z)
+  zeigeZeit(welt, z, e.pr.nummer)
+  return gescheitert === true ? 'fehler' : null
+}
+
+/**
+ * Eine Runde über `liste` ({ vor }-Einträge): `bearbeite` je PR; mit `spaeter` (Liste) kommen absehbar langsame Bereite dorthin statt an die teuren Tore (Runde 1),
+ * ohne (null) ist es Runde 2 über die zurückgestellten. Rückgabe true, wenn ein Merge scheiterte (der Lauf endet dann).
+ */
+function mergeRunde(welt, z, liste, zugHoechstens, spaeter) {
+  return liste.some((e) => {
+    const r = bearbeite(welt, z, e, zugHoechstens, spaeter !== null)
+    if (r === 'spaeter') spaeter.push(e)
+    return r === 'fehler'
+  })
+}
+
 /**
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
@@ -487,34 +591,23 @@ export function unionNachzugFall(welt, pr, z) {
  * Rückgabe { gemergt: [Nummern], fehler: Zahl, stillstand }.
  */
 export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = hoechstens === HOECHSTENS_VORGABE ? ZUG_MERGES_JE_LAUF : hoechstens, trocken = false, budgetMs = BUDGET_MS, ereignis = null } = {}) {
-  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map() }
+  const z = { start: welt.jetzt(), budgetMs, hoechstens, trocken, gemergt: [], unentschieden: [], nachzuege: 0, bauWarteRest: BAU_WARTE_MAX_MS, hinterZug: [], gelesen: new Map(), zeiten: new Map(), kandidaten: 0, ungeprueft: 0 }
   const offene = welt.offene()
   const { prs, zeile } = auswahl(offene, ereignis)
   if (zeile !== null) welt.zeile(zeile)
   if (prs.length === 0) return { gemergt: [], fehler: 0, stillstand: false }
-  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken, prs)
+  const { vorKandidaten, dirty, unentschieden } = sammleVorKandidaten(welt, trocken, prs)
+  z.unentschieden.push(...unentschieden)
   z.offene = offene
   konfliktLabelAufraeumen(welt, prs, z)
   z.bestandRot = welt.bestandRot()
   let fehler = 0
-  let kandidaten = 0
-  let ungeprueft = 0
-  for (const vor of reihenfolge(vorKandidaten, z.bestandRot)) {
-    const riegel = mergeRiegel(vor, z.hoechstens, zugHoechstens)
-    if (z.gemergt.length >= riegel) {
-      // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
-      welt.zeile(`ÜBERSPRUNGEN #${vor.nummer}: Riegel: höchstens ${riegel} Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran`)
-      ungeprueft += 1
-      continue
-    }
-    const pr = pruefeKandidat(welt, vor, z)
-    if (pr === null) continue
-    kandidaten += 1
-    if (mergeKandidat(welt, pr, z) === true) {
-      fehler += 1
-      break
-    }
-  }
+  // Runde 1: billige Bereitschaftsprüfung (Lesen) je PR in Merge-Reihenfolge; nicht Bereite kosten kein teures Tor, absehbar langsame Bereite (`erwartetLangsam`)
+  // werden zurückgestellt. Runde 2: die zurückgestellten, wie bisher mit frischem Lesen nach einem Merge.
+  const spaeter = []
+  const erste = reihenfolge(vorKandidaten, z.bestandRot).map((vor) => ({ vor }))
+  if (mergeRunde(welt, z, erste, zugHoechstens, spaeter) || mergeRunde(welt, z, spaeter, zugHoechstens, null)) fehler += 1
+  const { kandidaten, ungeprueft } = z
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
   const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG
   zugNachzug(welt, z, dirty.filter(aufZug))

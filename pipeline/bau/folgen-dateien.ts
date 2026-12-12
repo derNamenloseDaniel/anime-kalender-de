@@ -30,7 +30,7 @@ import { hoechsteFolgeJeAnbieter } from './folgen-erschienen-je-weg.ts'
 import { ladeTitelQuellen, mitFremdTiteln, type TitelQuellen } from './folgentitel-stufen.ts'
 import { englischeTitel, ohneEnglischeTitel } from './folgentitel-englisch.ts'
 import { folgenZeilen } from './folgentitel-zeilen.ts'
-import { eineZeileJeNummer } from './folgen-nummern.ts'
+import { eineZeileJeNummer, ohneKeineFolge } from './folgen-nummern.ts'
 import { ohneWikiVersatz } from './folgen-wiki-versatz.ts'
 import { staffelnAusReleases } from './folgen-staffeln-aus-releases.ts'
 import { sammelSicht, schreibeFolgenEintrag } from './staffel-folgen-schreiben.ts'
@@ -158,7 +158,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
     const asId = zuordnung[String(t.id)]?.anisearchId
     const { folgen: wikiFolgen, versetzt } = ohneWikiVersatz(wiki[String(t.id)]?.folgen, roh[String(asId)]?.folgen)
     const erschienen = asId && jeAsId.get(asId) === 1 ? erschieneneFolgen(roh[String(asId)]?.folgen ?? [], wikiFolgen?.length ? Math.max(...wikiFolgen.map((w) => w.nr)) : 0, heute, endeNummer(t, heute)) : undefined
-    const ausAs = erschienen && eineZeileJeNummer(erschienen)
+    const ausAs = erschienen && eineZeileJeNummer(ohneKeineFolge(t.id, erschienen))
     verschmolzen += ausAs?.verschmolzen ?? 0
     const f = ohneUnuebersetzte(t, mitFremdTiteln(t, ausAs?.folgen, quellen), roh[String(asId)]?.folgen ?? [], quellen)
     if (!f || f.length < 2) continue

@@ -154,5 +154,16 @@ writeFileSync(handDatei, '- ids: [1, 2]\n  grund: a\n- reinIds: [3, 4]\n  grund:
 const handGelesen = ladeHand(handDatei)
 pruefe('Handdatei: ids: und reinIds: verbinden, getrennt: trennt', JSON.stringify(handGelesen.verbinden) === '[[1,2],[3,4]]' && JSON.stringify(handGelesen.trennen) === '[[5,6]]')
 
+/*
+  Die echte Handdatei (N-220): 162314 teilt den aniSearch-Eintrag 17265 mit 146984, trägt aber keine eigene Kennung; ohne `reinIds` stünde er allein.
+  Zwei Glieder je Rolle: Eintrag mit Kennung (146984, 17265) und Eintrag ohne Kennung (162314); dazu ein Fremdtitel (999001), der draußen bleibt.
+*/
+const echteHand = ladeHand()
+const kanketsu: ReinTitel[] = [{ id: 146984, name: 'Zenpen', anisearchId: 17265 }, { id: 162314, name: 'Kouhen' }, { id: 999001, name: 'Fremd', anisearchId: 999001 }]
+const ohneEintrag = reineReihen(kanketsu, [], new Map(), ohneHand)
+const mitEintrag = reineReihen(kanketsu, [], new Map(), echteHand)
+pruefe('Handdatei (echt): ohne Eintrag steht 162314 allein', reihe(ohneEintrag, 162314) !== reihe(ohneEintrag, 146984), JSON.stringify([...ohneEintrag.reihe]))
+pruefe('Handdatei (echt): `reinIds` [146984, 162314] bringt Kouhen in die Reihe von Zenpen, der Fremdtitel bleibt draußen', reihe(mitEintrag, 162314) === reihe(mitEintrag, 146984) && reihe(mitEintrag, 999001) !== reihe(mitEintrag, 146984), JSON.stringify([...mitEintrag.reihe]))
+
 console.log(fehler ? `\naniSearch-Reihen (rein): ${fehler} Zusicherung(en) verletzt.` : 'aniSearch-Reihen (rein): alle Zusicherungen halten.')
 process.exit(fehler ? 1 : 0)

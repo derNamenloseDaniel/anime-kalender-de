@@ -7,7 +7,7 @@
  */
 import { createHash } from 'node:crypto'
 import { aussagenAusAnime2You } from './aussagen-anime2you.ts'
-import type { Ergebnis } from './aussagen-abgleich.ts'
+import { discTvBestand, type BestandRelease, type Ergebnis } from './aussagen-abgleich.ts'
 import { zaehle, type Aussage, type Verwerfungen } from './aussagen.ts'
 
 /** Die einzigen Dateien, die der Lauf schreibt. Alles andere verweigert `schreibeNurVorschlag`. */
@@ -52,8 +52,34 @@ export function fingerabdruck(e: Vorschlag['ergebnis']): string {
   return createHash('sha1').update(JSON.stringify({ ...rest, quelle: { url: quelle.url, leser: quelle.leser } })).digest('hex').slice(0, 12)
 }
 
-export function brauchtMenschen(e: Ergebnis): boolean {
+const DISC_TV = new Set<string>(['disc', 'disc-verschoben', 'tv'])
+
+/**
+ * Disc- und TV-Zeilen, die der Bestand schon trägt (Release desselben Titels, derselben Plattform, desselben Tages, beim Fernsehen desselben Senders):
+ * „bestätigt (Bestand)“. Eine solche Zeile nennt nie eine Sprache (`deutsch: unklar`) und braucht dafür keinen Menschen; ohne Treffer bleibt sie offen.
+ */
+export function bestaetigtDurchBestand(e: Pick<Ergebnis, 'art' | 'bestand'>): boolean {
+  return DISC_TV.has(e.art) && e.bestand.status === 'bekannt'
+}
+
+export function brauchtMenschen(e: Pick<Ergebnis, 'art' | 'bestand' | 'offen' | 'deutsch' | 'zuordnung'>): boolean {
+  if (bestaetigtDurchBestand(e)) return false
   return Boolean(e.offen) || e.deutsch === 'unklar' || Boolean(e.zuordnung?.vorbehalt)
+}
+
+/**
+ * Bereits gespeicherte Disc- und TV-Vorschläge gegen den heutigen Bestand neu abgleichen: Der Fingerabdruck schließt den Bestand aus,
+ * ein Vorschlag würde sonst nie mehr neu bewertet. Anderes bleibt unverändert (dasselbe Objekt).
+ */
+export function frischeDiscTvAuf(liste: Vorschlag[], releases: BestandRelease): Vorschlag[] {
+  return liste.map((v) => {
+    const e = v.ergebnis
+    if (!DISC_TV.has(e.art) || !e.zuordnung) return v
+    const bestand = discTvBestand(e, e.zuordnung, releases)
+    if (JSON.stringify(bestand) === JSON.stringify(e.bestand)) return v
+    const ergebnis = { ...e, bestand }
+    return { ...v, ergebnis, offenOderUnklar: brauchtMenschen(ergebnis) }
+  })
 }
 
 function ohneInhalt(e: Ergebnis): Vorschlag['ergebnis'] {

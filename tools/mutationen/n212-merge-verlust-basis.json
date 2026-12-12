@@ -1,0 +1,13 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [] },
+  { "name": "Argument ignoriert (Z.83)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "if (argument) return", "ersetze": "if (!argument) return" }] },
+  { "name": "Schalter aus wird ignoriert (Z.84)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "if (!zugAktiv) return", "ersetze": "if (zugAktiv) return" }] },
+  { "name": "Merge-Basen gleich zählt als zug (Z.87)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "mbZug !== mbMain", "ersetze": "mbZug === mbMain" }] },
+  { "name": "Vorfahr-Probe umgekehrt (Z.87)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "!== null) return { ref: 'origin/zug'", "ersetze": "=== null) return { ref: 'origin/zug'" }] },
+  { "name": "Vorfahr-Probe Reihenfolge vertauscht (Z.87)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "'--is-ancestor', mbMain, mbZug", "ersetze": "'--is-ancestor', mbZug, mbMain" }] },
+  { "name": "Fehlende Merge-Basis nur eine Seite (Z.87)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "mbZug && mbMain &&", "ersetze": "mbZug || mbMain ||" }] },
+  { "name": "Basis immer zug bei Treffer anders (Z.87)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "return { ref: 'origin/zug', grund", "ersetze": "return { ref: 'origin/main', grund" }] },
+  { "name": "Schalter fest an (main)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "basisWaehlen(argument, kopf, leseZugAktiv(), gitAus)", "ersetze": "basisWaehlen(argument, kopf, true, gitAus)" }] },
+  { "name": "pruefe nimmt feste Basis (main)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "pruefe(basis.ref, kopf", "ersetze": "pruefe('origin/main', kopf" }] },
+  { "name": "Kopf nicht an basisWaehlen (Z.85)", "tests": ["node tools/merge-verlust-probe.test.mjs"], "aenderungen": [{ "datei": "tools/merge-verlust-probe.mjs", "suche": "['merge-base', 'origin/main', kopf]", "ersetze": "['merge-base', 'origin/main', 'origin/zug']" }] }
+]

@@ -9,7 +9,7 @@ import { baueFetchAttrappe, istMeldungsabruf, meldungsAntwort } from './fetch-at
 // `fremdeseite` = 12 Meldungen Staffel 1 unter der Bestandsadresse, gelesen wurde aber die Seite B0TESTFREMD (Higurashi Kai, 02.11.2026).
 const FREMD = process.env.AK_SZENARIO === 'fremdeseite'
 const WEG = ['wegalt', 'wegganz', 'wegfolge', 'keindub', 'keindubweg', 'datumvorid', 'datumvorid2', 'letztesurteil', 'nurweg', 'wegdeutsch', 'wegdeutschnf', 'wegdeutschteil', 'wegdeutschalt'].includes(process.env.AK_SZENARIO)
-const PRIME = process.env.AK_SZENARIO === 'primegemischt' || process.env.AK_SZENARIO === 'kanalnein' || FREMD // `kanalnein`: Kanal-Meldung „kein Deutsch“ ohne Folgenbefund (Railgun S, 05.12.2026)
+const PRIME = process.env.AK_SZENARIO === 'primegemischt' || process.env.AK_SZENARIO === 'kanalnein' || ['gti', 'vorschlag'].includes(process.env.AK_SZENARIO) || FREMD // `kanalnein`: Kanal-Meldung „kein Deutsch“ ohne Folgenbefund (Railgun S, 05.12.2026)
 const PLATTFORM = PRIME ? 'primevideo' : 'netflix'
 const NETFLIX = PRIME ? 'https://www.amazon.de/gp/video/detail/B0TESTSTAFF' : 'https://www.netflix.com/title/81152346'
 const stream = [{ platform: PLATTFORM, url: NETFLIX }]
@@ -91,9 +91,20 @@ const summeMeldungen = Array.from({ length: 12 }, (_, i) => ({ ...zeile(2, i + 1
 const zweiStaffeln = JSON.stringify([{ seq: 2, name: '', folgen: 6, erste: 1 }, { seq: 3, name: '', folgen: 6, erste: 1 }])
 const summeMeldungen2 = [2, 3].flatMap((s) => Array.from({ length: 6 }, (_, i) => ({ ...zeile(s, i + 1), titel_id: -900001, staffeln: zweiStaffeln, notiz: s === 3 && process.env.AK_SZENARIO === 'summerl3' ? `Folge ${i + 1}: Titel ${35 + i}` : '8 Tonspuren' })))
 
+// Nahtstellen des Abholers (`check-fetch-pruefungen-nahtstellen.ts`): `gti` = Prime-Meldung mit gti in der Notiz; `ova` = eine Meldung, deren Folgentitel
+// die OVA nennt (Auftrag: Staffel 1); `ohneentsprechung` = Netflix führt nur eine Staffel, unsere Reihe hat drei Titel; `vorschlag` = Suchadresse eines Vorschlags.
+const GTI = 'amzn1.dv.gti.aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+const nahtstellen = {
+  gti: [{ ...zeile(0, 1), staffel: null, folge_nr: null, titel_id: null, notiz: `Amazon-Seite B0TESTSTAFF: alle 12 Folgen geprüft gti=${GTI}` }],
+  ova: [{ ...zeile(1, 1), folge: 'Staffelreihe OVA' }],
+  ohneentsprechung: folgen(1).map((m) => ({ ...m, titel_id: null, staffeln: JSON.stringify([{ seq: 1, name: 'Staffel 1', folgen: 12, erste: 1 }]) })),
+  vorschlag: [{ ...zeile(0, 1), staffel: null, folge_nr: null, titel_id: null, titel: 'Vorschlagstitel', url: 'https://www.amazon.de/s?k=Vorschlagstitel&i=instant-video', seiten_kennung: null }],
+}
+
 globalThis.fetch = baueFetchAttrappe(
   (url, opt) => {
     if (!istMeldungsabruf(url, opt)) return undefined
+    if (nahtstellen[process.env.AK_SZENARIO]) return meldungsAntwort(nahtstellen[process.env.AK_SZENARIO])
     if (SUMME) return meldungsAntwort(['summerl2', 'summerl3'].includes(process.env.AK_SZENARIO) ? summeMeldungen2 : summeMeldungen)
     if (process.env.AK_SZENARIO === 'notizen') return meldungsAntwort(durchgezaehlt)
     if (FREMD) return meldungsAntwort(folgen(1))

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { dateien, findeInText, findeKopien, urteil } from './abnahme-kopie-waechter.mjs'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
-const GRENZE = 3 // Bekannt-Liste darf nur sinken: beim Streichen eines Eintrags diese Zahl mit senken
+const GRENZE = 2 // Bekannt-Liste darf nur sinken: beim Streichen eines Eintrags diese Zahl mit senken
 
 let fehler = 0
 let anzahl = 0

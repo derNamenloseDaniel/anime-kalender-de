@@ -1,7 +1,7 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type Title, type WatchLink } from '../../shared/types.ts'
-import { providerName, stripAffiliate } from '../../shared/mappings.ts'
+import { providerName, stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { wegVerneint } from '../lib/dub-confirmed.ts'
 import { plattformVon } from '../lib/cartoons.ts'
 

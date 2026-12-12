@@ -172,6 +172,29 @@ assert.equal(lcpElement(mitElement({ selector: '', nodeLabel: '' }, 1, [])), und
 assert.equal(lcpElement(ohneA), undefined, 'ohne Element-Audit: nichts erfunden (A)')
 assert.equal(lcpElement(ohneB), undefined, 'ohne Element-Audit: nichts erfunden (B)')
 assert.equal(lcpElement({ audits: { 'largest-contentful-paint-element': { details: { items: [{ node: { selector: 'p.flach' } }] } } } }), 'p.flach', 'flache Form älterer Berichte')
+// Echte Form von Lighthouse 13.6.0 (N-247), abgeleitet aus der Quelle des Pakets (Datei core/audits/insights/lcp-breakdown-insight.js, audit(): Zeilen 70-80,
+// `Audit.makeListDetails([Teilzeiten-Tabelle, Knoten])`; Knoten aus `makeNodeItem` in core/audits/audit.js, Zeilen 283-293; `replacesAudits: ['largest-contentful-paint-element']`).
+// Das alte Audit gibt es in 13.6 nicht mehr; die Liste hat zuerst die Tabelle der Teilzeiten, danach den Knoten (Typ `node`, ohne `node`-Schlüssel).
+const echt13 = (knoten) => ({
+  audits: {
+    'lcp-breakdown-insight': {
+      id: 'lcp-breakdown-insight',
+      details: {
+        type: 'list',
+        items: [
+          { type: 'table', headings: [{ key: 'label', valueType: 'text' }, { key: 'duration', valueType: 'ms' }], items: [{ subpart: 'timeToFirstByte', label: 'Time to first byte', duration: 12.5 }, { subpart: 'elementRenderDelay', label: 'Element render delay', duration: 80 }] },
+          ...(knoten ? [{ type: 'node', lhId: 'page-0-DIV', path: '1,HTML,1,BODY,0,DIV', selector: 'body > div.detail-banner', boundingRect: { top: 0, bottom: 200, left: 0, right: 360, width: 360, height: 200 }, snippet: '<div class="detail-banner">', nodeLabel: 'Banner', ...knoten }] : []),
+        ],
+      },
+    },
+  },
+})
+assert.equal(lcpElement(echt13({})), 'body > div.detail-banner', 'echte Form 13.6: Selektor des Knotens in der Liste')
+assert.equal(lcpElement(echt13({ selector: 'img.poster' })), 'img.poster', 'echte Form 13.6: zweiter Fall, anderer Selektor')
+assert.equal(lcpElement(echt13({ selector: '', nodeLabel: 'Überschrift' })), 'Überschrift', 'echte Form 13.6: leerer Selektor, dann Beschreibung')
+assert.equal(lcpElement(echt13(undefined)), undefined, 'echte Form 13.6 ohne Knoten (nur Teilzeiten): nichts erfunden')
+assert.equal(lcpElement({ audits: { 'lcp-breakdown-insight': { details: { type: 'list', items: [{ type: 'table', items: [{ subpart: 'x', selector: 'nicht.der.knoten' }] }] } } } }), undefined, 'Tabellenzeile mit Selektor-Feld ist kein Knoten')
+assert.equal(lcpElement({ audits: { 'lcp-breakdown-insight': echt13({}).audits['lcp-breakdown-insight'], 'largest-contentful-paint-element': { details: { items: [{ node: { selector: 'p.alt' } }] } } } }), 'body > div.detail-banner', 'beide Audits: das neue gewinnt')
 assert.deepEqual(fruehAnfragen(bildA), [{ url: 'https://h/img/w1280/a.jpg', bytes: 205000, endeMs: 8800 }, { url: 'https://h/index.js', bytes: 140000, endeMs: 900 }], 'Bild A: Bytes absteigend, Abfrage weg, Ende gerundet, Abruf nach dem LCP fehlt')
 assert.deepEqual(fruehAnfragen(bildB), [{ url: 'https://h/p.webp', bytes: 30000, endeMs: 651 }], 'Bild B: Fragment weg, Ende 650,5 → 651')
 assert.deepEqual(fruehAnfragen(textA), [{ url: 'https://h/titles.json', bytes: 765000, endeMs: 1100 }], 'Text A: titles.json als größter Abruf')

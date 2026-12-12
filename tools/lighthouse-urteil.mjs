@@ -161,15 +161,23 @@ export function tabelle(ergebnis, grenzen) {
 /** Höchstzahl der Abrufe bis zum LCP im Protokoll je Seite und Lauf. */
 export const FRUEH_ZEILEN = 5
 
-/**
- * Das LCP-Element laut Audit `largest-contentful-paint-element` (N-236): Selektor, sonst Knotenbeschreibung, sonst `undefined` (nie erfunden).
- * Lighthouse legt den Knoten in die erste Tabelle der Liste (`details.items[0].items[0].node`); ältere Berichte haben ihn flach (`details.items[0].node`).
- */
-export function lcpElement(bericht) {
-  const erste = bericht.audits?.['largest-contentful-paint-element']?.details?.items?.[0]
-  const knoten = erste?.items?.[0]?.node ?? erste?.node
+/** Audits, die den LCP-Knoten tragen: ab Lighthouse 13 `lcp-breakdown-insight` (ersetzt das ältere Audit), davor `largest-contentful-paint-element`. */
+const LCP_ELEMENT_AUDITS = ['lcp-breakdown-insight', 'largest-contentful-paint-element']
+
+/** Text eines Knotens: Selektor, sonst Knotenbeschreibung, sonst `undefined`. */
+const knotenText = (knoten) => {
   const text = knoten?.selector || knoten?.nodeLabel
   return typeof text === 'string' && text ? text : undefined
+}
+
+/**
+ * Das LCP-Element laut Bericht (N-236, N-247): Selektor, sonst Knotenbeschreibung, sonst `undefined` (nie erfunden).
+ * Lighthouse 13.6 legt es in `lcp-breakdown-insight` als Listeneintrag `{ type: 'node', selector, nodeLabel, … }` neben die Tabelle der Teilzeiten;
+ * Lighthouse ≤ 12 hatte `largest-contentful-paint-element` mit Tabelle in Tabelle (`items[0].items[0].node`), noch ältere Berichte flach (`items[0].node`).
+ */
+export function lcpElement(bericht) {
+  const eintraege = LCP_ELEMENT_AUDITS.flatMap((id) => bericht.audits?.[id]?.details?.items ?? [])
+  return eintraege.map((e) => knotenText(e?.type === 'node' ? e : (e?.items?.[0]?.node ?? e?.node))).find((text) => text !== undefined)
 }
 
 /**

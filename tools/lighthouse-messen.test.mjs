@@ -21,20 +21,21 @@ writeFileSync(npx, '#!/bin/sh\necho "$*" >> "$LH_AUFRUFE"\nif [ -n "$LH_SCHEITER
 chmodSync(npx, 0o755)
 
 // LCP-Element und frühe Abrufe (N-236): `bild` = Banner als CSS-Hintergrund mit großem Abruf, `text` = Absatz ohne eigenen Abruf, sonst fehlt das Audit ganz.
+// Form wie in Lighthouse 13.6.0 (N-247): Audit `lcp-breakdown-insight`, Liste aus Teilzeiten-Tabelle und Knoten vom Typ `node` (Herkunft: Kommentar in tools/lighthouse-urteil.test.mjs).
 const LCP_AUDITS = {
   bild: {
-    'largest-contentful-paint-element': { details: { items: [{ type: 'table', items: [{ node: { selector: 'div.detail-banner', nodeLabel: 'Banner', snippet: '<div class="detail-banner">' } }] }] } },
+    'lcp-breakdown-insight': { details: { type: 'list', items: [{ type: 'table', items: [{ subpart: 'timeToFirstByte', duration: 12 }] }, { type: 'node', selector: 'div.detail-banner', nodeLabel: 'Banner', snippet: '<div class="detail-banner">' }] } },
     extra: [{ url: 'http://x/img/w1280/banner.jpg?v=3#a', transferSize: 205000, networkRequestTime: 40, networkEndTime: 312.6, resourceSize: 205000 }, { url: 'http://x/spaet.js', transferSize: 900000, networkRequestTime: 401, networkEndTime: 450, resourceSize: 900000 }],
   },
   text: {
-    'largest-contentful-paint-element': { details: { items: [{ type: 'table', items: [{ node: { nodeLabel: 'Beschreibung des Titels' } }] }] } },
+    'lcp-breakdown-insight': { details: { type: 'list', items: [{ type: 'table', items: [{ subpart: 'timeToFirstByte', duration: 12 }] }, { type: 'node', nodeLabel: 'Beschreibung des Titels' }] } },
     extra: [],
   },
 }
 
 const bericht = (lcp, cache = false, daten = false, element) => ({
   audits: {
-    ...(element ? { 'largest-contentful-paint-element': LCP_AUDITS[element]['largest-contentful-paint-element'] } : {}),
+    ...(element ? { 'lcp-breakdown-insight': LCP_AUDITS[element]['lcp-breakdown-insight'] } : {}),
     'largest-contentful-paint': { numericValue: lcp },
     'cumulative-layout-shift': { numericValue: 0.001 },
     'total-blocking-time': { numericValue: 50 },

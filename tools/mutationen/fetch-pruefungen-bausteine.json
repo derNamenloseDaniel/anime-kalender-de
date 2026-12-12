@@ -26,11 +26,6 @@
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {
-    "name": "Nicht geführt: Platz genau gleich fehlend reicht nicht mehr",
-    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-nicht-gefuehrt.ts", "suche": "platz >= fehlend", "ersetze": "platz > fehlend" }],
-    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
-  },
-  {
     "name": "Vorschläge: Eintrag ohne Kennung wird übernommen",
     "aenderungen": [{ "datei": "pipeline/lib/pruefungen-adressen-ergaenzen.ts", "suche": "|| !v.titel || !v.id) continue", "ersetze": "|| !v.titel) continue" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]

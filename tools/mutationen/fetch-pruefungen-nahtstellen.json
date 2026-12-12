@@ -13,7 +13,7 @@
   {
     "name": "gti: Seite ohne Prime-Plattform mitgezählt",
     "aenderungen": [{ "datei": "pipeline/lib/amazon-gti-sammeln.ts", "suche": "p.plattform !== 'primevideo' || ", "ersetze": "" }],
-    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {
     "name": "Abholer: Vorschlagsadressen nicht ergänzt",

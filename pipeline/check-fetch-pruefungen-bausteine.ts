@@ -85,8 +85,8 @@ try {
   /* ordneNachAnbieterStaffeln: der Anbieter führt eine Staffel; unsere drei Titel haben 25, 2 und 3 Folgen (zwei ohne Entsprechung). */
   const unsere = (a: number, b: number, c: number) => [{ id: 10, titel: 'A', folgen: a }, { id: 11, titel: 'B', folgen: b }, { id: 12, titel: 'C', folgen: c }]
   const staffelVon = (folgen: number) => [{ seq: 1, name: 'Staffel 4', folgen, erste: 1 }]
-  gleich('Platz 5 für die fehlenden 5 Folgen: beide gelten als geführt', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: staffelVon(30), staffeln: unsere(25, 2, 3) }).nichtGefuehrt], [])
-  gleich('Platz 2 für fehlende 14 Folgen: beide nicht geführt', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: staffelVon(27), staffeln: unsere(25, 2, 12) }).nichtGefuehrt].sort(), [11, 12])
+  gleich('Summe passt (30 gegen 25+2+3): Titel gelten als in der Staffel zusammengefasst, keiner fehlt', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: staffelVon(30), staffeln: unsere(25, 2, 3) }).nichtGefuehrt], [])
+  gleich('Anbieter 27 Folgen gegen 25+2+12: die zwei übrigen Titel führt er nicht', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: staffelVon(27), staffeln: unsere(25, 2, 12) }).nichtGefuehrt].sort(), [11, 12])
   gleich('ohne Anbieterstaffeln', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: undefined, staffeln: unsere(13, 2, 12) }).nichtGefuehrt], [])
 
   /* sammleAmazonGti */
@@ -112,10 +112,11 @@ try {
 
   /* kopfZeilenDerGruppe und urteilsZeilenDerGruppe */
   const zeilen: string[] = []
-  const teilMeldung = meldung({ plattform: 'primevideo', url: 'https://www.amazon.de/dp/B0TESTSTAFF', teil_von: 3, teil_bis: 9 })
+  const teilMeldung = meldung({ plattform: 'primevideo', url: 'https://www.amazon.de/dp/B0TESTSTAFF', teil_von: 10, teil_bis: 12 })
+  const alteTeilMeldung = meldung({ plattform: 'primevideo', url: 'https://www.amazon.de/dp/B0TESTSTAFF', teil_von: 3, teil_bis: 9 })
   const titel = { id: 5, titleDe: 'Vorschlag', episodes: 12 }
-  kopfZeilenDerGruppe({ zeilen, id: 5, t: titel, p: teilMeldung, gruppe: [teilMeldung] })
-  gleich('Kopfzeilen', zeilen, ['', '- anilistId: 5', '  title: "Vorschlag"', '  platform: primevideo', '  url: https://www.amazon.de/dp/B0TESTSTAFF', '  teilBereich: { von: 3, bis: 9 }'])
+  kopfZeilenDerGruppe({ zeilen, id: 5, t: titel, p: teilMeldung, gruppe: [alteTeilMeldung, teilMeldung] })
+  gleich('Kopfzeilen (der Teilbereich der neuesten Meldung gilt)', zeilen, ['', '- anilistId: 5', '  title: "Vorschlag"', '  platform: primevideo', '  url: https://www.amazon.de/dp/B0TESTSTAFF', '  teilBereich: { von: 10, bis: 12 }'])
   const urteil = (extra: Partial<Pruefung>, eigene: { von: number; bis: number; dub: boolean; belegt: number[] }[], weg?: Pruefung) => {
     const z: string[] = []
     const p = meldung(extra)

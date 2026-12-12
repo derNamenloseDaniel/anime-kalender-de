@@ -116,7 +116,7 @@ const jojo = {
 } as unknown as Release
 const jojoWeg = { platform: 'netflix', url: 'https://www.netflix.com/title/x', dub: true, zugang: 'abo' } as StreamLink
 const jojoTitel = { id: 210482, slug: 'j', format: 'TV', episodes: 11, streams: [jojoWeg], watchLinks: [] } as unknown as Title
-const jojoAngabe = folgenAuskunft({ releases: [jojo], title: jojoTitel, t, releaseJePlattform: new Map([['netflix', jojo]]), today: HEUTE })(jojoWeg)
+const jojoAngabe = folgenAuskunft({ releases: [jojo], title: jojoTitel, t, releaseJePlattform: new Map([['netflix', jojo]]), today: HEUTE, jetzt: JETZT })(jojoWeg)
 pruefe('laufende Wochenserie 2–5 von 11 zählt als „Fg. 1–4“ (Staffelzählung)', jojoAngabe === 'Fg. 1–4', jojoAngabe)
 const unten = (abzeichen: string) =>
   pillenAngaben({ title: jojoTitel, s: jojoWeg, releases: [{ ...jojo, schedule: { ...jojo.schedule, firstEpisodeDate: '2026-12-20', observed: {} } } as Release], folgenAngabe: '', today: HEUTE, t, abzeichen }).unten ?? ''

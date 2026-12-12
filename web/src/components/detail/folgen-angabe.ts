@@ -26,6 +26,8 @@ interface Eingabe {
   t: Translate
   releaseJePlattform: Map<string, Release>
   today: string
+  /** Feste Uhr für Prüfungen; ohne sie zählt die echte (wie `today` im Betrieb). */
+  jetzt?: Date
 }
 
 type Weg = { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; fenster?: StreamLink['fenster'] }
@@ -83,8 +85,8 @@ function angabeAusReleases(e: Eingabe, s: Weg | undefined, bestandsPlattform: st
   if (wochenlauf || (anbieterReleases.length > 1 && anbieterReleases.some((r) => r.releaseType === 'weekly'))) {
     /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
     const events = anbieterReleases.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
-    const spanne = erschieneneSpanne(events)
-    const raus = zaehleErschienen(events)
+    const spanne = erschieneneSpanne(events, e.jetzt)
+    const raus = zaehleErschienen(events, e.jetzt)
     const text = spanne ? t('detail.folgenBereich', { bereich: spanne }) : raus ? t('detail.folgenKurz', { n: raus }) : ''
     return text && ungefaehr(text, planGeschaetzt(events, s?.dubRanges, s?.ergaenzteFolgen))
   }

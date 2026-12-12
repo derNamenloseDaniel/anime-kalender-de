@@ -179,3 +179,29 @@ Alle abgerufen am 04.10.2026, sofern nicht anders vermerkt.
 - Q24 Issue zu ChatGPT-Auth: https://github.com/openai/codex-action/issues/92
 - Q25 Gemini CLI: https://github.com/google-gemini/gemini-cli
 - Q26 run-gemini-cli: https://github.com/google-github-actions/run-gemini-cli
+
+## Stand 12.12.2026
+
+Quellenabgleich vom 12.12.2026 (Abruf je Host höchstens zwei Anfragen, robots.txt vorher; die Abschnitte oben bleiben unverändert und gelten als Stand 04.10.2026). Die Seitenabrufe liefen über ein Abruf-Werkzeug, das die Seite zusammenfasst; Zahlen unten stammen aus dieser Wiedergabe, nicht aus einem Rohabzug. Keine Quelle dieser Datei liegt auf einem der gesperrten Hosts (Synchronkartei, aniSearch, amazon.de, fsk.de, aniverse.de, fernsehserien.de, Netflix); keiner davon wurde aufgerufen.
+
+| Quelle | Erreichbar | Liefert noch | Abruf |
+|---|---|---|---|
+| Q1 platform.claude.com (Preisseite) | ja; robots.txt: `User-agent: *`, nur `/api/` gesperrt, kein Crawl-delay | ja, mit Abweichungen (siehe unten) | 12.12.2026 |
+| Q18 anthropic.com (Opus-5.5-Ankündigung) | ja; robots.txt: `Allow: /` | teils: Datum 22.09.2026, Preis 4/20 USD (20 % unter Opus 5), Cache lesen 0,20, Cache schreiben 5, Terminal-Bench 4.0 66,4 % (xhigh), CursorBench 57,8 %, FrontierCode 54,4 % stehen auf der Seite; SWE-bench Pro und DeepSWE stehen dort nicht (Herkunft laut Datei: Systemkarte über Q18-Zweitseite, nicht geprüft) | 12.12.2026 |
+| Q3, Q4, Q14, Q15 artificialanalysis.ai | nein, Namensauflösung scheiterte (Host im Sitzungsnetz nicht freigegeben) | unklar | 12.12.2026 |
+| Q6 openrouter.ai | nein, Namensauflösung scheiterte (wie oben) | unklar | 12.12.2026 |
+| Q9 ai.google.dev (Gemini-Preise) | nein, Namensauflösung scheiterte (wie oben) | unklar | 12.12.2026 |
+| Q21, Q22, Q24 (GitHub: claude-code-action, openai/codex-action Issue 92), Q25, Q26 | nein: GitHub-API-Zugriff auf fremde Repositories ist in dieser Sitzung nicht freigegeben (HTTP 403), keine Seite abgerufen | unklar | 12.12.2026 |
+| Q5, Q7, Q8 (developers.openai.com, ja.wikipedia.org, venturebeat.com), Q10, Q11, Q12, Q13, Q16, Q17, Q19, Q20, Q23 | nicht abgerufen: nach drei Namensauflösungsfehlern anderer Hosts meldete das Abruf-Werkzeug „Host außerhalb des Sitzungsnetzes“ und riet, weitere Hosts nicht zu versuchen | unklar, nicht geprüft | 12.12.2026 |
+
+Was die erreichbare Preisseite Q1 am 12.12.2026 anders zeigt als die Tabelle in Abschnitt 1 (Stand 04.10.2026):
+
+- Unverändert: Opus 5.5 4 / 20 USD, Cache lesen 0,20; Sonnet 5.5 2 / 10; Haiku 4.5 1 / 5 (Cache lesen 0,10); Fable 5.1 10 / 50 (Cache lesen 0,25); Batch halbiert (Opus 5.5 2/10, Sonnet 5.5 1/5, Haiku 4.5 0,50/2,50); Cache-Schreiben 5 min 1,25-fach; neuer Tokenizer etwa 30 % mehr Token; Managed Agents 0,08 USD je Sitzungsstunde.
+- **Abweichung Sonnet 5.5, Cache lesen:** Die Seite nennt 0,10 USD (0,05-facher Eingabepreis, gleiche Fußnote wie bei Opus 5.5). Die Datei nennt 0,20 und „10 %“.
+- **Haiku 5.5 steht jetzt in der Preisliste:** bis 100.000 Token Prompt 0,10 Eingabe / 0,01 Cache lesen / 0,50 Ausgabe, darüber 0,50 / 0,05 / 2,50; Batch 0,05/0,25 bzw. 0,25/1,25. Die Datei führt Haiku 5.5 als „nur angekündigt“; das ist überholt. Abschnitt 4, Empfehlung 4 („Haiku 5.5 abwarten“) und die Rangliste (c) sind damit neu zu bewerten; das geschieht hier nicht, weil die Leistungszahlen (AA-Index) nicht prüfbar waren.
+- **Neue Modelle in der Liste:** Fable 5.2 (8 / 40, Cache lesen 0,20) und Mythos 5.2 (eingeschränkt verfügbar) sowie Opus 5 (5 / 25) und Sonnet 5 (2 / 10; der Einführungspreis wurde Standard, die Erhöhung auf 3/15 entfällt). Die Datei nennt Fable 5.1 als aktuell; die Seite führt Fable 5.2 darüber.
+- Neu auf der Seite: Fast mode für Opus 5.5 (8 / 40 USD), für diese Datei ohne Bedeutung.
+
+Zu quellen.md: Dort steht keiner dieser Hosts (Suche nach den Hostnamen am 12.12.2026 ohne Treffer), also bewertet sie keine Quelle dieser Datei anders; es gibt keinen Widerspruch. Die Wikipedia-Zeilen dort betreffen de.wikipedia, nicht das hier genannte ja.wikipedia.org.
+
+Offen: Die Prüfung der übrigen Quellen setzt voraus, dass die Hosts im Sitzungsnetz freigegeben sind; bis dahin gelten die Angaben oben als Stand 04.10.2026, Abschnitt 6 „Zweitquellen“ unverändert.

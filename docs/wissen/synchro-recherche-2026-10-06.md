@@ -264,3 +264,24 @@ gefunden wurde, nicht weil etwas widerlegt wäre. Zahlen: JA 25, NEIN 0, UNKLAR 
 | 185756 | As a Reincarnated Aristocrat S3 | UNKLAR | anime2you 04.09.2026: Start 27.09.2026, "Ein Simulcast der Fortsetzung wurde bislang noch nicht angekündigt"; S1+2 haben dt. Spur bei Crunchyroll. https://www.anime2you.de/news/1046527/as-a-reincarnated-aristocrat-staffel-3-termin/ |
 | 197824 | Farming Life in Another World 2 | UNKLAR | anime2you 24.03.2026: ADN/aniverse "in der Originalvertonung mit deutschen Untertiteln im Simulcast"; S1-Dub kam laut Kommentaren ~6 Monate später, für S2 nichts. https://www.anime2you.de/news/993896/adn-farming-life-in-another-world-staffel-2-simulcast/ |
 | 123074 | Yu-Gi-Oh! Capsule Monsters | UNKLAR | Nicht recherchiert/nichts gefunden. |
+
+## Stand 12.12.2026 (Quellenabgleich, N-228)
+
+Geprüft wurde, ob die in dieser Datei als Weg zu Synchro-Belegen genannten Hosts noch erreichbar sind und das Beschriebene noch liefern. Je Host höchstens zwei Abrufe (robots.txt, eine Stichprobenseite), alle am 12.12.2026, mit dem Abrufwerkzeug der Sitzung (kein Browser-User-Agent). Die Zusammenfassung des Abrufwerkzeugs ist keine Rohansicht. Die Teile 1 bis 4 oben bleiben unverändert.
+
+| Host | erreichbar | liefert noch | Abruf 12.12.2026 und Befund |
+|---|---|---|---|
+| www.anime2you.de | ja | ja | robots.txt: `User-agent: *` sperrt `/wp-admin/`, `/wp-includes/` und `/media/partner/`, kein Crawl-delay (der Pfad `/media/partner/` steht in `quellen.md` nicht). Stichprobe `news/331328` (K: Seven Stories Side One, Teil 1 Zeile „102347"): „22. Oktober 2019", „Publisher: KSM Anime", „G&G Studios", „Sprachen: Deutsch, Japanisch" stehen so auf der Seite. |
+| de.wikipedia.org | ja | ja, mit Einschränkung | robots.txt: `/wiki/` nicht gesperrt; gesperrt `/w/`, `/api/` (mit Ausnahmen) und Spezialseiten, kein Crawl-delay für `*`. Stichprobe „Rozen Maiden" (Teil 1 Zeile „65"): Die Aussetzung „unter Angabe wirtschaftlicher Gründe" betrifft nur die zweite Staffel „Träumend"; Staffel 1 erschien bei Tokyopop auf vier DVDs, Synchro „TV+Synchron Berlin". Das Urteil NEIN für „Träumend" stimmt, ein Schluss auf die ganze Reihe wäre falsch. |
+| bluray-disc.de, www.ofdb.de, www.animepro.de, www.pokewiki.de, www.animenachrichten.de, www.thelostdungeon.de | unklar (DNS-Fehler `ENOTFOUND`, Host in der Cloud-Sitzung nicht freigegeben) | unklar | Je ein Versuch auf `robots.txt`; kein Inhalt, daher weder „nein" noch „ja". Das Abrufwerkzeug riet, weitere Hosts nicht mehr zu versuchen; die übrigen Hosts unten wurden deshalb nicht abgerufen. |
+| www.fernsehserien.de, www.wunschliste.de | nicht geprüft (gesperrt) | nicht geprüft | Nur mit schriftlicher Genehmigung (`quellen.md`, Anfrage offen); kein Abruf. |
+| www.synchronkartei.de, synchronkartei.de | nicht geprüft (gesperrt) | nicht geprüft | `quellen.md`: untersagt automatisiertes Auslesen; kein Abruf (auch keine Suche). |
+| www.amazon.de, www.amazon.com, www.amazon.co.uk | nicht geprüft (gesperrt) | nicht geprüft | Nicht aufgerufen (Auftragsvorgabe; `quellen.md` nennt Amazons robots.txt mit namentlichen Bot-Sperren). |
+| aniSearch-Seiten, aniverse.de, fsk.de | nicht geprüft (gesperrt) | nicht geprüft | Nicht aufgerufen (Auftragsvorgabe). Die Datei nennt aniSearch und aniverse nur als Text, nicht als Abruf-Adresse. |
+| www.blu-ray.com, www.zeichentrickserien.de, www.pattotv.de, www.manime.de, akibapassshop.de, www.onpsx.de, www.moviepilot.de, www.kinoundco.de, www.jpc.de, www.filmdienst.de, www.crunchyroll.com, store.crunchyroll.com, www.aninews.de, sumikai.com, news.animationdigitalnetwork.com, movies.fandom.com, en.wikipedia.org, dewiki.de, animoon-publishing.de, anime-community-germany.de | nicht geprüft | nicht geprüft | Nicht abgerufen (Netzgrenze der Sitzung, siehe Zeile oben); Nachprüfung aus einer Sitzung mit freigegebenen Hosts offen. |
+
+Abgleich mit `docs/wissen/quellen.md`:
+- **Keine Widersprüche** bei de.wikipedia.org (`quellen.md`: `Disallow: /w/` und `/api/`, Seiten über `/wiki/` frei) und bei den Hosts, die `quellen.md` ebenfalls als aus der Cloud nicht erreichbar führt (ofdb.de, bluray-disc.de, Synchronkartei).
+- **Ergänzung:** anime2you.de sperrt heute zusätzlich `/media/partner/`; `quellen.md` nennt nur `/wp-admin/` und `/wp-includes/`. Betrifft keinen Pfad, den unsere Abrufe lesen.
+- **Spannung, kein Widerspruch:** Teil 1 bis 4 nennen synchronkartei.de als „gelesen" (29 Adressen), `quellen.md` führt die Synchronkartei als „nicht genutzt", weil sie automatisiertes Auslesen untersagt. Die Angaben dort sind Modellausgabe und Hinweise (Kopfhinweis vom 25.11.2026 gilt entsprechend), keine Belege für den Bau.
+- **Nicht abgeglichen, weil nicht erreichbar:** animepro.de, pokewiki.de, thelostdungeon.de, animenachrichten.de (`quellen.md` führt dessen Feed als „still seit 28.03.2025", die Artikelseiten sind davon unberührt).

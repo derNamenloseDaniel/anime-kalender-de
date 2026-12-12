@@ -925,7 +925,7 @@ Tageskontingent von fünf — die Unterabfrage hat den Ausfall nur vorgezogen.
 **Was den Takt billig macht, ist nicht ein Index, sondern dass niemand zweimal
 dasselbe liest.** Die Antwort ist für alle Fragenden dieselbe und ändert sich
 nur, wenn jemand schreibt. Sie liegt seit dem 01.09.2026 im Cache der Edge
-(`ausCache` in `worker/src/index.ts`) und wird bei jedem Schreibzugriff
+(`ausCacheFuer` in `worker/src/cache-kurz.ts`) und wird bei jedem Schreibzugriff
 verworfen: 331.000 Zeilen am Tag statt 9,9 Millionen, **ohne** dass eine Meldung
 später sichtbar wird.
 
@@ -2946,6 +2946,7 @@ Anlass: Nachtbericht 07.12.2026 (Kommentar 7478509675 an Issue 4420). 11 abgenom
 Anlass: In PR 6420 lud ein Mutant die Live-Seite (`route.continue()` in `ausDistLiefern`), der Proxy blockte 20 Bildabrufe; in PR 6423 schrieben Mutanten mit veränderter Pfad-Wurzel in die echte `data/cr-vorschlaege.json`.
 - **Tempo-Messungen mit `--dist`:** `tools/tempo-kern.mjs` `ausDistLiefern` bricht Anfragen unter der Live-Adresse, die der Build nicht hat (Datei fehlt oder Pfad ohne Endung), mit `route.abort()` ab und zählt sie; `filter-tempo`, `handy-tempo`, `leerlauf-tempo` und `bereich-auge-messen` melden „Fehlend im Build (abgebrochen, nicht ins Netz): N“ und enden bei N > 0 mit Exit 1. Cover und andere Fremdhosts liegen nicht unter der Live-Adresse und sind davon nicht berührt (sie gehen weiter ins Netz; `ladezeiten-lauf.mjs` ersetzt sie selbst). Test: `tools/dist-weiche.test.mjs` (je Werkzeug gegen einen Wegwerf-Build), Mutanten `tools/mutationen/mutanten-ohne-netz-und-daten.json`.
 - **Datenwache des Läufers:** `tools/mutationslaeufer.mjs` vergleicht nach jedem Mutanten `git status` von `data/` mit dem Stand davor (nur wenn `--cwd` ein git-Arbeitsverzeichnis ist), setzt neue oder geänderte Pfade zurück (nie ganz `data/`; schon vorher geänderte Dateien auf ihre Bytes von vorher) und meldet sie als Fehler des Laufs: Zeile „schreibt in data/: …“, Schlusszeile „N schreiben in data/ (Fehler des Laufs)“, Exit 1. Gewählt statt einer Wegwerf-Wurzel je Testlauf, weil sie für jede Liste ohne Eingriff in die Tests wirkt.
+- **Maschinenlesbares Ergebnis des Läufers (N-121, 11.12.2026):** `tools/mutationslaeufer.mjs <liste> … --json <datei>` schreibt zusätzlich eine JSON-Liste, je Mutant `{ name, datei, zeile, ergebnis, kontrolle, faengt, detail, dauerMs }` (`ergebnis` = Urteil des Läufers: `rot`, `GRÜN` = überlebt, `nicht gefunden`, `mehrdeutig`, `wirkungslos`, `unbrauchbar`; `faengt` = der erste rote Testbefehl, `[]` bei Überlebenden). Für `tests`-Einträge aus dem Lauf lesen, nie aus der gekürzten Tabelle (Namen mit `||` brechen sie); Test `tools/mutationslaeufer-json.test.mjs`.
 
 ## Zweige aufräumen: Wochenlauf und Löschen nach der Abgabe (10.12.2026, E158)
 

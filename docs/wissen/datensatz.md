@@ -855,7 +855,7 @@ Die Fußzeile nannte `titleCount` (alle Titel des Hauptbestands) „Anime mit be
 
 ## Datenschutztext folgt dem Datenfluss (09.10.2026)
 
-`DatenschutzView` (`StaticViews.tsx`) sagte, Favoriten „verlassen dein Gerät nicht“. Tatsächlich gehen sie mit Newsletter-Abgleich (`newsletterSync.ts`, Worker `/favorites`, auch Kalender-Feed) und Web-Push (`push.ts`, Worker `/push/abo`, Endpunkt plus Favoriten, Push-Dienst des Browserherstellers) an den Worker. Dritthosts im Browser: AniList-Bilder, TMDB (schon bei Hover/Touch auf das Cover im Panel per `preconnect`, `cover-max.tsx`; größeres Plakat und w92-Vergleich beim Öffnen der Vergrößerung), YouTube-nocookie erst beim Abspielen (AniList-Listen-Import entfernt am 10.10.2026). Wer einen neuen Aufruf zu einem fremden Host oder neue Daten an den Worker einbaut, ergänzt den Text im selben Zug. Keine Rechtsprüfung; DSGVO-Pflichten unverändert.
+`DatenschutzView` (`web/src/components/Datenschutz.tsx`) sagte, Favoriten „verlassen dein Gerät nicht“. Tatsächlich gehen sie mit Newsletter-Abgleich (`newsletterSync.ts`, Worker `/favorites`, auch Kalender-Feed) und Web-Push (`push.ts`, Worker `/push/abo`, Endpunkt plus Favoriten, Push-Dienst des Browserherstellers) an den Worker. Dritthosts im Browser: AniList-Bilder, TMDB (schon bei Hover/Touch auf das Cover im Panel per `preconnect`, `cover-max.tsx`; größeres Plakat und w92-Vergleich beim Öffnen der Vergrößerung), YouTube-nocookie erst beim Abspielen (AniList-Listen-Import entfernt am 10.10.2026). Wer einen neuen Aufruf zu einem fremden Host oder neue Daten an den Worker einbaut, ergänzt den Text im selben Zug. Keine Rechtsprüfung; DSGVO-Pflichten unverändert.
 
 ## Saison-Ausblick: kommende Saisons nach Terminschärfe (09.10.2026)
 

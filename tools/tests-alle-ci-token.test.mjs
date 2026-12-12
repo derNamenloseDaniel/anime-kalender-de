@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import { ohneCiToken } from './bau-umgebung.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
-const KOPIEN = ['tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'pr-basis.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
+const KOPIEN = ['tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'pr-basis.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
 // Fest eingetragen, nicht aus dem Modul gelesen (sonst wäre die Liste ihr eigenes Orakel).
 const CI = ['GITHUB_ACTIONS', 'GH_TOKEN', 'GITHUB_TOKEN', 'GITHUB_REPOSITORY', 'GITHUB_RUN_ID']
 const TEST = `const da = ${JSON.stringify(CI)}.filter((n) => n in process.env)

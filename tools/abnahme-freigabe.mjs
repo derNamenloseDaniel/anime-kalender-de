@@ -14,15 +14,31 @@ export const PRAEFIX = '## Nachtrag (Abnahme Dirigent'
 export const INHABER = 'derNamenloseDaniel'
 export const MIN_HASH = 9
 
+/**
+ * Köpfe (>= 9 Zeichen) einer Abnahme des Inhabers: nur von `INHABER` mit Assoziation OWNER, nur wenn der Text wörtlich mit `PRAEFIX` beginnt, sonst null.
+ * Die einzige Stelle, die das entscheidet: Nacht-Merger (`nacht-merger-wahl`), Nachrechnen und pr-mergen (`pr-nachrechnen-pruefer`) sowie
+ * Zug-Sperre und liegegut (`liegegut`) lesen die Abnahme alle hierüber (N-148, 12.12.2026: PR 6566 galt dem Merger als frei, dem Nachrechnen als gesperrt).
+ */
+export function abnahmeKoepfe({ autor, assoziation, text }) {
+  if (autor !== INHABER || assoziation !== 'OWNER') return null
+  if (typeof text !== 'string' || !text.startsWith(PRAEFIX)) return null
+  return text.match(/\b[0-9a-f]{9,40}\b/g) ?? []
+}
+
 /** Reine Entscheidung: 'ignorieren' (nicht für uns), 'hinweis' (Abnahme ohne passenden Hash) oder 'frei'. */
 export function entscheide({ autor, assoziation, text, kopf }) {
-  if (autor !== INHABER || assoziation !== 'OWNER') return { art: 'ignorieren' }
-  if (typeof text !== 'string' || !text.startsWith(PRAEFIX)) return { art: 'ignorieren' }
-  const kandidaten = text.match(/\b[0-9a-f]{9,40}\b/g) ?? []
+  const kandidaten = abnahmeKoepfe({ autor, assoziation, text })
+  if (kandidaten === null) return { art: 'ignorieren' }
   const treffer = kandidaten.find((h) => kopf.startsWith(h))
   if (treffer) return { art: 'frei', hash: treffer }
   return { art: 'hinweis' }
 }
+
+/** Gibt es eine Abnahme des Inhabers zu genau diesem Kopf? `kommentare`: `{ login, assoc, body }`. */
+export const abnahmeFrei = (kommentare, kopf) => kommentare.some((k) => entscheide({ autor: k.login, assoziation: k.assoc, text: k.body, kopf }).art === 'frei')
+
+/** Kommentare von `gh pr view --json comments` (`author.login`, `authorAssociation`) in die Form von `abnahmeFrei`. */
+export const kommentareAusPrView = (comments) => (comments ?? []).map((c) => ({ login: c.author?.login, assoc: c.authorAssociation, body: c.body }))
 
 /** Führt die Entscheidung aus; `gh(args)` gibt stdout zurück (im Test eine Attrappe). */
 export function lauf(env, gh) {

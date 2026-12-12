@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-12T10:02:01.312Z",
+  "scrapedAt": "2026-12-12T12:01:49.029Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
@@ -929,7 +929,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Zehn Ghibli-Filme am Sonntag im deutschen Fernsehen",
@@ -944,19 +944,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
-      "publishedAt": "2026-12-05",
-      "category": "streaming",
-      "platforms": [
-        "joyn"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -1689,7 +1676,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Start des Original-Anime »LONA« steht fest + Visual",
@@ -1781,7 +1768,7 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "verschiebungen": [
         {
           "titel": "Bocchi the Rock! – Vol. 1 (Limited Edition mit Sammelschuber)",

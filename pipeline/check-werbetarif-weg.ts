@@ -5,7 +5,7 @@
  *
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-werbetarif-weg.ts`
  */
-import { providerName } from '../shared/mappings.ts'
+import { providerName } from '../shared/mappings-anbieter.ts'
 import type { Title } from '../shared/types.ts'
 import { ergaenzeWegeOhneWeg, type JwEintrag } from './bau/11-2-2-wege-ohne-weg.ts'
 import { readJson } from './lib/util.ts'

@@ -1,5 +1,5 @@
 import { providerToPlatform } from './titel-hilfen.ts'
-import { providerName } from '../../shared/mappings.ts'
+import { providerName } from '../../shared/mappings-anbieter.ts'
 import { type Title } from '../../shared/types.ts'
 import { type TmdbTitelEintrag } from './01-quellen.ts'
 

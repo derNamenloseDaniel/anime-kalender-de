@@ -1,0 +1,6 @@
+[
+  {"name":"Kontrolle (unmutiert, muss grün bleiben)","aenderungen":[]},
+  {"name":"Sortierung blockiert 500 ms in jedem Versuch: bleibt nach drei Versuchen rot","datei":"tools/filter-messung.test.mjs","suche":"if (s.selectedIndex === 1) { ${opt.checkboxWeg","ersetze":"if (s.selectedIndex === 1) { const t = Date.now(); while (Date.now() - t < 500); ${opt.checkboxWeg","tests":["node tools/filter-messung.test.mjs"]},
+  {"name":"Favoriten-Klick blockiert nur 100 ms in jedem Versuch: bleibt rot","datei":"tools/filter-messung.test.mjs","suche":"while (Date.now() - t < 400); })","ersetze":"while (Date.now() - t < 100); })","tests":["node tools/filter-messung.test.mjs"]},
+  {"name":"Grenze der übrigen Handlungen auf 0 ms gesenkt (Versuche reichen nie): rot","datei":"tools/filter-messung.test.mjs","suche":"const GRENZE = 400","ersetze":"const GRENZE = 0","tests":["node tools/filter-messung.test.mjs"]}
+]

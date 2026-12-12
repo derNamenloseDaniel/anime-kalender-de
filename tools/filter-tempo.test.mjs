@@ -19,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
+import { ersterGelungener } from './zeit-wiederholung.mjs'
 
 if (!browserDa('filter-tempo.test', chromium)) process.exit(process.exitCode ?? 0)
 
@@ -138,7 +139,10 @@ function knotenMediane(runden, extra) {
 }
 
 /* Handy-Vorgabe, Standard-Rundenzahl, keine Grenze */
-const handy = fahre(DIST.zu, [])
+// Lange Tasks und die Disc-Reaktion hängen von der Last des Rechners ab (N-158, Kette 12.12.2026). Last macht Messungen nur länger oder fügt Tasks hinzu,
+// nie weniger: bis zu drei Versuche; liegt in jedem Versuch ein langer Task am Disc-Chip (echter Fehler), bleibt der Test rot. Grenzen unverändert.
+const handy = ersterGelungener(() => fahre(DIST.zu, []), (h) => h.status === 0 && h.tv && h.disc
+  && h.tv.lange === 1 && h.disc.lange === 0 && h.disc.langeMax === 0 && h.disc.reaktion < 100).ergebnis
 assert.equal(handy.status, 0, handy.aus)
 assert.equal(handy.kopf, `${DIST.zu} · Pixel 7 · 4× CPU · 3 Runden × 3 Tipps je Chip`, handy.aus)
 assert.deepEqual(handy.raten, ['4'], 'Handy übergibt Drosselrate 4 an den Browser')

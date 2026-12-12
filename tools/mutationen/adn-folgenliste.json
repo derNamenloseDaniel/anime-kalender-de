@@ -14,7 +14,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  }, anisearch)",
     "ersetze": "mitAnisearchErsatz(anisearch, {\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  })",
-    "zeile": 123
+    "zeile": 125
    }
   ],
   "tests": [
@@ -29,7 +29,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  }, anisearch)",
     "ersetze": "mitAnisearchErsatz(anisearch)",
-    "zeile": 123
+    "zeile": 125
    }
   ],
   "tests": [
@@ -44,7 +44,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  }, anisearch)",
     "ersetze": "mitAnisearchErsatz({\n    /*\n      **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne\n      Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga\" (183423)\n      zum Beispiel, dessen vier Sendungen am 28./29.09.2026 unter One Piece liefen. Steht\n      weiter unten eine bessere Liste (TMDB, RTL+, Wikipedia), gewinnt sie: Sie kommt später.\n    */\n    ...anisearch,\n      /*\n        TMDB zuletzt: deutsche Folgentitel, über Staffeln durchgezählt (Staffel 0 = Specials\n        zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5\n        TV-Titeln — dann bleibt es beim Zählen (19.09.2026).\n      */\n      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),\n      /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */\n      ...Object.fromEntries(\n        Object.entries(\n          lies<{ titel?: Record<string, { programm: string; folgen: WikiListen[string]['folgen'] }> }>(\n            'data/rtlplus-folgen.json',\n            {},\n          ).titel ?? {},\n        ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),\n      ),\n      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),\n  })",
-    "zeile": 123
+    "zeile": 125
    }
   ],
   "tests": [
@@ -59,7 +59,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] })",
     "ersetze": "lies<Pick<AdnData, 'shows'>>({ shows: [] }, 'data/adn-catalog.json')",
-    "zeile": 149
+    "zeile": 151
    }
   ],
   "tests": [
@@ -74,7 +74,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] })",
     "ersetze": "lies<Pick<AdnData, 'shows'>>({ shows: [] })",
-    "zeile": 149
+    "zeile": 151
    }
   ],
   "tests": [
@@ -89,7 +89,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] })",
     "ersetze": "lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json')",
-    "zeile": 149
+    "zeile": 151
    }
   ],
   "tests": [
@@ -104,7 +104,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "shows: []",
     "ersetze": "...{}",
-    "zeile": 149
+    "zeile": 151
    }
   ],
   "tests": [
@@ -119,7 +119,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnZuordnen(adnShows, titles, () => {})",
     "ersetze": "void 0",
-    "zeile": 151
+    "zeile": 153
    }
   ],
   "tests": [
@@ -134,7 +134,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnZuordnen(adnShows, titles, () => {})",
     "ersetze": "adnZuordnen(titles, adnShows, () => {})",
-    "zeile": 151
+    "zeile": 153
    }
   ],
   "tests": [
@@ -149,7 +149,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnZuordnen(adnShows, titles, () => {})",
     "ersetze": "adnZuordnen(titles, () => {})",
-    "zeile": 151
+    "zeile": 153
    }
   ],
   "tests": [
@@ -164,7 +164,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnZuordnen(adnShows, titles, () => {})",
     "ersetze": "adnZuordnen(adnShows, () => {})",
-    "zeile": 151
+    "zeile": 153
    }
   ],
   "tests": [
@@ -179,7 +179,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnZuordnen(adnShows, titles, () => {})",
     "ersetze": "adnZuordnen(adnShows, titles)",
-    "zeile": 151
+    "zeile": 153
    }
   ],
   "tests": [
@@ -194,7 +194,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "return mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
     "ersetze": "{ if (false) return mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn)) }",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -209,7 +209,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
     "ersetze": "mitAdnFolgen(adnFolgenListe(adnShows, titles, ohneAdn), ohneAdn)",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -224,7 +224,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
     "ersetze": "mitAdnFolgen(adnFolgenListe(adnShows, titles, ohneAdn))",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -239,7 +239,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "mitAdnFolgen(ohneAdn, adnFolgenListe(adnShows, titles, ohneAdn))",
     "ersetze": "mitAdnFolgen(ohneAdn)",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -254,7 +254,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
     "ersetze": "adnFolgenListe(titles, adnShows, ohneAdn)",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -269,7 +269,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
     "ersetze": "adnFolgenListe(titles, ohneAdn)",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -284,7 +284,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
     "ersetze": "adnFolgenListe(adnShows, ohneAdn)",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [
@@ -299,7 +299,7 @@
     "datei": "pipeline/bau/08-news-tv.ts",
     "suche": "adnFolgenListe(adnShows, titles, ohneAdn)",
     "ersetze": "adnFolgenListe(adnShows, titles)",
-    "zeile": 152
+    "zeile": 154
    }
   ],
   "tests": [

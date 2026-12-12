@@ -1,0 +1,28 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/arbeiterpool-pruefung.mjs"] },
+  {
+    "name": "beendeBaum:60 Prozessgruppe wird nicht beendet",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "else gruppe(pid)", "ersetze": "else void gruppe", "zeile": 60 }],
+    "tests": ["node tools/arbeiterpool-pruefung.mjs"]
+  },
+  {
+    "name": "beendeBaum:57 nur der Gruppenführer statt der Gruppe (Kind überlebt)",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "process.kill(-p, 'SIGKILL')", "ersetze": "process.kill(p, 'SIGKILL')", "zeile": 57 }],
+    "tests": ["node tools/arbeiterpool-pruefung.mjs"]
+  },
+  {
+    "name": "starte:74 Frist beendet nichts",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "beendeBaum(lauf.pid)\n    }, fristS * 1000)", "ersetze": "void 0\n    }, fristS * 1000)", "zeile": 74 }],
+    "tests": ["node tools/arbeiterpool-pruefung.mjs"]
+  },
+  {
+    "name": "laufePool:136 Laufzeiten um einen Index rotiert",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "sekunden: auftraege.map((_, i) => ergebnisse[i]?.sekunden)", "ersetze": "sekunden: auftraege.map((_, i) => ergebnisse[(i + 1) % auftraege.length]?.sekunden)", "zeile": 136 }],
+    "tests": ["node tools/arbeiterpool-pruefung.mjs"]
+  },
+  {
+    "name": "laufePool:136 Laufzeit von Auftrag 0 und 1 vertauscht",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "sekunden: auftraege.map((_, i) => ergebnisse[i]?.sekunden)", "ersetze": "sekunden: auftraege.map((_, i) => ergebnisse[i < 2 ? 1 - i : i]?.sekunden)", "zeile": 136 }],
+    "tests": ["node tools/arbeiterpool-pruefung.mjs"]
+  }
+]

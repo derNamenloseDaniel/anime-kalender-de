@@ -17,7 +17,7 @@
  *  7. Basis zug bei gelegtem Schalter (Tor am PR, 07.12.2026): der Kopf enthält die zug-Spitze oder liegt ohne Überschneidung dahinter (F176,
  *     11.12.2026: keine Datei des PR hat zug seit der Merge-Basis geändert) und die Prüfkette endete SUCCESS (`zugTorGruende`)
  */
-import { INHABER, PRAEFIX, entscheide } from './abnahme-freigabe.mjs'
+import { INHABER, abnahmeFrei, abnahmeKoepfe } from './abnahme-freigabe.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
 
@@ -39,7 +39,7 @@ export const VORRANG_ZEILE = /^\s*Behebt (den )?roten Bestandsbau\b/im
 export const urteilIstOk = (titel) => /^ok(,|$)/.test(titel) && !/rot/i.test(titel)
 
 /** Gibt es einen Nachtrag des Inhabers (`## Nachtrag (Abnahme Dirigent` mit Kopf-Präfix) zu genau diesem Kopf? Eine Regel für Nacht-Merger und liegegut. */
-export const hatNachtrag = (kommentare, kopf) => kommentare.some((k) => entscheide({ autor: k.login, assoziation: k.assoc, text: k.body, kopf }).art === 'frei')
+export const hatNachtrag = abnahmeFrei
 
 /**
  * Gilt die Workflow-Freigabe des Dirigenten für `kopf`? Erste Zeile eines Inhaber-Kommentars (OWNER) beginnt mit `WORKFLOW_FREIGABE_PRAEFIX` und nennt einen
@@ -182,7 +182,7 @@ export const nurHinterZug = (gruende) => gruende.length > 0 && gruende.every((g)
 
 /** War der PR schon einmal abgenommen (Prüfer-Urteil „ok“ oder Nachtrag des Inhabers, zu irgendeinem Kopf)? Frische PRs im Bau sind kein Kandidat. */
 export const warAbgenommen = (kommentare) =>
-  kommentare.some((k) => (k.login === INHABER && k.assoc === 'OWNER' && String(k.body).startsWith(PRAEFIX)) || (k.login === PRUEFER_LOGIN && urteilIstOk(URTEIL.exec(k.body)?.[2]?.trim() ?? '')))
+  kommentare.some((k) => abnahmeKoepfe({ autor: k.login, assoziation: k.assoc, text: k.body }) !== null || (k.login === PRUEFER_LOGIN && urteilIstOk(URTEIL.exec(k.body)?.[2]?.trim() ?? '')))
 
 /**
  * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf oder ohne Überschneidung dahinter (`hinterZugGrund`) und wartet auf

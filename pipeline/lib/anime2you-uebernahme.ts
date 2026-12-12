@@ -243,19 +243,19 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     const vorher = sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []
     const gleichTag = vorher.some((r) => r.schedule.firstEpisodeDate === tag)
     const handAndererTag = platform !== 'disc' && vorher.find((r) => !r.automatisch && r.schedule.firstEpisodeDate !== tag)
-    /* Ein Band („Vol. 2“), den ein Handeintrag schon führt, hat seinen Tag dort: Die späteren Schritte (`verschiebungenAnwenden`, aniSearch) ziehen ihn nach, ein zweiter Eintrag würde zum Doppel. */
+    /* Ein Band („Vol. 2“) ist eine Ausgabe: je Band gilt der Tag des neuesten Artikels (er kommt zuerst), der ältere Tag desselben Bands ist überholt. Ohne erkennbaren Band gilt der Tag. */
     const band = platform === 'disc' ? (volNummer(v.titel) ?? bandImSatz(v.zitat)) : undefined
-    const handBand = band !== undefined && vorher.some((r) => !r.automatisch && volNummer(r.name) === band)
-    if (gleichTag || handBand || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
+    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}`
+    if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
       zaehle(gezaehlt, 'schonBelegt')
+      /* Der neueste Artikel eines Bands ist schon belegt: ein älterer Tag desselben Bands darf nicht an seine Stelle rücken. */
+      if (band !== undefined) neu.add(k)
       continue
     }
     if (handAndererTag) {
       verlust('handGewinnt', `Handeintrag ${handAndererTag.slug} nennt ${handAndererTag.schedule.firstEpisodeDate}, die Lesung ${tag}: der Handeintrag gewinnt`)
       continue
     }
-    /* Disc: ein Tag je Weg, bei einem Band ein Eintrag je Band (der neueste Artikel kommt zuerst; der ältere Tag desselben Bands ist überholt, nicht ein zweiter Termin). */
-    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}`
     if (neu.has(k)) {
       zaehle(gezaehlt, 'doppelt')
       continue

@@ -72,6 +72,8 @@ if (browserDa('handy-tempo.test', chromium)) {
     const auswerten = (stdout) => {
       const z = stdout.trimEnd().split('\n')
       // N-38: mit --dist meldet das Werkzeug zuletzt, wie viele Anfragen der Build nicht liefern konnte (hier keine).
+      // N-84: davor die Zeile über abgefangene Fremdhost-Anfragen (die Fixture lädt keinen).
+      assert.equal(z.pop(), 'Fremdhosts abgefangen (nicht ins Netz): 0')
       assert.equal(z.pop(), 'Fehlend im Build (abgebrochen, nicht ins Netz): 0')
       return { kopf: z[0], zeilen: z.slice(1).map((s) => ZEILE.exec(s) ?? assert.fail(`Zeile ohne die erwartete Form: ${s}`)) }
     }

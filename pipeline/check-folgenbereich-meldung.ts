@@ -7,7 +7,7 @@
  */
 import type { Release, Title } from '../shared/types.ts'
 import { releasesAus, leereVerluste, type Vorschlag } from './lib/meldungen.ts'
-import { bereichPasst, folgenbereichAusZusatz, folgenbereichDesEintrags, mitFolgenbereich } from './lib/folgenbereich-meldung.ts'
+import { bereichBelegtVermerkt, bereichPasst, folgenbereichAusZusatz, folgenbereichDesEintrags, mitFolgenbereich } from './lib/folgenbereich-meldung.ts'
 import { sammelVerwurf, vorschlaegeAusAllenSammelartikeln, type SammelEintrag } from './lib/sammelartikel.ts'
 import { unzugeordnet } from './lib/sammel-unzugeordnet.ts'
 
@@ -65,6 +65,12 @@ function reineFunktionen(): void {
   pruefe('Ein zweiter Titel gleichen Namens: der Bereich passt zu keinem', !bereichPasst(titel(1, 'A'), b, [titel(1, 'A'), titel(2, 'a')]))
   pruefe('Ein zweiter Titel anderen Namens stört nicht', bereichPasst(titel(1, 'A'), b, [titel(1, 'A'), titel(2, 'B')]))
   pruefe('Ein einzelner Tag „Episode 5 bis 5“ ist ein Bereich', JSON.stringify(folgenbereichAusZusatz('Episode 5 bis 5')) === '{"von":5,"bis":5}')
+  const belegt = new Set<string>()
+  const vermerkt: Vorschlag[] = []
+  const meldung = { articleTitle: 'x', articleUrl: URL_A, publishedAt: '2026-12-09', folgenBereich: b } as Vorschlag
+  pruefe('Beleg: der erste Bereich ist frei und wird gemerkt', !bereichBelegtVermerkt(meldung, { id: 1 }, 'crunchyroll', [], belegt, vermerkt) && belegt.size === 1 && vermerkt.length === 0, [...belegt])
+  pruefe('Beleg: derselbe Bereich beim selben Titel und Anbieter ist belegt und abgedeckt', bereichBelegtVermerkt(meldung, { id: 1 }, 'crunchyroll', [], belegt, vermerkt) && vermerkt[0] === meldung)
+  pruefe('Beleg: ein anderer Anbieter ist frei', !bereichBelegtVermerkt(meldung, { id: 1 }, 'netflix', [], belegt, vermerkt) && vermerkt.length === 1)
   const r = { slug: 'auto-1-x', schedule: { firstEpisodeDate: '2026-12-09', episodeCount: 13, episodeCountAssumed: true, episodeCountSource: 'anisearch' } } as unknown as Release
   const m = mitFolgenbereich(r, { folgenBereich: { von: 1, bis: 150 } })
   pruefe('Bereich ab Folge 1: Anzahl, keine Startnummer, keine Annahme', m.schedule.episodeCount === 150 && m.schedule.firstEpisodeNumber === undefined && m.schedule.episodeCountAssumed === undefined && m.schedule.episodeCountSource === undefined, m.schedule)

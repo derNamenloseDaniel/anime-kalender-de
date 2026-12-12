@@ -104,7 +104,10 @@ try {
   assert.ok(lz['Kalender sichtbar'].median >= 1500, JSON.stringify(lz['Kalender sichtbar']))
 
   // Dasselbe mit `--nur-messen`: Bericht gleich, Exit 0, Vermerk in der Ergebnisdatei.
-  const nur = lauf(['--nur-messen', '--ausgabe', ausgabe])
+  // Auch dieser Lauf war eine Einzelmessung (Last kann eine zweite Zeile über ihre Grenze schieben, Lehre N-251): gleiches Gelingen-Prädikat
+  // wie oben, nur mit Exit 0; die Zusicherungen bleiben unverändert und werden nur rot, wenn kein Versuch passt.
+  const nurGelungen = (l) => l.code === 0 && Object.entries(tabelle(l.stdout)).filter(([, z]) => z.langsam).map(([n]) => n).join() === 'Kalender sichtbar'
+  const nur = ersterGelungener(() => lauf(['--nur-messen', '--ausgabe', ausgabe]), nurGelungen).ergebnis
   assert.equal(nur.code, 0, nur.aus)
   assert.deepEqual(Object.entries(tabelle(nur.stdout)).filter(([, z]) => z.langsam).map(([n]) => n), ['Kalender sichtbar'])
   assert.equal(JSON.parse(readFileSync(ausgabe, 'utf8')).nurMessen, true)

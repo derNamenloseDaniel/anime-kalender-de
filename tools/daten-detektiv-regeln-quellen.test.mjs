@@ -24,7 +24,15 @@ const bestand = {
     titel(3, synchro),
     titel(4, { deErstausgabe: { synchro: false } }),
     titel(5, synchro),
+    // Cross Ange: Aniverse-Kanal, deutsche Fassung nur über aniSearch (d), kein deErstausgabe
+    titel(6),
+    titel(7),
+    titel(8, { anisearchId: 800 }),
+    titel(9),
+    titel(10),
   ],
+  anisearchDubs: { 6: 'd', 7: 'p', 9: 'd', 10: 'd' },
+  anisearchDubIds: { 800: 'c' },
   releases: [
     release('auto-103631-primevideo', 103631, { kanal: 'Aniverse', releaseType: 'movie' }),
     release('auto-180829-primevideo', 180829, { kanal: 'Aniverse' }),
@@ -32,16 +40,21 @@ const bestand = {
     release('aniverse-nur-omu-erstausgabe', 4, { kanal: 'Aniverse' }),
     release('prime-ohne-kanal', 3),
     release('crunchyroll-kanal', 5, { kanal: 'Crunchyroll' }),
+    release('aniverse-anisearch-d', 6, { kanal: 'Aniverse' }),
+    release('aniverse-anisearch-p', 7, { kanal: 'Aniverse' }),
+    release('aniverse-anisearch-c-ueber-kennung', 8, { kanal: 'Aniverse' }),
+    release('prime-ohne-kanal-anisearch-d', 9),
+    release('crunchyroll-kanal-anisearch-d', 10, { kanal: 'Crunchyroll' }),
   ],
 }
 const r = terminOhneWeg(bestand)
 assert.equal(r.id, 'DD-19')
 assert.deepEqual(
   r.treffer.map((t) => t.schluessel),
-  ['aniverse-ohne-beleg', 'aniverse-nur-omu-erstausgabe', 'prime-ohne-kanal', 'crunchyroll-kanal'],
-  'Aniverse-Kanal mit belegter deutscher Fassung ist ausgenommen (Trinity Seven, Yandere Dark Elf); jede Teilbedingung allein hält den Treffer',
+  ['aniverse-ohne-beleg', 'aniverse-nur-omu-erstausgabe', 'prime-ohne-kanal', 'crunchyroll-kanal', 'aniverse-anisearch-p', 'prime-ohne-kanal-anisearch-d', 'crunchyroll-kanal-anisearch-d'],
+  'Aniverse-Kanal mit belegter deutscher Fassung (deErstausgabe oder aniSearch d/c, auch über die aniSearch-Kennung) ist ausgenommen (Trinity Seven, Yandere Dark Elf, Cross Ange); jede Teilbedingung allein hält den Treffer, aniSearch p ist kein Beleg',
 )
-assert.equal(r.geprueft, 4, 'Nenner zählt nur, was nicht ausgenommen ist')
+assert.equal(r.geprueft, 7, 'Nenner zählt nur, was nicht ausgenommen ist')
 
 // ---- DD-12 dubGegenZweitquelle ----
 const dub = (platform, extra = {}) => ({ platform, url: `https://example.test/${platform}`, dub: true, ...extra })

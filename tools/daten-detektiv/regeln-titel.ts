@@ -3,7 +3,7 @@
  */
 import type { Title } from '../../shared/types.ts'
 import type { Bestand } from './laden.ts'
-import { titelName } from './laden.ts'
+import { anisearchMarke, titelName } from './laden.ts'
 import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 
@@ -123,9 +123,6 @@ export function folgenzahlGegenAnisearch(b: Bestand): Regel {
   }
   return regel('DD-22', 'Folgenzahl: AniList gegen aniSearch-Folgenliste', '„x von n Folgen" rechnet mit der falschen Gesamtzahl', geprueft, treffer)
 }
-
-/** aniSearchs Dub-Kennzeichen des Titels: AniList-Kennung zuerst, sonst über seine aniSearch-Kennung (reine aniSearch-Titel). */
-const anisearchMarke = (b: Bestand, t: Title): string | undefined => b.anisearchDubs[String(t.id)] ?? b.anisearchDubIds[String(t.anisearchId ?? '')]
 
 /** DD-24: Im Hauptbestand, aber ohne jeden Beleg einer deutschen Synchro (B-01). Vertont (`d`) oder abgebrochen (`c`) bei aniSearch ist ein Beleg, wie im Bau (`deutschLautAnisearch`, 12.10.2026); ebenso ein Eintrag in `data/synchro-von-hand.yaml` (`Bestand.synchroVonHand`, 04.12.2026). */
 export function ohneJedenBeleg(b: Bestand): Regel {

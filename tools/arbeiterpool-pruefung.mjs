@@ -4,8 +4,8 @@
  * Aufruf: `node tools/arbeiterpool-pruefung.mjs`
  */
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawn } from 'node:child_process'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beendeBaum, dauerZeilen, FRIST_S, laufePool, letzteZeilen, taskkillArgs } from './arbeiterpool.mjs'
@@ -14,6 +14,32 @@ import { gitStand, veraenderte } from './git-stand-wache.mjs'
 const knoten = (code) => ({ befehl: process.execPath, args: ['-e', code], env: process.env })
 const schreibe = (text, kanal = 'stdout') => `process.${kanal}.write(${JSON.stringify(text)})`
 const warte = (ms) => `setTimeout(() => {}, ${ms})`
+
+/** Zustandsbuchstabe aus dem Inhalt von /proc/<pid>/stat („pid (name) Z …“; der Name darf Klammern enthalten, daher ab der letzten). */
+const zustandAusStat = (stat) => stat.slice(stat.lastIndexOf(')') + 2).split(' ')[0]
+
+/** Lebt der Prozess? Ein Zombie (beendet, nur nicht abgeräumt, etwa ohne Init-Prozess im Container) zählt als beendet; ohne /proc gilt kill(pid, 0). */
+function lebt(pid) {
+  try {
+    process.kill(pid, 0)
+  } catch {
+    return false
+  }
+  try {
+    return !['Z', 'X'].includes(zustandAusStat(readFileSync(`/proc/${pid}/stat`, 'utf8')))
+  } catch {
+    return true
+  }
+}
+
+/** Wartet bis zu `grenzeMs`, bis der Prozess beendet ist; fragt in kurzen Abständen, statt eine feste Wartezeit zu raten. */
+async function wirdBeendet(pid, grenzeMs = 10_000) {
+  for (let t = 0; t < grenzeMs; t += 50) {
+    if (!lebt(pid)) return true
+    await new Promise((r) => setTimeout(r, 50))
+  }
+  return !lebt(pid)
+}
 
 /** Läuft den Pool und fängt dessen Ausgabe ab: [Ergebnis, Zeilen in Ausgabereihenfolge]. */
 async function fange(auftraege, optionen) {
@@ -46,9 +72,12 @@ const acht = (rotNr = 5) =>
   console.log('  ✓ alle laufen, Ausgabe in Reihenfolge, roter Auftrag mit Exit-Code')
 }
 {
-  const [e] = await fange([knoten(warte(30)), knoten(warte(250)), knoten(warte(1))], { alle: true, n: 3 })
+  // Nur Untergrenzen aus dem Fallaufbau: Ein Auftrag läuft mindestens so lange wie sein Timer (Last verlängert nur, nie darunter; 10 % Spiel für
+  // frühe Timer). Verglichen wird nie ein Auftrag mit einem anderen (Start und Ende jedes Prozesses schwanken mit der Last um mehr als 30 ms).
+  const wartezeiten = [300, 900, 0]
+  const [e] = await fange(wartezeiten.map((ms) => knoten(warte(ms))), { alle: true, n: 3 })
   assert.ok(e.sekunden.every((s) => typeof s === 'number' && s > 0), 'jeder gelaufene Auftrag hat eine Laufzeit')
-  assert.ok(e.sekunden[1] > e.sekunden[0] && e.sekunden[0] > e.sekunden[2], 'Laufzeit gehört zum Auftrag (Index), nicht zur Fertigstellung')
+  wartezeiten.forEach((ms, i) => assert.ok(e.sekunden[i] >= ms * 0.0009, `Laufzeit gehört zum Auftrag (Index ${i}), nicht zur Fertigstellung: mindestens ${ms} ms, gemessen ${e.sekunden[i]} s`))
   assert.deepEqual(dauerZeilen(['a', 'b', 'c', 'd'], [1.5, 30, undefined, 7], 2), ['   30.0 s  b', '    7.0 s  d', '   38.5 s  Summe aller 3 Prüfungen'], 'langsamste zuerst, Summe über alle Gelaufenen, ungelaufene fehlen')
   const dreissig = Array.from({ length: 30 }, (_, i) => `p${i}`)
   const z = dauerZeilen(dreissig, dreissig.map((_, i) => i + 1))
@@ -124,12 +153,21 @@ if (process.platform === 'win32') {
   const [e, text] = await fange([schnell, haenger, knoten(schreibe('auch'))], { alle: true, n: 3, fristS: 1.5 })
   assert.deepEqual(e.rote.map((r) => [r.index, r.status]), [[1, 1]], 'nur der Hänger ist rot, mit Exit 1; die schnellen bleiben grün')
   assert.equal(e.rote[0].ende.at(-1), 'Frist 1.5 s überschritten, Prozess samt Kindern beendet.', 'Meldung steht als letzte Zeile, davor die Ausgabe des Hängers')
-  assert.ok(e.sekunden[1] < 20, 'der Pool kehrt nach der Frist zurück, nicht nach dem Hänger')
+  assert.ok(e.sekunden[1] < 45, 'der Pool kehrt nach der Frist zurück, nicht nach dem Hänger (der würde 60 s laufen)')
   assert.match(text, /^#0\|flott#1\|kind=\d+\nFrist 1\.5 s überschritten.*\n#2\|auch$/, 'Ausgabereihenfolge unverändert')
   const kind = Number(text.match(/kind=(\d+)/)[1])
-  await new Promise((r) => setTimeout(r, 500))
-  assert.throws(() => process.kill(kind, 0), 'das Kind des Hängers ist mit beendet')
+  assert.ok(await wirdBeendet(kind), 'das Kind des Hängers ist mit beendet (nicht mehr da oder nur noch Zombie)')
   console.log('  ✓ Frist: Hänger rot mit Meldung samt Kind beendet, schnelle grün, Reihenfolge gleich')
+}
+{
+  assert.equal(zustandAusStat('123 (node) Z 1 123 123 0 -1'), 'Z', 'Zombie wird erkannt')
+  assert.equal(zustandAusStat('123 (a) b) S 1 123'), 'S', 'Klammern im Namen stören nicht')
+  assert.equal(lebt(process.pid), true, 'der eigene, laufende Prozess lebt')
+  const k = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore' })
+  assert.equal(lebt(k.pid), true, 'ein laufendes Kind lebt (sonst prüfte die Beendigung nichts)')
+  k.kill('SIGKILL')
+  assert.ok(await wirdBeendet(k.pid), 'ein beendetes Kind gilt als beendet')
+  console.log('  ✓ lebt(): laufend ja, beendet oder Zombie nein')
 }
 {
   const aufrufe = []

@@ -1,7 +1,7 @@
 import { leseZugeordnet, adresseFremdBelegt, adresseVerneint } from '../lib/prime-meldung-riegel.ts'
 import { type PlatformId, type Title } from '../../shared/types.ts'
 import { dubKey, adressGleich, type DubCheck } from '../lib/dub-confirmed.ts'
-import { germanizeUrl } from '../../shared/mappings.ts'
+import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
 import { amazonAdresseRichten, amazonTitelAdresse } from '../lib/amazon-adresse.ts'
 import { kanalAdresseGemerkt, kanalWissen } from '../lib/kanal-wissen.ts'
 import { rohDeutsch } from '../lib/kanal-titel.ts'

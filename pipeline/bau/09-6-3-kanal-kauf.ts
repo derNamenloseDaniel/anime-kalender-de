@@ -1,4 +1,4 @@
-import { providerName } from '../../shared/mappings.ts'
+import { providerName } from '../../shared/mappings-anbieter.ts'
 import { dubKey, type DubCheck } from '../lib/dub-confirmed.ts'
 import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
@@ -46,7 +46,7 @@ interface Zaehlung {
   **Der Name kommt aus `providerName()`, nicht aus einer zweiten Liste.**
 
   Hier standen die vier Namen ausgeschrieben — eine Kopie dessen, was
-  `shared/mappings.ts` ohnehin führt. Am 07.09.2026 fiel auf, was das
+  `shared/mappings-anbieter.ts` ohnehin führt. Am 07.09.2026 fiel auf, was das
   kostet: Die Umbenennung auf „Prime Video — Crunchyroll Kanalabo" traf nur
   die eine Fassung, und in der „Wo sehen?"-Liste standen beide nebeneinander
   — 376 Einträge unter dem neuen Namen, 54 unter dem alten.

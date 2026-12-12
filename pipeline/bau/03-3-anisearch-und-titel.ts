@@ -1,13 +1,8 @@
 import { werkTitel } from './titel-hilfen.ts'
 import { log } from '../lib/util.ts'
 import { type WatchLink, type Title, type PlatformId } from '../../shared/types.ts'
-import {
-  stripAffiliate,
-  anisearchPlatform,
-  providerName,
-  providerKind,
-  PLATFORM_PRIORITY,
-} from '../../shared/mappings.ts'
+import { PLATFORM_PRIORITY } from '../../shared/mappings.ts'
+import { stripAffiliate, anisearchPlatform, providerName, providerKind } from '../../shared/mappings-anbieter.ts'
 import { entwirreWeiterleitung, adressePasst, plattformAusAdresse } from '../../shared/adresse-passt.ts'
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
 import type { TitelDe } from '../lib/titel-de.ts'

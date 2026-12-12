@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs'
 import { discTvBestand, ergebnisseZu, type AusgabeTitel, type BestandRelease } from './lib/aussagen-abgleich.ts'
 import { Katalog } from './lib/aussagen-zuordnung.ts'
 import type { Aussage } from './lib/aussagen.ts'
-import { brauchtMenschen, frischeDiscTvAuf, fuehreZusammen } from './lib/sammelartikel-lauf.ts'
+import { bestaetigtDurchBestand, brauchtMenschen, frischeDiscTvAuf, fuehreZusammen } from './lib/sammelartikel-lauf.ts'
 
 const quelle = { url: 'https://www.anime2you.de/news/9/x/', veroeffentlicht: '2026-12-01', leser: 'anime2you-tabelle' as const }
 const basis = { quelle, konfidenz: 0.6, gruende: [], zitat: 'Zeile' }
@@ -74,6 +74,12 @@ const lauf = ergebnisseZu(
 assert.deepEqual(lauf.map((e) => e.bestand.status), ['bekannt', 'nicht-abgeglichen', 'bekannt', 'nicht-abgeglichen', 'ohne-zuordnung'], 'ergebnisseZu reicht die Releases an den Abgleich')
 assert.deepEqual(lauf.map(brauchtMenschen), [false, true, false, true, true], 'bestätigt: nein; Disc mit Vorbehalt „Zusatz nicht aufgelöst“ und Treffer: nein; kein Treffer und offen: ja')
 assert.equal(lauf[2]!.zuordnung?.vorbehalt !== undefined, true, 'Fixture: die bestätigte Disc trägt wirklich einen Vorbehalt')
+// bestaetigtDurchBestand unmittelbar: nur Disc/TV mit Status „bekannt“.
+const bekannt = { status: 'bekannt' as const }
+assert.deepEqual(['tv', 'disc', 'disc-verschoben'].map((art) => bestaetigtDurchBestand({ art: art as Aussage['art'], bestand: bekannt })), [true, true, true])
+assert.equal(bestaetigtDurchBestand({ art: 'tv', bestand: { status: 'nicht-abgeglichen' } }), false, 'Disc/TV ohne Treffer')
+assert.equal(bestaetigtDurchBestand({ art: 'disc', bestand: { status: 'ohne-zuordnung' } }), false)
+assert.equal(bestaetigtDurchBestand({ art: 'start', bestand: bekannt }), false, 'Streaming nie über diesen Weg')
 // Ein Streaming-Start mit deutsch „unklar“ bleibt offen, auch wenn der Bestand ihn „bekannt“ nennt: nur Disc und TV werden bestätigt.
 assert.equal(brauchtMenschen({ art: 'start', deutsch: 'unklar', bestand: { status: 'bekannt' } }), true)
 assert.equal(brauchtMenschen({ art: 'omu-start', deutsch: 'unklar', bestand: { status: 'bekannt' } }), true)

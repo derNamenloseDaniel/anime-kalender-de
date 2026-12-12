@@ -2,6 +2,8 @@
 
 Verglichen: **2636** Titel, die der Bestand führt und zu denen `data/anisearch.json` eine geholte aniSearch-Seite hat. Erzeugt von `tools/schattenlauf-anisearch.mjs`; die vollständige Abweichungsliste steht in `schattenlauf-anisearch.json`. Nichts davon ist umgestellt.
 
+**Stand 11.12.2026:** Der Bericht bleibt die Messung vom 04.10.2026; die Zahlen darunter sind nicht nachgeführt. „Nichts umgestellt“ gilt nur noch für die hier verglichenen Felder (Folgenzahl, Startjahr, Studio, Namen, Format): Deren Abweichungen misst seither jeder Bau in `data/anisearch-abweichungen.json` (`pipeline/bau/anisearch-abweichungen.ts`, `docs/wissen/quellen.md` Abschnitt „aniSearch als zweite Spalte“). Umgestellt sind seitdem andere Dinge: Reihen allein aus aniSearch-Beziehungen (`pipeline/bau/anisearch-reihen-rein.ts`, Rückweg `REIHEN_QUELLE=anilist`), Bewertung und Schlagworte (`pipeline/lib/anisearch-bewertung.ts`) und Sprecher (`pipeline/lib/anisearch-sprecher.ts`). Das Werkzeug `tools/schattenlauf-anisearch.mjs` steht in `tools/werkzeug-ohne-test-bekannt.txt` (kein Test); ein neuer Lauf überschreibt Bericht und JSON.
+
 | Feld | Ergebnis |
 |---|---|
 | Folgenzahl | gleich 2574 · anders 51 · nurAniList 0 · nurAniSearch 11 · keine 0 · anisearchSchaetzung 16 |

@@ -19,6 +19,7 @@ const WEGWERF_WURZEL = {
   'tools/workflows-beleg.test.mjs': ['data/anbieter-vorschlaege.json', 'data/source-health.json'],
   'tools/worker-rohfolgen-rettung.test.ts': ['data/prime-kanal-aussortiert.json'],
   'pipeline/check-anisearch-marke-nachziehen.ts': ['data/source-health.json'],
+  'pipeline/check-adn-kalender-lauf.ts': ['data/source-health.json'],
   'pipeline/check-cartoon-reihen-lauf.ts': ['data/source-health.json'],
   'pipeline/check-cover-liste.ts': ['daniel-zum-abarbeiten/listen/cover-ohne-tmdb.md'],
   'pipeline/check-meldungen-liste.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],

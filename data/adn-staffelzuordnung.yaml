@@ -67,6 +67,7 @@
 #   ADN 442 (Sword Art Online):  Staffel 1 = 25, Staffel 2 = 24, Staffel 3 = 47 (= 24 + 12 + 11)
 #   ADN 427 (Sailor Moon):       Staffel 1 bis 5 = 46, 43, 38, 39, 34
 #   ADN 1311 (Tougen Anki):      Staffel 1 = 24; Staffel 2 (6 Folgen, ohne Ton) hat bei uns keinen Titel an dieser Adresse
+#     Nachtrag 10.12.2026: Die ADN-API (07.12.2026) führt Staffel 2 Folge 1–10 mit vde; Titel 204650 hängt per Folgenzahl an der Adresse (Handbeleg in dub-confirmed.yaml).
 11757: 1 # Sword Art Online (25)
 20594: 2 # Sword Art Online II (24)
 100182: 3 # Alicization (24), mit den beiden War-of-Underworld-Teilen die 47 der Staffel 3

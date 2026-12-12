@@ -33,3 +33,22 @@ export function ohneProduktzusatz(name: string): OhneProduktzusatz | undefined {
   if (staffeln.length > 1) return undefined
   return { kopf: titel, ...(staffeln.length ? { staffel: staffeln[0]! } : {}) }
 }
+
+/** Die Bandnummer „Vol. 2“ im Namen einer Disc („Bocchi the Rock! – Vol. 2 (Limited Edition)“); ohne Angabe `undefined`. Ein Band ist eine eigene Ausgabe, keine neue Fassung. */
+export function volNummer(name: string): number | undefined {
+  const m = /\bvol\.?\s*(\d{1,2})\b/i.exec(name)
+  return m ? Number(m[1]) : undefined
+}
+
+const BAND_ORDINAL = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte']
+
+/**
+ * Der Band, den ein Satz des Artikels nennt („Das erste Volume von »…«“, „das zweite Volume“, „Vol. 3“): nur, wenn der Satz genau einen Band nennt
+ * (zwei verschiedene Bände im Satz: kein Band, nie geraten). Der Titel eines Vorschlags geht vor (`volNummer`), der Satz ist der Rückfall.
+ */
+export function bandImSatz(satz: string): number | undefined {
+  const baende = new Set<number>()
+  for (const m of satz.matchAll(/\b(erste|zweite|dritte|vierte|fünfte|sechste|siebte|achte)[nrsm]?\s+vol(?:ume|umes)?\b/gi)) baende.add(BAND_ORDINAL.indexOf(m[1]!.toLowerCase()) + 1)
+  for (const m of satz.matchAll(/\bvol(?:ume|\.)?\s*(\d{1,2})\b/gi)) baende.add(Number(m[1]))
+  return baende.size === 1 ? [...baende][0] : undefined
+}

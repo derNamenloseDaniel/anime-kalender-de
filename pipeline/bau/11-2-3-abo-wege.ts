@@ -1,7 +1,7 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log } from '../lib/util.ts'
 import { type StreamLink, type Title } from '../../shared/types.ts'
-import { stripAffiliate } from '../../shared/mappings.ts'
+import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { dubKey, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { plattformVon } from '../lib/cartoons.ts'
 import { hatStreamingWeg } from '../../tools/streaming-weg-zaehlen.mjs'

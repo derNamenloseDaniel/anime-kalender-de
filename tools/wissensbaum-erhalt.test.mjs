@@ -86,12 +86,43 @@ function indexFaelle() {
     [`${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/a.md`, `${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/b.md`],
     'Indexzeile ohne Auslöser',
   )
+  const gemischt = `- \`${B}/x/a.md\`: wenn A berührt ist.\n- \`${B}/x/b.md\`\n`
+  assert.deepEqual(erreichbarkeit(KERN, alle, w, [[`${B}/INDEX.md`, gemischt]]).fehler, [`${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/b.md`], 'Auslöser zählt je Zeile, nicht je Index')
+  const gemischt2 = `- \`${B}/x/a.md\`\n- \`${B}/x/b.md\`: wenn B berührt ist.\n`
+  assert.deepEqual(erreichbarkeit(KERN, alle, w, [[`${B}/INDEX.md`, gemischt2]]).fehler, [`${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/a.md`], 'ebenso mit dem Auslöser in der zweiten Zeile')
   const tot = erreichbarkeit(KERN, kernBlaetter, w, indizes)
   assert.deepEqual(tot.fehler, ['Verweis ohne Blatt: .claude/baum/x/a.md', 'Verweis ohne Blatt: .claude/baum/x/b.md'], 'Index nennt Blätter, die es nicht gibt')
   assert.equal(tot.zaehler, '2/2')
   const lose = erreichbarkeit(KERN, [...alle, join(w, B, 'x', 'c.md'), join(w, B, 'x', 'd.md')], w, indizes)
   assert.deepEqual(lose.fehler, ['Blatt ohne Verweis: .claude/baum/x/c.md', 'Blatt ohne Verweis: .claude/baum/x/d.md'], 'Blätter ohne Zeile in Kern und Index')
   assert.equal(lose.zaehler, '4/6')
+}
+
+/** Index als Prozess: INDEX.md in einem Unterordner des Baums, Markdown-Link relativ zu ihr, Blatt nur dort verwiesen. */
+function indexProzess() {
+  const wurzel = mkdtempSync(join(tmpdir(), 'wb-index-'))
+  try {
+    const satz = 'Dieser Satz steht vorher und nachher wörtlich da.'
+    mkdirSync(join(wurzel, '.claude/baum/b/tief'), { recursive: true })
+    writeFileSync(join(wurzel, 'vorher.md'), `${satz}\n`)
+    writeFileSync(join(wurzel, 'kern.md'), 'Ordner `.claude/baum/b/` (B).\nBlätter: B eins (immer).\n')
+    writeFileSync(join(wurzel, '.claude/baum/b/eins.md'), satz)
+    writeFileSync(join(wurzel, '.claude/baum/b/tief/zwei.md'), 'x')
+    writeFileSync(join(wurzel, '.claude/baum/b/tief/drei.md'), 'y')
+    const index = join(wurzel, '.claude/baum/b/INDEX.md')
+    writeFileSync(index, '- [zwei](tief/zwei.md): wenn Z berührt ist.\n- [drei](tief/drei.md): wenn D berührt ist.\n')
+    const args = ['--vorher', 'vorher.md', '--kern', 'kern.md', '--baum', '.claude/baum']
+    const gruen = lauf(wurzel, ...args)
+    assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+    assert.match(gruen.stdout, /; Blätter 3\/3 verwiesen;/, 'Links relativ zur Index-Datei, Index selbst kein Blatt')
+    writeFileSync(index, '- [zwei](tief/zwei.md): wenn Z berührt ist.\n- [drei](drei.md): wenn D berührt ist.\n')
+    const falsch = lauf(wurzel, ...args)
+    assert.equal(falsch.status, 1, 'Link zeigt neben die Index-Datei')
+    assert.match(falsch.stdout, /^Verweis ohne Blatt: \.claude\/baum\/b\/drei\.md$/m)
+    assert.match(falsch.stdout, /^Blatt ohne Verweis: \.claude\/baum\/b\/tief\/drei\.md$/m)
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
 }
 
 /** Wurzel-Scheibe (S4): mehrere Vorher-Dateien, ein Kern, kein Baum. */
@@ -302,6 +333,7 @@ satzFaelle()
 verweisFaelle()
 indexFaelle()
 prozessFaelle()
+indexProzess()
 echtesPaar()
 prueferPaar()
 wurzelPaar()

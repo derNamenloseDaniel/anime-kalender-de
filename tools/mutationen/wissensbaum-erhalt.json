@@ -1574,13 +1574,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:93 Parameter am Aufrufort entfernt Map (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:112 Parameter am Aufrufort entfernt Map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "new Map([...kern.matchAll(/`([^`\\n]+\\/)` \\(([A-Z])\\)/g)].map((m) => [m[2], m[1]]))",
         "ersetze": "new Map()",
-        "zeile": 93
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1588,13 +1588,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:93 Parameter am Aufrufort entfernt [...kern.matchAll(/`([^`\\n]+\\/)` \\(([A-Z])\\)/g)].map (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:112 Parameter am Aufrufort entfernt [...kern.matchAll(/`([^`\\n]+\\/)` \\(([A-Z])\\)/g)].map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "[...kern.matchAll(/`([^`\\n]+\\/)` \\(([A-Z])\\)/g)].map((m) => [m[2], m[1]])",
         "ersetze": "[...kern.matchAll(/`([^`\\n]+\\/)` \\(([A-Z])\\)/g)].map()",
-        "zeile": 93
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1602,13 +1602,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:93 Parameter am Aufrufort entfernt kern.matchAll (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:112 Parameter am Aufrufort entfernt kern.matchAll (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "kern.matchAll(/`([^`\\n]+\\/)` \\(([A-Z])\\)/g)",
         "ersetze": "kern.matchAll()",
-        "zeile": 93
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1616,13 +1616,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:93 Zahl 2 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:112 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 93
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1630,13 +1630,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:93 Zahl 1 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:112 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 93
+        "zeile": 112
       }
     ],
     "tests": [
@@ -1644,13 +1644,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:96 Parameter am Aufrufort entfernt kern.split (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:115 Parameter am Aufrufort entfernt kern.split (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "kern.split('\\n')",
         "ersetze": "kern.split()",
-        "zeile": 96
+        "zeile": 115
       }
     ],
     "tests": [
@@ -1658,13 +1658,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:97 Parameter am Aufrufort entfernt /^(?:Blätter|Blatt): /.exec (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:116 Parameter am Aufrufort entfernt /^(?:Blätter|Blatt): /.exec (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "/^(?:Blätter|Blatt): /.exec(zeile)",
         "ersetze": "/^(?:Blätter|Blatt): /.exec()",
-        "zeile": 97
+        "zeile": 116
       }
     ],
     "tests": [
@@ -1672,13 +1672,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:99 Anweisung → if (false)",
+    "name": "tools/wissensbaum-erhalt.mjs:118 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "VERWEIS.lastIndex = kopf[0].length",
         "ersetze": "{ if (false) VERWEIS.lastIndex = kopf[0].length }",
-        "zeile": 99
+        "zeile": 118
       }
     ],
     "tests": [
@@ -1686,13 +1686,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:99 Zahl 0 → 1",
+    "name": "tools/wissensbaum-erhalt.mjs:118 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 99
+        "zeile": 118
       }
     ],
     "tests": [
@@ -1700,13 +1700,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:101 && → ||",
+    "name": "tools/wissensbaum-erhalt.mjs:120 && → ||",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "VERWEIS.lastIndex < zeile.length && (m = VERWEIS.exec(zeile))",
         "ersetze": "VERWEIS.lastIndex < zeile.length || (m = VERWEIS.exec(zeile))",
-        "zeile": 101
+        "zeile": 120
       }
     ],
     "tests": [
@@ -1714,13 +1714,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:101 < → <=",
+    "name": "tools/wissensbaum-erhalt.mjs:120 < → <=",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "VERWEIS.lastIndex < zeile.length",
         "ersetze": "VERWEIS.lastIndex <= zeile.length",
-        "zeile": 101
+        "zeile": 120
       }
     ],
     "tests": [
@@ -1728,13 +1728,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:101 < → >=",
+    "name": "tools/wissensbaum-erhalt.mjs:120 < → >=",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "VERWEIS.lastIndex < zeile.length",
         "ersetze": "VERWEIS.lastIndex >= zeile.length",
-        "zeile": 101
+        "zeile": 120
       }
     ],
     "tests": [
@@ -1742,13 +1742,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:101 Parameter am Aufrufort entfernt VERWEIS.exec (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:120 Parameter am Aufrufort entfernt VERWEIS.exec (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "VERWEIS.exec(zeile)",
         "ersetze": "VERWEIS.exec()",
-        "zeile": 101
+        "zeile": 120
       }
     ],
     "tests": [
@@ -1756,13 +1756,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:102 Parameter am Aufrufort entfernt kuerzel.has (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:121 Parameter am Aufrufort entfernt kuerzel.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "kuerzel.has(m[1])",
         "ersetze": "kuerzel.has()",
-        "zeile": 102
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1770,13 +1770,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:102 Zahl 1 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:121 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 102,
+        "zeile": 121,
         "nr": 1
       }
     ],
@@ -1785,13 +1785,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:102 Aufruf entfernt",
+    "name": "tools/wissensbaum-erhalt.mjs:121 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehler.push(`Verweis mit unbekanntem Kürzel: ${m[1]} ${m[2]}`)",
         "ersetze": "void 0",
-        "zeile": 102
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1799,13 +1799,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:102 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:121 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehler.push(`Verweis mit unbekanntem Kürzel: ${m[1]} ${m[2]}`)",
         "ersetze": "fehler.push()",
-        "zeile": 102
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1813,13 +1813,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:102 Zahl 1 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:121 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 102,
+        "zeile": 121,
         "nr": 2
       }
     ],
@@ -1828,13 +1828,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:102 Zahl 2 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:121 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 102
+        "zeile": 121
       }
     ],
     "tests": [
@@ -1842,13 +1842,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:103 Aufruf entfernt",
+    "name": "tools/wissensbaum-erhalt.mjs:122 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "ziele.push(`${kuerzel.get(m[1])}${m[2]}.md`)",
         "ersetze": "void 0",
-        "zeile": 103
+        "zeile": 122
       }
     ],
     "tests": [
@@ -1856,13 +1856,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:103 Parameter am Aufrufort entfernt ziele.push (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:122 Parameter am Aufrufort entfernt ziele.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "ziele.push(`${kuerzel.get(m[1])}${m[2]}.md`)",
         "ersetze": "ziele.push()",
-        "zeile": 103
+        "zeile": 122
       }
     ],
     "tests": [
@@ -1870,13 +1870,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:103 Parameter am Aufrufort entfernt kuerzel.get (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:122 Parameter am Aufrufort entfernt kuerzel.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "kuerzel.get(m[1])",
         "ersetze": "kuerzel.get()",
-        "zeile": 103
+        "zeile": 122
       }
     ],
     "tests": [
@@ -1884,13 +1884,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:103 Zahl 1 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:122 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 103
+        "zeile": 122
       }
     ],
     "tests": [
@@ -1898,13 +1898,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:103 Zahl 2 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:122 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 103
+        "zeile": 122
       }
     ],
     "tests": [
@@ -1912,13 +1912,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:104 Zahl 3 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:123 Zahl 3 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "3",
         "ersetze": "0",
-        "zeile": 104
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1926,13 +1926,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:104 Aufruf entfernt",
+    "name": "tools/wissensbaum-erhalt.mjs:123 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehler.push(`Verweis ohne Auslöser: ${m[1]} ${m[2]}`)",
         "ersetze": "void 0",
-        "zeile": 104
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1940,13 +1940,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:104 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:123 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehler.push(`Verweis ohne Auslöser: ${m[1]} ${m[2]}`)",
         "ersetze": "fehler.push()",
-        "zeile": 104
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1954,13 +1954,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:104 Zahl 1 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:123 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 104
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1968,13 +1968,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:104 Zahl 2 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:123 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 104
+        "zeile": 123
       }
     ],
     "tests": [
@@ -1982,572 +1982,12 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:106 Aufruf entfernt",
+    "name": "tools/wissensbaum-erhalt.mjs:125 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehler.push(`Verweiszeile nicht lesbar: ${zeile}`)",
         "ersetze": "void 0",
-        "zeile": 106
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:106 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler.push(`Verweiszeile nicht lesbar: ${zeile}`)",
-        "ersetze": "fehler.push()",
-        "zeile": 106
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:108 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "return { ziele, fehler }",
-        "ersetze": "{ if (false) return { ziele, fehler } }",
-        "zeile": 108
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:108 Objekt-Eigenschaft entfernt ziele",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "ziele",
-        "ersetze": "...{}",
-        "zeile": 108
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:108 Objekt-Eigenschaft entfernt fehler",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler",
-        "ersetze": "...{}",
-        "zeile": 108
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:113 Parameter am Aufrufort entfernt verweise (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "verweise(kern)",
-        "ersetze": "verweise()",
-        "zeile": 113
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:114 Parameter am Aufrufort entfernt Set (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "new Set(ziele.map((z) => resolve(wurzel, z)))",
-        "ersetze": "new Set()",
-        "zeile": 114
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:114 Parameter am Aufrufort entfernt ziele.map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "ziele.map((z) => resolve(wurzel, z))",
-        "ersetze": "ziele.map()",
-        "zeile": 114
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:114 Argumente getauscht resolve",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "resolve(wurzel, z)",
-        "ersetze": "resolve(z, wurzel)",
-        "zeile": 114
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:114 Parameter am Aufrufort entfernt resolve (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "resolve(wurzel, z)",
-        "ersetze": "resolve(z)",
-        "zeile": 114
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:114 Parameter am Aufrufort entfernt resolve (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "resolve(wurzel, z)",
-        "ersetze": "resolve(wurzel)",
-        "zeile": 114
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:115 Parameter am Aufrufort entfernt Set (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "new Set(blaetter.map((b) => resolve(b)))",
-        "ersetze": "new Set()",
-        "zeile": 115
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:115 Parameter am Aufrufort entfernt blaetter.map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "blaetter.map((b) => resolve(b))",
-        "ersetze": "blaetter.map()",
-        "zeile": 115
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:115 Parameter am Aufrufort entfernt resolve (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "resolve(b)",
-        "ersetze": "resolve()",
-        "zeile": 115
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:116 Parameter am Aufrufort entfernt relative(wurzel, p).split(sep).join (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "relative(wurzel, p).split(sep).join('/')",
-        "ersetze": "relative(wurzel, p).split(sep).join()",
-        "zeile": 116
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:116 Argumente getauscht relative",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "relative(wurzel, p)",
-        "ersetze": "relative(p, wurzel)",
-        "zeile": 116
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:116 Parameter am Aufrufort entfernt relative (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "relative(wurzel, p)",
-        "ersetze": "relative(p)",
-        "zeile": 116
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:116 Parameter am Aufrufort entfernt relative (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "relative(wurzel, p)",
-        "ersetze": "relative(wurzel)",
-        "zeile": 116
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:117 Parameter am Aufrufort entfernt da.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "da.has(z)",
-        "ersetze": "da.has()",
-        "zeile": 117
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:117 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler.push(`Verweis ohne Blatt: ${rel(z)}`)",
-        "ersetze": "void 0",
-        "zeile": 117
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:117 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler.push(`Verweis ohne Blatt: ${rel(z)}`)",
-        "ersetze": "fehler.push()",
-        "zeile": 117
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:117 Parameter am Aufrufort entfernt rel (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "rel(z)",
-        "ersetze": "rel()",
-        "zeile": 117
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:118 Parameter am Aufrufort entfernt verwiesen.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "verwiesen.has(b)",
-        "ersetze": "verwiesen.has()",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:118 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler.push(`Blatt ohne Verweis: ${rel(b)}`)",
-        "ersetze": "void 0",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:118 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler.push(`Blatt ohne Verweis: ${rel(b)}`)",
-        "ersetze": "fehler.push()",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:118 Parameter am Aufrufort entfernt rel (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "rel(b)",
-        "ersetze": "rel()",
-        "zeile": 118
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:119 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "return { fehler, zaehler: `${[...da].filter((b) => verwiesen.has(b)).length}/${da.size}` }",
-        "ersetze": "{ if (false) return { fehler, zaehler: `${[...da].filter((b) => verwiesen.has(b)).length}/${da.size}` } }",
-        "zeile": 119
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:119 Objekt-Eigenschaft entfernt fehler",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "fehler",
-        "ersetze": "...{}",
-        "zeile": 119
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:119 Objekt-Eigenschaft entfernt zaehler",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "zaehler: `${[...da].filter((b) => verwiesen.has(b)).length}/${da.size}`",
-        "ersetze": "...{}",
-        "zeile": 119
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:119 Parameter am Aufrufort entfernt [...da].filter (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "[...da].filter((b) => verwiesen.has(b))",
-        "ersetze": "[...da].filter()",
-        "zeile": 119
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:119 Parameter am Aufrufort entfernt verwiesen.has (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "verwiesen.has(b)",
-        "ersetze": "verwiesen.has()",
-        "zeile": 119
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:123 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "return readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {\n    const p = join(ordner, e.name)\n    if (e.isDirectory()) return mdDateien(p)\n    return e.name.endsWith('.md') ? [p] : []\n  })",
-        "ersetze": "{ if (false) return readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {\n    const p = join(ordner, e.name)\n    if (e.isDirectory()) return mdDateien(p)\n    return e.name.endsWith('.md') ? [p] : []\n  }) }",
-        "zeile": 123
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:123 Parameter am Aufrufort entfernt readdirSync(ordner, { withFileTypes: true }).flatMap (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {\n    const p = join(ordner, e.name)\n    if (e.isDirectory()) return mdDateien(p)\n    return e.name.endsWith('.md') ? [p] : []\n  })",
-        "ersetze": "readdirSync(ordner, { withFileTypes: true }).flatMap()",
-        "zeile": 123
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:123 Argumente getauscht readdirSync",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "readdirSync(ordner, { withFileTypes: true })",
-        "ersetze": "readdirSync({ withFileTypes: true }, ordner)",
-        "zeile": 123
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:123 Parameter am Aufrufort entfernt readdirSync (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "readdirSync(ordner, { withFileTypes: true })",
-        "ersetze": "readdirSync({ withFileTypes: true })",
-        "zeile": 123
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:123 Parameter am Aufrufort entfernt readdirSync (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "readdirSync(ordner, { withFileTypes: true })",
-        "ersetze": "readdirSync(ordner)",
-        "zeile": 123
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:123 Objekt-Eigenschaft entfernt withFileTypes",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "withFileTypes: true",
-        "ersetze": "...{}",
-        "zeile": 123
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:124 Argumente getauscht join",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "join(ordner, e.name)",
-        "ersetze": "join(e.name, ordner)",
-        "zeile": 124
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:124 Parameter am Aufrufort entfernt join (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "join(ordner, e.name)",
-        "ersetze": "join(e.name)",
-        "zeile": 124
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:124 Parameter am Aufrufort entfernt join (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "join(ordner, e.name)",
-        "ersetze": "join(ordner)",
-        "zeile": 124
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:125 Parameter am Aufrufort entfernt mdDateien (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "mdDateien(p)",
-        "ersetze": "mdDateien()",
         "zeile": 125
       }
     ],
@@ -2556,13 +1996,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:126 Anweisung → if (false)",
+    "name": "tools/wissensbaum-erhalt.mjs:125 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "return e.name.endsWith('.md') ? [p] : []",
-        "ersetze": "{ if (false) return e.name.endsWith('.md') ? [p] : [] }",
-        "zeile": 126
+        "suche": "fehler.push(`Verweiszeile nicht lesbar: ${zeile}`)",
+        "ersetze": "fehler.push()",
+        "zeile": 125
       }
     ],
     "tests": [
@@ -2570,13 +2010,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:126 ?: Zweige vertauscht",
+    "name": "tools/wissensbaum-erhalt.mjs:127 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "e.name.endsWith('.md') ? [p] : []",
-        "ersetze": "e.name.endsWith('.md') ? [] : [p]",
-        "zeile": 126
+        "suche": "return { ziele, fehler }",
+        "ersetze": "{ if (false) return { ziele, fehler } }",
+        "zeile": 127
       }
     ],
     "tests": [
@@ -2584,13 +2024,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:126 Parameter am Aufrufort entfernt e.name.endsWith (1. von 1)",
+    "name": "tools/wissensbaum-erhalt.mjs:127 Objekt-Eigenschaft entfernt ziele",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "e.name.endsWith('.md')",
-        "ersetze": "e.name.endsWith()",
-        "zeile": 126
+        "suche": "ziele",
+        "ersetze": "...{}",
+        "zeile": 127
       }
     ],
     "tests": [
@@ -2598,13 +2038,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:132 argumente: Option geprüft → alle",
+    "name": "tools/wissensbaum-erhalt.mjs:127 Objekt-Eigenschaft entfernt fehler",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "a === name && argv[i + 1] !== undefined",
-        "ersetze": "a !== name && argv[i + 1] !== undefined",
-        "zeile": 132
+        "suche": "fehler",
+        "ersetze": "...{}",
+        "zeile": 127
       }
     ],
     "tests": [
@@ -2612,40 +2052,12 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:132 argumente: Wert ohne Prüfung",
+    "name": "tools/wissensbaum-erhalt.mjs:136 Parameter am Aufrufort entfernt verweise (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "a === name && argv[i + 1] !== undefined",
-        "ersetze": "a === name",
-        "zeile": 132
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:132 argumente: Wert → Option",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "[argv[i + 1]] : []",
-        "ersetze": "[a] : []",
-        "zeile": 132
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:136 argument: erster → letzter",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "argumente(argv, name)[0]",
-        "ersetze": "argumente(argv, name).at(-1)",
+        "suche": "verweise(kern)",
+        "ersetze": "verweise()",
         "zeile": 136
       }
     ],
@@ -2654,13 +2066,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:136 argument: erster → zweiter",
+    "name": "tools/wissensbaum-erhalt.mjs:137 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "argumente(argv, name)[0]",
-        "ersetze": "argumente(argv, name)[1]",
-        "zeile": 136
+        "suche": "new Set(ziele.map((z) => resolve(wurzel, z)))",
+        "ersetze": "new Set()",
+        "zeile": 137
       }
     ],
     "tests": [
@@ -2668,13 +2080,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:140 main: Vorher mehrfach → eine",
+    "name": "tools/wissensbaum-erhalt.mjs:137 Parameter am Aufrufort entfernt ziele.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "argumente(argv, '--vorher')",
-        "ersetze": "argumente(argv, '--vorher').slice(0, 1)",
-        "zeile": 140
+        "suche": "ziele.map((z) => resolve(wurzel, z))",
+        "ersetze": "ziele.map()",
+        "zeile": 137
       }
     ],
     "tests": [
@@ -2682,13 +2094,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:142 main: Aufruffehler ohne Vorher",
+    "name": "tools/wissensbaum-erhalt.mjs:137 Argumente getauscht resolve",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "!vorherDateien.length || !kernDatei",
-        "ersetze": "!kernDatei",
-        "zeile": 142
+        "suche": "resolve(wurzel, z)",
+        "ersetze": "resolve(z, wurzel)",
+        "zeile": 137
       }
     ],
     "tests": [
@@ -2696,13 +2108,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:142 main: Aufruffehler ohne Kern",
+    "name": "tools/wissensbaum-erhalt.mjs:137 Parameter am Aufrufort entfernt resolve (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "!vorherDateien.length || !kernDatei",
-        "ersetze": "!vorherDateien.length",
-        "zeile": 142
+        "suche": "resolve(wurzel, z)",
+        "ersetze": "resolve(z)",
+        "zeile": 137
       }
     ],
     "tests": [
@@ -2710,13 +2122,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:142 main: Aufruffehler Und statt Oder",
+    "name": "tools/wissensbaum-erhalt.mjs:137 Parameter am Aufrufort entfernt resolve (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "!vorherDateien.length || !kernDatei",
-        "ersetze": "!vorherDateien.length && !kernDatei",
-        "zeile": 142
+        "suche": "resolve(wurzel, z)",
+        "ersetze": "resolve(wurzel)",
+        "zeile": 137
       }
     ],
     "tests": [
@@ -2724,12 +2136,166 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:146 main: Exit 2 → 0",
+    "name": "tools/wissensbaum-erhalt.mjs:143 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "return 2",
-        "ersetze": "return 0",
+        "suche": "new Set(blaetter.map((b) => resolve(b)))",
+        "ersetze": "new Set()",
+        "zeile": 143
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:143 Parameter am Aufrufort entfernt blaetter.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "blaetter.map((b) => resolve(b))",
+        "ersetze": "blaetter.map()",
+        "zeile": 143
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:143 Parameter am Aufrufort entfernt resolve (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "resolve(b)",
+        "ersetze": "resolve()",
+        "zeile": 143
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:144 Parameter am Aufrufort entfernt relative(wurzel, p).split(sep).join (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "relative(wurzel, p).split(sep).join('/')",
+        "ersetze": "relative(wurzel, p).split(sep).join()",
+        "zeile": 144
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:144 Argumente getauscht relative",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "relative(wurzel, p)",
+        "ersetze": "relative(p, wurzel)",
+        "zeile": 144
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:144 Parameter am Aufrufort entfernt relative (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "relative(wurzel, p)",
+        "ersetze": "relative(p)",
+        "zeile": 144
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:144 Parameter am Aufrufort entfernt relative (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "relative(wurzel, p)",
+        "ersetze": "relative(wurzel)",
+        "zeile": 144
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:145 Parameter am Aufrufort entfernt da.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "da.has(z)",
+        "ersetze": "da.has()",
+        "zeile": 145
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:145 Aufruf entfernt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "fehler.push(`Verweis ohne Blatt: ${rel(z)}`)",
+        "ersetze": "void 0",
+        "zeile": 145
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:145 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "fehler.push(`Verweis ohne Blatt: ${rel(z)}`)",
+        "ersetze": "fehler.push()",
+        "zeile": 145
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:145 Parameter am Aufrufort entfernt rel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "rel(z)",
+        "ersetze": "rel()",
+        "zeile": 145
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:146 Parameter am Aufrufort entfernt verwiesen.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "verwiesen.has(b)",
+        "ersetze": "verwiesen.has()",
         "zeile": 146
       }
     ],
@@ -2738,13 +2304,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:149 main: Ausnahmen ohne Datei",
+    "name": "tools/wissensbaum-erhalt.mjs:146 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "ausnahmenDatei ? JSON.parse(readFileSync(ausnahmenDatei, 'utf8')) : []",
-        "ersetze": "ausnahmenDatei ? [] : JSON.parse(readFileSync(ausnahmenDatei, 'utf8'))",
-        "zeile": 149
+        "suche": "fehler.push(`Blatt ohne Verweis: ${rel(b)}`)",
+        "ersetze": "void 0",
+        "zeile": 146
       }
     ],
     "tests": [
@@ -2752,12 +2318,110 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:151 main: ohne Baum trotzdem Blätter lesen",
+    "name": "tools/wissensbaum-erhalt.mjs:146 Parameter am Aufrufort entfernt fehler.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "baum ? mdDateien(baum) : []",
-        "ersetze": "mdDateien(baum ?? \".\")",
+        "suche": "fehler.push(`Blatt ohne Verweis: ${rel(b)}`)",
+        "ersetze": "fehler.push()",
+        "zeile": 146
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:146 Parameter am Aufrufort entfernt rel (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "rel(b)",
+        "ersetze": "rel()",
+        "zeile": 146
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:147 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "return { fehler, zaehler: `${[...da].filter((b) => verwiesen.has(b)).length}/${da.size}` }",
+        "ersetze": "{ if (false) return { fehler, zaehler: `${[...da].filter((b) => verwiesen.has(b)).length}/${da.size}` } }",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:147 Objekt-Eigenschaft entfernt fehler",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "fehler",
+        "ersetze": "...{}",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:147 Objekt-Eigenschaft entfernt zaehler",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "zaehler: `${[...da].filter((b) => verwiesen.has(b)).length}/${da.size}`",
+        "ersetze": "...{}",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:147 Parameter am Aufrufort entfernt [...da].filter (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "[...da].filter((b) => verwiesen.has(b))",
+        "ersetze": "[...da].filter()",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:147 Parameter am Aufrufort entfernt verwiesen.has (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "verwiesen.has(b)",
+        "ersetze": "verwiesen.has()",
+        "zeile": 147
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:151 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "return readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {\n    const p = join(ordner, e.name)\n    if (e.isDirectory()) return mdDateien(p)\n    return e.name.endsWith('.md') ? [p] : []\n  })",
+        "ersetze": "{ if (false) return readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {\n    const p = join(ordner, e.name)\n    if (e.isDirectory()) return mdDateien(p)\n    return e.name.endsWith('.md') ? [p] : []\n  }) }",
         "zeile": 151
       }
     ],
@@ -2766,12 +2430,12 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:151 main: Baum-Weiche vertauscht",
+    "name": "tools/wissensbaum-erhalt.mjs:151 Parameter am Aufrufort entfernt readdirSync(ordner, { withFileTypes: true }).flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "baum ? mdDateien(baum) : []",
-        "ersetze": "baum ? [] : mdDateien(baum)",
+        "suche": "readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {\n    const p = join(ordner, e.name)\n    if (e.isDirectory()) return mdDateien(p)\n    return e.name.endsWith('.md') ? [p] : []\n  })",
+        "ersetze": "readdirSync(ordner, { withFileTypes: true }).flatMap()",
         "zeile": 151
       }
     ],
@@ -2780,12 +2444,124 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:154 main: Vorher getrennt statt zusammengelegt",
+    "name": "tools/wissensbaum-erhalt.mjs:151 Argumente getauscht readdirSync",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "vorherDateien.map((d) => readFileSync(d, 'utf8')).join('\\n')",
-        "ersetze": "readFileSync(vorherDateien[0], 'utf8')",
+        "suche": "readdirSync(ordner, { withFileTypes: true })",
+        "ersetze": "readdirSync({ withFileTypes: true }, ordner)",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:151 Parameter am Aufrufort entfernt readdirSync (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "readdirSync(ordner, { withFileTypes: true })",
+        "ersetze": "readdirSync({ withFileTypes: true })",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:151 Parameter am Aufrufort entfernt readdirSync (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "readdirSync(ordner, { withFileTypes: true })",
+        "ersetze": "readdirSync(ordner)",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:151 Objekt-Eigenschaft entfernt withFileTypes",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "withFileTypes: true",
+        "ersetze": "...{}",
+        "zeile": 151
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:152 Argumente getauscht join",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "join(ordner, e.name)",
+        "ersetze": "join(e.name, ordner)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:152 Parameter am Aufrufort entfernt join (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "join(ordner, e.name)",
+        "ersetze": "join(e.name)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:152 Parameter am Aufrufort entfernt join (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "join(ordner, e.name)",
+        "ersetze": "join(ordner)",
+        "zeile": 152
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:153 Parameter am Aufrufort entfernt mdDateien (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "mdDateien(p)",
+        "ersetze": "mdDateien()",
+        "zeile": 153
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:154 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "return e.name.endsWith('.md') ? [p] : []",
+        "ersetze": "{ if (false) return e.name.endsWith('.md') ? [p] : [] }",
         "zeile": 154
       }
     ],
@@ -2794,13 +2570,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:155 main: Vergleich mit Argumenten getauscht",
+    "name": "tools/wissensbaum-erhalt.mjs:154 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "vergleiche(vorher, texte, ausnahmen)",
-        "ersetze": "vergleiche(texte, vorher, ausnahmen)",
-        "zeile": 155
+        "suche": "e.name.endsWith('.md') ? [p] : []",
+        "ersetze": "e.name.endsWith('.md') ? [] : [p]",
+        "zeile": 154
       }
     ],
     "tests": [
@@ -2808,13 +2584,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:155 main: Ausnahmen nicht durchgereicht",
+    "name": "tools/wissensbaum-erhalt.mjs:154 Parameter am Aufrufort entfernt e.name.endsWith (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "vergleiche(vorher, texte, ausnahmen)",
-        "ersetze": "vergleiche(vorher, texte)",
-        "zeile": 155
+        "suche": "e.name.endsWith('.md')",
+        "ersetze": "e.name.endsWith()",
+        "zeile": 154
       }
     ],
     "tests": [
@@ -2822,54 +2598,12 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:156 main: Erreichbarkeit immer prüfen",
+    "name": "tools/wissensbaum-erhalt.mjs:160 argumente: Option geprüft → alle",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "baum ? erreichbarkeit(kern, blaetter, wurzel) :",
-        "ersetze": "erreichbarkeit(kern, blaetter, wurzel) ||",
-        "zeile": 156
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:156 main: Erreichbarkeit nie prüfen",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "baum ? erreichbarkeit(kern, blaetter, wurzel) :",
-        "ersetze": "false ? erreichbarkeit(kern, blaetter, wurzel) :",
-        "zeile": 156
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:157 main: Funde nicht ausgeben",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "console.log(z)",
-        "ersetze": "void 0",
-        "zeile": 157
-      }
-    ],
-    "tests": [
-      "node tools/wissensbaum-erhalt.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/wissensbaum-erhalt.mjs:160 main: Schlusszeile nicht ausgeben",
-    "aenderungen": [
-      {
-        "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "`Pfade ${zaehler.pfade}; Blätter ${weg.zaehler} verwiesen; Kern ${kern.length} Zeichen`",
-        "ersetze": "''",
+        "suche": "a === name && argv[i + 1] !== undefined",
+        "ersetze": "a !== name && argv[i + 1] !== undefined",
         "zeile": 160
       }
     ],
@@ -2878,13 +2612,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:162 main: leere Vorher-Datei erlaubt",
+    "name": "tools/wissensbaum-erhalt.mjs:160 argumente: Wert ohne Prüfung",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "gesamt === 0",
-        "ersetze": "gesamt < 0",
-        "zeile": 162
+        "suche": "a === name && argv[i + 1] !== undefined",
+        "ersetze": "a === name",
+        "zeile": 160
       }
     ],
     "tests": [
@@ -2892,12 +2626,26 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:164 main: leere Vorher-Datei Exit 0",
+    "name": "tools/wissensbaum-erhalt.mjs:160 argumente: Wert → Option",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
-        "suche": "return 1\n  }",
-        "ersetze": "return 0\n  }",
+        "suche": "[argv[i + 1]] : []",
+        "ersetze": "[a] : []",
+        "zeile": 160
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:164 argument: erster → letzter",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "argumente(argv, name)[0]",
+        "ersetze": "argumente(argv, name).at(-1)",
         "zeile": 164
       }
     ],
@@ -2906,13 +2654,209 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:166 main: Fund → Exit 0",
+    "name": "tools/wissensbaum-erhalt.mjs:164 argument: erster → zweiter",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "argumente(argv, name)[0]",
+        "ersetze": "argumente(argv, name)[1]",
+        "zeile": 164
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:168 main: Vorher mehrfach → eine",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "argumente(argv, '--vorher')",
+        "ersetze": "argumente(argv, '--vorher').slice(0, 1)",
+        "zeile": 168
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:170 main: Aufruffehler ohne Vorher",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "!vorherDateien.length || !kernDatei",
+        "ersetze": "!kernDatei",
+        "zeile": 170
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:170 main: Aufruffehler ohne Kern",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "!vorherDateien.length || !kernDatei",
+        "ersetze": "!vorherDateien.length",
+        "zeile": 170
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:170 main: Aufruffehler Und statt Oder",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "!vorherDateien.length || !kernDatei",
+        "ersetze": "!vorherDateien.length && !kernDatei",
+        "zeile": 170
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:174 main: Exit 2 → 0",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "return 2",
+        "ersetze": "return 0",
+        "zeile": 174
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:177 main: Ausnahmen ohne Datei",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "ausnahmenDatei ? JSON.parse(readFileSync(ausnahmenDatei, 'utf8')) : []",
+        "ersetze": "ausnahmenDatei ? [] : JSON.parse(readFileSync(ausnahmenDatei, 'utf8'))",
+        "zeile": 177
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:185 main: Vorher getrennt statt zusammengelegt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "vorherDateien.map((d) => readFileSync(d, 'utf8')).join('\\n')",
+        "ersetze": "readFileSync(vorherDateien[0], 'utf8')",
+        "zeile": 185
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:186 main: Vergleich mit Argumenten getauscht",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "vergleiche(vorher, texte, ausnahmen)",
+        "ersetze": "vergleiche(texte, vorher, ausnahmen)",
+        "zeile": 186
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:186 main: Ausnahmen nicht durchgereicht",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "vergleiche(vorher, texte, ausnahmen)",
+        "ersetze": "vergleiche(vorher, texte)",
+        "zeile": 186
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:188 main: Funde nicht ausgeben",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "console.log(z)",
+        "ersetze": "void 0",
+        "zeile": 188
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:191 main: Schlusszeile nicht ausgeben",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "`Pfade ${zaehler.pfade}; Blätter ${weg.zaehler} verwiesen; Kern ${kern.length} Zeichen`",
+        "ersetze": "''",
+        "zeile": 191
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:193 main: leere Vorher-Datei erlaubt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "gesamt === 0",
+        "ersetze": "gesamt < 0",
+        "zeile": 193
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:195 main: leere Vorher-Datei Exit 0",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "return 1\n  }",
+        "ersetze": "return 0\n  }",
+        "zeile": 195
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:197 main: Fund → Exit 0",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehlt.length || weg.fehler.length ? 1 : 0",
         "ersetze": "fehlt.length || weg.fehler.length ? 0 : 0",
-        "zeile": 166
+        "zeile": 197
       }
     ],
     "tests": [
@@ -2920,13 +2864,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:166 main: Blattfehler ohne Wirkung",
+    "name": "tools/wissensbaum-erhalt.mjs:197 main: Blattfehler ohne Wirkung",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehlt.length || weg.fehler.length ? 1 : 0",
         "ersetze": "fehlt.length ? 1 : 0",
-        "zeile": 166
+        "zeile": 197
       }
     ],
     "tests": [
@@ -2934,13 +2878,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:166 main: Satzfehler ohne Wirkung",
+    "name": "tools/wissensbaum-erhalt.mjs:197 main: Satzfehler ohne Wirkung",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "fehlt.length || weg.fehler.length ? 1 : 0",
         "ersetze": "weg.fehler.length ? 1 : 0",
-        "zeile": 166
+        "zeile": 197
       }
     ],
     "tests": [
@@ -2948,13 +2892,13 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:169 Start: Weiche vertauscht",
+    "name": "tools/wissensbaum-erhalt.mjs:200 Start: Weiche vertauscht",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "import.meta.url === pathToFileURL(process.argv[1]).href",
         "ersetze": "import.meta.url !== pathToFileURL(process.argv[1]).href",
-        "zeile": 169
+        "zeile": 200
       }
     ],
     "tests": [
@@ -2962,13 +2906,237 @@
     ]
   },
   {
-    "name": "tools/wissensbaum-erhalt.mjs:169 Start: Argumente verschoben",
+    "name": "tools/wissensbaum-erhalt.mjs:200 Start: Argumente verschoben",
     "aenderungen": [
       {
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "process.argv.slice(2)",
         "ersetze": "process.argv.slice(3)",
-        "zeile": 169
+        "zeile": 200
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "indexZiele: Auslöser nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (!rest) fehler.push",
+        "ersetze": "if (false) fehler.push"
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs",
+      "node tools/wissensbaum-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "indexZiele: Auslöser immer verlangt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (!rest) fehler.push",
+        "ersetze": "if (true) fehler.push"
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs",
+      "node tools/wissensbaum-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "indexZiele: Ziel außerhalb des Baums zählt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (ziel.startsWith(baum)) ziele.push(ziel)",
+        "ersetze": "ziele.push(ziel)"
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs",
+      "node tools/wissensbaum-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "indexZiele: Ziele werden verworfen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (ziel.startsWith(baum)) ziele.push(ziel)",
+        "ersetze": "if (ziel.startsWith(baum)) continue"
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs",
+      "node tools/wissensbaum-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "indexZiele: Markdown-Link relativ zur Wurzel",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "resolve(wurzel, dirname(indexDatei), m[2])",
+        "ersetze": "resolve(wurzel, m[2])"
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs",
+      "node tools/wissensbaum-pruefen.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:99 Index: Backtick-Pfad relativ statt ab Wurzel",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "m[1] ? resolve(wurzel, m[1])",
+        "ersetze": "m[1] ? resolve(wurzel, dirname(indexDatei), m[1])",
+        "zeile": 99
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:101 Index: Auslöser-Prüfung umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (!rest)",
+        "ersetze": "if (rest)",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:101 Index: Fehler ohne Auslöser verschluckt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "fehler.push(",
+        "ersetze": "void (",
+        "zeile": 101
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:102 Index: Ziele außerhalb des Baums zählen mit",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (ziel.startsWith(baum)) ziele.push(ziel)",
+        "ersetze": "ziele.push(ziel)",
+        "zeile": 102
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:102 Index: keine Ziele",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "if (ziel.startsWith(baum)) ziele.push(ziel)",
+        "ersetze": "",
+        "zeile": 102
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:140 erreichbarkeit: Index-Fehler verworfen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "fehler.push(...v.fehler)",
+        "ersetze": "",
+        "zeile": 140
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:141 erreichbarkeit: Index-Ziele nicht verwiesen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "for (const z of v.ziele) verwiesen.add(z)",
+        "ersetze": "",
+        "zeile": 141
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:181 main: Index als Blatt gezählt, Blätter fehlen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "!istIndex(p)",
+        "ersetze": "istIndex(p)",
+        "zeile": 181
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:181 main: Index zählt als Blatt",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "dateien.filter((p) => !istIndex(p))",
+        "ersetze": "dateien",
+        "zeile": 181
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:182 main: Indizes nicht gelesen",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "dateien.filter(istIndex)",
+        "ersetze": "[]",
+        "zeile": 182
+      }
+    ],
+    "tests": [
+      "node tools/wissensbaum-erhalt.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/wissensbaum-erhalt.mjs:187 main: Indizes nicht übergeben",
+    "aenderungen": [
+      {
+        "datei": "tools/wissensbaum-erhalt.mjs",
+        "suche": "erreichbarkeit(kern, blaetter, wurzel, indizes)",
+        "ersetze": "erreichbarkeit(kern, blaetter, wurzel)",
+        "zeile": 187
       }
     ],
     "tests": [

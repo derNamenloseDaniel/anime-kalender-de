@@ -4,8 +4,7 @@
 // Lehre-Nummern und Backtick-Pfaden, die auch Kurzsätze unter der Satzgrenze abdeckt.
 // Aufruf: node tools/wissensbaum-erhalt.mjs --vorher <datei> [--vorher <datei> …] --kern <datei> [--baum <ordner>] [--ausnahmen <json>]
 // Mehrere --vorher (Regeldateien, CLAUDE.md) werden zusammengelegt; ohne --baum entfällt die Prüfung der Blätter.
-// Kürzel-Ordner im Kern („`.claude/baum/bauen/` (B)“) gelten relativ zum Arbeitsordner.
-// Eine `INDEX.md` unter dem Baum ist ein Index (Regel von `wissensbaum-pruefen.mjs`): kein Blatt, ihre Zeilen verweisen.
+// Kürzel-Ordner im Kern („`.claude/baum/bauen/` (B)“) gelten relativ zum Arbeitsordner. Eine `INDEX.md` unter dem Baum ist ein Index (Regel von `wissensbaum-pruefen.mjs`): kein Blatt, ihre Zeilen verweisen.
 // Exit 0 = alles erhalten und erreichbar, 1 = Fund (je Fund eine Zeile) oder Vorher-Datei ohne Sätze, 2 = Aufruffehler.
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'

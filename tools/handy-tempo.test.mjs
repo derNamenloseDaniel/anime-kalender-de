@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
+import { ersterGelungener } from './zeit-wiederholung.mjs'
 
 const skript = join(dirname(fileURLToPath(import.meta.url)), 'handy-tempo.mjs')
 
@@ -71,20 +72,29 @@ if (browserDa('handy-tempo.test', chromium)) {
     const auswerten = (stdout) => {
       const z = stdout.trimEnd().split('\n')
       // N-38: mit --dist meldet das Werkzeug zuletzt, wie viele Anfragen der Build nicht liefern konnte (hier keine).
+      // N-84: davor die Zeile über abgefangene Fremdhost-Anfragen (die Fixture lädt keinen).
+      assert.equal(z.pop(), 'Fremdhosts abgefangen (nicht ins Netz): 0')
       assert.equal(z.pop(), 'Fehlend im Build (abgebrochen, nicht ins Netz): 0')
       return { kopf: z[0], zeilen: z.slice(1).map((s) => ZEILE.exec(s) ?? assert.fail(`Zeile ohne die erwartete Form: ${s}`)) }
     }
 
+    // Lange Tasks hängen von der Last des Rechners ab (N-158, Kette 12.12.2026: ein fremder langer Task an anderer Stelle als „Filter auf“). Last macht
+    // Tasks nur länger oder zusätzlich, nie weniger: bis zu drei Versuche; hat jeder Versuch einen langen Task an falscher Stelle, bleibt der Test rot.
+    const NUR_FILTER = [0, 0, 0, 0, 1, 0, 0, 0]
+    const messeLange = (...args) => ersterGelungener((nr) => {
+      const l = lauf(...args)
+      assert.equal(l.status, 0, l.stderr)
+      return auswerten(l.stdout)
+    }, (a) => a.zeilen.map((m) => Number(m[6])).join() === NUR_FILTER.join()).ergebnis
+
     // 1. Mit Parametern: eine Wiederholung, Drossel 2.
-    let r = lauf('--dist', dist, '--n', '1', '--drossel', '2')
-    assert.equal(r.status, 0, r.stderr)
-    let { kopf, zeilen } = auswerten(r.stdout)
+    let { kopf, zeilen } = messeLange('--dist', dist, '--n', '1', '--drossel', '2')
     assert.equal(kopf, `${dist} · Pixel 7 · 2× CPU · 1 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
     assert.deepEqual(zeilen.map((m) => m[1].trim()), ZEILEN, 'acht Aktionen in fester Reihenfolge')
     const knoten = zeilen.map((m) => Number(m[9]))
     assert.deepEqual(knoten, [basis + 10, basis, ...Array(6).fill(basis + 1)], 'Knoten nach jeder Aktion: der Monat legt zehn an, „Woche vor“ hängt je Lauf einen an')
     const lange = zeilen.map((m) => Number(m[6]))
-    assert.deepEqual(lange, [0, 0, 0, 0, 1, 0, 0, 0], 'nur „Filter auf“ hat einen langen Task')
+    assert.deepEqual(lange, NUR_FILTER, 'nur „Filter auf“ hat einen langen Task')
     const f = zeilen[4]
     assert.ok(Number(f[8]) >= 100, `größter Task von „Filter auf“ ≥ 100 ms (war ${f[8]})`)
     assert.equal(Number(f[7]), Number(f[8]), 'ein Task: Summe = größter')
@@ -92,11 +102,9 @@ if (browserDa('handy-tempo.test', chromium)) {
     for (const m of zeilen) assert.ok(Number(m[4]) <= Number(m[3]) && Number(m[3]) <= Number(m[5]), `Median innerhalb der Streuung: ${m[0]}`)
 
     // 2. Vorgaben: vier Mal Drossel, fünf Wiederholungen.
-    r = lauf('--dist', dist)
-    assert.equal(r.status, 0, r.stderr)
-    const zweiter = auswerten(r.stdout)
+    const zweiter = messeLange('--dist', dist)
     assert.equal(zweiter.kopf, `${dist} · Pixel 7 · 4× CPU · 5 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
-    assert.deepEqual(zweiter.zeilen.map((m) => Number(m[6])), [0, 0, 0, 0, 1, 0, 0, 0], 'bei fünf Läufen derselbe Median der langen Tasks')
+    assert.deepEqual(zweiter.zeilen.map((m) => Number(m[6])), NUR_FILTER, 'bei fünf Läufen derselbe Median der langen Tasks')
     assert.deepEqual(zweiter.zeilen.map((m) => Number(m[9])), [basis + 12, basis + 2, ...Array(6).fill(basis + 3)], 'Median über fünf Läufe (angehängte Knoten 0 bis 4 bzw. 1 bis 5)')
     const vor = zweiter.zeilen[2]
     assert.ok(Number(vor[5]) - Number(vor[4]) >= 300, `Streuung der Stabil-Zeit von „Woche vor“ (je Lauf 100 ms später): ${vor[4]}–${vor[5]}`)

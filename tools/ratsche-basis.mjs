@@ -2,8 +2,9 @@
  * Basis der Ratsche tools/mutationen-ohne-tests-bekannt.json: der Stand auf origin/main, nicht die Datei des PR
  * (ein PR hob sonst zehn Listen selbst an, 3140). Die Kette checkt flach aus (nur der Merge-Commit), deshalb holt `basisImOrdner`
  * main bei Bedarf einmal nach; gelingt das nicht, bleibt die Basis null und es gilt der Vergleich mit der eigenen Datei.
+ * Außerhalb des PR-Ereignisses wählt `basisRefWaehlen` den Ref (N-235, wie die Zeilen-Ratsche): Argument, sonst origin/zug bei aktivem Sammelzug und Kopf von zug, sonst origin/main.
  */
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { ohneTestsEintrag, ratscheLuecken } from './mutationsanker.mjs'
@@ -75,13 +76,10 @@ export function basisRefWaehlen(argument, kopf, zugAktiv, git) {
 }
 
 /** `basisRefWaehlen` im Git-Ordner `wurzel`: liest den Schalter tools/zug-aktiv.json und fragt git (Fehler = null). `optionen`: `argument` (Basis-Ref), `kopf` (Standard HEAD). */
-export function basisRefImOrdner(wurzel, optionen = {}) {
+export function basisRefImOrdner(wurzel, optionen) {
   const gitAus = (args) => {
-    try {
-      return git(args, wurzel).trim()
-    } catch {
-      return null
-    }
+    const r = spawnSync('git', args, { cwd: wurzel, encoding: 'utf8', timeout: FRIST_MS, windowsHide: true })
+    return r.error || r.status !== 0 ? null : r.stdout.trim()
   }
   return basisRefWaehlen(optionen.argument, optionen.kopf ?? 'HEAD', leseZugAktiv(join(wurzel, 'tools', 'zug-aktiv.json')), gitAus)
 }
@@ -104,11 +102,12 @@ export const ratscheRot = (ist, eigen, basis) => (basis ? [...ratscheLuecken(ist
 export const basisZeile = (basis) =>
   basis ? 'Ratsche-Basis: main (erster Elternteil des Merge-Commits bzw. origin/main)' : '⚠ WARNUNG Ratsche-Basis: eigene Datei (Basis nicht erreichbar, die Datei im PR gilt als Erlaubnis)'
 
-/** Bestand eines Repo-Ordners: Ist je Liste, eigene Datei, Basis und die roten Zeilen. */
-export function bestandPruefen(wurzel, env = process.env) {
+/** Bestand eines Repo-Ordners: Ist je Liste, eigene Datei, Basis (samt gewähltem Ref und Grund, `basisRefImOrdner`) und die roten Zeilen. `optionen`: `argument` (Basis-Ref), `kopf` (Standard HEAD). */
+export function bestandPruefen(wurzel, env = process.env, optionen = {}) {
   const eigen = JSON.parse(readFileSync(join(wurzel, BEKANNT_PFAD), 'utf8'))
   const ordner = join(wurzel, 'tools', 'mutationen')
   const ist = Object.fromEntries(readdirSync(ordner).filter((n) => n.endsWith('.json')).map((n) => [n, ohneTestsEintrag(readFileSync(join(ordner, n), 'utf8')).length]))
-  const basis = basisImOrdner(wurzel, env)
-  return { eigen, ist, basis, rot: ratscheRot(ist, eigen, basis) }
+  const gewaehlt = basisRefImOrdner(wurzel, optionen)
+  const basis = basisImOrdner(wurzel, env, BEKANNT_PFAD, gewaehlt.ref)
+  return { eigen, ist, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: ratscheRot(ist, eigen, basis) }
 }

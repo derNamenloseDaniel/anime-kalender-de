@@ -2,7 +2,7 @@
 // Erreichbarkeit, Prozessfälle; dazu die echten Paare (alte bauer.md bzw. pruefer.md gegen Kern plus Blätter) in einer
 // Wegwerf-Kopie mit den Mutanten des Prüfers aus Runde 1 (PR 5721). Größen prüft `tools/wissensbaum-pruefen.mjs`.
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -146,6 +146,9 @@ function echtLauf(aendern = () => {}) {
     for (const p of ['tools/wissensbaum', '.claude/agents/bauer.md', '.claude/baum']) cpSync(join(REPO, p), join(w, p), { recursive: true })
     // Blätter des Prüfers und der Wurzel (S4) gehören zu ihren Paaren, sonst zählen sie hier als Waisen.
     for (const d of ['pruefen/pruefer', ...WURZEL_ORDNER]) rmSync(join(w, '.claude/baum', d), { recursive: true, force: true })
+    // Fortsetzungsblätter hängen im echten Baum an einem Index (bauer.md ist voll); das Erhalt-Werkzeug kennt nur den Kern: Index weg, Blatt in der Kopie als Verweis.
+    rmSync(join(w, '.claude/baum/pruefen/testen/INDEX.md'))
+    appendFileSync(join(w, '.claude/agents/bauer.md'), '\nBlätter: T beruehrt-1b (vor dem Push: Chip-Zahl, Nutzertext, Worker, web/src).\n')
     aendern(w)
     return lauf(w, ...ECHT, ...AUSNAHMEN)
   } finally {
@@ -162,7 +165,7 @@ function ersetze(w, pfad, alt, neu) {
 function echtesPaar() {
   const gruen = echtLauf()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 30\/30 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
+  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 31\/31 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
   assert.ok(m, gruen.stdout)
   const ausnahmen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/bauer-ausnahmen.json'), 'utf8'))
   assert.equal(ausnahmen.length, 5, 'drei Sätze aus A4 (PR 5721) und zwei aus Q7b (Prüfliste ohne Sortierpflicht) sind geändert')
@@ -185,7 +188,7 @@ function echtesPaar() {
   assert.match(lehre.stdout, /, Lehre 24\/24, /)
   const ohneZeilen = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', '\nBlätter: ', '\nBlaetter: '))
   assert.equal(ohneZeilen.status, 1, 'alle „Blätter:“-Zeilen entfernt')
-  assert.match(ohneZeilen.stdout, /; Blätter 2\/30 verwiesen;/)
+  assert.match(ohneZeilen.stdout, /; Blätter 2\/31 verwiesen;/)
   const ohneAusloeser = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', 'B runden (nach dem Prüferurteil, vor dem Bericht)', 'B runden'))
   assert.equal(ohneAusloeser.status, 1)
   assert.match(ohneAusloeser.stdout, /^Verweis ohne Auslöser: B runden$/m)
@@ -249,7 +252,7 @@ function wurzelPaar() {
   }
   const gruen = fahre()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 18\/18 verwiesen; Kern \d+ Zeichen$/m)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 19\/19 verwiesen; Kern \d+ Zeichen$/m)
   const fragen = fahre((w) => rmSync(join(w, '.claude/baum/dirigent/fragen.md')))
   assert.equal(fragen.status, 1, 'Blatt fragen gelöscht')
   assert.match(fragen.stdout, /^Verweis ohne Blatt: \.claude\/baum\/dirigent\/fragen\.md$/m)

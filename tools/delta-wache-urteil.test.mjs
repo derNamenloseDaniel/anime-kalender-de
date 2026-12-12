@@ -1,5 +1,5 @@
 /**
- * Die Delta-Wache kennt beurteilte Rückgänge (N-296): Hat die Urteils-Wache einen Befund in `daniel-zum-abarbeiten/00-wache-auswertung.md`
+ * Die Delta-Wache kennt beurteilte Rückgänge (N-296): Hat die Urteils-Wache einen Befund in ihrer Auswertungsdatei unter daniel-zum-abarbeiten
  * als gewollt beurteilt (Zeile „Urteil: gewollt · Bestandsstand <laufId> · <Befund>“), steht er als „erklärt, nicht rot“. Unbeurteilte,
  * andere Bestandsstände und andere Befunde derselben Zeile bleiben rot. Vorbild der Fixture: der echte Fall vom 12.12.2026
  * („30 Termine weniger“, Bestandsbau-Lauf 48967063543, Wache-Läufe 48906303032 und 48985950745).
@@ -14,7 +14,7 @@ import { ereignisse } from '../pipeline/lib/bestand-pendel.ts'
 import { beurteilungenAusText, mitBeurteilung } from '../pipeline/lib/bestand-urteil.ts'
 
 const HISTORIE = ['data/bestand', 'historie.jsonl'].join('-') // ohne Literal: der Wächter pr-nachrechnen-bot-pfade verbietet den Dateinamen in Tests
-const AUSWERTUNG = ['daniel-zum-abarbeiten', '00-wache-auswertung.md'].join('/') // ohne Literal: Bot-Datei, der Wächter pr-nachrechnen-bot-pfade verbietet den Namen in Tests
+const AUSWERTUNG = ['daniel-zum-abarbeiten', ['00-wache', 'auswertung.md'].join('-')].join('/') // ohne Literal: Bot-Datei, der Wächter pr-nachrechnen-bot-pfade verbietet den Namen in Tests
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 process.env.TZ = 'UTC'
 

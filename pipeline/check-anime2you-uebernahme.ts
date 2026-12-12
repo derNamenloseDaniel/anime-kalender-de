@@ -246,6 +246,44 @@ const handMaja = { ...handTermin({ titleId: 2571, platform: 'rtlplus', sender: u
 const mitHand = mitMaja([maja], majaTitel, { vorhanden: [handMaja] })
 pruefe('Handeintrag zu einem der beiden Titel: nur der andere kommt dazu', ids(mitHand).join() === '8373' && mitHand.gezaehlt.schonBelegt === 1, mitHand.gezaehlt)
 
+console.log('\nÜbernahme: ein Band (Vol.) hat einen Eintrag, nicht je Artikel einen (Bocchi the Rock!, Artikel 1072337 und 1076668, N-169)')
+const bocchi = tv(130003, 'Bocchi the Rock!', 2022, 12)
+const bandZeile = (vol: number, alt: string, neu: string, extra: Partial<GespeicherterVorschlag> = {}): GespeicherterVorschlag =>
+  discVon(`Bocchi the Rock! – Vol. ${vol} (Limited Edition mit Sammelschuber)`, { zitat: `Bocchi the Rock! – Vol. ${vol} (Limited Edition mit Sammelschuber) ${alt} ${neu}`, ...extra })
+const bandAlt = bandZeile(1, '20.11.', '04.12.', { datum: '2026-12-04', artikelId: '1072337', veroeffentlicht: '2026-11-20', quelle: 'https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/' })
+const bandNeu = bandZeile(1, '04.12.', '18.12.', { datum: '2026-12-18', artikelId: '1076668', veroeffentlicht: '2026-11-27', quelle: 'https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/' })
+const bandHand = (vol: number, tag: string): Release => ({ ...handTermin({ tag }), slug: `bocchi-the-rock-vol${vol}`, titleId: 130003, name: `Bocchi the Rock! – Vol. ${vol}`, platform: 'disc', sender: undefined, releaseType: 'disc' }) as Release
+const bandLauf = (v: GespeicherterVorschlag[], vorhanden: Release[] = []) => lauf(v, { titel: [bocchi], vorhanden })
+const ohneHand = bandLauf([bandAlt, bandNeu])
+pruefe('zwei Artikel zu Vol. 1 (04.12. älter, 18.12. neuer), kein Handeintrag: ein Termin, der des neuen Artikels', ohneHand.releases.length === 1 && ohneHand.releases[0]!.schedule.firstEpisodeDate === '2026-12-18' && ohneHand.gezaehlt.doppelt === 1, ohneHand.gezaehlt)
+pruefe('die Reihenfolge der Eingabe ändert das nicht (neuer Artikel zuerst gelesen)', bandLauf([bandNeu, bandAlt]).releases.map((x) => x.schedule.firstEpisodeDate).join() === '2026-12-18')
+const mitHandAnderer = bandLauf([bandAlt, bandNeu], [bandHand(1, '2026-09-04')])
+pruefe('ein Handeintrag „Vol. 1“ mit anderem Tag (noch vor der Verschiebung) blockiert nicht: der Tag des neuen Artikels bleibt sichtbar', mitHandAnderer.releases.length === 1 && mitHandAnderer.releases[0]!.schedule.firstEpisodeDate === '2026-12-18', mitHandAnderer.gezaehlt)
+const mitHandGleich = bandLauf([bandAlt, bandNeu], [bandHand(1, '2026-12-18')])
+pruefe('ein Handeintrag „Vol. 1“ am Tag des neuen Artikels: kein Termin, und der ältere Tag (04.12.) rückt nicht an seine Stelle', mitHandGleich.releases.length === 0 && mitHandGleich.gezaehlt.schonBelegt === 1 && mitHandGleich.gezaehlt.doppelt === 1, mitHandGleich.gezaehlt)
+const andererBand = bandLauf([bandZeile(2, '04.12.', '15.01.', { datum: '2027-01-15', artikelId: '1072337', veroeffentlicht: '2026-11-20' }), bandNeu], [bandHand(1, '2026-12-18'), bandHand(3, '2027-02-05')])
+pruefe('Vol. 1 am Hand-Tag, Vol. 2 ohne Handeintrag: Vol. 2 bekommt seinen Termin (15.01.), Vol. 1 nicht', andererBand.releases.length === 1 && andererBand.releases[0]!.schedule.firstEpisodeDate === '2027-01-15', andererBand.gezaehlt)
+const ohneVol = (extra: Partial<GespeicherterVorschlag>) => discVon('Bocchi the Rock!', { artikelId: '1060934', veroeffentlicht: '2026-10-20', datum: '2026-11-06', ...extra })
+const ersterBand = bandLauf([bandNeu, ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!«, das die ersten vier Episoden enthält, erscheint am 6. November 2026.' })])
+pruefe('ältere Meldung ohne Band im Titel, der Satz sagt „Das erste Volume“: derselbe Band wie Vol. 1, der neue Artikel gilt', ersterBand.releases.length === 1 && ersterBand.releases[0]!.schedule.firstEpisodeDate === '2026-12-18' && ersterBand.gezaehlt.doppelt === 1, ersterBand.gezaehlt)
+const volImSatz = bandLauf([bandNeu, ohneVol({ zitat: 'Bocchi the Rock! Vol. 1 erscheint am 6. November 2026.' })])
+pruefe('ältere Meldung, der Satz nennt „Vol. 1“ ohne Zusatz: derselbe Band, nur ein Termin', volImSatz.releases.length === 1 && volImSatz.gezaehlt.doppelt === 1, volImSatz.gezaehlt)
+const zweiBaende = bandLauf([bandNeu, ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!« erscheint am 6. November 2026, das zweite Volume folgt.' })])
+pruefe('der Satz nennt zwei Bände: kein Band geraten, beide Tage bleiben', zweiBaende.releases.length === 2, zweiBaende.gezaehlt)
+const anderesWerk = lauf([bandNeu, { ...bandAlt, titel: 'Hell Mode – Vol. 1', zitat: 'Hell Mode – Vol. 1 (Limited Edition) 20.11. 04.12.' }], { titel: [bocchi, tv(8, 'Hell Mode', 2022, 12)] })
+pruefe('derselbe Band bei zwei Titeln: je Titel ein Termin', anderesWerk.releases.length === 2, anderesWerk.gezaehlt)
+const titelGeht = bandLauf([bandNeu, bandZeile(1, '20.11.', '04.12.', { datum: '2026-12-04', artikelId: '1072337', veroeffentlicht: '2026-11-20', zitat: 'Bocchi the Rock! – Vol. 1 (Limited Edition mit Sammelschuber) 20.11. 04.12. Vol. 2 04.12.' })])
+pruefe('der Band im Titel gilt vor dem Satz (der Satz nennt Vol. 1 und Vol. 2, der Titel Vol. 1)', titelGeht.releases.length === 1 && titelGeht.gezaehlt.doppelt === 1, titelGeht.gezaehlt)
+const dreiWege = lauf(
+  [basis, { ...basis, sender: 'ZDF neo', zitat: basis.zitat }, discVon('Prinzessin Mononoke', { datum: '2026-12-24', zitat: 'Prinzessin Mononoke (Komplettbox) 24.12. Blu-ray' })],
+  { vorhanden: [] },
+)
+pruefe('derselbe Film als Disc und auf zwei Sendern am selben Tag: drei Wege, drei Termine', dreiWege.releases.length === 3 && new Set(dreiWege.releases.map((x) => x.slug)).size === 3, dreiWege.gezaehlt)
+const dbz = tv(813, 'Dragon Ball Z', 1989, 291)
+const filmkollektion = discVon('Dragon Ball Z', { artikelId: '1073232', veroeffentlicht: '2026-11-19', datum: '2027-01-15', zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.' })
+const filmLauf = lauf([filmkollektion], { titel: [dbz] })
+pruefe('„Filmkollektion“ im Zitat ist nicht die Serie: kein Termin an der Serie (ohneTeil)', filmLauf.releases.length === 0 && filmLauf.verluste[0]?.grund === 'ohneTeil', filmLauf.gezaehlt)
+
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)
   process.exit(1)

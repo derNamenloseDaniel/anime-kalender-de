@@ -1,4 +1,4 @@
-import { type PlatformId } from '@shared/types.ts'
+import { type PlatformId } from './types.ts'
 
 /** Macht aus einer globalen Streaming-URL die deutsche Variante. */
 /**

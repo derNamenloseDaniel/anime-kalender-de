@@ -1,24 +1,24 @@
 {
   "stand": {
-    "cache/anilist-katalog": "2026-12-11T04:06:27.873Z",
+    "cache/anilist-katalog": "2026-12-12T04:11:07.973Z",
     "adn-catalog": "2026-12-07T05:30:38.826Z",
-    "adn-news": "2026-12-11T02:02:18.615Z",
-    "adn": "2026-12-11T04:10:36.961Z",
+    "adn-news": "2026-12-12T02:04:29.519Z",
+    "adn": "2026-12-12T04:15:41.380Z",
     "anime-ids": "2026-12-06T04:00:58.290Z",
     "ann-ids": "2026-11-30T13:27:22.897Z",
     "cinestar": "2026-11-30T13:21:52.946Z",
     "cr-katalog-de": "2026-09-09T17:26:33.450Z",
-    "crunchyroll-dub": "2026-12-11T16:01:53.991Z",
-    "crunchyroll-neu": "2026-12-11T22:01:53.364Z",
-    "crunchyroll-series-ids": "2026-12-11T16:01:54.029Z",
-    "crunchyroll-woche": "2026-12-11T22:01:51.798Z",
+    "crunchyroll-dub": "2026-12-12T10:01:43.700Z",
+    "crunchyroll-neu": "2026-12-12T10:01:35.933Z",
+    "crunchyroll-series-ids": "2026-12-12T10:01:43.735Z",
+    "crunchyroll-woche": "2026-12-12T10:01:33.529Z",
     "crunchyroll": "2026-10-21T20:02:22.931Z",
-    "motn-changes": "2026-12-11T04:10:40.215Z",
+    "motn-changes": "2026-12-12T04:15:45.690Z",
     "motn": "2026-11-28T23:58:52.673Z",
     "rtlplus-folgen": "2026-11-30T13:26:17.006Z",
-    "toggo": "2026-12-11T10:51:19.673Z",
-    "tv-programm": "2026-12-11T22:02:12.740Z",
-    "wikipedia-folgen": "2026-12-11T04:11:31.748Z"
+    "toggo": "2026-12-12T10:56:39.393Z",
+    "tv-programm": "2026-12-12T10:02:05.672Z",
+    "wikipedia-folgen": "2026-12-12T04:16:38.579Z"
   },
   "zurueck": []
 }

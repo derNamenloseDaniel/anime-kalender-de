@@ -122,7 +122,7 @@ für `amazon.js` nach; Zugang und Kanal stimmten danach, „🇩🇪 Deutsch" bl
 zeigte es auf die Zehntelsekunde: 19,896 s nach dem Wechsel „✕ kein Deutsch", 0,18 s später
 wieder „Deutsch" mit zwölf Folgen „Deutsch Dialogue Boost" — die Tonspuren von Staffel 3. Der
 **Mitleser** (`amazon-leser.js`) las den Hydration-Block aus dem DOM und stempelte ihn mit der
-neuen Adresse; `hydrationFinger()` (Stand 11.12.2026: entfallen, entfernt mit Commit 141e692d8) enthält den Pfad, also las er bei jedem Wechsel denselben
+neuen Adresse; `hydrationFinger()` (Stand 11.12.2026: entfallen, Commit 141e692d8) enthält den Pfad, also las er bei jedem Wechsel denselben
 alten Block „neu". Seit 4.20.9 liest er den DOM-Block nur auf der geladenen Seite
 (`startPfad`); nach einem Wechsel holt `ausNachgeholterSeite()` die neue Seite, liest den Block aus
 der Antwort und reicht den Quelltext an `amazon.js` weiter — ein Abruf statt zwei.
@@ -157,7 +157,7 @@ Adresse. Beim Laden liest er den Hydration-Block aus dem DOM, nach einem Wechsel
 nachgeholten Seite; die übrigen Abschnitte holt er über die Tokens aus demselben Quelltext.
 Gesendet wird an **einer** Stelle, immer der ganze Zustand (`schnappschuss: true`), und
 `amazon.js` ersetzt seinen Zählstand damit. Gestrichen sind das Mitlesen von Amazons eigenen
-`fetch`/XHR-Anfragen, der gezielte Staffel-Abruf (`holeStaffel`; entfernt mit 141e692d8), der Muster-Rückfall und die
+`fetch`/XHR-Anfragen, der gezielte Staffel-Abruf (`holeStaffel`; entfernt mit Commit 141e692d8, dort gelöscht), der Muster-Rückfall und die
 Wechselerkennung über das erste Token. `amazon-nachladen.test.cjs` prüft das Modell an der
 echten Digimon-Antwort, `amazon.test.cjs` hält fest: eine Sendestelle, ein neuer Zustand je
 Wechsel, keine Hooks auf `fetch`/XHR. Phase 2 räumt die Stellen in `amazon.js` auf, die Angaben
@@ -1845,7 +1845,7 @@ Daniel: „man kann die extension einfach alle staffeln durchgehen und melden la
 
 Seit 4.21.8 prüft sie die angezeigte Staffel, wenn dort etwas offen ist, und geht danach jede
 noch nicht besuchte Staffel im Menü durch (`selbstStaffelnBesucht` [Stand 11.12.2026: entfallen, Commit acf0d1864], Schlüssel über
-`menueSchluessel()` [Stand 11.12.2026: entfallen, entfernt mit Commit acf0d1864], weil Menüeintrag „Staffel 2 (27 Folgen)" und Knopf „Staffel 2" sich
+`menueSchluessel()` [Stand 11.12.2026: entfallen, Commit acf0d1864], weil Menüeintrag „Staffel 2 (27 Folgen)" und Knopf „Staffel 2" sich
 unterscheiden). Ein Lauf ohne neue Meldung macht die Staffel fertig (`selbstStaffelnGeprueft`),
 sonst drehte eine uneinheitliche Randprobe endlos.
 
@@ -1875,7 +1875,7 @@ Konsole — Daniel hielt das stille Ende für ein Hängen.
 - **Der Zuordner liest `staffel` in Netflix' Zählung, sobald die Meldung Netflix' Staffelliste
   trägt** (`ordneMeldungZu`: `anbieter.seq === meldung.staffel`). Bei Titeln, deren Folgen nur
   Nummern als Titel haben, ist das der einzige Weg (Daniel). Bei unklarer eigener Staffel geht
-  deshalb Netflix' Zahl mit — nur zusammen mit der Liste (`netflixStaffelFuerZuordner`; Stand 11.12.2026: entfallen, entfernt mit Commit 255e6cec1), ohne
+  deshalb Netflix' Zahl mit — nur zusammen mit der Liste (`netflixStaffelFuerZuordner`; Stand 11.12.2026: entfallen, Commit 255e6cec1), ohne
   `titelId`.
 - **Der Staffelname aus dem Menü geht mit jeder Meldung hinaus** — in der Notiz („— Netflix:
   Golden Wind") und als `staffelText`. Dabei gemessen: Die Notiz der Einzelmeldung lautete
@@ -1892,7 +1892,7 @@ Staffel mit eigener Kennung. Nachgeladen wird beim Scrollen: Beim ersten Versuch
 Diamond Is Unbreakable und Stone Ocean mit 30 Folgen an, beim zweiten mit langsamem Scrollen alle
 fünf vollständig (26, 48, 39, 39, 38). **Die 30er-Schnitte lagen am Scrollen, nicht an Netflix**
 — meine erste Deutung „bricht bei 30 ab" war falsch und stand kurz so in dieser Datei. Andere
-Antworten mit Folgen waren nur Empfehlungsleisten (`unifiedEntities`, `playbackEntities`; Antwortfelder von Netflix, fremde Schnittstelle; `playbackEntities` im Code nicht gefunden, Stand 12.12.2026).
+Antworten mit Folgen waren nur Empfehlungsleisten (`unifiedEntities`, `playbackEntities`).
 
 Folge für den Durchgang: Die Ansicht liefert alles auf einer Seite, braucht aber vollständiges
 Nachladen je Staffel und einen Durchgang über Gruppen statt über die angezeigte Staffel
@@ -1945,13 +1945,13 @@ Der Staffelname in der Meldung kommt aus dem Menüeintrag mit passender Folgenza
 
 ## Prime-Durchgang: Staffelseiten statt Player (25.09.2026, 4.22.7)
 
-„▶ alle durchgehen" gibt es seit 4.22.7 auch in der Prime-Prüfliste. Prime braucht dafür keinen Player: Die Tonspuren stehen auf der Staffelseite, und der Meldeknopf liest sie selbst. Der Durchgang (`primeSchritt()` in `amazon.js`; entfernt mit 733c3df73, seit 4.23.0 ersetzt durch `primeKoordinieren()` und `frameSchritt()`, siehe unten) klickt den Meldeknopf, sobald er „… melden" anbietet und die Beschriftung 2,5 s stillsteht. Danach lädt er die nächste Staffel als eigene Seite.
+„▶ alle durchgehen" gibt es seit 4.22.7 auch in der Prime-Prüfliste. Prime braucht dafür keinen Player: Die Tonspuren stehen auf der Staffelseite, und der Meldeknopf liest sie selbst. Der Durchgang (`primeSchritt()` in `amazon.js`; seit 4.23.0 ersetzt durch `primeKoordinieren()` und `frameSchritt()`, siehe unten) klickt den Meldeknopf, sobald er „… melden" anbietet und die Beschriftung 2,5 s stillsteht. Danach lädt er die nächste Staffel als eigene Seite.
 
 Die Staffeln stammen aus `seasons` im Quelltext. Gemessen am 25.09.2026 an Naruto (B07VP6VPVR, öffentliche Seite, ein Abruf): neun Einträge, `seasonId` ist die ASIN der Staffelseite, `seasonLink` ist `/gp/video/detail/<ASIN>?ref_=atv_dp_season_select_sN`. Der Leser gibt sie als `gesehen.seite.staffeln[].kennung` weiter. Auf Staffelseiten, die nicht selbst auf der Liste stehen, erscheint der Knopf über `serieBekannt()`.
 
 Suchaufträge überspringt der Durchgang (seit 31.10.2026 nicht mehr, siehe „Durchgang durch Suchaufträge“); welcher Treffer gemeint ist, entscheidet Daniel. Hängt eine Seite eine Minute, wird sie übersprungen. Das Ende steht im Dialog, der Verlauf im Bericht unter `durchgang`. Zwei Fallen, beide im Sandkasten gefunden (`amazon-durchgang.test.cjs`):
 
-- Nach `location.href = …` läuft der Takt auf der alten Seite weiter, bis der Browser sie verlässt. Ohne Sperre (`primeVerlassen`; Stand 11.12.2026: entfallen, entfernt mit Commit 733c3df73) sprang der Durchgang zweimal und ließ eine Staffel aus.
+- Nach `location.href = …` läuft der Takt auf der alten Seite weiter, bis der Browser sie verlässt. Ohne Sperre (`primeVerlassen`; Stand 11.12.2026: entfallen, Commit 733c3df73) sprang der Durchgang zweimal und ließ eine Staffel aus.
 - Die Amazon-Sandkästen stellen die Uhr je `setInterval` um 500 ms vor. Ein zusätzliches Intervall ließ in `amazon-uebersicht.test.cjs` die Zeit doppelt so schnell laufen. Der Durchgang taktet deshalb über eine `setTimeout`-Kette.
 
 
@@ -2591,7 +2591,7 @@ Daniel: „Es war einmal …“ stand nach dem Melden wieder in der Liste. **Urs
 
 ## Prime: gemeldete Suche gilt bis zum Prüfstand, nicht nur zehn Minuten (29.10.2026)
 
-Daniel: „Es war einmal …“ erschien nach einer Meldung zu einer anderen Staffel wieder. **Ursache (aus dem Code belegt, Daniels Browserzustand liegt nicht vor):** Der Worker-Stand (`pruefung-stand.ts`) rechnet mit der Titeladresse einer Meldung und kennt die Suchadresse (`such_url`) nicht; wer einen Treffer findet, meldet unter der Titeladresse, die Suche bleibt im Stand bis zum nächsten Datenbau. Den Suchvermerk deckte nur `akPrimeBruecke` (10 min), die Zählung `gemeldeteSuchen` ist bis 2 h alt. Danach galt die Suche in `istGemeldet` als offen und kam beim nächsten Neuzeichnen (nach der nächsten Meldung) zurück; Titelvermerke gelten dagegen bis zum Prüfstand (`akPrimeAufraeumen`). Der Wächter vom 24.10. prüfte nur die Lücke vor dem Stand (Vermerk 3 min alt) und hatte den Vermerk bei 10 und 30 min als „offen“ festgeschrieben. **Fix:** `akPrimeSuchVermerkGilt` (`prime-such-bruecke.js`): ein Suchvermerk gilt, solange er jünger ist als der Prüfstand (`akVermerkGilt`), im Stand-Zweig und im Briefkasten-Zweig von `istGemeldet`. **Zurückgenommen (29.10.2026):** Der Worker zieht `such_url` seit #2330 im Stand ab (`pruefung-stand-suchen.ts`); `akPrimeSuchVermerkGilt` entfiel (entfernt mit b236af118), Suchen überbrücken wie Titeladressen nur das Cache-Fenster (`akPrimeBruecke`, 10 min), danach entscheidet der Stand allein. Einzige Folge: scheitert der Stand-Abruf, gilt nach 10 min die 2-h-Zählung. **Wächter:** `prime-such-vermerk-luecke.test.cjs` (Vermerk 11/30/59 min mit führendem Stand), `prime-such-bruecke.test.cjs`.
+Daniel: „Es war einmal …“ erschien nach einer Meldung zu einer anderen Staffel wieder. **Ursache (aus dem Code belegt, Daniels Browserzustand liegt nicht vor):** Der Worker-Stand (`pruefung-stand.ts`) rechnet mit der Titeladresse einer Meldung und kennt die Suchadresse (`such_url`) nicht; wer einen Treffer findet, meldet unter der Titeladresse, die Suche bleibt im Stand bis zum nächsten Datenbau. Den Suchvermerk deckte nur `akPrimeBruecke` (10 min), die Zählung `gemeldeteSuchen` ist bis 2 h alt. Danach galt die Suche in `istGemeldet` als offen und kam beim nächsten Neuzeichnen (nach der nächsten Meldung) zurück; Titelvermerke gelten dagegen bis zum Prüfstand (`akPrimeAufraeumen`). Der Wächter vom 24.10. prüfte nur die Lücke vor dem Stand (Vermerk 3 min alt) und hatte den Vermerk bei 10 und 30 min als „offen“ festgeschrieben. **Fix:** `akPrimeSuchVermerkGilt` (`prime-such-bruecke.js`): ein Suchvermerk gilt, solange er jünger ist als der Prüfstand (`akVermerkGilt`), im Stand-Zweig und im Briefkasten-Zweig von `istGemeldet`. **Zurückgenommen (29.10.2026):** Der Worker zieht `such_url` seit #2330 im Stand ab (`pruefung-stand-suchen.ts`); `akPrimeSuchVermerkGilt` entfiel, Suchen überbrücken wie Titeladressen nur das Cache-Fenster (`akPrimeBruecke`, 10 min), danach entscheidet der Stand allein. Einzige Folge: scheitert der Stand-Abruf, gilt nach 10 min die 2-h-Zählung. **Wächter:** `prime-such-vermerk-luecke.test.cjs` (Vermerk 11/30/59 min mit führendem Stand), `prime-such-bruecke.test.cjs`.
 
 ## Disney+: „nichts da?“ kam nach jedem Bau zurück (4.32.5, 24.10.2026)
 
@@ -2625,9 +2625,9 @@ Daniel (Prime, 23:27 „Vom Landei zum Schwertheiligen“ Staffel 2; 23:29/23:32
 Nur die Erweiterung ändert sich; Worker und D1-Schema bleiben. Neue Dateien: `extension/prime-durchgang-suche.js` (reine Rechnung auf dem Lauf-Objekt), `extension/prime-treffer-kopf.js`.
 
 - **Staffeln einer ASIN (Miraculous):** Das Dropdown führt 24 Staffeln plus „Tagebuch Besonders“ und „Besonders“ unter B0B6HHFR44. Der Plan hielt nur Kennungen und verwarf jede zweite Staffel derselben ASIN. Ein Planeintrag ist jetzt die Kennung (erste Staffel dieser ASIN) oder `<Kennung><Query des seasonLink>` (`?ref_=atv_dp_season_select_sN`); `amazon-leser.js` reicht dafür `link` durch, `frameFertig` zusätzlich `gewaehlt`. Das ist dieselbe Unterscheidung, mit der der Leser Sammel-Kennungen (JoJo) pro Seite trennt (`staffelAusAdresse`). **Nicht gemessen:** Wie die echte Miraculous-Seite die 26 Einträge benennt, wurde von hier aus nicht abgerufen; die Fixture im Test (`amazon-durchgang.test.cjs`) ist nach dem Aufbau der Zexal-Fixture und Daniels Beschreibung gebaut. Zeigt der Durchgang bei Miraculous weniger als 26 Seiten, nennt das Tagebuch des Berichts (`durchgang-plan`) die gefundenen Einträge. Von Hand geöffnete Seiten melden weiter nur die gezeigte Staffel; ein „Alle Staffeln dieser Seite“ ohne Durchgang gibt es nicht.
-- **Suchaufträge:** Sind die Titel der Liste durch, öffnet der Lauf die Suchseite als Frame (mit dem deutschen `suchbegriff`). Der Such-Frame liest die Karten (`suchTreffer`, `beurteileTreffer`) und meldet dem Lauf seine **genauen** Treffer plus die von Daniel bestätigte Auswahl (`akPrimeSucheUrteil`; Stand 11.12.2026: entfallen, entfernt mit Commit 566991de2; frühestens nach 3 s, bei nicht gelesener Liste Fehlschlag nach 25 s). Der Lauf besucht jeden Treffer wie einen Titel samt Staffeln, **einen Frame zugleich**, weil der Auftrag (`suchauftragMerken`, mit `zielAsin`) nur einmal im Tab-Speicher liegt. Nur „ähnliche“ Treffer oder keiner: nichts wird besucht oder als „nicht bei Prime“ gemeldet, der Auftrag steht benannt auf der Liste „offen (Fehler beim Melden)“ im Schluss. Welcher Treffer zum Titel gehört, entscheidet weiter der Abgleich und der Meldeknopf der Zielseite. **Grenze:** Dass ein Suchauftrag erst nach allen Staffeln geschlossen wird, kann der Worker nicht abbilden (die Erwartung kennt Kennungen, keine Staffeln); schließt der Worker den Auftrag nach der ersten Meldung, laufen die übrigen Staffeln im selben Lauf trotzdem weiter, weil der Lauf seinen Plan führt und nicht `istGemeldet`.
+- **Suchaufträge:** Sind die Titel der Liste durch, öffnet der Lauf die Suchseite als Frame (mit dem deutschen `suchbegriff`). Der Such-Frame liest die Karten (`suchTreffer`, `beurteileTreffer`) und meldet dem Lauf seine **genauen** Treffer plus die von Daniel bestätigte Auswahl (`akPrimeSucheUrteil`; Stand 11.12.2026: entfallen, Commit 566991de2; frühestens nach 3 s, bei nicht gelesener Liste Fehlschlag nach 25 s). Der Lauf besucht jeden Treffer wie einen Titel samt Staffeln, **einen Frame zugleich**, weil der Auftrag (`suchauftragMerken`, mit `zielAsin`) nur einmal im Tab-Speicher liegt. Nur „ähnliche“ Treffer oder keiner: nichts wird besucht oder als „nicht bei Prime“ gemeldet, der Auftrag steht benannt auf der Liste „offen (Fehler beim Melden)“ im Schluss. Welcher Treffer zum Titel gehört, entscheidet weiter der Abgleich und der Meldeknopf der Zielseite. **Grenze:** Dass ein Suchauftrag erst nach allen Staffeln geschlossen wird, kann der Worker nicht abbilden (die Erwartung kennt Kennungen, keine Staffeln); schließt der Worker den Auftrag nach der ersten Meldung, laufen die übrigen Staffeln im selben Lauf trotzdem weiter, weil der Lauf seinen Plan führt und nicht `istGemeldet`.
 - **Übersicht der Suchseite:** Die Kästen sind vorbefüllt (auch bei „ähnlich“) und dienen als Ausschluss, darüber steht „Alles angehakt – nimm ab, was nicht zum Titel gehört.“ Die Jahreswarnung („Diese Seite ist von …“) entfällt auf Seiten der bestätigten Auswahl (Ribbit: deutsche Fassung 2020, Film von 2014).
-- **Runde 1 des Prüfers (31.10.2026):** Der Such-Frame hat eigenen Takt und Zustand (`SUCHE_IM_FRAME`, `sucheFrame`; Stand 11.12.2026: `sucheFrame` entfallen, entfernt mit Commit 566991de2; vor dem Warten auf die Kennung angemeldet): Auf `/s` gibt es nie eine Kennung, das Skript wartet dort bis zu fünf Minuten, und ein Takt am Skriptende wurde nie erreicht. `amazon-durchgang-takt.test.cjs` lädt das ganze Skript auf `/s` und belegt Takt und Antwort. `akPrimePlanEintraege` meldet jeden Eintrag, der nicht in den Plan kommt (keine Kennung, kein Link, gleicher Link), mit Grund in der Plan-Spur und als Warnzeile auf der Handliste („Name · Dropdown: N von M Einträgen nicht unterscheidbar“). Eine gti geht ohne Query in `akPrimeFrameAdresse` und `gtiMerken`; die Handliste nennt den Namen auch bei einer fehlgeschlagenen Suche.
+- **Runde 1 des Prüfers (31.10.2026):** Der Such-Frame hat eigenen Takt und Zustand (`SUCHE_IM_FRAME`, `sucheFrame`; Stand 11.12.2026: `sucheFrame` entfallen, Commit 566991de2; vor dem Warten auf die Kennung angemeldet): Auf `/s` gibt es nie eine Kennung, das Skript wartet dort bis zu fünf Minuten, und ein Takt am Skriptende wurde nie erreicht. `amazon-durchgang-takt.test.cjs` lädt das ganze Skript auf `/s` und belegt Takt und Antwort. `akPrimePlanEintraege` meldet jeden Eintrag, der nicht in den Plan kommt (keine Kennung, kein Link, gleicher Link), mit Grund in der Plan-Spur und als Warnzeile auf der Handliste („Name · Dropdown: N von M Einträgen nicht unterscheidbar“). Eine gti geht ohne Query in `akPrimeFrameAdresse` und `gtiMerken`; die Handliste nennt den Namen auch bei einer fehlgeschlagenen Suche.
 - **Frame-Tagebuch:** Scheitert ein Frame, trägt die Antwort seine letzten acht Knopftexte mit Millisekunden seit Seitenstart (`tagebuch`), die Spur `durchgang-seite` im Bericht zeigt sie.
 
 ## Suchaufträge sind nur noch eine Auswahl (20.11.2026)
@@ -2686,7 +2686,7 @@ Miraculous Staffel 20/21 (`B0C94H534K`, `B0CKBMLDTL`; Meldungen 25028/25029, 17:
 
 ## Folgen-Reiter mit `+` im Token blieben leer (Dragon Quest Dai, 75 von 99; 01.11.2026)
 
-Ursache (gemessen in Edge, 01.11.): `abschnittHolen` setzte den Abschnitts-Token roh in das `widgets`-JSON. Amazon dekodiert den Token ein zweites Mal, ein `+` wurde zum Leerzeichen, die Antwort kam mit 200 und ohne `episodeList` (`MinorDegradation`, Fehlerkennung aus Amazons Antwort, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026). Die Seite schickt den Token selbst kodiert. Klasse: jeder Abschnitts-Token mit `+` (vermutlich auch `/`), zufällig über alle Serien mit Reitern verteilt. Fix: `widgetToken: encodeURIComponent(token)`.
+Ursache (gemessen in Edge, 01.11.): `abschnittHolen` setzte den Abschnitts-Token roh in das `widgets`-JSON. Amazon dekodiert den Token ein zweites Mal, ein `+` wurde zum Leerzeichen, die Antwort kam mit 200 und ohne `episodeList` (`MinorDegradation`). Die Seite schickt den Token selbst kodiert. Klasse: jeder Abschnitts-Token mit `+` (vermutlich auch `/`), zufällig über alle Serien mit Reitern verteilt. Fix: `widgetToken: encodeURIComponent(token)`.
 Test `extension/amazon-viele-abschnitte.test.cjs`: Der vierte Token enthält `+`, `/` und `=`, die Attrappe dekodiert wie Amazon doppelt; die Variante „roh“ macht 15 Zusicherungen rot. Ein leerer Abschnitt steht im Knopf („… fehlen noch (1 Reiter nicht lesbar)“).
 Warum nicht früher gefangen: #1941 und die Tests nutzten Tokens aus reinen Buchstaben, die Attrappe dekodierte nur einmal; das Verhalten zeigt sich erst bei Zeichen, die Kodieren und Dekodieren ändern. Lehre: Attrappen für Fremdschnittstellen bilden deren Dekodierung nach und nehmen Testdaten mit Sonderzeichen.
 

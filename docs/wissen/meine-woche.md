@@ -1,6 +1,6 @@
 # „Meine Woche" — Konzept (08.10.2026)
 
-**Stand (04.12.2026): Konzept und Prototyp, nicht ausgeliefert.** Der Prototyp (`web/src/lib/meine-woche.ts`, `web/src/components/kalender/MeineWoche.tsx`, Commit `909ec0cbfb`, #496) wurde am 09.10.2026 mit Commit `2e62863fec` (#546) gelöscht, also entfernt; auf `origin/zug` gibt es weder diese Dateien noch einen Treffer auf `meineWoche`, `meinePlattformen` oder `MeineWoche` in `web/src` und `worker/src`. Die Pfade unten sind der Stand des Entwurfs, kein heutiger Code; den Prototyp findet man in der Git-Historie (`git show 909ec0cbfb`).
+**Stand (04.12.2026): Konzept und Prototyp, nicht ausgeliefert.** Der Prototyp (`web/src/lib/meine-woche.ts`, `web/src/components/kalender/MeineWoche.tsx`, Commit `909ec0cbfb`, #496) wurde am 09.10.2026 mit Commit `2e62863fec` (#546) gelöscht; auf `origin/zug` gibt es weder diese Dateien noch einen Treffer auf `meineWoche`, `meinePlattformen` oder `MeineWoche` in `web/src` und `worker/src`. Die Pfade unten sind der Stand des Entwurfs, kein heutiger Code; den Prototyp findet man in der Git-Historie (`git show 909ec0cbfb`).
 
 **Kernidee:** Die Seite kennt heute alle deutschen Termine; der Besucher will nur seine. „Meine Woche" ist
 dieselbe Wochenansicht, gefiltert auf das, was er gemerkt hat (★) und auf die Anbieter, die er bezahlt — mit
@@ -28,7 +28,7 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
 2. **Merken:** Stern an Karte oder im Panel — wie heute. Jeder Stern macht „Meine Woche" voller; die Zahl
    im Kopf („5 Termine deiner 7 Favoriten") gibt Rückmeldung.
 3. **Plattformen wählen:** Chips „Meine Plattformen" (Crunchyroll, Netflix, …, TV). Nichts gewählt = alle.
-   Wahl bleibt im Browser (`meinePlattformen`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, entfernt mit Commit 2e62863fe), geht nie in die Adresse, nie an den Worker.
+   Wahl bleibt im Browser (`meinePlattformen`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe), geht nie in die Adresse, nie an den Worker.
 4. **Woche lesen:** Je Tag die eigenen Termine als Zeile (Cover, Titel, „Anbieter · Folge 4/12 · ≈ 10:00",
    Knopf „Ansehen ↗" zum Anbieter aus `release.platformUrl`). Darunter „Diese Woche nur auf abgewählten
    Anbietern: …" und „Gerade ruhig · n" mit dem nächsten Termin je Favorit — niemand glaubt, die Seite hätte
@@ -36,7 +36,7 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
 5. **Mitnehmen:** „Nichts verpassen": (a) Kalenderdatei nur mit den eigenen Titeln, im Browser gebaut,
    acht Wochen voraus, mit Wecker (`shared/ics.ts`, `erinnerung: true`); (b) Kalender-Abo, das sich selbst
    aktualisiert — der vorhandene Favoriten-Feed des Workers (`#/abo`); (c) Push am Tag der Folge (`#/abo`).
-6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, entfernt mit Commit 2e62863fe); der nächste Besuch startet
+6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe); der nächste Besuch startet
    dort. Push und Newsletter-Links führen schon heute auf `#/woche?fav=1`, künftig direkt in „Meine Woche".
 
 ## Datenmodell
@@ -47,8 +47,8 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 |---|---|---|
 | `favorites` | `number[]` (ak-Kennungen) | nein |
 | `favorites:seit`, `gesehenBis`, `hidden` | wie bisher | nein |
-| `meinePlattformen` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, entfernt mit Commit 2e62863fe) | `PlatformId[]`, leer = alle | **ja** |
-| `meineWoche` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, entfernt mit Commit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
+| `meinePlattformen` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `PlatformId[]`, leer = alle | **ja** |
+| `meineWoche` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 
 Die Rechnung ist eine reine Funktion `meineWoche(events, favoriten, plattformen, anker, namen)` in
 `web/src/lib/meine-woche.ts` (gelöscht mit #546): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
@@ -78,7 +78,7 @@ Newsletter) — eine Zeile, kein neues Schema.
   → Zeile weg; ein toter Endpunkt (410) wird beim nächsten Versand gelöscht, ein Abo ohne Erneuerung (die Seite meldet
   sich bei jedem Start) nach 90 Tagen vom täglichen Löschlauf. Höchstens 350 Abos (B4, 24.10.2026), darüber 507 `push_voll` (503 fängt `dienstFetch` als Ausfall ab). Kein Tracking: Die Push-Nachricht
   trägt keine Nutzlast, der Service Worker holt den Text beim Worker ab; keine Öffnungsrate, kein Pixel.
-- **PWA-Erinnerung ohne Server** (Konzept, nicht gebaut; `showTrigger`: Browser-API, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026): `Notification Triggers`/`showTrigger` sind in
+- **PWA-Erinnerung ohne Server** (Konzept, nicht gebaut): `Notification Triggers`/`showTrigger` sind in
   Chrome nie aus dem Origin-Trial gekommen; eine lokale Erinnerung ohne Push gibt es im Web nicht
   verlässlich. Bleibt: Push (vorhanden) oder Kalender-Wecker (ICS `VALARM`, vorhanden).
 - **E-Mail-Erinnerung am Tag der Folge ohne neue Infrastruktur:** geht heute schon — Newsletter „täglich"
@@ -141,7 +141,7 @@ Stand 10.12.2026: Prototyp gelöscht; „dieser Zweig“ meint den Entwurfszweig
   `KalenderBereich.tsx`, Texte `mw.*` in `i18n-kalender.ts`.
 - Screenshots (Playwright aus `dist/`, ohne Server): `docs/meine-woche-{an,leer,aus}-{hell,dunkel}.png`,
   Handy `docs/meine-woche-{an,leer}-handy-{hell,dunkel}.png`. Messung: Überbreite 0, Konsolenfehler 0.
-- Ohne Vorschau: `KalenderBereich` zeichnet exakt wie vorher (ein `useVorschau` (entfernt mit den Vorschau-Schaltern, siehe oben), ein `useSyncExternalStore`
+- Ohne Vorschau: `KalenderBereich` zeichnet exakt wie vorher (ein `useVorschau`, ein `useSyncExternalStore`
   mehr, kein zusätzlicher Abruf).
 
 **Stand 09.10.2026 (Daniel):** zurückgestellt, nicht auf die Webseite. Am 16.10.2026 erneut vorstellen (Mockup `daniel-zum-abarbeiten/mockups/meine-woche.html`), dann entscheiden, ob wir es nehmen. Die Idee ist interessant.

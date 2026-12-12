@@ -65,9 +65,25 @@
     }
   },
   "tests": {
+    "tools/akroot-schreibziel-2.test.mjs": {
+      "ort": "nachts",
+      "grund": "Hälfte 2 von 2 (Teilung: tools/pruefungen-teilen.mjs); Selbsttests und Sonde laufen in akroot-schreibziel.test.mjs, hier nur die zweite Hälfte der Prüfungen mit Kulisse (152 s lokal)",
+      "beleg": "Zeile 1-5: ruft pruefeHaelfte(2) aus akroot-schreibziel.test.mjs; gleiche Spur wie der erste Eintrag: liest echte data/ankuendigungen.yaml, dub-confirmed.yaml, prime-zugeordnet.json, anbieter-staffeln.json, anbieter-vorschlaege.json, amazon-gti-belegt.json, verweise-entfernt.json, das Roh-Archiv anisearch-raw",
+      "liest": [
+        "data/dub-confirmed.yaml",
+        "data/belege-entfernt.yaml",
+        "data/prime-zugeordnet.json",
+        "data/anbieter-staffeln.json",
+        "data/anbieter-vorschlaege.json",
+        "data/amazon-gti-belegt.json",
+        "data/verweise-entfernt.json",
+        "data/ankuendigungen.yaml",
+        "data/curated/"
+      ]
+    },
     "tools/akroot-schreibziel.test.mjs": {
       "ort": "nachts",
-      "grund": "249 s, führt jede check-*.ts mit Kulisse ein zweites Mal aus (check:logic fährt sie schon); 1 Fund in 5 Tagen (16.11.)",
+      "grund": "Hälfte 1 von 2 (Teilung: tools/pruefungen-teilen.mjs), 116 s lokal mit Selbsttests und Sonde; vorher 249 s, führt jede check-*.ts mit Kulisse ein zweites Mal aus (check:logic fährt sie schon); 1 Fund in 5 Tagen (16.11.)",
       "beleg": "Z. 197-210: startet die Prüfungen ohne AK_ROOT und verlangt, dass der Repo-Baum unverändert bleibt; Spur: liest echte data/ankuendigungen.yaml, dub-confirmed.yaml, prime-zugeordnet.json, anbieter-staffeln.json, anbieter-vorschlaege.json, amazon-gti-belegt.json, verweise-entfernt.json, das Roh-Archiv anisearch-raw: ein Datenstand, der einen Schreiber auslöst, macht ihn rot",
       "liest": [
         "data/dub-confirmed.yaml",

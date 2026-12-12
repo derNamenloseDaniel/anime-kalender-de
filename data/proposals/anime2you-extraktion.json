@@ -3406,6 +3406,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1084024": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "grund": "Abo-Bundle-Preise, kein Anime-Titel-Bezug"
+    },
     "1084039": {
       "am": "2026-12-11",
       "vorschlaege": 1
@@ -3413,6 +3418,10 @@
     "1084050": {
       "am": "2026-12-11",
       "vorschlaege": 1
+    },
+    "1084067": {
+      "am": "2026-12-12",
+      "vorschlaege": 14
     },
     "1084087": {
       "am": "2026-12-11",

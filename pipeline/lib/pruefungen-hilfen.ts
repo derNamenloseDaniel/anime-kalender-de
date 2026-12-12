@@ -12,6 +12,14 @@ export interface PruefTitelStaffel {
   format?: string
 }
 
+/** Ein Titel der Prüfliste (`ladePruefTitel`), wie der Abholer ihn braucht. */
+export interface ListenTitel extends PruefTitelStaffel {
+  titleRomaji?: string
+  /** Die Reihe, zu der der Titel gehört — der Bau rechnet sie aus den AniList-Relationen aus. */
+  franchiseId?: number
+  streams?: Array<{ platform: string; url: string; seite?: string }>
+}
+
 export interface Pruefung {
   id: number
   plattform: string

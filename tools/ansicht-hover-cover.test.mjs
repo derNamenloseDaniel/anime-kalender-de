@@ -9,6 +9,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 import { sperreNetz } from './netz-sperre.mjs'
+import { VERSUCHE } from './zeit-wiederholung.mjs'
 import { VERGLEICHS_WORKER, bereinigteDauer, messeVorschau, hoverCoverAbweichungen } from './ansicht-hover-cover.mjs'
 
 const FRIST = 150
@@ -125,9 +126,17 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
 
     // Worker fällt aus (Skriptfehler): keine Verspätung, kein Abzug, die Blockade bleibt rot.
     // Der Fehler beendet das Warten sofort, nicht erst nach der Ausweichfrist von 1500 ms.
-    const start = Date.now() // uhr-echt: misst, dass ein Worker-Fehler das Warten sofort beendet (Wanduhr, keine feste Zeit möglich)
-    const ohneWorker = await miss(seite, FRIST, 800, '}{')
-    assert.ok(Date.now() - start < 1800, `Worker-Fehler beendet das Warten: ${Date.now() - start} ms`) // uhr-echt: Dauer des Wartens im echten Browser
+    // Einzelmessung der Wanduhr gegen eine feste Grenze: unter CI-Last bis zu VERSUCHE Versuche (Lehre N-150). Ein Fehler, der das Warten
+    // wirklich nicht beendet, dauert in jedem Versuch über 1800 ms (Ausweichfrist 1500 ms) und bleibt rot.
+    let ohneWorker
+    const dauern = []
+    for (let nr = 0; nr < VERSUCHE; nr++) {
+      const start = Date.now() // uhr-echt: misst, dass ein Worker-Fehler das Warten sofort beendet (Wanduhr, keine feste Zeit möglich)
+      ohneWorker = await miss(seite, FRIST, 800, '}{')
+      dauern.push(Date.now() - start) // uhr-echt: Dauer des Wartens im echten Browser
+      if (dauern[nr] < 1800) break
+    }
+    assert.ok(dauern[dauern.length - 1] < 1800, `Worker-Fehler beendet das Warten: ${dauern.join(', ')} ms`)
     assert.equal(ohneWorker.verspaetung, undefined, 'ohne Worker keine Verspätung')
     assert.equal(zuSpaet(urteil(ohneWorker)).length, 1, 'ohne Worker Blockade rot')
 

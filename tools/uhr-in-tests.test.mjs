@@ -36,9 +36,9 @@ function baum(name, dateien, ungetrackt = {}) {
   return wurzel
 }
 
-const grenzen = (n, indirekt = 99, vorgabe = 99, laufzeit = 99) => {
-  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}-${laufzeit}.json`)
-  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe, erlaubtLaufzeit: laufzeit }))
+const grenzen = (n, indirekt = 99, vorgabe = 99, laufzeit = 99, pipeline = 99) => {
+  const datei = join(ordner, `grenzen-${n}-${indirekt}-${vorgabe}-${laufzeit}-${pipeline}.json`)
+  writeFileSync(datei, JSON.stringify({ erlaubt: n, erlaubtIndirekt: indirekt, erlaubtVorgabe: vorgabe, erlaubtLaufzeit: laufzeit, erlaubtPipeline: pipeline }))
   return datei
 }
 
@@ -413,6 +413,55 @@ try {
   assert.equal(JSON.parse(readFileSync(laufDatei, 'utf8')).erlaubtLaufzeit, 3, '--festschreiben senkt die Laufzeit-Grenze auf den Bestand')
   assert.equal(lauf(baum('laufzeit', { ...laufBaum, 'g.test.ts': 'performance.now()\n' }), laufDatei, '--festschreiben').status, 1, '--festschreiben erhöht die Laufzeit-Grenze nie')
   assert.equal(JSON.parse(readFileSync(laufDatei, 'utf8')).erlaubtLaufzeit, 3)
+
+  // Uhr-Vorgabe in der Pipeline (12.12.2026, PR 6583): Aufrufe aus Nicht-Test-Quellen unter pipeline/ ohne das Uhr-Argument einer exportierten
+  // Funktion aus web/src/ oder shared/. Zwei Glieder je Rolle: Funktion mit/ohne Vorgabe (exportiert/nicht), Aufruf mit/ohne Uhr.
+  const pipelineBaum = {
+    'web/src/lib/zeit.ts':
+      'export function stand(x: number, jetzt: Date = new Date()) { return x + +jetzt }\n' +
+      'export const alter = (jetzt = Date.now()) => jetzt\n' +
+      'export function ohneVorgabe(x: number, jetzt: Date) { return x + +jetzt }\n' +
+      'function intern(jetzt = new Date()) { return jetzt }\n' +
+      'export const nutzt = () => intern()\n' +
+      'export const spaet = function (jetzt = new Date()) { return jetzt }\n',
+    'shared/s.ts': 'export function schluss(a: number, jetzt = new Date()) { return a + +jetzt }\n',
+    'pipeline/bau.ts':
+      "const JETZT = new Date('2026-10-10T12:00:00Z')\n" +
+      'stand(1)\n' + // 2: Treffer
+      'stand(1, JETZT)\n' + // 3: Uhr gereicht
+      'alter()\n' + // 4: Treffer
+      'alter(5)\n' + // 5: Uhr gereicht
+      'ohneVorgabe(1)\n' + // 6: Funktion ohne Vorgabe
+      'intern()\n' + // 7: nicht exportiert
+      'x.schluss(1)\n' + // 8: Treffer (Methodenform, shared/)
+      'schluss(1, JETZT)\n' + // 9: Uhr gereicht
+      'spaet()\n', // 10: Treffer (Funktionsausdruck)
+    'pipeline/ausnahme.ts': 'stand(1) // uhr-echt: Bestandsprüfung gegen den echten Tag\n',
+    'web/src/lib/andere.ts': 'stand(1)\n',
+  }
+  const pipelineLauf = (pipelineGrenze, ...optionen) => lauf(baum(`pipeline${zaehler++}`, pipelineBaum), grenzen(99, 99, 99, 99, pipelineGrenze), ...optionen)
+  assert.equal(pipelineLauf(4).status, 0, 'vier Treffer genau an der Grenze grün')
+  const pipelineRot = pipelineLauf(3)
+  assert.equal(pipelineRot.status, 1, 'ein Treffer über der Grenze rot')
+  assert.match(pipelineRot.stderr, /pipeline\/.*4 statt höchstens 3/s, 'Meldung nennt die Pipeline-Grenze')
+  assert.deepEqual(pipelineLauf(4, '--liste').stdout.split('\n').filter(Boolean), ['pipeline/bau.ts:2', 'pipeline/bau.ts:4', 'pipeline/bau.ts:8', 'pipeline/bau.ts:10'], '--liste nennt genau die Aufrufe ohne Uhr; gereichte, ausgenommene und web-Aufrufe zählen nicht')
+  // Definiert pipeline/ denselben Namen noch einmal ohne Vorgabe, ist der Name nicht zuzuordnen (wie bei Tests): kein Treffer.
+  const zweideutig = { ...pipelineBaum, 'pipeline/lokal.ts': 'function stand(x: number) { return x }\nstand(1)\n' }
+  assert.deepEqual(lauf(baum(`pipeline${zaehler++}`, zweideutig), grenzen(99), '--liste').stdout.split('\n').filter(Boolean), ['pipeline/bau.ts:4', 'pipeline/bau.ts:8', 'pipeline/bau.ts:10'], 'zweideutiger Name zählt nicht, die übrigen schon')
+  const ohnePipeline = join(ordner, 'ohne-pipeline.json')
+  writeFileSync(ohnePipeline, JSON.stringify({ erlaubt: 5, erlaubtIndirekt: 5, erlaubtVorgabe: 5, erlaubtLaufzeit: 5 }))
+  const pipelineFehlt = lauf(baum(`pipeline${zaehler++}`, pipelineBaum), ohnePipeline)
+  assert.equal(pipelineFehlt.status, 1, 'ohne erlaubtPipeline: rot statt stillschweigend ungeprüft')
+  assert.match(pipelineFehlt.stderr, /erlaubtPipeline/)
+  const pipelineDatei = grenzen(5, 5, 5, 5, 9)
+  assert.equal(lauf(baum(`pipeline${zaehler++}`, pipelineBaum), pipelineDatei, '--festschreiben').status, 0)
+  assert.equal(JSON.parse(readFileSync(pipelineDatei, 'utf8')).erlaubtPipeline, 4, '--festschreiben senkt die Pipeline-Grenze auf den Bestand')
+  assert.equal(lauf(baum(`pipeline${zaehler++}`, { ...pipelineBaum, 'pipeline/neu.ts': 'alter()\n' }), pipelineDatei, '--festschreiben').status, 1, '--festschreiben erhöht die Pipeline-Grenze nie')
+  assert.equal(JSON.parse(readFileSync(pipelineDatei, 'utf8')).erlaubtPipeline, 4)
+  // Eine Prüfung aus der check:logic-Liste ist eine Testdatei: sie zählt unter erlaubtVorgabe, nicht doppelt unter erlaubtPipeline.
+  const inListe = { ...pipelineBaum, 'pipeline/check-x.ts': 'stand(1)\n', 'tools/check-logic-liste.txt': 'pipeline/check-x.ts\n' }
+  assert.equal(lauf(baum(`pipeline${zaehler++}`, inListe), grenzen(99, 99, 99, 99, 4)).status, 0, 'Listen-Prüfung zählt nicht unter Pipeline')
+  assert.equal(lauf(baum(`pipeline${zaehler++}`, inListe), grenzen(99, 99, 0, 99, 4)).status, 1, 'sondern unter Vorgabe')
 
   // Der Wächter in tools/commit-data.sh (läuft auf main): Zeilenpaar „festschreiben → hinzu“.
   const zeilen = readFileSync(join(tools, 'commit-data.sh'), 'utf8').split('\n').map((z) => z.trim())

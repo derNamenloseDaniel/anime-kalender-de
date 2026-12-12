@@ -3,7 +3,7 @@
  * benennt ein Umbau sie um, bleibt der Name in der Doku stehen. `tools/wissen-pfade.mjs` prüft Pfade, `tools/wissen-namen.mjs`
  * nur Name-in-Datei-Sätze, `tools/wissen-zeilen.mjs` Zeilenbelege. Dieser Wächter prüft den Namen allein:
  *
- *   Ein Backtick-Ausdruck, der ein Code-Bezeichner ist (camelCase wie `folgeNachTakt` oder PascalCase wie `MeineWoche`, mindestens
+ *   Ein Backtick-Ausdruck, der ein Code-Bezeichner ist (camelCase wie `fooBarBaz` oder PascalCase wie `FooBarBaz`, mindestens
  *   6 Zeichen, nur Buchstaben und Ziffern, höchstens ein angehängtes `()`; kein Pfad, kein Leerzeichen, kein Punkt), und der
  *   als ganzes Wort in keiner versionierten Code-Datei (ts, tsx, js, mjs, cjs, sh unter pipeline/, shared/, web/src/, worker/src/,
  *   tools/, extension/) vorkommt, ist ein Fund.

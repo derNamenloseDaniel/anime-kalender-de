@@ -86,6 +86,8 @@
   sources:
     - https://www.anime2you.de/news/1045378/my-happy-marriage-specials-netflix-termin/
     - https://www.anime2you.de/news/1052708/netflix-anime-neu-im-oktober-2026/
+    # 10.12.2026: Artikel 1066144 (01.11.) nennt dieselben drei Folgen als „Folge 14 bis 16 der zweiten Staffel“ (Staffel 2 hat 13, das AniList-Special 190054 drei), Deutsch/Japanisch (UT); der Bau las „Special-Episoden“ als unklare Staffel.
+    - https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/
 
 # **Rooster Fighter — Netflix, 10.10.2026, alle 12 Folgen, deutsch.** Der Netflix-Oktoberartikel 1052708 (inzwischen aus dem Abruf von
 # anime2you.json gefallen) nennt „Episoden: 12 (komplett) · Sprache: Deutsch, Japanisch (UT)“, Artikel 1059441 „seit heute alle zwölf Episoden

@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import { parse } from 'yaml'
 import { KONTO_MS, neuesKonto } from './gh-ratelimit.mjs'
+import { INHABER } from './abnahme-freigabe.mjs'
 import { entscheide, main } from './pr-pruefer-neustart.mjs'
 
 const fehler = []
@@ -31,7 +32,13 @@ gleich('Basisfall: Nachtrag des Inhabers', los({}), true)
 gleich('**Nachtrag', los({ body: '**Nachtrag zwei' }), true)
 gleich('# Nachbesserung', los({ body: '# Nachbesserung R2' }), true)
 gleich('Nachtrag klein, führender Leerraum', los({ body: '  nachtrag drei' }), true)
-gleich('Abnahme des Dirigenten', los({ body: '## Nachtrag (Abnahme Dirigent)\nok' }), false)
+const ABN = { kommentarLogin: INHABER, assoziation: 'OWNER' }
+gleich('Abnahme des Dirigenten (Kopfzeile ohne Kopf-sha)', los({ ...ABN, body: '## Nachtrag (Abnahme Dirigent)\nok' }), false)
+gleich('Abnahme des Dirigenten mit Kopf-sha', los({ ...ABN, body: '## Nachtrag (Abnahme Dirigent) — Kopf ' + KOPF.slice(0, 9) }), false)
+gleich('Abnahme-Kopfzeile von Fremdem ist keine Abnahme', los({ kommentarLogin: 'anderer', assoziation: 'MEMBER', body: '## Nachtrag (Abnahme Dirigent)\nok' }), true)
+gleich('Abnahme-Kopfzeile eines Fremden mit OWNER-Assoziation ist keine Abnahme', los({ kommentarLogin: 'anderer', assoziation: 'OWNER', body: '## Nachtrag (Abnahme Dirigent)\nok' }), true)
+gleich('Abnahme-Kopfzeile des Inhabers ohne OWNER ist keine Abnahme', los({ kommentarLogin: INHABER, assoziation: 'MEMBER', body: '## Nachtrag (Abnahme Dirigent)\nok' }), true)
+gleich('Abnahme-Kopfzeile des Inhabers mit anderem Präfix zählt nicht als Abnahme', los({ ...ABN, body: '**Nachtrag (Abnahme Dirigent)' }), true)
 gleich('Abnahme nur in der ersten Zeile zählt', los({ body: '## Nachtrag\nsiehe Abnahme Dirigent' }), true)
 gleich('anderer Kommentar', los({ body: 'Prüfer: ändern' }), false)
 gleich('fremder Autor ohne Recht', los({ kommentarLogin: 'fremd', assoziation: 'NONE' }), false)
@@ -105,7 +112,7 @@ gleich('gh-Absturz bei der Lauf-Abfrage: Exit 1', (() => {
   console.log = mute
   return code
 })(), 1)
-gleich('Abnahme-Kommentar: nichts', laufe({ KOMMENTAR: '## Nachtrag (Abnahme Dirigent)' }, []).starts, [])
+gleich('Abnahme-Kommentar: nichts', laufe({ KOMMENTAR: '## Nachtrag (Abnahme Dirigent)', KOMMENTAR_LOGIN: INHABER, KOMMENTAR_ASSOZIATION: 'OWNER' }, []).starts, [])
 gleich('fremder Autor: nichts', laufe({ KOMMENTAR_LOGIN: 'x', KOMMENTAR_ASSOZIATION: 'NONE' }, []).starts, [])
 gleich('PR-Autor ohne Recht (über main): Dispatch', laufe({ KOMMENTAR_LOGIN: 'claude[bot]', KOMMENTAR_ASSOZIATION: 'NONE' }, []).starts, [DISPATCH])
 gleich('PR-Nummer fehlt: Exit 1', laufe({ PR_NUMMER: '' }, []).code, 1)
@@ -173,7 +180,7 @@ gleich('Auslöser: issue_comment created, Ende der PR-Prüfkette, Merge einer Ba
   pull_request_target: { types: ['closed'] },
 })
 gleich('Rechte: Aktionen schreiben, sonst lesen', wf.permissions, { contents: 'read', 'pull-requests': 'read', actions: 'write' })
-gleich('Bedingung: nur PR-Kommentare, nicht vom Prüfer', job.if, "github.event.issue.pull_request != null && github.event.comment.user.login != 'github-actions[bot]'")
+gleich('Bedingung: nur PR-Kommentare, nicht vom Prüfer, nur mit Nachtrag-Kopf (10.12.2026)', job.if, "github.event.issue.pull_request != null && github.event.comment.user.login != 'github-actions[bot]' && (startsWith(github.event.comment.body, '## Nachtrag') || startsWith(github.event.comment.body, '## Nachbesserung'))")
 gleich('Schritt ruft das Skript ohne Argumente', schritt.run, 'node tools/pr-pruefer-neustart.mjs')
 gleich('Kommentartext nur über env', Object.entries(schritt.env).filter(([, w]) => w.includes('comment.body')).map(([s]) => s), ['KOMMENTAR'])
 gleich('run enthält keinen Ausdruck', schritt.run.includes('${{'), false)

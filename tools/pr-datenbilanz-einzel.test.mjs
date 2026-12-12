@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict'
 import { berichtText } from './pr-datenbilanz-bericht.mjs'
-import { erklaere, handNennt, sammelzeilen, textNennt } from './pr-datenbilanz-erklaeren.mjs'
+import { erklaere, genannteKennungen, handNennt, sammelzeilen, textNennt } from './pr-datenbilanz-erklaeren.mjs'
 import { messeBilanz, momentaufnahme, richtung } from './pr-datenbilanz-messen.mjs'
 
 const titel = (id, extra = {}) => ({
@@ -147,6 +147,23 @@ function arten(rec) {
   assert.ok(!handNennt(['titleid 9'], rec(19, 'zz')), '9 ist nicht 19')
   assert.ok(!handNennt(['xid: 9'], rec(9, 'zz')), 'id nur als eigenes Wort')
   assert.ok(handNennt(['id: 9'], rec(9, undefined)), 'ohne Slug nur über die Kennung')
+  // PR 6582: anilistId ist die Titelkennung der Handdateien (Fall: zwei Schreibweisen, Gegenfall: fremde Zahl, fremdes Feld, Wortteil)
+  assert.ok(handNennt(['  anilistId: 169754'], rec(169754, undefined)), 'anilistId nennt die Kennung')
+  assert.ok(handNennt(['- anilistId: 7'], rec(7, 'zz')) && handNennt(['anilist_id = 42'], rec(42, undefined)), 'Schreibweisen')
+  assert.ok(!handNennt(['  anilistId: 1697540'], rec(169754, undefined)), 'andere Zahl mit gleichem Anfang')
+  assert.ok(!handNennt(['  tmdbId: 169754'], rec(169754, undefined)) && !handNennt(['  malId: 169754'], rec(169754, undefined)), 'tmdbId und malId sind keine Titelkennung')
+  assert.ok(!handNennt(['  anilistId: 99'], rec(169754, undefined)), 'anderer Titel')
+  // PR 6582: „Titel <n>“ im PR-Text (Fall: zwei Titel; Gegenfälle: kurze Zahl, Jahr, Wortteil, Folgezahl)
+  assert.ok(genannteKennungen('Der Datensatz: Titel 169754 verliert den Weg').has(169754), 'Titel 169754')
+  assert.ok(genannteKennungen('Titel #20954 und Titel 100565').has(20954) && genannteKennungen('Titel #20954 und Titel 100565').has(100565), 'zwei Titel')
+  assert.equal(genannteKennungen('Staffel 2, Titel 2 und Titel 120, Titel 2026, Titel 1234').size, 0, 'zu kurze Zahlen nennen nichts')
+  assert.equal(genannteKennungen('Untertitel 169754 und Serientitel 20954').size, 0, 'Titel nur als eigenes Wort')
+  assert.equal(genannteKennungen('Titel 1697541234').has(169754), false, 'ganze Zahl, kein Anfang')
+  const fall6582 = [{ id: 169754, slug: 'x-1', namen: [], arten: { weg: { richtung: '-' } } }, { id: 20954, slug: 'y-1', namen: [], arten: { weg: { richtung: '-' } } }]
+  assert.equal(erklaere(fall6582, { text: 'Titel 169754 und Titel 20954 verlieren je einen Weg.' }).rest, 0, 'Fall 6582 erklärt über den PR-Text')
+  assert.equal(erklaere(fall6582, { text: 'Staffel 2, Titel 2 verliert einen Weg.' }).rest, 2, 'Gegenfall: nichts erklärt')
+  assert.equal(erklaere(fall6582, { handzeilen: ['  anilistId: 169754', '- anilistId: 20954'] }).rest, 0, 'Fall 6582 erklärt über die Handdatei')
+  assert.equal(erklaere(fall6582, { handzeilen: ['  anilistId: 169754', '  tmdbId: 20954'] }).rest, 1, 'Gegenfall: nur eine Kennung genannt')
   const s = sammelzeilen('x\nBilanz: 12 Titel verlieren Händler-Weg\ny')[0]
   assert.deepEqual([s.n, s.art, s.richtung, s.zeile], [12, 'weg', '-', 'Bilanz: 12 Titel verlieren Händler-Weg'])
   assert.deepEqual(sammelzeilen('Bilanz: 3 Titel kommen neu hinzu').map((x) => [x.art, x.richtung]), [['titel', '+']], 'neue Titel')

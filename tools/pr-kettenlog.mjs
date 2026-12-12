@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url'
 import { ghMitLimit } from './gh-ratelimit.mjs'
 import { budgetHinweise } from './pr-kettenlog-budget.mjs'
 import { basisNummer, basisZeile } from './pr-pruefer-basis-offen.mjs'
+import { rotKopfzeilen } from './pr-kettenlog-rot.mjs'
 import { baueZitateDatei, zitateAusBeschreibung } from './pr-kettenlog-zitate.mjs'
 import { leseZip } from './zip-lesen.mjs'
 
@@ -72,7 +73,7 @@ export function kopfZeilen({ kopf, lauf, jobs, fehler = '' }) {
 export function baueDateien({ kopf, lauf, jobs, fehler = '', basis = '' }) {
   // Die Basiszeile steht vor dem Lauf-Satz: kettenOffen liest nur die ersten drei Zeilen.
   const kopfz = [HINWEIS, ...(basis ? [basis] : []), ...kopfZeilen({ kopf, lauf, jobs, fehler })]
-  const uebersicht = [...kopfz, ...budgetHinweise(jobs, (j) => bereinige(j.log ?? ''), sauber)]
+  const uebersicht = [...kopfz, ...(lauf ? rotKopfzeilen(jobs, (j) => bereinige(j.log ?? ''), sauber) : []), ...budgetHinweise(jobs, (j) => bereinige(j.log ?? ''), sauber)]
   const voll = [...kopfz]
   for (const j of jobs) {
     if (j.status !== 'completed') continue

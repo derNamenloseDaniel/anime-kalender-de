@@ -1,4 +1,5 @@
 import { loadJson } from './data.ts'
+import { speicherLesen, speicherLoeschen, speicherSchreiben } from './speicher.ts'
 import { adresseHatTitel, adresseNachfolger, leseUmleitung, umleiteKarte, umleiteListe, type UmleitungsPaar } from './ak-umleiten.ts'
 
 /**
@@ -16,14 +17,14 @@ const WARTEZEIT_MS = 1500
 
 function anwenden({ abbild, versatz }: ReturnType<typeof leseUmleitung>): void {
   for (const schluessel of LISTEN) {
-    const roh = localStorage.getItem(schluessel)
+    const roh = speicherLesen(schluessel)
     const alt: unknown = roh ? JSON.parse(roh) : undefined
-    if (Array.isArray(alt)) localStorage.setItem(schluessel, JSON.stringify(umleiteListe(alt, abbild)))
+    if (Array.isArray(alt)) speicherSchreiben(schluessel, JSON.stringify(umleiteListe(alt, abbild)))
   }
   for (const schluessel of KARTEN) {
-    const roh = localStorage.getItem(schluessel)
+    const roh = speicherLesen(schluessel)
     const alt: unknown = roh ? JSON.parse(roh) : undefined
-    if (alt && typeof alt === 'object' && !Array.isArray(alt)) localStorage.setItem(schluessel, JSON.stringify(umleiteKarte(alt as Record<string, unknown>, abbild, schluessel === 'gesehenBis' ? versatz : undefined)))
+    if (alt && typeof alt === 'object' && !Array.isArray(alt)) speicherSchreiben(schluessel, JSON.stringify(umleiteKarte(alt as Record<string, unknown>, abbild, schluessel === 'gesehenBis' ? versatz : undefined)))
   }
 }
 
@@ -36,14 +37,14 @@ function adresseUmschreiben(abbild: Map<number, number>): void {
 async function umleiten(): Promise<void> {
   try {
     const mitAdresse = adresseHatTitel(location.pathname, location.hash)
-    if (!mitAdresse && ![...LISTEN, ...KARTEN].some((k) => localStorage.getItem(k))) return
+    if (!mitAdresse && ![...LISTEN, ...KARTEN].some((k) => speicherLesen(k))) return
     const paare = await loadJson<UmleitungsPaar[]>('ak-umleitung.json')
     const umleitung = leseUmleitung(paare)
     if (mitAdresse) adresseUmschreiben(umleitung.abbild)
-    if (paare.length <= Number(localStorage.getItem(MARKE) ?? 0)) return
+    if (paare.length <= Number(speicherLesen(MARKE) ?? 0)) return
     anwenden(umleitung)
-    localStorage.setItem(MARKE, String(paare.length))
-    localStorage.removeItem('newsletterSyncSent')
+    speicherSchreiben(MARKE, String(paare.length))
+    speicherLoeschen('newsletterSyncSent')
   } catch {
     /* Ohne Netz oder Speicher bleibt alles liegen und wird beim nächsten Laden umgeschrieben. */
   }

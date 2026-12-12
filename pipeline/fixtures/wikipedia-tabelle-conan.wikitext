@@ -1,0 +1,43 @@
+{| class="wikitable" style="text-align:right"
+|- class="font-weight:normal;"
+! colspan="2" width="12%"| Nr.
+! rowspan="2" width="40%"| Deutscher Titel
+! rowspan="2" width="28%"| Originaltitel
+! rowspan="2" width="10%"| Erstausstrahlung Japan<br />(J)
+! rowspan="2" width="10%"| Deutschsprachige Erstausstrahlung (D)
+|- class="font-weight:normal;"
+! width="6%"| [[Japan|J]]
+! width="6%"| [[Deutschland|D]]
+|-
+| 9
+| 9
+| style="text-align:center;"| '''Die Konkurrenz schläft nicht'''
+| style="text-align:center;"| {{lang|ja|天下一夜祭殺人事件}}
+| 4. März 1996
+| 22. Apr. 2002
+|-
+| 10
+| 10
+| style="text-align:center;"| '''Fair Play'''
+| style="text-align:center;"| {{lang|ja|プロサッカー選手脅迫事件}}
+| 11. März 1996
+| 23. Apr. 2002
+|-
+| style="text-align:right;" rowspan="2"| 11
+| 11
+| style="text-align:center;"| '''Mord bei Mondschein – Teil&nbsp;1'''
+| style="text-align:center;" rowspan="2"| {{lang|ja|ピアノソナタ『月光』殺人事件}}
+| style="text-align:right;" rowspan="2"| 8. Apr. 1996
+| 24. Apr. 2002
+|-
+| 12
+| style="text-align:center;"| '''Mord bei Mondschein – Teil&nbsp;2'''
+| 25. Apr. 2002
+|-
+| 12
+| 13
+| style="text-align:center;"| '''Der Schein trügt'''
+| style="text-align:center;"| {{lang|ja|歩美ちゃん誘拐事件}}
+| 15. Apr. 1996
+| 26. Apr. 2002
+|}

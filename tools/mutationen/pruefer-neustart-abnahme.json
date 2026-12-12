@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/pr-pruefer-neustart.test.mjs"] },
+  { "name": "Neustart: Abnahme-Regel umgekehrt (tools/pr-pruefer-neustart.mjs:20)", "aenderungen": [{ "datei": "tools/pr-pruefer-neustart.mjs", "suche": "text: body }) !== null)", "ersetze": "text: body }) === null)" }], "tests": ["node tools/pr-pruefer-neustart.test.mjs"] },
+  { "name": "Neustart: Abnahme ohne Autorpruefung (tools/pr-pruefer-neustart.mjs:20)", "aenderungen": [{ "datei": "tools/pr-pruefer-neustart.mjs", "suche": "abnahmeKoepfe({ autor: kommentarLogin,", "ersetze": "abnahmeKoepfe({ autor: 'derNamenloseDaniel'," }], "tests": ["node tools/pr-pruefer-neustart.test.mjs"] },
+  { "name": "Neustart: Abnahme ohne Assoziationspruefung (tools/pr-pruefer-neustart.mjs:20)", "aenderungen": [{ "datei": "tools/pr-pruefer-neustart.mjs", "suche": "assoziation, text: body })", "ersetze": "assoziation: 'OWNER', text: body })" }], "tests": ["node tools/pr-pruefer-neustart.test.mjs"] },
+  { "name": "Neustart: Abnahme-Zweig entfernt (tools/pr-pruefer-neustart.mjs:20)", "aenderungen": [{ "datei": "tools/pr-pruefer-neustart.mjs", "suche": "if (abnahmeKoepfe({", "ersetze": "if (false && abnahmeKoepfe({" }], "tests": ["node tools/pr-pruefer-neustart.test.mjs"] }
+]

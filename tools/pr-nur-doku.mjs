@@ -80,7 +80,7 @@ const aus = (grund, ...pfade) => pfade.map((pfad) => ({ pfad, grund }))
  */
 export const DOKU_AUSNAHMEN = [
   ...aus(CODE_NUR, 'pipeline/check-leerzeichen-gleich.ts', 'pipeline/check-prime-zugeordnet-leser.ts', 'tools/heute-utc.mjs', 'tools/shared-ungetestet.mjs', 'tools/skript-aufrufer-wache.mjs', 'tools/start-pruefung-wacht.mjs', 'tools/title-tooltips.mjs', 'tools/uhr-in-tests.mjs', 'tools/werkzeug-ohne-test-wache.mjs'),
-  ...aus('liest nur .claude/baum und .claude/agents (Wissensbaum), beides außerhalb des Doku-Bereichs', 'tools/wissensbaum-pruefen.mjs', 'tools/wissensbaum-erhalt.test.mjs'),
+  ...aus('liest nur .claude/baum und .claude/agents (Wissensbaum), beides außerhalb des Doku-Bereichs', 'tools/wissensbaum-erhalt.test.mjs'),
   ...aus('nennt docs/wissen/design-regeln.md nur im Hinweistext der Meldung; geprüft wird web/src', 'tools/design-klassen.mjs'),
   ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'),
   ...aus(

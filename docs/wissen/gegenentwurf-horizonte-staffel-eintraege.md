@@ -5,6 +5,16 @@ Auftrag Dirigent `horizonte-staffeln-gegenentwurf-2211`. Nur Entwurf, nichts geb
 `pipeline/lib/{pokemon-staffeln,ausgabe-kennung}.ts`, `web/src/lib/ak-umleitung.ts`, `worker/src/favoriten-lesen.ts`, `docs/wissen/datensatz.md`.
 Gemessen an `public/data/*` und `data/kennungen.json` (Stand des Zweigs `origin/main`, 22.11.2026). Keine fremde Seite abgerufen.
 
+## Stand 12.12.2026 gegen den Code (Nachtrag, der Entwurf unten bleibt als Geschichte stehen)
+
+Dieser Entwurf ist zum Teil gebaut und dann zurückgenommen worden; die Sätze unten sind Aussagen vom 22.11.2026, keine heutigen. Belege am Code:
+
+- **Gebaut (20.–23.11.2026, PR 4592 und 4603):** Konstante `STAFFEL_ID_BASIS = 7_000_000` in `shared/staffel-titel.ts:7`, Prädikat `istStaffelTitel` in `shared/staffel-titel.ts:11`; reine Zerlegung in `pipeline/lib/staffel-titel.ts`; Phase `teileStaffelTitel` in `pipeline/bau/staffel-titel.ts:110`, aufgerufen in `pipeline/build.ts:34`. Die Kennung je Staffel ist nicht `BASIS + anilistId × 10 + nr`, sondern steht von Hand als `kennung` je Staffel in der Yaml (Prüfung `pipeline/lib/staffel-titel.ts:38`; die Horizonte-Staffeln trugen 7000001–7000003).
+- **Zurückgenommen (24.11.2026, F157, PR 4897):** Horizonte ist wieder **ein** Titel, jede Staffel ein Abschnitt (`data/curated/horizonte-staffeln.yaml`, Zeile mit `alteKennung`; Abschnitt „Pokémon Horizonte wieder ein Titel“ in `docs/wissen/datensatz.md`). Die Phase ist seit PR 5079 „ohne Wirkung“: Ohne `basis` in der Yaml geschieht nichts (`pipeline/bau/staffel-titel.ts:5`), und die Yaml führt kein `basis`. Darum gelten „Ausgangslage“ und die Messtabelle weiter als Ist-Zustand, die Empfehlung („Abschnitt 2“, „Variante A“) nicht mehr.
+- **Anders gelöst als vorgeschlagen:** Das Feld `alVon` wurde nie gebaut; `al` eines Staffel-Titels setzt `pipeline/lib/ausgabe-kennung.ts:46` über den Sammeltitel (`al: typeof sammel === 'number' ? sammel : id`).
+- **Zeilenangabe nachgezogen:** `data/reihen-von-hand.yaml` nennt 158871 heute in Zeile 112 (Entwurf: 99); `data/spinoff-von-hand.yaml` weiter in Zeile 131.
+- **Nicht nachgemessen:** Alle Zahlen des Entwurfs (Titel, Ereignisse, Releases, Detaildateien) stammen vom 22.11.2026 und sind nicht neu gezählt.
+
 ## Ausgangslage (gemessen)
 
 - **Ein Titel**: AniList 158871, `ak` 14839 (`data/kennungen.json`: `[14839,158871,17947]`), `eigenesWerk`, Reihe 527, `staffelQuelle` 1, `staffelBis` 4.
@@ -57,7 +67,7 @@ Zerlegung **vor** Phase 09 würde vier gleichnamige Titel um dieselben Belege ko
    Crunchyroll-Teilseiten (`09-7-cr-teilseiten.ts`), damit die Linkprüfung sie nicht doppelt meldet.
 4. `folgen/<id>.json` je Staffel statt `s`: Folgen und Titel der Staffel, `de` zurückgezählt; `zaehlung.json` je Staffel (`[45,45]`, `[44,44]`, `[47,47]`, S4 `[1,1,1]`
    mit offener Marke). Die Reiter-Oberfläche (`folgen-staffeln.ts`) und `s` im Panel entfallen für Horizonte, der Kopf „137 Folgen auf Deutsch“ wird zu je Staffel.
-5. Reihe: `franchises.json` führt statt 158871 vier Mitglieder; `reihen-von-hand.yaml` (Zeile 99) und `spinoff-von-hand.yaml` (Zeile 131) nennen 158871 und
+5. Reihe: `franchises.json` führt statt 158871 vier Mitglieder; `reihen-von-hand.yaml` (Zeile 99 am 22.11.2026, heute 112) und `spinoff-von-hand.yaml` (Zeile 131) nennen 158871 und
    brauchen die vier Kennungen (der Wächter `check-reinids-grund` prüft die Handliste gegen `franchiseId`).
 6. Der Sammeltitel 158871 **entfällt** aus der Ausgabe (nicht ausgeblendet): wie bei der Teilung, mit Verlust-Riegel („jeder Verwerfungspfad zählen“, Skill
    `stille-ausfaelle-verhindern`): Summe der Ereignisse, Folgenzahlen und Wege vorher = nachher.

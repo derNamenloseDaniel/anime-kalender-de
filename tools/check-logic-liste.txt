@@ -747,6 +747,7 @@ pipeline/check-sammel-erste-folgen.ts
 pipeline/check-sammel-part.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
+pipeline/check-sammelartikel-bestandsabgleich.ts
 pipeline/check-sammelartikel-tabellen.ts
 pipeline/check-sammelartikel.ts
 pipeline/check-sammeleintrag-synchro.ts
@@ -1104,3 +1105,4 @@ pipeline/check-speicher-geschuetzt.ts
 pipeline/check-speicher-gesperrt.ts
 tools/cinestar-gesundheit.test.ts
 pipeline/check-ausserhalb-umfang.ts
+pipeline/check-nein-nach-start-bestand-regel.ts

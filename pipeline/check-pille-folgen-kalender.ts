@@ -22,6 +22,7 @@ import { readFileSync } from 'node:fs'
 import { kastenNotizText, kastenNotizVon, pillenHinweis } from '../web/src/components/detail/kasten-hinweise.ts'
 import { KastenKopfblock } from '../web/src/components/detail/antwort-kasten-kopfblock.tsx'
 import { translate } from '../web/src/lib/i18n.tsx'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -31,6 +32,8 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 const t = translate as never
 const HEUTE = '2026-12-09'
+/* Die Systemuhr steht weit hinter HEUTE: Jede Stelle, die statt `today` die echte Uhr liest, zählt dann alle Folgen als erschienen und färbt die Prüfung rot (Leck 11.12.2026, Folge 6 der Testserie erschien am echten 11.12.). */
+festeUhr('2030-01-01T12:00:00Z')
 const JETZT = new Date('2026-12-09T13:00:00Z')
 
 const wochen = (von: number, bis: number, start: string): Record<number, string> =>
@@ -118,6 +121,19 @@ const jojoWeg = { platform: 'netflix', url: 'https://www.netflix.com/title/x', d
 const jojoTitel = { id: 210482, slug: 'j', format: 'TV', episodes: 11, streams: [jojoWeg], watchLinks: [] } as unknown as Title
 const jojoAngabe = folgenAuskunft({ releases: [jojo], title: jojoTitel, t, releaseJePlattform: new Map([['netflix', jojo]]), today: HEUTE })(jojoWeg)
 pruefe('laufende Wochenserie 2–5 von 11 zählt als „Fg. 1–4“ (Staffelzählung)', jojoAngabe === 'Fg. 1–4', jojoAngabe)
+/* Uhr-Leck 11.12.2026: Jeder Zweig der Wochenserien- und Bereichs-Angabe zählt „erschienen“ nach `today`, nie nach der Systemuhr (hier 2030). */
+const uhrTitel = { id: 9, slug: 'u', format: 'TV', episodes: 24, streams: [], watchLinks: [] } as unknown as Title
+const uhrBasis = { titleId: 9, name: 'Uhr', platform: 'netflix', year: 2026, sources: ['x'] }
+const uhrAngabe = (releases: Release[], weg: Record<string, unknown>): string =>
+  folgenAuskunft({ releases, title: uhrTitel, t, releaseJePlattform: new Map([['netflix', releases[0]!]]), today: HEUTE })({ platform: 'netflix', url: 'https://www.netflix.com/title/u', dub: true, ...weg } as StreamLink)
+const abwurf = { ...uhrBasis, slug: 'u1', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-09-01', firstEpisodeNumber: 1, episodeCount: 1 } } as unknown as Release
+const lueckenWoche = { ...uhrBasis, slug: 'u2', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-11-13', firstEpisodeNumber: 6, episodeCount: 10, observed: wochen(6, 15, '2026-11-13') } } as unknown as Release
+const geschaetztWoche = { ...uhrBasis, slug: 'u3', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-11-13', firstEpisodeNumber: 1, episodeCount: 10, estimated: true, observed: wochen(1, 4, '2026-11-13') } } as unknown as Release
+const geschaetztBatch = { ...uhrBasis, slug: 'u4', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-12-20', firstEpisodeNumber: 7, episodeCount: 1, estimated: true } } as unknown as Release
+pruefe('Uhr: Abwurf Folge 1 plus Wochenserie ab 6 (Lücke) zählt „5 Fg.“', uhrAngabe([abwurf, lueckenWoche], {}) === '5 Fg.', uhrAngabe([abwurf, lueckenWoche], {}))
+pruefe('Uhr: beobachtete Folge 1–4 einer geschätzten Wochenserie trägt kein „≈“', uhrAngabe([geschaetztWoche], {}) === 'Fg. 1–4', uhrAngabe([geschaetztWoche], {}))
+const ergaenztWeg = { dubRanges: [{ from: 2, to: 8, dub: true }], ergaenzteFolgen: [7] }
+pruefe('Uhr: ergänzte Folge 7 am noch nicht erschienenen Termin (20.12.) trägt kein „≈“', uhrAngabe([geschaetztBatch], ergaenztWeg) === 'Fg. 2–8', uhrAngabe([geschaetztBatch], ergaenztWeg))
 const unten = (abzeichen: string) =>
   pillenAngaben({ title: jojoTitel, s: jojoWeg, releases: [{ ...jojo, schedule: { ...jojo.schedule, firstEpisodeDate: '2026-12-20', observed: {} } } as Release], folgenAngabe: '', today: HEUTE, t, abzeichen }).unten ?? ''
 pruefe('Abzeichen nennt den Tag: „ab 20.12.2026“ entfällt in der Zeile', !unten('Fg. 2 ab 20.12.').includes('20.12.2026'), unten('Fg. 2 ab 20.12.'))

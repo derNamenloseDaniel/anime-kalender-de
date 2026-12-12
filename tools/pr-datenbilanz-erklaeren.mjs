@@ -7,6 +7,9 @@
  */
 const MIN_NAME = 4
 const maskiere = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+/** Kürzer wären „Titel 2024“ (Jahr) oder „Titel 12“ (Zähler) zu oft keine Kennung. */
+const MIN_ZIFFERN_TITEL = 5
+const TITEL_NUMMER = new RegExp(String.raw`(?<![\p{L}\p{N}-])Titel\s+#?(\d{${MIN_ZIFFERN_TITEL},})(?!\d)`, 'giu')
 const RAND = String.raw`(?:^|[^\p{L}\p{N}-])`
 const RAND_ENDE = String.raw`(?:$|[^\p{L}\p{N}-])`
 
@@ -15,11 +18,13 @@ function nenntWort(text, wort) {
   return new RegExp(`${RAND}${maskiere(wort)}${RAND_ENDE}`, 'iu').test(text)
 }
 
-/** Kennungen aus Listen wie „Kennungen: 12, 13 und 14“ oder „titleId 7“ (Bereiche „10–20“ zählen nicht, sie wären geraten). */
+/** Kennungen aus Listen wie „Kennungen: 12, 13 und 14“ oder „titleId 7“ oder „Titel 169754“ (Bereiche „10–20“ zählen nicht, sie wären geraten). */
 export function genannteKennungen(text) {
   const ids = new Set()
   const liste = /(?<![\p{L}\p{N}])(?:Kennung(?:en)?|IDs?|titleIds?|Titel-?IDs?)\s*[:=#]?\s*((?:#?\d+(?:\s*(?:,|und|\/)\s*)?)+)/giu
   for (const m of text.matchAll(liste)) for (const z of m[1].matchAll(/\d+/g)) ids.add(Number(z[0]))
+  // „Titel 169754“ (PR 6582): nur ab MIN_ZIFFERN_TITEL Ziffern, sonst nennte „Staffel 2, Titel 2“ oder „Titel 120“ eine Kennung.
+  for (const m of text.matchAll(TITEL_NUMMER)) ids.add(Number(m[1]))
   return ids
 }
 
@@ -30,12 +35,12 @@ export function textNennt(text, rec, kennungen = genannteKennungen(text)) {
   return rec.namen.some((n) => n.length >= MIN_NAME && nenntWort(text, n))
 }
 
-/** Nennt eine hinzugefügte Zeile einer Handdatei den Titel direkt (Slug oder `id: N`, `titleId: N`, `kennung: N`)? */
+/** Nennt eine hinzugefügte Zeile einer Handdatei den Titel direkt (Slug oder `id: N`, `titleId: N`, `anilistId: N` (die Titelkennung in den Handdateien), `kennung: N`)? */
 export function handNennt(zeilen, rec, klein) {
   // Ein Text statt je Zeile ein Suchlauf, und `includes` vor dem Muster: bei großen Handdiffs (Replay: 36 s) wächst sonst Titel × Text.
   const text = Array.isArray(zeilen) ? zeilen.join('\n') : zeilen
   const k = klein ?? text.toLowerCase()
-  if (k.includes(String(rec.id)) && new RegExp(String.raw`(?:^|[^A-Za-z])(?:title_?id|id|kennung)\W{0,4}${rec.id}(?!\d)`, 'i').test(text)) return true
+  if (k.includes(String(rec.id)) && new RegExp(String.raw`(?:^|[^A-Za-z])(?:title_?id|anilistid|id|kennung)\W{0,4}${rec.id}(?!\d)`, 'i').test(text)) return true
   return Boolean(rec.slug && k.includes(rec.slug.toLowerCase()) && nenntWort(text, rec.slug))
 }
 

@@ -1,0 +1,22 @@
+# Titel außerhalb des Umfangs „Animation mit deutscher Synchronfassung“: Realfilme mit CG-Figuren, die Anime2You in seine Netflix-Sammelartikel nimmt.
+#
+# Wirkung: Meldungen mit genau diesem Namen stehen nicht auf `data/proposals/nicht-zugeordnet.json` und lösen den Wächter „Meldung mit Termin und
+# deutschem Ton ohne Release“ nicht aus (`pipeline/lib/ausserhalb-umfang.ts`). Kein Titel, kein Release, kein Termin entsteht daraus.
+# Nur eine ausdrückliche Aussage einer Quelle zählt; ohne `sources` gilt ein Eintrag nicht. Wer einen Eintrag widerlegt, löscht ihn samt Quelle im Commit.
+#
+# Felder: titel (voller Name wie in der Meldung), art, zitat (wörtlich), sources (mindestens eine Adresse).
+
+- titel: 'Sonic the Hedgehog'
+  art: 'Realfilm mit CG-Figur (Kinofilm 2020, Paramount)'
+  zitat: 'Jim Carrey as Dr. Robotnik … James Marsden as Tom Wachowski (Cast unter der Überschrift „Live-action“; Lesung 11.12.2026)'
+  sources:
+    - https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(film)
+    - https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/
+
+- titel: 'Sonic the Hedgehog 2'
+  art: 'Realfilm mit CG-Figur (Kinofilm 2022, Paramount)'
+  zitat: 'Jim Carrey as Doctor Robotnik … James Marsden as Tom Wachowski, the sheriff of Green Hills (Cast unter der Überschrift „Live-action“; Lesung 11.12.2026); de.wikipedia: „ein US-amerikanischer Kinofilm mit der Computerspielfigur und dem Maskottchen Segas Sonic“, Produktion Original Film, Marza Animation Planet und Blur Studio, Vertrieb Paramount Pictures'
+  sources:
+    - https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_2_(film)
+    - https://de.wikipedia.org/wiki/Sonic_the_Hedgehog_2_(Film)
+    - https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/

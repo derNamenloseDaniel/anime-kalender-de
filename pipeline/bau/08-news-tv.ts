@@ -29,7 +29,7 @@ import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
 import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
-import { schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
+import { claudeDiscDoppelteEntfernen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -74,6 +74,8 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (verschoben.length) log(`${verschoben.length} Disc-Termine laut Anime2You verschoben: ${verschoben.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   const neuerBeiAniSearch = aniSearchDatumAnwenden(releases, discIndexLaden(), veroeffentlichungstage(rohVorschlaege.proposals ?? []), todayIso(), quellenHistorieLaden())
   if (neuerBeiAniSearch.length) log(`${neuerBeiAniSearch.length} Disc-Termine laut aniSearch (später gelesen als die Anime2You-Meldung): ${neuerBeiAniSearch.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
+  const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
+  if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
   if (ausMeldungen.length)
     log(
       `${ausMeldungen.length} Termine automatisch aus Anime2You übernommen: ` +

@@ -30,6 +30,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { flagWache } from './flags-pruefen.mjs'
 import { ohneUngetestete } from './diff-mutanten-coverage.mjs'
 import { klassenMutanten } from './diff-mutanten-klassen.mjs'
 
@@ -239,7 +240,16 @@ export function basisAus(argv) {
   return i < 0 ? 'origin/main' : argv[i + 1] || 'origin/main'
 }
 
+/** Flags dieses Werkzeugs (N-175): alles andere lehnt flagWache ab, bevor git gefragt oder ein Mutant gefahren wird. */
+const FLAGS = {
+  name: 'diff-mutanten.mjs',
+  nutzung: 'diff-mutanten.mjs [--liste] [--test "<befehl>"] [--basis <ref>] [--ohne-coverage]',
+  bekannt: { '--test': 1, '--basis': 1, '--liste': 0, '--ohne-coverage': 0 },
+}
+
 async function main(argv) {
+  const ende = flagWache(argv, FLAGS)
+  if (ende !== null) return void (process.exitCode = ende)
   const tests = argv.flatMap((a, i) => (a === '--test' ? [argv[i + 1]] : []))
   const diff = execFileSync('git', ['diff', '-U0', '--no-renames', `${basisAus(argv)}...HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
   const alle = listeAusDiff(diff, (d) => readFileSync(d, 'utf8'), tests)

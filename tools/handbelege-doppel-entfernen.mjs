@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import yaml from 'js-yaml'
+import { flagWache } from './flags-pruefen.mjs'
 
 const pfad = 'data/dub-confirmed.yaml'
 
@@ -54,7 +55,12 @@ export function entferneDoppel(text) {
   return { neu: raus.join('\n'), raus, zeilen, entfernt }
 }
 
+/** Flags dieses Werkzeugs (N-175): schreibt ohne `--trocken`, darum lehnt flagWache alles Unbekannte vorher ab. */
+const FLAGS = { name: 'handbelege-doppel-entfernen.mjs', nutzung: 'handbelege-doppel-entfernen.mjs [--trocken]', bekannt: { '--trocken': 0 } }
+
 function main() {
+  const ende = flagWache(process.argv.slice(2), FLAGS)
+  if (ende !== null) return void (process.exitCode = ende)
   const trocken = process.argv.includes('--trocken')
   const text = readFileSync(pfad, 'utf8')
   const { neu, raus, zeilen, entfernt } = entferneDoppel(text)

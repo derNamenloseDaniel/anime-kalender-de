@@ -8,5 +8,5 @@
   { "name": "planeMutant: Hinweistext geändert", "datei": "tools/mutationslaeufer.mjs", "suche": "zeile verrutscht: Liste sagt ", "ersetze": "zeile verrutscht: Liste meint ", "zeile": 111, "tests": ["node tools/mutationslaeufer.test.mjs"] },
   { "name": "planeMutant: wirkungsloser Mutant ohne Hinweise", "datei": "tools/mutationslaeufer.mjs", "suche": "unverändert\", diff, hinweise, stellen }", "ersetze": "unverändert\", diff, stellen }", "zeile": 127, "tests": ["node tools/mutationslaeufer.test.mjs"] },
   { "name": "planeMutant: Plan ohne Hinweise", "datei": "tools/mutationslaeufer.mjs", "suche": "return { texte, diff, hinweise, stellen }", "ersetze": "return { texte, diff, stellen }", "zeile": 128, "tests": ["node tools/mutationslaeufer.test.mjs"] },
-  { "name": "lauf: Hinweiszeilen nicht ausgegeben", "datei": "tools/mutationslaeufer.mjs", "suche": "for (const h of plan.hinweise ?? [])", "ersetze": "for (const h of [])", "zeile": 380, "tests": ["node tools/mutationslaeufer.test.mjs"] }
+  { "name": "lauf: Hinweiszeilen nicht ausgegeben", "datei": "tools/mutationslaeufer.mjs", "suche": "for (const h of plan.hinweise ?? [])", "ersetze": "for (const h of [])", "zeile": 403, "tests": ["node tools/mutationslaeufer.test.mjs"] }
 ]

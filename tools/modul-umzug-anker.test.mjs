@@ -73,6 +73,8 @@ const gesammelt = () => {
     const aus4 = gesammelt()
     const exit4 = mitAnkerPruefung(w, () => writeFileSync(join(w, 'tools/mutationen/l.json'), '{ kaputt'), aus4)
     pruefe('mitAnkerPruefung: Liste erst nach dem Umzug unlesbar = Warnung, Exit 0', exit4 === 0 && aus4.z.length === 1 && aus4.z[0].startsWith('⚠') && aus4.z[0].includes('l.json'), aus4.z.join('\n'))
+    const aus5 = gesammelt()
+    pruefe('mitAnkerPruefung: Liste schon vorher unlesbar = keine Warnung, Exit 0', mitAnkerPruefung(w, () => {}, aus5) === 0 && aus5.z.length === 0, aus5.z.join('\n'))
     pruefe('ankerStand: unlesbare Liste landet in `unlesbar`, nicht in `stellen`', ankerStand(w).unlesbar.length === 1 && ankerStand(w).stellen.length === 0)
   } finally {
     rmSync(w, { recursive: true, force: true })

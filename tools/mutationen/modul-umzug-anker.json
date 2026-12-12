@@ -1,0 +1,103 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["node tools/modul-umzug-anker.test.mjs"], "aenderungen": [] },
+  {
+    "name": "tools/modul-umzug.mjs:680 namen ohne Ankerprobe (Stand vor N-195)",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "process.exitCode = mitAnkerPruefung(process.cwd(), () => verschiebeNamen(resolve(args[0]), resolve(args[1]), args[2].split(',')))", "ersetze": "verschiebeNamen(resolve(args[0]), resolve(args[1]), args[2].split(','))", "zeile": 680 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:680 Exit-Code der Probe nicht übernommen",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "process.exitCode = mitAnkerPruefung(", "ersetze": "mitAnkerPruefung(", "zeile": 680 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug.mjs:680 Probe sucht die Listen im falschen Ordner",
+    "aenderungen": [{ "datei": "tools/modul-umzug.mjs", "suche": "mitAnkerPruefung(process.cwd(),", "ersetze": "mitAnkerPruefung(process.cwd() + '/leer',", "zeile": 680 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:19 Ordnerprüfung gedreht",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "if (!existsSync(join(wurzel, LISTEN_ORDNER))) return stand", "ersetze": "if (existsSync(join(wurzel, LISTEN_ORDNER))) return stand", "zeile": 19 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:23 Stelle ohne Listenname",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "stand.stellen.push({ liste: name, ...v })", "ersetze": "stand.stellen.push({ ...v })", "zeile": 23 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:25 unlesbare Liste nicht vermerkt",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "stand.unlesbar.push(`${name}: ${e.message}`)", "ersetze": "void e", "zeile": 25 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:31 Schlüssel ohne Ist-Zeile",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "\\u0000${v.soll}\\u0000${v.ist}`", "ersetze": "\\u0000${v.soll}`", "zeile": 31 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:36 neu = schon vorher da (Filter gedreht)",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "filter((v) => !alt.has(schluessel(v)))", "ersetze": "filter((v) => alt.has(schluessel(v)))", "zeile": 36 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:44 Abstand mit falschem Vorzeichen",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "v.ist - v.soll", "ersetze": "v.soll - v.ist", "zeile": 44 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:45 immer --ankern",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "if (abstaende.size !== 1) return", "ersetze": "if (abstaende.size > 0) return", "zeile": 45 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:45 verschiedene Abstände trotzdem --schieben",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "if (abstaende.size !== 1) return", "ersetze": "if (abstaende.size < 1) return", "zeile": 45 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:46 --schieben ab größter statt kleinster Zeile",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "Math.min(...stellen.map((v) => v.soll))", "ersetze": "Math.max(...stellen.map((v) => v.soll))", "zeile": 46 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:52 ohne neue Anker trotzdem eine Meldung",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "if (!neue.length) return []", "ersetze": "if (!neue.length) return ['x']", "zeile": 52 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:54 Meldung ohne Listenname",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "`  ${v.liste}: „${v.name}“:", "ersetze": "`  „${v.name}“:", "zeile": 54 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:55 Meldung ohne Nachzieh-Befehle",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))", "ersetze": "void nachziehBefehle", "zeile": 55 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:64 Stand vorher leer (Altbestand zählt als neu)",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "const vorher = ankerStand(wurzel)", "ersetze": "const vorher = { stellen: [], unlesbar: [] }", "zeile": 64 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:65 Umzug läuft nicht",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "  aufgabe()", "ersetze": "  void aufgabe", "zeile": 65 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:67 unlesbare Listen vorher nicht beachtet",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "const neu = new Set(vorher.unlesbar)", "ersetze": "const neu = new Set()", "zeile": 67 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:71 Exit immer 0",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "return zeilen.length ? 1 : 0", "ersetze": "return 0", "zeile": 71 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:71 Exit immer 1",
+    "aenderungen": [{ "datei": "tools/modul-umzug-anker.mjs", "suche": "return zeilen.length ? 1 : 0", "ersetze": "return 1", "zeile": 71 }],
+    "tests": ["node tools/modul-umzug-anker.test.mjs"]
+  }
+]

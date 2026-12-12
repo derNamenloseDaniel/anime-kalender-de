@@ -1,4 +1,4 @@
-# Belege ohne Fundstelle (45)
+# Belege ohne Fundstelle (47)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
@@ -22,9 +22,11 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/ (gelesen 2026-12-06) — Bishoujo Senshi Sailor Moon SuperS (1239), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon: Sailor Stars (996)
 - https://de.wikipedia.org/wiki/Super_Wings (gelesen 2026-12-07) — Chuldong! Super Wings (10012621)
 - https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/ (gelesen 2026-11-12) — Kill La Kill (18679)
+- https://www.joyn.de/serien/hells-paradise (gelesen 2026-10-20) — Hell’s Paradise: Staffel 2 (166613), Hell’s Paradise (128893)
 - https://news.animationdigitalnetwork.com/de/2026/10/26/die-1-euro-aktion-ist-zurueck-streame-anime-fuer-1e-bei-adn/ (gelesen 2026-12-06) — Shingeki no Kyojin (16498)
 - https://news.animationdigitalnetwork.com/de/2026/10/15/reincarnated-as-a-dragon-hatchling-cast-alle-infos-zur-deutschen-synchro/ (gelesen 2026-12-06) — Tensei Shitara Dragon no Tamago Datta: Saikyou Igai Mezasa Nee (187941)
 - https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/ (gelesen 2026-12-09) — Yu-Gi-Oh! Zexal (10015)
+- https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/ (gelesen 2026-12-12) — Watashi no Shiawase na Kekkon Tokubetsu-hen (190054)
 - https://news.animationdigitalnetwork.com/de/2026/11/03/adn-bringt-tv-app-heraus-streame-anime-auf-fernseher-und-konsole/ (gelesen 2026-12-06) — Shingeki no Kyojin (16498)
 - https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/ (gelesen 2026-12-09) — BORUTO-ボルト- NARUTO NEXT GENERATIONS (97938)
 - https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (gelesen 2026-11-07) — ＣＬＡＮＮＡＤ -クラナド- (2167), ＣＬＡＮＮＡＤ ~After Story~ クラナド アフターストーリー (4181)

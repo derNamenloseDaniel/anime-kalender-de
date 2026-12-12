@@ -1,4 +1,4 @@
-import { berlinToUtc } from '@shared/time.ts'
+import { addDays, berlinToUtc } from '@shared/time.ts'
 import { anbieterName, type ReleaseEvent } from '@shared/types.ts'
 import { gezaehlteFolgen, istErschienen } from './gesehen.ts'
 
@@ -121,6 +121,9 @@ export function frischVerpasst(e: VerpasstEintrag, jetztMs: number): boolean {
   return jetztMs - erscheintMs(e.tage.at(-1)!) <= FRISCH_MS
 }
 
+/** Reiter „Heute“ der Karte (Daniel, 11.12.2026): der jüngste verpasste Termin liegt am heutigen Berliner Tag (`todayIso`). */
+export const verpasstHeute = (e: VerpasstEintrag, heute: string): boolean => e.tage.at(-1)!.date === heute
+
 /**
  * Nächster Zeitpunkt in ms, an dem sich „Verpasst?“ ändert: ein Termin eines Favoriten erscheint, oder eine Karte ist nicht mehr
  * frisch. `undefined`, wenn nichts mehr ansteht. Der Reiter plant genau darauf einen Timer statt eines Dauertakts (Mobile Performance).
@@ -139,8 +142,12 @@ export function naechsterWechsel(
     if (favoriten.has(e.titleId) && !istErschienen(e, heute, jetzt) && (!erster || zeitpunkt(e) < zeitpunkt(erster))) erster = e
   }
   let naechster = erster ? erscheintMs(erster) : Infinity
+  let reiter = false
   for (const e of eintraege) {
     if (frischVerpasst(e, jetztMs)) naechster = Math.min(naechster, erscheintMs(e.tage.at(-1)!) + FRISCH_MS + 1)
+    if (verpasstHeute(e, heute)) reiter = true
   }
+  /* Der Reiter „Heute“ endet mit dem Berliner Tag: neu zeichnen, sobald der nächste beginnt. */
+  if (reiter) naechster = Math.min(naechster, berlinToUtc(addDays(heute, 1)).getTime())
   return naechster === Infinity ? undefined : naechster
 }

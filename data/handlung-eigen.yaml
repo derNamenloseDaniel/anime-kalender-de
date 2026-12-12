@@ -4,6 +4,7 @@
 # Je Eintrag: id (Titel-Kennung, Kommentar: Titel, Jahr, Umfang), text (aus Fakten selbst geschrieben, nie aus einer Quelle abgeschrieben; Abstand gemessen: kein gemeinsamer 5-Wort-Abschnitt),
 # umfang (titel = beschreibt den Titel selbst, reihe = beschreibt nur die Reihe), lizenz (Lizenz dieses Textes; bei Wikipedia-Quelle CC BY-SA 4.0), quellen (name, url; mindestens eine).
 # Quellenregel (13.10.2026, geprüft in pipeline/lib/handlung-eigen.ts): Quellen aus mindestens zwei Familien (alle Wikipedia-Sprachen = eine, aniSearch = eine); sonst nur mit `freigabe: "Daniel, TT.MM.JJJJ: …"`. Nur aniSearch mit CC-Lizenz ist nie erlaubt.
+# Als Quelle steht nur eine Seite, die selbst gelesen wurde (eine Websuche-Zusammenfassung zählt nicht); vor dem PR `node tools/handlung-ueberschneidung.mjs <id>` grün (B134). Ohne Netz zu den Quellen (Cloud: Proxy 403) entsteht kein PR (Prüfer, PR 6498, 11.12.2026).
 # Herkunft der Texte und Messung: daniel-zum-abarbeiten/berichte/2026-10/handlung-eigen-poc-2026-10-12.md
 
 - id: 101343 # Made in Abyss: Journey’s Dawn (2019, Film (Zusammenschnitt, Teil 1 von 2))
@@ -1640,6 +1641,74 @@
       url: https://de.wikipedia.org/wiki/Girls_und_Panzer
     - name: AniList
       url: https://anilist.co/anime/202390
+
+# --- Runde 10.12.2026 (Auftrag handlung-de-1112, nachgebessert 11.12.2026 nach Prüfer „ändern“): nur Einträge, deren Quellen in dieser Sitzung abgerufen wurden (AniList-API, Wikipedia raw, TMDB-Seite), `node tools/handlung-ueberschneidung.mjs` je Eintrag grün ---
+
+- id: 162314 # Attack on Titan Final Season THE FINAL CHAPTERS Special 2 (2023, Special)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweites der beiden Fernsehspecials „The Final Chapters“ zu „Attack on Titan“ (2023, MAPPA) und zugleich das Ende der Serie. Mikasa, Armin, Levi und weitere frühere Weggefährten stellen sich Eren in einer letzten Schlacht entgegen. Der rückt als Gründertitan mit einem riesigen Heer von Titanen auf den Stützpunkt Fort Salta vor, wo die Geflüchteten Schutz gesucht haben.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/162314
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Attack_on_Titan_season_4
+
+- id: 146310 # Cat’s Eye – Ein Supertrio (Staffel 2, 1984–1985, TV)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel der Serie nach dem Manga von Tsukasa Hōjō, ausgestrahlt von Oktober 1984 bis Juli 1985. Die Schwestern Hitomi, Rui und Ai sind als Cat’s Eye berühmte Kunstdiebinnen und hoffen, auf diesem Weg ihren verschollenen Vater, einen Maler, wiederzufinden. Während ihrer Suche in Europa treibt in Tokio eine Fremde unter ihrem Namen ihr Unwesen und gefährdet mit rücksichtslosen Methoden die Polizisten. Die echten Cat’s Eye reisen zurück nach Japan, um dem ein Ende zu setzen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/146310
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Cat%27s_Eye_(manga)
+
+- id: 129610 # Sonic X: The Metarex Saga (2005, TV)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Abschnitt der Serie „Sonic X“ um die Metarex, eine Roboterrasse, die die Galaxie erobern will. Tails, Amy und Cream finden nach einem Meteoritenregen auf ihrem Planeten ein abgestürztes Raumschiff. Sonic wiederum setzt im Duell mit dem gefährlichen Dark Oak Chaos Control ein und zerstreut dabei die Chaos Emeralds über die Galaxie.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/129610
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Sonic_X
+
+- id: 129759 # Princess Principal: Crown Handler 2 (2021, Film)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweiter Film der sechsteiligen Reihe „Crown Handler“ (2021, Actas) im Anschluss an die Serie „Princess Principal“. Agentinnen sollen Bomben aufspüren und die Thronerbin vor Mördern bewahren, nachdem der König angegriffen wurde.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/129759
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Princess_Principal:_Crown_Handler
+
+- id: 115794 # Dino Girl Gauko Staffel 2 (2020, ONA)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel der Netflix-Serie „Dino Girl Gauko“ nach der Idee von Akira Shigino, am 20. März 2020 gestartet. Im Mittelpunkt steht Naoko, die sich bei Wut in einen Dinosaurier verwandelt. In ihrer eigentlich gewöhnlichen Stadt begegnen Naoko und ihre Freunde weiterhin Außerirdischen und Robotern und erleben allerhand Seltsames.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/115794
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Dino_Girl_Gauko
+
+- id: 188057 # Tayo Mission Ace (2016, Film)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Kinofilm zur südkoreanischen Animationsserie um den kleinen Bus Tayo (2016). Duri lässt beim Rennen sein liebstes Spielzeugauto Ace auf der Straße fallen. Rubby, der gerade die Straße säubert, hält es für Müll und wirft es weg. Als Duri, Hana und Tayo nach Ace suchen, ist Ace längst ins Spielzeugland gebracht worden, einen Ort, an dem ausrangierte Spielsachen ohne Menschen zusammenleben. Die drei machen sich auf, Ace zurückzubringen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/188057
+    - name: TMDB
+      url: https://www.themoviedb.org/movie/422032
 
 - id: 10016095 # Hyperventilation (2017, ONA, sehr kurze Folgen; Folgenzahl: anime2you 6, TMDB 7 — im Text nicht genannt)
   umfang: titel

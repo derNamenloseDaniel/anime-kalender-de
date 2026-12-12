@@ -154,6 +154,12 @@ pruefe('Stitch-Kasten mit Ausstrahlung 2013: „Alle 29 Folgen auf Deutsch“, k
 const stitchOhne = await kastenText(stitch(900443), [fernsehen(900443)], '2026-10-05')
 pruefe('Stitch-Kasten ohne Ausstrahlung: „2 von 29 Folgen erschienen“ (nur die Sendungen)', stitchOhne.includes('2 von 29 Folgen erschienen'), stitchOhne)
 
+/* Ein Kaufweg mit belegter Spanne (`watchLinks.dubRanges`) deckt die Folgen davor; eine Spanne aus der Telekom-Annahme ist kein Beleg. */
+const kaufweg = (id: number, abgeleitet?: 'telekom-annahme'): Title =>
+  ({ ...titel(id, 16), streams: [], watchLinks: [{ name: 'Amazon', url: 'https://x/k', kind: 'buy', dubRanges: [{ from: 1, to: 8, dub: true }], ...(abgeleitet ? { dubAbgeleitet: abgeleitet } : {}) }] }) as unknown as Title
+pruefe('Kaufweg mit belegter Spanne 1–8 deckt die Folgen vor dem Termin ab Folge 9', davorOhneBeleg([kaufweg(900451)], [abwurf(900451, 9, 8)], HEUTE).length === 0)
+pruefe('Kaufweg mit Spanne aus der Telekom-Annahme belegt nichts: Folgen 1–8 gemeldet', JSON.stringify(davorOhneBeleg([kaufweg(900452, 'telekom-annahme')], [abwurf(900452, 9, 8)], HEUTE).map((f) => f.fehlen)) === '[[1,2,3,4,5,6,7,8]]')
+
 /* Verdrahtung des Bestandswächters als eigener Prozess gegen einen Wegwerf-Ordner: Fund mit Marke, Zählzeile, Exitcode (Prüfer 5072). */
 const wurzel = mkdtempSync(join(tmpdir(), 'folgen-vor-start-'))
 try {

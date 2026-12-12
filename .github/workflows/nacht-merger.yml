@@ -26,6 +26,11 @@ on:
         description: 'Höchstens so viele Merges je Lauf'
         type: string
         default: '3'
+  # **Nur das Prüfer-Ende (Auftrag schreiblast-laeufe-senken, 10.12.2026):** 1823 Läufe am 10.12. bei Budget 500, 760 davon workflow_run des Mergers.
+  # Ein Merge wird erst mit dem Prüfer-Urteil möglich: Kettenende ohne Urteil startet den Prüfer (`nach-kette`), dessen Ende startet den Merger;
+  # ein Nachtrag (auch die Abnahme) startet den Prüfer neu (`neustart`), dessen Ende ebenfalls. Das Ende von Kette und Nachtrag-Workflow konnte
+  # darum nie etwas mergen, erzeugte aber je PR-Push und je Kommentar einen Lauf (GitHub filtert workflow_run nicht nach conclusion: ein
+  # übersprungener Job zählt als Lauf). Fehlt ein Fall (Kette desselben Kopfes von Hand neu gestartet), holt ihn der Wecker nach (alle 20 min).
   # **Ereignisgesteuert (Auftrag merger-ereignis-0812, 08.12.2026):** gemessen 07./08.12. wartete ein PR 87,5 % der Zeit zwischen erstem
   # Prüfer-ok und Merge mit ok und grüner Kette auf den nächsten Wecker-Lauf (10–31 min). Jetzt startet auch das Ende von Kette, Prüfer
   # und Nachtrag-Neustart den Merger; der Wecker (alle 20 min, `worker/src/wecker.ts`) bleibt als Rückfall. Gearbeitet wird nur nach
@@ -39,7 +44,7 @@ on:
   #    Ob sein *Ende* ein workflow_run-Ereignis erzeugt, sagt die Doku nicht ausdrücklich: UNBELEGT, nach dem ersten Lauf auf main messen
   #    (Merger-Läufe mit event=workflow_run nach einem PR-Prüfer-Lauf). Fällt es aus, fängt der Wecker den Fall wie bisher.
   workflow_run:
-    workflows: ['PR-Prüfkette', 'PR-Prüfer', 'PR-Prüfer — Neustart bei Nachtrag']
+    workflows: ['PR-Prüfer']
     types: [completed]
 
 # Konflikt-Alarm (Label `zug-konflikt`, ein Kommentar; 08.12.2026) schreibt wie Merge und Label `nacht-merger` mit dem PAT; ohne PAT ist es ein

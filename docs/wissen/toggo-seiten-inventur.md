@@ -2,6 +2,8 @@
 
 Quelle der Serienseiten: Katalog der TOGGO-Schnittstelle (`production-n.toggo.de/api/assetstore/vod/asset?filter=type[series]`, 253 Serien, abgerufen 24.11.2026) gegen `public/data/titles.json` (2929 Titel) und `public/data/cartoons.json` (922 Cartoons) von main. Adressen kürzen `…` zu `…`.
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug`):** Die Tabellen unten sind die Inventur vom 24.11.2026 und bleiben als Geschichte stehen; `public/data/titles.json` hat inzwischen 2930 Titel, `cartoons.json` 925 (Messung: `node -e` über `.length`), `data/toggo.json` trägt `katalog` mit 252 Serien (`geholtAm` 10.12.2026). Gebaut ist die Zuordnung in `pipeline/lib/toggo-seiten.ts` (Rechnung) und `pipeline/bau/13-1-toggo-seiten.ts` (Bau, Handliste `data/curated/toggo-seiten.yaml` mit den Schlüsseln `pokemon`, `titel`, `falsch`); der Wächter heißt `pipeline/check-toggo-seiten-bestand.ts` (Bestandsliste `tools/check-bestand-liste.txt`) und führt `OHNE_SERIE` mit genau den vier Ausnahmen aus dem Abschnitt „Unverändert und offen“. Stichprobe gegen `public/data/titles.json`: die Links der Kennungen 481, 482, 527, 1564, 20992, 177166 stehen wie in der Tabelle, 2547, 2225 und 2836 tragen keinen TOGGO-Link, Dragon Ball Daima (170083) hat weiter zwei Serienlinks.
+
 ## Anime-Titel (`titles.json`): 12 Titel geändert oder ergänzt
 
 | Kennung | Titel | bisheriger Link | richtiger Link | Beleg |

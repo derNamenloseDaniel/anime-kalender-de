@@ -183,7 +183,7 @@ export function umleitungen(zeilen: KennungsZeile[]): [number, number][] {
   return zeilen.filter((z) => z[3] !== undefined).map((z) => [z[0], z[3]!])
 }
 
-/** Schreibt `wurzel` (= `dist/data`) in unseren Kennungen um und legt `anilist-ak.json` (`[[ak, anilist], …]`) für Import und Favoriten-Umschreibung sowie `ak-umleitung.json` ab. */
+/** Schreibt `wurzel` (= `dist/data`) in unseren Kennungen um und legt `ak-umleitung.json` ab (`anilist-ak.json` entfällt seit 11.12.2026: kein Leser mehr). */
 export function uebersetzeVerzeichnis(wurzel: string, kennungenPfad: string): { dateien: number } {
   const { akVon, zeilen } = ladeAkVon(kennungenPfad)
   let dateien = 0
@@ -200,7 +200,6 @@ export function uebersetzeVerzeichnis(wurzel: string, kennungenPfad: string): { 
     dateien++
   }
   uebersetzeTeildateien(wurzel, akVon)
-  schreibe(join(wurzel, 'anilist-ak.json'), zeilen.map((z) => [z[3] ?? z[0], z[1]]))
   schreibe(join(wurzel, 'ak-umleitung.json'), [...mitVersatz(umleitungen(zeilen), staffelVersatz(zeilen, staffelGrenzenNeben(kennungenPfad))), ...cartoonUmzug(kennungenPfad, akVon)])
   return { dateien }
 }

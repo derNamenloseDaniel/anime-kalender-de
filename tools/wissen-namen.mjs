@@ -33,8 +33,8 @@ import { ANFAENGE } from './wissen-pfade.mjs'
 export const GRENZE_PFAD = 'tools/wissen-namen-grenze.json'
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 10.12.2026.'
 const CODE_PFAD = /^[\w./-]+\.(?:ts|tsx|js|mjs|cjs|sh)$/
-const DATUM = /\d{1,2}\.\d{1,2}\.(?:\d{2}|\d{4})?(?!\d)|\d{4}-\d{2}-\d{2}/
-const VERGANGEN = /(?<!\p{L})(?:früher|zuvor|vormals|ehemals|bisher|vorher|nicht mehr|ersetzt|entfernt|gelöscht|überholt|umbenannt|verschoben|ausgelagert|entfällt|entfallen|alt(?:e[mnrs]?)?)(?!\p{L})/iu
+export const DATUM = /\d{1,2}\.\d{1,2}\.(?:\d{2}|\d{4})?(?!\d)|\d{4}-\d{2}-\d{2}/
+export const VERGANGEN = /(?<!\p{L})(?:früher|zuvor|vormals|ehemals|bisher|vorher|nicht mehr|ersetzt|entfernt|gelöscht|überholt|umbenannt|verschoben|ausgelagert|entfällt|entfallen|alt(?:e[mnrs]?)?)(?!\p{L})/iu
 // Zwischentext, der Name und Pfad zu einer Aussage „der Name steht in der Datei“ verbindet: `name` in `pfad`, `name` (`pfad`);
 // `pfad` (`name`), `pfad`: `name`, `pfad` `name`. Alles andere (Komma, „aus … in …“, Nebensatz) ist kein eindeutiger Beleg.
 const NAME_VOR_PFAD = /^(?: \(|(?: \p{L}+)? (?:in|aus) (?:der Datei )?)$/u

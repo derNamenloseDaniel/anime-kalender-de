@@ -3,6 +3,12 @@
 Auftrag (Daniel, 20.11.2026): „es gibt eine große Lücke bei pokemon. viele der staffel teile fehlen.“
 Stand der Daten: `public/data` auf `main` vom 20.11.2026, `data/tmdb-folgen.json` (TMDB 60572, geholt 06.10./09.11.2026).
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug` 77b6a1cbd0; dieses Blatt bleibt die Inventur vom 20.11.2026, nichts darunter ist umgeschrieben):**
+- Der „Sicherer Bauweg“ unter „Ursache“ und Punkt 2 der „Offenen Liste“ ist gebaut, nur unter anderem Pfad: die Datei liegt in `data/curated/pokemon-staffeln.yaml` (12 Titel-Abschnitte, Leser `pipeline/lib/pokemon-staffeln.ts`, nicht in `staffelStaende()`). Beleg: `grep -c "anilistId:" data/curated/pokemon-staffeln.yaml`.
+- L1 ist behoben: Die Detaildatei trägt `s: [[Staffel, von, bis], …]`, `public/data/franchises.json` führt je Pokémon-Titel `staffelQuelle` und `staffelBis`; 527 steht dort als Staffel 1–5, 1564 als 6–9, 1565 als 10–13, 97634 als 20–22, 112153 als 23–25. Beleg: `node -e` über `franchises.json["527"]` (13 Mitglieder mit `staffelQuelle`); die Reihe 527 zählt heute 132 Mitglieder (damals 66).
+- L2 ist teilweise behoben: Horizonte (158871) hat vier Staffeln (`data/curated/horizonte-staffeln.yaml`) und `episodes` 162 in `titles.json` (`staffelQuelle` 1, `staffelBis` 4) (Beleg: `grep -c "name:" data/curated/horizonte-staffeln.yaml` = 4); das TV-Release mit 57 Folgen (L2) wurde nicht neu gemessen.
+- L3 bis L6 sind nicht neu gemessen (kein Netz in diesem Abgleich). Staffelnamen (L5): `grep -c "name:" data/curated/pokemon-staffeln.yaml` = 0, bei Horizonte 4.
+
 **Grenzen dieses Laufs.** Der Cloud-Lauf erreicht pokewiki.de, bisafans.de, fernsehserien.de, de.wikipedia.org, wunschliste.de,
 synchronkartei.de und graphql.anilist.co nicht (Proxy 403, gemessen 20.11.2026). Belastbar sind deshalb nur Quellen, die schon im Repo liegen
 (TMDB-Staffeln mit deutschen Folgentiteln, Titel-Stammdaten, Releases). **Deutsche Starttermine je Staffel sind darum nicht neu belegt;

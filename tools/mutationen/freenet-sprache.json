@@ -4530,13 +4530,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Objekt-Eigenschaft entfernt workflow",
+  "name": "shared/weckplan.ts:34 Objekt-Eigenschaft entfernt workflow",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "workflow: 'freenet-sprache.yml'",
     "ersetze": "...{}",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [
@@ -4544,13 +4544,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Objekt-Eigenschaft entfernt stunden",
+  "name": "shared/weckplan.ts:34 Objekt-Eigenschaft entfernt stunden",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "stunden: [22]",
     "ersetze": "...{}",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [
@@ -4558,13 +4558,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Zahl 22 → 0",
+  "name": "shared/weckplan.ts:34 Zahl 22 → 0",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "22",
     "ersetze": "0",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [
@@ -4572,13 +4572,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Objekt-Eigenschaft entfernt wochentag",
+  "name": "shared/weckplan.ts:34 Objekt-Eigenschaft entfernt wochentag",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "wochentag: 6",
     "ersetze": "...{}",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [
@@ -4586,13 +4586,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Zahl 6 → 0",
+  "name": "shared/weckplan.ts:34 Zahl 6 → 0",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "6",
     "ersetze": "0",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [
@@ -4600,13 +4600,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Objekt-Eigenschaft entfernt abstandMin",
+  "name": "shared/weckplan.ts:34 Objekt-Eigenschaft entfernt abstandMin",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "abstandMin: 4320",
     "ersetze": "...{}",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [
@@ -4614,13 +4614,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:32 Zahl 4320 → 0",
+  "name": "shared/weckplan.ts:34 Zahl 4320 → 0",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "4320",
     "ersetze": "0",
-    "zeile": 32
+    "zeile": 34
    }
   ],
   "tests": [

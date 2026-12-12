@@ -89,3 +89,27 @@ export function bewerteAnkuendigung(text: string): AnkuendigungsBefund {
   }
   return b
 }
+
+/** Ergebnis der Ratsche „Einträge ohne Abruftag“ (N-250): `ueber` Einträge mehr als erlaubt, oder `hinweis`, wenn die Grenze sinken kann. */
+export interface AbrufRatsche {
+  ueber: number
+  fehler?: string
+  hinweis?: string
+}
+
+/** Die Zahl der Einträge ohne Abruftag darf nicht steigen: über der Grenze rot, darunter Hinweis „Grenze kann sinken“, gleich still. */
+export function abrufRatsche(nichtPruefbar: number, erlaubt: number): AbrufRatsche {
+  if (nichtPruefbar > erlaubt) {
+    return { ueber: nichtPruefbar - erlaubt, fehler: `${nichtPruefbar} Einträge ohne Abruftag im Kommentar statt höchstens ${erlaubt}: neue Einträge brauchen „Abruf TT.MM.JJJJ“ im Kommentar direkt darüber` }
+  }
+  if (nichtPruefbar < erlaubt) return { ueber: 0, hinweis: `Grenze kann sinken: ${nichtPruefbar} Einträge ohne Abruftag, erlaubt ${erlaubt} (der Bestandsbau senkt sie mit --festschreiben)` }
+  return { ueber: 0 }
+}
+
+export const ABRUF_GRENZE_HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 12.12.2026 (N-250).'
+
+/** Inhalt der Grenzdatei nach dem Festschreiben; `null`, wenn die Zahl über der alten Grenze liegt (die Grenze steigt nie). */
+export function abrufGrenzeNeu(nichtPruefbar: number, erlaubt: number): string | null {
+  if (nichtPruefbar > erlaubt) return null
+  return `${JSON.stringify({ _hinweis: ABRUF_GRENZE_HINWEIS, erlaubt: nichtPruefbar }, null, 2)}\n`
+}

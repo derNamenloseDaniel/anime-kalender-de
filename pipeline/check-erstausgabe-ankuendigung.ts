@@ -5,10 +5,10 @@
  * Aufruf: `npm run check:logic`.
  */
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { abrufTag, bewerteAnkuendigung } from './lib/erstausgabe-ankuendigung.ts'
+import { abrufGrenzeNeu, abrufRatsche, abrufTag, bewerteAnkuendigung } from './lib/erstausgabe-ankuendigung.ts'
 
 let verletzt = 0
 let faelle = 0
@@ -52,12 +52,26 @@ pruefe('Kommentar des Vorgängers zählt nicht', bewerteAnkuendigung(`${eintrag(
 pruefe('Grenze: „von“ gleich Abruftag ist nicht rot', bewerteAnkuendigung(eintrag(900011, '2026-12-09', ['Abruf 09.12.2026'])).rot.length === 0)
 pruefe('Grenze: „von“ einen Tag nach dem Abruf ist rot', bewerteAnkuendigung(eintrag(900012, '2026-12-10', ['Abruf 09.12.2026'])).rot.length === 1)
 
+/* Ratsche N-250: Zahl der Einträge ohne Abruftag. Steigt → rot, gleich → grün, sinkt → Hinweis „Grenze kann sinken“. */
+pruefe('Ratsche: Zahl über der Grenze ist rot und zählt die Mehrzahl', abrufRatsche(82, 81).ueber === 1 && /82 Einträge ohne Abruftag.*höchstens 81/.test(abrufRatsche(82, 81).fehler ?? ''), abrufRatsche(82, 81))
+pruefe('Ratsche: gleiche Zahl ist grün und still', JSON.stringify(abrufRatsche(81, 81)) === '{"ueber":0}', abrufRatsche(81, 81))
+pruefe('Ratsche: Zahl darunter ist grün mit Hinweis „Grenze kann sinken“', abrufRatsche(80, 81).ueber === 0 && !abrufRatsche(80, 81).fehler && /Grenze kann sinken: 80 .* erlaubt 81/.test(abrufRatsche(80, 81).hinweis ?? ''), abrufRatsche(80, 81))
+pruefe('Ratsche: von 0 auf 1 ist rot (Grenze 0 gilt)', abrufRatsche(1, 0).ueber === 1)
+pruefe('Festschreiben: Anstieg wird abgelehnt', abrufGrenzeNeu(82, 81) === null)
+pruefe('Festschreiben: Senkung schreibt die neue Zahl', JSON.parse(abrufGrenzeNeu(80, 81) ?? '{}').erlaubt === 80, abrufGrenzeNeu(80, 81))
+pruefe('Festschreiben: gleiche Zahl bleibt', JSON.parse(abrufGrenzeNeu(81, 81) ?? '{}').erlaubt === 81)
+
 /* Prozess: Exit-Code, Schlusszeile und Titelmarke gegen eine Kulissendatei im Temp-Ordner. */
 const wo = mkdtempSync(join(tmpdir(), 'erst-ankuendigung-'))
-const lauf = (inhalt: string) => {
+const grenze = (erlaubt: number) => {
+  const datei = join(wo, 'grenze.json')
+  writeFileSync(datei, JSON.stringify({ _hinweis: 'x', erlaubt }))
+  return datei
+}
+const lauf = (inhalt: string, erlaubt = 2, ...mehr: string[]) => {
   const datei = join(wo, 'von-hand.yaml')
   writeFileSync(datei, inhalt)
-  return spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', datei], { encoding: 'utf8', timeout: 60000, cwd: join(import.meta.dirname, '..') })
+  return spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', datei, '--grenze', grenze(erlaubt), ...mehr], { encoding: 'utf8', timeout: 60000, cwd: join(import.meta.dirname, '..') })
 }
 try {
   const rot = lauf(text)
@@ -66,6 +80,45 @@ try {
   pruefe('Prozess rot: Warnzeile nennt den Eintrag mit „Morgen“', rot.stdout.includes('⚠ WARNUNG Erstausgabe von Hand: 1 ') && rot.stdout.includes(': 900001'), rot.stdout.slice(0, 300))
   const marken = rot.stdout.split('\n').filter((z) => z.includes('"pruefung":"erstausgabe-ankuendigung"'))
   pruefe('Prozess rot: genau eine Titelmarke je Fund (900001, 900002)', marken.length === 2 && marken[0]!.includes('"titleId":900001') && marken[1]!.includes('"titleId":900002'), marken)
+  const mehr = lauf(text, 1)
+  pruefe('Prozess Ratsche: 2 ohne Abruftag bei Grenze 1 ist rot (Exit 1, „VERSTÖSSE: 3“ = 2 rot + 1 darüber)', mehr.status === 1 && /VERSTÖSSE: 3\s*$/.test(mehr.stdout) && /2 Einträge ohne Abruftag im Kommentar statt höchstens 1/.test(mehr.stderr), [mehr.status, mehr.stdout.slice(-80), mehr.stderr.slice(-300)])
+  const ohneRot = [eintrag(900003, '2026-12-10', ['Abruf 10.12.2026']), eintrag(900005, '2026-12-10', []), eintrag(900006, '2026-12-10', [])].join('\n')
+  const ratscheRot = lauf(ohneRot, 1)
+  pruefe('Prozess Ratsche allein: nur die Zahl ist rot (Exit 1, „VERSTÖSSE: 1“)', ratscheRot.status === 1 && /VERSTÖSSE: 1\s*$/.test(ratscheRot.stdout), [ratscheRot.status, ratscheRot.stdout.slice(-120)])
+  const gleich = lauf(ohneRot, 2)
+  pruefe('Prozess Ratsche: gleiche Zahl grün, ohne Hinweis', gleich.status === 0 && /VERSTÖSSE: 0/.test(gleich.stdout) && !/Grenze kann sinken/.test(gleich.stdout), [gleich.status, gleich.stdout.slice(-200)])
+  const sinkt = lauf(ohneRot, 5)
+  pruefe('Prozess Ratsche: Zahl sinkt → grün mit Hinweis „Grenze kann sinken“', sinkt.status === 0 && /Grenze kann sinken: 2 /.test(sinkt.stdout), [sinkt.status, sinkt.stdout.slice(-300)])
+  const fest = lauf(ohneRot, 5, '--festschreiben')
+  pruefe('Prozess --festschreiben: Grenze 5 → 2 geschrieben', fest.status === 0 && JSON.parse(readFileSync(join(wo, 'grenze.json'), 'utf8')).erlaubt === 2, [fest.status, fest.stdout, fest.stderr])
+  const festHoch = lauf(ohneRot, 1, '--festschreiben')
+  pruefe('Prozess --festschreiben bei Anstieg: Exit 1, Datei unverändert', festHoch.status === 1 && /nicht festgeschrieben/.test(festHoch.stderr) && JSON.parse(readFileSync(join(wo, 'grenze.json'), 'utf8')).erlaubt === 1, [festHoch.status, festHoch.stderr])
+  /* Basis zug: das Minimum aus eigener Grenze (81) und origin/main (1) gilt; ohne PR-Ereignis gilt die eigene. */
+  const repo = join(wo, 'repo')
+  mkdirSync(repo)
+  const git = (...a: string[]) => spawnSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { encoding: 'utf8', timeout: 30000 })
+  const gdatei = join(repo, 'g.json')
+  git('init', '-q', '-b', 'main')
+  writeFileSync(gdatei, JSON.stringify({ erlaubt: 1 }))
+  git('add', 'g.json')
+  git('commit', '-q', '-m', 'main')
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD')
+  writeFileSync(gdatei, JSON.stringify({ erlaubt: 81 }))
+  const yaml = join(wo, 'zug.yaml')
+  writeFileSync(yaml, ohneRot)
+  const gegenMain = (env: Record<string, string>) => spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', yaml, '--grenze', gdatei], { encoding: 'utf8', timeout: 60000, cwd: join(import.meta.dirname, '..'), env: { ...process.env, ...env } })
+  const zug = gegenMain({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' })
+  pruefe('Prozess Basis zug: main erlaubt 1, eigene Datei 81, 2 gefunden → rot', zug.status === 1 && /VERSTÖSSE: 1\s*$/.test(zug.stdout), [zug.status, zug.stdout.slice(-200)])
+  const ohneZug = gegenMain({ GITHUB_EVENT_NAME: '', GITHUB_BASE_REF: '' })
+  pruefe('Prozess ohne Basis zug: die eigene Grenze 81 gilt → grün', ohneZug.status === 0, [ohneZug.status, ohneZug.stdout.slice(-200)])
+  const kaputt = lauf(ohneRot, Number.NaN)
+  pruefe('Prozess: Grenzdatei ohne Zahl ist rot (Exit 1, „VERSTÖSSE: 1“)', kaputt.status === 1 && /VERSTÖSSE: 1\s*$/.test(kaputt.stdout) && /keine Zahl/.test(kaputt.stderr), [kaputt.status, kaputt.stdout.slice(-100), kaputt.stderr.slice(-200)])
+  const ohneMain = join(wo, 'ohne-main')
+  mkdirSync(ohneMain)
+  spawnSync('git', ['-C', ohneMain, 'init', '-q', '-b', 'zug'], { timeout: 30000 })
+  writeFileSync(join(ohneMain, 'g.json'), JSON.stringify({ erlaubt: 81 }))
+  const keinMain = spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', yaml, '--grenze', join(ohneMain, 'g.json')], { encoding: 'utf8', timeout: 60000, cwd: join(import.meta.dirname, '..'), env: { ...process.env, GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' } })
+  pruefe('Prozess Basis zug ohne lesbares origin/main: rot statt still grün (fail closed)', keinMain.status === 1 && /VERSTÖSSE: 1\s*$/.test(keinMain.stdout) && /kein Urteil möglich/.test(keinMain.stderr), [keinMain.status, keinMain.stdout.slice(-100), keinMain.stderr.slice(-200)])
   const gruen = lauf([eintrag(900003, '2026-12-10', ['Abruf 10.12.2026']), eintrag(900004, '2026-12-10', ['Abruf 11.12.2026']), eintrag(900005, '2026-12-10', [])].join('\n'))
   pruefe('Prozess grün: Exit 0, „VERSTÖSSE: 0“, 1 nicht prüfbar', gruen.status === 0 && /VERSTÖSSE: 0/.test(gruen.stdout) && /1 nicht prüfbar/.test(gruen.stdout), gruen.stdout)
 } finally {

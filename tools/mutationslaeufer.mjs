@@ -4,7 +4,11 @@
  * Testbefehl(e) laufen lassen, Dateien aus der Kopie zurücksetzen. Rot = entdeckt, GRÜN = überlebt.
  *
  * Aufruf: node tools/mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test "<befehl>" …]
- *           [--cwd <ordner>] [--timeout <sek>] [--log <ordner>]
+ *           [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]
+ * --json <datei>: schreibt nach dem Lauf eine JSON-Liste, je Mutant in Listenreihenfolge { name, datei, zeile, ergebnis, kontrolle, faengt, detail, dauerMs }
+ *   (nur dort, wo der Aufrufer sie hinlegt). ergebnis ist das Urteil des Läufers unverändert („rot“, „GRÜN“ = überlebt, „nicht gefunden“, „mehrdeutig“,
+ *   „wirkungslos“, „unbrauchbar“); ein Zeitlimit steht als detail „Zeitlimit“ bei „rot“. datei/zeile: erste Änderung, null bei der Kontrolle.
+ *   faengt: der erste rote Testbefehl (der Läufer bricht dort ab), sonst []. Textausgabe und Exit-Codes bleiben gleich.
  * Mutanten (JSON-Liste), Dateipfade relativ zu --cwd, Windows-, Git-Bash- (/c/…) und Slash-Pfade:
  *   { "name": "…", "aenderungen": [{ "datei": "a.ts", "suche": "…", "ersetze": "…", "nr": 2, "zeile": 14 }],
  *     "tests": ["…"] }      // tests je Mutant überschreibt --test
@@ -96,6 +100,7 @@ export function planeMutant(m, originale, cwd) {
   const jeDatei = new Map()
   const diff = []
   const hinweise = []
+  const stellen = []
   for (const a of m.aenderungen) {
     const pfad = normalisierePfad(a.datei, cwd)
     const orig = originale.get(pfad).toString("utf8")
@@ -105,6 +110,7 @@ export function planeMutant(m, originale, cwd) {
     jeDatei.get(pfad).push(s)
     if (s.verrutscht) hinweise.push(`Hinweis ${a.datei}: zeile verrutscht: Liste sagt ${s.verrutscht.soll}, Anker steht auf ${s.verrutscht.ist}`)
     const alt = orig.slice(s.index, s.index + s.laenge)
+    stellen.push({ datei: a.datei, zeile: zeileVon(orig, s.index) })
     diff.push(`@@ ${a.datei}:${zeileVon(orig, s.index)}`, ...alt.split("\n").map((z) => `- ${z}`), ...s.ersetze.split("\n").map((z) => `+ ${z}`))
   }
   const texte = new Map()
@@ -118,8 +124,8 @@ export function planeMutant(m, originale, cwd) {
     texte.set(pfad, text)
   }
   const gleich = [...texte].every(([pfad, t]) => t === originale.get(pfad).toString("utf8"))
-  if (m.aenderungen.length > 0 && gleich) return { urteil: "wirkungslos", detail: "Text nach der Änderung unverändert", diff, hinweise }
-  return { texte, diff, hinweise }
+  if (m.aenderungen.length > 0 && gleich) return { urteil: "wirkungslos", detail: "Text nach der Änderung unverändert", diff, hinweise, stellen }
+  return { texte, diff, hinweise, stellen }
 }
 
 // Laufende Testprozesse: ein Signal an den Läufer beendet sie vor dem Zurückspielen.
@@ -222,14 +228,38 @@ export async function probiereTests(tests, cwd, timeout) {
   return { urteil: "GRÜN", fangend: "", detail: "alle Tests grün", ausgabe: "" }
 }
 
+/**
+ * Flag-Wache (N-175), absichtlich hier statt aus tools/flags-pruefen.mjs: mutationsprobe.yml kopiert nur diese eine Datei aus main
+ * (sparse-checkout), ein Import des Nachbarn bräuchte eine Workflow-Änderung. Gleiche Regel wie flags-pruefen.mjs (Test: tools/werkzeug-flags.test.mjs).
+ * `--help`/`-h` zeigt die Nutzung (Exit 0), ein unbekanntes Flag (`-` plus Buchstabe oder Strich) endet mit Exit 2, bevor eine Datei gelesen oder mutiert wird.
+ */
+const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]'
+const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--log": 1, "--json": 1 }
+export function flagWache(argv) {
+  let unbekannt = null
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === "--help" || a === "-h") {
+      console.log(`Aufruf: node tools/${NUTZUNG}`)
+      return 0
+    }
+    if (Object.hasOwn(FLAG_WERTE, a)) i += FLAG_WERTE[a]
+    else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
+  }
+  if (unbekannt === null) return null
+  console.error(`mutationslaeufer.mjs: unbekanntes Flag ${unbekannt}, nichts getan.\nAufruf: node tools/${NUTZUNG}`)
+  return 2
+}
+
 function parseArgs(argv) {
-  const opt = { tests: [], timeout: 300, cwd: process.cwd(), log: "", liste: "" }
+  const opt = { tests: [], timeout: 300, cwd: process.cwd(), log: "", json: "", liste: "" }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === "--test") opt.tests.push(argv[++i] ?? "")
     else if (a === "--cwd") opt.cwd = resolve(argv[++i] ?? ".")
     else if (a === "--timeout") opt.timeout = Number(argv[++i])
     else if (a === "--log") opt.log = resolve(argv[++i] ?? ".")
+    else if (a === "--json") opt.json = resolve(argv[++i] ?? ".")
     else opt.liste = a
   }
   return opt
@@ -337,6 +367,23 @@ export function pruefeDatenNach(cwd, vorher) {
   return { daten, fehler: daten.length > 0 ? datenZuruecksetzen(cwd, daten, vorher, nachher) : [] }
 }
 
+// --json: je Mutant ein Eintrag, Werte wie der Läufer sie kennt (ergebnis = Urteil unverändert, faengt = erster roter Test).
+export function jsonEintraege(zeilen) {
+  return zeilen.map((z) => {
+    const erste = z.stellen?.[0] ?? z.m.aenderungen[0]
+    return {
+      name: z.m.name,
+      datei: erste?.datei ?? null,
+      zeile: erste?.zeile ?? null,
+      ergebnis: z.urteil,
+      kontrolle: z.kontrolle,
+      faengt: z.fangend ? [z.fangend] : [],
+      detail: z.detail ?? "",
+      dauerMs: z.dauerMs ?? 0,
+    }
+  })
+}
+
 async function lauf(opt, mutanten, originale) {
   const grund = new Set(mutanten.flatMap((m) => testsVon(m, opt)))
   for (const t of grund) {
@@ -348,6 +395,7 @@ async function lauf(opt, mutanten, originale) {
   }
   const zeilen = []
   for (const m of mutanten) {
+    const beginn = Date.now()
     const plan = planeMutant(m, originale, opt.cwd)
     const tests = testsVon(m, opt)
     let z = { m, kontrolle: m.aenderungen.length === 0, ...plan }
@@ -369,6 +417,7 @@ async function lauf(opt, mutanten, originale) {
         z = { ...z, daten: wache.daten, detail: z.detail ? `${z.detail}; ${text}` : text }
       }
     }
+    z = { ...z, dauerMs: Date.now() - beginn }
     zeilen.push(z)
     if (opt.log) schreibeLog(opt.log, zeilen.length, z)
     console.log(`${z.urteil.padEnd(14)} ${m.name} ${z.detail ? `(${z.detail})` : ""}`)
@@ -510,9 +559,11 @@ export function kontrollenMitTests(mutanten, global) {
 }
 
 export async function main(argv) {
+  const ende = flagWache(argv)
+  if (ende !== null) return ende
   const opt = parseArgs(argv)
   if (!opt.liste || !(opt.timeout > 0)) {
-    console.error('Aufruf: mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>]')
+    console.error('Aufruf: mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]')
     return 2
   }
   const mutanten = kontrollenMitTests(normalisiereListe(parseListeText(readFileSync(normalisierePfad(opt.liste, process.cwd(), process.platform), "utf8"))), opt.tests)
@@ -545,6 +596,7 @@ export async function main(argv) {
     if (!zeilen) return 2
     const md = tabelle(zeilen)
     if (opt.log) writeFileSync(join(opt.log, "tabelle.md"), `${md}\n`)
+    if (opt.json) writeFileSync(opt.json, `${JSON.stringify(jsonEintraege(zeilen), null, 2)}\n`)
     console.log(`\n${md}`)
     const schlecht = bewerte(zeilen)
     console.log(`\n${schlusszeile(zeilen)}`)

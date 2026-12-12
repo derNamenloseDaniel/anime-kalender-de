@@ -9,7 +9,7 @@ import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeJoynFenster } from './13-1-joyn-fenster.ts'
 import { setzeToggoFenster } from './13-1-toggo-fenster.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
-import { providerName } from '../../shared/mappings.ts'
+import { providerName } from '../../shared/mappings-anbieter.ts'
 
 /** Handlung je Titel, mit belegter Herkunft der deutschen Fassung. */
 export interface SynopsisEintrag {

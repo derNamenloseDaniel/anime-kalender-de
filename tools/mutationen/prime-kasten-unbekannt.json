@@ -18,7 +18,7 @@
   { "name": "Bau: Grund des Urteils nicht in der Liste", "tests": ["npx tsx pipeline/check-fetch-pruefungen-unbekannt.ts"],
     "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "...(urteil && { zuTun: urteil.zuTun })", "ersetze": "" }] },
   { "name": "Bau: Zählzeile nicht ins Protokoll", "tests": ["npx tsx pipeline/check-fetch-pruefungen-unbekannt.ts"],
-    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "if (zaehlzeile(unbekanntZaehler)) log(zaehlzeile(unbekanntZaehler))", "ersetze": "void zaehlzeile" }] },
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-bericht.ts", "suche": "if (zaehlzeile(unbekanntZaehler)) log(zaehlzeile(unbekanntZaehler))", "ersetze": "void zaehlzeile" }] },
   { "name": "Bau: Kennzeichen nie gelesen", "tests": ["npx tsx pipeline/check-fetch-pruefungen-unbekannt.ts"],
     "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "const unbekannt = istUnbekannteSeite(gruppe.map((m) => m.notiz))", "ersetze": "const unbekannt = false" }] },
 

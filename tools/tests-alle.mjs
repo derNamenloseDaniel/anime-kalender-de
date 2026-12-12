@@ -27,7 +27,7 @@ const alleTests = nachOrt(findeTests(tools, wurzel), leseOrt(wurzel), 'tests', m
 const nachtsMit = alleTests.filter((t) => leseOrt(wurzel).tests?.[`tools/${t}`]?.ort === 'nachts')
 if (modus === 'pr' && nachtsMit.length > 0) console.log(`tests-alle: Nacht-Tests mit berührter Lesedatei laufen im PR mit: ${nachtsMit.join(', ')}`)
 const alle = process.argv.includes('--alle')
-const LANGSAM = ['quellen-pr.test.mjs', 'quellen-pr-pruefung.test.mjs', 'bash-an-angehaengtes-log.test.mjs', 'commit-data.test.mjs', 'akroot-schreibziel.test.mjs', 'kopf-pruefen.test.mjs', 'ladezeiten-messen.test.mjs', 'ladezeiten-lauf.test.mjs', 'lauf-status-pillen-bild.test.mjs']
+const LANGSAM = ['quellen-pr.test.mjs', 'quellen-pr-pruefung.test.mjs', 'bash-an-angehaengtes-log.test.mjs', 'commit-data.test.mjs', 'akroot-schreibziel.test.mjs', 'akroot-schreibziel-2.test.mjs', 'kopf-pruefen.test.mjs', 'ladezeiten-messen.test.mjs', 'ladezeiten-lauf.test.mjs', 'lauf-status-pillen-bild.test.mjs']
 const teil = leseTeil(process.argv)
 const tests = teil ? waehleTeil(alleTests, teil, LANGSAM) : alleTests
 if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von ${alleTests.length} Tests.`)

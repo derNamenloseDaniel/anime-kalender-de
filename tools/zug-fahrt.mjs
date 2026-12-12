@@ -26,7 +26,7 @@ import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { istBotDatei } from './pr-nachrechnen-bot-pfade.mjs'
 import { HALT_ZWEIG, haltGesetzt, nimmAusDemZug, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
 import { zugHerkunft, zugPrVonCommit } from './zug-herkunft.mjs'
-import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
+import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
 const SCHALTER_PFAD = 'tools/zug-aktiv.json'
@@ -291,10 +291,10 @@ function fahrtGruen(ctx, lauf) {
 }
 
 /** Probe „main allein“: main-Kopf plus leerer Commit, PR gegen main; die Kette läuft darauf ohne Unter-PRs. */
-export function starteProbe({ gh, git, melde, trocken }) {
-  if (trocken) return ende(melde, 'trocken: Probe main allein würde starten')
+export function starteProbe({ gh, git, melde, trocken }, { nr = 1, rot = [] } = {}) {
+  if (trocken) return ende(melde, `trocken: Probe ${nr} main allein würde starten`)
   git(['fetch', '--quiet', 'origin', 'main'])
-  const kopf = git(['commit-tree', 'origin/main^{tree}', '-p', 'origin/main', '-m', 'Probe: main allein (Sammelzug)']).trim()
+  const kopf = git(['commit-tree', 'origin/main^{tree}', '-p', 'origin/main', '-m', probeNachricht(nr, rot)]).trim()
   pushMitPr({ gh, git }, PROBE_ZWEIG, kopf, 'chore(zug): Probe main allein', offenerPr(gh, PROBE_ZWEIG))
   return 0
 }
@@ -303,7 +303,7 @@ export function starteProbe({ gh, git, melde, trocken }) {
  * Folge der Schuldsuche, nur scharf (Schalter an): genau ein PR → aus dem Zug nehmen und am PR kommentieren, sonst oder bei Fehlschlag → Halt (tools/zug-halt.mjs).
  * Ohne Schalter bleibt es beim Revert-Plan im Log. Rückgabe: true, wenn der Zug angehalten wurde.
  */
-function reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf, log }) {
+function reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf, log, rot = [] }) {
   const { gh, git } = ctx
   const plan = urteil.art === 'pr' ? revertPlan(zugPrs, [urteil.nr]) : null
   if (ctx.schieben !== true || ctx.trocken) {
@@ -320,11 +320,15 @@ function reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf, log }) {
     }
     return false
   }
-  log.push(setzeHalt(git, `origin/${FAHRT_ZWEIG}`, `rote Fahrt ${fahrtKopf.slice(0, 9)}, ${r.grund}`))
+  log.push(setzeHalt(git, `origin/${FAHRT_ZWEIG}`, `rote Fahrt ${fahrtKopf.slice(0, 9)}, ${r.grund}${rot.length ? `, rot: ${rot.join('; ')}` : ''}`))
   return true
 }
 
-/** Probe fertig: Schuldsuche der roten Fahrt mit dem Urteil „main allein“, dann reagiereAufRot. Rückgabe { log, halt }. */
+/**
+ * Probe fertig. Erste Probe rot → zweite starten (kein Urteil, kein Halt); zweite grün → Ausreißer ins Log (kein Halt); sonst Schuldsuche der roten Fahrt
+ * mit dem Urteil „main allein“, dann reagiereAufRot. Die Probe-Nummer steht in der Commit-Nachricht des Probe-Kopfs; unlesbar → altes Verhalten.
+ * Rückgabe { log, halt, wiederholt }.
+ */
 function probeFertig(ctx, probe) {
   const { gh, git } = ctx
   const fahrtLauf = ketteLaeufe(gh, FAHRT_ZWEIG).find((l) => ketteArt(l) === 'rot')
@@ -334,10 +338,24 @@ function probeFertig(ctx, probe) {
   const grenzeBasis = grenzenDerFahrt(git)
   const zugPrs = zugPrsVon(git)
   const mainAllein = ketteArt(probe)
+  versuche(() => git(['fetch', '--quiet', 'origin', PROBE_ZWEIG]))
+  const nachricht = versuche(() => git(['log', '-1', '--format=%s', probe.headSha]))
+  const nr = probeNummer(nachricht)
+  const probeRot = mainAllein === 'rot' ? rotePruefungen(logJobs(gh(['run', 'view', String(probe.databaseId), '--log-failed']))) : []
+  const ersteRot = ersteProbeRot(nachricht)
+  const rot = [`Fahrt: ${rotePruefungen(jobs).join(', ') || '?'}`, ...(ersteRot ? [`erste Probe: ${ersteRot}`] : []), ...(probeRot.length ? [`Probe ${nr ?? '?'}: ${probeRot.join(', ')}`] : [])]
+  const schritt = fahrtSchritt({ kette: 'rot', mainAllein, probe: nr })
+  if (schritt.art === 'probe-wiederholen' || schritt.art === 'ausreisser') {
+    const log = fahrtLog({ kopf: fahrtLauf.headSha, kette: 'rot', schritt, grenzeBasis, rot: schritt.art === 'ausreisser' ? [`erste Probe: ${ersteRot || '?'}`] : rot })
+    log.push(`Probe ${nr} main allein: ${mainAllein}`)
+    if (schritt.art === 'ausreisser') return { log, halt: false }
+    starteProbe(ctx, { nr: 2, rot: probeRot })
+    return { log, halt: false, wiederholt: true }
+  }
   const urteil = schuldsuche({ zugPrs, fehlschlag: { jobs }, mainAllein, grenzeBasis })
-  const log = fahrtLog({ kopf: fahrtLauf.headSha, kette: 'rot', schritt: fahrtSchritt({ kette: 'rot', mainAllein }), ratschen: ratschenZustand(jobs, grenzeBasis), grenzeBasis, urteil })
+  const log = fahrtLog({ kopf: fahrtLauf.headSha, kette: 'rot', schritt, ratschen: ratschenZustand(jobs, grenzeBasis), grenzeBasis, urteil, rot })
   log.push(`Probe main allein: ${mainAllein}`)
-  const halt = reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf: fahrtLauf.headSha, log })
+  const halt = reagiereAufRot(ctx, { urteil, zugPrs, fahrtKopf: fahrtLauf.headSha, log, rot })
   return { log, halt }
 }
 
@@ -383,8 +401,9 @@ export function urteil(ctx, zweig, laufNr) {
   if (kette === 'offen') return ende(melde, `Kette ${laufNr} auf ${zweig}: kein Urteil (${lauf.status}/${lauf.conclusion || '-'})`)
   const pr = offenerPr(gh, FAHRT_ZWEIG)
   if (zweig === PROBE_ZWEIG) {
-    const { log, halt } = probeFertig(ctx, lauf)
+    const { log, halt, wiederholt } = probeFertig(ctx, lauf)
     schreibeLog(log, { ...ctx, pr })
+    if (wiederholt) return 0 // die zweite Probe läuft auf demselben Zweig und PR; aufgeräumt wird nach ihr
     const probePr = offenerPr(gh, PROBE_ZWEIG)
     if (!trocken && probePr !== null) gh(['pr', 'close', String(probePr)])
     if (!trocken) loescheProbeZweig(ctx)

@@ -5,6 +5,8 @@ import { mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+import { basisWaehlen } from './merge-verlust-probe.mjs'
+
 const probe = join(import.meta.dirname, 'merge-verlust-probe.mjs')
 
 function git(cwd, ...args) {
@@ -71,4 +73,87 @@ assert.match(f.out, /^ {2}- -- Satz mit Strichen$/m)
 assert.ok(f.out.includes(`  - ${'L'.repeat(120)}\n`), f.out)
 assert.ok(!f.out.includes('L'.repeat(121)), 'auf 120 Zeichen gekürzt')
 
-console.log('merge-verlust-probe.test: 6 Fälle grün (a Verlust, b Zusatz, c Erweiterung, d Ersetzung, e gelöscht, f Sonderformen)')
+// ---- Standardbasis (N-212): Fixture-Repo mit origin/main und origin/zug ----
+/**
+ * Repo: M0 (z.md "alt"); zug = M0 + Z1 (z.md "neu"); main = M0 oder M0 + M1 (m.md).
+ * Zweig `pr` zweigt von `von` ab ('zug' oder 'main') und fügt p.md hinzu. Ohne Argument ruft die Probe die Standardbasis.
+ */
+function standardLauf({ von, aktiv, args = [], mainVoraus = false }) {
+  const dir = mkdtempSync(join(tmpdir(), 'verlustprobe-basis-'))
+  try {
+    git(dir, 'init', '-q', '-b', 'main')
+    writeFileSync(join(dir, 'z.md'), 'alt\n')
+    git(dir, 'add', '.')
+    git(dir, 'commit', '-q', '-m', 'M0')
+    git(dir, 'checkout', '-q', '-b', 'zug')
+    writeFileSync(join(dir, 'z.md'), 'neu\n')
+    git(dir, 'commit', '-q', '-am', 'Z1')
+    git(dir, 'checkout', '-q', 'main')
+    if (mainVoraus) {
+      writeFileSync(join(dir, 'm.md'), 'main weiter\n')
+      git(dir, 'add', '.')
+      git(dir, 'commit', '-q', '-m', 'M1')
+    }
+    git(dir, 'update-ref', 'refs/remotes/origin/main', 'main')
+    git(dir, 'update-ref', 'refs/remotes/origin/zug', 'zug')
+    git(dir, 'checkout', '-q', '-b', 'pr', von)
+    writeFileSync(join(dir, 'p.md'), 'pr\n')
+    git(dir, 'add', '.')
+    git(dir, 'commit', '-q', '-m', 'kopf')
+    const schalter = join(dir, '..', `schalter-${process.pid}-${Math.random().toString(36).slice(2)}.json`)
+    writeFileSync(schalter, JSON.stringify({ aktiv }))
+    try {
+      const env = { ...process.env, ZUG_SCHALTER_DATEI: schalter }
+      const r = spawnSync(process.execPath, [probe, ...args], { cwd: dir, env, encoding: 'utf8', timeout: 30_000, windowsHide: true })
+      return { status: r.status, out: r.stdout + r.stderr }
+    } finally {
+      rmSync(schalter, { force: true })
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+// (g) Sammelzug aktiv, Kopf von zug (zwei Fälle: main = Vorfahr von zug, main weiter): Basis zug, Exit 0
+for (const mainVoraus of [false, true]) {
+  const g = standardLauf({ von: 'zug', aktiv: true, mainVoraus })
+  assert.equal(g.status, 0, g.out)
+  assert.match(g.out, /^Merge-Verlust-Probe: Basis origin\/zug \(Kopf stammt von zug\)$/m)
+  assert.match(g.out, /0 Zeilen verloren, 0 Dateien gelöscht/)
+}
+
+// (h) Sammelzug aktiv, Kopf von main (zwei Fälle: zug hinter main nie abgezweigt / main weiter): Basis main, zug-Änderung gilt als verloren
+for (const mainVoraus of [false, true]) {
+  const h = standardLauf({ von: 'main', aktiv: true, mainVoraus })
+  assert.match(h.out, /^Merge-Verlust-Probe: Basis origin\/main \(Standard, Kopf stammt nicht von zug\)$/m)
+  assert.match(h.out, /0 Zeilen verloren, 0 Dateien gelöscht/)
+  assert.equal(h.status, 0, h.out)
+}
+
+// (i) Sammelzug aus, Kopf von zug (zwei Fälle): Basis main, "alt" in z.md gilt als verloren, Exit 1
+for (const mainVoraus of [false, true]) {
+  const i = standardLauf({ von: 'zug', aktiv: false, mainVoraus })
+  assert.equal(i.status, 1, i.out)
+  assert.match(i.out, /^Merge-Verlust-Probe: Basis origin\/main \(Standard, Sammelzug aus\)$/m)
+  assert.match(i.out, /^z\.md: 1 verloren$/m)
+}
+
+// (j) Ausdrückliches Argument gewinnt: gegen origin/main trotz aktivem Zug (Exit 1), gegen origin/zug trotz ausgeschaltetem Zug (Exit 0)
+const j1 = standardLauf({ von: 'zug', aktiv: true, args: ['origin/main'] })
+assert.equal(j1.status, 1, j1.out)
+assert.match(j1.out, /^Merge-Verlust-Probe: Basis origin\/main \(Argument\)$/m)
+const j2 = standardLauf({ von: 'zug', aktiv: false, args: ['origin/zug'], mainVoraus: true })
+assert.equal(j2.status, 0, j2.out)
+assert.match(j2.out, /^Merge-Verlust-Probe: Basis origin\/zug \(Argument\)$/m)
+
+// (k) basisWaehlen als reine Funktion: Fehler von git (null) und gleiche Merge-Basis fallen auf main zurück
+const gitMit = (tabelle) => (args) => (args.join(' ') in tabelle ? tabelle[args.join(' ')] : null)
+const zugKopf = { 'merge-base origin/zug HEAD': 'bbb', 'merge-base origin/main HEAD': 'aaa', 'merge-base --is-ancestor aaa bbb': '' }
+assert.deepEqual(basisWaehlen(undefined, 'HEAD', true, gitMit(zugKopf)), { ref: 'origin/zug', grund: 'Kopf stammt von zug' })
+assert.equal(basisWaehlen(undefined, 'HEAD', true, gitMit({ ...zugKopf, 'merge-base --is-ancestor aaa bbb': null })).ref, 'origin/main', 'main-Basis kein Vorfahr')
+assert.equal(basisWaehlen(undefined, 'HEAD', true, gitMit({ ...zugKopf, 'merge-base origin/zug HEAD': 'aaa' })).ref, 'origin/main', 'gleiche Merge-Basis')
+assert.equal(basisWaehlen(undefined, 'HEAD', true, gitMit({ ...zugKopf, 'merge-base origin/zug HEAD': null })).ref, 'origin/main', 'kein origin/zug')
+assert.equal(basisWaehlen(undefined, 'HEAD', true, gitMit({ ...zugKopf, 'merge-base origin/main HEAD': null })).ref, 'origin/main', 'kein origin/main')
+assert.equal(basisWaehlen('x', 'HEAD', false, gitMit({})).ref, 'x')
+
+console.log('merge-verlust-probe.test: 6 Fälle grün (a Verlust, b Zusatz, c Erweiterung, d Ersetzung, e gelöscht, f Sonderformen); Standardbasis g-k grün')

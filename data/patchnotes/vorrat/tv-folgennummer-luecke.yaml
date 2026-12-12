@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Eyeshield 21: letzte TV-Sendung ohne Folgennummer"
+untertitel: Folge 91 aus der Lücke zwischen zwei Nachbarn
+wartetAuf: "Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-12'

@@ -23,7 +23,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { titelAus } from './lib/anisearch-titel.ts'
+import { englischAusSynonymen, titelAus } from './lib/anisearch-titel.ts'
 import { titelFaellig } from './lib/anisearch-faellig.ts'
 import { bauQuelltext, panelQuelltext, workerQuelltext } from './lib/quelltext.ts'
 import yaml from 'js-yaml'
@@ -34,9 +34,32 @@ import { artikelNenntTitel, folgeAmVerpasstenTermin, messbelegSchluessel, offene
 import { BELEG_SCHLUESSEL as ABLAGE_SCHLUESSEL } from '../shared/beleg-schluessel.ts'
 import { kalenderTag, ohneDoppelteFolgen, verspaetungsMeldungen } from './lib/news-verspaetung.ts'
 import { nachgereichteFolgen } from './bau/verpasst-am-termin.ts'
-import { mitArtikeldaten, textHash } from './lib/beleg-lesung.ts'
+import {
+  adressenAusAnkuendigungen,
+  adressenAusNews,
+  adressenMitOffenemTermin,
+  belegeFuerAlle,
+  type BelegGedaechtnis,
+  crunchyrollDatum,
+  entzieheBild,
+  istArtikel,
+  kopfzeilenDatum,
+  merkeLesung,
+  mitArtikeldaten,
+  textHash,
+  traegtArtikeldatum,
+  unveraendertSeit,
+  warteschlange,
+} from './lib/beleg-lesung.ts'
 import { WECKPLAN, faelligeLaeufe, startErlaubt } from '../shared/weckplan.ts'
-import type { NewsEintrag } from '../shared/types.ts'
+import {
+  FSK_COLORS,
+  type NewsEintrag,
+  PLATFORMS,
+  type Release,
+  type ReleaseEvent,
+  type Title,
+} from '../shared/types.ts'
 import { hauptstaffeln, reihenAnfang, staffelBeschriftungen, staffelStaende } from '../shared/titles.ts'
 import { staffelNummerAusQuelle } from './bau/staffel-quelle.ts'
 import { eigenerTerminVerdraengt, terminAusEintrag, verlagAlsDienst } from './lib/anisearch-termine.ts'
@@ -58,9 +81,8 @@ import { discBonusAus } from './lib/disc-bonus.ts'
 import { kostenlosEtikett, kostenloseFolgen } from '../shared/kostenlos.ts'
 import { istPremiere, tvAngabe } from '../web/src/lib/tv-angabe.ts'
 import { ersterDeutscherTermin, istKeinDeutscherStart } from '../shared/tv-signale.ts'
-import { schreibeTvAuskunft } from './bau/10-termine.ts'
+import { schreibeKostenlosAuskunft, schreibeTvAuskunft } from './bau/10-termine.ts'
 import { HELLE_GRUENDE, kontrast, plakettenStil, rgb, toenung } from '../web/src/lib/kontrast.ts'
-import { FSK_COLORS, PLATFORMS } from '../shared/types.ts'
 import {
   alsEinBlock,
   bestimmeRhythmus,
@@ -74,11 +96,13 @@ import {
   type AdnShow,
 } from './lib/adn.ts'
 import {
+  adnAdresseSchaerfen,
+  adnFolgenAdresse,
+  type AdnRohVideo,
   beurteileAdnVerweis,
   leeresArchiv,
   nimmSerieAuf,
   zerlegeAdnAdresse,
-  type AdnRohVideo,
 } from './lib/adn-sprachen.ts'
 import {
   begrenzeAufFolgenzahl,
@@ -89,7 +113,6 @@ import {
   ordneNachStaffelliste,
   verteileAufStaffeln,
 } from './lib/folgenbereiche.ts'
-import { adnAdresseSchaerfen, adnFolgenAdresse } from './lib/adn-sprachen.ts'
 import { adressePasst, entwirreWeiterleitung, plattformAusAdresse } from '../shared/adresse-passt.ts'
 import { bereicheGekuerzt, bereicheKurz, dubBild, dubGrenze, folgenOhneAnbieter } from '../shared/dub-grenze.ts'
 import { riegelGreift } from './lib/youtube-riegel.ts'
@@ -97,16 +120,25 @@ import { wegGiltGanzerAdresse } from './lib/weg-entwerten.ts'
 import { nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
 import { belegSchluessel, belegeUeberFolgenzahl, entdoppleBelege, neueBelegBloecke } from './lib/dub-confirmed.ts'
 import { FRIST_LAUFEND_OHNE_TON, FRISTEN, fristFuer } from './lib/wiedervorlage-frist.ts'
-import { germanizeUrl, netflixNeutral, providerName, stripAffiliate } from '../shared/mappings.ts'
+import { germanizeUrl, netflixNeutral, providerName, stripAffiliate } from '../shared/mappings-anbieter.ts'
 import { buildIcs, fold as icsFold, googleCalendarUrl, wochenserie } from '../shared/ics.ts'
-import { ausgestrahltOhneBeleg } from './bau/ohne-beleg.ts'
+import { ausgestrahltOhneBeleg, keinAnimeFehler, keinAnimeVonHand, ohneSynchroVonHand } from './bau/ohne-beleg.ts'
 import { crFolgentitel, mitCrTiteln, titelJeKennung } from './bau/folgentitel-cr.ts'
 import { tmdbFolgentitel } from './bau/folgentitel-tmdb.ts'
 import { darfTrefferErben, gesperrteSerienTreffer, type TrefferAngabe } from './lib/treffer-erben.ts'
 import { suchbegriffeJeAdresse } from './lib/beleg-suche.ts'
 import { plotVon } from '../web/src/components/detail/plot.ts'
 import { newsRss } from './lib/news-rss.ts'
-import { sucheZweistufig } from '../web/src/lib/search.ts'
+import {
+  type Fundstelle,
+  type FundstelleArt,
+  schluesselVergleich,
+  sucheMitFundstellen,
+  sucheZweistufig,
+  trefferPunkte,
+  trefferSchluessel,
+  zusammenPunkte,
+} from '../web/src/lib/search.ts'
 import { coverBild, KACHEL_DICHTE } from '../web/src/lib/cover.ts'
 import { digestMail } from '../worker/src/templates.ts'
 import { LAUF_ABFRAGEN, LAUF_ARTEN, SQL_EINE_ART } from '../worker/src/lauf-sql.ts'
@@ -140,24 +172,13 @@ import {
   durchlaufendeZaehlung,
   DURCHZAEHLUNG_UNKLAR,
 } from './lib/crunchyroll.ts'
-import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { todayIso, addDays } from '../shared/time.ts'
-import { schreibeKostenlosAuskunft } from './bau/10-termine.ts'
 import { badge } from '../worker/src/mail-abschnitte.ts'
 import { bestesSynonym } from './lib/anilist.ts'
 import { lateinAlsEnglisch } from './lib/katalog-latein-probe.ts'
-import { baueNews, type NewsHistorie } from './lib/news.ts'
+import { baueNews, belegeVonRelease, type NewsHistorie, nurAngekuendigt, verschmelzeGleicheQuelle } from './lib/news.ts'
 import { hostVon } from '../shared/quelle.ts'
 import { fundstelleHinweis, hervorhebungen } from '../web/src/components/Suchtreffer.tsx'
-import {
-  schluesselVergleich,
-  sucheMitFundstellen,
-  trefferPunkte,
-  trefferSchluessel,
-  zusammenPunkte,
-  type Fundstelle,
-  type FundstelleArt,
-} from '../web/src/lib/search.ts'
 import { verweiseFuer } from '../web/src/components/detail/verweise.ts'
 import { ergebnisText, zaehleMitSynchro } from '../web/src/components/db-kopfzeile.tsx'
 import { activeFilterCount, EMPTY_FILTERS, reihenKopf, type FilterState } from '../web/src/lib/filters.ts'
@@ -168,34 +189,29 @@ import { sendezeiten } from './lib/sendezeit.ts'
 import { ladeTitelDe } from './lib/titel-de.ts'
 import { beobachtungenAusBlock } from './lib/crunchyroll-termine.ts'
 import { artAus, formatAus, kurzAus } from './extract-disc-ausgaben.ts'
-import { englischAusSynonymen } from './lib/anisearch-titel.ts'
 import { loadSynchroVonHand } from './lib/curated.ts'
 import { mehrdeutigeFilmzuordnungen } from './lib/tmdb-eindeutig.ts'
 import { reiheFuehrtEsNicht } from './lib/cr-reihe.ts'
 import { istAbschied, nurOriginaltonMeldungen, releasesAus, terminDerMeldung, quellenZusammenfuehren, zeitplanAusVorschlag } from './lib/meldungen.ts'
 import { findDates } from './lib/feed.ts'
 import { leseSammelartikel, vorschlaegeAusSammelartikel, zaehleSammelVerwurf, sammelFaellig, ANBIETER_SAMMELARTIKEL } from './lib/sammelartikel.ts'
-import { belegeVonRelease, nurAngekuendigt, verschmelzeGleicheQuelle } from './lib/news.ts'
 import { ergaenzeCrWeg, laufendeSerieImSlot } from './bau/titel-hilfen.ts'
 import { erschieneneFolgen, deutscheFolgen } from './bau/folgen-dateien.ts'
 import { folgenZeilen, fremdtitelZahl, istPlatzhalter } from './bau/folgentitel-zeilen.ts'
 import { luecke } from './bau/folgentitel-stufen.ts'
 import { unzugeordnet } from './lib/sammel-unzugeordnet.ts'
 import { FRANCHISE_RELATIONS, otherZaehlt } from '../shared/mappings.ts'
-import { namensanfangMindestens } from '../shared/namensgebunden.ts'
+import { namensanfangMindestens, NAMENSGEBUNDENE_RELATIONEN } from '../shared/namensgebunden.ts'
 import { bereinigeNews } from './lib/news-bereinigen.ts'
 import { ausgabeKurz } from './lib/news-ausgabe.ts'
-import { keinAnimeFehler, keinAnimeVonHand, ohneSynchroVonHand } from './bau/ohne-beleg.ts'
 import { DISC_UEBERSICHT, discAbgleich, leseDiscUebersicht } from './lib/disc-uebersicht.ts'
 import { teileGleichmelder } from '../web/src/lib/news-gruppen.ts'
 import { alarmEntscheidung } from '../shared/schnellmessung-regeln.ts'
-import { NAMENSGEBUNDENE_RELATIONEN } from '../shared/namensgebunden.ts'
 import { schnellSetzen, schnellZustand, type SchnellId } from '../web/src/lib/schnellfilter.ts'
 import { ergaenzeTeilnamen } from './bau/adn-teilnamen.ts'
 import { serienBesitz, istFremd, entferneFremdeCrWege, gehoertAnderem } from './bau/cr-serie-geteilt.ts'
 import { entdoppleCrWege } from './bau/11-3-bereinigung.ts'
-import type { DatiertNews } from './lib/news-verlauf.ts'
-import { pflegeTerminverlauf, type TerminVerlauf } from './lib/news-verlauf.ts'
+import { type DatiertNews, pflegeTerminverlauf, type TerminVerlauf } from './lib/news-verlauf.ts'
 import { angekuendigterTermin } from './bau/ankuendigungs-termin.ts'
 import { quelleGehoertZumTitel } from './lib/quellen-bindung.ts'
 import { adressIndex, nameIndex, staffelTreffer, titelDerMeldung } from './lib/urteil-je-folge.ts'
@@ -220,7 +236,6 @@ import { staffelNummern } from './lib/staffel-nummern.ts'
 import { deutscheFolgenTage, loeseGeteilteWegeVonWiderlegten, sammleWiderlegungen, widerlegtDurchWoche, widerlegungAusDateien, type Wochenprogramm, type WiderlegungsGedaechtnis } from './bau/widerlegung-woche.ts'
 import { istUnplausibel } from './lib/justwatch-plausibel.ts'
 import { kennungAusPfad, kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
-import { adressenAusAnkuendigungen, adressenAusNews, adressenMitOffenemTermin, belegeFuerAlle, crunchyrollDatum, entzieheBild, kopfzeilenDatum, istArtikel, merkeLesung, traegtArtikeldatum, unveraendertSeit, warteschlange, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
 import { baldImTv, namensKern, sendungenAusSeite, titelZuordnen, tvDeSendungen } from './fetch-tv-programm.ts'
 
 const verletzt: string[] = []

@@ -24,6 +24,8 @@ export interface MockupDef {
   varianten: Record<string, Variante>
   /** Wählbare Uhrzeiten (Beschriftung → ISO mit Berliner Versatz); ohne Angabe gilt `faelle.heute`. */
   zeiten?: Record<string, string>
+  /** Zusätzlich eine Handy-Zelle mit 360 px (Bühne-Messen misst dort Tippziele und Reiter). */
+  mit360?: boolean
   /** Nur Ausschnitt `entwurf`: was die heutige Seite an dieser Stelle zeigt; fehlt es, steht dort „Neu“. */
   vorher?: Entwurf
   /** Nur Ausschnitt `datenbank`: Adressparameter der Datenbank je Fall (Kennung des Falls → Parameter, z. B. `q` für die Suche, `y` für das Jahr). */

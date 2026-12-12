@@ -16,9 +16,10 @@ import { unbelastbarGrund } from './anime2you-entwurf.ts'
 import { titelNamen } from './titel-name-trifft.ts'
 import { slugify } from './util.ts'
 import { CLAUDE_SLUG } from './claude-lesung.ts'
-import { ohneProduktzusatz, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
+import { bandImSatz, ohneProduktzusatz, volNummer, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+import { discNummerImZitat } from './disc-termin.ts'
 
 /**
  * Höchstens so viele neue Termine je Lauf aus dieser Quelle. Claude liefert im Schnitt 28 belastbare Termine je Woche (Bericht 05.12.2026), der Bestand
@@ -131,7 +132,7 @@ const TEIL_ZAHL = /\b(\d{1,2})\.\s*(?:staffel|season)\b|\b(?:staffel|season|part
 const ORDINAL = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte']
 const teilZahlen = (s: string): number[] => [...s.matchAll(TEIL_ZAHL)].map((m) => Number(m[1] ?? m[2] ?? m[3] ?? ORDINAL.indexOf(m[4]!.toLowerCase()) + 1))
 /** „Der 28. Film“, „Kinofilm“, „Movie“: ein Film ist ein eigener Titel, nicht die Serie gleichen Namens. */
-const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b/i
+const FILM_IM_ZITAT = /\b\d{1,2}\.\s*film\b|\bkinofilm\b|\bmovies?\b|\bfilmbox\b|\bfilme\b|\bfilmkollektion\b|\bkinofilme\b/i
 
 /**
  * Nennt das Zitat eine Staffel oder einen Teil, muss der gefundene Titel sie tragen („Spy x Family – Staffel 2“ gehört nicht an den Titel ohne Zahl): ein Termin an
@@ -169,6 +170,8 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
   /* Folgenzahl nur als Zahl aus dem Zitat („52“, „52 (komplett)“); Bereiche („780–877“) und Freitext bleiben ohne Zahl. */
   const folgen = /^(\d+)(?: \(komplett\))?$/.exec(v.folgen ?? '')?.[1]
   const plan = zeitplanAusVorschlag({ articleTitle: v.artikel, dates: [{ iso: tag, context: v.zitat }], folgen: folgen ? Number(folgen) : undefined }, art, tag, t, platform)
+  /* Die Ausgabe nennt das Zitat dieses Termins (N-215), nicht die Artikeladresse: ein Artikel trägt oft mehrere Termine. */
+  const ausgabe = platform === 'disc' ? discNummerImZitat(v.zitat) : null
   const grundSlug = `${CLAUDE_SLUG}${autoKennung(t.id)}-${platform}${platform === 'tv' ? `-${slugify(v.sender ?? '')}` : ''}`
   return {
     slug: platform === 'disc' || belegteSlugs.has(grundSlug) ? `${grundSlug}-${tag}` : grundSlug,
@@ -185,7 +188,7 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
     herkunft: v.leser ? `Automatisch übernommen aus dem Sammelartikel-Leser (${v.artikel}).` : `Automatisch übernommen aus Claude-Lesung von „${v.artikel}“.`,
     automatisch: true,
     sources: [v.quelle],
-    quellen: [{ url: v.quelle, name: quellenName(v.quelle), gesehenAm: heute, sagt: tag, stand: 'aktuell' }],
+    quellen: [{ url: v.quelle, name: quellenName(v.quelle), gesehenAm: heute, sagt: tag, stand: 'aktuell', ...(ausgabe ? { ausgabeHinweis: ausgabe } : {}) }],
   }
 }
 
@@ -243,15 +246,19 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     const vorher = sicht.jeWeg.get(wegSchluessel(t.id, platform, v.sender ?? undefined)) ?? []
     const gleichTag = vorher.some((r) => r.schedule.firstEpisodeDate === tag)
     const handAndererTag = platform !== 'disc' && vorher.find((r) => !r.automatisch && r.schedule.firstEpisodeDate !== tag)
+    /* Ein Band („Vol. 2“) ist eine Ausgabe: je Band gilt der Tag des neuesten Artikels (er kommt zuerst), der ältere Tag desselben Bands ist überholt. Ohne erkennbaren Band gilt der Tag. */
+    const band = platform === 'disc' ? (volNummer(v.titel) ?? bandImSatz(v.zitat)) : undefined
+    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}`
     if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
       zaehle(gezaehlt, 'schonBelegt')
+      /* Der neueste Artikel eines Bands ist schon belegt: ein älterer Tag desselben Bands darf nicht an seine Stelle rücken. */
+      if (band !== undefined) neu.add(k)
       continue
     }
     if (handAndererTag) {
       verlust('handGewinnt', `Handeintrag ${handAndererTag.slug} nennt ${handAndererTag.schedule.firstEpisodeDate}, die Lesung ${tag}: der Handeintrag gewinnt`)
       continue
     }
-    const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${tag}` : ''}`
     if (neu.has(k)) {
       zaehle(gezaehlt, 'doppelt')
       continue

@@ -12,9 +12,50 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { flagWache, pruefeFlags } from './flags-pruefen.mjs'
+import { flagWache as laeuferWache } from './mutationslaeufer.mjs'
+
 const hier = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(hier, '..')
 const quelle = resolve(process.argv[2] ?? hier)
+
+// Reine Regel: Werte bekannter Flags werden übersprungen, Hilfe gewinnt, negative Zahlen sind kein Flag.
+const bk = { '--test': 1, '--liste': 0 }
+assert.deepEqual(pruefeFlags([], bk), { art: 'ok' })
+assert.deepEqual(pruefeFlags(['--liste', '--test', '-x'], bk), { art: 'ok' }, 'Wert eines bekannten Flags ist kein Flag')
+assert.deepEqual(pruefeFlags(['datei.json', '-1'], bk), { art: 'ok' }, 'negative Zahl ist kein Flag')
+assert.deepEqual(pruefeFlags(['--liste', '--quatsch', '--zwei'], bk), { art: 'unbekannt', flag: '--quatsch' }, 'das erste unbekannte Flag wird genannt')
+assert.deepEqual(pruefeFlags(['-x'], bk), { art: 'unbekannt', flag: '-x' })
+assert.deepEqual(pruefeFlags(['--'], bk), { art: 'unbekannt', flag: '--' })
+assert.deepEqual(pruefeFlags(['--quatsch', '-h'], bk), { art: 'hilfe' })
+assert.deepEqual(pruefeFlags(['--help'], {}), { art: 'hilfe' })
+assert.deepEqual(pruefeFlags(['--test', '--help'], bk), { art: 'ok' }, 'Wert von --test ist --help: kein Hilfeaufruf')
+assert.equal(flagWache(['--liste'], { name: 'x', nutzung: 'x', bekannt: bk }), null)
+console.log('  ✓ reine Regel')
+
+// Der Läufer trägt die Regel selbst (mutationsprobe.yml kopiert nur diese Datei aus main): gleiche Antworten, kein Nachbar-Import.
+const stumm = (f) => {
+  const { log, error } = console
+  console.log = console.error = () => {}
+  try { return f() } finally { Object.assign(console, { log, error }) }
+}
+assert.equal(stumm(() => laeuferWache(['--liste'])), 2)
+assert.equal(stumm(() => laeuferWache(['m.json', '--test', '-x', '--cwd', '.'])), null, 'Werte bekannter Flags überspringen')
+assert.equal(stumm(() => laeuferWache(['m.json', '--timeout', '-1'])), null, 'negative Zahl ist kein Flag')
+assert.equal(stumm(() => laeuferWache(['--quatsch', '-h'])), 0)
+assert.equal(stumm(() => laeuferWache(['--test', '--help'])), null)
+assert.equal(stumm(() => laeuferWache(['--', 'x'])), 2)
+assert.equal(stumm(() => laeuferWache([])), null)
+const alleine = mkdtempSync(join(tmpdir(), 'werkzeug-flags-alleine-'))
+try {
+  cpSync(join(quelle, 'mutationslaeufer.mjs'), join(alleine, 'mutationslaeufer.mjs'))
+  const r = spawnSync(process.execPath, [join(alleine, 'mutationslaeufer.mjs'), '--help'], { encoding: 'utf8', timeout: 30000, stdio: ['ignore', 'pipe', 'pipe'] })
+  assert.equal(r.status, 0, `Läufer allein (ohne Nachbardateien): Exit ${r.status}\n${r.stderr.slice(0, 300)}`)
+  assert.ok(r.stdout.includes('Aufruf'), 'Läufer allein: Nutzung fehlt')
+} finally {
+  rmSync(alleine, { recursive: true, force: true })
+}
+console.log('  ✓ Läufer allein')
 
 const wurzel = mkdtempSync(join(tmpdir(), 'werkzeug-flags-'))
 const git = (...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })

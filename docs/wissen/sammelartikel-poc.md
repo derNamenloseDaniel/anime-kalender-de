@@ -233,3 +233,12 @@ Zählbasis: `data/proposals/aussagen.json` am Stand `origin/zug` 615cbca166, `er
 | 41, 42 | Sonic the Hedgehog 2 bei Netflix am 31.12. (1083454, 1073600) | wie 38–40 | wie 38–40 |
 
 Überschneidung mit dem Zweig „detektiv-wochenwache-1112“ (Daten-Detektiv): nur dieselben Disc-Kennungen (`auto-110547-disc`, `auto-198113-disc`, `auto-a2y-109-disc-2027-03-25`) in `data/detektiv-bekannt.json` (Kaufweg-Hinweis, anderes Feld); dieser PR fasst keine davon an.
+
+## Bestandsabgleich für Disc- und TV-Zeilen (11.12.2026, N-170 aus N-156)
+
+- **Befund N-156:** Der Vorschlagslauf zählte Disc- und TV-Zeilen als `offen/unklar` (`deutsch: unklar`: eine Disc-Tabelle nennt nie eine Sprache, eine TV-Guide-Zeile nur den Sender), obwohl der Bestand den Termin längst trug.
+- **Regel (`discTvBestand` in `pipeline/lib/aussagen-abgleich.ts`):** „bestätigt (Bestand)“ = ein Release desselben Titels (Zuordnung), derselben Plattform (`disc`, `tv`) und desselben Tages; beim Fernsehen zusätzlich derselbe Sender (Groß-/Kleinschreibung und Leerraum egal, leerer Sender nie gleich). Als Tag des Releases gelten Starttag, beobachtete Folgentage (`schedule.observed`) und Sendungstage (`sendungen`). ±1 Tag ist kein Treffer. Die Disc-Tabelle nennt kein Produkt, das der Bestand führt: der Zusatz („Komplettbox“) wird nicht verglichen, ein Vorbehalt „Zusatz nicht aufgelöst“ hindert die Bestätigung nicht. Kein Treffer: die Zeile bleibt `nicht-abgeglichen` und offen/unklar (nie „neu“).
+- **Urteil:** `brauchtMenschen` kennt `bestaetigtDurchBestand` (nur `disc`, `disc-verschoben`, `tv` mit Status `bekannt`); Streaming-Aussagen mit `unklar` bleiben offen.
+- **Auffrischen:** Der Fingerabdruck schließt den Bestand aus, ein gespeicherter Vorschlag würde sonst nie neu bewertet. `frischeDiscTvAuf` gleicht die Disc- und TV-Vorschläge bei jedem Lauf gegen die heutigen Releases ab (Release weg: wieder offen).
+- **Grenze:** Der Abgleich kennt nur die im Bestand eingetragenen Tage. Ein wöchentlicher Sender-Release ohne beobachteten Tag am Aussagetag (z. B. Wochenplan ohne `observed`) gilt nicht als Treffer; das Ableiten aus Wochentagen ist nicht gebaut.
+- **Messung am Kopf (`aussagen.json` Stand 11.12.2026, 256 Aussagen):** offen/unklar vorher 77, nachher 62 (-15: 6 TV, 9 Disc). Die 23 unklaren Disc-/TV-Zeilen aus N-156 (14 TV, 9 Disc): 15 bestätigt; 8 TV bleiben (Elainas Reise und Solo Leveling ohne TV-Release im Bestand; Akame ga KILL! nur 16.11. beobachtet; YAIBA ohne beobachteten 11.12.; Pokémon Horizonte und Beyblade X ohne Bestandstag am 12.12.).

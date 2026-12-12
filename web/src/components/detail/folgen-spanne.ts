@@ -41,8 +41,8 @@ export function planGeschaetzt(
 }
 
 /** Steht in den Bereichen eine Folge, die nur der fortgeschriebene Wochenplan liefert (ergänzt, ihr Termin `estimated`)? */
-export function ergaenzungGeschaetzt(releases: Release[], ergaenzt: number[] = []): boolean {
+export function ergaenzungGeschaetzt(releases: Release[], ergaenzt: number[] = [], jetzt: Date = new Date()): boolean {
   return releases
     .flatMap((r) => expandEvents(r))
-    .some((e) => istErschienen(e) && e.estimated && !e.vorBeobachtung && e.episode != null && ergaenzt.includes(e.episode))
+    .some((e) => istErschienen(e, jetzt) && e.estimated && !e.vorBeobachtung && e.episode != null && ergaenzt.includes(e.episode))
 }

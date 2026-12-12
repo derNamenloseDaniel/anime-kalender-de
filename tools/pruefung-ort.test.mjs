@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url'
 import { ALLE, beruehrteDateien, leseModus, leseOrt, liestBeruehrtes, nachOrt } from './pruefung-ort.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
-const KOPIEN = ['check-logic-alle.mjs', 'tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'check-logic-vollstaendig.mjs', 'check-logic-historie.mjs', 'liste-pruefen.mjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
+const KOPIEN = ['check-logic-alle.mjs', 'tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'check-logic-vollstaendig.mjs', 'check-logic-historie.mjs', 'liste-pruefen.mjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
 
 // Reine Funktionen: Modus aus den Argumenten, Lesedateien, Aufteilung nach Ort.
 assert.equal(leseModus([]), 'pr')

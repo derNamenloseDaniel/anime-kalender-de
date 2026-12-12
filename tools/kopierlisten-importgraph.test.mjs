@@ -67,4 +67,8 @@ assert.deepEqual(fehlende(quellenPr, quellenPrKopien(), QUELLEN_PR_AUSNAHMEN), [
 const runner = abschluss(['check-logic-alle.mjs'], WURZEL)
 assert.ok(runner.includes('ratsche-main.mjs') && runner.includes('pr-basis.mjs'), `check-logic-alle: Importgraph unvollständig (${runner.join(' ')})`)
 for (const [pfad, name, endung] of RUNNER_KULISSEN) assert.deepEqual(fehlende(runner, listeIn(pfad, name, endung)), [], `${name} in ${pfad}: von check-logic-alle.mjs erreichte Dateien fehlen`)
+// Kulissen von tests-alle.mjs (12.12.2026, PR 6621: neuer Import ergebnis-muster.mjs fehlte in tests-alle-nicht-gestartet.test.mjs, Kette rot).
+const testsAlle = abschluss(['tests-alle.mjs'], WURZEL)
+assert.ok(testsAlle.includes('arbeiterpool.mjs') && testsAlle.includes('ergebnis-muster.mjs'), `tests-alle: Importgraph unvollständig (${testsAlle.join(' ')})`)
+for (const pfad of ['tools/tests-alle-nicht-gestartet.test.mjs', 'tools/tests-alle-ci-token.test.mjs']) assert.deepEqual(fehlende(testsAlle, listeIn(pfad, 'KOPIEN')), [], `KOPIEN in ${pfad}: von tests-alle.mjs erreichte Dateien fehlen`)
 console.log(`kopierlisten-importgraph.test: ok (wache-verdrahtung ${wache.length} erreicht, commit-data-test ${commit.length} erreicht, ${COMMIT_AUSNAHMEN.length} ausgenommen, quellen-pr-pruefung ${quellenPr.length} erreicht)`)

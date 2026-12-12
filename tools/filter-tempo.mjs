@@ -10,7 +10,7 @@
  * Mit `--grenze` (Median) und `--spitze` (langsamster Tipp) endet das Skript mit Exit 1, wenn eine Grenze überschritten ist (Messtor der PR-Kette, `check:filter-tempo`).
  */
 import { chromium, devices } from 'playwright'
-import { BASIS, messhaken, ergebnis, median, ausDistLiefern, fehlendUrteil } from './tempo-kern.mjs'
+import { BASIS, messhaken, ergebnis, median, ausDistLiefern, fehlendUrteil, fremdhostsAbfangen, fremdUrteil } from './tempo-kern.mjs'
 import { urteil } from './filter-tempo-urteil.mjs'
 
 const arg = (name, vorgabe) => (process.argv.includes(`--${name}`) ? process.argv[process.argv.indexOf(`--${name}`) + 1] : vorgabe)
@@ -30,6 +30,7 @@ async function main() {
     serviceWorkers: 'block',
   })
   const fehlend = DIST ? await ausDistLiefern(ctx, DIST) : []
+  const fremd = DIST ? await fremdhostsAbfangen(ctx) : []
   const seite = await ctx.newPage()
   await seite.addInitScript(messhaken)
   const cdp = await ctx.newCDPSession(seite)
@@ -67,6 +68,7 @@ async function main() {
   console.log(u.zeile)
   const f = fehlendUrteil(fehlend)
   if (DIST) console.log(f.zeile)
+  if (DIST) console.log(fremdUrteil(fremd).zeile)
   process.exit(u.ok && f.ok ? 0 : 1)
 }
 

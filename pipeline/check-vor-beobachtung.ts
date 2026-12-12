@@ -41,8 +41,8 @@ pruefe('Folge 5–173 tragen es nicht', fremd.filter((e) => e.episode! > 3 && e.
 
 console.log('\nergaenzungGeschaetzt (A2):')
 const plan = release({ observed: { 6: '2026-08-12' } })
-pruefe('Ergänzte Folge 1–5 vor beobachteter Folge 6: nicht geschätzt', !ergaenzungGeschaetzt([plan], [1, 2, 3, 4, 5]))
-pruefe('Ergänzte Folge 7 (fortgeschrieben): geschätzt', ergaenzungGeschaetzt([plan], [7]))
+pruefe('Ergänzte Folge 1–5 vor beobachteter Folge 6: nicht geschätzt', !ergaenzungGeschaetzt([plan], [1, 2, 3, 4, 5], heute))
+pruefe('Ergänzte Folge 7 (fortgeschrieben): geschätzt', ergaenzungGeschaetzt([plan], [7], heute))
 
 console.log('\nbelegtBis bei firstEpisodeNumber > 1 (N2, Ranma S3):')
 const ranma = expandEvents(release({ firstEpisodeDate: '2026-10-10', firstEpisodeNumber: 2, episodeCount: 11, belegtBis: { folge: 4, am: '2026-10-24' } }))

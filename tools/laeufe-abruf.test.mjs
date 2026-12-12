@@ -1,3 +1,4 @@
+const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Prüft, dass das D1-Tageslimit (Worker antwortet 503 mit JSON, oder 1101 als HTML/Text) eine klare Zeile ergibt
 // statt eines JSON-Stacktraces, und dass `laeufe-aufraeumen.mjs --trocken` dabei mit Exit 0 endet. Kein Netz, kein Token.
 import assert from 'node:assert/strict'
@@ -46,7 +47,7 @@ assert.deepEqual((await holeLaeufe(antwort(200, '{"laeufe":[{"lauf_id":2}]}'), '
 // Das ganze Werkzeug mit untergeschobenem fetch (500 + HTML): Meldung ohne Stacktrace, Exit 0 nur bei --trocken.
 const vorlauf = 'data:text/javascript,globalThis.fetch=async()=>new Response("<html>error code: 1101</html>",{status:500})'
 const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
-const SL = ['--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
+const SL = ['--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
 const lauf = (...args) =>
   spawnSync(process.execPath, ['--import', vorlauf, werkzeug, ...SL, ...args], {
     encoding: 'utf8',

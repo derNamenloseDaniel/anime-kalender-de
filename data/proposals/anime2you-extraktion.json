@@ -2543,6 +2543,11 @@
       "am": "2026-11-28",
       "vorschlaege": 0
     },
+    "1077859": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1078008": {
       "am": "2026-11-30",
       "vorschlaege": 0,
@@ -3481,6 +3486,11 @@
       "am": "2026-12-12",
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung, Simulcast unbestätigt"
+    },
+    "1084669": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin, kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [

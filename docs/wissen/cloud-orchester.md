@@ -46,7 +46,7 @@ Stand 22.11.2026, 02:00 UTC (erste und zweite Nacht, Auftrag Issue 4420). Alle Z
 |---|---|---|---|
 | 01:28 – offen | ganze Nacht | Netz der Cloud-Umgebung „Default“ ohne erlaubte Hosts: `anime-kalender.de`, TMDB, Wikipedia, AniList, Anime2You gesperrt (Proxy 403). Live-Messungen (A1, A14, A17) und Belegarbeit (A10, A22, Rest A8/A15) unmöglich. | Issue 4420: 7055128590, 7055143077, 7055341471; Frage 7055163585 |
 | 01:36:30 – 02:03:20 | ≥ 27 min | Uhrabhängiger Mod-Test `.claude/mods/arbeitsliste/hooks/anzeige.test.ts` („Pane: Bereiche zu zeigen nur den Kopf …“) macht „Kette – Workflows 2“ an jedem PR rot; Neulauf um 01:50:25 ebenfalls rot, um 02:03:20 grün ohne Änderung. Jeder betroffene PR kostete eine Prüfer-Runde. | Job-Log PR 4421; Lauf 44850953648; PR 4428 grün; Fragen 7055318561, Nachträge 7055455813, 7055631921 |
-| 01:59 | – | Auflagen ließen sich nicht an denselben Bauer zurückgeben: `SendMessage` (Werkzeug der Agent-Umgebung, nie gebaut: im Code nicht gefunden, Stand 12.12.2026) an eine Cloud-Sitzung wird abgewiesen („credential … only for its own work“). Ersatz: neue Sitzung auf demselben Zweig. | Orchestrator-Sitzung 01:59 |
+| 01:59 | – | Auflagen ließen sich nicht an denselben Bauer zurückgeben: `SendMessage` (Claude-Werkzeug, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026) an eine Cloud-Sitzung wird abgewiesen („credential … only for its own work“). Ersatz: neue Sitzung auf demselben Zweig. | Orchestrator-Sitzung 01:59 |
 | 02:22:41 – 02:28:34 | 6 min | Fehlalarm des Orchestrators: Gegenprobe mutierte die erste Textfundstelle (Z. 70, Altcode) statt Z. 158 → unnötige dritte Runde an PR 4422. | PR 4422: 7055852078, Korrektur 7055941229 |
 | 02:35:38 – 02:55:38 | 20 min | Nacht-Merger mergt nicht, sondern zieht main (Bestandsbau adb5b4819) in die PRs nach; neue Köpfe brauchen neue Kette, Stufe 2 eine neue Abnahme. | Lauf 44856745580; Abnahmen 7056190428, 7056361601 |
 | 04:26:46 – 05:16 | 50 min bis Fix-Abnahme, Wirkung erst 22.11. | Tageslauf schrieb wegen des JustWatch-Riegels nichts; offen 4 statt 1. | Lauf 44863889605; Bericht 7057595132; PR 4444 |
@@ -74,7 +74,7 @@ Stand 22.11.2026, 02:00 UTC (erste und zweite Nacht, Auftrag Issue 4420). Alle Z
 | von – bis | Dauer | Ursache | Beleg |
 |---|---|---|---|
 | 22:49 – 23:09 | 20 min | Fünf Daten-PRs ohne Patch-Notes-Eintrag, Kette rot; je eine Auflagen-Sitzung. | 7070437049, 7070451298, 7070459738 |
-| ganze Nacht | – | Auflagen nicht an denselben Bauer zurückzugeben (`SendMessage` an Cloud-Sitzung abgewiesen; Werkzeug der Agent-Umgebung, nie gebaut: im Code nicht gefunden, Stand 12.12.2026); je Auflage eine neue Sitzung. | Protokoll 7070466502 |
+| ganze Nacht | – | Auflagen nicht an denselben Bauer zurückzugeben (`SendMessage` an Cloud-Sitzung abgewiesen; Claude-Werkzeug, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026); je Auflage eine neue Sitzung. | Protokoll 7070466502 |
 | 22:52 | – | Eine Auflagen-Sitzung startete nicht; der Zweigname war geraten. | – |
 | 23:48 – 00:14 | 26 min | PR 4531: Kette zweimal rot an Mutationslisten (Anker nicht gefunden; Mutanten ohne `tests` 107 > 101). | 7071125668, 7071242448 |
 | 00:15 – 00:36 | 21 min | 4519 und 4522 DIRTY nach Merges; Bauer mergte main nach. | Merger-Lauf 44965743231, 7071563507 |
@@ -85,7 +85,7 @@ Stand 22.11.2026, 02:00 UTC (erste und zweite Nacht, Auftrag Issue 4420). Alle Z
 
 1. **Netz (erledigt, zweite Nacht: Umgebung „nacht-orchester“):** Für Nacht-Orchester eine eigene Cloud-Umgebung mit erlaubten Hosts (`anime-kalender.de`, `api.themoviedb.org`, `graphql.anilist.co`, …) und Setup-Skript `npm ci` anlegen; die Default-Umgebung hat keines, jeder Bauer verlor Zeit mit `npm ci`.
 2. **Mod-Test:** Stempel in `anzeige.test.ts` aus fester Uhr bilden; `uhr-in-tests` auf `.claude/mods` ausdehnen (Vorschlag A8).
-3. **Rückgabe an Bauer (seit 22.11.2026 umgesetzt):** Bauer als Hintergrund-Agent (Agent-Werkzeug) statt Cloud-Sitzung — dann geht `SendMessage` für Auflagen (Werkzeug der Agent-Umgebung, nie gebaut: im Code nicht gefunden, Stand 12.12.2026).
+3. **Rückgabe an Bauer (seit 22.11.2026 umgesetzt):** Bauer als Hintergrund-Agent (Agent-Werkzeug) statt Cloud-Sitzung — dann geht `SendMessage` für Auflagen (Claude-Werkzeug, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026).
 4. **Stufe 2 ohne Auflagen:** Der Orchester-Auftrag erlaubt Abnahme nur nach umgesetzten Auflagen; reine Stufe-2-PRs mit Bot-„ok“ (4415, 4423, 4424, 4427, 4428, 4435, 4438) bleiben bis zum Morgen liegen. Entscheiden, ob der Orchestrator sie nach eigener Stichprobe abnehmen darf. **Entschieden 27.11.2026:** ja, nach Lektüre von Diff und Prüferbericht, Ablauf unten in „Nachprüfung nach dem Merge“.
 5. **Reine Kommentar-PRs** in `pr-stufe` herabstufen (Vorschlag A21).
 6. **Gegenprobe:** Mutanten nur per Zeilenanker setzen, nie per erster Textfundstelle.

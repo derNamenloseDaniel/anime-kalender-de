@@ -1892,7 +1892,7 @@ Staffel mit eigener Kennung. Nachgeladen wird beim Scrollen: Beim ersten Versuch
 Diamond Is Unbreakable und Stone Ocean mit 30 Folgen an, beim zweiten mit langsamem Scrollen alle
 fünf vollständig (26, 48, 39, 39, 38). **Die 30er-Schnitte lagen am Scrollen, nicht an Netflix**
 — meine erste Deutung „bricht bei 30 ab" war falsch und stand kurz so in dieser Datei. Andere
-Antworten mit Folgen waren nur Empfehlungsleisten (`unifiedEntities`, `playbackEntities`; Antwortfelder von Netflix, nie gebaut: `playbackEntities` im Code nicht gefunden, Stand 12.12.2026).
+Antworten mit Folgen waren nur Empfehlungsleisten (`unifiedEntities`, `playbackEntities`; Antwortfelder von Netflix, fremde Schnittstelle; `playbackEntities` im Code nicht gefunden, Stand 12.12.2026).
 
 Folge für den Durchgang: Die Ansicht liefert alles auf einer Seite, braucht aber vollständiges
 Nachladen je Staffel und einen Durchgang über Gruppen statt über die angezeigte Staffel
@@ -2686,7 +2686,7 @@ Miraculous Staffel 20/21 (`B0C94H534K`, `B0CKBMLDTL`; Meldungen 25028/25029, 17:
 
 ## Folgen-Reiter mit `+` im Token blieben leer (Dragon Quest Dai, 75 von 99; 01.11.2026)
 
-Ursache (gemessen in Edge, 01.11.): `abschnittHolen` setzte den Abschnitts-Token roh in das `widgets`-JSON. Amazon dekodiert den Token ein zweites Mal, ein `+` wurde zum Leerzeichen, die Antwort kam mit 200 und ohne `episodeList` (`MinorDegradation`, Fehlerkennung aus Amazons Antwort, nie gebaut: im Code nicht gefunden, Stand 12.12.2026). Die Seite schickt den Token selbst kodiert. Klasse: jeder Abschnitts-Token mit `+` (vermutlich auch `/`), zufällig über alle Serien mit Reitern verteilt. Fix: `widgetToken: encodeURIComponent(token)`.
+Ursache (gemessen in Edge, 01.11.): `abschnittHolen` setzte den Abschnitts-Token roh in das `widgets`-JSON. Amazon dekodiert den Token ein zweites Mal, ein `+` wurde zum Leerzeichen, die Antwort kam mit 200 und ohne `episodeList` (`MinorDegradation`, Fehlerkennung aus Amazons Antwort, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026). Die Seite schickt den Token selbst kodiert. Klasse: jeder Abschnitts-Token mit `+` (vermutlich auch `/`), zufällig über alle Serien mit Reitern verteilt. Fix: `widgetToken: encodeURIComponent(token)`.
 Test `extension/amazon-viele-abschnitte.test.cjs`: Der vierte Token enthält `+`, `/` und `=`, die Attrappe dekodiert wie Amazon doppelt; die Variante „roh“ macht 15 Zusicherungen rot. Ein leerer Abschnitt steht im Knopf („… fehlen noch (1 Reiter nicht lesbar)“).
 Warum nicht früher gefangen: #1941 und die Tests nutzten Tokens aus reinen Buchstaben, die Attrappe dekodierte nur einmal; das Verhalten zeigt sich erst bei Zeichen, die Kodieren und Dekodieren ändern. Lehre: Attrappen für Fremdschnittstellen bilden deren Dekodierung nach und nehmen Testdaten mit Sonderzeichen.
 

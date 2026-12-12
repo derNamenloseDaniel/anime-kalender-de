@@ -78,7 +78,7 @@ Newsletter) — eine Zeile, kein neues Schema.
   → Zeile weg; ein toter Endpunkt (410) wird beim nächsten Versand gelöscht, ein Abo ohne Erneuerung (die Seite meldet
   sich bei jedem Start) nach 90 Tagen vom täglichen Löschlauf. Höchstens 350 Abos (B4, 24.10.2026), darüber 507 `push_voll` (503 fängt `dienstFetch` als Ausfall ab). Kein Tracking: Die Push-Nachricht
   trägt keine Nutzlast, der Service Worker holt den Text beim Worker ab; keine Öffnungsrate, kein Pixel.
-- **PWA-Erinnerung ohne Server** (Konzept, nicht gebaut; `showTrigger` nie gebaut, kein Repo-Code): `Notification Triggers`/`showTrigger` sind in
+- **PWA-Erinnerung ohne Server** (Konzept, nicht gebaut; `showTrigger`: Browser-API, fremde Schnittstelle; im Code nicht gefunden, Stand 12.12.2026): `Notification Triggers`/`showTrigger` sind in
   Chrome nie aus dem Origin-Trial gekommen; eine lokale Erinnerung ohne Push gibt es im Web nicht
   verlässlich. Bleibt: Push (vorhanden) oder Kalender-Wecker (ICS `VALARM`, vorhanden).
 - **E-Mail-Erinnerung am Tag der Folge ohne neue Infrastruktur:** geht heute schon — Newsletter „täglich"

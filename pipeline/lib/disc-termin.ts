@@ -50,3 +50,8 @@ export function ausgabeZumDiscTermin(
   if (!ziel?.url) return null
   return { edition: [namen[0], formate.join(' + ')].filter(Boolean).join(' · '), url: ziel.url }
 }
+
+/** Was ein Disc-Termin über seine Ausgabe sagt: Artikeladresse(n) und Herkunftstext (`bau/11-1-disc-und-zugang.ts`). */
+export function discHinweise(r: { sources?: string[]; herkunft?: string }): string[] {
+  return [...(r.sources ?? []), r.herkunft ?? '']
+}

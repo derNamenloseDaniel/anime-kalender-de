@@ -1,6 +1,6 @@
 import { readJson, log } from '../lib/util.ts'
 import { adressKern } from '../lib/dub-confirmed.ts'
-import { ausgabeZumDiscTermin, type DiscAusgabe } from '../lib/disc-termin.ts'
+import { ausgabeZumDiscTermin, discHinweise, type DiscAusgabe } from '../lib/disc-termin.ts'
 import { discIndexLaden, kaufwegFuerDiscs } from '../lib/disc-ean.ts'
 import { zugangsart } from '../../shared/zugangsart.ts'
 import { type Title, type Release } from '../../shared/types.ts'
@@ -232,7 +232,7 @@ function ergaenzeDiscWege(titles: Map<number, Title>, releases: Release[]) {
     if (r.releaseType !== 'disc' || !r.automatisch || r.edition || r.buyUrl || r.platformUrl) continue
     const datum = r.schedule?.firstEpisodeDate
     if (!datum) continue
-    const a = ausgabeZumDiscTermin({ datum, hinweise: [...(r.sources ?? []), r.herkunft ?? ''] }, discAusgaben[String(r.titleId)] ?? [])
+    const a = ausgabeZumDiscTermin({ datum, hinweise: discHinweise(r) }, discAusgaben[String(r.titleId)] ?? [])
     if (!a) continue
     r.edition = a.edition
     r.platformUrl = a.url

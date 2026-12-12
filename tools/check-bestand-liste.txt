@@ -131,3 +131,4 @@ tools/sprache-netz-bestand-pruefen.mjs
 tools/tmdb-bilddatum-bestand.mjs
 pipeline/check-ankuendigung-eigener-titel-bestand.ts
 pipeline/check-bereich-folgenzahl-bestand.ts
+pipeline/check-nein-nach-start-bestand.ts

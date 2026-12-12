@@ -40,9 +40,10 @@ function fahre(optionen, laufOptionen = {}) {
 const GEMERGT = 'Stufe 1, Kette grün, Prüfer-Urteil ok zum Kopf'
 const ROT = 'Check rot: Kette – Logik'
 
-// --- Lauf A: 15 PR, 902 und 906 mit rotem Check, Vorgabe „höchstens 3 Merges“ -----------------------------------------
+// --- Lauf A: 15 PR, 902 und 906 mit rotem Check, „höchstens 3 Merges“ auch auf zug -----------------------------------------
 {
-  const a = fahre({ anzahl: 15, rotKette: [902, 906] })
+  // Riegel 3 auch auf zug (`zugHoechstens`, F176): dieser Lauf misst die Abrufe bei drei Merges wie bisher
+  const a = fahre({ anzahl: 15, rotKette: [902, 906] }, { zugHoechstens: 3 })
   pruefe('A: gemergt werden 901, 903, 904 (die ersten drei grünen nach Alter)', JSON.stringify(a.ergebnis.gemergt) === '[901,903,904]', JSON.stringify(a.ergebnis.gemergt))
   pruefe('A: genau drei gh-Merges, dieselben', JSON.stringify(a.z.merges) === '[901,903,904]', JSON.stringify(a.z.merges))
   for (const n of [901, 903, 904]) pruefe(`A: #${n} gemergt mit Grund`, a.urteil.get(n) === `GEMERGT #${n}: ${GEMERGT}`, a.urteil.get(n))
@@ -75,9 +76,9 @@ const ROT = 'Check rot: Kette – Logik'
   pruefe('C: Schlusszeile ohne Ungeprüfte', c.alle.at(-1) === 'Nacht-Merger: 4 gemergt, 0 Fehler, 4 Kandidaten', c.alle.at(-1))
 }
 
-// --- Lauf D: vier grüne PR, Vorgabe 3: genau ein PR bleibt ungeprüft (Zahl 1 in der Schlusszeile) ------------------------
+// --- Lauf D: vier grüne PR, Riegel 3 auch auf zug: genau ein PR bleibt ungeprüft (Zahl 1 in der Schlusszeile) ---------------
 {
-  const d = fahre({ anzahl: 4 })
+  const d = fahre({ anzahl: 4 }, { zugHoechstens: 3 })
   pruefe('D: drei gemergt, #904 ungeprüft zurückgestellt', JSON.stringify(d.ergebnis.gemergt) === '[901,902,903]' && d.urteil.get(904) === 'ÜBERSPRUNGEN #904: Riegel: höchstens 3 Merges je Lauf, nicht geprüft, kommt im nächsten Lauf dran', String(d.urteil.get(904)))
   pruefe('D: Schlusszeile zählt einen ungeprüften PR', d.alle.at(-1) === 'Nacht-Merger: 3 gemergt, 0 Fehler, 3 Kandidaten, 1 nach dem Riegel nicht geprüft', d.alle.at(-1))
 }

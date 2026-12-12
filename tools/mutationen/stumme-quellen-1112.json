@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/quellen-fristen-takt.test.mjs", "npx tsx tools/quellen-leer.test.ts"] },
+  { "name": "anisearch-cover-eigen Frist 90 -> 30", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 136, "suche": "'anisearch-cover-eigen': 90,", "ersetze": "'anisearch-cover-eigen': 30," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "anisearch-cover-eigen Frist 90 -> 4 (Standard)", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 136, "suche": "'anisearch-cover-eigen': 90,", "ersetze": "'anisearch-cover-eigen': 4," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "anilist-voices aus der Leer-Ausnahme entfernt", "aenderungen": [{ "datei": "tools/quellen-leer.mjs", "zeile": 21, "suche": "  'anilist-voices':\n", "ersetze": "  'anilist-voices-x':\n" }], "tests": ["npx tsx tools/quellen-leer.test.ts"] }
+]

@@ -133,3 +133,6 @@ for (const name of Object.keys(TAEGLICH)) assert.ok(name in stunde || name in ta
 assert.ok('adn-news' in tag && [...tag['adn-news']].includes('pipeline/lib/adn-news.ts'), 'adn-news über das Hilfsmodul gefunden')
 
 console.log('quellen-fristen-takt: alle Fälle grün (Stundenlauf', Object.keys(stunde).length, 'Quellen, Tageslauf', Object.keys(tag).length, ')')
+
+// Nur auf Abruf, nichts offen (Wochenwache 11.12.2026): 37 Tage Stille dürfen nicht melden, 90 Tage Frist trägt die Entscheidung.
+assert.equal(FRISTEN["anisearch-cover-eigen"], 90, "anisearch-cover-eigen: Abrufquelle, Frist 90 Tage")

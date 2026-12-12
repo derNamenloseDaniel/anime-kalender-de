@@ -86,9 +86,10 @@ function kennungenMitZeilen(zeilen: number[][], titles = '[{"id":5,"slug":"x"}]'
 }
 const basis = kennungenMitZeilen([[1, 5, 0], [2, 7, 0]])
 const mitFremderZeile = kennungenMitZeilen([[1, 5, 0], [2, 7, 0], [3, 9, 0]])
-pruefe(`Übersetzung: eine unbeteiligte neue Zeile in kennungen.json ändert nur die Zuordnungsdatei (war: ${geaendert(basis, mitFremderZeile)})`, geaendert(basis, mitFremderZeile) === 'anilist-ak.json')
+pruefe(`Übersetzung: eine unbeteiligte neue Zeile in kennungen.json ändert keine Datei (war: ${geaendert(basis, mitFremderZeile)})`, geaendert(basis, mitFremderZeile) === '')
+pruefe('Übersetzung: anilist-ak.json entfällt seit 11.12.2026 (kein Leser) und wird nicht mehr erzeugt', !('anilist-ak.json' in basis))
 const andereKennung = kennungenMitZeilen([[1, 5, 0], [20, 7, 0]])
-pruefe(`Übersetzung: eine geänderte Kennung ändert nur die Dateien, die sie tragen (war: ${geaendert(basis, andereKennung)})`, geaendert(basis, andereKennung) === 'anilist-ak.json,events.json')
+pruefe(`Übersetzung: eine geänderte Kennung ändert nur die Dateien, die sie tragen (war: ${geaendert(basis, andereKennung)})`, geaendert(basis, andereKennung) === 'events.json')
 pruefe('Übersetzung: anderer übersetzter Inhalt ändert die Kennung der Datei', kennungenMitZeilen([[1, 5, 0], [2, 7, 0]], '[{"id":5,"slug":"x","neu":1}]')['titles-core.json'] !== basis['titles-core.json'])
 pruefe('Übersetzung: die Kennung der Datei ist die ihres übersetzten Inhalts, nicht der Quelle', basis['events.json'] === sha('[{"titleId":2}]'))
 

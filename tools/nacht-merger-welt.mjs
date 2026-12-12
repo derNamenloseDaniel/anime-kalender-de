@@ -14,7 +14,7 @@ import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-u
 import { warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
-import { hinterZugVon } from './pr-nachrechnen-zug.mjs'
+import { gitLokal, zugStandAmKopf } from './pr-nachrechnen-zug.mjs'
 import { ZUG, leseZugAktiv } from './zug-aktiv.mjs'
 
 const BAU = 'bestand-bauen.yml'
@@ -144,14 +144,17 @@ export function nachzugWelt(repo, token, anlegen = arbeitsRepoAnlegen) {
 
 /**
  * Tor am PR nach zug (07.12.2026): `hinterZug` = Commits, die zug dem Kopf voraus hat (ein REST-Abruf je geprüftem Kandidaten), nur für Basis zug bei
- * gelegtem Schalter; ein Abruffehler heißt `hinterZug: null` (unlesbar, `kandidat` weist ab).
+ * gelegtem Schalter; ein Abruffehler heißt `hinterZug: null` (unlesbar, `kandidat` weist ab). Seit F176 (11.12.2026) dazu `zugUeberschneidung`
+ * (`zugStandAmKopf`: Dateien des PR aus demselben compare, die zug-Seite über git im Checkout; null = unlesbar, dann Nachzug wie bisher).
+ * Je Kandidat frisch gerechnet: nach einem Merge im selben Lauf gilt die neue Spitze.
  */
-export function hinterZugFeld(gh, repo, pr) {
+export function hinterZugFeld(gh, repo, pr, git = gitLokal) {
   if (pr.zugAktiv !== true || pr.basis !== ZUG) return {}
   try {
-    return { hinterZug: hinterZugVon(gh, repo, pr.kopf) }
+    const stand = zugStandAmKopf(gh, repo, pr.kopf, git)
+    return { hinterZug: stand.hinter, zugUeberschneidung: stand.ueberschneidung }
   } catch {
-    return { hinterZug: null }
+    return { hinterZug: null, zugUeberschneidung: null }
   }
 }
 
@@ -159,10 +162,10 @@ export function hinterZugFeld(gh, repo, pr) {
  * Stand eines offenen zug-PR für `unterwegs` (Auftrag C, 07.12.2026): erst die Kommentare (1 Abruf); Prüfkette und zug-Stand nur bei einem PR, der
  * schon abgenommen war (2 weitere). Abruffehler bei Kommentaren oder Kette werden geworfen, der zug-Stand wird null (beides: „unklar“ beim Läufer).
  */
-export function zugStandVon(welt, gh, repo, pr) {
+export function zugStandVon(welt, gh, repo, pr, git = gitLokal) {
   const kommentare = welt.kommentareVon(pr.nummer)
   if (!warAbgenommen(kommentare)) return { ...pr, kommentare }
-  return { ...pr, kommentare, checks: welt.checksVon(pr.nummer), ...hinterZugFeld(gh, repo, pr) }
+  return { ...pr, kommentare, checks: welt.checksVon(pr.nummer), ...hinterZugFeld(gh, repo, pr, git) }
 }
 
 /**
@@ -204,7 +207,7 @@ export function labelWelt(gh, repo) {
   }
 }
 
-export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN } = {}) {
+export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN, git = gitLokal } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
@@ -249,8 +252,8 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       checks: welt.checksVon(pr.nummer),
       kommentare: welt.kommentareVon(pr.nummer),
     }),
-    details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr) }),
-    zugStand: (pr) => zugStandVon(welt, gh, repo, pr),
+    details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr, git) }),
+    zugStand: (pr) => zugStandVon(welt, gh, repo, pr, git),
     ketteFehltStand: (pr) => ketteFehltStandVon(gh, repo, pr),
     neuAnstossen: (n) => neuAnstossenVon(gh, repo, n),
     warte: schlafe,
@@ -263,7 +266,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     // nachrechnen liest nur (seit 21.11.2026 kein Nachzug bei bewegtem main), darum auch im Trockenlauf ohne Riegel
     nachrechnen: (n) => {
       const meldungen = []
-      const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t))
+      const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)
       return { exit, text: meldungen.join(' | ') }
     },
     bauCommittet: () => {

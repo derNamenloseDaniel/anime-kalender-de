@@ -1,7 +1,7 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type StreamLink, type Title } from '../../shared/types.ts'
-import { stripAffiliate } from '../../shared/mappings.ts'
+import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { wegVerneint } from '../lib/dub-confirmed.ts'
 import { gtiAus } from '../lib/amazon-gti.ts'
 import { AMAZON_VIDEO_SHOP } from '../lib/jw-frische.ts'

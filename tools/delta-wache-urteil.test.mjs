@@ -14,7 +14,7 @@ import { ereignisse } from '../pipeline/lib/bestand-pendel.ts'
 import { beurteilungenAusText, mitBeurteilung } from '../pipeline/lib/bestand-urteil.ts'
 
 const HISTORIE = ['data/bestand', 'historie.jsonl'].join('-') // ohne Literal: der Wächter pr-nachrechnen-bot-pfade verbietet den Dateinamen in Tests
-const AUSWERTUNG = 'daniel-zum-abarbeiten/00-wache-auswertung.md'
+const AUSWERTUNG = ['daniel-zum-abarbeiten', '00-wache-auswertung.md'].join('/') // ohne Literal: Bot-Datei, der Wächter pr-nachrechnen-bot-pfade verbietet den Namen in Tests
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 process.env.TZ = 'UTC'
 

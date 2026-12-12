@@ -286,6 +286,16 @@ const dbzBoxen = [
 const dbzGemischt = lauf([filmkollektion, ...dbzBoxen], { titel: [dbz] })
 pruefe('Filmkollektion neben zwei Serien-Boxen: nur die Boxen werden Termine', dbzGemischt.releases.map((x) => x.schedule.firstEpisodeDate).sort().join() === '2027-02-12,2027-02-19' && dbzGemischt.verluste.filter((x) => x.grund === 'ohneTeil').length === 1, dbzGemischt.gezaehlt)
 pruefe('Filmkollektion an einem Film-Titel: Termin', lauf([filmkollektion], { titel: [titel(813, 'Dragon Ball Z', { format: 'MOVIE' })] }).releases.length === 1)
+/* N-215: Die Ausgabe nennt das Zitat des einzelnen Termins, nicht die Artikeladresse (derselbe Artikel trägt hier Box 4 und Volume 5). */
+const hinweisJeTag = (l: ReturnType<typeof lauf>): string => l.releases.map((x) => `${x.schedule.firstEpisodeDate}=${x.quellen?.[0]?.ausgabeHinweis ?? '-'}`).sort().join()
+pruefe('zwei Termine eines Artikels: je Zitat die eigene Ausgabe (Ordnungszahl vor „-Box“, „fünfte Volume“)', hinweisJeTag(dbzGemischt) === '2027-02-12=Box 4,2027-02-19=Vol 5', hinweisJeTag(dbzGemischt))
+pruefe('Zitat ohne Nummer: kein Hinweis (nichts erfunden)', hinweisJeTag(conanFilm) === '2026-12-11=-', hinweisJeTag(conanFilm))
+const quelleBox4 = dbzGemischt.releases.find((x) => x.schedule.firstEpisodeDate === '2027-02-12')?.quellen?.[0]
+pruefe('die Quelle trägt Adresse, Anzeigename, Fundtag, Termintag, Stand und Hinweis', JSON.stringify(quelleBox4) === JSON.stringify({ url: 'https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/', name: 'anime2you.de', gesehenAm: '2026-12-05', sagt: '2027-02-12', stand: 'aktuell', ausgabeHinweis: 'Box 4' }), quelleBox4)
+const boxZwei = lauf([discVon('Dragon Ball Z', { zitat: 'Dragon Ball Z Box 4 und Box 5 erscheinen am 12.02.2027.', datum: '2027-02-12' })], { titel: [dbz] })
+pruefe('Zitat mit zwei verschiedenen Nummern: kein Hinweis', hinweisJeTag(boxZwei) === '2027-02-12=-', hinweisJeTag(boxZwei))
+const tvMitBox = lauf([{ ...basis, zitat: '24. Dezember um 19:55 Uhr: »Prinzessin Mononoke« Box 3' }], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'MOVIE' })] })
+pruefe('kein Disc-Termin: kein Hinweis, auch wenn das Zitat „Box 3“ nennt', tvMitBox.releases.length === 1 && hinweisJeTag(tvMitBox) === '2026-12-24=-', hinweisJeTag(tvMitBox))
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

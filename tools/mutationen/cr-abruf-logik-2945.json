@@ -11,6 +11,9 @@
     "suche": "md.audio_locale ? [md.audio_locale] : []",
     "ersetze": "md.audio_locale ? [] : []"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -21,6 +24,9 @@
     "suche": "return md.audio_locales ??",
     "ersetze": "return md.audio_locale ? [md.audio_locale] : md.audio_locales ??"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -31,6 +37,9 @@
     "suche": "if (serie?.seriesId) continue",
     "ersetze": ""
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -42,6 +51,9 @@
     "ersetze": "false) continue",
     "zeile": 24
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -53,6 +65,9 @@
     "ersetze": "false) continue",
     "zeile": 73
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -64,6 +79,9 @@
     "ersetze": "false) continue",
     "zeile": 110
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -75,6 +93,9 @@
     "ersetze": "false || s.dub",
     "zeile": 24
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -86,6 +107,9 @@
     "ersetze": "false || s.dub",
     "zeile": 73
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -97,6 +121,9 @@
     "ersetze": "false || s.dub",
     "zeile": 110
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -107,6 +134,9 @@
     "suche": "titel: x.titleDe ?? x.titleEn",
     "ersetze": "titel: x.titleDe"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -117,6 +147,9 @@
     "suche": "folgen: x.episodes, url: s.url }",
     "ersetze": "url: s.url }"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -127,6 +160,9 @@
     "suche": "format: x.format, folgen: x.episodes, url: s.url",
     "ersetze": "format: x.format, folgen: x.episodes, url: null"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -137,6 +173,9 @@
     "suche": "folgen: x.episodes })",
     "ersetze": "})"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -147,6 +186,9 @@
     "suche": "titel: x.titleDe, en: x.titleEn, romaji: x.titleRomaji, format: x.format, folgen",
     "ersetze": "titel: x.titleDe, en: x.titleEn, format: x.format, folgen"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -157,6 +199,9 @@
     "suche": "x.format === 'TV' || x.format === 'ONA'",
     "ersetze": "x.format === 'ONA'"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -167,6 +212,9 @@
     "suche": "x.format === 'TV' || x.format === 'ONA'",
     "ersetze": "x.format === 'TV'"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -177,6 +225,9 @@
     "suche": "serie: nachUrl.get(s.url)",
     "ersetze": "serie: undefined"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -187,6 +238,9 @@
     "suche": "jahr: x.jpYear",
     "ersetze": "jahr: undefined"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -197,6 +251,9 @@
     "suche": "gruppe.type ?? it.type",
     "ersetze": "it.type"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -208,6 +265,9 @@
     "ersetze": "if (false) continue",
     "zeile": 38
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -218,6 +278,9 @@
     "suche": "const { passt, exakt } = katalogTrefferPasst(it, namen)",
     "ersetze": "const { passt } = katalogTrefferPasst(it, namen); const exakt = false"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -228,6 +291,9 @@
     "suche": "?? it.movie_metadata ?? {}",
     "ersetze": "?? {}"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -238,6 +304,9 @@
     "suche": "it.series_metadata ?? it.movie_metadata",
     "ersetze": "it.movie_metadata"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -248,6 +317,9 @@
     "suche": "for (const gruppe of gruppen ?? [])",
     "ersetze": "for (const gruppe of gruppen)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -258,6 +330,9 @@
     "suche": "gruppe.items ?? []",
     "ersetze": "gruppe.items"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -268,6 +343,9 @@
     "suche": "return { id: it.id, typ",
     "ersetze": "return { id: null, typ"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -278,6 +356,9 @@
     "suche": "art: it.type, exakt",
     "ersetze": "art: gruppe.type, exakt"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -288,6 +369,9 @@
     "suche": "titel: it.title, meta",
     "ersetze": "titel: null, meta"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -298,6 +382,9 @@
     "suche": "treffer ? audioVon(treffer.meta) : []",
     "ersetze": "[]"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -308,6 +395,9 @@
     "suche": "exakt: treffer.exakt, titel: treffer.titel, audio }",
     "ersetze": "titel: treffer.titel, audio }"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -318,6 +408,9 @@
     "suche": "typ: treffer.typ, art",
     "ersetze": "typ: treffer.art, art"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -328,6 +421,9 @@
     "suche": "return { ...o, treffer: treffer ?",
     "ersetze": "return { treffer: treffer ?"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -338,6 +434,9 @@
     "suche": "typ === 'movie_listing' ? 'film' : 'serie'",
     "ersetze": "typ === 'movie_listing' ? 'serie' : 'film'"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -348,6 +447,9 @@
     "suche": "slug: it.slug_title ?? null",
     "ersetze": "slug: null"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -358,6 +460,9 @@
     "suche": ".slice(0, 300)",
     "ersetze": ".slice(0, 299)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -368,6 +473,9 @@
     "suche": "it.movie_listing_metadata ?? it.series_metadata ?? {}",
     "ersetze": "it.series_metadata ?? {}"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -378,6 +486,9 @@
     "suche": "it.movie_listing_metadata ?? it.series_metadata ?? {}",
     "ersetze": "it.movie_listing_metadata ?? {}"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -388,6 +499,9 @@
     "suche": "untertitel: md.subtitle_locales ?? []",
     "ersetze": "untertitel: []"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -398,6 +512,9 @@
     "suche": "folgen: md.episode_count ?? null",
     "ersetze": "folgen: null"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -408,6 +525,9 @@
     "suche": "staffeln: md.season_count ?? null",
     "ersetze": "staffeln: null"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -418,6 +538,9 @@
     "suche": "md.series_launch_year ?? md.movie_release_year",
     "ersetze": "md.movie_release_year"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -428,6 +551,9 @@
     "suche": "md.series_launch_year ?? md.movie_release_year ?? null",
     "ersetze": "md.series_launch_year ?? null"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -438,6 +564,9 @@
     "suche": ".filter(Boolean).map(normSchluessel)",
     "ersetze": ".map(normSchluessel)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -448,6 +577,9 @@
     "suche": "[o.titel, o.en, o.romaji].filter",
     "ersetze": "[o.titel, o.romaji].filter"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -458,6 +590,9 @@
     "suche": "[o.titel, o.en, o.romaji].filter",
     "ersetze": "[o.titel, o.en].filter"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -468,6 +603,9 @@
     "suche": "[o.titel, o.en, o.romaji].filter",
     "ersetze": "[o.en, o.romaji].filter"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -478,6 +616,9 @@
     "suche": "kn.length >= 6",
     "ersetze": "kn.length > 6"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -488,6 +629,9 @@
     "suche": "kn.length >= 6",
     "ersetze": "kn.length >= 5"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -498,6 +642,9 @@
     "suche": "namen.some((n) => n.includes(kn))",
     "ersetze": "namen.some((n) => kn.includes(n))"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -508,6 +655,9 @@
     "suche": "k.folgen === o.folgen) ||",
     "ersetze": "true) ||"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -518,6 +668,9 @@
     "suche": "(o.folgen && k.folgen",
     "ersetze": "(k.folgen"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -528,6 +681,9 @@
     "suche": "o.format === 'MOVIE' && o.folgen === 1",
     "ersetze": "o.folgen === 1"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -538,6 +694,9 @@
     "suche": "o.folgen === 1 && (k.folgen",
     "ersetze": "o.folgen && (k.folgen"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -548,6 +707,9 @@
     "suche": "(k.folgen === 0 || k.folgen === 1)",
     "ersetze": "(k.folgen === 1)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -558,6 +720,9 @@
     "suche": "punkte: exakt ? 5 : 3",
     "ersetze": "punkte: exakt ? 3 : 5"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -568,6 +733,9 @@
     "suche": "punkte: exakt ? 5 : 3",
     "ersetze": "punkte: 3"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -578,6 +746,9 @@
     "suche": "art: exakt ? 'Name exakt'",
     "ersetze": "art: !exakt ? 'Name exakt'"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -588,6 +759,9 @@
     "suche": ".sort((a: Lose, b: Lose) => b.punkte - a.punkte)",
     "ersetze": ".sort((a: Lose, b: Lose) => a.punkte - b.punkte)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -598,6 +772,9 @@
     "suche": ".sort((a: Lose, b: Lose) => b.punkte - a.punkte)",
     "ersetze": ""
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -608,6 +785,9 @@
     "suche": "if (!a || (b && b.punkte === a.punkte)) continue",
     "ersetze": "if (!a) continue"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -618,6 +798,9 @@
     "suche": "(b && b.punkte === a.punkte)",
     "ersetze": "(b)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -628,6 +811,9 @@
     "suche": "if (!a || (b",
     "ersetze": "if ((b"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -638,6 +824,9 @@
     "suche": "unser: o.titel ?? o.en",
     "ersetze": "unser: o.titel"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -648,6 +837,9 @@
     "suche": "audio: a.audio, art: a.art, folgen: a.folgen",
     "ersetze": "audio: a.audio, art: a.art"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -658,6 +850,9 @@
     "suche": "katalogId: a.id",
     "ersetze": "katalogId: b.id"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -668,6 +863,9 @@
     "suche": "(o.titel ?? o.en ?? '')",
     "ersetze": "(o.titel ?? '')"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -678,6 +876,9 @@
     "suche": "normSchluessel(it.title).includes(normSchluessel(reihe))) ids.push",
     "ersetze": "normSchluessel(reihe).includes(normSchluessel(it.title))) ids.push"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -688,6 +889,9 @@
     "suche": "ids.push(it.id)",
     "ersetze": "ids.push(it.title)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -699,6 +903,9 @@
     "ersetze": "(antwort?.data ?? []).flatMap((g: Lose) => g.items))",
     "zeile": 126
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -709,6 +916,9 @@
     "suche": "namen.some((n) => normSchluessel(n) === bn) ||",
     "ersetze": "false ||"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -719,6 +929,9 @@
     "suche": "bn.includes(kennwort(n)) && kennwort(n).length >= 6",
     "ersetze": "bn.includes(kennwort(n))"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -729,6 +942,9 @@
     "suche": "kennwort(n).length >= 6)",
     "ersetze": "kennwort(n).length > 6)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -739,6 +955,9 @@
     "suche": "kennwort(n).length >= 6)",
     "ersetze": "kennwort(n).length >= 5)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -749,6 +968,9 @@
     "suche": "return { serienId, blockId",
     "ersetze": "return { serienId: null, blockId"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -759,6 +981,9 @@
     "suche": "blockTitel: b.titel, audio: b.audio }",
     "ersetze": "blockTitel: b.titel, audio: [] }"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -769,6 +994,9 @@
     "suche": "blockTitel: b.titel, audio",
     "ersetze": "blockTitel: b.id, audio"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -779,6 +1007,9 @@
     "suche": "normSchluessel(md.series_title ?? '').includes(normSchluessel(reihe)) ||",
     "ersetze": "false ||"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -789,6 +1020,9 @@
     "suche": "|| normSchluessel(reihe).includes(normSchluessel(md.series_title ?? ''))",
     "ersetze": "|| false"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -799,6 +1033,9 @@
     "suche": "k.length >= 6 && normSchluessel(it.title)",
     "ersetze": "k.length >= 0 && normSchluessel(it.title)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -809,6 +1046,9 @@
     "suche": "k.length >= 6 && normSchluessel(it.title)",
     "ersetze": "k.length > 6 && normSchluessel(it.title)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -819,6 +1059,9 @@
     "suche": "!serieOk || !kw",
     "ersetze": "!serieOk && !kw"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -829,6 +1072,9 @@
     "suche": "!serieOk || !kw",
     "ersetze": "!kw"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -839,6 +1085,9 @@
     "suche": "!serieOk || !kw",
     "ersetze": "!serieOk"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -849,6 +1098,9 @@
     "suche": "if (!versionen.length) continue",
     "ersetze": ""
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -859,6 +1111,9 @@
     "suche": "md.series_id ?? null",
     "ersetze": "null"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -869,6 +1124,9 @@
     "suche": "if (alt?.treffer && !f.treffer) {",
     "ersetze": "if (false) {"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -879,6 +1137,9 @@
     "suche": "if (alt?.treffer && !f.treffer) {",
     "ersetze": "if (alt && !f.treffer) {"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -889,6 +1150,9 @@
     "suche": "if (alt?.treffer && !f.treffer) {",
     "ersetze": "if (alt?.treffer) {"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -899,6 +1163,9 @@
     "suche": "behalten++",
     "ersetze": "behalten += 0"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -909,6 +1176,9 @@
     "suche": "if (alt) ersetzt++",
     "ersetze": "if (alt) neuDazu++"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -919,6 +1189,9 @@
     "suche": "else neuDazu++",
     "ersetze": "else ersetzt++"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -929,6 +1202,9 @@
     "suche": "(a.id ?? 0) - (b.id ?? 0)",
     "ersetze": "(b.id ?? 0) - (a.id ?? 0)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -939,6 +1215,9 @@
     "suche": "if (f?.id == null) continue",
     "ersetze": "if (false) continue"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -949,6 +1228,9 @@
     "suche": "if (f?.id == null) continue",
     "ersetze": "if (f.id == null) continue"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -959,6 +1241,9 @@
     "suche": "Array.isArray(vorher) ? vorher : []",
     "ersetze": "vorher"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -969,6 +1254,9 @@
     "suche": "for (const f of Array.isArray(vorher) ? vorher : []) if (f?.id != null)",
     "ersetze": "for (const f of Array.isArray(vorher) ? vorher : []) if (true)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -980,6 +1268,9 @@
     "ersetze": "[1]",
     "nr": 1
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -990,6 +1281,9 @@
     "suche": "alle.push(katalogEintrag(it, typ))",
     "ersetze": "alle.push(katalogEintrag(it, \"\"))"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1000,6 +1294,9 @@
     "suche": "alle.push(katalogEintrag(it, typ))",
     "ersetze": "alle.push(katalogEintrag(seite, typ))"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1010,6 +1307,9 @@
     "suche": "katalogZuordnung(offen, alle)",
     "ersetze": "katalogZuordnung(alle, offen)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1020,6 +1320,9 @@
     "suche": "offeneOhneUrteil(titles)",
     "ersetze": "[]"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1030,6 +1333,9 @@
     "suche": "einzelwerkFund(o, treffer)",
     "ersetze": "einzelwerkFund(o, null)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1040,6 +1346,9 @@
     "suche": "ersterEinzelwerkTreffer(r?.data, namen)",
     "ersetze": "ersterEinzelwerkTreffer(r, namen)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1050,6 +1359,9 @@
     "suche": "offeneOhneSerienkennung(titles, cr)",
     "ersetze": "offeneOhneSerienkennung(titles, { serien: [] })"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1060,6 +1372,9 @@
     "suche": "offeneFilmbloecke(titles, cr)",
     "ersetze": "offeneFilmbloecke(titles, { serien: [] })"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1070,6 +1385,9 @@
     "suche": "serienIdsAusSuche(s, reihe)",
     "ersetze": "serienIdsAusSuche(s, o.en)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1080,6 +1398,9 @@
     "suche": "passenderBlock(await bloeckeVon(sid), namen, sid)",
     "ersetze": "passenderBlock(await bloeckeVon(sid), namen, \"\")"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1090,6 +1411,9 @@
     "suche": "passenderBlock(await bloeckeVon(sid), namen, sid)",
     "ersetze": "passenderBlock(await bloeckeVon(sid), [], sid)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1100,6 +1424,9 @@
     "suche": "episodenTreffer(s2, namen, reihe)",
     "ersetze": "episodenTreffer(s2, namen, \"\")"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  },
  {
@@ -1110,6 +1437,9 @@
     "suche": "filmbloeckeZusammen(vorher, funde)",
     "ersetze": "filmbloeckeZusammen(funde, vorher)"
    }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-cr-abruf-logik.ts"
   ]
  }
 ]

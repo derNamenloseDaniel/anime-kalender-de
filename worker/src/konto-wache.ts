@@ -1,7 +1,5 @@
 import type { Env } from './env.ts'
-import { type Mail } from './mail.ts'
-import { sendeUndZaehle } from './mail-zaehler.ts'
-import { fehlerLog } from './werte.ts'
+import { alarmSetzen } from './waechter-alarm.ts'
 
 /**
  * **Notbremse und Leerlauf-Wächter des Weckers** (30.11.2026): Am 28.11.2026 war das GitHub-Personenkonto als „spammy“ markiert (Actions und Pages gesperrt).
@@ -16,13 +14,13 @@ export async function kontoMarkiert(kopf: Record<string, string>, besitzer: stri
   }
 }
 
-/** Der ALARM-Weg des Workers ist die Mail an `MONITOR_EMAIL` (wie die Schnellmessung); dazu die ALARM-Zeile im Log. Mails nur zur vollen Stunde (höchstens 24 am Tag). */
-export async function meldeKontoMarkiert(env: Env, besitzer: string, mitMail: boolean): Promise<void> {
+/** Name des Alarms in der Ablage (`waechter-alarm.ts`). */
+export const KONTO_ALARM = 'konto'
+
+/** Der ALARM-Weg des Workers ist der Alarm für Claude (`waechter-alarm.ts`; seit 12.12.2026 keine Mail an Daniel mehr) und die ALARM-Zeile im Log; jeder Takt hält ihn offen. */
+export async function meldeKontoMarkiert(env: Env, besitzer: string, jetzt: Date): Promise<void> {
   console.error(`[wecker] ALARM: GET /users/${besitzer} liefert 404 (Konto markiert?), keine Starts`)
-  if (!mitMail || !env.MONITOR_EMAIL) return
-  const text = `GET https://api.github.com/users/${besitzer} antwortet mit 404: das GitHub-Konto ist vermutlich als „spammy“ markiert. Der Wecker startet keine Datenläufe und keinen Bestandsbau, bis die Antwort wieder 200 ist.`
-  const mail: Mail = { to: env.MONITOR_EMAIL, subject: 'Anime-Kalender: GitHub-Konto markiert, Wecker steht', text, html: `<p>${text}</p>`, fromName: 'Anime-Kalender Wächter' }
-  await sendeUndZaehle(env, mail).catch((e) => fehlerLog('[wecker] Alarmmail fehlgeschlagen', e))
+  await alarmSetzen(env, KONTO_ALARM, `GET https://api.github.com/users/${besitzer} antwortet mit 404: das GitHub-Konto ist vermutlich als „spammy“ markiert. Der Wecker startet keine Datenläufe und keinen Bestandsbau, bis die Antwort wieder 200 ist.`, jetzt)
 }
 
 /**

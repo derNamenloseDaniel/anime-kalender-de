@@ -106,6 +106,7 @@ export function fetchAttrappe(heute: string): void {
       zaehler.einzelmails++
       return json({ id: 'x' })
     }
+    if (url.endsWith('data/meta.json')) return json({ generatedAt: new Date().toISOString() }) // frisch: die Frischewache bleibt grün und kostet keinen Ablage-Zugriff
     if (url.endsWith('data/events.json')) {
       return json([{ id: 'e1', releaseSlug: 's', titleId: 1, date: heute, releaseType: 'weekly', platform: 'netflix', name: 'Test', episode: 1, episodeCount: 12, time: '10:00' }])
     }
@@ -126,6 +127,34 @@ const objektNamensraum = {
       return new Response('ok')
     },
   }),
+}
+
+/**
+ * R2-Ablage (`BELEGE`) im Speicher; jeder Aufruf zählt als Unteraufruf (`zaehler.objekt`), die Alarm-Ablage der Wächter (12.12.2026) liegt dort.
+ * Nicht in `testEnv`, damit Tests, die die Ablage nicht meinen, kein Verhalten ändern (der Export-Zwischenspeicher nutzt sie auch).
+ */
+export function r2Attrappe(): R2Bucket & { inhalt: Map<string, string> } {
+  const inhalt = new Map<string, string>()
+  return {
+    inhalt,
+    async get(key: string) {
+      zaehler.objekt++
+      const t = inhalt.get(key)
+      return t === undefined ? null : { text: async () => t }
+    },
+    async put(key: string, wert: string) {
+      zaehler.objekt++
+      inhalt.set(key, String(wert))
+    },
+    async delete(key: string) {
+      zaehler.objekt++
+      inhalt.delete(key)
+    },
+    async list(opt: { prefix?: string }) {
+      zaehler.objekt++
+      return { objects: [...inhalt.keys()].filter((k) => k.startsWith(opt.prefix ?? '')).map((key) => ({ key })) }
+    },
+  } as unknown as R2Bucket & { inhalt: Map<string, string> }
 }
 
 export function testEnv(db: DatabaseSync, sendeStunde: number): Env {

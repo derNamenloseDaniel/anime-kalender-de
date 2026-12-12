@@ -1,3 +1,4 @@
+const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Zeitlimit für Kindprozesse der Wachphase (tools/kind-mit-limit.mjs): Fehlerzeile bei Hänger, Durchreichen anderer Fehler,
 // und die Verdrahtung: die Wachphase (laeufe-aufraeumen --trocken) endet mit einem hängenden gh und nennt es klar.
 import assert from 'node:assert/strict'
@@ -55,7 +56,7 @@ try {
   const gesundheit = join(dir, 'gesundheit.json')
   writeFileSync(gesundheit, JSON.stringify({ adn: { lastOk: '2999-12-31T00:00:00.000Z', lastRun: '2999-12-31T00:00:00.000Z', lastCount: 1 } }))
   const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
-  const SL = ['--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
+  const SL = ['--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
   const r = spawnSync(process.execPath, ['--import', 'data:text/javascript,globalThis.fetch=async()=>new Response("[]",{status:200})', werkzeug, ...SL, '--trocken', '--gesundheit', gesundheit], {
     encoding: 'utf8',
     timeout: 120_000,

@@ -1,26 +1,12 @@
 {
-  "stand": "2026-12-11",
+  "stand": "2026-12-12",
   "eintraege": [
-    {
-      "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
-      "id": 212539,
-      "anbieter": "unbekannt",
-      "start": "2026-11-27",
-      "seit": "2026-11-08"
-    },
     {
       "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
       "id": 220663,
       "anbieter": "unbekannt",
       "start": "2026-12-03",
       "seit": "2026-12-06"
-    },
-    {
-      "titel": "Bocchi the Rock!",
-      "id": 130003,
-      "anbieter": "disc",
-      "start": "2026-12-04",
-      "seit": "2026-11-08"
     },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
@@ -56,6 +42,13 @@
       "anbieter": "unbekannt",
       "start": "2026-12-17",
       "seit": "2026-11-17"
+    },
+    {
+      "titel": "Bocchi the Rock!",
+      "id": 130003,
+      "anbieter": "disc",
+      "start": "2026-12-18",
+      "seit": "2026-11-08"
     },
     {
       "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
@@ -469,9 +462,30 @@
       "anbieter": "unbekannt",
       "start": "2027-01-10",
       "seit": "2026-12-11"
+    },
+    {
+      "titel": "Yami Shibai 18",
+      "id": 220875,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-12"
+    },
+    {
+      "titel": "Akazukin, Tabi no Tochuu de Shitai to Deau.",
+      "id": 214969,
+      "anbieter": "unbekannt",
+      "start": "2027-01-11",
+      "seit": "2026-12-12"
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
+      "id": 212539,
+      "anbieter": "unbekannt",
+      "start": "2026-11-27",
+      "seit": "2026-11-08"
+    },
     {
       "titel": "Battle Through The Heavens: Battle Of The Two Emperors",
       "id": 219986,

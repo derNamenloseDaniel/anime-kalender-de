@@ -7,13 +7,13 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 55 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 55 Wege, nur Hinweis: 1.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 7, Mehrteiler 41.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 42.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| crunchyroll | 5 | 0 | 0.0 % | Flagge |
+| crunchyroll | 6 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
 | primevideo | 137 | 0 | 0.0 % | Flagge |
 
@@ -609,7 +609,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Lycoris Recoil (143270) | Crunchyroll | crunchyroll:GPWU8X3KW | ja |
 | Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | nein |
 | Insomniacs after School (143653) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.eefa45cc-f921-4804-83e6-f259301a5dbb | ja |
-| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:GN7UD11PN | nein |
+| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:GD9UV33DP | nein |
 | Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | nein |
 | Bibliophile Princess (144533) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.c440fb64-cb84-49ad-8134-eea3e6b13015 | ja |
 | Helck (145140) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.50380163-bcb9-491d-bdc9-68df8e239b30 | ja |
@@ -764,7 +764,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Unaware Atelier Meister (183133) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.dbd3d8d5-ef75-44ca-ab75-be3bdf37a670 | nein |
 | I’m the Evil Lord of an Intergalactic Empire! (183274) | Crunchyroll | crunchyroll:GG1UXV5XX | nein |
 | I’m the Evil Lord of an Intergalactic Empire! (183274) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ca868407-c1b8-4f96-9b50-3860e492ba90 | nein |
-| Pass the Monster Meat, Milady! (183291) | Crunchyroll | crunchyroll:GE00364842PTBR | nein |
+| Pass the Monster Meat, Milady! (183291) | Crunchyroll | crunchyroll:GE00364842DEDE | nein |
 | Pass the Monster Meat, Milady! (183291) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.04710876-ace8-4446-831b-993b2750a988 | nein |
 | My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I’m Out for Revenge! (184322) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.6b8f34d3-e84b-4b8b-9437-3b39ea8bb67e | nein |
 | Cat’s Eye: Ein Supertrio (184718) | Disney Plus | disney:entity-94d70c2e-5ded-45bc-907a-8eb6a654d7f3 | nein |

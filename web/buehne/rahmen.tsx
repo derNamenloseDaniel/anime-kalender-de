@@ -52,8 +52,8 @@ function Uebersicht({ namen }: { namen: Record<string, string> }) {
 function mitVorgaben(z: Zustand, def: MockupDef): Zustand {
   const fall = def.faelle.includes(z.fall) ? z.fall : (def.faelle[0] ?? '')
   const variante = z.variante in def.varianten ? z.variante : (Object.keys(def.varianten)[0] ?? '')
-  const erlaubt: string[] = [...geraeteFuer(def.ausschnitt), 'beide']
-  const geraet = erlaubt.includes(z.geraet) ? z.geraet : geraeteFuer(def.ausschnitt)[0]!
+  const erlaubt: string[] = [...geraeteFuer(def.ausschnitt, def.mit360), 'beide']
+  const geraet = erlaubt.includes(z.geraet) ? z.geraet : geraeteFuer(def.ausschnitt, def.mit360)[0]!
   return { ...z, fall, variante, geraet, zeit: gueltigeZeit(def, z.zeit) }
 }
 

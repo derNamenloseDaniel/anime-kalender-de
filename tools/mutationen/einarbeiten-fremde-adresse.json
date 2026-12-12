@@ -77,7 +77,7 @@
   },
   {
     "name": "main: Schlusszeile ohne Zahl verschoben",
-    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "(besitz.verschoben ? `", "ersetze": "(0 ? `" }],
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-bericht.ts", "suche": "(besitz.verschoben ? `", "ersetze": "(0 ? `" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-fremde-adresse.ts"]
   },
   {

@@ -10,7 +10,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { istZugPr, leseZugAktiv } from './zug-aktiv.mjs'
 import { schleifeSignal, schleifenBeginn } from './nachrechnen-schleife.mjs'
-import { PRAEFIX as ABNAHME_PRAEFIX } from './abnahme-freigabe.mjs'
+import { abnahmeKoepfe } from './abnahme-freigabe.mjs'
 import { gruppiereWellen } from './liegegut-wellen.mjs'
 import { vorratMeldung } from './liegegut-vorrat.mjs'
 import { nachpruefungMeldung } from './liegegut-nachpruefung.mjs'
@@ -43,11 +43,6 @@ export const STILLSTAND_H = 12 // Keine Aktivität (Commit, Kommentar, Review), 
 const GRUEN = new Set(['SUCCESS', 'NEUTRAL', 'SKIPPED'])
 const ROT = new Set(['FAILURE', 'TIMED_OUT', 'STARTUP_FAILURE', 'ERROR'])
 
-/** Köpfe (>= 9 Zeichen) einer Dirigenten-Abnahme; gleiche Erkennung wie tools/abnahme-freigabe.mjs, ohne Kopf keine. */
-function abnahmeKoepfe(text) {
-  if (typeof text !== 'string' || !text.startsWith(ABNAHME_PRAEFIX)) return []
-  return text.match(/\b[0-9a-f]{9,40}\b/g) ?? []
-}
 
 /** Urteile aus den Kommentaren: Bot „**Prüfer-Review** für <Kopf> - Urteil: **ok|aendern**“, Daniel „Prüfer …: freigeben|ändern“ und die Abnahme „## Nachtrag (Abnahme Dirigent“ mit Kopf (gut). */
 export function urteile(comments) {
@@ -58,7 +53,7 @@ export function urteile(comments) {
       const m = /\*\*Prüfer-Review\*\* für ([0-9a-f]{7,40})\b[\s\S]*?Urteil: \*\*(ok|aendern)\b/.exec(c.body)
       if (m) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'bot', kopf: m[1], gut: m[2] === 'ok' })
     } else if (login === 'derNamenloseDaniel') {
-      for (const kopf of abnahmeKoepfe(c.body)) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'daniel', kopf, gut: true })
+      for (const kopf of abnahmeKoepfe({ autor: login, assoziation: c.authorAssociation, text: c.body }) ?? []) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'daniel', kopf, gut: true })
       const m = URTEIL_ZEILE.exec(c.body)
       if (m) aus.push({ zeit: Date.parse(c.createdAt), quelle: 'daniel', kopf: URTEIL_KOPF.exec(c.body)?.[1] ?? null, gut: m[1].toLowerCase() === 'freigeben' })
     }

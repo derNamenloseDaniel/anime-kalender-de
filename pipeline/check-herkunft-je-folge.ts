@@ -43,7 +43,7 @@ const weg = (bis: number): StreamLink =>
 const titel = (s: StreamLink, episodes: number): Title => ({ id: 1, format: 'TV', episodes, streams: [s] }) as unknown as Title
 
 function pille(s: StreamLink, release: Release, episodes: number): string {
-  const mit = titelMitTerminBereichen(titel(s, episodes), [release])!
+  const mit = titelMitTerminBereichen(titel(s, episodes), [release], JETZT)!
   const auskunft = folgenAuskunft({ releases: [release], title: mit, t, releaseJePlattform: new Map([['primevideo', release]]), today: HEUTE })
   return auskunft(mit.streams![0]!)
 }
@@ -64,11 +64,11 @@ pruefe('beendet, Folgen 2–3 beobachtet (nicht fortgeschrieben): kein „≈“
 
 /* Die Herkunft bleibt am Weg, der Beleg selbst unangetastet. */
 const roh = titel(weg(1), 3)
-const mit = titelMitTerminBereichen(roh, [beendet])!.streams![0]! as WegMitHerkunft
+const mit = titelMitTerminBereichen(roh, [beendet], JETZT)!.streams![0]! as WegMitHerkunft
 pruefe('Weg vermerkt die ergänzten Folgen', JSON.stringify(mit.ergaenzteFolgen) === '[2,3]', mit.ergaenzteFolgen)
 pruefe('Bereiche sind zusammengeführt (1–3)', JSON.stringify(mit.dubRanges) === '[{"from":1,"to":3,"dub":true}]', mit.dubRanges)
 pruefe('der rohe Titel bleibt unverändert', JSON.stringify(roh.streams![0]!.dubRanges) === '[{"from":1,"to":1,"dub":true}]' && (roh.streams![0]! as WegMitHerkunft).ergaenzteFolgen === undefined)
-pruefe('ohne Ergänzung kein Vermerk', (titelMitTerminBereichen(titel(weg(3), 3), [beendet])!.streams![0]! as WegMitHerkunft).ergaenzteFolgen === undefined)
+pruefe('ohne Ergänzung kein Vermerk', (titelMitTerminBereichen(titel(weg(3), 3), [beendet], JETZT)!.streams![0]! as WegMitHerkunft).ergaenzteFolgen === undefined)
 
 /* Einheit: eine ergänzte Folge ist trotz deckendem Bereich unbelegt. */
 const events = expandEvents(beendet)

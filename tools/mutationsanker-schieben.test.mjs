@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { neueListen, schiebeAlle, schiebeListeText } from './mutationsanker-schieben.mjs'
+import { ankerDerDatei, neueListen, nullHinweis, schiebeAlle, schiebeListeText } from './mutationsanker-schieben.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -145,6 +145,42 @@ try {
   pruefe('Prozess ohne Argumente: Exit 2', fahre('a.ts').status === 2)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
+}
+
+// Echte Listenform (Ausschnitt aus der Liste zu PR 6683): zwei Anker auf Zeile 136, eine Zeile bei 70 eingefügt. ab = 137 (Zeile NACH der
+// Einfügung statt der Einfügestelle) verschiebt 0 Anker und muss die Anker der Datei mit ihren Zeilen nennen; ab = 70 verschiebt beide.
+const REAL = `[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "Frist 90 -> 30", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 136, "suche": "'anisearch-cover-eigen': 90,", "ersetze": "'anisearch-cover-eigen': 30," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "Frist 90 -> 4 (Standard)", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 136, "suche": "'anisearch-cover-eigen': 90,", "ersetze": "'anisearch-cover-eigen': 4," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "leer-Ausnahme", "aenderungen": [{ "datei": "tools/quellen-leer.mjs", "zeile": 21, "suche": "  'anilist-voices':\\n", "ersetze": "  'anilist-voices-x':\\n" }], "tests": ["npx tsx tools/quellen-leer.test.ts"] }
+]
+`
+// Endstand: der Suchtext steht nach der Einfügung auf Zeile 137.
+const realQuelle = () => Array.from({ length: 140 }, (_, i) => (i === 136 ? "  'anisearch-cover-eigen': 90," : `// z${i + 1}`)).join('\n') + '\n'
+const liesReal = (p) => (p === 'x.json' ? REAL : realQuelle())
+const rn = schiebeAlle(['x.json'], 'tools/quellen-fristen.mjs', 137, 1, liesReal, () => {})
+const ank = ankerDerDatei(['x.json'], 'tools/quellen-fristen.mjs', liesReal)
+pruefe('Echtform ab 137: 0 verschoben, beide Anker der Datei als unberührt gemeldet (der fremde nicht)', rn.geschoben === 0 && ank.length === 2 && ank.every((u) => u.includes('auf Zeile 136') && u.startsWith('x.json: tools/quellen-fristen.mjs:')))
+const hinweis = nullHinweis('tools/quellen-fristen.mjs', 137, ank)
+pruefe('Hinweis nennt ab und je Anker die Zeile', hinweis.length === 3 && hinweis[0].includes('>= 137') && hinweis[1].includes('auf Zeile 136'))
+pruefe('kein Anker der Datei: kein Hinweis', nullHinweis('tools/andere.mjs', 3, ankerDerDatei(['x.json'], 'tools/andere.mjs', liesReal)).length === 0)
+const ohneZ = ankerDerDatei(['x.json'], 'a.ts', (p) => (p === 'x.json' ? alt : null))
+pruefe('Anker ohne zeile wird als "ohne Zeile" genannt, die mit Zeile mit ihrer Zahl', ohneZ.filter((u) => u.endsWith('ohne Zeile')).length === 1 && ohneZ.some((u) => u.endsWith('auf Zeile 3')))
+const rw = schiebeAlle(['x.json'], 'tools/quellen-fristen.mjs', 70, 1, liesReal, () => {})
+pruefe('Echtform ab 70: beide Anker verschoben', rw.geschoben === 2)
+const wReal = mkdtempSync(join(tmpdir(), 'mutschieb-real-'))
+try {
+  mkdirSync(join(wReal, 'tools', 'mutationen'), { recursive: true })
+  writeFileSync(join(wReal, 'tools', 'quellen-fristen.mjs'), realQuelle())
+  writeFileSync(join(wReal, 'tools', 'mutationen', 'real.json'), REAL)
+  const skriptR = fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url))
+  const n = spawnSync(process.execPath, [skriptR, '--schieben', './tools/quellen-fristen.mjs', '137', '1'], { cwd: wReal, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess Echtform ab 137: Exit 0, "0 Anker", Hinweis mit beiden Zeilen-136-Ankern auf stderr, Liste unverändert', n.status === 0 && /0 Anker in/.test(n.stdout) && (n.stderr.match(/auf Zeile 136/g) ?? []).length === 2 && n.stderr.includes('Hinweis: kein Anker') && readFileSync(join(wReal, 'tools', 'mutationen', 'real.json'), 'utf8') === REAL)
+  const m = spawnSync(process.execPath, [skriptR, '--schieben', 'tools/quellen-fristen.mjs', '70', '1'], { cwd: wReal, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess Echtform ab 70: Exit 0, 2 Anker, beide auf 137, kein Hinweis', m.status === 0 && /2 Anker in/.test(m.stdout) && (readFileSync(join(wReal, 'tools', 'mutationen', 'real.json'), 'utf8').match(/"zeile": 137/g) ?? []).length === 2 && !m.stderr.includes('Hinweis'))
+} finally {
+  rmSync(wReal, { recursive: true, force: true })
 }
 
 if (fehler.length) {

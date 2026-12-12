@@ -156,6 +156,20 @@ const conan = lauf([discVon('Detektiv Conan', { zitat: 'Detektiv Conan: Der 28. 
 pruefe('„Der 28. Film“ gehört nicht an die Serie: kein Termin, „ohneTeil“', conan.releases.length === 0 && conan.verluste[0]?.grund === 'ohneTeil', conan.gezaehlt)
 const conanFilm = lauf([discVon('Detektiv Conan', { zitat: 'Detektiv Conan: Der 28. Film erscheint am 11.12. auf Blu-ray.' })], { titel: [titel(235, 'Detektiv Conan', { format: 'MOVIE' })] })
 pruefe('derselbe Satz an einem Film-Titel: Termin', conanFilm.releases.length === 1)
+/* Artikel 1073232 (19.11.2026): Box 5 am 19.02., aber auch „das zweite Volume der Filmkollektion“ am 15.01. und das erste am 20.11. (N-209). */
+const filmkoll = [
+  discVon('Dragon Ball Z', { zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.', datum: '2027-01-15' }),
+  discVon('Dragon Ball Z', { zitat: 'Bereits am 20. November 2026 erscheint das erste Volume der »Dragon Ball Z«-Filmkollektion erneut bei Crunchyroll.', datum: '2026-11-20' }),
+]
+const serienBoxen = [
+  discVon('Dragon Ball Z', { zitat: 'Das fünfte Volume von »Dragon Ball Z« erscheint voraussichtlich am 19. Februar 2027.', datum: '2027-02-19' }),
+  discVon('Dragon Ball Z', { zitat: 'Zuvor bringt Crunchyroll am 12. Februar 2027 die vierte »Dragon Ball Z«-Box mit den Episoden 108 bis 138 als DVD und Blu-ray in den Handel.', datum: '2027-02-12' }),
+]
+const dbzSerie = [titel(813, 'Dragon Ball Z', { format: 'TV' })]
+const dbzLauf = lauf([...filmkoll, ...serienBoxen], { titel: dbzSerie })
+pruefe('Filmkollektion (zwei Glieder) gehört nicht an die Serie: nur die zwei Serien-Boxen werden Termine', dbzLauf.releases.map((x) => x.schedule.firstEpisodeDate).sort().join() === '2027-02-12,2027-02-19', dbzLauf.releases.map((x) => x.schedule.firstEpisodeDate))
+pruefe('beide Filmkollektions-Zeilen: Verlust „ohneTeil“', dbzLauf.verluste.filter((x) => x.grund === 'ohneTeil').length === 2, dbzLauf.verluste.map((x) => x.grund))
+pruefe('Filmkollektion an einem Film-Titel: beide Termine', lauf(filmkoll, { titel: [titel(813, 'Dragon Ball Z', { format: 'MOVIE' })] }).releases.length === 2)
 pruefe('Titel nicht im Zitat („Ab dem 27. November erscheint diese …“): kein Termin', unbelastbar(discVon('Sakamoto Days', { zitat: 'Ab dem 27. November 2026 erscheint diese durch AniMoon Publishing auf Blu-ray.' })) === 'Titel steht nicht im Zitat')
 pruefe('Titel im Zitat mit anderer Schreibung der Zeichen (Doppelpunkt, Bindestrich) gilt', unbelastbar(discVon('Digimon Adventure tri. Chapter 4: Lost', { zitat: '»Digimon Adventure tri. Chapter 4 – Lost« 11.12.' })) === undefined)
 const serie = lauf([basis], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'TV' })] })

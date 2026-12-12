@@ -7,6 +7,8 @@
  * `m` ist ein gelesener Lauf: `{ r: { code }, desktop, handy }`; `desktop`/`handy` sind die Treffer des Zeilenmusters
  * (Index 6 = Summe in ms, 5 = Anzahl, 7 = größter Task) oder null.
  */
+import { ersterGelungener } from './zeit-wiederholung.mjs'
+
 export const MIN_TASK_MS = 25
 
 /** Lange Tasks einer Zeile stimmen: mindestens einer, der größte ≥ 25 ms, Summe nicht kleiner als der größte. */
@@ -24,4 +26,22 @@ export function verhaeltnisOk(m) {
 /** Lauf gelungen: Verhältnis und lange Tasks beider Zeilen. */
 export function laufGelungen(m) {
   return verhaeltnisOk(m) && langeTasksOk(m.desktop) && langeTasksOk(m.handy)
+}
+
+/** Wiederholt die Messung `messe` (bis VERSUCHE-mal), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion. */
+export function messeLeistung(messe) {
+  return ersterGelungener(messe, laufGelungen)
+}
+
+/**
+ * Namen der Zeilen, die ein Werkzeug als „ZU LANGSAM“ meldet (`zeilen`: Name → { langsam }, so liest tools/ladezeiten-messen.test.mjs die Tabelle).
+ * Eine Quelle für die Zusicherung (welche Zeile reißt) und für das Gelingen-Prädikat der Wiederholung.
+ */
+export function langsameNamen(zeilen) {
+  return Object.entries(zeilen).filter(([, z]) => z.langsam).map(([n]) => n)
+}
+
+/** Lauf gelungen, wenn das Werkzeug mit `code` endet und allein die Zeile `name` zu langsam ist (Last kann eine zweite Zeile über ihre Grenze schieben). */
+export function nurDieseLangsam(l, zeilen, code, name) {
+  return l.code === code && langsameNamen(zeilen).join() === name
 }

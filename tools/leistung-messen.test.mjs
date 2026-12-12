@@ -11,8 +11,7 @@ import { chromium } from 'playwright'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { browserDa } from './browser-weiche.mjs'
-import { ersterGelungener } from './zeit-wiederholung.mjs'
-import { laufGelungen } from './leistung-messen-urteil.mjs'
+import { messeLeistung } from './leistung-messen-urteil.mjs'
 import { kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
 if (!browserDa('leistung-messen.test', chromium)) process.exit()
@@ -37,9 +36,9 @@ try {
   // Ein ausgelasteter CI-Rechner kann den Desktop-Lauf strecken (Lauf 48874808383: Handy 227 ms gegen Desktop 277 ms). Nur der Zeitvergleich
   // und die Trace-Ereignisse (lange Tasks) werden bis zu dreimal wiederholt (Last verlängert nur, eine echte Drossel-Panne bleibt in jedem
   // Versuch rot); alle übrigen Prüfungen gelten für den gelungenen bzw. letzten Lauf.
-  // Ein Lauf ohne Trace-Ereignisse („lange Tasks 0“, Lauf 48932209752) zählt ebenfalls als Misserfolg (laufGelungen, Test: leistung-messen-urteil.test.mjs);
+  // Ein Lauf ohne Trace-Ereignisse („lange Tasks 0“, Lauf 48932209752) zählt ebenfalls als Misserfolg (messeLeistung, Test: leistung-messen-urteil.test.mjs);
   // die Zusicherung unten bleibt unverändert und wird nur rot, wenn in allen Versuchen etwas fehlt.
-  const gemessen = ersterGelungener(() => lesen(laufe(skript, [], { cwd: wurzel, frist: 90_000 })), laufGelungen)
+  const gemessen = messeLeistung(() => lesen(laufe(skript, [], { cwd: wurzel, frist: 90_000 })))
   const { r, zeilen, desktop, antworten, handy } = gemessen.ergebnis
   assert.equal(r.code, 0, r.aus)
   assert.equal(zeilen.length, 3, r.stdout)

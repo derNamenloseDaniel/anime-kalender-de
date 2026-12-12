@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "auslieferbarePatchnotes Fenster: Tage nicht umgekehrt (die ältesten 30 statt der neuesten)", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": ".sort().reverse().slice(0, MAX_TAGE)", "ersetze": ".sort().slice(0, MAX_TAGE)" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "auslieferbarePatchnotes Fenster: slice(0, MAX_TAGE - 1) (ein Tag zu wenig)", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": ".slice(0, MAX_TAGE)", "ersetze": ".slice(0, MAX_TAGE - 1)" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "auslieferbarePatchnotes Fenster: slice(0, MAX_TAGE + 1) (ein Tag zu viel)", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": ".slice(0, MAX_TAGE)", "ersetze": ".slice(0, MAX_TAGE + 1)" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "auslieferbarePatchnotes Fenster: Begrenzung weg (alle Tage ausgeliefert)", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": ".sort().reverse().slice(0, MAX_TAGE)", "ersetze": ".sort().reverse()" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "auslieferbarePatchnotes Fenster: Tage nicht absteigend (neueste Tage zuletzt)", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": ".sort().reverse().slice(0, MAX_TAGE)", "ersetze": ".sort().reverse().slice(0, MAX_TAGE).reverse()" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "auslieferbarePatchnotes Tagesfilter: nimmt nur den ersten Eintrag je Tag", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": ".filter((e) => e.datum === tag)", "ersetze": ".filter((e) => e.datum === tag).slice(0, 1)" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] },
+  { "name": "MAX_TAGE 30 -> 31 (Kontrollmutant)", "aenderungen": [{ "datei": "shared/patchnotes.ts", "suche": "MAX_TAGE = 30", "ersetze": "MAX_TAGE = 31" }], "tests": ["npx tsx pipeline/check-patchnotes.ts"] }
+]

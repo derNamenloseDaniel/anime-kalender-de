@@ -12,7 +12,7 @@ function zellenAdresse(z: Zustand, thema: 'hell' | 'dunkel', variante: string): 
 
 /** Das Raster: Gerät × Thema × (Vorher, Nachher) nebeneinander, jede Zelle ein Rahmen mit dem echten Panel. */
 export function Raster({ def, zustand, ersteVariante }: { def: MockupDef; zustand: Zustand; ersteVariante: string }) {
-  const geraete = zustand.geraet === 'beide' ? geraeteFuer(def.ausschnitt) : ([zustand.geraet] as const)
+  const geraete = zustand.geraet === 'beide' ? geraeteFuer(def.ausschnitt, def.mit360) : ([zustand.geraet] as const)
   const themen = zustand.thema === 'beide' ? (['hell', 'dunkel'] as const) : ([zustand.thema] as const)
   const teile = zustand.teil === 'beide' ? (['vorher', 'nachher'] as const) : ([zustand.teil] as const)
   const variante = zustand.variante || ersteVariante
@@ -23,7 +23,7 @@ export function Raster({ def, zustand, ersteVariante }: { def: MockupDef; zustan
           teile.map((teil) => {
             const adresse = zellenAdresse(zustand, thema, teil === 'vorher' ? '' : variante)
             return (
-              <figure key={adresse + g} className={g === '375' ? 'zelle' : 'zelle desktop'} style={{ '--hoehe': `${GROESSE[g].hoehe}px` } as CSSProperties}>
+              <figure key={adresse + g} className={g === '375' || g === '360' ? 'zelle' : 'zelle desktop'} style={{ '--hoehe': `${GROESSE[g].hoehe}px` } as CSSProperties}>
                 <figcaption>{teil === 'vorher' ? 'Vorher' : `Nachher (${variante})`} · {GROESSE[g].name} · {thema}</figcaption>
                 <iframe title={`${teil} ${g} ${thema}`} src={adresse} width={GROESSE[g].breite} data-zelle={`${teil}-${g}-${thema}`} />
               </figure>

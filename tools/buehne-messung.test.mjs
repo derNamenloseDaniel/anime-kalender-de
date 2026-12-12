@@ -4,7 +4,7 @@
  * deaktivierte Bedienelemente nicht.
  */
 import assert from 'node:assert/strict'
-import { kontrastImRahmen, MIN_TIPPZIEL, tippzieleImRahmen } from './buehne-messung.mjs'
+import { kontrastImRahmen, MIN_TIPPZIEL, reiterImRahmen, tippzieleImRahmen } from './buehne-messung.mjs'
 
 const GRUND = 'rgb(255, 255, 255)'
 
@@ -104,4 +104,22 @@ for (const marke of [':disabled', '[aria-disabled="true"]', '[data-zustand="aus"
 const wach = el('DIV', { marken: [], hg: GRUND })
 assert.equal(kontrast([kind(wach, text({ farbe: SCHWACH }))]).length, 1, 'aktiver Nachbar: weiter gemeldet')
 
-console.log('ok  buehne-messung: 14 Tippziel-Fälle, 6 Kontrast-Fälle (inkl. versteckte Felder, deaktivierte Elemente)')
+/* Reiter auf dem Kartenrand (11.12.2026): mittig, 16 px zu den Ecken, überdeckt nichts. Rechtecke als [links, oben, rechts, unten]. */
+const kasten = (name, [l, o, r, u], mehr = {}) => ({ tagName: name, textContent: mehr.text ?? '', getBoundingClientRect: () => ({ left: l, top: o, right: r, bottom: u, width: r - l, height: u - o }), ...mehr })
+function reiter(rect, inhalt = [], karte = [0, 100, 318, 160]) {
+  const k = kasten('LI', karte, { querySelectorAll: () => inhalt })
+  const r = kasten('SPAN', rect, { text: ' Heute ', parentElement: k })
+  globalThis.document = { querySelectorAll: () => [r] }
+  globalThis.innerWidth = 360
+  return reiterImRahmen().map((f) => f.schluessel)
+}
+const titel = kasten('B', [86, 109, 200, 125], { text: 'Dragon Ball' })
+assert.deepEqual(reiter([134, 90.2, 184, 108.2], [titel]), [], 'mittig, frei, 0,8 px über dem Titel: ok')
+assert.deepEqual(reiter([134, 90, 184, 110.5], [titel]), ['„Heute“ überdeckt b „Dragon Ball“'], 'Reiter reicht in die Titelzeile: gemeldet')
+assert.deepEqual(reiter([150, 90, 200, 108], [titel]), ['„Heute“ nicht mittig'], 'zur Seite verschoben: gemeldet')
+assert.deepEqual(reiter([4, 90, 54, 108], [], [0, 100, 58, 160]), ['„Heute“ zu nah an der Kartenecke'], 'mittig, aber Karte zu schmal für die Rundung: gemeldet')
+assert.deepEqual(reiter([-5, 90, 45, 108], [], [-5, 100, 45, 160]).includes('„Heute“ ragt aus dem Fenster'), true, 'links aus dem Fenster: gemeldet')
+globalThis.document = { querySelectorAll: () => [] }
+assert.deepEqual(reiterImRahmen(), [], 'ohne Reiter nichts')
+
+console.log('ok  buehne-messung: 14 Tippziel-Fälle, 6 Kontrast-Fälle (inkl. versteckte Felder, deaktivierte Elemente), 6 Reiter-Fälle')

@@ -1,10 +1,10 @@
 {
   "format": 2,
-  "stand": "2026-12-11",
+  "stand": "2026-12-12",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 16,
-    "block-feld-nicht-gelesen": 4,
+    "block-ohne-felder-und-tag": 13,
+    "artikel-mit-einer-aussage-verworfen": 1,
     "stream-noch-nicht-verfuegbar": 1
   },
   "aussagen": [
@@ -10099,6 +10099,178 @@
           "status": "ohne-zuordnung"
         },
         "inhaltZeichen": 424
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Burst Angel|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-12",
+      "fingerabdruck": "9239d4f1fda1",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+          "veroeffentlicht": "2026-12-11",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Burst Angel",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Jetzt vorbestellen",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Burst Angel (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 109,
+          "name": "Burst Angel",
+          "wie": "name-genau",
+          "abstandTage": 8358,
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
+      "erstGesehen": "2026-12-12",
+      "fingerabdruck": "87295149bc72",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+          "veroeffentlicht": "2026-12-11",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Cyborg 009: Call of Justice",
+        "zusatz": "inklusive Film",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Jetzt vorbestellen",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Cyborg 009: Call of Justice (inklusive Film) 25.03. Blu-ray",
+        "offen": {
+          "grund": "3 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 87481,
+              "name": "Cyborg 009: Call of Justice 1",
+              "jpStart": "2016-11-25"
+            },
+            {
+              "id": 87482,
+              "name": "Cyborg 009: Call of Justice 2",
+              "jpStart": "2016-12-02"
+            },
+            {
+              "id": 87483,
+              "name": "Cyborg 009: Call of Justice 3",
+              "jpStart": "2016-12-09"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Petals of Reincarnation|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-12",
+      "fingerabdruck": "cd21b2d59157",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+          "veroeffentlicht": "2026-12-11",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Petals of Reincarnation",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Jetzt vorbestellen",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Petals of Reincarnation (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 179950,
+          "name": "Petals of Reincarnation",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Snowball Earth|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-12",
+      "fingerabdruck": "cc7e1556f8f9",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+          "veroeffentlicht": "2026-12-11",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Snowball Earth",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Jetzt vorbestellen",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Snowball Earth (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 196144,
+          "name": "Snowball Earth",
+          "wie": "name-genau",
+          "abstandTage": 356,
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
       }
     }
   ]

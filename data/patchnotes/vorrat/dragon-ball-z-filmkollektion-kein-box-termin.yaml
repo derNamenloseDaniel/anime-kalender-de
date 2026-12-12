@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Dragon Ball Z zeigt keinen falschen Box-Termin mehr
+untertitel: Die Filmkollektion am 15.01.2027 war als Box 05/10 eingetragen
+wartetAuf: "Nächster Bau der Anime2You-Übernahme nach PR zu fix/a2y-disc-ausgabe-dbz-1212. Probe: public/data/releases.json, Titel 813, hat keinen Termin mit Slug auto-a2y-813-disc-2027-01-15 mehr (bleibt der Eintrag, wird dieser Entwurf gelöscht)."
+seit: '2026-12-11'

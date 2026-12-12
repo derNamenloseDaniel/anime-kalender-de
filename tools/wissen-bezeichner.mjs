@@ -1,86 +1,107 @@
 /**
- * Wächter „Bezeichner ohne Code“: `docs/wissen/*.md` nennt Funktionen, Konstanten und Komponenten in Backticks. Zerlegt oder
- * benennt ein Umbau sie um, bleibt der Name in der Doku stehen. `tools/wissen-pfade.mjs` prüft Pfade, `tools/wissen-namen.mjs`
- * nur Name-in-Datei-Sätze, `tools/wissen-zeilen.mjs` Zeilenbelege. Dieser Wächter prüft den Namen allein:
+ * Wächter „Bezeichner in der Doku, die es im Code nicht mehr gibt“: `docs/wissen/*.md` nennt Funktionen und Konstanten in Backticks.
+ * Wird eine umbenannt, bleibt der alte Name in der Doku stehen (Beleg 10.12.2026: eine Funktion hieß seit langem anders, die Doku nannte den alten Namen).
+ * `tools/wissen-namen.mjs` urteilt nur, wenn im selben Satz genau ein Name UND genau ein Pfad stehen; dieser Wächter braucht keinen Pfad.
  *
- *   Ein Backtick-Ausdruck, der ein Code-Bezeichner ist (camelCase wie `fooBarBaz` oder PascalCase wie `FooBarBaz`, mindestens
- *   6 Zeichen, nur Buchstaben und Ziffern, höchstens ein angehängtes `()`; kein Pfad, kein Leerzeichen, kein Punkt), und der
- *   als ganzes Wort in keiner versionierten Code-Datei (ts, tsx, js, mjs, cjs, sh unter pipeline/, shared/, web/src/, worker/src/,
- *   tools/, extension/) vorkommt, ist ein Fund.
+ * Regel: Ein Backtick-Inhalt, der eindeutig ein Code-Name ist (`bezeichnerVon`: ein Name mit mindestens einem Großbuchstaben nach einem
+ * Kleinbuchstaben, z. B. `fooBar`, `DetailPanel`, oder mit Klammern `foo()` ab drei Zeichen vor den Klammern) und als ganzes Wort in
+ * KEINER versionierten Datei außerhalb von `docs/` vorkommt, ist `veraltet`. Gesucht wird einmal für alle Namen (Wortmenge wie bei `git grep -w`).
+ * Die Dateien dieses Wächters (Test, Mutationsliste) zählen nicht als Fundort: sie nennen Beispielnamen.
  *
- * Kein Fund: Zeilen mit Vermerkwort („entfernt“, „nicht mehr“, „gestrichen“, „früher“, „geplant“, „nie gebaut“, „noch nicht“, „im Code nicht gefunden“, „fremde Schnittstelle“ (Namen aus AniList, Claude-Werkzeugen, anderen Diensten), „entfallen“;
- * die Wörter zählen nur außerhalb von Backticks), Codezäune, Wörter mit nur einem Großbuchstaben am Anfang (`Daten`), Pfade.
- * Je Zeile und Name zählt ein Fund.
+ * Kein Urteil (der Satz zählt nirgends): Codezaun, Überschrift, Satz mit Vermerkwort der Vergangenheit („früher“, „nicht mehr“,
+ * „umbenannt“ … `VERGANGEN` aus `wissen-namen.mjs`). Abschnitte mit Datum in der Überschrift (ab `##`, geerbt) zählen mit, werden aber
+ * getrennt ausgewiesen (`datiert`).
  *
- *   node tools/wissen-bezeichner.mjs                  Gate: Exit 1, wenn `funde` über tools/wissen-bezeichner-grenze.json liegt (fehlt die Datei: 0)
+ *   node tools/wissen-bezeichner.mjs                  Gate: Exit 1, wenn `veraltet` über tools/wissen-bezeichner-grenze.json liegt (fehlt sie: 0)
  *   node tools/wissen-bezeichner.mjs --bericht        nur melden, Exit 0
  *   node tools/wissen-bezeichner.mjs --festschreiben  Grenze auf den gesunkenen Stand setzen (erhöht nie)
  *
  * Ratsche wie `wissen-namen`: Grenze sinkt nur durch --festschreiben; im PR-Ereignis ist eine höhere Grenze als auf der Basis rot.
- * Ein Fund wird behoben, indem der Name in der Doku auf den heutigen Namen gesetzt oder der Satz gekürzt wird.
+ * Ein veralteter Name wird auf den heutigen gesetzt oder der Satz gekürzt.
  *
- * Reine Logik: `wissenBezeichner(text, kennt)`; `kennt(name)` sagt, ob der Name im Code steht.
+ * Reine Logik: `bezeichnerVon(s)`, `kandidaten(text)`, `veraltet(text, vorhanden)`; `vorhanden` ist die Wortmenge des Codes (`woerter`).
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ladeBasis } from './pr-basis.mjs'
-import { neueGrenze, pruefDateien, urteil } from './wissen-namen.mjs'
+import { DATUM, VERGANGEN, pruefDateien, saetze } from './wissen-namen.mjs'
 
 export const GRENZE_PFAD = 'tools/wissen-bezeichner-grenze.json'
-const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 12.12.2026.'
-const CODE_ORDNER = /^(?:pipeline|shared|web\/src|worker\/src|tools|extension)\//
-const CODE_ENDUNG = /\.(?:ts|tsx|js|mjs|cjs|sh)$/
-const VERMERK = /(?<!\p{L})(?:entfernt|nicht mehr|gestrichen|früher|geplant\p{L}*|nie gebaut|noch nicht|im Code nicht gefunden|fremde Schnittstelle|entfallen)(?!\p{L})/iu
-const MIN_LAENGE = 6
+const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 10.12.2026.'
+/** Nie Fundort: Doku, Beispielnamen dieses Wächters, Daten (460 MB, kein Code). */
+export const AUSGENOMMEN = ['docs', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/mutationen/wissen-bezeichner.json']
 
-/** Ist der Backtick-Inhalt ein Code-Bezeichner (camelCase oder PascalCase, ≥ 6 Zeichen, ohne Pfad, Leerzeichen, Punkt)? Ein `()` am Ende gehört dazu. */
-export function istBezeichner(s) {
-  const name = s.replace(/\(\)$/, '')
-  if (!/^[A-Za-z][A-Za-z0-9]*$/.test(name) || name.length < MIN_LAENGE) return false
-  return /^[a-z][A-Za-z0-9]*[A-Z]/.test(name) || /^[A-Z][A-Z0-9]*[a-z][a-z0-9]*[A-Z]/.test(name)
+/** Der Name hinter einem Backtick-Inhalt, wenn er eindeutig ein Code-Name ist (camelCase/PascalCase oder `name()`), sonst null. */
+export function bezeichnerVon(s) {
+  const t = s.trim()
+  const m = /^([A-Za-z_$][\w$]*)(\(\))?$/.exec(t)
+  if (!m) return null
+  if (m[2]) return m[1].length >= 3 ? m[1] : null
+  return /[a-z][A-Z]/.test(m[1]) ? m[1] : null
 }
 
-/** Alle ganzen Wörter (Bezeichner) eines Quelltexts. */
-export const woerter = (inhalt) => new Set(inhalt.match(/[\w$]+/g) ?? [])
-
-/** Welche versionierten Dateien zählen als Code. */
-export const codeDateien = (repoPfade) => [...repoPfade].filter((p) => CODE_ORDNER.test(p) && CODE_ENDUNG.test(p)).sort()
-
-/** Funde eines Textes: `{ zeile, name }` je Zeile und Name, in Reihenfolge; `kennt(name)` sagt, ob der Code den Namen enthält. */
-export function wissenBezeichner(text, kennt) {
-  const funde = []
+/** Alle Kandidaten je Satz: `{ zeile, name, datiert }`; Zaun, Überschrift und Sätze mit Vermerkwort der Vergangenheit bleiben außen vor. */
+export function kandidaten(text) {
+  const aus = []
   let imZaun = false
+  let ueberschriften = []
   text.split('\n').forEach((zeile, i) => {
     if (/^\s*(```|~~~)/.test(zeile)) { imZaun = !imZaun; return }
-    if (imZaun || VERMERK.test(zeile.replace(/`[^`]*`/g, ''))) return
-    const gesehen = new Set()
-    for (const m of zeile.matchAll(/`([^`]+)`/g)) {
-      const roh = m[1].trim()
-      if (!istBezeichner(roh)) continue
-      const name = roh.replace(/\(\)$/, '')
-      if (gesehen.has(name)) continue
-      gesehen.add(name)
-      if (!kennt(name)) funde.push({ zeile: i + 1, name })
+    if (imZaun) return
+    const h = /^(#{1,6})\s+(.*)$/.exec(zeile)
+    if (h) {
+      ueberschriften = [...ueberschriften.filter((u) => u.stufe < h[1].length), { stufe: h[1].length, datum: DATUM.test(zeile) }]
+      return
+    }
+    const datiert = ueberschriften.some((u) => u.datum && u.stufe >= 2)
+    for (const satz of saetze(zeile)) {
+      if (VERGANGEN.test(satz.replace(/`[^`]*`/g, ''))) continue
+      for (const m of satz.matchAll(/`([^`]+)`/g)) {
+        const name = bezeichnerVon(m[1])
+        if (name) aus.push({ zeile: i + 1, name, datiert })
+      }
     }
   })
-  return funde
+  return aus
 }
+
+/** Befund: Kandidaten, deren Name nicht in `vorhanden` steht (je Vorkommen ein Eintrag). */
+export const veraltet = (text, vorhanden) => ({ veraltet: kandidaten(text).filter((k) => !vorhanden.has(k.name)) })
+
+/** Alle ganzen Wörter eines Textes (Buchstaben, Ziffern, `_`, `$`), je Wort einmal; so sucht `git grep -w`, nur für alle Namen auf einmal. */
+export const woerter = (text) => new Set(text.match(/[\w$]+/g) ?? [])
+
+/** Ist die Datei kein Fundort? `AUSGENOMMEN` gilt als Ordner (Präfix mit `/`) oder als ganzer Pfad. */
+export const ausgenommen = (pfad) => AUSGENOMMEN.some((a) => pfad === a || pfad.startsWith(`${a}/`))
+
+/** Urteil der Ratsche: rot über der Grenze; `senkbar` darunter. */
+export const urteil = (stand, grenze) => ({ rot: stand > grenze, senkbar: stand < grenze })
+
+/** Neue Grenze nach --festschreiben: das kleinere. */
+export const neueGrenze = (stand, grenze) => Math.min(stand, grenze)
 
 /** Fehlertext, wenn die Grenze höher steht als auf der Basis; sonst null. */
 export function basisFehler(grenze, basis) {
-  if (!basis || !Number.isInteger(basis.funde) || grenze <= basis.funde) return null
-  return `${GRENZE_PFAD}: funde ${grenze} > Basis ${basis.funde}, die Grenze darf nur sinken.`
+  if (!basis || !Number.isInteger(basis.veraltet) || grenze <= basis.veraltet) return null
+  return `${GRENZE_PFAD}: veraltet ${grenze} > Basis ${basis.veraltet}, die Grenze darf nur sinken.`
 }
 
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 
+/** Text einer Datei; null bei Binärdatei (NUL im Anfang) oder wenn sie fehlt. */
+function lesen(voll) {
+  if (!existsSync(voll)) return null
+  const roh = readFileSync(voll)
+  return roh.subarray(0, 8000).includes(0) ? null : roh.toString('utf8')
+}
+
 function leseGrenze(datei) {
   if (!existsSync(datei)) return 0
   const j = JSON.parse(readFileSync(datei, 'utf8'))
-  if (!Number.isInteger(j.funde) || j.funde < 0) throw new Error(`${GRENZE_PFAD}: „funde“ ist keine ganze Zahl ≥ 0`)
-  return j.funde
+  if (!Number.isInteger(j.veraltet) || j.veraltet < 0) throw new Error(`${GRENZE_PFAD}: „veraltet“ ist keine ganze Zahl ≥ 0`)
+  return j.veraltet
 }
 
 /** Grenze auf der Basis (PR-Ereignis: erster Elternteil des Merge-Commits); sonst null, ebenso ohne Datei dort. */
@@ -96,18 +117,28 @@ export function basisGrenze(wurzel, env = process.env) {
   return JSON.parse(g('show', `${sha}:${GRENZE_PFAD}`))
 }
 
+/** Alle Wörter aller versionierten Textdateien außerhalb von `AUSGENOMMEN`: ein Durchlauf, einmal je Datei (nicht je Name ein `git grep`). */
+function imCode(wurzel, repoPfade) {
+  const aus = new Set()
+  for (const pfad of repoPfade) {
+    const inhalt = ausgenommen(pfad) ? null : lesen(join(wurzel, pfad))
+    if (inhalt !== null) for (const w of woerter(inhalt)) aus.add(w)
+  }
+  return aus
+}
+
 function messen(wurzel) {
   const repoPfade = new Set(git(wurzel, ['ls-files']).stdout.split('\n').filter(Boolean))
-  const bekannt = new Set()
-  for (const p of codeDateien(repoPfade)) {
-    const voll = join(wurzel, p)
-    if (existsSync(voll)) for (const w of woerter(readFileSync(voll, 'utf8'))) bekannt.add(w)
-  }
-  let summe = 0
-  for (const datei of pruefDateien(repoPfade)) {
-    const funde = wissenBezeichner(readFileSync(join(wurzel, datei), 'utf8'), (n) => bekannt.has(n))
-    summe += funde.length
-    for (const f of funde) console.log(`${datei}:${f.zeile} ${f.name}`)
+  const dateien = pruefDateien(repoPfade).map((d) => ({ d, text: readFileSync(join(wurzel, d), 'utf8') }))
+  const namen = [...new Set(dateien.flatMap(({ text }) => kandidaten(text).map((k) => k.name)))].sort()
+  const vorhanden = imCode(wurzel, repoPfade)
+  const summe = { veraltet: 0, datiert: 0, kandidaten: namen.length }
+  for (const { d, text } of dateien) {
+    const r = veraltet(text, vorhanden)
+    summe.veraltet += r.veraltet.length
+    summe.datiert += r.veraltet.filter((e) => e.datiert).length
+    if (r.veraltet.length) console.log(`${d}: veraltet ${r.veraltet.length}`)
+    for (const e of r.veraltet) console.log(`  ${d}:${e.zeile} veraltet (${e.name})${e.datiert ? ' [datierter Abschnitt]' : ''}`)
   }
   return summe
 }
@@ -115,14 +146,14 @@ function messen(wurzel) {
 function main() {
   const wurzel = process.env.AK_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
   const summe = messen(wurzel)
-  console.log(`Summe: funde ${summe}`)
+  console.log(`Summe: veraltet ${summe.veraltet}, davon in datierten Abschnitten ${summe.datiert} (${summe.kandidaten} verschiedene Namen geprüft)`)
   if (process.argv.includes('--bericht')) return 0
   const grenzDatei = join(wurzel, GRENZE_PFAD)
   const grenze = leseGrenze(grenzDatei)
   if (process.argv.includes('--festschreiben')) {
-    const neu = neueGrenze(summe, grenze)
-    if (neu < grenze) writeFileSync(grenzDatei, `${JSON.stringify({ _hinweis: HINWEIS, funde: neu }, null, 2)}\n`)
-    console.log(`Grenze funde ${grenze} → ${neu}.`)
+    const neu = neueGrenze(summe.veraltet, grenze)
+    if (neu < grenze) writeFileSync(grenzDatei, `${JSON.stringify({ _hinweis: HINWEIS, veraltet: neu }, null, 2)}\n`)
+    console.log(`Grenze veraltet ${grenze} → ${neu}.`)
     return 0
   }
   let basis
@@ -137,12 +168,12 @@ function main() {
     console.error(gestiegen)
     return 1
   }
-  const u = urteil(summe, grenze)
+  const u = urteil(summe.veraltet, grenze)
   if (u.rot) {
-    console.error(`Bezeichner ohne Code: ${summe} (erlaubt ${grenze}). Der Name steht in keiner Code-Datei mehr: auf den heutigen Namen setzen oder den Satz kürzen.`)
+    console.error(`Veraltete Bezeichner in der Doku: ${summe.veraltet} (erlaubt ${grenze}). Der Name steht nirgends mehr im Code: auf den heutigen Namen setzen oder den Satz kürzen.`)
     return 1
   }
-  console.log(`Bezeichner in Ordnung: funde ${summe}/${grenze}.${u.senkbar ? ' Die Grenze kann sinken: node tools/wissen-bezeichner.mjs --festschreiben' : ''}`)
+  console.log(`Bezeichner in Ordnung: veraltet ${summe.veraltet}/${grenze}.${u.senkbar ? ' Die Grenze kann sinken: node tools/wissen-bezeichner.mjs --festschreiben' : ''}`)
   return 0
 }
 

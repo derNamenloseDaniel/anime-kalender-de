@@ -747,6 +747,7 @@ pipeline/check-sammel-erste-folgen.ts
 pipeline/check-sammel-part.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
+pipeline/check-sammelartikel-bestandsabgleich.ts
 pipeline/check-sammelartikel-tabellen.ts
 pipeline/check-sammelartikel.ts
 pipeline/check-sammeleintrag-synchro.ts
@@ -1062,7 +1063,6 @@ tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
 tools/wissen-namen.mjs
-tools/wissen-bezeichner.mjs
 tools/wissen-pfade.mjs
 tools/wissen-zeilen.mjs
 tools/prtext-im-baum.mjs
@@ -1101,6 +1101,9 @@ pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
+tools/wissen-bezeichner.mjs
 pipeline/check-speicher-geschuetzt.ts
 pipeline/check-speicher-gesperrt.ts
 tools/cinestar-gesundheit.test.ts
+pipeline/check-ausserhalb-umfang.ts
+pipeline/check-nein-nach-start-bestand-regel.ts

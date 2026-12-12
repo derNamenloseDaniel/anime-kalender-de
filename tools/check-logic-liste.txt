@@ -1105,3 +1105,4 @@ pipeline/check-sammel-staffel-unklar.ts
 pipeline/check-speicher-geschuetzt.ts
 pipeline/check-speicher-gesperrt.ts
 tools/cinestar-gesundheit.test.ts
+pipeline/check-nein-nach-start-bestand-regel.ts

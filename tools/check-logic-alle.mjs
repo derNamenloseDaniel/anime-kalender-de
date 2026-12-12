@@ -140,6 +140,8 @@ const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,
   alle,
   meldung: (i) => console.log(`[${name} ${i + 1}/${dateien.length}] ${dateien[i]}`),
+  // N-207: Eine grüne Prüfung ohne eigene Ergebniszeile bekäme im Kettenlog-Auszug (tools/pr-kettenlog.mjs) gar keine Zeile.
+  stummZeile: (i) => `[${name} ${i + 1}/${dateien.length}] ${dateien[i]}: ok (Prüfung druckte keine eigene Ergebniszeile)`,
 })
 rmSync(spurOrdner, { recursive: true, force: true })
 // Nur in der CI: Spitzenreiter der Laufzeit (Sammler-PRs brechen bei zu langer Prüfung ab, tools/quellen-pruefen.sh).

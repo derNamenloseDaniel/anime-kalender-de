@@ -169,9 +169,54 @@ try {
   rmSync(merge, { recursive: true, force: true })
 }
 
-// Bestand: keine echte Liste über dem Stand von origin/main (ohne erreichbares main: über der eigenen Datei).
+// Basiswahl im Sammelzug (N-235, wie N-226): main kennt a.json und b.json, zug zusätzlich zwei fremde Listen (z1.json: 2, z2.json: 1 Mutanten ohne tests).
+// Die Arbeitskopie trägt den Stand von zug (Ist und Datei zählen zug1/zug2 mit). Kopf von zug: Basis zug, grün; Kopf von main: Basis main, die fremden Listen sind rot.
+const zugWurzel = mkdtempSync(join(tmpdir(), 'ratsche-zug-'))
+try {
+  const quelle = join(zugWurzel, 'quelle')
+  const klon = join(zugWurzel, 'klon')
+  mkdirSync(quelle)
+  git(['init', '-q', '-b', 'main'], quelle)
+  schreibeStand(quelle, { 'a.json': 3, 'b.json': 2 }, { 'a.json': 3, 'b.json': 2 })
+  festhalten(quelle, 'main 1')
+  git(['switch', '-q', '-c', 'zug'], quelle)
+  const zugStand = { 'a.json': 3, 'b.json': 2, 'z1.json': 2, 'z2.json': 1 }
+  schreibeStand(quelle, zugStand, zugStand)
+  festhalten(quelle, 'zug fremd')
+  git(['switch', '-q', 'main'], quelle)
+  gitT(['commit', '-q', '--allow-empty', '-m', 'main 2'], quelle)
+  git(['clone', '-q', pathToFileURL(quelle).href, klon], zugWurzel)
+  gitT(['branch', 'von-zug', 'origin/zug'], klon)
+  gitT(['branch', 'von-main', 'origin/main'], klon)
+  schreibeStand(klon, zugStand, zugStand)
+  const mitSchalter = (aktiv) => writeFileSync(join(klon, 'tools', 'zug-aktiv.json'), JSON.stringify({ aktiv }))
+  mitSchalter(true)
+  const zugKopf = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'von-zug' })
+  pruefe('Basiswahl: zug aktiv, Kopf von zug = Basis zug, grün (die fremden zug-Listen zählen nicht)', zugKopf.ref === 'origin/zug' && zugKopf.grund === 'Kopf stammt von zug' && zugKopf.basis?.['z1.json'] === 2 && zugKopf.rot.length === 0)
+  const zugKopf2 = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'origin/zug' })
+  pruefe('Basiswahl: zug aktiv, zweiter Kopf von zug (origin/zug selbst) = Basis zug, grün', zugKopf2.ref === 'origin/zug' && zugKopf2.rot.length === 0)
+  const mainKopf = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'von-main' })
+  pruefe('Basiswahl: zug aktiv, Kopf von main = Basis main, rot (z1 und z2 je Ist und Datei)', mainKopf.ref === 'origin/main' && mainKopf.grund === 'Standard, Kopf stammt nicht von zug' && mainKopf.basis?.['z1.json'] === undefined && mainKopf.rot.length === 4)
+  const mainKopf2 = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'origin/main' })
+  pruefe('Basiswahl: zug aktiv, zweiter Kopf von main (origin/main selbst) = Basis main, rot', mainKopf2.ref === 'origin/main' && mainKopf2.rot.length === 4)
+  mitSchalter(false)
+  const aus = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'von-zug' })
+  pruefe('Basiswahl: zug inaktiv, Kopf von zug = Basis main, rot', aus.ref === 'origin/main' && aus.grund === 'Standard, Sammelzug aus' && aus.rot.length === 4)
+  mitSchalter(true)
+  const argZug = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'von-main', argument: 'origin/zug' })
+  pruefe('Basiswahl: Argument origin/zug gewinnt gegen Kopf von main, grün', argZug.ref === 'origin/zug' && argZug.grund === 'Argument' && argZug.rot.length === 0)
+  const argMain = bestandPruefen(klon, KEIN_EREIGNIS, { kopf: 'von-zug', argument: 'origin/main' })
+  pruefe('Basiswahl: Argument origin/main gewinnt gegen Kopf von zug, rot', argMain.ref === 'origin/main' && argMain.rot.length === 4)
+  const ohneOpt = bestandPruefen(klon, KEIN_EREIGNIS)
+  pruefe('Basiswahl: ohne Optionen gilt HEAD des Klons (main) = Basis main', ohneOpt.ref === 'origin/main' && ohneOpt.grund === 'Standard, Kopf stammt nicht von zug')
+} finally {
+  rmSync(zugWurzel, { recursive: true, force: true })
+}
+
+// Bestand: keine echte Liste über dem Stand der gewählten Basis (ohne erreichbare Basis: über der eigenen Datei). Optionales Argument: Basis-Ref (`node tools/mutationsanker-ohne-tests.test.mjs origin/main`).
 const wurzelRepo = fileURLToPath(new URL('../', import.meta.url))
-const { eigen: bekannt, ist, basis, rot } = bestandPruefen(wurzelRepo)
+const { eigen: bekannt, ist, basis, rot, ref, grund } = bestandPruefen(wurzelRepo, process.env, { argument: process.argv[2] })
+console.log(`Ratsche-Basis-Ref: ${ref} (${grund})`)
 console.log(basisZeile(basis))
 pruefe('Warnzeile: Rückfall auf die eigene Datei beginnt mit ⚠ WARNUNG', basisZeile(null).startsWith('⚠ WARNUNG Ratsche-Basis: eigene Datei'))
 pruefe('Warnzeile: erreichbares main ist keine Warnung', basisZeile({ 'a.json': 3 }) === 'Ratsche-Basis: main (erster Elternteil des Merge-Commits bzw. origin/main)')

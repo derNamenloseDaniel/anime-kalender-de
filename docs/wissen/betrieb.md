@@ -925,7 +925,7 @@ Tageskontingent von fünf — die Unterabfrage hat den Ausfall nur vorgezogen.
 **Was den Takt billig macht, ist nicht ein Index, sondern dass niemand zweimal
 dasselbe liest.** Die Antwort ist für alle Fragenden dieselbe und ändert sich
 nur, wenn jemand schreibt. Sie liegt seit dem 01.09.2026 im Cache der Edge
-(`ausCache` in `worker/src/index.ts`) und wird bei jedem Schreibzugriff
+(`ausCacheFuer` in `worker/src/cache-kurz.ts`) und wird bei jedem Schreibzugriff
 verworfen: 331.000 Zeilen am Tag statt 9,9 Millionen, **ohne** dass eine Meldung
 später sichtbar wird.
 

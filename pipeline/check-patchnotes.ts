@@ -119,7 +119,10 @@ function fensterFehler(eingang: { datum: string; text: string }[], aus: { datum:
   return meldungen
 }
 const eingang = mitDatum(dateien, (namen) => new Map(namen.map((n) => [n, '2026-10-10']))) as { datum: string; text: string }[]
-const ordnerFehler = fensterFehler(eingang, auslieferbarePatchnotes(eingang))
+const ausgeliefert = auslieferbarePatchnotes(eingang)
+const ordnerFehler = fensterFehler(eingang, ausgeliefert)
+// Ergebniszeile (der Kettenlog-Auszug greift „N von M“): Umfang des Fensters am echten Ordner, damit ein Lauf nicht nur aus ✓-Zeilen besteht.
+console.log(`Patch-Notes-Fenster: ${new Set(ausgeliefert.map((e) => e.datum)).size} von ${new Set(eingang.map((e) => e.datum)).size} Tagen, ${ausgeliefert.length} von ${eingang.length} Einträgen ausgeliefert (Fenster ${MAX_TAGE} Tage).`)
 pruefe('Patch-Notes: die neuesten 30 Tage des Ordners werden vollständig und neueste zuerst ausgeliefert, ältere nicht', MAX_TAGE === 30 && ordnerFehler.length === 0, ordnerFehler)
 // Fixture: n aufeinanderfolgende Tage ab 2026-09-01, je Tag zwei Einträge, die Anlieferung ist nicht nach Tagen geordnet.
 const tagN = (i: number) => new Date(Date.UTC(2026, 8, 1 + i)).toISOString().slice(0, 10)

@@ -15,7 +15,7 @@ import { berlinParts } from '../worker/src/werte.ts'
 import { SITES } from '../worker/src/sites.ts'
 import { schreibeStaende, schreibeVerlauf } from '../worker/src/monitor-speicher.ts'
 import type { CheckResult } from '../worker/src/monitor.ts'
-import { abonnenten, d1, fetchAttrappe, neueDatenbank, testEnv, unteraufrufe, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
+import { abonnenten, d1, fetchAttrappe, neueDatenbank, r2Attrappe, testEnv, unteraufrufe, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -160,7 +160,7 @@ async function cron(db: DatabaseSync, ausdruck: string, zeit: Date, sendeStunde 
   const offen: Promise<unknown>[] = []
   const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
   zaehlerZurueck()
-  await worker.scheduled({ cron: ausdruck, scheduledTime: zeit.getTime(), noRetry: () => {} }, testEnv(db, sendeStunde), ctx)
+  await worker.scheduled({ cron: ausdruck, scheduledTime: zeit.getTime(), noRetry: () => {} }, { ...testEnv(db, sendeStunde), BELEGE: r2Attrappe() }, ctx)
   await Promise.allSettled(offen)
 }
 
@@ -184,6 +184,41 @@ async function montagsStatusmail() {
   pruefe(zaehler.stapel.length === 0 && zaehler.einzelmails === 0, 'stündlicher Aufruf am Montag außerhalb der Sendestunde: keine Mail')
 }
 
+/**
+ * Schlimmster Fall der Wächter-Alarme (12.12.2026, Prüfer-Befund 2): langer Ausfall — Datenstand alt, alle Seiten 503, beide Alarme seit über 24 h offen (die Sicherungsmail läuft nicht im Stunden-Trigger, sondern zur halben Stunde in der Schnellmessung),
+ * also die Sicherungsmail fällig. Verglichen wird derselbe Ausfall ohne Ablage (Kosten des Ausfalls selbst) mit dem Ausfall mit Ablage (Kosten der Alarme).
+ */
+async function schlimmsterFall() {
+  const echt = globalThis.fetch
+  const echtesWarten = globalThis.setTimeout
+  globalThis.setTimeout = ((fn: () => void) => echtesWarten(fn, 0)) as typeof setTimeout // die Nachprüfung des Monitors wartet sonst minutenlang
+  globalThis.fetch = (async (u: unknown, i?: unknown) => {
+    const url = String(u)
+    if (url.endsWith('data/meta.json')) { zaehler.fetch++; return new Response(JSON.stringify({ generatedAt: '2026-01-01T00:00:00Z' })) }
+    if (url.startsWith('https://anime-kalender.de/')) { zaehler.fetch++; return new Response('weg', { status: 503 }) }
+    return echt(u as string, i as RequestInit)
+  }) as typeof fetch
+  const lauf = async (mitAblage: boolean) => {
+    const ablage = r2Attrappe()
+    const alt = (name: string) => JSON.stringify({ seit: '2026-10-14T03:00:00.000Z', zuletzt: '2026-10-15T04:00:00.000Z', befund: 'x', bis: '2026-10-15T05:30:00.000Z', mailTag: '2026-10-14' })
+    ablage.inhalt.set('waechter/frische', alt('frische'))
+    ablage.inhalt.set('waechter/seiten-monitor', alt('seiten-monitor'))
+    const offen: Promise<unknown>[] = []
+    const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
+    zaehlerZurueck()
+    await worker.scheduled({ cron: '0 * * * *', scheduledTime: JETZT.getTime(), noRetry: () => {} }, { ...testEnv(neueDatenbank(), berlinParts(JETZT).hour), ...(mitAblage ? { BELEGE: ablage } : {}) }, ctx)
+    await Promise.allSettled(offen)
+    return { n: unteraufrufe(), mails: zaehler.einzelmails, ablage }
+  }
+  const ohne = await lauf(false)
+  const mit = await lauf(true)
+  globalThis.fetch = echt
+  globalThis.setTimeout = echtesWarten
+  pruefe(mit.ablage.inhalt.get('waechter/seiten-monitor')?.includes('2026-10-15') === true && mit.mails === 0, `Ausfall mit beiden Alarmen: keine Sicherungsmail im Stunden-Trigger (${mit.mails}), beide Alarme fortgeschrieben`)
+  pruefe(mit.n - ohne.n <= 4, `Ausfall: Alarme kosten ${mit.n - ohne.n} Unteraufrufe (ohne Ablage ${ohne.n}, mit ${mit.n}); ein Schreiben je Alarm, ein Lesen mehr ohne bekanntes seit`)
+  pruefe(mit.n < GRENZE, `schlimmster Fall (Ausfall, beide Alarme offen und über 24 h alt): ${mit.n} < ${GRENZE}`)
+}
+
 async function triggerGetrennt() {
   zeige('Cron-Trigger:')
   fetchAttrappe(TAG)
@@ -193,6 +228,22 @@ async function triggerGetrennt() {
   pruefe(zaehler.stapel.length === 0 && zaehler.einzelmails === 0, 'stündlicher Aufruf zur Sendestunde verschickt keinen Digest')
   pruefe(zahl(db, 'SELECT COUNT(*) n FROM site_status') === SITES.length, `stündlicher Aufruf: Monitor schreibt alle ${SITES.length} Seiten`)
   pruefe(unteraufrufe() + PUFFER_STUENDLICH < GRENZE, `stündlicher Aufruf: ${unteraufrufe()} + ${PUFFER_STUENDLICH} Puffer < ${GRENZE}`)
+  const gesund = unteraufrufe()
+
+  // Wächter-Alarm (12.12.2026): ein roter Durchlauf kostet in der Ablage zwei Unteraufrufe (lesen, schreiben); ein grüner keinen (der Alarm läuft ab).
+  const echt = globalThis.fetch
+  globalThis.fetch = (async (u: unknown, i?: unknown) =>
+    String(u).endsWith('data/meta.json') ? (zaehler.fetch++, new Response(JSON.stringify({ generatedAt: '2026-01-01T00:00:00Z' }))) : echt(u as string, i as RequestInit)) as typeof fetch
+  const ablage = r2Attrappe()
+  const offen: Promise<unknown>[] = []
+  const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
+  zaehlerZurueck()
+  await worker.scheduled({ cron: '0 * * * *', scheduledTime: JETZT.getTime(), noRetry: () => {} }, { ...testEnv(neueDatenbank(), berlinParts(JETZT).hour), BELEGE: ablage }, ctx)
+  await Promise.allSettled(offen)
+  globalThis.fetch = echt
+  pruefe(ablage.inhalt.has('waechter/frische'), 'stündlicher Aufruf mit altem Datenstand: Alarm „frische“ liegt in der Ablage')
+  pruefe(unteraufrufe() - gesund <= 2 && unteraufrufe() < GRENZE, `stündlicher Aufruf mit Frische-Alarm: ${unteraufrufe()} (gesund ${gesund}, Alarm höchstens +2) < ${GRENZE}`)
+  await schlimmsterFall()
 
   const leer = neueDatenbank()
   abonnenten(leer, 50)

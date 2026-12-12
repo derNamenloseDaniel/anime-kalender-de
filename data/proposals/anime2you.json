@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-12T10:02:01.312Z",
+  "scrapedAt": "2026-12-12T13:01:42.662Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 9,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
@@ -20,6 +20,23 @@
         {
           "iso": "2026-12-12",
           "context": "hlreiche Angebote zu Produkten von polyband anime – allerdings nur am 12. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 133 Produkte zu"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Amazon reduziert zahlreiche Anime-Produkte von LEONINE",
+      "articleUrl": "https://www.anime2you.de/news/1084150/amazon-rabattaktion-leonine-produkte/",
+      "publishedAt": "2026-12-12",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-07",
+          "context": "ten für euch herausgesucht. Zahlreiche Ghibli-Filme reduziert Bis zum 7. Januar 2027 lassen sich unter anderem die »Hayao Miyazaki Collectio"
         }
       ],
       "dub": "unklar",
@@ -929,7 +946,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Zehn Ghibli-Filme am Sonntag im deutschen Fernsehen",
@@ -944,19 +961,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
-      "publishedAt": "2026-12-05",
-      "category": "streaming",
-      "platforms": [
-        "joyn"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -1689,7 +1693,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Start des Original-Anime »LONA« steht fest + Visual",
@@ -1781,7 +1785,7 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "verschiebungen": [
         {
           "titel": "Bocchi the Rock! – Vol. 1 (Limited Edition mit Sammelschuber)",

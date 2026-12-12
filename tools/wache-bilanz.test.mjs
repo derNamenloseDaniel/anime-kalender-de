@@ -1,3 +1,4 @@
+const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Schlusszeilen der Wache: ruhig, Alarm, Ausfall je Prüfung; Verdrahtung in laeufe-aufraeumen als Prozess (gh als Kulisse).
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -70,7 +71,7 @@ try {
   writeFileSync(join(synchroDir, 'katalog.json'), '{"serien":[]}')
   writeFileSync(join(synchroDir, 'releases.json'), '[]')
   const fahre = (laeufe, gesundheit = datei, synchro = synchroDir, fracht = LEER) =>
-    spawnSync(process.execPath, ['--import', stub(laeufe, fracht), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
+    spawnSync(process.execPath, ['--import', stub(laeufe, fracht), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
       env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: synchro },

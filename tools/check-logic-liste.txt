@@ -261,6 +261,7 @@ pipeline/check-disc-folgewirkung.ts
 pipeline/check-disc-geschwister.ts
 pipeline/check-disc-haendler-weg.ts
 pipeline/check-disc-handlinks.ts
+pipeline/check-disc-hinweis-termin.ts
 pipeline/check-disc-kaufweg-auto.ts
 pipeline/check-disc-nachlese.ts
 pipeline/check-disc-reine-titel.ts
@@ -1047,6 +1048,7 @@ tools/quelltext-lesungen.mjs
 tools/quittung-nach-commit-waechter.mjs
 tools/reihen-synchro-zuerst.test.ts
 tools/sammler-pruefschritt-waechter.mjs
+tools/shared-alias-wache.mjs
 tools/shared-ungetestet.mjs
 tools/skript-aufrufer-wache.mjs
 tools/start-pruefung-wacht.mjs
@@ -1065,6 +1067,7 @@ tools/workflow-abbruch-waechter.mjs
 tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
+tools/wissen-hook-pfade.mjs
 tools/wissen-namen.mjs
 tools/wissen-pfade.mjs
 tools/wissen-zeilen.mjs

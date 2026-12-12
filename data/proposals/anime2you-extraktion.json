@@ -2657,6 +2657,11 @@
       "am": "2026-12-02",
       "vorschlaege": 2
     },
+    "1079089": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "grund": "Figur, Japan-Release ohne Deutschland-Bezug"
+    },
     "1079151": {
       "am": "2026-12-11",
       "vorschlaege": 1
@@ -3295,6 +3300,11 @@
       "am": "2026-12-09",
       "vorschlaege": 1
     },
+    "1083141": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1083148": {
       "am": "2026-12-10",
       "vorschlaege": 0,
@@ -3436,6 +3446,15 @@
       "am": "2026-12-11",
       "vorschlaege": 0,
       "grund": "nur japanische Starttermine, Simulcast offen"
+    },
+    "1084150": {
+      "am": "2026-12-12",
+      "vorschlaege": 3
+    },
+    "1084449": {
+      "am": "2026-12-12",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung, Simulcast unbestätigt"
     }
   },
   "vorschlaege": [
@@ -26145,6 +26164,87 @@
       "quelle": "https://www.anime2you.de/news/1083973/the-apothecary-diaries-zeichnerinnen-feiern-kinostart/",
       "veroeffentlicht": "2026-12-11",
       "gelesenAm": "2026-12-11"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray-Collection mit elf Filmen"
+      ],
+      "titel": "Hayao Miyazaki Collection",
+      "zitat": "Bis zum 7. Januar 2027 lassen sich unter anderem die »Hayao Miyazaki Collection« mit elf Filmen des renommierten Regisseurs auf Blu-ray sowie die beiden auch separat erhältlichen Oscar-Gewinner »Der Junge und der Reiher« und »Chihiros Reise ins Zauberland« zu Sonderpreisen erwerben.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-07",
+      "uhrzeit": null,
+      "anbieter": "Amazon",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Amazon“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1084150",
+      "artikel": "Amazon reduziert zahlreiche Anime-Produkte von LEONINE",
+      "quelle": "https://www.anime2you.de/news/1084150/amazon-rabattaktion-leonine-produkte/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray"
+      ],
+      "titel": "Der Junge und der Reiher",
+      "zitat": "Bis zum 7. Januar 2027 lassen sich unter anderem die »Hayao Miyazaki Collection« mit elf Filmen des renommierten Regisseurs auf Blu-ray sowie die beiden auch separat erhältlichen Oscar-Gewinner »Der Junge und der Reiher« und »Chihiros Reise ins Zauberland« zu Sonderpreisen erwerben.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-07",
+      "uhrzeit": null,
+      "anbieter": "Amazon",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Amazon“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1084150",
+      "artikel": "Amazon reduziert zahlreiche Anime-Produkte von LEONINE",
+      "quelle": "https://www.anime2you.de/news/1084150/amazon-rabattaktion-leonine-produkte/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray"
+      ],
+      "titel": "Chihiros Reise ins Zauberland",
+      "zitat": "Bis zum 7. Januar 2027 lassen sich unter anderem die »Hayao Miyazaki Collection« mit elf Filmen des renommierten Regisseurs auf Blu-ray sowie die beiden auch separat erhältlichen Oscar-Gewinner »Der Junge und der Reiher« und »Chihiros Reise ins Zauberland« zu Sonderpreisen erwerben.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-07",
+      "uhrzeit": null,
+      "anbieter": "Amazon",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Amazon“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1084150",
+      "artikel": "Amazon reduziert zahlreiche Anime-Produkte von LEONINE",
+      "quelle": "https://www.anime2you.de/news/1084150/amazon-rabattaktion-leonine-produkte/",
+      "veroeffentlicht": "2026-12-12",
+      "gelesenAm": "2026-12-12"
     }
   ]
 }

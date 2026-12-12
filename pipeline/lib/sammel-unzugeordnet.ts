@@ -5,6 +5,7 @@ import { spracheDerMeldung } from './sprachbefund.ts'
 import { log } from './util.ts'
 import { writeJsonStand } from './stand-halten.ts'
 import { todayIso } from '../../shared/time.ts'
+import { ausserhalbVonHand, ohneAusserhalb, type Ausserhalb } from './ausserhalb-umfang.ts'
 
 /**
  * **Was ein Sammelartikel meldet und der Bau keinem Titel zuordnen konnte** (04.10.2026): „Tokyo Revengers: War of the
@@ -84,10 +85,11 @@ export function unzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Relea
 }
 
 /** Schreibt die Liste neben die übrigen Vorschläge und nennt sie im Log. */
-export function schreibeUnzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Release[], abgedeckt: Vorschlag[], verluste?: Verluste, weitere: NichtZugeordnet[] = []): void {
-  const liste = [...unzugeordnet(sammelVorschlaege, neueReleases, abgedeckt), ...(verluste ? einzelOhneRelease(verluste, sammelVorschlaege) : []), ...weitere]
+export function schreibeUnzugeordnet(sammelVorschlaege: Vorschlag[], neueReleases: Release[], abgedeckt: Vorschlag[], verluste?: Verluste, weitere: NichtZugeordnet[] = [], ausschluss: Ausserhalb[] = ausserhalbVonHand()): void {
+  const { bleibt: liste, raus } = ohneAusserhalb([...unzugeordnet(sammelVorschlaege, neueReleases, abgedeckt), ...(verluste ? einzelOhneRelease(verluste, sammelVorschlaege) : []), ...weitere], ausschluss)
   const ausgenommen = ohneNeuenTermin(sammelVorschlaege, neueReleases).filter((v) => abgedeckt.includes(v)).map(eintrag)
   if (ausgenommen.length) log(`${ausgenommen.length} Sammelartikel-Meldungen belegt schon ein Termin des Titels beim Anbieter — nicht in der Liste: ${ausgenommen.map((e) => `${e.titel} (${e.anbieter.join('/')})`).join(' | ')}`)
+  if (raus.length) log(`${raus.length} Meldungen mit deutschem Ton gehören zu Titeln außerhalb des Umfangs (data/ausserhalb-umfang.yaml) — nicht in der Liste: ${[...new Set(raus.map((e) => e.titel))].join(' | ')}`)
   writeJsonStand('data/proposals/nicht-zugeordnet.json', { stand: todayIso(), eintraege: liste }, 'stand', true)
   if (liste.length) log(`${liste.length} Sammelartikel-Meldungen mit deutschem Ton keinem Titel zugeordnet (data/proposals/nicht-zugeordnet.json)`)
 }

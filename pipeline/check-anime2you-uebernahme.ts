@@ -156,30 +156,11 @@ const conan = lauf([discVon('Detektiv Conan', { zitat: 'Detektiv Conan: Der 28. 
 pruefe('„Der 28. Film“ gehört nicht an die Serie: kein Termin, „ohneTeil“', conan.releases.length === 0 && conan.verluste[0]?.grund === 'ohneTeil', conan.gezaehlt)
 const conanFilm = lauf([discVon('Detektiv Conan', { zitat: 'Detektiv Conan: Der 28. Film erscheint am 11.12. auf Blu-ray.' })], { titel: [titel(235, 'Detektiv Conan', { format: 'MOVIE' })] })
 pruefe('derselbe Satz an einem Film-Titel: Termin', conanFilm.releases.length === 1)
-/* Artikel 1073232 (19.11.2026): Box 5 am 19.02., aber auch „das zweite Volume der Filmkollektion“ am 15.01. und das erste am 20.11. (N-209). */
-const filmkoll = [
-  discVon('Dragon Ball Z', { zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.', datum: '2027-01-15' }),
-  discVon('Dragon Ball Z', { zitat: 'Bereits am 20. November 2026 erscheint das erste Volume der »Dragon Ball Z«-Filmkollektion erneut bei Crunchyroll.', datum: '2026-11-20' }),
-]
-const serienBoxen = [
-  discVon('Dragon Ball Z', { zitat: 'Das fünfte Volume von »Dragon Ball Z« erscheint voraussichtlich am 19. Februar 2027.', datum: '2027-02-19' }),
-  discVon('Dragon Ball Z', { zitat: 'Zuvor bringt Crunchyroll am 12. Februar 2027 die vierte »Dragon Ball Z«-Box mit den Episoden 108 bis 138 als DVD und Blu-ray in den Handel.', datum: '2027-02-12' }),
-]
-const dbzSerie = [titel(813, 'Dragon Ball Z', { format: 'TV' })]
-const dbzLauf = lauf([...filmkoll, ...serienBoxen], { titel: dbzSerie })
-pruefe('Filmkollektion (zwei Glieder) gehört nicht an die Serie: nur die zwei Serien-Boxen werden Termine', dbzLauf.releases.map((x) => x.schedule.firstEpisodeDate).sort().join() === '2027-02-12,2027-02-19', dbzLauf.releases.map((x) => x.schedule.firstEpisodeDate))
-pruefe('beide Filmkollektions-Zeilen: Verlust „ohneTeil“', dbzLauf.verluste.filter((x) => x.grund === 'ohneTeil').length === 2, dbzLauf.verluste.map((x) => x.grund))
-pruefe('Filmkollektion an einem Film-Titel: beide Termine', lauf(filmkoll, { titel: [titel(813, 'Dragon Ball Z', { format: 'MOVIE' })] }).releases.length === 2)
-/* N-215: Die Ausgabe nennt das Zitat des einzelnen Termins, nicht die Artikeladresse (derselbe Artikel trägt hier Box 4 und Volume 5). */
-const hinweisJeTag = (l: ReturnType<typeof lauf>): string => l.releases.map((x) => `${x.schedule.firstEpisodeDate}=${x.quellen?.[0]?.ausgabeHinweis ?? '-'}`).sort().join()
-pruefe('zwei Termine eines Artikels: je Zitat die eigene Ausgabe (Ordnungszahl vor „-Box“, „fünfte Volume“)', hinweisJeTag(dbzLauf) === '2027-02-12=Box 4,2027-02-19=Vol 5', hinweisJeTag(dbzLauf))
-pruefe('Zitat ohne Nummer: kein Hinweis (nichts erfunden)', hinweisJeTag(conanFilm) === '2026-12-11=-', hinweisJeTag(conanFilm))
-const quelleBox4 = dbzLauf.releases.find((x) => x.schedule.firstEpisodeDate === '2027-02-12')?.quellen?.[0]
-pruefe('die Quelle trägt Adresse, Anzeigename, Fundtag, Termintag, Stand und Hinweis', JSON.stringify(quelleBox4) === JSON.stringify({ url: 'https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/', name: 'anime2you.de', gesehenAm: '2026-12-05', sagt: '2027-02-12', stand: 'aktuell', ausgabeHinweis: 'Box 4' }), quelleBox4)
-const boxZwei = lauf([discVon('Dragon Ball Z', { zitat: 'Dragon Ball Z Box 4 und Box 5 erscheinen am 12.02.2027.', datum: '2027-02-12' })], { titel: dbzSerie })
-pruefe('Zitat mit zwei verschiedenen Nummern: kein Hinweis', hinweisJeTag(boxZwei) === '2027-02-12=-', hinweisJeTag(boxZwei))
-const tvMitBox = lauf([{ ...basis, zitat: '24. Dezember um 19:55 Uhr: »Prinzessin Mononoke« Box 3' }], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'MOVIE' })] })
-pruefe('kein Disc-Termin: kein Hinweis, auch wenn das Zitat „Box 3“ nennt', tvMitBox.releases.length === 1 && hinweisJeTag(tvMitBox) === '2026-12-24=-', hinweisJeTag(tvMitBox))
+/* Dragon Ball Z, Artikel 1073232: das zweite Filmkollektion-Volume (15.01.2027) nennt die Kinofilme 5 bis 8; „Filmkollektion“ allein deckt die Prüfung weiter unten, hier nur das Wort „Kinofilme“. */
+const dbzFilm = (zitat: string) => discVon('Dragon Ball Z', { zitat, datum: '2027-01-15' })
+const dbzTitel = (format: string) => [titel(813, 'Dragon Ball Z', { format: format as Title['format'] })]
+const dbzKino = 'Noch vor der Fortsetzung von »Dragon Ball Z« bringt Crunchyroll voraussichtlich am 15. Januar 2027 das zweite Volume, das die Kinofilme 5 bis 8 umfasst, erneut als DVD und Blu-ray in den Handel.'
+pruefe('„Kinofilme 5 bis 8“ im Zitat: ebenfalls kein Termin an der Serie', lauf([dbzFilm(dbzKino)], { titel: dbzTitel('TV') }).releases.length === 0)
 pruefe('Titel nicht im Zitat („Ab dem 27. November erscheint diese …“): kein Termin', unbelastbar(discVon('Sakamoto Days', { zitat: 'Ab dem 27. November 2026 erscheint diese durch AniMoon Publishing auf Blu-ray.' })) === 'Titel steht nicht im Zitat')
 pruefe('Titel im Zitat mit anderer Schreibung der Zeichen (Doppelpunkt, Bindestrich) gilt', unbelastbar(discVon('Digimon Adventure tri. Chapter 4: Lost', { zitat: '»Digimon Adventure tri. Chapter 4 – Lost« 11.12.' })) === undefined)
 const serie = lauf([basis], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'TV' })] })
@@ -259,6 +240,62 @@ pruefe('ein gleichnamiger Cartoon ändert die Summe nicht (nur Anime zählen)', 
 const handMaja = { ...handTermin({ titleId: 2571, platform: 'rtlplus', sender: undefined, releaseType: 'batch', name: 'Die Biene Maja' }), schedule: { firstEpisodeDate: '2026-12-15' } } as Release
 const mitHand = mitMaja([maja], majaTitel, { vorhanden: [handMaja] })
 pruefe('Handeintrag zu einem der beiden Titel: nur der andere kommt dazu', ids(mitHand).join() === '8373' && mitHand.gezaehlt.schonBelegt === 1, mitHand.gezaehlt)
+
+console.log('\nÜbernahme: ein Band (Vol.) hat einen Eintrag, nicht je Artikel einen (Bocchi the Rock!, Artikel 1072337 und 1076668, N-169)')
+const bocchi = tv(130003, 'Bocchi the Rock!', 2022, 12)
+const bandZeile = (vol: number, alt: string, neu: string, extra: Partial<GespeicherterVorschlag> = {}): GespeicherterVorschlag =>
+  discVon(`Bocchi the Rock! – Vol. ${vol} (Limited Edition mit Sammelschuber)`, { zitat: `Bocchi the Rock! – Vol. ${vol} (Limited Edition mit Sammelschuber) ${alt} ${neu}`, ...extra })
+const bandAlt = bandZeile(1, '20.11.', '04.12.', { datum: '2026-12-04', artikelId: '1072337', veroeffentlicht: '2026-11-20', quelle: 'https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/' })
+const bandNeu = bandZeile(1, '04.12.', '18.12.', { datum: '2026-12-18', artikelId: '1076668', veroeffentlicht: '2026-11-27', quelle: 'https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/' })
+const bandHand = (vol: number, tag: string): Release => ({ ...handTermin({ tag }), slug: `bocchi-the-rock-vol${vol}`, titleId: 130003, name: `Bocchi the Rock! – Vol. ${vol}`, platform: 'disc', sender: undefined, releaseType: 'disc' }) as Release
+const bandLauf = (v: GespeicherterVorschlag[], vorhanden: Release[] = []) => lauf(v, { titel: [bocchi], vorhanden })
+const ohneHand = bandLauf([bandAlt, bandNeu])
+pruefe('zwei Artikel zu Vol. 1 (04.12. älter, 18.12. neuer), kein Handeintrag: ein Termin, der des neuen Artikels', ohneHand.releases.length === 1 && ohneHand.releases[0]!.schedule.firstEpisodeDate === '2026-12-18' && ohneHand.gezaehlt.doppelt === 1, ohneHand.gezaehlt)
+pruefe('die Reihenfolge der Eingabe ändert das nicht (neuer Artikel zuerst gelesen)', bandLauf([bandNeu, bandAlt]).releases.map((x) => x.schedule.firstEpisodeDate).join() === '2026-12-18')
+const mitHandAnderer = bandLauf([bandAlt, bandNeu], [bandHand(1, '2026-09-04')])
+pruefe('ein Handeintrag „Vol. 1“ mit anderem Tag (noch vor der Verschiebung) blockiert nicht: der Tag des neuen Artikels bleibt sichtbar', mitHandAnderer.releases.length === 1 && mitHandAnderer.releases[0]!.schedule.firstEpisodeDate === '2026-12-18', mitHandAnderer.gezaehlt)
+const mitHandGleich = bandLauf([bandAlt, bandNeu], [bandHand(1, '2026-12-18')])
+pruefe('ein Handeintrag „Vol. 1“ am Tag des neuen Artikels: kein Termin, und der ältere Tag (04.12.) rückt nicht an seine Stelle', mitHandGleich.releases.length === 0 && mitHandGleich.gezaehlt.schonBelegt === 1 && mitHandGleich.gezaehlt.doppelt === 1, mitHandGleich.gezaehlt)
+const andererBand = bandLauf([bandZeile(2, '04.12.', '15.01.', { datum: '2027-01-15', artikelId: '1072337', veroeffentlicht: '2026-11-20' }), bandNeu], [bandHand(1, '2026-12-18'), bandHand(3, '2027-02-05')])
+pruefe('Vol. 1 am Hand-Tag, Vol. 2 ohne Handeintrag: Vol. 2 bekommt seinen Termin (15.01.), Vol. 1 nicht', andererBand.releases.length === 1 && andererBand.releases[0]!.schedule.firstEpisodeDate === '2027-01-15', andererBand.gezaehlt)
+const ohneVol = (extra: Partial<GespeicherterVorschlag>) => discVon('Bocchi the Rock!', { artikelId: '1060934', veroeffentlicht: '2026-10-20', datum: '2026-11-06', ...extra })
+const ersterBand = bandLauf([bandNeu, ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!«, das die ersten vier Episoden enthält, erscheint am 6. November 2026.' })])
+pruefe('ältere Meldung ohne Band im Titel, der Satz sagt „Das erste Volume“: derselbe Band wie Vol. 1, der neue Artikel gilt', ersterBand.releases.length === 1 && ersterBand.releases[0]!.schedule.firstEpisodeDate === '2026-12-18' && ersterBand.gezaehlt.doppelt === 1, ersterBand.gezaehlt)
+const volImSatz = bandLauf([bandNeu, ohneVol({ zitat: 'Bocchi the Rock! Vol. 1 erscheint am 6. November 2026.' })])
+pruefe('ältere Meldung, der Satz nennt „Vol. 1“ ohne Zusatz: derselbe Band, nur ein Termin', volImSatz.releases.length === 1 && volImSatz.gezaehlt.doppelt === 1, volImSatz.gezaehlt)
+const zweiBaende = bandLauf([bandNeu, ohneVol({ zitat: 'Das erste Volume von »Bocchi the Rock!« erscheint am 6. November 2026, das zweite Volume folgt.' })])
+pruefe('der Satz nennt zwei Bände: kein Band geraten, beide Tage bleiben', zweiBaende.releases.length === 2, zweiBaende.gezaehlt)
+const anderesWerk = lauf([bandNeu, { ...bandAlt, titel: 'Hell Mode – Vol. 1', zitat: 'Hell Mode – Vol. 1 (Limited Edition) 20.11. 04.12.' }], { titel: [bocchi, tv(8, 'Hell Mode', 2022, 12)] })
+pruefe('derselbe Band bei zwei Titeln: je Titel ein Termin', anderesWerk.releases.length === 2, anderesWerk.gezaehlt)
+const titelGeht = bandLauf([bandNeu, bandZeile(1, '20.11.', '04.12.', { datum: '2026-12-04', artikelId: '1072337', veroeffentlicht: '2026-11-20', zitat: 'Bocchi the Rock! – Vol. 1 (Limited Edition mit Sammelschuber) 20.11. 04.12. Vol. 2 04.12.' })])
+pruefe('der Band im Titel gilt vor dem Satz (der Satz nennt Vol. 1 und Vol. 2, der Titel Vol. 1)', titelGeht.releases.length === 1 && titelGeht.gezaehlt.doppelt === 1, titelGeht.gezaehlt)
+const dreiWege = lauf(
+  [basis, { ...basis, sender: 'ZDF neo', zitat: basis.zitat }, discVon('Prinzessin Mononoke', { datum: '2026-12-24', zitat: 'Prinzessin Mononoke (Komplettbox) 24.12. Blu-ray' })],
+  { vorhanden: [] },
+)
+pruefe('derselbe Film als Disc und auf zwei Sendern am selben Tag: drei Wege, drei Termine', dreiWege.releases.length === 3 && new Set(dreiWege.releases.map((x) => x.slug)).size === 3, dreiWege.gezaehlt)
+const dbz = tv(813, 'Dragon Ball Z', 1989, 291)
+const filmkollektion = discVon('Dragon Ball Z', { artikelId: '1073232', veroeffentlicht: '2026-11-19', datum: '2027-01-15', zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.' })
+const filmLauf = lauf([filmkollektion], { titel: [dbz] })
+pruefe('„Filmkollektion“ im Zitat ist nicht die Serie: kein Termin an der Serie (ohneTeil)', filmLauf.releases.length === 0 && filmLauf.verluste[0]?.grund === 'ohneTeil', filmLauf.gezaehlt)
+/* Artikel 1073232: dieselbe Meldung nennt auch zwei Serien-Boxen; die bleiben Termine (ein zu breiter Fix risse sie mit raus). */
+const dbzBoxen = [
+  discVon('Dragon Ball Z', { zitat: 'Das fünfte Volume von »Dragon Ball Z« erscheint voraussichtlich am 19. Februar 2027.', datum: '2027-02-19' }),
+  discVon('Dragon Ball Z', { zitat: 'Zuvor bringt Crunchyroll am 12. Februar 2027 die vierte »Dragon Ball Z«-Box mit den Episoden 108 bis 138 als DVD und Blu-ray in den Handel.', datum: '2027-02-12' }),
+]
+const dbzGemischt = lauf([filmkollektion, ...dbzBoxen], { titel: [dbz] })
+pruefe('Filmkollektion neben zwei Serien-Boxen: nur die Boxen werden Termine', dbzGemischt.releases.map((x) => x.schedule.firstEpisodeDate).sort().join() === '2027-02-12,2027-02-19' && dbzGemischt.verluste.filter((x) => x.grund === 'ohneTeil').length === 1, dbzGemischt.gezaehlt)
+pruefe('Filmkollektion an einem Film-Titel: Termin', lauf([filmkollektion], { titel: [titel(813, 'Dragon Ball Z', { format: 'MOVIE' })] }).releases.length === 1)
+/* N-215: Die Ausgabe nennt das Zitat des einzelnen Termins, nicht die Artikeladresse (derselbe Artikel trägt hier Box 4 und Volume 5). */
+const hinweisJeTag = (l: ReturnType<typeof lauf>): string => l.releases.map((x) => `${x.schedule.firstEpisodeDate}=${x.quellen?.[0]?.ausgabeHinweis ?? '-'}`).sort().join()
+pruefe('zwei Termine eines Artikels: je Zitat die eigene Ausgabe (Ordnungszahl vor „-Box“, „fünfte Volume“)', hinweisJeTag(dbzGemischt) === '2027-02-12=Box 4,2027-02-19=Vol 5', hinweisJeTag(dbzGemischt))
+pruefe('Zitat ohne Nummer: kein Hinweis (nichts erfunden)', hinweisJeTag(conanFilm) === '2026-12-11=-', hinweisJeTag(conanFilm))
+const quelleBox4 = dbzGemischt.releases.find((x) => x.schedule.firstEpisodeDate === '2027-02-12')?.quellen?.[0]
+pruefe('die Quelle trägt Adresse, Anzeigename, Fundtag, Termintag, Stand und Hinweis', JSON.stringify(quelleBox4) === JSON.stringify({ url: 'https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/', name: 'anime2you.de', gesehenAm: '2026-12-05', sagt: '2027-02-12', stand: 'aktuell', ausgabeHinweis: 'Box 4' }), quelleBox4)
+const boxZwei = lauf([discVon('Dragon Ball Z', { zitat: 'Dragon Ball Z Box 4 und Box 5 erscheinen am 12.02.2027.', datum: '2027-02-12' })], { titel: [dbz] })
+pruefe('Zitat mit zwei verschiedenen Nummern: kein Hinweis', hinweisJeTag(boxZwei) === '2027-02-12=-', hinweisJeTag(boxZwei))
+const tvMitBox = lauf([{ ...basis, zitat: '24. Dezember um 19:55 Uhr: »Prinzessin Mononoke« Box 3' }], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'MOVIE' })] })
+pruefe('kein Disc-Termin: kein Hinweis, auch wenn das Zitat „Box 3“ nennt', tvMitBox.releases.length === 1 && hinweisJeTag(tvMitBox) === '2026-12-24=-', hinweisJeTag(tvMitBox))
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

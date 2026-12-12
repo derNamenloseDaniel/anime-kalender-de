@@ -332,3 +332,9 @@
   grund: 'Black Jack (OVA 1993): Black Jack Movie (1996) – aniSearch: keine Beziehung; heute in derselben Reihe (AniList-Beziehung)'
 - reinIds: [1357, 169228]
   grund: 'Hokuto no Ken (OVA/Filme): Hokuto no Ken (TV 2026) – aniSearch: nur „?“ zur alten Serie, beide Seiten mehrere Titel; AniList-Beziehung im Katalog: Shin Hokuto no Ken (1357) hängt nur an Hokuto no Ken 2 (1356), dieses an Hokuto no Ken (967), an dem auch die Serie 2026 (169228) hängt'
+
+# --- Titel ohne eigene aniSearch-Kennung im Hauptbestand (N-220, 12.12.2026) ---
+# 162314 (Special 2 „Kanketsu-hen Kouhen“) teilt den aniSearch-Eintrag 17265 mit 146984 (Special 1 „Zenpen“), trägt aber keine eigene Kennung; der reine Weg stellte ihn allein (franchiseId = 162314),
+# so zählte `franchiseTeile` für 146984 das zweite Special nicht und `folgenzahl-widerspruch` (Liste 2 gegen 1 Folge) blieb offen. AniList führt 162314 als SEQUEL von 146984 (GraphQL-Abruf 12.12.2026, beide Richtungen).
+- reinIds: [146984, 162314]
+  grund: 'Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen: Kanketsu-hen Kouhen – derselbe aniSearch-Eintrag 17265 ohne eigene Kennung für Teil 2; AniList führt Kouhen als SEQUEL von Zenpen'

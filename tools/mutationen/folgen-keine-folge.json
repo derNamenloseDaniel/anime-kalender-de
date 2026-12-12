@@ -1,0 +1,16 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[]},
+  {"name":"ohneKeineFolge: Nummer der Zeile ignoriert","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":40,"suche":"w.nr === z.nr && ","ersetze":""}],"tests":["npx tsx pipeline/check-folgen-nummern.ts"]},
+  {"name":"ohneKeineFolge: leer trifft jede Zeile der Nummer","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":40,"suche":"w.leer ? ohneFelder(z) : w.datum === z.datum","ersetze":"w.leer ? true : w.datum === z.datum"}],"tests":["npx tsx pipeline/check-folgen-nummern.ts"]},
+  {"name":"ohneKeineFolge: Datum der Zeile ignoriert","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":40,"suche":": w.datum === z.datum","ersetze":": true"}],"tests":["npx tsx pipeline/check-folgen-nummern.ts"]},
+  {"name":"ohneFelder: some statt every","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":35,"suche":"FELDER.every(","ersetze":"FELDER.some("}],"tests":["npx tsx pipeline/check-folgen-nummern.ts"]},
+  {"name":"ohneKeineFolge: Titel ignoriert (immer 131586)","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":39,"suche":"KEINE_FOLGE[titelId]","ersetze":"KEINE_FOLGE[131586]"}],"tests":["npx tsx pipeline/check-folgen-nummern.ts"]},
+  {"name":"Daten: Datum der Zusammenfassung 131586 verschoben","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":30,"suche":"2022-03-05","ersetze":"2022-03-06"}],"tests":["npx tsx pipeline/check-folgen-nummern-bau.ts"]},
+  {"name":"Daten: 151126 leere Zeile 1 entfällt","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":31,"suche":"{ nr: 1, leer: true }, ","ersetze":""}],"tests":["npx tsx pipeline/check-folgen-nummern.ts"]},
+  {"name":"Daten: 188055 leere Zeile 26 auf Nummer 25","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":32,"suche":"nr: 26, leer","ersetze":"nr: 25, leer"}],"tests":["npx tsx pipeline/check-folgen-nummern-bau.ts"]},
+  {"name":"Bau: ohneKeineFolge nicht aufgerufen (Aufrufer folgen-dateien)","aenderungen":[{"datei":"pipeline/bau/folgen-dateien.ts","zeile":161,"suche":"eineZeileJeNummer(ohneKeineFolge(t.id, erschienen))","ersetze":"eineZeileJeNummer(erschienen)"}],"tests":["npx tsx pipeline/check-folgen-nummern-bau.ts"]},
+  {"name":"Bau: ohneKeineFolge mit falscher Titelnummer (Aufrufer)","aenderungen":[{"datei":"pipeline/bau/folgen-dateien.ts","zeile":161,"suche":"ohneKeineFolge(t.id, erschienen)","ersetze":"ohneKeineFolge(0, erschienen)"}],"tests":["npx tsx pipeline/check-folgen-nummern-bau.ts"]},
+  {"name":"Alte Fehlerzeile: 131586 wieder als echte Doppelung vermerkt (Wächter lässt doppelte 10 durch)","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":17,"suche":"{ 151126: [13] }","ersetze":"{ 131586: [10], 151126: [13] }"}],"tests":["npx tsx pipeline/check-folgen-nummern-lauf.ts"]},
+  {"name":"ECHTE_DOPPELUNGEN: 151126 nicht mehr vermerkt","aenderungen":[{"datei":"pipeline/bau/folgen-nummern.ts","zeile":17,"suche":"{ 151126: [13] }","ersetze":"{}"}],"tests":["npx tsx pipeline/check-folgen-nummern-lauf.ts"]},
+  {"name":"Hand: reinIds verbindet den falschen Teil (162315)","aenderungen":[{"datei":"data/reihen-von-hand.yaml","zeile":339,"suche":"[146984, 162314]","ersetze":"[146984, 162315]"}],"tests":["npx tsx pipeline/check-anisearch-reihen-rein.ts"]}
+]

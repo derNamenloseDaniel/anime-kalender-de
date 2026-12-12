@@ -4,6 +4,7 @@
  * Die Messung läuft als eigener Prozess gegen einen Wegwerf-Build (eine Seite mit allen Bedienelementen, die die Werkzeuge antippen),
  * der eine Datei verlangt, die es dort nicht gibt. Erwartet: die Datei wird abgebrochen und gezählt, Exit 1, die Meldungszeile nennt sie.
  * Fällt die Weiche (`if (DIST)`), lädt das Werkzeug die Live-Seite: die Zeile fehlt und der Test wird rot.
+ * Die Seite lädt außerdem ein Bild von image.tmdb.org: erwartet wird eine Zeile «Fremdhosts abgefangen», Zähler 1 je Kontext, kein Netz, kein Fehler (N-84).
  * Aufruf: `node tools/dist-weiche.test.mjs [werkzeug …]` (ohne Angabe alle vier; die Mutationsliste ruft je Werkzeug einzeln auf).
  */
 import assert from 'node:assert/strict'
@@ -22,6 +23,8 @@ const WERKZEUGE = {
   'bereich-auge-messen': [],
 }
 const FEHLT = '/fehlt-im-build.js'
+/** Bild eines Fremdhosts auf der Seite: darf nie ins Netz (Proxy blockte je Lauf rund 20 Abrufe), wird abgefangen und gezählt. */
+const FREMDBILD = 'https://image.tmdb.org/t/p/w185/fremd.jpg'
 /** Anfragen je Lauf: das Leerlauf-Werkzeug öffnet drei Kontexte (zwei Ansichten, Leck-Wache), die anderen einen. */
 const ANZAHL = { 'leerlauf-tempo': 3 }
 
@@ -33,7 +36,13 @@ function seite(mitFehlender) {
 <button aria-pressed="false" aria-label="TV: aus">TV</button><button aria-pressed="false" aria-label="Disc: aus">Disc</button>
 <button data-bereich-auge="fernsehen">Im Fernsehen</button><button data-bereich-auge="handel">Im Handel</button>
 <div style="width:120px;height:60px"><div class="ak-oeffnen">Karte</div></div><button>Schließen</button>
-${mitFehlender ? `<script src="${FEHLT}"></script>` : ''}</body></html>`
+${mitFehlender ? `<script src="${FEHLT}"></script>` : ''}<img src="${FREMDBILD}" alt=""></body></html>`
+}
+
+/** Die Meldungszeile über abgefangene Fremdhost-Anfragen (N-84), leer, wenn das Werkzeug sie nicht ausgibt. */
+function fremdZeile(ausgabe) {
+  const z = ausgabe.split('\n').find((x) => x.includes('Fremdhosts abgefangen (nicht ins Netz): ')) ?? ''
+  return z.slice(z.indexOf('Fremdhosts'))
 }
 
 /** Die Meldungszeile der Messung (leer, wenn das Werkzeug sie nicht ausgibt). */
@@ -65,12 +74,14 @@ if (browserDa('dist-weiche.test', chromium)) {
       const r = laufe(w, mit)
       assert.equal(fehlendZeile(r.aus), `Fehlend im Build (abgebrochen, nicht ins Netz): ${ANZAHL[w] ?? 1} (${FEHLT})`, `${w}: die fehlende Datei wird abgebrochen und gezählt\n${r.aus.slice(-800)}`)
       assert.equal(r.exit, 1, `${w}: eine abgebrochene Anfrage macht die Messung rot`)
+      assert.equal(fremdZeile(r.aus), `Fremdhosts abgefangen (nicht ins Netz): ${ANZAHL[w] ?? 1} (image.tmdb.org)`, `${w}: der Fremdhost wird abgefangen und gezählt\n${r.aus.slice(-800)}`)
     }
     // Kontrolle: ohne fehlende Datei zählt das Werkzeug 0 und Exit 0 (die Zählung ist nicht immer rot).
     if (gewaehlt.includes('bereich-auge-messen')) {
       const r = laufe('bereich-auge-messen', ohne)
       assert.equal(fehlendZeile(r.aus), 'Fehlend im Build (abgebrochen, nicht ins Netz): 0', `Kontrolle\n${r.aus.slice(-800)}`)
       assert.equal(r.exit, 0, 'Kontrolle: nichts fehlt, Messung grün')
+      assert.equal(fremdZeile(r.aus), 'Fremdhosts abgefangen (nicht ins Netz): 1 (image.tmdb.org)', 'Kontrolle: ein abgefangener Fremdhost ist kein Fehler')
     }
   } finally {
     rmSync(mit, { recursive: true, force: true })

@@ -278,6 +278,14 @@ const dbz = tv(813, 'Dragon Ball Z', 1989, 291)
 const filmkollektion = discVon('Dragon Ball Z', { artikelId: '1073232', veroeffentlicht: '2026-11-19', datum: '2027-01-15', zitat: 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.' })
 const filmLauf = lauf([filmkollektion], { titel: [dbz] })
 pruefe('„Filmkollektion“ im Zitat ist nicht die Serie: kein Termin an der Serie (ohneTeil)', filmLauf.releases.length === 0 && filmLauf.verluste[0]?.grund === 'ohneTeil', filmLauf.gezaehlt)
+/* Artikel 1073232: dieselbe Meldung nennt auch zwei Serien-Boxen; die bleiben Termine (ein zu breiter Fix risse sie mit raus). */
+const dbzBoxen = [
+  discVon('Dragon Ball Z', { zitat: 'Das fünfte Volume von »Dragon Ball Z« erscheint voraussichtlich am 19. Februar 2027.', datum: '2027-02-19' }),
+  discVon('Dragon Ball Z', { zitat: 'Zuvor bringt Crunchyroll am 12. Februar 2027 die vierte »Dragon Ball Z«-Box mit den Episoden 108 bis 138 als DVD und Blu-ray in den Handel.', datum: '2027-02-12' }),
+]
+const dbzGemischt = lauf([filmkollektion, ...dbzBoxen], { titel: [dbz] })
+pruefe('Filmkollektion neben zwei Serien-Boxen: nur die Boxen werden Termine', dbzGemischt.releases.map((x) => x.schedule.firstEpisodeDate).sort().join() === '2027-02-12,2027-02-19' && dbzGemischt.verluste.filter((x) => x.grund === 'ohneTeil').length === 1, dbzGemischt.gezaehlt)
+pruefe('Filmkollektion an einem Film-Titel: Termin', lauf([filmkollektion], { titel: [titel(813, 'Dragon Ball Z', { format: 'MOVIE' })] }).releases.length === 1)
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

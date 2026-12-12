@@ -8,7 +8,7 @@
  *   als ganzes Wort in keiner versionierten Code-Datei (ts, tsx, js, mjs, cjs, sh unter pipeline/, shared/, web/src/, worker/src/,
  *   tools/, extension/) vorkommt, ist ein Fund.
  *
- * Kein Fund: Zeilen mit Vermerkwort („entfernt“, „nicht mehr“, „gestrichen“, „früher“, „geplant“, „nie gebaut“, „noch nicht“;
+ * Kein Fund: Zeilen mit Vermerkwort („entfernt“, „nicht mehr“, „gestrichen“, „früher“, „geplant“, „nie gebaut“, „noch nicht“, „im Code nicht gefunden“, „fremde Schnittstelle“ (Namen aus AniList, Claude-Werkzeugen, anderen Diensten), „entfallen“;
  * die Wörter zählen nur außerhalb von Backticks), Codezäune, Wörter mit nur einem Großbuchstaben am Anfang (`Daten`), Pfade.
  * Je Zeile und Name zählt ein Fund.
  *
@@ -32,7 +32,7 @@ export const GRENZE_PFAD = 'tools/wissen-bezeichner-grenze.json'
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 12.12.2026.'
 const CODE_ORDNER = /^(?:pipeline|shared|web\/src|worker\/src|tools|extension)\//
 const CODE_ENDUNG = /\.(?:ts|tsx|js|mjs|cjs|sh)$/
-const VERMERK = /(?<!\p{L})(?:entfernt|nicht mehr|gestrichen|früher|geplant\p{L}*|nie gebaut|noch nicht)(?!\p{L})/iu
+const VERMERK = /(?<!\p{L})(?:entfernt|nicht mehr|gestrichen|früher|geplant\p{L}*|nie gebaut|noch nicht|im Code nicht gefunden|fremde Schnittstelle|entfallen)(?!\p{L})/iu
 const MIN_LAENGE = 6
 
 /** Ist der Backtick-Inhalt ein Code-Bezeichner (camelCase oder PascalCase, ≥ 6 Zeichen, ohne Pfad, Leerzeichen, Punkt)? Ein `()` am Ende gehört dazu. */

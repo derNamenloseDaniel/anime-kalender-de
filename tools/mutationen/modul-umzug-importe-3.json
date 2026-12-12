@@ -6,7 +6,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 102
+        "zeile": 106
       }
     ],
     "tests": [
@@ -20,7 +20,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "r.startsWith('..') ? null : `@shared/${r}`",
         "ersetze": "r.startsWith('..') ? `@shared/${r}` : null",
-        "zeile": 104
+        "zeile": 108
       }
     ],
     "tests": [
@@ -34,7 +34,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "relative(dirname(zuDatei), datei).replaceAll('\\\\', '/')",
         "ersetze": "relative(dirname(zuDatei), datei).replaceAll('/', '\\\\')",
-        "zeile": 112
+        "zeile": 116
       }
     ],
     "tests": [
@@ -48,7 +48,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 158
+        "zeile": 162
       }
     ],
     "tests": [
@@ -62,7 +62,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 158
+        "zeile": 162
       }
     ],
     "tests": [
@@ -76,7 +76,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "text.slice(bereiche[i].end, start)",
         "ersetze": "text.slice(start, bereiche[i].end)",
-        "zeile": 159
+        "zeile": 163
       }
     ],
     "tests": [
@@ -90,7 +90,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "hinten.length ? hinten[hinten.length - 1].end : s.end",
         "ersetze": "hinten.length ? s.end : hinten[hinten.length - 1].end",
-        "zeile": 168
+        "zeile": 172
       }
     ],
     "tests": [
@@ -104,7 +104,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "kopfStart(text, s)",
         "ersetze": "kopfStart(s, text)",
-        "zeile": 173
+        "zeile": 177
       }
     ],
     "tests": [
@@ -118,7 +118,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "text.slice(0, von)",
         "ersetze": "text.slice(von, 0)",
-        "zeile": 181
+        "zeile": 185
       }
     ],
     "tests": [
@@ -132,7 +132,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "d ? `${d}${leer ? '\\n\\n' : '\\n'}${n}` : n",
         "ersetze": "d ? n : `${d}${leer ? '\\n\\n' : '\\n'}${n}`",
-        "zeile": 187
+        "zeile": 191
       }
     ],
     "tests": [
@@ -146,7 +146,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.isVariableStatement(s) &&\n  Boolean(s.declarationList.flags & ts.NodeFlags.Const)",
         "ersetze": "ts.isVariableStatement(s) ||\n  Boolean(s.declarationList.flags & ts.NodeFlags.Const)",
-        "zeile": 191
+        "zeile": 195
       }
     ],
     "tests": [
@@ -160,7 +160,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "bezeichnerIn(s, benutzt)",
         "ersetze": "bezeichnerIn(benutzt, s)",
-        "zeile": 202
+        "zeile": 206
       }
     ],
     "tests": [
@@ -174,7 +174,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "bezeichnerIn(s, anderswo)",
         "ersetze": "bezeichnerIn(anderswo, s)",
-        "zeile": 205
+        "zeile": 209
       }
     ],
     "tests": [
@@ -188,7 +188,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "s !== c",
         "ersetze": "s === c",
-        "zeile": 209
+        "zeile": 213
       }
     ],
     "tests": [
@@ -202,7 +202,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "zeile.length <= 120 ? zeile : `import ${kopf}{\\n${elemente.map((e) => `  ${e},`).join('\\n')}\\n} from '${modul}'`",
         "ersetze": "zeile.length <= 120 ? `import ${kopf}{\\n${elemente.map((e) => `  ${e},`).join('\\n')}\\n} from '${modul}'` : zeile",
-        "zeile": 251
+        "zeile": 255
       }
     ],
     "tests": [
@@ -216,7 +216,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "120",
         "ersetze": "0",
-        "zeile": 251
+        "zeile": 255
       }
     ],
     "tests": [
@@ -230,7 +230,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "jeModul.set(s.moduleSpecifier.text, [...(jeModul.get(s.moduleSpecifier.text) ?? []), s])",
         "ersetze": "void 0",
-        "zeile": 260
+        "zeile": 264
       }
     ],
     "tests": [
@@ -244,7 +244,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)",
         "ersetze": "ts.createSourceFile(text, pfad, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)",
-        "zeile": 268
+        "zeile": 272
       }
     ],
     "tests": [
@@ -258,7 +258,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "saetze.length < 2",
         "ersetze": "saetze.length >= 2",
-        "zeile": 272
+        "zeile": 276
       }
     ],
     "tests": [
@@ -272,7 +272,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "standards.length > 1",
         "ersetze": "standards.length <= 1",
-        "zeile": 272
+        "zeile": 276
       }
     ],
     "tests": [
@@ -286,7 +286,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "s.importClause.isTypeOnly || e.isTypeOnly ? 'type ' : ''",
         "ersetze": "s.importClause.isTypeOnly || e.isTypeOnly ? '' : 'type '",
-        "zeile": 276
+        "zeile": 280
       }
     ],
     "tests": [
@@ -300,7 +300,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "aenderungen.push([saetze[0].getStart(), saetze[0].end, importSatz(modul, standards[0]?.importClause.name.text, sortiert)])",
         "ersetze": "void 0",
-        "zeile": 278
+        "zeile": 282
       }
     ],
     "tests": [
@@ -314,7 +314,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "importSatz(modul, standards[0]?.importClause.name.text, sortiert)",
         "ersetze": "importSatz(standards[0]?.importClause.name.text, modul, sortiert)",
-        "zeile": 278
+        "zeile": 282
       }
     ],
     "tests": [
@@ -328,7 +328,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "aenderungen.push([s.getStart(), text[s.end] === '\\n' ? s.end + 1 : s.end, ''])",
         "ersetze": "void 0",
-        "zeile": 279
+        "zeile": 283
       }
     ],
     "tests": [
@@ -342,7 +342,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 279,
+        "zeile": 283,
         "nr": 2
       }
     ],
@@ -357,7 +357,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "neu.slice(0, von)",
         "ersetze": "neu.slice(von, 0)",
-        "zeile": 282
+        "zeile": 286
       }
     ],
     "tests": [
@@ -371,7 +371,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "writeFileSync(pfad, neu)",
         "ersetze": "writeFileSync(neu, pfad)",
-        "zeile": 283
+        "zeile": 287
       }
     ],
     "tests": [
@@ -385,7 +385,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "ts.createSourceFile('x.tsx', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)",
         "ersetze": "ts.createSourceFile(text, 'x.tsx', ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)",
-        "zeile": 295
+        "zeile": 299
       }
     ],
     "tests": [
@@ -399,7 +399,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "alt.slice(0, stelle)",
         "ersetze": "alt.slice(stelle, 0)",
-        "zeile": 305
+        "zeile": 309
       }
     ],
     "tests": [
@@ -413,7 +413,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "writeFileSync(zielPfad, `${teile.join('\\n\\n')}\\n`)",
         "ersetze": "writeFileSync(`${teile.join('\\n\\n')}\\n`, zielPfad)",
-        "zeile": 307
+        "zeile": 311
       }
     ],
     "tests": [
@@ -427,7 +427,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "bezeichnerIn(s, benutzt)",
         "ersetze": "void 0",
-        "zeile": 425
+        "zeile": 429
       }
     ],
     "tests": [
@@ -441,7 +441,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "exportiert(text, s, false)",
         "ersetze": "exportiert(s, text, false)",
-        "zeile": 433
+        "zeile": 437
       }
     ],
     "tests": [
@@ -455,7 +455,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "importsaetze(quellPfad, karte, benutzt, zielPfad)",
         "ersetze": "importsaetze(karte, quellPfad, benutzt, zielPfad)",
-        "zeile": 434
+        "zeile": 438
       }
     ],
     "tests": [
@@ -469,7 +469,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "endeMitZeilenkommentar(text, s)",
         "ersetze": "endeMitZeilenkommentar(s, text)",
-        "zeile": 330
+        "zeile": 334
       }
     ],
     "tests": [
@@ -483,7 +483,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "neu.slice(0, stelle)",
         "ersetze": "neu.slice(stelle, 0)",
-        "zeile": 442
+        "zeile": 446
       }
     ],
     "tests": [
@@ -497,7 +497,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "nachbearbeiten(quellPfad, zielPfad)",
         "ersetze": "nachbearbeiten(zielPfad, quellPfad)",
-        "zeile": 444
+        "zeile": 448
       }
     ],
     "tests": [
@@ -511,7 +511,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "ohneAnnotation(d) ? pruefer.getBaseTypeOfLiteralType(pruefer.getTypeAtLocation(k)) : pruefer.getTypeAtLocation(k)",
         "ersetze": "ohneAnnotation(d) ? pruefer.getTypeAtLocation(k) : pruefer.getBaseTypeOfLiteralType(pruefer.getTypeAtLocation(k))",
-        "zeile": 506
+        "zeile": 510
       }
     ],
     "tests": [
@@ -525,7 +525,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "nachbearbeiten(quellPfad, zielPfad)",
         "ersetze": "void 0",
-        "zeile": 629
+        "zeile": 633
       }
     ],
     "tests": [
@@ -539,7 +539,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "nachbearbeiten(quellPfad, zielPfad)",
         "ersetze": "nachbearbeiten(zielPfad, quellPfad)",
-        "zeile": 671
+        "zeile": 675
       }
     ],
     "tests": [

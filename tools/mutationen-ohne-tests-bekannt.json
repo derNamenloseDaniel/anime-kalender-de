@@ -14,14 +14,12 @@
   "cr-katalog-null-block-riegel.json": 6,
   "disc-anisearch-only.json": 25,
   "disc-folgewirkung.json": 7,
-  "eigene-titel.json": 76,
-  "eingabe-stand.json": 66,
+  "eingabe-stand.json": 1,
   "entdecken-duell-lauf.json": 22,
   "entdecken-duell-pixel.json": 4,
   "escape-hoerer.json": 42,
   "escape-stapel.json": 13,
   "folgen-fremde-adressen.json": 34,
-  "folgen-teile.json": 72,
   "folgentitel-luecke.json": 66,
   "geerbtes-deutsch.json": 11,
   "handbeleg-fast-doppel.json": 38,
@@ -73,7 +71,6 @@
   "wache-link-abgang.json": 61,
   "wache-woechentlich-prozess.json": 8,
   "workflow-ohne-pakete.json": 19,
-  "workflows-beleg.json": 69,
   "zug-fahrt.json": 41,
   "zug.json": 127
 }

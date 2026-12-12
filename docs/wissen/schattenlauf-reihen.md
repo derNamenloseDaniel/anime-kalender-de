@@ -3,6 +3,8 @@
 Gemessen mit `node tools/archiv/schattenlauf-reihen.mjs` — **nichts umgestellt**. Die vollständige
 Abweichungsliste liegt in [schattenlauf-reihen.json](schattenlauf-reihen.json).
 
+**Stand 11.12.2026:** „Nichts umgestellt“ gilt nicht mehr. Der Hauptbestand bildet seit 12.10.2026 seine Reihen (`franchiseId`) rein aus aniSearch-Beziehungen, der Katalog seit 13.10.2026; Schalter und Rückweg `REIHEN_QUELLE=anilist` stehen in `pipeline/bau/anisearch-reihen-rein.ts` (`bestandReihenAusAnisearch`, `katalogReihenAusAnisearch`), die Regeln (Kernarten zuerst, „?“ und Sammelarten danach, nie zwei Reihen mit mehreren Titeln verbinden) im Kopfkommentar dieser Datei. Gebaut ist eine eigene Regel mit Prüfliste (`data/anisearch-reihen-rein-pruefliste.json`), keine der vier Varianten A bis D wörtlich. Die Zahlen unten (3.195 Seiten, 2.398 Kanten ohne Gegenkante) sind die Messung vom 04.10.2026; das Archiv `data/anisearch-raw/` hat inzwischen 17.567 Seiten, die Lücke aus §6 ist damit überholt. `FRANCHISE_RELATIONS` steht in `shared/mappings.ts:107`, `otherZaehlt` ebenda (Zeile 154), benutzt in `pipeline/bau/03-1-reihen-bilden.ts` (nicht in `03-reihen.ts`).
+
 ## 1. Was gemessen wurde
 
 - Archiv: **3195 aniSearch-Seiten** (alle mit Relations-Abschnitt),
@@ -97,7 +99,7 @@ Kanten je Typ sind hier die Zahlen **in der Vergleichsmenge**, nicht im ganzen A
 | Remake | 10 | Neufassung, wie oben in Variante C. |
 | Alternative Umgebung | 16 | andere Welt, dieselben Figuren (Touken Ranbu: Hanamaru gegen Katsugeki). Kein AniList-Gegenstück. |
 | Gemeinsames Universum | 98 | lockerer Zusammenhang ohne gemeinsame Handlung (Beyblade gegen BeyWarriors). |
-| Crossover | 22 | zwei Reihen zugleich — `03-reihen.ts` zieht das ausdrücklich **nicht** zusammen. |
+| Crossover | 22 | zwei Reihen zugleich — `03-reihen.ts` zieht das ausdrücklich **nicht** zusammen (Stand 11.12.2026: die Trennung liegt in `trenneEchteCrossover`, `pipeline/bau/03-1-reihen-bilden.ts:30`). |
 | ? | 40 | aniSearch kennt den Typ nicht. Nicht geraten. |
 
 Daraus vier Varianten: **A** Kern, **B** Kern + Charakter, **C** Kern + Alternative/Remake

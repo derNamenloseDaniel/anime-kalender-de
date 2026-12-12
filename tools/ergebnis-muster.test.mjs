@@ -24,6 +24,7 @@ assert.equal(hatErgebniszeile(teile('a: ok\n')), true, '„: ok“ zählt')
 assert.equal(hatErgebniszeile(teile('3 von 4')), true, '„N von M“ zählt, auch ohne Zeilenende')
 assert.equal(hatErgebniszeile(teile('3 v', 'on 4\n')), true, 'eine Zeile, die der Kanalpuffer mitten im Wort teilt, wird zusammengesetzt')
 assert.equal(hatErgebniszeile(teile('\u001b[31m✖ rot\u001b[0m\n')), true, 'Farbcode vor ✖ wird wie in bereinige entfernt')
+assert.equal(hatErgebniszeile(teile('x\n✖ rot nur in Zeile 2\n')), true, '✖ gilt am Anfang jeder Zeile, nicht nur der ersten')
 assert.equal(hatErgebniszeile(teile('a\r\n', '  ✓ b\n', 'c: ok\n')), true, 'eine passende Zeile unter nicht passenden genügt')
 assert.ok(ERGEBNIS_MUSTER.test('a: grün'), 'Muster kennt „: grün“')
 

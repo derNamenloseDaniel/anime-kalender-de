@@ -8,8 +8,8 @@
 
 export const ERGEBNIS_MUSTER = /(alles in Ordnung|Prüfungen grün|: (ok|grün)\b|\b\d+ von \d+\b|\b\d+ Fehler\b|\bFEHL\b|##\[error\]|^\s*[✖✕✗]|Process completed with exit code|(^|\]|\s)start-budget: )/
 
-/** Ohne Farbcodes, ohne Zeilenende: so sieht `bereinige` in tools/pr-kettenlog.mjs die Zeile. */
-const ohneFarbe = (z) => z.replace(/\r$/, '').replace(/\u001b\[[0-9;]*m/g, '')
+/** Ohne Farbcodes, wie `bereinige` in tools/pr-kettenlog.mjs die Zeile sieht (ein `\r` am Ende ändert kein Treffer des Musters). */
+const ohneFarbe = (z) => z.replace(/\u001b\[[0-9;]*m/g, '')
 
 /** Hat die gepufferte Ausgabe eines Auftrags (`[[kanal, text], …]`) mindestens eine Zeile, die der Kettenlog-Auszug übernimmt? */
 export function hatErgebniszeile(teile) {

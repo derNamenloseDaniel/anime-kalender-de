@@ -1,0 +1,11 @@
+[
+ { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "handNennt: anilistId zählt nicht (alte Fehlerzeile, PR 6582)", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "(?:title_?id|anilistid|id|kennung)", "ersetze": "(?:title_?id|id|kennung)" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "handNennt: tmdbId zählt auch", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "(?:title_?id|anilistid|id|kennung)", "ersetze": "(?:title_?id|anilistid|tmdb_?id|id|kennung)" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "genannteKennungen: Titel-Nummer wird nie gelesen (alte Fehlerzeile)", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "text.matchAll(TITEL_NUMMER)", "ersetze": "[]" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "genannteKennungen: Mindestlänge 5 auf 4", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "const MIN_ZIFFERN_TITEL = 5", "ersetze": "const MIN_ZIFFERN_TITEL = 4" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "genannteKennungen: Mindestlänge 5 auf 6", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "const MIN_ZIFFERN_TITEL = 5", "ersetze": "const MIN_ZIFFERN_TITEL = 6" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "genannteKennungen: Titel auch als Wortteil (Untertitel)", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "(?<![\\p{L}\\p{N}-])Titel\\s+#?", "ersetze": "Titel\\s+#?" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "genannteKennungen: Ziffernende nicht geprüft", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "(\\d{${MIN_ZIFFERN_TITEL},})(?!\\d)", "ersetze": "(\\d{${MIN_ZIFFERN_TITEL}})" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] },
+ { "name": "genannteKennungen: Raute vor der Nummer nicht erlaubt", "aenderungen": [{ "datei": "tools/pr-datenbilanz-erklaeren.mjs", "suche": "Titel\\s+#?(", "ersetze": "Titel\\s+(" }], "tests": ["node tools/pr-datenbilanz-einzel.test.mjs"] }
+]

@@ -258,6 +258,39 @@ gleich(
   [{ nr: 1, dt: 'Eins' }],
 )
 
+// Erste Datenzeile ohne `|-` hinter dem Kopf (N-238; erfundener Wikitext)
+gleich(
+  'Tabelle: erste Datenzeile ohne |- hinter dem !-Kopf zählt mit',
+  folgenAusTabellen(['{| class="wikitable"', '! Nr.', '! Deutscher Titel', '|1', '|Titel A', '|-', '|2', '|Titel B', '|}'].join('\n')),
+  [{ nr: 1, dt: 'Titel A' }, { nr: 2, dt: 'Titel B' }],
+)
+gleich(
+  'Tabelle: mit |- hinter dem Kopf bleiben es dieselben zwei Folgen',
+  folgenAusTabellen(['{| class="wikitable"', '! Nr.', '! Deutscher Titel', '|-', '|1', '|Titel A', '|-', '|2', '|Titel B', '|}'].join('\n')),
+  [{ nr: 1, dt: 'Titel A' }, { nr: 2, dt: 'Titel B' }],
+)
+gleich(
+  'Tabelle: Überschrift |+ vor dem Kopf und erste Datenzeile ohne |-',
+  folgenAusTabellen(['{| class="wikitable"', '|+ Staffel 1', '! Nr. !! Deutscher Titel', '|1', '|Titel A', '|}'].join('\n')),
+  [{ nr: 1, dt: 'Titel A' }],
+)
+gleich(
+  'Tabelle: Kopf mit |-Zellen (Super-Wings-Stil) ohne Datenzeile liefert keine Scheinfolge',
+  folgenAusTabellen(['{| class="wikitable"', "|'''Folge'''", "|'''deutscher Titel'''", "|'''Laufnummer'''", '|}'].join('\n')),
+  [],
+)
+gleich(
+  'Tabelle: Kopf mit |-Zellen ohne Laufnummer-Spalte liefert keine Scheinfolge',
+  folgenAusTabellen(['{| class="wikitable"', "|'''Folge'''", "|'''deutscher Titel'''", '|}'].join('\n')),
+  [],
+)
+gleich(
+  'Tabelle: Kopf mit |-Zellen (Super-Wings-Stil) und |- danach liest nur die Datenzeilen',
+  folgenAusTabellen(['{| class="wikitable"', "|'''Folge'''", "|'''deutscher Titel'''", "|'''Laufnummer'''", '|-', '|1', '|Titel A', '|7', '|}'].join('\n')),
+  [{ nr: 7, st: 1, dt: 'Titel A' }],
+)
+gleich('Tabelle: nur !-Kopf, keine Daten, keine Folge', folgenAusTabellen(['{| class="wikitable"', '! Nr. !! Deutscher Titel', '|}'].join('\n')), [])
+
 if (fehler.length) {
   console.error(`✖ ${fehler.length} Fehler:\n${fehler.map((f) => `  - ${f}`).join('\n')}`)
   process.exit(1)

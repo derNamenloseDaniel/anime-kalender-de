@@ -23,7 +23,7 @@ import { ergebnisseZu, katalogLaden, releasesLaden } from './lib/aussagen-abglei
 import { parseFeed } from './lib/feed.ts'
 import type { Aussage } from './lib/aussagen.ts'
 import {
-  STAND_DATEI, VORSCHLAG_DATEI, aussagenAusArtikel, beschneide, verworfenZeile, vorschlagsdatei, fuehreZusammen, inPause, leseAb, pauseBis, robotsErlaubt, schreibeNurVorschlag, wachezeile,
+  STAND_DATEI, VORSCHLAG_DATEI, aussagenAusArtikel, beschneide, frischeDiscTvAuf, verworfenZeile, vorschlagsdatei, fuehreZusammen, inPause, leseAb, pauseBis, robotsErlaubt, schreibeNurVorschlag, wachezeile,
   type Stand, type Vorschlag,
 } from './lib/sammelartikel-lauf.ts'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
@@ -172,11 +172,12 @@ async function main(): Promise<void> {
     }
 
     const { katalog, titel } = katalogLaden()
-    const ergebnisse = ergebnisseZu(gelesen.aussagen, katalog, titel, releasesLaden())
+    const releases = releasesLaden()
+    const ergebnisse = ergebnisseZu(gelesen.aussagen, katalog, titel, releases)
     const datei = readJson<{ format?: number; aussagen?: Vorschlag[] }>(VORSCHLAG_DATEI, {})
     const alt = datei.format === FORMAT ? datei.aussagen ?? [] : [] // die PoC-Fassung (ohne format) war eine Wegwerfausgabe
     const z = fuehreZusammen(alt, ergebnisse, heute)
-    const liste = beschneide(z.liste, heute)
+    const liste = frischeDiscTvAuf(beschneide(z.liste, heute), releases)
     log(`${gelesen.artikel} Artikel gelesen, ${gelesen.sammel} Sammelartikel, ${gelesen.aussagen.length} Aussagen: ${z.neu.length} neu, ${z.geaendert.length} geändert`)
     for (const v of [...z.neu, ...z.geaendert].filter((v) => v.offenOderUnklar)) {
       const e = v.ergebnis

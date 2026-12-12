@@ -39,7 +39,7 @@ const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
 const LISTE = 'tools/check-logic-liste.txt'
 const GRUND = /uhr-echt:\s*[^\s*/]/
 const GRUND_LAUFZEIT = /laufzeit-echt:\s*[^\s*/]/
-const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026; erlaubtLaufzeit (performance.now/process.hrtime) Grundstand 10.12.2026.'
+const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026; erlaubtLaufzeit (performance.now/process.hrtime) Grundstand 10.12.2026; erlaubtPipeline (Uhr-Vorgabe ohne Argument in pipeline/) Grundstand 12.12.2026.'
 
 /** Getrackte Testdateien plus die Einträge der check:logic-Liste (relative Pfade mit `/`). */
 function testdateien(quelle) {
@@ -334,12 +334,13 @@ export function main() {
   const indirekt = fundstellenIndirekt(quelle)
   const vorgabe = fundstellenVorgabe(quelle)
   const laufzeit = fundstellenLaufzeit(quelle)
+  const pipeline = fundstellenPipeline(quelle)
   if (process.argv.includes('--liste')) {
-    console.log([...funde, ...indirekt, ...vorgabe, ...laufzeit].join('\n'))
+    console.log([...funde, ...indirekt, ...vorgabe, ...laufzeit, ...pipeline].join('\n'))
     return 0
   }
   let grenzen = JSON.parse(readFileSync(grenzDatei, 'utf8'))
-  if (!['erlaubt', 'erlaubtIndirekt', 'erlaubtVorgabe', 'erlaubtLaufzeit'].every((feld) => zahlDa(grenzen, feld))) return 1
+  if (!['erlaubt', 'erlaubtIndirekt', 'erlaubtVorgabe', 'erlaubtLaufzeit', 'erlaubtPipeline'].every((feld) => zahlDa(grenzen, feld))) return 1
   // Bei Basis zug gilt je Zahl das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
   grenzen = wirksamOderNull(grenzen, grenzDatei, { cwd: WURZEL })
   if (!grenzen) return 1
@@ -347,17 +348,80 @@ export function main() {
   if (indirekt.length > grenzen.erlaubtIndirekt) return zuVielIndirekt(indirekt, grenzen.erlaubtIndirekt)
   if (vorgabe.length > grenzen.erlaubtVorgabe) return zuVielVorgabe(vorgabe, grenzen.erlaubtVorgabe)
   if (laufzeit.length > grenzen.erlaubtLaufzeit) return zuVielLaufzeit(laufzeit, grenzen.erlaubtLaufzeit)
+  if (pipeline.length > grenzen.erlaubtPipeline) return zuVielPipeline(pipeline, grenzen.erlaubtPipeline)
   if (process.argv.includes('--festschreiben')) {
-    const neu = { _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length, erlaubtVorgabe: vorgabe.length, erlaubtLaufzeit: laufzeit.length }
+    const neu = { _hinweis: HINWEIS, erlaubt: funde.length, erlaubtIndirekt: indirekt.length, erlaubtVorgabe: vorgabe.length, erlaubtLaufzeit: laufzeit.length, erlaubtPipeline: pipeline.length }
     writeFileSync(grenzDatei, JSON.stringify(neu, null, 2) + '\n')
-    console.log(`Grenze auf ${funde.length}, indirekt ${indirekt.length}, Vorgabe ${vorgabe.length} und Laufzeit ${laufzeit.length} gesetzt.`)
+    console.log(`Grenze auf ${funde.length}, indirekt ${indirekt.length}, Vorgabe ${vorgabe.length}, Laufzeit ${laufzeit.length} und Pipeline ${pipeline.length} gesetzt.`)
     return 0
   }
   console.log(`Uhr in Tests in Ordnung: ${funde.length} Vorkommen, höchstens ${grenzen.erlaubt} erlaubt.`)
   console.log(`Uhr über shared/time.ts in Ordnung: ${indirekt.length} Vorkommen, höchstens ${grenzen.erlaubtIndirekt} erlaubt.`)
   console.log(`Uhr-Vorgabe ohne Argument in Ordnung: ${vorgabe.length} Vorkommen, höchstens ${grenzen.erlaubtVorgabe} erlaubt.`)
   console.log(`Laufzeitmessung in Tests in Ordnung: ${laufzeit.length} Vorkommen, höchstens ${grenzen.erlaubtLaufzeit} erlaubt.`)
+  console.log(`Uhr-Vorgabe ohne Argument in pipeline/ in Ordnung: ${pipeline.length} Vorkommen, höchstens ${grenzen.erlaubtPipeline} erlaubt.`)
   return 0
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main())
+
+/*
+ * Uhr-Vorgabe in der Pipeline (12.12.2026, PR 6583): Eine exportierte Funktion aus web/src/ oder shared/ mit Uhr-Vorgabe (`jetzt = new Date()`),
+ * die pipeline/ (Bau, Prüfungen) ohne dieses Argument ruft, liest die echte Uhr; eine Prüfung mit festem Datum wird dann am Kalendertag rot
+ * (11.12.2026: jeder PR rot, zweimal derselbe Fehler: Folgen-Angabe, Prime-Kanal). Grenze `erlaubtPipeline`: Aufrufe in Quellen unter pipeline/, die
+ * keine Testdatei sind (Prüfungen aus der check:logic-Liste zählt `erlaubtVorgabe` schon). Namensbasiert wie dort (kein Typchecker); Ausnahme `uhr-echt: Grund`.
+ * Nur Definitionen mit `export` direkt an der Funktion bzw. Variable; `export { f }`-Listen und Optionen-Objekte sind nicht erfasst.
+ * Hier am Dateiende (nur Funktionsdeklarationen), damit die Zeilenanker der Mutationslisten oben nicht wandern.
+ */
+
+/** Hat die Anweisung einen `export`-Modifizierer? */
+function istExportiert(anweisung) {
+  return ts.canHaveModifiers(anweisung) && (ts.getModifiers(anweisung) ?? []).some((m) => m.kind === ts.SyntaxKind.ExportKeyword)
+}
+
+/** Namen der Funktionen auf oberster Ebene mit `export` und einem Parameter mit Uhr-Vorgabe (`function f(x, jetzt = new Date())`, `export const f = (jetzt = Date.now()) => …`). */
+export function exportierteUhrVorgaben(pfad, text) {
+  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const mitUhr = (fn) => fn.parameters.some((p) => p.initializer !== undefined && istUhrWert(p.initializer))
+  const namen = []
+  for (const a of sf.statements) {
+    if (!istExportiert(a)) continue
+    if (ts.isFunctionDeclaration(a) && a.name && a.body && mitUhr(a)) namen.push(a.name.text)
+    if (!ts.isVariableStatement(a)) continue
+    for (const d of a.declarationList.declarations) {
+      const wert = d.initializer && auspacken(d.initializer)
+      if (ts.isIdentifier(d.name) && wert && (ts.isArrowFunction(wert) || ts.isFunctionExpression(wert)) && mitUhr(wert)) namen.push(d.name.text)
+    }
+  }
+  return namen
+}
+
+/** Die Uhr-Vorgaben des Bestands (`vorgabenImBestand`), eingeschränkt auf Namen, die web/src/ oder shared/ mit `export` und Uhr-Vorgabe anbieten. */
+export function pipelineVorgaben(quelle, tests) {
+  const alle = vorgabenImBestand(quelle, tests)
+  const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
+  const angeboten = new Set()
+  for (const p of git) {
+    if (!/^(web\/src|shared)\//.test(p) || !QUELLNAME.test(p) || tests.includes(p) || TESTNAME.test(p)) continue
+    for (const name of exportierteUhrVorgaben(p, readFileSync(join(quelle, p), 'utf8'))) angeboten.add(name)
+  }
+  return new Map([...alle].filter(([name]) => angeboten.has(name)))
+}
+
+/** Aufrufe in Nicht-Test-Quellen unter pipeline/, die das Uhr-Argument einer solchen Funktion weglassen (`pfad:zeile`). */
+export function fundstellenPipeline(quelle) {
+  const tests = testdateien(quelle)
+  const vorgaben = pipelineVorgaben(quelle, tests)
+  const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
+  const quellen = git.filter((p) => /^pipeline\//.test(p) && QUELLNAME.test(p) && !tests.includes(p) && !TESTNAME.test(p))
+  return quellen.flatMap((p) => stellenOhneUhrArgument(p, readFileSync(join(quelle, p), 'utf8'), vorgaben))
+}
+
+function zuVielPipeline(funde, erlaubt) {
+  console.error(
+    `✖ Aufrufe aus pipeline/, die das Uhr-Argument einer Funktion mit Uhr-Vorgabe aus web/src/ oder shared/ weglassen: ${funde.length} statt höchstens ${erlaubt}.\n` +
+      'Die Funktion liest dann die echte Uhr; eine Prüfung mit festem Datum wird am Kalendertag rot (11.12.2026, PR 6583). Reiche die Uhr hinein (Parameter, `berlinToUtc(heute, …)`),\n' +
+      'bewusst steht „uhr-echt: Grund“ als Kommentar in der Zeile. Fundstellen: node tools/uhr-in-tests.mjs --liste. Die Grenze wird nicht angehoben.',
+  )
+  return 1
+}

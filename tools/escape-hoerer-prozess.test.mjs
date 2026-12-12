@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path'
 const WURZEL = resolve(import.meta.dirname, '..')
 const TSX = join(WURZEL, 'node_modules', 'tsx', 'dist', 'cli.mjs')
 const ROH = "document.addEventListener('keydown', (e) => e.key === 'Escape' && zu())\n"
+const EV_HOERER = "document.addEventListener(EV, (e) => e.key === 'Escape' && zu())\n"
 const SAUBER = 'useEscape(true, () => zu())\n'
 
 function baue(dateien) {
@@ -29,6 +30,11 @@ const baeume = {
   roh: baue({ [helfer]: ROH, 'web/src/components/a.tsx': ROH }),
   ohneHelfer: baue({ 'web/src/components/a.tsx': SAUBER }),
   ausnahmen: baue({ [helfer]: ROH, 'web/src/App.tsx': ROH, 'web/src/lib/use-einrollen.ts': ROH, 'web/src/lib/start-daten.ts': ROH, 'web/src/lib/idSet.ts': ROH }),
+  keinHoerer: baue({ [helfer]: SAUBER, 'web/src/components/a.tsx': SAUBER }),
+  zweiHoerer: baue({ [helfer]: ROH + ROH, 'web/src/components/a.tsx': SAUBER }),
+  // Zwei Dateien mit gleichem Konstantennamen, Taste einmal vorn, einmal hinten: die Reihenfolge der Verzeichnisliste ist egal.
+  konstanteAB: baue({ [helfer]: ROH, 'web/src/components/a.tsx': "const EV = 'keydown'\n", 'web/src/components/b.tsx': "const EV = 'click'\n", 'web/src/components/c.tsx': EV_HOERER }),
+  konstanteBA: baue({ [helfer]: ROH, 'web/src/components/a.tsx': "const EV = 'click'\n", 'web/src/components/b.tsx': "const EV = 'keydown'\n", 'web/src/components/c.tsx': EV_HOERER }),
   ausnahmeLeer: baue({ [helfer]: ROH, 'web/src/App.tsx': SAUBER, 'web/src/lib/use-einrollen.ts': ROH, 'web/src/lib/start-daten.ts': ROH, 'web/src/lib/idSet.ts': ROH }),
 }
 try {
@@ -45,6 +51,16 @@ try {
   const e = fahre(baeume.ausnahmeLeer)
   assert.equal(e.status, 1, e.stdout)
   assert.match(e.stderr, /web\/src\/App\.tsx: steht in der Ausnahmeliste, hat aber keinen Tastenhörer mehr/)
+  for (const [name, n] of [['keinHoerer', 0], ['zweiHoerer', 2]]) {
+    const h = fahre(baeume[name])
+    assert.equal(h.status, 1, `${name}: ${h.stdout}`)
+    assert.match(h.stderr, new RegExp(`web/src/lib/escape\\.ts: ${n} Tastenhörer statt genau einem`))
+  }
+  for (const name of ['konstanteAB', 'konstanteBA']) {
+    const k = fahre(baeume[name])
+    assert.equal(k.status, 1, `${name}: ${k.stdout}`)
+    assert.match(k.stderr, /web\/src\/components\/c\.tsx:1 roher Tastenhörer/, name)
+  }
   const c = fahre(baeume.ohneHelfer)
   assert.equal(c.status, 1, c.stdout)
   assert.match(c.stderr, /web\/src\/lib\/escape\.ts fehlt/)

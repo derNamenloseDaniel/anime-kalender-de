@@ -20,23 +20,36 @@ const npx = path.join(ordner, 'npx')
 writeFileSync(npx, '#!/bin/sh\necho "$*" >> "$LH_AUFRUFE"\nif [ -n "$LH_SCHEITERN" ]; then echo "kaputt" >&2; exit 3; fi\ncat "$LH_BERICHT"\n')
 chmodSync(npx, 0o755)
 
-const bericht = (lcp, cache = false, daten = false) => ({
+// LCP-Element und frühe Abrufe (N-236): `bild` = Banner als CSS-Hintergrund mit großem Abruf, `text` = Absatz ohne eigenen Abruf, sonst fehlt das Audit ganz.
+const LCP_AUDITS = {
+  bild: {
+    'largest-contentful-paint-element': { details: { items: [{ type: 'table', items: [{ node: { selector: 'div.detail-banner', nodeLabel: 'Banner', snippet: '<div class="detail-banner">' } }] }] } },
+    extra: [{ url: 'http://x/img/w1280/banner.jpg?v=3#a', transferSize: 205000, networkRequestTime: 40, networkEndTime: 312.6, resourceSize: 205000 }, { url: 'http://x/spaet.js', transferSize: 900000, networkRequestTime: 401, networkEndTime: 450, resourceSize: 900000 }],
+  },
+  text: {
+    'largest-contentful-paint-element': { details: { items: [{ type: 'table', items: [{ node: { nodeLabel: 'Beschreibung des Titels' } }] }] } },
+    extra: [],
+  },
+}
+
+const bericht = (lcp, cache = false, daten = false, element) => ({
   audits: {
+    ...(element ? { 'largest-contentful-paint-element': LCP_AUDITS[element]['largest-contentful-paint-element'] } : {}),
     'largest-contentful-paint': { numericValue: lcp },
     'cumulative-layout-shift': { numericValue: 0.001 },
     'total-blocking-time': { numericValue: 50 },
     'total-byte-weight': { numericValue: 600000 },
     metrics: { details: { items: [{ observedLargestContentfulPaint: 400 }] } },
-    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }, ...(daten ? [{ url: 'http://x/data/titles.json?v=abc', transferSize: 800000, networkRequestTime: 30, resourceSize: 4000000 }, { url: 'http://x/data/meta.json?v=abc', transferSize: 700, networkRequestTime: 30, resourceSize: 900 }] : [])] } },
+    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }, ...(daten ? [{ url: 'http://x/data/titles.json?v=abc', transferSize: 800000, networkRequestTime: 30, resourceSize: 4000000 }, { url: 'http://x/data/meta.json?v=abc', transferSize: 700, networkRequestTime: 30, resourceSize: 900 }] : []), ...(element ? LCP_AUDITS[element].extra : [])] } },
   },
   categories: { performance: { score: 0.99 }, accessibility: { score: 1 }, 'best-practices': { score: 1 }, seo: { score: 1 } },
   environment: { benchmarkIndex: 2000 },
 })
 
 /** Ein Lauf des Skripts; `wurzel` ist ein Wegwerf-Repo mit Kopie der Werkzeuge (Ratsche liest `HEAD^1` dort), `pr` setzt das PR-Ereignis. */
-function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false } = {}) {
+function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
-  writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten)))
+  writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten, element)))
   const env = { ...process.env, PATH: `${ordner}${path.delimiter}${process.env.PATH}`, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
   delete env.GITHUB_EVENT_NAME
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
@@ -99,6 +112,17 @@ try {
   assert.deepEqual(Object.keys(dj.daten), Object.keys(SEITEN), 'jede Seite hat ihr Protokoll')
   assert.match(mitDaten.stdout, /Datenbank Lauf 1 data\/: 2 Anfragen\n  data\/titles\.json: 800000 B\n  data\/meta\.json: 700 B\n/, 'Protokoll: Kopf, dann je Datei eine Zeile')
 
+  // LCP-Element und frühe Abrufe (N-236): Bild-Banner, Text-Absatz, Bericht ohne Element; nur Ausgabe, das Urteil bleibt (Exit 0).
+  assert.deepEqual(json.ursache.Titel[1], { abrufe: [{ url: 'http://x/gross.json', bytes: 500000 }, { url: 'http://x/klein.js', bytes: 5 }] }, 'ohne Element-Audit: Element fehlt (kein Schlüssel), Abrufe bis LCP aus network-requests')
+  assert.match(gut.stdout, /Titel Lauf 2 LCP-Element: nicht im Bericht\nTitel Lauf 2 größte Abrufe bis LCP: 2\n  http:\/\/x\/gross\.json: 500000 B, Ende –\n/, 'Protokoll ohne Element')
+  const bild = lauf('bild', 900, { element: 'bild' })
+  assert.equal(bild.status, 0, 'LCP-Ausgabe ändert das Urteil nicht')
+  assert.deepEqual(JSON.parse(readFileSync(bild.ausgabe, 'utf8')).ursache.Datenbank[0], { element: 'div.detail-banner', abrufe: [{ url: 'http://x/gross.json', bytes: 500000 }, { url: 'http://x/img/w1280/banner.jpg', bytes: 205000, endeMs: 313 }, { url: 'http://x/klein.js', bytes: 5 }] }, 'Bild: Selektor, Abruf ohne Abfrage/Fragment, Ende gerundet, Abruf nach dem LCP (401 ms) fehlt')
+  assert.match(bild.stdout, /Kalender Lauf 1 LCP-Element: div\.detail-banner\nKalender Lauf 1 größte Abrufe bis LCP: 3\n  http:\/\/x\/gross\.json: 500000 B, Ende –\n  http:\/\/x\/img\/w1280\/banner\.jpg: 205000 B, Ende 313 ms\n  http:\/\/x\/klein\.js: 5 B, Ende –\n/, 'Protokoll: Selektor, Abrufe nach Bytes mit Ende')
+  assert.doesNotMatch(bild.stdout, /spaet\.js/, 'Abruf nach dem LCP steht nicht im Protokoll')
+  const text = lauf('text', 900, { element: 'text' })
+  assert.match(text.stdout, /Titel Lauf 2 LCP-Element: Beschreibung des Titels\n/, 'Text: ohne Selektor gilt die Knotenbeschreibung')
+
   const rot = lauf('rot', 30000)
   assert.equal(rot.status, 1, 'LCP über der Grenze: Exit 1')
   assert.match(rot.stdout, /✖ Kalender: lcp 30000 > 2500/, 'Verstoß benannt')
@@ -133,4 +157,4 @@ try {
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }
-console.log('lighthouse-messen: 31 Zusicherungen ✓')
+console.log('lighthouse-messen: 38 Zusicherungen ✓')

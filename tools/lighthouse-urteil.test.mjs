@@ -1,7 +1,7 @@
 /** Test des Lighthouse-Urteils (`lighthouse-urteil.mjs`): Kennzahlen aus dem Bericht, Median, Grenzen in beide Richtungen, Ratsche samt Ausnahmeweg `LOCKERUNGEN`. */
 import assert from 'node:assert/strict'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
-import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, mediane, tabelle, verstoesse } from './lighthouse-urteil.mjs'
+import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpElement, lcpUrsache, fruehAnfragen, mediane, tabelle, ursacheZeilen, verstoesse } from './lighthouse-urteil.mjs'
 
 const bericht = {
   audits: { 'largest-contentful-paint': { numericValue: 923.4 }, 'cumulative-layout-shift': { numericValue: 0.00123 }, 'total-blocking-time': { numericValue: 93.2 }, 'total-byte-weight': { numericValue: 198145 } },
@@ -149,4 +149,47 @@ assert.deepEqual(datenAnfragen(hinten), [{ pfad: 'data/ohne-synchro.json', bytes
 assert.equal(datenZeilen('Kalender', 1, datenAnfragen(kalender)), 'Kalender Lauf 1 data/: 3 Anfragen\n  data/titles-core.json: 235010 B\n  data/releases.json: 130384 B\n  data/meta.json: 700 B', 'Protokollzeilen Kalender')
 assert.equal(datenZeilen('Datenbank', 2, datenAnfragen(datenbank)), 'Datenbank Lauf 2 data/: 3 Anfragen\n  data/ohne-synchro.json: 1790000 B\n  data/serien/a.json: 50 B\n  data/titles.json: 0 B', 'Protokollzeilen Datenbank')
 assert.equal(datenZeilen('Titel', 3, []), 'Titel Lauf 3 data/: keine Anfrage', 'ohne Anfrage unter data/ steht das im Protokoll')
+
+// LCP-Element und frühe Abrufe (N-236). Rollen mit je zwei Gliedern: Bild-LCP (Banner als Hintergrund), Text-LCP, Bericht ohne Element-Audit.
+const mitElement = (knoten, observed, abrufe) => ({
+  audits: {
+    'largest-contentful-paint-element': { details: { items: [{ type: 'table', items: [{ node: knoten }] }, { type: 'table', items: [{ phase: 'TTFB' }] }] } },
+    metrics: { details: { items: [{ observedLargestContentfulPaint: observed }] } },
+    'network-requests': { details: { items: abrufe.map(([url, networkRequestTime, networkEndTime, transferSize]) => ({ url, networkRequestTime, networkEndTime, transferSize })) } },
+  },
+})
+const bildA = mitElement({ selector: 'div.detail-banner', nodeLabel: 'x' }, 9000, [['https://h/img/w1280/a.jpg?v=1', 500, 8800.4, 205000], ['https://h/index.js', 100, 900, 140000], ['https://h/spaet.jpg', 9001, 9500, 999999]])
+const bildB = mitElement({ selector: 'img.poster' }, 700, [['https://h/p.webp#x', 90, 650.5, 30000]])
+const textA = mitElement({ nodeLabel: 'Beschreibung' }, 1200, [['https://h/titles.json?v=2', 300, 1100, 765000]])
+const textB = mitElement({ selector: '', nodeLabel: 'Überschrift' }, 800, [])
+const ohneA = { audits: { 'network-requests': { details: { items: [{ url: 'https://h/a.js', transferSize: 10, networkRequestTime: 5, networkEndTime: 20 }] } } } }
+const ohneB = bericht
+assert.equal(lcpElement(bildA), 'div.detail-banner', 'Bild A: Selektor vor Beschreibung')
+assert.equal(lcpElement(bildB), 'img.poster', 'Bild B: Selektor')
+assert.equal(lcpElement(textA), 'Beschreibung', 'Text A: ohne Selektor die Knotenbeschreibung')
+assert.equal(lcpElement(textB), 'Überschrift', 'Text B: leerer Selektor gilt als fehlend')
+assert.equal(lcpElement(mitElement({ selector: '', nodeLabel: '' }, 1, [])), undefined, 'Selektor und Beschreibung leer: kein Element')
+assert.equal(lcpElement(ohneA), undefined, 'ohne Element-Audit: nichts erfunden (A)')
+assert.equal(lcpElement(ohneB), undefined, 'ohne Element-Audit: nichts erfunden (B)')
+assert.equal(lcpElement({ audits: { 'largest-contentful-paint-element': { details: { items: [{ node: { selector: 'p.flach' } }] } } } }), 'p.flach', 'flache Form älterer Berichte')
+assert.deepEqual(fruehAnfragen(bildA), [{ url: 'https://h/img/w1280/a.jpg', bytes: 205000, endeMs: 8800 }, { url: 'https://h/index.js', bytes: 140000, endeMs: 900 }], 'Bild A: Bytes absteigend, Abfrage weg, Ende gerundet, Abruf nach dem LCP fehlt')
+assert.deepEqual(fruehAnfragen(bildB), [{ url: 'https://h/p.webp', bytes: 30000, endeMs: 651 }], 'Bild B: Fragment weg, Ende 650,5 → 651')
+assert.deepEqual(fruehAnfragen(textA), [{ url: 'https://h/titles.json', bytes: 765000, endeMs: 1100 }], 'Text A: titles.json als größter Abruf')
+assert.deepEqual(fruehAnfragen(textB), [], 'Text B: keine Abrufe')
+assert.deepEqual(fruehAnfragen(ohneA), [{ url: 'https://h/a.js', bytes: 10, endeMs: 20 }], 'ohne observed: alle Abrufe zählen')
+assert.deepEqual(fruehAnfragen(ohneB), [], 'ohne Anfrageliste: leer')
+const grenzeLcp = (rt) => mitElement({ selector: 'x' }, 600, [['https://h/a', rt, 700, 1]])
+assert.equal(fruehAnfragen(grenzeLcp(600)).length, 1, 'Abruf genau zum LCP-Zeitpunkt zählt als davor')
+assert.equal(fruehAnfragen(grenzeLcp(601)).length, 0, 'Abruf eine ms nach dem LCP zählt nicht')
+assert.equal(fruehAnfragen(mitElement({ selector: 'x' }, 600.4, [['https://h/a', 600, 700, 1]])).length, 1, 'LCP gerundet wie in gemessenerLcp (600,4 → 600): Abruf bei 600 zählt als davor')
+assert.equal(fruehAnfragen(mitElement({ selector: 'x' }, 600.4, [['https://h/a', 600.4, 700, 1]])).length, 0, 'Abruf bei 600,4 liegt nach dem gerundeten LCP 600')
+assert.deepEqual(fruehAnfragen(mitElement({ selector: 'x' }, 600, [['https://h/a', 1, undefined, 7], ['https://h/b', 1, 5, undefined]])), [{ url: 'https://h/a', bytes: 7, endeMs: undefined }], 'Ende fehlt: Lücke, Abruf ohne Größe fehlt')
+const sechs = mitElement({ selector: 'x' }, 9999, Array.from({ length: 7 }, (_, n) => [`https://h/f${n}`, 1, 2, 100 + n]))
+assert.deepEqual(fruehAnfragen(sechs).map((a) => a.bytes), [106, 105, 104, 103, 102], 'höchstens fünf, die größten')
+assert.equal(fruehAnfragen(sechs, 2).length, 2, 'Anzahl einstellbar')
+assert.deepEqual(lcpUrsache(bildB), { element: 'img.poster', abrufe: [{ url: 'https://h/p.webp', bytes: 30000, endeMs: 651 }] }, 'lcpUrsache bündelt Element und Abrufe')
+assert.equal(ursacheZeilen('Titel', 1, lcpUrsache(bildA)), 'Titel Lauf 1 LCP-Element: div.detail-banner\nTitel Lauf 1 größte Abrufe bis LCP: 2\n  https://h/img/w1280/a.jpg: 205000 B, Ende 8800 ms\n  https://h/index.js: 140000 B, Ende 900 ms', 'Zeilen Bild')
+assert.equal(ursacheZeilen('Datenbank', 2, lcpUrsache(textB)), 'Datenbank Lauf 2 LCP-Element: Überschrift\nDatenbank Lauf 2 größte Abrufe bis LCP: keine', 'Zeilen Text ohne Abrufe')
+assert.equal(ursacheZeilen('Kalender', 3, lcpUrsache(ohneB)), 'Kalender Lauf 3 LCP-Element: nicht im Bericht\nKalender Lauf 3 größte Abrufe bis LCP: keine', 'Zeilen ohne Element')
+assert.match(ursacheZeilen('Kalender', 3, { element: 'x', abrufe: [{ url: 'u', bytes: 1, endeMs: undefined }] }), /u: 1 B, Ende –$/, 'fehlendes Ende als Strich')
 console.log('lighthouse-urteil ✓')

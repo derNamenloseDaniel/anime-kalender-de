@@ -158,3 +158,29 @@ export async function heapNachGc(seite, cdp) {
   await cdp.send('HeapProfiler.collectGarbage')
   return (await cdp.send('Runtime.getHeapUsage')).usedSize
 }
+
+/** Ein graues Pixel: Antwort für abgefangene Bildabrufe fremder Hosts (Cover), die Seite zeichnet damit weiter. */
+const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64')
+
+/**
+ * Fängt jede Anfrage an einen Fremdhost ab (alles außer `BASIS`, z. B. image.tmdb.org, s4.anilist.co): Bilder bekommen ein Pixel, der Rest
+ * wird abgebrochen, nie ins Netz (N-84: der Proxy blockte je Lauf rund 20 Abrufe, das Messergebnis hing am Netz). Jede abgefangene Anfrage
+ * trägt ihren Host in `fremd` ein, kein stiller Verwurf; Anfragen an `BASIS` gehen mit `fallback` an die Auslieferung aus dem Build.
+ * Mehrere Kontexte teilen sich eine Liste.
+ */
+export async function fremdhostsAbfangen(ctx, fremd = []) {
+  await ctx.route(/^https?:\/\//, async (route) => {
+    const url = new URL(route.request().url())
+    if (`${url.origin}/` === BASIS) return route.fallback()
+    fremd.push(url.host)
+    if (route.request().resourceType() === 'image') return route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1X1 })
+    return route.abort()
+  })
+  return fremd
+}
+
+/** Meldungszeile über die abgefangenen Fremdhost-Anfragen (nur Auskunft, kein Fehler: Cover fehlen im Build immer). */
+export function fremdUrteil(fremd) {
+  const hosts = [...new Set(fremd)].slice(0, 5).join(', ')
+  return { zeile: `Fremdhosts abgefangen (nicht ins Netz): ${fremd.length}${hosts ? ` (${hosts})` : ''}` }
+}

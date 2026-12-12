@@ -1,5 +1,5 @@
 import { type WatchLink, type Title } from '../../shared/types.ts'
-import { providerName } from '../../shared/mappings.ts'
+import { providerName } from '../../shared/mappings-anbieter.ts'
 import { log } from '../lib/util.ts'
 import { type AnisearchEintrag } from './01-quellen.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'

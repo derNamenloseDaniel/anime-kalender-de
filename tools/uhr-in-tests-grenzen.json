@@ -1,7 +1,9 @@
 {
-  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026; erlaubtLaufzeit (performance.now/process.hrtime) Grundstand 10.12.2026.",
+  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 19.10.2026; erlaubtIndirekt (todayIso()/nowHhMm()) Grundstand 01.12.2026; erlaubtVorgabe (Uhr-Vorgabe ohne Argument) Grundstand 02.12.2026; erlaubtLaufzeit (performance.now/process.hrtime) Grundstand 10.12.2026; erlaubtPipeline (Uhr-Vorgabe ohne Argument in pipeline/) Grundstand 12.12.2026; erlaubtIntern (Funktion mit Uhr im Rumpf aus pipeline/ gerufen) Grundstand 12.12.2026.",
   "erlaubt": 58,
   "erlaubtIndirekt": 46,
   "erlaubtVorgabe": 0,
-  "erlaubtLaufzeit": 31
+  "erlaubtLaufzeit": 31,
+  "erlaubtPipeline": 2,
+  "erlaubtIntern": 6
 }

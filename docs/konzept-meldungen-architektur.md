@@ -132,7 +132,7 @@ und Folge (65 %)**, 1.303 nur Titel, 390 offen, 153 ohne Kandidat, 2 strittig. S
 B0CK66ZZ8G (Meldung „Food Wars!", keine Adresse im Bestand) verteilt sich 11 + 11 auf Third Plate und
 Totsuki Train, 2 offen; Schneeprinzessin B0FVLKDZQ5 12 von 13; Digimon Frontier (Suchauftrag) 42 von 50;
 Chibi Maruko-chan 52 von 52; Captain Tsubasa B0GXPFJJZK 12 auf 2018 (F25–52), 38 auf Junior Youth.
-Werkzeug für solche Stichproben: `tools/poc-urteil/stichprobe-adresse.ts <export> <adressteil> …`.
+Werkzeug für solche Stichproben: `tools/poc-urteil/stichprobe-adresse.ts <export> <adressteil> …` (gelöscht am 11.12.2026).
 
 **Dritter Schnitt: ein Name darf den Titel beginnen.** Die Meldung nennt „Hell Mode", der Bestand
 „Hell Mode: The Hardcore Gamer …"; „Das Dschungelbuch" gegen „Das Dschungelbuch: Die Serie"; bei
@@ -148,7 +148,7 @@ TMDB, oder Prime schneidet die Staffel anders. Das ist kein Zuordnungsfehler, so
 den Ankern — und sie entscheidet sich erst in Stufe 3, wo sich zeigt, ob eine Folge ohne Nummer die
 Anzeige überhaupt stört.
 
-**Stufe 3, Urteil je Folge (22.09.2026, `tools/poc-urteil/urteil-folge.ts`, schreibt nichts):** Quellen sind
+**Stufe 3, Urteil je Folge (22.09.2026, `tools/poc-urteil/urteil-folge.ts`, gelöscht am 11.12.2026, schrieb nichts):** Quellen sind
 die Rohfolgen über `data/folgen-zuordnung.json` und die Meldungen mit Folgennummer; je (Titel, Anbieter,
 Folge) gilt die jüngste, am selben Tag gemessen vor angenommen. Ergebnis: **3.356 Urteile je Folge**,
 verglichen mit `dubRanges` bzw. `dub` des heutigen Datensatzes — **2.794 gleich, 167 abweichend**, der
@@ -194,7 +194,7 @@ beschreibt den Auftrag, nicht die Folge. Die Zuordnung je Folge entscheidet übe
 Nummer gegen Folgenzahl), `titel_id` ist nur ein Kandidat. Widersprechen sich zwei Kandidaten ohne
 entscheidenden Anker, bleibt die Folge unzugeordnet (Szenario 11).
 
-**Stufe 2, dritter Schnitt (22.09.2026), je Plattform-Folge** (`tools/poc-urteil/zuordnung-folge.ts`,
+**Stufe 2, dritter Schnitt (22.09.2026), je Plattform-Folge** (`tools/poc-urteil/zuordnung-folge.ts`, gelöscht am 11.12.2026,
 schreibt nichts): Kandidaten = alle `titel_id` der Folge + Titel mit Weg zur Adresse + frühere Zuordnung
 (`prime-zugeordnet.json`, `dub-confirmed.yaml`); je Kandidat `ordneZu` gegen aniSearch- bzw. TMDB-Anker.
 Von 5.271 Folgen: **47 % eindeutig** (2.471), 28 % nur dem Titel zuzuordnen (1.478, ein Kandidat, kein
@@ -245,7 +245,7 @@ aber hinten anhängt — Dr. STONE: Ryusui (2022) vor New World (2023), Netflix 
 von Staffel 3. Ohne Folgentitel landet S3 F1 beim Special. Die Prüfliste der Erweiterung ordnet
 dieselbe Staffel richtig — zwei Zuordnungen, zwei Ergebnisse (Zweifel 9).
 
-**Stufe 3, erster Schnitt (22.09.2026), ein Urteil je Titel × Anbieter** (`tools/poc-urteil/urteil.mjs`,
+**Stufe 3, erster Schnitt (22.09.2026), ein Urteil je Titel × Anbieter** (`tools/poc-urteil/urteil.mjs`, gelöscht am 11.12.2026,
 höchstes Gewicht, dann jüngstes): 589 Urteile. Von 421 vergleichbaren stimmen 390 mit dem heutigen
 Datensatz überein; 31 widersprechen, alle in drei Mustern — (1) **Zeit**: eine ältere gemessene
 Beobachtung schlägt eine neuere (Kill Blue: Synchro kam später; Das Band der Unterwelt), (2)
@@ -392,7 +392,7 @@ einzeln prüfen · 6 Anzeigeregel oben · 7 Sperre gilt nur den eigenen Folgen �
 Gesamturteil · 9 neue Folge erbt nichts · 10 Störung ist keine Beobachtung · 11 unsicher Zuordenbares
 bleibt unzugeordnet, eigene Zuordnungsliste.
 
-**PoC nach dem neuen Modell, Ebene (a) (22.09.2026, `tools/poc-urteil/urteil-pill.mjs`):** Urteil je Pill
+**PoC nach dem neuen Modell, Ebene (a) (22.09.2026, `tools/poc-urteil/urteil-pill.mjs`, gelöscht am 11.12.2026):** Urteil je Pill
 aus der jüngsten eigenen Prüfung. 409 Pills mit eigener Prüfung; von den 320, die heute im Datensatz
 stehen, stimmen **311 (97 %)** überein. Die 9 Abweichungen sind alle erklärt: 5 Kanal-Nein (gewollte
 Modelländerung), 1 Fairy Tail (heutige Meldung, gewollt), 3 gemischte Folgen (Das Band der Unterwelt,

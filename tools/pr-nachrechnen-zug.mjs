@@ -1,11 +1,13 @@
 /**
  * Zug-Regeln für `pr-nachrechnen` bei gelegtem Schalter (Prüfer A4/A5, PR 5628, 01.12.2026): Ein PR auf `zug` braucht dieselbe
  * Freigabe wie in `merge-reihe-zug.sh` (`sperrGruende`: kein Entwurf, kein Konflikt, Kette grün, Prüfer-ok auf dem Kopf), seit 07.12.2026 dazu
- * das Tor am PR (Kopf enthält die zug-Spitze, Prüfkette SUCCESS, nicht übersprungen; `zugTorGruende` in `nacht-merger-wahl.mjs`); ein PR auf
- * `main` dasselbe Urteil wie das Tor der Kette (`torUrteil`: Fahrt, Daten-Bot, Label `ausnahme`), auch wenn sein Grün älter ist.
+ * das Tor am PR (Kopf enthält die zug-Spitze oder liegt seit F176, 11.12.2026, ohne Überschneidung dahinter; Prüfkette SUCCESS, nicht übersprungen;
+ * `zugTorGruende` in `nacht-merger-wahl.mjs`); ein PR auf `main` dasselbe Urteil wie das Tor der Kette (`torUrteil`: Fahrt, Daten-Bot, Label
+ * `ausnahme`), auch wenn sein Grün älter ist.
  */
+import { spawnSync } from 'node:child_process'
 import { kopfZeitVon } from './liegegut.mjs'
-import { hinterZugGrund, ketteErfolgGrund, nurHinterZug } from './nacht-merger-wahl.mjs'
+import { hinterZugGrund, ketteErfolgGrund, nurHinterZug, ueberschneidung } from './nacht-merger-wahl.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { torUrteil } from './zug-tor.mjs'
 import { sperrGruende } from './zug.mjs'
@@ -19,27 +21,90 @@ export function autorLogin(author) {
   return author?.is_bot && login.startsWith('app/') ? `${login.slice(4)}[bot]` : login
 }
 
-/** Exit-Codes einer Zug-Sperre (siehe Kopf von `pr-nachrechnen.mjs`): 5 nicht frei, 6 nur hinter der zug-Spitze (nachziehen genügt). */
+/** Exit-Codes einer Zug-Sperre (siehe Kopf von `pr-nachrechnen.mjs`): 5 nicht frei, 6 nur hinter der zug-Spitze mit Überschneidung (nachziehen genügt). */
 export const EXIT_ZUG_SPERRE = 5
 export const EXIT_HINTER_ZUG = 6
 
-/** Commits, die `zug` dem Kopf voraus hat (REST `compare/zug...<kopf>`, `behind_by`); Abruffehler und Unlesbares werfen. */
-export function hinterZugVon(gh, repoPfad, kopf) {
-  const roh = gh(['api', `repos/${repoPfad}/compare/${ZUG}...${kopf}`, '--jq', '.behind_by']).trim()
-  if (!/^\d+$/.test(roh)) throw new Error(`compare ${ZUG}...${kopf.slice(0, 9)}: behind_by „${roh}“ unlesbar`)
-  return Number(roh)
+/**
+ * Ein Abruf `compare/zug...<kopf>` liefert, was es zum Abstand braucht: `behind_by`, die Merge-Basis und die Dateien, die der PR seit ihr ändert
+ * (bei Umbenennung beide Namen). GitHub liefert höchstens `COMPARE_DATEIEN_MAX` Dateien; so viele heißt „Liste vielleicht unvollständig“.
+ */
+export const ZUG_ABSTAND_JQ = '.behind_by, .merge_base_commit.sha, (.files | length), (.files[] | .filename, (.previous_filename // empty))'
+const DATEIEN_JQ = '(.files | length), (.files[] | .filename, (.previous_filename // empty))'
+export const COMPARE_DATEIEN_MAX = 300
+const SHA = /^[0-9a-f]{40}$/
+const zeilenVon = (text) => String(text).split(/\r?\n/).map((z) => z.trim())
+
+/** Dateiliste aus `DATEIEN_JQ`-Zeilen (`zahl`, dann Namen) oder null, wenn die Zahl fehlt, die Grenze erreicht oder Namen fehlen. */
+function dateiListe(zahl, namen) {
+  const liste = namen.filter((p) => p !== '')
+  return /^\d+$/.test(zahl) && Number(zahl) < COMPARE_DATEIEN_MAX && Number(zahl) <= liste.length ? liste : null
 }
 
 /**
- * null = frei, sonst { exit, grund }. Basis zug: `sperrGruende` plus das Tor am PR (`zugTorGruende`, Daniel 07.12.2026: Kopf enthält die zug-Spitze,
- * Prüfkette SUCCESS auf dem Kopf). Abruffehler (Kopfzeit, compare) schlagen durch.
+ * Abstand des Kopfs zu zug: { hinter, basis, pfade }. `hinter` = Commits, die zug dem Kopf voraus hat (unlesbar wirft); `basis` (Merge-Basis) und
+ * `pfade` (Dateien des PR) nur, wenn lesbar und vollständig, sonst null (dann gilt eine Überschneidung als möglich, fail closed).
  */
-export function zugSperre(pr, gh) {
+export function zugAbstandVon(gh, repoPfad, kopf) {
+  const [roh = '', basis = '', zahl = '', ...namen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${ZUG}...${kopf}`, '--jq', ZUG_ABSTAND_JQ]))
+  if (!/^\d+$/.test(roh)) throw new Error(`compare ${ZUG}...${kopf.slice(0, 9)}: behind_by „${roh}“ unlesbar`)
+  const pfade = SHA.test(basis) ? dateiListe(zahl, namen) : null
+  return { hinter: Number(roh), basis: pfade === null ? null : basis, pfade }
+}
+
+/** git im aktuellen Ordner (Klon des Repos), mit Frist; wirft bei Exit ≠ 0. */
+export function gitLokal(args) {
+  const r = spawnSync('git', args, { encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
+  if (r.status !== 0) throw new Error(`git ${args[0]} Exit ${r.status}: ${String(r.stderr || r.error || '').split('\n')[0]}`)
+  return r.stdout
+}
+
+/**
+ * Dateien, die zug seit `basis` geändert hat (Baum-Diff Basis → zug-Spitze, ohne Umbenennungserkennung: beide Namen zählen). Erst über git im Klon
+ * (flacher Checkout im Workflow: nur Basis und Spitze mit Tiefe 1 holen; das Repo ist öffentlich), scheitert das, ein REST-Abruf `compare/<basis>...zug`.
+ * Geholt wird nach dem compare des Kopfs: die Spitze ist mindestens so neu wie dort, zu viel gezählt ist die sichere Seite. null = unlesbar.
+ */
+export function zugPfadeSeit(basis, { gh, git = gitLokal, repoPfad = '{owner}/{repo}' }) {
+  try {
+    const flach = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'
+    git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', ...(flach ? [basis] : []), `+refs/heads/${ZUG}:refs/remotes/origin/${ZUG}`])
+    return zeilenVon(git(['diff', '--name-only', '--no-renames', basis, `refs/remotes/origin/${ZUG}`])).filter((z) => z !== '')
+  } catch {
+    try {
+      const [zahl = '', ...namen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${basis}...${ZUG}`, '--jq', DATEIEN_JQ]))
+      return dateiListe(zahl, namen)
+    } catch (e) {
+      // sichtbar im Protokoll; der Aufrufer nimmt dann den bisherigen Weg (Nachzug, Grund „Überschneidung unlesbar“)
+      console.error(`zug-Dateien seit ${basis.slice(0, 9)} unlesbar (git und REST gescheitert): ${String(e?.message ?? e).split('\n')[0]}`)
+      return null
+    }
+  }
+}
+
+/**
+ * Stand des Kopfs gegenüber zug für das Tor (F176, Daniel 11.12.2026): { hinter, ueberschneidung }. `ueberschneidung` = Dateien, die der PR ändert
+ * und zug seit der Merge-Basis auch geändert hat ([] = keine, null = unlesbar). Enthält der Kopf die Spitze, wird nichts weiter gelesen.
+ * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare.
+ */
+export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
+  const a = zugAbstandVon(gh, repoPfad, kopf)
+  if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
+  if (a.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
+  const zugPfade = zugPfadeSeit(a.basis, { gh, git, repoPfad })
+  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ueberschneidung(a.pfade, zugPfade) }
+}
+
+/**
+ * null = frei, sonst { exit, grund }. Basis zug: `sperrGruende` plus das Tor am PR (`zugTorGruende`, Daniel 07.12.2026, seit F176 11.12.2026: Kopf
+ * enthält die zug-Spitze oder liegt ohne Überschneidung dahinter; Prüfkette SUCCESS auf dem Kopf). Abruffehler (Kopfzeit, compare) schlagen durch.
+ */
+export function zugSperre(pr, gh, git = gitLokal) {
   if (pr.baseRefName === ZUG) {
     const sperre = sperrGruende({ ...pr, kopfZeit: kopfZeitVon(gh, pr, new Map()) })
     // Meldet `sperrGruende` die Kette schon (rot/offen), steht sie nicht doppelt da; übersprungen sieht nur `ketteErfolgGrund`
     const kette = sperre.some((g) => g.startsWith('Kette')) ? null : ketteErfolgGrund(pr.statusCheckRollup)
-    const gruende = [...sperre, kette, hinterZugGrund(hinterZugVon(gh, '{owner}/{repo}', pr.headRefOid))].filter((g) => g !== null)
+    const stand = zugStandAmKopf(gh, '{owner}/{repo}', pr.headRefOid, git)
+    const gruende = [...sperre, kette, hinterZugGrund(stand.hinter, stand.ueberschneidung)].filter((g) => g !== null)
     if (gruende.length === 0) return null
     return { exit: nurHinterZug(gruende) ? EXIT_HINTER_ZUG : EXIT_ZUG_SPERRE, grund: `Sammelzug: nicht frei – ${gruende.join('; ')}` }
   }

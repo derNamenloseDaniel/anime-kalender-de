@@ -223,7 +223,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'diff-mutanten-'))
 try {
   const git = (...a) => execFileSync('git', a, { cwd: wurzel, stdio: 'pipe', encoding: 'utf8', timeout: 120_000 })
   mkdirSync(join(wurzel, 'tools'))
-  for (const d of ['diff-mutanten.mjs', 'diff-mutanten-klassen.mjs', 'diff-mutanten-coverage.mjs', 'diff-mutanten-start.cjs', 'mutationslaeufer.mjs']) copyFileSync(join(fileURLToPath(new URL('.', import.meta.url)), d), join(wurzel, 'tools', d))
+  for (const d of ['diff-mutanten.mjs', 'diff-mutanten-klassen.mjs', 'diff-mutanten-coverage.mjs', 'diff-mutanten-start.cjs', 'mutationslaeufer.mjs', 'flags-pruefen.mjs']) copyFileSync(join(fileURLToPath(new URL('.', import.meta.url)), d), join(wurzel, 'tools', d))
   symlinkSync(join(fileURLToPath(new URL('..', import.meta.url)), 'node_modules'), join(wurzel, 'node_modules'))
   writeFileSync(join(wurzel, 'tools/lib.mjs'), 'export const f = (a, b) => a\n')
   writeFileSync(join(wurzel, 'tools/lib.test.mjs'), "import { f } from './lib.mjs'\nif (f(1, 2) !== 1) process.exit(1)\n")
@@ -295,7 +295,7 @@ try {
   pruefe('--liste filtert mit: Mutanten der nie ausgeführten Zeile fehlen, die der ausgeführten Zeile bleiben, stdout bleibt reines JSON', !namenCov.some((n) => n.startsWith('tools/halb.mjs:6 ')) && namenCov.some((n) => n.startsWith('tools/halb.mjs:2 ')))
   pruefe('--liste meldet die ungetestete Zeile auf stderr und zählt die entfallenen Mutanten', listeCov.stderr.includes('  ! Ungetestet: tools/halb.mjs:6\n') && listeCov.stderr.includes('diff-mutanten: Liste ohne 3 Mutanten auf 1 ungetesteten Zeilen.') && listeCov.status === 0)
   const listeAlt = spawnSync(process.execPath, ['tools/diff-mutanten.mjs', '--basis', 'HEAD~1', '--liste', '--ohne-coverage'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
-  pruefe('--liste --ohne-coverage: ungefiltert und still', JSON.parse(listeAlt.stdout).some((m) => m.name.startsWith('tools/halb.mjs:6 ')) && listeAlt.stderr === '')
+  pruefe('--liste --ohne-coverage: ungefiltert, auf stderr nur die Basiszeile (N-189)', JSON.parse(listeAlt.stdout).some((m) => m.name.startsWith('tools/halb.mjs:6 ')) && listeAlt.stderr === 'diff-mutanten: Basis HEAD~1 (--basis)\n')
   // Dateigruppe (Q9e): Zeile 6 und 10 führt nur der Prozesstest halb2-lauf.test.mjs aus, Zeile 14 und 18 kein Test
   writeFileSync(join(wurzel, 'tools/halb2.mjs'), ['benutzt', 'gruppe', 'gruppe2', 'nie', 'nie2'].map((n, i) => `export function ${n}(a) {\n  return a > 5 ? 1 : 2\n}\n${i < 4 ? '\n' : ''}`).join(''))
   writeFileSync(join(wurzel, 'tools/halb2.test.mjs'), "import { benutzt } from './halb2.mjs'\nif (benutzt(9) !== 1) process.exit(1)\n")

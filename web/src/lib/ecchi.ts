@@ -1,4 +1,5 @@
 import type { Title } from '@shared/types.ts'
+import { speicherLesen, speicherLoeschen, speicherSchreiben } from './speicher.ts'
 
 /**
  * **Ecchi-Titel sind ausgeblendet, bis jemand sie in den Einstellungen zeigt** (Daniel, 28.10.2026).
@@ -9,22 +10,15 @@ import type { Title } from '@shared/types.ts'
 const SCHLUESSEL = 'ecchiZeigen'
 const GENRE = 'Ecchi'
 
+/** Gesperrter Speicher: dann gilt die Vorgabe, ausblenden. */
 export function ecchiZeigen(): boolean {
-  try {
-    return localStorage.getItem(SCHLUESSEL) === '1'
-  } catch {
-    /* Gesperrter Speicher: dann gilt die Vorgabe, ausblenden. */
-    return false
-  }
+  return speicherLesen(SCHLUESSEL) === '1'
 }
 
+/** Gesperrter Speicher: die Wahl gilt dann nicht. */
 export function ecchiSetzen(zeigen: boolean): void {
-  try {
-    if (zeigen) localStorage.setItem(SCHLUESSEL, '1')
-    else localStorage.removeItem(SCHLUESSEL)
-  } catch {
-    /* Gesperrter Speicher: die Wahl gilt dann nicht. */
-  }
+  if (zeigen) speicherSchreiben(SCHLUESSEL, '1')
+  else speicherLoeschen(SCHLUESSEL)
 }
 
 /** Die eine Regel, was „Ecchi“ ist: das Genre. */

@@ -249,6 +249,28 @@ console.log('\nOhne übergebene Quellen gelten genau die Standardquellen (auch i
   pruefe('Ziel nur im Katalog der Standardquellen: Boonie Bears kommen zum Anker', reihe(m, BOONIE_1) === BOONIE_ANKER && reihe(m, JADOO) === K_JADOO, [reihe(m, BOONIE_1), reihe(m, JADOO)])
 }
 
+// Handlisten-Spin-off aus `data/spinoff-von-hand.yaml` (An Explosion, AniList 150075): trägt `eigenesWerk` auch ohne Elternkante im Katalog
+const EXPLOSION = 150075
+const explosionReihe = () =>
+  new Map<number, Title>([
+    [21202, { id: 21202, titleEn: 'Konosuba', franchiseId: 21202, streams: [] } as unknown as Title],
+    [EXPLOSION, { id: EXPLOSION, titleEn: 'Konosuba: An Explosion on This Wonderful World!', franchiseId: 21202, streams: [] } as unknown as Title],
+  ])
+
+console.log('\nReiner Weg: die Markierung liest die Handlisten (eigenes Werk, auch ohne Elternkante im Katalog)')
+{
+  const m = explosionReihe()
+  mitQuelle(undefined, () => fuehreReihenZusammenQuelle(args(m), quellen([])))
+  pruefe('Das Handlisten-Spin-off ist eigenes Werk, der Kopf nicht', m.get(EXPLOSION)!.eigenesWerk === true && m.get(21202)!.eigenesWerk === undefined, [m.get(EXPLOSION)!.eigenesWerk, m.get(21202)!.eigenesWerk])
+}
+
+console.log('\nRückweg (REIHEN_QUELLE=anilist): die Markierung läuft auch dort')
+{
+  const m = explosionReihe()
+  mitQuelle('anilist', () => fuehreReihenZusammenQuelle(args(m), quellen([])))
+  pruefe('Das Handlisten-Spin-off ist eigenes Werk, der Kopf nicht', m.get(EXPLOSION)!.eigenesWerk === true && m.get(21202)!.eigenesWerk === undefined, [m.get(EXPLOSION)!.eigenesWerk, m.get(21202)!.eigenesWerk])
+}
+
 raeumeAuf()
 void ordner
 if (verletzt) {

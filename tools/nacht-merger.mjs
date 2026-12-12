@@ -242,12 +242,13 @@ export function stillstandWarnung(gemergt, unentschieden) {
  * jede Abweisung steht mit Grund im Protokoll. Die Einzelprüfung (Dateien, Checks, Kommentare, Prüfstufe: 4 bis 5 Abrufe je PR) macht `lauf` erst in der
  * Reihenfolge des Merges und nur, solange der Riegel offen ist (R3). PRs, die nur DIRTY sind (`nurDirty`), gehen ohne Zeile in `dirty`: sie kommen nach der
  * Merge-Runde an den Union-Nachzug (`unionNachzuege`). Ein Abruffehler der Übernahme-Prüfung trifft nur seinen PR: er kommt mit Grund ins Protokoll und in
- * `unentschieden` (Liste von `lauf`), die Runde geht weiter (N-224). Rückgabe { vorKandidaten, dirty }.
+ * `unentschieden` (von `lauf` in die Liste des Laufs übernommen), die Runde geht weiter (N-224). Rückgabe { vorKandidaten, dirty, unentschieden }.
  */
-function sammleVorKandidaten(welt, trocken, offene, unentschieden) {
+function sammleVorKandidaten(welt, trocken, offene) {
   const abgewiesen = (pr, grund) => welt.zeile(`ÜBERSPRUNGEN #${pr.nummer}: ${grund}`)
   const vorKandidaten = []
   const dirty = []
+  const unentschieden = []
   let uebernahmen = 0
   for (const pr of offene) {
     if (nurDirty(pr)) {
@@ -271,7 +272,7 @@ function sammleVorKandidaten(welt, trocken, offene, unentschieden) {
     }
     vorKandidaten.push(pr)
   }
-  return { vorKandidaten, dirty }
+  return { vorKandidaten, dirty, unentschieden }
 }
 
 /**
@@ -595,7 +596,8 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   const { prs, zeile } = auswahl(offene, ereignis)
   if (zeile !== null) welt.zeile(zeile)
   if (prs.length === 0) return { gemergt: [], fehler: 0, stillstand: false }
-  const { vorKandidaten, dirty } = sammleVorKandidaten(welt, trocken, prs, z.unentschieden)
+  const { vorKandidaten, dirty, unentschieden } = sammleVorKandidaten(welt, trocken, prs)
+  z.unentschieden.push(...unentschieden)
   z.offene = offene
   konfliktLabelAufraeumen(welt, prs, z)
   z.bestandRot = welt.bestandRot()

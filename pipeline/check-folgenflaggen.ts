@@ -10,6 +10,8 @@ import type { Release, Title } from '../shared/types.ts'
 import { deutscheBereicheDerWege, folgeIstDeutsch, titelMitTerminBereichen } from '../web/src/components/detail/stream-bereiche.ts'
 
 const KOMPONENTEN = new URL('../web/src/components/detail/', import.meta.url)
+/** Feste Uhr: die Termine der Fixture liegen 2020 bzw. 2099, die Prüfung hängt nie am Kalendertag. */
+const JETZT = new Date('2026-10-11T12:00:00Z')
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
   if (ok) return
@@ -38,11 +40,11 @@ function pruefeFixture(): void {
     format: 'TV',
     streams: [{ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/T', dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] }],
   } as unknown as Title
-  const wege = deutscheBereicheDerWege(titelMitTerminBereichen(roh, [wochenplan(3, 12)]))
+  const wege = deutscheBereicheDerWege(titelMitTerminBereichen(roh, [wochenplan(3, 12)], JETZT))
   const de: [number, number][] = [[1, 1]]
   const flaggen = [1, 2, 3, 4, 5].map((n) => folgeIstDeutsch(n, de, wege))
   pruefe('Fixture: Folgen 1–3 mit Flagge, 4 und 5 ohne', JSON.stringify(flaggen) === JSON.stringify([true, true, true, false, false]), flaggen)
-  const ohnePlan = deutscheBereicheDerWege(titelMitTerminBereichen(roh, []))
+  const ohnePlan = deutscheBereicheDerWege(titelMitTerminBereichen(roh, [], JETZT))
   pruefe('Fixture: ohne Wochenplan bleibt es bei Folge 1', !folgeIstDeutsch(2, de, ohnePlan), ohnePlan)
   pruefe('Fixture: Bereich ohne Ton (dub false) flaggt nicht', !folgeIstDeutsch(9, [], deutscheBereicheDerWege({ streams: [{ platform: 'x', url: '', dubRanges: [{ from: 9, to: 9, dub: false }] }] } as unknown as Title)))
   const bereiche = (...r: [number, number][]) => ({ platform: 'x', url: '', dub: true, dubRanges: r.map(([from, to]) => ({ from, to, dub: true })) })

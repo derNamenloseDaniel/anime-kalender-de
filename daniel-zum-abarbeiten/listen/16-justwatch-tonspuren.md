@@ -1,13 +1,13 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-11. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-12. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
 sind acht. Und ein fehlendes `de` belegt nichts: Netflix meldet dort gar keine
 Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
-34 offene Verweise, zu denen JustWatch eine Tonspur nennt.
+35 offene Verweise, zu denen JustWatch eine Tonspur nennt.
 
 | Titel | Anbieter | JustWatch sagt | Tonspuren | Quelle |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [Beauty Water](https://anime-kalender.de/#/datenbank?t=119978) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
 | [Tokyo Revengers: Christmas Showdown](https://anime-kalender.de/#/datenbank?t=142853) | crunchyroll | 🇩🇪 **Deutsch dabei** | `ar, de, en, es, fr, id, it, ja, pt, ru, th` | [JustWatch](https://www.justwatch.com/de/Serie/Tokyo-Revengers) |
 | [Lazarus](https://anime-kalender.de/#/datenbank?t=167336) | primevideo | 🇩🇪 **Deutsch dabei** | `ar, cs, de, en, es, fr, hi, hu, it, ja, kn, ml, pl, pt, ta, te, th, tr` | [JustWatch](https://www.justwatch.com/de/Serie/harlan-cobens-lazarus) |
+| [Dan Da Dan: Staffel 2](https://anime-kalender.de/#/datenbank?t=185660) | primevideo | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dan-da-dan) |
 | [Saint Seiya: Die Krieger des Zodiac](https://anime-kalender.de/#/datenbank?t=102427) | crunchyroll | kein Deutsch | `en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Saint-Seiya-Knights-of-the-Zodiac-2019) |
 | [Sonic X Season 2](https://anime-kalender.de/#/datenbank?t=129610) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sonic-X) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-204084) | crunchyroll | kein Deutsch | `en, fr, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dreamland-2026) |
@@ -48,7 +49,7 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
 ## Titel ganz ohne Bezugsweg
 
-24 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+25 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
@@ -58,6 +59,7 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [Detektiv Conan: Der gefallene Engel des Highways](https://anime-kalender.de/#/datenbank?t=198369) | [UCI Kino](https://www.uci-kinowelt.de/film/detektiv-conan-film-29-der-gefallene-engel-des-highways/420556) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-255760) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-302696) | [Netflix](https://www.netflix.com/title/82174859), [Netflix Standard with Ads](https://www.netflix.com/title/82174859) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-283141) | [Paramount Plus](https://www.paramountplus.com/shows/lil-kev/video/ALVE01M8WC7XC9EB09RF1X4VVYDHFR/lil-kev-take-your-kev-to-work?searchReferral=), [Paramount+ Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.4a3e71ad-5244-4b80-8b5f-5df8be4c48a2) 🇩🇪, [Paramount Plus Apple TV channel](https://tv.apple.com) |
 | [Miese Dinos](https://anime-kalender.de/#/datenbank?t=-249018) | [Netflix](https://www.netflix.com/title/81301887), [Netflix Standard with Ads](https://www.netflix.com/title/81301887) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-227837) | [Netflix](https://www.netflix.com/title/81306200), [Netflix Standard with Ads](https://www.netflix.com/title/81306200) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-224047) | [Netflix](https://www.netflix.com/title/81313783), [Netflix Standard with Ads](https://www.netflix.com/title/81313783) |

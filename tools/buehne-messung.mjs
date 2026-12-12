@@ -116,3 +116,31 @@ export function kontrastImRahmen() {
   }
   return befunde
 }
+
+/**
+ * Reiter auf dem Rand einer Karte (`[data-reiter]`, z. B. „Heute“ in „Verpasst?“, 11.12.2026): mittig auf der Karte (± 1 px),
+ * mit mindestens 16 px zu beiden Kartenecken (Rundung 12 px) und im Fenster, und er überdeckt weder Titel noch Cover, Schlagwörter
+ * oder Knopf der Karte. Gibt je Verstoß `{ schluessel, wert }` zurück; ohne Reiter nichts.
+ */
+export function reiterImRahmen() {
+  const fehler = []
+  const kasten = (e) => e.getBoundingClientRect()
+  for (const reiter of document.querySelectorAll('[data-reiter]')) {
+    const name = `„${reiter.textContent.trim()}“`
+    const karte = reiter.parentElement
+    const r = kasten(reiter)
+    const k = kasten(karte)
+    const versatz = Math.abs((r.left + r.right) / 2 - (k.left + k.right) / 2)
+    if (versatz > 1) fehler.push({ schluessel: `${name} nicht mittig`, wert: `${versatz.toFixed(1)} px Versatz` })
+    const ecke = Math.min(r.left - k.left, k.right - r.right)
+    if (ecke < 16) fehler.push({ schluessel: `${name} zu nah an der Kartenecke`, wert: `${ecke.toFixed(1)} px (soll 16)` })
+    if (r.left < 0 || r.right > innerWidth) fehler.push({ schluessel: `${name} ragt aus dem Fenster`, wert: `${r.left.toFixed(1)}…${r.right.toFixed(1)} px` })
+    for (const inhalt of karte.querySelectorAll('b, img, span[class*="rounded-md"], button[aria-label]')) {
+      const i = kasten(inhalt)
+      if (i.width && i.height && r.left < i.right && r.right > i.left && r.top < i.bottom && r.bottom > i.top) {
+        fehler.push({ schluessel: `${name} überdeckt ${inhalt.tagName.toLowerCase()} „${(inhalt.textContent || '').trim().slice(0, 30)}“`, wert: `Reiter unten ${r.bottom.toFixed(1)}, Inhalt oben ${i.top.toFixed(1)} px` })
+      }
+    }
+  }
+  return fehler
+}

@@ -1,15 +1,30 @@
 {
-  "scrapedAt": "2026-12-11T20:01:52.475Z",
+  "scrapedAt": "2026-12-12T12:01:49.029Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "schon in einem Rubrik-Feed gelesen": 11,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 10,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: 133 Anime-Produkte von polyband zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1084067/akiba-pass-shop-polyband-aktion/",
+      "publishedAt": "2026-12-12",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-12",
+          "context": "hlreiche Angebote zu Produkten von polyband anime – allerdings nur am 12. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 133 Produkte zu"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Vier März-Neuheiten 2027 bei Anime Planet vorbestellbar",
       "articleUrl": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
@@ -65,6 +80,21 @@
         {
           "month": "2027-01",
           "context": "roll Die zweite Staffel umfasst demnach insgesamt zwölf Episoden, die ab Januar 2027 im japanischen Fernsehen ausgestrahlt und hierzulande b"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Horror-Anime »In a World Full of Zombies« erhält drei Zensurstufen + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1084103/in-a-world-full-of-zombies-drei-zensurstufen/",
+      "publishedAt": "2026-12-11",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-01",
+          "context": "Pay-TV Die vollständig unzensierte »Genkai Toppa«-Version startet am 1. Januar 2027 im japanischen Pay-TV auf AT-X sowie […] Der Beitrag"
         }
       ],
       "dub": "unklar",
@@ -686,7 +716,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
@@ -899,7 +929,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Zehn Ghibli-Filme am Sonntag im deutschen Fernsehen",
@@ -914,19 +944,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
-      "publishedAt": "2026-12-05",
-      "category": "streaming",
-      "platforms": [
-        "joyn"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -963,7 +980,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -1208,7 +1225,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026",
@@ -1438,7 +1455,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -1508,7 +1525,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1659,7 +1676,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Start des Original-Anime »LONA« steht fest + Visual",
@@ -1751,7 +1768,7 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "verschiebungen": [
         {
           "titel": "Bocchi the Rock! – Vol. 1 (Limited Edition mit Sammelschuber)",
@@ -1844,7 +1861,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "Anime-Neuheiten im Dezember 2026 auf DVD und Blu-ray",
@@ -2064,6 +2081,14 @@
           "edition": ""
         },
         {
+          "datum": "2026-12-11",
+          "titel": "Venus Wars",
+          "label": "tonkatsu-pictures",
+          "format": "film",
+          "medium": "blu-ray",
+          "edition": ""
+        },
+        {
           "datum": "2026-12-18",
           "titel": "A New Dawn",
           "label": "polyband-anime",
@@ -2152,7 +2177,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-09"
+      "discGelesen": "2026-12-12"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",
@@ -6586,24 +6611,6 @@
         {
           "month": "2026-12",
           "context": "ttbox veröffentlichen wird. Wir fassen alle Details zusammen. Release im Dezember 2026 Die Komplettbox von »Fate/stay night: Heaven’s Feel«"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
-      "articleTitle": "Crunchyroll bringt »Apothecary Diaries«-Film in die deutschen Kinos",
-      "articleUrl": "https://www.anime2you.de/news/1058311/crunchyroll-apothecary-diaries-film-im-kino/",
-      "publishedAt": "2026-10-08",
-      "category": "kino",
-      "platforms": [
-        "crunchyroll",
-        "kino"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-11",
-          "context": "»Die Tagebücher der Apothekerin: The Late Lady’s Treasure« feiert am 11. Dezember 2026 seine Premiere […] Der Beitrag Crunchyroll bringt"
         }
       ],
       "dub": "unklar",

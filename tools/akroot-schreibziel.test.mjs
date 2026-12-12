@@ -13,7 +13,8 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { createRequire } from 'node:module'
 import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { haelfte } from './pruefungen-teilen.mjs'
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TSX = createRequire(join(WURZEL, 'package.json')).resolve('tsx/cli')
@@ -175,39 +176,53 @@ function pruefeVergleich() {
   }
 }
 
-pruefeGrenze()
-pruefeVergleich()
-pruefeGegenprobe()
-await pruefeStapel()
-const kulisse = mkdtempSync(join(tmpdir(), 'akroot-schreibziel-'))
-mkdirSync(join(kulisse, 'data'))
-writeFileSync(join(kulisse, 'data', 'kino-ankuendigungen.yaml'), '[]')
-try {
-  const vorher = repoStand(WURZEL)
-  const sonde = laufe(join(WURZEL, 'tools', 'akroot-schreibziel-probe.ts'), kulisse)
-  assert.equal(sonde.code, 0, `Sonde: ${sonde.aus}`)
-  assert.deepEqual(unterschiede(vorher, repoStand(WURZEL)), [], 'Sonde: Schreiber hat den Repo-Baum verändert')
-  for (const ziel of ['data/meldungen-an-claude.jsonl', 'daniel-zum-abarbeiten/listen/23-nur-originalton.md', 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md']) {
-    assert.ok(existsSync(join(kulisse, ziel)), `Sonde: ${ziel} fehlt in der Kulisse`)
+/** Teil 2: Sonde, die die Schreiber des Baus einzeln aufruft; ihre Dateien entstehen nur in der Kulisse. */
+function pruefeSonde() {
+  const kulisse = mkdtempSync(join(tmpdir(), 'akroot-schreibziel-'))
+  mkdirSync(join(kulisse, 'data'))
+  writeFileSync(join(kulisse, 'data', 'kino-ankuendigungen.yaml'), '[]')
+  try {
+    const vorher = repoStand(WURZEL)
+    const sonde = laufe(join(WURZEL, 'tools', 'akroot-schreibziel-probe.ts'), kulisse)
+    assert.equal(sonde.code, 0, `Sonde: ${sonde.aus}`)
+    assert.deepEqual(unterschiede(vorher, repoStand(WURZEL)), [], 'Sonde: Schreiber hat den Repo-Baum verändert')
+    for (const ziel of ['data/meldungen-an-claude.jsonl', 'daniel-zum-abarbeiten/listen/23-nur-originalton.md', 'daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md']) {
+      assert.ok(existsSync(join(kulisse, ziel)), `Sonde: ${ziel} fehlt in der Kulisse`)
+    }
+    const meldungen = readFileSync(join(kulisse, 'data', 'meldungen-an-claude.jsonl'), 'utf8').trim().split('\n')
+    assert.equal(meldungen.length, 3, `Sonde: je Schreiber eine Meldung erwartet (der Zweitlauf vergleicht gegen die Kulisse), nicht ${meldungen.length}`)
+    const { voicesDir } = JSON.parse(sonde.aus.trim().split('\n').at(-1))
+    assert.ok(voicesDir.startsWith(kulisse), `Sonde: Stimmen-Ordner liegt nicht in der Kulisse: ${voicesDir}`)
+    console.log('akroot-schreibziel: Sonde schreibt nur in die Kulisse')
+  } finally {
+    rmSync(kulisse, { recursive: true, force: true })
   }
-  const meldungen = readFileSync(join(kulisse, 'data', 'meldungen-an-claude.jsonl'), 'utf8').trim().split('\n')
-  assert.equal(meldungen.length, 3, `Sonde: je Schreiber eine Meldung erwartet (der Zweitlauf vergleicht gegen die Kulisse), nicht ${meldungen.length}`)
-  const { voicesDir } = JSON.parse(sonde.aus.trim().split('\n').at(-1))
-  assert.ok(voicesDir.startsWith(kulisse), `Sonde: Stimmen-Ordner liegt nicht in der Kulisse: ${voicesDir}`)
-  console.log('akroot-schreibziel: Sonde schreibt nur in die Kulisse')
+}
 
-  // Jede Prüfung, die AK_ROOT nennt oder eine schreibWurzel vorgibt, setzt ihre Kulisse selbst. Der Prozess startet ohne AK_ROOT: sonst verdeckt die Umgebung
-  // Module, die vor dem eigenen Setzen laden und die Repo-Wurzel merken.
-  const checks = readdirSync(join(WURZEL, 'pipeline'))
-    .filter((f) => /^check-.*\.ts$/.test(f) && /AK_ROOT|schreibWurzel/.test(readFileSync(join(WURZEL, 'pipeline', f), 'utf8')))
-    .sort()
-  assert.ok(checks.length > 0, 'keine Prüfung mit Kulisse gefunden')
+/**
+ * Teil 3: jede Prüfung, die AK_ROOT nennt oder eine schreibWurzel vorgibt, setzt ihre Kulisse selbst. Der Prozess startet ohne AK_ROOT: sonst verdeckt die Umgebung
+ * Module, die vor dem eigenen Setzen laden und die Repo-Wurzel merken. Die Prüfungen sind in zwei Hälften geteilt (`pruefungen-teilen.mjs`), damit jeder Test
+ * unter dem Zeitlimit des PR-Jobs bleibt: Hälfte 1 fährt dieser Test, Hälfte 2 `akroot-schreibziel-2.test.mjs`.
+ */
+export async function pruefeHaelfte(nummer) {
+  const alle = readdirSync(join(WURZEL, 'pipeline')).filter((f) => /^check-.*\.ts$/.test(f) && /AK_ROOT|schreibWurzel/.test(readFileSync(join(WURZEL, 'pipeline', f), 'utf8')))
+  assert.ok(alle.length > 0, 'keine Prüfung mit Kulisse gefunden')
+  const checks = haelfte(alle, nummer)
+  assert.ok(checks.length > 0, `Hälfte ${nummer}: keine Prüfung`)
   const { verstoesse, ungeprueft } = await schreibzielStapel(WURZEL, checks, (f) => laufeAsync(join(WURZEL, 'pipeline', f)), (f) => laufe(join(WURZEL, 'pipeline', f)), availableParallelism())
   for (const zeile of ungeprueft) console.log(`akroot-schreibziel: ${zeile}`)
   // gemessen 03.11.2026: 1 von 119 ungeprüft
   assert.ok(!zuvielUngeprueft(ungeprueft.length, checks.length), `Stapel fuhr kaum Prüfungen: ${ungeprueft.length} von ${checks.length} ungeprüft`)
   assert.equal(verstoesse.length, 0, verstoesse.join('\n'))
-  console.log(`akroot-schreibziel: ${checks.length} Prüfungen mit Kulisse, ${ungeprueft.length} ungeprüft, 0 schreiben ins Repo`)
-} finally {
-  rmSync(kulisse, { recursive: true, force: true })
+  console.log(`akroot-schreibziel: Hälfte ${nummer}: ${checks.length} von ${alle.length} Prüfungen mit Kulisse, ${ungeprueft.length} ungeprüft, 0 schreiben ins Repo`)
+}
+
+// Läuft nur, wenn die Datei selbst gestartet wird; `akroot-schreibziel-2.test.mjs` importiert sie ohne Lauf.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  pruefeGrenze()
+  pruefeVergleich()
+  pruefeGegenprobe()
+  await pruefeStapel()
+  pruefeSonde()
+  await pruefeHaelfte(1)
 }

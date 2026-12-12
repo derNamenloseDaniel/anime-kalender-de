@@ -11,18 +11,34 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:yaiba-samurai-legend-joyn@2026-12-04@anime-kalender-de
-DTSTAMP:20261211T191850Z
-DTSTART:20261204T175000Z
-DTEND:20261204T182000Z
-SUMMARY:YAIBA: Samurai Legend – Folge 20/24
-DESCRIPTION:Plattform: Joyn\nRelease-Art: Wöchentlich (Simuldub)\nDetails:
-  https://anime-kalender.de/t/15908/
+UID:detektiv-conan-film-27-joyn@2026-12-05@anime-kalender-de
+DTSTAMP:20261212T113716Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Detective Conan: The Million-dollar Pentagram (neu bei Joyn)
+DESCRIPTION:Plattform: Joyn\nRelease-Art: Film\nIm Angebot seit diesem Tag 
+ – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch nicht b
+ estätigt.\nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern
+  aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https://anime-ka
+ lender.de/t/15443/
+CATEGORIES:Joyn
+END:VEVENT
+BEGIN:VEVENT
+UID:elainas-reise-joyn@2026-12-05@anime-kalender-de
+DTSTAMP:20261212T113716Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Wandering Witch: The Journey of Elaina (neu bei Joyn)
+DESCRIPTION:Plattform: Joyn\nRelease-Art: Katalogtitel\nIm Angebot seit die
+ sem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch
+  nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Tag\,
+  sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https://
+ anime-kalender.de/t/10891/
 CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:yaiba-samurai-legend-joyn@2026-12-07@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T113716Z
 DTSTART:20261207T175000Z
 DTEND:20261207T182000Z
 SUMMARY:YAIBA: Samurai Legend – Folge 21/24
@@ -32,7 +48,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:yaiba-samurai-legend-joyn@2026-12-08@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T113716Z
 DTSTART:20261208T175000Z
 DTEND:20261208T182000Z
 SUMMARY:YAIBA: Samurai Legend – Folge 22/24
@@ -42,7 +58,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:yaiba-samurai-legend-joyn@2026-12-09@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T113716Z
 DTSTART:20261209T175000Z
 DTEND:20261209T182000Z
 SUMMARY:YAIBA: Samurai Legend – Folge 23/24
@@ -52,7 +68,7 @@ CATEGORIES:Joyn
 END:VEVENT
 BEGIN:VEVENT
 UID:yaiba-samurai-legend-joyn@2026-12-10@anime-kalender-de
-DTSTAMP:20261211T191850Z
+DTSTAMP:20261212T113716Z
 DTSTART:20261210T175000Z
 DTEND:20261210T182000Z
 SUMMARY:YAIBA: Samurai Legend – Folge 24/24

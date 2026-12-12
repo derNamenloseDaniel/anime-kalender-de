@@ -316,6 +316,7 @@ pipeline/check-erscheint-erst.ts
 pipeline/check-erstausgabe-entscheidungen.ts
 pipeline/check-erstausgabe-laufzeit.ts
 pipeline/check-erstausgabe-ohne-weg.ts
+pipeline/check-erstausgabe-ankuendigung.ts
 pipeline/check-erstausgabe.ts
 pipeline/check-erwartet-wort.ts
 pipeline/check-escape-hoerer-faelle.ts
@@ -1046,6 +1047,7 @@ tools/quelltext-lesungen.mjs
 tools/quittung-nach-commit-waechter.mjs
 tools/reihen-synchro-zuerst.test.ts
 tools/sammler-pruefschritt-waechter.mjs
+tools/shared-alias-wache.mjs
 tools/shared-ungetestet.mjs
 tools/skript-aufrufer-wache.mjs
 tools/start-pruefung-wacht.mjs

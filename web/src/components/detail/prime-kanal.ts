@@ -36,10 +36,10 @@ export function zaehlPlattform(s: { platform?: string; kanal?: string; dub?: boo
 }
 
 /** Die deutschen Bereiche des Anbieter-Wegs; ohne belegte zählt der Wochenplan, wie die Pille des Anbieters selbst. */
-function quelleBereiche(quelle: StreamLink, releases: Release[]): Bereiche {
+function quelleBereiche(quelle: StreamLink, releases: Release[], jetzt: Date): Bereiche {
   if (quelle.dubRanges?.some((b) => b.dub)) return quelle.dubRanges
   const wochen = releases.filter((r) => r.platform === quelle.platform && r.releaseType === 'weekly')
-  const erschienen = zaehleErschienen(wochen.flatMap((r) => expandEvents(r)))
+  const erschienen = zaehleErschienen(wochen.flatMap((r) => expandEvents(r)), jetzt)
   return erschienen ? [{ from: 1, to: erschienen, dub: true }] : []
 }
 
@@ -54,11 +54,11 @@ function quelleBereiche(quelle: StreamLink, releases: Release[]): Bereiche {
  * Hier und nicht im Bau, weil die Zahl vom Tag abhängt (erschienene Folgen). Erwartet Streams,
  * deren Bereiche schon um den Wochenplan ergänzt sind (`titelMitTerminBereichen`).
  */
-export function streamsMitKanalBestand(streams: StreamLink[], releases: Release[]): StreamLink[] {
+export function streamsMitKanalBestand(streams: StreamLink[], releases: Release[], jetzt: Date = new Date()): StreamLink[] {
   return streams.map((s) => {
     const quelle = kanalQuelle(s, streams)
     if (!quelle || !s.dubRanges?.length) return s
-    const vomAnbieter = quelleBereiche(quelle, releases)
+    const vomAnbieter = quelleBereiche(quelle, releases, jetzt)
     const gemeinsam = vereinigeDeutsch(s.dubRanges, vomAnbieter)
     /* Belegt der Anbieter keine Bereiche, zählt seine Pille nach Wochenplan oder ganzem Titel; der Kanal zählt dann genauso („23 Fg.“ statt „Fg. 1–23“), solange er nicht weiter ist. */
     const wieAnbieter = !quelle.dubRanges?.some((b) => b.dub) && (!vomAnbieter.length || JSON.stringify(gemeinsam) === JSON.stringify(vomAnbieter))

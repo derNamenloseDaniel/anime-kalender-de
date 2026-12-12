@@ -4,8 +4,8 @@ import type { WegMitHerkunft } from './folgen-spanne.ts'
 import { streamsMitKanalBestand } from './prime-kanal.ts'
 
 /** Ergänzt die belegten Bereiche eines Wegs um den Wochenplan und merkt sich, welche Folgen ergänzt (nicht belegt) sind. */
-function wegMitTermin(s: StreamLink, releases: Release[], titelFolgen: number | undefined): WegMitHerkunft {
-  const neu = ergaenzteFolgen(s.dubRanges, releases, s.platform, new Date(), titelFolgen)
+function wegMitTermin(s: StreamLink, releases: Release[], titelFolgen: number | undefined, jetzt: Date): WegMitHerkunft {
+  const neu = ergaenzteFolgen(s.dubRanges, releases, s.platform, jetzt, titelFolgen)
   if (!neu.length || !s.dubRanges) return s
   return { ...s, dubRanges: bereicheMitFolgen(s.dubRanges, neu), ergaenzteFolgen: neu }
 }
@@ -18,12 +18,12 @@ function wegMitTermin(s: StreamLink, releases: Release[], titelFolgen: number | 
  * abgeleitet kennzeichnen kann. Danach übernehmen Prime-Kanal-Wege den weiteren
  * Crunchyroll-Stand (`prime-kanal.ts`).
  */
-export function titelMitTerminBereichen(titel: Title | undefined, releases: Release[]): Title | undefined {
+export function titelMitTerminBereichen(titel: Title | undefined, releases: Release[], jetzt: Date = new Date()): Title | undefined {
   if (!titel?.streams?.length) return titel
   const mitTermin = releases.some((r) => r.releaseType === 'weekly')
-    ? titel.streams.map((s) => wegMitTermin(s, releases, titel.episodes))
+    ? titel.streams.map((s) => wegMitTermin(s, releases, titel.episodes, jetzt))
     : titel.streams
-  return { ...titel, streams: streamsMitKanalBestand(mitTermin, releases) }
+  return { ...titel, streams: streamsMitKanalBestand(mitTermin, releases, jetzt) }
 }
 
 /** Die Bereichs-Helfer liegen in `shared/`, damit die Pipeline sie ohne Web-Code nutzt. */

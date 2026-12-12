@@ -1,13 +1,8 @@
 import { type KatalogEintrag, type AniListMedia } from '../lib/anilist.ts'
 import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../../shared/types.ts'
 import { type AdnBlock } from '../lib/adn.ts'
-import {
-  TAG_AS_GENRE_MIN_RANK,
-  TAG_AS_GENRE,
-  platformFromSite,
-  germanizeUrl,
-  PLATFORM_PRIORITY,
-} from '../../shared/mappings.ts'
+import { TAG_AS_GENRE_MIN_RANK, TAG_AS_GENRE, platformFromSite, PLATFORM_PRIORITY } from '../../shared/mappings.ts'
+import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
 import { isUnusablePrimeLink, platformSearchUrl, primeVideoSearchUrl } from '../../shared/plattform-suche.ts'
 import { entwirreWeiterleitung } from '../../shared/adresse-passt.ts'
 import { log, slugify } from '../lib/util.ts'

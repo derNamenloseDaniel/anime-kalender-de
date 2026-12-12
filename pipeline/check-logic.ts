@@ -23,7 +23,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { titelAus } from './lib/anisearch-titel.ts'
+import { englischAusSynonymen, titelAus } from './lib/anisearch-titel.ts'
 import { titelFaellig } from './lib/anisearch-faellig.ts'
 import { bauQuelltext, panelQuelltext, workerQuelltext } from './lib/quelltext.ts'
 import yaml from 'js-yaml'
@@ -34,9 +34,32 @@ import { artikelNenntTitel, folgeAmVerpasstenTermin, messbelegSchluessel, offene
 import { BELEG_SCHLUESSEL as ABLAGE_SCHLUESSEL } from '../shared/beleg-schluessel.ts'
 import { kalenderTag, ohneDoppelteFolgen, verspaetungsMeldungen } from './lib/news-verspaetung.ts'
 import { nachgereichteFolgen } from './bau/verpasst-am-termin.ts'
-import { mitArtikeldaten, textHash } from './lib/beleg-lesung.ts'
-import { faelligeLaeufe, startErlaubt } from '../shared/weckplan.ts'
-import type { NewsEintrag } from '../shared/types.ts'
+import {
+  adressenAusAnkuendigungen,
+  adressenAusNews,
+  adressenMitOffenemTermin,
+  belegeFuerAlle,
+  type BelegGedaechtnis,
+  crunchyrollDatum,
+  entzieheBild,
+  istArtikel,
+  kopfzeilenDatum,
+  merkeLesung,
+  mitArtikeldaten,
+  textHash,
+  traegtArtikeldatum,
+  unveraendertSeit,
+  warteschlange,
+} from './lib/beleg-lesung.ts'
+import { WECKPLAN, faelligeLaeufe, startErlaubt } from '../shared/weckplan.ts'
+import {
+  FSK_COLORS,
+  type NewsEintrag,
+  PLATFORMS,
+  type Release,
+  type ReleaseEvent,
+  type Title,
+} from '../shared/types.ts'
 import { hauptstaffeln, reihenAnfang, staffelBeschriftungen, staffelStaende } from '../shared/titles.ts'
 import { staffelNummerAusQuelle } from './bau/staffel-quelle.ts'
 import { eigenerTerminVerdraengt, terminAusEintrag, verlagAlsDienst } from './lib/anisearch-termine.ts'
@@ -58,9 +81,8 @@ import { discBonusAus } from './lib/disc-bonus.ts'
 import { kostenlosEtikett, kostenloseFolgen } from '../shared/kostenlos.ts'
 import { istPremiere, tvAngabe } from '../web/src/lib/tv-angabe.ts'
 import { ersterDeutscherTermin, istKeinDeutscherStart } from '../shared/tv-signale.ts'
-import { schreibeTvAuskunft } from './bau/10-termine.ts'
+import { schreibeKostenlosAuskunft, schreibeTvAuskunft } from './bau/10-termine.ts'
 import { HELLE_GRUENDE, kontrast, plakettenStil, rgb, toenung } from '../web/src/lib/kontrast.ts'
-import { FSK_COLORS, PLATFORMS } from '../shared/types.ts'
 import {
   alsEinBlock,
   bestimmeRhythmus,
@@ -74,11 +96,13 @@ import {
   type AdnShow,
 } from './lib/adn.ts'
 import {
+  adnAdresseSchaerfen,
+  adnFolgenAdresse,
+  type AdnRohVideo,
   beurteileAdnVerweis,
   leeresArchiv,
   nimmSerieAuf,
   zerlegeAdnAdresse,
-  type AdnRohVideo,
 } from './lib/adn-sprachen.ts'
 import {
   begrenzeAufFolgenzahl,
@@ -89,7 +113,6 @@ import {
   ordneNachStaffelliste,
   verteileAufStaffeln,
 } from './lib/folgenbereiche.ts'
-import { adnAdresseSchaerfen, adnFolgenAdresse } from './lib/adn-sprachen.ts'
 import { adressePasst, entwirreWeiterleitung, plattformAusAdresse } from '../shared/adresse-passt.ts'
 import { bereicheGekuerzt, bereicheKurz, dubBild, dubGrenze, folgenOhneAnbieter } from '../shared/dub-grenze.ts'
 import { riegelGreift } from './lib/youtube-riegel.ts'
@@ -97,21 +120,30 @@ import { wegGiltGanzerAdresse } from './lib/weg-entwerten.ts'
 import { nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
 import { belegSchluessel, belegeUeberFolgenzahl, entdoppleBelege, neueBelegBloecke } from './lib/dub-confirmed.ts'
 import { FRIST_LAUFEND_OHNE_TON, FRISTEN, fristFuer } from './lib/wiedervorlage-frist.ts'
-import { germanizeUrl, netflixNeutral, providerName, stripAffiliate } from '../shared/mappings.ts'
+import { germanizeUrl, netflixNeutral, providerName, stripAffiliate } from '../shared/mappings-anbieter.ts'
 import { buildIcs, fold as icsFold, googleCalendarUrl, wochenserie } from '../shared/ics.ts'
-import { ausgestrahltOhneBeleg } from './bau/ohne-beleg.ts'
+import { ausgestrahltOhneBeleg, keinAnimeFehler, keinAnimeVonHand, ohneSynchroVonHand } from './bau/ohne-beleg.ts'
 import { crFolgentitel, mitCrTiteln, titelJeKennung } from './bau/folgentitel-cr.ts'
 import { tmdbFolgentitel } from './bau/folgentitel-tmdb.ts'
 import { darfTrefferErben, gesperrteSerienTreffer, type TrefferAngabe } from './lib/treffer-erben.ts'
 import { suchbegriffeJeAdresse } from './lib/beleg-suche.ts'
 import { plotVon } from '../web/src/components/detail/plot.ts'
 import { newsRss } from './lib/news-rss.ts'
-import { sucheZweistufig } from '../web/src/lib/search.ts'
+import {
+  type Fundstelle,
+  type FundstelleArt,
+  schluesselVergleich,
+  sucheMitFundstellen,
+  sucheZweistufig,
+  trefferPunkte,
+  trefferSchluessel,
+  zusammenPunkte,
+} from '../web/src/lib/search.ts'
 import { coverBild, KACHEL_DICHTE } from '../web/src/lib/cover.ts'
 import { digestMail } from '../worker/src/templates.ts'
 import { LAUF_ABFRAGEN, LAUF_ARTEN, SQL_EINE_ART } from '../worker/src/lauf-sql.ts'
 import { geteilteWegeTrotzWiderlegung, pruefeErgebnis, releasesAusNurOriginalton } from './lib/pruefung.ts'
-import { anisearchUmgezogen, dubNurHinterToggle } from './bau/anisearch-titel.ts'
+import { anisearchUmgezogen, anisearchUmgezogenInBestand, dubNurHinterToggle } from './bau/anisearch-titel.ts'
 import { MAL_AUSNAHMEN, malDubletten } from './lib/mal-dubletten.ts'
 import { pruefeKalenderKonsistenz } from './lib/kalender-konsistenz.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
@@ -140,24 +172,13 @@ import {
   durchlaufendeZaehlung,
   DURCHZAEHLUNG_UNKLAR,
 } from './lib/crunchyroll.ts'
-import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { todayIso, addDays } from '../shared/time.ts'
-import { schreibeKostenlosAuskunft } from './bau/10-termine.ts'
 import { badge } from '../worker/src/mail-abschnitte.ts'
 import { bestesSynonym } from './lib/anilist.ts'
 import { lateinAlsEnglisch } from './lib/katalog-latein-probe.ts'
-import { baueNews, type NewsHistorie } from './lib/news.ts'
+import { baueNews, belegeVonRelease, type NewsHistorie, nurAngekuendigt, verschmelzeGleicheQuelle } from './lib/news.ts'
 import { hostVon } from '../shared/quelle.ts'
 import { fundstelleHinweis, hervorhebungen } from '../web/src/components/Suchtreffer.tsx'
-import {
-  schluesselVergleich,
-  sucheMitFundstellen,
-  trefferPunkte,
-  trefferSchluessel,
-  zusammenPunkte,
-  type Fundstelle,
-  type FundstelleArt,
-} from '../web/src/lib/search.ts'
 import { verweiseFuer } from '../web/src/components/detail/verweise.ts'
 import { ergebnisText, zaehleMitSynchro } from '../web/src/components/db-kopfzeile.tsx'
 import { activeFilterCount, EMPTY_FILTERS, reihenKopf, type FilterState } from '../web/src/lib/filters.ts'
@@ -168,34 +189,29 @@ import { sendezeiten } from './lib/sendezeit.ts'
 import { ladeTitelDe } from './lib/titel-de.ts'
 import { beobachtungenAusBlock } from './lib/crunchyroll-termine.ts'
 import { artAus, formatAus, kurzAus } from './extract-disc-ausgaben.ts'
-import { englischAusSynonymen } from './lib/anisearch-titel.ts'
 import { loadSynchroVonHand } from './lib/curated.ts'
 import { mehrdeutigeFilmzuordnungen } from './lib/tmdb-eindeutig.ts'
 import { reiheFuehrtEsNicht } from './lib/cr-reihe.ts'
 import { istAbschied, nurOriginaltonMeldungen, releasesAus, terminDerMeldung, quellenZusammenfuehren, zeitplanAusVorschlag } from './lib/meldungen.ts'
 import { findDates } from './lib/feed.ts'
 import { leseSammelartikel, vorschlaegeAusSammelartikel, zaehleSammelVerwurf, sammelFaellig, ANBIETER_SAMMELARTIKEL } from './lib/sammelartikel.ts'
-import { belegeVonRelease, nurAngekuendigt, verschmelzeGleicheQuelle } from './lib/news.ts'
 import { ergaenzeCrWeg, laufendeSerieImSlot } from './bau/titel-hilfen.ts'
 import { erschieneneFolgen, deutscheFolgen } from './bau/folgen-dateien.ts'
 import { folgenZeilen, fremdtitelZahl, istPlatzhalter } from './bau/folgentitel-zeilen.ts'
 import { luecke } from './bau/folgentitel-stufen.ts'
 import { unzugeordnet } from './lib/sammel-unzugeordnet.ts'
 import { FRANCHISE_RELATIONS, otherZaehlt } from '../shared/mappings.ts'
-import { namensanfangMindestens } from '../shared/namensgebunden.ts'
+import { namensanfangMindestens, NAMENSGEBUNDENE_RELATIONEN } from '../shared/namensgebunden.ts'
 import { bereinigeNews } from './lib/news-bereinigen.ts'
 import { ausgabeKurz } from './lib/news-ausgabe.ts'
-import { keinAnimeFehler, keinAnimeVonHand, ohneSynchroVonHand } from './bau/ohne-beleg.ts'
 import { DISC_UEBERSICHT, discAbgleich, leseDiscUebersicht } from './lib/disc-uebersicht.ts'
 import { teileGleichmelder } from '../web/src/lib/news-gruppen.ts'
 import { alarmEntscheidung } from '../shared/schnellmessung-regeln.ts'
-import { NAMENSGEBUNDENE_RELATIONEN } from '../shared/namensgebunden.ts'
 import { schnellSetzen, schnellZustand, type SchnellId } from '../web/src/lib/schnellfilter.ts'
 import { ergaenzeTeilnamen } from './bau/adn-teilnamen.ts'
 import { serienBesitz, istFremd, entferneFremdeCrWege, gehoertAnderem } from './bau/cr-serie-geteilt.ts'
 import { entdoppleCrWege } from './bau/11-3-bereinigung.ts'
-import type { DatiertNews } from './lib/news-verlauf.ts'
-import { pflegeTerminverlauf, type TerminVerlauf } from './lib/news-verlauf.ts'
+import { type DatiertNews, pflegeTerminverlauf, type TerminVerlauf } from './lib/news-verlauf.ts'
 import { angekuendigterTermin } from './bau/ankuendigungs-termin.ts'
 import { quelleGehoertZumTitel } from './lib/quellen-bindung.ts'
 import { adressIndex, nameIndex, staffelTreffer, titelDerMeldung } from './lib/urteil-je-folge.ts'
@@ -220,7 +236,6 @@ import { staffelNummern } from './lib/staffel-nummern.ts'
 import { deutscheFolgenTage, loeseGeteilteWegeVonWiderlegten, sammleWiderlegungen, widerlegtDurchWoche, widerlegungAusDateien, type Wochenprogramm, type WiderlegungsGedaechtnis } from './bau/widerlegung-woche.ts'
 import { istUnplausibel } from './lib/justwatch-plausibel.ts'
 import { kennungAusPfad, kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
-import { adressenAusAnkuendigungen, adressenAusNews, adressenMitOffenemTermin, belegeFuerAlle, crunchyrollDatum, entzieheBild, kopfzeilenDatum, istArtikel, merkeLesung, traegtArtikeldatum, unveraendertSeit, warteschlange, type BelegGedaechtnis } from './lib/beleg-lesung.ts'
 import { baldImTv, namensKern, sendungenAusSeite, titelZuordnen, tvDeSendungen } from './fetch-tv-programm.ts'
 
 const verletzt: string[] = []
@@ -8341,6 +8356,25 @@ console.log('\nBeleg: Fundstelle, Banner, Handlung:')
     pruefe('Wecker: laufender oder wartender Lauf sperrt jeden Plan', !startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', '', 'in_progress')], montag) && !startErlaubt(wo, [lauf('2026-11-20T00:00:00Z', '', 'queued')], montag))
     pruefe('Wecker: roter Lauf zählt weiter (kein Dauerstart), letzter Erfolg vor 7 Tagen genügt', !startErlaubt(wo, [lauf('2026-11-29T00:00:00Z', 'failure')], montag) && startErlaubt(wo, [lauf('2026-11-23T05:00:00Z', 'success')], montag))
     pruefe('Doppelstart-Schutz der übrigen Workflows bleibt: neuester Lauf zählt auch abgebrochen', !startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:50:00Z', 'cancelled')], am3) && startErlaubt('refresh-hourly.yml', [lauf('2026-10-03T03:00:00Z', 'success')], am3))
+    // Wecker 11.12.2026: Ereignisläufe (workflow_run) des Mergers standen bei Runner-Stau auf queued und sperrten den Wecker-Start über eine Stunde.
+    {
+      const m = 'nacht-merger.yml'
+      const jetzt = new Date('2026-12-11T00:20:00Z')
+      const ev = (event: string, created_at: string, status: string, conclusion = '') => ({ event, created_at, status, conclusion })
+      const dispatchVor30 = ev('workflow_dispatch', '2026-12-10T23:50:00Z', 'completed', 'success')
+      pruefe('Merger: queued workflow_run-Lauf sperrt nicht, letzter Dispatch vor 30 min', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:15:00Z', 'queued'), dispatchVor30], jetzt))
+      pruefe('Merger: pending und in_progress workflow_run-Läufe sperren nicht', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:18:00Z', 'pending'), ev('workflow_run', '2026-12-11T00:17:00Z', 'in_progress'), dispatchVor30], jetzt))
+      pruefe('Merger: queued workflow_dispatch-Lauf sperrt weiter', !startErlaubt(m, [ev('workflow_dispatch', '2026-12-11T00:10:00Z', 'queued'), dispatchVor30], jetzt))
+      pruefe('Merger: in_progress schedule-Lauf sperrt weiter', !startErlaubt(m, [ev('schedule', '2026-12-11T00:10:00Z', 'in_progress'), dispatchVor30], jetzt))
+      pruefe('Merger: queued Lauf ohne Ereignisangabe sperrt weiter (unbekannte Art zählt)', !startErlaubt(m, [{ created_at: '2026-12-11T00:10:00Z', status: 'queued' }, dispatchVor30], jetzt))
+      pruefe('Merger: workflow_run-Lauf vor 2 min setzt den 15-min-Abstand nicht neu', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:18:00Z', 'completed', 'success'), dispatchVor30], jetzt))
+      pruefe('Merger: Dispatch vor 14 min sperrt (Abstand), vor 15 min nicht, auch hinter einem workflow_run-Lauf', !startErlaubt(m, [ev('workflow_run', '2026-12-11T00:19:00Z', 'completed', 'success'), ev('workflow_dispatch', '2026-12-11T00:06:00Z', 'completed', 'success')], jetzt) && startErlaubt(m, [ev('workflow_run', '2026-12-11T00:19:00Z', 'completed', 'success'), ev('workflow_dispatch', '2026-12-11T00:05:00Z', 'completed', 'success')], jetzt))
+      pruefe('Merger: nur workflow_run-Läufe, kein Dispatch im Fenster -> Start', startErlaubt(m, [ev('workflow_run', '2026-12-11T00:19:00Z', 'queued'), ev('workflow_run', '2026-12-11T00:10:00Z', 'completed', 'success')], jetzt))
+      // Andere Workflows: Verhalten unverändert, ein wartender Ereignislauf sperrt.
+      pruefe('Andere Workflows: queued workflow_run-Lauf sperrt weiter', !startErlaubt('zug-fahrt.yml', [ev('workflow_run', '2026-12-11T00:15:00Z', 'queued'), ev('workflow_dispatch', '2026-12-10T23:50:00Z', 'completed', 'success')], jetzt) && !startErlaubt('refresh-hourly.yml', [ev('workflow_run', '2026-12-11T00:15:00Z', 'pending')], jetzt))
+      pruefe('Andere Workflows: workflow_run-Lauf vor 5 min setzt den Abstand weiter', !startErlaubt('zug-fahrt.yml', [ev('workflow_run', '2026-12-11T00:15:00Z', 'completed', 'success'), ev('workflow_dispatch', '2026-12-10T23:00:00Z', 'completed', 'success')], jetzt))
+      pruefe('Plan: nur nacht-merger.yml trägt ereignisseOhneSperre', WECKPLAN.filter((p) => p.ereignisseOhneSperre).map((p) => p.workflow).join() === 'nacht-merger.yml' && WECKPLAN.find((p) => p.workflow === m)?.ereignisseOhneSperre?.join() === 'workflow_run')
+    }
   }
   /* Ein Artikel für zwei Titel: Jeder bekommt die Marke seiner eigenen Zeile (Bleach und Madoka, 05.10.2026). */
   {
@@ -8513,6 +8547,11 @@ pruefe('TV-Beleg springt zur Stunde der Sendung (Boruto, ProSieben MAXX)', tvdeS
   pruefe('Deutsch (c, d) nur hinter dem Toggle wird gemeldet, - und Ankündigung (p, noch nicht gestartet) nicht', abseits([]).join() === '10,13', abseits([]))
   pruefe('eigener Titel oder zugeordneter AniList-Titel im Hauptbestand genügt', abseits([10_000_010, 503]).length === 0)
   pruefe('Handurteil „keine Synchro" nimmt den Eintrag aus', dubNurHinterToggle(new Set(), '2026-10-08', new Set([500, 10_000_013]), zuordnung, eintraege).length === 0)
+  /* Quarantäne (Lauf 48669247112): ein zurückgestellter Titel fehlt mit Grund im Hauptbestand; jeder andere Verlust mit d/c bleibt hart. */
+  const riegel = (zurueck: number[]) => { try { anisearchUmgezogenInBestand(new Set([10_000_013]), new Set(), new Set(), zurueck, eintraege, zuordnung); return 'durch' } catch (e) { return String((e as Error).message) } }
+  pruefe('Riegel: Seite 10 (c) ohne Titel 500 im Hauptbestand und ohne Quarantäne bricht ab', riegel([]).includes('1 aniSearch-Einträge') && riegel([]).includes(': 10'), riegel([]))
+  pruefe('Riegel: Titel 500 in Quarantäne ist der Grund, der Bau läuft durch', riegel([500]) === 'durch', riegel([500]))
+  pruefe('Riegel: fremder Titel in Quarantäne ändert nichts, Seite 10 bleibt rot', riegel([999]).includes(': 10'), riegel([999]))
   /* Geplanter Dub (p) bei angekündigtem oder noch nicht gestartetem AniList-Titel ist ein dokumentierter Grund; für d und c gilt er nicht (Scott Pilgrim hebt ab, Lauf 37832745133). */
   const gestartetP = { ...eintraege, 12: eintrag('p', '2026-10-08') }
   const mitP = (angekuendigt: number[]) => dubNurHinterToggle(new Set(), '2026-10-08', ausgenommen, { ...zuordnung, 502: { anisearchId: 12 } }, gestartetP, new Set(angekuendigt)).join()

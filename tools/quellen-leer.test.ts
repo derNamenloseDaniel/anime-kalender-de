@@ -53,7 +53,7 @@ assert.equal(LEER_TAGE, 3)
 assert.deepEqual(zeilen.map((z: string) => z.split(':')[0]), ['alpha', 'zebra'], 'über der Schwelle, sortiert; genau 3 Tage, frisch, Ausnahme, kaputtes Datum nicht')
 assert.match(zeilen[0], /^alpha: grün, aber leer — seit 30\.0 Tagen/)
 assert.deepEqual(leerZeilen({}, jetzt), [], 'leerer Bestand')
-assert.deepEqual(Object.keys(LEER_OK).sort(), ['messbelege', 'motn-changes', 'rohfolgen', 'vorfaelle', 'youtube-check'], 'Ausnahmeliste fest')
+assert.deepEqual(Object.keys(LEER_OK).sort(), ['anilist-voices', 'messbelege', 'motn-changes', 'rohfolgen', 'vorfaelle', 'youtube-check'], 'Ausnahmeliste fest')
 for (const grund of Object.values(LEER_OK)) assert.ok((grund as string).length > 10, 'jede Ausnahme hat einen Grund')
 
 /* --- Prozess: check-sources.ts gegen ein Wegwerf-Repo (AK_ROOT), Meldung steht im Lauf --- */
@@ -145,4 +145,4 @@ try {
 } finally {
   rmSync(wurzel2, { recursive: true, force: true })
 }
-console.log('quellen-leer: 6 leerSeit-Fälle, 7 Meldefälle, Ausnahmeliste fest (5), Prozess-Verdrahtung ok, recordSource schreibt/behält/löscht leerSeit')
+console.log('quellen-leer: 6 leerSeit-Fälle, 7 Meldefälle, Ausnahmeliste fest (6), Prozess-Verdrahtung ok, recordSource schreibt/behält/löscht leerSeit')

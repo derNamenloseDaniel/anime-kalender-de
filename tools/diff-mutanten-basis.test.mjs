@@ -24,7 +24,7 @@ const attrappe = (mbZug, mbMain, vorfahr) => (a) => {
 }
 const { basisWaehlen } = await import(join(quelle, 'diff-mutanten.mjs'))
 assert.deepEqual(basisWaehlen([], attrappe('z1', 'm0', true)), { ref: 'origin/zug', grund: 'Kopf stammt von zug' }, 'Zweig von zug')
-assert.equal(basisWaehlen([], attrappe('m0', 'm0', true)).ref, 'origin/main', 'gleiche Merge-Basis (Zweig von main)')
+assert.deepEqual(basisWaehlen([], attrappe('m0', 'm0', true)), { ref: 'origin/main', grund: 'Standard' }, 'gleiche Merge-Basis (Zweig von main)')
 assert.equal(basisWaehlen([], attrappe('z1', 'm0', false)).ref, 'origin/main', 'main-Basis ist kein Vorfahr der zug-Basis')
 assert.equal(basisWaehlen([], attrappe(null, 'm0', true)).ref, 'origin/main', 'kein origin/zug')
 assert.equal(basisWaehlen([], attrappe('z1', null, true)).ref, 'origin/main', 'kein origin/main')
@@ -96,6 +96,14 @@ try {
   assert.ok(r.stderr.split('\n')[0].includes('Basis origin/main'), `Zweig von weiterem main: erste Zeile\n${r.stderr.slice(0, 300)}`)
   assert.deepEqual(dateienIn(r.stdout), ['tools/probe.mjs'], 'Zweig von weiterem main: nur eigene Dateien')
   console.log('  ✓ main weiter als zug: Basis origin/main')
+  // großer Diff (> 1 MB git-Ausgabe, Standardpuffer von execFileSync): der Lauf bricht nicht ab
+  schreibe('tools/gross.txt', `${'x'.repeat(99)}\n`.repeat(14000))
+  git('add', '-A')
+  git('commit', '-q', '-m', 'gross')
+  r = lauf()
+  assert.equal(r.status, 0, `großer Diff: Exit ${r.status}\n${r.stderr.slice(0, 300)}`)
+  assert.deepEqual(dateienIn(r.stdout), ['tools/probe.mjs'], 'großer Diff: nur eigene Code-Dateien')
+  console.log('  ✓ großer Diff über 1 MB')
   // ohne --liste steht die Basis in der ersten stdout-Zeile
   const v = spawnSync(process.execPath, [join('tools', 'diff-mutanten.mjs'), '--ohne-coverage', '--test', 'node -e "process.exit(0)"'], { cwd: wurzel, encoding: 'utf8', timeout: 90000, stdio: ['ignore', 'pipe', 'pipe'] })
   assert.ok(v.stdout.split('\n')[0].includes('Basis origin/main'), `ohne --liste: erste stdout-Zeile\n${v.stdout.slice(0, 300)}${v.stderr.slice(0, 300)}`)

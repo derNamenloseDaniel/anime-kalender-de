@@ -10,6 +10,7 @@ import { chromium } from 'playwright'
 import { existsSync, readFileSync, utimesSync } from 'node:fs'
 import { join } from 'node:path'
 import { browserDa } from './browser-weiche.mjs'
+import { ersterGelungener } from './zeit-wiederholung.mjs'
 import { kalenderSeite, kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
 if (!browserDa('ladezeiten-messen.test', chromium)) process.exit()
@@ -69,8 +70,12 @@ try {
   // Schneller Lauf: Exit 0, alle neun Zeilen mit ihrer Grenze, keine „ZU LANGSAM“, Ergebnisdatei.
   utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-12-31T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))
   const ausgabe = join(wurzel, 'erg/messung.json')
-  const gut = lauf(['--ausgabe', ausgabe])
-  assert.equal(gut.code, 0, gut.aus)
+  // Zeitgrenze, Einzelmessung: auf einem ausgelasteten CI-Rechner lag „Kalender sichtbar“ einmal bei 1360 ms gegen 1344 ms (Lauf 48857487247,
+  // PR 6562), bei 1613 ms im Nachlauf 48878227070. Last verlängert nur: bis zu dreimal messen, der erste Lauf unter den Grenzen genügt;
+  // eine echte Verlangsamung reißt sie in jedem Versuch (Fall unten).
+  const gutLaeufe = ersterGelungener(() => lauf(['--ausgabe', ausgabe]), (l) => l.code === 0)
+  const gut = gutLaeufe.ergebnis
+  assert.equal(gut.code, 0, `${gutLaeufe.alle.length} Versuche, letzter: ${gut.aus}`)
   assert.ok(gut.stdout.startsWith('Messgröße'), gut.stdout)
   assert.ok(gut.stdout.split('\n')[0].includes('Median') && gut.stdout.split('\n')[0].includes('Grenze') && gut.stdout.split('\n')[0].includes('min–max (ms)'))
   const zeilen = tabelle(gut.stdout)
@@ -90,7 +95,9 @@ try {
   // Termin erst nach 1500 ms: nur „Kalender sichtbar“ reißt die Grenze, Exit 1.
   schreibe(wurzel, 'dist/index.html', kalenderSeite({ verzoegerungMs: 1500 }))
   utimesSync(join(wurzel, 'dist/index.html'), new Date('2026-12-31T00:00:00Z'), new Date('2026-12-31T00:00:00Z'))
-  const langsam = lauf()
+  // Auch hier kann Last eine andere Zeile über ihre Grenze schieben; erwartet wird der Lauf, in dem es allein „Kalender sichtbar“ ist.
+  const nurSichtbar = (l) => l.code === 1 && Object.entries(tabelle(l.stdout)).filter(([, z]) => z.langsam).map(([n]) => n).join() === 'Kalender sichtbar'
+  const langsam = ersterGelungener(() => lauf(), nurSichtbar).ergebnis
   assert.equal(langsam.code, 1, langsam.aus)
   const lz = tabelle(langsam.stdout)
   assert.deepEqual(Object.entries(lz).filter(([, z]) => z.langsam).map(([n]) => n), ['Kalender sichtbar'])

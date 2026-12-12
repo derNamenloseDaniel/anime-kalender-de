@@ -13,10 +13,32 @@ export interface NummernFolge {
   datum?: string
 }
 
-/** Titel (AniList-ID) → Nummern, die in der Quelle wirklich zweimal vorkommen: 131586 Folge 10 (zwei Ausstrahlungen mit eigenem Titel), 151126 Folge 13 (Teil 1 und Teil 2). */
-export const ECHTE_DOPPELUNGEN: Record<number, number[]> = { 131586: [10], 151126: [13] }
+/** Titel (AniList-ID) → Nummern, die in der Quelle wirklich zweimal vorkommen: 151126 Folge 13 (Teil 1 und Teil 2). */
+export const ECHTE_DOPPELUNGEN: Record<number, number[]> = { 151126: [13] }
 
 const FELDER = ['minuten', 'de', 'en', 'ja', 'datum'] as const
+
+/**
+ * Zeilen, die aniSearch in die Folgenliste schreibt, die aber keine Folge des Titels sind (N-220, 12.12.2026). Belegt ist jede Zeile dadurch, dass die übrigen
+ * Zeilen die Folgenzahl des Titels ergeben, die AniList und aniSearch (`info.episodes`) nennen:
+ * - 131586 (86 Teil 2, 12 Folgen): die zweite Nummer 10 vom 05.03.2022 ist die Zusammenfassung „At Least as a Human“ (Folge 21.5 der en.wikipedia-Liste „List of 86 episodes“), keine Ausstrahlung von Folge 10.
+ * - 151126 (OVA, 2 Folgen): die leeren Zeilen 1 und 2 (ohne Titel, Datum, Minuten) stehen neben den zwei belegten Teilen (Nummer 13, Teil 1 und 2; aniSearch zählt 2).
+ * - 188055 (Tayo 2, 26 Folgen): die leere Zeile 26 steht neben Folge 27 „Hanas besonderer Tag“; ohne sie bleiben 26 Zeilen (TMDB Staffel 2: 26).
+ * `datum` nennt die Zeile genau (nur sie fällt); `leer` trifft nur eine Zeile, die außer der Nummer kein Feld trägt.
+ */
+export const KEINE_FOLGE: Record<number, { nr: number; datum?: string; leer?: true }[]> = {
+  131586: [{ nr: 10, datum: '2022-03-05' }],
+  151126: [{ nr: 1, leer: true }, { nr: 2, leer: true }],
+  188055: [{ nr: 26, leer: true }],
+}
+
+const ohneFelder = (z: NummernFolge): boolean => FELDER.every((k) => z[k] === undefined)
+
+/** Die Liste ohne die Zeilen, die `KEINE_FOLGE` für diesen Titel nennt. */
+export function ohneKeineFolge<T extends NummernFolge>(titelId: number, f: T[]): T[] {
+  const weg = KEINE_FOLGE[titelId] ?? []
+  return f.filter((z) => !weg.some((w) => w.nr === z.nr && (w.leer ? ohneFelder(z) : w.datum === z.datum)))
+}
 
 /** Zwei Zeilen widersprechen sich, wenn ein Feld in beiden steht und verschieden ist. */
 function widersprechen(a: NummernFolge, b: NummernFolge): boolean {

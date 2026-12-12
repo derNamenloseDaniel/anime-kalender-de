@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "86 Teil 2: Folgenliste ohne doppelte Folge 10"
+untertitel: Auch bei Tayo 2 und I’m Quitting Heroing OVA
+wartetAuf: "Nächster Bestandsbau nach dem PR zu data/folgenzahl-widersprueche-n220. Probe: public/data/folgen/131586.json hat 12 Zeilen (bisher 13), 188055 hat 26 (bisher 27), 151126 hat 2 (bisher 4). Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-12'

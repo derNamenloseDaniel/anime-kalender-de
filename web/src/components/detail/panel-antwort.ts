@@ -150,7 +150,7 @@ export function usePanelAntwort(eingabe: PanelAntwortEingabe) {
    */
   const dubZeilen = dubZeilenVon({ title, t, releases, today })
   /* Die Folgenangabe kommt aus `detail/folgen-angabe.ts` (Zerlegung, 29.09.2026) — einmal gebunden. */
-  const folgenAngabeFuer = folgenAuskunft({ releases, title, t, releaseJePlattform: sichten.releaseJePlattform, today })
+  const folgenAngabeFuer = folgenAuskunft({ releases, title, t, releaseJePlattform: sichten.releaseJePlattform, today, jetzt: new Date() })
 
   return { ...sichten, dubZeilen, folgenAngabeFuer, ...useAntwortKasten(eingabe, sichten) }
 }

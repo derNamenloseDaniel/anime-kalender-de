@@ -5,10 +5,8 @@
  * liefert den Verlauf („wann, wie oft, wie lang") und einen Alarm, wenn mehrere Messungen hintereinander schlecht sind.
  * Der Abruf läuft bei Cloudflare, also außerhalb von GitHub Pages; er zeigt, was ein Besucher von außen erreicht.
  */
-import { type Mail, type MailEnv } from './mail.ts'
-import { sendeUndZaehle } from './mail-zaehler.ts'
+import { type AlarmEnv, FRIST_SCHNELL_MIN, alarmAufraeumen, alarmLoeschen, alarmSetzen, alarmSicherung } from './waechter-alarm.ts'
 import { LANGSAM_MS, SCHLECHT_IN_FOLGE, alarmEntscheidung } from '../../shared/schnellmessung-regeln.ts'
-import { fehlerLog } from './werte.ts'
 
 export interface Probe {
   name: string
@@ -66,10 +64,7 @@ export async function githubPagesStatus(): Promise<string> {
   }
 }
 
-export interface SchnellEnv extends MailEnv {
-  DB: D1Database
-  MONITOR_EMAIL?: string
-}
+export type SchnellEnv = AlarmEnv
 
 export async function runSchnellmessung(env: SchnellEnv, now: Date): Promise<string> {
   const nowIso = now.toISOString()
@@ -84,31 +79,39 @@ export async function runSchnellmessung(env: SchnellEnv, now: Date): Promise<str
   ])
   const meldungen: string[] = []
   for (const probe of PROBEN) meldungen.push(await alarmPruefen(env, probe, nowIso))
+  // Einmal je Stunde zur halben Stunde, nie neben den Stunden-Wächtern um :00: abgelaufene Alarme wegräumen und die 24-h-Sicherungsmail (waechter-alarm.ts)
+  if (now.getUTCMinutes() >= 30 && now.getUTCMinutes() < 35) {
+    await alarmAufraeumen(env, now)
+    await alarmSicherung(env, now)
+  }
   return meldungen.join(' | ')
 }
 
+/** Name des Alarms in der Ablage (`waechter-alarm.ts`), je Probe einer. */
+export const schnellAlarmName = (probe: Probe) => `schnellmessung-${probe.name.toLowerCase()}`
+const befundText = (probe: Probe, grund: string) => `${probe.url}: seit ${SCHLECHT_IN_FOLGE} Messungen in Folge zu langsam oder nicht erreichbar. Letzter Grund: ${grund}`
+
+/** Der Alarm geht seit 12.12.2026 an Claude (Ablage `waechter-alarm.ts`, Zeile `ALARM Worker-Wächter …` in laeufe-aufraeumen), nicht mehr als Mail an Daniel. */
 async function alarmPruefen(env: SchnellEnv, probe: Probe, nowIso: string): Promise<string> {
   const { results } = await env.DB.prepare('SELECT ok, total_ms, grund FROM site_probe WHERE url = ?1 ORDER BY checked_at DESC LIMIT ?2').bind(probe.url, SCHLECHT_IN_FOLGE).all<{ ok: number; total_ms: number; grund: string | null }>()
   const letzte = results ?? []
-  const offen = await env.DB.prepare('SELECT id FROM monitor_alarm WHERE url = ?1 AND geschlossen_am IS NULL').bind(probe.url).first<{ id: number }>()
+  const offen = await env.DB.prepare('SELECT id, grund, seit FROM monitor_alarm WHERE url = ?1 AND geschlossen_am IS NULL').bind(probe.url).first<{ id: number; grund: string | null; seit: string }>()
   const entscheidung = alarmEntscheidung(letzte, Boolean(offen))
+  const name = schnellAlarmName(probe)
   if (entscheidung === 'zu' && offen) {
     await env.DB.prepare('UPDATE monitor_alarm SET geschlossen_am = ?1 WHERE id = ?2').bind(nowIso, offen.id).run()
+    await alarmLoeschen(env, name)
     return `${probe.name}: Alarm geschlossen`
   }
-  if (entscheidung !== 'auf') return `${probe.name}: ${letzte[0]?.total_ms ?? '?'} ms`
+  if (entscheidung !== 'auf') {
+    // Ein offener Alarm bleibt offen (`zuletzt` und die 24-h-Sicherung laufen mit); ohne offenen Alarm räumt der Aufruf einen übrig gebliebenen Eintrag weg.
+    if (offen) await alarmSetzen(env, name, befundText(probe, offen.grund ?? 'unbekannt'), new Date(nowIso), { seit: offen.seit, fristMin: FRIST_SCHNELL_MIN })
+    else await alarmLoeschen(env, name)
+    return `${probe.name}: ${letzte[0]?.total_ms ?? '?'} ms`
+  }
   const hoster = await githubPagesStatus()
   const grund = `${letzte[0]?.grund ?? `langsamer als ${LANGSAM_MS} ms`}; ${hoster}`
   await env.DB.prepare('INSERT INTO monitor_alarm (url, seit, grund) VALUES (?1, ?2, ?3)').bind(probe.url, nowIso, grund).run()
-  if (env.MONITOR_EMAIL) {
-    const mail: Mail = {
-      to: env.MONITOR_EMAIL,
-      subject: `Anime-Kalender: ${probe.name} antwortet schlecht`,
-      text: `${probe.url}\nSeit drei Messungen in Folge (je 5 Minuten Abstand) zu langsam oder nicht erreichbar.\nLetzter Grund: ${grund}\nAuswertung: Tabellen site_probe und monitor_alarm in der Datenbank.`,
-      html: `<p><b>${probe.url}</b></p><p>Seit drei Messungen in Folge (je 5 Minuten Abstand) zu langsam oder nicht erreichbar.</p><p>Letzter Grund: ${grund}</p>`,
-      fromName: 'Anime-Kalender Wächter',
-    }
-    await sendeUndZaehle(env, mail).catch((e) => fehlerLog('[schnell] Mail fehlgeschlagen', e))
-  }
+  await alarmSetzen(env, schnellAlarmName(probe), befundText(probe, grund), new Date(nowIso), { seit: nowIso, fristMin: FRIST_SCHNELL_MIN })
   return `${probe.name}: ALARM (${grund})`
 }

@@ -29,7 +29,7 @@ export type AnstossErgebnis = 'gestartet' | 'wartet-schon' | 'ohne-token' | 'abg
 export async function stosseBauAn(env: Env): Promise<AnstossErgebnis> {
   if (!env.GITHUB_WECKER_TOKEN) return 'ohne-token'
   if (await kontoMarkiert(KOPF(env), BESITZER)) {
-    await meldeKontoMarkiert(env, BESITZER, false)
+    await meldeKontoMarkiert(env, BESITZER, new Date())
     return 'konto-markiert'
   }
   const laeufe = await letzteLaeufe(env, STANDARD_REPO, BAU).catch((e) => {

@@ -13,7 +13,7 @@ import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Release, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
-import { davorOhneBeleg } from './lib/folgen-vor-start.ts'
+import { ausstrahlungBelegtFolgen, davorOhneBeleg } from './lib/folgen-vor-start.ts'
 import { abwurfBereich, folgenVorDemStart, zaehlSpanne } from '../web/src/components/detail/antwort-davor.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 ignoriereCss()
@@ -124,6 +124,35 @@ const zwei = [abwurf(900415, 1, 8), { ...abwurf(900415, 9, 8), slug: 'p900415-zw
 pruefe('Bestand: früherer Termin ab Folge 1 deckt die Folgen davor (zwei Termine, Reihenfolge egal)', davorOhneBeleg([titel(900415, 16)], zwei, HEUTE).length === 0 && davorOhneBeleg([titel(900415, 16)], [...zwei].reverse(), HEUTE).length === 0)
 const ohneNamen = { ...titel(900416, 16), titleEn: undefined } as unknown as Title
 pruefe('Bestand: Titel ohne Namen meldet die Kennung als Namen', davorOhneBeleg([ohneNamen], [abwurf(900416, 9, 8)], HEUTE)[0]?.titel === '900416')
+
+/* Yuna & Stitch Staffel 3 (Titel 8964, 12.12.2026): drei Fernsehsendungen der Folgen 27–29, aniSearch: deutsche Fassung synchronisiert, 17.06.–26.07.2013, 29 Folgen.
+   Die Form der Ausgabe stammt aus `terminAusEintrag` an der echten aniSearch-Zeile (von, bis, publisher, synchro). */
+const DE_2013 = { von: '2013-06-17', bis: '2013-07-26', publisher: 'The Walt Disney Company', synchro: true }
+const stitch = (id: number, de?: Title['deErstausgabe']): Title => ({ ...titel(id, 29), streams: [], ...(de ? { deErstausgabe: de } : {}) }) as Title
+const fernsehen = (id: number): Release =>
+  ({ slug: `auto-${id}-tv-disney-channel`, titleId: id, name: 'Yuna & Stitch', platform: 'tv', sender: 'Disney Channel', releaseType: 'weekly', year: 2026, sources: ['https://example.org/tv'], schedule: { firstEpisodeDate: '2026-09-27', firstEpisodeNumber: 27, episodeCount: 3 } }) as unknown as Release
+const ohneBelegStitch = davorOhneBeleg([stitch(900431)], [fernsehen(900431)], HEUTE)
+pruefe('Stitch ohne deutsche Ausstrahlung: Folgen 1–26 gemeldet (Gegenprobe zur Regel)', ohneBelegStitch.length === 1 && ohneBelegStitch[0]!.fehlen.length === 26 && ohneBelegStitch[0]!.fehlen[25] === 26, ohneBelegStitch)
+pruefe('Stitch mit abgeschlossener deutscher Ausstrahlung 2013: nichts gemeldet', davorOhneBeleg([stitch(900432, DE_2013)], [fernsehen(900432)], HEUTE).length === 0)
+/* Jeder Grenzfall der Ausstrahlung ist ein eigener Titel, in dem nur diese Bedingung fehlt; HEUTE ist 2026-11-26. */
+const grenzen = [
+  stitch(900433, DE_2013),
+  stitch(900434, { ...DE_2013, bis: '2026-11-26' }),
+  stitch(900435, { ...DE_2013, bis: '2026-11-25' }),
+  stitch(900436, { ...DE_2013, synchro: false }),
+  stitch(900437, { ...DE_2013, teil: true }),
+  stitch(900438, { von: '2013-06-17', publisher: 'The Walt Disney Company', synchro: true }),
+  stitch(900439, { bis: '2013-07-26', synchro: true }),
+  stitch(900440, { ...DE_2013, bis: '2027-01-31' }),
+]
+const gemeldet = davorOhneBeleg(grenzen, grenzen.map((t) => fernsehen(t.id)), HEUTE).map((f) => f.titleId)
+pruefe('Ausstrahlung: Endtag heute, künftig, ohne Synchro, abgebrochen, ohne Endtag, ohne Starttag werden gemeldet; Endtag gestern und 2013 nicht', JSON.stringify(gemeldet) === JSON.stringify([900434, 900436, 900437, 900438, 900439, 900440]), gemeldet)
+pruefe('ausstrahlungBelegtFolgen: ohne Folgenzahl nichts, mit 29 genau 1–29', ausstrahlungBelegtFolgen(stitch(900441, DE_2013), HEUTE, undefined).size === 0 && JSON.stringify([...ausstrahlungBelegtFolgen(stitch(900441, DE_2013), HEUTE, 29)]) === JSON.stringify(Array.from({ length: 29 }, (_, i) => i + 1)))
+/* Der Kasten ist von der Regel unberührt: Mit Synchro-Marke sagt er „Alle 29 Folgen auf Deutsch“, ohne die Marke zählt er nur die Sendungen („0 von 29“ vor dem Start). */
+const stitchKasten = await kastenText(stitch(900442, DE_2013), [fernsehen(900442)], '2026-10-05')
+pruefe('Stitch-Kasten mit Ausstrahlung 2013: „Alle 29 Folgen auf Deutsch“, kein „von 29 erschienen“', stitchKasten.includes('Alle 29 Folgen auf Deutsch') && !stitchKasten.includes('von 29'), stitchKasten)
+const stitchOhne = await kastenText(stitch(900443), [fernsehen(900443)], '2026-10-05')
+pruefe('Stitch-Kasten ohne Ausstrahlung: „2 von 29 Folgen erschienen“ (nur die Sendungen)', stitchOhne.includes('2 von 29 Folgen erschienen'), stitchOhne)
 
 /* Verdrahtung des Bestandswächters als eigener Prozess gegen einen Wegwerf-Ordner: Fund mit Marke, Zählzeile, Exitcode (Prüfer 5072). */
 const wurzel = mkdtempSync(join(tmpdir(), 'folgen-vor-start-'))

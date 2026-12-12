@@ -116,8 +116,8 @@ const TAEGLICH = {
   'wikipedia-sprecher': 4,
 }
 const WOCHE = ['adn-catalog', 'anisearch-eintraege', 'crunchyroll-dub', 'justwatch-audio', 'motn-changes']
-// Quelle aus der Cloud gesperrt (tv.de, HTTP 403 seit 06.11.2026): bewusst lange Frist, Alarm erst bei 60 Tagen.
-const SPERRE_CLOUD = { 'tv-de': 30 }
+// Quelle aus der Cloud gesperrt (tv.de, HTTP 403 seit 06.11.2026): bewusst lange Frist (90 Tage seit 12.12.2026; Blocker und Sender-Wächter melden die Lücke weiter).
+const SPERRE_CLOUD = { 'tv-de': 90 }
 for (const name of new Set([...Object.keys(stunde), ...Object.keys(tag)])) {
   if (name in SPERRE_CLOUD) assert.equal(FRISTEN[name], SPERRE_CLOUD[name], `${name}: Frist ${FRISTEN[name]}, erwartet ${SPERRE_CLOUD[name]}`)
   else if (WOCHE.includes(name)) assert.ok(FRISTEN[name] >= 9, `${name}: Wochenquelle mit Frist ${FRISTEN[name]} < 9`)

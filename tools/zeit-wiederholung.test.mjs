@@ -1,0 +1,57 @@
+/**
+ * Test für tools/zeit-wiederholung.mjs: Rauschen (ein Ausreißer über der Grenze) besteht, echte Verlangsamung (+30 % in jedem Versuch) bleibt rot.
+ * Soll: Grenze 100 ms, wahre Zeit 90 ms. Ausreißer-Folgen bestehen nach dem ersten guten Versuch und messen danach nicht weiter; +30 % (117 ms)
+ * in allen Versuchen = nicht gelungen mit allen Versuchen im Ergebnis; knapp darunter/darüber je ein Fall (100 besteht, 101 nicht).
+ */
+import assert from 'node:assert/strict'
+import { ersterGelungener, VERSUCHE } from './zeit-wiederholung.mjs'
+
+const GRENZE = 100
+const ok = (ms) => ms <= GRENZE
+/** Messung aus fester Folge; zählt die Aufrufe. */
+const folge = (werte) => {
+  const f = { aufrufe: 0, messe: (nr) => (f.aufrufe++, werte[nr] ?? werte[werte.length - 1]) }
+  return f
+}
+
+assert.equal(VERSUCHE, 3)
+
+// Normalfall: erster Versuch gut, keine Wiederholung.
+let f = folge([90])
+let r = ersterGelungener(f.messe, ok)
+assert.deepEqual([r.gelungen, r.ergebnis, f.aufrufe], [true, 90, 1])
+
+// Rauschen: einmal 1,2 % über der Grenze (wie 1360/1344), dann gut -> besteht nach 2 Versuchen.
+f = folge([101, 90])
+r = ersterGelungener(f.messe, ok)
+assert.deepEqual([r.gelungen, r.ergebnis, f.aufrufe, r.alle], [true, 90, 2, [101, 90]])
+
+// Zweimal Ausreißer, dritter gut -> besteht, genau 3 Versuche.
+f = folge([180, 150, 95])
+r = ersterGelungener(f.messe, ok)
+assert.deepEqual([r.gelungen, r.ergebnis, f.aufrufe], [true, 95, 3])
+
+// Echte Verlangsamung +30 % (90 -> 117 ms) in jedem Versuch: rot, alle Versuche gemessen.
+f = folge([117, 117, 117])
+r = ersterGelungener(f.messe, ok)
+assert.deepEqual([r.gelungen, f.aufrufe, r.alle], [false, 3, [117, 117, 117]])
+assert.equal(r.ergebnis, 117)
+
+// Auch +30 % mit Rauschen nach unten bleibt rot, solange kein Versuch die Grenze einhält.
+f = folge([140, 117, 121])
+r = ersterGelungener(f.messe, ok)
+assert.deepEqual([r.gelungen, r.ergebnis, r.alle], [false, 121, [140, 117, 121]])
+
+// Grenzen: genau 100 besteht, 101 in allen Versuchen nicht.
+assert.equal(ersterGelungener(folge([100]).messe, ok).gelungen, true)
+assert.equal(ersterGelungener(folge([101]).messe, ok).gelungen, false)
+
+// Versuchszahl ist ein Parameter: bei 1 keine Wiederholung, bei 5 fünf Versuche.
+f = folge([101, 90])
+assert.equal(ersterGelungener(f.messe, ok, 1).gelungen, false)
+assert.equal(f.aufrufe, 1)
+f = folge([200, 200, 200, 200, 99])
+r = ersterGelungener(f.messe, ok, 5)
+assert.deepEqual([r.gelungen, f.aufrufe], [true, 5])
+
+console.log('zeit-wiederholung.test: ok (Normalfall, Rauschen 1x/2x, +30 % rot, Grenze 100/101, Versuchszahl)')

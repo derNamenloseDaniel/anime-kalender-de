@@ -13,7 +13,7 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { chromium } from 'playwright'
-import { BASIS, ausDistLiefern, fehlendUrteil, ergebnis, heapNachGc, leerlaufMessen, messhaken, timerHaken } from './tempo-kern.mjs'
+import { BASIS, ausDistLiefern, fehlendUrteil, fremdhostsAbfangen, fremdUrteil, ergebnis, heapNachGc, leerlaufMessen, messhaken, timerHaken } from './tempo-kern.mjs'
 import { urteil } from './leerlauf-urteil.mjs'
 
 const arg = (name, vorgabe) => (process.argv.includes(`--${name}`) ? process.argv[process.argv.indexOf(`--${name}`) + 1] : vorgabe)
@@ -30,12 +30,15 @@ const RUNDE = ['#/monat', '#/datenbank?wm=80&wx=1&staffeln=1', '#/news', '#/date
 const RUNDEN = 4
 /** Vom Build nicht gelieferte Anfragen aller Kontexte (siehe `ausDistLiefern`). */
 const FEHLEND = []
+/** Abgefangene Anfragen an Fremdhosts aller Kontexte (siehe `fremdhostsAbfangen`). */
+const FREMD = []
 /** Caches (Panel, News, Datenbank-Zeilen) füllen sich in den ersten zwei Runden: 18.11.2026 je Runde +0,8/+0,15/+0,12/… MB, danach < 0,1 MB. */
 const AUFWAERMEN = 2
 
 async function neueSeite(browser, adresse) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' })
   if (DIST) await ausDistLiefern(ctx, DIST, FEHLEND)
+  if (DIST) await fremdhostsAbfangen(ctx, FREMD)
   const seite = await ctx.newPage()
   await seite.addInitScript(timerHaken)
   await seite.addInitScript(messhaken)
@@ -94,6 +97,7 @@ async function main() {
   if (DIST) {
     const f = fehlendUrteil(FEHLEND)
     if (!f.ok) fehler.push(f.zeile)
+    console.log(fremdUrteil(FREMD).zeile)
   }
   const md = bericht(ansichten, leck, fehler)
   console.log(md)

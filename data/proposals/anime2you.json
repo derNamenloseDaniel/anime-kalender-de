@@ -1,15 +1,30 @@
 {
-  "scrapedAt": "2026-12-12T04:19:51.198Z",
+  "scrapedAt": "2026-12-12T10:02:01.312Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 39,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 46,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: 133 Anime-Produkte von polyband zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1084067/akiba-pass-shop-polyband-aktion/",
+      "publishedAt": "2026-12-12",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-12",
+          "context": "hlreiche Angebote zu Produkten von polyband anime – allerdings nur am 12. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 133 Produkte zu"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Vier März-Neuheiten 2027 bei Anime Planet vorbestellbar",
       "articleUrl": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",

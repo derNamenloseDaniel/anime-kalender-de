@@ -5,9 +5,10 @@
 // Aufruf: node tools/wissensbaum-erhalt.mjs --vorher <datei> [--vorher <datei> …] --kern <datei> [--baum <ordner>] [--ausnahmen <json>]
 // Mehrere --vorher (Regeldateien, CLAUDE.md) werden zusammengelegt; ohne --baum entfällt die Prüfung der Blätter.
 // Kürzel-Ordner im Kern („`.claude/baum/bauen/` (B)“) gelten relativ zum Arbeitsordner.
+// Eine `INDEX.md` unter dem Baum ist ein Index (Regel von `wissensbaum-pruefen.mjs`): kein Blatt, ihre Zeilen verweisen.
 // Exit 0 = alles erhalten und erreichbar, 1 = Fund (je Fund eine Zeile) oder Vorher-Datei ohne Sätze, 2 = Aufruffehler.
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, relative, resolve, sep } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 
@@ -86,6 +87,25 @@ export function vergleiche(vorher, nachherTexte, ausnahmen = []) {
   return { fehlt, zaehler, gesamt: satz.gesamt }
 }
 
+export const BAUM = '.claude/baum'
+const INDEX_PFAD = /`([^`\n]+\.md)`|\]\(([^)\s#]+\.md)(?:#[^)\s]*)?\)/g
+
+/** Blätter, die ein Index nennt (Backtick-Pfad ab Wurzel oder Markdown-Link relativ) unter `.claude/baum/`; Fachnachschlag außerhalb zählt nicht als Ziel. Gleiche Regel für `wissensbaum-pruefen.mjs`. */
+export function indexZiele(wurzel, indexDatei, text) {
+  const ziele = []
+  const fehler = []
+  const baum = resolve(wurzel, BAUM) + sep
+  for (const zeile of text.split('\n')) {
+    for (const m of zeile.matchAll(INDEX_PFAD)) {
+      const ziel = m[1] ? resolve(wurzel, m[1]) : resolve(wurzel, dirname(indexDatei), m[2])
+      const rest = zeile.replace(INDEX_PFAD, '').replace(/^[\s\-*:–—|]+|[\s\-*:–—|]+$/g, '')
+      if (!rest) fehler.push(`${indexDatei}: Indexzeile ohne Auslöser: ${m[1] ?? m[2]}`)
+      if (ziel.startsWith(baum)) ziele.push(ziel)
+    }
+  }
+  return { ziele, fehler }
+}
+
 const VERWEIS = /([A-Z]) ([a-z0-9-]+)(?: \(([^()]*)\))?(, |\.$)/y
 
 /** Blattverweise des Kerns: Zeilen „Blätter:“/„Blatt: B name (Auslöser), T name (Auslöser).“, Kürzel aus „`ordner/` (B)“. */
@@ -108,10 +128,19 @@ export function verweise(kern) {
   return { ziele, fehler }
 }
 
-/** Jedes Blatt verwiesen, jeder Verweis trifft ein Blatt; Pfade absolut, Verweise relativ zu `wurzel`. */
-export function erreichbarkeit(kern, blaetter, wurzel) {
+/**
+ * Jedes Blatt verwiesen, jeder Verweis trifft ein Blatt; Pfade absolut, Verweise relativ zu `wurzel`.
+ * `indizes` = [[Pfad relativ zu `wurzel`, Text]]: wie in `wissensbaum-pruefen.mjs` ist ein Index eine eigene Wurzel der
+ * Erreichbarkeit (kein Blatt, keine Kette zum Kern nötig); was er nennt, gilt als verwiesen.
+ */
+export function erreichbarkeit(kern, blaetter, wurzel, indizes = []) {
   const { ziele, fehler } = verweise(kern)
   const verwiesen = new Set(ziele.map((z) => resolve(wurzel, z)))
+  for (const [datei, text] of indizes) {
+    const v = indexZiele(wurzel, datei, text)
+    fehler.push(...v.fehler)
+    for (const z of v.ziele) verwiesen.add(z)
+  }
   const da = new Set(blaetter.map((b) => resolve(b)))
   const rel = (p) => relative(wurzel, p).split(sep).join('/')
   for (const z of verwiesen) if (!da.has(z)) fehler.push(`Verweis ohne Blatt: ${rel(z)}`)
@@ -148,12 +177,15 @@ export function main(argv, wurzel = process.cwd()) {
   const ausnahmenDatei = argument(argv, '--ausnahmen')
   const ausnahmen = ausnahmenDatei ? JSON.parse(readFileSync(ausnahmenDatei, 'utf8')) : []
   // Ohne --baum (Wurzel-Scheibe: Regeldateien und CLAUDE.md → eine Datei) gibt es keine Blätter und nichts zu verweisen.
-  const blaetter = baum ? mdDateien(baum) : []
+  const dateien = baum ? mdDateien(baum) : []
+  const istIndex = (p) => p.endsWith(`${sep}INDEX.md`)
+  const blaetter = dateien.filter((p) => !istIndex(p))
+  const indizes = dateien.filter(istIndex).map((p) => [relative(wurzel, p).split(sep).join('/'), readFileSync(p, 'utf8')])
   const kern = readFileSync(kernDatei, 'utf8')
   const texte = [kern, ...blaetter.map((d) => readFileSync(d, 'utf8'))]
   const vorher = vorherDateien.map((d) => readFileSync(d, 'utf8')).join('\n')
   const { fehlt, zaehler, gesamt } = vergleiche(vorher, texte, ausnahmen)
-  const weg = baum ? erreichbarkeit(kern, blaetter, wurzel) : { fehler: [], zaehler: '0/0' }
+  const weg = baum ? erreichbarkeit(kern, blaetter, wurzel, indizes) : { fehler: [], zaehler: '0/0' }
   for (const z of [...fehlt, ...weg.fehler]) console.log(z)
   console.log(
     `Erhalt: Sätze ${zaehler.saetze} (${ausnahmen.length} Ausnahmen, ${zaehler.kurz} kurz), K ${zaehler.k}, Lehre ${zaehler.lehre}, ` +

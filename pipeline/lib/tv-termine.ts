@@ -571,7 +571,7 @@ export function lueckeSchliessen<T extends SendungNr>(sendungen: T[], eigene: Wi
   return sendungen.map((s, i) => {
     const vor = sendungen[i - 1]?.nr
     const nach = sendungen[i + 1]?.nr
-    if (!s.folge || s.nr !== undefined || vor === undefined || nach === undefined || nach !== vor + 2) return s
+    if (!s.folge || s.nr !== undefined || vor === undefined || nach !== vor + 2) return s
     const n = vor + 1
     const kern = folgenKern(s.folge)
     const dt = [titelBeiNummer(eigene.folgen, !eigene.url, n), titelBeiNummer(eigene.ersatz, false, n), titelBeiNummer(eigene.adn, false, n)].find((t) => {
@@ -580,6 +580,6 @@ export function lueckeSchliessen<T extends SendungNr>(sendungen: T[], eigene: Wi
       const grenze = Math.floor(Math.max(k.length, kern.length) * LUECKE_ANTEIL)
       return Math.min(k.length, kern.length) >= LUECKE_MIN_KERN && editAbstand(k, kern, grenze) <= grenze && ersatzNummerGilt([{ nr: n, dt: t }], n, s.folge!)
     })
-    return dt === undefined || sendungen.some((x) => x.nr === n && folgenKern(x.folge) !== kern) ? s : { ...s, nr: n }
+    return dt === undefined || sendungen.some((x) => x.nr === n) ? s : { ...s, nr: n }
   })
 }

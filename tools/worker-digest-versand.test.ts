@@ -15,7 +15,7 @@ import { berlinParts } from '../worker/src/werte.ts'
 import { SITES } from '../worker/src/sites.ts'
 import { schreibeStaende, schreibeVerlauf } from '../worker/src/monitor-speicher.ts'
 import type { CheckResult } from '../worker/src/monitor.ts'
-import { abonnenten, d1, fetchAttrappe, neueDatenbank, testEnv, unteraufrufe, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
+import { abonnenten, d1, fetchAttrappe, neueDatenbank, r2Attrappe, testEnv, unteraufrufe, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -160,7 +160,7 @@ async function cron(db: DatabaseSync, ausdruck: string, zeit: Date, sendeStunde 
   const offen: Promise<unknown>[] = []
   const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
   zaehlerZurueck()
-  await worker.scheduled({ cron: ausdruck, scheduledTime: zeit.getTime(), noRetry: () => {} }, testEnv(db, sendeStunde), ctx)
+  await worker.scheduled({ cron: ausdruck, scheduledTime: zeit.getTime(), noRetry: () => {} }, { ...testEnv(db, sendeStunde), BELEGE: r2Attrappe() }, ctx)
   await Promise.allSettled(offen)
 }
 
@@ -193,6 +193,21 @@ async function triggerGetrennt() {
   pruefe(zaehler.stapel.length === 0 && zaehler.einzelmails === 0, 'stündlicher Aufruf zur Sendestunde verschickt keinen Digest')
   pruefe(zahl(db, 'SELECT COUNT(*) n FROM site_status') === SITES.length, `stündlicher Aufruf: Monitor schreibt alle ${SITES.length} Seiten`)
   pruefe(unteraufrufe() + PUFFER_STUENDLICH < GRENZE, `stündlicher Aufruf: ${unteraufrufe()} + ${PUFFER_STUENDLICH} Puffer < ${GRENZE}`)
+  const gesund = unteraufrufe()
+
+  // Wächter-Alarm (12.12.2026): ein roter Durchlauf kostet in der Ablage zwei Unteraufrufe (lesen, schreiben); ein grüner keinen (der Alarm läuft ab).
+  const echt = globalThis.fetch
+  globalThis.fetch = (async (u: unknown, i?: unknown) =>
+    String(u).endsWith('data/meta.json') ? new Response(JSON.stringify({ generatedAt: '2026-01-01T00:00:00Z' })) : echt(u as string, i as RequestInit)) as typeof fetch
+  const ablage = r2Attrappe()
+  const offen: Promise<unknown>[] = []
+  const ctx = { waitUntil: (p: Promise<unknown>) => offen.push(p), passThroughOnException: () => {} } as unknown as ExecutionContext
+  zaehlerZurueck()
+  await worker.scheduled({ cron: '0 * * * *', scheduledTime: JETZT.getTime(), noRetry: () => {} }, { ...testEnv(neueDatenbank(), berlinParts(JETZT).hour), BELEGE: ablage }, ctx)
+  await Promise.allSettled(offen)
+  globalThis.fetch = echt
+  pruefe(ablage.inhalt.has('waechter/frische'), 'stündlicher Aufruf mit altem Datenstand: Alarm „frische“ liegt in der Ablage')
+  pruefe(unteraufrufe() - gesund <= 2 && unteraufrufe() < GRENZE, `stündlicher Aufruf mit Frische-Alarm: ${unteraufrufe()} (gesund ${gesund}, Alarm höchstens +2) < ${GRENZE}`)
 
   const leer = neueDatenbank()
   abonnenten(leer, 50)

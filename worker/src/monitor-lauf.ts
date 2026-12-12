@@ -9,6 +9,7 @@ import { checkAllSites, confirmOutages, type CheckResult } from './monitor.ts'
 import { schreibeStaende, schreibeVerlauf } from './monitor-speicher.ts'
 import { ladeMesswerte } from './monitor-statistik.ts'
 import { BRAND, outageMail, weeklyStatusMail } from './templates.ts'
+import { alarmSetzen } from './waechter-alarm.ts'
 
 /** Eine geprüfte Seite samt Stand, an dem die Alarmschwelle hängt. */
 export interface MonitorZeile {
@@ -124,6 +125,16 @@ export interface MeldeKontext {
   iso: string
   nowIso: string
   force?: 'alert' | 'weekly'
+}
+
+/** Name des Alarms in der Ablage (`waechter-alarm.ts`). */
+export const MONITOR_ALARM = 'seiten-monitor'
+
+/** Bestätigte Störungen (nach der Nachprüfung) als offener Alarm für Claude; ohne bestätigten Ausfall läuft er ab, ohne Aufruf (Budget des Stunden-Triggers). */
+export async function monitorAlarm(env: Env, confirmed: MonitorZeile[], jetzt: Date): Promise<void> {
+  if (confirmed.length === 0) return // grün: der Alarm läuft ab (waechter-alarm.ts)
+  const seiten = confirmed.map((z) => `${z.name} (${z.url}): ${z.reason ?? 'keine Antwort'}`).join('; ')
+  await alarmSetzen(env, MONITOR_ALARM, `${confirmed.length} Seite(n) nach Nachprüfung gestört: ${seiten}`, jetzt)
 }
 
 /** Störungsmeldung, höchstens einmal am Tag; ein erzwungener Lauf schickt auch ohne Störung. */

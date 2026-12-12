@@ -10,7 +10,8 @@ import worker from '../worker/src/index.ts'
 import { starteFaelligeLaeufe } from '../worker/src/wecker.ts'
 import { WECKPLAN, faelligeEintraege, faelligeLaeufe } from '../shared/weckplan.ts'
 import type { Env } from '../worker/src/env.ts'
-import { fetchAttrappe, neueDatenbank, testEnv, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
+import { fetchAttrappe, neueDatenbank, r2Attrappe, testEnv, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
+import { offeneAlarme } from '../worker/src/waechter-alarm.ts'
 import { festeUhr } from './feste-uhr.ts'
 
 let fehler = 0
@@ -267,7 +268,7 @@ for (const status of [403, 500]) {
   pruefe((await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER))).includes('refresh-hourly.yml'), `${status} auf /users: kein Markierungsbefund, Wecker läuft normal`)
 }
 kontoStatus = 200
-// Alarmmail: nur zur vollen Stunde und mit MONITOR_EMAIL; der 5-Minuten-Cron mailt nicht
+// Alarm für Claude statt Mail an Daniel (12.12.2026): jeder Takt hält ihn offen, nur der 5-Minuten-Cron räumt ihn bei 200 weg (der Stunden-Trigger hat kein Budget dafür)
 {
   const mails: string[] = []
   const weiterFetch = globalThis.fetch
@@ -276,11 +277,17 @@ kontoStatus = 200
     return weiterFetch(e, i)
   }) as typeof fetch
   kontoStatus = 404
-  const mitMail = { ...testEnv(neueDatenbank(), 25), GITHUB_WECKER_TOKEN: 't', MONITOR_EMAIL: 'wache@example.invalid' } as Env
+  const ablage = r2Attrappe()
+  const mitMail = { ...testEnv(neueDatenbank(), 25), GITHUB_WECKER_TOKEN: 't', MONITOR_EMAIL: 'wache@example.invalid', BELEGE: ablage } as Env
   await starteFaelligeLaeufe(mitMail, FUENF_ZEIT, true)
-  pruefe(mails.length === 0, '404 im 5-Minuten-Cron: keine Alarmmail')
+  pruefe(mails.length === 0 && (await offeneAlarme(ablage, FUENF_ZEIT)).map((a) => a.name).join() === 'konto', '404 im 5-Minuten-Cron: keine Mail, Alarm konto liegt in der Ablage')
   await starteFaelligeLaeufe(mitMail, MONTAG_VIER)
-  pruefe(mails.length === 1 && mails[0].includes('markiert'), `404 zur vollen Stunde: eine Alarmmail (${mails.length})`)
+  pruefe(mails.length === 0 && /markiert/.test((await offeneAlarme(ablage, MONTAG_VIER))[0]?.befund ?? ''), '404 zur vollen Stunde: keine Mail, Alarm mit Befund in der Ablage')
+  kontoStatus = 200
+  await starteFaelligeLaeufe(mitMail, MONTAG_VIER)
+  pruefe((await offeneAlarme(ablage, MONTAG_VIER)).length === 1, '200 im Stunden-Trigger: kein Ablage-Zugriff, der Alarm bleibt bis zum Ablauf')
+  await starteFaelligeLaeufe(mitMail, FUENF_ZEIT, true)
+  pruefe((await offeneAlarme(ablage, MONTAG_VIER)).length === 0, '200 im 5-Minuten-Cron: der Alarm ist gelöscht')
   globalThis.fetch = weiterFetch
   kontoStatus = 200
 }

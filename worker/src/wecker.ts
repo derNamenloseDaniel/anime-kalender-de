@@ -1,7 +1,8 @@
 import type { Env } from './env.ts'
 import { faelligeEintraege, startErlaubt, type LaufStand } from '../../shared/weckplan.ts'
 import { fehlerLog } from './werte.ts'
-import { kontoMarkiert, meldeKontoMarkiert, mergebereitePrs, zugHatFracht } from './konto-wache.ts'
+import { alarmLoeschen } from './waechter-alarm.ts'
+import { KONTO_ALARM, kontoMarkiert, meldeKontoMarkiert, mergebereitePrs, zugHatFracht } from './konto-wache.ts'
 
 /**
  * **Der Wecker für die Datenläufe.** GitHubs eigener Cron-Plan feuert nicht pünktlich: gemessen am 05.10.2026 kam „Stündlich" alle ~4,6 Stunden, „Täglich"
@@ -61,7 +62,8 @@ export async function starteFaelligeLaeufe(env: Env, jetzt: Date = new Date(), n
   if (!env.GITHUB_WECKER_TOKEN) return
   let faellig = faelligeEintraege(jetzt, undefined, nurFuenfMinutenCron)
   if (faellig.length === 0) return
-  if (await kontoMarkiert(KOPF(env), BESITZER)) return meldeKontoMarkiert(env, BESITZER, !nurFuenfMinutenCron)
+  if (await kontoMarkiert(KOPF(env), BESITZER)) return meldeKontoMarkiert(env, BESITZER, jetzt)
+  if (nurFuenfMinutenCron) await alarmLoeschen(env, KONTO_ALARM) // im Stunden-Trigger fehlt das Budget: dort läuft der Alarm ab (waechter-alarm.ts)
   if (faellig.some((p) => p.workflow === NACHT_MERGER) && !(await mergebereitePrs(KOPF(env), STANDARD_REPO))) {
     console.log('[wecker] nacht-merger.yml: kein offener PR mit Freigabe, kein Start')
     faellig = faellig.filter((p) => p.workflow !== NACHT_MERGER)

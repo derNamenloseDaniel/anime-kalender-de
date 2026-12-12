@@ -57,5 +57,6 @@
   {"name":"Gleichnamige: jeder Termin trägt die Folgenzahl der Meldung","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"{ ...v, folgen: String(t.episodes) }","ersetze":"v"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
   {"name":"Gleichnamige: Vorab-Titel wird ignoriert (wieder mehrdeutig)","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"vorab ?? zuordnen","ersetze":"zuordnen"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
   {"name":"Gleichnamige: gelesen zählt Vorschläge statt Fälle","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"{ gelesen: faelle.length }","ersetze":"{ gelesen: e.vorschlaege.length }"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
-  {"name":"Gleichnamige: Aufteilung je Titel entfällt","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"geordnet.flatMap((v) => faelleJeTitel(v, index))","ersetze":"geordnet.map((v) => ({ v }))"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]}
+  {"name":"Gleichnamige: Aufteilung je Titel entfällt","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","suche":"geordnet.flatMap((v) => faelleJeTitel(v, index))","ersetze":"geordnet.map((v) => ({ v }))"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]},
+  {"name":"Kinofilme: Wort fehlt im Film-Muster","aenderungen":[{"datei":"pipeline/lib/anime2you-uebernahme.ts","zeile":134,"suche":"|\\bkinofilme\\b","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme.ts"]}
 ]

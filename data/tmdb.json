@@ -4860,5 +4860,83 @@
       "primevideo"
     ],
     "inhaltAm": "2026-12-10"
+  },
+  "one-punch-man-s1-disneyplus": {
+    "tmdbId": 63926,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/tv/63926-wanpanman/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Disney Plus",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "buy"
+      }
+    ],
+    "providers": [
+      "disneyplus",
+      "crunchyroll",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-12"
+  },
+  "one-punch-man-s2-disneyplus": {},
+  "detektiv-conan-folge-1-150-crunchyroll": {
+    "tmdbId": 30983,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/tv/30983-ming-tan-zhen-konan/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "buy"
+      }
+    ],
+    "providers": [
+      "crunchyroll",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-12"
+  },
+  "detektiv-conan-folge-484-486-crunchyroll": {
+    "tmdbId": 30983,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/tv/30983-ming-tan-zhen-konan/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "buy"
+      }
+    ],
+    "providers": [
+      "crunchyroll",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-12"
   }
 }

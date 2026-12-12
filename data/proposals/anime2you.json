@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-11T23:02:03.193Z",
+  "scrapedAt": "2026-12-12T04:19:51.198Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 39,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 46,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -701,7 +701,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
@@ -978,7 +978,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -1223,7 +1223,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026",
@@ -1453,7 +1453,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -1523,7 +1523,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -1859,7 +1859,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-09"
+      "sammelGelesen": "2026-12-12"
     },
     {
       "articleTitle": "Anime-Neuheiten im Dezember 2026 auf DVD und Blu-ray",
@@ -2079,6 +2079,14 @@
           "edition": ""
         },
         {
+          "datum": "2026-12-11",
+          "titel": "Venus Wars",
+          "label": "tonkatsu-pictures",
+          "format": "film",
+          "medium": "blu-ray",
+          "edition": ""
+        },
+        {
           "datum": "2026-12-18",
           "titel": "A New Dawn",
           "label": "polyband-anime",
@@ -2167,7 +2175,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-09"
+      "discGelesen": "2026-12-12"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",

@@ -10520,18 +10520,9 @@
   ],
   "auto-a2y-109-disc-2027-03-25": [
     {
-      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
       "name": "anime2you.de",
-      "gesehenAm": "2026-12-09",
-      "sagt": "2027-03-25",
-      "stand": "aktuell"
-    }
-  ],
-  "auto-a2y-179950-disc-2027-03-25": [
-    {
-      "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-12-11",
+      "gesehenAm": "2026-12-12",
       "sagt": "2027-03-25",
       "stand": "aktuell"
     },
@@ -10543,13 +10534,43 @@
       "stand": "vermutlich-ueberholt"
     }
   ],
-  "auto-a2y-196144-disc-2027-03-25": [
+  "auto-a2y-179950-disc-2027-03-25": [
+    {
+      "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-12",
+      "sagt": "2027-03-25",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-11",
       "sagt": "2027-03-25",
+      "stand": "vermutlich-ueberholt"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-09",
+      "sagt": "2027-03-25",
+      "stand": "vermutlich-ueberholt"
+    }
+  ],
+  "auto-a2y-196144-disc-2027-03-25": [
+    {
+      "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-12",
+      "sagt": "2027-03-25",
       "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-11",
+      "sagt": "2027-03-25",
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -10692,6 +10713,15 @@
       "url": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-12",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-966-disc-2027-01-29": [
+    {
+      "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-12",
+      "sagt": "2027-01-29",
       "stand": "aktuell"
     }
   ]

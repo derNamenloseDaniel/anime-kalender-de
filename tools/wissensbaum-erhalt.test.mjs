@@ -68,6 +68,63 @@ function verweisFaelle() {
   assert.deepEqual(extra, { fehler: ['Blatt ohne Verweis: b/vier.md'], zaehler: '3/4' })
 }
 
+/** Index (Regel wie `wissensbaum-pruefen.mjs`): je Rolle zwei Glieder; ein Index ist eigene Wurzel, kein Blatt. */
+function indexFaelle() {
+  const w = join(tmpdir(), 'wurzel')
+  const B = '.claude/baum'
+  const KERN = `Ordner \`${B}/b/\` (B).\nBlätter: B eins (vor dem Bau), B zwei (vor dem Test).\n`
+  const kernBlaetter = ['eins', 'zwei'].map((n) => join(w, B, 'b', `${n}.md`))
+  const indexBlaetter = ['a', 'b'].map((n) => join(w, B, 'x', `${n}.md`))
+  const INDEX = `# Index\n\n- \`${B}/x/a.md\`: vor dem Push, wenn A berührt ist.\n- [b](x/b.md) — wenn B berührt ist.\n- \`docs/wissen/karte.md\`: Fachnachschlag außerhalb zählt nicht.\n`
+  const indizes = [[`${B}/INDEX.md`, INDEX]]
+  const alle = [...kernBlaetter, ...indexBlaetter]
+  assert.deepEqual(erreichbarkeit(KERN, alle, w, indizes), { fehler: [], zaehler: '4/4' }, 'zwei Blätter über den Index, ohne Kette zum Kern')
+  assert.deepEqual(erreichbarkeit(KERN, alle, w), { fehler: ['Blatt ohne Verweis: .claude/baum/x/a.md', 'Blatt ohne Verweis: .claude/baum/x/b.md'], zaehler: '2/4' }, 'ohne Index sind beide Waisen')
+  const ohneAusloeser = `- \`${B}/x/a.md\`\n- \`${B}/x/b.md\`\n`
+  assert.deepEqual(
+    erreichbarkeit(KERN, alle, w, [[`${B}/INDEX.md`, ohneAusloeser]]).fehler,
+    [`${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/a.md`, `${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/b.md`],
+    'Indexzeile ohne Auslöser',
+  )
+  const gemischt = `- \`${B}/x/a.md\`: wenn A berührt ist.\n- \`${B}/x/b.md\`\n`
+  assert.deepEqual(erreichbarkeit(KERN, alle, w, [[`${B}/INDEX.md`, gemischt]]).fehler, [`${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/b.md`], 'Auslöser zählt je Zeile, nicht je Index')
+  const gemischt2 = `- \`${B}/x/a.md\`\n- \`${B}/x/b.md\`: wenn B berührt ist.\n`
+  assert.deepEqual(erreichbarkeit(KERN, alle, w, [[`${B}/INDEX.md`, gemischt2]]).fehler, [`${B}/INDEX.md: Indexzeile ohne Auslöser: ${B}/x/a.md`], 'ebenso mit dem Auslöser in der zweiten Zeile')
+  const tot = erreichbarkeit(KERN, kernBlaetter, w, indizes)
+  assert.deepEqual(tot.fehler, ['Verweis ohne Blatt: .claude/baum/x/a.md', 'Verweis ohne Blatt: .claude/baum/x/b.md'], 'Index nennt Blätter, die es nicht gibt')
+  assert.equal(tot.zaehler, '2/2')
+  const lose = erreichbarkeit(KERN, [...alle, join(w, B, 'x', 'c.md'), join(w, B, 'x', 'd.md')], w, indizes)
+  assert.deepEqual(lose.fehler, ['Blatt ohne Verweis: .claude/baum/x/c.md', 'Blatt ohne Verweis: .claude/baum/x/d.md'], 'Blätter ohne Zeile in Kern und Index')
+  assert.equal(lose.zaehler, '4/6')
+}
+
+/** Index als Prozess: INDEX.md in einem Unterordner des Baums, Markdown-Link relativ zu ihr, Blatt nur dort verwiesen. */
+function indexProzess() {
+  const wurzel = mkdtempSync(join(tmpdir(), 'wb-index-'))
+  try {
+    const satz = 'Dieser Satz steht vorher und nachher wörtlich da.'
+    mkdirSync(join(wurzel, '.claude/baum/b/tief'), { recursive: true })
+    writeFileSync(join(wurzel, 'vorher.md'), `${satz}\n`)
+    writeFileSync(join(wurzel, 'kern.md'), 'Ordner `.claude/baum/b/` (B).\nBlätter: B eins (immer).\n')
+    writeFileSync(join(wurzel, '.claude/baum/b/eins.md'), satz)
+    writeFileSync(join(wurzel, '.claude/baum/b/tief/zwei.md'), 'x')
+    writeFileSync(join(wurzel, '.claude/baum/b/tief/drei.md'), 'y')
+    const index = join(wurzel, '.claude/baum/b/INDEX.md')
+    writeFileSync(index, '- [zwei](tief/zwei.md): wenn Z berührt ist.\n- [drei](tief/drei.md): wenn D berührt ist.\n')
+    const args = ['--vorher', 'vorher.md', '--kern', 'kern.md', '--baum', '.claude/baum']
+    const gruen = lauf(wurzel, ...args)
+    assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
+    assert.match(gruen.stdout, /; Blätter 3\/3 verwiesen;/, 'Links relativ zur Index-Datei, Index selbst kein Blatt')
+    writeFileSync(index, '- [zwei](tief/zwei.md): wenn Z berührt ist.\n- [drei](drei.md): wenn D berührt ist.\n')
+    const falsch = lauf(wurzel, ...args)
+    assert.equal(falsch.status, 1, 'Link zeigt neben die Index-Datei')
+    assert.match(falsch.stdout, /^Verweis ohne Blatt: \.claude\/baum\/b\/drei\.md$/m)
+    assert.match(falsch.stdout, /^Blatt ohne Verweis: \.claude\/baum\/b\/tief\/drei\.md$/m)
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+}
+
 /** Wurzel-Scheibe (S4): mehrere Vorher-Dateien, ein Kern, kein Baum. */
 function wurzelFaelle(wurzel, satz) {
   const zwei = 'Der zweite Satz kommt aus einer anderen Vorher-Datei.'
@@ -162,7 +219,7 @@ function ersetze(w, pfad, alt, neu) {
 function echtesPaar() {
   const gruen = echtLauf()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 31\/31 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
+  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 32\/32 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
   assert.ok(m, gruen.stdout)
   const ausnahmen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/bauer-ausnahmen.json'), 'utf8'))
   assert.equal(ausnahmen.length, 5, 'drei Sätze aus A4 (PR 5721) und zwei aus Q7b (Prüfliste ohne Sortierpflicht) sind geändert')
@@ -185,13 +242,22 @@ function echtesPaar() {
   assert.match(lehre.stdout, /, Lehre 24\/24, /)
   const ohneZeilen = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', '\nBlätter: ', '\nBlaetter: '))
   assert.equal(ohneZeilen.status, 1, 'alle „Blätter:“-Zeilen entfernt')
-  assert.match(ohneZeilen.stdout, /; Blätter 2\/31 verwiesen;/)
+  assert.match(ohneZeilen.stdout, /; Blätter 3\/32 verwiesen;/)
   const ohneAusloeser = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', 'B runden (nach dem Prüferurteil, vor dem Bericht)', 'B runden'))
   assert.equal(ohneAusloeser.status, 1)
   assert.match(ohneAusloeser.stdout, /^Verweis ohne Auslöser: B runden$/m)
   const altWieder = echtLauf((w) => ersetze(w, '.claude/baum/bauen/pr-ablauf.md', 'von der Basis), dann die Tabelle in beruehrt-1 bis beruehrt-3;', 'von main), dann die Tabelle oben;'))
   assert.equal(altWieder.status, 1, 'alter Satz wieder da: Ausnahme veraltet')
   assert.match(altWieder.stdout, /^Ausnahme greift nicht: `umfang-grenzen\.json` von main\), dann die Tabelle oben;$/m)
+  const ohneIndexZeile = echtLauf((w) => {
+    const index = join(w, '.claude/baum/pruefen/testen/INDEX.md')
+    writeFileSync(index, readFileSync(index, 'utf8').split('\n').filter((z) => !z.includes('beruehrt-1b.md')).join('\n'))
+  })
+  assert.equal(ohneIndexZeile.status, 1, 'Indexzeile des Fortsetzungsblatts entfernt')
+  assert.match(ohneIndexZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/pruefen\/testen\/beruehrt-1b\.md$/m)
+  const ohneIndex = echtLauf((w) => rmSync(join(w, '.claude/baum/pruefen/testen/INDEX.md')))
+  assert.equal(ohneIndex.status, 1, 'Index gelöscht')
+  assert.match(ohneIndex.stdout, /; Blätter 31\/32 verwiesen;/, 'ohne Index verweist nur der Kern')
   return Number(m[1])
 }
 
@@ -249,7 +315,7 @@ function wurzelPaar() {
   }
   const gruen = fahre()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 18\/18 verwiesen; Kern \d+ Zeichen$/m)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 19\/19 verwiesen; Kern \d+ Zeichen$/m)
   const fragen = fahre((w) => rmSync(join(w, '.claude/baum/dirigent/fragen.md')))
   assert.equal(fragen.status, 1, 'Blatt fragen gelöscht')
   assert.match(fragen.stdout, /^Verweis ohne Blatt: \.claude\/baum\/dirigent\/fragen\.md$/m)
@@ -265,8 +331,10 @@ function wurzelPaar() {
 inventurFaelle()
 satzFaelle()
 verweisFaelle()
+indexFaelle()
 prozessFaelle()
+indexProzess()
 echtesPaar()
 prueferPaar()
 wurzelPaar()
-console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 8 Mutanten rot, Prüfer-Paar grün und 3 Mutanten rot, Wurzel-Paar grün und 3 Mutanten rot')
+console.log('wissensbaum-erhalt ok: Bauer-Paar grün und 10 Mutanten rot (zwei davon am Index), Index-Fälle mit je zwei Gliedern, Prüfer-Paar grün und 3 Mutanten rot, Wurzel-Paar grün und 3 Mutanten rot')

@@ -11,13 +11,14 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
-import { verweise } from './wissensbaum-erhalt.mjs'
+import { BAUM, indexZiele, verweise } from './wissensbaum-erhalt.mjs'
+
+// Die Indexregel (`indexZiele`) liegt in `wissensbaum-erhalt.mjs`: eine Regel, ein Ort; hier unter dem alten Namen weiter ausgeführt.
+export { BAUM, indexZiele }
 
 const { pruefeDatei } = createRequire(import.meta.url)('../.claude/hooks/anleitungs-pfade.js')
 
-export const BAUM = '.claude/baum'
 const MD_LINK = /\]\(([^)\s#]+)(?:#[^)\s]*)?\)/g
-const INDEX_PFAD = /`([^`\n]+\.md)`|\]\(([^)\s#]+\.md)(?:#[^)\s]*)?\)/g
 
 const posix = (p) => p.split(sep).join('/')
 
@@ -42,22 +43,6 @@ export function toteLinks(wurzel, datei, text) {
     if (!existsSync(resolve(wurzel, dirname(datei), m[1]))) fehler.push(`${datei}: Link ${m[1]} existiert nicht`)
   }
   return fehler
-}
-
-/** Blätter, die ein Index nennt (Backtick-Pfad ab Wurzel oder Markdown-Link relativ) unter `.claude/baum/`; Fachnachschlag außerhalb zählt nicht als Ziel. */
-export function indexZiele(wurzel, indexDatei, text) {
-  const ziele = []
-  const fehler = []
-  const baum = resolve(wurzel, BAUM) + sep
-  for (const zeile of text.split('\n')) {
-    for (const m of zeile.matchAll(INDEX_PFAD)) {
-      const ziel = m[1] ? resolve(wurzel, m[1]) : resolve(wurzel, dirname(indexDatei), m[2])
-      const rest = zeile.replace(INDEX_PFAD, '').replace(/^[\s\-*:–—|]+|[\s\-*:–—|]+$/g, '')
-      if (!rest) fehler.push(`${indexDatei}: Indexzeile ohne Auslöser: ${m[1] ?? m[2]}`)
-      if (ziel.startsWith(baum)) ziele.push(ziel)
-    }
-  }
-  return { ziele, fehler }
 }
 
 /** Waisen und fehlende Auslöser: Blatt erreichbar über „Blätter:“-Zeile eines Kerns oder Indexzeile. */

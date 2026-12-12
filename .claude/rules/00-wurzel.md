@@ -25,7 +25,7 @@ Dirigent — Prompt einordnen, Agent beauftragen, Bericht abnehmen, Turn beenden
 Blätter: D prompt-eingang (jeder neue Prompt, Fehlermeldung von Daniel, „Diskussion:“, Warum-Frage), D arbeitsablauf (Übergabe-Datei, Hintergrundprozess, globale Sitzung, Turn-Ende, Rückfragegründe), D delegieren (Delegation, Bericht, Sitzungsschnitt, Prüfstufe, Chip), D fragen (vor jeder Frage oder jedem Handgriff für Daniel), D slash-commands (Slash-Command von Daniel, neuer Command).
 
 Lernen — Zahl, Datum oder „funktioniert“ belegen, Ansatz vergleichen, Regel schärfen:
-Blätter: L belegen (vor jeder Behauptung, Freigabe, Planung, Probelauf, langem Weg), L regeln-pflegen (Neueinführung, Prüftisch, Wissen nachführen), L regeln-laden (Regeldatei ändern oder neu anlegen).
+Blätter: L belegen (vor jeder Behauptung, Freigabe, Planung, Probelauf, langem Weg), L belegen-2 (Planung, Ansatzvergleich, Probelauf, schneller Beweis), L regeln-pflegen (Neueinführung, Prüftisch, Wissen nachführen), L regeln-laden (Regeldatei ändern oder neu anlegen).
 
 Werkzeuge — bevor du „geht nicht“ sagst oder ein Werkzeug, einen Zugang, einen fremden Dienst suchst:
 Blatt: W wissen-und-werkzeuge (Erkenntnis festhalten, Werkzeug, Zugang, fremder Dienst, Secret).

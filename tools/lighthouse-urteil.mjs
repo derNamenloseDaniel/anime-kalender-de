@@ -157,3 +157,50 @@ export function tabelle(ergebnis, grenzen) {
   }
   return zeilen.join('\n')
 }
+
+/** Höchstzahl der Abrufe bis zum LCP im Protokoll je Seite und Lauf. */
+export const FRUEH_ZEILEN = 5
+
+/** Audits, die den LCP-Knoten tragen: ab Lighthouse 13 `lcp-breakdown-insight` (ersetzt das ältere Audit), davor `largest-contentful-paint-element`. */
+const LCP_ELEMENT_AUDITS = ['lcp-breakdown-insight', 'largest-contentful-paint-element']
+
+/** Text eines Knotens: Selektor, sonst Knotenbeschreibung, sonst `undefined`. */
+const knotenText = (knoten) => {
+  const text = knoten?.selector || knoten?.nodeLabel
+  return typeof text === 'string' && text ? text : undefined
+}
+
+/**
+ * Das LCP-Element laut Bericht (N-236, N-247): Selektor, sonst Knotenbeschreibung, sonst `undefined` (nie erfunden).
+ * Lighthouse 13.6 legt es in `lcp-breakdown-insight` als Listeneintrag `{ type: 'node', selector, nodeLabel, … }` neben die Tabelle der Teilzeiten;
+ * Lighthouse ≤ 12 hatte `largest-contentful-paint-element` mit Tabelle in Tabelle (`items[0].items[0].node`), noch ältere Berichte flach (`items[0].node`).
+ */
+export function lcpElement(bericht) {
+  const eintraege = LCP_ELEMENT_AUDITS.flatMap((id) => bericht.audits?.[id]?.details?.items ?? [])
+  return eintraege.map((e) => knotenText(e?.type === 'node' ? e : (e?.items?.[0]?.node ?? e?.node))).find((text) => text !== undefined)
+}
+
+/**
+ * Die größten Netzabrufe bis zum gemessenen LCP (N-236): URL ohne Abfrage- und Fragmentteil, übertragene Bytes, Ende (`networkEndTime`, ms, gerundet),
+ * absteigend nach Bytes, höchstens `anzahl`. „Bis zum LCP“ heißt `networkRequestTime` ≤ `observedLargestContentfulPaint` (wie `gemessenerLcp`);
+ * fehlt der gemessene Wert, zählen alle Abrufe. Abrufe ohne Größe (nie fertig) fehlen; fehlt nur das Ende, bleibt `endeMs` leer.
+ */
+export function fruehAnfragen(bericht, anzahl = FRUEH_ZEILEN) {
+  const roh = bericht.audits?.metrics?.details?.items?.[0]?.observedLargestContentfulPaint
+  const items = (bericht.audits?.['network-requests']?.details?.items ?? []).filter((i) => typeof i.transferSize === 'number')
+  return items
+    .filter((i) => typeof roh !== 'number' || i.networkRequestTime <= Math.round(roh))
+    .map((i) => ({ url: String(i.url ?? '').replace(/[?#].*$/, ''), bytes: i.transferSize, endeMs: typeof i.networkEndTime === 'number' ? Math.round(i.networkEndTime) : undefined }))
+    .sort((x, y) => y.bytes - x.bytes)
+    .slice(0, anzahl)
+}
+
+/** Ursache des LCP eines Berichts: Element und frühe Abrufe (reine Ausgabe, kein Urteil). */
+export const lcpUrsache = (bericht) => ({ element: lcpElement(bericht), abrufe: fruehAnfragen(bericht) })
+
+/** Protokollzeilen eines Laufs: LCP-Element (oder „nicht im Bericht“), dann je Abruf eine Zeile mit Bytes und Ende. */
+export function ursacheZeilen(seite, lauf, ursache) {
+  const kopf = `${seite} Lauf ${lauf} LCP-Element: ${ursache.element ?? 'nicht im Bericht'}`
+  const abrufe = ursache.abrufe.length ? `${seite} Lauf ${lauf} größte Abrufe bis LCP: ${ursache.abrufe.length}` : `${seite} Lauf ${lauf} größte Abrufe bis LCP: keine`
+  return [kopf, abrufe, ...ursache.abrufe.map((a) => `  ${a.url}: ${a.bytes} B, Ende ${a.endeMs === undefined ? '–' : `${a.endeMs} ms`}`)].join('\n')
+}

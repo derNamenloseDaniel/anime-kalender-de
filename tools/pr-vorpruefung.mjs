@@ -25,6 +25,7 @@ import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } fr
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
 import { FREIGABE, leseDateien } from './werkzeug-ohne-test-wache.mjs'
 import { leseZugAktiv, schalterDatei, ZUG } from './zug-aktiv.mjs'
@@ -45,6 +46,16 @@ const PFAD = /(?<![\w./@:-])((?:[\w.@-]+\/)+[\w.@-]*\w\.[a-z0-9]{1,5})(?![\w/])/
 // Lokal per .git/info/exclude ausgeschlossen: im Worktree nicht prüfbar, ob es die Datei gibt.
 const LOKAL = /^daniel-zum-abarbeiten\//
 const BEREICH_WORT = { 'data/patchnotes': /patch[- ]?notes/i }
+
+// Vermerkwörter von tools/wissen-pfade.mjs (UEBERHOLT: überholt, entfernt, gelöscht, noch nicht angelegt) plus „entfällt“ und „fällt weg“ (ganzes Wort).
+export const ENTFAELLT = /(?<!\p{L})(?:[eE]ntfällt|[fF]ällt weg)(?!\p{L})/u
+const VERMERK = [UEBERHOLT, ENTFAELLT]
+
+/** Trägt jede Zeile des Textes, die den Pfad nennt, ein Vermerkwort (der PR benennt, was entfällt)? Ohne Zeile mit dem Pfad: nein. */
+export function istVermerkt(pfad, text) {
+  const zeilen = text.split('\n').filter((z) => z.includes(pfad))
+  return zeilen.length > 0 && zeilen.every((z) => VERMERK.some((v) => v.test(z)))
+}
 
 /** Pfade, die der Text als Datei nennt (Inline-Code-Zeichen gestrichen). */
 export function genanntePfade(text) {
@@ -98,6 +109,7 @@ export function pruefeText({ dateien, text, existiert }) {
   for (const pfad of genanntePfade(text)) {
     if (dateien.some((d) => d === pfad || d.endsWith(`/${pfad}`))) continue
     if (LOKAL.test(pfad)) continue
+    if (istVermerkt(pfad, text)) continue
     if (existiert(pfad)) gelb.push(`Text nennt ${pfad}, die Datei ist aber nicht Teil des Diffs.`)
     else rot.push(`Text nennt ${pfad}, die es weder im Diff noch im Repo gibt.`)
   }

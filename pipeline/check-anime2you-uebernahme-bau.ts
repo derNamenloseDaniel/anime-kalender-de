@@ -104,6 +104,8 @@ const discTermin = (slug: string, titleId: number, tag: string, extra: Partial<R
 const nachlauf = (rs: Release[]) => ({ entfernt: claudeDiscDoppelteEntfernen(rs).map((r) => r.slug), bleibt: rs.map((r) => r.slug) })
 const gleich = nachlauf([discTermin('bocchi-vol1', 7, '2026-12-18'), discTermin('auto-a2y-7-disc-2026-12-18', 7, '2026-12-18'), discTermin('bocchi-vol2', 7, '2027-01-15')])
 pruefe('Handeintrag und Lesung am selben Tag: die Lesung entfällt, der Handeintrag und der andere Band bleiben', gleich.entfernt.join() === 'auto-a2y-7-disc-2026-12-18' && gleich.bleibt.join() === 'bocchi-vol1,bocchi-vol2', gleich)
+const mehrere = nachlauf([discTermin('auto-a2y-7-disc-2026-12-18', 7, '2026-12-18'), discTermin('bocchi-vol1', 7, '2026-12-18'), discTermin('bocchi-vol2', 7, '2027-01-15'), discTermin('hand-9', 9, '2026-11-20'), discTermin('auto-a2y-9-disc-2026-11-20', 9, '2026-11-20')])
+pruefe('Lesung an erster und an letzter Stelle der Liste: beide entfallen, genau diese zwei', mehrere.entfernt.join() === 'auto-a2y-9-disc-2026-11-20,auto-a2y-7-disc-2026-12-18' && mehrere.bleibt.join() === 'bocchi-vol1,bocchi-vol2,hand-9', mehrere)
 const anderer = nachlauf([discTermin('sakamoto-vol1', 8, '2026-12-18'), discTermin('auto-a2y-8-disc-2026-12-11', 8, '2026-12-11')])
 pruefe('anderer Tag: beide bleiben (zwei Quellen, zwei Tage, nichts ohne Beleg gestrichen)', anderer.entfernt.length === 0 && anderer.bleibt.length === 2, anderer)
 const fremderTitel = nachlauf([discTermin('hand-9', 9, '2026-12-18'), discTermin('auto-a2y-10-disc-2026-12-18', 10, '2026-12-18')])

@@ -16,5 +16,7 @@
   {"name":"Nachlauf: der andere Eintrag muss keine Disc sein","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"o.platform === 'disc' && ","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"Nachlauf: ein anderer Tag genügt (Tag nicht verglichen)","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"o.schedule.firstEpisodeDate === tag","ersetze":"o.schedule.firstEpisodeDate !== tag"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"Nachlauf: auch Handeinträge unter sich werden entfernt","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"|| !istClaudeLesung(r)) continue","ersetze":") continue"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
+  {"name":"Nachlauf: die erste Stelle der Liste wird nicht geprüft (i > 0)","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"i >= 0; i--","ersetze":"i > 0; i--"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
+  {"name":"Nachlauf: splice mit vertauschten Argumenten","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"releases.splice(i, 1)","ersetze":"releases.splice(1, i)"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]},
   {"name":"Nachlauf: Aufruf in Phase 08 entfernt","aenderungen":[{"datei":"pipeline/bau/08-news-tv.ts","suche":"const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)","ersetze":"const claudeDoppelt: Release[] = []"}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]}
 ]

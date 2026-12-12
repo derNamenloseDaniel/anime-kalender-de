@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 11.12.2026 um 18:14 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 12.12.2026 um 01:33 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,24 +19,24 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- 2 Titel weniger
+- Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-18 Läufe in den letzten 1 Tagen (3148 insgesamt)
+⚠  Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-10.12., 18:24  --ersetzen               mitUrteil +2, ohneUrteil -2, titelMitSynchro +1
+15 Läufe in den letzten 1 Tagen (3155 insgesamt)
+
 11.12., 12:18  --ersetzen               titel -2, verweise +5, mitUrteil +2, ohneUrteil +3, releases +6, termine +10
-            ⚠  2 Titel weniger
-               • There’s No Freaking Way I’ll Be Your Lover! Unless… (Episoden 13-17) (199112) · Titel entfernt
-               • Nukitashi: Welcome to Love Island! (174188) · Titel entfernt
+            ℹ  erklärt, nicht rot: später ausgeglichen (Stand 11.12., 17:43 gegen Stand davor ohne Verlust): 2 Titel weniger
 11.12., 13:22  --ersetzen               mitUrteil +1, ohneUrteil -1, titelMitSynchro +1
+11.12., 17:43  --ersetzen               titel +2, verweise +1, ohneUrteil +1, releases +1, termine +1
+11.12., 20:41  --ersetzen               verweise +1, mitUrteil +1, titelMitSynchro +1
 
-Stand jetzt: 2928 Titel, 2379 Urteile, 157 offen
-Über den Zeitraum: Titel -2, Urteile +5, offen 0
-
-⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
+Stand jetzt: 2930 Titel, 2380 Urteile, 158 offen
+Über den Zeitraum: Titel +2, Urteile +2, offen 0
+ℹ  1 Rückgang ausgeglichen
 ```
 
 ## Briefkasten
@@ -47,20 +47,20 @@ Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 440 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
 Übernahme: zuletzt 2026-12-07T00:12:37.266Z (data/meldungen-uebernahme.json)
-✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 13 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 108 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 3 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 11 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 305 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 16 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 8 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 6 h (Frist 36 h)
+✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 21 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 116 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 19 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 313 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 2 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 16 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 14 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 139 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
+✓ freenet-sprache.yml: letzter Erfolg vor 147 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -84,6 +84,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 12.12.2026 01:33 | 2930 / 2380 / 158 | Titel +2, Urteile +2, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 11.12.2026 17:26 | 2928 / 2379 / 157 | Titel -2, Urteile +5, offen 0 | 2 Titel weniger |
 | 11.12.2026 01:13 | 2930 / 2376 / 155 | Titel +1, Urteile +3, offen +7 | Patch Notes: deutsche-sprachausgabe-erkannt liegt seit 2026-12-03 im Vorrat (wartet auf: Nächster Meldungslauf nach PR zu fix/p-sprachmuster. Probe: die 5 Meldungen vom 01.12.2026 mit „deutsche Sprachausgabe/Vertonung“ tragen danach dub ja statt unklar. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 04.12.2026 16:59 | 2926 / 2368 / 133 | Titel -1, Urteile +4, offen -3 | 1 Titel weniger; 28 Termine weniger |
@@ -143,4 +144,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 05.09.2026 13:16 | 2767 / 1900 / 103 | Titel 0, Urteile +1, offen 0 | unauffällig |
 | 04.09.2026 14:08 | 2766 / 1898 / 103 | Titel 0, Urteile 0, offen +1 | unauffällig |
 | 04.09.2026 10:04 | 2766 / 1898 / 103 | Titel +1, Urteile +13, offen -12 | unauffällig |
-| 03.09.2026 11:44 | 2765 / 1885 / 115 | Titel 0, Urteile -5, offen +5 | unauffällig |

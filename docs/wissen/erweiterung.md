@@ -157,7 +157,7 @@ Adresse. Beim Laden liest er den Hydration-Block aus dem DOM, nach einem Wechsel
 nachgeholten Seite; die übrigen Abschnitte holt er über die Tokens aus demselben Quelltext.
 Gesendet wird an **einer** Stelle, immer der ganze Zustand (`schnappschuss: true`), und
 `amazon.js` ersetzt seinen Zählstand damit. Gestrichen sind das Mitlesen von Amazons eigenen
-`fetch`/XHR-Anfragen, der gezielte Staffel-Abruf (`holeStaffel`), der Muster-Rückfall und die
+`fetch`/XHR-Anfragen, der gezielte Staffel-Abruf (`holeStaffel`; entfernt mit Commit 141e692d8, dort gelöscht), der Muster-Rückfall und die
 Wechselerkennung über das erste Token. `amazon-nachladen.test.cjs` prüft das Modell an der
 echten Digimon-Antwort, `amazon.test.cjs` hält fest: eine Sendestelle, ein neuer Zustand je
 Wechsel, keine Hooks auf `fetch`/XHR. Phase 2 räumt die Stellen in `amazon.js` auf, die Angaben

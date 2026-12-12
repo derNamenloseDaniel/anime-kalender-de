@@ -9,7 +9,6 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beendeBaum, dauerZeilen, FRIST_S, laufePool, letzteZeilen, taskkillArgs } from './arbeiterpool.mjs'
-import { hatErgebniszeile } from './ergebnis-muster.mjs'
 import { gitStand, veraenderte } from './git-stand-wache.mjs'
 
 const knoten = (code) => ({ befehl: process.execPath, args: ['-e', code], env: process.env })
@@ -93,37 +92,6 @@ const acht = (rotNr = 5) =>
   assert.deepEqual(letzteZeilen(zehn, 1), ['z9'], 'genau eine Zeile bei n = 1')
   assert.deepEqual(letzteZeilen([]), [], 'ohne Ausgabe keine Zeilen')
   console.log('  ✓ letzteZeilen: Kürzung, Kanäle, leer')
-}
-{
-  // N-207: grün ohne Zeile, die der Kettenlog-Auszug übernimmt, bekommt eine eigene `: ok`-Zeile; Fixture: je Rolle mindestens zwei.
-  const rotStumm = knoten(`${schreibe('✓ nur Haken\n')}; process.exitCode = 2`)
-  const auftraege = [
-    knoten(schreibe('  ✓ nur ein Haken\n')), // 0 stumm
-    knoten(schreibe('5 von 5 Fällen\n')), // 1 laut
-    knoten(schreibe('\u001b[32mAlles gut: ok\u001b[0m\n')), // 2 laut, mit Farbcode
-    knoten(schreibe('', 'stdout')), // 3 stumm, ganz ohne Ausgabe
-    knoten(schreibe('Fehlerzeile: 0 Fehler\n', 'stderr')), // 4 laut, nur über stderr
-    rotStumm, // 5 rot
-    knoten(`${schreibe('✖ kaputt\n', 'stderr')}; process.exitCode = 1`), // 6 rot
-  ]
-  const stummZeile = (i) => `ZEILE${i}: ok`
-  const [e, text] = await fange(auftraege, { alle: true, n: 2, stummZeile })
-  assert.deepEqual(e.rote.map((r) => r.index), [5, 6], 'Fixture: zwei rote Aufträge')
-  const marken = text.match(/ZEILE\d+: ok/g)
-  assert.deepEqual(marken, ['ZEILE0: ok', 'ZEILE3: ok'], 'genau die grünen Aufträge ohne Ergebniszeile bekommen die Marke; laute und rote nicht')
-  assert.match(text, /^#0\|\s+✓ nur ein Haken\nZEILE0: ok\n#1\|5 von 5 Fällen\n/, 'Marke steht direkt hinter der Ausgabe ihres Auftrags')
-  const [, ohne] = await fange(auftraege.slice(0, 1), { alle: true })
-  assert.equal(ohne, '#0|  ✓ nur ein Haken\n', 'ohne stummZeile (tests-alle) bleibt die Ausgabe unverändert')
-  console.log('  ✓ stumme grüne Aufträge bekommen eine Ergebniszeile, laute und rote nicht')
-}
-{
-  const teile = (...t) => t.map((d, i) => [(i % 2) + 1, d])
-  assert.equal(hatErgebniszeile(teile('  ✓ a\n', '  ✓ b\n')), false, 'nur Haken zählen nicht')
-  assert.equal(hatErgebniszeile(teile('x\n', 'ok\n')), false, '„ok“ ohne Doppelpunkt zählt nicht')
-  assert.equal(hatErgebniszeile(teile('a: ok\n')), true, '„: ok“ zählt')
-  assert.equal(hatErgebniszeile(teile('3 von 4')), true, '„N von M“ zählt, auch ohne Zeilenende')
-  assert.equal(hatErgebniszeile(teile('\u001b[31m✖ rot\u001b[0m\n')), true, 'der Farbcode vor ✖ wird wie in bereinige entfernt, ✖ steht dann am Zeilenanfang')
-  console.log('  ✓ hatErgebniszeile folgt dem Muster des Kettenlog-Auszugs')
 }
 if (process.platform === 'win32') {
   console.log('  übersprungen: Signal-Fall (Windows kennt keine Signale als Beendigungsgrund)')

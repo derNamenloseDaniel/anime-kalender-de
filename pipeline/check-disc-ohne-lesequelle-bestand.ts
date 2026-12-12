@@ -11,7 +11,7 @@ import { todayIso } from '../shared/time.ts'
 
 const heute = process.argv[2] ?? todayIso()
 const ausgaben = readJson<Record<string, DiscAusgabeKurz[]>>('data/disc-ausgaben.json', {})
-const cache = readJson<Record<string, unknown>>('data/anisearch.json', {})
+const cache = readJson<Record<string, { anisearchId?: number }>>('data/anisearch.json', {})
 const bruecke = readJson<{ anisearch: Record<number, number> }>('data/anime-ids.json', { anisearch: {} }).anisearch
 if (!Object.keys(ausgaben).length || !Object.keys(cache).length) {
   console.error('FEHLER: data/disc-ausgaben.json oder data/anisearch.json leer oder fehlt')

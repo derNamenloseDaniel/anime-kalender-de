@@ -25,6 +25,10 @@ const reihe = fskAngabeVon(titel({ fsk: 12, fskQuelle: 'franchise' }), translate
 pruefe('franchise: Text kurz mit ≈', reihe?.text === '≈ FSK 12', reihe)
 pruefe('franchise: Zusatz im Hinweis', reihe?.hinweis === '≈ FSK 12, wie die anderen Teile', reihe)
 
+const geteilt = fskAngabeVon(titel({ fsk: 16, fskQuelle: 'tmdb-geteilt' }), translate)
+pruefe('tmdb-geteilt: Text kurz mit ≈', geteilt?.text === '≈ FSK 16', geteilt)
+pruefe('tmdb-geteilt: Zusatz im Hinweis', geteilt?.hinweis === '≈ FSK 16, wie der gemeinsame Film bei TMDB', geteilt)
+
 const belegt = fskAngabeVon(titel({ fsk: 16 }), translate)
 pruefe('ohne Quelle: Text kurz, kein Hinweis', belegt?.text === 'FSK 16' && belegt.hinweis === undefined, belegt)
 

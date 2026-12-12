@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { speicherSchreiben } from './speicher.ts'
 
 /**
  * Eine Menge von Titel-IDs im Browser des Nutzers.
@@ -26,7 +27,7 @@ export function createIdSet(key: string) {
   }
 
   function write(ids: Set<number>): void {
-    localStorage.setItem(key, JSON.stringify([...ids]))
+    speicherSchreiben(key, JSON.stringify([...ids])) // gesperrt: Änderung gilt nur bis zum Neuladen, das Event läuft trotzdem
     window.dispatchEvent(new CustomEvent(CHANGED))
   }
 

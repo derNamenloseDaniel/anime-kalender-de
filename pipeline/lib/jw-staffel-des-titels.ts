@@ -1,4 +1,4 @@
-import { providerName } from '../../shared/mappings.ts'
+import { providerName } from '../../shared/mappings-anbieter.ts'
 
 type Angebot = { anbieter: string; url?: string }
 export type Staffel = { nr?: number; folgen?: number; angebote?: Angebot[] }

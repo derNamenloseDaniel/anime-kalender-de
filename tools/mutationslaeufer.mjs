@@ -222,6 +222,29 @@ export async function probiereTests(tests, cwd, timeout) {
   return { urteil: "GRÜN", fangend: "", detail: "alle Tests grün", ausgabe: "" }
 }
 
+/**
+ * Flag-Wache (N-175), absichtlich hier statt aus tools/flags-pruefen.mjs: mutationsprobe.yml kopiert nur diese eine Datei aus main
+ * (sparse-checkout), ein Import des Nachbarn bräuchte eine Workflow-Änderung. Gleiche Regel wie flags-pruefen.mjs (Test: tools/werkzeug-flags.test.mjs).
+ * `--help`/`-h` zeigt die Nutzung (Exit 0), ein unbekanntes Flag (`-` plus Buchstabe oder Strich) endet mit Exit 2, bevor eine Datei gelesen oder mutiert wird.
+ */
+const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>]'
+const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--log": 1 }
+export function flagWache(argv) {
+  let unbekannt = null
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === "--help" || a === "-h") {
+      console.log(`Aufruf: node tools/${NUTZUNG}`)
+      return 0
+    }
+    if (Object.hasOwn(FLAG_WERTE, a)) i += FLAG_WERTE[a]
+    else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
+  }
+  if (unbekannt === null) return null
+  console.error(`mutationslaeufer.mjs: unbekanntes Flag ${unbekannt}, nichts getan.\nAufruf: node tools/${NUTZUNG}`)
+  return 2
+}
+
 function parseArgs(argv) {
   const opt = { tests: [], timeout: 300, cwd: process.cwd(), log: "", liste: "" }
   for (let i = 0; i < argv.length; i++) {
@@ -510,6 +533,8 @@ export function kontrollenMitTests(mutanten, global) {
 }
 
 export async function main(argv) {
+  const ende = flagWache(argv)
+  if (ende !== null) return ende
   const opt = parseArgs(argv)
   if (!opt.liste || !(opt.timeout > 0)) {
     console.error('Aufruf: mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>]')

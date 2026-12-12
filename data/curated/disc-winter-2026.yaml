@@ -120,7 +120,8 @@
   schedule: { firstEpisodeDate: "2026-12-04" }
   sources: [https://www.anime2you.de/news/1044146/apothecary-diaries-staffel-2-disc-release/, https://www.anime2you.de/news/1060073/apothecary-diaries-staffel-2-volume-2-termin/]
 
-# Anime2You 1052189 (20.09.2026): KSM Anime, alle 42 Episoden in der Digital-Remastered-Version, nach aktuellem Stand 10.12.2026; Vorbestellung möglich.
+# Anime2You 1052189 (20.09.2026): KSM Anime, alle 42 Episoden in der Digital-Remastered-Version, damals 10.12.2026; Vorbestellung möglich.
+# Anime2You 1076668 (27.11.2026): Händlereinträge zeigen eine Verschiebung von 17.12. auf 28.01. (Tabelle ohne Jahr; 2027 aus dem Artikeldatum abgeleitet).
 - slug: koenigin-der-tausend-jahre-komplettbox
   anilistId: 1548
   titleDe: "Die Königin der tausend Jahre – Komplettbox"
@@ -128,8 +129,9 @@
   releaseType: disc
   publisher: "KSM Anime"
   edition: "Komplettbox, Digital Remastered, Blu-ray"
-  schedule: { firstEpisodeDate: "2026-12-10" }
-  sources: [https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/]
+  hinweis: "Verschoben auf den 28.01.2027 (Anime2You)."
+  schedule: { firstEpisodeDate: "2027-01-28" }
+  sources: [https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/, https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/]
 
 # ---------------------------------------------------------------- Januar 2027
 # „15.01.“ ohne Jahr in 1058300 (12.10.2026): 2027 aus dem Artikeldatum abgeleitet.

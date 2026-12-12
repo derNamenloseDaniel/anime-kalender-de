@@ -4,6 +4,7 @@
 # Synchro-Marke; eine allgemeine Regel lässt sich daraus nicht bauen — dieselbe Form haben
 # echte TV-Premieren mit Synchro (Pokémon Schwarz & Weiß Staffel 2, Yu-Gi-Oh! Zexal II).
 # Ein Eintrag hier ersetzt „Auf Deutsch seit" und braucht mindestens eine Quelle.
+# Abruf TT.MM.JJJJ im Kommentar direkt über dem Eintrag (Pflicht für neue Einträge; Wächter pipeline/check-erstausgabe-ankuendigung-bestand.ts).
 
 # Synchro exklusiv auf DVD/Blu-ray (AniMoon, „exklusiv auf DVD & Blu-ray"), Vol. 1 am
 # 12.09.2025; aniSearchs 23.04.–14.05.2025 ist der Start mit Untertiteln bei Prime Video.
@@ -704,7 +705,7 @@
   sources:
     - https://de.wikipedia.org/wiki/Digimon_Adventure_tri.
     - https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/
-# Haikyu!! Movie 2 „Gewinner und Verlierer“: Anime2You 31.05.2021: Der Compilation-Film läuft am 25.06.2021 um 20:15 Uhr „wieder mit deutscher Synchronisation“ auf ProSieben MAXX (Wiederholung);
+# Haikyu!! Movie 2 „Gewinner und Verlierer“ (Abruf 12.12.2026, Cloud-Lauf N-223): Anime2You 31.05.2021: Der Compilation-Film läuft am 25.06.2021 um 20:15 Uhr „wieder mit deutscher Synchronisation“ auf ProSieben MAXX (Wiederholung);
 # de.wikipedia „Haikyu!!“: „Die ersten beiden Filme erschienen bei Peppermint Anime“. Datum = frühester gelesener Termin der deutschen Fassung; die Disc von Peppermint Anime lag früher, ihr Tag steht in keiner gelesenen Quelle.
 - anilistId: 21244
   title: 'Haikyuu!! the Movie: The Winner and the Loser'

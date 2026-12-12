@@ -34,9 +34,11 @@ const folgenText = ([von, bis]: [number, number], t: Translate): string =>
  * Eine Zeile der Liste: öffnet den Titel; daneben „Gesehen“, das „gesehen bis“ auf den Stand von heute setzt.
  * `frisch` (Daniel, 07.12.2026): in den letzten 24 Stunden verpasst, goldener Rand plus Ring (nicht nur Farbe) und Vorlesetext.
  */
-export function VerpasstKarte({ e, frisch, data, jahr, oeffne, gesehen }: {
+export function VerpasstKarte({ e, frisch, heute, data, jahr, oeffne, gesehen }: {
   e: VerpasstEintrag
   frisch: boolean
+  /** Jüngster verpasster Termin ist heute: Reiter „Heute“ auf dem oberen Rand. */
+  heute: boolean
   data: Dataset
   jahr: string
   oeffne: (id: number) => void
@@ -49,8 +51,13 @@ export function VerpasstKarte({ e, frisch, data, jahr, oeffne, gesehen }: {
   return (
     <li
       data-frisch={frisch ? '1' : undefined}
-      className={`flex items-stretch gap-1 rounded-xl border bg-ak-flaeche transition ${frisch ? 'border-ak-favorit-rand ring-1 ring-ak-favorit-rand' : 'border-ak-rand hover:border-ak-leise'}`}
+      className={`relative flex items-stretch gap-1 rounded-xl border bg-ak-flaeche transition ${frisch ? 'border-ak-favorit-rand ring-1 ring-ak-favorit-rand' : 'border-ak-rand hover:border-ak-leise'}`}
     >
+      {heute && (
+        <span data-reiter className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[60%] rounded-full border border-ak-favorit-rand bg-ak-flaeche px-2 text-[11px] font-bold leading-4 text-ak-favorit-text">
+          {t('verpasst.heute')}
+        </span>
+      )}
       <button type="button" onClick={() => oeffne(e.titelId)} className="flex min-w-0 flex-1 cursor-pointer gap-2.5 p-2 text-left">
         {frisch && <span className="sr-only">{t('verpasst.frisch')}</span>}
         {cover ? (

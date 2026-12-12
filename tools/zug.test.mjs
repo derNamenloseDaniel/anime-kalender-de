@@ -3,7 +3,7 @@
  * Ratschen-Zeilen wörtlich aus den roten Läufen vom 05./06.11.2026 (daniel-zum-abarbeiten/berichte/2026-11/rot-nach-gruen-2026-11-06.md).
  * Kreislauf: Fahrt rot → Schuldsuche → Revert → nächste Fahrt, mit einem Orakel statt echter Ketten.
  */
-import { DATEN_APP_DATEIEN, DATEN_APP_ORDNER, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, istDatenAppPfad, ketteArt, zugStandGeprueft, ratschenZustand, ffEntscheidung, halbierungVersuch, halbierungWeiter, ratschenFall, ratschenMeldung, revertPlan, schuldsuche, sperrGruende, verdaechtige, zugEintraege, zugPlan, zurueckholen } from './zug.mjs'
+import { DATEN_APP_DATEIEN, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, DATEN_APP_ORDNER, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, istDatenAppPfad, ketteArt, zugStandGeprueft, ratschenZustand, ffEntscheidung, halbierungVersuch, halbierungWeiter, ratschenFall, ratschenMeldung, revertPlan, schuldsuche, sperrGruende, verdaechtige, zugEintraege, zugPlan, zurueckholen } from './zug.mjs'
 import { logJobs, trocken } from './zug-trocken.mjs'
 import { standardTrotzCoverMaengel } from '../pipeline/lib/plakat-vorschau-wache.ts'
 import { coverVorschauBestandMangel } from '../pipeline/lib/cover-vorschau-bestand.ts'
@@ -327,6 +327,16 @@ pruefe('Fahrt: Kette offen → abwarten', fahrtSchritt({ kette: 'offen' }).art =
 pruefe('Fahrt: grün und ff → ff-pruefen', fahrtSchritt({ kette: 'gruen', ff: { art: 'ff', grund: 'x' } }).art === 'ff-pruefen')
 pruefe('Fahrt: grün, main weitergelaufen → main-holen mit Grund', gleich(fahrtSchritt({ kette: 'gruen', ff: { art: 'main-holen', grund: 'g' } }), { art: 'main-holen', grund: 'g' }))
 pruefe('Fahrt: rot ohne Probe → probe-starten, mit Probe (auch gruen) → schuldsuche', fahrtSchritt({ kette: 'rot' }).art === 'probe-starten' && fahrtSchritt({ kette: 'rot', mainAllein: 'gruen' }).art === 'schuldsuche' && fahrtSchritt({ kette: 'rot', mainAllein: 'rot' }).art === 'schuldsuche')
+console.log('Fahrt: Probe main allein wiederholen (V39)')
+pruefe('erste Probe rot → probe-wiederholen', fahrtSchritt({ kette: 'rot', mainAllein: 'rot', probe: 1 }).art === 'probe-wiederholen')
+pruefe('zweite Probe rot → schuldsuche (Halt wie bisher)', fahrtSchritt({ kette: 'rot', mainAllein: 'rot', probe: 2 }).art === 'schuldsuche')
+pruefe('zweite Probe grün → ausreisser', fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: 2 }).art === 'ausreisser')
+pruefe('erste Probe grün → schuldsuche, Nummer unlesbar → altes Urteil', fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: 1 }).art === 'schuldsuche' && fahrtSchritt({ kette: 'rot', mainAllein: 'rot', probe: undefined }).art === 'schuldsuche' && fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: undefined }).art === 'schuldsuche')
+pruefe('probeNachricht ↔ probeNummer ↔ ersteProbeRot', probeNachricht(1) === 'Probe 1: main allein (Sammelzug)' && probeNummer(probeNachricht(1)) === 1 && probeNummer(probeNachricht(2, ['A (a.test.mjs)', 'B'])) === 2 && ersteProbeRot(probeNachricht(2, ['A (a.test.mjs)', 'B'])) === 'A (a.test.mjs), B' && ersteProbeRot(probeNachricht(1)) === '' && probeNummer('Probe: main allein (Sammelzug)') === undefined && probeNummer(null) === undefined)
+const ROT2 = rotePruefungen([{ name: 'Kette – Logik 1', meldung: 'x tools/leistung-messen.test.mjs y\nnochmal leistung-messen.test.mjs und tools/zug.test.mjs' }, { name: 'Kette – Bau', meldung: 'FEHL ohne Datei' }])
+pruefe('rotePruefungen: Job mit Testdateien (einmalig), Job ohne Datei nur Name', gleich(ROT2, ['Kette – Logik 1 (leistung-messen.test.mjs, zug.test.mjs)', 'Kette – Bau']), ROT2)
+const RLOG = fahrtLog({ kopf: 'abcdef0123', kette: 'rot', schritt: fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: 2 }), rot: ['erste Probe: A (x.test.mjs)', 'zweite: B'] })
+pruefe('fahrtLog: Roter Check und Ausreißer-Zeile', RLOG[1] === 'Roter Check: erste Probe: A (x.test.mjs); zweite: B' && /^Ausreißer: /.test(RLOG[2]), RLOG)
 pruefe('basisRef: Merge-Commit → Zug vor main, sonst main', basisRef(2) === 'origin/zug-fahrt^1' && basisRef(1) === 'origin/main')
 const ZST = ratschenZustand([{ name: 'Kette – Bau', meldung: UMFANG }, { name: 'Kette – Logik', meldung: 'FEHL anderes' }, { name: 'Kette – Aussehen', meldung: BUDGET }], { 'umfang:pipeline:funktionen': 8986, 'start-budget': 240 })
 pruefe('ratschenZustand: nur Jobs mit Ratsche, Basis je Schlüssel', ZST.length === 2 && gleich(ZST[0], { job: 'Kette – Bau', name: 'umfang:pipeline:funktionen', wert: 8986, grenze: 8964, basis: 8986, fall: 'ratsche' }) && ZST[1].fall === 'zug' && ZST[1].basis === 240, ZST)

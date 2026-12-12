@@ -423,6 +423,11 @@ for versuch in $(seq 1 "$VERSUCHE"); do
     if [ "$QUARANTAENE_AKTIV" != 1 ] && npm run check:kalender-plausibilitaet -- --festschreiben > /dev/null 2>&1; then
       hinzu tools/kalender-plausibilitaet-grenzen.json
     fi
+
+    # Dasselbe für die Zahl der Einträge ohne Abruftag in data/erstausgabe-von-hand.yaml (N-250): sinkt nur hier, steigt nie.
+    if npx tsx pipeline/check-erstausgabe-ankuendigung-bestand.ts --festschreiben > /dev/null 2>&1; then
+      hinzu tools/erstausgabe-abruf-grenze.json
+    fi
   }
   # Nur in der Stunde 02 UTC (der Sendezeiten-Sammler löst jede Stunde einen Bau aus): Jeder Bau nach einem Merge schrieb
   # die Grenzen, damit machte jeder Merge den nächsten offenen PR „nicht aktuell“ (21.10.2026).

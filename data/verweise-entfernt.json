@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-11T12:05:48.953Z",
+  "stand": "2026-12-11T20:29:51.082Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -7777,17 +7777,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-11",
       "letzterWeg": true
-    },
-    {
-      "titleId": 204650,
-      "titel": "Tougen Anki: Nikko Kegon Falls Arc",
-      "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/1311-tougen-anki?s=2",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-11",
-      "letzterWeg": false
     },
     {
       "titleId": 206774,

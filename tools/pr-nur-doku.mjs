@@ -51,6 +51,7 @@ export const DOKU_PRUEFUNGEN = [
   { pfad: 'tools/wissen-zeilen.mjs', liest: 'docs', grund: 'prüft `pfad:zeile`-Belege der Doku gegen die echte Datei' },
   { pfad: 'tools/wissen-namen.mjs', liest: 'docs', grund: 'prüft „`name` steht in `pfad`“-Sätze der Doku gegen die echte Datei' },
   { pfad: 'tools/wissen-npm-skripte.mjs', liest: 'docs', grund: 'prüft `npm run`-Namen in Doku, CLAUDE.md und Agenten gegen package.json' },
+  { pfad: 'tools/wissen-bezeichner.mjs', liest: 'docs', grund: 'prüft Code-Namen in Backticks in docs/wissen gegen die versionierten Dateien außerhalb von docs/' },
   { pfad: 'tools/design-kontrast.mjs', liest: 'docs', grund: 'Kontrasttabelle in docs/wissen/design-regeln.md ist erzeugt und muss zur Quelle passen' },
   { pfad: 'pipeline/check-tbt-drift.ts', liest: 'docs', grund: 'liest docs/wissen/lighthouse-laeufe-2026-11-21.tsv (fester Messstand)' },
   { pfad: 'tools/zugangs-waechter.test.mjs', liest: 'docs', grund: 'zählt die Befunde in docs/wissen/betrieb.md gegen das Zugangsregister' },
@@ -85,7 +86,7 @@ export const DOKU_AUSNAHMEN = [
     KULISSE,
     'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
     'tools/bau-vergleich-stand.test.mjs', 'tools/bilder-ordner.test.mjs', 'tools/cartoon-termine-messen.test.mjs', 'tools/datum-sprung-bild.test.mjs', 'tools/disney-kasten-bild.test.mjs', 'tools/einstellungen-bild.test.mjs',
-    'tools/kachel-titel-messen.test.mjs', 'tools/kino-kasten-bild.test.mjs', 'tools/patchnotes-gestagt.test.mjs', 'tools/wissensbaum-pruefen.test.mjs', 'tools/liegegut.test.mjs', 'tools/logik-beleg.test.mjs',
+    'tools/kachel-titel-messen.test.mjs', 'tools/kino-kasten-bild.test.mjs', 'tools/patchnotes-gestagt.test.mjs', 'tools/wissensbaum-pruefen.test.mjs', 'tools/wissen-bezeichner.test.mjs', 'tools/liegegut.test.mjs', 'tools/logik-beleg.test.mjs',
   ),
   ...aus(
     ZEICHENKETTE,

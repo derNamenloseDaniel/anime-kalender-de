@@ -1,4 +1,5 @@
-import { GENRE_DE, KEYWORD_DE } from '@shared/mappings.ts'
+import { GENRE_DE } from '@shared/mappings.ts'
+import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
 import type { ReleaseType } from '@shared/types.ts'
 import { TEXTE_SEITEN } from './i18n-seiten.ts'
 import { TEXTE_KALENDER } from './i18n-kalender.ts'

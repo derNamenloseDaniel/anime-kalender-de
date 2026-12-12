@@ -1,89 +1,13 @@
 {
   "format": 2,
-  "stand": "2026-12-10",
+  "stand": "2026-12-11",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "stream-noch-nicht-verfuegbar": 3,
-    "block-ohne-felder-und-tag": 21,
-    "artikel-abgang-uebersprungen": 1,
-    "tv-zeile-unlesbar": 3,
-    "block-datum-nicht-lesbar": 5
+    "block-ohne-felder-und-tag": 16,
+    "block-feld-nicht-gelesen": 4,
+    "stream-noch-nicht-verfuegbar": 1
   },
   "aussagen": [
-    {
-      "id": "https://www.anime2you.de/news/1060002/disney-plus-mission-yozakura-family-und-mehr/|Mission: Yozakura Family|Staffel 2, Part 2|start|disneyplus",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "33fe38020024",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060002/disney-plus-mission-yozakura-family-und-mehr/",
-          "veroeffentlicht": "2026-10-11",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Mission: Yozakura Family",
-        "zusatz": "Staffel 2, Part 2",
-        "art": "start",
-        "plattformen": [
-          "disneyplus"
-        ],
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "10:30",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Mission: Yozakura Family« – Staffel 2, Part 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 10:30 Uhr\nStream: Disney+",
-        "zuordnung": {
-          "anilistId": 213657,
-          "name": "Mission: Yozakura Family Season 2 Part 2",
-          "wie": "name-genau",
-          "vorbehalt": "Zusatz „Staffel 2, Part 2\" nicht aufgelöst"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 352
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060002/disney-plus-mission-yozakura-family-und-mehr/|Naruto Shippuden|Staffel 3|start|disneyplus",
-      "erstGesehen": "2026-10-13",
-      "fingerabdruck": "7b8cce0ba5b9",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060002/disney-plus-mission-yozakura-family-und-mehr/",
-          "veroeffentlicht": "2026-10-11",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Naruto Shippuden",
-        "zusatz": "Staffel 3",
-        "art": "start",
-        "plattformen": [
-          "disneyplus"
-        ],
-        "deutsch": "ja",
-        "folgen": 54,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "kein Tag genannt"
-        ],
-        "zitat": "»Naruto Shippuden« – Staffel 3\nEpisoden: 54 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Disney+",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 294
-      }
-    },
     {
       "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Snowball Earth||start|crunchyroll+primevideo",
       "erstGesehen": "2026-10-14",
@@ -4655,7 +4579,7 @@
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Tougen Anki|Staffel 2|start|netflix",
       "erstGesehen": "2026-11-20",
-      "fingerabdruck": "99c14bb45b18",
+      "fingerabdruck": "bdba3e4016e9",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -4678,7 +4602,7 @@
         "zitat": "Freitag: »Tougen Anki« – Staffel 2 (Simulcast)\nFreitag: »Tougen Anki« – Staffel 2 (Simulcast)\nSimulcast: Jeden Freitag\nSprache: Japanisch (UT)\nStream: Netflix",
         "zuordnung": {
           "anilistId": 204650,
-          "name": "Tougen Anki Season 2",
+          "name": "Tougen Anki: Nikko Kegon Falls Arc",
           "wie": "name-genau"
         },
         "bestand": {
@@ -4687,10 +4611,11 @@
             "omuAb": "2026-10-02",
             "synchro": "offen"
           },
-          "hatSynchroBelege": false
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 284
-      }
+      },
+      "geaendert": "2026-12-11"
     },
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Ranma 1/2|Staffel 3|start|netflix",
@@ -7559,7 +7484,7 @@
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Banana Fish||start|netflix",
       "erstGesehen": "2026-12-06",
-      "fingerabdruck": "c1cad0e4dc99",
+      "fingerabdruck": "310176083c93",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -7574,11 +7499,11 @@
         ],
         "datum": "2026-12-10",
         "datumBedeutung": "genannt",
-        "deutsch": "nein",
+        "deutsch": "ja",
         "folgen": 24,
         "konfidenz": 0.95,
         "gruende": [],
-        "zitat": "10. Dezember: »Banana Fish«\n10. Dezember: »Banana Fish«\nEpisoden: 24 (komplett)\nSprache: unbekannt\nStream: Netflix",
+        "zitat": "10. Dezember: »Banana Fish«\n10. Dezember: »Banana Fish«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
         "zuordnung": {
           "anilistId": 100388,
           "name": "Banana Fish",
@@ -7593,7 +7518,8 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 321
-      }
+      },
+      "geaendert": "2026-12-11"
     },
     {
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Elainas Reise||tv|tv",
@@ -9749,6 +9675,430 @@
         "bestand": {
           "status": "ohne-zuordnung"
         }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|Banana Fish||start|netflix",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "f3f452211805",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Banana Fish",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Banana Fish«\nAb sofort: »Banana Fish«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 100388,
+          "name": "Banana Fish",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "banana-fish-netflix",
+            "firstEpisodeDate": "2026-12-10"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 342
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|Sonic the Hedgehog||start|netflix",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "f9baacb5ddb6",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sonic the Hedgehog",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »Sonic the Hedgehog«\nAb sofort: »Sonic the Hedgehog«\nLaufzeit: 99 Minuten\nSprache: Deutsch, Englisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 2263,
+          "name": "Sonic the Hedgehog: The Movie",
+          "wie": "name-genau",
+          "abstandTage": 11276
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 326
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|GROTESQQQUE||start|netflix",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "ea334d465af6",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "GROTESQQQUE",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-24",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "folgen": 3,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "24. Dezember: »GROTESQQQUE«\n24. Dezember: »GROTESQQQUE«\nEpisoden: 3 (komplett)\nSprache: unbekannt\nHinweis: Miniserie mit drei eigenständigen Geschichten\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 178972,
+          "name": "GROTESQQQUE",
+          "wie": "name-genau",
+          "abstandTage": 48
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 365
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|Sonic the Hedgehog 2||start|netflix",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "ed01aa1ccb3e",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sonic the Hedgehog 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "31. Dezember: »Sonic the Hedgehog 2«\n31. Dezember: »Sonic the Hedgehog 2«\nLaufzeit: 122 Minuten\nSprache: Deutsch, Englisch (UT)\nStream: Netflix",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 325
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/|Angel Beats!||start|adn",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "6970657040dc",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Angel Beats!",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 13,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Angel Beats!«\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 6547,
+          "name": "Angel Beats!",
+          "wie": "name-genau",
+          "abstandTage": 6095
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-6547-adn",
+            "firstEpisodeDate": "2026-12-10"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 291
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/|Rascal Does Not Dream of Bunny Girl Senpai||start|adn",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "025331bf8a92",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083361/adn-angel-beats-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Rascal Does Not Dream of Bunny Girl Senpai",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 13,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Rascal Does Not Dream of Bunny Girl Senpai«\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 101291,
+          "name": "Rascal Does Not Dream of Bunny Girl Senpai",
+          "wie": "name-genau",
+          "abstandTage": 2989
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-101291-adn",
+            "firstEpisodeDate": "2026-12-05"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 319
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/|Chrono Crusade||start|primevideo",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "7dcc4794f9e3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Chrono Crusade",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Chrono Crusade«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 60,
+          "name": "Chrono Crusade",
+          "wie": "name-genau",
+          "abstandTage": 8417
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-60-primevideo",
+            "firstEpisodeDate": "2026-12-10"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 390
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/|Cross Ange: Rondo of Angel and Dragon||start|primevideo",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "25d26e8fe903",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Cross Ange: Rondo of Angel and Dragon",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 25,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Cross Ange: Rondo of Angel and Dragon«\nEpisoden: 25 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Rückkehr ins Programm\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 20806,
+          "name": "Cross Ange: Rondo of Angel and Dragon",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 364
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/|The Irregular at Magic High School|Staffel 2|start|primevideo",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "6cb1e4ab631d",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/",
+          "veroeffentlicht": "2026-12-10",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Irregular at Magic High School",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-10",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 13,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»The Irregular at Magic High School« – Staffel 2\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Rückkehr ins Programm\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 112300,
+          "name": "The Irregular at Magic High School: Visitor Arc",
+          "wie": "name-genau",
+          "abstandTage": 2258
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 411
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|GROTESQQQUE||start|netflix",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "689ec528a18c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+          "veroeffentlicht": "2026-11-19",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "GROTESQQQUE",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-24",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "folgen": 3,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "24. Dezember: »GROTESQQQUE«\n24. Dezember: »GROTESQQQUE«\nEpisoden: 3 (komplett)\nSprache: unbekannt\nHinweis: Miniserie mit drei eigenständigen Geschichten\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 178972,
+          "name": "GROTESQQQUE",
+          "wie": "name-genau",
+          "abstandTage": 48
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 365
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Sonic the Hedgehog 2||start|netflix",
+      "erstGesehen": "2026-12-11",
+      "fingerabdruck": "9eef7f376b98",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
+          "veroeffentlicht": "2026-11-19",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sonic the Hedgehog 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "31. Dezember: »Sonic the Hedgehog 2«\n31. Dezember: »Sonic the Hedgehog 2«\nLaufzeit: 122 Minuten\nSprache: Deutsch, Englisch (UT)\nStream: Netflix",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 424
       }
     }
   ]

@@ -9,7 +9,7 @@
  *         --diff                                prüft wie die PR-Vorprüfung (ankerRot) die Listen des Diffs gegen origin/main und jede Liste mit Ziel im Diff;
  *                                                       Exit 1 bei totem Anker (Wächter vor dem Push: .claude/hooks/anker-wache.js)
  *         --umhaengen (zusätzlich)                      totem Anker: enthält genau eine Quelldatei (ohne Tests) die `suche`, wird sie eingetragen;
- *                                                       mehrere oder keine Treffer: nur gemeldet (tools/mutationsanker-umhaengen.mjs)
+ *                                                       mehrere Fundstellen (auch in einer Datei) oder keine: nur gemeldet, mehrdeutige mit Datei:Zeile (tools/mutationsanker-umhaengen.mjs)
  *         --schieben <datei> <ab> <n>                   nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
  *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung);
  *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand
@@ -26,7 +26,8 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { ankerVorschlaege, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
+import { flagWache } from './flags-pruefen.mjs'
+import { ankerVorschlaege, mehrdeutige, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
 import { ankereAlle } from './mutationsanker-ankern.mjs'
 import { neueListen, schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
@@ -134,7 +135,7 @@ export function ankerRot(dateien, lies = leseDatei, alle = listenAufPlatte) {
   return pruefeListen(listen, lies).fehler.map((f) => `Mutationsanker: ${f}`)
 }
 
-/** Meldet zu toten Ankern die Dateivorschläge; mit `umhaengen` schreibt es die eindeutigen in die Listen. Rückgabe: Zahl der geänderten Anker. */
+/** Meldet zu toten Ankern die Dateivorschläge; mit `umhaengen` schreibt es die eindeutigen in die Listen. Rückgabe: { geaendert, mehrdeutig } (mehrdeutig = Anker mit mehreren Fundstellen, nie umgehängt). */
 function schlageVor(listen, umhaengen) {
   const dateiListe = () => {
     try {
@@ -145,17 +146,19 @@ function schlageVor(listen, umhaengen) {
     }
   }
   let geaendert = 0
+  let mehrdeutig = 0
   for (const name of listen) {
     const text = leseDatei(name)
     if (text === null) continue
     const vorschlaege = ankerVorschlaege(text, leseDatei, dateiListe)
     for (const z of vorschlagZeilen(name, vorschlaege)) console.error(`  → ${z}`)
+    mehrdeutig += mehrdeutige(vorschlaege).length
     if (!umhaengen) continue
     const neu = umhaengenText(text, vorschlaege)
     if (neu.geaendert) writeFileSync(name, neu.text)
     geaendert += neu.geaendert
   }
-  return geaendert
+  return { geaendert, mehrdeutig }
 }
 
 /** Wächter vor dem Push: Befunde von ankerRot für den Diff gegen origin/main (ohne origin/main: nichts zu prüfen); ANKER_BASIS ersetzt die Basis (Test im flachen CI-Checkout ohne origin/main). */
@@ -213,7 +216,16 @@ function schiebeMain([ziel, ab, um]) {
   return r.fehler.length ? 1 : 0
 }
 
+/** Flags dieses Werkzeugs (N-175): alles andere lehnt flagWache ab, bevor eine Liste angefasst wird. */
+const FLAGS = {
+  name: 'mutationsanker.mjs',
+  nutzung: 'mutationsanker.mjs [<liste.json>…] [--umhaengen] | --alle [--umhaengen] | --diff | --ankern [<datei>] | --schieben <datei> <ab-zeile> <n>',
+  bekannt: { '--diff': 0, '--ankern': 0, '--schieben': 3, '--umhaengen': 0, '--alle': 0 },
+}
+
 function main() {
+  const ende = flagWache(process.argv.slice(2), FLAGS)
+  if (ende !== null) return ende
   if (process.argv.includes('--diff')) {
     const rot = diffRot()
     for (const f of rot) console.error(`  ✖ ${f}`)
@@ -236,8 +248,9 @@ function main() {
     const gesamt = pruefeListen(alle)
     for (const f of gesamt.fehler) console.error(`  ✖ ${f}`)
     if (gesamt.fehler.length) {
-      const n = schlageVor(alle, umhaengen)
+      const { geaendert: n, mehrdeutig } = schlageVor(alle, umhaengen)
       if (n) console.log(`${n} Anker umgehängt`)
+      if (mehrdeutig) console.log(`${mehrdeutig} Anker mehrdeutig, von Hand`)
     }
     console.log(`Mutationsanker (alle): ${alle.length} Listen, ${gesamt.anzahl} Mutanten, ${gesamt.fehler.length} Anker nicht auffindbar`)
     return gesamt.fehler.length ? 1 : 0
@@ -250,8 +263,9 @@ function main() {
   const { fehler, anzahl } = pruefeListen(args)
   for (const f of fehler) console.error(`  ✖ ${f}`)
   if (fehler.length) {
-    const n = schlageVor(args, umhaengen)
+    const { geaendert: n, mehrdeutig } = schlageVor(args, umhaengen)
     if (n) console.log(`${n} Anker umgehängt`)
+    if (mehrdeutig) console.log(`${mehrdeutig} Anker mehrdeutig, von Hand`)
   }
   for (const z of testsLueckenZeilen(args)) console.error(`  ⚠ ${z}`)
   console.log(`Mutationsanker: ${args.length} Listen, ${anzahl} Mutanten, ${fehler.length} Anker nicht auffindbar`)

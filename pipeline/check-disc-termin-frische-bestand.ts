@@ -5,7 +5,7 @@
  */
 import { readJson } from './lib/util.ts'
 import { bestandWarnzeile } from './lib/bestand-warnzeile.ts'
-import { melde } from './lib/quarantaene.ts'
+import { melde, zurueckgestellt } from './lib/quarantaene.ts'
 import { DISC_FEHLER_TAGE, DISC_WARN_TAGE, unbestaetigteTermine, type DiscAusgabeKurz } from './lib/disc-termin-frische.ts'
 import { todayIso } from '../shared/time.ts'
 
@@ -18,7 +18,9 @@ if (!Object.keys(ausgaben).length || !Object.keys(cache).length) {
   process.exit(1)
 }
 
-const alle = unbestaetigteTermine(ausgaben, cache, heute, DISC_WARN_TAGE)
+/* Zurückgestellte Titel (Quarantäne) sind aus dem Bestand genommen; ihre Disc-Ausgaben stehen nur in der Quelle und hielten den Neubau sonst ewig rot (Lauf 48669247112). */
+const zurueck = zurueckgestellt().ids
+const alle = unbestaetigteTermine(ausgaben, cache, heute, DISC_WARN_TAGE).filter((t) => !zurueck.has(t.titelId))
 const hart = alle.filter((t) => t.alter !== null && t.alter > DISC_FEHLER_TAGE)
 const weich = alle.filter((t) => !hart.includes(t))
 if (weich.length) {

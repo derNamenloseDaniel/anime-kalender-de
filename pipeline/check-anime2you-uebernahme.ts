@@ -156,16 +156,11 @@ const conan = lauf([discVon('Detektiv Conan', { zitat: 'Detektiv Conan: Der 28. 
 pruefe('„Der 28. Film“ gehört nicht an die Serie: kein Termin, „ohneTeil“', conan.releases.length === 0 && conan.verluste[0]?.grund === 'ohneTeil', conan.gezaehlt)
 const conanFilm = lauf([discVon('Detektiv Conan', { zitat: 'Detektiv Conan: Der 28. Film erscheint am 11.12. auf Blu-ray.' })], { titel: [titel(235, 'Detektiv Conan', { format: 'MOVIE' })] })
 pruefe('derselbe Satz an einem Film-Titel: Termin', conanFilm.releases.length === 1)
-/* Dragon Ball Z, Artikel 1073232 (19.11.2026): Box 5 am 19.02.2027 und, im selben Artikel, die Filmkollektion Vol. 2 am 15.01.2027. Die zweite Zeile ist keine Box der Serie (Detektiv-Fund DD-16, `auto-a2y-813-disc-2027-01-15`). */
-const dbzBox = discVon('Dragon Ball Z', { zitat: 'Das fünfte Volume von »Dragon Ball Z« erscheint demzufolge voraussichtlich am 19. Februar 2027 als DVD und Blu-ray.', datum: '2027-02-19' })
+/* Dragon Ball Z, Artikel 1073232: das zweite Filmkollektion-Volume (15.01.2027) nennt die Kinofilme 5 bis 8; „Filmkollektion“ allein deckt die Prüfung weiter unten, hier nur das Wort „Kinofilme“. */
 const dbzFilm = (zitat: string) => discVon('Dragon Ball Z', { zitat, datum: '2027-01-15' })
 const dbzTitel = (format: string) => [titel(813, 'Dragon Ball Z', { format: format as Title['format'] })]
-const kollektion = 'Darauf folgt am 15. Januar 2027 das zweite Volume der neuen Version der »Dragon Ball Z«-Filmkollektion.'
-const dbzGemischt = lauf([dbzBox, dbzFilm(kollektion)], { titel: dbzTitel('TV') })
-pruefe('Box-Zeile und Filmkollektion-Zeile desselben Titels: nur die Box wird Termin, die Filmkollektion „ohneTeil“', dbzGemischt.releases.length === 1 && dbzGemischt.releases[0]!.schedule.firstEpisodeDate === '2027-02-19' && dbzGemischt.verluste.length === 1 && dbzGemischt.verluste[0]!.grund === 'ohneTeil', dbzGemischt.gezaehlt)
 const dbzKino = 'Noch vor der Fortsetzung von »Dragon Ball Z« bringt Crunchyroll voraussichtlich am 15. Januar 2027 das zweite Volume, das die Kinofilme 5 bis 8 umfasst, erneut als DVD und Blu-ray in den Handel.'
 pruefe('„Kinofilme 5 bis 8“ im Zitat: ebenfalls kein Termin an der Serie', lauf([dbzFilm(dbzKino)], { titel: dbzTitel('TV') }).releases.length === 0)
-pruefe('dieselbe Filmkollektion-Zeile an einem Film-Titel: Termin', lauf([dbzFilm(kollektion)], { titel: dbzTitel('MOVIE') }).releases.length === 1)
 pruefe('Titel nicht im Zitat („Ab dem 27. November erscheint diese …“): kein Termin', unbelastbar(discVon('Sakamoto Days', { zitat: 'Ab dem 27. November 2026 erscheint diese durch AniMoon Publishing auf Blu-ray.' })) === 'Titel steht nicht im Zitat')
 pruefe('Titel im Zitat mit anderer Schreibung der Zeichen (Doppelpunkt, Bindestrich) gilt', unbelastbar(discVon('Digimon Adventure tri. Chapter 4: Lost', { zitat: '»Digimon Adventure tri. Chapter 4 – Lost« 11.12.' })) === undefined)
 const serie = lauf([basis], { titel: [titel(164, 'Prinzessin Mononoke', { format: 'TV' })] })

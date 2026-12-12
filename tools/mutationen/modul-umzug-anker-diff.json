@@ -784,8 +784,8 @@
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "return [...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([datei, stellen]) => {\n    const abstaende = new Set(stellen.map((v) => v.ist - v.soll))\n    if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`\n    return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`\n  })",
-        "ersetze": "{ if (false) return [...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([datei, stellen]) => {\n    const abstaende = new Set(stellen.map((v) => v.ist - v.soll))\n    if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`\n    return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`\n  }) }",
+        "suche": "return [...jeDatei.keys()].sort().map((datei) => {\n    const stellen = jeDatei.get(datei)\n    const abstaende = new Set(stellen.map((v) => v.ist - v.soll))\n    if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`\n    return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`\n  })",
+        "ersetze": "{ if (false) return [...jeDatei.keys()].sort().map((datei) => {\n    const stellen = jeDatei.get(datei)\n    const abstaende = new Set(stellen.map((v) => v.ist - v.soll))\n    if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`\n    return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`\n  }) }",
         "zeile": 43
       }
     ],
@@ -794,12 +794,12 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:43 Parameter am Aufrufort entfernt [...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:43 Parameter am Aufrufort entfernt [...jeDatei.keys()].sort().map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "[...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([datei, stellen]) => {\n    const abstaende = new Set(stellen.map((v) => v.ist - v.soll))\n    if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`\n    return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`\n  })",
-        "ersetze": "[...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map()",
+        "suche": "[...jeDatei.keys()].sort().map((datei) => {\n    const stellen = jeDatei.get(datei)\n    const abstaende = new Set(stellen.map((v) => v.ist - v.soll))\n    if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`\n    return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`\n  })",
+        "ersetze": "[...jeDatei.keys()].sort().map()",
         "zeile": 43
       }
     ],
@@ -808,13 +808,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:43 Parameter am Aufrufort entfernt [...jeDatei].sort (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:44 Parameter am Aufrufort entfernt jeDatei.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "[...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))",
-        "ersetze": "[...jeDatei].sort()",
-        "zeile": 43
+        "suche": "jeDatei.get(datei)",
+        "ersetze": "jeDatei.get()",
+        "zeile": 44
       }
     ],
     "tests": [
@@ -822,141 +822,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:43 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "a < b ? -1 : a > b ? 1 : 0",
-        "ersetze": "a < b ? a > b ? 1 : 0 : -1",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 < → <=",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "a < b",
-        "ersetze": "a <= b",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 < → >=",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "a < b",
-        "ersetze": "a >= b",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 Zahl 1 → 0",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "1",
-        "ersetze": "0",
-        "zeile": 43,
-        "nr": 1
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "a > b ? 1 : 0",
-        "ersetze": "a > b ? 0 : 1",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 > → >=",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "a > b",
-        "ersetze": "a >= b",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 > → <=",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "a > b",
-        "ersetze": "a <= b",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 Zahl 1 → 0",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "1",
-        "ersetze": "0",
-        "zeile": 43,
-        "nr": 2
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:43 Zahl 0 → 1",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "0",
-        "ersetze": "1",
-        "zeile": 43
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:44 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:45 Parameter am Aufrufort entfernt Set (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "new Set(stellen.map((v) => v.ist - v.soll))",
         "ersetze": "new Set()",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -964,13 +836,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:44 Parameter am Aufrufort entfernt stellen.map (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:45 Parameter am Aufrufort entfernt stellen.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "stellen.map((v) => v.ist - v.soll)",
         "ersetze": "stellen.map()",
-        "zeile": 44
+        "zeile": 45
       }
     ],
     "tests": [
@@ -978,13 +850,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:45 !== → ===",
+    "name": "tools/modul-umzug-anker.mjs:46 !== → ===",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "abstaende.size !== 1",
         "ersetze": "abstaende.size === 1",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -992,13 +864,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:45 Zahl 1 → 0",
+    "name": "tools/modul-umzug-anker.mjs:46 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -1006,13 +878,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:46 Anweisung → if (false)",
+    "name": "tools/modul-umzug-anker.mjs:47 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`",
         "ersetze": "{ if (false) return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}` }",
-        "zeile": 46
+        "zeile": 47
       }
     ],
     "tests": [
@@ -1020,13 +892,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:46 Parameter am Aufrufort entfernt Math.min (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:47 Parameter am Aufrufort entfernt Math.min (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "Math.min(...stellen.map((v) => v.soll))",
         "ersetze": "Math.min()",
-        "zeile": 46
+        "zeile": 47
       }
     ],
     "tests": [
@@ -1034,13 +906,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:46 Parameter am Aufrufort entfernt stellen.map (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:47 Parameter am Aufrufort entfernt stellen.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "stellen.map((v) => v.soll)",
         "ersetze": "stellen.map()",
-        "zeile": 46
+        "zeile": 47
       }
     ],
     "tests": [
@@ -1048,41 +920,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:46 Zahl 0 → 1",
+    "name": "tools/modul-umzug-anker.mjs:47 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 46
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:54 Aufruf entfernt",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "zeilen.push(`  ${v.liste}: „${v.name}“: ${v.datei}: zeile ${v.soll}, Anker steht auf ${v.ist}`)",
-        "ersetze": "void 0",
-        "zeile": 54
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:54 Parameter am Aufrufort entfernt zeilen.push (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "zeilen.push(`  ${v.liste}: „${v.name}“: ${v.datei}: zeile ${v.soll}, Anker steht auf ${v.ist}`)",
-        "ersetze": "zeilen.push()",
-        "zeile": 54
+        "zeile": 47
       }
     ],
     "tests": [
@@ -1094,7 +938,7 @@
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
+        "suche": "zeilen.push(`  ${v.liste}: „${v.name}“: ${v.datei}: zeile ${v.soll}, Anker steht auf ${v.ist}`)",
         "ersetze": "void 0",
         "zeile": 55
       }
@@ -1104,82 +948,26 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:55 Argumente getauscht zeilen.push",
+    "name": "tools/modul-umzug-anker.mjs:55 Parameter am Aufrufort entfernt zeilen.push (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "zeilen.push(`  ${v.liste}: „${v.name}“: ${v.datei}: zeile ${v.soll}, Anker steht auf ${v.ist}`)",
+        "ersetze": "zeilen.push()",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:56 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
-        "ersetze": "zeilen.push(...nachziehBefehle(neue).map((b) => `    ${b}`), '  Nachziehen mit:')",
-        "zeile": 55
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:55 Parameter am Aufrufort entfernt zeilen.push (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
-        "ersetze": "zeilen.push(...nachziehBefehle(neue).map((b) => `    ${b}`))",
-        "zeile": 55
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:55 Parameter am Aufrufort entfernt zeilen.push (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
-        "ersetze": "zeilen.push('  Nachziehen mit:')",
-        "zeile": 55
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:55 Parameter am Aufrufort entfernt nachziehBefehle(neue).map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "nachziehBefehle(neue).map((b) => `    ${b}`)",
-        "ersetze": "nachziehBefehle(neue).map()",
-        "zeile": 55
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:55 Parameter am Aufrufort entfernt nachziehBefehle (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "nachziehBefehle(neue)",
-        "ersetze": "nachziehBefehle()",
-        "zeile": 55
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
-    "name": "tools/modul-umzug-anker.mjs:56 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "return zeilen",
-        "ersetze": "{ if (false) return zeilen }",
+        "ersetze": "void 0",
         "zeile": 56
       }
     ],
@@ -1188,13 +976,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:63 Parameter-Vorgabe → 0 ausgabe",
+    "name": "tools/modul-umzug-anker.mjs:56 Argumente getauscht zeilen.push",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "ausgabe = console.error",
-        "ersetze": "ausgabe = 0",
-        "zeile": 63
+        "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
+        "ersetze": "zeilen.push(...nachziehBefehle(neue).map((b) => `    ${b}`), '  Nachziehen mit:')",
+        "zeile": 56
       }
     ],
     "tests": [
@@ -1202,12 +990,82 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:64 Parameter am Aufrufort entfernt ankerStand (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:56 Parameter am Aufrufort entfernt zeilen.push (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "ankerStand(wurzel)",
-        "ersetze": "ankerStand()",
+        "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
+        "ersetze": "zeilen.push(...nachziehBefehle(neue).map((b) => `    ${b}`))",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:56 Parameter am Aufrufort entfernt zeilen.push (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "zeilen.push('  Nachziehen mit:', ...nachziehBefehle(neue).map((b) => `    ${b}`))",
+        "ersetze": "zeilen.push('  Nachziehen mit:')",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:56 Parameter am Aufrufort entfernt nachziehBefehle(neue).map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "nachziehBefehle(neue).map((b) => `    ${b}`)",
+        "ersetze": "nachziehBefehle(neue).map()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:56 Parameter am Aufrufort entfernt nachziehBefehle (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "nachziehBefehle(neue)",
+        "ersetze": "nachziehBefehle()",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:57 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "return zeilen",
+        "ersetze": "{ if (false) return zeilen }",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:64 Parameter-Vorgabe → 0 ausgabe",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "ausgabe = console.error",
+        "ersetze": "ausgabe = 0",
         "zeile": 64
       }
     ],
@@ -1216,12 +1074,12 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:65 Aufruf entfernt",
+    "name": "tools/modul-umzug-anker.mjs:65 Parameter am Aufrufort entfernt ankerStand (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "aufgabe()",
-        "ersetze": "void 0",
+        "suche": "ankerStand(wurzel)",
+        "ersetze": "ankerStand()",
         "zeile": 65
       }
     ],
@@ -1230,12 +1088,12 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:66 Parameter am Aufrufort entfernt ankerStand (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:66 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "ankerStand(wurzel)",
-        "ersetze": "ankerStand()",
+        "suche": "aufgabe()",
+        "ersetze": "void 0",
         "zeile": 66
       }
     ],
@@ -1244,12 +1102,12 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:67 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:67 Parameter am Aufrufort entfernt ankerStand (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "new Set(vorher.unlesbar)",
-        "ersetze": "new Set()",
+        "suche": "ankerStand(wurzel)",
+        "ersetze": "ankerStand()",
         "zeile": 67
       }
     ],
@@ -1258,13 +1116,27 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:68 Parameter am Aufrufort entfernt nachher.unlesbar.filter (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:68 Parameter am Aufrufort entfernt Set (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "tools/modul-umzug-anker.mjs",
+        "suche": "new Set(vorher.unlesbar)",
+        "ersetze": "new Set()",
+        "zeile": 68
+      }
+    ],
+    "tests": [
+      "node tools/modul-umzug-anker.test.mjs"
+    ]
+  },
+  {
+    "name": "tools/modul-umzug-anker.mjs:69 Parameter am Aufrufort entfernt nachher.unlesbar.filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "nachher.unlesbar.filter((x) => !neu.has(x))",
         "ersetze": "nachher.unlesbar.filter()",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -1272,13 +1144,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:68 Parameter am Aufrufort entfernt neu.has (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:69 Parameter am Aufrufort entfernt neu.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "neu.has(x)",
         "ersetze": "neu.has()",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -1286,13 +1158,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:68 Aufruf entfernt",
+    "name": "tools/modul-umzug-anker.mjs:69 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "ausgabe(`⚠ Anker-Liste nach dem Umzug nicht lesbar – ${u}`)",
         "ersetze": "void 0",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -1300,13 +1172,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:68 Parameter am Aufrufort entfernt ausgabe (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:69 Parameter am Aufrufort entfernt ausgabe (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "ausgabe(`⚠ Anker-Liste nach dem Umzug nicht lesbar – ${u}`)",
         "ersetze": "ausgabe()",
-        "zeile": 68
+        "zeile": 69
       }
     ],
     "tests": [
@@ -1314,13 +1186,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:69 Parameter am Aufrufort entfernt ankerMeldung (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:70 Parameter am Aufrufort entfernt ankerMeldung (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "ankerMeldung(neueStellen(vorher, nachher))",
         "ersetze": "ankerMeldung()",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -1328,13 +1200,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:69 Argumente getauscht neueStellen",
+    "name": "tools/modul-umzug-anker.mjs:70 Argumente getauscht neueStellen",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "neueStellen(vorher, nachher)",
         "ersetze": "neueStellen(nachher, vorher)",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -1342,13 +1214,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:69 Parameter am Aufrufort entfernt neueStellen (1. von 2)",
+    "name": "tools/modul-umzug-anker.mjs:70 Parameter am Aufrufort entfernt neueStellen (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "neueStellen(vorher, nachher)",
         "ersetze": "neueStellen(nachher)",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -1356,13 +1228,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:69 Parameter am Aufrufort entfernt neueStellen (2. von 2)",
+    "name": "tools/modul-umzug-anker.mjs:70 Parameter am Aufrufort entfernt neueStellen (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "neueStellen(vorher, nachher)",
         "ersetze": "neueStellen(vorher)",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -1370,13 +1242,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:69 Argument → Nachbar neueStellen (1. durch 2.)",
+    "name": "tools/modul-umzug-anker.mjs:70 Argument → Nachbar neueStellen (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "neueStellen(vorher, nachher)",
         "ersetze": "neueStellen(nachher, nachher)",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -1384,13 +1256,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:69 Argument → Nachbar neueStellen (2. durch 1.)",
+    "name": "tools/modul-umzug-anker.mjs:70 Argument → Nachbar neueStellen (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "neueStellen(vorher, nachher)",
         "ersetze": "neueStellen(vorher, vorher)",
-        "zeile": 69
+        "zeile": 70
       }
     ],
     "tests": [
@@ -1398,13 +1270,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:70 Aufruf entfernt",
+    "name": "tools/modul-umzug-anker.mjs:71 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "ausgabe(z)",
         "ersetze": "void 0",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -1412,13 +1284,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:70 Parameter am Aufrufort entfernt ausgabe (1. von 1)",
+    "name": "tools/modul-umzug-anker.mjs:71 Parameter am Aufrufort entfernt ausgabe (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "ausgabe(z)",
         "ersetze": "ausgabe()",
-        "zeile": 70
+        "zeile": 71
       }
     ],
     "tests": [
@@ -1426,13 +1298,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:71 Anweisung → if (false)",
+    "name": "tools/modul-umzug-anker.mjs:72 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "return zeilen.length ? 1 : 0",
         "ersetze": "{ if (false) return zeilen.length ? 1 : 0 }",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -1440,13 +1312,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:71 ?: Zweige vertauscht",
+    "name": "tools/modul-umzug-anker.mjs:72 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "zeilen.length ? 1 : 0",
         "ersetze": "zeilen.length ? 0 : 1",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -1454,13 +1326,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:71 Zahl 1 → 0",
+    "name": "tools/modul-umzug-anker.mjs:72 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [
@@ -1468,13 +1340,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:71 Zahl 0 → 1",
+    "name": "tools/modul-umzug-anker.mjs:72 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 71
+        "zeile": 72
       }
     ],
     "tests": [

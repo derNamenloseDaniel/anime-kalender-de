@@ -9,13 +9,6 @@
       "seit": "2026-12-06"
     },
     {
-      "titel": "Bocchi the Rock!",
-      "id": 130003,
-      "anbieter": "disc",
-      "start": "2026-12-04",
-      "seit": "2026-11-08"
-    },
-    {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,
       "anbieter": "disc",
@@ -49,6 +42,13 @@
       "anbieter": "unbekannt",
       "start": "2026-12-17",
       "seit": "2026-11-17"
+    },
+    {
+      "titel": "Bocchi the Rock!",
+      "id": 130003,
+      "anbieter": "disc",
+      "start": "2026-12-18",
+      "seit": "2026-11-08"
     },
     {
       "titel": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
@@ -462,6 +462,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-10",
       "seit": "2026-12-11"
+    },
+    {
+      "titel": "Yami Shibai 18",
+      "id": 220875,
+      "anbieter": "unbekannt",
+      "start": "2027-01-10",
+      "seit": "2026-12-12"
     },
     {
       "titel": "Akazukin, Tabi no Tochuu de Shitai to Deau.",

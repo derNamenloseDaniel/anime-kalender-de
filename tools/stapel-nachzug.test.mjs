@@ -85,7 +85,7 @@ function baue({ fremd = true, gemergt = true, konflikte = true } = {}) {
 
 function lauf(fx, ...args) {
   const env = { ...process.env, PATH: fx.gh.PATH }
-  if (env.NODE_OPTIONS) env.NODE_OPTIONS = env.NODE_OPTIONS.replace(/\.?\/?tools\/bestand-sperre\.cjs/, join(TOOLS, 'bestand-sperre.cjs').replace(/\\/g, '/'))
+  if (env.NODE_OPTIONS) env.NODE_OPTIONS = env.NODE_OPTIONS.replace(/(?:\S*[\\/])?tools[\\/]bestand-sperre\.cjs/, join(TOOLS, 'bestand-sperre.cjs').replace(/\\/g, '/'))
   const r = spawnSync(process.execPath, [SKRIPT, ...args, '--wurzel', fx.w], { cwd: fx.w, env, encoding: 'utf8', timeout: 120_000, windowsHide: true })
   return { code: r.status, aus: r.stdout, fehler: r.stderr }
 }

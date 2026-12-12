@@ -482,7 +482,7 @@ Kanal-Ja ohne Handbeleg wieder weg, nach dem Erbe. Offen: 19 Rohmeldungs-Ja an K
 **Ein Nein zu einer anderen Adresse gilt für den Kanal-Weg nicht** (12.10.2026, Prüfer: Goblin Slayer II, JoJo
 Diamond is Unbreakable). Nach `ohneKanalSprache()` hat die Kanal-Zeile kein `dub` mehr und zählt als Adressbeleg;
 `belegFuer()` fiel bei einem Weg auf `liste[0]` zurück und nahm das Nein einer fremden Adresse. Jetzt hält die
-Kanal-Zeile ihre Adresse (`kanalAdressenOhneBeleg()` in `09-1-belege.ts`), der Weg bleibt mit „🇩🇪 ?“ stehen.
+Kanal-Zeile ihre Adresse (`kanalAdressenOhneBeleg()` in `pipeline/lib/kanal-titel.ts`), der Weg bleibt mit „🇩🇪 ?“ stehen.
 Invariante D-26 (`kanalWegEntfernt()`) meldet jeden Kanal-Weg ohne eigene Aussage in `verweise-entfernt.json`.
 Bau-Vergleich mit Katalog-Ersatz (Basis c97234b40, Kandidat cafd78846): `verweise-entfernt.json` 855 → 855 ohne
 neuen Eintrag, kein Titel verliert einen Prime-Weg (sechs gewinnen einen), `ohne-synchro.json` nimmt Hell Mode,
@@ -1739,7 +1739,7 @@ fragte dort nach — und ging leer aus.
 **Die Metadaten lagen die ganze Zeit im Haus.** `data/cache/anilist-katalog.json` führt rund
 3.000 Titel mit Namen, Format, Jahr, Genres und Cover, darunter diesen. Nur nachgesehen hat
 dort niemand. Seit dem 24.08.2026 ist der Katalog die letzte Stufe der Titelsuche
-(`titelAusKatalog()` in `build.ts`) — das repariert nicht nur den Ausfall, es spart im
+(`titelAusKatalog()` in `pipeline/bau/04-cr-sendeplaetze.ts`) — das repariert nicht nur den Ausfall, es spart im
 Normalbetrieb eine Abfrage je neuem Titel.
 
 **Zwei Regeln daraus:**
@@ -2185,7 +2185,7 @@ Titeln. Zurückgenommen wurde am 10.09. also ein Beleg, dessen Gegenprobe
 Platzprüfung warf War of Underworld zu Recht hinaus, das Gedächtnis merkte sich
 aber nur die Adresse — und sperrte damit SAO II, dem sie gehört. Die Prüfliste
 flatterte von Bau zu Bau. Seit dem 11.09.2026 gelten „kein Platz" und „andere
-Reihe" nur für den einen Titel (`NUR_DIESER_TITEL` in `build.ts`), tote
+Reihe" nur für den einen Titel (`NUR_DIESER_TITEL` in `pipeline/bau/grundlagen.ts`), tote
 Adressen weiter für alle.
 
 **Die Regel, die daraus folgt:**
@@ -3822,7 +3822,7 @@ Der Katalog-Lauf (PR 712) brachte 2.522 neue Archivseiten (alle mit Informations
 
 Daniel (11.10.2026): „Die echte Webseite führt den Prime-Kanal.“ Ein Prime-Video-Kanal-Weg (`platform: primevideo`, `kanal` gesetzt) zeigt deshalb dieselbe Folgenzahl wie der Weg des Anbieters, dessen Kanal er ist — ohne Hinweis an der Zahl (Tooltip „Zahl von Crunchyroll übernommen“ und Laufzeit-Marker `bestandVon` sind weg; Stand 11.12.2026: `bestandVon` entfernt, Commit a7e9927c0).
 
-- **Tabelle Kanal → Anbieter an einer Stelle:** `KANAL_ANBIETER` in `web/src/components/detail/prime-kanal.ts` (Crunchyroll → crunchyroll.com, ADN → animationdigitalnetwork.com). Aniverse und RTL+ stehen nicht drin: Im Bestand (11.10.2026) hat keiner der 137 Aniverse- und 3 RTL+-Kanal-Wege einen eigenen Anbieter-Weg, aus dem eine Zahl käme. Neuer Kanal erst mit eigenem Weg des Anbieters und Domain-Beleg.
+- **Tabelle Kanal → Anbieter an einer Stelle:** `KANAL_ANBIETER` in `shared/kanal-anbieter.ts` (Crunchyroll → crunchyroll.com, ADN → animationdigitalnetwork.com). Aniverse und RTL+ stehen nicht drin: Im Bestand (11.10.2026) hat keiner der 137 Aniverse- und 3 RTL+-Kanal-Wege einen eigenen Anbieter-Weg, aus dem eine Zahl käme. Neuer Kanal erst mit eigenem Weg des Anbieters und Domain-Beleg.
 - **Regel:** Der Kanal-Weg zeigt die **Vereinigung** seiner eigenen deutschen Bereiche (`dub: true`) und der Bereiche des Anbieter-Wegs (`streamsMitKanalBestand`); ein belegter Bestand wird nie kleiner (Lupin III Part 6: Kanal 25, Crunchyroll belegt 1–24 → bleibt 25). „Ohne Ton“-Handbelege am Kanal weichen den Anbieter-Bereichen (Hensuki, One Punch Man 2: Daniels Entscheidung); ein Präfix-Test entfällt. Belegt der Anbieter keine Bereiche, zählt seine Pille nach Wochenplan oder ganzem Titel, und der Kanal zählt genauso (`folgenAuskunft`). Kanal-Wege ganz ohne eigene Bereiche bleiben unverändert. **Bedingung:** Kanal-Weg selbst `dub === true` und Anbieter-Weg `dub === true`. Golden Wind: Crunchyroll `dub: false` oder Kanal-Weg `dub` undefined erben nichts.
 - **Test:** `pipeline/check-prime-kanal.ts` (Slime, Hensuki, Lupin, ADN, Golden Wind, fremder Kanal).
 - **A/B über 274 Kanal-Wege (11.10.2026):** 8 Pillen ändern sich (JoJo TV, Haikyuu!!, One Punch Man 2, Boku no Hero Academia 4, Hensuki, Mob Psycho 100 III, Golden Kamuy 4th Season, Ore dake Level Up S2), alle Crunchyroll-Kanal; die ADN-Wege (10) und Lupin III Part 6 bleiben gleich.

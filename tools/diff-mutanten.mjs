@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Diff-Mutanten (13.11.2026): erzeugt aus `git diff origin/main...HEAD` Standardmutanten je geänderter Code-Zeile
+ * Diff-Mutanten (13.11.2026): erzeugt aus `git diff <Basis>...HEAD` (Basis siehe unten) Standardmutanten je geänderter Code-Zeile
  * (.ts/.tsx/.mjs/.js, keine Tests) im Listenformat von tools/mutationen/*.json und fährt sie mit dem Läufer.
  * Anlass: 205 von 585 Prüfer-Auflagen (29.10.–13.11.) waren überlebende Mutanten, die der Bauer von Hand suchte.
  *
@@ -8,7 +8,10 @@
  *                                                 „Überlebt: Datei:Zeile Mutant“ (Exit 0, ein Hinweis, kein Rot)
  *   node tools/diff-mutanten.mjs --liste          nur die Liste (JSON) auf stdout, fährt der Läufer direkt
  *   node tools/diff-mutanten.mjs --test "<befehl>"  Testbefehl statt der Zuordnung Datei → Test (mehrfach möglich)
- *   node tools/diff-mutanten.mjs --basis <ref>    gegen <ref> statt origin/main vergleichen (Zweig baut auf offenem PR auf)
+ *   node tools/diff-mutanten.mjs --basis <ref>    gegen <ref> statt der Standardbasis vergleichen (Zweig baut auf offenem PR auf)
+ * Standardbasis (N-189, 12.12.2026): zweigt der Kopf von origin/zug ab (Sammelzug), gilt die Merge-Basis mit origin/zug, sonst origin/main;
+ * die erste Ausgabezeile nennt die Wahl („diff-mutanten: Basis origin/zug (…)“, bei --liste auf stderr). Sonst enthielte der Diff
+ * fremde Zug-Dateien, die der Lauf mutierte oder an denen er mangels Test abbrach.
  *   node tools/diff-mutanten.mjs --ohne-coverage  alter Weg: jede geänderte Zeile bekommt Mutanten (Vorfilter aus)
  * Coverage-Vorfilter (29.11.2026, diff-mutanten-coverage.mjs): jeder Test läuft einmal mit NODE_V8_COVERAGE; Zeilen, die kein
  * Test ausführt, bekommen keinen Mutanten, sondern „! Ungetestet: Datei:Zeile“ (Gewicht wie „Überlebt“, Exit 0, Zahl in der Schlusszeile).
@@ -240,6 +243,19 @@ export function basisAus(argv) {
   return i < 0 ? 'origin/main' : argv[i + 1] || 'origin/main'
 }
 
+/**
+ * Gewählte Vergleichsbasis samt Grund (N-189). `--basis <ref>` gewinnt. Sonst gilt origin/zug, wenn der Kopf von zug abzweigt oder
+ * es enthält: die Merge-Basis mit zug liegt dann echt hinter der mit main (main-Basis ist ihr Vorfahr, beide verschieden). Sonst
+ * origin/main wie bisher. `git(args)` liefert die getrimmte Ausgabe oder null bei Fehler (kein origin/zug, kein Vorfahr).
+ */
+export function basisWaehlen(argv, git) {
+  if (argv.includes('--basis')) return { ref: basisAus(argv), grund: '--basis' }
+  const mbZug = git(['merge-base', 'origin/zug', 'HEAD'])
+  const mbMain = git(['merge-base', 'origin/main', 'HEAD'])
+  if (mbZug && mbMain && mbZug !== mbMain && git(['merge-base', '--is-ancestor', mbMain, mbZug]) !== null) return { ref: 'origin/zug', grund: 'Kopf stammt von zug' }
+  return { ref: 'origin/main', grund: 'Standard' }
+}
+
 /** Flags dieses Werkzeugs (N-175): alles andere lehnt flagWache ab, bevor git gefragt oder ein Mutant gefahren wird. */
 const FLAGS = {
   name: 'diff-mutanten.mjs',
@@ -247,11 +263,22 @@ const FLAGS = {
   bekannt: { '--test': 1, '--basis': 1, '--liste': 0, '--ohne-coverage': 0 },
 }
 
+/** git-Aufruf für `basisWaehlen`: getrimmte Ausgabe, bei Fehler null. */
+function gitAusgabe(args) {
+  const r = spawnSync('git', args, { encoding: 'utf8' })
+  return r.status === 0 ? r.stdout.trim() : null
+}
+
 async function main(argv) {
   const ende = flagWache(argv, FLAGS)
   if (ende !== null) return void (process.exitCode = ende)
   const tests = argv.flatMap((a, i) => (a === '--test' ? [argv[i + 1]] : []))
-  const diff = execFileSync('git', ['diff', '-U0', '--no-renames', `${basisAus(argv)}...HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
+  const basis = basisWaehlen(argv, gitAusgabe)
+  // Erste Ausgabezeile nennt die Basis; bei --liste bleibt stdout reines JSON.
+  const basisZeile = `diff-mutanten: Basis ${basis.ref} (${basis.grund})`
+  if (argv.includes('--liste')) console.error(basisZeile)
+  else console.log(basisZeile)
+  const diff = execFileSync('git', ['diff', '-U0', '--no-renames', `${basis.ref}...HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
   const alle = listeAusDiff(diff, (d) => readFileSync(d, 'utf8'), tests)
   const { liste, ungetestet, gedecktVon } = argv.includes('--ohne-coverage') ? { liste: alle.liste, ungetestet: [], gedecktVon: [] } : await ohneUngetestete(alle.liste, process.cwd())
   if (argv.includes('--liste')) {

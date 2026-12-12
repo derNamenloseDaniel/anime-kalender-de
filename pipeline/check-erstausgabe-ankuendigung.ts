@@ -52,6 +52,21 @@ pruefe('Kommentar des Vorgängers zählt nicht', bewerteAnkuendigung(`${eintrag(
 pruefe('Grenze: „von“ gleich Abruftag ist nicht rot', bewerteAnkuendigung(eintrag(900011, '2026-12-09', ['Abruf 09.12.2026'])).rot.length === 0)
 pruefe('Grenze: „von“ einen Tag nach dem Abruf ist rot', bewerteAnkuendigung(eintrag(900012, '2026-12-10', ['Abruf 09.12.2026'])).rot.length === 1)
 
+/* Prüfauflage B1 (PR 6641): geparstes Dokument statt Regex. Doppelquote und unquotiertes Datum zählen wie Einfachquote; Flow-Syntax bleibt nicht unsichtbar. */
+const mitVon = (id: number, vonText: string, kopf: string): string => `# ${kopf}\n- anilistId: ${id}\n  title: 'Kulisse ${id}'\n  von: ${vonText}\n  sources:\n    - https://x.invalid/${id}\n`
+const dq = bewerteAnkuendigung(`${mitVon(900021, '"2026-12-10"', 'Abruf 09.12.2026')}\n${mitVon(900022, '"2026-12-10"', 'Abruf 10.12.2026')}`)
+pruefe('Doppelquote: „von“ nach dem Abruf ist rot, am Tag nicht', dq.rot.length === 1 && dq.rot[0]!.startsWith('900021') && dq.nichtPruefbar.length === 0 && dq.geprueft === 2, dq)
+const ohneQuote = bewerteAnkuendigung(`${mitVon(900023, '2026-12-10', 'Abruf 09.12.2026')}\n${mitVon(900024, '2026-12-10', 'Abruf 10.12.2026')}`)
+pruefe('unquotiertes Datum (Date im Dokument): „von“ nach dem Abruf ist rot, am Tag nicht', ohneQuote.rot.length === 1 && ohneQuote.rot[0]!.startsWith('900023') && ohneQuote.geprueft === 2, ohneQuote)
+const flow = bewerteAnkuendigung(`${eintrag(900025, '2026-12-10', ['Abruf 10.12.2026'])}\n# Abruf 09.12.2026\n- {anilistId: 900026, title: 'Fluss', von: '2026-12-20', sources: ['https://x.invalid/900026']}\n`)
+pruefe('Flow-Syntax: Rohtext zählt 1, Dokument 2 → Abweichung (rot)', flow.abweichung.length === 1 && flow.geprueft === 0 && flow.rot.length === 0 && /Rohtext zählt 1 .*Dokument 2/.test(flow.abweichung[0]!) && flow.eintraege === 2, flow)
+pruefe('Flow-Syntax: allein in der Datei ebenfalls Abweichung (0 gegen 1)', /Rohtext zählt 0 .*Dokument 1/.test(bewerteAnkuendigung("- {anilistId: 900027, von: '2026-12-20'}\n").abweichung[0] ?? ''))
+const idAbw = bewerteAnkuendigung(`${eintrag(900028, '2026-12-10', ['Abruf 10.12.2026'])}- anilistId: 900029abc\n  von: '2026-12-10'\n`)
+pruefe('Kennung im Rohtext ≠ Dokument bei gleicher Zahl → Abweichung mit Eintragsnummer', idAbw.abweichung.length === 1 && /Eintrag 2: Rohtext nennt 900029, das Dokument 900029abc/.test(idAbw.abweichung[0]!), idAbw)
+pruefe('kaputtes YAML → Abweichung statt Absturz', /kein lesbares YAML/.test(bewerteAnkuendigung('- anilistId: 900030\n  von: [offen\n').abweichung[0] ?? ''))
+pruefe('keine Liste → Abweichung', bewerteAnkuendigung('anilistId: 900031\n').abweichung[0] === 'Datei ist keine Liste von Einträgen')
+pruefe('leere Datei: keine Einträge, keine Abweichung', JSON.stringify(bewerteAnkuendigung('# nur Kommentar\n')) === '{"rot":[],"nichtPruefbar":[],"hinweise":[],"geprueft":0,"eintraege":0,"abweichung":[]}')
+
 /* Ratsche N-250: Zahl der Einträge ohne Abruftag. Steigt → rot, gleich → grün, sinkt → Hinweis „Grenze kann sinken“. */
 pruefe('Ratsche: Zahl über der Grenze ist rot und zählt die Mehrzahl', abrufRatsche(82, 81).ueber === 1 && /82 Einträge ohne Abruftag.*höchstens 81/.test(abrufRatsche(82, 81).fehler ?? ''), abrufRatsche(82, 81))
 pruefe('Ratsche: gleiche Zahl ist grün und still', JSON.stringify(abrufRatsche(81, 81)) === '{"ueber":0}', abrufRatsche(81, 81))
@@ -119,6 +134,10 @@ try {
   writeFileSync(join(ohneMain, 'g.json'), JSON.stringify({ erlaubt: 81 }))
   const keinMain = spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', yaml, '--grenze', join(ohneMain, 'g.json')], { encoding: 'utf8', timeout: 60000, cwd: join(import.meta.dirname, '..'), env: { ...process.env, GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' } })
   pruefe('Prozess Basis zug ohne lesbares origin/main: rot statt still grün (fail closed)', keinMain.status === 1 && /VERSTÖSSE: 1\s*$/.test(keinMain.stdout) && /kein Urteil möglich/.test(keinMain.stderr), [keinMain.status, keinMain.stdout.slice(-100), keinMain.stderr.slice(-200)])
+  const fluss = lauf(`${eintrag(900003, '2026-12-10', ['Abruf 10.12.2026'])}- {anilistId: 900026, von: '2026-12-20'}\n`, 5)
+  pruefe('Prozess Flow-Syntax: Exit 1, „VERSTÖSSE: 1“, Fehlerzeile nennt die Zählung', fluss.status === 1 && /VERSTÖSSE: 1\s*$/.test(fluss.stdout) && /Rohtext zählt 1 .*Dokument 2/.test(fluss.stderr), [fluss.status, fluss.stdout.slice(-80), fluss.stderr.slice(-200)])
+  const doppel = lauf(mitVon(900021, '"2026-12-10"', 'Abruf 09.12.2026'), 5)
+  pruefe('Prozess Doppelquote: Exit 1, „VERSTÖSSE: 1“, Titelmarke 900021', doppel.status === 1 && /VERSTÖSSE: 1\s*$/.test(doppel.stdout) && doppel.stdout.includes('"titleId":900021'), [doppel.status, doppel.stdout.slice(-200)])
   const gruen = lauf([eintrag(900003, '2026-12-10', ['Abruf 10.12.2026']), eintrag(900004, '2026-12-10', ['Abruf 11.12.2026']), eintrag(900005, '2026-12-10', [])].join('\n'))
   pruefe('Prozess grün: Exit 0, „VERSTÖSSE: 0“, 1 nicht prüfbar', gruen.status === 0 && /VERSTÖSSE: 0/.test(gruen.stdout) && /1 nicht prüfbar/.test(gruen.stdout), gruen.stdout)
 } finally {

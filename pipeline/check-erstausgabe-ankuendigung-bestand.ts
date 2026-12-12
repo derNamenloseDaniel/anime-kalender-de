@@ -50,7 +50,8 @@ if (args.includes('--festschreiben')) {
   console.log(`Grenze auf ${b.nichtPruefbar.length} gesetzt.`)
   process.exit(0)
 }
-const verstoesse = b.rot.length + ratsche.ueber
+const verstoesse = b.rot.length + b.abweichung.length + ratsche.ueber
+for (const a of b.abweichung) console.error(`FEHLER: ${ERSTAUSGABE_VON_HAND}: ${a}`)
 if (b.rot.length) {
   for (const z of b.rot) melde(Number.parseInt(z, 10), 'erstausgabe-ankuendigung', z.slice(z.indexOf(':') + 2))
   console.error(`FEHLER: ${b.rot.length} Einträge in ${ERSTAUSGABE_VON_HAND} mit „von“ nach dem Abruftag der Quelle — Beleg nach dem Tag suchen oder Datum streichen:\n${b.rot.join('\n')}`)

@@ -8,7 +8,11 @@
  *  - `von` nach dem Abruftag: rot (`ueberholt`).
  *  - kein Abruftag im Block: `nichtPruefbar` (Zahl, nicht rot).
  *  - Block oder Zitat enthält „morgen“, „erscheint“, „ab dem“, „vorbestell“: Hinweis (nicht rot).
+ *
+ * Der Rohtext liefert nur Kommentarblock und Zeilenbezug; Einträge und `von` kommen aus dem geparsten Dokument (js-yaml, wie der Loader).
+ * Zählt der Rohtext andere Einträge als das Dokument (Flow-Syntax `- {anilistId: …}`, andere Reihenfolge, Datei nicht lesbar), ist das rot (`abweichung`).
  */
+import yaml from 'js-yaml'
 
 export interface AnkuendigungsBefund {
   /** `von` liegt nach dem Abruftag: die Quelle kann das Erscheinen nicht belegen. */
@@ -19,8 +23,10 @@ export interface AnkuendigungsBefund {
   hinweise: string[]
   /** Einträge mit Abruftag und Tag (`von` auf den Tag genau). */
   geprueft: number
-  /** Einträge insgesamt. */
+  /** Einträge insgesamt (nach dem geparsten Dokument). */
   eintraege: number
+  /** Rohtext und geparstes Dokument stimmen nicht überein: die Datei ist so nicht prüfbar (rot). */
+  abweichung: string[]
 }
 
 export const ANKUENDIGUNGS_WOERTER = /morgen|erscheint|ab dem|vorbestell/i
@@ -39,7 +45,6 @@ export function abrufTag(text: string): string | undefined {
 
 interface RohEintrag {
   id: number
-  von?: string
   kommentar: string
   zeilen: string
 }
@@ -67,22 +72,54 @@ function zerlegeRohtext(text: string): RohEintrag[] {
     }
     if (akt && /^\s/.test(zeile)) {
       akt.zeilen += `${zeile}\n`
-      const v = /^\s+von:\s*'?(\d{4}-\d{2}-\d{2})'?/.exec(zeile)
-      if (v) akt.von = v[1]
     }
   }
   return aus
 }
 
+/** `von` als ISO-Tag: js-yaml macht aus einem unquotierten Datum ein `Date`, aus einem quotierten (einfach oder doppelt) einen String. */
+function vonAlsTag(von: unknown): string | undefined {
+  if (von instanceof Date) return Number.isNaN(von.getTime()) ? undefined : von.toISOString().slice(0, 10)
+  return typeof von === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(von) ? von : undefined
+}
+
+interface DokEintrag {
+  anilistId?: unknown
+  von?: unknown
+}
+
+/** Geparste Einträge; bei nicht lesbarer Datei oder falscher Form eine Abweichung statt Absturz. */
+function parseDokument(text: string): { dok: DokEintrag[]; fehler?: string } {
+  let geladen: unknown
+  try {
+    geladen = yaml.load(text)
+  } catch (e) {
+    return { dok: [], fehler: `Datei ist kein lesbares YAML: ${(e as Error).message.split('\n')[0]}` }
+  }
+  if (geladen == null) return { dok: [] }
+  if (!Array.isArray(geladen)) return { dok: [], fehler: 'Datei ist keine Liste von Einträgen' }
+  return { dok: geladen.map((x) => (x && typeof x === 'object' ? (x as DokEintrag) : {})) }
+}
+
+/** Abweichungen zwischen Rohtext-Zählung und geparstem Dokument, je Satz lesbar; leer = beide sehen dieselben Einträge. */
+function abweichungen(roh: RohEintrag[], dok: DokEintrag[], fehler?: string): string[] {
+  if (fehler) return [fehler]
+  if (roh.length !== dok.length) return [`Rohtext zählt ${roh.length} Einträge „- anilistId:“, das geparste Dokument ${dok.length} (Flow-Syntax oder anderer Aufbau? Einträge in Blockform schreiben)`]
+  return dok.flatMap((d, i) => (d.anilistId === roh[i]!.id ? [] : [`Eintrag ${i + 1}: Rohtext nennt ${roh[i]!.id}, das Dokument ${String(d.anilistId)}`]))
+}
+
 export function bewerteAnkuendigung(text: string): AnkuendigungsBefund {
   const roh = zerlegeRohtext(text)
-  const b: AnkuendigungsBefund = { rot: [], nichtPruefbar: [], hinweise: [], geprueft: 0, eintraege: roh.length }
-  for (const e of roh) {
+  const { dok, fehler } = parseDokument(text)
+  const b: AnkuendigungsBefund = { rot: [], nichtPruefbar: [], hinweise: [], geprueft: 0, eintraege: dok.length, abweichung: abweichungen(roh, dok, fehler) }
+  if (b.abweichung.length) return b
+  for (const [i, e] of roh.entries()) {
+    const von = vonAlsTag(dok[i]!.von)
     const tag = abrufTag(e.kommentar)
-    if (!e.von || !tag) b.nichtPruefbar.push(e.id)
+    if (!von || !tag) b.nichtPruefbar.push(e.id)
     else {
       b.geprueft++
-      if (e.von > tag) b.rot.push(`${e.id}: von ${e.von} liegt nach dem Abruf ${tag} — eine Quelle von vor dem Tag belegt kein Erscheinen`)
+      if (von > tag) b.rot.push(`${e.id}: von ${von} liegt nach dem Abruf ${tag} — eine Quelle von vor dem Tag belegt kein Erscheinen`)
     }
     const treffer = ANKUENDIGUNGS_WOERTER.exec(`${e.kommentar}\n${e.zeilen}`)
     if (treffer) b.hinweise.push(`${e.id}: Kommentar/Zitat enthält „${treffer[0]}“`)

@@ -53,8 +53,10 @@ assert.equal(z('`aaaaaaB` und `aaaaaaB` doppelt.'), '1:aaaaaaB', 'je Zeile und N
 assert.equal(z('Zeile eins.\n`aaaaaaB` und `bbbbbbC`.\n`aaaaaaB` wieder.'), '2:aaaaaaB 2:bbbbbbC 3:aaaaaaB', 'Zeilennummern und Reihenfolge')
 console.log('  ✓ Text: Treffer, vorhandener Name, ganzes Wort, Pfad, Punkt, kurz, Leerzeichen')
 
-for (const w of ['entfernt', 'nicht mehr', 'gestrichen', 'früher', 'geplant', 'geplante', 'nie gebaut', 'noch nicht', 'Früher', 'Noch nicht', 'ENTFERNT']) assert.equal(z(`Das ${w}: \`verschwundenEins\`.`), '', `Vermerkwort ${w}`)
+for (const w of ['entfernt', 'nicht mehr', 'gestrichen', 'früher', 'geplant', 'geplante', 'nie gebaut', 'noch nicht', 'im Code nicht gefunden', 'fremde Schnittstelle', 'entfallen', 'Früher', 'Noch nicht', 'ENTFERNT']) assert.equal(z(`Das ${w}: \`verschwundenEins\`.`), '', `Vermerkwort ${w}`)
 assert.equal(z('Das ist `verschwundenEins` und der Vermerk entfernte Dinge.'), '1:verschwundenEins', 'entfernte ist ein anderes Wort')
+assert.equal(z('Das ist `verschwundenEins` und fremde Schnittstellen hier.'), '1:verschwundenEins', 'fremde Schnittstellen ist ein anderes Wort')
+assert.equal(z('Das ist `verschwundenEins`, im Code nicht gefunden, Stand 12.12.2026.'), '', 'Vermerk mit Komma')
 assert.equal(z('Das ist unentfernt: `verschwundenEins`.'), '1:verschwundenEins', 'ein Wort, das auf einem Vermerkwort endet, ist keiner')
 assert.equal(z('Er hat sich verplant: `verschwundenEins`.'), '1:verschwundenEins', 'Teil eines Wortes zählt nicht')
 assert.equal(z('Das `entfernt` und `verschwundenEins`.'), '1:verschwundenEins', 'ein Vermerkwort in Backticks gilt nicht')

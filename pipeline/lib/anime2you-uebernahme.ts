@@ -19,6 +19,7 @@ import { CLAUDE_SLUG } from './claude-lesung.ts'
 import { ohneProduktzusatz, type OhneProduktzusatz } from './anime2you-produktzusatz.ts'
 import { titelUndUntertitel, untertitelBelegt, weicheNamen } from './anime2you-weicher-name.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+import { discNummerImZitat } from './disc-termin.ts'
 
 /**
  * Höchstens so viele neue Termine je Lauf aus dieser Quelle. Claude liefert im Schnitt 28 belastbare Termine je Woche (Bericht 05.12.2026), der Bestand
@@ -169,6 +170,8 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
   /* Folgenzahl nur als Zahl aus dem Zitat („52“, „52 (komplett)“); Bereiche („780–877“) und Freitext bleiben ohne Zahl. */
   const folgen = /^(\d+)(?: \(komplett\))?$/.exec(v.folgen ?? '')?.[1]
   const plan = zeitplanAusVorschlag({ articleTitle: v.artikel, dates: [{ iso: tag, context: v.zitat }], folgen: folgen ? Number(folgen) : undefined }, art, tag, t, platform)
+  /* Die Ausgabe nennt das Zitat dieses Termins (N-215), nicht die Artikeladresse: ein Artikel trägt oft mehrere Termine. */
+  const ausgabe = platform === 'disc' ? discNummerImZitat(v.zitat) : null
   const grundSlug = `${CLAUDE_SLUG}${autoKennung(t.id)}-${platform}${platform === 'tv' ? `-${slugify(v.sender ?? '')}` : ''}`
   return {
     slug: platform === 'disc' || belegteSlugs.has(grundSlug) ? `${grundSlug}-${tag}` : grundSlug,
@@ -185,7 +188,7 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
     herkunft: v.leser ? `Automatisch übernommen aus dem Sammelartikel-Leser (${v.artikel}).` : `Automatisch übernommen aus Claude-Lesung von „${v.artikel}“.`,
     automatisch: true,
     sources: [v.quelle],
-    quellen: [{ url: v.quelle, name: quellenName(v.quelle), gesehenAm: heute, sagt: tag, stand: 'aktuell' }],
+    quellen: [{ url: v.quelle, name: quellenName(v.quelle), gesehenAm: heute, sagt: tag, stand: 'aktuell', ...(ausgabe ? { ausgabeHinweis: ausgabe } : {}) }],
   }
 }
 

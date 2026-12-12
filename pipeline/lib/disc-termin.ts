@@ -52,6 +52,44 @@ export function ausgabeZumDiscTermin(
 }
 
 /** Was ein Disc-Termin über seine Ausgabe sagt: Artikeladresse(n) und Herkunftstext (`bau/11-1-disc-und-zugang.ts`). */
-export function discHinweise(r: { sources?: string[]; herkunft?: string }): string[] {
+function discHinweise(r: { sources?: string[]; herkunft?: string }): string[] {
   return [...(r.sources ?? []), r.herkunft ?? '']
+}
+
+const ORDINALE = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte', 'neunte', 'zehnte']
+/** „fünfte Volume“, „vierte »Dragon Ball Z«-Box“: Ordnungszahl, dann (ohne Satzende und Ziffer dazwischen) das Wort Box/Volume. */
+const ORDINAL_BOX = new RegExp(`\\b(${ORDINALE.join('|')})[nmrs]?\\b[^.\\d]{0,40}?\\b(box|vol(?:ume)?)\\b`, 'gi')
+const NUMMER_ALLE = new RegExp(NUMMER.source, 'gi')
+const hinweisWort = (art: string, nr: number): string => `${art === 'vol' ? 'Vol' : 'Box'} ${nr}`
+
+/**
+ * **Welche Ausgabe das Zitat eines einzelnen Termins nennt** (N-215): „Box 5“ / „Vol 2“ oder `null`. Nennt das Zitat keine oder mehrere
+ * verschiedene Nummern, ist die Ausgabe offen — nie raten. Die Artikeladresse sagt das nicht: ein Artikel kann mehrere Termine tragen.
+ */
+export function discNummerImZitat(zitat: string): string | null {
+  const funde = new Set<string>()
+  for (const m of zitat.matchAll(NUMMER_ALLE)) funde.add(hinweisWort(m[1]!.toLowerCase().startsWith('vol') ? 'vol' : 'box', Number(m[2])))
+  for (const m of zitat.matchAll(ORDINAL_BOX)) funde.add(hinweisWort(m[2]!.toLowerCase().startsWith('vol') ? 'vol' : 'box', ORDINALE.indexOf(m[1]!.toLowerCase()) + 1))
+  return funde.size === 1 ? [...funde][0]! : null
+}
+
+/** Wie viele Termine je Artikeladresse stehen (Release zählt einmal je Adresse in `sources`). */
+export function termineJeArtikel(releases: { sources?: string[] }[]): Map<string, number> {
+  const z = new Map<string, number>()
+  for (const r of releases) for (const u of new Set(r.sources ?? [])) z.set(u, (z.get(u) ?? 0) + 1)
+  return z
+}
+
+/**
+ * Hinweise für die Ausgabe **dieses** Termins: das Zitat des Termins (`quellen[].ausgabeHinweis`) zuerst; ohne Nummer im Zitat gilt die Artikeladresse
+ * nur, wenn der Artikel genau diesen einen Termin liefert, sonst gibt es keinen Hinweis (N-209: Box 5 und Filmkollektion standen im selben Artikel).
+ */
+export function discHinweiseFuerTermin(
+  r: { sources?: string[]; herkunft?: string; quellen?: { ausgabeHinweis?: string }[] },
+  jeArtikel: Map<string, number>,
+): string[] {
+  const eigener = (r.quellen ?? []).map((q) => q.ausgabeHinweis).find(Boolean)
+  if (eigener) return [eigener]
+  const termine = Math.max(0, ...(r.sources ?? []).map((u) => jeArtikel.get(u) ?? 0))
+  return termine <= 1 ? discHinweise(r) : []
 }

@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-12T13:01:42.662Z",
+  "scrapedAt": "2026-12-12T17:02:00.525Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -2695,7 +2695,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Offizielle Sammelkarten zu »Jujutsu Kaisen« vorgestellt + Bilder",

@@ -635,6 +635,14 @@
       "stand": "aktuell"
     },
     {
+      "url": "https://www.anime2you.de/news/1074177/inazuma-eleven-staffel-1-blu-ray-design/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-12",
+      "sagt": "2026-09-04",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2026-12-18"
+    },
+    {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-03",
@@ -10130,7 +10138,8 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-01-29",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 1"
     },
     {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
@@ -10146,7 +10155,8 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2027-01-29",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 1"
     },
     {
       "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
@@ -10232,7 +10242,8 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2026-12-11",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 1"
     }
   ],
   "auto-a2y-130003-disc-2027-01-15": [
@@ -10241,7 +10252,8 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-01-15",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 2"
     }
   ],
   "auto-142770-disneyplus": [
@@ -10277,7 +10289,8 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2026-12-04",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 2"
     }
   ],
   "auto-a2y-130003-disc-2026-12-18": [
@@ -10322,7 +10335,8 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-02-05",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 2"
     }
   ],
   "auto-a2y-124080-disc-2027-02-05": [

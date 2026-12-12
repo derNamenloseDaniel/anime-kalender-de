@@ -1062,6 +1062,7 @@ tools/workflow-ohne-pakete.mjs
 tools/zug-schalter-tests.mjs
 tools/titel-bei-kuerzung.test.tsx
 tools/wissen-namen.mjs
+tools/wissen-bezeichner.mjs
 tools/wissen-pfade.mjs
 tools/wissen-zeilen.mjs
 tools/prtext-im-baum.mjs

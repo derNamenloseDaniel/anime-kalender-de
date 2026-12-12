@@ -33,7 +33,7 @@ const GRUEN = [{ status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: h(30) 
 const ROTE = [{ status: 'COMPLETED', conclusion: 'SUCCESS', completedAt: h(40) }, { status: 'COMPLETED', conclusion: 'FAILURE', completedAt: h(13) }]
 
 const bot = (stunden, kopf, urteil) => ({ author: { login: 'github-actions' }, createdAt: h(stunden), body: `**Prüfer-Review** für ${kopf.slice(0, 9)} - Urteil: **${urteil}**\n\nText` })
-const daniel = (stunden, erste, rest = '') => ({ author: { login: 'derNamenloseDaniel' }, createdAt: h(stunden), body: `${erste}\n${rest}` })
+const daniel = (stunden, erste, rest = '') => ({ author: { login: 'derNamenloseDaniel' }, authorAssociation: 'OWNER', createdAt: h(stunden), body: `${erste}\n${rest}` })
 
 const pr = (nummer, felder) => ({
   number: nummer,
@@ -69,6 +69,7 @@ console.log('liegegut: Dirigenten-Abnahme hebt Ändern-Urteil auf (PR 3009)')
   pruefe('Abnahme mit fremdem Kopf → Signal 5 bleibt', lage(abn(`## Nachtrag (Abnahme Dirigent)\n${ALT.slice(0, 9)}`)).includes(5))
   pruefe('Kopf unter 9 Zeichen gilt nicht', lage(abn(`## Nachtrag (Abnahme Dirigent)\n${KOPF.slice(0, 8)}`)).includes(5))
   pruefe('ohne Abnahme-Präfix zählt der Kommentar nicht', lage(abn(`Nachtrag (Abnahme Dirigent)\n${k9}`)).includes(5))
+  pruefe('Abnahme mit Login des Inhabers, aber ohne OWNER-Assoziation zählt nicht (eine Regel wie Nacht-Merger)', lage({ ...abn(`## Nachtrag (Abnahme Dirigent)\n${k9}`), authorAssociation: 'CONTRIBUTOR' }).includes(5))
   pruefe('Abnahme eines Fremden zählt nicht', lage({ author: { login: 'fremd' }, createdAt: h(30), body: `## Nachtrag (Abnahme Dirigent)\n${k9}` }).includes(5))
 }
 

@@ -1,0 +1,4 @@
+[
+  {"name":"Kontrolle (unmutiert, muss grün bleiben)","aenderungen":[]},
+  {"name":"Soll der langen Tasks verschoben (Task bei Woche zurück) bleibt in allen drei Versuchen rot","datei":"tools/handy-tempo.test.mjs","suche":"const NUR_FILTER = [0, 0, 0, 0, 1, 0, 0, 0]","ersetze":"const NUR_FILTER = [0, 0, 0, 1, 1, 0, 0, 0]","tests":["node tools/handy-tempo.test.mjs"]}
+]

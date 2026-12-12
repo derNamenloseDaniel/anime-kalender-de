@@ -52,7 +52,8 @@ async function lies(ablage: R2Bucket | undefined, name: string): Promise<Gespeic
     if (typeof z.seit !== 'string' || typeof z.befund !== 'string') return null
     const zuletzt = z.zuletzt ?? z.seit
     return { seit: z.seit, zuletzt, befund: z.befund, bis: z.bis ?? zuletzt, mailTag: z.mailTag }
-  } catch {
+  } catch (e) {
+    fehlerLog(`[waechter] ${name}: Eintrag unlesbar`, e) // wird beim nächsten roten Durchlauf überschrieben, `alarmAufraeumen` löscht ihn
     return null
   }
 }

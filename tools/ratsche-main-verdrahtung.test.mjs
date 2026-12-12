@@ -59,7 +59,7 @@ try {
     beide('heute-utc', 'heute-utc.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/heute-utc-grenzen.json')], /UTC-Tag .*: 1 statt höchstens 0/)
   }
   {
-    const g = (n) => ({ erlaubt: n, erlaubtIndirekt: 9, erlaubtVorgabe: 9, erlaubtLaufzeit: 9 })
+    const g = (n) => ({ erlaubt: n, erlaubtIndirekt: 9, erlaubtVorgabe: 9, erlaubtLaufzeit: 9, erlaubtPipeline: 9 })
     const w = kulisse('uhr', { 'tools/a.test.mjs': 'const jetzt = Date.now()\nconsole.log(jetzt)\n' }, 'tools/uhr-in-tests-grenzen.json', g(1), g(0))
     beide('uhr-in-tests', 'uhr-in-tests.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/uhr-in-tests-grenzen.json')], /echter Uhr .*: 1 statt höchstens 0/)
   }

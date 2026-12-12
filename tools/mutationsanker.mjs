@@ -26,6 +26,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { flagWache } from './flags-pruefen.mjs'
 import { ankerVorschlaege, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
 import { ankereAlle } from './mutationsanker-ankern.mjs'
 import { neueListen, schiebeAlle } from './mutationsanker-schieben.mjs'
@@ -213,7 +214,16 @@ function schiebeMain([ziel, ab, um]) {
   return r.fehler.length ? 1 : 0
 }
 
+/** Flags dieses Werkzeugs (N-175): alles andere lehnt flagWache ab, bevor eine Liste angefasst wird. */
+const FLAGS = {
+  name: 'mutationsanker.mjs',
+  nutzung: 'mutationsanker.mjs [<liste.json>…] [--umhaengen] | --alle [--umhaengen] | --diff | --ankern [<datei>] | --schieben <datei> <ab-zeile> <n>',
+  bekannt: { '--diff': 0, '--ankern': 0, '--schieben': 3, '--umhaengen': 0, '--alle': 0 },
+}
+
 function main() {
+  const ende = flagWache(process.argv.slice(2), FLAGS)
+  if (ende !== null) return ende
   if (process.argv.includes('--diff')) {
     const rot = diffRot()
     for (const f of rot) console.error(`  ✖ ${f}`)

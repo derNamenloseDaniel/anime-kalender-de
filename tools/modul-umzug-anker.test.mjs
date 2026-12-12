@@ -30,9 +30,10 @@ pruefe('neueStellen: nichts Neues = leer', neueStellen(nach, nach).length === 0)
 pruefe('nachziehBefehle: gleicher Abstand → --schieben mit kleinster Soll-Zeile und Abstand', nachziehBefehle(neu).join('|') === 'node tools/mutationsanker.mjs --schieben b.ts 2 1')
 pruefe('nachziehBefehle: Abstand negativ bleibt negativ', nachziehBefehle([st('l.json', 'x', 'c.ts', 9, 7), st('l.json', 'y', 'c.ts', 12, 10)]).join('|') === 'node tools/mutationsanker.mjs --schieben c.ts 9 -2')
 pruefe('nachziehBefehle: verschiedene Abstände → --ankern; zwei Dateien = zwei Befehle, sortiert', nachziehBefehle([st('l.json', 'x', 'z.ts', 1, 2), st('l.json', 'y', 'z.ts', 5, 7), st('l.json', 'w', 'a.ts', 3, 4)]).join('|') === 'node tools/mutationsanker.mjs --schieben a.ts 3 1|node tools/mutationsanker.mjs --ankern z.ts')
+pruefe('nachziehBefehle: drei Dateien in umgekehrter Eingabe-Reihenfolge kommen sortiert', nachziehBefehle([st('l.json', 'x', 'c.ts', 1, 2), st('l.json', 'y', 'b.ts', 1, 2), st('l.json', 'w', 'a.ts', 1, 2)]).map((b) => b.split(' ')[3]).join('|') === 'a.ts|b.ts|c.ts')
 pruefe('ankerMeldung: ohne neue Anker leer', ankerMeldung([]).length === 0)
 const meldung = ankerMeldung(neu).join('\n')
-pruefe('ankerMeldung: Zahl, beide Listen, Mutanten, Befehl und „nichts umgeschrieben“', meldung.includes('2 Mutationsanker') && meldung.includes('l.json: „neu1“: b.ts: zeile 2, Anker steht auf 3') && meldung.includes('m.json: „neu2“: b.ts: zeile 7, Anker steht auf 8') && meldung.includes('--schieben b.ts 2 1') && meldung.includes('nichts umgeschrieben'), meldung)
+pruefe('ankerMeldung: Zahl, beide Listen, Mutanten, Befehl und „nichts umgeschrieben“', meldung.includes('2 Mutationsanker') && meldung.includes('l.json: „neu1“: b.ts: zeile 2, Anker steht auf 3') && meldung.includes('m.json: „neu2“: b.ts: zeile 7, Anker steht auf 8') && meldung.includes('--schieben b.ts 2 1') && meldung.includes('nichts umgeschrieben') && meldung.indexOf('Nachziehen mit:') > meldung.indexOf('m.json') && meldung.indexOf('Nachziehen mit:') < meldung.indexOf('node tools/mutationsanker.mjs'), meldung)
 
 // ---- mitAnkerPruefung mit Wegwerf-Ordner ----
 function ordner(dateien) {
@@ -76,6 +77,15 @@ const gesammelt = () => {
     const aus5 = gesammelt()
     pruefe('mitAnkerPruefung: Liste schon vorher unlesbar = keine Warnung, Exit 0', mitAnkerPruefung(w, () => {}, aus5) === 0 && aus5.z.length === 0, aus5.z.join('\n'))
     pruefe('ankerStand: unlesbare Liste landet in `unlesbar`, nicht in `stellen`', ankerStand(w).unlesbar.length === 1 && ankerStand(w).stellen.length === 0)
+  } finally {
+    rmSync(w, { recursive: true, force: true })
+  }
+}
+{
+  const w = ordner({ 'tools/mutationen/l.json': liste(['weg', 'fehlt.ts', 'eins', 3]) })
+  try {
+    const stand = ankerStand(w)
+    pruefe('ankerStand: Quelldatei eines Ankers fehlt = kein Wurf, kein Treffer, Liste lesbar', stand.stellen.length === 0 && stand.unlesbar.length === 0, JSON.stringify(stand))
   } finally {
     rmSync(w, { recursive: true, force: true })
   }
@@ -131,6 +141,17 @@ function prozess(dateien, namenListe = 'e1') {
   const l = liste(['v1', 'web/src/ic.ts', 'const c = bleibt', 5], ['v2', 'web/src/ic.ts', 'export const rc', 9], ['d1', 'web/src/id.ts', 'const d = e1()', 2], ['d2', 'web/src/id.ts', 'export const rd', 3])
   const r = prozess({ 'web/src/q.ts': QUELLE, 'web/src/id.ts': IMP_D, 'web/src/ic.ts': IMP_C, 'tools/mutationen/l.json': l })
   pruefe('Prozess: schon vorher verrutschte Anker (v1, v2) und ein Umzug ohne Folgen = Exit 0', r.lauf.status === 0 && r.lauf.stderr === '', `Exit ${r.lauf.status}\n${r.lauf.stderr}`)
+}
+
+{
+  // Drei Argumente, aber nicht `namen`: der Zweig `aufraeumen` muss laufen (Mutant „&& → ||“ schickte es in `namen`).
+  const w = ordner({ 'tsconfig.json': JSON.stringify({ compilerOptions: BASIS }), 'a.ts': 'export const a = 1\n', 'b.ts': 'export const b = 2\n', 'c.ts': 'export const c = 3\n' })
+  try {
+    const lauf = spawnSync(process.execPath, [WERKZEUG, 'aufraeumen', join(w, 'a.ts'), join(w, 'b.ts'), join(w, 'c.ts')], { encoding: 'utf8', timeout: 60000, cwd: w })
+    pruefe('Prozess: aufraeumen mit drei Dateien läuft (nicht als namen gelesen) = Exit 0', lauf.status === 0, `Exit ${lauf.status}\n${lauf.stderr}`)
+  } finally {
+    rmSync(w, { recursive: true, force: true })
+  }
 }
 
 if (fehler.length) {

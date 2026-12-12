@@ -40,7 +40,8 @@ export function neueStellen(vorher, nachher) {
 export function nachziehBefehle(neue) {
   const jeDatei = new Map()
   for (const v of neue) jeDatei.set(v.datei, [...(jeDatei.get(v.datei) ?? []), v])
-  return [...jeDatei].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([datei, stellen]) => {
+  return [...jeDatei.keys()].sort().map((datei) => {
+    const stellen = jeDatei.get(datei)
     const abstaende = new Set(stellen.map((v) => v.ist - v.soll))
     if (abstaende.size !== 1) return `node tools/mutationsanker.mjs --ankern ${datei}`
     return `node tools/mutationsanker.mjs --schieben ${datei} ${Math.min(...stellen.map((v) => v.soll))} ${[...abstaende][0]}`

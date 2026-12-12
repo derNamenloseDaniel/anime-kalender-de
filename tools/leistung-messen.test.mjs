@@ -11,6 +11,7 @@ import { chromium } from 'playwright'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { browserDa } from './browser-weiche.mjs'
+import { ersterGelungener } from './zeit-wiederholung.mjs'
 import { kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
 if (!browserDa('leistung-messen.test', chromium)) process.exit()
@@ -27,12 +28,19 @@ try {
   schreibe(wurzel, 'seite/index.html', SEITE)
   const adresse = `${pathToFileURL(join(wurzel, 'seite/index.html')).href}#/woche`
   const skript = kopiere(wurzel, 'tools/leistung-messen.mjs', [["'https://anime-kalender.de/#/woche'", JSON.stringify(adresse)]])
-  const r = laufe(skript, [], { cwd: wurzel, frist: 90_000 })
-  assert.equal(r.code, 0, r.aus)
-  const zeilen = r.stdout.trim().split('\n')
-  assert.equal(zeilen.length, 3, r.stdout)
   const muster = /^(Desktop|Handy 4x CPU): erster Termin nach (\d+) ms, LCP (\d+) ms, DCL (\d+) ms, lange Tasks (\d+) \(Summe (\d+) ms, max (\d+) ms\)$/
-  const [desktop, antworten, handy] = [muster.exec(zeilen[0]), zeilen[1], muster.exec(zeilen[2])]
+  const lesen = (r) => {
+    const zeilen = r.stdout.trim().split('\n')
+    return { r, zeilen, desktop: muster.exec(zeilen[0] ?? ''), antworten: zeilen[1], handy: muster.exec(zeilen[2] ?? '') }
+  }
+  // Ein ausgelasteter CI-Rechner kann den Desktop-Lauf strecken (Lauf 48874808383: Handy 227 ms gegen Desktop 277 ms). Nur der Zeitvergleich
+  // wird bis zu dreimal wiederholt (Last verlängert nur, eine echte Drossel-Panne bleibt in jedem Versuch rot); alle übrigen Prüfungen
+  // gelten für den gelungenen bzw. letzten Lauf.
+  const verhaeltnisOk = (m) => m.r.code === 0 && m.desktop && m.handy && Number(m.handy[6]) > 2 * Number(m.desktop[6])
+  const gemessen = ersterGelungener(() => lesen(laufe(skript, [], { cwd: wurzel, frist: 90_000 })), verhaeltnisOk)
+  const { r, zeilen, desktop, antworten, handy } = gemessen.ergebnis
+  assert.equal(r.code, 0, r.aus)
+  assert.equal(zeilen.length, 3, r.stdout)
   assert.ok(desktop && handy, r.stdout)
   assert.equal(desktop[1], 'Desktop')
   assert.equal(handy[1], 'Handy 4x CPU')
@@ -45,7 +53,7 @@ try {
     assert.ok(anzahl >= 1 && max >= 25 && summe >= max, `lange Tasks ${anzahl}, Summe ${summe}, max ${max}`)
   }
   // Das Handy rechnet mit vierfacher CPU-Drosselung länger an derselben festen Arbeit (gemessen ~4,6-fach; Schwelle 2-fach).
-  assert.ok(Number(handy[6]) > 2 * Number(desktop[6]), `Summe Handy ${handy[6]} ms gegen Desktop ${desktop[6]} ms`)
+  assert.ok(gemessen.gelungen, `Summe Handy ${handy[6]} ms gegen Desktop ${desktop[6]} ms (${gemessen.alle.length} Versuche)`)
 } finally {
   raeumeAuf(wurzel)
 }

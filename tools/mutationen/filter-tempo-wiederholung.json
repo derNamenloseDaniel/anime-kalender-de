@@ -1,0 +1,5 @@
+[
+  {"name":"Kontrolle (unmutiert, muss grün bleiben)","aenderungen":[]},
+  {"name":"Soll verschoben (zwei lange Tasks je TV-Tipp erwartet, Zeile 158) bleibt in allen drei Versuchen rot","datei":"tools/filter-tempo.test.mjs","suche":"assert.equal(handy.tv.lange, 1, 'ein langer Task je TV-Tipp')","ersetze":"assert.equal(handy.tv.lange, 2, 'ein langer Task je TV-Tipp')","tests":["node tools/filter-tempo.test.mjs"]},
+  {"name":"Grenze der Disc-Reaktion verschärft (Zeile 160, unter 0 ms) bleibt rot","datei":"tools/filter-tempo.test.mjs","suche":"assert.ok(handy.disc.reaktion < 100,","ersetze":"assert.ok(handy.disc.reaktion < 0,","tests":["node tools/filter-tempo.test.mjs"]}
+]

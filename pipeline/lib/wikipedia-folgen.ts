@@ -127,7 +127,9 @@ export function folgenAusTabellen(text: string): WikiFolge[] {
     if (!/Deutscher Titel/i.test(koerper.split(/^\|-/m).slice(0, 3).join(''))) continue
     const lauf = laufnummerSpalte(koerper)
     const offen = new Map<number, { inhalt: string; rest: number }>()
-    for (const zeile of koerper.split(/^\|-.*$/m).slice(1)) {
+    // Auch der Block vor dem ersten `|-` gilt als Zeile (erste Datenzeile ohne `|-`, N-238). Enthält er nur den Kopf, fällt er heraus:
+    // `!`-Zellen sind keine Datenzeilen, `|`-Kopfzellen (Super Wings) haben vorn keine Zahl (`zahlen < 1`).
+    for (const zeile of koerper.split(/^\|-.*$/m)) {
       const roh = zeile
         .split('\n')
         .filter((l) => l.startsWith('|') && !l.startsWith('|+'))

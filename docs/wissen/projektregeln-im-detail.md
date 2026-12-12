@@ -183,7 +183,7 @@ Absicht: Jede einzelne davon kann grün bleiben, während die anderen einen echt
 | Lauf | misst | blinder Fleck |
 |---|---|---|
 | `check:handbelege` | steht jede Handprüfung so im Datensatz? | **merkt einen Ausfall der Automatik nicht** — der Build setzt Handprüfungen direkt, sie decken den Ausfall zu |
-| `check:cr-zuordnung` | tut `beurteile()` das Richtige? | kennt nur die neun hinterlegten Fälle |
+| `check:cr-zuordnung` (`pipeline/check-crunchyroll-zuordnung.ts`) | tut `beurteile()` das Richtige? | kennt nur die neun hinterlegten Fälle |
 | `check:quellen` | widerspricht eine Quelle einer Handprüfung? | kleine Kontrollgruppe, sagt nichts über Ungeprüftes |
 
 Der mittlere Lauf ist die Antwort auf Daniels Frage vom 23.08.2026: „ist das jetzt von dir
@@ -199,7 +199,7 @@ Projekt, die weder rät noch schweigt — und die teuerste, weil sie Daniels Zei
 Rechenzeit.
 
 Ihr Schutz besteht in `build.ts` aus drei Stellen mit `if (stream.dub !== undefined) continue`,
-also aus einer **Reihenfolge**. Reihenfolgen brechen leise: Wer eine Quelle nach oben zieht
+also aus einer **Reihenfolge**. *(Stand 12.12.2026: `build.ts` ist nur noch der Aufrufer; die Bedingung steht verteilt in den Phasen unter `pipeline/bau/`, etwa `09-4-3-1-katalog-zuordnung.ts`, `09-4-3-3-offene-verweise.ts`, `09-5-1-motn-uebernahme.ts`; `grep -rn "stream.dub !== undefined" pipeline | grep continue` findet 19 Zeilen.)* Reihenfolgen brechen leise: Wer eine Quelle nach oben zieht
 oder die Bedingung vergisst, sieht danach einen Datensatz, der genauso vollständig aussieht —
 nur steht an einzelnen Stellen die Vermutung einer Quelle, wo eine Messung stand. Der Anlass
 war Daniels Frage vom 23.08.2026, ob seine Netflix-Meldungen vom Vortag beim nächsten Lauf
@@ -224,7 +224,7 @@ und spielt sie wieder ein. Für geholte Daten ist das richtig — sonst wäre ei
 Stunde Abrufarbeit weg. Für eine Datei, an der **zwischenzeitlich jemand
 anderes gearbeitet hat**, bedeutet es: Die ältere Fassung gewinnt.
 
-Betroffen ist alles unter `QUELLEN` in diesem Skript, allen voran
+Betroffen ist alles unter `QUELLEN` (Stand 12.12.2026 steht die Liste in `tools/quellen-liste.sh`, `commit-data.sh` liest sie dort), allen voran
 `data/dub-confirmed.yaml` — ausgerechnet die Datei mit den 2.947 von Hand
 geprüften Angaben.
 
@@ -327,7 +327,7 @@ Zeilen; Anlass und Verlauf gehören in den Commit oder hierher.
 **Umbauen, ohne etwas zu ändern.** `tools/bau-vergleich.mjs` baut Basis und Kandidat je in einem
 eigenen Worktree mit einem nachgebildeten Cache und vergleicht alles, was der Bau schreibt. Ein
 reiner Umbau ist erst fertig, wenn das „gleich" meldet. Beide Seiten starten von `public/data/` und `data/` der Basis; der Kandidat bekommt seit 12.10.2026 zusätzlich seine eigenen Änderungen an `data/` seit der Merge-Basis (`git diff basis...kandidat`, ohne `data/cache/`, Gelöschtes wird entfernt), Änderungen an Handdateien (`data/*.yaml`) werden also mitgebaut und verglichen. Vorher bauten beide mit `data/` der Basis, und ein PR auf Handdateien meldete „gleich" (Befund zu PR 977). Nur die eigenen Änderungen, nicht das ganze `data/` des Kandidaten: Er liegt meist hinter der Basis, und die Sammler-Rohdaten von `main` (403 von 550 Commits in 3 Tagen berühren `data/`) wären sonst immer ein Unterschied. Hat die Basis dieselbe Datei auch geändert, wird der Diff Merge-Basis..Kandidat per `git apply --3way` auf die Basis gelegt, bei Konflikt bricht der Vergleich ab (Test `tools/bau-vergleich-daten.test.mjs`). Meldet der Vergleich „gleich", obwohl der Kandidat `data/` ändert, steht ein Hinweis dabei. Läuft schon ein Vergleich, reiht sich der Aufruf in die Schlange ein (Abschnitt „Warteschlange“ unten) und wartet bis zu 45 min, danach Exit 3. Der Bau läuft dabei mit
-`BAU_VERGLEICH=1`: Widersprüche im Ergebnis (`brichAbBeiWiderspruch`, `pipeline/lib/bau-widerspruch.ts`; Phasen 10, 11-6, 11-7, 13-5, 13-8)
+`BAU_VERGLEICH=1`: Widersprüche im Ergebnis (`brichAbBeiWiderspruch`, `pipeline/lib/bau-widerspruch.ts`; Phasen 10, 11-6, 11-7, 13-5, 13-8; Stand 12.12.2026 rufen ihn außerdem 11-8, 13-10, 13-13 sowie `pipeline/lib/handbeleg-verwaist.ts` und `pipeline/lib/handlung-quellen.ts` auf)
 brechen ihn nicht ab, sondern stehen als „Widerspruch (Vergleichsmodus)" im mitverglichenen Protokoll — der Ersatz-Cache ist nicht
 der echte, und eine Invariante, die dort reißt, verhinderte sonst jede Basis (12.10.2026: Bookworm-Dublette, Prime-Häkchen ohne Beleg).
 Neue Abbruchstelle für ein Ergebnis-Urteil: über diese Funktion, nicht mit eigenem `process.exit`. Bei verschiedenen JSON-Dateien nennt
@@ -341,7 +341,7 @@ Regeländerungen bei gleichen Daten); Exit 0 gleich, 1 verschieden (12.10.2026).
 JSX-Blöcke), das Parameter und Importe aus dem Typprüfer ableitet — von Hand verschobener Code
 verliert zu leicht eine Neuzuweisung oder eine Reihenfolge. Einige Zusicherungen in `check:logic`
 lesen Quelltext und prüfen die Reihenfolge von Marken; sie lesen deshalb alle Module in
-Aufrufreihenfolge (`bauQuelltext()`, `panelQuelltext()`, `workerQuelltext()`).
+Aufrufreihenfolge (`bauQuelltext()`, `panelQuelltext()`, `workerQuelltext()`, alle in `pipeline/lib/quelltext.ts`).
 
 **Exit-Codes von `bau-vergleich.mjs` (12.10.2026):** 0 gleich, 1 verschieden, 2 Bau der Basis gescheitert, 3 Sperre belegt, **4 Konflikt**
 bei der Übernahme der eigenen `data/`-Änderungen (nichts verglichen; Kandidat auf die Basis rebasen). Vorher endete der Konflikt als
@@ -420,7 +420,8 @@ bleiben englisch (`releaseType`, `firstEpisodeDate`), damit sie zu den Fremd-API
 
 - `shared/` wird von Pipeline, Web-App **und** Worker importiert. Nichts hier hineinschreiben,
   was Node-APIs oder DOM braucht.
-- Statusberechnung (`airing`/`abgeschlossen`/`tba`/`unbekannt`) steht in `shared/logic.ts` und
+- Statusberechnung (`airing`/`abgeschlossen`/`tba`/`unbekannt`) steht in `shared/logic.ts` (`releaseStatus()`) und
+  wird nie gespeichert, sondern immer gegen das heutige Datum gerechnet. (Dieser Satz stand bis 12.12.2026 zerrissen hinter dem nächsten Punkt.)
 - **Diese Statusberechnung nie selbst nachbauen — auch nicht für ein Hilfsskript.**
   `schedule.lastEpisodeDate` ist bei den meisten Releases **nicht gesetzt**; es entsteht zur
   Laufzeit aus Startdatum, Folgenzahl und Sendepausen. Wer das Feld direkt liest und sein
@@ -434,13 +435,13 @@ bleiben englisch (`releaseType`, `firstEpisodeDate`), damit sie zu den Fremd-API
   mit Netflix nichts zu tun. Nach der Berichtigung beider Fehler blieben von elf angeblich
   laufenden Netflix-Reihen **null** übrig.
 
-  wird nie gespeichert, sondern immer gegen das heutige Datum gerechnet.
+  (Der alte Satzrest „wird nie gespeichert, sondern immer gegen das heutige Datum gerechnet“ steht seit 12.12.2026 oben beim Punkt zur Statusberechnung.)
 - Zeitzonen laufen ausschließlich über `shared/time.ts`. Alle Datumsangaben im Datensatz sind
   Ortszeit Europe/Berlin; die Umrechnung nach UTC für ICS und Google Calendar passiert dort
   über `Intl`, damit die Sommerzeit stimmt. „Heute“ ist `todayIso()`, nie
   `new Date().toISOString().slice(0, 10)` (UTC, zwischen 0 und 2 Uhr Berliner Zeit der Vortag);
   der Wächter `tools/heute-utc.mjs` (in `check:logic`, Grenze `tools/heute-utc-grenzen.json`, Grundstand
-  21.10.2026: 66 Stellen) lässt die Zahl nur sinken.
+  21.10.2026: 66 Stellen) lässt die Zahl nur sinken. Stand 12.12.2026: erlaubt 5 (`tools/heute-utc-grenzen.json`), gezählt 5 (`node tools/heute-utc.mjs`).
 
 ## Newsletter
 
@@ -517,7 +518,7 @@ und was er geholt hat, liegt unversioniert herum.
 
 **Und was ohnehin nach Plan läuft, wird nicht von Hand angestoßen.** Die vier Workflows decken
 den Regelfall ab; ein Lauf von Hand ist die Ausnahme für einen Nachzügler oder ein Kontingent,
-das sonst verfällt.
+das sonst verfällt. *(Stand 12.12.2026: Wie viele „vier Workflows“ das 24.08.2026 waren, ist hier nicht belegt. Heute starten die Zeitpläne vom Cloudflare-Wecker, `shared/weckplan.ts` und `worker/src/wecker.ts`; in `.github/workflows/` tragen nur noch sechs Dateien einen eigenen `schedule:`-Block: `d1-verbrauch`, `daten-auf-abruf`, `delta-wache`, `wecker-wache`, `wochen-pruefer`, `zweige-aufraeumen`. Maßgeblich ist `betrieb.md`, „Stunden-Wecker über Cloudflare“.)*
 
 ## Prüfung nach Risiko: Stufen 0, 1, 2 (Daniel, 10.10.2026)
 
@@ -558,7 +559,7 @@ in D1).
 
 **Wer einen Handbeleg auf eine andere Kennung umhängt, fährt `check:handbelege` vorher mit.** Das steht nicht in `check:vor-commit` (es braucht den gebauten Datensatz) und bricht den Bau ab, wenn die neue Kennung nicht im Bestand steht — am 16.09.2026 bei drei umgehängten Prime-Belegen (Lauf 35125372002). Entweder die Staffel kommt über `synchro-von-hand.yaml` in den Bestand, oder der Beleg trägt `nichtImBestand: true` mit dem Grund in der Notiz.
 
-**Eine Prüfung, die `public/data` liest, gehört nicht nach `check:logic`, sondern in `tools/check-bestand-liste.txt` (`check:bestand`, läuft im Bestandsbau über `tools/commit-data.sh`) — `check:logic` lehnt sie ab (12.10.2026).** Anlass: Der Bestand liegt hinter neueren Rohdaten zurück; am 12.10. hingen fünf freigegebene PRs 1–2 h fest, weil `check-anisearch-katalog-abgleich` (aniSearch-Brücke vom Sammellauf) in der PR-Prüfkette rot war, ohne dass ein PR etwas dafür konnte. Der Wächter sitzt in `tools/check-logic-alle.mjs` (`tools/bestand-sperre.cjs` verbietet jeder Prüfung und ihren Unterprozessen den Lesezugriff auf `public/data`; Gegenprobe `tools/check-logic-ohne-bestand.test.mjs`). Altlasten stehen mit Frist in `tools/check-logic-bestand-ausnahmen.json` und müssen gestrichen werden, sobald sie nicht mehr lesen; `hoechstens` sinkt nur. Gemischte Prüfdatei: den Bestandsteil als `pipeline/check-<name>-bestand.ts` abtrennen (Muster: `check-kachel-anbieter-bestand.ts`). Stand 12.10.2026: 18 Bestandsteile und 2 ganze Prüfungen umgezogen (20 in `check-bestand-liste.txt`), zwei Ausnahmen (Handbeleg-Tor in `check-logic.ts`, `check-kanal-abgehakt.ts`). Prüfungen, die vom Sammellauf erneuerte Rohdaten unter `data/` lesen (z. B. `anisearch-eintraege.json`, `kennungen.json`), sind noch nicht ausgelagert (Folgeposten).
+**Eine Prüfung, die `public/data` liest, gehört nicht nach `check:logic`, sondern in `tools/check-bestand-liste.txt` (`check:bestand`, läuft im Bestandsbau über `tools/commit-data.sh`) — `check:logic` lehnt sie ab (12.10.2026).** Anlass: Der Bestand liegt hinter neueren Rohdaten zurück; am 12.10. hingen fünf freigegebene PRs 1–2 h fest, weil `check-anisearch-katalog-abgleich` (aniSearch-Brücke vom Sammellauf) in der PR-Prüfkette rot war, ohne dass ein PR etwas dafür konnte. Der Wächter sitzt in `tools/check-logic-alle.mjs` (`tools/bestand-sperre.cjs` verbietet jeder Prüfung und ihren Unterprozessen den Lesezugriff auf `public/data`; Gegenprobe `tools/check-logic-ohne-bestand.test.mjs`). Altlasten stehen mit Frist in `tools/check-logic-bestand-ausnahmen.json` und müssen gestrichen werden, sobald sie nicht mehr lesen; `hoechstens` sinkt nur. Gemischte Prüfdatei: den Bestandsteil als `pipeline/check-<name>-bestand.ts` abtrennen (Muster: `check-kachel-anbieter-bestand.ts`). Stand 12.10.2026: 18 Bestandsteile und 2 ganze Prüfungen umgezogen (20 in `check-bestand-liste.txt`; Stand 12.12.2026 stehen dort 129 Einträge, gezählt ohne Kommentar- und Leerzeilen), zwei Ausnahmen (Handbeleg-Tor in `check-logic.ts`, `check-kanal-abgehakt.ts`). Prüfungen, die vom Sammellauf erneuerte Rohdaten unter `data/` lesen (z. B. `anisearch-eintraege.json`, `kennungen.json`), sind noch nicht ausgelagert (Folgeposten).
 
 **Neuer Check = neue Zeile in `tools/check-logic-liste.txt`** (nicht in `package.json`; `tools/check-logic-alle.mjs` führt die Liste der Reihe nach aus). Die Sortierpflicht (11.10.2026) ist seit 04.12.2026 entfallen (Q7b): `merge=union` brach sie bei parallelen Zeilen, `check-logic-alle.mjs` meldet nur noch Dubletten; die Zeile gern an die passende Stelle setzen (Zweige an anderer Stelle kollidieren nicht, 10.10.2026 mit `git merge-file` gemessen). Seit 13.10.2026 führt `.gitattributes` die Liste mit `merge=union` zusammen (lokal bei Merge und Rebase, in der Probe ohne Konflikt; ob GitHubs eigener Merge das Attribut liest, ist nicht belegt): zwei Zweige mit verschiedener Zeile an derselben Stelle ergeben beide Zeilen, bei Merge in der Reihenfolge „unsere, ihre“ — die Reihenfolge ist egal (seit 04.12.2026, `tools/liste-union-merge.test.mjs`); dieselbe Zeile doppelt meldet `check:logic` als „mehrfach“ (`tools/check-logic-liste.test.mjs`). **Neuer Test `tools/<name>.test.mjs` = nur die Datei anlegen:** `tools/tests-alle.mjs` (in `check:workflows`) führt jede `tools/*.test.mjs` aus, kein Eintrag in `package.json`. Mit `node tools/tests-alle.mjs --alle` laufen alle durch und am Ende steht die Liste der roten (seit 12.10.2026). **Vergessene Prüfungen (12.10.2026):** `check:logic` wird rot, wenn eine `check-*.ts` oder `*.test.mjs|ts` in `pipeline/` oder `tools/` weder in `check-logic-liste.txt` / `check-bestand-liste.txt` noch in einem `package.json`-Skript steht und keine `tools/*.test.mjs` ist (`tools/check-logic-vollstaendig.mjs`); eine bewusste Ausnahme steht mit Grund in `tools/check-logic-liste-ausnahmen.txt` (heute: `pipeline/check-invarianten-kanal.ts`, nur Proben-Bibliothek).
 
@@ -587,6 +588,17 @@ data:validate · check:logic · check:workflows · typecheck · check:worker
 check:hooks · check:extension · check:wiedervorlage · check:zugangsart · build
 ```
 
+*(Das ist die Kette vom 06.09.2026. Stand 12.12.2026 ist `check:vor-commit` in `package.json` so aufgebaut, in dieser Reihenfolge:)*
+
+```
+data:validate · check:logic-1 · check:logic-2 · check:wachen · check:tests-1 · check:tests-2
+typecheck · check:worker · check:hooks · check:vorlieben · check:extension · check:wiedervorlage
+check:zugangsart · check:beleg-wand · check:beleg-sammelartikel · check:beleg-reihenfolge
+check:woche-bild · check:pfade · check:search · build · check:install
+```
+
+*(`check:workflows` ist `check:wachen` plus `node tools/tests-alle.mjs`; `check:logic-1`/`-2` und `check:tests-1`/`-2` sind die zwei Hälften von `check:logic` und `tests-alle`.)*
+
 **Jedes `tsc` hier braucht `--noEmit`, und die Skripte setzen es.** Ohne das legt `tsc -b`
 neben jede `.ts`/`.tsx` eine übersetzte `.js` — 85 Dateien in `web/src` und `shared`. Sie
 stehen in `.gitignore`, richten also keinen Schaden im Repo an, aber der **nächste** Schritt
@@ -610,7 +622,7 @@ Service Worker lieferte das kaputte Bundle weiter aus. Die vollständige Prüfke
 `tsc -b` auch. Der Lauf ist rot bei `react-hooks/rules-of-hooks`;
 `react-hooks/exhaustive-deps` bleibt Warnung, weil die Regel bekannte Fehlalarme hat.
 
-Dieselbe Prüfung hängt zusätzlich vorne in `npm run build` — dort, wo sie niemand vergessen
+Dieselbe Prüfung hängt zusätzlich vorne in `npm run build` (Stand 12.12.2026: nach `check:umfang`, vor `check:folgen`) — dort, wo sie niemand vergessen
 kann. Ein Deploy-Schritt schützt nur den einen Workflow, der ihn trägt; als erster Schritt des
 Baus gilt sie überall, wo diese Seite entsteht. Der Deploy wird dadurch rot, bevor ein `dist/`
 existiert. In der Prüfkette oben steht sie trotzdem eigens, damit ein Verstoß beim Namen
@@ -700,6 +712,7 @@ Zusätzlich vor dem Push, was die CI zusätzlich fährt: `check:ansichten` und `
   "PostToolUse": [ { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node", "args": ["C:/Users/ih/.claude/hooks/worktree-aufraeumen.js"], "timeout": 15 } ] } ]
   ```
   (Beide gehören als zusätzliche Elemente in die vorhandenen Listen `hooks.SessionStart` und `hooks.PostToolUse`, nicht als Ersatz.)
+  *(Stand 12.12.2026, überholt: Die Hook-Dateien liegen im Repo unter `.claude/hooks/`, nicht in `~/.claude/hooks/`. `.claude/settings.json` ruft sie als `node "$CLAUDE_PROJECT_DIR/.claude/hooks/worktree-aufraeumen.js"` auf, Zeilen 71 und 147; das JSON oben zeigt den Stand vom 18.10.2026.)*
 - **PR-Zeilen in `stand.md` schreibt ein Hook (seit 19.10.2026, Daniel: „kein manuelles eintragen per hauptsitzung mehr“)** — `.claude/hooks/stand-prs.js` mit dem Blockteil `stand-prs-block.js` (Tests `tools/stand-prs-hook.test.mjs`, `tools/stand-prs-block.test.mjs`; gh-Attrappe `tools/stand-prs-gh-attrappe.mjs`; echte Urteilskommentare `tools/stand-prs-urteile-echt.json`). Er hält unter „## In Arbeit“ einen Block zwischen `<!-- pr-zeilen … -->` und `<!-- /pr-zeilen -->`: je offenem PR eine Zeile (Kurztitel, Entwurf, Konflikt, CI-Urteil „**Prüfer-Review** für <Kopf>“ und Agent-Urteil „Prüfer Runde N: freigeben|ändern“ getrennt, je mit „älterer Kopf“, Checks; „bereit“ und damit oben nur, wenn beide auf dem aktuellen Kopf ok sind), dazu seit 20.10.2026 **eine** `[klein]`-Sammelzeile „`Gemergt in 24 h: N — zuletzt TT.MM. HH:MM — [alle](Suchlink)`“ für alle in 24 h gemergten ohne `chore(data):` (vorher je PR eine Zeile, 20.10. waren es ≈ 80 von 119 Punkten in „In Arbeit“; die Mod zählt nur Zeilen mit `- `; die Sammelzeile ist die Reihe 0, alte Einzelzeilen fallen beim nächsten Lauf weg; geblättert nach letzter Änderung, bis zur 24-h-Grenze, höchstens 20 Seiten à 100).
   - **Nichts geht verloren:** eingerückte Notizen wandern mit ihrer PR-Zeile; jede andere Zeile im Block (Handzeile, `### Gruppe`, Freitext) rückt direkt unter die Endmarke; Notizen eines PRs, der aus der Liste fällt, stehen dort unter „Notiz zu PR n — aus der PR-Liste gefallen“. Fehlt eine Marke, ist eine doppelt, verändert oder in falscher Reihenfolge, schreibt der Hook nichts und meldet es der Sitzung (`systemMessage`). Die Änderungszeit der Datei bleibt (`daniel-dateien.js` misst daran die Pflege).
   - **Wächter (`stand-waechter.js`, Test `tools/stand-waechter.test.mjs`, seit 20.10.2026):** meldet der Sitzung (`systemMessage`, bei jedem Lauf, solange es stimmt), wenn „In Arbeit“ außerhalb des Blocks mehr als 20 `- `-Zeilen hat oder die Kopfzeile keinen „Stand TT.MM.JJJJ HH:MM“ (Berliner Zeit) trägt, der höchstens 24 h alt ist. Geschrieben wird trotzdem.
@@ -710,6 +723,7 @@ Zusätzlich vor dem Push, was die CI zusätzlich fährt: `check:ansichten` und `
   { "matcher": "Bash", "hooks": [ { "type": "command", "command": "node", "args": ["C:/Users/ih/.claude/hooks/stand-prs.js"], "timeout": 60, "async": true } ] }
   { "hooks": [ { "type": "command", "command": "node", "args": ["C:/Users/ih/.claude/hooks/stand-prs.js"], "timeout": 60, "async": true } ] }
   ```
+  *(Stand 12.12.2026, überholt: Auch dieser Hook liegt als `.claude/hooks/stand-prs.js` im Repo und hängt in `.claude/settings.json` als `node "$CLAUDE_PROJECT_DIR/.claude/hooks/stand-prs.js"`, Zeilen 91 und 157; von Hand `node .claude/hooks/stand-prs.js --jetzt`. Nur die Zustandsdatei bleibt unter `~/.claude/hooks/state/stand-prs.json`. `daniel-dateien.js` (Zeile oben) liegt nicht im Repo.)*
 
 ### Wissen nach Thema (Verweisliste)
 
@@ -735,7 +749,7 @@ Anlass (Daniel, 25.10.2026): Im Explorer standen unter `C:/code/ai` Dutzende `.w
 
 Festes Werkzeug für Mutationsproben statt Wegwerf-Läufer: Mutanten über mehrere Dateien, `nr`/`zeile` bei doppelten Zeilen, mehrzeilige `suche`, `@ENDE` zum Anhängen, Git-Bash-Pfade, Kopie `<datei>.mutlauf-orig` mit bytegleichem Rückspiel, `--log <ordner>` mit Diff und Test je Mutant sowie `tabelle.md` für den PR-Nachtrag. Aufruf und Mutantenformat stehen im Kopf der Datei; Test `tools/mutationslaeufer.test.mjs` (läuft über `tools/tests-alle.mjs`).
 
-**Als Job (29.10.2026, F40 Schritt 2):** `.github/workflows/mutationsprobe.yml` (nur `workflow_dispatch`) fährt den Läufer auf GitHub statt auf Daniels PC. Eingaben `zweig`, `liste` (Pfad im Zweig, Vorbilder `tools/mutationen/*.json`), `test`, optional `pr` und `timeout`. Ergebnis: Job-Log, Zusammenfassung, Artefakt `mutation-ergebnis` und mit `pr` ein Kommentar (eigener Job mit `pull-requests: write`, führt keinen Zweig-Code aus). Aufruf: `gh workflow run mutationsprobe.yml --ref main -f zweig=… -f liste=… -f test="…" -f pr=…`. Test `tools/mutationsprobe-workflow.test.mjs`. **Bei Prüfstufe 2 automatisch (12.11.2026):** ändert der PR eine Mutantenliste unter `tools/mutationen/`, startet der eigene Job `mutationsprobe` von `pr-pruefer.yml` (`tools/mutationsprobe-pr.mjs`, einziger Job mit `actions: write`, ohne Claude-Schritt) die Probe zum Kopf-SHA (Eingabe `kopf`, Lauftitel „Mutationsprobe <liste> @ <kopf>“, kein `pr=`, also kein zweiter Kommentar), wartet höchstens 8 min und reicht das Ergebnis als Artefakt `mutationsprobe` an `pruefen` weiter (nur bei diff-zustand ok), das es als `mutationsprobe.txt` in den Prüfordner legt. Es zählen nur Läufe ab dem Start des Dispatch (10 s Uhrtoleranz). Der Läufer kommt aus main (zweiter Checkout), Liste und Tests vom Kopf. Je Liste und Zweig läuft höchstens ein Lauf (`concurrency`, ein neuer ersetzt den alten; ein ersetzter Lauf gilt als „nicht beurteilt“). Dateiliste und Listeninhalt werden dreimal abgerufen (5 s, 10 s Pause), ein dauerhafter Fehler steht in der Datei. Listen, in denen ein Mutant kein eigenes `tests` trägt (88 Listen, Stand 12.11.), werden mit Hinweis übersprungen; höchstens 5 Listen je Lauf; kein Ergebnis in der Frist ist ein Hinweis im Urteil, nie rot. Kosten: `pruefen` beginnt erst nach dem Job (Stufe-2-PR ohne Liste rund 0,5 min mehr, mit Liste die Laufzeit der Probe, 80 bis 427 s gemessen); sein Zeitbudget (52,5 von 60 min) bleibt unberührt. Test `tools/mutationsprobe-pr.test.mjs`, Ablauf in `tools/pr-pruefer-ablauf.test.mjs`.
+**Als Job (29.10.2026, F40 Schritt 2):** `.github/workflows/mutationsprobe.yml` (nur `workflow_dispatch`) fährt den Läufer auf GitHub statt auf Daniels PC. Eingaben `zweig`, `liste` (Pfad im Zweig, Vorbilder `tools/mutationen/*.json`), `test`, optional `pr` und `timeout`. Ergebnis: Job-Log, Zusammenfassung, Artefakt `mutation-ergebnis` und mit `pr` ein Kommentar (eigener Job mit `pull-requests: write`, führt keinen Zweig-Code aus). Aufruf: `gh workflow run mutationsprobe.yml --ref main -f zweig=… -f liste=… -f test="…" -f pr=…`. Test `tools/mutationsprobe-workflow.test.mjs`. **Bei Prüfstufe 2 automatisch (12.11.2026):** ändert der PR eine Mutantenliste unter `tools/mutationen/`, startet der eigene Job `mutationsprobe` von `pr-pruefer.yml` (`tools/mutationsprobe-pr.mjs`, einziger Job mit `actions: write`, ohne Claude-Schritt) die Probe zum Kopf-SHA (Eingabe `kopf`, Lauftitel „Mutationsprobe <liste> @ <kopf>“, kein `pr=`, also kein zweiter Kommentar), wartet höchstens 8 min und reicht das Ergebnis als Artefakt `mutationsprobe` an `pruefen` weiter (nur bei diff-zustand ok), das es als `mutationsprobe.txt` in den Prüfordner legt. Es zählen nur Läufe ab dem Start des Dispatch (10 s Uhrtoleranz). Der Läufer kommt aus main (zweiter Checkout), Liste und Tests vom Kopf. Je Liste und Zweig läuft höchstens ein Lauf (`concurrency`, ein neuer ersetzt den alten; ein ersetzter Lauf gilt als „nicht beurteilt“). Dateiliste und Listeninhalt werden dreimal abgerufen (5 s, 10 s Pause), ein dauerhafter Fehler steht in der Datei. Listen, in denen ein Mutant kein eigenes `tests` trägt (88 Listen, Stand 12.11.; Stand 12.12.2026: 81 Listen mit zusammen 2505 Mutanten laut `tools/mutationen-ohne-tests-bekannt.json`, 569 Listen unter `tools/mutationen/`), werden mit Hinweis übersprungen; höchstens 5 Listen je Lauf; kein Ergebnis in der Frist ist ein Hinweis im Urteil, nie rot. Kosten: `pruefen` beginnt erst nach dem Job (Stufe-2-PR ohne Liste rund 0,5 min mehr, mit Liste die Laufzeit der Probe, 80 bis 427 s gemessen); sein Zeitbudget (52,5 von 60 min) bleibt unberührt. Test `tools/mutationsprobe-pr.test.mjs`, Ablauf in `tools/pr-pruefer-ablauf.test.mjs`.
 
 ## Wächter prüft die Regel, nicht einen Datenstand (22.11.2026)
 

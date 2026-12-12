@@ -45,7 +45,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { loadDubChecks } from './lib/dub-confirmed.ts'
 import { beurteile, type CrDubData } from './lib/crunchyroll-dub.ts'
 import { beurteileAdnVerweis, ladeAdnArchiv } from './lib/adn-sprachen.ts'
-import { anisearchPlatform } from '../shared/mappings.ts'
+import { anisearchPlatform } from '../shared/mappings-anbieter.ts'
 import type { Title } from '../shared/types.ts'
 
 const roh = readJson<Title[] | Record<string, Title>>(resolve(ROOT, 'public/data/titles.json'), [])

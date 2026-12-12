@@ -130,6 +130,9 @@ function wache(zeilen, auswertung) {
   assert.match(unbeurteilt.text, /⚠ .*4 Termine weniger/)
   assert.doesNotMatch(unbeurteilt.text, /⚠ .*30 Termine weniger/, 'das beurteilte Glied steht nicht unter den Warnungen')
 
+  // Grenze des 24-Stunden-Fensters: eine unbeurteilte Zeile genau 24 h vor „jetzt“ zählt noch.
+  const amRand = wache([{ ...DAVOR, zeitpunkt: '2026-12-11T20:00:00.000Z' }, { ...ECHT, zeitpunkt: '2026-12-11T23:30:00.000Z', laufId: '48900000009' }], abschnitt(URTEIL_ECHT))
+  assert.equal(amRand.code, 1, 'genau am Fensterrand noch sichtbar und rot')
   assert.equal(wache([DAVOR, ECHT], undefined).code, 1, 'ohne Auswertungsdatei rot')
   assert.equal(wache([DAVOR, ECHT], abschnitt()).code, 1, 'Auswertung ohne Urteil-Zeile rot')
   assert.equal(wache([DAVOR, ECHT], abschnitt('Urteil: gewollt · Bestandsstand 48999999999 · 30 Termine weniger')).code, 1, 'anderer Bestandsstand rot')

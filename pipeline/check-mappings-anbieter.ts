@@ -1,12 +1,12 @@
 /**
- * Zusicherung: die Anbieter-Angleichung in `shared/mappings.ts` (`canonicalProvider`,
+ * Zusicherung: die Anbieter-Angleichung in `shared/mappings-anbieter.ts` (`canonicalProvider`,
  * `anisearchPlatform`, `providerKind`) macht aus den verschiedenen Schreibweisen derselben
  * Quelle (aniSearch, TMDB, JustWatch) genau eine Normalform, ordnet sie der richtigen
  * Plattform zu und trennt Kauf- von Streamdiensten. Soll-Werte sind eigene Literale.
  *
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-mappings-anbieter.ts`
  */
-import { anisearchPlatform, canonicalProvider, providerKind } from '../shared/mappings.ts'
+import { anisearchPlatform, canonicalProvider, providerKind } from '../shared/mappings-anbieter.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {

@@ -6,6 +6,11 @@ Reihen-Zuordnung (`pipeline/bau/03-reihen.ts`, „Reihen-Zuordnung: 2925 Titel")
 TMDB liefert für Serien keine Reihenbeziehung (`belongs_to_collection` gibt es nur für Filme). Verlangt:
 **belegbare Quelle, kein Raten nach Namensanfang.**
 
+**Stand 11.12.2026 (Abgleich mit `origin/zug` 77b6a1cbd0; die Abschnitte darunter bleiben die Messung vom 09.10.2026):** Die Einbindung ist gebaut, „Nichts davon ist eingehängt“ und der „Entwurf der Einbindung“ gelten nicht mehr.
+`data/cartoons.json` führt 983 Serien (`node -e "console.log(Object.keys(require('./data/cartoons.json')).length)"`), `data/cartoon-reihen.json` 983 Einträge, `data/cartoon-umzug.json` 22, `data/cartoon-reihen-von-hand.yaml` einen Eintrag (War-for-Cybertron-Trilogie).
+`cartoonReihen()` (`pipeline/bau/cartoon-reihen.ts`) bildet auf diesem Bestand **50 Reihen mit 134 Cartoons** (Messung: `cartoonReihen(Object.values(data/cartoons.json))`, Reihen und Summe der `glieder`); die Untergrenze in `pipeline/check-cartoon-reihen.ts:83–84` steht unverändert bei 40 Reihen / 110 Cartoons.
+`schreibeCartoons()` steht in `pipeline/bau/nebendateien.ts:157` (aufgerufen aus `pipeline/bau/05-releases.ts:274`). „ohne Synchro ausblenden“ liest `istOhneBelegteSynchro` (`web/src/lib/titel-sortierung.ts`, Schalter `web/src/lib/db-schalter.ts`); `ohneBelegteSynchro()` im Bau steht in `pipeline/bau/synchro-belegt.ts:16`.
+
 Stand der Messung: 09.10.2026, `data/cartoons.json` mit **919** Serien. Nichts davon ist eingehängt; es
 gibt keine Datenänderung. PoC-Skripte: `tools/archiv/cartoon-reihen-*.mjs`.
 

@@ -281,7 +281,12 @@
     firstEpisodeDate: "2026-11-04"
     estimated: true
     episodeCount: 52
-  sources: [https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/]
+  sources:
+    - https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/
+    # 10.12.2026 (Meldung „Termin und deutscher Ton ohne Release“): Artikel 1075866 (25.11.) nennt dieselbe Staffel 4 mit 52 Folgen, Disney+, Deutsch/Japanisch (UT).
+    # Der Bau ordnete ihn nicht zu (`teilPasst`: Titel 1735 trägt keine Staffelzahl); der Termin stand schon hier. Der Tag bleibt der 04.11.; ob Disney+ die Staffel
+    # erst am 25.11. freischaltete, ist offen (siehe Hinweis bei Staffel 5).
+    - https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/
 
 # 09.12.2026 (Meldung „Termin und deutscher Ton ohne Release“): Naruto Shippuden ist ein AniList-Titel mit 500 Folgen, die Disney+ staffelweise freischaltet. Der Bau
 # ordnet „Staffel N“ keinem Titel zu (`reihenTeil`: über 26 Folgen nur Staffel 1; `teilPasst` der Übernahme), je Titel und Anbieter gibt es nur einen Auto-Termin, also
@@ -298,6 +303,66 @@
     firstEpisodeDate: "2026-12-01"
     estimated: true
   sources: [https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/]
+
+# 10.12.2026 (Meldung „Termin und deutscher Ton ohne Release“): Anime2You 1075866 (25.11.): „One Punch Man – Staffel 1 und 2 · Episoden: 24 (komplett) · Sprache: Deutsch,
+# Japanisch (UT) · Stream: Disney+“, ab sofort, ohne Tag (Tag = Meldetag, estimated). AniList führt Staffel 1 (21087) und Staffel 2 (97668) mit je 12 Folgen = 24;
+# der Bau verwarf die Zeile als „Staffel unklar“, weil ein Eintrag zwei Staffeln nennt. Je Staffel ein Termin mit ihrer eigenen Folgenzahl; Staffel 3 (153800) steht nicht im Artikel.
+- slug: one-punch-man-s1-disneyplus
+  anilistId: 21087
+  search: "One Punch Man"
+  titleDe: "One Punch Man"
+  platform: disneyplus
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2026-11-25"
+    estimated: true
+    episodeCount: 12
+  sources: [https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/]
+
+- slug: one-punch-man-s2-disneyplus
+  anilistId: 97668
+  search: "One Punch Man 2"
+  titleDe: "One Punch Man – Staffel 2"
+  platform: disneyplus
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2026-11-25"
+    estimated: true
+    episodeCount: 12
+  sources: [https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/]
+
+# 10.12.2026: Detektiv Conan bei Crunchyroll, zwei Meldungen mit Folgenbereich statt Staffel. AniList führt die Serie als einen Titel (235) ohne Folgenzahl; „Episode N bis M“
+# ist die Zählung der Serie, kein Staffelzusatz, der Bau ordnete sie deshalb nicht zu (`UNKLARER_TEIL`). Tage = Meldetage (estimated). Folgenzahl = Bereichslänge aus dem Artikel.
+# Anime2You 1070797 (12.11.): „Episode 1 bis 150“, Crunchyroll, Deutsch/Japanisch (UT); 1077111 (27.11.): „Episode 484 bis 486“, Crunchyroll und Prime Video (= Crunchyroll-Kanal), Deutsch/Japanisch (UT).
+- slug: detektiv-conan-folge-1-150-crunchyroll
+  anilistId: 235
+  search: "Meitantei Conan"
+  titleDe: "Detektiv Conan – Folge 1–150"
+  platform: crunchyroll
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2026-11-12"
+    estimated: true
+    firstEpisodeNumber: 1
+    episodeCount: 150
+  sources: [https://www.anime2you.de/news/1070797/crunchyroll-detektiv-conan-untertitel-und-mehr/]
+
+- slug: detektiv-conan-folge-484-486-crunchyroll
+  anilistId: 235
+  search: "Meitantei Conan"
+  titleDe: "Detektiv Conan – Folge 484–486"
+  platform: crunchyroll
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2026-11-27"
+    estimated: true
+    firstEpisodeNumber: 484
+    episodeCount: 3
+  sources: [https://www.anime2you.de/news/1077111/crunchyroll-detektiv-conan-rueckkehr-und-mehr/]
 
 - slug: yu-gi-oh-s5-disneyplus
   anilistId: 481

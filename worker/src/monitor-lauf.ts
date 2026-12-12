@@ -134,7 +134,7 @@ export const MONITOR_ALARM = 'seiten-monitor'
 export async function monitorAlarm(env: Env, confirmed: MonitorZeile[], jetzt: Date): Promise<void> {
   if (confirmed.length === 0) return // grün: der Alarm läuft ab (waechter-alarm.ts)
   const seiten = confirmed.map((z) => `${z.name} (${z.url}): ${z.reason ?? 'keine Antwort'}`).join('; ')
-  await alarmSetzen(env, MONITOR_ALARM, `${confirmed.length} Seite(n) nach Nachprüfung gestört: ${seiten}`, jetzt)
+  await alarmSetzen(env, MONITOR_ALARM, `${confirmed.length} Seite(n) nach Nachprüfung gestört: ${seiten}`, jetzt, { seit: confirmed.map((z) => z.downSince).filter((s): s is string => Boolean(s)).sort()[0] })
 }
 
 /** Störungsmeldung, höchstens einmal am Tag; ein erzwungener Lauf schickt auch ohne Störung. */

@@ -10,7 +10,8 @@ import worker, { runMonitor } from '../worker/src/index.ts'
 import type { Env } from '../worker/src/env.ts'
 import { runSchnellmessung } from '../worker/src/schnellmessung.ts'
 import { monitorAlarm } from '../worker/src/monitor-lauf.ts'
-import { FRIST_STUENDLICH_MIN, SICHERUNG_NACH_MS, alarmAufraeumen, alarmLoeschen, alarmSetzen, offeneAlarme } from '../worker/src/waechter-alarm.ts'
+import { frischeSeit } from '../worker/src/frische-wache.ts'
+import { FRIST_STUENDLICH_MIN, SICHERUNG_NACH_MS, alarmAufraeumen, alarmLoeschen, alarmSetzen, alarmSicherung, offeneAlarme } from '../worker/src/waechter-alarm.ts'
 import { fetchAttrappe, neueDatenbank, r2Attrappe, testEnv } from './worker-unteraufrufe-attrappe.ts'
 import { festeUhr } from './feste-uhr.ts'
 
@@ -69,6 +70,51 @@ stumm('Ablauf (Stunden-Wächter ohne Budget zum Löschen):')
   await alarmSetzen(env, 'frische', 'a', T0)
   ablage.inhalt.set('waechter/kaputt', '{kein json')
   pruefe((await alarmAufraeumen(env, nach(10))) === 1 && ablage.inhalt.has('waechter/frische') && !ablage.inhalt.has('waechter/kaputt'), 'Aufräumen lässt Offenes stehen und räumt Unlesbares weg')
+}
+
+stumm('Blind schreiben (Budget des Stunden-Triggers):')
+{
+  const { ablage, env } = umgebung()
+  let lesen = 0
+  const echtGet = ablage.get.bind(ablage)
+  Object.assign(ablage, { get: async (k: string) => { lesen++; return echtGet(k) } })
+  await alarmSetzen(env, 'frische', 'a', nach(60), { seit: T0.toISOString() })
+  pruefe(lesen === 0 && roh(ablage, 'frische')?.seit === T0.toISOString(), 'bekanntes seit: ein Schreibzugriff, kein Lesen, seit wie angegeben')
+  await alarmSetzen(env, 'konto', 'b', nach(60))
+  pruefe(lesen === 1, 'unbekanntes seit: der Alarm liest sein altes seit (ein Lesen mehr)')
+  pruefe(frischeSeit({ status: 200, text: JSON.stringify({ generatedAt: '2026-12-12T00:00:00Z' }) }, T0) === '2026-12-12T06:00:00.000Z', 'Frische: seit = Datenstand + 360 min')
+  pruefe(frischeSeit({ status: 200, text: JSON.stringify({ generatedAt: '2026-12-12T07:00:00Z' }) }, T0) === T0.toISOString(), 'Frische: seit nie nach jetzt')
+  pruefe(frischeSeit({ status: 404, text: null }, T0) === undefined && frischeSeit({ status: 200, text: '<html>' }, T0) === undefined, 'Frische: ohne lesbares generatedAt unbekannt')
+  ablage.inhalt.set('waechter-mail/verwaist', '2026-12-11')
+  ablage.inhalt.set('waechter-mail/frische', '2026-12-12')
+  await alarmAufraeumen(env, nach(61))
+  pruefe(!ablage.inhalt.has('waechter-mail/verwaist') && ablage.inhalt.has('waechter-mail/frische'), 'Aufräumen räumt Mailtage ohne Alarm weg, lässt die zu offenen Alarmen stehen')
+}
+
+stumm('Aufräumen gegen einen zweiten Schreiber:')
+{
+  const { ablage, env } = umgebung()
+  const abgelaufen = JSON.stringify({ seit: T0.toISOString(), zuletzt: T0.toISOString(), befund: 'alt', bis: nach(30).toISOString() })
+  const frisch = JSON.stringify({ seit: nach(60).toISOString(), zuletzt: nach(60).toISOString(), befund: 'neu', bis: nach(150).toISOString() })
+  ablage.inhalt.set('waechter/frische', abgelaufen)
+  const echtGet = ablage.get.bind(ablage)
+  let gelesen = 0
+  // Der Wächter schreibt zwischen Liste/erstem Lesen und Löschen: ab dem zweiten Lesen steht der frische Eintrag da.
+  Object.assign(ablage, {
+    get: async (key: string) => {
+      if (++gelesen === 2) ablage.inhalt.set(key, frisch)
+      return echtGet(key)
+    },
+  })
+  const weg = await alarmAufraeumen(env, nach(70))
+  pruefe(weg === 0 && ablage.inhalt.get('waechter/frische') === frisch, 'frisch geschriebener Eintrag überlebt das Aufräumen (kein Löschen auf Grundlage der alten Lesung)')
+  // Zeitpunkt: nur zur halben Stunde im Takt der Schnellmessung, nicht um :00 neben den Stunden-Wächtern
+  const { ablage: a2, env: e2 } = umgebung()
+  a2.inhalt.set('waechter/frische', abgelaufen)
+  await runSchnellmessung(e2 as never, nach(0 + 60)) // 09:00 UTC
+  pruefe(a2.inhalt.has('waechter/frische'), 'Schnellmessung um :00 räumt nicht auf')
+  await runSchnellmessung(e2 as never, nach(90)) // 09:30 UTC
+  pruefe(!a2.inhalt.has('waechter/frische'), 'Schnellmessung um :30 räumt Abgelaufenes auf')
 }
 
 stumm('Endpunkt GET /waechter-alarme:')
@@ -144,39 +190,45 @@ stumm('Seiten-Monitor, echter Lauf (runMonitor):')
 stumm('24-h-Sicherung (nur Mail, wenn ein Alarm ununterbrochen so lange steht):')
 {
   const grenze = SICHERUNG_NACH_MS / 60_000
+  // Der Stunden-Wächter schreibt (alarmSetzen), die Sicherung läuft im Takt der Schnellmessung (alarmSicherung); der Test ruft beide zum selben Zeitpunkt.
+  const setze = async (env: Env, name: string, befund: string, t: Date) => {
+    await alarmSetzen(env, name, befund, t)
+    await alarmSicherung(env, t)
+  }
   const { ablage, env } = umgebung()
   const e = env as Env & { MONITOR_EMAIL: string }
   mails.length = 0
   // Stündlicher Takt, wie der Stunden-Cron: bis 23:00 Stunden offen, noch keine Mail
-  for (let min = 0; min <= grenze - 60; min += 60) await alarmSetzen(e, 'frische', 'alt', nach(min))
+  for (let min = 0; min <= grenze - 60; min += 60) await setze(e, 'frische', 'alt', nach(min))
   pruefe(mails.length === 0, '23 h offen: keine Mail')
   // Grenzfall: 23:59 (eine Minute vor der Grenze) mailt nicht, 24:00 mailt
-  await alarmSetzen(e, 'frische', 'alt', nach(grenze - 1))
+  await setze(e, 'frische', 'alt', nach(grenze - 1))
   pruefe(mails.length === 0, '23:59 offen: keine Mail')
-  await alarmSetzen(e, 'frische', 'alt', nach(grenze))
+  await setze(e, 'frische', 'alt', nach(grenze))
   pruefe(mails.length === 1, '24:00 offen: genau eine Mail')
   const m = mails[0] as { subject: string; to: string[] | string; text: string }
   pruefe(/seit 24 h ohne Abnahme durch Claude/.test(m.subject) && /frische/.test(m.subject), `Betreff nennt Alarm und „seit 24 h ohne Abnahme durch Claude“ (${m.subject})`)
-  await alarmSetzen(e, 'frische', 'alt', nach(grenze + 60))
-  await alarmSetzen(e, 'frische', 'alt', nach(grenze + 120))
+  await setze(e, 'frische', 'alt', nach(grenze + 60))
+  await setze(e, 'frische', 'alt', nach(grenze + 120))
   pruefe(mails.length === 1, 'am selben UTC-Tag keine zweite Mail')
-  for (let min = grenze + 180; min <= grenze + 24 * 60; min += 60) await alarmSetzen(e, 'frische', 'alt', nach(min)) // stündlich weiter, ohne Lücke
+  for (let min = grenze + 180; min <= grenze + 24 * 60; min += 60) await setze(e, 'frische', 'alt', nach(min)) // stündlich weiter, ohne Lücke
   pruefe(mails.length === 2, 'am nächsten UTC-Tag wieder eine Mail')
-  for (let min = grenze; min < grenze + 24 * 60; min += 60) await alarmSetzen(e, 'konto', 'x', nach(min)) // konto offen seit 24:00 des ersten Alarms
+  pruefe(ablage.inhalt.get('waechter-mail/frische') === '2026-12-14', 'Mailtag steht getrennt vom Alarm im Speicher')
+  ablage.inhalt.delete('waechter/frische') // die Zeit springt für den zweiten Alarm zurück: der erste Alarm ist erledigt
+  for (let min = grenze; min < grenze + 24 * 60; min += 60) await setze(e, 'konto', 'x', nach(min)) // konto offen seit 24:00 des ersten Alarms
   pruefe(mails.length === 2, 'jüngerer Alarm (konto, 23 h offen) mailt noch nicht')
-  await alarmSetzen(e, 'konto', 'x', nach(grenze + 24 * 60))
+  await setze(e, 'konto', 'x', nach(grenze + 24 * 60))
   pruefe(mails.length === 3 && /konto seit 24 h/.test(String((mails[2] as { subject: string }).subject)), 'konto nach 24 h: eigene Mail, je Alarm eine')
-  pruefe(roh(ablage, 'frische')?.mailTag === '2026-12-14', 'Mailtag steht im Speicher')
   // Unterbrechung: Ablauf dazwischen setzt die Uhr zurück
   mails.length = 0
   const { env: env2 } = umgebung()
-  await alarmSetzen({ ...env2, MONITOR_EMAIL: 'x@example.invalid' } as Env, 'frische', 'alt', T0)
-  await alarmSetzen({ ...env2, MONITOR_EMAIL: 'x@example.invalid' } as Env, 'frische', 'alt', nach(grenze))
+  await setze({ ...env2, MONITOR_EMAIL: 'x@example.invalid' } as Env, 'frische', 'alt', T0)
+  await setze({ ...env2, MONITOR_EMAIL: 'x@example.invalid' } as Env, 'frische', 'alt', nach(grenze))
   pruefe(mails.length === 0, 'Lücke über die Frist hinaus: der Alarm zählt neu, keine Mail')
   // ohne Empfänger keine Mail, der Alarm wird trotzdem gespeichert
   const { ablage: a3, env: env3 } = umgebung()
-  await alarmSetzen({ ...env3, MONITOR_EMAIL: undefined } as Env, 'frische', 'alt', T0)
-  for (let min = 60; min <= grenze + 60; min += 60) await alarmSetzen({ ...env3, MONITOR_EMAIL: undefined } as Env, 'frische', 'alt', nach(min))
+  await setze({ ...env3, MONITOR_EMAIL: undefined } as Env, 'frische', 'alt', T0)
+  for (let min = 60; min <= grenze + 60; min += 60) await setze({ ...env3, MONITOR_EMAIL: undefined } as Env, 'frische', 'alt', nach(min))
   pruefe(mails.length === 0 && a3.inhalt.has('waechter/frische'), 'ohne MONITOR_EMAIL: keine Mail, Alarm gespeichert')
 }
 

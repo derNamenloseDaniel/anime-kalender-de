@@ -5,7 +5,7 @@
  * liefert den Verlauf („wann, wie oft, wie lang") und einen Alarm, wenn mehrere Messungen hintereinander schlecht sind.
  * Der Abruf läuft bei Cloudflare, also außerhalb von GitHub Pages; er zeigt, was ein Besucher von außen erreicht.
  */
-import { type AlarmEnv, FRIST_SCHNELL_MIN, alarmAufraeumen, alarmLoeschen, alarmSetzen } from './waechter-alarm.ts'
+import { type AlarmEnv, FRIST_SCHNELL_MIN, alarmAufraeumen, alarmLoeschen, alarmSetzen, alarmSicherung } from './waechter-alarm.ts'
 import { LANGSAM_MS, SCHLECHT_IN_FOLGE, alarmEntscheidung } from '../../shared/schnellmessung-regeln.ts'
 
 export interface Probe {
@@ -79,7 +79,11 @@ export async function runSchnellmessung(env: SchnellEnv, now: Date): Promise<str
   ])
   const meldungen: string[] = []
   for (const probe of PROBEN) meldungen.push(await alarmPruefen(env, probe, nowIso))
-  if (now.getUTCMinutes() < 5) await alarmAufraeumen(env, now) // einmal je Stunde: abgelaufene Alarme der Stunden-Wächter (waechter-alarm.ts)
+  // Einmal je Stunde zur halben Stunde, nie neben den Stunden-Wächtern um :00: abgelaufene Alarme wegräumen und die 24-h-Sicherungsmail (waechter-alarm.ts)
+  if (now.getUTCMinutes() >= 30 && now.getUTCMinutes() < 35) {
+    await alarmAufraeumen(env, now)
+    await alarmSicherung(env, now)
+  }
   return meldungen.join(' | ')
 }
 
@@ -91,7 +95,7 @@ const befundText = (probe: Probe, grund: string) => `${probe.url}: seit ${SCHLEC
 async function alarmPruefen(env: SchnellEnv, probe: Probe, nowIso: string): Promise<string> {
   const { results } = await env.DB.prepare('SELECT ok, total_ms, grund FROM site_probe WHERE url = ?1 ORDER BY checked_at DESC LIMIT ?2').bind(probe.url, SCHLECHT_IN_FOLGE).all<{ ok: number; total_ms: number; grund: string | null }>()
   const letzte = results ?? []
-  const offen = await env.DB.prepare('SELECT id, grund FROM monitor_alarm WHERE url = ?1 AND geschlossen_am IS NULL').bind(probe.url).first<{ id: number; grund: string | null }>()
+  const offen = await env.DB.prepare('SELECT id, grund, seit FROM monitor_alarm WHERE url = ?1 AND geschlossen_am IS NULL').bind(probe.url).first<{ id: number; grund: string | null; seit: string }>()
   const entscheidung = alarmEntscheidung(letzte, Boolean(offen))
   const name = schnellAlarmName(probe)
   if (entscheidung === 'zu' && offen) {
@@ -101,13 +105,13 @@ async function alarmPruefen(env: SchnellEnv, probe: Probe, nowIso: string): Prom
   }
   if (entscheidung !== 'auf') {
     // Ein offener Alarm bleibt offen (`zuletzt` und die 24-h-Sicherung laufen mit); ohne offenen Alarm räumt der Aufruf einen übrig gebliebenen Eintrag weg.
-    if (offen) await alarmSetzen(env, name, befundText(probe, offen.grund ?? 'unbekannt'), new Date(nowIso), FRIST_SCHNELL_MIN)
+    if (offen) await alarmSetzen(env, name, befundText(probe, offen.grund ?? 'unbekannt'), new Date(nowIso), { seit: offen.seit, fristMin: FRIST_SCHNELL_MIN })
     else await alarmLoeschen(env, name)
     return `${probe.name}: ${letzte[0]?.total_ms ?? '?'} ms`
   }
   const hoster = await githubPagesStatus()
   const grund = `${letzte[0]?.grund ?? `langsamer als ${LANGSAM_MS} ms`}; ${hoster}`
   await env.DB.prepare('INSERT INTO monitor_alarm (url, seit, grund) VALUES (?1, ?2, ?3)').bind(probe.url, nowIso, grund).run()
-  await alarmSetzen(env, schnellAlarmName(probe), befundText(probe, grund), new Date(nowIso), FRIST_SCHNELL_MIN)
+  await alarmSetzen(env, schnellAlarmName(probe), befundText(probe, grund), new Date(nowIso), { seit: nowIso, fristMin: FRIST_SCHNELL_MIN })
   return `${probe.name}: ALARM (${grund})`
 }

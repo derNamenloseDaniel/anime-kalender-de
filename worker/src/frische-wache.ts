@@ -41,8 +41,16 @@ async function ladeMeta(url: string): Promise<{ status: number | null; text: str
 /** Ein Abruf; der Befund wird als Alarm für Claude abgelegt (`waechter-alarm.ts`, dazu die ALARM-Zeile im Log), ein grüner Durchlauf lässt ihn ablaufen (Budget des Stunden-Triggers). Keine Mail an Daniel. */
 export async function frischeWache(env: Env, jetzt: Date): Promise<void> {
   const url = `${env.SITE_URL.replace(/\/$/, '')}/data/meta.json`
-  const befund = frischeBefund(await ladeMeta(url), jetzt)
+  const meta = await ladeMeta(url)
+  const befund = frischeBefund(meta, jetzt)
   if (!befund) return // grün: nichts tun, der Alarm läuft ab (waechter-alarm.ts, kein Budget für ein Löschen im Stunden-Trigger)
   console.error(`[frische] ALARM: ${befund}`)
-  await alarmSetzen(env, FRISCHE_ALARM, `${befund}. ${FRISCHE_HINWEIS}`, jetzt)
+  await alarmSetzen(env, FRISCHE_ALARM, `${befund}. ${FRISCHE_HINWEIS}`, jetzt, { seit: frischeSeit(meta, jetzt) })
+}
+
+/** Seit wann der Befund besteht: der Datenstand wurde mit `generatedAt` + Schwelle zu alt (nie nach `jetzt`); ohne lesbares `generatedAt` unbekannt (der Alarm liest dann sein altes `seit`). */
+export function frischeSeit(meta: { status: number | null; text: string | null }, jetzt: Date): string | undefined {
+  const roh = meta.status === 200 ? /"generatedAt"\s*:\s*"([^"]+)"/.exec(meta.text ?? '')?.[1] : undefined
+  const t = roh === undefined ? NaN : Date.parse(roh)
+  return Number.isNaN(t) ? undefined : new Date(Math.min(t + FRISCHE_MAX_MIN * 60000, jetzt.getTime())).toISOString()
 }

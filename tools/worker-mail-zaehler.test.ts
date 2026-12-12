@@ -7,7 +7,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import worker, { runDigest, runMonitor } from '../worker/src/index.ts'
 import { sendeUndZaehle } from '../worker/src/mail-zaehler.ts'
-import { alarmSetzen } from '../worker/src/waechter-alarm.ts'
+import { alarmSetzen, alarmSicherung } from '../worker/src/waechter-alarm.ts'
 import { abonnenten, fetchAttrappe, neueDatenbank, r2Attrappe, testEnv, zaehler, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
 
 let fehler = 0
@@ -85,7 +85,11 @@ await aufrufer('Wochenübersicht (runMonitor weekly)', 1, (_d, e) => runMonitor(
 await aufrufer('24-h-Sicherung der Wächter-Alarme (alarmSetzen), 1 Mail je Alarm und Tag', 1, async (_d, e) => {
   const env = { ...e, BELEGE: r2Attrappe() } as never
   // stündlich rot von 15.10. 08:00 bis 16.10. 09:00 UTC: die Mail kommt bei 24:00 (16.10. 08:00), eine zweite am selben Tag nicht
-  for (let h = 0; h <= 25; h++) await alarmSetzen(env, 'frische', 'befund', new Date(Date.UTC(2026, 9, 15, 8 + h)))
+  for (let h = 0; h <= 25; h++) {
+    const t = new Date(Date.UTC(2026, 9, 15, 8 + h))
+    await alarmSetzen(env, 'frische', 'befund', t)
+    await alarmSicherung(env, new Date(t.getTime() + 30 * 60_000)) // die Sicherung läuft zur halben Stunde in der Schnellmessung
+  }
 })
 globalThis.fetch = echterFetch
 

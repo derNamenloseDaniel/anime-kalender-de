@@ -60,9 +60,9 @@ export function katalogLaden(): { katalog: Katalog; titel: Map<number, AusgabeTi
  * denselben Tag trägt, `abweichend` bei anderem Tag. Eine Synchro-Ankündigung und ein OmU-Start sind
  * `bekannt`, wenn der Titel eine Ankündigung, ein Crunchyroll-Release oder Synchro-Belege hat.
  */
-export function bestandZu(a: Aussage, z: Zuordnung | undefined, titel: Map<number, AusgabeTitel>, releases: { slug: string; titleId: number; platform: string; schedule?: { firstEpisodeDate?: string } }[]): Bestand {
+export function bestandZu(a: Aussage, z: Zuordnung | undefined, titel: Map<number, AusgabeTitel>, releases: BestandRelease): Bestand {
   if (!z) return { status: 'ohne-zuordnung' }
-  if (a.art === 'disc' || a.art === 'disc-verschoben' || a.art === 'tv') return { status: 'nicht-abgeglichen' }
+  if (a.art === 'disc' || a.art === 'disc-verschoben' || a.art === 'tv') return discTvBestand(a, z, releases)
   const t = titel.get(z.anilistId)
   const passend = releases.filter((r) => r.titleId === z.anilistId && a.plattformen.includes(r.platform))
   const gleich = passend.find((r) => !a.datum || r.schedule?.firstEpisodeDate === a.datum)
@@ -81,7 +81,42 @@ export function bestandZu(a: Aussage, z: Zuordnung | undefined, titel: Map<numbe
 }
 
 
-export type BestandRelease = Parameters<typeof bestandZu>[3]
+export interface BestandReleaseZeile {
+  slug: string
+  titleId: number
+  platform: string
+  /** TV: der Sender des Releases. */
+  sender?: string
+  schedule?: { firstEpisodeDate?: string; observed?: Record<string, string> }
+  /** TV: einzelne Sendungen mit Beginn „JJJJ-MM-TTThh:mm“. */
+  sendungen?: { start: string }[]
+}
+export type BestandRelease = BestandReleaseZeile[]
+
+const senderSchluessel = (s: string | undefined): string => (s ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
+
+/** Alle Tage, an denen ein Release laut Bestand erscheint oder gesendet wurde (Starttag, beobachtete Folgen, Sendungen). */
+function releaseTage(r: BestandReleaseZeile): Set<string> {
+  const tage = new Set<string>()
+  if (r.schedule?.firstEpisodeDate) tage.add(r.schedule.firstEpisodeDate)
+  for (const t of Object.values(r.schedule?.observed ?? {})) tage.add(t)
+  for (const s of r.sendungen ?? []) tage.add(s.start.slice(0, 10))
+  return tage
+}
+
+/**
+ * Disc und TV gegen den Bestand: Ein Release desselben Titels mit derselben Plattform (`disc`, `tv`) am selben Tag trägt die Aussage —
+ * beim Fernsehen zusätzlich derselbe Sender. Der Tag muss genau stimmen (±1 Tag ist kein Treffer); ohne Treffer bleibt die Aussage
+ * `nicht-abgeglichen` (nie „neu“). Die Disc-Tabelle nennt kein Produkt, das der Bestand führt, nur Titel und Tag: der Zusatz („Komplettbox“)
+ * wird nicht verglichen.
+ */
+export function discTvBestand(a: Aussage, z: Zuordnung, releases: BestandRelease): Bestand {
+  const treffer = releases.find((r) =>
+    r.titleId === z.anilistId && a.plattformen.includes(r.platform) && Boolean(a.datum) && releaseTage(r).has(a.datum!) &&
+    (a.art !== 'tv' || (senderSchluessel(r.sender) !== '' && senderSchluessel(r.sender) === senderSchluessel(a.sender))))
+  if (!treffer) return { status: 'nicht-abgeglichen' }
+  return { status: 'bekannt', release: { slug: treffer.slug, ...(treffer.schedule?.firstEpisodeDate ? { firstEpisodeDate: treffer.schedule.firstEpisodeDate } : {}) } }
+}
 
 /** Aussagen → Ergebnisse (Zuordnung oder Grund fürs Offenbleiben, dazu Abgleich mit dem Bestand). */
 export function ergebnisseZu(aussagen: Aussage[], katalog: Katalog, titel: Map<number, AusgabeTitel>, releases: BestandRelease): Ergebnis[] {

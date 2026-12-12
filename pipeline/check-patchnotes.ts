@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { auslieferbarePatchnotes, pruefePatchnotes } from '../shared/patchnotes.ts'
+import { auslieferbarePatchnotes, MAX_TAGE, pruefePatchnotes } from '../shared/patchnotes.ts'
 import { todayIso } from '../shared/time.ts'
 import { doppelteUntertitel, lesePatchnotesDateien, mitDatum, PATCHNOTES_ORDNER } from './lib/patchnotes.ts'
 import { einfuehrungstage, hinzufuegungenAusLog, tageAusGit } from './lib/patchnotes-datum.ts'
@@ -100,8 +100,52 @@ function leseMitDreiHighlights(): { status: number | null; aus: string } {
 const dreiHighlights = leseMitDreiHighlights()
 pruefe('Patch-Notes (Gegenprobe): drei datumslose Highlights, die am selben Tag landen, brechen das Lesen ab', dreiHighlights.status === 1 && dreiHighlights.aus.includes('3 Highlights'), dreiHighlights)
 
-const aus = auslieferbarePatchnotes(mitDatum(dateien, (namen) => new Map(namen.map((n) => [n, '2026-10-10']))))
-pruefe('Patch-Notes: alle Einträge des Ordners werden ausgeliefert, neueste zuerst', aus.length === roh.length && aus.every((e, i) => i === 0 || aus[i - 1]!.datum >= e.datum))
+/**
+ * Absicht der Auslieferung: die neuesten `MAX_TAGE` Tage vollständig und neueste zuerst, ältere Tage ausdrücklich nicht (der Dialog zeigt nicht mehr).
+ * Untergrenze ist der Tag an Stelle `MAX_TAGE` der absteigenden Tageliste (oder der älteste, wenn es weniger gibt); der Ordner darf also mehr Tage haben.
+ */
+function fensterFehler(eingang: { datum: string; text: string }[], aus: { datum: string; text: string }[]): string[] {
+  const tage = [...new Set(eingang.map((e) => e.datum))].sort().reverse()
+  const untergrenze = tage[Math.min(MAX_TAGE, tage.length) - 1]!
+  const soll = eingang.filter((e) => e.datum >= untergrenze).map((e) => e.text)
+  const ist = aus.map((e) => e.text)
+  const meldungen: string[] = []
+  const fehlt = soll.filter((t) => !ist.includes(t))
+  const zuviel = ist.filter((t) => !soll.includes(t))
+  if (fehlt.length) meldungen.push(`im Fenster, aber nicht ausgeliefert: ${fehlt.join('|')}`)
+  if (zuviel.length) meldungen.push(`älter als das Fenster, aber ausgeliefert: ${zuviel.join('|')}`)
+  if (ist.length !== soll.length) meldungen.push(`${ist.length} ausgeliefert, ${soll.length} erwartet`)
+  if (!aus.every((e, i) => i === 0 || aus[i - 1]!.datum >= e.datum)) meldungen.push('nicht neueste zuerst')
+  return meldungen
+}
+const eingang = mitDatum(dateien, (namen) => new Map(namen.map((n) => [n, '2026-10-10']))) as { datum: string; text: string }[]
+const ausgeliefert = auslieferbarePatchnotes(eingang)
+const ordnerFehler = fensterFehler(eingang, ausgeliefert)
+// Ergebniszeile (der Kettenlog-Auszug greift „N von M“): Umfang des Fensters am echten Ordner, damit ein Lauf nicht nur aus ✓-Zeilen besteht.
+console.log(`Patch-Notes-Fenster: ${new Set(ausgeliefert.map((e) => e.datum)).size} von ${new Set(eingang.map((e) => e.datum)).size} Tagen, ${ausgeliefert.length} von ${eingang.length} Einträgen ausgeliefert (Fenster ${MAX_TAGE} Tage).`)
+pruefe('Patch-Notes: die neuesten 30 Tage des Ordners werden vollständig und neueste zuerst ausgeliefert, ältere nicht', MAX_TAGE === 30 && ordnerFehler.length === 0, ordnerFehler)
+// Fixture: n aufeinanderfolgende Tage ab 2026-09-01, je Tag zwei Einträge, die Anlieferung ist nicht nach Tagen geordnet.
+const tagN = (i: number) => new Date(Date.UTC(2026, 8, 1 + i)).toISOString().slice(0, 10)
+const fixture = (anzahlTage: number) => {
+  const alle = Array.from({ length: anzahlTage }, (_, i) => [
+    { datum: tagN(i), kategorie: 'bugfix', text: `T${i}b` },
+    { datum: tagN(i), kategorie: 'feature', text: `T${i}f` },
+  ]).flat()
+  return [...alle.filter((_, i) => i % 2 === 1).reverse(), ...alle.filter((_, i) => i % 2 === 0)]
+}
+const mitFenster = (anzahlTage: number) => auslieferbarePatchnotes(fixture(anzahlTage))
+const f30 = mitFenster(30)
+const f31 = mitFenster(31)
+const f45 = mitFenster(45)
+pruefe('Patch-Notes (Fenster): genau 30 Tage → alle 60 Einträge, ältester Tag dabei, neuester oben', f30.length === 60 && f30.some((e) => e.text === 'T0b') && f30[0]!.datum === tagN(29), f30.length)
+pruefe('Patch-Notes (Fenster): 31 Tage → 60 Einträge, der älteste Tag fehlt ganz, der neueste steht oben', f31.length === 60 && !f31.some((e) => e.datum === tagN(0)) && f31.some((e) => e.text === 'T1b') && f31[0]!.datum === tagN(30), { n: f31.length, oben: f31[0]?.datum })
+pruefe('Patch-Notes (Fenster): 45 Tage → die neuesten 30 vollständig (60), nichts Älteres', f45.length === 60 && f45.every((e) => e.datum >= tagN(15)) && f45.some((e) => e.text === 'T15f'), f45.length)
+pruefe('Patch-Notes (Fenster): die Prüfung meldet nichts für richtige Auslieferung bei 30, 31 und 45 Tagen', [30, 31, 45].every((n) => fensterFehler(fixture(n), mitFenster(n)).length === 0))
+const vollst = fixture(31)
+pruefe('Patch-Notes (Fenster, Gegenprobe): Tag vertauscht (die ältesten 60 statt der neuesten) wird gemeldet', fensterFehler(vollst, vollst.filter((e) => e.datum < tagN(30)).sort((a, b) => b.datum.localeCompare(a.datum))).some((m) => m.startsWith('im Fenster')))
+pruefe('Patch-Notes (Fenster, Gegenprobe): fehlender Eintrag im Fenster wird gemeldet', fensterFehler(vollst, f31.slice(1)).some((m) => m.startsWith('im Fenster')))
+pruefe('Patch-Notes (Fenster, Gegenprobe): ausgelieferter Eintrag außerhalb des Fensters wird gemeldet', fensterFehler(vollst, [...f31, vollst.find((e) => e.datum === tagN(0))!]).some((m) => m.startsWith('älter')))
+pruefe('Patch-Notes (Fenster, Gegenprobe): falsche Reihenfolge wird gemeldet', fensterFehler(vollst, [...f31.slice(2), ...f31.slice(0, 2)]).includes('nicht neueste zuerst'))
 const probe = auslieferbarePatchnotes([
   { datum: '2026-10-08', kategorie: 'bugfix', text: 'B' },
   { datum: '2026-10-08', kategorie: 'feature', text: 'F' },

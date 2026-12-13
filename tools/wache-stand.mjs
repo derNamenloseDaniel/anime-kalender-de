@@ -11,11 +11,12 @@
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 
 /** Liest Commit von HEAD, die `zug`-Spitze und wie viele Commits `zug` voraus ist; jeder Teil einzeln, ein Fehler macht ihn `null`. */
-export function ermittleStand(git) {
+export function ermittleStand(git, melde = () => {}) {
   const versuche = (args) => {
     try {
       return git(args).trim()
-    } catch {
+    } catch (e) {
+      melde(`Stand: git ${args[0]} nicht lesbar (${String(e.message).split('\n')[0]})`)
       return null
     }
   }
@@ -36,10 +37,11 @@ export function standText({ haupt, zug, voraus }) {
 }
 
 /** `data/detektiv-bekannt.json` der zug-Spitze oder `null` (nicht lesbar: dann wird nichts herausgefiltert). */
-export function bekanntVonZug(git) {
+export function bekanntVonZug(git, melde = () => {}) {
   try {
     return JSON.parse(git(['show', 'origin/zug:data/detektiv-bekannt.json']))
-  } catch {
+  } catch (e) {
+    melde(`Stand: Bekannt-Liste von zug nicht lesbar (${String(e.message).split('\n')[0]})`)
     return null
   }
 }

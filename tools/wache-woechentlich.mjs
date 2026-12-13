@@ -37,7 +37,7 @@ const jetzt = Date.now()
 const befunde = pruefeFristen(letzterErfolg, jetzt, FRISTEN_STUNDEN, console.log)
 
 // Der Workflow zählt auf `main`, der Sammelzug liegt auf `zug`: der Stand gehört in jede Meldung (N-320).
-const standZeile = standText(ermittleStand(git))
+const standZeile = standText(ermittleStand(git, console.log))
 console.log(standZeile)
 
 try {
@@ -75,7 +75,7 @@ try {
   const ersatz = process.env.WACHE_DETEKTIV_SKRIPT
   const ausgabe = mitLimit(ersatz ? process.execPath : 'npx', ersatz ? [ersatz] : ['tsx', 'tools/daten-detektiv.ts', '--wache'], { encoding: 'utf8', maxBuffer: 32 << 20, shell: !ersatz && process.platform === 'win32' }, { limitMs: LIMIT_STAPEL_MS })
   const roh = JSON.parse(ausgabe.trim().split('\n').at(-1))
-  const { neu, liste, abgezogen } = gegenZug(roh.neu, roh.liste, bekanntVonZug(git), new Date(jetzt).toISOString().slice(0, 10))
+  const { neu, liste, abgezogen } = gegenZug(roh.neu, roh.liste, bekanntVonZug(git, console.log), new Date(jetzt).toISOString().slice(0, 10))
   console.log(`Daten-Detektiv (weiche Regeln): ${neu.length} neue Schlüssel, Bekannt-Liste: ${liste.length} Mängel${abgezogen ? ` (${abgezogen} schon auf zug entschieden, abgezogen)` : ''}`)
   if (liste.length) befunde.push(`Daten-Detektiv: Bekannt-Liste hat ${liste.length} Mängel (${liste.filter((b) => b.art === 'tot').length} tot, ${liste.filter((b) => b.art === 'abgelaufen').length} abgelaufen, ${liste.filter((b) => b.art === 'unvollstaendig').length} unvollständig), z. B. ${liste.slice(0, 3).map((b) => `${b.id} ${b.schluessel} (${b.art})`).join(' | ')} (data/detektiv-bekannt.json: Eintrag streichen oder neu prüfen)`)
   if (neu.length) befunde.push(`Daten-Detektiv: ${neu.length} neue Funde, z. B. ${neu.slice(0, 3).map((n) => `${n.id} ${n.text}`).join(' | ')} (npm run detektiv -- --nur ${[...new Set(neu.map((n) => n.id))].join(',')})`)

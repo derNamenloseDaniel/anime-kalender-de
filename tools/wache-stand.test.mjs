@@ -24,7 +24,13 @@ assert.deepEqual(ermittleStand(gitMit(alle)), { haupt: 'aaaaaaaaa', zug: 'bbbbbb
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'fetch -q origin zug': new Error('Netz') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 }, 'Fetch-Fehler: alter origin/zug zählt weiter')
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --short=9 origin/zug': new Error('kein zug') })), { haupt: 'aaaaaaaaa', zug: null, voraus: null })
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-list --count HEAD..origin/zug': 'x' })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null })
-assert.deepEqual(ermittleStand(gitMit({})), { haupt: null, zug: null, voraus: null })
+const gemeldet = []
+assert.deepEqual(ermittleStand(gitMit({}), (z) => gemeldet.push(z)), { haupt: null, zug: null, voraus: null })
+assert.equal(gemeldet.length, 3, 'jeder gescheiterte git-Aufruf (HEAD, fetch, zug) wird gemeldet, nichts bleibt stumm')
+assert.match(gemeldet[0], /git rev-parse nicht lesbar \(unerwartet: rev-parse --short=9 HEAD\)/)
+const gemeldetZug = []
+assert.equal(bekanntVonZug(() => 'kein json', (z) => gemeldetZug.push(z)), null)
+assert.equal(gemeldetZug.length, 1)
 
 assert.match(standText({ haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 }), /Zahlen aus main aaaaaaaaa, zug-Spitze bbbbbbbbb ist 7 Commits weiter/)
 assert.match(standText({ haupt: 'aaaaaaaaa', zug: 'aaaaaaaaa', voraus: 0 }), /main aaaaaaaaa, zug-Spitze aaaaaaaaa \(gleich\)/)

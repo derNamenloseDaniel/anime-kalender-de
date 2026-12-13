@@ -5,8 +5,11 @@
  *
  * `ohneGh(extra, { pfad })` gibt die Umgebung des laufenden Prozesses zurück, deren PATH keinen Ordner mehr enthält, in dem
  * ein `gh`, `gh.exe` oder `gh.cmd` liegt (Dateiname exakt). Zusatzvariablen aus `extra` kommen danach und gewinnen. Der
- * Ordner der laufenden Node-Datei bleibt immer im PATH (zuerst), damit `process.execPath`-Kinder und `node` laufen.
- * Hinweis: liegt `gh` im selben Ordner wie ein anderes gebrauchtes Werkzeug (z. B. /usr/local/bin), verschwindet auch dieses.
+ * Der Ordner der laufenden Node-Datei steht zuerst im PATH (damit auch `node` nach Namen läuft), AUSSER er enthält selbst ein
+ * `gh` (z. B. /usr/bin, /usr/local/bin): dann fehlt er im PATH, sonst bliebe `gh` erreichbar. Kinder starten `node` in dem
+ * Fall nur als absoluten Pfad (`process.execPath`); nach Namen gerufenes `node` und andere Werkzeuge dieses Ordners fehlen.
+ * Gewählt gegen einen Rückgabewert `{ env, ghErreichbar }`: Die Signatur bleibt eine Umgebung, die man nicht falsch benutzen
+ * kann; `gh` ist in keinem Fall erreichbar.
  * Reine Funktion: `pfad` (Standard `process.env.PATH`, unter Windows `Path`) und `umgebung` sind überschreibbar.
  */
 import { existsSync } from 'node:fs'
@@ -25,5 +28,6 @@ export function ohneGh(extra = {}, { pfad, umgebung = process.env, node = proces
   const roh = pfad ?? umgebung[schluessel] ?? ''
   const nodeOrdner = dirname(node)
   const rest = roh.split(delimiter).filter((o) => o !== '' && o !== nodeOrdner && !hatGh(o))
-  return { ...umgebung, [schluessel]: [nodeOrdner, ...rest].join(delimiter), ...extra }
+  const glieder = hatGh(nodeOrdner) ? rest : [nodeOrdner, ...rest]
+  return { ...umgebung, [schluessel]: glieder.join(delimiter), ...extra }
 }

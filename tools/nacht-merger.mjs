@@ -25,7 +25,7 @@ import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
-import { PR_LIMIT_MS, messe, neueZeiten, summe, zeitZeile } from './nacht-merger-zeit.mjs'
+import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
@@ -158,6 +158,15 @@ function bauBlockiert(welt, z) {
 }
 
 /**
+ * Einmaliges Vorladen der Listen der Basis (N-357): `welt.ankerVorladen(pr)` liefert true, wenn es gerade gearbeitet hat (erster PR einer Basis im Lauf);
+ * die Dauer steht als eigener Schritt „kaltstart“ in der Zeitzeile und zählt nicht für `PR_LIMIT_MS`. Fehlt die Funktion (Attrappe), passiert nichts.
+ */
+function kaltstartBuchen(welt, zeiten, pr) {
+  const t0 = welt.jetzt()
+  if (welt.ankerVorladen?.(pr) === true) zeiten.set('kaltstart', welt.jetzt() - t0)
+}
+
+/**
  * Die Tore zwischen Kopfprüfung und Merge: nachrechnen, Mergestatus (mit Nachzug), Ankerprüfung gegen Basis+PR, Bestandsbau (mit Warten; danach
  * Mergestatus erneut). Rückgabe null (alle offen), `{ erledigt: true }` (Nachzug) oder `{ grund, unentschieden }` (Abweisung).
  */
@@ -171,9 +180,10 @@ function toreVorMerge(welt, pr, z) {
   }
   const status = messe(welt, zeiten, 'status', () => statusTor(welt, pr, z))
   if (status !== null) return status
+  kaltstartBuchen(welt, zeiten, pr)
   const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
-  if (summe(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
+  if (summeOhneKaltstart(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
   const bau = messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
     return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }

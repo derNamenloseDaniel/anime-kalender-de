@@ -3,7 +3,8 @@
  * in tools/nacht-merger-welt.mjs. Ersatz-`gh` als Funktion; die Antworten sind die, die GitHub liefert (REST-Formen von `pulls`, `commits`, `contents`).
  */
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { ankerRotAmTestMerge, unionPfade, unionStand } from './nacht-merger-anker.mjs'
+import { ankerRotAmTestMerge, unionStand } from './nacht-merger-anker.mjs'
+import { unionPfade } from './union-pfade.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(false)

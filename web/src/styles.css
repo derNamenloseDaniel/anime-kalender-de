@@ -430,6 +430,18 @@ html.dark select option {
   opacity: 1;
 }
 
+/* Plattform-Plakette: hell getönt mit Innenring, dunkel voll in der Anbieterfarbe (Werte setzt plakettenStil in lib/kontrast.ts). */
+.ak-plakette {
+  background-color: var(--pl-bg);
+  color: var(--pl-text);
+  box-shadow: inset 0 0 0 1px var(--pl-rand);
+}
+html.dark .ak-plakette {
+  background-color: var(--pl-voll);
+  color: var(--pl-voll-text);
+  box-shadow: none;
+}
+
 /*
   Monatspunkt am Handy (10.10.2026): Anbieterfarbe aus `--punkt`. Im hellen Thema erreichen Crunchyroll, Prime, WOW, ADN
   und Kino gegen Weiß keine 3:1; der Rand aus 60 % Anbieterfarbe und 40 % Schwarz liegt bei allen Anbietern über 4,4:1.

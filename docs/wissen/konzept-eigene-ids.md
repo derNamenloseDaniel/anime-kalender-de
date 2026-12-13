@@ -95,7 +95,7 @@ Kennung (Stand 05.10.2026: 17.966 Zeilen); fehlt eine, bricht der Seitenbau mit 
 Worker: neue Listen tragen den Vorsatz `ak:` (der Browser schickt `ak: 1`), Listen ohne Vorsatz werden beim Lesen über `anilist-ak.json` der Seite umgerechnet
 (`worker/src/favoriten-kennung.ts`); kein Schemawechsel in D1. **Am 05.11.2026 entfernen:** `kennung-umzug.ts` (samt Aufruf in `main.tsx`), den Zweig ohne Vorsatz und `ladeAbbild`
 im Worker, `anilist-ak.json` aus `ausgabe-kennung.ts` (erledigt, entfällt seit 11.12.2026). `check:logic` wird an dem Tag rot (Zusicherung „Favoriten-Umschreibung … ausgelaufen").
-**Stand 11.12.2026:** `web/src/lib/kennung-umzug.ts` ist entfernt (`git ls-files web/src/lib/kennung-umzug.ts` leer), ebenso `ladeAbbild` im Worker (`git grep -n ladeAbbild -- worker` leer); `worker/src/favoriten-kennung.ts` blieb für die dauerhafte Umleitung zusammengeführter Titel.
+**Stand 11.12.2026:** `web/src/lib/kennung-umzug.ts` ist entfernt (entfernt in b6f029331; `git ls-files web/src/lib/kennung-umzug.ts` leer), ebenso `ladeAbbild` im Worker (`git grep -n ladeAbbild -- worker` leer; entfernt mit b6f0293319, #2878); `worker/src/favoriten-kennung.ts` blieb für die dauerhafte Umleitung zusammengeführter Titel.
 **Werkzeuge:** Prüfwerkzeuge, die die ausgelieferte Seite öffnen, übersetzen ihre Fälle mit `tools/ak-von.mjs`; `tools/panel-vergleich.mjs` vergleicht über diese Grenze hinweg nicht (Stand vor Stufe 1 kennt `ak` nicht). *Stand 11.12.2026:* Das Werkzeug importiert `akVon` aus `tools/ak-von.mjs` (`tools/panel-vergleich.mjs:15`) und öffnet `#/datenbank?t=<ak>` (Zeile 106); der Vergleich gilt für Stände nach Stufe 1.
 
 ## Stufe 1d umgesetzt (05.10.2026): eine Adresse für alles

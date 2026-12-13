@@ -3,7 +3,10 @@
  * in tools/nacht-merger-welt.mjs. Ersatz-`gh` als Funktion; die Antworten sind die, die GitHub liefert (REST-Formen von `pulls`, `commits`, `contents`).
  */
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { ankerRotAmTestMerge, unionStand } from './nacht-merger-anker.mjs'
+import { ankerRotAmTestMerge, blobKennung, lokalLesen, unionStand } from './nacht-merger-anker.mjs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { unionPfade } from './union-pfade.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
@@ -28,6 +31,8 @@ const liste = (datei, suche) => JSON.stringify([{ name: 'm', datei, suche, erset
 const LISTEN = { 'tools/mutationen/x.json': liste('a.ts', 'zwei'), 'tools/mutationen/y.json': liste('a.ts', 'verschwunden'), 'tools/mutationen/z.json': liste('b.ts', 'drei') }
 const DATEIEN = { 'a.ts': 'eins zwei\n', 'b.ts': 'drei vier\n' }
 const kennung = (pfad) => `blob-${pfad.split('/').pop()}`
+/** Echte Git-Kennung des Inhalts (für Fälle, in denen die Platte die Liste liefern darf). */
+const echteKennung = (pfad, listen) => blobKennung(listen[pfad])
 
 /** Ersatz-gh über den Test-Merge `o.merge` (Standard TESTMERGE) auf Elternteil `o.eltern` (Standard BASIS); `aufrufe` sammelt jeden Aufruf. */
 function ghAttrappe(o = {}) {
@@ -44,10 +49,16 @@ function ghAttrappe(o = {}) {
     if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${R}`)) {
       // das Verzeichnis enthält auch Nicht-Listen (ein Unterordner, eine Markdown-Datei): sie dürfen nie als Liste gelesen werden
       const beiwerk = [{ type: 'dir', name: 'unter', path: 'tools/mutationen/unter', sha: 'blob-unter' }, { type: 'dir', name: 'ordner.json', path: 'tools/mutationen/ordner.json', sha: 'blob-ordner.json' }, { type: 'file', name: 'notiz.md', path: 'tools/mutationen/notiz.md', sha: 'blob-notiz.md' }]
-      return JSON.stringify([...beiwerk, ...Object.keys(o.listen ?? LISTEN).map((pfad) => ({ type: 'file', name: pfad.split('/').pop(), path: pfad, sha: kennung(pfad) }))])
+      const listen = o.listen ?? LISTEN
+      return JSON.stringify([...beiwerk, ...Object.keys(listen).map((pfad) => ({ type: 'file', name: pfad.split('/').pop(), path: pfad, sha: o.echt ? echteKennung(pfad, listen) : kennung(pfad) }))])
     }
-    const blob = /^api repos\/o\/r\/git\/blobs\/(blob-\S+) /.exec(s)
-    if (blob) return (o.listen ?? LISTEN)[`tools/mutationen/${blob[1].slice(5)}`]
+    const blob = /^api repos\/o\/r\/git\/blobs\/(\S+) /.exec(s)
+    if (blob) {
+      const listen = o.listen ?? LISTEN
+      const pfad = Object.keys(listen).find((p) => (o.echt ? echteKennung(p, listen) : kennung(p)) === blob[1])
+      if (pfad === undefined) throw new Error(`HTTP 404: Not Found (Blob ${blob[1]})`)
+      return listen[pfad]
+    }
     if (s === `api repos/o/r/compare/${K}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [], ...(o.ohneVorfahr ? {} : { merge_base_commit: { sha: VORFAHR } }) })
     const vorfahr = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${VORFAHR} `).exec(s)
     if (vorfahr) {
@@ -283,6 +294,51 @@ const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWE
   const r1 = w.ankerRot(pr)
   const r2 = w.ankerRot(pr)
   pruefe('echteWelt.ankerRot: Befund wie das Modul, der Blob-Speicher gilt für die ganze Welt (Lauf)', r1.fehler.length === 1 && r2.fehler.length === 1 && zaehle(aufrufe, /git\/blobs\//) === 3, aufrufe.join(' | '))
+}
+
+// --- Kaltstart (N-331): Listen mit gleicher Blob-Kennung kommen von der Platte, nur der Rest über die Schnittstelle ----------
+pruefe('blobKennung: Werte von git hash-object („hallo“, leer, Umlaute zählen als Bytes)', blobKennung('hallo\n') === '4cf5aa5f9a644263dbe3d6e78bcbef45487a802c' && blobKennung('') === 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391' && blobKennung('Grüße\n') === '05bb5b40eaf6cd35f14fb829a0a85d61c8875418')
+{
+  const wurzel = mkdtempSync(join(fileURLToPath(new URL('..', import.meta.url)), 'n331-test-'))
+  try {
+    mkdirSync(join(wurzel, 'tools/mutationen'), { recursive: true })
+    writeFileSync(join(wurzel, 'tools/mutationen/x.json'), LISTEN['tools/mutationen/x.json'])
+    const f = `${wurzel}/`
+    const k = echteKennung('tools/mutationen/x.json', LISTEN)
+    pruefe('lokalLesen: gleiche Kennung = Text der Platte', lokalLesen('tools/mutationen/x.json', k, f) === LISTEN['tools/mutationen/x.json'])
+    pruefe('lokalLesen: andere Kennung (Platte hat einen anderen Stand) = null', lokalLesen('tools/mutationen/x.json', 'e'.repeat(40), f) === null)
+    pruefe('lokalLesen: Datei fehlt auf der Platte = null', lokalLesen('tools/mutationen/fehlt.json', k, f) === null)
+    // Ende zu Ende mit echten Kennungen: x.json und z.json auf der Platte (gleicher Stand), y.json mit altem Inhalt (anderer Stand)
+    writeFileSync(join(wurzel, 'tools/mutationen/z.json'), LISTEN['tools/mutationen/z.json'])
+    writeFileSync(join(wurzel, 'tools/mutationen/y.json'), liste('a.ts', 'uralt'))
+    const lokal = (p, kn) => lokalLesen(p, kn, f)
+    const ohne = ghAttrappe({ echt: true })
+    const mit = ghAttrappe({ echt: true })
+    const rOhne = ankerRotAmTestMerge(ohne.gh, 'o/r', pr, new Map(), () => null)
+    const rMit = ankerRotAmTestMerge(mit.gh, 'o/r', pr, new Map(), lokal)
+    pruefe('Kaltstart: ohne Platte drei Blob-Abrufe, mit Platte einer (nur y.json, dessen Stand abweicht)', zaehle(ohne.aufrufe, /git\/blobs\//) === 3 && zaehle(mit.aufrufe, /git\/blobs\//) === 1, `${zaehle(ohne.aufrufe, /git\/blobs\//)} / ${zaehle(mit.aufrufe, /git\/blobs\//)}`)
+    pruefe('Kaltstart: gleiches Ergebnis mit und ohne Platte, y.json zählt mit dem Stand der Schnittstelle (Anker „verschwunden“ tot), nicht mit dem der Platte', JSON.stringify(rMit) === JSON.stringify(rOhne) && rMit.fehler.length === 1 && rMit.fehler[0].includes('y.json') && rMit.fehler[0].includes('nicht gefunden'), JSON.stringify(rMit))
+    const alles = ghAttrappe({ echt: true })
+    writeFileSync(join(wurzel, 'tools/mutationen/y.json'), LISTEN['tools/mutationen/y.json'])
+    const rAlles = ankerRotAmTestMerge(alles.gh, 'o/r', pr, new Map(), lokal)
+    pruefe('Kaltstart: stimmen alle Listen, kein einziger Blob-Abruf und derselbe Befund', zaehle(alles.aufrufe, /git\/blobs\//) === 0 && JSON.stringify(rAlles) === JSON.stringify(rOhne), String(zaehle(alles.aufrufe, /git\/blobs\//)))
+    // Standard ohne `lokal`: der Checkout, in dem das Modul liegt (hier eine echte Liste dieses Repos, dessen Stand die Platte hat)
+    const echtPfad = 'tools/mutationen/nacht-merger-zeit.json'
+    const echtText = readFileSync(new URL(`../${echtPfad}`, import.meta.url), 'utf8')
+    const standard = ghAttrappe({ echt: true, listen: { [echtPfad]: echtText } })
+    ankerRotAmTestMerge(standard.gh, 'o/r', pr)
+    pruefe('Standard: ohne Angabe liest das Modul die Listen vom eigenen Checkout (kein Blob-Abruf für eine Liste, die dort gleich ist)', zaehle(standard.aufrufe, /git\/blobs\//) === 0, standard.aufrufe.join(' | '))
+    // Überlagerung (Basis bewegt): derselbe Weg
+    const bew = ghAttrappe({ ...BEWEGT, echt: true, vergleich: [], dateienKopf: TOT_ZWEI })
+    const rBew = ankerRotAmTestMerge(bew.gh, 'o/r', pr, new Map(), lokal)
+    pruefe('Kaltstart bei bewegter Basis: ebenfalls ohne Blob-Abruf, zwei tote Anker', zaehle(bew.aufrufe, /git\/blobs\//) === 0 && rBew.fehler.length === 2, JSON.stringify(rBew))
+    // Liste, die der PR selbst ändert: nie von der Platte (die Platte kennt den PR nicht), sondern vom Kopf
+    const eigene = ghAttrappe({ ...BEWEGT, echt: true, vergleich: [], dateienKopf: { 'tools/mutationen/y.json': liste('a.ts', 'eins'), 'a.ts': 'eins zwei\n' } })
+    const rEigene = ankerRotAmTestMerge(eigene.gh, 'o/r', { ...pr, pfade: ['tools/mutationen/y.json'] }, new Map(), lokal)
+    pruefe('Liste des PR kommt vom Kopf, nicht von der Platte: y.json des PR (Anker „eins“) ist lebendig, kein Befund', rEigene.unklar === null && rEigene.fehler.length === 0 && zaehle(eigene.aufrufe, /contents\/tools\/mutationen\/y\.json\?ref=a1b2c3d4/) === 1, JSON.stringify(rEigene))
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
 }
 
 if (fehler > 0) {

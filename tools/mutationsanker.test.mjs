@@ -158,6 +158,8 @@ try {
   }
   const negativ = lauf('--schieben', 'a.ts', '1', '-1')
   pruefe('--schieben nimmt drei Werte, auch -1: kein unbekanntes Flag', negativ.status === 0 && !negativ.stderr.includes('unbekannt'))
+  const strich = lauf('--schieben', '-a.ts', '1', '2')
+  pruefe('--schieben überspringt drei Werte: ein Ziel mit Strich vorn ist kein unbekanntes Flag', strich.status === 0 && !strich.stderr.includes('unbekannt'))
   const falsch = lauf('--schieben', 'a.ts', 'x', '2', '--mit-neuen')
   pruefe('--schieben mit falschem <ab>: Exit 2, Aufrufzeile nennt --mit-neuen', falsch.status === 2 && falsch.stderr.includes('Aufruf: node tools/mutationsanker.mjs --schieben <datei> <ab-zeile> <n> [--mit-neuen]'))
 } finally {

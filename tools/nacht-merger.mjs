@@ -558,6 +558,14 @@ export const erwartetLangsam = (pr) => Number.isInteger(pr.hinterZug) && pr.hint
  * `erste` wird ein absehbar langsamer PR (`erwartetLangsam`) nur gelesen und zurückgestellt. Rückgabe 'fehler' (Merge scheiterte, der Lauf endet), 'spaeter' oder null.
  */
 function bearbeite(welt, z, e, zugHoechstens, erste) {
+  const r = bearbeiteEinzeln(welt, z, e, zugHoechstens, erste)
+  // `fertig`: der PR hat in diesem Lauf sein Urteil bekommen (Zeile oder Merge); nur ein zurückgestellter (`spaeter`) noch nicht
+  if (r !== 'spaeter') e.fertig = true
+  return r
+}
+
+/** Der Rumpf von `bearbeite`. */
+function bearbeiteEinzeln(welt, z, e, zugHoechstens, erste) {
   const riegel = mergeRiegel(e.vor, z.hoechstens, zugHoechstens)
   if (z.gemergt.length >= riegel) {
     // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
@@ -596,6 +604,17 @@ function mergeRunde(welt, z, liste, zugHoechstens, spaeter) {
 }
 
 /**
+ * Endete der Lauf an einem gescheiterten Merge (`mergeRunde` bricht ab), blieben die übrigen PRs ohne jede Zeile (stiller Ausstieg, N-329): jeder, der kein
+ * Urteil bekam (`fertig`), steht jetzt mit Grund im Protokoll und zählt als technisch unentschieden.
+ */
+function ungeprueftMelden(welt, z, erste) {
+  for (const e of erste.filter((x) => x.fertig !== true)) {
+    welt.zeile(`ÜBERSPRUNGEN #${e.vor.nummer}: Lauf nach gescheitertem Merge beendet, nicht geprüft, kommt im nächsten Lauf dran`)
+    z.unentschieden.push(`#${e.vor.nummer}`)
+  }
+}
+
+/**
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
  *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
@@ -622,6 +641,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   const spaeter = []
   const erste = reihenfolge(vorKandidaten, z.bestandRot).map((vor) => ({ vor }))
   if (mergeRunde(welt, z, erste, zugHoechstens, spaeter) || mergeRunde(welt, z, spaeter, zugHoechstens, null)) fehler += 1
+  ungeprueftMelden(welt, z, erste)
   const { kandidaten, ungeprueft } = z
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
   const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG

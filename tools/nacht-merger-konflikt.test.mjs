@@ -76,7 +76,8 @@ function welt(prs, o = {}) {
     mergeStatus: () => 'CLEAN',
     nachziehen: (n, kopf) => {
       log.aufrufe.push(`nachziehen ${n} ${kopf}`)
-      return NEU
+      if (o.nachziehenWirft?.includes(n)) throw new Error('HTTP 500: Server\nZweite Zeile')
+      return o.nachziehenNull?.includes(n) ? null : NEU
     },
     ankerRot: () => ({ unklar: null, fehler: [] }),
     bauCommittet: () => false,
@@ -140,6 +141,31 @@ const KONFLIKT = { art: 'konflikt', dateien: ['web/src/a.ts'] }
   const w = welt([pr(12), pr(13), pr(14)])
   lauf(w)
   pruefe('Nachzug nach Merge: genau einer (13), 14 wartet', w.log.aufrufe.filter((a) => a.startsWith('nachziehen')).join() === `nachziehen 13 ${KOPF}` && w.log.zeilen.some((z) => z.startsWith('ÜBERSPRUNGEN #14:') && z.endsWith('(#13)')), w.log)
+}
+
+// --- Nachzug-Platz (N-309): ein abgewiesener update-branch (Rückgabe null) belegt den Platz je Lauf nicht ---------------------------
+{
+  const hinten = (n) => pr(n, { hinterZug: 2, zugUeberschneidung: ['tools/a.mjs'] })
+  const aufrufeNachziehen = (w) => w.log.aufrufe.filter((a) => a.startsWith('nachziehen')).join()
+  const platzZeilen = (w) => w.log.zeilen.filter((z) => z.includes('Nachzug je Lauf nur für'))
+  // #13 abgewiesen: der Platz geht an #14 (vorher: #14 bekam „Nachzug je Lauf nur für ... (#13)“)
+  const w = welt([hinten(13), hinten(14), hinten(15)], { nachziehenNull: [13] })
+  lauf(w)
+  pruefe('Platz: #13 abgewiesen (null) -> #14 wird nachgezogen', aufrufeNachziehen(w) === `nachziehen 13 ${KOPF},nachziehen 14 ${KOPF}`, w.log.aufrufe)
+  pruefe('Platz: #13 meldet die Abweisung, #14 NACHGEZOGEN', w.log.zeilen.some((z) => z.startsWith('ÜBERSPRUNGEN #13:') && z.includes('update-branch abgewiesen')) && w.log.zeilen.some((z) => z.startsWith('NACHGEZOGEN #14:')), w.log.zeilen)
+  pruefe('Platz: #15 wartet auf den Platz von #14, nicht von #13', platzZeilen(w).length === 1 && platzZeilen(w)[0].startsWith('ÜBERSPRUNGEN #15:') && platzZeilen(w)[0].endsWith('(#14)'), w.log.zeilen)
+  // beide abgewiesen: beide versucht, kein Nachzug, kein Platz vergeben
+  const zwei = welt([hinten(23), hinten(24)], { nachziehenNull: [23, 24] })
+  lauf(zwei)
+  pruefe('Platz: beide abgewiesen -> beide versucht, keine Platzzeile, kein NACHGEZOGEN', aufrufeNachziehen(zwei) === `nachziehen 23 ${KOPF},nachziehen 24 ${KOPF}` && platzZeilen(zwei).length === 0 && !zwei.log.zeilen.some((z) => z.startsWith('NACHGEZOGEN')), zwei.log)
+  // Gegenprobe: ein Fehler beim Nachziehen belegt den Platz weiter (Riegel), der zweite wartet
+  const fehl = welt([hinten(33), hinten(34)], { nachziehenWirft: [33] })
+  lauf(fehl)
+  pruefe('Platz: Fehler beim Nachziehen belegt den Platz weiter, #34 nicht versucht', aufrufeNachziehen(fehl) === `nachziehen 33 ${KOPF}` && platzZeilen(fehl).length === 1 && platzZeilen(fehl)[0].endsWith('(#33)'), fehl.log)
+  // Gegenprobe: gelungener Nachzug belegt den Platz, der zweite wartet
+  const ok = welt([hinten(43), hinten(44)])
+  lauf(ok)
+  pruefe('Platz: gelungener Nachzug belegt den Platz, #44 nicht versucht', aufrufeNachziehen(ok) === `nachziehen 43 ${KOPF}` && platzZeilen(ok).length === 1 && platzZeilen(ok)[0].endsWith('(#43)'), ok.log)
 }
 
 // --- (3) Konflikt-Alarm --------------------------------------------------------------------------------------------------------------

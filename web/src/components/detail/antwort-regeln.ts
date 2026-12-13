@@ -2,7 +2,7 @@
  * **Zwei Regeln für den Antwort-Kasten** — ausgelagert, weil `berechneAntwort`
  * die Längengrenze reißt (`tools/umfang-pruefen.mjs`).
  */
-import { anzeigeFolge, istErschienen, istKatalogstartOhneUhrzeit, releaseStatus } from '@shared/logic.ts'
+import { anzeigeFolge, istErschienen, istKatalogstartOhneUhrzeit, releaseStatus, zaehltAlsDa } from '@shared/logic.ts'
 import { formatDate, todayIso, weekdayName } from '@shared/time.ts'
 import type { Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
 import { erstausgabeVorDisc } from '../../lib/erste-disc.ts'
@@ -21,7 +21,7 @@ export function zaehleErschienen(events: ReleaseEvent[], jetzt: Date = new Date(
   const nummern = new Set<number>()
   let ohneNummer = 0
   for (const e of events) {
-    if (!istErschienen(e, jetzt)) continue
+    if (!zaehltAlsDa(e, jetzt)) continue
     if (e.episode != null) nummern.add(e.episode)
     else ohneNummer += e.episodeCount ?? 1
   }

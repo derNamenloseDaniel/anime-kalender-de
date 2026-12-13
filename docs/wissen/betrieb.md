@@ -2997,6 +2997,7 @@ Anlass: Quelle 6 der Nacht 10./11.12.2026 (Analyse N-107, Auftrag B, Aufgabe N-1
 | `pipeline/check-tbt-drift.ts` | docs | liest die feste Lighthouse-Tabelle unter `docs/wissen` |
 | `tools/zugangs-waechter.test.mjs` | docs | zählt die Befunde in dieser Datei gegen das Zugangsregister |
 | `tools/pr-nur-doku-inventar.test.mjs` | docs | der Wächter dieser Weiche liest diesen Abschnitt |
+| `tools/pr-kettenlog-budget.test.mjs` | skills | liest die Start-Budget-Regel des Prüfers aus dem Blatt `pruefer-klassen-1` im Wissensbaum |
 | `tools/check-patchnotes-pflicht.mjs` | patchnotes | Patch-Notes-Pflicht: neue Datei oder begründete „keine“-Zeile |
 | `pipeline/check-patchnotes.ts` | patchnotes | Pflichtfelder, Titel, Länge und Auslieferung der Einträge |
 | `pipeline/check-patchnotes-stempel.ts` | patchnotes | Stempel „überarbeitet bis“ gegen die echten Einträge |

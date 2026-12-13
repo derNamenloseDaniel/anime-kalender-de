@@ -277,12 +277,49 @@ export function probeNummer(nachricht) {
 /** Rote Prüfung der ersten Probe aus der Nachricht der zweiten, sonst ''. */
 export const ersteProbeRot = (nachricht) => String(nachricht ?? '').split('\n')[0].split(PROBE_ROT)[1] ?? ''
 
-/** Rote Prüfungen als Lesetext je Job: `Job (Testdatei, …)`, die Testdateien aus der Fehlermeldung (bis zu drei, sonst nur der Job). */
-export function rotePruefungen(jobs) {
+const TESTDATEI = /[\w.-]+\.test\.(?:m?js|tsx?)/g
+const testdateien = (text) => String(text).match(TESTDATEI) ?? []
+const ZEITSTEMPEL = /^\d{4}-\d\d-\d\dT[\d:.]+Z ?/
+const ROTE_ZEILE = /^\s*(?:FEHL|not ok|✖|✗)\s+(?:\d+ - )?(.*)$/
+
+/**
+ * Testdateien einer roten Zeile (FEHL, not ok, ✖, ✗): steht eine in der Zeile selbst, diese; sonst nennt die letzte Befehlszeile davor („> tsx tools/x.test.ts“)
+ * genau eine, diese; sonst sucht `findeDatei(Text)` die Datei mit dem Text der Zeile, bei einer &&-Kette nur unter deren Dateien. Nichts gefunden → [].
+ * Fall 13.12.2026: npm druckt die ganze Kette check:worker in eine Zeile, die FEHL-Zeile selbst nennt keine Datei.
+ */
+function dateienDerRotenZeile(text, befehl, findeDatei) {
+  const inZeile = testdateien(text)
+  if (inZeile.length) return inZeile
+  const kette = testdateien(befehl)
+  if (kette.length === 1) return kette
+  const gefunden = (findeDatei(text) ?? []).map((d) => d.split('/').pop()).filter((d) => kette.length === 0 || kette.includes(d))
+  return gefunden.length <= 3 ? gefunden : []
+}
+
+/** Rote Prüfungen als Lesetext je Job: `Job (Testdatei, …)`. Vorrang hat die Datei der roten Zeile (dateienDerRotenZeile), sonst die ersten Testdateien der Meldung (bis zu drei). */
+export function rotePruefungen(jobs, findeDatei = () => []) {
   return jobs.map((j) => {
-    const dateien = [...new Set(String(j.meldung ?? '').match(/[\w.-]+\.test\.m?js/g) ?? [])].slice(0, 3)
+    const meldung = String(j.meldung ?? '')
+    let befehl = ''
+    const rot = []
+    for (const zeile of meldung.split('\n').map((z) => z.replace(ZEITSTEMPEL, ''))) {
+      if (zeile.startsWith('> ')) befehl = zeile
+      const m = ROTE_ZEILE.exec(zeile)
+      if (m) rot.push(...dateienDerRotenZeile(m[1].trim(), befehl, findeDatei))
+    }
+    const dateien = [...new Set(rot.length ? rot : testdateien(meldung))].slice(0, 3)
     return dateien.length ? `${j.name} (${dateien.join(', ')})` : j.name
   })
+}
+
+/**
+ * Antwort auf eine rote Fahrt nach der Schuldsuche (E163, 13.12.2026): ein eindeutiger PR → 'herausnehmen'; sonst im ersten Versuch des Kettenlaufs 'wiederholen'
+ * (roter Job einmal neu, ein Zufallsrot hält den Zug nicht an), danach oder bei unlesbarem Versuch 'halt'. `versuch`: run_attempt des roten Fahrt-Kettenlaufs.
+ */
+export function rotReaktion({ urteil, versuch }) {
+  if (urteil.art === 'pr') return { art: 'herausnehmen' }
+  if (versuch === 1) return { art: 'wiederholen' }
+  return { art: 'halt', grund: Number.isInteger(versuch) && versuch > 1 ? 'auch nach Wiederholung rot' : null }
 }
 
 /** Basisstand für die Grenzen der Ratschen: der Zug vor dem Hereinholen von main (erster Elternteil des Merge-Commits), sonst main selbst. */

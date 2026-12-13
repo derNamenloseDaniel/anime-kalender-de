@@ -4,6 +4,7 @@
  * Kreislauf: Fahrt rot → Schuldsuche → Revert → nächste Fahrt, mit einem Orakel statt echter Ketten.
  */
 import { DATEN_APP_DATEIEN, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, DATEN_APP_ORDNER, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, istDatenAppPfad, ketteArt, zugStandGeprueft, ratschenZustand, ffEntscheidung, halbierungVersuch, halbierungWeiter, ratschenFall, ratschenMeldung, revertPlan, schuldsuche, sperrGruende, verdaechtige, zugEintraege, zugPlan, zurueckholen } from './zug.mjs'
+import * as Z from './zug.mjs'
 import { logJobs, trocken } from './zug-trocken.mjs'
 import { standardTrotzCoverMaengel } from '../pipeline/lib/plakat-vorschau-wache.ts'
 import { coverVorschauBestandMangel } from '../pipeline/lib/cover-vorschau-bestand.ts'
@@ -335,6 +336,45 @@ pruefe('erste Probe grün → schuldsuche, Nummer unlesbar → altes Urteil', fa
 pruefe('probeNachricht ↔ probeNummer ↔ ersteProbeRot', probeNachricht(1) === 'Probe 1: main allein (Sammelzug)' && probeNummer(probeNachricht(1)) === 1 && probeNummer(probeNachricht(2, ['A (a.test.mjs)', 'B'])) === 2 && ersteProbeRot(probeNachricht(2, ['A (a.test.mjs)', 'B'])) === 'A (a.test.mjs), B' && ersteProbeRot(probeNachricht(1)) === '' && probeNummer('Probe: main allein (Sammelzug)') === undefined && probeNummer(null) === undefined)
 const ROT2 = rotePruefungen([{ name: 'Kette – Logik 1', meldung: 'x tools/leistung-messen.test.mjs y\nnochmal leistung-messen.test.mjs und tools/zug.test.mjs' }, { name: 'Kette – Bau', meldung: 'FEHL ohne Datei' }])
 pruefe('rotePruefungen: Job mit Testdateien (einmalig), Job ohne Datei nur Name', gleich(ROT2, ['Kette – Logik 1 (leistung-messen.test.mjs, zug.test.mjs)', 'Kette – Bau']), ROT2)
+
+console.log('rotePruefungen: die Datei der roten Zeile (E163, Fahrt 13.12.2026 06:00Z, Lauf 49074608721)')
+// Form wie der echte Job-Log: npm druckt die ganze &&-Kette in eine Zeile, danach nur noch ok-/FEHL-Zeilen ohne Dateinamen.
+const zeit = (t) => `Kette – Typen und Worker\tRun npm run check:worker\t2026-12-13T06:03:53.5647155Z ${t}`
+const KETTE_ZEILE = '> tsc --noEmit -p worker/tsconfig.json && tsx tools/worker-stapel.test.ts && tsx tools/worker-tagesdeckel.test.ts && tsx tools/worker-wecker.test.ts && node tools/stand-ablage.test.mjs'
+const FEHL_TEXT = 'Fortsetzungsseite (nach > 0): auch ohne COUNT(*) (der Bau setzt über `weiter` fort)'
+const FALL_LOG = logJobs([
+  zeit('> anime-kalender-de@0.2.0 check:worker'),
+  zeit(KETTE_ZEILE),
+  ...Array.from({ length: 40 }, (_, i) => zeit(`  ok   Prüfung ${i}`)),
+  zeit(`  FEHL ${FEHL_TEXT}`),
+  zeit('Lesezeilen: /lauf wird 120 Sekunden gehalten'),
+  zeit('  ok   erster Aufruf liest die Läufe (45 Abfragen)'),
+  zeit('1 Prüfung(en) fehlgeschlagen.'),
+  zeit('##[error]Process completed with exit code 1.'),
+].join('\n'))
+const gesucht = []
+const finde = (text) => {
+  gesucht.push(text)
+  return text === FEHL_TEXT ? ['tools/worker-tagesdeckel.test.ts'] : []
+}
+const FALL = rotePruefungen(FALL_LOG, finde)
+pruefe('Fall 13.12.: nennt worker-tagesdeckel.test.ts (Text der FEHL-Zeile), nicht stand-ablage.test.mjs aus der Kettenzeile', gleich(FALL, ['Kette – Typen und Worker (worker-tagesdeckel.test.ts)']), FALL)
+pruefe('… gesucht wird genau der Text hinter FEHL', gleich(gesucht, [FEHL_TEXT]), gesucht)
+const FALSCH = rotePruefungen(FALL_LOG, () => ['tools/anderswo.test.ts'])
+pruefe('Fundstelle außerhalb der Kettenzeile zählt nicht → alte Heuristik (jetzt mit .ts)', gleich(FALSCH, ['Kette – Typen und Worker (worker-stapel.test.ts, worker-tagesdeckel.test.ts, worker-wecker.test.ts)']), FALSCH)
+const EINZELN = rotePruefungen(logJobs([zeit('> tsx tools/a.test.ts'), zeit('  ok   x'), zeit('> tsx tools/b.test.tsx'), zeit('  ✖ y kaputt'), zeit('> node tools/c.test.mjs')].join('\n')))
+pruefe('ein Befehl unmittelbar davor („> tsx tools/b.test.tsx“) → diese Datei, ohne Suche', gleich(EINZELN, ['Kette – Typen und Worker (b.test.tsx)']), EINZELN)
+const IN_ZEILE = rotePruefungen([{ name: 'J', meldung: 'erwähnt tools/x.test.mjs\nnot ok 3 - tools/y.test.ts: zu langsam\n✗ tools/z.test.mjs bricht' }])
+pruefe('Datei in der roten Zeile selbst (not ok, ✗) → nur diese, in Reihenfolge', gleich(IN_ZEILE, ['J (y.test.ts, z.test.mjs)']), IN_ZEILE)
+const ALT_TS = rotePruefungen([{ name: 'J', meldung: 'Fehler in tools/q.test.ts und web/src/r.test.tsx' }])
+pruefe('ohne rote Zeile: alte Heuristik, jetzt auch .test.ts/.test.tsx', gleich(ALT_TS, ['J (q.test.ts, r.test.tsx)']), ALT_TS)
+
+console.log('Rote Fahrt ohne eindeutigen PR: einmal wiederholen je Fahrt-Kopf (E163)')
+const reaktion = Z.rotReaktion ?? (() => ({}))
+pruefe('Schuldsuche nennt einen PR → herausnehmen, auch im ersten Versuch', reaktion({ urteil: { art: 'pr', nr: 5 }, versuch: 1 }).art === 'herausnehmen' && reaktion({ urteil: { art: 'pr', nr: 5 }, versuch: 2 }).art === 'herausnehmen')
+for (const art of ['main', 'ratsche', 'halbieren', 'unklar']) pruefe(`ohne eindeutigen PR (${art}), erster Versuch → wiederholen`, reaktion({ urteil: { art }, versuch: 1 }).art === 'wiederholen')
+pruefe('zweiter Versuch rot → halt (ein dritter nie)', reaktion({ urteil: { art: 'main' }, versuch: 2 }).art === 'halt' && reaktion({ urteil: { art: 'main' }, versuch: 3 }).art === 'halt')
+pruefe('Versuch unlesbar → halt wie bisher', reaktion({ urteil: { art: 'main' }, versuch: undefined }).art === 'halt' && reaktion({ urteil: { art: 'main' }, versuch: '1' }).art === 'halt' && reaktion({ urteil: { art: 'main' }, versuch: 0 }).art === 'halt')
 const RLOG = fahrtLog({ kopf: 'abcdef0123', kette: 'rot', schritt: fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: 2 }), rot: ['erste Probe: A (x.test.mjs)', 'zweite: B'] })
 pruefe('fahrtLog: Roter Check und Ausreißer-Zeile', RLOG[1] === 'Roter Check: erste Probe: A (x.test.mjs); zweite: B' && /^Ausreißer: /.test(RLOG[2]), RLOG)
 pruefe('basisRef: Merge-Commit → Zug vor main, sonst main', basisRef(2) === 'origin/zug-fahrt^1' && basisRef(1) === 'origin/main')

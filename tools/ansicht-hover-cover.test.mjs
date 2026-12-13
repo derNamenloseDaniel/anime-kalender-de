@@ -9,10 +9,13 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 import { sperreNetz } from './netz-sperre.mjs'
-import { VERSUCHE, ersterGelungenerAsync } from './zeit-wiederholung.mjs'
+import { VERSUCHE, ersterGelungenerAsync, schlafeAsync } from './zeit-wiederholung.mjs'
 import { VERGLEICHS_WORKER, bereinigteDauer, messeVorschau, hoverCoverAbweichungen } from './ansicht-hover-cover.mjs'
 
 const FRIST = 150
+// Pause zwischen den Versuchen wie in filter-tempo und handy-tempo (N-324, 3000 ms): eine Lastspitze der Kette dauert Sekunden und
+// träfe sonst alle Versuche; im Normalfall (erster Versuch gut) kostet die Pause nichts, bei Rot höchstens 2 x 3 s je Fall.
+const PAUSE_MS = 3000
 
 // Reine Funktion mit festen Werten.
 assert.equal(bereinigteDauer(700, 550), 150)
@@ -51,10 +54,22 @@ assert.equal(urteil({ nach: 90, verspaetung: 0 }).length, 1, 'zu früh bleibt ro
 /** Fehlerliste aus Paaren [Bedingung gilt, Text]. */
 const verletzt = (...paare) => paare.filter(([gilt]) => !gilt).map(([, text]) => text)
 /** Misst bis zu VERSUCHE-mal und verlangt am Ende, dass der gewählte Versuch keine Bedingung verletzt. */
-async function gemessen(messe, fehler) {
-  const { ergebnis, alle } = await ersterGelungenerAsync(messe, fehler)
+async function gemessen(messe, fehler, schlafe = schlafeAsync) {
+  const { ergebnis, alle } = await ersterGelungenerAsync(messe, fehler, VERSUCHE, PAUSE_MS, schlafe)
   assert.deepEqual(fehler(ergebnis), [], `${alle.length} Versuche, letzter: ${JSON.stringify(ergebnis)}`)
   return ergebnis
+}
+
+// Pause des echten Aufrufers (Attrappe als Schläfer): nach einem Fehlversuch genau eine Pause von PAUSE_MS, bei gutem ersten Versuch keine.
+{
+  const pausen = []
+  const attrappe = async (ms) => { pausen.push(ms) }
+  const folge = [{ nach: 700 }, { nach: 150 }]
+  await gemessen(async (nr) => folge[nr], (m) => verletzt([m.nach <= 600, 'zu spät']), attrappe)
+  assert.deepEqual(pausen, [3000], 'eine Pause von 3000 ms zwischen Fehlversuch und Wiederholung')
+  pausen.length = 0
+  await gemessen(async () => ({ nach: 150 }), (m) => verletzt([m.nach <= 600, 'zu spät']), attrappe)
+  assert.deepEqual(pausen, [], 'keine Pause im Normalfall')
 }
 
 /** Worker-Quelle mit simulierter Läuferlast: der Worker rechnet nach dem Eintreffen `ms` ms, bevor er seinen Timer stellt. */

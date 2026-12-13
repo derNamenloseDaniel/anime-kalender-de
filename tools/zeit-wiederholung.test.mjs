@@ -83,4 +83,47 @@ fa = folgeAsync([101, 90])
 assert.equal((await ersterGelungenerAsync(fa.messe, fehlerGrenze, 1)).gelungen, false)
 assert.equal(fa.aufrufe, 1)
 
-console.log('zeit-wiederholung.test: ok (Normalfall, Rauschen 1x/2x, +30 % rot, Grenze 100/101, Versuchszahl, asynchrone Fassung)')
+// Pause: nur nach einem Misserfolg, vor dem nächsten Versuch (n Versuche, höchstens n - 1 Pausen), nie vor dem ersten.
+const pausenSync = []
+const schlafeSync = (ms) => pausenSync.push(ms)
+const pausenAsync = []
+const schlafeAttrappe = async (ms) => { pausenAsync.push(ms) }
+const reihenfolge = []
+const messeProtokoll = (werte) => (nr) => (reihenfolge.push(`messe${nr}`), werte[nr])
+
+// Erfolg im 1. Versuch: keine Pause.
+ersterGelungener(folge([90]).messe, ok, 3, 500, schlafeSync)
+await ersterGelungenerAsync(folgeAsync([90]).messe, fehlerGrenze, 3, 500, schlafeAttrappe)
+assert.deepEqual([pausenSync, pausenAsync], [[], []])
+
+// Erfolg im 2. Versuch: genau eine Pause.
+ersterGelungener(folge([101, 90]).messe, ok, 3, 500, schlafeSync)
+await ersterGelungenerAsync(folgeAsync([101, 90]).messe, fehlerGrenze, 3, 500, schlafeAttrappe)
+assert.deepEqual([pausenSync, pausenAsync], [[500], [500]])
+
+// Alle 3 scheitern: zwei Pausen (zwischen den Versuchen), keine nach dem letzten.
+pausenSync.length = 0
+pausenAsync.length = 0
+ersterGelungener(folge([101]).messe, ok, 3, 500, schlafeSync)
+await ersterGelungenerAsync(folgeAsync([101]).messe, fehlerGrenze, 3, 500, schlafeAttrappe)
+assert.deepEqual([pausenSync, pausenAsync], [[500, 500], [500, 500]])
+
+// Ohne pauseMs (Vorgabe 0) wird nie geschlafen.
+pausenSync.length = 0
+pausenAsync.length = 0
+ersterGelungener(folge([101]).messe, ok, 3, 0, schlafeSync)
+await ersterGelungenerAsync(folgeAsync([101]).messe, fehlerGrenze, 3, 0, schlafeAttrappe)
+assert.deepEqual([pausenSync, pausenAsync], [[], []])
+
+// Reihenfolge: Pause liegt zwischen den Messungen, die asynchrone Pause wird abgewartet, bevor weiter gemessen wird.
+const ablaufAsync = []
+await ersterGelungenerAsync(
+  async (nr) => (ablaufAsync.push(`messe${nr}`), [101, 90][nr]),
+  fehlerGrenze, 3, 500,
+  async (ms) => { await Promise.resolve(); await Promise.resolve(); ablaufAsync.push(`pause${ms}`) },
+)
+assert.deepEqual(ablaufAsync, ['messe0', 'pause500', 'messe1'])
+ersterGelungener(messeProtokoll([101, 90]), ok, 3, 500, (ms) => reihenfolge.push(`pause${ms}`))
+assert.deepEqual(reihenfolge, ['messe0', 'pause500', 'messe1'])
+
+console.log('zeit-wiederholung.test: ok (Normalfall, Rauschen 1x/2x, +30 % rot, Grenze 100/101, Versuchszahl, asynchrone Fassung, Pausen)')

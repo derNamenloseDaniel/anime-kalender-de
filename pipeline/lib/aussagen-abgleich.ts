@@ -130,8 +130,8 @@ export function alsAusserhalb<T extends Aussage & { zuordnung?: Zuordnung; offen
   return { ...rest, offen: { grund: `außerhalb des Umfangs: ${art}`, kandidaten: [] }, ausserhalb: art, bestand: { status: 'ohne-zuordnung' } }
 }
 
-/** Aussagen → Ergebnisse (Zuordnung oder Grund fürs Offenbleiben, dazu Abgleich mit dem Bestand). Ein Titel mit Ausschluss-Eintrag wird nie zugeordnet. */
-export function ergebnisseZu(aussagen: Aussage[], katalog: Katalog, titel: Map<number, AusgabeTitel>, releases: BestandRelease, ausschluss: Ausserhalb[] = []): Ergebnis[] {
+/** Aussagen → Ergebnisse (Zuordnung oder Grund fürs Offenbleiben, dazu Abgleich mit dem Bestand). Ein Titel mit Ausschluss-Eintrag wird nie zugeordnet. `ausschluss` ist Pflicht (kein Vorgabewert, N-332): jeder Aufrufer entscheidet, `[]` nur bewusst. */
+export function ergebnisseZu(aussagen: Aussage[], katalog: Katalog, titel: Map<number, AusgabeTitel>, releases: BestandRelease, ausschluss: Ausserhalb[]): Ergebnis[] {
   return aussagen.map((a): Ergebnis => {
     const aus = ausschlussFuer(a.titel, ausschluss)
     if (aus) return alsAusserhalb(a, aus.art)

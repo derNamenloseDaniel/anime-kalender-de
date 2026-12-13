@@ -39,7 +39,7 @@ const ausschluss: Ausserhalb[] = [
 
 // --- Fehlzuordnung: ohne Ausschluss das alte Verhalten, mit Ausschluss nie zugeordnet -----------------------------------------------------------
 const sonic = aussage('Sonic the Hedgehog')
-assert.equal(ergebnisseZu([sonic], katalog, titel, releases)[0]!.zuordnung?.anilistId, 2263, 'Fixture: ohne Ausschlussliste ordnet der Wortvergleich Sonic der OVA zu (der Fehler vom 12.12.2026)')
+assert.equal(ergebnisseZu([sonic], katalog, titel, releases, [])[0]!.zuordnung?.anilistId, 2263, 'Fixture: ohne Ausschlussliste ordnet der Wortvergleich Sonic der OVA zu (der Fehler vom 12.12.2026)')
 const [mit] = ergebnisseZu([sonic], katalog, titel, releases, ausschluss)
 assert.equal(mit!.zuordnung, undefined, 'Realfilm mit Ausschluss-Eintrag: keine Zuordnung')
 assert.equal(mit!.ausserhalb, 'Realfilm mit CG-Figur')
@@ -54,7 +54,7 @@ for (const t of ['Sonic the Hedgehog', 'Sonic the Hedgehog 2']) {
 }
 // Glied 2: derselbe Name, zwei gleichnamige Anime im Katalog (mehrdeutig): auch hier nie zugeordnet, nicht „einer der beiden“.
 const spiegel = aussage('Mirror Lake')
-assert.equal(ergebnisseZu([spiegel], katalog, titel, releases)[0]!.offen?.grund, '2 Titel mit diesem Namen', 'Fixture: mehrdeutig ohne Ausschluss bleibt offen')
+assert.equal(ergebnisseZu([spiegel], katalog, titel, releases, [])[0]!.offen?.grund, '2 Titel mit diesem Namen', 'Fixture: mehrdeutig ohne Ausschluss bleibt offen')
 const [spiegelMit] = ergebnisseZu([spiegel], katalog, titel, releases, ausschluss)
 assert.equal(spiegelMit!.zuordnung, undefined)
 assert.equal(spiegelMit!.ausserhalb, 'Realfilm')
@@ -71,7 +71,7 @@ const echt = ausserhalbVonHand()
 assert.ok(['Sonic the Hedgehog', 'Sonic the Hedgehog 2'].every((t) => ausschlussFuer(t, echt)?.sources.length), 'echte Liste: beide Sonic-Filme')
 
 // --- gespeicherte Vorschläge von der falschen Zuordnung lösen -------------------------------------------------------------------------------------
-const gespeichert = fuehreZusammen([], ergebnisseZu([sonic, aussage('Quiet Harbor'), aussage('Mirror Lake')], katalog, titel, releases), '2026-12-10').liste
+const gespeichert = fuehreZusammen([], ergebnisseZu([sonic, aussage('Quiet Harbor'), aussage('Mirror Lake')], katalog, titel, releases, []), '2026-12-10').liste
 assert.deepEqual(gespeichert.map((v) => v.ergebnis.zuordnung?.anilistId), [2263, 33, undefined], 'Fixture: Sonic steht mit der OVA im Protokoll')
 assert.equal(gespeichert[0]!.offenOderUnklar, true)
 const frisch = frischeAusschlussAuf(gespeichert, ausschluss)
@@ -88,7 +88,7 @@ assert.equal(frischeAusschlussAuf(gespeichert, [])[0], gespeichert[0], 'ohne Lis
 
 // --- Ablage: abgelegt zählt nicht mehr, offen bleibt -----------------------------------------------------------------------------------------------
 const zeile = (t: string, extra: Partial<Aussage> = {}): Vorschlag =>
-  fuehreZusammen([], ergebnisseZu([aussage(t, { zusatz: 'Staffel 2', ...extra })], katalog, titel, releases), '2026-12-10').liste[0]!
+  fuehreZusammen([], ergebnisseZu([aussage(t, { zusatz: 'Staffel 2', ...extra })], katalog, titel, releases, []), '2026-12-10').liste[0]!
 const [a1, a2, a3, a4] = [zeile('Nicht Im Katalog Eins'), zeile('Nicht Im Katalog Zwei'), zeile('Nicht Im Katalog Drei'), zeile('Nicht Im Katalog Vier')]
 assert.deepEqual([a1, a2, a3, a4].map((v) => v.offenOderUnklar), [true, true, true, true], 'Fixture: alle vier offen')
 const beleg = 'PR 1, Tabelle Nr. 1'

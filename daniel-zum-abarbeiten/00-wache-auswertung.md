@@ -1331,6 +1331,8 @@ wer die Ursache dann noch kennt, hat Glück. Deshalb diese Datei.
 
 **Was läuft komplett falsch?** Nichts am Code belegt. Kein Pull Request: Die Disc-Bereinigung ist gewollt, der RTL+-Ablauf folgt vermutlich der Quelle. Zu prüfen bleibt, ob der nächste Bestandsbau Beyblade X RTL+ nicht zurückbringt und ob die `vol`-Einträge der betroffenen Titel die Disc-Daten vollständig tragen.
 
+Urteil: gewollt · Bestandsstand 48967063543 · 30 Termine weniger
+
 ## 12.12.2026, abends — Wache meldet erneut „30 Termine weniger“ (Lauf 49038167227, Issue #6678)
 
 **Was läuft korrekt.** Es ist derselbe Verlust wie im Lauf 48985950745 (#6663): Die Wache führt den Bestandsbau vom 12.12. 11:46 (`79f7652b`, `termine -30`) im 24-Stunden-Fenster noch auf; seitdem kamen nur +1 und −1 Termin (14:51, 16:34). Gemessen an der Wache-Ausgabe, kein neuer Verlust. `79f7652b` ist Vorfahr des `headSha` `f2ab4a4c`. Die Ursache steht oben (zehn Disc-Doppel, PR #6589, und Beyblade X auf RTL+). Briefkasten und alle Workflow-Fristen ✓.

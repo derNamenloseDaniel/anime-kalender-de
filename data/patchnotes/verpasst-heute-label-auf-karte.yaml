@@ -1,3 +1,4 @@
 kategorie: feature
-text: Verpasst? kennzeichnet heutige Folgen mit „Heute“
-untertitel: Der Reiter sitzt oben mittig auf der Karte.
+text: „Verpasst?“ markiert, was heute erschienen ist
+untertitel: Die Karte trägt oben mittig das Schild „Heute“
+highlight: true

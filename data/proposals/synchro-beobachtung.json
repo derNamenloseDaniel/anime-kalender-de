@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-12",
+  "stand": "2026-12-13",
   "eintraege": [
     {
       "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
@@ -476,6 +476,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-11",
       "seit": "2026-12-12"
+    },
+    {
+      "titel": "Giant Ojosama",
+      "id": 187303,
+      "anbieter": "unbekannt",
+      "start": "2027-01-12",
+      "seit": "2026-12-13"
     }
   ],
   "abgeloest": [

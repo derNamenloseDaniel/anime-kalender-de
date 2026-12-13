@@ -6,9 +6,11 @@
  *   node tools/stapel-nachzug.mjs --basis-pr <N> [--trocken] [--wurzel <ordner>]
  *
  * Ablauf: Kopf des Basis-PR per `gh api` REST (`pulls/<N>`: Zustand, `head.sha`, `merge_commit_sha`); eigener Diff = Kopf des Basis-PR
- * gegen HEAD; `origin/zug` wird normal eingemergt (`--no-commit --no-ff`). Eine Konfliktdatei, die auf `origin/zug` byte-gleich zum
- * Kopf des Basis-PR ist, bekommt den Stand von `origin/zug` und den eigenen Diff dieser Datei per `git apply --3way` aufgelegt.
- * Jede andere Konfliktdatei bleibt als Konflikt stehen und wird als `Datei:Zeile` gemeldet (Exit 1).
+ * gegen HEAD; `origin/zug` wird normal eingemergt (`--no-commit --no-ff`). Eine Konfliktdatei, die im Squash-Commit des Basis-PR
+ * byte-gleich zum Kopf des Basis-PR ist (nicht auf der Spitze von `origin/zug`: spätere PRs ändern dieselben Dateien), kommt nur vom
+ * Squash: sie bekommt den Stand der Spitze von `origin/zug` und den eigenen Diff dieser Datei per `git apply --3way` aufgelegt; spätere
+ * Änderungen anderer PRs an anderen Stellen bleiben dabei erhalten. Überlappt ein späterer PR die eigenen Zeilen, bleibt der Konflikt
+ * stehen, ebenso jede Konfliktdatei, die schon im Squash vom Kopf abweicht; gemeldet als `Datei:Zeile` (Exit 1).
  * `--trocken` ändert nichts und zeigt nur den Plan. Kein Rebase, kein Force, kein Push, kein Commit: Das Werkzeug ändert nur den
  * Arbeitsstand; committen tut der Mensch oder Bauer. Exit 0: alles aufgelöst (oder nichts zu tun), 1: Konflikte bleiben, 2: Vorbedingung
  * verletzt oder Abbruch (der Arbeitsstand ist dann wieder wie vorher).
@@ -36,11 +38,12 @@ export function leseArgumente(argv) {
 }
 
 /**
- * Wie wird eine Konfliktdatei behandelt? Nur wenn `origin/zug` die Datei byte-gleich zum Kopf des Basis-PR trägt (gleiche Blob-Kennung,
- * nicht leer), liegt der Konflikt allein am eigenen Diff und das Auflegen ist sicher.
+ * Wie wird eine Konfliktdatei behandelt? Nur wenn der Squash-Commit die Datei byte-gleich zum Kopf des Basis-PR trägt (gleiche
+ * Blob-Kennung, nicht leer), kommt der Konflikt allein vom Squash und das Auflegen ist sicher; die Spitze von `origin/zug` zählt nicht,
+ * denn spätere PRs ändern dieselben Dateien.
  */
-export function klassifiziere({ kopfBlob, zugBlob }) {
-  return zugBlob !== '' && zugBlob === kopfBlob ? 'auflegen' : 'konflikt'
+export function klassifiziere({ kopfBlob, squashBlob }) {
+  return squashBlob !== '' && squashBlob === kopfBlob ? 'auflegen' : 'konflikt'
 }
 
 /** Erste Konfliktmarke (1-basiert), 0 wenn keine (Binärdatei, Löschkonflikt). */
@@ -111,16 +114,23 @@ const berichte = (titel, zeilen) => console.log(formatiere(titel, zeilen))
 function trockenLauf(git, opt, pr, commits) {
   const roh = git(['merge-tree', '--write-tree', '--name-only', 'origin/zug', 'HEAD'], { erlaubt: [1] })
   const konfliktDateien = mergeTreeKonflikte(roh)
-  const plan = konfliktDateien.map((d) => ({ d, art: klassifiziere({ kopfBlob: blob(git, pr.kopf, d), zugBlob: blob(git, 'origin/zug', d) }) }))
+  const plan = konfliktDateien.map((d) => ({ d, art: klassifiziere({ kopfBlob: blob(git, pr.kopf, d), squashBlob: blob(git, pr.squash, d) }) }))
   berichte('Eigene Commits:', commits.map((c) => c.slice(0, 9)))
   berichte('Konfliktdateien (Plan, trocken):', plan.map((p) => `${p.d}: ${p.art === 'auflegen' ? 'wird aufgelegt' : 'bleibt Konflikt'}`))
   return plan.some((p) => p.art === 'konflikt') ? 1 : 0
 }
 
+/** Legt den eigenen Diff der Datei auf die Spitze von `origin/zug`; true = sauber aufgelegt, false = ein späterer PR überlappt (Konfliktmarken stehen, Datei bleibt ungelöst). */
 function auflegen(git, pr, datei) {
   const patch = git(['diff', '--no-renames', pr.kopf, 'HEAD', '--', datei])
   git(['checkout', 'origin/zug', '--', datei])
-  git(['apply', '--3way', '-'], { input: patch })
+  try {
+    git(['apply', '--3way', '-'], { input: patch })
+  } catch (e) {
+    if (git(['ls-files', '-u', '--', datei]).trim()) return false // `git apply --3way` meldet eine Überlappung mit Exit 1 und legt Konfliktstufen an
+    throw e
+  }
+  return true
 }
 
 function echterLauf(git, opt, pr, commits) {
@@ -130,11 +140,9 @@ function echterLauf(git, opt, pr, commits) {
   const bleiben = []
   try {
     for (const d of offen) {
-      const art = klassifiziere({ kopfBlob: blob(git, pr.kopf, d), zugBlob: blob(git, 'origin/zug', d) })
-      if (art === 'auflegen') {
-        auflegen(git, pr, d)
-        aufgelegt.push(d)
-      } else bleiben.push(d)
+      const art = klassifiziere({ kopfBlob: blob(git, pr.kopf, d), squashBlob: blob(git, pr.squash, d) })
+      if (art === 'auflegen' && auflegen(git, pr, d)) aufgelegt.push(d)
+      else bleiben.push(d)
     }
   } catch (e) {
     git(['merge', '--abort'], { erlaubt: [128] })

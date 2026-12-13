@@ -37,6 +37,7 @@ import { spracheDerMeldung, type Sprachbefund } from './sprachbefund.ts'
 import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
 import { praefixTitel } from './meldung-praefix.ts'
+import { filmGenreZusatz } from './film-genre-zusatz.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
@@ -196,18 +197,6 @@ export function teilAusUeberschrift(
  * zwei Cours; Serien mit eigenen Staffel-Einträgen (Minami-ke, je 13) zählen weiter.
  */
 const LAENGSTE_STAFFEL = 26
-
-/**
- * „Drama-Film »X«" mit X als MOVIE ohne Film-Wort im Namen: „Film" ist hier ein Genre-Zusatz, die Meldung gilt dem Titel selbst.
- * Nur diese Form: „-Film" steht unmittelbar vor »Name«, und der Name ist der der Basis. „Neuer Film zu »X«" oder „Kinostart des neuen
- * X-Films" können einen Folgefilm meinen und bleiben verworfen; trägt der Name das Wort („Clannad: Der Film"), ebenso.
- */
-function filmGenreZusatz(basis: Title, text: string): boolean {
-  const namen = [basis.titleDe, basis.titleEn, basis.titleRomaji].filter((n): n is string => !!n)
-  if (basis.format !== 'MOVIE' || namen.some((n) => /\b(film|movie)\b/i.test(n))) return false
-  const direkt = /-film\s+»([^«]+)«/i.exec(text)
-  return !!direkt && namen.some((n) => norm(n) === norm(direkt[1]))
-}
 
 /**
  * Sucht den gemeinten Teil einer Reihe — oder gibt auf.

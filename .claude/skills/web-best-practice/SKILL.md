@@ -1,6 +1,6 @@
 ---
 name: web-best-practice
-description: Vor jeder Entscheidung an einer Webseite oder Web-App (Bilder, Laden, Daten, Oberfläche, Suche, Listen, Drittanbieter): Mobile-Performance-Budgets, Bildauslieferung, lange Aufgaben, Barrierefreiheit, Datenschutz, Ausfallsicherheit — mit Messrezept.
+description: "Vor jeder Entscheidung an Webseite oder Web-App (Bilder, Laden, Daten, Oberfläche, Suche, Listen, Drittanbieter): Mobile-Performance-Budgets, Barrierefreiheit, Datenschutz, Messrezept."
 ---
 
 # Web-Best-Practice — vor der Entscheidung lesen, nicht nachher messen

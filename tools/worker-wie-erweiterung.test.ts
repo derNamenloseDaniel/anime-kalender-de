@@ -21,6 +21,8 @@ import { join } from 'node:path'
 import vm from 'node:vm'
 import { rechnePruefstand, type Anbieter, type Zeile, type ZurueckZeile } from './worker-pruefstand-attrappe.ts'
 import { pruefeZurueck } from '../worker/src/pruefung-zurueck.ts'
+/* Prime-`ziel` trägt `autoplay=0` (F177, PR 6772); verglichen wird über dieselbe Funktion. */
+import { primeUebersicht } from '../shared/prime-uebersicht.ts'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -123,8 +125,8 @@ function primeErweiterung(stand: unknown, paket: { url: string; titel: string; e
   pruefe(erw.zahl() === 3, `Erweiterung zählt 3 offene Prime-Titel: ${erw.zahl()}`)
   pruefe(worker.titel === erw.zahl(), `Worker-Titelzahl = Erweiterung: Worker ${worker.titel}, Erweiterung ${erw.zahl()}`)
   pruefe(worker.offen === erw.zahl(), `Worker-offen (ohne Suchen) = Erweiterung: ${worker.offen}`)
-  pruefe(worker.ziel !== prime('B0HJK2XKR3'), `Ziel ist nicht der schon gemeldete Zwilling …K2XKR3: ${worker.ziel}`)
-  pruefe(worker.ziel === prime('0HGZCX1WR9YH6FJX0HXEO8182Y'), `Ziel ist der erste offene Titel (Call of the Night): ${worker.ziel}`)
+  pruefe(worker.ziel !== primeUebersicht(prime('B0HJK2XKR3')), `Ziel ist nicht der schon gemeldete Zwilling …K2XKR3: ${worker.ziel}`)
+  pruefe(worker.ziel === primeUebersicht(prime('0HGZCX1WR9YH6FJX0HXEO8182Y')), `Ziel ist der erste offene Titel (Call of the Night): ${worker.ziel}`)
   pruefe(worker.ziele.some((z) => z.url === prime('B0HJK2XKR3')), 'der Zwilling bleibt in `ziele` (die Erweiterung hielte sonst seine Adresse für erledigt)')
   pruefe(worker.ziele.some((z) => z.url === prime('B0B6FVJXST')), 'der zweite offene Zwilling bleibt in `ziele`')
 }
@@ -186,7 +188,7 @@ console.log('3. Wiedervorlage: wartende Meldung nach `seit` erledigt, ältere ni
   const anbieter: Anbieter = { name: 'Amazon', plattform: 'primevideo', offen: 2, gesamt: 2, gemeldet: 0, ziele }
   const worker = (await rechnePruefstand(zeilen, [anbieter], ERZEUGT, [], [], JETZT)).anbieter[0]!
   pruefe(worker.titel === 1, `Worker: nur die Wiedervorlage ohne neue Antwort ist offen: ${worker.titel}`)
-  pruefe(worker.ziel === prime('B0WIEDER02'), `Ziel ist nicht der schon gemeldete Titel: ${worker.ziel}`)
+  pruefe(worker.ziel === primeUebersicht(prime('B0WIEDER02')), `Ziel ist nicht der schon gemeldete Titel: ${worker.ziel}`)
   const erw = primeErweiterung({ anbieter: [worker], pruefstandAm: ERZEUGT }, ziele)
   await erw.holen()
   pruefe(erw.zahl() === worker.titel, `Erweiterung folgt: ${erw.zahl()} = Worker ${worker.titel}`)

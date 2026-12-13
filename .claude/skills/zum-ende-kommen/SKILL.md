@@ -1,6 +1,6 @@
 ---
 name: zum-ende-kommen
-description: "Bei „zum ende kommen“, „feierabend“, „nichts neues mehr“ (sanft, Standard) und „ende“, „Schluss für heute“ (hart, PC aus), auch mit Uhrzeit: nichts Neues anfangen, Agenten an sauberen Punkt bringen, Laufendes abschließen bzw. stoppen, Übergabe an das Nacht-Orchester (Pflicht) und Memory."
+description: "Bei „zum ende kommen“, „feierabend“ (sanft) oder „ende“, „Schluss für heute“ (hart, PC aus): nichts Neues beginnen, Agenten sauber abschließen, Übergabe ans Nacht-Orchester, Memory."
 ---
 
 # Zum Ende kommen (Daniel, 18.10.2026)

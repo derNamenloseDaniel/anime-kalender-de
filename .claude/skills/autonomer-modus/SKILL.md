@@ -1,6 +1,6 @@
 ---
 name: autonomer-modus
-description: "Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonomer modus bis 20 uhr\"), auch bei „start“ allein oder „weiter, autonomen modus starten“ (Morgenstart, Ende 23:30): zuerst Wecker stellen, Ablauf je Wachphase, Arbeitsquellen, Rückfragegrenzen."
+description: "Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonomer modus bis 20 uhr“), auch bei „start“ allein: Wecker, Ablauf je Wachphase, Arbeitsquellen, Rückfragegrenzen."
 ---
 
 # Autonomer Modus: der erste Handgriff ist der Wecker

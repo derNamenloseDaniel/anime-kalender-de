@@ -10,6 +10,7 @@
  */
 import { type Env } from './env.ts'
 import { type Ablehnung } from './pruefung-ablehnung.ts'
+import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
 
 /** Anbieter, deren Erweiterung Zurückstellungen meldet; Disney+ seit 13.12.2026 (`extension/disney-zurueck-melden.js`). */
 export const ZURUECK_PLATTFORMEN = ['netflix', 'disneyplus']
@@ -106,7 +107,7 @@ export function ohneZurueck<A extends { plattform: string; titel: number; ziel: 
   const zurueckAnzahl = a.ziele.slice(0, a.titel).filter(still).length
   const offene = a.ziele.filter((z) => !still(z))
   const stille = a.ziele.filter(still).map((z) => ({ ...z, zurueck: true as const }))
-  return { ...a, titel: a.titel - zurueckAnzahl, zurueck: zurueckAnzahl, ziel: offene.find((z) => !z.zwilling)?.url ?? null, ziele: [...offene, ...stille] }
+  return { ...a, titel: a.titel - zurueckAnzahl, zurueck: zurueckAnzahl, ziel: primeUebersicht(offene.find((z) => !z.zwilling)?.url ?? null), ziele: [...offene, ...stille] }
 }
 
 /** Rechnet jeden Anbieter und nimmt die noch gültigen Zurückstellungen heraus (eine D1-Lesung je Aufruf). */

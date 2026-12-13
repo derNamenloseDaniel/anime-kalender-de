@@ -4,6 +4,7 @@
  * Aus `pruefung-stand.ts` ausgelagert (11.10.2026): die Rechnung je Anbieter, ohne Datenbank.
  */
 import { ohneZwillinge } from './pruefung-zwillinge.ts'
+import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
 
 /** Was der Briefkasten zu den Adressen weiß; Schlüssel der äußeren Maps ist die Plattform. */
 export type Gemeldet = {
@@ -201,7 +202,8 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
       Beide sind behoben — `suchAdressen` trägt die Liste, `suchOffen()` ebenso.
     */
     ohneSeite,
-    ziel: alleZiele.find((z) => !('zwilling' in z))?.url ?? null,
+    /* Nur die Ausgabe trägt `autoplay=0` (F177): die Laufstatus-App öffnet `ziel`, Amazons Fortsetzen startet sonst den Player. `ziele` bleibt Schlüssel ohne Zusatz. Zwillinge sind nie `ziel`. */
+    ziel: primeUebersicht(alleZiele.find((z) => !('zwilling' in z))?.url ?? null),
     /*
       **Alle Ziele, nicht die ersten 25** (19.09.2026). Die Erweiterung hält für erledigt, was
       hier nicht steht (`fertig()` → `standZiele`). Mit `slice(0, 25)` zeigte sie bei 37 offenen

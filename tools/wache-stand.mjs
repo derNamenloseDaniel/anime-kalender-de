@@ -36,6 +36,11 @@ export function standText({ haupt, zug, voraus }) {
   return `Stand: Zahlen aus main ${haupt}, zug-Spitze ${zug} ${wie}; Detektiv-Funde gegen die Bekannt-Liste von zug gezählt, Sammelartikel nur aus main`
 }
 
+/** Die Sammelartikel-Zeile der Wochenwache: Zahlen plus Stand in eckigen Klammern. */
+export function sammelZeile(neu, offen, standZeile) {
+  return `Sammelartikel: ${neu} neue Aussagen, davon ${offen} offen/unklar [${standZeile}]`
+}
+
 /** `data/detektiv-bekannt.json` der zug-Spitze oder `null` (nicht lesbar: dann wird nichts herausgefiltert). */
 export function bekanntVonZug(git, melde = () => {}) {
   try {

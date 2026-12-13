@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { legeGhAttrappe } from './gh-attrappe.mjs'
-import { bekanntVonZug, ermittleStand, gegenZug, standText } from './wache-stand.mjs'
+import { bekanntVonZug, ermittleStand, gegenZug, sammelZeile, standText } from './wache-stand.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
 schalterFest(false)
@@ -36,6 +36,9 @@ assert.match(standText({ haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 }), /Za
 assert.match(standText({ haupt: 'aaaaaaaaa', zug: 'aaaaaaaaa', voraus: 0 }), /main aaaaaaaaa, zug-Spitze aaaaaaaaa \(gleich\)/)
 assert.match(standText({ haupt: 'aaaaaaaaa', zug: null, voraus: null }), /zug nicht lesbar/)
 assert.match(standText({ haupt: null, zug: null, voraus: null }), /nicht ermittelbar/)
+
+assert.equal(sammelZeile(2, 1, 'Stand: X'), 'Sammelartikel: 2 neue Aussagen, davon 1 offen/unklar [Stand: X]')
+assert.equal(sammelZeile(47, 43, standText({ haupt: 'aaaaaaaaa', zug: 'aaaaaaaaa', voraus: 0 })), 'Sammelartikel: 47 neue Aussagen, davon 43 offen/unklar [Stand: main aaaaaaaaa, zug-Spitze aaaaaaaaa (gleich)]')
 
 // --- Teil 1b: gegenZug ---
 const bekannt = {
@@ -88,11 +91,6 @@ const wurzel = mkdtempSync(join(tmpdir(), 'wache-stand-w-'))
 try {
   mkdirSync(join(wurzel, 'tools'))
   for (const f of ['wache-woechentlich.mjs', 'wache-fristen.mjs', 'wache-stand.mjs', 'wache-woechentlich-gh-attrappe.mjs', 'kind-mit-limit.mjs']) copyFileSync(join(tools, f), join(wurzel, 'tools', f))
-  // Sammelartikel-Stand: zwei frische Aussagen (eine offen), damit die Zeile mit Stand-Anhang erscheint (Schatten-Fall `stand`).
-  mkdirSync(join(wurzel, 'data', 'proposals'), { recursive: true })
-  const heuteTag = new Date().toISOString().slice(0, 10)
-  writeFileSync(join(wurzel, 'data', 'proposals', 'aussagen.json'), JSON.stringify({ aussagen: [{ erstGesehen: heuteTag, offenOderUnklar: true }, { erstGesehen: heuteTag, offenOderUnklar: false }] }))
-  writeFileSync(join(wurzel, 'data', 'sammelartikel-stand.json'), JSON.stringify({ letzterLauf: new Date().toISOString() }))
   const schnell = join(dir, 'schnell.mjs')
   writeFileSync(schnell, 'process.exit(1)\n')
   const gitSkript = join(dir, 'git.mjs')
@@ -116,10 +114,9 @@ console.log(antw[a])
   assert.match(mit, /Stand: Zahlen aus main aaaaaaaaa, zug-Spitze bbbbbbbbb ist 7 Commits weiter/)
   assert.match(mit, /Daten-Detektiv \(weiche Regeln\): 2 neue Schlüssel, Bekannt-Liste: 3 Mängel \(5 schon auf zug entschieden, abgezogen\)/)
   assert.match(mit, /Wochenwache: .*Daten-Detektiv: 2 neue Funde.* \[Stand: Zahlen aus main aaaaaaaaa/)
-  assert.match(mit, /Sammelartikel: 2 neue Aussagen, davon 1 offen\/unklar \[Stand: Zahlen aus main aaaaaaaaa, zug-Spitze bbbbbbbbb ist 7 Commits weiter/)
   // Unauffälliger Lauf (frischer Datensatz, nichts Neues, schon alles auf zug entschieden): die Schlusszeile trägt den Stand.
   mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
-  writeFileSync(join(wurzel, 'public', 'data', 'meta.json'), JSON.stringify({ generatedAt: new Date().toISOString() }))
+  writeFileSync(join(wurzel, 'public', 'data', 'meta.json'), JSON.stringify({ generatedAt: new Date().toISOString() })) // uhr-echt: Datensatz muss frisch sein, das Hauptskript misst gegen die echte Uhr
   writeFileSync(detektiv, `console.log(${JSON.stringify(JSON.stringify({ neu: [neu[0]], liste: [] }))})\n`)
   assert.match(lauf({ WACHE_GIT_SKRIPT: gitSkript, WACHE_GH_SKRIPT: join(wurzel, 'tools', 'wache-woechentlich-gh-attrappe.mjs') }), /Wochenwache: unauffällig \[Stand: Zahlen aus main aaaaaaaaa, zug-Spitze bbbbbbbbb ist 7 Commits weiter/)
   writeFileSync(detektiv, `console.log(${JSON.stringify(JSON.stringify({ neu, liste }))})\n`)
@@ -140,7 +137,7 @@ console.log(antw[a])
   assert.match(ohneListe, /Daten-Detektiv \(weiche Regeln\): 3 neue Schlüssel, Bekannt-Liste: 7 Mängel\n/)
 
   // Grenze Ablauf = heute: auf zug erneuert (nicht abgelaufen), also kein Mangel mehr; mit Zeitanteil im Vergleich wäre er einer.
-  const heute = new Date().toISOString().slice(0, 10)
+  const heute = new Date().toISOString().slice(0, 10) // uhr-echt: das Hauptskript rechnet mit der echten Uhr, die Fixture muss zu ihr passen
   const gitHeute = join(dir, 'git-heute.mjs')
   const listeHeute = { 'DD-02': { grenze: { grund: 'g', geprueft: '2026-12-01', ablauf: heute }, gestern: { grund: 'g', geprueft: '2026-12-01', ablauf: '2000-01-01' } } }
   writeFileSync(gitHeute, `const a = process.argv.slice(2).join(' ')\nconsole.log(a.startsWith('show ') ? ${JSON.stringify(JSON.stringify(listeHeute))} : 'x')\n`)

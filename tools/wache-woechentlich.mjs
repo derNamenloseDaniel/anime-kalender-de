@@ -15,7 +15,7 @@
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { FRISTEN_STUNDEN, pruefeFristen } from './wache-fristen.mjs'
-import { bekanntVonZug, ermittleStand, gegenZug, standText } from './wache-stand.mjs'
+import { bekanntVonZug, ermittleStand, gegenZug, sammelZeile, standText } from './wache-stand.mjs'
 
 const TROCKEN = process.argv.includes('--trocken')
 const H = 3600e3
@@ -56,7 +56,7 @@ try {
   const stand = JSON.parse(readFileSync('data/sammelartikel-stand.json', 'utf8'))
   const grenze = new Date(jetzt - 7 * 24 * H).toISOString().slice(0, 10)
   const neu = (vorschlaege.aussagen ?? []).filter((v) => v.erstGesehen > grenze)
-  const zeile = `Sammelartikel: ${neu.length} neue Aussagen, davon ${neu.filter((v) => v.offenOderUnklar).length} offen/unklar [${standZeile}]`
+  const zeile = sammelZeile(neu.length, neu.filter((v) => v.offenOderUnklar).length, standZeile)
   console.log(zeile)
   if (!TROCKEN) appendFileSync('data/meldungen-an-claude.jsonl', JSON.stringify({ am: new Date().toISOString(), quelle: 'wache-woechentlich', schwere: 'hinweis', text: zeile }) + '\n', 'utf8')
   const alter = (jetzt - Date.parse(stand.letzterLauf)) / H

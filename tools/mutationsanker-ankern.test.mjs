@@ -92,6 +92,15 @@ try {
   const g = spawnSync(process.execPath, [skript, '--ankern'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
   pruefe('Prozess mit git: Exit 1 (zwei nicht verankerbare), x und y im Soll, Zeile nennt 7 verankert, 2 offen, 2 neue Listen ausgelassen', g.status === 1 && lese('x.json') === soll1 && lese('y.json') === soll2 && /7 Anker neu verankert, 2 nicht verankerbar, 2 neue Listen ausgelassen/.test(g.stdout))
   pruefe('Prozess mit git: je nicht verankerbarem Anker genau eine ✖-Zeile; neue Listen n1 (committet) und n2 (unversioniert) byte-gleich', g.stderr.split('\n').filter((z) => z.includes('✖')).length === 2 && lese('n1.json') === alt2 && lese('n2.json') === alt2)
+  pruefe('Prozess mit git: die Ergebniszeile nennt den Schalter --mit-neuen', /2 neue Listen ausgelassen \(mit --mit-neuen/.test(g.stdout))
+  // N-310: mit --mit-neuen werden auch n1 und n2 verankert (an zug ist der Schalter unbekannt: Exit 2, n1/n2 blieben alt).
+  const m = spawnSync(process.execPath, [skript, '--ankern', '--mit-neuen'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess mit --mit-neuen: n1 und n2 im Soll (wie x/y vorher), Zeile nennt 2 mitbearbeitet', lese('n1.json') === soll2 && lese('n2.json') === soll2 && /2 neue Listen mitbearbeitet/.test(m.stdout))
+  lw('x.json', alt1)
+  lw('y.json', alt2)
+  lw('n1.json', alt1)
+  const m2 = spawnSync(process.execPath, [skript, '--mit-neuen', '--ankern', 'b.ts'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess mit --mit-neuen vor --ankern <datei>: --mit-neuen ist nicht die Datei, n1 (nur b.ts-Anker) verankert, a.ts-Anker byte-gleich', m2.status === 0 && lese('n1.json') === alt1.replace('"zeile": 50', '"zeile": 2') && !/2 neue Listen ausgelassen/.test(m2.stdout) && /neue Listen mitbearbeitet/.test(m2.stdout))
 } finally {
   rmSync(gitW, { recursive: true, force: true })
 }

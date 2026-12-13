@@ -8,7 +8,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { abdruck, abdruckAusGit, BAU_EINGABEN, bauMitSpur, befehlErlaubt, frei, PATCHNOTES_LOG, unerklaert } from './bau-eingaben.mjs'
+import { abdruck, abdruckAusGit, BAU_EINGABEN, bauMitSpur, befehlErlaubt, frei, PATCHNOTES_LOG, startErlaubt, unerklaert } from './bau-eingaben.mjs'
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -350,6 +350,44 @@ assert.deepEqual([ohneOptionen.exit, ohneOptionen.version], [0, OHNE], 'ohne NOD
 const gut = bau('node lies.mjs data/kennungen.json web.txt')
 assert.deepEqual([gut.exit, gut.version], [0, { ...OHNE, abdruck: A }], 'nur Eingaben gelesen: Abdruck steht')
 assert.match(gut.meldungen.join('\n'), new RegExp(`^Spur: [1-9]\\d* Zugriffe, 1 Prozesse und Threads, 0 unerklärt, Abdruck ${A}$`), 'Ergebniszeile fürs CI-Log')
+// Der git-Aufruf für die Patch-Note-Zeiten wörtlich: `pipeline/lib/patchnotes-datum.ts` ruft ihn nicht einspritzbar auf, also steht sein Wortlaut hier und im Quelltext.
+assert.deepEqual(PATCHNOTES_LOG, ['log', '--no-renames', '--diff-filter=A', '--name-only', '--format=@%ct', '--', 'data/patchnotes'], 'PATCHNOTES_LOG wörtlich')
+assert.ok(readFileSync(join(WURZEL, 'pipeline', 'lib', 'patchnotes-datum.ts'), 'utf8').includes("git('log', '--no-renames', '--diff-filter=A', '--name-only', '--format=@%ct', '--', ordner)"), 'derselbe Aufruf steht in patchnotes-datum.ts')
+// Die Grenze zwischen zwei Baumeinträgen zählt: ein Eintrag „…/ab“ ist nicht „…/a“ plus „b“.
+assert.notEqual(abdruck(`${zeile('src/ab')}\0`, ''), abdruck(`${zeile('src/a')}\0b\0`, ''), 'Eintragsgrenze geht in den Abdruck ein')
+// Flacher Klon: erst vertiefen (fetch --unshallow), dann den Baum lesen; ein voller Klon ruft fetch nie auf.
+const flachAufrufe = []
+abdruckAusGit((args) => {
+  flachAufrufe.push(args.join(' '))
+  return args[0] === 'rev-parse' ? 'true\n' : args[0] === 'ls-tree' ? baum(...BASIS) : LOGTEXT
+})
+assert.deepEqual(flachAufrufe, ['rev-parse --is-shallow-repository', 'fetch --unshallow --filter=blob:none --quiet origin', 'ls-tree -r -z HEAD', PATCHNOTES_LOG.join(' ')], 'flacher Klon: vor dem Lesen vertieft')
+// Programmnamen: Schreibweise und Pfad zählen nicht (Windows liefert `GIT.EXE`, `NODE.EXE`); ohne Datei oder argv ist ein Start nie erlaubt.
+assert.equal(startErlaubt({ datei: 'C:\\Git\\cmd\\GIT.EXE', argv: ['rev-parse', 'HEAD^{tree}'], cwd: '.' }), true, 'GIT.EXE wie git')
+assert.equal(startErlaubt({ datei: 'C:\\Program Files\\nodejs\\NODE.EXE', argv: [], kennung: 'k' }, new Set(['k'])), true, 'NODE.EXE wie node')
+assert.equal(startErlaubt({ argv: [], kennung: 'k' }, new Set(['k'])), false, 'Start ohne Datei')
+assert.equal(startErlaubt({ datei: 'node', kennung: 'k' }, new Set(['k'])), false, 'Start ohne argv')
+for (const b of ['xtsx pipeline/a.ts', 'node tsx pipeline/a.ts', 'vite build && x tsx pipeline/a.ts']) assert.ok(!befehlErlaubt(b), `tsx-Muster ist am Anfang verankert: ${b}`)
+// Die Spur: Vorlader mit Schrägstrichen (auch bei Windows-Wurzel), der Spur-Ordner verschwindet auch bei scheiterndem Befehl, Spur-Dateien ohne Prozess-Namen zählen je Datei.
+const spurOrdnerKulisse = []
+const kulisse = (status, schreibe = []) => (befehl, optionen) => {
+  spurOrdnerKulisse.push(optionen.env.BAU_SPUR)
+  for (const d of schreibe) writeFileSync(join(optionen.env.BAU_SPUR, d), 'beginn\n')
+  return { status, env: optionen.env }
+}
+const kulisseEnv = []
+const mitKulisse = (status, schreibe, wurzelPfad = 'C:\\r\\w') => {
+  const meldungen = []
+  const exit = bauMitSpur('x', { wurzel: wurzelPfad, versionDatei: join(tmpdir(), 'nie-da.json'), git: () => '', log: (m) => meldungen.push(m), starte: (b, o) => (kulisseEnv.push(o.env), kulisse(status, schreibe)(b, o)), befehlPruefen: () => true, ereignis: 'push' })
+  return { exit, meldungen }
+}
+const scheitert = mitKulisse(1, [])
+assert.equal(scheitert.exit, 1, 'Befehl scheitert: Exit 1')
+assert.match(kulisseEnv.at(-1).NODE_OPTIONS, /--require C:\/r\/w\/tools\/bau-eingaben-spur\.cjs$/, 'Vorlader-Pfad ohne Rückwärtsstriche')
+assert.ok(!existsSync(spurOrdnerKulisse.at(-1)), 'Spur-Ordner nach scheiterndem Befehl weg')
+const ohnePid = mitKulisse(0, ['a.txt', 'b.txt'])
+assert.ok(ohnePid.meldungen.join('\n').includes('Spur unvollständig (2 Prozesse ohne Ende, 2 Spur-Dateien)'), ohnePid.meldungen.join('\n'))
+assert.ok(!existsSync(spurOrdnerKulisse.at(-1)), 'Spur-Ordner nach dem Lesen weg')
 // Befehl außerhalb von befehlErlaubt (Standard-Prüfung): kein Abdruck, auch wenn die Spur sauber ist.
 const fremderBefehl = bau('node lies.mjs data/kennungen.json', gitBaum, true, undefined, STANDARD)
 assert.deepEqual([fremderBefehl.exit, fremderBefehl.version], [0, OHNE], 'fremder Befehl: kein Abdruck')

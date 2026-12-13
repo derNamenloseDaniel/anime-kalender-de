@@ -10,12 +10,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import * as regel from '../shared/nein-wiedervorlage.ts'
+import { ankuendigungsAnlaesse, ladeAnkuendigungsAnlaesse } from '../pipeline/lib/nein-anlass-ankuendigung.ts'
 import { neinFaelleJeTitel, verdachtHinweis } from './verdacht.mjs'
 
-/* Dynamisch, damit der Test ohne den neuen Baustein rot läuft statt abzustürzen. */
-const { ankuendigungsAnlaesse, ladeAnkuendigungsAnlaesse } = await import('../pipeline/lib/nein-anlass-ankuendigung.ts').catch(() => ({}))
-
-/* Über den Namensraum: ohne `NEIN_STICHTAG` läuft der Test rot statt abzustürzen. */
+/* Über den Namensraum: ohne `NEIN_STICHTAG` läuft der Test rot statt abzustürzen (rote Ausgabe an der Basis: PR 6780). */
 const { neinWiedervorlage } = regel
 const NEIN_STICHTAG = regel.NEIN_STICHTAG ?? {}
 

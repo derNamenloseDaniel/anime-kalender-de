@@ -1,0 +1,429 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündelpfade: auch Skripte ohne type=module zählen",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 17,
+    "suche": "if (!/type=\"module\"/.test(tag)) continue",
+    "ersetze": "if (false) continue",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündelpfade: kein Skript zählt",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 17,
+    "suche": "if (!/type=\"module\"/.test(tag)) continue",
+    "ersetze": "if (true) continue",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündelpfade: src außerhalb /assets/ zählt",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 18,
+    "suche": "const src = /\\bsrc=\"(\\/assets\\/[^\"]+)\"/.exec(tag)",
+    "ersetze": "const src = /\\bsrc=\"(\\/[^\"]+)\"/.exec(tag)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündelpfade: Tag-Name ohne Wortgrenze (script-s zählt)",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 16,
+    "suche": "matchAll(/<script\\b[^>]*>/g)",
+    "ersetze": "matchAll(/<script[^>]*>/g)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündelpfade: nur das erste Skript",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 19,
+    "suche": "if (src) pfade.push(src[1])",
+    "ersetze": "if (src && !pfade.length) pfade.push(src[1])",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündel-Urteil: Status 404 gilt als gesund",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 26,
+    "suche": "if (status !== 200)",
+    "ersetze": "if (status === 0)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündel-Urteil: jeder Status unter 300 gilt als gesund",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 26,
+    "suche": "if (status !== 200)",
+    "ersetze": "if (status >= 300)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündel-Urteil: Inhaltstyp wird nicht geprüft",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 27,
+    "suche": "if (!/javascript/.test(art ?? ''))",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündel-Urteil: fehlender Inhaltstyp gilt als JavaScript",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 27,
+    "suche": "if (!/javascript/.test(art ?? ''))",
+    "ersetze": "if (art && !/javascript/.test(art))",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Bündel-Urteil: Befund ist immer leer",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 28,
+    "suche": "  return ''\n}\n\n/** Urteil über die Antwort",
+    "ersetze": "  return 'x'\n}\n\n/** Urteil über die Antwort",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Fehlpfad-Urteil: Rückfall-Seite mit 200 gilt als gesund",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 33,
+    "suche": "if (status !== 404)",
+    "ersetze": "if (status === 0)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Fehlpfad-Urteil: jeder Fehlerstatus gilt als gesund",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 33,
+    "suche": "if (status !== 404)",
+    "ersetze": "if (status < 400)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Fehlpfad-Urteil: immutable wird nicht geprüft",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 34,
+    "suche": "if (/immutable/i.test(cacheControl ?? ''))",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Fehlpfad-Urteil: immutable nur klein geschrieben",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 34,
+    "suche": "if (/immutable/i.test(cacheControl ?? ''))",
+    "ersetze": "if (/immutable/.test(cacheControl ?? ''))",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Fehlpfad-Urteil: 404 mit immutable wird zum Befund nie",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 35,
+    "suche": "  return ''\n}\n\n/** Alle Befunde",
+    "ersetze": "  return 'x'\n}\n\n/** Alle Befunde",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Live-HTML wird nicht gelesen",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 41,
+    "suche": "buendelPfade((await holen('/')).text ?? '')",
+    "ersetze": "ausDist",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Antwort ohne text wirft",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 41,
+    "suche": "(await holen('/')).text ?? ''",
+    "ersetze": "(await holen('/')).text",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: leeres Live-HTML ohne Befund",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 42,
+    "suche": "if (!live.length)",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: leeres dist ohne Befund",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 43,
+    "suche": "if (!ausDist.length)",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: nur dist-Bündel geprüft",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 44,
+    "suche": "new Set([...ausDist, ...live])",
+    "ersetze": "new Set([...ausDist])",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: nur Live-Bündel geprüft",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 44,
+    "suche": "new Set([...ausDist, ...live])",
+    "ersetze": "new Set([...live])",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Bündel doppelt abgerufen",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 44,
+    "suche": "new Set([...ausDist, ...live])",
+    "ersetze": "[...ausDist, ...live]",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Bündelbefund geht verloren",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 47,
+    "suche": "if (b) befunde.push(b)",
+    "ersetze": "if (b) void b",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Bündel-Urteil nimmt Typ aus falschem Feld",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 46,
+    "suche": "urteilBuendel(pfad, r.status, r.art)",
+    "ersetze": "urteilBuendel(pfad, r.status, r.cache)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Fehlpfad endet nicht auf .js",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 49,
+    "suche": "probe-nicht-vorhanden-${Date.now()}.js",
+    "ersetze": "probe-nicht-vorhanden-${Date.now()}.txt",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Fehlpfad liegt nicht unter /assets/",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 49,
+    "suche": "`/assets/probe-nicht-vorhanden-",
+    "ersetze": "`/probe-nicht-vorhanden-",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Fehlpfad-Urteil liest Typ statt Cache-Control",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 50,
+    "suche": "urteilFehlpfad(f.status, f.cache)",
+    "ersetze": "urteilFehlpfad(f.status, f.art)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Fehlpfad-Urteil bekommt immer Status 404",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 50,
+    "suche": "urteilFehlpfad(f.status, f.cache)",
+    "ersetze": "urteilFehlpfad(404, f.cache)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Durchgang: Fehlpfadbefund geht verloren",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 51,
+    "suche": "if (u) befunde.push(u)",
+    "ersetze": "if (u) void u",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Fehlschlag gilt als ok",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 63,
+    "suche": "if (!befunde.length) return []",
+    "ersetze": "if (true) return []",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Erfolg beendet die Schleife nicht",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 63,
+    "suche": "if (!befunde.length) return []",
+    "ersetze": "if (!befunde.length) continue",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Ausnahme wird nicht abgefangen",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 61,
+    "suche": "befunde = [`Abruf gescheitert: ${e.message}`]",
+    "ersetze": "throw e",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Ausnahme ohne Meldungstext",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 61,
+    "suche": "befunde = [`Abruf gescheitert: ${e.message}`]",
+    "ersetze": "befunde = ['Abruf gescheitert']",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: ein Versuch zu wenig",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 57,
+    "suche": "i <= versuche; i++",
+    "ersetze": "i < versuche; i++",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: ein Versuch zu viel",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 57,
+    "suche": "i <= versuche; i++",
+    "ersetze": "i <= versuche + 1; i++",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Meldung ohne Versuchszähler 1",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 64,
+    "suche": "Versuch ${i}/${versuche}",
+    "ersetze": "Versuch ${i - 1}/${versuche}",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Pause auch nach dem letzten Versuch",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 65,
+    "suche": "if (i < versuche)",
+    "ersetze": "if (true)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: nie Pause",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 65,
+    "suche": "if (i < versuche)",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Pause in der falschen Einheit",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 65,
+    "suche": "setTimeout(r, pauseMs)",
+    "ersetze": "setTimeout(r, 0)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Wiederholung: Befunde des letzten Versuchs gehen verloren",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 67,
+    "suche": "  return befunde\n}\n\nif (process.argv",
+    "ersetze": "  return []\n}\n\nif (process.argv",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Exit-Code ohne Ordner nicht 2",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 74,
+    "suche": "process.exit(2)",
+    "ersetze": "process.exit(1)",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: fehlender Ordner wird nicht gemeldet",
+    "datei": "tools/worker-probe.mjs",
+    "zeile": 72,
+    "suche": "if (!dist) {",
+    "ersetze": "if (false) {",
+    "tests": [
+      "node tools/worker-probe.test.mjs"
+    ]
+  }
+]

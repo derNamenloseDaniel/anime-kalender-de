@@ -6,7 +6,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { archivDeutschImFenster, kalenderUrteil, kalenderVideos } from './lib/adn-kalender.ts'
+import { archivDeutschImFenster, kalenderUrteil, kalenderVideos, sprachenText, sprachenZaehlen } from './lib/adn-kalender.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -62,6 +62,26 @@ try {
   pruefe('kein Tag, Formfehler: Fehler nennt die Form', !u(0, 7, 0, 0).erfolg && u(0, 7, 0, 0).fehler?.includes('videos') === true, u(0, 7, 0, 0))
   pruefe('kein Tag, kein Formfehler: nicht abrufbar', !u(0, 0, 0, 0).erfolg && u(0, 0, 0, 0).fehler === 'kein einziger Tag abrufbar')
   pruefe('einzelne Formfehler neben guten Tagen: kein Fehler allein', u(100, 3, 2, 0).erfolg)
+
+  console.log('\nSprachen des Kalenders (Diagnose bei leerem Kalender, 13.12.2026)')
+  const franz = new Map<string, number>()
+  sprachenZaehlen(franz, [
+    { id: 1, languages: ['vostf', 'vf'] },
+    { id: 2, languages: ['vostf'] },
+    { id: 3, languages: ['vostde'] },
+    { id: 4 },
+  ] as never)
+  sprachenZaehlen(franz, [{ id: 5, languages: ['vostf', 'vf'] }] as never)
+  pruefe('zählt je Kürzel über mehrere Tage', franz.get('vostf') === 3 && franz.get('vf') === 2 && franz.get('vostde') === 1, [...franz])
+  pruefe('Video ohne languages zählt unter „ohne“', franz.get('ohne') === 1)
+  pruefe('Text: nach Anzahl absteigend, gleich nach Kürzel', sprachenText(franz) === 'vostf 3, vf 2, ohne 1, vostde 1', sprachenText(franz))
+  const tauschA = new Map([['vf', 1], ['vde', 1], ['ohne', 1]])
+  const tauschB = new Map([['ohne', 1], ['vde', 1], ['vf', 1]])
+  pruefe('Gleichstand: Reihenfolge der Zählung egal (zwei Einfügereihenfolgen)', sprachenText(tauschA) === 'ohne 1, vde 1, vf 1' && sprachenText(tauschB) === 'ohne 1, vde 1, vf 1', [sprachenText(tauschA), sprachenText(tauschB)])
+  pruefe('Text ohne Videos', sprachenText(new Map()) === 'keine Videos')
+  const mitSprachen = kalenderUrteil({ tageOk: 121, tageFormfehler: 0, serien: 0, archivDeutsch: 75, sprachen: 'vf 4' })
+  pruefe('Fehlertext nennt die Kalendersprachen', !mitSprachen.erfolg && mitSprachen.fehler?.endsWith('; Kalender nannte: vf 4') === true, mitSprachen)
+  pruefe('ohne Sprachen: Fehlertext wie vorher', u(121, 0, 0, 75).fehler?.includes('Kalender nannte') === false)
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }

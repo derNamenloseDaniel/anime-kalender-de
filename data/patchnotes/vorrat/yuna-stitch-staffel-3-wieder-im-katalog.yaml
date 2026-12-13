@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Yuna & Stitch Staffel 3 wieder im Katalog
+untertitel: Die drei Sendungen vom 27.09. stehen im Panel
+wartetAuf: "Bestandsbau nach diesem PR (Rückstellung folgen-vor-start für Titel 8964 entfällt). Probe: public/data/titles.json enthält die Kennung 8964 und public/data/meta.json führt unter quarantaene keinen Eintrag mit titleId 8964. Bleibt der Titel zurückgestellt, wird der Eintrag gelöscht."
+seit: '2026-12-12'

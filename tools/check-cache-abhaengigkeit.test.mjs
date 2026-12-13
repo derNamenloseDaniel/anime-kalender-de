@@ -104,4 +104,14 @@ assert.equal(viele.status, 1)
 assert.equal(fehlerzeilen(viele).length, 4)
 assert.doesNotMatch(viele.aus, /✓/, 'bei Fehlern keine Erfolgszeile')
 
+// Vorlagen-Pfade: `@C@ordner/${name}` (Ordner, in den der Code Dateien mit berechnetem Namen schreibt) zählt als Ordner; zwei Pfade in zwei Dateien, der erste mit Teilpfad davor.
+const vorlage = lauf({}, { 'tools/v1.mjs': 'const k = `${W}/@C@kopie-a/${NAME}`\n', 'pipeline/v2.ts': 'const k = `@C@kopie-b/${a}-${b}.x`\n' })
+assert.equal(vorlage.status, 1, vorlage.aus)
+assert.deepEqual(fehlerzeilen(vorlage).length, 2)
+assert.match(vorlage.fehler, /✗ data\/cache\/kopie-a fehlt in data\/cache-register\.json \(tools\/v1\.mjs:1\)/)
+assert.match(vorlage.fehler, /✗ data\/cache\/kopie-b fehlt in data\/cache-register\.json \(pipeline\/v2\.ts:1\)/)
+assert.equal(lauf({ 'kopie-a': eintrag(), 'kopie-b': eintrag() }, { 'tools/v1.mjs': '`@C@kopie-a/${N}`\n', 'pipeline/v2.ts': '`@C@kopie-b/${N}`\n' }).status, 0, 'eingetragene Vorlagen-Ordner sind grün')
+// Ein Pfadanfang mit `$` ohne Klammer oder nur `{` bleibt keine Fundstelle.
+assert.equal(lauf({}, { 'pipeline/o.ts': 'const p = `@C@ordner/$x`\nconst q = `@C@ordner/{x}`\n' }).status, 0, 'nur `/${` zählt')
+
 console.log('check-cache-abhaengigkeit.test: ok')

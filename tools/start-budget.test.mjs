@@ -105,6 +105,10 @@ aufraeumen(dist)
   writeFileSync(join(d, 'assets', 'index-F.css'), face('assets/a-X0.woff2'))
   writeFileSync(join(d, 'assets', 'index-H.css'), '@font-face{src:url(/assets/c-X1.woff2)}')
   assert.deepEqual(startSchriften(d, css), ['assets/a-X0.woff2', 'assets/c-X1.woff2'])
+  // Angeführte Adressen (url("…"), url('…'), Leerraum in der Klammer) zählen ebenso; vor dem Fix (Commit zum Zitat-Fund) fiel nur die unangeführte Form auf.
+  writeFileSync(join(d, 'assets', 'index-F.css'), '@font-face{src:url("/assets/q-A.woff2")}@font-face{src:url(\'assets/q-B.woff2\')}')
+  writeFileSync(join(d, 'assets', 'index-G.css'), '@font-face{src:url( /assets/q-C.woff2 )}')
+  assert.deepEqual(startSchriften(d, css), ['assets/q-A.woff2', 'assets/q-B.woff2', 'assets/q-C.woff2', 'assets/c-X1.woff2'])
   aufraeumen(d)
 }
 

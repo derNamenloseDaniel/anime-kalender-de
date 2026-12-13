@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { bestandRotAlarm } from './bestand-rot-alarm.mjs'
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
-import { ankerRotAmTestMerge } from './nacht-merger-anker.mjs'
+import { ankerRotAmTestMerge, ankerVorlader } from './nacht-merger-anker.mjs'
 import { mitZaehler, zaehlTeil } from './nacht-merger-ereignis.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
 import { warAbgenommen } from './nacht-merger-wahl.mjs'
@@ -260,8 +260,8 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
     // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)
     nachziehen: (n, kopf) => aktualisiereZweig(gh, n, kopf, schlafe, (t) => welt.zeile(t)),
-    // Mutationsanker gegen den Test-Merge (Basis + PR); der Speicher gilt für den ganzen Lauf
-    ankerRot: (pr) => ankerRotAmTestMerge(gh, repo, pr, ankerSpeicher),
+    ankerRot: (pr) => ankerRotAmTestMerge(gh, repo, pr, ankerSpeicher), // Mutationsanker gegen den Test-Merge (Basis + PR); der Speicher gilt für den ganzen Lauf
+    ankerVorladen: ankerVorlader(gh, repo, ankerSpeicher, (t) => welt.zeile(t)), // Kaltstart der Listen einmal je Lauf, außerhalb der PR-Zeit (N-357)
     mergeStatus: (n) => gh(['pr', 'view', String(n), '--json', 'mergeStateStatus', '--jq', '.mergeStateStatus']).trim(),
     // nachrechnen liest nur (seit 21.11.2026 kein Nachzug bei bewegtem main), darum auch im Trockenlauf ohne Riegel
     nachrechnen: (n) => {

@@ -9,7 +9,10 @@
  * Die Dateien dieses Wächters (Test, Mutationsliste) zählen nicht als Fundort: sie nennen Beispielnamen.
  *
  * Kein Urteil (der Satz zählt nirgends): Codezaun, Überschrift, Satz mit Vermerkwort der Vergangenheit („früher“, „nicht mehr“,
- * „umbenannt“ … `VERGANGEN` aus `wissen-namen.mjs`) NUR MIT Beleg-Commit im Satz (Kurz-SHA 7–40 Hex oder `#NNN`); ohne Beleg bleibt der
+ * „umbenannt“ … `VERGANGEN` aus `wissen-namen.mjs`) NUR MIT Beleg-Commit im Satz (Kurz-SHA 7–40 Hex oder `#NNN`); der Kurz-SHA muss stimmen: der Commit
+ * existiert (`git cat-file -e`) und berührt den Namen (`git log -S<name> <sha>^!`, `gitPruefer`); ein erfundener oder fremder Commit ist kein Beleg.
+ * Fehlt der Commit in einem flachen Klon (CI mit `fetch-depth`), ist das kein Fehler, sondern eine `⚠ WARNUNG … nicht prüfbar` (der Vermerk gilt vorläufig;
+ * die PR-Läufe klonen flach, voll geprüft wird in einem vollen Klon). `#NNN`/`PR NNN` gelten der Form nach. Ohne stimmenden Beleg bleibt der
  * Name Kandidat (Fall 6617: „nie gebaut“ an Fremdnamen schaltete den Wächter ab). Abschnitte mit Datum in der Überschrift (ab `##`, geerbt) zählen mit, werden aber
  * getrennt ausgewiesen (`datiert`).
  *
@@ -30,9 +33,10 @@ import { ladeBasis } from './pr-basis.mjs'
 import { DATUM, VERGANGEN, pruefDateien, saetze } from './wissen-namen.mjs'
 
 export const GRENZE_PFAD = 'tools/wissen-bezeichner-grenze.json'
+export const FREMD_PFAD = 'tools/wissen-bezeichner-fremd.json'
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 10.12.2026.'
 /** Nie Fundort: Doku, Beispielnamen dieses Wächters, Daten (460 MB, kein Code). */
-export const AUSGENOMMEN = ['docs', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/mutationen/wissen-bezeichner.json']
+export const AUSGENOMMEN = ['docs', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-bezeichner-fremd.json', 'tools/mutationen/wissen-bezeichner.json']
 
 /** Der Name hinter einem Backtick-Inhalt, wenn er eindeutig ein Code-Name ist (camelCase/PascalCase oder `name()`), sonst null. */
 export function bezeichnerVon(s) {
@@ -47,11 +51,30 @@ export function bezeichnerVon(s) {
 export const BELEG = /(?<![\w#])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}(?![\w])|(?<![\w&])(?:#|PR )\d{3,}(?!\w)/
 export const hatBeleg = (satz) => BELEG.test(satz)
 
-/** Ist der Satz vom Urteil ausgenommen? Nur mit Vermerkwort der Vergangenheit UND Beleg-Commit; ohne Beleg bleibt der Bezeichner Kandidat (Fall 6617). */
+/** Hat der Satz ein Vermerkwort der Vergangenheit UND einen Beleg der Form nach? Ohne Beleg bleibt der Bezeichner Kandidat (Fall 6617); ob der Beleg stimmt, urteilt `ausnahmeUrteil`. */
 export const vermerkAusnahme = (satz) => VERGANGEN.test(satz.replace(/`[^`]*`/g, '')) && hatBeleg(satz)
 
-/** Alle Kandidaten je Satz: `{ zeile, name, datiert }`; Zaun, Überschrift und Sätze mit Vermerkwort der Vergangenheit UND Beleg-Commit bleiben außen vor. */
-export function kandidaten(text) {
+/**
+ * Nimmt der Satz den Namen aus dem Urteil aus? `'ok'`: Vermerkwort und ein Beleg, der stimmt; `'unbekannt'`: der Beleg-Commit ist in diesem (flachen) Klon
+ * nicht prüfbar, der Satz gilt, es folgt eine Warnung; `null`: kein Vermerk oder kein stimmender Beleg, der Name bleibt Kandidat.
+ * `pruefer(sha, name)` urteilt über einen Kurz-SHA (`'ok'` | `'nein'` | `'unbekannt'`); ohne `pruefer` zählt nur die Form. Eine PR-Nummer ist nur der Form nach
+ * prüfbar (ein Squash-Commit trägt sie im Text, nicht als Hash) und genügt wie bisher.
+ */
+export function ausnahmeUrteil(satz, name, pruefer = null) {
+  if (!vermerkAusnahme(satz)) return null
+  if (!pruefer) return 'ok'
+  let urteil = null
+  for (const m of satz.matchAll(new RegExp(BELEG.source, 'g'))) {
+    if (/^(?:#|PR )/.test(m[0])) return 'ok'
+    const u = pruefer(m[0], name)
+    if (u === 'ok') return 'ok'
+    if (u === 'unbekannt') urteil = 'unbekannt'
+  }
+  return urteil
+}
+
+/** Alle Kandidaten je Satz: `{ zeile, name, datiert }`; Zaun, Überschrift und Namen in Sätzen mit Vermerkwort der Vergangenheit UND stimmendem Beleg-Commit bleiben außen vor. `warn({ zeile, name })` hört auf nicht prüfbare Belege. */
+export function kandidaten(text, pruefer = null, warn = null) {
   const aus = []
   let imZaun = false
   let ueberschriften = []
@@ -65,10 +88,12 @@ export function kandidaten(text) {
     }
     const datiert = ueberschriften.some((u) => u.datum && u.stufe >= 2)
     for (const satz of saetze(zeile)) {
-      if (vermerkAusnahme(satz)) continue
       for (const m of satz.matchAll(/`([^`]+)`/g)) {
         const name = bezeichnerVon(m[1])
-        if (name) aus.push({ zeile: i + 1, name, datiert })
+        if (!name) continue
+        const ausnahme = ausnahmeUrteil(satz, name, pruefer)
+        if (ausnahme === 'unbekannt') warn?.({ zeile: i + 1, name })
+        if (ausnahme === null) aus.push({ zeile: i + 1, name, datiert })
       }
     }
   })
@@ -76,7 +101,7 @@ export function kandidaten(text) {
 }
 
 /** Befund: Kandidaten, deren Name nicht in `vorhanden` steht (je Vorkommen ein Eintrag). */
-export const veraltet = (text, vorhanden) => ({ veraltet: kandidaten(text).filter((k) => !vorhanden.has(k.name)) })
+export const veraltet = (text, vorhanden, pruefer = null, warn = null) => ({ veraltet: kandidaten(text, pruefer, warn).filter((k) => !vorhanden.has(k.name)) })
 
 /** Alle ganzen Wörter eines Textes (Buchstaben, Ziffern, `_`, `$`), je Wort einmal; so sucht `git grep -w`, nur für alle Namen auf einmal. */
 export const woerter = (text) => new Set(text.match(/[\w$]+/g) ?? [])
@@ -96,7 +121,57 @@ export function basisFehler(grenze, basis) {
   return `${GRENZE_PFAD}: veraltet ${grenze} > Basis ${basis.veraltet}, die Grenze darf nur sinken.`
 }
 
+/**
+ * Fremde Namen (Felder fremder APIs und Seiten, die Doku beim Auswerten nennt): Name → Quelle. Sie stehen nie im eigenen Code und sind darum kein Fund;
+ * die Liste gilt nur für diese Namen, jeder Eintrag nennt seine Quelle. `fremdFehler` prüft die Liste: ohne Quelle oder mit einem Namen, der im Code steht
+ * (dann ist er eigen und gehört nicht in die Liste), ist sie rot; ein Name, den keine Doku mehr nennt, ist eine Warnung (Eintrag streichen).
+ * `vorhanden`: Wortmenge des Codes; `genannt`: Namen, die die Doku als Kandidat nennt.
+ */
+export function fremdFehler(fremd, vorhanden, genannt) {
+  const fehler = []
+  const warnungen = []
+  for (const [name, quelle] of Object.entries(fremd)) {
+    if (typeof quelle !== 'string' || quelle.trim().length < 3) fehler.push(`${name}: Quelle fehlt`)
+    else if (vorhanden.has(name)) fehler.push(`${name}: steht im Code, ist also kein fremder Name (aus der Liste streichen)`)
+    else if (!genannt.has(name)) warnungen.push(`${name}: keine Doku nennt ihn mehr (aus der Liste streichen)`)
+  }
+  return { fehler, warnungen }
+}
+
+/** Die Liste fremder Namen aus `tools/wissen-bezeichner-fremd.json` (`namen`); ohne Datei leer. */
+export function leseFremd(wurzel) {
+  const datei = join(wurzel, FREMD_PFAD)
+  if (!existsSync(datei)) return {}
+  const j = JSON.parse(readFileSync(datei, 'utf8'))
+  if (!j.namen || typeof j.namen !== 'object' || Array.isArray(j.namen)) throw new Error(`${FREMD_PFAD}: „namen“ ist kein Objekt Name → Quelle`)
+  return j.namen
+}
+
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
+
+/**
+ * Prüfer für Beleg-Commits gegen das echte Git: der Commit muss existieren (`cat-file -e <sha>^{commit}`) und den Namen berühren (`log -S<name> <sha>^!`, nur dieser Commit).
+ * Fehlt der Commit in einem flachen Klon (CI mit `fetch-depth`), ist das kein Fehler, sondern `'unbekannt'` (Warnung „nicht prüfbar“); in einem vollen Klon ist er erfunden (`'nein'`).
+ * Ergebnisse je (sha, name) gemerkt; `lauf` ist die Git-Funktion (Tests setzen eine Attrappe).
+ */
+export function gitPruefer(wurzel, lauf = git) {
+  const gemerkt = new Map()
+  let flach = null
+  return (sha, name) => {
+    const schluessel = `${sha}\0${name}`
+    if (gemerkt.has(schluessel)) return gemerkt.get(schluessel)
+    let u
+    if (lauf(wurzel, ['cat-file', '-e', `${sha}^{commit}`]).status !== 0) {
+      flach ??= lauf(wurzel, ['rev-parse', '--is-shallow-repository']).stdout.trim() === 'true'
+      u = flach ? 'unbekannt' : 'nein'
+    } else {
+      const r = lauf(wurzel, ['log', `-S${name}`, '--format=%H', '-n1', `${sha}^!`])
+      u = r.status === 0 && r.stdout.trim() ? 'ok' : 'nein'
+    }
+    gemerkt.set(schluessel, u)
+    return u
+  }
+}
 
 /** Text einer Datei; null bei Binärdatei (NUL im Anfang) oder wenn sie fehlt. */
 function lesen(voll) {
@@ -138,11 +213,17 @@ function imCode(wurzel, repoPfade) {
 function messen(wurzel) {
   const repoPfade = new Set(git(wurzel, ['ls-files']).stdout.split('\n').filter(Boolean))
   const dateien = pruefDateien(repoPfade).map((d) => ({ d, text: readFileSync(join(wurzel, d), 'utf8') }))
-  const namen = [...new Set(dateien.flatMap(({ text }) => kandidaten(text).map((k) => k.name)))].sort()
+  const pruefer = gitPruefer(wurzel)
+  const namen = [...new Set(dateien.flatMap(({ text }) => kandidaten(text, pruefer).map((k) => k.name)))].sort()
   const vorhanden = imCode(wurzel, repoPfade)
-  const summe = { veraltet: 0, datiert: 0, kandidaten: namen.length }
+  const fremd = leseFremd(wurzel)
+  const f = fremdFehler(fremd, vorhanden, new Set(namen))
+  for (const t of f.fehler) console.log(`FEHLER ${FREMD_PFAD}: ${t}`)
+  for (const t of f.warnungen) console.log(`⚠ WARNUNG ${FREMD_PFAD}: ${t}`)
+  const summe = { veraltet: 0, datiert: 0, kandidaten: namen.length, fremd: Object.keys(fremd).length, fremdFehler: f.fehler.length }
+  const bekannt = new Set([...vorhanden, ...Object.keys(fremd)])
   for (const { d, text } of dateien) {
-    const r = veraltet(text, vorhanden)
+    const r = veraltet(text, bekannt, pruefer, ({ zeile, name }) => console.log(`⚠ WARNUNG ${d}:${zeile} (${name}): Beleg-Commit nicht prüfbar (flacher Klon), der Vermerk gilt vorläufig`))
     summe.veraltet += r.veraltet.length
     summe.datiert += r.veraltet.filter((e) => e.datiert).length
     if (r.veraltet.length) console.log(`${d}: veraltet ${r.veraltet.length}`)
@@ -154,8 +235,12 @@ function messen(wurzel) {
 function main() {
   const wurzel = process.env.AK_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
   const summe = messen(wurzel)
-  console.log(`Summe: veraltet ${summe.veraltet}, davon in datierten Abschnitten ${summe.datiert} (${summe.kandidaten} verschiedene Namen geprüft)`)
+  console.log(`Summe: veraltet ${summe.veraltet}, davon in datierten Abschnitten ${summe.datiert} (${summe.kandidaten} verschiedene Namen geprüft, ${summe.fremd} fremde Namen mit Quelle in ${FREMD_PFAD})`)
   if (process.argv.includes('--bericht')) return 0
+  if (summe.fremdFehler) {
+    console.error(`${FREMD_PFAD}: ${summe.fremdFehler} Einträge falsch (siehe FEHLER oben).`)
+    return 1
+  }
   const grenzDatei = join(wurzel, GRENZE_PFAD)
   const grenze = leseGrenze(grenzDatei)
   if (process.argv.includes('--festschreiben')) {

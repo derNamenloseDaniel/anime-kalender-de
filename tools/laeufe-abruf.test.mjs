@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ohneGh } from './test-umgebung.mjs'
 import { erledigtArgumente, findeRotenLauf, holeLaeufe, letzteDatenAenderung, notizZu, roteArten, stillstand, STILLSTAND_GRENZE_STUNDEN, verlaufsZeile } from './laeufe-abruf.mjs'
 
 const antwort = (status, text) => async () => new Response(text, { status })
@@ -50,12 +51,14 @@ const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.ur
 const SL = ['--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', join(tmpdir(), `ak-test-schreiblast-${process.pid}.json`)] // eigener Zwischenspeicher, nie der echte im Temp-Ordner
 // Kein `gh` im PATH: die Wache ruft es ein Dutzend Mal auf, echt (Netz, Proxy) kostet jeder Start lokal ~39 s (gemessen
 // 13.12.2026: 38,9 s mit, 0,5 s ohne `gh`); ohne `gh` scheitern die Aufrufe sofort, die Fälle prüfen dasselbe.
-const OHNE_GH = { PATH: dirname(process.execPath) }
+// ohneGh: PATH ohne Ordner mit gh (tools/test-umgebung.mjs). Grundumgebung nur der Node-Ordner wie zuvor (kein git, keine Proxy-Variablen): mit der vollen Umgebung (Proxy-,
+// Git-Variablen) lief der Test doppelt so lange (gemessen 13.12.2026: 21,5 s statt 10,6 s).
+const ohneGhKarg = (extra) => ohneGh(extra, { umgebung: {}, pfad: dirname(process.execPath) })
 const lauf = (...args) =>
   spawnSync(process.execPath, ['--import', vorlauf, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
-    env: { ...OHNE_GH, LAUF_TOKEN: '' },
+    env: ohneGhKarg({ LAUF_TOKEN: '' }),
   })
 const trocken = lauf('--trocken')
 assert.equal(trocken.status, 0)
@@ -115,7 +118,7 @@ const mitCommitVor = (stunden, gruenAm = '2026-10-17T00:00:00Z', ghWirftFuer = '
     'import cp from "node:child_process";import {syncBuiltinESMExports} from "node:module";' +
     `const L=${laeufe};cp.execFileSync=(c,a)=>{const w=a[a.indexOf("--workflow")+1];if(c!=="gh"||a[0]!=="run"||a[1]!=="list"||!a.includes("--workflow")||a[a.indexOf("--status")+1]!=="success"||w===${JSON.stringify(ghWirftFuer)})throw new Error("gh?");return JSON.stringify(L.filter(r=>r.workflowName===w&&r.conclusion==="success").sort((x,y)=>y.createdAt.localeCompare(x.createdAt)).slice(0,1))};syncBuiltinESMExports();` +
     `globalThis.fetch=async(u)=>String(u).includes("?verlauf=")?new Response(${JSON.stringify(verlaufAntwort)},{status:200}):String(u).startsWith("https://api.github.com/repos/derNamenloseDaniel/anime-kalender-de/commits?path=public/data&per_page=1")?new Response(${JSON.stringify(commits)},{status:200}):new Response(${JSON.stringify(rotAntwort)},{status:200})`
-  return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, ...SL, '--trocken'], { encoding: 'utf8', timeout: 60_000, env: { ...OHNE_GH, LAUF_TOKEN: '' } })
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, ...SL, '--trocken'], { encoding: 'utf8', timeout: 60_000, env: ohneGhKarg({ LAUF_TOKEN: '' }) })
 }
 const rot = mitCommitVor(20)
 assert.equal(rot.status, 0)
@@ -203,7 +206,7 @@ const erledigtLauf = (args, token = 'T0K') => {
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${stub}`, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
-    env: { ...OHNE_GH, LAUF_TOKEN: token },
+    env: ohneGhKarg({ LAUF_TOKEN: token }),
   })
 }
 const NOTIZ = ['--notiz', 'behoben durch #1690']
@@ -264,7 +267,7 @@ const bekanntLauf = (notiz, args = [], opt = {}) => {
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
-    env: { ...OHNE_GH, LAUF_TOKEN: 'T0K', ...opt.env },
+    env: ohneGhKarg({ LAUF_TOKEN: 'T0K', ...opt.env }),
   })
 }
 const posts = (r) => r.stdout.match(/^POST /gm)?.length ?? 0
@@ -301,7 +304,7 @@ const abnehmenLauf = (gruenAm, args = ['--trocken'], opt = {}) => {
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
-    env: { PATH: dirname(process.execPath), LAUF_TOKEN: opt.token ?? '' },
+    env: ohneGhKarg({ LAUF_TOKEN: opt.token ?? '' }),
   })
 }
 const gleich = abnehmenLauf(GLEICH)
@@ -350,7 +353,7 @@ const rotMitBekannterNotiz = () => {
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL], {
     encoding: 'utf8',
     timeout: 60_000,
-    env: { PATH: dirname(process.execPath), LAUF_TOKEN: 'T0K' },
+    env: ohneGhKarg({ LAUF_TOKEN: 'T0K' }),
   })
 }
 const rotBekannt = rotMitBekannterNotiz()

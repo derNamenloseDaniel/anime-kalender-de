@@ -1,0 +1,12 @@
+[
+  {"name":"Kontrolle unmutiert","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[]},
+  {"name":"maengel-regeln.ts:195 laufzeit ohne Ausnahme","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-regeln.ts","zeile":195,"suche":", ausnahme: laufzeitAusnahme }","ersetze":" }"}]},
+  {"name":"maengel-wertung.ts:33 Eigentitel nicht ausgenommen","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":33,"suche":"t.id >= EIGENE_ID_BASIS ? undefined :","ersetze":"false ? undefined :"}]},
+  {"name":"maengel-wertung.ts:33 Grenze der Eigentitel +1","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":33,"suche":"t.id >= EIGENE_ID_BASIS","ersetze":"t.id > EIGENE_ID_BASIS"}]},
+  {"name":"maengel-wertung.ts:33 jeder Titel ist Ausnahme","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":33,"suche":": wertungNochOhneStart(t, k)","ersetze":": 'noch-ohne-start'"}]},
+  {"name":"maengel-wertung.ts:33 Ankündigungs-Ausnahme entfällt","tests":["npx tsx pipeline/check-maengel-regeln.ts"],"aenderungen":[{"datei":"pipeline/lib/maengel-wertung.ts","zeile":33,"suche":": wertungNochOhneStart(t, k)","ersetze":": undefined"}]},
+  {"name":"laeufe-abruf.mjs:92 Verweis bleibt immer","tests":["node tools/laeufe-abruf-notiz.test.mjs"],"aenderungen":[{"datei":"tools/laeufe-abruf.mjs","zeile":92,"suche":"roh.length > NOTIZ_MAX ? roh.replace(VERWEIS_LOGZEILE, '') : roh","ersetze":"roh"}]},
+  {"name":"laeufe-abruf.mjs:92 Verweis fällt immer weg","tests":["node tools/laeufe-abruf-notiz.test.mjs"],"aenderungen":[{"datei":"tools/laeufe-abruf.mjs","zeile":92,"suche":"roh.length > NOTIZ_MAX ? roh.replace(VERWEIS_LOGZEILE, '') : roh","ersetze":"roh.replace(VERWEIS_LOGZEILE, '')"}]},
+  {"name":"laeufe-abruf.mjs:92 Schwelle weit hoch","tests":["node tools/laeufe-abruf-notiz.test.mjs"],"aenderungen":[{"datei":"tools/laeufe-abruf.mjs","zeile":92,"suche":"roh.length > NOTIZ_MAX ?","ersetze":"roh.length > NOTIZ_MAX + 400 ?"}]},
+  {"name":"laeufe-abruf.mjs:81 Muster ohne Verweis-Klammer","tests":["node tools/laeufe-abruf-notiz.test.mjs"],"aenderungen":[{"datei":"tools/laeufe-abruf.mjs","zeile":81,"suche":"Logzeile [A-Z_]+\\)/g","ersetze":"Logzeile XX\\)/g"}]}
+]

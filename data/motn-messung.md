@@ -1,21 +1,21 @@
 # Kontrollmessung: Streaming Availability API
 
-Stand 2026-11-29. Erzeugt von `npm run data:motn:check`, **nicht von Hand pflegen**.
+Stand 2026-12-13. Erzeugt von `npm run data:motn:check`, **nicht von Hand pflegen**.
 
-Bestand: **2192 Serien** der Quelle, davon **865 Zuordnungen**
-zu unseren Einträgen. Davon ließen sich **546** gegen einen unabhängigen Beleg halten
+Bestand: **2218 Serien** der Quelle, davon **896 Zuordnungen**
+zu unseren Einträgen. Davon ließen sich **576** gegen einen unabhängigen Beleg halten
 (Handprüfung oder Crunchyroll-Serienseite).
 
 | | Zahl |
 |---|---|
-| bestätigt (wir ja, Quelle ja) | 195 |
+| bestätigt (wir ja, Quelle ja) | 210 |
 | **widersprochen** (wir nein, Quelle ja) | 5 |
-| Quelle schweigt (wir ja, Quelle führt es nicht) | 346 |
+| Quelle schweigt (wir ja, Quelle führt es nicht) | 361 |
 
 **Nur die mittlere Zeile ist ein Widerspruch.** Die untere ist der bekannte Verzug der Quelle:
 Sie belegt, was da ist, nie was fehlt (siehe `pipeline/lib/motn.ts`).
 
-**Wie belastbar die Null ist: 32 der 546 Vergleiche standen gegen ein belegtes *Nein*.**
+**Wie belastbar die Null ist: 33 der 576 Vergleiche standen gegen ein belegtes *Nein*.**
 Nur die können überhaupt ein Widerspruch werden — die übrigen messen, ob die Quelle eine
 bekannte Synchro auch kennt, nicht ob sie eine erfindet. Die Decke dafür liegt in unserem
 eigenen Bestand: Belegte Absagen gibt es kaum, und mehr Anfragen an die Quelle ändern das
@@ -26,12 +26,12 @@ das Gegenteil belegt haben" — nicht „sie tut es nie".
 
 | Anbieter | verglichen | bestätigt | widersprochen | Quelle schweigt |
 |---|---|---|---|---|
-| crunchyroll | 266 | 11 | 0 | 255 |
-| netflix | 98 | 63 | 0 | 35 |
-| primevideo | 98 | 66 | 2 | 30 |
-| crunchyroll — Kanal `crunchyrollde` | 48 | 32 | 1 | 15 |
-| disneyplus | 24 | 17 | 0 | 7 |
-| adn — Kanal `animedigitalde` | 12 | 6 | 2 | 4 |
+| crunchyroll | 275 | 11 | 0 | 264 |
+| netflix | 100 | 64 | 0 | 36 |
+| primevideo | 100 | 66 | 2 | 32 |
+| crunchyroll — Kanal `crunchyrollde` | 63 | 44 | 1 | 18 |
+| disneyplus | 24 | 18 | 0 | 6 |
+| adn — Kanal `animedigitalde` | 14 | 7 | 2 | 5 |
 
 **Crunchyroll ist hier der Prüfstein, nicht das Ziel.** Für 190 Serien wissen wir aus unserem
 eigenen Abruf, ob dort eine deutsche Tonspur liegt — für Netflix wissen wir es fast nirgends
@@ -60,7 +60,7 @@ fehlt bislang jede Trefferquote.
 
 ## Deutscher Ton bei Netflix, aber keine Zuordnung
 
-**56 Serien** trägt die Quelle mit deutschem Netflix-Ton, ohne dass ein Beleg
+**54 Serien** trägt die Quelle mit deutschem Netflix-Ton, ohne dass ein Beleg
 daraus wird. Fast immer ist es die Folgenrechnung: Die Quelle nummeriert ihre Folgen nicht,
 zugeordnet wird über die **Position** in ihrer Liste, und die geht nur auf, wenn die Länge
 exakt zu unserer Staffelaufteilung passt. 26 Einträge für 25 Folgen heißen, dass irgendwo ein
@@ -71,10 +71,11 @@ Antwort.
 
 | unser Titel | Serie laut Quelle | Jahr | Folgen in der Liste | ihr `episodeCount` | Netflix-Folgen mit deutschem Ton |
 |---|---|---|---|---|---|
+| JoJo’s Bizarre Adventure | JoJo's Bizarre Adventure | 2012 | 190 | 202 | 202 |
 | Miraculous: Geschichten von Ladybug und Cat Noir | Miraculous: Tales of Ladybug & Cat Noir | 2015 | 163 | 181 | 110 |
 | Pokémon Horizonte | Pokémon Horizons | 2023 | 155 | = | 89 |
 | The Seven Deadly Sins | The Seven Deadly Sins | 2014 | 96 | = | 76 |
-| Kuroko’s Basketball: Staffel 1 | Kuroko's Basketball | 2012 | 78 | = | 75 |
+| Kuroko’s Basketball: Staffel 1 | Kuroko's Basketball | 2012 | 78 | 75 | 75 |
 | Shaman King (2021) | SHAMAN KING | 2021 | 52 | = | 52 |
 | Aggretsuko | Aggretsuko | 2018 | 50 | = | 50 |
 | Sword Art Online | Sword Art Online | 2012 | 96 | = | 49 |
@@ -92,7 +93,6 @@ Antwort.
 | Fate/Stay Night: Unlimited Blade Works | Fate/stay night [Unlimited Blade Works] | 2014 | 25 | = | 25 |
 | Baki-Dou: The Invincible Samurai | BAKI-DOU: The Invincible Samurai | 2026 | 25 | = | 25 |
 | The Seven Deadly Sins: Four Knights of the Apocalypse | The Seven Deadly Sins: Four Knights of the Apocalypse | 2023 | 36 | = | 24 |
-| Delicious in Dungeon | Delicious in Dungeon | 2024 | 25 | = | 24 |
 | T・P Bon | T・P BON | 2024 | 24 | = | 24 |
 | Swordgai The Animation | SWORD GAI: The Animation | 2018 | 24 | = | 24 |
 | Ghost in the Shell: SAC_2045 | Ghost in the Shell: SAC_2045 | 2020 | 24 | = | 24 |
@@ -115,10 +115,9 @@ Antwort.
 | Junji Ito Maniac: Japanese Tales of the Macabre | Junji Ito Maniac: Japanese Tales of the Macabre | 2023 | 12 | = | 12 |
 | Dan Da Dan | Dan Da Dan | 2024 | 24 | = | 12 |
 | Ranma 1/2 (2024) | Ranma1/2 | 2024 | 36 | = | 12 |
-| Akane-banashi | Akane-banashi | 2026 | 13 | = | 12 |
 | ID-0 | ID-0 | 2017 | 12 | = | 12 |
 | Shiboyugi: Das Phantom-Mädchen im Spiel des Todes | SHIBOYUGI: Playing Death Games to Put Food on the Table | 2026 | 12 | = | 12 |
-| Saint Seiya: Die Krieger des Zodiac – Teil 2 | SAINT SEIYA: Knights of the Zodiac | 2019 | 48 | 36 | 12 |
+| Saint Seiya: Die Krieger des Zodiac | SAINT SEIYA: Knights of the Zodiac | 2019 | 48 | 36 | 12 |
 | Pluto | PLUTO | 2023 | 8 | = | 8 |
 | Die Pokémon-Concierge | Pokémon Concierge | 2023 | 8 | = | 8 |
 | Rilakkumas Abenteuer im Vergnügungspark | Rilakkuma's Theme Park Adventure | 2022 | 8 | = | 8 |
@@ -126,7 +125,6 @@ Antwort.
 | Detektiv Conan: Zero’s Tea Time | Case Closed: Zero's Tea Time | 2022 | 7 | 6 | 6 |
 | Kakegurui Twin | KAKEGURUI TWIN | 2022 | 6 | = | 6 |
 | Spriggan | SPRIGGAN | 2022 | 6 | = | 6 |
-| JoJo’s Bizarre Adventure | JoJo's Bizarre Adventure | 2012 | 228 | 202 | 3 |
 
 ## Verzug bei laufenden Netflix-Staffeln
 
@@ -134,8 +132,7 @@ Unsere jüngste **beobachtete** Folge gegen die jüngste, die die Quelle führt.
 
 | Release | unsere Folge | beobachtet am | Folge laut Quelle | Tage seit der Beobachtung |
 |---|---|---|---|---|
-| Das Band der Unterwelt | 15 | 2026-10-10 | 17 | 50 |
-| Blue Box: Staffel 2 | 4 | 2026-10-25 | — | 35 |
+| Blue Box: Staffel 2 | 4 | 2026-10-25 | — | 49 |
 
 ## Was diese Quelle liefern kann
 

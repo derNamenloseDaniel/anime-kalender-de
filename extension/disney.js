@@ -314,6 +314,7 @@
   let dialog = null
   /* Gemeldetes bleibt eingeklappt, bis jemand danach fragt. */
   let zeigeErledigte = false
+  let zeigeZurueck = false /* wie bei Netflix: ein Klick tauscht die Liste gegen die Zurückgestellten */
 
   /**
    * Ist zu diesem Titel alles gemeldet, was Disney+ führt?
@@ -438,26 +439,14 @@
     }
   }
 
-  function dialogUmschalter(kopf, erledigte) {
-    /* Gemeldetes ist standardmäßig ausgeblendet, wie bei Netflix. */
+  function dialogUmschalter(kopf, erledigte, ruhende) {
+    const neuZeichnen = () => (dialogSchliessen(), dialogOeffnen())
+    /* Gemeldetes und Zurückgestelltes sind standardmäßig ausgeblendet, wie bei Netflix. */
     if (erledigte.length) {
-      const umschalter = document.createElement('button')
-      umschalter.type = 'button'
-      umschalter.style.cssText =
-        'padding:2px 9px;border-radius:6px;border:1px solid #ffffff33;background:none;' +
-        'color:#fff;font:11px system-ui,sans-serif;cursor:pointer'
-      const beschriften = () => {
-        umschalter.textContent = zeigeErledigte
-          ? `${erledigte.length} gemeldet ausblenden`
-          : `${erledigte.length} gemeldet zeigen`
-      }
-      beschriften()
-      umschalter.onclick = () => {
-        zeigeErledigte = !zeigeErledigte
-        dialogSchliessen()
-        dialogOeffnen()
-      }
-      kopf.appendChild(umschalter)
+      globalThis.akDisneyUmschalter(document, kopf, `${erledigte.length} gemeldet ${zeigeErledigte ? 'ausblenden' : 'zeigen'}`, () => (zeigeErledigte = !zeigeErledigte), neuZeichnen)
+    }
+    if (ruhende.length) {
+      globalThis.akDisneyUmschalter(document, kopf, `${ruhende.length} zurückgestellt ${zeigeZurueck ? 'ausblenden' : 'zeigen'}`, () => (zeigeZurueck = !zeigeZurueck), neuZeichnen)
     }
   }
 
@@ -519,7 +508,9 @@
     if (dialog) return dialogSchliessen()
     const alle = offeneEintraege()
     const erledigte = alle.filter(istErledigt)
-    const eintraege = zeigeErledigte ? alle : alle.filter((e) => !istErledigt(e))
+    const ruhende = globalThis.akDisneyListe(alle, istErledigt, zurueckBis, { zurueck: true })
+    if (!ruhende.length) zeigeZurueck = false /* ohne Zurückgestellte keine Ansicht, kein Knopf zurück */
+    const eintraege = globalThis.akDisneyListe(alle, istErledigt, zurueckBis, { erledigte: zeigeErledigte, zurueck: zeigeZurueck })
     dialog = document.createElement('div')
     /* Über dem Kasten: Der Abstand kommt aus dessen Lage, der Kasten ist unterschiedlich hoch (13.09.2026). */
     const kastenOben = disneyKasten().getBoundingClientRect().top
@@ -539,7 +530,7 @@
     durchgangKnopf(kopf, zaehlung.offen)
 
     dialogUebernahmeHinweis(kopf)
-    dialogUmschalter(kopf, erledigte)
+    dialogUmschalter(kopf, zeigeZurueck ? [] : erledigte, ruhende)
 
     const zu = document.createElement('button')
     zu.textContent = '×'
@@ -1004,7 +995,7 @@
     zeigeEnde: (info) =>
       zeigePruefung(
         globalThis.akDisneyEndeText(info, (url) => Object.values(liste).find((e) => e.url === url)?.titel ?? url),
-        { klasse: info.uebersprungen.length ? 'schlecht' : 'gut' },
+        { klasse: globalThis.akDisneyEndeRot(info) ? 'schlecht' : 'gut' },
       ),
   }
 

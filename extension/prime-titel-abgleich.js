@@ -391,7 +391,12 @@
       sieht sie samt Namen und entscheidet selbst.
     */
     const gesuchteStaffel = staffelImTitel(auftrag.titel)
-    const staffelPasst = (t) => staffelImTitel(t.titel) === gesuchteStaffel
+    /*
+      Die Reihenkarte nennt keine Staffel, führt aber mehrere („2021 · 2 Staffeln"): Prime zeigt für „The Detective Is
+      Already Dead" nur sie, Staffel 2 hängt in ihrem Staffelwähler (13.12.2026). Sie ist ein Treffer der Reihe.
+    */
+    const reihePasst = (t) => gesuchteStaffel > 1 && staffelImTitel(t.titel) === 1 && Number(t.staffeln) >= gesuchteStaffel
+    const staffelPasst = (t) => staffelImTitel(t.titel) === gesuchteStaffel || reihePasst(t)
     const genau = gleichNamig.filter((t) => typPasst(t) && staffelPasst(t))
     if (genau.length) return { art: 'genau', treffer: genau, namensgleich: gleichNamig }
     /*

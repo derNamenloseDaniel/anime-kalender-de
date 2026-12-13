@@ -67,7 +67,7 @@ function seite() {
   const signalZeile = quelle.split('\n').find((z) => z.startsWith('  const signal = '))
   pruefe('Seite: disney.js zeichnet nach jedem Seitenergebnis (signal) den Knopf neu', Boolean(signalZeile) && /zeigeUebersicht\(\)/.test(signalZeile))
   vm.runInContext(
-    `let dialog = null\nlet zeigeErledigte = false\n${zurueckBisZeile}\n${quelle.slice(uVon, uBis)}\n${quelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n${signalZeile ?? ''}`,
+    `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\n${zurueckBisZeile}\n${quelle.slice(uVon, uBis)}\n${quelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n${signalZeile ?? ''}`,
     ctx,
   )
   return {

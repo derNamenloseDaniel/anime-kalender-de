@@ -17,6 +17,7 @@ import { agentenBereich } from './agenten-pane'
 import { bereichOffen, bereichsKennung, bereichsKopf, zieleKasten } from './bereiche'
 import { zeichenJeSpalte } from './prios'
 import { ladeZiele } from './ziele-ordner'
+import { lesePrs } from './ziel-status'
 import type { ZielPlan } from './ziele-ordner'
 import { zaehleUnterwegs } from './unterwegs'
 import type { UnterwegsEintrag } from './unterwegs'
@@ -29,6 +30,7 @@ import { kalenderBereich } from './kalender-pane'
 const DATEI = 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/stand.md'
 // Je Ziel ein Ordner mit plan.md und aufgaben/ (Daniel, 20.11.2026).
 const ZIELE_ORDNER = 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/ziele'
+const ZIELE_PRS = 'C:/Users/ih/.claude/hooks/state/ziele-prs.json'
 // Je Sitzung eine Datei `<Sitzungs-ID>.txt` (Stop-Hook agenten-vorrat.js); fremde Sitzungen zählen hier nicht.
 const MARKER_ORDNER = 'C:/Users/ih/.claude/autonomer-modus'
 const PANE = 'arbeitsliste'
@@ -240,7 +242,10 @@ function zeichneLeiste($: EngineInterface, e: any, daten: LeistenDaten, start: n
 async function aktualisiereZiele($: EngineInterface): Promise<void> {
   // `$.fs` selbst darf nicht weitergereicht werden (Host-Regel): zwei Aufrufe als Funktionen.
   const dateien = { list: (p: string) => $.fs.list(p), read: (p: string) => $.fs.read(p) as Promise<string> }
-  const neu = await ladeZiele(dateien, ZIELE_ORDNER)
+  // Ziel-Tags: stand.md-Kennzeichen und PRs aus dem Hook ziele-prs.js; jede Änderung zeigt der nächste Takt (30 s).
+  const [stand, prs] = await Promise.all([dateien.read(DATEI).catch(() => ''), dateien.read(ZIELE_PRS).catch(() => '')])
+  const jetzt = await $.clock.now()
+  const neu = await ladeZiele(dateien, ZIELE_ORDNER, { stand, prs: lesePrs(prs, jetzt), jetzt })
   if (!gleich(await read($, ziele), neu)) await update($, ziele, () => neu)
 }
 

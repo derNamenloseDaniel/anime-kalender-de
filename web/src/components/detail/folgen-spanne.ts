@@ -1,4 +1,4 @@
-import { expandEvents, istErschienen } from '@shared/logic.ts'
+import { expandEvents, zaehltAlsDa } from '@shared/logic.ts'
 import type { Release, ReleaseEvent, StreamLink } from '@shared/types.ts'
 
 /** Ein Weg im Panel: `ergaenzteFolgen` sind die Folgen in `dubRanges`, die nicht belegt, sondern aus dem Wochenplan ergänzt sind (nie im Datensatz). */
@@ -12,7 +12,7 @@ const spanne = (von: number, bis: number): string => (von === bis ? String(von) 
  * nummerierten Folgen direkt danach beginnen. Leer, wenn die Nummern Lücken haben — dann sagt nur die Zahl etwas Wahres.
  */
 export function erschieneneSpanne(events: ReleaseEvent[], jetzt: Date = new Date()): string | undefined {
-  const raus = events.filter((e) => istErschienen(e, jetzt))
+  const raus = events.filter((e) => zaehltAlsDa(e, jetzt))
   if (!raus.length) return undefined
   const ohneNummer = raus.filter((e) => e.episode == null).reduce((summe, e) => summe + (e.episodeCount ?? 1), 0)
   const nummern = new Set(raus.filter((e) => e.episode != null).map((e) => e.episode!))
@@ -37,12 +37,12 @@ export function planGeschaetzt(
 ): boolean {
   const belegt = (n: number | undefined): boolean =>
     n != null && !ergaenzt.includes(n) && (bereiche ?? []).some((b) => b.dub && n >= b.from && n <= b.to)
-  return events.some((e) => istErschienen(e, jetzt) && e.estimated && !e.vorBeobachtung && !belegt(e.episode))
+  return events.some((e) => zaehltAlsDa(e, jetzt) && e.estimated && !e.vorBeobachtung && !belegt(e.episode))
 }
 
 /** Steht in den Bereichen eine Folge, die nur der fortgeschriebene Wochenplan liefert (ergänzt, ihr Termin `estimated`)? */
 export function ergaenzungGeschaetzt(releases: Release[], ergaenzt: number[] = [], jetzt: Date = new Date()): boolean {
   return releases
     .flatMap((r) => expandEvents(r))
-    .some((e) => istErschienen(e, jetzt) && e.estimated && !e.vorBeobachtung && e.episode != null && ergaenzt.includes(e.episode))
+    .some((e) => zaehltAlsDa(e, jetzt) && e.estimated && !e.vorBeobachtung && e.episode != null && ergaenzt.includes(e.episode))
 }

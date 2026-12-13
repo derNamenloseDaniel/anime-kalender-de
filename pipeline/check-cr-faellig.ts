@@ -1,5 +1,5 @@
 /**
- * Ein verstrichener Crunchyroll-Wochentermin ohne Sichtung ist „fällig“, nicht „erschienen“ (15.11.2026).
+ * Ein verstrichener Crunchyroll-Wochentermin ohne Sichtung ist „fällig“, nicht „erschienen“ (15.11.2026); bei verlässlichem Takt zählt er ab seiner Uhrzeit mit (13.12.2026).
  *
  * Anlass: „Reborn as a Space Mercenary“ Folge 7 war für 15.11. 15:00 angekündigt und kam um 15:19. Ab 15:00 zeigte die Seite
  * „7 von 13 erschienen“ und „Crunchyroll ≈ Fg. 1–7“, der Push ging raus. Eingefroren ist der Stand vom 15.11. 13:33 UTC
@@ -37,7 +37,7 @@ function pruefe(name: string, ok: boolean, info = ''): void {
 const BEOBACHTET_6 = { 1: '2026-10-04', 2: '2026-10-11', 3: '2026-10-18', 4: '2026-10-25', 5: '2026-11-01', 6: '2026-11-08' }
 
 /** Space Mercenary wörtlich aus `releases.json` (fd6c40de3), ohne Beleglisten. */
-function spaceMercenary(observed: Record<number, string>): Release {
+function spaceMercenary(observed: Record<number, string>, plan: Record<string, unknown> = {}): Release {
   return {
     slug: 'cr-GT00384006',
     titleId: 186541,
@@ -53,6 +53,7 @@ function spaceMercenary(observed: Record<number, string>): Release {
       estimated: false,
       observed,
       zeiten: { 1: '16:00', 2: '16:00', 3: '16:00' },
+      ...plan,
     },
     year: 2026,
   } as unknown as Release
@@ -103,11 +104,20 @@ for (const [name, jetzt] of [['15:05', UHR_15_05], ['15:19', UHR_15_19]] as cons
   const events = expandEvents(ohne7)
   pruefe(`${name}: Folge 7 ist nicht erschienen`, !istErschienen(f7, jetzt))
   pruefe(`${name}: Folge 7 ist fällig`, terminZustand(f7, jetzt) === 'faellig')
-  pruefe(`${name}: Pille nennt Folge 1–6`, erschieneneSpanne(events, jetzt) === '1–6', String(erschieneneSpanne(events, jetzt)))
-  pruefe(`${name}: Pille ohne ≈`, !planGeschaetzt(events, [{ from: 1, to: 6, dub: true }], [], jetzt))
+  /* Verlässlicher Takt (6 Folgen je 7 Tage nach der Vorgängerin, Plan belegt): die fällige Folge zählt ab ihrer Uhrzeit mit (13.12.2026, `zaehltAlsDa`), als Annahme mit „≈“. */
+  pruefe(`${name}: Pille nennt Folge 1–7`, erschieneneSpanne(events, jetzt) === '1–7', String(erschieneneSpanne(events, jetzt)))
+  pruefe(`${name}: Pille mit ≈`, planGeschaetzt(events, [{ from: 1, to: 6, dub: true }], [], jetzt))
   const antwort: any = berechneAntwort({ title: titel(6), releases: [ohne7], today: TAG, jetzt })
-  pruefe(`${name}: Kasten zählt 6 von 13`, antwort?.art === 'laeuft' && antwort.raus === 6 && antwort.gesamt === 13, `${antwort?.art} ${antwort?.raus}/${antwort?.gesamt}`)
+  pruefe(`${name}: Kasten zählt 7 von 13`, antwort?.art === 'laeuft' && antwort.raus === 7 && antwort.gesamt === 13, `${antwort?.art} ${antwort?.raus}/${antwort?.gesamt}`)
   pruefe(`${name}: Kasten stellt Folge 7 als fällig voran`, antwort?.haupt?.episode === 7 && antwort.faellig === true, `${antwort?.haupt?.episode} ${antwort?.faellig}`)
+}
+// Nicht verlässlicher Takt (geschätzter Plan): die fällige Folge zählt erst ab Sichtung, wie seit 15.11.2026.
+const ohne7u = spaceMercenary(BEOBACHTET_6, { estimated: true })
+for (const [name, jetzt] of [['unverlässlich 15:05', UHR_15_05], ['unverlässlich 15:19', UHR_15_19]] as const) {
+  const events = expandEvents(ohne7u)
+  pruefe(`${name}: Pille nennt Folge 1–6`, erschieneneSpanne(events, jetzt) === '1–6', String(erschieneneSpanne(events, jetzt)))
+  const antwort: any = berechneAntwort({ title: titel(6), releases: [ohne7u], today: TAG, jetzt })
+  pruefe(`${name}: Kasten zählt 6 von 13 und nennt Folge 7 fällig`, antwort?.raus === 6 && antwort.faellig === true, `${antwort?.raus} ${antwort?.faellig}`)
 }
 pruefe('Folge 7 trägt das Merkmal „ohne Sichtung“', folge(ohne7, 7).ohneSichtung === true)
 pruefe('Folge 6 (beobachtet) trägt es nicht', folge(ohne7, 6).ohneSichtung === undefined)

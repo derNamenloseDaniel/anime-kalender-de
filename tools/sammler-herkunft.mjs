@@ -128,7 +128,7 @@ export function paarAusGit(cwd, basis) {
   const zeige = (ref, datei) => {
     let text
     try {
-      text = execFileSync('git', ['show', `${ref}:${datei}`], { cwd, encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
+      text = execFileSync('git', ['show', `${ref}:${datei}`], { cwd, encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, LC_ALL: 'C', LANGUAGE: '' } })
     } catch (fehler) {
       if (/exists on disk, but not in|does not exist in|fatal: path/.test(String(fehler.stderr))) return null
       throw fehler

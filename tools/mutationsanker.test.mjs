@@ -167,7 +167,7 @@ try {
 }
 
 if (fehler.length) {
-  console.error(`✗ mutationsanker:${fehler.length} Fälle rot`)
+  console.error(`✗ mutationsanker: ${fehler.length} Fälle rot`)
   process.exit(1)
 }
 console.log('✓ mutationsanker: alle Fälle grün')

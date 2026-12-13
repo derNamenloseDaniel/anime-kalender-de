@@ -191,13 +191,15 @@ assert.match(a1.stdout, /^ALARM Deploy seit [0-9.]+ h ohne Erfolg/m)
 assert.doesNotMatch(fahre(FRISCH).stdout, /ALARM/)
 
 // Dossier der Wache: Datei 12 trägt dieselbe Zeile (cwd = Wegwerfordner, die übrigen Quellen melden ihre Fehler selbst).
+// Jede dieser fehlschlagenden Quellen bekäme in `mitWiederkehr` 20 s Pause vor dem zweiten Versuch (5 Quellen x 2 Läufe = 200 s, gemessen 13.12.2026: Test ohne Fix > 150 s, mit Pause 0 unter 1 s);
+// der Test prüft nur Datei 12, die Wiederkehr selbst prüft wache-dossier-wiederkehr (Pause 0 wie wache-limit-haenger.test.mjs).
 const dossier = fileURLToPath(new URL('./wache-urteil-dossier.mjs', import.meta.url))
 const wegwerf = mkdtempSync(join(tmpdir(), 'bestand-rot-'))
 try {
   const code = `const {sammle}=await import(${JSON.stringify(pathToFileURL(dossier).href)});const d=sammle().find(([n])=>n==="12-bestandsbau-alarm.txt");console.log(d?d[1]:"FEHLT")`
-  const d1 = spawnSync(process.execPath, ['--import', stub(ALT), '--input-type=module', '-e', code], { encoding: 'utf8', cwd: wegwerf })
+  const d1 = spawnSync(process.execPath, ['--import', stub(ALT), '--input-type=module', '-e', code], { encoding: 'utf8', cwd: wegwerf, env: { ...process.env, WACHE_WIEDERHOLUNG_PAUSE_MS: '0' } })
   assert.match(d1.stdout, /^ALARM Bestandsbau seit [\d.]+ h rot/m, d1.stderr)
-  const d2 = spawnSync(process.execPath, ['--import', stub(FRISCH), '--input-type=module', '-e', code], { encoding: 'utf8', cwd: wegwerf })
+  const d2 = spawnSync(process.execPath, ['--import', stub(FRISCH), '--input-type=module', '-e', code], { encoding: 'utf8', cwd: wegwerf, env: { ...process.env, WACHE_WIEDERHOLUNG_PAUSE_MS: '0' } })
   assert.match(d2.stdout, /^Bestandsbau: kein Alarm/m, d2.stderr)
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })

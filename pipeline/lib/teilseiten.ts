@@ -19,19 +19,6 @@ export interface TeilseitenPruefung {
   grund: string
 }
 
-/**
- * Die Einträge einer Prüfliste, deren Titel weder im Bestand noch im Katalog noch zurückgestellt (Quarantäne, `meta.quarantaene`)
- * ist oder die ohne Grund dastehen. Ein zurückgestellter Titel fehlt dem Bestand, ist aber nicht verloren (13.12.2026, Lauf 49137830634).
- */
-export function prueflisteMaengel(
-  liste: readonly TeilseitenPruefung[],
-  bestandIds: ReadonlySet<number>,
-  katalogIds: ReadonlySet<number>,
-  zurueckIds: ReadonlySet<number> = new Set(),
-): TeilseitenPruefung[] {
-  return liste.filter((p) => !((bestandIds.has(p.titleId) || katalogIds.has(p.titleId) || zurueckIds.has(p.titleId)) && p.grund.length > 0))
-}
-
 export function jahrRang(t: Title): number {
   return (t.jpYear ?? 0) * 100 + ({ WINTER: 1, SPRING: 2, SUMMER: 3, FALL: 4 }[t.jpSeason ?? ''] ?? 0)
 }
@@ -56,3 +43,17 @@ export function geteilteAdressen(
   for (const liste of je.values()) liste.sort((a, b) => jahrRang(a.title) - jahrRang(b.title) || a.title.id - b.title.id)
   return je
 }
+
+/**
+ * Die Einträge einer Prüfliste, deren Titel weder im Bestand noch im Katalog noch zurückgestellt (Quarantäne, `meta.quarantaene`)
+ * ist oder die ohne Grund dastehen. Ein zurückgestellter Titel fehlt dem Bestand, ist aber nicht verloren (13.12.2026, Lauf 49137830634).
+ */
+export function prueflisteMaengel(
+  liste: readonly TeilseitenPruefung[],
+  bestandIds: ReadonlySet<number>,
+  katalogIds: ReadonlySet<number>,
+  zurueckIds: ReadonlySet<number> = new Set(),
+): TeilseitenPruefung[] {
+  return liste.filter((p) => !((bestandIds.has(p.titleId) || katalogIds.has(p.titleId) || zurueckIds.has(p.titleId)) && p.grund.length > 0))
+}
+

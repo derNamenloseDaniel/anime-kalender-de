@@ -34,7 +34,7 @@ function lauf({ delta = DELTA, kasten = KASTEN, lage = 'befund', ausgelassen, st
       writeFileSync(join(ort, ZIEL), `# alt\n| Zeitpunkt | a | b | c |\n|---|---|---|---|\n${altezeilen.join('\n')}\n`)
     }
     const args = argumente ?? [delta === null ? 'fehlt.txt' : 'delta.txt', kasten === null ? 'fehlt.txt' : 'kasten.txt', lage]
-    const p = spawnSync(process.execPath, ['--import', VORLAUF, SCHREIBER, ...args], { cwd: ort, encoding: 'utf8', env: { ...process.env, TZ: 'UTC' }, windowsHide: true })
+    const p = spawnSync(process.execPath, ['--import', VORLAUF, SCHREIBER, ...args], { cwd: ort, encoding: 'utf8', env: { ...process.env, TZ: 'UTC' }, windowsHide: true, timeout: 60000 })
     const text = existsSync(join(ort, ZIEL)) ? readFileSync(join(ort, ZIEL), 'utf8') : ''
     const gemerkt = existsSync(join(ort, STAND)) ? JSON.parse(readFileSync(join(ort, STAND), 'utf8')) : null
     return { p, text, gemerkt, zeilen: text.split('\n').filter((z) => /^\| \d{2}\.\d{2}\.\d{4} /.test(z)) }

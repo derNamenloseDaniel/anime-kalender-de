@@ -35,7 +35,7 @@ function lauf({ zaehlen, liste = { pruefungen: [] }, listeText = '', token = 'ge
     const env = { ...process.env }
     delete env.LAUF_TOKEN
     if (token) env.LAUF_TOKEN = token
-    return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(code)}`, WACHE], { cwd: ort, encoding: 'utf8', env, windowsHide: true })
+    return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(code)}`, WACHE], { cwd: ort, encoding: 'utf8', env, windowsHide: true, timeout: 60000 })
   } finally {
     rmSync(ort, { recursive: true, force: true })
   }

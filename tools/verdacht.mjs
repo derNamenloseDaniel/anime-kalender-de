@@ -227,19 +227,21 @@ export function justwatchWiderspruch(wurzel, plattform) {
  * **Sechste Quelle: ein Nein, das neu gemessen werden soll** (`shared/nein-wiedervorlage.ts`, 12.10.2026).
  *
  * Ein belegtes Nein nahm den Verweis aus dem Datensatz, und damit fiel der Titel aus jeder Prüfliste: Kam die Synchro
- * später doch, merkte es niemand („Snowball Earth“). Nach 28 Tagen oder sobald der Kalender einen Termin des Anbieters
- * zeigt, kommt der Titel zurück. Der Beleg bleibt gültig; eine Meldung nach `seit` löst ihn ab oder bestätigt ihn.
+ * später doch, merkte es niemand („Snowball Earth“). Der Titel kommt zurück, sobald der Kalender einen Termin des Anbieters zeigt
+ * oder eine Ankündigung nach dem Nein deutschen Ton nennt; nach 28 Tagen nur, wenn das Nein vor dem Stichtag des Anbieters liegt
+ * (13.12.2026, `NEIN_STICHTAG`). Der Beleg bleibt gültig; eine Meldung nach `seit` löst ihn ab oder bestätigt ihn.
  *
  * @param {import('../shared/nein-wiedervorlage.ts').NeinFall[]} faelle
- * @returns {Map<number, {neinFrist: {messAm: string, alterTage: number, grund: string, kachelAm?: string}, seit: string, url?: string}>}
+ * @returns {Map<number, {neinFrist: {messAm: string, alterTage: number, grund: string, kachelAm?: string, anlass?: object, vorStichtag?: object}, seit: string, url?: string}>}
  */
 export function neinFaelleJeTitel(faelle, plattform) {
   const raus = new Map()
   for (const f of faelle) {
     if (f.platform !== plattform || raus.has(f.titleId)) continue
-    const { messAm, alterTage, grund, kachelAm, url, zuletztAm, zuletztTage } = f
+    const { messAm, alterTage, grund, kachelAm, anlass, vorStichtag, url, zuletztAm, zuletztTage } = f
     const zuletzt = zuletztAm ? { zuletztAm, zuletztTage } : {}
-    raus.set(f.titleId, { neinFrist: { messAm, alterTage, grund, ...(kachelAm ? { kachelAm } : {}), ...zuletzt }, seit: messAm, ...(url ? { url } : {}) })
+    const neinFrist = { messAm, alterTage, grund, ...(kachelAm ? { kachelAm } : {}), ...(anlass ? { anlass } : {}), ...(vorStichtag ? { vorStichtag } : {}), ...zuletzt }
+    raus.set(f.titleId, { neinFrist, seit: messAm, ...(url ? { url } : {}) })
   }
   return raus
 }
@@ -339,8 +341,12 @@ export function verdachtHinweis(v) {
     )
   }
   if (v.neinFrist) {
-    const { messAm, alterTage, grund, kachelAm, zuletztAm, zuletztTage } = v.neinFrist
+    const { messAm, alterTage, grund, kachelAm, anlass, vorStichtag, zuletztAm, zuletztTage } = v.neinFrist
     if (grund === 'kachel') return `Wiedervorlage: Unser Beleg vom ${messAm} sagt „nein“, seit ${kachelAm} nennt der Kalender hier einen Termin — bitte erneut melden`
+    const nein = zuletztAm ? `„nein“ (zuerst ${messAm}, zuletzt ${zuletztAm})` : `„nein“ vom ${zuletztAm ?? messAm}`
+    if (grund === 'ankuendigung') return `Wiedervorlage: ${anlass.quelle} kündigt am ${anlass.am} deutschen Ton an (unser ${nein}) — bitte erneut melden`
+    /* Ein Alter allein ist kein Grund mehr (13.12.2026), nur ein Nein aus der Zeit vor der verlässlichen Version kommt einmal zurück. */
+    if (vorStichtag) return `Wiedervorlage: Das ${nein} stammt aus der Zeit vor Version ${vorStichtag.version}, bitte einmal nachmessen`
     /* Nach einer Nachmessung zählt die Frist von dort (07.12.2026: „vom 2026-09-09 ist 89 Tage alt“ verschwieg die Meldung vom 09.11.). */
     return zuletztAm
       ? `Wiedervorlage: Das „nein“ (zuerst ${messAm}, zuletzt ${zuletztAm}) ist ${zuletztTage} Tage alt — bitte erneut melden`

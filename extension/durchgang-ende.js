@@ -120,13 +120,13 @@
     kopf.appendChild(zu)
     kasten.appendChild(kopf)
     if (m.grund) kasten.appendChild(el(doc, 'div', 'ak-ende-grund', m.grund))
-    if (m.fehler) kasten.appendChild(el(doc, 'div', 'ak-ende-fehler', m.fehler))
+    if (m.fehler) kasten.appendChild(el(doc, 'div', 'ak-ende-meldung', m.fehler))
     if (m.zahlen.length) {
       const ul = el(doc, 'ul', 'ak-ende-zahlen')
       for (const z of m.zahlen) {
         const li = el(doc, 'li', z.achtung && z.n ? 'ak-ende-zahl ak-ende-achtung' : 'ak-ende-zahl')
         li.appendChild(el(doc, 'b', null, z.n))
-        li.appendChild(doc.createTextNode(` ${z.wort}`))
+        li.appendChild(el(doc, 'span', null, ` ${z.wort}`))
         ul.appendChild(li)
       }
       kasten.appendChild(ul)

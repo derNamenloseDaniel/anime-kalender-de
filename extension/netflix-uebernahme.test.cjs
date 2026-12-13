@@ -80,7 +80,9 @@ async function pruefeStaffeln(melder) {
   const keinUrteil = g7.akNetflixEnde('x', new Map([['9', 'zurueck']]), new Set(), 3, titel, new Set(), null, new Map())
   pruefe('Kopf: zurückgestellt zählt nicht als Urteil → weiter rot, kein „nicht bei Netflix“ im Text', keinUrteil.rot === true && !/nicht bei Netflix/.test(keinUrteil.text), keinUrteil)
   const kopf = readFileSync(__dirname + '/netflix-durchgang-steuerung.js', 'utf8')
-  pruefe('melder.js: Kopfzeile nutzt uebersprungenText und färbt rot, keine Namensliste mehr', kopf.includes('ende.uebersprungenText') && kopf.includes('ak-durchgang-rot') && !kopf.includes('namen.join'), kopf.length)
+  /* Seit 13.12.2026 (gemeinsamer Endkasten): rot über `ende.rot`, die Titel stehen in einer Gruppe, die ab 13 Einträgen zugeklappt bleibt (statt Namensliste im Kopf). */
+  const endeKasten = readFileSync(__dirname + '/durchgang-ende.js', 'utf8')
+  pruefe('Endkasten: rot aus ende.rot, Titel als Gruppe, lange Gruppen zugeklappt', kopf.includes('fehler: ende.rot ?') && kopf.includes("art: 'uebersprungen'") && /const OFFEN_BIS = 12/.test(endeKasten) && !kopf.includes('namen.join'), kopf.length)
   pruefe('melder.js reicht vorfallMelden durch', melder.includes('akNetflixBesuchtStand(), offeneTitel, undefined, vorfallMelden)'))
 }
 

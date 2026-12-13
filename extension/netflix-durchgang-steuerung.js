@@ -4,30 +4,42 @@
 */
 
 /**
- * Zeichnet (oder entfernt) die Zeile „Durchgang fertig / abgebrochen" im Kasten.
- * `zeile()`: liefert `.ak-z-melden` oder `null`; `ende`: `durchgangEnde` oder `null`; `zurueck`: Text der zurückgestellten Titel.
+ * Daten des gemeinsamen Endkastens (`durchgang-ende.js`) aus `durchgangEnde` (`akNetflixEnde`).
+ * `zurueck`: Zahl der von anderen Durchgängen zurückgestellten Titel; `titelFuer(id)`: `{ titel, grund }` je übersprungenem Titel.
  */
-globalThis.akNetflixEndeZeigen = (zeileHolen, ende, zurueck) => {
+globalThis.akNetflixEndeDaten = (ende, zurueck, titelFuer) => {
+  /* „Fertig“ nur, wenn alle Titel durchlaufen sind; „abgebrochen“ bei Hand, Schutz oder Fehler (4060). */
+  const bremse = /^Netflix zeigte (\d+) Titel ohne Inhalt/.exec(ende.grund)
+  const z = ende.zaehlung ?? {}
+  const titel = (ende.uebersprungen ?? []).map((id) => {
+    const t = titelFuer(id) ?? {}
+    return { titel: t.titel || `Netflix-Titel ${id}`, url: `https://www.netflix.com/title/${id}`, grund: t.grund == null ? null : String(t.grund) }
+  })
+  /* Der Erinnern-Knopf ist eine Auskunft (angekündigt), kein offener Fall: zurückgestellt wie in `akNetflixEnde`. */
+  const erinnern = (e) => /^Erinnern-Knopf/.test(String(e.grund))
+  return {
+    fertig: ende.grund === 'kein offener Auftrag mehr' || Boolean(bremse),
+    grund: ende.grund,
+    fehler: ende.rot ? 'Nichts gemessen: der Durchgang hat nichts geliefert, nicht „ok“ melden' : null,
+    zahlen: [
+      { n: z.besucht, wort: 'besucht' },
+      { n: z.gemessen, wort: 'gemessen' },
+      z.nichtDa ? { n: z.nichtDa, wort: 'nicht bei Netflix (gemeldet)' } : null,
+      { n: z.wartend, wort: 'warten auf Übernahme' },
+      bremse ? { n: Number(bremse[1]), wort: 'ohne Inhalt, bleiben offen', achtung: true } : null,
+      zurueck ? { n: zurueck, wort: 'aus früheren Durchgängen zurückgestellt' } : null,
+    ].filter(Boolean),
+    gruppen: [
+      { art: 'uebersprungen', eintraege: titel.filter((e) => !erinnern(e)) },
+      { art: 'zurueck', eintraege: titel.filter(erinnern) },
+    ],
+  }
+}
+
+/** Zeigt (oder entfernt, `ende = null`) den Endkasten im Netflix-Kasten; `kasten()` liefert ihn (`netflixKasten`). */
+globalThis.akNetflixEndeZeigen = (kasten, ende, zurueck, titelFuer) => {
   try {
-    const zeile = zeileHolen()
-    if (!zeile) return
-    let el = zeile.querySelector('.ak-durchgang-ende')
-    if (!ende) return el?.remove()
-    if (!el) {
-      el = document.createElement('div')
-      el.className = 'ak-hinweis ak-durchgang-ende'
-      zeile.appendChild(el)
-    }
-    el.classList.toggle('ak-durchgang-rot', Boolean(ende.rot))
-    /* „Fertig“ nur, wenn alle Titel durchlaufen sind; „abgebrochen“ bei Hand, Schutz oder Fehler (4060). */
-    const bremse = /^Netflix zeigte (\d+) Titel ohne Inhalt/.exec(ende.grund)
-    const fertig = ende.grund === 'kein offener Auftrag mehr' || Boolean(bremse)
-    const offen = (ende.zaehlung?.uebersprungen ?? 0) + Number(bremse?.[1] ?? 0)
-    el.textContent =
-      (fertig ? `Durchgang fertig${offen ? ` · ${offen} offen` : ''}` : `Durchgang abgebrochen · ${ende.grund}`) +
-      (fertig && offen ? ende.uebersprungenText.replace(/^ · übersprungen: \d+/, '') : ende.uebersprungenText) +
-      (zurueck + ende.text)
-    el.title = ende.grund
+    globalThis.akDurchgangEndeZeigen(kasten(), ende ? globalThis.akNetflixEndeDaten(ende, zurueck, titelFuer) : null)
   } catch {
     /* Eine Anzeige darf den Takt nicht aufhalten. */
   }

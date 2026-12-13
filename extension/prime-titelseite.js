@@ -57,13 +57,30 @@ globalThis.akPrimeFortschritt = (lauf) => {
   return { gesamt, nr: Math.min(lauf.fertig.length + 1, gesamt) }
 }
 
-/* Ergebnisbericht der Prime-Liste, Aufbau wie Disney+ (`akDisneyEndeText`): Kopf mit Zahlen, dann je Auffälligem eine Zeile. */
-globalThis.akPrimeEndeText = (ende) => {
-  const zahlen = [ende.erledigt != null && `${ende.erledigt} Titel`, ende.seiten != null && `${ende.seiten} Seiten gemeldet`].filter(Boolean)
-  const kopf = [ende.grund === 'nichts mehr offen' ? 'Durchgang fertig' : `Durchgang beendet · ${ende.grund}`, ...zahlen].join(' · ')
-  const hand = ende.uebersprungen?.length ? `\n${ende.uebersprungen.length} selbst prüfen:\n${ende.uebersprungen.map((u) => `• ${u}`).join('\n')}` : ''
-  return kopf + hand + (ende.suchen ? `\n${ende.suchen} Suchaufträge von Hand` : '')
+/*
+  Eine Zeile der Handliste (`akPrimeUebersprungen`: „Titel · Staffel n – Grund → Adresse") als Eintrag des Endkastens:
+  Titel, Grund und Adresse getrennt, damit der Titel ein Link ist statt einer rohen Adresse. Getrennt wird am ersten
+  „ – ", weil der Grund selbst einen Seitentitel mit Gedankenstrich enthalten kann.
+*/
+globalThis.akPrimeHandEintrag = (zeile) => {
+  const s = String(zeile ?? '')
+  const pfeil = /^([\s\S]*?) → (https:\/\/\S+)$/.exec(s)
+  const ohne = pfeil ? pfeil[1] : s
+  const i = ohne.indexOf(' – ')
+  return { titel: i < 0 ? ohne : ohne.slice(0, i), url: pfeil?.[2] ?? null, grund: i < 0 ? null : ohne.slice(i + 3) }
 }
+
+/* Daten des gemeinsamen Endkastens (`durchgang-ende.js`) aus dem gespeicherten Ende eines Prime-Durchgangs. */
+globalThis.akPrimeEndeDaten = (ende) => ({
+  fertig: ende.grund === 'nichts mehr offen',
+  grund: ende.grund,
+  zahlen: [
+    ende.erledigt != null && { n: ende.erledigt, wort: 'Titel' },
+    ende.seiten != null && { n: ende.seiten, wort: 'Seiten gemeldet' },
+    ende.suchen ? { n: ende.suchen, wort: 'Suchaufträge von Hand', achtung: true } : null,
+  ].filter(Boolean),
+  gruppen: [{ art: 'pruefen', eintraege: (ende.uebersprungen ?? []).map(globalThis.akPrimeHandEintrag) }],
+})
 
 /*
   Ein Titel gilt als frisch gemeldet, wenn **seine eigene Seite** gemeldet hat — nicht, wenn irgendeine Staffel

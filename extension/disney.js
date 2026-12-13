@@ -1001,11 +1001,9 @@
     melden,
     meldeGebiet: (url) => meldeWeg(offeneEintraege().find((e) => e.url === url) ?? { url }),
     merkeZiel,
+    /* Der Endkasten ist derselbe wie bei Netflix und Prime (`durchgang-ende.js`), nicht mehr der Text im Melde-Knopf. */
     zeigeEnde: (info) =>
-      zeigePruefung(
-        globalThis.akDisneyEndeText(info, (url) => Object.values(liste).find((e) => e.url === url)?.titel ?? url),
-        { klasse: info.uebersprungen.length ? 'schlecht' : 'gut' },
-      ),
+      globalThis.akDurchgangEndeZeigen(disneyKasten(), globalThis.akDisneyEndeDaten(info, (url) => Object.values(liste).find((e) => e.url === url)?.titel ?? null)),
   }
 
   void briefkastenHolen().then(zeigeUebersicht)

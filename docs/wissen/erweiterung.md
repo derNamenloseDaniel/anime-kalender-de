@@ -2073,7 +2073,7 @@ ohne Ergebnis nach drei Minuten (Umleitung, Fehlerseite) wird übersprungen und 
   `report-start.ts`. Die Liste wuchs von 1,3 auf 10,9 KB.
 - **Gemeldet bleibt erledigt:** `briefkastenHolen` liest zusätzlich das Worker-Feld `gemeldet`
   (auch Übernommenes seit dem Prüfstand); `istErledigt` prüft beides.
-- **Die Endanzeige des Durchgangs nennt den Grund** je übersprungenem Titel (`akDisneyEndeText`).
+- **Die Endanzeige des Durchgangs nennt den Grund** je übersprungenem Titel (seit 13.12.2026 `akDisneyEndeDaten` für den gemeinsamen Endkasten `durchgang-ende.js`).
 - Tests: `disney.test.cjs` (Liste, Naruto 53/59/54, `gemeldet`, Endtext).
 
 ### Der Weg ohne Klick trägt über die Adresse (28.09.2026)
@@ -2730,7 +2730,7 @@ Anlass: Daniel, Cautious Hero (81196818): Klick aus der Liste landete auf `/brow
 
 Anlass: Daniel, Erweiterung 4.32.134: Die Zeile blieb über Titel hinweg bei „4 von 128 geprüft“, der Knopf stand auf „⏹ 0/0 — abbrechen“. Ursache (gemessen am Code und im neuen Test, alter Stand gab `[0,0,0,0,0,0,0]`): `akNetflixSprung` gibt bei Umleitung auf die Startseite („nicht bei Netflix“) den Sprung per `selbstWeiter(1)` zurück (`selbstGezaehlt` sinkt um 1 und steigt für den nächsten Titel wieder), der Titel war erledigt, zählte aber nicht; die Zeile rechnet `gezaehlt - 1`. Der Knopf las die Folgen des einen Titels (`DURCHLAUF.fertig/gesamt`, nach jedem Neuladen 0/0). Jetzt: `selbstWeiter(frei, nichtDa)` zählt solche Titel im `sessionStorage` (`ak-netflix-erledigt`, `akNetflixErledigtZaehlen`/`akNetflixErledigtStand`; `akNetflixZaehlerSetze(0|null)` setzt sie zurück), `akNetflixFortschritt` addiert sie (der Schutz gegen zu viele Sprünge rechnet unverändert mit `selbstGezaehlt`). Der Knopf im Durchgang zeigt `geprueft/grenze` derselben Funktion (`akNetflixKnopfZahl`, `taktTun.fortschritt()`) und wird im Takt nachgezogen (`akNetflixKnopfNachziehen`). Test: `netflix-durchgang-fortschritt.test.cjs` (sieben Neuladungen mit zurückgegebenem Titel), Mutanten `tools/mutationen/netflix-durchgang-fortschritt.json`.
 
-Nachtrag 16.11.2026 (Endzeile): `besucht` der Endzeile nennt Zähler plus zurückgegebene Titel (`akNetflixErledigtStand` bleibt am Ende stehen, der nächste Start setzt auf 0). Der Anhang „N zurückgestellt“ (`zurueckText`) zählt bewusst die Titel anderer Durchgänge (die dieses Laufs stehen unter „übersprungen“) und heißt jetzt „davor schon zurückgestellt (andere Durchgänge): N“. „zurück bis“ zeigt für einen anderen Tag das Datum (`ansichtZeit`), eine bloße Uhrzeit heißt heute.
+Nachtrag 16.11.2026 (Endzeile): `besucht` der Endzeile nennt Zähler plus zurückgegebene Titel (`akNetflixErledigtStand` bleibt am Ende stehen, der nächste Start setzt auf 0). Der Anhang „N zurückgestellt“ (`zurueckText`, seit 13.12.2026 die Zahl `zurueckAnzahl()` im Endkasten) zählt bewusst die Titel anderer Durchgänge (die dieses Laufs stehen unter „übersprungen“) und heißt jetzt „davor schon zurückgestellt (andere Durchgänge): N“. „zurück bis“ zeigt für einen anderen Tag das Datum (`ansichtZeit`), eine bloße Uhrzeit heißt heute.
 
 ## Prüflisten-Dialog: eine Sammelanfrage statt einer je Titel (16.11.2026, Issue 4058)
 
@@ -2934,3 +2934,14 @@ Daniel (07.12.2026, 02:03, 4.32.267): „22 Prime-Titel · 1 Suchen offen · Lis
 - **Netflix, Disney+:** nicht übernommen — sie haben eigene Listenansichten (`netflix-liste-ansicht.js`, `disney-anzeige.js`); `offene-netflix.js` trägt 0 Einträge mit `erneut`, `offene-disney.js` 0 (5 mit `seit`).
 - **Falle:** Eine Funktion im Block `{ … }` eines Erweiterungsskripts ist für `tsc` global; `function abschnitt()` kollidierte mit einer gleichnamigen Variable in `prime-fassungen.js` (TS2339 dort). Hilfsfunktionen in Blockdateien eindeutig benennen.
 - **Tests:** `tools/wiedervorlage-zwei-adressen.test.mjs` (gegen `origin/zug` 2 Fehler), `tools/prime-grund-im-stand.test.mjs` (alt 4 Fehler), `tools/prime-erneut-bereich.test.mjs` (alt Absturz; drei Mutanten rot), `tools/nein-zuletzt-text.test.mjs` (alt 2 Fehler). Keine Versionsanhebung im PR (`extension-version.yml` zählt nach dem Merge).
+
+## Endkasten „Durchgang fertig“: eine Darstellung für Netflix, Prime und Disney+ (13.12.2026)
+
+Daniel, 13.12.2026 (4.32.268): „warum wird durchgang fertig bei amazon anders dargestellt als bei anderen seiten?“ Bis dahin baute jede Plattform ihren Bericht selbst: Prime als Fließtext mit rohen Adressen oben in der Prüfliste (`akPrimeEndeText`), Disney+ als Text im roten Melde-Knopf (`akDisneyEndeText`, rot bei jedem Übersprungenen), Netflix als graue Zeile in der Meldezeile (`akNetflixEndeZeigen`).
+
+- **Eine Datei:** `extension/durchgang-ende.js` (Modell, Farbregel, Text, DOM) mit Stil `.ak-ende*` in `melder.css`. Jede Plattform liefert nur Daten (`akNetflixEndeDaten`, `akPrimeEndeDaten`, `akDisneyEndeDaten`): `{ fertig, grund, fehler?, zahlen, gruppen, hinweis? }`.
+- **Ort:** im Kasten unten rechts (`akBox`), eigener Platz `.ak-z-ende` vor der Fußzeile; der Kasten liegt über der Prime-Prüfliste (z-index), Prime zeichnet ihn im Kasten-Takt (`kastenTakt`). Auf Amazon-Seiten außerhalb von Prime Video gibt es keinen Kasten, also auch keinen Bericht.
+- **Farbregel:** rot nur bei Fehler (Abbruchgrund außer „von Hand…“, „abgebrochen“, „Tageslimit…“; Netflix „nichts gemessen“; Disney+ „Meldung kam nicht an“), gelb bei „selbst prüfen“/„übersprungen“ oder einer Zahl mit `achtung` (Netflix-Bremse, Prime-Suchaufträge), sonst grün (fertig) oder grau (von Hand, Tageslimit).
+- **Gruppen** als `<details>`: „selbst prüfen“ und „übersprungen“ offen bis 12 Einträge, „zurückgestellt“ und „gemeldet“ zu. Titel sind Links (nur `https:`), Prime trennt Titel, Grund und Adresse aus der Handliste (`akPrimeHandEintrag`, am ersten „ – “).
+- **Schließen:** × merkt den Bericht im `sessionStorage` (`ak-durchgang-ende-zu`, Schlüssel = Text des Berichts); derselbe Bericht bleibt im Tab zu, ein neuer erscheint wieder. Gleicher Inhalt wird nicht neu gebaut (sonst klappten Gruppen bei jedem Takt zu).
+- **Tests:** `durchgang-ende.test.cjs` (Aufbau, Farbregel je Fall, Platz, Schließen), `durchgang-ende-plattformen.test.cjs` (jede Plattform ruft den gemeinsamen Kasten). Hilfs-DOM ohne jsdom: `test-mini-dom.cjs`.

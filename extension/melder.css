@@ -282,10 +282,6 @@ button.ak-zu:hover { color: #e6edf3; }
 }
 
 .ak-hinweis { color: #8b949e; font-size: 11px; }
-/* Durchgang ohne Messung (besucht > 0, gemessen 0): rot, damit niemand „ok“ liest. */
-.ak-hinweis.ak-durchgang-rot { color: #f85149; font-weight: 600; }
-/* Ergebnisbericht in der Prüfliste (Prime, Disney+): eine Zeile je Auffälligem. */
-.ak-dialog .ak-durchgang-ende { white-space: pre-line; }
 /* Fortschritt des Durchgangs: schmaler Balken, Anteil über --ak-anteil. */
 .ak-durchgang-balken {
   height: 3px;
@@ -1946,7 +1942,7 @@ html.ak-icon-da.ak-eingeklappt .ak-uebersicht.ak-amazon-uebersicht:not(.ak-ueber
 }
 .ak-ende-zu:hover { color: #e6edf3; background: #30363d; }
 .ak-ende-grund { margin-top: 2px; color: #c9d1d9; }
-.ak-ende-fehler { margin-top: 4px; color: #ff7b72; font-weight: 600; }
+.ak-ende-meldung { margin-top: 4px; color: #ff7b72; font-weight: 600; }
 .ak-ende-zahlen { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .ak-ende-zahl { padding: 1px 7px; border: 1px solid #30363d; border-radius: 999px; color: #c9d1d9; }
 .ak-ende-zahl b { color: #e6edf3; font-weight: 600; }

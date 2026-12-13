@@ -4981,7 +4981,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     dialog.appendChild(kasten)
 
     const { suche, umschalter } = listenKopfBauen(kasten)
-    listenZeilen().durchgangEndeZeile(kasten)
 
     const inhalt = document.createElement('div')
     inhalt.className = 'ak-liste'
@@ -6472,6 +6471,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         kasten = kastenSkelett()
         kasten.classList.add('ak-nur-huelle')
       }
+      listenZeilen().durchgangEndeZeigen(kasten)
 
       /*
         **Jede Zeile hat ihren Platz, und der bleibt leer, bis sein Inhalt da

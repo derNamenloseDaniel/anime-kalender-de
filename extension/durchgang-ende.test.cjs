@@ -79,7 +79,7 @@ pruefe('Über 12 Einträge bleibt auch „selbst prüfen“ zu', lang.querySelec
 kasten.querySelector('.ak-ende-zu').klick()
 pruefe('Schließen ruft den Rückruf', zu.length === 1)
 const rot = bauen(doc, { fertig: false, grund: 'Störung E1', fehler: 'nichts gemessen' }, () => {})
-pruefe('Fehler: rot, Grund- und Fehlerzeile', rot.className === 'ak-ende ak-ende-fehler' && rot.querySelector('.ak-ende-grund').textContent === 'Störung E1' && rot.querySelector('.ak-ende-fehler').textContent === 'nichts gemessen')
+pruefe('Fehler: rot, Grund- und Fehlerzeile', rot.className === 'ak-ende ak-ende-fehler' && rot.querySelector('.ak-ende-grund').textContent === 'Störung E1' && rot.querySelector('.ak-ende-meldung').textContent === 'nichts gemessen')
 
 console.log('Platz im Kasten')
 const box = doc.createElement('div')

@@ -187,17 +187,27 @@
       },
     }
   }
-  /** Der Text der Endanzeige: je übersprungenem Titel eine Zeile mit Grund — `titelFuer(url)` liefert den Namen. */
-  function endeText({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
-    const rest = uebersprungen.length ? `, ${uebersprungen.length} übersprungen` : ''
-    const kopf = `Durchgang ${grund === 'nichts mehr offen' ? 'fertig' : 'beendet'}${rest} · ${erledigt} Titel${grund.startsWith('Tageslimit') ? ` — ${grund}` : ''}`
-    const bereits =
-      (schon.length ? `\n${schon.length} schon gemeldet: ${schon.map(titelFuer).join(', ')}` : '') +
-      (gebiet.length ? `\n${gebiet.length} als „nicht in deinem Gebiet verfügbar“ gemeldet: ${gebiet.map(titelFuer).join(', ')}` : '') +
-      (zurueck.length ? `\n${zurueck.length} zurückgestellt (7 Tage, Disney+ zeigte „nicht verfügbar"): ${zurueck.map(titelFuer).join(', ')}` : '')
-    if (!uebersprungen.length) return kopf + bereits
-    const zeilen = uebersprungen.map((u) => `• ${titelFuer(u.url)}: ${u.grund}`)
-    return `${kopf}${bereits}\n${uebersprungen.length} übersprungen:\n${zeilen.join('\n')}`
+  /**
+   * Daten des gemeinsamen Endkastens (`durchgang-ende.js`): Übersprungenes ist „selbst prüfen“, Gebiet und „schon gemeldet“
+   * stehen unter „gemeldet“. `titelFuer(url)` liefert den Namen; eine gescheiterte Meldung ist ein Fehler (rot).
+   */
+  function endeDaten({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
+    const eintrag = (url, warum) => {
+      const name = titelFuer(url)
+      return { titel: name && name !== url ? name : 'Titel ohne Namen', url, grund: warum }
+    }
+    const gescheitert = uebersprungen.filter((u) => u.grund === 'Meldung kam nicht an').length
+    return {
+      fertig: grund === 'nichts mehr offen',
+      grund,
+      fehler: gescheitert ? `${gescheitert} Meldung${gescheitert === 1 ? '' : 'en'} kam${gescheitert === 1 ? '' : 'en'} nicht an` : null,
+      zahlen: [{ n: erledigt, wort: 'Titel' }],
+      gruppen: [
+        { art: 'pruefen', eintraege: uebersprungen.map((u) => eintrag(u.url, u.grund)) },
+        { art: 'zurueck', eintraege: zurueck.map((u) => eintrag(u, '7 Tage, Disney+ zeigte „nicht verfügbar“')) },
+        { art: 'gemeldet', eintraege: [...schon.map((u) => eintrag(u, 'schon gemeldet')), ...gebiet.map((u) => eintrag(u, 'nicht in deinem Gebiet verfügbar'))] },
+      ],
+    }
   }
   /**
    * Zeigt die Seite Disney+' Hinweis „Dieser Inhalt ist zurzeit nicht in deinem Gebiet verfügbar."?
@@ -233,7 +243,7 @@
     if (offen) return `Anime-Kalender: ${offen} offen${ruhend ? ` · ${ruhend}` : ''}`
     return ruhend ? `Anime-Kalender: ${ruhend}` : 'Anime-Kalender ✓'
   }
-  globalThis.akDisneyEndeText = endeText
+  globalThis.akDisneyEndeDaten = endeDaten
   globalThis.akDisneyGebietGesperrt = gebietGesperrt
   if (typeof document === 'undefined' || typeof location === 'undefined') return
 

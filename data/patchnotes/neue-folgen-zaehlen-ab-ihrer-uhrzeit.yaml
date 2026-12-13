@@ -1,3 +1,4 @@
 kategorie: bugfix
-text: Neue Folgen zählen jetzt ab Uhrzeit
-untertitel: Zähler und Folgen-Pille nicht mehr Stunden später
+text: Neue Folgen zählen ab ihrer Uhrzeit mit
+highlight: true
+untertitel: Bei verlässlichem Wochentakt, am Zähler und am Anbieter-Knopf

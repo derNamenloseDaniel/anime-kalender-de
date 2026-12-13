@@ -21,7 +21,8 @@ export type NamensBefund = { titel: Title } | { mehrdeutig: Title[] }
  */
 export function namensgleichLoesen(kandidaten: Title[], artikelTitel: string, kategorie: string | undefined, teilAngabe: boolean): NamensBefund {
   let rest = kandidaten.filter((t, i) => kandidaten.findIndex((x) => x.id === t.id) === i)
-  if (rest.some((t) => t.id >= 0)) rest = rest.filter((t) => t.id >= 0)
+  const anime = rest.filter((t) => t.id >= 0)
+  if (anime.length) rest = anime
   if (rest.length === 1) return { titel: rest[0]! }
 
   const jahre = [...artikelTitel.matchAll(/\((\d{4})\)/g)].map((m) => Number(m[1]))

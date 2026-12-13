@@ -364,6 +364,22 @@
     episodeCount: 3
   sources: [https://www.anime2you.de/news/1077111/crunchyroll-detektiv-conan-rueckkehr-und-mehr/]
 
+# 12.12.2026: dritter Folgenbereich derselben Serie, gleiche Ursache wie oben. Anime2You 1082980 (09.12.): „Ab sofort: Episode 151 bis 235 (OmU)“, Crunchyroll und Prime Video
+# (= Crunchyroll-Kanal), Sprache Deutsch/Japanisch (UT); Hinweis im Artikel: Die Episoden waren zuvor nur mit deutscher Synchronisation verfügbar. Tag = Meldetag (estimated), Folgenzahl 235-151+1 = 85.
+- slug: detektiv-conan-folge-151-235-crunchyroll
+  anilistId: 235
+  search: "Meitantei Conan"
+  titleDe: "Detektiv Conan – Folge 151–235"
+  platform: crunchyroll
+  releaseType: batch
+  dateMeaning: available-from
+  schedule:
+    firstEpisodeDate: "2026-12-09"
+    estimated: true
+    firstEpisodeNumber: 151
+    episodeCount: 85
+  sources: [https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/]
+
 - slug: yu-gi-oh-s5-disneyplus
   anilistId: 481
   platformUrl: https://www.disneyplus.com/de-de/browse/entity-870b9187-690d-4a9e-8704-b48564b31322

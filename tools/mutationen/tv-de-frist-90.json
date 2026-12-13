@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "tv-de Frist 90 -> 30 (alter Wert)", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 74, "suche": "'tv-de': 90,", "ersetze": "'tv-de': 30," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "tv-de Frist 90 -> 4 (Standard)", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 74, "suche": "'tv-de': 90,", "ersetze": "'tv-de': 4," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] },
+  { "name": "tv-de Frist 90 -> 91", "aenderungen": [{ "datei": "tools/quellen-fristen.mjs", "zeile": 74, "suche": "'tv-de': 90,", "ersetze": "'tv-de': 91," }], "tests": ["node tools/quellen-fristen-takt.test.mjs"] }
+]

@@ -69,3 +69,28 @@ export function schiebeAlle(listen, ziel, ab, um, lies, schreibe, ausgelassen = 
   }
   return { geschoben, fehler }
 }
+
+/** Zeilen „Liste: Datei: Anker „suche“ auf Zeile N“ für alle Anker der Zieldatei in den Listen (ohne Zeile: „ohne Zeile“); nur lesend, für den Hinweis bei 0 verschobenen Ankern. */
+export function ankerDerDatei(listen, ziel, lies, cwd = process.cwd()) {
+  const zielPfad = normalisierePfad(ziel, cwd)
+  const zeilen = []
+  for (const name of listen) {
+    const text = lies(name)
+    if (text === null) continue
+    for (const [von, bis] of objektSpannen(text)) {
+      const a = JSON.parse(text.slice(von, bis))
+      if (typeof a.datei !== 'string' || normalisierePfad(a.datei, cwd) !== zielPfad) continue
+      zeilen.push(`${name}: ${a.datei}: Anker „${a.suche}“ ${Number.isInteger(a.zeile) ? `auf Zeile ${a.zeile}` : 'ohne Zeile'}`)
+    }
+  }
+  return zeilen
+}
+
+/**
+ * Hinweiszeilen für 0 verschobene Anker: meist ist `ab` größer als die Zeile der Anker (etwa die Zeile NACH der Einfügung statt der
+ * Einfügestelle in alter Zählung). Nennt die Anker der Zieldatei mit ihren Zeilen; leer, wenn die Listen keinen Anker der Datei tragen.
+ */
+export function nullHinweis(ziel, ab, ankerZeilen) {
+  if (ankerZeilen.length === 0) return []
+  return [`Hinweis: kein Anker in ${ziel} hat Zeile >= ${ab}; ab ist die erste Zeile, die um n rutscht (Einfügestelle, alte Zählung). Anker der Datei:`, ...ankerZeilen.map((u) => `  ${u}`)]
+}

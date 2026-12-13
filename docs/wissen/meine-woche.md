@@ -141,7 +141,7 @@ Stand 10.12.2026: Prototyp gelöscht; „dieser Zweig“ meint den Entwurfszweig
   `KalenderBereich.tsx`, Texte `mw.*` in `i18n-kalender.ts`.
 - Screenshots (Playwright aus `dist/`, ohne Server): `docs/meine-woche-{an,leer,aus}-{hell,dunkel}.png`,
   Handy `docs/meine-woche-{an,leer}-handy-{hell,dunkel}.png`. Messung: Überbreite 0, Konsolenfehler 0.
-- Ohne Vorschau: `KalenderBereich` zeichnet exakt wie vorher (ein `useVorschau`, ein `useSyncExternalStore`
+- Ohne Vorschau: `KalenderBereich` zeichnet exakt wie vorher (ein `useVorschau`, Hook entfernt mit 2e62863fec, #546; ein `useSyncExternalStore`
   mehr, kein zusätzlicher Abruf).
 
 **Stand 09.10.2026 (Daniel):** zurückgestellt, nicht auf die Webseite. Am 16.10.2026 erneut vorstellen (Mockup `daniel-zum-abarbeiten/mockups/meine-woche.html`), dann entscheiden, ob wir es nehmen. Die Idee ist interessant.

@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-13T13:01:50.831Z",
+  "scrapedAt": "2026-12-13T21:01:39.084Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "schon in einem Rubrik-Feed gelesen": 8,
+    "schon in einem Rubrik-Feed gelesen": 4,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 19,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
@@ -46,6 +46,38 @@
         }
       ],
       "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Streaming-Guide: Elf Neuzugänge bei Netflix und Co. in KW 51/2026",
+      "articleUrl": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "publishedAt": "2026-12-13",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "Elf Neuzugänge bei Netflix und Co. in KW 51/2026 Zwischen dem 13. und 20. Dezember 2026 erweitern gleich sechs Streaming-Anbieter ihr Progra"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
+      "articleUrl": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
+      "publishedAt": "2026-12-13",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "amit ihr keine Sendung verpasst! Premieren und Highlights Vom 14. bis 20. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highl"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

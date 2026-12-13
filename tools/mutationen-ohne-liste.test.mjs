@@ -37,6 +37,8 @@ assert.deepEqual(
   [...mutierteDateien([[{ name: 'k', aenderungen: [] }, { aenderungen: [{ datei: 'tools/m.mjs' }, { datei: 'tools\\n.mjs' }] }], { x: 1 }, [null]])].sort(),
   ['tools/m.mjs', 'tools/n.mjs'],
 )
+// Einzelform (ohne aenderungen, wie im Läufer): datei am Mutanten zählt; leere aenderungen zählen nichts.
+assert.deepEqual([...mutierteDateien([[{ name: 'e', datei: 'tools/e.mjs', suche: 'a', ersetze: 'b' }, { name: 'l', datei: 'tools/l.mjs', aenderungen: [] }]])], ['tools/e.mjs'])
 // Außenwirkung: Name oder wrangler im Code, nicht im Kommentar.
 assert.equal(istAussenwirkung('d1-x.mjs', ''), true)
 assert.equal(istAussenwirkung('deploy-y.mjs', ''), true)
@@ -137,6 +139,9 @@ try {
   // Eine Liste, die das Werkzeug nennt, nimmt es aus der Zählung; ohne die Liste steht es wieder drin.
   schreibe('tools/mutationen/drei.json', JSON.stringify([mutant('tools/direkt-ohne.mjs')]))
   assert.equal(zaehle(wurzel).ohne, 5)
+  // Einzelform-Liste nimmt das Werkzeug ebenfalls aus der Zählung.
+  schreibe('tools/mutationen/vier.json', JSON.stringify([{ name: 'm', datei: 'tools/npm-ohne.mjs', suche: 'a', ersetze: 'b', tests: ['node x'] }]))
+  assert.equal(zaehle(wurzel).ohne, 4)
   // Nicht lesbare Liste: Exit 2, kein stilles Zählen.
   schreibe('tools/mutationen/kaputt.json', '{ nicht json')
   const kaputt = spawnSync(process.execPath, [werkzeug, wurzel], { encoding: 'utf8', windowsHide: true, timeout: 60000 })

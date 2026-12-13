@@ -13,8 +13,8 @@
  * `tools/check-logic-liste.txt` (ein Werkzeug, das nur dort steht, läuft über check:logic, nicht über einen Aufruf im
  * Workflow), `.sh`-Dateien und Werkzeuge, die ein anderes Werkzeug startet.
  *
- * „Mutationsliste“ = eine Datei `tools/mutationen/*.json` (Feld-Array), in der ein Mutant in `aenderungen[].datei` genau
- * dieses Werkzeug nennt. Eine nicht lesbare Liste bricht mit Exit 2 ab (nie stillschweigend als leer gezählt).
+ * „Mutationsliste“ = eine Datei `tools/mutationen/*.json` (Feld-Array), in der ein Mutant in `aenderungen[].datei` oder, ohne `aenderungen`, in
+ * `datei` am Mutanten selbst (Einzelform, gleiche Regel wie `normalisiereListe` im Läufer) genau dieses Werkzeug nennt. Eine nicht lesbare Liste bricht mit Exit 2 ab (nie stillschweigend als leer gezählt).
  *
  * D1-/Deploy-Werkzeuge zählen mit, tragen aber den Zusatz „(Außenwirkung)“: Name beginnt mit `d1-`/`deploy-` oder der Code
  * (ohne Kommentare) enthält `wrangler d1|deploy|r2|secret`. Solche Werkzeuge nie zum Vergleich ausführen, nur die Liste
@@ -82,7 +82,9 @@ export function mutierteDateien(listen) {
   const dateien = new Set()
   for (const liste of listen) {
     for (const mutant of Array.isArray(liste) ? liste : []) {
-      for (const a of Array.isArray(mutant?.aenderungen) ? mutant.aenderungen : []) {
+      // Gleiche Regel wie tools/mutationslaeufer.mjs normalisiereListe: ohne `aenderungen` gilt der Mutant selbst als eine Änderung (Einzelform).
+      const aend = mutant?.aenderungen ?? [mutant]
+      for (const a of Array.isArray(aend) ? aend : []) {
         if (typeof a?.datei === 'string') dateien.add(a.datei.replace(/\\/g, '/'))
       }
     }

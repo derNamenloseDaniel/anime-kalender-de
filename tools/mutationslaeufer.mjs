@@ -226,17 +226,22 @@ export function laufTest(befehl, cwd, timeoutSek) {
 
 // Leerer oder nur aus Leerraum bestehender Befehl läuft in der Shell als „grün“: nie als Test zählen (Lehre 132, 17.11.2026).
 export const ausfuehrbareTests = (tests) => (tests ?? []).filter((t) => typeof t === "string" && t.trim() !== "")
-// Eine unmutierte Kontrolle unter 1 s hat vermutlich nichts geprüft (Lehre 132, 17.11.2026); nur Warnung, kein Exit-Wechsel.
+// Eine unmutierte Kontrolle hat vermutlich nichts geprüft (Lehre 132, 17.11.2026), wenn sie unter 1 s blieb UND jeder Test nichts ausgab
+// (N-363, V66: schnelle, rein synchrone Tests, die ihr Ergebnis ausgeben, warnten fast jede Liste an; die Warnung wurde als Lärm überlesen).
+// Nur Warnung, kein Exit-Wechsel. `stumm` kommt aus probiereTests (alle grünen Tests gaben weder auf stdout noch auf stderr etwas aus).
 export const KONTROLLE_MIN_MS = 1000
+export const kontrolleVerdaechtig = ({ kontrolle, urteil, stumm }, dauerMs) => Boolean(kontrolle) && urteil === "GRÜN" && dauerMs < KONTROLLE_MIN_MS && stumm === true
 const testsVon = (m, opt) => ausfuehrbareTests(m.tests ?? opt.tests)
 
-// Tests der Reihe nach, beim ersten roten Schluss: { urteil, fangend, ausgabe }.
+// Tests der Reihe nach, beim ersten roten Schluss: { urteil, fangend, ausgabe }; grün: stumm = kein Test gab irgendetwas aus.
 export async function probiereTests(tests, cwd, timeout) {
+  let stumm = true
   for (const t of tests) {
     const r = await laufTest(t, cwd, timeout)
     if (!r.gruen) return { urteil: "rot", fangend: t, detail: r.abgelaufen ? "Zeitlimit" : `Exit ${r.code}`, ausgabe: r.ausgabe }
+    if (r.ausgabe.trim() !== "") stumm = false
   }
-  return { urteil: "GRÜN", fangend: "", detail: "alle Tests grün", ausgabe: "" }
+  return { urteil: "GRÜN", fangend: "", detail: "alle Tests grün", ausgabe: "", stumm }
 }
 
 /**
@@ -459,8 +464,8 @@ async function lauf(opt, mutanten, originale) {
       const mutiert = relativZuCwd(opt.cwd, [...plan.texte.keys()])
       const baumVorher = leseBaumStand(opt.cwd)
       z = { ...z, ...(await probiereTests(tests, opt.cwd, opt.timeout)) }
-      if (z.kontrolle && z.urteil === "GRÜN" && Date.now() - start < KONTROLLE_MIN_MS) {
-        z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell, Test prüft vermutlich nichts" }
+      if (kontrolleVerdaechtig(z, Date.now() - start)) {
+        z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe, Test prüft vermutlich nichts" }
       }
       for (const [pfad, bytes] of originale) writeFileSync(pfad, bytes)
       const wache = pruefeDatenNach(opt.cwd, datenVorher)

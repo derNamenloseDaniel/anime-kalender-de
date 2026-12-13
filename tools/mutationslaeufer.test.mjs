@@ -7,7 +7,7 @@ import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, leseBaumStand, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, kontrolleVerdaechtig, leseBaumStand, probiereTests, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -599,6 +599,25 @@ assert.equal(normalisiereListe([{ datei: "a", suche: "x", ersetze: "y", tests: [
   assert.match(schnell, /^0[\s\S]*GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell/, "Kontrolle unter 1 s: Warnung, Exit bleibt 0")
   const langsam = lauf("kontr-langsam", `${knoten} -e "setTimeout(()=>{},1200)"`)
   assert.ok(!langsam.includes("Warnung"), "Kontrolle über 1 s: keine Warnung")
+  // N-363 (V66): die Warnung gilt nur für schnelle UND stumme Kontrollen; ein schneller Test, der sein Ergebnis ausgibt, warnt nie.
+  const stumm2 = lauf("kontr-stumm2", `${knoten} -e "void 1"`)
+  assert.match(stumm2, /^0[\s\S]*GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe/, "zweite stumme Kontrolle: Warnung")
+  const leerraum = lauf("kontr-leerraum", `${knoten} -e "console.log(' ')"`)
+  assert.match(leerraum, /GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe/, "nur Leerraum ausgegeben: gilt als stumm")
+  const meldet = lauf("kontr-meldet", `${knoten} -e "console.log('x: ok')"`)
+  assert.ok(!meldet.includes("Warnung") && meldet.startsWith("0"), "schnelle Kontrolle mit Ausgabe auf stdout: keine Warnung")
+  const meldetFehler = lauf("kontr-meldet-stderr", `${knoten} -e "console.error('x: ok')"`)
+  assert.ok(!meldetFehler.includes("Warnung") && meldetFehler.startsWith("0"), "schnelle Kontrolle mit Ausgabe nur auf stderr: keine Warnung")
+  assert.equal(await probiereTests([`${knoten} -e "0"`, `${knoten} -e "void 1"`], ordner, 30).then((r) => r.stumm), true, "alle Tests stumm: stumm")
+  assert.equal(await probiereTests([`${knoten} -e "0"`, `${knoten} -e "console.log('a')"`], ordner, 30).then((r) => r.stumm), false, "ein Test mit Ausgabe: nicht stumm")
+  assert.equal(await probiereTests([`${knoten} -e "console.log('a')"`, `${knoten} -e "0"`], ordner, 30).then((r) => r.stumm), false, "Ausgabe im ersten Test: nicht stumm")
+  const g = { kontrolle: true, urteil: "GRÜN", stumm: true }
+  assert.equal(kontrolleVerdaechtig(g, 999), true)
+  assert.equal(kontrolleVerdaechtig(g, 1000), false, "genau 1 s: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, stumm: false }, 10), false, "mit Ausgabe: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, stumm: undefined }, 10), false, "unbekannt: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, kontrolle: false }, 10), false, "echter Mutant: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, urteil: "rot" }, 10), false, "rote Kontrolle: keine Warnung")
 }
 
 // N-38 Datenwache: Mutanten, deren Test in die echte data/ schreibt, sind Fehler des Laufs; der Läufer setzt nur diese Pfade zurück.

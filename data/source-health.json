@@ -84,7 +84,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-04T18:24:20.445Z",
-    "lastRun": "2026-12-12T23:10:59.518Z",
+    "lastRun": "2026-12-13T03:05:18.759Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -113,8 +113,8 @@
     "lastCount": 10
   },
   "vorfaelle": {
-    "lastOk": "2026-12-12T23:10:55.192Z",
-    "lastRun": "2026-12-12T23:10:55.192Z",
+    "lastOk": "2026-12-13T03:05:14.845Z",
+    "lastRun": "2026-12-13T03:05:14.845Z",
     "lastCount": 0,
     "leerSeit": "2026-12-09T05:51:28.241Z"
   },
@@ -180,8 +180,8 @@
     "lastCount": 65
   },
   "adn-news": {
-    "lastOk": "2026-12-12T02:04:29.517Z",
-    "lastRun": "2026-12-12T02:04:29.517Z",
+    "lastOk": "2026-12-13T02:00:56.627Z",
+    "lastRun": "2026-12-13T02:00:56.627Z",
     "lastCount": 62
   },
   "messbelege": {

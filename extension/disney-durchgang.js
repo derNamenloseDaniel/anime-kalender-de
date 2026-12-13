@@ -233,6 +233,23 @@
     if (offen) return `Anime-Kalender: ${offen} offen${ruhend ? ` · ${ruhend}` : ''}`
     return ruhend ? `Anime-Kalender: ${ruhend}` : 'Anime-Kalender ✓'
   }
+  /**
+   * Rot ist der Endkasten nur bei einer Störung (Daniel, 13.12.2026). Eine Auskunft ist keine: „nicht verfügbar
+   * (Startseite)“ heißt, Disney+ führt den Titel nicht (wie bei Netflix „nicht bei Netflix“); Gebiet-Meldungen,
+   * Zurückgestellte und Gemeldete stehen gar nicht unter `uebersprungen`. Jeder andere Grund (keine Antwort,
+   * Meldung kam nicht an, Zeitablauf) ist eine Störung — auch ein unbekannter, damit nichts still grün wird.
+   */
+  const AUSKUNFT = /^nicht verfügbar \(Startseite\)$/
+  globalThis.akDisneyEndeRot = (info) => (info?.uebersprungen ?? []).some((u) => !AUSKUNFT.test(String(u.grund ?? '')))
+  /**
+   * Welche Titel die Liste als Zeilen zeigt (wie bei Netflix, Daniel 13.12.2026): zurückgestellte sind keine Einträge,
+   * sie stehen hinter „N zurückgestellt“ (`zurueck`); `erledigte` nimmt die Gemeldeten dazu.
+   */
+  globalThis.akDisneyListe = (eintraege, istErledigt, bisFuer, { erledigte = false, zurueck = false } = {}) => {
+    const ruht = (e) => !istErledigt(e) && bisFuer(e.url) !== null
+    if (zurueck) return eintraege.filter(ruht)
+    return eintraege.filter((e) => (istErledigt(e) ? erledigte : !ruht(e)))
+  }
   globalThis.akDisneyEndeText = endeText
   globalThis.akDisneyGebietGesperrt = gebietGesperrt
   if (typeof document === 'undefined' || typeof location === 'undefined') return

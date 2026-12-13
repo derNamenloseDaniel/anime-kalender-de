@@ -67,10 +67,11 @@ export const FRISTEN = {
   /*
     tv.de antwortet GitHub-Runnern seit dem 06.11.2026 mit HTTP 403 (lastOk 05.11.2026 23:04 UTC; vom eigenen Rechner
     HTTP 200). Eine Sperre aus der Cloud umgehen wir nicht (CLAUDE.md); der Lauf fragt weiter einmal täglich und beendet
-    sich beim ersten 403, ein Ende der Sperre heilt die Quelle von selbst. 30 Tage statt 3: der tägliche Alarm
-    meldete nur das Bekannte (quellen.md, „tv.de sperrt GitHub-Runner“).
+    sich beim ersten 403, ein Ende der Sperre heilt die Quelle von selbst. 90 Tage statt 3 (bis 12.12.2026 30: die Wochenmeldung
+    wiederholte ab Tag 31 nur das Bekannte; Beleg: quellen.md, „tv-de stumm 37 Tage“). Sichtbar bleibt die Lücke trotzdem:
+    Blocker (gesperrt > 7 Tage, `quellen-gesperrt.mjs`) und Sender-Wächter je Sender.
   */
-  'tv-de': 30,
+  'tv-de': 90,
   /*
     Ebenfalls im Tageslauf, aber hier ist nicht belegt, dass ein Lauf jeden Tag etwas zählt (Warteschlange, neue Titel):
     bewusst die bisherige Standardfrist von 4 Tagen, jetzt eingetragen, damit der Wächter `quellen-fristen-takt.test.mjs`

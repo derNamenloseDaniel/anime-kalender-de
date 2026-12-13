@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-13T14:14:48.594Z",
+ "erzeugtAm": "2026-12-13T15:58:37.918Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -569,6 +569,10 @@
      "titel": "Numberblocks"
     },
     {
+     "url": "https://www.netflix.com/title/81969861",
+     "titel": "Tougen Anki"
+    },
+    {
      "url": "https://www.netflix.com/title/80107103",
      "titel": "One Piece"
     },
@@ -933,10 +937,6 @@
     {
      "url": "https://www.netflix.com/title/81937398",
      "titel": "Pantheon"
-    },
-    {
-     "url": "https://www.netflix.com/title/81969861",
-     "titel": "Tougen Anki"
     }
    ],
    "naechster": "Cosmo & Wanda – Ein neuer Wunsch",

@@ -3,7 +3,7 @@
  * mit der Seite von Haganai NEXT) und Yashahime (Seite gehört InuYasha) als Rot, dazu Ausnahmen (`sharedWith`, mehrere Besitzer,
  * eigene Seite) und die Notizseite allein. Läuft in `check:logic`; der Bestand wird in `check-handbeleg-notizseite-bestand.ts` geprüft.
  */
-import { baueBesitz, findeFremdeNotizseiten, type BlockSeite } from './lib/handbeleg-notizseite.ts'
+import { baueBesitz, findeFremdeNotizseiten, offeneTreffer, type BlockSeite } from './lib/handbeleg-notizseite.ts'
 import { ALTFAELLE, ratscheVerletzt } from './lib/handbeleg-notizseite-altfaelle.ts'
 
 let fehler = 0
@@ -61,6 +61,13 @@ pruefe('Ratsche: die echte Altfall-Liste hat höchstens 5 Einträge', !ratscheVe
 pruefe('Ratsche: genau an der Grenze ist grün', !ratscheVerletzt(liste(7), 7))
 pruefe('Ratsche: ein Fall mehr als die Grenze ist rot', ratscheVerletzt(liste(8), 7))
 pruefe('Ratsche: kürzere Liste ist grün', !ratscheVerletzt(liste(6), 7))
+
+// Quarantäne (13.12.2026, Lauf 49137830634): Nach der Rückstellung bleibt der Handbeleg-Block im Beleg-Bestand; der Treffer des
+// zurückgestellten Titels darf den Bestandsbau nicht ein zweites Mal rot machen. Ein Treffer eines anderen Titels bleibt offen.
+const neuT = ['99147@B0HLSJNZNQ', '10719@B09JV7CC61']
+pruefe('Quarantäne: ohne Rückstellung sind alle neuen Treffer offen', offeneTreffer(neuT, new Set()).length === 2)
+pruefe('Quarantäne: der Treffer des zurückgestellten Titels ist nicht offen', offeneTreffer(neuT, new Set([99147])).join() === '10719@B09JV7CC61')
+pruefe('Quarantäne: sind alle Treffer zurückgestellt, bleibt nichts offen', offeneTreffer(neuT, new Set([99147, 10719])).length === 0)
 
 if (fehler) process.exit(1)
 console.log(`check-handbeleg-notizseite: ${faelle} Fälle grün, Seite eines anderen Titels im Handbeleg-Block wird gemeldet.`)

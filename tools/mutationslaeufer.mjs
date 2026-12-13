@@ -51,10 +51,18 @@ export function zeileVon(text, index) {
   return text.slice(0, index).split("\n").length
 }
 
+// Suchtext an das Zeilenende der Quelle anpassen (CRLF-Quelle, LF-Suchtext).
+const passeZeilenende = (text, s) => (text.includes("\r\n") && !s.includes("\r\n") ? s.replace(/\n/g, "\r\n") : s)
+
+// Zeilen (aufsteigend, je Zeile einmal), auf denen der Suchtext des Ankers beginnt; dieselbe Suche wie findeStelle.
+export function trefferZeilen(text, a) {
+  return [...new Set(alleVorkommen(text, passeZeilenende(text, a.suche)).map((i) => zeileVon(text, i)))]
+}
+
 // Ein Anker im Originaltext: { index, laenge, ersetze } oder { fehler }.
 export function findeStelle(text, a) {
   const crlf = text.includes("\r\n")
-  const passe = (s) => (crlf && !s.includes("\r\n") ? s.replace(/\n/g, "\r\n") : s)
+  const passe = (s) => passeZeilenende(text, s)
   const ersetze = passe(a.ersetze)
   if (a.suche === "@ENDE") {
     const nl = crlf ? "\r\n" : "\n"

@@ -69,7 +69,7 @@ assert.equal(status({ ...discZeile('Gamma Bay', '2027-03-25'), plattformen: [] }
 // --- Urteil: bestätigte Zeilen brauchen keinen Menschen -------------------------------------------------
 const lauf = ergebnisseZu(
   [tvZeile('Alpha Hunter', 'ProSieben FUN', '2026-11-30'), tvZeile('Beta Garden', 'ProSieben MAXX', '2026-12-12'), discZeile('Gamma Bay', '2027-03-25', 'Komplettbox'), discZeile('Gamma Bay', '2027-03-26', 'Vol. 2'), discZeile('Unbekannt', '2027-03-25')],
-  katalog, titel, releases,
+  katalog, titel, releases, [],
 )
 assert.deepEqual(lauf.map((e) => e.bestand.status), ['bekannt', 'nicht-abgeglichen', 'bekannt', 'nicht-abgeglichen', 'ohne-zuordnung'], 'ergebnisseZu reicht die Releases an den Abgleich')
 assert.deepEqual(lauf.map(brauchtMenschen), [false, true, false, true, true], 'bestätigt: nein; Disc mit Vorbehalt „Zusatz nicht aufgelöst“ und Treffer: nein; kein Treffer und offen: ja')

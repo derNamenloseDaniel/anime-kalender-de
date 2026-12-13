@@ -10,7 +10,7 @@
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 
-/** Liest Commit von HEAD, die `zug`-Spitze und wie viele Commits `zug` voraus ist; jeder Teil einzeln, ein Fehler macht ihn `null`. */
+/** Liest Commit von HEAD, die `zug`-Spitze und wie viele Commits `zug` voraus ist; jeder Teil einzeln, ein Fehler macht ihn `null`; im flachen Klon (delta-wache.yml checkt flach aus) fehlen HEAD die Eltern, die Zählung wäre überhöht, dort ist `voraus` immer `null`. */
 export function ermittleStand(git, melde = () => {}) {
   const versuche = (args) => {
     try {
@@ -21,9 +21,9 @@ export function ermittleStand(git, melde = () => {}) {
     }
   }
   const haupt = versuche(['rev-parse', '--short=9', 'HEAD'])
-  versuche(['fetch', '-q', 'origin', 'zug'])
+  versuche(['fetch', '-q', 'origin', '+zug:refs/remotes/origin/zug'])
   const zug = versuche(['rev-parse', '--short=9', 'origin/zug'])
-  const n = zug ? Number(versuche(['rev-list', '--count', 'HEAD..origin/zug'])) : NaN
+  const n = zug && versuche(['rev-parse', '--is-shallow-repository']) === 'false' ? Number(versuche(['rev-list', '--count', 'HEAD..origin/zug'])) : NaN
   return { haupt, zug, voraus: Number.isInteger(n) ? n : null }
 }
 

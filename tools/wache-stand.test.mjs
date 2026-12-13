@@ -19,11 +19,13 @@ const gitMit = (antworten) => (args) => {
   if (a === undefined) throw new Error(`unerwartet: ${args.join(' ')}`)
   return a
 }
-const alle = { 'rev-parse --short=9 HEAD': 'aaaaaaaaa\n', 'fetch -q origin zug': '', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb\n', 'rev-list --count HEAD..origin/zug': '7\n' }
+const alle = { 'rev-parse --short=9 HEAD': 'aaaaaaaaa\n', 'fetch -q origin +zug:refs/remotes/origin/zug': '', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb\n', 'rev-parse --is-shallow-repository': 'false\n', 'rev-list --count HEAD..origin/zug': '7\n' }
 assert.deepEqual(ermittleStand(gitMit(alle)), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 })
-assert.deepEqual(ermittleStand(gitMit({ ...alle, 'fetch -q origin zug': new Error('Netz') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 }, 'Fetch-Fehler: alter origin/zug zählt weiter')
+assert.deepEqual(ermittleStand(gitMit({ ...alle, 'fetch -q origin +zug:refs/remotes/origin/zug': new Error('Netz') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 }, 'Fetch-Fehler: alter origin/zug zählt weiter')
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --short=9 origin/zug': new Error('kein zug') })), { haupt: 'aaaaaaaaa', zug: null, voraus: null })
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-list --count HEAD..origin/zug': 'x' })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null })
+assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --is-shallow-repository': 'true\n' })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null }, 'flacher Klon: keine Zahl')
+assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --is-shallow-repository': new Error('altes git') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null }, 'Flachheit unbekannt: keine Zahl')
 const gemeldet = []
 assert.deepEqual(ermittleStand(gitMit({}), (z) => gemeldet.push(z)), { haupt: null, zug: null, voraus: null })
 assert.equal(gemeldet.length, 3, 'jeder gescheiterte git-Aufruf (HEAD, fetch, zug) wird gemeldet, nichts bleibt stumm')
@@ -97,7 +99,7 @@ try {
   writeFileSync(
     gitSkript,
     `const a = process.argv.slice(2).join(' ')
-const antw = ${JSON.stringify({ 'rev-parse --short=9 HEAD': 'aaaaaaaaa', 'fetch -q origin zug': '', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb', 'rev-list --count HEAD..origin/zug': '7', 'show origin/zug:data/detektiv-bekannt.json': JSON.stringify(bekannt) })}
+const antw = ${JSON.stringify({ 'rev-parse --short=9 HEAD': 'aaaaaaaaa', 'fetch -q origin +zug:refs/remotes/origin/zug': '', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb', 'rev-parse --is-shallow-repository': 'false', 'rev-list --count HEAD..origin/zug': '7', 'show origin/zug:data/detektiv-bekannt.json': JSON.stringify(bekannt) })}
 if (!(a in antw)) process.exit(1)
 console.log(antw[a])
 `,
@@ -131,7 +133,7 @@ console.log(antw[a])
 
   // zug-Liste nicht lesbar (git show scheitert), Stand sonst da: alles zählt, das Protokoll sagt es.
   const gitOhneListe = join(dir, 'git-ohne-liste.mjs')
-  writeFileSync(gitOhneListe, `const a = process.argv.slice(2).join(' ')\nif (a.startsWith('show ')) { console.error('fatal: path missing\\nzweite Zeile'); process.exit(128) }\nconsole.log({ 'rev-parse --short=9 HEAD': 'aaaaaaaaa', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb', 'rev-list --count HEAD..origin/zug': '7' }[a] ?? '')\n`)
+  writeFileSync(gitOhneListe, `const a = process.argv.slice(2).join(' ')\nif (a.startsWith('show ')) { console.error('fatal: path missing\\nzweite Zeile'); process.exit(128) }\nconsole.log({ 'rev-parse --short=9 HEAD': 'aaaaaaaaa', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb', 'rev-parse --is-shallow-repository': 'false', 'rev-list --count HEAD..origin/zug': '7' }[a] ?? '')\n`)
   const ohneListe = lauf({ WACHE_GIT_SKRIPT: gitOhneListe })
   assert.match(ohneListe, /^Stand: Bekannt-Liste von zug nicht lesbar \(Command failed: [^\n]*\)$/m)
   assert.match(ohneListe, /Daten-Detektiv \(weiche Regeln\): 3 neue Schlüssel, Bekannt-Liste: 7 Mängel\n/)
@@ -164,6 +166,25 @@ console.log(antw[a])
   const echt = lauf({ WACHE_GIT_SKRIPT: '' })
   assert.match(echt, /^Stand: Zahlen aus main [0-9a-f]{9}, zug-Spitze [0-9a-f]{9} ist 1 Commits weiter/m)
   assert.match(echt, /Daten-Detektiv \(weiche Regeln\): 2 neue Schlüssel, Bekannt-Liste: 3 Mängel \(5 schon auf zug entschieden, abgezogen\)/)
+
+  // Flacher Einzelzweig-Klon wie im Workflow (checkout@v4: nur main, Tiefe 1), zug mit Merge-Historie: die Zahl wäre überhöht (4 statt 2), also keine Zahl.
+  const voll = join(dir, 'voll')
+  g(dir, 'init', '-q', '-b', 'main', voll)
+  g(voll, 'commit', '-q', '--allow-empty', '-m', 'c1')
+  g(voll, 'checkout', '-q', '-b', 'zug')
+  g(voll, 'commit', '-q', '--allow-empty', '-m', 'z1')
+  g(voll, 'checkout', '-q', 'main')
+  g(voll, 'commit', '-q', '--allow-empty', '-m', 'c2')
+  g(voll, 'commit', '-q', '--allow-empty', '-m', 'c3')
+  g(voll, 'checkout', '-q', 'zug')
+  g(voll, 'merge', '-q', '--no-ff', '-m', 'm', 'main')
+  g(voll, 'checkout', '-q', 'main')
+  const flach = join(dir, 'flach')
+  g(dir, 'clone', '-q', '--depth', '1', '--single-branch', '--branch', 'main', `file://${voll.replaceAll('\\', '/')}`, flach)
+  assert.equal(g(flach, 'rev-parse', '--is-shallow-repository').trim(), 'true')
+  const gitFlach = (a) => g(flach, ...a)
+  assert.equal(Number(g(voll, 'rev-list', '--count', 'main..zug').trim()), 2, 'im vollen Repo ist zug 2 Commits voraus')
+  assert.deepEqual(ermittleStand(gitFlach), { haupt: g(flach, 'rev-parse', '--short=9', 'HEAD').trim(), zug: g(voll, 'rev-parse', '--short=9', 'zug').trim(), voraus: null }, 'flach: zug-Spitze gelesen (explizite Refspec), aber keine Zahl')
 } finally {
   rmSync(dir, { recursive: true, force: true })
   rmSync(wurzel, { recursive: true, force: true })

@@ -28,6 +28,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ankerRot, istMutationsliste } from './mutationsanker.mjs'
+import { gitLokal } from './pr-nachrechnen-zug.mjs'
 import { unionPfade } from './union-pfade.mjs'
 
 const LISTEN = 'tools/mutationen'
@@ -131,14 +132,36 @@ export function ankerVorlader(gh, repo, speicher, zeile, lokal = lokalLesen) {
 }
 
 /**
- * `{ dateien, mergeBasis }`: Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung), und der gemeinsame Vorfahr
- * (`undefined`, wenn die Antwort ihn nicht nennt); `null`, wenn der Vergleich abgeschnitten sein kann.
+ * Dateien, die die Basis `basis` (Commit) seit dem Vorfahr `vorfahr` geändert hat, über git im Checkout (Baum-Diff, ohne Umbenennungserkennung: beide Namen
+ * zählen; vollständig, anders als der Vergleich der Schnittstelle mit seinen höchstens 300 Dateien, N-366). Im flachen Checkout werden beide Commits mit
+ * Tiefe 1 geholt (das Repo ist öffentlich). `null` = nicht lesbar (dann bleibt es „unklar“).
  */
-function basisDateien(gh, repo, kopf, basis) {
+export function basisPfadeSeit(vorfahr, basis, git = gitLokal) {
+  try {
+    const flach = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'
+    git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', vorfahr, basis])
+    return git(['diff', '--name-only', '--no-renames', vorfahr, basis]).split('\n').filter((z) => z !== '')
+  } catch (e) {
+    console.warn(`nacht-merger-anker: Dateien der Basis seit ${vorfahr.slice(0, 9)} über git nicht lesbar (${String(e?.message ?? e).split('\n')[0]})`)
+    return null
+  }
+}
+
+/**
+ * `{ dateien, mergeBasis }`: Dateien, die die Basis seit der Abzweigung des PR geändert hat (mit Umbenennungs-Ursprung), und der gemeinsame Vorfahr
+ * (`undefined`, wenn die Antwort ihn nicht nennt); `null`, wenn die Liste nicht vollständig zu haben ist. Hat der Vergleich `VERGLEICH_GRENZE` oder mehr
+ * Dateien (möglicherweise abgeschnitten, z. B. nach einem großen main-Merge in zug), wird nur der Vorfahr daraus genommen und die Dateiliste per git
+ * aus dem Baum-Diff Vorfahr -> Basis gelesen (`basisPfadeSeit`); fehlt der Vorfahr oder scheitert git, gilt weiter „unklar“ (fail closed).
+ */
+function basisDateien(gh, repo, kopf, basis, git) {
   const vergleich = JSON.parse(gh(['api', `repos/${repo}/compare/${kopf}...${basis}`]))
   const dateien = vergleich.files ?? []
-  if (dateien.length >= VERGLEICH_GRENZE) return null
-  return { dateien: new Set(dateien.flatMap((d) => [d.filename, d.previous_filename].filter(Boolean))), mergeBasis: vergleich.merge_base_commit?.sha }
+  const mergeBasis = vergleich.merge_base_commit?.sha
+  if (dateien.length >= VERGLEICH_GRENZE) {
+    const aus = typeof mergeBasis === 'string' && mergeBasis !== '' ? basisPfadeSeit(mergeBasis, basis, git) : null
+    return aus === null ? null : { dateien: new Set(aus), mergeBasis }
+  }
+  return { dateien: new Set(dateien.flatMap((d) => [d.filename, d.previous_filename].filter(Boolean))), mergeBasis }
 }
 
 /** Gemeinsame Dateien von Basis und PR, die für die Anker zählen: eine Mutationsliste oder ein Pfad, den eine Liste der Basis nennt. */
@@ -177,8 +200,8 @@ function unionStaende(gh, repo, { basis, kopf, vorfahr }, pfade, speicher) {
 }
 
 /** Ableitung ohne gültigen Test-Merge (siehe Kopfkommentar, Weg 2): { unklar, fehler } wie `ankerRotAmTestMerge`. */
-function ueberlagert(gh, repo, pr, basis, speicher, lokal) {
-  const aus = basisDateien(gh, repo, pr.kopf, basis)
+function ueberlagert(gh, repo, pr, basis, speicher, lokal, git) {
+  const aus = basisDateien(gh, repo, pr.kopf, basis, git)
   if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [], dauerhaft: true }
   const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher, lokal)
   const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
@@ -194,10 +217,10 @@ function ueberlagert(gh, repo, pr, basis, speicher, lokal) {
  * `welt.ankerRot(pr)`: { unklar: null | Text, fehler: [Zeilen] }. `pr.pfade` sind die Dateien des PR (auch Umbenennungs-Ursprünge), `pr.kopf` sein Kopf.
  * `speicher` = Map, die der Aufrufer je Lauf hält (gleiche Blob-Kennung = gleicher Inhalt).
  */
-export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map(), lokal = lokalLesen) {
+export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map(), lokal = lokalLesen, git = gitLokal) {
   const t = testMerge(gh, repo, pr.nummer)
   if (t.unklar) return { unklar: t.unklar, fehler: [] }
-  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, speicher, lokal)
+  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, speicher, lokal, git)
   const { lies, listen } = lieser(gh, repo, { basis: t.sha, kopf: t.sha, pfade: [] }, speicher, lokal)
   return { unklar: null, fehler: ankerRot(pr.pfade, lies, listen) }
 }

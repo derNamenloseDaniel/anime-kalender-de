@@ -14,11 +14,15 @@
  * `--trocken` ändert nichts und zeigt nur den Plan. Kein Rebase, kein Force, kein Push, kein Commit: Das Werkzeug ändert nur den
  * Arbeitsstand; committen tut der Mensch oder Bauer. Exit 0: alles aufgelöst (oder nichts zu tun), 1: Konflikte bleiben, 2: Vorbedingung
  * verletzt oder Abbruch (der Arbeitsstand ist dann wieder wie vorher).
+ * Nach dem Auflegen (nur wenn alles aufgelöst ist) prüft `ankerRot` aus `tools/mutationsanker.mjs` die Mutationslisten, die der eigene Diff
+ * (Arbeitsstand gegen `origin/zug`) berührt oder als Ziel hat: ein toter Anker meldet `Mutationsanker: …` und endet mit Exit 1, der Merge
+ * bleibt stehen; Abhilfe `node tools/mutationsanker.mjs --ankern`.
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { ankerRot } from './mutationsanker.mjs'
 
 const FRIST = 120_000
 
@@ -156,8 +160,26 @@ function echterLauf(git, opt, pr, commits) {
     berichte('Konflikt bleibt:', stellen)
     return 1
   }
+  const rot = ankerBefunde(git, opt.wurzel)
+  if (rot.length) {
+    berichte('Aufgelegt, aber Mutationsanker tot:', rot)
+    console.log('Anker nachziehen (`node tools/mutationsanker.mjs --ankern`), dann prüfen, `git commit` (Merge-Commit) und normal pushen. Nichts committed.')
+    return 1
+  }
   console.log('Alles aufgelöst. Nichts committed: prüfen, dann `git commit` (Merge-Commit) und normal pushen.')
   return 0
+}
+
+/** Befunde (`Mutationsanker: …`) für die Listen, die der eigene Diff (Arbeitsstand gegen `origin/zug`) berührt; `ankerRot` liest relativ zum Arbeitsordner. */
+function ankerBefunde(git, wurzel) {
+  const dateien = git(['diff', '--name-only', '--no-renames', 'origin/zug']).split('\n').filter(Boolean)
+  const vorher = process.cwd()
+  process.chdir(wurzel)
+  try {
+    return ankerRot(dateien)
+  } finally {
+    process.chdir(vorher)
+  }
 }
 
 function leseDatei(wurzel, datei) {

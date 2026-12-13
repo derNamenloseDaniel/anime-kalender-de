@@ -1,5 +1,7 @@
 export type ZielAufgabe = { status: 'aktiv' | 'bald' | 'geplant' | 'erledigt'; titel: string; datei: string | null }
-export type ZielPlan = { name: string; kennzahl: string | null; erreicht: number; gesamt: number; aufgaben: ZielAufgabe[]; plan: string }
+export type ZielAktiv = { datum: string; thema: string }
+export type ZielStatus = 'aktiv' | 'geplant' | 'rot' | 'grau'
+export type ZielPlan = { name: string; kennzahl: string | null; erreicht: number; gesamt: number; aufgaben: ZielAufgabe[]; plan: string; zuletzt: string | null; aktiv: ZielAktiv | null; status: ZielStatus }
 export type Groesse = 'gross' | 'normal' | 'klein'
 export type Eintrag = { titel: string; rest: string; groesse: Groesse }
 export type Liste = { inArbeit: Eintrag[]; todo: Eintrag[] }

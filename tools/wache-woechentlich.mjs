@@ -15,6 +15,7 @@
 import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { FRISTEN_STUNDEN, pruefeFristen } from './wache-fristen.mjs'
+import { bekanntVonZug, ermittleStand, gegenZug, heuteBerlin, sammelZeile, standText } from './wache-stand.mjs'
 
 const TROCKEN = process.argv.includes('--trocken')
 const H = 3600e3
@@ -24,6 +25,9 @@ const STAND_MAX_STUNDEN = 36
 // WACHE_GH_SKRIPT: Node-Skript statt gh (nur der Prozess-Test setzt es).
 const gh = (...a) => (process.env.WACHE_GH_SKRIPT ? mitLimit(process.execPath, [process.env.WACHE_GH_SKRIPT, ...a], { encoding: 'utf8' }) : mitLimit('gh', a, { encoding: 'utf8', maxBuffer: 8 << 20 }))
 
+// WACHE_GIT_SKRIPT: Node-Skript statt git (nur der Prozess-Test setzt es).
+const git = (a) => (process.env.WACHE_GIT_SKRIPT ? mitLimit(process.execPath, [process.env.WACHE_GIT_SKRIPT, ...a], { encoding: 'utf8' }) : mitLimit('git', a, { encoding: 'utf8', maxBuffer: 8 << 20 }))
+
 function letzterErfolg(workflow) {
   const t = gh('run', 'list', '--workflow', workflow, '--status', 'success', '--limit', '1', '--json', 'createdAt', '--jq', '.[0].createdAt // empty').trim()
   return t ? Date.parse(t) : null
@@ -31,6 +35,10 @@ function letzterErfolg(workflow) {
 
 const jetzt = Date.now()
 const befunde = pruefeFristen(letzterErfolg, jetzt, FRISTEN_STUNDEN, console.log)
+
+// Der Workflow zählt auf `main`, der Sammelzug liegt auf `zug`: der Stand gehört in jede Meldung (N-320).
+const standZeile = standText(ermittleStand(git, console.log))
+console.log(standZeile)
 
 try {
   const erzeugt = Date.parse(JSON.parse(readFileSync('public/data/meta.json', 'utf8')).generatedAt)
@@ -48,7 +56,7 @@ try {
   const stand = JSON.parse(readFileSync('data/sammelartikel-stand.json', 'utf8'))
   const grenze = new Date(jetzt - 7 * 24 * H).toISOString().slice(0, 10)
   const neu = (vorschlaege.aussagen ?? []).filter((v) => v.erstGesehen > grenze)
-  const zeile = `Sammelartikel: ${neu.length} neue Aussagen, davon ${neu.filter((v) => v.offenOderUnklar).length} offen/unklar`
+  const zeile = sammelZeile(neu.length, neu.filter((v) => v.offenOderUnklar).length, standZeile)
   console.log(zeile)
   if (!TROCKEN) appendFileSync('data/meldungen-an-claude.jsonl', JSON.stringify({ am: new Date().toISOString(), quelle: 'wache-woechentlich', schwere: 'hinweis', text: zeile }) + '\n', 'utf8')
   const alter = (jetzt - Date.parse(stand.letzterLauf)) / H
@@ -66,8 +74,9 @@ try {
   // WACHE_DETEKTIV_SKRIPT: Node-Skript statt npx tsx (nur der Prozess-Test setzt es, für den Hänger-Fall).
   const ersatz = process.env.WACHE_DETEKTIV_SKRIPT
   const ausgabe = mitLimit(ersatz ? process.execPath : 'npx', ersatz ? [ersatz] : ['tsx', 'tools/daten-detektiv.ts', '--wache'], { encoding: 'utf8', maxBuffer: 32 << 20, shell: !ersatz && process.platform === 'win32' }, { limitMs: LIMIT_STAPEL_MS })
-  const { neu, liste } = JSON.parse(ausgabe.trim().split('\n').at(-1))
-  console.log(`Daten-Detektiv (weiche Regeln): ${neu.length} neue Schlüssel, Bekannt-Liste: ${liste.length} Mängel`)
+  const roh = JSON.parse(ausgabe.trim().split('\n').at(-1))
+  const { neu, liste, abgezogen } = gegenZug(roh.neu, roh.liste, bekanntVonZug(git, console.log), heuteBerlin(jetzt))
+  console.log(`Daten-Detektiv (weiche Regeln): ${neu.length} neue Schlüssel, Bekannt-Liste: ${liste.length} Mängel${abgezogen ? ` (${abgezogen} schon auf zug entschieden, abgezogen)` : ''}`)
   if (liste.length) befunde.push(`Daten-Detektiv: Bekannt-Liste hat ${liste.length} Mängel (${liste.filter((b) => b.art === 'tot').length} tot, ${liste.filter((b) => b.art === 'abgelaufen').length} abgelaufen, ${liste.filter((b) => b.art === 'unvollstaendig').length} unvollständig), z. B. ${liste.slice(0, 3).map((b) => `${b.id} ${b.schluessel} (${b.art})`).join(' | ')} (data/detektiv-bekannt.json: Eintrag streichen oder neu prüfen)`)
   if (neu.length) befunde.push(`Daten-Detektiv: ${neu.length} neue Funde, z. B. ${neu.slice(0, 3).map((n) => `${n.id} ${n.text}`).join(' | ')} (npm run detektiv -- --nur ${[...new Set(neu.map((n) => n.id))].join(',')})`)
 } catch (e) {
@@ -75,9 +84,9 @@ try {
 }
 
 if (!befunde.length) {
-  console.log('Wochenwache: unauffällig')
+  console.log(`Wochenwache: unauffällig [${standZeile}]`)
 } else {
-  const text = `Wochenwache: ${befunde.join('; ')}`
+  const text = `Wochenwache: ${befunde.join('; ')} [${standZeile}]`
   console.log(text)
   for (const b of befunde) console.log(`::warning title=Wochenwache::${b}`)
   if (!TROCKEN) {

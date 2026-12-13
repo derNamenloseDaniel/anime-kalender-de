@@ -115,7 +115,7 @@ export function holeLog(laufId, aufruf) {
     id = liste.workflow_runs?.[0]?.id
     if (id === undefined) throw new Error('kein abgeschlossener Lauf gefunden')
   }
-  const jobs = JSON.parse(aufruf([`repos/${REPO}/actions/runs/${id}/jobs`])).jobs
+  const jobs = JSON.parse(aufruf([`repos/${REPO}/actions/runs/${id}/jobs?per_page=100`])).jobs
   if (!Array.isArray(jobs) || jobs.length === 0) throw new Error(`Lauf ${id} hat keinen Job`)
   return aufruf([`repos/${REPO}/actions/jobs/${jobs[0].id}/logs`])
 }

@@ -134,14 +134,14 @@ const aufrufe = []
 const gh = (args) => {
   aufrufe.push(args[0])
   if (args[0].includes('/workflows/nacht-merger.yml/runs')) return '{"workflow_runs":[{"id":4711}]}'
-  if (args[0].endsWith('/runs/4711/jobs') || args[0].endsWith('/runs/815/jobs')) return '{"jobs":[{"id":99}]}'
+  if (args[0].endsWith('/runs/4711/jobs?per_page=100') || args[0].endsWith('/runs/815/jobs?per_page=100')) return '{"jobs":[{"id":99}]}'
   return 'LOG'
 }
 pruefe('Log ohne ID', holeLog(null, gh), 'LOG')
-pruefe('Pfade ohne ID', aufrufe.map((a) => a.replace(/^repos\/[^/]+\/[^/]+\/actions\//, '')), ['workflows/nacht-merger.yml/runs?status=completed&per_page=1', 'runs/4711/jobs', 'jobs/99/logs'])
+pruefe('Pfade ohne ID', aufrufe.map((a) => a.replace(/^repos\/[^/]+\/[^/]+\/actions\//, '')), ['workflows/nacht-merger.yml/runs?status=completed&per_page=1', 'runs/4711/jobs?per_page=100', 'jobs/99/logs'])
 aufrufe.length = 0
 pruefe('Log mit ID', holeLog('815', gh), 'LOG')
-pruefe('Pfade mit ID', aufrufe.map((a) => a.replace(/^repos\/[^/]+\/[^/]+\/actions\//, '')), ['runs/815/jobs', 'jobs/99/logs'])
+pruefe('Pfade mit ID', aufrufe.map((a) => a.replace(/^repos\/[^/]+\/[^/]+\/actions\//, '')), ['runs/815/jobs?per_page=100', 'jobs/99/logs'])
 let meldung = ''
 try { holeLog(null, () => '{"workflow_runs":[]}') } catch (e) { meldung = e.message }
 pruefe('kein Lauf', meldung, 'kein abgeschlossener Lauf gefunden')

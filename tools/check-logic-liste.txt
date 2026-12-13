@@ -1117,3 +1117,4 @@ tools/cinestar-gesundheit.test.ts
 pipeline/check-tv-luecke.ts
 pipeline/check-ausserhalb-umfang.ts
 pipeline/check-nein-nach-start-bestand-regel.ts
+pipeline/check-folgenbereich-meldung.ts

@@ -19,6 +19,7 @@ import type { Vorschlag } from './meldungen.ts'
 import { addDays, weekdayIndex } from '../../shared/time.ts'
 import { fuegeErsteFolgenAn } from './sammel-erste-folgen.ts'
 import { istKalenderTag } from './kalender-tag.ts'
+import { folgenbereichDesEintrags } from './folgenbereich-meldung.ts'
 
 export interface SammelEintrag {
   titel: string
@@ -220,7 +221,7 @@ export type SammelVerwurf = 'kein deutscher Ton' | 'kein Starttag' | 'Staffel un
 export function sammelVerwurf(e: SammelEintrag, anbieterDesArtikels?: string): SammelVerwurf | undefined {
   if (!e.deutsch) return 'kein deutscher Ton'
   if (!e.datum) return 'kein Starttag'
-  if (e.zusatz && UNKLARER_TEIL.test(e.zusatz) && !EINZELNER_PART.test(e.zusatz)) return 'Staffel unklar'
+  if (e.zusatz && UNKLARER_TEIL.test(e.zusatz) && !EINZELNER_PART.test(e.zusatz) && !folgenbereichDesEintrags(e)) return 'Staffel unklar'
   return sammelAnbieter(e, anbieterDesArtikels).length ? undefined : 'kein Anbieter'
 }
 
@@ -271,6 +272,7 @@ export function vorschlaegeAusSammelartikel(
       dub: 'zugesagt',
       ...(e.folgen ? { folgen: e.folgen } : {}),
       ...(e.erste ? { ersteFolgen: e.erste } : {}),
+      ...(folgenbereichDesEintrags(e) ? { folgenBereich: folgenbereichDesEintrags(e) } : {}),
       /* Ausdrücklich auch `false`: Ein Eintrag ohne „Simulcast“-Zeile ist kein Wochenstart (`zeitplanAusVorschlag`). */
       woechentlich: Boolean(e.woechentlich),
       ...(kanalDesVorschlags ? { kanal: kanalDesVorschlags } : {}),

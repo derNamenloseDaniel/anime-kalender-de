@@ -22,12 +22,13 @@ const weg = (asin: string) => ({ platform: 'primevideo', url: `https://www.amazo
 const block = (id: number, asin: string) =>
   `- anilistId: ${id}\n  title: "T${id}"\n  platform: primevideo\n  url: https://www.amazon.de/gp/video/detail/${asin}\n  dub: true\n`
 
-function lauf(titel: object[], yamlText: string, altfaelle: string[] = []): { status: number | null; aus: string } {
+function lauf(titel: object[], yamlText: string, altfaelle: string[] = [], meta?: object): { status: number | null; aus: string } {
   const wurzel = mkdtempSync(join(tmpdir(), 'notizseite-'))
   try {
     mkdirSync(join(wurzel, 'public/data'), { recursive: true })
     mkdirSync(join(wurzel, 'data'), { recursive: true })
     writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify(titel))
+    if (meta) writeFileSync(join(wurzel, 'public/data/meta.json'), JSON.stringify(meta))
     writeFileSync(join(wurzel, 'data/prime-zugeordnet.json'), '{}')
     writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), yamlText)
     const r = spawnSync(process.execPath, [tsx, skript], { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, AK_NOTIZSEITE_ALTFAELLE: JSON.stringify(altfaelle) } })
@@ -49,6 +50,12 @@ pruefe('Eigene Seite: Exit 0, kein Treffer, Altfall-Warnung', sauber.status === 
 pruefe('Schlusszeile VERSTÖSSE: Altfall 0', /^VERSTÖSSE: 0$/m.test(altfall.aus), altfall)
 pruefe('Schlusszeile VERSTÖSSE: ein neuer Treffer 1', /^VERSTÖSSE: 1$/m.test(neu.aus), neu)
 pruefe('Schlusszeile VERSTÖSSE: sauber 0', /^VERSTÖSSE: 0$/m.test(sauber.aus), sauber)
+
+// Quarantäne (13.12.2026): Titel 900010 ist in meta.json zurückgestellt, sein Block bleibt in den Belegen: kein zweiter roter Lauf.
+const zurueck = lauf([{ id: 900011, streams: [weg('B0NEU00001')] }], block(900010, 'B0NEU00001'), [], { quarantaene: [{ titleId: 900010, releases: [] }] })
+pruefe('Zurückgestellter Titel: Exit 0, Treffer zurückgestellt statt offen', zurueck.status === 0 && /0 offen/.test(zurueck.aus) && zurueck.aus.includes('zurückgestellt: 900010@B0NEU00001'), zurueck)
+const andere = lauf([{ id: 900011, streams: [weg('B0NEU00001')] }], block(900010, 'B0NEU00001'), [], { quarantaene: [{ titleId: 900099, releases: [] }] })
+pruefe('Anderer Titel zurückgestellt: der Treffer bleibt rot', andere.status === 1, andere)
 
 if (fehler) process.exit(1)
 console.log(`check-handbeleg-notizseite-lauf: ${faelle} Fälle grün, Skript, Ratsche und Exit-Code laufen als Prozess.`)

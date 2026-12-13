@@ -3,7 +3,7 @@
  *
  * Aus `pruefung-stand.ts` ausgelagert (11.10.2026): die Rechnung je Anbieter, ohne Datenbank.
  */
-
+import { ohneZwillinge } from './pruefung-zwillinge.ts'
 import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
 
 /** Was der Briefkasten zu den Adressen weiß; Schlüssel der äußeren Maps ist die Plattform. */
@@ -16,6 +16,8 @@ export type Gemeldet = {
   staffeln: Map<string, Set<number>>
   /** Je Adresse die Staffeln der Meldungen, die auf die Übernahme warten. */
   wartendeStaffeln: Map<string, Set<number>>
+  /** Je Adresse die jüngste wartende Meldung (ISO); fehlt in Tests und in alten Cache-Einträgen. */
+  wartendeZeiten?: Map<string, string>
   /** Ziele, deren offene Staffeln der Briefkasten deckt (`pruefung-gedeckt.ts`, Netflix); fehlt in Tests. */
   gedeckt?: Set<string>
   /**
@@ -47,7 +49,7 @@ export function offeneKarten(karten: Gemeldet['karten']): number {
   return offen
 }
 
-type Ziel = { url: string; titel: string; staffeln?: number[]; seit?: string }
+type Ziel = { url: string; titel: string; staffeln?: number[]; seit?: string; erneut?: string }
 
 /** Ein Anbieter, wie der Prüfstand ihn schickt (nur die hier gelesenen Felder). */
 type AnbieterRoh = {
@@ -69,9 +71,14 @@ type ErledigtPruefung = (url: string, seit?: string) => boolean
  * wartet — der Bau kennt diese Meldung noch nicht. Eine Wiedervorlage (`seit`) braucht dagegen eine
  * Meldung seit dem Prüfstand (die Erweiterung rechnet mit `pruefstandAm`, `akGemeldetSeit`); eine
  * ältere Meldung hat sie ja gerade erst wieder aufgemacht („7 statt 9").
+ *
+ * **Eine wartende Meldung nach `seit` beantwortet die Wiedervorlage** (13.12.2026). Der Prüfstand entsteht stündlich, die
+ * Übernahme später: Eine Antwort von 13 Uhr lag nach dem Bau von 14 Uhr vor der Prüfstand-Zeit, noch nicht übernommen, und die
+ * Wiedervorlage stand wieder als Ziel da (Daniel: „schon gemeldet“). Ältere wartende Meldungen bleiben ohne Wirkung („7 statt 9“).
  */
-function adresseErledigtRegel(unterwegs: Set<string>, schonGemeldet: Set<string>): ErledigtPruefung {
-  return (url, seit) => schonGemeldet.has(url) || (!seit && unterwegs.has(url))
+function adresseErledigtRegel(unterwegs: Set<string>, schonGemeldet: Set<string>, zeiten?: Map<string, string>): ErledigtPruefung {
+  const nachSeit = (url: string, seit: string) => (zeiten?.get(url) ?? '') >= seit
+  return (url, seit) => schonGemeldet.has(url) || (unterwegs.has(url) && (!seit || nachSeit(url, seit)))
 }
 
 /**
@@ -141,11 +148,12 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
   const a = roh as AnbieterRoh
   const unterwegs = gemeldet.unterwegs.get(a.plattform) ?? new Set<string>()
   const schonGemeldet = gemeldet.seitPruefstand.get(a.plattform) ?? new Set<string>()
-  const adresseErledigt = adresseErledigtRegel(unterwegs, schonGemeldet)
-  const offeneZiele = offeneTitelseiten(a.ziele ?? [], gemeldet, adresseErledigt)
+  const adresseErledigt = adresseErledigtRegel(unterwegs, schonGemeldet, gemeldet.wartendeZeiten)
+  /* Zwillinge (Prime) zählen einmal und sind nie `ziel`; sie bleiben am Ende von `ziele`, die Erweiterung liest daraus „offen“. */
+  const { zaehlen: offeneZiele, still: zwillinge } = ohneZwillinge(offeneTitelseiten(a.ziele ?? [], gemeldet, adresseErledigt), a.ziele ?? [], a.plattform)
   const erledigteAdressen = erledigteAdressenVon(a, adresseErledigt)
   const offeneSuchAdressen = offeneSuchen(a, gemeldet, adresseErledigt)
-  const alleZiele = [...offeneZiele, ...offeneSuchAdressen]
+  const alleZiele = [...offeneZiele, ...offeneSuchAdressen, ...zwillinge.map((z) => ({ ...z, zwilling: true as const }))]
   const ohneSeite = a.suchAdressen ? offeneSuchAdressen.length : (a.ohneSeite ?? 0)
   return {
     name: a.name,
@@ -194,8 +202,8 @@ export function rechneAnbieter(roh: unknown, gemeldet: Gemeldet) {
       Beide sind behoben — `suchAdressen` trägt die Liste, `suchOffen()` ebenso.
     */
     ohneSeite,
-    /* Nur die Ausgabe trägt `autoplay=0` (F177): die Laufstatus-App öffnet `ziel`, Amazons Fortsetzen startet sonst den Player. `ziele` bleibt Schlüssel ohne Zusatz. */
-    ziel: primeUebersicht(alleZiele[0]?.url ?? null),
+    /* Nur die Ausgabe trägt `autoplay=0` (F177): die Laufstatus-App öffnet `ziel`, Amazons Fortsetzen startet sonst den Player. `ziele` bleibt Schlüssel ohne Zusatz. Zwillinge sind nie `ziel`. */
+    ziel: primeUebersicht(alleZiele.find((z) => !('zwilling' in z))?.url ?? null),
     /*
       **Alle Ziele, nicht die ersten 25** (19.09.2026). Die Erweiterung hält für erledigt, was
       hier nicht steht (`fertig()` → `standZiele`). Mit `slice(0, 25)` zeigte sie bei 37 offenen

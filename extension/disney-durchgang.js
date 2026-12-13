@@ -52,6 +52,8 @@
         const frisch = Object.fromEntries(Object.entries(lesen()).filter(([u]) => gilt(u)))
         try {
           dauer.setItem(ZURUECK, JSON.stringify({ ...frisch, [url]: jetzt() }))
+          /* Der Worker zählt Zurückgestellte nicht (`disney-zurueck-melden.js`, 13.12.2026). */
+          globalThis.akDisneyZurueckGeaendert?.()
         } catch {
           /* Ohne Speicher gilt die Rückstellung nur für diesen Lauf (`erledigt`). */
         }
@@ -207,6 +209,8 @@
   const gebietGesperrt = (text) => /nicht in deinem Gebiet verfügbar/i.test(String(text ?? ''))
   globalThis.akDisneyDurchgang = durchgang
   globalThis.akDisneyZurueckBis = (dauer, url, jetzt) => zurueckstellung({ dauer, jetzt: () => jetzt }).bis(url)
+  /** Schlüssel und Dauer der Zurückstellung für die Meldung an den Worker (`disney-zurueck-melden.js`). */
+  globalThis.AK_DISNEY_ZURUECK = { SCHLUESSEL: ZURUECK, MS: ZURUECK_MS }
   /**
    * Zählung der Liste: zurückgestellte Titel sind nicht offen (Daniel, 31.10.2026: Anzeige „6 zurückgestellt“ neben „6 offen“).
    * `bisFuer(url)` liefert das Ende der Rückstellung oder `null`; `bis` ist das früheste Ende.

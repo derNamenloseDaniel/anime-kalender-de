@@ -9,16 +9,23 @@
  * Zeile je Titel (Tageskontingent, `tagesdeckel.ts`). **Ablauf ohne Cron:** `leseZurueck` verwirft Abgelaufenes.
  */
 import { type Env } from './env.ts'
-import { kennungAus, type Ablehnung } from './pruefung-ablehnung.ts'
+import { type Ablehnung } from './pruefung-ablehnung.ts'
 import { primeUebersicht } from '../../shared/prime-uebersicht.ts'
 
-/** Anbieter, deren Erweiterung Zurückstellungen meldet. */
-export const ZURUECK_PLATTFORMEN = ['netflix']
+/** Anbieter, deren Erweiterung Zurückstellungen meldet; Disney+ seit 13.12.2026 (`extension/disney-zurueck-melden.js`). */
+export const ZURUECK_PLATTFORMEN = ['netflix', 'disneyplus']
 export const ZURUECK_HOECHSTENS_EINTRAEGE = 2000
 /** So weit reicht ein Eintrag höchstens voraus: die 30 Tage der Erweiterung plus eine Stunde Toleranz. */
 export const ZURUECK_HOECHSTENS_MS = 30 * 24 * 3600 * 1000 + 3600 * 1000
 const GRUND_LAENGE = 80
-const KENNUNG = /^[\w-]{1,40}$/
+/* 64 statt der 40 von `kennungAus`: Disney+ führt Serien als `entity-<uuid>` (43 Zeichen). */
+const KENNUNG = /^[\w-]{1,64}$/
+
+/** Die Kennung eines Ziels: letzter Pfadabschnitt ohne Suchteil (Netflix-Titelnummer, Disney+-Kennung); sonst `null`. */
+export function zurueckKennung(url: string): string | null {
+  const letzter = (url.split(/[?#]/)[0] ?? '').split('/').filter(Boolean).pop() ?? ''
+  return KENNUNG.test(letzter) ? letzter : null
+}
 
 export type ZurueckEintrag = { grund: string; bis: number }
 export type ZurueckEintraege = Record<string, ZurueckEintrag>
@@ -84,7 +91,8 @@ export async function leseZurueck(env: Env, jetzt: number): Promise<Map<string, 
   return ergebnis
 }
 
-type Ziel = { url: string; titel: string; zurueck?: true }
+/** `zwilling`: zählt nicht und ist nie `ziel` (`pruefung-zwillinge.ts`). */
+type Ziel = { url: string; titel: string; zurueck?: true; zwilling?: true }
 
 /**
  * Ein gerechneter Anbieter des Prüfstands ohne seine zurückgestellten Titel: `titel` sinkt, `zurueck` zählt sie,
@@ -94,12 +102,12 @@ type Ziel = { url: string; titel: string; zurueck?: true }
  */
 export function ohneZurueck<A extends { plattform: string; titel: number; ziel: string | null; ziele: Ziel[] }>(a: A, zurueck: Map<string, ZurueckEintraege>) {
   const eintraege = zurueck.get(a.plattform)
-  const still = (z: Ziel) => eintraege !== undefined && Object.hasOwn(eintraege, kennungAus(z.url) ?? '')
+  const still = (z: Ziel) => eintraege !== undefined && Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')
   /* Die ersten `titel` Einträge sind Titelseiten, danach folgen Suchadressen (`rechneAnbieter`). */
   const zurueckAnzahl = a.ziele.slice(0, a.titel).filter(still).length
   const offene = a.ziele.filter((z) => !still(z))
   const stille = a.ziele.filter(still).map((z) => ({ ...z, zurueck: true as const }))
-  return { ...a, titel: a.titel - zurueckAnzahl, zurueck: zurueckAnzahl, ziel: primeUebersicht(offene[0]?.url ?? null), ziele: [...offene, ...stille] }
+  return { ...a, titel: a.titel - zurueckAnzahl, zurueck: zurueckAnzahl, ziel: primeUebersicht(offene.find((z) => !z.zwilling)?.url ?? null), ziele: [...offene, ...stille] }
 }
 
 /** Rechnet jeden Anbieter und nimmt die noch gültigen Zurückstellungen heraus (eine D1-Lesung je Aufruf). */

@@ -409,7 +409,7 @@ writeFileSync(
   join(werkzeug2, 'node_modules/wrangler/bin/wrangler.js'),
   `const a = process.argv.slice(2)\nif (a[1] === 'export') require('node:fs').writeFileSync(a[a.indexOf('--output') + 1], ${JSON.stringify(EXPORT)})\nelse process.stdout.write(${JSON.stringify(SCHEMA_JSON)})\n`,
 )
-const cli2 = (umgebung, ...args) => spawnSync(process.execPath, [join(werkzeug2, 'tools/meldungskopie.mjs'), ...args], { encoding: 'utf8', env: { ...UMGEBUNG, ...umgebung } })
+const cli2 = (umgebung, ...args) => spawnSync(process.execPath, [join(werkzeug2, 'tools/meldungskopie.mjs'), ...args], { encoding: 'utf8', timeout: 60_000, env: { ...UMGEBUNG, ...umgebung } })
 {
   const ziel2 = join(ordner, 'ziel2.enc')
   const gezogen2 = cli2({ GITHUB_ACTIONS: 'true', LAUF_TOKEN: TOKEN, ...CF }, 'ziehen', '--ziel', ziel2)

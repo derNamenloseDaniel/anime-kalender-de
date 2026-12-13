@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/liegegut-nachpruefung.test.mjs"] },
+  { "name": "tools/liegegut-nachpruefung.mjs:13 --paginate entfernt (alte Fehlerzeile: nur Seite 1)", "aenderungen": [{ "datei": "tools/liegegut-nachpruefung.mjs", "suche": "['api', '--paginate', '-X'", "ersetze": "['api', '-X'", "zeile": 13 }], "tests": ["node tools/liegegut-nachpruefung.test.mjs"] },
+  { "name": "tools/liegegut-nachpruefung.mjs:14 Leerzeilen nicht mehr gefiltert", "aenderungen": [{ "datei": "tools/liegegut-nachpruefung.mjs", "suche": "z.trim() !== ''", "ersetze": "z.trim() === ''", "zeile": 14 }], "tests": ["node tools/liegegut-nachpruefung.test.mjs"] },
+  { "name": "tools/liegegut-nachpruefung.mjs:16 Müllzeile wirft nicht", "aenderungen": [{ "datei": "tools/liegegut-nachpruefung.mjs", "suche": "if (!/^\\d+$/.test(nr)) throw", "ersetze": "if (false) throw", "zeile": 16 }], "tests": ["node tools/liegegut-nachpruefung.test.mjs"] },
+  { "name": "tools/liegegut-nachpruefung.mjs:17 null-Datum nicht erkannt", "aenderungen": [{ "datei": "tools/liegegut-nachpruefung.mjs", "suche": "zu === 'null'", "ersetze": "zu !== 'null'", "zeile": 17 }], "tests": ["node tools/liegegut-nachpruefung.test.mjs"] }
+]

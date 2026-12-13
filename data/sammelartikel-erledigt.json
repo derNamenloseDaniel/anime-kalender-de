@@ -1,0 +1,287 @@
+{
+  "hinweis": "Entschiedene Aussagen des Sammelartikel-Lesers (Kennung = aussageId aus pipeline/lib/sammelartikel-lauf.ts). Abgelegte Aussagen zählen nicht mehr als offen/unklar; ergebnis: uebernommen | verworfen | unklar. Entscheidet sich eine Aussage nach dem Tag in „am“ neu (geaendert), gilt der Eintrag nicht mehr. Nur Einträge mit Beleg (PR oder Doku-Abschnitt).",
+  "eintraege": [
+    {
+      "id": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/|Detektiv Conan: Das 1-Million-Dollar-Pentagram||start|joyn",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 0",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/|Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram||start|",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 1",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/|My Hero Academia: Two Heroes||start|",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 2",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/|My Hero Academia: Heroes Rising||start|",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 3",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/|Suzume|4K-Edition|start|crunchyroll",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 4",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/|Naruto Shippuden|Staffel 5|start|disneyplus",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 5",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Elainas Reise||tv|tv",
+      "ergebnis": "unklar",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 6",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Akame ga KILL!||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 7",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Dororo||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 8",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Pokémon Horizonte: Wunder in Sicht||tv|tv",
+      "ergebnis": "unklar",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 9",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Beyblade X||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 10",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Pokémon Reisen||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 11",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Pokémon Horizonte||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 12",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Elainas Reise||tv|tv",
+      "ergebnis": "unklar",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 13",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Akame ga KILL!||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 14",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Dororo||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 15",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Pokémon Horizonte: Wunder in Sicht||tv|tv",
+      "ergebnis": "unklar",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 16",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Beyblade X||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 17",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|My Hero Academia: Two Heroes||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 18",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Tokyo Godfathers||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 19",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|YAIBA: Samurai Legend||tv|tv",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 20",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Solo Leveling||tv|tv",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 21",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Lord of Mysteries|Staffel 2|start|crunchyroll+primevideo",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 22",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Prinzessin Mononoke|Limited Mediabook Edition|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 23",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Burst Angel|Komplettbox|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 24",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
+      "ergebnis": "unklar",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 25",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Petals of Reincarnation|Komplettbox|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 26",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Snowball Earth|Staffel 1 (Komplettbox)|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 27",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Arte|Komplettbox|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 28",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Infinite Stratos|Staffel 1 (Komplettbox)|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 29",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Infinite Stratos|Staffel 2 (Komplettbox)|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 30",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Kill Blue|Vol. 1 (Limited Edition mit Sammelschuber)|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 31",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes|Vol. 1 (Limited Edition mit Sammelschuber)|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 32",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Detektiv Conan|Episode 151 bis 235|start|crunchyroll+primevideo",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 33",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Fafner|Special und Spin-off|start|crunchyroll+primevideo",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 34",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Huo Wang||start|crunchyroll+primevideo",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 35",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/|I Got A Cheat Skill||start|",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 36",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/|World’s Finest Assassin||start|",
+      "ergebnis": "unklar",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 37",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog||start|",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 38",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog 2||start|",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 39",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog 3||start|",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 40",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|Sonic the Hedgehog 2||start|netflix",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 41",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Sonic the Hedgehog 2||start|netflix",
+      "ergebnis": "verworfen",
+      "beleg": "PR 6582, Tabelle „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ in docs/wissen/sammelartikel-poc.md, Nr. 42",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Burst Angel|Komplettbox|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6684, „Ergebnis der 4 neuen“",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
+      "ergebnis": "unklar",
+      "beleg": "PR 6684, „Ergebnis der 4 neuen“",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Petals of Reincarnation|Komplettbox|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6684, „Ergebnis der 4 neuen“",
+      "am": "2026-12-12"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Snowball Earth|Komplettbox|disc|disc",
+      "ergebnis": "uebernommen",
+      "beleg": "PR 6684, „Ergebnis der 4 neuen“",
+      "am": "2026-12-12"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Maßstab ist das Projektziel in `CLAUDE.md`: *nichts behaupten, was nicht belegt
 |---|---|---|
 | `build.ts` mit 7.809-Zeilen-`main()`, Phasen `bau/NN-*` | `pipeline/build.ts` hat 59 Zeilen, `pipeline/bau/` 255 Dateien | `wc -l pipeline/build.ts`, `ls pipeline/bau \| wc -l` |
 | `werteWeitereQuellenAus` 619 Z. | steht in `pipeline/bau/09-5-weitere-quellen.ts` Z. 178–192 (15 Zeilen) | `awk 'NR>=178 && /^}/ {print NR; exit}' pipeline/bau/09-5-weitere-quellen.ts` |
-| `pruefung.ts` (B-07) | liegt unter `pipeline/lib/pruefung.ts`, 370 Zeilen; der alte Pfad `pipeline/pruefung.ts` ist entfernt | `wc -l pipeline/lib/pruefung.ts` |
+| `pruefung.ts` (B-07) | liegt unter `pipeline/lib/pruefung.ts`, 370 Zeilen; unter dem Pfad pipeline/pruefung.ts gab es die Datei nie (`git log --all -- pipeline/pruefung.ts` leer) | `wc -l pipeline/lib/pruefung.ts` |
 | `check-logic.ts` 7.749 Zeilen, 91 Prüfdateien | `pipeline/check-logic.ts` 8.597 Zeilen, 1.177 Dateien `pipeline/check-*.ts`, dazu die Liste `tools/check-logic-liste.txt` | `wc -l pipeline/check-logic.ts`, `ls pipeline/check-*.ts \| wc -l` |
 | `DetailPanel` 1.290 Z., `StaticViews` 1.282 Z. | `web/src/components/DetailPanel.tsx` 108 Zeilen, `StaticViews.tsx` 487 Zeilen, der Rest liegt in 144 Dateien unter `web/src/components/detail/` | `wc -l web/src/components/DetailPanel.tsx web/src/components/StaticViews.tsx` |
 | `amazon.js` 11.174 Z., Erweiterung 31,8 k Zeilen | `extension/amazon.js` 7.790 Zeilen (mit `amazon-leser.js`, `amazon-knopf-zeichnen.js` 9.425), 74 Nicht-Test-Dateien `extension/*.js` neben 144 `extension/*.test.*` | `wc -l extension/amazon*.js` |

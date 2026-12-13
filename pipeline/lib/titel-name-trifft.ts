@@ -1,6 +1,6 @@
 import type { Title } from '../../shared/types.ts'
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
+export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
 
 /** Die Titel in »Guillemets« einer Überschrift oder Herkunft („Automatisch übernommen aus …“). */
 export const artikelNamen = (text: string): string[] => [...text.matchAll(/»([^«]+)«/g)].map((m) => m[1]!)

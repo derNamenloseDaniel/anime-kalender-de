@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Fremde Namen, die docs/wissen beim Auswerten fremder Schnittstellen und Seiten nennt: Name → Quelle. Sie stehen nie im eigenen Code (steht ein Name dort, ist der Eintrag falsch und der Wächter rot). Ein Eintrag braucht eine Quelle; eigene Entwurfsnamen gehören nicht hierher. Grundstand 13.12.2026 (N-327).",
+  "namen": {
+    "ConnectTimeoutError": "Fehlerklasse des Node-Abrufs (undici) beim aniSearch-Lauf, quellen.md Abschnitt aniSearch weist unsere Kennung ab",
+    "MinorDegradation": "Antwort der Amazon-Prime-Video-Seite ohne episodeList, erweiterung.md",
+    "_WOgvEIjskc": "YouTube-Video-Kennung (data/watch-links.yaml, oEmbed), maengel.md",
+    "_metadataObject": "Netflix-Player-Objekt (getAPI/videoPlayer), quellen.md fünfter Versuch",
+    "audioLocale": "Suchwort der Netflix-Messung vom 22.08.2026 im Seitenzustand, quellen.md",
+    "audioTrack": "Netflix-Manifest/Player (Suchmuster-Hinweis), quellen.md",
+    "cpuTime": "Cloudflare-Workers-Ereignisprotokoll (wrangler tail), betrieb.md Ausbleiben-Messer",
+    "executeRemotely": "wrangler 4.126.0 (wrangler-dist/cli.js), betrieb.md D1-Import",
+    "falcorCache": "Netflix-Seitenzustand (netflix.reactContext), quellen.md",
+    "infoBlock": "Base64-Felder der Netflix-Seite (Telemetrie), quellen.md",
+    "languageDescription": "Netflix-Manifest /playapi/cadmium/manifest, quellen.md",
+    "listRoutingRules": "PurelyMail-API (Weiterleitungsregeln), betrieb.md",
+    "locationHint": "Cloudflare Durable Objects (Platzierungshinweis), quellen.md ADN-Gateway",
+    "loggedOutDetailPage": "Netflix-Seitenzustand ohne Login (netflix.reactContext), quellen.md Titelseite ohne Login",
+    "mediaId": "Base64-Felder der Netflix-Seite, quellen.md",
+    "nextVideoReleaseDate": "ADN-Schnittstelle (show/<id>), maengel.md",
+    "openPlaybackSession": "Netflix-Player-API (getAPI, nicht vorhanden), quellen.md fünfter Versuch",
+    "partOfSeries": "schema.org TVSeason (JSON-LD), plan-horizonte-staffel-eintraege.md",
+    "playbackEntities": "Netflix-Antwort der Abfrage data.videos (Empfehlungsleisten), erweiterung.md",
+    "prefetchManifest": "Netflix-Player-API (getAPI, nicht vorhanden), quellen.md fünfter Versuch",
+    "showTrigger": "Browser-Schnittstelle Notification Triggers, meine-woche.md",
+    "streamingEpisodes": "AniList-GraphQL-API, folgentitel-quellen.md",
+    "trackIds": "Netflix-Antwort (Verfolgungsmarken für Empfehlungen), quellen.md",
+    "trackingInfo": "Netflix-Antwort (Verfolgungsmarken für Empfehlungen), quellen.md"
+  }
+}

@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUSGENOMMEN, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
+import { AUSGENOMMEN, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, leseFremd, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
 
 assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
@@ -309,6 +309,8 @@ try {
   const ungenannt = lauf(fremdWurzel)
   assert.equal(ungenannt.status, 0, `ungenannte Einträge warnen nur (${ungenannt.stderr})`)
   assert.ok(ungenannt.stdout.includes('⚠ WARNUNG tools/wissen-bezeichner-fremd.json: altEins: keine Doku nennt ihn mehr') && ungenannt.stdout.includes('altZwei: keine Doku nennt ihn mehr'), ungenannt.stdout)
+  writeFileSync(fremdDatei, '{ "namen": [] }\n')
+  assert.throws(() => leseFremd(fremdWurzel), /kein Objekt/, 'eine Feldliste statt Name → Quelle wird abgewiesen')
   writeFileSync(fremdDatei, '{ "namen": ["fremdEins"] }\n')
   assert.notEqual(lauf(fremdWurzel).status, 0, 'kaputte Liste ist kein Grün')
   rmSync(fremdDatei)

@@ -64,6 +64,7 @@ export const DOKU_PRUEFUNGEN = [
   { pfad: 'tools/claude-global-privat.test.mjs', liest: 'skills', grund: 'liest jede Datei unter .claude/ (auch Skill-Texte) auf private Namen und Kontopfade; der Pfad entsteht zur Laufzeit, das Netz des Inventars fängt ihn nicht' },
   { pfad: 'pipeline/check-privatkennungen.ts', liest: 'alles', grund: '`git grep` über jede getrackte Datei: keine privaten Namen, Mails oder lokalen Pfade, auch nicht in Doku' },
   { pfad: 'tools/pr-nur-doku-inventar.test.mjs', liest: 'docs', grund: 'Wächter dieser Weiche: der Abschnitt in docs/wissen/betrieb.md nennt jede Prüfung der Liste' },
+  { pfad: 'tools/pr-kettenlog-budget.test.mjs', liest: 'skills', grund: 'liest die Start-Budget-Regel des Prüfers aus .claude/baum/pruefen/pruefer/pruefer-klassen-1.md; ein Umbau des Blatts kann das Urteil ändern' },
   { pfad: 'tools/prtext-im-baum.mjs', liest: 'alles', grund: 'kein getrackter Pfad unter prtext/, auch nicht unter docs/' },
   { pfad: 'tools/check-pfade.mjs', kette: 'check:pfade', liest: 'alles', grund: 'Pfadlänge und doppelte Ordnernamen für jede getrackte Datei (neue Doku-Dateien)' },
 ]

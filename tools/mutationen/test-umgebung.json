@@ -1,0 +1,17 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "gh ohne Endung nicht mehr erkannt", "datei": "tools/test-umgebung.mjs", "zeile": 15, "suche": "['gh', 'gh.exe', 'gh.cmd']", "ersetze": "['gh.exe', 'gh.cmd']", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "gh.exe nicht mehr erkannt", "datei": "tools/test-umgebung.mjs", "zeile": 15, "suche": "['gh', 'gh.exe', 'gh.cmd']", "ersetze": "['gh', 'gh.cmd']", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "gh.cmd nicht mehr erkannt", "datei": "tools/test-umgebung.mjs", "zeile": 15, "suche": "['gh', 'gh.exe', 'gh.cmd']", "ersetze": "['gh', 'gh.exe']", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "PATH-Schluessel: Schreibweise nicht mehr ignoriert", "datei": "tools/test-umgebung.mjs", "zeile": 21, "suche": "s.toUpperCase() === 'PATH'", "ersetze": "s === 'PATH'", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "ohne PATH: kein Rueckfall auf leere Zeichenkette", "datei": "tools/test-umgebung.mjs", "zeile": 25, "suche": "?? ''", "ersetze": "?? 'x'", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "pfad-Option wird ignoriert", "datei": "tools/test-umgebung.mjs", "zeile": 25, "suche": "pfad ?? umgebung[schluessel]", "ersetze": "umgebung[schluessel]", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "leere PATH-Eintraege bleiben", "datei": "tools/test-umgebung.mjs", "zeile": 27, "suche": "o !== '' && ", "ersetze": "", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "Node-Ordner kommt doppelt vor", "datei": "tools/test-umgebung.mjs", "zeile": 27, "suche": "o !== nodeOrdner && ", "ersetze": "", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "gh-Ordner bleiben im PATH", "datei": "tools/test-umgebung.mjs", "zeile": 27, "suche": " && !hatGh(o)", "ersetze": "", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "Node-Ordner fehlt im PATH", "datei": "tools/test-umgebung.mjs", "zeile": 28, "suche": "[nodeOrdner, ...rest]", "ersetze": "[...rest]", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "Node-Ordner steht hinten", "datei": "tools/test-umgebung.mjs", "zeile": 28, "suche": "[nodeOrdner, ...rest]", "ersetze": "[...rest, nodeOrdner]", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "uebrige Umgebung geht verloren", "datei": "tools/test-umgebung.mjs", "zeile": 28, "suche": "{ ...umgebung, [schluessel]", "ersetze": "{ [schluessel]", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "Zusatzvariablen kommen vor dem PATH (verlieren nicht, gewinnen aber gegen PATH)", "datei": "tools/test-umgebung.mjs", "zeile": 28, "suche": "{ ...umgebung, [schluessel]: [nodeOrdner, ...rest].join(delimiter), ...extra }", "ersetze": "{ ...extra, ...umgebung, [schluessel]: [nodeOrdner, ...rest].join(delimiter) }", "tests": ["node tools/test-umgebung.test.mjs"] },
+  { "name": "Zusatzvariablen fehlen", "datei": "tools/test-umgebung.mjs", "zeile": 28, "suche": ", ...extra }", "ersetze": " }", "tests": ["node tools/test-umgebung.test.mjs"] }
+]

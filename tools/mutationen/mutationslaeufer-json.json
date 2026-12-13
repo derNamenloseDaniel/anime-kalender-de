@@ -11,7 +11,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "a === \"--json\"",
     "ersetze": "a === \"--jsonX\"",
-    "zeile": 270,
+    "zeile": 278,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -21,7 +21,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "opt.json = resolve(argv[++i] ?? \".\")",
     "ersetze": "opt.json = \"\"",
-    "zeile": 270,
+    "zeile": 278,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -31,7 +31,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "if (opt.json) writeFileSync",
     "ersetze": "if (false) writeFileSync",
-    "zeile": 607,
+    "zeile": 661,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -41,7 +41,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "if (opt.json) writeFileSync(opt.json",
     "ersetze": "if (true) writeFileSync(opt.json || join(opt.cwd, 'json-immer.json')",
-    "zeile": 607,
+    "zeile": 661,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -51,7 +51,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "name: z.m.name,",
     "ersetze": "name: '',",
-    "zeile": 383,
+    "zeile": 430,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -61,7 +61,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "datei: erste?.datei ?? null,",
     "ersetze": "datei: null,",
-    "zeile": 384,
+    "zeile": 431,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -71,7 +71,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "zeile: erste?.zeile ?? null,",
     "ersetze": "zeile: null,",
-    "zeile": 385,
+    "zeile": 432,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -81,7 +81,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "ergebnis: z.urteil,",
     "ersetze": "ergebnis: 'rot',",
-    "zeile": 386,
+    "zeile": 433,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -91,7 +91,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "kontrolle: z.kontrolle,",
     "ersetze": "kontrolle: false,",
-    "zeile": 387,
+    "zeile": 434,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -101,7 +101,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "faengt: z.fangend ? [z.fangend] : [],",
     "ersetze": "faengt: [],",
-    "zeile": 388,
+    "zeile": 435,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -111,7 +111,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "faengt: z.fangend ? [z.fangend] : [],",
     "ersetze": "faengt: [z.fangend ?? ''],",
-    "zeile": 388,
+    "zeile": 435,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -121,7 +121,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "detail: z.detail ?? \"\",",
     "ersetze": "detail: \"\",",
-    "zeile": 389,
+    "zeile": 436,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -131,7 +131,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "dauerMs: z.dauerMs ?? 0,",
     "ersetze": "dauerMs: 0,",
-    "zeile": 390,
+    "zeile": 437,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -141,7 +141,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "z.stellen?.[0] ?? z.m.aenderungen[0]",
     "ersetze": "z.m.aenderungen[0]",
-    "zeile": 381,
+    "zeile": 428,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -151,7 +151,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "dauerMs: Date.now() - beginn",
     "ersetze": "dauerMs: Date.now() + beginn",
-    "zeile": 428,
+    "zeile": 482,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -161,7 +161,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "z = { ...z, dauerMs: Date.now() - beginn }",
     "ersetze": "z = { ...z }",
-    "zeile": 428,
+    "zeile": 482,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -171,7 +171,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "  return { texte, diff, hinweise, stellen }",
     "ersetze": "  return { texte, diff, hinweise }",
-    "zeile": 136,
+    "zeile": 139,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -181,7 +181,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "stellen.push({ datei: a.datei, zeile: zeileVon(orig, s.index) })",
     "ersetze": "stellen.push({ datei: a.datei, zeile: zeileVon(orig, s.index) + 1 })",
-    "zeile": 121,
+    "zeile": 124,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -191,7 +191,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "stellen.push({ datei: a.datei, zeile:",
     "ersetze": "stellen.push({ datei: 'x', zeile:",
-    "zeile": 121,
+    "zeile": 124,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -201,7 +201,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "return schlecht > 0 ? 1 : 0",
     "ersetze": "return 0",
-    "zeile": 612,
+    "zeile": 666,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]

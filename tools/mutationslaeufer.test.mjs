@@ -7,7 +7,7 @@ import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, datenZuruecksetzen, leseDatenStand, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, kontrolleVerdaechtig, leseBaumStand, probiereTests, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -599,6 +599,25 @@ assert.equal(normalisiereListe([{ datei: "a", suche: "x", ersetze: "y", tests: [
   assert.match(schnell, /^0[\s\S]*GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell/, "Kontrolle unter 1 s: Warnung, Exit bleibt 0")
   const langsam = lauf("kontr-langsam", `${knoten} -e "setTimeout(()=>{},1200)"`)
   assert.ok(!langsam.includes("Warnung"), "Kontrolle über 1 s: keine Warnung")
+  // N-363 (V66): die Warnung gilt nur für schnelle UND stumme Kontrollen; ein schneller Test, der sein Ergebnis ausgibt, warnt nie.
+  const stumm2 = lauf("kontr-stumm2", `${knoten} -e "void 1"`)
+  assert.match(stumm2, /^0[\s\S]*GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe/, "zweite stumme Kontrolle: Warnung")
+  const leerraum = lauf("kontr-leerraum", `${knoten} -e "console.log(' ')"`)
+  assert.match(leerraum, /GRÜN +Kontrolle \(Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe/, "nur Leerraum ausgegeben: gilt als stumm")
+  const meldet = lauf("kontr-meldet", `${knoten} -e "console.log('x: ok')"`)
+  assert.ok(!meldet.includes("Warnung") && meldet.startsWith("0"), "schnelle Kontrolle mit Ausgabe auf stdout: keine Warnung")
+  const meldetFehler = lauf("kontr-meldet-stderr", `${knoten} -e "console.error('x: ok')"`)
+  assert.ok(!meldetFehler.includes("Warnung") && meldetFehler.startsWith("0"), "schnelle Kontrolle mit Ausgabe nur auf stderr: keine Warnung")
+  assert.equal(await probiereTests([`${knoten} -e "0"`, `${knoten} -e "void 1"`], ordner, 30).then((r) => r.stumm), true, "alle Tests stumm: stumm")
+  assert.equal(await probiereTests([`${knoten} -e "0"`, `${knoten} -e "console.log('a')"`], ordner, 30).then((r) => r.stumm), false, "ein Test mit Ausgabe: nicht stumm")
+  assert.equal(await probiereTests([`${knoten} -e "console.log('a')"`, `${knoten} -e "0"`], ordner, 30).then((r) => r.stumm), false, "Ausgabe im ersten Test: nicht stumm")
+  const g = { kontrolle: true, urteil: "GRÜN", stumm: true }
+  assert.equal(kontrolleVerdaechtig(g, 999), true)
+  assert.equal(kontrolleVerdaechtig(g, 1000), false, "genau 1 s: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, stumm: false }, 10), false, "mit Ausgabe: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, stumm: undefined }, 10), false, "unbekannt: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, kontrolle: false }, 10), false, "echter Mutant: keine Warnung")
+  assert.equal(kontrolleVerdaechtig({ ...g, urteil: "rot" }, 10), false, "rote Kontrolle: keine Warnung")
 }
 
 // N-38 Datenwache: Mutanten, deren Test in die echte data/ schreibt, sind Fehler des Laufs; der Läufer setzt nur diese Pfade zurück.
@@ -617,14 +636,24 @@ const schreibe = (p, t) => writeFileSync(p, t)
 if (f() === 2) { schreibe("aussen.txt", "1\\n"); schreibe("data/x.json", "{\\"neu\\":1}\\n"); schreibe("data/neu.json", "1\\n"); mkdirSync("data/sub", { recursive: true }); schreibe("data/sub/n.json", "1\\n") }
 if (f() === 4) schreibe("data/neu.json", "1\\n")
 if (f() === 6) schreibe("data/vor.json", "vom Mutanten\\n")
+if (f() === 8) { schreibe("kennz/wert.json", "{\\"echt\\":0}\\n"); schreibe("wurzel.enc", "geheim\\n"); mkdirSync("tools/neu", { recursive: true }); schreibe("tools/neu/rest.txt", "1\\n") }
+if (f() === 10) schreibe("kennz/vorab.json", "vom Mutanten\\n")
+if (f() === 12) schreibe("data/neu.json", "1\\n")
 process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
 `)
+  mkdirSync(join(repo, "kennz"))
+  writeFileSync(join(repo, "kennz", "wert.json"), "{\"echt\":1}\n")
+  writeFileSync(join(repo, "kennz", "vorab.json"), "eingecheckt\n")
+  writeFileSync(join(repo, "dirty.mjs"), "export const d = 1\n")
   writeFileSync(join(repo, "data", "x.json"), "{\"alt\":1}\n")
   writeFileSync(join(repo, "data", "vor.json"), "eingecheckt\n")
   git(repo, "init", "-q")
   git(repo, "add", "-A")
   git(repo, "commit", "-q", "-m", "stand")
   writeFileSync(join(repo, "data", "vor.json"), "schon vorher geändert\n")
+  writeFileSync(join(repo, "kennz", "vorab.json"), "schon vorher geändert\n")
+  writeFileSync(join(repo, "lose.txt"), "vorher unversioniert\n")
+  writeFileSync(join(repo, "dirty.mjs"), "export const d = 1 // lokal geändert\n")
   const m = (name, ersetze) => ({ name, datei: "a.mjs", suche: "() => 1", ersetze })
   const fahre = (mutanten) => {
     const liste = join(repo, "..", `${repo.split(/[\\/]/).pop()}-liste.json`)
@@ -658,9 +687,53 @@ process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
   // Schreiber, der rot gefangen wird, aber der einzige Fehler ist: der Lauf endet trotzdem mit Exit 1 (nicht nur über Überlebende).
   const nurRot = fahre([m("nur schreibt rot", "() => 2"), m("sauber 3", "() => 3")])
   assert.equal(nurRot.exit, 1, `ein roter Mutant, der in data/ schreibt, macht den Lauf rot\n${nurRot.aus}`)
-  assert.match(nurRot.aus, /mutationslaeufer: 2 rot, 0 überlebt, .*1 schreiben in data\/ \(Fehler des Laufs\), 2 gesamt/)
+  assert.match(nurRot.aus, /mutationslaeufer: 2 rot, 0 überlebt, .*1 schreiben in data\/ \(Fehler des Laufs\), 1 schreiben außerhalb von data\/ \(Fehler des Laufs\), 2 gesamt/)
   assert.match(nurRot.aus, /Überlebende: 0 von 2/, "die maschinenlesbare Zeile zählt Schreiber nicht als Überlebende")
   assert.equal(lies("data/x.json"), "{\"alt\":1}\n")
+
+  // N-363 Arbeitsbaum-Wache: Schreiber außerhalb von data/ (neue Datei im Wurzelordner, neue Datei im neuen Ordner, echte versionierte Datei,
+  // schon vorher geänderte Datei) werden gemeldet und zurückgesetzt; saubere Mutanten davor und danach, vorhandene Reste und die mutierte Datei nie.
+  const baum = fahre([m("sauber davor", "() => 3"), m("schreibt baum", "() => 8"), m("sauber mittendrin", "() => 5"), m("schreibt vorab", "() => 10"), m("sauber danach", "() => 3"), { name: "mutiert dirty.mjs", datei: "dirty.mjs", suche: "d = 1", ersetze: "d = 2" }])
+  assert.equal(baum.exit, 1, `Schreiben außerhalb von data/ macht den Lauf rot\n${baum.aus}`)
+  assert.match(zeile(baum.aus, "schreibt baum"), /^rot .*schreibt außerhalb von data\/: kennz\/wert\.json, tools\/neu\/rest\.txt, wurzel\.enc \(zurückgesetzt\)/, baum.aus)
+  assert.match(zeile(baum.aus, "schreibt vorab"), /schreibt außerhalb von data\/: kennz\/vorab\.json \(zurückgesetzt\)/, baum.aus)
+  for (const n of ["sauber davor", "sauber mittendrin", "sauber danach", "mutiert dirty.mjs"]) assert.ok(!zeile(baum.aus, n).includes("schreibt "), `${n}: nicht dem Nachbarn anlasten`)
+  assert.ok(!baum.aus.includes("a.mjs (zurückgesetzt)") && !/schreibt außerhalb von data\/: [^\n]*a\.mjs/.test(baum.aus), "die vom Läufer mutierte Datei ist kein Fund")
+  assert.match(baum.aus, /5 rot, 1 überlebt, .*2 schreiben außerhalb von data\/ \(Fehler des Laufs\), 6 gesamt/)
+  assert.match(baum.aus, /Überlebende: 1 von 6/)
+  assert.equal(lies("dirty.mjs"), "export const d = 1 // lokal geändert\n", "schon vorher geänderte, selbst mutierte Datei: Stand von vorher, kein Fund")
+  const nurDaten = fahre([m("nur schreibt daten", "() => 12"), m("sauber 3", "() => 3")])
+  assert.equal(nurDaten.exit, 1, `ein roter Mutant, der nur in data/ schreibt, macht den Lauf rot\n${nurDaten.aus}`)
+  assert.ok(!nurDaten.aus.includes("außerhalb"), "nur data/ beschrieben: kein Befund außerhalb")
+  const nurBaum = fahre([m("nur schreibt baum", "() => 8"), m("sauber 3", "() => 3")])
+  assert.equal(nurBaum.exit, 1, `ein roter Mutant, der nur außerhalb von data/ schreibt, macht den Lauf rot\n${nurBaum.aus}`)
+  assert.match(nurBaum.aus, /Überlebende: 0 von 2/, "Arbeitsbaum-Schreiber zählt nicht als Überlebender")
+  assert.equal(lies("kennz/wert.json"), "{\"echt\":1}\n", "echte versionierte Datei außerhalb von data/ auf den git-Stand zurück")
+  assert.equal(lies("wurzel.enc"), null, "neue Datei im Wurzelordner gelöscht")
+  assert.equal(lies("tools/neu/rest.txt"), null, "neue Datei im neuen Ordner gelöscht")
+  assert.equal(lies("kennz/vorab.json"), "schon vorher geändert\n", "vorher geänderte Datei auf ihren Stand von vorher zurück")
+  assert.equal(lies("lose.txt"), "vorher unversioniert\n", "unversionierte Datei von vorher bleibt")
+  assert.equal(lies("a.mjs"), "export const f = () => 1\n", "mutierte Datei wieder im Original")
+  const rest = spawnSync("git", ["status", "--porcelain", "-uall", "--", ".", ":!data"], { cwd: repo, encoding: "utf8", windowsHide: true, timeout: 60000 }).stdout.trimEnd()
+  assert.equal(rest, " M dirty.mjs\n M kennz/vorab.json\n?? lose.txt", "git status außerhalb von data/ wie vor dem Lauf")
+
+  // Reine Teile der Arbeitsbaum-Wache: data/ gehört der Datenwache, vom Läufer mutierte Dateien sind ausgenommen, Pfade verlassen den Baum nie.
+  {
+    const roh2 = " M tools/k.json\0?? wurzel.enc\0 M data/x.json\0 M a.mjs\0?? b.mjs.mutlauf-orig\0"
+    const dir = mkdtempSync(join(tmpdir(), "mutlaeufer-baum-"))
+    assert.deepEqual([...leseBaumStand(dir, ["a.mjs"], () => roh2).keys()], ["tools/k.json", "wurzel.enc"], "ohne data/ und ohne mutierte Datei")
+    assert.deepEqual([...leseBaumStand(dir, [], () => roh2).keys()], ["tools/k.json", "wurzel.enc", "a.mjs"], "ohne Ausnahme zählt die Datei")
+    assert.equal(leseBaumStand(dir, [], () => null), null, "ohne git keine Wache")
+    assert.deepEqual(relativZuCwd(dir, [join(dir, "tools", "a.mjs")]), ["tools/a.mjs"])
+    const aufruf2 = []
+    const fake2 = (args) => aufruf2.push(args.join(" "))
+    const aussen = baumZuruecksetzen(dir, ["../x", "/etc/y", ".git/config", "C:/z"], new Map(), new Map(["../x", "/etc/y", ".git/config", "C:/z"].map((p) => [p, { xy: " M", bytes: null }])), fake2)
+    assert.equal(aussen.length, 4, "Pfade aus dem Arbeitsbaum hinaus oder in .git werden nie angefasst")
+    assert.deepEqual(aufruf2, [])
+    assert.deepEqual(baumZuruecksetzen(dir, ["tools/k.json"], new Map(), new Map([["tools/k.json", { xy: " M", bytes: Buffer.from("k") }]]), fake2), [])
+    assert.deepEqual(aufruf2, ["checkout -- tools/k.json"], "versionierte Datei außerhalb von data/: git checkout nur dieses Pfads")
+    rmSync(dir, { recursive: true, force: true })
+  }
 
   // Reine Teile: Auslesen von `git status -z` (Umbenennung hat zwei Einträge, Läufer-Reste zählen nicht), Vergleich vor/nach, Rücksetzen.
   const wurzel = mkdtempSync(join(tmpdir(), "mutlaeufer-stand-"))

@@ -187,23 +187,31 @@
       },
     }
   }
+  /*
+    „nicht verfügbar (Startseite)“ ist eine Auskunft: Disney+ führt den Titel nicht, `nichtDa` stellt ihn 7 Tage zurück.
+    Jeder andere Grund unter `uebersprungen` (keine Antwort, Zeitablauf, Meldung kam nicht an) ist eine Störung — auch ein
+    unbekannter, damit nichts still grün wird (dieselbe Einteilung wie `fix/disney-ende-farbe-filter`, Daniel 13.12.2026).
+  */
+  const ENDE_AUSKUNFT = /^nicht verfügbar \(Startseite\)$/
   /**
-   * Daten des gemeinsamen Endkastens (`durchgang-ende.js`): Übersprungenes ist „selbst prüfen“, Gebiet und „schon gemeldet“
-   * stehen unter „gemeldet“. `titelFuer(url)` liefert den Namen; eine gescheiterte Meldung ist ein Fehler (rot).
+   * Daten des gemeinsamen Endkastens (`durchgang-ende.js`): Störungen sind „selbst prüfen“ und rot, Auskünfte zurückgestellt,
+   * Gebiet und „schon gemeldet“ stehen unter „gemeldet“. `titelFuer(url)` liefert den Namen.
    */
   function endeDaten({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
     const eintrag = (url, warum) => {
       const name = titelFuer(url)
       return { titel: name && name !== url ? name : 'Titel ohne Namen', url, grund: warum }
     }
-    const gescheitert = uebersprungen.filter((u) => u.grund === 'Meldung kam nicht an').length
+    const auskunft = uebersprungen.filter((u) => ENDE_AUSKUNFT.test(String(u.grund ?? '')))
+    const stoerung = uebersprungen.filter((u) => !auskunft.includes(u))
     return {
       fertig: grund === 'nichts mehr offen',
       grund,
-      fehler: gescheitert ? `${gescheitert} Meldung${gescheitert === 1 ? '' : 'en'} kam${gescheitert === 1 ? '' : 'en'} nicht an` : null,
+      fehler: stoerung.length ? `${stoerung.length} Titel mit Störung, bitte selbst prüfen` : null,
       zahlen: [{ n: erledigt, wort: 'Titel' }],
       gruppen: [
-        { art: 'pruefen', eintraege: uebersprungen.map((u) => eintrag(u.url, u.grund)) },
+        { art: 'pruefen', eintraege: stoerung.map((u) => eintrag(u.url, u.grund)) },
+        { art: 'zurueck', eintraege: auskunft.map((u) => eintrag(u.url, `${u.grund}, 7 Tage`)) },
         { art: 'zurueck', eintraege: zurueck.map((u) => eintrag(u, '7 Tage, Disney+ zeigte „nicht verfügbar“')) },
         { art: 'gemeldet', eintraege: [...schon.map((u) => eintrag(u, 'schon gemeldet')), ...gebiet.map((u) => eintrag(u, 'nicht in deinem Gebiet verfügbar'))] },
       ],

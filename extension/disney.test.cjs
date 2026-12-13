@@ -357,13 +357,15 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       ],
     }
     const t = text(zwei, (u) => ({ u1: 'Titel Eins', u2: 'Titel Zwei' })[u])
-    pruefe('Endanzeige nennt Titel und Grund je Eintrag', /• Titel Eins – nicht verfügbar \(Startseite\)/.test(t) && /• Titel Zwei – kein Ergebnis nach 3 Minuten/.test(t), t)
-    pruefe('Übersprungenes steht als „selbst prüfen“ mit Zahl, gelb statt rot', /^Durchgang fertig\n3 Titel\nselbst prüfen \(2\):/.test(t) && stufe(zwei) === 'pruefen', t)
+    pruefe('Endanzeige nennt Titel und Grund je Eintrag', /• Titel Eins – nicht verfügbar \(Startseite\), 7 Tage/.test(t) && /• Titel Zwei – kein Ergebnis nach 3 Minuten/.test(t), t)
+    pruefe('Störung steht unter „selbst prüfen“ und färbt rot, die Startseiten-Auskunft unter „zurückgestellt“', /^Durchgang fertig\n1 Titel mit Störung, bitte selbst prüfen\n3 Titel\nselbst prüfen \(1\):\n• Titel Zwei[^\n]*\nzurückgestellt \(1\):\n• Titel Eins/.test(t) && stufe(zwei) === 'fehler', t)
+    const nurAuskunft = { grund: 'nichts mehr offen', erledigt: 7, uebersprungen: [{ url: 'u1', grund: 'nicht verfügbar (Startseite)' }], gebiet: ['a', 'b', 'c', 'd', 'e'], zurueck: ['f'] }
+    pruefe('Daniels Fall (Gebiet gemeldet, Startseite, zurückgestellt) ist grün, nicht rot', stufe(nurAuskunft) === 'gut', ktx.akDurchgangEndeModell(daten(nurAuskunft, String)))
     const leer = { grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [] }
     pruefe('Ohne Übersprungenes: Kopf und Zahl, grün', text(leer, String) === 'Durchgang fertig\n1 Titel' && stufe(leer) === 'gut')
     pruefe('Ohne Übersprungenes keine Zusatzzeile', !/übersprungen|selbst prüfen/.test(text({ grund: 'von Hand', erledigt: 1, uebersprungen: [] }, String)))
     const gescheitert = daten({ grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [{ url: 'u1', grund: 'Meldung kam nicht an' }] }, String)
-    pruefe('Eine gescheiterte Meldung ist ein Fehler (rot)', ktx.akDurchgangEndeModell(gescheitert).stufe === 'fehler' && gescheitert.fehler === '1 Meldung kam nicht an', gescheitert)
+    pruefe('Eine gescheiterte Meldung ist ein Fehler (rot)', ktx.akDurchgangEndeModell(gescheitert).stufe === 'fehler' && gescheitert.fehler === '1 Titel mit Störung, bitte selbst prüfen', gescheitert)
     const ohneName = daten({ grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [{ url: 'https://www.disneyplus.com/x', grund: 'g' }] }, (u) => u)
     const e0 = ohneName.gruppen[0].eintraege[0]
     pruefe('Ohne Namen steht keine rohe Adresse als Titel, die Adresse bleibt der Link', e0.titel === 'Titel ohne Namen' && e0.url === 'https://www.disneyplus.com/x', e0)

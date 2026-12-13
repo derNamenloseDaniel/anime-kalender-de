@@ -22,7 +22,7 @@ import { gunzipSync } from 'node:zlib'
 import { addDays, diffDays, todayIso } from '../shared/time.ts'
 import { log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { archivDeutschImFenster, kalenderUrteil, kalenderVideos } from './lib/adn-kalender.ts'
+import { archivDeutschImFenster, kalenderUrteil, kalenderVideos, sprachenText, sprachenZaehlen } from './lib/adn-kalender.ts'
 import { episodeAus, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
 import { adnWeg, herkunftZeile, wegZeile } from './lib/adn-weg.ts'
 import { holeAdnNews } from './lib/adn-news.ts'
@@ -620,6 +620,7 @@ async function kalenderLauf(): Promise<void> {
   let days = 0
   let formfehler = 0
   let dubbed = 0
+  const sprachen = new Map<string, number>()
 
   for (let date = from; date <= to; date = addDays(date, 1)) {
     let videos: AdnVideo[] | undefined
@@ -635,6 +636,7 @@ async function kalenderLauf(): Promise<void> {
       continue
     }
     days++
+    sprachenZaehlen(sprachen, videos)
 
     for (const video of videos) {
       // Nur die deutsche Synchronfassung. Untertitel sind für diesen Kalender
@@ -666,7 +668,7 @@ async function kalenderLauf(): Promise<void> {
     return
   }
   /* Leere Kalenderantwort ist nur in Ordnung, wenn auch das Archiv im Fenster keine deutsche Folge kennt (lib/adn-kalender.ts). */
-  const urteil = kalenderUrteil({ tageOk: days, tageFormfehler: formfehler, serien: byShow.size, archivDeutsch: byShow.size ? 0 : archivDeutschZaehlen(from, to) })
+  const urteil = kalenderUrteil({ tageOk: days, tageFormfehler: formfehler, serien: byShow.size, archivDeutsch: byShow.size ? 0 : archivDeutschZaehlen(from, to), sprachen: sprachenText(sprachen) })
   recordSource('adn', byShow.size, urteil.fehler, undefined, urteil.erfolg)
   if (!urteil.erfolg) warn(`ADN: ${urteil.fehler}`)
 

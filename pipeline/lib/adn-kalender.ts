@@ -26,6 +26,23 @@ export function archivDeutschImFenster(archive: readonly { videos?: readonly Adn
   return n
 }
 
+/** Zählt je Sprachkürzel (`vde`, `vostde`, `vf` …) die Kalendervideos; ein Video ohne `languages` zählt unter „ohne“. Ändert `zaehler`. */
+export function sprachenZaehlen(zaehler: Map<string, number>, videos: readonly AdnVideo[]): void {
+  for (const v of videos) {
+    const kuerzel = v.languages?.length ? v.languages : ['ohne']
+    for (const k of kuerzel) zaehler.set(k, (zaehler.get(k) ?? 0) + 1)
+  }
+}
+
+/** „vf 12, vostf 12“ (nach Anzahl absteigend, gleich nach Kürzel) oder „keine Videos“; zeigt, ob der Kalender die falsche Sprachsicht liefert. */
+export function sprachenText(zaehler: ReadonlyMap<string, number>): string {
+  if (!zaehler.size) return 'keine Videos'
+  return [...zaehler]
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .map(([k, n]) => `${k} ${n}`)
+    .join(', ')
+}
+
 export interface KalenderUrteil {
   /** `true`: lastOk setzen. */
   erfolg: boolean
@@ -33,11 +50,11 @@ export interface KalenderUrteil {
   fehler?: string
 }
 
-export function kalenderUrteil(e: { tageOk: number; tageFormfehler: number; serien: number; archivDeutsch: number }): KalenderUrteil {
+export function kalenderUrteil(e: { tageOk: number; tageFormfehler: number; serien: number; archivDeutsch: number; sprachen?: string }): KalenderUrteil {
   if (e.tageOk === 0 && e.tageFormfehler > 0) return { erfolg: false, fehler: `Kalenderantwort ohne videos-Liste an ${e.tageFormfehler} Tagen (Format geändert?)` }
   if (e.tageOk === 0) return { erfolg: false, fehler: 'kein einziger Tag abrufbar' }
   if (e.serien > 0) return { erfolg: true }
   if (e.archivDeutsch > 0)
-    return { erfolg: false, fehler: `Kalender leer, Archiv kennt ${e.archivDeutsch} deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?)` }
+    return { erfolg: false, fehler: `Kalender leer, Archiv kennt ${e.archivDeutsch} deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?)${e.sprachen ? `; Kalender nannte: ${e.sprachen}` : ''}` }
   return { erfolg: true }
 }

@@ -210,7 +210,7 @@ else { process.stderr.write('Attrappe: unerwartet ' + frage + '\\n'); process.ex
   const mitId = mitGh('42', '--pr', '6693')
   pruefe('REST mit ID und --pr', [mitId.status, mitId.stdout.split('\n').filter((z) => /^#\d+$/.test(z))], [0, ['#6693']])
   const falsch = mitGh('43')
-  pruefe('REST: unbekannter Abruf gibt Exit 1 und Fehlerzeile', [falsch.status, falsch.stderr.startsWith('merger-lauf-je-pr: Command failed')], [1, true])
+  pruefe('REST: unbekannter Abruf gibt Exit 1 und Fehlerzeile', [falsch.status, falsch.stderr.includes(`Attrappe: unerwartet api ${R}/runs/43/jobs?per_page=100\nmerger-lauf-je-pr: Command failed`)], [1, true])
 } finally {
   rmSync(werk, { recursive: true, force: true })
 }

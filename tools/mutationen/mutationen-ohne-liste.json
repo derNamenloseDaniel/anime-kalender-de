@@ -32,5 +32,8 @@
   {"name":"Ausgabe: Außenwirkung nicht gekennzeichnet","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"${w.aussenwirkung ? ' (Außenwirkung)' : ''}","ersetze":"","zeile":125}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]},
   {"name":"Ausgabe: Gesamtzahl statt Ohne-Zahl vertauscht","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"`${erg.ohne} von ${erg.gesamt} Workflow","ersetze":"`${erg.gesamt} von ${erg.ohne} Workflow","zeile":126}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]},
   {"name":"Aufruf: --json ignoriert","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"args.includes('--json')","ersetze":"false","zeile":132}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]},
-  {"name":"Aufruf: Fehler gibt Exit 0","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"process.exit(2)","ersetze":"process.exit(0)"}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]}
+  {"name":"Aufruf: Fehler gibt Exit 0","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"process.exit(2)","ersetze":"process.exit(0)"}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]},
+  {"name":"Aufruf: Standardwurzel ist tools statt Repo","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"import.meta.url)), '..')","ersetze":"import.meta.url)), '.')","zeile":133}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]},
+  {"name":"Aufruf: Wurzelargument ignoriert","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"args.find((a) => !a.startsWith('--')) ?? ","ersetze":"","zeile":133}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]},
+  {"name":"Aufruf: JSON ohne Einrückung","aenderungen":[{"datei":"tools/mutationen-ohne-liste.mjs","suche":"JSON.stringify(erg, null, 2)","ersetze":"JSON.stringify(erg)","zeile":141}],"tests":["node tools/mutationen-ohne-liste.test.mjs"]}
 ]

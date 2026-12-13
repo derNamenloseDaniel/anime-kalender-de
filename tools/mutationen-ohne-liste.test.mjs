@@ -128,6 +128,11 @@ try {
   const json = spawnSync(process.execPath, [werkzeug, '--json', wurzel], { encoding: 'utf8', windowsHide: true, timeout: 60000 })
   assert.equal(json.status, 0, json.stderr)
   assert.deepEqual(JSON.parse(json.stdout), erg)
+  assert.ok(json.stdout.startsWith('{\n  "ohneListe": ['), 'JSON mit Einrückung 2')
+  // Ohne Wurzelargument zählt es das eigene Repo (Ordner über tools/): nur die Form der Schlusszeile ist fest.
+  const eigen = spawnSync(process.execPath, [werkzeug], { encoding: 'utf8', windowsHide: true, timeout: 60000 })
+  assert.equal(eigen.status, 0, eigen.stderr)
+  assert.match(eigen.stdout.trim().split('\n').pop(), /^\d+ von \d+ Workflow-Werkzeugen ohne Liste$/)
 
   // Eine Liste, die das Werkzeug nennt, nimmt es aus der Zählung; ohne die Liste steht es wieder drin.
   schreibe('tools/mutationen/drei.json', JSON.stringify([mutant('tools/direkt-ohne.mjs')]))

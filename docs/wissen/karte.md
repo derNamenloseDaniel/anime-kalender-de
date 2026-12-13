@@ -187,7 +187,7 @@ Deploy erst etwa 5 Minuten warten: GitHub Pages hält `index.html` bis zu ~10 Mi
 
 ## Schnellfilter je Ansicht (22.11.2026)
 
-Kalender und Datenbank haben je einen Vorlieben-Speicher (`vorlieben.kalender`, `vorlieben.datenbank`, `web/src/lib/vorlieben.ts`); ein Ansichtswechsel schreibt nichts und nimmt keinen Zustand mit (`router.ts`, `schreiber`). Das Push-Abo liest die Schnellfilter nur aus dem Kalender (`kalenderGrundlage`). Der alte Schlüssel `vorlieben` wird als Kopie gelesen, bis beide neuen existieren (Migrationscode entfällt frühestens 31.01.2027). Im Kalender entfällt „Streambar"/`availableX`, in der Datenbank „bestätigt"/`confirmedX`. Wächter: `check-vorlieben-getrennt.ts`.
+Kalender und Datenbank haben je einen Vorlieben-Speicher (`vorlieben.kalender`, `vorlieben.datenbank`, `web/src/lib/vorlieben.ts`); ein Ansichtswechsel schreibt nichts und nimmt keinen Zustand mit (`router.ts`, `schreiber`). Das Push-Abo liest die Schnellfilter nur aus dem Kalender (`kalenderGrundlage`). Der alte Schlüssel `vorlieben` wird als Kopie gelesen, bis beide neuen existieren (Migrationscode entfällt frühestens 31.01.2027). Im Kalender entfällt „Streambar"/`availableOnly`/`availableExcluded`, in der Datenbank „bestätigt"/`confirmedOnly`/`confirmedExcluded`. Wächter: `check-vorlieben-getrennt.ts`.
 
 ## Patch Notes: Fenster von 30 Tagen (12.12.2026)
 

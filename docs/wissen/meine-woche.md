@@ -51,7 +51,7 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 | `meineWoche` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 
 Die Rechnung ist eine reine Funktion `meineWoche(events, favoriten, plattformen, anker, namen)` in
-`web/src/lib/meine-woche.ts` (gelöscht mit #546): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
+`web/src/lib/meine-woche.ts` (gelöscht mit #546, entfernt in 2e62863fe): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
 Favoriten nur auf abgewählten Anbietern. Eingabe ist der volle `data.events`-Bestand, nicht die gefilterte
 Ansicht — die Schnellfilter („nur kostenlos", „TV aus") gelten hier bewusst nicht; die Plattformwahl ist der
 Filter. Keine neue Datei im Datensatz, kein neues Feld in `titles.json` (ARCHITEKTUR: nur, was die Mehrheit
@@ -90,7 +90,7 @@ Newsletter) — eine Zeile, kein neues Schema.
 
 ## Aufwand je Baustein
 
-Stand 10.12.2026: Der Prototyp ist gelöscht (`git ls-files web/src/lib/meine-woche.ts` ist leer); „Prototyp steht“ und „im Prototyp“ in der Tabelle beschreiben den Stand des Entwurfs vom 04.12.2026, nicht heutigen Code.
+Stand 10.12.2026: Der Prototyp ist gelöscht (entfernt in 2e62863fe; `git ls-files web/src/lib/meine-woche.ts` ist leer); „Prototyp steht“ und „im Prototyp“ in der Tabelle beschreiben den Stand des Entwurfs vom 04.12.2026, nicht heutigen Code.
 
 | Baustein | Aufwand | Ohne neuen Server? |
 |---|---|---|
@@ -136,7 +136,7 @@ Stand 10.12.2026: Der Prototyp ist gelöscht (`git ls-files web/src/lib/meine-wo
 Stand 10.12.2026: Prototyp gelöscht; „dieser Zweig“ meint den Entwurfszweig von damals, die Punkte darunter sind Geschichte (Git-Historie, `git show 909ec0cbfb`).
 
 - Die Vorschau-Schalter (`akVorschau`) und der Debug-Bereich sind seit 09.10.2026 entfernt; der Prototyp liegt in der Git-Historie (vor Commit "UI aufräumen").
-- Dateien: `web/src/lib/meine-woche.ts` (gelöscht mit #546; Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx` (gelöscht mit #546)
+- Dateien: `web/src/lib/meine-woche.ts` (gelöscht mit #546, entfernt in 2e62863fe; Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx` (gelöscht mit #546, entfernt in 2e62863fe)
   (Ansicht, per `lazy()` als eigener Chunk — die Standardansicht lädt ihn nie), Schalter in
   `KalenderBereich.tsx`, Texte `mw.*` in `i18n-kalender.ts`.
 - Screenshots (Playwright aus `dist/`, ohne Server): `docs/meine-woche-{an,leer,aus}-{hell,dunkel}.png`,

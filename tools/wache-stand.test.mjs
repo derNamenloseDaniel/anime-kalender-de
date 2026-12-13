@@ -1,7 +1,7 @@
 // Wochenwache nennt ihren Stand (main und zug-Spitze) und zählt Detektiv-Funde gegen die Bekannt-Liste von zug (N-320).
 // Teil 1: reine Logik (tools/wache-stand.mjs). Teil 2: der echte Aufrufer (wache-woechentlich.mjs) mit Ersatz-git und Ersatz-Detektiv.
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -126,7 +126,45 @@ console.log(antw[a])
   // Ohne lesbaren Stand (git hängt/fehlt): alles wird gezählt wie bisher, die Meldung sagt es.
   const ohneGit = lauf({ WACHE_GIT_SKRIPT: schnell })
   assert.match(ohneGit, /Stand: nicht ermittelbar/)
+  assert.match(ohneGit, /^Stand: git rev-parse nicht lesbar \(Command failed: [^\n]*\)$/m, 'der Grund steht im Protokoll, nur die erste Zeile')
   assert.match(ohneGit, /Daten-Detektiv \(weiche Regeln\): 3 neue Schlüssel, Bekannt-Liste: 7 Mängel\n/)
+  assert.match(mit, /^Stand: Zahlen aus main aaaaaaaaa/m, 'der Stand steht auch als eigene Zeile im Protokoll')
+
+  // zug-Liste nicht lesbar (git show scheitert), Stand sonst da: alles zählt, das Protokoll sagt es.
+  const gitOhneListe = join(dir, 'git-ohne-liste.mjs')
+  writeFileSync(gitOhneListe, `const a = process.argv.slice(2).join(' ')\nif (a.startsWith('show ')) { console.error('fatal: path missing\\nzweite Zeile'); process.exit(128) }\nconsole.log({ 'rev-parse --short=9 HEAD': 'aaaaaaaaa', 'rev-parse --short=9 origin/zug': 'bbbbbbbbb', 'rev-list --count HEAD..origin/zug': '7' }[a] ?? '')\n`)
+  const ohneListe = lauf({ WACHE_GIT_SKRIPT: gitOhneListe })
+  assert.match(ohneListe, /^Stand: Bekannt-Liste von zug nicht lesbar \(Command failed: [^\n]*\)$/m)
+  assert.match(ohneListe, /Daten-Detektiv \(weiche Regeln\): 3 neue Schlüssel, Bekannt-Liste: 7 Mängel\n/)
+
+  // Grenze Ablauf = heute: auf zug erneuert (nicht abgelaufen), also kein Mangel mehr; mit Zeitanteil im Vergleich wäre er einer.
+  const heute = new Date().toISOString().slice(0, 10)
+  const gitHeute = join(dir, 'git-heute.mjs')
+  const listeHeute = { 'DD-02': { grenze: { grund: 'g', geprueft: '2026-12-01', ablauf: heute }, gestern: { grund: 'g', geprueft: '2026-12-01', ablauf: '2000-01-01' } } }
+  writeFileSync(gitHeute, `const a = process.argv.slice(2).join(' ')\nconsole.log(a.startsWith('show ') ? ${JSON.stringify(JSON.stringify(listeHeute))} : 'x')\n`)
+  writeFileSync(detektiv, `console.log(${JSON.stringify(JSON.stringify({ neu: [], liste: [{ art: 'abgelaufen', id: 'DD-02', schluessel: 'grenze' }, { art: 'abgelaufen', id: 'DD-02', schluessel: 'gestern' }] }))})\n`)
+  assert.match(lauf({ WACHE_GIT_SKRIPT: gitHeute }), /Bekannt-Liste: 1 Mängel \(1 schon auf zug entschieden, abgezogen\)/)
+  writeFileSync(detektiv, `console.log(${JSON.stringify(JSON.stringify({ neu, liste }))})\n`)
+
+  // Echtes git (ohne Ersatzskript): main hinter zug, die Bekannt-Liste steht nur auf zug.
+  const ursprung = join(dir, 'ursprung.git')
+  const g = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false', ...a], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60_000, stdio: ['ignore', 'pipe', 'pipe'] })
+  g(dir, 'init', '-q', '--bare', ursprung)
+  g(wurzel, 'init', '-q', '-b', 'main')
+  writeFileSync(join(wurzel, 'start.txt'), 'start\n')
+  g(wurzel, 'add', 'start.txt')
+  g(wurzel, 'commit', '-q', '-m', 'start')
+  g(wurzel, 'remote', 'add', 'origin', ursprung)
+  g(wurzel, 'checkout', '-q', '-b', 'vorn')
+  mkdirSync(join(wurzel, 'data'), { recursive: true })
+  writeFileSync(join(wurzel, 'data', 'detektiv-bekannt.json'), JSON.stringify(bekannt))
+  g(wurzel, 'add', 'data/detektiv-bekannt.json')
+  g(wurzel, 'commit', '-q', '-m', 'bekannt')
+  g(wurzel, 'push', '-q', 'origin', 'vorn:zug')
+  g(wurzel, 'checkout', '-q', 'main')
+  const echt = lauf({ WACHE_GIT_SKRIPT: '' })
+  assert.match(echt, /^Stand: Zahlen aus main [0-9a-f]{9}, zug-Spitze [0-9a-f]{9} ist 1 Commits weiter/m)
+  assert.match(echt, /Daten-Detektiv \(weiche Regeln\): 2 neue Schlüssel, Bekannt-Liste: 3 Mängel \(5 schon auf zug entschieden, abgezogen\)/)
 } finally {
   rmSync(dir, { recursive: true, force: true })
   rmSync(wurzel, { recursive: true, force: true })

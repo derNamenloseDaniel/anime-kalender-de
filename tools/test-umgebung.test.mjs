@@ -44,8 +44,19 @@ try {
   // Ohne Argumente: Umgebung des laufenden Prozesses, Node-Ordner vorn, kein gh-Ordner mehr
   const echt = ohneGh()
   const echtTeile = (echt.PATH ?? echt.Path).split(path.delimiter)
-  assert.equal(echtTeile[0], node, 'ohne Argumente: Node-Ordner vorn')
-  assert.equal(echtTeile.slice(1).some(hatGh), false, 'ohne Argumente: kein Ordner mit gh')
+  assert.equal(echtTeile.includes(node), !hatGh(node), 'ohne Argumente: Node-Ordner nur ohne gh im PATH')
+  assert.equal(echtTeile.includes(node) ? echtTeile[0] : node, node, 'ohne Argumente: Node-Ordner vorn')
+  assert.equal(echtTeile.some(hatGh), false, 'ohne Argumente: kein Ordner mit gh')
+
+  // Node-Ordner mit gh (Fixture, je zwei Glieder): der Ordner fehlt im PATH, sonst bliebe gh erreichbar.
+  const nodeMitGh = path.join(wurzel, 'node-mit-gh')
+  const nodeOhneGh = path.join(wurzel, 'node-ohne-gh')
+  for (const d of [nodeMitGh, nodeOhneGh]) fs.mkdirSync(d)
+  fs.writeFileSync(path.join(nodeMitGh, 'gh'), '', { mode: 0o755 })
+  const mitNode = (ordner) => ohneGh({}, { umgebung: { PATH: [andere, ordner, mitGh, andere2].join(path.delimiter) }, node: path.join(ordner, 'node') })
+  assert.deepEqual(teile(mitNode(nodeMitGh)), [andere, andere2], 'Node-Ordner mit gh: raus, node nur noch absolut')
+  assert.deepEqual(teile(mitNode(nodeOhneGh)), [nodeOhneGh, andere, andere2], 'Node-Ordner ohne gh: vorn, genau einmal')
+  assert.equal(teile(mitNode(nodeMitGh)).some(hatGh), false, 'Node-Ordner mit gh: nirgends gh')
   // Ohne PATH in der Umgebung: nur der Node-Ordner
   assert.equal(ohneGh({}, { umgebung: {} }).PATH, node, 'ohne PATH: nur Node-Ordner')
   // Windows-Schreibweise `Path` wird weitergeführt statt zweiten Schlüssel anzulegen

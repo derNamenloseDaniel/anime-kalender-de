@@ -12,7 +12,7 @@
  *                                                       mehrere Fundstellen (auch in einer Datei) oder keine: nur gemeldet, mehrdeutige mit Datei:Zeile (tools/mutationsanker-umhaengen.mjs)
  *         --schieben <datei> <ab> <n>                   nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
  *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung);
- *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand
+ *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand; bei 0 verschobenen Ankern nennt es die Anker der Datei mit ihren Zeilen (ab ist die erste Zeile, die rutscht, in alter Zählung, nicht die Zeile nach der Einfügung; Anlass N-304)
  *         --ankern [<datei>]                            je verrutschtem Anker die Ist-Zeile aus derselben Suche (findeStelle) eintragen, nur `zeile` ändert sich (tools/mutationsanker-ankern.mjs);
  *                                                       für verschiedene Abstände je Anker, wo --schieben nicht passt; nicht gefundene oder mehrdeutige Anker bleiben, je eine Meldung, Exit 1; neue Listen des Zweigs bleiben unberührt
  * Verrutschte Anker (eindeutig gefunden, aber nicht auf `zeile`) zählt die Ratsche tools/mutationsanker-zeilen.mjs (Test mutationsanker-zeilen.test.mjs, Stand tools/mutationsanker-verrutscht-bekannt.json).
@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url'
 import { flagWache } from './flags-pruefen.mjs'
 import { ankerVorschlaege, mehrdeutige, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
 import { ankereAlle } from './mutationsanker-ankern.mjs'
-import { neueListen, schiebeAlle } from './mutationsanker-schieben.mjs'
+import { ankerDerDatei, neueListen, nullHinweis, schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
 
 const LISTEN_ORDNER = 'tools/mutationen/'
@@ -211,6 +211,7 @@ function schiebeMain([ziel, ab, um]) {
   if (!basis) console.warn('mutationsanker: weder origin/zug noch origin/main lesbar, neue Listen des Zweigs werden nicht ausgelassen')
   const r = schiebeAlle(listen, ziel, Number(ab), Number(um), leseDatei, (name, text) => writeFileSync(name, text), neu)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
+  if (r.geschoben === 0) for (const z of nullHinweis(ziel, ab, ankerDerDatei(listen, ziel, leseDatei))) console.error(z)
   const ausgelassen = neu.size ? `, ${neu.size} neue Listen ausgelassen` : ''
   console.log(`Mutationsanker (schieben): ${r.geschoben} Anker in ${ziel} ab Zeile ${ab} um ${um} verschoben, ${r.fehler.length} treffen nicht${ausgelassen}`)
   return r.fehler.length ? 1 : 0

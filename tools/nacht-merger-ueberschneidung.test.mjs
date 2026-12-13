@@ -190,6 +190,43 @@ pruefe('zugAbstandVon: Basis kein SHA -> unlesbar', zugAbstandVon(antwort([2, 'n
   pruefe('zugStandAmKopf: zug-Seite unlesbar (git und REST) -> null', zugStandAmKopf((a) => (a.includes(ZUG_ABSTAND_JQ) ? `1\n${BASIS}\n1\na.ts\n` : scheitert()), 'o/r', KOPF, scheitert).ueberschneidung === null)
 }
 
+// --- merge=union-Dateien zählen nicht als Überschneidung (N-309): `.gitattributes` auf zug entscheidet --------------------------------
+const ATTRIBUTE = '* text=auto eol=lf\ntools/check-logic-liste.txt merge=union\ntools/check-bestand-liste.txt merge=union\ntools/text-liste.txt merge=text\n'
+{
+  const UNION = ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt']
+  const gitMit = (pfade, attribute = ATTRIBUTE) => (a) => {
+    if (a[0] === 'rev-parse') return 'false\n'
+    if (a[0] === 'fetch') return ''
+    if (a[0] === 'show') {
+      if (a[1] !== 'refs/remotes/origin/zug:.gitattributes') throw new Error(`falscher Ort ${a[1]}`)
+      if (attribute === null) throw new Error('git show: kein .gitattributes')
+      return attribute
+    }
+    return `${pfade.join('\n')}\n`
+  }
+  const stand = (prDateien, zugDateien, attribute) => zugStandAmKopf(antwort([3, BASIS, prDateien.length, ...prDateien]), 'o/r', KOPF, gitMit(zugDateien, attribute))
+  const ue = (prDateien, zugDateien, attribute) => JSON.stringify(stand(prDateien, zugDateien, attribute).ueberschneidung)
+  pruefe('Union: nur eine Union-Datei gemeinsam, 3 dahinter -> []', ue([UNION[0]], [UNION[0]]) === '[]' && stand([UNION[0]], [UNION[0]]).hinter === 3, ue([UNION[0]], [UNION[0]]))
+  pruefe('Union: zwei Union-Dateien gemeinsam -> []', ue(UNION, [...UNION, 'docs/x.md']) === '[]', ue(UNION, UNION))
+  pruefe('Union: Union plus echte Datei gemeinsam -> nur die echte', ue([...UNION, 'web/src/x.ts'], [UNION[0], 'web/src/x.ts', UNION[1]]) === '["web/src/x.ts"]', ue([...UNION, 'web/src/x.ts'], UNION))
+  pruefe('Union: merge=text zählt weiter', ue(['tools/text-liste.txt', UNION[0]], ['tools/text-liste.txt', UNION[0]]) === '["tools/text-liste.txt"]')
+  pruefe('Union: Datei ohne Eintrag zählt weiter', ue(['tools/andere-liste.txt'], ['tools/andere-liste.txt']) === '["tools/andere-liste.txt"]')
+  pruefe('Union: .gitattributes unlesbar -> alles zählt (fail closed)', ue(UNION, UNION, null) === JSON.stringify([...UNION].sort()), ue(UNION, UNION, null))
+  pruefe('Union: nur eigene Union-Datei, zug ändert sie nicht -> []', ue([UNION[0]], ['docs/x.md']) === '[]')
+  // Handweg und Tor: hinterZugGrund meldet für reine Union-Überschneidung frei
+  pruefe('Union: hinterZugGrund für die Überschneidung einer Union-Datei -> frei', hinterZugGrund(3, stand([UNION[0]], [UNION[0]]).ueberschneidung) === null)
+}
+
+// --- Lauf: ein PR, der nur Union-Dateien mit zug teilt, wird gemergt statt nachgezogen (N-309) -------------------------------------
+{
+  const dateien = { 901: ['tools/check-logic-liste.txt'], 902: ['tools/check-logic-liste.txt', 'tools/check-bestand-liste.txt'], 903: ['tools/check-bestand-liste.txt', 'web/src/echt.ts'], 904: ['web/src/echt.ts'] }
+  const r = fahre({ anzahl: 4, zug: { vorab: ['tools/check-logic-liste.txt'], dateien, attribute: ATTRIBUTE } })
+  pruefe('Lauf Union: #901 bis #903 gemergt (nur Union gemeinsam), #904 überschneidet sich in der echten Datei und wird nachgezogen', gemergt(r) === '[901,902,903]' && r.alle.includes('NACHZIEHEN-AUFRUF #904'), r.alle)
+  pruefe('Lauf Union: #904 nennt nur die echte Datei', r.alle.some((t) => t.includes('#904') && t.includes('überschneidet sich mit zug in web/src/echt.ts)')), r.alle)
+  const ohne = fahre({ anzahl: 2, zug: { vorab: ['tools/check-logic-liste.txt'], dateien } })
+  pruefe('Lauf Union: ohne lesbare .gitattributes bleibt die Überschneidung (fail closed), kein Merge', gemergt(ohne) === '[]' && ohne.alle.includes('NACHZIEHEN-AUFRUF #901'), ohne.alle)
+}
+
 // --- Handweg (`pr-nachrechnen` → `zugSperre`): dieselbe Regel, git eingespeist -------------------------------------------------------
 {
   const ZUG_PR = {

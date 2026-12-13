@@ -7,7 +7,7 @@
 import { act, createElement as h, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Title } from '../shared/types.ts'
-import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten, zeitscheibeSofort } from '../tools/mini-dom.ts'
 import { EMPTY_FILTERS, type FilterState } from '../web/src/lib/filters.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
 import type { Suchhinweis } from '../web/src/lib/suchhinweis.ts'
@@ -73,6 +73,7 @@ const text = (wurzel: MiniKnoten) => wurzel.finde((k) => k.getAttribute('data-su
 /* Ein Mini-DOM und eine Attrappe-Uhr für alle Läufe; jeder Lauf baut seine Wurzel wieder ab. */
 const uhr = attrappeUhr()
 const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+const zeitscheibeZurueck = zeitscheibeSofort()
 const warte = (ms: number) => uhr.schiebe(ms, (f) => act(async () => f()))
 
 async function lauf(eingabe: Eingabe, pauseMs: number) {
@@ -244,6 +245,7 @@ console.log('\nSuchhinweis: Knopf in der Datenbank (loeseHinweis)')
   pruefe('nur Filter: der Schalter bleibt unberührt', JSON.stringify(aufrufe[2]) === JSON.stringify(['navigate', { filters: { ...EMPTY_FILTERS, years: [2003], search: 'Ippo' } }]), aufrufe[2])
 }
 
+zeitscheibeZurueck()
 dom.entferne()
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

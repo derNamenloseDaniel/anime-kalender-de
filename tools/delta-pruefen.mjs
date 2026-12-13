@@ -14,11 +14,14 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { betroffenAusgabe } from '../pipeline/lib/bestand-betroffen.ts'
 import { ereignisse } from '../pipeline/lib/bestand-pendel.ts'
+import { beurteilungenAusText, mitBeurteilung } from '../pipeline/lib/bestand-urteil.ts'
 import { stempelWarnungAusDatei } from './patchnotes-stempel-alter.mjs'
 import { vorratWarnungenAusOrdner } from './patchnotes-vorrat-alter.mjs'
 
 const DATEI = 'data/bestand-historie.jsonl'
 const KENNUNGEN = 'data/kennungen.json'
+/** Hier steht, welche Rückgänge die Urteils-Wache schon als gewollt beurteilt hat (Zeilenform: pipeline/lib/bestand-urteil.ts). */
+const AUSWERTUNG = 'daniel-zum-abarbeiten/00-wache-auswertung.md'
 const args = process.argv.slice(2)
 const TAGE = Number(args[args.indexOf('--tage') + 1]) || 2
 const ALLES = args.includes('--alles')
@@ -66,7 +69,10 @@ console.log(`${jung.length} Läufe in den letzten ${TAGE} Tagen (${zeilen.length
 
 /* Pendeln zwischen zwei Ständen ist ein Befund; die Zeile danach zählt netto gegen den Stand davor (pipeline/lib/bestand-pendel.ts). */
 const kennungen = existsSync(KENNUNGEN) ? (JSON.parse(readFileSync(KENNUNGEN, 'utf8')).titel ?? []) : []
-const sichtbar = ereignisse(zeilen, kennungen).filter((e) => Date.parse(e.art === 'pendel' ? e.zeitpunkt : e.zeile.zeitpunkt) >= grenze)
+const urteile = existsSync(AUSWERTUNG) ? beurteilungenAusText(readFileSync(AUSWERTUNG, 'utf8')) : []
+const sichtbar = ereignisse(zeilen, kennungen)
+  .map((e) => mitBeurteilung(e, urteile))
+  .filter((e) => Date.parse(e.art === 'pendel' ? e.zeitpunkt : e.zeile.zeitpunkt) >= grenze)
 let gezeigt = 0
 for (const e of sichtbar) {
   if (e.art === 'pendel') {

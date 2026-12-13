@@ -1058,6 +1058,7 @@ tools/suchhinweis-filter.test.ts
 tools/suchhinweis-karten.test.ts
 tools/test-netz-wache.mjs
 tools/title-tooltips.mjs
+tools/zeitscheibe-sofort.test.ts
 tools/tmdb-banner-leer.test.ts
 tools/uhr-in-tests.mjs
 tools/web-hosting.test.ts

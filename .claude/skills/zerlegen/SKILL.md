@@ -49,6 +49,9 @@ Verwendung), ergänzt Importe auf beiden Seiten und räumt sie auf. Zu wissen:
   Sofort `node tools/mutationsanker-zeilen.test.mjs` und `node tools/mutationsanker-alle.test.mjs`
   fahren; rot → je betroffener Datei `node tools/mutationsanker.mjs --schieben <datei> <ab> <n>`
   (die umgeschriebene Quelldatei, nicht die Liste), danach beide erneut, erst dann weiter.
+  `<ab>` ist die erste Zeile, die nach unten rutscht (Einfügestelle in der Zählung VOR der Einfügung), nicht die
+  Zeile nach ihr. „0 Anker verschoben“ heißt fast immer: `<ab>` liegt hinter den Ankern; das Werkzeug nennt dann die Anker
+  der Datei mit ihren Zeilen, den passenden `<ab>` wählst du darunter (Anlass N-304, 4× von Hand per sed).
 - **Ziel nie gleich Quelle** (12.11.2026): `abschnitt <datei> … <datei> fn` überschreibt die
   Datei und verliert die neue Funktion. Teilschritte einer schon ausgelagerten Funktion zuerst in
   der Ursprungsdatei herauslösen (Zieldatei = neue Datei), dann die große Funktion dorthin.

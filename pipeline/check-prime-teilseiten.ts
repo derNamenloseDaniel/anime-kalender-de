@@ -5,6 +5,7 @@
  * Gruppen, Hyouka mit Lücken). Läuft in `check:logic`; der Bestandsteil steht in `check-prime-teilseiten-bestand.ts`.
  */
 import { ordnePrimeSeiteZu, type PrimeMeldung, type PrimeUrteil } from './lib/prime-teilseiten.ts'
+import { prueflisteMaengel } from './lib/teilseiten.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info: unknown = ''): void {
@@ -109,6 +110,17 @@ const gruppeGeteilt: [string, PrimeMeldung][] = [...beide, [`${HYOUKA}#1`, meldu
 pruefe('Hyouka: Folgengruppe der Zusatz-Meldung auch einem anderen Titel der Seite gemeldet: offen', hyouka(gruppeGeteilt).startsWith('offen:dieselbe Folgengruppe (B0DBRCH6C1)'), hyouka(gruppeGeteilt))
 const gruppeVonFremdseite: [string, PrimeMeldung][] = [...beide, [`${HYOUKA}#1`, meldung(8, 'B0DBRCH6C1', deutsch(reihe(1, 10)), { seite: 'B0DC75L8BJ' })]]
 pruefe('Hyouka: dieselbe Zusatz-Gruppe meldet ein anderer Titel von der Fremdseite unter dieser Ablage: offen', hyouka(gruppeVonFremdseite).startsWith('offen:dieselbe Folgengruppe (B0DBRCH6C1)'), hyouka(gruppeVonFremdseite))
+
+// Quarantäne (13.12.2026, Lauf 49137830634): ein zurückgestellter Titel fehlt im Bestand, steht aber noch auf der Prüfliste.
+// Das darf keine zweite rote Prüfung erzeugen; ein Titel, der weder im Bestand noch zurückgestellt ist, bleibt ein Mangel.
+const eintrag = (titleId: number, grund = 'Folgenbereich offen') => ({ titleId, titel: `T${titleId}`, url: URL_SEITE, grund })
+const bestandIds = new Set([1])
+const keinKatalog = new Set<number>()
+pruefe('Prüfliste: Titel im Bestand ist kein Mangel', prueflisteMaengel([eintrag(1)], bestandIds, keinKatalog).length === 0)
+pruefe('Prüfliste: unbekannter Titel ist ein Mangel', prueflisteMaengel([eintrag(99147)], bestandIds, keinKatalog).length === 1)
+pruefe('Prüfliste: zurückgestellter Titel ist kein Mangel', prueflisteMaengel([eintrag(99147)], bestandIds, keinKatalog, new Set([99147])).length === 0)
+pruefe('Prüfliste: zurückgestellter Titel ohne Grund bleibt ein Mangel', prueflisteMaengel([eintrag(99147, '')], bestandIds, keinKatalog, new Set([99147])).length === 1)
+pruefe('Prüfliste: nur der zurückgestellte Titel ist entschuldigt, der andere unbekannte nicht', prueflisteMaengel([eintrag(99147), eintrag(5)], bestandIds, keinKatalog, new Set([99147])).map((p) => p.titleId).join() === '5')
 
 if (fehler) {
   console.error(`${fehler} Zusicherung(en) zu den geteilten Prime-Seiten verletzt`)

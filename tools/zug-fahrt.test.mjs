@@ -98,7 +98,8 @@ function fakeGh(zustand = {}) {
     // Standard: Lauf 6 ist die Probe, alle anderen die Fahrt; Einzelfälle überschreiben beides.
     if (a === 'run' && b === 'view') return JSON.stringify({ workflowName: 'PR-Prüfkette', headBranch: args[2] === '6' ? 'zug-probe' : 'zug-fahrt', ...zustand.lauf[args[2]] })
     if (a === 'pr' && b === 'comment' && zustand.kommentarFehler) throw new Error('HTTP 502 beim Kommentar')
-    if ((a === 'pr' && ['create', 'comment', 'close'].includes(b)) || (a === 'workflow' && b === 'run')) {
+    if (a === 'run' && b === 'rerun' && zustand.rerunFehler) throw new Error('HTTP 403: Resource not accessible by integration')
+    if ((a === 'pr' && ['create', 'comment', 'close'].includes(b)) || (a === 'workflow' && b === 'run') || (a === 'run' && b === 'rerun')) {
       schreib.push(args.join(' '))
       if (b === 'create') zustand.beiCreate?.()
       return ''
@@ -362,13 +363,14 @@ console.log('urteil auf zug-fahrt: rot → Probe main allein')
 console.log('urteil auf zug-probe: Schuldsuche mit Basisgrenzen')
 const logZeile = (job, text) => `${job}\tSchritt\t2026-11-06T07:00:01.0Z ${text}\n`
 /** `extra`: weitere ctx-Felder (z. B. scharf: { schieben: true }), `huelle`: legt sich um die gh-Attrappe (einzelne Aufrufe scheitern lassen). */
-function probeWelt(logText, probeErgebnis, prsOffen = { 'zug-fahrt': 7, 'zug-probe': 8 }, fahrt = weltMitFahrt(), { extra = {}, huelle = (g) => g, probeSha = 'b'.repeat(40), probeLog = '' } = {}) {
+function probeWelt(logText, probeErgebnis, prsOffen = { 'zug-fahrt': 7, 'zug-probe': 8 }, fahrt = weltMitFahrt(), { extra = {}, huelle = (g) => g, probeSha = 'b'.repeat(40), probeLog = '', versuch, zusatz = {} } = {}) {
   const { w, kopf } = fahrt
   const zustand = {
     prs: prsOffen,
-    laeufe: { 'zug-fahrt': [{ databaseId: 5, headSha: kopf, status: 'completed', conclusion: 'failure' }] },
+    laeufe: { 'zug-fahrt': [{ databaseId: 5, headSha: kopf, status: 'completed', conclusion: 'failure', ...(versuch === undefined ? {} : { attempt: versuch }) }] },
     lauf: { 6: { databaseId: 6, headSha: probeSha, status: 'completed', conclusion: probeErgebnis } },
     log: { 5: logText, 6: probeLog },
+    ...zusatz,
   }
   const { gh, schreib } = fakeGh(zustand)
   const c = ctx(w, huelle(gh), extra)
@@ -865,6 +867,62 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
   const c = ctx(w, gh, { git, schieben: true })
   const exit = urteil(c, 'zug-fahrt', '9')
   pruefe('Nachzug scheitert nach dem Schieben → Exit 1, Halt mit Nachzug-Grund, ALARM-Zeile', exit === 1 && refOrigin(w, 'refs/heads/main') === kopf && w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() === 'Zug-Halt: Nachzug gescheitert: ALARM Nachzug: Push auf zug zweimal abgelehnt (remote: protected branch), der Zug hält an' && c.zeilen.some((z) => z.startsWith('ALARM Sammelzug angehalten (Zweig zug-halt): Nachzug gescheitert')), c.zeilen)
+}
+
+console.log('rote Fahrt scharf ohne eindeutigen PR: roter Job einmal neu, erst danach Halt (E163, 13.12.2026)')
+const TYPEN_ROT = logZeile('Kette – Typen und Worker', '> tsc --noEmit -p worker/tsconfig.json && tsx tools/worker-tagesdeckel.test.ts && node tools/stand-ablage.test.mjs') +
+  logZeile('Kette – Typen und Worker', '  ok   erste Seite unter dem Limit') +
+  logZeile('Kette – Typen und Worker', '  FEHL Fortsetzungsseite (nach > 0): auch ohne COUNT(*) (der Bau setzt über `weiter` fort)')
+/** Fahrt mit der Testdatei auf main, damit die Zuordnung der FEHL-Zeile (git grep) sie findet. */
+function weltMitTestdatei() {
+  const w = weltMitZug()
+  w.schreibe('tools/worker-tagesdeckel.test.ts', "pruefe(x, 'Fortsetzungsseite (nach > 0): auch ohne COUNT(*) (der Bau setzt über `weiter` fort)')\n", 'test: Tagesdeckel')
+  w.git(['push', '-q', 'origin', 'main'])
+  return weltMitFahrt(w)
+}
+const haltText = (w) => (hatRef(w, 'refs/heads/zug-halt') ? w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() : '')
+{
+  const r = probeWelt(TYPEN_ROT, 'failure', undefined, weltMitTestdatei(), { ...SCHARF, versuch: 1 })
+  pruefe('erster Durchgang, Schuldsuche ohne PR → Exit 0, KEIN Halt', r.exit === 0 && !hatRef(r.w, 'refs/heads/zug-halt'), { zeilen: r.c.zeilen, schreib: r.schreib })
+  pruefe('… roter Job der Fahrt-Kette (Lauf 5) einmal neu gestartet', r.schreib.filter((s) => s.startsWith('run rerun')).join('|') === 'run rerun 5 --failed', r.schreib)
+  pruefe('… Fahrt-Log nennt die Wiederholung samt roter Datei', /Wiederholung: roter Job der Fahrt-Kette \(Lauf 5\) neu gestartet, rot: Fahrt: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)/.test(r.kommentar), r.kommentar)
+  pruefe('… zug unverändert, kein Revert, Probe aufgeräumt', !/^Revert /.test(r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug']).trim()) && r.schreib.includes('pr close 8'), r.schreib)
+}
+{
+  const r = probeWelt(TYPEN_ROT, 'failure', undefined, weltMitTestdatei(), { ...SCHARF, versuch: 2 })
+  const halt = haltText(r.w)
+  pruefe('Wiederholung wieder rot → Halt, Exit 1, kein dritter Versuch', r.exit === 1 && halt !== '' && !r.schreib.some((s) => s.startsWith('run rerun')), { halt, schreib: r.schreib })
+  pruefe('… Halt-Text sagt „auch nach Wiederholung rot“ und nennt worker-tagesdeckel.test.ts, nicht stand-ablage', /^Zug-Halt: rote Fahrt [0-9a-f]{9}, Schuldsuche ohne eindeutigen PR \(\w+\), auch nach Wiederholung rot, rot: Fahrt: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)$/.test(halt), halt)
+}
+{
+  const r = probeWelt(WORKFLOWS_ROT, 'success', undefined, weltMitFahrt(), { ...SCHARF, versuch: 1 })
+  pruefe('Schuldsuche nennt #102 → herausnehmen wie bisher, keine Wiederholung, kein Halt', r.exit === 0 && r.kommentar.includes('Aus dem Zug genommen: #102') && !r.schreib.some((s) => s.startsWith('run rerun')) && !hatRef(r.w, 'refs/heads/zug-halt'), r.schreib)
+}
+{
+  const r = probeWelt(UMFANG, 'failure', undefined, weltMitFahrt(), { extra: { schieben: true, trocken: true }, versuch: 1 })
+  const s = probeWelt(UMFANG, 'failure', undefined, weltMitFahrt(), { versuch: 1 })
+  pruefe('nicht scharf (trocken oder ohne Schalter) → keine Wiederholung, kein Halt', !r.schreib.some((x) => x.startsWith('run rerun')) && !s.schreib.some((x) => x.startsWith('run rerun')) && !hatRef(r.w, 'refs/heads/zug-halt') && !hatRef(s.w, 'refs/heads/zug-halt'), { r: r.schreib, s: s.schreib })
+}
+{
+  const r = probeWelt(UMFANG, 'failure', undefined, weltMitFahrt(), { ...SCHARF, versuch: 1, zusatz: { rerunFehler: true } })
+  const halt = haltText(r.w)
+  pruefe('Neustart scheitert → Halt mit Grund, Exit 1', r.exit === 1 && /Schuldsuche ohne eindeutigen PR \(main\), Wiederholung gescheitert: HTTP 403/.test(halt), { halt, zeilen: r.c.zeilen })
+}
+{
+  const { w, kopf } = weltMitTestdatei()
+  const abrufe = []
+  const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: kopf, attempt: 2 } }, log: { 9: TYPEN_ROT }, abrufe })
+  const c = ctx(w, gh)
+  const exit = urteil(c, 'zug-fahrt', '9')
+  pruefe('… gelesen wird der rote Versuch davor (Versuch 1), nicht der grüne', abrufe.filter((a) => a.includes('--log-failed')).join('|') === 'run view 9 --attempt 1 --log-failed', abrufe)
+  pruefe('Wiederholung grün → Ausreißer-Zeile mit Job und Datei, kein Halt, die Fahrt fährt normal weiter (Dry-Run)', exit === 0 && !hatRef(w, 'refs/heads/zug-halt') && schreib.length === 1 && /\nAusreißer: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)/.test(schreib[0]) && /Schritt ff-pruefen.*Dry-Run ok/s.test(schreib[0]), schreib)
+}
+{
+  const { w, kopf } = weltMitFahrt()
+  const abrufe = []
+  const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: kopf, attempt: 1 } }, abrufe })
+  urteil(ctx(w, gh), 'zug-fahrt', '9')
+  pruefe('grün im ersten Versuch → keine Ausreißer-Zeile, kein Log-Abruf', schreib.length === 1 && !/Ausreißer/.test(schreib[0]) && !abrufe.some((a) => a.includes('--log-failed')), { schreib, abrufe })
 }
 
 console.log('urteil auf zug-probe: Probe main allein wird vor dem Halt einmal wiederholt (V39, 12.12.2026)')

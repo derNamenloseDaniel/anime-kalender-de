@@ -63,6 +63,9 @@ function reineFunktionen(): void {
   pruefe('Titel mit weniger Folgen als M passt nicht', !bereichPasst(titel(1, 'A', 234), b, []))
   pruefe('Ein Film hat keine Folgen', !bereichPasst({ ...titel(1, 'A'), format: 'MOVIE' }, b, []))
   pruefe('Ein zweiter Titel gleichen Namens: der Bereich passt zu keinem', !bereichPasst(titel(1, 'A'), b, [titel(1, 'A'), titel(2, 'a')]))
+  pruefe('Ein zweiter Titel, der sich nur in Satzzeichen und Schreibweise unterscheidet, zählt als gleichnamig', !bereichPasst(titel(1, 'A B'), b, [titel(2, 'a-b!')]))
+  pruefe('Verwurf: ein einzelnes „Part 2“ ist kein Folgenbereich und bleibt wie bisher ein Vorschlag', sammelVerwurf({ ...CONAN_151, zusatz: 'Part 2' }) === undefined)
+  pruefe('Verwurf: „Part 1 und 2“ bleibt „Staffel unklar“', sammelVerwurf({ ...CONAN_151, zusatz: 'Part 1 und 2' }) === 'Staffel unklar')
   pruefe('Ein zweiter Titel anderen Namens stört nicht', bereichPasst(titel(1, 'A'), b, [titel(1, 'A'), titel(2, 'B')]))
   pruefe('Ein einzelner Tag „Episode 5 bis 5“ ist ein Bereich', JSON.stringify(folgenbereichAusZusatz('Episode 5 bis 5')) === '{"von":5,"bis":5}')
   const belegt = new Set<string>()
@@ -76,6 +79,8 @@ function reineFunktionen(): void {
   pruefe('Bereich ab Folge 1: Anzahl, keine Startnummer, keine Annahme', m.schedule.episodeCount === 150 && m.schedule.firstEpisodeNumber === undefined && m.schedule.episodeCountAssumed === undefined && m.schedule.episodeCountSource === undefined, m.schedule)
   pruefe('Ohne Bereich bleibt der Termin', mitFolgenbereich(r, {}) === r)
 }
+
+const conan0 = () => lauf([artikel(URL_A, [CONAN_151])]).releases[0]
 
 function terminFaelle(): void {
   /* Passend: Conan (ohne Folgenzahl), Serie Zwei (ohne Folgenzahl), Lange Serie (300 ≥ 235). */
@@ -93,7 +98,9 @@ function terminFaelle(): void {
   pruefe('Conan: der Vorschlag trägt den Bereich, nicht „folgen“', passend.sammelV[0]?.folgenBereich?.von === 151 && passend.sammelV[0].folgenBereich.bis === 235 && passend.sammelV[0].folgen === undefined, passend.sammelV[0])
   const geschaetzt = lauf([artikel(URL_B, [CONAN_484])]).releases[0]
   pruefe('Geschätzter Tag bleibt geschätzt, Folge 484, 3 Folgen', geschaetzt?.schedule.estimated === true && geschaetzt.schedule.firstEpisodeNumber === 484 && geschaetzt.schedule.episodeCount === 3, geschaetzt?.schedule)
+}
 
+function offeneFaelle(): void {
   /* Bereich über der Folgenzahl: Kurze Serie (12 < 235) und eine zweite Serie mit 100 Folgen — kein Termin, die Meldung bleibt offen. */
   const zuKurz = lauf([artikel(URL_A, [eintragFuer({}, 'Kurze Serie'), eintragFuer({}, 'Lange Serie'), eintragFuer({ zusatz: 'Episode 101 bis 235' }, 'Kurze Serie')])])
   pruefe('Bereich über der Folgenzahl: nur die lange Serie bekommt einen Termin', zuKurz.releases.map((r) => r.name).join() === 'Lange Serie', zuKurz.releases.map((r) => r.name))
@@ -106,10 +113,14 @@ function terminFaelle(): void {
   const mehrdeutig = lauf([artikel(URL_A, [eintragFuer({}, 'Doppelgänger'), eintragFuer({ zusatz: 'Episode 1 bis 10' }, 'Doppelgänger'), eintragFuer(mitZahl, 'Serie Zwei'), eintragFuer(mitZahl, 'Lange Serie')])])
   pruefe('Mehrdeutig: kein Termin für zwei gleichnamige Titel, keiner für Bereich mit Folgenzahl', mehrdeutig.releases.length === 0, mehrdeutig.releases.map((r) => r.name))
   pruefe('Mehrdeutig: beide Doppelgänger-Zeilen bleiben offen („ohneTeil“), die Zeilen mit Folgenzahl sind kein Bereichs-Vorschlag', mehrdeutig.verluste.ohneTeil.length === 2 && mehrdeutig.sammelV.filter((v) => v.folgenBereich).length === 2, [mehrdeutig.verluste.ohneTeil.length, mehrdeutig.sammelV.length])
+}
 
+/** Ein Handtermin von Crunchyroll, Stapel „im Angebot ab“, ab Folge `von` mit `anzahl` Folgen. */
+const hand = (url: string, von: number, anzahl: number, titleId = 900235): Release =>
+  ({ slug: `hand-${von}`, titleId, name: 'Detektiv Conan', platform: 'crunchyroll', releaseType: 'batch', dateMeaning: 'available-from', schedule: { firstEpisodeDate: '2026-12-09', estimated: true, firstEpisodeNumber: von, episodeCount: anzahl }, sources: [url], year: 2026 }) as unknown as Release
+
+function doppeltFaelle(): void {
   /* Doppelt: der Handtermin (gleicher Artikel) und eine zweite Meldung desselben Bereichs. */
-  const hand = (url: string, von: number, anzahl: number, titleId = 900235): Release =>
-    ({ slug: `hand-${von}`, titleId, name: 'Detektiv Conan', platform: 'crunchyroll', releaseType: 'batch', dateMeaning: 'available-from', schedule: { firstEpisodeDate: '2026-12-09', estimated: true, firstEpisodeNumber: von, episodeCount: anzahl }, sources: [url], year: 2026 }) as unknown as Release
   const mitHand = lauf([artikel(URL_A, [CONAN_151, eintragFuer({}, 'Serie Zwei')])], [hand(URL_A, 151, 85)])
   pruefe('Handtermin gleicher Artikel: kein zweiter Conan-Termin, Serie Zwei bekommt ihren', mitHand.releases.map((r) => r.name).join() === 'Serie Zwei', mitHand.releases.map((r) => r.name))
   const andereQuelle = lauf([artikel(URL_C, [CONAN_151, eintragFuer({}, 'Serie Zwei')])], [hand(URL_A, 151, 85)])
@@ -120,6 +131,7 @@ function terminFaelle(): void {
     ['späterer Handtermin 200–300', hand(URL_B, 200, 101)],
     ['anderer Anbieter', { ...hand(URL_B, 151, 85), platform: 'netflix' }],
     ['anderer Titel', hand(URL_B, 151, 85, 900236)],
+    ['eine Folge zu kurz 151–234', hand(URL_B, 151, 84)],
   ]
   for (const [was, h] of nichtDeckend) {
     const l = lauf([artikel(URL_C, [CONAN_151])], [h])
@@ -142,8 +154,30 @@ function terminFaelle(): void {
   pruefe('Mehrere Bereiche desselben Titels: eigene Slugs', new Set(folge.releases.map((r) => r.slug)).size === folge.releases.length, folge.releases.map((r) => r.slug))
 }
 
+function gewoehnlicherWeg(): void {
+  /* Der gewöhnliche Weg (ohne Bereich) bleibt: ein Handtermin des Titels beim Anbieter belegt, im Lauf gewinnt die erste Meldung, eine Disc belegt der Tag. */
+  const gewoehnlich = (url: string, titelName: string, datum: string) => artikel(url, [eintragFuer({ zusatz: undefined, folgen: 12, datum }, titelName)])
+  const belegtVonHand = lauf([gewoehnlich(URL_C, 'Serie Zwei', '2026-12-10')], [hand(URL_B, 1, 12, 900236)])
+  pruefe('Gewöhnlich: ein Handtermin des Titels beim Anbieter belegt, die Meldung ist abgedeckt', belegtVonHand.releases.length === 0 && belegtVonHand.abgedeckt.some((v) => v.articleUrl === URL_C), belegtVonHand.releases.map((r) => r.slug))
+  const zweiGewoehnlich = lauf([gewoehnlich(URL_A, 'Serie Zwei', '2026-12-10'), gewoehnlich(URL_C, 'Serie Zwei', '2026-12-11')])
+  pruefe('Gewöhnlich: zwei Meldungen desselben Titels im Lauf, nur die erste wird ein Termin', zweiGewoehnlich.releases.length === 1 && zweiGewoehnlich.releases[0]?.sources[0] === URL_A, zweiGewoehnlich.releases.map((r) => r.sources))
+  const discMeldung = { articleTitle: '»Serie Zwei« Blu-ray', articleUrl: URL_C, publishedAt: '2026-12-09', category: 'disc', platforms: ['disc'], dates: [{ iso: '2027-01-20', context: 'Die Box erscheint am 20.1.' }], dub: 'zugesagt' } as Vorschlag
+  const discHand = { ...hand(URL_B, 1, 12, 900236), platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: '2027-01-20' } } as unknown as Release
+  const discGleich = lauf([discMeldung], [discHand])
+  pruefe('Disc am selben Tag wie der Handtermin: belegt und abgedeckt', discGleich.releases.length === 0 && discGleich.abgedeckt.includes(discMeldung), discGleich.releases.map((r) => r.slug))
+  const discAnders = lauf([discMeldung], [{ ...discHand, schedule: { firstEpisodeDate: '2027-02-20' } } as Release])
+  pruefe('Disc an einem anderen Tag: ein zweiter Termin entsteht', discAnders.releases.length === 1 && discAnders.releases[0]?.platform === 'disc', discAnders.releases.map((r) => r.slug))
+  const ohneDub = { articleTitle: '»Detektiv Conan« – Episode 151 bis 235', articleUrl: URL_C, publishedAt: '2026-12-09', category: 'streaming', platforms: ['crunchyroll'], dates: [{ iso: '2026-12-09', context: 'Sammelartikel' }], folgenBereich: { von: 151, bis: 235 } } as Vorschlag
+  const unklar = lauf([ohneDub]).releases[0]
+  pruefe('Sprache der Meldung offen: der Termin trägt den Vermerk „ob mit deutscher Synchro“', unklar?.sprache === 'offen' && unklar.hinweis?.includes('deutscher Synchro') === true, unklar)
+  pruefe('Quelle: Sichtungstag ist der Bautag, „sagt“ der Termintag', conan0()?.quellen?.[0]?.gesehenAm === '2026-12-12' && conan0()?.quellen?.[0]?.sagt === '2026-12-09', conan0()?.quellen)
+}
+
 reineFunktionen()
 terminFaelle()
+offeneFaelle()
+doppeltFaelle()
+gewoehnlicherWeg()
 if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)

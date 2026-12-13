@@ -77,7 +77,6 @@ export function mitFolgenbereich(r: Release, v: Pick<Vorschlag, 'folgenBereich'>
   return {
     ...r,
     slug: `${r.slug}-folge-${b.von}-${b.bis}`,
-    releaseType: 'batch',
     dateMeaning: 'available-from',
     schedule: { ...schedule, episodeCount: b.bis - b.von + 1, ...(b.von > 1 ? { firstEpisodeNumber: b.von } : {}) },
   }

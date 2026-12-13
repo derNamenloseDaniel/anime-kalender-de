@@ -38,6 +38,7 @@ import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
 import { praefixTitel } from './meldung-praefix.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
+import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenbereich } from './folgenbereich-meldung.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
 export interface Vorschlag {
@@ -58,6 +59,7 @@ export interface Vorschlag {
   folgen?: number
   /** … oder nur die Folgen 1 bis N auf Deutsch, im Angebot spätestens am Tag der Meldung (`SammelEintrag.erste`). */
   ersteFolgen?: number
+  /** … oder die Folgen N bis M („Episode 151 bis 235“, Titel ohne Folgenzahl): `lib/folgenbereich-meldung.ts`. */ folgenBereich?: Folgenbereich
   /** … oder ein wöchentlicher Simulcast. */
   woechentlich?: boolean
   /** Der Prime-Zusatzkanal, den der Artikel nennt (z. B. Aniverse). */
@@ -652,7 +654,7 @@ export function releasesAus(
 
     const teilText = istSammelMeldung(v) ? ohneSammelName(v.articleTitle) : v.articleTitle
     const treffer = reihenTeil(basis, kandidaten, teilText) ?? vermerkeTeilHinweis(teilText, verworfen)
-    if (!treffer) {
+    if (!treffer || (v.folgenBereich && !bereichPasst(treffer, v.folgenBereich, kandidaten))) {
       verluste?.ohneTeil.push(v)
       continue
     }
@@ -666,13 +668,13 @@ export function releasesAus(
       verluste?.ohneAnbieter.push(v)
       continue
     }
-    if (istBelegtVermerkt(belegt, treffer, platform, tag, v, abgedeckt)) {
+    if (v.folgenBereich ? bereichBelegtVermerkt(v, treffer, platform, vorhanden, belegt, abgedeckt) : istBelegtVermerkt(belegt, treffer, platform, tag, v, abgedeckt)) {
       verluste?.schonBelegt.push(v)
       continue
     }
-    belegeTermin(belegt, treffer.id, platform, tag)
+    if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)
 
-    const release = releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute)
+    const release = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
     out.push(gemeint.praefix ? { ...release, herkunft: `${release.herkunft} Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` } : release)
   }
   return out.map((r) => mitPlanDesKanalAnbieters(r, vorhanden))

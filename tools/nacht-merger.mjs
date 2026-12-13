@@ -25,7 +25,7 @@ import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
-import { PR_LIMIT_MS, messe, neueZeiten, summe, zeitZeile } from './nacht-merger-zeit.mjs'
+import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
@@ -158,6 +158,15 @@ function bauBlockiert(welt, z) {
 }
 
 /**
+ * Einmaliges Vorladen der Listen der Basis (N-357): `welt.ankerVorladen(pr)` liefert true, wenn es gerade gearbeitet hat (erster PR einer Basis im Lauf);
+ * die Dauer steht als eigener Schritt „kaltstart“ in der Zeitzeile und zählt nicht für `PR_LIMIT_MS`. Fehlt die Funktion (Attrappe), passiert nichts.
+ */
+function kaltstartBuchen(welt, zeiten, pr) {
+  const t0 = welt.jetzt()
+  if (welt.ankerVorladen?.(pr) === true) zeiten.set('kaltstart', welt.jetzt() - t0)
+}
+
+/**
  * Die Tore zwischen Kopfprüfung und Merge: nachrechnen, Mergestatus (mit Nachzug), Ankerprüfung gegen Basis+PR, Bestandsbau (mit Warten; danach
  * Mergestatus erneut). Rückgabe null (alle offen), `{ erledigt: true }` (Nachzug) oder `{ grund, unentschieden }` (Abweisung).
  */
@@ -171,9 +180,10 @@ function toreVorMerge(welt, pr, z) {
   }
   const status = messe(welt, zeiten, 'status', () => statusTor(welt, pr, z))
   if (status !== null) return status
+  kaltstartBuchen(welt, zeiten, pr)
   const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
-  if (summe(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
+  if (summeOhneKaltstart(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
   const bau = messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
     return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }
@@ -548,6 +558,14 @@ export const erwartetLangsam = (pr) => Number.isInteger(pr.hinterZug) && pr.hint
  * `erste` wird ein absehbar langsamer PR (`erwartetLangsam`) nur gelesen und zurückgestellt. Rückgabe 'fehler' (Merge scheiterte, der Lauf endet), 'spaeter' oder null.
  */
 function bearbeite(welt, z, e, zugHoechstens, erste) {
+  const r = bearbeiteEinzeln(welt, z, e, zugHoechstens, erste)
+  // `fertig`: der PR hat in diesem Lauf sein Urteil bekommen (Zeile oder Merge); nur ein zurückgestellter (`spaeter`) noch nicht
+  if (r !== 'spaeter') e.fertig = true
+  return r
+}
+
+/** Der Rumpf von `bearbeite`. */
+function bearbeiteEinzeln(welt, z, e, zugHoechstens, erste) {
   const riegel = mergeRiegel(e.vor, z.hoechstens, zugHoechstens)
   if (z.gemergt.length >= riegel) {
     // Riegel erreicht: der Rest wird nicht mehr einzeln geprüft (spart je PR 4 bis 5 Abrufe), die Reihenfolge entscheidet wie bisher
@@ -586,6 +604,17 @@ function mergeRunde(welt, z, liste, zugHoechstens, spaeter) {
 }
 
 /**
+ * Endete der Lauf an einem gescheiterten Merge (`mergeRunde` bricht ab), blieben die übrigen PRs ohne jede Zeile (stiller Ausstieg, N-329): jeder, der kein
+ * Urteil bekam (`fertig`), steht jetzt mit Grund im Protokoll und zählt als technisch unentschieden.
+ */
+function ungeprueftMelden(welt, z, erste) {
+  for (const e of erste.filter((x) => x.fertig !== true)) {
+    welt.zeile(`ÜBERSPRUNGEN #${e.vor.nummer}: Lauf nach gescheitertem Merge beendet, nicht geprüft, kommt im nächsten Lauf dran`)
+    z.unentschieden.push(`#${e.vor.nummer}`)
+  }
+}
+
+/**
  * Ein Lauf. `welt` bringt alle Seiteneffekte mit (im Test eine Attrappe):
  *   offene() -> PRs der Liste; details(pr) -> pr + { kopf, stufe, pfade, checks, kommentare }; kopfVon(n);
  *   nachrechnen(n) -> { exit, text }; bauCommittet(); bestandRot(); merge(pr); zeile(text);
@@ -612,6 +641,7 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   const spaeter = []
   const erste = reihenfolge(vorKandidaten, z.bestandRot).map((vor) => ({ vor }))
   if (mergeRunde(welt, z, erste, zugHoechstens, spaeter) || mergeRunde(welt, z, spaeter, zugHoechstens, null)) fehler += 1
+  ungeprueftMelden(welt, z, erste)
   const { kandidaten, ungeprueft } = z
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
   const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG

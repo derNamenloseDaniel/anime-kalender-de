@@ -120,8 +120,8 @@ test('Pane: Kasten „Ziele“ mit Kugel, Name, Kennzahl und darunter die nächs
     '  zuletzt: —',
   ].concat(z.slice(12, 13)))
   expect(z[12] ?? '').not.toContain('↳')
-  // ohne PR-Daten und Kennzeichen: nur plan.md [bald] färbt (gelb), sonst grau; plan.md [aktiv] allein macht nicht grün
-  expect(kugeln(baum)).toEqual(['grau', 'warning', 'grau', 'grau'])
+  // ohne PR-Daten und ohne Ziel-Zeilen in stand.md: alles grau; plan.md [aktiv]/[bald] färben nicht (ohne Datum)
+  expect(kugeln(baum)).toEqual(['grau', 'grau', 'grau', 'grau'])
   expect(z.join('\n')).not.toMatch(/AGENT|QUEUE|CLAUDE|▸ Fehlerfrei/)
   await p.unmount()
 })
@@ -134,9 +134,9 @@ test('Pane: Ziel-Tags aus stand.md und ziele-prs.json: zuletzt, aktiv (grün), r
   const jetzt = uhr.now()
   expect(jetzt).toBe(0)
   const iso = (stunden: number) => new Date(jetzt - stunden * 3_600_000).toISOString()
-  dateiWelt['ziele-prs.json'] = JSON.stringify({ t: jetzt, prs: [
-    { nr: 6770, titel: 'fix(zug): Halt erst nach Wiederholung', zustand: 'MERGED', gemergt: iso(30), geaendert: iso(30), ziele: ['ziel-autonomie'] },
-    { nr: 6767, titel: 'Wächter: Folge von heute', zustand: 'MERGED', gemergt: iso(2), geaendert: iso(2), ziele: ['ziel-fehlerfrei'] },
+  dateiWelt['ziele-prs.json'] = JSON.stringify({ t: jetzt, stand: jetzt, prs: [
+    { nr: 6770, titel: 'fix(zug): Halt erst nach Wiederholung', zustand: 'MERGED', gemergt: iso(30), erstellt: iso(30), geaendert: iso(30), ziele: ['ziel-autonomie'] },
+    { nr: 6767, titel: 'Wächter: Folge von heute', zustand: 'MERGED', gemergt: iso(2), erstellt: iso(2), geaendert: iso(2), ziele: ['ziel-fehlerfrei'] },
   ] })
   await $.session.start({ cwd: 'C:/x', surface: 'terminal', isInteractive: true })
   const p = await $.ui.mount({ ...PANE, surface: 'terminal' })

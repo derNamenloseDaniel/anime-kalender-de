@@ -244,7 +244,8 @@ async function aktualisiereZiele($: EngineInterface): Promise<void> {
   const dateien = { list: (p: string) => $.fs.list(p), read: (p: string) => $.fs.read(p) as Promise<string> }
   // Ziel-Tags: stand.md-Kennzeichen und PRs aus dem Hook ziele-prs.js; jede Änderung zeigt der nächste Takt (30 s).
   const [stand, prs] = await Promise.all([dateien.read(DATEI).catch(() => ''), dateien.read(ZIELE_PRS).catch(() => '')])
-  const neu = await ladeZiele(dateien, ZIELE_ORDNER, { stand, prs: lesePrs(prs), jetzt: await $.clock.now() })
+  const jetzt = await $.clock.now()
+  const neu = await ladeZiele(dateien, ZIELE_ORDNER, { stand, prs: lesePrs(prs, jetzt), jetzt })
   if (!gleich(await read($, ziele), neu)) await update($, ziele, () => neu)
 }
 

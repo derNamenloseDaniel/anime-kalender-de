@@ -62,7 +62,7 @@ export async function ladeZiele(d: Dateien, wurzel: string, kontext?: { stand: s
       d.read(`${wurzel}/${n}/plan.md`).then(
         t => {
           const plan = leseZielPlan(t, `${wurzel}/${n}`)
-          return kontext ? { ...plan, ...zielZustand(n, plan, kontext) } : plan
+          return kontext ? { ...plan, ...zielZustand(n, kontext) } : plan
         },
         () => null,
       ),

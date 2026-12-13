@@ -50,7 +50,12 @@ assert.deepEqual(filterHandyVerstoesse(mit((h) => (h.disc.stabil = 250))), [])
 assert.deepEqual(filterHandyVerstoesse(mit((h) => (h.tv.stabil = 800))), [])
 assert.deepEqual(filterHandyVerstoesse(mit((h) => (h.tv.langeMax = 450))), [])
 
+// Genau auf der Grenze (erfüllt): Maximum = 1,2 × Median (1200 gegen 1000), stabil = 0,8 × Median (800 gegen 1000).
+assert.deepEqual(filterHandyVerstoesse(mit((h) => ((h.tv.reaktion = 1000), (h.tv.maximum = 1200), (h.tv.langeMax = 800), (h.tv.stabil = 800)))), [])
+
 // Desktop: +50 ms, Grenze 50 verletzt, 51 erfüllt.
+assert.equal(filterDesktopVerstoesse({ status: 1, tv: { reaktion: 500 }, disc: { reaktion: 20 } }).length, 1)
+assert.equal(filterDesktopVerstoesse({ status: 0, tv: { reaktion: 500 }, disc: null }).length, 1)
 const desk = (tv, disc) => ({ status: 0, tv: { reaktion: tv }, disc: { reaktion: disc } })
 assert.deepEqual(filterDesktopVerstoesse(desk(171, 120)), [])
 assert.equal(filterDesktopVerstoesse(desk(170, 120)).length, 1)
@@ -79,6 +84,20 @@ assert.equal(drosselVerstoesse(r.ergebnis).length, 1)
 pausen.length = 0
 r = ersterGelungener(() => kette, (h) => filterHandyVerstoesse(h).length === 0, 3, 3000, schlafe)
 assert.deepEqual([r.gelungen, pausen.length], [false, 2])
+
+// Pause 1 ms zählt (Grenze > 0); ohne Angabe (Vorgabe) keine Pause.
+pausen.length = 0
+ersterGelungener(() => 1, () => false, 2, 1, schlafe)
+assert.deepEqual(pausen, [1])
+pausen.length = 0
+ersterGelungener(() => 1, () => false, 3, undefined, schlafe)
+assert.deepEqual(pausen, [])
+// Echte Pause (Vorgabe-Schläfer): zwei Pausen zu 25 ms dauern mindestens 45 ms (nur Untergrenze, Last macht es nur länger).
+const jetzt = () => performance.now() // laufzeit-echt: belegt, dass der Vorgabe-Schläfer wirklich wartet (nur Untergrenze)
+const t0 = jetzt()
+ersterGelungener(() => 1, () => false, 3, 25)
+const gewartet = jetzt() - t0
+assert.ok(gewartet >= 45, `echte Pause (${gewartet} ms)`)
 
 // Pause 0 (Vorgabe) schläft nie; erster Versuch gut: keine Pause.
 pausen.length = 0

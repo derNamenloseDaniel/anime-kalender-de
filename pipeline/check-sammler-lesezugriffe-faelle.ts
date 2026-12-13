@@ -165,7 +165,7 @@ pruefe('eine ähnlich benannte Sammlerdatei ist keine Handdatei', fehler(funde([
 console.log('\nLauf gegen eine Kulisse (Quelle und Ziel aus dem Wurzel-Argument)')
 const LISTE_TXT = '# Kopf\npipeline/check-a.ts\npipeline/check-b.ts\ntools/x.test.ts\n'
 const gelistet = zeilen([zul('pipeline/check-a.ts', 'data/a.json')])
-const basis = { 'tools/check-logic-liste.txt': LISTE_TXT, 'tools/sammler-lesezugriffe.jsonl': gelistet, 'pipeline/check-a.ts': `readJson('data/a.json', {})`, 'pipeline/check-b.ts': `appendFileSync('data/b.json', '')`, 'tools/x.test.ts': `join(kulisse, 'data/c.json')\nconst L = ['data/d.json']` }
+const basis = { 'tools/check-logic-liste.txt': LISTE_TXT, 'tools/check-bestand-liste.txt': '# Kopf\n', 'tools/sammler-lesezugriffe.jsonl': gelistet, 'pipeline/check-a.ts': `readJson('data/a.json', {})`, 'pipeline/check-b.ts': `appendFileSync('data/b.json', '')`, 'tools/x.test.ts': `join(kulisse, 'data/c.json')\nconst L = ['data/d.json']` }
 const w1 = legeKulisseAn(basis)
 pruefe('Kulisse grün: gelisteter Zugriff, Schreiben und Kulisse in tools/ stören nicht', lauf(w1).fehler.length === 0 && lauf(w1).zeile.includes('1 Lesezugriffe begründet in 1 Prüfungen'), lauf(w1))
 pruefe('sammleFunde: nur pipeline/check-a.ts, tools/ zählt nur echtes Lesen', [...sammleFunde(w1).keys()].join() === 'pipeline/check-a.ts')
@@ -185,6 +185,18 @@ const w11 = legeKulisseAn({ ...basis, 'tools/sammler-lesezugriffe.jsonl': zeilen
 pruefe('Lesen über eine new URL-Variable in tools/ mit Eintrag: grün (kein „veraltet“)', lauf(w11).fehler.length === 0, lauf(w11).fehler)
 const w12 = legeKulisseAn({ ...basis, 'tools/v.test.mjs': `const u = new URL('../data/e.json', import.meta.url)\nreadFileSync(u, 'utf8')` })
 pruefe('Lesen über eine new URL-Variable in tools/ ohne Eintrag: rot', lauf(w12).fehler.length === 1 && lauf(w12).fehler[0]!.includes('tools/v.test.mjs'), lauf(w12).fehler)
+const BESTAND_TXT = '# Kopf\npipeline/check-e-bestand.ts\npipeline/check-a.ts\n'
+const bestand = { ...basis, 'tools/check-bestand-liste.txt': BESTAND_TXT, 'pipeline/check-e-bestand.ts': `readJson('data/e.json', {})` }
+const wb1 = legeKulisseAn(bestand)
+pruefe('Prüfung der Bestandsliste (check:bestand) mit festem Lesezugriff ohne Eintrag: rot', lauf(wb1).fehler.length === 1 && lauf(wb1).fehler[0]!.includes('pipeline/check-e-bestand.ts') && lauf(wb1).fehler[0]!.includes('data/e.json'), lauf(wb1).fehler)
+const wb2 = legeKulisseAn({ ...bestand, 'tools/sammler-lesezugriffe.jsonl': zeilen([zul('pipeline/check-a.ts', 'data/a.json'), zul('pipeline/check-e-bestand.ts', 'data/e.json')]) })
+pruefe('Bestandsprüfung mit Eintrag und Grund: grün; in beiden Listen (check-a.ts) nur einmal gezählt', lauf(wb2).fehler.length === 0 && lauf(wb2).zeile.includes('2 Lesezugriffe begründet in 2 Prüfungen'), lauf(wb2))
+const wb3 = legeKulisseAn({ ...bestand, 'tools/sammler-lesezugriffe.jsonl': zeilen([zul('pipeline/check-a.ts', 'data/a.json'), zul('pipeline/check-e-bestand.ts', 'data/e.json', 'zu kurz')]) })
+pruefe('Bestandsprüfung mit Grund unter 20 Zeichen: rot', lauf(wb3).fehler.length === 1 && lauf(wb3).fehler[0]!.includes('Grund fehlt oder ist zu kurz'), lauf(wb3).fehler)
+const wb4 = legeKulisseAn({ ...bestand, 'tools/sammler-lesezugriffe.jsonl': zeilen([zul('pipeline/check-a.ts', 'data/a.json')]), 'pipeline/check-e-bestand.ts': `${KULISSE}readFileSync(join(kulisse, 'data', 'crunchyroll.json'), 'utf8')` })
+pruefe('Bestandsprüfung liest ein Zeitfenster-Ziel nur in ihrer Kulisse: kein Fehlalarm', lauf(wb4).fehler.length === 0, lauf(wb4).fehler)
+const wb5 = legeKulisseAn({ ...bestand, 'tools/sammler-lesezugriffe.jsonl': zeilen([zul('pipeline/check-a.ts', 'data/a.json')]), 'pipeline/check-e-bestand.ts': `readFileSync(join(ROOT, 'data', 'crunchyroll.json'), 'utf8')` })
+pruefe('Bestandsprüfung liest ein Zeitfenster-Ziel aus dem Repo: rot (Zeitfenster)', lauf(wb5).fehler.length === 1 && lauf(wb5).fehler[0]!.includes('Zeitfenster'), lauf(wb5).fehler)
 const w5 = legeKulisseAn({ ...basis, 'pipeline/check-c.ts': `readJson('data/e.json', {})` })
 pruefe('Prüfung außerhalb der Liste (läuft nicht in check:logic): nicht gezählt', lauf(w5).fehler.length === 0)
 const w8 = legeKulisseAn({ ...basis, 'pipeline/check-b.ts': `const DATEI = 'data/b.json'` })
@@ -229,7 +241,7 @@ const hinweisLauf = starte(w13)
 pruefe('Prozess: Exitcode 0, Ergebniszeile zuerst, dann Hinweis auf stdout', hinweisLauf.status === 0 && hinweisLauf.stdout.startsWith('check-sammler-lesezugriffe:') && hinweisLauf.stdout.includes('Hinweis (kein Fehler): 1 Tests unter tools/') && hinweisLauf.stdout.includes('  ? tools/q.test.mjs: data/a.json, data/b.json') && hinweisLauf.stderr === '', [hinweisLauf.status, hinweisLauf.stdout, hinweisLauf.stderr])
 pruefe('Prozess: saubere Kulisse druckt keinen Hinweis', !starte(w18).stdout.includes('Hinweis'))
 for (const w of [w13, w14, w15, w16, w17, w18]) rmSync(w, { recursive: true, force: true })
-for (const w of [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12]) rmSync(w, { recursive: true, force: true })
+for (const w of [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, wb1, wb2, wb3, wb4, wb5]) rmSync(w, { recursive: true, force: true })
 
 if (verletzt) {
   console.error(`\n${verletzt} von ${faelle} Zusicherungen verletzt.`)

@@ -752,6 +752,7 @@ pipeline/check-sammel-part.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
 pipeline/check-sammelartikel-bestandsabgleich.ts
+pipeline/check-sammelartikel-erledigt.ts
 pipeline/check-sammelartikel-tabellen.ts
 pipeline/check-sammelartikel.ts
 pipeline/check-sammeleintrag-synchro.ts

@@ -4,6 +4,7 @@
  */
 import { Katalog, namenVon, normName, ordneZu, type KatalogTitel, type Offen, type Zuordnung } from './aussagen-zuordnung.ts'
 import type { Aussage } from './aussagen.ts'
+import { ausschlussFuer, type Ausserhalb } from './ausserhalb-umfang.ts'
 import { readJson } from './util.ts'
 
 export interface Bestand {
@@ -18,6 +19,8 @@ export interface Bestand {
 export interface Ergebnis extends Aussage {
   zuordnung?: Zuordnung
   offen?: Offen
+  /** Gesetzt, wenn ein Eintrag in `data/ausserhalb-umfang.yaml` den Titel trifft (Art des Titels): nie zugeordnet, braucht keinen Menschen. */
+  ausserhalb?: string
   bestand: Bestand
 }
 
@@ -118,9 +121,20 @@ export function discTvBestand(a: Aussage, z: Zuordnung, releases: BestandRelease
   return { status: 'bekannt', release: { slug: treffer.slug, ...(treffer.schedule?.firstEpisodeDate ? { firstEpisodeDate: treffer.schedule.firstEpisodeDate } : {}) } }
 }
 
-/** Aussagen → Ergebnisse (Zuordnung oder Grund fürs Offenbleiben, dazu Abgleich mit dem Bestand). */
-export function ergebnisseZu(aussagen: Aussage[], katalog: Katalog, titel: Map<number, AusgabeTitel>, releases: BestandRelease): Ergebnis[] {
+/**
+ * Die Aussage eines Titels außerhalb des Umfangs: ohne Zuordnung, ohne Bestandsvergleich, `offen` nennt den Grund. Ein bereits gespeichertes
+ * Ergebnis verliert dabei seine alte Zuordnung (Auffrischen in `frischeAusschlussAuf`).
+ */
+export function alsAusserhalb<T extends Aussage & { zuordnung?: Zuordnung; offen?: Offen; bestand?: Bestand; ausserhalb?: string }>(e: T, art: string): Omit<T, 'zuordnung' | 'bestand'> & { offen: Offen; ausserhalb: string; bestand: Bestand } {
+  const { zuordnung: _zuordnung, bestand: _bestand, ...rest } = e
+  return { ...rest, offen: { grund: `außerhalb des Umfangs: ${art}`, kandidaten: [] }, ausserhalb: art, bestand: { status: 'ohne-zuordnung' } }
+}
+
+/** Aussagen → Ergebnisse (Zuordnung oder Grund fürs Offenbleiben, dazu Abgleich mit dem Bestand). Ein Titel mit Ausschluss-Eintrag wird nie zugeordnet. */
+export function ergebnisseZu(aussagen: Aussage[], katalog: Katalog, titel: Map<number, AusgabeTitel>, releases: BestandRelease, ausschluss: Ausserhalb[] = []): Ergebnis[] {
   return aussagen.map((a): Ergebnis => {
+    const aus = ausschlussFuer(a.titel, ausschluss)
+    if (aus) return alsAusserhalb(a, aus.art)
     const { zuordnung, offen } = ordneZu(a, katalog)
     return { ...a, ...(zuordnung ? { zuordnung } : {}), ...(offen ? { offen } : {}), bestand: bestandZu(a, zuordnung, titel, releases) }
   })

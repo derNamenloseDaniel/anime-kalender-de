@@ -58,7 +58,7 @@ const BERSERK = [titel(21560, 'Berserk', 33, 2016), titel(33, 'Berserk', 33, 199
 pruefe('Jahr 1: „Berserk (1997)“ → 33', ids(findeTitel('»Berserk« (1997) erscheint als Box', BERSERK)) === '33', ids(findeTitel('»Berserk« (1997) erscheint als Box', BERSERK)))
 pruefe('Jahr 2: „Berserk (2016)“ → 21560', ids(findeTitel('»Berserk« (2016) erscheint als Box', BERSERK)) === '21560')
 pruefe('Jahr: eine Jahreszahl ohne Klammern ist ein Erscheinungsjahr, kein Merkmal des Titels → mehrdeutig', ids(findeTitel('»Berserk« erscheint 2016 als Box', BERSERK)).startsWith('mehrdeutig'))
-pruefe('Jahr: ein Jahr, das keiner trägt → mehrdeutig, nicht der erste', ids(findeTitel('»Berserk« (2001) erscheint als Box', BERSERK)).startsWith('mehrdeutig'))
+pruefe('Jahr: ein Jahr, das keiner trägt → mehrdeutig, nicht der erste', ids(findeTitel('»Berserk« (2001) erscheint als Box', BERSERK)) === 'mehrdeutig:21560,33')
 
 /* Mehrdeutig, lösbar: Film oder Serie. */
 const XENON = [titel(11, 'Xenon', 11, 2005), titel(12, 'Xenon', 12, 2010, 'MOVIE')]
@@ -78,7 +78,7 @@ pruefe('Teil: verschiedene Reihen auch mit Staffelangabe → mehrdeutig', ids(fi
 const EDEN_ANIME = titel(7, 'Eden', 7, 2026)
 const EDEN_CARTOON = titel(-7, 'Eden', -7, 2026)
 pruefe('Cartoon 1: Anime und Cartoon gleichen Namens → der Anime', ids(findeTitel('»Eden« startet', [EDEN_CARTOON, EDEN_ANIME])) === '7')
-pruefe('Cartoon 2: zwei Cartoons gleichen Namens und kein Anime → mehrdeutig', ids(findeTitel('»Eden« startet', [EDEN_CARTOON, titel(-8, 'Eden', -8, 2026)])).startsWith('mehrdeutig'))
+pruefe('Cartoon 2: zwei Cartoons gleichen Namens und kein Anime → mehrdeutig', ids(findeTitel('»Eden« startet', [EDEN_CARTOON, titel(-8, 'Eden', -8, 2026)])) === 'mehrdeutig:-7,-8')
 
 /* Mehrdeutig, offen: kein Merkmal, verschiedene Reihen — zwei Beispiele aus dem Bestand. */
 const LORD = [titel(137667, 'Lord of Mysteries', 137667, 2025, 'ONA'), titel(199448, 'Lord of Mysteries', 199448, 2026, 'ONA')]
@@ -100,6 +100,7 @@ pruefe('formatPasst: TV passt zu Art serie, nicht zu film; OVA nicht zu serie; o
 const FILMTITEL = { ...titel(70, 'Clannad', 70, 2007, 'MOVIE') }
 pruefe('filmGenreZusatz: „Drama-Film »Clannad«“ meint den Titel selbst (MOVIE ohne Film-Wort im Namen)', filmGenreZusatz(FILMTITEL, 'Anime-Drama-Film »Clannad« erscheint') === true)
 pruefe('filmGenreZusatz: „Neuer Film zu »Clannad«“ bleibt verworfen; trägt der Name das Wort, ebenso', filmGenreZusatz(FILMTITEL, 'Neuer Film zu »Clannad«') === false && filmGenreZusatz(titel(71, 'Clannad: Der Film', 71, 2007, 'MOVIE'), 'Drama-Film »Clannad: Der Film«') === false)
+pruefe('filmGenreZusatz: Schreibweise und Satzzeichen des Namens zählen nicht (»clannad!«)', filmGenreZusatz(FILMTITEL, 'Anime-Drama-Film »clannad!«') === true)
 pruefe('filmGenreZusatz: TV-Titel nie', filmGenreZusatz(titel(72, 'Clannad', 72, 2007), 'Drama-Film »Clannad«') === false)
 
 /* Gegenfälle gegen zu breite Fixes (K46): je Bedingung ein Fall, in dem nur sie entscheidet. */

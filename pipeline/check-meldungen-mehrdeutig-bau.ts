@@ -6,6 +6,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'meldungen-mehrdeutig-'))
 process.env.AK_ROOT = wurzel
@@ -37,6 +38,7 @@ const pruefe = (name: string, ok: boolean, gefunden?: unknown) => {
 }
 const zeilen: string[] = []
 const echtesLog = console.log
+const uhrZurueck = festeUhr('2026-12-13T10:00:00Z')
 try {
   const { schreibeMeldungen } = await import('./bau/nebendateien.ts')
   console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
@@ -44,11 +46,13 @@ try {
   console.log = echtesLog
   const meldungen = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'meldungen.json'), 'utf8')) as { titleId: number; titel: string }[]
   const ids = meldungen.map((m) => m.titleId).sort()
+  pruefe('Bau: der Meldetag („gesehenAm“) ist der heutige Tag (3. Argument von meldungenAus)', meldungen.length > 0 && meldungen.every((m) => (m as unknown as { quelle: { gesehenAm: string } }).quelle.gesehenAm === '2026-12-13'), meldungen[0])
   pruefe('Bau: nur die Meldungen mit Jahr oder eindeutigem Namen stehen in meldungen.json (900402, 900403, 900404)', ids.join() === '900402,900403,900404', meldungen)
   const zeile = zeilen.find((z) => z.includes('Namen, den mehrere Titel tragen'))
   pruefe('Bau: die mehrdeutigen Überschriften stehen namentlich im Log (zwei: Doppelgaenger, Zwillingsserie)', !!zeile?.includes('2 Meldungen') && !!zeile.includes('»Doppelgaenger« erscheint im Februar') && !!zeile.includes('»Zwillingsserie« erscheint im Februar') && !zeile.includes('(2016)'), zeile)
 } finally {
   console.log = echtesLog
+  uhrZurueck()
   rmSync(wurzel, { recursive: true, force: true })
 }
 if (verletzt) process.exit(1)

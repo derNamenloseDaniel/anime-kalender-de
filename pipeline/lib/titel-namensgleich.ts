@@ -27,7 +27,7 @@ export function namensgleichLoesen(kandidaten: Title[], artikelTitel: string, ka
   const jahre = [...artikelTitel.matchAll(/\((\d{4})\)/g)].map((m) => Number(m[1]))
   const imJahr = rest.filter((t) => t.jpYear !== undefined && jahre.includes(t.jpYear))
   if (imJahr.length === 1) return { titel: imJahr[0]! }
-  if (imJahr.length > 1) rest = imJahr
+  if (imJahr.length) rest = imJahr
 
   const art = meldungsArt({ articleTitle: artikelTitel, category: kategorie })
   const passend = rest.filter((t) => formatPasst(t, art))
@@ -36,6 +36,6 @@ export function namensgleichLoesen(kandidaten: Title[], artikelTitel: string, ka
   rest = passend
 
   const reihe = (t: Title) => t.franchiseId ?? t.id
-  const eineReihe = rest.every((t) => reihe(t) === reihe(rest[0]!))
+  const eineReihe = new Set(rest.map(reihe)).size === 1
   return eineReihe && teilAngabe ? { titel: [...rest].sort(nachJahrUndId)[0]! } : { mehrdeutig: rest }
 }

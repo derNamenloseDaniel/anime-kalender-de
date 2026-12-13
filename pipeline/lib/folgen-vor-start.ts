@@ -23,15 +23,21 @@ export function ausstrahlungBelegtFolgen(title: Pick<Title, 'deErstausgabe'>, he
   return new Set(Array.from({ length: gesamt ?? 0 }, (_, i) => i + 1))
 }
 
-export function davorOhneBeleg(titel: Title[], releases: Release[], heute: string): DavorOhneBeleg[] {
+export function davorOhneBeleg(titel: Title[], releases: Release[], heute: string, mitAusstrahlung = true): DavorOhneBeleg[] {
   const jeTitel = new Map<number, Release[]>()
   for (const r of releases) jeTitel.set(r.titleId, [...(jeTitel.get(r.titleId) ?? []), r])
   return titel.flatMap((t): DavorOhneBeleg[] => {
     const rs = (jeTitel.get(t.id) ?? []).filter((r) => !r.widerlegt)
     const davor = folgenDavor(rs, t.episodes)
     if (!davor.length) return []
-    const belegt = new Set([...vereinteFolgen(t, belegendeStreams(t, heute).belegen, t.episodes), ...ausstrahlungBelegtFolgen(t, heute, t.episodes)])
+    const belegt = new Set([...vereinteFolgen(t, belegendeStreams(t, heute).belegen, t.episodes), ...(mitAusstrahlung ? ausstrahlungBelegtFolgen(t, heute, t.episodes) : [])])
     const fehlen = davor.filter((nr) => !belegt.has(nr))
     return fehlen.length ? [{ titleId: t.id, titel: t.titleEn ?? t.titleDe ?? String(t.id), fehlen }] : []
   })
+}
+
+/** Die Titel, die nur wegen `ausstrahlungBelegtFolgen` nicht gemeldet werden: Reichweite der Fremdangabe, der Bestandswächter nennt sie als Warnung (Prüfer 6686). */
+export function durchAusstrahlungFreigegeben(titel: Title[], releases: Release[], heute: string): DavorOhneBeleg[] {
+  const bleiben = new Set(davorOhneBeleg(titel, releases, heute).map((f) => f.titleId))
+  return davorOhneBeleg(titel, releases, heute, false).filter((f) => !bleiben.has(f.titleId))
 }

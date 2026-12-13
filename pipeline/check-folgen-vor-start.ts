@@ -13,7 +13,7 @@ import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Release, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
-import { ausstrahlungBelegtFolgen, davorOhneBeleg } from './lib/folgen-vor-start.ts'
+import { ausstrahlungBelegtFolgen, davorOhneBeleg, durchAusstrahlungFreigegeben } from './lib/folgen-vor-start.ts'
 import { abwurfBereich, folgenVorDemStart, zaehlSpanne } from '../web/src/components/detail/antwort-davor.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 ignoriereCss()
@@ -160,6 +160,13 @@ const kaufweg = (id: number, abgeleitet?: 'telekom-annahme'): Title =>
 pruefe('Kaufweg mit belegter Spanne 1–8 deckt die Folgen vor dem Termin ab Folge 9', davorOhneBeleg([kaufweg(900451)], [abwurf(900451, 9, 8)], HEUTE).length === 0)
 pruefe('Kaufweg mit Spanne aus der Telekom-Annahme belegt nichts: Folgen 1–8 gemeldet', JSON.stringify(davorOhneBeleg([kaufweg(900452, 'telekom-annahme')], [abwurf(900452, 9, 8)], HEUTE).map((f) => f.fehlen)) === '[[1,2,3,4,5,6,7,8]]')
 
+/* Reichweite der Regel: genannt werden nur Titel, die allein wegen der Ausstrahlung nicht gemeldet sind (Prüfer 6686). */
+const frei = durchAusstrahlungFreigegeben(
+  [stitch(900461, DE_2013), stitch(900462), { ...kaufweg(900463), deErstausgabe: DE_2013 } as Title, stitch(900464, { ...DE_2013, teil: true })],
+  [900461, 900462, 900463, 900464].map((id) => (id === 900463 ? abwurf(id, 9, 8) : fernsehen(id))),
+  HEUTE,
+)
+pruefe('Freigegeben nur der Titel, den allein die Ausstrahlung deckt (nicht: ohne Ausstrahlung gemeldet, vom Kaufweg gedeckt, abgebrochen)', JSON.stringify(frei.map((f) => f.titleId)) === '[900461]' && frei[0]!.fehlen.length === 26, frei)
 /* Verdrahtung des Bestandswächters als eigener Prozess gegen einen Wegwerf-Ordner: Fund mit Marke, Zählzeile, Exitcode (Prüfer 5072). */
 const wurzel = mkdtempSync(join(tmpdir(), 'folgen-vor-start-'))
 try {
@@ -184,6 +191,11 @@ try {
   schreibe('releases.json', [abwurf(900411, 9, 8)])
   const sauber = lauf()
   pruefe('Prozess ohne Fund: Exit 0, VERSTÖSSE: 0, ok-Zeile', sauber.status === 0 && /VERSTÖSSE: 0/.test(sauber.aus) && /check-folgen-vor-start-bestand: ok/.test(sauber.aus), sauber)
+  schreibe('titles-core.json', [stitch(900471, DE_2013)])
+  schreibe('releases.json', [fernsehen(900471)])
+  const stitchLauf = lauf()
+  pruefe('Prozess mit Titel, den nur die Ausstrahlung deckt: Exit 0, VERSTÖSSE: 0, Zeile „⚠ WARNUNG“ mit Kennung und Folgen 1–26', stitchLauf.status === 0 && /VERSTÖSSE: 0/.test(stitchLauf.aus) && /⚠ WARNUNG: Probe 900471 \(900471\): Folgen 1–26/.test(stitchLauf.aus), stitchLauf)
+  pruefe('Prozess ohne freigegebenen Titel: keine Warnung', !/WARNUNG/.test(sauber.aus), sauber)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

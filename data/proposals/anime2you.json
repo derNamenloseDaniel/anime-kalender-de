@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-13T05:01:48.306Z",
+  "scrapedAt": "2026-12-13T13:01:50.831Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
     "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -25,6 +25,27 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Petals of Reincarnation« erscheint als Blu-ray-Komplettbox",
+      "articleUrl": "https://www.anime2you.de/news/1082881/petals-of-reincarnation-blu-ray-komplettbox/",
+      "publishedAt": "2026-12-13",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "rz 2027 »Petals of Reincarnation« erscheint nach aktueller Planung am 25. März 2027 in einer Komplettbox auf Blu-ray. Diese beinhaltet alle"
+        },
+        {
+          "month": "2027-03",
+          "context": "Jahr erstmals auf Blu-ray in den Handel. Wir fassen zusammen. Release im März 2027 »Petals of Reincarnation« erscheint nach aktueller Planun"
+        }
+      ],
+      "dub": "ja",
       "alreadyCurated": false
     },
     {

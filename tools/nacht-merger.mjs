@@ -187,7 +187,8 @@ function toreVorMerge(welt, pr, z) {
   const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
   if (summeOhneKaltstart(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
-  const bau = messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
+  // N-369: Der Bestandsbau baut main und schreibt nur nach main; ein Merge nach zug löst keinen Bau aus, der Bau-Riegel gilt nur für Basis main
+  const bau = aufZug(pr) ? { gewartet: false } : messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
     return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }
   }

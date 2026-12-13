@@ -88,8 +88,19 @@ assert.doesNotMatch(SCHEMA_ABFRAGE, /subscribers|push_abo|cr_zugang/)
   assert.deepEqual(db.prepare(SCHEMA_ABFRAGE).all().map((z) => z.sql).sort(), [...SCHEMA].sort())
   db.close()
 }
+{
+  // Ein UNIQUE-Feld legt einen automatischen Index an, dessen `sql` NULL ist: er gehört nicht in die Abfrage (nichts zum Nachbauen).
+  const db = new DatabaseSync(':memory:')
+  db.exec('CREATE TABLE pruefung (url TEXT UNIQUE); CREATE INDEX pruefung_url ON pruefung (url)')
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'index' AND sql IS NULL").get().n, 1, 'Vorbedingung: automatischer Index vorhanden')
+  assert.deepEqual(db.prepare(SCHEMA_ABFRAGE).all().map((z) => z.sql), ['CREATE INDEX pruefung_url ON pruefung (url)'])
+  db.close()
+}
 
 /* ---- Schemaabfrage lesen ---- */
+// Reine JSON-Liste ohne Banner (Liste beginnt an Position 0) und ein Block ohne `results` neben einem mit.
+assert.deepEqual(schemaAusJson(`[\n  { "results": [{ "sql": "X" }], "success": true }\n]`), ['X'])
+assert.deepEqual(schemaAusJson(`[\n  { "success": false },\n  { "results": [{ "sql": "Y" }] }\n]`), ['Y'])
 assert.deepEqual(schemaAusJson(SCHEMA_JSON), SCHEMA)
 assert.throws(() => schemaAusJson('kein JSON'), /keine JSON-Liste/)
 assert.throws(() => schemaAusJson(`[\n  { "results": [], "success": true }\n]`), /keine Indexe/)
@@ -113,6 +124,10 @@ assert.throws(
   () => kopie('fremd.sqlite', stand, `${EXPORT}CREATE TABLE subscribers (email TEXT);\nINSERT INTO "subscribers" ("email") VALUES('a@b.c');\n`),
   /außerhalb der Meldungsdaten: subscribers/,
 )
+// Eine Sicht im Export trägt keine Daten und zählt nicht als fremde Tabelle (die Prüfung gilt Tabellen).
+assert.doesNotThrow(() => kopie('sicht.sqlite', stand, `${EXPORT}CREATE VIEW fremde_sicht AS SELECT 1 AS x;\n`))
+// Rückgabe: Zeilen je Tabelle, in der Reihenfolge von TABELLEN.
+assert.deepEqual(baueKopie({ exportSql: EXPORT, schemaSql: SCHEMA, stand, ziel: join(ordner, 'zaehlung.sqlite') }), { pruefung: 2, prime_folge: 3, titel_zeile: 1 })
 assert.throws(() => kopie('luecke.sqlite', stand, 'PRAGMA defer_foreign_keys=TRUE;'), /Export enthält nicht: pruefung, prime_folge, titel_zeile/)
 // Ein zweiter Bau überschreibt statt anzuhängen.
 assert.equal(zaehle(kopie('basis.sqlite', stand, EXPORT.replace(/^INSERT INTO "prime_folge".*$/gm, '')), 'prime_folge'), 0)

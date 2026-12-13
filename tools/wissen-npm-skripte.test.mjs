@@ -71,7 +71,7 @@ console.log('  ✓ Ratsche: Urteil, Festschreiben, Vergleich mit der Basis')
 // Prozess: echtes git im Wegwerf-Repo (AK_ROOT).
 const werkzeug = join(hier, 'wissen-npm-skripte.mjs')
 let ereignis = ''
-const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: wurzel, GITHUB_EVENT_NAME: ereignis } })
+const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: wurzel, GITHUB_EVENT_NAME: ereignis, LC_ALL: 'C', LANGUAGE: '' } })
 const baue = (wurzel, dateien2) => {
   for (const [name, inhalt] of Object.entries(dateien2)) {
     mkdirSync(dirname(join(wurzel, name)), { recursive: true })

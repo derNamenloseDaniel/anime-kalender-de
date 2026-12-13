@@ -142,6 +142,9 @@ export function ankerTor(welt, pr) {
   return { grund: `Basis+PR: ${a.fehler.length} Mutationsanker nicht auffindbar: ${a.fehler.slice(0, MAX_BEFUNDE).join('; ')}` }
 }
 
+/** PR mit Basis `zug` bei aktivem Sammelzug (Basis aus den PR-Daten, `zugAktiv` aus `echteWelt`). */
+const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG
+
 /**
  * Wartet, solange der Bestandsbau committet (siehe BAU_WARTE_MAX_MS); `z.bauWarteRest` ist die Restzeit des ganzen Laufs, nicht je PR.
  * Rückgabe { blockiert: true } (committet auch nach der Wartezeit noch) oder { gewartet } (frei; gewartet = es wurde gewartet).
@@ -644,7 +647,6 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   ungeprueftMelden(welt, z, erste)
   const { kandidaten, ungeprueft } = z
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
-  const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG
   zugNachzug(welt, z, dirty.filter(aufZug))
   for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)
   welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)

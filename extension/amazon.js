@@ -2852,7 +2852,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (kennung) {
       const sprung = document.createElement('a')
       sprung.className = 'ak-such-sprung'
-      sprung.href = `https://www.amazon.de/gp/video/detail/${kennung}`
+      sprung.href = globalThis.akPrimeUebersicht(`https://www.amazon.de/gp/video/detail/${kennung}`)
       /* Als Knopf, nicht als Zeichen — ein ↗ am Zeilenende übersieht man. */
       sprung.textContent = 'öffnen'
       sprung.title = `${kennung} öffnen`
@@ -3187,7 +3187,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
             kastenKnopf(
               `Zur Reihe springen: ${reihenTreffer.titel}`,
               () => {
-                location.href = ohneParameter(reihenTreffer.url)
+                location.href = globalThis.akPrimeUebersicht(ohneParameter(reihenTreffer.url))
               },
               kennungAus(reihenTreffer.url),
             ),
@@ -3199,7 +3199,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
               `Als Sammelfassung öffnen: ${befund.treffer[0].titel}`,
               () => {
                 const ziel = ohneParameter(befund.treffer[0].url)
-                if (ziel) location.href = ziel
+                if (ziel) location.href = globalThis.akPrimeUebersicht(ziel)
               },
               kennungAus(befund.treffer[0].url),
             ),
@@ -3221,7 +3221,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (z.gemeldet) zeile.classList.add('ak-abgehakt')
     const verweis = document.createElement('a')
     verweis.className = 'ak-titel'
-    verweis.href = `https://www.amazon.de/gp/video/detail/${z.kennung}`
+    verweis.href = globalThis.akPrimeUebersicht(`https://www.amazon.de/gp/video/detail/${z.kennung}`)
     verweis.textContent = `${z.titel} · ${z.kennung}`
     verweis.addEventListener('click', () => suchauftragMerken({ ...auswahlKopf(z.suchUrl), suchUrl: z.suchUrl, zielAsin: z.kennung }))
     zeile.appendChild(verweis)
@@ -3673,7 +3673,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       } catch {
         /* Ohne Merker geht es über die Erwartung — nur langsamer. */
       }
-      location.href = `https://www.amazon.de/gp/video/detail/${k}`
+      location.href = globalThis.akPrimeUebersicht(`https://www.amazon.de/gp/video/detail/${k}`)
     })
   }
   /** Der „Nicht bei Prime“-Knopf, solange unter der Suchadresse noch nichts gemeldet ist. */

@@ -1,7 +1,7 @@
 /** Test der Regeltabelle des Mängel-Registers: je Regel Treffer, Ausnahme und Grenzfälle. Die Fortschreibung testet `check-maengel-register.ts`. */
 import type { Release, Title } from '../shared/types.ts'
 import { adresseMehrfach, REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
-import { WERTUNG_OHNE_ANILIST_EINTRAG, wertungAusnahme } from './lib/maengel-wertung.ts'
+import { laufzeitAusnahme, WERTUNG_OHNE_ANILIST_EINTRAG, wertungAusnahme } from './lib/maengel-wertung.ts'
 import { baueNeinGilt } from './lib/maengel-nein.ts'
 import { alsLookup, bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
 import { franchiseTeile, type FranchiseTeil } from './lib/folgenzahl-erklaerung.ts'
@@ -178,6 +178,18 @@ pruefe('genre: Treffer', arten(gut(1, { genres: [] })).join() === 'genre')
 pruefe('genre: AniList selbst ohne Genre (quelleOhneGenre) ist Ausnahme; andere Titel und Eigentitel bleiben offen', arten(gut(1, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre:quelle-ohne-genre' && arten(gut(2, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre' && arten(gut(5_000_001, { genres: [] })).join() === 'genre')
 pruefe('genre: Titel mit Genre ist kein Mangel, auch wenn die Quelle leer wäre', arten(gut(1), kontext({ quelleOhneGenre: () => true })).length === 0)
 pruefe('laufzeit: Treffer', arten(gut(1, { runtimeMin: undefined })).join() === 'laufzeit')
+/* laufzeit: Ankündigung (AniList NOT_YET_RELEASED, `duration` leer; 185515, 204584, 220622 am 13.12.2026) ist Ausnahme bis zum Start; Eigentitel und gestartete Titel bleiben offen */
+const laufzeitArt = (t: Title, k: Kontext = kontext()) => arten(t, k).filter((a) => a.startsWith('laufzeit')).join()
+pruefe('laufzeit: Ankündigung ohne Jahr und ohne Termin (Ririsa 2nd Season, Crown Handler Chapter 5) ist Ausnahme noch-ohne-start', [185515, 204584].every((id) => laufzeitArt(gut(id, { runtimeMin: undefined, jpYear: undefined, jpEnd: undefined })) === 'laufzeit:noch-ohne-start'))
+pruefe('laufzeit: Ankündigung mit Jahr 2027 und Stream-Termin in der Zukunft (Steel Ball Run) ist Ausnahme', laufzeitArt(gut(220622, { runtimeMin: undefined, jpYear: 2027, jpEnd: undefined }), mitReleases(startAm('2027-06-01'))) === 'laufzeit:noch-ohne-start')
+pruefe('laufzeit: begonnen (Termin heute) oder altes Jahr (Super Wings 6, 2022) bleibt offen', [
+  laufzeitArt(gut(1, { runtimeMin: undefined, jpYear: 2026, jpEnd: undefined }), mitReleases(startAm(HEUTE))),
+  laufzeitArt(gut(10017352, { runtimeMin: undefined, jpYear: 2022, jpEnd: undefined })),
+  laufzeitArt(gut(10017963, { runtimeMin: undefined, jpYear: 2021, jpEnd: '2021-12-02' })),
+].every((a) => a === 'laufzeit'))
+pruefe('laufzeit: Eigentitel (ab Kennung 5000000) ohne Jahr bleibt offen, auch ohne Start', [5_000_001, 5_000_500].every((id) => laufzeitArt(gut(id, { runtimeMin: undefined, jpYear: undefined, jpEnd: undefined })) === 'laufzeit'))
+pruefe('laufzeitAusnahme: Grenze der Eigentitel — 5000000 ist Eigentitel (offen), 4999999 noch AniList-Titel (Ausnahme)', laufzeitAusnahme(gut(5_000_000, { jpYear: undefined, jpEnd: undefined }), kontext()) === undefined && laufzeitAusnahme(gut(4_999_999, { jpYear: undefined, jpEnd: undefined }), kontext()) === 'noch-ohne-start')
+pruefe('laufzeitAusnahme direkt: Ankündigung ja, Eigentitel und alter Titel nein', laufzeitAusnahme(gut(1, { jpYear: undefined, jpEnd: undefined }), kontext()) === 'noch-ohne-start' && laufzeitAusnahme(gut(5_000_001, { jpYear: undefined, jpEnd: undefined }), kontext()) === undefined && laufzeitAusnahme(gut(2), kontext()) === undefined)
 pruefe('jahr: Treffer', arten(gut(1, { jpYear: undefined })).join() === 'jahr')
 /* jahr: Ankündigung ohne Startdatum (AniList NOT_YET_RELEASED) ist Ausnahme; Stream oder Nicht-Disc-Termin heben sie auf */
 const ohneJahr = gut(1, { jpYear: undefined, streams: [] })

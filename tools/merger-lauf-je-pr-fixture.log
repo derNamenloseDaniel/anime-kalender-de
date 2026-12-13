@@ -1,0 +1,31 @@
+2026-12-12T10:43:13.7886142Z NACHGEZOGEN #6616: Kopf 696e80c67 -> cdb30dc5f, hinter der Basis; Kette und Prüfer-Ok am neuen Kopf abwarten, kommt in einem späteren Lauf dran
+2026-12-12T11:46:46.9004349Z NACHGEZOGEN #6527: Kopf e373e61a8 -> 38ffbb4a4, hinter der Basis; Kette und Prüfer-Ok am neuen Kopf abwarten, kommt in einem späteren Lauf dran
+2026-12-12T15:39:33.1802187Z NACHZUG WARTET #6597: Kandidat #6527 unterwegs (Prüfkette fehlt, Kopf jünger als 15 min)
+2026-12-12T15:39:33.1802813Z NACHZUG WARTET #6611: Kandidat #6527 unterwegs (Prüfkette fehlt, Kopf jünger als 15 min)
+2026-12-13T01:25:58.0527298Z ÜBERSPRUNGEN #6703: Mergestatus UNSTABLE, nicht CLEAN
+2026-12-13T01:25:58.0532014Z ÜBERSPRUNGEN #6702: Mergestatus UNSTABLE, nicht CLEAN
+2026-12-13T01:25:58.0541359Z ÜBERSPRUNGEN #6484: Entwurf
+2026-12-13T01:29:11.1707792Z ÜBERSPRUNGEN #6692: Zeitgrenze je PR (180 s) überschritten, nur dieser PR kommt im nächsten Lauf dran
+2026-12-13T01:29:11.1708952Z ZEIT #6692: lesen 2.2 s, nachrechnen 3.0 s, status 0.4 s, anker 183.2 s, gesamt 188.8 s, seit Laufbeginn 194.3 s
+2026-12-13T01:29:13.6045638Z ZEIT #6693: lesen 2.4 s, gesamt 2.4 s, seit Laufbeginn 196.7 s
+2026-12-13T01:29:23.1244005Z ÜBERSPRUNGEN #6698: Check „PR-Prüfkette“ fehlt am Kopf
+2026-12-13T01:29:23.1250212Z ZEIT #6698: lesen 2.3 s, gesamt 2.3 s, seit Laufbeginn 206.2 s
+2026-12-13T01:29:34.1644587Z GEMERGT #6699: Stufe 2, Kette grün, Nachtrag des Dirigenten zum Kopf
+2026-12-13T01:29:35.8398547Z NACHPRÜFUNG OFFEN #6699: Label nachpruefung-offen gesetzt
+2026-12-13T01:29:35.8399124Z ZEIT #6699: lesen 2.3 s, nachrechnen 1.1 s, status 0.3 s, anker 3.3 s, bau 0.4 s, merge 3.3 s, gesamt 10.7 s, seit Laufbeginn 218.9 s
+2026-12-13T01:29:38.3857832Z ÜBERSPRUNGEN #6700: Check „PR-Prüfkette“ fehlt am Kopf
+2026-12-13T01:29:38.3858495Z ZEIT #6700: lesen 2.5 s, gesamt 2.5 s, seit Laufbeginn 221.5 s
+2026-12-13T01:30:12.7134050Z GEMERGT #6686: Stufe 2, Kette grün, Nachtrag des Dirigenten zum Kopf
+2026-12-13T01:30:14.5183684Z NACHPRÜFUNG OFFEN #6686: Label nachpruefung-offen gesetzt
+2026-12-13T01:30:14.5184241Z ZEIT #6686: lesen 5.7 s, nachrechnen 22.3 s, status 0.3 s, anker 2.6 s, bau 0.4 s, merge 3.1 s, gesamt 34.5 s, seit Laufbeginn 257.6 s
+2026-12-13T01:30:47.7909001Z GEMERGT #6695: Stufe 2, Kette grün, Nachtrag des Dirigenten zum Kopf
+2026-12-13T01:30:50.0102364Z NACHPRÜFUNG OFFEN #6695: Label nachpruefung-offen gesetzt
+2026-12-13T01:30:50.0102837Z ZEIT #6695: lesen 5.3 s, nachrechnen 23.6 s, status 0.4 s, anker 2.8 s, bau 0.4 s, merge 2.9 s, gesamt 35.4 s, seit Laufbeginn 293.1 s
+2026-12-13T01:30:52.6170253Z ZEIT #6696: lesen 5.0 s, gesamt 5.0 s, seit Laufbeginn 295.7 s
+2026-12-13T01:31:23.4141209Z GEMERGT #6697: Stufe 2, Kette grün, Nachtrag des Dirigenten zum Kopf
+2026-12-13T01:31:24.8326219Z NACHPRÜFUNG OFFEN #6697: Label nachpruefung-offen gesetzt
+2026-12-13T01:31:24.8326816Z ZEIT #6697: lesen 4.7 s, nachrechnen 22.2 s, status 0.4 s, anker 2.3 s, bau 0.4 s, merge 2.9 s, gesamt 32.9 s, seit Laufbeginn 327.9 s
+2026-12-13T01:31:27.4219677Z ZEIT #6701: lesen 5.4 s, gesamt 5.4 s, seit Laufbeginn 330.5 s
+2026-12-13T01:31:31.6264367Z NACHGEZOGEN #6693: Kopf 8148f2a49 -> e5501ade7, hinter der Basis; Kette und Prüfer-Ok am neuen Kopf abwarten, kommt in einem späteren Lauf dran
+2026-12-13T01:31:31.6266151Z ÜBERSPRUNGEN #6696: Kopf enthält die zug-Spitze nicht (5 Commits dahinter, überschneidet sich mit zug in docs/wissen/betrieb.md): zug nachziehen, dann Kette und Urteil am neuen Kopf; Nachzug je Lauf nur für den nächsten Kandidaten (#6693)
+2026-12-13T01:31:31.6267350Z ÜBERSPRUNGEN #6701: Kopf enthält die zug-Spitze nicht (4 Commits dahinter, überschneidet sich mit zug in docs/wissen/datensatz.md): zug nachziehen, dann Kette und Urteil am neuen Kopf; Nachzug je Lauf nur für den nächsten Kandidaten (#6693)

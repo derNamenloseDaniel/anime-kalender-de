@@ -1,354 +1,12 @@
 {
   "format": 2,
-  "stand": "2026-12-12",
+  "stand": "2026-12-13",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 13,
-    "artikel-mit-einer-aussage-verworfen": 1,
-    "stream-noch-nicht-verfuegbar": 1
+    "block-feld-nicht-gelesen": 5,
+    "block-ohne-felder-und-tag": 16
   },
   "aussagen": [
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Snowball Earth||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "0762254e6b70",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Snowball Earth",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.8,
-        "gruende": [
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Snowball Earth« (Synchro)\n»Snowball Earth« (Synchro)\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Der Originalton war zuvor bereits verfügbar\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 196144,
-          "name": "Snowball Earth",
-          "wie": "name-genau",
-          "abstandTage": 193
-        },
-        "bestand": {
-          "status": "abweichend",
-          "release": {
-            "slug": "cr-GT00371869",
-            "firstEpisodeDate": "2026-10-12"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 355
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Ace of the Diamond act II -Second Season-||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "fc1fe88e613c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Ace of the Diamond act II -Second Season-",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "11:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Ace of the Diamond act II -Second Season-«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 11:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 213658,
-          "name": "Ace of the Diamond act II -Second Season-",
-          "wie": "name+start",
-          "abstandTage": 2
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 251
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Chitose Is in the Ramune Bottle|Part 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "b229d1f2a4a9",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Chitose Is in the Ramune Bottle",
-        "zusatz": "Part 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Chitose Is in the Ramune Bottle« – Part 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 18:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 253
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Dark Machine the Animation||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "905f028f5bfb",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Dark Machine the Animation",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "20:15",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Dark Machine the Animation«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 20:15 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 179876,
-          "name": "Dark Machine the Animation",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-13",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 276
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Dragon Ball Super: Beerus||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "6a25b353d5b0",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Dragon Ball Super: Beerus",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Dragon Ball Super: Beerus«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 18:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 206814,
-          "name": "Dragon Ball Super: Beerus",
-          "wie": "name+start",
-          "abstandTage": 2
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 281
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Full Clearing Another World under a Goddess with Zero Believers||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "06e664d87081",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Full Clearing Another World under a Goddess with Zero Believers",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "16:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Full Clearing Another World under a Goddess with Zero Believers«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 16:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 205896,
-          "name": "Full Clearing Another World under a Goddess with Zero Believers",
-          "wie": "name+start",
-          "abstandTage": 2
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 278
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/|Girls und Panzer: Manöver – Mehr Love-Love!||start|primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "aeedf7b3c7be",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Girls und Panzer: Manöver – Mehr Love-Love!",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Girls und Panzer: Manöver – Mehr Love-Love!«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Donnerstag um 18:00 Uhr\nStream: aniverse",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 268
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/|Magical Girl Raising Project Restart||start|primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "0580ea02429b",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Magical Girl Raising Project Restart",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Magical Girl Raising Project Restart«\nEpisoden: 2 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Montag um 19:30 Uhr\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 160803,
-          "name": "Magical Girl Raising Project Restart",
-          "wie": "name+start",
-          "abstandTage": 7
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 321
-      }
-    },
     {
       "id": "https://www.anime2you.de/news/1060828/disney-plus-dragon-ball-super-beerus-und-mehr/|Dragon Ball Super: Beerus||start|disneyplus",
       "erstGesehen": "2026-10-15",
@@ -7137,7 +6795,11 @@
           "abstandTage": 1331
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-158871-tv-super-rtl",
+            "firstEpisodeDate": "2026-09-16"
+          }
         }
       }
     },
@@ -7177,7 +6839,11 @@
           "abstandTage": 1156
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-165159-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-19"
+          }
         }
       }
     },
@@ -7217,7 +6883,11 @@
           "abstandTage": 2570
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-112153-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-24"
+          }
         }
       }
     },
@@ -7257,7 +6927,11 @@
           "abstandTage": 1329
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-158871-tv-super-rtl",
+            "firstEpisodeDate": "2026-09-16"
+          }
         }
       }
     },
@@ -7292,7 +6966,11 @@
           "wie": "name-genau"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-119978-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 417
       }
@@ -7366,7 +7044,11 @@
           "abstandTage": 3590
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-97734-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 327
       }
@@ -7403,7 +7085,11 @@
           "abstandTage": 3373
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-98402-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 360
       }
@@ -7440,7 +7126,11 @@
           "abstandTage": 3156
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-100181-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 293
       }
@@ -7689,7 +7379,11 @@
           "abstandTage": 1338
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-158871-tv-super-rtl",
+            "firstEpisodeDate": "2026-09-16"
+          }
         }
       }
     },
@@ -7729,7 +7423,11 @@
           "abstandTage": 1163
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-165159-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-19"
+          }
         }
       }
     },
@@ -7768,7 +7466,11 @@
           "abstandTage": 3052
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-100723-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-11"
+          }
         }
       }
     },
@@ -7806,7 +7508,11 @@
           "wie": "name-genau"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-759-tv-zdfneo",
+            "firstEpisodeDate": "2026-12-13"
+          }
         }
       }
     },
@@ -8968,7 +8674,11 @@
           "vorbehalt": "Zusatz „Limited Mediabook Edition\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-164-disc",
+            "firstEpisodeDate": "2027-02-19"
+          }
         }
       }
     },
@@ -9008,7 +8718,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-109-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -9100,7 +8814,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-179950-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -9140,7 +8858,11 @@
           "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-196144-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -9179,7 +8901,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-110547-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9219,7 +8945,11 @@
           "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-9041-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9259,7 +8989,11 @@
           "vorbehalt": "Zusatz „Staffel 2 (Komplettbox)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-9041-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9299,7 +9033,11 @@
           "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-198113-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9339,7 +9077,11 @@
           "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-180746-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -10137,7 +9879,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-109-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -10229,7 +9975,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-179950-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -10269,7 +10019,282 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-196144-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Burst Angel|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "5cd0ac0298fd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Burst Angel",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Burst Angel (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 109,
+          "name": "Burst Angel",
+          "wie": "name-genau",
+          "abstandTage": 8358,
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-109-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "5dc5d3e4b7fa",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Cyborg 009: Call of Justice",
+        "zusatz": "inklusive Film",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Cyborg 009: Call of Justice (inklusive Film) 25.03. Blu-ray",
+        "offen": {
+          "grund": "3 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 87481,
+              "name": "Cyborg 009: Call of Justice 1",
+              "jpStart": "2016-11-25"
+            },
+            {
+              "id": 87482,
+              "name": "Cyborg 009: Call of Justice 2",
+              "jpStart": "2016-12-02"
+            },
+            {
+              "id": 87483,
+              "name": "Cyborg 009: Call of Justice 3",
+              "jpStart": "2016-12-09"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Petals of Reincarnation|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "f765bffbf82c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Petals of Reincarnation",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Petals of Reincarnation (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 179950,
+          "name": "Petals of Reincarnation",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-179950-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Snowball Earth|Staffel 1 (Komplettbox)|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "d695bd3342c6",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Snowball Earth",
+        "zusatz": "Staffel 1 (Komplettbox)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Snowball Earth – Staffel 1 (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 196144,
+          "name": "Snowball Earth",
+          "wie": "name-genau",
+          "abstandTage": 356,
+          "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-196144-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Prinzessin Mononoke|Limited Mediabook Edition|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "c173f49999b1",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Prinzessin Mononoke",
+        "zusatz": "Limited Mediabook Edition",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "LEONINE Anime",
+        "datum": "2027-02-19",
+        "datumBedeutung": "genannt",
+        "format": "4K-Blu-ray & Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Prinzessin Mononoke (Limited Mediabook Edition) 19.02. 4K-Blu-ray & Blu-ray",
+        "zuordnung": {
+          "anilistId": 164,
+          "name": "Prinzessin Mononoke",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Limited Mediabook Edition\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-164-disc",
+            "firstEpisodeDate": "2027-02-19"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Shin Chan|Vol. 17|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "fb02533982b7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Shin Chan",
+        "zusatz": "Vol. 17",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "DVD",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Shin Chan – Vol. 17 29.01. DVD",
+        "zuordnung": {
+          "anilistId": 966,
+          "name": "Shin-chan",
+          "wie": "name-genau",
+          "abstandTage": 12709,
+          "vorbehalt": "Zusatz „Vol. 17\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-966-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     }

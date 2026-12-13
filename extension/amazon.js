@@ -4956,7 +4956,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     dialog.appendChild(kasten)
 
     const { suche, umschalter } = listenKopfBauen(kasten)
-    listenZeilen().durchgangEndeZeile(kasten)
 
     const inhalt = document.createElement('div')
     inhalt.className = 'ak-liste'
@@ -6457,6 +6456,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       aniSearchVerweisTakt(kasten)
       fussMitteTakt(kasten)
       meldeZeileTakt(kasten)
+      listenZeilen().durchgangEndeZeigen(kasten)
     } catch {
       /* Ohne Kasten bleibt er, wo er ist. */
     }

@@ -189,17 +189,30 @@
       },
     }
   }
-  /** Der Text der Endanzeige: je übersprungenem Titel eine Zeile mit Grund — `titelFuer(url)` liefert den Namen. */
-  function endeText({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
-    const rest = uebersprungen.length ? `, ${uebersprungen.length} übersprungen` : ''
-    const kopf = `Durchgang ${grund === 'nichts mehr offen' ? 'fertig' : 'beendet'}${rest} · ${erledigt} Titel${grund.startsWith('Tageslimit') ? ` — ${grund}` : ''}`
-    const bereits =
-      (schon.length ? `\n${schon.length} schon gemeldet: ${schon.map(titelFuer).join(', ')}` : '') +
-      (gebiet.length ? `\n${gebiet.length} als „nicht in deinem Gebiet verfügbar“ gemeldet: ${gebiet.map(titelFuer).join(', ')}` : '') +
-      (zurueck.length ? `\n${zurueck.length} zurückgestellt (7 Tage, Disney+ zeigte „nicht verfügbar"): ${zurueck.map(titelFuer).join(', ')}` : '')
-    if (!uebersprungen.length) return kopf + bereits
-    const zeilen = uebersprungen.map((u) => `• ${titelFuer(u.url)}: ${u.grund}`)
-    return `${kopf}${bereits}\n${uebersprungen.length} übersprungen:\n${zeilen.join('\n')}`
+  /**
+   * Daten des gemeinsamen Endkastens (`durchgang-ende.js`): Störungen sind „selbst prüfen“ und rot, Auskünfte zurückgestellt,
+   * Gebiet und „schon gemeldet“ stehen unter „gemeldet“. `titelFuer(url)` liefert den Namen. Auskunft und Störung trennt
+   * `AUSKUNFT` (unten, bei `akDisneyEndeRot`): „nicht verfügbar (Startseite)“ stellt `nichtDa` 7 Tage zurück, jeder andere Grund ist Störung.
+   */
+  function endeDaten({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
+    const eintrag = (url, warum) => {
+      const name = titelFuer(url)
+      return { titel: name && name !== url ? name : 'Titel ohne Namen', url, grund: warum }
+    }
+    const auskunft = uebersprungen.filter((u) => AUSKUNFT.test(String(u.grund ?? '')))
+    const stoerung = uebersprungen.filter((u) => !auskunft.includes(u))
+    return {
+      fertig: grund === 'nichts mehr offen',
+      grund,
+      fehler: stoerung.length ? `${stoerung.length} Titel mit Störung, bitte selbst prüfen` : null,
+      zahlen: [{ n: erledigt, wort: 'Titel' }],
+      gruppen: [
+        { art: 'pruefen', eintraege: stoerung.map((u) => eintrag(u.url, u.grund)) },
+        { art: 'zurueck', eintraege: auskunft.map((u) => eintrag(u.url, `${u.grund}, 7 Tage`)) },
+        { art: 'zurueck', eintraege: zurueck.map((u) => eintrag(u, '7 Tage, Disney+ zeigte „nicht verfügbar“')) },
+        { art: 'gemeldet', eintraege: [...schon.map((u) => eintrag(u, 'schon gemeldet')), ...gebiet.map((u) => eintrag(u, 'nicht in deinem Gebiet verfügbar'))] },
+      ],
+    }
   }
   /**
    * Zeigt die Seite Disney+' Hinweis „Dieser Inhalt ist zurzeit nicht in deinem Gebiet verfügbar."?
@@ -237,6 +250,7 @@
     if (offen) return `Anime-Kalender: ${offen} offen${ruhend ? ` · ${ruhend}` : ''}`
     return ruhend ? `Anime-Kalender: ${ruhend}` : 'Anime-Kalender ✓'
   }
+  globalThis.akDisneyEndeDaten = endeDaten
   /**
    * Rot ist der Endkasten nur bei einer Störung (Daniel, 13.12.2026). Eine Auskunft ist keine: „nicht verfügbar
    * (Startseite)“ heißt, Disney+ führt den Titel nicht (wie bei Netflix „nicht bei Netflix“); Gebiet-Meldungen,
@@ -265,7 +279,6 @@
     knopf.onclick = () => (umschalten(), neuZeichnen())
     kopf.appendChild(knopf)
   }
-  globalThis.akDisneyEndeText = endeText
   globalThis.akDisneyGebietGesperrt = gebietGesperrt
   if (typeof document === 'undefined' || typeof location === 'undefined') return
 

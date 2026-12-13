@@ -222,11 +222,15 @@ async function karteBeiOffenemDialog() {
 
 async function bauRaeumtSucheAb() {
   console.log('\nDer Bau hat die Suche abgeräumt: Titel und Folgenzahl kommen aus dem Merker')
-  const e = lade({ suche: {}, lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01MSMV5MA', 'B01HRLV328'], am: JETZT } } } })
+  /*
+    Der gemerkte Titel weicht vom Suchbegriff der Adresse ab („Fischen+Impossible“): sonst fiele ein Kopf ohne Merker
+    auf den Titel aus der Adresse zurück und sähe gleich aus (Mutant „R1 A4b“ überlebte so, PR 6778).
+  */
+  const e = lade({ suche: {}, lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible (gemerkt)', folgen: 1, eigen: ['B01MSMV5MA', 'B01HRLV328'], am: JETZT } } } })
   await warte(e)
   e.oeffnen()
   await warte(e)
-  pruefe('die Zeilen tragen den gemerkten Titel statt „Prime-Treffer“', e.dialogTexte().includes('Fischen Impossible · B01MSMV5MA') && !e.dialogTexte().some((x) => /Prime-Treffer/.test(x)), e.dialogTexte())
+  pruefe('die Zeilen tragen den gemerkten Titel statt „Prime-Treffer“ oder des Suchbegriffs', e.dialogTexte().includes('Fischen Impossible (gemerkt) · B01MSMV5MA') && !e.dialogTexte().some((x) => /Prime-Treffer/.test(x)), e.dialogTexte())
 }
 
 async function eineKarteGenuegt() {

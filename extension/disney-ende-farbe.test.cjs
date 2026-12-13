@@ -38,20 +38,23 @@ pruefe('Gebiet-Meldung kam nicht an: rot', rot(info([U('nicht in deinem Gebiet v
 pruefe('Kein Ergebnis nach 3 Minuten: rot', rot(info([U('kein Ergebnis nach 3 Minuten')])) === true)
 pruefe('Auskunft und Störung zusammen: rot', rot(info([U('nicht verfügbar (Startseite)'), U('Meldung kam nicht an')])) === true)
 
-/* Die echte zeigeEnde aus disney.js: welche Klasse bekommt der Kasten? */
+/*
+  Die echte zeigeEnde aus disney.js: seit dem gemeinsamen Endkasten (`durchgang-ende.js`, PR 6778) geht das Ende an
+  `akDurchgangEndeZeigen`; welche Farbstufe bekommt der Kasten?
+*/
+vm.runInContext(lies('durchgang-ende.js'), kontext)
 const quelle = lies('disney.js')
 const von = quelle.indexOf('    zeigeEnde: (info) =>')
 const bis = quelle.indexOf('\n  }\n', von)
 const aufrufe = []
-const seite = vm.createContext({
-  globalThis: kontext,
-  liste: {},
-  zeigePruefung: (text, o) => aufrufe.push(o),
-})
+const echt = kontext.akDurchgangEndeModell
+kontext.akDurchgangEndeZeigen = (box, daten) => aufrufe.push(echt(daten).stufe)
+const seite = vm.createContext({ globalThis: kontext, liste: {}, disneyKasten: () => ({}) })
 const aufruf = (i) => `AK.zeigeEnde(${JSON.stringify(i)})`
 vm.runInContext(`const AK = {\n${quelle.slice(von, bis)}\n}\n${aufruf(daniel)}\n${aufruf(info([U('Meldung kam nicht an')]))}`, seite)
-pruefe('zeigeEnde: Auskunft → Klasse „gut“', aufrufe[0]?.klasse === 'gut', aufrufe[0])
-pruefe('zeigeEnde: Störung → Klasse „schlecht“ (rot)', aufrufe[1]?.klasse === 'schlecht', aufrufe[1])
+pruefe('zeigeEnde: Auskunft → grün (Stufe „gut“)', aufrufe[0] === 'gut', aufrufe[0])
+pruefe('zeigeEnde: Störung → rot (Stufe „fehler“)', aufrufe[1] === 'fehler', aufrufe[1])
+pruefe('Farbe des Endkastens und akDisneyEndeRot sagen dasselbe', [daniel, info([U('Meldung kam nicht an')]), info([])].every((i) => (echt(kontext.akDisneyEndeDaten(i, String)).stufe === 'fehler') === rot(i)))
 
 console.log(fehler.length ? `\n${fehler.length} Prüfung(en) fehlgeschlagen.` : '\nAlle Prüfungen bestanden.')
 process.exit(fehler.length ? 1 : 0)

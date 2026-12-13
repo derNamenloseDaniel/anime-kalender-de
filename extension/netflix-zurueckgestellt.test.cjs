@@ -116,14 +116,14 @@ async function neustart() {
   const zweiter = await seite(c, { jetzt: JETZT + 3 * TAG })
   pruefe('neue Seite/neuer Lauf: Titel noch zurückgestellt (nach 3 Tagen, Frist 7)', zweiter.karte.has('70177034'))
   pruefe('… aber nicht in den Schlüsseln des Berichts (nur dieser Lauf)', [...zweiter.karte.keys()].length === 0)
-  pruefe('Endanzeige nennt die Zahl', zweiter.karte.zurueckText() === ' · davor schon zurückgestellt (andere Durchgänge): 1', zweiter.karte.zurueckText())
+  pruefe('Endanzeige nennt die Zahl', zweiter.karte.zurueckAnzahl() === 1, zweiter.karte.zurueckAnzahl())
 
   /* Ablauf wird sichtbar: spätestens nach der Frist ist der Titel wieder dran */
   const spaet = await seite(c, { jetzt: JETZT + 7 * TAG })
   pruefe('Nach Ablauf (7 Tage) ist der Titel wieder dran', !spaet.karte.has('70177034'))
   await ruhe()
   pruefe('… und der Eintrag ist aus dem Speicher entfernt', !stand(c)['70177034'], stand(c))
-  pruefe('… Endanzeige ohne Zahl', spaet.karte.zurueckText() === '')
+  pruefe('… Endanzeige ohne Zahl', spaet.karte.zurueckAnzahl() === 0)
 
 }
 
@@ -162,9 +162,9 @@ async function mitWartefunktion() {
 async function anzeige() {
   const a = speicherNeu(zurueckStart({ 1: { grund: 'x', bis: JETZT + TAG }, 2: { grund: 'x', bis: JETZT + TAG }, 3: { grund: 'x', bis: JETZT + TAG } }))
   const lauf = await seite(a, { nichtGelistet: ['3'] })
-  pruefe('Endanzeige zählt nur Titel der Prüfliste (3 gespeichert, einer nicht gelistet → 2)', lauf.karte.zurueckText() === ' · davor schon zurückgestellt (andere Durchgänge): 2', lauf.karte.zurueckText())
+  pruefe('Endanzeige zählt nur Titel der Prüfliste (3 gespeichert, einer nicht gelistet → 2)', lauf.karte.zurueckAnzahl() === 2, lauf.karte.zurueckAnzahl())
   lauf.karte.set('1', 'keine Folgenliste in 20 s')
-  pruefe('… und nicht doppelt, was dieser Lauf schon namentlich nennt (1 übersprungen → 1)', lauf.karte.zurueckText() === ' · davor schon zurückgestellt (andere Durchgänge): 1', lauf.karte.zurueckText())
+  pruefe('… und nicht doppelt, was dieser Lauf schon namentlich nennt (1 übersprungen → 1)', lauf.karte.zurueckAnzahl() === 1, lauf.karte.zurueckAnzahl())
   pruefe('Knopf ohne Auftrag: sind offene Titel zurückgestellt, sagt er das', lauf.karte.keinAuftrag().text === 'nichts offen · 2 zurückgestellt', lauf.karte.keinAuftrag())
   const leer = await seite(speicherNeu(), {})
   pruefe('… ohne zurückgestellte Titel bleibt der alte Text', leer.karte.keinAuftrag().text === 'nichts offen — Seite neu laden', leer.karte.keinAuftrag())
@@ -179,7 +179,7 @@ async function verdrahtung() {
   const melder = lies('melder.js')
   pruefe('melder.js legt die Merkliste mit der Fabrik an', /const selbstUebersprungen = akNetflixZurueckNeu\(/.test(melder))
   pruefe('… der Knopf nutzt keinAuftrag() statt festem Text', /selbstUebersprungen\.keinAuftrag\(\)/.test(melder) && /selbst\.textContent = hinweis\.text/.test(melder))
-  pruefe('… und hängt die Zahl an die Endanzeige', /selbstUebersprungen\.zurueckText\(\)/.test(melder))
+  pruefe('… und hängt die Zahl an die Endanzeige', /selbstUebersprungen\.zurueckAnzahl\(\)/.test(melder))
   const manifest = JSON.parse(lies('manifest.json'))
   const js = manifest.content_scripts.find((c) => c.js.includes('melder.js')).js
   pruefe('Manifest: netflix-zurueckgestellt.js lädt vor melder.js', js.includes('netflix-zurueckgestellt.js') && js.indexOf('netflix-zurueckgestellt.js') < js.indexOf('melder.js'))
@@ -208,7 +208,7 @@ async function laufUeberNeuladen() {
   const drei = await seiteMit()
   const ende = kontext.akNetflixEnde('kein offener Auftrag mehr', drei.karte, drei.fertige, 3, { 11: { staffeln: [{ offen: true }] } }, new Set())
   pruefe('nach zwei Neuladungen: gemessen 1 (nicht 0), zwei übersprungene Titel mit Grund', ende.zaehlung.gemessen === 1 && ende.zaehlung.uebersprungen === 2 && ende.uebersprungenText.includes("übersprungen: 2 (1× ") && !ende.rot, ende)
-  pruefe('die übersprungenen zählen nicht noch einmal als „zurückgestellt“', drei.karte.zurueckText() === '', drei.karte.zurueckText())
+  pruefe('die übersprungenen zählen nicht noch einmal als „zurückgestellt“', drei.karte.zurueckAnzahl() === 0, drei.karte.zurueckAnzahl())
   drei.karte.clear()
   drei.fertige.clear()
   const vier = await seiteMit()

@@ -74,20 +74,21 @@ for (const [text, erwartet] of datum) assert.equal(akNetflixDatumKurz(text), erw
 assert.equal(akNetflixDatumKurz('nichts'), null)
 assert.equal(akNetflixDatumKurz('3. Xyz'), null)
 
-/* --- Schlusszeile: Zähler „offen" und Grund --- */
-const zeileMit = (ende, zurueck = '') => {
-  const kinder = []
-  const el = { classList: { toggle() {} }, remove() {}, textContent: '', title: '' }
-  kontext.document = { createElement: () => el }
-  const zeile = { querySelector: () => null, appendChild: (k) => kinder.push(k) }
-  akNetflixEndeZeigen(() => zeile, ende, zurueck)
-  return el
-}
-const ende = (grund, uebersprungen, text = ' · übersprungen: 2 (A, B)') => ({ grund, zaehlung: { uebersprungen }, uebersprungenText: text, text: '' })
-assert.equal(zeileMit(ende('Netflix zeigte 3 Titel ohne Inhalt', 2)).textContent, 'Durchgang fertig · 5 offen (A, B)', 'Bremse-Titel plus Übersprungene')
-assert.equal(zeileMit(ende('Netflix zeigte 3 Titel ohne Inhalt', 0, '')).textContent, 'Durchgang fertig · 3 offen', 'nur Bremse-Titel')
-assert.equal(zeileMit(ende('kein offener Auftrag mehr', 2)).textContent, 'Durchgang fertig · 2 offen (A, B)', 'nur Übersprungene')
-assert.equal(zeileMit(ende('kein offener Auftrag mehr', 0, '')).textContent, 'Durchgang fertig', 'nichts offen')
-assert.equal(zeileMit(ende('abgebrochen', 2)).textContent, 'Durchgang abgebrochen · abgebrochen · übersprungen: 2 (A, B)', 'Abbruch ist nicht fertig')
+/* --- Schlussbericht (gemeinsamer Endkasten `durchgang-ende.js`): fertig oder abgebrochen, Bremse-Titel, Übersprungene --- */
+vm.runInContext(lies('durchgang-ende.js'), kontext)
+const GRUENDE = { 1: 'keine Folgenliste in 20 s', 2: 'Erinnern-Knopf mit Datum (19.11.)' }
+const endeVon = (grund, uebersprungen) => kontext.akNetflixEndeDaten({ grund, uebersprungen, zaehlung: { besucht: 4, gemessen: 1, wartend: 0, uebersprungen: uebersprungen.length } }, 0, (id) => ({ titel: `T${id}`, grund: GRUENDE[id] }))
+const stufe = (d) => kontext.akDurchgangEndeModell(d).stufe
+const bremseUndZwei = endeVon('Netflix zeigte 3 Titel ohne Inhalt', ['1', '2'])
+assert.equal(kontext.akDurchgangEndeText(bremseUndZwei), 'Durchgang fertig\n4 besucht · 1 gemessen · 0 warten auf Übernahme · 3 ohne Inhalt, bleiben offen\nübersprungen, bleiben offen (1):\n• T1 – keine Folgenliste in 20 s\nzurückgestellt (1):\n• T2 – Erinnern-Knopf mit Datum (19.11.)', 'Bremse-Titel als Zahl, Übersprungene und Erinnern-Knopf getrennt')
+assert.equal(stufe(bremseUndZwei), 'pruefen', 'Bremse-Titel und Übersprungene: gelb')
+assert.equal(stufe(endeVon('Netflix zeigte 3 Titel ohne Inhalt', [])), 'pruefen', 'nur Bremse-Titel: gelb')
+assert.equal(stufe(endeVon('kein offener Auftrag mehr', ['2'])), 'gut', 'nur Erinnern-Knopf (zurückgestellt): grün')
+assert.equal(stufe(endeVon('kein offener Auftrag mehr', [])), 'gut', 'nichts offen: grün')
+const abbruch = endeVon('abgebrochen', ['1'])
+assert.equal(abbruch.fertig, false, 'Abbruch ist nicht fertig')
+assert.equal(kontext.akDurchgangEndeText(abbruch).split('\n')[0], 'Durchgang abgebrochen · abgebrochen', 'Abbruch nennt den Grund im Kopf')
+assert.equal(stufe(endeVon('Schutz: zu viele Sprünge', [])), 'fehler', 'Abbruch durch Schutz: rot')
+assert.equal(typeof akNetflixEndeZeigen, 'function')
 
 console.log('netflix-durchgang-rest.test: ok (Knopf-Schreiber, Datum, Schlusszeile)')

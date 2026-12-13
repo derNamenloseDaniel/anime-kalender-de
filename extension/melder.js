@@ -2216,7 +2216,7 @@ let durchgangEnde = null
 const fertigeTitel = akNetflixFertigSet()
 
 function durchgangEndeZeigen() {
-  akNetflixEndeZeigen(() => netflixKasten().querySelector('.ak-z-melden'), durchgangEnde, selbstUebersprungen.zurueckText())
+  akNetflixEndeZeigen(netflixKasten, durchgangEnde, selbstUebersprungen.zurueckAnzahl(), (id) => ({ titel: offeneTitel[id]?.titel, grund: selbstUebersprungen.get(id) }))
 }
 
 function laufStarten() {

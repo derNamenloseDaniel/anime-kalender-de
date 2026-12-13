@@ -140,10 +140,16 @@ export function leseArgumente(argv) {
 
 export const ersteZeile = (e) => String(e.message).split('\n')[0]
 
+/** Echtes `gh`; nur der Prozess-Test setzt MERGER_LAUF_GH_SKRIPT und lässt stattdessen ein Node-Skript als Attrappe antworten. */
+const ausfuehren = (programm, args, optionen) => {
+  const attrappe = process.env.MERGER_LAUF_GH_SKRIPT
+  return attrappe ? execFileSync(process.execPath, [attrappe, ...args], optionen) : execFileSync(programm, args, optionen)
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const opt = leseArgumente(process.argv.slice(2))
-    const log = ladeLog(opt, (args) => ghMit(execFileSync, args), (pfad) => readFileSync(pfad, 'utf8'))
+    const log = ladeLog(opt, (args) => ghMit(ausfuehren, args), (pfad) => readFileSync(pfad, 'utf8'))
     console.log(formatiere(gruppiere(log), opt.pr))
   } catch (e) {
     console.error(`merger-lauf-je-pr: ${ersteZeile(e)}`)

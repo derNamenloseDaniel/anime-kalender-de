@@ -7,7 +7,8 @@
  * Die Präfixliste wird gegen die Quelle (tools/nacht-merger*.mjs) gehalten: ein neues Präfix dort ohne Eintrag macht den Test rot.
  */
 import { spawnSync } from 'node:child_process'
-import { readFileSync, readdirSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PRAEFIXE, ersteZeile, formatiere, ghMit, gruppiere, holeLog, ladeLog, leseArgumente, zerlegeZeile } from './merger-lauf-je-pr.mjs'
@@ -183,6 +184,36 @@ const eins = lauf('--datei', join(TOOLS, 'merger-lauf-je-pr-fixture.log'), '--pr
 pruefe('--pr zeigt nur einen PR', eins.stdout.split('\n').filter((z) => /^#\d+$/.test(z)), ['#6693'])
 const weg = lauf('--datei', join(TOOLS, 'gibt-es-nicht.log'))
 pruefe('fehlende Datei Exit 1', [weg.status, weg.stderr.startsWith('merger-lauf-je-pr: ENOENT')], [1, true])
+
+// 11. Prozess ohne --datei: das Skript fragt eine gh-Attrappe (Node-Skript, über MERGER_LAUF_GH_SKRIPT) per REST; sie antwortet nur auf die
+// genauen Abrufe (Laufliste, Jobliste MIT ?per_page=100, Job-Log), sonst Exit 1 mit den bekommenen Argumenten.
+const R = 'repos/derNamenloseDaniel/anime-kalender-de/actions'
+const werk = mkdtempSync(join(tmpdir(), 'merger-lauf-je-pr-'))
+try {
+  const attrappe = join(werk, 'gh-attrappe.mjs')
+  writeFileSync(attrappe, `import { readFileSync } from 'node:fs'
+const antworten = {
+  ${JSON.stringify(`api ${R}/workflows/nacht-merger.yml/runs?status=completed&per_page=1`)}: '{"workflow_runs":[{"id":815}]}',
+  ${JSON.stringify(`api ${R}/runs/815/jobs?per_page=100`)}: '{"jobs":[{"id":99}]}',
+  ${JSON.stringify(`api ${R}/runs/42/jobs?per_page=100`)}: '{"jobs":[{"id":99}]}',
+  ${JSON.stringify(`api ${R}/jobs/99/logs`)}: readFileSync(${JSON.stringify(join(TOOLS, 'merger-lauf-je-pr-fixture.log'))}, 'utf8'),
+}
+const frage = process.argv.slice(2).join(' ')
+if (frage in antworten) process.stdout.write(antworten[frage])
+else { process.stderr.write('Attrappe: unerwartet ' + frage + '\\n'); process.exit(1) }
+`)
+  const mitGh = (...args) => spawnSync(process.execPath, [SKRIPT, ...args], { env: { ...env, MERGER_LAUF_GH_SKRIPT: attrappe }, encoding: 'utf8', timeout: 60_000, windowsHide: true })
+  const ohneId = mitGh()
+  pruefe('REST ohne ID: Exit 0', [ohneId.status, ohneId.stderr], [0, ''])
+  pruefe('REST ohne ID: Schlusszeile', ohneId.stdout.trimEnd().split('\n').pop(), '17 PRs: 10 ÜBERSPRUNGEN, 3 NACHGEZOGEN, 4 GEMERGT')
+  pruefe('REST ohne ID: Urteil #6693', ohneId.stdout.includes('#6693\n  ZEIT #6693') && ohneId.stdout.includes('  Urteil: NACHGEZOGEN\n\n#6695'), true)
+  const mitId = mitGh('42', '--pr', '6693')
+  pruefe('REST mit ID und --pr', [mitId.status, mitId.stdout.split('\n').filter((z) => /^#\d+$/.test(z))], [0, ['#6693']])
+  const falsch = mitGh('43')
+  pruefe('REST: unbekannter Abruf gibt Exit 1 und Fehlerzeile', [falsch.status, falsch.stderr.startsWith('merger-lauf-je-pr: Command failed')], [1, true])
+} finally {
+  rmSync(werk, { recursive: true, force: true })
+}
 
 if (fehler > 0) {
   console.error(`${fehler} von ${anzahl} Prüfungen rot`)

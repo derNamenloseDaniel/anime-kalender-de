@@ -1,8 +1,8 @@
 {
-  "scrapedAt": "2026-12-13T21:01:39.084Z",
+  "scrapedAt": "2026-12-13T23:01:35.076Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "schon in einem Rubrik-Feed gelesen": 4,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 19,
@@ -5254,10 +5254,6 @@
         "kino"
       ],
       "dates": [
-        {
-          "iso": "2026-12-13",
-          "context": "ume: Pretty Derby – Beginning of a New Era« läuft exklusiv am 12. und 13. Dezember 2026 im Rahmen […] Der Beitrag »Umamusume: Pretty Derby"
-        },
         {
           "month": "2026-12",
           "context": "auf der großen Leinwand zu sehen sein. Wir fassen zusammen. Kinostart im Dezember 2026 Der Fortsetzungsfilm mit dem Titel »Umamusume: Pretty"

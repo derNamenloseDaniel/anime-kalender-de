@@ -9,6 +9,7 @@
  */
 import type { Release, StreamLink, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
+import { erschieneneFuerFolgenliste } from '../web/src/components/detail/antwort-regeln.ts'
 import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
 import { titelMitTerminBereichen } from '../web/src/components/detail/stream-bereiche.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
@@ -66,6 +67,8 @@ pruefe('Zähler 12 von 12', gesehen.antwort.raus === 12 && gesehen.antwort.gesam
 console.log('\n16:00 Berlin, Folge 12 fällig, verlässlicher Termin (die letzten 3 Folgen pünktlich): Kopf, Zähler und Pille zählen sie')
 const faellig = panel('2026-12-13T15:00:00Z')
 pruefe('Kopf nennt Folge 12 als fällig („seit 15:30 Uhr“)', faellig.antwort.art === 'laeuft' && faellig.antwort.faellig === true, faellig.antwort.art)
+/* Die Folgenliste liest dieselbe Zahl (`erschieneneFuerFolgenliste`): Folge 12 steht dort wie im Zähler und im Kopf (der sie schon behauptet) als erschienen. */
+pruefe('Folgenliste führt bis Folge 12', erschieneneFuerFolgenliste(faellig.antwort as never) === 12, erschieneneFuerFolgenliste(faellig.antwort as never))
 /* Mit „≈“: Folge 12 ist erwartet, nicht belegt (wie nach 25 h ohne Sichtung); die Pille nennt sie, markiert aber die Annahme. */
 pruefe('Zähler 12 und Pille „≈ Fg. 1–12“', faellig.antwort.raus === 12 && faellig.pille === '≈ Fg. 1–12', [faellig.antwort.raus, faellig.pille])
 

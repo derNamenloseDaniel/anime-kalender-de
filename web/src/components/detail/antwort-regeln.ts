@@ -46,6 +46,7 @@ export function zaehleErschienenJeAnbieter(events: ReleaseEvent[], jetzt: Date =
  * erscheint heute"). TV-Sichtungen tragen unsere Zählung, keine belegte Nummer — sie entscheiden nichts.
  */
 export function ohneSchonErschienene(offen: ReleaseEvent[], alle: ReleaseEvent[], jetzt: Date = new Date()): ReleaseEvent[] {
+  /* Bleibt bei `istErschienen`: Die „nächste Folge“ im Kopf ist die fällige (13.12.2026), nicht die übernächste; nur Zähler, Pille und Folgenliste zählen sie mit (`zaehltAlsDa`). */
   const da = new Set(alle.filter((e) => anzeigeFolge(e) && istErschienen(e, jetzt)).map((e) => e.episode))
   return offen.filter((e) => !anzeigeFolge(e) || !da.has(e.episode))
 }
@@ -85,6 +86,7 @@ export function deutscherWochentaktLaeuft(events: ReleaseEvent[], jetzt: Date = 
     if (e.releaseType !== 'weekly' || e.platform === 'tv' || e.platform === 'disc') continue
     jeRelease.set(e.releaseSlug, [...(jeRelease.get(e.releaseSlug) ?? []), e])
   }
+  /* Bleibt bei `istErschienen`: Die Frage „läuft der Wochentakt?“ hängt nicht an der fälligen Folge (13.12.2026). */
   return [...jeRelease.values()].some((l) => l.some((e) => istErschienen(e, jetzt)) && l.some((e) => !istErschienen(e, jetzt)))
 }
 

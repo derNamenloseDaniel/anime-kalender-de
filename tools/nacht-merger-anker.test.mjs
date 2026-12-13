@@ -5,6 +5,7 @@
 import { echteWelt } from './nacht-merger-welt.mjs'
 import { ankerRotAmTestMerge, blobKennung, lokalLesen, unionStand } from './nacht-merger-anker.mjs'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { unionPfade } from './union-pfade.mjs'
@@ -299,7 +300,7 @@ const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWE
 // --- Kaltstart (N-331): Listen mit gleicher Blob-Kennung kommen von der Platte, nur der Rest über die Schnittstelle ----------
 pruefe('blobKennung: Werte von git hash-object („hallo“, leer, Umlaute zählen als Bytes)', blobKennung('hallo\n') === '4cf5aa5f9a644263dbe3d6e78bcbef45487a802c' && blobKennung('') === 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391' && blobKennung('Grüße\n') === '05bb5b40eaf6cd35f14fb829a0a85d61c8875418')
 {
-  const wurzel = mkdtempSync(join(fileURLToPath(new URL('..', import.meta.url)), 'n331-test-'))
+  const wurzel = mkdtempSync(join(tmpdir(), 'n331-test-'))
   try {
     mkdirSync(join(wurzel, 'tools/mutationen'), { recursive: true })
     writeFileSync(join(wurzel, 'tools/mutationen/x.json'), LISTEN['tools/mutationen/x.json'])
@@ -318,6 +319,24 @@ pruefe('blobKennung: Werte von git hash-object („hallo“, leer, Umlaute zähl
     const rMit = ankerRotAmTestMerge(mit.gh, 'o/r', pr, new Map(), lokal)
     pruefe('Kaltstart: ohne Platte drei Blob-Abrufe, mit Platte einer (nur y.json, dessen Stand abweicht)', zaehle(ohne.aufrufe, /git\/blobs\//) === 3 && zaehle(mit.aufrufe, /git\/blobs\//) === 1, `${zaehle(ohne.aufrufe, /git\/blobs\//)} / ${zaehle(mit.aufrufe, /git\/blobs\//)}`)
     pruefe('Kaltstart: gleiches Ergebnis mit und ohne Platte, y.json zählt mit dem Stand der Schnittstelle (Anker „verschwunden“ tot), nicht mit dem der Platte', JSON.stringify(rMit) === JSON.stringify(rOhne) && rMit.fehler.length === 1 && rMit.fehler[0].includes('y.json') && rMit.fehler[0].includes('nicht gefunden'), JSON.stringify(rMit))
+    // Lesefehler außer „fehlt“ (N-340): ein Verzeichnis statt der Datei (EISDIR) = null, Warnung auf stderr, der Blob kommt über die Schnittstelle; „fehlt“ warnt nicht
+    const warnungen = []
+    const warnAlt = console.warn
+    console.warn = (...a) => warnungen.push(a.join(' '))
+    try {
+      pruefe('lokalLesen: Datei fehlt (ENOENT) = null ohne Warnung', lokalLesen('tools/mutationen/fehlt.json', k, f) === null && warnungen.length === 0, warnungen.join(' | '))
+      mkdirSync(join(wurzel, 'tools/mutationen/verz.json'))
+      pruefe('lokalLesen: Verzeichnis statt Datei (EISDIR) = null mit einer Warnung, die Pfad und Fehlercode nennt', lokalLesen('tools/mutationen/verz.json', k, f) === null && warnungen.length === 1 && warnungen[0].includes('verz.json') && warnungen[0].includes('EISDIR'), warnungen.join(' | '))
+      warnungen.length = 0
+      rmSync(join(wurzel, 'tools/mutationen/y.json'))
+      mkdirSync(join(wurzel, 'tools/mutationen/y.json'))
+      const kaputt = ghAttrappe({ echt: true })
+      const rKaputt = ankerRotAmTestMerge(kaputt.gh, 'o/r', pr, new Map(), lokal)
+      pruefe('Lesefehler der Platte: y.json (Verzeichnis) geht über die Schnittstelle (ein Blob-Abruf), eine Warnung, derselbe Befund wie ohne Platte', zaehle(kaputt.aufrufe, /git\/blobs\//) === 1 && warnungen.length === 1 && warnungen[0].includes('y.json') && JSON.stringify(rKaputt) === JSON.stringify(rOhne), `${zaehle(kaputt.aufrufe, /git\/blobs\//)} / ${warnungen.join(' | ')}`)
+    } finally {
+      console.warn = warnAlt
+    }
+    rmSync(join(wurzel, 'tools/mutationen/y.json'), { recursive: true })
     const alles = ghAttrappe({ echt: true })
     writeFileSync(join(wurzel, 'tools/mutationen/y.json'), LISTEN['tools/mutationen/y.json'])
     const rAlles = ankerRotAmTestMerge(alles.gh, 'o/r', pr, new Map(), lokal)

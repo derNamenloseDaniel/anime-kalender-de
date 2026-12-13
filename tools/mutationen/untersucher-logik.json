@@ -1,0 +1,678 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "protokollZeilen: Farbcodes bleiben stehen",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(ANSI, '')",
+        "ersetze": "",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "protokollZeilen: Zeilenkopf bleibt stehen",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "z.replace(KOPF, '')",
+        "ersetze": "z",
+        "zeile": 21
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: Zusicherung nur mit ✖ (✗ fehlt)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "[✖✗]\\s/.test(z))",
+        "ersetze": "[✖]\\s/.test(z))",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: Zusicherung ohne Einrückung gilt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "/^\\s+[✖✗]\\s/",
+        "ersetze": "/^\\s*[✖✗]\\s/",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: Zusicherung wird nie zurückgegeben",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (zusicherung) return zusicherung",
+        "ersetze": "if (false) return zusicherung",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: FEHLER: auch mitten in der Zeile",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "/^FEHLER:/.test(z)",
+        "ersetze": "/FEHLER:/.test(z)",
+        "zeile": 28
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: FEHLER-Zeile wird nie zurückgegeben",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (fehler) return fehler",
+        "ersetze": "if (false) return fehler",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: erster ##[error] auch wenn allgemein",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "!ALLGEMEIN[0].test(e.m)",
+        "ersetze": "true",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: ohne Anker trotzdem weiter (Absturz statt leer)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (!anker) return ''",
+        "ersetze": "if (false) return ''",
+        "zeile": 32
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: Zusicherungsmeldung gilt als Ursache",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (!ALLGEMEIN[1].test(anker.m)) return anker.m",
+        "ersetze": "if (true) return anker.m",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: Rückwärtslauf stoppt vor Index 0",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "i >= 0 &&",
+        "ersetze": "i > 0 &&",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: ⚠-Block ohne [pipeline]-Kopf",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "/^\\[pipeline\\] ⚠/.test(zeilen[i])",
+        "ersetze": "/⚠/.test(zeilen[i])",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "ursachenZeile: ⚠-Block springt zwei Zeilen",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "i--) kopf",
+        "ersetze": "i -= 2) kopf",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "lesbar: [pipeline]-Kopf bleibt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(/^\\[pipeline\\]\\s*/, '')",
+        "ersetze": "",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "lesbar: Marker ✖/✗/⚠ bleibt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(/^\\s*[✖✗⚠]\\s*/, '')",
+        "ersetze": "",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "lesbar: Fundliste bleibt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(/\\s+—\\s+gefunden:.*$/, '')",
+        "ersetze": "",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "lesbar: Leerraum nicht zusammengezogen",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(/\\s+/g, ' ')",
+        "ersetze": "",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "lesbar: kein trim",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "    .trim()",
+        "ersetze": "",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "normalisiere: Zahlen bleiben",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(/\\d+/g, 'N')",
+        "ersetze": "",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "normalisiere: jede Ziffer einzeln ersetzt",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".replace(/\\d+/g, 'N')",
+        "ersetze": ".replace(/\\d/g, 'N')",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "schluesselAusProtokoll: leere Ursache liefert trotzdem Schlüssel",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "if (!text) return null",
+        "ersetze": "if (false) return null",
+        "zeile": 56
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "schluesselAusProtokoll: Schlüssel 9 statt 10 Zeichen",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": ".slice(0, 10)",
+        "ersetze": ".slice(0, 9)",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "schluesselAusProtokoll: Hash über die lesbare Zeile statt den normalisierten Text",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "createHash('sha1').update(text)",
+        "ersetze": "createHash('sha1').update(lesbar(zeile))",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "offenesIssue: Treffer ohne Marker (Marker wird nicht geprüft)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "(i.body ?? '').includes(marker)",
+        "ersetze": "true",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "offenesIssue: größte statt kleinste Nummer",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "Math.min(...treffer)",
+        "ersetze": "Math.max(...treffer)",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "offenesIssue: ohne Treffer die erste Zahl statt null",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "treffer.length ? Math.min(...treffer) : null",
+        "ersetze": "Math.min(...treffer)",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "laufNummern: Mindestlänge 11 statt 10",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "\\d{10,12}",
+        "ersetze": "\\d{11,12}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "laufNummern: Höchstlänge 11 statt 12",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "\\d{10,12}",
+        "ersetze": "\\d{10,11}",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-vorab.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "laufNummern: Dubletten bleiben",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "[...new Set(texte.join('\\n').match(/\\b\\d{10,12}\\b/g) ?? [])]",
+        "ersetze": "(texte.join('\\n').match(/\\b\\d{10,12}\\b/g) ?? [])",
+        "zeile": 71
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "PR_FRIST_MS: 5 statt 6 Stunden",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "6 * 3600 * 1000",
+        "ersetze": "5 * 3600 * 1000",
+        "zeile": 78
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "betrifft: #N ohne Ziffern-Abgrenzung (#5001 trifft #500)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "(?!\\\\d)",
+        "ersetze": "",
+        "zeile": 81
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "betrifft: Titel oder Text genügt für den Treffer nicht mehr (nur Titel)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "const t = `${p.title}\\n${p.body ?? ''}`",
+        "ersetze": "const t = `${p.title}`",
+        "zeile": 82
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "betrifft: Lauf-Nummer allein genügt nicht (nur #N)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "nr.test(t) || laeufe.some((l) => t.includes(l))",
+        "ersetze": "nr.test(t)",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "betrifft: #N allein genügt nicht (nur Lauf)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "nr.test(t) || laeufe.some((l) => t.includes(l))",
+        "ersetze": "laeufe.some((l) => t.includes(l))",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "betrifft: beides nötig statt eines von beiden",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "nr.test(t) || laeufe.some",
+        "ersetze": "nr.test(t) && laeufe.some",
+        "zeile": 83
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "liegtLange: genau PR_FRIST_MS zählt schon als lange",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "> PR_FRIST_MS",
+        "ersetze": ">= PR_FRIST_MS",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "liegtLange: Frist vergleicht umgekehrt (jünger als Frist)",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "> PR_FRIST_MS",
+        "ersetze": "< PR_FRIST_MS",
+        "zeile": 86
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "offenePrs: auch liegengebliebene PRs halten zurück",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "betrifft(p, issueNr, laeufe) && !liegtLange(p, jetzt)",
+        "ersetze": "betrifft(p, issueNr, laeufe)",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "offenePrs: Bezug zum Issue nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "betrifft(p, issueNr, laeufe) && !liegtLange(p, jetzt)",
+        "ersetze": "!liegtLange(p, jetzt)",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "offenePrs: Bezug oder frisch statt beides",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "betrifft(p, issueNr, laeufe) && !liegtLange",
+        "ersetze": "betrifft(p, issueNr, laeufe) || !liegtLange",
+        "zeile": 90
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-schluessel.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "liegengebliebenePrs: auch frische PRs",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "betrifft(p, issueNr, laeufe) && liegtLange(p, jetzt)",
+        "ersetze": "betrifft(p, issueNr, laeufe)",
+        "zeile": 95
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "liegengebliebenePrs: Bezug zum Issue nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "betrifft(p, issueNr, laeufe) && liegtLange(p, jetzt)",
+        "ersetze": "liegtLange(p, jetzt)",
+        "zeile": 95
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  },
+  {
+    "name": "liegengebliebenePrs: Bezug oder lange statt beides",
+    "aenderungen": [
+      {
+        "datei": "tools/untersucher-logik.mjs",
+        "suche": "betrifft(p, issueNr, laeufe) && liegtLange",
+        "ersetze": "betrifft(p, issueNr, laeufe) || liegtLange",
+        "zeile": 95
+      }
+    ],
+    "tests": [
+      "node tools/untersucher-frist.test.mjs",
+      "node tools/untersucher-logik.test.mjs"
+    ]
+  }
+]

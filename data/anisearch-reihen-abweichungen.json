@@ -2,18 +2,18 @@
   "stand": "2026-12-13",
   "deckung": {
     "titel": 20749,
-    "mitSeite": 16360,
-    "ohneSeite": 17,
+    "mitSeite": 16369,
+    "ohneSeite": 8,
     "ohneAnisearchKennung": 3100,
     "ohneReferenz": 1272,
-    "seitenImArchiv": 17567,
-    "kanten": 18623
+    "seitenImArchiv": 17576,
+    "kanten": 18627
   },
   "gesamt": {
-    "titel": 16360,
-    "gleich": 13995,
-    "fehlen": 948,
-    "zusaetzlich": 1300,
+    "titel": 16369,
+    "gleich": 14002,
+    "fehlen": 949,
+    "zusaetzlich": 1301,
     "gemischt": 117
   },
   "hauptbestand": {
@@ -24,22 +24,22 @@
     "gemischt": 16
   },
   "haelfteA": {
-    "titel": 7454,
-    "gleich": 6335,
+    "titel": 7456,
+    "gleich": 6336,
     "fehlen": 314,
-    "zusaetzlich": 695,
+    "zusaetzlich": 696,
     "gemischt": 110
   },
   "haelfteB": {
-    "titel": 8906,
-    "gleich": 7660,
-    "fehlen": 634,
+    "titel": 8913,
+    "gleich": 7666,
+    "fehlen": 635,
     "zusaetzlich": 605,
     "gemischt": 7
   },
   "cluster": {
-    "einzel": 5774,
-    "gleich": 2443,
+    "einzel": 5778,
+    "gleich": 2444,
     "zerlegt": 103,
     "verschmilzt": 104,
     "gemischt": 10
@@ -212,7 +212,7 @@
       {
         "id": 966,
         "name": "Crayon Shin-chan",
-        "titel": 45,
+        "titel": 46,
         "referenz": 2,
         "anisearch": 1
       },

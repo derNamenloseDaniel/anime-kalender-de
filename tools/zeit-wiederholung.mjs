@@ -25,3 +25,23 @@ export function ersterGelungener(messe, gelingt, versuche = VERSUCHE, pauseMs = 
   }
   return { gelungen: false, ergebnis: alle[alle.length - 1], alle }
 }
+
+/** Asynchrone Pause (Läufe im Browser warten auf Zusagen, kein Blockieren des Prozesses). */
+export function schlafeAsync(ms) {
+  return new Promise((fertig) => setTimeout(fertig, ms))
+}
+
+/**
+ * Wie `ersterGelungener`, aber `messe(nr)` und `schlafe(ms)` dürfen Zusagen (Promises) liefern. Statt `gelingt` urteilt `fehler(ergebnis)`:
+ * eine Fehlerliste, leer = gelungen. Pause nur nach Misserfolg, vor dem nächsten Versuch.
+ */
+export async function ersterGelungenerAsync(messe, fehler, versuche = VERSUCHE, pauseMs = 0, schlafe = schlafeAsync) {
+  const alle = []
+  for (let nr = 0; nr < versuche; nr++) {
+    if (nr > 0 && pauseMs > 0) await schlafe(pauseMs)
+    const ergebnis = await messe(nr)
+    alle.push(ergebnis)
+    if (fehler(ergebnis).length === 0) return { gelungen: true, ergebnis, alle }
+  }
+  return { gelungen: false, ergebnis: alle[alle.length - 1], alle }
+}

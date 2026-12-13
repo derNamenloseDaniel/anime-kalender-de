@@ -4,7 +4,7 @@
  * in allen Versuchen = nicht gelungen mit allen Versuchen im Ergebnis; knapp darunter/darüber je ein Fall (100 besteht, 101 nicht).
  */
 import assert from 'node:assert/strict'
-import { ersterGelungener, VERSUCHE } from './zeit-wiederholung.mjs'
+import { ersterGelungener, ersterGelungenerAsync, VERSUCHE } from './zeit-wiederholung.mjs'
 
 const GRENZE = 100
 const ok = (ms) => ms <= GRENZE
@@ -54,4 +54,33 @@ f = folge([200, 200, 200, 200, 99])
 r = ersterGelungener(f.messe, ok, 5)
 assert.deepEqual([r.gelungen, f.aufrufe], [true, 5])
 
-console.log('zeit-wiederholung.test: ok (Normalfall, Rauschen 1x/2x, +30 % rot, Grenze 100/101, Versuchszahl)')
+// Asynchrone Fassung: `fehler(ergebnis)` ist die Fehlerliste, leer = gelungen; messe darf ein Promise liefern.
+const fehlerGrenze = (ms) => (ms <= GRENZE ? [] : [`${ms} ms über ${GRENZE}`])
+const folgeAsync = (werte) => {
+  const f = { aufrufe: 0, messe: async (nr) => (f.aufrufe++, werte[nr] ?? werte[werte.length - 1]) }
+  return f
+}
+
+// Erfolg im 1. Versuch: keine Wiederholung.
+let fa = folgeAsync([90])
+let ra = await ersterGelungenerAsync(fa.messe, fehlerGrenze)
+assert.deepEqual([ra.gelungen, ra.ergebnis, fa.aufrufe, ra.alle], [true, 90, 1, [90]])
+
+// Erfolg im 2. Versuch (Rauschen 101, dann 90).
+fa = folgeAsync([101, 90])
+ra = await ersterGelungenerAsync(fa.messe, fehlerGrenze)
+assert.deepEqual([ra.gelungen, ra.ergebnis, fa.aufrufe, ra.alle], [true, 90, 2, [101, 90]])
+
+// Alle scheitern: nicht gelungen, letzter Versuch als Ergebnis, alle Versuche gemessen.
+fa = folgeAsync([140, 117, 121])
+ra = await ersterGelungenerAsync(fa.messe, fehlerGrenze)
+assert.deepEqual([ra.gelungen, ra.ergebnis, fa.aufrufe, ra.alle], [false, 121, 3, [140, 117, 121]])
+
+// Grenze: 100 besteht, 101 in allen Versuchen nicht; Versuchszahl ist ein Parameter.
+assert.equal((await ersterGelungenerAsync(folgeAsync([100]).messe, fehlerGrenze)).gelungen, true)
+assert.equal((await ersterGelungenerAsync(folgeAsync([101]).messe, fehlerGrenze)).gelungen, false)
+fa = folgeAsync([101, 90])
+assert.equal((await ersterGelungenerAsync(fa.messe, fehlerGrenze, 1)).gelungen, false)
+assert.equal(fa.aufrufe, 1)
+
+console.log('zeit-wiederholung.test: ok (Normalfall, Rauschen 1x/2x, +30 % rot, Grenze 100/101, Versuchszahl, asynchrone Fassung)')

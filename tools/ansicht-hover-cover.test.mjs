@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 import { sperreNetz } from './netz-sperre.mjs'
-import { VERSUCHE } from './zeit-wiederholung.mjs'
+import { VERSUCHE, ersterGelungenerAsync } from './zeit-wiederholung.mjs'
 import { VERGLEICHS_WORKER, bereinigteDauer, messeVorschau, hoverCoverAbweichungen } from './ansicht-hover-cover.mjs'
 
 const FRIST = 150
@@ -45,18 +45,9 @@ assert.equal(urteil({ nach: 90, verspaetung: 0 }).length, 1, 'zu früh bleibt ro
 /**
  * Zeitbedingungen aller Messfälle (Lehre N-330): Jede Messung läuft im echten Browser einer ausgelasteten Kette; eine Lastspitze streckt Dauer
  * und Verspätung und kippt eine Grenze (Lauf 48857487247). Deshalb gilt je Fall der erste Versuch, in dem ALLE Zeitbedingungen
- * halten (bis zu VERSUCHE Versuche, Block wie `ersterGelungener` aus zeit-wiederholung.mjs, dort nur synchron); Grenzen unverändert. Eine echte
+ * halten (bis zu VERSUCHE Versuche, `ersterGelungenerAsync` aus zeit-wiederholung.mjs); Grenzen unverändert. Eine echte
  * Verschlechterung reißt die Grenze in jedem Versuch: die Zusicherung danach meldet die Fehlerliste des letzten Versuchs und bleibt rot.
  */
-async function ersterGelungenerAsync(messe, fehler, versuche = VERSUCHE) {
-  const alle = []
-  for (let nr = 0; nr < versuche; nr++) {
-    const ergebnis = await messe(nr)
-    alle.push(ergebnis)
-    if (fehler(ergebnis).length === 0) break
-  }
-  return { ergebnis: alle[alle.length - 1], alle }
-}
 /** Fehlerliste aus Paaren [Bedingung gilt, Text]. */
 const verletzt = (...paare) => paare.filter(([gilt]) => !gilt).map(([, text]) => text)
 /** Misst bis zu VERSUCHE-mal und verlangt am Ende, dass der gewählte Versuch keine Bedingung verletzt. */

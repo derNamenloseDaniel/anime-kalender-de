@@ -188,6 +188,14 @@ export function attrappeUhr() {
   }
 }
 
+/** Lässt `useZeitscheibe` den Faden per Microtask statt per echtem `setTimeout(0)` abgeben, damit `await act(async () => {})` die Rechnung abdeckt; gibt die Rücknahme zurück. */
+export function zeitscheibeSofort(): () => void {
+  const g = globalThis as { scheduler?: unknown }
+  const alt = g.scheduler
+  g.scheduler = { yield: () => Promise.resolve() }
+  return () => void (g.scheduler = alt)
+}
+
 /** Lässt `import './x.css'` wirkungslos zu (der Browser-Bündler lädt Stil, ein Test braucht ihn nicht); vor dem Import der Komponente aufrufen. */
 export function ignoriereCss(): void {
   registerHooks({

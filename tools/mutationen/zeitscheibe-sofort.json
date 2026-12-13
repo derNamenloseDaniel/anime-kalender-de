@@ -1,0 +1,47 @@
+[
+  {
+    "name": "tools/mini-dom.ts:195 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mini-dom.ts",
+        "suche": "g.scheduler = { yield: () => Promise.resolve() }",
+        "ersetze": "{ if (false) g.scheduler = { yield: () => Promise.resolve() } }",
+        "zeile": 195
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-suchhinweis-lauf.ts",
+      "npx tsx tools/zeitscheibe-sofort.test.ts"
+    ]
+  },
+  {
+    "name": "tools/mini-dom.ts:195 Objekt-Eigenschaft entfernt yield",
+    "aenderungen": [
+      {
+        "datei": "tools/mini-dom.ts",
+        "suche": "yield: () => Promise.resolve()",
+        "ersetze": "...{}",
+        "zeile": 195
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-suchhinweis-lauf.ts",
+      "npx tsx tools/zeitscheibe-sofort.test.ts"
+    ]
+  },
+  {
+    "name": "tools/mini-dom.ts:196 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "tools/mini-dom.ts",
+        "suche": "return () => void (g.scheduler = alt)",
+        "ersetze": "{ if (false) return () => void (g.scheduler = alt) }",
+        "zeile": 196
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-suchhinweis-lauf.ts",
+      "npx tsx tools/zeitscheibe-sofort.test.ts"
+    ]
+  }
+]

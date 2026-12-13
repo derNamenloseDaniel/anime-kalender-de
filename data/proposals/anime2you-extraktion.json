@@ -3416,6 +3416,10 @@
       "vorschlaege": 0,
       "grund": "Schuhkollektion, kein Termin, keine Preisaktion"
     },
+    "1083850": {
+      "am": "2026-12-13",
+      "vorschlaege": 1
+    },
     "1083956": {
       "am": "2026-12-11",
       "vorschlaege": 0,
@@ -3486,6 +3490,11 @@
       "am": "2026-12-12",
       "vorschlaege": 6
     },
+    "1084384": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1084412": {
       "am": "2026-12-12",
       "vorschlaege": 0,
@@ -3524,6 +3533,20 @@
       "am": "2026-12-13",
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin"
+    },
+    "1084778": {
+      "am": "2026-12-13",
+      "vorschlaege": 1
+    },
+    "1084782": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "grund": "Hintergrund zum Opening-Song, kein neuer DE-Termin"
+    },
+    "1084815": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -26604,6 +26627,27 @@
       "artikelId": "1082881",
       "artikel": "»Petals of Reincarnation« erscheint als Blu-ray-Komplettbox",
       "quelle": "https://www.anime2you.de/news/1082881/petals-of-reincarnation-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-13",
+      "gelesenAm": "2026-12-13"
+    },
+    {
+      "titel": "Neon Genesis Evangelion",
+      "zitat": "Die 26-teilige Original-Serie »Neon Genesis Evangelion« lief erstmals von Oktober 1995 bis März 1996 im japanischen Fernsehen und kam hierzulande durch LEONINE Anime auf Blu-ray in den Handel. Eine neue Komplettbox erscheint im Februar 2027.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "LEONINE Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Nur Monat genannt, kein genauer Tag für die Komplettbox.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1083850",
+      "artikel": "Limitierte »Evangelion«-Armbanduhr von SEIKO angekündigt",
+      "quelle": "https://www.anime2you.de/news/1083850/neue-limitierte-evangelion-seiko-armbanduhr/",
       "veroeffentlicht": "2026-12-13",
       "gelesenAm": "2026-12-13"
     }

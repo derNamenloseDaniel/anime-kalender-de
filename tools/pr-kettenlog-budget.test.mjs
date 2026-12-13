@@ -35,8 +35,8 @@ gleich('Auflage-Quelle steht über den Job-Abschnitten', d.uebersicht.indexOf(HI
 gleich('ohne Warnstufe keine Auflage-Quelle', baueDateien({ kopf: SHA, lauf, jobs: [job('PR-Aussehen', MESS)] }).uebersicht.includes('AUFLAGE-QUELLE'), false)
 gleich('Job-Name mit Steuerzeichen bleibt einzeilig', baueDateien({ kopf: SHA, lauf, jobs: [job('A\nB', WARN)] }).uebersicht.includes('„A B“'), true)
 
-// Prüfer-Regel (PR 3014) nennt die Zeile, auf die der Hinweis verweist
-const pruefer = readFileSync(new URL('../.claude/agents/pruefer.md', import.meta.url), 'utf8')
+// Prüfer-Regel (PR 3014, seit 13.12.2026 im Blatt pruefer-klassen-1) nennt die Zeile, auf die der Hinweis verweist
+const pruefer = readFileSync(new URL('../.claude/baum/pruefen/pruefer/pruefer-klassen-1.md', import.meta.url), 'utf8')
 const regel = pruefer.split('\n').find((z) => z.includes('Start-Budget-Warnung')) ?? ''
 gleich('pruefer.md: Regelzeile nennt Zeile, Bedingung und Auflage', ['start-budget: nur noch', '`web/src`', 'Startdaten', 'ist das Auflage'].map((s) => regel.includes(s)), [true, true, true, true])
 

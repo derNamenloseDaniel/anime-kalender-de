@@ -3,8 +3,8 @@
 import { kennzahlText, kugelFarbe, naechsteAufgabe } from './ziele-ordner'
 import type { ZielPlan } from './ziele-ordner'
 
-// Standard: alles zu, nur „Jetzt“ und „Kalender heute“ offen; ein Eintrag in der Liste kehrt den Standard um.
-const STANDARD_OFFEN = ['jetzt', 'kalender']
+// Standard: alles zu, nur „Jetzt“, „Berichte“ und „Kalender heute“ offen; ein Eintrag in der Liste kehrt den Standard um.
+const STANDARD_OFFEN = ['jetzt', 'berichte', 'kalender']
 
 export const bereichsKennung = (id: string): string => `bereich:${id}`
 
@@ -20,7 +20,8 @@ export function bereichsKopf(ui: any, id: string, offen: boolean, onPress: () =>
   return <Button key={bereichsKennung(id)} plain dimColor={gedimmt} onPress={onPress} label={label} />
 }
 
-// Zwei Zeilen je Ziel: „● Name  Kennzahl“ (Name öffnet plan.md), darunter „↳ Aufgabe“ (öffnet ihre .md).
+// Je Ziel: „● Name  Kennzahl“ (Name öffnet plan.md), darunter immer „zuletzt: …“, „aktiv: …“ nur bei aktiver Arbeit
+// (Daniel, 13.12.2026), dann „↳ Aufgabe“ (öffnet ihre .md).
 function zielZeilen(ui: any, z: ZielPlan, oeffne: (pfad: string) => void) {
   const { Box, Button, Text } = ui
   const farbe = kugelFarbe(z)
@@ -35,6 +36,8 @@ function zielZeilen(ui: any, z: ZielPlan, oeffne: (pfad: string) => void) {
         <Button key={`ziel:${z.name}`} plain label={` ${z.name}`} onPress={() => oeffne(z.plan)} />
         <Text dimColor>{`  ${kennzahlText(z)}`}</Text>
       </Box>
+      <Text dimColor>{`  zuletzt: ${z.zuletzt ?? '—'}`}</Text>
+      {z.aktiv ? <Text color="success">{`  aktiv: ${z.aktiv.datum} ${z.aktiv.thema}`}</Text> : null}
       {a ? <Button key={`aufgabe:${z.name}`} plain dimColor={!datei} label={`↳ ${a.titel}`} onPress={() => datei && oeffne(datei)} /> : null}
     </Box>
   )

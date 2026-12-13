@@ -1057,7 +1057,7 @@ function beschriftung(spuren) {
      * Statusanzeige rührte sich nicht („ich reporte, reloade, steht weiterhin
      * 10").
      */
-    if (totGilt(gemeinteReihe())) {
+    if (keineFolgeVorhanden() && totGilt(gemeinteReihe())) {
       return { text: 'Als nicht abrufbar gemeldet ✓', klasse: 'ak-nein', aktiv: false }
     }
     /* Mit Termin „ab <Termin> melden“, ohne Termin „Zurückstellen“ bzw. der Stand der Zurückstellung (`netflix-erinnern.js`). */
@@ -1157,14 +1157,14 @@ function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
   }
 }
 
-/** Was nach einer angekommenen Meldung hier gilt: erledigt, Staffeln, Knopf. */
-function meldungVermerken({ spuren, ohneFolge, deutsch }) {
+/** Was nach einer angekommenen Meldung hier gilt: erledigt, Staffeln, Knopf. `reihe`: die Kennung beim Abschicken, nicht die der Seite von jetzt (Banana Fish, 13.12.2026). */
+function meldungVermerken({ spuren, ohneFolge, deutsch, reihe = gemeinteReihe() }) {
   gemeldet.add(stand.reihe)
   /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
-  frischGemeldetNetflix.add(String(gemeinteReihe()))
+  frischGemeldetNetflix.add(String(reihe))
   void standHolen()
   if (stand.folgeNr) {
-    meldungenMerken(gemeinteReihe(), [
+    meldungenMerken(reihe, [
       {
         nummer: stand.folgeNr,
         staffel: stand.staffel,
@@ -1184,14 +1184,13 @@ function meldungVermerken({ spuren, ohneFolge, deutsch }) {
    * unverändert weiß (22.08.2026). Vermerkt wird jetzt dasselbe wie beim
    * Tot-Knopf der Liste: Der Verweis führt zu nichts Abspielbarem.
    */
-  if (ohneFolge) void merkeTot(gemeinteReihe())
-  else void merkeErledigt(gemeinteReihe(), stand.staffel, stand.folgeNr)
+  if (ohneFolge) void merkeTot(reihe)
+  else void merkeErledigt(reihe, stand.staffel, stand.folgeNr)
   // Was Netflix über seine Staffeln sagt, gilt ab sofort — nicht erst nach
   // dem nächsten Datenlauf.
   // Unter **unserer** Kennung ablegen, nicht unter Netflix'. Sonst sucht die
   // Liste vergeblich: Bei „Ranma1/2" nennt der Player eine andere, und die
   // Kürzel blieben in unserer Zählung stehen (2e01 statt 2e13).
-  const reihe = gemeinteReihe()
   if (stand.staffeln?.length && reihe) {
     anbieterStaffeln[String(reihe)] = stand.staffeln
     void speicherSchreiben({ anbieterStaffeln })
@@ -1218,6 +1217,7 @@ function meldungVermerken({ spuren, ohneFolge, deutsch }) {
 async function melden({ automatisch = false } = {}) {
   const spuren = stand.spuren
   const ohneFolge = !spuren && keineFolgeVorhanden()
+  const reihe = gemeinteReihe() // vor jedem Warten: Vermerke tragen die Kennung des Urteils
   const seitenKarte = titelBindung.karte()
   if (!stand.reihe || !seitenKarte) return zeigeErgebnis('Kein Titel erkannt — Titelseite öffnen', false)
   if (!spuren && !ohneFolge) return zeigeErgebnis('Erst auf Abspielen klicken', false)
@@ -1240,7 +1240,7 @@ async function melden({ automatisch = false } = {}) {
       gesendet.delete(schluessel())
       return zeigeErgebnis(daten.error ?? `Fehler ${antwort.status}`, false)
     }
-    meldungVermerken({ spuren, ohneFolge, deutsch })
+    meldungVermerken({ spuren, ohneFolge, deutsch, reihe })
   } catch (err) {
     gesendet.delete(schluessel())
     zeigeErgebnis(`Nicht erreichbar: ${err.message}`, false)
@@ -1877,9 +1877,9 @@ async function merkeErledigt(id, staffel, folge) {
   }
   const schluessel = String(id)
   const kuerzel = folgenKuerzel(staffel, folge)
-  const bisher = erledigt[schluessel] ?? []
-  if (bisher.includes(kuerzel)) return
-  erledigt[schluessel] = [...bisher, kuerzel]
+  const bisher = (erledigt[schluessel] ?? []).filter((k) => k !== 'tot') // wer eine Folge meldet, nimmt einen alten „tot“-Vermerk zurück
+  if (bisher.includes(kuerzel) && !erledigt[schluessel].includes('tot')) return
+  erledigt[schluessel] = bisher.includes(kuerzel) ? bisher : [...bisher, kuerzel]
   try {
     await speicherSchreiben({ erledigt })
   } catch {
@@ -1966,8 +1966,8 @@ function offeneTitelZahl() {
   return Object.entries(offeneTitel).filter(([id]) => !selbstUebersprungen.nichtOffen(id)).length
 }
 
-/** Ein Tot-Vermerk sperrt Knöpfe nur, solange der Bestand den Titel nicht offen führt (`fertig()`: Stand, sonst der Vermerk selbst). */
-const totGilt = (id) => istErledigt(id, 'tot') && fertig(id, offeneTitel[String(id)])
+/** Ein Tot-Vermerk sperrt Knöpfe nur, solange der Bestand den Titel nicht offen führt (`fertig()`: Stand, sonst der Vermerk selbst) und keine Folge gemeldet ist (dann ist er abspielbar, der Vermerk veraltet). */
+const totGilt = (id) => istErledigt(id, 'tot') && !MELDUNGEN.get(String(id))?.jeNummer.size && !MELDUNGEN.get(String(id))?.jeFolge.size && fertig(id, offeneTitel[String(id)])
 
 function fertig(id, eintrag) {
   /*
@@ -2216,7 +2216,7 @@ let durchgangEnde = null
 const fertigeTitel = akNetflixFertigSet()
 
 function durchgangEndeZeigen() {
-  akNetflixEndeZeigen(() => netflixKasten().querySelector('.ak-z-melden'), durchgangEnde, selbstUebersprungen.zurueckText())
+  akNetflixEndeZeigen(netflixKasten, durchgangEnde, selbstUebersprungen.zurueckAnzahl(), (id) => ({ titel: offeneTitel[id]?.titel, grund: selbstUebersprungen.get(id) }))
 }
 
 function laufStarten() {

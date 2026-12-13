@@ -3775,8 +3775,7 @@
           {
            "tagName": "BUTTON",
            "className": "ak-tot",
-           "disabled": true,
-           "textContent": "nichts da ✓",
+           "textContent": "nichts da?",
            "title": "Dort ist nichts abzuspielen — Adresse leitet um, keine Folgen, oder Netflix meldet einen Fehler"
           }
          ]
@@ -5137,31 +5136,43 @@
     ]
    },
    {
-    "ziel": "ak-tot|nichts da ✓",
+    "ziel": "ak-tot|nichts da?",
     "erst": [
-     "nichts da ✓",
-     true,
-     [],
-     {}
+     "wirklich?",
+     false,
+     [
+      "ak-frage"
+     ],
+     {
+      "sicher": "ja"
+     }
     ],
     "zweit": [
      "nichts da ✓",
      true,
      [],
-     {}
+     {
+      "sicher": "ja"
+     }
     ],
-    "fristen": [],
+    "fristen": [
+     4000
+    ],
     "frist": [
-     "nichts da ✓",
+     "nichts da?",
      true,
      [],
-     {}
+     {
+      "sicher": ""
+     }
     ],
     "dritt": [
-     "nichts da ✓",
+     "nichts da?",
      true,
      [],
-     {}
+     {
+      "sicher": ""
+     }
     ]
    },
    {
@@ -5377,6 +5388,11 @@
     "adresse": "https://newsletter.animekalender.workers.dev/pruefung",
     "methode": "POST",
     "body": "{\"plattform\":\"netflix\",\"url\":\"https://www.netflix.com/title/70302573\",\"titelId\":9002,\"staffel\":2,\"sprachen\":[],\"vorhanden\":\"nein\",\"art\":\"gemessen\",\"seitenAdresse\":\"https://www.netflix.com/title/81186100\",\"titel\":\"Sword Art Online\",\"notiz\":\"Netflix führt Staffel 2 nicht — die Reihe läuft dort, diese Staffel nicht. Aus der Prüfliste je Staffel gemeldet.\"}"
+   },
+   {
+    "adresse": "https://newsletter.animekalender.workers.dev/pruefung",
+    "methode": "POST",
+    "body": "{\"plattform\":\"netflix\",\"url\":\"https://www.netflix.com/title/70302573\",\"titelId\":null,\"sprachen\":[],\"vorhanden\":\"nein\",\"art\":\"gemessen\",\"seitenAdresse\":\"https://www.netflix.com/title/81186100\",\"titel\":\"Sword Art Online\",\"notiz\":\"Aus der Übersicht als toter Verweis gemeldet — leitet auf die Startseite um\"}"
    }
   ],
   "speicher": {

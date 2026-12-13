@@ -35,9 +35,9 @@ for (const w of WURZELN) {
       .split('\n')
       .forEach((zeile, i) => {
         if (/^\s*(\/\/|\*|\/\*|#)/.test(zeile)) return // Kommentare nennen Dateien, ohne sie zu lesen
-        for (const m of zeile.matchAll(/data\/cache\/([\w.-]+)(.?)/g)) {
-          // Datei (mit Endung) oder Ordner, der vor einem Anführungszeichen endet
-          if (!/\.\w+$/.test(m[1]) && !/['"`]/.test(m[2])) continue
+        for (const m of zeile.matchAll(/data\/cache\/([\w.-]+)(\/\$\{|.?)/g)) {
+          // Datei (mit Endung) oder Ordner, der vor einem Anführungszeichen endet oder dem ein Vorlagen-Name folgt (`ordner/${name}`)
+          if (!/\.\w+$/.test(m[1]) && !/['"`]/.test(m[2]) && m[2] !== '/${') continue
           gefunden.set(m[1], [...(gefunden.get(m[1]) ?? []), `${rel}:${i + 1}`])
         }
       })

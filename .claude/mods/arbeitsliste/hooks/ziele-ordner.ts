@@ -1,8 +1,11 @@
 // Ziele-Kasten (Daniel, 20.11.2026): je Ziel ein Ordner `ziele/<n>-<slug>/` mit `plan.md`; Status der Aufgaben nur dort.
 // plan.md: `# <Name> — Gesamtplan`, optional `**Kennzahl:** <Wert> — …`, Abschnitte `## Aufgaben` und `## Meilensteine`
 // (beide mit `- [status] …`, deshalb nach Abschnitt geparst).
-import type { ZielPlan, ZielAufgabe } from '../types'
-export type { ZielPlan, ZielAufgabe }
+// Zeilen „zuletzt“/„aktiv“ und Kugelfarbe je Ziel (Daniel, 13.12.2026): ziel-status.ts.
+import type { ZielPlan, ZielAufgabe, ZielAktiv } from '../types'
+import { zielZustand } from './ziel-status'
+import type { ZielPr } from './ziel-status'
+export type { ZielPlan, ZielAufgabe, ZielAktiv }
 
 const AUFGABE = /^- \[(aktiv|bald|geplant|erledigt)\]\s+(.+?)(?:\s+—\s+(.*))?$/
 const MEILENSTEIN = /^- \[(erreicht|in Arbeit|offen)\]/
@@ -16,7 +19,7 @@ function aufgabe(m: RegExpExecArray, ordner: string): ZielAufgabe {
 }
 
 export function leseZielPlan(text: string, ordner: string): ZielPlan {
-  const z: ZielPlan = { name: '', kennzahl: null, erreicht: 0, gesamt: 0, aufgaben: [], plan: `${ordner}/plan.md` }
+  const z: ZielPlan = { name: '', kennzahl: null, erreicht: 0, gesamt: 0, aufgaben: [], plan: `${ordner}/plan.md`, zuletzt: null, aktiv: null, status: 'grau' }
   let abschnitt = ''
   for (const zeile of text.split(/\r?\n/)) {
     if (zeile.startsWith('# ') && !z.name) z.name = zeile.slice(2).split(' — ')[0]!.trim()
@@ -40,8 +43,9 @@ const erste = (z: ZielPlan, status: ZielAufgabe['status']) => z.aufgaben.find(a 
 // Knopf unter dem Ziel: erste aktive, sonst erste baldige, sonst erste geplante Aufgabe.
 export const naechsteAufgabe = (z: ZielPlan): ZielAufgabe | null => erste(z, 'aktiv') ?? erste(z, 'bald') ?? erste(z, 'geplant') ?? null
 
-// Kugel: grün bei aktiver Aufgabe, gelb bei baldiger, sonst grau (null = dimColor).
-export const kugelFarbe = (z: ZielPlan): 'success' | 'warning' | null => (erste(z, 'aktiv') ? 'success' : erste(z, 'bald') ? 'warning' : null)
+// Kugel nach Status (ziel-status.ts): grün aktiv, gelb geplant, rot über 24 h nichts, grau unbekannt (null = dimColor).
+const FARBE = { aktiv: 'success', geplant: 'warning', rot: 'error', grau: null } as const
+export const kugelFarbe = (z: ZielPlan): 'success' | 'warning' | 'error' | null => FARBE[z.status]
 
 // Nie ein Prozentwert aus Meilensteinen: Daniel las 33 % als Datenabdeckung (20.11.2026).
 export const kennzahlText = (z: ZielPlan): string => z.kennzahl ?? `${z.erreicht} von ${z.gesamt} Meilensteinen`
@@ -49,13 +53,17 @@ export const kennzahlText = (z: ZielPlan): string => z.kennzahl ?? `${z.erreicht
 type Dateien = { list: (p: string) => Promise<{ name: string; kind: string }[]>; read: (p: string) => Promise<string> }
 
 // Ordner nach Namen sortiert; ein Ordner ohne lesbares plan.md wird übersprungen, ein fehlender Zielordner ergibt keine Ziele.
-export async function ladeZiele(d: Dateien, wurzel: string): Promise<ZielPlan[]> {
+// `kontext` (stand.md, PRs mit Ziel-Tag, Uhrzeit) füllt zuletzt, aktiv und Status; ohne ihn bleibt alles grau.
+export async function ladeZiele(d: Dateien, wurzel: string, kontext?: { stand: string; prs: ZielPr[] | null; jetzt: number }): Promise<ZielPlan[]> {
   const eintraege = await d.list(wurzel).catch(() => [])
   const ordner = eintraege.filter(e => e.kind === 'dir').map(e => e.name).sort()
   const plaene = await Promise.all(
     ordner.map(n =>
       d.read(`${wurzel}/${n}/plan.md`).then(
-        t => leseZielPlan(t, `${wurzel}/${n}`),
+        t => {
+          const plan = leseZielPlan(t, `${wurzel}/${n}`)
+          return kontext ? { ...plan, ...zielZustand(n, kontext) } : plan
+        },
         () => null,
       ),
     ),

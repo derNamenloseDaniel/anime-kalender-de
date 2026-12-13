@@ -2209,6 +2209,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         */
         zugang: k.getAttribute('data-card-entitlement') ?? '',
         url: k.querySelector('a[href*="/gp/video/detail/"]')?.getAttribute('href') ?? null,
+        /* „2021 · 2 Staffeln": Die Reihenkarte führt weitere Staffeln im Wähler (`beurteileTreffer`, 13.12.2026). */
+        staffeln: Number(/(\d+)[\s ]*(?:Staffeln|Seasons)\b/.exec(k.textContent ?? '')?.[1]) || null,
       })),
       /*
         **Eine Suche ohne jede Karte, die das selbst sagt, ist gelesen.**
@@ -2832,7 +2834,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Die Marke wird eingesammelt, nicht neu gebaut: Wo sie im Kasten schon steht,
    * wandert sie hierher; sonst bleibt die linke Seite leer.
    */
-  function kastenAuswahl(beschriftung, kennung, angehakt, beimSprung = null) {
+  function kastenAuswahl(beschriftung, kennung, angehakt) {
     const zeile = document.createElement('label')
     zeile.className = 'ak-such-auswahl'
     const box = document.createElement('input')
@@ -2840,28 +2842,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     box.checked = angehakt !== false
     box.dataset.kennung = kennung ?? ''
     zeile.append(box, document.createTextNode(' ' + (kennung ? `${beschriftung} (${kennung})` : beschriftung)))
-    /*
-      **Der Sprung sitzt an der Zeile, nicht als eigener Knopf darunter.**
-
-      Vorher stand unter der Auswahl noch „Zum Anime springen (B0BYY9NN5D)" und
-      „Stattdessen: Kauf/Abo · … (B0B8TN9LSJ)" — dieselben zwei Kennungen ein
-      zweites Mal.
-    */
-    if (kennung) {
-      const sprung = document.createElement('a')
-      sprung.className = 'ak-such-sprung'
-      sprung.href = `https://www.amazon.de/gp/video/detail/${kennung}`
-      /* Als Knopf, nicht als Zeichen — ein ↗ am Zeilenende übersieht man. */
-      sprung.textContent = 'öffnen'
-      sprung.title = `${kennung} öffnen`
-      sprung.addEventListener('click', (e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        if (typeof beimSprung === 'function') beimSprung(kennung)
-        location.href = sprung.href
-      })
-      zeile.appendChild(sprung)
-    }
     if (kennung) {
       zeile.addEventListener('mouseenter', () => {
         const karte = karteZu(kennung)
@@ -3185,7 +3165,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
             kastenKnopf(
               `Zur Reihe springen: ${reihenTreffer.titel}`,
               () => {
-                location.href = ohneParameter(reihenTreffer.url)
+                location.href = globalThis.akPrimeUebersicht(ohneParameter(reihenTreffer.url))
               },
               kennungAus(reihenTreffer.url),
             ),
@@ -3197,7 +3177,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
               `Als Sammelfassung öffnen: ${befund.treffer[0].titel}`,
               () => {
                 const ziel = ohneParameter(befund.treffer[0].url)
-                if (ziel) location.href = ziel
+                if (ziel) location.href = globalThis.akPrimeUebersicht(ziel)
               },
               kennungAus(befund.treffer[0].url),
             ),
@@ -3219,7 +3199,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (z.gemeldet) zeile.classList.add('ak-abgehakt')
     const verweis = document.createElement('a')
     verweis.className = 'ak-titel'
-    verweis.href = `https://www.amazon.de/gp/video/detail/${z.kennung}`
+    verweis.href = globalThis.akPrimeUebersicht(`https://www.amazon.de/gp/video/detail/${z.kennung}`)
     verweis.textContent = `${z.titel} · ${z.kennung}`
     verweis.addEventListener('click', () => suchauftragMerken({ ...auswahlKopf(z.suchUrl), suchUrl: z.suchUrl, zielAsin: z.kennung }))
     zeile.appendChild(verweis)
@@ -3557,21 +3537,16 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       nennt beide Jahre.
     */
     const jahrZeilen = []
-    if (Number.isFinite(auftrag.jahr)) {
+    /* Seite der Reihe, falsche Staffel: Der Staffel-Hinweis sagt alles, ihr Jahr ist das einer anderen Staffel (13.12.2026). */
+    if (Number.isFinite(auftrag.jahr) && !staffelAbweichung(auftrag).falsch) {
       /*
-        Das Jahr steht schon da: Der Mitleser liest `releaseYear` aus dem
-        Hydration-Block und schickt es als `seite.jahr` mit. Kein zweiter Parse,
-        keine neue Messung — genau die Sorte Arbeit, die heute schon einmal einen
-        Rechner lahmgelegt hat.
-      */
-      /*
-        In try, nicht mit `?.`: Ist der Name im Geltungsbereich gar nicht
-        angelegt, wirft auch die optionale Kette — dieselbe tote Zone, die heute
-        schon `knopf` betroffen hat.
+        `seite.jahr` ist `releaseYear` des Hydration-Blocks (Mitleser, kein zweiter Parse); es gilt nur für die Staffel
+        dieses Blocks (`akPrimeSeitenJahrGilt`). In try, nicht mit `?.`: Auch die optionale Kette wirft in der toten Zone.
       */
       let seitenJahr = null
       try {
-        seitenJahr = Number.isFinite(gesehen?.seite?.jahr) ? gesehen.seite.jahr : null
+        const gilt = globalThis.akPrimeSeitenJahrGilt?.(gesehen?.seite, asin(), staffelNummer()) !== false
+        if (gilt && Number.isFinite(gesehen?.seite?.jahr)) seitenJahr = gesehen.seite.jahr
       } catch {
         seitenJahr = null
       }
@@ -3676,7 +3651,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       } catch {
         /* Ohne Merker geht es über die Erwartung — nur langsamer. */
       }
-      location.href = `https://www.amazon.de/gp/video/detail/${k}`
+      location.href = globalThis.akPrimeUebersicht(`https://www.amazon.de/gp/video/detail/${k}`)
     })
   }
   /** Der „Nicht bei Prime“-Knopf, solange unter der Suchadresse noch nichts gemeldet ist. */
@@ -4981,7 +4956,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     dialog.appendChild(kasten)
 
     const { suche, umschalter } = listenKopfBauen(kasten)
-    listenZeilen().durchgangEndeZeile(kasten)
 
     const inhalt = document.createElement('div')
     inhalt.className = 'ak-liste'
@@ -6482,6 +6456,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       aniSearchVerweisTakt(kasten)
       fussMitteTakt(kasten)
       meldeZeileTakt(kasten)
+      listenZeilen().durchgangEndeZeigen(kasten)
     } catch {
       /* Ohne Kasten bleibt er, wo er ist. */
     }
@@ -7632,7 +7607,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     globalThis.akPrimeTitelErgebnis(lauf, f.kennung, Boolean(daten.ok && daten.gesendet), liste[lauf.titel]?.url, frischGemeldet)
     if (/kein Token/.test(String(daten.grund ?? ''))) return primeLaufBeenden(lauf, 'kein Token in den Optionen')
     if (!lauf.planBekannt) {
-      const { eintraege: staffeln, verloren } = globalThis.akPrimePlanEintraege(daten.staffeln, [f.kennung, daten.hier], lauf.plan)
+      const { eintraege, verloren } = globalThis.akPrimePlanEintraege(daten.staffeln, [f.kennung, daten.hier], lauf.plan)
+      const staffeln = globalThis.akPrimeStaffelBinden(lauf.suche, f.kennung, daten.staffeln, eintraege, { auswahlKopf, erwartungZu, auswahlSpeichern, staffelImTitel })
       for (const s of staffeln) lauf.staffelNr[s.eintrag] = s.nummer
       lauf.plan.push(...staffeln.map((s) => s.eintrag))
       lauf.planBekannt = true

@@ -81,7 +81,7 @@ const aufrufe = (w, art) => w.log.filter((e) => e[0] === art)
 const standard = (extra = {}) => welt({ zweige: { 'fix/foo': SHA_A }, dateien: { 'prtext/foo': { 'pr.md': PR_MD, 'bericht.md': BERICHT } }, ...extra })
 
 // --- reine Funktionen --------------------------------------------------------------------------------------------------
-gleich('Titel und Zweigzeile', liesPrText('<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText'), { titel: 'A: b', zweig: 'feat/x', text: '<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText' })
+gleich('Titel und Zweigzeile', liesPrText('<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText'), { titel: 'A: b', zweig: 'feat/x', ziel: null, text: '<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText' })
 gleich('ohne Titel', liesPrText('Text').titel, null)
 gleich('Kandidaten ohne Suffix', codeZweigKandidaten('foo'), ['fix/foo'])
 gleich('Kandidaten -r1', codeZweigKandidaten('foo-r1'), ['fix/foo-r1', 'fix/foo'])
@@ -102,7 +102,7 @@ pruefe('hatNachtrag: Kopf nur mitten im Kommentar zählt nicht', !hatNachtrag([`
   pruefe('neuer PR: Text = pr.md bytegleich samt $(…) und Backticks, Endzeile angehängt', a.text === `${PR_MD.replace(/\s+$/, '')}\n\n${ENDZEILE}\n`, JSON.stringify(a.text))
   const [[, nr, text]] = aufrufe(w, 'kommentar')
   pruefe('neuer PR: Bericht als Nachtrag an PR 77', nr === 77 && text === `## Nachtrag (Cloud-Bericht, Kopf aaaaaaa)\n\n${BERICHT.trimEnd()}\n`, text)
-  gleich('neuer PR: Label stufe-1 angelegt und gesetzt', [aufrufe(w, 'labelAnlegen'), aufrufe(w, 'labelSetzen')], [[['labelAnlegen', 'stufe-1']], [['labelSetzen', 77, 'stufe-1']]])
+  gleich('neuer PR: Label stufe-1 und ziel-fehlerfrei (Kategorie fix) angelegt und gesetzt', [aufrufe(w, 'labelAnlegen'), aufrufe(w, 'labelSetzen')], [[['labelAnlegen', 'stufe-1'], ['labelAnlegen', 'ziel-fehlerfrei']], [['labelSetzen', 77, 'stufe-1'], ['labelSetzen', 77, 'ziel-fehlerfrei']]])
 }
 {
   const w = standard({ dateien: { 'prtext/foo': { 'pr.md': `${PR_MD}\n${ENDZEILE}\n`, 'bericht.md': BERICHT } } })
@@ -173,6 +173,13 @@ exit2('Zeile zweig: ohne Zweig', welt({ zweige: { 'fix/foo': SHA_A }, dateien: {
 for (const z of ['main', 'prtext/anderer', 'daten/x', 'a..b', 'x y', 'x;rm']) {
   exit2(`Zeile zweig: ${z} abgewiesen`, welt({ zweige: { [z]: SHA_A, 'fix/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: ${z} -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /unzulässigen Zweig/)
 }
+exit2('Zeile ziel: unbekannt', standard({ dateien: { 'prtext/foo': { 'pr.md': `<!-- ziel: schnell -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /Zeile ziel: in pr\.md: „schnell“ unbekannt/)
+{
+  // Zeile ziel: überschreibt den Vorsatz (fix → fehlerfrei); schnell-live hat keinen eigenen Vorsatz
+  const w = standard({ dateien: { 'prtext/foo': { 'pr.md': `<!-- ziel: schnell-live -->\n${PR_MD}`, 'bericht.md': BERICHT } } })
+  lauf(['prtext/foo'], w)
+  gleich('Zeile ziel: schnell-live gesetzt', aufrufe(w, 'labelSetzen').map((e) => e[2]), ['stufe-1', 'ziel-schnell-live'])
+}
 // Kategorien (10.12.2026): jede Bauer-Kategorie gilt, Automatik und Fremdes nicht; ohne Zeile bleibt der Standard fix/<auftrag> gültig (oben)
 for (const k of Object.keys(BAUER_KATEGORIEN)) {
   const w = welt({ zweige: { [`${k}/x`]: SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- titel: ${k}: x -->\n<!-- zweig: ${k}/x -->\nText\n`, 'bericht.md': BERICHT } } })
@@ -203,7 +210,7 @@ gleich('Zeile ohne Bericht', abgabe('prtext/foo', standard({ dateien: { 'prtext/
 {
   const w = standard({ stufe: 2 })
   lauf(['prtext/foo'], w)
-  gleich('Stufe 2: Label stufe-2', aufrufe(w, 'labelSetzen'), [['labelSetzen', 77, 'stufe-2']])
+  gleich('Stufe 2: Label stufe-2', aufrufe(w, 'labelSetzen'), [['labelSetzen', 77, 'stufe-2'], ['labelSetzen', 77, 'ziel-fehlerfrei']])
 }
 
 // --- doppelter Push ---------------------------------------------------------------------------------------------------

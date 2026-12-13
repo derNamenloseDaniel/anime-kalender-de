@@ -100,7 +100,7 @@ pruefe('Seite: die Pille zeigt 2 offen und 6 zurückgestellt', knopf.textContent
     durchgangKnopf: (_, offen) => (dialogSeite.knopfOffen = offen),
   })
   vm.runInContext(
-    `let dialog = null\nlet zeigeErledigte = false\n${zurueckBisZeile}\n${quelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n` +
+    `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\n${zurueckBisZeile}\n${quelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n` +
       'globalThis.kopfzeile = dialogOeffnen()',
     dialogSeite,
   )

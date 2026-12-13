@@ -109,6 +109,8 @@ const suchliste = { [SUCHE]: { titel: 'Black Butler', folgen: 24 }, [SUCHE2]: { 
 
 /* Die Zeilen der Prüfliste. */
 {
+  /* Lädt im Manifest vor amazon.js: die Zeile öffnet die Übersicht, nicht den Player (F177). */
+  new Function(readFileSync(__dirname + '/prime-titelseite.js', 'utf8'))()
   const bau = new Function(
     'umwelt',
     [
@@ -135,7 +137,7 @@ const suchliste = { [SUCHE]: { titel: 'Black Butler', folgen: 24 }, [SUCHE2]: { 
   pruefe('Überschrift mit offenen und erledigten Karten', trenner?.textContent === 'Gewählte Treffer: 2 offen, 1 erledigt', trenner?.textContent)
   pruefe('je gewählte Karte eine Zeile, offene zuerst', rest.length === 3 && rest.map((r) => r.kinder[0].textContent).join() === 'Black Butler · B0BUTLER002,Black Butler · B0BUTLER003,Black Butler · B0BUTLER001', rest.map((r) => r.kinder[0].textContent))
   pruefe('die erledigte Zeile ist ausgeblendet (ak-abgehakt), die offenen nicht', rest[2].classList.gesetzt.includes('ak-abgehakt') && !rest[0].classList.gesetzt.includes('ak-abgehakt'), rest.map((r) => r.classList.gesetzt))
-  pruefe('der Verweis führt auf die Titelseite der Karte', rest[0].kinder[0].href === 'https://www.amazon.de/gp/video/detail/B0BUTLER002', rest[0].kinder[0].href)
+  pruefe('der Verweis führt auf die Titelseite der Karte, in der Übersicht (autoplay=0, F177)', rest[0].kinder[0].href === 'https://www.amazon.de/gp/video/detail/B0BUTLER002?autoplay=0', rest[0].kinder[0].href)
   rest[0].kinder[0].click()
   pruefe('der Klick legt den Auftrag ab: Suchadresse, Titel und Kennung der Karte', gemerkt.length === 1 && gemerkt[0].suchUrl === SUCHE && gemerkt[0].zielAsin === 'B0BUTLER002' && gemerkt[0].titel === 'Black Butler', gemerkt)
   const leer = element()

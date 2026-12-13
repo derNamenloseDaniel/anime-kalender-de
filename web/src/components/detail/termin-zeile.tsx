@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { anbieterName, PLATFORMS, type Release } from '@shared/types.ts'
 import { formatDate } from '@shared/time.ts'
 import { mediumAus } from '@shared/disc-medium.ts'
-import { expandEvents, istErschienen, merkbareTermine } from '@shared/logic.ts'
+import { expandEvents, zaehltAlsDa, merkbareTermine } from '@shared/logic.ts'
 import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import type { tvAngabe } from '../../lib/tv-angabe.ts'
@@ -146,7 +146,7 @@ function fortschrittVon(release: Release, t: Translate): string {
   const events = expandEvents(release)
   const spanne = erschieneneSpanne(events)
   if (spanne) return t('detail.folgenBereich', { bereich: spanne })
-  const raus = events.filter((e) => istErschienen(e)).length
+  const raus = events.filter((e) => zaehltAlsDa(e)).length
   return raus > 0 ? t('detail.folgenFortschritt', { raus }) : ''
 }
 

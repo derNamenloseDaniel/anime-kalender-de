@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Anime-Kalender: Synchro melden",
   "description": "Meldet bei Netflix, Amazon, Disney+ und ADN die Tonspuren der Titel, deren deutsche Synchro im Anime-Kalender noch offen ist. Bei allen anderen Seiten bleibt sie still.",
-  "version": "4.32.268",
+  "version": "4.32.269",
   "permissions": [
     "storage"
   ],
@@ -60,6 +60,7 @@
         "kontext.js",
         "tageslimit.js",
         "box.js",
+        "durchgang-ende.js",
         "titel-bindung.js",
         "offene-netflix.js",
         "pruefstand-zeit.js",
@@ -130,6 +131,7 @@
         "kontext.js",
         "tageslimit.js",
         "box.js",
+        "durchgang-ende.js",
         "titel-bindung.js",
         "melde-sperre.js",
         "offene-amazon.js",
@@ -147,6 +149,7 @@
         "prime-meldung-koerper.js",
         "prime-seitentitel.js",
         "prime-titel-abgleich.js",
+        "prime-staffel-treffer.js",
         "prime-listen-zeilen.js",
         "prime-briefkasten.js",
         "prime-seiten-lage.js",
@@ -177,6 +180,7 @@
         "kontext.js",
         "tageslimit.js",
         "box.js",
+        "durchgang-ende.js",
         "titel-bindung.js",
         "melde-sperre.js",
         "offene-disney.js",
@@ -191,6 +195,7 @@
         "disney-weg.js",
         "disney-offene-staffel.js",
         "disney-durchgang.js",
+        "disney-zurueck-melden.js",
         "disney.js"
       ],
       "css": [

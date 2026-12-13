@@ -1,5 +1,7 @@
 export type ZielAufgabe = { status: 'aktiv' | 'bald' | 'geplant' | 'erledigt'; titel: string; datei: string | null }
-export type ZielPlan = { name: string; kennzahl: string | null; erreicht: number; gesamt: number; aufgaben: ZielAufgabe[]; plan: string }
+export type ZielAktiv = { datum: string; thema: string }
+export type ZielStatus = 'aktiv' | 'geplant' | 'rot' | 'grau'
+export type ZielPlan = { name: string; kennzahl: string | null; erreicht: number; gesamt: number; aufgaben: ZielAufgabe[]; plan: string; zuletzt: string | null; aktiv: ZielAktiv | null; status: ZielStatus }
 export type Groesse = 'gross' | 'normal' | 'klein'
 export type Eintrag = { titel: string; rest: string; groesse: Groesse }
 export type Liste = { inArbeit: Eintrag[]; todo: Eintrag[] }
@@ -40,6 +42,8 @@ declare module 'claude-code' {
       zieleV2: ZielPlan[]
       // „Kalender heute“: Zeilen des Berliner Tages aus woche.json bzw. events.json.
       kalender: { datum: string; zeilen: { zeit: string | null; geschaetzt: boolean; name: string; anbieter: string; folgen: string }[] }
+      // „Berichte“: Dateien aus berichte/zum-lesen, Neuestes zuerst (berichte.ts).
+      berichte: { titel: string; pfad: string }[]
     }
   }
 }

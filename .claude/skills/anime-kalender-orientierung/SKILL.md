@@ -1,6 +1,6 @@
 ---
 name: anime-kalender-orientierung
-description: Einstieg in dieses Repo (anime-kalender-de) für Agenten — wo was liegt, welche Datei bei welcher Änderung, wie Datensatz und Live-Seite unabhängig geprüft werden und welche Werkzeugfallen es gibt. Vor jeder Arbeit an Daten, Pipeline, Web-App, Worker oder Erweiterung laden, besonders bei „wo gehört das hin?" und bei Fragen zur Datenrichtigkeit.
+description: "Vor jeder Arbeit an Daten, Pipeline, Web-App, Worker oder Erweiterung und bei „wo gehört das hin?“ oder Fragen zur Datenrichtigkeit: Repo-Karte, Prüfwege, Werkzeugfallen."
 ---
 
 # Orientierung: anime-kalender-de

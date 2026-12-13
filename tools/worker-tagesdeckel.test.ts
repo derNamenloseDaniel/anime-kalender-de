@@ -184,7 +184,8 @@ console.log('Unveränderte Meldung und Listenbau (Bleach-Fall, pruefung-stand.ts
   await handlePruefung(post(folge(1)), env)
   /* Die Meldung ist älter als der Listenbau; das Ziel ist eine Wiedervorlage und verlangt eine neuere. */
   db.exec("UPDATE pruefung SET gemeldet_am = '2020-01-01T00:00:00Z'")
-  stand.anbieter = [{ name: 'Disney+', plattform: 'disneyplus', offen: 1, gesamt: 1, gemeldet: 0, ziele: [{ url: ZIEL, titel: 'Testtitel', seit: '2019-12-01' }] }]
+  /* `seit` nach der alten Meldung: seit 13.12.2026 erledigt eine wartende Meldung nach dem `seit` die Wiedervorlage. */
+  stand.anbieter = [{ name: 'Disney+', plattform: 'disneyplus', offen: 1, gesamt: 1, gemeldet: 0, ziele: [{ url: ZIEL, titel: 'Testtitel', seit: '2020-06-01' }] }]
   const rechne = async () => {
     const antwort = await berechnePruefstand({ env, antwort: (body) => Response.json(body) })
     return ((await antwort.json()) as { anbieter: { ziele: { url: string }[] }[] }).anbieter[0]!.ziele.length

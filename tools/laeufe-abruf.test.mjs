@@ -285,3 +285,76 @@ assert.match(abgelaufen.stdout, /^WARNUNG im Verlauf: /m)
 assert.equal(posts(abgelaufen), 0)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-14T00:00:00Z' })), 0, 'nach bis: kein POST')
 console.log('laeufe-abruf bekannte Warnungen: ok')
+
+// Gleichstand beim Abnehmen roter App-Läufe (N-328, Befund N-325): ein grüner Lauf zählt nur, wenn er STRIKT nach der Meldung
+// liegt (`gruen <= gemeldet_am` bleibt stehen). Gleicher Zeitstempel belegt nicht, dass der grüne Lauf danach kam; der rote
+// Lauf bleibt sichtbar, wie `roteArten` (`> letzter.am`) bei Verlaufseinträgen. Fälle: roter und grüner Lauf zur selben Sekunde,
+// je eine Sekunde davor und danach; dazu der scharfe Weg (POST, fehlendes Token, Ablehnung, GitHub-Löschung). `gh` ist Kulisse
+// (nur `run list --status success` und `run delete`), ohne echtes `gh` im PATH (kein Proxy-Warten), Zeitlimit je Start.
+const GLEICH = '2026-12-10T08:00:00Z'
+const abnehmenLauf = (gruenAm, args = ['--trocken'], opt = {}) => {
+  const uebersicht = JSON.stringify({ laeufe: opt.laeufe ?? [appLauf(81, 'Gleichstand', 'fehler', GLEICH), appLauf(82, 'Offen', 'warnung', GLEICH)], verlauf: {} })
+  const stub =
+    'import cp from "node:child_process";import {syncBuiltinESMExports} from "node:module";' +
+    `cp.execFileSync=(c,a)=>{if(c==="gh"&&a[0]==="run"&&a[1]==="delete"){console.log("GH delete "+a[2]);return ""}if(c!=="gh"||a[0]!=="run"||a[1]!=="list"||a[a.indexOf("--status")+1]!=="success"||a[a.indexOf("--limit")+1]!=="1")throw new Error("gh?");if(a[a.indexOf("--workflow")+1]!=="Gleichstand")return "[]";return JSON.stringify([{createdAt:${JSON.stringify(gruenAm)}}])};syncBuiltinESMExports();` +
+    `globalThis.fetch=async(u,o)=>{if(o&&o.method==="POST"){console.log("POST "+o.headers["X-Lauf-Token"]+" "+o.body);return new Response("{}",{status:${opt.status ?? 200}})}return new Response(${JSON.stringify(uebersicht)},{status:200})}`
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL, ...args], {
+    encoding: 'utf8',
+    timeout: 60_000,
+    env: { PATH: dirname(process.execPath), LAUF_TOKEN: opt.token ?? '' },
+  })
+}
+const gleich = abnehmenLauf(GLEICH)
+assert.equal(gleich.status, 0, gleich.stderr)
+assert.match(gleich.stdout, /^2 Läufe in der App, 2 rot$/m)
+assert.match(gleich.stdout, /^ {2}bleibt {3}81 {2}Gleichstand — kein erfolgreicher Lauf danach$/m, 'gleicher Zeitstempel: der rote Lauf bleibt')
+assert.match(gleich.stdout, /^ {2}bleibt {3}82 {2}Offen — kein erfolgreicher Lauf danach$/m, 'Warnung ohne grünen Lauf bleibt ebenfalls')
+assert.match(gleich.stdout, /^0 abgenommen \(trocken\), 2 bleiben sichtbar$/m)
+const davor = abnehmenLauf('2026-12-10T07:59:59Z')
+assert.match(davor.stdout, /^ {2}bleibt {3}81 {2}Gleichstand /m, 'grüner Lauf eine Sekunde davor: bleibt')
+const danach = abnehmenLauf('2026-12-10T08:00:01Z')
+assert.match(danach.stdout, /^ {2}nimmt ab 81 {2}Gleichstand$/m, 'grüner Lauf eine Sekunde danach: nimmt ab')
+assert.match(danach.stdout, /^1 abgenommen \(trocken\), 1 bleiben sichtbar$/m)
+// Scharf: ein POST mit Token und der Notiz „überholt“, kein POST für den Gleichstand; GitHub-Löschung nur mit --auch-github.
+const scharf = abnehmenLauf('2026-12-10T08:00:01Z', [], { token: 'T0K' })
+assert.equal(scharf.status, 0, scharf.stderr)
+assert.equal(scharf.stdout.match(/^POST /gm)?.length, 1, 'genau ein POST')
+assert.match(scharf.stdout, /^POST T0K \{"lauf_id":81,"zustand":"erledigt","notiz":"überholt: Gleichstand lief am 2026-12-10 08:00 erfolgreich durch"\}$/m)
+assert.match(scharf.stdout, /^1 abgenommen, 1 bleiben sichtbar$/m)
+assert.doesNotMatch(scharf.stdout, /^GH delete/m, 'ohne --auch-github keine Löschung')
+const mitGithub = abnehmenLauf('2026-12-10T08:00:01Z', ['--auch-github'], { token: 'T0K' })
+assert.match(mitGithub.stdout, /^GH delete 81$/m)
+assert.equal(mitGithub.stdout.match(/^GH delete /gm)?.length, 1, 'nur der abgenommene Lauf wird gelöscht')
+const gleichScharf = abnehmenLauf(GLEICH, ['--auch-github'], { token: 'T0K' })
+assert.doesNotMatch(gleichScharf.stdout, /^(POST|GH delete)/m, 'Gleichstand scharf: weder POST noch Löschung')
+const ohneToken = abnehmenLauf('2026-12-10T08:00:01Z', [])
+assert.match(ohneToken.stderr, /^LAUF_TOKEN fehlt /m)
+assert.doesNotMatch(ohneToken.stdout, /^(POST|GH delete|\d+ abgenommen)/m, 'ohne Token: Abbruch vor POST und Zusammenfassung')
+// Lehnt der Worker ab (500): nicht als abgenommen gezählt, nicht auf GitHub gelöscht.
+const workerLehntAb = abnehmenLauf('2026-12-10T08:00:01Z', ['--auch-github'], { token: 'T0K', status: 500 })
+assert.match(workerLehntAb.stderr, /Worker antwortete mit 500/)
+assert.match(workerLehntAb.stdout, /^0 abgenommen, 1 bleiben sichtbar$/m)
+assert.doesNotMatch(workerLehntAb.stdout, /^GH delete/m)
+console.log('laeufe-abruf Gleichstand: ok')
+// Leere App-Liste: keine Zusammenfassungszeile (die Schleife wird gar nicht erst betreten).
+const leereListe = abnehmenLauf('2026-12-10T08:00:01Z', ['--trocken'], { laeufe: [] })
+assert.match(leereListe.stdout, /^0 Läufe in der App, 0 rot$/m)
+assert.doesNotMatch(leereListe.stdout, /abgenommen|bleiben sichtbar/, 'ohne rote App-Läufe keine Zusammenfassung')
+// Ein roter Verlaufseintrag (`fehler`) trägt dieselbe Notiz wie eine bekannte Warnung: nie abhaken, nur die ROT-Zeile zeigen
+// (der Notiz-Abruf gilt nur Warnungen, Mutant „Abruf auch für rote Einträge“ hakte ihn mit POST ab).
+const rotMitBekannterNotiz = () => {
+  const stub =
+    `Date.now=()=>Date.parse("2026-11-26T00:00:00Z");` +
+    `globalThis.fetch=async(u,o)=>{u=String(u);if(o&&o.method==="POST"){console.log("POST "+o.body);return new Response("{}",{status:200})}` +
+    `return new Response(u.includes("?verlauf=")?${JSON.stringify(JSON.stringify({ laeufe: [{ lauf_id: 'r1', zustand: 'fehler', gemeldet_am: T(2), notiz: BEKANNT_STILLSTAND }] }))}:${JSON.stringify(JSON.stringify({ laeufe: [], verlauf: { 'Bestand — zusammenführen und bauen': [eintrag('fehler', T(2))] } }))},{status:200})}`
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL], {
+    encoding: 'utf8',
+    timeout: 60_000,
+    env: { PATH: dirname(process.execPath), LAUF_TOKEN: 'T0K' },
+  })
+}
+const rotBekannt = rotMitBekannterNotiz()
+assert.equal(rotBekannt.status, 0, rotBekannt.stderr)
+assert.match(rotBekannt.stdout, /^ROT im Verlauf: Bestand — zusammenführen und bauen — letzter Lauf fehler am /m)
+assert.equal(posts(rotBekannt), 0, 'roter Eintrag mit bekannter Notiz: kein POST')
+console.log('laeufe-abruf rot mit bekannter Notiz: ok')

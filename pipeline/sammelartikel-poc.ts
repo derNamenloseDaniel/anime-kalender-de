@@ -4,7 +4,7 @@
  * Liest Anbieter-Sammelartikel von Anime2You und Crunchyrolls Season-Artikel, macht daraus Aussagen
  * (`lib/aussagen*.ts`), ordnet sie dem Bestand zu (`lib/aussagen-zuordnung.ts`) und vergleicht mit dem,
  * was der Kalender schon weiß. Schreibt eine Vorschlagsdatei — **nicht in den Bau eingehängt**, nichts
- * davon erreicht `data/curated/` oder die Seite. Zahlen und Gegenprobe: `docs/wissen/sammelartikel-poc.md`.
+ * davon erreicht `data/curated/` oder die Seite. Der Ausschluss (`data/ausserhalb-umfang.yaml`) gilt wie im Hauptlauf (`ausserhalbVonHand`, N-332). Zahlen und Gegenprobe: `docs/wissen/sammelartikel-poc.md`.
  *
  * Aufruf: npx tsx pipeline/sammelartikel-poc.ts [--roh <Ordner>] [--holen] [--aus <Datei>] [--nur <Teil der Adresse>]
  *   --roh    Ordner mit gespeicherten HTML-Kopien (werden beim Holen dort abgelegt; ohne --holen nur gelesen)
@@ -19,6 +19,7 @@ import { aussagenAusAnime2You } from './lib/aussagen-anime2you.ts'
 import { artikelDaten, aussagenAusLineup, aussagenAusSynchros, crunchyrollZeilen } from './lib/aussagen-crunchyroll.ts'
 import { ergebnisseZu, katalogLaden, releasesLaden, type Ergebnis } from './lib/aussagen-abgleich.ts'
 import type { Aussage, Leser } from './lib/aussagen.ts'
+import { ausserhalbVonHand } from './lib/ausserhalb-umfang.ts'
 import { log, sleep, warn, writeJson } from './lib/util.ts'
 import { todayIso } from '../shared/time.ts'
 
@@ -132,6 +133,7 @@ async function main(): Promise<void> {
   const html = await artikelHtml(korpus, roh, args.includes('--holen'))
   const { katalog, titel } = katalogLaden()
   const releases = releasesLaden()
+  const ausschluss = ausserhalbVonHand()
 
   const ergebnisse: Ergebnis[] = []
   const jeArtikel: Record<string, unknown>[] = []
@@ -139,7 +141,7 @@ async function main(): Promise<void> {
     const h = html.get(k.url)
     if (!h) { warn(`${k.url}: nicht gelesen`); continue }
     const aussagen = aussagenAus(k.url, k.leser, h)
-    const erg = ergebnisseZu(aussagen, katalog, titel, releases)
+    const erg = ergebnisseZu(aussagen, katalog, titel, releases, ausschluss)
     ergebnisse.push(...erg)
     const zeile = {
       artikel: k.url, leser: k.leser, veroeffentlicht: aussagen[0]?.quelle.veroeffentlicht, aussagen: erg.length,

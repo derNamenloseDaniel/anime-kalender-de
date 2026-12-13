@@ -1,6 +1,6 @@
 import { test, expect } from 'claude-code/testing'
 
-import { PANE, ZIELE_ORDNER, zeilen, hat, starte } from './testhilfe'
+import { PANE, ZIELE_ORDNER, dateiWelt, zeilen, hat, starte } from './testhilfe'
 import { kennzahlText, kugelFarbe, ladeZiele, leseZielPlan, naechsteAufgabe } from './ziele-ordner'
 
 // Echter Inhalt von 3-fehlerfrei/plan.md (20.11.2026 21:50).
@@ -39,7 +39,7 @@ const NICHTS_OFFEN = `# Fertig — Gesamtplan\n\n## Aufgaben\n- [erledigt] Alles
 
 const O = `${ZIELE_ORDNER}/3-fehlerfrei`
 
-test('leseZielPlan: Name, Kennzahl bis „ — “, Aufgaben mit absolutem Pfad, Meilensteine nur aus ihrem Abschnitt', () => {
+test('leseZielPlan: Name, Kennzahl bis „ — “, Aufgaben mit absolutem Pfad, Meilensteine nur aus ihrem Abschnitt; ohne Kontext grau', () => {
   const z = leseZielPlan(FEHLERFREI, O)
   expect([z.name, z.kennzahl, z.erreicht, z.gesamt, z.plan]).toEqual(['Fehlerfrei', '43 % → 80 %', 1, 4, `${O}/plan.md`])
   expect(z.aufgaben.map(a => [a.status, a.titel, a.datei])).toEqual([
@@ -47,7 +47,7 @@ test('leseZielPlan: Name, Kennzahl bis „ — “, Aufgaben mit absolutem Pfad,
     ['geplant', 'Mängel-Bilanz in der Prüfkette', `${O}/aufgaben/bilanz-in-der-kette.md`],
     ['geplant', 'Wochenmessung: Freigabe in Runde 1', `${O}/aufgaben/wochenmessung-runde-1.md`],
   ])
-  expect(kugelFarbe(z)).toBe('success')
+  expect(kugelFarbe(z)).toBe(null)
   expect(naechsteAufgabe(z)?.titel).toBe('bauer.md und pruefer.md auf den Kern kürzen')
   expect(kennzahlText(z)).toBe('43 % → 80 %')
 })
@@ -56,7 +56,7 @@ test('ohne Kennzahl „x von y Meilensteinen“, nie Prozent; bald vor geplant, 
   const z = leseZielPlan(AUTONOMIE, 'C:/z/2-autonomie')
   expect(kennzahlText(z)).toBe('5 von 8 Meilensteinen')
   expect(kennzahlText(z)).not.toContain('%')
-  expect(kugelFarbe(z)).toBe('warning')
+  expect(kugelFarbe(z)).toBe(null)
   expect(naechsteAufgabe(z)).toEqual({ status: 'bald', titel: 'Prüfer in der Cloud', datei: 'C:/z/2-autonomie/aufgaben/pruefer-cloud.md' })
 })
 
@@ -65,7 +65,7 @@ test('nur geplant: grau (Klammerzeilen anderer Abschnitte zählen nicht); zwei a
   expect([kugelFarbe(geplant), geplant.gesamt, geplant.aufgaben.length]).toEqual([null, 1, 1])
   expect(naechsteAufgabe(leseZielPlan(NUR_GEPLANT, 'C:/z/1'))?.titel).toBe('Cartoons erfassen')
   const zwei = leseZielPlan(ZWEI_AKTIV, 'C:/z/4')
-  expect([kugelFarbe(zwei), naechsteAufgabe(zwei)?.titel]).toEqual(['success', 'Erste aktive'])
+  expect([kugelFarbe(zwei), naechsteAufgabe(zwei)?.titel]).toEqual([null, 'Erste aktive'])
   expect(zwei.aufgaben[0]!.datei).toBeNull()
   expect(naechsteAufgabe(leseZielPlan(NICHTS_OFFEN, 'C:/z/5'))).toBeNull()
 })
@@ -80,9 +80,10 @@ test('ladeZiele: Ordner nach Namen sortiert, nur Ordner, fehlendes plan.md über
   expect(await ladeZiele({ list: () => Promise.reject(new Error('ENOENT')), read: d.read }, 'W')).toEqual([])
 })
 
-async function pane($: any, on: any, ziele: Record<string, string>, gestartet: string[][] = []) {
+
+async function pane($: any, on: any, ziele: Record<string, string>, gestartet: string[][] = [], stand?: string) {
   on('process.run', (_$: any, e: any) => { gestartet.push([...e.argv]); return { value: { exitCode: 0, stdout: '', stderr: '' } } as never })
-  starte(on, null, [], true, undefined, false, 0, 0, false, ziele)
+  starte(on, null, [], true, stand, false, 0, 0, false, ziele)
   await $.session.start({ cwd: 'C:/x', surface: 'terminal', isInteractive: true })
   return $.ui.mount({ ...PANE, surface: 'terminal' })
 }
@@ -104,19 +105,47 @@ test('Pane: Kasten „Ziele“ mit Kugel, Name, Kennzahl und darunter die nächs
   const baum = await p.drawn()
   const z = zeilen(baum)
   expect(hat(baum, 'borderStyle', 'round')).toBe(true)
-  expect(z.slice(0, 8)).toEqual([
+  expect(z.slice(0, 13)).toEqual([
     'Ziele',
     '● Volle Daten  61 %',
+    '  zuletzt: —',
     '↳ Cartoons erfassen',
     '● Autonomie  5 von 8 Meilensteinen',
+    '  zuletzt: —',
     '↳ Prüfer in der Cloud',
     '● Fehlerfrei  43 % → 80 %',
+    '  zuletzt: —',
     '↳ bauer.md und pruefer.md auf den Kern kürzen',
     '● Fertig  1 von 1 Meilensteinen',
-  ])
-  expect(z[8]).not.toContain('↳')
-  expect(kugeln(baum)).toEqual(['grau', 'warning', 'success', 'grau'])
+    '  zuletzt: —',
+  ].concat(z.slice(12, 13)))
+  expect(z[12] ?? '').not.toContain('↳')
+  // ohne PR-Daten und Kennzeichen: nur plan.md [bald] färbt (gelb), sonst grau; plan.md [aktiv] allein macht nicht grün
+  expect(kugeln(baum)).toEqual(['grau', 'warning', 'grau', 'grau'])
   expect(z.join('\n')).not.toMatch(/AGENT|QUEUE|CLAUDE|▸ Fehlerfrei/)
+  await p.unmount()
+})
+
+test('Pane: Ziel-Tags aus stand.md und ziele-prs.json: zuletzt, aktiv (grün), rot nach 24 h ohne Neues', async ($, on) => {
+  // Test-Uhr beginnt bei 0 (01.01.1970 UTC): Eingang „01.01.“ ist heute.
+  const heute = '01.01.'
+  const stand = `# Stand\n## In Arbeit\n\n- 🔴 **Pille Fg. trotz Folge** {auftrag · sofort · Code · ${heute}}: läuft.\n`
+  const uhr = starte(on, null, [], true, stand, false, 0, 0, false, { '2-autonomie': AUTONOMIE.replace('[bald]', '[geplant]'), '3-fehlerfrei': FEHLERFREI })
+  const jetzt = uhr.now()
+  expect(jetzt).toBe(0)
+  const iso = (stunden: number) => new Date(jetzt - stunden * 3_600_000).toISOString()
+  dateiWelt['ziele-prs.json'] = JSON.stringify({ t: jetzt, prs: [
+    { nr: 6770, titel: 'fix(zug): Halt erst nach Wiederholung', zustand: 'MERGED', gemergt: iso(30), geaendert: iso(30), ziele: ['ziel-autonomie'] },
+    { nr: 6767, titel: 'Wächter: Folge von heute', zustand: 'MERGED', gemergt: iso(2), geaendert: iso(2), ziele: ['ziel-fehlerfrei'] },
+  ] })
+  await $.session.start({ cwd: 'C:/x', surface: 'terminal', isInteractive: true })
+  const p = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  const baum = await p.drawn()
+  const z = zeilen(baum)
+  const nach = (name: string) => z.slice(z.findIndex(x => x.includes(name)) + 1, z.findIndex(x => x.includes(name)) + 3)
+  expect(nach('Autonomie')[0]).toMatch(/^ {2}zuletzt: \d\d\.\d\d\. #6770 Halt erst …$/)
+  expect(nach('Fehlerfrei')).toEqual([expect.stringMatching(/^ {2}zuletzt: \d\d\.\d\d\. #6767 Folge von …$/), `  aktiv: ${heute} Pille Fg. trotz Folge`])
+  expect(kugeln(baum)).toEqual(['error', 'success'])
   await p.unmount()
 })
 

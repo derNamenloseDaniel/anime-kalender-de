@@ -31,11 +31,10 @@ const abbruch = (text) => {
   throw new Error(text)
 }
 
-/** Titel und Zweig-Zeile aus `pr.md`; `text` ist der PR-Text unverändert (pr.md wörtlich, nur die Endzeile fehlt ggf.). */
+/** Titel-, Zweig- und Ziel-Zeile aus `pr.md`; `text` ist der PR-Text unverändert (pr.md wörtlich, nur die Endzeile fehlt ggf.). */
 export function liesPrText(md) {
-  const titel = /^<!--\s*titel:\s*(.+?)\s*-->\s*$/m.exec(md)?.[1] ?? null
-  const zweig = /^<!--\s*zweig:\s*(.+?)\s*-->\s*$/m.exec(md)?.[1] ?? null
-  return { titel, zweig, text: md }
+  const zeile = (name) => new RegExp(`^<!--\\s*${name}:\\s*(.+?)\\s*-->\\s*$`, 'm').exec(md)?.[1] ?? null
+  return { titel: zeile('titel'), zweig: zeile('zweig'), ziel: zeile('ziel'), text: md }
 }
 
 /** PR-Text mit der Endzeile (angehängt, falls sie fehlt). */
@@ -101,8 +100,15 @@ export function abgabe(zweig, welt) {
   const auftrag = zweig.slice(PRTEXT.length)
   const prMd = welt.datei(zweig, 'pr.md')
   if (prMd === null) abbruch(`${zweig}: pr.md fehlt`)
-  const { titel, zweig: zeile, text } = liesPrText(prMd)
+  const { titel, zweig: zeile, ziel, text } = liesPrText(prMd)
   const code = codeZweig(auftrag, zeile, welt)
+  // Ziel-Tag (Daniel, 13.12.2026): Zeile `<!-- ziel: … -->` in pr.md, sonst aus dem Zweig-Vorsatz; geprüft vor jedem Anlegen.
+  let zielTag
+  try {
+    zielTag = zielLabel(code, ziel ?? '')
+  } catch (e) {
+    abbruch(`${zweig}: ${e.message.replace('PR_ZIEL', 'Zeile ziel: in pr.md:')}`)
+  }
   const sha = welt.zweigSha(code)
   const bericht = welt.datei(zweig, 'bericht.md')
   let pr = welt.offenerPr(code)
@@ -127,8 +133,8 @@ export function abgabe(zweig, welt) {
   stufeSetzen(pr.nummer, stufe, welt)
   // Ziel-Tag nur beim Anlegen (Daniel, 13.12.2026); ein offener PR behält, was er trägt.
   if (angelegt) {
-    welt.labelAnlegen(zielLabel(code))
-    welt.labelSetzen(pr.nummer, zielLabel(code))
+    welt.labelAnlegen(zielTag)
+    welt.labelSetzen(pr.nummer, zielTag)
   }
   return `${angelegt ? 'PR angelegt' : 'offener PR'} #${pr.nummer} (${code}, Kopf ${sha.slice(0, 7)}): ${kommentar}; Label stufe-${stufe}`
 }

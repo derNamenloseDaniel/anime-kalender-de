@@ -81,7 +81,7 @@ const aufrufe = (w, art) => w.log.filter((e) => e[0] === art)
 const standard = (extra = {}) => welt({ zweige: { 'fix/foo': SHA_A }, dateien: { 'prtext/foo': { 'pr.md': PR_MD, 'bericht.md': BERICHT } }, ...extra })
 
 // --- reine Funktionen --------------------------------------------------------------------------------------------------
-gleich('Titel und Zweigzeile', liesPrText('<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText'), { titel: 'A: b', zweig: 'feat/x', text: '<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText' })
+gleich('Titel und Zweigzeile', liesPrText('<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText'), { titel: 'A: b', zweig: 'feat/x', ziel: null, text: '<!-- titel: A: b -->\n<!-- zweig: feat/x -->\nText' })
 gleich('ohne Titel', liesPrText('Text').titel, null)
 gleich('Kandidaten ohne Suffix', codeZweigKandidaten('foo'), ['fix/foo'])
 gleich('Kandidaten -r1', codeZweigKandidaten('foo-r1'), ['fix/foo-r1', 'fix/foo'])
@@ -172,6 +172,13 @@ exit2('Code-Zweig mehrdeutig', welt({ zweige: { 'fix/foo': SHA_A, 'fix/foo-r1': 
 exit2('Zeile zweig: ohne Zweig', welt({ zweige: { 'fix/foo': SHA_A }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: feat/weg -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /feat\/weg.*existiert nicht/)
 for (const z of ['main', 'prtext/anderer', 'daten/x', 'a..b', 'x y', 'x;rm']) {
   exit2(`Zeile zweig: ${z} abgewiesen`, welt({ zweige: { [z]: SHA_A, 'fix/foo': SHA_B }, dateien: { 'prtext/foo': { 'pr.md': `<!-- zweig: ${z} -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /unzulässigen Zweig/)
+}
+exit2('Zeile ziel: unbekannt', standard({ dateien: { 'prtext/foo': { 'pr.md': `<!-- ziel: schnell -->\n${PR_MD}`, 'bericht.md': BERICHT } } }), ['prtext/foo'], /Zeile ziel: in pr\.md: „schnell“ unbekannt/)
+{
+  // Zeile ziel: überschreibt den Vorsatz (fix → fehlerfrei); schnell-live hat keinen eigenen Vorsatz
+  const w = standard({ dateien: { 'prtext/foo': { 'pr.md': `<!-- ziel: schnell-live -->\n${PR_MD}`, 'bericht.md': BERICHT } } })
+  lauf(['prtext/foo'], w)
+  gleich('Zeile ziel: schnell-live gesetzt', aufrufe(w, 'labelSetzen').map((e) => e[2]), ['stufe-1', 'ziel-schnell-live'])
 }
 // Kategorien (10.12.2026): jede Bauer-Kategorie gilt, Automatik und Fremdes nicht; ohne Zeile bleibt der Standard fix/<auftrag> gültig (oben)
 for (const k of Object.keys(BAUER_KATEGORIEN)) {

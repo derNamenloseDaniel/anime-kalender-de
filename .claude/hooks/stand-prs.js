@@ -37,7 +37,8 @@ const SAMMLER = /^chore\(data\):/
 const SPERRE_ALT = 2 * MIN
 const KURZ_MAX = 36
 // Ändert PRs: Zeilen sofort nachziehen. Lesende gh-Befehle nur gedrosselt (Urteil und Checks kommen ohne eigenes Zutun).
-const AENDERT = /\bgh(?:\.exe)?["']?\s+pr\s+(?:create|merge|close|ready|reopen|edit)\b/
+// Auch die Werkzeuge, die gh pr create/merge selbst aufrufen (13.12.2026: der Ziele-Kasten sollte nach dem Einreichen sofort nachziehen).
+const AENDERT = /\bgh(?:\.exe)?["']?\s+pr\s+(?:create|merge|close|ready|reopen|edit)\b|\bpr-(?:einreichen\.sh|mergen\.mjs)\b/
 const LIEST = /\bgh(?:\.exe)?["']?\s+(?:pr|run)\s/
 // Erste Zeile des CI-Urteils (pr-pruefer.yml) und des Prüfer-Agenten, gemessen an 27 offenen PRs am 19.10.2026.
 const CI_URTEIL = /^\*\*Prüfer-Review\*\* für ([0-9a-f]{7,40}) - Urteil: \*\*(.+?)\*\*/

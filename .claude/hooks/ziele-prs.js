@@ -10,26 +10,36 @@ const { ghAufruf, sollLaufen } = require('./stand-prs.js')
 
 const REPO = 'derNamenloseDaniel/anime-kalender-de'
 const LABELS = ['ziel-daten', 'ziel-autonomie', 'ziel-fehlerfrei', 'ziel-schnell-live']
-// 100 jüngste PRs mit Ziel-Tag reichen: je Ziel zählt nur der letzte gemergte und die offenen.
-const ARGS = ['pr', 'list', '--repo', REPO, '--state', 'all', '--search', `label:${LABELS.join(',')}`, '--limit', '100', '--json', 'number,title,state,mergedAt,updatedAt,labels']
+// Je Ziel eine Abfrage: eine gemeinsame mit Grenze verdrängte die stillen Ziele (Fehlerfrei hatte 160 PRs in einer Woche, Autonomie 9).
+// Je Ziel zählen nur der letzte gemergte und die offenen PRs; die 20 jüngsten (nach Anlage) enthalten sie.
+const JE_ZIEL = 20
+const argsFuer = (label) => ['pr', 'list', '--repo', REPO, '--state', 'all', '--label', label, '--limit', String(JE_ZIEL), '--json', 'number,title,state,mergedAt,createdAt,updatedAt,labels']
 
 const ziel = (env = process.env) => env.ZIELE_PRS_DATEI || path.join(os.homedir(), '.claude', 'hooks', 'state', 'ziele-prs.json')
 
-/** gh-Antwort → [{ nr, titel, zustand, gemergt, geaendert, ziele }]; wirft bei kaputter Antwort. */
-function verdichte(roh) {
-  const liste = JSON.parse(roh)
-  if (!Array.isArray(liste)) throw new Error('Antwort ist keine Liste')
-  return liste.map((p) => ({
-    nr: p.number,
-    titel: String(p.title ?? ''),
-    zustand: p.state,
-    gemergt: p.mergedAt || null,
-    geaendert: p.updatedAt || null,
-    ziele: (p.labels ?? []).map((l) => l.name).filter((n) => LABELS.includes(n)),
-  }))
+/** gh-Antworten (je Ziel eine) → [{ nr, titel, zustand, gemergt, erstellt, geaendert, ziele }], je PR einmal; wirft bei kaputter Antwort. */
+function verdichte(...antworten) {
+  const je = new Map()
+  for (const roh of antworten) {
+    const liste = JSON.parse(roh)
+    if (!Array.isArray(liste)) throw new Error('Antwort ist keine Liste')
+    for (const p of liste) {
+      je.set(p.number, {
+        nr: p.number,
+        titel: String(p.title ?? ''),
+        zustand: p.state,
+        gemergt: p.mergedAt || null,
+        erstellt: p.createdAt || null,
+        geaendert: p.updatedAt || null,
+        ziele: (p.labels ?? []).map((l) => l.name).filter((n) => LABELS.includes(n)),
+      })
+    }
+  }
+  return [...je.values()]
 }
 
-/** Ein Durchgang: schreibt { t, prs } atomar, bei Fehler { t, fehler } mit den alten prs (der Mod zeigt dann den letzten Stand). */
+/** Ein Durchgang: schreibt { t, stand, prs } atomar; bei Fehler { t, fehler } mit den alten prs und altem `stand` (Zeit des letzten Erfolgs).
+ * Der Mod wertet Daten, deren `stand` älter als eine Stunde ist, als unbekannt (grau). */
 function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now() } = {}) {
   const datei = ziel(env)
   let alt = {}
@@ -39,7 +49,7 @@ function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now() } = 
   if (!input.jetzt && !sollLaufen(input, Number(alt.t) || 0, jetzt)) return 'übersprungen'
   let neu
   try {
-    neu = { t: jetzt, prs: verdichte(gh(ARGS)) }
+    neu = { t: jetzt, prs: verdichte(...LABELS.map((l) => gh(argsFuer(l)))) }
   } catch (e) {
     neu = { t: jetzt, fehler: String(e.message).split('\n')[0], prs: Array.isArray(alt.prs) ? alt.prs : [], stand: alt.stand ?? null }
   }
@@ -50,7 +60,7 @@ function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now() } = 
   return neu.fehler ? `Fehler: ${neu.fehler}` : `${neu.prs.length} PRs`
 }
 
-module.exports = { ARGS, LABELS, verdichte, lauf }
+module.exports = { argsFuer, LABELS, verdichte, lauf }
 
 if (require.main === module) {
   if (process.argv.includes('--jetzt')) process.stdout.write(`ziele-prs: ${lauf({ jetzt: true })}\n`)

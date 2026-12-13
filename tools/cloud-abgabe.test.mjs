@@ -102,7 +102,7 @@ pruefe('hatNachtrag: Kopf nur mitten im Kommentar zählt nicht', !hatNachtrag([`
   pruefe('neuer PR: Text = pr.md bytegleich samt $(…) und Backticks, Endzeile angehängt', a.text === `${PR_MD.replace(/\s+$/, '')}\n\n${ENDZEILE}\n`, JSON.stringify(a.text))
   const [[, nr, text]] = aufrufe(w, 'kommentar')
   pruefe('neuer PR: Bericht als Nachtrag an PR 77', nr === 77 && text === `## Nachtrag (Cloud-Bericht, Kopf aaaaaaa)\n\n${BERICHT.trimEnd()}\n`, text)
-  gleich('neuer PR: Label stufe-1 angelegt und gesetzt', [aufrufe(w, 'labelAnlegen'), aufrufe(w, 'labelSetzen')], [[['labelAnlegen', 'stufe-1']], [['labelSetzen', 77, 'stufe-1']]])
+  gleich('neuer PR: Label stufe-1 und ziel-fehlerfrei (Kategorie fix) angelegt und gesetzt', [aufrufe(w, 'labelAnlegen'), aufrufe(w, 'labelSetzen')], [[['labelAnlegen', 'stufe-1'], ['labelAnlegen', 'ziel-fehlerfrei']], [['labelSetzen', 77, 'stufe-1'], ['labelSetzen', 77, 'ziel-fehlerfrei']]])
 }
 {
   const w = standard({ dateien: { 'prtext/foo': { 'pr.md': `${PR_MD}\n${ENDZEILE}\n`, 'bericht.md': BERICHT } } })
@@ -203,7 +203,7 @@ gleich('Zeile ohne Bericht', abgabe('prtext/foo', standard({ dateien: { 'prtext/
 {
   const w = standard({ stufe: 2 })
   lauf(['prtext/foo'], w)
-  gleich('Stufe 2: Label stufe-2', aufrufe(w, 'labelSetzen'), [['labelSetzen', 77, 'stufe-2']])
+  gleich('Stufe 2: Label stufe-2', aufrufe(w, 'labelSetzen'), [['labelSetzen', 77, 'stufe-2'], ['labelSetzen', 77, 'ziel-fehlerfrei']])
 }
 
 // --- doppelter Push ---------------------------------------------------------------------------------------------------

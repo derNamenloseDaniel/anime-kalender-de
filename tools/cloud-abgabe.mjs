@@ -18,7 +18,7 @@
  * gehen nur als Dateiinhalt/JSON an die API, nie in einen Shell-Befehl.
  */
 import { pathToFileURL } from 'node:url'
-import { bauerZweigAbweisung } from './zweig-kategorien.mjs'
+import { bauerZweigAbweisung, zielLabel } from './zweig-kategorien.mjs'
 import { bewerte, neueEintraege, neueVorratEintraege } from './check-patchnotes-pflicht.mjs'
 
 export const PRTEXT = 'prtext/'
@@ -125,6 +125,11 @@ export function abgabe(zweig, welt) {
   }
   const stufe = welt.stufe(pr.nummer)
   stufeSetzen(pr.nummer, stufe, welt)
+  // Ziel-Tag nur beim Anlegen (Daniel, 13.12.2026); ein offener PR behält, was er trägt.
+  if (angelegt) {
+    welt.labelAnlegen(zielLabel(code))
+    welt.labelSetzen(pr.nummer, zielLabel(code))
+  }
   return `${angelegt ? 'PR angelegt' : 'offener PR'} #${pr.nummer} (${code}, Kopf ${sha.slice(0, 7)}): ${kommentar}; Label stufe-${stufe}`
 }
 

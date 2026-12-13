@@ -47,7 +47,43 @@ export function bauerZweigAbweisung(zweig) {
   return `Zweig „${zweig}“ abgelehnt: ${grund}. Erlaubt ist <kategorie>/<thema> mit kategorie aus: ${liste} (Quelle: tools/zweig-kategorien.mjs). Beispiel: git branch -m config/${thema}`
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * Ziel-Tag je PR (Daniel, 13.12.2026: „jeder task bekommt ein tag; ist es ein Ziel, aktualisieren sich die Ziele-Zeilen sofort“).
+ * Label `ziel-<name>`; gelesen vom Ziele-Kasten des Mods arbeitsliste (zuletzt, aktiv, Kugelfarbe). Die Kategorie gibt den Standard,
+ * `PR_ZIEL` (daten, autonomie, fehlerfrei, schnell-live, keins) überschreibt ihn. Automatik-Zweige (Sammler, Bilder …) bekommen keins.
+ */
+export const ZIELE = ['daten', 'autonomie', 'fehlerfrei', 'schnell-live', 'keins']
+export const ZIEL_JE_KATEGORIE = {
+  feat: 'keins',
+  fix: 'fehlerfrei',
+  data: 'daten',
+  pipeline: 'daten',
+  ci: 'autonomie',
+  config: 'autonomie',
+  docs: 'keins',
+  test: 'fehlerfrei',
+  refactor: 'fehlerfrei',
+  chore: 'keins',
+}
+
+/** Label `ziel-<name>` für einen Zweig; `ausdruecklich` (PR_ZIEL) gewinnt, muss aber in ZIELE stehen. Wirft bei unbekanntem PR_ZIEL. */
+export function zielLabel(zweig, ausdruecklich = '') {
+  const w = String(ausdruecklich).trim()
+  if (w !== '') {
+    if (!ZIELE.includes(w)) throw new Error(`PR_ZIEL „${w}“ unbekannt; erlaubt: ${ZIELE.join(', ')}`)
+    return `ziel-${w}`
+  }
+  return `ziel-${ZIEL_JE_KATEGORIE[vorsatz(zweig) ?? ''] ?? 'keins'}`
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && process.argv[2] === '--ziel') {
+  try {
+    console.log(zielLabel(process.argv[3] ?? '', process.argv[4] ?? ''))
+  } catch (e) {
+    console.error(`✖ ${e.message}. Nichts gepusht.`)
+    process.exit(1)
+  }
+} else if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const meldung = bauerZweigAbweisung(process.argv[2] ?? '')
   if (meldung !== null) {
     console.error(`✖ ${meldung}. Nichts gepusht.`)

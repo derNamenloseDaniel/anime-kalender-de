@@ -52,12 +52,14 @@ if (args[1] === 'users/derNamenloseDaniel') {
   }
   console.log('{}')
 } else if (pfad && pfad.endsWith('/labels')) {
-  streng(pfad === basis + '/issues/4711/labels' && args.includes('labels[]=ausnahme'), 'Label ausnahme an den PR 4711')
+  const ziel = args.find((a) => a.startsWith('labels[]=ziel-'))
+  streng(pfad === basis + '/issues/4711/labels' && (args.includes('labels[]=ausnahme') || ziel !== undefined), 'Label ausnahme oder ziel-* an den PR 4711')
   if (process.env.ATTRAPPE_LABEL === 'fehler') {
     console.error('gh: Validation Failed (HTTP 422)')
     process.exit(1)
   }
-  writeFileSync(ablage + '/label', 'ausnahme')
+  if (ziel !== undefined) writeFileSync(ablage + '/ziel', ziel.slice('labels[]='.length))
+  else writeFileSync(ablage + '/label', 'ausnahme')
 } else if (pfad === basis) {
   console.log('derNamenloseDaniel/anime-kalender-de')
 } else if (pfad === basis + '/pulls' && args.includes('-X')) {
@@ -87,7 +89,7 @@ const git = (ordner, ...args) => {
  * Ein Szenario im frischen Wegwerf-Ordner; Rückgabe: Ausgang des Skripts, gh-Aufrufe, übergebener PR_TEXT und PR_BASIS, Zweige des Remotes, Label.
  * `zug`: 'an'/'aus' legt tools/zug-aktiv.mjs samt Schalterdatei ab (ohne: Werkzeug fehlt, gilt aus); `zweigeOrigin`, `prBasis`, `label` steuern die Attrappe.
  */
-function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '', titel = 'Titel', text = 'Text', betreff = [] } = {}) {
+function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '', ziel = '', titel = 'Titel', text = 'Text', betreff = [] } = {}) {
   const wurzel = mkdtempSync(join(tmpdir(), 'pr-einreichen-'))
   try {
     const remote = join(wurzel, 'remote.git')
@@ -128,6 +130,8 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, ATTRAPPE_ORDNER: ablage, ATTRAPPE_PR_VORHANDEN: vorhanden ? '1' : '0', ATTRAPPE_ZWEIG: zweig, ATTRAPPE_KONTO: konto, ATTRAPPE_PRS: prs, ATTRAPPE_REPO_PFAD: repo === undefined ? 'repos/{owner}/{repo}' : `repos/${repo.wert}` }
     Object.assign(env, { ATTRAPPE_ZWEIGE: zweigeOrigin, ATTRAPPE_PR_BASIS: prBasis, ATTRAPPE_LABEL: label })
     delete env.PR_BASIS
+    delete env.PR_ZIEL
+    if (ziel) env.PR_ZIEL = ziel
     delete env.GH_REPO
     delete env.GITHUB_REPOSITORY
     if (repo !== undefined) env[repo.name] = repo.wert
@@ -136,7 +140,7 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     const aufrufe = existsSync(join(ablage, 'aufrufe.jsonl')) ? readFileSync(join(ablage, 'aufrufe.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((z) => JSON.parse(z)) : []
     const ablageText = (name) => (existsSync(join(ablage, name)) ? readFileSync(join(ablage, name), 'utf8') : null)
     const zweige = spawnSync('git', ['branch', '--list'], { cwd: remote, encoding: 'utf8', timeout: 20000 }).stdout.trim()
-    return { exit: r.status, aus: r.stdout + r.stderr, aufrufe, prText: ablageText('pr_text'), prBasis: ablageText('pr_basis'), label: ablageText('label'), zweige }
+    return { exit: r.status, aus: r.stdout + r.stderr, aufrufe, prText: ablageText('pr_text'), prBasis: ablageText('pr_basis'), label: ablageText('label'), ziel: ablageText('ziel'), zweige }
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }
@@ -317,5 +321,19 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
     assert.equal(titelAn(e), `title=${titel}`, 'echter Titel bleibt')
     assert.doesNotMatch(e.aus, /ist der Zweigname/, 'echter Titel: keine Ersetzung')
   }
+}
+
+// --- Ziel-Tag (Daniel, 13.12.2026): Label ziel-<name> aus der Kategorie, PR_ZIEL überschreibt, unbekanntes PR_ZIEL bricht vor dem Push ab ---
+{
+  assert.equal(szenario({ zweig: 'fix/test' }).ziel, 'ziel-fehlerfrei', 'fix → fehlerfrei')
+  assert.equal(szenario({ zweig: 'data/belege' }).ziel, 'ziel-daten', 'data → daten')
+  assert.equal(szenario({ zweig: 'feat/x', ziel: 'schnell-live' }).ziel, 'ziel-schnell-live', 'PR_ZIEL gewinnt')
+  const falsch = szenario({ zweig: 'fix/test', ziel: 'irgendwas' })
+  assert.equal(falsch.exit, 1, falsch.aus)
+  assert.match(falsch.aus, /PR_ZIEL „irgendwas“ unbekannt/)
+  assert.equal(falsch.zweige, '', 'unbekanntes PR_ZIEL: nichts gepusht')
+  const ohne = szenario({ zweig: 'fix/test', label: 'fehler' })
+  assert.equal(ohne.exit, 0, 'Label scheitert: nur Warnung, PR steht')
+  assert.match(ohne.aus, /⚠ Label ziel-fehlerfrei an PR 4711 nicht gesetzt/)
 }
 console.log('pr-einreichen.test: Szenarien grün (nur REST, Vorprüfung vor Push, Basis, bestehender PR, main, Repo aus der Umgebung, Notbremse 404, Tagesgrenze, Sammelzug an/aus, --ausnahme, strenge Attrappe)')

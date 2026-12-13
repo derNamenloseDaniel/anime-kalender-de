@@ -53,7 +53,7 @@ const ROT = 'Check rot: Kette – Logik'
   pruefe('A: alle elf PR nach dem dritten Merge (auch das rote #906) ohne Einzelprüfung zurückgestellt', rest.every((n) => a.urteil.get(n) === `ÜBERSPRUNGEN #${n}: ${riegel}`), JSON.stringify(rest.map((n) => a.urteil.get(n))))
   pruefe('A: Schlusszeile zählt drei Kandidaten und elf ungeprüfte', a.alle.at(-1) === 'Nacht-Merger: 3 gemergt, 0 Fehler, 3 Kandidaten, 11 nach dem Riegel nicht geprüft', a.alle.at(-1))
   // 36 bis 07.12.2026; das Tor am PR nach zug liest `compare/zug...<kopf>` je geprüftem Kandidaten (4) und je Nachrechnen vor dem Merge (3)
-  pruefe('A: Anfragen REST höchstens 43 (vorher 99, ohne zug-Tor 36)', a.z.zaehl.rest <= 43, String(a.z.zaehl.rest))
+  pruefe('A: Anfragen REST höchstens 45 (vorher 99, ohne zug-Tor 36; 43 bis zum Vorladen der Listen N-357: +2 je Lauf für Zweigspitze und Verzeichnis)', a.z.zaehl.rest <= 45, String(a.z.zaehl.rest))
   pruefe('A: zug-Stand genau einmal je geprüftem Kandidaten und je Nachrechnen (4 + 3)', a.z.aufrufe.filter((x) => x[0] === 'api' && x[1].includes('/compare/zug...')).length === 7)
   pruefe('A: Anfragen GraphQL höchstens 18 (vorher 31)', a.z.zaehl.graphql <= 18, String(a.z.zaehl.graphql))
   const seiten = a.z.aufrufe.filter((x) => x[0] === 'api' && x.includes('--paginate'))
@@ -145,7 +145,7 @@ function mitZaehler(antwort) {
   const rot = fahre({ anzahl: 15, rotKette: [902, 906] }, { ereignis: kette(906) })
   pruefe('Ereignis zu #906 (roter Check): 5 REST, 2 GraphQL, kein Merge', rot.z.zaehl.rest === 5 && rot.z.zaehl.graphql === 2 && rot.ergebnis.gemergt.length === 0, JSON.stringify(rot.z.zaehl))
   const gut = fahre({ anzahl: 15, rotKette: [902, 906] }, { ereignis: kette(905) })
-  pruefe('Ereignis zu #905 (mergebar): genau #905 gemergt, 15 REST, 7 GraphQL', gut.ergebnis.gemergt.join(',') === '905' && gut.z.zaehl.rest === 15 && gut.z.zaehl.graphql === 7, JSON.stringify(gut.z.zaehl))
+  pruefe('Ereignis zu #905 (mergebar): genau #905 gemergt, 17 REST (15 bis zum Vorladen N-357), 7 GraphQL', gut.ergebnis.gemergt.join(',') === '905' && gut.z.zaehl.rest === 17 && gut.z.zaehl.graphql === 7, JSON.stringify(gut.z.zaehl))
   const leer = fahre({ anzahl: 15 }, { ereignis: { sha: 'f'.repeat(40), zweig: 'main', titel: 'x' } })
   pruefe('Ereignis ohne PR: 0 REST, 1 GraphQL (nur die Liste)', leer.z.zaehl.rest === 0 && leer.z.zaehl.graphql === 1, JSON.stringify(leer.z.zaehl))
 }

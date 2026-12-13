@@ -24,6 +24,12 @@ export function messe(welt, zeiten, schritt, f) {
 /** Summe aller bisher gemessenen Schritte eines PR (ms); vor dem Bau-Schritt ist das die Dauer ohne das Warten auf den Bestandsbau (für `PR_LIMIT_MS`). */
 export const summe = (zeiten) => [...zeiten.values()].reduce((a, ms) => a + ms, 0)
 
+/**
+ * Dauer ohne den einmaligen Kaltstart der Ankerprüfung (Schritt `kaltstart`, N-357): die Grenze je PR misst nur, was der PR selbst kostet. Der Kaltstart
+ * fiel in den Läufen 03:05 und 03:45 UTC (13.12.2026) auf den ersten PR (185 bis 253 s Ankerprüfung) und ließ ihn an der Grenze scheitern.
+ */
+export const summeOhneKaltstart = (zeiten) => summe(zeiten) - (zeiten.get('kaltstart') ?? 0)
+
 const sek = (ms) => `${(ms / 1000).toFixed(1)} s`
 
 /** Protokollzeile eines PR: `ZEIT #n: lesen 1.0 s, nachrechnen 8.0 s, …, gesamt 20.0 s, seit Laufbeginn 95.0 s`. */

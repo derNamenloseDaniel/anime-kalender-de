@@ -188,13 +188,63 @@ const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWE
 {
   const viele = Array.from({ length: 300 }, (_, i) => ({ filename: `f${i}.md` }))
   const { gh } = ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI })
-  const r = ankerRotAmTestMerge(gh, 'o/r', pr)
-  const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
-  pruefe('Vergleich mit 300 Dateien kann abgeschnitten sein: unklar; mit 299 wird geprüft', typeof r.unklar === 'string' && r.fehler.length === 0 && knapp.unklar === null && knapp.fehler.length === 2, JSON.stringify([r.unklar, knapp.unklar]))
+  const r = ankerRotAmTestMerge(gh, 'o/r', pr, new Map(), undefined, () => { throw new Error('git nicht erreichbar') })
+  const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, () => { throw new Error('git nicht erreichbar') })
+  pruefe('Vergleich mit 300 Dateien, git nicht lesbar: unklar; mit 299 wird geprüft', typeof r.unklar === 'string' && r.fehler.length === 0 && knapp.unklar === null && knapp.fehler.length === 2, JSON.stringify([r.unklar, knapp.unklar]))
   // N-149: ein abgeschnittener Vergleich ändert sich durch Warten nicht: der Merger wiederholt die Frage nicht (`ankerTor`); ein anderes „unklar“ (Test-Merge) schon
   pruefe('Vergleich mit 300 Dateien: dauerhaft (nicht durch Warten lösbar)', r.dauerhaft === true && knapp.dauerhaft === undefined)
   const ziel = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'a.ts' }, { filename: 'neu1.md' }], dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
   pruefe('„unklar“ wegen gemeinsamer Datei ist nicht als dauerhaft gekennzeichnet', typeof ziel.unklar === 'string' && ziel.dauerhaft === undefined, JSON.stringify(ziel))
+}
+{
+  // N-366: Vergleich mit 300 oder mehr Dateien (nach einem großen main-Merge in zug): Dateiliste der Basis aus git (Baum-Diff Vorfahr -> Basis), vollständig.
+  const viele = Array.from({ length: 300 }, (_, i) => ({ filename: `f${i}.md` }))
+  const GIT_DATEIEN = Array.from({ length: 450 }, (_, i) => `g${i}.md`).join('\n') + '\n'
+  /** Ersatz-git: meldet die Dateien der Basis; `aufrufe` sammelt jeden Aufruf. */
+  const gitAttrappe = (diffText, o = {}) => {
+    const aufrufe = []
+    const git = (args) => {
+      aufrufe.push(args.join(' '))
+      if (o.wirft) throw new Error('git fetch Exit 128: nicht erreichbar')
+      if (args[0] === 'rev-parse') return `${o.flach ?? 'true'}\n`
+      if (args[0] === 'fetch') return ''
+      if (args[0] === 'diff') return diffText
+      throw new Error(`Ersatz-git kennt den Aufruf nicht: ${args.join(' ')}`)
+    }
+    return { git, aufrufe }
+  }
+  // zwei PRs hinter zug mit 300+ Dateien im Vergleich, zwei normale
+  const gross = [{ ...pr, pfade: ['a.ts'] }, { ...pr, pfade: ['a.ts', 'c.md'] }]
+  for (const p of gross) {
+    const g = gitAttrappe(GIT_DATEIEN)
+    const r = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', p, new Map(), undefined, g.git)
+    pruefe(`N-366 großer Vergleich (${p.pfade.length} PR-Dateien): geprüft statt „unklar“, die zwei toten Anker kommen`, r.unklar === null && r.fehler.length === 2 && r.dauerhaft === undefined, JSON.stringify(r))
+    pruefe('N-366 git: beide Commits mit Tiefe 1 geholt, Diff Vorfahr -> Basis ohne Umbenennungserkennung', g.aufrufe.includes(`fetch --quiet --no-tags --depth=1 origin ${VORFAHR} ${BASIS}`) && g.aufrufe.includes(`diff --name-only --no-renames ${VORFAHR} ${BASIS}`), g.aufrufe.join(' | '))
+  }
+  const normal = [{ ...pr }, { ...pr, pfade: ['a.ts', 'c.md'] }]
+  for (const p of normal) {
+    const g = gitAttrappe(GIT_DATEIEN)
+    const r = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', p, new Map(), undefined, g.git)
+    pruefe('N-366 normaler Vergleich (299 Dateien): wie bisher aus dem Vergleich, git wird nicht gefragt', r.unklar === null && r.fehler.length === 2 && g.aufrufe.length === 0, g.aufrufe.join(' | '))
+  }
+  // fail closed: gemeinsame Zieldatei steht in der git-Liste, der PR ändert sie auch
+  const gemeinsam = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gitAttrappe(`${GIT_DATEIEN}a.ts\n`).git)
+  pruefe('N-366 Zieldatei a.ts steht in der git-Liste der Basis und im PR: unklar (nicht dauerhaft), nichts gemeldet', typeof gemeinsam.unklar === 'string' && gemeinsam.unklar.includes('a.ts') && gemeinsam.fehler.length === 0 && gemeinsam.dauerhaft === undefined, JSON.stringify(gemeinsam))
+  const umbenennung = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gitAttrappe(`${GIT_DATEIEN}a.ts\nb2.ts\n`).git)
+  pruefe('N-366 git-Liste mit Ursprungsname (a.ts bei Umbenennung): unklar', typeof umbenennung.unklar === 'string' && umbenennung.unklar.includes('a.ts'))
+  const kaputt = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gitAttrappe('', { wirft: true }).git)
+  pruefe('N-366 git scheitert: weiter „unklar“, dauerhaft (fail closed)', typeof kaputt.unklar === 'string' && /300 oder mehr Dateien/.test(kaputt.unklar) && kaputt.dauerhaft === true && kaputt.fehler.length === 0, JSON.stringify(kaputt))
+  const gV = gitAttrappe(GIT_DATEIEN)
+  const ohneVorfahr = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, ohneVorfahr: true, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gV.git)
+  pruefe('N-366 Vorfahr fehlt in der Antwort: unklar, dauerhaft, git wird nicht gefragt', typeof ohneVorfahr.unklar === 'string' && ohneVorfahr.dauerhaft === true && gV.aufrufe.length === 0)
+  // die echte Welt reicht ihr git an die Prüfung weiter (Mutant: Welt lässt es weg -> Vorgabe gitLokal, hier unerreichbar)
+  const gW = gitAttrappe(GIT_DATEIEN)
+  const welt = echteWelt({ gh: ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true, git: gW.git })
+  const rW = welt.ankerRot(pr)
+  pruefe('N-366 Welt: ankerRot nutzt das git der Welt, großer Vergleich wird geprüft (zwei tote Anker)', rW.unklar === null && rW.fehler.length === 2 && gW.aufrufe.length === 3, JSON.stringify(rW) + gW.aufrufe.join(' | '))
+  const g2 = gitAttrappe(GIT_DATEIEN, { flach: 'false' })
+  ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, g2.git)
+  pruefe('N-366 vollständiger Klon: ohne --depth geholt', g2.aufrufe.includes(`fetch --quiet --no-tags origin ${VORFAHR} ${BASIS}`), g2.aufrufe.join(' | '))
 }
 {
   // Der PR löscht eine Liste der Basis (y.json: 404 am Kopf) und legt eine neue mit totem Anker an: nur die neue wird gemeldet

@@ -38,6 +38,7 @@ import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
 import { praefixTitel } from './meldung-praefix.ts'
 import { filmGenreZusatz } from './film-genre-zusatz.ts'
+import { namensgleichLoesen, type NamensBefund } from './titel-namensgleich.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
@@ -119,19 +120,20 @@ export interface Treffer {
  * die bezieht sich der Reihenname.
  *
  * Was sich nicht zuordnen lässt, wird **verworfen**, nicht geraten. Eine
- * Meldung am falschen Anime wäre schlimmer als gar keine.
+ * Meldung am falschen Anime wäre schlimmer als gar keine. Tragen mehrere Titel genau diesen Namen, wählt `namensgleichLoesen` nur bei einem
+ * Unterscheidungsmerkmal; sonst kommt `{ mehrdeutig }` zurück, nie der erste der Liste.
  */
-export function findeTitel(artikelTitel: string, titel: Title[]): Treffer | undefined {
+export function findeTitel(artikelTitel: string, titel: Title[], kategorie?: string): Treffer | Extract<NamensBefund, { mehrdeutig: unknown }> | undefined {
   const namen = [...artikelTitel.matchAll(/»([^«]+)«/g)].map((m) => m[1])
   if (!namen.length) return undefined
 
-  const exakt = new Map<string, Title>()
+  const exakt = new Map<string, Title[]>()
   const alle: [string, Title][] = []
   for (const t of titel) {
     for (const n of [t.titleDe, t.titleEn, t.titleRomaji]) {
       if (!n) continue
       const k = norm(n)
-      if (!exakt.has(k)) exakt.set(k, t)
+      exakt.set(k, [...(exakt.get(k) ?? []), t])
       alle.push([k, t])
     }
   }
@@ -140,7 +142,10 @@ export function findeTitel(artikelTitel: string, titel: Title[]): Treffer | unde
     const k = norm(name)
     if (!k) continue
     const genau = exakt.get(k)
-    if (genau) return { titel: genau, genau: true }
+    if (genau) {
+      const befund = namensgleichLoesen(genau, artikelTitel, kategorie, teilAusUeberschrift(artikelTitel)?.nummer !== undefined)
+      return 'titel' in befund ? { titel: befund.titel, genau: true } : befund
+    }
     // Kurze Bruchstücke treffen zu viel — „Air" fände ein Dutzend Serien.
     if (k.length < 4) continue
     const kandidaten = alle.filter(([n]) => n.startsWith(k)).map(([, t]) => t)
@@ -268,12 +273,12 @@ function reihenTeil(basis: Title, alle: Title[], text: string): Title | undefine
  * zuordenbaren Titel wird verworfen. Eine Meldung, die niemand einem Anime
  * zuordnen kann, hilft auch niemandem.
  */
-export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string): Meldung[] {
+export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string, mehrdeutig?: Vorschlag[]): Meldung[] {
   const out: Meldung[] = []
   for (const v of vorschlaege) {
-    const gefunden = v.titleId
-      ? titel.find((t) => t.id === v.titleId)
-      : findeTitel(v.articleTitle, titel)?.titel
+    const benannt = v.titleId ? undefined : findeTitel(v.articleTitle, titel, v.category)
+    if (benannt && 'mehrdeutig' in benannt) { mehrdeutig?.push(v); continue } // mehrere Titel gleichen Namens: keiner wird geraten
+    const gefunden = v.titleId ? titel.find((t) => t.id === v.titleId) : benannt?.titel
     if (!gefunden) continue
     /**
      * Lässt sich die Staffel nicht auflösen, wird die Meldung **verworfen**.
@@ -550,7 +555,8 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
     const t = kandidaten.find((k) => k.id === v.titleId)
     return t && { titel: t }
   }
-  const treffer = findeTitel(v.articleTitle, kandidaten)
+  const treffer = findeTitel(v.articleTitle, kandidaten, v.category)
+  if (treffer && 'mehrdeutig' in treffer) return { mehrdeutig: true }
   if (treffer?.genau) return { titel: treffer.titel }
   const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme) : undefined
   if (sammel) return { titel: sammel }

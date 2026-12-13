@@ -157,6 +157,7 @@ const fool = titel({ id: 5, jpYear: 2026, titleDe: 'Fool Night', titleEn: '', ti
 const bestand = [rezero2, rezeroSpaet, rezero, air, fool]
 const gefunden = (artikel: string, liste = bestand) => {
   const t = findeTitel(artikel, liste)
+  if (t && 'mehrdeutig' in t) return { mehrdeutig: t.mehrdeutig.map((x) => x.id) }
   return t ? { id: t.titel.id, genau: t.genau } : undefined
 }
 gleich('findeTitel: keine Guillemets', gefunden('Fool Night startet am 5. Dezember'), undefined)
@@ -182,7 +183,7 @@ gleich('findeTitel: Namensanfang, nicht Teilstück mittendrin', gefunden('»Nigh
 gleich('findeTitel: zu kurzer erster Name bricht nicht ab, der zweite zählt', gefunden('»Foo« und »Fool Night«'), { id: 5, genau: true })
 gleich('findeTitel: Titelname ohne Buchstaben und Ziffern ist kein Schlüssel für einen leeren Namen', gefunden('»!!!«', [titel({ id: 30, titleDe: '???' })]), undefined)
 gleich('findeTitel: leere Titelliste', gefunden('»Fool Night«', []), undefined)
-gleich('findeTitel: bei doppeltem Namen gewinnt der erste der Liste', gefunden('»Gleicher Name«', [titel({ id: 20, titleDe: 'Gleicher Name' }), titel({ id: 10, titleDe: 'Gleicher Name' })]), { id: 20, genau: true })
+gleich('findeTitel: bei doppeltem Namen ohne Merkmal gewinnt nicht der erste der Liste, sondern es ist mehrdeutig (Merkmale: check-findetitel-mehrdeutig.ts)', gefunden('»Gleicher Name«', [titel({ id: 20, titleDe: 'Gleicher Name' }), titel({ id: 10, titleDe: 'Gleicher Name' })]), { mehrdeutig: [20, 10] })
 
 // ---- teilAusUeberschrift: Staffel oder Film, Nummer aus Ziffer (Vorrang) oder Ordinalwort
 gleich('teilAusUeberschrift: ohne Staffel und Film', teilAusUeberschrift('Neuer Trailer zu »X« veröffentlicht'), undefined)

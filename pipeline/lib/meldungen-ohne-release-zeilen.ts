@@ -1,6 +1,6 @@
 import { HERABGESTUFT } from './bestand-warnzeile.ts'
 import { gegenBekannte, type OhneReleaseBefund } from './meldungen-ohne-release.ts'
-import type { Verluste } from './meldungen.ts'
+import type { Verluste, Vorschlag } from './meldungen.ts'
 
 /** Die Ausgabezeilen des Bestandswächters: eine Zählzeile, dazu je Abweichung von der Liste eine `⚠ WARNUNG`-Zeile (`bestand_warnungen`). */
 export function zeilenOhneRelease(befunde: OhneReleaseBefund[], bekannt: readonly string[], stand: string): string[] {
@@ -20,4 +20,9 @@ export function mehrdeutigZeile(v: Verluste): string | undefined {
 export function verlustZeile(v: Verluste): string {
   const gezaehlt = `${v.nurStart.length} nur Sammelartikel-Start, ${v.schonBelegt.length} schon belegt`
   return `Meldungen mit Termin ohne Release: ${v.ohneTitel.length} ohne Titel, ${v.mehrdeutig.length} mit mehrdeutigem Kurznamen, ${v.ohneTeil.length} mit unklarem Teil, ${v.ohneAnbieter.length} ohne Anbieter; gezählt, kein Verlust: ${gezaehlt} (Streaming mit deutschem Ton: data/proposals/nicht-zugeordnet.json)`
+}
+
+/** Die Logzeile von `schreibeMeldungen`: Meldungen, deren Name mehrere Titel trägt, ohne Merkmal, das einen wählt (`lib/titel-namensgleich.ts`) — nicht in `meldungen.json`, mit Überschrift. */
+export function mehrdeutigeMeldungenZeile(liste: Pick<Vorschlag, 'articleTitle'>[]): string | undefined {
+  return liste.length ? `${liste.length} Meldungen nennen einen Namen, den mehrere Titel tragen, ohne Jahr, Format oder Teil, der einen wählt — keinem Titel zugeordnet: ${liste.map((m) => m.articleTitle).join(' | ')}` : undefined
 }

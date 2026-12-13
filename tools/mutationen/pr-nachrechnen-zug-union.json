@@ -1,0 +1,8 @@
+[
+  {"name": "Kontrolle unmutiert", "aenderungen": []},
+  {"name": "zugStandAmKopf: Union-Dateien werden nicht gefiltert (Zeile 95, alter Fehler)", "aenderungen": [{"datei": "tools/pr-nachrechnen-zug.mjs", "suche": "ohneUnionDateien(ueberschneidung(a.pfade, zugPfade), git)", "ersetze": "ueberschneidung(a.pfade, zugPfade)", "zeile": 95}], "tests": ["node tools/nacht-merger-ueberschneidung.test.mjs"]},
+  {"name": "ohneUnionDateien: unlesbare .gitattributes gilt als keine Überschneidung (Zeile 109)", "aenderungen": [{"datei": "tools/pr-nachrechnen-zug.mjs", "suche": "    return gemeinsam", "ersetze": "    return []", "zeile": 109}], "tests": ["node tools/nacht-merger-ueberschneidung.test.mjs"]},
+  {"name": "ohneUnionDateien: es bleiben nur die Union-Dateien (Zeile 112)", "aenderungen": [{"datei": "tools/pr-nachrechnen-zug.mjs", "suche": "filter((p) => !union.includes(p))", "ersetze": "filter((p) => union.includes(p))", "zeile": 112}], "tests": ["node tools/nacht-merger-ueberschneidung.test.mjs"]},
+  {"name": "ohneUnionDateien: alles gilt als Union (Zeile 111)", "aenderungen": [{"datei": "tools/pr-nachrechnen-zug.mjs", "suche": "unionPfade(attribute, gemeinsam)", "ersetze": "gemeinsam", "zeile": 111}], "tests": ["node tools/nacht-merger-ueberschneidung.test.mjs"]},
+  {"name": "ohneUnionDateien: .gitattributes der Basis des PR statt zug (falscher Ort, Zeile 107)", "aenderungen": [{"datei": "tools/pr-nachrechnen-zug.mjs", "suche": "refs/remotes/origin/${ZUG}:.gitattributes", "ersetze": "HEAD:.gitattributes", "zeile": 107}], "tests": ["node tools/nacht-merger-ueberschneidung.test.mjs"]}
+]

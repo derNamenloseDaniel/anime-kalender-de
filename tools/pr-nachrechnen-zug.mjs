@@ -7,6 +7,7 @@
  */
 import { spawnSync } from 'node:child_process'
 import { kopfZeitVon } from './liegegut.mjs'
+import { unionPfade } from './nacht-merger-anker.mjs'
 import { hinterZugGrund, ketteErfolgGrund, nurHinterZug, ueberschneidung } from './nacht-merger-wahl.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { torUrteil } from './zug-tor.mjs'
@@ -91,7 +92,24 @@ export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
   if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
   if (a.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
   const zugPfade = zugPfadeSeit(a.basis, { gh, git, repoPfad })
-  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ueberschneidung(a.pfade, zugPfade) }
+  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ohneUnionDateien(ueberschneidung(a.pfade, zugPfade), git) }
+}
+
+/**
+ * Aus der Überschneidung die Pfade streichen, die `.gitattributes` auf zug (Spitze, nach `zugPfadeSeit` geholt) mit `merge=union` führt: daraus wird nie
+ * ein Konflikt (N-309; 22 von 49 „hinter zug“-Zeilen am 12.12.2026 nannten nur solche Listen). Ist die Datei nicht lesbar, bleibt die Überschneidung
+ * unverändert (im Zweifel Nachzug wie bisher).
+ */
+function ohneUnionDateien(gemeinsam, git) {
+  if (gemeinsam.length === 0) return gemeinsam
+  let attribute
+  try {
+    attribute = git(['show', `refs/remotes/origin/${ZUG}:.gitattributes`])
+  } catch {
+    return gemeinsam
+  }
+  const union = unionPfade(attribute, gemeinsam)
+  return gemeinsam.filter((p) => !union.includes(p))
 }
 
 /**

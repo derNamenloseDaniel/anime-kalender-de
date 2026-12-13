@@ -6471,7 +6471,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         kasten = kastenSkelett()
         kasten.classList.add('ak-nur-huelle')
       }
-      listenZeilen().durchgangEndeZeigen(kasten)
 
       /*
         **Jede Zeile hat ihren Platz, und der bleibt leer, bis sein Inhalt da
@@ -6482,6 +6481,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       aniSearchVerweisTakt(kasten)
       fussMitteTakt(kasten)
       meldeZeileTakt(kasten)
+      listenZeilen().durchgangEndeZeigen(kasten)
     } catch {
       /* Ohne Kasten bleibt er, wo er ist. */
     }

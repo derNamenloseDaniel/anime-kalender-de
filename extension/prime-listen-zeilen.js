@@ -64,11 +64,16 @@
   /**
    * Der Ergebnisbericht des letzten Durchgangs im Kasten unten rechts (`box`), wie bei Netflix und Disney+ (`durchgang-ende.js`);
    * ohne Bericht bleibt der Platz leer. Vorher stand er als Fließtext oben in der Prüfliste (Daniel, 13.12.2026).
+   * Wirft nie: ein unlesbares gespeichertes Ende darf die übrigen Kastenzeilen des Takts nicht mitnehmen (Prüfer, PR 6778).
    */
   function durchgangEndeZeigen(welt, box) {
-    const { primeLaufEndeLesen, suchOffen } = welt
-    const ende = primeLaufEndeLesen()
-    globalThis.akDurchgangEndeZeigen(box, ende ? akPrimeEndeDaten({ ...ende, suchen: suchOffen().length }) : null)
+    try {
+      const { primeLaufEndeLesen, suchOffen } = welt
+      const ende = primeLaufEndeLesen()
+      globalThis.akDurchgangEndeZeigen?.(box, ende ? akPrimeEndeDaten({ ...ende, suchen: suchOffen().length }) : null)
+    } catch {
+      /* Dann fehlt nur der Bericht, nicht der Kasten. */
+    }
   }
 
   /** Eine Titelzeile der Liste: Verweis, „nicht da", Zahl der Einträge, Fortschritt; `grundZeile`: Pille nur „offen“ (Bereich „Erneut melden“). */

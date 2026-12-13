@@ -55,7 +55,26 @@ console.log('Prime')
   ende = null
   zeilen.durchgangEndeZeigen(box)
   pruefe('… ohne gespeichertes Ende räumt er den Platz (null)', aufrufe[1]?.box === box && aufrufe[1]?.daten === null, aufrufe[1])
+  const kaputt = k.akPrimeListenZeilen({ primeLaufEndeLesen: () => { throw new Error('unlesbar') }, suchOffen: () => [] })
+  let geworfen = null
+  try {
+    kaputt.durchgangEndeZeigen(box)
+  } catch (e) {
+    geworfen = e
+  }
+  pruefe('… wirft nie (unlesbares Ende darf die übrigen Kastenzeilen nicht mitnehmen)', geworfen === null, String(geworfen))
+  const ohne = sandkasten()
+  delete ohne.k.akDurchgangEndeZeigen
+  vm.runInContext(lies('prime-listen-zeilen.js'), ohne.k)
+  geworfen = null
+  try {
+    ohne.k.akPrimeListenZeilen({ primeLaufEndeLesen: () => ({ grund: 'x' }), suchOffen: () => [] }).durchgangEndeZeigen(box)
+  } catch (e) {
+    geworfen = e
+  }
+  pruefe('… auch ohne geladenen Endkasten (Kulisse ohne durchgang-ende.js)', geworfen === null, String(geworfen))
   const amazon = lies('amazon.js')
+  pruefe('amazon.js: der Bericht kommt als letzte Zeile des Kasten-Takts, nach meldeZeileTakt', /meldeZeileTakt\(kasten\)\n {6}listenZeilen\(\)\.durchgangEndeZeigen\(kasten\)\n {4}\} catch/.test(amazon))
   pruefe('amazon.js zeichnet ihn im Kasten-Takt, nicht mehr in der Prüfliste', /\n {6}listenZeilen\(\)\.durchgangEndeZeigen\(kasten\)\n/.test(amazon) && !/durchgangEndeZeile/.test(amazon))
   pruefe('kein eigener Prime-Text mehr (akPrimeEndeText)', !/akPrimeEndeText/.test(amazon + lies('prime-titelseite.js') + lies('prime-listen-zeilen.js')))
 }

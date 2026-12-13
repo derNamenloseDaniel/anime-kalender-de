@@ -115,12 +115,10 @@ const seite = `<!doctype html><meta charset="utf-8">
     <label class="ak-such-auswahl">
       <input type="checkbox" checked>
       Kauf/Abo · Is this a Zombie? (B0BYY9NN5D)
-      <button type="button" class="ak-such-sprung">öffnen</button>
     </label>
     <label class="ak-such-auswahl">
       <input type="checkbox" checked>
       Kauf/Abo · Is this a Zombie? (B0B8TN9LSJ)
-      <button type="button" class="ak-such-sprung">öffnen</button>
     </label>
   </div>
   <div class="ak-z-melden"><span class="ak-such-fertig">gemeldet ✓</span></div>

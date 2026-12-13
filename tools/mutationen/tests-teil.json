@@ -1,0 +1,16 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "leseTeil: ohne --teil kein null mehr", "datei": "tools/tests-teil.mjs", "zeile": 9, "suche": "if (i < 0) return null", "ersetze": "if (i < 0) return { k: 1, n: 1 }", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "leseTeil: Option an Stelle 0 gilt nicht mehr", "datei": "tools/tests-teil.mjs", "zeile": 9, "suche": "if (i < 0) return null", "ersetze": "if (i < -1) return null", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "leseTeil: Form k/n nicht mehr geprüft", "datei": "tools/tests-teil.mjs", "zeile": 13, "suche": "if (!m || k < 1", "ersetze": "if (k < 1", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "leseTeil: k = 0 erlaubt", "datei": "tools/tests-teil.mjs", "zeile": 13, "suche": "k < 1 ||", "ersetze": "k < 0 ||", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "leseTeil: k > n erlaubt", "datei": "tools/tests-teil.mjs", "zeile": 13, "suche": "k > n)", "ersetze": "k > n + 1)", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "leseTeil: k = n verboten", "datei": "tools/tests-teil.mjs", "zeile": 13, "suche": "k > n)", "ersetze": "k >= n)", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: unbekannte langsame Namen bleiben im Vorderteil", "datei": "tools/tests-teil.mjs", "zeile": 19, "suche": "langsam.filter((t) => tests.includes(t))", "ersetze": "langsam.filter((t) => true)", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: langsame Tests doppelt im Rest", "datei": "tools/tests-teil.mjs", "zeile": 20, "suche": "tests.filter((t) => !vorn.includes(t))", "ersetze": "tests.filter((t) => true)", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: Rest vor den langsamen", "datei": "tools/tests-teil.mjs", "zeile": 20, "suche": "[...vorn, ...tests.filter((t) => !vorn.includes(t))]", "ersetze": "[...tests.filter((t) => !vorn.includes(t)), ...vorn]", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: Teil k nimmt Rest k statt k-1", "datei": "tools/tests-teil.mjs", "zeile": 21, "suche": "p % n === k - 1", "ersetze": "p % n === k", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: Teil k nimmt Rest k-2", "datei": "tools/tests-teil.mjs", "zeile": 21, "suche": "p % n === k - 1", "ersetze": "p % n === k - 2", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: Modulus n+1", "datei": "tools/tests-teil.mjs", "zeile": 21, "suche": "p % n === k - 1", "ersetze": "p % (n + 1) === k - 1", "tests": ["node tools/tests-teil.test.mjs"] },
+  { "name": "waehleTeil: Ergebnis in Folge-Reihenfolge statt Eingabe", "datei": "tools/tests-teil.mjs", "zeile": 22, "suche": "return tests.filter((t) => meine.has(t))", "ersetze": "return folge.filter((t) => meine.has(t))", "tests": ["node tools/tests-teil.test.mjs"] }
+]

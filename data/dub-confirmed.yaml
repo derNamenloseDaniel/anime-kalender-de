@@ -33586,6 +33586,18 @@
       dub: false
   checkedAt: '2026-10-15'
   note: "Folge 1 ohne deutschen Ton — Anbieter zählt durch, hier auf die Staffel umgerechnet — Tonspuren: ja"
+- anilistId: 105228
+  title: "Dorohedoro"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1375-dorohedoro
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 12
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  checkedAt: '2026-12-07'
+  note: "Folgen 1–12 mit deutschem Ton — ADN-API Show 1375 (data/adn-raw/1375.json.gz, Lauf vom 03.12.2026, Katalog data/adn-catalog.json scrapedAt 2026-12-07T05:30Z): ADN-Staffel 1 (Videos 31263–31274) trägt seit dem 03.12.2026 `vde` je Folge, vorher nur `vostde` (Commit 0bf9784514: alle zwölf nur `vostde`; data/adn-vde-historie.json: 31263–31275 am 2026-12-03). Löst die Messung vom 15.10.2026 (ohne deutschen Ton) ab: die deutsche Fassung kam nachträglich. ADN-Staffel 1 und unser Titel zählen gleich (Folge n = Folge n); die OVA (Video 31275) gehört zu 114622, nicht hierher"
 - anilistId: -115577
   title: "Sonic Prime"
   platform: netflix

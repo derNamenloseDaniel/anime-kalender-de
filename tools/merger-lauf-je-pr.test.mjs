@@ -97,6 +97,7 @@ const SOLL = [
   ['ZEIT', 'ohne Grundzeile'],
   ['EREIGNIS', 'ohne Grundzeile'],
   ['NACHPRÜFUNG OFFEN', 'ohne Grundzeile'],
+  ['KEINE NACHPRÜFUNG', 'ohne Grundzeile'],
   ['NACHPRÜFUNG-LABEL FEHLGESCHLAGEN', 'ohne Grundzeile'],
   ['MERGER-LABEL FEHLGESCHLAGEN', 'ohne Grundzeile'],
   ['ÜBERNAHME ANGESTOSSEN', 'ohne Grundzeile'],

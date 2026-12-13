@@ -1140,7 +1140,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "geschoben",
         "ersetze": "...{}",
-        "zeile": 70
+        "zeile": 83
       }
     ],
     "tests": [
@@ -1154,7 +1154,7 @@
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "fehler",
         "ersetze": "...{}",
-        "zeile": 70
+        "zeile": 83
       }
     ],
     "tests": [

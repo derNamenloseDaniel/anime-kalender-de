@@ -2209,6 +2209,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         */
         zugang: k.getAttribute('data-card-entitlement') ?? '',
         url: k.querySelector('a[href*="/gp/video/detail/"]')?.getAttribute('href') ?? null,
+        /* „2021 · 2 Staffeln": Die Reihenkarte führt weitere Staffeln im Wähler (`beurteileTreffer`, 13.12.2026). */
+        staffeln: Number(/(\d+)[\s ]*(?:Staffeln|Seasons)\b/.exec(k.textContent ?? '')?.[1]) || null,
       })),
       /*
         **Eine Suche ohne jede Karte, die das selbst sagt, ist gelesen.**
@@ -3557,21 +3559,16 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       nennt beide Jahre.
     */
     const jahrZeilen = []
-    if (Number.isFinite(auftrag.jahr)) {
+    /* Seite der Reihe, falsche Staffel: Der Staffel-Hinweis sagt alles, ihr Jahr ist das einer anderen Staffel (13.12.2026). */
+    if (Number.isFinite(auftrag.jahr) && !staffelAbweichung(auftrag).falsch) {
       /*
-        Das Jahr steht schon da: Der Mitleser liest `releaseYear` aus dem
-        Hydration-Block und schickt es als `seite.jahr` mit. Kein zweiter Parse,
-        keine neue Messung — genau die Sorte Arbeit, die heute schon einmal einen
-        Rechner lahmgelegt hat.
-      */
-      /*
-        In try, nicht mit `?.`: Ist der Name im Geltungsbereich gar nicht
-        angelegt, wirft auch die optionale Kette — dieselbe tote Zone, die heute
-        schon `knopf` betroffen hat.
+        `seite.jahr` ist `releaseYear` des Hydration-Blocks (Mitleser, kein zweiter Parse); es gilt nur für die Staffel
+        dieses Blocks (`akPrimeSeitenJahrGilt`). In try, nicht mit `?.`: Auch die optionale Kette wirft in der toten Zone.
       */
       let seitenJahr = null
       try {
-        seitenJahr = Number.isFinite(gesehen?.seite?.jahr) ? gesehen.seite.jahr : null
+        const gilt = globalThis.akPrimeSeitenJahrGilt?.(gesehen?.seite, asin(), staffelNummer()) !== false
+        if (gilt && Number.isFinite(gesehen?.seite?.jahr)) seitenJahr = gesehen.seite.jahr
       } catch {
         seitenJahr = null
       }
@@ -7632,7 +7629,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     globalThis.akPrimeTitelErgebnis(lauf, f.kennung, Boolean(daten.ok && daten.gesendet), liste[lauf.titel]?.url, frischGemeldet)
     if (/kein Token/.test(String(daten.grund ?? ''))) return primeLaufBeenden(lauf, 'kein Token in den Optionen')
     if (!lauf.planBekannt) {
-      const { eintraege: staffeln, verloren } = globalThis.akPrimePlanEintraege(daten.staffeln, [f.kennung, daten.hier], lauf.plan)
+      const { eintraege, verloren } = globalThis.akPrimePlanEintraege(daten.staffeln, [f.kennung, daten.hier], lauf.plan)
+      const staffeln = globalThis.akPrimeStaffelBinden(lauf.suche, f.kennung, daten.staffeln, eintraege, { auswahlKopf, erwartungZu, auswahlSpeichern, staffelImTitel })
       for (const s of staffeln) lauf.staffelNr[s.eintrag] = s.nummer
       lauf.plan.push(...staffeln.map((s) => s.eintrag))
       lauf.planBekannt = true

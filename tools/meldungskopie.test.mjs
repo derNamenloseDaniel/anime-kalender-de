@@ -412,5 +412,54 @@ const ziehSchritt = schritte.findIndex((s) => /meldungskopie\.mjs ziehen/.test(s
 assert.ok(ziehSchritt >= 0)
 assert.equal(schritte.indexOf(meldung[0]), ziehSchritt + 1)
 
+/* ---- Kommandozeile (N-353): Verdrahtung von holen, abfrage und ziehen als Prozess; Mutationsliste tools/mutationen/meldungskopie.json ---- */
+// Kopie der Werkzeug-Dateien mit einem wrangler, der gelingt (Schema und Export wie im Lauf): `ziehen --ziel …` schreibt wirklich dorthin.
+const werkzeug2 = join(ordner, 'werkzeug2')
+mkdirSync(join(werkzeug2, 'tools'), { recursive: true })
+for (const datei of readdirSync(join(WURZEL, 'tools')).filter((d) => /^meldungskopie.*\.mjs$/.test(d) && !d.endsWith('.test.mjs'))) {
+  copyFileSync(join(WURZEL, 'tools', datei), join(werkzeug2, 'tools', datei))
+}
+mkdirSync(join(werkzeug2, 'node_modules/wrangler/bin'), { recursive: true })
+writeFileSync(
+  join(werkzeug2, 'node_modules/wrangler/bin/wrangler.js'),
+  `const a = process.argv.slice(2)\nif (a[1] === 'export') require('node:fs').writeFileSync(a[a.indexOf('--output') + 1], ${JSON.stringify(EXPORT)})\nelse process.stdout.write(${JSON.stringify(SCHEMA_JSON)})\n`,
+)
+const cli2 = (umgebung, ...args) => spawnSync(process.execPath, [join(werkzeug2, 'tools/meldungskopie.mjs'), ...args], { encoding: 'utf8', timeout: 60_000, env: { ...UMGEBUNG, ...umgebung } })
+{
+  const ziel2 = join(ordner, 'ziel2.enc')
+  const gezogen2 = cli2({ GITHUB_ACTIONS: 'true', LAUF_TOKEN: TOKEN, ...CF }, 'ziehen', '--ziel', ziel2)
+  assert.equal(gezogen2.status, 0, gezogen2.stderr)
+  assert.equal(gezogen2.stdout.trim(), 'Kopie gebaut: {"pruefung":2,"prime_folge":3,"titel_zeile":1}')
+  assert.equal(existsSync(ziel2), true, 'ziehen schreibt an --ziel')
+}
+{
+  // holen mit einem gh, das es nicht gibt (GH_BIN): der Fehler nennt es, und der Standardordner unter der Wurzel ist (geschachtelt) angelegt.
+  const keinGh = join(ordner, 'kein-gh-hier')
+  const geholt = cli2({ LAUF_TOKEN: TOKEN, GH_BIN: keinGh }, 'holen')
+  assert.equal(geholt.status, 1, geholt.stdout)
+  assert.ok(geholt.stderr.includes(keinGh), `der Fehler nennt das gh aus GH_BIN: ${geholt.stderr}`)
+  // Nicht als Literal (Vorbild bau-vergleich-daten.test): check:cache-register sucht Pfade unter data/cache im Quelltext; hier ist es der Standardordner in der Wegwerf-Kopie.
+  assert.equal(existsSync(join(werkzeug2, ...['data', 'cache', 'meldungskopie'])), true, 'holen legt den Standardordner an')
+  // Ohne Token bricht holen vor jedem gh-Aufruf ab; --kopie bestimmt den Ordner.
+  const ohneToken = cli2({ GH_BIN: keinGh }, 'holen', '--kopie', join(ordner, 'tief/er/kopie.sqlite'))
+  assert.equal(ohneToken.status, 1)
+  assert.match(ohneToken.stderr, /LAUF_TOKEN fehlt/)
+  assert.equal(existsSync(join(ordner, 'tief/er')), true)
+}
+{
+  // abfrage: MELDUNGSKOPIE ersetzt den Standardort, --kopie hat Vorrang; ohne SQL ein klarer Fehler; genau --max Zeilen sind kein Überlauf.
+  const zaehle = 'SELECT COUNT(*) AS n FROM pruefung'
+  const fehlt = join(ordner, 'gibt-es-nicht.sqlite')
+  assert.equal(cli2({ MELDUNGSKOPIE: basis }, 'abfrage', zaehle).stdout.trim(), '{"n":2}')
+  assert.equal(cli2({ MELDUNGSKOPIE: fehlt }, 'abfrage', zaehle, '--kopie', basis).stdout.trim(), '{"n":2}')
+  assert.equal(cli2({ MELDUNGSKOPIE: fehlt }, 'abfrage', zaehle).status, 1)
+  const leer = cli('abfrage')
+  assert.equal(leer.status, 1)
+  assert.match(leer.stderr, /abfrage braucht eine SQL-Anweisung/)
+  const genau = cli('abfrage', 'SELECT id FROM prime_folge ORDER BY id', '--kopie', basis, '--max', '3')
+  assert.equal(genau.stdout.trim().split('\n').length, 3)
+  assert.doesNotMatch(genau.stderr, /weitere Zeilen/, 'bei genau --max Zeilen fehlt nichts')
+}
+
 rmSync(ordner, { recursive: true, force: true })
 console.log('meldungskopie.test: ok')

@@ -22,7 +22,8 @@ assert.notDeepEqual(verschluessle(klar, TOKEN), geheim)
 
 /* ---- Falscher Schlüssel, verändertes Byte, abgeschnittene Datei ---- */
 assert.throws(() => entschluessle(geheim, 'anderer-token'), /nicht entschlüsseln/)
-for (const stelle of [0, 12, 28, geheim.length - 1]) {
+// 27 ist das letzte Etikett-Byte (ein auf 15 Byte gekürztes Etikett ließ es ungeprüft), 11 das letzte der Nonce.
+for (const stelle of [0, 11, 12, 27, 28, geheim.length - 1]) {
   const kaputt = Buffer.from(geheim)
   kaputt[stelle] ^= 1
   assert.throws(() => entschluessle(kaputt, TOKEN), /nicht entschlüsseln/, `Byte ${stelle} verändert`)

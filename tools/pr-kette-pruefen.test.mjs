@@ -143,6 +143,8 @@ fall('Upload-Action anderer Version', (d) => { hochladenSchritt(d).uses = 'actio
 // tools/pr-kette-waechter.mjs direkt: die Sollfassung ist grün, ein fehlender Job und ein verändertes `if` sind rot.
 assert.deepEqual(pruefeWaechter({ w: structuredClone(SOLL_WAECHTER) }), [])
 assert.equal(pruefeWaechter({}).length, 1)
+// Zwei Jobs mit dem Namen des Wächters (auch zwei Sollfassungen) sind rot: der Vergleich gilt nur für genau einen.
+assert.match(pruefeWaechter({ a: structuredClone(SOLL_WAECHTER), b: structuredClone(SOLL_WAECHTER) })[0], /mehr als ein\) Job/)
 assert.equal(pruefeWaechter({ w: { ...SOLL_WAECHTER, if: "${{ true }}" } }).length, 1)
 const waechter = (d) => d.jobs["daten-zweig-fremd"]
 fall("Wächter fehlt", (d) => { delete d.jobs["daten-zweig-fremd"] }, /Kein \(oder mehr als ein\) Job mit dem Namen "Zweig daten\/ nur für Sammler"/)

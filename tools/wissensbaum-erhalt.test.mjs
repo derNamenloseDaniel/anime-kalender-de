@@ -219,7 +219,7 @@ function ersetze(w, pfad, alt, neu) {
 function echtesPaar() {
   const gruen = echtLauf()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 32\/32 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
+  const m = /^Erhalt: Sätze 610\/615 \(5 Ausnahmen, 110 kurz\), K 63\/63, Lehre 24\/24, Pfade 136\/136; Blätter 33\/33 verwiesen; Kern (\d+) Zeichen$/m.exec(gruen.stdout)
   assert.ok(m, gruen.stdout)
   const ausnahmen = JSON.parse(readFileSync(join(REPO, 'tools/wissensbaum/bauer-ausnahmen.json'), 'utf8'))
   assert.equal(ausnahmen.length, 5, 'drei Sätze aus A4 (PR 5721) und zwei aus Q7b (Prüfliste ohne Sortierpflicht) sind geändert')
@@ -242,7 +242,7 @@ function echtesPaar() {
   assert.match(lehre.stdout, /, Lehre 24\/24, /)
   const ohneZeilen = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', '\nBlätter: ', '\nBlaetter: '))
   assert.equal(ohneZeilen.status, 1, 'alle „Blätter:“-Zeilen entfernt')
-  assert.match(ohneZeilen.stdout, /; Blätter 3\/32 verwiesen;/)
+  assert.match(ohneZeilen.stdout, /; Blätter 4\/33 verwiesen;/)
   const ohneAusloeser = echtLauf((w) => ersetze(w, '.claude/agents/bauer.md', 'B runden (nach dem Prüferurteil, vor dem Bericht)', 'B runden'))
   assert.equal(ohneAusloeser.status, 1)
   assert.match(ohneAusloeser.stdout, /^Verweis ohne Auslöser: B runden$/m)
@@ -257,7 +257,7 @@ function echtesPaar() {
   assert.match(ohneIndexZeile.stdout, /^Blatt ohne Verweis: \.claude\/baum\/pruefen\/testen\/beruehrt-1b\.md$/m)
   const ohneIndex = echtLauf((w) => rmSync(join(w, '.claude/baum/pruefen/testen/INDEX.md')))
   assert.equal(ohneIndex.status, 1, 'Index gelöscht')
-  assert.match(ohneIndex.stdout, /; Blätter 31\/32 verwiesen;/, 'ohne Index verweist nur der Kern')
+  assert.match(ohneIndex.stdout, /; Blätter 31\/33 verwiesen;/, 'ohne Index verweist nur der Kern')
   return Number(m[1])
 }
 

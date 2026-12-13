@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUSGENOMMEN, ausgenommen, basisFehler, bezeichnerVon, hatBeleg, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
+import { AUSGENOMMEN, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, leseFremd, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
 
 assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
@@ -104,6 +104,54 @@ assert.equal(vermerkAusnahme('Entfernt mit #6511.'), true, 'Vermerk + #PR')
 assert.equal(vermerkAusnahme('Früher hieß sie `folgeNachTakt`.'), false, 'Vermerk ohne Beleg')
 assert.equal(vermerkAusnahme('Der Name `folgeNachTakt` (a1b2c3d).'), false, 'Beleg ohne Vermerkwort schaltet nichts ab')
 assert.equal(vermerkAusnahme('Der Wert `bisher` (a1b2c3d).'), false, 'Vermerkwort nur im Backtick')
+// Beleg-Commit wirklich geprüft (V57): der Prüfer urteilt je (SHA, Name); je Glied ein Fall.
+const attrappe = (tabelle) => (sha, name) => tabelle[`${sha} ${name}`] ?? 'nein'
+const echt = attrappe({ 'a1b2c3d gammaDrei': 'ok', 'b2c3d4e1 gammaDrei': 'nein', 'c3d4e5f6 gammaDrei': 'unbekannt' })
+const satzMit = (sha) => `Früher hieß sie \`gammaDrei\` (${sha}).`
+assert.equal(ausnahmeUrteil(satzMit('a1b2c3d'), 'gammaDrei', echt), 'ok', 'echter SHA, der den Namen berührt')
+assert.equal(ausnahmeUrteil(satzMit('b2c3d4e1'), 'gammaDrei', echt), null, 'echter SHA, der den Namen nicht berührt: kein Beleg')
+assert.equal(ausnahmeUrteil(satzMit('d4e5f6a1'), 'gammaDrei', echt), null, 'erfundener SHA: kein Beleg')
+assert.equal(ausnahmeUrteil(satzMit('c3d4e5f6'), 'gammaDrei', echt), 'unbekannt', 'Commit im flachen Klon nicht prüfbar')
+assert.equal(ausnahmeUrteil(satzMit('a1b2c3d'), 'alphaEins', echt), null, 'der Beleg gilt je Name: der SHA berührt alphaEins nicht')
+assert.equal(ausnahmeUrteil('Früher `gammaDrei` (b2c3d4e1, a1b2c3d).', 'gammaDrei', echt), 'ok', 'ein stimmender Beleg unter mehreren genügt')
+assert.equal(ausnahmeUrteil('Früher `gammaDrei` (c3d4e5f6, b2c3d4e1).', 'gammaDrei', echt), 'unbekannt', 'unbekannt vor falsch')
+assert.equal(ausnahmeUrteil('Früher `gammaDrei` (c3d4e5f6, a1b2c3d).', 'gammaDrei', echt), 'ok', 'stimmender Beleg vor unbekanntem')
+assert.equal(ausnahmeUrteil('Früher `gammaDrei` (d4e5f6a1, #6511).', 'gammaDrei', echt), 'ok', 'PR-Nummer genügt der Form nach, auch neben falschem SHA')
+assert.equal(ausnahmeUrteil('Der Name `gammaDrei` (a1b2c3d).', 'gammaDrei', echt), null, 'ohne Vermerkwort kein Urteil')
+assert.equal(ausnahmeUrteil(satzMit('d4e5f6a1'), 'gammaDrei'), 'ok', 'ohne Prüfer zählt die Form')
+const textBeleg = ['Früher `gammaDrei` und `alphaEinsBis` (a1b2c3d).', 'Früher `gammaDrei` (b2c3d4e1).', 'Früher `gammaDrei` (c3d4e5f6).'].join('\n')
+const warnungen = []
+assert.equal(z(veraltet(textBeleg, new Set(), echt, (w) => warnungen.push(`${w.zeile}:${w.name}`))), '1:alphaEinsBis 2:gammaDrei', 'je Name geurteilt: a1b2c3d trägt gammaDrei, nicht alphaEinsBis; b2c3d4e1 trägt nichts')
+assert.deepEqual(warnungen, ['3:gammaDrei'], 'nicht prüfbar: Warnung statt Fehler')
+assert.equal(z(veraltet(textBeleg, new Set(), echt)), '1:alphaEinsBis 2:gammaDrei', 'ohne warn-Hörer wirft ein nicht prüfbarer Beleg nicht')
+// gitPruefer mit Attrappe: Exit-Codes von cat-file (Commit da?) und log -S (berührt?) und flacher Klon.
+const aufrufe = []
+const gitAttrappe = (flach, vorhanden, beruehrt) => (_w, args) => {
+  aufrufe.push(args.join(' '))
+  if (args[0] === 'cat-file') return { status: vorhanden ? 0 : 1, stdout: '' }
+  if (args[0] === 'rev-parse') return { status: 0, stdout: `${flach}\n` }
+  return { status: 0, stdout: beruehrt ? 'abc\n' : '' }
+}
+assert.equal(gitPruefer('.', gitAttrappe(false, true, true))('a1b2c3d', 'fooBar'), 'ok')
+assert.ok(aufrufe.includes('log -SfooBar --format=%H -n1 a1b2c3d^!'), `nur dieser Commit, nur dieser Name: ${aufrufe}`)
+assert.equal(gitPruefer('.', gitAttrappe(false, true, false))('a1b2c3d', 'fooBar'), 'nein', 'Commit da, Name nicht berührt')
+assert.equal(gitPruefer('.', gitAttrappe(false, false, true))('a1b2c3d', 'fooBar'), 'nein', 'voller Klon, Commit fehlt: erfunden')
+assert.equal(gitPruefer('.', gitAttrappe(true, false, true))('a1b2c3d', 'fooBar'), 'unbekannt', 'flacher Klon, Commit fehlt: nicht prüfbar')
+assert.equal(gitPruefer('.', gitAttrappe(true, true, false))('a1b2c3d', 'fooBar'), 'nein', 'flacher Klon, Commit da, Name nicht berührt: geprüft')
+aufrufe.length = 0
+const gemerkt = gitPruefer('.', gitAttrappe(false, true, true))
+gemerkt('a1b2c3d', 'fooBar')
+gemerkt('a1b2c3d', 'fooBar')
+assert.equal(aufrufe.length, 2, 'dasselbe Paar wird einmal gefragt (cat-file, log)')
+console.log('  ✓ Beleg-Commit: existiert und berührt den Namen; erfunden, falscher Commit, flacher Klon')
+
+// Liste fremder Namen (reine Logik): Quelle Pflicht, Name im Code ist eigen, ungenannt warnt.
+const fr = fremdFehler({ fremdEins: 'AniList-API', fremdZwei: 'ADN', ohneA: '', ohneB: '     ', ohneC: 5, ohneD: 'ab', imCodeA: 'AniList', imCodeB: 'ADN', altEins: 'AniList', altZwei: 'ADN' }, new Set(['imCodeA', 'imCodeB']), new Set(['fremdEins', 'fremdZwei', 'ohneA', 'ohneB', 'ohneC', 'ohneD', 'imCodeA', 'imCodeB']))
+assert.deepEqual(fr.fehler, ['ohneA: Quelle fehlt', 'ohneB: Quelle fehlt', 'ohneC: Quelle fehlt', 'ohneD: Quelle fehlt', 'imCodeA: steht im Code, ist also kein fremder Name (aus der Liste streichen)', 'imCodeB: steht im Code, ist also kein fremder Name (aus der Liste streichen)'])
+assert.deepEqual(fr.warnungen, ['altEins: keine Doku nennt ihn mehr (aus der Liste streichen)', 'altZwei: keine Doku nennt ihn mehr (aus der Liste streichen)'])
+assert.deepEqual(fremdFehler({}, new Set(), new Set()), { fehler: [], warnungen: [] })
+console.log('  ✓ Liste fremder Namen: Quelle Pflicht, Name im Code ist eigen, ungenannt warnt')
+
 // Basisbeleg PR 6488: die Zeile aus news-plan.md, die es nach dem Umbau nicht mehr geben darf.
 assert.equal(z(veraltet('Nummer nach `folgeNachTakt`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '1:folgeNachTakt')
 assert.equal(z(veraltet('Nummer nach `folgeAmVerpasstenTermin()`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '', 'der heutige Name ist in Ordnung')
@@ -160,7 +208,7 @@ try {
   assert.ok(zeilen.includes('docs/wissen/z.md: veraltet 2'), bericht.stdout)
   assert.ok(!bericht.stdout.includes('alphaEins)') && !bericht.stdout.includes('betaZwei)'), `Namen im Code: kein Befund (${bericht.stdout})`)
   assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
-  assert.ok(zeilen.includes('Summe: veraltet 7, davon in datierten Abschnitten 4 (7 verschiedene Namen geprüft)'), bericht.stdout)
+  assert.ok(zeilen.includes('Summe: veraltet 7, davon in datierten Abschnitten 4 (7 verschiedene Namen geprüft, 0 fremde Namen mit Quelle in tools/wissen-bezeichner-fremd.json)'), bericht.stdout)
   const grenzDatei = join(wegwerf, 'tools', 'wissen-bezeichner-grenze.json')
   const ohne = lauf(wegwerf)
   assert.equal(ohne.status, 1, 'ohne Grenzdatei: 0, rot')
@@ -188,6 +236,94 @@ try {
     assert.ok(k.stderr.includes('„veraltet“ ist keine ganze Zahl ≥ 0'), k.stderr)
   }
   console.log('  ✓ Prozess: Bericht, Gate gegen die Grenzdatei, Festschreiben')
+
+  // Beleg-Commit am echten Git: ein Commit, der den Namen berührt, einer, der ihn nicht berührt, ein erfundener SHA.
+  const beleg = join(wegwerf, 'beleg')
+  const kopf = () => spawnSync('git', ['-C', beleg, 'rev-parse', '--short=10', 'HEAD'], { encoding: 'utf8', timeout: 60000 }).stdout.trim()
+  schreibe(beleg, { 'tools/a.ts': 'export function gammaDrei() {}\n' })
+  git(beleg, 'init', '-q')
+  git(beleg, 'add', '-A')
+  git(beleg, 'commit', '-q', '-m', 'trägt gammaDrei')
+  const traegt = kopf()
+  schreibe(beleg, { 'tools/a.ts': 'export function alphaEins() {}\n' })
+  git(beleg, 'commit', '-q', '-am', 'entfernt gammaDrei')
+  const entfernt = kopf()
+  schreibe(beleg, { 'tools/b.ts': 'export const betaZwei = 1\n' })
+  git(beleg, 'add', '-A')
+  git(beleg, 'commit', '-q', '-m', 'fremd')
+  const fremd = kopf()
+  const erfunden = 'deadbee123'
+  schreibe(beleg, {
+    'docs/wissen/b.md': [
+      `Früher \`gammaDrei\` (${traegt}).`, // 1: Beleg berührt den Namen
+      `Früher \`gammaDrei\` (${fremd}).`, // 2: Commit echt, berührt den Namen nicht
+      `Früher \`gammaDrei\` (${erfunden}).`, // 3: erfundener SHA
+      `Entfernt \`gammaDrei\` (${entfernt}).`, // 4: Commit entfernt den Namen: berührt
+      `Früher \`gammaDrei\` (${erfunden}, #6511).`, // 5: PR-Nummer daneben
+      '',
+    ].join('\n'),
+  })
+  git(beleg, 'add', '-A')
+  const echtLauf = lauf(beleg, '--bericht')
+  assert.equal(echtLauf.status, 0, echtLauf.stderr)
+  const echtZeilen = echtLauf.stdout.split('\n')
+  assert.ok(echtZeilen.some((l) => l.includes('(1 verschiedene Namen geprüft')), `die Namen zählen mit dem Beleg-Urteil, nicht nach der Form (${echtLauf.stdout})`)
+  assert.deepEqual(echtZeilen.filter((l) => l.startsWith('  docs')), ['  docs/wissen/b.md:2 veraltet (gammaDrei)', '  docs/wissen/b.md:3 veraltet (gammaDrei)'], `nur falscher und erfundener Beleg bleiben Fund (${echtLauf.stdout})`)
+  assert.ok(!echtLauf.stdout.includes('WARNUNG'), 'voller Klon: keine Warnung')
+  // Flacher Klon: `.git/shallow` macht das Repo flach; ein fehlender Commit ist dann nicht prüfbar (Warnung), kein Fund. Ein vorhandener Commit wird weiter geprüft.
+  writeFileSync(join(beleg, '.git', 'shallow'), `${spawnSync('git', ['-C', beleg, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 60000 }).stdout.trim()}\n`)
+  const flachLauf = lauf(beleg, '--bericht')
+  assert.equal(flachLauf.status, 0, flachLauf.stderr)
+  const flachZeilen = flachLauf.stdout.split('\n')
+  assert.deepEqual(flachZeilen.filter((l) => l.startsWith('  docs')), ['  docs/wissen/b.md:2 veraltet (gammaDrei)'], `flach: nur der echte falsche Beleg bleibt Fund (${flachLauf.stdout})`)
+  assert.ok(flachZeilen.some((l) => l.startsWith('⚠ WARNUNG docs/wissen/b.md:3 (gammaDrei): Beleg-Commit nicht prüfbar')), flachLauf.stdout)
+  assert.equal(flachZeilen.filter((l) => l.includes('WARNUNG')).length, 1, 'nur der fehlende Commit warnt')
+  console.log('  ✓ Beleg-Commit am echten Git: berührt, berührt nicht, erfunden; flacher Klon warnt statt zu fehlen')
+
+  // Liste fremder Namen: Name → Quelle; je Rolle zwei Glieder (gelistet, nicht gelistet, im Code, ohne Quelle, ungenannt).
+  const fremdWurzel = join(wegwerf, 'fremd')
+  const fremdDatei = join(fremdWurzel, 'tools', 'wissen-bezeichner-fremd.json')
+  const fremdListe = (namen) => writeFileSync(fremdDatei, `${JSON.stringify({ namen })}\n`)
+  schreibe(fremdWurzel, {
+    'tools/code.ts': 'export const imCodeA = 1\nexport const imCodeB = 2\n',
+    'tools/wissen-bezeichner-grenze.json': '{ "veraltet": 2 }\n',
+    'docs/wissen/f.md': 'Felder `fremdEins`, `fremdZwei`, `nichtGelistetA` und `nichtGelistetB`; eigen `imCodeA` und `imCodeB`.\n',
+  })
+  git(fremdWurzel, 'init', '-q')
+  git(fremdWurzel, 'add', '-A')
+  fremdListe({ fremdEins: 'AniList-API, quellen.md', fremdZwei: 'ADN-Schnittstelle, quellen.md' })
+  git(fremdWurzel, 'add', '-A') // die Liste ist versioniert: ihre Namen dürfen nicht als Fundort im Code zählen
+  const gut = lauf(fremdWurzel)
+  assert.equal(gut.status, 0, `Gate: zwei Funde an der Grenze 2, die gelisteten fremden Namen sind kein Fund (${gut.stdout}${gut.stderr})`)
+  assert.deepEqual(gut.stdout.split('\n').filter((l) => l.startsWith('  docs')), ['  docs/wissen/f.md:1 veraltet (nichtGelistetA)', '  docs/wissen/f.md:1 veraltet (nichtGelistetB)'], gut.stdout)
+  assert.ok(gut.stdout.includes('2 fremde Namen mit Quelle in tools/wissen-bezeichner-fremd.json'), gut.stdout)
+  assert.ok(!gut.stdout.includes('WARNUNG') && !gut.stdout.includes('FEHLER'), gut.stdout)
+  fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', nichtGelistetA: 'x', nichtGelistetB: '' })
+  const ohneQuelle = lauf(fremdWurzel)
+  assert.equal(ohneQuelle.status, 1, 'Eintrag ohne brauchbare Quelle: rot')
+  assert.ok(ohneQuelle.stderr.includes('2 Einträge falsch'), ohneQuelle.stderr)
+  assert.ok(ohneQuelle.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: nichtGelistetA: Quelle fehlt'), ohneQuelle.stdout)
+  assert.ok(ohneQuelle.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: nichtGelistetB: Quelle fehlt'), ohneQuelle.stdout)
+  fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', imCodeA: 'AniList-API', imCodeB: 'ADN' })
+  const eigen = lauf(fremdWurzel)
+  assert.equal(eigen.status, 1, 'Name steht im Code: rot')
+  assert.ok(eigen.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: imCodeA: steht im Code') && eigen.stdout.includes('imCodeB: steht im Code'), eigen.stdout)
+  fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', altEins: 'AniList-API', altZwei: 'ADN' })
+  const ungenannt = lauf(fremdWurzel)
+  assert.equal(ungenannt.status, 0, `ungenannte Einträge warnen nur (${ungenannt.stderr})`)
+  assert.ok(ungenannt.stdout.includes('⚠ WARNUNG tools/wissen-bezeichner-fremd.json: altEins: keine Doku nennt ihn mehr') && ungenannt.stdout.includes('altZwei: keine Doku nennt ihn mehr'), ungenannt.stdout)
+  writeFileSync(fremdDatei, '{ "namen": [] }\n')
+  assert.throws(() => leseFremd(fremdWurzel), /kein Objekt/, 'eine Feldliste statt Name → Quelle wird abgewiesen')
+  writeFileSync(fremdDatei, '{ "namen": "text" }\n')
+  assert.throws(() => leseFremd(fremdWurzel), /kein Objekt/, 'ein Text statt Name → Quelle wird abgewiesen')
+  writeFileSync(fremdDatei, '{ "namen": ["fremdEins"] }\n')
+  writeFileSync(fremdDatei, '{ "namen": ["fremdEins"] }\n')
+  assert.notEqual(lauf(fremdWurzel).status, 0, 'kaputte Liste ist kein Grün')
+  rmSync(fremdDatei)
+  const ohneListe = lauf(fremdWurzel)
+  assert.equal(ohneListe.status, 1, 'ohne Liste sind die fremden Namen wieder Funde: 4 über Grenze 2')
+  assert.ok(ohneListe.stderr.includes('4 (erlaubt 2)'), ohneListe.stderr)
+  console.log('  ✓ Liste fremder Namen: gelistet gilt, ohne Quelle und im Code rot, ungenannt warnt, ohne Liste kein Freibrief')
 
   // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
   const pr = join(wegwerf, 'pr')

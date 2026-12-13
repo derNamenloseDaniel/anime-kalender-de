@@ -27,7 +27,9 @@ const zustandsBlock = (() => {
   return a < 0 || b < 0 ? '' : quelle.slice(a, b + '  const primeFrames = new Map()'.length)
 })()
 /* Die Hilfen aus `prime-titelseite.js` laden laut Manifest vor `amazon.js` — hier vor dem Block. */
-const hilfen = readFileSync(__dirname + '/prime-titelseite.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8')
+const hilfen = ['prime-titelseite.js', 'prime-durchgang-suche.js', 'prime-titel-abgleich.js', 'prime-staffel-treffer.js']
+  .map((d) => readFileSync(__dirname + '/' + d, 'utf8'))
+  .join(String.fromCharCode(10)) + '\nvar staffelImTitel = globalThis.akPrimeTitelAbgleich.staffelImTitel\n'
 const gtiSprungAttrappe = 'var gtiSprungMerken = () => {}\n' // in amazon.js weit oben; die Gti-Prüfung unten ersetzt sie
 const block = hilfen + '\n' + gtiSprungAttrappe + zustandsBlock + '\n' + quelle.slice(von, bis)
 
@@ -144,6 +146,13 @@ function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswah
   vm.createContext(kontext)
   kontext.selbstGemeldeteSeiten = new Set()
   kontext.auswahlKopf = (u) => suchen[u] ?? null
+  kontext.erwartungZu = (u) => auswahl[u] ?? null
+  w.gespeichert = []
+  kontext.auswahlSpeichern = (a, kennungen) => {
+    w.gespeichert.push({ suchUrl: a.suchUrl, titel: a.titel, kennungen })
+    auswahl[a.suchUrl] = kennungen
+    return Promise.resolve(true)
+  }
   kontext.auswahlZeilen = () => kontext.akPrimeAuswahlZeilen(auswahl, kontext.auswahlKopf, (k) => kontext.selbstGemeldeteSeiten.has(k))
   kontext.kartenOffen = () => kontext.auswahlZeilen().filter((z) => !z.gemeldet).length
   vm.runInContext(readFileSync(__dirname + '/prime-region.js', 'utf8'), kontext)
@@ -798,6 +807,31 @@ for (const [text, teil, ort] of [
   s.ergebnis(s.offen()[0], { hier: 'B0GXHFZ68B', staffeln })
   pruefe('gewählte Karte: auch ihre Staffeln laufen einzeln, nie drei zugleich', s.offen().length === 1 && s.lauf().plan.length === 1, s.offen().map((f) => f.src))
   pruefe('… jede mit dem Auftrag im Tab-Speicher und ihrer Query in der Adresse', s.offen()[0].src.endsWith('_s2') && s.gemerkt.at(-1).zielAsin === 'B0GXHFZ68B', s.gemerkt.at(-1))
+}
+
+/*
+  **Reihenkarte für Staffel 2 (Daniel, 13.12.2026, „The Detective Is Already Dead"):** Gewählt ist B0BXVV5ZWT (S1, die
+  einzige Karte der Suche), Staffel 2 hat im Staffelwähler die eigene ASIN B0HKK8388T. Der Lauf bindet die Wahl an
+  B0HKK8388T, besucht nur sie, und nach der Meldung ist nichts mehr offen — ohne Handgriff.
+*/
+{
+  const DET = 'https://www.amazon.de/s?k=Detective%20Is%20Already%20Dead%202&i=instant-video'
+  const [S1, S2] = ['B0BXVV5ZWT', 'B0HKK8388T']
+  const wahl = [
+    { kennung: S1, nummer: 1, gewaehlt: true, link: `/gp/video/detail/${S1}?ref_=atv_dp_season_select_s1` },
+    { kennung: S2, nummer: 2, gewaehlt: false, link: `/gp/video/detail/${S2}?ref_=atv_dp_season_select_s2` },
+  ]
+  const d = welt({ suchen: { [DET]: { titel: 'The Detective Is Already Dead: Staffel 2', suchbegriff: 'Detective Is Already Dead 2', folgen: 13 } }, auswahl: { [DET]: [S1] } })
+  d.kontext.liste = {}
+  d.kontext.listenId = 'x'
+  vm.runInContext('primeLaufStarten()', d.kontext)
+  pruefe('Detective: der Lauf beginnt auf der gewählten Reihenkarte (S1)', d.offen()[0]?.src.endsWith(S1), d.offen().map((f) => f.src))
+  /* Auf S1 verbirgt `staffelZeilen()` den Knopf: der Frame meldet „kein Knopf". */
+  d.ergebnis(d.offen()[0], { ok: true, grund: 'kein Knopf', gesendet: false, hier: S1, staffeln: wahl })
+  pruefe('Detective: die Wahl ist an Staffel 2 gebunden (B0HKK8388T)', JSON.stringify(d.gespeichert.at(-1)?.kennungen) === JSON.stringify([S2]) && d.gespeichert.at(-1)?.suchUrl === DET, d.gespeichert)
+  pruefe('Detective: als Nächstes Staffel 2, mit Zielseite B0HKK8388T im Auftrag', d.offen().length === 1 && d.offen()[0].src.endsWith(S2) && d.gemerkt.at(-1)?.zielAsin === S2, d.offen().map((f) => f.src))
+  d.ergebnis(d.offen()[0], { hier: S2, staffeln: wahl.map((s) => ({ ...s, gewaehlt: s.nummer === 2 })) })
+  pruefe('Detective: nach der Meldung von S2 ist kein Eintrag mehr offen, der Lauf endet', d.kontext.kartenOffen() === 0 && d.lauf() === null && d.frames.length === 2, { offen: d.kontext.kartenOffen(), frames: d.frames.map((f) => f.src) })
 }
 
 /* A4/A5 (Prüfer): Name der fehlgeschlagenen Suche, gti ohne Query. */

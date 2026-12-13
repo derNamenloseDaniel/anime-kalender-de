@@ -383,6 +383,25 @@ const UNKNOWN = { exit: 2, text: 'PR 11: Mergebarkeit noch nicht berechnet (UNKN
   pruefe('Merge scheitert: Fehler gezählt, Lauf stoppt, erste Zeile des Fehlers im Protokoll', r.fehler === 1 && r.gemergt.length === 0 && w.log.aufrufe.join(',') === 'nachrechnen 11,status 11,anker 11,merge 11' && w.log.zeilen.some((z) => z === 'MERGE FEHLGESCHLAGEN #11: GraphQL: Fehler'))
 }
 {
+  // N-329: nach einem gescheiterten Merge endete der Lauf, die übrigen PRs blieben ohne jede Grundzeile (stiller Ausstieg)
+  const w = welt(vier(), { mergeFehler: 11 })
+  const r = lauf(w)
+  const grund = (n) => w.log.zeilen.filter((z) => z.startsWith(`ÜBERSPRUNGEN #${n}: Lauf nach gescheitertem Merge beendet`)).length
+  pruefe('Merge scheitert: 12, 13, 14 je genau eine ÜBERSPRUNGEN-Zeile, 11 keine (hat MERGE FEHLGESCHLAGEN)', grund(12) === 1 && grund(13) === 1 && grund(14) === 1 && grund(11) === 0)
+  pruefe('Merge scheitert: die Übersprungenen zählen als unentschieden, kein Merge, kein Kopfabruf für sie', r.gemergt.length === 0 && !w.log.aufrufe.some((x) => /12|13|14/.test(x)))
+  pruefe('Merge scheitert: die drei Übersprungenen stehen in der Warnzeile als unentschieden', w.log.zeilen.includes('::warning::Nacht-Merger: 0 Merges, 3 PR technisch nicht entschieden (#12, #13, #14)'), w.log.zeilen.at(-1))
+  const z = welt(vier())
+  lauf(z)
+  pruefe('Kein Merge-Fehler: keine Zeile „Lauf nach gescheitertem Merge“', !z.log.zeilen.some((t) => t.includes('gescheitertem Merge')))
+}
+{
+  // zurückgestellter PR (hinter zug) vor einem gescheiterten Merge: Runde 2 entfällt, auch er bekommt seine Zeile
+  const p = [pr({ nummer: 11, erstellt: '2026-11-01T01:00:00Z', hinterZug: 2 }), pr({ nummer: 12, erstellt: '2026-11-01T02:00:00Z' })]
+  const w = welt(p, { mergeFehler: 12 })
+  lauf(w)
+  pruefe('zurückgestellter PR 11 bei Merge-Fehler an 12: Zeile statt Stille', w.log.zeilen.filter((t) => t.startsWith('ÜBERSPRUNGEN #11: Lauf nach gescheitertem Merge beendet')).length === 1, w.log.zeilen.join(' | '))
+}
+{
   const p = [
     pr({ nummer: 21, stufe: 9 }),
     pr({ nummer: 22, pfade: ['.github/workflows/y.yml'] }),

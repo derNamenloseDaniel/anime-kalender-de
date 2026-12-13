@@ -38,3 +38,12 @@ export function ohneAusserhalb(liste: NichtZugeordnet[], ausschluss: Ausserhalb[
   for (const e of liste) (namen.has(glatt(e.titel)) ? raus : bleibt).push(e)
   return { bleibt, raus }
 }
+
+/**
+ * Der Ausschluss-Eintrag, den ein Titel trifft (voller Name gleich, nur Schreibweise egal): der Sammelartikel-Leser ordnet eine solche Aussage
+ * nie einem Katalogtitel zu, auch wenn ein Anime denselben Namen trägt („Sonic the Hedgehog“ gegen die OVA von 1996, 12.12.2026).
+ */
+export function ausschlussFuer(titel: string, ausschluss: Ausserhalb[]): Ausserhalb | undefined {
+  const name = glatt(titel)
+  return ausschluss.find((a) => glatt(a.titel) === name)
+}

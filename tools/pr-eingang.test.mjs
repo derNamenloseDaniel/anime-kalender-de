@@ -54,6 +54,13 @@ pruefe('Fremdzeile vor dem ersten Commit -> unvollstaendig',
 pruefe('Fremdzeile zwischen den Commits -> unvollstaendig',
   eingangZustand(VORN + COMMITS + zeile('a'.repeat(40), 'eins') + '\n-Fremd' + zeile(KOPF, 'zwei'), 'ok', KOPF) === 'unvollstaendig')
 
+// Kopf-Format: genau 40 Kleinbuchstaben-Hex, ganze Zeichenkette (Mutationsliste N-350: weder Anker noch Länge noch Schreibweise wurden vorher geprüft).
+pruefe('Kopf mit 41 Zeichen -> unvollstaendig', eingangZustand(VORN + liste(KOPF + 'c'), 'ok', KOPF + 'c') === 'unvollstaendig')
+pruefe('Kopf mit Fremdzeichen vorn -> unvollstaendig', eingangZustand(VORN + liste('g' + KOPF), 'ok', 'g' + KOPF) === 'unvollstaendig')
+pruefe('Kopf mit Fremdzeichen hinten -> unvollstaendig', eingangZustand(VORN + liste(KOPF + 'g'), 'ok', KOPF + 'g') === 'unvollstaendig')
+pruefe('Kopf in Großbuchstaben -> unvollstaendig', eingangZustand(VORN + liste('C'.repeat(40)), 'ok', 'C'.repeat(40)) === 'unvollstaendig')
+pruefe('Commit-Liste ganz am Textanfang gilt', eingangZustand(liste(KOPF), 'ok', KOPF) === 'ok')
+
 // Als Prozess wie im Workflow: Ausgabe ist genau eine Zeile für $GITHUB_OUTPUT, auch wenn die Datei fehlt.
 const SKRIPT = fileURLToPath(new URL('./pr-eingang.mjs', import.meta.url))
 const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-eingang-'))
@@ -62,9 +69,12 @@ fs.writeFileSync(datei, gut)
 const lauf = (...args) => spawnSync(process.execPath, [SKRIPT, ...args], { encoding: 'utf8' })
 const ok = lauf(datei, 'ok', KOPF)
 pruefe('Prozess: zustand=ok, Exit 0', ok.stdout === 'zustand=ok\n' && ok.status === 0)
+pruefe('Prozess: bei ok bleibt stderr leer', ok.stderr === '')
 const falsch = lauf(datei, 'ok', 'd'.repeat(40))
 pruefe('Prozess: anderer Kopf -> zustand=unvollstaendig mit Grund auf stderr',
   falsch.stdout === 'zustand=unvollstaendig\n' && falsch.stderr.includes('endet nicht am Kopf'))
+const ohneDiff = lauf(datei, '', KOPF)
+pruefe('Prozess: leerer Diff-Zustand steht als „Diff leer“ auf stderr', ohneDiff.stdout === 'zustand=unvollstaendig\n' && ohneDiff.stderr.includes('(Diff leer,'))
 const fehlt = lauf(path.join(ordner, 'fehlt.txt'), 'ok', KOPF)
 pruefe('Prozess: Datei fehlt -> zustand=unvollstaendig, Exit 0', fehlt.stdout === 'zustand=unvollstaendig\n' && fehlt.status === 0)
 fs.rmSync(ordner, { recursive: true, force: true })

@@ -10,11 +10,14 @@
  * `neu` = Titel zugeordnet, aber kein Release beim Anbieter; `ohne-zuordnung` = der Titel ließ sich nicht zuordnen (Namen prüfen, ggf. `anisearch-ids-hand.yaml`).
  * Vor jedem Eintrag den Artikel lesen: Auch Meldungen über Katalogabgänge erscheinen hier (Death Note und Kuroko’s Basketball, 13.10.2026: „bleiben bei Netflix“),
  * und das Datenmodell kennt keine Abgänge.
+ * Titel außerhalb des Umfangs (`data/ausserhalb-umfang.yaml`, wie im Hauptlauf) erscheinen nicht: Sie sind keine Lücke (N-332).
  */
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import type { Aussage } from '../pipeline/lib/aussagen.ts'
-import { katalogLaden, releasesLaden, ergebnisseZu, type Ergebnis } from '../pipeline/lib/aussagen-abgleich.ts'
+import { katalogLaden, releasesLaden, ergebnisseZu, type AusgabeTitel, type BestandRelease, type Ergebnis } from '../pipeline/lib/aussagen-abgleich.ts'
+import type { Katalog } from '../pipeline/lib/aussagen-zuordnung.ts'
+import { ausserhalbVonHand, type Ausserhalb } from '../pipeline/lib/ausserhalb-umfang.ts'
 
 export interface Luecke {
   status: 'neu' | 'ohne-zuordnung'
@@ -28,7 +31,7 @@ export interface Luecke {
 /** Blöcke mit Deutsch-Zusage und Start, zu denen der Bestand nichts führt (`neu`) oder die sich nicht zuordnen ließen. */
 export function luecken(ergebnisse: Ergebnis[], seit = ''): Luecke[] {
   return ergebnisse
-    .filter((e) => e.deutsch === 'ja' && e.art === 'start' && e.quelle.veroeffentlicht >= seit)
+    .filter((e) => !e.ausserhalb && e.deutsch === 'ja' && e.art === 'start' && e.quelle.veroeffentlicht >= seit)
     .filter((e) => e.bestand.status === 'neu' || e.bestand.status === 'ohne-zuordnung')
     .map((e) => ({
       status: e.bestand.status as Luecke['status'],
@@ -46,11 +49,19 @@ function aussagenLesen(datei: string): Aussage[] {
   return roh.aussagen.map(({ ergebnis: { zuordnung, offen, bestand, ...aussage } }) => aussage as Aussage)
 }
 
+/**
+ * Der Neuabgleich mit dem Ausschluss des Hauptlaufs (`data/ausserhalb-umfang.yaml`, N-332): Ein Titel außerhalb des Umfangs bekommt keine
+ * Zuordnung und fehlt in `luecken` (er ist keine Lücke des Kalenders).
+ */
+export function neuAbgleichen(aussagen: Aussage[], katalog: Katalog, titel: Map<number, AusgabeTitel>, releases: BestandRelease, ausschluss: Ausserhalb[]): Ergebnis[] {
+  return ergebnisseZu(aussagen, katalog, titel, releases, ausschluss)
+}
+
 function main(): void {
   const i = process.argv.indexOf('--seit')
   const seit = i > 0 ? process.argv[i + 1] : ''
   const { katalog, titel } = katalogLaden()
-  const neu = ergebnisseZu(aussagenLesen('data/proposals/aussagen.json'), katalog, titel, releasesLaden())
+  const neu = neuAbgleichen(aussagenLesen('data/proposals/aussagen.json'), katalog, titel, releasesLaden(), ausserhalbVonHand())
   const liste = luecken(neu, seit).sort((a, b) => a.datum.localeCompare(b.datum))
   for (const l of liste) console.log(`${l.status.padEnd(14)} ${l.datum} ${l.plattformen.join('+').padEnd(18)} ${l.titel}${l.zusatz ? ` – ${l.zusatz}` : ''}  ${l.artikel}`)
   console.log(`${liste.length} Lücken (${liste.filter((l) => l.status === 'neu').length} neu, ${liste.filter((l) => l.status === 'ohne-zuordnung').length} ohne Zuordnung) aus ${neu.length} Aussagen.`)

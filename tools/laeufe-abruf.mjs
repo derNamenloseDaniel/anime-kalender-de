@@ -78,6 +78,7 @@ export function notizZu(eintraege, r) {
 }
 
 const NOTIZ_MAX = 160
+const VERWEIS_LOGZEILE = / \(Arten: Logzeile [A-Z_]+\)/g
 
 /**
  * Wachzeile zu einer Lauf-Art aus `roteArten`. Ein grüner Lauf mit Warnung (`warnung`) ist nicht rot: eigene Überschrift,
@@ -86,7 +87,9 @@ const NOTIZ_MAX = 160
 export function verlaufsZeile(r, notiz = '') {
   const alter = `vor ${r.stunden.toFixed(1)} h`
   if (r.zustand !== 'warnung') return `ROT im Verlauf: ${r.art} — letzter Lauf ${r.zustand} am ${r.am} (${alter}, kein grüner Lauf danach)`
-  const text = notiz.replace(/\s+/g, ' ').trim()
+  const roh = notiz.replace(/\s+/g, ' ').trim()
+  // Der Verweis „(Arten: Logzeile …)“ der Stillstand-Meldung schöbe bei einer langen Notiz die Artnamen dahinter aus den 160 Zeichen (13.12.2026: Schnitt mitten in `MAENGEL_STIL…`); fällt er weg, bleiben sie lesbar.
+  const text = roh.length > NOTIZ_MAX ? roh.replace(VERWEIS_LOGZEILE, '') : roh
   const kurz = text.length > NOTIZ_MAX ? `${text.slice(0, NOTIZ_MAX - 1)}…` : text
   return `WARNUNG im Verlauf: ${r.art} — letzter Lauf warnung am ${r.am} (${alter}, kein Lauf ohne Warnung danach)${kurz ? `: ${kurz}` : ''}`
 }

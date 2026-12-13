@@ -327,6 +327,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
     const ktx = { globalThis: {}, JSON, Date }
     ktx.globalThis = ktx
     require('node:vm').runInNewContext(readFileSync(__dirname + '/disney-durchgang.js', 'utf8'), ktx)
+    require('node:vm').runInContext(readFileSync(__dirname + '/durchgang-ende.js', 'utf8'), ktx)
     const werte = new Map()
     const speicher = { getItem: (k) => werte.get(k) ?? null, setItem: (k, v) => werte.set(k, v), removeItem: (k) => werte.delete(k) }
     const offen = [{ url: 'u1', id: 'a' }]
@@ -334,30 +335,40 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
     const lauf = ktx.akDisneyDurchgang({ speicher, jetzt: () => 1000, offene: () => offen, oeffne: () => {}, melde: () => {}, ende: (i) => (ende = i) })
     lauf.starten()
     lauf.geprueft({ url: 'u1', zuMelden: 0, schon: 25 })
-    const text = ktx.akDisneyEndeText(ende, () => 'Shield Hero')
-    pruefe('Durchgang führt „schon gemeldet" statt „übersprungen"', ende?.uebersprungen.length === 0 && /1 schon gemeldet: Shield Hero/.test(text) && !/übersprungen/.test(text), text)
+    const text = ktx.akDurchgangEndeText(ktx.akDisneyEndeDaten(ende, () => 'Shield Hero'))
+    pruefe('Durchgang führt „schon gemeldet" statt „übersprungen"', ende?.uebersprungen.length === 0 && /gemeldet \(1\):\n• Shield Hero – schon gemeldet/.test(text) && !/übersprungen|selbst prüfen/.test(text), text)
   }
 
-  /* Die Endanzeige des Durchgangs nennt je Titel den Grund. */
+  /* Die Endanzeige des Durchgangs (gemeinsamer Endkasten, `durchgang-ende.js`) nennt je Titel den Grund. */
   {
     const ktx = { globalThis: {} }
     ktx.globalThis = ktx
     require('node:vm').runInNewContext(readFileSync(__dirname + '/disney-durchgang.js', 'utf8'), ktx)
-    const text = ktx.akDisneyEndeText(
-      {
-        grund: 'nichts mehr offen',
-        erledigt: 3,
-        uebersprungen: [
-          { url: 'u1', grund: 'nicht verfügbar (Startseite)' },
-          { url: 'u2', grund: 'kein Ergebnis nach 3 Minuten' },
-        ],
-      },
-      (u) => ({ u1: 'Titel Eins', u2: 'Titel Zwei' })[u],
-    )
-    pruefe('Endanzeige nennt Titel und Grund je Eintrag', /Titel Eins: nicht verfügbar \(Startseite\)/.test(text) && /Titel Zwei: kein Ergebnis nach 3 Minuten/.test(text), text)
-    pruefe('Kopf nennt die Zahl der übersprungenen Titel (Rot erklärt)', /^Durchgang fertig, 2 übersprungen · 3 Titel/.test(text), text)
-    pruefe('Ohne Übersprungenes bleibt der Kopf „fertig · 1 Titel“', ktx.akDisneyEndeText({ grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [] }, String) === 'Durchgang fertig · 1 Titel')
-    pruefe('Ohne Übersprungenes keine Zusatzzeile', !ktx.akDisneyEndeText({ grund: 'von Hand', erledigt: 1, uebersprungen: [] }, String).includes('übersprungen'))
+    require('node:vm').runInContext(readFileSync(__dirname + '/durchgang-ende.js', 'utf8'), ktx)
+    const daten = (ende, titelFuer) => ktx.akDisneyEndeDaten(ende, titelFuer)
+    const text = (ende, titelFuer) => ktx.akDurchgangEndeText(daten(ende, titelFuer))
+    const stufe = (ende) => ktx.akDurchgangEndeModell(daten(ende, String)).stufe
+    const zwei = {
+      grund: 'nichts mehr offen',
+      erledigt: 3,
+      uebersprungen: [
+        { url: 'u1', grund: 'nicht verfügbar (Startseite)' },
+        { url: 'u2', grund: 'kein Ergebnis nach 3 Minuten' },
+      ],
+    }
+    const t = text(zwei, (u) => ({ u1: 'Titel Eins', u2: 'Titel Zwei' })[u])
+    pruefe('Endanzeige nennt Titel und Grund je Eintrag', /• Titel Eins – nicht verfügbar \(Startseite\), 7 Tage/.test(t) && /• Titel Zwei – kein Ergebnis nach 3 Minuten/.test(t), t)
+    pruefe('Störung steht unter „selbst prüfen“ und färbt rot, die Startseiten-Auskunft unter „zurückgestellt“', /^Durchgang fertig\n1 Titel mit Störung, bitte selbst prüfen\n3 Titel\nselbst prüfen \(1\):\n• Titel Zwei[^\n]*\nzurückgestellt \(1\):\n• Titel Eins/.test(t) && stufe(zwei) === 'fehler', t)
+    const nurAuskunft = { grund: 'nichts mehr offen', erledigt: 7, uebersprungen: [{ url: 'u1', grund: 'nicht verfügbar (Startseite)' }], gebiet: ['a', 'b', 'c', 'd', 'e'], zurueck: ['f'] }
+    pruefe('Daniels Fall (Gebiet gemeldet, Startseite, zurückgestellt) ist grün, nicht rot', stufe(nurAuskunft) === 'gut', ktx.akDurchgangEndeModell(daten(nurAuskunft, String)))
+    const leer = { grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [] }
+    pruefe('Ohne Übersprungenes: Kopf und Zahl, grün', text(leer, String) === 'Durchgang fertig\n1 Titel' && stufe(leer) === 'gut')
+    pruefe('Ohne Übersprungenes keine Zusatzzeile', !/übersprungen|selbst prüfen/.test(text({ grund: 'von Hand', erledigt: 1, uebersprungen: [] }, String)))
+    const gescheitert = daten({ grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [{ url: 'u1', grund: 'Meldung kam nicht an' }] }, String)
+    pruefe('Eine gescheiterte Meldung ist ein Fehler (rot)', ktx.akDurchgangEndeModell(gescheitert).stufe === 'fehler' && gescheitert.fehler === '1 Titel mit Störung, bitte selbst prüfen', gescheitert)
+    const ohneName = daten({ grund: 'nichts mehr offen', erledigt: 1, uebersprungen: [{ url: 'https://www.disneyplus.com/x', grund: 'g' }] }, (u) => u)
+    const e0 = ohneName.gruppen[0].eintraege[0]
+    pruefe('Ohne Namen steht keine rohe Adresse als Titel, die Adresse bleibt der Link', e0.titel === 'Titel ohne Namen' && e0.url === 'https://www.disneyplus.com/x', e0)
   }
   /* Die Form selbst — an einer Kulisse, damit sie auch bei leerer Liste geprüft wird. */
   {

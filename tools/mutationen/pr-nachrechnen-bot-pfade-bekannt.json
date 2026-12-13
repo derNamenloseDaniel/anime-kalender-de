@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/pr-nachrechnen-bot-pfade.test.mjs"] },
+  {
+    "name": "Kulisse briefkasten-wache-lauf.test.mjs aus der Liste der bekannten Treffer entfernt",
+    "datei": "tools/pr-nachrechnen-bot-pfade-bekannt.mjs",
+    "zeile": 9,
+    "suche": "'tools/briefkasten-wache-lauf.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-zurueckgestellt.json'],",
+    "ersetze": "",
+    "tests": ["node tools/pr-nachrechnen-bot-pfade.test.mjs"]
+  }
+]

@@ -30,6 +30,21 @@ export interface NeinBeleg {
   checkedAt?: string
   /** Tag der jüngsten Kanal-Meldung „kein Deutsch“: startet die Frist neu, ist aber kein Urteil und ändert die Kachel-Regel nicht. */
   nachgemessenAm?: string
+  /** Freitext des Belegs; „nicht in deinem Gebiet“ bei Disney+ ist dessen eigene Auskunft für DE (`istGebietsNein`). */
+  note?: string
+}
+
+/** Belegt eine deutsche Quelle (JustWatch DE, Anbieter-News) den Titel bei diesem Anbieter? */
+export type DeutscheQuelle = (titleId: number, platform: string) => boolean
+
+/**
+ * **Disney+ sagt selbst „nicht in deinem Gebiet verfügbar“** (13.12.2026). Das ist eine Quelle, die den Titel für DE widerlegt,
+ * keine Momentaufnahme einer laufenden Synchro: „Children of the Sea“ kam alle 28 Tage zurück auf die Prüfliste, obwohl nur AniList
+ * (länderlos) einen Disney+-Verweis nennt und JustWatch DE keinen. Wiedervorgelegt wird ein solches Nein nur, wenn eine deutsche
+ * Quelle den Titel bei Disney+ führt oder der Kalender einen Disney+-Termin meldet (Kachel).
+ */
+export function istGebietsNein(b: NeinBeleg): boolean {
+  return b.platform === 'disneyplus' && /nicht in deinem Gebiet/i.test(String(b.note ?? ''))
 }
 
 export interface NeinFall {
@@ -83,9 +98,9 @@ function ersteKachelNach(termine: Release[], messAm: string, heute: string): str
 
 /**
  * Alle Nein, die jetzt neu gemessen werden sollen, das älteste zuerst.
- * `releases` sind die Termine aus `public/data/releases.json`.
+ * `releases` sind die Termine aus `public/data/releases.json`; `deutscheQuelle` fehlt = keine bekannt (`istGebietsNein`).
  */
-export function neinWiedervorlage(belege: NeinBeleg[], releases: Release[], jetzt: Date): NeinFall[] {
+export function neinWiedervorlage(belege: NeinBeleg[], releases: Release[], jetzt: Date, deutscheQuelle: DeutscheQuelle = () => false): NeinFall[] {
   const heute = toIsoDate(jetzt)
   const jeWeg = new Map<string, Release[]>()
   for (const r of releases) {
@@ -98,6 +113,7 @@ export function neinWiedervorlage(belege: NeinBeleg[], releases: Release[], jetz
     const alterTage = diffDays(messAm, heute)
     const kachelAm = ersteKachelNach(jeWeg.get(`${b.anilistId}|${b.platform}`) ?? [], messAm, heute)
     if (!kachelAm && diffDays(fristAb(b), heute) < NEIN_FRIST_TAGE) continue
+    if (!kachelAm && istGebietsNein(b) && !deutscheQuelle(b.anilistId, b.platform)) continue
     faelle.push({
       titleId: b.anilistId,
       platform: b.platform as PlatformId,

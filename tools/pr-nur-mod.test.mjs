@@ -29,6 +29,8 @@ assert.equal(istNurMod([f(MOD, { modus: true })]), false, 'Moduswechsel')
 assert.equal(istNurMod([f(MOD, { unlesbar: true })]), false, 'unlesbar')
 assert.equal(istNurMod([f(MOD, { quelle: 'pipeline/a.ts' })]), false, 'Umbenennung von außerhalb')
 assert.equal(istNurMod([f('web/.claude/mods/arbeitsliste/x.ts')]), false, 'verschachtelter Pfad: Muster ist am Anfang verankert')
+assert.equal(istNurMod([f(MOD), f('web/.claude/skills/x/a.md')]), false, 'verschachtelte Skill-Datei: Muster ist am Anfang verankert')
+assert.equal(istNurMod([f(MOD), f('.claude/skills/../../docs/a.md')]), false, 'Pfadsprung in der Skill-Markdown-Datei, neben einer Mod-Datei')
 // Typwechsel Symlink -> Datei: nur der alte Modus verrät den Symlink
 const typwechsel = ':120000 100644 aaaaaaa bbbbbbb T\0.claude/mods/arbeitsliste/x.ts\0'
 assert.equal(leseRaw(typwechsel)[0].symlink, true, 'Typwechsel: alter Modus 120000 zählt als Symlink')
@@ -46,6 +48,8 @@ assert.deepEqual(leseRaw(raw), [
 ])
 assert.equal(leseRaw('')[0], undefined, 'leere Ausgabe: keine Dateien')
 assert.equal(leseRaw('Müll\0a\0')[0].unlesbar, true, 'unbekanntes Format ist unlesbar')
+assert.equal(leseRaw('x:100644 100644 aaaaaaa bbbbbbb M\0a\0')[0].unlesbar, true, 'Kopfzeile mit Vorspann ist unlesbar: Muster ist am Anfang verankert')
+assert.deepEqual(leseRaw(':100644 100644 aaaaaaa bbbbbbb M\0a'), [{ pfad: 'a', symlink: false, modus: false }], 'letztes Paar ohne abschließendes NUL wird gelesen')
 
 // Echter Aufruf gegen Wegwerf-Repos
 const wurzel = mkdtempSync(join(tmpdir(), 'pr-nur-mod-'))
@@ -92,6 +96,12 @@ try {
   assert.equal(lauf(klon), 'nur_mod=1', 'flacher Klon, nur Mod')
   const r = spawnSync(process.execPath, [skript, 'a'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
   assert.equal(r.status, 2, 'falscher Aufruf: Exit 2')
+  const zuViele = spawnSync(process.execPath, [skript, 'a', 'b', 'c'], { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
+  assert.equal(zuViele.status, 2, 'zu viele Argumente: Exit 2')
+  // git nicht startbar (leerer PATH): kein Absturz, volle Kette, Exit 0
+  const ohneGit = spawnSync(process.execPath, [skript, 'HEAD^1', 'HEAD'], { cwd: nurMod, env: { ...process.env, PATH: '' }, encoding: 'utf8', windowsHide: true, timeout: 60_000 })
+  assert.equal(ohneGit.status, 0, `git nicht startbar: Exit 0 erwartet: ${ohneGit.stderr}`)
+  assert.equal(ohneGit.stdout.trim(), 'nur_mod=0', 'git nicht startbar: volle Kette')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

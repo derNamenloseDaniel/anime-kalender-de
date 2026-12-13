@@ -13,7 +13,7 @@ import { festeUhr } from './feste-uhr.ts'
 import { rechnePruefstand, type Anbieter } from './worker-pruefstand-attrappe.ts'
 import { d1, lies, neueDatenbank, stand, umgebung, type Hilfe } from './worker-titelzeile-hilfe.ts'
 import { handlePruefung } from '../worker/src/pruefung.ts'
-import { leseZurueck, pruefeZurueck, speichereZurueck } from '../worker/src/pruefung-zurueck.ts'
+import { leseZurueck, ohneZurueck, pruefeZurueck, speichereZurueck } from '../worker/src/pruefung-zurueck.ts'
 
 festeUhr('2026-11-15T00:30:00Z')
 /* Die Protokollzeilen der Ablehnungen (`wrangler tail`): der Test liest sie, statt sie auszugeben. */
@@ -200,7 +200,7 @@ console.log('Der ganze Weg über handlePruefung')
   pruefe((await meldung({ plattform: 'netflix', eintraege }, {})).status === 403, 'ohne Token: 403')
   pruefe((await meldung({ plattform: 'netflix', eintraege }, { 'X-Lauf-Token': 'falsch' })).status === 403, 'falscher Token: 403')
   pruefe((await titelJetzt()).titel === 160, 'nach den abgelehnten Versuchen unverändert 160')
-  const unbekannt = await meldung({ plattform: 'disneyplus', eintraege })
+  const unbekannt = await meldung({ plattform: 'crunchyroll', eintraege })
   pruefe(unbekannt.status === 400 && ((await unbekannt.json()) as { error: string }).error === 'Anbieter unbekannt', 'unbekannter Anbieter: 400 mit Grund')
   const zeile = protokoll.map((z) => JSON.parse(z) as { route: string; status: number; grund: string }).find((z) => z.route === 'pruefung-zurueck')
   pruefe(zeile?.status === 400 && zeile.grund === 'Anbieter unbekannt', 'die Ablehnung steht im Protokoll (Route, Status, Grund)', protokoll)
@@ -290,6 +290,13 @@ console.log('Migration fehlt: 503 mit Grund, Stand unverändert')
   pruefe(r.status === 503 && !k.ok && /Migration 064/.test(k.error), 'ohne die Tabelle: 503 und der Grund nennt die Migration', [r.status, k])
   const fehlerZeilen = protokoll.map((z) => JSON.parse(z) as { route: string; status: number; grund: string })
   pruefe(fehlerZeilen.some((z) => z.route === 'pruefung-zurueck' && z.status === 503 && /Migration 064/.test(z.grund)), 'die fehlende Tabelle steht im Protokoll (503, Grund nennt die Migration)', protokoll)
+}
+
+/* Prime-Ziel in der Übersicht (F177): `ohneZurueck` setzt `ziel` neu und trägt den Zusatz, `ziele` bleibt Schlüssel ohne. */
+{
+  const D = 'https://www.amazon.de/gp/video/detail/B09FRLPFK4'
+  const z = ohneZurueck({ plattform: 'prime', titel: 1, ziel: D as string | null, ziele: [{ url: D, titel: 'T' }] }, new Map())
+  pruefe(z.ziel === `${D}?autoplay=0` && z.ziele[0]?.url === D, 'ohneZurueck: ziel mit autoplay=0, ziele ohne Zusatz', [z.ziel, z.ziele])
 }
 
 console.log(fehler ? `\n${fehler} Prüfung(en) fehlgeschlagen.` : '\nAlle Prüfungen bestanden.')

@@ -3,7 +3,11 @@
  * in tools/nacht-merger-welt.mjs. Ersatz-`gh` als Funktion; die Antworten sind die, die GitHub liefert (REST-Formen von `pulls`, `commits`, `contents`).
  */
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { ankerRotAmTestMerge, unionStand } from './nacht-merger-anker.mjs'
+import { ankerRotAmTestMerge, blobKennung, listenVorladen, lokalLesen, unionStand } from './nacht-merger-anker.mjs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { unionPfade } from './union-pfade.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 
@@ -28,6 +32,8 @@ const liste = (datei, suche) => JSON.stringify([{ name: 'm', datei, suche, erset
 const LISTEN = { 'tools/mutationen/x.json': liste('a.ts', 'zwei'), 'tools/mutationen/y.json': liste('a.ts', 'verschwunden'), 'tools/mutationen/z.json': liste('b.ts', 'drei') }
 const DATEIEN = { 'a.ts': 'eins zwei\n', 'b.ts': 'drei vier\n' }
 const kennung = (pfad) => `blob-${pfad.split('/').pop()}`
+/** Echte Git-Kennung des Inhalts (für Fälle, in denen die Platte die Liste liefern darf). */
+const echteKennung = (pfad, listen) => blobKennung(listen[pfad])
 
 /** Ersatz-gh über den Test-Merge `o.merge` (Standard TESTMERGE) auf Elternteil `o.eltern` (Standard BASIS); `aufrufe` sammelt jeden Aufruf. */
 function ghAttrappe(o = {}) {
@@ -41,13 +47,19 @@ function ghAttrappe(o = {}) {
     if (s === 'api repos/o/r/pulls/7') return JSON.stringify({ merge_commit_sha: o.merge === undefined ? M : o.merge, base: o.base === undefined ? { ref: 'zug' } : o.base })
     if (s === `api repos/o/r/commits/${M} --jq .parents[0].sha`) return `${o.eltern ?? BASIS}\n`
     if (s.startsWith('api repos/o/r/git/ref/heads/zug ')) return `${BASIS}\n`
-    if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${R}`)) {
+    if (s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${R}`) || s.startsWith(`api repos/o/r/contents/tools/mutationen?ref=${BASIS}`)) {
       // das Verzeichnis enthält auch Nicht-Listen (ein Unterordner, eine Markdown-Datei): sie dürfen nie als Liste gelesen werden
       const beiwerk = [{ type: 'dir', name: 'unter', path: 'tools/mutationen/unter', sha: 'blob-unter' }, { type: 'dir', name: 'ordner.json', path: 'tools/mutationen/ordner.json', sha: 'blob-ordner.json' }, { type: 'file', name: 'notiz.md', path: 'tools/mutationen/notiz.md', sha: 'blob-notiz.md' }]
-      return JSON.stringify([...beiwerk, ...Object.keys(o.listen ?? LISTEN).map((pfad) => ({ type: 'file', name: pfad.split('/').pop(), path: pfad, sha: kennung(pfad) }))])
+      const listen = o.listen ?? LISTEN
+      return JSON.stringify([...beiwerk, ...Object.keys(listen).map((pfad) => ({ type: 'file', name: pfad.split('/').pop(), path: pfad, sha: o.echt ? echteKennung(pfad, listen) : kennung(pfad) }))])
     }
-    const blob = /^api repos\/o\/r\/git\/blobs\/(blob-\S+) /.exec(s)
-    if (blob) return (o.listen ?? LISTEN)[`tools/mutationen/${blob[1].slice(5)}`]
+    const blob = /^api repos\/o\/r\/git\/blobs\/(\S+) /.exec(s)
+    if (blob) {
+      const listen = o.listen ?? LISTEN
+      const pfad = Object.keys(listen).find((p) => (o.echt ? echteKennung(p, listen) : kennung(p)) === blob[1])
+      if (pfad === undefined) throw new Error(`HTTP 404: Not Found (Blob ${blob[1]})`)
+      return listen[pfad]
+    }
     if (s === `api repos/o/r/compare/${K}...${BASIS}`) return JSON.stringify({ files: o.vergleich ?? [], ...(o.ohneVorfahr ? {} : { merge_base_commit: { sha: VORFAHR } }) })
     const vorfahr = new RegExp(`^api repos/o/r/contents/(\\S+)\\?ref=${VORFAHR} `).exec(s)
     if (vorfahr) {
@@ -176,13 +188,63 @@ const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWE
 {
   const viele = Array.from({ length: 300 }, (_, i) => ({ filename: `f${i}.md` }))
   const { gh } = ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI })
-  const r = ankerRotAmTestMerge(gh, 'o/r', pr)
-  const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
-  pruefe('Vergleich mit 300 Dateien kann abgeschnitten sein: unklar; mit 299 wird geprüft', typeof r.unklar === 'string' && r.fehler.length === 0 && knapp.unklar === null && knapp.fehler.length === 2, JSON.stringify([r.unklar, knapp.unklar]))
+  const r = ankerRotAmTestMerge(gh, 'o/r', pr, new Map(), undefined, () => { throw new Error('git nicht erreichbar') })
+  const knapp = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, () => { throw new Error('git nicht erreichbar') })
+  pruefe('Vergleich mit 300 Dateien, git nicht lesbar: unklar; mit 299 wird geprüft', typeof r.unklar === 'string' && r.fehler.length === 0 && knapp.unklar === null && knapp.fehler.length === 2, JSON.stringify([r.unklar, knapp.unklar]))
   // N-149: ein abgeschnittener Vergleich ändert sich durch Warten nicht: der Merger wiederholt die Frage nicht (`ankerTor`); ein anderes „unklar“ (Test-Merge) schon
   pruefe('Vergleich mit 300 Dateien: dauerhaft (nicht durch Warten lösbar)', r.dauerhaft === true && knapp.dauerhaft === undefined)
   const ziel = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'a.ts' }, { filename: 'neu1.md' }], dateienKopf: TOT_ZWEI }).gh, 'o/r', pr)
   pruefe('„unklar“ wegen gemeinsamer Datei ist nicht als dauerhaft gekennzeichnet', typeof ziel.unklar === 'string' && ziel.dauerhaft === undefined, JSON.stringify(ziel))
+}
+{
+  // N-366: Vergleich mit 300 oder mehr Dateien (nach einem großen main-Merge in zug): Dateiliste der Basis aus git (Baum-Diff Vorfahr -> Basis), vollständig.
+  const viele = Array.from({ length: 300 }, (_, i) => ({ filename: `f${i}.md` }))
+  const GIT_DATEIEN = Array.from({ length: 450 }, (_, i) => `g${i}.md`).join('\n') + '\n'
+  /** Ersatz-git: meldet die Dateien der Basis; `aufrufe` sammelt jeden Aufruf. */
+  const gitAttrappe = (diffText, o = {}) => {
+    const aufrufe = []
+    const git = (args) => {
+      aufrufe.push(args.join(' '))
+      if (o.wirft) throw new Error('git fetch Exit 128: nicht erreichbar')
+      if (args[0] === 'rev-parse') return `${o.flach ?? 'true'}\n`
+      if (args[0] === 'fetch') return ''
+      if (args[0] === 'diff') return diffText
+      throw new Error(`Ersatz-git kennt den Aufruf nicht: ${args.join(' ')}`)
+    }
+    return { git, aufrufe }
+  }
+  // zwei PRs hinter zug mit 300+ Dateien im Vergleich, zwei normale
+  const gross = [{ ...pr, pfade: ['a.ts'] }, { ...pr, pfade: ['a.ts', 'c.md'] }]
+  for (const p of gross) {
+    const g = gitAttrappe(GIT_DATEIEN)
+    const r = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', p, new Map(), undefined, g.git)
+    pruefe(`N-366 großer Vergleich (${p.pfade.length} PR-Dateien): geprüft statt „unklar“, die zwei toten Anker kommen`, r.unklar === null && r.fehler.length === 2 && r.dauerhaft === undefined, JSON.stringify(r))
+    pruefe('N-366 git: beide Commits mit Tiefe 1 geholt, Diff Vorfahr -> Basis ohne Umbenennungserkennung', g.aufrufe.includes(`fetch --quiet --no-tags --depth=1 origin ${VORFAHR} ${BASIS}`) && g.aufrufe.includes(`diff --name-only --no-renames ${VORFAHR} ${BASIS}`), g.aufrufe.join(' | '))
+  }
+  const normal = [{ ...pr }, { ...pr, pfade: ['a.ts', 'c.md'] }]
+  for (const p of normal) {
+    const g = gitAttrappe(GIT_DATEIEN)
+    const r = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele.slice(1), dateienKopf: TOT_ZWEI }).gh, 'o/r', p, new Map(), undefined, g.git)
+    pruefe('N-366 normaler Vergleich (299 Dateien): wie bisher aus dem Vergleich, git wird nicht gefragt', r.unklar === null && r.fehler.length === 2 && g.aufrufe.length === 0, g.aufrufe.join(' | '))
+  }
+  // fail closed: gemeinsame Zieldatei steht in der git-Liste, der PR ändert sie auch
+  const gemeinsam = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gitAttrappe(`${GIT_DATEIEN}a.ts\n`).git)
+  pruefe('N-366 Zieldatei a.ts steht in der git-Liste der Basis und im PR: unklar (nicht dauerhaft), nichts gemeldet', typeof gemeinsam.unklar === 'string' && gemeinsam.unklar.includes('a.ts') && gemeinsam.fehler.length === 0 && gemeinsam.dauerhaft === undefined, JSON.stringify(gemeinsam))
+  const umbenennung = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gitAttrappe(`${GIT_DATEIEN}a.ts\nb2.ts\n`).git)
+  pruefe('N-366 git-Liste mit Ursprungsname (a.ts bei Umbenennung): unklar', typeof umbenennung.unklar === 'string' && umbenennung.unklar.includes('a.ts'))
+  const kaputt = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gitAttrappe('', { wirft: true }).git)
+  pruefe('N-366 git scheitert: weiter „unklar“, dauerhaft (fail closed)', typeof kaputt.unklar === 'string' && /300 oder mehr Dateien/.test(kaputt.unklar) && kaputt.dauerhaft === true && kaputt.fehler.length === 0, JSON.stringify(kaputt))
+  const gV = gitAttrappe(GIT_DATEIEN)
+  const ohneVorfahr = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, ohneVorfahr: true, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, gV.git)
+  pruefe('N-366 Vorfahr fehlt in der Antwort: unklar, dauerhaft, git wird nicht gefragt', typeof ohneVorfahr.unklar === 'string' && ohneVorfahr.dauerhaft === true && gV.aufrufe.length === 0)
+  // die echte Welt reicht ihr git an die Prüfung weiter (Mutant: Welt lässt es weg -> Vorgabe gitLokal, hier unerreichbar)
+  const gW = gitAttrappe(GIT_DATEIEN)
+  const welt = echteWelt({ gh: ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: () => {}, zugAktiv: () => true, git: gW.git })
+  const rW = welt.ankerRot(pr)
+  pruefe('N-366 Welt: ankerRot nutzt das git der Welt, großer Vergleich wird geprüft (zwei tote Anker)', rW.unklar === null && rW.fehler.length === 2 && gW.aufrufe.length === 3, JSON.stringify(rW) + gW.aufrufe.join(' | '))
+  const g2 = gitAttrappe(GIT_DATEIEN, { flach: 'false' })
+  ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: viele, dateienKopf: TOT_ZWEI }).gh, 'o/r', pr, new Map(), undefined, g2.git)
+  pruefe('N-366 vollständiger Klon: ohne --depth geholt', g2.aufrufe.includes(`fetch --quiet --no-tags origin ${VORFAHR} ${BASIS}`), g2.aufrufe.join(' | '))
 }
 {
   // Der PR löscht eine Liste der Basis (y.json: 404 am Kopf) und legt eine neue mit totem Anker an: nur die neue wird gemeldet
@@ -283,6 +345,118 @@ const unionLauf = (kopf, extra = {}) => ankerRotAmTestMerge(ghAttrappe({ ...BEWE
   const r1 = w.ankerRot(pr)
   const r2 = w.ankerRot(pr)
   pruefe('echteWelt.ankerRot: Befund wie das Modul, der Blob-Speicher gilt für die ganze Welt (Lauf)', r1.fehler.length === 1 && r2.fehler.length === 1 && zaehle(aufrufe, /git\/blobs\//) === 3, aufrufe.join(' | '))
+}
+
+// --- Kaltstart (N-331): Listen mit gleicher Blob-Kennung kommen von der Platte, nur der Rest über die Schnittstelle ----------
+pruefe('blobKennung: Werte von git hash-object („hallo“, leer, Umlaute zählen als Bytes)', blobKennung('hallo\n') === '4cf5aa5f9a644263dbe3d6e78bcbef45487a802c' && blobKennung('') === 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391' && blobKennung('Grüße\n') === '05bb5b40eaf6cd35f14fb829a0a85d61c8875418')
+{
+  const wurzel = mkdtempSync(join(tmpdir(), 'n331-test-'))
+  try {
+    mkdirSync(join(wurzel, 'tools/mutationen'), { recursive: true })
+    writeFileSync(join(wurzel, 'tools/mutationen/x.json'), LISTEN['tools/mutationen/x.json'])
+    const f = `${wurzel}/`
+    const k = echteKennung('tools/mutationen/x.json', LISTEN)
+    pruefe('lokalLesen: gleiche Kennung = Text der Platte', lokalLesen('tools/mutationen/x.json', k, f) === LISTEN['tools/mutationen/x.json'])
+    pruefe('lokalLesen: andere Kennung (Platte hat einen anderen Stand) = null', lokalLesen('tools/mutationen/x.json', 'e'.repeat(40), f) === null)
+    pruefe('lokalLesen: Datei fehlt auf der Platte = null', lokalLesen('tools/mutationen/fehlt.json', k, f) === null)
+    // Ende zu Ende mit echten Kennungen: x.json und z.json auf der Platte (gleicher Stand), y.json mit altem Inhalt (anderer Stand)
+    writeFileSync(join(wurzel, 'tools/mutationen/z.json'), LISTEN['tools/mutationen/z.json'])
+    writeFileSync(join(wurzel, 'tools/mutationen/y.json'), liste('a.ts', 'uralt'))
+    const lokal = (p, kn) => lokalLesen(p, kn, f)
+    const ohne = ghAttrappe({ echt: true })
+    const mit = ghAttrappe({ echt: true })
+    const rOhne = ankerRotAmTestMerge(ohne.gh, 'o/r', pr, new Map(), () => null)
+    const rMit = ankerRotAmTestMerge(mit.gh, 'o/r', pr, new Map(), lokal)
+    pruefe('Kaltstart: ohne Platte drei Blob-Abrufe, mit Platte einer (nur y.json, dessen Stand abweicht)', zaehle(ohne.aufrufe, /git\/blobs\//) === 3 && zaehle(mit.aufrufe, /git\/blobs\//) === 1, `${zaehle(ohne.aufrufe, /git\/blobs\//)} / ${zaehle(mit.aufrufe, /git\/blobs\//)}`)
+    pruefe('Kaltstart: gleiches Ergebnis mit und ohne Platte, y.json zählt mit dem Stand der Schnittstelle (Anker „verschwunden“ tot), nicht mit dem der Platte', JSON.stringify(rMit) === JSON.stringify(rOhne) && rMit.fehler.length === 1 && rMit.fehler[0].includes('y.json') && rMit.fehler[0].includes('nicht gefunden'), JSON.stringify(rMit))
+    // Lesefehler außer „fehlt“ (N-340): ein Verzeichnis statt der Datei (EISDIR) = null, Warnung auf stderr, der Blob kommt über die Schnittstelle; „fehlt“ warnt nicht
+    const warnungen = []
+    const warnAlt = console.warn
+    console.warn = (...a) => warnungen.push(a.join(' '))
+    try {
+      pruefe('lokalLesen: Datei fehlt (ENOENT) = null ohne Warnung', lokalLesen('tools/mutationen/fehlt.json', k, f) === null && warnungen.length === 0, warnungen.join(' | '))
+      mkdirSync(join(wurzel, 'tools/mutationen/verz.json'))
+      pruefe('lokalLesen: Verzeichnis statt Datei (EISDIR) = null mit einer Warnung, die Pfad und Fehlercode nennt', lokalLesen('tools/mutationen/verz.json', k, f) === null && warnungen.length === 1 && warnungen[0].includes('verz.json') && warnungen[0].includes('EISDIR'), warnungen.join(' | '))
+      warnungen.length = 0
+      rmSync(join(wurzel, 'tools/mutationen/y.json'))
+      mkdirSync(join(wurzel, 'tools/mutationen/y.json'))
+      const kaputt = ghAttrappe({ echt: true })
+      const rKaputt = ankerRotAmTestMerge(kaputt.gh, 'o/r', pr, new Map(), lokal)
+      pruefe('Lesefehler der Platte: y.json (Verzeichnis) geht über die Schnittstelle (ein Blob-Abruf), eine Warnung, derselbe Befund wie ohne Platte', zaehle(kaputt.aufrufe, /git\/blobs\//) === 1 && warnungen.length === 1 && warnungen[0].includes('y.json') && JSON.stringify(rKaputt) === JSON.stringify(rOhne), `${zaehle(kaputt.aufrufe, /git\/blobs\//)} / ${warnungen.join(' | ')}`)
+    } finally {
+      console.warn = warnAlt
+    }
+    rmSync(join(wurzel, 'tools/mutationen/y.json'), { recursive: true })
+    const alles = ghAttrappe({ echt: true })
+    writeFileSync(join(wurzel, 'tools/mutationen/y.json'), LISTEN['tools/mutationen/y.json'])
+    const rAlles = ankerRotAmTestMerge(alles.gh, 'o/r', pr, new Map(), lokal)
+    pruefe('Kaltstart: stimmen alle Listen, kein einziger Blob-Abruf und derselbe Befund', zaehle(alles.aufrufe, /git\/blobs\//) === 0 && JSON.stringify(rAlles) === JSON.stringify(rOhne), String(zaehle(alles.aufrufe, /git\/blobs\//)))
+    // Standard ohne `lokal`: der Checkout, in dem das Modul liegt (hier eine echte Liste dieses Repos, dessen Stand die Platte hat)
+    const echtPfad = 'tools/mutationen/nacht-merger-zeit.json'
+    const echtText = readFileSync(new URL(`../${echtPfad}`, import.meta.url), 'utf8')
+    const standard = ghAttrappe({ echt: true, listen: { [echtPfad]: echtText } })
+    ankerRotAmTestMerge(standard.gh, 'o/r', pr)
+    pruefe('Standard: ohne Angabe liest das Modul die Listen vom eigenen Checkout (kein Blob-Abruf für eine Liste, die dort gleich ist)', zaehle(standard.aufrufe, /git\/blobs\//) === 0, standard.aufrufe.join(' | '))
+    // Überlagerung (Basis bewegt): derselbe Weg
+    const bew = ghAttrappe({ ...BEWEGT, echt: true, vergleich: [], dateienKopf: TOT_ZWEI })
+    const rBew = ankerRotAmTestMerge(bew.gh, 'o/r', pr, new Map(), lokal)
+    pruefe('Kaltstart bei bewegter Basis: ebenfalls ohne Blob-Abruf, zwei tote Anker', zaehle(bew.aufrufe, /git\/blobs\//) === 0 && rBew.fehler.length === 2, JSON.stringify(rBew))
+    // Liste, die der PR selbst ändert: nie von der Platte (die Platte kennt den PR nicht), sondern vom Kopf
+    const eigene = ghAttrappe({ ...BEWEGT, echt: true, vergleich: [], dateienKopf: { 'tools/mutationen/y.json': liste('a.ts', 'eins'), 'a.ts': 'eins zwei\n' } })
+    const rEigene = ankerRotAmTestMerge(eigene.gh, 'o/r', { ...pr, pfade: ['tools/mutationen/y.json'] }, new Map(), lokal)
+    pruefe('Liste des PR kommt vom Kopf, nicht von der Platte: y.json des PR (Anker „eins“) ist lebendig, kein Befund', rEigene.unklar === null && rEigene.fehler.length === 0 && zaehle(eigene.aufrufe, /contents\/tools\/mutationen\/y\.json\?ref=a1b2c3d4/) === 1, JSON.stringify(rEigene))
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
+}
+
+// --- Vorladen (N-357): der Kaltstart der Listen fällt nicht mehr in die Zeit des ersten PR ------------------------------------
+{
+  // Modul: nach dem Vorladen liest die Prüfung des ersten wie des zweiten PR keinen Blob mehr; Befund gleich wie ohne Vorladen
+  const ohne = ghAttrappe()
+  const rOhne = ankerRotAmTestMerge(ohne.gh, 'o/r', pr, new Map(), () => null)
+  const { gh, aufrufe } = ghAttrappe()
+  const speicher = new Map()
+  const n = listenVorladen(gh, 'o/r', 'zug', speicher, () => null)
+  const nachVorladen = zaehle(aufrufe, /git\/blobs\//)
+  const erster = ankerRotAmTestMerge(gh, 'o/r', pr, speicher, () => null)
+  const zweiter = ankerRotAmTestMerge(gh, 'o/r', { ...pr, pfade: ['b.ts'] }, speicher, () => null)
+  pruefe('Vorladen: liefert die Zahl der Listen (3) und liest drei Blobs, kein Nicht-Listen-Eintrag', n === 3 && nachVorladen === 3, `${n} / ${nachVorladen}`)
+  pruefe('Vorladen: erster und zweiter PR danach ohne weiteren Blob-Abruf (3 insgesamt)', zaehle(aufrufe, /git\/blobs\//) === 3, String(zaehle(aufrufe, /git\/blobs\//)))
+  pruefe('Vorladen: Befund des ersten PR gleich wie ohne Vorladen (ein toter Anker y.json)', JSON.stringify(erster) === JSON.stringify(rOhne) && erster.fehler.length === 1 && zweiter.unklar === null, JSON.stringify(erster))
+  const wirft = ghAttrappe()
+  const gh500 = (args) => (args.join(' ').includes('/git/blobs/') ? (() => { throw new Error('HTTP 500: Server Error') })() : wirft.gh(args))
+  let geworfen = null
+  try {
+    listenVorladen(gh500, 'o/r', 'zug', new Map(), () => null)
+  } catch (e) {
+    geworfen = e
+  }
+  pruefe('Vorladen: ein Abruffehler wirft (der Aufrufer fängt ihn)', geworfen !== null && /HTTP 500/.test(geworfen.message), String(geworfen))
+}
+{
+  // Welt: zwei PR je Basis zug; nur der erste Aufruf von ankerVorladen arbeitet (true), der zweite nicht; ankerRot liest danach nichts mehr nach
+  const { gh, aufrufe } = ghAttrappe()
+  const meldungen = []
+  const w = echteWelt({ gh, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: (t) => meldungen.push(t), zugAktiv: () => true })
+  const eins = { ...pr, basis: 'zug' }
+  const zwei = { ...pr, basis: 'zug', pfade: ['b.ts'] }
+  const v1 = w.ankerVorladen(eins)
+  const nachErstem = zaehle(aufrufe, /git\/blobs\//)
+  const verzeichnisse = zaehle(aufrufe, /contents\/tools\/mutationen\?ref=b{40}/)
+  const v2 = w.ankerVorladen(zwei)
+  pruefe('Welt Vorladen: erster PR arbeitet (true, drei Blobs), zweiter nicht (false, keine neuen Aufrufe)', v1 === true && v2 === false && nachErstem === 3 && zaehle(aufrufe, /contents\/tools\/mutationen\?ref=b{40}/) === verzeichnisse, `${v1} ${v2} ${nachErstem}`)
+  const r1 = w.ankerRot(eins)
+  const r2 = w.ankerRot(zwei)
+  const echteBlobs = zaehle(aufrufe, /git\/blobs\//)
+  pruefe('Welt Vorladen: die Prüfung des ersten wie des zweiten PR liest keinen Blob mehr (Vorladen hat alle drei geholt, insgesamt drei)', nachErstem === 3 && echteBlobs === 3 && r1.fehler.length === 1 && r2.unklar === null, `${nachErstem} / ${echteBlobs}`)
+  pruefe('Welt Vorladen: ohne Basisname (PR ohne basis) tut es nichts', w.ankerVorladen({ ...pr }) === false)
+  const fehlschlag = (args) => {
+    if (args.join(' ').startsWith('api repos/o/r/git/ref/heads/zug ')) throw new Error('HTTP 502: Bad Gateway\nZweite Zeile')
+    return gh(args)
+  }
+  const w2 = echteWelt({ gh: fehlschlag, stufeAus: () => '{"stufe":0}', repo: 'o/r', zeileAus: (t) => meldungen.push(t), zugAktiv: () => true })
+  pruefe('Welt Vorladen: Abruffehler wirft nicht, steht als Zeile im Protokoll (erste Zeile), zählt als gearbeitet und wird nicht wiederholt', w2.ankerVorladen(eins) === true && w2.ankerVorladen(zwei) === false && meldungen.filter((m) => /^Vorladen der Mutationslisten für zug fehlgeschlagen \(HTTP 502: Bad Gateway\)/.test(m)).length === 1, meldungen.join(' | '))
 }
 
 if (fehler > 0) {

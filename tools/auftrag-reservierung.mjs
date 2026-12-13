@@ -18,7 +18,7 @@ const lauf = promisify(execFile)
 /** Echter Git-Aufruf: (args) => { code, out }. Tests setzen eine Attrappe an diese Stelle. */
 export async function echtesGit(args) {
   try {
-    const { stdout } = await lauf('git', [...ident, ...args], { maxBuffer: 1 << 20 })
+    const { stdout } = await lauf('git', [...ident, ...args], { maxBuffer: 1 << 20, env: { ...process.env, LC_ALL: 'C', LANGUAGE: '' } })
     return { code: 0, out: stdout.trim() }
   } catch (e) {
     return { code: typeof e.code === 'number' ? e.code : 1, out: `${e.stdout ?? ''}${e.stderr ?? ''}`.trim() }

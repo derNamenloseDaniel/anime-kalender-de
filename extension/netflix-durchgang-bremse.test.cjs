@@ -282,15 +282,22 @@ for (const [name, inhalt] of [['kaputtes JSON', '{{'], ['falsche Form', '{"folge
   k.akNetflixPauseZeigen(() => { throw new Error('kein Kasten') }, 'x')
   pruefe('Pausenzeile: ohne Kasten oder bei Fehler kein Absturz', true)
 
-  const z2 = { kinder: [], appendChild(x) { this.kinder.push(x) }, querySelector: zeile.querySelector }
-  const ende = (grund, rot) => ({ grund, rot, uebersprungenText: ' · 2 übersprungen', text: ' · Rest' })
-  k.akNetflixEndeZeigen(() => z2, ende('kein offener Auftrag mehr', false), ' (zurück)')
-  const e0 = z2.kinder[0]
-  pruefe('Endzeile fertig: Text, Titel, nicht rot', e0.textContent === 'Durchgang fertig · 2 übersprungen (zurück) · Rest' && e0.title === 'kein offener Auftrag mehr' && e0.rot === false && e0.className === 'ak-hinweis ak-durchgang-ende', e0)
-  k.akNetflixEndeZeigen(() => z2, ende('Störung E1', true), '')
-  pruefe('Endzeile abgebrochen: gleiche Zeile, Grund im Text, rot', z2.kinder.length === 1 && e0.textContent === 'Durchgang abgebrochen · Störung E1 · 2 übersprungen · Rest' && e0.rot === true)
-  k.akNetflixEndeZeigen(() => z2, null, '')
-  pruefe('Endzeile: null entfernt sie', e0.entfernt === true)
+  /* Das Ende geht an den gemeinsamen Endkasten (`durchgang-ende.js`): Kasten und Daten, `null` räumt ihn weg. */
+  const gezeigt = []
+  k.akDurchgangEndeZeigen = (box, daten) => gezeigt.push({ box, daten })
+  const kasten = { name: 'netflix-kasten' }
+  const ende = (grund, rot) => ({ grund, rot, uebersprungen: ['7'], zaehlung: { besucht: 3, gemessen: 2, wartend: 1, uebersprungen: 1 } })
+  k.akNetflixEndeZeigen(() => kasten, ende('kein offener Auftrag mehr', false), 2, () => ({ titel: 'Yakari', grund: 'keine Folgenliste in 20 s' }))
+  const d0 = gezeigt[0]?.daten
+  pruefe('Ende fertig: an den Kasten, fertig, kein Fehler, Titel mit Netflix-Link und Grund', gezeigt[0]?.box === kasten && d0.fertig === true && d0.fehler === null && JSON.stringify(d0.gruppen[0].eintraege) === JSON.stringify([{ titel: 'Yakari', url: 'https://www.netflix.com/title/7', grund: 'keine Folgenliste in 20 s' }]), d0)
+  pruefe('Ende fertig: Zählung als Zahlen, früher Zurückgestelltes mitgezählt', d0.zahlen.map((z) => `${z.n} ${z.wort}`).join('|') === '3 besucht|2 gemessen|1 warten auf Übernahme|2 aus früheren Durchgängen zurückgestellt', d0.zahlen)
+  k.akNetflixEndeZeigen(() => kasten, ende('Störung E1', true), 0, () => null)
+  const d1 = gezeigt[1]?.daten
+  pruefe('Ende abgebrochen: Grund, Fehlertext „nichts gemessen“, Titel ohne Namen mit Kennung', d1.fertig === false && d1.grund === 'Störung E1' && /^Nichts gemessen/.test(d1.fehler) && d1.gruppen[0].eintraege[0].titel === 'Netflix-Titel 7', d1)
+  k.akNetflixEndeZeigen(() => kasten, null, 0, () => null)
+  pruefe('Ende: null räumt den Kasten', gezeigt[2]?.box === kasten && gezeigt[2]?.daten === null)
+  k.akNetflixEndeZeigen(() => { throw new Error('kein Kasten') }, null, 0, () => null)
+  pruefe('Ende: ohne Kasten kein Absturz', gezeigt.length === 3)
 
   const b = k.akNetflixBremseOeffnen(new Map(), undefined, speicherNeu(JSON.stringify({ folge: 0, pausen: 1, bis: T0, titel: {} })))
   const tun = { frei: [], gezeigt: [], zeigen: (t) => tun.gezeigt.push(t), weiter: (f) => tun.frei.push(f) }

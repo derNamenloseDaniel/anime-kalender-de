@@ -5,7 +5,7 @@
  * Läuft in `check:logic`. Die Uhr steht fest, die Systemuhr spielt keine Rolle.
  */
 import { istAusgeblieben, istErschienen, istKatalogstartOhneUhrzeit } from '../shared/logic.ts'
-import { abstandSeitTermin, markiereOhneSichtung, terminZustand, type TerminFelder } from '../shared/termin-zustand.ts'
+import { abstandSeitTermin, markiereOhneSichtung, terminVerlaesslich, terminZustand, zaehltAlsDa, type TerminFelder } from '../shared/termin-zustand.ts'
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { berlinToUtc } from '../shared/time.ts'
 import {
@@ -204,6 +204,34 @@ pruefe('markiere: Vermerk (auch nachgeholt) bleibt unberührt', flags(cr({}), [t
 const vorher = JSON.stringify(vier)
 const ergebnis = markiereOhneSichtung(cr({}), vier)
 pruefe('markiere: Eingabe unverändert, Länge und Reihenfolge gleich', JSON.stringify(vier) === vorher && ergebnis.length === 4 && ergebnis.map((x) => x.episode).join() === '1,2,3,4' && ergebnis[0] !== vier[0] && ergebnis[0].date === '2026-11-15')
+
+// zaehltAlsDa (13.12.2026): erschienen zählt immer, fällig nur bei verlässlichem Takt (`verlaesslich`), angekündigt und ausgeblieben nie.
+const SLOT = { date: '2026-12-13', time: '15:30', ohneSichtung: true }
+const NACH = new Date('2026-12-13T15:00:00Z')
+pruefe('zaehltAlsDa: fällig ohne Verlässlichkeit zählt nicht', !zaehltAlsDa(SLOT, NACH))
+pruefe('zaehltAlsDa: fällig mit Verlässlichkeit zählt', zaehltAlsDa({ ...SLOT, verlaesslich: true }, NACH))
+pruefe('zaehltAlsDa: vor dem Termin zählt auch ein verlässlicher nicht', !zaehltAlsDa({ ...SLOT, verlaesslich: true }, new Date('2026-12-13T14:29:00Z')))
+pruefe('zaehltAlsDa: nach FAELLIG_HOECHSTENS_MS zählt er als erschienen', zaehltAlsDa(SLOT, new Date('2026-12-14T16:00:00Z')))
+pruefe('zaehltAlsDa: ausgeblieben zählt nie', !zaehltAlsDa({ ...SLOT, verlaesslich: true, verpasst: {} }, NACH))
+pruefe('zaehltAlsDa: erschienen (Sichtung) zählt', zaehltAlsDa({ date: '2026-12-13', time: '15:30' }, NACH))
+
+// terminVerlaesslich: Folge 12 am 13.12., Folgen 9 bis 11 je sieben Tage nach der Vorgängerin.
+type Plan = NonNullable<Release['schedule']>
+const takt = (extra: Record<string, unknown> = {}) => ({ estimated: false, episodeCountAssumed: false, observed: { 9: '2026-11-22', 10: '2026-11-29', 11: '2026-12-06' }, ...extra }) as unknown as Plan
+pruefe('terminVerlaesslich: drei pünktliche Folgen', terminVerlaesslich(takt(), 12, '2026-12-13'))
+pruefe('terminVerlaesslich: Plan geschätzt', !terminVerlaesslich(takt({ estimated: true }), 12, '2026-12-13'))
+pruefe('terminVerlaesslich: Folgenzahl angenommen', !terminVerlaesslich(takt({ episodeCountAssumed: true }), 12, '2026-12-13'))
+pruefe('terminVerlaesslich: nur zwei Beobachtungen', !terminVerlaesslich(takt({ observed: { 10: '2026-11-29', 11: '2026-12-06' } }), 12, '2026-12-13'))
+pruefe('terminVerlaesslich: eine Verspätung unter den letzten dreien', !terminVerlaesslich(takt({ observed: { 9: '2026-11-22', 10: '2026-11-30', 11: '2026-12-06' } }), 12, '2026-12-13'))
+pruefe('terminVerlaesslich: Folge selbst auf anderem Tag (Pause)', !terminVerlaesslich(takt(), 12, '2026-12-20'))
+pruefe('terminVerlaesslich: Folge nicht direkt hinter der letzten beobachteten', !terminVerlaesslich(takt(), 13, '2026-12-20'))
+pruefe('terminVerlaesslich: kaputter Beobachtungstag macht es unverlässlich', !terminVerlaesslich(takt({ observed: { 9: 'x', 10: 'x', 11: 'x' } }), 12, '2026-12-13'))
+pruefe('terminVerlaesslich: ohne Beobachtung nie', !terminVerlaesslich(takt({ observed: undefined }), 1, '2026-12-13'))
+pruefe('markiere: verlässlicher Takt setzt `verlaesslich` an der fälligen Folge, nicht an der übernächsten', (() => {
+  const r = cr(takt() as unknown as Record<string, unknown>)
+  const [a, b] = markiereOhneSichtung(r, [ter(12, { date: '2026-12-13' }), ter(13, { date: '2026-12-20' })])
+  return a!.verlaesslich === true && b!.verlaesslich === undefined
+})())
 
 console.log(`check-termin-zustand: ${faelle} Fälle (Raster ${raster}), ${fehler} Fehler`)
 if (fehler) process.exit(1)

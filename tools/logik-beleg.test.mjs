@@ -119,6 +119,7 @@ const abdruckIn = (ordner) => {
   gleich(belegAusNachricht(`chore(data) ${belegZeile(h)}`), null, 'Zeile mitten im Satz zählt nicht')
   gleich(belegAusNachricht(`${belegZeile('b'.repeat(63))}`), null, 'zu kurzer Abdruck zählt nicht')
   gleich(belegAusNachricht(`Logik-geprueft: ${'G'.repeat(64)}`), null, 'kein Hex zählt nicht')
+  gleich(belegAusNachricht(`Logik-geprueft: ${'g'.repeat(64)}`), null, 'Kleinbuchstaben jenseits von f zählen nicht')
   gleich(belegAusNachricht(`${belegZeile(h)}0`), null, 'Zeile mit angehängtem Zeichen zählt nicht')
   ok(BELEG_ZEILE.test(belegZeile(h)), 'belegZeile passt zu BELEG_ZEILE')
   const bot = (n) => ({ email: BOT_MAIL, nachricht: n })
@@ -203,6 +204,13 @@ const abdruckIn = (ordner) => {
   const prozess = execFileSync(process.execPath, [join(tools, 'logik-beleg.mjs'), 'gueltig'], { cwd: r.ordner, encoding: 'utf8', windowsHide: true, env: { ...process.env, GITHUB_OUTPUT: join(wegwerf, 'prozess.txt') } })
   ok(prozess.startsWith('check:logic entfällt'), 'Prozessaufruf: Beleg erkannt')
   gleich(readFileSync(join(wegwerf, 'prozess.txt'), 'utf8'), 'gueltig=1\n', 'Prozessaufruf schreibt GITHUB_OUTPUT')
+  // Mit Beleg, aber ohne GITHUB_OUTPUT (lokaler Aufruf): kein Schreibversuch, Exit 0.
+  const ohneAusgabe = []
+  gleich(main(['gueltig'], r.ordner, (z) => ohneAusgabe.push(z), {}), 0, 'gueltig mit Beleg ohne GITHUB_OUTPUT: Exit 0, kein Schreibversuch')
+  ok(ohneAusgabe[0].startsWith('check:logic entfällt'), 'gueltig ohne GITHUB_OUTPUT: Beleg trotzdem erkannt')
+  // Exit-Codes gelten auch als Prozess (der Workflow und commit-data.sh lesen sie).
+  const exitVon = (...args) => spawnSync(process.execPath, [join(tools, 'logik-beleg.mjs'), ...args], { cwd: r.ordner, encoding: 'utf8', windowsHide: true, timeout: 60000 }).status
+  gleich([exitVon('unbekannt'), exitVon('gleich', 'c'.repeat(64)), exitVon('gleich', abdruckIn(r.ordner)), exitVon('abdruck')], [2, 1, 0, 0], 'Prozess: Exit-Codes unbekannt 2, fremder Abdruck 1, gleicher 0, abdruck 0')
 }
 
 // 4b. Der Bau-Lauf (26.10.2026, Bau-Commit 678b76cc2): Schritte vor dem Commit ändern Dateien außerhalb der Datenpfade, die

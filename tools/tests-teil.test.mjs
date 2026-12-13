@@ -33,6 +33,11 @@ const [eins, zwei] = [1, 2].map((k) => waehleTeil(namen, { k, n: 2 }, langsam))
 assert.deepEqual([eins.includes('t20.test.mjs'), zwei.includes('t05.test.mjs'), eins.includes('t11.test.mjs')], [true, true, true], 'langsame Tests wechseln die Hälfte: t20, t05, t11 -> 1, 2, 1')
 assert.deepEqual([eins.length, zwei.length], [12, 11], 'Größen 12 und 11')
 assert.deepEqual(waehleTeil(namen, { k: 1, n: 1 }, langsam), namen, 'n=1: alle')
+// Der erste langsame Test belegt Platz 0 (Teil 1); ein unbekannter langsamer Name davor belegt keinen Platz (Rest ungerade: ein Verschieben um 1 kehrt die Teile um)
+const sechs = ['a.test.mjs', 'b.test.mjs', 'c.test.mjs', 'd.test.mjs', 'e.test.mjs', 'f.test.mjs']
+assert.deepEqual(waehleTeil(sechs, { k: 1, n: 2 }, ['d.test.mjs']), ['b.test.mjs', 'd.test.mjs', 'e.test.mjs'], 'd auf Platz 0 (Teil 1), dann a, b, c, e, f abwechselnd: b und e in Teil 1')
+assert.deepEqual(waehleTeil(sechs, { k: 2, n: 2 }, ['d.test.mjs']), ['a.test.mjs', 'c.test.mjs', 'f.test.mjs'], 'Teil 2 gegenüber')
+assert.deepEqual(waehleTeil(sechs, { k: 1, n: 2 }, ['unbekannt.test.mjs', 'd.test.mjs']), ['b.test.mjs', 'd.test.mjs', 'e.test.mjs'], 'ein unbekannter langsamer Name belegt keinen Platz')
 assert.notDeepEqual(waehleTeil(namen, { k: 1, n: 2 }, []), eins, 'die Liste der langsamen Tests ändert die Aufteilung (Kontrolle)')
 
 // 3. Läufer: Wegwerf-Repo mit vier Attrappe-Tests (alle Nicht-Test-Dateien aus tools/ kopiert)

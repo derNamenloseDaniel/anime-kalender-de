@@ -20,6 +20,10 @@ import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 import { ersterGelungener } from './zeit-wiederholung.mjs'
+import { filterDesktopVerstoesse, filterHandyVerstoesse } from './tempo-test-urteile.mjs'
+
+// N-324: Pause zwischen den Versuchen, damit eine Lastspitze nicht alle drei trifft.
+const PAUSE_MS = 3000
 
 if (!browserDa('filter-tempo.test', chromium)) process.exit(process.exitCode ?? 0)
 
@@ -141,8 +145,8 @@ function knotenMediane(runden, extra) {
 /* Handy-Vorgabe, Standard-Rundenzahl, keine Grenze */
 // Lange Tasks und die Disc-Reaktion hängen von der Last des Rechners ab (N-158, Kette 12.12.2026). Last macht Messungen nur länger oder fügt Tasks hinzu,
 // nie weniger: bis zu drei Versuche; liegt in jedem Versuch ein langer Task am Disc-Chip (echter Fehler), bleibt der Test rot. Grenzen unverändert.
-const handy = ersterGelungener(() => fahre(DIST.zu, []), (h) => h.status === 0 && h.tv && h.disc
-  && h.tv.lange === 1 && h.disc.lange === 0 && h.disc.langeMax === 0 && h.disc.reaktion < 100).ergebnis
+// N-324: auch die Abstands-Bedingungen unten (Maximum ≥ 1,2 × Median: Kette 1064 gegen 904) gehören zum Versuch (`tempo-test-urteile.mjs`).
+const handy = ersterGelungener(() => fahre(DIST.zu, []), (h) => filterHandyVerstoesse(h).length === 0, 3, PAUSE_MS).ergebnis
 assert.equal(handy.status, 0, handy.aus)
 assert.equal(handy.kopf, `${DIST.zu} · Pixel 7 · 4× CPU · 3 Runden × 3 Tipps je Chip`, handy.aus)
 assert.deepEqual(handy.raten, ['4'], 'Handy übergibt Drosselrate 4 an den Browser')
@@ -164,7 +168,7 @@ assert.equal(handy.disc.lange, 0, 'Disc-Tipps erzeugen keinen langen Task')
 assert.equal(handy.disc.langeMax, 0)
 
 /* Desktop, hohe Grenze */
-const desktop = fahre(DIST.zu, ['--n', '1', '--desktop', '--grenze', '60000'])
+const desktop = ersterGelungener(() => fahre(DIST.zu, ['--n', '1', '--desktop', '--grenze', '60000']), (d) => filterDesktopVerstoesse(d).length === 0, 3, PAUSE_MS).ergebnis
 assert.equal(desktop.status, 0, desktop.aus)
 assert.equal(desktop.kopf, `${DIST.zu} · Desktop · 1× CPU · 1 Runden × 3 Tipps je Chip`, desktop.aus)
 assert.deepEqual(desktop.raten, ['1'], 'Desktop übergibt Drosselrate 1')

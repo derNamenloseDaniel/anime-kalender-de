@@ -66,7 +66,7 @@ async function lade({ limit, ende }) {
   })
   /* Die Pause gilt schon beim ersten Zeichnen: `merken` läuft zwischen `tageslimit.js` und `amazon.js`. */
   const pause = limit ? `globalThis.AK_TAGESLIMIT.merken(${limit.map((x) => JSON.stringify(x)).join(',')})` : ''
-  const { absturz } = laufen([lies('tageslimit.js'), pause, ...['box.js', 'melde-sperre.js', 'prime-titelseite.js', 'prime-durchgang-suche.js', 'prime-stand-ziele.js', 'prime-stand.js', 'prime-region.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)], k)
+  const { absturz } = laufen([lies('tageslimit.js'), pause, ...['box.js', 'durchgang-ende.js', 'melde-sperre.js', 'prime-titelseite.js', 'prime-durchgang-suche.js', 'prime-stand-ziele.js', 'prime-stand.js', 'prime-region.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)], k)
   if (absturz) throw absturz
   await durchlaufen(1)
   return { alle, k, takt: k.takt }
@@ -113,12 +113,15 @@ async function haupt() {
 
   console.log('\nEndvermerk')
   {
-    const { alle } = await lade({ ende: { grund: 'von Hand', uebersprungen: ['Naruto · Staffel 2'], suchen: 0, spur: [] } })
+    const ende = { grund: 'von Hand', uebersprungen: ['Naruto · Staffel 2'], suchen: 0, spur: [] }
+    const { alle, k } = await lade({ ende })
     pille(alle)?.hoerer.click?.()
+    /* Seit 13.12.2026 steht der Bericht im gemeinsamen Endkasten unten rechts (`durchgang-ende.js`), nicht mehr in der Liste. */
     const zeilen = liste(alle) ? texte(liste(alle)) : []
-    const vermerk = zeilen.find((t) => /^Durchgang beendet/.test(t))
-    pruefe('Fehlgeschlagene Staffeln stehen als „selbst prüfen“', vermerk === 'Durchgang beendet · von Hand\n1 selbst prüfen:\n• Naruto · Staffel 2', vermerk)
-    pruefe('das Wort „übersprungen" kommt nicht mehr vor', !zeilen.some((t) => /übersprungen/.test(t)), zeilen)
+    pruefe('die Liste trägt keinen Bericht mehr', zeilen.length > 0 && !zeilen.some((t) => /^Durchgang/.test(t)), zeilen)
+    const vermerk = k.akDurchgangEndeText(k.akPrimeEndeDaten(ende))
+    pruefe('Fehlgeschlagene Staffeln stehen als „selbst prüfen“', vermerk === 'Durchgang abgebrochen · von Hand\nselbst prüfen (1):\n• Naruto · Staffel 2', vermerk)
+    pruefe('das Wort „übersprungen" kommt nicht vor', !/übersprungen/.test(vermerk), vermerk)
   }
 
   console.log('')

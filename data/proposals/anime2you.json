@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-13T00:02:10.261Z",
+  "scrapedAt": "2026-12-13T21:01:39.084Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 4,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 19,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -22,6 +22,59 @@
         {
           "iso": "2026-12-13",
           "context": "Angebote rund um das »Sword Art Online«-Franchise – allerdings nur am 13. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 39 Produkte zu S"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Petals of Reincarnation« erscheint als Blu-ray-Komplettbox",
+      "articleUrl": "https://www.anime2you.de/news/1082881/petals-of-reincarnation-blu-ray-komplettbox/",
+      "publishedAt": "2026-12-13",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "rz 2027 »Petals of Reincarnation« erscheint nach aktueller Planung am 25. März 2027 in einer Komplettbox auf Blu-ray. Diese beinhaltet alle"
+        },
+        {
+          "month": "2027-03",
+          "context": "Jahr erstmals auf Blu-ray in den Handel. Wir fassen zusammen. Release im März 2027 »Petals of Reincarnation« erscheint nach aktueller Planun"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Streaming-Guide: Elf Neuzugänge bei Netflix und Co. in KW 51/2026",
+      "articleUrl": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "publishedAt": "2026-12-13",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "Elf Neuzugänge bei Netflix und Co. in KW 51/2026 Zwischen dem 13. und 20. Dezember 2026 erweitern gleich sechs Streaming-Anbieter ihr Progra"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
+      "articleUrl": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
+      "publishedAt": "2026-12-13",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "amit ihr keine Sendung verpasst! Premieren und Highlights Vom 14. bis 20. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highl"
         }
       ],
       "dub": "unklar",
@@ -524,7 +577,7 @@
           "satz": "in der sie sich mit ihrer Zukunft abseits des Schlachtfelds beschäftigen. »Huo Wang« (Simulcast) Episoden: 18 (laufend) Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
         }
       ],
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Detektiv Conan",
@@ -567,7 +620,7 @@
           "datum": "2026-12-27"
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -944,7 +997,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -1559,7 +1612,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2313,7 +2366,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -2404,7 +2457,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -2442,7 +2495,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",

@@ -1,8 +1,8 @@
 /**
  * Test für tools/leistung-messen.mjs (Ladeleistung der Live-Seite, Desktop und gedrosseltes Handy): Das Werkzeug läuft als Kopie in einer
  * Wegwerf-Wurzel; einzige Ersetzung ist die Adresse (Live-Seite → Fixture-Datei unter file://), es gibt keinen Netzabruf.
- * Die Fixture zeichnet eine große Überschrift (LCP), zeigt nach 300 ms einen Termin (`.ak-oeffnen`) und rechnet bei 900 ms 3e7 Schritte in einem
- * langen Task (gemessen ~60 ms am Desktop): erst die Wartezeit des Werkzeugs nach dem Termin fängt ihn ein.
+ * Die Fixture zeichnet eine große Überschrift (LCP), zeigt nach 300 ms einen Termin (`.ak-oeffnen`) und rechnet bei 900 ms 8e7 Schritte in einem
+ * langen Task (gemessen 126-152 ms am Desktop, Handy 483-642 ms; 3e7 lagen mit 52-59 ms an der 50-ms-Schwelle der langen Tasks und fielen auf schnellen Runnern darunter): erst die Wartezeit des Werkzeugs nach dem Termin fängt ihn ein.
  * Soll: drei Zeilen: „Desktop: …“, „größte Antworten“, „Handy 4x CPU: …“ in dieser Reihenfolge, Zeit bis zum Termin ≥ 300 ms, LCP > 0, mindestens
  * ein langer Task von ≥ 25 ms, am Handy (4× CPU) mehr als doppelt so lang wie am Desktop; die Liste „größte Antworten“ nur beim Desktop. Ohne Playwright-Browser „übersprungen“ (browser-weiche).
  */
@@ -19,7 +19,7 @@ if (!browserDa('leistung-messen.test', chromium)) process.exit()
 const SEITE = `<!doctype html><meta charset="utf-8"><title>Kulisse</title><link rel="icon" href="data:,">
 <h1 style="font-size:48px">Kalender Kulisse mit einer größeren Überschrift</h1><main id="m"></main>
 <script>
-setTimeout(() => { let s = 0; for (let i = 0; i < 3e7; i++) s += Math.sqrt(i) }, 900)
+setTimeout(() => { let s = 0; for (let i = 0; i < 8e7; i++) s += Math.sqrt(i) }, 900)
 setTimeout(() => { document.getElementById('m').innerHTML = '<button class="ak-oeffnen">Termin</button>' }, 300)
 </script>`
 
@@ -53,7 +53,7 @@ try {
     assert.ok(lcp > 0, `LCP ${lcp}`)
     assert.ok(anzahl >= 1 && max >= 25 && summe >= max, `lange Tasks ${anzahl}, Summe ${summe}, max ${max}`)
   }
-  // Das Handy rechnet mit vierfacher CPU-Drosselung länger an derselben festen Arbeit (gemessen ~4,6-fach; Schwelle 2-fach).
+  // Das Handy rechnet mit vierfacher CPU-Drosselung länger an derselben festen Arbeit (gemessen 3,8- bis 4,8-fach; Schwelle 2-fach).
   assert.ok(gemessen.gelungen, `Summe Handy ${handy[6]} ms gegen Desktop ${desktop[6]} ms (${gemessen.alle.length} Versuche)`)
 } finally {
   raeumeAuf(wurzel)

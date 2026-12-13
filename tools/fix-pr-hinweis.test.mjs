@@ -43,6 +43,13 @@ const alle = [
 ]
 assert.deepEqual(sperrendeFixPrs(alle, JETZT2).map((p) => p.number), [1, 6, 8])
 assert.deepEqual(sperrendeFixPrs([pr(1, 'fix/a', FIXER, '2026-11-02T04:00:00Z')], JETZT2 - 1).map((p) => p.number), [1], 'eine Millisekunde früher: noch jünger als 6 h')
+// PR ohne Autor (gelöschtes Konto): sperrt nicht und bricht die Liste nicht ab.
+const ohneAutor = { number: 10, headRefName: 'fix/z', createdAt: '2026-11-02T08:00:00Z' }
+assert.deepEqual(sperrendeFixPrs([ohneAutor, ...alle], JETZT2).map((p) => p.number), [1, 6, 8], 'ohne author weder Fehler noch Sperre')
+// CLI wie im Workflow: JSON auf stdin, Nummern mit Komma, ein Zeilenumbruch.
+const sperrCli = spawnSync(process.execPath, [fileURLToPath(new URL('./fix-pr-sperre.mjs', import.meta.url))], { input: JSON.stringify(alle), encoding: 'utf8', env: { ...process.env, SPERRE_JETZT_MS: String(JETZT2) }, timeout: 60000 })
+assert.equal(sperrCli.status, 0, sperrCli.stderr)
+assert.equal(sperrCli.stdout, '1,6,8\n')
 
 // Zeile: Nummer, Alter, Prüfzustand; Entwurf gekennzeichnet.
 assert.equal(

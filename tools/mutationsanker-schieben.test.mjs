@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ankerDerDatei, neueListen, nullHinweis, schiebeAlle, schiebeListeText } from './mutationsanker-schieben.mjs'
+import { ankerDerDatei, auszulassende, neueListenNachsatz, neueListen, nullHinweis, schiebeAlle, schiebeListeText } from './mutationsanker-schieben.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -181,6 +181,49 @@ try {
   pruefe('Prozess Echtform ab 70: Exit 0, 2 Anker, beide auf 137, kein Hinweis', m.status === 0 && /2 Anker in/.test(m.stdout) && (readFileSync(join(wReal, 'tools', 'mutationen', 'real.json'), 'utf8').match(/"zeile": 137/g) ?? []).length === 2 && !m.stderr.includes('Hinweis'))
 } finally {
   rmSync(wReal, { recursive: true, force: true })
+}
+
+// N-310: Schalter --mit-neuen. Reine Funktionen, je zwei Glieder (neue/alte Liste, mit/ohne Schalter).
+const listenN = ['tools/mutationen/a.json', 'tools/mutationen/n1.json']
+const basisN = ['tools/mutationen/a.json']
+pruefe('auszulassende ohne Schalter: nur die neue Liste n1', [...auszulassende(listenN, basisN, false)].join() === 'tools/mutationen/n1.json')
+pruefe('auszulassende mit Schalter: nichts', auszulassende(listenN, basisN, true).size === 0)
+pruefe('auszulassende ohne lesbare Basis: nichts (auch ohne Schalter)', auszulassende(listenN, null, false).size === 0)
+pruefe('Nachsatz: ausgelassen nennt den Schalter; mitbearbeitet nennt die Zahl; keine neuen: leer', neueListenNachsatz(2, 0) === ', 2 neue Listen ausgelassen (mit --mit-neuen werden sie mitbearbeitet)' && neueListenNachsatz(0, 3) === ', 3 neue Listen mitbearbeitet (--mit-neuen)' && neueListenNachsatz(0, 0) === '' && neueListenNachsatz(1, 0).startsWith(', 1 neue Listen ausgelassen') && neueListenNachsatz(0, 1) === ', 1 neue Listen mitbearbeitet (--mit-neuen)')
+const mitSchalter = {}
+const rN = schiebeAlle(['a.json', 'n1.json'], 'a.ts', 3, 2, (p) => ({ 'a.json': alt, 'n1.json': alt })[p] ?? lies(p), (n, t) => { mitSchalter[n] = t }, auszulassende(['a.json', 'n1.json'], ['a.json'], true))
+pruefe('schiebeAlle mit Schalter: alte und neue Liste geschoben (zehn Anker), beide im Soll', rN.geschoben === 10 && mitSchalter['a.json'] === soll && mitSchalter['n1.json'] === soll)
+
+// Prozess mit echtem git: x.json im Basisbaum, n1.json (committet) und n2.json (unversioniert) neu, alle im Vor-Einfüge-Stand; --mit-neuen schiebt alle drei.
+const gitM = mkdtempSync(join(tmpdir(), 'mutschieb-neu-'))
+try {
+  mkdirSync(join(gitM, 'tools', 'mutationen'), { recursive: true })
+  gitT(['init', '-q', '-b', 'zweig'], gitM)
+  writeFileSync(join(gitM, 'a.ts'), 'foo\nfoo\nfoo\nbar\nfoo\n')
+  writeFileSync(join(gitM, 'tools', 'mutationen', 'x.json'), alt)
+  gitT(['add', '.'], gitM)
+  gitT(['commit', '-q', '-m', 'basis'], gitM)
+  gitT(['update-ref', 'refs/remotes/origin/zug', 'HEAD'], gitM)
+  writeFileSync(join(gitM, 'tools', 'mutationen', 'n1.json'), alt)
+  gitT(['add', 'tools/mutationen/n1.json'], gitM)
+  gitT(['commit', '-q', '-m', 'neue Liste'], gitM)
+  writeFileSync(join(gitM, 'tools', 'mutationen', 'n2.json'), alt)
+  writeFileSync(join(gitM, 'a.ts'), NEU)
+  const skriptM = fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url))
+  const leseM = (n) => readFileSync(join(gitM, 'tools', 'mutationen', n), 'utf8')
+  const ohne = spawnSync(process.execPath, [skriptM, '--schieben', 'a.ts', '3', '2'], { cwd: gitM, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess ohne Schalter: x geschoben, n1 und n2 unberührt, Zeile nennt --mit-neuen', ohne.status === 0 && leseM('x.json') === soll && leseM('n1.json') === alt && leseM('n2.json') === alt && /2 neue Listen ausgelassen \(mit --mit-neuen/.test(ohne.stdout))
+  writeFileSync(join(gitM, 'tools', 'mutationen', 'x.json'), alt)
+  const mit = spawnSync(process.execPath, [skriptM, '--schieben', 'a.ts', '3', '2', '--mit-neuen'], { cwd: gitM, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess mit --mit-neuen (hinter den Werten): x, n1 und n2 geschoben (alle drei im Soll), Exit 0', mit.status === 0 && leseM('x.json') === soll && leseM('n1.json') === soll && leseM('n2.json') === soll && /2 neue Listen mitbearbeitet/.test(mit.stdout))
+  for (const n of ['x.json', 'n1.json', 'n2.json']) writeFileSync(join(gitM, 'tools', 'mutationen', n), alt)
+  const vorn = spawnSync(process.execPath, [skriptM, '--mit-neuen', '--schieben', 'a.ts', '3', '2'], { cwd: gitM, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess mit --mit-neuen vor --schieben: gleiche Wirkung (n1 im Soll)', vorn.status === 0 && leseM('x.json') === soll && leseM('n1.json') === soll && leseM('n2.json') === soll)
+  for (const n of ['x.json', 'n1.json', 'n2.json']) writeFileSync(join(gitM, 'tools', 'mutationen', n), alt)
+  const zwischen = spawnSync(process.execPath, [skriptM, '--schieben', '--mit-neuen', 'a.ts', '3', '2'], { cwd: gitM, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess mit --mit-neuen zwischen --schieben und den Werten: Schalter ist kein Zielname, alle drei im Soll', zwischen.status === 0 && leseM('x.json') === soll && leseM('n1.json') === soll && leseM('n2.json') === soll)
+} finally {
+  rmSync(gitM, { recursive: true, force: true })
 }
 
 if (fehler.length) {

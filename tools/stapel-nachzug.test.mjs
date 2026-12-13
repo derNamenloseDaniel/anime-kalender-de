@@ -26,7 +26,7 @@ const lies = (wurzel, datei) => readFileSync(join(wurzel, datei), 'utf8')
 const eintrag = (wurzel, nachricht) => { git(wurzel, 'add', '-A'); git(wurzel, 'commit', '-m', nachricht) }
 
 /** Baut das Repo; `fremd` = nach dem Squash ändert ein fremder Commit auf zug d.txt und h.txt. */
-function baue({ fremd = true, gemergt = true, konflikte = true } = {}) {
+function baue({ fremd = true, gemergt = true, konflikte = true, anker = null } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'stapel-nachzug-'))
   wurzeln.push(dir)
   const ursprung = join(dir, 'ursprung.git')
@@ -37,7 +37,11 @@ function baue({ fremd = true, gemergt = true, konflikte = true } = {}) {
   git(w, 'config', 'user.email', 'test@example.invalid')
   git(w, 'config', 'user.name', 'Test')
   git(w, 'config', 'commit.gpgsign', 'false')
-  for (const d of ['a', 'b', 'd', 'e', 'h']) schreibe(w, `${d}.txt`, zehn())
+  for (const d of ['a', 'b', 'd', 'e', 'h', 'm', 'n', 'x', 'y']) schreibe(w, `${d}.txt`, zehn())
+  if (anker) {
+    mkdirSync(join(w, 'tools', 'mutationen'), { recursive: true })
+    schreibe(w, 'tools/mutationen/t.json', JSON.stringify(mutationsliste(anker)))
+  }
   eintrag(w, 'Start')
   git(w, 'remote', 'add', 'origin', ursprung)
   git(w, 'switch', '-c', 'feat/basis')
@@ -46,6 +50,10 @@ function baue({ fremd = true, gemergt = true, konflikte = true } = {}) {
   eintrag(w, 'Basis 1')
   schreibe(w, 'b.txt', zehn({ 8: 'basis b' }))
   schreibe(w, 'h.txt', zehn({ 6: 'basis h' }))
+  schreibe(w, 'm.txt', zehn({ 2: 'basis m' }))
+  schreibe(w, 'n.txt', zehn({ 3: 'basis n' }))
+  schreibe(w, 'x.txt', zehn({ 4: 'basis x' }))
+  schreibe(w, 'y.txt', zehn({ 6: 'basis y' }))
   eintrag(w, 'Basis 2')
   const kopf = git(w, 'rev-parse', 'HEAD').trim()
   git(w, 'switch', '-c', 'feat/stapel')
@@ -54,22 +62,33 @@ function baue({ fremd = true, gemergt = true, konflikte = true } = {}) {
   if (konflikte) {
     schreibe(w, 'a.txt', zehn({ 2: 'eigen a' }))
     schreibe(w, 'd.txt', zehn({ 3: 'eigen d' }))
+    schreibe(w, 'm.txt', zehn({ 2: 'eigen m' }))
+    schreibe(w, 'x.txt', zehn({ 4: 'eigen x' }))
   }
   schreibe(w, 'e.txt', zehn({ 5: 'eigen e' }))
   eintrag(w, 'Eigen 1')
   if (konflikte) {
     schreibe(w, 'b.txt', zehn({ 8: 'eigen b' }))
     schreibe(w, 'h.txt', zehn({ 6: 'eigen h' }))
+    schreibe(w, 'n.txt', zehn({ 3: 'eigen n' }))
+    schreibe(w, 'y.txt', zehn({ 6: 'eigen y' }))
   }
   schreibe(w, 'g.txt', 'neu\n')
   eintrag(w, 'Eigen 2')
   git(w, 'switch', 'zug')
   git(w, 'merge', '--squash', 'feat/basis')
+  if (fremd) {
+    schreibe(w, 'x.txt', zehn({ 4: 'basis x', 7: 'squash x' }))
+    schreibe(w, 'y.txt', zehn({ 6: 'basis y', 9: 'squash y' }))
+  }
+  git(w, 'add', '-A')
   git(w, 'commit', '-m', 'Basis (#5)')
   const squash = git(w, 'rev-parse', 'HEAD').trim()
   if (fremd) {
     schreibe(w, 'd.txt', zehn({ 3: 'zug d' }))
     schreibe(w, 'h.txt', zehn({ 6: 'zug h' }))
+    schreibe(w, 'm.txt', zehn({ 2: 'basis m', 9: 'zug m' }))
+    schreibe(w, 'n.txt', zehn({ 3: 'basis n', 10: 'zug n' }))
     eintrag(w, 'Fremd')
   }
   schreibe(w, 'k.txt', 'k\n')
@@ -86,18 +105,24 @@ function baue({ fremd = true, gemergt = true, konflikte = true } = {}) {
 function lauf(fx, ...args) {
   const env = { ...process.env, PATH: fx.gh.PATH }
   if (env.NODE_OPTIONS) env.NODE_OPTIONS = env.NODE_OPTIONS.replace(/(?:\S*[\\/])?tools[\\/]bestand-sperre\.cjs/, join(TOOLS, 'bestand-sperre.cjs').replace(/\\/g, '/'))
-  const r = spawnSync(process.execPath, [SKRIPT, ...args, '--wurzel', fx.w], { cwd: fx.w, env, encoding: 'utf8', timeout: 120_000, windowsHide: true })
+  const r = spawnSync(process.execPath, [SKRIPT, ...args, '--wurzel', fx.w], { cwd: fx.cwd ?? fx.w, env, encoding: 'utf8', timeout: 120_000, windowsHide: true })
   return { code: r.status, aus: r.stdout, fehler: r.stderr }
 }
+
+/** Mutationsliste der Kulisse: zwei Mutanten, einer auf a.txt (rot: sucht den Stand des Basis-PR, den der eigene Diff ersetzt), einer auf b.txt (immer grün: sucht den eigenen Stand). */
+const mutationsliste = (anker) => [
+  { name: 'Mutant a', aenderungen: [{ datei: 'a.txt', suche: anker === 'rot' ? 'basis a' : 'eigen a', ersetze: 'x a' }], tests: ['node t.mjs'] },
+  { name: 'Mutant b', aenderungen: [{ datei: 'b.txt', suche: 'eigen b', ersetze: 'x b' }], tests: ['node t.mjs'] },
+]
 
 const status = (w) => git(w, 'status', '--porcelain')
 const unmerged = (w) => git(w, 'diff', '--name-only', '--diff-filter=U').split('\n').filter(Boolean).sort()
 
 try {
   // reine Teile
-  assert.equal(klassifiziere({ kopfBlob: 'x1', zugBlob: 'x1' }), 'auflegen')
-  assert.equal(klassifiziere({ kopfBlob: 'x1', zugBlob: 'x2' }), 'konflikt')
-  assert.equal(klassifiziere({ kopfBlob: '', zugBlob: '' }), 'konflikt', 'fehlende Datei ist nie byte-gleich')
+  assert.equal(klassifiziere({ kopfBlob: 'x1', squashBlob: 'x1' }), 'auflegen')
+  assert.equal(klassifiziere({ kopfBlob: 'x1', squashBlob: 'x2' }), 'konflikt')
+  assert.equal(klassifiziere({ kopfBlob: '', squashBlob: '' }), 'konflikt', 'fehlende Datei ist nie byte-gleich')
   assert.equal(markerZeile('a\nb\n<<<<<<< HEAD\nx\n=======\ny\n>>>>>>> z\n'), 3)
   assert.equal(markerZeile('ohne Marke\n'), 0)
   assert.deepEqual(mergeTreeKonflikte('baum123\nd.txt\nh.txt\n\nAuto-merging d.txt\n'), ['d.txt', 'h.txt'])
@@ -116,10 +141,9 @@ try {
     const kopfVorher = git(fx.w, 'rev-parse', 'HEAD')
     const r = lauf(fx, '--basis-pr', '5', '--trocken')
     assert.equal(r.code, 1, r.fehler + r.aus)
-    assert.match(r.aus, /a\.txt: wird aufgelegt/)
-    assert.match(r.aus, /b\.txt: wird aufgelegt/)
-    assert.match(r.aus, /d\.txt: bleibt Konflikt/)
-    assert.match(r.aus, /h\.txt: bleibt Konflikt/)
+    for (const d of ['a', 'b', 'd', 'h', 'm', 'n']) assert.match(r.aus, new RegExp(`${d}\\.txt: wird aufgelegt`), `${d}.txt: Squash gleich Kopf, spätere Änderung auf zug ändert nichts`)
+    assert.match(r.aus, /x\.txt: bleibt Konflikt/)
+    assert.match(r.aus, /y\.txt: bleibt Konflikt/)
     assert.doesNotMatch(r.aus, /e\.txt|g\.txt/, 'Dateien ohne Konflikt stehen nicht im Plan')
     assert.equal(status(fx.w), '')
     assert.equal(git(fx.w, 'rev-parse', 'HEAD'), kopfVorher)
@@ -135,9 +159,11 @@ try {
     const eigeneKurz = git(fx.w, 'rev-list', '--reverse', `${fx.kopf}..HEAD`).split('\n').filter(Boolean).slice(1).map((c) => c.slice(0, 9))
     assert.equal(eigeneKurz.length, 2)
     assert.match(r.aus, new RegExp(`Eigene Commits:\\n  ${eigeneKurz[0]}\\n  ${eigeneKurz[1]}\\n`), 'genau die zwei eigenen Commits, weder die des Basis-PR noch der mit gleichem Patch auf zug')
-    assert.match(r.aus, /Eigener Diff aufgelegt:\n {2}a\.txt\n {2}b\.txt\n/)
-    assert.match(r.aus, /Konflikt bleibt:\n {2}d\.txt:3\n {2}h\.txt:6\n/)
-    assert.deepEqual(unmerged(fx.w), ['d.txt', 'h.txt'])
+    assert.match(r.aus, /Eigener Diff aufgelegt:\n {2}a\.txt\n {2}b\.txt\n {2}m\.txt\n {2}n\.txt\n/, "späterer Fremdcommit an anderer Stelle der Datei stört nicht")
+    assert.match(r.aus, /Konflikt bleibt:\n {2}d\.txt:3\n {2}h\.txt:6\n {2}x\.txt:4\n {2}y\.txt:6\n/)
+    assert.deepEqual(unmerged(fx.w), ['d.txt', 'h.txt', 'x.txt', 'y.txt'])
+    assert.equal(lies(fx.w, 'm.txt'), zehn({ 2: 'eigen m', 9: 'zug m' }), 'eigener Diff und spätere Änderung von zug beide drin')
+    assert.equal(lies(fx.w, 'n.txt'), zehn({ 3: 'eigen n', 10: 'zug n' }))
     assert.equal(lies(fx.w, 'a.txt'), zehn({ 2: 'eigen a' }))
     assert.equal(lies(fx.w, 'b.txt'), zehn({ 8: 'eigen b' }))
     assert.equal(lies(fx.w, 'e.txt'), zehn({ 5: 'eigen e' }))
@@ -153,7 +179,7 @@ try {
     const r = lauf(fx, '--basis-pr', '5')
     assert.equal(r.code, 0, r.fehler + r.aus)
     assert.match(r.aus, /Alles aufgelöst/)
-    assert.match(r.aus, /Eigener Diff aufgelegt:\n {2}a\.txt\n {2}b\.txt\n {2}d\.txt\n {2}h\.txt\n/)
+    assert.match(r.aus, /Eigener Diff aufgelegt:\n {2}a\.txt\n {2}b\.txt\n {2}d\.txt\n {2}h\.txt\n {2}m\.txt\n {2}n\.txt\n {2}x\.txt\n {2}y\.txt\n/)
     assert.deepEqual(unmerged(fx.w), [])
     assert.equal(lies(fx.w, 'd.txt'), zehn({ 3: 'eigen d' }))
     assert.equal(lies(fx.w, 'h.txt'), zehn({ 6: 'eigen h' }))
@@ -173,6 +199,34 @@ try {
     assert.equal(r.code, 0, r.fehler + r.aus)
     assert.match(r.aus, /d\.txt: wird aufgelegt/)
     assert.doesNotMatch(r.aus, /bleibt Konflikt/)
+  }
+
+  // Mutationsanker nach dem Auflegen: grün = Exit 0 ohne Befund; rot = Exit 1, Zeile `Mutationsanker:`, Merge bleibt stehen, nur der tote Anker gemeldet
+  {
+    const gruen = baue({ fremd: false, anker: 'gruen' })
+    const g = lauf(gruen, '--basis-pr', '5')
+    assert.equal(g.code, 0, g.fehler + g.aus)
+    assert.doesNotMatch(g.aus + g.fehler, /Mutationsanker/)
+    assert.match(g.aus, /Alles aufgelöst/)
+
+    const rot = baue({ fremd: false, anker: 'rot' })
+    rot.cwd = tmpdir() // Aufruf von außerhalb: --wurzel entscheidet, wo die Listen liegen
+    const r = lauf(rot, '--basis-pr', '5')
+    assert.equal(r.code, 1, r.fehler + r.aus)
+    assert.match(r.aus, /Aufgelegt, aber Mutationsanker tot:\n {2}Mutationsanker: tools\/mutationen\/t\.json: „Mutant a“/)
+    assert.doesNotMatch(r.aus, /Mutant b/, 'der grüne Anker wird nicht gemeldet')
+    assert.match(r.aus, /mutationsanker\.mjs --ankern/)
+    assert.doesNotMatch(r.aus, /Alles aufgelöst/)
+    assert.deepEqual(unmerged(rot.w), [])
+    assert.equal(lies(rot.w, 'a.txt'), zehn({ 2: 'eigen a' }), 'aufgelegt ist es trotzdem')
+    assert.equal(existsSync(join(rot.w, '.git', 'MERGE_HEAD')), true, 'Merge läuft, ohne Commit')
+
+    // Bleiben Konflikte, ist der Anker-Befund nachrangig: keine zweite Meldung
+    const konflikt = baue({ anker: 'rot' })
+    const k = lauf(konflikt, '--basis-pr', '5')
+    assert.equal(k.code, 1)
+    assert.match(k.aus, /Konflikt bleibt:/)
+    assert.doesNotMatch(k.aus, /Mutationsanker/)
   }
 
   // Gar kein Konflikt: Merge bleibt uncommittet stehen, nichts aufzulegen

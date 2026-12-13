@@ -245,7 +245,7 @@ try {
   // Kein Git-Verzeichnis: der Fehler von git steht in der Meldung.
   const kein = mkdtempSync(join(tmpdir(), 'wissen-namen-kein-'))
   try {
-    const ohneGit = spawnSync('node', [werkzeug], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: kein, GITHUB_EVENT_NAME: 'pull_request', LC_ALL: 'C', GIT_CEILING_DIRECTORIES: tmpdir() } })
+    const ohneGit = spawnSync('node', [werkzeug], { encoding: 'utf8', timeout: 60000, env: { ...process.env, AK_ROOT: kein, GITHUB_EVENT_NAME: 'pull_request', LC_ALL: 'C', LANGUAGE: '', GIT_CEILING_DIRECTORIES: tmpdir() } })
     assert.equal(ohneGit.status, 1)
     assert.ok(ohneGit.stderr.includes('not a git repository'), ohneGit.stderr)
     assert.equal(ohneGit.stderr.trim().split('\n').length, 1, `nur die erste Zeile des Git-Fehlers: ${ohneGit.stderr}`)

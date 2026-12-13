@@ -52,6 +52,8 @@
         const frisch = Object.fromEntries(Object.entries(lesen()).filter(([u]) => gilt(u)))
         try {
           dauer.setItem(ZURUECK, JSON.stringify({ ...frisch, [url]: jetzt() }))
+          /* Der Worker zählt Zurückgestellte nicht (`disney-zurueck-melden.js`, 13.12.2026). */
+          globalThis.akDisneyZurueckGeaendert?.()
         } catch {
           /* Ohne Speicher gilt die Rückstellung nur für diesen Lauf (`erledigt`). */
         }
@@ -187,17 +189,30 @@
       },
     }
   }
-  /** Der Text der Endanzeige: je übersprungenem Titel eine Zeile mit Grund — `titelFuer(url)` liefert den Namen. */
-  function endeText({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
-    const rest = uebersprungen.length ? `, ${uebersprungen.length} übersprungen` : ''
-    const kopf = `Durchgang ${grund === 'nichts mehr offen' ? 'fertig' : 'beendet'}${rest} · ${erledigt} Titel${grund.startsWith('Tageslimit') ? ` — ${grund}` : ''}`
-    const bereits =
-      (schon.length ? `\n${schon.length} schon gemeldet: ${schon.map(titelFuer).join(', ')}` : '') +
-      (gebiet.length ? `\n${gebiet.length} als „nicht in deinem Gebiet verfügbar“ gemeldet: ${gebiet.map(titelFuer).join(', ')}` : '') +
-      (zurueck.length ? `\n${zurueck.length} zurückgestellt (7 Tage, Disney+ zeigte „nicht verfügbar"): ${zurueck.map(titelFuer).join(', ')}` : '')
-    if (!uebersprungen.length) return kopf + bereits
-    const zeilen = uebersprungen.map((u) => `• ${titelFuer(u.url)}: ${u.grund}`)
-    return `${kopf}${bereits}\n${uebersprungen.length} übersprungen:\n${zeilen.join('\n')}`
+  /**
+   * Daten des gemeinsamen Endkastens (`durchgang-ende.js`): Störungen sind „selbst prüfen“ und rot, Auskünfte zurückgestellt,
+   * Gebiet und „schon gemeldet“ stehen unter „gemeldet“. `titelFuer(url)` liefert den Namen. Auskunft und Störung trennt
+   * `AUSKUNFT` (unten, bei `akDisneyEndeRot`): „nicht verfügbar (Startseite)“ stellt `nichtDa` 7 Tage zurück, jeder andere Grund ist Störung.
+   */
+  function endeDaten({ grund, erledigt, uebersprungen, schon = [], gebiet = [], zurueck = [] }, titelFuer) {
+    const eintrag = (url, warum) => {
+      const name = titelFuer(url)
+      return { titel: name && name !== url ? name : 'Titel ohne Namen', url, grund: warum }
+    }
+    const auskunft = uebersprungen.filter((u) => AUSKUNFT.test(String(u.grund ?? '')))
+    const stoerung = uebersprungen.filter((u) => !auskunft.includes(u))
+    return {
+      fertig: grund === 'nichts mehr offen',
+      grund,
+      fehler: stoerung.length ? `${stoerung.length} Titel mit Störung, bitte selbst prüfen` : null,
+      zahlen: [{ n: erledigt, wort: 'Titel' }],
+      gruppen: [
+        { art: 'pruefen', eintraege: stoerung.map((u) => eintrag(u.url, u.grund)) },
+        { art: 'zurueck', eintraege: auskunft.map((u) => eintrag(u.url, `${u.grund}, 7 Tage`)) },
+        { art: 'zurueck', eintraege: zurueck.map((u) => eintrag(u, '7 Tage, Disney+ zeigte „nicht verfügbar“')) },
+        { art: 'gemeldet', eintraege: [...schon.map((u) => eintrag(u, 'schon gemeldet')), ...gebiet.map((u) => eintrag(u, 'nicht in deinem Gebiet verfügbar'))] },
+      ],
+    }
   }
   /**
    * Zeigt die Seite Disney+' Hinweis „Dieser Inhalt ist zurzeit nicht in deinem Gebiet verfügbar."?
@@ -207,6 +222,8 @@
   const gebietGesperrt = (text) => /nicht in deinem Gebiet verfügbar/i.test(String(text ?? ''))
   globalThis.akDisneyDurchgang = durchgang
   globalThis.akDisneyZurueckBis = (dauer, url, jetzt) => zurueckstellung({ dauer, jetzt: () => jetzt }).bis(url)
+  /** Schlüssel und Dauer der Zurückstellung für die Meldung an den Worker (`disney-zurueck-melden.js`). */
+  globalThis.AK_DISNEY_ZURUECK = { SCHLUESSEL: ZURUECK, MS: ZURUECK_MS }
   /**
    * Zählung der Liste: zurückgestellte Titel sind nicht offen (Daniel, 31.10.2026: Anzeige „6 zurückgestellt“ neben „6 offen“).
    * `bisFuer(url)` liefert das Ende der Rückstellung oder `null`; `bis` ist das früheste Ende.
@@ -233,7 +250,35 @@
     if (offen) return `Anime-Kalender: ${offen} offen${ruhend ? ` · ${ruhend}` : ''}`
     return ruhend ? `Anime-Kalender: ${ruhend}` : 'Anime-Kalender ✓'
   }
-  globalThis.akDisneyEndeText = endeText
+  globalThis.akDisneyEndeDaten = endeDaten
+  /**
+   * Rot ist der Endkasten nur bei einer Störung (Daniel, 13.12.2026). Eine Auskunft ist keine: „nicht verfügbar
+   * (Startseite)“ heißt, Disney+ führt den Titel nicht (wie bei Netflix „nicht bei Netflix“); Gebiet-Meldungen,
+   * Zurückgestellte und Gemeldete stehen gar nicht unter `uebersprungen`. Jeder andere Grund (keine Antwort,
+   * Meldung kam nicht an, Zeitablauf) ist eine Störung — auch ein unbekannter, damit nichts still grün wird.
+   */
+  const AUSKUNFT = /^nicht verfügbar \(Startseite\)$/
+  globalThis.akDisneyEndeRot = (info) => (info?.uebersprungen ?? []).some((u) => !AUSKUNFT.test(String(u.grund ?? '')))
+  /**
+   * Welche Titel die Liste als Zeilen zeigt (wie bei Netflix, Daniel 13.12.2026): zurückgestellte sind keine Einträge,
+   * sie stehen hinter „N zurückgestellt“ (`zurueck`); `erledigte` nimmt die Gemeldeten dazu.
+   */
+  globalThis.akDisneyListe = (eintraege, istErledigt, bisFuer, { erledigte = false, zurueck = false } = {}) => {
+    const ruht = (e) => !istErledigt(e) && bisFuer(e.url) !== null
+    if (zurueck) return eintraege.filter(ruht)
+    return eintraege.filter((e) => (istErledigt(e) ? erledigte : !ruht(e)))
+  }
+  /** Umschaltknopf der Prüfliste (`gemeldet zeigen`, `zurückgestellt zeigen`): hängt ihn an `kopf`, Klick schaltet um und zeichnet neu. */
+  globalThis.akDisneyUmschalter = (dok, kopf, text, umschalten, neuZeichnen) => {
+    const knopf = dok.createElement('button')
+    knopf.type = 'button'
+    knopf.style.cssText =
+      'padding:2px 9px;border-radius:6px;border:1px solid #ffffff33;background:none;' +
+      'color:#fff;font:11px system-ui,sans-serif;cursor:pointer'
+    knopf.textContent = text
+    knopf.onclick = () => (umschalten(), neuZeichnen())
+    kopf.appendChild(knopf)
+  }
   globalThis.akDisneyGebietGesperrt = gebietGesperrt
   if (typeof document === 'undefined' || typeof location === 'undefined') return
 

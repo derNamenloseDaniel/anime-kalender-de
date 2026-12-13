@@ -120,3 +120,24 @@
   studios: [Shogakukan Music & Digital Entertainment]
   quellen:
     - https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AB%E3%83%90%E3%83%8B%E3%82%A2%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC
+# Abruf 13.12.2026 (Wikipedia, Listen der Animationsfilme je Jahr bzw. Artikel; Studio je Titel aus der Spalte Produktionsfirma)
+- id: 13365
+  studios: [Sunwoo Production]
+  quellen:
+    - https://en.wikipedia.org/wiki/List_of_animated_feature_films_of_1980
+- id: 16560
+  studios: [Sejong Cultural Corporation]
+  quellen:
+    - https://en.wikipedia.org/wiki/List_of_animated_feature_films_of_1978
+- id: 18273
+  studios: [Geumyong Film Studio]
+  quellen:
+    - https://en.wikipedia.org/wiki/List_of_animated_feature_films_of_1982
+- id: 18325
+  studios: [3rd Advertisement]
+  quellen:
+    - https://en.wikipedia.org/wiki/List_of_animated_feature_films_of_1986
+- id: 102397
+  studios: [Vixo]
+  quellen:
+    - https://en.wikipedia.org/wiki/The_Frog_Kingdom

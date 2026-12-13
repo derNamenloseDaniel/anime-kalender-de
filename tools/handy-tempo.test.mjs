@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
 import { ersterGelungener } from './zeit-wiederholung.mjs'
+import { drosselVerstoesse } from './tempo-test-urteile.mjs'
 
 const skript = join(dirname(fileURLToPath(import.meta.url)), 'handy-tempo.mjs')
 
@@ -115,9 +116,10 @@ if (browserDa('handy-tempo.test', chromium)) {
       assert.equal(lauf3.status, 0, lauf3.stderr)
       return Number(auswerten(lauf3.stdout).zeilen[6][3])
     }
-    const ohneDrossel = stabil(1)
-    const mitDrossel = stabil(20)
-    assert.ok(mitDrossel >= 2 * ohneDrossel, `Stabil-Zeit bei 20× (${mitDrossel} ms) mindestens doppelt so lang wie bei 1× (${ohneDrossel} ms)`)
+    // N-324 (Kette 13.12.2026: 80 ms gegen 41 ms, ein Einzelversuch): beide Werte je Versuch frisch, bis zu drei Versuche mit Pause; die Referenz (1×)
+    // wird im selben Versuch gemessen. Wirkt die Drosselung nicht, bleibt jeder Versuch unter Faktor 2: rot.
+    const drosselPaar = ersterGelungener(() => ({ ohne: stabil(1), mit: stabil(20) }), (p) => drosselVerstoesse(p).length === 0, 3, 3000).ergebnis
+    assert.deepEqual(drosselVerstoesse(drosselPaar), [])
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

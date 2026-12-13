@@ -397,7 +397,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "zurueckMitMelden(roh, () => stand)",
     "ersetze": "zurueckMitMelden(() => stand, roh)",
-    "zeile": 318
+    "zeile": 317
    }
   ],
   "tests": [
@@ -412,7 +412,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "leseZurueck(env, jetzt)",
     "ersetze": "leseZurueck(jetzt, env)",
-    "zeile": 108
+    "zeile": 117
    }
   ],
   "tests": [
@@ -426,7 +426,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ohneZurueck(rechne(r), zurueck)",
     "ersetze": "ohneZurueck(zurueck, rechne(r))",
-    "zeile": 109
+    "zeile": 118
    }
   ],
   "tests": [
@@ -636,7 +636,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "2000",
     "ersetze": "0",
-    "zeile": 16
+    "zeile": 17
    }
   ],
   "tests": [
@@ -644,13 +644,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:18 Zahl 30 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:19 Zahl 30 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "30",
     "ersetze": "0",
-    "zeile": 18
+    "zeile": 19
    }
   ],
   "tests": [
@@ -664,7 +664,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "24",
     "ersetze": "0",
-    "zeile": 18
+    "zeile": 19
    }
   ],
   "tests": [
@@ -678,7 +678,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "3600",
     "ersetze": "0",
-    "zeile": 18,
+    "zeile": 19,
     "nr": 1
    }
   ],
@@ -693,7 +693,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "1000",
     "ersetze": "0",
-    "zeile": 18,
+    "zeile": 19,
     "nr": 1
    }
   ],
@@ -708,7 +708,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "80",
     "ersetze": "0",
-    "zeile": 19
+    "zeile": 20
    }
   ],
   "tests": [
@@ -722,7 +722,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "roh && typeof roh === 'object' ? roh : {}",
     "ersetze": "roh && typeof roh === 'object' ? {} : roh",
-    "zeile": 27
+    "zeile": 35
    }
   ],
   "tests": [
@@ -736,7 +736,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "roh && typeof roh === 'object'",
     "ersetze": "roh || typeof roh === 'object'",
-    "zeile": 27
+    "zeile": 35
    }
   ],
   "tests": [
@@ -750,7 +750,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof roh === 'object'",
     "ersetze": "typeof roh !== 'object'",
-    "zeile": 27
+    "zeile": 35
    }
   ],
   "tests": [
@@ -764,7 +764,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof daten.plattform !== 'string' || !ZURUECK_PLATTFORMEN.includes(daten.plattform)",
     "ersetze": "typeof daten.plattform !== 'string' && !ZURUECK_PLATTFORMEN.includes(daten.plattform)",
-    "zeile": 28
+    "zeile": 36
    }
   ],
   "tests": [
@@ -778,7 +778,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof daten.plattform !== 'string'",
     "ersetze": "typeof daten.plattform === 'string'",
-    "zeile": 28
+    "zeile": 36
    }
   ],
   "tests": [
@@ -792,7 +792,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "400",
     "ersetze": "0",
-    "zeile": 29
+    "zeile": 37
    }
   ],
   "tests": [
@@ -806,7 +806,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "!e || typeof e !== 'object' || Array.isArray(e)",
     "ersetze": "!e || typeof e !== 'object' && Array.isArray(e)",
-    "zeile": 32
+    "zeile": 40
    }
   ],
   "tests": [
@@ -820,7 +820,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "!e || typeof e !== 'object'",
     "ersetze": "!e && typeof e !== 'object'",
-    "zeile": 32
+    "zeile": 40
    }
   ],
   "tests": [
@@ -834,7 +834,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof e !== 'object'",
     "ersetze": "typeof e === 'object'",
-    "zeile": 32
+    "zeile": 40
    }
   ],
   "tests": [
@@ -848,7 +848,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "kennungen.length > ZURUECK_HOECHSTENS_EINTRAEGE",
     "ersetze": "kennungen.length >= ZURUECK_HOECHSTENS_EINTRAEGE",
-    "zeile": 35
+    "zeile": 43
    }
   ],
   "tests": [
@@ -862,7 +862,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "kennungen.length > ZURUECK_HOECHSTENS_EINTRAEGE",
     "ersetze": "kennungen.length <= ZURUECK_HOECHSTENS_EINTRAEGE",
-    "zeile": 35
+    "zeile": 43
    }
   ],
   "tests": [
@@ -876,7 +876,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "wert && typeof wert === 'object' ? wert : {}",
     "ersetze": "wert && typeof wert === 'object' ? {} : wert",
-    "zeile": 39
+    "zeile": 47
    }
   ],
   "tests": [
@@ -890,7 +890,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "wert && typeof wert === 'object'",
     "ersetze": "wert || typeof wert === 'object'",
-    "zeile": 39
+    "zeile": 47
    }
   ],
   "tests": [
@@ -904,7 +904,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof wert === 'object'",
     "ersetze": "typeof wert !== 'object'",
-    "zeile": 39
+    "zeile": 47
    }
   ],
   "tests": [
@@ -918,7 +918,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "!KENNUNG.test(kennung) || typeof w.bis !== 'number' || !Number.isFinite(w.bis)",
     "ersetze": "!KENNUNG.test(kennung) || typeof w.bis !== 'number' && !Number.isFinite(w.bis)",
-    "zeile": 40
+    "zeile": 48
    }
   ],
   "tests": [
@@ -932,7 +932,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "!KENNUNG.test(kennung) || typeof w.bis !== 'number'",
     "ersetze": "!KENNUNG.test(kennung) && typeof w.bis !== 'number'",
-    "zeile": 40
+    "zeile": 48
    }
   ],
   "tests": [
@@ -946,7 +946,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof w.bis !== 'number'",
     "ersetze": "typeof w.bis === 'number'",
-    "zeile": 40
+    "zeile": 48
    }
   ],
   "tests": [
@@ -960,7 +960,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "w.bis <= jetzt",
     "ersetze": "w.bis < jetzt",
-    "zeile": 41
+    "zeile": 49
    }
   ],
   "tests": [
@@ -974,7 +974,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "w.bis <= jetzt",
     "ersetze": "w.bis > jetzt",
-    "zeile": 41
+    "zeile": 49
    }
   ],
   "tests": [
@@ -988,7 +988,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof w.grund === 'string' ? w.grund.slice(0, GRUND_LAENGE) : ''",
     "ersetze": "typeof w.grund === 'string' ? '' : w.grund.slice(0, GRUND_LAENGE)",
-    "zeile": 42
+    "zeile": 50
    }
   ],
   "tests": [
@@ -1002,7 +1002,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof w.grund === 'string'",
     "ersetze": "typeof w.grund !== 'string'",
-    "zeile": 42
+    "zeile": 50
    }
   ],
   "tests": [
@@ -1016,7 +1016,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "w.grund.slice(0, GRUND_LAENGE)",
     "ersetze": "w.grund.slice(GRUND_LAENGE, 0)",
-    "zeile": 42
+    "zeile": 50
    }
   ],
   "tests": [
@@ -1030,7 +1030,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 42
+    "zeile": 50
    }
   ],
   "tests": [
@@ -1044,7 +1044,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "await env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind(plattform, JSON.stringify(eintraege), jetzt.toISOString(), version)\n    .run()",
     "ersetze": "void 0",
-    "zeile": 53
+    "zeile": 61
    }
   ],
   "tests": [
@@ -1058,7 +1058,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind(plattform, JSON.stringify(eintraege), jetzt.toISOString(), version)",
     "ersetze": "env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind(JSON.stringify(eintraege), plattform, jetzt.toISOString())",
-    "zeile": 53
+    "zeile": 61
    }
   ],
   "tests": [
@@ -1072,7 +1072,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof z.daten !== 'string'",
     "ersetze": "typeof z.daten === 'string'",
-    "zeile": 73
+    "zeile": 81
    }
   ],
   "tests": [
@@ -1086,7 +1086,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof v?.bis === 'number' && v.bis > jetzt",
     "ersetze": "typeof v?.bis === 'number' || v.bis > jetzt",
-    "zeile": 80
+    "zeile": 88
    }
   ],
   "tests": [
@@ -1100,7 +1100,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "typeof v?.bis === 'number'",
     "ersetze": "typeof v?.bis !== 'number'",
-    "zeile": 80
+    "zeile": 88
    }
   ],
   "tests": [
@@ -1114,7 +1114,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "v.bis > jetzt",
     "ersetze": "v.bis >= jetzt",
-    "zeile": 80
+    "zeile": 88
    }
   ],
   "tests": [
@@ -1128,7 +1128,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "v.bis > jetzt",
     "ersetze": "v.bis <= jetzt",
-    "zeile": 80
+    "zeile": 88
    }
   ],
   "tests": [
@@ -1142,7 +1142,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ergebnis.set(z.plattform, Object.fromEntries(aktiv))",
     "ersetze": "void 0",
-    "zeile": 81
+    "zeile": 89
    }
   ],
   "tests": [
@@ -1156,7 +1156,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ergebnis.set(z.plattform, Object.fromEntries(aktiv))",
     "ersetze": "ergebnis.set(Object.fromEntries(aktiv), z.plattform)",
-    "zeile": 81
+    "zeile": 89
    }
   ],
   "tests": [
@@ -1168,9 +1168,9 @@
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
-    "suche": "eintraege !== undefined && Object.hasOwn(eintraege, kennungAus(z.url) ?? '')",
-    "ersetze": "eintraege !== undefined || Object.hasOwn(eintraege, kennungAus(z.url) ?? '')",
-    "zeile": 96
+    "suche": "eintraege !== undefined && Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')",
+    "ersetze": "eintraege !== undefined || Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')",
+    "zeile": 105
    }
   ],
   "tests": [
@@ -1184,7 +1184,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "eintraege !== undefined",
     "ersetze": "eintraege === undefined",
-    "zeile": 96
+    "zeile": 105
    }
   ],
   "tests": [
@@ -1196,9 +1196,9 @@
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
-    "suche": "Object.hasOwn(eintraege, kennungAus(z.url) ?? '')",
-    "ersetze": "Object.hasOwn(kennungAus(z.url) ?? '', eintraege)",
-    "zeile": 96
+    "suche": "Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')",
+    "ersetze": "Object.hasOwn(zurueckKennung(z.url) ?? '', eintraege)",
+    "zeile": 105
    }
   ],
   "tests": [
@@ -1212,7 +1212,7 @@
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "a.ziele.slice(0, a.titel)",
     "ersetze": "a.ziele.slice(a.titel, 0)",
-    "zeile": 98
+    "zeile": 107
    }
   ],
   "tests": [
@@ -1372,7 +1372,7 @@
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
-    "suche": "ziel: offene[0]?.url ?? null",
+    "suche": "ziel: primeUebersicht(offene.find((z) => !z.zwilling)?.url ?? null)",
     "ersetze": "ziel: a.ziel"
    }
   ],

@@ -54,6 +54,19 @@ export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cw
  */
 export const neueListen = (listen, basisDateien) => new Set(listen.filter((name) => !basisDateien.includes(name)))
 
+/**
+ * Welche neuen Listen des Zweigs werden bei --ankern/--schieben ausgelassen: ohne Schalter `--mit-neuen` alle neuen (Standard, sicher), mit Schalter keine.
+ * `basisDateien` null = keine Basis lesbar (dann nichts auslassen, wie bisher).
+ */
+export const auszulassende = (listen, basisDateien, mitNeuen) => (basisDateien && !mitNeuen ? neueListen(listen, basisDateien) : new Set())
+
+/** Nachsatz der Ergebniszeile: Zahl der ausgelassenen neuen Listen samt Schalter-Hinweis bzw. Zahl der mitbearbeiteten neuen Listen; leer, wenn es keine neuen gibt. */
+export function neueListenNachsatz(ausgelassen, mitgenommen) {
+  if (ausgelassen > 0) return `, ${ausgelassen} neue Listen ausgelassen (mit --mit-neuen werden sie mitbearbeitet)`
+  if (mitgenommen > 0) return `, ${mitgenommen} neue Listen mitbearbeitet (--mit-neuen)`
+  return ''
+}
+
 /** Alle Listen außer `ausgelassen` (neue Listen des Zweigs): geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geschoben: Zahl, fehler: Zeilen mit Listenname }. */
 export function schiebeAlle(listen, ziel, ab, um, lies, schreibe, ausgelassen = new Set()) {
   let geschoben = 0

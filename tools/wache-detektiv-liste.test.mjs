@@ -16,7 +16,7 @@ const dir = mkdtempSync(join(tmpdir(), 'wache-liste-'))
 const wurzel = mkdtempSync(join(tmpdir(), 'wache-liste-w-'))
 try {
   mkdirSync(join(wurzel, 'tools'))
-  for (const f of ['wache-woechentlich.mjs', 'wache-fristen.mjs', 'kind-mit-limit.mjs']) copyFileSync(join(tools, f), join(wurzel, 'tools', f))
+  for (const f of ['wache-woechentlich.mjs', 'wache-fristen.mjs', 'wache-stand.mjs', 'kind-mit-limit.mjs']) copyFileSync(join(tools, f), join(wurzel, 'tools', f))
   const schnell = join(dir, 'schnell.mjs')
   writeFileSync(schnell, 'process.exit(1)\n')
   const env = { ...process.env, ...legeGhAttrappe(dir), WACHE_LIMIT_MS: '5000', WACHE_WIEDERHOLUNG_PAUSE_MS: '0', npm_config_offline: 'true', WACHE_GH_SKRIPT: schnell }

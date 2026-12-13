@@ -138,8 +138,7 @@ export function PlatformBadge({ platform, small, sender }: { platform: PlatformI
       className={[
         PLAKETTE,
         'gap-1 uppercase tracking-wide',
-        'bg-(--pl-bg) text-(--pl-text) shadow-[inset_0_0_0_1px_var(--pl-rand)]',
-        'dark:bg-(--pl-voll) dark:text-(--pl-voll-text) dark:shadow-none',
+        'ak-plakette',
         PLAKETTE_GROESSE(small),
       ].join(' ')}
       style={plakettenStil(p.color) as React.CSSProperties}

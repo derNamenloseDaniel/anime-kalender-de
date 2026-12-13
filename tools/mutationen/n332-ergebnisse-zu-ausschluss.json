@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "poc: Ausschluss nicht mehr übergeben (Zeile 144)", "aenderungen": [{ "datei": "pipeline/sammelartikel-poc.ts", "suche": "titel, releases, ausschluss)", "ersetze": "titel, releases, [])", "zeile": 144 }], "tests": ["npx tsx pipeline/check-sammelartikel-poc-ausschluss.ts"] },
+  { "name": "poc: Ausschluss nur leer geladen (Zeile 136)", "aenderungen": [{ "datei": "pipeline/sammelartikel-poc.ts", "suche": "ausschluss = ausserhalbVonHand()", "ersetze": "ausschluss = []", "zeile": 136 }], "tests": ["npx tsx pipeline/check-sammelartikel-poc-ausschluss.ts"] },
+  { "name": "luecken: Ausschluss im Aufrufer leer (Zeile 64)", "aenderungen": [{ "datei": "tools/anime2you-luecken.ts", "suche": "releasesLaden(), ausserhalbVonHand())", "ersetze": "releasesLaden(), [])", "zeile": 64 }], "tests": ["npx tsx tools/anime2you-luecken.test.ts"] },
+  { "name": "luecken: neuAbgleichen reicht Ausschluss nicht weiter (Zeile 57)", "aenderungen": [{ "datei": "tools/anime2you-luecken.ts", "suche": "releases, ausschluss)", "ersetze": "releases, [])", "zeile": 57 }], "tests": ["npx tsx tools/anime2you-luecken.test.ts"] },
+  { "name": "luecken: Ausgeschlossene nicht herausgefiltert (Zeile 34)", "aenderungen": [{ "datei": "tools/anime2you-luecken.ts", "suche": "!e.ausserhalb && ", "ersetze": "", "zeile": 34 }], "tests": ["npx tsx tools/anime2you-luecken.test.ts"] },
+  { "name": "luecken: Deutsch-Bedingung entfernt (Zeile 34)", "aenderungen": [{ "datei": "tools/anime2you-luecken.ts", "suche": "e.deutsch === 'ja' && ", "ersetze": "", "zeile": 34 }], "tests": ["npx tsx tools/anime2you-luecken.test.ts"] },
+  { "name": "abgleich: Ausschluss vor Zuordnung ignoriert", "aenderungen": [{ "datei": "pipeline/lib/aussagen-abgleich.ts", "suche": "if (aus) return alsAusserhalb(a, aus.art)", "ersetze": "if (aus && false) return alsAusserhalb(a, aus.art)" }], "tests": ["npx tsx pipeline/check-sammelartikel-poc-ausschluss.ts", "npx tsx tools/anime2you-luecken.test.ts"] }
+]

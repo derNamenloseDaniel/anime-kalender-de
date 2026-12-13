@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
-import { davorOhneBeleg } from './lib/folgen-vor-start.ts'
+import { davorOhneBeleg, durchAusstrahlungFreigegeben } from './lib/folgen-vor-start.ts'
 import { melde } from './lib/quarantaene.ts'
 
 const lies = <T>(datei: string): T[] => JSON.parse(readFileSync(`public/data/${datei}`, 'utf8')) as T[]
@@ -21,6 +21,7 @@ if (!kern.length || !releases.length) {
   process.exit(1)
 }
 const faelle = davorOhneBeleg(titel, releases, todayIso())
+for (const f of durchAusstrahlungFreigegeben(titel, releases, todayIso())) console.warn(`⚠ WARNUNG: ${f.titel} (${f.titleId}): Folgen ${f.fehlen[0]}–${f.fehlen[f.fehlen.length - 1]} vor dem ersten Termin zählen nur wegen der abgeschlossenen deutschen Ausstrahlung laut aniSearch als belegt`)
 for (const f of faelle) {
   console.error(`${f.titel}: Folgen ${f.fehlen.join(', ')} liegen vor dem ersten Termin ohne Beleg`)
   melde(f.titleId, 'folgen-vor-start', `Folgen ${f.fehlen[0]}–${f.fehlen[f.fehlen.length - 1]} vor dem ersten Termin ohne Beleg`)

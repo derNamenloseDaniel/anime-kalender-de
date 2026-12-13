@@ -7,7 +7,8 @@
  */
 import { createHash } from 'node:crypto'
 import { aussagenAusAnime2You } from './aussagen-anime2you.ts'
-import { discTvBestand, type BestandRelease, type Ergebnis } from './aussagen-abgleich.ts'
+import { alsAusserhalb, discTvBestand, type BestandRelease, type Ergebnis } from './aussagen-abgleich.ts'
+import { ausschlussFuer, type Ausserhalb } from './ausserhalb-umfang.ts'
 import { zaehle, type Aussage, type Verwerfungen } from './aussagen.ts'
 
 /** Die einzigen Dateien, die der Lauf schreibt. Alles andere verweigert `schreibeNurVorschlag`. */
@@ -62,7 +63,8 @@ export function bestaetigtDurchBestand(e: Pick<Ergebnis, 'art' | 'bestand'>): bo
   return DISC_TV.has(e.art) && e.bestand.status === 'bekannt'
 }
 
-export function brauchtMenschen(e: Pick<Ergebnis, 'art' | 'bestand' | 'offen' | 'deutsch' | 'zuordnung'>): boolean {
+export function brauchtMenschen(e: Pick<Ergebnis, 'art' | 'bestand' | 'offen' | 'deutsch' | 'zuordnung' | 'ausserhalb'>): boolean {
+  if (e.ausserhalb) return false
   if (bestaetigtDurchBestand(e)) return false
   return Boolean(e.offen) || e.deutsch === 'unklar' || Boolean(e.zuordnung?.vorbehalt)
 }
@@ -79,6 +81,20 @@ export function frischeDiscTvAuf(liste: Vorschlag[], releases: BestandRelease): 
     if (JSON.stringify(bestand) === JSON.stringify(e.bestand)) return v
     const ergebnis = { ...e, bestand }
     return { ...v, ergebnis, offenOderUnklar: brauchtMenschen(ergebnis) }
+  })
+}
+
+/**
+ * Bereits gespeicherte Vorschläge, deren Titel ein Ausschluss-Eintrag trifft (`data/ausserhalb-umfang.yaml`), von der falschen Zuordnung lösen:
+ * Der Lauf liest alte Artikel nicht neu, „Sonic the Hedgehog“ (Artikel 1083096) stand sonst weiter bei der OVA von 1996. Schon ausgeschlossene
+ * und andere Vorschläge bleiben dasselbe Objekt.
+ */
+export function frischeAusschlussAuf(liste: Vorschlag[], ausschluss: Ausserhalb[]): Vorschlag[] {
+  return liste.map((v) => {
+    const aus = ausschlussFuer(v.ergebnis.titel, ausschluss)
+    if (!aus || v.ergebnis.ausserhalb === aus.art) return v
+    const ergebnis = alsAusserhalb(v.ergebnis, aus.art)
+    return { ...v, ergebnis, fingerabdruck: fingerabdruck(ergebnis), offenOderUnklar: false }
   })
 }
 

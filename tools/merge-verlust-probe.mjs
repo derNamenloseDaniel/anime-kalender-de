@@ -5,6 +5,8 @@
  * (N-212; auf Zug-Zweigen meldete die Probe sonst Zeilen, die zug gegenüber main schon geändert hat). Ein Argument gewinnt immer.
  * Eine Zeile gilt als verloren, wenn ihr Text (ohne führendes `-`, getrimmt, nicht leer)
  * nirgends im Inhalt der Datei auf <kopf> steht. Exit 1 bei Verlust oder gelöschter Datei.
+ * Ausnahme (N-351): in tools/mutationen/*.json gilt sie auch dann als vorhanden, wenn der Kopf eine Zeile trägt, die sich nur
+ * im Wert von `"zeile"` unterscheidet (verschobener Anker); in allen anderen Dateien bleibt jede Zahl wörtlich.
  */
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
@@ -38,9 +40,20 @@ export function entfernteZeilen(diff) {
   return zeilen
 }
 
-/** Zeilen, deren getrimmter Text nicht als Teilstring im Inhalt steht. */
-export function verloren(zeilen, inhalt) {
-  return zeilen.map((z) => z.trim()).filter((t) => t !== '' && !inhalt.includes(t))
+/** Mutationslisten: dort verschiebt sich die `zeile` eines Ankers bei jeder Einfügung in der Quelldatei (N-351). */
+export function istMutationsliste(datei) {
+  return /^tools\/mutationen\/[^/]+\.json$/.test(datei)
+}
+
+/** Wert von `"zeile": <n>` durch einen festen Platzhalter ersetzen; alles andere bleibt wörtlich. */
+export function ohneZeilenwert(text) {
+  return text.replace(/"zeile":\s*\d+/g, '"zeile": #')
+}
+
+/** Zeilen, deren getrimmter Text nicht als Teilstring im Inhalt steht; mit `zeilenwertEgal` zählt der Wert von `"zeile"` nicht. */
+export function verloren(zeilen, inhalt, zeilenwertEgal = false) {
+  const vergleich = zeilenwertEgal ? ohneZeilenwert(inhalt) : inhalt
+  return zeilen.map((z) => z.trim()).filter((t) => t !== '' && !vergleich.includes(zeilenwertEgal ? ohneZeilenwert(t) : t))
 }
 
 export function pruefe(basis, kopf, cwd) {
@@ -52,7 +65,7 @@ export function pruefe(basis, kopf, cwd) {
     }
     const diff = git(['diff', '--no-renames', '-U0', `${basis}...${kopf}`, '--', datei], cwd)
     const inhalt = git(['show', `${kopf}:${datei}`], cwd)
-    const weg = verloren(entfernteZeilen(diff), inhalt)
+    const weg = verloren(entfernteZeilen(diff), inhalt, istMutationsliste(datei))
     if (weg.length) befunde.push({ datei, geloescht: false, zeilen: weg })
   }
   return befunde

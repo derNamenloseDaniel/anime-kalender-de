@@ -1,0 +1,709 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Schalter: Wortende nicht verlangt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 31,
+    "suche": "(?!\\\\S)",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Schalter: ohne Doppelstrich",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 31,
+    "suche": "`--(${schalter})",
+    "ersetze": "`(${schalter})",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldungen merken: Quittungsaufruf gilt als Merken",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 40,
+    "suche": "!hat('nur-abhaken|trocken')(b)",
+    "ersetze": "!hat('trocken')(b)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldungen merken: Trockenlauf gilt als Merken",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 40,
+    "suche": "!hat('nur-abhaken|trocken')(b)",
+    "ersetze": "!hat('nur-abhaken')(b)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldungen quittieren: jeder Aufruf quittiert",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 42,
+    "suche": "quittPasst: hat('nur-abhaken')",
+    "ersetze": "quittPasst: () => true",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldungen: Merken prüft die falsche Datei",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 39,
+    "suche": "merktDatei: PRUEFUNGEN",
+    "ersetze": "merktDatei: VORFAELLE",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldungen: Quittieren prüft die falsche Datei",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 41,
+    "suche": "quittDatei: PRUEFUNGEN",
+    "ersetze": "quittDatei: VORFAELLE",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Rohfolgen: Merken prüft die Quittungsdatei",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 48,
+    "suche": "merktDatei: 'pipeline/fetch-rohfolgen.ts'",
+    "ersetze": "merktDatei: 'pipeline/rohfolgen-abhaken.ts'",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Rohfolgen: Merken nie",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 49,
+    "suche": "merktPasst: () => true",
+    "ersetze": "merktPasst: () => false",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Rohfolgen: Quittieren nie",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 51,
+    "suche": "quittPasst: () => true",
+    "ersetze": "quittPasst: () => false",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Rohfolgen: Quittieren prüft die Merkdatei",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 50,
+    "suche": "quittDatei: 'pipeline/rohfolgen-abhaken.ts'",
+    "ersetze": "quittDatei: 'pipeline/fetch-rohfolgen.ts'",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Vorfälle merken: Quittungsaufruf gilt als Merken",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 58,
+    "suche": "!hat('nur-loeschen|trocken')(b)",
+    "ersetze": "!hat('trocken')(b)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Vorfälle merken: Trockenlauf gilt als Merken",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 58,
+    "suche": "!hat('nur-loeschen|trocken')(b)",
+    "ersetze": "!hat('nur-loeschen')(b)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Vorfälle quittieren: jeder Aufruf quittiert",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 60,
+    "suche": "quittPasst: hat('nur-loeschen')",
+    "ersetze": "quittPasst: () => true",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "FEST: Quittungsschritte fehlen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 67,
+    "suche": "...QUITTUNGEN.map(",
+    "ersetze": "...[].map(",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "FEST: Schritt ohne Token",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 67,
+    "suche": "env: TOKEN_ENV, ",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "FEST: Commit-Schritt ohne BAU_LAUF",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 66,
+    "suche": "env: { BAU_LAUF: '1' }, ",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Lauf: Schritt ohne run bricht ab",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 70,
+    "suche": "schritt?.run ?? ''",
+    "ersetze": "schritt.run",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "ruft: Datei wird nicht verglichen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 72,
+    "suche": "a.datei === datei && passt(a.befehl)",
+    "ersetze": "passt(a.befehl)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "ruft: Schalter wird nicht verglichen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 72,
+    "suche": "a.datei === datei && passt(a.befehl)",
+    "ersetze": "a.datei === datei",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Commit: erster Schritt zählt nicht",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 77,
+    "suche": "schritte.findIndex((s) => lauf(s).includes('tools/commit-data.sh'))",
+    "ersetze": "schritte.findLastIndex((s) => lauf(s).includes('tools/commit-data.sh'))",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Commit: Erkennung am falschen Namen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 77,
+    "suche": "includes('tools/commit-data.sh')",
+    "ersetze": "includes('tools/commit-data.shX')",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Quittieren: ohne Commit erlaubt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 80,
+    "suche": "commit < 0 || i < commit",
+    "ersetze": "i < commit",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Quittieren: nie vor dem Commit beanstandet",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 80,
+    "suche": "(commit < 0 || i < commit)",
+    "ersetze": "false",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merken: Schritt ohne Merkaufruf wird geprüft",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 81,
+    "suche": "if (!ruft(s, q.merktDatei, q.merktPasst, skripte)) continue",
+    "ersetze": "if (false) continue",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merken: nach dem Commit erlaubt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 82,
+    "suche": "if (i > commit)",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merken: ohne Commit erlaubt (kein Commit ist -1)",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 82,
+    "suche": "i > commit",
+    "ersetze": "i > commit && commit >= 0",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Quittung davor: auch vor dem Commit genügt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 83,
+    "suche": "j > commit &&",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Quittung davor: ohne Quittung reicht",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 83,
+    "suche": "!schritte.some(",
+    "ersetze": "schritte.some(",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Quittung davor: andere Datei genügt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 83,
+    "suche": "ruft(t, q.quittDatei, q.quittPasst, skripte)",
+    "ersetze": "ruft(t, q.merktDatei, q.quittPasst, skripte)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Fest: Schritt wird nicht gefunden",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 93,
+    "suche": "schritte.findIndex((s) => s?.name === FEST[0].name)",
+    "ersetze": "-1",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Fest: Treffer vorn gilt als fehlend",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 94,
+    "suche": "if (start < 0)",
+    "ersetze": "if (start <= 0)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Fest: Vergleich nur flach",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 96,
+    "suche": "isDeepStrictEqual(schritte[start + k], soll)",
+    "ersetze": "schritte[start + k]?.name === soll.name",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Fest: Abstand fehlt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 96,
+    "suche": "schritte[start + k]",
+    "ersetze": "schritte[start]",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: Anführungszeichen bleiben",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 106,
+    "suche": ".replaceAll(/[\"']/g, '')",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: nur der erste Merkername",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 106,
+    "suche": "(rohfolgen-abhaken|vorfaelle-loeschen|pruefungen-abhaken)",
+    "ersetze": "(rohfolgen-abhaken)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: Vorfälle-Merker nicht erkannt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 106,
+    "suche": "|vorfaelle-loeschen",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: Meldungs-Merker nicht erkannt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 106,
+    "suche": "|pruefungen-abhaken",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: nur ein Treffer je Schritt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 106,
+    "suche": "[...lauf(s)",
+    "ersetze": "[...[lauf(s)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: beliebiger Ordner erlaubt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 107,
+    "suche": "m[1] !== 'data/cache/quittung-offen/'",
+    "ersetze": "true",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Merkerpfad: Ordner quittung-frei erlaubt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 107,
+    "suche": "m[1] !== 'data/cache/quittung-offen/'",
+    "ersetze": "m[1] !== 'data/cache/quittung-offen/' && m[1] !== 'data/cache/quittung-frei/'",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufräumen: Restore wird nicht gefunden",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 116,
+    "suche": "schritte.findIndex((s) => s?.name === 'AniList-Cache wiederverwenden')",
+    "ersetze": "-1",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufräumen: Restore vorn gilt als fehlend",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 117,
+    "suche": "if (restore < 0)",
+    "ersetze": "if (restore <= 0)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufräumen: nächster Schritt wird nicht geprüft",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 118,
+    "suche": "schritte[restore + 1]",
+    "ersetze": "schritte[restore]",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufräumen: Schritt zwei danach genügt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 118,
+    "suche": "schritte[restore + 1]",
+    "ersetze": "schritte[restore + 2]",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufräumen: Vergleich nur flach",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 118,
+    "suche": "isDeepStrictEqual(schritte[restore + 1], CACHE_AUFRAEUMEN)",
+    "ersetze": "schritte[restore + 1]?.run === CACHE_AUFRAEUMEN.run",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: Ende zählt nur zwei Zeilen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 132,
+    "suche": "slice(-3)",
+    "ersetze": "slice(-2)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: Leerzeilen zählen mit",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 132,
+    "suche": "z.trim() !== ''",
+    "ersetze": "z !== ''",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: Reihenfolge egal",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 133,
+    "suche": "ende[0] === ZURUECKROLLEN_ENDE[0] && ende[1] === ZURUECKROLLEN_ENDE[1]",
+    "ersetze": "ende.includes(ZURUECKROLLEN_ENDE[0]) && ende.includes(ZURUECKROLLEN_ENDE[1])",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: Warnzeile nicht verlangt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 133,
+    "suche": " && ende[2]?.startsWith('echo \"DATEN_WARNUNG=')",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: Git-Zeile nicht verlangt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 133,
+    "suche": "ende[0] === ZURUECKROLLEN_ENDE[0] && ",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: Löschzeile nicht verlangt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 133,
+    "suche": " && ende[1] === ZURUECKROLLEN_ENDE[1]",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückrollen: immer in Ordnung",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 134,
+    "suche": "ok ? [] :",
+    "ersetze": "[] ||",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Job-Reihenfolge wird nicht geprüft",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 141,
+    "suche": "fehler.push(...pruefeJob(`${datei} → ${job}`, schritte))",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Merkerpfade werden nicht geprüft",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 142,
+    "suche": "fehler.push(...pruefeMerkerPfade(`${datei} → ${job}`, schritte))",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Festlegung gilt für jede Datei",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 143,
+    "suche": "datei === 'bestand-bauen.yml' && job === 'bauen'",
+    "ersetze": "job === 'bauen'",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Festlegung gilt für jeden Job",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 143,
+    "suche": "datei === 'bestand-bauen.yml' && job === 'bauen'",
+    "ersetze": "datei === 'bestand-bauen.yml'",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Festlegung entfällt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 143,
+    "suche": "fehler.push(...pruefeFest(schritte), ",
+    "ersetze": "fehler.push(",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Aufräumen entfällt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 143,
+    "suche": ", ...pruefeCacheAufraeumen(schritte)",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Zurückrollen entfällt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 143,
+    "suche": ", ...pruefeZurueckrollen(schritte)",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: fehlender Job bauen wird nicht gemeldet",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 145,
+    "suche": "datei === 'bestand-bauen.yml' && !doc?.jobs?.bauen",
+    "ersetze": "false",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Workflow: Meldung für jede Datei ohne Job bauen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 145,
+    "suche": "datei === 'bestand-bauen.yml' && !doc?.jobs?.bauen",
+    "ersetze": "!doc?.jobs?.bauen",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Alle: .yaml wird übergangen",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 151,
+    "suche": "/\\.ya?ml$/",
+    "ersetze": "/\\.yml$/",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Alle: auch andere Dateien",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 151,
+    "suche": ".filter((f) => /\\.ya?ml$/.test(f))",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Prüfung des Startskripts entfällt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 157,
+    "suche": "if (process.argv[1] && ",
+    "ersetze": "if (false && ",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Workflow-Ordner falsch",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 158,
+    "suche": "'.github/workflows'",
+    "ersetze": "'.github/workflow'",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Fehler enden mit Exit 0",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 160,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Fehler werden nicht ausgegeben",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 159,
+    "suche": "console.error(`FEHL ${f}`)",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Fehlerprüfung entfällt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 160,
+    "suche": "if (fehler.length) process.exit(1)",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  },
+  {
+    "name": "Aufruf: Erfolgsmeldung entfällt",
+    "datei": "tools/quittung-nach-commit-waechter.mjs",
+    "zeile": 161,
+    "suche": "console.log('quittung-nach-commit-waechter: ok')",
+    "ersetze": "",
+    "tests": [
+      "node tools/quittung-nach-commit-waechter.test.mjs"
+    ]
+  }
+]

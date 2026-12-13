@@ -52,7 +52,7 @@ export async function durchgang(holen, ausDist) {
   return befunde
 }
 
-async function mitWiederholung(holen, ausDist, versuche, pauseMs) {
+export async function mitWiederholung(holen, ausDist, versuche, pauseMs) {
   let befunde = []
   for (let i = 1; i <= versuche; i++) {
     try {

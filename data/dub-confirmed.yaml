@@ -33586,6 +33586,18 @@
       dub: false
   checkedAt: '2026-10-15'
   note: "Folge 1 ohne deutschen Ton — Anbieter zählt durch, hier auf die Staffel umgerechnet — Tonspuren: ja"
+- anilistId: 105228
+  title: "Dorohedoro"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1375-dorohedoro
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 12
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  checkedAt: '2026-12-07'
+  note: "Folgen 1–12 mit deutschem Ton — ADN-API Show 1375 (data/adn-raw/1375.json.gz, Lauf vom 03.12.2026, Katalog data/adn-catalog.json scrapedAt 2026-12-07T05:30Z): ADN-Staffel 1 (Videos 31263–31274) trägt seit dem 03.12.2026 `vde` je Folge, vorher nur `vostde` (Commit 0bf9784514: alle zwölf nur `vostde`; data/adn-vde-historie.json: 31263–31275 am 2026-12-03). Löst die Messung vom 15.10.2026 (ohne deutschen Ton) ab: die deutsche Fassung kam nachträglich. ADN-Staffel 1 und unser Titel zählen gleich (Folge n = Folge n); die OVA (Video 31275) gehört zu 114622, nicht hierher"
 - anilistId: -115577
   title: "Sonic Prime"
   platform: netflix
@@ -42661,3 +42673,14 @@
   dub: true
   checkedAt: '2026-12-12'
   note: "Anime2You 11.05.2022 (anime2you.de/news/566696/crunchyroll-sechs-neue-katalogtitel-verfuegbar/): „Alle zwölf Episoden der Isekai-Serie »Grimgar, Ashes & Illusions« sind ab sofort mit deutscher und japanischer Vertonung bei Crunchyroll verfügbar.“ Steckbrief „(Dub + Sub)“; Abruf 12.12.2026. Aussage des Artikels, Seite des Anbieters nicht geprüft; die deutsche Fassung ist zusätzlich durch die Free-TV-Ausstrahlung auf ProSieben MAXX ab 12.05.2023 belegt (Anime2You 667673)."
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-13 ---
+
+- anilistId: 136430
+  title: "Vinland Saga: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0B8Q3TSS9
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-09-28'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), Русский, हिन्दी, தமிழ், తెలుగు, 日本語 — Amazon-Seite B0B8Q3TSS9: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.a3b7b0f2-2a87-4697-8f57-41ac07c32771 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

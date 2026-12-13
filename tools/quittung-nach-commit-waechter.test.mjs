@@ -39,6 +39,11 @@ for (const q of QUITT) {
 // Merken nach dem Commit, Quittieren ohne Commit, Briefkasten-Abruf ohne Schalter (merkt seit Runde 2 immer).
 assert.match(pruefeJob('spaet', [BAU, COMMIT, MERKEN[2], QUITT[1]]).join('|'), /merkt nach dem Commit/)
 assert.match(pruefeJob('ohne', [MERKEN[2], QUITT[1]]).join('|'), /quittiert vor dem Commit/)
+assert.match(pruefeJob('ohne', [MERKEN[2], QUITT[1]]).join('|'), /merkt nach dem Commit oder ohne Commit/, 'ohne Commit-Schritt ist schon das Merken ein Fehler')
+// Leere Schritte (`- ` in der YAML) und ein Schalter, der nur als Teilwort vorkommt (`--xnur-loeschen`), stören nicht und quittieren nicht.
+assert.deepEqual(pruefeJob('leer', [null, BAU, COMMIT, CHECK]), [])
+assert.deepEqual(pruefeMerkerPfade('leer', [null, CHECK]), [])
+assert.doesNotMatch(pruefeJob('teilwort', [BAU, s('npm run data:vorfaelle -- --xnur-loeschen'), COMMIT, QUITT[2]]).join('|'), /quittiert vor dem Commit/)
 assert.match(pruefeJob('sofort', [CHECK, s('npm run data:pruefungen'), BAU, COMMIT]).join('|'), /kein Schritt „npm run data:pruefungen -- --nur-abhaken"/)
 assert.deepEqual(pruefeJob('sofort', [CHECK, s('npm run data:pruefungen'), BAU, COMMIT, QUITT[0]]), [])
 // Trockenläufe merken nicht und brauchen keine Quittung.
@@ -48,6 +53,7 @@ assert.deepEqual(pruefeJob('trocken', [CHECK, s('npm run data:vorfaelle -- --tro
 // Festgelegte Schritte: genau diese Schlüssel, direkt hintereinander.
 const fest = structuredClone(FEST)
 assert.deepEqual(pruefeFest([BAU, ...fest, CHECK]), [])
+assert.deepEqual(pruefeFest([...fest, BAU]), [], 'der Commit-Schritt als erster Schritt des Jobs (Index 0) zählt')
 assert.equal(pruefeFest([BAU, fest[0], fest[2], fest[1], fest[3]]).length, 2)
 assert.equal(pruefeFest([BAU, fest[0], { ...fest[1], if: 'always()' }, fest[2], fest[3]]).length, 1)
 assert.equal(pruefeFest([BAU, fest[0], fest[1], { ...fest[2], 'continue-on-error': true }, fest[3]]).length, 1)
@@ -77,6 +83,12 @@ assert.equal(AUFRAEUMEN.run, 'rm -rf data/cache/quittung-offen data/cache/quittu
   rmSync(wurzel, { recursive: true, force: true })
 }
 assert.deepEqual(pruefeWorkflow('bestand-bauen.yml', doc('bauen', [RESTORE, AUFRAEUMEN, ROLLEN, BAU, ...fest])), [])
+// Jede der drei Festlegungen einzeln über den Workflow-Weg: fehlt nur eine, kommt genau ihr Fehler.
+assert.match(pruefeWorkflow('bestand-bauen.yml', doc('bauen', [RESTORE, AUFRAEUMEN, BAU, ...fest])).join('|'), /„Neue Handbelege prüfen" fehlt/)
+assert.match(pruefeWorkflow('bestand-bauen.yml', doc('bauen', [RESTORE, AUFRAEUMEN, ROLLEN, BAU, fest[0]])).join('|'), /Schritt 5 ist nicht/)
+// Dieselben Schritte in einer anderen Datei oder einem anderen Job: keine Festlegung.
+assert.deepEqual(pruefeWorkflow('anders.yml', doc('bauen', [RESTORE, BAU])), [])
+assert.deepEqual(pruefeWorkflow('bestand-bauen.yml', { jobs: { bauen: { steps: [RESTORE, AUFRAEUMEN, ROLLEN, BAU, ...fest] }, zweit: { steps: [BAU] } } }), [], 'ein zweiter Job ohne Festlegung stört nicht')
 
 // Aufräumschritt nach dem Cache-Restore: fehlt, verschoben, geändert oder ohne Restore: je rot (Bauer 1426, Prüfer R1).
 assert.deepEqual(pruefeCacheAufraeumen([RESTORE, AUFRAEUMEN, BAU]), [])
@@ -187,6 +199,11 @@ assert.equal(pruefeZurueckrollen(rollen(GIT, `false && rm -f ${OK}`, WARN)).leng
 assert.equal(pruefeZurueckrollen(rollen(GIT, `  rm -f ${OK}`, WARN)).length, 1)
 assert.equal(pruefeZurueckrollen(rollen(`rm -f ${OK}`, GIT, WARN)).length, 1)
 assert.equal(pruefeZurueckrollen(rollen(GIT, `rm -f ${OK}`)).length, 1)
+assert.deepEqual(pruefeZurueckrollen(rollen(GIT, `rm -f ${OK}`, WARN, '   ', '')), [], 'Leer- und Leerzeichenzeilen am Ende zählen nicht')
+assert.equal(pruefeZurueckrollen(rollen(GIT, `rm -f ${OK}`, 'echo "ANDERES=x"')).length, 1, 'die letzte Zeile ist die Datenwarnung')
+assert.equal(pruefeZurueckrollen(rollen(GIT, `rm -f ${OK}`, 'true')).length, 1)
+assert.equal(pruefeZurueckrollen(rollen('true', `rm -f ${OK}`, WARN)).length, 1, 'ohne das Zurücksetzen der Übernahme')
+assert.equal(pruefeZurueckrollen([{ name: 'Neue Handbelege prüfen' }]).length, 1, 'Schritt ohne run')
 assert.match(pruefeZurueckrollen([]).join('|'), /fehlt/)
 assert.equal(pruefeMerkerPfade('m', [s(`rm -f "${OK}"`)]).length, 0)
 
@@ -199,6 +216,34 @@ try {
   assert.equal(pruefeAlle(ordner).length, 2)
 } finally {
   rmSync(ordner, { recursive: true, force: true })
+}
+
+// Der Aufruf als Prozess (so ruft ihn die Kette): liest `.github/workflows` des Arbeitsordners, Exit 1 mit „FEHL“ je Fund, sonst „ok“.
+{
+  const skript = join(import.meta.dirname, 'quittung-nach-commit-waechter.mjs')
+  const prozess = (dateien) => {
+    const wurzel = mkdtempSync(join(tmpdir(), 'quittung-waechter-cli-'))
+    try {
+      mkdirSync(join(wurzel, '.github/workflows'), { recursive: true })
+      for (const [name, text] of Object.entries(dateien)) writeFileSync(join(wurzel, '.github/workflows', name), text)
+      return spawnSync(process.execPath, [skript], { cwd: wurzel, encoding: 'utf8', windowsHide: true, timeout: 60000 })
+    } finally {
+      rmSync(wurzel, { recursive: true, force: true })
+    }
+  }
+  const gut = prozess({ 'a.yml': 'jobs:\n  x:\n    steps: [{run: "echo hallo"}]\n' })
+  assert.equal(gut.status, 0, gut.stderr)
+  assert.equal(gut.stdout.trim(), 'quittung-nach-commit-waechter: ok')
+  assert.equal(gut.stderr, '')
+  const schlecht = prozess({
+    'b.yaml': 'jobs:\n  bauen:\n    steps:\n      - {name: Merken, run: npm run data:rohfolgen}\n      - {name: Vor, run: npm run data:vorfaelle -- --nur-loeschen}\n      - {name: Commit, run: bash tools/commit-data.sh x}\n',
+  })
+  assert.equal(schlecht.status, 1, schlecht.stdout)
+  assert.deepEqual(schlecht.stderr.trimEnd().split('\n'), [
+    'FEHL b.yaml → bauen, Schritt 0 „Merken": kein Schritt „npm run data:rohfolgen-abhaken" nach dem Commit',
+    'FEHL b.yaml → bauen, Schritt 1 „Vor": quittiert vor dem Commit',
+  ])
+  assert.doesNotMatch(schlecht.stdout, /ok/)
 }
 
 assert.deepEqual(pruefeAlle(join(import.meta.dirname, '..', '.github', 'workflows')), [])

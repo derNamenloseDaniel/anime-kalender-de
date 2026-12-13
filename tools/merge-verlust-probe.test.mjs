@@ -1,11 +1,11 @@
 /** Test für `tools/merge-verlust-probe.mjs` in Wegwerf-Repos unter os.tmpdir(). */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
-import { basisWaehlen } from './merge-verlust-probe.mjs'
+import { basisWaehlen, istMutationsliste, ohneZeilenwert } from './merge-verlust-probe.mjs'
 
 const probe = join(import.meta.dirname, 'merge-verlust-probe.mjs')
 
@@ -19,13 +19,19 @@ function lauf(basis, aenderungen) {
   const dir = mkdtempSync(join(tmpdir(), 'verlustprobe-'))
   try {
     git(dir, 'init', '-q', '-b', 'main')
-    for (const [name, text] of Object.entries(basis)) writeFileSync(join(dir, name), text)
+    for (const [name, text] of Object.entries(basis)) {
+      mkdirSync(dirname(join(dir, name)), { recursive: true })
+      writeFileSync(join(dir, name), text)
+    }
     git(dir, 'add', '.')
     git(dir, 'commit', '-q', '-m', 'basis')
     git(dir, 'checkout', '-q', '-b', 'pr')
     for (const [name, text] of Object.entries(aenderungen)) {
       if (text === null) unlinkSync(join(dir, name))
-      else writeFileSync(join(dir, name), text)
+      else {
+        mkdirSync(dirname(join(dir, name)), { recursive: true })
+        writeFileSync(join(dir, name), text)
+      }
     }
     git(dir, 'add', '-A')
     git(dir, 'commit', '-q', '-m', 'kopf')
@@ -72,6 +78,47 @@ assert.match(f.out, /^g\.md: 2 verloren$/m)
 assert.match(f.out, /^ {2}- -- Satz mit Strichen$/m)
 assert.ok(f.out.includes(`  - ${'L'.repeat(120)}\n`), f.out)
 assert.ok(!f.out.includes('L'.repeat(121)), 'auf 120 Zeichen gekürzt')
+
+// ---- Verschobene zeile-Anker in Mutationslisten (N-351) ----
+const anker = (name, suche, zeile) => `  { "name": "${name}", "aenderungen": [{ "datei": "x.mjs", "suche": "${suche}", "ersetze": "y", "zeile": ${zeile} }] },\n`
+const LISTE = 'tools/mutationen/probe.json'
+const zweiAnker = (zeile1, zeile2) => `  { "name": "m", "aenderungen": [{ "datei": "x", "suche": "s1", "zeile": ${zeile1} }, { "datei": "y", "suche": "s2", "zeile": ${zeile2} }] },\n`
+
+// (l) nur zeile geändert (zwei Anker, beide verschoben; dazu eine Zeile mit zwei Ankern): kein Verlust, Exit 0
+const l = lauf(
+  { [LISTE]: '[\n' + anker('a', 'eins', 10) + anker('b', 'zwei', 20) + zweiAnker(5, 6) + ']\n' },
+  { [LISTE]: '[\n' + anker('a', 'eins', 14) + anker('b', 'zwei', 1234) + zweiAnker(7, 62) + ']\n' },
+)
+assert.equal(l.status, 0, l.out)
+assert.match(l.out, /0 Zeilen verloren, 0 Dateien gelöscht/)
+
+// (m) zeile und suche geändert (zwei Anker): beide gelten als verloren
+const m = lauf({ [LISTE]: '[\n' + anker('a', 'eins', 10) + anker('b', 'zwei', 20) + ']\n' }, { [LISTE]: '[\n' + anker('a', 'EINS', 14) + anker('b', 'ZWEI', 21) + ']\n' })
+assert.equal(m.status, 1, m.out)
+assert.match(m.out, /^tools\/mutationen\/probe\.json: 2 verloren$/m)
+
+// (n) Zeile wirklich weg (ein Anker bleibt verschoben, einer entfällt, ein weiterer verliert nur den Namen): zwei verloren
+const n = lauf(
+  { [LISTE]: '[\n' + anker('a', 'eins', 10) + anker('b', 'zwei', 20) + anker('c', 'drei', 30) + ']\n' },
+  { [LISTE]: '[\n' + anker('a', 'eins', 11) + anker('c-neu', 'drei', 31) + ']\n' },
+)
+assert.equal(n.status, 1, n.out)
+assert.match(n.out, /^tools\/mutationen\/probe\.json: 2 verloren$/m)
+assert.match(n.out, /"name": "b"/)
+
+// (o) andere Datei mit derselben Lage (nur Zahl geändert): bleibt verloren, auch unter tools/mutationen/ in einem Unterordner und neben der Liste
+for (const datei of ['tools/andere/probe.json', 'tools/mutationen/unter/probe.json', 'tools/mutationen/probe.md', 'probe.json']) {
+  const o = lauf({ [datei]: '[\n' + anker('a', 'eins', 10) + ']\n' }, { [datei]: '[\n' + anker('a', 'eins', 14) + ']\n' })
+  assert.equal(o.status, 1, `${datei}: ${o.out}`)
+  assert.match(o.out, /: 1 verloren$/m)
+}
+
+// (p) reine Funktionen: Wert egal, Rest wörtlich; Pfadregel
+assert.equal(ohneZeilenwert('"zeile": 5, "a": 7'), ohneZeilenwert('"zeile":123, "a": 7'))
+assert.notEqual(ohneZeilenwert('"zeile": 5, "a": 7'), ohneZeilenwert('"zeile": 5, "a": 8'))
+assert.equal(istMutationsliste('tools/mutationen/x.json'), true)
+assert.equal(istMutationsliste('tools/mutationen/u/x.json'), false)
+assert.equal(istMutationsliste('x/tools/mutationen/x.json'), false)
 
 // ---- Standardbasis (N-212): Fixture-Repo mit origin/main und origin/zug ----
 /**
@@ -156,4 +203,4 @@ assert.equal(basisWaehlen(undefined, 'HEAD', true, gitMit({ ...zugKopf, 'merge-b
 assert.equal(basisWaehlen(undefined, 'HEAD', true, gitMit({ ...zugKopf, 'merge-base origin/main HEAD': null })).ref, 'origin/main', 'kein origin/main')
 assert.equal(basisWaehlen('x', 'HEAD', false, gitMit({})).ref, 'x')
 
-console.log('merge-verlust-probe.test: 6 Fälle grün (a Verlust, b Zusatz, c Erweiterung, d Ersetzung, e gelöscht, f Sonderformen); Standardbasis g-k grün')
+console.log('merge-verlust-probe.test: 6 Fälle grün (a Verlust, b Zusatz, c Erweiterung, d Ersetzung, e gelöscht, f Sonderformen); zeile-Anker l-p grün; Standardbasis g-k grün')

@@ -40,7 +40,7 @@ Ein Bündel hat einen **Kopf** und **aufgegangene** Titel. Es speist sich aus zw
 
 1. data/einordnung-sonderfaelle.yaml anlegen und laden (pipeline/lib/einordnung.ts; beide noch nicht angelegt), Fehler brechen den Bau ab.
 2. Im Bau: aufgegangene Titel aus der Liste nehmen, ihre Releases, Verweise, Belege, Namen und Kennungen auf den Kopf umhängen; `aliasVon` am Kopf für Suche und Weiterleitung.
-3. Web: Suche über Aliase, Weiterleitung alter Adressen, mehrere aniSearch-Absprünge (`AniSearchVerweis`).
+3. Web: Suche über Aliase, Weiterleitung alter Adressen, mehrere aniSearch-Absprünge (`weitereAnisearchVerweise`).
 4. **Zusicherungen:** Kein Release ohne Titel; jede aufgegangene Kennung führt auf genau einen Kopf; Suche „Steel Ball Run Phase 1" trifft den Kopf; `check:logic` mit dem JoJo-Fall.
 5. **Gleichheitsbeweis:** Vorher/nachher-Vergleich der gebauten Ausgabe (`tools/bau-vergleich.mjs`), Abweichung nur an diesem Eintrag.
 6. Der Normalfall (aniSearch-Bündel) nutzt denselben Pfad, sobald die Umstellung auf aniSearch als Hauptquelle läuft.

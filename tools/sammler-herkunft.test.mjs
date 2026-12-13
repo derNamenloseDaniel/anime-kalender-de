@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { HERKUNFT, eintraege, ordneZu, waehle, auswahlZeile, liesSchuldige } from './sammler-herkunft.mjs'
+import { HERKUNFT, eintraege, ordneZu, waehle, auswahlZeile, liesSchuldige, paarAusGit } from './sammler-herkunft.mjs'
 import { zuruecknehmen, SAMMLER } from './sammler-zuruecknehmen.mjs'
 import { schuldigenPfad, schuldigeTitel } from './quarantaene.mjs'
 
@@ -317,6 +317,32 @@ const bau = (cwd, mitProposals = false) => () => {
   }
   assert.equal(new Set(HERKUNFT.map((h) => h.datei)).size, HERKUNFT.length)
   assert.ok(HERKUNFT.length >= 15)
+}
+
+// 11. paarAusGit am echten git: fehlt die Datei in der Basis, kommt null (kein Wurf). Der Zweig erkennt den englischen Git-Text, also muss der
+// Aufruf Git auf LC_ALL=C zwingen; eine Attrappe `git` antwortet auf Deutsch, wenn LC_ALL nicht C ist (ohne Locale-Paket auf dem Rechner prüfbar).
+{
+  const repo = path.join(wurzel, 'paar')
+  fs.mkdirSync(repo)
+  git(repo, 'init', '-q')
+  commit(repo, 'a', 'eins', { 'da.json': '{"x":1}\n' })
+  const paar = paarAusGit(repo, 'HEAD')
+  assert.deepEqual(paar('da.json'), { alt: { x: 1 }, neu: { x: 1 } }, 'Datei in beiden Ständen gelesen')
+  assert.deepEqual(paar('fehlt.json'), { alt: null, neu: null }, 'Datei fehlt in der Basis und in HEAD: null statt Wurf')
+  if (process.platform !== 'win32') {
+    const echtes = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8', timeout: 30000 }).trim()
+    const attrappe = path.join(wurzel, 'attrappe-bin')
+    fs.mkdirSync(attrappe)
+    fs.writeFileSync(path.join(attrappe, 'git'), `#!/bin/sh\nif [ "$LC_ALL" != "C" ]; then echo "fatal: Pfad 'fehlt.json' existiert nicht in 'HEAD'" >&2; exit 128; fi\nexec "${echtes}" "$@"\n`, { mode: 0o755 })
+    const alt = process.env.PATH
+    process.env.PATH = `${attrappe}${path.delimiter}${alt}`
+    try {
+      assert.deepEqual(paarAusGit(repo, 'HEAD')('fehlt.json'), { alt: null, neu: null }, 'ein deutschsprachiges git darf den Zweig nicht verfehlen (LC_ALL=C im Aufruf)')
+      assert.deepEqual(paarAusGit(repo, 'HEAD')('da.json'), { alt: { x: 1 }, neu: { x: 1 } }, 'Attrappe reicht echte Aufrufe durch')
+    } finally {
+      process.env.PATH = alt
+    }
+  }
 }
 
 fs.rmSync(wurzel, { recursive: true, force: true })

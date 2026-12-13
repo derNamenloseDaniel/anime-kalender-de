@@ -143,6 +143,8 @@ fall('Upload-Action anderer Version', (d) => { hochladenSchritt(d).uses = 'actio
 // tools/pr-kette-waechter.mjs direkt: die Sollfassung ist grün, ein fehlender Job und ein verändertes `if` sind rot.
 assert.deepEqual(pruefeWaechter({ w: structuredClone(SOLL_WAECHTER) }), [])
 assert.equal(pruefeWaechter({}).length, 1)
+// Zwei Jobs mit dem Namen des Wächters (auch zwei Sollfassungen) sind rot: der Vergleich gilt nur für genau einen.
+assert.match(pruefeWaechter({ a: structuredClone(SOLL_WAECHTER), b: structuredClone(SOLL_WAECHTER) })[0], /mehr als ein\) Job/)
 assert.equal(pruefeWaechter({ w: { ...SOLL_WAECHTER, if: "${{ true }}" } }).length, 1)
 const waechter = (d) => d.jobs["daten-zweig-fremd"]
 fall("Wächter fehlt", (d) => { delete d.jobs["daten-zweig-fremd"] }, /Kein \(oder mehr als ein\) Job mit dem Namen "Zweig daten\/ nur für Sammler"/)
@@ -210,6 +212,10 @@ fall('Schnellweg: Umfangsjob gibt keine Aussehen-Ausgabe', (d) => { delete d.job
 fall('Schnellweg: Umfangsjob meldet immer aussehen=0', (d) => { d.jobs.scope.steps[2].run = 'echo aussehen=0 >> "$GITHUB_OUTPUT"' }, SCHNELL)
 fall('Schnellweg: Umfangsjob ohne Tiefe 2', (d) => { delete d.jobs.scope.steps[0].with }, SCHNELL)
 fall('Schnellweg: Umfangsjob mit continue-on-error', (d) => { d.jobs.scope['continue-on-error'] = true }, SCHNELL)
+fall('Schnellweg: Umfangsjob doppelt', (d) => { d.jobs.scope2 = structuredClone(d.jobs.scope) }, /Kein \(oder mehr als ein\) Job mit dem Namen "Kette – Umfang"/)
+fall('Schnellweg: Schnellweg doppelt', (d) => { d.jobs.modschnell2 = structuredClone(d.jobs.modschnell) }, /Kein \(oder mehr als ein\) Job mit dem Namen "Kette – Mod-Schnellweg"/)
+fall('Schnellweg: Umfangsjob unter anderem Schlüssel (needs.scope zeigt ins Leere)', (d) => { d.jobs.umfang = d.jobs.scope; delete d.jobs.scope }, /Der Job mit dem Schlüssel "scope" fehlt oder heißt nicht "Kette – Umfang"/)
+fall('Schnellweg: Schnellweg unter anderem Schlüssel', (d) => { d.jobs.mod = d.jobs.modschnell; delete d.jobs.modschnell }, /Der Job mit dem Schlüssel "modschnell" fehlt oder heißt nicht "Kette – Mod-Schnellweg"/)
 fall('Schnellweg: Schnellweg fehlt', (d) => { delete d.jobs.modschnell }, /Kein \(oder mehr als ein\) Job mit dem Namen "Kette – Mod-Schnellweg"/)
 fall('Schnellweg: Schnellweg ohne Mod-Tests', (d) => { d.jobs.modschnell.steps.splice(2, 1) }, SCHNELL)
 fall('Schnellweg: Schnellweg ohne validate', (d) => { d.jobs.modschnell.steps.splice(3, 1) }, SCHNELL)

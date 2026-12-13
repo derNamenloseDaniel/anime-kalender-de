@@ -24,3 +24,10 @@ export const WERTUNG_OHNE_ANILIST_EINTRAG: Readonly<Record<number, string>> = {
 /** Ausnahme der Regel `wertung`: ein Titel der Handliste ({@link WERTUNG_OHNE_ANILIST_EINTRAG}) oder eine Ankündigung ({@link wertungNochOhneStart}). */
 export const wertungAusnahme = (t: Title, k: Kontext): string | undefined =>
   Object.hasOwn(WERTUNG_OHNE_ANILIST_EINTRAG, t.id) ? 'kein-anilist-eintrag' : wertungNochOhneStart(t, k)
+
+/**
+ * Zu Recht ohne Laufzeit (13.12.2026): Eine Ankündigung (AniList `NOT_YET_RELEASED`) hat noch keine; AniList führt `duration` bis zum Start leer (Abruf 13.12.2026:
+ * 185515, 204584, 204585 und 220622 alle `null`). Gleiche Frist wie {@link wertungNochOhneStart}, endet mit dem Start von selbst; eigene Titel gehören nicht dazu
+ * (`data/laufzeit-hand.yaml` ist ihr Weg).
+ */
+export const laufzeitAusnahme = (t: Title, k: Kontext): string | undefined => (t.id >= EIGENE_ID_BASIS ? undefined : wertungNochOhneStart(t, k))

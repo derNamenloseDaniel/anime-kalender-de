@@ -9,7 +9,8 @@
  * Die Dateien dieses Wächters (Test, Mutationsliste) zählen nicht als Fundort: sie nennen Beispielnamen.
  *
  * Kein Urteil (der Satz zählt nirgends): Codezaun, Überschrift, Satz mit Vermerkwort der Vergangenheit („früher“, „nicht mehr“,
- * „umbenannt“ … `VERGANGEN` aus `wissen-namen.mjs`). Abschnitte mit Datum in der Überschrift (ab `##`, geerbt) zählen mit, werden aber
+ * „umbenannt“ … `VERGANGEN` aus `wissen-namen.mjs`) NUR MIT Beleg-Commit im Satz (Kurz-SHA 7–40 Hex oder `#NNN`); ohne Beleg bleibt der
+ * Name Kandidat (Fall 6617: „nie gebaut“ an Fremdnamen schaltete den Wächter ab). Abschnitte mit Datum in der Überschrift (ab `##`, geerbt) zählen mit, werden aber
  * getrennt ausgewiesen (`datiert`).
  *
  *   node tools/wissen-bezeichner.mjs                  Gate: Exit 1, wenn `veraltet` über tools/wissen-bezeichner-grenze.json liegt (fehlt sie: 0)
@@ -42,7 +43,14 @@ export function bezeichnerVon(s) {
   return /[a-z][A-Z]/.test(m[1]) ? m[1] : null
 }
 
-/** Alle Kandidaten je Satz: `{ zeile, name, datiert }`; Zaun, Überschrift und Sätze mit Vermerkwort der Vergangenheit bleiben außen vor. */
+/** Beleg-Commit im Satz: Kurz-SHA (7–40 Hex-Zeichen mit mindestens einer Ziffer und einem Buchstaben a–f, sonst wäre „defaced“ oder eine Zahl einer) oder PR-Nummer `#NNN` bzw. `PR NNN` (ab drei Ziffern, so schreibt die Doku sie). */
+export const BELEG = /(?<![\w#])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}(?![\w])|(?<![\w&])(?:#|PR )\d{3,}(?!\w)/
+export const hatBeleg = (satz) => BELEG.test(satz)
+
+/** Ist der Satz vom Urteil ausgenommen? Nur mit Vermerkwort der Vergangenheit UND Beleg-Commit; ohne Beleg bleibt der Bezeichner Kandidat (Fall 6617). */
+export const vermerkAusnahme = (satz) => VERGANGEN.test(satz.replace(/`[^`]*`/g, '')) && hatBeleg(satz)
+
+/** Alle Kandidaten je Satz: `{ zeile, name, datiert }`; Zaun, Überschrift und Sätze mit Vermerkwort der Vergangenheit UND Beleg-Commit bleiben außen vor. */
 export function kandidaten(text) {
   const aus = []
   let imZaun = false
@@ -57,7 +65,7 @@ export function kandidaten(text) {
     }
     const datiert = ueberschriften.some((u) => u.datum && u.stufe >= 2)
     for (const satz of saetze(zeile)) {
-      if (VERGANGEN.test(satz.replace(/`[^`]*`/g, ''))) continue
+      if (vermerkAusnahme(satz)) continue
       for (const m of satz.matchAll(/`([^`]+)`/g)) {
         const name = bezeichnerVon(m[1])
         if (name) aus.push({ zeile: i + 1, name, datiert })

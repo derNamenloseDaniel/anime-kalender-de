@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUSGENOMMEN, ausgenommen, basisFehler, bezeichnerVon, kandidaten, neueGrenze, urteil, veraltet, woerter } from './wissen-bezeichner.mjs'
+import { AUSGENOMMEN, ausgenommen, basisFehler, bezeichnerVon, hatBeleg, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
 
 assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
@@ -57,8 +57,8 @@ const text = [
   'Der Name `folgeNachTakt` steht in der Doku.', // 4: veraltet (Basisfall PR 6488)
   'Das Wort `Daten` und der Pfad `tools/a.ts` sind kein Name.', // 5: kein Code-Name
   'Dazu `gammaDrei()` und `prefixGammaDrei`.', // 6: gammaDrei veraltet (nur als Teil eines Wortes im Code), prefixGammaDrei gut
-  'Früher hieß sie `folgeNachTakt`.', // 7: Vergangenheitswort: kein Urteil
-  'Das ist `gammaVier` und nicht mehr gültig.', // 8: „nicht mehr“: kein Urteil
+  'Früher hieß sie `folgeNachTakt` (a1b2c3d).', // 7: Vergangenheitswort mit Kurz-SHA: kein Urteil
+  'Das ist `gammaVier` und nicht mehr gültig, siehe #6511.', // 8: „nicht mehr“ mit #PR: kein Urteil
   '| Spalte | `gammaDrei` | `alphaEins` |', // 9: Tabelle: nur gammaDrei veraltet
   '```',
   'Zaun `gammaDrei`', // 11
@@ -69,7 +69,7 @@ const text = [
   'Erbt `gammaDrei`.', // 16: datiert (Überschrift darüber trägt Datum)
   '## Neuer Abschnitt',
   'Undatiert `gammaDrei`. Zweiter Satz mit `alphaEins`.', // 18: veraltet, nicht datiert
-  'Ein Satz früher `gammaDrei`. Der nächste `gammaDrei`.', // 19: erster Satz Vermerk, zweiter zählt
+  'Ein Satz früher `gammaDrei` (733a2a1824). Der nächste `gammaDrei`.', // 19: erster Satz Vermerk mit SHA, zweiter zählt
   '~~~',
   'Zaun `gammaDrei`', // 21
   '~~~',
@@ -77,11 +77,33 @@ const text = [
   'Mit `a.alphaEins` und `alphaEins`.', // 24: `a.alphaEins` ist kein Name, alphaEins gut
   'Alternativ `alphaEinsBis`.', // 25: ganzes Wort: alphaEinsBis gibt es nicht
   'Der Wert `bisher` und `gammaDrei`.', // 26: das Vermerkwort steht nur im Backtick: zählt nicht
+  'Früher hieß sie `folgeNachTakt`.', // 27: Vermerkwort ohne Beleg: bleibt Kandidat (Fall 6617)
+  'Nicht mehr da: `gammaDrei`, Zahl 1234567 und das Wort defaced.', // 28: Zahl und Wort sind kein Beleg
+  'Ersetzt `gammaDrei` durch PR 6511.', // 29: PR-Nummer: kein Urteil
+  'Entfernt: `gammaDrei` (Commit 733a2a1824).', // 30: SHA: kein Urteil
+  'Entfernt: `gammaDrei` (#65).', // 31: zu kurze Nummer: kein Beleg
 ].join('\n')
-assert.equal(z(veraltet(text, code)), '4:folgeNachTakt 6:gammaDrei 9:gammaDrei 14:gammaDrei* 16:gammaDrei* 18:gammaDrei 19:gammaDrei 25:alphaEinsBis 26:gammaDrei')
+assert.equal(z(veraltet(text, code)), '4:folgeNachTakt 6:gammaDrei 9:gammaDrei 14:gammaDrei* 16:gammaDrei* 18:gammaDrei 19:gammaDrei 25:alphaEinsBis 26:gammaDrei 27:folgeNachTakt 28:gammaDrei 31:gammaDrei')
 assert.equal(z(veraltet(text, new Set([...code, 'gammaDrei', 'alphaEinsBis', 'folgeNachTakt']))), '', 'steht ein Name im Code, gibt es keinen Befund')
-assert.equal(z(veraltet(text, new Set())), '3:alphaEins 3:folgeAmVerpasstenTermin 4:folgeNachTakt 6:gammaDrei 6:prefixGammaDrei 9:gammaDrei 9:alphaEins 14:gammaDrei* 16:gammaDrei* 18:gammaDrei 18:alphaEins 19:gammaDrei 24:alphaEins 25:alphaEinsBis 26:gammaDrei', 'ohne Code ist jeder Name veraltet')
-assert.equal(kandidaten(text).length, 15)
+assert.equal(z(veraltet(text, new Set())), '3:alphaEins 3:folgeAmVerpasstenTermin 4:folgeNachTakt 6:gammaDrei 6:prefixGammaDrei 9:gammaDrei 9:alphaEins 14:gammaDrei* 16:gammaDrei* 18:gammaDrei 18:alphaEins 19:gammaDrei 24:alphaEins 25:alphaEinsBis 26:gammaDrei 27:folgeNachTakt 28:gammaDrei 31:gammaDrei', 'ohne Code ist jeder Name veraltet')
+assert.equal(kandidaten(text).length, 18)
+// Beleg-Commit (Fall 6617): Vermerkwort allein nimmt keinen Satz aus dem Urteil; je Glied (SHA, #PR, ohne) ein Fall.
+assert.equal(hatBeleg('weg seit 733a2a1824'), true, 'Kurz-SHA, zehn Zeichen')
+assert.equal(hatBeleg('weg seit a1b2c3d'), true, 'Kurz-SHA, genau sieben Zeichen')
+assert.equal(hatBeleg('weg seit a1b2c3'), false, 'sechs Zeichen sind zu kurz')
+assert.equal(hatBeleg(`weg seit ${'a1'.repeat(20)}`), true, 'volle 40 Zeichen')
+assert.equal(hatBeleg(`weg seit ${'a1'.repeat(20)}b`), false, '41 Zeichen sind kein Hash')
+assert.equal(hatBeleg('weg seit #6511'), true, '#PR')
+assert.equal(hatBeleg('weg seit PR 6511'), true, 'PR-Nummer wie die Doku sie schreibt')
+assert.equal(hatBeleg('weg seit #65'), false, 'zu kurze Nummer')
+assert.equal(hatBeleg('weg seit 1234567'), false, 'bloße Zahl ohne Buchstaben a–f')
+assert.equal(hatBeleg('weg und defaced'), false, 'Wort aus Hex-Buchstaben ohne Ziffer')
+assert.equal(hatBeleg('weg ohne alles'), false)
+assert.equal(vermerkAusnahme('Früher hieß sie `folgeNachTakt` (a1b2c3d).'), true, 'Vermerk + SHA')
+assert.equal(vermerkAusnahme('Entfernt mit #6511.'), true, 'Vermerk + #PR')
+assert.equal(vermerkAusnahme('Früher hieß sie `folgeNachTakt`.'), false, 'Vermerk ohne Beleg')
+assert.equal(vermerkAusnahme('Der Name `folgeNachTakt` (a1b2c3d).'), false, 'Beleg ohne Vermerkwort schaltet nichts ab')
+assert.equal(vermerkAusnahme('Der Wert `bisher` (a1b2c3d).'), false, 'Vermerkwort nur im Backtick')
 // Basisbeleg PR 6488: die Zeile aus news-plan.md, die es nach dem Umbau nicht mehr geben darf.
 assert.equal(z(veraltet('Nummer nach `folgeNachTakt`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '1:folgeNachTakt')
 assert.equal(z(veraltet('Nummer nach `folgeAmVerpasstenTermin()`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '', 'der heutige Name ist in Ordnung')

@@ -15,15 +15,40 @@
  * Kosten: Das Verzeichnis `tools/mutationen` wird je PR einmal gelistet (ein Aufruf); der Inhalt einer Liste wird über ihre Blob-Kennung gelesen und im
  * `speicher` (je Lauf) behalten: zwei PRs teilen sich fast alle Listen, die erste Prüfung eines Laufs liest sie einmal. Die Überlagerung braucht je PR einen
  * Vergleich (Basis gegen PR-Kopf) mehr.
+ *
+ * Kaltstart (N-331): Der Merger läuft im Checkout von main, also liegen fast alle Listen der Basis schon auf der Platte. Eine Liste, deren Git-Blob-Kennung
+ * (SHA-1 über „blob <Länge>“, ein Nullbyte und den Inhalt) der Kennung im Verzeichnis der Basis gleicht, ist byteweise dieselbe Datei und wird von der Platte
+ * gelesen (`lokalLesen`), ohne Abruf; nur abweichende oder fehlende Listen gehen über die Schnittstelle. Das Ergebnis ist gleich, weil die Kennung den Inhalt festlegt.
  */
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { ankerRot, istMutationsliste } from './mutationsanker.mjs'
 import { unionPfade } from './union-pfade.mjs'
 
 const LISTEN = 'tools/mutationen'
 const ROH = 'Accept: application/vnd.github.raw'
+const WURZEL = fileURLToPath(new URL('..', import.meta.url))
 const istListe = (e) => e.type === 'file' && e.name.endsWith('.json')
 /** Der Vergleich liefert höchstens 300 Dateien; ab dort ist die Liste möglicherweise abgeschnitten. */
 export const VERGLEICH_GRENZE = 300
+
+/** Git-Blob-Kennung eines Inhalts (Bytes): dieselbe, die GitHub im Verzeichnis einer Liste nennt. */
+export function blobKennung(inhalt) {
+  const bytes = Buffer.from(inhalt)
+  return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
+}
+
+/** Text von `pfad` im Checkout, wenn dessen Blob-Kennung `kennung` gleicht, sonst null (Datei fehlt, anderer Stand, nicht lesbar). */
+export function lokalLesen(pfad, kennung, wurzel = WURZEL) {
+  try {
+    const bytes = readFileSync(`${wurzel}${pfad}`)
+    return blobKennung(bytes) === kennung ? bytes.toString('utf8') : null
+  } catch (e) {
+    if (e?.code !== 'ENOENT') console.warn(`nacht-merger-anker: ${pfad} nicht von der Platte lesbar (${e?.code ?? e}), Abruf über die Schnittstelle`)
+    return null
+  }
+}
 
 /** Stand zum PR: { sha } (Test-Merge gilt gegen die jetzige Basis), { basis } (Überlagerung nötig) oder { unklar }. */
 function testMerge(gh, repo, nummer) {
@@ -42,12 +67,12 @@ function testMerge(gh, repo, nummer) {
  * Text von `pfad` am Stand `ref` (404 = null: die Datei gibt es dort nicht), je Lauf im `speicher` gemerkt. Mit `kennung` (Blob einer Liste) wird der Blob
  * gelesen und unter der Kennung gemerkt, sonst der Pfad am Stand.
  */
-function liesAm(gh, repo, pfad, ref, speicher, kennung) {
+function liesAm(gh, repo, pfad, ref, speicher, kennung, lokal = () => null) {
   const schluessel = kennung ?? `${ref}:${pfad}`
   if (speicher.has(schluessel)) return speicher.get(schluessel)
-  let text
+  let text = kennung !== undefined ? lokal(pfad, kennung) : null
   try {
-    text = kennung !== undefined ? gh(['api', `repos/${repo}/git/blobs/${kennung}`, '-H', ROH]) : gh(['api', `repos/${repo}/contents/${pfad}?ref=${ref}`, '-H', ROH])
+    if (text === null) text = kennung !== undefined ? gh(['api', `repos/${repo}/git/blobs/${kennung}`, '-H', ROH]) : gh(['api', `repos/${repo}/contents/${pfad}?ref=${ref}`, '-H', ROH])
   } catch (e) {
     if (!/HTTP 404/.test(String(e.message))) throw e
     text = null
@@ -60,13 +85,13 @@ function liesAm(gh, repo, pfad, ref, speicher, kennung) {
  * Lesefunktion `lies(pfad)` und Listenverzeichnis `listen()` am Stand `{ basis, kopf, pfade }`: Pfade aus `pfade` vom `kopf`, alle anderen von `basis`
  * (beim Test-Merge sind beide gleich). Listen der Basis über ihre Blob-Kennung (gemerkt), alles andere über den Pfad; 404 = null (Datei gibt es dort nicht).
  */
-function lieser(gh, repo, { basis, kopf, pfade }, speicher) {
+function lieser(gh, repo, { basis, kopf, pfade }, speicher, lokal) {
   const eintraege = JSON.parse(gh(['api', `repos/${repo}/contents/${LISTEN}?ref=${basis}`])).filter(istListe)
   const blob = new Map(eintraege.map((e) => [e.path, e.sha]))
   const geaendert = new Set(pfade)
   const lies = (pfad) => {
     const vomKopf = geaendert.has(pfad)
-    return liesAm(gh, repo, pfad, vomKopf ? kopf : basis, speicher, vomKopf ? undefined : blob.get(pfad))
+    return liesAm(gh, repo, pfad, vomKopf ? kopf : basis, speicher, vomKopf ? undefined : blob.get(pfad), lokal)
   }
   return { lies, listen: () => [...blob.keys()] }
 }
@@ -118,10 +143,10 @@ function unionStaende(gh, repo, { basis, kopf, vorfahr }, pfade, speicher) {
 }
 
 /** Ableitung ohne gültigen Test-Merge (siehe Kopfkommentar, Weg 2): { unklar, fehler } wie `ankerRotAmTestMerge`. */
-function ueberlagert(gh, repo, pr, basis, speicher) {
+function ueberlagert(gh, repo, pr, basis, speicher, lokal) {
   const aus = basisDateien(gh, repo, pr.kopf, basis)
   if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [], dauerhaft: true }
-  const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher)
+  const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher, lokal)
   const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
   const union = relevant.length > 0 ? unionPfade(liesAm(gh, repo, '.gitattributes', basis, speicher) ?? '', relevant) : []
   const unklar = relevant.filter((p) => !union.includes(p))
@@ -135,10 +160,10 @@ function ueberlagert(gh, repo, pr, basis, speicher) {
  * `welt.ankerRot(pr)`: { unklar: null | Text, fehler: [Zeilen] }. `pr.pfade` sind die Dateien des PR (auch Umbenennungs-Ursprünge), `pr.kopf` sein Kopf.
  * `speicher` = Map, die der Aufrufer je Lauf hält (gleiche Blob-Kennung = gleicher Inhalt).
  */
-export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map()) {
+export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map(), lokal = lokalLesen) {
   const t = testMerge(gh, repo, pr.nummer)
   if (t.unklar) return { unklar: t.unklar, fehler: [] }
-  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, speicher)
-  const { lies, listen } = lieser(gh, repo, { basis: t.sha, kopf: t.sha, pfade: [] }, speicher)
+  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, speicher, lokal)
+  const { lies, listen } = lieser(gh, repo, { basis: t.sha, kopf: t.sha, pfade: [] }, speicher, lokal)
   return { unklar: null, fehler: ankerRot(pr.pfade, lies, listen) }
 }

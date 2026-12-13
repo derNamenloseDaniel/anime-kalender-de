@@ -18,4 +18,22 @@ assert.ok(urteile(darueber, erster).every((u) => !u.ok), 'eine Millisekunde dar�
 const fehlt = new Map(aufGrenze)
 fehlt.delete(namen[0])
 assert.equal(urteile(fehlt, erster)[0].ok, false, 'eine nicht gemessene Größe ist nie grün')
+// Messtag-Tabelle und gerundete Grenzen als feste Zahlen (K37): wer neu misst, trägt Median und Grenze hier mit ein.
+// 101 × 1,5 = 151,5 und 127 × 1,5 = 190,5 laufen in die Rundung (kaufmännisch auf).
+const SOLL = {
+  'Kalender sichtbar': [896, 1344],
+  'Woche → Monat': [84, 126],
+  'Monat → Woche': [136, 204],
+  'Woche vor': [90, 135],
+  'Woche zurück': [136, 204],
+  'Filter auf': [101, 152],
+  'Panel auf': [127, 191],
+}
+const leer = urteile(new Map(), erster)
+assert.deepEqual(Object.fromEntries(leer.map((u) => [u.name, [u.heute, u.grenze]])), SOLL)
+assert.equal(grenzeVon(101), 152, 'x,5 wird aufgerundet')
+
+// Form eines Urteils: Name, gemessener Median, Grenze, Messtag-Wert, Urteil.
+const einzeln = new Map([['Panel auf', [191]]])
+assert.deepEqual(urteile(einzeln, erster).find((u) => u.name === 'Panel auf'), { name: 'Panel auf', median: 191, grenze: 191, heute: 127, ok: true })
 console.log('ladezeiten-grenzen.test: ok')

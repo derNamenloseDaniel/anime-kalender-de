@@ -4,9 +4,10 @@
  * Frist und Besitzer, Fehlerwege von Lesen und Git-Ausgabe, Aufbau von Commit und Push, eigene Sitzung nach Ablauf, Freigabe ohne Frist.
  */
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { delimiter, join } from 'node:path'
 import { echtesGit, freigeben, griff, lesen, verlaengern, zweigName } from './auftrag-reservierung.mjs'
 
 const LEERER_BAUM = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
@@ -60,6 +61,24 @@ const BIS_30 = new Date(T0.getTime() + 30 * 60_000).toISOString()
     assert.equal(f.out, f.out.trim(), 'auch die Fehlerausgabe ohne Zeilenumbruch am Ende')
   } finally {
     rmSync(leer, { recursive: true, force: true })
+  }
+}
+
+// echtesGit zwingt Git auf LC_ALL=C: eine Attrappe `git` antwortet auf Deutsch, solange LC_ALL nicht C ist (so ist es ohne Locale-Paket prüfbar).
+if (process.platform !== 'win32') {
+  const echtes = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()
+  const bin = mkdtempSync(join(tmpdir(), 'auftrag-res-bin-'))
+  writeFileSync(join(bin, 'git'), `#!/bin/sh\nif [ "$LC_ALL" != "C" ] || [ -n "$LANGUAGE" ]; then echo "fatal: kein Git-Repository" >&2; exit 128; fi\nexec "${echtes}" "$@"\n`, { mode: 0o755 })
+  const pfad = process.env.PATH
+  process.env.PATH = `${bin}${delimiter}${pfad}`
+  const leer = mkdtempSync(join(tmpdir(), 'auftrag-res-'))
+  try {
+    const f = await echtesGit(['-C', leer, 'rev-parse', '--git-dir'])
+    assert.match(f.out, /not a git repository/, 'der Kindprozess läuft mit LC_ALL=C und leerem LANGUAGE')
+  } finally {
+    process.env.PATH = pfad
+    rmSync(leer, { recursive: true, force: true })
+    rmSync(bin, { recursive: true, force: true })
   }
 }
 

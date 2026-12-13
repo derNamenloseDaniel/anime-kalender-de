@@ -1,5 +1,6 @@
 [
   { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/auftrag-reservierung-faelle.test.mjs", "node tools/auftrag-reservierung.test.mjs"] },
+  { "name": "echtesGit: Git nicht auf LC_ALL=C gezwungen", "aenderungen": [{ "datei": "tools/auftrag-reservierung.mjs", "suche": ", env: { ...process.env, LC_ALL: 'C', LANGUAGE: '' } }", "ersetze": " }", "zeile": 21 }], "tests": ["node tools/auftrag-reservierung-faelle.test.mjs"] },
   { "name": "echtesGit: Ausgabe nicht getrimmt", "aenderungen": [{ "datei": "tools/auftrag-reservierung.mjs", "suche": "out: stdout.trim()", "ersetze": "out: stdout", "zeile": 22 }], "tests": ["node tools/auftrag-reservierung-faelle.test.mjs"] },
   { "name": "echtesGit: Fehlercode immer 1", "aenderungen": [{ "datei": "tools/auftrag-reservierung.mjs", "suche": "typeof e.code === 'number' ? e.code : 1", "ersetze": "1", "zeile": 24 }], "tests": ["node tools/auftrag-reservierung-faelle.test.mjs"] },
   { "name": "echtesGit: Stderr nicht in der Ausgabe", "aenderungen": [{ "datei": "tools/auftrag-reservierung.mjs", "suche": "${e.stdout ?? ''}${e.stderr ?? ''}", "ersetze": "${e.stdout ?? ''}", "zeile": 24 }], "tests": ["node tools/auftrag-reservierung-faelle.test.mjs"] },

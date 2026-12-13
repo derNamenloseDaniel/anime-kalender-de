@@ -43,7 +43,7 @@ try {
   assert.deepEqual(ohne.map((e) => e.titel), ['Sonic the Hedgehog', 'Quiet Harbor'], 'Fixture: beide Aussagen werden aus der Artikelkopie gelesen')
   assert.equal(ohne[0]!.zuordnung?.anilistId, 2263, 'Fixture: ohne Ausschlussdatei ordnet der PoC Sonic der OVA zu')
 
-  schreibe(join('data', 'ausserhalb-umfang.yaml'), JSON.stringify([{ titel: 'Sonic the Hedgehog', art: 'Realfilm mit CG-Figur', sources: ['https://example.org/a'] }]))
+  schreibe('data/ausserhalb-umfang.yaml', JSON.stringify([{ titel: 'Sonic the Hedgehog', art: 'Realfilm mit CG-Figur', sources: ['https://example.org/a'] }]))
   const mit = lauf()
   assert.equal(mit[0]!.zuordnung, undefined, 'mit Ausschlussdatei: der Titel außerhalb des Umfangs bekommt keine Zuordnung')
   assert.equal(mit[0]!.ausserhalb, 'Realfilm mit CG-Figur', 'und trägt die Art des Titels')

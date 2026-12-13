@@ -19,6 +19,11 @@ export interface TeilseitenPruefung {
   grund: string
 }
 
+/** Die Einträge einer Prüfliste, deren Titel weder im Bestand noch im Katalog steht oder die ohne Grund dastehen. */
+export function prueflisteMaengel(liste: readonly TeilseitenPruefung[], bestandIds: ReadonlySet<number>, katalogIds: ReadonlySet<number>): TeilseitenPruefung[] {
+  return liste.filter((p) => !((bestandIds.has(p.titleId) || katalogIds.has(p.titleId)) && p.grund.length > 0))
+}
+
 export function jahrRang(t: Title): number {
   return (t.jpYear ?? 0) * 100 + ({ WINTER: 1, SPRING: 2, SUMMER: 3, FALL: 4 }[t.jpSeason ?? ''] ?? 0)
 }

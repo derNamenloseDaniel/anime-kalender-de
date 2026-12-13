@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
-import { baueBesitz, findeFremdeNotizseiten, type BesitzTitel, type BlockSeite } from './lib/handbeleg-notizseite.ts'
+import { baueBesitz, findeFremdeNotizseiten, neueTreffer, trefferTitel, type BesitzTitel, type BlockSeite } from './lib/handbeleg-notizseite.ts'
 import { meldeVerletzte } from './lib/quarantaene.ts'
 import { leseAltfaelle } from './lib/handbeleg-notizseite-altfaelle.ts'
 
@@ -14,8 +14,8 @@ const zugeordnet = JSON.parse(readFileSync('data/prime-zugeordnet.json', 'utf8')
 const belege = (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as BlockSeite[] | null) ?? []
 const treffer = findeFremdeNotizseiten(belege, baueBesitz(titel, zugeordnet))
 const ALTFAELLE_LISTE = leseAltfaelle()
-const neu = treffer.filter((t) => !ALTFAELLE_LISTE.includes(t))
-const neuIds = new Set(neu.map((t) => Number(t.split('@')[0])))
+const neu = neueTreffer(treffer, ALTFAELLE_LISTE)
+const neuIds = new Set(neu.map(trefferTitel))
 meldeVerletzte(titel, 'handbeleg-notizseite', 'Handbeleg-Block an der Seite eines anderen Titels', (t) => neuIds.has(t.id))
 const erledigt = ALTFAELLE_LISTE.filter((a) => !treffer.includes(a))
 

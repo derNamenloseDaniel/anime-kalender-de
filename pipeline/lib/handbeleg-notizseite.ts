@@ -73,3 +73,11 @@ export function findeFremdeNotizseiten(belege: BlockSeite[], besitz: Besitz): st
   }
   return [...treffer].sort()
 }
+
+/** Die Titelkennung vor dem „@“ eines Treffers. */
+export const trefferTitel = (treffer: string): number => Number(treffer.split('@')[0])
+
+/** Die Treffer, die nicht als Altfall der Ratsche stehen. */
+export function neueTreffer(treffer: readonly string[], altfaelle: readonly string[]): string[] {
+  return treffer.filter((t) => !altfaelle.includes(t))
+}

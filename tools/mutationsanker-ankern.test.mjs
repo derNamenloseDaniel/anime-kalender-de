@@ -83,6 +83,11 @@ pruefe('naechsteZeilen: nächster Treffer davor oder danach ([3,6,9]: 20 -> 9, 1
 // CRLF-Quelle und nr: der nächste Treffer gilt, nr zählt innerhalb seiner Zeile.
 const crlfNah = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\nbar","ersetze":"X","zeile":6}]', (p) => (p === 'a.ts' ? 'k\nfoo\nbar\nk\nfoo\nbar\nk\nfoo\nbar\n'.replace(/\n/g, '\r\n') : null))
 pruefe('CRLF-Quelle, Suchtext über das Zeilenende, Treffer auf 2, 5, 8: zeile 6 -> 5', crlfNah.geaendert === 1 && crlfNah.fehler.length === 0 && crlfNah.text.includes('"zeile":5}'))
+const mehrzeilig = 'k\nfoo\nbar\nk\nfoo\nbar\nk\nfoo\nbar\n'
+const lf = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\nbar","ersetze":"X","zeile":9}]', (p) => (p === 'a.ts' ? mehrzeilig : null))
+pruefe('LF-Quelle, Suchtext über das Zeilenende, Treffer auf 2, 5, 8: zeile 9 -> 8', lf.geaendert === 1 && lf.fehler.length === 0 && lf.text.includes('"zeile":8}'))
+const crlfSuche = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\r\\nbar","ersetze":"X","zeile":6}]', (p) => (p === 'a.ts' ? mehrzeilig.replace(/\n/g, '\r\n') : null))
+pruefe('CRLF-Quelle, Suchtext schon mit CRLF (nicht doppelt umgewandelt), Treffer auf 2, 5, 8: zeile 6 -> 5', crlfSuche.geaendert === 1 && crlfSuche.fehler.length === 0 && crlfSuche.text.includes('"zeile":5}'))
 // Zwei Treffer auf der nächsten Zeile ohne nr: der Fehler der Stelle kommt durch, der Anker bleibt.
 const ohneNr = ankereListeText('[{"name":"d","datei":"d.ts","suche":"pp","ersetze":"X","zeile":2}]', (p) => (p === 'd.ts' ? 'pp pp\nx\nx\nx\npp\n' : null))
 pruefe('zwei Treffer auf der nächsten Zeile 1, kein nr: Meldung „mehrdeutig (2-mal)“, Anker bleibt auf 2', ohneNr.geaendert === 0 && ohneNr.fehler.length === 1 && ohneNr.fehler[0].includes('mehrdeutig (2-mal)') && ohneNr.text.includes('"zeile":2}'))

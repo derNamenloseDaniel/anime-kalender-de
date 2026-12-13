@@ -23,7 +23,7 @@ function stelleDesAnkers(quelle, a) {
   const nah = naechsteZeilen(trefferZeilen(quelle, a), a.zeile)
   if (nah.length !== 1) return { fehler: `${stelle.fehler}; Gleichstand zwischen den gleich nahen Treffern auf Zeile ${nah.join(', ')}` }
   // Fehler der Stelle (z. B. zwei Treffer auf der nächsten Zeile ohne nr) bleibt im Ergebnis stehen, `verrutscht` wird dann nie gelesen.
-  return { ...findeStelle(quelle, { ...a, zeile: nah[0] }), verrutscht: { soll: a.zeile, ist: nah[0] } }
+  return { ...findeStelle(quelle, { ...a, zeile: nah[0] }), verrutscht: { ist: nah[0] } }
 }
 
 /**

@@ -1,0 +1,6 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-folge-heute-einheitlich.ts"]},
+  {"name":"Pille: Spanne vergleicht nur den Tag (fällige Folge von heute zählt mit)","aenderungen":[{"datei":"web/src/components/detail/folgen-spanne.ts","suche":"const raus = events.filter((e) => istErschienen(e, jetzt))","ersetze":"const raus = events.filter((e) => e.date <= '2026-12-13')"}],"tests":["npx tsx pipeline/check-folge-heute-einheitlich.ts"]},
+  {"name":"Zähler: nur der Tag zählt (fällige Folge von heute zählt mit)","aenderungen":[{"datei":"web/src/components/detail/antwort-regeln.ts","suche":"if (!istErschienen(e, jetzt)) continue","ersetze":"if (e.date > '2026-12-13') continue"}],"tests":["npx tsx pipeline/check-folge-heute-einheitlich.ts"]},
+  {"name":"Zähler: Uhrzeit ignoriert (Folge von heute zählt schon vor 15:30)","aenderungen":[{"datei":"web/src/components/detail/antwort-regeln.ts","suche":"if (!istErschienen(e, jetzt)) continue","ersetze":"if (e.date > jetzt.toISOString().slice(0, 10)) continue"}],"tests":["npx tsx pipeline/check-folge-heute-einheitlich.ts"]}
+]

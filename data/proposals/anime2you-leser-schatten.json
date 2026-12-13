@@ -3105,35 +3105,23 @@
     },
     {
       "am": "2026-12-13",
-      "leser": 260,
+      "leser": 258,
       "verglichen": 190,
       "gleich": 187,
       "abweichend": 3,
-      "nurLeser": 70,
-      "nurClaude": 46,
+      "nurLeser": 68,
+      "nurClaude": 44,
       "quote": 0.0158,
-      "belastbar": 69,
+      "belastbar": 75,
       "widerspruch": 1,
-      "deutschJa": 167,
+      "deutschJa": 166,
       "ausgelassen": {
-        "Tag nicht genannt (tag-der-meldung)": 122,
+        "Tag nicht genannt (tag-der-meldung)": 114,
         "kein genauer Tag": 49,
         "Anbieter nicht eindeutig": 4,
         "Tag nicht genannt (abgeleitet-kw)": 16
       },
       "faelle": [
-        {
-          "art": "nurLeser",
-          "titel": "Girls und Panzer: Manöver – Mehr Love-Love!",
-          "artikel": "1060669",
-          "tag": "2026-10-13"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Magical Girl Raising Project Restart",
-          "artikel": "1060669",
-          "tag": "2026-10-13"
-        },
         {
           "art": "nurLeser",
           "titel": "Dreamland",
@@ -3488,9 +3476,21 @@
           "titel": "Banana Fish",
           "artikel": "1073600",
           "tag": "2026-12-10"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Blood-C",
+          "artikel": "1082461",
+          "tag": "2026-12-08"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Hanasaku Iroha: Home Sweet Home",
+          "artikel": "1082461",
+          "tag": "2026-12-08"
         }
       ],
-      "faelleGekappt": 59
+      "faelleGekappt": 55
     }
   ]
 }

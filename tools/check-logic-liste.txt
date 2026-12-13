@@ -1119,3 +1119,4 @@ pipeline/check-ausserhalb-umfang.ts
 pipeline/check-nein-nach-start-bestand-regel.ts
 pipeline/check-folgenbereich-meldung.ts
 pipeline/check-netflix-fremde-genutzt.ts
+pipeline/check-folge-heute-einheitlich.ts

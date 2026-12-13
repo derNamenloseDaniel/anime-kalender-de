@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-13T22:13:33.395Z",
+ "erzeugtAm": "2026-12-13T23:16:04.056Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1037,
-   "gesamt": 1068,
-   "offen": 31,
+   "gemeldet": 1036,
+   "gesamt": 1069,
+   "offen": 33,
    "ohneSeite": 6,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
@@ -22,23 +22,18 @@
      "url": "https://www.amazon.de/gp/video/detail/B09FRLPFK4",
      "titel": "Do, Re & Mi",
      "hinweis": "Staffeln unklar: TMDB zählt 23 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-09 ist 34 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-09 ist 35 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CWZF962L",
      "titel": "King Julien (All Hail King Julien)",
      "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 32 Tage alt — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
-     "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)",
-     "erneut": "Folgenzahl fehlt: bitte alle Folgen melden, damit die Pille „N Fg.“ zeigt"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 33 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
      "titel": "2.5 Dimensional Seduction (2.5-jigen no Ririsa 2nd Season)",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 95 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 96 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0H7YCRTJN",
@@ -49,6 +44,11 @@
      "url": "https://www.amazon.de/gp/video/detail/B0GDGLLYLS",
      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 4 (That Time I Got Reincarnated as a Slime Season 4)",
      "erneut": "Synchro läuft noch: am 2026-09-17 deutsch bis Folge 19 — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HJ82WR5Z",
+     "titel": "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3 (As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3)",
+     "erneut": "Folgenzahl fehlt: bitte alle Folgen melden, damit die Pille „N Fg.“ zeigt"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
@@ -63,12 +63,12 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/amzn1.dv.gti.234d22cb-bca3-4855-b0f7-04a79eecdbcd?tag=justat1218-21&token=491B3E20E8D6C755745FD7E34BCE779F25003CB2",
      "titel": "Nukitashi: Welcome to Love Island! (Nukitashi THE ANIMATION)",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-15, zuletzt 2026-11-12) ist 31 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-15, zuletzt 2026-11-12) ist 32 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CM3H8VQS",
      "titel": "Captain Tsubasa: Staffel 2 - Die Junioren (Captain Tsubasa: Junior Youth Arc)",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-15 ist 28 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-15 ist 29 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJRZY5ND",
@@ -83,7 +83,12 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHP5RVPL",
      "titel": "Beyblade Burst",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 ist 50 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-24 ist 51 Tage alt — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0GPD4GNLL",
+     "titel": "My First Girlfriend Is a Gal",
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-16 ist 28 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVBLNC3X",
@@ -108,7 +113,7 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHMH8ZJS",
      "titel": "Strike Witches 2",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-31 ist 43 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-31 ist 44 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
@@ -120,25 +125,30 @@
      "erneut": "Zuordnung: Der Beleg nennt Folgen bis 25, unser Titel hat 24 — bitte die Folgen hier melden, damit ihre Titel zeigen, welche Folge wohin gehört"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0DF3BVTVB",
+     "titel": "Pretty Cure (Precure)",
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-16 ist 28 Tage alt — bitte erneut melden"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0GYDLTDD8",
      "titel": "Cardcaptor Sakura",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 95 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-09 ist 96 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJYMLW6W",
      "titel": "Fushigi Yûgi New OVA: The Mysterious Play (Mysterious Play OVA 2)",
-     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-19, zuletzt 2026-11-09) ist 34 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ (zuerst 2026-09-19, zuletzt 2026-11-09) ist 35 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0F3GCF61R",
      "titel": "Future Boy Conan",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 ist 61 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 ist 62 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D7NMNK24",
      "titel": "Madagascar – Die kleine Wildnis (Madagascar: A Little Wild)",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 32 Tage alt — bitte erneut melden"
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-11-11 ist 33 Tage alt — bitte erneut melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",

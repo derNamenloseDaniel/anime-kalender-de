@@ -25,14 +25,14 @@ export interface AnkuendigungsVorschlag {
   veroeffentlicht: string
 }
 
-/** Anbieter mit Nein-Belegen aus der Erweiterung oder dem Abruf; Disc, TV und Kino tragen kein Nein, das hier neu zu messen wäre. */
-const ANBIETER = new Set(['primevideo', 'netflix', 'disneyplus', 'crunchyroll', 'adn'])
-
-/** Die Anlässe aus den Vorschlägen, je Titel und Anbieter einer je Artikel. */
+/**
+ * Die Anlässe aus den Vorschlägen, je Titel und Anbieter einer je Artikel. Kein Filter nach Anbieter: ein Anlass wirkt nur dort,
+ * wo derselbe Titel beim selben Anbieter ein Nein trägt, und ein Anbieter ohne Namen im Zitat oder Artikeltitel ist nie gebunden.
+ */
 export function ankuendigungsAnlaesse(vorschlaege: AnkuendigungsVorschlag[], katalog: KatalogTitel[]): NeinAnlass[] {
   const raus = new Map<string, NeinAnlass>()
   for (const v of vorschlaege) {
-    if (!String(v.sprache ?? '').startsWith('deutsch') || v.unsicher || !v.plattform || !ANBIETER.has(v.plattform)) continue
+    if (!String(v.sprache ?? '').startsWith('deutsch') || v.unsicher || !v.plattform) continue
     if (!nenntSynchro(v.zitat) || !plattformGebunden({ plattform: v.plattform as never, zitat: v.zitat, artikel: v.artikel })) continue
     const t = ordneTitelZu(v.titel, katalog, v.plattform)
     if (typeof t === 'string') continue

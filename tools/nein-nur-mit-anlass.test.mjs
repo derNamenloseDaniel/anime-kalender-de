@@ -100,12 +100,17 @@ versuch('Netflix und Disney+', () => {
   const cr = neinWiedervorlage([nein(9, 'crunchyroll', '2026-11-15')], [], JETZT)
   pruefe(cr.length === 1 && cr[0].grund === 'frist' && !cr[0].vorStichtag, 'Crunchyroll (ohne Erweiterung, Abruf misst selbst): Frist wie bisher', cr)
   pruefe(/ist 28 Tage alt/.test(satz(cr, 'crunchyroll', 9) ?? ''), 'Crunchyroll-Satz unverändert', satz(cr, 'crunchyroll', 9))
+  /* Die Frist zählt ab der jüngsten Messung, Grenze genau 28 Tage (Mutanten in `tools/mutationen/nein-nachmessung.json`). */
+  const crNach = (jetzt) => neinWiedervorlage([nein(9, 'crunchyroll', '2026-09-01', { nachgemessenAm: '2026-11-15' })], [], jetzt).length
+  pruefe(crNach(JETZT) === 1 && crNach(new Date('2026-12-12T12:00:00Z')) === 0, 'Frist ab Nachmessung: 28 Tage fällig, 27 nicht')
+  pruefe(neinWiedervorlage([nein(9, 'crunchyroll', '2026-09-01', { nachgemessenAm: '2026-12-01' })], [], JETZT).length === 0, 'junge Nachmessung hält ein altes Messdatum zurück')
 })
 
 versuch('Version im Beleg', () => {
   pruefe(neinWiedervorlage([nein(10, 'primevideo', '2026-10-24', { version: '4.32.1' })], [], JETZT).length === 0, 'Version 4.32.1 am Tag des Fixes: nach dem Stichtag')
   pruefe(neinWiedervorlage([nein(10, 'primevideo', '2026-10-30', { version: '4.31.17' })], [], JETZT).length === 1, 'Version 4.31.17 nach dem Tag: vor dem Stichtag')
   pruefe(neinWiedervorlage([nein(10, 'primevideo', '2026-11-10', { version: '4.32.10' })], [], JETZT).length === 0, '4.32.10 ist neuer als 4.32.1 (Zahl, nicht Text)')
+  pruefe(neinWiedervorlage([nein(10, 'primevideo', '2026-11-10', { version: '4.4.0' })], [], JETZT).length === 1, '4.4.0 ist älter als 4.32.1 (als Text wäre es neuer)')
 })
 
 versuch('Anlässe', () => {
@@ -124,6 +129,8 @@ versuch('Anlässe', () => {
   pruefe(nachgemessen.length === 0, 'Nachmessung nach der Ankündigung hat sie beantwortet', nachgemessen)
   const fremd = neinWiedervorlage([nein(12, 'primevideo', '2026-11-15')], [], JETZT, [{ ...anlass('2026-12-01')[0], platform: 'netflix' }])
   pruefe(fremd.length === 0, 'Ankündigung eines anderen Anbieters zählt nicht', fremd)
+  const beides = neinWiedervorlage([nein(12, 'primevideo', '2026-11-15')], [termin(12, 'primevideo', '2026-12-05')], JETZT, anlass('2026-12-01'))
+  pruefe(beides[0]?.grund === 'kachel', 'Kachel und Ankündigung: die Kachel (erschienen) geht vor', beides)
   const vorStichtag = neinWiedervorlage([nein(13, 'primevideo', '2026-09-01')], [], JETZT, [{ ...anlass('2026-12-01')[0], titleId: 13 }])
   pruefe(vorStichtag[0]?.grund === 'ankuendigung', 'Anlass schlägt Alter auch vor dem Stichtag', vorStichtag)
 })
@@ -157,7 +164,8 @@ versuch('Ankündigungen aus der Anime2You-Auswertung', () => {
   pruefe(ankuendigungsAnlaesse([v({ titel: 'Doppelt', zitat: '»Doppelt« mit deutscher Synchronisation bei Prime Video.' })], katalog).length === 0, 'mehrdeutiger Titel: kein Anlass')
   pruefe(ankuendigungsAnlaesse([v({ zitat: '»Beispielserie« mit deutscher Synchronisation bei Netflix und Prime Video.', artikel: 'Beispielserie bei Netflix und Prime Video' })], katalog).length === 0, 'Plattform nicht an die Synchro gebunden: kein Anlass')
   pruefe(ankuendigungsAnlaesse([v({ unsicher: 'nur vermutet' })], katalog).length === 0, 'unsicher gekennzeichnet: kein Anlass')
-  pruefe(ankuendigungsAnlaesse([v({ plattform: 'disc' })], katalog).length === 0, 'Disc ist kein Anbieter mit Nein-Beleg: kein Anlass')
+  pruefe(ankuendigungsAnlaesse([v({ plattform: 'disc' })], katalog).length === 0, 'Disc ist nicht an die Synchro-Aussage gebunden: kein Anlass')
+  pruefe(ankuendigungsAnlaesse([v({ plattform: null })], katalog).length === 0, 'ohne Anbieter: kein Anlass')
 })
 
 versuch('Bausteine einzeln', () => {

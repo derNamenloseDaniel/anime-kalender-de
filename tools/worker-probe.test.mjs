@@ -144,12 +144,12 @@ try {
   {
     // Nach dem letzten Versuch wird nicht mehr gewartet (sonst hängt die rote Probe sinnlos).
     const rot = attrappe({ sonst: { '/assets/neu.js': { status: 404 } } })
-    const t0 = Date.now()
+    const t0 = Date.now() // uhr-echt: misst die Pause der Wiederholung
     await mitWiederholung(rot.holen, beide, 1, 400)
-    assert.ok(Date.now() - t0 < 300, 'ein Versuch: keine Pause danach')
-    const t1 = Date.now()
+    assert.ok(Date.now() - t0 < 300, 'ein Versuch: keine Pause danach') // uhr-echt: misst die Pause der Wiederholung
+    const t1 = Date.now() // uhr-echt: misst die Pause der Wiederholung
     await mitWiederholung(rot.holen, beide, 2, 400)
-    assert.ok(Date.now() - t1 >= 380, 'zwischen zwei Versuchen wird gewartet')
+    assert.ok(Date.now() - t1 >= 380, 'zwischen zwei Versuchen wird gewartet') // uhr-echt: misst die Pause der Wiederholung
   }
 } finally {
   console.log = logAlt

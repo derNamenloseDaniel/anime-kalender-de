@@ -6,7 +6,7 @@
  * Der Hash stammt aus `origin/main` vor der Zerlegung (nicht aus dem Umbau selbst); jede Änderung der sichtbaren Liste ändert ihn.
  */
 const { createHash } = require('node:crypto')
-const GOLDEN = 'a9cf161284ec59d06e5058e34c833fa86e2bf0a1b49b8a470a7c59e2016b2520'
+const GOLDEN = 'fe050c1c466c1b16e3d7c1de6b9fcfdb0209c696cf6fe49696e37c8064f842c9' // 13.12.2026: Zurückgestellte stehen nicht mehr als Zeilen da (vorher a9cf1612…); ohne Zurückgestellte im Speicher war die Ausgabe vor und nach der Änderung gleich (25de3199…)
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
 const quelle = readFileSync(`${__dirname}/disney.js`, 'utf8')
@@ -77,7 +77,7 @@ async function lauf(name, f, ziel, zweimal) {
     briefkastenHolen: async () => log.push('briefkastenHolen'),
     zeigeUebersicht: () => log.push('zeigeUebersicht'),
   })
-  const start = `let dialog = null\nlet zeigeErledigte = false\nlet briefkasten = new Map(${JSON.stringify(f.briefkasten.map(([n, v]) => [`https://www.disneyplus.com/browse/entity-${n}`, v]))})\n${zurueckBisZeile}\n${region}\n`
+  const start = `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\nlet briefkasten = new Map(${JSON.stringify(f.briefkasten.map(([n, v]) => [`https://www.disneyplus.com/browse/entity-${n}`, v]))})\n${zurueckBisZeile}\n${region}\n`
   vm.runInContext(start, ctx)
   const nimmDialog = () => vm.runInContext('dialog', ctx)
   const bericht = []

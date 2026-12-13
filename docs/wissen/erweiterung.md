@@ -2945,3 +2945,7 @@ Daniel, 13.12.2026 (4.32.268): „warum wird durchgang fertig bei amazon anders 
 - **Gruppen** als `<details>`: „selbst prüfen“ und „übersprungen“ offen bis 12 Einträge, „zurückgestellt“ und „gemeldet“ zu. Titel sind Links (nur `https:`), Prime trennt Titel, Grund und Adresse aus der Handliste (`akPrimeHandEintrag`, am ersten „ – “).
 - **Schließen:** × merkt den Bericht im `sessionStorage` (`ak-durchgang-ende-zu`, Schlüssel = Text des Berichts); derselbe Bericht bleibt im Tab zu, ein neuer erscheint wieder. Gleicher Inhalt wird nicht neu gebaut (sonst klappten Gruppen bei jedem Takt zu).
 - **Tests:** `durchgang-ende.test.cjs` (Aufbau, Farbregel je Fall, Platz, Schließen), `durchgang-ende-plattformen.test.cjs` (jede Plattform ruft den gemeinsamen Kasten). Hilfs-DOM ohne jsdom: `test-mini-dom.cjs`.
+
+## Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)
+
+Daniel nach einem Durchgang (Undead Unluck): roter Kasten trotz regulärem Ende, und „Children of the Sea zurückgestellt bis 20.12.“ stand als Zeile in der Liste. `akDisneyEndeRot` (`disney-durchgang.js`): rot nur bei Störung (keine Antwort, Meldung kam nicht an, Zeitablauf); „nicht verfügbar (Startseite)“ ist eine Auskunft. `akDisneyListe`: Zurückgestellte sind keine Zeilen, der Knopf „N zurückgestellt zeigen“ tauscht die Liste gegen sie (wie Netflix). Prime und ADN kennen keine Zurückgestellten (Prime: Wiedervorlage bleibt offen, andere Sache). Tests `disney-ende-farbe`, `disney-liste-zurueck`.

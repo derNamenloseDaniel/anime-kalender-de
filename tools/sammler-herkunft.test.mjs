@@ -330,7 +330,7 @@ const bau = (cwd, mitProposals = false) => () => {
   assert.deepEqual(paar('da.json'), { alt: { x: 1 }, neu: { x: 1 } }, 'Datei in beiden Ständen gelesen')
   assert.deepEqual(paar('fehlt.json'), { alt: null, neu: null }, 'Datei fehlt in der Basis und in HEAD: null statt Wurf')
   if (process.platform !== 'win32') {
-    const echtes = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()
+    const echtes = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8', timeout: 30000 }).trim()
     const attrappe = path.join(wurzel, 'attrappe-bin')
     fs.mkdirSync(attrappe)
     fs.writeFileSync(path.join(attrappe, 'git'), `#!/bin/sh\nif [ "$LC_ALL" != "C" ]; then echo "fatal: Pfad 'fehlt.json' existiert nicht in 'HEAD'" >&2; exit 128; fi\nexec "${echtes}" "$@"\n`, { mode: 0o755 })

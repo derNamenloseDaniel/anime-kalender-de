@@ -66,7 +66,7 @@ const BIS_30 = new Date(T0.getTime() + 30 * 60_000).toISOString()
 
 // echtesGit zwingt Git auf LC_ALL=C: eine Attrappe `git` antwortet auf Deutsch, solange LC_ALL nicht C ist (so ist es ohne Locale-Paket prüfbar).
 if (process.platform !== 'win32') {
-  const echtes = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()
+  const echtes = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8', timeout: 30000 }).trim()
   const bin = mkdtempSync(join(tmpdir(), 'auftrag-res-bin-'))
   writeFileSync(join(bin, 'git'), `#!/bin/sh\nif [ "$LC_ALL" != "C" ] || [ -n "$LANGUAGE" ]; then echo "fatal: kein Git-Repository" >&2; exit 128; fi\nexec "${echtes}" "$@"\n`, { mode: 0o755 })
   const pfad = process.env.PATH

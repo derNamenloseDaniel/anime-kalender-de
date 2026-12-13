@@ -380,11 +380,16 @@ function ketteFehltFall(welt, z, pr) {
   return { art: 'ja', grund: u.grund, zeile: `${wo}: neu angestoßen` }
 }
 
-/** update-branch-Nachzug eines PR hinter zug; jeder Versuch belegt den einen Platz je Lauf (auch abgewiesen oder unklar, wie bisher). */
+/**
+ * update-branch-Nachzug eines PR hinter zug; true (Platz belegt) nur bei `ERLEDIGT` von `nachzugFall`: wirklich nachgezogen, Fehler beim Nachziehen
+ * (Riegel) oder Trockenlauf. Weist GitHub den update-branch ab (`{ grund }`, z. B. HTTP 422), wurde nichts nachgezogen, der Platz bleibt frei
+ * für den nächsten Kandidaten (N-309; am 12.12.2026 blockierte so #6528 in 2 von 6 Läufen alle übrigen).
+ */
 function updateNachzug(welt, e, z) {
   const fall = nachzugFall(welt, e.pr, z)
-  if (fall.erledigt !== true) welt.zeile(`ÜBERSPRUNGEN #${e.pr.nummer}: ${e.grund}; ${fall.grund}`)
-  return true
+  if (fall.erledigt === true) return true
+  welt.zeile(`ÜBERSPRUNGEN #${e.pr.nummer}: ${e.grund}; ${fall.grund}`)
+  return false
 }
 
 /**

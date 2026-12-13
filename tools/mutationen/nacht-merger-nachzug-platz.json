@@ -1,0 +1,7 @@
+[
+  {"name": "Kontrolle unmutiert", "aenderungen": []},
+  {"name": "updateNachzug: abgewiesener Nachzug belegt den Platz wieder (alter Fehler, Zeile 392)", "aenderungen": [{"datei": "tools/nacht-merger.mjs", "suche": "  return false", "ersetze": "  return true", "zeile": 392}], "tests": ["node tools/nacht-merger-konflikt.test.mjs"]},
+  {"name": "updateNachzug: echter Nachzug belegt den Platz nicht (Zeile 390)", "aenderungen": [{"datei": "tools/nacht-merger.mjs", "suche": "if (fall.erledigt === true) return true", "ersetze": "if (fall.erledigt === true) return false", "zeile": 390}], "tests": ["node tools/nacht-merger-konflikt.test.mjs"]},
+  {"name": "nachzugFall: Fehler beim Nachziehen gilt als abgewiesen und belegt den Platz nicht (Zeile 105)", "aenderungen": [{"datei": "tools/nacht-merger.mjs", "suche": "    return ERLEDIGT", "ersetze": "    return { grund: 'x' }", "zeile": 105}], "tests": ["node tools/nacht-merger-konflikt.test.mjs"]},
+  {"name": "nachzugFall: null (abgewiesen) gilt nicht mehr als Abweisung (Zeile 107)", "aenderungen": [{"datei": "tools/nacht-merger.mjs", "suche": "if (neu === null) return", "ersetze": "if (neu === undefined) return", "zeile": 107}], "tests": ["node tools/nacht-merger-konflikt.test.mjs"]}
+]

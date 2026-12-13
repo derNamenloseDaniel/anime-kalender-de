@@ -910,9 +910,11 @@ const haltText = (w) => (hatRef(w, 'refs/heads/zug-halt') ? w.gitOrigin(['log', 
 }
 {
   const { w, kopf } = weltMitTestdatei()
-  const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: kopf, attempt: 2 } }, log: { 9: TYPEN_ROT } })
+  const abrufe = []
+  const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: kopf, attempt: 2 } }, log: { 9: TYPEN_ROT }, abrufe })
   const c = ctx(w, gh)
   const exit = urteil(c, 'zug-fahrt', '9')
+  pruefe('… gelesen wird der rote Versuch davor (Versuch 1), nicht der grüne', abrufe.filter((a) => a.includes('--log-failed')).join('|') === 'run view 9 --attempt 1 --log-failed', abrufe)
   pruefe('Wiederholung grün → Ausreißer-Zeile mit Job und Datei, kein Halt, die Fahrt fährt normal weiter (Dry-Run)', exit === 0 && !hatRef(w, 'refs/heads/zug-halt') && schreib.length === 1 && /\nAusreißer: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)/.test(schreib[0]) && /Schritt ff-pruefen.*Dry-Run ok/s.test(schreib[0]), schreib)
 }
 {

@@ -315,7 +315,7 @@ function wurzelPaar() {
   }
   const gruen = fahre()
   assert.equal(gruen.status, 0, gruen.stdout + gruen.stderr)
-  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 19\/19 verwiesen; Kern \d+ Zeichen$/m)
+  assert.match(gruen.stdout, /^Erhalt: Sätze 354\/356 \(2 Ausnahmen, 120 kurz\), K 0\/0, Lehre 1\/1, Pfade 24\/24; Blätter 20\/20 verwiesen; Kern \d+ Zeichen$/m)
   const fragen = fahre((w) => rmSync(join(w, '.claude/baum/dirigent/fragen.md')))
   assert.equal(fragen.status, 1, 'Blatt fragen gelöscht')
   assert.match(fragen.stdout, /^Verweis ohne Blatt: \.claude\/baum\/dirigent\/fragen\.md$/m)

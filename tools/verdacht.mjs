@@ -343,7 +343,7 @@ export function verdachtHinweis(v) {
   if (v.neinFrist) {
     const { messAm, alterTage, grund, kachelAm, anlass, vorStichtag, zuletztAm, zuletztTage } = v.neinFrist
     if (grund === 'kachel') return `Wiedervorlage: Unser Beleg vom ${messAm} sagt „nein“, seit ${kachelAm} nennt der Kalender hier einen Termin — bitte erneut melden`
-    const nein = zuletztAm ? `„nein“ (zuerst ${messAm}, zuletzt ${zuletztAm})` : `„nein“ vom ${zuletztAm ?? messAm}`
+    const nein = zuletztAm ? `„nein“ (zuerst ${messAm}, zuletzt ${zuletztAm})` : `„nein“ vom ${messAm}`
     if (grund === 'ankuendigung') return `Wiedervorlage: ${anlass.quelle} kündigt am ${anlass.am} deutschen Ton an (unser ${nein}) — bitte erneut melden`
     /* Ein Alter allein ist kein Grund mehr (13.12.2026), nur ein Nein aus der Zeit vor der verlässlichen Version kommt einmal zurück. */
     if (vorStichtag) return `Wiedervorlage: Das ${nein} stammt aus der Zeit vor Version ${vorStichtag.version}, bitte einmal nachmessen`

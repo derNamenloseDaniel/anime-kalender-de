@@ -3,8 +3,8 @@
 import { kennzahlText, kugelFarbe, naechsteAufgabe } from './ziele-ordner'
 import type { ZielPlan } from './ziele-ordner'
 
-// Standard: alles zu, nur „Jetzt“ und „Kalender heute“ offen; ein Eintrag in der Liste kehrt den Standard um.
-const STANDARD_OFFEN = ['jetzt', 'kalender']
+// Standard: alles zu, nur „Jetzt“, „Berichte“ und „Kalender heute“ offen; ein Eintrag in der Liste kehrt den Standard um.
+const STANDARD_OFFEN = ['jetzt', 'berichte', 'kalender']
 
 export const bereichsKennung = (id: string): string => `bereich:${id}`
 

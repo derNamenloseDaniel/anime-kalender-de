@@ -42,6 +42,8 @@ declare module 'claude-code' {
       zieleV2: ZielPlan[]
       // „Kalender heute“: Zeilen des Berliner Tages aus woche.json bzw. events.json.
       kalender: { datum: string; zeilen: { zeit: string | null; geschaetzt: boolean; name: string; anbieter: string; folgen: string }[] }
+      // „Berichte“: Dateien aus berichte/zum-lesen, Neuestes zuerst (berichte.ts).
+      berichte: { titel: string; pfad: string }[]
     }
   }
 }

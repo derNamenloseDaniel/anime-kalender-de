@@ -123,6 +123,7 @@ const textBeleg = ['Früher `gammaDrei` und `alphaEinsBis` (a1b2c3d).', 'Früher
 const warnungen = []
 assert.equal(z(veraltet(textBeleg, new Set(), echt, (w) => warnungen.push(`${w.zeile}:${w.name}`))), '1:alphaEinsBis 2:gammaDrei', 'je Name geurteilt: a1b2c3d trägt gammaDrei, nicht alphaEinsBis; b2c3d4e1 trägt nichts')
 assert.deepEqual(warnungen, ['3:gammaDrei'], 'nicht prüfbar: Warnung statt Fehler')
+assert.equal(z(veraltet(textBeleg, new Set(), echt)), '1:alphaEinsBis 2:gammaDrei', 'ohne warn-Hörer wirft ein nicht prüfbarer Beleg nicht')
 // gitPruefer mit Attrappe: Exit-Codes von cat-file (Commit da?) und log -S (berührt?) und flacher Klon.
 const aufrufe = []
 const gitAttrappe = (flach, vorhanden, beruehrt) => (_w, args) => {
@@ -266,6 +267,7 @@ try {
   const echtLauf = lauf(beleg, '--bericht')
   assert.equal(echtLauf.status, 0, echtLauf.stderr)
   const echtZeilen = echtLauf.stdout.split('\n')
+  assert.ok(echtZeilen.some((l) => l.includes('(1 verschiedene Namen geprüft')), `die Namen zählen mit dem Beleg-Urteil, nicht nach der Form (${echtLauf.stdout})`)
   assert.deepEqual(echtZeilen.filter((l) => l.startsWith('  docs')), ['  docs/wissen/b.md:2 veraltet (gammaDrei)', '  docs/wissen/b.md:3 veraltet (gammaDrei)'], `nur falscher und erfundener Beleg bleiben Fund (${echtLauf.stdout})`)
   assert.ok(!echtLauf.stdout.includes('WARNUNG'), 'voller Klon: keine Warnung')
   // Flacher Klon: `.git/shallow` macht das Repo flach; ein fehlender Commit ist dann nicht prüfbar (Warnung), kein Fund. Ein vorhandener Commit wird weiter geprüft.
@@ -299,6 +301,7 @@ try {
   fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', nichtGelistetA: 'x', nichtGelistetB: '' })
   const ohneQuelle = lauf(fremdWurzel)
   assert.equal(ohneQuelle.status, 1, 'Eintrag ohne brauchbare Quelle: rot')
+  assert.ok(ohneQuelle.stderr.includes('2 Einträge falsch'), ohneQuelle.stderr)
   assert.ok(ohneQuelle.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: nichtGelistetA: Quelle fehlt'), ohneQuelle.stdout)
   assert.ok(ohneQuelle.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: nichtGelistetB: Quelle fehlt'), ohneQuelle.stdout)
   fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', imCodeA: 'AniList-API', imCodeB: 'ADN' })
@@ -311,6 +314,9 @@ try {
   assert.ok(ungenannt.stdout.includes('⚠ WARNUNG tools/wissen-bezeichner-fremd.json: altEins: keine Doku nennt ihn mehr') && ungenannt.stdout.includes('altZwei: keine Doku nennt ihn mehr'), ungenannt.stdout)
   writeFileSync(fremdDatei, '{ "namen": [] }\n')
   assert.throws(() => leseFremd(fremdWurzel), /kein Objekt/, 'eine Feldliste statt Name → Quelle wird abgewiesen')
+  writeFileSync(fremdDatei, '{ "namen": "text" }\n')
+  assert.throws(() => leseFremd(fremdWurzel), /kein Objekt/, 'ein Text statt Name → Quelle wird abgewiesen')
+  writeFileSync(fremdDatei, '{ "namen": ["fremdEins"] }\n')
   writeFileSync(fremdDatei, '{ "namen": ["fremdEins"] }\n')
   assert.notEqual(lauf(fremdWurzel).status, 0, 'kaputte Liste ist kein Grün')
   rmSync(fremdDatei)

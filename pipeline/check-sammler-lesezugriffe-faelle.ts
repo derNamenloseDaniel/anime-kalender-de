@@ -74,6 +74,7 @@ pruefe('Segmente einzeln mit resolve und process.cwd()', art(`readJson(resolve(p
 pruefe('Segmente ab cwd: join(data, Datei)', art(`readFileSync(join('data', 'a.json'))`) === 'data/a.json:lesen')
 pruefe('Segmente mit deklarierter Kulisse zählen nicht', art(`${KULISSE}readFileSync(join(kulisse, 'data', 'a.json'))`) === '')
 pruefe('Segmente mit unbestimmbarer Wurzel: „?“', art(`readFileSync(join(optionen.wurzel, 'data', 'a.json'))`) === 'data/a.json:?')
+pruefe('Segmente public, data, Datei (gebauter Stand) zählen nicht, mit anderem Segment davor schon', art(`readFileSync(join(ROOT, 'public', 'data', 'a.json'))`) === '' && art(`readFileSync(join(ROOT, 'src', 'data', 'a.json'))`) === 'data/a.json:lesen' && art(`readFileSync(join(ROOT, 'public', 'data', 'a.json'))\nreadFileSync(join(ROOT, 'data', 'b.json'))`) === 'data/b.json:lesen')
 pruefe('Segmente nur als Datei ohne data davor zählen nicht', art(`readFileSync(join(ROOT, 'public', 'a.json'))`) === '')
 pruefe('Vorlagentext mit ROOT', art('readFileSync(`${ROOT}/data/a.json`)') === 'data/a.json:lesen')
 pruefe('Vorlagentext mit deklarierter Kulisse zählt nicht', art(`${KULISSE}readFileSync(\`\${kulisse}/data/a.json\`)`) === '')

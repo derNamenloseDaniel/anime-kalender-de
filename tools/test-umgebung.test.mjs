@@ -41,6 +41,11 @@ try {
   // Explizites `pfad`, kein Zusatz, doppelter Node-Ordner und leere Einträge
   const e2 = ohneGh({}, { umgebung: { PATH: 'egal' }, pfad: [node, '', andere].join(path.delimiter) })
   assert.deepEqual(teile(e2), [node, andere], 'Node-Ordner nicht doppelt, leerer Eintrag fällt weg')
+  // Ohne Argumente: Umgebung des laufenden Prozesses, Node-Ordner vorn, kein gh-Ordner mehr
+  const echt = ohneGh()
+  const echtTeile = (echt.PATH ?? echt.Path).split(path.delimiter)
+  assert.equal(echtTeile[0], node, 'ohne Argumente: Node-Ordner vorn')
+  assert.equal(echtTeile.slice(1).some(hatGh), false, 'ohne Argumente: kein Ordner mit gh')
   // Ohne PATH in der Umgebung: nur der Node-Ordner
   assert.equal(ohneGh({}, { umgebung: {} }).PATH, node, 'ohne PATH: nur Node-Ordner')
   // Windows-Schreibweise `Path` wird weitergeführt statt zweiten Schlüssel anzulegen

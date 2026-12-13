@@ -1,6 +1,6 @@
 ---
 name: sauberer-code
-description: Prüfliste für Struktur und Umfang beim Schreiben oder Ändern von Code in einem beliebigen Repo — vor größeren Ergänzungen, beim Anfassen sehr großer Dateien/Funktionen und vor dem Commit. Auch nutzen, wenn der Nutzer nach Clean Code, Refactoring oder "zu großer/komplexer Code" fragt.
+description: "Vor größeren Ergänzungen, beim Anfassen sehr großer Dateien oder Funktionen und vor dem Commit; auch bei Fragen zu Clean Code, Refactoring, zu komplexem Code: Prüfliste Struktur und Umfang."
 ---
 
 # Sauberer Code — Prüfliste

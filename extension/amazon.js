@@ -2840,28 +2840,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     box.checked = angehakt !== false
     box.dataset.kennung = kennung ?? ''
     zeile.append(box, document.createTextNode(' ' + (kennung ? `${beschriftung} (${kennung})` : beschriftung)))
-    /*
-      **Der Sprung sitzt an der Zeile, nicht als eigener Knopf darunter.**
-
-      Vorher stand unter der Auswahl noch „Zum Anime springen (B0BYY9NN5D)" und
-      „Stattdessen: Kauf/Abo · … (B0B8TN9LSJ)" — dieselben zwei Kennungen ein
-      zweites Mal.
-    */
-    if (kennung) {
-      const sprung = document.createElement('a')
-      sprung.className = 'ak-such-sprung'
-      sprung.href = `https://www.amazon.de/gp/video/detail/${kennung}`
-      /* Als Knopf, nicht als Zeichen — ein ↗ am Zeilenende übersieht man. */
-      sprung.textContent = 'öffnen'
-      sprung.title = `${kennung} öffnen`
-      sprung.addEventListener('click', (e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        if (typeof beimSprung === 'function') beimSprung(kennung)
-        location.href = sprung.href
-      })
-      zeile.appendChild(sprung)
-    }
     if (kennung) {
       zeile.addEventListener('mouseenter', () => {
         const karte = karteZu(kennung)

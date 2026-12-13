@@ -73,3 +73,8 @@ export function gegenZug(neu, liste, bekanntZug, heute) {
   })
   return { neu: neuRest, liste: listeRest, abgezogen: neu.length - neuRest.length + (liste.length - listeRest.length) }
 }
+
+/** Heutiges Datum in Berliner Ortszeit als „YYYY-MM-DD“ (wie `todayIso()` in `shared/time.ts`; dieses Skript läuft ohne tsx). */
+export function heuteBerlin(jetzt) {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(jetzt)
+}

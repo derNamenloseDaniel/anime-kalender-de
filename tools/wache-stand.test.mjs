@@ -137,7 +137,7 @@ console.log(antw[a])
   assert.match(ohneListe, /Daten-Detektiv \(weiche Regeln\): 3 neue Schlüssel, Bekannt-Liste: 7 Mängel\n/)
 
   // Grenze Ablauf = heute: auf zug erneuert (nicht abgelaufen), also kein Mangel mehr; mit Zeitanteil im Vergleich wäre er einer.
-  const heute = new Date().toISOString().slice(0, 10) // uhr-echt: das Hauptskript rechnet mit der echten Uhr, die Fixture muss zu ihr passen
+  const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date()) // uhr-echt: das Hauptskript rechnet mit der echten Uhr, die Fixture muss zu ihr passen
   const gitHeute = join(dir, 'git-heute.mjs')
   const listeHeute = { 'DD-02': { grenze: { grund: 'g', geprueft: '2026-12-01', ablauf: heute }, gestern: { grund: 'g', geprueft: '2026-12-01', ablauf: '2000-01-01' } } }
   writeFileSync(gitHeute, `const a = process.argv.slice(2).join(' ')\nconsole.log(a.startsWith('show ') ? ${JSON.stringify(JSON.stringify(listeHeute))} : 'x')\n`)

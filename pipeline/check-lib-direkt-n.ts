@@ -174,6 +174,7 @@ const ergebnisse = ergebnisseZu(
   new Katalog(katalogTitel),
   titelKarte,
   bestandReleases,
+  [],
 )
 assert.deepEqual(ergebnisse.map((e) => e.titel), ['Alpha Hero', 'Zzz Unbekannt', 'Beta Quest', 'Gamma Tale'], 'ergebnisseZu: eine Zeile je Aussage in der Reihenfolge der Eingabe')
 assert.deepEqual(
@@ -203,7 +204,7 @@ assert.deepEqual(
 )
 assert.deepEqual(ergebnisse[3]!.bestand, { status: 'neu', hatSynchroBelege: true }, 'ergebnisseZu: ohne Release des Titels ist der Start neu und trägt kein `release`')
 assert.equal(ergebnisse[3]!.zitat, '»Gamma Tale«', 'ergebnisseZu: die Felder der Aussage bleiben erhalten')
-assert.deepEqual(ergebnisseZu([], new Katalog(katalogTitel), titelKarte, bestandReleases), [], 'ergebnisseZu: keine Aussagen, keine Ergebnisse')
+assert.deepEqual(ergebnisseZu([], new Katalog(katalogTitel), titelKarte, bestandReleases, []), [], 'ergebnisseZu: keine Aussagen, keine Ergebnisse')
 
 // ---------------------------------------------------------------------------------------------------------
 // releasesLaden: die Releases aus dem Bestand der Wurzel, ohne Datei eine leere Liste

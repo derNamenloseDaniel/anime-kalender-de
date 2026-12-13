@@ -33,9 +33,10 @@ import { ladeBasis } from './pr-basis.mjs'
 import { DATUM, VERGANGEN, pruefDateien, saetze } from './wissen-namen.mjs'
 
 export const GRENZE_PFAD = 'tools/wissen-bezeichner-grenze.json'
+export const FREMD_PFAD = 'tools/wissen-bezeichner-fremd.json'
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 10.12.2026.'
 /** Nie Fundort: Doku, Beispielnamen dieses Wächters, Daten (460 MB, kein Code). */
-export const AUSGENOMMEN = ['docs', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/mutationen/wissen-bezeichner.json']
+export const AUSGENOMMEN = ['docs', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-bezeichner-fremd.json', 'tools/mutationen/wissen-bezeichner.json']
 
 /** Der Name hinter einem Backtick-Inhalt, wenn er eindeutig ein Code-Name ist (camelCase/PascalCase oder `name()`), sonst null. */
 export function bezeichnerVon(s) {
@@ -120,6 +121,32 @@ export function basisFehler(grenze, basis) {
   return `${GRENZE_PFAD}: veraltet ${grenze} > Basis ${basis.veraltet}, die Grenze darf nur sinken.`
 }
 
+/**
+ * Fremde Namen (Felder fremder APIs und Seiten, die Doku beim Auswerten nennt): Name → Quelle. Sie stehen nie im eigenen Code und sind darum kein Fund;
+ * die Liste gilt nur für diese Namen, jeder Eintrag nennt seine Quelle. `fremdFehler` prüft die Liste: ohne Quelle oder mit einem Namen, der im Code steht
+ * (dann ist er eigen und gehört nicht in die Liste), ist sie rot; ein Name, den keine Doku mehr nennt, ist eine Warnung (Eintrag streichen).
+ * `vorhanden`: Wortmenge des Codes; `genannt`: Namen, die die Doku als Kandidat nennt.
+ */
+export function fremdFehler(fremd, vorhanden, genannt) {
+  const fehler = []
+  const warnungen = []
+  for (const [name, quelle] of Object.entries(fremd)) {
+    if (typeof quelle !== 'string' || quelle.trim().length < 3) fehler.push(`${name}: Quelle fehlt`)
+    else if (vorhanden.has(name)) fehler.push(`${name}: steht im Code, ist also kein fremder Name (aus der Liste streichen)`)
+    else if (!genannt.has(name)) warnungen.push(`${name}: keine Doku nennt ihn mehr (aus der Liste streichen)`)
+  }
+  return { fehler, warnungen }
+}
+
+/** Die Liste fremder Namen aus `tools/wissen-bezeichner-fremd.json` (`namen`); ohne Datei leer. */
+export function leseFremd(wurzel) {
+  const datei = join(wurzel, FREMD_PFAD)
+  if (!existsSync(datei)) return {}
+  const j = JSON.parse(readFileSync(datei, 'utf8'))
+  if (!j.namen || typeof j.namen !== 'object' || Array.isArray(j.namen)) throw new Error(`${FREMD_PFAD}: „namen“ ist kein Objekt Name → Quelle`)
+  return j.namen
+}
+
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 
 /**
@@ -189,9 +216,14 @@ function messen(wurzel) {
   const pruefer = gitPruefer(wurzel)
   const namen = [...new Set(dateien.flatMap(({ text }) => kandidaten(text, pruefer).map((k) => k.name)))].sort()
   const vorhanden = imCode(wurzel, repoPfade)
-  const summe = { veraltet: 0, datiert: 0, kandidaten: namen.length }
+  const fremd = leseFremd(wurzel)
+  const f = fremdFehler(fremd, vorhanden, new Set(namen))
+  for (const t of f.fehler) console.log(`FEHLER ${FREMD_PFAD}: ${t}`)
+  for (const t of f.warnungen) console.log(`⚠ WARNUNG ${FREMD_PFAD}: ${t}`)
+  const summe = { veraltet: 0, datiert: 0, kandidaten: namen.length, fremd: Object.keys(fremd).length, fremdFehler: f.fehler.length }
+  const bekannt = new Set([...vorhanden, ...Object.keys(fremd)])
   for (const { d, text } of dateien) {
-    const r = veraltet(text, vorhanden, pruefer, ({ zeile, name }) => console.log(`⚠ WARNUNG ${d}:${zeile} (${name}): Beleg-Commit nicht prüfbar (flacher Klon), der Vermerk gilt vorläufig`))
+    const r = veraltet(text, bekannt, pruefer, ({ zeile, name }) => console.log(`⚠ WARNUNG ${d}:${zeile} (${name}): Beleg-Commit nicht prüfbar (flacher Klon), der Vermerk gilt vorläufig`))
     summe.veraltet += r.veraltet.length
     summe.datiert += r.veraltet.filter((e) => e.datiert).length
     if (r.veraltet.length) console.log(`${d}: veraltet ${r.veraltet.length}`)
@@ -203,8 +235,12 @@ function messen(wurzel) {
 function main() {
   const wurzel = process.env.AK_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
   const summe = messen(wurzel)
-  console.log(`Summe: veraltet ${summe.veraltet}, davon in datierten Abschnitten ${summe.datiert} (${summe.kandidaten} verschiedene Namen geprüft)`)
+  console.log(`Summe: veraltet ${summe.veraltet}, davon in datierten Abschnitten ${summe.datiert} (${summe.kandidaten} verschiedene Namen geprüft, ${summe.fremd} fremde Namen mit Quelle in ${FREMD_PFAD})`)
   if (process.argv.includes('--bericht')) return 0
+  if (summe.fremdFehler) {
+    console.error(`${FREMD_PFAD}: ${summe.fremdFehler} Einträge falsch (siehe FEHLER oben).`)
+    return 1
+  }
   const grenzDatei = join(wurzel, GRENZE_PFAD)
   const grenze = leseGrenze(grenzDatei)
   if (process.argv.includes('--festschreiben')) {

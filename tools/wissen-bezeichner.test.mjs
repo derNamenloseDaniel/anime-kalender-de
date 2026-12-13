@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUSGENOMMEN, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, gitPruefer, hatBeleg, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
+import { AUSGENOMMEN, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
 
 assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
@@ -144,6 +144,13 @@ gemerkt('a1b2c3d', 'fooBar')
 assert.equal(aufrufe.length, 2, 'dasselbe Paar wird einmal gefragt (cat-file, log)')
 console.log('  ✓ Beleg-Commit: existiert und berührt den Namen; erfunden, falscher Commit, flacher Klon')
 
+// Liste fremder Namen (reine Logik): Quelle Pflicht, Name im Code ist eigen, ungenannt warnt.
+const fr = fremdFehler({ fremdEins: 'AniList-API', fremdZwei: 'ADN', ohneA: '', ohneB: '  ', ohneC: 5, imCodeA: 'AniList', imCodeB: 'ADN', altEins: 'AniList', altZwei: 'ADN' }, new Set(['imCodeA', 'imCodeB']), new Set(['fremdEins', 'fremdZwei', 'ohneA', 'ohneB', 'ohneC', 'imCodeA', 'imCodeB']))
+assert.deepEqual(fr.fehler, ['ohneA: Quelle fehlt', 'ohneB: Quelle fehlt', 'ohneC: Quelle fehlt', 'imCodeA: steht im Code, ist also kein fremder Name (aus der Liste streichen)', 'imCodeB: steht im Code, ist also kein fremder Name (aus der Liste streichen)'])
+assert.deepEqual(fr.warnungen, ['altEins: keine Doku nennt ihn mehr (aus der Liste streichen)', 'altZwei: keine Doku nennt ihn mehr (aus der Liste streichen)'])
+assert.deepEqual(fremdFehler({}, new Set(), new Set()), { fehler: [], warnungen: [] })
+console.log('  ✓ Liste fremder Namen: Quelle Pflicht, Name im Code ist eigen, ungenannt warnt')
+
 // Basisbeleg PR 6488: die Zeile aus news-plan.md, die es nach dem Umbau nicht mehr geben darf.
 assert.equal(z(veraltet('Nummer nach `folgeNachTakt`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '1:folgeNachTakt')
 assert.equal(z(veraltet('Nummer nach `folgeAmVerpasstenTermin()`: letzte beobachtete Folge plus Wochen.', woerter('export function folgeAmVerpasstenTermin() {}'))), '', 'der heutige Name ist in Ordnung')
@@ -200,7 +207,7 @@ try {
   assert.ok(zeilen.includes('docs/wissen/z.md: veraltet 2'), bericht.stdout)
   assert.ok(!bericht.stdout.includes('alphaEins)') && !bericht.stdout.includes('betaZwei)'), `Namen im Code: kein Befund (${bericht.stdout})`)
   assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
-  assert.ok(zeilen.includes('Summe: veraltet 7, davon in datierten Abschnitten 4 (7 verschiedene Namen geprüft)'), bericht.stdout)
+  assert.ok(zeilen.includes('Summe: veraltet 7, davon in datierten Abschnitten 4 (7 verschiedene Namen geprüft, 0 fremde Namen mit Quelle in tools/wissen-bezeichner-fremd.json)'), bericht.stdout)
   const grenzDatei = join(wegwerf, 'tools', 'wissen-bezeichner-grenze.json')
   const ohne = lauf(wegwerf)
   assert.equal(ohne.status, 1, 'ohne Grenzdatei: 0, rot')
@@ -270,6 +277,45 @@ try {
   assert.ok(flachZeilen.some((l) => l.startsWith('⚠ WARNUNG docs/wissen/b.md:3 (gammaDrei): Beleg-Commit nicht prüfbar')), flachLauf.stdout)
   assert.equal(flachZeilen.filter((l) => l.includes('WARNUNG')).length, 1, 'nur der fehlende Commit warnt')
   console.log('  ✓ Beleg-Commit am echten Git: berührt, berührt nicht, erfunden; flacher Klon warnt statt zu fehlen')
+
+  // Liste fremder Namen: Name → Quelle; je Rolle zwei Glieder (gelistet, nicht gelistet, im Code, ohne Quelle, ungenannt).
+  const fremdWurzel = join(wegwerf, 'fremd')
+  const fremdDatei = join(fremdWurzel, 'tools', 'wissen-bezeichner-fremd.json')
+  const fremdListe = (namen) => writeFileSync(fremdDatei, `${JSON.stringify({ namen })}\n`)
+  schreibe(fremdWurzel, {
+    'tools/code.ts': 'export const imCodeA = 1\nexport const imCodeB = 2\n',
+    'tools/wissen-bezeichner-grenze.json': '{ "veraltet": 2 }\n',
+    'docs/wissen/f.md': 'Felder `fremdEins`, `fremdZwei`, `nichtGelistetA` und `nichtGelistetB`; eigen `imCodeA` und `imCodeB`.\n',
+  })
+  git(fremdWurzel, 'init', '-q')
+  git(fremdWurzel, 'add', '-A')
+  fremdListe({ fremdEins: 'AniList-API, quellen.md', fremdZwei: 'ADN-Schnittstelle, quellen.md' })
+  git(fremdWurzel, 'add', '-A') // die Liste ist versioniert: ihre Namen dürfen nicht als Fundort im Code zählen
+  const gut = lauf(fremdWurzel)
+  assert.equal(gut.status, 0, `Gate: zwei Funde an der Grenze 2, die gelisteten fremden Namen sind kein Fund (${gut.stdout}${gut.stderr})`)
+  assert.deepEqual(gut.stdout.split('\n').filter((l) => l.startsWith('  docs')), ['  docs/wissen/f.md:1 veraltet (nichtGelistetA)', '  docs/wissen/f.md:1 veraltet (nichtGelistetB)'], gut.stdout)
+  assert.ok(gut.stdout.includes('2 fremde Namen mit Quelle in tools/wissen-bezeichner-fremd.json'), gut.stdout)
+  assert.ok(!gut.stdout.includes('WARNUNG') && !gut.stdout.includes('FEHLER'), gut.stdout)
+  fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', nichtGelistetA: 'x', nichtGelistetB: '' })
+  const ohneQuelle = lauf(fremdWurzel)
+  assert.equal(ohneQuelle.status, 1, 'Eintrag ohne brauchbare Quelle: rot')
+  assert.ok(ohneQuelle.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: nichtGelistetA: Quelle fehlt'), ohneQuelle.stdout)
+  assert.ok(ohneQuelle.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: nichtGelistetB: Quelle fehlt'), ohneQuelle.stdout)
+  fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', imCodeA: 'AniList-API', imCodeB: 'ADN' })
+  const eigen = lauf(fremdWurzel)
+  assert.equal(eigen.status, 1, 'Name steht im Code: rot')
+  assert.ok(eigen.stdout.includes('FEHLER tools/wissen-bezeichner-fremd.json: imCodeA: steht im Code') && eigen.stdout.includes('imCodeB: steht im Code'), eigen.stdout)
+  fremdListe({ fremdEins: 'AniList-API', fremdZwei: 'ADN', altEins: 'AniList-API', altZwei: 'ADN' })
+  const ungenannt = lauf(fremdWurzel)
+  assert.equal(ungenannt.status, 0, `ungenannte Einträge warnen nur (${ungenannt.stderr})`)
+  assert.ok(ungenannt.stdout.includes('⚠ WARNUNG tools/wissen-bezeichner-fremd.json: altEins: keine Doku nennt ihn mehr') && ungenannt.stdout.includes('altZwei: keine Doku nennt ihn mehr'), ungenannt.stdout)
+  writeFileSync(fremdDatei, '{ "namen": [] }\n')
+  assert.notEqual(lauf(fremdWurzel).status, 0, 'kaputte Liste ist kein Grün')
+  rmSync(fremdDatei)
+  const ohneListe = lauf(fremdWurzel)
+  assert.equal(ohneListe.status, 1, 'ohne Liste sind die fremden Namen wieder Funde: 4 über Grenze 2')
+  assert.ok(ohneListe.stderr.includes('4 (erlaubt 2)'), ohneListe.stderr)
+  console.log('  ✓ Liste fremder Namen: gelistet gilt, ohne Quelle und im Code rot, ungenannt warnt, ohne Liste kein Freibrief')
 
   // PR-Ereignis: Basis ist der erste Elternteil des Merge-Commits; eine höhere Grenze als dort ist rot, auch wenn der Stand darunter liegt.
   const pr = join(wegwerf, 'pr')

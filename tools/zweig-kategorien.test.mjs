@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUTOMATIK_KATEGORIEN, BAUER_KATEGORIEN, bauerZweigAbweisung, vorsatz } from './zweig-kategorien.mjs'
+import { AUTOMATIK_KATEGORIEN, BAUER_KATEGORIEN, ZIELE, ZIEL_JE_KATEGORIE, bauerZweigAbweisung, vorsatz, zielLabel } from './zweig-kategorien.mjs'
 
 const MODUL = join(dirname(fileURLToPath(import.meta.url)), 'zweig-kategorien.mjs')
 
@@ -39,4 +39,19 @@ assert.equal(nein.status, 1)
 assert.match(nein.stderr, /^✖ Zweig „wip\/x“ abgelehnt.*Nichts gepusht\.\n$/)
 assert.equal(lauf('').status, 1, 'leerer Zweigname: abgelehnt')
 
-console.log('zweig-kategorien.test: Listen, Vorsatz, Abweisung, Aufruf grün')
+// Ziel-Tag (13.12.2026): jede Bauer-Kategorie hat ein Ziel aus ZIELE; Automatik und Unbekanntes → keins; PR_ZIEL gewinnt, Unbekanntes wirft.
+assert.deepEqual(Object.keys(ZIEL_JE_KATEGORIE), Object.keys(BAUER_KATEGORIEN), 'jede Kategorie hat ein Ziel')
+for (const z of Object.values(ZIEL_JE_KATEGORIE)) assert.ok(ZIELE.includes(z), z)
+assert.equal(zielLabel('data/x'), 'ziel-daten')
+assert.equal(zielLabel('ci/x'), 'ziel-autonomie')
+assert.equal(zielLabel('test/x'), 'ziel-fehlerfrei')
+assert.equal(zielLabel('daten/lauf-1'), 'ziel-keins', 'Automatik: keins')
+assert.equal(zielLabel('ohnevorsatz'), 'ziel-keins')
+assert.equal(zielLabel('fix/x', ' schnell-live '), 'ziel-schnell-live')
+assert.throws(() => zielLabel('fix/x', 'Daten'), /PR_ZIEL „Daten“ unbekannt/)
+const zielLauf = (...a) => spawnSync(process.execPath, [MODUL, '--ziel', ...a], { encoding: 'utf8', timeout: 20000 })
+assert.equal(zielLauf('pipeline/x').stdout, 'ziel-daten\n')
+assert.equal(zielLauf('pipeline/x', 'autonomie').stdout, 'ziel-autonomie\n')
+assert.equal(zielLauf('pipeline/x', 'nein').status, 1)
+
+console.log('zweig-kategorien.test: Listen, Vorsatz, Abweisung, Aufruf, Ziel-Tag grün')

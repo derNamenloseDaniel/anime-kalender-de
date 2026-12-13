@@ -28,6 +28,8 @@ fi
 
 # Zweigname = <kategorie>/<thema> (Daniel, 10.12.2026); die Liste der Kategorien steht allein in tools/zweig-kategorien.mjs. Vor jedem Netzzugriff.
 node "$(dirname "${BASH_SOURCE[0]}")/zweig-kategorien.mjs" "$ZWEIG" || exit 1
+# Ziel-Tag (Daniel, 13.12.2026): Label ziel-<name> aus der Kategorie, PR_ZIEL überschreibt; ein unbekanntes PR_ZIEL bricht vor dem Push ab.
+ZIEL_LABEL="$(node "$(dirname "${BASH_SOURCE[0]}")/zweig-kategorien.mjs" --ziel "$ZWEIG" "${PR_ZIEL:-}")" || exit 1
 
 # Offener PR dieses Zweigs: Feld (number, body, html_url) oder leer. Das Repo kommt aus GH_REPO oder GITHUB_REPOSITORY (Cloud-Sitzungen, Actions); sonst löst gh
 # `{owner}/{repo}` aus dem Git-Remote auf (in der Cloud ein Proxy, dort ohne GH_REPO nicht verlässlich).
@@ -141,6 +143,7 @@ if [ -z "$(pr_feld number)" ]; then
 fi
 PR_URL="$(pr_feld html_url)"
 PR_NR="$(pr_feld number)"
+gh api "$REPO_PFAD/issues/$PR_NR/labels" -f "labels[]=$ZIEL_LABEL" --silent || echo "⚠ Label $ZIEL_LABEL an PR $PR_NR nicht gesetzt (POST issues/$PR_NR/labels gescheitert); der Ziele-Kasten zählt den PR dann nicht." >&2
 if [ -n "$AUSNAHME" ]; then
   gh api "$REPO_PFAD/issues/$PR_NR/labels" -f "labels[]=ausnahme" --silent || { echo "✖ PR $PR_NR angelegt, aber das Label ausnahme fehlt (POST issues/$PR_NR/labels gescheitert); ohne Label ist die Kette rot." >&2; exit 1; }
 fi

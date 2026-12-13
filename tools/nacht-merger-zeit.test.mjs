@@ -239,6 +239,53 @@ for (const schritt of ['nachrechnen', 'lesen']) {
   pruefe('Zeit: der werfende Schritt steht mit seiner Dauer in der Zeile', zeilen(w, /^ZEIT #87: lesen 0\.0 s, nachrechnen 2\.0 s, gesamt 2\.0 s/).length === 1, JSON.stringify(w.log.zeilen))
 }
 
+// --- Kaltstart der Ankerprüfung (N-357): fällt nicht in die Zeit des ersten PR -------------------------------------------------
+/**
+ * Attrappe mit `ankerVorladen`: der erste Aufruf je Basis dauert `kaltMs` und liefert true, jeder weitere false (wie `echteWelt`); `zaehler.vorladen` zählt die Aufrufe.
+ * Die Ankerprüfung selbst dauert `ankerMs` (Uhr der Attrappe).
+ */
+function weltMitKaltstart(prs, { kaltMs, ankerMs = 2000 }) {
+  const w = welt(prs, { dauer: { anker: ankerMs } })
+  const geladen = new Set()
+  w.zaehler = { vorladen: 0 }
+  w.ankerVorladen = (p) => {
+    w.zaehler.vorladen++
+    if (geladen.has(p.basis ?? 'main')) return false
+    geladen.add(p.basis ?? 'main')
+    w.warte(kaltMs)
+    return true
+  }
+  return w
+}
+{
+  // Anlass: erster PR 253 s „anker“ (Lauf 03:45 UTC, #6698) gegen 180 s Grenze. Mit dem Kaltstart als eigenem Schritt gilt nur die Zeit des PR selbst.
+  const w = weltMitKaltstart([pr(201), pr(202)], { kaltMs: 250_000 })
+  const r = lauf(w, { hoechstens: 5 })
+  pruefe('Kaltstart 250 s: beide PR gemergt (erster und folgender)', r.gemergt.join() === '201,202' && r.stillstand !== true, `${r.gemergt} ${r.stillstand}`)
+  const z1 = zeilen(w, /^ZEIT #201:/)[0] ?? ''
+  const z2 = zeilen(w, /^ZEIT #202:/)[0] ?? ''
+  pruefe('Kaltstart: die Zeile des ersten PR nennt „kaltstart 250.0 s“ vor „anker 2.0 s“, die des zweiten keinen Kaltstart', /status 0\.0 s, kaltstart 250\.0 s, anker 2\.0 s, bau/.test(z1) && !/kaltstart/.test(z2), `${z1} || ${z2}`)
+  pruefe('Kaltstart: „anker“ des ersten PR ist dem des zweiten gleich (2.0 s)', /anker 2\.0 s/.test(z1) && /anker 2\.0 s/.test(z2))
+  pruefe('Kaltstart: je geprüftem PR eine Frage an die Welt (zwei Fragen, nur die erste arbeitet)', w.zaehler.vorladen === 2, String(w.zaehler.vorladen))
+}
+{
+  // Die Grenze gilt weiter für den PR selbst: Kaltstart 250 s plus Ankerprüfung 181 s = Überschreitung, Kaltstart 250 s plus 180 s noch gut
+  for (const [nummer, ankerMs, soll] of [[211, 180_000, true], [212, 181_000, false]]) {
+    const w = weltMitKaltstart([pr(nummer)], { kaltMs: 250_000, ankerMs })
+    const r = lauf(w, { hoechstens: 5 })
+    pruefe(`Kaltstart + Ankerprüfung ${ankerMs / 1000} s: ${soll ? 'gemergt' : 'übersprungen (Zeitgrenze)'}`, (r.gemergt.join() === String(nummer)) === soll && (soll || zeilen(w, /^ÜBERSPRUNGEN #212: Zeitgrenze je PR/).length === 1), JSON.stringify(w.log.zeilen))
+  }
+}
+{
+  // Ein PR, der vor dem Anker abgewiesen wird (Kette rot), löst keinen Kaltstart aus; ohne `ankerVorladen` in der Welt läuft alles wie bisher
+  const w = weltMitKaltstart([pr(221, { checks: rotKette }), pr(222)], { kaltMs: 5_000 })
+  lauf(w, { hoechstens: 5 })
+  pruefe('Kaltstart: nur der PR, der die Tore bis zum Anker erreicht, fragt (222), nicht der abgewiesene (221)', w.zaehler.vorladen === 1 && !zeilen(w, /^ZEIT #221:/).some((z) => /kaltstart/.test(z)) && /kaltstart 5\.0 s/.test(zeilen(w, /^ZEIT #222:/)[0] ?? ''), JSON.stringify(zeilen(w, /^ZEIT/)))
+  const ohne = welt([pr(223)])
+  lauf(ohne, { hoechstens: 5 })
+  pruefe('Ohne ankerVorladen in der Welt: keine Kaltstart-Spalte', !/kaltstart/.test(zeilen(ohne, /^ZEIT #223:/)[0] ?? ''))
+}
+
 // --- Ankerprüfung: dauerhaft unklar nicht wiederholen ---------------------------------------------------------------------
 {
   const dauerhaft = { unklar: 'Vergleich Basis gegen PR-Kopf hat 300 oder mehr Dateien, möglicherweise abgeschnitten', fehler: [], dauerhaft: true }

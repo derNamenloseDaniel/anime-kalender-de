@@ -166,7 +166,7 @@ weiterhin selbst aus dem Quelltext ziehen (Liste in `status.md`).
 **Phase 2 ist am 15.09.2026 abgeschlossen (4.20.15–4.20.19).** Aus dem Schnappschuss kommen
 jetzt Tonspuren, Film, Kennung, Staffel, Abos (`seite.zugaenge`) sowie Kauf und Leihe
 (`seite.kaufbar`/`leihbar` aus `actionType: TRANSACT` im Aktionsblock). Gestrichen sind
-`spuren()`, `sprachnamen()`, `teilBereich` und das zweite Parsen in `filmAusSeite()`. Die
+`spuren()`, `sprachnamen()` (entfernt mit fc9b07e3e8), `teilBereich` und das zweite Parsen in `filmAusSeite()`. Die
 Quelltext-Wächter bleiben bewusst: Sie bewachen nur noch, was wirklich aus dem Seitentext
 kommt (Titel-Rückfälle, Zahl über der Liste).
 
@@ -2270,7 +2270,7 @@ Ein Icon (44 px, „AK" bzw. „▾") unten rechts klappt den Kasten aus und ein
 
 ## Netflix-Player ohne Anzeige und Knopf (4.24.18, 09.10.2026)
 
-Die Anzeige oben links im Netflix-Player („Folge 4: deutsche Tonspur gefunden · Als deutsch melden", `ak-player-anzeige`) ist **gestrichen**, nicht nur versteckt: `playerAnzeige()`, `playerZeigen()`, `playerFeldWeg()`, ihr Stil in `melder.css` und der Hand-Knopf sind aus dem Code. Daniel meldet nie aus dem Player, sondern von der Übersicht; der Durchlauf liest die Tonspuren im Player weiter und meldet über `durchlaufMelden()` (eigener `fetch`, nie an die Anzeige gebunden). Im Player sichtbar bleibt nur der Notausgang-Kasten während eines Durchgangs (4.24.16). Disney+ `/play/` hat außer `.ak-box` keine eigene Anzeige. `melden()` hat damit keinen lebenden Aufrufer mehr (`vielleichtSenden()` ist seit 26.08.2026 auskommentiert) — toter Code, nicht angefasst. Zusicherungen: `melder-uebersicht.test.cjs` (Player ohne `ak-player*`-Elemente, Meldung des Durchlaufs wird weiter erzeugt), `npm run check:netflix-player`.
+Die Anzeige oben links im Netflix-Player („Folge 4: deutsche Tonspur gefunden · Als deutsch melden", `ak-player-anzeige`) ist **gestrichen**, nicht nur versteckt: `playerAnzeige()`, `playerZeigen()`, `playerFeldWeg()`, ihr Stil in `melder.css` und der Hand-Knopf sind aus dem Code (entfernt, `playerFeldWeg` mit beb3551c69, #592). Daniel meldet nie aus dem Player, sondern von der Übersicht; der Durchlauf liest die Tonspuren im Player weiter und meldet über `durchlaufMelden()` (eigener `fetch`, nie an die Anzeige gebunden). Im Player sichtbar bleibt nur der Notausgang-Kasten während eines Durchgangs (4.24.16). Disney+ `/play/` hat außer `.ak-box` keine eigene Anzeige. `melden()` hat damit keinen lebenden Aufrufer mehr (`vielleichtSenden()` ist seit 26.08.2026 auskommentiert) — toter Code, nicht angefasst. Zusicherungen: `melder-uebersicht.test.cjs` (Player ohne `ak-player*`-Elemente, Meldung des Durchlaufs wird weiter erzeugt), `npm run check:netflix-player`.
 
 **Die Badge-Zahl ist keine zweite Zählung:** jeder Melder reicht über `akZaehler(n, pflicht)` die Zahl durch, die schon seinen Knopf beschriftet — Netflix `offeneAdressen` (`melder.js`, = `offeneTitelZahl()`), Disney+ `nochOffen` (`disney.js`, Prüfstand-bereinigt, 4.24.14), Prime `offen + suchen` (`amazon.js`). 0 zeigt ein gedämpft grünes „✓", ab 100 steht „99+" (der Wert steht im `aria-label`). Zusicherungen: `box-einklappen.test.cjs`; Bildmessung mit Playwright gegen eine Testseite mit `chrome.storage`-Mock (Skript im Scratchpad der Sitzung).
 

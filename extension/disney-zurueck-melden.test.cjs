@@ -29,7 +29,7 @@ const url = 'https://www.disneyplus.com/de-de/movies/children-of-the-sea/PPmmokv
 const serie = 'https://www.disneyplus.com/de-de/browse/entity-5973d358-1997-47d0-942d-e85b455ed9db'
 const abgelaufen = 'https://www.disneyplus.com/de-de/series/aoashi/27OVvACG0ySD'
 
-;(async () => {
+async function lauf() {
   const dauer = speicher({ 'ak-disney-zurueck': JSON.stringify({ [url]: JETZT - TAG, [serie]: JETZT, [abgelaufen]: JETZT - 8 * TAG }) })
   const rumpf = k.akDisneyZurueckRumpf(dauer, JETZT)
   pruefe('Rumpf: nur gültige Einträge, Kennung bis 64 Zeichen, sortiert', JSON.stringify(Object.keys(rumpf.eintraege)) === JSON.stringify(['PPmmokvapG3T', 'entity-5973d358-1997-47d0-942d-e85b455ed9db']), rumpf)
@@ -78,4 +78,5 @@ const abgelaufen = 'https://www.disneyplus.com/de-de/series/aoashi/27OVvACG0ySD'
     process.exit(1)
   }
   console.log('\nDisney+-Zurückstellungen: Meldung an den Worker ok')
-})()
+}
+lauf()

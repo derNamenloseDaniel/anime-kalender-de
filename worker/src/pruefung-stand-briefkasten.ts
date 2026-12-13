@@ -75,3 +75,8 @@ export async function holeWartende(env: Env, zwischen?: { ausCache: AusCache; sc
   const antwort = await zwischen.ausCache(bauen, WARTEND_SEKUNDEN, zwischen.schluessel)
   return ausJson(await antwort.json())
 }
+
+/** Die Felder für `Gemeldet` (`pruefung-stand-anbieter.ts`): Staffeln und jüngste Meldezeit je wartender Adresse. */
+export function wartendFelder(w: Wartende): { wartendeStaffeln: Wartende['staffeln']; wartendeZeiten: Wartende['zeiten'] } {
+  return { wartendeStaffeln: w.staffeln, wartendeZeiten: w.zeiten }
+}

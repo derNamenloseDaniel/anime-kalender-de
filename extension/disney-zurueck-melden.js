@@ -7,7 +7,7 @@
  * eine Meldung mit allen gültigen Einträgen, nur bei geänderter Menge, nach einem Fehlschlag frühestens nach zehn Minuten wieder.
  * Lädt laut Manifest nach `disney-durchgang.js` und vor `disney.js`.
  */
-;(() => {
+{
   const GEMELDET = 'ak-disney-zurueck-gemeldet'
   const ABSTAND_MS = 10 * 60 * 1000
   const WORKER = 'https://newsletter.animekalender.workers.dev/pruefung'
@@ -74,27 +74,29 @@
     return { art: 'gesendet' }
   }
 
-  if (typeof document === 'undefined' || typeof localStorage === 'undefined') return
-  let wartet = false
-  const melde = () =>
-    globalThis
-      .akDisneyZurueckMelden({
-        dauer: localStorage,
-        jetzt: Date.now,
-        token: async () => (await globalThis.akKontext.lesen('token', 'sync'))?.token,
-        holen: (adresse, optionen) => fetch(adresse, optionen),
-        version: () => globalThis.akKontext?.version?.() ?? null,
-      })
-      .then((e) => {
-        if (e.spaeter === undefined || wartet) return
-        wartet = true
-        setTimeout(() => {
-          wartet = false
-          melde()
-        }, e.spaeter)
-      })
-      .catch(() => {})
-  globalThis.akDisneyZurueckGeaendert = melde
-  /* Beim Laden: abgelaufene Einträge fallen aus der Menge, und eine verlorene Meldung kommt nach. */
-  melde()
-})()
+  /** Im Browser: meldet beim Laden (abgelaufene Einträge fallen heraus, eine verlorene Meldung kommt nach) und nach jeder Änderung. */
+  function akDisneyZurueckStarten() {
+    let wartet = false
+    const melde = () =>
+      globalThis
+        .akDisneyZurueckMelden({
+          dauer: localStorage,
+          jetzt: Date.now,
+          token: async () => (await globalThis.akKontext.lesen('token', 'sync'))?.token,
+          holen: (adresse, optionen) => fetch(adresse, optionen),
+          version: () => globalThis.akKontext?.version?.() ?? null,
+        })
+        .then((e) => {
+          if (e.spaeter === undefined || wartet) return
+          wartet = true
+          setTimeout(() => {
+            wartet = false
+            melde()
+          }, e.spaeter)
+        })
+        .catch(() => {})
+    globalThis.akDisneyZurueckGeaendert = melde
+    melde()
+  }
+  if (typeof document !== 'undefined' && typeof localStorage !== 'undefined') akDisneyZurueckStarten()
+}

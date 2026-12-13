@@ -28,7 +28,8 @@ export function ohneZwillinge<Z extends Ziel>(offene: Z[], alle: Ziel[], plattfo
     const geschwister = alle.filter((a) => a.url !== z.url && zwillinge(z, a))
     const erledigt = geschwister.some((a) => !offen.has(a.url))
     const schonGezaehlt = zaehlen.some((a) => zwillinge(z, a))
-    ;(erledigt || schonGezaehlt ? still : zaehlen).push(z)
+    if (erledigt || schonGezaehlt) still.push(z)
+    else zaehlen.push(z)
   }
   return { zaehlen, still }
 }

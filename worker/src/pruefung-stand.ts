@@ -12,7 +12,7 @@
  */
 import { type Env } from './env.ts'
 import { rechneAnbieter, type Gemeldet } from './pruefung-stand-anbieter.ts'
-import { holeWartende } from './pruefung-stand-briefkasten.ts'
+import { holeWartende, wartendFelder } from './pruefung-stand-briefkasten.ts'
 import { gedeckteZiele, netflixZiele } from './pruefung-gedeckt.ts'
 import { suchenSeit } from './pruefung-stand-suchen.ts'
 import { erwartungsFelder } from './pruefung-zaehlen.ts'
@@ -106,8 +106,7 @@ export async function berechnePruefstand({ env, antwort, zwischen, jetzt = Date.
 
       const gemeldet: Gemeldet = {
         unterwegs: wartend.adressen,
-        wartendeStaffeln: wartend.staffeln,
-        wartendeZeiten: wartend.zeiten,
+        ...wartendFelder(wartend),
         seitPruefstand: jeGemeldet,
         staffeln: staffelnGemeldet,
         gedeckt: await gedeckteZiele(env, netflixZiele(stand.anbieter)),

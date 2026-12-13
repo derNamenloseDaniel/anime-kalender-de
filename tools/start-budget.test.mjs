@@ -80,6 +80,8 @@ form('<link rel="modulepreload" crossorigin href="/assets/vendor-D.js">', '<link
 form('<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />', '<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" /><script src="/assets/legacy.js"></script>', ['index.html', 'assets/legacy.js', ...IMMER.slice(1)])
 form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link rel="stylesheet" href="/assets/index-G.css?v=7">', IMMER)
 form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link REL="Stylesheet" href="/assets/index-G.css">', IMMER)
+// Ein Fragment (#…) gehört nicht zum Dateinamen, so wenig wie die Abfrage.
+form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link rel="stylesheet" href="/assets/index-G.css#start">', IMMER)
 // Tag in Großbuchstaben (HTML ist so gültig) wird gelesen.
 form('<script type="module" crossorigin src="/assets/index-B.js"></script>', '<SCRIPT TYPE="module" SRC="/assets/index-B.js"></SCRIPT>', IMMER)
 form('<link rel="modulepreload" crossorigin href="/assets/vendor-D.js">', '<LINK REL="modulepreload" HREF="/assets/vendor-D.js">', IMMER)

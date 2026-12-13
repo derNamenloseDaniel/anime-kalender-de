@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { einheitenAus, grenzeEin, rotePruefungen, ZURUECK_DATEI, zurueckgestellt } from './meldungen-eingrenzen.mjs'
+import { einheitenAus, grenzeEin, HOECHSTENS_VERSUCHE, rotePruefungen, ZURUECK_DATEI, zurueckgestellt } from './meldungen-eingrenzen.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const e = (url) => ({ url, ids: [url.charCodeAt(0)] })
@@ -33,6 +33,12 @@ assert.deepEqual(await grenzeEin([a, b, c, d, f], ohne(c), 40, gestern(c)), { an
 assert.deepEqual(await grenzeEin([a, b, c], ohne(), 40, gestern(b)), { angenommen: [a, c, b], zurueck: [], ungeprueft: [], versuche: 3 }, 'bekannte wieder gut')
 assert.deepEqual(await grenzeEin([c], ohne(c), 40, gestern(c)), { angenommen: [], zurueck: [c], ungeprueft: [], versuche: 2 }, 'nur bekannte')
 assert.deepEqual(await grenzeEin([a, b, c, d], ohne(b, c), 3, gestern(b, c)), { angenommen: [a, d], zurueck: [b], ungeprueft: [c], versuche: 3 }, 'Grenze bei den bekannten')
+/* Ohne Versuchsgrenze im Aufruf gilt HOECHSTENS_VERSUCHE (40): bei 45 durchweg schlechten Einheiten bleibt genau diese Zahl Versuche, der Rest ist ungeprüft. */
+const viele45 = Array.from({ length: 45 }, (_, i) => ({ url: `u${i}`, ids: [1000 + i] }))
+const standard = await grenzeEin(viele45, async (teil) => teil.length === 0)
+assert.equal(standard.versuche, 40, 'Standardgrenze: 40 Versuche')
+assert.ok(standard.ungeprueft.length > 0, 'Standardgrenze: ungeprüfter Rest')
+assert.equal(HOECHSTENS_VERSUCHE, 40, 'Konstante 40')
 /* Einträge der Datei: rot geprüfte mit heutigem Grund, ungeprüfte behalten den alten (oder keinen); `seit` vom ersten Tag. */
 const vorher = [{ url: 'c', ids: [99], grund: 'alt', seit: 'T1' }, { url: 'd', ids: [100], grund: 'alt-d', seit: 'T0' }]
 assert.deepEqual(zurueckgestellt({ zurueck: [b, c], ungeprueft: [d, f] }, vorher, 'heute', 'T2'), [
@@ -48,6 +54,9 @@ const einzeln = 'x\n  ✓ pipeline/check-a.ts ist rot (Testtext)\ncheck:logic: p
 assert.deepEqual(rotePruefungen(einzeln, liste), ['pipeline/check-b.ts'], 'Einzelzeile')
 const viele = '  - pipeline/check-a.ts\ncheck:logic: 2 von 194 Prüfungen rot:\n  - pipeline/check-c.ts\n  - pipeline/check-b.ts\n  - tools/fremd.mjs\n'
 assert.deepEqual(rotePruefungen(viele, liste), ['pipeline/check-b.ts', 'pipeline/check-c.ts'], 'Aufzählung erst nach der Kopfzeile, nur Listendateien')
+
+const doppelt = 'check:logic: pipeline/check-b.ts ist rot (3 von 9 Prüfungen grün gelaufen).\ncheck:logic: 1 von 9 Prüfungen rot:\n  - pipeline/check-b.ts\n'
+assert.deepEqual(rotePruefungen(doppelt, liste), ['pipeline/check-b.ts'], 'dieselbe Prüfung in Einzelzeile und Aufzählung: einmal')
 
 /* Einheiten: je Adresse, in Reihenfolge der Antwort. */
 const antwort = JSON.stringify({ pruefungen: [{ id: 1, url: 'u1' }, { id: 2, url: 'u2' }, { id: 3, url: 'u1' }] })
@@ -157,6 +166,38 @@ process.exit(zeilen.includes('meldung 2') || zeilen.includes('meldung 7') ? 1 : 
   assert.deepEqual(vermerkt(), [['u3', '2', pruefung], ['u5', '7', pruefung], ['u2', '5', pruefung]], 'Tag 2: alle mit Grund')
   assert.equal(JSON.parse(readFileSync(zurueckDatei, 'utf8'))[2].seit, seit, 'Tag 2: seit vom ersten Tag')
   assert.equal(readFileSync(join(ordner, 'data/dub-confirmed.yaml'), 'utf8'), '# Kopf\nmeldung 1\nmeldung 3\nmeldung 6\n', 'Tag 2: u6 übernommen')
+
+  /* Nur die Bestandsprüfung ist rot (kein roter Eintrag im Protokoll, Exit 2 statt 1), `check-logic-alle` markiert den vollen Lauf: Grund ist die Bestandsprüfung, die Teilprüfung der Liste läuft nicht. */
+  rmSync(zurueckDatei)
+  datei('tools/check-logic-alle.mjs', `import { appendFileSync, writeFileSync } from 'node:fs'\nappendFileSync(${JSON.stringify(spur)}, 'alle ' + process.argv.slice(2).join(' ').replace(/\\S*eingrenzen-[^ ]*/, 'LISTE') + '\\n')\nif (!process.argv[2]) writeFileSync('voll-marker', 'x')\n`)
+  datei('pipeline/check-logic-bestand.ts', `import { existsSync, readFileSync } from 'node:fs'
+const zeilen = readFileSync('data/dub-confirmed.yaml', 'utf8').split('\\n')
+if (existsSync('strenge.txt') && existsSync('voll-marker')) process.exit(1)
+process.exit(zeilen.includes('meldung 2') ? 2 : 0)
+`)
+  datei('protokoll.txt', 'check:logic: 1 von 1 Prüfungen rot:\n  - tools/fremd.mjs\n')
+  datei('antwort.json', JSON.stringify({ pruefungen: [zeile(1, 'u1'), zeile(2, 'u3'), zeile(3, 'u4')] }))
+  writeFileSync(spur, '')
+  const nurBestand = lauf()
+  assert.equal(nurBestand.status, 0, `nur Bestandsprüfung rot (Exit 2): ${nurBestand.stderr}`)
+  assert.match(nurBestand.stdout, /^1 von 3 \(\d+ Versuche\): 2$/m, 'Exit 2 der Prüfung zählt als rot: Meldung 2 zurück')
+  assert.deepEqual(vermerkt(), [['u3', '2', 'pipeline/check-logic-bestand.ts']], 'Grund ohne rote Einträge: die Bestandsprüfung')
+  assert.ok(!readFileSync(spur, 'utf8').includes('LISTE eingrenzen'), 'ohne rote Prüfung läuft keine Teilprüfung der Liste')
+  /* Der volle Lauf am Ende schließt die Bestandsprüfung ein: sie scheitert hier erst nach dem Lauf von `check-logic-alle`. */
+  rmSync(zurueckDatei)
+  rmSync(join(ordner, 'voll-marker'), { force: true })
+  datei('strenge.txt', 'x')
+  const vollRot = lauf()
+  assert.deepEqual([vollRot.status, vollRot.stdout], [1, ''], 'voller Lauf: Bestandsprüfung rot nach check-logic-alle: nichts eingegrenzt')
+  rmSync(join(ordner, 'strenge.txt'))
+  rmSync(join(ordner, 'voll-marker'), { force: true })
+  /* Versuchsgrenze 2, nichts rot: nur Ungeprüfte (kein roter Eintrag) gelten als zurückgestellt, der Rest ist angenommen. */
+  rmSync(zurueckDatei, { force: true })
+  datei('antwort.json', JSON.stringify({ pruefungen: [zeile(11, 'v1'), zeile(12, 'v2'), zeile(13, 'v3'), zeile(14, 'v4'), zeile(15, 'v5')] }))
+  const nurUngeprueft = lauf('2')
+  assert.equal(nurUngeprueft.status, 0, `nur Ungeprüfte: ${nurUngeprueft.stderr}`)
+  assert.match(nurUngeprueft.stdout, /^2 von 5 \(2 Versuche\):\s+· 2 ungeprüft \(Versuchsgrenze\)$/m, 'Versuchsgrenze ohne rote Einheit: nur die Ungeprüften zurück')
+  assert.deepEqual(vermerkt(), [['v4', '14', null], ['v5', '15', null]], 'Ungeprüfte ohne Grund, die angenommene Hälfte nicht')
 
   datei('antwort.json', JSON.stringify({ pruefungen: [zeile(2, 'u3')] }))
   datei('pipeline/check-logic-bestand.ts', 'process.exit(1)\n')

@@ -2832,7 +2832,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Die Marke wird eingesammelt, nicht neu gebaut: Wo sie im Kasten schon steht,
    * wandert sie hierher; sonst bleibt die linke Seite leer.
    */
-  function kastenAuswahl(beschriftung, kennung, angehakt, beimSprung = null) {
+  function kastenAuswahl(beschriftung, kennung, angehakt) {
     const zeile = document.createElement('label')
     zeile.className = 'ak-such-auswahl'
     const box = document.createElement('input')

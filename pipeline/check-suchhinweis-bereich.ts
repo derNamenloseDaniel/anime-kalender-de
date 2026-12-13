@@ -6,7 +6,7 @@
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Title } from '../shared/types.ts'
-import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, zeitscheibeSofort } from '../tools/mini-dom.ts'
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
 ignoriereCss()
@@ -31,6 +31,7 @@ Object.assign(globalThis, { fetch: attrappeFetch })
 
 const uhr = attrappeUhr()
 const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+const zeitscheibeZurueck = zeitscheibeSofort()
 const warte = (ms: number) => uhr.schiebe(ms, (f) => act(async () => f()))
 
 let verletzt = 0
@@ -72,9 +73,8 @@ console.log('\nSuchhinweis: Gesamtweg in der echten Datenbank')
   await act(async () => wurzel.render(h(DatenbankBereich, props as unknown as Parameters<typeof DatenbankBereich>[0])))
   await warte(600)
   await act(async () => {})
-  /* Die Rechnung gibt den Faden mit einem echten setTimeout(0) frei (use-zeitscheibe); ein paar kurze Züge lassen sie fertig werden. */
-  for (let i = 0; i < 5; i++) await act(async () => void (await new Promise((fertig) => setTimeout(fertig, 5))))
-  await act(async () => {})
+  /* Die Rechnung gibt den Faden über zeitscheibeSofort() per Microtask frei (use-zeitscheibe); ein paar leere Züge lassen sie fertig werden. */
+  for (let i = 0; i < 5; i++) await act(async () => {})
   const fund = dom.wurzel.finde((k) => k.getAttribute('data-suchhinweis') !== null)[0]
   pruefe('der Hinweis steht in der Datenbank, mit dem blockierenden Filter', !!fund && fund.textContent.includes('durch: Jahr 2003'), fund?.textContent)
   const taste = fund?.finde((k) => k.tagName === 'BUTTON')[0]
@@ -84,6 +84,7 @@ console.log('\nSuchhinweis: Gesamtweg in der echten Datenbank')
   await act(async () => wurzel.unmount())
 }
 
+zeitscheibeZurueck()
 dom.entferne()
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

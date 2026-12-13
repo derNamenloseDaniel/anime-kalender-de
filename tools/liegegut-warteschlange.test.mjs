@@ -13,7 +13,7 @@ const ghMit = (laeufe) => (args) => {
   aufrufe.push(args.join(' '))
   if (args[0] === 'run' && args[1] === 'list') return JSON.stringify(laeufe)
   if (args[0] === 'pr' && args[1] === 'list') return '[]'
-  if (args.includes('-X')) return '[]'
+  if (args.includes('-X')) return ''
   return ''
 }
 const git = () => ''

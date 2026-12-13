@@ -28,7 +28,7 @@ export function aufrufArt(args) {
  * `gh`-Aufrufe in der Reihenfolge ihres Eintreffens (Argumentlisten), `stufeAus` zählt die `pr-stufe`-Aufrufe getrennt (`stufen`; jeder ist ein `gh pr diff`),
  * `zaehl` = { rest: REST-Anfragen samt Seiten und `pr-stufe`, graphql: Aufrufe `gh pr …` }.
  * `zug` (F176, 11.12.2026; ohne: jeder Kopf enthält die zug-Spitze): { vorab: Dateien, die zug vor dem Lauf seit der gemeinsamen Merge-Basis änderte,
- * dateien: Nummer -> Dateien des PR, status: Nummer -> Mergestatus, ohneUrteil: Nummern ohne Prüfer-Urteil }. Jeder Merge rückt die Spitze vor und
+ * dateien: Nummer -> Dateien des PR, status: Nummer -> Mergestatus, ohneUrteil: Nummern ohne Prüfer-Urteil, attribute: Text der .gitattributes auf zug (ohne: git show scheitert) }. Jeder Merge rückt die Spitze vor und
  * bringt die Dateien des PR nach zug; `git` beantwortet den Baum-Diff Basis → Spitze (git im Klon) mit genau diesen Dateien.
  */
 export function zaehlerWelt({ anzahl = 15, rotKette = [], beschreibung = {}, zug = null } = {}) {
@@ -105,6 +105,7 @@ export function zaehlerWelt({ anzahl = 15, rotKette = [], beschreibung = {}, zug
     if (args[0] === 'rev-parse') return 'false\n'
     if (args[0] === 'fetch') return ''
     if (args[0] === 'diff' && args.includes(ZUG_BASIS)) return `${zugPfade().join('\n')}\n`
+    if (args[0] === 'show' && zug?.attribute !== undefined && args[1].endsWith(':.gitattributes')) return zug.attribute
     throw new Error(`Zähl-git kennt den Aufruf nicht: ${args.join(' ')}`)
   }
   return { gh, git, gitAufrufe, stufeAus, aufrufe, merges, stufen, nummern, zaehl }

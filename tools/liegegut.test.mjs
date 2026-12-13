@@ -289,7 +289,7 @@ const attrappeGh = (liste, aufrufe = [], listeNativ = [], kopfStunden = 100) => 
   aufrufe.push(args.join(' '))
   const nativ = args.some((a) => a.includes(NATIV) || a === 'name=anime-kalender-nativ')
   if (args[0] === 'pr') return JSON.stringify(nativ ? listeNativ : liste)
-  if (args[1] === '-X' && args.some((a) => a.includes('/issues'))) return '[]' // offene Nachprüfungen (liegegut-nachpruefung.mjs)
+  if (args.includes('-X') && args.some((a) => a.includes('/issues'))) return '' // offene Nachprüfungen (liegegut-nachpruefung.mjs)
   if (args[0] === 'run' && args[1] === 'list') return '[]' // Warteschlange (liegegut-warteschlange.mjs)
   if (args[1].includes('/commits/')) return h(kopfStunden)
   if (args[1].endsWith('/files')) return patchVon(args[1])
@@ -639,7 +639,7 @@ console.log('liegegut: eigener Prozess (Vorlader tools/pr-nachrechnen-mock.mjs)'
     'pr list --state open --limit 100 --json number,comments': { aus: JSON.stringify([frei]) },
     [`api repos/{owner}/{repo}/commits/${KOPF} --jq .commit.committer.date`]: { aus: '2026-10-20T10:40:00Z\n' },
     [`api repos/{owner}/{repo}/pulls/1676/files --paginate --jq ${JQ_PATCHES}`]: { aus: '+++ b/tools/x.mjs\n@@ -1 +1,2 @@\n+nagel = 1\n' },
-    'api -X GET repos/{owner}/{repo}/issues -f labels=nachpruefung-offen -f state=all -f per_page=100 --jq [.[] | {nr: .number, zu: .closed_at}]': { aus: '[]' },
+    'api --paginate -X GET repos/{owner}/{repo}/issues -f labels=nachpruefung-offen -f state=all -f per_page=100 --jq .[] | "\\(.number)\t\\(.closed_at)"': { aus: '' },
     'run list --status queued --limit 100 --json workflowName,displayTitle,createdAt': { aus: '[]' },
     'rev-parse --git-common-dir': { aus: `${path.join(werk, 'haupt', '.git')}\n` },
   }

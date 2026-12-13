@@ -59,6 +59,13 @@ try {
   let s = await lauf()
   assert.equal(s.lastOk, undefined, 'leer, Archiv kennt vde: kein lastOk')
   assert.match(s.lastError ?? '', /Archiv kennt 1 deutsche Folgen/)
+  assert.match(s.lastError ?? '', /Kalender nannte: keine Videos$/)
+
+  /* Französische Sicht des Kalenders (Vermutung zum Ausfall seit 02.12.2026): die Fehlerzeile nennt die Kürzel, 3 Tage × 1 Video. */
+  antwort = { videos: [video(['vostf', 'vf'])] }
+  s = await lauf()
+  assert.equal(s.lastOk, undefined, 'französischer Kalender, Archiv kennt vde: kein lastOk')
+  assert.match(s.lastError ?? '', /Kalender nannte: vf 3, vostf 3$/)
 
   archiv(['vostde'])
   s = await lauf()
@@ -84,4 +91,4 @@ try {
   uhrZurueck()
   rmSync(wurzel, { recursive: true, force: true })
 }
-console.log('check-adn-kalender-lauf: Urteil ist im Kalenderlauf verdrahtet (4 Fälle)')
+console.log('check-adn-kalender-lauf: Urteil ist im Kalenderlauf verdrahtet (5 Fälle)')

@@ -102,7 +102,7 @@ assert.equal(ohneRelease[0]!.ergebnis.bestand.status, 'nicht-abgeglichen')
 
 // Verdrahtung im Lauf (läuft nur mit Netz, darum als Quelltext-Wächter wie in check-sammelartikel-tabellen.ts): die Liste geht durchs Auffrischen, mit denselben Releases wie der Abgleich.
 const fetchQuelle = readFileSync('pipeline/fetch-sammelartikel.ts', 'utf8')
-assert.ok(fetchQuelle.includes('const liste = frischeDiscTvAuf(beschneide(z.liste, heute), releases)'), 'Lauf frischt die gespeicherten Vorschläge auf')
-assert.ok(fetchQuelle.includes('const ergebnisse = ergebnisseZu(gelesen.aussagen, katalog, titel, releases)'), 'derselbe Bestand für neue und gespeicherte Aussagen')
+assert.ok(fetchQuelle.includes('frischeDiscTvAuf(beschneide(z.liste, heute), releases)'), 'Lauf frischt die gespeicherten Vorschläge auf')
+assert.ok(fetchQuelle.includes('const ergebnisse = ergebnisseZu(gelesen.aussagen, katalog, titel, releases, ausschluss)'), 'derselbe Bestand für neue und gespeicherte Aussagen')
 
 console.log('check-sammelartikel-bestandsabgleich: ok')

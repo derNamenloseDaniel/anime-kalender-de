@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-13T00:02:10.261Z",
+  "scrapedAt": "2026-12-13T04:20:55.278Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 8,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 41,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 47,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -567,7 +567,7 @@
           "datum": "2026-12-27"
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -944,7 +944,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -1559,7 +1559,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2313,7 +2313,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -2404,7 +2404,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -2442,7 +2442,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-10"
+      "sammelGelesen": "2026-12-13"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",

@@ -37,8 +37,8 @@ const jetzt = Date.now()
 const befunde = pruefeFristen(letzterErfolg, jetzt, FRISTEN_STUNDEN, console.log)
 
 // Der Workflow zählt auf `main`, der Sammelzug liegt auf `zug`: der Stand gehört in jede Meldung (N-320).
-const stand = standText(ermittleStand(git))
-console.log(stand)
+const standZeile = standText(ermittleStand(git))
+console.log(standZeile)
 
 try {
   const erzeugt = Date.parse(JSON.parse(readFileSync('public/data/meta.json', 'utf8')).generatedAt)
@@ -56,7 +56,7 @@ try {
   const stand = JSON.parse(readFileSync('data/sammelartikel-stand.json', 'utf8'))
   const grenze = new Date(jetzt - 7 * 24 * H).toISOString().slice(0, 10)
   const neu = (vorschlaege.aussagen ?? []).filter((v) => v.erstGesehen > grenze)
-  const zeile = `Sammelartikel: ${neu.length} neue Aussagen, davon ${neu.filter((v) => v.offenOderUnklar).length} offen/unklar [${stand}]`
+  const zeile = `Sammelartikel: ${neu.length} neue Aussagen, davon ${neu.filter((v) => v.offenOderUnklar).length} offen/unklar [${standZeile}]`
   console.log(zeile)
   if (!TROCKEN) appendFileSync('data/meldungen-an-claude.jsonl', JSON.stringify({ am: new Date().toISOString(), quelle: 'wache-woechentlich', schwere: 'hinweis', text: zeile }) + '\n', 'utf8')
   const alter = (jetzt - Date.parse(stand.letzterLauf)) / H
@@ -84,9 +84,9 @@ try {
 }
 
 if (!befunde.length) {
-  console.log(`Wochenwache: unauffällig [${stand}]`)
+  console.log(`Wochenwache: unauffällig [${standZeile}]`)
 } else {
-  const text = `Wochenwache: ${befunde.join('; ')} [${stand}]`
+  const text = `Wochenwache: ${befunde.join('; ')} [${standZeile}]`
   console.log(text)
   for (const b of befunde) console.log(`::warning title=Wochenwache::${b}`)
   if (!TROCKEN) {

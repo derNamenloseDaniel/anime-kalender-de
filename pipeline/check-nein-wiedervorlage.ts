@@ -4,7 +4,7 @@
  * Läuft in `check:logic`.
  */
 import { readFileSync } from 'node:fs'
-import { NEIN_FRIST_TAGE, neinWiedervorlage, type NeinBeleg } from '../shared/nein-wiedervorlage.ts'
+import { NEIN_FRIST_TAGE, istGebietsNein, neinWiedervorlage, type NeinBeleg } from '../shared/nein-wiedervorlage.ts'
 import { crunchyrollNeinAbruf } from './lib/crunchyroll-adressen.ts'
 import { deutscheQuelleAusJustwatch } from './lib/nein-wiedervorlage-lesen.ts'
 import type { PlatformId, Release } from '../shared/types.ts'
@@ -60,6 +60,8 @@ console.log('\nDisney+ „nicht in deinem Gebiet“: ohne deutsche Quelle keine 
 const GEBIET = 'Disney+ meldet: nicht in deinem Gebiet verfügbar'
 const gebiet = (id: number, am = '2026-09-01') => nein(id, 'disneyplus', am, { dub: undefined, available: false, note: GEBIET })
 const keineQuelle = () => false
+pruefe('istGebietsNein: Disney+ mit Gebiets-Hinweis', istGebietsNein(gebiet(19)))
+pruefe('istGebietsNein: ohne Hinweis oder bei anderem Anbieter nicht', !istGebietsNein(nein(19, 'disneyplus', '2026-09-01')) && !istGebietsNein(nein(19, 'netflix', '2026-09-01', { note: GEBIET })))
 pruefe('Gebiets-Nein ohne deutsche Quelle: nicht fällig, auch nach der Frist', neinWiedervorlage([gebiet(20)], [], JETZT, keineQuelle).length === 0)
 pruefe('ohne Auskunft über Quellen gilt dasselbe (Disney+ selbst widerlegt den Titel für DE)', neinWiedervorlage([gebiet(20)], [], JETZT).length === 0)
 pruefe('Gebiets-Nein mit deutscher Quelle (JustWatch DE führt Disney+): fällig nach der Frist', neinWiedervorlage([gebiet(21)], [], JETZT, (id, p) => id === 21 && p === 'disneyplus')[0]?.grund === 'frist')

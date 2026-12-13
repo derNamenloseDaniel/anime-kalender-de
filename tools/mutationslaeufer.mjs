@@ -25,13 +25,16 @@
  * Mutant ohne ausführbaren Testbefehl (fehlt, leer): „unbrauchbar“, wird nicht gefahren; Liste ganz ohne Test: Exit 1.
  * Datenwache (N-38): liegt --cwd in einem git-Arbeitsverzeichnis, vergleicht der Läufer nach jedem Mutanten `git status` von `data/` mit dem
  * Stand davor; Neues oder Geändertes wird zurückgesetzt (nur diese Pfade) und gilt als Fehler des Laufs (Exit 1, Zeile „schreibt in data/“).
- * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
+ * Arbeitsbaum-Wache (N-363): dieselbe Wache für den ganzen Arbeitsbaum außerhalb von data/ (`git status` vor/nach jedem Mutanten, die vom Läufer
+ *   selbst mutierten Dateien ausgenommen): neue Dateien werden gelöscht, geänderte auf ihren Stand von vorher bzw. den git-Stand gesetzt; Fund
+ *   als eigener Befund „schreibt außerhalb von data/“ (Exit 1). Anlass: ein Mutant überschrieb eine echte Kennzahlen-Datei, ein anderer legte im Wurzelordner eine Datei ab.
+ * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/ oder im Arbeitsbaum, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join, resolve, win32 } from "node:path"
+import { join, relative, resolve, sep, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
 
 export function normalisierePfad(pfad, cwd, plattform = process.platform) {
@@ -292,7 +295,7 @@ function schreibeLog(ordner, nr, z) {
 
 // Urteil des Gesamtlaufs: Anzahl der Mutanten, die nicht wie erwartet ausgehen.
 function bewerte(zeilen) {
-  return zeilen.filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0).length
+  return zeilen.filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0 || z.baum?.length > 0).length
 }
 
 // Schlusszeile: Anker-Fehler (nicht gefunden, mehrdeutig, wirkungslos) getrennt von echten Überlebenden.
@@ -306,6 +309,7 @@ export function schlusszeile(zeilen) {
     `${zahl("wirkungslos")} wirkungslos`,
     ...(zeilen.some((z) => z.urteil === "unbrauchbar") ? [`${zeilen.filter((z) => z.urteil === "unbrauchbar").length} unbrauchbar (kein Testbefehl)`] : []),
     ...(zeilen.some((z) => z.daten?.length > 0) ? [`${zeilen.filter((z) => z.daten?.length > 0).length} schreiben in data/ (Fehler des Laufs)`] : []),
+    ...(zeilen.some((z) => z.baum?.length > 0) ? [`${zeilen.filter((z) => z.baum?.length > 0).length} schreiben außerhalb von data/ (Fehler des Laufs)`] : []),
     `${zeilen.length} gesamt`,
   ]
   return `mutationslaeufer: ${teile.join(", ")}`
@@ -349,12 +353,13 @@ export function veraenderteDaten(vorher, nachher) {
 }
 
 // Setzt nur die veränderten Pfade zurück (nie ganz data/): schon vorher veränderte Dateien auf ihre Bytes von vorher, neue unbekannte
-// auf den git-Stand (`git checkout`), unversionierte werden gelöscht. Rückgabe: Fehlertexte.
-export function datenZuruecksetzen(cwd, pfade, vorher, nachher, git = (args) => execFileSync("git", args, { cwd, stdio: "ignore", windowsHide: true, timeout: 60000 })) {
+// auf den git-Stand (`git checkout`), unversionierte werden gelöscht. Rückgabe: Fehlertexte. `erlaubt` bestimmt, welche Pfade der Läufer anfasst.
+const imArbeitsbaum = (pfad) => pfad !== "" && !pfad.startsWith("/") && !/^[A-Za-z]:/.test(pfad) && !pfad.split(/[\\/]/).some((t) => t === ".." || t === ".git")
+function setzeZurueck(cwd, pfade, vorher, nachher, git, erlaubt, grund) {
   const fehler = []
   for (const pfad of pfade) {
     try {
-      if (!pfad.startsWith("data/")) throw new Error("außerhalb von data/")
+      if (!erlaubt(pfad)) throw new Error(grund)
       const abs = join(cwd, pfad)
       const davor = vorher.get(pfad)
       if (davor?.bytes) writeFileSync(abs, davor.bytes)
@@ -366,6 +371,10 @@ export function datenZuruecksetzen(cwd, pfade, vorher, nachher, git = (args) => 
   }
   return fehler
 }
+const gitAusfuehren = (cwd) => (args) => execFileSync("git", args, { cwd, stdio: "ignore", windowsHide: true, timeout: 60000 })
+export function datenZuruecksetzen(cwd, pfade, vorher, nachher, git = gitAusfuehren(cwd)) {
+  return setzeZurueck(cwd, pfade, vorher, nachher, git, (p) => p.startsWith("data/"), "außerhalb von data/")
+}
 
 // Prüft nach einem Mutanten die Datenwache: Rückgabe { daten: [Pfade], fehler: [Rücksetzfehler] } (leer = sauber).
 export function pruefeDatenNach(cwd, vorher) {
@@ -374,6 +383,39 @@ export function pruefeDatenNach(cwd, vorher) {
   const daten = veraenderteDaten(vorher, nachher)
   return { daten, fehler: daten.length > 0 ? datenZuruecksetzen(cwd, daten, vorher, nachher) : [] }
 }
+
+// Arbeitsbaum-Wache (N-363, 13.12.2026): dieselbe Beobachtung für alles außerhalb von data/ (das die Datenwache oben schon deckt).
+// Anlass: ein Mutant überschrieb eine echte Datei unter tools/kennzahlen/, ein anderer legte im Wurzelordner eine Datei ab.
+const gitStatusBaum = (cwd) => {
+  const r = spawnSync("git", ["status", "--porcelain", "-z", "-uall"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 60000 })
+  return r.status === 0 ? r.stdout : null
+}
+
+// Stand des Arbeitsbaums ohne data/ und ohne die Dateien, die der Läufer selbst mutiert (`ausgenommen`: Pfade relativ zu cwd); null ohne git.
+export function leseBaumStand(cwd, ausgenommen = [], git = gitStatusBaum) {
+  const stand = leseDatenStand(cwd, git)
+  if (stand === null) return null
+  const aus = new Set(ausgenommen)
+  return new Map([...stand].filter(([pfad]) => !pfad.startsWith("data/") && !aus.has(pfad)))
+}
+
+export function baumZuruecksetzen(cwd, pfade, vorher, nachher, git = gitAusfuehren(cwd)) {
+  return setzeZurueck(cwd, pfade, vorher, nachher, git, imArbeitsbaum, "außerhalb des Arbeitsbaums")
+}
+
+// Nach einem Mutanten: { baum: [Pfade], fehler: [Rücksetzfehler] } (leer = sauber).
+export function pruefeBaumNach(cwd, vorher, ausgenommen) {
+  const nachher = leseBaumStand(cwd, ausgenommen)
+  if (!vorher || !nachher) return { baum: [], fehler: [] }
+  const baum = veraenderteDaten(vorher, nachher)
+  return { baum, fehler: baum.length > 0 ? baumZuruecksetzen(cwd, baum, vorher, nachher) : [] }
+}
+
+// Pfade der Mutation relativ zu cwd mit Schrägstrichen, wie `git status` sie nennt.
+export const relativZuCwd = (cwd, pfade) => pfade.map((p) => relative(cwd, p).split(sep).join("/"))
+
+// Befundtext je Wache: „schreibt in data/: …“ bzw. „schreibt außerhalb von data/: …“.
+export const befundText = (ort, pfade, fehler) => `schreibt ${ort}: ${pfade.join(", ")}${fehler.length > 0 ? ` (Rücksetzen fehlgeschlagen: ${fehler.join("; ")})` : " (zurückgesetzt)"}`
 
 // --json: je Mutant ein Eintrag, Werte wie der Läufer sie kennt (ergebnis = Urteil unverändert, faengt = erster roter Test).
 export function jsonEintraege(zeilen) {
@@ -414,6 +456,8 @@ async function lauf(opt, mutanten, originale) {
       for (const [pfad, text] of plan.texte) schreibeMutant(pfad, text)
       const start = Date.now()
       const datenVorher = leseDatenStand(opt.cwd)
+      const mutiert = relativZuCwd(opt.cwd, [...plan.texte.keys()])
+      const baumVorher = leseBaumStand(opt.cwd)
       z = { ...z, ...(await probiereTests(tests, opt.cwd, opt.timeout)) }
       if (z.kontrolle && z.urteil === "GRÜN" && Date.now() - start < KONTROLLE_MIN_MS) {
         z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell, Test prüft vermutlich nichts" }
@@ -421,8 +465,13 @@ async function lauf(opt, mutanten, originale) {
       for (const [pfad, bytes] of originale) writeFileSync(pfad, bytes)
       const wache = pruefeDatenNach(opt.cwd, datenVorher)
       if (wache.daten.length > 0) {
-        const text = `schreibt in data/: ${wache.daten.join(", ")}${wache.fehler.length > 0 ? ` (Rücksetzen fehlgeschlagen: ${wache.fehler.join("; ")})` : " (zurückgesetzt)"}`
+        const text = befundText("in data/", wache.daten, wache.fehler)
         z = { ...z, daten: wache.daten, detail: z.detail ? `${z.detail}; ${text}` : text }
+      }
+      const baumWache = pruefeBaumNach(opt.cwd, baumVorher, mutiert)
+      if (baumWache.baum.length > 0) {
+        const text = befundText("außerhalb von data/", baumWache.baum, baumWache.fehler)
+        z = { ...z, baum: baumWache.baum, detail: z.detail ? `${z.detail}; ${text}` : text }
       }
     }
     z = { ...z, dauerMs: Date.now() - beginn }

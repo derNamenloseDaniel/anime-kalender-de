@@ -145,8 +145,8 @@ assert.equal(aufrufe.length, 2, 'dasselbe Paar wird einmal gefragt (cat-file, lo
 console.log('  ✓ Beleg-Commit: existiert und berührt den Namen; erfunden, falscher Commit, flacher Klon')
 
 // Liste fremder Namen (reine Logik): Quelle Pflicht, Name im Code ist eigen, ungenannt warnt.
-const fr = fremdFehler({ fremdEins: 'AniList-API', fremdZwei: 'ADN', ohneA: '', ohneB: '  ', ohneC: 5, imCodeA: 'AniList', imCodeB: 'ADN', altEins: 'AniList', altZwei: 'ADN' }, new Set(['imCodeA', 'imCodeB']), new Set(['fremdEins', 'fremdZwei', 'ohneA', 'ohneB', 'ohneC', 'imCodeA', 'imCodeB']))
-assert.deepEqual(fr.fehler, ['ohneA: Quelle fehlt', 'ohneB: Quelle fehlt', 'ohneC: Quelle fehlt', 'imCodeA: steht im Code, ist also kein fremder Name (aus der Liste streichen)', 'imCodeB: steht im Code, ist also kein fremder Name (aus der Liste streichen)'])
+const fr = fremdFehler({ fremdEins: 'AniList-API', fremdZwei: 'ADN', ohneA: '', ohneB: '     ', ohneC: 5, ohneD: 'ab', imCodeA: 'AniList', imCodeB: 'ADN', altEins: 'AniList', altZwei: 'ADN' }, new Set(['imCodeA', 'imCodeB']), new Set(['fremdEins', 'fremdZwei', 'ohneA', 'ohneB', 'ohneC', 'ohneD', 'imCodeA', 'imCodeB']))
+assert.deepEqual(fr.fehler, ['ohneA: Quelle fehlt', 'ohneB: Quelle fehlt', 'ohneC: Quelle fehlt', 'ohneD: Quelle fehlt', 'imCodeA: steht im Code, ist also kein fremder Name (aus der Liste streichen)', 'imCodeB: steht im Code, ist also kein fremder Name (aus der Liste streichen)'])
 assert.deepEqual(fr.warnungen, ['altEins: keine Doku nennt ihn mehr (aus der Liste streichen)', 'altZwei: keine Doku nennt ihn mehr (aus der Liste streichen)'])
 assert.deepEqual(fremdFehler({}, new Set(), new Set()), { fehler: [], warnungen: [] })
 console.log('  ✓ Liste fremder Namen: Quelle Pflicht, Name im Code ist eigen, ungenannt warnt')
@@ -309,7 +309,7 @@ try {
   const ungenannt = lauf(fremdWurzel)
   assert.equal(ungenannt.status, 0, `ungenannte Einträge warnen nur (${ungenannt.stderr})`)
   assert.ok(ungenannt.stdout.includes('⚠ WARNUNG tools/wissen-bezeichner-fremd.json: altEins: keine Doku nennt ihn mehr') && ungenannt.stdout.includes('altZwei: keine Doku nennt ihn mehr'), ungenannt.stdout)
-  writeFileSync(fremdDatei, '{ "namen": [] }\n')
+  writeFileSync(fremdDatei, '{ "namen": ["fremdEins"] }\n')
   assert.notEqual(lauf(fremdWurzel).status, 0, 'kaputte Liste ist kein Grün')
   rmSync(fremdDatei)
   const ohneListe = lauf(fremdWurzel)

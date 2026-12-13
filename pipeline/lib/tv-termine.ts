@@ -193,6 +193,7 @@ export function sendungenAnhaengen(
     const nummern = eigene?.folgen.length ? nummernNachTitel(eigene.folgen, !eigene.url) : undefined
     // Der aniSearch-Ersatz nummeriert nur die Sendung; Staffelzuordnung und Termine (`nummeriereGruppe`) bleiben bei der führenden Liste, eine andere Nummer dort verschöbe Staffeln.
     const ersatzNummern = eigene?.ersatz ? nummernNachTitel(eigene.ersatz, false) : undefined
+    const gesichtetDavor = letzteGesichtete(r.schedule?.observed, liste.map((x) => berlinTag(x.start)).sort()[0])
     r.sendungen = lueckeSchliessen(liste
       .sort((a, b) => a.start.localeCompare(b.start))
       .map((s) => {
@@ -214,7 +215,7 @@ export function sendungenAnhaengen(
           ...(nr ? { nr } : {}),
           ...(url ? { url } : {}),
         }
-      }), eigene)
+      }), eigene, gesichtetDavor)
   }
 }
 
@@ -566,12 +567,15 @@ function titelBeiNummer(liste: WikiFolge[] | undefined, relativ: boolean, n: num
  * trägt keine Nummer (Wiederholungen und Programmwechsel verschieben sie), Titelähnlichkeit allein wäre die Heuristik, die `aehnlicherKern` bewusst eng hält (2 Zeichen)
  *. Sonst bleibt die Sendung ohne Nummer.
  */
-export function lueckeSchliessen<T extends SendungNr>(sendungen: T[], eigene: WikiListen[string] | undefined): T[] {
+export function lueckeSchliessen<T extends SendungNr>(sendungen: T[], eigene: WikiListen[string] | undefined, davor: number[] = []): T[] {
   if (!eigene) return sendungen
+  const verlauf = [...davor, ...sendungen.map((x) => x.nr)]
   return sendungen.map((s, i) => {
     const vor = sendungen[i - 1]?.nr
     const nach = sendungen[i + 1]?.nr
-    if (!s.folge || s.nr !== undefined || vor === undefined || nach !== vor + 2) return s
+    if (!s.folge || s.nr !== undefined) return s
+    if (nach === undefined) return anschlussAmListenende(s, verlauf.slice(0, davor.length + i).slice(-ANSCHLUSS_LAUF), eigene, sendungen)
+    if (vor === undefined || nach !== vor + 2) return s
     const n = vor + 1
     const kern = folgenKern(s.folge)
     const dt = [titelBeiNummer(eigene.folgen, !eigene.url, n), titelBeiNummer(eigene.ersatz, false, n), titelBeiNummer(eigene.adn, false, n)].find((t) => {
@@ -582,4 +586,38 @@ export function lueckeSchliessen<T extends SendungNr>(sendungen: T[], eigene: Wi
     })
     return dt === undefined || sendungen.some((x) => x.nr === n) ? s : { ...s, nr: n }
   })
+}
+
+/** Die höchste Nummer einer Liste in der Zählung der Sendungsnummern (wie `titelBeiNummer`); 0 bei leerer oder fehlender Liste. */
+function hoechsteNummer(liste: WikiFolge[] | undefined, relativ: boolean): number {
+  if (!liste?.length) return 0
+  const erste = relativ ? Math.min(...liste.map((f) => f.nr)) : 1
+  return Math.max(...liste.map((f) => f.nr)) - erste + 1
+}
+
+/** Zahl der Sendungen vor der unbekannten, die lückenlos aufsteigend nummeriert sein müssen, damit der Anschluss am Listenende gilt. */
+const ANSCHLUSS_LAUF = 3
+
+/** Die letzten Nummern, die der Termin vor dem ersten Sendetag des Fensters schon gesichtet hat (`schedule.observed`: Nummer → Tag), nach Tag geordnet (gleicher Tag: nach Nummer, denn ganzzahlige Schlüssel kommen aufsteigend und `sort` ist stabil); leer ohne Tag oder Sichtung. */
+export function letzteGesichtete(observed: Record<number, string> | undefined, ersterTag = ''): number[] {
+  if (!observed) return []
+  return Object.entries(observed)
+    .filter(([, tag]) => tag < ersterTag)
+    .sort(([, a], [, b]) => a.localeCompare(b))
+    .map(([nr]) => Number(nr))
+    .slice(-ANSCHLUSS_LAUF)
+}
+
+/**
+ * **Anschluss am Listenende (13.12.2026, Beyblade X):** Eine Sendung ohne Nummer, deren Folgentitel keine Liste führt, ist die Folge nach der letzten
+ * gesichteten, wenn die drei Sendungen davor lückenlos aufsteigend nummeriert sind (`vorher`: …, n−2, n−1) **und** alle Listen des Titels genau bei n−1
+ * enden: Die Liste hinkt der Ausstrahlung hinterher (RTL+ führte am 12.12.2026 bis 127, TOGGO plus zeigte eine Woche nach Folge 127 einen Titel, den keine
+ * Liste kennt). Ohne den lückenlosen Lauf gilt nichts: Super Wings läuft in Listenreihenfolge durcheinander, dort wäre „nach der letzten“ Zufall. Nur ein
+ * Schritt über das Ende; ein zweiter unbekannter Titel in Folge bleibt ohne Nummer. Eine Liste, die weiter reicht, schaltet die Regel ab.
+ */
+function anschlussAmListenende<T extends SendungNr>(s: T, vorher: (number | undefined)[], eigene: WikiListen[string], sendungen: T[]): T {
+  const vor = vorher.at(-1)
+  if (vor === undefined || vorher.length < ANSCHLUSS_LAUF || vorher.some((x, k) => x !== vor - (vorher.length - 1 - k))) return s
+  const ende = Math.max(hoechsteNummer(eigene.folgen, !eigene.url), hoechsteNummer(eigene.ersatz, false), hoechsteNummer(eigene.adn, false))
+  return ende !== vor || sendungen.some((x) => x.nr === vor + 1) ? s : { ...s, nr: vor + 1 }
 }

@@ -2109,7 +2109,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "s.folge ? adnNummer(eigene?.adn, s.folge) : undefined",
     "ersetze": "s.folge ? undefined : adnNummer(eigene?.adn, s.folge)",
-    "zeile": 202
+    "zeile": 203
    }
   ],
   "tests": [
@@ -2124,7 +2124,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, s.folge)",
     "ersetze": "adnNummer(s.folge, eigene?.adn)",
-    "zeile": 202
+    "zeile": 203
    }
   ],
   "tests": [
@@ -2139,7 +2139,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, s.folge)",
     "ersetze": "adnNummer(s.folge)",
-    "zeile": 202
+    "zeile": 203
    }
   ],
   "tests": [
@@ -2154,7 +2154,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, s.folge)",
     "ersetze": "adnNummer(eigene?.adn)",
-    "zeile": 202
+    "zeile": 203
    }
   ],
   "tests": [
@@ -2169,7 +2169,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined",
     "ersetze": "vorspannOhne ? undefined : (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne))",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2184,7 +2184,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummern, vorspannOhne)",
     "ersetze": "nummerFuer(vorspannOhne, nummern)",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2199,7 +2199,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummern, vorspannOhne)",
     "ersetze": "nummerFuer(vorspannOhne)",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2214,7 +2214,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummern, vorspannOhne)",
     "ersetze": "nummerFuer(nummern)",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2229,7 +2229,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
     "ersetze": "nummerAusMutter(vorspannOhne, wiki[String(s.nummernAus)])",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2244,7 +2244,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
     "ersetze": "nummerAusMutter(vorspannOhne)",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2259,7 +2259,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
     "ersetze": "nummerAusMutter(wiki[String(s.nummernAus)])",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [
@@ -2274,7 +2274,7 @@
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "String(s.nummernAus)",
     "ersetze": "String()",
-    "zeile": 203
+    "zeile": 204
    }
   ],
   "tests": [

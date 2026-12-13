@@ -24,6 +24,8 @@ assert.deepEqual(ermittleStand(gitMit(alle)), { haupt: 'aaaaaaaaa', zug: 'bbbbbb
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'fetch -q origin +zug:refs/remotes/origin/zug': new Error('Netz') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: 7 }, 'Fetch-Fehler: alter origin/zug zählt weiter')
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --short=9 origin/zug': new Error('kein zug') })), { haupt: 'aaaaaaaaa', zug: null, voraus: null })
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-list --count HEAD..origin/zug': 'x' })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null })
+assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-list --count HEAD..origin/zug': new Error('rev-list scheitert') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null }, 'rev-list scheitert: keine Zahl, nicht gleich')
+assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-list --count HEAD..origin/zug': '' })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null }, 'leere Ausgabe: keine Zahl')
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --is-shallow-repository': 'true\n' })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null }, 'flacher Klon: keine Zahl')
 assert.deepEqual(ermittleStand(gitMit({ ...alle, 'rev-parse --is-shallow-repository': new Error('altes git') })), { haupt: 'aaaaaaaaa', zug: 'bbbbbbbbb', voraus: null }, 'Flachheit unbekannt: keine Zahl')
 const gemeldet = []

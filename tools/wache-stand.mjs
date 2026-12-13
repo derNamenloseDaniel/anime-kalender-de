@@ -23,7 +23,7 @@ export function ermittleStand(git, melde = () => {}) {
   const haupt = versuche(['rev-parse', '--short=9', 'HEAD'])
   versuche(['fetch', '-q', 'origin', '+zug:refs/remotes/origin/zug'])
   const zug = versuche(['rev-parse', '--short=9', 'origin/zug'])
-  const n = zug && versuche(['rev-parse', '--is-shallow-repository']) === 'false' ? Number(versuche(['rev-list', '--count', 'HEAD..origin/zug'])) : NaN
+  const n = zug && versuche(['rev-parse', '--is-shallow-repository']) === 'false' ? Number(versuche(['rev-list', '--count', 'HEAD..origin/zug']) || NaN) : NaN
   return { haupt, zug, voraus: Number.isInteger(n) ? n : null }
 }
 

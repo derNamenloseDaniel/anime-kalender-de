@@ -1,8 +1,8 @@
 [
   {"name": "Kontrolle unmutiert", "aenderungen": []},
-  {"name": "Stiller Ausstieg: zurückgestellter PR gilt als fertig (bekommt bei Merge-Fehler keine Zeile)", "datei": "tools/nacht-merger.mjs", "suche": "if (r !== 'spaeter') e.fertig = true", "ersetze": "e.fertig = true", "zeile": 553, "tests": ["node tools/nacht-merger.test.mjs"]},
-  {"name": "Stiller Ausstieg: kein PR wird je als fertig markiert (jeder bekommt die Zeile)", "datei": "tools/nacht-merger.mjs", "suche": "if (r !== 'spaeter') e.fertig = true", "ersetze": "void 0", "zeile": 553, "tests": ["node tools/nacht-merger.test.mjs"]},
-  {"name": "Stiller Ausstieg: Auswahl der Ungeprüften leer (keine Zeile)", "datei": "tools/nacht-merger.mjs", "suche": "erste.filter((x) => x.fertig !== true)", "ersetze": "[]", "zeile": 601, "tests": ["node tools/nacht-merger.test.mjs"]},
-  {"name": "Stiller Ausstieg: Zeile ohne unentschieden-Zählung", "datei": "tools/nacht-merger.mjs", "suche": "z.unentschieden.push(`#${e.vor.nummer}`)\n  }\n}", "ersetze": "void 0\n  }\n}", "zeile": 603, "tests": ["node tools/nacht-merger.test.mjs"]},
-  {"name": "Stiller Ausstieg: Meldung wird im Lauf nicht aufgerufen", "datei": "tools/nacht-merger.mjs", "suche": "  ungeprueftMelden(welt, z, erste)\n", "ersetze": "", "zeile": 634, "tests": ["node tools/nacht-merger.test.mjs"]}
+  {"name": "Stiller Ausstieg: zurückgestellter PR gilt als fertig (bekommt bei Merge-Fehler keine Zeile)", "datei": "tools/nacht-merger.mjs", "suche": "if (r !== 'spaeter') e.fertig = true", "ersetze": "e.fertig = true", "zeile": 563, "tests": ["node tools/nacht-merger.test.mjs"]},
+  {"name": "Stiller Ausstieg: kein PR wird je als fertig markiert (jeder bekommt die Zeile)", "datei": "tools/nacht-merger.mjs", "suche": "if (r !== 'spaeter') e.fertig = true", "ersetze": "void 0", "zeile": 563, "tests": ["node tools/nacht-merger.test.mjs"]},
+  {"name": "Stiller Ausstieg: Auswahl der Ungeprüften leer (keine Zeile)", "datei": "tools/nacht-merger.mjs", "suche": "erste.filter((x) => x.fertig !== true)", "ersetze": "[]", "zeile": 611, "tests": ["node tools/nacht-merger.test.mjs"]},
+  {"name": "Stiller Ausstieg: Zeile ohne unentschieden-Zählung", "datei": "tools/nacht-merger.mjs", "suche": "z.unentschieden.push(`#${e.vor.nummer}`)\n  }\n}", "ersetze": "void 0\n  }\n}", "zeile": 613, "tests": ["node tools/nacht-merger.test.mjs"]},
+  {"name": "Stiller Ausstieg: Meldung wird im Lauf nicht aufgerufen", "datei": "tools/nacht-merger.mjs", "suche": "  ungeprueftMelden(welt, z, erste)\n", "ersetze": "", "zeile": 644, "tests": ["node tools/nacht-merger.test.mjs"]}
 ]

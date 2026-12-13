@@ -16,6 +16,10 @@
  * `speicher` (je Lauf) behalten: zwei PRs teilen sich fast alle Listen, die erste Prüfung eines Laufs liest sie einmal. Die Überlagerung braucht je PR einen
  * Vergleich (Basis gegen PR-Kopf) mehr.
  *
+ * Vorladen (N-357, 13.12.2026): Den Kaltstart zahlt sonst der erste geprüfte PR eines Laufs mit seiner Zeit: in sieben Läufen der Nacht 12./13.12. brauchte „anker“
+ * des ersten PR 167 bis 253 s, die der übrigen 2 bis 12 s; bei 180 s Grenze je PR fiel der erste PR durch (Läufe 03:05 und 03:45 UTC ohne Merge). `listenVorladen`
+ * liest alle Listen der Basis in den `speicher`, bevor die Zeit des PR läuft (`nacht-merger.mjs` bucht es als eigenen Schritt „kaltstart“ außerhalb der Grenze).
+ *
  * Kaltstart (N-331): Der Merger läuft im Checkout von main, also liegen fast alle Listen der Basis schon auf der Platte. Eine Liste, deren Git-Blob-Kennung
  * (SHA-1 über „blob <Länge>“, ein Nullbyte und den Inhalt) der Kennung im Verzeichnis der Basis gleicht, ist byteweise dieselbe Datei und wird von der Platte
  * gelesen (`lokalLesen`), ohne Abruf; nur abweichende oder fehlende Listen gehen über die Schnittstelle. Das Ergebnis ist gleich, weil die Kennung den Inhalt festlegt.
@@ -94,6 +98,36 @@ function lieser(gh, repo, { basis, kopf, pfade }, speicher, lokal) {
     return liesAm(gh, repo, pfad, vomKopf ? kopf : basis, speicher, vomKopf ? undefined : blob.get(pfad), lokal)
   }
   return { lies, listen: () => [...blob.keys()] }
+}
+
+/**
+ * Liest alle Listen der Basis `basisName` in den `speicher` (Blob-Kennung, wie `lieser`), damit die Ankerprüfung des ersten PR eines Laufs sie nicht mehr
+ * einzeln holt. Rückgabe: Zahl der Listen. Ein Fehler wirft (der Aufrufer behandelt ihn: die Prüfung holt dann wie bisher).
+ */
+export function listenVorladen(gh, repo, basisName, speicher, lokal = lokalLesen) {
+  const basis = gh(['api', `repos/${repo}/git/ref/heads/${basisName}`, '--jq', '.object.sha']).trim()
+  const { lies, listen } = lieser(gh, repo, { basis, kopf: basis, pfade: [] }, speicher, lokal)
+  const namen = listen()
+  for (const n of namen) lies(n)
+  return namen.length
+}
+
+/**
+ * `ankerVorladen(pr)` der echten Welt: lädt die Listen der Basis des PR einmal je Lauf und Basis in den `speicher` (true = hat gearbeitet, sonst false). Ein Fehler
+ * wirft nicht, sondern steht als Zeile im Protokoll (`zeile`); die Ankerprüfung holt die Listen dann selbst, und der Versuch wird nicht wiederholt.
+ */
+export function ankerVorlader(gh, repo, speicher, zeile, lokal = lokalLesen) {
+  const vorgeladen = new Set()
+  return (pr) => {
+    if (!pr.basis || vorgeladen.has(pr.basis)) return false
+    vorgeladen.add(pr.basis)
+    try {
+      listenVorladen(gh, repo, pr.basis, speicher, lokal)
+    } catch (e) {
+      zeile(`Vorladen der Mutationslisten für ${pr.basis} fehlgeschlagen (${String(e.message).split('\n')[0]}); die Ankerprüfung holt sie selbst`)
+    }
+    return true
+  }
 }
 
 /**

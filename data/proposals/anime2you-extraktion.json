@@ -3024,10 +3024,6 @@
       "am": "2026-12-06",
       "vorschlaege": 0
     },
-    "1081170": {
-      "am": "2026-12-13",
-      "vorschlaege": 1
-    },
     "1081194": {
       "am": "2026-12-06",
       "vorschlaege": 0
@@ -3494,11 +3490,6 @@
       "am": "2026-12-12",
       "vorschlaege": 6
     },
-    "1084340": {
-      "am": "2026-12-13",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1084384": {
       "am": "2026-12-13",
       "vorschlaege": 0,
@@ -3552,24 +3543,10 @@
       "vorschlaege": 0,
       "grund": "Hintergrund zum Opening-Song, kein neuer DE-Termin"
     },
-    "1084786": {
-      "am": "2026-12-13",
-      "vorschlaege": 1
-    },
     "1084815": {
       "am": "2026-12-13",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1084821": {
-      "am": "2026-12-13",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1084894": {
-      "am": "2026-12-13",
-      "vorschlaege": 0,
-      "grund": "nur japanische Ankündigung, kein Starttermin"
     }
   },
   "vorschlaege": [
@@ -26671,48 +26648,6 @@
       "artikelId": "1083850",
       "artikel": "Limitierte »Evangelion«-Armbanduhr von SEIKO angekündigt",
       "quelle": "https://www.anime2you.de/news/1083850/neue-limitierte-evangelion-seiko-armbanduhr/",
-      "veroeffentlicht": "2026-12-13",
-      "gelesenAm": "2026-12-13"
-    },
-    {
-      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
-      "zitat": "Der erste Kinofilm zu »The Apothecary Diaries« läuft seit dem 11. Dezember 2026 in den japanischen Lichtspielhäusern und kommt am 30. März 2027 durch Crunchyroll und Sony Pictures unter dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« auch in die deutschen Kinos.",
-      "art": "kino",
-      "sprache": "unklar",
-      "plattform": "kino",
-      "datum": "2027-03-30",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll und Sony Pictures",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Dienstag",
-      "warnungen": [],
-      "artikelId": "1084786",
-      "artikel": "Erster »Apothecary Diaries«-Kinofilm musste deutlich gekürzt werden",
-      "quelle": "https://www.anime2you.de/news/1084786/apothecary-diaries-kinofilm-musste-gekuerzt/",
-      "veroeffentlicht": "2026-12-13",
-      "gelesenAm": "2026-12-13"
-    },
-    {
-      "titel": "Kagurabachi",
-      "zitat": "Die Umsetzung von »Kagurabachi« startet im April 2027 bei Crunchyroll im Simulcast.",
-      "art": "ankuendigung",
-      "sprache": "unklar",
-      "plattform": "crunchyroll",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [],
-      "artikelId": "1081170",
-      "artikel": "Das sind Japans beliebteste Anime, Manga und Games im Jahr 2026",
-      "quelle": "https://www.anime2you.de/news/1081170/japan-beliebteste-anime-manga-games-2026/",
       "veroeffentlicht": "2026-12-13",
       "gelesenAm": "2026-12-13"
     }

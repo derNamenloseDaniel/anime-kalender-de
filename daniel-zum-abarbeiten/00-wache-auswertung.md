@@ -1353,3 +1353,15 @@ Urteil: gewollt · Bestandsstand 48967063543 · 30 Termine weniger
 **Wo sind echte Risiken und Lücken?** Die Doppelmeldung kostet Aufmerksamkeit, und ein echter zweiter Verlust im selben Fenster ginge in der alten Zeile unter. Die Offen-Punkte vom Vormittag (RTL+-Ablauf, Verteilung der 30 Termine) sind unverändert nicht nachgestellt.
 
 **Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request.
+
+## 13.12.2026, abends — Bestandsbau rot (Lauf 49157057511, Issue #6779)
+
+(Kein Wache-Befund, sondern roter Bau; hier geführt, damit der Verlauf an einer Stelle steht.)
+
+**Was läuft korrekt.** Die Zusicherung `check-sonderfolgen.ts` hat gehalten, der rote Pfad hat nichts committet, und #6782 (zurückgestellte Titel zählen in den Bestandsprüfungen nicht als verloren) ist im Stand enthalten (`merge-base --is-ancestor 7ae728c6 1acebfa4` ja): die Prüfungen zu 99147 liefen diesmal durch („Kein offener Treffer, zurückgestellt: 99147@B0HLSJNZNQ“).
+
+**Wo ist Verbesserungspotenzial?** Das Protokoll nennt bei `check-sonderfolgen` nur `[[25],[25]]`, nicht welche Blöcke das sind; die Meldung sollte Titel und Zeilen der Treffer nennen.
+
+**Wo sind echte Risiken und Lücken?** Im Lauf-Stand standen zwei Disney+-Belege für Undead Unluck (154116) mit `to: 25` und `sonderfolgen [25]`; im Repo (`1acebfa4`, `main`) nur einer, `check-sonderfolgen` ist dort grün (18 Zusicherungen). Woher der zweite Block kam, ist nicht nachgestellt: das Artefakt enthält `dub-confirmed.yaml` nach dem Zurücksetzen, also ohne ihn. Dieselbe Lücke wie in #6779 am Vormittag.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Die Prüfung `uu.length === 1` ist streng: ein zweiter, gleichartiger Beleg macht sie rot.

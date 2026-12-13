@@ -530,7 +530,7 @@
     durchgangKnopf(kopf, zaehlung.offen)
 
     dialogUebernahmeHinweis(kopf)
-    dialogUmschalter(kopf, erledigte, ruhende)
+    dialogUmschalter(kopf, zeigeZurueck ? [] : erledigte, ruhende)
 
     const zu = document.createElement('button')
     zu.textContent = '×'

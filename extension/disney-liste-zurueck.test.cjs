@@ -39,7 +39,7 @@ const quelle = lies('disney.js')
 const von = quelle.indexOf('  function dialogOeffnen() {')
 const bis = quelle.indexOf('\n  }\n', von)
 const el = () => ({ style: {}, children: [], appendChild(k) { this.children.push(k); return k }, getBoundingClientRect: () => ({ top: 500 }) })
-function dialogLauf(zurueckAn) {
+function dialogLauf(zurueckAn, zurueckFn = bisFuer) {
   const zeilen = []
   const umschalter = []
   const seite = vm.createContext({
@@ -51,7 +51,7 @@ function dialogLauf(zurueckAn) {
     document: { createElement: el, body: el() },
     offeneEintraege: () => alle,
     istErledigt: erledigt,
-    zurueckBis: bisFuer,
+    zurueckBis: zurueckFn,
     disneyKasten: () => el(),
     durchgangKnopf: () => {},
     dialogUebernahmeHinweis: () => {},
@@ -60,13 +60,48 @@ function dialogLauf(zurueckAn) {
     dialogSchliessen: () => {},
   })
   vm.runInContext(`${quelle.slice(von, bis + 5)}\ndialogOeffnen()`, seite)
-  return { zeilen, umschalter }
+  return { zeilen, umschalter, zeigeZurueck: seite.zeigeZurueck }
 }
 const normal = dialogLauf(false)
 pruefe('Dialog: keine Zeile für den zurückgestellten Titel', normal.zeilen.join() === 'u2,u3', normal.zeilen)
 pruefe('Dialog: der Umschalter bekommt die zurückgestellten Titel', urls(normal.umschalter[0]?.[1]) === 'u1', normal.umschalter[0])
 const ansicht = dialogLauf(true)
 pruefe('Ansicht „zurückgestellt“: nur der zurückgestellte Titel als Zeile', ansicht.zeilen.join() === 'u1', ansicht.zeilen)
+
+/* Der echte Umschalter (`dialogUmschalter` aus disney.js, `akDisneyUmschalter` aus disney-durchgang.js): Beschriftung, Klick, Neuzeichnen. */
+const uVon = quelle.indexOf('  function dialogUmschalter(')
+const uBis = quelle.indexOf('\n  }\n', uVon)
+function umschalterLauf(zurueckAn, ruhende, gemeldete = []) {
+  const knoepfe = []
+  const ablauf = []
+  const s = vm.createContext({
+    globalThis: kontext,
+    document: { createElement: el },
+    dialogSchliessen: () => ablauf.push('zu'),
+    dialogOeffnen: () => ablauf.push('auf'),
+    kopf: { appendChild: (k) => knoepfe.push(k) },
+    ruhende,
+    gemeldete,
+  })
+  vm.runInContext(`let zeigeErledigte = false\nlet zeigeZurueck = ${zurueckAn}\n${quelle.slice(uVon, uBis + 5)}\ndialogUmschalter(kopf, gemeldete, ruhende)`, s)
+  return { knoepfe, ablauf, zeigeZurueck: () => vm.runInContext('zeigeZurueck', s) }
+}
+const aus = umschalterLauf(false, [{ url: 'u1' }])
+pruefe('Umschalter: ein Knopf „1 zurückgestellt zeigen“', aus.knoepfe.length === 1 && aus.knoepfe[0].textContent === '1 zurückgestellt zeigen', aus.knoepfe.map((k) => k.textContent))
+aus.knoepfe[0].onclick()
+pruefe('Umschalter: Klick schaltet die Ansicht ein und zeichnet neu (zu, auf)', aus.zeigeZurueck() === true && aus.ablauf.join() === 'zu,auf', { z: aus.zeigeZurueck(), a: aus.ablauf })
+const an = umschalterLauf(true, [{ url: 'u1' }])
+pruefe('Umschalter: in der Ansicht heißt der Knopf „ausblenden“', an.knoepfe[0]?.textContent === '1 zurückgestellt ausblenden', an.knoepfe.map((k) => k.textContent))
+an.knoepfe[0].onclick()
+pruefe('Umschalter: zweiter Klick schaltet zurück', an.zeigeZurueck() === false && an.ablauf.join() === 'zu,auf', an.ablauf)
+pruefe('Umschalter: ohne Zurückgestellte kein Knopf', umschalterLauf(false, []).knoepfe.length === 0)
+const beide = umschalterLauf(false, [{ url: 'u1' }], [{ url: 'u4' }])
+pruefe('Umschalter: Gemeldete und Zurückgestellte haben je einen Knopf', beide.knoepfe.map((k) => k.textContent).join() === '1 gemeldet zeigen,1 zurückgestellt zeigen', beide.knoepfe.map((k) => k.textContent))
+
+/* Rückfall: die Ansicht „zurückgestellt“ ohne Zurückgestellte (alle abgelaufen) zeigt wieder die normale Liste. */
+const leer = dialogLauf(true, () => null)
+pruefe('Rückfall: ohne Zurückgestellte steht die normale Liste da, die Ansicht ist aus', leer.zeilen.join() === 'u1,u2,u3' && leer.zeigeZurueck === false, { z: leer.zeilen, an: leer.zeigeZurueck })
+pruefe('Ansicht „zurückgestellt“: kein „gemeldet“-Knopf, der dort nichts ändert', ansicht.umschalter[0]?.[0]?.length === 0, ansicht.umschalter[0])
 
 console.log(fehler.length ? `\n${fehler.length} Prüfung(en) fehlgeschlagen.` : '\nAlle Prüfungen bestanden.')
 process.exit(fehler.length ? 1 : 0)

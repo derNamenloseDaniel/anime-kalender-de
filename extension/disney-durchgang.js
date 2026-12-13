@@ -250,6 +250,17 @@
     if (zurueck) return eintraege.filter(ruht)
     return eintraege.filter((e) => (istErledigt(e) ? erledigte : !ruht(e)))
   }
+  /** Umschaltknopf der Prüfliste (`gemeldet zeigen`, `zurückgestellt zeigen`): hängt ihn an `kopf`, Klick schaltet um und zeichnet neu. */
+  globalThis.akDisneyUmschalter = (dok, kopf, text, umschalten, neuZeichnen) => {
+    const knopf = dok.createElement('button')
+    knopf.type = 'button'
+    knopf.style.cssText =
+      'padding:2px 9px;border-radius:6px;border:1px solid #ffffff33;background:none;' +
+      'color:#fff;font:11px system-ui,sans-serif;cursor:pointer'
+    knopf.textContent = text
+    knopf.onclick = () => (umschalten(), neuZeichnen())
+    kopf.appendChild(knopf)
+  }
   globalThis.akDisneyEndeText = endeText
   globalThis.akDisneyGebietGesperrt = gebietGesperrt
   if (typeof document === 'undefined' || typeof location === 'undefined') return

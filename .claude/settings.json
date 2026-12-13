@@ -91,6 +91,12 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stand-prs.js\"",
             "timeout": 60,
             "async": true
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/ziele-prs.js\"",
+            "timeout": 60,
+            "async": true
           }
         ]
       }
@@ -155,6 +161,12 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stand-prs.js\"",
+            "timeout": 60,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/ziele-prs.js\"",
             "timeout": 60,
             "async": true
           }

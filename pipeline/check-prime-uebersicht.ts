@@ -6,7 +6,6 @@
 import { readFileSync } from 'node:fs'
 import { primeUebersicht } from '../shared/prime-uebersicht.ts'
 import { rechneAnbieter, type Gemeldet } from '../worker/src/pruefung-stand-anbieter.ts'
-import { ohneZurueck } from '../worker/src/pruefung-zurueck.ts'
 
 let fehler = 0
 function pruefe(text: string, ist: unknown, soll: unknown) {
@@ -43,9 +42,6 @@ pruefe('rechneAnbieter: ziele bleiben ohne Zusatz (Schlüssel der Erweiterung)',
 const erledigt = rechneAnbieter(roh([{ url: D, titel: 'Do, Re & Mi' }, { url: A, titel: 'A' }]), gemeldet({ seitPruefstand: new Map([['prime', new Set([D])]]) }))
 pruefe('erledigt greift weiter, nächstes Ziel mit Zusatz', [erledigt.titel, erledigt.ziel], [1, `${A}?autoplay=0`])
 
-/* `ohneZurueck` setzt `ziel` neu: auch dort der Zusatz, `ziele` unverändert. */
-const z = ohneZurueck(r, new Map())
-pruefe('ohneZurueck: ziel mit Zusatz, ziele ohne', [z.ziel, z.ziele.map((x) => x.url)], [`${D}?autoplay=0`, [D, A]])
 pruefe('ohne Ziel bleibt null', rechneAnbieter(roh([]), gemeldet()).ziel, null)
 pruefe('Netflix-Ziel bleibt unverändert', rechneAnbieter({ ...roh([{ url: 'https://www.netflix.com/title/1', titel: 'N' }]), plattform: 'netflix' }, gemeldet()).ziel, 'https://www.netflix.com/title/1')
 

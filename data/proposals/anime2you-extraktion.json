@@ -3273,6 +3273,10 @@
       "am": "2026-12-10",
       "vorschlaege": 1
     },
+    "1082881": {
+      "am": "2026-12-13",
+      "vorschlaege": 1
+    },
     "1082936": {
       "am": "2026-12-11",
       "vorschlaege": 4
@@ -3496,6 +3500,11 @@
       "am": "2026-12-13",
       "vorschlaege": 6
     },
+    "1084528": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "grund": "Fan-Anekdote, kein Deutschland-Bezug"
+    },
     "1084669": {
       "am": "2026-12-12",
       "vorschlaege": 0,
@@ -3505,6 +3514,16 @@
       "am": "2026-12-13",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1084762": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin"
+    },
+    "1084772": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin"
     }
   },
   "vorschlaege": [
@@ -26562,6 +26581,29 @@
       "artikelId": "1084481",
       "artikel": "Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP",
       "quelle": "https://www.anime2you.de/news/1084481/sword-art-online-akiba-pass-aktion/",
+      "veroeffentlicht": "2026-12-13",
+      "gelesenAm": "2026-12-13"
+    },
+    {
+      "titel": "Petals of Reincarnation",
+      "zitat": "»Petals of Reincarnation« erscheint nach aktueller Planung am 25. März 2027 in einer Komplettbox auf Blu-ray. Diese beinhaltet alle 13 Episoden mit deutscher und japanischer Sprachfassung auf zwei Discs.",
+      "art": "disc",
+      "sprache": "deutsch",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082881",
+      "artikel": "»Petals of Reincarnation« erscheint als Blu-ray-Komplettbox",
+      "quelle": "https://www.anime2you.de/news/1082881/petals-of-reincarnation-blu-ray-komplettbox/",
       "veroeffentlicht": "2026-12-13",
       "gelesenAm": "2026-12-13"
     }

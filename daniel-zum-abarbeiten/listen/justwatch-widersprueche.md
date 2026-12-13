@@ -22,7 +22,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (796)
+### Kandidaten für neue Wege (798)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -507,6 +507,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Monster Girl Doctor (113286) | Crunchyroll | crunchyroll:GWDU8D9ZK | ja |
 | Monster Girl Doctor (113286) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7738eec0-dc61-49db-a6eb-03da87f75076 | nein |
 | Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:GEVUZ2K45 | ja |
+| Ranking of Kings (113717) | Crunchyroll | crunchyroll:GQJUG5GW1 | nein |
+| Ranking of Kings (113717) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3c05975-0da9-45b6-9651-3ece6d370ba8 | nein |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll | crunchyroll:G0DUNDJMP | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0ee3a766-c9d4-4545-8533-200068427531 | nein |
 | Mein Freund Tyrano: Für immer zusammen (111015) | Amazon Prime Video | amazon:amzn1.dv.gti.17b9832e-b798-4ebe-8eb2-c0d71c373160 | ja |

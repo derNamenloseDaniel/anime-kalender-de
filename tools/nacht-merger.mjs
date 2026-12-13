@@ -24,7 +24,7 @@ import { MIN_HASH } from './abnahme-freigabe.mjs'
 import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
-import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
+import { MERGER_LABEL, NACHPRUEFUNG_LABEL, brauchtNachpruefung, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -191,8 +191,15 @@ function toreVorMerge(welt, pr, z) {
   return bau.gewartet ? messe(welt, zeiten, 'status', () => statusTor(welt, pr, z)) : null
 }
 
-/** Gemergter Stufe-2-PR bekommt das Label (Daniel 27.11.2026: Prüfung nach dem Merge statt Tor davor); scheitert es, steht der Fehler im Protokoll, der Merge gilt. */
-export function markiereNachpruefung(welt, nummer) {
+/**
+ * Gemergter Stufe-2-PR bekommt das Label (Daniel 27.11.2026: Prüfung nach dem Merge statt Tor davor), seit 14.12.2026 (Antwort F-a) nur bei Nutzerwirkung
+ * (`brauchtNachpruefung(pfade)`); sonst steht „KEINE NACHPRÜFUNG“ im Protokoll. Scheitert das Label, steht der Fehler im Protokoll, der Merge gilt.
+ */
+export function markiereNachpruefung(welt, nummer, pfade) {
+  if (!brauchtNachpruefung(pfade)) {
+    welt.zeile(`KEINE NACHPRÜFUNG #${nummer} (keine Nutzerwirkung)`)
+    return
+  }
   try {
     welt.markiere(nummer, NACHPRUEFUNG_LABEL)
     welt.zeile(`NACHPRÜFUNG OFFEN #${nummer}: Label ${NACHPRUEFUNG_LABEL} gesetzt`)
@@ -474,7 +481,7 @@ function mergeKandidat(welt, pr, z) {
   z.gemergt.push(pr.nummer)
   welt.zeile(`GEMERGT #${pr.nummer}: ${pr.grund}`)
   markiereMerger(welt, pr.nummer)
-  if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
+  if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer, pr.pfade)
 }
 
 /** Ergebniszeile eines Union-Nachzugs (`welt.unionNachziehen`: art trocken oder nachgezogen). */

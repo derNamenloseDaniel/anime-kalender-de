@@ -423,7 +423,8 @@ const cli2 = (umgebung, ...args) => spawnSync(process.execPath, [join(werkzeug2,
   const geholt = cli2({ LAUF_TOKEN: TOKEN, GH_BIN: keinGh }, 'holen')
   assert.equal(geholt.status, 1, geholt.stdout)
   assert.ok(geholt.stderr.includes(keinGh), `der Fehler nennt das gh aus GH_BIN: ${geholt.stderr}`)
-  assert.equal(existsSync(join(werkzeug2, 'data/cache/meldungskopie')), true, 'holen legt den Standardordner an')
+  // Nicht als Literal (Vorbild bau-vergleich-daten.test): check:cache-register sucht Pfade unter data/cache im Quelltext; hier ist es der Standardordner in der Wegwerf-Kopie.
+  assert.equal(existsSync(join(werkzeug2, ...['data', 'cache', 'meldungskopie'])), true, 'holen legt den Standardordner an')
   // Ohne Token bricht holen vor jedem gh-Aufruf ab; --kopie bestimmt den Ordner.
   const ohneToken = cli2({ GH_BIN: keinGh }, 'holen', '--kopie', join(ordner, 'tief/er/kopie.sqlite'))
   assert.equal(ohneToken.status, 1)

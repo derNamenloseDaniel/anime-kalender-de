@@ -52,6 +52,11 @@ Verwendung), ergänzt Importe auf beiden Seiten und räumt sie auf. Zu wissen:
   `<ab>` ist die erste Zeile, die nach unten rutscht (Einfügestelle in der Zählung VOR der Einfügung), nicht die
   Zeile nach ihr. „0 Anker verschoben“ heißt fast immer: `<ab>` liegt hinter den Ankern; das Werkzeug nennt dann die Anker
   der Datei mit ihren Zeilen, den passenden `<ab>` wählst du darunter (Anlass N-304, 4× von Hand per sed).
+  **Neue Listen des Zweigs (N-310):** `--schieben` und `--ankern` lassen Listen aus, die der Zweig neu anlegt (nicht im Baum von
+  `origin/zug`); die Ergebniszeile nennt dann „N neue Listen ausgelassen“ samt Schalter. Schrieb der Bauer die neue Liste VOR der
+  Einfügung (Zeilen im alten Stand), hängt er `--mit-neuen` an (`--schieben <datei> <ab> <n> --mit-neuen`, `--ankern [<datei>] --mit-neuen`):
+  dann werden auch die neuen Listen bearbeitet, kein Schieben von Hand mehr. Stand die neue Liste schon im Endstand,
+  den Schalter nicht setzen (`--schieben` verrückte sie); `--ankern --mit-neuen` ist in beiden Fällen sicher, weil es nur auf die Ist-Zeile setzt.
 - **Ziel nie gleich Quelle** (12.11.2026): `abschnitt <datei> … <datei> fn` überschreibt die
   Datei und verliert die neue Funktion. Teilschritte einer schon ausgelagerten Funktion zuerst in
   der Ursprungsdatei herauslösen (Zieldatei = neue Datei), dann die große Funktion dorthin.

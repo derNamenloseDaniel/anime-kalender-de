@@ -1,0 +1,6 @@
+[
+  { "name": "Prüfliste: zurückgestellte Titel zählen nicht als vorhanden", "aenderungen": [{ "datei": "pipeline/lib/teilseiten.ts", "suche": " || zurueckIds.has(p.titleId)", "ersetze": "" }], "tests": ["npx tsx pipeline/check-prime-teilseiten.ts"] },
+  { "name": "Prüfliste: zurückgestellter Titel braucht keinen Grund mehr", "aenderungen": [{ "datei": "pipeline/lib/teilseiten.ts", "suche": ") && p.grund.length > 0))", "ersetze": "))" }], "tests": ["npx tsx pipeline/check-prime-teilseiten.ts"] },
+  { "name": "Notizseite: Quarantäne ignoriert", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "neu.filter((t) => !zurueckIds.has(trefferTitel(t)))", "ersetze": "[...neu]" }], "tests": ["npx tsx pipeline/check-handbeleg-notizseite.ts"] },
+  { "name": "Notizseite: jeder Treffer gilt als zurückgestellt", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "neu.filter((t) => !zurueckIds.has(trefferTitel(t)))", "ersetze": "[]" }], "tests": ["npx tsx pipeline/check-handbeleg-notizseite.ts"] }
+]

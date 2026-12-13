@@ -28,7 +28,7 @@ Lernen — Zahl, Datum oder „funktioniert“ belegen, Ansatz vergleichen, Rege
 Blätter: L belegen (vor jeder Behauptung, Freigabe, Planung, Probelauf, langem Weg), L belegen-2 (Planung, Ansatzvergleich, Probelauf, schneller Beweis), L regeln-pflegen (Neueinführung, Prüftisch, Wissen nachführen), L regeln-laden (Regeldatei ändern oder neu anlegen).
 
 Werkzeuge — bevor du „geht nicht“ sagst oder ein Werkzeug, einen Zugang, einen fremden Dienst suchst:
-Blatt: W wissen-und-werkzeuge (Erkenntnis festhalten, Werkzeug, Zugang, fremder Dienst, Secret).
+Blätter: W wissen-und-werkzeuge (Erkenntnis festhalten, Werkzeug, Zugang, fremder Dienst, Secret), W token-sparen (Lesen, Aufträge, Modellwahl, Wecker).
 
 Betrieb — Shell, Fenster, Server, Workflow, Lauf, D1:
 Blätter: R system-und-sicherheit (Shell, Server, Preview, Fenster, Ton), R daten-laeufe-architektur (Sammler, Zug, Lauf, Meldungskopie, roter Lauf, Bauweise, Newsletter, DSGVO).

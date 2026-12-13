@@ -195,6 +195,7 @@
         "disney-weg.js",
         "disney-offene-staffel.js",
         "disney-durchgang.js",
+        "disney-zurueck-melden.js",
         "disney.js"
       ],
       "css": [

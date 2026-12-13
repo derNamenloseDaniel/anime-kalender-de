@@ -1,6 +1,6 @@
 ---
 name: mockups
-description: Mockups für anime-kalender-de bauen und beauftragen — seit 11.10.2026 als Ausschnitt der Bühne (echte App, eingefrorene Fälle), nicht als HTML-Nachbau. Vor jedem neuen Mockup und jeder Auftragsvorlage für Fable-Entwürfe lesen.
+description: "Vor jedem neuen Mockup und jeder Auftragsvorlage für Fable-Entwürfe: Mockups als Ausschnitt der Bühne (echte App, eingefrorene Fälle), nicht als HTML-Nachbau."
 ---
 
 # Mockups auf der Bühne (Konzept freigegeben von Daniel, 11.10.2026)

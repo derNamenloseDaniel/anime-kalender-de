@@ -249,6 +249,23 @@ globalThis.akPrimeFrist = (text, gesehen) => {
   return [a.ok, a.ok ? a.grund : globalThis.akPrimeGrundMitLuecke(a.grund, gesehen?.gesamt, gesehen?.nummern)]
 }
 
+/*
+  Prime-Titelseiten öffnen in der Übersicht, nicht im Player (F177, 13.12.2026): Mit Fortschritt im Konto startet
+  `…/gp/video/detail/<ASIN>` sonst die Wiedergabe („S102 F1 fortsetzen“), `autoplay=0` zeigt die Übersicht. Nur an
+  Adressen anbringen, die wir öffnen — nie an Schlüssel oder Vergleiche. Dieselbe Regel wie `shared/prime-uebersicht.ts`
+  (die Erweiterung kann nichts importieren; `pipeline/check-prime-uebersicht.ts` hält beide gleich).
+*/
+globalThis.akPrimeUebersicht = (url) => {
+  if (!url || !/^https?:\/\/(?:www\.)?amazon\.de\/gp\/video\/detail\//i.test(url)) return url
+  const hash = url.indexOf('#')
+  const ohneHash = hash < 0 ? url : url.slice(0, hash)
+  const frage = ohneHash.indexOf('?')
+  const teile = (frage < 0 ? '' : ohneHash.slice(frage + 1)).split('&').filter(Boolean)
+  const istAutoplay = (t) => /^autoplay(=|$)/.test(t)
+  const neu = teile.some(istAutoplay) ? teile.map((t) => (istAutoplay(t) ? 'autoplay=0' : t)) : [...teile, 'autoplay=0']
+  return `${frage < 0 ? ohneHash : ohneHash.slice(0, frage)}?${neu.join('&')}${hash < 0 ? '' : url.slice(hash)}`
+}
+
 /* Je Abschnitt eine kurze Zeile für die Spur: HTTP-Status, gelesen/roh, Nummernbereich, Kollisionen. */
 globalThis.akPrimeAbschnittSpur = (abschnitte) =>
   (abschnitte?.log ?? []).map(

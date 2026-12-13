@@ -59,6 +59,12 @@ const grenze = gegenZug([], [{ art: 'abgelaufen', id: 'DD-02', schluessel: 'a-er
 assert.equal(grenze.liste.length, 0)
 const grenze2 = gegenZug([], [{ art: 'abgelaufen', id: 'DD-02', schluessel: 'a-erneuert' }], { 'DD-02': { 'a-erneuert': { grund: 'g', geprueft: '2026-12-01', ablauf: '2026-12-12' } } }, '2026-12-13')
 assert.equal(grenze2.liste.length, 1)
+// Derselbe Schlüssel unter einer anderen Regel ist nicht bekannt (Regel-Id zählt mit).
+const andere = gegenZug([{ id: 'DD-02', schluessel: 'c-bekannt', text: 't' }, { id: 'DD-19', schluessel: 'a-erneuert', text: 't' }], [], bekannt, '2026-12-13')
+assert.equal(andere.neu.length, 2)
+// Ablauf ohne gültiges ISO-Datum gilt nicht als erneuert.
+const kaputt = gegenZug([], [{ art: 'abgelaufen', id: 'DD-02', schluessel: 'a-erneuert' }, { art: 'abgelaufen', id: 'DD-02', schluessel: 'k2' }], { 'DD-02': { 'a-erneuert': { grund: 'g', geprueft: '2026-12-01', ablauf: 'später' }, k2: { grund: 'g', geprueft: '2026-12-01', ablauf: '2027-01-01' } } }, '2026-12-13')
+assert.deepEqual(kaputt.liste.map((b) => b.schluessel), ['a-erneuert'])
 // Kein zug-Stand: nichts wird abgezogen.
 const ohne = gegenZug(neu, liste, null, '2026-12-13')
 assert.equal(ohne.neu.length, 3)

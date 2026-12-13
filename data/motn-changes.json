@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 27
+    "2026-12": 30
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1317,7 +1317,7 @@
       "imdbId": "tt33613789",
       "tmdbId": "tv/261135",
       "dienst": "prime",
-      "am": "2026-11-18",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -3709,7 +3709,7 @@
       "imdbId": "tt27047709",
       "tmdbId": "tv/221880",
       "dienst": "prime",
-      "am": "2026-11-24",
+      "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -9199,7 +9199,7 @@
       "imdbId": "tt1051220",
       "tmdbId": "tv/64122",
       "dienst": "prime",
-      "am": "2026-12-06",
+      "am": "2026-12-12",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -10252,7 +10252,7 @@
       "imdbId": "tt2262308",
       "tmdbId": "tv/56295",
       "dienst": "prime",
-      "am": "2026-10-31",
+      "am": "2026-12-13",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -19429,7 +19429,62 @@
       "am": "2026-12-12",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "removed:10247048:prime": {
+      "art": "removed",
+      "titel": "Breaking News",
+      "originalTitel": "Breaking News",
+      "imdbId": "tt30798603",
+      "tmdbId": "tv/261138",
+      "dienst": "prime",
+      "am": "2026-12-13",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:733:prime": {
+      "art": "removed",
+      "titel": "Panchayat",
+      "originalTitel": "पंचायत",
+      "imdbId": "tt12004706",
+      "tmdbId": "tv/101352",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:15604:prime": {
+      "art": "removed",
+      "titel": "The Lava Field",
+      "originalTitel": "Hraunið",
+      "imdbId": "tt3655398",
+      "tmdbId": "tv/65656",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26608691:prime": {
+      "art": "removed",
+      "titel": "Super Race Freestyle",
+      "originalTitel": "Superrace Freestyle",
+      "imdbId": "tt42402567",
+      "tmdbId": "tv/304723",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:25910156:prime": {
+      "art": "removed",
+      "titel": "Dracula: Escape the Castle",
+      "originalTitel": "Dracula: Escape the Castle",
+      "imdbId": "tt7602404",
+      "tmdbId": "tv/322490",
+      "dienst": "prime",
+      "am": "2026-12-12",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-12T04:15:45.690Z"
+  "fetchedAt": "2026-12-13T04:14:49.111Z"
 }

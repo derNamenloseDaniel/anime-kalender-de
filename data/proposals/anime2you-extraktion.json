@@ -3487,10 +3487,19 @@
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung, Simulcast unbestätigt"
     },
+    "1084481": {
+      "am": "2026-12-13",
+      "vorschlaege": 6
+    },
     "1084669": {
       "am": "2026-12-12",
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin, kein Deutschland-Bezug"
+    },
+    "1084693": {
+      "am": "2026-12-13",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -26491,6 +26500,65 @@
       "quelle": "https://www.anime2you.de/news/1083192/ruffy-sprecherin-wollte-nicht-am-one-piece-reboot-mitwirken/",
       "veroeffentlicht": "2026-12-12",
       "gelesenAm": "2026-12-12"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray-Komplettbox der ersten Staffel",
+        "Blu-ray-Volume 1 der zweiten Staffel",
+        "Blu-ray-Volume 2 der zweiten Staffel",
+        "Blu-ray-Volume 3 der zweiten Staffel",
+        "Acrylaufsteller",
+        "Buttons",
+        "Frühstücksbrettchen",
+        "Untersetzer-Set",
+        "Wandbanner",
+        "Wandkalender 2026"
+      ],
+      "titel": "Sword Art Online",
+      "zitat": "Hinter dem 13. Türchen des Adventskalenders im AKIBA PASS SHOP verbergen sich zahlreiche Angebote rund um das »Sword Art Online«-Franchise – allerdings nur am 13. Dezember 2026 bis 23:59 Uhr.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-13",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1084481",
+      "artikel": "Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP",
+      "quelle": "https://www.anime2you.de/news/1084481/sword-art-online-akiba-pass-aktion/",
+      "veroeffentlicht": "2026-12-13",
+      "gelesenAm": "2026-12-13"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "erstes Blu-ray-Volume"
+      ],
+      "titel": "Sword Art Online: Alicization",
+      "zitat": "Hinter dem 13. Türchen des Adventskalenders im AKIBA PASS SHOP verbergen sich zahlreiche Angebote rund um das »Sword Art Online«-Franchise – allerdings nur am 13. Dezember 2026 bis 23:59 Uhr.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-13",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1084481",
+      "artikel": "Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP",
+      "quelle": "https://www.anime2you.de/news/1084481/sword-art-online-akiba-pass-aktion/",
+      "veroeffentlicht": "2026-12-13",
+      "gelesenAm": "2026-12-13"
     }
   ]
 }

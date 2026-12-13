@@ -753,6 +753,7 @@ pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
 pipeline/check-sammelartikel-bestandsabgleich.ts
 pipeline/check-sammelartikel-erledigt.ts
+pipeline/check-sammelartikel-poc-ausschluss.ts
 pipeline/check-sammelartikel-tabellen.ts
 pipeline/check-sammelartikel.ts
 pipeline/check-sammeleintrag-synchro.ts
@@ -1116,3 +1117,5 @@ tools/cinestar-gesundheit.test.ts
 pipeline/check-tv-luecke.ts
 pipeline/check-ausserhalb-umfang.ts
 pipeline/check-nein-nach-start-bestand-regel.ts
+pipeline/check-folgenbereich-meldung.ts
+pipeline/check-netflix-fremde-genutzt.ts

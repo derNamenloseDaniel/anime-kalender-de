@@ -9,8 +9,8 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { PRAEFIXE, formatiere, gruppiere, holeLog, leseArgumente, zerlegeZeile } from './merger-lauf-je-pr.mjs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { PRAEFIXE, ersteZeile, formatiere, ghMit, gruppiere, holeLog, ladeLog, leseArgumente, zerlegeZeile } from './merger-lauf-je-pr.mjs'
 
 const TOOLS = dirname(fileURLToPath(import.meta.url))
 const SKRIPT = join(TOOLS, 'merger-lauf-je-pr.mjs')
@@ -72,7 +72,51 @@ pruefe('Wortteil ist keine Nummer', zerlegeZeile('Commit abc#123 und GH-#9x'), n
 const neu = gruppiere('2026-12-13T01:25:58.0Z NEUER FALL #8: etwas Neues')
 pruefe('unbekanntes Präfix', neu.unbekannt, ['NEUER FALL'])
 pruefe('Urteil bei unbekanntem Präfix', neu.prs.get(8).urteil, 'ohne Grundzeile')
-pruefe('Warnzeile', formatiere(neu).includes('⚠ WARNUNG: unbekannte Präfixe vor #<Nummer> (nicht in PRAEFIXE): NEUER FALL'), true)
+pruefe('Warnzeile', formatiere(neu).includes('⚠ WARNUNG: unbekannte Präfixe vor #<Nummer> (nicht in GRUNDZEILEN/BEGLEITZEILEN): NEUER FALL'), true)
+pruefe('Warnzeile mit zwei Präfixen', formatiere(gruppiere('NEU EINS #8: a\nNEU ZWEI #9: b')).split('\n').pop(), '⚠ WARNUNG: unbekannte Präfixe vor #<Nummer> (nicht in GRUNDZEILEN/BEGLEITZEILEN): NEU EINS, NEU ZWEI')
+
+// 6b. Jedes Präfix der Liste mit festem Urteil (Soll aus der Absicht: Grundzeilen begründen, Begleitzeilen nicht).
+const SOLL = [
+  ['GEMERGT', 'GEMERGT'],
+  ['NACHGEZOGEN', 'NACHGEZOGEN'],
+  ['ÜBERSPRUNGEN', 'ÜBERSPRUNGEN (x)'],
+  ['NACHZUG WARTET', 'ÜBERSPRUNGEN (NACHZUG WARTET: x)'],
+  ['NACHZUG RIEGEL', 'ÜBERSPRUNGEN (NACHZUG RIEGEL: x)'],
+  ['NACHZUG FEHLGESCHLAGEN', 'ÜBERSPRUNGEN (NACHZUG FEHLGESCHLAGEN: x)'],
+  ['KETTE FEHLT', 'ÜBERSPRUNGEN (KETTE FEHLT: x)'],
+  ['URTEIL FEHLT', 'ÜBERSPRUNGEN (URTEIL FEHLT: x)'],
+  ['ÜBERNAHME WARTET', 'ÜBERSPRUNGEN (ÜBERNAHME WARTET: x)'],
+  ['ÜBERNAHME RIEGEL', 'ÜBERSPRUNGEN (ÜBERNAHME RIEGEL: x)'],
+  ['ÜBERNAHME FEHLGESCHLAGEN', 'ÜBERSPRUNGEN (ÜBERNAHME FEHLGESCHLAGEN: x)'],
+  ['VORGÄNGER-PRÜFUNG FEHLGESCHLAGEN', 'ÜBERSPRUNGEN (VORGÄNGER-PRÜFUNG FEHLGESCHLAGEN: x)'],
+  ['MERGE FEHLGESCHLAGEN', 'ÜBERSPRUNGEN (MERGE FEHLGESCHLAGEN: x)'],
+  ['WÜRDE MERGEN', 'TROCKENLAUF (x)'],
+  ['WÜRDE NACHZIEHEN', 'TROCKENLAUF (x)'],
+  ['WÜRDE ÜBERNAHME ANSTOSSEN', 'TROCKENLAUF (x)'],
+  ['ZEIT', 'ohne Grundzeile'],
+  ['EREIGNIS', 'ohne Grundzeile'],
+  ['NACHPRÜFUNG OFFEN', 'ohne Grundzeile'],
+  ['NACHPRÜFUNG-LABEL FEHLGESCHLAGEN', 'ohne Grundzeile'],
+  ['MERGER-LABEL FEHLGESCHLAGEN', 'ohne Grundzeile'],
+  ['ÜBERNAHME ANGESTOSSEN', 'ohne Grundzeile'],
+  ['KONFLIKT-ALARM', 'ohne Grundzeile'],
+  ['KONFLIKT-ALARM ENDE', 'ohne Grundzeile'],
+]
+pruefe('Präfixliste = Soll-Tabelle', [...PRAEFIXE].sort(), SOLL.map(([p]) => p).sort())
+for (const [p, soll] of SOLL)pruefe(`Urteil nach ${p}`, gruppiere(`${p} #5: x`).prs.get(5).urteil, soll)
+pruefe('zerlegeZeile bekannt', zerlegeZeile('2026-12-13T01:29:34.1644587Z GEMERGT #6699: a'), { text: 'GEMERGT #6699: a', praefix: 'GEMERGT', subjekt: 6699, unbekannt: null, nummern: [6699] })
+pruefe('zerlegeZeile unbekannt', zerlegeZeile('NEUER FALL #8: b (#9)'), { text: 'NEUER FALL #8: b (#9)', praefix: null, subjekt: null, unbekannt: 'NEUER FALL', nummern: [8, 9] })
+pruefe('zerlegeZeile ohne Präfix', zerlegeZeile('Fahrt-PR #8: b'), { text: 'Fahrt-PR #8: b', praefix: null, subjekt: null, unbekannt: null, nummern: [8] })
+pruefe('Zeilenende CRLF', zerlegeZeile('GEMERGT #6: a\r').text, 'GEMERGT #6: a')
+pruefe('BOM und Zeitstempel', zerlegeZeile('﻿2026-12-13T01:29:34.1644587Z GEMERGT #6: a').text, 'GEMERGT #6: a')
+pruefe(
+  'Ausgabe genau',
+  formatiere(gruppiere('GEMERGT #4: b\nZEIT #4: z\nÜBERSPRUNGEN #3: a')),
+  '#3\n  ÜBERSPRUNGEN #3: a\n  Urteil: ÜBERSPRUNGEN (a)\n\n#4\n  GEMERGT #4: b\n  ZEIT #4: z\n  Urteil: GEMERGT\n\n2 PRs: 1 ÜBERSPRUNGEN, 1 GEMERGT',
+)
+pruefe('Ausgabe leer', formatiere(gruppiere('nichts')), '0 PRs: keine')
+pruefe('Ausgabe --pr genau', formatiere(gruppiere('GEMERGT #4: b'), 4), '#4\n  GEMERGT #4: b\n  Urteil: GEMERGT\n\n1 PRs: 1 GEMERGT')
+pruefe('erste Zeile der Fehlermeldung', ersteZeile(new Error('eins\nzwei')), 'eins')
 
 // 7. Präfixliste gegen die Quelle: jedes Präfix `GROSSBUCHSTABEN #${` bzw. `GROSSBUCHSTABEN ${wo}` in tools/nacht-merger*.mjs steht in PRAEFIXE und umgekehrt.
 const quellen = readdirSync(TOOLS).filter((d) => /^nacht-merger.*\.mjs$/.test(d) && !d.endsWith('.test.mjs'))
@@ -80,7 +124,7 @@ const gefunden = new Set()
 for (const d of quellen) {
   for (const m of readFileSync(join(TOOLS, d), 'utf8').matchAll(/(?<![\p{L}-])([A-ZÄÖÜ][A-ZÄÖÜ-]*(?: [A-ZÄÖÜ][A-ZÄÖÜ-]*)*) (?:#\$\{|\$\{wo\})/gu)) gefunden.add(m[1])
 }
-const eigene = Object.keys(PRAEFIXE)
+const eigene = PRAEFIXE
 pruefe('Quelle hat Präfixe', quellen.length >= 5 && gefunden.size >= 15, true)
 pruefe('Präfix in der Quelle, nicht in PRAEFIXE', [...gefunden].filter((p) => !eigene.includes(p)).sort(), [])
 pruefe('Präfix in PRAEFIXE, nicht mehr in der Quelle', eigene.filter((p) => !gefunden.has(p)).sort(), [])
@@ -101,6 +145,20 @@ pruefe('Pfade mit ID', aufrufe.map((a) => a.replace(/^repos\/[^/]+\/[^/]+\/actio
 let meldung = ''
 try { holeLog(null, () => '{"workflow_runs":[]}') } catch (e) { meldung = e.message }
 pruefe('kein Lauf', meldung, 'kein abgeschlossener Lauf gefunden')
+for (const [antwort, soll] of [['{"jobs":[]}', 'Lauf 5 hat keinen Job'], ['{}', 'Lauf 5 hat keinen Job']]) {
+  let m = ''
+  try { holeLog('5', () => antwort) } catch (e) { m = e.message }
+  pruefe(`Lauf ohne Job ${antwort}`, m, soll)
+}
+const lese = (p) => `DATEI ${p}`
+pruefe('ladeLog aus Datei', ladeLog({ datei: 'a.log', lauf: '815', pr: null }, gh, lese), 'DATEI a.log')
+pruefe('ladeLog per REST', ladeLog({ datei: null, lauf: '815', pr: null }, gh, lese), 'LOG')
+const gesehen = []
+pruefe('ghMit', ghMit((...a) => { gesehen.push(a); return 'ANTWORT' }, ['x/y']), 'ANTWORT')
+pruefe('ghMit Aufruf', gesehen, [['gh', ['api', 'x/y'], { encoding: 'utf8', timeout: 120000, maxBuffer: 67108864, windowsHide: true }]])
+// Import allein startet nichts (kein Abruf, keine Ausgabe).
+const stumm = spawnSync(process.execPath, ['--input-type=module', '-e', `import ${JSON.stringify(pathToFileURL(SKRIPT).href)}`], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
+pruefe('Import still', [stumm.status, stumm.stdout, stumm.stderr], [0, '', ''])
 
 // 9. Argumente.
 pruefe('Argumente', leseArgumente(['123', '--pr', '6696']), { lauf: '123', datei: null, pr: 6696 })

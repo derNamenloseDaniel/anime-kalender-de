@@ -472,7 +472,11 @@ console.log('Lesezeilen: keine Gesamtzahl der Rohfolgen mehr (12.10.2026)')
 {
   const db = neueDatenbank()
   const env = umgebung(db)
-  await handlePruefung(post({ stapel: [folge(1), folge(2), folge(3)] }), env)
+  // Einzeln nacheinander, nicht als Stapel: der Stapel läuft über Promise.all, und vor dem Schreiben
+  // wartet jede Meldung auf crypto.subtle.digest. Die Zeilen-IDs folgen dann nicht der Listenreihenfolge
+  // (gemessen 123, 132, 231, 312, 213), und die Prüfung unten setzt voraus, dass Folge 3 nicht die
+  // niedrigste ID trägt (Fortsetzungsseite ab PRUEFUNG_ID_AB + 1).
+  for (const n of [1, 2, 3]) await handlePruefung(post(folge(n)), env)
   db.exec("UPDATE pruefung SET rohfolge = json_set(rohfolge, '$.vorhanden', 'nein') WHERE folge_nr = 3")
   const hole = async (nach: number) => {
     abfragen.length = 0

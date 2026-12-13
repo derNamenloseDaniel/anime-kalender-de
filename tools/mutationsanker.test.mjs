@@ -145,8 +145,27 @@ try {
   rmSync(repo, { recursive: true, force: true })
 }
 
+// N-310: Flag-Tabelle und Aufrufhinweis von mutationsanker.mjs als Prozess, im leeren Wegwerf-Ordner (ohne Listen, ohne git: nichts wird geschrieben).
+const leerDir = mkdtempSync(join(tmpdir(), 'mutanker-flags-'))
+try {
+  const skriptF = fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url))
+  const lauf = (...args) => spawnSync(process.execPath, [skriptF, ...args], { cwd: leerDir, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  const hilfe = lauf('--help')
+  pruefe('--help: Exit 0, Nutzung nennt --mit-neuen', hilfe.status === 0 && hilfe.stdout.includes('--ankern [<datei>] [--mit-neuen] | --schieben <datei> <ab-zeile> <n> [--mit-neuen]'))
+  for (const flag of ['--diff', '--ankern', '--umhaengen', '--alle', '--mit-neuen']) {
+    const f = lauf(flag, '--quatsch')
+    pruefe(`${flag} ist bekannt und nimmt keinen Wert: das folgende --quatsch wird abgelehnt (Exit 2)`, f.status === 2 && f.stderr.includes('unbekanntes Flag --quatsch'))
+  }
+  const negativ = lauf('--schieben', 'a.ts', '1', '-1')
+  pruefe('--schieben nimmt drei Werte, auch -1: kein unbekanntes Flag', negativ.status === 0 && !negativ.stderr.includes('unbekannt'))
+  const falsch = lauf('--schieben', 'a.ts', 'x', '2', '--mit-neuen')
+  pruefe('--schieben mit falschem <ab>: Exit 2, Aufrufzeile nennt --mit-neuen', falsch.status === 2 && falsch.stderr.includes('Aufruf: node tools/mutationsanker.mjs --schieben <datei> <ab-zeile> <n> [--mit-neuen]'))
+} finally {
+  rmSync(leerDir, { recursive: true, force: true })
+}
+
 if (fehler.length) {
-  console.error(`✗ mutationsanker: ${fehler.length} Fälle rot`)
+  console.error(`✗ mutationsanker:${fehler.length} Fälle rot`)
   process.exit(1)
 }
 console.log('✓ mutationsanker: alle Fälle grün')

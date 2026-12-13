@@ -189,7 +189,7 @@ const basisN = ['tools/mutationen/a.json']
 pruefe('auszulassende ohne Schalter: nur die neue Liste n1', [...auszulassende(listenN, basisN, false)].join() === 'tools/mutationen/n1.json')
 pruefe('auszulassende mit Schalter: nichts', auszulassende(listenN, basisN, true).size === 0)
 pruefe('auszulassende ohne lesbare Basis: nichts (auch ohne Schalter)', auszulassende(listenN, null, false).size === 0)
-pruefe('Nachsatz: ausgelassen nennt den Schalter; mitbearbeitet nennt die Zahl; keine neuen: leer', neueListenNachsatz(2, 0) === ', 2 neue Listen ausgelassen (mit --mit-neuen werden sie mitbearbeitet)' && neueListenNachsatz(0, 3) === ', 3 neue Listen mitbearbeitet (--mit-neuen)' && neueListenNachsatz(0, 0) === '')
+pruefe('Nachsatz: ausgelassen nennt den Schalter; mitbearbeitet nennt die Zahl; keine neuen: leer', neueListenNachsatz(2, 0) === ', 2 neue Listen ausgelassen (mit --mit-neuen werden sie mitbearbeitet)' && neueListenNachsatz(0, 3) === ', 3 neue Listen mitbearbeitet (--mit-neuen)' && neueListenNachsatz(0, 0) === '' && neueListenNachsatz(1, 0).startsWith(', 1 neue Listen ausgelassen') && neueListenNachsatz(0, 1) === ', 1 neue Listen mitbearbeitet (--mit-neuen)')
 const mitSchalter = {}
 const rN = schiebeAlle(['a.json', 'n1.json'], 'a.ts', 3, 2, (p) => ({ 'a.json': alt, 'n1.json': alt })[p] ?? lies(p), (n, t) => { mitSchalter[n] = t }, auszulassende(['a.json', 'n1.json'], ['a.json'], true))
 pruefe('schiebeAlle mit Schalter: alte und neue Liste geschoben (zehn Anker), beide im Soll', rN.geschoben === 10 && mitSchalter['a.json'] === soll && mitSchalter['n1.json'] === soll)

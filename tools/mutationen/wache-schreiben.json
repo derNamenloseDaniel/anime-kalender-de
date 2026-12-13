@@ -1,0 +1,519 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Anzahl Tagebuchzeilen: 61 statt 60",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 30,
+    "suche": "HOECHSTENS = 60",
+    "ersetze": "HOECHSTENS = 61",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Anzahl Tagebuchzeilen: 59 statt 60",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 30,
+    "suche": "HOECHSTENS = 60",
+    "ersetze": "HOECHSTENS = 59",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "lies: fehlende Datei wird gelesen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 32,
+    "suche": "p && existsSync(p) ? readFileSync(p, 'utf8').trimEnd() : '(keine Ausgabe)'",
+    "ersetze": "readFileSync(p, 'utf8').trimEnd()",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "lies: Schlusszeilen bleiben",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 32,
+    "suche": ".trimEnd()",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Lage: jede Lage ist ein Befund",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 35,
+    "suche": "lage === 'befund'",
+    "ersetze": "lage !== undefined",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Lage: nie ein Befund",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 35,
+    "suche": "lage === 'befund'",
+    "ersetze": "false",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Ausgelassen ohne jeGrund bricht ab",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 49,
+    "suche": ".jeGrund ?? {}",
+    "ersetze": ".jeGrund",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Stand ohne jeGrund bricht ab",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 54,
+    "suche": "gespeichert.jeGrund ?? {}",
+    "ersetze": "gespeichert.jeGrund",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Alter in Stunden statt Tagen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 55,
+    "suche": "/ 864e5",
+    "ersetze": "/ 36e5",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Alter aufgerundet",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 55,
+    "suche": "Math.floor(",
+    "ersetze": "Math.ceil(",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Alter 3 Tage schon zu alt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 57,
+    "suche": "alter <= 3",
+    "ersetze": "alter < 3",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Alter 4 Tage noch frisch",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 57,
+    "suche": "alter <= 3",
+    "ersetze": "alter <= 4",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: unlesbares Datum gilt als frisch",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 57,
+    "suche": "!(alter <= 3)",
+    "ersetze": "alter > 3",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Vortag: Warnung entfällt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 57,
+    "suche": "if (!(alter <= 3)) zuwachs.push",
+    "ersetze": "if (false) zuwachs.push",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Sortierung: aufsteigend",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 62,
+    "suche": "b[1] - a[1]",
+    "ersetze": "a[1] - b[1]",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Sortierung: entfällt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 62,
+    "suche": ".sort((a, b) => b[1] - a[1])",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zuwachs: neuer Grund zählt nicht als Zuwachs",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 64,
+    "suche": "n - (vorher[grund] ?? 0)",
+    "ersetze": "n - (vorher[grund] ?? n)",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zuwachs: Differenz umgekehrt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 64,
+    "suche": "n - (vorher[grund] ?? 0)",
+    "ersetze": "(vorher[grund] ?? 0) - n",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zuwachs: auch Gleichstand meldet",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 65,
+    "suche": "diff > 0 && Object",
+    "ersetze": "diff >= 0 && Object",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zuwachs: ohne Vortagsstand wird gemeldet",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 65,
+    "suche": " && Object.keys(vorher).length",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zuwachs: nie gemeldet",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 65,
+    "suche": "if (diff > 0 && Object.keys(vorher).length)",
+    "ersetze": "if (false)",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeichen: ohne Vortagsstand mit Veränderung",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 66,
+    "suche": "!Object.keys(vorher).length ? '' : ",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeichen: Zuwachs ohne Plus",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 66,
+    "suche": "` (+${diff})`",
+    "ersetze": "` (${diff})`",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeichen: Rückgang als Zuwachs",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 66,
+    "suche": "diff < 0 ? ` (${diff})`",
+    "ersetze": "diff < 0 ? ` (+${diff})`",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeichen: Gleichstand ohne Zeichen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 66,
+    "suche": "' (±0)'",
+    "ersetze": "''",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeile: Zahl ohne Auffüllen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 67,
+    "suche": "padStart(4)",
+    "ersetze": "padStart(0)",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Text: leere Aufstellung ohne Hinweis",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 69,
+    "suche": "zeilen.length ? zeilen.join('\\n') : 'nichts ausgelassen'",
+    "ersetze": "zeilen.join('\\n')",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Stand: Datum fehlt beim Merken",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 71,
+    "suche": "datum: todayIso(), ",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Stand: Zahlen werden nicht gemerkt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 71,
+    "suche": "jeGrund: jetztStand",
+    "ersetze": "jeGrund: {}",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Stand: wird nicht geschrieben",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 71,
+    "suche": "writeFileSync(STAND,",
+    "ersetze": "void (STAND,",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeitzone Tag: nicht Berlin",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 78,
+    "suche": "timeZone: 'Europe/Berlin'",
+    "ersetze": "timeZone: 'UTC'",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeitzone Uhr: nicht Berlin",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 84,
+    "suche": "timeZone: 'Europe/Berlin'",
+    "ersetze": "timeZone: 'UTC'",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Uhr: 12-Stunden-Zählung",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 87,
+    "suche": "hour12: false",
+    "ersetze": "hour12: true",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Kennzahlen: Titel und Urteile vertauscht",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 96,
+    "suche": "${stand[1]} / ${stand[2]} / ${stand[3]}",
+    "ersetze": "${stand[2]} / ${stand[1]} / ${stand[3]}",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Kennzahlen: fehlende Zeile wird erfunden",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 96,
+    "suche": "stand ? `${stand[1]} / ${stand[2]} / ${stand[3]}` : '—'",
+    "ersetze": "`${stand?.[1]} / ${stand?.[2]} / ${stand?.[3]}`",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeitraum: fehlt, ohne Strich",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 106,
+    "suche": "spanne || '—'",
+    "ersetze": "spanne",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Warnungen: Kasten wird nicht gelesen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 100,
+    "suche": ", ...kasten.matchAll(/⚠\\s+(.+)/g)",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Warnungen: Delta wird nicht gelesen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 100,
+    "suche": "...delta.matchAll(/⚠\\s+(.+)/g), ",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Warnungen: Sammelzeile bleibt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 102,
+    "suche": ".filter((t) => !/Lauf\\/Läufe mit Auffälligkeiten/.test(t))",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Warnungen: Zuwachs wird nicht angefügt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 104,
+    "suche": "warnungen.push(...zuwachs)",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeile: drei Warnungen in der Tagebuchzeile",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 107,
+    "suche": "slice(0, 2)",
+    "ersetze": "slice(0, 3)",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeile: eine Warnung in der Tagebuchzeile",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 107,
+    "suche": "slice(0, 2)",
+    "ersetze": "slice(0, 1)",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeile: Warnungen mit Komma getrennt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 107,
+    "suche": "join('; ')",
+    "ersetze": "join(', ')",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeile: Befund ohne Warnung ohne Platzhalter",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 107,
+    "suche": " || 'Auffälligkeit'",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Zeile: unauffälliger Lauf wird als Befund eingetragen",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 107,
+    "suche": "befund ? warnungen",
+    "ersetze": "!befund ? warnungen",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Altzeilen: Datei wird ignoriert",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 112,
+    "suche": "if (existsSync(ZIEL)) {",
+    "ersetze": "if (false) {",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Altzeilen: Kopfzeilen bleiben",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 115,
+    "suche": "/^\\| \\d{2}\\.\\d{2}\\.\\d{4} /.test(z)",
+    "ersetze": "z.startsWith('|')",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Kopf: Befund und Ruhe vertauscht",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 120,
+    "suche": "befund ? '⚠ Auffälligkeit' : 'Unauffällig'",
+    "ersetze": "befund ? 'Unauffällig' : '⚠ Auffälligkeit'",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Warnabschnitt: erscheint immer",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 137,
+    "suche": "warnungen.length\n",
+    "ersetze": "true\n",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Tagebuch: Kürzung entfällt",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 168,
+    "suche": ".slice(0, HOECHSTENS)",
+    "ersetze": "",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldung: Befund und Ruhe vertauscht",
+    "datei": "tools/wache-schreiben.mjs",
+    "zeile": 173,
+    "suche": "befund ? 'mit Befund' : 'unauffällig'",
+    "ersetze": "befund ? 'unauffällig' : 'mit Befund'",
+    "tests": [
+      "node tools/wache-schreiben.test.mjs"
+    ]
+  }
+]

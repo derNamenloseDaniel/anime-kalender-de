@@ -1,0 +1,428 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": [],
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Token fehlt: Prüfung umgekehrt",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 36,
+    "suche": "if (!TOKEN) {",
+    "ersetze": "if (TOKEN) {",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Token fehlt: Exit 0 statt 1",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 38,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Zählabfrage: HTTP-Fehler wird nicht erkannt",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 55,
+    "suche": "if (!antwort.ok) {",
+    "ersetze": "if (false) {",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Zählabfrage: HTTP-Fehler endet mit 0",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 57,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "imBriefkasten: Typprüfung weg (Text wird Aufstellung)",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 66,
+    "suche": "stand.imBriefkasten && typeof stand.imBriefkasten === 'object' ? stand.imBriefkasten : {}",
+    "ersetze": "stand.imBriefkasten ?? {}",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "imBriefkasten: Objektprüfung weg (null/0 fällt auf Aufstellung)",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 66,
+    "suche": "stand.imBriefkasten && typeof",
+    "ersetze": "typeof",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "offen: Summe subtrahiert",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 67,
+    "suche": "n + Number(x || 0)",
+    "ersetze": "n - Number(x || 0)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "offen: Startwert 1",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 67,
+    "suche": "x || 0), 0)",
+    "ersetze": "x || 0), 1)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "offen: nur der erste Anbieter",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 67,
+    "suche": "Object.values(jeAnbieter).reduce((n, x) => n + Number(x || 0), 0)",
+    "ersetze": "Number(Object.values(jeAnbieter)[0] || 0)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "adressen: Dublettenfilter weg",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 69,
+    "suche": "[...new Set(Array.isArray(stand.adressen) ? stand.adressen : [])]",
+    "ersetze": "(Array.isArray(stand.adressen) ? stand.adressen : [])",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "adressen: Listenprüfung weg (Text wird zerlegt)",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 69,
+    "suche": "Array.isArray(stand.adressen) ? stand.adressen : []",
+    "ersetze": "stand.adressen ?? []",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Liste: fehlende Datei wird gelesen (Absturz)",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 82,
+    "suche": "existsSync(LISTE) ? readFileSync(LISTE, 'utf8') : ''",
+    "ersetze": "readFileSync(LISTE, 'utf8')",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Listenverweis: nur https",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 86,
+    "suche": "https?:",
+    "ersetze": "https:",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Listenverweis: Klammer und Strich gehören zur Adresse",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 86,
+    "suche": "[^\\s)|]+",
+    "ersetze": "[^\\s]+",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Listenverweis: nur der erste Verweis je Zeile",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 86,
+    "suche": "for (const treffer of zeile.matchAll(/https?:\\/\\/[^\\s)|]+/g)) gelistet.add(treffer[0])",
+    "ersetze": "for (const treffer of [zeile.match(/https?:\\/\\/[^\\s)|]+/)].filter(Boolean)) gelistet.add(treffer[0])",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "fehlend: zurückgestellte zählen als fehlend",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 92,
+    "suche": " && !zurueckJeAdresse.has(u)",
+    "ersetze": "",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "fehlend: Gelistete zählen als fehlend",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 92,
+    "suche": "!gelistet.has(u) && ",
+    "ersetze": "",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "fehlend: || statt &&",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 92,
+    "suche": "!gelistet.has(u) && !zurueckJeAdresse.has(u)",
+    "ersetze": "!gelistet.has(u) || !zurueckJeAdresse.has(u)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückgestellte: Anzeige ohne Kürzung",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 99,
+    "suche": "zurueckImKasten.slice(0, 10)",
+    "ersetze": "zurueckImKasten",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückgestellte: Kürzung bei 11",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 99,
+    "suche": "slice(0, 10)",
+    "ersetze": "slice(0, 11)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückgestellte: Kürzung bei 9",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 99,
+    "suche": "slice(0, 10)",
+    "ersetze": "slice(0, 9)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Zurückgestellte: Grund ?? fest",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 101,
+    "suche": "e.grund ?? 'ungeprüft (Versuchsgrenze)'",
+    "ersetze": "'ungeprüft (Versuchsgrenze)'",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Leerer Briefkasten: wird geprüft",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 104,
+    "suche": "if (!adressen.length) {",
+    "ersetze": "if (false) {",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Nachzügler: Grenze 23 Stunden",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 125,
+    "suche": "NACHZUEGLER_STUNDEN = 24",
+    "ersetze": "NACHZUEGLER_STUNDEN = 23",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Nachzügler: Grenze 25 Stunden",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 125,
+    "suche": "NACHZUEGLER_STUNDEN = 24",
+    "ersetze": "NACHZUEGLER_STUNDEN = 25",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Listenabfrage: HTTP-Fehler wird nicht erkannt",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 127,
+    "suche": "if (!listeAntwort.ok) {",
+    "ersetze": "if (false) {",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Listenabfrage: HTTP-Fehler endet mit 0",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 129,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Meldungen: Antwort ohne Feld bricht ab",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 131,
+    "suche": ".pruefungen ?? []",
+    "ersetze": ".pruefungen",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Liegengeblieben: Alter wird nicht angewandt",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 132,
+    "suche": "liegengebliebeneAdressen(fehlend, meldungen, Date.now(), NACHZUEGLER_STUNDEN)",
+    "ersetze": "fehlend",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Liegengeblieben: Befund ohne Exit-Code",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 140,
+    "suche": "process.exitCode = 1",
+    "ersetze": "process.exitCode = 0",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Befundliste: Kürzung bei 11",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 136,
+    "suche": "slice(0, 10)",
+    "ersetze": "slice(0, 11)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Befundliste: Kürzung bei 9",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 136,
+    "suche": "slice(0, 10)",
+    "ersetze": "slice(0, 9)",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Befundliste: Rest-Zeile schon bei 10",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 137,
+    "suche": "liegengeblieben.length > 10",
+    "ersetze": "liegengeblieben.length >= 10",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Befundliste: Rest-Zeile erst bei 12",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 137,
+    "suche": "liegengeblieben.length > 10",
+    "ersetze": "liegengeblieben.length > 11",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Befundliste: Rest falsch gezählt",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 137,
+    "suche": "liegengeblieben.length - 10",
+    "ersetze": "liegengeblieben.length - 9",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Nachzügler-Zeile: immer „Alle gelistet“",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 143,
+    "suche": "fehlend.length",
+    "ersetze": "0",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Übernahme: Stempel wird nicht gelesen",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 149,
+    "suche": "existsSync(UEBERNAHME) ? JSON.parse(readFileSync(UEBERNAHME, 'utf8')).zuletzt : null",
+    "ersetze": "null",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  },
+  {
+    "name": "Übernahme-Stau: Meldung entfällt",
+    "datei": "tools/briefkasten-wache.mjs",
+    "zeile": 152,
+    "suche": "if (stau) {",
+    "ersetze": "if (false) {",
+    "tests": [
+      "node tools/briefkasten-wache-lauf.test.mjs",
+      "node tools/briefkasten-wache.test.mjs"
+    ]
+  }
+]

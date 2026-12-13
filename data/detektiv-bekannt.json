@@ -231,20 +231,20 @@
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
   },
+  "auto-a2y-130003-disc-2027-01-15": {
+   "grund": "Disc aus Anime2You-Artikeln (1084173, 1076668, 1072337) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
+   "geprueft": "2026-12-13",
+   "ablauf": "2027-03-13"
+  },
   "auto-a2y-151801-disc-2027-02-05": {
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
   },
-  "auto-a2y-1548-disc-2027-01-28": {
-   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
-   "geprueft": "2026-12-11",
-   "ablauf": "2027-03-11"
-  },
-  "auto-a2y-154965-disc-2026-11-06": {
-   "grund": "OFFEN (14 Tage), echter Fund, nicht in dieser Runde behoben: Yamada-kun 06.11.: Artikel 1060934 (Oktober) nannte Vol. 1 für den 06.11. (Mediabook, Versand im AniMoon-Shop), der Handeintrag my-love-story-with-yamada-kun-vol1 trägt 20.11.; Dragon Ball Z 15.01.: der Termin gehört laut Artikel 1080380 zur Filmkollektion (Movies Box Vol. 2), der Eintrag trägt aber die Ausgabe Box 05/10 (Uncut) und den Artikel zu Box 5 (19.02., das ist auto-813-disc); Ursache im Bau der Claude-Termine/Ausgabenzuordnung ungeklärt",
-   "geprueft": "2026-12-11",
-   "ablauf": "2026-12-25"
+  "auto-a2y-177709-disc-2026-12-11": {
+   "grund": "Disc aus Anime2You-Artikeln (1084173, 1076668, 1072337) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
+   "geprueft": "2026-12-13",
+   "ablauf": "2027-03-13"
   },
   "auto-a2y-179950-disc-2027-03-25": {
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
@@ -266,10 +266,10 @@
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
   },
-  "auto-a2y-813-disc-2027-01-15": {
-   "grund": "OFFEN (14 Tage), echter Fund, nicht in dieser Runde behoben: Yamada-kun 06.11.: Artikel 1060934 (Oktober) nannte Vol. 1 für den 06.11. (Mediabook, Versand im AniMoon-Shop), der Handeintrag my-love-story-with-yamada-kun-vol1 trägt 20.11.; Dragon Ball Z 15.01.: der Termin gehört laut Artikel 1080380 zur Filmkollektion (Movies Box Vol. 2), der Eintrag trägt aber die Ausgabe Box 05/10 (Uncut) und den Artikel zu Box 5 (19.02., das ist auto-813-disc); Ursache im Bau der Claude-Termine/Ausgabenzuordnung ungeklärt",
-   "geprueft": "2026-12-11",
-   "ablauf": "2026-12-25"
+  "auto-a2y-966-disc-2027-01-29": {
+   "grund": "Disc aus Anime2You-Artikeln (1084173, 1076668, 1072337) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
+   "geprueft": "2026-12-13",
+   "ablauf": "2027-03-13"
   },
   "bocchi-the-rock-vol1": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
@@ -340,6 +340,11 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "koenigin-der-tausend-jahre-komplettbox": {
+   "grund": "Handgepflegte Disc (data/curated/disc-winter-2026.yaml, Anime2You 1052189 und 1076668, Verschiebung auf 28.01.2027) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in der Quelle, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
+   "geprueft": "2026-12-13",
+   "ablauf": "2027-03-13"
   },
   "my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-i-m-out-for-": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",

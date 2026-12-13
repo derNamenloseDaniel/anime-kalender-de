@@ -107,6 +107,7 @@ export async function berechnePruefstand({ env, antwort, zwischen, jetzt = Date.
       const gemeldet: Gemeldet = {
         unterwegs: wartend.adressen,
         wartendeStaffeln: wartend.staffeln,
+        wartendeZeiten: wartend.zeiten,
         seitPruefstand: jeGemeldet,
         staffeln: staffelnGemeldet,
         gedeckt: await gedeckteZiele(env, netflixZiele(stand.anbieter)),

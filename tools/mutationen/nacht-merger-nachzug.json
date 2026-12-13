@@ -194,7 +194,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "  z.nachzuege += 1\n  welt.zeile(nachzugZeile(pr, r))",
         "ersetze": "  welt.zeile(nachzugZeile(pr, r))",
-        "zeile": 512
+        "zeile": 517
       }
     ],
     "tests": [
@@ -208,7 +208,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "if (nachzugGrund(voll)?.startsWith('nicht abgenommen'))",
         "ersetze": "if (false)",
-        "zeile": 495
+        "zeile": 500
       }
     ],
     "tests": [
@@ -236,7 +236,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)",
         "ersetze": "",
-        "zeile": 614
+        "zeile": 619
       }
     ],
     "tests": [
@@ -250,7 +250,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "zugNachzug(welt, z, dirty.filter(aufZug))",
         "ersetze": "zugNachzug(welt, z)",
-        "zeile": 613
+        "zeile": 618
       }
     ],
     "tests": [

@@ -7,8 +7,8 @@
  */
 import { spawnSync } from 'node:child_process'
 import { kopfZeitVon } from './liegegut.mjs'
-import { unionPfade } from './nacht-merger-anker.mjs'
 import { hinterZugGrund, ketteErfolgGrund, nurHinterZug, ueberschneidung } from './nacht-merger-wahl.mjs'
+import { unionPfade } from './union-pfade.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { torUrteil } from './zug-tor.mjs'
 import { sperrGruende } from './zug.mjs'

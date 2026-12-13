@@ -1,8 +1,8 @@
 {
   "stand": "2026-12-13",
   "deckung": {
-    "titel": 20749,
-    "mitSeite": 16369,
+    "titel": 20748,
+    "mitSeite": 16368,
     "ohneSeite": 8,
     "ohneAnisearchKennung": 3100,
     "ohneReferenz": 1272,
@@ -10,22 +10,22 @@
     "kanten": 18627
   },
   "gesamt": {
-    "titel": 16369,
-    "gleich": 14002,
+    "titel": 16368,
+    "gleich": 14001,
     "fehlen": 949,
     "zusaetzlich": 1301,
     "gemischt": 117
   },
   "hauptbestand": {
-    "titel": 2877,
-    "gleich": 2291,
+    "titel": 2876,
+    "gleich": 2290,
     "fehlen": 328,
     "zusaetzlich": 242,
     "gemischt": 16
   },
   "haelfteA": {
-    "titel": 7456,
-    "gleich": 6336,
+    "titel": 7455,
+    "gleich": 6335,
     "fehlen": 314,
     "zusaetzlich": 696,
     "gemischt": 110

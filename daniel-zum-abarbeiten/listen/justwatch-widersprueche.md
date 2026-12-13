@@ -7,22 +7,22 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 55 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 54 Wege, nur Hinweis: 1.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 42.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 40.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | crunchyroll | 6 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 137 | 0 | 0.0 % | Flagge |
+| primevideo | 138 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (798)
+### Kandidaten für neue Wege (799)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -246,7 +246,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Love Stage!! (20520) | Crunchyroll | crunchyroll:G9DUE1ZZW | ja |
 | Love Stage!! (20520) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.42a8bd0e-1a22-4c1d-a9ea-f08a7959cae4 | nein |
 | Psycho-Pass: The Movie (20514) | Crunchyroll | crunchyroll:G0DUN519G | ja |
-| Psycho-Pass: The Movie (20514) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.cbed3e03-106f-4a31-983e-b0a7bcafb69e | nein |
 | Detektiv Conan: Der Scharfschütze aus einer anderen Dimension (20546) | Crunchyroll | crunchyroll:GG1U2DP23 | ja |
 | Brynhildr in the Darkness (20534) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a2f4d9d0-7cbf-4e2b-87d3-f38acbad4778 | nein |
 | Erinnerungen an Marnie (20555) | Amazon Video | amazon:amzn1.dv.gti.fdcc5343-5991-4603-8ebb-dab5fe2eae6b | ja |
@@ -692,6 +691,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | I May Be a Guild Receptionist, but I’ll Solo Any Boss to Clock Out on Time (167143) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.63237988-633d-4826-8cd0-fe6d93e3888f | nein |
 | Sentenced to Be a Hero (167152) | Crunchyroll | crunchyroll:GE00356811ITIT | nein |
 | Sentenced to Be a Hero (167152) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3bfcc30d-163b-4afd-b185-86940d5cc139 | nein |
+| Lazarus (167336) | Amazon Prime Video | amazon:amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425 | ja |
 | My Hero Academia: You’re Next (168013) | Crunchyroll | crunchyroll:GG1UXVW0M | nein |
 | My Hero Academia: You’re Next (168013) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.c903bcab-b4d5-4bdb-b418-70ab5650132e | ja |
 | I’ll Become a Villainess Who Goes Down in History (168139) | Crunchyroll | crunchyroll:G0DUMGPNN | nein |
@@ -725,6 +725,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Honey Lemon Soda (175443) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1d758d9a-d4ce-44b4-b360-610d93c2a753 | nein |
 | Zenshu (176273) | Crunchyroll | crunchyroll:G8WU7V701 | nein |
 | Zenshu (176273) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0b5a0ab4-b872-453e-9107-1c70c40b54a9 | nein |
+| A New Dawn (177132) | Amazon Video | amazon:amzn1.dv.gti.67a5be5c-21cc-4cd1-b29f-7cdfafaace9c | ja |
 | Possibly the Greatest Alchemist of All Time (177506) | Crunchyroll | crunchyroll:GG1UX57PQ | nein |
 | Possibly the Greatest Alchemist of All Time (177506) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d1732819-dd32-4dcb-b5bb-4f7a3fc40a6e | nein |
 | Darwin’s Incident (177679) | Amazon Prime Video | amazon:amzn1.dv.gti.c6936fbf-0aee-4c15-b594-9d8ec473a3b4 | ja |
@@ -831,13 +832,13 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 3 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 2 Wege, nur Hinweis: 0.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 18.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| disneyplus | 4 | 0 | 0.0 % | Flagge |
+| disneyplus | 5 | 0 | 0.0 % | Flagge |
 | primevideo | 1 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)

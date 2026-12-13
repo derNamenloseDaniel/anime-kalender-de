@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-13T15:58:02.041Z",
+  "stand": "2026-12-13T22:09:23.195Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -5730,18 +5730,7 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-13",
-      "letzterWeg": true
-    },
-    {
-      "titleId": 21361,
-      "titel": "Granblue Fantasy: The Animation",
-      "plattform": "primevideo",
-      "url": "https://www.amazon.de/gp/video/detail/0O59G87GV5BELGUFJKLQQAGHP4",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-13",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 21410,
@@ -7920,6 +7909,17 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-13",
       "letzterWeg": false
+    },
+    {
+      "titleId": 21361,
+      "titel": "Granblue Fantasy: The Animation",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/0O59G87GV5BELGUFJKLQQAGHP4",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-13",
+      "letzterWeg": true
     },
     {
       "titleId": 21,

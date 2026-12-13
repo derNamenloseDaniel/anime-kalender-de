@@ -1,6 +1,6 @@
 ---
 name: autonomer-modus
-description: "Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonomer modus bis 20 uhr\"), auch bei „start“ allein oder „weiter, autonomen modus starten“ (Morgenstart, Ende 23:30): zuerst Wecker stellen, Ablauf je Wachphase, Arbeitsquellen, Rückfragegrenzen."
+description: "Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonomer modus bis 20 uhr“), auch bei „start“ allein: Wecker, Ablauf je Wachphase, Arbeitsquellen, Rückfragegrenzen."
 ---
 
 # Autonomer Modus: der erste Handgriff ist der Wecker
@@ -181,7 +181,7 @@ Beim Beenden den eigenen Marker `autonomer-modus/<Sitzungs-ID>.txt` löschen (Mo
   erst morgen kommt. Dann wird das gesagt, mit der Liste, und die Schleife endet; sie läuft
   nicht als leere Hülle bis zur Endzeit weiter.
 
-**Abo-Verbrauch (Daniel 04.12.2026, „F172 Regel 40“):** Um 23:30 per `get_usage` den Wochenverbrauch (alle Modelle, %) als Zeile `JJJJ-MM-TT HH:MM · <n> %` in `daniel-zum-abarbeiten/berichte/abo-verbrauch.md` anhängen. Liegt die Woche im Monat nie über 40 %: F-Zeile „kleiner“ (Abo verkleinern?), sonst nur Zeile „behalten“.
+**Abo-Verbrauch (Daniel 04.12.2026, „F172 Regel 40“):** Um 23:30 per `get_usage` den Wochenverbrauch (alle Modelle, %) als Zeile `JJJJ-MM-TT HH:MM · <n> %` in `daniel-zum-abarbeiten/berichte/abo-verbrauch.md` anhängen. Liegt die Woche im Monat nie über 40 %: F-Zeile „kleiner“ (Abo verkleinern?), sonst nur Zeile „behalten“. **Takt (Daniel 13.12.2026):** Die Zeile bekommt die Ausgabe von `node tools/kontingent-takt.mjs <n>` angehängt; über Takt setzt der Dirigent `orchester-sparen` und den Marker `~/.claude/sparmodus.txt` (im Home des Dirigenten), unter Takt löscht er beides. Beim Morgenstart ebenso prüfen (`docs/wissen/cloud-orchester.md`, „Kontingent-Takt“).
 
 Ein neuer Auftrag von Daniel mitten in der Schleife hat **Vorrang**: erst seine Sache, dann
 die Schleife fortsetzen. Der Weckruf wird dabei neu gesetzt, sonst endet der Turn mit seiner

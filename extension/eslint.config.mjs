@@ -70,7 +70,7 @@ export default [
         akPrimeVergleich: 'readonly',
         akPrimeStartKennung: 'readonly',
         akPrimeFrameAdresse: 'readonly',
-        akPrimeEndeText: 'readonly',
+        akPrimeEndeDaten: 'readonly',
         akDurchgangSchutz: 'readonly',
         akNetflixErledigtLautStand: 'readonly',
         akNetflixUebernahme: 'readonly',

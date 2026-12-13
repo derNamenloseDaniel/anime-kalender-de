@@ -61,6 +61,8 @@ export interface NeinBeleg {
   nachgemessenAm?: string
   /** Erweiterungsversion der Meldung, falls der Beleg sie trägt (entscheidet dann statt des Tages über den Stichtag). */
   version?: string
+  /** Freitext des Belegs; „nicht in deinem Gebiet“ bei Disney+ ist dessen eigene Auskunft für DE (`istGebietsNein`). */
+  note?: string
 }
 
 /** Ein echter Anlass, ein Nein neu zu messen, mit dem Tag, an dem er bekannt wurde. */
@@ -72,6 +74,19 @@ export interface NeinAnlass {
   /** Name der Quelle für den Satz, etwa „Anime2You“. */
   quelle: string
   url?: string
+}
+
+/** Belegt eine deutsche Quelle (JustWatch DE, Anbieter-News) den Titel bei diesem Anbieter? */
+export type DeutscheQuelle = (titleId: number, platform: string) => boolean
+
+/**
+ * **Disney+ sagt selbst „nicht in deinem Gebiet verfügbar“** (13.12.2026). Das ist eine Quelle, die den Titel für DE widerlegt,
+ * keine Momentaufnahme einer laufenden Synchro: „Children of the Sea“ kam alle 28 Tage zurück auf die Prüfliste, obwohl nur AniList
+ * (länderlos) einen Disney+-Verweis nennt und JustWatch DE keinen. Wiedervorgelegt wird ein solches Nein nur, wenn eine deutsche
+ * Quelle den Titel bei Disney+ führt oder der Kalender einen Disney+-Termin meldet (Kachel).
+ */
+export function istGebietsNein(b: NeinBeleg): boolean {
+  return b.platform === 'disneyplus' && /nicht in deinem Gebiet/i.test(String(b.note ?? ''))
 }
 
 export interface NeinFall {
@@ -163,9 +178,16 @@ function grundFuer(b: NeinBeleg, kachelAm: string | undefined, anlass: NeinAnlas
 
 /**
  * Alle Nein, die jetzt neu gemessen werden sollen, das älteste zuerst.
- * `releases` sind die Termine aus `public/data/releases.json`, `anlaesse` die Ankündigungen (`ankuendigungsAnlaesse`).
+ * `releases` sind die Termine aus `public/data/releases.json`, `anlaesse` die Ankündigungen (`ankuendigungsAnlaesse`);
+ * `deutscheQuelle` fehlt = keine bekannt (`istGebietsNein`).
  */
-export function neinWiedervorlage(belege: NeinBeleg[], releases: Release[], jetzt: Date, anlaesse: NeinAnlass[] = []): NeinFall[] {
+export function neinWiedervorlage(
+  belege: NeinBeleg[],
+  releases: Release[],
+  jetzt: Date,
+  anlaesse: NeinAnlass[] = [],
+  deutscheQuelle: DeutscheQuelle = () => false,
+): NeinFall[] {
   const heute = toIsoDate(jetzt)
   const jeWeg = new Map<string, Release[]>()
   for (const r of releases) {
@@ -185,6 +207,7 @@ export function neinWiedervorlage(belege: NeinBeleg[], releases: Release[], jetz
     const anlass = ersterAnlassNach(anlassJeWeg.get(schluessel) ?? [], fristAb(b), heute)
     const grund = grundFuer(b, kachelAm, anlass, heute)
     if (!grund) continue
+    if (grund === 'frist' && istGebietsNein(b) && !deutscheQuelle(b.anilistId, b.platform)) continue
     const stichtag = NEIN_STICHTAG[b.platform as PlatformId]
     faelle.push({
       titleId: b.anilistId,

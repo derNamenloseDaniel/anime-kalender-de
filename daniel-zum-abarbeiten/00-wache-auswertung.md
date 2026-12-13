@@ -1353,3 +1353,25 @@ Urteil: gewollt · Bestandsstand 48967063543 · 30 Termine weniger
 **Wo sind echte Risiken und Lücken?** Die Doppelmeldung kostet Aufmerksamkeit, und ein echter zweiter Verlust im selben Fenster ginge in der alten Zeile unter. Die Offen-Punkte vom Vormittag (RTL+-Ablauf, Verteilung der 30 Termine) sind unverändert nicht nachgestellt.
 
 **Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request.
+
+## 13.12.2026, abends — Bestandsbau rot (Lauf 49157057511, Issue #6779)
+
+(Kein Wache-Befund, sondern roter Bau; hier geführt, damit der Verlauf an einer Stelle steht.)
+
+**Was läuft korrekt.** Die Zusicherung `check-sonderfolgen.ts` hat gehalten, der rote Pfad hat nichts committet, und #6782 (zurückgestellte Titel zählen in den Bestandsprüfungen nicht als verloren) ist im Stand enthalten (`merge-base --is-ancestor 7ae728c6 1acebfa4` ja): die Prüfungen zu 99147 liefen diesmal durch („Kein offener Treffer, zurückgestellt: 99147@B0HLSJNZNQ“).
+
+**Wo ist Verbesserungspotenzial?** Das Protokoll nennt bei `check-sonderfolgen` nur `[[25],[25]]`, nicht welche Blöcke das sind; die Meldung sollte Titel und Zeilen der Treffer nennen.
+
+**Wo sind echte Risiken und Lücken?** Im Lauf-Stand standen zwei Disney+-Belege für Undead Unluck (154116) mit `to: 25` und `sonderfolgen [25]`; im Repo (`1acebfa4`, `main`) nur einer, `check-sonderfolgen` ist dort grün (18 Zusicherungen). Woher der zweite Block kam, ist nicht nachgestellt: das Artefakt enthält `dub-confirmed.yaml` nach dem Zurücksetzen, also ohne ihn. Dieselbe Lücke wie in #6779 am Vormittag.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Die Prüfung `uu.length === 1` ist streng: ein zweiter, gleichartiger Beleg macht sie rot.
+
+## 13.12.2026, nachts — Wache: „1 Titel weniger“ (Lauf 49175044952, Issue #6799)
+
+**Was läuft korrekt.** Die Titel-Quarantäne hat getan, was sie soll: Im Bau `a4676768` (22:21, `--ersetzen`) stellte sie Attack on Titan: Staffel 3 (99147) zurück (`meta.json` → `quarantaene`: `handbeleg-notizseite`, „Handbeleg-Block an der Seite eines anderen Titels“); der Bau davor (22:09) hatte noch 2931 Titel, danach 2930. `a4676768` ist Vorfahr des `headSha` `654c1602`. Der Crunchyroll-Synchrobeleg weniger ist derselbe Titel. Briefkasten und alle Workflow-Fristen ✓.
+
+**Wo ist Verbesserungspotenzial?** Die Wache nennt den Titel, aber nicht den Grund; er steht nur in `meta.json`. Eine Zeile „zurückgestellt: 99147 (handbeleg-notizseite)“ in `00-wache.md` spart die Suche. Zudem steht in `dub-confirmed.yaml` dieselbe Seite B0HLSJNZNQ für 99147 und 104578 (Teil 2); die Messung der Kanal-Seiten legt je Titel einen Block an, ohne zu prüfen, ob die Seite einem anderen gehört.
+
+**Wo sind echte Risiken und Lücken?** Gemessen: In `titles.json` besitzt nur 104578 die Seite B0HLSJNZNQ (`prime-zugeordnet.json` kennt sie nicht), 99147 hat keinen Prime-Weg. Ob die Seite wirklich beide Staffelteile trägt (dann `sharedWith`) oder nur Teil 2 ist nicht belegt; ohne das bleibt 99147 samt allen Terminen aus dem Bestand, bis jemand die Quarantäne löst. Offen: wie die Quarantäne aufgehoben wird, hängt am nächsten Bau, nicht nachgestellt (kein `data/cache/`).
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Der Bau ist nicht kaputt, die Prüfung hat einen mehrdeutigen Datenfall zurückgehalten. Zu klären: Gehört B0HLSJNZNQ Staffel 3, Teil 2 oder beiden? Danach den Block in `data/dub-confirmed.yaml` (Zeile ~42732, Titel 99147) entfernen oder `sharedWith` setzen.

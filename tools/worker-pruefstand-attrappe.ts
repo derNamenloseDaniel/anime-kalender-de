@@ -34,7 +34,8 @@ function ergebnisFuer(zeilen: Zeile[], sql: string, arg: unknown[], { titelzeile
     return zeilen.filter((z) => z.such_url && z.gemeldet_am > seit).map((z) => ({ plattform: z.plattform, such_url: z.such_url }))
   }
   const mitUrl = zeilen.filter((z) => z.url)
-  if (sql.includes('uebernommen = 0')) return zeilen.filter((z) => !z.uebernommen).map(nurAdresse)
+  /* Die offenen Zeilen tragen ihre Meldezeit (Wiedervorlage: erst eine Meldung nach `seit` beantwortet sie). */
+  if (sql.includes('uebernommen = 0')) return zeilen.filter((z) => !z.uebernommen).map((z) => ({ ...nurAdresse(z), gemeldet_am: z.gemeldet_am }))
   if (sql.includes('gemeldet_am > ?1')) return mitUrl.filter((z) => z.gemeldet_am > String(arg[0])).map(nurAdresse)
   return mitUrl.map(nurAdresse)
 }

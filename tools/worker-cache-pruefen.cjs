@@ -152,8 +152,9 @@ pruefe(
   'abgezogen wird nur, was nach dem Prüfstand gemeldet wurde',
 )
 pruefe(
-  quelle.includes('schonGemeldet.has(url) || (!seit && unterwegs.has(url))'),
-  'eine Meldung im Briefkasten erledigt ein Ziel, aber keine Wiedervorlage',
+  /* 13.12.2026: eine wartende Meldung erledigt eine Wiedervorlage nur, wenn sie nach deren `seit` kam (`nachSeit`). */
+  quelle.includes('schonGemeldet.has(url) || (unterwegs.has(url) && (!seit || nachSeit(url, seit)))'),
+  'eine Meldung im Briefkasten erledigt ein Ziel, eine Wiedervorlage nur nach ihrem seit',
 )
 /* 22.09.2026: Ein Ziel mit offenen Staffeln ist erst erledigt, wenn jede gemeldet ist. */
 pruefe(

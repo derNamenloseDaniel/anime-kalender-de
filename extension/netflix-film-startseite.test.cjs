@@ -106,18 +106,19 @@ pruefe('b: Takt-Ergebnis trägt die Frist des Wartens (Film 8 s, Serie 20 s)', f
 
 /* --- d: Schlusstext --- */
 {
-  const zeile = { kinder: [], appendChild(x) { this.kinder.push(x) }, querySelector(sel) { const kl = sel.replace(/^\./, ''); return this.kinder.find((x) => !x.entfernt && x.className.split(' ').includes(kl)) ?? null } }
-  k.document = { createElement: () => ({ className: '', classList: { toggle() {} }, remove() {} }) }
+  /* Seit 13.12.2026 der gemeinsame Endkasten (`durchgang-ende.js`): Kopf, Zahlen, Gruppen; geprüft am Text des Kastens. */
+  vm.runInContext(lies('durchgang-ende.js'), k)
   const ende = (grund, uebersprungen) => k.akNetflixEnde(grund, new Map(uebersprungen.map((id) => [id, 'Titelfenster ohne Inhalt'])), new Set(), 5, { 70023531: { staffeln: [{ offen: true }] } }, new Set(), null, new Set(['a', 'b', 'c', 'd']))
-  const text = (e) => { k.akNetflixEndeZeigen(() => zeile, e, ''); return zeile.kinder.pop().textContent }
+  const daten = (e) => k.akNetflixEndeDaten(e, 0, () => ({ titel: 'Film', grund: 'Titelfenster ohne Inhalt' }))
+  const text = (e) => k.akDurchgangEndeText(daten(e))
   const alle = text(ende('kein offener Auftrag mehr', ['70023531']))
-  pruefe('d: alle Titel durchlaufen, 1 offen: „Durchgang fertig · 1 offen“', /^Durchgang fertig · 1 offen\b/.test(alle) && !/abgebrochen/.test(alle), alle)
-  pruefe('d: Zähler im Schlusstext: besucht 5, 4 nicht bei Netflix', /besucht 5, gemessen 0, nicht bei Netflix 4/.test(alle), alle)
-  pruefe('d: ohne Offenes nur „Durchgang fertig“', /^Durchgang fertig(?! ·\s*\d+ offen)/.test(text(ende('kein offener Auftrag mehr', []))))
+  pruefe('d: alle Titel durchlaufen, 1 offen: „Durchgang fertig“ und eine Gruppe mit 1 Titel', /^Durchgang fertig\n/.test(alle) && /übersprungen, bleiben offen \(1\):\n• Film – Titelfenster ohne Inhalt/.test(alle) && !/abgebrochen/.test(alle), alle)
+  pruefe('d: Zähler im Schlusstext: besucht 5, gemessen 0, 4 nicht bei Netflix', /5 besucht · 0 gemessen · 4 nicht bei Netflix \(gemeldet\)/.test(alle), alle)
+  pruefe('d: ohne Offenes nur Kopf und Zahlen, grün', !/offen/.test(text(ende('kein offener Auftrag mehr', []))) && k.akDurchgangEndeModell(daten(ende('kein offener Auftrag mehr', []))).stufe === 'gut')
   const bremse = text(ende('Netflix zeigte 1 Titel ohne Inhalt, sie bleiben offen', []))
-  pruefe('d (A3): alle durchlaufen, Bremse hält 1 Titel offen (Fall der Aufnahme): „Durchgang fertig · 1 offen“', /^Durchgang fertig · 1 offen\b/.test(bremse) && !/abgebrochen/.test(bremse), bremse)
+  pruefe('d (A3): alle durchlaufen, Bremse hält 1 Titel offen (Fall der Aufnahme): fertig, „1 ohne Inhalt, bleiben offen“', /^Durchgang fertig\n/.test(bremse) && /1 ohne Inhalt, bleiben offen/.test(bremse) && !/abgebrochen/.test(bremse), bremse)
   const beides = text(ende('Netflix zeigte 2 Titel ohne Inhalt, sie bleiben offen', ['70023531']))
-  pruefe('d: Bremse und Zurückgestelltes zählen zusammen (2 + 1 = 3 offen)', /^Durchgang fertig · 3 offen\b/.test(beides), beides)
+  pruefe('d: Bremse und Übersprungenes stehen beide (2 ohne Inhalt, 1 übersprungen)', /2 ohne Inhalt, bleiben offen/.test(beides) && /übersprungen, bleiben offen \(1\)/.test(beides), beides)
   for (const grund of ['abgebrochen', 'Fehler: x', 'Schutz: zu viele Sprünge']) {
     const t = text(ende(grund, ['70023531']))
     pruefe(`d: „${grund}“ bleibt ein Abbruch`, t.startsWith(`Durchgang abgebrochen · ${grund}`), t)

@@ -1,7 +1,7 @@
 import type { Release, ReleaseEvent, ReleaseStatus, Title } from './types.ts'
 import { addDays, todayIso, utcZeitInBerlin, toIsoDate } from './time.ts'
 import { markiereNachLuecke, verpasstAnVorhandenes } from './luecken.ts'
-import { istAusgeblieben, istKatalogstartOhneUhrzeit, markiereOhneSichtung, terminZustand, type TerminFelder } from './termin-zustand.ts'
+import { istAusgeblieben, istKatalogstartOhneUhrzeit, markiereOhneSichtung, terminZustand, zaehltAlsDa, type TerminFelder } from './termin-zustand.ts'
 import { erstesFreiesDatum, folgeNachOriginal } from './synchro-original.ts'
 import { istNurUntertitel } from './nur-deutsch.ts'
 import { staffelVersatz } from './staffel-versatz.ts'
@@ -264,7 +264,7 @@ export function istErschienen(
 }
 
 /* Seit dem Umbau liegen sie in `termin-zustand.ts`; die Importeure lesen sie weiter von hier. */
-export { istKatalogstartOhneUhrzeit, istAusgeblieben }
+export { istKatalogstartOhneUhrzeit, istAusgeblieben, zaehltAlsDa }
 
 /**
  * **Netflix' übliche Uhrzeit für Anime: 17:00 JST = 08:00 UTC** (25.09.2026). Netflix nennt für

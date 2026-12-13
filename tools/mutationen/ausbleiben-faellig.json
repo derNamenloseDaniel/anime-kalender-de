@@ -294,8 +294,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/folgen-spanne.ts",
-        "suche": "events.filter((e) => istErschienen(e, jetzt))",
-        "ersetze": "events.filter((e) => istErschienen(e))"
+        "suche": "events.filter((e) => zaehltAlsDa(e, jetzt))",
+        "ersetze": "events.filter((e) => zaehltAlsDa(e))"
       }
     ],
     "tests": [
@@ -308,8 +308,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/folgen-spanne.ts",
-        "suche": "events.some((e) => istErschienen(e, jetzt) && e.estimated",
-        "ersetze": "events.some((e) => istErschienen(e) && e.estimated"
+        "suche": "events.some((e) => zaehltAlsDa(e, jetzt) && e.estimated",
+        "ersetze": "events.some((e) => zaehltAlsDa(e) && e.estimated"
       }
     ],
     "tests": [

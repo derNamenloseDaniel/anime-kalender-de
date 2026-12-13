@@ -78,7 +78,7 @@ export function messe(dist, pfade) {
 
 /** woff2-Dateien, die die Start-Stylesheets anfordern (Soll: keine, Text und Überschriften nehmen Geräteschriften). */
 export function startSchriften(dist, cssPfade) {
-  return cssPfade.flatMap((p) => [...readFileSync(join(dist, p), 'utf8').matchAll(/url\(([^)]+?\.woff2)\)/g)].map((m) => m[1].replace(/^["']|["']$/g, '').replace(/^\//, '')))
+  return cssPfade.flatMap((p) => [...readFileSync(join(dist, p), 'utf8').matchAll(/url\(\s*(["']?)([^)"']+?\.woff2)\1\s*\)/g)].map((m) => m[2].replace(/^\//, '')))
 }
 
 /** Zusatzzeile, wenn die Luft unter `WARNLUFT` liegt. */

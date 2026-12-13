@@ -1,354 +1,12 @@
 {
   "format": 2,
-  "stand": "2026-12-12",
+  "stand": "2026-12-13",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 13,
-    "artikel-mit-einer-aussage-verworfen": 1,
-    "stream-noch-nicht-verfuegbar": 1
+    "block-feld-nicht-gelesen": 5,
+    "block-ohne-felder-und-tag": 16
   },
   "aussagen": [
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Snowball Earth||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "0762254e6b70",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Snowball Earth",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.8,
-        "gruende": [
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Snowball Earth« (Synchro)\n»Snowball Earth« (Synchro)\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Der Originalton war zuvor bereits verfügbar\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 196144,
-          "name": "Snowball Earth",
-          "wie": "name-genau",
-          "abstandTage": 193
-        },
-        "bestand": {
-          "status": "abweichend",
-          "release": {
-            "slug": "cr-GT00371869",
-            "firstEpisodeDate": "2026-10-12"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 355
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Ace of the Diamond act II -Second Season-||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "fc1fe88e613c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Ace of the Diamond act II -Second Season-",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "11:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Ace of the Diamond act II -Second Season-«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 11:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 213658,
-          "name": "Ace of the Diamond act II -Second Season-",
-          "wie": "name+start",
-          "abstandTage": 2
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 251
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Chitose Is in the Ramune Bottle|Part 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "b229d1f2a4a9",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Chitose Is in the Ramune Bottle",
-        "zusatz": "Part 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Chitose Is in the Ramune Bottle« – Part 2\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 18:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 253
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Dark Machine the Animation||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "905f028f5bfb",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Dark Machine the Animation",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "20:15",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Dark Machine the Animation«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Dienstag um 20:15 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 179876,
-          "name": "Dark Machine the Animation",
-          "wie": "name+start",
-          "abstandTage": 1
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-13",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 276
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Dragon Ball Super: Beerus||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "6a25b353d5b0",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Dragon Ball Super: Beerus",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Dragon Ball Super: Beerus«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 18:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 206814,
-          "name": "Dragon Ball Super: Beerus",
-          "wie": "name+start",
-          "abstandTage": 2
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 281
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/|Full Clearing Another World under a Goddess with Zero Believers||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "06e664d87081",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060717/crunchyroll-full-clearing-another-world-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Full Clearing Another World under a Goddess with Zero Believers",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "16:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Full Clearing Another World under a Goddess with Zero Believers«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Sonntag um 16:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 205896,
-          "name": "Full Clearing Another World under a Goddess with Zero Believers",
-          "wie": "name+start",
-          "abstandTage": 2
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10-11",
-            "synchro": "offen"
-          },
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 278
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/|Girls und Panzer: Manöver – Mehr Love-Love!||start|primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "aeedf7b3c7be",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Girls und Panzer: Manöver – Mehr Love-Love!",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Girls und Panzer: Manöver – Mehr Love-Love!«\nEpisoden: 1 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Donnerstag um 18:00 Uhr\nStream: aniverse",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 268
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/|Magical Girl Raising Project Restart||start|primevideo",
-      "erstGesehen": "2026-10-14",
-      "fingerabdruck": "0580ea02429b",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1060669/aniverse-magical-girl-raising-project-restart-und-mehr/",
-          "veroeffentlicht": "2026-10-13",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Magical Girl Raising Project Restart",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "kanal": "aniverse",
-        "datum": "2026-10-13",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "woechentlich": true,
-        "zeit": "19:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Magical Girl Raising Project Restart«\nEpisoden: 2 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Jeden Montag um 19:30 Uhr\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 160803,
-          "name": "Magical Girl Raising Project Restart",
-          "wie": "name+start",
-          "abstandTage": 7
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 321
-      }
-    },
     {
       "id": "https://www.anime2you.de/news/1060828/disney-plus-dragon-ball-super-beerus-und-mehr/|Dragon Ball Super: Beerus||start|disneyplus",
       "erstGesehen": "2026-10-15",
@@ -6221,7 +5879,7 @@
       "id": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/|Detektiv Conan: Das 1-Million-Dollar-Pentagram||start|joyn",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "213dba2f4658",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
@@ -6296,7 +5954,7 @@
       "id": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/|Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram||start|",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "7d0761a1d1a6",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
@@ -6329,7 +5987,7 @@
       "id": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/|My Hero Academia: Two Heroes||start|",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "754308c1cc4f",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
@@ -6365,7 +6023,7 @@
       "id": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/|My Hero Academia: Heroes Rising||start|",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "f80acecd6034",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
@@ -6682,7 +6340,7 @@
       "id": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/|Suzume|4K-Edition|start|crunchyroll",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "8c64b4dbceea",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1080740/acht-crunchyroll-steelbooks-ab-sofort-erhaeltlich/",
@@ -6937,7 +6595,7 @@
       "id": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/|Naruto Shippuden|Staffel 5|start|disneyplus",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "1badf328dac8",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1079509/disney-plus-suzume-und-mehr/",
@@ -6973,7 +6631,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Elainas Reise||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "e653c48b4c78",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7014,7 +6672,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Akame ga KILL!||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "6f47e5db5471",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7055,7 +6713,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Dororo||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "15492197a395",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7105,7 +6763,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Pokémon Horizonte: Wunder in Sicht||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "4b3431b03b19",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7137,7 +6795,11 @@
           "abstandTage": 1331
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-158871-tv-super-rtl",
+            "firstEpisodeDate": "2026-09-16"
+          }
         }
       }
     },
@@ -7145,7 +6807,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Beyblade X||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "6dab67a5d4ad",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7177,7 +6839,11 @@
           "abstandTage": 1156
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-165159-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-19"
+          }
         }
       }
     },
@@ -7185,7 +6851,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Pokémon Reisen||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "2d8ea949b97f",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7217,7 +6883,11 @@
           "abstandTage": 2570
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-112153-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-24"
+          }
         }
       }
     },
@@ -7225,7 +6895,7 @@
       "id": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/|Pokémon Horizonte||tv|tv",
       "erstGesehen": "2026-12-06",
       "fingerabdruck": "63174f799c5a",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
@@ -7257,7 +6927,11 @@
           "abstandTage": 1329
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-158871-tv-super-rtl",
+            "firstEpisodeDate": "2026-09-16"
+          }
         }
       }
     },
@@ -7292,7 +6966,11 @@
           "wie": "name-genau"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-119978-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 417
       }
@@ -7366,7 +7044,11 @@
           "abstandTage": 3590
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-97734-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 327
       }
@@ -7403,7 +7085,11 @@
           "abstandTage": 3373
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-98402-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 360
       }
@@ -7440,7 +7126,11 @@
           "abstandTage": 3156
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-100181-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-25"
+          }
         },
         "inhaltZeichen": 293
       }
@@ -7525,7 +7215,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Elainas Reise||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "2574d2bc0509",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7566,7 +7256,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Akame ga KILL!||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "e0616200d0f6",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7607,7 +7297,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Dororo||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "b03f8e64a951",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7657,7 +7347,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Pokémon Horizonte: Wunder in Sicht||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "8a3b2080f172",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7689,7 +7379,11 @@
           "abstandTage": 1338
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-158871-tv-super-rtl",
+            "firstEpisodeDate": "2026-09-16"
+          }
         }
       }
     },
@@ -7697,7 +7391,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Beyblade X||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "b979adf86df1",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7729,7 +7423,11 @@
           "abstandTage": 1163
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-165159-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-19"
+          }
         }
       }
     },
@@ -7737,7 +7435,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|My Hero Academia: Two Heroes||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "5992abee81ee",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7768,7 +7466,11 @@
           "abstandTage": 3052
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-100723-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-11"
+          }
         }
       }
     },
@@ -7776,7 +7478,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Tokyo Godfathers||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "4250d774bafa",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7806,7 +7508,11 @@
           "wie": "name-genau"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-759-tv-zdfneo",
+            "firstEpisodeDate": "2026-12-13"
+          }
         }
       }
     },
@@ -7814,7 +7520,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|YAIBA: Samurai Legend||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "2b1e206e22f9",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7854,7 +7560,7 @@
       "id": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/|Solo Leveling||tv|tv",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "e2b22043f408",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/http-anime-tv-programm-50-2026/",
@@ -7931,7 +7637,7 @@
       "id": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/|Lord of Mysteries|Staffel 2|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-07",
       "fingerabdruck": "706672936d72",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081807/crunchyroll-cheat-skill-staffel-2-und-mehr/",
@@ -8937,7 +8643,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Prinzessin Mononoke|Limited Mediabook Edition|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "e064a623a13d",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -8968,7 +8674,11 @@
           "vorbehalt": "Zusatz „Limited Mediabook Edition\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-164-disc",
+            "firstEpisodeDate": "2027-02-19"
+          }
         }
       }
     },
@@ -8976,7 +8686,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Burst Angel|Komplettbox|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "9ad402cd0130",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9008,7 +8718,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-109-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -9016,7 +8730,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "5b5c6c6c142f",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9069,7 +8783,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Petals of Reincarnation|Komplettbox|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "288cc95bb17e",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9100,7 +8814,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-179950-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -9108,7 +8826,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Snowball Earth|Staffel 1 (Komplettbox)|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "8aed02458e6d",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9140,7 +8858,11 @@
           "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-196144-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -9148,7 +8870,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Arte|Komplettbox|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "c2be6f066f67",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9179,7 +8901,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-110547-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9187,7 +8913,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Infinite Stratos|Staffel 1 (Komplettbox)|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "cf9116bc216e",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9219,7 +8945,11 @@
           "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-9041-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9227,7 +8957,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Infinite Stratos|Staffel 2 (Komplettbox)|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "209b0ce31c7b",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9259,7 +8989,11 @@
           "vorbehalt": "Zusatz „Staffel 2 (Komplettbox)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-9041-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9267,7 +9001,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|Kill Blue|Vol. 1 (Limited Edition mit Sammelschuber)|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "d598daa32006",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9299,7 +9033,11 @@
           "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-198113-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9307,7 +9045,7 @@
       "id": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/|SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes|Vol. 1 (Limited Edition mit Sammelschuber)|disc|disc",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "67a213072408",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
@@ -9339,7 +9077,11 @@
           "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-180746-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     },
@@ -9347,7 +9089,7 @@
       "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Detektiv Conan|Episode 151 bis 235|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "ae4c0dd9a103",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
@@ -9387,7 +9129,7 @@
       "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Fafner|Special und Spin-off|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "7fbfaa50b814",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
@@ -9428,7 +9170,7 @@
       "id": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/|Huo Wang||start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "2c40248253c7",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082980/crunchyroll-spirit-circle-und-mehr/",
@@ -9506,7 +9248,7 @@
       "id": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/|I Got A Cheat Skill||start|",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "299e8484d2a5",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/",
@@ -9540,7 +9282,7 @@
       "id": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/|World’s Finest Assassin||start|",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "dd3b5bd65d63",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081668/zwei-isekai-hits-comeback-crossover/",
@@ -9582,8 +9324,8 @@
     {
       "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog||start|",
       "erstGesehen": "2026-12-10",
-      "fingerabdruck": "b803f82072a4",
-      "offenOderUnklar": true,
+      "fingerabdruck": "dad1cbe8a1fc",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
@@ -9602,22 +9344,21 @@
           "kein Anbieter genannt"
         ],
         "zitat": "»Sonic the Hedgehog« (Amazon | MediaMarkt | JPC | Thalia)",
-        "zuordnung": {
-          "anilistId": 2263,
-          "name": "Sonic the Hedgehog: The Movie",
-          "wie": "name-genau"
+        "offen": {
+          "grund": "außerhalb des Umfangs: Realfilm mit CG-Figur (Kinofilm 2020, Paramount)",
+          "kandidaten": []
         },
+        "ausserhalb": "Realfilm mit CG-Figur (Kinofilm 2020, Paramount)",
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "ohne-zuordnung"
         }
       }
     },
     {
       "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog 2||start|",
       "erstGesehen": "2026-12-10",
-      "fingerabdruck": "d64c761877de",
-      "offenOderUnklar": true,
+      "fingerabdruck": "696b756f424e",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
@@ -9637,9 +9378,10 @@
         ],
         "zitat": "»Sonic the Hedgehog 2« (Amazon | MediaMarkt | JPC | Thalia)",
         "offen": {
-          "grund": "kein Titel mit diesem Namen",
+          "grund": "außerhalb des Umfangs: Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
           "kandidaten": []
         },
+        "ausserhalb": "Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
         "bestand": {
           "status": "ohne-zuordnung"
         }
@@ -9649,7 +9391,7 @@
       "id": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/|Sonic the Hedgehog 3||start|",
       "erstGesehen": "2026-12-10",
       "fingerabdruck": "e2f05b5a593c",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1083096/sonic-the-hedgehog-4-erhaelt-imax-fassung/",
@@ -9721,7 +9463,7 @@
     {
       "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|Sonic the Hedgehog||start|netflix",
       "erstGesehen": "2026-12-11",
-      "fingerabdruck": "f9baacb5ddb6",
+      "fingerabdruck": "c5b9585c090b",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -9742,17 +9484,15 @@
           "„ab sofort\" = Tag der Meldung"
         ],
         "zitat": "Ab sofort: »Sonic the Hedgehog«\nAb sofort: »Sonic the Hedgehog«\nLaufzeit: 99 Minuten\nSprache: Deutsch, Englisch (UT)\nStream: Netflix",
-        "zuordnung": {
-          "anilistId": 2263,
-          "name": "Sonic the Hedgehog: The Movie",
-          "wie": "name-genau",
-          "abstandTage": 11276
+        "inhaltZeichen": 326,
+        "offen": {
+          "grund": "außerhalb des Umfangs: Realfilm mit CG-Figur (Kinofilm 2020, Paramount)",
+          "kandidaten": []
         },
+        "ausserhalb": "Realfilm mit CG-Figur (Kinofilm 2020, Paramount)",
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
-        },
-        "inhaltZeichen": 326
+          "status": "ohne-zuordnung"
+        }
       }
     },
     {
@@ -9794,8 +9534,8 @@
     {
       "id": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/|Sonic the Hedgehog 2||start|netflix",
       "erstGesehen": "2026-12-11",
-      "fingerabdruck": "ed01aa1ccb3e",
-      "offenOderUnklar": true,
+      "fingerabdruck": "23baac60b874",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/",
@@ -9814,13 +9554,14 @@
         "gruende": [],
         "zitat": "31. Dezember: »Sonic the Hedgehog 2«\n31. Dezember: »Sonic the Hedgehog 2«\nLaufzeit: 122 Minuten\nSprache: Deutsch, Englisch (UT)\nStream: Netflix",
         "offen": {
-          "grund": "kein Titel mit diesem Namen",
+          "grund": "außerhalb des Umfangs: Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
           "kandidaten": []
         },
+        "inhaltZeichen": 325,
+        "ausserhalb": "Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
         "bestand": {
           "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 325
+        }
       }
     },
     {
@@ -10072,8 +9813,8 @@
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Sonic the Hedgehog 2||start|netflix",
       "erstGesehen": "2026-12-11",
-      "fingerabdruck": "9eef7f376b98",
-      "offenOderUnklar": true,
+      "fingerabdruck": "5475084aff58",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
@@ -10092,20 +9833,21 @@
         "gruende": [],
         "zitat": "31. Dezember: »Sonic the Hedgehog 2«\n31. Dezember: »Sonic the Hedgehog 2«\nLaufzeit: 122 Minuten\nSprache: Deutsch, Englisch (UT)\nStream: Netflix",
         "offen": {
-          "grund": "kein Titel mit diesem Namen",
+          "grund": "außerhalb des Umfangs: Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
           "kandidaten": []
         },
+        "inhaltZeichen": 424,
+        "ausserhalb": "Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
         "bestand": {
           "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 424
+        }
       }
     },
     {
       "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Burst Angel|Komplettbox|disc|disc",
       "erstGesehen": "2026-12-12",
       "fingerabdruck": "9239d4f1fda1",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
@@ -10137,7 +9879,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-109-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -10145,7 +9891,7 @@
       "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
       "erstGesehen": "2026-12-12",
       "fingerabdruck": "87295149bc72",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
@@ -10198,7 +9944,7 @@
       "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Petals of Reincarnation|Komplettbox|disc|disc",
       "erstGesehen": "2026-12-12",
       "fingerabdruck": "cd21b2d59157",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
@@ -10229,7 +9975,11 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-179950-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
         }
       }
     },
@@ -10237,7 +9987,7 @@
       "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Snowball Earth|Komplettbox|disc|disc",
       "erstGesehen": "2026-12-12",
       "fingerabdruck": "cc7e1556f8f9",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
@@ -10269,7 +10019,282 @@
           "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-196144-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Burst Angel|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "5cd0ac0298fd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Burst Angel",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Burst Angel (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 109,
+          "name": "Burst Angel",
+          "wie": "name-genau",
+          "abstandTage": 8358,
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-109-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Cyborg 009: Call of Justice|inklusive Film|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "5dc5d3e4b7fa",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Cyborg 009: Call of Justice",
+        "zusatz": "inklusive Film",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Cyborg 009: Call of Justice (inklusive Film) 25.03. Blu-ray",
+        "offen": {
+          "grund": "3 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 87481,
+              "name": "Cyborg 009: Call of Justice 1",
+              "jpStart": "2016-11-25"
+            },
+            {
+              "id": 87482,
+              "name": "Cyborg 009: Call of Justice 2",
+              "jpStart": "2016-12-02"
+            },
+            {
+              "id": 87483,
+              "name": "Cyborg 009: Call of Justice 3",
+              "jpStart": "2016-12-09"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Petals of Reincarnation|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "f765bffbf82c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Petals of Reincarnation",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Petals of Reincarnation (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 179950,
+          "name": "Petals of Reincarnation",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-179950-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Snowball Earth|Staffel 1 (Komplettbox)|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "d695bd3342c6",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Snowball Earth",
+        "zusatz": "Staffel 1 (Komplettbox)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "KSM Anime",
+        "datum": "2027-03-25",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Snowball Earth – Staffel 1 (Komplettbox) 25.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 196144,
+          "name": "Snowball Earth",
+          "wie": "name-genau",
+          "abstandTage": 356,
+          "vorbehalt": "Zusatz „Staffel 1 (Komplettbox)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-196144-disc-2027-03-25",
+            "firstEpisodeDate": "2027-03-25"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Prinzessin Mononoke|Limited Mediabook Edition|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "c173f49999b1",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Prinzessin Mononoke",
+        "zusatz": "Limited Mediabook Edition",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "LEONINE Anime",
+        "datum": "2027-02-19",
+        "datumBedeutung": "genannt",
+        "format": "4K-Blu-ray & Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Prinzessin Mononoke (Limited Mediabook Edition) 19.02. 4K-Blu-ray & Blu-ray",
+        "zuordnung": {
+          "anilistId": 164,
+          "name": "Prinzessin Mononoke",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Limited Mediabook Edition\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-164-disc",
+            "firstEpisodeDate": "2027-02-19"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/|Shin Chan|Vol. 17|disc|disc",
+      "erstGesehen": "2026-12-13",
+      "fingerabdruck": "fb02533982b7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1084173/akiba-pass-shop-sechs-disc-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-12",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Shin Chan",
+        "zusatz": "Vol. 17",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "polyband anime",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "format": "DVD",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Shin Chan – Vol. 17 29.01. DVD",
+        "zuordnung": {
+          "anilistId": 966,
+          "name": "Shin-chan",
+          "wie": "name-genau",
+          "abstandTage": 12709,
+          "vorbehalt": "Zusatz „Vol. 17\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-966-disc-2027-01-29",
+            "firstEpisodeDate": "2027-01-29"
+          }
         }
       }
     }

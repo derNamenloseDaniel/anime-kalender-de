@@ -7,7 +7,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { istDatenpfad } from './pr-nachrechnen.mjs'
-import { BOT_DATEIEN_OHNE_LESER } from './pr-nachrechnen-bot-pfade.mjs'
+import { BOT_DATEIEN_OHNE_LESER, istBotBild, istBotDatei } from './pr-nachrechnen-bot-pfade.mjs'
 import { BEKANNT_TREFFER } from './pr-nachrechnen-bot-pfade-bekannt.mjs'
 import { bauDateien, kettenDateien, leserImBau } from './pr-nachrechnen-bot-pfade-leser.mjs'
 
@@ -168,6 +168,18 @@ for (const [name, extra, erwartet] of [
   fs.rmSync(ort, { recursive: true, force: true })
   pruefe('Wächter-Fixture: fehlender Einstieg steht nicht in der Hülle', JSON.stringify(hülle) === JSON.stringify(['pipeline/build.ts', 'pipeline/lib/a.ts', 'shared/s.ts']), hülle)
 }
+
+// Die Urteile selbst, ohne den Umweg über istDatenpfad (Mutationsliste tools/mutationen/pr-nachrechnen-bot-pfade.json).
+for (const bild of ['public/og/a.jpg', 'public/og/b.png', 'public/og/c.webp', 'public/og/default-x.jpg', 'public/og/defaultx.png', 'public/og/x.y.jpg']) pruefe(`istBotBild: ${bild} ja`, istBotBild(bild) === true)
+for (const nein of ['public/og/default.jpg', 'public/og/default.png', 'public/og/default.webp', 'public/og/a.gif', 'public/og/a.jpgx', 'public/og/a.jpg.bak', 'public/og/aXjpg', 'public/og/.jpg', 'public/og/unter/a.jpg', 'x/public/og/a.jpg', 'public/ogx/a.jpg', 'public/og/a.JPG']) {
+  pruefe(`istBotBild: ${nein} nein`, istBotBild(nein) === false)
+}
+for (const eintrag of ERWARTET) {
+  pruefe(`istBotDatei: ${eintrag} ja`, istBotDatei(eintrag) === true)
+  pruefe(`istBotDatei: Inhalt unter ${eintrag} ja`, istBotDatei(`${eintrag}/x`) === true)
+  pruefe(`istBotDatei: ${eintrag} mit Anhang nein`, istBotDatei(`${eintrag}x`) === false && istBotDatei(`${eintrag}-x/a`) === false && istBotDatei(`x/${eintrag}`) === false && istBotDatei(`x/${eintrag}/a`) === false)
+}
+pruefe('istBotDatei: Elternordner und leerer Pfad sind keine Bot-Datei', istBotDatei('data') === false && istBotDatei('data/') === false && istBotDatei('') === false)
 
 if (fehler.length > 0) {
   console.error(`pr-nachrechnen-bot-pfade.test: ${fehler.length} rot`)

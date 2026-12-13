@@ -80,6 +80,8 @@ form('<link rel="modulepreload" crossorigin href="/assets/vendor-D.js">', '<link
 form('<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />', '<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" /><script src="/assets/legacy.js"></script>', ['index.html', 'assets/legacy.js', ...IMMER.slice(1)])
 form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link rel="stylesheet" href="/assets/index-G.css?v=7">', IMMER)
 form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link REL="Stylesheet" href="/assets/index-G.css">', IMMER)
+// Ein Fragment (#…) gehört nicht zum Dateinamen, so wenig wie die Abfrage.
+form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link rel="stylesheet" href="/assets/index-G.css#start">', IMMER)
 // Tag in Großbuchstaben (HTML ist so gültig) wird gelesen.
 form('<script type="module" crossorigin src="/assets/index-B.js"></script>', '<SCRIPT TYPE="module" SRC="/assets/index-B.js"></SCRIPT>', IMMER)
 form('<link rel="modulepreload" crossorigin href="/assets/vendor-D.js">', '<LINK REL="modulepreload" HREF="/assets/vendor-D.js">', IMMER)
@@ -105,6 +107,10 @@ aufraeumen(dist)
   writeFileSync(join(d, 'assets', 'index-F.css'), face('assets/a-X0.woff2'))
   writeFileSync(join(d, 'assets', 'index-H.css'), '@font-face{src:url(/assets/c-X1.woff2)}')
   assert.deepEqual(startSchriften(d, css), ['assets/a-X0.woff2', 'assets/c-X1.woff2'])
+  // Angeführte Adressen (url("…"), url('…'), Leerraum in der Klammer) zählen ebenso; vor dem Fix (Commit zum Zitat-Fund) fiel nur die unangeführte Form auf.
+  writeFileSync(join(d, 'assets', 'index-F.css'), '@font-face{src:url("/assets/q-A.woff2")}@font-face{src:url(\'assets/q-B.woff2\')}')
+  writeFileSync(join(d, 'assets', 'index-G.css'), '@font-face{src:url( /assets/q-C.woff2 )}')
+  assert.deepEqual(startSchriften(d, css), ['assets/q-A.woff2', 'assets/q-B.woff2', 'assets/q-C.woff2', 'assets/c-X1.woff2'])
   aufraeumen(d)
 }
 

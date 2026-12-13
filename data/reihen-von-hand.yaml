@@ -338,3 +338,10 @@
 # so zählte `franchiseTeile` für 146984 das zweite Special nicht und `folgenzahl-widerspruch` (Liste 2 gegen 1 Folge) blieb offen. AniList führt 162314 als SEQUEL von 146984 (GraphQL-Abruf 12.12.2026, beide Richtungen).
 - reinIds: [146984, 162314]
   grund: 'Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen: Kanketsu-hen Kouhen – derselbe aniSearch-Eintrag 17265 ohne eigene Kennung für Teil 2; AniList führt Kouhen als SEQUEL von Zenpen'
+
+# --- Steel Ball Run bei Netflix: eine Serie, eine Adresse (N-359, 13.12.2026) ---
+# 1st STAGE (190327), 2nd & 3rd STAGE (210482) und 4th–6th STAGE (220622) tragen Netflix 82116553 und zählten als `adresse-mehrfach` (fremd): 4th–6th hat keine aniSearch-Kennung
+# (AniList ohne MAL-Kennung, `data/anisearch-offen.json`) und stand allein (franchiseId 220622). Netflix Tudum, Artikel zur 4th–6th STAGE (abgerufen 13.12.2026): verlinkt für 1st–3rd und 4th–6th dieselbe
+# Adresse netflix.com/title/82116553, 12 Folgen ab 25.06.2027. Folgen 1 + 11 + 12 stehen gegen die Netflix-Liste vom 25.09.2026 (St. 1 und St. 2 je 1 Folge): `liste-veraltet`, Ausnahme.
+- ids: [190327, 210482, 220622]
+  grund: 'Steel Ball Run (Netflix 82116553): 1st STAGE, 2nd & 3rd STAGE und 4th–6th STAGE sind eine Netflix-Serie; Netflix Tudum nennt für 1st–3rd und 4th–6th dieselbe Adresse'

@@ -73,3 +73,19 @@ export function findeFremdeNotizseiten(belege: BlockSeite[], besitz: Besitz): st
   }
   return [...treffer].sort()
 }
+
+/** Die Titelkennung vor dem „@“ eines Treffers. */
+export const trefferTitel = (treffer: string): number => Number(treffer.split('@')[0])
+
+/**
+ * Die neuen Treffer ohne die zurückgestellter Titel (Quarantäne): Der Block bleibt in den Belegen, der Titel fehlt dem Bestand und
+ * wird dort nicht ausgeliefert; ein zweiter roter Lauf würde die Rückstellung wirkungslos machen (13.12.2026, Lauf 49137830634).
+ */
+export function offeneTreffer(neu: readonly string[], zurueckIds: ReadonlySet<number>): string[] {
+  return neu.filter((t) => !zurueckIds.has(trefferTitel(t)))
+}
+
+/** Die Treffer, die nicht als Altfall der Ratsche stehen. */
+export function neueTreffer(treffer: readonly string[], altfaelle: readonly string[]): string[] {
+  return treffer.filter((t) => !altfaelle.includes(t))
+}

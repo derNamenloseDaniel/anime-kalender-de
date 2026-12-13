@@ -3,27 +3,30 @@
  * Altfälle stehen als Ratsche in `ALTFAELLE` (darf nur sinken, Ziel 0). Liest `public/data` und `data/` → `check:bestand`;
  * die Fälle ohne Bestand stehen in `check-handbeleg-notizseite.ts`.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
-import { baueBesitz, findeFremdeNotizseiten, type BesitzTitel, type BlockSeite } from './lib/handbeleg-notizseite.ts'
-import { meldeVerletzte } from './lib/quarantaene.ts'
+import { baueBesitz, findeFremdeNotizseiten, neueTreffer, offeneTreffer, trefferTitel, type BesitzTitel, type BlockSeite } from './lib/handbeleg-notizseite.ts'
+import { meldeVerletzte, zurueckgestellt } from './lib/quarantaene.ts'
+import type { DataMeta } from '../shared/types.ts'
 import { leseAltfaelle } from './lib/handbeleg-notizseite-altfaelle.ts'
 
 const titel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as BesitzTitel[]
 const zugeordnet = JSON.parse(readFileSync('data/prime-zugeordnet.json', 'utf8')) as Record<string, { titleId: number }>
 const belege = (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as BlockSeite[] | null) ?? []
 const treffer = findeFremdeNotizseiten(belege, baueBesitz(titel, zugeordnet))
+const meta = existsSync('public/data/meta.json') ? (JSON.parse(readFileSync('public/data/meta.json', 'utf8')) as Partial<DataMeta>) : {} // relativ zum Arbeitsordner wie titles.json (der Prozesstest läuft in einem Wegwerf-Ordner)
 const ALTFAELLE_LISTE = leseAltfaelle()
-const neu = treffer.filter((t) => !ALTFAELLE_LISTE.includes(t))
-const neuIds = new Set(neu.map((t) => Number(t.split('@')[0])))
+const neu = neueTreffer(treffer, ALTFAELLE_LISTE)
+const neuIds = new Set(neu.map(trefferTitel))
 meldeVerletzte(titel, 'handbeleg-notizseite', 'Handbeleg-Block an der Seite eines anderen Titels', (t) => neuIds.has(t.id))
+const offen = offeneTreffer(neu, zurueckgestellt(meta).ids) // zurückgestellt (Quarantäne) ist nicht offen: der Block bleibt, der Titel fehlt dem Bestand
 const erledigt = ALTFAELLE_LISTE.filter((a) => !treffer.includes(a))
 
 if (process.argv.includes('--liste')) console.log(JSON.stringify(treffer))
 console.log('\nHandbeleg-Block an der Seite eines anderen Titels:')
-if (neu.length) console.error(`  ✖ Neue Treffer (Beleg entfernen oder Besitz klären): ${neu.join(', ')}`)
-else console.log('  ✓ Kein neuer Treffer')
+if (offen.length) console.error(`  ✖ Neue Treffer (Beleg entfernen oder Besitz klären): ${offen.join(', ')}`)
+else console.log(neu.length ? `  ✓ Kein offener Treffer (zurückgestellt: ${neu.join(', ')})` : '  ✓ Kein neuer Treffer')
 if (erledigt.length) console.log(`⚠ WARNUNG Altfälle behoben, aus ALTFAELLE streichen: ${erledigt.join(', ')}`)
-console.log(`check-handbeleg-notizseite-bestand: ${treffer.length} Treffer, davon ${treffer.length - neu.length} Altfälle (Ratsche ${ALTFAELLE_LISTE.length}, Ziel 0), ${neu.length} neu.`)
-console.log(`VERSTÖSSE: ${neu.length}`)
-process.exit(neu.length ? 1 : 0)
+console.log(`check-handbeleg-notizseite-bestand: ${treffer.length} Treffer, davon ${treffer.length - neu.length} Altfälle (Ratsche ${ALTFAELLE_LISTE.length}, Ziel 0), ${neu.length} neu, ${offen.length} offen.`)
+console.log(`VERSTÖSSE: ${offen.length}`)
+process.exit(offen.length ? 1 : 0)

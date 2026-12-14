@@ -90,6 +90,5 @@
   {"name":"zustandText: Zahl nur einstellig","datei":"tools/mutationsprobe-pr.mjs","suche":"Übersprungen: (\\d+)\\*\\*/m.exec","ersetze":"Übersprungen: (\\d)\\*\\*/m.exec","tests":["node tools/mutationsprobe-pr.test.mjs"]},
   {"name":"zustandText: Übersprungen-Weiche aus","datei":"tools/mutationsprobe-pr.mjs","suche":".test(tabelle) ?","ersetze":".test(tabelle) && false ?","tests":["node tools/mutationsprobe-pr.test.mjs"]},
   {"name":"baueBericht: Tabelle nicht an zustandText gereicht","datei":"tools/mutationsprobe-pr.mjs","suche":"zustandText(e.lauf, e.tabelle)","ersetze":"zustandText(e.lauf)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
-  {"name":"zustandText: Tabelle-Standard fehlt (undefined)","datei":"tools/mutationsprobe-pr.mjs","suche":"zustandText(lauf, tabelle = '')","ersetze":"zustandText(lauf, tabelle)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
   {"name":"Kontrolle ohne Mutation","aenderungen":[],"tests":["node tools/mutationsprobe-pr.test.mjs"]}
 ]

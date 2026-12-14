@@ -44,6 +44,8 @@ declare module 'claude-code' {
       kalender: { datum: string; zeilen: { zeit: string | null; geschaetzt: boolean; name: string; anbieter: string; folgen: string }[] }
       // „Berichte“: Dateien aus berichte/zum-lesen, Neuestes zuerst (berichte.ts).
       berichte: { titel: string; pfad: string }[]
+      // „Beobachten“: Dateien aus beobachten/ ohne README (beobachten.ts).
+      beobachten: { titel: string; pfad: string }[]
     }
   }
 }

@@ -25,6 +25,7 @@ import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } fr
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
 import { FREIGABE, leseDateien } from './werkzeug-ohne-test-wache.mjs'
@@ -225,11 +226,13 @@ function main() {
     existiert: existiertIn(bekannt, existsSync),
   })
   const lies = (name) => (existsSync(name) ? readFileSync(name, 'utf8') : null)
-  const leerraum = leerraumRot(git('diff', '-U0', '--no-renames', `${basisRef}...HEAD`), text)
+  const diffNull = git('diff', '-U0', '--no-renames', `${basisRef}...HEAD`)
+  const leerraum = leerraumRot(diffNull, text)
+  const leck = leckschutzRot({ diff: diffNull, text, wurzel: process.cwd() })
   const botPfade = botPfadeRot(dateien, process.cwd(), () => waechterRot(BOT_PFADE_TEST, 'Bot-Pfade-Wächter (Dateinamen von Bot-Dateien in Tests der Kette)'))
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
   const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum, ...prtextRot(nameStatus)]
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum, ...prtextRot(nameStatus), ...leck]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)

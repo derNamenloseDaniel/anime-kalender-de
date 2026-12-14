@@ -74,6 +74,8 @@ Patch Notes: keine – Technik${opt.zusatz ?? ''}`
   const env = { ...process.env }
   delete env.PR_BASIS
   if (opt.prBasis) env.PR_BASIS = opt.prBasis
+  env.PR_PRIVAT_ORDNER = '' // nie einen echten privaten Ordner lesen (Leckschutz); nur die Kulisse des Falls
+  Object.assign(env, opt.env)
   env.ZUG_SCHALTER_DATEI = opt.schalter === true ? SCHALTER_AN : SCHALTER_AUS
   const r = spawnSync(process.execPath, [SKRIPT, '--titel', opt.titel ?? 't', '--text', text], { cwd: arbeit, encoding: 'utf8', env })
   return { status: r.status, text: `${r.stdout}\n${r.stderr}` }
@@ -184,7 +186,23 @@ try {
   assert.match(prtextNeu.text, /✖ Vorprüfung: Dateien unter prtext\/ gehören nicht in einen PR.*: prtext\/a\/bericht\.md/, 'Meldung nennt die Datei')
   const prtextWeg = lauf('prtextweg', SORTIERT, undefined, 0, { basis: BERICHT, loesche: ['prtext/a/bericht.md'], zusatz: ' prtext/a/bericht.md' })
   assert.equal(prtextWeg.status, 0, `Löschen unter prtext/ bleibt grün: ${prtextWeg.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  // Leckschutz (N-376): Kulisse eines privaten Ordners (je zwei Dateien unter arbeit/ und dirigent/), Ort über PR_PRIVAT_ORDNER; nie ein echter Ordner
+  const PRIVAT = join(wurzel, 'privat-kulisse')
+  const GEHEIM = ['Erste private Zeile des Arbeitsstands, nur dort.', 'Zweite private Zeile des Arbeitsstands, nur dort.', 'Dritte private Zeile aus dem Dirigentenordner hier.', 'Vierte private Zeile aus dem Dirigentenordner hier.']
+  schreibeExtra(PRIVAT, { 'arbeit/a.md': `${GEHEIM[0]}\n`, 'arbeit/b.md': `${GEHEIM[1]}\n`, 'dirigent/c.md': `${GEHEIM[2]}\n`, 'dirigent/d.md': `${GEHEIM[3]}\n` })
+  const PRIV_ENV = { PR_PRIVAT_ORDNER: PRIVAT }
+  const leckDiff = lauf('leckdiff', SORTIERT, undefined, 0, { env: PRIV_ENV, extra: { 'docs/notiz-leck.md': `harmlos\n${GEHEIM[3]}\n` }, zusatz: ' docs/notiz-leck.md' })
+  assert.equal(leckDiff.status, 1, `private Zeile im Diff macht die Vorprüfung rot: ${leckDiff.text}`)
+  assert.match(leckDiff.text, /Leckschutz: .*docs\/notiz-leck\.md:2(?!\d)/, 'Meldung nennt Datei und Zeilennummer')
+  assert.doesNotMatch(leckDiff.text, /Vierte private Zeile/, 'der private Text bleibt aus der Ausgabe')
+  const leckText = lauf('lecktext', SORTIERT, undefined, 0, { env: PRIV_ENV, zusatz: `\n${GEHEIM[0]}` })
+  assert.equal(leckText.status, 1, `private Zeile im PR-Text macht die Vorprüfung rot: ${leckText.text}`)
+  assert.match(leckText.text, /Leckschutz: .*PR-Text Zeile 3/, 'Meldung nennt die Zeile im Text')
+  const leckSauber = lauf('lecksauber', SORTIERT, undefined, 0, { env: PRIV_ENV, extra: { 'docs/notiz-leck.md': 'harmlos\nnoch eine harmlose Zeile, die lang genug für den Vergleich ist\n' }, zusatz: ' docs/notiz-leck.md' })
+  assert.equal(leckSauber.status, 0, `Diff und Text ohne Treffer bleiben grün: ${leckSauber.text}`)
+  const leckOhneOrdner = lauf('leckohne', SORTIERT, undefined, 0, { env: { PR_PRIVAT_ORDNER: join(wurzel, 'gibt-es-nicht') }, extra: { 'docs/notiz-leck.md': `${GEHEIM[3]}\n` }, zusatz: ' docs/notiz-leck.md' })
+  assert.equal(leckOhneOrdner.status, 0, `fehlender privater Ordner: Prüfung läuft still durch: ${leckOhneOrdner.text}`)
+  console.log('pr-vorpruefung-lauf.test: ok (Leckschutz Diff rot, Text rot, sauber grün, ohne Ordner grün, prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

@@ -6,7 +6,7 @@
  *
  * Aufruf: npx tsx pipeline/check-folgen-beim-anbieter.ts
  */
-import { folgenBeimAnbieter, folgenNachfuehren, type DubEintrag, type KatalogFolge } from './lib/folgen-beim-anbieter.ts'
+import { folgenBeimAnbieter, folgenNachfuehren, folgenNachfuehrenAusQuellen, type DubEintrag, type KatalogFolge } from './lib/folgen-beim-anbieter.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -55,6 +55,12 @@ pruefe('Nachführen: erschienener Vermerk bleibt unberührt', offen[3]!.folgenVe
 pruefe('Nachführen: gestrichener Vermerk bleibt unberührt', offen[4]!.folgenVerfuegbar === 2)
 pruefe('Nachführen: unbekannte Zahl (null) wird gefüllt', offen[5]!.folgenVerfuegbar === 6)
 pruefe('Nachführen: zählt genau die geänderten (2)', geaendert === 2, geaendert)
+
+/* Verdrahtung mit echten Quellen: Psyren F7 trug 2, alter Dub-Eintrag vorn, Katalog bis 6 (Lauf vom 14.12.2026). */
+const psy = [vm('cr-GT00371866', 2), vm('cr-ohne-adresse', 2)]
+const nAus = folgenNachfuehrenAusQuellen(psy, new Map([['cr-GT00371866', ADRESSE]]), [alt, frisch], katalog(6), JETZT)
+pruefe('Verdrahtung: Psyren 2 → 6 aus Dub und Katalog', psy[0]!.folgenVerfuegbar === 6 && nAus === 1, [psy, nAus])
+pruefe('Verdrahtung: Slug ohne Adresse bleibt unberührt', psy[1]!.folgenVerfuegbar === 2)
 
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(fehler ? 1 : 0)

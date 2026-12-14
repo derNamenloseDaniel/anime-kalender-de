@@ -71,3 +71,14 @@ export function folgenNachfuehren(vermerke: VermerkMitZahl[], zahlJeSlug: (slug:
   }
   return geaendert
 }
+
+/** Die Verdrahtung aus `termine-pruefen.ts` an einer geprüften Stelle: Adresse je Slug, Dub-Bestand, Katalog und Zeitpunkt gehen hier in genau dieser Reihenfolge in `folgenBeimAnbieter`. */
+export function folgenNachfuehrenAusQuellen(
+  vermerke: VermerkMitZahl[],
+  adresseJeSlug: Map<string, string | undefined>,
+  dub: DubEintrag[],
+  katalog: KatalogFolge[],
+  jetzt: Date,
+): number {
+  return folgenNachfuehren(vermerke, (slug) => folgenBeimAnbieter(adresseJeSlug.get(slug), dub, katalog, jetzt))
+}

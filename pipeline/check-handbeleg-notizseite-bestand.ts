@@ -13,7 +13,7 @@ import { leseAltfaelle } from './lib/handbeleg-notizseite-altfaelle.ts'
 const titel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as BesitzTitel[]
 const zugeordnet = JSON.parse(readFileSync('data/prime-zugeordnet.json', 'utf8')) as Record<string, { titleId: number }>
 const belege = (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as BlockSeite[] | null) ?? []
-const treffer = findeFremdeNotizseiten(belege, baueBesitz(titel, zugeordnet))
+const treffer = findeFremdeNotizseiten(belege, baueBesitz(titel, zugeordnet, belege))
 const meta = existsSync('public/data/meta.json') ? (JSON.parse(readFileSync('public/data/meta.json', 'utf8')) as Partial<DataMeta>) : {} // relativ zum Arbeitsordner wie titles.json (der Prozesstest läuft in einem Wegwerf-Ordner)
 const ALTFAELLE_LISTE = leseAltfaelle()
 const neu = neueTreffer(treffer, ALTFAELLE_LISTE)

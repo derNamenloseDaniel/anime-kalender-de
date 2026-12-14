@@ -57,5 +57,12 @@ pruefe('Zurückgestellter Titel: Exit 0, Treffer zurückgestellt statt offen', z
 const andere = lauf([{ id: 900011, streams: [weg('B0NEU00001')] }], block(900010, 'B0NEU00001'), [], { quarantaene: [{ titleId: 900099, releases: [] }] })
 pruefe('Anderer Titel zurückgestellt: der Treffer bleibt rot', andere.status === 1, andere)
 
+// Staffelseite (14.12.2026, Issue 4420): zwei Blöcke messen dieselbe Seite, nur ein Titel steht im Bestand (der andere ist in Quarantäne).
+const gemessenBlock = (id: number, asin: string) => `${block(id, asin)}  kanalMessung: ja\n`
+const staffel = lauf([{ id: 900021, streams: [weg('B0STAFFEL1')] }], gemessenBlock(900020, 'B0STAFFEL1') + gemessenBlock(900021, 'B0STAFFEL1'))
+pruefe('Staffelseite: zwei gemessene Blöcke, ein Titel im Bestand: Exit 0, kein Treffer', staffel.status === 0 && /0 Treffer/.test(staffel.aus), staffel)
+const einzel = lauf([{ id: 900021, streams: [weg('B0STAFFEL1')] }], gemessenBlock(900020, 'B0STAFFEL1'))
+pruefe('Staffelseite: nur ein gemessener Fremdblock bleibt rot', einzel.status === 1 && einzel.aus.includes('900020@B0STAFFEL1'), einzel)
+
 if (fehler) process.exit(1)
 console.log(`check-handbeleg-notizseite-lauf: ${faelle} Fälle grün, Skript, Ratsche und Exit-Code laufen als Prozess.`)

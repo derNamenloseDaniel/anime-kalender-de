@@ -69,6 +69,7 @@ function lauf(pfad, datei = "liste.json") {
     encoding: "utf8",
     stdin: "ignore",
     windowsHide: true,
+    timeout: 120000,
     env: { ...process.env, PATH: pfad },
   })
   return { exit: r.status, aus: `${r.stdout}${r.stderr}` }

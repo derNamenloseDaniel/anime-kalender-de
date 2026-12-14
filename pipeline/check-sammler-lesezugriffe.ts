@@ -50,14 +50,14 @@ export function pruefeZugriffe(funde: Map<string, Set<string>>, liste: Zulassung
   return fehler
 }
 
-/** Prüfungen von `check:logic` (Liste) plus alle Tests unter tools/. In tools/ zählt nur ein echtes Lesen: Fixture-Texte und Kulissen-Helfer tragen dort oft `data/…`-Literale. */
+/** Prüfungen von `check:logic` und `check:bestand` (beide Listen; Doppelte fallen über das Set weg) plus alle Tests unter tools/. In tools/ zählt nur ein echtes Lesen: Fixture-Texte und Kulissen-Helfer tragen dort oft `data/…`-Literale. */
 export function sammleFunde(wurzel: string): Map<string, Set<string>> {
   return scanne(wurzel).funde
 }
 
 /** Wie `sammleFunde`, dazu die „?“-Ziele unter tools/ (ohne Handdateien und ohne Ziele, die dieselbe Datei sicher liest): nur Hinweis, nie rot. */
 export function scanne(wurzel: string): { funde: Map<string, Set<string>>; unklar: Map<string, Set<string>> } {
-  const liste = readFileSync(`${wurzel}/tools/check-logic-liste.txt`, 'utf8').split('\n').map((z) => z.trim().split(/\s+/)[0]!).filter((z) => z && !z.startsWith('#'))
+  const liste = ['check-logic-liste.txt', 'check-bestand-liste.txt'].flatMap((n) => readFileSync(`${wurzel}/tools/${n}`, 'utf8').split('\n').map((z) => z.trim().split(/\s+/)[0]!).filter((z) => z && !z.startsWith('#')))
   const tests = readdirSync(`${wurzel}/tools`).filter((f) => /\.test\.(mjs|ts)$/.test(f)).map((f) => `tools/${f}`)
   const funde = new Map<string, Set<string>>()
   const unklar = new Map<string, Set<string>>()

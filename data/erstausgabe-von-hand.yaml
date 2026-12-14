@@ -723,12 +723,3 @@
   von: '2005-11-06'
   sources:
     - https://de.wikipedia.org/wiki/Sonic_X
-# Appleseed XIII: Ouranos (Abruf 14.12.2026, N-391): de.wikipedia „Appleseed XIII“: „Eine deutsche Fassung wurde von Universum Anime ab Juni 2012 auf DVD und Blu-ray veröffentlicht“,
-# „2014 erschienen auch die Filme bei Universum“; Abschnitt Synchronisation: „Die deutsche Synchronfassung entstand bei EuroSync“. Das Tagesdatum 21.03.2014 (DVD und Blu-ray „Tartaros & Ouranos“)
-# steht nur im gespeicherten Bestand (`data/disc-ausgaben.json`, Quelle ein aniSearch-Artikel, von mir nicht abgerufen); die Wikipedia-Aussage „2014“ widerspricht ihm nicht.
-- anilistId: 10693
-  title: 'Appleseed XIII: Ouranos'
-  von: '2014-03-21'
-  publisher: 'Universum Anime'
-  sources:
-    - https://de.wikipedia.org/wiki/Appleseed_XIII

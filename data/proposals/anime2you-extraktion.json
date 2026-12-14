@@ -3596,6 +3596,10 @@
       "am": "2026-12-14",
       "vorschlaege": 1
     },
+    "1085174": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
+    },
     "1085186": {
       "am": "2026-12-14",
       "vorschlaege": 0,
@@ -27244,6 +27248,30 @@
       "artikelId": "1083929",
       "artikel": "SEIKO stellt offizielle Armbanduhr zu »Godzilla Minus Zero« vor",
       "quelle": "https://www.anime2you.de/news/1083929/seiko-neue-godzilla-minus-zero-armbanduhr/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "World's Finest Assassin",
+      "zitat": "Auf der offiziellen Website von »The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat« wurde heute verkündet, dass die zweite Staffel am 13. Januar 2027 startet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-13",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "zwölf",
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085174",
+      "artikel": "Simulcast-Termin der zweiten »World’s Finest Assassin«-Staffel + Trailer",
+      "quelle": "https://www.anime2you.de/news/1085174/worlds-finest-assassin-staffel-2-termin/",
       "veroeffentlicht": "2026-12-14",
       "gelesenAm": "2026-12-14"
     }

@@ -3429,6 +3429,10 @@
       "am": "2026-12-13",
       "vorschlaege": 1
     },
+    "1083929": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
+    },
     "1083956": {
       "am": "2026-12-11",
       "vorschlaege": 0,
@@ -3587,6 +3591,10 @@
     "1084925": {
       "am": "2026-12-13",
       "vorschlaege": 7
+    },
+    "1085015": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
     },
     "1085186": {
       "am": "2026-12-14",
@@ -27215,6 +27223,27 @@
       "artikelId": "1082896",
       "artikel": "Erste »Snowball Earth«-Staffel erscheint als Blu-ray-Komplettbox",
       "quelle": "https://www.anime2you.de/news/1082896/snowball-earth-staffel-1-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "Godzilla Minus Zero",
+      "zitat": "Der neueste Franchise-Film »Godzilla Minus Zero« läuft seit dem 3. November 2026 in den deutschen Kinos.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-03",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1083929",
+      "artikel": "SEIKO stellt offizielle Armbanduhr zu »Godzilla Minus Zero« vor",
+      "quelle": "https://www.anime2you.de/news/1083929/seiko-neue-godzilla-minus-zero-armbanduhr/",
       "veroeffentlicht": "2026-12-14",
       "gelesenAm": "2026-12-14"
     }

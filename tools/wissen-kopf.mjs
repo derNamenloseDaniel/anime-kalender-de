@@ -42,6 +42,13 @@ function titelKurz(z) {
   return t.length > TITEL_MAX ? `${t.slice(0, TITEL_MAX - 1)}…` : t
 }
 
+/** Stehen beide Marken (Anfang, danach Ende) im Text? */
+function markenDa(text) {
+  const z = text.split('\n')
+  const a = z.findIndex((s) => s.startsWith('<!-- inhalt-anfang'))
+  return a >= 0 && z.some((s, i) => i > a && s === ENDE)
+}
+
 /** Text mit frisch erzeugtem Verzeichnis, oder null, wenn die Kurzlage fehlt. */
 export function verzeichnisNeu(text) {
   let zeilen = text.split('\n')
@@ -90,8 +97,8 @@ export function kopfBefund(text) {
   const warnungen = []
   const k = text.split('\n').findIndex((z) => z.startsWith(KURZLAGE))
   if (k < 0 || k >= KURZLAGE_BIS) fehler.push(`Kurzlage fehlt in den ersten ${KURZLAGE_BIS} Zeilen`)
+  if (!markenDa(text)) return { fehler: [...fehler, 'Inhaltsverzeichnis fehlt (Marken): node tools/wissen-kopf.mjs --schreiben'], warnungen }
   const neu = verzeichnisNeu(text)
-  if (neu === null) return { fehler: [...fehler, 'Inhaltsverzeichnis fehlt (Marken)'], warnungen }
   if (neu === text) return { fehler, warnungen }
   const ist = eintragTitel(text)
   const soll = eintragTitel(neu)

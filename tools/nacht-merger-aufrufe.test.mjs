@@ -145,7 +145,7 @@ function mitZaehler(antwort) {
   const rot = fahre({ anzahl: 15, rotKette: [902, 906] }, { ereignis: kette(906) })
   pruefe('Ereignis zu #906 (roter Check): 5 REST, 2 GraphQL, kein Merge', rot.z.zaehl.rest === 5 && rot.z.zaehl.graphql === 2 && rot.ergebnis.gemergt.length === 0, JSON.stringify(rot.z.zaehl))
   const gut = fahre({ anzahl: 15, rotKette: [902, 906] }, { ereignis: kette(905) })
-  pruefe('Ereignis zu #905 (mergebar): genau #905 gemergt, 17 REST (15 bis zum Vorladen N-357), 7 GraphQL', gut.ergebnis.gemergt.join(',') === '905' && gut.z.zaehl.rest === 17 && gut.z.zaehl.graphql === 7, JSON.stringify(gut.z.zaehl))
+  pruefe('Ereignis zu #905 (mergebar): genau #905 gemergt, 16 REST (14 bis zum Vorladen N-357; seit N-369 ohne Bau-Abfrage für zug-PRs), 7 GraphQL', gut.ergebnis.gemergt.join(',') === '905' && gut.z.zaehl.rest === 16 && gut.z.zaehl.graphql === 7, JSON.stringify(gut.z.zaehl))
   const leer = fahre({ anzahl: 15 }, { ereignis: { sha: 'f'.repeat(40), zweig: 'main', titel: 'x' } })
   pruefe('Ereignis ohne PR: 0 REST, 1 GraphQL (nur die Liste)', leer.z.zaehl.rest === 0 && leer.z.zaehl.graphql === 1, JSON.stringify(leer.z.zaehl))
 }

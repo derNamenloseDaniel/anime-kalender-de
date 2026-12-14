@@ -10071,11 +10071,18 @@
   ],
   "auto-a2y-2225-rtlplus": [
     {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-13",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2026-12-15",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-2225-primevideo": [
@@ -10089,11 +10096,18 @@
   ],
   "auto-a2y-2836-rtlplus": [
     {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-13",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-05",
       "sagt": "2026-12-15",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-2836-primevideo": [
@@ -10620,20 +10634,34 @@
   ],
   "auto-a2y-2571-rtlplus": [
     {
-      "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
       "name": "anime2you.de",
-      "gesehenAm": "2026-12-10",
+      "gesehenAm": "2026-12-13",
       "sagt": "2026-12-15",
       "stand": "aktuell"
-    }
-  ],
-  "auto-a2y-8373-rtlplus": [
+    },
     {
       "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-10",
       "sagt": "2026-12-15",
+      "stand": "vermutlich-ueberholt"
+    }
+  ],
+  "auto-a2y-8373-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-13",
+      "sagt": "2026-12-15",
       "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-10",
+      "sagt": "2026-12-15",
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-a2y-2571-primevideo": [
@@ -10778,6 +10806,15 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-13",
       "sagt": "2027-03-25",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-3231-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-13",
+      "sagt": "2026-12-17",
       "stand": "aktuell"
     }
   ]

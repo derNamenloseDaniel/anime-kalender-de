@@ -1,7 +1,7 @@
 // Test zu tools/wissen-kopf.mjs. Erwartete Zeilennummern stehen als Zahl im Test (nicht aus dem Prüfling berechnet).
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { ANFANG, DATEIEN, ENDE, kopfFehler, verzeichnisNeu } from './wissen-kopf.mjs'
+import { ANFANG, DATEIEN, ENDE, kopfBefund, kopfFehler, verzeichnisNeu } from './wissen-kopf.mjs'
 
 const kopf = ['# Titel', '', 'Einleitung.', '', '**Kurzlage:** Worum es geht.', '']
 const rumpf = ['## Erster', 'Text', '', '## Zweiter mit `code`', 'Text']
@@ -21,9 +21,28 @@ assert.deepEqual(kopfFehler(erst), [])
 // 2. Stabil: zweiter Lauf ändert nichts.
 assert.equal(verzeichnisNeu(erst), erst)
 
-// 3. Veraltet: eine eingefügte Überschrift davor macht das Verzeichnis falsch, Neuerzeugung heilt es.
+// 3. Veraltet: eine eingefügte Überschrift davor ist nur Warnung (neuer Abschnitt fehlt, Nummern verrutscht), nie rot; Neuerzeugung heilt es.
 const alt = erst.replace('## Erster', '## Neu\n\n## Erster')
-assert.deepEqual(kopfFehler(alt), ['Inhaltsverzeichnis veraltet: node tools/wissen-kopf.mjs --schreiben'])
+assert.deepEqual(kopfFehler(alt), [])
+assert.deepEqual(kopfBefund(alt).warnungen, ['Inhaltsverzeichnis ohne 1 Abschnitt(e) (z. B. „Neu“): node tools/wissen-kopf.mjs --schreiben'])
+assert.deepEqual(kopfBefund(erst), { fehler: [], warnungen: [] }, 'frisch erzeugt: weder Fehler noch Warnung')
+// gleichnamige Abschnitte zählen einzeln: einer von zwei „Doppelt“ gelöscht → ein Eintrag zeigt ins Leere
+const doppelt = verzeichnisNeu([...kopf, '## Doppelt', 'a', '## Doppelt', 'b'].join('\n'))
+assert.deepEqual(kopfBefund(doppelt), { fehler: [], warnungen: [] })
+assert.equal(kopfBefund(doppelt.replace('## Doppelt\nb', 'b')).fehler.length, 1)
+// ein zweiter neuer Abschnitt: Zahl zählt mit
+assert.deepEqual(kopfBefund(alt.replace('## Zweiter', '## Noch einer\n\n## Zweiter')).warnungen, ['Inhaltsverzeichnis ohne 2 Abschnitt(e) (z. B. „Neu“): node tools/wissen-kopf.mjs --schreiben'])
+// nur Text eingefügt (gleiche Abschnitte, Nummern verrutscht): Warnung, nicht rot
+const verrutscht = erst.replace('Text\n\n## Zweiter', 'Text\nmehr Text\nnoch mehr\n\n## Zweiter')
+assert.deepEqual(kopfBefund(verrutscht), { fehler: [], warnungen: ['Inhaltsverzeichnis: Zeilennummern verrutscht: node tools/wissen-kopf.mjs --schreiben'] })
+assert.deepEqual(kopfBefund(erst.replace('Text\n\n## Zweiter', 'Text\n\n\n\n## Zweiter')).fehler, [])
+// Abschnitt gelöscht oder umbenannt: Eintrag zeigt ins Leere → rot (ein und zwei Einträge)
+const geloescht = erst.replace('## Erster\nText\n', '')
+assert.deepEqual(kopfBefund(geloescht).fehler, ['Inhaltsverzeichnis nennt 1 Abschnitt(e), die es nicht gibt (z. B. „Erster“): node tools/wissen-kopf.mjs --schreiben'])
+assert.deepEqual(kopfBefund(geloescht).warnungen, [], 'nur gelöscht: keine zusätzliche Verrutscht-Warnung')
+const beide = geloescht.replace('## Zweiter mit `code`', '## Anders')
+assert.deepEqual(kopfBefund(beide).fehler, ['Inhaltsverzeichnis nennt 2 Abschnitt(e), die es nicht gibt (z. B. „Erster“): node tools/wissen-kopf.mjs --schreiben'])
+assert.equal(kopfBefund(beide).warnungen.length, 1, 'neuer Titel „Anders“ zusätzlich als Warnung')
 const heil = verzeichnisNeu(alt).split('\n')
 assert.equal(heil[7], '- 13 Neu')
 assert.equal(heil[8], '- 15 Erster')

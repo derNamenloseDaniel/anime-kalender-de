@@ -3,7 +3,10 @@
  * 400 Zeilen oder 30 000 Zeichen liegt, soll sich mit wenigen Zeichen erschließen. Deshalb trägt sie in den ersten 10 Zeilen eine
  * handgeschriebene Kurzlage (`**Kurzlage:**`) und danach ein erzeugtes Inhaltsverzeichnis (Zeile → `## `-Abschnitt) zwischen zwei Marken.
  *
- *   node tools/wissen-kopf.mjs             Gate: Exit 1, wenn Kurzlage jenseits Zeile 10 steht/fehlt oder das Verzeichnis nicht zur Datei passt
+ *   node tools/wissen-kopf.mjs             Gate: Exit 1, wenn Kurzlage jenseits Zeile 10 steht/fehlt, die Marken fehlen oder ein Eintrag auf einen
+ *                                          Abschnitt zeigt, den es nicht gibt. Neue Abschnitte und verrutschte Nummern sind nur ⚠ WARNUNG
+ *                                          (sonst würde jeder PR rot, der in diesen Dateien Text anfügt; Anlass PR 6814). Treffen zwei PRs im
+ *                                          Verzeichnis zusammen (Konflikt): beliebige Seite nehmen, dann --schreiben.
  *   node tools/wissen-kopf.mjs --schreiben Verzeichnis neu erzeugen (Kurzlage muss schon stehen)
  *   node tools/wissen-kopf.mjs --liste     Dateien in docs/wissen über der Grenze, denen der Kopf noch fehlt (nur melden, Exit 0)
  *
@@ -62,15 +65,47 @@ export function verzeichnisNeu(text) {
   return zeilen.join('\n')
 }
 
-/** Fehlermeldungen (leer = in Ordnung). */
-export function kopfFehler(text) {
+/** Titel der Verzeichniseinträge ohne Zeilennummer (Zeilen zwischen den Marken). */
+function eintragTitel(text) {
+  const z = text.split('\n')
+  const a = z.findIndex((s) => s.startsWith('<!-- inhalt-anfang'))
+  const e = z.findIndex((s, i) => i > a && s === ENDE)
+  return z.slice(a + 1, e).map((s) => s.replace(/^- \d+ /, ''))
+}
+
+/** `a` ohne die Einträge von `b` (Mehrfachmenge, Reihenfolge von `a`). */
+function ohne(a, b) {
+  const rest = [...b]
+  return a.filter((t) => { const i = rest.indexOf(t); if (i < 0) return true; rest.splice(i, 1); return false })
+}
+
+/**
+ * Urteil: `fehler` = rot (Kurzlage fehlt, Marken fehlen, Eintrag ohne Abschnitt: Verweis ins Leere); `warnungen` = nur melden
+ * (neuer Abschnitt noch nicht im Verzeichnis, Zeilennummern verrutscht). Grund: Jeder PR, der in diesen Dateien einen Abschnitt
+ * anfügt oder Text ändert, verschiebt Nummern; rot dafür machte jeden solchen PR rot und zwei parallele PRs konfliktträchtig.
+ * Die Warnung bleibt sichtbar, `--schreiben` heilt sie (Anlass: PR 6814, Kette rot nach Merge von zug).
+ */
+export function kopfBefund(text) {
   const fehler = []
+  const warnungen = []
   const k = text.split('\n').findIndex((z) => z.startsWith(KURZLAGE))
   if (k < 0 || k >= KURZLAGE_BIS) fehler.push(`Kurzlage fehlt in den ersten ${KURZLAGE_BIS} Zeilen`)
   const neu = verzeichnisNeu(text)
-  if (neu === null) fehler.push('Inhaltsverzeichnis fehlt (Marken)')
-  else if (neu !== text) fehler.push('Inhaltsverzeichnis veraltet: node tools/wissen-kopf.mjs --schreiben')
-  return fehler
+  if (neu === null) return { fehler: [...fehler, 'Inhaltsverzeichnis fehlt (Marken)'], warnungen }
+  if (neu === text) return { fehler, warnungen }
+  const ist = eintragTitel(text)
+  const soll = eintragTitel(neu)
+  const zuViel = ohne(ist, soll)
+  const fehlend = ohne(soll, ist)
+  if (zuViel.length) fehler.push(`Inhaltsverzeichnis nennt ${zuViel.length} Abschnitt(e), die es nicht gibt (z. B. „${zuViel[0]}“): node tools/wissen-kopf.mjs --schreiben`)
+  if (fehlend.length) warnungen.push(`Inhaltsverzeichnis ohne ${fehlend.length} Abschnitt(e) (z. B. „${fehlend[0]}“): node tools/wissen-kopf.mjs --schreiben`)
+  if (!zuViel.length && !fehlend.length) warnungen.push('Inhaltsverzeichnis: Zeilennummern verrutscht: node tools/wissen-kopf.mjs --schreiben')
+  return { fehler, warnungen }
+}
+
+/** Fehlermeldungen (leer = in Ordnung). */
+export function kopfFehler(text) {
+  return kopfBefund(text).fehler
 }
 
 function ohneKopfListe(wurzel) {
@@ -100,7 +135,9 @@ function main() {
       if (neu !== text) writeFileSync(pfad, neu)
       continue
     }
-    for (const f of kopfFehler(text)) { console.log(`✖ ${p}: ${f}`); rot++ }
+    const b = kopfBefund(text)
+    for (const f of b.fehler) { console.log(`✖ ${p}: ${f}`); rot++ }
+    for (const w of b.warnungen) console.log(`⚠ WARNUNG ${p}: ${w} (Leser: Agenten beim Nachschlagen)`)
   }
   if (!rot) console.log(`wissen-kopf: ${DATEIEN.length} Dateien in Ordnung`)
   return rot ? 1 : 0

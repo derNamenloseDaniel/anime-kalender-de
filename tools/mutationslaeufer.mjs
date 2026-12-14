@@ -322,7 +322,7 @@ function schreibeLog(ordner, nr, z) {
 
 // Urteil des Gesamtlaufs: Anzahl der Mutanten, die nicht wie erwartet ausgehen.
 function bewerte(zeilen) {
-  return zeilen.filter((z) => z.urteil !== "übersprungen" && ((z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0 || z.baum?.length > 0)).length
+  return zeilen.filter((z) => z.urteil !== "übersprungen").filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0 || z.baum?.length > 0).length
 }
 
 // Schlusszeile: Anker-Fehler (nicht gefunden, mehrdeutig, wirkungslos) getrennt von echten Überlebenden.

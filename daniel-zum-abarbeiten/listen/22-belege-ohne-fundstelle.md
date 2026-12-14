@@ -1,4 +1,4 @@
-# Belege ohne Fundstelle (47)
+# Belege ohne Fundstelle (46)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
@@ -16,13 +16,12 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://de.wikipedia.org/wiki/Dragon_Ball/Episodenliste (gelesen 2026-12-13) — Dragon Ball (223)
 - https://www.kinoheld.de/film/your-name-gestern-heute-und-fuer-immer (gelesen 2026-11-02) — Your Name. Gestern, heute und für immer (21519)
 - https://press.disneyplus.com/news/next-on-disney-plus-october-2026 (gelesen 2026-12-08) — Tokyo Revengers: War of the Three Titans Arc (178083)
-- https://www.joyn.de/serien/my-hero-academia (gelesen 2026-12-08) — My Hero Academia Season 4 (104276)
 - https://www.joyn.de/serien/welcome-to-demon-school-iruma-kun (gelesen 2026-12-06) — Welcome to Demon School! Iruma-kun: Staffel 4 (184492)
 - https://www.anime2you.de/news/1054490/netflix-demon-slayer-infinity-castle-und-mehr/ (gelesen 2026-12-13) — Beelzebub (9513)
 - https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/ (gelesen 2026-12-13) — Bishoujo Senshi Sailor Moon SuperS (1239), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon: Sailor Stars (996)
+- https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/ (gelesen 2026-12-14) — Die Königin der tausend Jahre – Komplettbox (1548)
 - https://de.wikipedia.org/wiki/Super_Wings (gelesen 2026-12-07) — Chuldong! Super Wings (10012621)
 - https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/ (gelesen 2026-11-12) — Kill La Kill (18679)
-- https://www.joyn.de/serien/hells-paradise (gelesen 2026-10-20) — Hell’s Paradise: Staffel 2 (166613), Hell’s Paradise (128893)
 - https://news.animationdigitalnetwork.com/de/2026/10/26/die-1-euro-aktion-ist-zurueck-streame-anime-fuer-1e-bei-adn/ (gelesen 2026-12-06) — Shingeki no Kyojin (16498)
 - https://news.animationdigitalnetwork.com/de/2026/10/15/reincarnated-as-a-dragon-hatchling-cast-alle-infos-zur-deutschen-synchro/ (gelesen 2026-12-06) — Tensei Shitara Dragon no Tamago Datta: Saikyou Igai Mezasa Nee (187941)
 - https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/ (gelesen 2026-12-09) — Yu-Gi-Oh! Zexal (10015)
@@ -30,7 +29,7 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://news.animationdigitalnetwork.com/de/2026/11/03/adn-bringt-tv-app-heraus-streame-anime-auf-fernseher-und-konsole/ (gelesen 2026-12-13) — Shingeki no Kyojin (16498)
 - https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/ (gelesen 2026-12-09) — BORUTO-ボルト- NARUTO NEXT GENERATIONS (97938)
 - https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (gelesen 2026-11-07) — ＣＬＡＮＮＡＤ -クラナド- (2167), ＣＬＡＮＮＡＤ ~After Story~ クラナド アフターストーリー (4181)
-- https://www.joyn.de/serien/yaiba-samurai-legend (gelesen 2026-12-07) — Shin Samurai-den YAIBA (177476)
+- https://www.joyn.de/serien/yaiba-samurai-legend (gelesen 2026-12-14) — Shin Samurai-den YAIBA (177476)
 - https://news.animationdigitalnetwork.com/de/2026/11/02/i-parry-everything-jetzt-auf-deutsch-im-stream-bei-adn/ (gelesen 2026-12-06) — Ore wa Subete wo [Parry] Suru: Gyaku Kanchigai no Sekai Saikyou wa Boukensha ni Naritai (170695)
 - https://www.joyn.de/serien/to-love-ru-darkness (gelesen 2026-11-13) — To Love Ru: Darkness 2nd (20995), To LOVEる -とらぶる- ダークネス (13663)
 - https://www.joyn.de/filme/akira (gelesen 2026-11-30) — Akira (47)

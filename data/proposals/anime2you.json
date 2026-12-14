@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-14T00:01:31.948Z",
+  "scrapedAt": "2026-12-14T05:03:40.073Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 37,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 53,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -80,7 +80,113 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Tokyo Godfathers",
+          "datum": "2026-12-13",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ZDF-Mediathek (bis 20. Dezember 2026)"
+          ]
+        },
+        {
+          "titel": "Die Biene Maja",
+          "datum": "2026-12-15",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "RTL+"
+          ],
+          "folgen": 104
+        },
+        {
+          "titel": "Heidi",
+          "datum": "2026-12-15",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "RTL+"
+          ],
+          "folgen": 52
+        },
+        {
+          "titel": "Wickie und die starken Männer",
+          "datum": "2026-12-15",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "RTL+"
+          ],
+          "folgen": 78
+        },
+        {
+          "titel": "Eromanga Sensei",
+          "datum": "2026-12-15",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ],
+          "folgen": 12
+        },
+        {
+          "titel": "Gunslinger Girl: Il Teatrino",
+          "datum": "2026-12-17",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ]
+        },
+        {
+          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+          "datum": "2026-12-18",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ]
+        },
+        {
+          "titel": "My Hero Academia: Heroes Rising",
+          "datum": "2026-12-18",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Joyn (ab circa 22:30 Uhr)"
+          ]
+        }
+      ],
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
@@ -339,7 +445,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -424,7 +530,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -1629,7 +1735,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -3048,7 +3154,7 @@
           "folgen": 24
         }
       ],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Termin der fünften Blu-ray-Box von »Dragon Ball Z« + Vorbestellung",
@@ -3314,7 +3420,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Tickets für »KPop Demon Hunters«-Konzerttour ab Freitag erhältlich",
@@ -3369,7 +3475,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-11"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "AKIBA PASS SHOP startet Black Friday Sale mit über 1.000 Produkten",
@@ -3767,7 +3873,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Black Friday 2026: Erste große Anime-Rabattaktionen gestartet",
@@ -3849,7 +3955,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "AniMoon startet große Black-Weeks-Aktion mit 26 % Rabatt",
@@ -3965,7 +4071,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Neun Disc-Neuheiten ab sofort im AKIBA PASS SHOP vorbestellbar",
@@ -4074,7 +4180,7 @@
           "folgen": 25
         }
       ],
-      "sammelGelesen": "2026-12-08"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Große Anime-Rabattaktion mit Serien und Filmen bei Amazon gestartet",
@@ -4245,7 +4351,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-11-29"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "ProSieben MAXX startet zweiten werktäglichen Anime-Block",

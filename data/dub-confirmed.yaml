@@ -43035,3 +43035,22 @@
   dub: true
   checkedAt: '2026-12-14'
   note: "Anime2You 08.01.2024 (anime2you.de/news/754200/attack-on-titan-finale-deutsch/): Crunchyroll gab bekannt, dass das Finale „ab sofort auch auf Deutsch zur Verfügung steht“; das 85-Minuten-TV-Special vom 4. November 2023 sei „in der deutschen Sprachfassung“ bei Crunchyroll abrufbar, Synchro VSI Synchron Berlin. Vorankündigung Anime2You 08.12.2023 (anime2you.de/news/746006/attack-on-titan-finale-synchro-termin/): „Final Chapters Special 2“ ab 8. Januar 2024 mit deutscher Synchronisation auf Crunchyroll. Anime2You 14.08.2026 (anime2you.de/news/1041492/attack-on-titan-finale-heute-auf-prosieben-maxx/): alle weiteren Staffeln bei Crunchyroll; deutsche Free-TV-Ausstrahlung auf ProSieben MAXX am 14.08.2026. Aussage der Artikel, die Seite des Anbieters selbst nicht geprüft (Abruf 14.12.2026)."
+
+# --- Kanal-Meldungen mit zweiter Quelle belegt, 2026-12-14 ---
+- anilistId: 146206
+  title: "The Saint’s Magic Power Is Omnipotent: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0DJWX81BR
+  dub: false
+  checkedAt: '2026-12-14'
+  zweiteQuelle: "JustWatch 2026-12-10: Crunchyroll Amazon Channel — Ton en, es, ja, pt"
+  note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."
+
+- anilistId: 146206
+  title: "The Saint’s Magic Power Is Omnipotent: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DHYH7HJ6
+  dub: false
+  checkedAt: '2026-12-14'
+  zweiteQuelle: "JustWatch 2026-12-10: Crunchyroll Amazon Channel — Ton en, es, ja, pt"
+  note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."

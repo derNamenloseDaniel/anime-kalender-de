@@ -3282,6 +3282,10 @@
       "am": "2026-12-13",
       "vorschlaege": 1
     },
+    "1082896": {
+      "am": "2026-12-14",
+      "vorschlaege": 4
+    },
     "1082936": {
       "am": "2026-12-11",
       "vorschlaege": 4
@@ -3423,6 +3427,10 @@
     },
     "1083850": {
       "am": "2026-12-13",
+      "vorschlaege": 1
+    },
+    "1083929": {
+      "am": "2026-12-14",
       "vorschlaege": 1
     },
     "1083956": {
@@ -3583,6 +3591,19 @@
     "1084925": {
       "am": "2026-12-13",
       "vorschlaege": 7
+    },
+    "1085015": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
+    },
+    "1085174": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
+    },
+    "1085186": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ausstrahlung, keine deutsche Fassung"
     }
   },
   "vorschlaege": [
@@ -27122,6 +27143,137 @@
       "quelle": "https://www.anime2you.de/news/1084786/apothecary-diaries-kinofilm-musste-gekuerzt/",
       "veroeffentlicht": "2026-12-13",
       "gelesenAm": "2026-12-13"
+    },
+    {
+      "titel": "Snowball Earth",
+      "zitat": "»Snowball Earth« erscheint voraussichtlich am 25. März 2027 als Komplettbox auf Blu-ray, die alle 13 Episoden der ersten Staffel mit deutscher und japanischer Sprachausgabe sowie deutschen Untertiteln beinhaltet.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Termin laut Artikel \"voraussichtlich\", nicht endgültig bestätigt.",
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082896",
+      "artikel": "Erste »Snowball Earth«-Staffel erscheint als Blu-ray-Komplettbox",
+      "quelle": "https://www.anime2you.de/news/1082896/snowball-earth-staffel-1-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "Snowball Earth",
+      "zitat": "Alle 13 Episoden stehen auf Deutsch und im Originalton mit deutschen Untertiteln bei Crunchyroll, Disney+ und Netflix zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082896",
+      "artikel": "Erste »Snowball Earth«-Staffel erscheint als Blu-ray-Komplettbox",
+      "quelle": "https://www.anime2you.de/news/1082896/snowball-earth-staffel-1-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "Snowball Earth",
+      "zitat": "Alle 13 Episoden stehen auf Deutsch und im Originalton mit deutschen Untertiteln bei Crunchyroll, Disney+ und Netflix zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082896",
+      "artikel": "Erste »Snowball Earth«-Staffel erscheint als Blu-ray-Komplettbox",
+      "quelle": "https://www.anime2you.de/news/1082896/snowball-earth-staffel-1-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "Snowball Earth",
+      "zitat": "Alle 13 Episoden stehen auf Deutsch und im Originalton mit deutschen Untertiteln bei Crunchyroll, Disney+ und Netflix zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1082896",
+      "artikel": "Erste »Snowball Earth«-Staffel erscheint als Blu-ray-Komplettbox",
+      "quelle": "https://www.anime2you.de/news/1082896/snowball-earth-staffel-1-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "Godzilla Minus Zero",
+      "zitat": "Der neueste Franchise-Film »Godzilla Minus Zero« läuft seit dem 3. November 2026 in den deutschen Kinos.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-03",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1083929",
+      "artikel": "SEIKO stellt offizielle Armbanduhr zu »Godzilla Minus Zero« vor",
+      "quelle": "https://www.anime2you.de/news/1083929/seiko-neue-godzilla-minus-zero-armbanduhr/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "World's Finest Assassin",
+      "zitat": "Auf der offiziellen Website von »The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat« wurde heute verkündet, dass die zweite Staffel am 13. Januar 2027 startet.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-13",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "zwölf",
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085174",
+      "artikel": "Simulcast-Termin der zweiten »World’s Finest Assassin«-Staffel + Trailer",
+      "quelle": "https://www.anime2you.de/news/1085174/worlds-finest-assassin-staffel-2-termin/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
     }
   ]
 }

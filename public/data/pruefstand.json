@@ -1,21 +1,36 @@
 {
- "erzeugtAm": "2026-12-14T04:46:58.456Z",
+ "erzeugtAm": "2026-12-14T06:30:49.445Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1040,
-   "gesamt": 1065,
-   "offen": 25,
-   "ohneSeite": 4,
+   "gemeldet": 1037,
+   "gesamt": 1066,
+   "offen": 29,
+   "ohneSeite": 3,
    "suchAdressen": [
-    "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
-    "https://www.amazon.de/s?k=TOUGEN%20ANKI%3A%20Nikko%20Kegon%20Falls%20Arc&i=instant-video",
+    "https://www.amazon.de/s?k=There's%20No%20Freaking%20Way%20I'll%20Be%20Your%20Lover!%20Unless%E2%80%A6%20~Next%20Shine~&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0D79ZPZTL",
    "ziele": [
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0D79ZPZTL",
+     "titel": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
+     "hinweis": "Staffeln unklar: TMDB zählt 179 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CWZF962L",
+     "titel": "King Julien (All Hail King Julien)",
+     "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
+     "titel": "Tougen Anki: Nikko Kegon Falls Arc"
+    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
      "titel": "2.5 Dimensional Seduction (2.5-jigen no Ririsa 2nd Season)",
@@ -105,6 +120,12 @@
      "erneut": "Wiedervorlage: Das „nein“ vom 2026-10-13 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0D7NMNK24",
+     "titel": "Madagascar – Die kleine Wildnis (Madagascar: A Little Wild)",
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
      "titel": "Sylvanian Families",
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -116,7 +137,7 @@
      "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-11-29 deutschen Ton — bitte erneut melden"
     }
    ],
-   "naechster": "2.5 Dimensional Seduction (2.5-jigen no Ririsa 2nd Season)",
+   "naechster": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
    "bekannt": {
     "B0DGGZSKRM": 13,
     "B0FKZM9J6V": 25,
@@ -179,7 +200,6 @@
     "B0GX19XQ9J": 12,
     "B0170N47P8": 4,
     "0Q6QUJIEW346VMM87OG648DPND": 2,
-    "B0CGS3NC7T": 25,
     "B0GTQ6D142": 12,
     "B0D6ZSNNM5": 12,
     "B0HB4LWHTH": 12,
@@ -301,8 +321,8 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 783,
-   "gesamt": 922,
+   "gemeldet": 782,
+   "gesamt": 921,
    "offen": 139,
    "ohneSeite": 14,
    "ziel": "https://www.netflix.com/title/81608820",
@@ -739,8 +759,8 @@
    "name": "Disney+",
    "plattform": "disneyplus",
    "gemeldet": 190,
-   "gesamt": 360,
-   "offen": 170,
+   "gesamt": 362,
+   "offen": 172,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -811,6 +831,11 @@
      "url": "https://www.disneyplus.com/browse/entity-7edca109-0b98-4722-a997-8c5f7db4c747",
      "titel": "RoboGobo",
      "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-b1417e49-48ad-4827-bfd6-94580ecbecd7",
+     "titel": "Der freundliche Spider-Man aus der Nachbarschaft",
+     "hinweis": "Staffeln unklar: TMDB zählt 11 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-8dc91ed4-cdca-4fab-9723-d3d42f382d34",
@@ -1010,10 +1035,10 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 3,
-   "offen": 3,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 3,
+   "ohneSeite": 2,
    "ziel": "https://crunchyroll.com",
    "ziele": [
     {
@@ -1021,12 +1046,8 @@
      "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
     },
     {
-     "url": "https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video",
-     "titel": "Chrono Crusade"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=TOUGEN%20ANKI%3A%20Nikko%20Kegon%20Falls%20Arc&i=instant-video",
-     "titel": "Tougen Anki: Nikko Kegon Falls Arc"
+     "url": "https://www.amazon.de/s?k=There's%20No%20Freaking%20Way%20I'll%20Be%20Your%20Lover!%20Unless%E2%80%A6%20~Next%20Shine~&i=instant-video",
+     "titel": "There’s No Freaking Way I’ll Be Your Lover! Unless… (Episoden 13-17)"
     }
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",

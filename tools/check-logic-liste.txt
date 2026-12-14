@@ -871,6 +871,7 @@ pipeline/check-termin-offen-karte.ts
 pipeline/check-termin-pille.ts
 pipeline/check-termin-ton.ts
 pipeline/check-termin-zustand.ts
+pipeline/check-termine-folgen-nachfuehren-lauf.ts
 pipeline/check-termine-katalog-lauf.ts
 pipeline/check-termine-observed-lauf.ts
 pipeline/check-termine-uebersicht.ts

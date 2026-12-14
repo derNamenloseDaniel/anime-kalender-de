@@ -141,3 +141,18 @@
   studios: [Vixo]
   quellen:
     - https://en.wikipedia.org/wiki/The_Frog_Kingdom
+# Abruf 14.12.2026 (Wikipedia-Infobox bzw. Werkliste des Studios, MAL-Eintrag mit gleicher Kennung; Auftrag N-389)
+- id: 19957
+  studios: [Group TAC]
+  quellen:
+    - https://en.wikipedia.org/wiki/Huckleberry_no_B%C5%8Dken
+    - https://en.wikipedia.org/wiki/List_of_animated_feature_films_of_1991
+- id: 185515
+  studios: [J.C.STAFF]
+  quellen:
+    - https://en.wikipedia.org/wiki/J.C.Staff
+    - https://en.wikipedia.org/wiki/2.5_Dimensional_Seduction
+- id: 128390
+  studios: [AQUA ARIS]
+  quellen:
+    - https://myanimelist.net/anime/45999

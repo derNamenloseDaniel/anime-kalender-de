@@ -84,5 +84,12 @@
   {"name":"baueBericht: Leer-Zeile auch bei Abruffehler","datei":"tools/mutationsprobe-pr.mjs","suche":"if (!fehler && ergebnisse.length === 0","ersetze":"if (ergebnisse.length === 0","tests":["node tools/mutationsprobe-pr.test.mjs"]},
   {"name":"baueBericht: Leer-Zeile trotz Läufen","datei":"tools/mutationsprobe-pr.mjs","suche":"if (!fehler && ergebnisse.length === 0 && uebersprungen","ersetze":"if (!fehler && uebersprungen","tests":["node tools/mutationsprobe-pr.test.mjs"]},
   {"name":"baueBericht: Leer-Zeile trotz Übersprungenen","datei":"tools/mutationsprobe-pr.mjs","suche":"&& uebersprungen.length === 0) z.push(KEINE_LISTE)","ersetze":") z.push(KEINE_LISTE)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"zustandText: Übersprungen nur ab 1 (null zählt mit)","datei":"tools/mutationsprobe-pr.mjs","suche":"Übersprungen: [1-9]\\d*\\*\\*/m.test(tabelle)","ersetze":"Übersprungen: \\d+\\*\\*/m.test(tabelle)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"zustandText: Übersprungen auch mitten in der Zeile","datei":"tools/mutationsprobe-pr.mjs","suche":"/^\\*\\*Übersprungen: [1-9]","ersetze":"/\\*\\*Übersprungen: [1-9]","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"zustandText: Übersprungen nur in der ersten Zeile","datei":"tools/mutationsprobe-pr.mjs","suche":"[1-9]\\d*\\*\\*/m.test(tabelle)","ersetze":"[1-9]\\d*\\*\\*/.test(tabelle)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"zustandText: Zahl nur einstellig","datei":"tools/mutationsprobe-pr.mjs","suche":"Übersprungen: (\\d+)\\*\\*/m.exec","ersetze":"Übersprungen: (\\d)\\*\\*/m.exec","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"zustandText: Übersprungen-Weiche aus","datei":"tools/mutationsprobe-pr.mjs","suche":".test(tabelle) ?","ersetze":".test(tabelle) && false ?","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"baueBericht: Tabelle nicht an zustandText gereicht","datei":"tools/mutationsprobe-pr.mjs","suche":"zustandText(e.lauf, e.tabelle)","ersetze":"zustandText(e.lauf)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
+  {"name":"zustandText: Tabelle-Standard fehlt (undefined)","datei":"tools/mutationsprobe-pr.mjs","suche":"zustandText(lauf, tabelle = '')","ersetze":"zustandText(lauf, tabelle)","tests":["node tools/mutationsprobe-pr.test.mjs"]},
   {"name":"Kontrolle ohne Mutation","aenderungen":[],"tests":["node tools/mutationsprobe-pr.test.mjs"]}
 ]

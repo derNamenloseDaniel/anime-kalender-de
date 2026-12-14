@@ -60,10 +60,11 @@ export function findeLauf(laeufe, kopf, liste, seit) {
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0] ?? null
 }
 
-export function zustandText(lauf) {
+export function zustandText(lauf, tabelle = '') {
   if (!lauf) return 'nicht beurteilt: Lauf nicht gefunden'
   if (lauf.status !== 'completed') return `nicht beurteilt: Lauf läuft noch (${lauf.status}) nach der Frist`
-  if (lauf.conclusion === 'success') return 'alle Mutanten rot (Lauf grün)'
+  // Ohne claude im Runner überspringt der Läufer Mod-Mutanten (Exit 0, Tabelle beginnt mit „**Übersprungen: N**“): grün heißt dann nicht „alle rot“.
+  if (lauf.conclusion === 'success') return /^\*\*Übersprungen: [1-9]\d*\*\*/m.test(tabelle) ? `nicht beurteilt: Lauf grün, aber ${/^\*\*Übersprungen: (\d+)\*\*/m.exec(tabelle)[1]} Mutanten übersprungen (claude fehlt im PATH), nicht „alle Mutanten rot“` : 'alle Mutanten rot (Lauf grün)'
   if (lauf.conclusion === 'failure') return 'Lauf failure: Überlebende, unbrauchbare Mutanten oder Grundlauf rot, Tabelle unten'
   // cancelled (neuerer Lauf derselben Liste hat ihn ersetzt, concurrency), timed_out, skipped …: kein Urteil über die Mutanten.
   return `nicht beurteilt: Lauf ${lauf.conclusion || 'ohne Ergebnis'}`
@@ -84,7 +85,7 @@ export function baueBericht({ kopf, ergebnisse, uebersprungen, fehler = '' }) {
   if (ergebnisse.length > 0) z.push(LAEUFER_HINWEIS)
   for (const u of uebersprungen) z.push(`- ${u.liste}: übersprungen, ${u.grund}`)
   for (const e of ergebnisse) {
-    z.push(`- ${e.liste}: ${zustandText(e.lauf)}${e.lauf?.url ? ` (${e.lauf.url})` : ''}`)
+    z.push(`- ${e.liste}: ${zustandText(e.lauf, e.tabelle)}${e.lauf?.url ? ` (${e.lauf.url})` : ''}`)
   }
   const tabellen = ergebnisse.filter((e) => e.tabelle)
   if (tabellen.length > 0) z.push('', HINWEIS)

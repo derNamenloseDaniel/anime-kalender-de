@@ -30,7 +30,7 @@ export interface Besitz {
   besitzer: Map<string, Set<number>>
   geteilt: Set<string>
   /** Seite → Titel, deren Block sie selbst gemessen hat (`kanalMessung: ja`); hängt nicht an `titles.json`, also nicht an der Quarantäne. */
-  gemessen: Map<string, Set<number>>
+  gemessen?: Map<string, Set<number>>
 }
 
 export function asinsAus(text: string | undefined): string[] {
@@ -74,7 +74,7 @@ export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { ti
  * ist die Seite geteilt — auch wenn `titles.json` nur einen Besitzer kennt, weil der andere in Quarantäne fehlt (Kreis bei 99147).
  */
 function geteiltGemessen(besitz: Besitz, seite: string, id: number): boolean {
-  const g = besitz.gemessen.get(seite)
+  const g = besitz.gemessen?.get(seite)
   return g !== undefined && g.size >= 2 && g.has(id)
 }
 

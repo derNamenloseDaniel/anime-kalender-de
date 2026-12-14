@@ -24,12 +24,12 @@ const VerpasstHeute: Entwurf = () => {
 
 mockup({
   name: 'verpasst-heute',
-  titel: 'Verpasst?: Reiter „Heute“ und „Gestern“ auf der Karte',
+  titel: 'Verpasst?: Reiter „Heute“ auf der Karte',
   ausschnitt: 'entwurf',
   faelle: ['fernsehtag-dragon-ball'],
   mit360: true,
   zeiten: { 'Sonntag 11.10.2026, 20:00': '2026-10-11T20:00:00+02:00' },
   varianten: {
-    A: { ersatz: {}, entwurf: VerpasstHeute, notiz: 'Echte Ansicht „Verpasst?“: Karten mit jüngstem Termin heute tragen den kräftigen Rand mit gefülltem Reiter „Heute“, gestern den zurückgenommenen Rand mit umrandetem Reiter „Gestern“, älter nichts.' },
+    A: { ersatz: {}, entwurf: VerpasstHeute, notiz: 'Echte Ansicht „Verpasst?“: Karten, deren jüngster Termin heute ist, tragen oben mittig den Reiter „Heute“.' },
   },
 })

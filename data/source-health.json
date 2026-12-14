@@ -6,9 +6,10 @@
     "lastError": "Kalender leer, Archiv kennt 124 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 768, vostf 234"
   },
   "anime2you": {
-    "lastOk": "2026-12-14T15:01:44.875Z",
-    "lastRun": "2026-12-14T15:01:44.875Z",
-    "lastCount": 40
+    "lastOk": "2026-12-14T16:02:11.572Z",
+    "lastRun": "2026-12-14T17:02:16.876Z",
+    "lastCount": 0,
+    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
   "anisearch": {
     "lastOk": "2026-12-14T06:16:34.955Z",
@@ -85,7 +86,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-14T06:12:37.005Z",
-    "lastRun": "2026-12-14T15:10:29.360Z",
+    "lastRun": "2026-12-14T17:12:03.082Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -114,14 +115,14 @@
     "lastCount": 13
   },
   "vorfaelle": {
-    "lastOk": "2026-12-14T15:10:25.251Z",
-    "lastRun": "2026-12-14T15:10:25.251Z",
+    "lastOk": "2026-12-14T17:11:58.377Z",
+    "lastRun": "2026-12-14T17:11:58.377Z",
     "lastCount": 0,
     "leerSeit": "2026-12-14T13:11:13.019Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-14T15:01:24.828Z",
-    "lastRun": "2026-12-14T15:01:24.828Z",
+    "lastOk": "2026-12-14T17:02:06.850Z",
+    "lastRun": "2026-12-14T17:02:06.850Z",
     "lastCount": 246
   },
   "cartoons": {
@@ -140,8 +141,8 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-14T15:01:48.655Z",
-    "lastRun": "2026-12-14T15:01:48.655Z",
+    "lastOk": "2026-12-14T17:02:20.982Z",
+    "lastRun": "2026-12-14T17:02:20.982Z",
     "lastCount": 288
   },
   "tv-de": {
@@ -176,8 +177,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-14T15:01:22.970Z",
-    "lastRun": "2026-12-14T15:01:22.970Z",
+    "lastOk": "2026-12-14T17:02:05.144Z",
+    "lastRun": "2026-12-14T17:02:05.144Z",
     "lastCount": 61
   },
   "adn-news": {
@@ -186,8 +187,8 @@
     "lastCount": 62
   },
   "messbelege": {
-    "lastOk": "2026-12-14T15:01:47.580Z",
-    "lastRun": "2026-12-14T15:01:47.580Z",
+    "lastOk": "2026-12-14T17:02:19.782Z",
+    "lastRun": "2026-12-14T17:02:19.782Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

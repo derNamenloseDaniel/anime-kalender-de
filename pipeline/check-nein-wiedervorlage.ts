@@ -62,12 +62,12 @@ const gebiet = (id: number, am = '2026-09-01') => nein(id, 'disneyplus', am, { d
 const keineQuelle = () => false
 pruefe('istGebietsNein: Disney+ mit Gebiets-Hinweis', istGebietsNein(gebiet(19)))
 pruefe('istGebietsNein: ohne Hinweis oder bei anderem Anbieter nicht', !istGebietsNein(nein(19, 'disneyplus', '2026-09-01')) && !istGebietsNein(nein(19, 'netflix', '2026-09-01', { note: GEBIET })))
-pruefe('Gebiets-Nein ohne deutsche Quelle: nicht fällig, auch nach der Frist', neinWiedervorlage([gebiet(20)], [], JETZT, keineQuelle).length === 0)
+pruefe('Gebiets-Nein ohne deutsche Quelle: nicht fällig, auch nach der Frist', neinWiedervorlage([gebiet(20)], [], JETZT, [], keineQuelle).length === 0)
 pruefe('ohne Auskunft über Quellen gilt dasselbe (Disney+ selbst widerlegt den Titel für DE)', neinWiedervorlage([gebiet(20)], [], JETZT).length === 0)
-pruefe('Gebiets-Nein mit deutscher Quelle (JustWatch DE führt Disney+): fällig nach der Frist', neinWiedervorlage([gebiet(21)], [], JETZT, (id, p) => id === 21 && p === 'disneyplus')[0]?.grund === 'frist')
-pruefe('Gebiets-Nein mit Kachel im Kalender: sofort fällig (der Termin hat eine Quelle)', neinWiedervorlage([gebiet(22, '2026-10-01')], [termin(22, 'disneyplus', '2026-10-08', { episodeCount: 1 })], JETZT, keineQuelle)[0]?.grund === 'kachel')
-pruefe('anderes Disney+-Nein (kein Gebiets-Hinweis) bleibt fällig', neinWiedervorlage([nein(23, 'disneyplus', '2026-09-01')], [], JETZT, keineQuelle).length === 1)
-pruefe('derselbe Hinweis bei einem anderen Anbieter ändert nichts', neinWiedervorlage([nein(24, 'netflix', '2026-09-01', { note: GEBIET })], [], JETZT, keineQuelle).length === 1)
+pruefe('Gebiets-Nein mit deutscher Quelle (JustWatch DE führt Disney+): fällig nach der Frist', neinWiedervorlage([gebiet(21)], [], JETZT, [], (id, p) => id === 21 && p === 'disneyplus')[0]?.grund === 'frist')
+pruefe('Gebiets-Nein mit Kachel im Kalender: sofort fällig (der Termin hat eine Quelle)', neinWiedervorlage([gebiet(22, '2026-10-01')], [termin(22, 'disneyplus', '2026-10-08', { episodeCount: 1 })], JETZT, [], keineQuelle)[0]?.grund === 'kachel')
+pruefe('anderes Disney+-Nein (kein Gebiets-Hinweis) bleibt fällig', neinWiedervorlage([nein(23, 'disneyplus', '2026-09-01')], [], JETZT, [], keineQuelle).length === 1)
+pruefe('derselbe Hinweis bei einem anderen Anbieter ändert nichts', neinWiedervorlage([nein(24, 'netflix', '2026-09-01', { note: GEBIET })], [], JETZT, [], keineQuelle).length === 1)
 const jw = { '21': { angebote: [{ anbieter: 'Disney Plus', art: 'FLATRATE', audio: ['ja'] }] }, '25': { angebote: [{ anbieter: 'Amazon Video', art: 'RENT', audio: ['de'] }] } }
 const ausJw = deutscheQuelleAusJustwatch(jw)
 pruefe('JustWatch DE mit Disney+-Angebot ist eine deutsche Quelle', ausJw(21, 'disneyplus'))

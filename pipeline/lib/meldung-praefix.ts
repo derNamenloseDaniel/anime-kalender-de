@@ -20,13 +20,13 @@ export type PraefixBefund =
 const ANGEBOT = /\b(angebot|sonderpreis|rabatt\w*|aktion|sale|\w*sparaktion|black[\s-](?:friday|weeks?|days?)|reduziert|deal\w*|günstig\w*|endet|bis zum)\b/i
 
 /** Was die Meldung ankündigt: ein Film (Kino, Film-Wort) oder eine Serie (Streaming, Staffel/Simulcast/Start); eine Disc-Box ohne Hinweis lässt beides offen. */
-function meldungsArt(v: Pick<Vorschlag, 'articleTitle' | 'category'>): 'film' | 'serie' | undefined {
+export function meldungsArt(v: Pick<Vorschlag, 'articleTitle' | 'category'>): 'film' | 'serie' | undefined {
   if (v.category === 'kino' || /\b(film|movie|kino)\b/i.test(v.articleTitle)) return 'film'
   return v.category === 'streaming' || /\b(staffel|season|simulcast|serie|start)\b/i.test(v.articleTitle) ? 'serie' : undefined
 }
 
 /** Ein Film-Treffer für eine Serien-Meldung („Street Fighter“ → „Street Fighter II: The Animated Movie“) wäre ein falsches Werk. */
-const formatPasst = (t: Title, art: 'film' | 'serie' | undefined): boolean =>
+export const formatPasst = (t: Title, art: 'film' | 'serie' | undefined): boolean =>
   art === 'film' ? t.format === 'MOVIE' : art === 'serie' ? !['MOVIE', 'OVA', 'SPECIAL'].includes(t.format ?? '') : true
 
 const beginntMit = (frage: string[], name: string): boolean => {

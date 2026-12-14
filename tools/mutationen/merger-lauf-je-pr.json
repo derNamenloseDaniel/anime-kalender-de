@@ -22,5 +22,6 @@
   {"name": "Hauptaufruf: ghMit ohne Ausführung", "aenderungen": [{"datei": "tools/merger-lauf-je-pr.mjs", "suche": "ghMit(ausfuehren, args)", "ersetze": "ghMit(args)", "zeile": 152}], "tests": ["node tools/merger-lauf-je-pr.test.mjs"]},
   {"name": "Hauptaufruf: ladeLog ohne die Optionen", "aenderungen": [{"datei": "tools/merger-lauf-je-pr.mjs", "suche": "ladeLog(opt, (args) =>", "ersetze": "ladeLog((args) =>", "zeile": 152}], "tests": ["node tools/merger-lauf-je-pr.test.mjs"]},
   {"name": "Hauptaufruf: Attrappe umgangen (ghMit ruft execFileSync direkt)", "aenderungen": [{"datei": "tools/merger-lauf-je-pr.mjs", "suche": "ghMit(ausfuehren, args)", "ersetze": "ghMit(execFileSync, args)", "zeile": 152}], "tests": ["node tools/merger-lauf-je-pr.test.mjs"]},
-  {"name": "Aufruf: Fehler beendet mit Exit 0", "aenderungen": [{"datei": "tools/merger-lauf-je-pr.mjs", "suche": "process.exit(1)", "ersetze": "process.exit(0)", "zeile": 156}], "tests": ["node tools/merger-lauf-je-pr.test.mjs"]}
+  {"name": "Aufruf: Fehler beendet mit Exit 0", "aenderungen": [{"datei": "tools/merger-lauf-je-pr.mjs", "suche": "process.exit(1)", "ersetze": "process.exit(0)", "zeile": 156}], "tests": ["node tools/merger-lauf-je-pr.test.mjs"]},
+  {"name": "BEGLEITZEILEN: KEINE NACHPRÜFUNG fehlt (würde als Präfix-Lücke gelten)", "aenderungen": [{"datei": "tools/merger-lauf-je-pr.mjs", "suche": "'KEINE NACHPRÜFUNG', ", "ersetze": "", "zeile": 41}], "tests": ["node tools/merger-lauf-je-pr.test.mjs"]}
 ]

@@ -45,7 +45,12 @@ try {
   pruefe('der Weg trägt sein Nein (dub: false)', weg?.dub === false, weg)
   const faelle = verdacht.verdachtsfaelle(wurzel, 'disneyplus')
   pruefe('der Titel steht als Wiedervorlage auf der Disney+-Liste', faelle.get(7)?.neinFrist?.grund === 'frist', [...faelle])
-  pruefe('der Hinweis nennt Messdatum und Alter', /vom 2026-01-05 ist \d+ Tage alt/.test(verdacht.verdachtHinweis(faelle.get(7))), verdacht.verdachtHinweis(faelle.get(7)))
+  /* Seit 13.12.2026 nennt der Satz statt des Alters die Version, vor der das Nein lag (Disney+-Stichtag 4.22.10, `NEIN_STICHTAG`). */
+  pruefe(
+    'der Hinweis nennt Messdatum und Stichtag-Version',
+    /vom 2026-01-05 stammt aus der Zeit vor Version 4\.22\.10/.test(verdacht.verdachtHinweis(faelle.get(7))),
+    verdacht.verdachtHinweis(faelle.get(7)),
+  )
   const prime = titel[1]?.streams?.find((s: { platform: string }) => s.platform === 'primevideo')
   pruefe('Prime: die Partneradresse (/dp/…?tag=) wird zur Titelseite, die die Prüfliste kennt', prime?.url === 'https://www.amazon.de/gp/video/detail/B0D84DKFSH', prime)
   pruefe('für Netflix gilt der Fall nicht', verdacht.verdachtsfaelle(wurzel, 'netflix').size === 0)

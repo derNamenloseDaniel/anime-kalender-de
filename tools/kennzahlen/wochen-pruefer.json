@@ -7,5 +7,14 @@
     "runde1Prozent": 80.3,
     "ohneMangelProzent": 79.3,
     "gemessenAm": "2026-12-07"
+  },
+  {
+    "kw": "2026-W50",
+    "von": "2026-12-07",
+    "bis": "2026-12-13",
+    "prs": 347,
+    "runde1Prozent": 76.4,
+    "ohneMangelProzent": 73.5,
+    "gemessenAm": "2026-12-14"
   }
 ]

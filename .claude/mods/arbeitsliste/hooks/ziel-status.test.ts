@@ -39,15 +39,15 @@ test('Fehlerfrei (Code): offener PR in 24 h bewegt ist aktiv, Datum = Anlage; gr
   const z = zielZustand('3-fehlerfrei', k)
   expect(z.status).toBe('aktiv')
   // angelegt vor 50 h (11.12. 14:45 Berlin), zuletzt bewegt vor 1 h
-  expect(z.aktiv).toEqual({ datum: '11.12.', thema: '#6767 Folge von …' })
+  expect(z.aktiv).toEqual({ datum: '11.12.', thema: '#6767 Folge von heute, Zähler einig' })
   expect(z.zuletzt).toBeNull()
-  // ohne den PR: die stand.md-Zeile, höchstens fünf Wörter
-  expect(zielZustand('3-fehlerfrei', { ...k, prs: [] }).aktiv).toEqual({ datum: '13.12.', thema: 'Pille „Fg. 1–11“ trotz Folge …' })
+  // ohne den PR: die stand.md-Zeile, ungekürzt
+  expect(zielZustand('3-fehlerfrei', { ...k, prs: [] }).aktiv).toEqual({ datum: '13.12.', thema: 'Pille „Fg. 1–11“ trotz Folge 12 seit 15:30' })
 })
 
-test('Autonomie: Zeile von gestern zählt noch als aktiv; zuletzt = jüngster Merge mit zwei Wörtern', () => {
+test('Autonomie: Zeile von gestern zählt noch als aktiv; zuletzt = jüngster Merge, ungekürzt', () => {
   const z = zielZustand('2-autonomie', k)
-  expect([z.status, z.aktiv?.datum, z.zuletzt]).toEqual(['aktiv', '12.12.', '12.12. #6770 Halt erst …'])
+  expect([z.status, z.aktiv?.datum, z.zuletzt]).toEqual(['aktiv', '12.12.', '12.12. #6770 Halt erst nach Wiederholung'])
   // zwei Tage später: Zeile veraltet → rot (letzter Merge über 24 h)
   const spaeter = zielZustand('2-autonomie', { ...k, jetzt: JETZT + 48 * STUNDE })
   expect([spaeter.status, spaeter.aktiv]).toEqual(['rot', null])
@@ -69,8 +69,8 @@ test('ohne PR-Daten (Hook lief nie oder zu alt): nie rot; unbekannter Ordner gra
   expect(zielZustand('9-sonstiges', k)).toEqual({ zuletzt: null, aktiv: null, status: 'grau' })
 })
 
-test('aenderung: Präfix weg, höchstens zwei Wörter', () => {
-  expect(aenderung('fix(bau): Datum in Berlin')).toBe('Datum in …')
+test('aenderung: Präfix weg, Rest ungekürzt', () => {
+  expect(aenderung('fix(bau): Datum in Berlin')).toBe('Datum in Berlin')
   expect(aenderung('Wächter: Folge')).toBe('Folge')
   expect(aenderung('Kurz')).toBe('Kurz')
 })

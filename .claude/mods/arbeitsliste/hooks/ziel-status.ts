@@ -15,8 +15,6 @@ const TAG = 24 * STUNDE
 const PR_DATEN_FRISCH = STUNDE
 // Eingang einer stand.md-Zeile ist nur ein Datum (UTC-Mitternacht): „seit gestern“ = jünger als zwei Tage.
 const ZEILE_FRISCH = 2 * TAG
-const THEMA_WOERTER = 5
-const AENDERUNG_WOERTER = 2
 
 // Zielordner-Präfix → Ziel im stand.md-Kennzeichen und PR-Label (Rangfolge F145).
 export const ZIEL_JE_ORDNER: Record<string, { kennzeichen: string; label: string }> = {
@@ -26,13 +24,11 @@ export const ZIEL_JE_ORDNER: Record<string, { kennzeichen: string; label: string
   '4': { kennzeichen: 'Live5', label: 'ziel-schnell-live' },
 }
 
-const woerter = (text: string, n: number): string => {
-  const w = text.trim().split(/\s+/).filter(Boolean)
-  return w.length > n ? `${w.slice(0, n).join(' ')} …` : w.join(' ')
-}
+// Mehrfache Leerzeichen zusammen; keine Kürzung, der Kasten bricht um (Daniel 14.12.2026: „keine ...“).
+const glatt = (text: string): string => text.trim().split(/\s+/).filter(Boolean).join(' ')
 
-// Konventions-Präfix weg („fix(bau): “, „Wächter: “), dann höchstens zwei Wörter (Daniel: „change in 1-2 worten“).
-export const aenderung = (titel: string): string => woerter(titel.replace(/^[\p{L}-]+(\([^)]*\))?!?:\s+/u, ''), AENDERUNG_WOERTER)
+// Konventions-Präfix weg („fix(bau): “, „Wächter: “), Rest ungekürzt.
+export const aenderung = (titel: string): string => glatt(titel.replace(/^[\p{L}-]+(\([^)]*\))?!?:\s+/u, ''))
 
 const tagMonat = (tag: number, monat: number): string => `${String(tag).padStart(2, '0')}.${String(monat).padStart(2, '0')}.`
 const berlinDatum = (ms: number): string => {
@@ -51,11 +47,11 @@ export function zielZustand(ordner: string, { stand, prs, jetzt }: Kontext): Erg
   const eigene = (prs ?? []).filter(p => p.ziele.includes(ziel.label))
 
   const kandidaten: (ZielAktiv & { zeit: number })[] = [
-    ...zeilen.filter(e => e.abschnitt === 'In Arbeit').map(e => ({ datum: tagMonat(e.k.tag, e.k.monat), thema: woerter(e.titel, THEMA_WOERTER), zeit: e.eingang })),
+    ...zeilen.filter(e => e.abschnitt === 'In Arbeit').map(e => ({ datum: tagMonat(e.k.tag, e.k.monat), thema: glatt(e.titel), zeit: e.eingang })),
     ...eigene
       .filter(p => p.zustand === 'OPEN' && p.geaendert && jetzt - Date.parse(p.geaendert) < TAG)
       // Datum = Anlage des PRs (Daniel: „date task started“), Reihenfolge nach letzter Bewegung
-      .map(p => ({ datum: berlinDatum(Date.parse(p.erstellt ?? p.geaendert!)), thema: woerter(`#${p.nr} ${aenderung(p.titel)}`, THEMA_WOERTER), zeit: Date.parse(p.geaendert!) })),
+      .map(p => ({ datum: berlinDatum(Date.parse(p.erstellt ?? p.geaendert!)), thema: `#${p.nr} ${aenderung(p.titel)}`, zeit: Date.parse(p.geaendert!) })),
   ]
   const neuester = kandidaten.sort((a, b) => b.zeit - a.zeit)[0]
   const aktiv = neuester ? { datum: neuester.datum, thema: neuester.thema } : null

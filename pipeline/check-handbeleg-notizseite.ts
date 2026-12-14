@@ -56,6 +56,22 @@ pruefe('Zwei fremde Seiten desselben Blocks: zwei Treffer', finde([block(10719, 
 pruefe('Block ohne Kennung zählt nicht', finde([{ platform: 'primevideo', url: 'https://www.amazon.de/dp/B09JV7CC61' }]).length === 0)
 pruefe('Nur die erste Adresskennung der URL zählt (Suchparameter fremder Seiten stört nicht)', finde([block(10719, 'https://www.amazon.de/dp/B0EIGEN001?ref=B09JV7CC61')]).length === 0)
 
+// Staffelseite (14.12.2026, Issue 4420): zwei Titel messen dieselbe Seite, nur einer steht in titles.json (der andere ist in Quarantäne).
+const SEITE = 'https://www.amazon.de/gp/video/detail/B0STAFFEL1'
+const gemessen = (id: number, extra: object = {}): BlockSeite => ({ anilistId: id, platform: 'primevideo', url: SEITE, kanalMessung: 'ja', ...extra })
+const staffelTitel = [{ id: 104578, streams: [weg(SEITE)] }]
+const staffelFinde = (b: BlockSeite[], alle: BlockSeite[] = b) => findeFremdeNotizseiten(b, baueBesitz(staffelTitel, {}, alle))
+pruefe('Staffelseite: zwei gemessene Blöcke, einer nicht in titles.json: kein Treffer', staffelFinde([gemessen(99147), gemessen(104578)]).length === 0)
+pruefe('Staffelseite: der Fremdfall ohne zweite Messung bleibt Treffer (Gegenprobe)', staffelFinde([gemessen(99147)]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: ohne Belege (Standard) bleibt der Fall Treffer', findeFremdeNotizseiten([gemessen(99147)], baueBesitz(staffelTitel, {})).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: ein Block ohne kanalMessung teilt die Seite nicht', staffelFinde([gemessen(99147), gemessen(104578, { kanalMessung: undefined })]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: kanalMessung nein teilt die Seite nicht', staffelFinde([gemessen(99147), gemessen(104578, { kanalMessung: 'nein' })]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: ein gemessener Fremdblock neben zwei fremden Messern, selbst ohne Messung, bleibt Treffer', staffelFinde([gemessen(1), gemessen(2), gemessen(99147, { kanalMessung: undefined })]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: ein gemessener Block ohne Kennung teilt die Seite nicht', staffelFinde([gemessen(99147), { platform: 'primevideo', url: SEITE, kanalMessung: 'ja' }]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: dieselbe Kennung zweimal ist keine zweite Messung', staffelFinde([gemessen(99147), gemessen(99147)]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: Messung einer anderen Plattform teilt nicht', staffelFinde([gemessen(99147), gemessen(104578, { platform: 'netflix' })]).join() === '99147@B0STAFFEL1')
+pruefe('Staffelseite: Messung über die Notizseite zählt', staffelFinde([gemessen(99147, { url: 'https://www.amazon.de/dp/B0ANDERE01', note: 'Amazon-Seite B0STAFFEL1: alle 22 Folgen' }), gemessen(104578)]).length === 0)
+
 const liste = (n: number) => Array.from({ length: n }, (_, i) => `${i}@B0X`)
 pruefe('Ratsche: die echte Altfall-Liste hat höchstens 5 Einträge', !ratscheVerletzt(ALTFAELLE, 5), ALTFAELLE.length)
 pruefe('Ratsche: genau an der Grenze ist grün', !ratscheVerletzt(liste(7), 7))

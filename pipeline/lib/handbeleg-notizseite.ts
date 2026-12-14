@@ -4,6 +4,7 @@
  * wenn im Bestand genau ein anderer Titel sie besitzt. Besitz: nur die Adresse eines Prime-Wegs in `titles.json` (`url`, `seite`)
  * und die Adressen in `prime-zugeordnet.json` — nie ein aus der Meldung gelesener Kennungswert (`asin`), der von der Adresse
  * abweichen kann. Seiten mit `sharedWith` und Seiten mit mehr als einem Besitzer (pendelnde Zuordnung) zählen nicht. Blöcke mit `dub: false` zählen mit (eine fremde Seite ist auch als Nein-Beleg falsch).
+ * Geteilt ist auch eine Seite, die mindestens zwei Titel selbst gemessen haben (`kanalMessung: ja`, Staffelseite mit mehreren Teilen).
  * Hinweis: Das Urteil hängt am Besitz, nicht nur am Block — ein unveränderter Block wird neu rot, wenn eine Seite von zwei auf
  * einen Besitzer fällt oder eine besitzerlose Seite einen bekommt; das ist gewollt (dann Beleg entfernen oder Besitz klären).
  */
@@ -13,6 +14,7 @@ export interface BlockSeite {
   url?: string
   note?: string
   dub?: boolean
+  kanalMessung?: string
 }
 export interface PrimeWeg {
   platform?: string
@@ -27,6 +29,8 @@ export interface BesitzTitel {
 export interface Besitz {
   besitzer: Map<string, Set<number>>
   geteilt: Set<string>
+  /** Seite → Titel, deren Block sie selbst gemessen hat (`kanalMessung: ja`); hängt nicht an `titles.json`, also nicht an der Quarantäne. */
+  gemessen?: Map<string, Set<number>>
 }
 
 export function asinsAus(text: string | undefined): string[] {
@@ -43,7 +47,12 @@ export function blockSeiten(b: BlockSeite): string[] {
   return [...new Set([...asinsAus(b.url).slice(0, 1), ...(aus ? [aus] : [])])]
 }
 
-export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { titleId: number }>): Besitz {
+export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { titleId: number }>, belege: BlockSeite[] = []): Besitz {
+  const gemessen = new Map<string, Set<number>>()
+  for (const b of belege) {
+    if (b.platform !== 'primevideo' || b.kanalMessung !== 'ja' || typeof b.anilistId !== 'number') continue
+    for (const a of blockSeiten(b)) (gemessen.get(a) ?? gemessen.set(a, new Set()).get(a)!).add(b.anilistId)
+  }
   const besitzer = new Map<string, Set<number>>()
   const geteilt = new Set<string>()
   const trage = (asin: string, id: number): void => void (besitzer.get(asin) ?? besitzer.set(asin, new Set()).get(asin)!).add(id)
@@ -57,7 +66,16 @@ export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { ti
     }
   }
   for (const [adresse, z] of Object.entries(zugeordnet)) for (const a of asinsAus(adresse)) trage(a, z.titleId)
-  return { besitzer, geteilt }
+  return { besitzer, geteilt, gemessen }
+}
+
+/**
+ * Staffelseite (14.12.2026, Issue 4420): Messen mindestens zwei Titel dieselbe Seite (`kanalMessung: ja`) und gehört der Block dazu,
+ * ist die Seite geteilt — auch wenn `titles.json` nur einen Besitzer kennt, weil der andere in Quarantäne fehlt (Kreis bei 99147).
+ */
+function geteiltGemessen(besitz: Besitz, seite: string, id: number): boolean {
+  const g = besitz.gemessen?.get(seite)
+  return g !== undefined && g.size >= 2 && g.has(id)
 }
 
 /** Schlüssel `<Kennung>@<Seite>` der Blöcke, deren Seite genau einem anderen Titel gehört. */
@@ -67,7 +85,7 @@ export function findeFremdeNotizseiten(belege: BlockSeite[], besitz: Besitz): st
     if (b.platform !== 'primevideo' || b.anilistId === undefined) continue
     for (const a of blockSeiten(b)) {
       const o = besitz.besitzer.get(a)
-      if (!o || besitz.geteilt.has(a) || o.size !== 1 || o.has(b.anilistId)) continue
+      if (!o || besitz.geteilt.has(a) || o.size !== 1 || o.has(b.anilistId) || geteiltGemessen(besitz, a, b.anilistId)) continue
       treffer.add(`${b.anilistId}@${a}`)
     }
   }

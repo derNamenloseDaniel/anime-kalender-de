@@ -4,6 +4,7 @@ import yaml from 'js-yaml'
 import { ROOT } from './util.ts'
 import { neinWiedervorlage, type DeutscheQuelle, type NeinBeleg, type NeinFall } from '../../shared/nein-wiedervorlage.ts'
 import type { Release } from '../../shared/types.ts'
+import { ladeAnkuendigungsAnlaesse } from './nein-anlass-ankuendigung.ts'
 
 /** Ein vom Bau entfernter Verweis (`data/verweise-entfernt.json`), soweit die Wiedervorlage ihn liest. */
 export interface EntfernterEintrag {
@@ -44,7 +45,7 @@ function lies<T>(wurzel: string, pfad: string, leer: T, lader: (text: string) =>
 }
 
 /**
- * Die Nein, die jetzt neu gemessen werden sollen, aus den Dateien unter `wurzel`: Handbelege, Termine und das Gedächtnis
+ * Die Nein, die jetzt neu gemessen werden sollen, aus den Dateien unter `wurzel`: Handbelege, Termine, Ankündigungen und das Gedächtnis
  * der entfernten Verweise, dazu JustWatch DE als deutsche Quelle für Gebiets-Nein. Nennt der Beleg keine Adresse, trägt der entfernte Verweis die seine.
  */
 export function ladeNeinFaelle(wurzel = ROOT, jetzt = new Date()): NeinFall[] {
@@ -53,7 +54,7 @@ export function ladeNeinFaelle(wurzel = ROOT, jetzt = new Date()): NeinFall[] {
   const entfernt = lies<{ verweise?: EntfernterEintrag[] }>(wurzel, 'data/verweise-entfernt.json', {}, (t) => JSON.parse(t))
   const adressen = adresseJeWeg(entfernt.verweise ?? [])
   const jw = lies<Record<string, JustwatchBefund>>(wurzel, 'data/justwatch-audio.json', {}, (t) => JSON.parse(t))
-  return neinWiedervorlage(belege, releases, jetzt, deutscheQuelleAusJustwatch(jw)).map((f) => {
+  return neinWiedervorlage(belege, releases, jetzt, ladeAnkuendigungsAnlaesse(wurzel), deutscheQuelleAusJustwatch(jw)).map((f) => {
     const url = f.url ?? adressen.get(`${f.titleId}|${f.platform}`)
     return url ? { ...f, url } : f
   })

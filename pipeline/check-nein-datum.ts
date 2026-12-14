@@ -87,7 +87,7 @@ try {
 
   /* Kreislauf: nach dem Erneuern ist die Wiedervorlage weg, ein zweiter Lauf ändert nichts. */
   /* Mit deutscher Quelle: der Beleg ist ein Gebiets-Nein, ohne Quelle käme er nie zur Wiedervorlage (13.12.2026); hier geht es ums Erneuern. */
-  const faelle = (text: string) => neinWiedervorlage(yaml.load(text) as NeinBeleg[], [], new Date('2026-10-24T20:00:00Z'), () => true).filter((f) => f.titleId === 149118)
+  const faelle = (text: string) => neinWiedervorlage(yaml.load(text) as NeinBeleg[], [], new Date('2026-10-24T20:00:00Z'), [], () => true).filter((f) => f.titleId === 149118)
   const kreis = erneuereNeinDatum(alt, neu(weg("'2026-10-24'")))
   pruefe('Kreislauf: vorher eine Wiedervorlage, nachher keine', faelle(alt).length === 1 && faelle(kreis.text).length === 0, [faelle(alt).length, faelle(kreis.text).length])
   const nochmal = erneuereNeinDatum(kreis.text, neu(weg("'2026-10-24'")))

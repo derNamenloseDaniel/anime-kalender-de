@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { istAusgeblieben } from '@shared/termin-zustand.ts'
 import { speicherLesen, speicherSchreiben } from './speicher.ts'
 
 /**
@@ -51,6 +52,8 @@ export type Termin = {
   episodeCount?: number
   katalog?: string
   staffelVersatz?: number
+  /** Vermerk des Laufs, dass der Termin ausblieb (`istAusgeblieben`). */
+  verpasst?: { erschienenAm?: string }
 }
 
 /** Die Folge eines Termins in Staffelzählung: Crunchyroll-Folge 24 von Wistoria Staffel 2 ist Folge 12 (`staffelVersatz`, vom Bau gesetzt). */
@@ -88,12 +91,13 @@ export function neuAnKarte(termine: Termin[], titelId: number, bis: number | und
 const NICHT_GEZAEHLT = new Set(['tv', 'disc', 'kino', 'unbekannt'])
 
 /**
- * Die Folgen, die dieser Termin in der Zählung von „gesehen bis“ liefert, von–bis; `undefined`, wenn er dort nicht zählt.
+ * Die Folgen, die dieser Termin in der Zählung von „gesehen bis“ liefert, von–bis; `undefined`, wenn er dort nicht zählt
+ * (auch ein ausgebliebener Termin: er erschien nicht, obwohl sein Datum vorbei ist).
  * Ein Katalog-Release (`katalog`, ganze Staffel an einem Tag) liefert alle Folgen auf einmal, ein Film ist Folge 1
  * (wie in `shared/zweitanbieter.ts`). „Im Angebot seit“ ohne Katalog-Urteil zählt nicht: das Datum sagt nicht, wann es erschien.
  */
 export function gezaehlteFolgen(e: Termin): [von: number, bis: number] | undefined {
-  if (e.sichtung || NICHT_GEZAEHLT.has(e.platform)) return undefined
+  if (e.sichtung || istAusgeblieben(e) || NICHT_GEZAEHLT.has(e.platform)) return undefined
   if (e.releaseType === 'batch' && e.katalog && e.episodeCount) {
     const von = folgeInStaffel(e) ?? 1
     return [von, von + e.episodeCount - 1]

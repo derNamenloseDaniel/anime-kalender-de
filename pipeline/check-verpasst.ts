@@ -125,4 +125,14 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(neuesteErschienen([angebot], 900063, HEUTE, JETZT), 0, 'Batch ohne Katalog-Urteil zählt nicht')
 }
 
+/* Ausgebliebene Folge (der Lauf trug `verpasst` ohne `erschienenAm` ein): nicht verpasst, nicht erschienen; mit `erschienenAm` wieder. */
+{
+  const aus = folge(900070, 7, HEUTE, { time: '15:30', verpasst: { erwartetAm: '2026-12-07T14:30:00Z' } })
+  assert.equal(ordne([aus]).size, 0, 'ausgeblieben: nicht im Reiter')
+  assert.equal(neuesteErschienen([aus], 900070, HEUTE, JETZT), 0, 'ausgeblieben: zählt nicht für „gesehen bis“')
+  const da = { ...aus, verpasst: { ...aus.verpasst!, erschienenAm: '2026-12-07T16:30:00Z' } }
+  assert.equal(ordne([da]).get(900070)?.bereich, 'einmal', 'mit erschienenAm wieder im Reiter')
+  assert.equal(neuesteErschienen([da], 900070, HEUTE, JETZT), 7, 'mit erschienenAm zählt sie')
+}
+
 console.log('check-verpasst: ok')

@@ -1,4 +1,5 @@
 import { addDays, berlinToUtc } from '@shared/time.ts'
+import { istAusgeblieben } from '@shared/termin-zustand.ts'
 import { anbieterName, type ReleaseEvent } from '@shared/types.ts'
 import { gezaehlteFolgen, istErschienen } from './gesehen.ts'
 
@@ -51,7 +52,7 @@ export function ordneVerpasst(
 ): VerpasstEintrag[] {
   const je = new Map<number, Sammlung>()
   for (const e of termine) {
-    if (!favoriten.has(e.titleId) || !istErschienen(e, heute, jetzt)) continue
+    if (!favoriten.has(e.titleId) || istAusgeblieben(e) || !istErschienen(e, heute, jetzt)) continue
     let s = je.get(e.titleId)
     if (!s) je.set(e.titleId, (s = { ersterTermin: new Map(), stream: [], kino: [], tvHandel: [] }))
     sammle(s, e)

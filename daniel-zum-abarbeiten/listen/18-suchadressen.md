@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-14 · 12 offen_
+_Stand 2026-12-14 · 11 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -21,12 +21,6 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 885
 - war verlinkt als: <https://www.amazon.de/s?k=Angel%E2%80%99s%20Egg&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0GYJGQQY5?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Chrono Crusade
-
-- Anbieter: **primevideo** · unser Titel 60
-- war verlinkt als: <https://www.amazon.de/s?k=Chrono%20Crusade&i=instant-video>
 - **Antwort:** 
 
 ## Gunslinger Girl
@@ -50,11 +44,11 @@ hinter einem /dp/ kann eine DVD liegen.
 - aniSearch nennt: <https://www.amazon.de/dp/B0HKZH6CGM?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
-## Tougen Anki: Nikko Kegon Falls Arc
+## There’s No Freaking Way I’ll Be Your Lover! Unless… (Episoden 13-17)
 
-- Anbieter: **primevideo** · unser Titel 204650
-- war verlinkt als: <https://www.amazon.de/s?k=TOUGEN%20ANKI%3A%20Nikko%20Kegon%20Falls%20Arc&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0HKGYPFYP?tag=anisearch.de-21> — passt das?
+- Anbieter: **primevideo** · unser Titel 199112
+- war verlinkt als: <https://www.amazon.de/s?k=There's%20No%20Freaking%20Way%20I'll%20Be%20Your%20Lover!%20Unless%E2%80%A6%20~Next%20Shine~&i=instant-video>
+- aniSearch nennt: <https://www.amazon.de/dp/B0F5HDQBTM?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Trinity Blood

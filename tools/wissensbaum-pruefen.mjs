@@ -18,6 +18,7 @@ export { BAUM, indexZiele }
 
 const { pruefeDatei } = createRequire(import.meta.url)('../.claude/hooks/anleitungs-pfade.js')
 
+const HANDGRIFFE = '.claude/handgriffe'
 const MD_LINK = /\]\(([^)\s#]+)(?:#[^)\s]*)?\)/g
 
 const posix = (p) => p.split(sep).join('/')
@@ -66,6 +67,38 @@ export function erreichbar(wurzel, kerne, indizes, blaetter) {
   return { fehler, verwiesen: [...da].filter((b) => ziele.has(b)).length, gesamt: da.size }
 }
 
+/** Markdown-Linkziele einer Datei, absolut aufgelöst; Web-Links zählen nicht. */
+function linkZiele(wurzel, datei, text) {
+  return [...text.matchAll(MD_LINK)].map((m) => m[1]).filter((z) => !/^[a-z][a-z0-9+.-]*:/i.test(z)).map((z) => resolve(wurzel, dirname(datei), z))
+}
+
+/**
+ * Handgriff-Baum `.claude/handgriffe/` (14.12.2026): je Tätigkeit ein Ordner mit `INDEX.md`, Rezepte ≤ `grenzen.blatt`,
+ * Indizes ≤ `grenzen.index`. Erreichbar heißt: der Haupt-Index verlinkt jeden Ordner-Index, der Ordner-Index jedes Rezept
+ * seines Ordners. Fehlt der Ordner, gibt es nichts zu prüfen (Wegwerf-Wurzeln der Tests).
+ */
+export function pruefeHandgriffe(wurzel, grenzen) {
+  const basis = join(wurzel, HANDGRIFFE)
+  if (!existsSync(basis)) return { fehler: [], dateien: [], rezepte: 0 }
+  const dateien = mdDateien(basis).map((p) => [posix(relative(wurzel, p)), readFileSync(p, 'utf8'), p])
+  const fehler = []
+  const ziele = new Map()
+  for (const [datei, text, p] of dateien) {
+    const istIndex = p.endsWith(`${sep}INDEX.md`)
+    fehler.push(...groesse(`${istIndex ? 'Handgriff-Index' : 'Handgriff'} ${datei}`, text, istIndex ? grenzen.index : grenzen.blatt))
+    if (istIndex) ziele.set(dirname(p), new Set(linkZiele(wurzel, datei, text)))
+  }
+  for (const [datei, , p] of dateien) {
+    if (p === join(basis, 'INDEX.md')) continue
+    const istIndex = p.endsWith(`${sep}INDEX.md`)
+    const ordner = istIndex ? dirname(dirname(p)) : dirname(p)
+    const index = ziele.get(ordner)
+    if (!index) fehler.push(`${datei}: Ordner ohne INDEX.md`)
+    else if (!index.has(resolve(p))) fehler.push(`${datei}: nicht im INDEX.md ${istIndex ? 'darüber' : 'des Ordners'} verlinkt`)
+  }
+  return { fehler, dateien: dateien.map(([d, t]) => [d, t]), rezepte: dateien.filter(([, , p]) => !p.endsWith(`${sep}INDEX.md`)).length }
+}
+
 /** Alle Prüfungen am Baum unter `wurzel`; liefert Funde und Zähler für die Schlusszeile. */
 export function pruefeBaum(wurzel, grenzen) {
   const kerne = Object.entries(grenzen.kerne).map(([datei, grenze]) => [datei, readFileSync(join(wurzel, datei), 'utf8'), grenze])
@@ -78,11 +111,14 @@ export function pruefeBaum(wurzel, grenzen) {
   for (const [datei, text, grenze] of kerne) fehler.push(...groesse(`Kern ${datei}`, text, grenze))
   for (const [datei, text] of blaetter) fehler.push(...groesse(`Blatt ${datei}`, text, grenzen.blatt))
   for (const [datei, text] of indizes) fehler.push(...groesse(`Index ${datei}`, text, grenzen.index))
-  for (const [datei, text] of [...kerne, ...blaetter, ...indizes]) fehler.push(...pruefeDatei(wurzel, datei), ...toteLinks(wurzel, datei, text))
+  const griffe = pruefeHandgriffe(wurzel, grenzen)
+  fehler.push(...griffe.fehler)
+  for (const [datei, text] of [...kerne, ...blaetter, ...indizes, ...griffe.dateien]) fehler.push(...pruefeDatei(wurzel, datei), ...toteLinks(wurzel, datei, text))
   const weg = erreichbar(wurzel, kerne, indizes, blattPfade)
   fehler.push(...weg.fehler)
   const laengstes = blaetter.reduce((m, [, t]) => Math.max(m, t.length), 0)
-  const zaehler = `Kerne ${kerne.map(([d, t, g]) => `${d.split('/').pop()} ${t.length}/${g}`).join(', ')}; Blätter ${blaetter.length} (längstes ${laengstes}/${grenzen.blatt}); Indizes ${indizes.length}; verwiesen ${weg.verwiesen}/${weg.gesamt}`
+  const handgriffe = griffe.dateien.length ? `; Handgriffe ${griffe.rezepte}` : ''
+  const zaehler = `Kerne ${kerne.map(([d, t, g]) => `${d.split('/').pop()} ${t.length}/${g}`).join(', ')}; Blätter ${blaetter.length} (längstes ${laengstes}/${grenzen.blatt}); Indizes ${indizes.length}; verwiesen ${weg.verwiesen}/${weg.gesamt}${handgriffe}`
   return { fehler, zaehler }
 }
 

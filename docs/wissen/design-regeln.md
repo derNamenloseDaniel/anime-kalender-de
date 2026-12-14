@@ -22,6 +22,8 @@ Vorher/Nachher der ganzen App und des Filterfensters: Mockups `design-app` und `
 
 ## 2. Farbrollen
 
+Farbwahl, neue Tokens, Hervorhebungen: Skill `farbdesign` (`.claude/skills/farbdesign/SKILL.md`), Hintergrund [farblehre.md](farblehre.md).
+
 | Rolle | Token | Verwendung |
 |---|---|---|
 | Grund | `ak-grund` | Seite |

@@ -35,6 +35,10 @@ const MAX_SEITEN = 20
 // Datenläufe (Sammler, Bestandsbau) mergen stündlich von selbst; als „gemergt“ wären sie nur Rauschen.
 const SAMMLER = /^chore\(data\):/
 const SPERRE_ALT = 2 * MIN
+// Staffelstab: solange das Cloud-Orchester das Label an diesem Issue trägt, schreibt der Hook stand.md nicht (Abgleich ohne Konflikt).
+const STAFFEL_ISSUE = '4420'
+const STAFFEL_LABEL = 'orchester-aktiv'
+const STAFFEL_FRIST = 5 * MIN
 const KURZ_MAX = 36
 // Ändert PRs (auch über pr-einreichen.sh/pr-mergen.mjs, 13.12.2026): Zeilen sofort nachziehen. Lesende gh-Befehle nur gedrosselt (Urteil und Checks kommen ohne eigenes Zutun).
 const AENDERT = /\bgh(?:\.exe)?["']?\s+pr\s+(?:create|merge|close|ready|reopen|edit)\b|\bpr-(?:einreichen\.sh|mergen\.mjs)\b/
@@ -211,6 +215,36 @@ function sperre(datei, jetzt) {
   }
 }
 
+/** Trägt Issue 4420 das Orchester-Label? Wirft bei gh- oder Formatfehlern. */
+function labelAbfrage(gh = ghAufruf) {
+  const antwort = JSON.parse(gh(['issue', 'view', STAFFEL_ISSUE, '--repo', REPO.join('/'), '--json', 'labels']))
+  if (!Array.isArray(antwort.labels)) throw new Error('Antwort ohne labels')
+  return antwort.labels.some((l) => l.name === STAFFEL_LABEL)
+}
+
+/**
+ * Hält das Orchester den Staffelstab? Ergebnis höchstens alle STAFFEL_FRIST neu abfragen (Zwischenspeicher im Temp-Ordner);
+ * ein Abfragefehler heißt „nein“ (der Hook blockiert nie) und wird nicht gespeichert. STAND_PRS_ORCHESTER=ja|nein ersetzt die Abfrage.
+ */
+function orchesterHaelt({ env, jetzt, label }) {
+  const fest = env.STAND_PRS_ORCHESTER ?? process.env.STAND_PRS_ORCHESTER
+  if (fest === 'ja' || fest === 'nein') return fest === 'ja'
+  const datei = env.STAND_PRS_LABEL_ZWISCHENSPEICHER || process.env.STAND_PRS_LABEL_ZWISCHENSPEICHER || path.join(os.tmpdir(), 'stand-prs-orchester-label.json')
+  try {
+    const z = JSON.parse(fs.readFileSync(datei, 'utf8'))
+    if (typeof z.gesetzt === 'boolean' && jetzt - z.t >= 0 && jetzt - z.t < STAFFEL_FRIST) return z.gesetzt
+  } catch {
+    // kein oder kaputter Zwischenspeicher: neu abfragen
+  }
+  try {
+    const gesetzt = Boolean(label())
+    fs.writeFileSync(datei, JSON.stringify({ t: jetzt, gesetzt }))
+    return gesetzt
+  } catch {
+    return false
+  }
+}
+
 const MAX_EINZELABFRAGEN = 10
 
 /**
@@ -302,11 +336,12 @@ function leseZustand(datei) {
 }
 
 /** { ergebnis, laut? }; das Ergebnis steht auch im Zustand, samt Zeit des letzten Erfolgs (`erfolg`). */
-function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now() } = {}) {
+function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now(), label = () => labelAbfrage() } = {}) {
   const p = pfade(env)
   const vorher = leseZustand(p.zustand)
   const erfolg = Number(vorher.erfolg) || 0
   if (!input.jetzt && !sollLaufen(input, Number(vorher.t) || 0, jetzt)) return { ergebnis: 'übersprungen' }
+  if (orchesterHaelt({ env, jetzt, label })) return { ergebnis: 'übersprungen: Orchester hält den Staffelstab' }
   const merke = (ergebnis, e) => fs.writeFileSync(p.zustand, JSON.stringify({ t: jetzt, ergebnis, erfolg: e }))
   fs.mkdirSync(path.dirname(p.zustand), { recursive: true })
   merke('läuft', erfolg)
@@ -326,7 +361,7 @@ function ausgabe(r) {
   return meldungen.length ? `${JSON.stringify({ systemMessage: meldungen.join('\n') })}\n` : ''
 }
 
-module.exports = { ...B, GH_WINDOWS, ABFRAGE, SEITE, ghAufruf, holePrs, kurztitel, ciUrteil, agentUrteil, zustand, bereit, offeneZeile, berlin, sammelZeile, reihen, hinweisZeile, sperre, aktualisiere, sollLaufen, lauf, ausgabe }
+module.exports = { ...B, GH_WINDOWS, ABFRAGE, SEITE, ghAufruf, holePrs, kurztitel, ciUrteil, agentUrteil, zustand, bereit, offeneZeile, berlin, sammelZeile, reihen, hinweisZeile, sperre, labelAbfrage, orchesterHaelt, aktualisiere, sollLaufen, lauf, ausgabe }
 
 if (require.main === module) {
   if (process.argv.includes('--jetzt')) {

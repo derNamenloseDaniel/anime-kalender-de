@@ -18,6 +18,7 @@ const h = require(HOOK)
 const w = require(join(import.meta.dirname, '..', '.claude', 'hooks', 'stand-waechter.js'))
 
 const MIN = 60000
+process.env.STAND_PRS_ORCHESTER = 'nein' // die übrigen Läufe fragen nie das echte Label ab; der Staffelstab-Block unten setzt es selbst
 const JETZT = Date.parse('2026-10-19T22:30:00Z') // 00:30 in Berlin am 20.10.: UTC-Tag ≠ Berliner Tag
 const iso = (ms) => new Date(ms).toISOString()
 const ADR = 'https://github.com/derNamenloseDaniel/anime-kalender-de/pull/'
@@ -359,4 +360,47 @@ try {
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }
-console.log('stand-prs-hook.test: ok (Kurztitel, CI- und Agent-Urteil, echte Kommentare 1513/1524/1597, Zustand, Bereit, Zeilen, Vollständigkeit, Kommentarfenster, gh ohne Fenster, Drossel, Ausgabe, Lauf)')
+// --- Staffelstab: Label orchester-aktiv an Issue 4420 → stand.md bleibt unberührt ---
+const staffel = mkdtempSync(join(tmpdir(), 'stand-prs-staffel-'))
+try {
+  const datei = join(staffel, 'stand.md')
+  const inhalt = '# Stand\n## In Arbeit (Stand 31.12.2999 00:00)\n- Hand\n\n## Als Nächstes\n- x\n'
+  const daten = { offen: [pr(901002)], gemergt: [] }
+  let n = 0
+  const speicher = join(staffel, 'label.json')
+  const env = { STAND_PRS_DATEI: datei, STAND_PRS_ZUSTAND: join(staffel, 'z.json'), STAND_PRS_ORCHESTER: '', STAND_PRS_LABEL_ZWISCHENSPEICHER: speicher }
+  const lauf = (label, t) => h.lauf({ jetzt: true }, { env, gh: ghNachbau(daten), jetzt: t, label })
+  const frisch = () => {
+    writeFileSync(datei, inhalt)
+    rmSync(speicher, { force: true })
+  }
+  const SKIP = { ergebnis: 'übersprungen: Orchester hält den Staffelstab' }
+  frisch()
+  assert.deepEqual(lauf(() => true, JETZT), SKIP, 'Label gesetzt: übersprungen')
+  assert.equal(readFileSync(datei, 'utf8'), inhalt, 'Label gesetzt: Datei unverändert')
+  frisch()
+  assert.match(lauf(() => false, JETZT).ergebnis, /^geschrieben/, 'Label fehlt: geschrieben')
+  assert.notEqual(readFileSync(datei, 'utf8'), inhalt)
+  frisch()
+  assert.match(lauf(() => { throw new Error('gh kaputt') }, JETZT).ergebnis, /^geschrieben/, 'Abfragefehler: geschrieben')
+  assert.ok(!existsSync(speicher), 'Fehler wird nicht zwischengespeichert')
+  // Zwischenspeicher: unter 5 min keine zweite Abfrage, danach wieder.
+  frisch()
+  const zaehle = (wert) => () => {
+    n++
+    return wert
+  }
+  assert.deepEqual(lauf(zaehle(true), JETZT), SKIP)
+  assert.deepEqual(lauf(zaehle(false), JETZT + 5 * MIN - 1), SKIP, 'gespeichert: gilt weiter')
+  assert.equal(n, 1, 'eine Abfrage innerhalb von 5 min')
+  assert.match(lauf(zaehle(false), JETZT + 5 * MIN).ergebnis, /^geschrieben/, 'nach 5 min neu abgefragt')
+  assert.equal(n, 2)
+  // labelAbfrage liest die gh-Antwort.
+  const antwort = (labels) => () => JSON.stringify({ labels })
+  assert.equal(h.labelAbfrage(antwort([{ name: 'x' }, { name: 'orchester-aktiv' }])), true)
+  assert.equal(h.labelAbfrage(antwort([{ name: 'x' }])), false)
+  assert.throws(() => h.labelAbfrage(() => '{}'))
+} finally {
+  rmSync(staffel, { recursive: true, force: true })
+}
+console.log('stand-prs-hook.test: ok (Staffelstab,Kurztitel, CI- und Agent-Urteil, echte Kommentare 1513/1524/1597, Zustand, Bereit, Zeilen, Vollständigkeit, Kommentarfenster, gh ohne Fenster, Drossel, Ausgabe, Lauf)')

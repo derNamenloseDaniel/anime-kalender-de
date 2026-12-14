@@ -439,3 +439,12 @@
   url: https://www.amazon.de/gp/video/detail/B0GTCJLRPT
   belegtAm: '2026-11-30'
   beleg: 'Amazon-Seite B0GTCJLRPT (Edge-Abruf 30.11.2026, Handbeleg in data/dub-confirmed.yaml): 13 Folgen. Kanal Crunchyroll laut Prime-Termin auto-196144-primevideo (Anime2You, Artikel 1060717). Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+
+# Wolf Girl & Black Prince (20701): Der Aniverse-Weg stand ohne Adresse (weg-ohne-adresse seit 06.12.2026); die Adresse liefert der JustWatch-Abruf.
+- anilistId: 20701
+  title: 'Wolf Girl & Black Prince'
+  platform: primevideo
+  kanal: Aniverse
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.8197fa46-35b0-457d-a1db-fe7f0a9ffbc8
+  belegtAm: '2026-11-19'
+  beleg: 'JustWatch-Abruf vom 19.11.2026 (data/justwatch-audio.json, jwId ts52963, tmdbId 68960 wie in data/tmdb-folgen.json): Staffel 1 mit 13 Folgen, Anbieter „Aniverse Amazon Channel“ (Flatrate), Audio de/ja; die gti 2abf9ac4 des Kaufangebots „Amazon Video“ ist eine andere. Unser Titel hat 12 Folgen (aniSearch, TMDB Staffel 1: 12, dazu 2 Specials in Staffel 0); die 13. Folge von JustWatch und Anime2You ist damit nicht einzeln zugeordnet. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'

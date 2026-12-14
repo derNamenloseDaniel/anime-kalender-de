@@ -1,9 +1,9 @@
 {
   "adn": {
     "lastOk": "2026-12-02T04:07:54.079Z",
-    "lastRun": "2026-12-14T04:13:19.311Z",
+    "lastRun": "2026-12-14T05:27:42.074Z",
     "lastCount": 0,
-    "lastError": "Kalender leer, Archiv kennt 60 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 319, vostf 26"
+    "lastError": "Kalender leer, Archiv kennt 124 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 768, vostf 234"
   },
   "anime2you": {
     "lastOk": "2026-12-14T05:03:26.773Z",
@@ -16,9 +16,9 @@
     "lastCount": 5
   },
   "adn-catalog": {
-    "lastOk": "2026-12-07T05:30:38.838Z",
-    "lastRun": "2026-12-07T05:30:38.838Z",
-    "lastCount": 116
+    "lastOk": "2026-12-14T05:39:37.485Z",
+    "lastRun": "2026-12-14T05:39:37.485Z",
+    "lastCount": 123
   },
   "crunchyroll-dub": {
     "lastOk": "2026-12-13T15:01:26.829Z",

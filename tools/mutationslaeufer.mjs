@@ -28,11 +28,15 @@
  * Arbeitsbaum-Wache (N-363): dieselbe Wache für den ganzen Arbeitsbaum außerhalb von data/ (`git status` vor/nach jedem Mutanten, die vom Läufer
  *   selbst mutierten Dateien ausgenommen): neue Dateien werden gelöscht, geänderte auf ihren Stand von vorher bzw. den git-Stand gesetzt; Fund
  *   als eigener Befund „schreibt außerhalb von data/“ (Exit 1). Anlass: ein Mutant überschrieb eine echte Kennzahlen-Datei, ein anderer legte im Wurzelordner eine Datei ab.
+ * Fehlt `claude` im PATH (Runner ohne CLI, Exit 127 in Lauf 49183964284), werden Tests, die `claude` aufrufen (Mod-Tests `claude plugin test`), nicht
+ * gefahren: Grundlauf und Mutanten lassen sie aus, ein Mutant ohne übrigen Test heißt „übersprungen“ (auch ein grüner Rest mit ausgelassenem Test).
+ * „übersprungen“ ist weder rot noch überlebt noch bestanden: Zeile `::warning::` mit Anzahl und Grund, `Übersprungen: N`, Schlusszeile und Tabelle nennen es,
+ * der Exit bleibt davon unberührt. Mit claude im PATH (lokal) läuft alles wie bisher.
  * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/ oder im Arbeitsbaum, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join, relative, resolve, sep, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -233,6 +237,23 @@ export const KONTROLLE_MIN_MS = 1000
 export const kontrolleVerdaechtig = ({ kontrolle, urteil, stumm }, dauerMs) => Boolean(kontrolle) && urteil === "GRÜN" && dauerMs < KONTROLLE_MIN_MS && stumm === true
 const testsVon = (m, opt) => ausfuehrbareTests(m.tests ?? opt.tests)
 
+// Tests, die die claude-CLI aufrufen (`claude …` am Anfang oder nach `&&`, `||`, `;`, `|`, `(`): im Runner gibt es sie nicht (Exit 127).
+export const brauchtClaude = (test) => /(?:^|&&|\|\||[;|(])\s*claude(?:\s|$)/.test(test)
+const istDatei = (p) => {
+  try {
+    return statSync(p).isFile()
+  } catch {
+    return false
+  }
+}
+export function claudeImPfad(pfad = process.env.PATH ?? "", plattform = process.platform, datei = istDatei) {
+  const endungen = plattform === "win32" ? ["", ".exe", ".cmd", ".bat"] : [""]
+  return pfad.split(plattform === "win32" ? ";" : ":").filter(Boolean).some((d) => endungen.some((e) => datei(join(d, `claude${e}`))))
+}
+export const laufbareTests = (tests, hatClaude) => (hatClaude ? tests : tests.filter((t) => !brauchtClaude(t)))
+export const UEBERSPRUNGEN_GRUND = "claude fehlt im PATH"
+const uebersprungene = (zeilen) => zeilen.filter((z) => z.urteil === "übersprungen" && !z.kontrolle)
+
 // Tests der Reihe nach, beim ersten roten Schluss: { urteil, fangend, ausgabe }; grün: stumm = kein Test gab irgendetwas aus.
 export async function probiereTests(tests, cwd, timeout) {
   let stumm = true
@@ -289,7 +310,8 @@ export function tabelle(zeilen) {
     const dateien = [...new Set(z.m.aenderungen.map((a) => a.datei))].join(", ") || "-"
     return `| ${i + 1} | ${kuerze(z.m.name, 60)} | ${dateien} | ${z.urteil}${z.detail ? ` (${kuerze(z.detail, 40)})` : ""} | ${kuerze(z.fangend ?? "", 60)} |`
   })
-  return [...kopf, ...rest].join("\n")
+  const n = uebersprungene(zeilen).length
+  return [...(n > 0 ? [`**Übersprungen: ${n}** (${UEBERSPRUNGEN_GRUND}): nicht geprüft, nicht bestanden.`, ""] : []), ...kopf, ...rest].join("\n")
 }
 
 function schreibeLog(ordner, nr, z) {
@@ -300,7 +322,7 @@ function schreibeLog(ordner, nr, z) {
 
 // Urteil des Gesamtlaufs: Anzahl der Mutanten, die nicht wie erwartet ausgehen.
 function bewerte(zeilen) {
-  return zeilen.filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0 || z.baum?.length > 0).length
+  return zeilen.filter((z) => z.urteil !== "übersprungen" && ((z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0 || z.baum?.length > 0)).length
 }
 
 // Schlusszeile: Anker-Fehler (nicht gefunden, mehrdeutig, wirkungslos) getrennt von echten Überlebenden.
@@ -312,6 +334,7 @@ export function schlusszeile(zeilen) {
     `${zahl("nicht gefunden")} Anker nicht gefunden`,
     `${zahl("mehrdeutig")} mehrdeutig`,
     `${zahl("wirkungslos")} wirkungslos`,
+    ...(uebersprungene(zeilen).length > 0 ? [`${uebersprungene(zeilen).length} übersprungen (${UEBERSPRUNGEN_GRUND}, nicht bestanden)`] : []),
     ...(zeilen.some((z) => z.urteil === "unbrauchbar") ? [`${zeilen.filter((z) => z.urteil === "unbrauchbar").length} unbrauchbar (kein Testbefehl)`] : []),
     ...(zeilen.some((z) => z.daten?.length > 0) ? [`${zeilen.filter((z) => z.daten?.length > 0).length} schreiben in data/ (Fehler des Laufs)`] : []),
     ...(zeilen.some((z) => z.baum?.length > 0) ? [`${zeilen.filter((z) => z.baum?.length > 0).length} schreiben außerhalb von data/ (Fehler des Laufs)`] : []),
@@ -322,8 +345,15 @@ export function schlusszeile(zeilen) {
 
 // Maschinenlesbare Zeile (19.11.2026): N überlebende von M echten Mutanten (Kontrollen zählen nicht); Workflow und Prüfer lesen sie.
 export function ueberlebendeZeile(zeilen) {
-  const echt = zeilen.filter((z) => !z.kontrolle)
+  const echt = zeilen.filter((z) => !z.kontrolle && z.urteil !== "übersprungen")
   return `Überlebende: ${echt.filter((z) => z.urteil === "GRÜN").length} von ${echt.length}`
+}
+
+// Sichtbar, nie still: `Übersprungen: N` und eine `::warning::`-Anmerkung für GitHub Actions; leer ohne übersprungene Mutanten.
+export function uebersprungenZeilen(zeilen) {
+  const n = uebersprungene(zeilen).length
+  if (n === 0) return []
+  return [`Übersprungen: ${n}`, `::warning::Mutationsprobe: ${n} Mutationen übersprungen (${UEBERSPRUNGEN_GRUND}); sie zählen weder als rot noch als bestanden, die Liste ist nicht geprüft.`]
 }
 
 // Datenwache (N-38, 10.12.2026): ein Mutant, der Pfad-Wurzeln (AK_ROOT o. ä.) verändert, ließ den Test in die echte `data/` schreiben
@@ -439,8 +469,8 @@ export function jsonEintraege(zeilen) {
   })
 }
 
-async function lauf(opt, mutanten, originale) {
-  const grund = new Set(mutanten.flatMap((m) => testsVon(m, opt)))
+async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad()) {
+  const grund = new Set(mutanten.flatMap((m) => laufbareTests(testsVon(m, opt), hatClaude)))
   for (const t of grund) {
     const r = await laufTest(t, opt.cwd, opt.timeout)
     if (!r.gruen) {
@@ -451,8 +481,17 @@ async function lauf(opt, mutanten, originale) {
   const zeilen = []
   for (const m of mutanten) {
     const beginn = Date.now()
+    const alle = testsVon(m, opt)
+    const tests = laufbareTests(alle, hatClaude)
+    const fehlen = alle.length - tests.length
+    if (fehlen > 0 && tests.length === 0) {
+      const uebersprungen = { m, kontrolle: m.aenderungen.length === 0, urteil: "übersprungen", detail: UEBERSPRUNGEN_GRUND, dauerMs: 0 }
+      zeilen.push(uebersprungen)
+      if (opt.log) schreibeLog(opt.log, zeilen.length, uebersprungen)
+      console.log(`${uebersprungen.urteil.padEnd(14)} ${m.name} (${UEBERSPRUNGEN_GRUND})`)
+      continue
+    }
     const plan = planeMutant(m, originale, opt.cwd)
-    const tests = testsVon(m, opt)
     let z = { m, kontrolle: m.aenderungen.length === 0, ...plan }
     if (plan.diff) console.log(`--- ${m.name}\n${plan.diff.join("\n")}`)
     for (const h of plan.hinweise ?? []) console.log(h)
@@ -464,6 +503,8 @@ async function lauf(opt, mutanten, originale) {
       const mutiert = relativZuCwd(opt.cwd, [...plan.texte.keys()])
       const baumVorher = leseBaumStand(opt.cwd)
       z = { ...z, ...(await probiereTests(tests, opt.cwd, opt.timeout)) }
+      // Grün nur, weil der claude-Test fehlte: weder überlebt noch bestanden.
+      if (fehlen > 0 && z.urteil === "GRÜN") z = { ...z, urteil: "übersprungen", detail: `${fehlen} von ${alle.length} Tests ohne claude, Rest grün` }
       if (kontrolleVerdaechtig(z, Date.now() - start)) {
         z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe, Test prüft vermutlich nichts" }
       }
@@ -663,6 +704,7 @@ export async function main(argv) {
     const schlecht = bewerte(zeilen)
     console.log(`\n${schlusszeile(zeilen)}`)
     console.log(ueberlebendeZeile(zeilen))
+    for (const z of uebersprungenZeilen(zeilen)) console.log(z)
     return schlecht > 0 ? 1 : 0
   } finally {
     if (zuruecksetzen().length > 0) throw new Error("Rückspiel kaputt: Dateien prüfen, Sicherungskopien `.mutlauf-orig` sind das Original")

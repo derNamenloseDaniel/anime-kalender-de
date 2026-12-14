@@ -3532,6 +3532,11 @@
       "vorschlaege": 0,
       "grund": "Fan-Anekdote, kein Deutschland-Bezug"
     },
+    "1084563": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1084669": {
       "am": "2026-12-12",
       "vorschlaege": 0,
@@ -3588,9 +3593,18 @@
       "vorschlaege": 0,
       "grund": "nur japanische Anime-Ankündigung ohne Deutschlandtermin"
     },
+    "1084915": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
+    },
     "1084925": {
       "am": "2026-12-13",
       "vorschlaege": 7
+    },
+    "1084957": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1085015": {
       "am": "2026-12-14",
@@ -27272,6 +27286,27 @@
       "artikelId": "1085174",
       "artikel": "Simulcast-Termin der zweiten »World’s Finest Assassin«-Staffel + Trailer",
       "quelle": "https://www.anime2you.de/news/1085174/worlds-finest-assassin-staffel-2-termin/",
+      "veroeffentlicht": "2026-12-14",
+      "gelesenAm": "2026-12-14"
+    },
+    {
+      "titel": "Mashle: Magic and Muscles",
+      "zitat": "Die dritte Staffel von »Mashle: Magic and Muscles« entsteht erneut unter der Regie von Tomoya Tanaka im Studio A-1 Pictures und startet am 9. Januar 2027 im japanischen Fernsehen. Hierzulande zeigt Crunchyroll die Fortsetzung im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1084915",
+      "artikel": "Dritte »Mashle«-Staffel zeigt Szenen, die es im Manga nie gab",
+      "quelle": "https://www.anime2you.de/news/1084915/mashle-staffel-3-neue-szenen/",
       "veroeffentlicht": "2026-12-14",
       "gelesenAm": "2026-12-14"
     }

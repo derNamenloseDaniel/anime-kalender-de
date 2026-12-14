@@ -33,7 +33,7 @@ const artikel = (url: string, sammel: SammelEintrag[], publishedAt = '2026-12-09
 const titel = (id: number, name: string, episodes?: number): Title =>
   ({ id, franchiseId: id, titleEn: name, titleDe: name, format: 'TV', jpYear: 1996, ...(episodes ? { episodes } : {}) }) as unknown as Title
 /* Conan: ein Titel ohne Folgenzahl; „Serie Zwei“ ebenso; „Lange Serie“ hat 300 Folgen (mehr als M); „Kurze Serie“ 12 (weniger als M). */
-const KATALOG = [titel(900235, 'Detektiv Conan'), titel(900236, 'Serie Zwei'), titel(900237, 'Lange Serie', 300), titel(900238, 'Kurze Serie', 12), titel(900239, 'Doppelgänger'), titel(900240, 'Doppelgänger')]
+const KATALOG = [titel(900235, 'Detektiv Conan'), titel(900236, 'Serie Zwei'), titel(900237, 'Lange Serie', 300), titel(900238, 'Kurze Serie', 12), titel(900239, 'Doppelgänger'), titel(900240, 'Doppelgänger'), { ...titel(900241, 'Schwesterserie'), franchiseId: 900241 }, { ...titel(900242, 'Schwesterserie'), franchiseId: 900241, jpYear: 2005 }]
 
 const lauf = (proposals: Vorschlag[], vorhanden: Release[] = []) => {
   const verluste = leereVerluste()
@@ -112,7 +112,9 @@ function offeneFaelle(): void {
   const mitZahl = { zusatz: 'Episode 36 bis 51', folgen: 51 }
   const mehrdeutig = lauf([artikel(URL_A, [eintragFuer({}, 'Doppelgänger'), eintragFuer({ zusatz: 'Episode 1 bis 10' }, 'Doppelgänger'), eintragFuer(mitZahl, 'Serie Zwei'), eintragFuer(mitZahl, 'Lange Serie')])])
   pruefe('Mehrdeutig: kein Termin für zwei gleichnamige Titel, keiner für Bereich mit Folgenzahl', mehrdeutig.releases.length === 0, mehrdeutig.releases.map((r) => r.name))
-  pruefe('Mehrdeutig: beide Doppelgänger-Zeilen bleiben offen („ohneTeil“), die Zeilen mit Folgenzahl sind kein Bereichs-Vorschlag', mehrdeutig.verluste.ohneTeil.length === 2 && mehrdeutig.sammelV.filter((v) => v.folgenBereich).length === 2, [mehrdeutig.verluste.ohneTeil.length, mehrdeutig.sammelV.length])
+  pruefe('Mehrdeutig: beide Doppelgänger-Zeilen bleiben offen (verschiedene Reihen: „mehrdeutig“, nicht mehr „ohneTeil“ durch den ersten der Liste), die Zeilen mit Folgenzahl sind kein Bereichs-Vorschlag', mehrdeutig.verluste.mehrdeutig.length === 2 && mehrdeutig.verluste.ohneTeil.length === 0 && mehrdeutig.sammelV.filter((v) => v.folgenBereich).length === 2, [mehrdeutig.verluste.mehrdeutig.length, mehrdeutig.verluste.ohneTeil.length, mehrdeutig.sammelV.length])
+  const eineReihe = lauf([artikel(URL_A, [eintragFuer({}, 'Schwesterserie'), eintragFuer({ zusatz: 'Episode 1 bis 10' }, 'Schwesterserie')])])
+  pruefe('Eine Reihe: zwei Titel gleichen Namens in einer Reihe sind nicht mehrdeutig, die Zuordnung zum ältesten ist unsicher gekennzeichnet', eineReihe.verluste.mehrdeutig.length === 0 && eineReihe.releases.every((r) => !r.herkunft || r.herkunft.includes('Unsicher')), [eineReihe.verluste.mehrdeutig.length, eineReihe.releases.map((r) => r.herkunft)])
 }
 
 /** Ein Handtermin von Crunchyroll, Stapel „im Angebot ab“, ab Folge `von` mit `anzahl` Folgen. */

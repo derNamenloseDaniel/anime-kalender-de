@@ -164,6 +164,17 @@ versuch('Ankündigungen aus der Anime2You-Auswertung', () => {
   pruefe(ankuendigungsAnlaesse([v({ unsicher: 'nur vermutet' })], katalog).length === 0, 'unsicher gekennzeichnet: kein Anlass')
   pruefe(ankuendigungsAnlaesse([v({ plattform: 'disc' })], katalog).length === 0, 'Disc ist nicht an die Synchro-Aussage gebunden: kein Anlass')
   pruefe(ankuendigungsAnlaesse([v({ plattform: null })], katalog).length === 0, 'ohne Anbieter: kein Anlass')
+  /* Prüfer PR 6780: nur Arten, die deutschen Ton ankündigen; ein Abgang oder eine Pause mit Synchro im Zitat ist keine Ankündigung. */
+  for (const art of ['abgang', 'pause', 'rhythmus', 'aktion', 'kino', 'disc']) {
+    pruefe(ankuendigungsAnlaesse([v({ art })], katalog).length === 0, `Art ${art}: kein Anlass`)
+  }
+  pruefe(ankuendigungsAnlaesse([v({ art: 'ankuendigung' })], katalog).length === 1, 'Art ankuendigung: Anlass')
+  pruefe(ankuendigungsAnlaesse([v({ art: 'sprachfassung' })], katalog).length === 1, 'Art sprachfassung: Anlass')
+  pruefe(ankuendigungsAnlaesse([v({ warnungen: ['Datum widerspricht dem Artikeltitel'] })], katalog).length === 0, 'Warnung am Vorschlag: kein Anlass')
+  pruefe(
+    ankuendigungsAnlaesse([v({ warnungen: ['plattform „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen'] })], katalog).length === 1,
+    'Warnung „steht nur im Artikeltext“ allein: Anlass (Bindung prüft plattformGebunden)',
+  )
 })
 
 versuch('Bausteine einzeln', () => {
@@ -185,6 +196,8 @@ versuch('Anlässe aus den Dateien', () => {
     zitat: 'Ab sofort: »Banana Fish« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)',
     sprache: 'deutsch+omu',
     plattform: 'netflix',
+    art: 'start',
+    warnungen: [],
     unsicher: null,
     artikel: 'Netflix: GROTESQQQUE und mehr',
     quelle: 'https://www.anime2you.de/news/1083454/netflix-grotesqqque-und-mehr/',

@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-14T05:03:40.073Z",
+  "scrapedAt": "2026-12-14T11:01:43.677Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 37,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 53,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 6,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -22,6 +22,42 @@
         {
           "iso": "2026-12-14",
           "context": "he Angebote zu Isekai-, Fantasy- und Comedy-Anime – allerdings nur am 14. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 22 Produkte zu S"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Erste »Snowball Earth«-Staffel erscheint als Blu-ray-Komplettbox",
+      "articleUrl": "https://www.anime2you.de/news/1082896/snowball-earth-staffel-1-blu-ray-komplettbox/",
+      "publishedAt": "2026-12-14",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "n. Release im März 2027 »Snowball Earth« erscheint voraussichtlich am 25. März 2027 als Komplettbox auf Blu-ray, die alle 13 Episoden der er"
+        },
+        {
+          "month": "2027-03",
+          "context": "n Jahr auf Blu-ray in den Handel bringt. Wir fassen zusammen. Release im März 2027 »Snowball Earth« erscheint voraussichtlich am 25. März 20"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »A Delinquent’s Guide to Libraries« + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1085186/start-von-a-delinquents-guide-to-libraries/",
+      "publishedAt": "2026-12-14",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "« (jap.: »Zeikin de Katta Hon«) wurde heute verkündet, dass die Serie ab April 2027 im japanischen Fernsehen ausgestrahlt wird. Einen ersten"
         }
       ],
       "dub": "unklar",

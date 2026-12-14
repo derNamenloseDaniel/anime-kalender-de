@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict'
 import { main, meldeLiegt } from './liegegut.mjs'
-import { QUEUE_MIN, warteschlangeMeldung } from './liegegut-warteschlange.mjs'
+import { PHANTOM_MIN, QUEUE_MIN, warteschlangeMeldung } from './liegegut-warteschlange.mjs'
 
 const JETZT = Date.parse('2026-11-27T13:00:00Z')
 const vor = (min) => new Date(JETZT - min * 60000).toISOString()
@@ -26,6 +26,10 @@ assert.notEqual(warteschlangeMeldung(ghMit([lauf('PR-Prüfer', 'PR-Prüfer #1 x'
 assert.equal(warteschlangeMeldung(ghMit([lauf('PR-Prüfer', 'PR-Prüfer #1 x', 29)]), JETZT), null, 'unter 30 min keine Zeile')
 assert.equal(warteschlangeMeldung(ghMit([lauf('Deploy', 'Deploy', 120)]), JETZT), null, 'andere Workflows zählen nicht')
 assert.equal(warteschlangeMeldung(ghMit([]), JETZT), null)
+assert.equal(PHANTOM_MIN, 1440)
+assert.equal(warteschlangeMeldung(ghMit([lauf('PR-Prüfer — Neustart bei Nachtrag', 'Phantom 6206', PHANTOM_MIN)]), JETZT), null, 'ab 24 h Phantom, keine Zeile')
+assert.match(warteschlangeMeldung(ghMit([lauf('PR-Prüfer', 'PR-Prüfer #1 x', PHANTOM_MIN - 1)]), JETZT), /\(1439 min\)/, 'knapp unter 24 h zählt noch')
+assert.match(warteschlangeMeldung(ghMit([lauf('PR-Prüfer', 'Phantom', 10000), lauf('PR-Prüfer', 'echt', 40)]), JETZT), /^WARTESCHLANGE: echt \(40 min\) stehen/, 'Phantom neben echtem Stau: nur der echte')
 const viele = Array.from({ length: 7 }, (_, i) => lauf('PR-Prüfer', `PR-Prüfer #${i} x`, 40 + i))
 assert.match(warteschlangeMeldung(ghMit(viele), JETZT), /^WARTESCHLANGE: .*\(46 min\), .* und 2 weitere stehen auf queued/, 'ab dem sechsten nur gezählt, älteste zuerst')
 assert.equal((warteschlangeMeldung(ghMit(viele), JETZT).match(/ min\)/g) ?? []).length, 5, 'nur die fünf ältesten werden genannt')
@@ -49,4 +53,4 @@ assert.throws(() => warteschlangeMeldung(() => 'kein json', JETZT))
   meldeLiegt(ghMit([]), git, (t) => still.push(t), JETZT)
   assert.ok(!still.some((t) => t.startsWith('WARTESCHLANGE')), 'ohne lange Läufe keine Zeile')
 }
-console.log('liegegut-warteschlange.test: Schwelle, Filter, Sortierung, Kürzung, Müll, Verdrahtung in meldeLiegt und main grün')
+console.log('liegegut-warteschlange.test: Schwelle, Phantomgrenze, Filter, Sortierung, Kürzung, Müll, Verdrahtung in meldeLiegt und main grün')

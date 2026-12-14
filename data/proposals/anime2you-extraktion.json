@@ -3518,6 +3518,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1084448": {
+      "am": "2026-12-14",
+      "vorschlaege": 1
+    },
     "1084449": {
       "am": "2026-12-12",
       "vorschlaege": 0,
@@ -3601,10 +3605,19 @@
       "am": "2026-12-13",
       "vorschlaege": 7
     },
+    "1084949": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1084957": {
       "am": "2026-12-14",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1084979": {
+      "am": "2026-12-14",
+      "vorschlaege": 2
     },
     "1085015": {
       "am": "2026-12-14",
@@ -3618,6 +3631,16 @@
       "am": "2026-12-14",
       "vorschlaege": 0,
       "grund": "nur japanische Ausstrahlung, keine deutsche Fassung"
+    },
+    "1085191": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "grund": "nur Abrufzahlen, kein Deutschland-Bezug"
+    },
+    "1085405": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "grund": "japanische Anime-Ankündigung, kein deutscher Dub"
     }
   },
   "vorschlaege": [

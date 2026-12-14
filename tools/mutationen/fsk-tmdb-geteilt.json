@@ -6,12 +6,12 @@
  },
  {
   "name": "pipeline/bau/11-wege-abschluss.ts:75 Aufruf im Abschluss entfernt",
-  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "  uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig, releases })\n", "ersetze": "", "zeile": 75 }],
+  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "  uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig, releases })\n", "ersetze": "", "zeile": 76 }],
   "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
  },
  {
   "name": "pipeline/bau/11-wege-abschluss.ts:75 releases nicht weitergereicht",
-  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig, releases })", "ersetze": "uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig })", "zeile": 75 }],
+  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig, releases })", "ersetze": "uebernehmeFskAusGeteiltemFilm({ titles, tmdbMehrdeutig })", "zeile": 76 }],
   "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
  },
  {

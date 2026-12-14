@@ -42980,3 +42980,38 @@
   dub: false
   checkedAt: '2026-12-13'
   note: "Tonspuren: 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0BX1M7K82: alle 24 Folgen geprüft, Abos: Prime, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.28dcdb64-3efe-403e-af16-eb617948d933"
+
+# --- Wege zu geschätzten Terminen, 2026-12-14 (Mängel 14175, 20806, 21087, 169754; Quelle Anime2You, Adressen aus JustWatch bzw. Joyn-Seite) ---
+
+- anilistId: 14175
+  title: "Hanasaku Iroha the Movie ~ HOME SWEET HOME ~"
+  platform: primevideo
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.00e37ad7-6950-46d2-9a65-0b493cf3d26c
+  dub: true
+  checkedAt: '2026-12-14'
+  note: "Anime2You 08.12.2026 (anime2you.de/news/1082461/aniverse-blood-c-und-mehr/): „»Hanasaku Iroha: Home Sweet Home« Laufzeit: 67 Minuten Sprache: Deutsch Stream: aniverse“; Adresse siehe data/verweise-von-hand.yaml, Amazon-Seite selbst nicht abgerufen. Die deutsche Fassung ist zusätzlich durch die Erstausgabe (Anime House, 03.02.2022) belegt."
+- anilistId: 20806
+  title: "Cross Ange: Rondo of Angel and Dragon"
+  platform: primevideo
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.b9619842-326d-424d-9ae8-71621c28bfed
+  dub: true
+  checkedAt: '2026-12-14'
+  note: "Anime2You 10.12.2026 (anime2you.de/news/1083341/aniverse-irregular-magic-high-school-und-mehr/): „»Cross Ange: Rondo of Angel and Dragon« Sprache: Deutsch, Japanisch (UT)“, Aussage des Artikels für den Aniverse-Kanal bei Prime; Adresse siehe data/verweise-von-hand.yaml, Amazon-Seite selbst nicht abgerufen."
+- anilistId: 21087
+  title: "One Punch Man"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-d00ee2ba-ca47-49d8-a543-d88c44c15bbb
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 12
+      dub: true
+  checkedAt: '2026-12-14'
+  note: "Anime2You 25.11.2026 (anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/): die ersten beiden Staffeln, „insgesamt 24 Episoden ab sofort sowohl mit deutscher Synchronisation als auch im Originalton mit Untertiteln“, Steckbrief „Sprache: Deutsch, Japanisch (UT)“. Dieselbe Disney+-Adresse führt Staffel 1 und 2 (Staffel 2 hängt als 97668 mit gemessenem deutschem Ton daran); disneyplus.com ist für Abrufe gesperrt (robots), Seite nicht gelesen."
+- anilistId: 169754
+  title: "Detektiv Conan: Das 1-Million-Dollar-Pentagramm"
+  platform: joyn
+  url: https://www.joyn.de/filme/detektiv-conan-film-27-das-1-million-dollar-pentagram
+  dub: true
+  checkedAt: '2026-12-14'
+  note: "Anime2You 05.12.2026 (anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/): der 27. Film „steht ab sofort wieder kostenlos auf Deutsch zum Streamen bereit“, Steckbrief „Sprache: Deutsch“. Joyn-Seite am 14.12.2026 gelesen: „kostenlos streamen“, 106 Min., ab 12 (Titel „Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram“); die Seite selbst nennt keine Sprache, das Urteil stammt aus Anime2You und der deutschen Free-TV-Ausstrahlung auf ProSieben MAXX am 04.12.2026."

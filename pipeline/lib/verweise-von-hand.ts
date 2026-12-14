@@ -23,6 +23,13 @@ function leseVerweiseVonHand(): VerweisVonHand[] {
   return Array.isArray(roh) ? (roh as VerweisVonHand[]) : []
 }
 
+/** `<anilistId>|<platform>` jedes Handverweises (`data/verweise-von-hand.yaml`): Diese Wege füllt keine automatische Runde mit einer Adresse (N-385). */
+export function handVerweisSchluessel(): Set<string> {
+  const s = new Set<string>()
+  for (const e of leseVerweiseVonHand()) if (e.anilistId && e.platform && e.url) s.add(`${e.anilistId}|${e.platform}`)
+  return s
+}
+
 /** Adresskern → `belegtAm` der von Hand bestätigten Wege, ohne den Bestand anzufassen (für die Wache). */
 export function ladeVonHandBelegtAm(): Map<string, string> {
   const belegtAm = new Map<string, string>()

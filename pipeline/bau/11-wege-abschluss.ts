@@ -11,6 +11,7 @@ import { ergaenzeWegeAusJustwatch } from './11-2-justwatch.ts'
 import { ergaenzeWegeNachBegrenzung, titelMitStream } from './11-2-5-wege-nach-begrenzung.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ergaenzeWegeAusTerminen, ueberholteNeins } from './11-7-wege-aus-terminen.ts'
+import { ergaenzeWegAdressenAusAudio } from './11-2-8-weg-adresse-aus-jw.ts'
 import { vermerkeGeteilteAdressen } from './geteilte-adressen.ts'
 import { kennzeichneFreenetLautSchwester } from './11-8-schwester-shop.ts'
 import { verwirfKapitelShopWege } from './11-9-kapitel-shop.ts'
@@ -97,9 +98,8 @@ export function schliesseWegeAb({
 
   /* Zuletzt: Wer einen sicheren Termin bei einem Anbieter hat, aber noch keinen Weg dorthin, bekommt einen. Ohne Tonurteil, außer ein Handbeleg gilt: dann dessen Urteil, bei „nicht verfügbar“ kein Weg. */
   ergaenzeWegeAusTerminen({ titles, releases, istTot, verweiseEntfernt, belegFuer, nein: ueberholteNeins(alleChecks, releases, todayIso()) })
-
+  ergaenzeWegAdressenAusAudio({ titles, tmdbMehrdeutig, istTot }) /* nach den Wegen aus Terminen: Deren leere Adressen füllt JustWatch (N-385) */
   kennzeichneFreenetLautSchwester(titles)
-
   entferneBezugswegeTrotzNein(titles, alleChecks)
 
   fuehrePrimeGleicheGtiZusammen(titles.values(), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))

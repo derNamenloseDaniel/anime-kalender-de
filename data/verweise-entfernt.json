@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-13T23:11:16.939Z",
+  "stand": "2026-12-14T04:17:02.213Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -1726,7 +1726,7 @@
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
       "geprueftAm": "2026-11-02",
       "entferntAm": "2026-12-14",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 958,

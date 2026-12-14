@@ -13,6 +13,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
+| aniverse | 1 | 0 | 0.0 % | Flagge |
 | crunchyroll | 6 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
 | primevideo | 133 | 0 | 0.0 % | Flagge |
@@ -22,7 +23,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (799)
+### Kandidaten für neue Wege (798)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -263,7 +264,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Terror in Tokio (20661) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.59cfb2b8-d360-4a1e-a5aa-6fe11b12c051 | ja |
 | Lupin III.: Daisuke Jigens Grabstein (20978) | Crunchyroll | crunchyroll:GD9UVWE45 | ja |
 | Lupin III.: Daisuke Jigens Grabstein (20978) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f783e7fb-3d94-40aa-88fb-2009fc9bfe2c | ja |
-| Wolf Girl & Black Prince (20701) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8197fa46-35b0-457d-a1db-fe7f0a9ffbc8 | ja |
 | Strike Witches: Operation Victory Arrow (20650) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.de665b73-d5cd-4eb1-8c80-9a1eb06cd54e | ja |
 | Attack on Titan: Teil 1 - Feuerroter Pfeil und Bogen (20691) | Crunchyroll | crunchyroll:GWDU8PDVE | nein |
 | Attack on Titan - Movie Teil 2: Flügel der Freiheit (20692) | Crunchyroll | crunchyroll:G9DUED3N2 | nein |

@@ -447,4 +447,4 @@
   kanal: Crunchyroll
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b
   belegtAm: '2026-11-16'
-  beleg: 'JustWatch-Abruf vom 16.11.2026 (data/justwatch-audio.json, jwId ts279925): Staffel 2 mit 6 Folgen, Anbieter „Crunchyroll Amazon Channel“ (Flatrate) führt diese gti, Audio de/en/es/fr/hi/ja/pt; die gti der Staffel 1 (fb11c80b) ist eine andere. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'
+  beleg: 'JustWatch-Abruf vom 16.11.2026 (data/justwatch-audio.json, jwId ts279925): Staffel 2 (Eintrag "152677", geprueftAm 16.11.: 6 Folgen; jüngere Zählung im Eintrag "128712", 23.11., gleiche jwId und gti: 7 Folgen), Anbieter „Crunchyroll Amazon Channel“ (Flatrate) führt diese gti, Audio de/en/es/fr/hi/ja/pt; die gti der Staffel 1 (fb11c80b) ist eine andere. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'

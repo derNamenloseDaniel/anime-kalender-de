@@ -115,8 +115,8 @@ assert.match(ansicht('empfehlung-reise', ''), /Neu – diese Ansicht/)
 // --- Bildbeleg „Verpasst?: Heute“ (11.12.2026): Favoriten aus den echten Terminen des eingefrorenen Tages.
 {
   const ev = (titleId: number, date: string, time: string) => ({ id: `${titleId}${date}`, releaseSlug: `r${titleId}`, titleId, date, time, platform: 'tv', releaseType: 'weekly', episode: 1, name: `T${titleId}` }) as never
-  const gewaehlt = waehleVerpasstFavoriten([ev(1, '2026-10-11', '01:55'), ev(2, '2026-10-09', '17:10'), ev(3, '2026-10-12', '17:10')], '2026-10-11', '20:00')
-  assert.deepEqual([...gewaehlt].sort(), [1, 2], 'ein Titel mit Termin heute, einer mit früherem; Zukunft fehlt')
+  const gewaehlt = waehleVerpasstFavoriten([ev(1, '2026-10-11', '01:55'), ev(2, '2026-10-09', '17:10'), ev(3, '2026-10-12', '17:10'), ev(4, '2026-10-10', '22:00')], '2026-10-11', '20:00')
+  assert.deepEqual([...gewaehlt].sort(), [1, 2, 4], 'je ein Titel mit Termin heute, gestern und früher; Zukunft fehlt')
 }
 
 console.log('buehne-entwurf-render.test: ok')

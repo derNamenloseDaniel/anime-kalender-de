@@ -37,8 +37,9 @@ const events = [
   t(900105, '2026-12-07', 'crunchyroll', { episode: 1, time: '19:00' }),
   t(900106, '2026-12-01', 'disneyplus', { releaseType: 'movie' }),
   t(900107, '2025-11-28', 'crunchyroll', { episode: 2 }),
+  t(900108, '2026-12-06', 'crunchyroll', { episode: 1, time: '23:30' }),
 ]
-const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr')]
+const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr'), titel(900108, 'Von Gestern')]
 const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
 
 function zeige(favoriten: number[]): string {
@@ -46,7 +47,7 @@ function zeige(favoriten: number[]): string {
 }
 
 {
-  const html = zeige([900101, 900102, 900103, 900104, 900105, 900106])
+  const html = zeige([900101, 900102, 900103, 900104, 900105, 900106, 900108])
   const reihenfolge = ['Verpasst?', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Im Fernsehen und im Handel', 'Im Fernsehen']
   let ab = 0
   for (const text of reihenfolge) {
@@ -60,19 +61,28 @@ function zeige(favoriten: number[]): string {
   assert.ok(html.includes('Film · am 01.12.') && !html.includes('Folge 1 · am 01.12.'), 'Film im Stream heißt Film, nicht Folge 1')
   assert.ok(html.includes('Folge 2 · am 03.12.') && html.includes('TOGGO plus'), 'Fernsehen mit Sender')
   assert.ok(!html.includes('Heute Abend'), 'heute 19:00 ist um 18:00 noch nicht erschienen')
-  assert.equal((html.match(/als gesehen eintragen/g) ?? []).length, 5, 'je Eintrag ein Knopf „Gesehen“')
-  /* Goldener Rand nur für „Zwei Termine“ (Folge 8 heute 17:30, jetzt 18:00); „Ein Neuer“ (05.12. ohne Uhrzeit) liegt über 24 h zurück. */
+  assert.equal((html.match(/als gesehen eintragen/g) ?? []).length, 6, 'je Eintrag ein Knopf „Gesehen“')
+  /* Kalendertag statt 24-h-Fenster (14.12.2026; jetzt 07.12. 18:00): „Zwei Termine“ (heute 17:30) trägt „Heute“, „Von Gestern“ (06.12. 23:30, über 18 h her) „Gestern“,
+     „Ein Neuer“ (05.12.) bekommt nichts. */
   const karten = html.split('<li').slice(1)
   const karte = (name: string) => karten.find((k) => k.includes(name)) ?? ''
-  assert.ok(karte('Zwei Termine').startsWith(' data-frisch="1"'), `frisch: Kennzeichen am Eintrag: ${karte('Zwei Termine').slice(0, 200)}`)
-  assert.ok(karte('Zwei Termine').includes('border-ak-favorit-rand ring-1 ring-ak-favorit-rand'), 'frisch: goldener Rand und Ring')
-  assert.ok(karte('Zwei Termine').includes('<span class="sr-only">Neu in den letzten 24 Stunden:</span>'), 'frisch: Vorlesetext')
-  assert.equal(karten.filter((k) => k.includes('data-frisch')).length, 1, 'nur eine Karte ist frisch')
-  /* Reiter „Heute“ (11.12.2026): nur „Zwei Termine“, dessen jüngster Termin heute ist; „Ein Neuer“ (05.12.) bekommt keinen. */
-  assert.ok(karte('Zwei Termine').includes('>Heute</span>'), 'Karte mit heutigem jüngstem Termin: Reiter „Heute“')
-  assert.equal(html.split('>Heute</span>').length - 1, 1, 'genau ein Reiter')
-  assert.ok(!karte('Ein Neuer').includes('>Heute<'), 'früher als heute: kein Reiter')
-  assert.ok(!karte('Ein Neuer').includes('favorit-rand') && !karte('Ein Neuer').includes('sr-only'), 'nicht frisch: kein Goldrand, kein Vorlesetext')
+  const heuteKarte = karte('Zwei Termine')
+  const gesternKarte = karte('Von Gestern')
+  const alteKarte = karte('Ein Neuer')
+  assert.ok(heuteKarte.startsWith(' data-tag="heute"'), `heute: Kennzeichen am Eintrag: ${heuteKarte.slice(0, 200)}`)
+  assert.ok(heuteKarte.includes('border-ak-verpasst-heute ring-2 ring-ak-verpasst-heute'), 'heute: kräftiger Rand und Ring 2 px')
+  assert.ok(heuteKarte.includes('bg-ak-verpasst-heute text-ak-auf-verpasst-heute') && heuteKarte.includes('>Heute</span>'), 'heute: gefüllter Reiter „Heute“')
+  assert.ok(gesternKarte.startsWith(' data-tag="gestern"'), `gestern: Kennzeichen am Eintrag: ${gesternKarte.slice(0, 200)}`)
+  assert.ok(gesternKarte.includes('border-ak-verpasst-gestern') && !gesternKarte.includes('ring-'), 'gestern: zurückgenommener Rand ohne Ring')
+  assert.ok(gesternKarte.includes('text-ak-verpasst-gestern-text') && gesternKarte.includes('>Gestern</span>'), 'gestern: umrandeter Reiter „Gestern“')
+  assert.ok(!gesternKarte.includes('>Heute<') && !heuteKarte.includes('>Gestern<'), 'jede Karte nur ihren eigenen Reiter')
+  assert.ok(heuteKarte.includes('<span class="sr-only">Kürzlich verpasst:</span>') && gesternKarte.includes('<span class="sr-only">Kürzlich verpasst:</span>'), 'Vorlesetext ohne Stundenangabe')
+  assert.ok(!html.includes('24 Stunden'), 'kein 24-h-Fenster mehr im Text')
+  assert.equal(karten.filter((k) => k.includes('data-tag')).length, 2, 'nur diese zwei Karten tragen einen Tag')
+  assert.equal(html.split('>Heute</span>').length - 1, 1, 'genau ein Reiter „Heute“')
+  assert.equal(html.split('>Gestern</span>').length - 1, 1, 'genau ein Reiter „Gestern“')
+  assert.ok(!alteKarte.includes('data-tag') && !alteKarte.includes('verpasst-heute') && !alteKarte.includes('verpasst-gestern') && !alteKarte.includes('sr-only'), 'vorgestern: kein Rand, kein Reiter, kein Vorlesetext')
+  assert.ok(html.includes('pt-3'), 'Platz für die Reiter oberhalb der Liste')
 }
 {
   speicher.set('gesehenBis', JSON.stringify({ 900101: 1, 900102: 8, 900103: 1, 900104: 2 }))

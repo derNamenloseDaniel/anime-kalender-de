@@ -4,7 +4,7 @@ import type { Dataset } from '../../lib/data.ts'
 import { coverBild } from '../../lib/cover.ts'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
-import type { VerpasstEintrag } from '../../lib/verpasst.ts'
+import type { VerpasstEintrag, VerpasstTag } from '../../lib/verpasst.ts'
 
 /** „05.12.“ im laufenden Jahr, sonst „05.12.2025“. */
 function tagText(iso: string, jahr: string): string {
@@ -27,18 +27,29 @@ export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): stri
   return folgen ? `${folgen} · ${wann}` : wann
 }
 
+const RAND = {
+  heute: 'border-ak-verpasst-heute ring-2 ring-ak-verpasst-heute',
+  gestern: 'border-ak-verpasst-gestern',
+  keiner: 'border-ak-rand hover:border-ak-leise',
+}
+
+const REITER = {
+  heute: 'border-ak-verpasst-heute bg-ak-verpasst-heute text-ak-auf-verpasst-heute',
+  gestern: 'border-ak-verpasst-gestern bg-ak-flaeche text-ak-verpasst-gestern-text',
+}
+
 const folgenText = ([von, bis]: [number, number], t: Translate): string =>
   von === bis ? t('verpasst.folge', { n: von }) : t('verpasst.folgen', { von, bis })
 
 /**
  * Eine Zeile der Liste: öffnet den Titel; daneben „Gesehen“, das „gesehen bis“ auf den Stand von heute setzt.
- * `frisch` (Daniel, 07.12.2026): in den letzten 24 Stunden verpasst, goldener Rand plus Ring (nicht nur Farbe) und Vorlesetext.
+ * `tag` (Daniel, 14.12.2026): jüngster verpasster Termin heute oder gestern (Berliner Kalendertag). Heute: kräftiger Rand, Ring 2 px, gefüllter Reiter;
+ * gestern: zurückgenommener Rand 1 px, umrandeter Reiter. Das Wort im Reiter und der Vorlesetext tragen die Bedeutung, nicht nur die Farbe.
  */
-export function VerpasstKarte({ e, frisch, heute, data, jahr, oeffne, gesehen }: {
+export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
   e: VerpasstEintrag
-  frisch: boolean
-  /** Jüngster verpasster Termin ist heute: Reiter „Heute“ auf dem oberen Rand. */
-  heute: boolean
+  /** Reiter „Heute“ oder „Gestern“ auf dem oberen Rand; fehlt, wenn der jüngste verpasste Termin älter ist. */
+  tag?: VerpasstTag
   data: Dataset
   jahr: string
   oeffne: (id: number) => void
@@ -50,16 +61,16 @@ export function VerpasstKarte({ e, frisch, heute, data, jahr, oeffne, gesehen }:
   const cover = titel?.coverImage
   return (
     <li
-      data-frisch={frisch ? '1' : undefined}
-      className={`relative flex items-stretch gap-1 rounded-xl border bg-ak-flaeche transition ${frisch ? 'border-ak-favorit-rand ring-1 ring-ak-favorit-rand' : 'border-ak-rand hover:border-ak-leise'}`}
+      data-tag={tag}
+      className={`relative flex items-stretch gap-1 rounded-xl border bg-ak-flaeche transition ${RAND[tag ?? 'keiner']}`}
     >
-      {heute && (
-        <span data-reiter className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[60%] rounded-full border border-ak-favorit-rand bg-ak-flaeche px-2 text-[11px] font-bold leading-4 text-ak-favorit-text">
-          {t('verpasst.heute')}
+      {tag && (
+        <span data-reiter={tag} className={`pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[60%] rounded-full border px-2 text-[11px] font-bold leading-4 ${REITER[tag]}`}>
+          {t(tag === 'heute' ? 'verpasst.heute' : 'verpasst.gestern')}
         </span>
       )}
       <button type="button" onClick={() => oeffne(e.titelId)} className="flex min-w-0 flex-1 cursor-pointer gap-2.5 p-2 text-left">
-        {frisch && <span className="sr-only">{t('verpasst.frisch')}</span>}
+        {tag && <span className="sr-only">{t('verpasst.frisch')}</span>}
         {cover ? (
           <img {...coverBild(cover, 60)} alt="" width={60} height={85} loading="lazy" decoding="async" className="h-[85px] w-[60px] shrink-0 rounded-md object-cover" />
         ) : (

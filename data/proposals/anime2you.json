@@ -1,15 +1,32 @@
 {
-  "scrapedAt": "2026-12-13T23:01:35.076Z",
+  "scrapedAt": "2026-12-14T00:01:31.948Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 4,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 19,
+    "schon in einem Rubrik-Feed gelesen": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Isekai- und Fantasy-Anime im AKIBA PASS SHOP reduziert",
+      "articleUrl": "https://www.anime2you.de/news/1084792/akiba-pass-isekai-fantasy-rabattaktion/",
+      "publishedAt": "2026-12-14",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-14",
+          "context": "he Angebote zu Isekai-, Fantasy- und Comedy-Anime – allerdings nur am 14. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 22 Produkte zu S"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1084481/sword-art-online-akiba-pass-aktion/",

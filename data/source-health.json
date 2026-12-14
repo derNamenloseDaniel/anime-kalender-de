@@ -6,8 +6,8 @@
     "lastError": "Kalender leer, Archiv kennt 60 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 319, vostf 26"
   },
   "anime2you": {
-    "lastOk": "2026-12-14T04:17:19.735Z",
-    "lastRun": "2026-12-14T04:17:19.735Z",
+    "lastOk": "2026-12-14T05:03:26.773Z",
+    "lastRun": "2026-12-14T05:03:26.773Z",
     "lastCount": 88
   },
   "anisearch": {
@@ -36,9 +36,9 @@
     "lastCount": 8876
   },
   "youtube-check": {
-    "lastOk": "2026-12-07T05:02:03.523Z",
-    "lastRun": "2026-12-07T05:02:03.523Z",
-    "lastCount": 1
+    "lastOk": "2026-12-14T05:02:43.416Z",
+    "lastRun": "2026-12-14T05:02:43.416Z",
+    "lastCount": 2
   },
   "anilist-voices": {
     "lastOk": "2026-12-07T05:09:22.860Z",
@@ -73,9 +73,10 @@
     "lastCount": 2
   },
   "cinestar": {
-    "lastOk": "2026-11-23T05:02:15.435Z",
-    "lastRun": "2026-12-07T05:01:48.957Z",
-    "lastCount": 0
+    "lastOk": "2026-12-14T05:02:21.039Z",
+    "lastRun": "2026-12-14T05:02:21.039Z",
+    "lastCount": 0,
+    "leerSeit": "2026-12-14T05:02:21.039Z"
   },
   "tmdb-folgen": {
     "lastOk": "2026-12-07T05:03:35.391Z",
@@ -134,8 +135,8 @@
     "lastCount": 3
   },
   "wikidata-titel": {
-    "lastOk": "2026-12-07T05:01:49.962Z",
-    "lastRun": "2026-12-07T05:01:49.962Z",
+    "lastOk": "2026-12-14T05:02:22.370Z",
+    "lastRun": "2026-12-14T05:02:22.370Z",
     "lastCount": 2
   },
   "tv-programm": {
@@ -160,14 +161,14 @@
     "lastCount": 10
   },
   "kinoheld": {
-    "lastOk": "2026-12-07T05:01:55.687Z",
-    "lastRun": "2026-12-07T05:01:55.687Z",
+    "lastOk": "2026-12-14T05:02:24.506Z",
+    "lastRun": "2026-12-14T05:02:24.506Z",
     "lastCount": 0
   },
   "wikidata-imdb": {
-    "lastOk": "2026-12-07T05:01:55.104Z",
-    "lastRun": "2026-12-07T05:01:55.104Z",
-    "lastCount": 5384
+    "lastOk": "2026-12-14T05:02:23.690Z",
+    "lastRun": "2026-12-14T05:02:23.690Z",
+    "lastCount": 5399
   },
   "rtlplus-folgen": {
     "lastOk": "2026-12-07T05:09:41.893Z",

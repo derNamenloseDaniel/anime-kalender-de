@@ -1,6 +1,6 @@
 # Netflix: was kein Automat beantworten kann
 
-Stand 2026-12-07 · **3 Titel**.
+Stand 2026-12-14 · **5 Titel**.
 
 Netflix gibt seine Tonspuren nur an einen laufenden Player heraus — fünfmal gemessen,
 fünfmal bestätigt. Es gibt keinen Abruf, der das hier abnehmen könnte.
@@ -26,3 +26,5 @@ Erzeugt von `npm run data:netflix-rest`, nicht von Hand pflegen.
 | 1 | Sonic X: The Metarex Saga | 26 | 2005 | [öffnen](https://www.netflix.com/title/81172267) |
 | 2 | Titipo Titipo 2 | 26 | 2019 | [öffnen](https://www.netflix.com/title/81099976) |
 | 3 | My Hero Academia: Vigilantes Staffel 2 | 13 | 2026 | [öffnen](https://www.netflix.com/title/82036361) |
+| 4 | Tougen Anki: Nikko Kegon Falls Arc | 12 | 2026 | [öffnen](https://www.netflix.com/title/81969861) |
+| 5 | JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE | 12 | 2027 | [öffnen](https://www.netflix.com/title/82116553) |

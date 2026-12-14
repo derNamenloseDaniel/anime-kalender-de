@@ -714,3 +714,12 @@
   sources:
     - https://www.anime2you.de/news/483667/prosieben-maxx-filme-juni-2021/
     - https://de.wikipedia.org/wiki/Haikyu!!
+
+# Sonic X Season 2 (Folgen 53–78; Abruf 14.12.2026, N-391): de.wikipedia „Sonic X“, Abschnitt Veröffentlichung: „Deutschland diese Episoden vom 6. November 2005 bis zum 26. März 2006 ausstrahlte“;
+# die Seite nennt für diese Folgen keinen Sender, deshalb ohne publisher. Die Fassung ist die amerikanische Vertonung (4Kids), die Deutschland übernahm; Datum = Beginn der deutschen Ausstrahlung.
+# Aussage zur deutschen Fassung der Staffel, nicht zu einem Anbieter (Netflix führt laut Seite nur die ersten beiden Staffeln).
+- anilistId: 129610
+  title: 'Sonic X Season 2'
+  von: '2005-11-06'
+  sources:
+    - https://de.wikipedia.org/wiki/Sonic_X

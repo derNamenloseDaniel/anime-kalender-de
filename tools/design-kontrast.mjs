@@ -53,6 +53,13 @@ export const PAARE = [
   ['flaeche', 'leise', 4.5],
   ['favorit-text', 'flaeche', 4.5],
   ['finale-text', 'flaeche', 4.5],
+  /* Verpasst „Heute“ und „Gestern“ (14.12.2026): Rand gegen Fläche und Grund, Text im Reiter. */
+  ['verpasst-heute', 'flaeche', 3],
+  ['verpasst-heute', 'grund', 3],
+  ['auf-verpasst-heute', 'verpasst-heute', 4.5],
+  ['verpasst-gestern', 'flaeche', 3],
+  ['verpasst-gestern', 'grund', 3],
+  ['verpasst-gestern-text', 'flaeche', 4.5],
   ['finale', 'flaeche', 3],
   ['finale', 'grund', 3],
   ['favorit-rand', 'grund', 3],

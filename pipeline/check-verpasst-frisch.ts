@@ -1,11 +1,13 @@
 /**
- * „Verpasst?“ (Daniel, 07.12.2026): goldener Rand für in den letzten 24 Stunden Verpasstes (`frischVerpasst`) und Neuzeichnen,
- * sobald ein Termin eines Favoriten erscheint (`naechsterWechsel`, Timer-Kern `zeitpunktTakt`). Feste Zeitpunkte, keine echte Uhr.
+ * „Verpasst?“ (Daniel, 07.12.2026; 14.12.2026 nach Kalendertag statt 24-h-Fenster): Reiter „Heute“ und „Gestern“ nach Berliner Tag
+ * (`verpasstTag`) und Neuzeichnen, sobald ein Termin eines Favoriten erscheint oder der Berliner Tag wechselt (`naechsterWechsel`, Timer-Kern
+ * `zeitpunktTakt`). Feste Zeitpunkte, keine echte Uhr.
  */
 import assert from 'node:assert/strict'
 import type { ReleaseEvent } from '../shared/types.ts'
 import type { Uhr } from '../web/src/lib/aktualisierung.ts'
-import { FRISCH_MS, frischVerpasst, naechsterWechsel, ordneVerpasst, verpasstHeute, type VerpasstEintrag } from '../web/src/lib/verpasst.ts'
+import { toIsoDate } from '../shared/time.ts'
+import { naechsterWechsel, ordneVerpasst, verpasstTag, type VerpasstEintrag } from '../web/src/lib/verpasst.ts'
 import { wartezeitBis, zeitpunktTakt } from '../web/src/lib/zeitpunkt-takt.ts'
 
 const ms = (iso: string) => new Date(iso).getTime()
@@ -14,73 +16,66 @@ const folge = (titleId: number, date: string, time?: string): ReleaseEvent =>
   ({ id: `f${++n}`, releaseSlug: `r${titleId}`, titleId, date, time, platform: 'crunchyroll', releaseType: 'weekly', episode: n, name: `Titel ${titleId}` }) as ReleaseEvent
 const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einmal', tage, wo: [], allesGesehen: 1 }) as VerpasstEintrag
 
-assert.equal(FRISCH_MS, 86_400_000, '24 Stunden')
-
-/* frischVerpasst: höchstens 24 h, Berliner Zeit, ohne Uhrzeit ab Tagesbeginn. */
+/* verpasstTag: nach Berliner Kalendertag des jüngsten Termins, keine 24-h-Grenze. */
 {
-  const e = eintrag(folge(900200, '2026-12-06', '18:00')) // 17:00 UTC
-  assert.equal(frischVerpasst(e, ms('2026-12-06T17:00:00Z')), true, 'gerade erschienen')
-  assert.equal(frischVerpasst(e, ms('2026-12-07T17:00:00Z')), true, 'genau 24 h')
-  assert.equal(frischVerpasst(e, ms('2026-12-07T17:00:00.001Z')), false, '24 h und 1 ms')
-  assert.equal(frischVerpasst(e, ms('2026-12-07T17:01:00Z')), false, '24 h und 1 min')
-  assert.equal(frischVerpasst(e, ms('2026-12-07T16:59:00Z')), true, '23 h 59 min')
+  const tag = (e: VerpasstEintrag, heute: string) => verpasstTag(e, heute)
+  assert.equal(tag(eintrag(folge(900200, '2026-12-11', '17:00')), '2026-12-11'), 'heute', 'heute')
+  assert.equal(tag(eintrag(folge(900201, '2026-12-11')), '2026-12-11'), 'heute', 'heute ohne Uhrzeit')
+  assert.equal(tag(eintrag(folge(900202, '2026-12-10', '23:30')), '2026-12-11'), 'gestern', 'gestern, auch knapp vor Mitternacht')
+  assert.equal(tag(eintrag(folge(900203, '2026-12-10', '00:10')), '2026-12-11'), 'gestern', 'gestern, auch über 24 h her')
+  assert.equal(tag(eintrag(folge(900204, '2026-12-09', '23:59')), '2026-12-11'), undefined, 'vorgestern: kein Rand')
+  assert.equal(tag(eintrag(folge(900205, '2025-12-10')), '2026-12-11'), undefined, 'ein Jahr her')
+  assert.equal(tag(eintrag(folge(900206, '2026-12-09'), folge(900206, '2026-12-11')), '2026-12-11'), 'heute', 'mehrere Termine: der jüngste zählt')
+  assert.equal(tag(eintrag(folge(900207, '2026-12-11'), folge(900207, '2026-12-12')), '2026-12-11'), undefined, 'der jüngste liegt in der Zukunft: kein Tag')
+  assert.equal(tag(eintrag(folge(900208, '2026-12-10'), folge(900208, '2026-12-08')), '2026-12-11'), undefined, 'der letzte in `tage` zählt (ältester Tag zuerst)')
+  assert.equal(tag(eintrag(folge(900209, '2026-12-31')), '2027-01-01'), 'gestern', 'Jahreswechsel')
+  assert.equal(tag(eintrag(folge(900209, '2026-02-28')), '2026-03-01'), 'gestern', 'Monatswechsel')
 }
 {
-  const e = eintrag(folge(900201, '2026-12-06')) // Tagesbeginn Berlin = 05.12. 23:00 UTC
-  assert.equal(frischVerpasst(e, ms('2026-12-06T23:00:00Z')), true, 'ohne Uhrzeit: 24 h ab 00:00 Berlin')
-  assert.equal(frischVerpasst(e, ms('2026-12-06T23:00:00.001Z')), false, 'ohne Uhrzeit: knapp darüber (07.12. 00:00 Berlin)')
-  assert.equal(frischVerpasst(e, ms('2026-12-06T22:30:00Z')), true, 'ohne Uhrzeit: 06.12. 23:30 Berlin, noch derselbe Tag')
-}
-{
-  const e = eintrag(folge(900202, '2026-12-06', '23:30')) // 22:30 UTC
-  assert.equal(frischVerpasst(e, ms('2026-12-06T23:30:00Z')), true, 'über Mitternacht: 07.12. 00:30 Berlin')
-  assert.equal(frischVerpasst(e, ms('2026-12-07T22:30:00Z')), true, 'über Mitternacht: 07.12. 23:30 Berlin, genau 24 h')
-  assert.equal(frischVerpasst(e, ms('2026-12-07T22:31:00Z')), false, 'über Mitternacht: 07.12. 23:31 Berlin')
-}
-{
-  const sommer = eintrag(folge(900203, '2026-07-01', '18:00')) // Sommerzeit: 16:00 UTC
-  assert.equal(frischVerpasst(sommer, ms('2026-07-02T16:00:00Z')), true, 'Sommerzeit: genau 24 h')
-  assert.equal(frischVerpasst(sommer, ms('2026-07-02T16:00:00.001Z')), false, 'Sommerzeit: knapp darüber')
-  const umstellung = eintrag(folge(900204, '2026-10-24', '12:00')) // 10:00 UTC; am 25.10. endet die Sommerzeit
-  assert.equal(frischVerpasst(umstellung, ms('2026-10-25T10:00:00Z')), true, 'Zeitumstellung: 24 echte Stunden (25.10. 11:00 Berlin)')
-  assert.equal(frischVerpasst(umstellung, ms('2026-10-25T10:00:00.001Z')), false, 'Zeitumstellung: knapp darüber')
-}
-{
-  /* Maßgeblich ist der neueste verpasste Termin, nicht der älteste. */
-  const e = eintrag(folge(900205, '2026-11-30', '18:00'), folge(900205, '2026-12-07', '17:30'))
-  assert.equal(frischVerpasst(e, ms('2026-12-07T17:00:00Z')), true, 'mehrere Termine: der neueste zählt')
-  const alt = eintrag(folge(900206, '2026-12-07', '09:00'), folge(900206, '2026-11-30', '18:00'))
-  assert.equal(frischVerpasst(alt, ms('2026-12-07T17:00:00Z')), false, 'der letzte in `tage`, nicht der kleinste Zeitpunkt')
+  /* Grenze 23:59 / 00:00 Berlin mit dem Berliner Tag aus `toIsoDate` (dasselbe wie `todayIso`, nur mit festem Zeitpunkt): Winter (UTC+1) und Sommer (UTC+2). */
+  const e = eintrag(folge(900210, '2026-12-10', '23:30'))
+  const tagUm = (iso: string) => toIsoDate(new Date(iso))
+  assert.equal(verpasstTag(e, tagUm('2026-12-10T22:59:00Z')), 'heute', '23:59 Berlin: noch heute')
+  assert.equal(verpasstTag(e, tagUm('2026-12-10T23:00:00Z')), 'gestern', '00:00 Berlin: gestern')
+  const sommer = eintrag(folge(900211, '2026-07-01', '23:30'))
+  assert.equal(verpasstTag(sommer, tagUm('2026-07-01T21:59:00Z')), 'heute', 'Sommer 23:59 Berlin: noch heute')
+  assert.equal(verpasstTag(sommer, tagUm('2026-07-01T22:00:00Z')), 'gestern', 'Sommer 00:00 Berlin: gestern')
 }
 {
   /* Über den echten Weg `ordneVerpasst`: dessen `tage.at(-1)` ist der neueste Tag. */
-  const [e] = ordneVerpasst([folge(900207, '2026-11-30'), folge(900207, '2026-12-07', '17:30')], new Set([900207]), {}, '2026-12-07', '18:00')
-  assert.equal(frischVerpasst(e!, ms('2026-12-07T17:00:00Z')), true, 'ordneVerpasst + frischVerpasst')
+  const [e] = ordneVerpasst([folge(900212, '2026-11-30'), folge(900212, '2026-12-07', '17:30')], new Set([900212]), {}, '2026-12-07', '18:00')
+  assert.equal(verpasstTag(e!, '2026-12-07'), 'heute', 'ordneVerpasst + verpasstTag')
 }
 
-/* naechsterWechsel: nächstes Erscheinen eines Favoriten oder Ablauf eines goldenen Rands. */
+/* naechsterWechsel: nächstes Erscheinen eines Favoriten oder der nächste Berliner Tagesbeginn, solange eine Karte heute oder gestern trägt. */
 {
   const HEUTE = '2026-12-07'
   const JETZT = '18:00'
-  const JETZT_MS = ms('2026-12-07T17:00:00Z')
-  const fav = new Set([900210, 900211])
-  const wechsel = (termine: ReleaseEvent[], eintraege: VerpasstEintrag[] = [], favoriten = fav) => naechsterWechsel(termine, favoriten, eintraege, HEUTE, JETZT, JETZT_MS)
+  const fav = new Set([900220, 900221])
+  const wechsel = (termine: ReleaseEvent[], eintraege: VerpasstEintrag[] = [], favoriten = fav) => naechsterWechsel(termine, favoriten, eintraege, HEUTE, JETZT)
+  const MITTERNACHT = ms('2026-12-07T23:00:00Z') // 08.12. 00:00 Berlin
 
   assert.equal(wechsel([]), undefined, 'nichts steht an')
-  assert.equal(wechsel([folge(900210, HEUTE, '17:00'), folge(900210, HEUTE, '18:00')]), undefined, 'schon erschienen (auch genau jetzt) zählt nicht')
-  assert.equal(wechsel([folge(900210, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'heute 19:00 Berlin')
-  assert.equal(wechsel([folge(900210, HEUTE, '18:01')]), ms('2026-12-07T17:01:00Z'), 'eine Minute später')
-  assert.equal(wechsel([folge(900299, HEUTE, '18:30'), folge(900210, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'kein Favorit: übergangen')
-  assert.equal(wechsel([folge(900210, '2026-12-09', '08:00'), folge(900211, '2026-12-08', '20:00'), folge(900210, '2026-12-08', '10:00')]), ms('2026-12-08T09:00:00Z'), 'frühester gewinnt, egal in welcher Reihenfolge')
-  assert.equal(wechsel([folge(900210, '2026-12-08', '00:30'), folge(900211, '2026-12-08')]), ms('2026-12-07T23:00:00Z'), 'Tageswechsel: ohne Uhrzeit ab 00:00 Berlin, vor 00:30')
-  assert.equal(wechsel([folge(900210, '2026-12-08'), folge(900211, HEUTE, '23:30')]), ms('2026-12-07T22:30:00Z'), 'heute 23:30 vor morgen ohne Uhrzeit')
+  assert.equal(wechsel([folge(900220, HEUTE, '17:00'), folge(900220, HEUTE, '18:00')]), undefined, 'schon erschienen (auch genau jetzt) zählt nicht')
+  assert.equal(wechsel([folge(900220, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'heute 19:00 Berlin')
+  assert.equal(wechsel([folge(900220, HEUTE, '18:01')]), ms('2026-12-07T17:01:00Z'), 'eine Minute später')
+  assert.equal(wechsel([folge(900299, HEUTE, '18:30'), folge(900220, HEUTE, '19:00')]), ms('2026-12-07T18:00:00Z'), 'kein Favorit: übergangen')
+  assert.equal(wechsel([folge(900220, '2026-12-09', '08:00'), folge(900221, '2026-12-08', '20:00'), folge(900220, '2026-12-08', '10:00')]), ms('2026-12-08T09:00:00Z'), 'frühester gewinnt, egal in welcher Reihenfolge')
+  assert.equal(wechsel([folge(900220, '2026-12-08', '00:30'), folge(900221, '2026-12-08')]), MITTERNACHT, 'Tageswechsel: ohne Uhrzeit ab 00:00 Berlin, vor 00:30')
+  assert.equal(wechsel([folge(900220, '2026-12-08'), folge(900221, HEUTE, '23:30')]), ms('2026-12-07T22:30:00Z'), 'heute 23:30 vor morgen ohne Uhrzeit')
 
-  const frisch = eintrag(folge(900210, '2026-12-06', '23:30')) // 22:30 UTC, Rand bis 07.12. 22:30 UTC; gestern, also ohne Reiter „Heute“
-  const ablauf = ms('2026-12-07T22:30:00Z') + 1
-  assert.equal(wechsel([], [frisch]), ablauf, 'goldener Rand läuft ab: 1 ms nach 24 h')
-  assert.equal(wechsel([folge(900211, '2026-12-07', '23:00')], [frisch]), ms('2026-12-07T22:00:00Z'), 'Erscheinen vor dem Ablauf')
-  assert.equal(wechsel([folge(900211, '2026-12-08', '00:00')], [frisch]), ablauf, 'Ablauf vor dem Erscheinen')
-  assert.equal(wechsel([], [eintrag(folge(900210, '2026-12-06', '17:00'))]), undefined, 'nicht mehr frisch: kein Ablauf mehr')
+  const heuteKarte = eintrag(folge(900220, HEUTE, '17:30'))
+  const gesternKarte = eintrag(folge(900220, '2026-12-06', '23:30'))
+  const alteKarte = eintrag(folge(900220, '2026-12-05', '12:00'))
+  assert.equal(wechsel([], [heuteKarte]), MITTERNACHT, 'Karte „Heute“: Neuzeichnen zum Berliner Tagesbeginn')
+  assert.equal(wechsel([], [gesternKarte]), MITTERNACHT, 'Karte „Gestern“: ebenso (sie fällt dann heraus)')
+  assert.equal(wechsel([], [alteKarte]), undefined, 'vorgestern: nichts steht an, kein Ablauf nach 24 h mehr')
+  assert.equal(wechsel([], [alteKarte, heuteKarte]), MITTERNACHT, 'eine Karte mit Tag genügt')
+  assert.equal(wechsel([folge(900221, HEUTE, '23:00')], [heuteKarte]), ms('2026-12-07T22:00:00Z'), 'Erscheinen vor dem Tageswechsel')
+  assert.equal(wechsel([folge(900221, '2026-12-08', '00:30')], [heuteKarte]), MITTERNACHT, 'Tageswechsel vor dem Erscheinen')
+  assert.equal(naechsterWechsel([], new Set<number>(), [heuteKarte], '2026-12-07', '18:00'), MITTERNACHT, 'ohne Favoriten-Termine: Tageswechsel')
+  /* Sommerzeit: Tagesbeginn Berlin = 22:00 UTC. */
+  assert.equal(naechsterWechsel([], new Set<number>(), [eintrag(folge(900222, '2026-07-01', '18:00'))], '2026-07-01', '19:00'), ms('2026-07-01T22:00:00Z'), 'Sommerzeit: Mitternacht Berlin = 22:00 UTC')
 }
 
 /* wartezeitBis: kurz nach dem Ziel, nie negativ, nie über der Grenze von setTimeout. */
@@ -186,19 +181,6 @@ function welt(hidden = false) {
   assert.deepEqual([...w.timer.values()].map((t) => t.ms), [ziel - 2_147_483_647 + 1000], 'nachgeplant auf den Rest')
   w.feuere()
   assert.equal(ticks, 1, 'am Ziel: gezeichnet')
-}
-
-/* verpasstHeute (11.12.2026): zählt nur der jüngste Termin, verglichen mit dem Berliner Tag. */
-{
-  assert.equal(verpasstHeute(eintrag(folge(900300, '2026-12-11', '17:00')), '2026-12-11'), true, 'heute: Reiter')
-  assert.equal(verpasstHeute(eintrag(folge(900301, '2026-12-10', '23:30')), '2026-12-11'), false, 'gestern: kein Reiter')
-  assert.equal(verpasstHeute(eintrag(folge(900302, '2026-12-09'), folge(900302, '2026-12-11')), '2026-12-11'), true, 'mehrere Termine, jüngster heute: Reiter')
-  assert.equal(verpasstHeute(eintrag(folge(900303, '2026-12-11'), folge(900303, '2026-12-12')), '2026-12-11'), false, 'nur der jüngste zählt')
-  /* Der Reiter endet um Mitternacht Berlin (Prüfer 11.12.2026): Termin 17:00, Frisch-Ende erst 12.12. 17:00, der Wechsel kommt vorher. */
-  const spaet = eintrag(folge(900304, '2026-12-11', '17:00'))
-  const mitternacht = ms('2026-12-11T23:00:00Z') // 12.12. 00:00 Berlin
-  assert.equal(naechsterWechsel([], new Set<number>(), [spaet], '2026-12-11', '20:00', ms('2026-12-11T19:00:00Z')), mitternacht, 'Reiter heute: Wechsel zum Tagesbeginn')
-  assert.equal(naechsterWechsel([], new Set<number>(), [spaet], '2026-12-12', '00:00', mitternacht + 1), ms('2026-12-12T16:00:00Z') + 1, 'nach Mitternacht: kein Reiter mehr, nur noch das Frisch-Ende')
 }
 
 console.log('check-verpasst-frisch: ok')

@@ -24,6 +24,12 @@ import { AUSNAHME_LABEL } from './zug-tor.mjs'
 export const PFLICHT_CHECK = 'PR-Prüfkette'
 /** Steht hier, nicht im Läufer: `liegegut-nachpruefung` liest es, und der Läufer lädt über `pr-nachrechnen` → `zug.mjs` → `liegegut` sich sonst selbst (Exit 13). */
 export const NACHPRUEFUNG_LABEL = 'nachpruefung-offen'
+/** Ordner mit Nutzerwirkung (Daniel 14.12.2026, Antwort F-a): nur ein gemergter Stufe-2-PR, der hier Dateien ändert, bekommt `nachpruefung-offen`. */
+export const NUTZERWIRKUNG_ORDNER = ['data/', 'web/', 'shared/', 'worker/', 'extension/']
+/** Ändert der PR (Pfade samt Umbenennungs-Ursprüngen) eine Datei mit Nutzerwirkung? Nur tools/, docs/, pipeline/, .claude/ usw. allein: nein. */
+export function brauchtNachpruefung(pfade) {
+  return pfade.some((p) => NUTZERWIRKUNG_ORDNER.some((o) => p.startsWith(o)))
+}
 /** Kennzeichen eigener Merges: der Merger mergt mit Daniels PAT, `mergedBy` verrät ihn nicht (Bilanz 05.12.2026, PR 6030). */
 export const MERGER_LABEL = 'nacht-merger'
 const WORKFLOW_ORDNER = '.github/workflows/'

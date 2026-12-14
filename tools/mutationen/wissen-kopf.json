@@ -1,0 +1,13 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:31 Codezaun wird nicht erkannt", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "imZaun = !imZaun", "ersetze": "imZaun = imZaun" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:38 Backticks bleiben im Titel", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": ".replace(/`/g, '')", "ersetze": "" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:39 Kürzung um eins zu lang", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "TITEL_MAX - 1", "ersetze": "TITEL_MAX" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:50 altes Verzeichnis bleibt eine Zeile stehen", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "zeilen.slice(e + 2)", "ersetze": "zeilen.slice(e + 1)" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:56 Einfügestelle direkt auf der Leerzeile", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "leer + 1", "ersetze": "leer" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:59 Blocklänge um eins zu kurz", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "koepfe.length + 3", "ersetze": "koepfe.length + 2" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:60 Überschrift an der Einfügestelle wird nicht verschoben", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "i >= stelle", "ersetze": "i > stelle" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:69 Kurzlage in Zeile 10 gilt als zu spät", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "k >= KURZLAGE_BIS", "ersetze": "k >= KURZLAGE_BIS - 1" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:69 Kurzlage in Zeile 11 gilt als rechtzeitig", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "k >= KURZLAGE_BIS", "ersetze": "k > KURZLAGE_BIS" }], "tests": ["node tools/wissen-kopf.test.mjs"] },
+  { "name": "wissen-kopf.mjs:72 veraltetes Verzeichnis wird nicht gemeldet", "aenderungen": [{ "datei": "tools/wissen-kopf.mjs", "suche": "else if (neu !== text)", "ersetze": "else if (false)" }], "tests": ["node tools/wissen-kopf.test.mjs"] }
+]

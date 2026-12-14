@@ -1121,3 +1121,4 @@ pipeline/check-folgenbereich-meldung.ts
 pipeline/check-netflix-fremde-genutzt.ts
 pipeline/check-folge-heute-einheitlich.ts
 pipeline/check-prime-uebersicht.ts
+tools/wissen-kopf.mjs

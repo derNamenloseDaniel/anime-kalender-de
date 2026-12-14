@@ -46,3 +46,28 @@ export function folgenBeimAnbieter(adresse: string | undefined, dub: DubEintrag[
   const alle = [ausDub, ausKatalog].filter((n): n is number => n != null)
   return alle.length ? Math.max(...alle) : null
 }
+
+/** Ein Vermerk, wie `termine-pruefen.ts` ihn führt (nur die Felder, die hier zählen). */
+export interface VermerkMitZahl {
+  slug: string
+  folgenVerfuegbar?: number | null
+  erschienenAm?: string | null
+  gestrichen?: boolean
+}
+
+/**
+ * Führt die Zahl bei **offenen** Vermerken nach (nicht erschienen, nicht gestrichen). Nur eine bekannte, andere Zahl überschreibt;
+ * `null` (keine frische Quelle) lässt den Wert stehen. Gibt die Zahl der geänderten Vermerke zurück.
+ */
+export function folgenNachfuehren(vermerke: VermerkMitZahl[], zahlJeSlug: (slug: string) => number | null): number {
+  let geaendert = 0
+  for (const v of vermerke) {
+    if (v.erschienenAm || v.gestrichen) continue
+    const jetzt = zahlJeSlug(v.slug)
+    if (jetzt != null && jetzt !== v.folgenVerfuegbar) {
+      v.folgenVerfuegbar = jetzt
+      geaendert++
+    }
+  }
+  return geaendert
+}

@@ -48,7 +48,7 @@ import type { NeueFolge } from './lib/cr-neu-wache.ts'
 import type { Title } from '../shared/types.ts'
 import { BELEGE_DATEI, belegeAnhaengen, type WocheBelege } from './lib/woche-beleg.ts'
 import { neuerVermerk } from './lib/vermerk-neu.ts'
-import { folgenBeimAnbieter as folgenAmAnbieter, type DubEintrag } from './lib/folgen-beim-anbieter.ts'
+import { folgenBeimAnbieter as folgenAmAnbieter, folgenNachfuehren, type DubEintrag } from './lib/folgen-beim-anbieter.ts'
 import type { WocheBelegVermerk } from '../shared/woche-beleg-typ.ts'
 
 /*
@@ -409,6 +409,9 @@ const titel = readJson<Array<{ id: number; titleDe?: string; titleEn?: string; t
   [],
 )
 const titelJeId = new Map(titel.map((t) => [t.id, t]))
+/* Ein offener Vermerk bekommt die frischere Zahl nachgetragen (Psyren F7 trug 2 statt 6, 14.12.2026); ohne frische Quelle bleibt der Wert stehen. */
+const folgenNachgefuehrt = folgenNachfuehren(verpasst, folgenBeimAnbieter)
+if (folgenNachgefuehrt) log(`${folgenNachgefuehrt} Vermerk(e): Zahl „Folgen verfügbar“ aus frischerer Quelle nachgeführt`)
 let hinweiseNeu = 0
 for (const v of verpasst) {
   if (v.erschienenAm || v.gestrichen) continue
@@ -417,9 +420,6 @@ for (const v of verpasst) {
     if (gelesen && gelesen > v.erwartetAm && (!v.geprueftAm || gelesen > v.geprueftAm)) v.geprueftAm = gelesen
   }
   if (a2y.scrapedAt && a2y.scrapedAt > v.erwartetAm) v.newsGeprueftAm = a2y.scrapedAt
-  /* Ein offener Vermerk bekommt die frischere Zahl nachgetragen (Psyren F7 trug 2 statt 6, 14.12.2026); ohne frische Quelle bleibt der Wert stehen. */
-  const folgenJetzt = folgenBeimAnbieter(v.slug)
-  if (folgenJetzt != null && folgenJetzt !== v.folgenVerfuegbar) v.folgenVerfuegbar = folgenJetzt
   const t = titelJeId.get(v.titleId)
   hinweiseNeu += hinweiseAnhaengen(v, a2y.proposals ?? [], [v.name, t?.titleDe, t?.titleEn, t?.titleRomaji], JETZT)
 }

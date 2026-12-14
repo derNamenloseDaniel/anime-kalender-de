@@ -6,7 +6,7 @@
  *
  * Aufruf: npx tsx pipeline/check-folgen-beim-anbieter.ts
  */
-import { folgenBeimAnbieter, type DubEintrag, type KatalogFolge } from './lib/folgen-beim-anbieter.ts'
+import { folgenBeimAnbieter, folgenNachfuehren, type DubEintrag, type KatalogFolge } from './lib/folgen-beim-anbieter.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -38,6 +38,23 @@ pruefe('Katalog einer anderen Serie zählt nicht', folgenBeimAnbieter(ADRESSE, [
 pruefe('nicht deutsche Katalogfolgen zählen nicht', folgenBeimAnbieter(ADRESSE, [], [{ serieId: ID, guid: 'GE1JAJP', nummer: 5 }], JETZT) === null)
 pruefe('Katalogfolge ohne Nummer ergibt kein NaN', folgenBeimAnbieter(ADRESSE, [], [{ serieId: ID, guid: 'GE1DEDE', nummer: null }], JETZT) === null)
 pruefe('ohne Adresse: null', folgenBeimAnbieter(undefined, [frisch], katalog(6), JETZT) === null)
+
+/* Grenze: genau 14 Tage alt gilt noch, 15 nicht (JETZT = 14.12., Grenze = 30.11.). */
+pruefe('Dub-Eintrag genau 14 Tage alt: gilt', folgenBeimAnbieter(ADRESSE, [dub(ADRESSE, '2026-11-30', 6)], [], JETZT) === 6)
+pruefe('Dub-Eintrag 15 Tage alt ohne Katalog: null', folgenBeimAnbieter(ADRESSE, [dub(ADRESSE, '2026-11-29', 6)], [], JETZT) === null)
+
+/* Nachführen offener Vermerke (die Verdrahtung aus termine-pruefen.ts). */
+const zahl = (s: string) => (s === 'a' ? 6 : s === 'b' ? null : 3)
+const vm = (slug: string, folgenVerfuegbar: number | null, extra: object = {}) => ({ slug, folgenVerfuegbar, ...extra })
+const offen = [vm('a', 2), vm('b', 2), vm('c', 3), vm('a', 2, { erschienenAm: '2026-12-10T00:00:00Z' }), vm('a', 2, { gestrichen: true }), vm('a', null)]
+const geaendert = folgenNachfuehren(offen, zahl)
+pruefe('Nachführen: offener Vermerk 2 → 6', offen[0]!.folgenVerfuegbar === 6)
+pruefe('Nachführen: null überschreibt nicht (bleibt 2)', offen[1]!.folgenVerfuegbar === 2)
+pruefe('Nachführen: gleiche Zahl bleibt', offen[2]!.folgenVerfuegbar === 3)
+pruefe('Nachführen: erschienener Vermerk bleibt unberührt', offen[3]!.folgenVerfuegbar === 2)
+pruefe('Nachführen: gestrichener Vermerk bleibt unberührt', offen[4]!.folgenVerfuegbar === 2)
+pruefe('Nachführen: unbekannte Zahl (null) wird gefüllt', offen[5]!.folgenVerfuegbar === 6)
+pruefe('Nachführen: zählt genau die geänderten (2)', geaendert === 2, geaendert)
 
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(fehler ? 1 : 0)

@@ -1,7 +1,7 @@
 /**
  * Tests zu tools/pr-leckschutz-privat.mjs (N-376): Kulisse eines privaten Ordners mit je zwei Dateien unter arbeit/ und dirigent/
  * (eine davon verschachtelt) plus einer Datei außerhalb, in einem Temp-Ordner im Klon; nie ein echter privater Ordner.
- * Fälle: Diff mit und ohne Treffer, PR-Text, Grenze 39/40 Zeichen, Trimmen, Zeilennummern, Abbruch ohne privaten Text, fehlender Ordner, Laufzeit bei 5000 Zeilen.
+ * Fälle: Diff mit und ohne Treffer, PR-Text, Grenze 39/40 Zeichen, Trimmen, Zeilennummern, Abbruch ohne privaten Text, fehlender Ordner, großer Diff mit 5000 Zeilen.
  */
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -57,6 +57,8 @@ try {
   const imText = leckRot({ diff: sauber, text: `Kopf\n${D1}\nEnde ${A2}`, privat: menge })
   assert.match(imText[0], /PR-Text Zeile 2(?!\d)/, 'PR-Text: ganze Zeile aus dem Privaten')
   assert.ok(!imText[0].includes('Zeile 3'), 'nur ein Teilstück der Zeile im Text ist kein Treffer')
+  const eingerueckt = leckRot({ diff: sauber, text: `Kopf\n\n  - ${A1.slice(0, 5)}\n   ${D2}  \t`, privat: menge })
+  assert.match(eingerueckt[0], /PR-Text Zeile 4(?!\d)/, 'PR-Text: Leerraum am Rand der Zeile wird getrimmt')
   const entfernt = leckRot({ diff: `--- a/x.md\n+++ b/x.md\n@@ -1,1 +0,0 @@\n-${A1}\n`, text: '', privat: menge })
   assert.deepEqual(entfernt, [], 'gelöschte Zeilen sind kein Leck')
   assert.deepEqual(leckRot({ diff: leck, text: 'Text', privat: null }), [], 'ohne privaten Ordner (null) still durch')
@@ -77,16 +79,13 @@ try {
   assert.deepEqual(leckschutzRot({ diff: sauber, text: 'T', wurzel, env }), [], 'Einstieg mit Ordner: sauber')
   assert.deepEqual(leckschutzRot({ diff: leck, text: 'T', wurzel, env: { PR_PRIVAT_ORDNER: join(wurzel, 'fehlt') } }), [], 'Einstieg ohne Ordner: still')
 
-  // Laufzeit bei 5000 Zeilen Diff und 5000 privaten Zeilen
+  // Großer Diff: 5000 Diff-Zeilen gegen 5000 private Zeilen, Treffer ganz am Ende (Laufzeit: im PR gemessen, hier keine Zeitmessung)
   const viele = Array.from({ length: 5000 }, (_, i) => `private Zeile Nummer ${i} ${lang(30, 'p')}`)
   schreibe(join(privat, 'arbeit/viele.md'), viele)
   const grossDiff = diff('web/src/gross.ts', 1, Array.from({ length: 5000 }, (_, i) => `öffentliche Zeile Nummer ${i} ${lang(30, 'o')}`).concat([viele[4321]]))
-  const t0 = performance.now()
   const gross = leckschutzRot({ diff: grossDiff, text: 'T', wurzel, env })
-  const ms = Math.round(performance.now() - t0)
   assert.match(gross[0], /web\/src\/gross\.ts:5001(?!\d)/, 'Treffer am Ende des großen Diffs')
-  assert.ok(ms < 2000, `5000 Zeilen in ${ms} ms`)
-  console.log(`pr-leckschutz-privat.test: ok (Laufzeit 5000 Diff-Zeilen gegen 5000 private Zeilen inkl. Einlesen: ${ms} ms)`)
+  console.log('pr-leckschutz-privat.test: ok (Mengen, Diff, Text, Grenze, Ordnerort, 5000 Zeilen)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

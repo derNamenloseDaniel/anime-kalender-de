@@ -6,6 +6,8 @@ diesen einen Punkt braucht (Optionen und Empfehlung bzw. Klickanleitung, nie ein
 beantwortet sie asynchron; ist er gerade da, frage ich zusätzlich direkt im Chat (14.10.2026); bis dahin arbeite ich mit der Empfehlung weiter, wo das umkehrbar ist,
 sonst an anderem. Fragen nur, wenn die Antwort sinnvoll „nein“ lauten könnte. Eine Antwort, die bei mehreren Optionen keine nennt, ist keine Entscheidung: zurückfragen, nicht deuten (F157, 26.11.2026).
 
+**Anleitung erst nach Probe (E165, 14.12.2026):** Knöpfe und Befehle vorher im aktuellen Zustand per API oder Doku prüfen, sonst Vorbehalt dazu.
+
 **Aufbau jeder neuen Jetzt-Datei (Daniel, 06.12.2026: „warum steht im .md kein permanent bereich“):** Die Datei beginnt mit `*Stand: …*` und hat diese Abschnitte in dieser Reihenfolge:
 - `## Deine Aufgabe`: nennt die Kurzantwort wörtlich in „…“ und die Kurzantwort für die Dauerlösung, z. B. „E150 ja“ und „E150 ja - permanent lösen“ (Daniel, 06.12.2026: „inkl der kurzantwort für die permanente Lösung“), je in eigener Zeile `Kurzantwort „E150 ja“:` bzw. `Kurzantwort mit Dauerlösung „E150 ja - permanent lösen“:`, Text darunter (Daniel, 07.12.2026; `stand-waechter.js` prüft alles).
 - `## Worum es geht`

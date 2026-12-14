@@ -1797,3 +1797,71 @@
       url: https://en.wikipedia.org/wiki/Tayo_the_Little_Bus
     - name: TMDB
       url: https://www.themoviedb.org/tv/45039-tayo-the-little-bus/season/5
+
+# --- Runde 14.12.2026 (Auftrag N-388): nur Titel, deren zwei Quellfamilien in dieser Sitzung gelesen wurden (AniList-API, Wikipedia raw); `node tools/handlung-ueberschneidung.mjs` je Eintrag ---
+
+- id: 204650 # Tougen Anki: Nikko Kegon Falls Arc (2026, TV, 12 Folgen)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Zweite Staffel der Anime-Serie „Tougen Anki“ (2026) nach dem Manga von Yura Urushibara. Shiki und die anderen Schüler der Rasetsu-Akademie haben in Kyoto und Nerima gekämpft und sind daran gewachsen. Dann wendet sich Yaoroshi von der Akademie ab und zieht zu einer Oni-Truppe, deren Ziel es ist, sämtliche Momotarō zu vernichten. Weil auch Menschen ohne Kampfauftrag zu den Opfern zählen, folgt Shiki ihm und will ihn heimholen. Der Weg führt nach Nikko: Oberhalb der Kegon-Wasserfälle unterhalten die Momotarō eine Anlage, in der grausame Versuche stattfinden. Action-Fantasy um Oni und ihre Jäger.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/204650
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Tougen_Anki
+
+- id: 199112 # There’s No Freaking Way I’ll Be Your Lover! Unless… ~Next Shine~ (Episoden 13-17, 2026, TV; Kinofassung 2025)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fortsetzung der gleichnamigen Anime-Serie, Untertitel „Next Shine“. Der Film startete im November 2025 in Japans Kinos und wurde später in fünf Teilen im Fernsehen gezeigt, hier als Folgen 13 bis 17. Renako Amaori hat sich zur Oberschülerin neu erfunden und gehört zur beliebtesten Clique, bis ihr gleich zwei Mitschülerinnen ihre Liebe gestehen: der „Prinz“ Mai Oduka und der „Engel“ Ajisai Sena. Um die Antwort aufzuschieben, hilft sie ihrer Freundin Kaho bei einem Cosplay-Auftritt, spürt dabei aber, wie sehr sie Kahos Leidenschaft berührt, und fragt sich, was sie selbst eigentlich will. Romantische Komödie um Mädchenliebe.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/199112
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/There%27s_No_Freaking_Way_I%27ll_be_Your_Lover!_Unless...
+
+- id: 215520 # Die kleinen Angler (1952, Film, ~14 min, Schwarzweiß)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Chinesischer Schwarzweiß-Kurzfilm des Shanghaier Animationsstudios von 1952, rund 14 Minuten lang. Die Kätzchen-Geschwister Miaomiao und Mimi sind grundverschieden: Die eine ist fleißig und folgsam, der andere faul und verspielt. Am Fluss angeln sie mit ihrer Mutter. Miaomiao sitzt aufmerksam neben ihr, Mimi läuft dagegen Schmetterlingen und Libellen hinterher. Zu Hause hat er als Einziger keinen Fisch zu essen, und die beiden lernen, dass zum Angeln Aufmerksamkeit gehört.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/215520
+    - name: Wikipedia (ZH)
+      url: https://zh.wikipedia.org/wiki/%E5%B0%8F%E7%8C%AB%E9%92%93%E9%B1%BC
+
+- id: 17657 # Kater Tom und die fliegenden Zaubernüsse (Film, 1992 fertiggestellt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Der Film aus Japan wurde erst 2015, nach einer Geldsammlung im Internet, regulär in Kinos gezeigt und kam dann auf Blu-ray heraus; abgeschlossen war er schon 1992, doch damals fehlte das Geld für einen breiten Start. Die Vorlage sind Kinderbücher von Masumi Iino, bebildert von Yumiko Imai, und alle Figuren sind Tiere mit menschlichen Zügen. Ein Geist der Erde bittet den kleinen Kater Tom und seine Freunde um Beistand. Mit Flügelnüssen, die jeden Gegenstand zum Flugzeug machen, brechen sie auf, um die Erde zu retten.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/17657
+    - name: Wikipedia (JA)
+      url: https://ja.wikipedia.org/wiki/%E3%81%A1%E3%81%B3%E3%81%AD%E3%81%93%E3%83%88%E3%83%A0%E3%81%AE%E5%A4%A7%E5%86%92%E9%99%BA
+
+- id: 10020252 # Bakugan: Evolutions - Elementarkämpfen entfesselt! (2022, Doppelfolge 1/2 der Serie 146885)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Doppelfolge, mit der die Staffel „Bakugan: Evolutions“ (2022) beginnt. Dragos Rückkehr auf die Erde liegt kurz zurück, die Partner der übrigen Awesome Brawlers erholen sich noch von ihrem letzten Kampf. Da bricht auf der Erde Elementarenergie aus der Bakugan-Welt Vestroia aus und macht Bakugan unberechenbar. Dan und Drago gehen der Sache allein nach und treffen auf Marlowe Faustus und seine neue Gruppe von Elementarkämpfern, die die Ausbrüche eindämmen soll.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/146885
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Bakugan:_Evolutions
+
+- id: 10020253 # Bakugan: Evolutions - Wraths Zorn (2022, Doppelfolge 55/56 der Serie 146885; Text beschreibt die Reihe)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Die Staffel „Bakugan: Evolutions“ (2022) führt die Serie um die Awesome Brawlers fort: Elementarenergie aus Vestroia sickert auf die Erde, bringt Bakugan zum Toben und lässt sie zugleich zu stärkeren Elementarformen heranreifen. Mit den neuen Elementarkämpfern müssen sich Dan und seine Freunde auf eine neue Stufe des Kampfes einstellen, denn das Schicksal der Erde und Vestroias liegt wieder in ihren Händen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/146885
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Bakugan:_Evolutions

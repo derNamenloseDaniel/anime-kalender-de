@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 13.12.2026 um 00:07 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 13.12.2026 um 23:52 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -20,22 +20,27 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Was aufgefallen ist
 
 - Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- 30 Termine weniger
+- 1 Titel weniger; crunchyroll: 1 Synchro-Belege weniger
 
 ## Bestand — die letzten 24 Stunden
 
 ```
 ⚠  Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-15 Läufe in den letzten 1 Tagen (3170 insgesamt)
+25 Läufe in den letzten 1 Tagen (3195 insgesamt)
 
-12.12., 11:46  --ersetzen               verweise +1, mitUrteil +5, ohneUrteil -4, titelMitSynchro +5, releases -8, termine -30
-            ⚠  30 Termine weniger
-12.12., 14:51  --ersetzen               releases +1, termine +1
-12.12., 16:34  --ersetzen               releases -1, termine -1
+13.12., 00:31  --ersetzen               releases +1, termine +1
+13.12., 04:20  --ersetzen               releases +3, termine +3
+13.12., 04:43  Bestand — zusammenführ   titel +1, verweise -1, mitUrteil -1, releases +3, termine +16
+            ℹ  erklärt, nicht rot: joyn: Weg verschoben – My Hero Academia 4 (104276): https://www.joyn.de/serien/my-hero-academia → My Hero Academia (21459)
+13.12., 06:13  Bestand — zusammenführ   termine +1
+13.12., 15:58  Bestand — zusammenführ   verweise +1, mitUrteil +1
+13.12., 22:21  --ersetzen               titel -1, verweise +9, mitUrteil +9, titelMitSynchro +2, releases +1, termine +1
+            ⚠  1 Titel weniger; crunchyroll: 1 Synchro-Belege weniger
+               • Attack on Titan: Staffel 3 (99147) · Titel entfernt
 
-Stand jetzt: 2930 Titel, 2385 Urteile, 154 offen
-Über den Zeitraum: Titel 0, Urteile 0, offen 0
+Stand jetzt: 2930 Titel, 2394 Urteile, 154 offen
+Über den Zeitraum: Titel 0, Urteile +9, offen 0
 
 ⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
@@ -43,25 +48,25 @@ Stand jetzt: 2930 Titel, 2385 Urteile, 154 offen
 ## Briefkasten
 
 ```
-Briefkasten: 4143 Meldungen auf 236 Adressen (primevideo 575, adn 133, disneyplus 2219, netflix 1216)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 440 Adressen
+Briefkasten: 4235 Meldungen auf 250 Adressen (primevideo 624, adn 133, disneyplus 2262, netflix 1216)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 465 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-12-07T00:12:37.266Z (data/meldungen-uebernahme.json)
+Übernahme: zuletzt 2026-12-13T22:01:40.599Z (data/meldungen-uebernahme.json)
 ✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
 ✓ refresh-data.yml: letzter Erfolg vor 19 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 138 h (Frist 336 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 162 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
 ✓ anisearch-katalog.yml: letzter Erfolg vor 17 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 335 h (Frist 1008 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 19 h (Frist 1008 h)
 ✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 22 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 9 h (Frist 36 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 23 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 14 h (Frist 36 h)
 ✓ claude-verpasst-recherche.yml: letzter Erfolg vor 12 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 1 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
+✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 25 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -73,10 +78,10 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 233  Blöcke und Titel verschieden viele (±0)
+ 232  Blöcke und Titel verschieden viele (-1)
   41  Folgenzahl geht nicht auf (±0)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-12-12)
+(Vergleich mit dem Stand vom 2026-12-13)
 ```
 
 ## Tagebuch
@@ -85,6 +90,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 13.12.2026 23:52 | 2930 / 2394 / 154 | Titel 0, Urteile +9, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Titel weniger; crunchyroll: 1 Synchro-Belege weniger |
 | 13.12.2026 00:07 | 2930 / 2385 / 154 | Titel 0, Urteile 0, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 30 Termine weniger |
 | 12.12.2026 15:33 | 2930 / 2385 / 154 | Titel +2, Urteile +6, offen -3 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 30 Termine weniger |
 | 12.12.2026 01:33 | 2930 / 2380 / 158 | Titel +2, Urteile +2, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
@@ -144,4 +150,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 07.09.2026 15:31 | 2768 / 1922 / 91 | Titel 0, Urteile +5, offen -36 | unauffällig |
 | 07.09.2026 09:24 | 2768 / 1921 / 115 | Titel 0, Urteile +16, offen -102 | unauffällig |
 | 06.09.2026 13:39 | 2768 / 1917 / 127 | Titel +1, Urteile +17, offen +24 | unauffällig |
-| 05.09.2026 13:16 | 2767 / 1900 / 103 | Titel 0, Urteile +1, offen 0 | unauffällig |

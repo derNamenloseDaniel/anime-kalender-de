@@ -17,6 +17,8 @@ export type AdresseBilanz = {
   mehrdeutig: number[]
   /** JustWatch führt mehrere Staffeln, und der Titel lässt sich keiner zuordnen: nichts eingetragen. */
   staffelzweifel: number[]
+  /** Die Plattformen der Wege mit Staffelzweifel (ein Eintrag je Weg), für die Logzeile. */
+  staffelzweifelPlattformen: string[]
   /** JustWatch kennt zum Weg kein Abo-Angebot (oder keinen Eintrag zum Titel). */
   keinAngebot: number
   /** Die Adresse gilt als tot, steht schon bei einem anderen Weg des Titels, oder ein Handverweis deckt den Weg. */
@@ -29,15 +31,23 @@ const ABO = new Set(['FLATRATE', 'FREE', 'ADS'])
 
 /**
  * Die Angebote, aus denen der Weg seine Adresse nehmen darf: bei einer Serie mit mehreren JustWatch-Staffeln nur die der einen
- * Staffel, die der Titel sein kann (`moeglicheStaffeln`); bleibt mehr als eine übrig, ist das ein Staffelzweifel (`undefined`).
+ * Staffel, die der Titel sein kann (`moeglicheStaffeln`); bleibt mehr als eine übrig, ist das ein Staffelzweifel (`undefined`). Mit `weg`
+ * (N-387) gilt zuletzt: trägt von den möglichen Staffeln nur eine ein passendes Angebot für den Weg, gilt diese.
  */
-export function angebotePool(e: JwEintrag, title: Title, titles: Iterable<Title>): JwAngebot[] | undefined {
+export function angebotePool(e: JwEintrag, title: Title, titles: Iterable<Title>, weg?: StreamLink): JwAngebot[] | undefined {
   if ((e.staffeln ?? []).length < 2) return e.angebote ?? []
   const nummer = staffelDesTitels(title, titles)
   const moegliche = moeglicheStaffeln(e, title.episodes, nummer)
   if (moegliche.length === 1) return (moegliche[0]!.angebote ?? []) as JwAngebot[]
   const laufende = laufendeStaffel(e, title.episodes, nummer)
-  return laufende ? ((laufende.angebote ?? []) as JwAngebot[]) : undefined
+  if (laufende) return (laufende.angebote ?? []) as JwAngebot[]
+  const mit = weg ? moegliche.filter((st) => passendeAngebote(weg, (st.angebote ?? []) as JwAngebot[]).length > 0) : []
+  return mit.length === 1 ? ((mit[0]!.angebote ?? []) as JwAngebot[]) : undefined
+}
+
+/** Alle Angebote des Eintrags: die der Serie und die jeder Staffel. */
+function alleAngebote(e: JwEintrag): JwAngebot[] {
+  return [...(e.angebote ?? []), ...(e.staffeln ?? []).flatMap((st) => (st.angebote ?? []) as JwAngebot[])]
 }
 
 /**
@@ -86,7 +96,7 @@ export function fuelleWegAdressen({ titles, jw, tmdbMehrdeutig, istTot, handVerw
   istTot: IstTot
   handVerweise: ReadonlySet<string>
 }): AdresseBilanz {
-  const b: AdresseBilanz = { gefuellt: [], mehrdeutig: [], staffelzweifel: [], keinAngebot: 0, tot: 0, doppelt: 0, hand: 0 }
+  const b: AdresseBilanz = { gefuellt: [], mehrdeutig: [], staffelzweifel: [], staffelzweifelPlattformen: [], keinAngebot: 0, tot: 0, doppelt: 0, hand: 0 }
   for (const title of titles.values()) {
     for (const s of title.streams ?? []) {
       if (s.url) continue
@@ -99,9 +109,15 @@ export function fuelleWegAdressen({ titles, jw, tmdbMehrdeutig, istTot, handVerw
         b.hand++
         continue
       }
-      const pool = angebotePool(e, title, titles.values())
+      /* Erst fragen, ob JustWatch den Anbieter des Wegs überhaupt führt (N-387): sonst zählt die Staffelwahl einen Zweifel, den es nicht gibt. */
+      if (!passendeAngebote(s, alleAngebote(e)).length) {
+        b.keinAngebot++
+        continue
+      }
+      const pool = angebotePool(e, title, titles.values(), s)
       if (!pool) {
         b.staffelzweifel.push(title.id)
+        b.staffelzweifelPlattformen.push(s.platform)
         continue
       }
       const urls = [...new Set(passendeAngebote(s, pool).map((a) => stripAffiliate(a.url!)))]
@@ -121,7 +137,8 @@ export function fuelleWegAdressen({ titles, jw, tmdbMehrdeutig, istTot, handVerw
 /** Die Bilanz als Logzeile: auch die Fälle ohne Eintrag stehen darin, mit Kennungen, wo ein Mensch hinsehen soll. */
 export function adresseZeile(b: AdresseBilanz): string {
   const ids = (l: number[]) => (l.length ? ` (${l.join(', ')})` : '')
-  return `${b.gefuellt.length} Wege ohne Adresse aus JustWatch gefüllt${ids(b.gefuellt)}; ohne Eintrag: ${b.mehrdeutig.length} mehrdeutig${ids(b.mehrdeutig)}, ${b.staffelzweifel.length} Staffelzweifel${ids(b.staffelzweifel)}, ${b.keinAngebot} ohne passendes Angebot, ${b.tot} tot, ${b.doppelt} doppelt, ${b.hand} durch Handverweis gedeckt`
+  const plattformen = b.staffelzweifelPlattformen.length ? ` [Plattform: ${[...new Set(b.staffelzweifelPlattformen)].sort().join(', ')}]` : ''
+  return `${b.gefuellt.length} Wege ohne Adresse aus JustWatch gefüllt${ids(b.gefuellt)}; ohne Eintrag: ${b.mehrdeutig.length} mehrdeutig${ids(b.mehrdeutig)}, ${b.staffelzweifel.length} Staffelzweifel${ids(b.staffelzweifel)}${plattformen}, ${b.keinAngebot} ohne passendes Angebot, ${b.tot} tot, ${b.doppelt} doppelt, ${b.hand} durch Handverweis gedeckt`
 }
 
 export function ergaenzeWegAdressen(args: Parameters<typeof fuelleWegAdressen>[0]): AdresseBilanz {

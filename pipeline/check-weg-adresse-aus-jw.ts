@@ -131,6 +131,45 @@ function staffeln(): void {
   pruefe('JustWatch-Staffel mit mehr Folgen als der Titel: Zweifel, nichts eingetragen', urls(mehr)[0] === '' && zm.staffelzweifel.includes(28), { u: urls(mehr), zm })
 }
 
+/** N-387: Erst prüfen, ob JustWatch den Anbieter des Wegs überhaupt führt; erst dann zählt die Staffelwahl. */
+function einordnung(): void {
+  const stf = (nr: number, g: string, anbieter = 'Crunchyroll Amazon Channel', url = AMAZON(g)) => ({ nr, folgen: 12, angebote: [angebot(anbieter, url)] })
+  const eintrag = (liste: ReturnType<typeof stf>[]): JwEintrag => ({ jwId: 'tx', angebote: [], staffeln: liste })
+  const rtl = (id: number) => titel(id, [{ platform: 'rtlplus', url: '' } as StreamLink], { episodes: 24 })
+  const netflix = (id: number) => titel(id, [{ platform: 'netflix', url: '' } as StreamLink], { episodes: 24 })
+
+  /* (a) Weg ohne jedes passende Angebot bei mehreren Staffeln: ohne passendes Angebot, kein Staffelzweifel (zwei Plattformen). */
+  const a1 = rtl(51)
+  const a2 = netflix(52)
+  const fremd = eintrag([stf(1, 'a1'), stf(2, 'a2')])
+  const a = lauf([a1, a2], { 51: fremd, 52: fremd })
+  pruefe('Mehrere Staffeln, JustWatch führt RTL+ nicht: ohne passendes Angebot, kein Staffelzweifel', a.keinAngebot === 2 && a.staffelzweifel.length === 0, a)
+  pruefe('Mehrere Staffeln, kein Angebot der Plattform: nichts eingetragen', urls(a1)[0] === '' && urls(a2)[0] === '', [urls(a1), urls(a2)])
+
+  /* (b) Mehrere Staffeln, nur eine trägt ein passendes Angebot: diese gilt (zwei Glieder). */
+  const b1 = rtl(53)
+  const b2 = netflix(54)
+  const gemischt = (g: string, anbieter: string, url: string) => eintrag([stf(1, 'b1'), stf(2, g, anbieter, url), stf(3, 'b3')])
+  const b = lauf([b1, b2], {
+    53: gemischt('rtl', 'RTL+', 'https://plus.rtl.de/video-tv/serien/x-1'),
+    54: gemischt('nf', 'Netflix', 'https://www.netflix.com/title/81000001'),
+  })
+  pruefe('Nur eine Staffel führt RTL+: ihre Adresse wird eingetragen', urls(b1)[0] === 'https://plus.rtl.de/video-tv/serien/x-1', { u: urls(b1), b })
+  pruefe('Nur eine Staffel führt Netflix: ihre Adresse wird eingetragen', urls(b2)[0] === 'https://www.netflix.com/title/81000001', { u: urls(b2), b })
+  pruefe('Gefüllt, kein Staffelzweifel', b.gefuellt.join(',') === '53,54' && b.staffelzweifel.length === 0, b)
+
+  /* (c) Zwei Staffeln mit passendem Angebot und verschiedener Adresse bleiben Staffelzweifel (zwei Glieder). */
+  const c1 = rtl(55)
+  const c2 = netflix(56)
+  const zwei = (anbieter: string, u1: string, u2: string) => eintrag([stf(1, 'c1', anbieter, u1), stf(2, 'c2', anbieter, u2), stf(3, 'c3')])
+  const c = lauf([c1, c2], {
+    55: zwei('RTL+', 'https://plus.rtl.de/video-tv/serien/y-1', 'https://plus.rtl.de/video-tv/serien/y-2'),
+    56: zwei('Netflix', 'https://www.netflix.com/title/81000002', 'https://www.netflix.com/title/81000003'),
+  })
+  pruefe('Zwei Staffeln mit passendem Angebot: Staffelzweifel, nichts eingetragen', c.staffelzweifel.join(',') === '55,56' && urls(c1)[0] === '' && urls(c2)[0] === '', { u: [urls(c1), urls(c2)], c })
+  pruefe('Logzeile nennt die Plattform der Staffelzweifel', adresseZeile(c).includes('rtlplus') && adresseZeile(c).includes('netflix'), adresseZeile(c))
+}
+
 function mehrdeutigUndHand(): void {
   const zwei = titel(31, [leer('Crunchyroll')])
   const gleich = titel(32, [leer('Crunchyroll')])
@@ -209,6 +248,7 @@ if (process.argv[2] === '--kind') {
 } else {
   kanaele()
   staffeln()
+  einordnung()
   mehrdeutigUndHand()
   sonstiges()
   verdrahtung()

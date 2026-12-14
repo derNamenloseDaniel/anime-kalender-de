@@ -38,7 +38,7 @@ import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
 import { praefixTitel } from './meldung-praefix.ts'
 import { filmGenreZusatz } from './film-genre-zusatz.ts'
-import { namensgleichLoesen, type NamensBefund } from './titel-namensgleich.ts'
+import { namensgleichLoesen, REIHEN_HINWEIS, type NamensBefund } from './titel-namensgleich.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenbereich } from './folgenbereich-meldung.ts'
 
@@ -107,6 +107,8 @@ export interface Treffer {
    * daraus ein Termin werden; ein Präfix-Treffer landet als Meldung.
    */
   genau: boolean
+  /** `true` = mehrere Titel einer Reihe tragen den Namen, die Überschrift nennt keinen Teil: der älteste gilt, unsicher (`titel-namensgleich.ts`). */
+  reihe?: true
 }
 
 /**
@@ -146,7 +148,7 @@ export function findeTitel(artikelTitel: string, titel: Title[], kategorie?: str
     const genau = exakt.get(k)
     if (genau) {
       const befund = namensgleichLoesen(genau, artikelTitel, kategorie, teilAusUeberschrift(artikelTitel)?.nummer !== undefined)
-      return 'titel' in befund ? { titel: befund.titel, genau: true } : befund
+      return 'titel' in befund ? { titel: befund.titel, genau: true, ...(befund.reihe && { reihe: true as const }) } : befund
     }
     // Kurze Bruchstücke treffen zu viel — „Air" fände ein Dutzend Serien.
     if (k.length < 4) continue
@@ -275,13 +277,14 @@ function reihenTeil(basis: Title, alle: Title[], text: string): Title | undefine
  * zuordenbaren Titel wird verworfen. Eine Meldung, die niemand einem Anime
  * zuordnen kann, hilft auch niemandem.
  */
-export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string, mehrdeutig?: Vorschlag[]): Meldung[] {
+export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string, mehrdeutig?: Vorschlag[], reihenZuordnung?: Vorschlag[]): Meldung[] {
   const out: Meldung[] = []
   for (const v of vorschlaege) {
     const benannt = v.titleId ? undefined : findeTitel(v.articleTitle, titel, v.category)
     if (benannt && 'mehrdeutig' in benannt) { mehrdeutig?.push(v); continue } // mehrere Titel gleichen Namens: keiner wird geraten
     const gefunden = v.titleId ? titel.find((t) => t.id === v.titleId) : benannt?.titel
     if (!gefunden) continue
+    if (benannt && 'reihe' in benannt) reihenZuordnung?.push(v) // unsicher: der älteste Titel der Reihe
     /**
      * Lässt sich die Staffel nicht auflösen, wird die Meldung **verworfen**.
      *
@@ -548,7 +551,7 @@ export function cartoonPasstZumTermin(cartoon: Title, tag: string): boolean {
 }
 
 /** Der gemeinte Titel (`praefix`: nur über den Kurznamen gefunden), `mehrdeutig` oder `undefined` = kein Titel. */
-type Basis = { titel: Title; praefix?: true } | { mehrdeutig: true } | undefined
+type Basis = { titel: Title; praefix?: true; reihe?: true } | { mehrdeutig: true } | undefined
 
 /** Der gemeinte Titel: die gesetzte Kennung, sonst ein genauer Name; eine Sammelzeile darf zusätzlich über Synonym oder eindeutigen Namensanfang, jede Meldung über den eindeutigen Kurznamen (nur Anime). */
 function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: string, synonyme: Map<number, string[]>): Basis {
@@ -559,7 +562,7 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
   }
   const treffer = findeTitel(v.articleTitle, kandidaten, v.category)
   if (treffer && 'mehrdeutig' in treffer) return { mehrdeutig: true }
-  if (treffer?.genau) return { titel: treffer.titel }
+  if (treffer?.genau) return { titel: treffer.titel, ...(treffer.reihe && { reihe: true as const }) }
   const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme) : undefined
   if (sammel) return { titel: sammel }
   const befund = praefixTitel(v, titel, teilAusUeberschrift(ohneSammelName(v.articleTitle))?.nummer !== undefined)
@@ -670,7 +673,8 @@ export function releasesAus(
     if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)
 
     const release = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
-    out.push(gemeint.praefix ? { ...release, herkunft: `${release.herkunft} Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` } : release)
+    const unsicher = gemeint.praefix ? `Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` : gemeint.reihe ? REIHEN_HINWEIS : undefined
+    out.push(unsicher ? { ...release, herkunft: `${release.herkunft} ${unsicher}` } : release)
   }
   return out.map((r) => mitPlanDesKanalAnbieters(r, vorhanden))
 }

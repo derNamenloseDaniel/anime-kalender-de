@@ -8,16 +8,22 @@ import { formatPasst, meldungsArt } from './meldung-praefix.ts'
  * Titel ist schlimmer als keine. Hier wird entschieden, ob ein Unterscheidungsmerkmal der Meldung genau einen Titel übrig lässt, sonst gilt sie als
  * mehrdeutig (`releasesAus` zählt sie in `Verluste.mehrdeutig`, `meldungenAus` in der Liste, die der Aufrufer mitgibt).
  */
-export type NamensBefund = { titel: Title } | { mehrdeutig: Title[] }
+/** Der Satz, den ein Termin in `herkunft` bekommt, wenn der Titel nur über die Reihe gewählt ist (`reihe: true`). */
+export const REIHEN_HINWEIS = 'Unsicher: Der Name trifft mehrere Titel dieser Reihe, die Meldung nennt keine Staffel; zugeordnet ist der älteste Titel (die Ausgangsserie).'
+
+/** `reihe`: der Name steht für mehrere Titel einer Reihe, die Überschrift nennt keinen Teil; gewählt ist der älteste, die Zuordnung ist unsicher. */
+export type NamensBefund = { titel: Title; reihe?: true } | { mehrdeutig: Title[] }
 
 /**
  * Löst Titel gleichen Namens auf, in dieser Reihenfolge:
  * 1. Ein Cartoon (negative Kennung) weicht einem Anime gleichen Namens (Regel von `releasesAus`).
  * 2. Ein Jahr in Klammern im Artikeltitel („Berserk (2016)“) nimmt den Titel mit diesem `jpYear`, wenn es genau einen gibt.
  * 3. Film oder Serie (`meldungsArt`): nur Titel passenden Formats; bleibt keiner, ist es mehrdeutig, bleibt einer, ist er gemeint.
- * 4. Gehören alle zu einer Reihe und nennt die Überschrift Staffel oder Film mit Nummer (`teilAngabe`), gilt der älteste als Basis — den Teil
- *    wählt danach `reihenTeil` oder gibt auf.
- * Alles andere ist mehrdeutig; kein Titel wird geraten.
+ * 4. Gehören alle zu einer Reihe, gilt der älteste als Basis (die Ausgangsserie, auf die der Reihenname zielt). Nennt die Überschrift Staffel
+ *    oder Film mit Nummer (`teilAngabe`), wählt danach `reihenTeil` den Teil oder gibt auf. Nennt sie keinen, ist die Zuordnung zur
+ *    Ausgangsserie nur wahrscheinlich: `reihe: true`, der Aufrufer kennzeichnet sie als unsicher (Entscheidung 14.12.2026: gestrichen wird
+ *    nur, was eine Quelle widerlegt).
+ * Nur Titel verschiedener Reihen bleiben mehrdeutig; kein Titel wird geraten.
  */
 export function namensgleichLoesen(kandidaten: Title[], artikelTitel: string, kategorie: string | undefined, teilAngabe: boolean): NamensBefund {
   let rest = kandidaten.filter((t, i) => kandidaten.findIndex((x) => x.id === t.id) === i)
@@ -38,5 +44,6 @@ export function namensgleichLoesen(kandidaten: Title[], artikelTitel: string, ka
 
   const reihe = (t: Title) => t.franchiseId ?? t.id
   const eineReihe = new Set(rest.map(reihe)).size === 1
-  return eineReihe && teilAngabe ? { titel: [...rest].sort(nachJahrUndId)[0]! } : { mehrdeutig: rest }
+  if (!eineReihe) return { mehrdeutig: rest }
+  return { titel: [...rest].sort(nachJahrUndId)[0]!, ...(teilAngabe ? {} : { reihe: true as const }) }
 }

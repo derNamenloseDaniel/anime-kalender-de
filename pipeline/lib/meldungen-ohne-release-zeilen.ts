@@ -22,6 +22,11 @@ export function verlustZeile(v: Verluste): string {
   return `Meldungen mit Termin ohne Release: ${v.ohneTitel.length} ohne Titel, ${v.mehrdeutig.length} mit mehrdeutigem Kurznamen, ${v.ohneTeil.length} mit unklarem Teil, ${v.ohneAnbieter.length} ohne Anbieter; gezählt, kein Verlust: ${gezaehlt} (Streaming mit deutschem Ton: data/proposals/nicht-zugeordnet.json)`
 }
 
+/** Die Logzeile von `schreibeMeldungen`: Meldungen, die nur über die Reihe dem ältesten Titel zugeordnet sind (unsicher, `lib/titel-namensgleich.ts`) — in `meldungen.json`, aber mit Überschrift im Log, weil `Meldung` kein Feld dafür trägt. */
+export function reihenZuordnungZeile(liste: Pick<Vorschlag, 'articleTitle'>[]): string | undefined {
+  return liste.length ? `${liste.length} Meldungen nennen einen Namen, den mehrere Titel einer Reihe tragen, ohne Staffelangabe — unsicher dem ältesten Titel der Reihe zugeordnet: ${liste.map((m) => m.articleTitle).join(' | ')}` : undefined
+}
+
 /** Die Logzeile von `schreibeMeldungen`: Meldungen, deren Name mehrere Titel trägt, ohne Merkmal, das einen wählt (`lib/titel-namensgleich.ts`) — nicht in `meldungen.json`, mit Überschrift. */
 export function mehrdeutigeMeldungenZeile(liste: Pick<Vorschlag, 'articleTitle'>[]): string | undefined {
   return liste.length ? `${liste.length} Meldungen nennen einen Namen, den mehrere Titel tragen, ohne Jahr, Format oder Teil, der einen wählt — keinem Titel zugeordnet: ${liste.map((m) => m.articleTitle).join(' | ')}` : undefined

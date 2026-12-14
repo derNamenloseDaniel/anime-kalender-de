@@ -6,8 +6,8 @@
  */
 import type { Title } from '../shared/types.ts'
 import { findeTitel, leereVerluste, meldungenAus, releasesAus, type Vorschlag } from './lib/meldungen.ts'
-import { mehrdeutigeMeldungenZeile } from './lib/meldungen-ohne-release-zeilen.ts'
-import { namensgleichLoesen } from './lib/titel-namensgleich.ts'
+import { mehrdeutigeMeldungenZeile, reihenZuordnungZeile } from './lib/meldungen-ohne-release-zeilen.ts'
+import { namensgleichLoesen, REIHEN_HINWEIS } from './lib/titel-namensgleich.ts'
 import { formatPasst, meldungsArt } from './lib/meldung-praefix.ts'
 import { filmGenreZusatz } from './lib/film-genre-zusatz.ts'
 
@@ -56,9 +56,10 @@ pruefe('eindeutig: beide Namensfelder zweier Titel fallen nicht zusammen', ids(f
 /* Mehrdeutig, lösbar: Jahr in Klammern. */
 const BERSERK = [titel(21560, 'Berserk', 33, 2016), titel(33, 'Berserk', 33, 1997)]
 pruefe('Jahr 1: „Berserk (1997)“ → 33', ids(findeTitel('»Berserk« (1997) erscheint als Box', BERSERK)) === '33', ids(findeTitel('»Berserk« (1997) erscheint als Box', BERSERK)))
+const BERSERK_2REIHEN = [titel(21560, 'Berserk', 21560, 2016), titel(33, 'Berserk', 33, 1997)] // zwei Reihen: ohne Jahr in Klammern offen (die echten Berserk-Titel sind eine Reihe, siehe Regel 4 unten)
 pruefe('Jahr 2: „Berserk (2016)“ → 21560', ids(findeTitel('»Berserk« (2016) erscheint als Box', BERSERK)) === '21560')
-pruefe('Jahr: eine Jahreszahl ohne Klammern ist ein Erscheinungsjahr, kein Merkmal des Titels → mehrdeutig', ids(findeTitel('»Berserk« erscheint 2016 als Box', BERSERK)).startsWith('mehrdeutig'))
-pruefe('Jahr: ein Jahr, das keiner trägt → mehrdeutig, nicht der erste', ids(findeTitel('»Berserk« (2001) erscheint als Box', BERSERK)) === 'mehrdeutig:21560,33')
+pruefe('Jahr: eine Jahreszahl ohne Klammern ist ein Erscheinungsjahr, kein Merkmal des Titels → mehrdeutig', ids(findeTitel('»Berserk« erscheint 2016 als Box', BERSERK_2REIHEN)).startsWith('mehrdeutig'))
+pruefe('Jahr: ein Jahr, das keiner trägt → mehrdeutig, nicht der erste', ids(findeTitel('»Berserk« (2001) erscheint als Box', BERSERK_2REIHEN)) === 'mehrdeutig:21560,33')
 
 /* Mehrdeutig, lösbar: Film oder Serie. */
 const XENON = [titel(11, 'Xenon', 11, 2005), titel(12, 'Xenon', 12, 2010, 'MOVIE')]
@@ -71,7 +72,7 @@ const CAFE = [titel(166477, 'Cafe Terrace', 154412, 2024), titel(154412, 'Cafe T
 pruefe('Teil 1: Reihe + „zweite Staffel“ → der älteste als Basis (genau)', ids(findeTitel('Blu-ray-Termin der zweiten »Cafe Terrace«-Staffel', CAFE)) === '154412', ids(findeTitel('Blu-ray-Termin der zweiten »Cafe Terrace«-Staffel', CAFE)))
 const RENT = [titel(154745, 'Rent Girl', 113813, 2023), titel(113813, 'Rent Girl', 113813, 2020), titel(160000, 'Rent Girl', 113813, 2022)]
 pruefe('Teil 2: drei Titel einer Reihe + „vierte Staffel“ → der älteste als Basis', ids(findeTitel('Box der vierten »Rent Girl«-Staffel', RENT)) === '113813')
-pruefe('Teil: dieselbe Reihe ohne Staffelangabe → mehrdeutig', ids(findeTitel('»Cafe Terrace« erscheint als Box', CAFE)).startsWith('mehrdeutig'))
+pruefe('Teil: dieselbe Reihe ohne Staffelangabe → der älteste (Ausgangsserie), nicht mehr mehrdeutig', ids(findeTitel('»Cafe Terrace« erscheint als Box', CAFE)) === '154412', ids(findeTitel('»Cafe Terrace« erscheint als Box', CAFE)))
 pruefe('Teil: verschiedene Reihen auch mit Staffelangabe → mehrdeutig', ids(findeTitel('Zweite »Gintama«-Staffel', [titel(918, 'Gintama', 918, 2006), titel(9969, 'Gintama', 9969, 2011)])).startsWith('mehrdeutig'))
 
 /* Mehrdeutig, lösbar: ein Cartoon weicht einem Anime gleichen Namens (Regel von releasesAus). */
@@ -114,11 +115,52 @@ pruefe('Format vor Reihe: „zweite Staffel“ wählt unter den Serien den älte
 pruefe('Kategorie allein (kein Film-Wort im Titel) wählt den Film', ids(findeTitel('»Xenon« ab 1. Dezember', XENON, 'kino')) === '12', ids(findeTitel('»Xenon« ab 1. Dezember', XENON, 'kino')))
 pruefe('ohne Kategorie bleibt dieselbe Überschrift mehrdeutig', ids(findeTitel('»Xenon« ab 1. Dezember', XENON)).startsWith('mehrdeutig'))
 
+/*
+ * Regel 4 (14.12.2026): gleiche Reihe ohne Staffelangabe → der älteste Titel, als unsicher gekennzeichnet (`reihe: true`); nur Namensgleichheit über
+ * verschiedene Reihen bleibt mehrdeutig. Zwei Reihen mit je zwei Titeln (Namen und Kennungen nach dem Bestand: Gantz 384/395, Fairy Tail 6702/20626,
+ * Gintama 918/9969); Fixtures haben je Rolle mindestens zwei Glieder.
+ */
+const GANTZ = [titel(395, 'Gantz', 384, 2004), titel(384, 'Gantz', 384, 2004)]
+const FAIRY = [titel(20626, 'Fairy Tail', 6702, 2014), titel(6702, 'Fairy Tail', 6702, 2009)]
+const GINTAMA = [titel(9969, 'Gintama', 9969, 2011), titel(918, 'Gintama', 918, 2006), titel(21, 'Gintama', 918, 2007), titel(22, 'Gintama', 9969, 2012)]
+const reihe = (b: ReturnType<typeof findeTitel>): boolean => !!b && 'reihe' in b && b.reihe === true
+const gantz = findeTitel('Neue Box zu »Gantz« erscheint', GANTZ)
+pruefe('Regel 4, Reihe 1: Gantz (zwei Titel, eine Reihe, keine Staffel) → 384, unsicher', ids(gantz) === '384' && reihe(gantz), gantz)
+const fairy = findeTitel('Zubehör zu »Fairy Tail« erscheint', FAIRY)
+pruefe('Regel 4, Reihe 2: Fairy Tail (zwei Titel, andere Reihe, andere Reihenfolge) → 6702, unsicher', ids(fairy) === '6702' && reihe(fairy), fairy)
+const fairyStaffel = findeTitel('Dritte »Fairy Tail«-Staffel erscheint', FAIRY)
+pruefe('Regel 4: mit Staffelangabe ist der älteste die Basis des Teils, nicht unsicher', ids(fairyStaffel) === '6702' && !reihe(fairyStaffel), fairyStaffel)
+const gintama = findeTitel('Neue Box zu »Gintama« erscheint', GINTAMA)
+pruefe('Regel 4: zwei Reihen mit je zwei Titeln → mehrdeutig mit allen vier, nichts geraten', ids(gintama) === 'mehrdeutig:9969,918,21,22', gintama)
+const gintamaStaffel = findeTitel('Zweite »Gintama«-Staffel erscheint', GINTAMA)
+pruefe('Regel 4: zwei Reihen bleiben auch mit Staffelangabe mehrdeutig', ids(gintamaStaffel) === 'mehrdeutig:9969,918,21,22', gintamaStaffel)
+const gintamaJahr = findeTitel('»Gintama« (2007) erscheint als Box', GINTAMA)
+pruefe('Regel 4: ein Jahr in Klammern wählt den Titel eindeutig, ohne Unsicherheit', ids(gintamaJahr) === '21' && !reihe(gintamaJahr), gintamaJahr)
+const gintamaFilm = findeTitel('»Gintama« startet im Kino', [...GINTAMA, titel(30, 'Gintama', 918, 2013, 'MOVIE'), titel(31, 'Gintama', 918, 2014, 'MOVIE')], 'kino')
+pruefe('Regel 4: das Format engt auf zwei Filme einer Reihe ein → der ältere, unsicher', ids(gintamaFilm) === '30' && reihe(gintamaFilm), gintamaFilm)
+const aGantz = releasesAus([meldung('»Gantz« erscheint als Box', { dates: [{ iso: '2026-11-20', context: 'am' }] })], GANTZ, [], '2026-12-13')
+pruefe('releasesAus: Gantz ohne Staffel → Termin an 384 mit Unsicherheitssatz in der Herkunft', aGantz.map((r) => r.titleId).join() === '384' && aGantz[0]!.herkunft?.includes(REIHEN_HINWEIS) === true, aGantz.map((r) => [r.titleId, r.herkunft]))
+const aFairy = releasesAus([meldung('Blu-ray der zweiten »Fairy Tail«-Staffel erscheint')], [...FAIRY, titel(20627, 'Fairy Tail Staffel 2', 6702, 2014)], [], '2026-12-13')
+pruefe('releasesAus: Fairy Tail mit Staffelangabe → Termin ohne Unsicherheitssatz', aFairy.length === 1 && aFairy[0]!.herkunft?.includes(REIHEN_HINWEIS) !== true, aFairy.map((r) => [r.titleId, r.herkunft]))
+const aGintama = releaseIds(meldung('»Gintama« erscheint als Box'), GINTAMA)
+pruefe('releasesAus: Gintama (zwei Reihen) → kein Termin, 1 mehrdeutig', aGintama.neu.length === 0 && aGintama.mehrdeutig === 1, aGintama)
+const reiheListe: Vorschlag[] = []
+const mFairy = meldungenAus([ohneTag('Zubehör zu »Fairy Tail« erscheint im Februar'), ohneTag('Dritte »Fairy Tail«-Staffel erscheint im Februar')], [...FAIRY, titel(20627, 'Fairy Tail Staffel 3', 6702, 2016)], '2026-12-13', [], reiheListe)
+pruefe('meldungenAus: ohne Staffel wird die Meldung dem ältesten Titel zugeordnet und in die Liste der unsicheren gelegt, mit Staffel nicht', mFairy.length >= 1 && mFairy.some((m) => m.titleId === 6702) && reiheListe.length === 1 && reiheListe[0]!.articleTitle.startsWith('Zubehör'), { mFairy: mFairy.map((m) => m.titleId), reiheListe: reiheListe.length })
+const mGantz = meldungIds(ohneTag('Neue Box zu »Gantz« erscheint im Februar'), GANTZ)
+pruefe('meldungenAus: Gantz ohne Staffel → Meldung an 384, nicht mehr offen', mGantz.ids.join() === '384' && mGantz.offen === 0, mGantz)
+pruefe('Logzeile unsicher: nennt Zahl und Überschrift', reihenZuordnungZeile([ohneTag('A »X«'), ohneTag('B »Y«')])?.startsWith('2 Meldungen nennen einen Namen') === true && reihenZuordnungZeile([ohneTag('A »X«'), ohneTag('B »Y«')])?.endsWith('A »X« | B »Y«') === true)
+pruefe('Logzeile unsicher: ohne Fall keine Zeile', reihenZuordnungZeile([]) === undefined)
+
 /* Aufrufer 1: releasesAus (Meldung mit Termin) — mehrdeutig zählt in Verluste.mehrdeutig, es entsteht kein Termin. */
 const aLord = releaseIds(meldung('Fantasy-Donghua »Lord of Mysteries« erscheint auf Blu-ray'), LORD)
 pruefe('releasesAus offen 1: Lord of Mysteries → kein Termin, 1 mehrdeutig', aLord.neu.length === 0 && aLord.mehrdeutig === 1 && aLord.ohneTitel === 0, aLord)
-const aBerserkOffen = releaseIds(meldung('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
+const aBerserkOffen = releaseIds(meldung('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK_2REIHEN)
 pruefe('releasesAus offen 2: Berserk ohne Jahr → kein Termin, 1 mehrdeutig', aBerserkOffen.neu.length === 0 && aBerserkOffen.mehrdeutig === 1, aBerserkOffen)
+const aBerserkReihe = releaseIds(meldung('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
+pruefe('releasesAus Reihe: Berserk 1997 und 2016 (eine Reihe) ohne Jahr → Termin an 33, kein Verlust', aBerserkReihe.neu.join() === '33' && aBerserkReihe.mehrdeutig === 0, aBerserkReihe)
+const aKennung = releaseIds(meldung('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox', { titleId: 21560 }), BERSERK)
+pruefe('releasesAus: eine gesetzte Kennung (21560, nicht der älteste Titel der Reihe) gilt, auch bei zwei Reihen gleichen Namens', aKennung.neu.join() === '21560' && releaseIds(meldung('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox', { titleId: 21560 }), BERSERK_2REIHEN).neu.join() === '21560' && aKennung.mehrdeutig === 0, aKennung)
 const aBerserk97 = releaseIds(meldung('»Berserk« (1997) erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
 pruefe('releasesAus lösbar 1: Berserk (1997) → Termin an 33', aBerserk97.neu.join() === '33' && aBerserk97.mehrdeutig === 0, aBerserk97)
 const aBerserk16 = releaseIds(meldung('»Berserk« (2016) erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
@@ -137,16 +179,21 @@ pruefe('releasesAus eindeutig: »Alpha Hunter« → Termin an 1, kein Verlust', 
 /* Aufrufer 2: meldungenAus (Meldung ohne Tag) — mehrdeutig wird gezählt und gelistet, es entsteht keine Meldung. */
 const mLord = meldungIds(ohneTag('Zehn neue Minifiguren zu »Lord of Mysteries« vorgestellt'), LORD)
 pruefe('meldungenAus offen 1: Lord of Mysteries → keine Meldung, 1 in der Liste', mLord.ids.length === 0 && mLord.offen === 1, mLord)
-const mBerserk = meldungIds(ohneTag('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
+const mBerserk = meldungIds(ohneTag('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK_2REIHEN)
 pruefe('meldungenAus offen 2: Berserk ohne Jahr → keine Meldung, 1 in der Liste', mBerserk.ids.length === 0 && mBerserk.offen === 1, mBerserk)
+const mBerserkReihe = meldungIds(ohneTag('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
+pruefe('meldungenAus Reihe: Berserk (eine Reihe) ohne Jahr → Meldung an 33, nicht offen', mBerserkReihe.ids.join() === '33' && mBerserkReihe.offen === 0, mBerserkReihe)
 const mBerserk16 = meldungIds(ohneTag('»Berserk« (2016) erscheint in einer neuen Blu-ray-Komplettbox'), BERSERK)
 pruefe('meldungenAus lösbar 1: Berserk (2016) → Meldung an 21560', mBerserk16.ids.join() === '21560' && mBerserk16.offen === 0, mBerserk16)
 const mXenon = meldungIds(ohneTag('»Xenon« startet im Februar', { category: 'kino' }), XENON)
 pruefe('meldungenAus lösbar 2: Kategorie kino (kein Film-Wort im Titel) → Meldung an den Film 12', mXenon.ids.join() === '12' && mXenon.offen === 0, mXenon)
 const mAlpha = meldungIds(ohneTag('»Alpha Hunter« erscheint im Februar'), [ALPHA, BETA])
 pruefe('meldungenAus eindeutig: »Alpha Hunter« → Meldung an 1', mAlpha.ids.join() === '1' && mAlpha.offen === 0, mAlpha)
-const mKennung = meldungIds(ohneTag('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox', { titleId: 33 }), BERSERK)
-pruefe('meldungenAus: eine gesetzte Kennung braucht keinen Namen → Meldung an 33, nicht mehrdeutig', mKennung.ids.join() === '33' && mKennung.offen === 0, mKennung)
+const mKennung = meldungIds(ohneTag('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox', { titleId: 21560 }), BERSERK_2REIHEN)
+pruefe('meldungenAus: eine gesetzte Kennung braucht keinen Namen → Meldung an 21560 bei zwei Reihen gleichen Namens, nicht mehrdeutig', mKennung.ids.join() === '21560' && mKennung.offen === 0, mKennung)
+const reiheMitKennung: Vorschlag[] = []
+const mKennungReihe = meldungenAus([ohneTag('»Berserk« erscheint in einer neuen Blu-ray-Komplettbox', { titleId: 21560 })], BERSERK, '2026-12-13', [], reiheMitKennung)
+pruefe('meldungenAus: eine gesetzte Kennung (21560, nicht der älteste Titel der Reihe) gilt, ohne Eintrag in der Liste der unsicheren', mKennungReihe.map((m) => m.titleId).join() === '21560' && reiheMitKennung.length === 0, { ids: mKennungReihe.map((m) => m.titleId), liste: reiheMitKennung.length })
 
 /* Die Logzeile des Baus nennt die Überschriften — eine Zahl allein ließe sich nicht nachprüfen. */
 pruefe('Logzeile: nennt Zahl und Überschrift', mehrdeutigeMeldungenZeile([ohneTag('A »X«'), ohneTag('B »Y«')])?.startsWith('2 Meldungen nennen einen Namen') === true && mehrdeutigeMeldungenZeile([ohneTag('A »X«'), ohneTag('B »Y«')])?.endsWith('A »X« | B »Y«') === true)

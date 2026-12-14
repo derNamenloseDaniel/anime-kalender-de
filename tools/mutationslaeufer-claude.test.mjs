@@ -18,6 +18,8 @@ assert.equal(brauchtClaude("node a.mjs; claude plugin test"), true)
 assert.equal(brauchtClaude("node a.mjs || claude plugin test"), true)
 assert.equal(brauchtClaude("cd .claude/mods/arbeitsliste && node test.mjs"), false)
 assert.equal(brauchtClaude("npx claude-foo test"), false)
+assert.equal(brauchtClaude("node a.mjs && claude-foo test"), false)
+assert.equal(brauchtClaude("node a.mjs && claudex"), false)
 assert.equal(brauchtClaude("echo claude"), false)
 assert.equal(brauchtClaude("node tools/claude-global-privat.test.mjs"), false)
 
@@ -27,7 +29,7 @@ assert.equal(claudeImPfad("/a:/b", "linux", nur("/b/claude")), true)
 assert.equal(claudeImPfad("/a:/b", "linux", nur("/a/claude")), true)
 assert.equal(claudeImPfad("/a:/b", "linux", nur("/c/claude")), false)
 assert.equal(claudeImPfad("", "linux", () => true), false)
-assert.equal(claudeImPfad("C:\\x;D:\\y", "win32", (p) => p.endsWith("y\\claude.cmd") || p.endsWith("y/claude.cmd")), true)
+assert.equal(claudeImPfad("C:\\x;D:\\y", "win32", (p) => p === join("D:\\y", "claude.cmd")), true)
 assert.equal(claudeImPfad("/a:/b", "linux", (p) => p.endsWith("claude.cmd")), false)
 
 // 3. laufbareTests: mit claude alles, ohne claude nur Tests ohne claude.
@@ -95,6 +97,13 @@ try {
   assert.equal(nurClaude.exit, 0, nurClaude.aus)
   assert.match(nurClaude.aus, /^::warning::Mutationsprobe: 1 Mutationen übersprungen/m)
   assert.ok(!/^GRÜN /m.test(nurClaude.aus) && !/^rot /m.test(nurClaude.aus), "keine Mutante darf ein Urteil bekommen")
+
+  // 4b2. Ein Ordner namens claude im PATH ist kein claude.
+  const ordnerPfad = join(ordner, "pfad-ordner")
+  mkdirSync(join(ordnerPfad, "claude"), { recursive: true })
+  const mitOrdner = lauf(ordnerPfad, "nur.json")
+  assert.equal(mitOrdner.exit, 0, mitOrdner.aus)
+  assert.match(mitOrdner.aus, /^::warning::Mutationsprobe: 1 Mutationen übersprungen/m, "Ordner „claude“ gilt fälschlich als CLI")
 
   // 4c. Gegenprobe: mit claude im PATH läuft alles wie bisher (kein Überspringen, keine Warnung); die Attrappe ist grün, also überleben beide claude-Mutanten.
   const mitClaude = lauf(mit)

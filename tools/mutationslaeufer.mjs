@@ -237,8 +237,8 @@ export const KONTROLLE_MIN_MS = 1000
 export const kontrolleVerdaechtig = ({ kontrolle, urteil, stumm }, dauerMs) => Boolean(kontrolle) && urteil === "GRÜN" && dauerMs < KONTROLLE_MIN_MS && stumm === true
 const testsVon = (m, opt) => ausfuehrbareTests(m.tests ?? opt.tests)
 
-// Tests, die die claude-CLI aufrufen (`claude …` am Anfang oder nach `&&`, `||`, `;`, `|`, `(`): im Runner gibt es sie nicht (Exit 127).
-export const brauchtClaude = (test) => /(?:^|&&|\|\||[;|(])\s*claude(?:\s|$)/.test(test)
+// Tests, die die claude-CLI aufrufen (`claude …` am Anfang oder nach `&`, `;`, `|`, `(`, also auch `&&` und `||`): im Runner gibt es sie nicht (Exit 127).
+export const brauchtClaude = (test) => /(?:^|&|[;|(])\s*claude(?:\s|$)/.test(test)
 const istDatei = (p) => {
   try {
     return statSync(p).isFile()

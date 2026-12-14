@@ -48,6 +48,7 @@ import type { NeueFolge } from './lib/cr-neu-wache.ts'
 import type { Title } from '../shared/types.ts'
 import { BELEGE_DATEI, belegeAnhaengen, type WocheBelege } from './lib/woche-beleg.ts'
 import { neuerVermerk } from './lib/vermerk-neu.ts'
+import { folgenBeimAnbieter as folgenAmAnbieter, folgenNachfuehrenAusQuellen, type DubEintrag } from './lib/folgen-beim-anbieter.ts'
 import type { WocheBelegVermerk } from '../shared/woche-beleg-typ.ts'
 
 /*
@@ -261,28 +262,11 @@ function frist(e: Ereignis): Date {
  * Wie viele Folgen der Anbieter zu dieser Serie wirklich zeigt.
  *
  * Steht im Kalender „Folge 6 kommt heute" und kam sie nicht, ist die nächste
- * Frage, wie weit die Staffel überhaupt ist. Die Zahl steht im Dub-Bestand, den
- * der Crunchyroll-Lauf schreibt.
+ * Frage, wie weit die Staffel überhaupt ist. Die Zahl kommt aus der frischesten
+ * Quelle (Dub-Bestand und Katalog, `lib/folgen-beim-anbieter.ts`); ohne frische Quelle null.
  */
-const dub = readJson<{
-  serien?: Array<{
-    url?: string
-    seriesId?: string
-    staffeln?: Array<{ deutscheFolgen?: Array<{ nummer: number }> }>
-  }>
-}>('data/crunchyroll-dub.json', {}).serien ?? []
-function folgenBeimAnbieter(slug: string): number | null {
-  const adresse = adresseJeSlug.get(slug)
-  if (!adresse) return null
-  const kennung = /\/series\/([A-Z0-9]+)/.exec(adresse)?.[1]
-  const eintrag = dub.find((d) => (kennung ? d.seriesId === kennung : d.url === adresse))
-  if (!eintrag) return null
-  /* Folgen ohne Nummer (Specials) ergäben sonst NaN — so stand „NaN Folgen" in der Liste (13.09.2026). */
-  const zahlen = (eintrag.staffeln ?? [])
-    .flatMap((s) => (s.deutscheFolgen ?? []).map((f) => f.nummer))
-    .filter((n) => Number.isFinite(n))
-  return zahlen.length ? Math.max(...zahlen) : null
-}
+const dub = readJson<{ serien?: DubEintrag[] }>('data/crunchyroll-dub.json', {}).serien ?? []
+const folgenBeimAnbieter = (slug: string): number | null => folgenAmAnbieter(adresseJeSlug.get(slug), dub, katalogFolgen, JETZT)
 
 const von = kalender.window?.from ?? '9999-12-31'
 const bis = kalender.window?.to ?? '0000-01-01'
@@ -425,6 +409,9 @@ const titel = readJson<Array<{ id: number; titleDe?: string; titleEn?: string; t
   [],
 )
 const titelJeId = new Map(titel.map((t) => [t.id, t]))
+/* Ein offener Vermerk bekommt die frischere Zahl nachgetragen (Psyren F7 trug 2 statt 6, 14.12.2026); ohne frische Quelle bleibt der Wert stehen. */
+const folgenNachgefuehrt = folgenNachfuehrenAusQuellen(verpasst, adresseJeSlug, dub, katalogFolgen, JETZT)
+if (folgenNachgefuehrt) log(`${folgenNachgefuehrt} Vermerk(e): Zahl „Folgen verfügbar“ aus frischerer Quelle nachgeführt`)
 let hinweiseNeu = 0
 for (const v of verpasst) {
   if (v.erschienenAm || v.gestrichen) continue

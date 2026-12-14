@@ -1,6 +1,7 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
+import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 
 /*
@@ -45,7 +46,7 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined
   const haupt = (
     <a
-      href={url || undefined}
+      href={primeUebersicht(url) || undefined}
       target="_blank"
       rel="noreferrer noopener"
       style={fuss ? undefined : marke}

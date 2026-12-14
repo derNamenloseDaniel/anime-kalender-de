@@ -1,6 +1,6 @@
 ---
 name: zerlegen
-description: Eine übergroße Funktion, Komponente oder Datei in diesem Repo sicher zerlegen (Bau-Phasen, DetailPanel, Worker, Erweiterung). Nutzen, wenn check:umfang rot ist, wenn Neues in eine Funktion über 80 / Datei über 800 Zeilen soll, oder wenn ein Umbau ohne Verhaltensänderung ansteht.
+description: "Wenn check:umfang rot ist, Neues in eine Funktion über 80 oder Datei über 800 Zeilen soll oder ein Umbau ohne Verhaltensänderung ansteht: Funktion, Komponente oder Datei sicher zerlegen."
 ---
 
 # Zerlegen ohne Verhaltensänderung

@@ -184,7 +184,8 @@ console.log('Unveränderte Meldung und Listenbau (Bleach-Fall, pruefung-stand.ts
   await handlePruefung(post(folge(1)), env)
   /* Die Meldung ist älter als der Listenbau; das Ziel ist eine Wiedervorlage und verlangt eine neuere. */
   db.exec("UPDATE pruefung SET gemeldet_am = '2020-01-01T00:00:00Z'")
-  stand.anbieter = [{ name: 'Disney+', plattform: 'disneyplus', offen: 1, gesamt: 1, gemeldet: 0, ziele: [{ url: ZIEL, titel: 'Testtitel', seit: '2019-12-01' }] }]
+  /* `seit` nach der alten Meldung: seit 13.12.2026 erledigt eine wartende Meldung nach dem `seit` die Wiedervorlage. */
+  stand.anbieter = [{ name: 'Disney+', plattform: 'disneyplus', offen: 1, gesamt: 1, gemeldet: 0, ziele: [{ url: ZIEL, titel: 'Testtitel', seit: '2020-06-01' }] }]
   const rechne = async () => {
     const antwort = await berechnePruefstand({ env, antwort: (body) => Response.json(body) })
     return ((await antwort.json()) as { anbieter: { ziele: { url: string }[] }[] }).anbieter[0]!.ziele.length
@@ -472,7 +473,11 @@ console.log('Lesezeilen: keine Gesamtzahl der Rohfolgen mehr (12.10.2026)')
 {
   const db = neueDatenbank()
   const env = umgebung(db)
-  await handlePruefung(post({ stapel: [folge(1), folge(2), folge(3)] }), env)
+  // Einzeln nacheinander, nicht als Stapel: der Stapel läuft über Promise.all, und vor dem Schreiben
+  // wartet jede Meldung auf crypto.subtle.digest. Die Zeilen-IDs folgen dann nicht der Listenreihenfolge
+  // (gemessen 123, 132, 231, 312, 213), und die Prüfung unten setzt voraus, dass Folge 3 nicht die
+  // niedrigste ID trägt (Fortsetzungsseite ab PRUEFUNG_ID_AB + 1).
+  for (const n of [1, 2, 3]) await handlePruefung(post(folge(n)), env)
   db.exec("UPDATE pruefung SET rohfolge = json_set(rohfolge, '$.vorhanden', 'nein') WHERE folge_nr = 3")
   const hole = async (nach: number) => {
     abfragen.length = 0

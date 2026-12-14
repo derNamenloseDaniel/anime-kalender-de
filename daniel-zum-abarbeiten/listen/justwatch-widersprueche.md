@@ -7,22 +7,22 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 55 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 54 Wege, nur Hinweis: 1.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 42.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 40.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | crunchyroll | 6 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 137 | 0 | 0.0 % | Flagge |
+| primevideo | 133 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (796)
+### Kandidaten für neue Wege (799)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -246,7 +246,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Love Stage!! (20520) | Crunchyroll | crunchyroll:G9DUE1ZZW | ja |
 | Love Stage!! (20520) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.42a8bd0e-1a22-4c1d-a9ea-f08a7959cae4 | nein |
 | Psycho-Pass: The Movie (20514) | Crunchyroll | crunchyroll:G0DUN519G | ja |
-| Psycho-Pass: The Movie (20514) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.cbed3e03-106f-4a31-983e-b0a7bcafb69e | nein |
 | Detektiv Conan: Der Scharfschütze aus einer anderen Dimension (20546) | Crunchyroll | crunchyroll:GG1U2DP23 | ja |
 | Brynhildr in the Darkness (20534) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a2f4d9d0-7cbf-4e2b-87d3-f38acbad4778 | nein |
 | Erinnerungen an Marnie (20555) | Amazon Video | amazon:amzn1.dv.gti.fdcc5343-5991-4603-8ebb-dab5fe2eae6b | ja |
@@ -507,6 +506,8 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Monster Girl Doctor (113286) | Crunchyroll | crunchyroll:GWDU8D9ZK | ja |
 | Monster Girl Doctor (113286) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7738eec0-dc61-49db-a6eb-03da87f75076 | nein |
 | Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:GEVUZ2K45 | ja |
+| Ranking of Kings (113717) | Crunchyroll | crunchyroll:GQJUG5GW1 | nein |
+| Ranking of Kings (113717) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3c05975-0da9-45b6-9651-3ece6d370ba8 | nein |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll | crunchyroll:G0DUNDJMP | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0ee3a766-c9d4-4545-8533-200068427531 | nein |
 | Mein Freund Tyrano: Für immer zusammen (111015) | Amazon Prime Video | amazon:amzn1.dv.gti.17b9832e-b798-4ebe-8eb2-c0d71c373160 | ja |
@@ -690,6 +691,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | I May Be a Guild Receptionist, but I’ll Solo Any Boss to Clock Out on Time (167143) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.63237988-633d-4826-8cd0-fe6d93e3888f | nein |
 | Sentenced to Be a Hero (167152) | Crunchyroll | crunchyroll:GE00356811ITIT | nein |
 | Sentenced to Be a Hero (167152) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3bfcc30d-163b-4afd-b185-86940d5cc139 | nein |
+| Lazarus (167336) | Amazon Prime Video | amazon:amzn1.dv.gti.84e9a675-db79-4f84-9c20-468e8b634425 | ja |
 | My Hero Academia: You’re Next (168013) | Crunchyroll | crunchyroll:GG1UXVW0M | nein |
 | My Hero Academia: You’re Next (168013) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.c903bcab-b4d5-4bdb-b418-70ab5650132e | ja |
 | I’ll Become a Villainess Who Goes Down in History (168139) | Crunchyroll | crunchyroll:G0DUMGPNN | nein |
@@ -723,6 +725,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Honey Lemon Soda (175443) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1d758d9a-d4ce-44b4-b360-610d93c2a753 | nein |
 | Zenshu (176273) | Crunchyroll | crunchyroll:G8WU7V701 | nein |
 | Zenshu (176273) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0b5a0ab4-b872-453e-9107-1c70c40b54a9 | nein |
+| A New Dawn (177132) | Amazon Video | amazon:amzn1.dv.gti.67a5be5c-21cc-4cd1-b29f-7cdfafaace9c | ja |
 | Possibly the Greatest Alchemist of All Time (177506) | Crunchyroll | crunchyroll:GG1UX57PQ | nein |
 | Possibly the Greatest Alchemist of All Time (177506) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d1732819-dd32-4dcb-b5bb-4f7a3fc40a6e | nein |
 | Darwin’s Incident (177679) | Amazon Prime Video | amazon:amzn1.dv.gti.c6936fbf-0aee-4c15-b594-9d8ec473a3b4 | ja |
@@ -829,13 +832,13 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 <!-- cartoons:start -->
 ## Cartoons
 
-Flagge „Deutsch“: 3 Wege, nur Hinweis: 0.
+Flagge „Deutsch“: 2 Wege, nur Hinweis: 0.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 18.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| disneyplus | 4 | 0 | 0.0 % | Flagge |
+| disneyplus | 5 | 0 | 0.0 % | Flagge |
 | primevideo | 1 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
@@ -843,7 +846,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (18)
+### Kandidaten für neue Wege (17)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -858,7 +861,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Best & Bester (-210304) | Paramount+ Amazon Channel | amazon:amzn1.dv.gti.6ff59edb-6cca-4635-8428-5dd4bc4b2c11 | nein |
 | Pikwik Pack (-128072) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.bae7771e-831b-4fa6-8bab-25b8564031b3 | nein |
 | Onyx Equinox (-99777) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3c467fa5-a8ee-4f6b-845d-9b9735dc446f | nein |
-| Talking Tom Shorts (-219909) | Amazon Prime Video | amazon:amzn1.dv.gti.9eba81de-2e2c-2dda-0a85-c187578d4727 | ja |
 | Boule & Bill (-69906) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ae343997-f3b0-4c08-b721-b890c33e4bfb | nein |
 | Talis und die tausend Aufgaben (-308817) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.76bb7db2-ecb8-e034-b9b0-56fb84e16a1a | nein |
 | Kong: The Animated Series (-12620) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.60bbc577-3aab-6e10-f097-8500be9202bb | nein |

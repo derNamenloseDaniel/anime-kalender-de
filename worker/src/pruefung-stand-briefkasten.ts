@@ -28,15 +28,19 @@ export function wartendSchluessel(basis: string): string {
   return u.toString()
 }
 
-type Wartende = { adressen: Map<string, Set<string>>; staffeln: Map<string, Set<number>> }
+/** `zeiten`: je Adresse die jüngste wartende Meldung (ISO); eine Wiedervorlage beantwortet nur eine Meldung nach ihrem `seit` (13.12.2026). */
+type Wartende = { adressen: Map<string, Set<string>>; staffeln: Map<string, Set<number>>; zeiten: Map<string, string> }
 
-/** Meldungen mit `uebernommen = 0`: Adressen je Plattform und Staffeln je Adresse. */
+/** Meldungen mit `uebernommen = 0`: Adressen je Plattform, Staffeln und jüngste Meldezeit je Adresse. */
 async function leseWartende(env: Env): Promise<Wartende> {
   const results = await offeneZeilen(env)
   const adressen = new Map<string, Set<string>>()
   const staffeln = new Map<string, Set<number>>()
+  const zeiten = new Map<string, string>()
   for (const r of results ?? []) {
     if (!r.url) continue
+    const am = typeof r.gemeldet_am === 'string' ? r.gemeldet_am : ''
+    if (am > (zeiten.get(r.url) ?? '')) zeiten.set(r.url, am)
     const dazu = adressen.get(r.plattform) ?? new Set<string>()
     dazu.add(r.url)
     adressen.set(r.plattform, dazu)
@@ -45,17 +49,20 @@ async function leseWartende(env: Env): Promise<Wartende> {
     st.add(r.staffel)
     staffeln.set(r.url, st)
   }
-  return { adressen, staffeln }
+  return { adressen, staffeln, zeiten }
 }
 
 /** Mengen als Listen, damit die Antwort in den Cache der Edge passt (JSON). */
 const alsJson = (w: Wartende) => ({
   adressen: [...w.adressen].map(([k, v]) => [k, [...v]]),
   staffeln: [...w.staffeln].map(([k, v]) => [k, [...v]]),
+  zeiten: [...w.zeiten],
 })
 
-function ausJson(roh: ReturnType<typeof alsJson>): Wartende {
+/** Ein Cache-Eintrag von vor `zeiten` (hält bis zu zwei Stunden) liest sich ohne Zeiten: dann gilt das alte, strengere Verhalten. */
+function ausJson(roh: Omit<ReturnType<typeof alsJson>, 'zeiten'> & { zeiten?: [string, string][] }): Wartende {
   return {
+    zeiten: new Map(roh.zeiten ?? []),
     adressen: new Map((roh.adressen as [string, string[]][]).map(([k, v]) => [k, new Set(v)])),
     staffeln: new Map((roh.staffeln as [string, number[]][]).map(([k, v]) => [k, new Set(v)])),
   }
@@ -67,4 +74,9 @@ export async function holeWartende(env: Env, zwischen?: { ausCache: AusCache; sc
   const bauen = async () => Response.json(alsJson(await leseWartende(env)))
   const antwort = await zwischen.ausCache(bauen, WARTEND_SEKUNDEN, zwischen.schluessel)
   return ausJson(await antwort.json())
+}
+
+/** Die Felder für `Gemeldet` (`pruefung-stand-anbieter.ts`): Staffeln und jüngste Meldezeit je wartender Adresse. */
+export function wartendFelder(w: Wartende): { wartendeStaffeln: Wartende['staffeln']; wartendeZeiten: Wartende['zeiten'] } {
+  return { wartendeStaffeln: w.staffeln, wartendeZeiten: w.zeiten }
 }

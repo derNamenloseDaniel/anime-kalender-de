@@ -228,8 +228,8 @@
   "aenderungen": [
    {
     "datei": "extension/melder.js",
-    "suche": "if (totGilt(gemeinteReihe())) {",
-    "ersetze": "if (istErledigt(gemeinteReihe(), 'tot')) {"
+    "suche": "if (keineFolgeVorhanden() && totGilt(gemeinteReihe())) {",
+    "ersetze": "if (keineFolgeVorhanden() && istErledigt(gemeinteReihe(), 'tot')) {"
    }
   ],
   "tests": [
@@ -267,7 +267,7 @@
   "aenderungen": [
    {
     "datei": "extension/melder.js",
-    "suche": "istErledigt(id, 'tot') && fertig(id, offeneTitel[String(id)])",
+    "suche": "istErledigt(id, 'tot') && !MELDUNGEN.get(String(id))?.jeNummer.size && !MELDUNGEN.get(String(id))?.jeFolge.size && fertig(id, offeneTitel[String(id)])",
     "ersetze": "istErledigt(id, 'tot')"
    }
   ],
@@ -280,8 +280,8 @@
   "aenderungen": [
    {
     "datei": "extension/melder.js",
-    "suche": "const totGilt = (id) => istErledigt(id, 'tot') && fertig(",
-    "ersetze": "const totGilt = (id) => fertig("
+    "suche": "const totGilt = (id) => istErledigt(id, 'tot') && !MELDUNGEN",
+    "ersetze": "const totGilt = (id) => !MELDUNGEN"
    }
   ],
   "tests": [
@@ -585,6 +585,58 @@
   ],
   "tests": [
    "node extension/netflix-tot-vermerk-melder.test.cjs"
+  ]
+ },
+ {
+  "name": "Tot-Vermerk: gemeldete Folgen heben ihn nicht auf",
+  "aenderungen": [
+   {
+    "datei": "extension/melder.js",
+    "suche": "!MELDUNGEN.get(String(id))?.jeNummer.size && !MELDUNGEN.get(String(id))?.jeFolge.size && ",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "node extension/netflix-tot-vermerk-reihe.test.cjs"
+  ]
+ },
+ {
+  "name": "Tot-Vermerk: Meldeknopf fragt nicht nach der Folgenliste",
+  "aenderungen": [
+   {
+    "datei": "extension/melder.js",
+    "suche": "if (keineFolgeVorhanden() && totGilt(gemeinteReihe())) {",
+    "ersetze": "if (totGilt(gemeinteReihe())) {"
+   }
+  ],
+  "tests": [
+   "node extension/netflix-tot-vermerk-reihe.test.cjs"
+  ]
+ },
+ {
+  "name": "Tot-Vermerk: eine gemeldete Folge lässt ihn stehen",
+  "aenderungen": [
+   {
+    "datei": "extension/melder.js",
+    "suche": "filter((k) => k !== 'tot')",
+    "ersetze": "filter(() => true)"
+   }
+  ],
+  "tests": [
+   "node extension/netflix-tot-vermerk-reihe.test.cjs"
+  ]
+ },
+ {
+  "name": "Tot-Vermerk: Kennung der Seite von nachher",
+  "aenderungen": [
+   {
+    "datei": "extension/melder.js",
+    "suche": "void merkeTot(reihe)",
+    "ersetze": "void merkeTot(gemeinteReihe())"
+   }
+  ],
+  "tests": [
+   "node extension/netflix-tot-vermerk-reihe.test.cjs"
   ]
  }
 ]

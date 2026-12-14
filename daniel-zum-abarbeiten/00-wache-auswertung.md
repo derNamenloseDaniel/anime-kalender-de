@@ -5,6 +5,17 @@ verliert. Sie kann nicht wissen, **warum** — hier steht es. Neue Auswertungen
 kommen oben dazu, ältere bleiben stehen: An der Reihe zeigt sich, ob eine Lücke
 wiederkehrt.
 
+## 13.12.2026, 10:06 — Claude-Lauf, Befund
+
+**Was läuft korrekt.** Bestandsbau zeigt laut (12) „kein Alarm", letzter grüner Lauf 08:02:24 Uhr, danach keine roten oder abgebrochenen Läufe; Deploy, Nachtprüfung und Nachlauf ebenfalls ohne Alarm. Der am 12.12. um 11:46 Uhr aufgetretene Verlust von 30 Terminen, den (10) noch als ungeklärt führte, trägt in (02) inzwischen den Hinweis „erklärt, nicht rot: als gewollt beurteilt" — die Frage ist damit beantwortet. Briefkasten (03) ist mit allen 235 Adressen vollständig gelistet, kein Rückstau; alle Workflow-Fristen (04, 05) sind eingehalten, Zugänge unauffällig (04).
+
+**Wo ist Verbesserungspotenzial?** Die chronischen Quellen altern unverändert weiter (06): tv-de 37,4 Tage ohne Erfolg (HTTP 403 gesperrt), anisearch-cover-eigen 38,8 Tage, cr-einzelwerke/cr-filmbloecke 29,7 Tage, cinestar 20,2 Tage 0 Treffer, adn 11,2 Tage 0 Treffer mit der Fehlermeldung „Kalender leer, Archiv kennt 75 deutsche Folgen im Fenster" — wie in (10) berichtet, nur die Tageszahlen sind weiter gestiegen. Grün-aber-leer bleiben anilist-voices (seit 07.12.), messbelege (seit 06.11.), vorfaelle (seit 09.12.) und cartoon-reihen (seit 12.12.), ebenfalls unverändert seit (10). Die Patch Note tv-folgennummern-aus-adn liegt weiter unverändert seit 2026-12-04 im Vorrat (02, 11). Die in (10) genannten chronischen Issues (08) #5773, #5496/#5488/#5487/#5486, #5214/#5209, #4420, #4093/#4090, #4071/#4060/#4059/#4058, #1595, #898 bleiben unverändert offen. Daten-Detektiv (05) meldet routinemäßig 1 Mangel (DD-16 koenigin-der-tausend-jahre-komplettbox, tot) und 6 neue Funde zu Amazon-Kaufwegen statt Direktlinks.
+
+**Wo sind echte Risiken und Lücken?** Zug — Fahrt scheiterte heute um 06:22 Uhr auf dem Zweig main (01); im selben Zeitfenster scheiterte Nacht-Merger sechsmal auf main, alle zwischen 06:25 und 07:25 Uhr (01). Das Dossier zeigt dafür keine Erklärung; die PR-Prüfkette scheiterte zusätzlich dreimal, auf den Zweigen zug-fahrt, fix/wochenwache-stand und fix/mutationslaeufer-arbeitsbaum-wache (01) — nur zug-fahrt hat laut (08) einen offenen PR (#6748), für die anderen beiden zeigt (08) keinen offenen PR; ob das geschlossene Arbeit oder liegengebliebene Zweige sind, ist aus dem Dossier nicht zu sehen. Issue #6644 „ALARM 2026-12-12" (08) ist weiter offen, obwohl (10) den Bestandsbau schon am 12.12. um 15:38 Uhr wieder grün sah; ob es noch einen eigenen, fortbestehenden Grund hat, zeigt das Dossier nicht. Für die seit Wochen chronischen Quellenausfälle (tv-de, cinestar, cr-einzelwerke/cr-filmbloecke, adn) zeigt (08) kein zugehöriges Issue. Ich habe einen Agenten beauftragt, bestehende Issues dazu zu prüfen und, falls keines passt, je ein Issue mit Marke „[Wache]" für den main-Ausfall (Zug/Nacht-Merger) und für die chronischen Quellenausfälle anzulegen; das Ergebnis liegt bei Abschluss dieses Urteils noch nicht vor.
+
+**Was läuft komplett falsch?** Nichts, was laut Dossier aktuell falsch oder still ausgeliefert würde: (12) zeigt keinen aktiven Alarm, und der main-Ausfall aus Absatz 3 entspricht der Betriebsregel „Rote Fahrt", die eine PR-Prüfkette erst nach Daniels ausdrücklicher Freigabe wieder öffnet — das ist ein vorgesehener Stopp, kein stiller Fehler.
+
+
 ## 12.12.2026, 15:38 — Claude-Lauf, Befund
 
 **Was läuft korrekt.** Der Bestandsbau zeigt laut (12) aktuell „kein Alarm“, letzter grüner Lauf 13:08:53 Uhr, 0 rote Läufe danach — das löst die drei roten Bestandsbau-Läufe von heute Vormittag (Läufe 48950086747, 48955609079, 48966252133, 08:02/09:03/11:01 Uhr, Zweig main, (01)) und den einmaligen Fehlschlag von „Claude — Wache durchsehen“ selbst (Lauf 48955254491, 09:00 Uhr, (01)) wieder auf; das dürfte Issue #6644 „ALARM 2026-12-12“ (08) auslösen. Die im letzten Urteil (10) offenen Quarantäne-Titel 199112/174188 sind zurück: die Titelzahl stieg im 24h-Fenster um +2 auf 2930 (02), die dort gestellte Frage ist beantwortet. Die in (10) wiederholt gemeldete Cancel-Welle beim Nacht-Merger zeigt sich in diesem 48h-Fenster nicht mehr: nur 23 Erfolge, 1 Fehlschlag, keine Cancelled-Serie (01). Briefkasten (03) und alle Workflow-Fristen (04, 05) sind unauffällig, alle 236 Adressen gelistet.
@@ -1342,3 +1353,25 @@ Urteil: gewollt · Bestandsstand 48967063543 · 30 Termine weniger
 **Wo sind echte Risiken und Lücken?** Die Doppelmeldung kostet Aufmerksamkeit, und ein echter zweiter Verlust im selben Fenster ginge in der alten Zeile unter. Die Offen-Punkte vom Vormittag (RTL+-Ablauf, Verteilung der 30 Termine) sind unverändert nicht nachgestellt.
 
 **Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request.
+
+## 13.12.2026, abends — Bestandsbau rot (Lauf 49157057511, Issue #6779)
+
+(Kein Wache-Befund, sondern roter Bau; hier geführt, damit der Verlauf an einer Stelle steht.)
+
+**Was läuft korrekt.** Die Zusicherung `check-sonderfolgen.ts` hat gehalten, der rote Pfad hat nichts committet, und #6782 (zurückgestellte Titel zählen in den Bestandsprüfungen nicht als verloren) ist im Stand enthalten (`merge-base --is-ancestor 7ae728c6 1acebfa4` ja): die Prüfungen zu 99147 liefen diesmal durch („Kein offener Treffer, zurückgestellt: 99147@B0HLSJNZNQ“).
+
+**Wo ist Verbesserungspotenzial?** Das Protokoll nennt bei `check-sonderfolgen` nur `[[25],[25]]`, nicht welche Blöcke das sind; die Meldung sollte Titel und Zeilen der Treffer nennen.
+
+**Wo sind echte Risiken und Lücken?** Im Lauf-Stand standen zwei Disney+-Belege für Undead Unluck (154116) mit `to: 25` und `sonderfolgen [25]`; im Repo (`1acebfa4`, `main`) nur einer, `check-sonderfolgen` ist dort grün (18 Zusicherungen). Woher der zweite Block kam, ist nicht nachgestellt: das Artefakt enthält `dub-confirmed.yaml` nach dem Zurücksetzen, also ohne ihn. Dieselbe Lücke wie in #6779 am Vormittag.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Die Prüfung `uu.length === 1` ist streng: ein zweiter, gleichartiger Beleg macht sie rot.
+
+## 13.12.2026, nachts — Wache: „1 Titel weniger“ (Lauf 49175044952, Issue #6799)
+
+**Was läuft korrekt.** Die Titel-Quarantäne hat getan, was sie soll: Im Bau `a4676768` (22:21, `--ersetzen`) stellte sie Attack on Titan: Staffel 3 (99147) zurück (`meta.json` → `quarantaene`: `handbeleg-notizseite`, „Handbeleg-Block an der Seite eines anderen Titels“); der Bau davor (22:09) hatte noch 2931 Titel, danach 2930. `a4676768` ist Vorfahr des `headSha` `654c1602`. Der Crunchyroll-Synchrobeleg weniger ist derselbe Titel. Briefkasten und alle Workflow-Fristen ✓.
+
+**Wo ist Verbesserungspotenzial?** Die Wache nennt den Titel, aber nicht den Grund; er steht nur in `meta.json`. Eine Zeile „zurückgestellt: 99147 (handbeleg-notizseite)“ in `00-wache.md` spart die Suche. Zudem steht in `dub-confirmed.yaml` dieselbe Seite B0HLSJNZNQ für 99147 und 104578 (Teil 2); die Messung der Kanal-Seiten legt je Titel einen Block an, ohne zu prüfen, ob die Seite einem anderen gehört.
+
+**Wo sind echte Risiken und Lücken?** Gemessen: In `titles.json` besitzt nur 104578 die Seite B0HLSJNZNQ (`prime-zugeordnet.json` kennt sie nicht), 99147 hat keinen Prime-Weg. Ob die Seite wirklich beide Staffelteile trägt (dann `sharedWith`) oder nur Teil 2 ist nicht belegt; ohne das bleibt 99147 samt allen Terminen aus dem Bestand, bis jemand die Quarantäne löst. Offen: wie die Quarantäne aufgehoben wird, hängt am nächsten Bau, nicht nachgestellt (kein `data/cache/`).
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Der Bau ist nicht kaputt, die Prüfung hat einen mehrdeutigen Datenfall zurückgehalten. Zu klären: Gehört B0HLSJNZNQ Staffel 3, Teil 2 oder beiden? Danach den Block in `data/dub-confirmed.yaml` (Zeile ~42732, Titel 99147) entfernen oder `sharedWith` setzen.

@@ -1,15 +1,32 @@
 {
-  "scrapedAt": "2026-12-13T04:20:55.278Z",
+  "scrapedAt": "2026-12-14T00:01:31.948Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 41,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 47,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
+    "schon in einem Rubrik-Feed gelesen": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Isekai- und Fantasy-Anime im AKIBA PASS SHOP reduziert",
+      "articleUrl": "https://www.anime2you.de/news/1084792/akiba-pass-isekai-fantasy-rabattaktion/",
+      "publishedAt": "2026-12-14",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-14",
+          "context": "he Angebote zu Isekai-, Fantasy- und Comedy-Anime – allerdings nur am 14. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 22 Produkte zu S"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1084481/sword-art-online-akiba-pass-aktion/",
@@ -22,6 +39,59 @@
         {
           "iso": "2026-12-13",
           "context": "Angebote rund um das »Sword Art Online«-Franchise – allerdings nur am 13. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 39 Produkte zu S"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Petals of Reincarnation« erscheint als Blu-ray-Komplettbox",
+      "articleUrl": "https://www.anime2you.de/news/1082881/petals-of-reincarnation-blu-ray-komplettbox/",
+      "publishedAt": "2026-12-13",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "rz 2027 »Petals of Reincarnation« erscheint nach aktueller Planung am 25. März 2027 in einer Komplettbox auf Blu-ray. Diese beinhaltet alle"
+        },
+        {
+          "month": "2027-03",
+          "context": "Jahr erstmals auf Blu-ray in den Handel. Wir fassen zusammen. Release im März 2027 »Petals of Reincarnation« erscheint nach aktueller Planun"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Streaming-Guide: Elf Neuzugänge bei Netflix und Co. in KW 51/2026",
+      "articleUrl": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "publishedAt": "2026-12-13",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "Elf Neuzugänge bei Netflix und Co. in KW 51/2026 Zwischen dem 13. und 20. Dezember 2026 erweitern gleich sechs Streaming-Anbieter ihr Progra"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
+      "articleUrl": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
+      "publishedAt": "2026-12-13",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "amit ihr keine Sendung verpasst! Premieren und Highlights Vom 14. bis 20. Dezember 2026 gibt es wieder zahlreiche Anime-Premieren und -Highl"
         }
       ],
       "dub": "unklar",
@@ -524,7 +594,7 @@
           "satz": "in der sie sich mit ihrer Zukunft abseits des Schlachtfelds beschäftigen. »Huo Wang« (Simulcast) Episoden: 18 (laufend) Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen mittwochs um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
         }
       ],
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Detektiv Conan",
@@ -5201,10 +5271,6 @@
         "kino"
       ],
       "dates": [
-        {
-          "iso": "2026-12-13",
-          "context": "ume: Pretty Derby – Beginning of a New Era« läuft exklusiv am 12. und 13. Dezember 2026 im Rahmen […] Der Beitrag »Umamusume: Pretty Derby"
-        },
         {
           "month": "2026-12",
           "context": "auf der großen Leinwand zu sehen sein. Wir fassen zusammen. Kinostart im Dezember 2026 Der Fortsetzungsfilm mit dem Titel »Umamusume: Pretty"

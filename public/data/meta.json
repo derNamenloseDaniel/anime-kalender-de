@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T04:14:03.690Z",
+  "generatedAt": "2026-12-13T23:15:31.667Z",
   "titleCount": 2930,
-  "belegtCount": 2644,
-  "releaseCount": 1011,
-  "eventCount": 4788,
+  "belegtCount": 2647,
+  "releaseCount": 1015,
+  "eventCount": 4806,
   "genres": [
     "Action",
     "Adventure",
@@ -198,11 +198,11 @@
     "Rakuten TV",
     "Sky Store",
     "Videobuster",
-    "Thalia",
     "Rtl+",
+    "Thalia",
     "TOGGO",
-    "bücher.de",
     "Rtl+ Max Amazon Channel",
+    "bücher.de",
     "YouTube",
     "Crunchyroll",
     "Crunchyroll Amazon Channel",
@@ -235,6 +235,7 @@
     "Ard Plus Amazon Channel",
     "Buy Zoxs",
     "Flimmerkistetv Amazon Channel",
+    "Kika",
     "ADN",
     "Amasia+ Amazon Channel",
     "Amazon (Blu-ray)",
@@ -274,7 +275,6 @@
     "Disney+",
     "Filmzie",
     "Google Play",
-    "Kika",
     "KSM Anime — Complete Edition (AKIBA PASS Shop)",
     "Medimops",
     "Pokémon TV",
@@ -305,7 +305,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-12",
+  "patchnotesStand": "2026-12-13",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -318,12 +318,10 @@
   ],
   "quarantaene": [
     {
-      "titleId": 8964,
-      "pruefung": "folgen-vor-start",
-      "grund": "Folgen 1–26 vor dem ersten Termin ohne Beleg",
-      "releases": [
-        "auto-8964-tv-disney-channel"
-      ]
+      "titleId": 99147,
+      "pruefung": "handbeleg-notizseite",
+      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
+      "releases": []
     }
   ]
 }

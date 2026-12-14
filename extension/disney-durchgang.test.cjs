@@ -20,6 +20,9 @@ console.log('Disney+-Durchgang im Sandkasten\n')
 const kontext = { JSON, globalThis: {} }
 kontext.globalThis = kontext
 vm.runInNewContext(readFileSync(__dirname + '/disney-durchgang.js', 'utf8'), kontext)
+vm.runInContext(readFileSync(__dirname + '/durchgang-ende.js', 'utf8'), kontext)
+/** Der Endbericht als Text, wie ihn der gemeinsame Endkasten zeigt (`durchgang-ende.js`). */
+const endeText = (ende, titelFuer) => kontext.akDurchgangEndeText(kontext.akDisneyEndeDaten(ende, titelFuer))
 const durchgang = kontext.akDisneyDurchgang
 pruefe('Fabrik ohne Browser erreichbar', typeof durchgang === 'function')
 
@@ -169,8 +172,8 @@ function zurueckgestellt() {
   naechster.lauf.starten()
   pruefe('Nächster Durchgang: der zurückgestellte Titel wird nicht erneut geöffnet', naechster.geoeffnet.join() === B.url, naechster.geoeffnet)
   naechster.lauf.beenden()
-  const text = kontext.akDisneyEndeText(naechster.ende, (u) => (u === A.url ? 'Aoashi' : u))
-  pruefe('… das Ende nennt ihn als zurückgestellt', naechster.ende.zurueck.join() === A.url && /1 zurückgestellt .*: Aoashi/.test(text), text)
+  const text = endeText(naechster.ende, (u) => (u === A.url ? 'Aoashi' : u))
+  pruefe('… das Ende nennt ihn als zurückgestellt', naechster.ende.zurueck.join() === A.url && /zurückgestellt \(1\):\n• Aoashi – 7 Tage/.test(text), text)
   const knapp = welt([A, B], erster.dauerMap)
   knapp.uhr = erster.uhr + 7 * TAG - 1000
   knapp.lauf.starten()
@@ -238,9 +241,9 @@ async function gebietMeldung() {
   pruefe('Gebiets-Dialog: genau eine Meldung für A, auch bei zwei Takten', w.gebietGemeldet.join() === A.url, w.gebietGemeldet)
   pruefe('… der Lauf geht zu B weiter und A ist zurückgestellt', w.lauf.laeuft() && w.geoeffnet.at(-1) === B.url && w.dauerMap.size === 1, w.geoeffnet)
   w.lauf.beenden()
-  const text = kontext.akDisneyEndeText(w.ende, (u) => (u === A.url ? 'Aoashi' : u))
+  const text = endeText(w.ende, (u) => (u === A.url ? 'Aoashi' : u))
   pruefe('… A steht getrennt gezählt unter „gebiet", nicht unter „übersprungen"', w.ende.gebiet.join() === A.url && w.ende.uebersprungen.length === 0, w.ende)
-  pruefe('… und die Endanzeige nennt ihn', /1 als „nicht in deinem Gebiet verfügbar“ gemeldet: Aoashi/.test(text), text)
+  pruefe('… und die Endanzeige nennt ihn', /gemeldet \(1\):\n• Aoashi – nicht in deinem Gebiet verfügbar/.test(text), text)
 
   const nein = welt([A, B])
   nein.gebietAntwort = false

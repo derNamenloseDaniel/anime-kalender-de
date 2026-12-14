@@ -287,10 +287,9 @@ function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetz
       return Object.keys(stand).filter((k) => aktiv(k) && gelistet(k) && !(neue && super.has(k)))
     }
 
-    /** Anhang der Endanzeige: wie viele offene Titel zurückgestellt sind (leer bei 0). */
-    zurueckText() {
-      const n = this.zurueckOffen(true).length
-      return n ? ` · davor schon zurückgestellt (andere Durchgänge): ${n}` : ''
+    /** Zahl der Endanzeige (`durchgang-ende.js`): wie viele offene Titel andere Durchgänge zurückgestellt haben. */
+    zurueckAnzahl() {
+      return this.zurueckOffen(true).length
     }
 
     /** Beschriftung des Knopfes, wenn der Durchgang keinen Auftrag findet: Zurückstellung oder wirklich nichts offen. */

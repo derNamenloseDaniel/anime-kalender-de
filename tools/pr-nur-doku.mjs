@@ -64,6 +64,7 @@ export const DOKU_PRUEFUNGEN = [
   { pfad: 'tools/claude-global-privat.test.mjs', liest: 'skills', grund: 'liest jede Datei unter .claude/ (auch Skill-Texte) auf private Namen und Kontopfade; der Pfad entsteht zur Laufzeit, das Netz des Inventars fängt ihn nicht' },
   { pfad: 'pipeline/check-privatkennungen.ts', liest: 'alles', grund: '`git grep` über jede getrackte Datei: keine privaten Namen, Mails oder lokalen Pfade, auch nicht in Doku' },
   { pfad: 'tools/pr-nur-doku-inventar.test.mjs', liest: 'docs', grund: 'Wächter dieser Weiche: der Abschnitt in docs/wissen/betrieb.md nennt jede Prüfung der Liste' },
+  { pfad: 'tools/pr-kettenlog-budget.test.mjs', liest: 'skills', grund: 'liest die Start-Budget-Regel des Prüfers aus .claude/baum/pruefen/pruefer/pruefer-klassen-1.md; ein Umbau des Blatts kann das Urteil ändern' },
   { pfad: 'tools/prtext-im-baum.mjs', liest: 'alles', grund: 'kein getrackter Pfad unter prtext/, auch nicht unter docs/' },
   { pfad: 'tools/check-pfade.mjs', kette: 'check:pfade', liest: 'alles', grund: 'Pfadlänge und doppelte Ordnernamen für jede getrackte Datei (neue Doku-Dateien)' },
 ]
@@ -85,7 +86,7 @@ export const DOKU_AUSNAHMEN = [
   ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'),
   ...aus(
     KULISSE,
-    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
+    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
     'tools/bau-vergleich-stand.test.mjs', 'tools/bilder-ordner.test.mjs', 'tools/cartoon-termine-messen.test.mjs', 'tools/datum-sprung-bild.test.mjs', 'tools/disney-kasten-bild.test.mjs', 'tools/einstellungen-bild.test.mjs',
     'tools/kachel-titel-messen.test.mjs', 'tools/kino-kasten-bild.test.mjs', 'tools/patchnotes-gestagt.test.mjs', 'tools/wissensbaum-pruefen.test.mjs', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-hook-pfade.test.mjs', 'tools/liegegut.test.mjs', 'tools/logik-beleg.test.mjs',
   ),

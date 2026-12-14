@@ -61,15 +61,19 @@
     }
   }
 
-  /** Der Ergebnisbericht des letzten Durchgangs, wenn es einen gibt. */
-  function durchgangEndeZeile(welt, kasten) {
-    const { primeLaufEndeLesen, suchOffen } = welt
-    const ende = primeLaufEndeLesen()
-    if (!ende) return
-    const zeile = document.createElement('div')
-    zeile.className = 'ak-hinweis ak-durchgang-ende'
-    zeile.textContent = akPrimeEndeText({ ...ende, suchen: suchOffen().length })
-    kasten.appendChild(zeile)
+  /**
+   * Der Ergebnisbericht des letzten Durchgangs im Kasten unten rechts (`box`), wie bei Netflix und Disney+ (`durchgang-ende.js`);
+   * ohne Bericht bleibt der Platz leer. Vorher stand er als Fließtext oben in der Prüfliste (Daniel, 13.12.2026).
+   * Wirft nie: ein unlesbares gespeichertes Ende darf die übrigen Kastenzeilen des Takts nicht mitnehmen (Prüfer, PR 6778).
+   */
+  function durchgangEndeZeigen(welt, box) {
+    try {
+      const { primeLaufEndeLesen, suchOffen } = welt
+      const ende = primeLaufEndeLesen()
+      globalThis.akDurchgangEndeZeigen?.(box, ende ? akPrimeEndeDaten({ ...ende, suchen: suchOffen().length }) : null)
+    } catch {
+      /* Dann fehlt nur der Bericht, nicht der Kasten. */
+    }
   }
 
   /** Eine Titelzeile der Liste: Verweis, „nicht da", Zahl der Einträge, Fortschritt; `grundZeile`: Pille nur „offen“ (Bereich „Erneut melden“). */
@@ -268,7 +272,7 @@
   }
 
   globalThis.akPrimeListenZeilen = (welt) => ({
-    durchgangEndeZeile: (kasten) => durchgangEndeZeile(welt, kasten),
+    durchgangEndeZeigen: (box) => durchgangEndeZeigen(welt, box),
     listenZeileBauen: (asinEintrag, e, listenIdJetzt) => listenZeileBauen(welt, asinEintrag, e, listenIdJetzt),
     listenAbschnitte: (inhalt, eintraege, listenIdJetzt) => listenAbschnitte(welt, inhalt, eintraege, listenIdJetzt),
     suchZeilenSortiert: (suchZeilen) => suchZeilenSortiert(welt, suchZeilen),

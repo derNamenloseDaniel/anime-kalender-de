@@ -105,6 +105,13 @@
       "intervall": "bei Bedarf, von Hand",
       "bauBraucht": false,
       "fehlt": "Wird beim nächsten Lauf neu geholt; der Bau liest den Ordner nicht"
+    },
+    "meldungskopie": {
+      "schreiber": "tools/meldungskopie.mjs (npm run meldungskopie -- holen; entschlüsselt das Artefakt nach meldungen.sqlite)",
+      "laeufe": ["meldungskopie.yml (täglich 03 UTC über den Cloudflare-Wecker, wecker-wache.yml holt Überfälliges nach; der Lauf legt nur das verschlüsselte Artefakt ab, den Ordner füllt erst `holen` auf dem Rechner, der auswertet)"],
+      "intervall": "täglich (Artefakt), der Ordner nur auf Abruf von Hand",
+      "bauBraucht": false,
+      "fehlt": "Abfragen mit npm run meldungskopie -- abfrage haben keine Kopie, bis `holen` die jüngste lädt; der Bau und die Läufe lesen den Ordner nicht"
     }
   }
 }

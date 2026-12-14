@@ -11,7 +11,7 @@ const FIXTURE = lies('prime-fassungen.fixture.json')
 const SUCHE = 'https://www.amazon.de/s?k=Fischen+Impossible&i=instant-video'
 const SELBST = '/gp/video/detail/B01MSMV5MA'
 const JETZT = 1_800_000_000_000
-const QUELLEN = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
+const QUELLEN = ['kontext.js', 'box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'prime-titelseite.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
@@ -147,6 +147,11 @@ async function ersteWahl() {
   await warte(a)
   pruefe('vor der Wahl: die Suche zählt als offen, die Gruppe steht auf der Titelseite', a.lage().suchOffen === 1 && mitKlasse(a.angehaengt, 'ak-such-gruppe').length === 1, a.lage())
   pruefe('… der Knopf nennt die offene Suche', /1 Prime-Suchen offen/.test(a.knopf().textContent), a.knopf().textContent)
+  const vorher = mitKlasse(a.angehaengt, 'ak-such-gruppe')[0]
+  const zeilenVor = mitKlasse([vorher], 'ak-such-auswahl')
+  pruefe('Suchauftrag (13.12.2026): die Auswahlzeilen tragen keinen „öffnen“-Link, nur Ankreuzfeld und Text', zeilenVor.length === 3 && zeilenVor.every((z) => z.kinder.length === 2 && z.kinder[0].type === 'checkbox'), zeilenVor.map((z) => z.kinder.length))
+  pruefe('… nirgends im Kasten steht „öffnen“ oder die Klasse ak-such-sprung', !texte([vorher]).some((t) => /öffnen/.test(t)) && mitKlasse([vorher], 'ak-such-sprung').length === 0, texte([vorher]))
+  pruefe('… die Hover-Hervorhebung der Karte bleibt (jede Zeile hört auf mouseenter und mouseleave)', zeilenVor.every((z) => typeof z.hoerer.mouseenter === 'function' && typeof z.hoerer.mouseleave === 'function'))
   const { gruppe } = await waehle(a)
   pruefe('die Wahl ging an den Worker (Suchadresse und zwei Kennungen)', a.posts.length === 1 && a.posts[0].erwartung.suchUrl === SUCHE && a.posts[0].erwartung.kennungen.join() === 'B01MSMV5MA,B01HRLV328', a.posts)
   await warte(a)
@@ -217,11 +222,15 @@ async function karteBeiOffenemDialog() {
 
 async function bauRaeumtSucheAb() {
   console.log('\nDer Bau hat die Suche abgeräumt: Titel und Folgenzahl kommen aus dem Merker')
-  const e = lade({ suche: {}, lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible', folgen: 1, eigen: ['B01MSMV5MA', 'B01HRLV328'], am: JETZT } } } })
+  /*
+    Der gemerkte Titel weicht vom Suchbegriff der Adresse ab („Fischen+Impossible“): sonst fiele ein Kopf ohne Merker
+    auf den Titel aus der Adresse zurück und sähe gleich aus (Mutant „R1 A4b“ überlebte so, PR 6778).
+  */
+  const e = lade({ suche: {}, lokal: { primeAuswahlKopf: { [SUCHE]: { titel: 'Fischen Impossible (gemerkt)', folgen: 1, eigen: ['B01MSMV5MA', 'B01HRLV328'], am: JETZT } } } })
   await warte(e)
   e.oeffnen()
   await warte(e)
-  pruefe('die Zeilen tragen den gemerkten Titel statt „Prime-Treffer“', e.dialogTexte().includes('Fischen Impossible · B01MSMV5MA') && !e.dialogTexte().some((x) => /Prime-Treffer/.test(x)), e.dialogTexte())
+  pruefe('die Zeilen tragen den gemerkten Titel statt „Prime-Treffer“ oder des Suchbegriffs', e.dialogTexte().includes('Fischen Impossible (gemerkt) · B01MSMV5MA') && !e.dialogTexte().some((x) => /Prime-Treffer/.test(x)), e.dialogTexte())
 }
 
 async function eineKarteGenuegt() {

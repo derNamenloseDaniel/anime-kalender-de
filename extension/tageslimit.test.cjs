@@ -113,6 +113,8 @@ async function senden() {
     const kd = { JSON, globalThis: {} }
     kd.globalThis = kd
     vm.runInNewContext(readFileSync(__dirname + '/disney-durchgang.js', 'utf8'), kd)
+    vm.runInContext(readFileSync(__dirname + '/durchgang-ende.js', 'utf8'), kd)
+    const endeText = (ende) => kd.akDurchgangEndeText(kd.akDisneyEndeDaten(ende, (u) => u))
     const m = new Map()
     const w = { geoeffnet: [], ende: null, grenze: null }
     const A = { id: 'a', url: 'https://www.disneyplus.com/series/a/1' }
@@ -131,7 +133,7 @@ async function senden() {
     w.grenze = 'Tageslimit erreicht, weiter ab 02:00'
     lauf.gemeldet({ ok: false })
     pruefe('Meldung scheitert am Limit: der Durchgang endet, öffnet keinen weiteren Titel', w.geoeffnet.length === 1 && w.ende?.grund === w.grenze, w)
-    pruefe('die Endanzeige nennt das Limit', /Tageslimit erreicht, weiter ab 02:00/.test(kd.akDisneyEndeText(w.ende, (u) => u)), kd.akDisneyEndeText(w.ende, (u) => u))
+    pruefe('die Endanzeige nennt das Limit', /Tageslimit erreicht, weiter ab 02:00/.test(endeText(w.ende)), endeText(w.ende))
     const w2 = { geoeffnet: [], ende: null }
     const lauf2 = kd.akDisneyDurchgang({
       speicher: { getItem: () => null, setItem: () => {}, removeItem: () => {} },

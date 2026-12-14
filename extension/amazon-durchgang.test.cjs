@@ -27,9 +27,13 @@ const zustandsBlock = (() => {
   return a < 0 || b < 0 ? '' : quelle.slice(a, b + '  const primeFrames = new Map()'.length)
 })()
 /* Die Hilfen aus `prime-titelseite.js` laden laut Manifest vor `amazon.js` — hier vor dem Block. */
-const hilfen = readFileSync(__dirname + '/prime-titelseite.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8')
+const hilfen = ['durchgang-ende.js', 'prime-titelseite.js', 'prime-durchgang-suche.js', 'prime-titel-abgleich.js', 'prime-staffel-treffer.js']
+  .map((d) => readFileSync(__dirname + '/' + d, 'utf8'))
+  .join(String.fromCharCode(10)) + '\nvar staffelImTitel = globalThis.akPrimeTitelAbgleich.staffelImTitel\n'
 const gtiSprungAttrappe = 'var gtiSprungMerken = () => {}\n' // in amazon.js weit oben; die Gti-Prüfung unten ersetzt sie
 const block = hilfen + '\n' + gtiSprungAttrappe + zustandsBlock + '\n' + quelle.slice(von, bis)
+/** Der Endbericht als Text, wie ihn der gemeinsame Endkasten zeigt (`durchgang-ende.js`). */
+const endeText = (kx, ende) => kx.akDurchgangEndeText(kx.akPrimeEndeDaten(ende))
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
@@ -144,6 +148,13 @@ function welt({ imFrame = false, speicher = neuerSpeicher(), suchen = {}, auswah
   vm.createContext(kontext)
   kontext.selbstGemeldeteSeiten = new Set()
   kontext.auswahlKopf = (u) => suchen[u] ?? null
+  kontext.erwartungZu = (u) => auswahl[u] ?? null
+  w.gespeichert = []
+  kontext.auswahlSpeichern = (a, kennungen) => {
+    w.gespeichert.push({ suchUrl: a.suchUrl, titel: a.titel, kennungen })
+    auswahl[a.suchUrl] = kennungen
+    return Promise.resolve(true)
+  }
   kontext.auswahlZeilen = () => kontext.akPrimeAuswahlZeilen(auswahl, kontext.auswahlKopf, (k) => kontext.selbstGemeldeteSeiten.has(k))
   kontext.kartenOffen = () => kontext.auswahlZeilen().filter((z) => !z.gemeldet).length
   vm.runInContext(readFileSync(__dirname + '/prime-region.js', 'utf8'), kontext)
@@ -219,7 +230,7 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   const ende = w.ende()
   pruefe('ohne Suchaufträge endet der Lauf mit „nichts mehr offen"', ende?.grund === 'nichts mehr offen', ende)
   pruefe('das Ende nennt die übersprungenen Staffeln; die Zahl der Suchen wird erst beim Anzeigen gerechnet, nicht beim Beenden gemerkt (Daniel, 20.11.2026: „1 Suche offen“ sprang beim Navigieren auf 0)', ende?.uebersprungen?.length === 4 && !('suchen' in ende), ende)
-  pruefe('… und die Anzeige rechnet sie aus dem Stand von jetzt', readFileSync(__dirname + '/prime-listen-zeilen.js', 'utf8').includes('akPrimeEndeText({ ...ende, suchen: suchOffen().length })'))
+  pruefe('… und die Anzeige rechnet sie aus dem Stand von jetzt', readFileSync(__dirname + '/prime-listen-zeilen.js', 'utf8').includes('akPrimeEndeDaten({ ...ende, suchen: suchOffen().length })'))
   pruefe('am Ende holt die Seite den Briefkasten neu — sonst „nur auf diesem Rechner“ (26.09.2026)', w.briefkasten === 1, w.briefkasten)
   pruefe('Nachabruf: vor Ablauf von 5 s kein zweiter Abruf', (w.vergehen(4_999), w.briefkasten === 1), w.briefkasten)
   w.vergehen(5_001)
@@ -495,7 +506,7 @@ for (const [text, teil, ort] of [
   pruefe('Frame stumm: der Eintrag nennt den Titel statt „?“', /^Naruto – /.test(eintrag) && !/^\?/.test(eintrag), eintrag)
   pruefe('Frame stumm: Grund mit Frame-Adresse, nicht nur „Frame antwortet nicht“', /Frame antwortet nicht .*Frame-Adresse https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR\?ref_=atv_dl_rdr/.test(eintrag), eintrag)
   pruefe('Frame stumm: der Link der Seite steht dahinter', /→ https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR$/.test(eintrag), eintrag)
-  pruefe('Abschlussliste: kein „?“ als Titel', !/^• \?/m.test(k.akPrimeEndeText({ grund: 'nichts mehr offen', uebersprungen: w.lauf().uebersprungen, suchen: 0 })))
+  pruefe('Abschlussliste: kein „?“ als Titel', !/^• \?/m.test(endeText(k, { grund: 'nichts mehr offen', uebersprungen: w.lauf().uebersprungen, suchen: 0 })))
 }
 
 /* Lebenszeichen des Frames: der Grund nach 90 s nennt dessen Adresse und Seitentitel. */
@@ -550,7 +561,7 @@ for (const [text, teil, ort] of [
   w.ergebnis(w.offen()[0], { ok: false, grund: 'Knopf blieb bei: 75 Folgen gelesen (von 100 fehlen Folge 73–97)', abschnitte: ['73–97: 0/25, HTTP 200'], staffeln: [] })
   pruefe('Steuerung: der Eintrag nennt den Grund', /^Naruto – Knopf blieb bei: 75 Folgen gelesen \(von 100 fehlen Folge 73–97\) → https:\/\/www\.amazon\.de\/gp\/video\/detail\/B07VP6VPVR$/.test(w.lauf().uebersprungen[0]), w.lauf().uebersprungen)
   pruefe('Steuerung: die Spur trägt die Abschnitte', w.lauf().spur.some((s) => s.was === 'seite' && s.abschnitte?.[0] === '73–97: 0/25, HTTP 200'), w.lauf().spur)
-  pruefe('Endanzeige: Titel und Grund stehen in der Liste, als „selbst prüfen“ benannt', /\n• Naruto – Knopf blieb bei: 75 Folgen/.test(w.kontext.akPrimeEndeText({ grund: 'nichts mehr offen', uebersprungen: w.lauf().uebersprungen, suchen: 0 })))
+  pruefe('Endanzeige: Titel und Grund stehen in der Liste, als „selbst prüfen“ benannt', /\n• Naruto – Knopf blieb bei: 75 Folgen/.test(endeText(w.kontext, { grund: 'nichts mehr offen', uebersprungen: w.lauf().uebersprungen, suchen: 0 })))
 }
 
 /*
@@ -800,6 +811,31 @@ for (const [text, teil, ort] of [
   pruefe('… jede mit dem Auftrag im Tab-Speicher und ihrer Query in der Adresse', s.offen()[0].src.endsWith('_s2') && s.gemerkt.at(-1).zielAsin === 'B0GXHFZ68B', s.gemerkt.at(-1))
 }
 
+/*
+  **Reihenkarte für Staffel 2 (Daniel, 13.12.2026, „The Detective Is Already Dead"):** Gewählt ist B0BXVV5ZWT (S1, die
+  einzige Karte der Suche), Staffel 2 hat im Staffelwähler die eigene ASIN B0HKK8388T. Der Lauf bindet die Wahl an
+  B0HKK8388T, besucht nur sie, und nach der Meldung ist nichts mehr offen — ohne Handgriff.
+*/
+{
+  const DET = 'https://www.amazon.de/s?k=Detective%20Is%20Already%20Dead%202&i=instant-video'
+  const [S1, S2] = ['B0BXVV5ZWT', 'B0HKK8388T']
+  const wahl = [
+    { kennung: S1, nummer: 1, gewaehlt: true, link: `/gp/video/detail/${S1}?ref_=atv_dp_season_select_s1` },
+    { kennung: S2, nummer: 2, gewaehlt: false, link: `/gp/video/detail/${S2}?ref_=atv_dp_season_select_s2` },
+  ]
+  const d = welt({ suchen: { [DET]: { titel: 'The Detective Is Already Dead: Staffel 2', suchbegriff: 'Detective Is Already Dead 2', folgen: 13 } }, auswahl: { [DET]: [S1] } })
+  d.kontext.liste = {}
+  d.kontext.listenId = 'x'
+  vm.runInContext('primeLaufStarten()', d.kontext)
+  pruefe('Detective: der Lauf beginnt auf der gewählten Reihenkarte (S1)', d.offen()[0]?.src.endsWith(S1), d.offen().map((f) => f.src))
+  /* Auf S1 verbirgt `staffelZeilen()` den Knopf: der Frame meldet „kein Knopf". */
+  d.ergebnis(d.offen()[0], { ok: true, grund: 'kein Knopf', gesendet: false, hier: S1, staffeln: wahl })
+  pruefe('Detective: die Wahl ist an Staffel 2 gebunden (B0HKK8388T)', JSON.stringify(d.gespeichert.at(-1)?.kennungen) === JSON.stringify([S2]) && d.gespeichert.at(-1)?.suchUrl === DET, d.gespeichert)
+  pruefe('Detective: als Nächstes Staffel 2, mit Zielseite B0HKK8388T im Auftrag', d.offen().length === 1 && d.offen()[0].src.endsWith(S2) && d.gemerkt.at(-1)?.zielAsin === S2, d.offen().map((f) => f.src))
+  d.ergebnis(d.offen()[0], { hier: S2, staffeln: wahl.map((s) => ({ ...s, gewaehlt: s.nummer === 2 })) })
+  pruefe('Detective: nach der Meldung von S2 ist kein Eintrag mehr offen, der Lauf endet', d.kontext.kartenOffen() === 0 && d.lauf() === null && d.frames.length === 2, { offen: d.kontext.kartenOffen(), frames: d.frames.map((f) => f.src) })
+}
+
 /* A4/A5 (Prüfer): Name der fehlgeschlagenen Suche, gti ohne Query. */
 {
   const w = welt()
@@ -835,18 +871,22 @@ for (const [text, teil, ort] of [
   pruefe('Zähler: der Nenner steht beim Start fest (2 Titel + 3 Karten) und wandert nie', lebend.length >= 4 && lebend.every((z) => z.gesamt === 5), lebend)
   pruefe('Zähler: nr wächst nie über den Nenner und fällt nie', lebend.every((z, i) => z.nr <= z.gesamt && (i === 0 || z.nr >= lebend[i - 1].nr)), lebend)
   pruefe('Zähler: jede gewählte Karte ist ein Schritt, am Ende 5 von 5', lebend.at(-1).nr === 5 && w.ende().erledigt === 5, [lebend.at(-1), w.ende()])
-  const text = w.kontext.akPrimeEndeText(w.ende())
-  pruefe('Bericht: Kopf mit Titel- und Seitenzahl', /^Durchgang fertig · 5 Titel · \d+ Seiten gemeldet(\n.*)?$/.test(text), text)
+  const text = endeText(w.kontext, w.ende())
+  pruefe('Bericht: Kopf, dann Titel- und Seitenzahl', /^Durchgang fertig\n5 Titel · \d+ Seiten gemeldet(\n[\s\S]*)?$/.test(text), text)
 }
 
 {
-  const text = welt().kontext.akPrimeEndeText({ grund: 'nichts mehr offen', erledigt: 5, seiten: 12, uebersprungen: ['Naruto – Knopf blieb bei: x', 'Bleach – y'], suchen: 2 })
+  const text = endeText(welt().kontext, { grund: 'nichts mehr offen', erledigt: 5, seiten: 12, uebersprungen: ['Naruto – Knopf blieb bei: x', 'Bleach – y'], suchen: 2 })
   pruefe(
-    'Bericht: Kopf, je übersprungenem Titel eine Zeile, Suchaufträge am Ende',
-    text === 'Durchgang fertig · 5 Titel · 12 Seiten gemeldet\n2 selbst prüfen:\n• Naruto – Knopf blieb bei: x\n• Bleach – y\n2 Suchaufträge von Hand',
+    'Bericht: Kopf, Zahlen (Suchaufträge als Zahl), je Titel eine Zeile unter „selbst prüfen“',
+    text === 'Durchgang fertig\n5 Titel · 12 Seiten gemeldet · 2 Suchaufträge von Hand\nselbst prüfen (2):\n• Naruto – Knopf blieb bei: x\n• Bleach – y',
     text,
   )
-  pruefe('Bericht: ein Abbruch nennt den Grund im Kopf', /^Durchgang beendet · von Hand · 1 Titel/.test(welt().kontext.akPrimeEndeText({ grund: 'von Hand', erledigt: 1, uebersprungen: [], suchen: 0 })))
+  pruefe('Bericht: ein Abbruch nennt den Grund im Kopf', /^Durchgang abgebrochen · von Hand\n1 Titel/.test(endeText(welt().kontext, { grund: 'von Hand', erledigt: 1, uebersprungen: [], suchen: 0 })))
+  const eintrag = welt().kontext.akPrimeHandEintrag('Bleach · Staffel 2 – Seitentitel „Prime Video – x“ → https://www.amazon.de/gp/video/detail/B1')
+  pruefe('Handliste: Titel, Grund und Adresse getrennt (Titel wird ein Link)', eintrag.titel === 'Bleach · Staffel 2' && eintrag.grund === 'Seitentitel „Prime Video – x“' && eintrag.url === 'https://www.amazon.de/gp/video/detail/B1', eintrag)
+  const ohne = welt().kontext.akPrimeHandEintrag('ohne Titel')
+  pruefe('Handliste: Zeile ohne Grund und Adresse bleibt Titel', ohne.titel === 'ohne Titel' && ohne.url === null && ohne.grund === null, ohne)
 }
 
 console.log('')

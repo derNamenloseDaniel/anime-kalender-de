@@ -1,6 +1,6 @@
 ---
 name: autonomer-modus
-description: "Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonomer modus bis 20 uhr\"), auch bei „start“ allein oder „weiter, autonomen modus starten“ (Morgenstart, Ende 23:30): zuerst Wecker stellen, Ablauf je Wachphase, Arbeitsquellen, Rückfragegrenzen."
+description: "Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonomer modus bis 20 uhr“), auch bei „start“ allein: Wecker, Ablauf je Wachphase, Arbeitsquellen, Rückfragegrenzen."
 ---
 
 # Autonomer Modus: der erste Handgriff ist der Wecker
@@ -34,6 +34,7 @@ Noch vor jeder Recherche, jedem Werkzeugaufruf zur Sache, jeder Planung:
    bei „weiter“ in einer neuen Sitzung mit Übergabe „Autonomer Modus“ wird der Modus mit
    diesem Ende gestartet. Ein autonomer Modus ohne Ende gibt es nie.
    **„start“ allein ist der Morgenstart** (Daniel, 24.11.2026: „das ‚weiter. autonomen modus starten‘ was ich jeden morgen sage, soll auch mit ‚start‘ funktionieren“). Er bedeutet dasselbe wie „weiter, autonomen Modus starten“: Ende 23:30, Orchester ablösen (ab 10.12.2026 heißt das: `gh issue edit 4420 --remove-label orchester-aktiv`, sonst arbeitet es tagsüber weiter; Abschnitt „Tagbetrieb“ in `docs/wissen/cloud-orchester.md`), Nachtbericht auswerten, sobald er im Issue steht (fehlt er beim Morgenstart, schreibt ihn das Orchester beim nächsten Wecken nach dem Entfernen des Labels, also binnen einer Stunde; bis dahin weiter nach Rang), dann nach Rang (`node tools/naechster.mjs`). Es startet nur die Schleife, nie einen Server oder Dauerlauf.
+   **Übernahme vom Orchester (Daniel, 14.12.2026):** erst `orchester-aktiv` an Issue 4420 entfernen, dann `node C:/code/ai/anime-kalender-privat/sync.mjs runter`. Es holt, was das Orchester in `stand.md`, Lagebuch, Ziele und Wissen geschrieben hat, auf den PC; erst danach lokal schreiben.
 2. **Prüfen, ob schon eine Schleife läuft** (`TaskList`). Zwei Schleifen auf denselben Auftrag
    wecken doppelt und arbeiten gegeneinander.
 3. **Marker schreiben:** Endzeit (ISO, mit Offset) in `~/.claude/autonomer-modus/<Sitzungs-ID>.txt` (Sitzungs-ID = Name des Scratchpad-Ordners bzw. der Transkript-Datei; je Sitzung ein Marker, damit Routinen und andere Sitzungen nicht mitlaufen — Daniel, 14.10.2026)
@@ -181,7 +182,7 @@ Beim Beenden den eigenen Marker `autonomer-modus/<Sitzungs-ID>.txt` löschen (Mo
   erst morgen kommt. Dann wird das gesagt, mit der Liste, und die Schleife endet; sie läuft
   nicht als leere Hülle bis zur Endzeit weiter.
 
-**Abo-Verbrauch (Daniel 04.12.2026, „F172 Regel 40“):** Um 23:30 per `get_usage` den Wochenverbrauch (alle Modelle, %) als Zeile `JJJJ-MM-TT HH:MM · <n> %` in `daniel-zum-abarbeiten/berichte/abo-verbrauch.md` anhängen. Liegt die Woche im Monat nie über 40 %: F-Zeile „kleiner“ (Abo verkleinern?), sonst nur Zeile „behalten“.
+**Abo-Verbrauch (Daniel 04.12.2026, „F172 Regel 40“):** Um 23:30 per `get_usage` den Wochenverbrauch (alle Modelle, %) als Zeile `JJJJ-MM-TT HH:MM · <n> %` in `daniel-zum-abarbeiten/berichte/abo-verbrauch.md` anhängen. Liegt die Woche im Monat nie über 40 %: F-Zeile „kleiner“ (Abo verkleinern?), sonst nur Zeile „behalten“. **Takt (Daniel 13.12.2026):** Die Zeile bekommt die Ausgabe von `node tools/kontingent-takt.mjs <n>` angehängt; über Takt setzt der Dirigent `orchester-sparen` und den Marker `~/.claude/sparmodus.txt` (im Home des Dirigenten), unter Takt löscht er beides. Beim Morgenstart ebenso prüfen (`docs/wissen/cloud-orchester.md`, „Kontingent-Takt“).
 
 Ein neuer Auftrag von Daniel mitten in der Schleife hat **Vorrang**: erst seine Sache, dann
 die Schleife fortsetzen. Der Weckruf wird dabei neu gesetzt, sonst endet der Turn mit seiner

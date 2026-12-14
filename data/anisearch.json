@@ -696961,13 +696961,14 @@
           "language": "Japanisch",
           "title": "Mahou Tsukai no Yoru",
           "titleNative": "Mahō Tsukai no Yoru",
-          "status": "Zukünftig",
+          "status": "Abgeschlossen",
           "released": "20.11.2026"
         },
         {
           "language": "Englisch",
           "title": "Witch on the Holy Night",
           "status": "Zukünftig",
+          "dubbed": true,
           "released": "28.01.2027",
           "publisher": [
             "Crunchyroll"
@@ -696977,6 +696978,7 @@
           "language": "Deutsch",
           "title": "Witch on the Holy Night",
           "status": "Zukünftig",
+          "dubbed": true,
           "released": "26.01.2027",
           "publisher": [
             "Crunchyroll"
@@ -696986,6 +696988,7 @@
           "language": "Spanisch",
           "title": "Witch on the Holy Night",
           "status": "Zukünftig",
+          "dubbed": true,
           "released": "28.01.2027",
           "publisher": [
             "Crunchyroll"
@@ -696995,6 +696998,7 @@
           "language": "Französisch",
           "title": "Witch on the Holy Night",
           "status": "Zukünftig",
+          "dubbed": true,
           "released": "27.01.2027",
           "publisher": [
             "Crunchyroll"
@@ -697004,6 +697008,7 @@
           "language": "Italienisch",
           "title": "Witch on the Holy Night",
           "status": "Zukünftig",
+          "dubbed": true,
           "released": "28.01.2027",
           "publisher": [
             "Crunchyroll"
@@ -697024,6 +697029,18 @@
         {
           "name": "Notes Co., Ltd.",
           "role": "Original Work"
+        },
+        {
+          "name": "Susumu TAKEUCHI",
+          "role": "Direction"
+        },
+        {
+          "name": "Moe TSUZUGI",
+          "role": "Character Design"
+        },
+        {
+          "name": "Hideyuki FUKASAWA",
+          "role": "Music"
         }
       ],
       "adaptedFrom": "Visual Novel",
@@ -697035,13 +697052,17 @@
         {
           "name": "Mahoyo Movie",
           "url": "https://mahoyo-movie.com/"
+        },
+        {
+          "name": "Mahoyo Movie En",
+          "url": "https://mahoyo-movie-en.com/"
         }
       ],
       "synonyms": [
         "Mahoyo Movie"
       ]
     },
-    "fetchedAt": "2026-11-13T06:01:02.295Z"
+    "fetchedAt": "2026-12-13T06:01:37.900Z"
   },
   "143145": {
     "anisearchId": 16947,
@@ -784230,7 +784251,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:02:56.133Z"
+    "fetchedAt": "2026-12-13T06:01:03.620Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -851707,7 +851728,7 @@
         "There’s No Freaking Way I’ll Be Your Lover! Unless… (Folge 13-17)"
       ]
     },
-    "fetchedAt": "2026-12-13T04:03:03.075Z"
+    "fetchedAt": "2026-12-13T06:01:10.481Z"
   },
   "199150": {
     "anisearchId": 20902,
@@ -861792,6 +861813,77 @@
       ]
     },
     "fetchedAt": "2026-10-10T18:10:09.503Z"
+  },
+  "205907": {
+    "anisearchId": 22150,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "China",
+          "title": "Huowang",
+          "titleNative": "Huo Wang",
+          "status": "Laufend",
+          "released": "05.12.2026 - ?"
+        },
+        {
+          "language": "Englisch",
+          "title": "Huo Wang",
+          "status": "Laufend",
+          "released": "09.12.2026 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Huo Wang",
+          "status": "Laufend",
+          "released": "09.12.2026 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Huo Wang",
+          "status": "Laufend",
+          "released": "09.12.2026 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Huo Wang",
+          "status": "Laufend",
+          "released": "09.12.2026 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Huo Wang",
+          "status": "Laufend",
+          "released": "09.12.2026 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        }
+      ],
+      "format": "Web",
+      "episodes": 18,
+      "season": "Winter 2026/27",
+      "studios": [
+        "D.ROCK-ART"
+      ],
+      "adaptedFrom": "Web Novel",
+      "synonyms": [
+        "Dao of the Bizarre Immortal"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:01:44.750Z"
   },
   "205909": {
     "anisearchId": 21161,
@@ -877330,6 +877422,40 @@
     },
     "fetchedAt": "2026-10-10T18:25:04.253Z"
   },
+  "215695": {
+    "anisearchId": 22152,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Koma-Dori Mofumofu Parade",
+          "titleNative": "こまどり モフモフパレード",
+          "status": "Zukünftig",
+          "released": "10.01.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Winter 2026/27",
+      "adaptedFrom": "Videospiel",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/mofmof_parade"
+        },
+        {
+          "name": "Mofmofparade Bn Ent",
+          "url": "https://mofmofparade.bn-ent.net/komamof"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:01:51.604Z"
+  },
   "215791": {
     "anisearchId": 21913,
     "streams": [],
@@ -882321,5 +882447,287 @@
       ]
     },
     "fetchedAt": "2026-12-10T06:02:31.366Z"
+  },
+  "220827": {
+    "anisearchId": 22148,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ogami Tsumiki to Ki Nichijou.",
+          "titleNative": "Ogami Tsumiki to Ki Nichijō.",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "studios": [
+        "A-1 Pictures Inc."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/tsumiki_anime"
+        },
+        {
+          "name": "Tsumiki Ogami",
+          "url": "https://tsumiki-ogami.com/"
+        }
+      ],
+      "synonyms": [
+        "Tsumiki Ogami & the Strange Everyday Life.",
+        "Tsumiki Ogami’s Not-So-Ordinary Life"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:01:58.444Z"
+  },
+  "220835": {
+    "anisearchId": 22149,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Maydare Tensei Monogatari",
+          "titleNative": "メイデーア転生物語",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Light Novel",
+      "synonyms": [
+        "Tales of Reincarnation in Maydare: This World’s Worst Witch",
+        "Wiedergeburt in Maydare: Die bösartigste Hexe der Welt"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:02:05.296Z"
+  },
+  "220874": {
+    "anisearchId": 22155,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Black Night Parade",
+          "titleNative": "ブラックナイトパレード",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "studios": [
+        "LIDEN FILMS Inc."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/yj_bnp"
+        },
+        {
+          "name": "Blacknightparade",
+          "url": "https://blacknightparade.jp/"
+        }
+      ],
+      "synonyms": [
+        "Père Fouettard Corporation"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:02:12.143Z"
+  },
+  "220875": {
+    "anisearchId": 22156,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Yami Shibai 18",
+          "titleNative": "闇芝居 18",
+          "status": "Zukünftig",
+          "released": "10.01.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Winter 2026/27",
+      "studios": [
+        "ILCA, Inc."
+      ],
+      "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/yamishibai_TX"
+        },
+        {
+          "name": "TV Tokyo",
+          "url": "https://www.tv-tokyo.co.jp/anime/yamishibai18/"
+        }
+      ],
+      "synonyms": [
+        "Theatre of Darkness: Yamishibai 18"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:02:18.997Z"
+  },
+  "220876": {
+    "anisearchId": 22154,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tensei Majo wa Horobi o Tsugeru",
+          "titleNative": "転生魔女は滅びを告げる",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/ten_maho_anime"
+        },
+        {
+          "name": "Ten Maho",
+          "url": "https://ten-maho.com/"
+        }
+      ],
+      "synonyms": [
+        "A Reincarnated Witch Spells Doom",
+        "The Reborn Witch Foretells Destruction",
+        "Mein neues Leben als Hexe in einer fremden Welt",
+        "Sorcière d’un autre monde",
+        "Tensei Majo wa Horobi wo Tsugeru"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:02:25.843Z"
+  },
+  "220953": {
+    "anisearchId": 22160,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Eiga Crayon Shin-chan: Chichin O-Puipui! Mahou no AhoNewWorld",
+          "titleNative": "Eiga Crayon Shin-chan: Chichin O-Puipui! Mahō no AhoNewWorld",
+          "status": "Zukünftig",
+          "released": "2027"
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "season": "Sommer 2027",
+      "studios": [
+        "Shin-ei Animation Co., Ltd."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/crayon_official"
+        },
+        {
+          "name": "Shinchan Movie",
+          "url": "https://shinchan-movie.com/2027/"
+        }
+      ],
+      "synonyms": [
+        "Crayon Shin-chan Movie 35"
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:02:32.696Z"
+  },
+  "220957": {
+    "anisearchId": 22157,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Futsuu no Keion-bu",
+          "titleNative": "Futsū no Keion-bu",
+          "status": "Zukünftig",
+          "released": "07.2027 - ?"
+        },
+        {
+          "language": "Englisch",
+          "title": "Girl Meets Rock!",
+          "status": "Zukünftig",
+          "released": "07.2027 - ?",
+          "publisher": [
+            "Aniplex of America Inc."
+          ]
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Sommer 2027",
+      "studios": [
+        "A-1 Pictures Inc.",
+        "Psyde Kick Studio"
+      ],
+      "staff": [
+        {
+          "name": "Tetsuo IDEUCHI",
+          "role": "Original Work"
+        },
+        {
+          "name": "Takayuki KIKUCHI",
+          "role": "Direction"
+        },
+        {
+          "name": "Yuu SAITOU",
+          "role": "Character Design"
+        },
+        {
+          "name": "Makoto MIYAZAKI",
+          "role": "Music"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/FutsunoKeionbu"
+        },
+        {
+          "name": "Futsunokeionbu",
+          "url": "https://futsunokeionbu.com/"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-13T06:02:39.536Z"
   }
 }

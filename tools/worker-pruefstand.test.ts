@@ -17,6 +17,7 @@ const pruefe = (bedingung: boolean, text: string) => {
 
 const ERZEUGT = '2026-10-11T16:00:00.000Z'
 const VOR_PRUEFSTAND = '2026-10-10T10:00:00.000Z'
+const VOR_SEIT = '2026-10-08T10:00:00.000Z'
 const NACH_PRUEFSTAND = '2026-10-11T17:00:00.000Z'
 const URL_NORMAL = 'https://www.disneyplus.com/browse/entity-normal'
 const URL_ALT = 'https://www.disneyplus.com/browse/entity-wiedervorlage-alt'
@@ -53,13 +54,19 @@ const wv = disney([
   { url: URL_ALT, titel: 'Alt', seit: '2026-10-09' },
   { url: URL_NEU, titel: 'Neu', seit: '2026-10-09' },
 ])
-const wvAlt = [meldung(URL_ALT, VOR_PRUEFSTAND, 0)]
+/* 13.12.2026: „alt“ heißt vor dem `seit` der Wiedervorlage („7 statt 9“); eine wartende Antwort danach erledigt sie (unten). */
+const wvAlt = [meldung(URL_ALT, VOR_SEIT, 0)]
 const wvErg = await rechneEinen([...wvAlt, meldung(URL_NEU, NACH_PRUEFSTAND, 0)], wv)
-pruefe(wvErg.ziele.some((z) => z.url === URL_ALT), 'alt gemeldet (im Briefkasten, vor dem Prüfstand): offen')
+pruefe(wvErg.ziele.some((z) => z.url === URL_ALT), 'alt gemeldet (im Briefkasten, vor dem seit der Wiedervorlage): offen')
 pruefe(!wvErg.ziele.some((z) => z.url === URL_NEU), 'neu gemeldet (nach dem Prüfstand): erledigt')
 pruefe(wvErg.titel === 1 && wvErg.offen === 1, 'Zahlen: ein Titel offen')
 const wvUebernommen = await rechneEinen([meldung(URL_NEU, NACH_PRUEFSTAND, 1)], wv)
 pruefe(!wvUebernommen.ziele.some((z) => z.url === URL_NEU), 'neu gemeldet und schon übernommen: erledigt')
+const wvWartet = await rechneEinen([meldung(URL_ALT, VOR_PRUEFSTAND, 0)], wv)
+pruefe(
+  !wvWartet.ziele.some((z) => z.url === URL_ALT) && wvWartet.titel === 1,
+  'nach dem seit, vor dem Prüfstand gemeldet, wartet auf Übernahme: erledigt (13.12.2026, „schon gemeldet“)',
+)
 const wvOhneSeit = await rechneEinen(wvAlt, disney([{ url: URL_ALT, titel: 'Alt' }]))
 pruefe(wvOhneSeit.titel === 0, 'dieselbe alte Meldung bei einem Ziel ohne seit: erledigt (der Unterschied ist das seit)')
 

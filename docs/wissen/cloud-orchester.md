@@ -15,9 +15,15 @@ Stand 22.11.2026, 02:00 UTC (erste und zweite Nacht, Auftrag Issue 4420). Alle Z
 
 - **Anlass:** In der Woche 02.–09.12.2026 lagen von 94 h Cloud-Fenster nur 30,4 h unter Arbeit. Nach dem Selbst-Ende des Orchesters (~10:00 UTC) blieb es bis zum Morgenstart des Dirigenten 2,1 h, 5,6 h und 3,5 h still. Daniel gab den Vorschlag am 09.12.2026 um 17:38 mit „machen“ frei.
 - **Regel:** Das Orchester vergibt, solange das Label `orchester-aktiv` gesetzt ist, auch tagsüber. Den Nachtbericht schreibt es beim ersten Wecken ab 10:45 UTC, einmal je Nacht, und arbeitet danach weiter. Was danach geschieht, steht in der Lage unter `### Tag`. Beim Morgenstart („start“) entfernt der Dirigent das Label; erst dann endet das Orchester (Schritt 1 des Auftrags). Steht dann noch kein Nachtbericht im Issue (Morgenstart vor 10:45 UTC), schreibt ihn das Orchester in Schritt 1 vor dem Ende, also beim nächsten stündlichen Wecken (so im Routine-Auftrag seit 09.12.2026); der Dirigent wertet ihn aus, sobald er da ist.
-- **Sparbetrieb:** Liegt der Wochenverbrauch beim Abend-Ende über 85 %, setzt der Dirigent zusätzlich das Label `orchester-sparen`. Dann gilt das alte Ende: ab 10:00 UTC keine Vergabe, nach dem Nachtbericht nimmt das Orchester `orchester-aktiv` selbst weg.
-- **Routine:** Cron seit 09.12.2026 `CRON_TZ=UTC 25 22,23,0-16 * * *` (vorher `0-7`); der Auftrag steht in der Routine (Routinen-Kennung trig_01WVBpUWZpqoJmP382XJoGdY, kein Code-Name), Schritte 4 und 7.
+- **Sparbetrieb (seit 13.12.2026 nach Takt, vorher „über 85 %“):** Der Dirigent misst `node tools/kontingent-takt.mjs <Prozent>` (Grenze = 75 % × Stunden seit Reset Fr 01:00 Berlin / 156 h; ab Do 13:00 intensiv). Über Takt setzt er das Label `orchester-sparen`: höchstens 3 Bauer gleichzeitig, nur Sonnet (Haiku für Kleines), keine selbst gesetzten Aufgaben außer Ziel Volle Daten. Keine PR-Zahl als Token-Grenze (Daniel 13.12.2026: „ein pr kann 1 zeile code sein oder 200k zeilen“); die PR-Grenze 60 bleibt, nur als Schutz vor GitHub-Schreiblast. Unter Takt gilt Normalbetrieb (5 Bauer). Auch im Sparbetrieb gibt es kein Ende nach Uhrzeit (Daniel, 14.12.2026 00:18: „es soll nicht zeitlich limitiert sein, sondern bis du übernimmst … damit auch mal mehrere tage gearbeitet werden kann“): Das Orchester vergibt weiter, bis der Dirigent `orchester-aktiv` entfernt, und schreibt bei mehrtägigem Lauf je Tag einen Nachtbericht.
+- **Routine:** Cron seit 14.12.2026 `CRON_TZ=UTC 25 * * * *`, also rund um die Uhr (vorher `25 22,23,0-16`, davor `0-7`); der Auftrag steht in der Routine (Routinen-Kennung trig_01WVBpUWZpqoJmP382XJoGdY, kein Code-Name), Schritte 4 und 7.
 - **Messung:** `node tools/nacht-stillstand.mjs` (in Bau) misst je Fenster Arbeit und Stillstand (Lücke ab 30 min); die Zeile kommt in den Tagesbericht.
+
+## Kontingent-Takt (13.12.2026)
+
+- **Anlass:** Daniel, 13.12.2026 18:16, Wochenverbrauch 45 % am Sonntag: „es soll nur intensiv gearbeitet werden in den 12h vor reset (1 uhr jede woche freitag lokale zeit), ansonsten normaler arbeitstakt wie gewohnt“.
+- **Regel:** Reset Fr 01:00 Europe/Berlin. Fr 01:00 bis Do 13:00 (156 h): Takt-Grenze = 75 % × Stunden seit Reset / 156; darüber Sparbetrieb, darunter Normalbetrieb. Do 13:00 bis Fr 01:00: intensiv, Restkontingent nutzen.
+- **Werkzeug:** `node tools/kontingent-takt.mjs <prozent> [--jetzt <ISO>] [--json]`, Test `tools/kontingent-takt.test.mjs` (Zeitumstellung über Intl). Beispiel So 13.12. 18:16 bei 45 %: Grenze 31 % → sparen.
 
 ## Ergebnis der ersten Nacht (bis 03:40)
 

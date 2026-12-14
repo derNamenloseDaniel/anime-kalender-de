@@ -1,6 +1,6 @@
 ---
 name: pruef-technik
-description: "Lange Prüftechnik für Bauer und Prüfer: Mutationsprobe (Basislauf, Formelvariablen, Grenzen, neue Exporte, Mutationsliste), Rückrechnung neuer Ableitungsregeln, Bedrohungsmodell bei Wächtern. Vor jeder Mutationsprobe lesen."
+description: "Vor jeder Mutationsprobe (Bauer, Prüfer): Basislauf, Formelvariablen, Grenzen, neue Exporte, Mutationsliste; dazu Rückrechnung neuer Ableitungsregeln und Bedrohungsmodell bei Wächtern."
 ---
 
 # Prüftechnik (aus der Auftragsvorlage, 20.10.2026)

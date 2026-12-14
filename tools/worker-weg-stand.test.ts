@@ -36,7 +36,7 @@ const weg = (url: string) => ({
   notiz: 'Disney+ meldet: nicht in deinem Gebiet verfügbar',
 })
 
-async function offeneZiele(erzeugtAm: string, meldungen: string[], nachher?: (env: ReturnType<typeof umgebung>) => Promise<void>) {
+async function offeneZiele(erzeugtAm: string, meldungen: string[], nachher?: (env: ReturnType<typeof umgebung>) => Promise<void>, seitWeg = '2026-10-15') {
   const db = neueDatenbank()
   const h: Hilfe = { geschrieben: 0 }
   const env = umgebung(db, h)
@@ -51,7 +51,7 @@ async function offeneZiele(erzeugtAm: string, meldungen: string[], nachher?: (en
       gesamt: 2,
       gemeldet: 0,
       ziele: [
-        { url: WEG, titel: 'Bleach', seit: '2026-10-15' },
+        { url: WEG, titel: 'Bleach', seit: seitWeg },
         { url: ANDERE, titel: 'Aoashi', seit: '2026-08-26' },
       ],
     },
@@ -68,7 +68,10 @@ console.log('weg ohne Folgennummer')
   pruefe(!davor.urls.includes(WEG) && davor.urls.includes(ANDERE), 'weg nach dem Prüfstand: die Wiedervorlage ist erledigt, die andere bleibt offen')
   pruefe(davor.titel === 1, 'Zahl: ein Titel offen')
   const danach = await offeneZiele(NACH, [WEG])
-  pruefe(danach.urls.includes(WEG) && danach.urls.includes(ANDERE) && danach.titel === 2, 'weg vor dem Prüfstand (nur im Briefkasten unterwegs): beide bleiben offen')
+  /* 13.12.2026: eine wartende Antwort nach dem `seit` beantwortet die Wiedervorlage, auch vor dem stündlichen Prüfstand-Bau. */
+  pruefe(!danach.urls.includes(WEG) && danach.urls.includes(ANDERE) && danach.titel === 1, 'weg vor dem Prüfstand, nach dem seit, wartet auf Übernahme: erledigt')
+  const vorSeit = await offeneZiele(NACH, [WEG], undefined, '2999-06-01')
+  pruefe(vorSeit.urls.includes(WEG) && vorSeit.titel === 2, 'Gegenprobe: wartende Meldung vor dem seit der Wiedervorlage: offen')
   const keine = await offeneZiele(VOR, [])
   pruefe(keine.titel === 2, 'ohne Meldung: beide offen')
   const abgehakt = await offeneZiele(VOR, [WEG], async (env) => {
@@ -96,7 +99,7 @@ console.log('weg ohne Folgennummer')
   const mitZeileVor = await offeneZiele(NACH, [], async (env) => {
     await handlePruefung(post(weg(WEG)), env)
   })
-  pruefe(mitZeileVor.urls.includes(WEG), 'Gegenprobe ohne Titelzeile, Prüfstand später: offen')
+  pruefe(!mitZeileVor.urls.includes(WEG), 'ohne Titelzeile, Prüfstand später, Meldung nach dem seit wartet: erledigt')
 }
 
 if (fehler) {

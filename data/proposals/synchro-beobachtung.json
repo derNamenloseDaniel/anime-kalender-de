@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-14",
+  "stand": "2026-12-15",
   "eintraege": [
     {
       "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
@@ -525,6 +525,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-13",
       "seit": "2026-12-14"
+    },
+    {
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf - Staffel 2",
+      "id": 181951,
+      "anbieter": "unbekannt",
+      "start": "2027-01-14",
+      "seit": "2026-12-15"
     }
   ],
   "abgeloest": [

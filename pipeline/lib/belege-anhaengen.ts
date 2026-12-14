@@ -10,6 +10,7 @@ import { erneuereNeinDatum } from './nein-datum-erneuern.ts'
 import { ladeWiedervorlageSeit, rueckeDatumVor, type WiedervorlageSeit } from './beleg-datum-vorruecken.ts'
 import { merkeNachmessung, type NachmessMeldung } from './nein-nachmessung.ts'
 import { blockIstEntfernt, ladeBelegeEntfernt } from './belege-entfernt.ts'
+import { ersetzeGleicheDurchsicht } from './beleg-durchsicht-ersetzen.ts'
 
 /** Liste der entfernten Fehlbelege neben der Beleg-Datei (`belege-entfernt.yaml`): kommen sie in den Meldungen wieder, werden sie nicht angehängt. */
 const ENTFERNT_NAME = 'belege-entfernt.yaml'
@@ -41,12 +42,18 @@ export function haengeBelegeAn(o: {
   /* Ein Beleg, der schon dasteht, wird nicht noch einmal angehängt (Solo Leveling, 15.09.2026). */
   const { bloecke, neu: ungeprueft } = neueBelegBloecke(alt, zeilen)
   const entfernt = ladeBelegeEntfernt(join(dirname(p), ENTFERNT_NAME))
-  const neueBloecke = ungeprueft.filter((b) => !blockIstEntfernt(entfernt, b))
-  if (neueBloecke.length < ungeprueft.length) log(`${ungeprueft.length - neueBloecke.length} Beleg(e) stehen in belege-entfernt.yaml — nicht angehängt`)
+  const nichtEntfernt = ungeprueft.filter((b) => !blockIstEntfernt(entfernt, b))
+  if (nichtEntfernt.length < ungeprueft.length) log(`${ungeprueft.length - nichtEntfernt.length} Beleg(e) stehen in belege-entfernt.yaml — nicht angehängt`)
+  /* Gleiche Adresse, gleicher Bereich: die neuere Durchsicht ersetzt den vorhandenen Beleg, statt einen zweiten anzulegen (N-379). */
+  const ersatz = ersetzeGleicheDurchsicht(alt, nichtEntfernt)
+  const neueBloecke = ersatz.uebrig
+  if (ersatz.ersetzt) log(`${ersatz.ersetzt} Beleg(e) durch die neuere Durchsicht derselben Adresse und desselben Bereichs ersetzt`)
+  if (ersatz.verworfen) log(`${ersatz.verworfen} Meldung(en) älter als der vorhandene Beleg derselben Adresse und desselben Bereichs — nicht angehängt`)
+  for (const u of ersatz.ungelesen) warn(`Beleg nicht lesbar, ohne Ersatzprüfung angehängt: ${u}`)
   const uebersprungen = bloecke.length - ungeprueft.length
   if (uebersprungen) log(`${uebersprungen} Beleg(e) standen wörtlich schon da — nicht erneut angehängt`)
   const neueZeilen = neueBloecke.flatMap((b) => ['', ...b.filter((z, i) => i === 0 || z !== '')])
-  const neu = neueBloecke.length ? alt.trimEnd() + '\n' + kopf + '\n' + neueZeilen.join('\n') + '\n' : alt
+  const neu = neueBloecke.length ? ersatz.text.trimEnd() + '\n' + kopf + '\n' + neueZeilen.join('\n') + '\n' : ersatz.text
   /*
     **Erst lesen, dann schreiben — sonst fällt der Fehler drei Schritte später.**
 
@@ -67,5 +74,5 @@ export function haengeBelegeAn(o: {
       `Die erzeugten Zeilen ergeben kein gültiges YAML — nichts geschrieben. ${(e as Error).message}`,
     )
   }
-  if (erneuert || vorgerueckt || gemerkt || neueZeilen.some((z) => z.startsWith('- '))) schreibeBelege(p, neu, warn)
+  if (erneuert || vorgerueckt || gemerkt || ersatz.ersetzt || neueZeilen.some((z) => z.startsWith('- '))) schreibeBelege(p, neu, warn)
 }

@@ -51,9 +51,9 @@ pruefe('derselbe Beleg ohne Kennzeichnung würde zählen', zeilen(ohne).length =
 const URL_UU = 'https://www.disneyplus.com/de-de/series/undead-unluck/6yBbjezPBwNW'
 const uu = liste.filter((b) => b.anilistId === 154116 && b.url === URL_UU && JSON.stringify((b as { dubRanges?: unknown }).dubRanges).includes('"to":25'))
 const folgenUu = new Map([[154116, 24]])
-// Eine erneute Meldung aus der Erweiterung legt einen zweiten Beleg mit derselben Adresse an (Bestandsbau 13.12.2026, Lauf 49157057511):
-// jeder Beleg bis Folge 25 muss sie als Sonderfolge nennen, die Anzahl ist frei.
-pruefe('Undead Unluck: jeder Disney+-Beleg bis Folge 25 nennt sie als Sonderfolge', uu.length >= 1 && uu.every((b) => JSON.stringify(b.sonderfolgen) === '[25]'), uu.map((b) => b.sonderfolgen))
+// Eine erneute Meldung ersetzt den Beleg derselben Adresse und Spanne (`beleg-durchsicht-ersetzen.ts`, N-379); der Bestandsbau
+// 13.12.2026 (Lauf 49157057511) hatte zwei, daher stand hier kurz „jeder“. Wieder genau einer, mit Sonderfolge.
+pruefe('Undead Unluck: der Disney+-Beleg bis Folge 25 nennt sie als Sonderfolge', uu.length === 1 && JSON.stringify(uu[0]?.sonderfolgen) === '[25]', uu.map((b) => b.sonderfolgen))
 pruefe('Undead Unluck: keine Zeile über der Folgenzahl 24', zeilen(uu, folgenUu).length === 0, zeilen(uu, folgenUu))
 
 if (fehler) {

@@ -7,7 +7,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { Tooltip } from '../ui.tsx'
 import { folgenSpanne, type FolgenSpanne, type KartenArt } from '../../lib/kachel-folgen.ts'
 
-const ZEIT_PILLE = 'rounded-md bg-[rgba(13,15,20,.85)] px-1.5 py-0.5 text-xs font-bold tabular-nums text-[#f2f1ee]'
+const ZEIT_PILLE = 'rounded-md bg-[rgba(13,15,20,.85)] px-1.5 py-0.5 text-xs font-bold tabular-nums text-ak-text ak-immer-dunkel'
 
 /** Heute: „seit 17:00" statt der Uhrzeit, an der nächsten Kachel dazu eine zweite Pille „in 12 Min". */
 function ZeitMarkeJetzt({ event, t, angabe }: { event: ReleaseEvent; t: Translate; angabe: KachelAngabe }) {

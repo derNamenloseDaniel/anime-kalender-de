@@ -7,7 +7,7 @@ import { fruehesteKommende, kachelAngabe } from './relative-uhrzeit-zeit.ts'
 
 /** Dieselbe Pille wie `ZeitMarke` der Seite (Cover oben links). */
 function Pille({ children }: { children: ReactNode }) {
-  return <span className="rounded-md bg-[rgba(13,15,20,.85)] px-1.5 py-0.5 text-xs font-bold tabular-nums text-[#f2f1ee]">{children}</span>
+  return <span className="rounded-md bg-[rgba(13,15,20,.85)] px-1.5 py-0.5 text-xs font-bold tabular-nums text-ak-text ak-immer-dunkel">{children}</span>
 }
 
 let termine: Promise<ReleaseEvent[]> | undefined

@@ -24,7 +24,7 @@ export function durchsichtSchluessel(eintrag: unknown): string | null {
   if (typeof e.anilistId !== 'number' || typeof e.platform !== 'string' || typeof e.url !== 'string') return null
   if (!Array.isArray(e.dubRanges) || e.dubRanges.length === 0) return null
   const spannen = (e.dubRanges as Eintrag[]).map((r) => `${r?.from ?? ''}-${r?.to ?? ''}`).sort()
-  return [e.anilistId, e.platform, e.url, spannen.join(','), unterscheidung(e.note)].join('|')
+  return [e.anilistId, e.platform, e.url, spannen.join(';'), unterscheidung(e.note)].join('|')
 }
 
 /**
@@ -46,8 +46,7 @@ function tagVon(eintrag: unknown): string {
 
 function lies(block: string[], ungelesen: string[]): Eintrag | null {
   try {
-    const e = (yaml.load(block.join('\n')) as unknown[] | null)?.[0]
-    return e && typeof e === 'object' ? (e as Eintrag) : null
+    return ((yaml.load(block.join('\n')) as unknown[] | null)?.[0] ?? null) as Eintrag | null
   } catch (e) {
     ungelesen.push(`${block[0] ?? ''}: ${(e as Error).message.split('\n')[0]}`)
     return null
@@ -90,7 +89,7 @@ export function handZeilen(alt: string[], neu: Eintrag): string[] {
   const raus: string[] = []
   let kommentar: string[] = []
   let uebernehmen = false
-  for (const z of alt.slice(1)) {
+  for (const z of alt) {
     if (/^ {2}#/.test(z)) {
       kommentar.push(z)
       continue
@@ -101,7 +100,7 @@ export function handZeilen(alt: string[], neu: Eintrag): string[] {
       if (uebernehmen) raus.push(...kommentar)
       kommentar = []
     }
-    if (uebernehmen && !/^ {2}#/.test(z)) raus.push(z)
+    if (uebernehmen) raus.push(z)
   }
   return raus
 }

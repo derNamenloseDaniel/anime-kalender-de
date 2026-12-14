@@ -8,6 +8,8 @@
  *   node tools/farbe-pruefen.mjs "#f5c542" "#c9a24a" --paar    Unterscheidbarkeit zweier Farben (Kontrast und Abstand je Sicht)
  *   node tools/farbe-pruefen.mjs "#f5c542" "#151922" --min 3  Exit 1, wenn der Kontrast unter 3 liegt
  */
+import { pathToFileURL } from 'node:url'
+
 const rgb = (h) => {
   const t = h.replace('#', '')
   const v = t.length === 3 ? [...t].map((c) => c + c).join('') : t
@@ -57,7 +59,7 @@ export function abstandJeSicht(a, b) {
   return aus
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [a, b, ...rest] = process.argv.slice(2)
   if (!a || !b) {
     console.error('Aufruf: node tools/farbe-pruefen.mjs <hex> <hex> [--paar] [--min <Zahl>]')

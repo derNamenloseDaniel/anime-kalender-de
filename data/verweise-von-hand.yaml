@@ -455,3 +455,12 @@
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.b9619842-326d-424d-9ae8-71621c28bfed
   belegtAm: '2026-12-14'
   beleg: 'JustWatch-Seite des Titels (Abruf 14.12.2026): einziges deutsches Angebot „Aniverse Amazon Channel“, Ziel obige Adresse; Prime-Termin auto-20806-primevideo (Anime2You 1083341, 10.12.2026). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+
+# Nachtrag aus PR 6497 (Eintrag fehlte im Diff): Staffel 2 hatte als Prime-Weg nur den Kanal ohne Adresse (weg-ohne-adresse).
+- anilistId: 152677
+  title: 'The Detective Is Already Dead Season 2'
+  platform: primevideo
+  kanal: Crunchyroll
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b
+  belegtAm: '2026-11-16'
+  beleg: 'JustWatch-Abruf vom 16.11.2026 (data/justwatch-audio.json, jwId ts279925): Staffel 2 (Eintrag "152677", geprueftAm 16.11.: 6 Folgen; jüngere Zählung im Eintrag "128712", 23.11., gleiche jwId und gti: 7 Folgen), Anbieter „Crunchyroll Amazon Channel“ (Flatrate) führt diese gti, Audio de/en/es/fr/hi/ja/pt; die gti der Staffel 1 (fb11c80b) ist eine andere. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'

@@ -59,13 +59,21 @@ assert.equal(lang, `- 11 ${'a'.repeat(109)}…`)
 
 // 6. Kurzlage: fehlt oder steht jenseits Zeile 10 → Fehler; Zeile 10 selbst ist erlaubt.
 assert.equal(verzeichnisNeu(['# T', '', '## A'].join('\n')), null)
-assert.deepEqual(kopfFehler(['# T', '', '## A'].join('\n')), ['Kurzlage fehlt in den ersten 10 Zeilen', 'Inhaltsverzeichnis fehlt (Marken)'])
+assert.deepEqual(kopfFehler(['# T', '', '## A'].join('\n')), ['Kurzlage fehlt in den ersten 10 Zeilen', 'Inhaltsverzeichnis fehlt (Marken): node tools/wissen-kopf.mjs --schreiben'])
 const fuell = (n) => Array.from({ length: n }, (_, i) => `Zeile ${i}`)
 assert.deepEqual(kopfFehler(verzeichnisNeu([...fuell(9), '**Kurzlage:** x', '', '## A'].join('\n'))), [], 'Kurzlage in Zeile 10 ist in Ordnung')
 assert.equal(kopfFehler(verzeichnisNeu([...fuell(10), '**Kurzlage:** x', '', '## A'].join('\n')))[0], 'Kurzlage fehlt in den ersten 10 Zeilen', 'Zeile 11 ist zu spät')
 
 // 7. Marke ohne Ende: kein Urteil, nie Text verschlucken.
 assert.equal(verzeichnisNeu([...kopf, ANFANG, '- 1 X', ...rumpf].join('\n')), null)
+
+// 7b. Kurzlage da, Marken fehlen: Ursache „Marken fehlen“, nie „nennt N Abschnitt(e), die es nicht gibt“ (Nachbesserung zu PR 6814).
+const MARKEN = ['Inhaltsverzeichnis fehlt (Marken): node tools/wissen-kopf.mjs --schreiben']
+assert.deepEqual(kopfBefund([...kopf, ...rumpf].join('\n')), { fehler: MARKEN, warnungen: [] }, 'Kurzlage mit Abschnitten darunter')
+assert.deepEqual(kopfBefund([...kopf, '## Eins', 'a', '## Zwei', 'b', '## Drei'].join('\n')), { fehler: MARKEN, warnungen: [] }, 'Kurzlage mit drei Abschnitten')
+assert.deepEqual(kopfBefund(kopf.join('\n')), { fehler: MARKEN, warnungen: [] }, 'Kurzlage ohne Abschnitte darunter')
+assert.deepEqual(kopfBefund([...kopf, 'Nur Text'].join('\n')), { fehler: MARKEN, warnungen: [] }, 'Kurzlage mit Text, ohne Abschnitt')
+assert.deepEqual(kopfBefund([...kopf, ANFANG, '- 1 X', ...rumpf].join('\n')), { fehler: MARKEN, warnungen: [] }, 'Anfangsmarke ohne Ende')
 
 // 8. Die echten Dateien tragen Kurzlage und ein aktuelles Verzeichnis (ohne jeden Fehler).
 for (const pfad of DATEIEN) assert.deepEqual(kopfFehler(readFileSync(pfad, 'utf8')), [], pfad)

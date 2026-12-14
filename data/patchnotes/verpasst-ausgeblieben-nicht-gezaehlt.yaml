@@ -1,3 +1,3 @@
 kategorie: bugfix
-text: „Verpasst?“ zeigt keine Folgen mehr, die gar nicht erschienen sind
-untertitel: "Fällt eine Folge aus, steht sie nicht mehr als verpasst da und zählt nicht für „gesehen bis“"
+text: „Verpasst?“ zeigt ausgefallene Folgen nicht mehr
+untertitel: Eine Folge, die ausfällt, zählt nicht mehr als erschienen

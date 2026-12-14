@@ -354,7 +354,7 @@ export function FavoriteStar({
         size === 'sm' ? `size-5 text-[13px] ${TREFFER_24}` : `size-7 text-base${grosseFlaeche ? ` ${TIPPFLAECHE}` : ''}`,
         active
           ? 'text-ak-favorit-text drop-shadow-[0_0_4px_color-mix(in_srgb,var(--ak-favorit)_55%,transparent)]'
-          : 'text-ak-sehr-leise/70 hover:text-ak-favorit-text',
+          : 'text-ak-sehr-leise hover:text-ak-favorit-text',
       ].join(' ')}
     >
       {active ? '★' : '☆'}
@@ -426,7 +426,7 @@ export function HideEye({
         size === 'sm' ? `size-5 ${TREFFER_24}` : 'size-7',
         hidden
           ? 'text-ak-akzent-text'
-          : 'text-ak-sehr-leise/70 hover:text-ak-text',
+          : 'text-ak-sehr-leise hover:text-ak-text',
       ].join(' ')}
     >
       <svg
@@ -476,7 +476,7 @@ export function ShareIcon({
         size === 'sm' ? `size-5 text-[12px] ${TREFFER_24}` : 'size-7 text-sm',
         copied
           ? 'text-ak-gut-text'
-          : 'text-ak-sehr-leise/70 hover:text-ak-text',
+          : 'text-ak-sehr-leise hover:text-ak-text',
       ].join(' ')}
     >
       {copied ? '✓' : '🔗'}
@@ -516,7 +516,7 @@ export function Toggle({
         aria-hidden="true"
         className={[
           'relative h-5 w-9 rounded-full transition',
-          checked ? 'bg-ak-akzent' : 'bg-ak-leise/40',
+          checked ? 'bg-ak-akzent' : 'bg-ak-sehr-leise',
         ].join(' ')}
       >
         <span

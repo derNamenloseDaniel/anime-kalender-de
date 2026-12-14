@@ -46,7 +46,12 @@ function ereignis(): void {
   pruefeHistorie(basis)
   const namen = umgeschriebeneEintraege(git('diff', '--name-status', '--no-renames', basis, 'HEAD'))
   const dateien = lesePatchnotesDateien().filter((d) => namen.includes(d.name))
-  const tage = mitDatum(dateien, (n) => tageAusGit(PATCHNOTES_ORDNER, n, KEIN_TAG)).map((e) => e.datum as string)
+  let tage: string[]
+  try {
+    tage = mitDatum(dateien, (n) => tageAusGit(PATCHNOTES_ORDNER, n, KEIN_TAG)).map((e) => e.datum as string)
+  } catch (err) {
+    return bricheOhneHistorieAb(`Der Anlagetag eines umgeschriebenen Eintrags ist in der Git-Historie nicht lesbar (${(err as Error).message.slice(0, 200)})`)
+  }
   if (tage.includes(KEIN_TAG)) bricheOhneHistorieAb('Der Anlagetag eines umgeschriebenen Eintrags ist in der Git-Historie nicht lesbar')
   const befund = stempelBefund({ tage, alt: gelesenAus(basis), neu: leseUeberarbeitetBis() })
   if (befund) {

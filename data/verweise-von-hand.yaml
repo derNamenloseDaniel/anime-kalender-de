@@ -439,3 +439,19 @@
   url: https://www.amazon.de/gp/video/detail/B0GTCJLRPT
   belegtAm: '2026-11-30'
   beleg: 'Amazon-Seite B0GTCJLRPT (Edge-Abruf 30.11.2026, Handbeleg in data/dub-confirmed.yaml): 13 Folgen. Kanal Crunchyroll laut Prime-Termin auto-196144-primevideo (Anime2You, Artikel 1060717). Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+
+# Wege zu geschätzten Terminen (14.12.2026): Prime-Termine über den Aniverse-Kanal (Anime2You 1082461, 1083341); die Handbelege in data/dub-confirmed.yaml tragen das Sprachurteil, diese Zeilen legen den Weg mit Kanal an.
+- anilistId: 14175
+  title: 'Hanasaku Iroha the Movie ~ HOME SWEET HOME ~'
+  platform: primevideo
+  kanal: Aniverse
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.00e37ad7-6950-46d2-9a65-0b493cf3d26c
+  belegtAm: '2026-12-14'
+  beleg: 'JustWatch-Angebot „Aniverse Amazon Channel“ (data/justwatch-audio.json, Abruf 23.11.2026) und Prime-Termin auto-14175-primevideo (Anime2You 1082461, 08.12.2026). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+- anilistId: 20806
+  title: 'Cross Ange: Rondo of Angel and Dragon'
+  platform: primevideo
+  kanal: Aniverse
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.b9619842-326d-424d-9ae8-71621c28bfed
+  belegtAm: '2026-12-14'
+  beleg: 'JustWatch-Seite des Titels (Abruf 14.12.2026): einziges deutsches Angebot „Aniverse Amazon Channel“, Ziel obige Adresse; Prime-Termin auto-20806-primevideo (Anime2You 1083341, 10.12.2026). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'

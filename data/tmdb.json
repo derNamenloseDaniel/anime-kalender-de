@@ -4987,5 +4987,29 @@
       "crunchyroll"
     ],
     "inhaltAm": "2026-12-13"
+  },
+  "detektiv-conan-folge-151-235-crunchyroll": {
+    "tmdbId": 30983,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/tv/30983-ming-tan-zhen-konan/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "buy"
+      }
+    ],
+    "providers": [
+      "crunchyroll",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-14"
   }
 }

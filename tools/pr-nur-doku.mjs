@@ -49,6 +49,7 @@ export function betrifftPatchnotes(dateien) {
 export const DOKU_PRUEFUNGEN = [
   { pfad: 'tools/wissen-pfade.mjs', liest: 'docs', grund: 'prüft jeden Pfad in docs/wissen, docs/konzept und den Wurzel-.md gegen `git ls-files`' },
   { pfad: 'tools/wissen-zeilen.mjs', liest: 'docs', grund: 'prüft `pfad:zeile`-Belege der Doku gegen die echte Datei' },
+  { pfad: 'tools/wissen-kopf.mjs', liest: 'docs', grund: 'prüft Kurzlage und erzeugtes Inhaltsverzeichnis am Kopf der großen Wissensdateien' },
   { pfad: 'tools/wissen-namen.mjs', liest: 'docs', grund: 'prüft „`name` steht in `pfad`“-Sätze der Doku gegen die echte Datei' },
   { pfad: 'tools/wissen-npm-skripte.mjs', liest: 'docs', grund: 'prüft `npm run`-Namen in Doku, CLAUDE.md und Agenten gegen package.json' },
   { pfad: 'tools/wissen-bezeichner.mjs', liest: 'docs', grund: 'prüft Code-Namen in Backticks in docs/wissen gegen die versionierten Dateien außerhalb von docs/' },

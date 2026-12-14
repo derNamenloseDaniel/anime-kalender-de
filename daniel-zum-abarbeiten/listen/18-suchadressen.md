@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-14 · 13 offen_
+_Stand 2026-12-14 · 12 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -34,13 +34,6 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 134
 - war verlinkt als: <https://www.amazon.de/s?k=Gunslinger%20Girl&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0C8WS43WW?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Gunslinger Girl: Il Teatrino
-
-- Anbieter: **primevideo** · unser Titel 3231
-- war verlinkt als: <https://www.amazon.de/s?k=Gunslinger%20Girl%3A%20Il%20Teatrino&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0G1KJL6FL?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Overlord: The Sacred Kingdom

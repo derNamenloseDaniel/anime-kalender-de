@@ -9599,11 +9599,18 @@
   ],
   "auto-3231-primevideo": [
     {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-17",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-21",
       "sagt": "2026-12-17",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-1638-primevideo": [
@@ -10811,10 +10818,62 @@
   ],
   "auto-a2y-3231-aniverse": [
     {
+      "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-17",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-13",
       "sagt": "2026-12-17",
+      "stand": "vermutlich-ueberholt"
+    }
+  ],
+  "auto-759-netflix": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-13",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-2571-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-2225-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-2836-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-15",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-108553-netflix": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-14",
+      "sagt": "2026-12-18",
       "stand": "aktuell"
     }
   ]

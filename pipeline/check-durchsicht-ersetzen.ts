@@ -153,7 +153,7 @@ for (const id of [900101, 900102]) {
   const meine = r.belege.filter((b) => b.anilistId === id)
   pruefe(`${id}: gleiche Adresse und gleicher Bereich ergeben einen Beleg`, meine.length === 1, r.text)
   pruefe(`${id}: es ist der neuere (Datum und Notiz)`, meine[0]?.checkedAt === '2026-12-13' && String(meine[0]?.note).includes('fr-FR'), meine)
-  pruefe(`${id}: der Lauf meldet den Ersatz im Log`, r.log.includes('1 Beleg(e) durch die neuere Durchsicht derselben Adresse und desselben Bereichs ersetzt'), r.log)
+  pruefe(`${id}: der Lauf meldet den Ersatz im Log, nichts über entfernte Belege`, r.log.includes('1 Beleg(e) durch die neuere Durchsicht derselben Adresse und desselben Bereichs ersetzt') && !r.log.some((t) => t.includes('belege-entfernt')), r.log)
 }
 
 /* 2. Handfelder des alten Belegs bleiben (Undead Unluck: sonderfolgen [25] samt Kommentar). */

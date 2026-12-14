@@ -104,6 +104,21 @@ function erreichbarkeitFaelle() {
   assert.deepEqual(z.fehler, [])
 }
 
+function handgriffFaelle() {
+  const H = '.claude/handgriffe'
+  const gruen = { [`${H}/INDEX.md`]: '- [pr/INDEX.md](pr/INDEX.md) — PR\n', [`${H}/pr/INDEX.md`]: '- einreichen → [einreichen.md](einreichen.md)\n', [`${H}/pr/einreichen.md`]: '# Einreichen\n' }
+  const g = fahre(gruen)
+  assert.deepEqual(g.fehler, [], 'Handgriff-Baum grün')
+  assert.match(g.zaehler, /; Handgriffe 1$/)
+  assert.doesNotMatch(fahre({}).zaehler, /Handgriffe/, 'ohne Ordner kein Zähler')
+  rot(fahre({ ...gruen, [`${H}/pr/mergen.md`]: '# Mergen\n' }), /^\.claude\/handgriffe\/pr\/mergen\.md: nicht im INDEX\.md des Ordners verlinkt$/, 'Rezept ohne Indexzeile')
+  rot(fahre({ ...gruen, [`${H}/wecker/stellen.md`]: '# Wecker\n' }), /^\.claude\/handgriffe\/wecker\/stellen\.md: Ordner ohne INDEX\.md$/, 'Ordner ohne Index')
+  rot(fahre({ ...gruen, [`${H}/wecker/INDEX.md`]: '- [s](stellen.md)\n', [`${H}/wecker/stellen.md`]: '# W\n' }), /^\.claude\/handgriffe\/wecker\/INDEX\.md: nicht im INDEX\.md darüber verlinkt$/, 'Unterindex ohne Zeile oben')
+  rot(fahre({ ...gruen, [`${H}/pr/einreichen.md`]: 'e'.repeat(301) }), /^Handgriff \.claude\/handgriffe\/pr\/einreichen\.md: 301 Zeichen über Grenze 300$/, 'Rezept zu groß')
+  rot(fahre({ ...gruen, [`${H}/pr/INDEX.md`]: `- [einreichen.md](einreichen.md)\n${'i'.repeat(200)}` }), /^Handgriff-Index \.claude\/handgriffe\/pr\/INDEX\.md: \d+ Zeichen über Grenze 200$/, 'Index zu groß')
+  rot(fahre({ ...gruen, [`${H}/pr/einreichen.md`]: 'Siehe `tools/gibt-es-nicht.mjs`.\n' }), /^\.claude\/handgriffe\/pr\/einreichen\.md: tools\/gibt-es-nicht\.mjs existiert nicht$/, 'toter Pfad im Rezept')
+}
+
 function prozessFaelle() {
   const lauf = (w, ...a) => spawnSync(process.execPath, [WERKZEUG, ...a], { cwd: w, encoding: 'utf8', timeout: 30000 })
   const w = baue()
@@ -138,7 +153,7 @@ function echterBaum() {
   assert.deepEqual(grenzen, { kerne: { '.claude/agents/bauer.md': 6000, '.claude/agents/pruefer.md': 6000, '.claude/agents/analyst.md': 6000, '.claude/rules/00-wurzel.md': 4000 }, blatt: 3000, index: 1500 })
   const e = pruefeBaum(REPO, grenzen)
   assert.deepEqual(e.fehler, [], 'echter Baum grün')
-  assert.match(e.zaehler, /; Blätter (\d+) \(.*; verwiesen \1\/\1$/)
+  assert.match(e.zaehler, /; Blätter (\d+) \(.*; verwiesen \1\/\1(; Handgriffe \d+)?$/)
   assert.ok(Number(/Blätter (\d+)/.exec(e.zaehler)[1]) >= 30, 'Wächter liest die Blätter (nicht 0 gelesen)')
   const liste = readFileSync(join(REPO, 'tools/check-logic-liste.txt'), 'utf8').split('\n')
   assert.ok(liste.includes('tools/wissensbaum-pruefen.mjs'), 'Wächter steht in check:logic (tools/check-logic-liste.txt)')
@@ -151,5 +166,6 @@ gruenFaelle()
 groessenFaelle()
 linkFaelle()
 erreichbarkeitFaelle()
+handgriffFaelle()
 prozessFaelle()
 console.log(`wissensbaum-pruefen ok: ${echterBaum()}`)

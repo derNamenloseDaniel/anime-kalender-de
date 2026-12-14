@@ -43015,3 +43015,22 @@
   dub: true
   checkedAt: '2026-12-14'
   note: "Anime2You 05.12.2026 (anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/): der 27. Film „steht ab sofort wieder kostenlos auf Deutsch zum Streamen bereit“, Steckbrief „Sprache: Deutsch“. Joyn-Seite am 14.12.2026 gelesen: „kostenlos streamen“, 106 Min., ab 12 (Titel „Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram“); die Seite selbst nennt keine Sprache, das Urteil stammt aus Anime2You und der deutschen Free-TV-Ausstrahlung auf ProSieben MAXX am 04.12.2026."
+
+# --- Kanal-Meldungen mit zweiter Quelle belegt, 2026-12-14 ---
+- anilistId: 146206
+  title: "The Saint’s Magic Power Is Omnipotent: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0DJWX81BR
+  dub: false
+  checkedAt: '2026-12-14'
+  zweiteQuelle: "JustWatch 2026-12-10: Crunchyroll Amazon Channel — Ton en, es, ja, pt"
+  note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."
+
+- anilistId: 146206
+  title: "The Saint’s Magic Power Is Omnipotent: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DHYH7HJ6
+  dub: false
+  checkedAt: '2026-12-14'
+  zweiteQuelle: "JustWatch 2026-12-10: Crunchyroll Amazon Channel — Ton en, es, ja, pt"
+  note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."

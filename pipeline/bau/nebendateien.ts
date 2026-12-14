@@ -26,6 +26,7 @@ import { ohneEigene } from '../../shared/eigene-titel.ts'
 import { ersterDeutscherTermin } from '../../shared/tv-signale.ts'
 import { eigenesJa, zaehltAlsDeutscherTermin } from '../lib/news.ts'
 import { quellenName, quellenZusammenfuehren, type Vorschlag, meldungenAus } from '../lib/meldungen.ts'
+import { mehrdeutigeMeldungenZeile, reihenZuordnungZeile } from '../lib/meldungen-ohne-release-zeilen.ts'
 import { reihenFuerKatalog } from './titel-hilfen.ts'
 import { mitArtikeldaten, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
 import { mitUeberholtDurchTermin } from '../lib/quelle-ueberholt.ts'
@@ -493,9 +494,12 @@ export function schreibeMeldungen(slim: Title[]): void {
   }
 
   const ohne = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
-  const meldungen = meldungenAus(vorschlaege, [...slim, ...ohne], todayIso())
+  const mehrdeutig: Vorschlag[] = []
+  const ausReihe: Vorschlag[] = []
+  const meldungen = meldungenAus(vorschlaege, [...slim, ...ohne], todayIso(), mehrdeutig, ausReihe)
   writeJson(`${OUT}/meldungen.json`, meldungen)
   log(`${meldungen.length} Meldungen aus ${vorschlaege.length} Vorschlägen zugeordnet`)
+  for (const zeile of [mehrdeutigeMeldungenZeile(mehrdeutig), reihenZuordnungZeile(ausReihe)]) if (zeile) log(zeile)
 }
 
 /**

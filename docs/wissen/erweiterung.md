@@ -2,6 +2,135 @@
 
 Ausgelagert aus `CLAUDE.md` am 18.09.2026, wortgleich. **Wann lesen:** Vor jeder Änderung an `extension/` und vor jedem Fix an einem Melde-Knopf, Leser, Kasten oder Durchlauf.
 
+**Kurzlage:** Die Browser-Erweiterung (Amazon, Netflix, Disney+, ADN): Leser, Melde-Knopf, Kasten, Durchlauf und ihre Fehlerklassen. Jeder `##`-Abschnitt ist ein Anlass, ungefähr alt nach neu: die jüngsten (Dezember 2026) stehen am Ende. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`.
+
+<!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->
+- 966 Ein Test über den Quelltext fängt keinen doppelt vergebenen Namen
+- 1003 Eine Diagnose, die in der Konsole endet, ist keine
+- 1042 Eine Überbrückung gehört nicht in den Speicher, den sie überbrückt
+- 1076 Ein Rückfall, den niemand befüllt, ist kein Rückfall
+- 1106 Ein „bisheriger Eintrag" überlebt den Seitenwechsel nur für dieselbe Serie (07.11.2026)
+- 1131 Unbekannte Prime-Seiten melden: „Nicht auf der Prüfliste" + „Sprache melden" (F109 = A, 07.11.2026)
+- 1154 Wer einen Fehlalarm abstellt, muss sagen, was der Wächter noch fangen soll
+- 1847 Eine Fehlerseite ist keine Staffel ohne Folgen (19.09.2026)
+- 1851 Der Stand muss vollständig sein — die Erweiterung zählt, was fehlt, als erledigt (19.09.2026)
+- 1873 Eine Kachel auf der Seite ist noch keine Folge in Amazons Daten
+- 1926 Zurück auf die Prüfliste: ein Aufruf, tools/erneut-melden.mjs
+- 1946 Der Durchgang entscheidet mit der Liste der eigenen Seite (24.09.2026)
+- 1967 Der Durchgang besucht jede Staffel — die Zuordnung macht der Zuordner (24.09.2026)
+- 2016 „Alle Folgen anzeigen" lädt jede Staffel einzeln nach — das Menü bleibt vorerst (24.09.2026)
+- 2038 Erst alles laden, dann Staffel für Staffel — ohne Menüwechsel (4.22.0, 24.09.2026)
+- 2071 Randprobe in Stapeln zu zehn (25.09.2026, 4.22.4)
+- 2075 Prime-Durchgang: Staffelseiten statt Player (25.09.2026, 4.22.7)
+- 2100 Disney+: abgebrochenes Nachladen hieß „vollständig" (25.09.2026, 4.22.10)
+- 2104 Prime-Durchgang in Frames statt per Navigation (25.09.2026, 4.23.0)
+- 2122 Eine laufende Synchro kommt wöchentlich zurück auf die Prüfliste (26.09.2026, 4.23.2)
+- 2152 Prime-Seiten ohne Titel bekommen ihren Kasten in der Warteschleife (26.09.2026, 4.23.4)
+- 2167 Alles, was Hörer und Takt vor dem Warten erreichen, steht vor dem await (18.11.2026)
+- 2185 „▶ alle durchgehen" für Disney+ (4.24.0, 27.09.2026)
+- 2348 Disney+: frisch Gemeldetes sofort erledigt, Senden mit Wiederholung (4.24.13, 08.10.2026)
+- 2354 Disney+: Der Prüfstand entscheidet, ob ein Titel „offen" ist (4.24.14, 08.10.2026)
+- 2358 Disney+: Gesamtnummer bei mehreren Staffeln unter einem Eintrag (4.24.15, 08.10.2026)
+- 2362 ADN: Sprache je Video aus der Schnittstelle, gemeldet auf Klick (4.31.0, 14.10.2026)
+- 2392 Kasten auf Wiedergabeseiten ausgeblendet (4.24.16, 08.10.2026)
+- 2396 Kasten einklappbar mit Zähler-Icon (4.24.17, 09.10.2026)
+- 2400 Netflix-Player ohne Anzeige und Knopf (4.24.18, 09.10.2026)
+- 2406 Prime-Seitenregeln für button verschoben Icon und Melde-Knopf (4.24.19, 10.10.2026)
+- 2410 Lücke in der Netflix-Melde-Zeile (4.24.20, 10.10.2026)
+- 2414 Netflix: „✓ gemeldet“ nach dem Lauf; „Neue Folgen“ bei Netflix und Disney+ (4.24.21, 10.10.2026)
+- 2420 Netflix: Rücksprung des Kastens — Stapel nicht bestätigt; Zustandsprotokoll (4.24.22, 10.10.2026)
+- 2430 Prüfliste für alle Pillen-Lücken, hinter einem Schalter (11.10.2026)
+- 2466 Stichprobe 50 + 50: Stimmt JustWatch bei Cartoons? (11.10.2026, Schalter bleibt aus)
+- 2485 Prime-Durchgang: 116 von 124 Titeln lagen unter JustWatchs Adresse und blieben liegen (4.26.0, 11.10.2026)
+- 2494 Prime-Zahl folgt dem Worker, nicht dem Paket (29.10.2026)
+- 2498 Netflix-Durchgang: keine Titelzahl als Grenze mehr (4.27.0, 11.10.2026)
+- 2510 Statusanzeige und Erweiterung zählen „offen" gleich (11.10.2026)
+- 2514 Prime-Durchgang hing auf der Startseite: Hörer und Takt standen hinter dem Warten auf eine Kennung (4.26.1, 1…
+- 2524 Offen ist erst, was erschienen und unbelegt ist (11.10.2026)
+- 2528 Tageslimit des Workers: Durchgänge pausieren (4.28.0, 11.10.2026)
+- 2532 ?gemeldet= je Durchgang statt je Seite (4.29.0, 11.10.2026)
+- 2542 Serverfehler pausieren wie das Tageslimit; Prime zeigt den Grund (4.29.1, 12.10.2026)
+- 2546 Netflix-Sammeldurchgang: gemischte Randprobe wird voll gemessen (4.30.0, 12.10.2026)
+- 2550 Voller Lauf sendet in Stapeln (4.30.1, 12.10.2026)
+- 2554 Randprobe: Randfolgen gemessen, Stapel nacheinander (4.30.2, 12.10.2026)
+- 2568 Prime-Sendeweg liest die Folgen, nicht das Sammel-Set (4.30.3, 12.10.2026)
+- 2574 Disney+-Meldung je Folge liest im Worker nur ihre Folge (12.10.2026, ohne Erweiterungs-Release)
+- 2578 Prime-Durchgang: Einträge mit vorrang zuerst (4.30.4, 12.10.2026)
+- 2584 Durchgang: „Erinnern" ohne Folgenliste und „nicht in deinem Gebiet" gehen sofort weiter (4.30.6, 13.10.2026)
+- 2592 Netflix-Durchgang spielt stumm (4.30.7, 13.10.2026)
+- 2604 Prime-Pille bleibt kurz (4.30.8, 13.10.2026)
+- 2608 Drei Befunde aus den Durchgängen vom 13.10.2026 (4.30.9)
+- 2617 Netflix-Durchgang: übersprungene Titel bleiben zurückgestellt (4.31.3, 15.10.2026)
+- 2623 Prime-Stand aus dem gecachten Briefkasten statt der Token-Liste (4.31.4, 15.10.2026)
+- 2631 ADN: nur melden, was der Worker je Zeile angenommen hat (4.31.5, 16.10.2026)
+- 2635 Die Erweiterung verändert die Fremdseite nicht: html.ak-zu traf den X-Knopf-Stil (4.31.6, 16.10.2026)
+- 2641 Prüfliste nur als letzter Ausweg: kein „Sprache offen“ fällt durch beide Netze (16.10.2026)
+- 2655 Netflix-Meldung trägt die Staffel: Nummer und Menütext (4.32.0, 16.10.2026)
+- 2667 Melde-Knopf nach „gemeldet ✓" gesperrt: melde-sperre.js (4.31.7, 16.10.2026)
+- 2671 Das Urteil erreicht auch spät entstandene Wege (17.10.2026)
+- 2675 „nichts da" nimmt den Titel sofort aus der Liste: Netflix und Disney+ (4.31.9, 21.10.2026)
+- 2679 Disney+-Durchgang meldet den Gebiets-Dialog (4.31.13, 21.10.2026)
+- 2683 Zählregel der Statusanzeige: Hauptzahl = Erweiterungsknopf (4.31.15, 24.10.2026)
+- 2687 Lokale Vermerke zählen nur nach dem Prüfstand (4.31.16, 24.10.2026)
+- 2697 Prime: eine gemeldete Suche / Titelseite kehrt nach dem Seitenwechsel nicht zurück (4.31.10, 21.10.2026)
+- 2701 Prime: regionsgesperrte Folgen sind gelesen, nicht offen (4.31.17, 24.10.2026)
+- 2705 Prime: Knopf und Klick eine Regel, jeder Ausstieg nennt den Grund (4.32.1, 24.10.2026)
+- 2709 Prime: Melden vereinigt gesamt und folgen mit dem Speicher (4.32.4, 24.10.2026)
+- 2713 Prime: lange Staffeln ehrlich lesen, Abschnittslog (4.32.2, 24.10.2026)
+- 2717 Prime: gemeldete Suche in der Lücke vor dem Stand (4.32.1, 24.10.2026)
+- 2721 Prime: gemeldete Suche gilt bis zum Prüfstand, nicht nur zehn Minuten (29.10.2026)
+- 2725 Disney+: „nichts da?“ kam nach jedem Bau zurück (4.32.5, 24.10.2026)
+- 2736 Meldekasten nach der Meldung nie leer, Sperre übersteht das Neuladen (4.31.14, 16.10.2026)
+- 2744 Prime: Fassungen aus „Weitere Versionen verfügbar“ in der Auswahl (4.32.2, 24.10.2026)
+- 2748 Prime-Kartenabgleich: ß, Umlaute und Karten ohne Untertitel (31.10.2026)
+- 2752 Durchgang durch Suchaufträge, Staffel-Auswahl unter einer ASIN, Frame-Tagebuch (31.10.2026, Weg B)
+- 2762 Suchaufträge sind nur noch eine Auswahl (20.11.2026)
+- 2774 Durchgang: Frist mit Marke, Grund in der Liste, Disney+ zurückgestellt (31.10.2026)
+- 2784 Prime: „gemeldet" gehört der Seite, das X versteckt die Meldezeile nicht (31.10.2026)
+- 2788 Die Version der Erweiterung zählt nach dem Merge ein Workflow (25.10.2026)
+- 2794 Version zählt mit jeder Code-Änderung (04.12.2026)
+- 2804 Prime: Meldungen vor dem Staffelwechsel-Fix sind unsicher (28.10.2026)
+- 2808 Prime: Melde-Knopf erschien erst nach 9 s (Miraculous Staffel 20, 31.10.2026)
+- 2812 Gemeldet bleibt gemeldet, solange die Meldung offen liegt (31.10.2026)
+- 2816 Folgen-Reiter mit + im Token blieben leer (Dragon Quest Dai, 75 von 99; 01.11.2026)
+- 2822 Netflix: Meldung nur unter der Adresse ihrer Folgen (03.11.2026)
+- 2830 Netflix: Profilauswahl klappt alles ein (a-32, 05.11.2026)
+- 2834 Netflix-Durchgang: Bremse, Tab-Besitz, erst voll laden (12.11.2026)
+- 2839 Netflix-Durchgang: Tempo, Fortschritt, kein grauer Hintergrund (12.11.2026, 20:30)
+- 2854 Netflix-Durchgang: „nicht bei Netflix“ sofort, UI3012, Zählung (15.11.2026)
+- 2858 Netflix-Durchgang: Fortschritt zählt zurückgegebene Titel, Knopf zeigt Titel (16.11.2026)
+- 2864 Prüflisten-Dialog: eine Sammelanfrage statt einer je Titel (16.11.2026, Issue 4058)
+- 2869 Netflix-Durchgang: ein Urteil je Titel, gemeldet heißt fertig (17.11.2026, Issue 4071 Schnitt 1)
+- 2877 Netflix-Durchgang: ein Durchgang je Browser, andere Tabs stören nicht (17.11.2026, Issue 4071 Schnitt 2)
+- 2886 Netflix: Knopfzahl nur mit Ereignis, Merkliste je Titel (17.11.2026, Issue 4071 Schnitt 3)
+- 2895 Netflix: Zurückstellung überlebt das Laden, „Erinnern“ ohne Termin ist „angekündigt“ (18.11.2026, Erweiterung…
+- 2902 Netflix-Durchgang: Entscheidung am Zustand, Grund mit Datum, ein Sprung je Titel (18.11.2026, Erweiterung 4.3…
+- 2913 Netflix-Durchgang: Leiste ohne Folgenliste, Mutanten nachgezogen (19.11.2026, Rest aus PR 4190)
+- 2919 Netflix-Durchgang: Standardfrist sichtbar, Stand des Restes aus 4190/4581/4155 (23.11.2026)
+- 2924 Netflix-Umleitungs-Totmeldungen: Stichtag belegt, Textvergleich-Falle (18.11.2026)
+- 2929 Netflix-Meldungen tragen die Erweiterungsversion (18.11.2026)
+- 2935 Netflix-Totbelege nach dem Stichtag zählen auch im Bau (18.11.2026)
+- 2941 Das Panel gehört zum Titel der Adresse (19.11.2026)
+- 2949 Jede Meldung trägt die Adresse ihrer Seite, der Einleser hält fremde Titelseiten zurück (19.11.2026)
+- 2956 Prime-Meldungen ohne Version werden abgewiesen (21.11.2026, Aufgabe 18)
+- 2962 Ein Netflix-Film lässt sich von Hand melden — auf seiner Titelseite (22.11.2026)
+- 2970 Der Meldungskörper des Prime-Klicks liegt in prime-meldung-koerper.js (29.11.2026)
+- 2976 Der Klick-Handler der Prime-Taste besteht aus Hilfsfunktionen (30.11.2026)
+- 2982 Die Titelsuche im Quelltext liegt in prime-seitentitel.js (30.11.2026)
+- 2986 Prime-Wiedervorlagen: der Worker-Stand entscheidet, der Frame meldet „gesendet“ (04.12.2026)
+- 2994 Disney+: Die offene Staffel beantworten, auch wenn Disney+ sie nicht führt (04.12.2026)
+- 3004 Prime: „nicht bei Prime“ vor dem Termin wartet bis zum Termin-Datum (04.12.2026)
+- 3010 Disney+: Knopf zählt Gemeldete nicht als offen und zeichnet mit dem Kasten nach (05.12.2026)
+- 3017 Wiedervorlage muss durch ihre Meldung schließbar sein (06.12.2026)
+- 3029 Gewählte Karten bleiben erledigt, auch nach Übernahme und neuem Prüfstand (06.12.2026)
+- 3039 Prime-Durchgang: jeder Ausfall mit Grund und Titel, nie „?“ (06.12.2026)
+- 3052 Prime-Liste: „Erneut melden“ als eigener Bereich, Grund aus dem Stand, eine Zeile je Seite (07.12.2026)
+- 3067 Endkasten „Durchgang fertig“: eine Darstellung für Netflix, Prime und Disney+ (13.12.2026)
+- 3078 Prüfstand zählt wie die Erweiterung: Zwillinge, Disney+-Zurückstellung, wartende Antwort (13.12.2026)
+- 3088 Disney+ „nicht in deinem Gebiet“ ohne deutsche Quelle: keine Wiedervorlage (13.12.2026)
+- 3092 Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)
+<!-- inhalt-ende -->
+
 ### Amazon: die Folgenliste kommt seitenweise, und die Seite verrät ihre eigenen Zugänge
 
 Prime Video zeigt lange Staffeln in Abschnitten („Folgen 1–24", „25–48", „49–51"). **Im
@@ -2925,7 +3054,7 @@ Daniel (06.12. 16:26): „durchgang fertig, was bedeutet 3 selbst prüfen? warum
 Daniel (07.12.2026, 02:03, 4.32.267): „22 Prime-Titel · 1 Suchen offen · Liste veraltet“, fast jede Zeile „… gemeldet“ (Do, Re & Mi, A Silent Voice, Dusk Beyond the End of the World, Edens Zero S2, From Bureaucrat to Villainess, Appare-Ranman!, Bakemonogatari, Free!), Call of the Night zweimal (`B0B6FVJXST`, `0HGZCX1WR9YH6FJX0HXEO8182Y`). Wortlaut: „wenn die erneut gemeldet werden sollen, dann soll das sichtbar sein in der liste, auch der grund muss da stehen, also bereich erneute meldung, kategorisiert nach grund der wiedermeldung — ich vermute die sind falsch“.
 
 - **Woher die Liste kommt, warum „veraltet“:** Das Paket von 4.32.267 (Versionszählung 06.12. 20:12 UTC, `extension/offene-amazon.js` aus `deb913ed94`) kennt 21 Prime-Einträge. Der Worker liest `public/data/pruefstand.json` von der Seite; der Bau 06.12. 23:17:20 UTC (`bc16695f`) führt 40 Ziele. Die 19 übrigen legt `akPrimeStandEinarbeiten` als `ausStand` an — bis heute mit Titel und Adresse, **ohne Grund**. Darum „Liste veraltet“, und die Pille zeigte den lokalen Meldestand von früher („S1 E1-13 gemeldet“) statt des Grundes.
-- **Warum die 19 da sind:** alle Grund „altes Nein“ (`shared/nein-wiedervorlage.ts`, 28 Tage). Ihr Nein trägt `nachgemessenAm: 2026-11-09` (Kanal-Meldung „kein Deutsch“), die Frist läuft von dort: 28 Tage voll am 07.12. Der Bau um 23:17 UTC rechnet in Berliner Zeit (`toIsoDate`, 00:17 am 07.12.): `ladeNeinFaelle` gibt um 22:36 UTC 106 Prime-Fälle, um 23:17 UTC 126 (+20, 19 mit Adresse). Die Einträge sind nach der Regel richtig, aber der Satz „Das „nein“ vom 2026-09-09 ist 89 Tage alt“ verschwieg die Meldung vom 09.11. Jetzt: „Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 28 Tage alt“. Ob ein zweimal bestätigtes Nein nach 28 Tagen wiederkommen soll, ist Daniels Entscheidung (Regel seit 12.10., Snowball Earth), nicht geändert.
+- **Warum die 19 da sind:** alle Grund „altes Nein“ (`shared/nein-wiedervorlage.ts`, 28 Tage). Ihr Nein trägt `nachgemessenAm: 2026-11-09` (Kanal-Meldung „kein Deutsch“), die Frist läuft von dort: 28 Tage voll am 07.12. Der Bau um 23:17 UTC rechnet in Berliner Zeit (`toIsoDate`, 00:17 am 07.12.): `ladeNeinFaelle` gibt um 22:36 UTC 106 Prime-Fälle, um 23:17 UTC 126 (+20, 19 mit Adresse). Die Einträge sind nach der Regel richtig, aber der Satz „Das „nein“ vom 2026-09-09 ist 89 Tage alt“ verschwieg die Meldung vom 09.11. Jetzt: „Das „nein“ (zuerst 2026-09-09, zuletzt 2026-11-09) ist 28 Tage alt“. Ob ein zweimal bestätigtes Nein nach 28 Tagen wiederkommen soll, ist Daniels Entscheidung (Regel seit 12.10., Snowball Earth), nicht geändert. (Entschieden 13.12.2026: nach dem Stichtag nie wegen Alters, Abschnitt „Altes Nein kommt nur mit Anlass zurück“.)
 - **Kamen Daniels Meldungen vom 06.12. an?** Ja, im Bestand-Lauf (`data:pruefungen`): 15:03 UTC „32 Beleg(e) standen wörtlich schon da — nicht erneut angehängt“, 15:29 UTC „19 …“; danach abgehakt. PR 6158 (Datum vorrücken) wurde erst 17:51 UTC gemergt — diese Meldungen liefen noch durch den alten Weg und sind übernommen; kein späterer Lauf sieht sie wieder. Alle anderen Läufe 05.12.–07.12.: „4144 Prüfungen abgeholt, 0 Einträge geschrieben“ (der feste Rest liegengebliebener Meldungen). `data/dub-confirmed.yaml` hat seit 05.12. kein Bestand-Lauf geändert. Welche Titel unter den 51 waren, nennt das Protokoll nicht; Worker und Meldungskopie waren aus der Cloud nicht lesbar (Proxy 403, kein `LAUF_TOKEN`).
 - **Call of the Night, eigener Fehler in PR 6158:** Die Belege beider Adressen nennen dieselbe `gti=amzn1.dv.gti.271e53da-…` (dieselbe Seite): `B0B6FVJXST` 12.10., `0HGZ…` zweimal 13.10., alle Deutsch. Der Tonspur-Verdacht (`seit` 2026-10-23) schließt erst mit einem Beleg ab `seit`. `rueckeDatumVor` rückte nur den jüngsten Beleg des Titels vor; eine Meldung an `B0B6FVJXST` (Block vom 12.10.) konnte den Fall nie schließen. Jetzt hält nur ein jüngerer Beleg mit **anderem** Urteil (`dub`, `available`, Folgenbereiche) das Datum. Nachweis an echten Belegen (Kopie, Meldung = Block vom 12.10. mit Datum 08.12.): alt bleibt der Titel auf der Liste, neu fällt er heraus. Der Kreislauftest von PR 6158 hatte nur eine Adresse.
 - **Anzeige (`prime-listen-zeilen.js`):** Einträge mit `erneut` stehen unter den neuen Aufträgen im Bereich „Erneut melden · N“, je Grundart eine Gruppe (Zweite Quelle schweigt, Kanal-Nachmessung, Altes Nein, Synchro läuft noch, Folgenzahl fehlt, Zuordnung, JustWatch widerspricht, Sonstiger Grund). Der Grund steht ganz in einer umbrechenden Zeile (`.ak-grund`), die Pille sagt nur „offen“ (nie „gemeldet“, Entscheidung 04.12.). Daniels Wunsch vom 21.09. („keine seperate liste für wiedervorlage“) ist damit für die Prime-Liste abgelöst. Gruppen ohne Offenes erscheinen nur mit „erledigte zeigen“.
@@ -2934,6 +3063,21 @@ Daniel (07.12.2026, 02:03, 4.32.267): „22 Prime-Titel · 1 Suchen offen · Lis
 - **Netflix, Disney+:** nicht übernommen — sie haben eigene Listenansichten (`netflix-liste-ansicht.js`, `disney-anzeige.js`); `offene-netflix.js` trägt 0 Einträge mit `erneut`, `offene-disney.js` 0 (5 mit `seit`).
 - **Falle:** Eine Funktion im Block `{ … }` eines Erweiterungsskripts ist für `tsc` global; `function abschnitt()` kollidierte mit einer gleichnamigen Variable in `prime-fassungen.js` (TS2339 dort). Hilfsfunktionen in Blockdateien eindeutig benennen.
 - **Tests:** `tools/wiedervorlage-zwei-adressen.test.mjs` (gegen `origin/zug` 2 Fehler), `tools/prime-grund-im-stand.test.mjs` (alt 4 Fehler), `tools/prime-erneut-bereich.test.mjs` (alt Absturz; drei Mutanten rot), `tools/nein-zuletzt-text.test.mjs` (alt 2 Fehler). Keine Versionsanhebung im PR (`extension-version.yml` zählt nach dem Merge).
+
+## Altes Nein kommt nur mit Anlass zurück, Stichtag je Anbieter (13.12.2026)
+
+Daniel (13.12.2026, Prime-Liste „Altes Nein · 2“: Nukitashi „zuerst 2026-09-15, zuletzt 2026-11-12, 31 Tage alt“, Captain Tsubasa: Staffel 2 „vom 2026-11-15, 28 Tage alt“): „ein altes nein ist niemals grund für neuauflage, wenn das datum nach der extension version liegt, seit der wir uns sicher sind das die meldungen korrekt sind … einziger grund wäre eine ankündigung aus news artikel, ein neuer eintrag bei justwatch (oder anderen sammlern) oder sonstige echte verdächtigungen“. Damit ist die offene Frage aus dem Abschnitt vom 07.12. („Ob ein zweimal bestätigtes Nein nach 28 Tagen wiederkommen soll“) entschieden.
+
+- **Stichtag je Anbieter** (`NEIN_STICHTAG` in `shared/nein-wiedervorlage.ts`; `ab` = erster voller Tag mit der Version, Belege tragen nur einen Tag, der Merge-Tag zählt als davor; trägt ein Beleg `version`, entscheidet sie):
+  - Prime Video **4.32.1**, ab 25.10.2026: PR 1928 (a5f756ed76, 24.10. 20:47 MESZ), „ein ‚kein Deutsch‘ aus einem Ausschnitt entsteht nie“ (Abschnitt „Prime: Knopf und Klick eine Regel“). Davor Neins aus 0 gelesenen Folgen („nur 0 von N Folgen geladen“, zuletzt 16.10.; Bau-Riegel `ladefehlerNein`, PR 3287), noch früher leere Tonspurliste (4.20.10, 15.09.) und Staffelwechsel (bis 15.09.).
+  - Netflix **4.32.151**, ab 18.11.2026: Umleitungs-Totmeldungen des Sekundentakts (PR 4144, `UMLEITUNG_GILT_AB`, Abschnitt „Netflix-Umleitungs-Totmeldungen: Stichtag belegt“).
+  - Disney+ **4.22.10**, ab 26.09.2026: abgebrochenes Nachladen hieß „vollständig“ (8dcce07d55, Abschnitt vom 25.09.).
+  - Crunchyroll und die übrigen: kein Stichtag. Crunchyroll hat keine Erweiterung, der Abruf misst das Nein selbst nach 28 Tagen (`crunchyroll-adressen.ts`), das bleibt.
+- **Regel:** Liegt die jüngste Messung (`checkedAt` oder später `nachgemessenAm`) am oder nach dem Stichtag, kommt das Nein nie wegen Alters zurück. Anlässe: Kachel (Termin des Anbieters nach dem Messdatum, wie bisher), Ankündigung nach der jüngsten Messung (neu: Anime2You-Auswertung, `pipeline/lib/nein-anlass-ankuendigung.ts`, die Stufen des Auto-Belegs: Zitat bejaht die Synchro, Anbieter gebunden, kein TV/Kino/Disc, keine Warnung außer „steht nur im Artikeltext“, nicht unsicher, genau ein Katalogtitel; Arten nur start, folgen, sprachfassung und zusätzlich ankuendigung — Abgang, Pause, Rhythmus, Aktion kündigen keinen Ton an (Prüfer PR 6780)), dazu unverändert in `tools/verdacht.mjs` JustWatch nach dem Nein, Kanal-Widerspruch, Tonspur-Verdacht, von Hand erbeten. Ein Nein vor dem Stichtag kommt nach 28 Tagen einmal zurück; ist es danach neu gemessen, gilt die Regel oben.
+- **Satz im Kasten:** „Wiedervorlage: Anime2You kündigt am 2026-12-10 deutschen Ton an (unser „nein“ vom …) — bitte erneut melden“; vor dem Stichtag „Das „nein“ vom … stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen“. Ein reines Alter steht nur noch bei Anbietern ohne Stichtag.
+- **Zählung** (Bau 13.12.2026, vorher → nachher, Sätze mit „nein“ in den Listen): Prime 46 → 4 (2.5 Dimensional Seduction 09.09., Beyblade Burst 24.10., Cardcaptor Sakura 09.09., Future Boy Conan 13.10.; alle vor dem Stichtag), Netflix 10 → 10 (alle vor dem 18.11.), Disney+ 4 → 0. Echte Ankündigung heute: Banana Fish bei Netflix (Anime2You 10.12., „Sprache: Deutsch“; Nein vom 21.10.).
+- **Offen:** Die Prime-Liste gruppiert den Ankündigungs-Satz unter „Altes Nein“ (er enthält „nein“; eine eigene Gruppe „Ankündigung“ kennt `ARTEN` in `prime-listen-zeilen.js` nicht; hier nicht geändert, die Liste hat parallel Umbauten). Belege tragen bisher keine `version`; die Meldungen tun es seit 18.11. (Netflix) bzw. 20.11. (Prime, Disney+, ADN, PR 4363), der Bau reicht sie nicht in den Beleg durch.
+- **Tests:** `tools/nein-nur-mit-anlass.test.mjs` (ohne Fix 22 Fehler), angepasst: `nein-zuletzt-text.test.mjs` (Alters-Satz jetzt an Crunchyroll), `wiedervorlage-schliesst.test.mjs` (Gegenurteil vor den Stichtag), `check-nein-liste-bestand.ts` (Satz mit Version).
 
 ## Endkasten „Durchgang fertig“: eine Darstellung für Netflix, Prime und Disney+ (13.12.2026)
 

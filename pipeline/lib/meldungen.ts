@@ -37,6 +37,8 @@ import { spracheDerMeldung, type Sprachbefund } from './sprachbefund.ts'
 import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
 import { praefixTitel } from './meldung-praefix.ts'
+import { filmGenreZusatz } from './film-genre-zusatz.ts'
+import { namensgleichLoesen, REIHEN_HINWEIS, type NamensBefund } from './titel-namensgleich.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenbereich } from './folgenbereich-meldung.ts'
 
@@ -105,6 +107,8 @@ export interface Treffer {
    * daraus ein Termin werden; ein Präfix-Treffer landet als Meldung.
    */
   genau: boolean
+  /** `true` = mehrere Titel einer Reihe tragen den Namen, die Überschrift nennt keinen Teil: der älteste gilt, unsicher (`titel-namensgleich.ts`). */
+  reihe?: true
 }
 
 /**
@@ -120,19 +124,20 @@ export interface Treffer {
  * die bezieht sich der Reihenname.
  *
  * Was sich nicht zuordnen lässt, wird **verworfen**, nicht geraten. Eine
- * Meldung am falschen Anime wäre schlimmer als gar keine.
+ * Meldung am falschen Anime wäre schlimmer als gar keine. Tragen mehrere Titel genau diesen Namen, wählt `namensgleichLoesen` nur bei einem
+ * Unterscheidungsmerkmal; sonst kommt `{ mehrdeutig }` zurück, nie der erste der Liste.
  */
-export function findeTitel(artikelTitel: string, titel: Title[]): Treffer | undefined {
+export function findeTitel(artikelTitel: string, titel: Title[], kategorie?: string): Treffer | Extract<NamensBefund, { mehrdeutig: unknown }> | undefined {
   const namen = [...artikelTitel.matchAll(/»([^«]+)«/g)].map((m) => m[1])
   if (!namen.length) return undefined
 
-  const exakt = new Map<string, Title>()
+  const exakt = new Map<string, Title[]>()
   const alle: [string, Title][] = []
   for (const t of titel) {
     for (const n of [t.titleDe, t.titleEn, t.titleRomaji]) {
       if (!n) continue
       const k = norm(n)
-      if (!exakt.has(k)) exakt.set(k, t)
+      exakt.set(k, [...(exakt.get(k) ?? []), t])
       alle.push([k, t])
     }
   }
@@ -141,7 +146,10 @@ export function findeTitel(artikelTitel: string, titel: Title[]): Treffer | unde
     const k = norm(name)
     if (!k) continue
     const genau = exakt.get(k)
-    if (genau) return { titel: genau, genau: true }
+    if (genau) {
+      const befund = namensgleichLoesen(genau, artikelTitel, kategorie, teilAusUeberschrift(artikelTitel)?.nummer !== undefined)
+      return 'titel' in befund ? { titel: befund.titel, genau: true, ...(befund.reihe && { reihe: true as const }) } : befund
+    }
     // Kurze Bruchstücke treffen zu viel — „Air" fände ein Dutzend Serien.
     if (k.length < 4) continue
     const kandidaten = alle.filter(([n]) => n.startsWith(k)).map(([, t]) => t)
@@ -198,18 +206,6 @@ export function teilAusUeberschrift(
  * zwei Cours; Serien mit eigenen Staffel-Einträgen (Minami-ke, je 13) zählen weiter.
  */
 const LAENGSTE_STAFFEL = 26
-
-/**
- * „Drama-Film »X«" mit X als MOVIE ohne Film-Wort im Namen: „Film" ist hier ein Genre-Zusatz, die Meldung gilt dem Titel selbst.
- * Nur diese Form: „-Film" steht unmittelbar vor »Name«, und der Name ist der der Basis. „Neuer Film zu »X«" oder „Kinostart des neuen
- * X-Films" können einen Folgefilm meinen und bleiben verworfen; trägt der Name das Wort („Clannad: Der Film"), ebenso.
- */
-function filmGenreZusatz(basis: Title, text: string): boolean {
-  const namen = [basis.titleDe, basis.titleEn, basis.titleRomaji].filter((n): n is string => !!n)
-  if (basis.format !== 'MOVIE' || namen.some((n) => /\b(film|movie)\b/i.test(n))) return false
-  const direkt = /-film\s+»([^«]+)«/i.exec(text)
-  return !!direkt && namen.some((n) => norm(n) === norm(direkt[1]))
-}
 
 /**
  * Sucht den gemeinten Teil einer Reihe — oder gibt auf.
@@ -281,13 +277,14 @@ function reihenTeil(basis: Title, alle: Title[], text: string): Title | undefine
  * zuordenbaren Titel wird verworfen. Eine Meldung, die niemand einem Anime
  * zuordnen kann, hilft auch niemandem.
  */
-export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string): Meldung[] {
+export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string, mehrdeutig?: Vorschlag[], reihenZuordnung?: Vorschlag[]): Meldung[] {
   const out: Meldung[] = []
   for (const v of vorschlaege) {
-    const gefunden = v.titleId
-      ? titel.find((t) => t.id === v.titleId)
-      : findeTitel(v.articleTitle, titel)?.titel
+    const benannt = v.titleId ? undefined : findeTitel(v.articleTitle, titel, v.category)
+    if (benannt && 'mehrdeutig' in benannt) { mehrdeutig?.push(v); continue } // mehrere Titel gleichen Namens: keiner wird geraten
+    const gefunden = v.titleId ? titel.find((t) => t.id === v.titleId) : benannt?.titel
     if (!gefunden) continue
+    if (benannt && 'reihe' in benannt) reihenZuordnung?.push(v) // unsicher: der älteste Titel der Reihe
     /**
      * Lässt sich die Staffel nicht auflösen, wird die Meldung **verworfen**.
      *
@@ -554,7 +551,7 @@ export function cartoonPasstZumTermin(cartoon: Title, tag: string): boolean {
 }
 
 /** Der gemeinte Titel (`praefix`: nur über den Kurznamen gefunden), `mehrdeutig` oder `undefined` = kein Titel. */
-type Basis = { titel: Title; praefix?: true } | { mehrdeutig: true } | undefined
+type Basis = { titel: Title; praefix?: true; reihe?: true } | { mehrdeutig: true } | undefined
 
 /** Der gemeinte Titel: die gesetzte Kennung, sonst ein genauer Name; eine Sammelzeile darf zusätzlich über Synonym oder eindeutigen Namensanfang, jede Meldung über den eindeutigen Kurznamen (nur Anime). */
 function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: string, synonyme: Map<number, string[]>): Basis {
@@ -563,8 +560,9 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
     const t = kandidaten.find((k) => k.id === v.titleId)
     return t && { titel: t }
   }
-  const treffer = findeTitel(v.articleTitle, kandidaten)
-  if (treffer?.genau) return { titel: treffer.titel }
+  const treffer = findeTitel(v.articleTitle, kandidaten, v.category)
+  if (treffer && 'mehrdeutig' in treffer) return { mehrdeutig: true }
+  if (treffer?.genau) return { titel: treffer.titel, ...(treffer.reihe && { reihe: true as const }) }
   const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme) : undefined
   if (sammel) return { titel: sammel }
   const befund = praefixTitel(v, titel, teilAusUeberschrift(ohneSammelName(v.articleTitle))?.nummer !== undefined)
@@ -675,7 +673,8 @@ export function releasesAus(
     if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)
 
     const release = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
-    out.push(gemeint.praefix ? { ...release, herkunft: `${release.herkunft} Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` } : release)
+    const unsicher = gemeint.praefix ? `Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` : gemeint.reihe ? REIHEN_HINWEIS : undefined
+    out.push(unsicher ? { ...release, herkunft: `${release.herkunft} ${unsicher}` } : release)
   }
   return out.map((r) => mitPlanDesKanalAnbieters(r, vorhanden))
 }

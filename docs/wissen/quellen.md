@@ -2,6 +2,188 @@
 
 Ausgelagert aus `CLAUDE.md` am 18.09.2026, wortgleich. **Wann lesen:** Vor jeder Arbeit an einem Abruf (`pipeline/fetch-*`, `scrape-*`), an Sprachurteilen, Belegen, Zuordnungen und Terminen — und bevor eine Quelle als untauglich oder als Beleg gilt.
 
+**Kurzlage:** Je Quelle und Anbieter: was der Abruf belegt und was nicht, Abrufregeln, Sprachurteile, Zuordnungen, Termine. Jeder `##`-Abschnitt ist ein Anlass mit Datum, ungefähr alt nach neu: die jüngsten (Dezember 2026) stehen am Ende. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`.
+
+<!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->
+- 187 „Wo läuft es" — ein Verweis ist keine Sprachangabe
+- 798 Ein Beleg gehört einer Ausgabe, nicht einem Titel
+- 846 Eine Serie ist bei Crunchyroll kein Block — und ein Block ist kein Beleg über die Serie
+- 1274 Wer eine Abdeckung misst, zählt alle Quellen — nicht die eine, die am Verweis steht
+- 1288 Ein Kinostart ist keine Sprachfassung — bei Anime fallen beide regelmäßig auseinander
+- 1321 „Zuletzt im Kino: April 2026“ — TMDB release_dates rückwärts gelesen (13.10.2026)
+- 1351 Ein Anbieter meldet, was neu ist — fragen muss man ihn selbst
+- 1442 Für 85 Titel ist „kein Anbieter bekannt" die Antwort, nicht die Lücke
+- 1496 Ein Pinyin-Titel ist kein Name — und das Synonym daneben ist einer
+- 1519 Eine Warteschlange, die sich aus dem Bestand bildet, kann eine Lücke nie schließen
+- 1604 Ein deutscher Sprachblock bei aniSearch ist keine Synchro — die Marke daneben ist es
+- 1656 Terminquellen: der Shop schlägt die News schlägt die Datenbank
+- 1874 Eine Störung ist kein Befund — und ein unplausibler Lauf schreibt nicht
+- 1902 Ein Lauf ergänzt und berichtigt — er löscht keine Metadaten
+- 1937 Ein Abruf, der nur ergänzt, veraltet zwangsläufig
+- 1968 Beim Scrapen nichts wegwerfen
+- 2158 Ein Notbehelf, der auf eine Suche zeigt, ist schlechter als kein Weg
+- 2230 Eine Datei zu schreiben ist nicht dasselbe wie sie zu benutzen
+- 2286 Eine Summe belegt, dass es passt — nicht, dass es die richtigen sind
+- 2325 Der Anbieter zählt kumulativ — Position gegen Position ist keine Zuordnung
+- 2390 Eine fremde Quelle taugt als Wegweiser, auch wo sie als Zeuge nicht taugt
+- 2426 Wer eine Datei anwendet, muss hinter jeder Stelle stehen, die Verweise anlegt
+- 2460 Linkprüfung: jede aniSearch-Amazon-Adresse kommt in die Schlange (12.11.2026)
+- 2464 Die Linkprüfung maß Amazons Shop-Adresse, nicht die Video-Seite
+- 2490 Ein einzelnes Netflix-404 der Linkprüfung ist Rauschen (02.11.2026)
+- 2496 Eine falsche TMDB-Kennung verteilt fremde Wege über den ganzen Titel
+- 3055 „maxdome (über TMDB)" bei nummerierten Filmkapiteln führt zum falschen Kapitel (31.10.2026)
+- 3064 Joyn: nicht selbst auslesen — JustWatch liefert die Adressen (22.09.2026)
+- 3108 Kein Weg auf eine Datenbank — Videoload über die MagentaTV-Kennung (22.09.2026)
+- 3205 Ein Befund über eine laufende Serie altert im Wochentakt (23.09.2026)
+- 3231 JustWatch drosselt nach mehreren Läufen kurz hintereinander (23.09.2026)
+- 3249 aniSearch weist unsere Kennung ab, nicht unsere Leitung (23.09.2026)
+- 3284 Angekündigte Crunchyroll-Serien stehen nur in den Season-Artikeln (25.09.2026)
+- 3306 RTL+: Dragon Ball Daima steht in keiner Programm-Sitemap (25.09.2026)
+- 3310 News-Quellen im Vergleich: was früher, besser oder anders ist (25.09.2026)
+- 3327 PoC: Crunchyrolls Wochenprogramm gegen den Bestand (25.09.2026)
+- 3342 „Alle Crunchyroll-Blöcke deutsch" gilt nicht für eine Staffel, die danach begann (27.09.2026)
+- 3365 Disc-Verschiebungen aus Anime2You-Sammelartikeln (27.09.2026)
+- 3409 Eine Messung vor dem Untertitel-Start sagt nichts über die neue Staffel (27.09.2026)
+- 3439 Erkannt am 02.10.2026: das Crunchyroll-Wochenprogramm widerlegt deutsche Termine
+- 3489 Crunchyrolls Season-Lineup-Artikel: in Edge lesbar, von hier nicht (02.10.2026)
+- 3506 Crunchyrolls Simulcast-Kalender: date nimmt jeden Tag, die Seite belegt Ausfälle (02.10.2026)
+- 3518 Crunchyroll-Simulcast-Kalender entfallen, Wochenprogramm ist die Quelle (27.10.2026)
+- 3562 aniSearch hat eine freie Database-API — Konto und OAuth sind dafür nicht nötig (02.10.2026)
+- 3584 Crunchyroll: Weg auf fremde Serie, und Verspätung der Uhrzeit (04.10.2026)
+- 3589 Handbeleg mit Crunchyroll-Adresse: Der Weg wurde angelegt und zweimal wieder entfernt (14.10.2026)
+- 3602 Tokyo Revengers Staffel 3: Disney+-Start verpasst, falsche Crunchyroll-Zuordnung (04.10.2026)
+- 3621 Cover-Bilder: woher Datenbanken sie beziehen, was für uns in Frage kommt (04.10.2026)
+- 3657 aniSearch-Dubs-Endpoint gemessen (05.10.2026)
+- 3670 Schnellere Daten: Takte seit 15.10.2026
+- 3677 Cover: Rückfall für kleine AniList-Cover (gemessen 06.10.2026)
+- 3686 Monatsübersichten als Gegenprobe: heise, Filmstarts, whats-on-netflix (06.10.2026)
+- 3696 FSK-Lücke: Datenbank-PoC und Quellenlage (08.10.2026)
+- 3760 TMDB-Erstausstrahlung kann das US-Datum sein (aniSearch-Auskunft 08.10.2026)
+- 3768 FSK-Rückfall aus JustWatch: Altersangabe als Anbieter-Einstufung (08.10.2026)
+- 3786 Ranma ½ (1989): deutsche Folgen und Discs (08.10.2026)
+- 3792 AniList-Cover für aniSearch-Titel ohne Jahresgrenze (08.10.2026)
+- 3797 Sprecher-Suche: Datenquellen und ihre Auflagen (08.10.2026)
+- 3809 AniList-Katalog: Neuanlagen kamen erst im Wochenlauf, formatlose gar nicht (09.10.2026)
+- 3820 Crunchyroll: bestehende Abrufe bleiben eingeschränkt (Daniel, 09.10.2026)
+- 3827 aniSearch-Direktlink: nie eine Suche, Liste der offenen Titel (09.10.2026)
+- 3836 Synchron-Forum-Liste „Synchronisierte Anime-Titel": Beleg „mittel" (09.10.2026)
+- 3845 Ein Beleg steht nur bei der Aussage, die er trägt — „nur Originalton" ist kein deutscher Termin (10.10.2026)
+- 3887 Beerus Teil 2: Wochenstart statt „alle Folgen", Kennzeichnung bis in die Karte (10.10.2026)
+- 3916 Anime2You: Lesefixes nach der Nachlese (10.10.2026)
+- 3927 aniSearch als zweite Spalte: Abweichungsliste AniList gegen aniSearch (10.10.2026)
+- 3935 Reihen aus aniSearch-Beziehungen: Abweichungsliste gegen die franchiseId (10.10.2026)
+- 3947 aniSearch-Archivseiten: Lücken zuerst, Pause statt Abbruch (10.10.2026)
+- 3958 aniSearch-Sprecherseiten: Hauptbestand zuerst, Rohseiten im Archiv (10.10.2026)
+- 3967 Studio aus dem aniSearch-Archiv für Titel ohne Studio (14.10.2026)
+- 3977 PSYREN: Pille ohne Sprachangabe, Handlung nur englisch (10.10.2026)
+- 3982 Paramount+ als Plattform: Avatar: Die sieben Häfen (10.10.2026)
+- 3989 Anime2You vollständig lesen, Stufe P2: Claude wertet neue Artikel aus (10.10.2026)
+- 3999 aniSearch-Reihen: Katalog-Lauf vom 10.10.2026 senkte den Wert, Seiten waren in Ordnung (11.10.2026)
+- 4003 Prime-Kanal übernimmt die Folgenzahl des Anbieters (11.10.2026)
+- 4012 Anime2You-Extraktion: Sammelartikel nicht mehr verworfen (11.10.2026)
+- 4021 Sammelartikel-Zeilen: Titel im Bestand finden (04.11.2026)
+- 4032 Anime2You-Extraktion: Weg vom Vorschlag zum Handeintrag (11.10.2026)
+- 4041 Anime2You-Extraktion: Art „rhythmus“ und Artikel aus sources (12.10.2026)
+- 4049 Sprecher aus aniSearch statt AniList, Stufe D (11.10.2026)
+- 4060 JustWatch-Vertrauensregel „Deutsch laut JustWatch" für Prime (11.10.2026)
+- 4071 Eigene Kopien der aniSearch-Cover: Sammler (11.10.2026)
+- 4087 aniSearch-API: keine Suche, aber die Titelliste trägt den Katalogabgleich (11.10.2026)
+- 4100 Bewertung, Schlagworte und Banner ohne AniList (11.10.2026)
+- 4110 Eigene aniSearch-Cover: R2-Bucket, Domain, Pipeline (11.10.2026)
+- 4119 TMDB-Zuordnung der Nur-AniList-Titel (Volllauf 11.10.2026)
+- 4138 Prime-Pille ohne Adresse: Crunchyroll-Kanal, Uhrzeit, Suchlink (11.10.2026)
+- 4151 aniSearch-Marke „Geplant“ überstimmt den deutschen Block (11.10.2026)
+- 4175 TMDB-Zuordnung verlangt das Genre Animation (21.10.2026)
+- 4181 TMDB-Staffel 0: Specials und OVAs über die Serie ihrer Reihe (14.10.2026)
+- 4195 TMDB-API-Bedingungen: Zwischenspeicher höchstens 6 Monate, keine Derivate (12.10.2026)
+- 4233 Reihen rein aus aniSearch hinter REIHEN_QUELLE=anisearch (12.10.2026)
+- 4243 Avatar: Die sieben Häfen — Artikel, Rhythmus, warum der Sammler es nicht brachte (12.10.2026)
+- 4249 Deutsche Handlung aus dem aniSearch-Seitenarchiv (12.10.2026)
+- 4253 Anime2You-Extraktion: erste Runde Handeinträge aus den Vorschlägen (12.10.2026)
+- 4263 Ein belegtes Nein kommt wieder zur Prüfung (13.10.2026)
+- 4272 Nein-Handbeleg neben einem Ja: Entfernen vorsichtig, Neuanlegen streng (14.10.2026)
+- 4282 Offizielle Websites als Quelle: Sammler und Vorschlagsdatei (13.10.2026)
+- 4299 freenet meinVOD: Deutsch laut Schwester-Shop (13.10.2026)
+- 4309 ADN-Serien ohne AniList-Suche: Zuordnung über aniSearchs Titelliste (13.10.2026)
+- 4322 Anime2You: vier alte Artikel von Hand ausgewertet, ohne neue Angabe (13.10.2026)
+- 4333 Videoload und MagentaTV: Deutsch angenommen, nicht belegt (13.10.2026)
+- 4345 Joyn pauschal und Prime-Kanal-Erbe tragen dubAbgeleitet (28.10.2026)
+- 4352 AKIBA PASS SHOP gegen Bestand: Sailor Moon Staffel 2–5 und A New Dawn (13.10.2026)
+- 4359 Anime2You-Vorschläge zu Handeinträgen, zweite Runde (13.10.2026)
+- 4370 ADN: neue Serien und Filme kamen erst im Wochenlauf — vier Bleach-Filme (13.10.2026)
+- 4383 ADN-Reste nach den Bleach-Filmen: Synchro offen, alte Domain, 86, Drossel (14.10.2026)
+- 4396 Anime2You-Vorschläge zu Handeinträgen, dritte Runde (13.10.2026)
+- 4404 Unzuordenbare Folgen mit Live-Bezug: L1, L2, L3 (16.10.2026)
+- 4425 JustWatch-Ton je Seite: Flagge „Deutsch“ für jeden Anbieter (16.10.2026)
+- 4436 aniSearch-Marke: der Dub-Abruf zieht die Einträge nach (17.10.2026)
+- 4440 Belege auf API-Adressen: Messung statt Link (19.10.2026)
+- 4446 JustWatch-Wiedervorlage hängt an der Flagge, nicht an der Marke (17.10.2026)
+- 4454 JustWatch für Titel ohne TMDB-Kennung: Namenssuche (06.11.2026)
+- 4472 JustWatch: Nachfrage über den gespeicherten Pfad (urlV2, 19.11.2026)
+- 4480 Prime-Kauf/Leihe als Stream-Pille: zwei Lücken geschlossen (23.10.2026)
+- 4490 Meldungs-Auffälligkeiten: ein Eintrag lebt so lange wie sein Befund (19.10.2026)
+- 4494 Telekom-Zwilling: Videoload übernimmt gemessenes Deutsch (19.10.2026)
+- 4503 Streaming Availability API: ein Monatslauf je Monat, Reserve für den Tageslauf (23.10.2026)
+- 4507 Netflix: eine Serie, zwei Kennungen — Umleitung statt eigener Reihe (24.10.2026)
+- 4517 ADN: Kalenderserien ohne Katalog und Liste (24.10.2026)
+- 4521 ADN: französische Sicht überschrieb 24 Archive (28.10.2026)
+- 4534 Fremdzuordnung: Wächter für Seiten an Titeln verschiedener Reihen (29.10.2026)
+- 4538 Prime-Titelseite aus einem GitHub-Runner: CAPTCHA statt Seite (01.11.2026)
+- 4556 Meldungen für Cartoons und Wächter „Meldung ohne Release“ (04.11.2026)
+- 4564 Streaming-Lücke: ein Weg verdrängt den anderen, eine Warteschlange aus dem Bestand schließt keine Lücke (06.1…
+- 4576 Synchro-Wächter, zwei aniSearch-Dateien, Extraktion stündlich (07.11.2026)
+- 4583 Anime2You ohne Claude: Artikel-Router (07.11.2026)
+- 4595 Anime2You: Synchro-Aussagen werden Handbeleg ohne Handgriff (07.11.2026, F108 = A)
+- 4603 Pluto TV als Plattform (08.11.2026)
+- 4613 fernsehserien.de als TV-Quelle auf Anfrage (12.11.2026)
+- 4623 Handzuordnungen TMDB → Titel messbar (tools/tmdb-abgleich.mjs, 13.11.2026)
+- 4633 Klasse C (TMDB ja, JustWatch kein Stream): keine unabhängige legale Quelle (15.11.2026)
+- 4643 16.11.2026 — Teils deutscher Crunchyroll-Block ließ Demon Slayer und Mugen Train ohne Urteil (Issue 4047)
+- 4650 Anime2You Belegsuche (robots.txt gelesen 18.11.2026)
+- 4654 18.11.2026 — Kurzname in »…« als Namensanfang (Hell Mode, Blu-ray 25.02.2027)
+- 4658 Streaming-Lücke „Quelle nennt deutschen Ton, Bestand hat keinen Weg“: 32 Fälle gemessen, kein Bau-Fehler (18.…
+- 4675 Crunchyroll anonym: leere Staffelliste ist kein Nein (21.11.2026)
+- 4679 Quellenprüfung für die Mängel-Lösungskarte (21.11.2026)
+- 4707 Prime-Seite von Hand zuordnen (22.11.2026)
+- 4721 JustWatch: Film anderen Jahres unter derselben TMDB-Kennung (23.11.2026)
+- 4725 Frischebefund Katalog-Eingaben: CR-Katalog alt, AniList-Katalog frisch (23.11.2026)
+- 4745 TOGGO: jeder Link auf die genaueste Seite (24.11.2026, Auftrag Dirigent)
+- 4756 Künftige Disc-Termine: Titelseite alle 7 Tage neu lesen (24.11.2026)
+- 4765 Folgen-Quellen: angekündigte Folge vor dem Termin neu lesen (24.11.2026)
+- 4778 Titel-Sammler: Termin binnen Grundfrist kürzer neu lesen (24.11.2026, B3)
+- 4785 FSK von Hand: data/fsk-von-hand.yaml (27.11.2026)
+- 4794 Prime-Kanal neben belegtem Anbieter-Weg: „Deutsch“, nicht „laut Anbieter“ (27.11.2026)
+- 4803 Fristen der Titel-Sammler gegen die Änderungshäufigkeit (26.11.2026, Auftrag reste-funde-2411)
+- 4811 Katalogtitel mit Disc-Termin ohne anisearch.json-Eintrag (26.11.2026)
+- 4815 Akibapass: Sprache aus der Produktseite (28.11.2026)
+- 4823 Akibapass: Dub-Vorschauen sind deutsch und kostenlos (09.12.2026)
+- 4833 freenet meinVOD: „robots sperrt, Seite leer“ war halb richtig und nie gemessen (29.11.2026)
+- 4839 ADN: Abzug ohne jedes vde überschreibt kein Archiv mehr (29.11.2026)
+- 4843 aniSearch: Sprachblöcke im neuen langCode-Markup (30.11.2026)
+- 4847 aniSearch: Episodenseite als Karten statt Tabelle (30.11.2026)
+- 4851 ADN-Katalog als Nummernquelle für TV-Sendungen (04.12.2026, PR 5838)
+- 4855 Prime-Termin-Pillen ohne Titelseite: Seite über das „Abos:“ des Handbelegs (05.12.2026)
+- 4861 Belastbare Claude-Vorschläge werden von selbst zum Termin (05.12.2026)
+- 4872 Leser-Aussagen neben Claude: Schatten, Schalter, Abnahme (05.12.2026)
+- 4878 Verlustzahlen der Claude-Lesungen gelten nur mit Datenstand (05.12.2026)
+- 4884 Quellen-Frist mit Doppelrolle: tv-de still für Alarm und Blocker (05.12.2026)
+- 4890 06.12.2026 — Anime2You-Disc-Termine fielen aus releases.json (Ursache: Disc-Index als „schon belegt“)
+- 4898 06.12.2026 — Netflix Tudum-Artikel als Beleg mit Screenshot (F174, neben F97)
+- 4907 07.12.2026 — ADN-Katalog verlor Serien, deren Abzug ohne vde das Archiv nicht überschrieb
+- 4913 Anbietername → Plattform nur als ganzes Wort (09.12.2026)
+- 4917 Preisaktionen aus Anime2You: Art aktion (09.12.2026)
+- 4925 FSK aus geteiltem TMDB-Film: fskQuelle: tmdb-geteilt (10.12.2026)
+- 4929 ADN-Kalender seit 02.12.2026 leer, Serien-Endpunkt nicht (10.12.2026)
+- 4933 Vorrat „deutsche-sprachausgabe-erkannt“ verworfen, Verneinung enger (11.12.2026)
+- 4937 Disc-Termin-Frische rot: Titel mit Cache-Eintrag, aber ohne ID-Brücke wurden nie neu gelesen (11.12.2026)
+- 4945 CineStar „seit 18 Tagen ohne Erfolg“ trotz grünem Lauf (11.12.2026)
+- 4949 Stumme Quellen ohne Besitzer: anisearch-cover-eigen, anilist-voices (11.12.2026)
+- 4953 Überholte auto-a2y-Disc-Termine: ein Band, ein Eintrag (N-169, 11.12.2026)
+- 4961 Lehren der Nacht 11./12.12.2026 (N-225)
+- 4970 tv-de stumm 37 Tage: Ursache Runner-Sperre, Frist 30 → 90 (N-300, 12.12.2026)
+- 4974 ALARM Quelle adn: Kalender nennt jetzt seine Sprachkürzel (N-317, 13.12.2026)
+<!-- inhalt-ende -->
+
 ## „Wo läuft es" — ein Verweis ist keine Sprachangabe
 
 Ein Stream-Verweis sagt, **dass** ein Titel dort läuft, nicht **in welcher Sprache**. Belegen

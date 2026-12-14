@@ -2,6 +2,212 @@
 
 Ausgelagert aus `CLAUDE.md` am 18.09.2026, wortgleich. **Wann lesen:** Vor Änderungen an `.github/workflows`, `worker/`, `tools/commit-data.sh`, an Zusicherungen, und bei jedem roten Lauf.
 
+**Kurzlage:** Läufe, Workflows, Worker, Git-Ablauf, Prüfkette, Ratschen und Wächter. Jeder `##`-Abschnitt ist ein Anlass mit Ursache, Regel und Wächter, ungefähr alt nach neu: die jüngsten (Dezember 2026) stehen am Ende. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`.
+
+<!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->
+- 211 Statusanzeige und Erweiterung lesen denselben Stand — den des Workers
+- 234 Sammeln und Zusammenführen sind zwei Läufe — nur der zweite darf rot werden
+- 358 Ein neuer Abruf braucht drei Dinge, nicht eines
+- 391 git add bricht ganz ab, wenn ein Pfad fehlt — und 2>/dev/null verschweigt es
+- 432 git push | tail verschluckt den Fehlschlag
+- 457 Merge-Konflikt in der News-Historie (25.10.2026)
+- 461 Eine Migration wird angewandt **und** gebucht — sonst läuft die Buchführung weg
+- 505 Der Worker wird aus worker/ ausgeliefert, nicht aus der Wurzel
+- 526 Stand eines Secrets nie aus dem Register lesen (12.11.2026, PR 3602)
+- 530 Der Cloudflare-Token liegt nicht im Repo — und wie er als GitHub-Secret ankommt
+- 560 Der Worker läuft dem Web-Client immer hinterher
+- 581 Die Statusanzeige wird benachrichtigt, sie fragt nicht mehr nach
+- 624 Wer die Live-Seite prüft, räumt zuerst den Service Worker ab
+- 650 Caches: die Adresse ist die Version
+- 673 Eine Prüfung, die rot wird, weil die Arbeit erledigt ist, misst das Falsche
+- 726 Ein geklärter roter Lauf wird entfernt
+- 813 Wie der Stand geprüft wird, ohne Daniels Rechner
+- 1005 Teilerfolg ist kein Erfolg: die Quellen-Health führt die Sperre (09.11.2026)
+- 1009 Kein Prettier — das Projekt formatiert von Hand
+- 1027 Die Erweiterung zählt zweistellig — und hinten
+- 1166 Nach der Prüfkette nur die erzeugten Bilder zurücksetzen, nicht ganz docs/ (19.09.2026)
+- 1218 wrangler braucht --config wrangler.toml — sonst sieht es aus wie ein Rechteproblem (23.09.2026)
+- 1244 Gleichheitsbeweise unter Windows: Worktree selbst löschen, Nachgeladenes abwarten (26.09.2026)
+- 1261 Zwei Sitzungen in einem Arbeitsverzeichnis: vor jedem Commit den Zweig prüfen (26.09.2026)
+- 1274 Der Actions-Cache für data/cache/ kennt keinen Besitzer (29.09.2026)
+- 1305 Wie die Newsletter-Mail aussieht: tools/newsletter-probe.ts (28.09.2026)
+- 1315 Beleg-Ablage: privat in R2, gelesen im täglichen Lauf (02.10.2026)
+- 1338 Claude-Läufe scheitern in einer Sekunde, wenn Daniels Kontingent leer ist (02.10.2026)
+- 1346 Beleg-Bild: Ausschnitt statt Vollseite (03.10.2026)
+- 1354 Stunden-Wecker über Cloudflare (04.10.2026)
+- 1360 Warum Commits an Datendateien warten mussten — und was daran geändert ist (04.10.2026)
+- 1371 aniSearch-Katalog: eigener Workflow, eigene Gruppe, Pull Request (04.10.2026)
+- 1382 D1-Kontingent, Mail-Zustellung und Worker-Befehle (04.10.2026, Abend)
+- 1403 D1-Kontingent: Vollexporte in R2 statt im Edge-Cache (05.10.2026)
+- 1411 Leeres D1-Tageskontingent: Auffangnetz im Worker und Anzeige (14.10.2026)
+- 1415 Belege: Quellen-Knopf, Abdeckung und Wand-Prüfung (05.10.2026)
+- 1442 Datenläufe neu geschnitten (05.10.2026)
+- 1485 Ein Hand-Nein kann den Bestandsbau blockieren (06./07.10.2026)
+- 1499 Prüfkette: das Ende der Ausgabe lesen, nicht den Rest (07.10.2026)
+- 1516 Lokaler Bau: aktueller data/cache/ mit einem Befehl (11.10.2026)
+- 1524 Register der Zugänge und Wächter (08.10.2026)
+- 1532 Der Vortagsvergleich der Wache fand nie einen Vortag (08.10.2026)
+- 1536 Prüfweg für Pull Requests: PR-Prüfkette und Prüfer-Review (10.10.2026)
+- 1564 Schlanke PR-Kette: Ort jeder Prüfung, Nachtprüfung (18.11.2026)
+- 1574 pull_request_target braucht ab 02.12.2026 eine Actions-Policy (09.11.2026)
+- 1578 Worker: ein Meldungsstapel wirft nie (10.10.2026)
+- 1582 Wachen-Urteil als Claude-Lauf (11.10.2026)
+- 1588 Datenläufe liefern mit dem Token der App anime-kalender-daten (11.10.2026)
+- 1616 Bestandsbau: Doppelläufe bei Push und selbstschließende Rot-Issues (11.10.2026)
+- 1624 Bestandsbau verliert den Push-Wettlauf: Neuversuch nur so lang wie nötig (24.10.2026)
+- 1631 Briefkasten-Rückstau, 11.10.2026: Zeilen sind keine Adressen
+- 1635 Bühne: Mockups auf der echten App, 11.10.2026
+- 1691 Worker: abgelehnte Meldungen stehen im Protokoll (11.10.2026)
+- 1699 Kapazitätsmessung: Anfragen, CPU, D1-Schreiben, Mails (23.10.2026)
+- 1707 D1-Schreibkontingent: Tagesdeckel, weniger Indexzeilen, Hash statt Wiederholung (11.10.2026)
+- 1723 D1-Lesekontingent: fünf Hebel im Worker (11.10.2026)
+- 1733 D1-Lesekontingent: zwei Abfragen mit 3,2 Mio. Zeilen am Tag (12.10.2026)
+- 1750 D1-Lesekontingent: Rohfolgen-Seiten und Serienamen (12.10.2026, Abend)
+- 1784 Ein roter Wächter hält nur zurück, was er betrifft (26.10.2026)
+- 1793 Neuer Bestandswächter: alle Stellen (11.11.2026)
+- 1805 Bestandsbau rot am 12.10.2026: TMDB hängt aniSearch-Specials an die Hauptserie
+- 1809 D1-Schreibkontingent: unveränderte Rohfolgen werden nicht neu geschrieben (12.10.2026)
+- 1833 D1-Schreibkontingent: übernommene Rohfolgen werden nicht neu geschrieben (12.10.2026)
+- 1858 D1-Schreibkontingent: wiederholte Meldungen erneuern höchstens die vorhandene Zeile (12.10.2026)
+- 1894 Ladezeiten-Überwachung am Handy (12.10.2026)
+- 1910 Untersucher: eine Ursache, ein Issue, ein Pull Request (12.10.2026)
+- 1936 D1-Lesekontingent: Lese-Deckel der Meldungs-Route (12.10.2026)
+- 1968 Beleg-Bild: Marke auf leerer Fläche, klebende Leiste, Kritik-Kasten (Kinoheld, 12.10.2026)
+- 1973 Beleg-Bild im Sammelartikel: Ausschnitt reicht bis zur obersten Titel-Überschrift (Psyren, 27.10.2026)
+- 1980 Marken je Titel: Grund statt Stille, Fenster 6000 px (Magic Knight Rayearth, 29.10.2026)
+- 1987 Eine Meldung liest nur ihre Folge: n² Lesezeilen bei Disney+ beseitigt (12.10.2026, Migration 053)
+- 2015 D1-Umbau Schritt B: Zuordnung und Urteile höchstens alle 6 Stunden holen (12.10.2026)
+- 2019 D1-Umbau Schritt A: Export-Marke nur nach Änderung, längere Fristen (12.10.2026)
+- 2023 Beleg-Lesung stumm seit 08.10.2026: ein Anbieter beendete den ganzen Lauf (Wochenwache 12.10.2026)
+- 2029 Beleg-Schlange: ungültige Adresse, ruhende Anbieter ohne Platz, Fehlschlag-Marke (12.10.2026)
+- 2033 Panel-Messung: fünf Schriftgrößen, Tippziele, Kontrast, Kopf (12.10.2026)
+- 2037 Tests mit Bash-Hülle im losgelösten Lauf (12.10.2026)
+- 2041 D1-Umbau eingespielt: 051, 052 und 053 am 13.10.2026
+- 2052 D1-Verbrauchsmessung: UTC-Tag, Insights-Lücke, Zeilen je Meldung, Index auf prime_folge.url (14.10.2026)
+- 2062 Beleg-Schlange: nie gelesene Artikel zuerst, nur die jüngste Lesung zählt (14.10.2026)
+- 2066 Netflix und Disney+: die Rohfolge steht in der Meldungszeile (Migration 054, 13.10.2026)
+- 2074 Titelzeile: eine D1-Zeile je Titel (Pilot Disney+, Migration 055, 13.10.2026)
+- 2085 D1-Schutz: Plan-Tor und Tagesbudget vor --remote (14.10.2026)
+- 2102 Titelzeile für Netflix (Migration 056) und Einspielen: Export, lokal bauen, einfügen (14.10.2026)
+- 2150 Auswertungen und Einmal-SQL nur an der Meldungskopie, nie an der echten D1 (14.10.2026)
+- 2171 Newsletter-Kapazität: Kappen, Versandtage, volle Anmeldung (23.10.2026, B13)
+- 2177 Worker-Cron: 50 Unteraufrufe je Aufruf, Digest mit eigenem Trigger (15.10.2026)
+- 2199 Lese-Deckel für jede Anfrage (lesedeckel.ts, 15.10.2026)
+- 2224 Feed-Abrufe zählen und ICS-Takt (feed-zaehler.ts, Migration 060, 23.10.2026)
+- 2230 Seitenweise Titelzeilen-Leser: ab dem Titel der Marke, Abbruch nach LIMIT (Migration 058, 16.10.2026)
+- 2242 Zuordner-Lücken: Geschwister-Probe, TMDB als zweiter Anker, „E<n> - “ und „ BD“ (16.10.2026)
+- 2249 Kanal je gelesener Seite; Kanal-Gruppen ohne Deutsch aussortieren (16.10.2026)
+- 2254 Deploy aus dem geprüften Build (16.10.2026)
+- 2260 Deploy aus Build trotz Daten-Commits: Abdruck (17.10.2026)
+- 2264 check:logic läuft je Inhalt einmal: Logik-Beleg (26.10.2026)
+- 2275 Deploy: Worker anime-kalender-web automatisch (E125, 29.11.2026)
+- 2279 Ausfall 03.12.2026: Bündel 404 mit immutable (Befund, Lauf 47195838399)
+- 2283 Deploy: Prüfung in zwei parallelen Jobs (18.11.2026)
+- 2289 Deploy: Wartezeit weg, Prüfungen nach Pfaden (18.11.2026)
+- 2313 PR-Datenbau: Auslieferungsprüfung vor dem Merge (16.10.2026)
+- 2327 TMDB-Staffel nur im Startjahr des Titels (16.10.2026)
+- 2331 Abhaken in einem Aufruf: HTTP 500 in jedem Bestandsbau (16.10.2026)
+- 2341 Titelzeilen: Wiederöffnen, Löschen und Stapel unter 50 Abfragen (21.10.2026)
+- 2351 Wecker-Wache zählt einen roten Start nicht als erledigt (16.10.2026)
+- 2355 Alarm „Bestandsbau seit N h rot“ (24.10.2026)
+- 2368 Rohfolgen und Vorfälle erst nach dem Commit quittieren (17.10.2026)
+- 2377 Sammler prüfen ihren Fund vor dem Pull Request (17.10.2026)
+- 2392 CI-Prüfer: Nachträge und Commit-Liste (17.10.2026)
+- 2402 Abnahme des Dirigenten gibt frei (27.10.2026)
+- 2409 Stille Wege im Bestandsbau (18.10.2026)
+- 2417 D1-Kosten eines Prime-Durchgangs „Alle durchgehen“ (18.10.2026)
+- 2424 Belegstärke vorher/nachher ohne Bau (30.10.2026)
+- 2428 Höchstens ein schwerer Lauf gleichzeitig (18.10.2026)
+- 2437 PR-Kette vor dem Merge nachrechnen (19.10.2026)
+- 2458 Nachrechnen: Bot-Dateien neben einem Menschen-Commit (19.11.2026, Prüftisch)
+- 2474 Löschexperiment: „kein Leser übersehen“ belegen (25.10.2026)
+- 2482 Delta-Wache: verworfene Läufe und gewollte Herabstufungen zählen nicht (19.10.2026)
+- 2490 Delta-Wache: per Handbeleg gestrichene Wege stehen im Protokoll (19.11.2026)
+- 2494 Delta-Wache: Pendeln ist ein Befund, Tagebuch ohne Wiederholung (20.10.2026)
+- 2498 Patch Notes: „vertagt“ hat einen Besitzer, den Vorrat (01.11.2026)
+- 2508 Sammelzug: Unter-PRs auf zug, main per Fast-Forward (06.11.2026, F105 = B)
+- 2562 Patch Notes: „keine“ nur mit Klasse am Anfang des Grundes (01.11.2026)
+- 2572 Daten-Merge: grün ohne Wirkung (20.10.2026)
+- 2576 D1-Export weist Meldungen ab: 503 statt 500, Rohfolgen ohne Verlust (17.10.2026)
+- 2589 Zustand eines Titels nach einer Bauphase zeigen: AK_PHASE_ZUSTAND (28.10.2026)
+- 2599 Vorschlags-Ledger: ungedeckte Agenten-Vorschläge als Liste (01.11.2026)
+- 2603 Falsche Erweiterungs-Meldungen löschen (03.11.2026)
+- 2607 Falsch zugeordnete spätere Anbieter-Staffel entfernen (10.11.2026)
+- 2616 Stumme Fehlerpfade sind eine Ratsche in check:logic (13.11.2026)
+- 2625 Cloud-Aufträge (14.11.2026)
+- 2634 Tageskennzahlen und ihre Ansicht (15.11.2026)
+- 2647 „Grün, aber leer“ nur bei vorhandener Arbeit (16.11.2026)
+- 2651 Sammelroute ?gemeldet-liste=: Kosten gegen Einzelroute (16.11.2026, Issue 4058)
+- 2655 Fälligkeit eines ausgebliebenen Termins: eine Tabelle (17.11.2026, PR 4116)
+- 2658 Ausbleiben binnen Minuten: CPU-Messer, Schwelle 5 ms (21.11.2026)
+- 2663 Mod-Leiste in Kind-Sitzungen (17.11.2026)
+- 2666 Lighthouse und Leerlauf als Wächter (18.11.2026, PR 4182)
+- 2701 TBT auf den Runner normiert (21.11.2026, Nachlauf Datenbank flackert)
+- 2727 Prüfer schweigt bei laufender Kette (19.11.2026, Auftrag pruefer-schweigt-1911)
+- 2743 Prüfer-Läufe und das API-Kontingent des GITHUB_TOKEN: Zeitkonto (21.11.2026, PR 4467)
+- 2755 Freigabe übersteht reinen main-Nachzug: eigener Diff gleich (21.11.2026)
+- 2771 Start-Budget: Texte der nachgeladenen Ansichten (19.11.2026)
+- 2775 Nachlauf auf main: Netz unter dem Wegfall des Nachzug-Tors (21.11.2026, PR 4417)
+- 2783 Actions-Kontingent: wer verbraucht was, wie messen (21.11.2026)
+- 2791 Prüfer startet erst nach Kettenende (21.11.2026, Auftrag pruefer-nach-kette-2111, F151)
+- 2809 Nachtrag-Erkennung des CI-Prüfers (22.11.2026)
+- 2813 Routinen-Quellen-Sperre (22.11.2026, Lehre 220)
+- 2817 Lehre: Einheit der Entscheidung = Einheit der Eigenschaft (Filterkonzept, 22.11.2026)
+- 2821 Probebau der Sammler fuhr die Arbeitslisten nicht mit (23.11.2026)
+- 2825 Anker-Wache vor dem Push (23.11.2026, Lehre 227)
+- 2831 Handvorrang gilt im Bau, nicht erst im Abruf (23.11.2026, Lehre 229)
+- 2835 PR-Create-Sperre (23.11.2026, Lehre 232)
+- 2839 daten/-Zweig von fremdem Autor fiel durch alle Netze (23.11.2026, Lehre 229)
+- 2843 Filterfeld der Woche am Rechner: Klick daneben (23.11.2026)
+- 2847 GitHub-5xx beim Einreichen der Sammler (25.11.2026)
+- 2851 Gesamtübersicht aus stand.md (25.11.2026)
+- 2855 Prime-Pille führt in die Suche: Direktlink, Suchauftrag, sofort live (26.11.2026)
+- 2869 Cloud-Abgabe: PR, Nachtrag und Stufe-Label ohne Handgriff (26.11.2026)
+- 2887 Ziel-Tag je PR und Ziele-Kasten (13.12.2026)
+- 2895 Patch-Notes-Kommentar in der Kette (26.11.2026)
+- 2899 Drei rote Wachen am 26./27.11.2026: Ursachen und Lücken der Kette
+- 2905 Liegegut-Schwellen für Wachphasen alle 10–60 min (27.11.2026)
+- 2909 Leserkarte des Baus: welche Datei liest er vor dem Schreiben (29.11.2026)
+- 2913 Fund-Paket für R2, Schalter QUELLEN_R2 (29.11.2026)
+- 2919 Notbetrieb der Oracle-VM: springt bei Ausfall von GitHub von selbst an (29.11.2026)
+- 2952 Route /stand: Ablage des gebauten Datenstands in R2 (29.11.2026)
+- 2958 Ratsche „Überlänge“ misst auf Zweigen gegen die Merge-Basis (30.11.2026, Issue 5487)
+- 2968 Notbremse bei markiertem GitHub-Konto, PR-Tagesgrenze, Nacht-Merger nur bei Bedarf (30.11.2026)
+- 2972 Ursache der Kontosperre vom 28.11.2026: Hijacking-Vorsicht, nicht Menge (30.11.2026)
+- 2978 Leere Läufe: ein Lauf je Ereignis (30.11.2026, Auftrag leere-laeufe-3011)
+- 2986 Frischewache im Wecker (01.12.2026)
+- 2990 Eingefrorene Testdaten dürfen den Deploy nicht an Live-Daten binden (03.12.2026)
+- 2994 Sammler-Läufe nur mit Zeitstempeln öffnen keinen PR mehr (03.12.2026)
+- 3008 Laufstatus-App sofort aktuell: Entprellen und ?stand=1&v= (04.12.2026)
+- 3021 Nacht-Merger: Nachziehen, Ankerprüfung vor dem Merge, Warten bei Bestandsbau (04.12.2026, Q7a)
+- 3036 Deploy-Dauer: Herkunft-Treffer scheiterte an Job-Seite 2 (05.12.2026)
+- 3042 Job-Abrufe brauchen ?per_page=100 (05.12.2026)
+- 3047 Wochenmessung „Freigabe in Runde 1“ (05.12.2026)
+- 3051 Verbrauchswache: behobene Spitzen als „erklärt“ (05.12.2026)
+- 3059 Kapazitätswache: Warnung auf den Median des 5-Minuten-Triggers, p99 je Trigger nur als Zahl (05.12.2026)
+- 3067 Datenbilanz der Fahrt liest die Fracht-PRs (05.12.2026)
+- 3071 Ausbleiben-Fälle fortlaufend protokolliert (05.12.2026)
+- 3086 Lighthouse-LCP der Datenbank: nur mit Reihe und Anteil über 10 s entscheiden (05.12.2026)
+- 3091 aussehen-pruefen: 33 von 54 Läufen „cancelled“, davon 6 durch das 20-min-Zeitlimit (06.12.2026)
+- 3095 D1-Migrationen über CI (06.12.2026)
+- 3121 Nacht-Merger: Abrufverbrauch je Lauf gesenkt (06.12.2026, R3)
+- 3129 Nacht-Merger: Ereignis-Lauf prüft nur einen PR (10.12.2026)
+- 3138 Nacht-Merger: Union-Nachzug bei DIRTY (07.12.2026)
+- 3148 Messer-Sichtungen auf der Seite (08.12.2026)
+- 3154 Ratschen bei PRs nach zug: Minimum aus eigener Grenzdatei und main (08.12.2026, Fahrt-PR 6293)
+- 3162 Mutationsläufe ohne Netz und ohne Schreiben in echte Daten (10.12.2026, N-38)
+- 3169 Zweige aufräumen: Wochenlauf und Löschen nach der Abgabe (10.12.2026, E158)
+- 3179 Prüfungen, die Doku lesen (Stand 11.12.2026)
+- 3223 Läufe senken: Merger nur vom Prüfer-Ende, Nachtrag-Job nur mit Kopf (10.12.2026)
+- 3227 Gestapelte PRs nach dem Squash des Basis-PR nachziehen (12.12.2026, N-222, Anlass N-211 / PR 6614)
+- 3236 Worker-Wächter melden an Claude (12.12.2026)
+- 3249 Delta-Wache: beurteilte Rückgänge stehen als „erklärt, nicht rot“ (12.12.2026, N-296)
+- 3253 Wochenwache nennt ihren Stand und zählt gegen zug (13.12.2026, N-320)
+- 3259 Fremde Netflix-Adressen in Staffelliste und Handbeleg (13.12.2026)
+- 3263 Festes Maß „Workflow-Werkzeuge ohne Mutationsliste“ (13.12.2026, N-354)
+- 3271 Nacht-Merger: Ankerprüfung bei 300 oder mehr Dateien im Vergleich (N-366, 13.12.2026)
+<!-- inhalt-ende -->
+
 ## Statusanzeige und Erweiterung lesen denselben Stand — den des Workers
 
 Daniel am 14.09.2026, mit zwei Bildern: Die Statusanzeige zeigte „Amazon 6 · Suchadressen 6" und keine Netflix-Pille, die Erweiterung auf Prime „2 Prime-Titel zu prüfen" — aus derselben Prüfliste. „wieso passen pills nicht zum echten status? das sollte doch single source of truth sein."
@@ -1404,7 +1610,7 @@ Das Ruleset `main-pruefweg` (Squash-PR mit einer Freigabe, kein Direkt-Push) lä
 - **Nacht-Merger, Workflow-Freigabe (10.12.2026):** Ein Workflow-PR (berührt `.github/workflows/`) ist Kandidat, wenn am PR ein Kommentar des Inhabers steht, dessen erste Zeile mit `## Workflow-Freigabe (Dirigent) — Kopf <erste 9 Zeichen eines Kopfs>` beginnt und den aktuellen Kopf oder einen Vorgänger-Kopf nennt, von dem der Kopf nur durch reine zug-Merges abweicht (`vorgaengerKette` wiederverwendet; ein eigener Commit macht die Freigabe ungültig). Kette und Prüfer-ok am aktuellen Kopf bleiben Pflicht, ohne Freigabe-Kommentar gilt weiter „Workflow-PR nur von Hand“ (`workflowFreigabe` in `tools/nacht-merger-wahl.mjs`, Test `tools/nacht-merger-wffreigabe.test.mjs`, Mutanten `tools/mutationen/nacht-merger-wffreigabe.json`); Anlass: PR 6460 verlor am 10.12. dreimal das Rennen um die zug-Spitze gegen den Merger, 6457 einmal. Der Union-Nachzug bei Konflikt (DIRTY) bleibt für Workflow-PRs gesperrt.
 - **Merger-Log je PR lesen (13.12.2026, N-335):** Das Schrittprotokoll ordnet nach Zeit, nicht nach PR: Grundzeilen (`NACHGEZOGEN`, `NACHZUG WARTET`, `ÜBERSPRUNGEN` hinter zug) stehen hinter der Merge-Runde am Ende, ein Grep nur nach `GEMERGT`/`ÜBERSPRUNGEN` hielt 6693 und 6696 im Lauf 49051011361 für still übersprungen. Lesen mit `node tools/merger-lauf-je-pr.mjs [<Lauf-ID>] [--pr <Nummer>] [--datei <Log>]` (ohne ID der letzte abgeschlossene Lauf, REST): je PR alle Zeilen in Reihenfolge und „Urteil: GEMERGT | ÜBERSPRUNGEN (<Grund>) | NACHGEZOGEN | TROCKENLAUF | ohne Grundzeile“; maßgeblich ist die letzte Grundzeile mit dem PR als Subjekt (Nummer direkt hinter dem Präfix). „ohne Grundzeile“ heißt: der Merger hat zu diesem PR nichts begründet. Die Präfixliste hält `tools/merger-lauf-je-pr.test.mjs` gegen die Quelle `tools/nacht-merger*.mjs`; ein neues Präfix dort ohne Eintrag macht den Test rot, im Lauf meldet das Werkzeug unbekannte Präfixe als `⚠ WARNUNG`.
 - **Nacht-Merger, Durchsatz (09.11.2026):** In 59 Läufen (07.–09.11.) kamen 15 Merges zustande; abgewiesen wurde vor allem durch Stufe 2 (1334 Zeilen, gewollt), `DIRTY`/`BLOCKED`/`UNKNOWN` und 148-mal „NICHT AKTUELL“ durch „main bewegte X“ (Sammler-Workflows, `pr-pruefer*.yml`, Agenten-Texte, Erweiterung), dazu 77-mal die Höchstmenge von 4 Ketten-Anstößen (14 Läufe). Seither entwertet ein Sprung von main den PR nur noch bei Berührung, Nennung oder Import (`bewegtesGelesen`; Stand 11.12.2026: entfallen, Commit b72b53b90) oder bei kettenweiten Dateien (`kettenweit` in `tools/pr-nachrechnen.mjs`: `pr-pruefung.yml`, `package*.json`, `tsconfig`, `eslint.config`, `tools/check-*`-Skripte, `umfang-grenzen.json`, `design-regeln.md`, `.github/actions/`); Ketten-Anstöße je Lauf 8 statt 4. Takt und Merge-Riegel (3) blieben: der Riegel griff in 2 von 59 Läufen, der Takt begrenzt erst, wenn die Abweisungen weg sind (Nachmessung in einer Woche: Merges je Tag, vorher 5,4). Bewegter Code auf main (etwa ein neuer Test, den niemand nennt, weil `tests-alle` per readdir sammelt) startet die Rückwärtshülle mit: liest er Code oder Daten des PR, gilt der PR als entwertet. Restrisiko: eine Prüfung auf main, die PR-Code nur über zur Laufzeit gebildete Pfade liest, wird nicht erkannt und trifft den PR erst nach dem Merge im Bestandsbau; Stufe-2-Automerge gab es bis 12.11.2026 nicht (seither ja, F131).
-- **Stufe 2 ohne Sondertor, Nachprüfung nach dem Merge (27.11.2026, Daniel; Issue 5209):** Das Tor „Stufe 2 nur mit Nachtrag des Dirigenten zum Kopf“ (F131, 12.11.2026) ist aufgehoben (Daniel 27.11.2026: bestehen die Tests, soll es ohne zusätzliche Abnahme-Blockade ok sein; geprüft wird im Nachhinein, nur bei Mängeln kommt es zurück). Anlass: Messung 25.–27.11.2026, 23 fertige Stufe-2-PRs lagen zusammen 8 753 min, weil das Prüfer-Ok nachts kam (~02:00) und niemand den Nachtrag schrieb (445 Abweisungen in 149 Läufen); 21 von 38 Stufe-2-Merges gingen mittags von Hand durch. Seither mergt `kandidat()` Stufe 2 wie 0 und 1: Prüfer-Ok zum Kopf (CI-Urteil oder Nachtrag), Kette grün, APPROVED, CLEAN; alle übrigen Riegel bleiben (Workflow-Pfade Handarbeit, außer mit Workflow-Freigabe des Dirigenten, Absatz „Nacht-Merger, Workflow-Freigabe“, `daten/`, 3 Merges je Lauf, `--match-head-commit`, nie `--admin`). **Nachprüfung:** Nach dem Merge eines Stufe-2-PR setzt der Merger das Label `nachpruefung-offen` (`markiereNachpruefung` in `tools/nacht-merger.mjs`, Protokollzeile `NACHPRÜFUNG OFFEN #<PR>`; das Label entsteht beim ersten Setzen von selbst; scheitert das Setzen, steht `NACHPRÜFUNG-LABEL FEHLGESCHLAGEN` im Protokoll und der Merge gilt; das PAT braucht Pull requests: write, am echten Lauf noch nicht gemessen). Die Wachphase und `node tools/liegegut.mjs` melden offene Nachprüfungen als Zeile `NACHPRÜFUNG OFFEN: <PR>, … (älteste seit N h)` (`tools/liegegut-nachpruefung.mjs`); das Nacht-Orchester und der Dirigent prüfen den Merge (Diff gegen Auftrag und Prüferbericht, Wirkung live) und entfernen das Label; bei einem Befund folgt ein Fix-PR oder Revert, und der Mangel geht an den Auftrag zurück (`docs/wissen/cloud-orchester.md`, „Nachprüfung nach dem Merge“). `liegegut` Signal 12 („Nachtrag fehlt“) und die dafür gebaute Stufenabfrage sind entfallen. **Erwartete Wirkung:** Stufe-2-PRs mit Prüfer-Ok und grüner Kette sind nachts innerhalb von ≤ 40 min gemergt; gemessen in der Nacht auf den 28.11.2026 (Merge-Zeit gegen Prüfer-Ok je Stufe-2-PR, Zahl der Labels, Befunde).
+- **Stufe 2 ohne Sondertor, Nachprüfung nach dem Merge (27.11.2026, Daniel; Issue 5209):** Das Tor „Stufe 2 nur mit Nachtrag des Dirigenten zum Kopf“ (F131, 12.11.2026) ist aufgehoben (Daniel 27.11.2026: bestehen die Tests, soll es ohne zusätzliche Abnahme-Blockade ok sein; geprüft wird im Nachhinein, nur bei Mängeln kommt es zurück). Anlass: Messung 25.–27.11.2026, 23 fertige Stufe-2-PRs lagen zusammen 8 753 min, weil das Prüfer-Ok nachts kam (~02:00) und niemand den Nachtrag schrieb (445 Abweisungen in 149 Läufen); 21 von 38 Stufe-2-Merges gingen mittags von Hand durch. Seither mergt `kandidat()` Stufe 2 wie 0 und 1: Prüfer-Ok zum Kopf (CI-Urteil oder Nachtrag), Kette grün, APPROVED, CLEAN; alle übrigen Riegel bleiben (Workflow-Pfade Handarbeit, außer mit Workflow-Freigabe des Dirigenten, Absatz „Nacht-Merger, Workflow-Freigabe“, `daten/`, 3 Merges je Lauf, `--match-head-commit`, nie `--admin`). **Nachprüfung (seit 14.12.2026, Daniel, Antwort F-a, nur noch bei Nutzerwirkung: `brauchtNachpruefung` in `tools/nacht-merger-wahl.mjs`, Ordner `data/`, `web/`, `shared/`, `worker/`, `extension/`; ein Stufe-2-PR nur mit `tools/`, `docs/` usw. bekommt das Label nicht, Protokollzeile `KEINE NACHPRÜFUNG #<PR> (keine Nutzerwirkung)`; bestehende Labels bleiben):** Nach dem Merge eines Stufe-2-PR mit Nutzerwirkung setzt der Merger das Label `nachpruefung-offen` (`markiereNachpruefung` in `tools/nacht-merger.mjs`, Protokollzeile `NACHPRÜFUNG OFFEN #<PR>`; das Label entsteht beim ersten Setzen von selbst; scheitert das Setzen, steht `NACHPRÜFUNG-LABEL FEHLGESCHLAGEN` im Protokoll und der Merge gilt; das PAT braucht Pull requests: write, am echten Lauf noch nicht gemessen). Die Wachphase und `node tools/liegegut.mjs` melden offene Nachprüfungen als Zeile `NACHPRÜFUNG OFFEN: <PR>, … (älteste seit N h)` (`tools/liegegut-nachpruefung.mjs`); das Nacht-Orchester und der Dirigent prüfen den Merge (Diff gegen Auftrag und Prüferbericht, Wirkung live) und entfernen das Label; bei einem Befund folgt ein Fix-PR oder Revert, und der Mangel geht an den Auftrag zurück (`docs/wissen/cloud-orchester.md`, „Nachprüfung nach dem Merge“). `liegegut` Signal 12 („Nachtrag fehlt“) und die dafür gebaute Stufenabfrage sind entfallen. **Erwartete Wirkung:** Stufe-2-PRs mit Prüfer-Ok und grüner Kette sind nachts innerhalb von ≤ 40 min gemergt; gemessen in der Nacht auf den 28.11.2026 (Merge-Zeit gegen Prüfer-Ok je Stufe-2-PR, Zahl der Labels, Befunde).
 - **Freigabe nach einem Main-Nachzug zurückholen, Warteschlange sichtbar (27.11.2026, Dirigent-Nachtrag 7218441221, Issue 5209):** Das Ruleset `main-pruefweg` (`dismiss_stale_reviews_on_push`, `require_last_push_approval`; bleibt unverändert, Sicherheitsriegel) verwirft die Freigabe bei jedem Push, auch bei einem reinen Main-Nachzug; gemessen am 27.11. beim Mergen von 5162, 5151, 5098 und 5091 („base branch policy prohibits the merge“). Ohne eigene Änderung kommt sie nur über die Prüfer-Übernahme (`pr-pruefer-uebernahme.mjs`, Job in `pr-pruefer.yml`) oder `abnahme-freigabe.yml` zurück (Stand 27.11.2026; seit 30.11.2026 als Job `abnahme` in `pr-pruefer-nachtrag.yml`, die Datei `abnahme-freigabe.yml` entfiel mit PR 5531, Beleg `.github/workflows/pr-pruefer-nachtrag.yml:13`); beide hingen ab 12:33Z in der Actions-Warteschlange. **Merger:** Ein PR mit REVIEW_REQUIRED, grüner Kette, ohne Konflikt und ohne Workflow-Pfad, dessen jüngstes Prüfer-Urteil „ok“ nur zu einem früheren Kopf lautet (`freigabeVerworfen` in `tools/nacht-merger-wahl.mjs`), ist kein „nicht bereit“ mehr: der Merger startet `gh workflow run pr-pruefer.yml --ref main -f pr=<PR> -f sha=<Kopf>` (`uebernahmeFall` in `tools/nacht-merger.mjs`; die Übernahme schreibt bei gleichem eigenem Diff das Ok neu, sonst läuft die volle Prüfung), höchstens 3 je Lauf, nie während schon ein Lauf `PR-Prüfer #<PR>` wartet oder läuft (ein zweiter Start bräche ihn ab, `concurrency`), im Trockenlauf nur `WÜRDE ÜBERNAHME ANSTOSSEN`; Protokollzeilen `ÜBERNAHME ANGESTOSSEN|WARTET|RIEGEL|FEHLGESCHLAGEN #<PR> Kopf <9>`. Im nächsten Lauf kommt der PR als Kandidat dran. **Wache:** `tools/liegegut.mjs` Signal 14 „Freigabe verworfen nach Main-Nachzug“ (jüngstes Review `DISMISSED`, Kette grün, Kopf älter als 30 min; Schritt ÜBERNAHME mit dem Dispatch-Befehl) und `tools/liegegut-warteschlange.mjs`: Zeile `WARTESCHLANGE: …`, wenn ein Lauf von `PR-Prüfer`, `PR-Prüfer — Neustart bei Nachtrag` oder `Abnahme — Freigabe` seit 30 min oder länger auf `queued` steht. Kosten: je REVIEW_REQUIRED-PR 3 REST-Abrufe je Merger-Lauf (ohne `pr-stufe`), ein Abruf der Läufe von `pr-pruefer.yml` je Fall.
 
 ## Bestandsbau: Doppelläufe bei Push und selbstschließende Rot-Issues (11.10.2026)
@@ -2817,6 +3023,7 @@ Bewusst ohne Regel, weil ein Programm den Wert zum Entscheiden liest: `geholtAm`
 - **Hinter der Basis (`BEHIND`)** ist kein Abweisungsgrund mehr: `vorabGrund` lässt den PR durch, in der Einzelabfrage vor dem Merge zieht `nachzugFall` (`tools/nacht-merger.mjs`) ihn per `update-branch` nach (`aktualisiereZweig`, nie wiederholt bei unklarem Ausgang). Der Kopf ändert sich damit: Kette und Prüfer-Ok entstehen am neuen Kopf neu, gemergt wird in einem späteren Lauf (Zeile `NACHGEZOGEN #n`, keine `ÜBERSPRUNGEN`-Zeile). Höchstens 3 Nachzüge je Lauf (`NACHZUEGE_JE_LAUF`), im Trockenlauf nur `WÜRDE NACHZIEHEN`. Abweisung (4xx) steht als `ÜBERSPRUNGEN`, ein Fehler als `NACHZUG FEHLGESCHLAGEN`.
 - **Mutationsanker gegen Basis+PR** (`ankerTor`, `tools/nacht-merger-anker.mjs`): vor jedem Merge liest der Merger den Test-Merge des PR (`merge_commit_sha`, nur wenn sein Elternteil die jetzige Basis ist, sonst „unklar“: einmal 20 s warten, dann unentschieden) und prüft mit `ankerRot` dieselben Listen wie die PR-Vorprüfung. Anlass: zwei je grüne PRs ergaben am 04.12.2026 tote Anker auf `zug` (5895 nach der Q6af-Liste, 5900 nach 5889). Tote Anker = Abweisung mit Zahl und höchstens drei Befunden, kein Stillstand-Alarm (der Fehler liegt am PR). Kosten: je Lauf einmal alle Listen (über ihre Blob-Kennung gemerkt), danach nur Verzeichnis, Elternteil und die Zieldateien je PR.
 - **Warten bei „Bestandsbau committet gerade“** (`bauBlockiert`): alle 30 s erneut fragen, im ganzen Lauf höchstens 300 s (`BAU_WARTE_MAX_MS`, nicht je PR) und nie über das Zeitbudget von 15 min hinaus (Job-Grenze 20 min, nichts am Workflow geändert); nach dem Warten wird der Mergestatus erneut gelesen. Vorher: Abweisung, am 04.12.2026 mindestens 6 Läufe ohne Merge.
+- **Bau-Tor nur für Basis main (N-369, 13.12.2026):** `bauBlockiert` (Warten und Abweisung) gilt nur noch für PRs, die nicht auf `zug` zielen (`aufZug(pr)` = Sammelzug aktiv und Basis `zug`, Basis aus den PR-Daten; der Abruf `bauCommittet` entfällt für sie). Grund: `bestand-bauen.yml` baut ref `main` und schreibt nur nach `main`; ein Merge nach `zug` löst keinen Bau aus und kann ihn nicht stören. Ein laufender Bestandsbau hielt zug-PRs bisher grundlos an (Analyse N-338: die Läufe 01:05 und 02:05 am 13.12.2026 hätten 6 Merges je 20 min früher gebracht). PRs mit Basis `main` (Ausnahme-PRs) und alle PRs bei ausgeschaltetem Sammelzug warten und werden abgewiesen wie vorher. Test `tools/nacht-merger-zugtor.test.mjs` (Fälle „N-369“, je zwei zug- und zwei main-PRs bei laufendem Bau), Mutanten in `tools/mutationen/nacht-merger-zugtor.json`.
 - **Ankerbasis ohne GitHub-Test-Merge (05.12.2026, Q8f):** GitHub rechnet `merge_commit_sha` nach einer Basisbewegung ohne PR-Ereignis nicht neu (am 05.12.2026 35 min später noch der alte Elternteil); `ankerTor` wies deshalb seit 02:35 UTC jeden Kandidaten ab („Test-Merge liegt auf …“), der Merger mergte nichts. Jetzt gilt der Test-Merge nur, solange sein Elternteil die Basis ist; sonst liest `tools/nacht-merger-anker.mjs` die Überlagerung: Dateien des PR vom PR-Kopf, alle übrigen von der Basis. „Unklar“ (kein Merge) nur bei einer Datei, die Basis und PR beide ändern und die eine Mutationsliste ist oder von einer Liste genannt wird, oder bei einem Vergleich mit 300 Dateien (abgeschnitten möglich). Test: `tools/nacht-merger-anker.test.mjs`, Mutationen `tools/mutationen/nacht-merger-ankerbasis.json`.
 - **Grenze:** Der Nachzug von PRs auf `main` mit Ruleset `dismiss_stale` verwirft die Freigabe; sie holt `uebernahmeFall` im nächsten Lauf zurück. Dass `BEHIND` auf `zug` (ohne Ruleset) überhaupt gemeldet wird, ist nicht gemessen: kommt es nie vor, bleibt das Nachziehen ungenutzt und der Rest (Anker, Warten) gilt trotzdem. Tests: `tools/nacht-merger-vormerge.test.mjs`, `tools/nacht-merger-anker.test.mjs`; Mutationen `tools/mutationen/nacht-merger-vormerge.json`.
 
@@ -2989,6 +3196,7 @@ Anlass: Quelle 6 der Nacht 10./11.12.2026 (Analyse N-107, Auftrag B, Aufgabe N-1
 |---|---|---|
 | `tools/wissen-pfade.mjs` | docs | prüft jeden Pfad in Doku und Wurzel-Markdown gegen `git ls-files` (Doku-PR kann einen toten Pfad einführen) |
 | `tools/wissen-zeilen.mjs` | docs | prüft Zeilenbelege der Doku gegen die echte Datei |
+| `tools/wissen-kopf.mjs` | docs | prüft Kurzlage und erzeugtes Inhaltsverzeichnis am Kopf der großen Wissensdateien (N-378, 14.12.2026; neu erzeugen mit `--schreiben`) |
 | `tools/wissen-namen.mjs` | docs | prüft Namensbelege der Doku gegen die echte Datei |
 | `tools/wissen-npm-skripte.mjs` | docs | prüft `npm run`-Namen in Doku, Wurzel-Markdown und Agenten gegen `package.json` |
 | `tools/wissen-bezeichner.mjs` | docs | prüft Code-Namen in Backticks in `docs/wissen` gegen die versionierten Dateien außerhalb von `docs/` |

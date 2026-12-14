@@ -5,7 +5,7 @@
  */
 import { BUDGET_MS, UEBERNAHMEN_JE_LAUF, argumente, exitCode, lauf, starte } from './nacht-merger.mjs'
 import { bauCommittetGerade, bestandIstRot, echteWelt, ghEcht, ghMitWiederholung, laeuftSchon, mergeMit5xxPruefung, stufeVon } from './nacht-merger-welt.mjs'
-import { freigabe, freigabeVerworfen, kandidat, ketteStand, neuesteJeCheck, reihenfolge, urteilIstOk, vorabGrund } from './nacht-merger-wahl.mjs'
+import { freigabe, brauchtNachpruefung, freigabeVerworfen, kandidat, ketteStand, neuesteJeCheck, reihenfolge, urteilIstOk, vorabGrund } from './nacht-merger-wahl.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -697,6 +697,21 @@ pruefe('argumente: ungültig', argumente(['--hoechstens', '0']) === null && argu
   const f = welt([pr({ nummer: 51, stufe: 2 }), pr({ nummer: 52, stufe: 1 })], { labelFehler: true })
   const r = lauf(f, { hoechstens: 3 })
   pruefe('Nachprüfung: Label-Fehler stoppt nichts, Zeile nennt Grund, Exit bleibt 0', r.gemergt.join(',') === '51,52' && exitCode(r) === 0 && f.log.zeilen.some((z) => z === 'NACHPRÜFUNG-LABEL FEHLGESCHLAGEN #51: HTTP 403: Resource not accessible'))
+  // Nur bei Nutzerwirkung (Daniel 14.12.2026, Antwort F-a): je Ordner ein PR, dazu zwei PRs nur mit tools/ bzw. docs/ und pipeline/
+  for (const [pfad, soll] of [['data/curated/a.yaml', true], ['web/src/a.tsx', true], ['shared/time.ts', true], ['worker/src/index.ts', true], ['extension/manifest.json', true], ['tools/x.mjs', false], ['docs/wissen/a.md', false], ['pipeline/a.ts', false], ['.claude/baum/a.md', false], ['webx/a.ts', false], ['tools/web/a.mjs', false]]) {
+    pruefe(`brauchtNachpruefung ${pfad}`, brauchtNachpruefung([pfad]) === soll)
+  }
+  pruefe('brauchtNachpruefung: ein Pfad mit Wirkung unter vielen genügt, leere Liste nicht', brauchtNachpruefung(['tools/a.mjs', 'docs/a.md', 'shared/b.ts']) === true && brauchtNachpruefung([]) === false)
+  const nw = welt([
+    pr({ nummer: 81, stufe: 2, pfade: ['web/src/a.tsx', 'docs/x.md'] }),
+    pr({ nummer: 82, stufe: 2, pfade: ['tools/a.mjs', 'docs/wissen/b.md'] }),
+    pr({ nummer: 83, stufe: 2, pfade: ['docs/wissen/c.md'] }),
+    pr({ nummer: 84, stufe: 2, pfade: ['tools/b.mjs', 'worker/src/index.ts'] }),
+  ])
+  lauf(nw, { hoechstens: 4 })
+  pruefe('Nachprüfung: Label nur an PRs mit Nutzerwirkung (web, worker), nicht an tools/docs', nw.log.aufrufe.filter((a) => a.endsWith(' nachpruefung-offen')).join(',') === 'label 81 nachpruefung-offen,label 84 nachpruefung-offen', nw.log.aufrufe.join('|'))
+  pruefe('Nachprüfung: ohne Nutzerwirkung steht die Zeile KEINE NACHPRÜFUNG, mit Wirkung nicht', nw.log.zeilen.filter((z) => z.startsWith('KEINE NACHPRÜFUNG')).join('|') === 'KEINE NACHPRÜFUNG #82 (keine Nutzerwirkung)|KEINE NACHPRÜFUNG #83 (keine Nutzerwirkung)')
+  pruefe('Nachprüfung: Merger-Label bleibt an allen vier', nw.log.aufrufe.filter((a) => a.endsWith(' nacht-merger')).length === 4)
 }
 {
   // Übernahme nach Main-Nachzug: Prüfer-Lauf anstoßen, nie doppelt, höchstens UEBERNAHMEN_JE_LAUF je Lauf, im Trockenlauf nur melden

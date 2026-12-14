@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { auslieferbarePatchnotes, MAX_TAGE, pruefePatchnotes } from '../shared/patchnotes.ts'
@@ -27,8 +27,8 @@ type Anlagetage = (namen: string[]) => Map<string, string>
 
 /**
  * Holt die Anlagetage der Dateien und prüft ihr `datum`. Lokal und in der PR-Kette (fetch-depth 0) ist die Historie vollständig;
- * im flachen Deploy-/Bestandsbau-Checkout vertieft `tageAusGit` sie erst, und scheitert das, bekommt jede Datei den heutigen Tag:
- * dann meldet die Prüfung nichts (nur eine Warnzeile). Die verlässliche Stelle ist also die PR-Kette.
+ * im flachen Deploy-/Bestandsbau-Checkout vertieft `tageAusGit` sie erst, und scheitert das auch im zweiten Versuch, bricht `tageAusGit` ab (kein Ersatzdatum):
+ * dann ist die Prüfung rot, nicht still.
  */
 function datumNachtragImOrdner(dateien: { name: string; eintrag: Record<string, unknown> }[], anlagetage: Anlagetage): { fehler: string[]; geprueft: number } {
   return pruefeDatumNachtrag(dateien, anlagetage(dateien.map((d) => d.name)))
@@ -89,9 +89,15 @@ function leseMitDreiHighlights(): { status: number | null; aus: string } {
   const ordner = mkdtempSync(`${tmpdir()}/patchnotes-highlights-`)
   try {
     for (const n of [1, 2, 3]) writeFileSync(`${ordner}/h${n}.yaml`, `kategorie: feature\ntext: Neu ${n}\nhighlight: true\n`)
+    // Wegwerf-Repo über GIT_DIR/GIT_WORK_TREE: ohne Historie bräche `tageAusGit` ab, statt allen den heutigen Tag zu geben.
+    const gitEnv = { ...process.env, GIT_DIR: `${ordner}/.git`, GIT_WORK_TREE: ordner }
+    const gitIn = (...args: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t.invalid', ...args], { env: gitEnv, stdio: 'ignore', timeout: 30_000 })
+    gitIn('init', '-q')
+    gitIn('add', '.')
+    gitIn('commit', '-q', '-m', 'h')
     const modul = new URL('./lib/patchnotes.ts', import.meta.url).href
     const code = `import { leseAuslieferbarePatchnotes } from ${JSON.stringify(modul)}\nleseAuslieferbarePatchnotes(${JSON.stringify(ordner)})`
-    const r = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '--eval', code], { encoding: 'utf8', timeout: 60_000 })
+    const r = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '--eval', code], { encoding: 'utf8', timeout: 60_000, env: gitEnv })
     return { status: r.status, aus: `${r.stdout}${r.stderr}` }
   } finally {
     rmSync(ordner, { recursive: true, force: true })

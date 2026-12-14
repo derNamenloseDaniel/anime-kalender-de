@@ -46,7 +46,8 @@ writeFileSync(
     block(141391, 'B0B6FVJXST', '2026-10-12', '  dub: true\n  kanalMessung: ja\n') +
     block(777, 'B0000000777', '2026-10-12') +
     block(888, 'B0000000888', '2026-10-12') +
-    block(888, 'B0000000889', '2026-11-01', '  dub: false\n') +
+    /* Das Nein liegt vor dem Prime-Stichtag (25.10.2026, `NEIN_STICHTAG`): nur so hält es der Fristablauf auf der Liste (seit 13.12.2026). */
+    block(888, 'B0000000889', '2026-10-20', '  dub: false\n') +
     block(999, 'B0000000999', '2026-10-14') +
     block(998, 'B0000000998', '2026-10-01') +
     `- anilistId: 235\n  title: "Detektiv Conan"\n  platform: primevideo\n  url: https://www.amazon.de/gp/video/detail/B09JLN6S1R\n  dub: true\n  checkedAt: '2026-10-11'\n  note: "${conanNote}"\n`,

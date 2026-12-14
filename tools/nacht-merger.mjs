@@ -24,7 +24,7 @@ import { MIN_HASH } from './abnahme-freigabe.mjs'
 import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
-import { MERGER_LABEL, NACHPRUEFUNG_LABEL, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
+import { MERGER_LABEL, NACHPRUEFUNG_LABEL, brauchtNachpruefung, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { ZUG } from './zug-aktiv.mjs'
@@ -142,6 +142,9 @@ export function ankerTor(welt, pr) {
   return { grund: `Basis+PR: ${a.fehler.length} Mutationsanker nicht auffindbar: ${a.fehler.slice(0, MAX_BEFUNDE).join('; ')}` }
 }
 
+/** PR mit Basis `zug` bei aktivem Sammelzug (Basis aus den PR-Daten, `zugAktiv` aus `echteWelt`). */
+const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG
+
 /**
  * Wartet, solange der Bestandsbau committet (siehe BAU_WARTE_MAX_MS); `z.bauWarteRest` ist die Restzeit des ganzen Laufs, nicht je PR.
  * Rückgabe { blockiert: true } (committet auch nach der Wartezeit noch) oder { gewartet } (frei; gewartet = es wurde gewartet).
@@ -184,15 +187,23 @@ function toreVorMerge(welt, pr, z) {
   const anker = messe(welt, zeiten, 'anker', () => ankerTor(welt, pr))
   if (anker !== null) return anker
   if (summeOhneKaltstart(zeiten) > PR_LIMIT_MS) return { grund: `Zeitgrenze je PR (${PR_LIMIT_MS / 1000} s) überschritten, nur dieser PR kommt im nächsten Lauf dran`, unentschieden: true }
-  const bau = messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
+  // N-369: Der Bestandsbau baut main und schreibt nur nach main; ein Merge nach zug löst keinen Bau aus, der Bau-Riegel gilt nur für Basis main
+  const bau = aufZug(pr) ? { gewartet: false } : messe(welt, zeiten, 'bau', () => bauBlockiert(welt, z))
   if (bau.blockiert) {
     return { grund: `Bestandsbau committet gerade, auch nach ${BAU_WARTE_MAX_MS / 1000} s Wartezeit je Lauf noch; ein Merge erzwänge einen zweiten Bau` }
   }
   return bau.gewartet ? messe(welt, zeiten, 'status', () => statusTor(welt, pr, z)) : null
 }
 
-/** Gemergter Stufe-2-PR bekommt das Label (Daniel 27.11.2026: Prüfung nach dem Merge statt Tor davor); scheitert es, steht der Fehler im Protokoll, der Merge gilt. */
-export function markiereNachpruefung(welt, nummer) {
+/**
+ * Gemergter Stufe-2-PR bekommt das Label (Daniel 27.11.2026: Prüfung nach dem Merge statt Tor davor), seit 14.12.2026 (Antwort F-a) nur bei Nutzerwirkung
+ * (`brauchtNachpruefung(pfade)`); sonst steht „KEINE NACHPRÜFUNG“ im Protokoll. Scheitert das Label, steht der Fehler im Protokoll, der Merge gilt.
+ */
+export function markiereNachpruefung(welt, nummer, pfade) {
+  if (!brauchtNachpruefung(pfade)) {
+    welt.zeile(`KEINE NACHPRÜFUNG #${nummer} (keine Nutzerwirkung)`)
+    return
+  }
   try {
     welt.markiere(nummer, NACHPRUEFUNG_LABEL)
     welt.zeile(`NACHPRÜFUNG OFFEN #${nummer}: Label ${NACHPRUEFUNG_LABEL} gesetzt`)
@@ -474,7 +485,7 @@ function mergeKandidat(welt, pr, z) {
   z.gemergt.push(pr.nummer)
   welt.zeile(`GEMERGT #${pr.nummer}: ${pr.grund}`)
   markiereMerger(welt, pr.nummer)
-  if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer)
+  if (pr.stufe === 2) markiereNachpruefung(welt, pr.nummer, pr.pfade)
 }
 
 /** Ergebniszeile eines Union-Nachzugs (`welt.unionNachziehen`: art trocken oder nachgezogen). */
@@ -644,7 +655,6 @@ export function lauf(welt, { hoechstens = HOECHSTENS_VORGABE, zugHoechstens = ho
   ungeprueftMelden(welt, z, erste)
   const { kandidaten, ungeprueft } = z
   // Nach der Merge-Runde: ein Merge in diesem Lauf bewegt die Basis, der Nachzug holt dann gleich den neuen Stand
-  const aufZug = (pr) => pr.zugAktiv === true && pr.basis === ZUG
   zugNachzug(welt, z, dirty.filter(aufZug))
   for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)
   welt.zeile(`Nacht-Merger: ${z.gemergt.length} ${trocken ? 'wären gemergt' : 'gemergt'}, ${fehler} Fehler, ${kandidaten} Kandidaten${ungeprueft > 0 ? `, ${ungeprueft} nach dem Riegel nicht geprüft` : ''}`)

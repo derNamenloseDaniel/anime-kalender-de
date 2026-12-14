@@ -49,6 +49,7 @@ export function betrifftPatchnotes(dateien) {
 export const DOKU_PRUEFUNGEN = [
   { pfad: 'tools/wissen-pfade.mjs', liest: 'docs', grund: 'prüft jeden Pfad in docs/wissen, docs/konzept und den Wurzel-.md gegen `git ls-files`' },
   { pfad: 'tools/wissen-zeilen.mjs', liest: 'docs', grund: 'prüft `pfad:zeile`-Belege der Doku gegen die echte Datei' },
+  { pfad: 'tools/wissen-kopf.mjs', liest: 'docs', grund: 'prüft Kurzlage und erzeugtes Inhaltsverzeichnis am Kopf der großen Wissensdateien' },
   { pfad: 'tools/wissen-namen.mjs', liest: 'docs', grund: 'prüft „`name` steht in `pfad`“-Sätze der Doku gegen die echte Datei' },
   { pfad: 'tools/wissen-npm-skripte.mjs', liest: 'docs', grund: 'prüft `npm run`-Namen in Doku, CLAUDE.md und Agenten gegen package.json' },
   { pfad: 'tools/wissen-bezeichner.mjs', liest: 'docs', grund: 'prüft Code-Namen in Backticks in docs/wissen gegen die versionierten Dateien außerhalb von docs/' },
@@ -86,14 +87,14 @@ export const DOKU_AUSNAHMEN = [
   ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'),
   ...aus(
     KULISSE,
-    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
+    'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',
     'tools/bau-vergleich-stand.test.mjs', 'tools/bilder-ordner.test.mjs', 'tools/cartoon-termine-messen.test.mjs', 'tools/datum-sprung-bild.test.mjs', 'tools/disney-kasten-bild.test.mjs', 'tools/einstellungen-bild.test.mjs',
     'tools/kachel-titel-messen.test.mjs', 'tools/kino-kasten-bild.test.mjs', 'tools/patchnotes-gestagt.test.mjs', 'tools/wissensbaum-pruefen.test.mjs', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-hook-pfade.test.mjs', 'tools/liegegut.test.mjs', 'tools/logik-beleg.test.mjs',
   ),
   ...aus(
     ZEICHENKETTE,
     '.claude/hooks/anleitungs-pfade-test.mjs', '.claude/hooks/befehlsregister-test.mjs', '.claude/hooks/d1-sperre-test.mjs',
-    'tools/bau-eingaben.test.mjs', 'tools/bau-vergleich-protokoll.test.mjs', 'tools/buehne-umfang.test.mjs', 'tools/cloud-abgabe.test.mjs', 'tools/deploy-aus-build-holen.test.mjs', 'tools/hauptordner-sperre.test.mjs', 'tools/neuversuch-art.test.mjs',
+    'tools/bau-eingaben.test.mjs', 'tools/bau-vergleich-protokoll.test.mjs', 'tools/buehne-umfang.test.mjs', 'tools/cloud-abgabe.test.mjs', 'tools/deploy-aus-build-holen.test.mjs', 'tools/hauptordner-sperre.test.mjs', 'tools/nacht-merger.test.mjs', 'tools/neuversuch-art.test.mjs',
     'tools/pr-aussehen-betroffen.test.mjs', 'tools/pr-einreichen.test.mjs', 'tools/pr-nachrechnen-bot-pfade.test.mjs', 'tools/pr-nur-doku.test.mjs', 'tools/pr-nur-mod.test.mjs', 'tools/pr-stufe.test.mjs', 'tools/pr-vorpruefung-hinweise.test.mjs',
     'tools/pr-vorpruefung-lauf.test.mjs', 'tools/pr-vorpruefung.test.mjs', 'tools/wissen-namen.test.mjs', 'tools/wissen-npm-skripte.test.mjs', 'tools/wissen-pfade.test.mjs', 'tools/wissen-zeilen.test.mjs', 'tools/zug.test.mjs', 'tools/zweig-kategorien.test.mjs',
   ),

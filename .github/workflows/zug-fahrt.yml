@@ -90,7 +90,18 @@ jobs:
       # Der Merge von main in den Zug braucht den ganzen Verlauf (der Checkout holt nur den Kopf).
       - name: Verlauf holen und Kennung setzen
         run: |
-          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --quiet --unshallow origin; fi
+          # Ein vorübergehender Netzfehler darf die Fahrt nicht kippen (Orchester-Bericht 14.12.2026, Issue 4420): dreimal, Pausen 10 s und 30 s.
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+            geholt=0
+            for versuch in 1 2 3; do
+              if git fetch --quiet --unshallow origin; then geholt=1; break; fi
+              if [ "$versuch" = 1 ]; then sleep 10; elif [ "$versuch" = 2 ]; then sleep 30; fi
+            done
+            if [ "$geholt" != 1 ]; then
+              echo "::error::git fetch --unshallow scheiterte dreimal; die Fahrt braucht den ganzen Verlauf für den Merge von main in den Zug."
+              exit 1
+            fi
+          fi
           git config user.name "anime-kalender-zug"
           git config user.email "zug@users.noreply.github.com"
 

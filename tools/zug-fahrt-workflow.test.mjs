@@ -46,6 +46,14 @@ fall('Schritte in fester Reihenfolge; das App-Token sieht nur der Checkout (fetc
   assert.equal(text.split('steps.app.outputs.token').length - 1, 1, 'genau eine Nennung des App-Tokens')
   assert.match(schritte[2].run, /git fetch --quiet --unshallow origin/)
 })
+fall('Der Verlauf-Fetch wird dreimal versucht (Pausen 10 s und 30 s); nach dem dritten Fehlschlag ::error:: und Exit 1', () => {
+  const lauf = schritte[2].run
+  assert.match(lauf, /for versuch in 1 2 3/)
+  assert.match(lauf, /sleep 10/)
+  assert.match(lauf, /sleep 30/)
+  assert.match(lauf, /::error::git fetch --unshallow scheiterte dreimal/)
+  assert.match(lauf, /exit 1/)
+})
 fall('Schritt Fahrt: env genau diese acht, GH_TOKEN ist das Workflow-Token, kein Ausdruck im Skripttext', () => {
   assert.deepEqual(schritte[3].env, {
     GH_TOKEN: '${{ github.token }}',

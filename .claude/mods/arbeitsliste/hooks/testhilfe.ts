@@ -104,6 +104,9 @@ export const dateiWelt: Record<string, string> = {}
 // Dateinamen im Berichte-Ordner (Inhalt je Name in dateiWelt); leer = Ordner fehlt. `starte` leert sie.
 export const berichteWelt: string[] = []
 
+// Dateinamen im Beobachten-Ordner (Inhalt je Name in dateiWelt); leer = Ordner fehlt. `starte` leert sie.
+export const beobachtenWelt: string[] = []
+
 // `engine`: unterste Leiste wie im Betrieb, wenn kein fremdes Modul zeichnet.
 export function starte(on: On, marker: string | null, status: (string | undefined)[] = [], engine = true, stand = STAND, ruhe: boolean | string = false, agenten = 0, pruefer = 0, spar = false, ziele: Record<string, string> = {}) {
   const uhr = mock.clock(on)
@@ -112,11 +115,12 @@ export function starte(on: On, marker: string | null, status: (string | undefine
   on('ui.status', ($, e) => { status.push((e as { text?: string }).text); return { value: undefined } as never })
   Object.assign(agentenWelt, { projekt: 'C--x', root: 'C:/x', cwd: 'C:/x', listFehler: '' })
   agentenWelt.liste = fakeAgenten(agenten, pruefer)
-  haengeAgentenListe(on, p => (p.endsWith(ZIELE_ORDNER) ? Object.keys(ziele).map(name => ({ name, kind: 'dir' })) : p.endsWith('/berichte/zum-lesen') && berichteWelt.length ? berichteWelt.map(name => ({ name, kind: 'file' })) : null))
+  haengeAgentenListe(on, p => (p.endsWith(ZIELE_ORDNER) ? Object.keys(ziele).map(name => ({ name, kind: 'dir' })) : p.endsWith('/berichte/zum-lesen') && berichteWelt.length ? berichteWelt.map(name => ({ name, kind: 'file' })) : p.endsWith('/daniel-zum-abarbeiten/beobachten') && beobachtenWelt.length ? beobachtenWelt.map(name => ({ name, kind: 'file' })) : null))
   if (engine) on('ui.render', { component: 'AbovePrompt' }, () => ({ type: 'engine', ref: 0 }) as never)
   Object.assign(kalenderWelt, { woche: '', mtime: 1 })
   for (const k of Object.keys(dateiWelt)) delete dateiWelt[k]
   berichteWelt.length = 0
+  beobachtenWelt.length = 0
   on('fs.stat', (_$, e) => (e.path.endsWith('woche.json') && kalenderWelt.woche ? ({ value: { kind: 'file', size: kalenderWelt.woche.length, mtimeMs: kalenderWelt.mtime, isLink: false } } as never) : ({ deny: 'fehlt' } as never)))
   on('fs.read', ($, e) => {
     // Der Pfad kommt mit Rückwärtsschrägstrichen an (Windows).

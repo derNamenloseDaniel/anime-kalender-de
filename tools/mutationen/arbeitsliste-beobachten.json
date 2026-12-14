@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [] },
+  { "name": "ladeBeobachten: README nicht ausgenommen", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/beobachten.ts", "suche": " && !/^readme\\.md$/i.test(e.name)", "ersetze": "" }] },
+  { "name": "ladeBeobachten: Ordner zählen als Datei", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/beobachten.ts", "suche": "e.kind === 'file' && ", "ersetze": "" }] },
+  { "name": "ladeBeobachten: Sortierung weg", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/beobachten.ts", "suche": ".map(e => e.name).sort()", "ersetze": ".map(e => e.name).reverse()" }] },
+  { "name": "ladeBeobachten: nicht nur .md", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/beobachten.ts", "suche": "/\\.md$/i.test(e.name) && ", "ersetze": "" }] },
+  { "name": "Standard: Beobachten nicht offen", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/bereiche.tsx", "suche": "['jetzt', 'beobachten', 'berichte', 'kalender']", "ersetze": "['jetzt', 'berichte', 'kalender']" }] },
+  { "name": "register: Beobachten wird nie geladen", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/register.tsx", "suche": "  await aktualisiereBeobachten($)\n", "ersetze": "" }] },
+  { "name": "register: Bereich nicht gezeichnet", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/register.tsx", "suche": "      {beobachtenBereich(a, d.beobachten)}\n", "ersetze": "" }] },
+  { "name": "Pane: Druck öffnet nicht", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/beobachten-pane.tsx", "suche": "onPress={() => void oeffne(loeseZiel(b.pfad)?.href ?? b.pfad)}", "ersetze": "onPress={() => {}}" }] },
+  { "name": "Pane: leere Liste zeigt Kopf", "tests": ["cd .claude/mods/arbeitsliste && claude plugin test"], "aenderungen": [{ "datei": ".claude/mods/arbeitsliste/hooks/beobachten-pane.tsx", "suche": "  if (!liste.length) return null\n", "ersetze": "" }] }
+]

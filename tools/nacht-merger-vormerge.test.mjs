@@ -48,6 +48,10 @@ const pr = (nummer, o = {}) => ({
 })
 const drei = () => [pr(11), pr(12), pr(13)]
 const vier = () => [pr(11), pr(12), pr(13), pr(14)]
+// N-369: der Bau-Riegel gilt nur für Basis main (Ausnahme-PRs); die Bau-Fälle unten laufen mit solchen PRs
+const main = (n) => pr(n, { basis: 'main', labels: ['ausnahme'], reviewDecision: 'APPROVED' })
+const dreiMain = () => [main(11), main(12), main(13)]
+const vierMain = () => [main(11), main(12), main(13), main(14)]
 
 /** Attrappe-Welt: `o.status` = Folge der Einzelabfragen je PR, `o.nachzug`/`o.anker` = Antworten je PR, `o.bauFolge` = Folge von bauCommittet, `o.bau` = dauerhaft. */
 function welt(prs, o = {}) {
@@ -188,38 +192,38 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
 
 // --- Warten bei „Bestandsbau committet gerade“ --------------------------------------------------------------------------
 {
-  const w = welt(drei(), { bauFolge: [true, true, false] })
+  const w = welt(dreiMain(), { bauFolge: [true, true, false] })
   const r = lauf(w)
   pruefe('Bau: committet 2 Abfragen lang: zweimal 30 s warten, dann gemergt', aufrufe(w, /^warte 30000/).length === 2 && r.gemergt.join() === '11,12,13', w.log.aufrufe)
   pruefe('Bau: nach dem Warten wird der Mergestatus erneut gelesen (zwei Abfragen für #11)', aufrufe(w, /^status 11/).length === 2)
   pruefe('Bau: kein Warten, wenn der Bau nicht committet (#12, #13 je eine Statusabfrage)', aufrufe(w, /^status 12/).length === 1 && aufrufe(w, /^status 13/).length === 1)
 }
 {
-  const w = welt(drei(), { bau: true })
+  const w = welt(dreiMain(), { bau: true })
   const r = lauf(w)
   pruefe('Bau: dauerhaft committet: höchstens 300 s gewartet (10 × 30 s) für den ganzen Lauf, nicht je PR', aufrufe(w, /^warte 30000/).length === 10, aufrufe(w, /^warte/))
   pruefe('Bau: nichts gemergt, Grund nennt Bestandsbau und Wartezeit, kein Stillstand', r.gemergt.length === 0 && zeilen(w, /^ÜBERSPRUNGEN #1\d: Bestandsbau committet gerade.*300 s/).length === 3 && r.stillstand === false, w.log.zeilen)
   pruefe('Bau: die Obergrenze steht fest (300 s, Schritt 30 s)', merger.BAU_WARTE_MAX_MS === 300_000 && merger.BAU_WARTE_SCHRITT_MS === 30_000)
 }
 {
-  const w = welt([pr(71)], { bau: true })
+  const w = welt([main(71)], { bau: true })
   lauf(w, { budgetMs: 70_000 })
   pruefe('Bau: Zeitbudget des Laufs begrenzt das Warten (70 s Budget: 3 Schritte, dann Schluss)', aufrufe(w, /^warte 30000/).length === 3 && w.log.gemergt.length === 0, aufrufe(w, /^warte/))
 }
 {
-  const w = welt([pr(72)], { bau: true })
+  const w = welt([main(72)], { bau: true })
   lauf(w, { budgetMs: 60_000 })
   pruefe('Bau: Budget genau erreicht (60 s) zählt noch nicht als erschöpft: Schritte bei 0, 30 und 60 s', aufrufe(w, /^warte 30000/).length === 3, aufrufe(w, /^warte/))
 }
 {
-  const w = welt([pr(81)], { bau: true })
+  const w = welt([main(81)], { bau: true })
   lauf(w, { trocken: true })
   pruefe('Bau: auch im Trockenlauf wird gewartet und nichts gemergt', aufrufe(w, /^warte 30000/).length === 10 && w.log.gemergt.length === 0)
 }
 
 {
   // Nach dem Warten wird der Mergestatus erneut gelesen; ist der PR inzwischen hinter der Basis, wird er jetzt nachgezogen
-  const w = welt([pr(93)], { bauFolge: [true, false], status: { 93: ['CLEAN', 'BEHIND'] } })
+  const w = welt([main(93)], { bauFolge: [true, false], status: { 93: ['CLEAN', 'BEHIND'] } })
   const r = lauf(w)
   pruefe('Bau: nach dem Warten BEHIND: nachgezogen statt gemergt', aufrufe(w, /^nachziehen 93/).length === 1 && r.gemergt.length === 0 && zeilen(w, /^NACHGEZOGEN #93/).length === 1, w.log.aufrufe)
 }
@@ -228,14 +232,14 @@ pruefe('vorabGrund: DIRTY, BLOCKED, UNSTABLE, leer weisen weiter ab', ['DIRTY', 
   // Der Nachzug nach dem Bau-Warten zählt gegen denselben Riegel (3 je Lauf) wie der Nachzug aus der ersten Abfrage
   const folge = {}
   for (const n of [11, 12, 13, 14]) folge[n] = ['CLEAN', 'BEHIND']
-  const w = welt(vier(), { bauFolge: [true, false, true, false, true, false, true, false], status: folge })
+  const w = welt(vierMain(), { bauFolge: [true, false, true, false, true, false, true, false], status: folge })
   lauf(w)
   pruefe('Bau: Nachzüge nach dem Warten zählen gegen den Riegel (3 Nachzüge, der vierte meldet NACHZUG RIEGEL)', aufrufe(w, /^nachziehen/).length === 3 && zeilen(w, /^NACHZUG RIEGEL #14/).length === 1, w.log.aufrufe)
 }
 
 // --- Zeitbudget und Kopfprüfung (vor den neuen Toren, hier mit genauem Wortlaut) ------------------------------------------
 {
-  const w = welt([pr(91), pr(92)], { bau: true })
+  const w = welt([main(91), main(92)], { bau: true })
   const r = lauf(w, { budgetMs: 60_000 })
   pruefe('Budget: nach dem Warten (90 s) ist das Budget von 1 min erschöpft: zweiter PR mit genauem Grund, unentschieden, Stillstand', zeilen(w, /^ÜBERSPRUNGEN #92: Zeitbudget 1 min erschöpft, kommt im nächsten Lauf dran$/).length === 1 && r.stillstand === true, w.log.zeilen)
 }

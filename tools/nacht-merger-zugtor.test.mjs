@@ -185,7 +185,7 @@ function welt(prs, o = {}) {
       return o.nachzug?.[n] === undefined ? NEU : o.nachzug[n]
     },
     ankerRot: () => ({ unklar: null, fehler: [] }),
-    bauCommittet: () => false,
+    bauCommittet: () => o.bau === true,
     bestandRot: () => o.bestandRot === true,
     merge: (p) => log.aufrufe.push(`merge ${p.nummer}`),
     markiere: () => {},
@@ -626,6 +626,22 @@ const kopfKurz = NEU.slice(0, 9)
   echt.length = 0
   w.neuAnstossen(6219)
   pruefe('echteWelt: neuAnstossen schließt und öffnet genau diesen PR', echt.join('|') === 'api -X PATCH repos/o/r/pulls/6219 -f state=closed --jq .state|api -X PATCH repos/o/r/pulls/6219 -f state=open --jq .state', echt)
+}
+
+// --- N-369 (13.12.2026): Bau-Tor nur für PRs mit Basis main ---------------------------------------------------------------------------
+// Der Bestandsbau baut ref main und schreibt nur nach main; Merges nach zug lösen ihn nicht aus. Ein laufender Bau hielt zug-PRs bisher grundlos an.
+{
+  const aufMain = (n) => pr(n, { basis: 'main', labels: ['ausnahme'], reviewDecision: 'APPROVED' })
+  const w = welt([pr(61), pr(62), aufMain(63), aufMain(64)], { bau: true })
+  const r = lauf(w)
+  pruefe('N-369: Bau läuft -> beide zug-PRs gemergt, beide main-PRs nicht', r.gemergt.join() === '61,62' && w.log.aufrufe.filter((a) => a.startsWith('merge')).join() === 'merge 61,merge 62', w.log)
+  pruefe('N-369: main-PRs mit Bau-Grund abgewiesen', [63, 64].every((n) => w.log.zeilen.some((z) => z.startsWith(`ÜBERSPRUNGEN #${n}: Bestandsbau committet gerade`))), w.log.zeilen)
+  pruefe('N-369: zug-PRs ohne Bau-Zeile', !w.log.zeilen.some((z) => /#6[12]: Bestandsbau/.test(z)), w.log.zeilen)
+  const f = welt([pr(65), pr(66), aufMain(67), aufMain(68)])
+  pruefe('N-369: ohne Bau alle vier gemergt (Kontrolle)', lauf(f, { hoechstens: 5 }).gemergt.join() === '65,66,67,68', f.log)
+  // Schalter aus: Basis zug zählt nicht als Sammelzug, der Bau-Riegel gilt wie vorher
+  const aus = welt([pr(69, { zugAktiv: false }), pr(70, { zugAktiv: false })], { bau: true })
+  pruefe('N-369: Schalter aus -> zug-PRs bleiben vom Bau gehalten', lauf(aus).gemergt.length === 0, aus.log)
 }
 
 console.log(fehler === 0 ? `nacht-merger-zugtor.test: ${anzahl} Fälle grün` : `nacht-merger-zugtor.test: ${fehler} von ${anzahl} rot`)

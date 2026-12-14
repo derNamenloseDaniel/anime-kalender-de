@@ -100,10 +100,12 @@ function verbraucher(knoten: ts.Node, decl: Map<string, string[]>): Urteil {
   return erstes === knoten ? '?' : mitWurzel(wurzelArt(erstes, decl), p, decl)
 }
 
-/** `join(Wurzel, 'data', 'x.json')`: Dateiname direkt hinter dem Segment 'data'. */
+/** `join(Wurzel, 'data', 'x.json')`: Dateiname direkt hinter dem Segment 'data'; `join(Wurzel, 'public', 'data', …)` ist der gebaute Stand, keine Sammlerdatei. */
 function segmentZiel(n: ts.CallExpression): string | undefined {
   const a = n.arguments
   const i = a.findIndex((x) => ts.isStringLiteralLike(x) && x.text === 'data')
+  const davor = i > 0 ? a[i - 1] : undefined
+  if (davor && ts.isStringLiteralLike(davor) && davor.text === 'public') return undefined
   const datei = i < 0 ? undefined : a[i + 1]
   return datei && ts.isStringLiteralLike(datei) && DATEI_NAME.test(datei.text) ? datei.text : undefined
 }

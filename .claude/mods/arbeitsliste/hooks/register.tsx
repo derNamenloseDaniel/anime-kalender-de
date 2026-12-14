@@ -29,6 +29,9 @@ import { kalenderBereich } from './kalender-pane'
 import { ladeBerichte } from './berichte'
 import type { Bericht } from './berichte'
 import { berichteBereich } from './berichte-pane'
+import { ladeBeobachten } from './beobachten'
+import type { Beobachtung } from './beobachten'
+import { beobachtenBereich } from './beobachten-pane'
 
 const DATEI = 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/stand.md'
 // Je Ziel ein Ordner mit plan.md und aufgaben/ (Daniel, 20.11.2026).
@@ -59,6 +62,7 @@ const ziele = atom({ plugin: 'arbeitsliste', key: 'zieleV2' } as const, [] as Zi
 const kalender = atom({ plugin: 'arbeitsliste', key: 'kalender' } as const, { datum: '', zeilen: [] } as KalenderStand)
 const kalenderCache: KalenderCache = {}
 const berichte = atom({ plugin: 'arbeitsliste', key: 'berichte' } as const, [] as Bericht[])
+const beobachten = atom({ plugin: 'arbeitsliste', key: 'beobachten' } as const, [] as Beobachtung[])
 const unterwegs = atom({ plugin: 'arbeitsliste', key: 'unterwegs' } as const, [] as UnterwegsEintrag[])
 const regeln = atom({ plugin: 'arbeitsliste', key: 'regeln' } as const, [] as Regel[])
 // Minute der letzten Neuzeichnung: der Countdown „in 13 h 45 min“ ändert sich nur beim Minutenwechsel.
@@ -253,6 +257,13 @@ async function aktualisiereZiele($: EngineInterface): Promise<void> {
   if (!gleich(await read($, ziele), neu)) await update($, ziele, () => neu)
 }
 
+// Beobachten (Dateien in beobachten/, ohne README): Ordner fehlt oder leer = kein Bereich.
+async function aktualisiereBeobachten($: EngineInterface): Promise<void> {
+  const dateien = { list: (p: string) => $.fs.list(p), read: (p: string) => $.fs.read(p) as Promise<string> }
+  const neu = await ladeBeobachten(dateien)
+  if (!gleich(await read($, beobachten), neu)) await update($, beobachten, () => neu)
+}
+
 // Berichte (Dateien in berichte/zum-lesen): Ordner fehlt oder leer = kein Bereich.
 async function aktualisiereBerichte($: EngineInterface): Promise<void> {
   const dateien = { list: (p: string) => $.fs.list(p), read: (p: string) => $.fs.read(p) as Promise<string> }
@@ -301,6 +312,7 @@ async function aktualisiere($: EngineInterface): Promise<void> {
   await aktualisiereZiele($)
   await aktualisiereKalender($)
   await aktualisiereBerichte($)
+  await aktualisiereBeobachten($)
   const n = neu && neuVon ? zuLang(neu, [...neuVon.jetzt, ...neuVon.spaeter]) : 0
   const status = fehler ?? (n ? `Arbeitsliste: ${n} Titel über ${KURZTITEL_MAX} Zeichen` : undefined)
   if (status !== letzterStatus) {
@@ -363,6 +375,7 @@ type PaneDaten = {
   kalender: KalenderStand
   unterwegs: UnterwegsEintrag[]
   berichte: Bericht[]
+  beobachten: Beobachtung[]
 }
 
 // Liest alle Atome des Panes; faellig und minute nur, damit der Render bei ihnen neu läuft.
@@ -379,7 +392,8 @@ async function lesePaneDaten($: EngineInterface): Promise<PaneDaten> {
   const kalenderStand = await read($, kalender)
   const unterwegsListe = await read($, unterwegs)
   const berichteListe = await read($, berichte)
-  return { auf, ausgeklappt, jetztMs, regelListe, pipeListe, von, ziele: zieleListe, kalender: kalenderStand, unterwegs: unterwegsListe, berichte: berichteListe }
+  const beobachtenListe = await read($, beobachten)
+  return { auf, ausgeklappt, jetztMs, regelListe, pipeListe, von, ziele: zieleListe, kalender: kalenderStand, unterwegs: unterwegsListe, berichte: berichteListe, beobachten: beobachtenListe }
 }
 
 // Grundbausteine des Panes: Breite, Kürzen, Kürzungsschnitte, Titel, Punkt, Aufklapp-Zeilen.
@@ -574,6 +588,7 @@ async function zeichnePane($: EngineInterface, e: any) {
       {agentenBereich($.ui.resolve(e), agentenListe, d.jetztMs)}
       {zieleKasten($.ui.resolve(e), d.ziele, pfad => void a.oeffne(pfad))}
       {paneJetzt(a, d)}
+      {beobachtenBereich(a, d.beobachten)}
       {berichteBereich(a, d.berichte)}
       {unterwegsBereich(a, d.unterwegs, d.jetztMs)}
       {kalenderBereich(a, d.kalender, d.jetztMs)}

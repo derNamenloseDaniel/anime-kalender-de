@@ -29,5 +29,5 @@ function abonniere(f: () => void): () => void {
 }
 
 export function useNeueVersion(): boolean {
-  return useSyncExternalStore(abonniere, neueVersionVerfuegbar, () => false)
+  return useSyncExternalStore(abonniere, neueVersionVerfuegbar, neueVersionVerfuegbar)
 }

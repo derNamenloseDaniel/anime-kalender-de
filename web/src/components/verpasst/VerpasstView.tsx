@@ -37,8 +37,11 @@ export function VerpasstView({ data, favorites, oeffne }: { data: Dataset; favor
   }
   return (
     <section aria-labelledby="verpasst-titel" className="mx-auto max-w-6xl px-4 py-5">
-      <h1 id="verpasst-titel" className="text-xl font-extrabold">{t('view.verpasst')}</h1>
-      <p className="mt-2 max-w-prose text-sm text-ak-leise">{t('verpasst.einleitung')}</p>
+      <h1 id="verpasst-titel" className="text-xl font-extrabold">
+        {t('verpasst.ueberschrift')} – {t('verpasst.ueberschriftDeine')}{' '}
+        <span className="text-ak-favorit-text">{t('verpasst.ueberschriftFavoriten')}</span>
+      </h1>
+      <p className="mt-2 text-ak-leise">{t('verpasst.einleitung')}</p>
       {zuletzt && (
         <p role="status" className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           {t('verpasst.eingetragen', { name: zuletzt.name })}

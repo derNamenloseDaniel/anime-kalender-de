@@ -33,7 +33,7 @@ import { umfeldFuer, type UmfeldRahmen } from './lib/titel-umfeld.ts'
 import { titelAenderung } from './lib/sitemap-datum.ts'
 import { cartoonMitSynchroBeleg, teilenPfad } from '../shared/teilen.ts'
 import { synchroBelegt } from '../shared/titles.ts'
-import { OG_FASSUNG } from './lib/og-fassung.ts'
+import { ogBildAdresse } from './lib/og-kennung.ts'
 import type { PlakatMasse } from './lib/titel-vorschau.ts'
 import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
 import { standardKennungFuer } from './lib/og-standard.ts'
@@ -281,7 +281,7 @@ function uebersichtListenDaten(texte: UebersichtTexte, anzahl: number, naechsteZ
   }
 }
 
-function uebersichtKopf(texte: UebersichtTexte, listenDaten: unknown, naechsteZwanzig: Release[]): string {
+function uebersichtKopf(texte: UebersichtTexte, listenDaten: unknown, naechsteZwanzig: Release[], today: string): string {
   return (
     `    <title>${texte.seitenTitel}</title>\n` +
     `    <meta name="description" content="${texte.beschreibung}" />\n` +
@@ -292,7 +292,7 @@ function uebersichtKopf(texte: UebersichtTexte, listenDaten: unknown, naechsteZw
       Liste als Erstes bringt. Gibt es keine, bleibt das Feld weg.
     */
     (naechsteZwanzig[0]
-      ? `    <meta property="og:image" content="${SITE}og/${naechsteZwanzig[0].slug}.jpg?v=${OG_FASSUNG}" />\n` +
+      ? `    <meta property="og:image" content="${ogBildAdresse(SITE, naechsteZwanzig[0], today)}" />\n` +
         `    <meta property="og:image:type" content="image/jpeg" />\n` +
         `    <meta property="og:image:width" content="1200" />\n` +
         `    <meta property="og:image:height" content="630" />\n`
@@ -322,7 +322,7 @@ export function schreibeUebersicht(
   const inhalt = uebersichtArtikel(texte, kommend, vergangen, nachschlag)
   const naechsteZwanzig = kommend.slice(0, 20)
   const listenDaten = uebersichtListenDaten(texte, releases.length, naechsteZwanzig, nachschlag)
-  const kopf = uebersichtKopf(texte, listenDaten, naechsteZwanzig)
+  const kopf = uebersichtKopf(texte, listenDaten, naechsteZwanzig, today)
 
   const dir = resolve(DIST, 'termine')
   mkdirSync(dir, { recursive: true })

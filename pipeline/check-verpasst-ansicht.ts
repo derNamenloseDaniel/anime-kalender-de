@@ -48,7 +48,7 @@ function zeige(favoriten: number[]): string {
 
 {
   const html = zeige([900101, 900102, 900103, 900104, 900105, 900106, 900108])
-  const reihenfolge = ['Verpasst?', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Im Fernsehen und im Handel', 'Im Fernsehen']
+  const reihenfolge = ['Folge verpasst?', 'Favoriten', 'Ein Termin verpasst', 'Ein Neuer', 'Mehrere Termine verpasst', 'Zwei Termine', 'Im Kino', 'Ein Kinofilm', 'Im Fernsehen und im Handel', 'Im Fernsehen']
   let ab = 0
   for (const text of reihenfolge) {
     const stelle = html.indexOf(text, ab)

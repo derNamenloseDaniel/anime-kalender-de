@@ -7,7 +7,10 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import type { Release } from '../shared/types.ts'
+import { todayIso } from '../shared/time.ts'
 import { OG_FASSUNG } from './lib/og-fassung.ts'
+import { KENNUNG_DATEI, ogKennungFuer, schreibKennungen } from './lib/og-kennung.ts'
 import { liesSchaetzListe, neuWegenSchaetzung, nurVorhandene, schreibSchaetzListe } from './lib/og-schaetz.ts'
 
 let fehler = 0
@@ -33,12 +36,18 @@ const og = join(wurzel, 'public', 'og')
 mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
 mkdirSync(og, { recursive: true })
 const daten = (name: string, inhalt: unknown) => writeFileSync(join(wurzel, 'public', 'data', name), JSON.stringify(inhalt))
-daten('releases.json', [
+const alleReleases = [
   release('zeit-est', 900001, { timeEstimated: true }),
   release('zeit-gemessen', 900002, {}),
   release('zeit-termin-est', 900003, { estimated: true }),
   release('zeit-ohne-bild', 900004, {}),
-])
+]
+daten('releases.json', alleReleases)
+// Die alten Bilder tragen ihre passende Kennung: Hier entscheidet allein das „≈" (die Kennung prüft `check-og-kennung.ts`).
+writeFileSync(
+  join(og, KENNUNG_DATEI),
+  schreibKennungen(new Map(alleReleases.slice(0, 3).map((r) => [r.slug, ogKennungFuer(r as unknown as Release, todayIso() /* uhr-echt: build-og.ts im Kindprozess liest dieselbe echte Uhr */)]))),
+)
 daten('titles-core.json', [])
 daten('titles.json', [])
 daten('meta.json', { belegtCount: 1 })

@@ -81,6 +81,9 @@
   --color-ak-info: var(--ak-info);
   --color-ak-info-text: var(--ak-info-text);
   --color-ak-info-grund: var(--ak-info-grund);
+  --color-ak-neu: var(--ak-neu);
+  --color-ak-auf-neu: var(--ak-auf-neu);
+  --color-ak-neu-rand: var(--ak-neu-rand);
   --color-ak-schleier-15: var(--ak-schleier-15);
   --color-ak-schleier-30: var(--ak-schleier-30);
   --color-ak-schleier-40: var(--ak-schleier-40);
@@ -144,6 +147,10 @@ html.dark {
   --ak-info: #60a5fa;
   --ak-info-text: #93c5fd;
   --ak-info-grund: color-mix(in srgb, var(--ak-info) 12%, var(--ak-flaeche));
+  /* Hinweis „Neue Version verfügbar“ (15.12.2026): Orange 9,4:1 gegen den Grund, Text darauf 9,4:1; Abstand zu Verpasst-heute (#ffd23f) ΔE×100 ≥ 9,0 in allen vier Sichten, zum Akzent (#ff5a36) ≥ 10,1. */
+  --ak-neu: #ffa033;
+  --ak-auf-neu: #0d0f14;
+  --ak-neu-rand: #ffa033;
 }
 
 /* Fläche, die in beiden Themen dunkel ist (Beleg-Dialog, Trailer-Fenster): alle Rollen des dunklen Themas, die ein Kind sonst hell erbt (Flächen, Ränder, Text, Link, Fokus, Fehler). Jede Zeile hält `tools/design-immer-dunkel.test.mjs` fest. */
@@ -220,6 +227,10 @@ html:not(.dark) {
   --ak-info: #2563eb;
   --ak-info-text: #1d4ed8;
   --ak-info-grund: color-mix(in srgb, var(--ak-info) 10%, var(--ak-flaeche));
+  /* Hinweis „Neue Version verfügbar“ (15.12.2026): helles Orange, dunkler Text 9,4:1; Rand 5,8:1 gegen den Grund. Abstand zu Verpasst-heute (#8f5f00) ΔE×100 ≥ 14 in allen Sichten, zum Akzent ≥ 14. */
+  --ak-neu: #ffa94d;
+  --ak-auf-neu: #15171c;
+  --ak-neu-rand: #a63d00;
 }
 
 :root {

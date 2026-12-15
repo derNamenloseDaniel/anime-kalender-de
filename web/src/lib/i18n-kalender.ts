@@ -19,6 +19,7 @@ export const TEXTE_KALENDER = {
   'detail.gruppeNeuverfilmung': 'Neuverfilmung',
   // Original noch nicht erschienen (Reihenliste, Datenbankkarte).
   'kopf.startseite': 'Anime-Kalender DE — zur aktuellen Woche',
+  'kopf.neueVersion': 'Neue Version verfügbar',
   'kopf.suche': 'Anime suchen',
   'kopf.sucheOeffnen': 'Suche öffnen',
   'kopf.abo': 'Menü: Kalender-Abo, Newsletter, Einstellungen',

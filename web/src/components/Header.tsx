@@ -10,6 +10,7 @@ import { HandyNavigation } from './HandyNavigation.tsx'
 import { useEinrollen } from '../lib/use-einrollen.ts'
 import { useMobil } from '../lib/use-mobil.ts'
 import { Tooltip } from './ui.tsx'
+import { NeueVersionHinweis } from './NeueVersionHinweis.tsx'
 import { AboMenue } from './kalender/AboMenue.tsx'
 import { LogoZeichen, MondZeichen, SonnenZeichen, SuchZeichen } from './kalender/Zeichen.tsx'
 
@@ -86,6 +87,7 @@ export function Header({
         </div>
       )}
       <HandyNavigation aktiv={aktiv} onView={onView} kalender={kalender ? view : 'woche'} />
+      <NeueVersionHinweis />
     </header>
   )
 }

@@ -19,7 +19,7 @@ writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]')
 /* Erst nach dem Setzen von AK_ROOT laden: Statische Importe liefen davor, und der Bau schriebe ins Repo. */
 const { staffelUnklarVerworfen } = await import('./lib/sammel-unzugeordnet.ts')
 const { ergaenzeTermineAusNewsUndTv } = await import('./bau/08-news-tv.ts')
-const { anbieterDesSammelartikels, sammelAnbieter } = await import('./lib/sammelartikel.ts')
+const { anbieterDesSammelartikels, sammelAnbieter, sammelVerwurf, zaehleSammelVerwurf } = await import('./lib/sammelartikel.ts')
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -83,6 +83,14 @@ function anbieterFaelle(): void {
   pruefe('Zeilen-Stream und Überschrift: beide, ohne Dublette', sammelAnbieter(z(['Disney+', 'Joyn']), 'disneyplus').join() === 'disneyplus,joyn')
   pruefe('Ohne Stream in der Zeile gilt die Überschrift', sammelAnbieter(z([]), 'primevideo').join() === 'primevideo')
   pruefe('Ohne beides: kein Anbieter', sammelAnbieter(z([])).length === 0)
+  /* N-395: ein Eintrag mit eigener Anbieterangabe erbt die Überschrift nicht (Tokyo Godfathers: nur „ZDF-Mediathek“, Überschrift Netflix). */
+  pruefe('Unbekannter Anbieter im Eintrag + Überschrift: kein Anbieter', sammelAnbieter(z(['ZDF-Mediathek (bis 20. Dezember 2026)']), 'netflix').length === 0)
+  pruefe('Zweiter unbekannter Anbieter + Überschrift: kein Anbieter', sammelAnbieter(z(['ARD Mediathek']), 'joyn').length === 0)
+  pruefe('Verwurf: unbekannter Anbieter + Überschrift = „kein Anbieter“', sammelVerwurf(z(['ZDF-Mediathek']), 'netflix') === 'kein Anbieter')
+  pruefe('Verwurf: Eintrag ohne Stream + Überschrift bleibt Vorschlag', sammelVerwurf(z([]), 'netflix') === undefined)
+  pruefe('Eigener bekannter Anbieter + andere Überschrift: nur der eigene', sammelAnbieter(z(['Joyn']), 'netflix').join() === 'joyn')
+  pruefe('Bekannt und unbekannt gemischt: nur der bekannte', sammelAnbieter(z(['ZDF-Mediathek', 'Netflix']), 'joyn').join() === 'netflix')
+  pruefe('Zählung: zwei Einträge mit fremdem Anbieter als „kein Anbieter“', zaehleSammelVerwurf([z(['ZDF-Mediathek']), z(['3sat Mediathek']), z([])], 'netflix')['kein Anbieter'] === 2)
 }
 
 function bauFall(): void {

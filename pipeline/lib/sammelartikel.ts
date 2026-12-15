@@ -235,8 +235,13 @@ export function kanalDesEintrags(e: Pick<SammelEintrag, 'stream'>): string | und
   return anbieter.includes('prime video') && anbieter.includes('crunchyroll') ? 'Crunchyroll' : undefined
 }
 
+/**
+ * Nennt der Eintrag selbst Anbieter (`stream` nicht leer), gilt nur, was davon in `ANBIETER` bekannt ist: die Überschrift ist
+ * dann kein Ersatz („Streaming-Guide … Netflix und Co.“, Tokyo Godfathers nur „ZDF-Mediathek“ → fälschlich Netflix, 14.12.2026).
+ * Bleibt nichts, greift „kein Anbieter“. Die Überschrift gilt nur für Einträge ganz ohne Anbieterangabe.
+ */
 export const sammelAnbieter = (e: SammelEintrag, anbieterDesArtikels?: string): string[] =>
-  [...new Set([...e.stream.map((s) => ANBIETER[s.toLowerCase()]), anbieterDesArtikels].filter((p): p is string => Boolean(p)))]
+  [...new Set((e.stream.length ? e.stream.map((s) => ANBIETER[s.toLowerCase()]) : [anbieterDesArtikels]).filter((p): p is string => Boolean(p)))]
 
 /** Zählt je Grund, wie viele Einträge eines Sammelartikels nicht übernommen werden (fürs Laufprotokoll). */
 export function zaehleSammelVerwurf(eintraege: SammelEintrag[], anbieterDesArtikels?: string): Partial<Record<SammelVerwurf, number>> {

@@ -179,7 +179,7 @@ export function zeilen(erg) {
 
 // ---- Abrufe (nur lesend) ----
 
-const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
+const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', timeout: 120000, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 
 const PR_FELDER = `number baseRefName headRefName mergedAt updatedAt author{login} mergedBy{login} mergeCommit{oid} labels(first:20){nodes{name}} comments(first:100){nodes{author{login} createdAt body}}`

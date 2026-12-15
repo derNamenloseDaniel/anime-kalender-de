@@ -15,6 +15,7 @@ const ZUKUNFT = 32503680000000
 let fetchAufrufe = 0
 globalThis.fetch = async (url) => {
   fetchAufrufe++
+  if (String(url).includes('registry.npmjs.org')) return { ok: true, json: async () => ({ version: '9.9.9' }) }
   return { ok: true, json: async () => ({ tag_name: String(url).includes('cli/cli') ? 'v9.9.9' : 'v2.56.1' }) }
 }
 
@@ -54,7 +55,19 @@ try {
   setze({ zeit: ZUKUNFT, faellig: ['gh 9.9.8 → 9.9.9'], lokal: { Git: '1.0.0', gh: '9.9.9' } })
   await meldung()
   assert.equal(fetchAufrufe, 0, 'nur fällige Werkzeuge zählen (Git abweichend, aber nicht fällig)')
-  console.log('software-updates-test: ok (gleich, neu, leer, alter Zustand, nur fällige)')
+
+  assert.ok(QUELLEN.some((q) => q.name === 'Claude'), 'Claude-CLI ist eine Quelle')
+  setze({ zeit: ZUKUNFT, faellig: ['Claude 9.9.9 → 9.9.10'], lokal: { Git: '2.56.1', gh: '9.9.9', Claude: '9.9.9' } })
+  const claude = await meldung()
+  assert.match(claude, /Claude 9\.9\.9 → 9\.9\.10/, 'Claude fällig: Meldung nennt die Versionen')
+  assert.match(claude, /npm install -g @anthropic-ai\/claude-code@latest/, 'Claude fällig: npm-Weg')
+  assert.doesNotMatch(claude, /schtasks/, 'Claude allein fällig: kein schtasks-Weg')
+
+  setze({ zeit: ZUKUNFT, faellig: ['Git 2.56.1 → 2.57.0'], lokal: { Git: '2.56.1', gh: '9.9.9', Claude: '9.9.9' } })
+  const git = await meldung()
+  assert.match(git, /schtasks \/\/run \/\/tn Claude-Updates/, 'Git fällig: schtasks-Weg')
+  assert.doesNotMatch(git, /npm install/, 'Git allein fällig: kein npm-Weg')
+  console.log('software-updates-test: ok (gleich, neu, leer, alter Zustand, nur fällige, Weg je Quelle)')
 } finally {
   rmSync(home, { recursive: true, force: true })
 }

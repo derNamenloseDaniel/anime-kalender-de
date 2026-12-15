@@ -90,6 +90,15 @@ function anbieterFaelle(): void {
   pruefe('Verwurf: Eintrag ohne Stream + Überschrift bleibt Vorschlag', sammelVerwurf(z([]), 'netflix') === undefined)
   pruefe('Eigener bekannter Anbieter + andere Überschrift: nur der eigene', sammelAnbieter(z(['Joyn']), 'netflix').join() === 'joyn')
   pruefe('Bekannt und unbekannt gemischt: nur der bekannte', sammelAnbieter(z(['ZDF-Mediathek', 'Netflix']), 'joyn').join() === 'netflix')
+  /* N-396: Klammerzusatz am Ende (Heroes Rising: „Joyn (ab circa 22:30 Uhr)“) — der Kern muss exakt ein Anbieter sein. */
+  pruefe('Bekannter Anbieter mit Klammer: erkannt', sammelAnbieter(z(['Joyn (ab circa 22:30 Uhr)']), 'netflix').join() === 'joyn')
+  pruefe('Zweiter bekannter Anbieter mit Klammer, Großschreibung egal', sammelAnbieter(z(['Prime Video (bis 31. Dezember)']), undefined).join() === 'primevideo')
+  pruefe('Verwurf: bekannter Anbieter mit Klammer bleibt Vorschlag', sammelVerwurf(z(['Disney+ (ab 6 Uhr)']), 'netflix') === undefined)
+  pruefe('Unbekannter Anbieter mit Klammer bleibt unbekannt', sammelAnbieter(z(['ZDF-Mediathek (bis 20. Dezember 2026)']), 'joyn').length === 0)
+  pruefe('Zweiter unbekannter mit Klammer bleibt unbekannt', sammelAnbieter(z(['3sat Mediathek (ab 20 Uhr)']), 'netflix').length === 0)
+  pruefe('Anbieter ohne Klammer unverändert', sammelAnbieter(z(['Netflix']), 'joyn').join() === 'netflix' && sammelAnbieter(z(['Crunchyroll']), undefined).join() === 'crunchyroll')
+  pruefe('Kein unscharfer Treffer: Zusatz ohne Klammer greift nicht', sammelAnbieter(z(['Prime Video Channel XY']), 'netflix').length === 0 && sammelAnbieter(z(['Joyn ab 22:30 Uhr']), 'netflix').length === 0)
+  pruefe('Klammer nur am Ende: Klammer vor dem Namen greift nicht', sammelAnbieter(z(['(Beta) Joyn']), 'netflix').length === 0)
   pruefe('Zählung: zwei Einträge mit fremdem Anbieter als „kein Anbieter“', zaehleSammelVerwurf([z(['ZDF-Mediathek']), z(['3sat Mediathek']), z([])], 'netflix')['kein Anbieter'] === 2)
 }
 

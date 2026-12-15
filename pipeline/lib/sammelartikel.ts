@@ -241,7 +241,16 @@ export function kanalDesEintrags(e: Pick<SammelEintrag, 'stream'>): string | und
  * Bleibt nichts, greift „kein Anbieter“. Die Überschrift gilt nur für Einträge ganz ohne Anbieterangabe.
  */
 export const sammelAnbieter = (e: SammelEintrag, anbieterDesArtikels?: string): string[] =>
-  [...new Set((e.stream.length ? e.stream.map((s) => ANBIETER[s.toLowerCase()]) : [anbieterDesArtikels]).filter((p): p is string => Boolean(p)))]
+  [...new Set((e.stream.length ? e.stream.map((s) => ANBIETER[anbieterKern(s)]) : [anbieterDesArtikels]).filter((p): p is string => Boolean(p)))]
+
+/**
+ * Der Anbietername ohne einen Klammerzusatz am Ende („Joyn (ab circa 22:30 Uhr)“ → „joyn“), kleingeschrieben. Nur ein Zusatz
+ * in Klammern ganz am Ende fällt weg; der Rest muss danach exakt ein Schlüssel von `ANBIETER` sein — kein `includes`/`startsWith`,
+ * sonst griffe „Prime Video Channel XY“ auf Prime Video.
+ */
+function anbieterKern(s: string): string {
+  return s.replace(/\s*\([^()]*\)\s*$/, '').trim().toLowerCase()
+}
 
 /** Zählt je Grund, wie viele Einträge eines Sammelartikels nicht übernommen werden (fürs Laufprotokoll). */
 export function zaehleSammelVerwurf(eintraege: SammelEintrag[], anbieterDesArtikels?: string): Partial<Record<SammelVerwurf, number>> {

@@ -721,7 +721,11 @@ export const TEXTE_SPAET = {
   'filter.weitere': 'Weitere Filter: Release-Art, Jahr, FSK, Status, Keywords',
   'filter.weitereZu': 'Weitere Filter ausblenden',
   // „Verpasst?“ (Daniel, 07.12.2026): Favoriten mit Erschienenem, das noch nicht gesehen ist.
-  'verpasst.einleitung': 'Was von deinen Favoriten schon erschienen ist und du noch nicht gesehen hast. Deinen Stand trägst du im Titel bei „gesehen bis“ ein; leer heißt: noch nichts gesehen.',
+  // Überschrift „Folge verpasst? – deine Favoriten“, „Favoriten“ in Gold (Daniel, 15.12.2026).
+  'verpasst.ueberschrift': 'Folge verpasst?',
+  'verpasst.ueberschriftDeine': 'deine',
+  'verpasst.ueberschriftFavoriten': 'Favoriten',
+  'verpasst.einleitung': 'Erschienen, aber noch nicht gesehen. Deinen Stand trägst du im Titel bei „gesehen bis“ ein.',
   'verpasst.einmal': 'Ein Termin verpasst',
   'verpasst.mehrmals': 'Mehrere Termine verpasst',
   'verpasst.kino': 'Im Kino',

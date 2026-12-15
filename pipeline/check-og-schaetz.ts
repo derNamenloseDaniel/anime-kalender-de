@@ -46,7 +46,7 @@ daten('releases.json', alleReleases)
 // Die alten Bilder tragen ihre passende Kennung: Hier entscheidet allein das „≈" (die Kennung prüft `check-og-kennung.ts`).
 writeFileSync(
   join(og, KENNUNG_DATEI),
-  schreibKennungen(new Map(alleReleases.slice(0, 3).map((r) => [r.slug, ogKennungFuer(r as unknown as Release, todayIso())]))),
+  schreibKennungen(new Map(alleReleases.slice(0, 3).map((r) => [r.slug, ogKennungFuer(r as unknown as Release, todayIso() /* uhr-echt: build-og.ts im Kindprozess liest dieselbe echte Uhr */)]))),
 )
 daten('titles-core.json', [])
 daten('titles.json', [])

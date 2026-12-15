@@ -103,7 +103,7 @@ function lauf(): number {
 }
 
 try {
-  const heute = todayIso()
+  const heute = todayIso() // uhr-echt: build-og.ts im Kindprozess liest dieselbe echte Uhr
   // Termine in 2999: der Kopf ist von „heute" an fest (nächste Folge = erste Folge).
   writeFileSync(join(og, KENNUNG_DATEI), schreibKennungen(new Map([['lauf-gleich', ogKennungFuer(rA, heute)], ['lauf-alt', 'veraltet0000']])))
   pruefe('Lauf 1 endet mit 0', lauf() === 0)

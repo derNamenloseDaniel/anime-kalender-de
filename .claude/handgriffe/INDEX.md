@@ -6,6 +6,7 @@ Erst diesen Index, dann den Ordner-Index, dann genau eine Datei. Nie einen Ordne
 - Privates Repo mit dem Nacht-Orchester abgleichen → [privates-repo/INDEX.md](privates-repo/INDEX.md)
 - PR einreichen und mergen → [pr/INDEX.md](pr/INDEX.md)
 - Autonomer Modus (Wecker) → [autonomer-modus/INDEX.md](autonomer-modus/INDEX.md)
+- Mods der Leiste (Knöpfe, Umbruch) → [mods/INDEX.md](mods/INDEX.md)
 
 Kein passender Ordner: Regeln im Blatt (`.claude/rules/00-wurzel.md`, „Blätter:“-Zeilen), Abläufe in den Skills (`.claude/skills/<name>/SKILL.md`).
 

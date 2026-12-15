@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 13.12.2026 um 23:52 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 15.12.2026 um 04:39 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -20,27 +20,43 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Was aufgefallen ist
 
 - Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- 1 Titel weniger; crunchyroll: 1 Synchro-Belege weniger
+- joyn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); joyn: fehlt My Hero Academia (21459): https://www.joyn.de/serien/my-hero-academia (link-check: {"status":200,"geprueftAm":"2026-11-09"}); joyn: fehlt K: Seven Stories Movie 1 - R:B - Blaze (21798): https://www.joyn.de/filme/k-seven-stories-movie-3 (link-check: {"status":200,"geprueftAm":"2026-11-23"}); joyn: fehlt Dr. Stone (105333): https://www.joyn.de/serien/dr-stone (link-check: {"status":200,"geprueftAm":"2026-11-09"})
+- Terminableitung: 4 Serien mehr wegen „Folgenzahl geht nicht auf" (jetzt 45)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
 ⚠  Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-25 Läufe in den letzten 1 Tagen (3195 insgesamt)
+33 Läufe in den letzten 1 Tagen (3235 insgesamt)
 
-13.12., 00:31  --ersetzen               releases +1, termine +1
-13.12., 04:20  --ersetzen               releases +3, termine +3
-13.12., 04:43  Bestand — zusammenführ   titel +1, verweise -1, mitUrteil -1, releases +3, termine +16
-            ℹ  erklärt, nicht rot: joyn: Weg verschoben – My Hero Academia 4 (104276): https://www.joyn.de/serien/my-hero-academia → My Hero Academia (21459)
-13.12., 06:13  Bestand — zusammenführ   termine +1
-13.12., 15:58  Bestand — zusammenführ   verweise +1, mitUrteil +1
-13.12., 22:21  --ersetzen               titel -1, verweise +9, mitUrteil +9, titelMitSynchro +2, releases +1, termine +1
-            ⚠  1 Titel weniger; crunchyroll: 1 Synchro-Belege weniger
-               • Attack on Titan: Staffel 3 (99147) · Titel entfernt
+14.12., 04:36  --ersetzen               verweise +3, mitUrteil +4, ohneUrteil -1, titelMitSynchro +2
+14.12., 04:54  --ersetzen               verweise +1, mitUrteil -1, ohneUrteil +2, releases +2, termine +2
+            ℹ  erklärt, nicht rot: primevideo: 1 Synchro-Belege herabgestuft (Kanal-Titel, Amazons Sprachangabe)
+14.12., 06:37  --ersetzen               titel +1, verweise -1, mitUrteil -2, ohneUrteil +1, titelMitSynchro +5, releases -4, termine +36
+            ℹ  erklärt, nicht rot: joyn: Weg verschoben – Welcome to Demon School! Iruma-kun: Staffel 4 (184492): https://www.joyn.de/serien/welcome-to-demon-school-iruma-kun → Welcome to Demon School! Iruma-kun (107693)
+            ⚠  joyn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); joyn: fehlt My Hero Academia (21459): https://www.joyn.de/serien/my-hero-academia (link-check: {"status":200,"geprueftAm":"2026-11-09"}); joyn: fehlt K: Seven Stories Movie 1 - R:B - Blaze (21798): https://www.joyn.de/filme/k-seven-stories-movie-3 (link-check: {"status":200,"geprueftAm":"2026-11-23"}); joyn: fehlt Dr. Stone (105333): https://www.joyn.de/serien/dr-stone (link-check: {"status":200,"geprueftAm":"2026-11-09"})
+               • Chrono Crusade (60) · aniverse · Synchro-Beleg verschoben zu Overlord: The Sacred Kingdom (133845)
+               • Rosario + Vampire (2993) · crunchyroll · Synchro-Urteil jetzt offen
+               • Junjo Romantica (3092) · crunchyroll · Synchro-Beleg weg
+               • Rosario + Vampire Capu2 (4214) · crunchyroll · Synchro-Urteil jetzt offen
+               • Junjo Romantica 2 (4814) · crunchyroll · Synchro-Beleg weg
+               • JoJo’s Bizarre Adventure: Stardust Crusaders (20474) · crunchyroll · Synchro-Urteil jetzt offen
+               • JoJo’s Bizarre Adventure: Stardust Crusaders - Battle in Egypt (20799) · crunchyroll · Synchro-Urteil jetzt offen
+               • Der Junge und das Biest (20981) · primevideo · Synchro-Beleg weg
+               • My Hero Academia (21459) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • K: Seven Stories Movie 1 - R:B - Blaze (21798) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-23)
+               • Dr. Stone (105333) · joyn · Synchro-Beleg weg (link-check: 200 am 2026-11-09)
+               • Sword Art Online: Alicization - War of Underworld – Teil 2 (114308) · crunchyroll · Synchro-Urteil jetzt offen
+               • Welcome to Demon School! Iruma-kun: Staffel 4 (184492) · joyn · Synchro-Beleg verschoben zu Welcome to Demon School! Iruma-kun (107693)
+14.12., 16:05  Bestand — zusammenführ   titel +1, verweise +3, mitUrteil +2, ohneUrteil +1, titelMitSynchro +1
+14.12., 17:14  Bestand — zusammenführ   mitUrteil +2, ohneUrteil -2
+14.12., 23:16  Bestand — zusammenführ   mitUrteil +3, ohneUrteil -3, titelMitSynchro +1
+15.12., 00:15  Bestand — zusammenführ   releases +1, termine +1
+15.12., 02:07  Bestand — zusammenführ   releases -1, termine -1
 
-Stand jetzt: 2930 Titel, 2394 Urteile, 154 offen
-Über den Zeitraum: Titel 0, Urteile +9, offen 0
+Stand jetzt: 2932 Titel, 2402 Urteile, 152 offen
+Über den Zeitraum: Titel +2, Urteile +4, offen -1
 
 ⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
@@ -49,23 +65,23 @@ Stand jetzt: 2930 Titel, 2394 Urteile, 154 offen
 
 ```
 Briefkasten: 4235 Meldungen auf 250 Adressen (primevideo 624, adn 133, disneyplus 2262, netflix 1216)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 465 Adressen
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 466 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
 Übernahme: zuletzt 2026-12-13T22:01:40.599Z (data/meldungen-uebernahme.json)
 ✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 19 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 162 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 17 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 19 h (Frist 1008 h)
+✓ refresh-data.yml: letzter Erfolg vor 24 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 23 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 11 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 22 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 48 h (Frist 1008 h)
 ✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 23 h (Frist 48 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 28 h (Frist 48 h)
 ✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 14 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 12 h (Frist 36 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 19 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 17 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 25 h (Frist 252 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 54 h (Frist 252 h)
 ✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
@@ -78,8 +94,8 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 232  Blöcke und Titel verschieden viele (-1)
-  41  Folgenzahl geht nicht auf (±0)
+ 227  Blöcke und Titel verschieden viele (-5)
+  45  Folgenzahl geht nicht auf (+4)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
 (Vergleich mit dem Stand vom 2026-12-13)
 ```
@@ -90,6 +106,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 15.12.2026 04:39 | 2932 / 2402 / 152 | Titel +2, Urteile +4, offen -1 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); joyn: fehlt My Hero Academia (21459): https://www.joyn.de/serien/my-hero-academia (link-check: {"status":200,"geprueftAm":"2026-11-09"}); joyn: fehlt K: Seven Stories Movie 1 - R:B - Blaze (21798): https://www.joyn.de/filme/k-seven-stories-movie-3 (link-check: {"status":200,"geprueftAm":"2026-11-23"}); joyn: fehlt Dr. Stone (105333): https://www.joyn.de/serien/dr-stone (link-check: {"status":200,"geprueftAm":"2026-11-09"}) |
 | 13.12.2026 23:52 | 2930 / 2394 / 154 | Titel 0, Urteile +9, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Titel weniger; crunchyroll: 1 Synchro-Belege weniger |
 | 13.12.2026 00:07 | 2930 / 2385 / 154 | Titel 0, Urteile 0, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 30 Termine weniger |
 | 12.12.2026 15:33 | 2930 / 2385 / 154 | Titel +2, Urteile +6, offen -3 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 30 Termine weniger |
@@ -149,4 +166,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 08.09.2026 14:08 | 2768 / 1913 / 74 | Titel 0, Urteile -13, offen -12 | unauffällig |
 | 07.09.2026 15:31 | 2768 / 1922 / 91 | Titel 0, Urteile +5, offen -36 | unauffällig |
 | 07.09.2026 09:24 | 2768 / 1921 / 115 | Titel 0, Urteile +16, offen -102 | unauffällig |
-| 06.09.2026 13:39 | 2768 / 1917 / 127 | Titel +1, Urteile +17, offen +24 | unauffällig |

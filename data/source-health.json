@@ -6,8 +6,8 @@
     "lastError": "Kalender leer, Archiv kennt 124 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 768, vostf 234"
   },
   "anime2you": {
-    "lastOk": "2026-12-15T00:02:00.106Z",
-    "lastRun": "2026-12-15T00:02:00.106Z",
+    "lastOk": "2026-12-15T01:02:12.506Z",
+    "lastRun": "2026-12-15T01:02:12.506Z",
     "lastCount": 40
   },
   "anisearch": {
@@ -85,7 +85,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-14T06:12:37.005Z",
-    "lastRun": "2026-12-14T23:14:24.830Z",
+    "lastRun": "2026-12-15T01:11:48.427Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -114,14 +114,14 @@
     "lastCount": 13
   },
   "vorfaelle": {
-    "lastOk": "2026-12-14T23:14:20.037Z",
-    "lastRun": "2026-12-14T23:14:20.037Z",
+    "lastOk": "2026-12-15T01:11:43.984Z",
+    "lastRun": "2026-12-15T01:11:43.984Z",
     "lastCount": 0,
     "leerSeit": "2026-12-14T13:11:13.019Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-15T00:01:34.812Z",
-    "lastRun": "2026-12-15T00:01:34.812Z",
+    "lastOk": "2026-12-15T01:01:51.628Z",
+    "lastRun": "2026-12-15T01:01:51.628Z",
     "lastCount": 246
   },
   "cartoons": {
@@ -140,9 +140,9 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-15T00:02:04.662Z",
-    "lastRun": "2026-12-15T00:02:04.662Z",
-    "lastCount": 288
+    "lastOk": "2026-12-15T01:02:15.738Z",
+    "lastRun": "2026-12-15T01:02:15.738Z",
+    "lastCount": 289
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
@@ -176,8 +176,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-15T00:01:32.804Z",
-    "lastRun": "2026-12-15T00:01:32.804Z",
+    "lastOk": "2026-12-15T01:01:49.779Z",
+    "lastRun": "2026-12-15T01:01:49.779Z",
     "lastCount": 61
   },
   "adn-news": {
@@ -186,8 +186,8 @@
     "lastCount": 62
   },
   "messbelege": {
-    "lastOk": "2026-12-15T00:02:03.224Z",
-    "lastRun": "2026-12-15T00:02:03.224Z",
+    "lastOk": "2026-12-15T01:02:14.831Z",
+    "lastRun": "2026-12-15T01:02:14.831Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

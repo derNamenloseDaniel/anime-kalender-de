@@ -21,8 +21,10 @@ git pull --ff-only
 ## Erwartet
 Exit 0, Squash-Merge „<Titel> (#<PR>)“ auf genau dem gemerkten Kopf. Bei Basis `zug` ist der PR damit auf zug, nicht live: live erst nach der Zug-Fahrt und dem Deploy.
 
+Exit 7: Der PR war ein Entwurf und ist jetzt auf bereit gesetzt, gemergt ist nichts. `ready_for_review` startet die Prüfkette neu; nach grüner Kette erneut aufrufen.
+
 ## Fallen
-- Exit ≠ 0 kommt aus `pr-nachrechnen.mjs` (Prüfer-ok fehlt, Zug-Tor zu, nicht mergebar); den gemeldeten Schritt beheben, nicht umgehen.
+- Exit 7 ist kein Fehler, sondern der Entwurf-Fall (siehe „Erwartet“). Jeder andere Exit ≠ 0 kommt aus `pr-nachrechnen.mjs` (Prüfer-ok fehlt, Zug-Tor zu, nicht mergebar, Mergebarkeit noch UNKNOWN); den gemeldeten Schritt beheben, nicht umgehen.
 - Ein eigener Aufruf, keine Befehlskette davor: sonst greift die enge Freigabe im Auto-Modus nicht.
 - Nie `--admin`, nie `--no-verify`.
 

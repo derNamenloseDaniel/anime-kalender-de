@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-14T11:01:43.677Z",
+  "scrapedAt": "2026-12-15T00:02:00.117Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
@@ -10,6 +10,23 @@
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1085216/akiba-pass-shop-haikyu-rabattaktion/",
+      "publishedAt": "2026-12-15",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-15",
+          "context": "lreiche Angebote rund um das »Haikyu!!«-Franchise – allerdings nur am 15. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 33 Produkte zu S"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Isekai- und Fantasy-Anime im AKIBA PASS SHOP reduziert",
       "articleUrl": "https://www.anime2you.de/news/1084792/akiba-pass-isekai-fantasy-rabattaktion/",
@@ -116,7 +133,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Tokyo Godfathers",

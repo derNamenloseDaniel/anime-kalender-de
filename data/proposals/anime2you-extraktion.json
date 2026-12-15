@@ -3080,6 +3080,10 @@
       "am": "2026-12-06",
       "vorschlaege": 1
     },
+    "1081449": {
+      "am": "2026-12-15",
+      "vorschlaege": 1
+    },
     "1081601": {
       "am": "2026-12-08",
       "vorschlaege": 0,
@@ -3683,6 +3687,16 @@
       "am": "2026-12-15",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1085573": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin, kein Simulcast"
+    },
+    "1085870": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "grund": "SATURN-Filialschließung, kein Anime-Bezug"
     }
   },
   "vorschlaege": [
@@ -27445,6 +27459,27 @@
       "artikelId": "1080923",
       "artikel": "»SHIBOYUGI« erscheint als Limited Edition auf Blu-ray + Vorbestellung",
       "quelle": "https://www.anime2you.de/news/1080923/shiboyugi-limited-edition-blu-ray/",
+      "veroeffentlicht": "2026-12-15",
+      "gelesenAm": "2026-12-15"
+    },
+    {
+      "titel": "THE ONE PIECE",
+      "zitat": "»THE ONE PIECE« erscheint am 4. Februar 2027 weltweit bei Netflix.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-02-04",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1081449",
+      "artikel": "»One Piece«-Reboot von Netflix überzeugt Oda auf ganzer Linie",
+      "quelle": "https://www.anime2you.de/news/1081449/one-piece-reboot-ueberzeugt-oda/",
       "veroeffentlicht": "2026-12-15",
       "gelesenAm": "2026-12-15"
     }

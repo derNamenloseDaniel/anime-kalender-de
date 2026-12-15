@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-15T13:01:54.359Z",
+  "scrapedAt": "2026-12-15T19:01:42.421Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "schon in einem Rubrik-Feed gelesen": 9,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
@@ -71,6 +71,38 @@
         }
       ],
       "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll kündigt 44 neue Anime-Simulcasts für Winter 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "publishedAt": "2026-12-15",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "zeiten": [
+        {
+          "tag": "samstag",
+          "zeit": "11:00",
+          "satz": "l allerdings echte Mitstreiterinnen, darunter die talentierte Schwertkämpferin Norl. »Huo Wang« Start: Bereits gestartet Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen samstags um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
+        }
+      ],
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
+      "articleUrl": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+      "publishedAt": "2026-12-15",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

@@ -18,7 +18,7 @@ document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
 
 // Offline-Fähigkeit anmelden. Schlägt das fehl, läuft die Seite normal weiter.
 registerServiceWorker()
-pruefeVersionBeimLaden() // Neuer Code nach einem Deploy: beim Laden über version.json erkannt, einmal neu geladen (nie mitten in der Benutzung)
+pruefeVersionBeimLaden() // Neue Fassung nach einem Deploy: über version.json erkannt (Laden, Rückkehr zum Tab, Takt im sichtbaren Tab), der Hinweis im Kopf bietet das Neuladen an — die Seite lädt nie selbst neu
 
 // Sprache, Titel und Beschreibung im Dokument setzen. Früher machte das der
 // LanguageProvider bei jedem Sprachwechsel — es gibt nur noch Deutsch.

@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUSGENOMMEN, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, leseFremd, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
+import { AUSGENOMMEN, BELEG, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, leseFremd, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
 
 assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
@@ -240,18 +240,23 @@ try {
   // Beleg-Commit am echten Git: ein Commit, der den Namen berührt, einer, der ihn nicht berührt, ein erfundener SHA.
   const beleg = join(wegwerf, 'beleg')
   const kopf = () => spawnSync('git', ['-C', beleg, 'rev-parse', '--short=10', 'HEAD'], { encoding: 'utf8', timeout: 60000 }).stdout.trim()
+  // Feste Zeitstempel: Die SHAs hängen sonst an der Uhrzeit, und ein Kurz-SHA nur aus Ziffern oder nur aus a–f
+  // passt nicht auf BELEG (roter Nachlauf 49530405217, 15.12.2026). Mit festem Datum ist jeder SHA überall derselbe.
+  const fest = { ...process.env, GIT_AUTHOR_DATE: '2026-01-01T00:00:00Z', GIT_COMMITTER_DATE: '2026-01-01T00:00:00Z' }
+  const gitFest = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'init.defaultBranch=main', '-C', beleg, ...a], { timeout: 60000, env: fest }).status, 0, a.join(' '))
   schreibe(beleg, { 'tools/a.ts': 'export function gammaDrei() {}\n' })
-  git(beleg, 'init', '-q')
-  git(beleg, 'add', '-A')
-  git(beleg, 'commit', '-q', '-m', 'trägt gammaDrei')
+  gitFest('init', '-q')
+  gitFest('add', '-A')
+  gitFest('commit', '-q', '-m', 'trägt gammaDrei')
   const traegt = kopf()
   schreibe(beleg, { 'tools/a.ts': 'export function alphaEins() {}\n' })
-  git(beleg, 'commit', '-q', '-am', 'entfernt gammaDrei')
+  gitFest('commit', '-q', '-am', 'entfernt gammaDrei')
   const entfernt = kopf()
   schreibe(beleg, { 'tools/b.ts': 'export const betaZwei = 1\n' })
-  git(beleg, 'add', '-A')
-  git(beleg, 'commit', '-q', '-m', 'fremd')
+  gitFest('add', '-A')
+  gitFest('commit', '-q', '-m', 'fremd')
   const fremd = kopf()
+  for (const sha of [traegt, entfernt, fremd]) assert.match(sha, BELEG, `Test-SHA ${sha} muss als Beleg erkannt werden`)
   const erfunden = 'deadbee123'
   schreibe(beleg, {
     'docs/wissen/b.md': [

@@ -43077,12 +43077,3 @@
   dub: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Eromanga Sensei« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
-# --- N-398, 2026-12-15: Kanal-Regel (Lehre 108), Weg stand seit PR 6493 in watch-links.yaml, fiel im Bau aber heraus (YouTube-Weg ohne dub true) ---
-
-- anilistId: 10019036
-  title: "Die unerzählte Geschichte von Infamomo"
-  platform: youtube
-  dub: true
-  checkedAt: '2026-12-15'
-  note: "oEmbed 15.12.2026 (https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=_WOgvEIjskc): title „Die unerzählte Geschichte von Infamomo“, author_name „Offizieller Pokémon Youtube Kanal“ (@Pokemonoffiziell); der Kanal steht in data/curated/youtube-kanaele-deutsch.yaml als durchgehend deutsch vertont, deutscher Videotitel; die Tonspur selbst nicht gehört."

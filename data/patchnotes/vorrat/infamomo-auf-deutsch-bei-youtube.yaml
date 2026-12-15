@@ -1,0 +1,5 @@
+kategorie: feature
+text: Infamomo-Kurzfilm auf Deutsch bei YouTube
+untertitel: Die unerzählte Geschichte von Infamomo
+wartetAuf: "Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-11'

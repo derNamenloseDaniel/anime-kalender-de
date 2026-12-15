@@ -2968,6 +2968,10 @@
       "am": "2026-12-04",
       "vorschlaege": 0
     },
+    "1080923": {
+      "am": "2026-12-15",
+      "vorschlaege": 2
+    },
     "1080935": {
       "am": "2026-12-10",
       "vorschlaege": 2
@@ -27420,6 +27424,27 @@
       "artikelId": "1082914",
       "artikel": "»Burst Angel« erscheint in einer neuen Blu-ray-Komplettbox",
       "quelle": "https://www.anime2you.de/news/1082914/burst-angel-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-15",
+      "gelesenAm": "2026-12-15"
+    },
+    {
+      "titel": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes",
+      "zitat": "Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären Handel.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-22",
+      "uhrzeit": null,
+      "anbieter": "polyband-Shop",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1080923",
+      "artikel": "»SHIBOYUGI« erscheint als Limited Edition auf Blu-ray + Vorbestellung",
+      "quelle": "https://www.anime2you.de/news/1080923/shiboyugi-limited-edition-blu-ray/",
       "veroeffentlicht": "2026-12-15",
       "gelesenAm": "2026-12-15"
     }

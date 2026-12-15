@@ -23,6 +23,8 @@ export interface VerpasstEintrag {
   bereich: VerpasstBereich
   /** Ungesehene Stream-Folgen von–bis; fehlt bei Kino, Fernsehen und Handel. */
   folgen?: [von: number, bis: number]
+  /** Wie viele Stream-Folgen offen sind, gezählt (nicht `bis - von + 1`: Lücken in der Nummerierung zählen nicht mit); fehlt wie `folgen`. */
+  anzahl?: number
   /** Je Erscheinungstag ein Termin, ältester zuerst. */
   tage: ReleaseEvent[]
   /** Wo das Ungesehene erschien (Anbieter, Sender, „DVD / Blu-ray“). */
@@ -88,7 +90,7 @@ function einordnen(titelId: number, s: Sammlung, bis: number): VerpasstEintrag |
     offen.sort((a, b) => a - b)
     const tage = jeTag(offen.map((n) => s.ersterTermin.get(n)!))
     const wo = anbieterVon(s.stream.filter((e) => gezaehlteFolgen(e)![1] > bis))
-    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], tage, wo, allesGesehen: neueste }
+    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], anzahl: offen.length, tage, wo, allesGesehen: neueste }
   }
   if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1 }
   const tvHandel = s.tvHandel.filter((e) => tvHandelNummer(e) > bis)

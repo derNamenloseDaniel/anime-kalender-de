@@ -135,4 +135,12 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(neuesteErschienen([da], 900070, HEUTE, JETZT), 7, 'mit erschienenAm zählt sie')
 }
 
+/* Anzahl offener Folgen: gezählt, nicht bis − von + 1 (Lücke in der Nummerierung), fehlt außerhalb des Streams. */
+{
+  const m = ordne([folge(900090, 3, '2026-12-01'), folge(900090, 4, '2026-12-01'), folge(900090, 7, '2026-12-05')], { 900090: 2 })
+  assert.deepEqual([m.get(900090)?.folgen, m.get(900090)?.anzahl], [[3, 7], 3], 'Folgen 3, 4, 7 offen: Spanne 3–7, Anzahl 3')
+  const kino = ordne([t(900091, '2026-11-20', 'kino', { releaseType: 'movie' })])
+  assert.equal(kino.get(900091)?.anzahl, undefined, 'Kino hat keine Folgenzahl')
+  assert.equal(ordne([folge(900092, 1, '2026-12-05')]).get(900092)?.anzahl, 1, 'eine Folge')
+}
 console.log('check-verpasst: ok')

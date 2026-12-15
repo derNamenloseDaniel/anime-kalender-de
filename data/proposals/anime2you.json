@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-15T00:02:00.117Z",
+  "scrapedAt": "2026-12-15T12:01:47.706Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 6,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 8,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 6
   },
@@ -22,6 +22,27 @@
         {
           "iso": "2026-12-15",
           "context": "lreiche Angebote rund um das »Haikyu!!«-Franchise – allerdings nur am 15. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 33 Produkte zu S"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Burst Angel« erscheint in einer neuen Blu-ray-Komplettbox",
+      "articleUrl": "https://www.anime2you.de/news/1082914/burst-angel-blu-ray-komplettbox/",
+      "publishedAt": "2026-12-15",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "mmen. Release im März 2027 »Burst Angel« erscheint voraussichtlich am 25. März 2027 in einer Komplettbox, die alle 24 Episoden mit deutscher"
+        },
+        {
+          "month": "2027-03",
+          "context": "ner neuen Blu-ray-Edition in den Handel. Wir fassen zusammen. Release im März 2027 »Burst Angel« erscheint voraussichtlich am 25. März 2027"
         }
       ],
       "dub": "ja",
@@ -979,7 +1000,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-15"
     },
     {
       "articleTitle": "Amazon vergrößert Anime-Rabattaktion mit zahlreichen Crunchyroll-Produkten",
@@ -1243,7 +1264,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-15"
     },
     {
       "articleTitle": "aniverse entfernt zwölf Anime-Serien und -Filme zum Jahresende",
@@ -1488,7 +1509,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-15"
     },
     {
       "articleTitle": "RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026",
@@ -1718,7 +1739,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-15"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 49/2026",
@@ -1788,7 +1809,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-15"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2124,7 +2145,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-12"
+      "sammelGelesen": "2026-12-15"
     },
     {
       "articleTitle": "Anime-Neuheiten im Dezember 2026 auf DVD und Blu-ray",
@@ -2440,7 +2461,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-12"
+      "discGelesen": "2026-12-15"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",

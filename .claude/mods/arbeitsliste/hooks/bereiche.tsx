@@ -23,7 +23,8 @@ export function bereichsKopf(ui: any, id: string, offen: boolean, onPress: () =>
 // Je Ziel: „● Name  Kennzahl“ (Name öffnet plan.md), darunter immer „zuletzt: …“, „aktiv: …“ nur bei aktiver Arbeit
 // (Daniel, 13.12.2026), dann „↳ Aufgabe“ (öffnet ihre .md).
 // Langer Text nie als Button-`label`: die Desktop-App zeichnet ein Label einzeilig und kürzt mit „…“
-// (Daniel, 14.12.2026). Deshalb Karten-Buttons (Box im Button) und `Text wrap="wrap"` in schrumpfbarer Box.
+// (Daniel, 14.12.2026). Deshalb Button nur mit Text-Kindern (eine Box im Button verweigert die Test-Engine,
+// CI 15.12.2026) und `Text wrap="wrap"`, der Button selbst in einer schrumpfbaren Box.
 function zielZeilen(ui: any, z: ZielPlan, oeffne: (pfad: string) => void) {
   const { Box, Button, Text } = ui
   const farbe = kugelFarbe(z)
@@ -39,12 +40,10 @@ function zielZeilen(ui: any, z: ZielPlan, oeffne: (pfad: string) => void) {
         </Box>
         <Box flexGrow={1} flexShrink={1}>
           <Button key={`ziel:${z.name}`} plain label={z.name} onPress={() => oeffne(z.plan)}>
-            <Box flexShrink={1}>
-              <Text wrap="wrap">
-                {` ${z.name}`}
-                <Text dimColor>{`  ${kennzahlText(z)}`}</Text>
-              </Text>
-            </Box>
+            <Text wrap="wrap">
+              {` ${z.name}`}
+              <Text dimColor>{`  ${kennzahlText(z)}`}</Text>
+            </Text>
           </Button>
         </Box>
       </Box>
@@ -52,9 +51,7 @@ function zielZeilen(ui: any, z: ZielPlan, oeffne: (pfad: string) => void) {
       {z.aktiv ? <Text color="success" wrap="wrap">{`  aktiv: ${z.aktiv.datum} ${z.aktiv.thema}`}</Text> : null}
       {a ? (
         <Button key={`aufgabe:${z.name}`} plain dimColor={!datei} label={`↳ ${a.titel}`} onPress={() => datei && oeffne(datei)}>
-          <Box flexDirection="column">
-            <Text dimColor={!datei} wrap="wrap">{`↳ ${a.titel}`}</Text>
-          </Box>
+          <Text dimColor={!datei} wrap="wrap">{`↳ ${a.titel}`}</Text>
         </Button>
       ) : null}
     </Box>

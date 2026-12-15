@@ -3647,6 +3647,10 @@
       "vorschlaege": 0,
       "grund": "nur Abrufzahlen, kein Deutschland-Bezug"
     },
+    "1085216": {
+      "am": "2026-12-15",
+      "vorschlaege": 1
+    },
     "1085223": {
       "am": "2026-12-14",
       "vorschlaege": 0,
@@ -3656,6 +3660,11 @@
       "am": "2026-12-14",
       "vorschlaege": 0,
       "grund": "japanische Anime-Ankündigung, kein deutscher Dub"
+    },
+    "1085437": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -27347,6 +27356,35 @@
       "quelle": "https://www.anime2you.de/news/1084915/mashle-staffel-3-neue-szenen/",
       "veroeffentlicht": "2026-12-14",
       "gelesenAm": "2026-12-14"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray-Komplettbox der ersten Staffel",
+        "Einzelvolumes der ersten und zweiten Staffel",
+        "Volumes der dritten Staffel »Karasuno vs. Shiratorizawa«",
+        "Volumes der vierten Staffel »TO THE TOP«",
+        "Merchandise-Artikel zum zehnjährigen Jubiläum"
+      ],
+      "titel": "Haikyu!!",
+      "zitat": "Hinter dem 15. Türchen des Adventskalenders im AKIBA PASS SHOP verbergen sich zahlreiche Angebote rund um das »Haikyu!!«-Franchise – allerdings nur am 15. Dezember 2026 bis 23:59 Uhr.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": "2026-12-15",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1085216",
+      "artikel": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
+      "quelle": "https://www.anime2you.de/news/1085216/akiba-pass-shop-haikyu-rabattaktion/",
+      "veroeffentlicht": "2026-12-15",
+      "gelesenAm": "2026-12-15"
     }
   ]
 }

@@ -1,7 +1,7 @@
 
 
 
-import { type ReactNode } from 'react'
+import { cloneElement, isValidElement, type ReactNode } from 'react'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
@@ -29,16 +29,16 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
                 {(['frei', 'abo', 'kauf', 'tv', 'unbekannt', 'sonst', 'offen'] as const).map((g) => {
                   const teil = pillen.filter((p) => gruppeVon(p) === g)
                   if (!teil.length) return null
-                  if (g === 'sonst') return <div key={g} className={`${PILLEN_REIHE} pt-2`}>{teil}</div>
+                  if (g === 'sonst') return <div key={g} className={`${pillenReihe(teil.length)} pt-2`}>{uebereinander(teil)}</div>
                   return (
                     <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)}>
-                      <div className={PILLEN_REIHE}>{teil}</div>
+                      <div className={pillenReihe(teil.length)}>{uebereinander(teil)}</div>
                     </BereichKasten>
                   )
                 })}
               </div>
             ) : (
-              <div className={`${PILLEN_REIHE} pt-2`}>{pillen}</div>
+              <div className={`${pillenReihe(pillen.length)} pt-2`}>{uebereinander(pillen)}</div>
             )}
           </div>
         </div>
@@ -149,5 +149,18 @@ export function KastenFakten({ fakten, anteil }: {
   )
 }
 
-/** Pillenreihe: 8 px zwischen den Pillen, 14 px zwischen den Zeilen (Platz für die Blase, 12 px hoch); über der ersten legt der Aufrufer Platz. */
-const PILLEN_REIHE = 'flex flex-wrap items-start gap-x-2 gap-y-3.5'
+/**
+ * Pillenreihe: 8 px zwischen den Pillen, 24 px zwischen den Zeilen. Die Blase ragt 14 px über die Pille, der Eckknopf 6 px darunter; zusammen 20 px,
+ * 14 px reichten nicht (15.12.2026: Eckknopf der oberen Pille lag auf der „✓ Deutsch“-Blase der unteren). Über der ersten legt der Aufrufer Platz.
+ */
+const PILLEN_REIHE = 'flex flex-wrap items-start gap-x-2 gap-y-6'
+/**
+ * Genau zwei Pillen (der häufigste Fall: zwei Anbieter) stehen ab 400 px nebeneinander und schrumpfen dabei gemeinsam (der Text bricht um),
+ * statt untereinander zu stehen, obwohl rechts noch Platz ist (Daniel, 15.12.2026); schmaler stehen sie untereinander.
+ */
+const ZWEI_NEBENEINANDER = 'flex flex-col items-start gap-x-2 gap-y-6 min-[400px]:flex-row min-[400px]:[&>*]:min-w-0 min-[400px]:[&>*]:shrink'
+const pillenReihe = (anzahl: number) => (anzahl === 2 ? ZWEI_NEBENEINANDER : PILLEN_REIHE)
+
+/** Frühere Pille über späterer (`ebene` absteigend): wo sich doch etwas berührt, deckt die vordere ab, nicht umgekehrt. */
+const uebereinander = (pillen: ReactNode[]): ReactNode[] =>
+  pillen.map((p, i) => (isValidElement<{ ebene?: number }>(p) ? cloneElement(p, { ebene: pillen.length - i }) : p))

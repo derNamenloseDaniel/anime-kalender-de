@@ -3623,6 +3623,16 @@
       "am": "2026-12-14",
       "vorschlaege": 1
     },
+    "1085048": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "grund": "Gesetzesvorhaben allgemein, keine Aussage zu Titel/Termin"
+    },
+    "1085151": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "grund": "Figuren-Aktion nur in Japan verfügbar"
+    },
     "1085174": {
       "am": "2026-12-14",
       "vorschlaege": 1
@@ -3636,6 +3646,11 @@
       "am": "2026-12-14",
       "vorschlaege": 0,
       "grund": "nur Abrufzahlen, kein Deutschland-Bezug"
+    },
+    "1085223": {
+      "am": "2026-12-14",
+      "vorschlaege": 0,
+      "grund": "Voting zu japanischen TV-Starts, kein Deutschland-Bezug"
     },
     "1085405": {
       "am": "2026-12-14",

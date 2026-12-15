@@ -1,14 +1,14 @@
 {
   "adn": {
     "lastOk": "2026-12-02T04:07:54.079Z",
-    "lastRun": "2026-12-14T05:27:42.074Z",
+    "lastRun": "2026-12-15T04:11:06.259Z",
     "lastCount": 0,
-    "lastError": "Kalender leer, Archiv kennt 124 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 768, vostf 234"
+    "lastError": "Kalender leer, Archiv kennt 59 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 312, vostf 87"
   },
   "anime2you": {
-    "lastOk": "2026-12-15T04:01:36.576Z",
-    "lastRun": "2026-12-15T04:01:36.576Z",
-    "lastCount": 40
+    "lastOk": "2026-12-15T04:15:06.168Z",
+    "lastRun": "2026-12-15T04:15:06.168Z",
+    "lastCount": 87
   },
   "anisearch": {
     "lastOk": "2026-12-15T04:02:07.330Z",
@@ -58,9 +58,9 @@
     "lastCount": 400
   },
   "motn-changes": {
-    "lastOk": "2026-12-14T04:13:23.444Z",
-    "lastRun": "2026-12-14T04:13:23.444Z",
-    "lastCount": 4
+    "lastOk": "2026-12-15T04:11:09.502Z",
+    "lastRun": "2026-12-15T04:11:09.502Z",
+    "lastCount": 9
   },
   "motn": {
     "lastOk": "2026-12-13T04:01:38.004Z",
@@ -104,9 +104,9 @@
     "lastCount": 1
   },
   "justwatch-audio": {
-    "lastOk": "2026-12-14T05:43:33.010Z",
-    "lastRun": "2026-12-14T05:43:33.010Z",
-    "lastCount": 1045
+    "lastOk": "2026-12-15T04:26:20.809Z",
+    "lastRun": "2026-12-15T04:26:20.809Z",
+    "lastCount": 47
   },
   "crunchyroll-offene": {
     "lastOk": "2026-12-14T05:43:51.859Z",
@@ -120,19 +120,20 @@
     "leerSeit": "2026-12-14T13:11:13.019Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-15T04:01:16.578Z",
-    "lastRun": "2026-12-15T04:01:16.578Z",
+    "lastOk": "2026-12-15T04:06:26.088Z",
+    "lastRun": "2026-12-15T04:06:26.088Z",
     "lastCount": 246
   },
   "cartoons": {
-    "lastOk": "2026-12-14T04:20:09.633Z",
-    "lastRun": "2026-12-14T04:20:09.633Z",
-    "lastCount": 19
+    "lastOk": "2026-12-15T04:17:55.609Z",
+    "lastRun": "2026-12-15T04:17:55.609Z",
+    "lastCount": 0,
+    "leerSeit": "2026-12-15T04:17:55.609Z"
   },
   "trailer": {
-    "lastOk": "2026-12-14T04:22:13.899Z",
-    "lastRun": "2026-12-14T04:22:13.899Z",
-    "lastCount": 3
+    "lastOk": "2026-12-15T04:19:37.043Z",
+    "lastRun": "2026-12-15T04:19:37.043Z",
+    "lastCount": 5
   },
   "wikidata-titel": {
     "lastOk": "2026-12-14T05:02:22.370Z",
@@ -151,13 +152,13 @@
     "lastError": "gesperrt (HTTP 403)"
   },
   "toggo": {
-    "lastOk": "2026-12-14T09:28:31.424Z",
-    "lastRun": "2026-12-14T09:28:31.424Z",
+    "lastOk": "2026-12-15T04:12:05.292Z",
+    "lastRun": "2026-12-15T04:12:05.292Z",
     "lastCount": 24
   },
   "wikipedia-folgen": {
-    "lastOk": "2026-12-14T04:16:33.405Z",
-    "lastRun": "2026-12-14T04:16:33.405Z",
+    "lastOk": "2026-12-15T04:14:23.530Z",
+    "lastRun": "2026-12-15T04:14:23.530Z",
     "lastCount": 10
   },
   "kinoheld": {
@@ -192,9 +193,9 @@
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
   "beleg-lesungen": {
-    "lastOk": "2026-12-14T04:11:55.563Z",
-    "lastRun": "2026-12-14T04:11:55.563Z",
-    "lastCount": 50
+    "lastOk": "2026-12-15T04:09:41.045Z",
+    "lastRun": "2026-12-15T04:09:41.045Z",
+    "lastCount": 60
   },
   "anisearch-dubs": {
     "lastOk": "2026-12-15T04:01:22.158Z",
@@ -212,9 +213,10 @@
     "lastCount": 18562
   },
   "cartoon-reihen": {
-    "lastOk": "2026-12-14T04:20:36.383Z",
-    "lastRun": "2026-12-14T04:20:36.383Z",
-    "lastCount": 2
+    "lastOk": "2026-12-15T04:17:59.226Z",
+    "lastRun": "2026-12-15T04:17:59.226Z",
+    "lastCount": 0,
+    "leerSeit": "2026-12-15T04:17:59.226Z"
   },
   "tmdb-poster": {
     "lastOk": "2026-12-14T05:13:25.071Z",
@@ -247,8 +249,8 @@
     "lastCount": 14955
   },
   "wikipedia-sprecher": {
-    "lastOk": "2026-12-14T04:16:34.480Z",
-    "lastRun": "2026-12-14T04:16:34.480Z",
+    "lastOk": "2026-12-15T04:14:24.214Z",
+    "lastRun": "2026-12-15T04:14:24.214Z",
     "lastCount": 67
   }
 }

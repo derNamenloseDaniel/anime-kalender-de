@@ -43,5 +43,5 @@ export async function meldung() {
   let st = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : null
   if (!st || Date.now() - st.zeit > TAG_MS || lokalGeaendert(st)) st = await pruefen()
   if (!st.faellig.length) return ''
-  return `[Update fällig: ${st.faellig.join('; ')} — Installer laden und prüfen, einspielen-als-admin.cmd anpassen, E-Zeile für Daniel (UAC); Weg: Memory feedback-updates-selbst-einspielen]`
+  return `[Update fällig: ${st.faellig.join('; ')} — selbst anstoßen: schtasks //run //tn Claude-Updates (Dauerfreigabe E166), dann C:/ProgramData/claude-updates/letzter-lauf.log lesen; keine E-Zeile; liefert winget die Version noch nicht, später erneut; Weg: Memory feedback-updates-selbst-einspielen]`
 }

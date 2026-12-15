@@ -65,6 +65,9 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
   const titel = data.titleById.get(e.titelId)
   const name = titel ? anzeigeName(titel) : e.tage[0]!.name
   const cover = titel?.coverImage
+  /* Die Marke nennt die Anzahl offener Stream-Folgen; Film, Kino, Fernsehen und Handel haben keine Zahl. */
+  const anzahl = alleFilm(e) ? undefined : e.anzahl
+  const mitMarke = anzahl !== undefined
   return (
     <li
       data-tag={tag}
@@ -84,8 +87,8 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
         )}
         <span className="flex min-w-0 flex-col gap-1.5">
           <b className="line-clamp-2 text-sm leading-snug" {...kuerzungsHinweis(name)}>{name}</b>
-          {e.anzahl !== undefined && !alleFilm(e) && <VerpasstMarke anzahl={e.anzahl} gesamt={titel?.episodes} erschienen={e.allesGesehen} />}
-          <span className={e.anzahl !== undefined && !alleFilm(e) ? "whitespace-nowrap text-[11px] text-ak-text" : "text-xs text-ak-text"}>{wasUndWann(e, jahr, t)}</span>
+          {anzahl !== undefined && <VerpasstMarke anzahl={anzahl} gesamt={titel?.episodes} erschienen={e.allesGesehen} />}
+          <span className={mitMarke ? 'whitespace-nowrap text-[11px] text-ak-text' : 'text-xs text-ak-text'}>{wasUndWann(e, jahr, t)}</span>
           <span className="flex flex-wrap gap-1 text-xs">
             {e.wo.map((w) => (
               <span key={w} className="rounded-md border border-ak-rand px-1.5">{w}</span>

@@ -18,7 +18,7 @@ export const NEEDS_SCOPE = ['scope']
 export const IF_AUSSEHEN = `\${{ ${KEIN_NUR_MOD} && needs.scope.outputs.aussehen != '0' && ${NICHT_DATEN} }}`
 
 /** Die Claude-Code-Version der Mod-Tests (tools/mod-tests.test.mjs, `CLI`); ein Test hält beide gleich. */
-export const CLI_VERSION = '@anthropic-ai/claude-code@2.1.321'
+export const CLI_VERSION = '@anthropic-ai/claude-code@2.1.347'
 
 export const SOLL_SCOPE = {
   name: SCOPE_NAME,

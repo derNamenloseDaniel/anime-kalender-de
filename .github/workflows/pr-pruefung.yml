@@ -72,7 +72,7 @@ jobs:
       - name: Mod-Tests (claude plugin test)
         run: node tools/mod-tests.test.mjs
       - name: Mod-Prüfung (claude plugin validate)
-        run: npx --yes @anthropic-ai/claude-code@2.1.321 plugin validate .claude/mods/arbeitsliste
+        run: npx --yes @anthropic-ai/claude-code@2.1.347 plugin validate .claude/mods/arbeitsliste
       # Leser der Mod außerhalb von ihr: Rangfolge-Test (importiert stand-kennzeichen), Autorfeld der plugin.json, Mutationsanker auf Mod-Dateien,
       # Skill-Markdown, Umfangsgrenzen.
       - name: Prüfungen, die Mod und Skill-Texte lesen

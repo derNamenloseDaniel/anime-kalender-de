@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PFLICHT_WORKFLOW } from './browser-weiche.mjs'
 
-const CLI = '@anthropic-ai/claude-code@2.1.321'
+const CLI = '@anthropic-ai/claude-code@2.1.347'
 const FRIST_MS = 240_000
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 

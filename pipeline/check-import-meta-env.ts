@@ -39,6 +39,8 @@ const abgerufen: string[] = []
 g.__APP_VERSION__ = 'test-stand'
 g.document = { addEventListener: () => undefined, hidden: false }
 fenster.addEventListener = () => undefined
+fenster.setTimeout = () => 1 // Takt-Timer der Erkennung
+fenster.clearTimeout = () => undefined
 g.fetch = (url: string) => {
   abgerufen.push(url)
   return Promise.resolve({ ok: false })

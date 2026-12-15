@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-15T19:01:42.421Z",
+  "scrapedAt": "2026-12-15T23:01:55.145Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 9,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 9,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
-    "Sprachhinweis älter als 45 Tage": 6
+    "Sprachhinweis älter als 45 Tage": 7
   },
   "proposals": [
     {
@@ -18,13 +18,9 @@
       "platforms": [
         "disc"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-15",
-          "context": "lreiche Angebote rund um das »Haikyu!!«-Franchise – allerdings nur am 15. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 33 Produkte zu S"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -5075,19 +5071,6 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Drei weitere Anime-Serien ab sofort auf Deutsch bei Crunchyroll",
-      "articleUrl": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/",
-      "publishedAt": "2026-10-31",
-      "category": "streaming",
-      "platforms": [
-        "crunchyroll"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

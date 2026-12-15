@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-15",
+  "stand": "2026-12-16",
   "eintraege": [
     {
       "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
@@ -532,6 +532,20 @@
       "anbieter": "unbekannt",
       "start": "2027-01-14",
       "seit": "2026-12-15"
+    },
+    {
+      "titel": "Bitte zieh dich an, Takamine!",
+      "id": 179965,
+      "anbieter": "disc",
+      "start": "2027-01-15",
+      "seit": "2026-12-16"
+    },
+    {
+      "titel": "Mobile Suit Gundam Seed Freedom Zero",
+      "id": 183692,
+      "anbieter": "unbekannt",
+      "start": "2027-01-15",
+      "seit": "2026-12-16"
     }
   ],
   "abgeloest": [
@@ -547,13 +561,6 @@
       "id": 219986,
       "anbieter": "unbekannt",
       "start": "2026-11-22",
-      "seit": "2026-11-18"
-    },
-    {
-      "titel": "Bitte zieh dich an, Takamine!",
-      "id": 179965,
-      "anbieter": "disc",
-      "start": "2026-12-18",
       "seit": "2026-11-18"
     },
     {

@@ -1,8 +1,8 @@
-# Belege ohne Fundstelle (46)
+# Belege ohne Fundstelle (45)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
-- https://www.anime2you.de/news/1044447/miss-kobayashis-dragon-maid-steelbook-edition/ (gelesen 2026-12-08) — Kobayashi-san Chi no Maidragon S (107717)
+- https://www.anime2you.de/news/1044447/miss-kobayashis-dragon-maid-steelbook-edition/ (gelesen 2026-12-15) — Kobayashi-san Chi no Maidragon S (107717)
 - https://www.anisearch.de/article/185053,gods-games-we-play-gesamtausgabe-blu-ray (gelesen 2026-11-07) — Kami wa Game ni Ueteiru. (144176)
 - https://www.anisearch.de/article/201864,sakamoto-days-vol-3-4-limited-steelcase-edition-blu-ray (gelesen 2026-12-08) — Sakamoto Days: Teil 2 – Vol. 3 (184237)
 - https://www.anisearch.de/article/201866,sakamoto-days-vol-4-4-limited-steelcase-edition-blu-ray (gelesen 2026-12-08) — Sakamoto Days: Teil 2 – Vol. 4 (184237)
@@ -16,7 +16,6 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://de.wikipedia.org/wiki/Dragon_Ball/Episodenliste (gelesen 2026-12-13) — Dragon Ball (223)
 - https://www.kinoheld.de/film/your-name-gestern-heute-und-fuer-immer (gelesen 2026-11-02) — Your Name. Gestern, heute und für immer (21519)
 - https://press.disneyplus.com/news/next-on-disney-plus-october-2026 (gelesen 2026-12-08) — Tokyo Revengers: War of the Three Titans Arc (178083)
-- https://www.joyn.de/serien/welcome-to-demon-school-iruma-kun (gelesen 2026-12-06) — Welcome to Demon School! Iruma-kun: Staffel 4 (184492)
 - https://www.anime2you.de/news/1054490/netflix-demon-slayer-infinity-castle-und-mehr/ (gelesen 2026-12-13) — Beelzebub (9513)
 - https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/ (gelesen 2026-12-13) — Bishoujo Senshi Sailor Moon SuperS (1239), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon: Sailor Stars (996)
 - https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/ (gelesen 2026-12-14) — Die Königin der tausend Jahre – Komplettbox (1548)
@@ -37,9 +36,9 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://de.wikipedia.org/wiki/My_Hero_Academia/Episodenliste (gelesen 2026-12-13) — My Hero Academia Staffel 6 (139630)
 - https://news.animationdigitalnetwork.com/de/2026/11/16/witch-watch-staffel-2-ausstrahlung-in-2027-manga-beendet/ (gelesen 2026-11-17) — Witch Watch (180367)
 - https://www.anime2you.de/news/1062132/disc-neuheiten-november-2026/ (gelesen 2026-11-29) — Master Detective Ron Kamonohashi – Staffel 2 – Vol. 2 (172355)
-- https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/ (gelesen 2026-12-08) — JoJo's Bizarre Adventure: Steel Ball Run – 2nd & 3rd STAGE (210482), Ranma 1/2 (2024) 3rd Season (209872)
-- https://de.wikipedia.org/wiki/The_Mighty_Nein (gelesen 2026-11-26) — The Mighty Nein (-219080)
-- https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/ (gelesen 2026-12-08) — Yasei no Last Boss ga Arawareta! 2nd Season (204389)
+- https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/ (gelesen 2026-12-15) — JoJo's Bizarre Adventure: Steel Ball Run – 2nd & 3rd STAGE (210482), Ranma 1/2 (2024) 3rd Season (209872)
+- https://de.wikipedia.org/wiki/The_Mighty_Nein (gelesen 2026-12-15) — The Mighty Nein (-219080)
+- https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/ (gelesen 2026-12-15) — Yasei no Last Boss ga Arawareta! 2nd Season (204389)
 - https://www.anisearch.de/article/156743,to-love-ru-darkness-2nd-komplettset (gelesen 2026-11-28) — To LOVE-Ru Darkness 2nd Specials (21852)
 - https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/ (gelesen 2026-12-09) — Die Königin der tausend Jahre – Komplettbox (1548)
 - https://de.wikipedia.org/wiki/Shaolin_Wuzang (gelesen 2026-11-30) — Zhong Hua Xiao Zi (102501)

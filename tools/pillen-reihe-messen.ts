@@ -44,9 +44,11 @@ const BREITEN = [
 ]
 
 const css = readdirSync('dist/assets').filter((f) => f.endsWith('.css')).map((f) => readFileSync(`dist/assets/${f}`, 'utf8')).join('\n')
-const pillen: ReactNode[] = FAELLE.map(({ name, unten, farbe }) =>
+/* Die erste Pille mit Hinweistext (Tooltip-Hülle um den Link, wie an den echten Pillen), die zweite ohne. */
+const pillen: ReactNode[] = FAELLE.map(({ name, unten, farbe }, i) =>
   createElement(Pille, {
     key: name,
+    titel: i === 0 ? 'Hinweis' : undefined,
     name,
     farbe,
     url: 'https://x',
@@ -59,7 +61,7 @@ const ANZAHLEN = [2, 3]
 const htmlFuer = (n: number) => renderToStaticMarkup(createElement(KastenPillen, { pillen: pillen.slice(0, n), mitBereichen: true, gruppeVon: () => 'abo' as const, kostenlosKopf: undefined, T: (k: string) => k.replace('bereich.', '') }))
 
 /** Misst alle Pillen im Bereich; liefert Maße und je Verletzung eine Zeile. */
-function messen(): { fehler: string[]; zeilen: number; maße: string } {
+function messen(anzahl: number): { fehler: string[]; zeilen: number; maße: string } {
   const schneidet = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
   const huellen = [...document.querySelectorAll('a[target=_blank]')].map((a) => a.parentElement!.matches('div') && a.parentElement!.classList.contains('relative') ? a.parentElement! : a.closest('div.relative')!) as HTMLElement[]
   const teile = huellen.map((h) => {
@@ -93,6 +95,11 @@ function messen(): { fehler: string[]; zeilen: number; maße: string } {
     if (!mitte || !t.knopf.contains(mitte)) fehler.push(`„${t.name}“: Knopfmitte trifft ${mitte?.tagName ?? 'nichts'}`)
   }
   const zeilen = new Set(teile.map((t) => Math.round(t.pille.top))).size
+  /* Zwei Pillen stehen ab 360 px in einer Zeile (die Nebeneinander-Regel `ZWEI_NEBENEINANDER`) und sind dort gleich hoch. */
+  if (anzahl === 2 && innerWidth >= 360) {
+    if (zeilen !== 1) fehler.push(`2 Pillen stehen in ${zeilen} Zeilen statt in einer`)
+    else if (Math.abs(teile[0]!.pille.height - teile[1]!.pille.height) > 1) fehler.push(`Pillen einer Reihe ungleich hoch (${Math.round(teile[0]!.pille.height)} und ${Math.round(teile[1]!.pille.height)} px)`)
+  }
   return { fehler, zeilen, maße: teile.map((t) => `${Math.round(t.pille.width)}×${Math.round(t.pille.height)}`).join(' | ') }
 }
 
@@ -106,7 +113,7 @@ try {
       await seite.route('**/*', (r) => r.abort())
       await seite.setContent(`<!doctype html><html class="${thema === 'dunkel' ? 'dark' : ''}"><head><style>${css}</style></head><body><div style="width:${bereich}px;margin:16px">${html}</div></body></html>`)
       await seite.evaluate('globalThis.__name = (f) => f')
-      const r = await seite.evaluate(messen)
+      const r = await seite.evaluate(messen, n)
       for (const f of r.fehler) { verletzt++; console.error(`  ✖ ${thema} ${breite}px, ${n} Pillen: ${f}`) }
       console.log(`  ${r.fehler.length ? '✖' : '✓'} ${thema} ${breite}px: ${n} Pillen in ${r.zeilen} Zeile(n), ${r.maße}, ${r.fehler.length} Überlappung/Verstöße`)
       if (process.env.PILLE_BILD) await seite.screenshot({ path: `${process.env.PILLE_BILD}-${n}-${thema}-${breite}.png`, fullPage: true })

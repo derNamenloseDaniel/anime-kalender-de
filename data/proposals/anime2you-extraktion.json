@@ -3577,6 +3577,11 @@
       "am": "2026-12-13",
       "vorschlaege": 1
     },
+    "1084780": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "grund": "kein Deutschland-Bezug"
+    },
     "1084782": {
       "am": "2026-12-13",
       "vorschlaege": 0,
@@ -3692,6 +3697,16 @@
       "am": "2026-12-15",
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin, kein Simulcast"
+    },
+    "1085641": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1085739": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1085870": {
       "am": "2026-12-15",

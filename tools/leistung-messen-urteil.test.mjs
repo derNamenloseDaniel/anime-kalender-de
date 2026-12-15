@@ -136,6 +136,13 @@ function leistungVerdrahtet(q) {
   q = ohneKommentare(q)
   return /import \{ messeLeistung \} from '\.\/leistung-messen-urteil\.mjs'/.test(q) && /= messeLeistung\(\(\) => lesen\(/.test(q) && !q.includes('ersterGelungener')
 }
+/** leistung-messen.test.mjs: „nicht messbar“ lockert genau zwei Zusicherungen (lange Tasks, Verhältnis) und warnt; nichts sonst (Prüfer-Befund 1, PR 6923). */
+function nichtMessbarVerdrahtet(q) {
+  q = ohneKommentare(q)
+  return /if \(gemessen\.nichtMessbar\) console\.log\(`::warning::/.test(q)
+    && /assert\.ok\(gemessen\.nichtMessbar \|\| \(anzahl >= 1 && max >= 25 && summe >= max\), /.test(q)
+    && /assert\.ok\(gemessen\.gelungen \|\| gemessen\.nichtMessbar, /.test(q)
+}
 /** ladezeiten-messen.test.mjs: beide Wiederholungen mit nurDieseLangsam (Code 1 und 0), die Zusicherungen über langsameNamen. */
 function ladezeitenVerdrahtet(q) {
   q = ohneKommentare(q)
@@ -149,6 +156,12 @@ const LADEZEITEN = lies('ladezeiten-messen.test.mjs')
 assert.equal(leistungVerdrahtet(LEISTUNG), true, 'leistung-messen.test.mjs ruft messeLeistung')
 assert.equal(ladezeitenVerdrahtet(LADEZEITEN), true, 'ladezeiten-messen.test.mjs nutzt nurDieseLangsam/langsameNamen')
 // Negativfälle: der Wächter wird rot, wenn die Verdrahtung fehlt.
+assert.equal(nichtMessbarVerdrahtet(LEISTUNG), true, 'leistung-messen.test.mjs lockert nur über nichtMessbar und warnt')
+assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('gemessen.nichtMessbar || (anzahl', 'true || (anzahl')), false, 'Tasks-Zusicherung immer gelockert')
+assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('gemessen.nichtMessbar || (anzahl', '(anzahl')), false, 'Tasks-Lockerung fehlt')
+assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('gemessen.gelungen || gemessen.nichtMessbar,', 'gemessen.gelungen || true,')), false, 'Verhältnis immer gelockert')
+assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('gemessen.gelungen || gemessen.nichtMessbar,', 'gemessen.gelungen,')), false, 'Verhältnis-Lockerung fehlt')
+assert.equal(nichtMessbarVerdrahtet(LEISTUNG.replace('if (gemessen.nichtMessbar) console.log', 'if (false) console.log')), false, 'Warnzeile abgeschaltet')
 assert.equal(leistungVerdrahtet(LEISTUNG.replace('messeLeistung(() => lesen(', 'ersterGelungener(() => lesen(')), false, 'Aufruf ohne messeLeistung')
 assert.equal(leistungVerdrahtet(LEISTUNG.replace("import { messeLeistung } from", "import { laufGelungen } from")), false, 'Import fehlt')
 assert.equal(ladezeitenVerdrahtet(LADEZEITEN.replace('nurDieseLangsam(l, tabelle(l.stdout), 1,', 'nurDieseLangsam(l, tabelle(l.stdout), 0,')), false, 'Code 1 -> 0')

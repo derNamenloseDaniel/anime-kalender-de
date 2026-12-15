@@ -26,7 +26,7 @@ export function NeueVersionHinweis() {
         <button
           type="button"
           onClick={() => void neuLadenAufWunsch()}
-          className="pointer-events-auto inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-ak-neu-rand bg-ak-neu px-4 text-sm font-semibold text-ak-auf-neu shadow-lg transition hover:brightness-95"
+          className="pointer-events-auto inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-ak-neu-rand bg-ak-neu px-4 text-sm font-semibold text-ak-auf-neu shadow-lg hover:underline"
         >
           <NeuLadenZeichen />
           {t('kopf.neueVersion')}

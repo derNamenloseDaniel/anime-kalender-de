@@ -1,0 +1,5 @@
+kategorie: feature
+text: Infamomo-Kurzfilm auf Deutsch bei YouTube
+untertitel: Die unerzählte Geschichte von Infamomo
+wartetAuf: "Bestandsbau nach dem Handbeleg in data/dub-confirmed.yaml (N-398, 15.12.2026): Der YouTube-Weg stand seit dem 11.12.2026 in data/watch-links.yaml, fiel im Bau aber heraus, weil YouTube-Wege ohne `dub: true` entfallen. Probe: public/data/titles.json, Titel 10019036, trägt unter streams die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc. Ändert sich nach dem Bau nichts, wird der Eintrag gelöscht."
+seit: '2026-12-15'

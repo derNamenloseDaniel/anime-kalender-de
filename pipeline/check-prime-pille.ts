@@ -36,6 +36,12 @@ pruefe('Reihenfolge und Schreibweise egal', kanalDesEintrags({ stream: ['crunchy
 pruefe('Prime allein: kein Kanal', kanalDesEintrags({ stream: ['Prime Video'] }) === undefined)
 pruefe('Prime + ADN: kein Crunchyroll-Kanal', kanalDesEintrags({ stream: ['Prime Video', 'ADN'] }) === undefined)
 pruefe('Crunchyroll allein: kein Kanal', kanalDesEintrags({ stream: ['Crunchyroll'] }) === undefined)
+/* N-396: Klammerzusatz am Ende gehört nicht zum Anbieternamen (wie `sammelAnbieter`). */
+pruefe('Prime mit Klammer + Crunchyroll: Crunchyroll-Kanal', kanalDesEintrags({ stream: ['Prime Video (ab 6 Uhr)', 'Crunchyroll'] }) === 'Crunchyroll')
+pruefe('Prime + Crunchyroll mit Klammer: Crunchyroll-Kanal', kanalDesEintrags({ stream: ['Prime Video', 'crunchyroll (ab 18 Uhr)'] }) === 'Crunchyroll')
+pruefe('Prime mit Klammer allein: kein Kanal', kanalDesEintrags({ stream: ['Prime Video (ab 6 Uhr)'] }) === undefined)
+pruefe('Prime mit Klammer + ADN: kein Kanal', kanalDesEintrags({ stream: ['Prime Video (ab 6 Uhr)', 'ADN (ab 6 Uhr)'] }) === undefined)
+pruefe('Prime Channel XY + Crunchyroll: kein Kanal (kein unscharfer Treffer)', kanalDesEintrags({ stream: ['Prime Video Channel XY', 'Crunchyroll'] }) === undefined)
 
 const gelesen = leseSammelartikel(zeilen('Prime Video, Crunchyroll'), '2026-10-04')
 const vorschlaege = vorschlaegeAusSammelartikel(artikel, gelesen)

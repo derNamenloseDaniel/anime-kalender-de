@@ -139,10 +139,17 @@ test('Leiste: die Zeile eines fremden Moduls entfällt, nur die eigene bleibt', 
   on('ui.render', { component: 'AbovePrompt' }, () => ({ type: 'Box', props: {}, children: [{ type: 'Text', props: {}, children: ['fremd'] }] }) as never)
   await $.session.start({ cwd: 'C:/x', surface: 'terminal', isInteractive: true })
   const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  // Der Host (CLI 2.1.347) setzt die Teile mehrerer Module als Geschwister unter eine Spalte, jeder Teil trägt sein Modul
+  // (`part.plugin`). Die Mod kann die Zeile eines fremden Moduls nicht mehr verdrängen; geprüft wird, was sie verantwortet:
+  // ihre Zeile bleibt ein eigener Teil, enthält nichts Fremdes und beginnt mit dem Arbeitsliste-Knopf.
+  const baum = (await band.drawn()) as { children: { part?: { plugin: string } }[] }
+  const eigene = baum.children.filter(t => t.part?.plugin === 'arbeitsliste')
+  expect(eigene).toHaveLength(1)
   const reihe = { s: '' }
-  zeilen(await band.drawn(), [], reihe)
+  zeilen(eigene[0], [], reihe)
   expect(reihe.s).not.toContain('fremd')
   expect(reihe.s.startsWith('Arbeitsliste ')).toBe(true)
+  expect(baum.children.filter(t => t.part?.plugin === 'test')).toHaveLength(1)
   await band.unmount()
 })
 

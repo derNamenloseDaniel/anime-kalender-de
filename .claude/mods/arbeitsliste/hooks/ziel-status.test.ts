@@ -68,6 +68,29 @@ test('Schnell live (Live5): wartende Zeile zählt nicht, alter offener PR nicht;
   expect(zielZustand('4-schnell-live', k)).toEqual({ zuletzt: null, aktiv: null, status: 'rot' })
 })
 
+// Grenzfälle der Code-Bewegung (Auflage aus der Prüfung von PR 6934). Ziel 4 hat nur eine wartende Zeile: ohne PR-Bewegung rot.
+const live5 = (...prs: ZielPr[]) => zielZustand('4-schnell-live', { ...k, prs })
+
+test('Grenze: PR-Bewegung genau 24 h her zählt nicht mehr (strikt jünger als 24 h), 24 h minus 1 min noch', () => {
+  const offen = (minuten: number): ZielPr => ({ ...pr(1, 'x', 'ziel-schnell-live', 'OPEN', 0), geaendert: new Date(JETZT - minuten * 60_000).toISOString() })
+  expect(live5(offen(24 * 60)).status).toBe('rot')
+  expect(live5(offen(24 * 60)).aktiv).toBeNull()
+  expect(live5(offen(24 * 60 - 1)).status).toBe('aktiv')
+  // dieselbe Grenze beim Merge
+  expect(live5(pr(2, 'x', 'ziel-schnell-live', 'MERGED', 24)).status).toBe('rot')
+  expect(live5(pr(2, 'x', 'ziel-schnell-live', 'MERGED', 23.98)).status).toBe('aktiv')
+})
+
+test('PR ohne Änderungsdatum (geaendert: null): keine Bewegung, kein aktiv, kein Absturz', () => {
+  const z = live5({ ...pr(1, 'x', 'ziel-schnell-live', 'OPEN', 1), geaendert: null })
+  expect(z).toEqual({ zuletzt: null, aktiv: null, status: 'rot' })
+})
+
+test('geschlossener, nicht gemergter PR mit frischem Datum ist keine Code-Bewegung; zuletzt bleibt leer', () => {
+  const zu: ZielPr = { ...pr(1, 'x', 'ziel-schnell-live', 'OPEN', 1), zustand: 'CLOSED' }
+  expect(live5(zu)).toEqual({ zuletzt: null, aktiv: null, status: 'rot' })
+})
+
 test('ohne PR-Daten (Hook lief nie oder zu alt): nur grau, auch mit frischer Zeile; unbekannter Ordner grau', () => {
   expect(zielZustand('2-autonomie', { ...k, prs: null, jetzt: JETZT + 48 * STUNDE }).status).toBe('grau')
   expect(zielZustand('1-volle-daten', { ...k, prs: null }).status).toBe('grau')

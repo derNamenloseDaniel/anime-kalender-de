@@ -43,7 +43,7 @@ const erste = (z: ZielPlan, status: ZielAufgabe['status']) => z.aufgaben.find(a 
 // Knopf unter dem Ziel: erste aktive, sonst erste baldige, sonst erste geplante Aufgabe.
 export const naechsteAufgabe = (z: ZielPlan): ZielAufgabe | null => erste(z, 'aktiv') ?? erste(z, 'bald') ?? erste(z, 'geplant') ?? null
 
-// Kugel nach Status (ziel-status.ts): grün aktiv, gelb geplant, rot über 24 h nichts, grau unbekannt (null = dimColor).
+// Kugel nach Status (ziel-status.ts): grün Code in 24 h bewegt, gelb nur frische Zeile ohne Code-Bewegung, rot weder noch, grau PR-Daten fehlen (null = dimColor).
 const FARBE = { aktiv: 'success', geplant: 'warning', rot: 'error', grau: null } as const
 export const kugelFarbe = (z: ZielPlan): 'success' | 'warning' | 'error' | null => FARBE[z.status]
 

@@ -784251,7 +784251,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-15T04:01:32.111Z"
+    "fetchedAt": "2026-12-15T06:01:07.960Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -851728,7 +851728,7 @@
         "There’s No Freaking Way I’ll Be Your Lover! Unless… (Folge 13-17)"
       ]
     },
-    "fetchedAt": "2026-12-15T04:01:39.393Z"
+    "fetchedAt": "2026-12-15T06:01:15.096Z"
   },
   "199150": {
     "anisearchId": 20902,
@@ -882729,5 +882729,36 @@
       ]
     },
     "fetchedAt": "2026-12-13T06:02:39.536Z"
+  },
+  "221027": {
+    "anisearchId": 22162,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Haru no Arashi to Monster",
+          "titleNative": "春の嵐とモンスター",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "format": "TV-Serie",
+      "studios": [
+        "Seven Arcs Co.,Ltd."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "Harumon Anime",
+          "url": "https://harumon-anime.com/"
+        }
+      ],
+      "synonyms": [
+        "Spring Storm and Monster",
+        "Frühlingssturm und Monster"
+      ]
+    },
+    "fetchedAt": "2026-12-15T06:01:43.629Z"
   }
 }

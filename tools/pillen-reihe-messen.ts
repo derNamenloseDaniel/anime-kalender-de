@@ -38,6 +38,7 @@ const FAELLE: { name: string; unten: string; farbe: string }[] = [
 /** Seitenbreite → Breite des Pillenbereichs (Handy: Seite minus 2 × 16 px; Desktop: Panel `max-w-lg` minus 2 × 16 px Rand). */
 const BREITEN = [
   { seite: 360, bereich: 328 },
+  { seite: 393, bereich: 361 },
   { seite: 405, bereich: 373 },
   { seite: 412, bereich: 380 },
   { seite: 1280, bereich: 480 },

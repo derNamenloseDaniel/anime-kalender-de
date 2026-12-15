@@ -12,15 +12,15 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { PLATFORMS, RELEASE_TYPES, type Release, type Title } from '../shared/types.ts'
-import { expandEvents, releaseStatus } from '../shared/logic.ts'
+import type { Release, Title } from '../shared/types.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT, log, readJson, warn } from './lib/util.ts'
-import { zeichneKarte, type KartenDaten } from './lib/og-karte.ts'
+import { zeichneKarte } from './lib/og-karte.ts'
+import { kartenDaten } from './lib/og-karten-daten.ts'
+import { KENNUNG_DATEI, bildMussNeu, liesKennungen, ogKennung, schreibKennungen } from './lib/og-kennung.ts'
 import { zeichneStandard } from './lib/og-standard-bild.ts'
 import { OG_FASSUNG } from './lib/og-fassung.ts'
-import { terminKopf } from './lib/og-termin.ts'
 import { SCHAETZ_DATEI, liesSchaetzListe, neuWegenSchaetzung, nurVorhandene, schreibSchaetzListe } from './lib/og-schaetz.ts'
 import { mussNeuZeichnen, standardKarte, standardKennung } from './lib/og-standard.ts'
 import { baueTagesbild } from './lib/og-tag.ts'
@@ -92,31 +92,21 @@ async function main(): Promise<void> {
   let written = 0
   const schaetzDatei = resolve(OUT_DIR, SCHAETZ_DATEI)
   const mitSchaetzung = liesSchaetzListe(existsSync(schaetzDatei) ? readFileSync(schaetzDatei, 'utf8') : undefined)
+  const kennungsDatei = resolve(OUT_DIR, KENNUNG_DATEI)
+  const kennungen = liesKennungen(existsSync(kennungsDatei) ? readFileSync(kennungsDatei, 'utf8') : undefined)
   for (const release of releases) {
     const file = resolve(OUT_DIR, `${release.slug}.jpg`)
-    const events = expandEvents(release)
-    const kopf = terminKopf(release, events, today) ?? { datum: '', folge: '', fakt: '' }
-    const schonGezeichnet = existsSync(file) && !neuWegenSchaetzung(kopf.fakt, release.slug, mitSchaetzung)
+    const karte = kartenDaten(release, today)
+    const kennung = ogKennung(karte)
+    const neuWegenKennung = bildMussNeu(existsSync(file), kennungen.get(release.slug), kennung, false)
+    const schonGezeichnet = !neuWegenKennung && !neuWegenSchaetzung(karte.fakt, release.slug, mitSchaetzung)
     if (NUR ? !NUR.has(release.slug) : !FORCE && schonGezeichnet) continue
 
     const title = titleById.get(release.titleId)
-    const type = RELEASE_TYPES[release.releaseType]
-    const status = releaseStatus(release, today)
-
-    const badges: KartenDaten['badges'] = [
-      { text: PLATFORMS[release.platform].name, color: PLATFORMS[release.platform].color },
-      { text: type.short, color: type.color },
-    ]
-    if (release.fsk !== undefined) badges.push({ text: `FSK ${release.fsk}`, color: '#e2e8f0' })
-    if (status === 'airing') badges.push({ text: 'Läuft', color: '#ff5a36', akzent: true })
-
-    await zeichneKarte(
-      { title: release.name, ...kopf, badges },
-      await loadCover(title?.coverImage),
-      file,
-    )
+    await zeichneKarte(karte, await loadCover(title?.coverImage), file)
     written++
-    if (kopf.fakt.includes('≈')) mitSchaetzung.add(release.slug)
+    kennungen.set(release.slug, kennung)
+    if (karte.fakt.includes('≈')) mitSchaetzung.add(release.slug)
     else mitSchaetzung.delete(release.slug)
   }
 
@@ -127,6 +117,8 @@ async function main(): Promise<void> {
 
   log(`${written} Vorschaubilder erzeugt, ${releases.length} Releases insgesamt`)
   if (!NUR) writeFileSync(schaetzDatei, schreibSchaetzListe(nurVorhandene(mitSchaetzung, new Set(releases.map((r) => r.slug)))))
+  const vorhanden = new Set(releases.map((r) => r.slug))
+  writeFileSync(kennungsDatei, schreibKennungen(new Map([...kennungen].filter(([slug]) => vorhanden.has(slug)))))
   if (!NUR) writeFileSync(FASSUNG_DATEI, `${FASSUNG}\n`)
 }
 

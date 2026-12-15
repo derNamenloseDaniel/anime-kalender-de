@@ -1,6 +1,6 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-14. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-15. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
@@ -29,7 +29,6 @@ Stand: 2026-12-14. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-15 | rtlplus | ✅ zugesagt | [RTL+ nimmt drei beliebte Anime-Klassiker in sein Programm auf](https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/) |
 | 2026-12-19 | ? | – unklar | [ProSieben MAXX streicht bald fünf Anime-Sendeplätze](https://www.anime2you.de/news/1083452/prosieben-maxx-streicht-fuenf-anime-sendeplaetze/) |
 | 2026-12-19 | netflix | ✅ zugesagt | [Netflix entfernt zwei Anime-Serien aus seinem Katalog](https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/) |
-| 2026-12-20 | netflix | – unklar | [Streaming-Guide: Elf Neuzugänge bei Netflix und Co. in KW 51/2026](https://www.anime2you.de/news/1084799/streaming-guide-51-2026/) |
 | 2026-12-20 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 51/2026](https://www.anime2you.de/news/1084925/tv-guide-51-2026/) |
 | 2026-12-24 | netflix | – unklar | [Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer](https://www.anime2you.de/news/1083496/grotesqqque-erscheint-auf-netflix/) |
 | 2026-12-24 | ? | – unklar | [RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026](https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/) |
@@ -48,61 +47,62 @@ Stand: 2026-12-14. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | crunchyroll | ❌ nur Originalton | [Crunchyroll kündigt zwei neue Simulcasts für Winter 2027 an](https://www.anime2you.de/news/1073585/crunchyroll-spice-and-wolf-und-mehr/) |
 | 2027-01 (Monat) | ? | – unklar | [Start des Action-Anime »Tsugumi Project« + Visual](https://www.anime2you.de/news/1070626/start-von-tsugumi-project/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt zweite »Medaka Kuroiwa«-Staffel im Simulcast](https://www.anime2you.de/news/1070341/medaka-kuroiwa-staffel-2-crunchyroll/) |
+| 2027-01 (Monat) | netflix | ❌ nur Originalton | [Netflix zeigt Slice-of-Life-Anime »Hirayasumi« im Simulcast + Teaser](https://www.anime2you.de/news/1069203/netflix-zeigt-hirayasumi-im-simulcast/) |
 
 … und 65 weitere.
 
-Dazu 62 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 63 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 12.0 Tage her | 0 |
-| adn-catalog | 7.0 Tage her | 116 |
+| adn | 13.0 Tage her | 0 |
+| adn-catalog | 0.9 Tage her | 123 |
 | adn-news | 0.1 Tage her | 62 |
-| anilist-voices | 7.0 Tage her | 0 |
-| anime-offline-database | 7.0 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 88 |
-| anisearch | 0.0 Tage her | 5 |
-| anisearch-cover-eigen | 39.6 Tage her | 138 |
-| anisearch-dubs | 0.0 Tage her | 11986 |
-| anisearch-eintraege | 7.0 Tage her | 400 |
-| anisearch-folgen | 7.0 Tage her | 1827 |
-| anisearch-slugs | 7.0 Tage her | 14933 |
-| anisearch-zuordnung | 0.0 Tage her | 18560 |
-| ann-voices | 7.0 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 50 |
-| cartoon-folgen | 7.0 Tage her | 368 |
-| cartoon-reihen | 0.0 Tage her | 2 |
-| cartoons | 0.0 Tage her | 19 |
-| cinestar | 0.0 Tage her | 0 |
-| cr-einzelwerke | 30.5 Tage her | 1 |
-| cr-filmbloecke | 30.5 Tage her | 1 |
-| crunchyroll-dub | 0.6 Tage her | 1165 |
+| anilist-voices | 1.0 Tage her | 0 |
+| anime-offline-database | 1.0 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 87 |
+| anisearch | 0.9 Tage her | 5 |
+| anisearch-cover-eigen | 40.6 Tage her | 138 |
+| anisearch-dubs | 1.0 Tage her | 11986 |
+| anisearch-eintraege | 1.0 Tage her | 400 |
+| anisearch-folgen | 1.0 Tage her | 1799 |
+| anisearch-slugs | 1.0 Tage her | 14955 |
+| anisearch-zuordnung | 1.0 Tage her | 18560 |
+| ann-voices | 1.0 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 60 |
+| cartoon-folgen | 1.0 Tage her | 368 |
+| cartoon-reihen | 1.0 Tage her | 2 |
+| cartoons | 1.0 Tage her | 19 |
+| cinestar | 1.0 Tage her | 0 |
+| cr-einzelwerke | 31.5 Tage her | 1 |
+| cr-filmbloecke | 31.5 Tage her | 1 |
+| crunchyroll-dub | 0.9 Tage her | 1165 |
 | crunchyroll-neu | 0.0 Tage her | 246 |
-| crunchyroll-offene | 7.0 Tage her | 10 |
-| crunchyroll-woche | 0.2 Tage her | 65 |
-| justwatch-audio | 1.0 Tage her | 5 |
-| kinoheld | 0.0 Tage her | 0 |
-| kitsu-folgen | 7.0 Tage her | 1 |
-| link-check | 7.0 Tage her | 352 |
-| messbelege | 0.2 Tage her | 0 |
-| motn | 1.0 Tage her | 2218 |
-| motn-changes | 0.0 Tage her | 4 |
-| rohfolgen | 0.3 Tage her | 0 |
-| rtlplus-folgen | 7.0 Tage her | 3 |
-| tmdb-banner | 7.0 Tage her | 3 |
-| tmdb-folgen | 7.0 Tage her | 1043 |
-| tmdb-kino | 7.0 Tage her | 2 |
-| tmdb-poster | 7.0 Tage her | 234 |
-| tmdb-titles | 7.0 Tage her | 340 |
+| crunchyroll-offene | 0.9 Tage her | 13 |
+| crunchyroll-woche | 0.1 Tage her | 61 |
+| justwatch-audio | 0.9 Tage her | 1045 |
+| kinoheld | 1.0 Tage her | 0 |
+| kitsu-folgen | 1.0 Tage her | 2 |
+| link-check | 1.0 Tage her | 34 |
+| messbelege | 0.1 Tage her | 0 |
+| motn | 2.0 Tage her | 2218 |
+| motn-changes | 0.0 Tage her | 9 |
+| rohfolgen | 0.9 Tage her | 0 |
+| rtlplus-folgen | 1.0 Tage her | 3 |
+| tmdb-banner | 1.0 Tage her | 3 |
+| tmdb-folgen | 1.0 Tage her | 1068 |
+| tmdb-kino | 1.0 Tage her | 2 |
+| tmdb-poster | 1.0 Tage her | 235 |
+| tmdb-titles | 1.0 Tage her | 400 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 0.0 Tage her | 3 |
-| tv-de | 38.2 Tage her | 0 |
-| tv-programm | 0.2 Tage her | 244 |
+| trailer | 1.0 Tage her | 3 |
+| tv-de | 39.2 Tage her | 0 |
+| tv-programm | 0.1 Tage her | 289 |
 | vorfaelle | 0.0 Tage her | 0 |
-| wikidata-imdb | 0.0 Tage her | 5399 |
-| wikidata-titel | 0.0 Tage her | 2 |
+| wikidata-imdb | 1.0 Tage her | 5399 |
+| wikidata-titel | 1.0 Tage her | 2 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 0.0 Tage her | 2 |
+| youtube-check | 1.0 Tage her | 2 |

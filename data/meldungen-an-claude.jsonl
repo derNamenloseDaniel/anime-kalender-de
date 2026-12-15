@@ -175,3 +175,4 @@
 {"am":"2026-12-14T04:11:55.571Z","quelle":"beleg-lesen","schwere":"hinweis","text":"46 Belege ohne Fundstelle — von Hand prüfen","datei2":"daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md"}
 {"am":"2026-12-14T06:12:55.169Z","quelle":"bestand-bauen","schwere":"warnung","text":"Terminableitung verwirft mehr: Folgenzahl geht nicht auf 41 → 45","datei2":"data/termine-ausgelassen.json"}
 {"am":"2026-12-14T06:26:51.257Z","quelle":"bestand-bauen","schwere":"warnung","text":"[vorher rot] Cover-Verlust: 1 Titel im Hauptbestand ohne Cover und nicht auf data/cover-ohne-bekannt.json (Bildquelle suchen, sonst mit Grund eintragen): 10022153 „Die tapfere Honigbiene“"}
+{"am":"2026-12-15T04:09:41.051Z","quelle":"beleg-lesen","schwere":"hinweis","text":"45 Belege ohne Fundstelle — von Hand prüfen","datei2":"daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md"}

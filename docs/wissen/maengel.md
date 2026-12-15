@@ -88,7 +88,7 @@ Auftrag `maengel-inventur-1611`. Nur gelesen und gemessen, kein Code, keine Date
 - 1242 Wege für geschätzte Termine 14.12.2026 (N-382, termin-geschaetzt-ohne-weg)
 - 1246 handlung-de: sechs eigene Handlungstexte (14.12.2026, N-388)
 - 1252 synchro-schwach, 14.12.2026 (N-391): 54 offene geprüft, einer belegt
-- 1260 Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: acht Titel (N-399, Zweig data/maengel-weg-c)
+- 1260 Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: acht Titel (N-399, PR 6961)
 <!-- inhalt-ende -->
 
 Stand 11.12.2026: Alle Zahlen in den Abschnitten 1 bis 4 sind der Stand vom 16.11.2026 und bleiben Geschichte. Der laufende Stand steht im Register `data/maengel.json` (Stand 10.12.2026: 28 Arten, 1.971 offene Mängel; Messbefehl `node tools/maengel.mjs`, Summe über `zaehler.*.offen`, gleich der Zahl der Zeilen mit `status` `offen`). Die Bestandsprüfungen führen `tools/check-bestand-liste.txt` mit 129 und `tools/check-logic-liste.txt` mit 1.089 Einträgen (Messbefehl `grep -cvE '^\s*(#|$)' <Datei>`); die 98 Prüfungen, 15 Skripte und die 737 Zeilen unten gelten nur für den 16.11.2026.
@@ -1257,7 +1257,7 @@ Zählbasis: `data/maengel.json` an `origin/zug` (8226d6e76f), Art `synchro-schwa
 - **Kein Beleg, nichts eingetragen (Grund):** 10693 Appleseed XIII: Ouranos (de.wikipedia: deutsche Fassung bei EuroSync, Universum Anime „ab Juni 2012“ und „2014 erschienen auch die Filme“; ein Tag der Filmausgabe steht nur im gespeicherten aniSearch-Bestand, den ich nicht abrufen darf; die Fassung könnte schon 2012 erschienen sein). 148969 Kubo (Box am 10.12.2026 laut Anime2You nur angekündigt, nach dem Tag keine Quelle zum Erscheinen, Websuche 14.12. ohne Treffer). 130003 Bocchi (Disc Vol. 1 20.11.2026 nur angekündigt, Websuche ohne deutschen Beleg). 13709 Afro Samurai Resurrection (de.wikipedia führt deutsche Sprecher, aber kein Erscheinungstag; die Steelbox mit deutscher Fassung ist für 18.12.2026 angekündigt). 3087 Cencoroll (Anime2You-Review 30.11.2021 belegt die deutsche Fassung nur für „Cencoroll Connect“, das den Kurzfilm enthält; ob die Einzelausgabe von 2016 deutsch vertont ist, steht dort nicht). 15729 Aesthetica Bonus OVAs (aniverse-Meldung 29.07.2026 nennt die Serie, nicht die Bonus-OVAs). 196840 (polyband-Disc 30.10.2026 laut Anime2You-Neuheitenliste ohne Sprachangabe). 179950, 195153, 197824, 202390 (KSM-Ankündigungen für 2027), 171019, 143103, 176276, 13535, 20801, 9032, 177686, 179965 (Disc oder Start in der Zukunft). Alle übrigen: weder Anime2You noch de.wikipedia noch gespeicherte Abrufe nennen eine deutsche Fassung.
 - **Nicht abgerufen:** aniSearch, Synchronkartei, amazon.de, fsk.de, aniverse.de. JustWatch zählte nicht als Tonbeleg.
 
-## Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: acht Titel (N-399, Zweig `data/maengel-weg-c`)
+## Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: acht Titel (N-399, PR 6961)
 
 Titel: 195153 Dusk Beyond the End of the World, 3005 Eigi: Shadow Skill, 10947 Tachikoma no Hibi, 154147 Girls und Panzer Heartful Tank Disc, 202390 Girls und Panzer: Saishuushou 5, 176245 Give It All, 16560 Goldwing, 145850 GREEN DA KA RA × Mirai no Mirai. Vorher (`node tools/maengel.mjs`, `origin/zug` 15.12.2026): `kein-weg` 185 offen, `erstausgabe-ohne-weg` 161; alle acht tragen `kein-weg`, 176245 und 16560 zusätzlich `erstausgabe-ohne-weg`. **Wege eingetragen: 0**, keine Datei unter `data/` geändert; nachher gleich (185 und 161). Das ist die Prüfliste für diese acht (Wiedervorlage am Ende).
 

@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict'
 import { ersterGelungener } from './zeit-wiederholung.mjs'
 import { readFileSync } from 'node:fs'
-import { laufGelungen, langeTasksOk, verhaeltnisOk, messeLeistung, langsameNamen, nurDieseLangsam, MIN_TASK_MS } from './leistung-messen-urteil.mjs'
+import { laufGelungen, langeTasksOk, verhaeltnisOk, messeLeistung, ohneTrace, PAUSE_MS, langsameNamen, nurDieseLangsam, MIN_TASK_MS } from './leistung-messen-urteil.mjs'
 
 const muster = /^(Desktop|Handy 4x CPU): erster Termin nach (\d+) ms, LCP (\d+) ms, DCL (\d+) ms, lange Tasks (\d+) \(Summe (\d+) ms, max (\d+) ms\)$/
 const zeile = (name, anzahl, summe, max) => muster.exec(`${name}: erster Termin nach 320 ms, LCP 120 ms, DCL 40 ms, lange Tasks ${anzahl} (Summe ${summe} ms, max ${max} ms)`)
@@ -86,10 +86,28 @@ assert.deepEqual([r.gelungen, r.ergebnis === GUT, f.aufrufe], [true, true, 2])
 f = folge([NUR_DESKTOP_LEER, GUT])
 r = messeLeistung(f.messe)
 assert.deepEqual([r.gelungen, r.ergebnis === GUT, f.aufrufe], [true, true, 2])
-// Immer ohne Tasks: drei Versuche, nicht gelungen.
+// Immer ohne Tasks: drei Versuche, nicht gelungen, aber „nicht messbar“ (Messausfall, kein Befund über die Seite).
 f = folge([OHNE])
-r = messeLeistung(f.messe)
-assert.deepEqual([r.gelungen, f.aufrufe], [false, 3])
+r = messeLeistung(f.messe, 0)
+assert.deepEqual([r.gelungen, f.aufrufe, r.nichtMessbar], [false, 3, true])
+// Desktop 0 Tasks, Handy ok, in allen Versuchen: zählt nie als gelungen, ist nicht messbar.
+r = messeLeistung(folge([NUR_DESKTOP_LEER]).messe, 0)
+assert.deepEqual([r.gelungen, r.nichtMessbar], [false, true])
+// Verhältnis unter 2 bei vorhandenen Tasks bleibt rot (nicht „nicht messbar“).
+r = messeLeistung(folge([LANGSAM_VERHAELTNIS]).messe, 0)
+assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
+// Gemischt (ein Versuch ohne Trace, einer mit zu kleinem Verhältnis): echter Befund, rot.
+r = messeLeistung(folge([OHNE, LANGSAM_VERHAELTNIS, OHNE]).messe, 0)
+assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
+// Gelungen ist nie „nicht messbar“.
+assert.equal(messeLeistung(folge([OHNE, GUT]).messe, 0).nichtMessbar, false)
+// Ein Exit-Code ≠ 0 ist eine Panne, kein Messausfall.
+assert.equal(ohneTrace(lauf([0, 0, 0], [0, 0, 0], 1)), false)
+assert.equal(ohneTrace(OHNE) && !ohneTrace(GUT), true)
+// Die Pause liegt zwischen den Versuchen (zwei Pausen bei drei Versuchen), Standard PAUSE_MS.
+const pausen = []
+messeLeistung(folge([OHNE]).messe, undefined, (ms) => pausen.push(ms))
+assert.deepEqual(pausen, [PAUSE_MS, PAUSE_MS])
 // Guter erster Lauf: keine Wiederholung.
 f = folge([GUT])
 assert.equal(messeLeistung(f.messe).gelungen && f.aufrufe, 1)

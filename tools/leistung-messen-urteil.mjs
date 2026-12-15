@@ -28,9 +28,22 @@ export function laufGelungen(m) {
   return verhaeltnisOk(m) && langeTasksOk(m.desktop) && langeTasksOk(m.handy)
 }
 
-/** Wiederholt die Messung `messe` (bis VERSUCHE-mal), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion. */
-export function messeLeistung(messe) {
-  return ersterGelungener(messe, laufGelungen)
+/** Pause zwischen den Versuchen (N-324): eine Lastspitze auf dem CI-Rechner soll abklingen, bevor neu gemessen wird. */
+export const PAUSE_MS = 3000
+
+/** Lauf ohne Trace-Ereignisse: Werkzeug endete mit 0, beide Zeilen da, aber mindestens eine meldet keinen einzigen langen Task. */
+export function ohneTrace(m) {
+  return Boolean(m.r.code === 0 && m.desktop && m.handy && (Number(m.desktop[5]) === 0 || Number(m.handy[5]) === 0))
+}
+
+/**
+ * Wiederholt die Messung `messe` (bis VERSUCHE-mal, mit Pause), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion.
+ * `nichtMessbar`: nicht gelungen, aber JEDER Versuch ohne Trace-Ereignisse (Messausfall des Runners, Läufe 49071269314, 49468394170): kein Befund über die Seite.
+ * Ein Verhältnis unter 2 bei vorhandenen Tasks bleibt nicht gelungen und nicht „nicht messbar“ (rot).
+ */
+export function messeLeistung(messe, pauseMs = PAUSE_MS, schlafe) {
+  const e = ersterGelungener(messe, laufGelungen, undefined, pauseMs, schlafe)
+  return { ...e, nichtMessbar: !e.gelungen && e.alle.every(ohneTrace) }
 }
 
 /**

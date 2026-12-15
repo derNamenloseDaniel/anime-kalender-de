@@ -28,7 +28,7 @@ const t = (titleId: number, date: string, platform: PlatformId, extra: Partial<R
   name: `Titel ${titleId}`,
   ...extra,
 })
-const titel = (id: number, titleDe: string) => ({ id, titleDe }) as Title
+const titel = (id: number, titleDe: string, episodes?: number) => ({ id, titleDe, episodes }) as Title
 const events = [
   t(900101, '2026-12-05', 'crunchyroll', { episode: 1 }),
   t(900102, '2026-11-30', 'crunchyroll', { episode: 7 }), t(900102, '2026-12-07', 'crunchyroll', { episode: 8, time: '17:30' }),
@@ -39,7 +39,7 @@ const events = [
   t(900107, '2025-11-28', 'crunchyroll', { episode: 2 }),
   t(900108, '2026-12-06', 'crunchyroll', { episode: 1, time: '23:30' }),
 ]
-const titles = [titel(900101, 'Ein Neuer'), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr'), titel(900108, 'Von Gestern')]
+const titles = [titel(900101, 'Ein Neuer', 12), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr'), titel(900108, 'Von Gestern')]
 const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
 
 function zeige(favoriten: number[]): string {
@@ -56,8 +56,14 @@ function zeige(favoriten: number[]): string {
     ab = stelle + text.length
   }
   assert.ok(html.includes('Folge 1 · am 05.12.'), 'leeres „gesehen bis“: Folge 1 steht da')
-  assert.ok(html.includes('Folgen 7–8 · 2 Termine seit 30.11.'), 'zwei Termine')
+  assert.ok(html.includes('Folgen 7–8 · seit 30.11.'), 'zwei Termine')
   assert.ok(html.includes('Kinostart 20.11.'), 'Kino')
+  /* Marke (15.12.2026): Anzahl groß, „verpasst“ im Wort, Bezug mit Vorlesetext; Film, Kino und Fernsehen ohne Zahl. */
+  const marke = (name: string) => html.split('<li').slice(1).find((k) => k.includes(name)) ?? ''
+  assert.ok(marke('Ein Neuer').includes('>Folge verpasst<') && marke('Ein Neuer').includes('1 von 12 Folgen verpasst') && marke('Ein Neuer').includes('>von 12<') && marke('Ein Neuer').includes('data-stufe="1"'), 'Einzelfolge: Singular, Bezug = Gesamtzahl des Titels, Stufe 1')
+  assert.ok(marke('Zwei Termine').includes('>2<') && marke('Zwei Termine').includes('>Folgen verpasst<') && marke('Zwei Termine').includes('2 von 8 bisher erschienenen'), 'zwei Folgen, Bezug = erschienene')
+  assert.ok(marke('Zwei Termine').includes('data-stufe="2"') && marke('Zwei Termine').includes('bg-ak-anteil-2'), '2 von 8 = 25 %: Stufe 2')
+  for (const name of ['Ein Kinofilm', 'Ein Streamfilm', 'Im Fernsehen']) assert.ok(!marke(name).includes('data-stufe'), `${name}: keine Marke`)
   assert.ok(html.includes('Film · am 01.12.') && !html.includes('Folge 1 · am 01.12.'), 'Film im Stream heißt Film, nicht Folge 1')
   assert.ok(html.includes('Folge 2 · am 03.12.') && html.includes('TOGGO plus'), 'Fernsehen mit Sender')
   assert.ok(!html.includes('Heute Abend'), 'heute 19:00 ist um 18:00 noch nicht erschienen')
@@ -81,7 +87,7 @@ function zeige(favoriten: number[]): string {
   assert.equal(karten.filter((k) => k.includes('data-tag')).length, 2, 'nur diese zwei Karten tragen einen Tag')
   assert.equal(html.split('>Heute</span>').length - 1, 1, 'genau ein Reiter „Heute“')
   assert.equal(html.split('>Gestern</span>').length - 1, 1, 'genau ein Reiter „Gestern“')
-  assert.ok(!alteKarte.includes('data-tag') && !alteKarte.includes('verpasst-heute') && !alteKarte.includes('verpasst-gestern') && !alteKarte.includes('sr-only'), 'vorgestern: kein Rand, kein Reiter, kein Vorlesetext')
+  assert.ok(!alteKarte.includes('data-tag') && !alteKarte.includes('verpasst-heute') && !alteKarte.includes('verpasst-gestern') && !alteKarte.includes('Kürzlich verpasst'), 'vorgestern: kein Rand, kein Reiter, kein „Kürzlich verpasst“')
   assert.ok(html.includes('pt-3'), 'Platz für die Reiter oberhalb der Liste')
 }
 {
@@ -95,5 +101,28 @@ function zeige(favoriten: number[]): string {
   const html = zeige([900101, 900107])
   assert.ok(html.includes('Folge 1 · am 05.12.</span>'), `laufendes Jahr ohne Jahreszahl: ${html}`)
   assert.ok(html.includes('Folge 2 · am 28.11.2025</span>'), 'Vorjahr mit Jahreszahl')
+}
+{
+  /* Marke einzeln (15.12.2026): Stufe, Balkenbreite in Prozent (mindestens 6, damit ein Rest sichtbar bleibt), Bezug im Vorlesetext, ohne Bezug kein Balken. */
+  const { VerpasstMarke } = await import('../web/src/components/verpasst/VerpasstMarke.tsx')
+  const marke = (anzahl: number, gesamt: number | undefined, erschienen: number) => renderToStaticMarkup(h(VerpasstMarke, { anzahl, gesamt, erschienen }))
+  const faelle: [string, string, number | undefined, number, number, string, number][] = [
+    ['Stufe 1 (8 %)', '1', 12, 12, 1, 'bg-ak-anteil-1', 8],
+    ['Stufe 2 (25 %)', '2', 12, 12, 3, 'bg-ak-anteil-2', 25],
+    ['Stufe 3 (50 %)', '3', 12, 12, 6, 'bg-ak-anteil-3', 50],
+    ['Stufe 4 (75 %)', '4', 12, 12, 9, 'bg-ak-anteil-4', 75],
+    ['Mindestbreite 6 %', '1', 100, 100, 1, 'bg-ak-anteil-1', 6],
+    ['mehr offen als Bezug: Balken voll', '4', undefined, 5, 7, 'bg-ak-anteil-4', 100],
+  ]
+  for (const [name, stufe, gesamt, erschienen, anzahl, klasse, prozent] of faelle) {
+    const html = marke(anzahl, gesamt, erschienen)
+    assert.ok(html.includes(`data-stufe="${stufe}"`) && html.includes(klasse) && html.includes(`text-ak-anteil-${stufe}`), `${name}: Stufe und Farbklassen: ${html}`)
+    assert.ok(html.includes(`data-anteil="${prozent}"`) && html.includes(`width:${prozent}%`), `${name}: Balkenbreite ${prozent} %: ${html}`)
+  }
+  assert.ok(marke(11, 24, 11).includes('11 von 24 Folgen verpasst') && marke(11, 24, 11).includes('von 24<'), 'Bezug mit Gesamtzahl im Vorlesetext und sichtbar')
+  assert.ok(marke(3, undefined, 5).includes('3 von 5 bisher erschienenen Folgen verpasst') && marke(3, undefined, 5).includes('von 5 erschienenen<'), 'Bezug erschienene Folgen')
+  const ohne = marke(3, undefined, 0)
+  assert.ok(!ohne.includes('data-stufe') && !ohne.includes('data-anteil') && !ohne.includes('bg-ak-anteil') && ohne.includes('text-ak-text') && ohne.includes('3 Folgen verpasst'), `ohne Bezug: Zahl, keine Stufe, kein Balken: ${ohne}`)
+  assert.ok(marke(1, undefined, 0).includes('1 Folge verpasst') && !marke(1, undefined, 0).includes('Folgen verpasst'), 'Singular ohne Bezug')
 }
 console.log('check-verpasst-ansicht: ok')

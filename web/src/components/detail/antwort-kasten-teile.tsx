@@ -1,7 +1,7 @@
 
 
 
-import { cloneElement, isValidElement, type ReactNode } from 'react'
+import { isValidElement, type ReactNode } from 'react'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
@@ -161,6 +161,10 @@ const PILLEN_REIHE = 'flex flex-wrap items-start gap-x-2 gap-y-6'
 const ZWEI_NEBENEINANDER = 'flex flex-col items-start gap-x-2 gap-y-6 min-[400px]:flex-row min-[400px]:[&>*]:min-w-0 min-[400px]:[&>*]:shrink'
 const pillenReihe = (anzahl: number) => (anzahl === 2 ? ZWEI_NEBENEINANDER : PILLEN_REIHE)
 
-/** Frühere Pille über späterer (`ebene` absteigend): wo sich doch etwas berührt, deckt die vordere ab, nicht umgekehrt. */
+/** Frühere Pille über späterer (z-index absteigend): wo sich doch etwas berührt, deckt die vordere ab, nicht umgekehrt. Die Hülle ändert die Pillenbreite nicht (`min-w-0 max-w-full`). */
 const uebereinander = (pillen: ReactNode[]): ReactNode[] =>
-  pillen.map((p, i) => (isValidElement<{ ebene?: number }>(p) ? cloneElement(p, { ebene: pillen.length - i }) : p))
+  pillen.map((p, i) => (
+    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className="relative min-w-0 max-w-full">
+      {p}
+    </div>
+  ))

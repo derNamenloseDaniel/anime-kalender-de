@@ -23,7 +23,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, ebene }: {
+export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
   url?: string
@@ -40,8 +40,6 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
   fuss?: ReactNode
   /** In einer Liste untereinander (Disc-Varianten): die Pille füllt die Zeile, damit alle gleich breit sind. */
   breit?: boolean
-  /** Stapelhöhe in der Reihe (frühere Pille höher): ihr Eckknopf deckt die Blase der folgenden ab, nie umgekehrt. */
-  ebene?: number
 }) {
   const flaeche = farbe ? PILLE_MARKE : PILLE_OHNE_MARKE
   const form = fuss ? 'flex w-full rounded-b-none' : breit ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
@@ -83,7 +81,7 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
   }
   return (
     /* Mit Eckknopf so breit wie die Pille (`w-fit`): in einem Block-Elternteil säße der Knopf sonst am Rand des Bereichs (`tools/pille-eckknopf-messen.ts`). */
-    <div style={ebene ? { zIndex: ebene } : undefined} className={`relative flex max-w-full items-center gap-1 ${eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
+    <div className={`relative flex max-w-full items-center gap-1 ${eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
       {kopf}
       {eckKnopf}
       {aktion}

@@ -7,6 +7,7 @@ assert.deepEqual(bezugFolgen(12, 11), { zahl: 12, art: 'gesamt' }, 'Gesamtzahl b
 assert.deepEqual(bezugFolgen(undefined, 11), { zahl: 11, art: 'erschienen' }, 'ohne Gesamtzahl: erschienene Folgen')
 assert.deepEqual(bezugFolgen(8, 11), { zahl: 11, art: 'erschienen' }, 'Gesamtzahl kleiner als Erschienenes ist unplausibel')
 assert.deepEqual(bezugFolgen(0, 5), { zahl: 5, art: 'erschienen' }, '0 ist keine Gesamtzahl')
+assert.deepEqual(bezugFolgen(12, 12), { zahl: 12, art: 'gesamt' }, 'Gesamtzahl gleich Erschienenes: Serie ist komplett erschienen, Bezug bleibt die Gesamtzahl')
 assert.equal(bezugFolgen(undefined, 0), undefined, 'gar kein Bezug')
 
 const bezug = bezugFolgen(100, 100)

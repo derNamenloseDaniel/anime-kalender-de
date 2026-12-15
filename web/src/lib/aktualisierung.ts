@@ -1,17 +1,13 @@
-import { merkeLesestelle, ortJetzt } from './lesestelle.ts'
-import { speicherHandle } from './speicher.ts'
+import { neuLaden } from './neu-laden.ts'
 
 declare const __APP_VERSION__: string | undefined
 const MEINE_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'
-const MARKE = 'ak-neu-geladen'
-const WIEDERHOLUNG_MS = 2 * 60_000 // Marke gilt so lange; danach neuer Versuch (CDN-Verzögerung)
 const PAUSE_MS = 10 * 60_000 // so lange verborgen, dann zählt die Rückkehr wie ein Laden (Browser-Cache der Seite: max-age=600)
 
 /**
  * **Neuer Code ist beim nächsten Laden da** (Daniel, 08.10.2026): Nach einem Deploy hält der Browser die alte Seite bis zu zehn Minuten (`max-age=600` bei GitHub Pages). Der Bau legt deshalb
- * `version.json` ab (Commit-Kennung); die Seite fragt sie beim Laden und bei der Rückkehr nach langer Pause ab, mit eindeutiger Adresse und ohne Cache. Weicht die Kennung vom eigenen Stand ab, wird der Cache der Seite verworfen
- * und einmal neu geladen — noch bevor jemand etwas bedient. **Kein Neuladen mitten in der Benutzung:** Wer die Seite offen hat, behält sie, bis er navigiert oder selbst neu lädt. Eine Marke (Kennung + Zeit) in
- * `sessionStorage` verhindert eine Schleife, falls die neue Fassung nicht ankommt; nach 2 min gilt ein neuer Versuch.
+ * `version.json` ab (Commit-Kennung); die Seite fragt sie beim Laden und bei der Rückkehr nach langer Pause ab, mit eindeutiger Adresse und ohne Cache. Weicht die Kennung vom eigenen Stand ab,
+ * ruft die Erkennung die übergebene `Reaktion` auf. Erkennung und Reaktion sind getrennt (`neu-laden.ts` hält das Neuladen).
  */
 async function neuesteVersion(): Promise<string | undefined> {
   try {
@@ -22,45 +18,12 @@ async function neuesteVersion(): Promise<string | undefined> {
   }
 }
 
-async function cacheLeeren(): Promise<void> {
-  try {
-    await (await navigator.serviceWorker?.getRegistration())?.update()
-    for (const name of await caches.keys()) if (/^(shell|data)-/.test(name)) await caches.delete(name)
-  } catch {
-    /* Die Seite lädt auch ohne aufgeräumten Cache neu. */
-  }
-}
+/** Was bei erkannter neuer Fassung geschieht: Kennung der neuen Fassung, und ob die Prüfung im verborgenen Tab lief. */
+export type Reaktion = (version: string, imVerborgenen: boolean) => void | Promise<void>
 
-/**
- * Kam der Besucher zurück, während das Neuladen im Verborgenen vorbereitet wurde, wird nicht mehr sichtbar neu geladen. Die Schleifensperre
- * fällt, damit der Rückfall bei der Rückkehr (`pruefeNachPause`, Tab war ≥ `PAUSE_MS` verborgen) den Versuch sofort erneuert.
- */
-function abgebrochen(): void {
-  try {
-    sessionStorage.removeItem(MARKE)
-  } catch {
-    /* ohne Speicher gab es keine Marke */
-  }
-}
-
-async function neuLaden(version: string, nurVerborgen = false): Promise<void> {
-  try {
-    const [v, zeit] = (sessionStorage.getItem(MARKE) ?? '').split('|')
-    if (v === version && Date.now() - Number(zeit) < WIEDERHOLUNG_MS) return
-    sessionStorage.setItem(MARKE, `${version}|${Date.now()}`)
-  } catch {
-    /* Ohne Speicher gibt es keine Schleifensperre — dann lieber nicht neu laden. */
-    return
-  }
-  await cacheLeeren()
-  if (nurVerborgen && !document.hidden) return abgebrochen()
-  merkeLesestelle(document, speicherHandle('sitzung'), ortJetzt(), Date.now())
-  location.reload()
-}
-
-async function pruefe(nurVerborgen = false): Promise<void> {
+async function pruefe(reaktion: Reaktion, imVerborgenen = false): Promise<void> {
   const neu = await neuesteVersion()
-  if (neu && neu !== MEINE_VERSION) await neuLaden(neu, nurVerborgen)
+  if (neu && neu !== MEINE_VERSION) await reaktion(neu, imVerborgenen)
 }
 
 export type Uhr = { jetzt: () => number; setze: (f: () => void, ms: number) => number; loesche: (id: number) => void }
@@ -91,13 +54,13 @@ export function pruefeNachPause(doc: Pick<Document, 'hidden' | 'addEventListener
   })
 }
 
-export function pruefeVersionBeimLaden(): void {
+export function pruefeVersionBeimLaden(reaktion: Reaktion = (v, imVerborgenen) => neuLaden(v, imVerborgenen)): void {
   if (import.meta.env?.DEV || MEINE_VERSION === 'dev') return
-  void pruefe()
-  pruefeNachPause(document, (imVerborgenen) => void pruefe(imVerborgenen))
+  void pruefe(reaktion)
+  pruefeNachPause(document, (imVerborgenen) => void pruefe(reaktion, imVerborgenen))
   // Alter Stand verweist auf Chunks, die der Deploy gelöscht hat: still einmal neu laden.
   window.addEventListener('vite:preloadError', (e) => {
     e.preventDefault()
-    void neuLaden('chunk')
+    void reaktion('chunk', false)
   })
 }

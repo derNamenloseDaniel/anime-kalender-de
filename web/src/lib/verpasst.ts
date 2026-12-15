@@ -23,12 +23,16 @@ export interface VerpasstEintrag {
   bereich: VerpasstBereich
   /** Ungesehene Stream-Folgen von–bis; fehlt bei Kino, Fernsehen und Handel. */
   folgen?: [von: number, bis: number]
+  /** Wie viele Stream-Folgen offen sind, gezählt (nicht `bis - von + 1`: Lücken in der Nummerierung zählen nicht mit); fehlt wie `folgen`. */
+  anzahl?: number
   /** Je Erscheinungstag ein Termin, ältester zuerst. */
   tage: ReleaseEvent[]
   /** Wo das Ungesehene erschien (Anbieter, Sender, „DVD / Blu-ray“). */
   wo: string[]
   /** Dieser Stand von „gesehen bis“ heißt: alles gesehen. */
   allesGesehen: number
+  /** Der Nutzer hat schon Folgen gesehen (`gesehen bis` über 0): Sortierschlüssel a) von `vergleicheVerpasst`, damit nicht eine zweite Abfrage in der Ansicht nötig ist. */
+  angefangen: boolean
 }
 
 interface Sammlung {
@@ -42,7 +46,7 @@ interface Sammlung {
 const zeitpunkt = (e: ReleaseEvent): string => `${e.date} ${e.time ?? ''}`
 const tvHandelNummer = (e: ReleaseEvent): number => e.episode ?? 1
 
-/** Alle Favoriten mit erschienenem, ungesehenem Inhalt, je Bereich, neuester Erscheinungstag zuerst. */
+/** Alle Favoriten mit erschienenem, ungesehenem Inhalt, je Bereich in der Reihenfolge von `vergleicheVerpasst`. */
 export function ordneVerpasst(
   termine: readonly ReleaseEvent[],
   favoriten: ReadonlySet<number>,
@@ -62,7 +66,22 @@ export function ordneVerpasst(
     const eintrag = einordnen(titelId, s, gesehenBis[titelId] ?? 0)
     if (eintrag) liste.push(eintrag)
   }
-  return liste.sort((a, b) => zeitpunkt(b.tage.at(-1)!).localeCompare(zeitpunkt(a.tage.at(-1)!)))
+  return liste.sort(vergleicheVerpasst)
+}
+
+/**
+ * **Reihenfolge der Karten** (Daniel, 15.12.2026), Schlüssel nacheinander:
+ * a) angefangen zuerst (schon Folgen gesehen), b) weniger verpasste Folgen zuerst, Einträge ohne `anzahl` (Kino, Fernsehen, Handel) hinter denen mit,
+ * c) neueste erschienene verpasste Folge zuerst. Gleiche Schlüssel behalten ihre Reihenfolge (Sortierung ist stabil).
+ */
+export function vergleicheVerpasst(a: VerpasstEintrag, b: VerpasstEintrag): number {
+  if (a.angefangen !== b.angefangen) return a.angefangen ? -1 : 1
+  if (a.anzahl !== b.anzahl) {
+    if (a.anzahl === undefined) return 1
+    if (b.anzahl === undefined) return -1
+    return a.anzahl - b.anzahl
+  }
+  return zeitpunkt(b.tage.at(-1)!).localeCompare(zeitpunkt(a.tage.at(-1)!))
 }
 
 function sammle(s: Sammlung, e: ReleaseEvent): void {
@@ -88,13 +107,13 @@ function einordnen(titelId: number, s: Sammlung, bis: number): VerpasstEintrag |
     offen.sort((a, b) => a - b)
     const tage = jeTag(offen.map((n) => s.ersterTermin.get(n)!))
     const wo = anbieterVon(s.stream.filter((e) => gezaehlteFolgen(e)![1] > bis))
-    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], tage, wo, allesGesehen: neueste }
+    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], anzahl: offen.length, tage, wo, allesGesehen: neueste, angefangen: bis > 0 }
   }
-  if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1 }
+  if (s.kino.length && bis < 1) return { titelId, bereich: 'kino', tage: jeTag(s.kino), wo: anbieterVon(s.kino), allesGesehen: 1, angefangen: false }
   const tvHandel = s.tvHandel.filter((e) => tvHandelNummer(e) > bis)
   if (neueste > 0 || !tvHandel.length) return undefined
   const allesGesehen = Math.max(...tvHandel.map(tvHandelNummer))
-  return { titelId, bereich: 'tvHandel', tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen }
+  return { titelId, bereich: 'tvHandel', tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen, angefangen: bis > 0 }
 }
 
 /** Je Tag der späteste Termin, ältester Tag zuerst. */

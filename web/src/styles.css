@@ -50,6 +50,10 @@
   --color-ak-auf-verpasst-heute: var(--ak-auf-verpasst-heute);
   --color-ak-verpasst-gestern: var(--ak-verpasst-gestern);
   --color-ak-verpasst-gestern-text: var(--ak-verpasst-gestern-text);
+  --color-ak-anteil-1: var(--ak-anteil-1);
+  --color-ak-anteil-2: var(--ak-anteil-2);
+  --color-ak-anteil-3: var(--ak-anteil-3);
+  --color-ak-anteil-4: var(--ak-anteil-4);
   --color-ak-finale: var(--ak-finale);
   --color-ak-finale-text: var(--ak-finale-text);
   --color-ak-katalog: var(--ak-katalog);
@@ -114,6 +118,11 @@ html.dark {
   --ak-auf-verpasst-heute: #0d0f14;
   --ak-verpasst-gestern: #a8873a;
   --ak-verpasst-gestern-text: #a8873a;
+  /* Anteil verpasst, Stufe 1 gelb bis 4 rot (15.12.2026): Zahl und Balken auf der Fläche, Text 5,8–13,0:1. */
+  --ak-anteil-1: #f2e04d;
+  --ak-anteil-2: #ffa726;
+  --ak-anteil-3: #ff7043;
+  --ak-anteil-4: #ff5a5f;
   /* Staffelfinale: Gelbgrün (Farbton ~98°), 35° neben Favorit-Gold und 60° neben dem Smaragd von „gut“ (17.10.2026). */
   --ak-finale: #86d93a;
   --ak-finale-text: #86d93a;
@@ -196,6 +205,11 @@ html:not(.dark) {
   --ak-auf-verpasst-heute: #ffffff;
   --ak-verpasst-gestern: #a08a3a;
   --ak-verpasst-gestern-text: #76662d;
+  /* Hell dunkler, damit Zahl auf Weiß 4,5:1 hält (5,9–6,7:1). */
+  --ak-anteil-1: #6e5c00;
+  --ak-anteil-2: #9a5200;
+  --ak-anteil-3: #b23c00;
+  --ak-anteil-4: #b3202a;
   --ak-finale: #4a9a12;
   --ak-finale-text: #356f0c;
   --ak-katalog: #8b6cf0;

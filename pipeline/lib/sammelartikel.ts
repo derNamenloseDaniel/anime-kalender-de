@@ -231,7 +231,7 @@ export function sammelVerwurf(e: SammelEintrag, anbieterDesArtikels?: string): S
  * Crunchyroll" meint den Kanal; ohne die Kennung hieß und zählte die Pille wie ein Prime-eigener Titel.
  */
 export function kanalDesEintrags(e: Pick<SammelEintrag, 'stream'>): string | undefined {
-  const anbieter = e.stream.map((s) => s.toLowerCase())
+  const anbieter = e.stream.map(anbieterKern)
   return anbieter.includes('prime video') && anbieter.includes('crunchyroll') ? 'Crunchyroll' : undefined
 }
 

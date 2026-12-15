@@ -10,7 +10,7 @@ import { SITE, esc, namenZeile, titelName, seitenTitel, sprachFeld, synchroSatz,
 import { type Umfeld } from './titel-umfeld.ts'
 import { teilenPfad, titelAdresse, titelHash } from '../../shared/teilen.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
-import { OG_FASSUNG } from './og-fassung.ts'
+import { ogBildAdresse } from './og-kennung.ts'
 import { staffelUndFolge, type StaffelZeile } from '../../shared/staffel-folge.ts'
 
 /** „Staffel 4 Folge 1“ bei Sammeltiteln mit deutschen Staffelgrenzen (Horizonte), sonst „Folge 137“ — wie die Kalenderkarte (`staffelFolge`). */
@@ -275,7 +275,7 @@ function strukturierteDaten(release: Release, title: Title | undefined, today: s
   if (title?.genres?.length) daten.genre = title.genres.slice(0, 5).map((g) => GENRE_DE[g] ?? g)
   if (!istFilm && title?.episodes) daten.numberOfEpisodes = title.episodes
   if (title?.jpYear) daten.datePublished = String(title.jpYear)
-  daten.image = `${SITE}og/${release.slug}.jpg?v=${OG_FASSUNG}`
+  daten.image = ogBildAdresse(SITE, release, today)
 
   /*
     Der Termin als eigenes Ereignis. `BroadcastEvent` passt für eine
@@ -320,7 +320,7 @@ export function head(release: Release, title: Title | undefined, today: string, 
   const events = expandEvents(release)
   const next = events.find((e) => e.date >= today) ?? events[0]
   const url = `${SITE}${teilenPfad(adresse)}`
-  const image = `${SITE}og/${release.slug}.jpg?v=${OG_FASSUNG}`
+  const image = ogBildAdresse(SITE, release, today)
   const headline = seitenTitel((mehrereReleases || staffeln?.length) && title ? titelName(title) : release.name, title, true)
   const description = describe(release, title, today, staffeln)
   const hash = titelHash(ak, adresse, next?.date)

@@ -18,6 +18,7 @@ import { todayIso } from '../shared/time.ts'
 import { ROOT, log, readJson, warn } from './lib/util.ts'
 import { zeichneKarte } from './lib/og-karte.ts'
 import { kartenDaten } from './lib/og-karten-daten.ts'
+import { KENNUNG_DATEI, bildMussNeu, liesKennungen, ogKennung, schreibKennungen } from './lib/og-kennung.ts'
 import { zeichneStandard } from './lib/og-standard-bild.ts'
 import { OG_FASSUNG } from './lib/og-fassung.ts'
 import { SCHAETZ_DATEI, liesSchaetzListe, neuWegenSchaetzung, nurVorhandene, schreibSchaetzListe } from './lib/og-schaetz.ts'
@@ -91,15 +92,20 @@ async function main(): Promise<void> {
   let written = 0
   const schaetzDatei = resolve(OUT_DIR, SCHAETZ_DATEI)
   const mitSchaetzung = liesSchaetzListe(existsSync(schaetzDatei) ? readFileSync(schaetzDatei, 'utf8') : undefined)
+  const kennungsDatei = resolve(OUT_DIR, KENNUNG_DATEI)
+  const kennungen = liesKennungen(existsSync(kennungsDatei) ? readFileSync(kennungsDatei, 'utf8') : undefined)
   for (const release of releases) {
     const file = resolve(OUT_DIR, `${release.slug}.jpg`)
     const karte = kartenDaten(release, today)
-    const schonGezeichnet = existsSync(file) && !neuWegenSchaetzung(karte.fakt, release.slug, mitSchaetzung)
+    const kennung = ogKennung(karte)
+    const neuWegenKennung = bildMussNeu(existsSync(file), kennungen.get(release.slug), kennung, false)
+    const schonGezeichnet = !neuWegenKennung && !neuWegenSchaetzung(karte.fakt, release.slug, mitSchaetzung)
     if (NUR ? !NUR.has(release.slug) : !FORCE && schonGezeichnet) continue
 
     const title = titleById.get(release.titleId)
     await zeichneKarte(karte, await loadCover(title?.coverImage), file)
     written++
+    kennungen.set(release.slug, kennung)
     if (karte.fakt.includes('≈')) mitSchaetzung.add(release.slug)
     else mitSchaetzung.delete(release.slug)
   }
@@ -111,6 +117,8 @@ async function main(): Promise<void> {
 
   log(`${written} Vorschaubilder erzeugt, ${releases.length} Releases insgesamt`)
   if (!NUR) writeFileSync(schaetzDatei, schreibSchaetzListe(nurVorhandene(mitSchaetzung, new Set(releases.map((r) => r.slug)))))
+  const vorhanden = new Set(releases.map((r) => r.slug))
+  writeFileSync(kennungsDatei, schreibKennungen(new Map([...kennungen].filter(([slug]) => vorhanden.has(slug)))))
   if (!NUR) writeFileSync(FASSUNG_DATEI, `${FASSUNG}\n`)
 }
 

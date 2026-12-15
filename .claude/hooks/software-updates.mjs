@@ -8,24 +8,26 @@ import { homedir } from 'node:os'
 const STATE = join(homedir(), '.claude', 'hooks', 'state', 'software-updates.json')
 const TAG_MS = 24 * 3600 * 1000
 
-export const QUELLEN = [
-  { name: 'Git', repo: 'git-for-windows/git', lokal: () => execFileSync('git', ['--version'], { encoding: 'utf8' }).trim().replace(/^git version /, ''), tag: (t) => t.replace(/^v/, '') },
-  { name: 'gh', repo: 'cli/cli', lokal: () => (execFileSync('gh', ['--version'], { encoding: 'utf8' }).match(/gh version (\S+)/) || [])[1], tag: (t) => t.replace(/^v/, '') },
-]
-
-async function neuesteVersion(repo) {
+// Neueste Version aus dem letzten GitHub-Release, ohne führendes v.
+const githubRelease = (repo) => async () => {
   const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { signal: AbortSignal.timeout(3000), headers: { 'User-Agent': 'claude-hooks' } })
   if (!r.ok) return null
-  return (await r.json()).tag_name
+  const tag = (await r.json()).tag_name
+  return tag ? tag.replace(/^v/, '') : null
 }
+
+export const QUELLEN = [
+  { name: 'Git', lokal: () => execFileSync('git', ['--version'], { encoding: 'utf8' }).trim().replace(/^git version /, ''), neueste: githubRelease('git-for-windows/git') },
+  { name: 'gh', lokal: () => (execFileSync('gh', ['--version'], { encoding: 'utf8' }).match(/gh version (\S+)/) || [])[1], neueste: githubRelease('cli/cli') },
+]
 
 async function pruefen() {
   const ergebnis = { zeit: Date.now(), faellig: [], lokal: {} }
   for (const q of QUELLEN) {
     const lokal = q.lokal()
     ergebnis.lokal[q.name] = lokal
-    const tag = await neuesteVersion(q.repo)
-    if (lokal && tag && q.tag(tag) !== lokal) ergebnis.faellig.push(`${q.name} ${lokal} → ${q.tag(tag)}`)
+    const neu = await q.neueste()
+    if (lokal && neu && neu !== lokal) ergebnis.faellig.push(`${q.name} ${lokal} → ${neu}`)
   }
   mkdirSync(join(homedir(), '.claude', 'hooks', 'state'), { recursive: true })
   writeFileSync(STATE, JSON.stringify(ergebnis))

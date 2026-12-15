@@ -3286,6 +3286,10 @@
       "am": "2026-12-14",
       "vorschlaege": 4
     },
+    "1082914": {
+      "am": "2026-12-15",
+      "vorschlaege": 1
+    },
     "1082936": {
       "am": "2026-12-11",
       "vorschlaege": 4
@@ -3592,6 +3596,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1084861": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "grund": "Rabattaktion ohne genanntes Ende"
+    },
     "1084894": {
       "am": "2026-12-13",
       "vorschlaege": 0,
@@ -3662,6 +3671,11 @@
       "grund": "japanische Anime-Ankündigung, kein deutscher Dub"
     },
     "1085437": {
+      "am": "2026-12-15",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1085551": {
       "am": "2026-12-15",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
@@ -27383,6 +27397,29 @@
       "artikelId": "1085216",
       "artikel": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
       "quelle": "https://www.anime2you.de/news/1085216/akiba-pass-shop-haikyu-rabattaktion/",
+      "veroeffentlicht": "2026-12-15",
+      "gelesenAm": "2026-12-15"
+    },
+    {
+      "titel": "Burst Angel",
+      "zitat": "»Burst Angel« erscheint voraussichtlich am 25. März 2027 in einer Komplettbox, die alle 24 Episoden mit deutscher und japanischer Sprachfassung auf drei Blu-rays beinhaltet.",
+      "art": "disc",
+      "sprache": "deutsch",
+      "plattform": "disc",
+      "datum": "2027-03-25",
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „KSM Anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1082914",
+      "artikel": "»Burst Angel« erscheint in einer neuen Blu-ray-Komplettbox",
+      "quelle": "https://www.anime2you.de/news/1082914/burst-angel-blu-ray-komplettbox/",
       "veroeffentlicht": "2026-12-15",
       "gelesenAm": "2026-12-15"
     }

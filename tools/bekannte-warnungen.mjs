@@ -6,7 +6,8 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-const DATEI = fileURLToPath(new URL('./bekannte-warnungen.json', import.meta.url))
+// BEKANNTE_WARNUNGEN_DATEI: Tests geben eine eigene Liste vor, damit sie nicht an den echten Einträgen hängen.
+const DATEI = process.env.BEKANNTE_WARNUNGEN_DATEI || fileURLToPath(new URL('./bekannte-warnungen.json', import.meta.url))
 const TAG_MS = 86_400_000
 
 export function ladeBekannte(datei = DATEI) {

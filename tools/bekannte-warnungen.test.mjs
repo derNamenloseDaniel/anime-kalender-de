@@ -79,7 +79,8 @@ const echt = ladeBekannte()
 // Der sprecher-Eintrag ist seit 01.12.2026 gestrichen (Ursache im Parser behoben): er darf keine sprecher-Warnung mehr abnehmen.
 assert.equal(wendeBekannteAn(echt, [SPRECHER], jetzt).bekannt.length, 0, 'Repo: sprecher-Warnung bleibt sichtbar')
 const TERMIN = { ...SPRECHER, notiz: SPRECHER.notiz.replace('sprecher', 'termin-fehlt-laufend') }
-assert.equal(wendeBekannteAn(echt, [TERMIN], jetzt).bekannt.length, echt.length ? 1 : 0, 'Repo-Eintrag trifft die termin-fehlt-laufend-Warnung')
+// Der termin-fehlt-laufend-Eintrag (Shin-chan, bis 13.12.2026) ist abgelaufen und gestrichen: die Warnung bleibt sichtbar.
+assert.equal(wendeBekannteAn(echt, [TERMIN], jetzt).bekannt.length, 0, 'Repo: termin-fehlt-laufend-Warnung bleibt sichtbar')
 assert.equal(wendeBekannteAn(echt, [andereArt], jetzt).bekannt.length, 0, 'Repo-Eintrag verschluckt keine weitere Art')
 // folgentitel/fsk (bis 16.12.2026): nur der Satz ohne gestiegene oder weitere Arten wird abgenommen (Zeilenform aus maengel-stillstand.ts).
 const STILL = { workflow: WF, notiz: 'Mängel Stillstand: seit 2026-11-29: 2 auto-Arten ohne Abbau (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — ohne Abbau: folgentitel; fsk' }

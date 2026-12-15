@@ -3,6 +3,7 @@ const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pa
 // statt eines JSON-Stacktraces, und dass `laeufe-aufraeumen.mjs --trocken` dabei mit Exit 0 endet. Kein Netz, kein Token.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -258,6 +259,15 @@ assert.equal(notizZu([], warnArt), '')
 // Bekannte Warnungen im ganzen Werkzeug (Kulisse mit POST-Aufzeichnung, eingefrorene Uhr 26.11.2026). Ohne `gh` im PATH
 // scheitern dessen Aufrufe sofort statt nach je Sekunden am Proxy (lokal ~28 s je Start), und jeder Start hat ein Zeitlimit.
 const BEKANNT_STILLSTAND = 'Mängel Stillstand: seit 2026-11-22: 1 gestiegen (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — gestiegen: termin-fehlt-laufend'
+// Eigene Liste statt tools/bekannte-warnungen.json: echte Einträge laufen ab und werden gestrichen (Shin-chan, 15.12.2026).
+const BEKANNT_DATEI = join(tmpdir(), `ak-test-bekannte-warnungen-${process.pid}.json`)
+writeFileSync(BEKANNT_DATEI, JSON.stringify([{
+  workflow: 'Bestand — zusammenführen und bauen',
+  muster: 'Mängel Stillstand:.*— gestiegen: termin-fehlt-laufend$',
+  bis: '2026-12-13',
+  notiz: 'Shin-chan (Testeintrag): Nachprüfung 13.12.',
+}]))
+process.on('exit', () => rmSync(BEKANNT_DATEI, { force: true }))
 const bekanntLauf = (notiz, args = [], opt = {}) => {
   const einzel = { lauf_id: 'w1', zustand: 'warnung', gemeldet_am: T(2), notiz, ...opt.eintrag }
   const stub =
@@ -267,7 +277,7 @@ const bekanntLauf = (notiz, args = [], opt = {}) => {
   return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
     timeout: 60_000,
-    env: ohneGhKarg({ LAUF_TOKEN: 'T0K', ...opt.env }),
+    env: ohneGhKarg({ LAUF_TOKEN: 'T0K', BEKANNTE_WARNUNGEN_DATEI: BEKANNT_DATEI, ...opt.env }),
   })
 }
 const posts = (r) => r.stdout.match(/^POST /gm)?.length ?? 0

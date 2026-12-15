@@ -14,7 +14,7 @@ const ms = (iso: string) => new Date(iso).getTime()
 let n = 0
 const folge = (titleId: number, date: string, time?: string): ReleaseEvent =>
   ({ id: `f${++n}`, releaseSlug: `r${titleId}`, titleId, date, time, platform: 'crunchyroll', releaseType: 'weekly', episode: n, name: `Titel ${titleId}` }) as ReleaseEvent
-const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einmal', tage, wo: [], allesGesehen: 1 }) as VerpasstEintrag
+const eintrag = (...tage: ReleaseEvent[]) => ({ titelId: 900200, bereich: 'einmal', tage, wo: [], allesGesehen: 1, angefangen: false }) as VerpasstEintrag
 
 /* verpasstTag: nach Berliner Kalendertag des jüngsten Termins, keine 24-h-Grenze. */
 {

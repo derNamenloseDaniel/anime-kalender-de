@@ -1,6 +1,6 @@
 // PreToolUse(Agent): startet ein lokaler Prüfer (subagent_type "pruefer") für einen PR, setzt der Hook den PR vorher auf Entwurf.
 // Warum: der Nacht-Merger überspringt nur Entwürfe (tools/nacht-merger-wahl.mjs); PR 5769 wurde 03.12.2026 auf das CI-ok gemergt,
-// drei Minuten vor dem lokalen „ändern“ — danach hielt zug-herkunft.mjs den Zug an. Der Dirigent setzt beim Merge `gh pr ready`.
+// drei Minuten vor dem lokalen „ändern“ — danach hielt zug-herkunft.mjs den Zug an. `tools/pr-mergen.mjs` setzt `gh pr ready` und endet mit Exit 7; nach grüner Kette erneut aufrufen.
 // Nie blockieren: ohne PR-Nummer oder bei Fehler passiert nichts, der Fehler steht nur auf stderr.
 const { execFileSync } = require('child_process')
 const REPO = 'derNamenloseDaniel/anime-kalender-de'

@@ -5,6 +5,7 @@ import { coverBild } from '../../lib/cover.ts'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
 import type { VerpasstEintrag, VerpasstTag } from '../../lib/verpasst.ts'
+import { VerpasstMarke } from './VerpasstMarke.tsx'
 
 /** „05.12.“ im laufenden Jahr, sonst „05.12.2025“. */
 function tagText(iso: string, jahr: string): string {
@@ -12,18 +13,23 @@ function tagText(iso: string, jahr: string): string {
   return iso.startsWith(jahr) ? voll.slice(0, 6) : voll
 }
 
+const alleFilm = (e: VerpasstEintrag): boolean => e.tage.every((x) => x.releaseType === 'movie')
+
 /** Was offen ist und wann: „Folgen 9–13 · 3 Termine seit 01.11.“, „Kinostart 18.08.“, „Folge 4 · am 02.12.“. */
 export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): string {
   const erster = tagText(e.tage[0]!.date, jahr)
   const letzter = e.tage.at(-1)!
   if (e.bereich === 'kino') return t('verpasst.kinostart', { d: erster })
   /* Ein Film zählt in „gesehen bis“ als Folge 1; angezeigt wird er als Film. */
-  const folgen = e.tage.every((x) => x.releaseType === 'movie')
+  const folgen = alleFilm(e)
     ? t('verpasst.film')
     : e.folgen
       ? folgenText(e.folgen, t)
       : letzter.episode && letzter.platform === 'tv' ? t('verpasst.folge', { n: letzter.episode }) : undefined
-  const wann = e.tage.length > 1 ? t('verpasst.termineSeit', { n: e.tage.length, d: erster }) : t('verpasst.am', { d: tagText(letzter.date, jahr) })
+  /* Mit Folgenspanne trägt die Marke die Anzahl; die Zeile nennt nur Spanne und Beginn („Folgen 1–11 · seit 04.10.“). */
+  const wann = e.tage.length > 1
+    ? t(e.folgen && !alleFilm(e) ? 'verpasst.seit' : 'verpasst.termineSeit', { n: e.tage.length, d: erster })
+    : t('verpasst.am', { d: tagText(letzter.date, jahr) })
   return folgen ? `${folgen} · ${wann}` : wann
 }
 
@@ -78,7 +84,8 @@ export function VerpasstKarte({ e, tag, data, jahr, oeffne, gesehen }: {
         )}
         <span className="flex min-w-0 flex-col gap-1.5">
           <b className="line-clamp-2 text-sm leading-snug" {...kuerzungsHinweis(name)}>{name}</b>
-          <span className="text-xs text-ak-text">{wasUndWann(e, jahr, t)}</span>
+          {e.anzahl !== undefined && !alleFilm(e) && <VerpasstMarke anzahl={e.anzahl} gesamt={titel?.episodes} erschienen={e.allesGesehen} />}
+          <span className={e.anzahl !== undefined && !alleFilm(e) ? "whitespace-nowrap text-[11px] text-ak-text" : "text-xs text-ak-text"}>{wasUndWann(e, jahr, t)}</span>
           <span className="flex flex-wrap gap-1 text-xs">
             {e.wo.map((w) => (
               <span key={w} className="rounded-md border border-ak-rand px-1.5">{w}</span>

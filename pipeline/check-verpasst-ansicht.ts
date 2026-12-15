@@ -56,8 +56,14 @@ function zeige(favoriten: number[]): string {
     ab = stelle + text.length
   }
   assert.ok(html.includes('Folge 1 · am 05.12.'), 'leeres „gesehen bis“: Folge 1 steht da')
-  assert.ok(html.includes('Folgen 7–8 · 2 Termine seit 30.11.'), 'zwei Termine')
+  assert.ok(html.includes('Folgen 7–8 · seit 30.11.'), 'zwei Termine')
   assert.ok(html.includes('Kinostart 20.11.'), 'Kino')
+  /* Marke (15.12.2026): Anzahl groß, „verpasst“ im Wort, Bezug mit Vorlesetext; Film, Kino und Fernsehen ohne Zahl. */
+  const marke = (name: string) => html.split('<li').slice(1).find((k) => k.includes(name)) ?? ''
+  assert.ok(marke('Ein Neuer').includes('>Folge verpasst<') && marke('Ein Neuer').includes('1 von 1 bisher erschienenen Folgen verpasst'), 'Einzelfolge: Singular und Bezug')
+  assert.ok(marke('Zwei Termine').includes('>2<') && marke('Zwei Termine').includes('>Folgen verpasst<') && marke('Zwei Termine').includes('2 von 8 bisher erschienenen'), 'zwei Folgen, Bezug = erschienene')
+  assert.ok(marke('Zwei Termine').includes('data-stufe="2"') && marke('Zwei Termine').includes('bg-ak-anteil-2'), '2 von 8 = 25 %: Stufe 2')
+  for (const name of ['Ein Kinofilm', 'Ein Streamfilm', 'Im Fernsehen']) assert.ok(!marke(name).includes('data-stufe'), `${name}: keine Marke`)
   assert.ok(html.includes('Film · am 01.12.') && !html.includes('Folge 1 · am 01.12.'), 'Film im Stream heißt Film, nicht Folge 1')
   assert.ok(html.includes('Folge 2 · am 03.12.') && html.includes('TOGGO plus'), 'Fernsehen mit Sender')
   assert.ok(!html.includes('Heute Abend'), 'heute 19:00 ist um 18:00 noch nicht erschienen')
@@ -81,7 +87,7 @@ function zeige(favoriten: number[]): string {
   assert.equal(karten.filter((k) => k.includes('data-tag')).length, 2, 'nur diese zwei Karten tragen einen Tag')
   assert.equal(html.split('>Heute</span>').length - 1, 1, 'genau ein Reiter „Heute“')
   assert.equal(html.split('>Gestern</span>').length - 1, 1, 'genau ein Reiter „Gestern“')
-  assert.ok(!alteKarte.includes('data-tag') && !alteKarte.includes('verpasst-heute') && !alteKarte.includes('verpasst-gestern') && !alteKarte.includes('sr-only'), 'vorgestern: kein Rand, kein Reiter, kein Vorlesetext')
+  assert.ok(!alteKarte.includes('data-tag') && !alteKarte.includes('verpasst-heute') && !alteKarte.includes('verpasst-gestern') && !alteKarte.includes('Kürzlich verpasst'), 'vorgestern: kein Rand, kein Reiter, kein „Kürzlich verpasst“')
   assert.ok(html.includes('pt-3'), 'Platz für die Reiter oberhalb der Liste')
 }
 {

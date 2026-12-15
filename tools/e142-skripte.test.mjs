@@ -1,7 +1,7 @@
 // Grenzen und Ablauf von tools/pr-mergen.mjs und tools/zweig-neu-pushen.mjs (E142): enge Freigabe im Auto-Modus nur, solange diese halten.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { prNummer, mergeArgumente, ablauf as mergeAblauf } from './pr-mergen.mjs'
+import { prNummer, mergeArgumente, ablauf as mergeAblauf, EXIT_ENTWURF } from './pr-mergen.mjs'
 import { sperrGrund, fernGrund, pushArgumente, ablauf as pushAblauf } from './zweig-neu-pushen.mjs'
 
 const SHA = 'a'.repeat(40)
@@ -21,11 +21,12 @@ test('pr-mergen: Squash auf festem Kopf, nie --admin, „(#N)“ nicht doppelt',
 })
 
 /** Protokolliert die Schritte des Merge-Ablaufs; der Kopf wechselt nach dem Nachrechnen auf SHA2 (Push dazwischen). */
-function mergeWelt(nachExit) {
+function mergeWelt(nachExit, { entwurf = 'false', bereitExit = 0 } = {}) {
   const schritte = []
   let kopf = SHA
   const exit = mergeAblauf('5949', {
-    lies: (f) => { schritte.push(`lies ${f}`); return f === 'headRefOid' ? kopf : 'fix: x' },
+    lies: (f) => { schritte.push(`lies ${f}`); return f === 'headRefOid' ? kopf : f === 'isDraft' ? entwurf : 'fix: x' },
+    bereit: () => { schritte.push('ready'); return bereitExit },
     rechneNach: () => { schritte.push('nachrechnen'); kopf = SHA2; return nachExit },
     merge: (args) => { schritte.push(`merge ${args.at(-1)}`); return 0 },
   })
@@ -35,7 +36,20 @@ function mergeWelt(nachExit) {
 test('pr-mergen Ablauf: Kopf vor dem Nachrechnen, Merge auf diesem Kopf', () => {
   const { exit, schritte } = mergeWelt(0)
   assert.equal(exit, 0)
-  assert.deepEqual(schritte, ['lies headRefOid', 'nachrechnen', 'lies title', `merge ${SHA}`])
+  assert.deepEqual(schritte, ['lies isDraft', 'lies headRefOid', 'nachrechnen', 'lies title', `merge ${SHA}`])
+})
+
+test('pr-mergen Ablauf: Entwurf → nur ready, Exit 7, kein Nachrechnen und kein Merge', () => {
+  const { exit, schritte } = mergeWelt(0, { entwurf: 'true' })
+  assert.equal(exit, EXIT_ENTWURF)
+  assert.equal(EXIT_ENTWURF, 7)
+  assert.deepEqual(schritte, ['lies isDraft', 'ready'])
+})
+
+test('pr-mergen Ablauf: Entwurf und gh pr ready scheitert → dessen Exit, kein Merge', () => {
+  const { exit, schritte } = mergeWelt(0, { entwurf: 'true', bereitExit: 1 })
+  assert.equal(exit, 1)
+  assert.deepEqual(schritte, ['lies isDraft', 'ready'])
 })
 
 test('pr-mergen Ablauf: Nachrechnen ≠ 0 → kein Merge, Exit durchgereicht', () => {

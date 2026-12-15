@@ -143,4 +143,29 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(kino.get(900091)?.anzahl, undefined, 'Kino hat keine Folgenzahl')
   assert.equal(ordne([folge(900092, 1, '2026-12-05')]).get(900092)?.anzahl, 1, 'eine Folge')
 }
+/* Reihenfolge (15.12.2026): a) angefangen zuerst, b) weniger verpasste Folgen zuerst (ohne Anzahl hinten), c) neueste Folge zuerst. */
+{
+  const reihenfolge = (termine: ReleaseEvent[], bis: Record<number, number> = {}) =>
+    ordneVerpasst(termine, new Set(termine.map((e) => e.titleId)), bis, HEUTE, JETZT).map((e) => e.titelId)
+  const folgen = (id: number, von: number, bis: number, date: string) => Array.from({ length: bis - von + 1 }, (_, i) => folge(id, von + i, date))
+  /* a) angefangen mit vielen offenen Folgen vor nicht angefangen mit einer, obwohl die neuer ist. */
+  assert.deepEqual(reihenfolge([...folgen(900300, 2, 9, '2026-11-20'), folge(900301, 1, '2026-12-06')], { 900300: 1 }), [900300, 900301], 'a) angefangen zuerst')
+  /* b) weniger offen zuerst, auch wenn die andere Serie neuer ist. */
+  assert.deepEqual(reihenfolge([...folgen(900302, 1, 3, '2026-12-06'), folge(900303, 1, '2026-12-01')]), [900303, 900302], 'b) wenig verpasst zuerst')
+  /* c) gleiche Anzahl: neueres Datum zuerst; gleiches Datum behält die Reihenfolge der Eingabe. */
+  assert.deepEqual(reihenfolge([folge(900304, 1, '2026-12-01'), folge(900305, 1, '2026-12-05')]), [900305, 900304], 'c) neuere Folge zuerst')
+  assert.deepEqual(reihenfolge([folge(900320, 1, '2026-12-05'), folge(900321, 1, '2026-12-05')]), [900320, 900321], 'gleiche Schlüssel: stabil')
+  /* ohne Anzahl (Kino) hinter denen mit Anzahl, auch wenn jünger. */
+  assert.deepEqual(reihenfolge([t(900306, '2026-12-06', 'kino', { releaseType: 'movie' }), ...folgen(900307, 1, 3, '2026-12-01')]), [900307, 900306], 'ohne Anzahl hinten')
+  /* gemischt: angefangen (viele, dann ohne Anzahl) vor nicht angefangen (1 neu, 1 alt, 2, ohne Anzahl). */
+  const gemischt = [
+    ...folgen(900310, 2, 9, '2026-11-20'), t(900312, '2026-12-04', 'tv', { episode: 5, sender: 'TOGGO plus' }),
+    folge(900313, 1, '2026-12-02'), folge(900314, 1, '2026-12-06'), ...folgen(900316, 1, 2, '2026-12-03'),
+    t(900315, '2026-12-06', 'kino', { releaseType: 'movie' }),
+  ]
+  assert.deepEqual(reihenfolge(gemischt, { 900310: 1, 900312: 3 }), [900310, 900312, 900314, 900313, 900316, 900315], 'gemischter Fall')
+  const e = (id: number, bis: Record<number, number>) => ordne(gemischt, bis).get(id)
+  assert.equal(e(900310, { 900310: 1 })?.angefangen, true, 'gesehen bis 1: angefangen')
+  assert.equal(e(900310, {})?.angefangen, false, 'leeres „gesehen bis“: nicht angefangen')
+}
 console.log('check-verpasst: ok')

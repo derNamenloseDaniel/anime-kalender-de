@@ -46,7 +46,7 @@ interface Sammlung {
 const zeitpunkt = (e: ReleaseEvent): string => `${e.date} ${e.time ?? ''}`
 const tvHandelNummer = (e: ReleaseEvent): number => e.episode ?? 1
 
-/** Alle Favoriten mit erschienenem, ungesehenem Inhalt, je Bereich, neuester Erscheinungstag zuerst. */
+/** Alle Favoriten mit erschienenem, ungesehenem Inhalt, je Bereich in der Reihenfolge von `vergleicheVerpasst`. */
 export function ordneVerpasst(
   termine: readonly ReleaseEvent[],
   favoriten: ReadonlySet<number>,
@@ -66,7 +66,7 @@ export function ordneVerpasst(
     const eintrag = einordnen(titelId, s, gesehenBis[titelId] ?? 0)
     if (eintrag) liste.push(eintrag)
   }
-  return liste.sort((a, b) => zeitpunkt(b.tage.at(-1)!).localeCompare(zeitpunkt(a.tage.at(-1)!)))
+  return liste.sort(vergleicheVerpasst)
 }
 
 /**

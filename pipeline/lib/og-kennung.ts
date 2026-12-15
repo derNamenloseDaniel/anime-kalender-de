@@ -21,9 +21,9 @@ export const KENNUNG_DATEI = 'kennung.txt'
 const KENNUNG_LAENGE = 10
 
 /** Fingerabdruck der gezeichneten Eingaben samt Gestaltungsfassung. */
-export function ogKennung(karte: KartenDaten): string {
+export function ogKennung(karte: KartenDaten, fassung: string = OG_FASSUNG): string {
   const eingaben = [karte.title, karte.datum, karte.folge, karte.fakt, ...karte.badges.map((b) => [b.text, b.color, b.akzent ? 1 : 0].join('|'))]
-  return createHash('sha1').update(OG_FASSUNG).update('\n').update(JSON.stringify(eingaben)).digest('hex').slice(0, KENNUNG_LAENGE)
+  return createHash('sha1').update(fassung).update('\n').update(JSON.stringify(eingaben)).digest('hex').slice(0, KENNUNG_LAENGE)
 }
 
 /** Kennung des Bilds, das `build-og.ts` am Tag `today` für das Release zeichnet. */

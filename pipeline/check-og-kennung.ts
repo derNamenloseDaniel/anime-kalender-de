@@ -54,7 +54,10 @@ pruefe('Folge zählt mit', ogKennung({ ...karte, folge: 'Folge 99 von 13' }) !==
 pruefe('Faktzeile zählt mit', ogKennung({ ...karte, fakt: '≈ 17:00 Uhr' }) !== k1)
 pruefe('Chip zählt mit', ogKennung({ ...karte, badges: [...karte.badges, { text: 'Läuft', color: '#ff5a36', akzent: true }] }) !== k1)
 pruefe('Akzent des Chips zählt mit', ogKennung({ ...karte, badges: karte.badges.map((b) => ({ ...b, akzent: true })) }) !== k1)
-pruefe('Fassung geht ein', ogKennung(karte) === k1 && OG_FASSUNG.length > 0)
+pruefe('Fassung geht ein: andere Fassung, andere Kennung', ogKennung(karte, `${OG_FASSUNG}-neu`) !== k1 && ogKennung(karte, OG_FASSUNG) === k1)
+/* Fester Wert als Gegenprobe (Orakel nicht aus dem geprüften Modul): ändert sich er, ändert sich die Kennung aller Bilder — dann bewusst `OG_FASSUNG` zählen und den Wert nachziehen. */
+const FEST = ogKennung({ title: 'T', datum: 'Fr, 01.01.', folge: 'Folge 1 von 2', fakt: '17:00 Uhr', badges: [{ text: 'Netflix', color: '#e50914' }, { text: 'Läuft', color: '#ff5a36', akzent: true }] }, 'fest-1')
+pruefe('Fester Kennungswert für feste Eingaben', /^[0-9a-f]{10}$/.test(FEST) && FEST === 'a791556cba', FEST)
 
 const liste = liesKennungen(schreibKennungen(new Map([['b', '2'], ['a', '1']])))
 pruefe('Liste: Rundlauf, sortiert geschrieben', liste.get('a') === '1' && liste.get('b') === '2' && schreibKennungen(liste) === 'a 1\nb 2\n')

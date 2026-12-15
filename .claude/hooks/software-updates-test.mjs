@@ -67,7 +67,45 @@ try {
   const git = await meldung()
   assert.match(git, /schtasks \/\/run \/\/tn Claude-Updates/, 'Git fällig: schtasks-Weg')
   assert.doesNotMatch(git, /npm install/, 'Git allein fällig: kein npm-Weg')
-  console.log('software-updates-test: ok (gleich, neu, leer, alter Zustand, nur fällige, Weg je Quelle)')
+
+  // Fehlerpfad: Netz weg, Antwort nicht ok, Programm fehlt. Keine Ausnahme, Zustand geschrieben, am selben Tag kein zweiter Abruf.
+  const echtesFetch = globalThis.fetch
+  globalThis.fetch = async () => { fetchAufrufe++; throw new Error('offline') }
+  setze({ zeit: 0, faellig: [] })
+  assert.equal(await meldung(), '', 'fetch wirft: keine Meldung, keine Ausnahme')
+  assert.ok(JSON.parse(readFileSync(stateDatei, 'utf8')).zeit > 0, 'fetch wirft: Zustand trotzdem geschrieben')
+  const nachFehler = fetchAufrufe
+  await meldung()
+  assert.equal(fetchAufrufe, nachFehler, 'fetch wirft: am selben Tag kein zweiter Abruf')
+
+  globalThis.fetch = async () => { fetchAufrufe++; return { ok: false } }
+  setze({ zeit: 0, faellig: [] })
+  assert.equal(await meldung(), '', 'Antwort nicht ok: keine Meldung')
+  assert.ok(JSON.parse(readFileSync(stateDatei, 'utf8')).zeit > 0, 'Antwort nicht ok: Zustand geschrieben')
+
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('registry.npmjs.org')) { fetchAufrufe++; throw new Error('offline') }
+    return echtesFetch(url)
+  }
+  lokaleVersion = '2.56.0'
+  setze({ zeit: 0, faellig: [] })
+  assert.match(await meldung(), /Git 2\.56\.0 → 2\.56\.1/, 'Claude-Abruf wirft: Git wird trotzdem gemeldet')
+
+  globalThis.fetch = echtesFetch
+  const claudeQ = QUELLEN.find((q) => q.name === 'Claude')
+  const gitQ = QUELLEN.find((q) => q.name === 'Git')
+  const claudeLokalErsatz = claudeQ.lokal
+  const gitLokalErsatz = gitQ.lokal
+  claudeQ.lokal = () => null
+  gitQ.lokal = () => { throw new Error('ENOENT') }
+  setze({ zeit: 0, faellig: [] })
+  assert.equal(await meldung(), '', 'Paket fehlt, Programm fehlt: keine Meldung, keine Ausnahme')
+  const ohneProgramm = JSON.parse(readFileSync(stateDatei, 'utf8'))
+  assert.equal(ohneProgramm.lokal.Git, null, 'Programm fehlt: lokal als null gespeichert')
+  assert.equal(ohneProgramm.lokal.Claude, null, 'Paket fehlt: lokal als null gespeichert')
+  claudeQ.lokal = claudeLokalErsatz
+  gitQ.lokal = gitLokalErsatz
+  console.log('software-updates-test: ok (gleich, neu, leer, alter Zustand, nur fällige, Weg je Quelle, Fehlerpfad)')
 } finally {
   rmSync(home, { recursive: true, force: true })
 }

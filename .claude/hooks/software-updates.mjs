@@ -45,10 +45,15 @@ const istFaellig = (st, q) => st.faellig.some((f) => f.startsWith(`${q.name} `))
 async function pruefen() {
   const ergebnis = { zeit: Date.now(), faellig: [], lokal: {} }
   for (const q of QUELLEN) {
-    const lokal = q.lokal()
-    ergebnis.lokal[q.name] = lokal
-    const neu = await q.neueste()
-    if (lokal && neu && neu !== lokal) ergebnis.faellig.push(`${q.name} ${lokal} → ${neu}`)
+    // Eine Quelle, die wirft (offline, Zeitlimit, Programm fehlt), verdeckt die anderen nicht und hält den Tages-Cache nicht auf.
+    try {
+      const lokal = q.lokal()
+      ergebnis.lokal[q.name] = lokal
+      const neu = await q.neueste()
+      if (lokal && neu && neu !== lokal) ergebnis.faellig.push(`${q.name} ${lokal} → ${neu}`)
+    } catch {
+      ergebnis.lokal[q.name] ??= null
+    }
   }
   mkdirSync(join(homedir(), '.claude', 'hooks', 'state'), { recursive: true })
   writeFileSync(STATE, JSON.stringify(ergebnis))

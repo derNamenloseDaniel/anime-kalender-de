@@ -16,7 +16,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 1 | 0 | 0.0 % | Flagge |
 | crunchyroll | 6 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 143 | 0 | 0.0 % | Flagge |
+| primevideo | 144 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
@@ -432,7 +432,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Doreiku: The Animation (100251) | Crunchyroll | crunchyroll:G9DUEPEE7 | ja |
 | Doreiku: The Animation (100251) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.06d12f02-0973-423a-afad-92331c22d4fb | ja |
 | Attack on Titan Movie Teil 3: Gebrüll des Erwachens (100465) | Crunchyroll | crunchyroll:GX9UQK0MQ | ja |
-| My Hero Academia: Two Heroes (100723) | Crunchyroll | crunchyroll:G7PU4VPZ5 | nein |
+| My Hero Academia: Two Heroes (100723) | Crunchyroll | crunchyroll:GQJUGVWQ1 | nein |
 | Pokémon: Der Film - Die Macht in uns (100744) | Amazon Video | amazon:amzn1.dv.gti.58b902ad-efa7-d5f9-51b7-d9d23025bdf8 | ja |
 | Mirai: Das Mädchen aus der Zukunft (100749) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.76b88c3d-f4d1-abdd-ae9c-89d347661e46 | ja |
 | Dragon Ball Super: Broly (101302) | Crunchyroll | crunchyroll:G4VUQ85VV | nein |
@@ -619,14 +619,14 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Reign of the Seven Spellblades (142598) | Crunchyroll | crunchyroll:G0DUNDN8K | nein |
 | Reign of the Seven Spellblades (142598) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3a7a6c8e-8ca1-4393-8b16-10778bb9bc35 | nein |
 | Tunnel to Summer (142769) | Amazon Video | amazon:amzn1.dv.gti.6b0e8caf-3776-4e64-8d9e-8d54294b8d88 | ja |
-| Suzume (142770) | Crunchyroll | crunchyroll:G9DUE5537 | nein |
+| Suzume (142770) | Crunchyroll | crunchyroll:G50UZXXWP | nein |
 | Suzume (142770) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.29328f26-ef83-4bfc-983e-2eb64a0696c8 | nein |
 | Ayakashi Triangle (142849) | Crunchyroll | crunchyroll:GD9UVXDVJ | nein |
 | Ayakashi Triangle (142849) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0dd46e2d-45e7-41a1-b665-f8ffa219cfc7 | nein |
 | Lycoris Recoil (143270) | Crunchyroll | crunchyroll:GPWU8X3KW | ja |
 | Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | nein |
 | Insomniacs after School (143653) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.eefa45cc-f921-4804-83e6-f259301a5dbb | ja |
-| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:GD9UV33DP | nein |
+| Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:G31UX44DM | nein |
 | Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | nein |
 | Bibliophile Princess (144533) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.c440fb64-cb84-49ad-8134-eea3e6b13015 | ja |
 | Helck (145140) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.50380163-bcb9-491d-bdc9-68df8e239b30 | ja |
@@ -634,7 +634,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Shinobi no Ittoki (145604) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.c9d9bf3e-016b-41d4-bc40-187e8f06c68d | nein |
 | NieR:Automata Ver1.1a (145665) | Crunchyroll | crunchyroll:G50UZ5VDM | ja |
 | NieR:Automata Ver1.1a (145665) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.96f14089-6dde-4e53-9e32-bd6eddfa0e17 | ja |
-| Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll | crunchyroll:G7PU3P5GE | nein |
+| Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll | crunchyroll:GWDU7V9ZK | nein |
 | Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ace6b3ba-9d82-49c9-883d-da10bb274f0a | nein |
 | I’ve Somehow Gotten Stronger When I Improved My Farm-Related Skills (145815) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b8512336-9f32-41be-a161-33c8e306f8af | ja |
 | Vermeil in Gold (146210) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d1b34ba3-3cdd-472a-839b-c7500015a14f | ja |

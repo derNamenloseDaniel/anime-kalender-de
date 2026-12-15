@@ -1,7 +1,7 @@
 /**
  * Wächter (Daniel, 15.12.2026, „Reborn as a Space Mercenary“): Anbieter-Pillen im Kasten „Abo“ stehen nebeneinander, wo Platz ist, und bei keiner
  * Breite überdeckt die Blase („✓ Deutsch“) oder der Eckknopf (Kalender) einer Pille eine andere. Rendert die echte `KastenPillen` mit zwei bis drei Pillen
- * (echte `Pille`, `DubStatus`, `MerkenKnopf`) samt gebautem CSS (`dist/`) in Chromium und misst bei 360, 412 und 1280 px (Panel: `max-w-lg` mit 16 px Rand,
+ * (echte `Pille`, `DubStatus`, `MerkenKnopf`) samt gebautem CSS (`dist/`) in Chromium und misst bei 360, 405 (knapp über dem Umbruchpunkt), 412 und 1280 px (Panel: `max-w-lg` mit 16 px Rand,
  * also 480 px Inhalt; darunter Seitenbreite minus Ränder), hell und dunkel:
  * - Blase und Eckknopf überdecken keine andere Pille (Bounding-Boxen gegen alle anderen Pillen samt deren Blase und Knopf),
  * - frühere Pille liegt über späterer (`elementFromPoint` an der Eckknopfmitte trifft den eigenen Knopf),
@@ -38,6 +38,7 @@ const FAELLE: { name: string; unten: string; farbe: string }[] = [
 /** Seitenbreite → Breite des Pillenbereichs (Handy: Seite minus 2 × 16 px; Desktop: Panel `max-w-lg` minus 2 × 16 px Rand). */
 const BREITEN = [
   { seite: 360, bereich: 328 },
+  { seite: 405, bereich: 373 },
   { seite: 412, bereich: 380 },
   { seite: 1280, bereich: 480 },
 ]

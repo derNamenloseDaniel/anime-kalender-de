@@ -14,16 +14,16 @@ npx tsx tools/ziele-farben.mts
 
 ## Erwartet
 `~/.claude/hooks/state/ziele-prs.json` mit frischer Änderungszeit; `ziele-farben.mts` zeigt je Ziel `status` und Grund. Regeln:
-- grün: In-Arbeit-Zeile in `stand.md` (≤ 2 Tage) mit Ziel-Kennzeichen oder offener PR mit Ziel-Label (≤ 24 h)
-- gelb: Als-Nächstes-Zeile
-- rot: letzter Merge älter als 24 h
-- grau: sonst
+- grün: offener PR mit Ziel-Label in 24 h aktualisiert oder PR mit Label in 24 h gemergt
+- gelb: keine Code-Bewegung, aber frische Zeile (In Arbeit oder Als Nächstes, ≤ 2 Tage, nicht wartend) mit Ziel-Kennzeichen
+- rot: weder Bewegung noch frische Zeile
+- grau: nur PR-Daten fehlen oder sind älter als 1 h
 
 Kennzeichen und Labels: 1 Daten/`ziel-daten`, 2 Autonomie/`ziel-autonomie`, 3 Code/`ziel-fehlerfrei`, 4 Live5/`ziel-schnell-live`.
 
 ## Fallen
 - Der Mod liest `ziele-prs.json`, nicht GitHub; ohne `--jetzt` bleibt der alte Stand bis zum nächsten Hook-Lauf.
-- Grau trotz Arbeit: In-Arbeit-Zeile ohne Ziel-Kennzeichen oder PR ohne Ziel-Label. Label am PR setzen, nicht den Mod ändern.
+- Rot trotz Arbeit: In-Arbeit-Zeile ohne Ziel-Kennzeichen oder PR ohne Ziel-Label. Label am PR setzen, nicht den Mod ändern.
 - Die Leiste zeichnet erst beim nächsten Turn neu.
 
 ## Belegt

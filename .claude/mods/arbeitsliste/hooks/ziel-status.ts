@@ -1,8 +1,9 @@
 // Status je Ziel im Ziele-Kasten (Daniel, 13.12.2026): Zeile „zuletzt“, Zeile „aktiv“ (nur wenn etwas läuft) und die Farbe der Kugel.
 // Quellen: Aufgaben = stand.md-Zeilen mit Kennzeichen (Ziel Daten/Autonomie/Code/Live5, Pflicht seit 08.11.2026, Hook stand-prs.js),
 // PRs = Label ziel-<name> (gesetzt von tools/pr-einreichen.sh und tools/cloud-abgabe.mjs), gelesen aus ziele-prs.json (Hook ziele-prs.js).
-// Farbe: grün = aktiv (In-Arbeit-Zeile seit gestern oder offener PR, in 24 h bewegt), gelb = geplant (Als-Nächstes-Zeile seit gestern),
-// rot = letzter gemergter PR über 24 h her, grau = unbekannt (PR-Daten fehlen oder älter als 1 h, noch kein PR mit Tag, oder zuletzt < 24 h).
+// Farbe (Daniel, 15.12.2026): grün = Code bewegt sich (offener PR mit Ziel-Label in 24 h aktualisiert oder PR mit Label in 24 h gemergt),
+// gelb = keine Code-Bewegung, aber frische Zeile (In Arbeit oder Als Nächstes, Eingang < 2 Tage, nicht wartend): geplant oder angefangen, ohne PR,
+// rot = keine Code-Bewegung und keine frische Zeile (auch wenn nie ein PR mit Label existierte), grau = nur PR-Daten fehlen oder sind älter als 1 h.
 // plan.md `[aktiv]`/`[bald]` zählen nicht: sie tragen kein Datum und stünden sonst wochenlang grün/gelb über einem roten Ziel.
 import { auswerten } from './stand-kennzeichen.mjs'
 import type { ZielAktiv, ZielStatus } from '../types'
@@ -43,7 +44,7 @@ type Ergebnis = { zuletzt: string | null; aktiv: ZielAktiv | null; status: ZielS
 export function zielZustand(ordner: string, { stand, prs, jetzt }: Kontext): Ergebnis {
   const ziel = ZIEL_JE_ORDNER[ordner.split('-')[0]!]
   if (!ziel) return { zuletzt: null, aktiv: null, status: 'grau' }
-  const zeilen = auswerten(stand, jetzt).rangliste.filter(e => e.k.ziel === ziel.kennzeichen && e.k.wartet === null && jetzt - e.eingang < ZEILE_FRISCH)
+  const zeilen = auswerten(stand, jetzt).rangliste.filter(e => e.k.ziel === ziel.kennzeichen && (e.abschnitt === 'In Arbeit' || e.abschnitt === 'Als Nächstes') && e.k.wartet === null && jetzt - e.eingang < ZEILE_FRISCH)
   const eigene = (prs ?? []).filter(p => p.ziele.includes(ziel.label))
 
   const kandidaten: (ZielAktiv & { zeit: number })[] = [
@@ -58,13 +59,14 @@ export function zielZustand(ordner: string, { stand, prs, jetzt }: Kontext): Erg
 
   const gemergt = eigene.filter(p => p.gemergt).sort((a, b) => Date.parse(b.gemergt!) - Date.parse(a.gemergt!))[0]
   const zuletzt = gemergt ? `${berlinDatum(Date.parse(gemergt.gemergt!))} #${gemergt.nr} ${aenderung(gemergt.titel)}` : null
-  const geplant = zeilen.some(e => e.abschnitt === 'Als Nächstes')
-
-  const status: ZielStatus = aktiv ? 'aktiv' : geplant ? 'geplant' : gemergt && jetzt - Date.parse(gemergt.gemergt!) > TAG ? 'rot' : 'grau'
+  const jung = (z: string | null) => !!z && jetzt - Date.parse(z) < TAG
+  const codeBewegt = eigene.some(p => (p.zustand === 'OPEN' && jung(p.geaendert)) || jung(p.gemergt))
+  // Ohne frische PR-Daten ist „keine Bewegung“ nicht belegt: grau statt rot/gelb.
+  const status: ZielStatus = prs === null ? 'grau' : codeBewegt ? 'aktiv' : zeilen.length > 0 ? 'geplant' : 'rot'
   return { zuletzt, aktiv, status }
 }
 
-/** ziele-prs.json des Hooks → PR-Liste; fehlt, kaputt oder letzter Erfolg (`stand`) älter als 1 h: null (dann nie rot, nur grau). */
+/** ziele-prs.json des Hooks → PR-Liste; fehlt, kaputt oder letzter Erfolg (`stand`) älter als 1 h: null (dann nur grau). */
 export function lesePrs(text: string, jetzt: number): ZielPr[] | null {
   try {
     const j = JSON.parse(text) as { prs?: unknown; stand?: unknown }

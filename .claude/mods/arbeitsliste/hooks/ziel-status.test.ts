@@ -45,27 +45,32 @@ test('Fehlerfrei (Code): offener PR in 24 h bewegt ist aktiv, Datum = Anlage; gr
   expect(zielZustand('3-fehlerfrei', { ...k, prs: [] }).aktiv).toEqual({ datum: '13.12.', thema: 'Pille „Fg. 1–11“ trotz Folge 12 seit 15:30' })
 })
 
-test('Autonomie: Zeile von gestern zählt noch als aktiv; zuletzt = jüngster Merge, ungekürzt', () => {
+test('Autonomie: frische In-Arbeit-Zeile, letzter Merge 30 h her = gelb (keine Code-Bewegung); zuletzt = jüngster Merge, ungekürzt', () => {
   const z = zielZustand('2-autonomie', k)
-  expect([z.status, z.aktiv?.datum, z.zuletzt]).toEqual(['aktiv', '12.12.', '12.12. #6770 Halt erst nach Wiederholung'])
-  // zwei Tage später: Zeile veraltet → rot (letzter Merge über 24 h)
+  expect([z.status, z.aktiv?.datum, z.zuletzt]).toEqual(['geplant', '12.12.', '12.12. #6770 Halt erst nach Wiederholung'])
+  // Merge 26 h her, frische Zeile → gelb; Merge 23 h her → grün
+  const merge = (h: number) => zielZustand('2-autonomie', { ...k, prs: [pr(1, 'x', 'ziel-autonomie', 'MERGED', h)] }).status
+  expect([merge(26), merge(23)]).toEqual(['geplant', 'aktiv'])
+  // zwei Tage später: Zeile veraltet, keine Bewegung → rot
   const spaeter = zielZustand('2-autonomie', { ...k, jetzt: JETZT + 48 * STUNDE })
   expect([spaeter.status, spaeter.aktiv]).toEqual(['rot', null])
 })
 
-test('Volle Daten: alte Zeile nicht aktiv; Als-Nächstes von heute = geplant (gelb); ohne sie und Merge < 24 h grau', () => {
+test('Volle Daten: Merge < 24 h = grün; ohne PR: Als-Nächstes von heute = gelb; ohne frische Zeile = rot', () => {
   const z = zielZustand('1-volle-daten', k)
-  expect([z.status, z.aktiv, z.zuletzt]).toEqual(['geplant', null, '13.12. #6701 Belege Herbst'])
-  const ohne = zielZustand('1-volle-daten', { ...k, stand: STAND.replace(/^- .*Neues Daten-Thema.*$/m, '') })
-  expect(ohne.status).toBe('grau')
+  expect([z.status, z.aktiv, z.zuletzt]).toEqual(['aktiv', null, '13.12. #6701 Belege Herbst'])
+  expect(zielZustand('1-volle-daten', { ...k, prs: [] }).status).toBe('geplant')
+  const ohne = zielZustand('1-volle-daten', { ...k, prs: [], stand: STAND.replace(/^- .*Neues Daten-Thema.*$/m, '') })
+  expect(ohne.status).toBe('rot')
 })
 
-test('Schnell live (Live5): wartende Zeile zählt nicht, alter offener PR nicht; ohne Merge grau', () => {
-  expect(zielZustand('4-schnell-live', k)).toEqual({ zuletzt: null, aktiv: null, status: 'grau' })
+test('Schnell live (Live5): wartende Zeile zählt nicht, alter offener PR nicht; keine Bewegung, nie gemergt = rot', () => {
+  expect(zielZustand('4-schnell-live', k)).toEqual({ zuletzt: null, aktiv: null, status: 'rot' })
 })
 
-test('ohne PR-Daten (Hook lief nie oder zu alt): nie rot; unbekannter Ordner grau', () => {
+test('ohne PR-Daten (Hook lief nie oder zu alt): nur grau, auch mit frischer Zeile; unbekannter Ordner grau', () => {
   expect(zielZustand('2-autonomie', { ...k, prs: null, jetzt: JETZT + 48 * STUNDE }).status).toBe('grau')
+  expect(zielZustand('1-volle-daten', { ...k, prs: null }).status).toBe('grau')
   expect(zielZustand('9-sonstiges', k)).toEqual({ zuletzt: null, aktiv: null, status: 'grau' })
 })
 

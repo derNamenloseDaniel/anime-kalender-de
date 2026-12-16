@@ -1,0 +1,3 @@
+## TMDB-Staffel nur im Startjahr des Titels (16.10.2026)
+
+`findeStaffel` nahm bei genau einem Längentreffer die Staffel ohne Jahrprobe. `passendeStaffel` (`shared/folgen-anker.ts`) verlangt das gleiche Startjahr; kein Nachbarjahr (die sechs Fälle mit einem Jahr Abstand: 3 falsch, 2 richtig, 1 unklar, Hand-Urteil im PR). Die Laufzeit prüft weiter nur der Reihenkopf: beim eigenen Eintrag verlor sie 5 richtige gegen 1 falsche Staffel. Gemessen: 734 Titel hatten eine Staffel, 723 behalten sie; `ordneFolgenZu` nimmt zuerst aniSearch, alle 11 Fälle haben aniSearch-Folgen, der Schaden in `folgen-zuordnung.json` war also nur möglich, nicht belegt.

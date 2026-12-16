@@ -20,7 +20,7 @@ name: D1-Migrationen einspielen
 #
 # **Grenze:** Folgen zwei Pushes dicht aufeinander, hält `concurrency` nur den jüngsten wartenden Lauf; dessen `before..after` kennt die
 # Migration des verworfenen nicht → Abgleich rot („offen, aber nicht im Push neu“). Das ist gewollt (lieber rot als raten): Daniel
-# oder der Dirigent spielt diese eine ein (`betrieb.md`, „D1-Migrationen über CI“).
+# oder der Dirigent spielt diese eine ein (`betrieb/d1-migrationen-ueber-ci-06-12-2026.md`, „D1-Migrationen über CI“).
 
 on:
   push:

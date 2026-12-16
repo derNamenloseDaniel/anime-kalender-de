@@ -1,7 +1,7 @@
 /**
  * Grenzen der Lighthouse-Messung (`lighthouse-messen.mjs`), je Profil (`pr`: Build in der PR-Kette, `live`: anime-kalender.de) und Seite.
  * Obergrenzen: lcp/tbt in ms, cls, bytes (Übertragung gesamt, mit Covern); Untergrenzen: Kategorien in Punkten.
- * Ratsche: eine Grenze darf nur strenger werden (Prüfung gegen main im PR), außer der Schritt steht in `LOCKERUNGEN` (unten). Herleitung: docs/wissen/betrieb.md, „Lighthouse und Leerlauf als Wächter“.
+ * Ratsche: eine Grenze darf nur strenger werden (Prüfung gegen main im PR), außer der Schritt steht in `LOCKERUNGEN` (unten). Herleitung: docs/wissen/betrieb/lighthouse-und-leerlauf-als-waechter-18-11-2026-pr-4182.md, „Lighthouse und Leerlauf als Wächter“.
  *
  * Basis 18.11.2026, je Median aus 3 Läufen auf CI-Runnern: zwei PR-Läufe gegen dist (44259412724, 44260602007) und drei Live-Läufe (44259410560, 44260603953, 44261473268).
  * Budget LCP ≤ 2500, CLS ≤ 0,1, TBT ≤ 200 wo auf jedem Runner eingehalten; sonst Ratsche = höchster Median × 1,15 (LCP, ±10 %) bzw. × 1,3 (TBT).
@@ -18,7 +18,7 @@ export const SEITEN = {
 
 /**
  * TBT (ms, Obergrenze) und Performance (Punkte, Untergrenze) je Runner-Band (benchmarkIndex; Urteil: `lighthouse-urteil.mjs`, `grenzeFuer`).
- * Grundgrenze = schnelle Runner (≥ 3250), `-mittel` 2750–3250, `-langsam` darunter; Herleitung: betrieb.md, „TBT auf den Runner normiert“.
+ * Grundgrenze = schnelle Runner (≥ 3250), `-mittel` 2750–3250, `-langsam` darunter; Herleitung: betrieb/tbt-auf-den-runner-normiert-21-11-2026-nachlauf-datenbank.md, „TBT auf den Runner normiert“.
  * TBT seit 24.11.2026: p99 des Bands × 1,15 (auf 10 aufgerundet) aus 557 Läufen vom 21.11. 01:37 bis 24.11. 15:21 UTC (n = 129–258 je Band;
  * Bericht tbt-baender-2026-11-24.md nur auf Zweig analyse/tbt-baender-2411, Commit 404c945836). Performance seit 21.11.2026: niedrigster Lauf-Median − 4 aus 68 Läufen.
  */

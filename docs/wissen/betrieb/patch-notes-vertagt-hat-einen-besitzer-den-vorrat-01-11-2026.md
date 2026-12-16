@@ -1,0 +1,9 @@
+## Patch Notes: „vertagt“ hat einen Besitzer, den Vorrat (01.11.2026)
+
+**Anlass:** Daniel, 01.11.2026 00:41 („Patch Notes: keine ist komisch“). Gezählt an den gemergten PRs seit 29.10.2026 (`gh pr list --state merged --search "merged:>=2026-10-29"`, 245 PRs, 94 mit der Zeile „Patch Notes: keine – …“): 7 sagten in Wahrheit „wirkt erst nach dem nächsten Lauf/Bau“ (2547, 2532, 2528, 2515, 2388, 2362, 2354); für keinen folgte je ein Eintrag, die Vertagung hatte keinen Besitzer.
+
+**Regel:** Wer die Patch Note auf die Zeit nach einem Lauf oder Bau verschiebt, schreibt „Patch Notes: vertagt – <Grund>“ und legt den Entwurf als `data/patchnotes/vorrat/<name>.yaml` an (Felder wie ein Eintrag, dazu `wartetAuf` und `seit`, kein `datum`). `tools/check-patchnotes-pflicht.mjs` verlangt die Datei; dieselbe Pflicht gilt für eine „keine“-Zeile, deren Grund nach „später“, „wirkt erst“ oder „nächster Lauf/Bau/Abruf“ klingt (gegen die 94 echten Zeilen gemessen: genau die 7, kein Fehlalarm). Ist wirklich nichts Sichtbares zu erwarten, bleibt „keine“ ohne diese Wörter.
+
+**Freigabe:** Der Bau liest den Unterordner nicht. `npx tsx pipeline/patchnotes-vorrat.ts frei <name>` verschiebt die Datei in `data/patchnotes/` und streicht `wartetAuf`/`seit`; der Tag des Eintrags ist der Tag des Commits, der die verschobene Datei anlegt, also der Freigabetag (Anlagetag wie überall, `--no-renames`; Test mit echtem git in `pipeline/check-patchnotes-vorrat.ts`). `liste` zeigt, was wartet. Freigeben darf, wer die Wirkung am Datensatz belegt hat (Datei in `public/data/` lesen), im Zweifel der tägliche Patch-Notes-Lauf.
+
+**Wache:** `tools/delta-pruefen.mjs` (täglich in `delta-wache.yml`) wird rot und nennt Name und Wartegrund, wenn ein Eintrag länger als `VORRAT_MAX_TAGE` (7) Tage im Vorrat liegt. Der Skill `patchnotes-autor` (`.claude/skills/`, Schritt 2b) liest den Vorrat im täglichen Lauf mit `pipeline/patchnotes-vorrat.ts liste`.

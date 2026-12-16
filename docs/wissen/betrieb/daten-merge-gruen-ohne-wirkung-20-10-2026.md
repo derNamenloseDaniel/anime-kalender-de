@@ -1,0 +1,3 @@
+## Daten-Merge: grün ohne Wirkung (20.10.2026)
+
+Lauf 39397639406 (`claude-daten-merge.yml`) endete grün, PR 1556 blieb im Konflikt: `daten-pr-mergen.sh` meldete nur eine Notice. Seit dem Fix ist ein nicht MERGEABLE-er PR nach dem Claude-Schritt ein `::error` und macht den Lauf rot; der Schritt „Ablauf von Claude zeigen“ (`tools/claude-ablauf-zeigen.mjs`) druckt Aufrufe und Ergebnis aus `claude-execution-output.json` ins Protokoll (die Action druckt sonst nur Init und Ergebnis). Klasse: 5 Läufe seit 16.10. mit Claude-Schritt, 2 davon ließen PR 1556 offen. Tools: `gh run view <id> --log` zeigt jetzt die Ursache.

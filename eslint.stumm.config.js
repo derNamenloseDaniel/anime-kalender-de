@@ -7,10 +7,10 @@ import tsParser from '@typescript-eslint/parser'
  * wer bewusst schweigt, schreibt das Warum hinein. Inline-`eslint-disable` gilt hier nicht (noInlineConfig).
  */
 const NUR_RETURN = 'CatchClause > BlockStatement[body.length=1] > ReturnStatement'
-const MELDUNG = 'catch liefert nur einen Leerwert: loggen, werfen oder ein Ergebnis mit Fehlerfeld zurückgeben (docs/wissen/betrieb.md, „Stumme Fehlerpfade“)'
+const MELDUNG = 'catch liefert nur einen Leerwert: loggen, werfen oder ein Ergebnis mit Fehlerfeld zurückgeben (docs/wissen/betrieb/stumme-fehlerpfade-sind-eine-ratsche-in-check-logic-13-11.md, „Stumme Fehlerpfade“)'
 // Promise-Form: `.catch(() => null | [] | {} | undefined | void 0)` und `.catch(() => {})`; hier hilft kein Kommentar, geloggt wird
 const PROMISE_CATCH = "CallExpression[callee.property.name='catch'] > ArrowFunctionExpression"
-const MELDUNG_PROMISE = '.catch schluckt den Fehler (Leerwert/leerer Block): loggen, werfen oder ein Ergebnis mit Fehlerfeld liefern (docs/wissen/betrieb.md, „Stumme Fehlerpfade“)'
+const MELDUNG_PROMISE = '.catch schluckt den Fehler (Leerwert/leerer Block): loggen, werfen oder ein Ergebnis mit Fehlerfeld liefern (docs/wissen/betrieb/stumme-fehlerpfade-sind-eine-ratsche-in-check-logic-13-11.md, „Stumme Fehlerpfade“)'
 
 const regeln = {
   'no-empty': 'error',

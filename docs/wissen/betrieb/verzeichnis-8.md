@@ -1,0 +1,13 @@
+# Betrieb: Läufe, Worker, Git, Prüfungen — Verzeichnis 8 von 8
+
+Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [betrieb.md](../betrieb.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Prüfungen, die Doku lesen (Stand 11.12.2026)](pruefungen-die-doku-lesen-stand-11-12-2026.md) (weiter: [2](pruefungen-die-doku-lesen-stand-11-12-2026-teil-2.md), [3](pruefungen-die-doku-lesen-stand-11-12-2026-teil-3.md))
+- [Läufe senken: Merger nur vom Prüfer-Ende, Nachtrag-Job nur mit Kopf (10.12.2026)](laeufe-senken-merger-nur-vom-pruefer-ende-nachtrag-job-nur.md)
+- [Gestapelte PRs nach dem Squash des Basis-PR nachziehen (12.12.2026, N-222, Anlass N-211 / PR 6614)](gestapelte-prs-nach-dem-squash-des-basis-pr-nachziehen-12.md)
+- [Worker-Wächter melden an Claude (12.12.2026)](worker-waechter-melden-an-claude-12-12-2026.md)
+- [Delta-Wache: beurteilte Rückgänge stehen als „erklärt, nicht rot“ (12.12.2026, N-296)](delta-wache-beurteilte-rueckgaenge-stehen-als-erklaert.md)
+- [Wochenwache nennt ihren Stand und zählt gegen zug (13.12.2026, N-320)](wochenwache-nennt-ihren-stand-und-zaehlt-gegen-zug-13-12.md)
+- [Fremde Netflix-Adressen in Staffelliste und Handbeleg (13.12.2026)](fremde-netflix-adressen-in-staffelliste-und-handbeleg-13-12.md)
+- [Festes Maß „Workflow-Werkzeuge ohne Mutationsliste“ (13.12.2026, N-354)](festes-mass-workflow-werkzeuge-ohne-mutationsliste-13-12.md)
+- [Nacht-Merger: Ankerprüfung bei 300 oder mehr Dateien im Vergleich (N-366, 13.12.2026)](nacht-merger-ankerpruefung-bei-300-oder-mehr-dateien-im.md)

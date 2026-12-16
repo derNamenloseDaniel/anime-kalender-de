@@ -1,0 +1,2 @@
+<!-- Fortsetzung von „PR-Kette vor dem Merge nachrechnen (19.10.2026)“ (Teil 7 von 9), Teil 1: pr-kette-vor-dem-merge-nachrechnen-19-10-2026.md -->
+- **Die Freigabe bleibt:** Das Wiederöffnen startet nur die Kette; Kopf, Urteil „Prüfer-Review für <Kopf>“ und Ruleset-Freigabe bleiben (kein Push), und seit 21.11.2026 startet `nach-kette` den Prüfer nicht, weil der Kopf sein Urteil hat. Wird an einem geschlossenen PR gepusht und er danach geöffnet, hat der neue Kopf kein Urteil: das Kettenende startet den Prüfer (von Hand: `gh workflow run pr-pruefer.yml --ref main -f pr=<N>`).

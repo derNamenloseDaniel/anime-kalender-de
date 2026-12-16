@@ -1,0 +1,28 @@
+# Betrieb: Läufe, Worker, Git, Prüfungen — Verzeichnis 4 von 8
+
+Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [betrieb.md](../betrieb.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [D1-Schutz: Plan-Tor und Tagesbudget vor `--remote` (14.10.2026)](d1-schutz-plan-tor-und-tagesbudget-vor-remote-14-10-2026.md) (weiter: [2](d1-schutz-plan-tor-und-tagesbudget-vor-remote-14-10-2026-teil-2.md), [3](d1-schutz-plan-tor-und-tagesbudget-vor-remote-14-10-2026-teil-3.md))
+- [Titelzeile für Netflix (Migration 056) und Einspielen: Export, lokal bauen, einfügen (14.10.2026)](titelzeile-fuer-netflix-migration-056-und-einspielen-export.md) (weiter: [2](titelzeile-fuer-netflix-migration-056-und-einspielen-export-teil-2.md), [3](titelzeile-fuer-netflix-migration-056-und-einspielen-export-teil-3.md), [4](titelzeile-fuer-netflix-migration-056-und-einspielen-export-teil-4.md))
+- [Auswertungen und Einmal-SQL nur an der Meldungskopie, nie an der echten D1 (14.10.2026)](auswertungen-und-einmal-sql-nur-an-der-meldungskopie-nie-an.md) (weiter: [2](auswertungen-und-einmal-sql-nur-an-der-meldungskopie-nie-an-teil-2.md), [3](auswertungen-und-einmal-sql-nur-an-der-meldungskopie-nie-an-teil-3.md), [4](auswertungen-und-einmal-sql-nur-an-der-meldungskopie-nie-an-teil-4.md))
+- [Newsletter-Kapazität: Kappen, Versandtage, volle Anmeldung (23.10.2026, B13)](newsletter-kapazitaet-kappen-versandtage-volle-anmeldung-23.md)
+- [Worker-Cron: 50 Unteraufrufe je Aufruf, Digest mit eigenem Trigger (15.10.2026)](worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem.md) (weiter: [2](worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem-teil-2.md), [3](worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem-teil-3.md), [4](worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem-teil-4.md), [5](worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem-teil-5.md))
+- [Lese-Deckel für jede Anfrage (`lesedeckel.ts`, 15.10.2026)](lese-deckel-fuer-jede-anfrage-lesedeckel-ts-15-10-2026.md)
+- [Feed-Abrufe zählen und ICS-Takt (`feed-zaehler.ts`, Migration 060, 23.10.2026)](feed-abrufe-zaehlen-und-ics-takt-feed-zaehler-ts-migration.md)
+- [Seitenweise Titelzeilen-Leser: ab dem Titel der Marke, Abbruch nach `LIMIT` (Migration 058,…](seitenweise-titelzeilen-leser-ab-dem-titel-der-marke.md)
+- [Zuordner-Lücken: Geschwister-Probe, TMDB als zweiter Anker, „E<n> - “ und „ BD“ (16.10.2026)](zuordner-luecken-geschwister-probe-tmdb-als-zweiter-anker-e.md)
+- [Kanal je gelesener Seite; Kanal-Gruppen ohne Deutsch aussortieren (16.10.2026)](kanal-je-gelesener-seite-kanal-gruppen-ohne-deutsch.md)
+- [Deploy aus dem geprüften Build (16.10.2026)](deploy-aus-dem-geprueften-build-16-10-2026.md)
+- [Deploy aus Build trotz Daten-Commits: Abdruck (17.10.2026)](deploy-aus-build-trotz-daten-commits-abdruck-17-10-2026.md)
+- [check:logic läuft je Inhalt einmal: Logik-Beleg (26.10.2026)](check-logic-laeuft-je-inhalt-einmal-logik-beleg-26-10-2026.md)
+- [Deploy: Worker `anime-kalender-web` automatisch (E125, 29.11.2026)](deploy-worker-anime-kalender-web-automatisch-e125-29-11-2026.md)
+- [Ausfall 03.12.2026: Bündel 404 mit `immutable` (Befund, Lauf 47195838399)](ausfall-03-12-2026-buendel-404-mit-immutable-befund-lauf.md)
+- [Deploy: Prüfung in zwei parallelen Jobs (18.11.2026)](deploy-pruefung-in-zwei-parallelen-jobs-18-11-2026.md)
+- [Deploy: Wartezeit weg, Prüfungen nach Pfaden (18.11.2026)](deploy-wartezeit-weg-pruefungen-nach-pfaden-18-11-2026.md) (weiter: [2](deploy-wartezeit-weg-pruefungen-nach-pfaden-18-11-2026-teil-2.md))
+- [PR-Datenbau: Auslieferungsprüfung vor dem Merge (16.10.2026)](pr-datenbau-auslieferungspruefung-vor-dem-merge-16-10-2026.md) (weiter: [2](pr-datenbau-auslieferungspruefung-vor-dem-merge-16-10-2026-teil-2.md))
+- [TMDB-Staffel nur im Startjahr des Titels (16.10.2026)](tmdb-staffel-nur-im-startjahr-des-titels-16-10-2026.md)
+- [Abhaken in einem Aufruf: HTTP 500 in jedem Bestandsbau (16.10.2026)](abhaken-in-einem-aufruf-http-500-in-jedem-bestandsbau-16-10.md)
+- [Titelzeilen: Wiederöffnen, Löschen und Stapel unter 50 Abfragen (21.10.2026)](titelzeilen-wiederoeffnen-loeschen-und-stapel-unter-50.md)
+- [Wecker-Wache zählt einen roten Start nicht als erledigt (16.10.2026)](wecker-wache-zaehlt-einen-roten-start-nicht-als-erledigt-16.md)
+- [Alarm „Bestandsbau seit N h rot“ (24.10.2026)](alarm-bestandsbau-seit-n-h-rot-24-10-2026.md) (weiter: [2](alarm-bestandsbau-seit-n-h-rot-24-10-2026-teil-2.md))
+- [Rohfolgen und Vorfälle erst nach dem Commit quittieren (17.10.2026)](rohfolgen-und-vorfaelle-erst-nach-dem-commit-quittieren-17.md)

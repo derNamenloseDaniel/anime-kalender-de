@@ -23,7 +23,7 @@ Lokale Messung (Node, `process.cpuUsage`, 15 Läufe, nur `JSON.parse` der Dateie
 - Digest-Dateien (events, releases, neu-mit-synchro, news, reihen): Median **9,3 ms**, Maximum 14,6 ms.
 - `worker-termine.json` (5-Minuten-Normalfall): Median 0,1 ms.
 
-Betriebsfaktor: `docs/wissen/betrieb.md:1989` — 72,8 ms im Betrieb gegen 14–18 ms lokal am 25.11. (≈ 4–5×). Nur eine Beobachtung, kein Gesetz.
+Betriebsfaktor: `docs/wissen/betrieb/eine-meldung-liest-nur-ihre-folge-n2-lesezeilen-bei-disney.md:3` — 72,8 ms im Betrieb gegen 14–18 ms lokal am 25.11. (≈ 4–5×). Nur eine Beobachtung, kein Gesetz.
 
 ## 2. Verlauf p50/p99 des Cron (Lauf 46043605935, 46284511379, 47543062387)
 

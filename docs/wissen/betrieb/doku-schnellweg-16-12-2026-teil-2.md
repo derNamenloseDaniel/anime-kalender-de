@@ -1,0 +1,2 @@
+<!-- Fortsetzung von „Doku-Schnellweg (16.12.2026)“ (Teil 2 von 2), Teil 1: doku-schnellweg-16-12-2026.md -->
+**Grenze:** Die Spur sieht nur Zugriffe in Node-Prozessen; `git grep` und `git ls-files` in Kindprozessen fängt das Textnetz (`ls-files|git grep`). Neue Leser der Ordner fängt der Wächter `tools/pr-nur-doku-inventar.test.mjs` nur, wenn sie den Pfad im Quelltext nennen; wer ihn zur Laufzeit zusammensetzt, trägt die Prüfung von Hand in `DOKU_PRUEFUNGEN` und `tools/check-doku-liste.txt` ein.

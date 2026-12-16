@@ -1,0 +1,4 @@
+## Lighthouse-LCP der Datenbank: nur mit Reihe und Anteil über 10 s entscheiden (05.12.2026)
+
+Ein Einzelwert der Vornacht (Lantern, simuliert) nannte für die Datenbank 4,8 s LCP. Laut Messung Bauer Q9x gab die echte 5er-Reihe (Lighthouse 13.6.0, Profil `pr`) einen Median von 11,8 s, alle 5 von 5 Läufen über 10 s; ohne `events.json` und `releases.json` sank der Median nur um 0,5 s. Die Reihe wurde hier nicht wiederholt (Lighthouse lokal nicht gefahren); die Zahlen stammen aus dem Bericht dieser Nacht. Passend zu den Basiswerten oben (Datenbank 12 750 ms im PR-Lauf, 4,9 s nur auf dem schnellen Runner, „Lighthouse und Leerlauf als Wächter“).
+- **Regel:** Entscheidungen über LCP (Daten verschlanken, Grenze ändern) nur mit einer Reihe von mindestens fünf Läufen desselben Profils und dem Anteil der Läufe über 10 s; ein Einzelwert oder ein Lauf auf schnellem Runner belegt nichts. Die Dateien `events.json` und `releases.json` sind nicht der Haupthebel.

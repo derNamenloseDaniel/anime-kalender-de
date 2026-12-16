@@ -1,5 +1,5 @@
 # Legt den neuesten `data/cache/` der Läufe als Artefakt `data-cache` ab, damit Bauer lokal mit
-# aktuellem Stand bauen können (`node tools/cache-holen.mjs`, docs/wissen/betrieb.md, „Lokaler Bau“).
+# aktuellem Stand bauen können (`node tools/cache-holen.mjs`, docs/wissen/betrieb/lokaler-bau-aktueller-data-cache-mit-einem-befehl-11-10-2026.md, „Lokaler Bau“).
 #
 # Nur auf Abruf, ohne Zeitplan: Das Werkzeug stößt den Lauf selbst an, wenn kein Artefakt jünger
 # als 24 h existiert. Der Lauf liest den Actions-Cache nur (kein Speichern), schreibt nichts ins

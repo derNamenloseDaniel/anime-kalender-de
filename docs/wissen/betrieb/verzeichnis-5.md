@@ -1,0 +1,28 @@
+# Betrieb: Läufe, Worker, Git, Prüfungen — Verzeichnis 5 von 8
+
+Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [betrieb.md](../betrieb.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Sammler prüfen ihren Fund vor dem Pull Request (17.10.2026)](sammler-pruefen-ihren-fund-vor-dem-pull-request-17-10-2026.md) (weiter: [2](sammler-pruefen-ihren-fund-vor-dem-pull-request-17-10-2026-teil-2.md), [3](sammler-pruefen-ihren-fund-vor-dem-pull-request-17-10-2026-teil-3.md))
+- [CI-Prüfer: Nachträge und Commit-Liste (17.10.2026)](ci-pruefer-nachtraege-und-commit-liste-17-10-2026.md)
+- [Abnahme des Dirigenten gibt frei (27.10.2026)](abnahme-des-dirigenten-gibt-frei-27-10-2026.md)
+- [Stille Wege im Bestandsbau (18.10.2026)](stille-wege-im-bestandsbau-18-10-2026.md)
+- [D1-Kosten eines Prime-Durchgangs „Alle durchgehen“ (18.10.2026)](d1-kosten-eines-prime-durchgangs-alle-durchgehen-18-10-2026.md)
+- [Belegstärke vorher/nachher ohne Bau (30.10.2026)](belegstaerke-vorher-nachher-ohne-bau-30-10-2026.md)
+- [Höchstens ein schwerer Lauf gleichzeitig (18.10.2026)](hoechstens-ein-schwerer-lauf-gleichzeitig-18-10-2026.md)
+- [PR-Kette vor dem Merge nachrechnen (19.10.2026)](pr-kette-vor-dem-merge-nachrechnen-19-10-2026.md) (weiter: [2](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-2.md), [3](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-3.md), [4](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-4.md), [5](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-5.md), [6](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-6.md), [7](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-7.md), [8](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-8.md), [9](pr-kette-vor-dem-merge-nachrechnen-19-10-2026-teil-9.md))
+- [Nachrechnen: Bot-Dateien neben einem Menschen-Commit (19.11.2026, Prüftisch)](nachrechnen-bot-dateien-neben-einem-menschen-commit-19-11.md) (weiter: [2](nachrechnen-bot-dateien-neben-einem-menschen-commit-19-11-teil-2.md))
+- [Löschexperiment: „kein Leser übersehen“ belegen (25.10.2026)](loeschexperiment-kein-leser-uebersehen-belegen-25-10-2026.md)
+- [Delta-Wache: verworfene Läufe und gewollte Herabstufungen zählen nicht (19.10.2026)](delta-wache-verworfene-laeufe-und-gewollte-herabstufungen.md)
+- [Delta-Wache: per Handbeleg gestrichene Wege stehen im Protokoll (19.11.2026)](delta-wache-per-handbeleg-gestrichene-wege-stehen-im.md)
+- [Delta-Wache: Pendeln ist ein Befund, Tagebuch ohne Wiederholung (20.10.2026)](delta-wache-pendeln-ist-ein-befund-tagebuch-ohne.md)
+- [Patch Notes: „vertagt“ hat einen Besitzer, den Vorrat (01.11.2026)](patch-notes-vertagt-hat-einen-besitzer-den-vorrat-01-11-2026.md)
+- [Sammelzug: Unter-PRs auf `zug`, main per Fast-Forward (06.11.2026, F105 = B)](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11.md) (weiter: [2](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-2.md), [3](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-3.md), [4](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-4.md), [5](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-5.md), [6](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-6.md), [7](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-7.md), [8](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-8.md), [9](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-9.md), [10](sammelzug-unter-prs-auf-zug-main-per-fast-forward-06-11-teil-10.md))
+- [Patch Notes: „keine“ nur mit Klasse am Anfang des Grundes (01.11.2026)](patch-notes-keine-nur-mit-klasse-am-anfang-des-grundes-01.md)
+- [Daten-Merge: grün ohne Wirkung (20.10.2026)](daten-merge-gruen-ohne-wirkung-20-10-2026.md)
+- [D1-Export weist Meldungen ab: 503 statt 500, Rohfolgen ohne Verlust (17.10.2026)](d1-export-weist-meldungen-ab-503-statt-500-rohfolgen-ohne.md)
+- [Zustand eines Titels nach einer Bauphase zeigen: `AK_PHASE_ZUSTAND` (28.10.2026)](zustand-eines-titels-nach-einer-bauphase-zeigen-ak-phase.md)
+- [Vorschlags-Ledger: ungedeckte Agenten-Vorschläge als Liste (01.11.2026)](vorschlags-ledger-ungedeckte-agenten-vorschlaege-als-liste.md)
+- [Falsche Erweiterungs-Meldungen löschen (03.11.2026)](falsche-erweiterungs-meldungen-loeschen-03-11-2026.md)
+- [Falsch zugeordnete spätere Anbieter-Staffel entfernen (10.11.2026)](falsch-zugeordnete-spaetere-anbieter-staffel-entfernen-10.md)
+- [Stumme Fehlerpfade sind eine Ratsche in `check:logic` (13.11.2026)](stumme-fehlerpfade-sind-eine-ratsche-in-check-logic-13-11.md)
+- [Cloud-Aufträge (14.11.2026)](cloud-auftraege-14-11-2026.md)

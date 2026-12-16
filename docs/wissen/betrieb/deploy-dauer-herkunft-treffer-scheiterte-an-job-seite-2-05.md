@@ -1,0 +1,5 @@
+## Deploy-Dauer: Herkunft-Treffer scheiterte an Job-Seite 2 (05.12.2026)
+
+- **Messung (15 grüne Deploy-Läufe 04./05.12., Auslöser-Commit → Ende Deploy-Job):** Median 9,6 min, p90 12,1 min (18.11.: 17,0 / 25,7). Wartezeit in der Gruppe `pages` heute 4–6 s, Job-Start 20–40 s; der Rest sind `check:workflows` (~420 s) und `check:logic` (~350 s) in 11 von 15 Läufen.
+- **Ursache:** `tools/deploy-aus-build.mjs` fragte `actions/runs/<id>/jobs` ohne `per_page`; GitHub liefert 30 Jobs, die PR-Prüfkette hat 31, der Sammeljob `PR-Prüfkette` steht zuletzt. `sammelGruen` fand ihn nie: „kein grüner Lauf der PR-Prüfkette“ bei jeder Zug-Fahrt (#6025, #6017), obwohl Lauf 47507288690 grün war. Folge: voller Bau und volle Prüfung im Deploy nach jeder Fahrt, die Folgeläufe auf Daten-Köpfen hängen am späten „letzten grünen Lauf“.
+- **Regel:** Jeder Abruf von `.../jobs` nutzt `?per_page=100` (wie `tools/workflows-beleg.mjs`). `tools/start-budget-wache.mjs` und `tools/zugangs-waechter.mjs` folgten, Wächter siehe „Job-Abrufe brauchen `?per_page=100`“.

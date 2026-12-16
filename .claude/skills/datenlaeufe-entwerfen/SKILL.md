@@ -5,7 +5,7 @@ description: "Beim Entwerfen, Ändern oder Prüfen von CI-Datenläufen (GitHub A
 
 # Datenläufe entwerfen und ändern
 
-**Wann:** Beim Entwerfen, Ändern oder Prüfen von CI-Datenläufen (GitHub Actions, Cron, PR-Abgabe) und vor jedem Push nach `.github/workflows/`. Entstanden am 05.10.2026 aus einer Vollprüfung der Läufe (Messwerte: `docs/wissen/betrieb.md`, Abschnitt „Datenläufe neu geschnitten“).
+**Wann:** Beim Entwerfen, Ändern oder Prüfen von CI-Datenläufen (GitHub Actions, Cron, PR-Abgabe) und vor jedem Push nach `.github/workflows/`. Entstanden am 05.10.2026 aus einer Vollprüfung der Läufe (Messwerte: `docs/wissen/betrieb/datenlaeufe-neu-geschnitten-05-10-2026.md`, Abschnitt „Datenläufe neu geschnitten“).
 
 **Zielbild (Teil 1):**
 1. Sammeln und Liefern trennen; der Sammler schreibt nie auf `main`, er reicht ein.

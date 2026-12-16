@@ -50,88 +50,63 @@
     "grund": "Eingabe ist der Teil eines Prime-Kartentitels vor dem ersten Gedankenstrich (< 200 Zeichen). Gemessen 16.12.2026 (Wegwerfskript über `regexFunde`/`feindlicheEingaben` aus `tools/regex-last.mjs`, Eingaben auf 300 und 2 000 Zeichen gekürzt): schlechteste Eingabe 0–1 ms bei 300 Zeichen, ≤ 3 ms bei 2 000 Zeichen (quadratisch, aber erst bei Tausenden gleichen Zeichen am Stück spürbar)."
   },
   {
-    "datei": "shared/akibapass-vorschau.ts",
-    "muster": "\\/+$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
-  },
-  {
-    "datei": "shared/folgen-zuordnung.ts",
-    "muster": "\\s+BD$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
-  },
-  {
-    "datei": "shared/katalog-release.ts",
-    "muster": "restlichen|\\bTeil\\b|\\d+ der \\d+",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
-  },
-  {
     "datei": "shared/mappings-anbieter.ts",
     "muster": "[\\s-]+(standard[\\s-]+)?(free[\\s-]+)?with[\\s-]+ads$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
-  },
-  {
-    "datei": "shared/staffel-part.ts",
-    "muster": "^(.*?)[\\s:–—(-]*\\(?\\s*Teil\\s+(\\d+|[IVX]+)\\s*\\)?\\s*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "shared/staffel-part.ts",
     "muster": "^(.+?)[\\s:–—-]+(?:Phase|Part|Teil)\\s+(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "shared/titles.ts",
     "muster": "\\s*[:–—]\\s+|\\s+-\\s+",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "shared/titles.ts",
     "muster": "\\s*[:–—]\\s|\\s-\\s|\\s…(?=\\s)",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "shared/titles.ts",
-    "muster": "\\s*[–—-]?\\s*\\(?(Staffel|Season)\\s*1\\)?\\s*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "muster": "\\s*(?:[–—-]\\s*)?\\(?(Staffel|Season)\\s*1\\)?\\s*$",
+    "grund": "Auf quadratisch gesenkt (vorher kubisch durch zwei angrenzende `\\s*`: 1000 Leerzeichen 166 ms → 0,6 ms; gleiche Treffer, 20 000 Zufallseingaben + 1,98 Mio. echte Zeichenketten). Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/components/detail/antwort-kopf.tsx",
     "muster": "\\s*-\\s*\\?\\s*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
-  },
-  {
-    "datei": "web/src/components/detail/disc-ausgabe.ts",
-    "muster": "\\s+([,:;])",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/components/detail/pillen.tsx",
     "muster": "\\s*\\(über TMDB\\)$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/components/detail/pillen.tsx",
     "muster": "^(.+?)\\s+\\((.+)\\)$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/components/detail/reihen-reiter-liste.ts",
     "muster": "\\s*-\\s*Teil\\s+(\\d+(?:–\\d+)?)$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/lib/anbieter-icon.tsx",
     "muster": "\\s*\\(.*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/lib/anbieter-wegname.ts",
     "muster": "\\s*\\(.*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   },
   {
     "datei": "web/src/lib/anbieter-wegname.ts",
     "muster": "\\s+über\\s.*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+    "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
   }
 ]

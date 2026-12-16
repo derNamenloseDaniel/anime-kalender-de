@@ -1,11 +1,5 @@
 [
   {
-    "datei": "extension/adn.js",
-    "art": "setInterval",
-    "aufruf": "setInterval(pruefeAdresse, 1000)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  },
-  {
     "datei": "extension/amazon-leser.js",
     "art": "setInterval",
     "aufruf": "setInterval(takt, 2000)",

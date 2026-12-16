@@ -80,5 +80,25 @@ fs.mkdirSync(path.dirname(mutant), { recursive: true })
 fs.writeFileSync(mutant, quelle.replace('const GRENZE = 5 * 1024', 'const GRENZE = Infinity'))
 assert.throws(() => faelle(require(mutant)), /gesperrt/, 'Mutant ohne Schwelle muss rot werden')
 
+// 4. Verdrahtung (Prüfer-Auflage 1): settings.json führt den Dispatcher mit Matcher „Read“, und der Dispatcher-Prozess liefert bei Read
+// auf eine große .md deny (Negativfälle: klein, mit limit, anderes Werkzeug). Ohne „Read“ im Matcher stirbt das Tor still.
+const matcherNenntRead = (settings) => {
+  const e = (settings.hooks?.PreToolUse ?? []).filter((x) => (x.hooks ?? []).some((h) => String(h.command).includes('dispatch-pretooluse')))
+  return e.length > 0 && e.every((x) => String(x.matcher).split('|').includes('Read'))
+}
+const settingsPfad = path.join(path.dirname(hookDatei), '..', 'settings.json')
+assert.ok(matcherNenntRead(JSON.parse(fs.readFileSync(settingsPfad, 'utf8'))), 'settings.json: Matcher des Dispatchers nennt Read')
+const eintragD = { matcher: 'Edit|Write|Bash', hooks: [{ command: 'node dispatch-pretooluse.js' }] }
+assert.equal(matcherNenntRead({ hooks: { PreToolUse: [eintragD] } }), false, 'Mutation: Read aus dem Matcher entfernt → rot')
+assert.equal(matcherNenntRead({ hooks: { PreToolUse: [{ ...eintragD, matcher: 'Bash|ReadX' }] } }), false, 'Teilname zählt nicht')
+assert.equal(matcherNenntRead({ hooks: { PreToolUse: [{ ...eintragD, matcher: 'Bash|Read' }] } }), true)
+assert.equal(matcherNenntRead({ hooks: { PreToolUse: [] } }), false, 'kein Dispatcher-Eintrag → rot')
+const dispatcher = path.join(path.dirname(hookDatei), 'dispatch-pretooluse.js')
+const ueberDispatcher = (eingabe) => spawnSync(process.execPath, [dispatcher], { input: JSON.stringify(eingabe), encoding: 'utf8' })
+assert.equal(JSON.parse(ueberDispatcher(lese(gross)).stdout).hookSpecificOutput.permissionDecision, 'deny', 'Dispatcher: Read auf große .md → deny')
+assert.equal(ueberDispatcher(lese(klein)).stdout, '', 'Dispatcher: kleine .md frei')
+assert.equal(ueberDispatcher(lese(gross, { limit: 20 })).stdout, '', 'Dispatcher: mit limit frei')
+assert.equal(ueberDispatcher(lese(gross, {}, 'Glob')).stdout, '', 'Dispatcher: anderes Werkzeug frei')
+
 fs.rmSync(tmp, { recursive: true, force: true })
-console.log('md-lese-tor-test: alles grün (klein, groß, offset/limit, Randgröße, Ausnahme, Einstieg, Prozesslauf, Mutationsprobe Schwelle entfernt → rot)')
+console.log('md-lese-tor-test: alles grün (klein, groß, offset/limit, Randgröße, Ausnahme, Einstieg, Prozesslauf, Verdrahtung settings.json/Dispatcher, Mutationsprobe Schwelle entfernt → rot)')

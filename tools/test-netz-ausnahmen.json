@@ -1,4 +1,5 @@
 {
+  "tools/prime-last-messen.mjs": "Lastmessung der Erweiterung auf einer echten Prime-Seite (nur lokal, nie in CI)",
   "tools/handy-tempo.mjs": "Messung gegen die Live-Seite",
   "tools/filter-tempo.mjs": "Messung gegen die Live-Seite (ohne --dist)",
   "tools/leerlauf-tempo.mjs": "Messung gegen die Live-Seite (ohne --dist)",

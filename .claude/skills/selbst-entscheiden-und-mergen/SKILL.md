@@ -21,9 +21,8 @@ Bei dem Impuls „Daniel soll mergen/entscheiden“, vor jedem Merge und bei jed
 
 ## Pflichtlektüre (verbindlich, je Anlass)
 
-- **Vor jedem Merge:** `pruefstufen-tabelle.md`, `merge-vorbedingungen-ci-pruefer.md` und `selbst-mergen-und-abnahme.md` (Exit-Codes von `pr-nachrechnen.mjs`, Kopfvergleich, CI-Urteil).
-- **Vor der Abnahme eines PR:** `auflagen-und-abnahme-protokoll.md` (Abnahme-Überschrift mit Kopf, Auflagen).
-- **Bei mehreren PRs oder einem Nachtrag:** `merge-reihenfolge-im-stapel.md`, `nachtraege-und-regel-anfang.md`; nach dem Merge `ticket-abnehmen-und-nacht-merger.md`.
+- **Vor jedem Merge, auch bei Stufe 0:** `pruefstufen-tabelle.md` (Stufe, Exit-Codes von `pr-nachrechnen.mjs`), `merge-vorbedingungen-ci-pruefer.md` (CI-Urteil, Auto-Merge), `selbst-mergen-und-abnahme.md` (Ablauf des Merges), `auflagen-und-abnahme-protokoll.md` (Merge nur mit Kopfvergleich, Abnahme-Überschrift, Auflagen) und `ticket-abnehmen-und-nacht-merger.md` (Prüfstufe 2 erst nach CI-Urteil in den Nachschub, Ticket, Nacht-Merger).
+- **Zusätzlich bei mehreren PRs oder einem Nachtrag:** `merge-reihenfolge-im-stapel.md`, `nachtraege-und-regel-anfang.md`.
 
 ## Harte Regeln
 

@@ -57,9 +57,9 @@ for (const [name, html] of [
   ['50 000 Leerzeichen, Anker dahinter', `${' '.repeat(50000)}<i>Devils Crest - Staffel 1</i>`],
   ['1 Mio Zeichen Seitentext ohne Anker', 'abc def <div>x</div> \n '.repeat(45000)],
 ]) {
-  const t = performance.now()
+  const t = performance.now() // laufzeit-echt: Tempo-Tor, quadratisch 1,8–1,9 s gegen linear unter 2 ms, Grenze 50 ms
   auswahl(html)
-  const ms = performance.now() - t
+  const ms = performance.now() - t // laufzeit-echt: Tempo-Tor (siehe oben)
   pruefe(`${name}: unter 50 ms (gemessen ${ms.toFixed(1)} ms)`, ms < 50, true)
 }
 

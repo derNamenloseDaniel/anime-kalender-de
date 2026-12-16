@@ -555,13 +555,13 @@ jobs:
           name: github-pages
           path: ${{ runner.temp }}/pages
 
-      # Bündel der Vorversion bleiben im Upload (altes HTML zeigt nie auf ein gelöschtes Bündel); der Cache trägt nur die Assets des letzten Deploys, nie mehr.
+      # Bündel bleiben im Upload, bis sie 7 Tage nicht mehr aktuell sind (altes HTML zeigt nie auf ein gelöschtes Bündel; Obergrenzen in tools/worker-dist-vorbereiten.mjs). Wiederherstellen und Speichern nutzen denselben Pfad: die Cache-Version hängt am Pfad, mit zwei Pfaden traf der Cache nie (16.12.2026).
       - name: Worker — Assets der Vorversion holen
         if: ${{ steps.veraltet.outputs.veraltet != '1' }}
         continue-on-error: true
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/assets-alt
+          path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: assets-vorversion-
 
@@ -585,7 +585,7 @@ jobs:
           mkdir dist
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
           [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
-          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-alt" "$RUNNER_TEMP/assets-neu" || fehler "Vorversion nicht eingemischt"
+          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/assets-speicher" || fehler "Vorversion nicht eingemischt"
           npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
 
       # Probe (Ausfall 03.12.2026): liefert die Domain das Bündel? Rot färbt diesen Job (anders als der Upload davor), damit der Fehler nicht still bleibt.
@@ -599,7 +599,7 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.temp }}/assets-neu
+          path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy_schlank:
@@ -640,13 +640,13 @@ jobs:
           name: github-pages
           path: ${{ runner.temp }}/pages
 
-      # Bündel der Vorversion bleiben im Upload (altes HTML zeigt nie auf ein gelöschtes Bündel); der Cache trägt nur die Assets des letzten Deploys, nie mehr.
+      # Bündel bleiben im Upload, bis sie 7 Tage nicht mehr aktuell sind (altes HTML zeigt nie auf ein gelöschtes Bündel; Obergrenzen in tools/worker-dist-vorbereiten.mjs). Wiederherstellen und Speichern nutzen denselben Pfad: die Cache-Version hängt am Pfad, mit zwei Pfaden traf der Cache nie (16.12.2026).
       - name: Worker — Assets der Vorversion holen
         if: ${{ steps.veraltet.outputs.veraltet != '1' }}
         continue-on-error: true
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/assets-alt
+          path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: assets-vorversion-
 
@@ -670,7 +670,7 @@ jobs:
           mkdir dist
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
           [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
-          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-alt" "$RUNNER_TEMP/assets-neu" || fehler "Vorversion nicht eingemischt"
+          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/assets-speicher" || fehler "Vorversion nicht eingemischt"
           npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
 
       # Probe (Ausfall 03.12.2026): liefert die Domain das Bündel? Rot färbt diesen Job (anders als der Upload davor), damit der Fehler nicht still bleibt.
@@ -684,7 +684,7 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.temp }}/assets-neu
+          path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
 
   # Abmeldung und Aufräumen nach allen Jobs: Sie brauchen das Meldeskript (Auscheckvorgang) und den Gesamtstand.

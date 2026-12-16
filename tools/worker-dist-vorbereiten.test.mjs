@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { REGEL_GRENZE, headersMitDateiRegeln, vorbereiten } from './worker-dist-vorbereiten.mjs'
+import { MAX_GEERBT_BYTES, MAX_GEERBT_DATEIEN, REGEL_GRENZE, headersMitDateiRegeln, vorbereiten } from './worker-dist-vorbereiten.mjs'
 import { buendelPfade, durchgang, urteilFehlpfad } from './worker-probe.mjs'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'worker-dist-'))
@@ -28,7 +28,7 @@ const r = vorbereiten(dist, alt, neu)
 assert.deepEqual([r.eigene, r.geerbt], [2, 1], 'zwei eigene, eine geerbte Datei')
 assert.deepEqual(readdirSync(join(dist, 'assets')).sort(), ['index-ALT.js', 'index-NEU.js', 'stil-NEU.css'], 'Vorversion liegt im dist')
 assert.equal(readFileSync(join(dist, 'assets', 'stil-NEU.css'), 'utf8'), 'neu', 'das neue überschreibt nie')
-assert.deepEqual(readdirSync(neu).sort(), ['index-NEU.js', 'stil-NEU.css'], 'gemerkt werden nur die eigenen (kein Wachstum über eine Version)')
+assert.deepEqual(readdirSync(neu).sort(), ['_gesehen.json', 'index-ALT.js', 'index-NEU.js', 'stil-NEU.css'], 'gemerkt werden eigene und behaltene samt Merker')
 
 const headers = readFileSync(join(dist, '_headers'), 'utf8')
 assert.ok(!/^\/assets\/\*/m.test(headers), 'keine Sammelregel /assets/* mehr')
@@ -107,7 +107,7 @@ writeFileSync(join(neu2, 'verwaist.js'), 'von einem früheren Lauf')
 const r2 = vorbereiten(dist2, alt2, neu2)
 assert.deepEqual([r2.eigene, r2.geerbt], [0, 1], 'kein dist/assets: nichts Eigenes, die Vorversion kommt trotzdem; Unterordner der Vorversion zählt nicht')
 assert.deepEqual(readdirSync(join(dist2, 'assets')), ['alt-1.js'], 'dist/assets wird angelegt und gefüllt')
-assert.deepEqual(readdirSync(neu2), [], 'Merker-Ordner enthält nach dem Lauf nur die eigenen Assets (hier keine), nichts Verwaistes')
+assert.deepEqual(readdirSync(neu2), ['_gesehen.json', 'alt-1.js'], 'Merker-Ordner enthält nach dem Lauf Behaltenes und Merker, nichts Verwaistes')
 assert.equal(readFileSync(join(dist2, '_headers'), 'utf8'), `/assets/alt-1.js\n  ${SAMMEL}\n`, 'ohne vorhandene _headers entsteht eine mit der einen Regel')
 mkdirSync(join(dist2, 'assets', 'unterordner-neu'))
 assert.equal(vorbereiten(dist2, alt2, neu2).eigene, 1, 'Unterordner in dist/assets zählt nicht als Asset (nur alt-1.js)')
@@ -124,7 +124,7 @@ for (const n of ['e1.js', 'e2.js']) writeFileSync(join(w3, 'dist', 'assets', n),
 writeFileSync(join(w3, 'alt', 'g1.js'), 'x')
 const ok = lauf(join(w3, 'dist'), join(w3, 'alt'), join(w3, 'neu'))
 assert.equal(ok.status, 0, ok.stderr)
-assert.ok(ok.stdout.includes('[worker-dist] 2 eigene Assets, 1 aus der Vorversion behalten\n'), `Zählzeile: ${ok.stdout}`)
+assert.ok(ok.stdout.includes('[worker-dist] 2 eigene Assets, 1 aus der Vorversion behalten (0 älter als 7 Tage verworfen, 0 über der Obergrenze verworfen, 0 ohne immutable-Regel)\n'), `Zählzeile: ${ok.stdout}`)
 assert.ok(!ok.stdout.includes('::warning::'), 'ohne Sonderzeichen keine Warnzeile')
 writeFileSync(join(w3, 'dist', 'assets', 'x y.js'), 'x')
 const warn = lauf(join(w3, 'dist'), join(w3, 'alt'), join(w3, 'neu'))
@@ -134,5 +134,110 @@ for (const args of [[], [join(w3, 'dist')], [join(w3, 'dist'), join(w3, 'alt')],
   assert.equal(f.status, 2, `Aufruf mit ${args.length} Argument(en) (eines leer?): Exit 2, war ${f.status}`)
   assert.match(f.stderr, /Aufruf: node tools\/worker-dist-vorbereiten\.mjs <dist> <alt> <neu>/, 'Aufrufhinweis')
 }
+// --- Behalteregel (16.12.2026): sieben Tage ab „zuletzt aktuell“, Obergrenzen, derselbe Ordner als Speicher ---
+const TAG = 24 * 60 * 60 * 1000
+const T0 = Date.UTC(2026, 11, 16, 0, 0, 0)
+/** Ein Deploy mit eigenen Assets `eigene` zur Zeit `jetzt`; `speicher` ist der Actions-Cache-Ordner (Wiederherstellen und Speichern am selben Pfad). */
+function deploy(basis, speicher, eigene, jetzt, inhalt = 'x') {
+  const dist = mkdtempSync(join(basis, 'd-'))
+  mkdirSync(join(dist, 'assets'))
+  for (const n of eigene) writeFileSync(join(dist, 'assets', n), inhalt)
+  writeFileSync(join(dist, '_headers'), '/data/*\n  X-A: 1\n')
+  const r = vorbereiten(dist, speicher, speicher, jetzt)
+  return { r, assets: readdirSync(join(dist, 'assets')).sort(), headers: readFileSync(join(dist, '_headers'), 'utf8'), dist }
+}
+const w4 = join(wurzel, 'vier')
+mkdirSync(w4)
+const sp = join(w4, 'speicher')
+
+// Fehlender Cache = erster Lauf: nur die eigenen, Merker entsteht, kein Fehler
+const d1 = deploy(w4, sp, ['index-1.js', 'Dialog-1.js'], T0)
+assert.deepEqual([d1.r.eigene, d1.r.geerbt], [2, 0], 'erster Lauf: nichts geerbt')
+assert.deepEqual(JSON.parse(readFileSync(join(sp, '_gesehen.json'), 'utf8')), { 'index-1.js': T0, 'Dialog-1.js': T0 }, 'Merker: Name -> Zeit')
+
+// Drei Deploys in Folge (7 Minuten Abstand): das Bündel von Deploy 1 ist nach Deploy 3 noch da, mit Regel und im Upload
+const d2 = deploy(w4, sp, ['index-2.js', 'Dialog-1.js'], T0 + 3 * 60_000)
+const d3 = deploy(w4, sp, ['index-3.js'], T0 + 7 * 60_000)
+assert.ok(d3.assets.includes('Dialog-1.js') && d3.assets.includes('index-1.js') && d3.assets.includes('index-2.js'), `Bündel von Deploy 1 nach Deploy 3 noch da: ${d3.assets}`)
+assert.match(d3.headers, /^\/assets\/Dialog-1\.js\n {2}Cache-Control: public, max-age=31536000, immutable$/m, 'Regel für behaltene Datei')
+assert.equal(d3.r.geerbt, 3, 'drei behaltene')
+assert.equal(d2.r.geerbt, 1, 'Deploy 2: index-1.js geerbt, Dialog-1.js ist wieder eigen')
+
+// Zeitpunkt: Start ist „zuletzt aktuell“. Dialog-1.js war bis Deploy 2 aktuell; Deploy am 7. Tag nach Deploy 2 (+ eine Minute) lässt index-1.js (zuletzt T0) und Dialog-1.js fallen
+const knapp = deploy(w4, sp, ['index-4.js'], T0 + 3 * 60_000 + 7 * TAG)
+assert.ok(knapp.assets.includes('Dialog-1.js') && knapp.assets.includes('index-2.js'), 'genau 7 Tage nach dem Ersetzen: noch da (Grenze eingeschlossen)')
+assert.ok(!knapp.assets.includes('index-1.js'), 'index-1.js (zuletzt T0, älter als 7 Tage): weg')
+assert.equal(knapp.r.abgelaufen, 1, 'ein abgelaufenes gezählt')
+const spaet = deploy(w4, sp, ['index-5.js'], T0 + 3 * 60_000 + 7 * TAG + 60_000)
+assert.ok(!spaet.assets.includes('Dialog-1.js') && !spaet.assets.includes('index-2.js'), 'eine Minute über 7 Tage: weg')
+assert.ok(!(JSON.parse(readFileSync(join(sp, '_gesehen.json'), 'utf8')))['Dialog-1.js'], 'auch aus dem Merker')
+assert.ok(!readdirSync(sp).includes('Dialog-1.js'), 'und aus dem Speicher (kein Wachstum)')
+
+// Ein unverändertes Bündel bleibt über Wochen, solange jeder Deploy es mitbringt
+const w5 = join(wurzel, 'fuenf')
+mkdirSync(w5)
+const sp5 = join(w5, 'speicher')
+for (let i = 0; i < 6; i++) deploy(w5, sp5, ['stabil.js'], T0 + i * 10 * TAG)
+assert.ok(readdirSync(sp5).includes('stabil.js'), 'unverändert eigenes Bündel wird nie verworfen')
+
+// Geerbte Dateien aus dem Altbestand ohne Merker zählen ab jetzt (kein Löschen beim Umstieg)
+const w6 = join(wurzel, 'sechs')
+mkdirSync(join(w6, 'speicher'), { recursive: true })
+writeFileSync(join(w6, 'speicher', 'alt-ohne-merker.js'), 'x')
+assert.ok(deploy(w6, join(w6, 'speicher'), ['n.js'], T0).assets.includes('alt-ohne-merker.js'), 'ohne Merker-Eintrag: behalten')
+
+// Obergrenze Dateizahl: es bleiben die jüngsten, die ältesten fallen zuerst (hier 1501 Kandidaten mit ansteigender Zeit)
+const w7 = join(wurzel, 'sieben')
+const sp7 = join(w7, 'speicher')
+mkdirSync(sp7, { recursive: true })
+const viel = {}
+for (let i = 0; i < MAX_GEERBT_DATEIEN + 1; i++) {
+  writeFileSync(join(sp7, `b-${i}.js`), 'x')
+  viel[`b-${i}.js`] = T0 + i * 1000
+}
+writeFileSync(join(sp7, '_gesehen.json'), JSON.stringify(viel))
+const grenze = deploy(w7, sp7, ['neu.js'], T0 + 2 * 60_000 * 60)
+assert.equal(grenze.r.geerbt, MAX_GEERBT_DATEIEN, 'genau die Obergrenze an geerbten Dateien')
+assert.equal(grenze.r.ueberGrenze, 1, 'eine über der Grenze verworfen')
+assert.ok(!grenze.assets.includes('b-0.js') && grenze.assets.includes(`b-${MAX_GEERBT_DATEIEN}.js`), 'die älteste fällt, die jüngste bleibt')
+assert.ok(grenze.r.ohneRegel > 0 && !/^\/assets\/\*$/m.test(grenze.headers), 'Regelgrenze: überzählige ohne Regel, nie die Sammelregel')
+assert.equal(grenze.headers.match(/^\/assets\/\S+$/gm).length + 1, REGEL_GRENZE, 'Einzelregeln füllen die Regelgrenze genau (95 - 1 fremder Block)')
+assert.match(grenze.headers, /^\/assets\/neu\.js$/m, 'die eigene Datei hat immer eine Regel')
+assert.equal(grenze.r.warnung, '', 'keine Warnung, die Grenze wird eingehalten statt gerissen')
+
+// Obergrenze Größe: 150 MiB nicht überschreiten (hier: eine große behaltene Datei über der Grenze wird nicht übernommen, kleinere dahinter schon)
+assert.equal(MAX_GEERBT_BYTES, 150 * 1024 * 1024, 'Größengrenze')
+const w8 = join(wurzel, 'acht')
+const sp8 = join(w8, 'speicher')
+mkdirSync(sp8, { recursive: true })
+writeFileSync(join(sp8, 'gross.js'), Buffer.alloc(MAX_GEERBT_BYTES + 1))
+writeFileSync(join(sp8, 'klein.js'), 'x')
+writeFileSync(join(sp8, '_gesehen.json'), JSON.stringify({ 'gross.js': T0, 'klein.js': T0 - 1000 }))
+const gross = deploy(w8, sp8, ['n.js'], T0 + 60_000)
+assert.ok(!gross.assets.includes('gross.js'), 'Datei über der Größengrenze nicht behalten')
+assert.equal(gross.r.ueberGrenze, 2, 'beide zählen über der Grenze (Abbruch an der ersten, die nicht passt)')
+
+// Genau an der Größengrenze passt noch (150 MiB), ein Byte mehr nicht
+const w8b = join(wurzel, 'achtb')
+const sp8b = join(w8b, 'speicher')
+mkdirSync(sp8b, { recursive: true })
+writeFileSync(join(sp8b, 'genau.js'), Buffer.alloc(MAX_GEERBT_BYTES))
+assert.ok(deploy(w8b, sp8b, ['n.js'], T0).assets.includes('genau.js'), 'Datei von genau 150 MiB wird behalten')
+
+// Kaputter Merker (kein JSON): wie fehlend behandelt, kein Fehler
+const w9 = join(wurzel, 'neun')
+mkdirSync(join(w9, 'speicher'), { recursive: true })
+writeFileSync(join(w9, 'speicher', '_gesehen.json'), '{kaputt')
+writeFileSync(join(w9, 'speicher', 'a.js'), 'x')
+assert.ok(deploy(w9, join(w9, 'speicher'), ['n.js'], T0).assets.includes('a.js'), 'kaputter Merker: Dateien zählen ab jetzt')
+
+// Verdrahtung (16.12.2026): Wiederherstellen und Speichern nutzen im Workflow denselben Pfad, sonst trifft der Cache nie (die Cache-Version hängt am Pfad;
+// bis dahin stand „Cache not found“ in jedem Deploy-Protokoll, obwohl danach „Cache saved“ kam). Beide Deploy-Jobs, je Restore, Aufruf und Save.
+const deployYml = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8')
+const pfade = [...deployYml.matchAll(/path: \$\{\{ runner\.temp \}\}\/(assets-[a-z]+)$/gm)].map((m) => m[1])
+assert.deepEqual(pfade, ['assets-speicher', 'assets-speicher', 'assets-speicher', 'assets-speicher'], 'je Deploy-Job Restore und Save am selben Pfad')
+const aufrufe = [...deployYml.matchAll(/worker-dist-vorbereiten\.mjs dist "\$RUNNER_TEMP\/(\S+)" "\$RUNNER_TEMP\/(\S+)"/g)]
+assert.deepEqual(aufrufe.map((m) => [m[1], m[2]]), [['assets-speicher', 'assets-speicher'], ['assets-speicher', 'assets-speicher']], 'der Aufruf liest und schreibt denselben Ordner')
+
 rmSync(wurzel, { recursive: true, force: true })
 console.log('worker-dist-vorbereiten: Alles grün')

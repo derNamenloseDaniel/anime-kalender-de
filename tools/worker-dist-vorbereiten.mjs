@@ -1,36 +1,78 @@
 /**
- * Bereitet `dist/` für den Worker-Upload vor (Ausfall 03.12.2026, Skript-Bündel lieferte 404 mit „immutable“).
+ * Bereitet `dist/` für den Worker-Upload vor (Ausfall 03.12.2026, Skript-Bündel lieferte 404 mit „immutable“; 16.12.2026: Patch-Notes-Bündel nach zwei Deploys binnen 7 Minuten 404).
  *
- * 1. **Vorversion behalten:** Die Dateien von `dist/assets/` gehen in `<neu>` (für den nächsten Deploy); was in `<alt>` (die Assets des
- *    letzten Deploys) liegt und im neuen `dist/assets/` fehlt, kommt dazu. So zeigt altes HTML nie auf ein gelöschtes Bündel; es wächst
- *    um genau eine Version, weil `<neu>` nur die eigenen Dateien trägt, nie die geerbten.
+ * 1. **Bündel behalten, bis sie `BEHALTEN_TAGE` Tage alt sind:** `<alt>` (aus dem Actions-Cache) trägt die behaltenen Assets plus `_gesehen.json` (Name -> Zeit, zu der die Datei
+ *    zuletzt Teil eines Deploys war). Die Dateien von `dist/assets/` bekommen die Zeit „jetzt“; was in `<alt>` liegt und im neuen `dist/assets/` fehlt, kommt dazu, solange
+ *    `jetzt - Zeit <= BEHALTEN_TAGE`. **Startpunkt = Zeitpunkt, an dem das Bündel zuletzt aktuell war,** nicht der Erstbau: Ein altes Tab hängt an der Fassung, die ihn lud,
+ *    also zählt die Zeit seit dem Ersetzen (ein Bündel, das seit Wochen unverändert ist, wird nie verworfen). Obergrenzen für geerbte Dateien: `MAX_GEERBT_DATEIEN`
+ *    und `MAX_GEERBT_BYTES`; bei Überschreitung fallen die ältesten zuerst weg (Cloudflare: 20.000 Dateien je Version im Free-Tarif, 100.000 bezahlt, 25 MiB je Datei; ein Deploy hat rund 4.000).
+ *    Der neue Stand (eigene + behaltene + Merker) liegt danach in `<neu>`; `<alt>` und `<neu>` dürfen derselbe Ordner sein (so muss der Workflow Wiederherstellen und Speichern
+ *    am selben Pfad halten: die Cache-Version hängt am Pfad, ein Pfad-Unterschied ließ den Cache bis 16.12.2026 nie treffen).
  * 2. **`immutable` nur für vorhandene Dateien:** Die Regel `/assets/*` in `public/_headers` traf auch 404-Antworten für Pfade, die es (noch) nicht gibt;
- *    ein solcher 404 war ein Jahr cachebar. Hier steht stattdessen je vorhandener Datei eine Regel. Über der Regelgrenze (100 Regeln in Workers Static
- *    Assets) fällt es auf die alte Sammelregel zurück und meldet es (nicht schlechter als vorher).
+ *    ein solcher 404 war ein Jahr cachebar. Hier steht stattdessen je vorhandener Datei eine Regel: die eigenen, dann die jüngsten behaltenen, bis die Regelgrenze
+ *    (100 Regeln in Workers Static Assets) erreicht ist. Älteren behaltenen Dateien fehlt die Regel (Cloudflare-Standard: revalidieren); die Sammelregel kehrt nie zurück.
  *
  * Aufruf: `node tools/worker-dist-vorbereiten.mjs <dist> <alt> <neu>`; `<alt>` darf fehlen (erster Lauf, Cache verfallen).
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const REGEL_GRENZE = 95
+export const BEHALTEN_TAGE = 7
+export const MAX_GEERBT_DATEIEN = 1500
+export const MAX_GEERBT_BYTES = 150 * 1024 * 1024
+export const MERKER = '_gesehen.json'
+const TAG_MS = 24 * 60 * 60 * 1000
 const CACHE = 'Cache-Control: public, max-age=31536000, immutable'
 const SICHERER_NAME = /^[A-Za-z0-9._-]+$/
 
-const dateien = (ordner) => (existsSync(ordner) ? readdirSync(ordner, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name) : [])
+const dateien = (ordner) => (existsSync(ordner) ? readdirSync(ordner, { withFileTypes: true }).filter((e) => e.isFile() && e.name !== MERKER).map((e) => e.name) : [])
 
-/** Kopiert die eigenen Assets nach `neu` und ergänzt `dist/assets` um die der Vorversion. Gibt `{ eigene, geerbt }` zurück. */
-export function vorversionEinmischen(dist, alt, neu) {
+function leseMerker(alt) {
+  try {
+    const roh = JSON.parse(readFileSync(join(alt, MERKER), 'utf8'))
+    return roh && typeof roh === 'object' && !Array.isArray(roh) ? roh : {}
+  } catch {
+    return {}
+  }
+}
+
+/**
+ * Wählt aus `alt` die Dateien, die bleiben (jüngste zuerst, Obergrenzen), kopiert Eigene und Behaltene nach `neu`, schreibt den Merker und ergänzt `dist/assets`.
+ * Gibt `{ eigene, geerbt (jüngste zuerst), abgelaufen, ueberGrenze }` zurück.
+ */
+export function vorversionEinmischen(dist, alt, neu, jetzt = Date.now()) {
   const ziel = join(dist, 'assets')
   mkdirSync(ziel, { recursive: true })
   const eigene = dateien(ziel)
+  const merker = leseMerker(alt)
+  const kandidaten = dateien(alt).filter((name) => !eigene.includes(name))
+  const zeit = (name) => (Number.isFinite(merker[name]) ? merker[name] : jetzt) // ohne Eintrag (Altbestand): ab jetzt zählen
+  const frisch = kandidaten.filter((name) => jetzt - zeit(name) <= BEHALTEN_TAGE * TAG_MS)
+  const jungZuerst = [...frisch].sort((a, b) => zeit(b) - zeit(a) || (a < b ? -1 : 1))
+  const geerbt = []
+  let bytes = 0
+  for (const name of jungZuerst) {
+    const groesse = statSync(join(alt, name)).size
+    if (geerbt.length >= MAX_GEERBT_DATEIEN || bytes + groesse > MAX_GEERBT_BYTES) break
+    geerbt.push(name)
+    bytes += groesse
+  }
+  // Erst alles lesen, dann aufräumen: so darf `neu` derselbe Ordner wie `alt` sein.
+  const inhalt = new Map()
+  for (const name of geerbt) inhalt.set(name, readFileSync(join(alt, name)))
+  for (const name of eigene) inhalt.set(name, readFileSync(join(ziel, name)))
   rmSync(neu, { recursive: true, force: true })
   mkdirSync(neu, { recursive: true })
-  for (const name of eigene) copyFileSync(join(ziel, name), join(neu, name))
-  const geerbt = dateien(alt).filter((name) => !eigene.includes(name))
-  for (const name of geerbt) copyFileSync(join(alt, name), join(ziel, name))
-  return { eigene, geerbt }
+  const neuerMerker = {}
+  for (const [name, daten] of inhalt) {
+    writeFileSync(join(neu, name), daten)
+    neuerMerker[name] = eigene.includes(name) ? jetzt : zeit(name)
+  }
+  writeFileSync(join(neu, MERKER), `${JSON.stringify(neuerMerker)}\n`)
+  for (const name of geerbt) writeFileSync(join(ziel, name), inhalt.get(name))
+  return { eigene, geerbt, abgelaufen: kandidaten.length - frisch.length, ueberGrenze: frisch.length - geerbt.length }
 }
 
 /** Neuer Text für `_headers`: die Regel `/assets/*` fällt weg, je Datei kommt eine. `warnung` ist gesetzt, wenn die Grenze greift. */
@@ -46,13 +88,22 @@ export function headersMitDateiRegeln(text, namen) {
   return { text: `${regeln.join('\n\n')}\n`, warnung: unsicher ? `${unsicher} Dateiname(n) mit Sonderzeichen ohne Regel` : '' }
 }
 
-export function vorbereiten(dist, alt, neu) {
-  const { eigene, geerbt } = vorversionEinmischen(dist, alt, neu)
+/** Wie viele Einzelregeln neben den übrigen Blöcken von `_headers` noch Platz haben. */
+export function regelPlatz(text) {
+  const fremde = text.split(/\n(?=\S)/).filter((b) => b.trim() && !/^\/assets\/\*\s*(\n|$)/.test(b)).length
+  return Math.max(0, REGEL_GRENZE - fremde)
+}
+
+export function vorbereiten(dist, alt, neu, jetzt = Date.now()) {
+  const { eigene, geerbt, abgelaufen, ueberGrenze } = vorversionEinmischen(dist, alt, neu, jetzt)
   const pfad = join(dist, '_headers')
   const alter = existsSync(pfad) ? readFileSync(pfad, 'utf8') : ''
-  const { text, warnung } = headersMitDateiRegeln(alter, [...eigene, ...geerbt])
+  // Eigene zuerst, dann die jüngsten behaltenen; für den Rest gibt es keine Regel (nie die Sammelregel, sie machte 404 cachebar).
+  const platz = regelPlatz(alter)
+  const mitRegel = eigene.length > platz ? [...eigene, ...geerbt] : [...eigene, ...geerbt.slice(0, platz - eigene.length)]
+  const { text, warnung } = headersMitDateiRegeln(alter, mitRegel)
   writeFileSync(pfad, text)
-  return { eigene: eigene.length, geerbt: geerbt.length, warnung }
+  return { eigene: eigene.length, geerbt: geerbt.length, abgelaufen, ueberGrenze, ohneRegel: eigene.length + geerbt.length - mitRegel.length, warnung }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -62,6 +113,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(2)
   }
   const r = vorbereiten(dist, alt, neu)
-  console.log(`[worker-dist] ${r.eigene} eigene Assets, ${r.geerbt} aus der Vorversion behalten`)
+  console.log(
+    `[worker-dist] ${r.eigene} eigene Assets, ${r.geerbt} aus der Vorversion behalten (${r.abgelaufen} älter als ${BEHALTEN_TAGE} Tage verworfen, ${r.ueberGrenze} über der Obergrenze verworfen, ${r.ohneRegel} ohne immutable-Regel)`,
+  )
   if (r.warnung) console.log(`::warning::[worker-dist] ${r.warnung}`)
 }

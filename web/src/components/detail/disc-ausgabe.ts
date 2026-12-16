@@ -13,7 +13,7 @@ function ohneMedium(teil: string): string {
   return teil
     .replace(MEDIUM, ' ')
     .replace(/\s+/g, ' ')
-    .replace(/\s+([,:;])/g, '$1')
+    .replace(/ ([,:;])/g, '$1') // nach dem Zusammenfassen oben steht höchstens ein Leerzeichen am Stück
     .replace(/^[\s,:;+&-]+|[\s,:;+&-]+$/g, '')
 }
 

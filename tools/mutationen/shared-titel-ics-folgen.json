@@ -568,8 +568,8 @@
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
-        "suche": "[–—-]?",
-        "ersetze": "[–—]?",
+        "suche": "(?:[–—-]\\s*)?",
+        "ersetze": "(?:[–—]\\s*)?",
         "zeile": 600
       }
     ],

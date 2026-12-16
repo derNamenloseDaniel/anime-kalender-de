@@ -11,7 +11,7 @@
   „Kapitel", „Teil", „Volume" oder „Season" davorsteht, ist gleich. Benannte Staffeln („Golden Wind") haben keine.
 */
 
-const FOLGEN_ZAHL = /(\d+)\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\b/i
+const FOLGEN_ZAHL = /(?<!\d)(\d+)\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\b/i
 
 /** Die Nummer eines Staffeleintrags, gleich wie er heißt; `null` ohne Zahl („Golden Wind"). */
 globalThis.akNetflixStaffelNr = (roh) => {

@@ -184,7 +184,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       for (let i = 0; i < treffer.snapshotLength; i++) {
         let el = treffer.snapshotItem(i)
         for (let hoch = 0; el && hoch < 8; hoch++, el = el.parentElement) {
-          const n = /(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(el.innerText ?? '')?.[1]
+          const n = globalThis.akPrimeZeilenNummer(el.innerText ?? '')
           if (n) {
             nummern.add(Number(n))
             break
@@ -2215,7 +2215,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         zugang: k.getAttribute('data-card-entitlement') ?? '',
         url: k.querySelector('a[href*="/gp/video/detail/"]')?.getAttribute('href') ?? null,
         /* „2021 · 2 Staffeln": Die Reihenkarte führt weitere Staffeln im Wähler (`beurteileTreffer`, 13.12.2026). */
-        staffeln: Number(/(\d+)[\s ]*(?:Staffeln|Seasons)\b/.exec(k.textContent ?? '')?.[1]) || null,
+        staffeln: Number(/(?<!\d)(\d+)[\s ]*(?:Staffeln|Seasons)\b/.exec(k.textContent ?? '')?.[1]) || null,
       })),
       /*
         **Eine Suche ohne jede Karte, die das selbst sagt, ist gelesen.**
@@ -6802,7 +6802,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
-  setInterval(adresseNeuPruefen, 150)
+  setInterval(adresseNeuPruefen, 150) // takt-ok: steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35): adresseNeuPruefen 0,07 ms/s bei 6,7 Aufrufen/s
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
     das Ereignis nicht gibt, trägt der Vergleich oben allein; deshalb steht der
@@ -7748,7 +7748,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
     } finally {
-      setTimeout(primeTakt, 500)
+      setTimeout(primeTakt, 500) // takt-ok: ohne Lauf liest primeKoordinieren nur den Tab-Speicher (primeTakt 0,02 + primeKoordinieren 0,03 + primeLaufLesen 0,01 ms/s, gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35)); mit Lauf endet er spätestens nach PRIME_LAUF_HOECHSTENS_MS (2 h)
     }
   }
   if (IM_FRAME) setTimeout(primeTakt, 500)

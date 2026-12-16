@@ -2372,7 +2372,7 @@ function offeneGruppen() {
 function gruppenLabel(gruppe) {
   const passend = akNetflixMenue(letztesMenue, gemeinteReihe()).filter((e) => e.folgen === gruppe.length)
   if (passend.length !== 1) return null
-  return passend[0].text.replace(/\s*\(?\s*\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?\s*$/i, '').trim() || null
+  return passend[0].text.trimEnd().replace(/(?:\(\s*)?(?<!\d)\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?$/i, '').trim() || null
 }
 
 /**
@@ -5057,7 +5057,7 @@ function pfadPruefen() {
   durchlaufKnopfZeigen()
 }
 window.addEventListener('popstate', pfadPruefen)
-setInterval(pfadPruefen, 1000)
+setInterval(pfadPruefen, 1000) // takt-ok: 1 s, steigt bei unverändertem Pfad nach titelBindung.pruefen (0,01 ms/s) aus; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`): pfadPruefen < 0,01 ms/s
 
 /**
  * **Der Melde-Knopf gehört in den Takt, nicht nur an eine Nachricht.**
@@ -5075,7 +5075,7 @@ setInterval(pfadPruefen, 1000)
  * Pfad sofort aus, und genau dort steht der Fall — dieselbe Seite, nur die
  * Prüfliste kommt Sekunden später aus dem Speicher.
  */
-setInterval(() => {
+setInterval(() => { // takt-ok: 1 s, hält an, solange ein Durchgang zeichnet; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`): dieser Takt 0,03 ms/s, die ganze Erweiterung auf der Netflix-Seite 5–7 ms/s (0,5–0,7 %)
   /*
     **Während eines Durchlaufs zeichnet nur der Durchlauf.**
 

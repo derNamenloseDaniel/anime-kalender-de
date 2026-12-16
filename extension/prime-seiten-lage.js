@@ -7,7 +7,49 @@
  */
 {
   /* „N Staffel(n)" als Anzahl: Zahl und Wort auf einer Zeile, keine Zahl dahinter (siehe `seitenLage`). */
-  const STAFFEL_ANZAHL = /(\d+)[  ]*Staffeln?\b(?![  ]*\d)/
+  const STAFFEL_ANZAHL = /(?<!\d)(\d+)[  ]*Staffeln?\b(?![  ]*\d)/
+
+  const ZEILENENDE = /[\n\r\u2028\u2029]/
+
+  /**
+   * „Folgen" als eigene Zeile oder zwischen Tags: dasselbe wie `/(^|>)\s*Folgen\s*(<|$)/m.test(text)`, ohne dass jeder
+   * Zeilenanfang einen langen Leerraum neu durchläuft (Last auf ganzem `body.innerText`, `tools/regex-last.mjs`).
+   */
+  function folgenReiter(text) {
+    for (let i = text.indexOf('Folgen'); i >= 0; i = text.indexOf('Folgen', i + 1)) {
+      let a = i
+      let umbruch = false
+      while (a > 0 && /\s/.test(text[a - 1])) {
+        a--
+        if (ZEILENENDE.test(text[a])) umbruch = true
+      }
+      if (!umbruch && a > 0 && text[a - 1] !== '>') continue
+      for (let b = i + 6; ; b++) {
+        if (b >= text.length || text[b] === '<' || ZEILENENDE.test(text[b])) return true
+        if (!/\s/.test(text[b])) break
+      }
+    }
+    return false
+  }
+
+  /**
+   * Die erste Nummer („12. "), mit der eine Zeile des Textes beginnt, oder `undefined` (für `regionFolgenAusDom()` in amazon.js).
+   * Dasselbe wie `/(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(text)?.[1]`, aber ohne dass jeder Zeilenumbruch einen langen
+   * Leerraum neu durchläuft (Last auf `innerText` ganzer Ahnenelemente, `tools/regex-last.mjs`).
+   */
+  globalThis.akPrimeZeilenNummer = (text) => {
+    const nummer = /(\d{1,3})\.\s+(?=\S)/g
+    for (let m; (m = nummer.exec(text)); ) {
+      let a = m.index
+      let umbruch = false
+      while (a > 0 && /\s/.test(text[a - 1])) {
+        a--
+        if (text[a] === '\n') umbruch = true
+      }
+      if (umbruch || a === 0) return m[1]
+    }
+    return undefined
+  }
 
   /** Amazons feste Sätze (und der Folgen-Reiter) aus sichtbarem Text bzw. Text samt Quelltext. */
   function saetze(sichtbar, text) {
@@ -33,7 +75,7 @@
        */
       nichtAbrufbar: /Dieses Video ist derzeit nicht verf(?:ü|ue)gbar/i.test(text),
       stoerung: /Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten/i.test(text),
-      hatFolgenReiter: /(^|>)\s*Folgen\s*(<|$)/m.test(sichtbar),
+      hatFolgenReiter: folgenReiter(sichtbar),
     }
   }
 
@@ -119,7 +161,7 @@
        * Neuberechnen des Layouts erzwingt und deshalb nur an dieser einen
        * Stelle gelesen wird.
        */
-      hatLaufzeit: /\d+\s*Std\.\s*\d+\s*Min\.|\b\d{2,3}\s*Min\.\B/.test(sichtbar),
+      hatLaufzeit: /(?<!\d)\d+\s*Std\.\s*\d+\s*Min\.|\b\d{2,3}\s*Min\.\B/.test(sichtbar),
     }
   }
 }

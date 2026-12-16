@@ -28,6 +28,7 @@ pruefe('Region weg aus Quelltext, ue-Schreibweise', lage('', 'In deiner Region n
 pruefe('„derzeit nicht verfügbar“ (Film) aus dem sichtbaren Text', lage('Dieses Video ist derzeit nicht verfügbar.').nichtAbrufbar === true && lage('Dieses Video ist verfügbar').nichtAbrufbar === false)
 pruefe('Störung aus dem Quelltext', lage('', 'Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten').stoerung === true && lage('Fehler').stoerung === false)
 pruefe('Folgen-Reiter nur als eigene Zeile', lage('a\nFolgen\nb').hatFolgenReiter === true && lage('Alle Folgen ansehen').hatFolgenReiter === false)
+pruefe('Folgen-Reiter auch zwischen Tags, am Textanfang und -ende, nicht an Wortteilen', ['<b>Folgen</b>', 'Folgen', 'x\n  Folgen  ', 'a>  Folgen\u2028'].every((t) => lage(t).hatFolgenReiter === true) && ['xFolgen', 'Folgen2', 'a Folgen b'].every((t) => lage(t).hatFolgenReiter === false))
 pruefe('Laufzeit in beiden Schreibweisen, nicht „5 Min.x“', lage('1 Std. 26 Min.').hatLaufzeit === true && lage('97 Min.').hatLaufzeit === true && lage('5 Min.x').hatLaufzeit === false)
 
 /* Staffelzahl: sichtbarer Text vor Quelltext vor 1 */
@@ -70,6 +71,27 @@ if (von > 0 && bis > von) {
   sichtbar = 'Keine Ergebnisse'
   const b = r.seitenLage()
   pruefe('Naht: neuer Zeitstempel liest neu, Quelltext erreicht die Staffelzahl', b !== a && b.keineErgebnisse === true && b.staffelZahl === 9)
+}
+
+/* Last-Umbau 16.12.2026: Ausdruck ohne Rückverfolgung gibt dieselben Treffer wie `/(?:^|\n)\s*(\d{1,3})\.\s+\S/` und bleibt auf feindlicher Eingabe schnell */
+{
+  const nr = kasten.akPrimeZeilenNummer
+  const alt = (t) => /(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(t)?.[1]
+  const faelle = ['12. Folge', 'Titel\n3. Folge', 'Titel 3. Folge', '1234. x', 'x\n1234. y', '\n\n  7.  x', '1. 2. x', 'a\n9.\n', '5.', '  \n 8. y']
+  pruefe('Zeilennummer: gleiche Treffer wie der Ausdruck auf zehn Fällen', faelle.every((t) => nr(t) === alt(t)), faelle.filter((t) => nr(t) !== alt(t)))
+  pruefe('Zeilennummer: Zeilenanfang zählt, Satzmitte nicht', nr('Titel\n3. Folge') === '3' && nr('Titel 3. Folge') === undefined)
+  pruefe('Zeilennummer: vierstellige Zahl ist keine Nummer', nr('x\n1234. y') === undefined)
+  const t0 = process.hrtime.bigint() // laufzeit-echt: Last-Tor, 50 000 Zeichen: alt 1,2–8,4 s, neu unter 1 ms, Grenze 50/100 ms
+  const hart = nr('\n'.repeat(50000) + '!')
+  const ms = Number(process.hrtime.bigint() - t0) / 1e6 // laufzeit-echt: Last-Tor, 50 000 Zeichen: alt 1,2–8,4 s, neu unter 1 ms, Grenze 50/100 ms
+  pruefe('Zeilennummer: 50 000 Umbrüche ohne Treffer unter 50 ms (alt: 1,2 s)', hart === undefined && ms < 50, ms)
+  /* Folgen-Reiter, Staffelzahl und Laufzeit auf dem ganzen Seitentext: alt 1,2 s (Umbrüche) und 5,9 s (Ziffern) bei 50 000 Zeichen */
+  for (const [name, text] of [['Umbrüche', '\n'.repeat(50000) + '!'], ['Ziffern', '1'.repeat(50000) + '!']]) {
+    const s0 = process.hrtime.bigint() // laufzeit-echt: Last-Tor, 50 000 Zeichen: alt 1,2–8,4 s, neu unter 1 ms, Grenze 50/100 ms
+    const l = lage(text, text)
+    const dauer = Number(process.hrtime.bigint() - s0) / 1e6 // laufzeit-echt: Last-Tor, 50 000 Zeichen: alt 1,2–8,4 s, neu unter 1 ms, Grenze 50/100 ms
+    pruefe(`Seitenlage: 50 000 ${name} ohne Treffer unter 100 ms`, l.hatFolgenReiter === false && l.hatLaufzeit === false && dauer < 100, dauer)
+  }
 }
 
 if (fehler.length) {

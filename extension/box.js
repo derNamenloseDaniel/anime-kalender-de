@@ -288,6 +288,7 @@ function akIconSichtbarkeit() {
   for (const k of kaesten) {
     if (akBeobachtet.has(k)) continue
     akBeobachtet.add(k)
+    // takt-ok: feuert nur bei Änderung im eigenen Kasten, gebündelt je Frame (requestAnimationFrame); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm: 500 Knoten/s auf der Seite): box.js < 0,03 ms/s
     new MutationObserver(akPruefen).observe(k, { childList: true, subtree: true, characterData: true })
   }
   const inhalt = kaesten.some((k) => k.querySelector(':scope > :not(:empty)'))
@@ -396,7 +397,9 @@ function akIconStarten() {
     })
   }
   akPruefen = pruefen
+  // takt-ok: nur Kinder von <html>, gebündelt je Frame; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm): box.js < 0,03 ms/s
   new MutationObserver(pruefen).observe(document.documentElement, { childList: true })
+  // takt-ok: nur der Klassenwert von <html>, gebündelt je Frame; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm): box.js < 0,03 ms/s
   new MutationObserver(pruefen).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   pruefen()
 }

@@ -23,6 +23,7 @@ function akProfilwahlTakt(doc, durchgangLaeuft, beenden) {
   return da
 }
 
+// takt-ok: 0,5 s, ein querySelector und ein classList.toggle; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm): 0,01 ms/s im Leerlauf, 0,19 ms/s bei 500 Knoten/s
 setInterval(() => {
   try {
     akProfilwahlTakt(

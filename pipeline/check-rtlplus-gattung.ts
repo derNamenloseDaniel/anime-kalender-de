@@ -224,6 +224,7 @@ const fahreLauf = (): LaufErgebnis => {
   const abrufe = readFileSync(abrufLog, 'utf8').split('\n').filter((z) => z.includes('-p_')).map((z) => z.replace('https://plus.rtl.de/', ''))
   const {
     _verworfen: hoerbuecher = {},
+    _ohneJahr: _stempel = {},
     ...ergebnis
   } = JSON.parse(readFileSync(join(kulisse, 'data/rtlplus-katalog.json'), 'utf8')) as Record<string, any>
   return { ausgabe, abrufe, ergebnis, hoerbuecher }

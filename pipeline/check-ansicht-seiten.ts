@@ -1,6 +1,6 @@
 /**
- * Reiter mit eigener Seite (`/verpasst/`, 07.12.2026): Der Bau schreibt sie mit eigener Vorschau, Markenbild und Weiterleitung
- * auf den Hash; die Wache (`ansichtSeitenMaengel`, auch in `check-teilseiten.ts` nach dem echten Bau) erkennt jeden Mangel.
+ * Reiter mit eigener Seite (`/verpasst/`, 07.12.2026): Der Bau schreibt sie mit eigener Vorschau und Markenbild, ohne Hash-Skript (16.12.2026:
+ * der Pfad nennt den Reiter, die Raute nicht noch einmal); die Wache (`ansichtSeitenMaengel`, auch in `check-teilseiten.ts` nach dem echten Bau) erkennt jeden Mangel.
  * Ohne Bestand, in einem leeren Ordner. Aufruf: `npm run check:logic`.
  */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -30,7 +30,7 @@ try {
   pruefe('og:url und canonical nennen /verpasst/', html.includes('property="og:url" content="https://anime-kalender.de/verpasst/"') && html.includes('rel="canonical" href="https://anime-kalender.de/verpasst/"'))
   pruefe('Bild ist das Markenbild mit Kennung', html.includes('property="og:image" content="https://anime-kalender.de/og/default.jpg?v=k1"'))
   pruefe('Titel nennt den Reiter', /<title>Verpasst\?[^<]*<\/title>/.test(html))
-  pruefe('Ein mitgebrachter Hash bleibt (nur ohne Hash wird #/verpasst gesetzt)', html.includes('if (!location.hash) location.hash = "#/verpasst"'))
+  pruefe('Die Seite setzt keinen Hash (der Pfad nennt den Reiter, kein /verpasst/#/verpasst)', !/location\.hash/.test(html) && !html.includes('<script>'))
   pruefe('Hülle bleibt um den Kopf (App startet)', html.startsWith('<html><head>\n') && html.endsWith('<div id="root"></div></body></html>'))
 
   console.log('\nWache: Gegenproben')
@@ -43,7 +43,7 @@ try {
   pruefe('Bild ohne Datei im dist fällt auf', mit('og/default.jpg?v=k1"', 'og/fehlt.jpg"').includes('og:image-Datei'))
   pruefe('Relatives Bild fällt auf', mit('content="https://anime-kalender.de/og/default.jpg?v=k1"', 'content="/og/default.jpg"').includes('og:image-Datei'))
   pruefe('og:url der Startseite fällt auf', mit('property="og:url" content="https://anime-kalender.de/verpasst/"', 'property="og:url" content="https://anime-kalender.de/"').includes('og:url'))
-  pruefe('Fehlende Weiterleitung fällt auf', mit('location.hash = "#/verpasst"', 'location.hash = "#/woche"').includes('Weiterleitung'))
+  pruefe('Ein wieder eingebautes Hash-Skript fällt auf', mit('<meta name="robots"', '<script>if (!location.hash) location.hash = "#/verpasst";</script><meta name="robots"').includes('setzt einen Hash'))
   pruefe('Falsche Maße fallen auf', mit('content="630"', 'content="600"').includes('1200×630'))
   pruefe('Kleine Karte fällt auf', mit('content="summary_large_image"', 'content="summary"').includes('twitter:card'))
   rmSync(verpasst)

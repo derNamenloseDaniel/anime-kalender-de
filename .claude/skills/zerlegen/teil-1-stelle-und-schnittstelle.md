@@ -2,8 +2,6 @@
 
 Teil 1 von 3 des Skills `zerlegen`; Einstieg: [SKILL.md](SKILL.md).
 
-# Zerlegen ohne Verhaltensänderung
-
 Ziel: kleinere Einheiten mit sichtbaren Ein- und Ausgaben — und ein Ergebnis, das beweisbar
 dasselbe tut wie vorher. Umbau und Verhaltensänderung stehen nie im selben Commit.
 

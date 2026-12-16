@@ -1004,6 +1004,7 @@ pipeline/check-write-json-atomar.ts
 pipeline/check-write-text-atomar.ts
 pipeline/check-youtube-handweg-verworfen.ts
 pipeline/check-youtube-kanal-deutsch.ts
+pipeline/check-youtube-kandidaten.ts
 pipeline/check-zaehlung.ts
 pipeline/check-zeit-ausgabe.ts
 pipeline/check-zuordner-ablauf.ts

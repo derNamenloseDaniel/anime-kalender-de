@@ -1,0 +1,79 @@
+[
+ {
+  "name": "Kontrolle",
+  "aenderungen": [],
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K1 youtubeKandidaten nimmt auch Handwege mit Befund",
+  "datei": "pipeline/lib/youtube-kandidaten.ts",
+  "zeile": 48,
+  "suche": "if (!h.id || gesehen.has(h.url) || h.url in bestand) continue",
+  "ersetze": "if (!h.id || gesehen.has(h.url)) continue",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K2 youtubeKandidaten nimmt eine Handadresse doppelt, wenn titles.json sie schon hat",
+  "datei": "pipeline/lib/youtube-kandidaten.ts",
+  "zeile": 48,
+  "suche": "if (!h.id || gesehen.has(h.url) || h.url in bestand) continue",
+  "ersetze": "if (!h.id || h.url in bestand) continue",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K3 youtubeKandidaten ignoriert die Handwege",
+  "datei": "pipeline/lib/youtube-kandidaten.ts",
+  "zeile": 47,
+  "suche": "for (const h of hand) {",
+  "ersetze": "for (const h of []) {",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K4 youtubeKandidaten nimmt auch titles.json-Wege mit Sprachangabe",
+  "datei": "pipeline/lib/youtube-kandidaten.ts",
+  "zeile": 41,
+  "suche": "s.dub !== undefined || ",
+  "ersetze": "",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K5 youtubeKandidaten merkt sich titles.json-Adressen nicht (Dublette mit Handweg)",
+  "datei": "pipeline/lib/youtube-kandidaten.ts",
+  "zeile": 43,
+  "suche": "gesehen.add(s.url)",
+  "ersetze": "void s.url",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K6 youtubeKandidaten schreibt Handwege ohne Titelkennung",
+  "datei": "pipeline/lib/youtube-kandidaten.ts",
+  "zeile": 50,
+  "suche": "offen.push({ id: h.id,",
+  "ersetze": "offen.push({ id: 0,",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K7 Sammler fragt ohne Handwege",
+  "datei": "pipeline/check-youtube.mjs",
+  "zeile": 57,
+  "suche": "youtubeKandidaten(liste, handYoutubeWege(), bestand)",
+  "ersetze": "youtubeKandidaten(liste, [], bestand)",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K8 handYoutubeWege verliert die Kennung der Watch-Links-Wege",
+  "datei": "pipeline/lib/hand-youtube.ts",
+  "zeile": 9,
+  "suche": "wege.push({ id: e.anilistId, url: s.url })",
+  "ersetze": "wege.push({ id: 0, url: s.url })",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ },
+ {
+  "name": "K9 handYoutubeWege liest die Handverweise nicht",
+  "datei": "pipeline/lib/hand-youtube.ts",
+  "zeile": 10,
+  "suche": "if (e.platform === 'youtube' && e.url) wege.push",
+  "ersetze": "if (false) wege.push",
+  "tests": ["npx tsx pipeline/check-youtube-kandidaten.ts"]
+ }
+]

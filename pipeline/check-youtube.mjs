@@ -34,6 +34,8 @@ import { fileURLToPath } from 'node:url'
 // dieselben, und zwei Fassungen liefen garantiert auseinander.
 import { DEUTSCHE_SPUR, ANDERE_FASSUNG } from './lib/titel-muster.mjs'
 import { todayIso } from '../shared/time.ts'
+import { youtubeKandidaten } from './lib/youtube-kandidaten.ts'
+import { handYoutubeWege } from './lib/hand-youtube.ts'
 
 const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -47,18 +49,12 @@ const PAUSE = zahl('--pause', 350)
 const titel = JSON.parse(readFileSync(resolve(wurzel, 'public/data/titles.json'), 'utf8'))
 const liste = Array.isArray(titel) ? titel : (titel.titles ?? Object.values(titel))
 
-/** Alle YouTube-Verweise, deren Sprachfassung offen ist. */
-const offen = []
-for (const t of liste) {
-  for (const s of t.streams ?? []) {
-    if (s.platform !== 'youtube' || s.dub !== undefined) continue
-    offen.push({ id: t.id, titel: t.titleDe ?? t.titleEn ?? t.titleRomaji ?? String(t.id), url: s.url })
-  }
-}
 
 const ZIEL = resolve(wurzel, 'data/youtube-befunde.json')
 const bestand = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, 'utf8')) : {}
 
+/** Wen der Abruf betrifft: offene Wege aus titles.json plus Handwege ohne Befund (youtube-kandidaten.ts). */
+const offen = youtubeKandidaten(liste, handYoutubeWege(), bestand)
 
 let gelesen = 0
 let tot = 0

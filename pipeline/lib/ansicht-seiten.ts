@@ -9,24 +9,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ANSICHT_SEITEN, type AnsichtMitSeite } from '../../shared/ansicht-seiten.ts'
+import { ANSICHT_TEXTE } from './ansicht-texte.ts'
 import { standardBildAdresse } from './og-standard.ts'
 import { esc } from './titel-seite.ts'
 
-interface AnsichtText {
-  titel: string
-  beschreibung: string
-}
-
-const TEXTE: Record<AnsichtMitSeite, AnsichtText> = {
-  verpasst: {
-    titel: 'Verpasst? – Anime-Kalender DE',
-    beschreibung: 'Neue Folgen deiner Favoriten, die du noch nicht gesehen hast.',
-  },
-}
-
 /** Die Angaben zwischen den `social:`-Markern für eine Ansicht. */
 export function ansichtKopf(ansicht: AnsichtMitSeite, site: string, standardKennung: string): string {
-  const { titel, beschreibung } = TEXTE[ansicht]
+  const { titel, beschreibung } = ANSICHT_TEXTE[ansicht]
   const url = `${site}${ansicht}/`
   const bild = standardBildAdresse(site, standardKennung)
   return `    <title>${esc(titel)}</title>

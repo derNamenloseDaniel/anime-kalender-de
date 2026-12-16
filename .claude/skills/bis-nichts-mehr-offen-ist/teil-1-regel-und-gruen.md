@@ -2,8 +2,6 @@
 
 Teil 1 von 3 des Skills `bis-nichts-mehr-offen-ist`; Einstieg: [SKILL.md](SKILL.md).
 
-# Nicht anhalten, solange Grünes offen ist
-
 ## Die Regel
 
 **Eine Antwort endet erst, wenn in `stand.md` nichts Erledigbares mehr offen ist (kein Footer in der Antwort).** Alles, was jetzt und ohne

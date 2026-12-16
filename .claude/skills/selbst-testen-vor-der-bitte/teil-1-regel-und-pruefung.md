@@ -2,8 +2,6 @@
 
 Teil 1 von 3 des Skills `selbst-testen-vor-der-bitte`; Einstieg: [SKILL.md](SKILL.md).
 
-# Was Daniel prüfen soll, wird vorher selbst geprüft
-
 ## Die Regel
 
 **Bevor eine Bitte um Prüfung rausgeht, wird alles daran selbst geprüft, was ohne ihn prüfbar

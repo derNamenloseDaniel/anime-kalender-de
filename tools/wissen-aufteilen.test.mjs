@@ -11,7 +11,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GRENZE, lesehinweisNeu, norm, plane, relativeLinks, slug, teileLangeZeile, zerlege } from './wissen-aufteilen.mjs'
+import { GRENZE, lesehinweisNeu, norm, zeilenEntfernen, plane, relativeLinks, slug, teileLangeZeile, zerlege } from './wissen-aufteilen.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const werkzeug = path.join(hier, 'wissen-aufteilen.mjs')
@@ -81,10 +81,10 @@ schreibe('docs/andere.md', [
   'Abschnitt: docs/wissen/probe.md, „Klein C“ steht dort.',
   'Ohne Abschnitt: docs/wissen/probe.md allgemein.',
   'Anker: [x](probe.md#klein-c) bleibt.',
-  'Fremd: notprobe.md:3 und anderer/probe.md bleiben.',
+  'Fremd: notprobe.md:3, anderer/probe.md:4 und docs/konzept/probe.md:5 bleiben.',
   '',
 ].join('\n'))
-schreibe('ZIELE.md', `Siehe docs/wissen/probe.md, „Klein C“ und weiter.\n${'x'.repeat(5100)}\n`) // Bestand über 5 KB: darf durch längere Pfade nicht wachsen
+schreibe('ZIELE.md', `Siehe docs/wissen/probe.md, „Klein C“ und weiter, Beleg docs/wissen/probe.md:${zA2}.\n${'x'.repeat(5100)}\n`) // Bestand über 5 KB: darf durch längere Pfade nicht wachsen
 schreibe('worker/kommentar.ts', `// siehe docs/wissen/probe.md, Abschnitt „Klein A (01.01.2026)“\n// und docs/wissen/probe.md:${zA2}\n`)
 const git = (...a) => spawnSync('git', ['-C', wurzel, ...a], { encoding: 'utf8', timeout: 60000 })
 git('init', '-q')
@@ -97,6 +97,7 @@ assert.ok(slug('x'.repeat(100)).length <= 60)
 assert.equal(norm('„Klein `C`“.'), 'klein c')
 assert.equal(lesehinweisNeu('A. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`. B.', 'x'), 'A. Nicht ganz lesen: erst den Einstieg [x.md](../x.md), dann das Verzeichnis, dann nur den Teil; Suche mit `grep -rn "<Stichwort>" docs/wissen/x/`. B.')
 assert.equal(lesehinweisNeu('ohne Hinweis', 'x'), 'ohne Hinweis')
+assert.equal(zeilenEntfernen('a `docs/wissen/x.md:12` b x.md:3-4, 7 c notx.md:5 d x.mdx:1 e anderer/x.md:5 f docs/konzept/x.md:6 g ../wissen/x.md:7', 'x'), 'a `docs/wissen/x.md` b x.md c notx.md:5 d x.mdx:1 e anderer/x.md:5 f docs/konzept/x.md:6 g ../wissen/x.md')
 assert.equal(relativeLinks('[a](../konzept/y.md) [b](karte.md#x) [c](https://x.de/a) [d](#anker)', 'docs/wissen', 'docs/wissen/probe'), '[a](../../konzept/y.md) [b](../karte.md#x) [c](https://x.de/a) [d](#anker)')
 const gespalten = teileLangeZeile(lang)
 assert.ok(gespalten.length > 1 && gespalten.every((z) => Buffer.byteLength(z) <= 2500), 'lange Zeile geteilt')
@@ -134,8 +135,9 @@ const kleinC = andere[4].match(/probe\/([\w-]+\.md)/)
 assert.ok(kleinC && p.dateien.get(`docs/wissen/probe/${kleinC[1]}`).startsWith('## Klein C'), `Abschnittsverweis auf Klein C: ${andere[4]}`)
 assert.equal(andere[5], 'Ohne Abschnitt: docs/wissen/probe.md allgemein.', 'ohne Abschnitt bleibt auf dem Einstieg')
 assert.equal(andere[6], 'Anker: [x](probe.md#klein-c) bleibt.', 'Anker bleibt')
-assert.equal(andere[7], 'Fremd: notprobe.md:3 und anderer/probe.md bleiben.', 'Fremdes bleibt')
-assert.ok(!p.dateien.has('ZIELE.md') && p.uebersprungen.some((u) => u.datei === 'ZIELE.md'), 'wachsende Bestandsdatei bleibt unverändert und wird gemeldet')
+assert.equal(andere[7], 'Fremd: notprobe.md:3, anderer/probe.md:4 und docs/konzept/probe.md:5 bleiben.', 'Fremdes bleibt')
+assert.ok(p.uebersprungen.some((u) => u.datei === 'ZIELE.md'), 'wachsende Bestandsdatei wird gemeldet')
+assert.ok(p.dateien.get('ZIELE.md').includes('Beleg docs/wissen/probe.md.') && !p.dateien.get('ZIELE.md').includes('probe/'), 'Bestandsdatei: nur die Zeilenangabe entfällt, kein längerer Pfad')
 assert.ok(p.offen.some((o) => o.grund === 'ohne Abschnitt') && p.offen.some((o) => o.grund === 'Anker'), 'offene Fälle gemeldet')
 const kommentar = p.dateien.get('worker/kommentar.ts').split('\n')
 assert.match(kommentar[0], /probe\/klein-a-01-01-2026\.md/, 'Titel mit Datum im Folgezeilen-/Zitat-Verweis')

@@ -362,6 +362,24 @@ hakte sekundenlang (Devils' Crest aus „Verpasst?“). Seitdem vergleicht jede 
 weiteren Parameter an Prime-Links, den Amazon wegräumt, gehört er in diesen Schlüssel, und
 `node tools/prime-last-messen.mjs <adresse>` misst vor dem Merge, ob der Sparmodus greift.
 
+### Der Takt und sein Sparmodus
+
+(Aus dem Kommentar an `taktBremse()` in `amazon.js` hierher verlegt, 16.12.2026.)
+
+**Der Takt hält an, sobald es nichts mehr zu tun gibt.** Gemessen am 25.08.2026 in Daniels
+Sitzung: `taktSchnitt: 226 ms` bei einem Takt von 500 ms, die Erweiterung verbrauchte **45 % der
+Zeit**, Spitze 417 ms. Der Quelltext einer Prime-Seite ist dabei **2,2 Millionen Zeichen** groß,
+nicht die zuvor angenommene knappe Million.
+
+Das ist die Erklärung für „it impacts performance drastically“: Nicht eine teure Einzelstelle,
+sondern zwanzig Regex-Läufe über zwei Megabyte, zweimal je Sekunde, **auch wenn längst alles
+gelesen ist**.
+
+Ist der Zählstand vollständig, alle Folgen der Staffel liegen vor, ändert weiteres Lesen nichts
+mehr. Der Takt geht dann auf vier Sekunden und kehrt sofort zurück, sobald sich Adresse oder
+Zählstand ändern. Das ist derselbe Gedanke, den `amazon-leser.js` mit seinem gemächlichen Modus
+schon verfolgt.
+
 
 ### Ein `let` weiter unten ist kein `undefined`, sondern ein Absturz
 

@@ -1,10 +1,10 @@
 {
-  "stand": "2026-12-15",
+  "stand": "2026-12-16",
   "deckung": {
     "titel": 20752,
     "mitSeite": 16370,
-    "ohneSeite": 8,
-    "ohneAnisearchKennung": 3101,
+    "ohneSeite": 9,
+    "ohneAnisearchKennung": 3100,
     "ohneReferenz": 1273,
     "seitenImArchiv": 17578,
     "kanten": 18627
@@ -17,8 +17,8 @@
     "gemischt": 117
   },
   "hauptbestand": {
-    "titel": 2877,
-    "gleich": 2291,
+    "titel": 2879,
+    "gleich": 2293,
     "fehlen": 328,
     "zusaetzlich": 242,
     "gemischt": 16

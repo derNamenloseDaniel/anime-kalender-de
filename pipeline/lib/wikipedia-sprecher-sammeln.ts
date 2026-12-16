@@ -30,12 +30,15 @@ export interface Sammelergebnis {
   stoerungen: string[]
   /** Vom Wächter verworfene Stimmen („Seite: Rolle → Sprecher (Grund)“), kein Abrufproblem. */
   verworfen: string[]
+  /** Seiten, deren Tabelle mit deutscher Spalte nicht zu deuten war (Datenzeile breiter als der Kopf): nichts gelesen, hier gezählt statt still ausgefallen. */
+  tabellenVerworfen: string[]
 }
 
 export async function sammle(seiten: string[], alt: SprecherDatei, abruf: Abruf, heute: string, pause: () => Promise<void>): Promise<Sammelergebnis> {
   const aus: SprecherDatei = { seiten: {} }
   const stoerungen: string[] = []
   const verworfen: string[] = []
+  const tabellenVerworfen: string[] = []
   let abrufe = 0
   for (const seite of seiten) {
     const vorher = alt.seiten[seite]
@@ -45,12 +48,12 @@ export async function sammle(seiten: string[], alt: SprecherDatei, abruf: Abruf,
     }
     if (abrufe > 0) await pause()
     abrufe++
-    const grund = await hole(seite, abruf, heute, aus, verworfen)
+    const grund = await hole(seite, abruf, heute, aus, verworfen, tabellenVerworfen)
     if (!grund) continue
     stoerungen.push(`${seite}: ${grund}`)
     if (vorher) aus.seiten[seite] = vorher
   }
-  return { datei: aus, abrufe, stoerungen, verworfen }
+  return { datei: aus, abrufe, stoerungen, verworfen, tabellenVerworfen }
 }
 
 /** Eine Tabellenzeile je Textzeile: lesbare Diffs im Sammler-PR bei einem Drittel der eingerückten Größe. */
@@ -63,12 +66,13 @@ export function alsText(datei: SprecherDatei): string {
 }
 
 /** Trägt die Seite in `aus` ein; Rückgabe ist der Störungsgrund, sonst null. */
-async function hole(seite: string, abruf: Abruf, heute: string, aus: SprecherDatei, verworfen: string[]): Promise<string | null> {
+async function hole(seite: string, abruf: Abruf, heute: string, aus: SprecherDatei, verworfen: string[], tabellenVerworfen: string[]): Promise<string | null> {
   try {
     const { status, text } = await abruf(seite)
     if (status !== 200) return `HTTP ${status}`
     if (/^#(?:WEITERLEITUNG|REDIRECT)/i.test(text.trim())) return 'Weiterleitung (Handliste auf die Zielseite umstellen)'
     const gelesen = sprecherAusSeite(text)
+    if (gelesen.verworfeneTabellen) tabellenVerworfen.push(`${seite}: ${gelesen.verworfeneTabellen} Tabelle(n) mit deutscher Spalte verworfen (Datenzeile breiter als der Kopf)`)
     const geprueft = verwirfFalscheStimmen(gelesen.zeilen)
     verworfen.push(...geprueft.verworfen.map((v) => `${seite}: ${v}`))
     aus.seiten[seite] = { abgerufen: heute, abschnitt: gelesen.abschnitt, zeilen: geprueft.zeilen }

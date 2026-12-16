@@ -2,8 +2,6 @@
 
 Teil 1 von 2 des Skills `stille-ausfaelle-verhindern`; Einstieg: [SKILL.md](SKILL.md).
 
-# Stille Ausfälle verhindern
-
 ## Der Anlass
 
 Am 20.09.2026 fiel Daniel im Kalender auf, dass „Das Band der Unterwelt" fehlte: Crunchyroll

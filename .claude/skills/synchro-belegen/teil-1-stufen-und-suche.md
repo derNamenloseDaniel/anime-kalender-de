@@ -2,8 +2,6 @@
 
 Teil 1 von 2 des Skills `synchro-belegen`; Einstieg: [SKILL.md](SKILL.md).
 
-# Synchro belegen
-
 **Beleg-Stufen (Daniel, 09.10.2026)**
 - Synchronkartei-Eintrag (Synchronfirma + Sprecher; Titel/Staffel/Folgenbereich passen) = deutsche Tonspur belegt → `dubConfidence` high.
 - **Titelangabe belegt keine Folge (Daniel, 01.11.2026):** Eine Tonspurliste für den ganzen Titel (z. B. Netflix-Titelseite „Audio“) gilt nur bei Filmen. Bei Serien, auch mit einer Staffel, erst, wenn die Synchro je Folge ermittelt werden kann; einzelne Folgen können ohne deutsche Fassung sein.

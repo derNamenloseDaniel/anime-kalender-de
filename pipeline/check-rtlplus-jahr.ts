@@ -14,6 +14,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { jahrFensterVon, jahrUrteil, type KatalogEintrag, rtlJahr, uebernimmKandidaten } from './lib/rtlplus-gattung.ts'
+import { addDays, todayIso } from '../shared/time.ts'
 
 const seite = (zusatz: string) =>
   `<html><head><meta data-rh="true" name="description" content="Wickie und die starken Männer als Stream auf RTL+."/>${zusatz}</head></html>`
@@ -167,7 +168,7 @@ schreibe(
   'public/data/titles.json',
   JSON.stringify([titel(900101, 'Passend Kulisse', 1974), titel(900102, 'Fremdjahr Kulisse', 1974), titel(900103, 'Eindeutig Kulisse'), titel(900104, 'Stumm Kulisse', 1974), titel(900105, 'Gelesen Kulisse', 1974)]),
 )
-const gestern = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
+const gestern = addDays(todayIso(), -1)
 schreibe('data/rtlplus-katalog.json', JSON.stringify({ _ohneJahr: { 'https://plus.rtl.de/gelesenkulisse-p_5': gestern } }))
 const sitemap = ['passendkulisse-p_1', 'fremdjahrkulisse-p_2', 'eindeutigkulisse-p_3', 'stummkulisse-p_4', 'gelesenkulisse-p_5']
 const html: Record<string, string> = {
@@ -205,7 +206,7 @@ assert.equal(ergebnis['900101']?.jahr, 1975)
 assert.match(ausgabe, /Jahr: 1 Treffer mit widersprechendem Seitenjahr nicht zugeordnet, 1 ohne Jahresangabe/)
 assert.deepEqual(
   ergebnis._ohneJahr,
-  { 'https://plus.rtl.de/gelesenkulisse-p_5': gestern, 'https://plus.rtl.de/stummkulisse-p_4': new Date().toISOString().slice(0, 10) },
+  { 'https://plus.rtl.de/gelesenkulisse-p_5': gestern, 'https://plus.rtl.de/stummkulisse-p_4': todayIso() },
   'Skript schreibt neue Prüfstempel und behält den alten',
 )
 assert.match(ausgabe, /1 Adressen ohne Jahr aus früheren Läufen nicht erneut gelesen/, 'Skript liest den Prüfstempel')

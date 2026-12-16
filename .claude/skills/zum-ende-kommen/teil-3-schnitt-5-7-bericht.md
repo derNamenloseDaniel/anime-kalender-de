@@ -1,6 +1,21 @@
-# Zum Ende kommen (Daniel, 18.10.2026) — Schnitt, Ende-Bericht, danach, geplantes Ende
+# Zum Ende kommen (Daniel, 18.10.2026) — Schnitt Schritte 5–7: Memory, Ende-Bericht, Antwort
 
-Teil 4 von 4 des Skills `zum-ende-kommen`; Einstieg: [SKILL.md](SKILL.md).
+Teil 3 von 4 des Skills `zum-ende-kommen`; Einstieg: [SKILL.md](SKILL.md).
+
+5. **Übergabe schreiben:** Memory `project-uebergabe.md` überschreiben (nicht ergänzen), Zeile in `MEMORY.md` mitziehen. Inhalt:
+   - Stand mit Datum und Uhrzeit, Daniels Wortlaut, Modus (autonom aus, Ruhemodus);
+   - **was noch läuft und was bei welchem Ergebnis zu tun ist** („frei“ → mergen, „ändern“ → Auflagen eintragen);
+   - Warteschlange in Reihenfolge (Verweis auf `stand.md`, nicht kopieren);
+   - feste Termine und Crons, die nur in dieser Sitzung leben, samt Ersatzweg, falls die Sitzung endet.
+6. **Ende-Bericht: lokal still und aufgeräumt** (Daniel, 03.12.2026: „sodass ich sicher sein kann, dass keine Warnung kommt, wenn ich die Claude-Windows-App schließe“; „auch dass lokale Worktrees aufgeräumt sind und sonstige Aufräumpflichten erfüllt“). Als letzter Werkzeugaufruf vor der Antwort `node C:/code/ai/__assets/tools/ende-bericht.mjs` (ändert nichts; Exit 0 = alles still). Er prüft:
+   - Prozesse, die die lokale KI gestartet hat und die noch laufen (git, node, bash, sleep …, alles unter der Claude-App außer der eigenen Abfrage);
+   - verwaiste Arbeitsprozesse, deren Elternprozess schon beendet ist und die das Schließen überleben;
+   - offene Einträge im Prozess-Register;
+   - Marker: autonomer Modus, `ende-um.txt`, Edge;
+   - Worktrees der letzten 24 h mit ungesicherter Arbeit. Saubere Worktrees in der Frist baut der Hook selbst ab; der Altbestand erscheint als Zählzeile;
+   - lose Dateien in `C:/code` und `C:/code/_worktrees`.
+
+   Jede ✗-Zeile wird im selben Zug erledigt: eigene Prozesse beenden; Reste ins Scratchpad verschieben; ein Worktree mit fertiger Arbeit wird per PR gesichert, ein Generator-Rest verworfen. Was nur mit Daniels Ja geht (Sperre, Datenverlust), kommt als E-Zeile in `stand.md`. Danach den Bericht neu laufen lassen. Ein Zurücksetzen per Hand („ich glaube, da läuft nichts mehr“) ersetzt ihn nicht.
 
    **Warnung „Claude arbeitet noch“ beim Schließen (Beleg 06.12.2026, App-Code 18.35363.2 und `$LOCALAPPDATA/Claude/Logs/main*.log`).** Ursache ist ein gestoppter `ScheduleWakeup`-Wecker, nicht der Keep-Awake-Halt (die Fassung vom 05.12. nannte ihn, das war nur ein Begleitzeichen). `ScheduleWakeup({ stop: true })` markiert den Wecker in der App nur als gestoppt (Log: `/loop stopped by ScheduleWakeup`); die Prüfung beim Schließen beachtet die Markierung nicht und meldet die Sitzung als beschäftigt, solange der Termin des letzten Weckers oder die letzte Aktivität jünger als rund 16 min ist (Log: `beforeQuit: vetoed by before-quit interceptor`, beim nächsten Start `lost /loop or background work`). So am 29.11.–05.12. jeden Abend, zuletzt 05.12.: Wecker für 22:48 gestellt, Stopp 22:43, Antwort 22:46, Veto 22:51. Einen noch nicht gefeuerten Sitzungs-Cron meldet die App bei `CronDelete` sofort ab (06.12. 11:20: `cron … deleted (active: 0)` 5 s danach). Ein **gefeuerter** Einmal-Cron verschwindet aus `CronList`, die App zählt ihn aber ohne Log-Zeile weiter, bis Feuerzeit + rund 16 min vorbei sind (App-Code `mls`; Probe 06.12. 11:35: a27a440f feuerte 11:34, ein neuer Probe-Cron meldete `confirmed (active: 2)`).
 
@@ -16,17 +31,3 @@ Teil 4 von 4 des Skills `zum-ende-kommen`; Einstieg: [SKILL.md](SKILL.md).
    - **wann die App ohne Warnung zu kann** (Abschnitt oben): „jetzt“ nur, wenn der Ende-Bericht „Kein Wecker hält die App“ grün meldet; sonst die Uhrzeit und dass die Warnung davor gefahrlos ist.
 
    Kein Footer, keine Liste des Erledigten.
-
-## Danach, bis alles still ist
-
-Jeder eintreffende Bericht wird wie oben abgeschlossen, die Übergabe danach im selben Zug nachgeführt (wer nicht mehr läuft, fliegt aus „läuft noch“). Ist nichts mehr offen, läuft der Ende-Bericht (Schritt 6) noch einmal, in der Übergabe steht „nichts läuft mehr“ und im Chat ein Satz mit seinem Ergebnis. Kein Wecker, keine Schleife — die Berichte wecken von selbst.
-
-## Geplantes Ende („ende 23 uhr“, Daniel 18.10.2026)
-
-Nennt Daniel eine Uhrzeit, gilt bis dahin der normale Betrieb; um die Uhrzeit startet der Schnitt von selbst, ohne dass er „ende“ schreiben muss.
-
-1. **Sofort:** Uhrzeit als ISO mit Offset in `~/.claude/ende-um.txt` (z. B. `2026-10-18T23:00:00+02:00`), Zeile in `stand.md`, Daniel einen Satz bestätigen. Läuft ein autonomer Modus mit späterem Ende, gewinnt die frühere Zeit.
-2. **Bis dahin:** Das Hook-Modul `ende-termin.mjs` meldet an jeder Eingabe „[Ende geplant HH:MM (in N min) …]“ — kein Wecker über diese Zeit hinaus, der letzte `CronCreate`-Wecker fällt genau auf sie. Neue Agenten nur, wenn ihr Bericht realistisch vorher kommt; sonst gleich in die Übergabe.
-3. **Ab der Uhrzeit** meldet das Modul „[Ende fällig …]“: Schnitt wie oben, dann `ende-um.txt` löschen. Ohne diesen Wecker endet der Turn und nichts passiert — der Wecker ist der Auslöser, nicht der Vorsatz.
-
-- **Reste (Lehre 125, 17.11.2026):** Was in einem Übergabeordner liegt, bekommt im selben Zug einen Besitzer (auswerten, sichern oder löschen), auch wenn es älter als der Auftrag ist. Was die Sitzung überdauern soll, liegt unter `C:/code/ai/__assets/notes/<thema>/` mit Löschbedingung; das Scratchpad ist nur für Wegwerfbares. Zum Tagesende eine Zeile „Reste von heute“.

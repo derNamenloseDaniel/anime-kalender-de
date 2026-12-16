@@ -20,11 +20,6 @@
     "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
   },
   {
-    "datei": "extension/melder.js",
-    "muster": "\\s*\\(?\\s*\\d+\\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\\s*\\)?\\s*$",
-    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
-  },
-  {
     "datei": "extension/netflix-liste-ansicht.js",
     "muster": "\\s*\\(.*\\)\\s*$",
     "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."

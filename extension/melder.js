@@ -2372,7 +2372,8 @@ function offeneGruppen() {
 function gruppenLabel(gruppe) {
   const passend = akNetflixMenue(letztesMenue, gemeinteReihe()).filter((e) => e.folgen === gruppe.length)
   if (passend.length !== 1) return null
-  return passend[0].text.replace(/\s*\(?\s*\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?\s*$/i, '').trim() || null
+  /* Erst hinten kürzen: Der Ausdruck ohne führenden Leerraum läuft linear (vorher kubisch, 2 000 Zeichen 1,2 s). */
+  return passend[0].text.trimEnd().replace(/(?:\(\s*)?(?<!\d)\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?$/i, '').trim() || null
 }
 
 /**

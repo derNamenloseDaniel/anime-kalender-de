@@ -62,9 +62,18 @@ Daniel: „verpasst link preview ist falsch“. Geteilt hatte er `https://anime-
 
 - **Seite:** `pipeline/lib/ansicht-seiten.ts` legt im Bau `dist/verpasst/index.html` an (Kopie der App wie die Titelseiten): eigener Titel und Text, `og:url`/`canonical` auf `/verpasst/`, Markenbild `og/default.jpg?v=…` (nie das Tagesbild), `noindex` (kein Inhalt für die Suche, nicht in der Sitemap). Ein Skript setzt `#/verpasst`, wenn der Aufruf keinen Hash mitbringt. Der Text ist allgemein, weil die Favoriten nur im Browser liegen.
 - **Adressleiste:** Der Router schreibt beim Reiter Verpasst ohne offenen Titel `/verpasst/` in den Pfad (`zielPfad`, Liste in `shared/ansicht-seiten.ts`), beim Wechsel zu einem anderen Reiter wieder `/`; ein offener Titel (`/t/<ak>/`) gewinnt. Assets laufen über absolute Pfade (`base: '/'`), der Service Worker liefert Navigationen pfadunabhängig (offline Rückfall auf `/`, der Hash bleibt).
-- **Weitere Reiter:** ein Eintrag in `ANSICHT_SEITEN` plus Text in `TEXTE`. Woche/Heute brauchen keine eigene Seite (Startseite mit Tagesbild passt).
+- **Weitere Reiter:** ein Eintrag in `ANSICHT_SEITEN` plus Text in `ANSICHT_TEXTE` (seit 16.12.2026 alle Reiter, siehe unten). Woche/Heute brauchen keine eigene Seite (Startseite mit Tagesbild passt).
 - **Discord cacht je URL:** Die alte Vorschau von `https://anime-kalender.de/#/verpasst` bleibt alt (Discord sieht dort `/`); neu teilen mit `https://anime-kalender.de/verpasst/`.
 - Prüfung: `check-teilseiten.ts` (nach dem Bau), `check-ansicht-seiten.ts` und `check-adressen-schreiben.ts` (check:logic), Mutanten `tools/mutationen/verpasst-vorschau.json`.
+
+## Vorschaubild je Reiter statt Markenbild (16.12.2026)
+
+Daniel: `/verpasst` zeigte in WhatsApp das allgemeine Bild der Startseite (Logo, Slogan); Titel und Text stimmten schon. Alle Reiter außer Woche haben jetzt eine eigene Seite und ein eigenes Bild.
+
+- **Seiten:** `ANSICHT_SEITEN` (`shared/ansicht-seiten.ts`) nennt monat, datenbank, news, saison, abo, newsletter, quellen, verpasst, entdecken, impressum, datenschutz; der Router schreibt den Pfad (`/news/`), die Raute nennt den Reiter dann nicht. Woche bleibt die Startseite mit dem Tagesbild. Titel und Beschreibung je Reiter: `pipeline/lib/ansicht-texte.ts`.
+- **Bild:** `public/og/ansicht-<Reiter>.jpg` (1200×630, JPEG), gezeichnet von `build-og.ts` (`pipeline/lib/og-ansicht-bild.ts`): Marke, Reitername, Beschreibung, Adresse; nur Saison trägt ihren Namen aus dem Datum. Keine Nutzerdaten, kein Tagesbestand, also kein Bild je Tag. Die Kennung (`og-ansicht.ts`, abgelegt in `public/og/ansicht-kennung.txt`) hängt als `?v=` an der Bildadresse; ein anderer Text, eine andere Saison oder `OG_FASSUNG` zeichnet neu (`--nur ansichten` für nur diese Bilder).
+- **Wache:** `ansichtSeitenMaengel` meldet fehlendes, fremdes oder allgemeines Markenbild und zwei Reiter mit demselben Bild (gleiche Datei oder gleicher Inhalt); im Bau über `check-teilseiten.ts`, ohne Bau über `check-ansicht-seiten.ts`. Mutanten: `tools/mutationen/ansicht-bild-je-reiter.json`.
+- **Dateibudget:** zwölf Dateien mehr in `public/og/` und elf Seiten, je Bild 28 bis 36 KB, Start-Budget unverändert (kein Code der Startseite berührt).
 
 ## Prüfungen
 

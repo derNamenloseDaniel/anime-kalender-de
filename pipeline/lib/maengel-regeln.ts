@@ -17,6 +17,8 @@ import { fremdeBilder, KEINE_LESBARE, type BildLookup, type PlakatWahl } from '.
  */
 /** Handliste (Kennung → Grund), von Hand gepflegt, nicht von einem Lauf geschrieben. */
 export const COVER_BEKANNT_DATEI = 'data/cover-ohne-bekannt.json'
+/** Handliste `Kennung → Beleg` (`folgenFilm`): Die Folgenliste führt genau einen Film als Folge mehr als AniList zählt. */
+export const FOLGEN_FILM_DATEI = 'data/folgenzahl-film-in-liste.json'
 
 export type Gruppe = 'fehlend' | 'schwach' | 'falsch'
 export type Wer = `auto:${string}` | `hand:${string}` | 'daniel'
@@ -29,6 +31,8 @@ export interface Kontext {
   heute: string
   /** Kennung → Grund der Handliste (`COVER_BEKANNT_DATEI`): Titel, für die es nachweislich kein Cover gibt. */
   coverBekannt: Record<string, string>
+  /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt. */
+  folgenFilm: Record<string, string>
   synopse: (id: number) => Synopse | undefined
   folgen: (id: number) => FolgenListe | undefined
   /** Titel mit mindestens einem Termin ab heute. */
@@ -110,6 +114,16 @@ function folgenzahlWiderspruch(t: Title, k: Kontext): boolean {
   if (!n) return false
   const zuViele = (k.releases.get(t.id) ?? []).some((r) => r.releaseType !== 'disc' && (r.schedule?.episodeCount ?? 0) > n)
   return zuViele || listenLaenge(t, k) > n
+}
+
+/**
+ * Zu Recht länger: Der Titel steht mit Beleg auf der Handliste `FOLGEN_FILM_DATEI`, die Folgenliste ist genau einen Eintrag länger als `episodes`
+ * (der Film), und kein Termin nennt mehr Folgen als `episodes`. Weicht die Länge ab oder kommt ein Termin dazu, bleibt der Mangel offen.
+ */
+function filmInListe(t: Title, k: Kontext): string | undefined {
+  const n = t.episodes ?? 0
+  const terminZuViele = (k.releases.get(t.id) ?? []).some((r) => r.releaseType !== 'disc' && (r.schedule?.episodeCount ?? 0) > n)
+  return k.folgenFilm[t.id] && !terminZuViele && listenLaenge(t, k) === n + 1 ? 'film-in-liste' : undefined
 }
 
 /** Streaming-Termine mit Quelle, die begonnen haben, ohne dass der Titel einen Weg zu dieser Plattform führt. */
@@ -203,7 +217,7 @@ export const REGELN: Regel[] = [
   { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein },
   { art: 'termin-trotz-nein', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: terminTrotzNein },
   { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: geschaetztOhneWeg },
-  { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) },
+  { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) ?? filmInListe(t, k) },
   { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : undefined) },
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'herkunft-fremder-titel', gruppe: 'falsch', wirkung: 3, wer: 'auto:bau', zaehle: (t, k) => herkunftFremderTitel(t, k.releases.get(t.id) ?? []) },

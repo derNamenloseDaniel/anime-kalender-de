@@ -1409,3 +1409,15 @@ Urteil: gewollt · Bestandsstand 48967063543 · 30 Termine weniger
 **Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Der Bau hat der Quelle gefolgt. Offen: ob die Wege am nächsten Tiefendurchlauf zurückkehren; wenn nicht, die Titel einzeln gegen Joyn (Browser) prüfen und bei Bestätigung einen Handweg in `verweise-von-hand.yaml` setzen.
 
 Urteil: Quelle verändert (JustWatch) · Bestandsstand 85c86c0e · 1 Joyn-Beleg weniger (+ 4 weitere begründet entfernt)
+
+## 16.12.2026, früh — Wache: nur Patch-Notes-Hinweis, kein Verlust (Lauf 49705800232, Issue #6989)
+
+**Was läuft korrekt.** Die Wache hat gemeldet, was sie sieht: Im Bestand der letzten 24 Stunden steht nur ein Lauf mit „releases −1, termine −1“ (15.12. 23:13), sonst +1/±0; 2932 Titel unverändert. Briefkasten und alle Workflow-Fristen sind ✓. Rot wurde der Lauf allein wegen der Zeile „Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat“ (`data/patchnotes/vorrat/tv-folgennummern-aus-adn.yaml`).
+
+**Wo ist Verbesserungspotenzial?** Ein Vorrats-Hinweis macht die Wache rot, obwohl am Bestand nichts verloren ging; dieselbe Zeile steht seit 12 Tagen in jeder Auswertung. Er sollte als Hinweis (ℹ) laufen oder nur einmal je Wochenfrist rot melden, sonst wird rot zur Gewohnheit.
+
+**Wo sind echte Risiken und Lücken?** Die Probe des Vorrats ist **nicht erfüllt**, gemessen am Stand `2afb5d07`: „Der Götterbote“ (ProSieben MAXX, 20.09. 00:10) steht in `public/data/releases.json` (`auto-15-tv-prosieben-maxx`) als Position 1, „Halbzeit für die Bats“ als 2 (`schedule.zeiten`/`observed`, `episodeCountNurGesichtet`), nicht als Folge 85 und 88. Der ADN-Katalog trägt die Nummern (`data/adn-catalog.json`, Show 329: 145 Folgen, lückenlos, 85 „Der Götterbote“, 88 „Halbzeit für die Bats“); PR 5838 ist seit 04.12. gemergt. Warum die Nummer nicht ankommt, ist nicht nachgestellt: Mein Nachlauf von `adnFolgenListe` brach vorzeitig ab (Aufrufform), und ob Bedingung 3 (N=145 gegen Folgenzahl des Titels) greift, ist ungeprüft. Die Patch Note würde sonst etwas versprechen, das live nicht sichtbar ist.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Offen ist allein, ob `adnFolgenListe` (`pipeline/lib/adn-folgen-liste.ts`) für Titel 15 eine Liste liefert und `pipeline/bau/08-news-tv.ts` sie nutzt. Bis das gemessen ist, den Vorrats-Eintrag weder freigeben noch löschen.
+
+Urteil: kein Bestandsverlust · Hinweis auf Vorrat · Probe nicht erfüllt, Ursache offen

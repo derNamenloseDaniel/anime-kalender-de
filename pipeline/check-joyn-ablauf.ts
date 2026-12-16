@@ -31,7 +31,12 @@ const a = (fenster: FolgenFenster[] | undefined, jetzt: string) => joynAblauf(fe
 console.log('\nWelche Folgen laufen als Nächste aus:')
 pruefe('01.12.: Folge 1 bis 04.12.', JSON.stringify(a(YAIBA, '2026-12-01T19:00')) === JSON.stringify({ bereich: '1', bis: '04.12.', mehrere: false }), a(YAIBA, '2026-12-01T19:00'))
 pruefe('04.12. 23:58: Folge 1 läuft heute 23:59 aus', a(YAIBA, '2026-12-04T23:58')?.bis === 'heute 23:59' && a(YAIBA, '2026-12-04T23:58')?.bereich === '1', a(YAIBA, '2026-12-04T23:58'))
-pruefe('04.12. 23:59: Folge 1 ist weg, Folge 2 ist die nächste', a(YAIBA, '2026-12-04T23:59')?.bereich === '2' && a(YAIBA, '2026-12-04T23:59')?.bis === '05.12.', a(YAIBA, '2026-12-04T23:59'))
+pruefe('04.12. 23:59: Folge 1 ist weg, Folge 2 ist die nächste', a(YAIBA, '2026-12-04T23:59')?.bereich === '2' && a(YAIBA, '2026-12-04T23:59')?.bis === '05.12. (morgen)', a(YAIBA, '2026-12-04T23:59'))
+pruefe('03.12.: Folge 1 endet morgen → „04.12. (morgen)“', a(YAIBA, '2026-12-03T12:00')?.bis === '04.12. (morgen)', a(YAIBA, '2026-12-03T12:00'))
+pruefe('02.12.: Folge 1 endet übermorgen → „04.12. (übermorgen)“', a(YAIBA, '2026-12-02T12:00')?.bis === '04.12. (übermorgen)', a(YAIBA, '2026-12-02T12:00'))
+pruefe('01.12.: drei Tage → nur das Datum', a(YAIBA, '2026-12-01T12:00')?.bis === '04.12.', a(YAIBA, '2026-12-01T12:00'))
+pruefe('Jahreswechsel: 31.12. → 01.01. (morgen)', a([f(20, '2026-12-04T18:50', '2027-01-01T23:59')], '2026-12-31T12:00')?.bis === '01.01. (morgen)', a([f(20, '2026-12-04T18:50', '2027-01-01T23:59')], '2026-12-31T12:00'))
+pruefe('Jahreswechsel: 31.12. → 02.01. (übermorgen)', a([f(20, '2026-12-04T18:50', '2027-01-02T23:59')], '2026-12-31T12:00')?.bis === '02.01. (übermorgen)', a([f(20, '2026-12-04T18:50', '2027-01-02T23:59')], '2026-12-31T12:00'))
 pruefe('05.12. 00:00: Folge 2, Ende morgen heißt „heute“ erst am Tag selbst', a(YAIBA, '2026-12-05T00:00')?.bis === 'heute 23:59', a(YAIBA, '2026-12-05T00:00'))
 pruefe('Folge 3 läuft erst in 7 Tagen aus: noch keine Warnung am 30.11. für sie, aber Folge 1 (4 Tage)', a(YAIBA, '2026-11-30T12:00')?.bereich === '1', a(YAIBA, '2026-11-30T12:00'))
 pruefe('genau 7 Tage vorher (27.11. → 04.12.): Warnung', a(YAIBA, '2026-11-27T12:00')?.bis === '04.12.', a(YAIBA, '2026-11-27T12:00'))
@@ -73,7 +78,7 @@ pruefe('Tooltip nennt beide Regeln: Folge +20 und spätestens der 29. Tag', tool
 /* Dragon Ball Super, Messpunkt 22.09.2026: 108 fällt mit dem Sendeende von 128 heraus (17:30), lange vor dem 29. Tag. */
 const DBS = [f(108, '2026-09-03T17:30', '2026-09-22T17:30'), f(109, '2026-09-04T17:30', '2026-09-23T17:30')]
 pruefe('+20-Fall (DBS): Pille nennt das Sendeende von Folge +20, nicht den 29. Tag', pille('joyn', DBS, '2026-09-22T12:00').includes('Folge 108 nur noch bis heute 17:30'), pille('joyn', DBS, '2026-09-22T12:00').slice(0, 400))
-pruefe('+20-Fall (DBS): ab 17:30 ist 109 dran', pille('joyn', DBS, '2026-09-22T17:30').includes('Folge 109 nur noch bis 23.09.'), pille('joyn', DBS, '2026-09-22T17:30').slice(0, 400))
+pruefe('+20-Fall (DBS): ab 17:30 ist 109 dran', pille('joyn', DBS, '2026-09-22T17:30').includes('Folge 109 nur noch bis 23.09. (morgen)'), pille('joyn', DBS, '2026-09-22T17:30').slice(0, 400))
 pruefe('Zeile ohne Joyn-Plattform: leer', joynAblaufZeile({ platform: 'netflix', fenster: YAIBA }, t, '2026-12-01T19:00') === undefined)
 pruefe('Folgen-Mehrzahl in der Pille', pille('joyn', [f(1, '2026-11-05T18:50', '2026-12-04T23:59'), f(2, '2026-11-05T19:20', '2026-12-04T23:59')], '2026-12-01T19:00').includes('Folgen 1–2 nur noch bis 04.12.'))
 pruefe('am 05.12. 00:00 steht Folge 2 da, nicht mehr Folge 1', pille('joyn', YAIBA, '2026-12-05T00:00').includes('Folge 2 nur noch bis heute 23:59'))

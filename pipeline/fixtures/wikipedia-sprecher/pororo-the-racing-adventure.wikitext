@@ -1,0 +1,46 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Pororo:_The_Racing_Adventure (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 2026-12-16.
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte https://de.wikipedia.org/w/index.php?title=Pororo%3A_The_Racing_Adventure&action=history
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+== Synchronisation ==
+{| class="wikitable" id="Synchronisation"
+! Rolle
+! Koreanischer Sprecher
+! Deutscher Sprecher
+|-
+|Pororo
+|Lee Seon
+|Esther Brandt
+|-
+|Crong
+|Lee Mi-ja
+|
+|-
+|Poby
+|Kim Hwan-jin
+|
+|-
+|Eddy
+|Ham Soo-jeong
+|[[Patrick Mölleken]]
+|-
+|Loopy
+|Hong So-yeong
+|
+|-
+|Petty
+|Chung Misook
+|Christiane Werk
+|-
+|Harry
+|Kim Seo-yeong
+|
+|-
+|Toto die Schildkröte
+|Eom Sang-hyeong
+|
+|-
+|Mango die Schildkröte
+|Yoo Dong-yun
+|
+|}
+

@@ -39,6 +39,7 @@ const zwoelfFolgen = () => ({ f: Array.from({ length: 12 }, (_, i) => [i + 1, `F
 const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   heute: HEUTE,
   coverBekannt: {},
+  folgenFilm: {},
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
   kuenftig: new Set(),
@@ -287,6 +288,14 @@ pruefe('folgenzahl-widerspruch: kein Film im Franchise bleibt offen — Penguind
 pruefe('folgenzahl-widerspruch: ein Film erklärt eine andere Zahl nicht — 131586 (12, Liste 13, Teil TV 11) und 151126 (OVA 2, Liste 4, Serie 12) bleiben offen', fz2(gut(131586, { episodes: 12 }), 13, [{ format: 'TV', episodes: 11 }]) === OFFEN && fz2(gut(151126, { format: 'OVA', episodes: 2 }), 4, [{ format: 'TV', episodes: 12 }, film(3)]) === OFFEN)
 pruefe('folgenzahl-widerspruch: Film mit der falschen Summe bleibt offen (Liste +2, ein belegter Film von 1) und OVA 12 ohne Teil (132340)', fz3(gut(1, { episodes: 26 }), [...Array.from({ length: 27 }, (_, i) => `Folge ${i + 1}`), 'Der Weg zum Gipfel'], [filmN('Der Weg zum Gipfel')]) === OFFEN && fz2(gut(132340, { format: 'OVA', episodes: 12 }), 13, []) === OFFEN)
 pruefe('folgenzahl-widerspruch: Filme zählen nie als Serie — drei Filme à 1 gegen Liste +3 (nach dem Muster 109002) bleibt offen', fz2(gut(1, { episodes: 10 }), 13, [film(), film(), film()]) === OFFEN)
+// Film in der Liste, Handliste (16.12.2026): Kennung auf `data/folgenzahl-film-in-liste.json` und Liste genau einen Eintrag länger. Zwei Glieder je Rolle (132340, 900010 gelistet; 900011, 900012 nicht).
+const FILM_LISTE = { 132340: 'Beleg', 900010: 'Beleg' }
+const fzFilm = (t: Title, liste: number, ueber: Partial<Kontext> = {}) => wid(t, { ...kontext({ folgen: nFolgen(liste), folgenFilm: FILM_LISTE }), ...ueber }).join()
+const FILM_ERKLAERT = 'folgenzahl-widerspruch:film-in-liste'
+pruefe('folgenzahl-widerspruch: gelistet und Liste genau +1 ist erklärt — 132340 (OVA 12, Liste 13) und 900010 (TV 24, Liste 25)', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 13) === FILM_ERKLAERT && fzFilm(gut(900010, { episodes: 24 }), 25) === FILM_ERKLAERT)
+pruefe('folgenzahl-widerspruch: nicht gelistet bleibt offen trotz +1 — 900011 und 900012', fzFilm(gut(900011, { episodes: 12 }), 13) === OFFEN && fzFilm(gut(900012, { episodes: 24 }), 25) === OFFEN)
+pruefe('folgenzahl-widerspruch: gelistet, aber Liste +2 oder gleich lang bleibt offen bzw. kein Widerspruch — 132340 und 900010', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 14) === OFFEN && fzFilm(gut(900010, { episodes: 24 }), 26) === OFFEN && fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 12) === '' && fzFilm(gut(900010, { episodes: 24 }), 24) === '')
+pruefe('folgenzahl-widerspruch: gelistet und Liste +1, aber ein Termin nennt mehr Folgen bleibt offen — 132340 und 900010', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 13, { releases: new Map([[132340, [primeZahl(30)]]]) }) === OFFEN && fzFilm(gut(900010, { episodes: 24 }), 25, { releases: new Map([[900010, [primeZahl(40)]]]) }) === OFFEN)
 // Remake (05.12.2026): Cat’s Eye 2043 (1983, 36), zweite Serie 146310 (1984, 37), Remake 184718 (2025, ONA 12); Liste 73. Zwei Fälle je Seite der Grenze (15 Jahre).
 const catsEye = gut(2043, { episodes: 36, jpYear: 1983 })
 pruefe('folgenzahl-widerspruch: Neuverfilmung fehlt in der Liste — Cat’s Eye 36 + 37 = 73, Remake (2025, ONA 12) zählt nicht mit', fz2(catsEye, 73, [{ format: 'TV', episodes: 37, jahr: 1984 }, { format: 'ONA', episodes: 12, jahr: 2025 }]) === ERKLAERT)

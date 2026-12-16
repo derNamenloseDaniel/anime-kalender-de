@@ -1,0 +1,36 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Kimi_no_Koto_ga_Dai_Dai_Dai_Dai_Daisuki_na_100-nin_no_Kanojo (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 2026-12-16.
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte https://de.wikipedia.org/w/index.php?title=Kimi_no_Koto_ga_Dai_Dai_Dai_Dai_Daisuki_na_100-nin_no_Kanojo&action=history
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+== Synchronisation ==
+{| class="wikitable"
+! Rolle || Japanische Stimme ([[Seiyū]])<ref>{{Internetquelle |url=https://www.anisearch.de/anime/18267,the-100-girlfriends-who-really-really-really-really-really-love-you/seiyuu |titel=Sprecherliste |hrsg=[[AniSearch]].de |abruf=2023-12-24}}</ref> || Deutsche Stimme<ref>{{Internetquelle |url=https://www.synchronkartei.de/serie/56621 |titel=Synchronsprecher |werk=[[Deutsche Synchronkartei]] |abruf=2023-12-24}}</ref>
+|-
+| Rentarō Aijō || [[Wataru Katō]] || [[Tobias John von Freyend]]
+|-
+| Hakari Hanazono || [[Kaede Hondo]] || [[Jennifer Weiß]] <small>(1. Staffel)</small><br />[[Lisa Dzyadyk]] <small>(2. Staffel)</small>
+|-
+| Karane Inda || [[Miyu Tomita]] || [[Lea Kalbhenn]]
+|-
+| Shizuka Yoshimoto || [[Maria Naganawa]] || [[Nina Schatton]]
+|-
+| Nano Eiai || [[Asami Seto]] || [[Birte Baumgardt]]
+|-
+| Kusuri Yakuzen || [[Ayaka Asai]] || [[Jodie Blank]]
+|-
+| Hahari Hanazono || [[Sumire Uesaka]] || [[Daniela Molina]]
+|-
+| Kurumi Haraga || [[Amane Shindō]] || [[Sabrina Schwarz]]
+|-
+| Meido Mei || [[Suzuko Mimori]] || [[Julia Bautz]]
+|-
+| Iku Sutō || [[Rie Takahashi]] || [[Melinda Rachfahl]]
+|-
+| Mimimi Utsukushisugi || [[Lynn (Synchronsprecherin)|Lynn]] || [[Franziska Trunte]]
+|-
+| Meme Kakure || [[Kanon Takao]] || [[Valentina Bonalana]]
+|-
+| Gott der Liebe || [[Shigeru Chiba]] || [[K. Dieter Klebsch]]
+|-
+| Erzähler || [[Yūji Ueda]] || [[Frank Schröder (Synchronsprecher)|Frank Schröder]]
+|}
+

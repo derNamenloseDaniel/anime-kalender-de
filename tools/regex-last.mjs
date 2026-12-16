@@ -105,7 +105,7 @@ function messe(re, text, grenzeMs) {
 /** Prüft ein Muster in beiden Stufen; liefert `{ ueber, ms, laenge }` bei Überschreitung, sonst `null`. */
 export function pruefeMuster(muster, flags, stufen = [STUFE1, STUFE2]) {
   let re
-  try { re = new RegExp(muster, flags) } catch { return null }
+  try { re = new RegExp(muster, flags) } catch (fehler) { console.warn(`regex-last: Ausdruck nicht prüfbar (/${muster}/${flags}): ${fehler.message}`); return null }
   let spitze = 0
   for (const [i, s] of stufen.entries()) {
     if (i > 0 && spitze <= s.ab) return null

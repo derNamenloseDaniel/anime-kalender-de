@@ -3732,6 +3732,10 @@
       "vorschlaege": 0,
       "grund": "SATURN-Filialschließung, kein Anime-Bezug"
     },
+    "1085891": {
+      "am": "2026-12-16",
+      "vorschlaege": 12
+    },
     "1085903": {
       "am": "2026-12-16",
       "vorschlaege": 6
@@ -3767,10 +3771,28 @@
       "vorschlaege": 0,
       "grund": "nur japanischer TV-Termin"
     },
+    "1086213": {
+      "am": "2026-12-16",
+      "vorschlaege": 1
+    },
+    "1086214": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "FSK-Debatte um Kinofreigaben, kein Starttermin zu einem Titel"
+    },
     "1086224": {
       "am": "2026-12-16",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086293": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086302": {
+      "am": "2026-12-16",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -28032,6 +28054,328 @@
       "artikelId": "1085903",
       "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
       "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Kaiju No. 8",
+      "zitat": "»Kaiju No. 8« Episoden: 2 von 12 Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "2 von 12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1086302",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "The Irregular at Magic High School",
+      "zitat": "»The Irregular at Magic High School« – Staffel 1 Episoden: 26 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "26 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1086302",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "THE ONE PIECE",
+      "zitat": "Darüber hinaus erwartet Fans im kommenden Jahr mit »THE ONE PIECE« eine neue Anime-Adaption aus dem Hause WIT Studio, welche die Geschichte der Strohhutbande noch einmal von Anfang an erzählt und weltweit auf Netflix veröffentlicht wird.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1086213",
+      "artikel": "»One Piece« erhält neue Sammleredition mit exklusiven Extras",
+      "quelle": "https://www.anime2you.de/news/1086213/one-piece-neue-sammleredition/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Attack on Titan: The Last Attack (Standard)",
+      "zitat": "Attack on Titan: The Last Attack (Standard) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Attack on Titan: The Last Attack (Steelbook)",
+      "zitat": "Attack on Titan: The Last Attack (Steelbook) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 3",
+      "zitat": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 3 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Dragon Ball Z – Movies Box – Vol. 3",
+      "zitat": "Dragon Ball Z – Movies Box – Vol. 3 19.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Hell’s Paradise – Staffel 1 (Steelbook)",
+      "zitat": "Hell’s Paradise – Staffel 1 (Steelbook) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "My Status as an Assassin Obviously Exceeds the Hero’s (Komplettbox)",
+      "zitat": "My Status as an Assassin Obviously Exceeds the Hero’s (Komplettbox) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Spy x Family – Staffel 1 (Steelbook3)",
+      "zitat": "Spy x Family – Staffel 1 (Steelbook3) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Tales of Wedding Rings – Staffel 2 (Komplettbox)",
+      "zitat": "Tales of Wedding Rings – Staffel 2 (Komplettbox) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 1",
+      "zitat": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 1 19.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 2",
+      "zitat": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 2 21.05. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-05-21",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Oshi no Ko – Staffel 3 – Vol. 1",
+      "zitat": "Oshi no Ko – Staffel 3 – Vol. 1 16.04. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-04-16",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
       "veroeffentlicht": "2026-12-16",
       "gelesenAm": "2026-12-16"
     }

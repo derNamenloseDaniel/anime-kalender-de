@@ -33,7 +33,7 @@ const GRUND = 'Test'
 const eintrag = (bytes) => ({ bytes, grund: GRUND })
 
 async function faelle(modul) {
-  const { alleMd, istAnweisung, pruefe, nachziehen, GRENZE } = modul
+  const { alleMd, istAnweisung, pruefe, hinweise, nachziehen, GRENZE } = modul
   assert.equal(GRENZE, 5120)
   const alle = alleMd(tmp)
   const gross = alle.filter((f) => f.bytes > GRENZE).map((f) => f.pfad).sort()
@@ -60,10 +60,14 @@ async function faelle(modul) {
   assert.match(neu[0], /^README\.md: 6000 Bytes, neu über 5120/)
 
   assert.match(pruefe(g, { ...bestand, 'README.md': eintrag(5500) }).join('\n'), /README\.md: gewachsen von 5500 auf 6000/)
-  assert.match(pruefe(g, { ...bestand, 'README.md': eintrag(7000) }).join('\n'), /README\.md: nur noch 6000 Bytes, Eintrag steht auf 7000/)
+  assert.deepEqual(pruefe(g, { ...bestand, 'README.md': eintrag(7000) }), [], 'Eintrag über der Größe: kein Rot')
+  assert.match(hinweise(g, { ...bestand, 'README.md': eintrag(7000) }).join('\n'), /README\.md: nur noch 6000 Bytes, Eintrag steht auf 7000/)
   assert.match(pruefe(g, { ...bestand, 'README.md': { bytes: 6000 } }).join('\n'), /README\.md: Bestandseintrag ohne Grund/)
-  assert.match(pruefe(g, { ...bestand, 'weg.md': eintrag(9000) }).join('\n'), /weg\.md: .*Eintrag löschen/ , 'fehlende Datei: Eintrag löschen')
-  assert.match(pruefe(g, { ...bestand, '.claude/skills/a/klein.md': eintrag(9000) }).join('\n'), /klein\.md: nur noch 4000 Bytes/)
+  assert.deepEqual(pruefe(g, { ...bestand, 'weg.md': eintrag(9000) }), [], 'fehlende Datei: kein Rot')
+  assert.match(hinweise(g, { ...bestand, 'weg.md': eintrag(9000) }).join('\n'), /weg\.md: .*Eintrag löschen/, 'fehlende Datei: Hinweis')
+  assert.deepEqual(pruefe(g, { ...bestand, '.claude/skills/a/klein.md': eintrag(9000) }), [], 'Datei unter 5 KB: kein Rot')
+  assert.match(hinweise(g, { ...bestand, '.claude/skills/a/klein.md': eintrag(9000) }).join('\n'), /klein\.md: nur noch 4000 Bytes/, 'Datei unter 5 KB: Hinweis')
+  assert.deepEqual(hinweise(g, bestand), [], 'Bestand passt: keine Hinweise')
   assert.match(pruefe(g, { ...bestand, 'docs/bericht.md': eintrag(20000) }).join('\n'), /docs\/bericht\.md: gehört nicht zu den Anweisungs/)
 
   const nach = nachziehen(g, { ...bestand, 'README.md': eintrag(9999), 'weg.md': eintrag(1), '.claude/skills/a/klein.md': eintrag(9000), 'neu.md': eintrag(1) })

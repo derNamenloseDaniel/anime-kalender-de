@@ -1,7 +1,7 @@
 // Größenprüfung für Markdown (16.12.2026, Auftrag md-lese-tor-1612; Daniel: „alle .md files größer als 5kb“ nur bei Bedarf lesen).
 // Ohne Argument: listet alle .md über 5 KB in .claude/, docs/ und der Repo-Wurzel (größte zuerst, mit Klasse).
 // --pruefen: rot (Exit 1), wenn eine Anweisungs- oder Wissensdatei neu über 5 KB liegt oder gegenüber der Bestandsliste wächst;
-//   die Liste soll nur schrumpfen: ein Eintrag über der heutigen Größe oder zu einer Datei ≤ 5 KB ist ebenfalls rot („nachziehen“).
+//   Geschrumpfte oder erledigte Einträge sind nur ein Hinweis (kein Rot): laufende Zerlege-PRs dürfen nicht an der Liste scheitern.
 // --nachziehen: schreibt die Bestandsliste herunter (Größen senken, erledigte Einträge löschen); nimmt nie eine Datei neu auf.
 // Anweisungs-/Wissensdateien: .claude/{skills,baum,agents,handgriffe,rules}, docs/wissen, *.md in der Wurzel.
 // Bestandsliste: tools/md-groesse-bestand.json { eintraege: { pfad: { bytes, grund } } }; jeder Eintrag braucht einen Grund.
@@ -44,23 +44,34 @@ export function alleMd(wurzel = WURZEL) {
 /** Anweisungs- oder Wissensdatei (gilt für die Prüfung) oder sonstige (Berichte, Archiv, Recherche …). */
 export const istAnweisung = (pfad) => !pfad.includes('/') || ANWEISUNG.some((o) => pfad.startsWith(`${o}/`))
 
-/** Funde der Prüfung als Textzeilen; leer = grün. Reine Funktion für Tests. */
+/** Rote Funde der Prüfung als Textzeilen; leer = grün. Reine Funktion für Tests. */
 export function pruefe(funde, bestand, grenze = GRENZE) {
   const zeilen = []
-  const heute = new Map(funde.map((f) => [f.pfad, f.bytes]))
   for (const f of funde) {
     if (!istAnweisung(f.pfad) || f.bytes <= grenze) continue
     const eintrag = bestand[f.pfad]
     if (!eintrag) zeilen.push(`${f.pfad}: ${f.bytes} Bytes, neu über ${grenze} — aufteilen (Einstiegsdatei plus Teile ≤ ${grenze}), nicht in die Bestandsliste`)
     else if (f.bytes > eintrag.bytes) zeilen.push(`${f.pfad}: gewachsen von ${eintrag.bytes} auf ${f.bytes} Bytes — Bestand nur abbauen`)
-    else if (f.bytes < eintrag.bytes) zeilen.push(`${f.pfad}: nur noch ${f.bytes} Bytes, Eintrag steht auf ${eintrag.bytes} — \`node tools/md-groesse.mjs --nachziehen\``)
   }
   for (const [pfad, eintrag] of Object.entries(bestand)) {
     if (!eintrag?.grund || typeof eintrag.grund !== 'string') zeilen.push(`${pfad}: Bestandseintrag ohne Grund`)
     if (!istAnweisung(pfad)) zeilen.push(`${pfad}: gehört nicht zu den Anweisungs- und Wissensdateien, Eintrag löschen`)
+  }
+  return zeilen
+}
+
+/**
+ * Hinweise ohne Rot: Datei kleiner als ihr Eintrag, unter der Grenze oder gelöscht. Wer eine Datei zerlegt, soll dafür nicht in
+ * einer roten Kette landen (viele Zerlege-PRs laufen parallel); `--nachziehen` senkt die Liste, sobald es passt.
+ */
+export function hinweise(funde, bestand, grenze = GRENZE) {
+  const heute = new Map(funde.map((f) => [f.pfad, f.bytes]))
+  const zeilen = []
+  for (const [pfad, eintrag] of Object.entries(bestand)) {
     const bytes = heute.get(pfad)
     if (bytes === undefined) zeilen.push(`${pfad}: Datei fehlt, Eintrag löschen (\`--nachziehen\`)`)
     else if (bytes <= grenze) zeilen.push(`${pfad}: nur noch ${bytes} Bytes (≤ ${grenze}), Eintrag löschen (\`--nachziehen\`)`)
+    else if (bytes < eintrag.bytes) zeilen.push(`${pfad}: nur noch ${bytes} Bytes, Eintrag steht auf ${eintrag.bytes} (\`--nachziehen\`)`)
   }
   return zeilen
 }
@@ -92,14 +103,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const alle = alleMd()
   const funde = alle.filter((f) => f.bytes > GRENZE)
   if (modus === '--pruefen') {
-    const zeilen = pruefe(alle, leseBestand())
+    const bestand = leseBestand()
+    const zeilen = pruefe(alle, bestand)
+    const hinweisZeilen = hinweise(alle, bestand)
+    if (hinweisZeilen.length) console.log(`md-groesse: ${hinweisZeilen.length} Hinweis(e), kein Rot:\n${hinweisZeilen.map((z) => `  - ${z}`).join('\n')}`)
     if (zeilen.length) {
       console.error(`md-groesse: ${zeilen.length} Fund(e):`)
       for (const z of zeilen) console.error(`  - ${z}`)
       process.exit(1)
     }
     const n = funde.filter((f) => istAnweisung(f.pfad)).length
-    console.log(`md-groesse: grün — ${n} Anweisungs-/Wissensdateien über ${GRENZE} Bytes, alle in der Bestandsliste und nicht gewachsen.`)
+    console.log(`md-groesse: ${alle.length} Dateien geprüft, ${n} Anweisungs-/Wissensdateien über ${GRENZE} Bytes, alle in der Bestandsliste und nicht gewachsen, grün`)
   } else if (modus === '--nachziehen') {
     schreibeBestand(nachziehen(alle, leseBestand()))
     console.log('md-groesse: Bestandsliste nachgezogen.')

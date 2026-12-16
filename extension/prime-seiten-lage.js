@@ -32,6 +32,25 @@
     return false
   }
 
+  /**
+   * Die erste Nummer („12. "), mit der eine Zeile des Textes beginnt, oder `undefined` (für `regionFolgenAusDom()` in amazon.js).
+   * Dasselbe wie `/(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(text)?.[1]`, aber ohne dass jeder Zeilenumbruch einen langen
+   * Leerraum neu durchläuft (Last auf `innerText` ganzer Ahnenelemente, `tools/regex-last.mjs`).
+   */
+  globalThis.akPrimeZeilenNummer = (text) => {
+    const nummer = /(\d{1,3})\.\s+(?=\S)/g
+    for (let m; (m = nummer.exec(text)); ) {
+      let a = m.index
+      let umbruch = false
+      while (a > 0 && /\s/.test(text[a - 1])) {
+        a--
+        if (text[a] === '\n') umbruch = true
+      }
+      if (umbruch || a === 0) return m[1]
+    }
+    return undefined
+  }
+
   /** Amazons feste Sätze (und der Folgen-Reiter) aus sichtbarem Text bzw. Text samt Quelltext. */
   function saetze(sichtbar, text) {
     return {

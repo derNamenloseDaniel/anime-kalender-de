@@ -139,25 +139,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * aber auch in der ausgelieferten Seite, bevor sie gerendert ist.
    */
   /**
-   * Die erste Nummer („12. "), mit der eine Zeile des Textes beginnt, oder `undefined`.
-   * Dasselbe wie `/(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(text)?.[1]`, aber ohne dass jeder Zeilenumbruch einen langen
-   * Leerraum neu durchläuft (Last auf `innerText` ganzer Ahnenelemente, `tools/regex-last.mjs`).
-   */
-  function nummerAmZeilenanfang(text) {
-    const nummer = /(\d{1,3})\.\s+(?=\S)/g
-    for (let m; (m = nummer.exec(text)); ) {
-      let a = m.index
-      let umbruch = false
-      while (a > 0 && /\s/.test(text[a - 1])) {
-        a--
-        if (text[a] === '\n') umbruch = true
-      }
-      if (umbruch || a === 0) return m[1]
-    }
-    return undefined
-  }
-
-  /**
    * Die Folgennummern, deren Kachel „In deiner Region nicht mehr …" trägt.
    *
    * XPath statt `querySelectorAll('*')`: Eine Prime-Video-Seite hat
@@ -203,7 +184,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       for (let i = 0; i < treffer.snapshotLength; i++) {
         let el = treffer.snapshotItem(i)
         for (let hoch = 0; el && hoch < 8; hoch++, el = el.parentElement) {
-          const n = nummerAmZeilenanfang(el.innerText ?? '')
+          const n = globalThis.akPrimeZeilenNummer(el.innerText ?? '')
           if (n) {
             nummern.add(Number(n))
             break
@@ -6821,8 +6802,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
-  // takt-ok: steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35): adresseNeuPruefen 0,07 ms/s bei 6,7 Aufrufen/s
-  setInterval(adresseNeuPruefen, 150)
+  setInterval(adresseNeuPruefen, 150) // takt-ok: steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35): adresseNeuPruefen 0,07 ms/s bei 6,7 Aufrufen/s
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
     das Ereignis nicht gibt, trägt der Vergleich oben allein; deshalb steht der
@@ -7768,8 +7748,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
     } finally {
-      // takt-ok: ohne Lauf liest primeKoordinieren nur den Tab-Speicher (primeTakt 0,02 + primeKoordinieren 0,03 + primeLaufLesen 0,01 ms/s, gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35)); mit Lauf endet er spätestens nach PRIME_LAUF_HOECHSTENS_MS (2 h)
-      setTimeout(primeTakt, 500)
+      setTimeout(primeTakt, 500) // takt-ok: ohne Lauf liest primeKoordinieren nur den Tab-Speicher (primeTakt 0,02 + primeKoordinieren 0,03 + primeLaufLesen 0,01 ms/s, gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35)); mit Lauf endet er spätestens nach PRIME_LAUF_HOECHSTENS_MS (2 h)
     }
   }
   if (IM_FRAME) setTimeout(primeTakt, 500)

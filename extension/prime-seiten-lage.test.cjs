@@ -72,6 +72,27 @@ if (von > 0 && bis > von) {
   pruefe('Naht: neuer Zeitstempel liest neu, Quelltext erreicht die Staffelzahl', b !== a && b.keineErgebnisse === true && b.staffelZahl === 9)
 }
 
+/* Last-Umbau 16.12.2026: Ausdruck ohne Rückverfolgung gibt dieselben Treffer wie `/(?:^|\n)\s*(\d{1,3})\.\s+\S/` und bleibt auf feindlicher Eingabe schnell */
+{
+  const nr = kasten.akPrimeZeilenNummer
+  const alt = (t) => /(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(t)?.[1]
+  const faelle = ['12. Folge', 'Titel\n3. Folge', 'Titel 3. Folge', '1234. x', 'x\n1234. y', '\n\n  7.  x', '1. 2. x', 'a\n9.\n', '5.', '  \n 8. y']
+  pruefe('Zeilennummer: gleiche Treffer wie der Ausdruck auf zehn Fällen', faelle.every((t) => nr(t) === alt(t)), faelle.filter((t) => nr(t) !== alt(t)))
+  pruefe('Zeilennummer: Zeilenanfang zählt, Satzmitte nicht', nr('Titel\n3. Folge') === '3' && nr('Titel 3. Folge') === undefined)
+  pruefe('Zeilennummer: vierstellige Zahl ist keine Nummer', nr('x\n1234. y') === undefined)
+  const t0 = process.hrtime.bigint()
+  const hart = nr('\n'.repeat(50000) + '!')
+  const ms = Number(process.hrtime.bigint() - t0) / 1e6
+  pruefe('Zeilennummer: 50 000 Umbrüche ohne Treffer unter 50 ms (alt: 1,2 s)', hart === undefined && ms < 50, ms)
+  /* Folgen-Reiter, Staffelzahl und Laufzeit auf dem ganzen Seitentext: alt 1,2 s (Umbrüche) und 5,9 s (Ziffern) bei 50 000 Zeichen */
+  for (const [name, text] of [['Umbrüche', '\n'.repeat(50000) + '!'], ['Ziffern', '1'.repeat(50000) + '!']]) {
+    const s0 = process.hrtime.bigint()
+    const l = lage(text, text)
+    const dauer = Number(process.hrtime.bigint() - s0) / 1e6
+    pruefe(`Seitenlage: 50 000 ${name} ohne Treffer unter 100 ms`, l.hatFolgenReiter === false && l.hatLaufzeit === false && dauer < 100, dauer)
+  }
+}
+
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)
   process.exit(1)

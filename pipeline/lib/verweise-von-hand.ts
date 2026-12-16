@@ -17,7 +17,7 @@ interface VerweisVonHand {
   kanal?: string
 }
 
-function leseVerweiseVonHand(): VerweisVonHand[] {
+export function leseVerweiseVonHand(): VerweisVonHand[] {
   const datei = resolve(ROOT, 'data/verweise-von-hand.yaml')
   const roh = existsSync(datei) ? yaml.load(readFileSync(datei, 'utf8')) : []
   return Array.isArray(roh) ? (roh as VerweisVonHand[]) : []

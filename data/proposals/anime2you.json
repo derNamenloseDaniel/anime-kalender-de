@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-15T19:01:42.421Z",
+  "scrapedAt": "2026-12-16T00:03:28.127Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "Sprachhinweis älter als 45 Tage": 6
   },
@@ -18,13 +18,9 @@
       "platforms": [
         "disc"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-15",
-          "context": "lreiche Angebote rund um das »Haikyu!!«-Franchise – allerdings nur am 15. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 33 Produkte zu S"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -58,16 +54,16 @@
       ],
       "dates": [
         {
-          "iso": "2027-01-22",
-          "context": "27 Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären H"
+          "iso": "2027-02-19",
+          "context": "27 Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 19. Februar 2027 im polyband-Shop und am 26. Februar 2027 im regulären"
         },
         {
-          "iso": "2027-01-29",
-          "context": "en fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären Handel. Die limitierte Erstauflage beinha"
+          "iso": "2027-02-26",
+          "context": "n fünf Episoden erscheint am 19. Februar 2027 im polyband-Shop und am 26. Februar 2027 im regulären Handel. Die limitierte Erstauflage beinh"
         },
         {
-          "month": "2027-01",
-          "context": "ädchen im Spiel des Todes« bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume mit den ersten fünf Episoden e"
+          "month": "2027-02",
+          "context": "ädchen im Spiel des Todes« bekannt. Wir fassen zusammen. Disc-Release ab Februar 2027 Das erste Blu-ray-Volume mit den ersten fünf Episoden"
         }
       ],
       "dub": "unklar",
@@ -5075,19 +5071,6 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Drei weitere Anime-Serien ab sofort auf Deutsch bei Crunchyroll",
-      "articleUrl": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/",
-      "publishedAt": "2026-10-31",
-      "category": "streaming",
-      "platforms": [
-        "crunchyroll"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

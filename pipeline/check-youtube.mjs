@@ -37,7 +37,8 @@ import { todayIso } from '../shared/time.ts'
 import { youtubeKandidaten } from './lib/youtube-kandidaten.ts'
 import { handYoutubeWege } from './lib/hand-youtube.ts'
 
-const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+// AK_ROOT: Test-Kulisse (check-youtube-sammler-node.ts); wie fetch-rtlplus-katalog.mjs:52.
+const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const zahl = (name, standard) => {
   const i = args.indexOf(name)

@@ -221,7 +221,7 @@
     "aenderungen": [
       {
         "datei": "tools/wissen-npm-skripte.mjs",
-        "suche": "/^docs\\/wissen\\/[^/]+\\.md$/.test(p) || ",
+        "suche": "/^docs\\/wissen\\/.+\\.md$/.test(p) || ",
         "ersetze": "",
         "zeile": 35
       }

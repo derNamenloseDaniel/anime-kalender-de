@@ -125,7 +125,7 @@ assert.equal(
 )
 console.log('  ✓ Text: Treffer, Gegenfall, ganzes Wort, Zelle, Zaun, datierter Abschnitt getrennt ausgewiesen, Datei fehlt ohne Urteil')
 
-assert.deepEqual(pruefDateien(new Set(['docs/wissen/b.md', 'docs/wissen/a.md', 'docs/wissen/u/c.md', 'docs/konzept/k.md', 'status.md'])), ['docs/wissen/a.md', 'docs/wissen/b.md'])
+assert.deepEqual(pruefDateien(new Set(['docs/wissen/b.md', 'docs/wissen/a.md', 'docs/wissen/u/c.md', 'docs/konzept/k.md', 'status.md'])), ['docs/wissen/a.md', 'docs/wissen/b.md', 'docs/wissen/u/c.md'])
 const liste = lies(join(dirname(fileURLToPath(import.meta.url)), 'check-logic-liste.txt'), 'utf8').split(/\r?\n/)
 assert.ok(liste.includes('tools/wissen-namen.mjs'), 'in check-logic-liste.txt')
 console.log('  ✓ Umfang und Verdrahtung in check:logic')
@@ -156,7 +156,6 @@ try {
     'tools/abc.ts': dateien['tools/d.ts'],
     'extra/tools/z.ts': dateien['tools/d.ts'],
     'docs/wissen/x.md': 'Weg `gammaDrei` in `tools/a.ts`.\nGut `alphaEins` in `tools/a.ts`.\n## Lehre (01.12.2026)\nWeg `deltaVier` in `tools/a.ts`.\nLokal `gammaDrei` in `tools/lokal.ts`.\nKurz `gammaDrei` in `c.ts`.\nZwei Dateien `alphaEins` in `d.ts`.\nAnderswo `alphaEins` in `tools/z.ts`.\n',
-    'docs/wissen/unter/y.md': 'Weg `gammaDrei` in `tools/a.ts`.\n',
   }
   for (const [n, inhalt] of Object.entries(dat)) {
     mkdirSync(dirname(join(wegwerf, n)), { recursive: true })
@@ -174,7 +173,6 @@ try {
   assert.ok(zeilen.includes('docs/wissen/x.md: veraltet 3'), bericht.stdout)
   assert.ok(!bericht.stdout.includes('z.ts') && !bericht.stdout.includes('d.ts') && !bericht.stdout.includes('lokal'), `kein Urteil: mehrdeutiger Name, fremder Ordner, nicht versioniert (${bericht.stdout})`)
   assert.ok(zeilen.includes('Summe: veraltet 3, davon in datierten Abschnitten 2'), bericht.stdout)
-  assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
   const grenzDatei = join(wegwerf, 'tools', 'wissen-namen-grenze.json')
   const ohne = lauf(wegwerf)
   assert.equal(ohne.status, 1, 'ohne Grenzdatei: 0, rot')

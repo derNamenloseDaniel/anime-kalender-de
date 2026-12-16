@@ -1,15 +1,64 @@
 {
-  "scrapedAt": "2026-12-16T08:01:50.625Z",
+  "scrapedAt": "2026-12-16T13:02:39.098Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
+    "schon in einem Rubrik-Feed gelesen": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "publishedAt": "2026-12-16",
+      "category": "streaming",
+      "platforms": [
+        "rtlplus"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "articleUrl": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "publishedAt": "2026-12-16",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-19",
+          "context": "der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 […] Der Beitrag Zweite »Demon Slave«-Staffel auf Blu-r"
+        },
+        {
+          "month": "2027-03",
+          "context": "auch bei Amazon vorbestellt werden. Wir fassen zusammen. Disc-Release ab März 2027 Das erste Volume mit den ersten sechs Episoden in der deu"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »The Greatest Magicmaster’s Retirement Plan« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1086211/start-von-the-greatest-magicmasters-retirement-plan/",
+      "publishedAt": "2026-12-16",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "Magicmaster’s Retirement Plan« wurde heute verkündet, dass die Serie ab April 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
       "articleUrl": "https://www.anime2you.de/news/1085216/akiba-pass-shop-haikyu-rabattaktion/",

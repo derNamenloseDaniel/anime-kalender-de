@@ -69,6 +69,9 @@ export const PAARE = [
   ['anteil-2', 'flaeche-3', 3],
   ['anteil-3', 'flaeche-3', 3],
   ['anteil-4', 'flaeche-3', 3],
+  /* Hinweis „Neue Version“ am Logo (16.12.2026): Text auf der Markenfarbe, Rand gegen den Seitengrund (im hellen Thema trägt der Rand die Grenze). */
+  ['auf-neu', 'neu', 4.5],
+  ['neu-rand', 'grund', 3],
   ['finale', 'flaeche', 3],
   ['finale', 'grund', 3],
   ['favorit-rand', 'grund', 3],

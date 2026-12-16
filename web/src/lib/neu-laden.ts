@@ -20,9 +20,9 @@ export type Danach = 'patchnotes'
  * Nichts in der App ruft das von selbst auf; Aufrufer sind der Hinweis „Neue Version verfügbar" (`NeueVersionHinweis.tsx`) und der Patch-Notes-Knopf
  * (`PatchnotesKnopf.tsx`, mit `danach = 'patchnotes'`: Daniel 16.12.2026, alte Fassungen werden nicht aufbewahrt, der Knopf lädt neu und öffnet danach).
  */
-export async function neuLadenAufWunsch(danach?: Danach): Promise<void> {
+export async function neuLadenAufWunsch(danach?: Danach, jetzt: number = Date.now()): Promise<void> {
   await cacheLeeren()
-  merkeLesestelle(document, speicherHandle('sitzung'), ortJetzt(), Date.now())
+  merkeLesestelle(document, speicherHandle('sitzung'), ortJetzt(), jetzt)
   if (danach) speicherSchreiben(DANACH, danach, 'sitzung')
   location.reload()
 }

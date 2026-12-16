@@ -227,6 +227,7 @@ pipeline/check-cr-nein-ueberholt.ts
 pipeline/check-cr-nein-verdrahtung.ts
 pipeline/check-cr-neu-seiten.ts
 pipeline/check-cr-neu-stuendlich.ts
+pipeline/check-cr-offene-spaet.ts
 pipeline/check-cr-neu-wache.ts
 pipeline/check-cr-neue-serie.ts
 pipeline/check-cr-offen.ts
@@ -1004,6 +1005,8 @@ pipeline/check-write-json-atomar.ts
 pipeline/check-write-text-atomar.ts
 pipeline/check-youtube-handweg-verworfen.ts
 pipeline/check-youtube-kanal-deutsch.ts
+pipeline/check-youtube-kandidaten.ts
+pipeline/check-youtube-sammler-node.ts
 pipeline/check-zaehlung.ts
 pipeline/check-zeit-ausgabe.ts
 pipeline/check-zuordner-ablauf.ts

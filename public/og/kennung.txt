@@ -280,12 +280,14 @@ auto-20462-primevideo ed6591cb27
 auto-20613-tv-prosieben-fun e260d4247e
 auto-20701-primevideo bb96149a50
 auto-20806-primevideo f2b6459d58
+auto-209661-crunchyroll 573acc9fb9
 auto-20981-primevideo e51b4f4cba
 auto-21-netflix 5d186612f4
 auto-21-tv-prosieben-maxx 6d74d7812e
 auto-21175-tv-prosieben-maxx 9cfc3e0188
 auto-21220-tv-prosieben-maxx cfea242913
 auto-213805-netflix c6d5c5d4d5
+auto-216624-crunchyroll 172b6f115d
 auto-21685-adn ea2fb6070f
 auto-2225-rtlplus e8a6ec61c0
 auto-223-tv-prosieben-maxx e48fb67647
@@ -309,6 +311,7 @@ auto-5000002-primevideo 0a2b7a3b47
 auto-5000003-primevideo 84ee06be96
 auto-5027-tv-disney-channel ddb377a21e
 auto-527-disc 238f4b7d5e
+auto-5341-crunchyroll 0cfe6136a8
 auto-544-disc 3867784ac6
 auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa

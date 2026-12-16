@@ -1,0 +1,82 @@
+import { readJson, log } from '../lib/util.ts'
+import { type OffenerBefund, gleicherBlock } from '../lib/cr-nein-ueberholt.ts'
+import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
+import { type Title } from '../../shared/types.ts'
+
+/**
+ * **Der Befund des Sammlers kommt auch an Wegen an, die erst nach der Bauphase 09-4-3-3 entstehen** (N-414, Folge aus N-411).
+ *
+ * `beurteileOffeneCrVerweise` (09-4-3-3) wendet `data/crunchyroll-offene.json` an — aber nur auf Wege, die zu diesem Zeitpunkt schon am Titel
+ * stehen. JustWatch-Wege (11-2) und Wege aus Terminen entstehen danach und blieben ohne `dub`, obwohl der Sammler sie mit
+ * `dub: true` belegt hatte (K-On!! und K-On! The Movie, 14.12.2026: sie standen im Mängel-Register als „Sprachurteil offen").
+ * Der Befund IST der Beleg; er muss nur ankommen. Läuft in Schritt 13 neben `schliesseSpaeteLuecken`.
+ *
+ * Nur ein Ja: Ein Nein entfernt Wege und gehört zur frühen Runde samt ihrer Gegenprobe (`neinUeberholt`); hier wird es gezählt.
+ * Ein `tot` und ein Befund ohne Urteil tragen kein `dub` und setzen nichts, ebenso ein Befund vor dem Startdatum der Ankündigung (`vorDemStart`).
+ *
+ * **Geteilte Adresse** (mehrere Titel an einer Adresse, etwa zwei Staffeln unter einer Folgenadresse): Der Befund gilt für die Adresse,
+ * nicht für jeden Titel daran. Er kommt nur an, wenn sein Staffelname genau einem der Titel an der Adresse entspricht
+ * (`gleicherBlock`); nennt er eine Folge oder passt auf keinen oder mehrere, bleibt der Weg ohne Urteil und wird gemeldet.
+ */
+export interface SpaeteBefunde {
+  uebernommen: number
+  /** Wege an geteilter Adresse, deren Befund keinem Titel eindeutig gehört. */
+  mehrdeutig: { titleId: number; url: string }[]
+  /** Wege mit einem Nein-Befund: nicht angewandt, nur gezählt. */
+  neinOffen: number
+}
+
+const namenVon = (t: Title) => [t.titleDe, t.titleEn, t.titleRomaji].filter((n): n is string => Boolean(n))
+
+/** `ja`: der Befund gehört diesem Titel; `anderer`: genau ein anderer Titel an der Adresse trägt die Staffel; `mehrdeutig`: keiner oder mehrere. */
+function zuordnung(b: OffenerBefund, t: Title, teilende: Title[]): 'ja' | 'anderer' | 'mehrdeutig' {
+  if (teilende.length < 2) return 'ja'
+  const passt = (x: Title) => Boolean(b.titel) && namenVon(x).some((n) => gleicherBlock(b.titel!, n))
+  const besitzer = teilende.filter(passt)
+  if (besitzer.length !== 1) return 'mehrdeutig'
+  return besitzer[0] === t ? 'ja' : 'anderer'
+}
+
+export function befundAnSpaetenWegen(titles: Iterable<Title>, offene: Record<string, OffenerBefund>): SpaeteBefunde {
+  const alle = [...titles]
+  const jeAdresse = new Map<string, Title[]>()
+  for (const t of alle)
+    for (const s of t.streams ?? [])
+      if (s.platform === 'crunchyroll') jeAdresse.set(s.url, [...(jeAdresse.get(s.url) ?? []), t])
+  const ergebnis: SpaeteBefunde = { uebernommen: 0, mehrdeutig: [], neinOffen: 0 }
+  for (const t of alle) {
+    for (const s of t.streams ?? []) {
+      if (s.platform !== 'crunchyroll' || s.dub !== undefined) continue
+      const b = offene[s.url]
+      if (!b || typeof b.dub !== 'boolean' || vorDemStart(t, b.geprueftAm)) continue
+      if (!b.dub) {
+        ergebnis.neinOffen++
+        continue
+      }
+      const z = zuordnung(b, t, jeAdresse.get(s.url) ?? [])
+      if (z === 'anderer') continue
+      if (z === 'mehrdeutig') {
+        ergebnis.mehrdeutig.push({ titleId: t.id, url: s.url })
+        continue
+      }
+      s.dub = true
+      /* Das gemessene Urteil schlägt den JustWatch-Hinweis; beides zugleich verbietet check-jw-vertrauen-bestand. */
+      delete s.dubQuelle
+      delete s.dubStand
+      delete s.dubHintOnly
+      ergebnis.uebernommen++
+    }
+  }
+  return ergebnis
+}
+
+/** Schritt 13: liest den gespeicherten Befund und meldet im Bau-Protokoll, was ankam und was offen blieb. */
+export function uebernehmeSpaeteBefunde(titles: Iterable<Title>): number {
+  const offene = readJson<Record<string, OffenerBefund>>('data/crunchyroll-offene.json', {})
+  const e = befundAnSpaetenWegen(titles, offene)
+  if (e.uebernommen) log(`${e.uebernommen} spät entstandene Crunchyroll-Wege über den Befund des Sammlers belegt`)
+  if (e.mehrdeutig.length)
+    log(`${e.mehrdeutig.length} spät entstandene Crunchyroll-Wege an geteilter Adresse ohne Urteil: der Befund gehört keinem Titel eindeutig (${e.mehrdeutig.map((m) => m.titleId).join(', ')})`)
+  if (e.neinOffen) log(`${e.neinOffen} spät entstandene Crunchyroll-Wege mit Nein-Befund des Sammlers bleiben ohne Urteil (nicht angewandt)`)
+  return e.uebernommen
+}

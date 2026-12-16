@@ -2,10 +2,15 @@
 import { loadWatchLinks } from './curated.ts'
 import { leseVerweiseVonHand } from './verweise-von-hand.ts'
 
-export function handYoutubeAdressen(): Set<string> {
-  const adressen = new Set<string>()
+/** Dieselben Wege mit der Titelkennung; der Sammler (`pipeline/check-youtube.mjs`) schreibt sie in den Befund. */
+export function handYoutubeWege(): { id: number; url: string }[] {
+  const wege: { id: number; url: string }[] = []
   for (const e of loadWatchLinks())
-    for (const s of e.streams ?? []) if (s.platform === 'youtube' && s.url) adressen.add(s.url)
-  for (const e of leseVerweiseVonHand()) if (e.platform === 'youtube' && e.url) adressen.add(e.url)
-  return adressen
+    for (const s of e.streams ?? []) if (s.platform === 'youtube' && s.url) wege.push({ id: e.anilistId, url: s.url })
+  for (const e of leseVerweiseVonHand()) if (e.platform === 'youtube' && e.url) wege.push({ id: e.anilistId ?? 0, url: e.url })
+  return wege
+}
+
+export function handYoutubeAdressen(): Set<string> {
+  return new Set(handYoutubeWege().map((w) => w.url))
 }

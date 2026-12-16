@@ -380,6 +380,15 @@ mehr. Der Takt geht dann auf vier Sekunden und kehrt sofort zurück, sobald sich
 Zählstand ändern. Das ist derselbe Gedanke, den `amazon-leser.js` mit seinem gemächlichen Modus
 schon verfolgt.
 
+**Leerlauf-Bremse (16.12.2026):** Der Sparmodus griff nur bei vollständigem Zählstand. Ein Fehler,
+der jede Antwort verwirft (`?autoplay=0`, siehe oben), hielt den teuren Takt deshalb endlos am
+Laufen. Jetzt spart der Takt auch, wenn `letzterFortschritt` 30 s alt ist (`LEERLAUF_MS`);
+Fortschritt, Adress- oder Titelwechsel holen den 500-ms-Takt zurück. Der Diagnosebericht nennt
+`leerlauf`. Gemessen am Mutanten mit dem alten rohen Vergleich: Rechenanteil 83 % → 10 %.
+Messung und Budget: `node tools/prime-last-messen.mjs <adresse>` (lokal, headless; rot bei Takt
+über 50 ms oder ohne Sparmodus nach 40 s). Wer Anbieterlinks oder den Takt ändert, legt die
+Messzeilen in den PR (Bauer-Blatt `bauer-code.md`, Prüfer K5c).
+
 
 ### Ein `let` weiter unten ist kein `undefined`, sondern ein Absturz
 

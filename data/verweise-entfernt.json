@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-15T23:13:22.838Z",
+  "stand": "2026-12-16T00:13:13.794Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -7933,23 +7933,23 @@
       "letzterWeg": false
     },
     {
-      "titleId": 194447,
-      "titel": "Isekai Quartet 3",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/series/GR8DN7N7R/isekai-quartet",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-16",
-      "letzterWeg": false
-    },
-    {
       "titleId": 141534,
       "titel": "Mushoku Tensei: Jobless Reincarnation - Eris auf Goblinjagd",
       "plattform": "netflix",
       "url": "https://www.netflix.com/title/80987039",
       "seriesId": null,
       "grund": "der Anbieter führt 23 + 25 Folgen, und die belegten Titel füllen sie exakt — für 1 weitere ist dort kein Platz",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-16",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 194447,
+      "titel": "Isekai Quartet 3",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/series/GR8DN7N7R/isekai-quartet",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-16",
       "letzterWeg": false

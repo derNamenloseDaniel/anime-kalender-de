@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-15T23:01:55.145Z",
+  "scrapedAt": "2026-12-16T00:03:28.127Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 9,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
-    "Sprachhinweis älter als 45 Tage": 7
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -54,16 +54,16 @@
       ],
       "dates": [
         {
-          "iso": "2027-01-22",
-          "context": "27 Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären H"
+          "iso": "2027-02-19",
+          "context": "27 Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 19. Februar 2027 im polyband-Shop und am 26. Februar 2027 im regulären"
         },
         {
-          "iso": "2027-01-29",
-          "context": "en fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären Handel. Die limitierte Erstauflage beinha"
+          "iso": "2027-02-26",
+          "context": "n fünf Episoden erscheint am 19. Februar 2027 im polyband-Shop und am 26. Februar 2027 im regulären Handel. Die limitierte Erstauflage beinh"
         },
         {
-          "month": "2027-01",
-          "context": "ädchen im Spiel des Todes« bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume mit den ersten fünf Episoden e"
+          "month": "2027-02",
+          "context": "ädchen im Spiel des Todes« bekannt. Wir fassen zusammen. Disc-Release ab Februar 2027 Das erste Blu-ray-Volume mit den ersten fünf Episoden"
         }
       ],
       "dub": "unklar",

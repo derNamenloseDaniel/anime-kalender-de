@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Kontrolle unmutiert",
+    "aenderungen": []
+  },
+  {
+    "name": "WACHEN: md-groesse aus check:wachen entfernt",
+    "datei": "package.json",
+    "suche": " && node tools/md-groesse.mjs --pruefen",
+    "ersetze": "",
+    "tests": [
+      "node tools/workflows-beleg.test.mjs"
+    ]
+  },
+  {
+    "name": "WACHEN: --pruefen weg (nur Auflistung)",
+    "datei": "package.json",
+    "suche": "node tools/md-groesse.mjs --pruefen",
+    "ersetze": "node tools/md-groesse.mjs",
+    "tests": [
+      "node tools/workflows-beleg.test.mjs"
+    ]
+  }
+]

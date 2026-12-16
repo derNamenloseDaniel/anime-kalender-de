@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Sonic X: The Metarex Saga: deutsche Synchro bei Prime belegt"
+untertitel: Statt „🇩🇪 ?“ zeigt der Prime-Weg jetzt die deutsche Fassung
+wartetAuf: "Bestandsbau nach diesem PR. Probe: Titel 129610 trägt in public/data/titles.json am Weg primevideo ein dub=true. Bleibt es leer, wird der Eintrag gelöscht."
+seit: '2026-12-16'

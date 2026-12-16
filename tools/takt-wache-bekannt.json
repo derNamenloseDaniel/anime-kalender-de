@@ -1,11 +1,5 @@
 [
   {
-    "datei": "extension/amazon-leser.js",
-    "art": "setInterval",
-    "aufruf": "setInterval(takt, 2000)",
-    "grund": "Adresswächter: der Rumpf vergleicht laut Kommentar/Code zuerst die Adresse und steigt bei unverändertem Stand sofort aus (amazon.js adresseNeuPruefen: `if (location.href === letzteAdresse) return`); kein Abbruch nötig, solange der Rumpf so bleibt. Rumpf nicht neu gemessen."
-  },
-  {
     "datei": "extension/amazon.js",
     "art": "setInterval",
     "aufruf": "setInterval(adresseNeuPruefen, 150)",

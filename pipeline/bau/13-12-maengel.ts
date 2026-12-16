@@ -7,7 +7,7 @@ import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
 import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
 import { anilistOhneGenre, anilistStatus, eigenerTitelOhneTmdbGenre, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
-import { adresseMehrfach, COVER_BEKANNT_DATEI, laeuftNoch, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
+import { adresseMehrfach, COVER_BEKANNT_DATEI, FOLGEN_FILM_DATEI, laeuftNoch, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
 import { titelMitSichtungOhneFolge } from '../lib/maengel-tv-folge.ts'
@@ -98,6 +98,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
   const kontext: Kontext = {
     heute,
     coverBekannt: readJson(COVER_BEKANNT_DATEI, {}),
+    folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),
     kuenftig: new Set(events.filter((e) => (e.date ?? '') >= heute).map((e) => e.titleId!)),
     releases,
     discTitel: discTitelIds(alle),

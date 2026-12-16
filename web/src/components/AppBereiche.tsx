@@ -3,7 +3,7 @@ import { todayIso } from '@shared/time.ts'
 import type { DatenbankEingabe } from '../lib/app-ansicht.ts'
 import type { Dataset } from '../lib/data.ts'
 import { toggleValue, type FilterState } from '../lib/filters.ts'
-import { buildHash, type AppRoute, type ViewId } from '../lib/router.ts'
+import { buildHash, reiterHref, type AppRoute, type ViewId } from '../lib/router.ts'
 import { Header } from './Header.tsx'
 import { KalenderBereich } from './kalender/KalenderBereich.tsx'
 import { DatenbankBereichLazy } from './DatenbankBereichLazy.tsx'
@@ -33,7 +33,7 @@ export function appKopf(k: KopfEingabe) {
       onView={setView}
       /* Echte Adressen (Mittelklick), mit Basis-Pfad: der neue Tab startet ohne den Titel-Pfad. */
       startHref={`${import.meta.env.BASE_URL}${buildHash({ ...route, view: 'woche', date: todayIso(), title: undefined, disc: undefined })}`}
-      hrefFuer={(ziel) => `${import.meta.env.BASE_URL}${buildHash({ ...route, view: ziel, title: undefined, disc: undefined })}`}
+      hrefFuer={(ziel) => reiterHref({ ...route, view: ziel })}
       onStart={() => {
         navigate({ view: 'woche', date: todayIso(), title: undefined, disc: undefined })
         window.dispatchEvent(new Event('ak-zu-heute'))

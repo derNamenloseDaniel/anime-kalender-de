@@ -47,7 +47,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { todayIso } from '../shared/time.ts'
-import { pruefeGattungen, uebernimmKandidaten } from './lib/rtlplus-gattung.ts'
+import { jahrFensterVon, pruefeGattungen, uebernimmKandidaten } from './lib/rtlplus-gattung.ts'
 
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -107,7 +107,8 @@ console.log(`[rtlplus] ${karten.length} Teilkarten, davon ${arbeit.length} in di
 const ZIEL = resolve(wurzel, 'data/rtlplus-katalog.json')
 const datei = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, 'utf8')) : {}
 // `_verworfen`: Hörbuch-Adressen mit Tag der Feststellung, damit der Wochenlauf sie nicht jedes Mal neu liest.
-const { _verworfen: bekannteHoerbuecher = {}, ...bestand } = datei
+// `_ohneJahr`: Adressen, deren Seite kein Erstausstrahlungsjahr nennt (Tag des Lesens), 90 Tage Wiedervorlage.
+const { _verworfen: bekannteHoerbuecher = {}, _ohneJahr: bekannteOhneJahr = {}, ...bestand } = datei
 const kandidaten = new Map()
 let gesehen = 0
 
@@ -135,7 +136,7 @@ for (const [i, karte] of arbeit.entries()) {
     if (!t) continue
     const url = `https://plus.rtl.de/${pfad}`
     const liste = kandidaten.get(String(t.id)) ?? []
-    if (!liste.some((k) => k.url === url)) liste.push({ url, slug: pfad, titel: t.titleDe ?? t.titleEn ?? null })
+    if (!liste.some((k) => k.url === url)) liste.push({ url, slug: pfad, titel: t.titleDe ?? t.titleEn ?? null, fenster: jahrFensterVon(t) })
     kandidaten.set(String(t.id), liste)
   }
   if ((i + 1) % 20 === 0) console.log(`[rtlplus] ${i + 1}/${arbeit.length} Karten, ${kandidaten.size} Titel mit Treffer`)
@@ -148,7 +149,7 @@ for (const [i, karte] of arbeit.entries()) {
   Danach bekommen Altlasten ohne Gattung ihren Stempel. Erkannte Hörbuch-Adressen merkt `_verworfen`; sie werden erst nach 90 Tagen erneut gelesen.
 */
 const pause = () => new Promise((r) => setTimeout(r, PAUSE))
-const aufnahme = await uebernimmKandidaten(bestand, kandidaten, hole, pause, console.log, todayIso(), bekannteHoerbuecher)
+const aufnahme = await uebernimmKandidaten(bestand, kandidaten, hole, pause, console.log, todayIso(), bekannteHoerbuecher, bekannteOhneJahr)
 const gattung = await pruefeGattungen(aufnahme.bestand, hole, pause, console.log)
 const verworfen = aufnahme.verworfen.length + gattung.verworfen.length
 const ohneAuskunft = aufnahme.unklar.length + gattung.unklar.length
@@ -157,7 +158,16 @@ console.log(
   `[rtlplus] Gattung: ${geprueft} Seiten geprüft, ${verworfen} Hörbücher/Hörspiele verworfen, ${ohneAuskunft} ohne Auskunft, ${aufnahme.uebersprungen} bekannte Hörbuch-Adressen übersprungen`,
 )
 
-writeFileSync(ZIEL, `${JSON.stringify({ ...gattung.bestand, _verworfen: aufnahme.hoerbuecher }, null, 2)}\n`, 'utf8')
+/*
+  Gleichnamige Serien (Wickie 1974 und CGI 2013): das Erstausstrahlungsjahr der Seite muss ins Fenster des Titels fallen
+  (`jahrFensterVon`). Widerspruch oder fehlende Angabe ordnet nicht zu und wird hier gezählt und namentlich gemeldet.
+*/
+console.log(
+  `[rtlplus] Jahr: ${aufnahme.jahrWiderspruch.length} Treffer mit widersprechendem Seitenjahr nicht zugeordnet, ${aufnahme.jahrOhneAngabe.length} ohne Jahresangabe auf der Seite, ${aufnahme.jahrUebersprungen} Adressen ohne Jahr aus früheren Läufen nicht erneut gelesen`,
+)
+for (const z of [...aufnahme.jahrWiderspruch, ...aufnahme.jahrOhneAngabe]) console.log(`[rtlplus]   Jahr offen: ${z}`)
+
+writeFileSync(ZIEL, `${JSON.stringify({ ...gattung.bestand, _verworfen: aufnahme.hoerbuecher, _ohneJahr: aufnahme.ohneJahr }, null, 2)}\n`, 'utf8')
 console.log(
   `[rtlplus] ${gesehen} Adressen gelesen, ${aufnahme.neu.length} neue Treffer, ${Object.keys(gattung.bestand).length} im Bestand → ${ZIEL}`,
 )

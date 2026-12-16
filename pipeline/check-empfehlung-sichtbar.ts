@@ -104,6 +104,8 @@ pruefe('Datenbank-Bereich hat keinen Knopf, der nach entdecken führt', !fuehrtN
 const { parseHash, hashAufraeumen } = await import('../web/src/lib/router.ts')
 pruefe('#/entdecken öffnet die Ansicht', parseHash('#/entdecken').view === 'entdecken')
 pruefe('#/verpasst öffnet die Ansicht', parseHash('#/verpasst').view === 'verpasst')
+pruefe('/verpasst/ ohne Raute öffnet die Ansicht (der Pfad nennt den Reiter)', parseHash('', '/verpasst/', '').view === 'verpasst' && parseHash('#?d=2026-12-01', '/verpasst/', '').view === 'verpasst')
+pruefe('… die Startseite ohne Raute bleibt die Woche', parseHash('', '/', '').view === 'woche')
 pruefe('alter geteilter Link #/empfehlung führt dorthin', parseHash('#/empfehlung').view === 'entdecken')
 const ersetzt: string[] = []
 hashAufraeumen(parseHash('#/empfehlung'), {
@@ -111,7 +113,7 @@ hashAufraeumen(parseHash('#/empfehlung'), {
   verlauf: { state: null, replaceState: (_s: unknown, _t: string, url?: string | URL | null) => void ersetzt.push(String(url)), pushState() {}, back() {} },
   base: '',
 })
-pruefe('die Adressleiste zeigt danach #/entdecken', ersetzt.length === 1 && ersetzt[0].endsWith('#/entdecken'), ersetzt)
+pruefe('die Adressleiste zeigt danach /entdecken/ (eigene Seite, Reiter nur im Pfad)', ersetzt.length === 1 && ersetzt[0] === '/entdecken/', ersetzt)
 
 console.log(`empfehlung-sichtbar: ${verletzt === 0 ? 'alle Zusicherungen erfüllt' : `${verletzt} verletzt`}`)
 process.exit(verletzt === 0 ? 0 : 1)

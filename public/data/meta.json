@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T00:15:57.312Z",
-  "titleCount": 2932,
+  "generatedAt": "2026-12-16T13:31:53.387Z",
+  "titleCount": 2934,
   "belegtCount": 2653,
-  "releaseCount": 1012,
-  "eventCount": 4843,
+  "releaseCount": 1015,
+  "eventCount": 4846,
   "genres": [
     "Action",
     "Adventure",
@@ -308,7 +308,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-15",
+  "patchnotesStand": "2026-12-16",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",

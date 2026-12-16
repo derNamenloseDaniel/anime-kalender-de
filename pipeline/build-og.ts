@@ -24,6 +24,7 @@ import { OG_FASSUNG } from './lib/og-fassung.ts'
 import { SCHAETZ_DATEI, liesSchaetzListe, neuWegenSchaetzung, nurVorhandene, schreibSchaetzListe } from './lib/og-schaetz.ts'
 import { mussNeuZeichnen, standardKarte, standardKennung } from './lib/og-standard.ts'
 import { baueTagesbild } from './lib/og-tag.ts'
+import { baueAnsichtBilder } from './lib/og-ansicht-bild.ts'
 
 const OUT_DIR = resolve(ROOT, 'public/og')
 const COVER_CACHE = resolve(ROOT, 'data/cache/covers')
@@ -87,6 +88,9 @@ async function main(): Promise<void> {
 
   // --- Standardbild für Links ohne Release ---------------------------------
   await standardBild()
+
+  // --- Ein Bild je Reiter mit eigener Seite (`lib/og-ansicht.ts`) ----------------
+  if (!NUR || NUR.has('ansichten')) log(`${await baueAnsichtBilder(OUT_DIR, today, FORCE)} Reiter-Vorschaubilder erzeugt`)
 
   // --- Ein Bild je Release --------------------------------------------------
   let written = 0

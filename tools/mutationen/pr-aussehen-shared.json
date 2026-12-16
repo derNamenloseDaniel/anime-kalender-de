@@ -1,0 +1,5 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/pr-aussehen-betroffen.test.mjs"] },
+  { "name": "PFADE: shared/ löst die Aussehen-Jobs nicht aus (Zug-Halt 16.12.2026)", "aenderungen": [{ "datei": "tools/pr-aussehen-betroffen.mjs", "suche": "export const PFADE = /^(web\\/src\\/|shared\\/|", "ersetze": "export const PFADE = /^(web\\/src\\/|" }], "tests": ["node tools/pr-aussehen-betroffen.test.mjs"] },
+  { "name": "PFADE: shared ohne Schrägstrich (Beinahe-Treffer sharedx/)", "aenderungen": [{ "datei": "tools/pr-aussehen-betroffen.mjs", "suche": "|shared\\/|", "ersetze": "|shared|" }], "tests": ["node tools/pr-aussehen-betroffen.test.mjs"] }
+]

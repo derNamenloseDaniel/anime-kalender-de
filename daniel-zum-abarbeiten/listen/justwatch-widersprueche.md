@@ -7,23 +7,23 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 54 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 52 Wege, nur Hinweis: 1.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 40.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | aniverse | 1 | 0 | 0.0 % | Flagge |
-| crunchyroll | 6 | 0 | 0.0 % | Flagge |
+| crunchyroll | 7 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 144 | 0 | 0.0 % | Flagge |
+| primevideo | 143 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (818)
+### Kandidaten für neue Wege (819)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -476,6 +476,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Shikizakura (105119) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.dc808391-6da1-4564-82aa-bb9e4fc5e187 | ja |
 | The Relative Worlds (104562) | Amazon Prime Video | amazon:amzn1.dv.gti.0a286973-21b7-4d9b-afe0-c5e1f020d1d4 | ja |
 | Ride Your Wave (105018) | Crunchyroll | crunchyroll:GMKUXZ287 | ja |
+| Ride Your Wave (105018) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.2cbb2eeb-4804-7e27-818e-499e69995b85 | ja |
 | Darwin’s Game (105190) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ff7803bf-9b4c-46aa-beee-abb5e2ccd76c | nein |
 | Cautious Hero: The Hero Is Overpowered but Overly Cautious (105156) | Crunchyroll | crunchyroll:G0DUN55JZ | ja |
 | Cautious Hero: The Hero Is Overpowered but Overly Cautious (105156) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f95890b6-492d-4b5d-a31f-0a13c14f3b34 | nein |

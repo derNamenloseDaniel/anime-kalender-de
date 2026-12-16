@@ -158,7 +158,7 @@ function coverVorschauMaengel(titel: Title[]): string[] {
   return standardTrotzCoverMaengel(seiten, SITE, STANDARD_TROTZ_COVER_HOECHSTENS)
 }
 
-/** Jeder Reiter mit eigener Seite (`/verpasst/`): Vorschau vollständig, Markenbild im dist, Weiterleitung auf seinen Hash. */
+/** Jeder Reiter mit eigener Seite (`/verpasst/`): Vorschau vollständig, Markenbild im dist, kein Hash-Skript (der Pfad nennt den Reiter). */
 function reiterSeitenMaengel(): string[] {
   const mangel = ansichtSeitenMaengel(DIST, SITE)
   console.log(`[teilseiten] Reiter-Seiten: ${ANSICHT_SEITEN.length} geprüft, ${mangel.length} mit Mangel`)

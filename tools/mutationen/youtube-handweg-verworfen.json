@@ -87,7 +87,7 @@
  {
   "name": "M11 handYoutubeAdressen liest watch-links nicht",
   "datei": "pipeline/lib/hand-youtube.ts",
-  "zeile": 8,
+  "zeile": 9,
   "suche": "if (s.platform === 'youtube' && s.url)",
   "ersetze": "if (false)",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -95,7 +95,7 @@
  {
   "name": "M12 handYoutubeAdressen nimmt jede Plattform aus verweise-von-hand",
   "datei": "pipeline/lib/hand-youtube.ts",
-  "zeile": 9,
+  "zeile": 10,
   "suche": "if (e.platform === 'youtube' && e.url)",
   "ersetze": "if (e.url)",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]

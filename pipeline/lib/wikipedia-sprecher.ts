@@ -21,6 +21,8 @@ export interface SprecherTabelle {
   /** false: keine Tabelle mit deutscher Spalte (Ron Kamonohashi nennt nur Japanisch). */
   deutscheSpalte: boolean
   zeilen: SprecherZeile[]
+  /** Tabellen mit deutscher Spalte, die verworfen wurden, weil eine Datenzeile breiter ist als der Kopf (Spalten nicht sicher zuzuordnen). */
+  verworfeneTabellen: number
 }
 
 interface Zelle {
@@ -121,33 +123,105 @@ function stimmen(zellText: string, spaltenZusatz: string | null): DeutscheStimme
   return aus
 }
 
-function deutscheSpalten(pfade: string[][]): { spalte: number; zusatz: string | null }[] {
-  const aus: { spalte: number; zusatz: string | null }[] = []
+const DEUTSCH_KOPF = /^(?:deutsch|deu\.|dt\.)/i
+/** Kopf „Synchronsprecher“ ohne „Deutsch“ davor (Seven Deadly Sins): nur mit japanischer Spalte daneben oder im Abschnitt „Synchronisation“. */
+const SYNCHRON_KOPF = /^synchron(?:sprecher|stimme)(?!.*\((?:[^()]*\b)?(?:englisch|französisch|japanisch|koreanisch|chinesisch|italienisch|spanisch|russisch|portugiesisch|polnisch|türkisch|niederländisch|mandarin|kantonesisch|original|english|french|japanese)\b)/i // „(englisch)“ u. a.: fremde Sprache, nie deutsch
+const JAPANISCH_KOPF = /^(?:jap|seiy)/i
+const sauber = (p: string): string => p.replace(/'{2,}/g, '').trim()
+
+interface DeutscheSpalte {
+  spalte: number
+  zusatz: string | null
+  kopf: string
+  /** Zusatz aus dem Unterkopf allein (ohne die Fassung aus der Überschrift). */
+  unterkopf: string | null
+}
+
+/**
+ * Mehrere deutsche Spalten ohne Unterkopf (Bleach: „Deutscher Sprecher (1. Synchro, 2008/2018)“ und „(2. Synchro, 2023/2024)“):
+ * die Klammer der Überschrift ist die Fassung, aber nur, wenn sie die Spalten unterscheidet; sonst bleibt der Zusatz leer.
+ */
+function fassungAusKopf(spalten: DeutscheSpalte[]): void {
+  if (spalten.length < 2 || spalten.some((s) => s.zusatz)) return
+  const klammern = spalten.map((s) => /\(([^()]+)\)\s*$/.exec(s.kopf)?.[1]?.replace(/\s+/g, ' ').trim() ?? '')
+  if (klammern.some((k) => !k) || new Set(klammern).size !== klammern.length) return
+  spalten.forEach((s, i) => (s.zusatz = klammern[i]!))
+}
+
+function deutscheSpalten(pfade: string[][], imAbschnitt: boolean): DeutscheSpalte[] {
+  const synchronOk = imAbschnitt || pfade.some((pfad) => pfad.some((p) => JAPANISCH_KOPF.test(sauber(p))))
+  const aus: DeutscheSpalte[] = []
   pfade.forEach((pfad, spalte) => {
     if (spalte === 0) return // Spalte 0 ist die Rolle (Kaiju No. 8: „Rolle › Deutsch“ ist der Figurname, kein Sprecher)
-    const i = pfad.findIndex((p) => /^(?:deutsch|deu\.|dt\.)/i.test(p.replace(/'{2,}/g, '').trim()))
+    const i = pfad.findIndex((p) => DEUTSCH_KOPF.test(sauber(p)) || (synchronOk && SYNCHRON_KOPF.test(sauber(p))))
     if (i < 0) return
     const unter = pfad.slice(i + 1).at(-1)
-    aus.push({ spalte, zusatz: unter ? unter.replace(/\s+/g, ' ') : null })
+    const zusatz = unter ? unter.replace(/\s+/g, ' ') : null
+    aus.push({ spalte, zusatz, unterkopf: zusatz, kopf: pfad[i]! })
   })
+  fassungAusKopf(aus)
   return aus
 }
 
-export function liesSprechertabelle(wikitext: string): SprecherTabelle {
+type Offen = Map<number, { zelle: Zelle; rest: number }>
+
+/**
+ * Zellen einer Datenzeile je Spalte; `rowspan` aus früheren Zeilen belegt seine Spalte weiter (Strike Witches: „Geschwader“
+ * steht nur in der ersten Zeile, ohne Übertrag rutschte die deutsche Spalte um eins).
+ */
+function spaltenDerZeile(z: Zeile, offen: Offen): Zelle[] {
+  const aus: Zelle[] = []
+  let i = 0
+  for (let s = 0; i < z.zellen.length || [...offen.keys()].some((k) => k >= s); ) {
+    const o = offen.get(s)
+    if (o) {
+      aus[s++] = o.zelle
+      if (--o.rest <= 0) offen.delete(s - 1)
+      continue
+    }
+    const c = z.zellen[i++]
+    if (!c) {
+      aus[s++] = { text: '', colspan: 1, rowspan: 1 }
+      continue
+    }
+    for (let k = 0; k < c.colspan; k++) {
+      aus[s + k] = c
+      if (c.rowspan > 1) offen.set(s + k, { zelle: c, rest: c.rowspan - 1 })
+    }
+    s += c.colspan
+  }
+  return aus
+}
+
+/** Liest die Datenzeilen; null, wenn eine Zeile mehr Spalten hat als der Kopf (colspan/rowspan nicht zu deuten): lieber nichts als falsche Sprecher. */
+function liesZeilen(zeilen: Zeile[], spalten: DeutscheSpalte[], breite: number): SprecherZeile[] | null {
+  const ergebnis: SprecherZeile[] = []
+  const offen: Offen = new Map()
+  for (const z of zeilen.filter((x) => !x.kopf)) {
+    const jeSpalte = spaltenDerZeile(z, offen)
+    if (jeSpalte.length > breite) return null
+    const rolle = (jeSpalte[0]?.text ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+    // Eine Zelle über mehrere deutsche Spalten (Conan: „Serie“ und „Filme“ gleich) gilt für alle Fassungen: ohne Zusatz aus dem Kopf.
+    const geteilt = (s: DeutscheSpalte): boolean => spalten.some((t) => t !== s && jeSpalte[t.spalte] === jeSpalte[s.spalte])
+    const deutsch = spalten
+      .flatMap((s) => stimmen(jeSpalte[s.spalte]?.text ?? '', geteilt(s) ? s.unterkopf : s.zusatz))
+      .filter((d, i, alle) => alle.findIndex((x) => x.sprecher === d.sprecher && x.zusatz === d.zusatz) === i)
+    if (rolle && deutsch.length > 0) ergebnis.push({ rolle, deutsch })
+  }
+  return ergebnis
+}
+
+/** `imAbschnitt`: der Text stammt aus einem Abschnitt „Synchron…“ (dann genügt der Kopf „Synchronsprecher“ als deutsche Spalte). */
+export function liesSprechertabelle(wikitext: string, imAbschnitt = false): SprecherTabelle {
+  let verworfeneTabellen = 0
   for (const [, tabelle] of bereinige(wikitext).matchAll(/^\{\|[^\n]*\n([\s\S]*?)^\|\}/gm)) {
     const zeilen = zeilenAusTabelle(tabelle!)
-    const spalten = deutscheSpalten(spaltenPfade(spaltenKoepfe(zeilen)))
+    const pfade = spaltenPfade(spaltenKoepfe(zeilen))
+    const spalten = deutscheSpalten(pfade, imAbschnitt)
     if (spalten.length === 0) continue
-    const ergebnis: SprecherZeile[] = []
-    for (const z of zeilen.filter((x) => !x.kopf)) {
-      const rolle = (z.zellen[0]?.text ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-      const jeSpalte = z.zellen.flatMap((c) => Array<Zelle>(c.colspan).fill(c))
-      const deutsch = spalten
-        .flatMap((s) => stimmen(jeSpalte[s.spalte]?.text ?? '', s.zusatz))
-        .filter((d, i, alle) => alle.findIndex((x) => x.sprecher === d.sprecher && x.zusatz === d.zusatz) === i) // eine Zelle über zwei gleich benannte Spalten (Conan)
-      if (rolle && deutsch.length > 0) ergebnis.push({ rolle, deutsch })
-    }
-    return { deutscheSpalte: true, zeilen: ergebnis }
+    const gelesen = liesZeilen(zeilen, spalten, pfade.length)
+    if (gelesen) return { deutscheSpalte: true, zeilen: gelesen, verworfeneTabellen }
+    verworfeneTabellen++
   }
-  return { deutscheSpalte: false, zeilen: [] }
+  return { deutscheSpalte: false, zeilen: [], verworfeneTabellen }
 }

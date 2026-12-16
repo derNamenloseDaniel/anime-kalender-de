@@ -2062,7 +2062,7 @@
         "Shin Seiki Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-07T04:01:39.776Z"
+    "fetchedAt": "2026-12-16T04:01:59.752Z"
   },
   "31": {
     "anisearchId": 1301,
@@ -2195,7 +2195,7 @@
         "Neon Genesis Evangelion: Death and Rebirth"
       ]
     },
-    "fetchedAt": "2026-12-07T04:02:01.674Z"
+    "fetchedAt": "2026-12-16T04:02:21.714Z"
   },
   "32": {
     "anisearchId": 2877,
@@ -2327,7 +2327,7 @@
         "Shin Seiki Evangelion Gekijouban: The End of Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-07T04:02:08.924Z"
+    "fetchedAt": "2026-12-16T04:02:28.996Z"
   },
   "33": {
     "anisearchId": 927,
@@ -2444,7 +2444,7 @@
         "Berserk TV"
       ]
     },
-    "fetchedAt": "2026-12-07T04:01:47.185Z"
+    "fetchedAt": "2026-12-16T04:02:07.174Z"
   },
   "43": {
     "anisearchId": 2088,
@@ -784251,7 +784251,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-15T06:01:07.960Z"
+    "fetchedAt": "2026-12-16T06:00:59.968Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -820684,7 +820684,7 @@
         "Hell Mode: The Hardcore Gamer Dominates in Another World with Garbage Balancing"
       ]
     },
-    "fetchedAt": "2026-12-07T04:01:54.426Z"
+    "fetchedAt": "2026-12-16T04:02:14.435Z"
   },
   "185407": {
     "anisearchId": 19933,
@@ -851728,7 +851728,7 @@
         "There’s No Freaking Way I’ll Be Your Lover! Unless… (Folge 13-17)"
       ]
     },
-    "fetchedAt": "2026-12-15T06:01:15.096Z"
+    "fetchedAt": "2026-12-16T06:01:06.723Z"
   },
   "199150": {
     "anisearchId": 20902,
@@ -871741,6 +871741,46 @@
     },
     "fetchedAt": "2026-10-06T08:04:09.044Z"
   },
+  "213020": {
+    "anisearchId": 22163,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Juuheisou-gata Joshikousei",
+          "titleNative": "Jūheisō-gata Joshikōsei",
+          "status": "Zukünftig",
+          "released": "04.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Frühling 2027",
+      "studios": [
+        "Polygon Pictures Inc."
+      ],
+      "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/juheiso_anime"
+        },
+        {
+          "name": "Juheiso",
+          "url": "https://juheiso.jp/"
+        }
+      ],
+      "synonyms": [
+        "Heavily Armed High School Girls"
+      ]
+    },
+    "fetchedAt": "2026-12-16T06:01:33.689Z"
+  },
   "213052": {
     "anisearchId": 21730,
     "streams": [],
@@ -882729,6 +882769,47 @@
       ]
     },
     "fetchedAt": "2026-12-13T06:02:39.536Z"
+  },
+  "220983": {
+    "anisearchId": 22161,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Exorcist no Kiyoshi-kun",
+          "titleNative": "悪祓士のキヨシくん",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "TV-Serie",
+      "staff": [
+        {
+          "name": "Shouichi USUI",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/kiyoshikunanime"
+        },
+        {
+          "name": "Kiyoshikun Anime",
+          "url": "https://kiyoshikun-anime.jp"
+        },
+        {
+          "name": "Kiyoshikun Anime",
+          "url": "https://kiyoshikun-anime.jp/en/"
+        }
+      ],
+      "synonyms": [
+        "Ultimate Exorcist Kiyoshi"
+      ]
+    },
+    "fetchedAt": "2026-12-16T06:01:40.448Z"
   },
   "221027": {
     "anisearchId": 22162,

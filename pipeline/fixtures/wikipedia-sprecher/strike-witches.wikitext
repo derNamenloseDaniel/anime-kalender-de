@@ -1,0 +1,70 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Strike_Witches (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 16.12.2026
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte der Seite.
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+=== Rollen und Synchronisation ===
+{| class="wikitable"
+|-
+! Rolle || Geschwader || japanischer Sprecher ([[Seiyū]])<ref name="strike_sprecher">{{Internetquelle |url=https://www.anisearch.de/anime/4934,strike-witches-2008/seiyuu |titel=Sprecherliste ''Strike Witches'' bei anisearch.de |hrsg=anisearch.de |abruf=2021-10-16}}</ref><ref>{{Internetquelle |url=https://www.anisearch.de/anime/11164,brave-witches/seiyuu |titel=Sprecherliste ''Brave Witches'' bei anisearch.de |hrsg=anisearch.de |abruf=2019-08-06}}</ref><ref>{{Internetquelle |url=https://www.anisearch.de/anime/13743,renmei-kuugun-koukuu-mahou-ongakutai-luminous-witches/seiyuu |titel=Sprecherliste ''Luminous Witches'' bei anisearch.de |hrsg=anisearch.de |abruf=2022-09-14}}</ref> || deutscher Sprecher<ref name="strike_sprecher"></ref> || Hauptrolle || Nebenrolle
+|-
+| Yoshika Miyafuji ||rowspan="11"| 501.<br />Joint Fighter Wing<br />''Strike Witches''|| [[Misato Fukuen]]|| [[Sarah Tkotsch]] || Staffel 1–3, Film || Operation Victory Arrow
+|-
+| Mio Sakamoto || [[Saeko Chiba]] (1. Staffel)<br />[[Saori Seto]] (ab 2. Staffel) || [[Esra Vural]] || Staffel 1–3 || Film, Operation Victory Arrow
+|-
+| Minna-Dietlinde Wilcke || [[Rie Tanaka]] || [[Alice Bauer]] || rowspan="7"| Staffel 1–3<br />Operation Victory Arrow ||rowspan="7"| Film
+|-
+| Lynette Bishop || [[Kaori Nazuka]]|| [[Saskia Glück]]
+|-
+| Perrine-H. Clostermann || [[Miyuki Sawashiro]] || [[Julia Meynen]]
+|-
+| Erica Hartmann || [[Sakura Nogawa]]|| [[Valentina Bonalana]]
+|-
+| Gertrud Barkhorn || [[Mie Sonozaki]]|| [[Anne Düe]]
+|-
+| Francesca Lucchini || [[Chiwa Saitō]] || [[Peggy Pollow]]
+|-
+| Charlotte E. Yeager || [[Ami Koshimizu]] || [[Lea Kalbhenn]]
+|-
+| Eila Ilmatar Juutilainen || [[Erika Nakai]]|| [[Patrizia Carlucci]] ||rowspan="2"| Staffel 1–3<br />Brave Witches OVA ||rowspan="2"| Film, Operation Victory Arrow,<br />Brave Witches
+|-
+| Sanya V. Litvyak || Mai Kadowaki || [[Laura Elßel]]
+|-
+| Shizuka Hattori || ''keins'' <small>(Film)</small> / 501. <small>(ab Staffel 3)</small> || [[Aya Uchida]]|| || Film, Staffel 3 ||
+|-
+| Hikari Karibuchi ||rowspan="10"| 502.<br />Joint Fighter Wing<br />''Brave Witches''|| [[Ai Kakuma]]|| ||rowspan="10"| Brave Witches<br />Brave Witches OVA
+|-
+| Naoe Kanno || [[Rie Murakawa]]||
+|-
+| Nikka Edvardine Katajainen || [[Natsumi Takamori]]||
+|-
+| Gundula Rall || [[Rina Satou]]||
+|-
+| Edytha Rossmann || [[Hiromi Igarashi]]||
+|-
+| Waltrud Krupinski || [[Kayo Ishida]]||
+|-
+| Aleksandra I. Pokryshkin || [[Yumi Hara]]||
+|-
+| Georgette Lemare || [[Haruka Terui]]||
+|-
+| Sadako Shimohara || [[Marin Mizutani]]||
+|-
+| Takami Karibuchi || [[Rie Suegara]]||
+|-
+| Virginia Robertson ||rowspan="9"| 72. <br />Joint Fighter Squadron<br />''Luminous Witches''|| [[Mai Narumi]]|| ||rowspan="9"| Luminous Witches
+|- 
+| Inori Shibuya || [[Minako Hosokawa]]||
+|- 
+| Lyudmila Andreyevna Ruslanova || [[Ami Aimoto]]||
+|- 
+| Aira Payvikki Linnamar || [[Ryou Mamiya]]||
+|- 
+| Eleonore Giovanna Gassion || [[Sayaka Tsuzuki]]||
+|- 
+| Maria Magdalene Dietrich || [[Kana Konaka]]||
+|- 
+| Manaia Matawhaura Hato || [[Misaki Yuuki]]||
+|- 
+| Silvie Carriello || [[Rino Yoshikita]]||
+|- 
+| Joanna Elizabeth Stafford || [[Rio Mamesaki]]||
+|}

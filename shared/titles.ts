@@ -597,7 +597,7 @@ export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = fal
  */
 export function ohneStaffelEins(name: string): string {
   return eindeutschenStaffel(name)
-    .replace(/\s*[–—-]?\s*\(?(Staffel|Season)\s*1\)?\s*$/i, '')
+    .replace(/\s*(?:[–—-]\s*)?\(?(Staffel|Season)\s*1\)?\s*$/i, '')
     .trim()
 }
 

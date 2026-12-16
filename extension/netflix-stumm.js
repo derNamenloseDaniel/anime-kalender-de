@@ -101,6 +101,7 @@ globalThis.akNetflixStummAmStart = () => {
     speicher: sessionStorage,
     takt: (f, ms) => setInterval(f, ms),
     taktStopp: (uhr) => clearInterval(uhr),
+    // takt-ok: arbeitet nur an neu eingefügten Knoten und nur auf /watch/ mit laufendem Durchgang; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm: 500 Knoten/s): 1,7 ms/s (0,17 %), im Leerlauf nichts
     beobachter: new MutationObserver((eintraege) => {
       const neue = eintraege.flatMap((e) => [...e.addedNodes])
       for (const k of neue) {

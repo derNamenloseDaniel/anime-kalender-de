@@ -1,8 +1,1 @@
-[
-  {
-    "datei": "extension/netflix-stumm.js",
-    "art": "MutationObserver",
-    "aufruf": "new MutationObserver((eintraege) => {",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  }
-]
+[]

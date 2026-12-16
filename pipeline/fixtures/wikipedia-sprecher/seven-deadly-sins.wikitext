@@ -1,0 +1,245 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Seven_Deadly_Sins (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 16.12.2026
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte der Seite.
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+=== Synchronisation ===
+Die deutsche Fassung entstand im CSC Studio in Hamburg. Die [[Dialogbuch|Dialogbücher]] stammen von Angelika Scharf, [[Dialogregie]] führten Angelika Scharf und Bärbel Hinniger.<ref>{{Internetquelle |url=https://www.montyarnold.de/vita/detail/01-03-2015-seven-deadly-sins-die-seven-deadly-sins |titel="Seven Deadly Sins" / "Die Seven Deadly Sins" |werk=Monty Arnold – Media |abruf=2016-07-26}}</ref>
+{| class="wikitable zebra"
+! Rolle
+! japanischer Sprecher ([[Seiyū]])
+! Synchronsprecher<ref>{{Synchronkartei|serie|32098|The Seven Deadly Sins|Abruf=2021-07-31}}</ref><ref>{{Synchronkartei|serie|39126|The Seven Deadly Sins: Signs of Holy War|Abruf=2021-07-31}}</ref><ref>{{Synchronkartei|serie|41425|The Seven Deadly Sins: Revival of The Commandments|Abruf=2021-07-31}}</ref><ref>{{Synchronkartei|film|41699|The Seven Deadly Sins: Prisoners of the Sky|Abruf=2021-07-31}}</ref><ref>{{Synchronkartei|serie|46866|The Seven Deadly Sins: Wrath of the Gods|Abruf=2021-07-31}}</ref><ref>{{Synchronkartei|serie|50574|The Seven Deadly Sins: Dragon's Judgement|Abruf=2021-07-31}}</ref>
+|-
+| Meliodas
+| [[Yūki Kaji]]
+| [[Patrick Bach]]
+|-
+| Hawk
+| [[Misaki Kuno]]
+| [[Daniela Reidies]]
+|-
+| Elizabeth Liones
+| [[Sora Amamiya]]
+| [[Arlette Stanschus]] (Staffel 1–2, 5, Filme)
+[[Maria Schröder]] (Staffel 3–4)
+|-
+| Diane
+| [[Aoi Yūki]]
+| [[Nadine Schreier]]
+|-
+| Ban
+| [[Tatsuhisa Suzuki]]
+| [[Rasmus Borowski]]
+|-
+| King
+| [[Jun Fukuyama]]
+| [[Tammo Kaulbarsch]] (Staffel 1–2, 5, ''Prisoners of the Sky'')
+[[Heiko Akrap]] (Staffel 3–4)
+
+[[Patrick Stamme]] (''Cursed by Light'')
+|-
+| Gowther
+| [[Yūhei Takagi]]
+| [[Jesse Grimm]] (Staffel 1–3, 5, Filme)
+[[Benno Lehmann]] (Staffel 4)
+|-
+| Merlin
+| [[Maaya Sakamoto]]
+| [[Kristina von Weltzien]] (Staffel 1–2, 5, Filme)
+[[Johanna Dost]] (Staffel 3–4)
+|-
+| Escanor
+| [[Tomokazu Sugita]]
+| [[Daniel Kröhnert]] (Staffel 3–4)
+[[Tim Grobe]] (Staffel 5)<br /> [[Bernd Vollbrecht]] (''Prisoners of the Sky'', 1. Synchro)<br /> [[Achim Buch]] (''Prisoners of the Sky'', 2. Synchro)
+|-
+| Sennett
+| [[Yurie Kobori]]
+| [[Franciska Friede]]
+|-
+|Elaine
+|[[Kotori Koiwai]]
+|[[Julia Fölster]]
+|-
+|Erzähler
+|[[Rintarô Nishi]]
+|[[Wolf Frass]]
+|-
+|Arthur Pendragon
+|[[Sachi Kokuryu]]
+|[[Flemming Stein]]
+|-
+|Dreyfus
+|[[Katsuyuki Konishi]]
+|[[Holger Mahlich]]
+|-
+|Hendrickson
+|[[Yûya Uchiha]]
+|[[Benjamin Plath]]
+|-
+|Gilthunder
+|[[Mamoru Miyano]]
+|[[Tobias Schmidt (Synchronsprecher)]]
+|-
+|Howzer
+|[[Ryôhei Kimura]]
+|[[Martin May]]
+|-
+|Griamore
+|[[Takahiro Sakurai]]
+|[[Mario Grete]]
+|-
+|König Bartra Liones
+|[[Rintarou Nishi]]
+|[[Jürgen Holdorf]]
+|-
+|Margaret Liones
+|[[Nana Mizuki]]
+|[[Tina Eschmann]]
+|-
+|Veronica Liones
+|[[Hisako Kanemoto]]
+|[[Tanja Schumann]]
+|-
+|Zaratras
+|[[Rikiya Koyama]]
+|[[Philipp Wirz]]
+|-
+|Vivian
+|[[Minako Kotobuki]]
+|[[Marike Otto]]
+|-
+|Jericho
+|[[Marina Inoue]]
+|[[Katharina von Keller]]
+|-
+|Guila
+|[[Mariya Ise]]
+|[[Marion Elskis]]
+|-
+|Cain Barzad
+|[[Takashi Inagaki]]
+|[[Manfred Liptow]]
+|-
+|Helbram
+|[[Hiroshi Kamiya]]
+|[[Kai Henrik Möller]]
+|-
+|Gustav
+|[[Makoto Furukawa]]
+|[[Johannes Quester]]
+|-
+|Golgius
+|[[Yūichi Nagashima]]
+|[[Michael Schwager]]
+|-
+|Arden
+|[[Toshiyuki Toyonaga]]
+|[[Benno Lehmann]]
+|-
+|Ruin
+|[[Atsushi Ono]]
+|[[Thomas Fedrowitz]]
+|-
+|Simon
+|[[Ryonosuke Kanemoto]]
+|[[Mika Jonathan]]
+|-
+|Taizoo
+|[[Ken'ichiro Matsuda|Ken'ichirô Matsuda]]
+|Wolfgang Berger
+|-
+|Jenna
+|[[Himika Akaneya]]
+|[[Lea Faßbender]]
+|-
+|Zaneri
+|[[Haruka Chisuga]]
+|[[Uta Kargel]]
+|-
+|Zeal
+|[[Yui Nakajima]]
+|[[Lino Böttcher]]
+|-
+|Zhivago
+|[[Junichi Suwabe]]
+|[[Thomas Nicolai]]
+|-
+|Poura
+|[[Shougo Yano|Shôgo Yano]]
+|[[Elisabeth Milarch]]
+|-
+|Liz
+|[[Sora Amamiya]]
+|[[Marlen Ulonska]]
+|-
+|Gerheade
+|[[Sumire Morohoshi]]
+|[[Katja Uhlig]]
+|-
+|Freesia
+|[[Megumi Han]]
+|[[Friederike Pöschel]]
+|-
+|Slader
+|[[Shin’ichirō Miki]]
+|[[Walter Wigand]]
+|-
+|Matrona
+|[[Rina Satô]]
+|[[Kim Pfeiffer]]
+|-
+|Melascula
+|[[Mao Ichimichi]]
+|[[Sarah Alles]]
+|-
+|Galand
+|[[Hiroshi Iwasaki]]
+|[[Sven Brieger]]
+|-
+|Gloxinia
+|[[Yuusuke Kobayashi|Yûsuke Kobayashi]]
+|[[Katharina Kwaschik]]
+|-
+|Drole
+|[[Daisuke Ono]]
+|[[Stefan Plepp]]
+|-
+|Grayroad
+|[[Kôji Yusa]]
+|[[Oliver Rickenbacher]]
+|-
+|Derieri
+|[[Ayahi Takagaki]]
+|[[Gabi Mak]]
+|-
+|Monspeet
+|[[Kenjirô Tsuda]]
+|[[Felix Isenbügel]]
+|-
+|Zeldris
+|[[Yūki Kaji]]
+|[[Johannes Walenta]]
+|-
+|Deathpierce
+|[[Yôhei Azakami]]
+|[[Adam Nümm]]
+|-
+|Deldry
+|[[Emiri Katō]]
+|[[Yvonne Johna]]
+|-
+|Denzel
+|[[Rintarô Nishi]]
+|[[Oliver Trautwein]]
+|-
+|Dämonenkönig
+|[[Shôzô Iizuka]]
+|[[Benno Lehmann]]
+|-
+|Gilfrost
+|[[Mamoru Miyano]]
+|[[Florian Kleine]]
+|-
+|Nerobasta
+|[[Mamiko Noto]]
+|[[Karen Schulz-Vobach]]
+|}

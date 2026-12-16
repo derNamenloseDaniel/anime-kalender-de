@@ -27,11 +27,13 @@ export function synchronAbschnitte(wikitext: string): { ueberschrift: string; te
   return aus
 }
 
-/** Der erste Synchron-Abschnitt mit deutscher Spalte. */
+/** Der erste Synchron-Abschnitt mit deutscher Spalte; verworfene Tabellen aller Abschnitte werden mitgezählt. */
 export function sprecherAusSeite(wikitext: string): SeitenTabelle {
+  let verworfeneTabellen = 0
   for (const a of synchronAbschnitte(wikitext)) {
-    const tabelle = liesSprechertabelle(a.text)
-    if (tabelle.deutscheSpalte) return { ...tabelle, abschnitt: a.ueberschrift }
+    const tabelle = liesSprechertabelle(a.text, true)
+    verworfeneTabellen += tabelle.verworfeneTabellen
+    if (tabelle.deutscheSpalte) return { ...tabelle, verworfeneTabellen, abschnitt: a.ueberschrift }
   }
-  return { deutscheSpalte: false, zeilen: [], abschnitt: null }
+  return { deutscheSpalte: false, zeilen: [], verworfeneTabellen, abschnitt: null }
 }

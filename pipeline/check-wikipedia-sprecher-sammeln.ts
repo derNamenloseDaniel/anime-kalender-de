@@ -31,7 +31,7 @@ const seite = (ueberschrift: string, ebene = 3) => {
 console.log('\nWikipedia-Sprecher: Abschnitt')
 pruefe('Episodenliste mit „Deutsche Erstausstrahlung“ vor und nach dem Abschnitt zählt nicht', JSON.stringify(sprecherAusSeite(seite('Synchronisation')).zeilen) === '[{"rolle":"Held","deutsch":[{"sprecher":"Anna Alt","zusatz":null}]}]', sprecherAusSeite(seite('Synchronisation')))
 pruefe('„Besetzung und Synchronisation“ und „Synchronsprecher“ gelten, Überschrift wird gemeldet', sprecherAusSeite(seite('Besetzung und Synchronisation')).abschnitt === 'Besetzung und Synchronisation' && sprecherAusSeite(seite('Synchronsprecher', 4)).abschnitt === 'Synchronsprecher')
-pruefe('ohne Synchron-Abschnitt keine Tabelle, obwohl die Seite eine deutsche Spalte hat', JSON.stringify(sprecherAusSeite(seite('Musik'))) === '{"deutscheSpalte":false,"zeilen":[],"abschnitt":null}', sprecherAusSeite(seite('Musik')))
+pruefe('ohne Synchron-Abschnitt keine Tabelle, obwohl die Seite eine deutsche Spalte hat', JSON.stringify(sprecherAusSeite(seite('Musik'))) === '{"deutscheSpalte":false,"zeilen":[],"verworfeneTabellen":0,"abschnitt":null}', sprecherAusSeite(seite('Musik')))
 const verschachtelt = `== Synchronisation ==\nText\n=== Hauptrollen ===\n${tabelle('Bea Bor')}\n== Weiteres ==\n${tabelle('Cem Cor')}`
 pruefe('Unterabschnitt gehört dazu, die nächste Überschrift gleicher Ebene beendet', synchronAbschnitte(verschachtelt)[0]?.text.includes('Bea Bor') === true && !synchronAbschnitte(verschachtelt)[0]?.text.includes('Cem Cor'), synchronAbschnitte(verschachtelt))
 const ersterOhne = `=== Synchronisation ===\nnur Text\n=== Synchronsprecher ===\n${tabelle('Dirk Dorn')}`
@@ -85,6 +85,8 @@ pruefe(
 )
 const keinFehler = await sammle(['S'], { seiten: {} }, async () => Promise.reject('nur Text'), heute, async () => undefined)
 pruefe('geworfener Text (kein Error) wird gemeldet', keinFehler.stoerungen.join() === 'S: nur Text', keinFehler.stoerungen)
+const zuBreit = await sammle(['V', 'G'], { seiten: {} }, async (s) => ({ status: 200, text: `=== Synchronisation ===\n{| class="wikitable"\n! Rolle !! Japanisch !! Deutsch\n|-\n| A || x || Anna${s === 'V' ? ' || Zugabe' : ''}\n|}` }), heute, async () => undefined)
+pruefe('verworfene Tabelle (Zeile breiter als der Kopf) wird genannt statt still verschluckt, die andere Seite bleibt', zuBreit.tabellenVerworfen.join('|') === 'V: 1 Tabelle(n) mit deutscher Spalte verworfen (Datenzeile breiter als der Kopf)' && zuBreit.datei.seiten.V?.zeilen.length === 0 && zuBreit.datei.seiten.G?.zeilen.length === 1, zuBreit.tabellenVerworfen)
 
 console.log('\nWikipedia-Sprecher: main in der Wurzel')
 const wurzel = mkdtempSync(join(tmpdir(), 'ak-wikipedia-sprecher-'))

@@ -271,6 +271,13 @@ const ALTER_LESEHINWEIS = /Nicht ganz lesen: Inhalt unten \(Zeile, Abschnitt\), 
 /** Der alte Lesehinweis der großen Wissensdateien (Zeilenverzeichnis im Kopf) passt nach dem Aufteilen nicht mehr: durch den neuen ersetzen. */
 export const lesehinweisNeu = (text, name) => text.replace(ALTER_LESEHINWEIS, () => `Nicht ganz lesen: erst den Einstieg [${name}.md](../${name}.md), dann das Verzeichnis, dann nur den Teil; Suche mit \`grep -rn "<Stichwort>" docs/wissen/${name}/\`.`)
 
+/** Zeilenangaben hinter `<name>.md:` weglassen (`docs/wissen/x.md:123` → `docs/wissen/x.md`). */
+export function zeilenEntfernen(text, name) {
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const spanne = '\\d+(?:[-–]\\d+)?'
+  return text.replace(new RegExp(`((?<![\\w-])(?:(?:\\.\\.?/)*(?:docs/)?(?:wissen/)?)${esc}\\.md):${spanne}(?:,\\s*${spanne})*`, 'g'), '$1')
+}
+
 const ZITAT = /„([^“\n]{3,160})“|"([^"\n]{3,160})"|»([^«\n]{3,160})«|`([^`\n]{3,160})`/g
 
 /**
@@ -435,6 +442,9 @@ export function plane(wurzel, name, { grenze = GRENZE } = {}) {
     // Eine Anweisungs- oder Wissensdatei über 5 KB darf nicht wachsen (tools/md-groesse.mjs --pruefen): längere Teilpfade bleiben dort beim Einstieg.
     if (r.text !== alt && datei.endsWith('.md') && istAnweisung(datei) && Buffer.byteLength(r.text) > Buffer.byteLength(alt) && Buffer.byteLength(r.text) > 5120) {
       uebersprungen.push({ datei, vorher: Buffer.byteLength(alt), nachher: Buffer.byteLength(r.text), anzahl: r.aenderungen.length })
+      // Zeilenbelege auf die alte Datei wären danach tot: dort die Zeile weglassen (der Verweis bleibt auf dem Einstieg, kürzer als vorher).
+      const gekuerzt = zeilenEntfernen(alt, name)
+      if (gekuerzt !== alt) { dateien.set(datei, gekuerzt); uebersprungen[uebersprungen.length - 1].zeilenEntfernt = true }
       continue
     }
     for (const a of r.aenderungen) aenderungen.push({ datei, ...a })
@@ -464,7 +474,7 @@ function main(argv) {
   console.log(`${name}.md: ${p.vorher} Bytes → Einstieg ${p.einstieg} Bytes, ${teile.length} Teile (größter ${gross}), ${p.dateien.size} Dateien betroffen`)
   console.log(`Umschreibungen: ${p.aenderungen.length} (Zeile: ${p.aenderungen.filter((a) => a.art === 'zeile').length}, Abschnitt: ${p.aenderungen.filter((a) => a.art === 'abschnitt').length}); offen: ${p.offen.length}`)
   for (const a of p.aenderungen) console.log(`  ${a.datei}:${a.zeile}: ${a.vorher} → ${a.nachher}`)
-  for (const u of p.uebersprungen) console.log(`  UNVERÄNDERT ${u.datei}: ${u.anzahl} Umschreibungen würden die Datei von ${u.vorher} auf ${u.nachher} Bytes wachsen lassen (Bestand über 5 KB darf nicht wachsen)`)
+  for (const u of p.uebersprungen) console.log(`  ${u.zeilenEntfernt ? 'NUR ZEILEN ENTFERNT' : 'UNVERÄNDERT'} ${u.datei}: ${u.anzahl} Umschreibungen würden die Datei von ${u.vorher} auf ${u.nachher} Bytes wachsen lassen (Bestand über 5 KB darf nicht wachsen)`)
   for (const o of p.offen) console.log(`  OFFEN ${o.datei}:${o.zeile}: ${o.grund} | ${o.kontext}`)
   for (const w of p.warnungen) console.log(`✖ ${w}`)
   if (p.warnungen.length) return 1

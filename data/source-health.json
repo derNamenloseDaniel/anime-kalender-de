@@ -6,10 +6,9 @@
     "lastError": "Kalender leer, Archiv kennt 72 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 267, vostf 124"
   },
   "anime2you": {
-    "lastOk": "2026-12-16T15:02:23.040Z",
-    "lastRun": "2026-12-16T16:05:35.727Z",
-    "lastCount": 0,
-    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
+    "lastOk": "2026-12-16T17:01:59.316Z",
+    "lastRun": "2026-12-16T17:01:59.316Z",
+    "lastCount": 41
   },
   "anisearch": {
     "lastOk": "2026-12-16T06:01:46.924Z",
@@ -120,8 +119,8 @@
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-16T16:05:14.458Z",
-    "lastRun": "2026-12-16T16:05:14.458Z",
+    "lastOk": "2026-12-16T17:01:37.340Z",
+    "lastRun": "2026-12-16T17:01:37.340Z",
     "lastCount": 248
   },
   "cartoons": {
@@ -140,8 +139,8 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-16T16:05:39.467Z",
-    "lastRun": "2026-12-16T16:05:39.467Z",
+    "lastOk": "2026-12-16T17:02:03.772Z",
+    "lastRun": "2026-12-16T17:02:03.772Z",
     "lastCount": 295
   },
   "tv-de": {
@@ -176,8 +175,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-16T16:05:12.088Z",
-    "lastRun": "2026-12-16T16:05:12.088Z",
+    "lastOk": "2026-12-16T17:01:35.623Z",
+    "lastRun": "2026-12-16T17:01:35.623Z",
     "lastCount": 61
   },
   "adn-news": {
@@ -186,8 +185,8 @@
     "lastCount": 59
   },
   "messbelege": {
-    "lastOk": "2026-12-16T16:05:38.565Z",
-    "lastRun": "2026-12-16T16:05:38.565Z",
+    "lastOk": "2026-12-16T17:02:02.430Z",
+    "lastRun": "2026-12-16T17:02:02.430Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

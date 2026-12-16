@@ -2,8 +2,6 @@
 
 Teil 1 von 2 des Skills `farbdesign`; Einstieg: [SKILL.md](SKILL.md).
 
-# Farbdesign — erst Rolle, dann Token, dann rechnen
-
 Das Warum mit Quellen: `docs/wissen/farblehre.md`. Rollen und Kontrasttabelle: `docs/wissen/design-regeln.md` §2, §3, §5. Alle Werte stehen in `web/src/styles.css` (`--ak-*`, dunkel `html.dark`, hell `html:not(.dark)`; Tailwind-Tokens `--color-ak-*` oben in der Datei).
 
 ## 1. Entscheidungsweg für eine neue Farbe

@@ -111,6 +111,14 @@ html:not(.dark) {
 .pn-link { color: var(--ak-akzent-text); font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
 .pn-leer { padding: 32px 0; color: var(--ak-leise); }
 
+/* Kasten „Neuladen für folgende Patches“ (Daniel, 16.12.2026): Einträge, die neuer sind als die Fassung dieses Tabs. Rand in der Farbe des Hinweises „Neue Version“. */
+.pn-neuladen { margin-top: 16px; padding: 4px 16px 8px; border: 2px solid var(--ak-neu-rand); border-radius: 12px; }
+.pn-neuladen-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; }
+.pn-neuladen-kopf h3 { margin: 0; font: 800 14px/20px var(--font-sans); color: var(--ak-text); }
+.pn-neuladen-knopf { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--ak-neu-rand); border-radius: 999px; background: var(--ak-neu); color: var(--ak-auf-neu); font: 700 12px/16px var(--font-sans); cursor: pointer; }
+.pn-neuladen-knopf:hover { text-decoration: underline; }
+.pn-neuladen .pn-tag { padding-top: 8px; }
+
 /* Tagesblöcke blenden gestaffelt ein (höchstens 4) */
 .pn-tag.anim { animation: pn-tag 180ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 @keyframes pn-tag { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

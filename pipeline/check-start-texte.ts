@@ -37,7 +37,8 @@ export function schluessel(text: string): string[] {
 
 const quellen = new Map(dateien(SRC).map((p) => [p, readFileSync(p, 'utf8')] as const))
 const wurzeln = nachgeladeneWurzeln(quellen)
-pruefe('es gibt nachgeladene Wurzeln', wurzeln.length >= 8, wurzeln.length)
+/* 7 seit 16.12.2026: der Patch-Notes-Dialog liegt statisch im Bündel, damit ein alter Tab ihn noch öffnet (PR 6983). */
+pruefe('es gibt nachgeladene Wurzeln', wurzeln.length >= 7, wurzeln.length)
 const ohne = wurzeln.filter((p) => !/import '(\.\.\/)+lib\/i18n-spaet\.ts'|import '\.\/i18n-spaet\.ts'/.test(quellen.get(p) ?? ''))
 pruefe('jede nachgeladene Wurzel importiert i18n-spaet.ts', ohne.length === 0, ohne.map((p) => p.replace(SRC, '')))
 

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { todayIso } from '../../shared/time.ts'
-import { auslieferbarePatchnotes, istTag, pruefeHighlightsJeTag, pruefePatchnotes, type Patchnote } from '../../shared/patchnotes.ts'
+import { auslieferbarePatchnotes, istTag, patchKennung, pruefeHighlightsJeTag, pruefePatchnotes, type Patchnote } from '../../shared/patchnotes.ts'
 import { tageAusGit } from './patchnotes-datum.ts'
 
 /** Ein Eintrag je Datei (`<name>.yaml`), damit parallele PRs keine gemeinsame Datei ändern. */
@@ -72,7 +72,9 @@ export function leseAuslieferbarePatchnotes(ordner = PATCHNOTES_ORDNER): Patchno
     console.error(`\n${zuViele.length} Widerspruch/Widersprüche in ${ordner} — abgebrochen.`)
     process.exit(1)
   }
-  const liste = auslieferbarePatchnotes(mitTag, leseUeberarbeitetBis(ordner))
+  // Kennung erst nach der Prüfung anhängen: `id` ist kein Feld der Quelldatei (FELDER), sondern kommt aus dem Dateinamen.
+  const mitKennung = mitTag.map((e, i) => ({ ...e, id: patchKennung(dateien[i]!.name) }))
+  const liste = auslieferbarePatchnotes(mitKennung, leseUeberarbeitetBis(ordner))
   gelesen.set(ordner, liste)
   return liste
 }

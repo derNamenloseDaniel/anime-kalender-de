@@ -106,6 +106,8 @@ Zwei Bestandswerte verfehlten die Schwelle und wurden am 13.10.2026 korrigiert: 
 | anteil-2 | flaeche-3 | 3 | 7.7 (#ffa726 auf #222733) | 4.5 (#9a5200 auf #e4e1da) |
 | anteil-3 | flaeche-3 | 3 | 5.4 (#ff7043 auf #222733) | 4.5 (#b23c00 auf #e4e1da) |
 | anteil-4 | flaeche-3 | 3 | 4.9 (#ff5a5f auf #222733) | 5.1 (#b3202a auf #e4e1da) |
+| auf-neu | neu | 4.5 | 6.2 (#0d0f14 auf #ff5a36) | 6.2 (#0d0f14 auf #ff5a36) |
+| neu-rand | grund | 3 | 6.2 (#ff5a36 auf #0d0f14) | 5.8 (#a63d00 auf #f5f4f0) |
 | finale | flaeche | 3 | 10.0 (#86d93a auf #151922) | 3.5 (#4a9a12 auf #ffffff) |
 | finale | grund | 3 | 11.0 (#86d93a auf #0d0f14) | 3.2 (#4a9a12 auf #f5f4f0) |
 | favorit-rand | grund | 3 | 11.8 (#f5c542 auf #0d0f14) | 3.3 (#b07d00 auf #f5f4f0) |

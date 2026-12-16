@@ -41,6 +41,8 @@ ist die Aufgabe nicht erledigt — auch wenn der gefragte Teil funktioniert.
 - Daten nach Bedarf nachladen (eigene kleine Dateien statt einer großen), versionierte URLs, Kompression; ein neues Feld kommt in die große Datei nur,
   wenn die Mehrheit es braucht.
 - Keine Bibliothek für eine Handvoll Zeilen; Code-Splitting für selten genutzte Ansichten.
+- **Alter Tab nach Deploy (Daniel, 16.12.2026):** Findet eine alte Fassung ein nachgeladenes Bündel oder eine Datei nicht mehr, wird der betroffene Knopf zum
+  Neuladen-Knopf (Klick → `neuLadenAufWunsch()`, danach die gewünschte Aktion fortsetzen). Nie alte Fassungen oder Daten länger aufbewahren, nie selbst neu laden.
 
 ## Oberfläche und Zugänglichkeit
 - Maße für Tippflächen, Schrift, Kontrast, Zeilenlänge, Zustände und Ruhe stehen in `docs/wissen/design-regeln.md` Abschnitt 13 (Teil 2: Aufbau und Bedienung); hier keine eigenen Zahlen. Dazu `aria`-Namen und Tastaturbedienung.

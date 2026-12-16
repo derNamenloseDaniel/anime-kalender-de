@@ -56,6 +56,8 @@ export function Header({
   return (
     <header ref={kopf} className="sticky top-0 z-30 border-b border-ak-linie bg-ak-grund/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1600px] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 lg:gap-6 lg:px-10">
+        {/* Ab md hängt der Hinweis „Neue Version" direkt am Logo; darunter bleibt der Kopf sein Bezugsrahmen (sonst läge er über den Handy-Reitern). */}
+        <div className="shrink-0 md:relative">
         <a
           href={startHref}
           onClick={(e) => {
@@ -70,6 +72,8 @@ export function Header({
           <LogoZeichen className="size-7 min-[360px]:size-8" />
           <SchriftzugMitSlogan />
         </a>
+        <NeueVersionHinweis />
+        </div>
         <KopfNavigation view={view} aktiv={aktiv} onView={onView} hrefFuer={hrefFuer} />
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           {!kalender && <KopfSuchfeld suche={suche} setSuche={setSuche} className="hidden w-52 lg:block xl:w-72" />}
@@ -87,7 +91,6 @@ export function Header({
         </div>
       )}
       <HandyNavigation aktiv={aktiv} onView={onView} kalender={kalender ? view : 'woche'} />
-      <NeueVersionHinweis />
     </header>
   )
 }

@@ -3,7 +3,8 @@
  *
  * `#/verpasst` erreicht keinen Crawler; Discord zeigte die Startseite samt Release des Tages. Die Seite ist eine Kopie
  * der App mit eigener Vorschau: Text allgemein (die Favoriten liegen nur im Browser), Bild das Markenbild, nie das
- * Tagesbild. Ein Skript setzt vor dem Start der App den Hash, wenn der Aufruf keinen mitbringt.
+ * Tagesbild. Die Seite setzt keinen Hash: Der Pfad nennt den Reiter, die App liest ihn von dort (`parseHash`, 16.12.2026;
+ * vorher setzte ein Skript `#/verpasst`, und die Adresse hieß `/verpasst/#/verpasst`).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -46,10 +47,7 @@ export function ansichtKopf(ansicht: AnsichtMitSeite, site: string, standardKenn
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(titel)}" />
     <meta name="twitter:description" content="${esc(beschreibung)}" />
-    <meta name="twitter:image" content="${esc(bild)}" />
-    <script>
-      if (!location.hash) location.hash = ${JSON.stringify(`#/${ansicht}`)};
-    </script>`
+    <meta name="twitter:image" content="${esc(bild)}" />`
 }
 
 /** Schreibt `dist/<ansicht>/index.html` je Ansicht; `before`/`after` sind die gebaute `index.html` um die Marker. */
@@ -62,7 +60,7 @@ export function schreibeAnsichtSeiten(dist: string, before: string, after: strin
   })
 }
 
-/** Mängel der Seite einer Ansicht: Vorschau unvollständig, Bild fehlt im dist oder ist das Tagesbild, Weiterleitung fehlt. */
+/** Mängel der Seite einer Ansicht: Vorschau unvollständig, Bild fehlt im dist oder ist das Tagesbild, die Seite setzt noch einen Hash. */
 export function ansichtSeiteMaengel(dist: string, site: string, ansicht: AnsichtMitSeite): string[] {
   const datei = resolve(dist, ansicht, 'index.html')
   if (!existsSync(datei)) return [`/${ansicht}/index.html fehlt`]
@@ -80,9 +78,10 @@ export function ansichtSeiteMaengel(dist: string, site: string, ansicht: Ansicht
     bildDatei && existsSync(bildDatei) ? '' : `og:image-Datei (${bild})`,
     /\/og\/tag-/.test(bild) ? 'og:image ist das Tagesbild' : '',
     wert('property', 'og:image:width') === '1200' && wert('property', 'og:image:height') === '630' ? '' : 'Bildmaße 1200×630',
-    html.includes(`if (!location.hash) location.hash = "#/${ansicht}"`) ? '' : `Weiterleitung auf #/${ansicht}`,
   ].filter(Boolean)
-  return fehlend.length ? [`/${ansicht}/ ohne ${fehlend.join(', ')}`] : []
+  /* Der Pfad nennt den Reiter, die App liest ihn von dort (`parseHash`); ein Skript, das noch `#/<ansicht>` setzt, brächte den Reiter doppelt in die Adresse. */
+  const hashSkript = /location\.hash\s*=/.test(html) ? [`/${ansicht}/ setzt einen Hash (der Pfad nennt den Reiter schon)`] : []
+  return [...(fehlend.length ? [`/${ansicht}/ ohne ${fehlend.join(', ')}`] : []), ...hashSkript]
 }
 
 export function ansichtSeitenMaengel(dist: string, site: string): string[] {

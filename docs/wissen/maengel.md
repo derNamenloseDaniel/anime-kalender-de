@@ -5,93 +5,95 @@ Auftrag `maengel-inventur-1611`. Nur gelesen und gemessen, kein Code, keine Date
 **Kurzlage:** Inventur vom 16.11.2026: Die Zahlen in den Abschnitten 1 bis 4 sind Geschichte, der laufende Stand steht im Register `data/maengel.json`; danach folgen jüngere Anlässe, die letzten (Dezember 2026) am Ende. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`.
 
 <!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->
-- 99 Kurzbefund
-- 107 1. Was wird schon gemessen?
-- 181 2./3. Was fehlt? Mängel je Art (gemessen 16.11.2026)
-- 258 4. Zählregeln (Messskript nicht im Repo)
-- 284 Register (Entscheidung 16.11.2026)
-- 314 Erster Abbau-Block (16.11.2026)
-- 318 Neue Art staffel-zuordnung (17.11.2026, Block 2a, Issue 4089)
-- 334 Block 3: „laufend“ ohne Weg (17.11.2026)
-- 340 Überholtes Prime-Nein bei Kanal-Terminen (17.11.2026, PR 4133)
-- 348 Block 6: „laufend“ ohne Termin (17.11.2026)
-- 356 Block 7: titel-de (17.11.2026)
-- 363 Block 8: folgenzahl-widerspruch (17.11.2026)
-- 376 Block 9: synchro-schwach (17.11.2026)
-- 382 Werkzeug für die Anime2You-Belegsuche (18.11.2026)
-- 392 Block 9b: synchro-schwach, mit Netz belegt (17.11.2026)
-- 398 Block 10: Prime-Kanal-Titel ohne zweite Quelle (18.11.2026)
-- 409 Block 11b: aniverse-Kanal-Titel ohne zweite Quelle (18.11.2026)
-- 423 Block 11, Rest: sechs aniverse-Titel nach der Staffelregel (18.11.2026, mit Netz)
-- 430 Block 11: Warnung „Mängel neu“ vom Bestandsbau 18.11.2026 (06:59 UTC)
-- 440 Lösungskarte: Wege zu vollen Daten (21.11.2026)
-- 585 Neue Art bild-fremdsprachig (21.11.2026, Auftrag bild-sprache-2111)
-- 597 Banner aus der Reihe (Rang 3, 22.11.2026)
-- 602 Mängel-Stillstand 22.11.2026 (Auftrag maengel-stillstand-2211)
-- 612 Handweg Studio und Besitzer 22.11.2026 (Auftrag stillstand-studio-weg-2211)
-- 620 Neue Art tv-sichtung-ohne-folge (22.11.2026, Auftrag tv-folge-aus-quelle-2211)
-- 630 tv-sichtung-ohne-folge: ADN-Folgentitel als letzter Rückfall (04.12.2026, PR 5838)
-- 636 tv-sichtung-ohne-folge: die drei offenen Fälle sind datenseitig, kein Code-Auftrag (06.12.2026, Auftrag R7)
-- 645 Messungen schreiben in data/ (22.11.2026, Lehre 216)
-- 649 Übersetzungsprobe und Hand-Stillstand 22.11.2026 (Lehre 219)
-- 654 Wertung: Rest 108 erklärt und geschlossen (22.11.2026, Auftrag wertung-rest-2211)
-- 666 wertung: die letzten 2 offenen sind Ankündigungen (23.11.2026)
-- 670 wertung: zwei offene Transformers-Titel ohne AniList-Anime-Eintrag (07.12.2026)
-- 674 Genre: Rest 41 erklärt (23.11.2026, Auftrag „Vorrat genre AniList“)
-- 682 folgentitel: warum TMDB keine deutschen Titel liefert (23.11.2026, Auftrag „Vorrat folgentitel TMDB“)
-- 699 Stillstand-Auftrag 23.11.2026 (termin-geschaetzt-ohne-weg, weg-ohne-adresse)
-- 705 weg-ohne-adresse, Suche 23.11.2026 (5 Titel, keine Adresse belegbar)
-- 718 bild-fremdsprachig: Ursachen der offenen Titel (24.11.2026, Vorrat TMDB)
-- 740 Mängel-Reste lokal nachgeprüft (25.11.2026, Auftrag maengel-reste-2511)
-- 750 Mängel-Abbau kein-weg, 25.11.2026 (maengel-cartoons-2511)
-- 758 bild-fremdsprachig: Banner aus der Reihe statt AniList (26.11.2026, Auftrag maengel-bild-fremdsprachig)
-- 762 FSK ohne Angabe, Zuständigkeit auto:justwatch: warum der Automatikweg nicht trägt (26.11.2026, fix/fsk-abdeck…
-- 779 Stillstand 26.11.2026: Titel ohne TMDB-Serie (Auftrag maengel-stillstand-2611)
-- 783 W3-Titel: handlung-de und titel-de (26.11.2026)
-- 791 kein-weg aus dem aniSearch-Artikelbestand (27.11.2026, Auftrag weg-handrecherche-w3)
-- 798 sprecher: Wikipedia-Handliste auf 87 Ziele (26.11.2026, Auftrag maengel-sprecher-wikipedia)
-- 809 folgentitel, auto:tmdb: warum 283 offen bleiben (26.11.2026, Auftrag maengel-folgentitel)
-- 831 Einzeltitel 204389 „A Wild Last Boss Appeared! Staffel 2“ (27.11.2026, Cloud ohne Prime/JustWatch/TMDB)
-- 838 Serienbild gehört nur dem Titel, den die TMDB-Serie ganz umfasst (27.11.2026)
-- 852 bild-fremdsprachig: TMDB-Staffelplakat statt Serienbild, PoC nicht messbar (28.11.2026, Auftrag maengel-staff…
-- 866 bild-fremdsprachig: Stand 28.11.2026 (Gruppen A bis E, Auftrag tmdb-hand-gruppe-e)
-- 880 Stillstand-Warnung 29.11.2026 (Lauf 46250701523, 13 Fälle, Auftrag maengel-stillstand)
-- 894 Stillstand-Auftrag 29.11.2026 (Nachtrag): weg-ohne-adresse Ausnahme adresse-erst-zum-start
-- 900 Mängel-Reste 966 und 10004750 (29.11.2026, Nachtrag zum Stillstand-Auftrag)
-- 907 Mängel-Abbau kein-weg, 29.11.2026 (Auftrag maengel-kein-weg-besitzer)
-- 930 Mängel-Abbau kein-weg, 29.11.2026, Lauf 2: 60 Titel ohne Erstausgabejahr (Auftrag maengel-kein-weg-besitzer)
-- 954 Zuordnungsbefunde kein-weg Lauf 2, 29.11.2026 (Auftrag kein-weg-zuordnung-fix)
-- 960 Mängel-Abbau kein-weg, 29.11.2026, Lauf 3: Erstausgabe bis 2020 mit Seitenabruf (Auftrag kein-weg-lauf3)
-- 993 Mängel-Abbau kein-weg, 29.11.2026, Lauf 4: die 103 Reste aus Lauf 3 (Auftrag kein-weg-lauf4, setzt auf PR 539…
-- 1010 bild-fremdsprachig: Staffel-0-Plakate mit alter Wahl (29.11.2026, Auftrag bild-fremdsprachig)
-- 1018 bild-fremdsprachig: Ursachen nach TMDB-Befund, nichts per Abruf schließbar (01.12.2026, Auftrag bild-sprache-…
-- 1032 kein-weg-Rest: Beyblade, Strike Witches (29.11.2026, Auftrag kein-weg-rest)
-- 1039 folgentitel, auto:tmdb: 273 offen nach Ursache, TMDB schließt nur zwei (01.12.2026, Auftrag folgentitel-tmdb-…
-- 1061 sprecher (auto:anisearch): Nebenrollen ohne Figurenkopf wurden nie gelesen (01.12.2026, Auftrag sprecher-stil…
-- 1067 titel-de: Nachlauf der sechs offenen Fälle (03.12.2026, Zweig korrektur/titel-de-belege-0412)
-- 1073 Mängel-Abbau kein-weg, 04.12.2026, Lauf 5: die ersten 20 der Liste (Auftrag Q7j, Zweig korrektur/maengel-kein…
-- 1085 folgenzahl-widerspruch: ein Film zählt nur mit Listeneintrag (05.12.2026, Auflage Prüfer zu PR 6086)
-- 1090 seit ist für ältere Mängel kein echtes Alter (05.12.2026)
-- 1095 Mängel-Abbau kein-weg, 08.12.2026, Lauf 6: dieselben 16 Titel wie Lauf 5 (Auftrag maengel-kein-weg-0812)
-- 1103 Mängel-Abbau kein-weg, 10.12.2026, Lauf 7: die nächsten 12 der Liste (Auftrag kein-weg-titel-2-1112)
-- 1118 handlung-de: 11 eigene Texte, nach Prüfung von 24 (10./11.12.2026, Auftrag handlung-de-1112)
-- 1128 synchro-schwach und sprachurteil-offen, 10.12.2026: Cloud-Lauf ohne Seitenabruf (Auftrag synchro-belege-1112)
-- 1140 Mängel-Abbau kein-weg, 10.12.2026, Lauf 7: acht Titel aus dem Zeitplan-Auftrag (Auftrag kein-weg-titel-1112, …
-- 1149 Mängel-Abbau kein-weg, 11.12.2026, Lauf 8: dieselben acht Titel mit Netz (Auftrag n140, PR 6494)
-- 1163 bild-fremdsprachig: deutsches Cover für die ersten 20, kein Titel belegbar (10.12.2026, Auftrag bild-de-1112)
-- 1172 tv-sichtung-ohne-folge und wertung: Lückenschluss für Eyeshield 21, Rest datenseitig (12.12.2026, Auftrag N-1…
-- 1181 tv-sichtung-ohne-folge: Beyblade X am Listenende, keine Nummer ohne Quelle (13.12.2026, Auftrag N-315)
-- 1190 synchro-schwach, 12.12.2026 (N-223): zwölf Titel geprüft, drei belegt
-- 1200 folgenzahl-widerspruch: Ursache je offenem Titel (12.12.2026, N-220)
-- 1217 Mängel Stillstand 13.12.2026 (Auftrag N-318: welche Arten, warum, wer)
-- 1236 Hand-Mängel adresse-mehrfach, termin-trotz-nein, staffel-zuordnung (13.12.2026, N-359)
-- 1245 Wege für geschätzte Termine 14.12.2026 (N-382, termin-geschaetzt-ohne-weg)
-- 1249 handlung-de: sechs eigene Handlungstexte (14.12.2026, N-388)
-- 1255 synchro-schwach, 14.12.2026 (N-391): 54 offene geprüft, einer belegt
-- 1263 Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: dieselben acht Titel, Suchweg ohne Beleg (Auftrag N-397)
-- 1274 Mängel-Abbau kein-weg, 15.12.2026, Lauf 9b (N-399, PR 6961): acht Titel
-- 1290 16.12.2026: folgenzahl-widerspruch, Film in der Folgenliste (Handliste)
-- 1294 kein-weg, 15.12.2026, Lauf 9c (N-398, PR 6963): acht Titel, kein Weg belegbar herzustellen
+- 101 Kurzbefund
+- 109 1. Was wird schon gemessen?
+- 183 2./3. Was fehlt? Mängel je Art (gemessen 16.11.2026)
+- 260 4. Zählregeln (Messskript nicht im Repo)
+- 286 Register (Entscheidung 16.11.2026)
+- 316 Erster Abbau-Block (16.11.2026)
+- 320 Neue Art staffel-zuordnung (17.11.2026, Block 2a, Issue 4089)
+- 336 Block 3: „laufend“ ohne Weg (17.11.2026)
+- 342 Überholtes Prime-Nein bei Kanal-Terminen (17.11.2026, PR 4133)
+- 350 Block 6: „laufend“ ohne Termin (17.11.2026)
+- 358 Block 7: titel-de (17.11.2026)
+- 365 Block 8: folgenzahl-widerspruch (17.11.2026)
+- 378 Block 9: synchro-schwach (17.11.2026)
+- 384 Werkzeug für die Anime2You-Belegsuche (18.11.2026)
+- 394 Block 9b: synchro-schwach, mit Netz belegt (17.11.2026)
+- 400 Block 10: Prime-Kanal-Titel ohne zweite Quelle (18.11.2026)
+- 411 Block 11b: aniverse-Kanal-Titel ohne zweite Quelle (18.11.2026)
+- 425 Block 11, Rest: sechs aniverse-Titel nach der Staffelregel (18.11.2026, mit Netz)
+- 432 Block 11: Warnung „Mängel neu“ vom Bestandsbau 18.11.2026 (06:59 UTC)
+- 442 Lösungskarte: Wege zu vollen Daten (21.11.2026)
+- 587 Neue Art bild-fremdsprachig (21.11.2026, Auftrag bild-sprache-2111)
+- 599 Banner aus der Reihe (Rang 3, 22.11.2026)
+- 604 Mängel-Stillstand 22.11.2026 (Auftrag maengel-stillstand-2211)
+- 614 Handweg Studio und Besitzer 22.11.2026 (Auftrag stillstand-studio-weg-2211)
+- 622 Neue Art tv-sichtung-ohne-folge (22.11.2026, Auftrag tv-folge-aus-quelle-2211)
+- 632 tv-sichtung-ohne-folge: ADN-Folgentitel als letzter Rückfall (04.12.2026, PR 5838)
+- 638 tv-sichtung-ohne-folge: die drei offenen Fälle sind datenseitig, kein Code-Auftrag (06.12.2026, Auftrag R7)
+- 647 Messungen schreiben in data/ (22.11.2026, Lehre 216)
+- 651 Übersetzungsprobe und Hand-Stillstand 22.11.2026 (Lehre 219)
+- 656 Wertung: Rest 108 erklärt und geschlossen (22.11.2026, Auftrag wertung-rest-2211)
+- 668 wertung: die letzten 2 offenen sind Ankündigungen (23.11.2026)
+- 672 wertung: zwei offene Transformers-Titel ohne AniList-Anime-Eintrag (07.12.2026)
+- 676 Genre: Rest 41 erklärt (23.11.2026, Auftrag „Vorrat genre AniList“)
+- 684 folgentitel: warum TMDB keine deutschen Titel liefert (23.11.2026, Auftrag „Vorrat folgentitel TMDB“)
+- 701 Stillstand-Auftrag 23.11.2026 (termin-geschaetzt-ohne-weg, weg-ohne-adresse)
+- 707 weg-ohne-adresse, Suche 23.11.2026 (5 Titel, keine Adresse belegbar)
+- 720 bild-fremdsprachig: Ursachen der offenen Titel (24.11.2026, Vorrat TMDB)
+- 742 Mängel-Reste lokal nachgeprüft (25.11.2026, Auftrag maengel-reste-2511)
+- 752 Mängel-Abbau kein-weg, 25.11.2026 (maengel-cartoons-2511)
+- 760 bild-fremdsprachig: Banner aus der Reihe statt AniList (26.11.2026, Auftrag maengel-bild-fremdsprachig)
+- 764 FSK ohne Angabe, Zuständigkeit auto:justwatch: warum der Automatikweg nicht trägt (26.11.2026, fix/fsk-abdeck…
+- 781 Stillstand 26.11.2026: Titel ohne TMDB-Serie (Auftrag maengel-stillstand-2611)
+- 785 W3-Titel: handlung-de und titel-de (26.11.2026)
+- 793 kein-weg aus dem aniSearch-Artikelbestand (27.11.2026, Auftrag weg-handrecherche-w3)
+- 800 sprecher: Wikipedia-Handliste auf 87 Ziele (26.11.2026, Auftrag maengel-sprecher-wikipedia)
+- 811 folgentitel, auto:tmdb: warum 283 offen bleiben (26.11.2026, Auftrag maengel-folgentitel)
+- 833 Einzeltitel 204389 „A Wild Last Boss Appeared! Staffel 2“ (27.11.2026, Cloud ohne Prime/JustWatch/TMDB)
+- 840 Serienbild gehört nur dem Titel, den die TMDB-Serie ganz umfasst (27.11.2026)
+- 854 bild-fremdsprachig: TMDB-Staffelplakat statt Serienbild, PoC nicht messbar (28.11.2026, Auftrag maengel-staff…
+- 868 bild-fremdsprachig: Stand 28.11.2026 (Gruppen A bis E, Auftrag tmdb-hand-gruppe-e)
+- 882 Stillstand-Warnung 29.11.2026 (Lauf 46250701523, 13 Fälle, Auftrag maengel-stillstand)
+- 896 Stillstand-Auftrag 29.11.2026 (Nachtrag): weg-ohne-adresse Ausnahme adresse-erst-zum-start
+- 902 Mängel-Reste 966 und 10004750 (29.11.2026, Nachtrag zum Stillstand-Auftrag)
+- 909 Mängel-Abbau kein-weg, 29.11.2026 (Auftrag maengel-kein-weg-besitzer)
+- 932 Mängel-Abbau kein-weg, 29.11.2026, Lauf 2: 60 Titel ohne Erstausgabejahr (Auftrag maengel-kein-weg-besitzer)
+- 956 Zuordnungsbefunde kein-weg Lauf 2, 29.11.2026 (Auftrag kein-weg-zuordnung-fix)
+- 962 Mängel-Abbau kein-weg, 29.11.2026, Lauf 3: Erstausgabe bis 2020 mit Seitenabruf (Auftrag kein-weg-lauf3)
+- 995 Mängel-Abbau kein-weg, 29.11.2026, Lauf 4: die 103 Reste aus Lauf 3 (Auftrag kein-weg-lauf4, setzt auf PR 539…
+- 1012 bild-fremdsprachig: Staffel-0-Plakate mit alter Wahl (29.11.2026, Auftrag bild-fremdsprachig)
+- 1020 bild-fremdsprachig: Ursachen nach TMDB-Befund, nichts per Abruf schließbar (01.12.2026, Auftrag bild-sprache-…
+- 1034 kein-weg-Rest: Beyblade, Strike Witches (29.11.2026, Auftrag kein-weg-rest)
+- 1041 folgentitel, auto:tmdb: 273 offen nach Ursache, TMDB schließt nur zwei (01.12.2026, Auftrag folgentitel-tmdb-…
+- 1063 sprecher (auto:anisearch): Nebenrollen ohne Figurenkopf wurden nie gelesen (01.12.2026, Auftrag sprecher-stil…
+- 1069 titel-de: Nachlauf der sechs offenen Fälle (03.12.2026, Zweig korrektur/titel-de-belege-0412)
+- 1075 Mängel-Abbau kein-weg, 04.12.2026, Lauf 5: die ersten 20 der Liste (Auftrag Q7j, Zweig korrektur/maengel-kein…
+- 1087 folgenzahl-widerspruch: ein Film zählt nur mit Listeneintrag (05.12.2026, Auflage Prüfer zu PR 6086)
+- 1092 seit ist für ältere Mängel kein echtes Alter (05.12.2026)
+- 1097 Mängel-Abbau kein-weg, 08.12.2026, Lauf 6: dieselben 16 Titel wie Lauf 5 (Auftrag maengel-kein-weg-0812)
+- 1105 Mängel-Abbau kein-weg, 10.12.2026, Lauf 7: die nächsten 12 der Liste (Auftrag kein-weg-titel-2-1112)
+- 1120 handlung-de: 11 eigene Texte, nach Prüfung von 24 (10./11.12.2026, Auftrag handlung-de-1112)
+- 1130 synchro-schwach und sprachurteil-offen, 10.12.2026: Cloud-Lauf ohne Seitenabruf (Auftrag synchro-belege-1112)
+- 1142 Mängel-Abbau kein-weg, 10.12.2026, Lauf 7: acht Titel aus dem Zeitplan-Auftrag (Auftrag kein-weg-titel-1112, …
+- 1151 Mängel-Abbau kein-weg, 11.12.2026, Lauf 8: dieselben acht Titel mit Netz (Auftrag n140, PR 6494)
+- 1165 bild-fremdsprachig: deutsches Cover für die ersten 20, kein Titel belegbar (10.12.2026, Auftrag bild-de-1112)
+- 1174 tv-sichtung-ohne-folge und wertung: Lückenschluss für Eyeshield 21, Rest datenseitig (12.12.2026, Auftrag N-1…
+- 1183 tv-sichtung-ohne-folge: Beyblade X am Listenende, keine Nummer ohne Quelle (13.12.2026, Auftrag N-315)
+- 1192 synchro-schwach, 12.12.2026 (N-223): zwölf Titel geprüft, drei belegt
+- 1202 folgenzahl-widerspruch: Ursache je offenem Titel (12.12.2026, N-220)
+- 1219 Mängel Stillstand 13.12.2026 (Auftrag N-318: welche Arten, warum, wer)
+- 1238 Hand-Mängel adresse-mehrfach, termin-trotz-nein, staffel-zuordnung (13.12.2026, N-359)
+- 1247 Wege für geschätzte Termine 14.12.2026 (N-382, termin-geschaetzt-ohne-weg)
+- 1251 handlung-de: sechs eigene Handlungstexte (14.12.2026, N-388)
+- 1257 synchro-schwach, 14.12.2026 (N-391): 54 offene geprüft, einer belegt
+- 1265 handlung-de: drei weitere eigene Handlungstexte (15.12.2026, N-405)
+- 1270 Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: dieselben acht Titel, Suchweg ohne Beleg (Auftrag N-397)
+- 1281 Mängel-Abbau kein-weg, 15.12.2026, Lauf 9b (N-399, PR 6961): acht Titel
+- 1297 16.12.2026: folgenzahl-widerspruch, Film in der Folgenliste (Handliste)
+- 1301 handlung-de: drei eigene Handlungstexte (16.12.2026, N-409)
+- 1305 kein-weg, 15.12.2026, Lauf 9c (N-398, PR 6963): acht Titel, kein Weg belegbar herzustellen
 <!-- inhalt-ende -->
 
 Stand 11.12.2026: Alle Zahlen in den Abschnitten 1 bis 4 sind der Stand vom 16.11.2026 und bleiben Geschichte. Der laufende Stand steht im Register `data/maengel.json` (Stand 10.12.2026: 28 Arten, 1.971 offene Mängel; Messbefehl `node tools/maengel.mjs`, Summe über `zaehler.*.offen`, gleich der Zahl der Zeilen mit `status` `offen`). Die Bestandsprüfungen führen `tools/check-bestand-liste.txt` mit 129 und `tools/check-logic-liste.txt` mit 1.089 Einträgen (Messbefehl `grep -cvE '^\s*(#|$)' <Datei>`); die 98 Prüfungen, 15 Skripte und die 737 Zeilen unten gelten nur für den 16.11.2026.
@@ -1260,6 +1262,11 @@ Zählbasis: `data/maengel.json` an `origin/zug` (8226d6e76f), Art `synchro-schwa
 - **Kein Beleg, nichts eingetragen (Grund):** 10693 Appleseed XIII: Ouranos (de.wikipedia: deutsche Fassung bei EuroSync, Universum Anime „ab Juni 2012“ und „2014 erschienen auch die Filme“; ein Tag der Filmausgabe steht nur im gespeicherten aniSearch-Bestand, den ich nicht abrufen darf; die Fassung könnte schon 2012 erschienen sein). 148969 Kubo (Box am 10.12.2026 laut Anime2You nur angekündigt, nach dem Tag keine Quelle zum Erscheinen, Websuche 14.12. ohne Treffer). 130003 Bocchi (Disc Vol. 1 20.11.2026 nur angekündigt, Websuche ohne deutschen Beleg). 13709 Afro Samurai Resurrection (de.wikipedia führt deutsche Sprecher, aber kein Erscheinungstag; die Steelbox mit deutscher Fassung ist für 18.12.2026 angekündigt). 3087 Cencoroll (Anime2You-Review 30.11.2021 belegt die deutsche Fassung nur für „Cencoroll Connect“, das den Kurzfilm enthält; ob die Einzelausgabe von 2016 deutsch vertont ist, steht dort nicht). 15729 Aesthetica Bonus OVAs (aniverse-Meldung 29.07.2026 nennt die Serie, nicht die Bonus-OVAs). 196840 (polyband-Disc 30.10.2026 laut Anime2You-Neuheitenliste ohne Sprachangabe). 179950, 195153, 197824, 202390 (KSM-Ankündigungen für 2027), 171019, 143103, 176276, 13535, 20801, 9032, 177686, 179965 (Disc oder Start in der Zukunft). Alle übrigen: weder Anime2You noch de.wikipedia noch gespeicherte Abrufe nennen eine deutsche Fassung.
 - **Nicht abgerufen:** aniSearch, Synchronkartei, amazon.de, fsk.de, aniverse.de. JustWatch zählte nicht als Tonbeleg.
 
+## `handlung-de`: drei weitere eigene Handlungstexte (15.12.2026, N-405)
+
+Vorher 19 offen (`node tools/maengel.mjs`, 15.12.2026), nachher 16 nach der Regel in `pipeline/lib/maengel-regeln.ts` (Zeile ohne `synopse.de`), ohne vollen Bau gezählt. Weg `hand:handlung-eigen`: drei Einträge in `data/handlung-eigen.yaml` (Abschnitt „Runde 15.12.2026“), je AniList (API, gelesen) plus eine Wikipedia-Sprache (raw, gelesen): 21271 (EN, Begleitfilm und Klefki-Ankündigung), 99643 (JA, Lied, Abspann und Single), 170535 (EN, Studio und Veröffentlichung auf YouTube). Eigene Formulierung; `handlung-ueberschneidung.mjs` grün für 21271 und 170535, bei 99643 ruft das Werkzeug die JA-Seite wegen seiner robots-Liste nicht ab (nur AniList verglichen, grün). Gegen alle übrigen eigenen Texte und die Ein-Satz-Handlungen im Repo gemessen: längste gemeinsame Wortfolge 4 Wörter (Grenze 5).
+- **Offen gelassen, je mit Grund:** 16678, 21270 (Pokémon-Kurzfilme: AniList ein Satz, die Wikipedia-Seiten der Begleitfilme erwähnen sie nicht), 167418 (Werbefilm, AniList ein Satz, Wikipedia ohne Eintrag), 18325 (AniList ein Satz, die koreanische Wikipedia führt nur eine Waffe gleichen Namens), 145564 (AniList ohne Beschreibung, keine Wikipedia-Seite unter dem geprüften Namen). Wikipedia-Suche und `api.php` sind per robots.txt gesperrt, gesucht wurde über feste Seitennamen.
+
 ## Mängel-Abbau kein-weg, 15.12.2026, Lauf 9: dieselben acht Titel, Suchweg ohne Beleg (Auftrag N-397)
 
 Titel: 13709 AFRO SAMURAI Movie, 4073 Angriff der Dino Monster, 10020252 und 10020253 Bakugan: Evolutions, 130253 Beyblade Burst QuadDrive, 116786 Beyblade Burst Surge, 2913 Buschbabies, 2827 Calimero. Zählbasis `node tools/maengel.mjs --top 60` an `origin/zug`, 15.12.2026: alle acht tragen `kein-weg`, sieben dazu `erstausgabe-ohne-weg` (13709 nicht); Gesamt `kein-weg` 185 offen, `erstausgabe-ohne-weg` 161 offen. **Wege eingetragen: 0**, keine Datei unter `data/` geändert; Zahlen nachher gleich (185 und 161). Dies ist die Prüfliste dieser Titel; die Abschnitte vom 10.12. (Lauf 7) und 11.12.2026 (Lauf 8) gelten weiter.
@@ -1290,6 +1297,10 @@ Titel: 195153 Dusk Beyond the End of the World, 3005 Eigi: Shadow Skill, 10947 T
 ## 16.12.2026: folgenzahl-widerspruch, Film in der Folgenliste (Handliste)
 
 `data/folgenzahl-film-in-liste.json` (Kennung → Beleg, von Hand gepflegt, Regel `filmInListe` in `pipeline/lib/maengel-regeln.ts`) erklärt den Widerspruch mit dem Grund `film-in-liste`, wenn die Folgenliste genau einen Eintrag länger ist als `episodes` und kein Termin mehr Folgen nennt. Erster Fall 132340 (Little Twins): Folge 7 der aniSearch-Liste 4168 trägt den Namenszusatz des Films 4169 (Typ Film, 1992; `data/anisearch-eintraege.json`). Die übrigen sieben offenen Fälle (508, 99470, 109002, 132232, 135255, 148149, 154147) bleiben offen: dort fehlen Bestandsteile, kein Listeneintrag ist als Film belegt.
+
+## `handlung-de`: drei eigene Handlungstexte (16.12.2026, N-409)
+
+Vorher 19 offen (`node tools/maengel.mjs`, 15.12.2026), nachher 16 nach der Regel in `pipeline/lib/maengel-regeln.ts` (Zeile ohne `synopse.de`), ohne vollen Bau gezählt. Weg `hand:handlung-eigen`: drei Einträge in `data/handlung-eigen.yaml` (Abschnitt „Runde 16.12.2026“): 10014545 (Wikipedia EN, Apple-TV-Filmseite), 10018944 (Wikipedia KO, Apple-TV-Serienseite), 10017352 (Wikipedia EN, Apple-TV-Serienseite). Die Titel stehen nicht auf AniList; als zweite Quellfamilie dient die Beschreibung der Apple-TV-Seite (HTML gelesen, robots.txt erlaubt Titelseiten), TMDB und andere Hosts sind aus der Sitzung nicht erreichbar oder gesperrt. Alle Texte eigene Formulierung; `handlung-ueberschneidung.mjs` je Eintrag grün (Wikipedia KO wegen robots.txt-Liste des Werkzeugs nicht verglichen, von Hand gelesen) und gegen alle vorhandenen Texte im Repo gemessen: längste gleiche Wortfolge höchstens 4 Wörter.
 
 ## `kein-weg`, 15.12.2026, Lauf 9c (N-398, PR 6963): acht Titel, kein Weg belegbar herzustellen
 

@@ -70,9 +70,6 @@ function pruefeAnsichtKopf(): void {
     '    <meta name="twitter:title" content="Verpasst? – Anime-Kalender DE" />',
     '    <meta name="twitter:description" content="Neue Folgen deiner Favoriten, die du noch nicht gesehen hast." />',
     '    <meta name="twitter:image" content="https://x.test/og/default.jpg?v=k7" />',
-    '    <script>',
-    '      if (!location.hash) location.hash = "#/verpasst";',
-    '    </script>',
   ].join('\n')
   gleich('ansichtKopf: der ganze Kopf Zeile für Zeile', kopf, soll)
   // Die Bildadresse trägt die Kennung und wird maskiert (& im Attribut), die Seite folgt der Site.
@@ -94,7 +91,6 @@ const GUTE_SEITE = [
   '<meta property="og:image:width" content="1200" />',
   '<meta property="og:image:height" content="630" />',
   '<meta name="twitter:card" content="summary_large_image" />',
-  '<script>if (!location.hash) location.hash = "#/verpasst";</script>',
   '</head></html>',
 ].join('\n')
 
@@ -162,9 +158,14 @@ function pruefeSeiteMaengel(): void {
     ['/verpasst/ ohne Bildmaße 1200×630'],
   )
   gleich(
-    'Maengel: Weiterleitung auf den Hash fehlt',
-    mit('<script>if (!location.hash) location.hash = "#/verpasst";</script>', ''),
-    ['/verpasst/ ohne Weiterleitung auf #/verpasst'],
+    'Maengel: ein Hash-Skript doppelt den Reiter in die Adresse',
+    mit('</head></html>', '<script>if (!location.hash) location.hash = "#/verpasst";</script></head></html>'),
+    ['/verpasst/ setzt einen Hash (der Pfad nennt den Reiter schon)'],
+  )
+  gleich(
+    'Maengel: auch andere Schreibweise des Hash-Skripts (Leerzeichen, window.)',
+    mit('</head></html>', '<script>window.location.hash  = "#/woche"</script></head></html>'),
+    ['/verpasst/ setzt einen Hash (der Pfad nennt den Reiter schon)'],
   )
   schreibe(seite, GUTE_SEITE.replace('<link rel="canonical" href="https://x.test/verpasst/" />', '').replace('content="summary_large_image"', 'content="summary"'))
   gleich('Maengel: mehrere Mängel in einer Zeile, in der Reihenfolge der Prüfung', ansichtSeiteMaengel(dist, SITE, 'verpasst'), ['/verpasst/ ohne canonical, twitter:card'])

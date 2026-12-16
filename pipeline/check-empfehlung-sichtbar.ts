@@ -104,6 +104,8 @@ pruefe('Datenbank-Bereich hat keinen Knopf, der nach entdecken führt', !fuehrtN
 const { parseHash, hashAufraeumen } = await import('../web/src/lib/router.ts')
 pruefe('#/entdecken öffnet die Ansicht', parseHash('#/entdecken').view === 'entdecken')
 pruefe('#/verpasst öffnet die Ansicht', parseHash('#/verpasst').view === 'verpasst')
+pruefe('/verpasst/ ohne Raute öffnet die Ansicht (der Pfad nennt den Reiter)', parseHash('', '/verpasst/', '').view === 'verpasst' && parseHash('#?d=2026-12-01', '/verpasst/', '').view === 'verpasst')
+pruefe('… die Startseite ohne Raute bleibt die Woche', parseHash('', '/', '').view === 'woche')
 pruefe('alter geteilter Link #/empfehlung führt dorthin', parseHash('#/empfehlung').view === 'entdecken')
 const ersetzt: string[] = []
 hashAufraeumen(parseHash('#/empfehlung'), {

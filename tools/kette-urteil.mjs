@@ -17,15 +17,18 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { torLauf } from './zug-tor.mjs'
 
-/** Job-Schlüssel in pr-pruefung.yml: Umfangsjob (liefert `nur_mod`) und Mod-Schnellweg (läuft nur bei `nur_mod == '1'`). */
+/** Job-Schlüssel in pr-pruefung.yml: Umfangsjob (liefert `nur_mod`, `nur_doku`), Mod-Schnellweg (nur bei `nur_mod == '1'`) und Doku-Schnellweg (nur bei `nur_doku == '1'`, 16.12.2026). */
 export const SCOPE_JOB = 'scope'
 export const SCHNELLWEG_JOB = 'modschnell'
+export const DOKU_JOB = 'dokuschnell'
 /** Matrix-Job `PR-Aussehen – …`: entfällt ohne Oberflächen-Änderung (`scope.outputs.aussehen == '0'`, tools/pr-aussehen-betroffen.mjs, 27.11.2026). */
 export const AUSSEHEN_JOB = 'aussehen'
 
 /**
  * Mod-Schnellweg (20.11.2026): Bei `scope.outputs.nur_mod == '1'` zählt `skipped` für jeden Job außer Umfangsjob und Schnellweg als bestanden,
  * der Schnellweg muss `success` sein; sonst darf nur der Schnellweg übersprungen sein. Fehlt `nur_mod` oder ist es nicht genau '1', gilt die volle Kette.
+ * Doku-Schnellweg (16.12.2026): ebenso bei `scope.outputs.nur_doku == '1'` mit dem Job `dokuschnell` (dann sind auch `modschnell` und alle Teiljobs übersprungen).
+ * Sind `nur_mod` und `nur_doku` beide '1', widerspricht sich der Umfangsjob (die Dateimengen schließen sich aus): rot.
  * Aussehen-Jobs (27.11.2026): Nur bei genau `scope.outputs.aussehen == '0'` zählt auch `skipped` des Jobs `aussehen` als bestanden; fehlt die Ausgabe, gilt die volle Kette.
  * Abgebrochen: alle zählenden Jobs außer dem Umfangsjob `cancelled` (der Umfangsjob selbst darf vorher fertig geworden sein).
  * @param {Record<string, {result: string, outputs?: Record<string, string>}>} needs @returns {'gruen'|'abgebrochen'|'rot'}
@@ -34,10 +37,13 @@ export function kettenUrteil(needs) {
   const eintraege = Object.entries(needs ?? {})
   if (eintraege.length === 0) return 'rot'
   const nurMod = needs[SCOPE_JOB]?.outputs?.nur_mod === '1'
+  const nurDoku = needs[SCOPE_JOB]?.outputs?.nur_doku === '1'
+  if (nurMod && nurDoku) return 'rot'
+  const schnell = nurMod ? SCHNELLWEG_JOB : nurDoku ? DOKU_JOB : null
   const ohneAussehen = needs[SCOPE_JOB]?.outputs?.aussehen === '0'
-  const darfUebersprungenSein = (id) => (nurMod ? id !== SCOPE_JOB && id !== SCHNELLWEG_JOB : id === SCHNELLWEG_JOB || (ohneAussehen && id === AUSSEHEN_JOB))
+  const darfUebersprungenSein = (id) => (schnell ? id !== SCOPE_JOB && id !== schnell : id === SCHNELLWEG_JOB || id === DOKU_JOB || (ohneAussehen && id === AUSSEHEN_JOB))
   const zaehlend = eintraege.filter(([id, n]) => !(n?.result === 'skipped' && darfUebersprungenSein(id)))
-  const schnellOk = !nurMod || needs[SCHNELLWEG_JOB]?.result === 'success' // fehlt der Schnellweg in needs, wurde nichts geprüft
+  const schnellOk = !schnell || needs[schnell]?.result === 'success' // fehlt der Schnellweg in needs, wurde nichts geprüft
   if (schnellOk && zaehlend.every(([, n]) => n?.result === 'success')) return 'gruen'
   const rest = zaehlend.filter(([id]) => id !== SCOPE_JOB)
   const scopeOk = [undefined, 'success', 'cancelled'].includes(needs[SCOPE_JOB]?.result)

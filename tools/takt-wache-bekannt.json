@@ -1,17 +1,5 @@
 [
   {
-    "datei": "extension/melder.js",
-    "art": "setInterval",
-    "aufruf": "setInterval(pfadPruefen, 1000)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  },
-  {
-    "datei": "extension/melder.js",
-    "art": "setInterval",
-    "aufruf": "setInterval(() => {",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  },
-  {
     "datei": "extension/netflix-profilwahl.js",
     "art": "setInterval",
     "aufruf": "setInterval(() => {",

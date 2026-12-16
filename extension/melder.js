@@ -5058,6 +5058,7 @@ function pfadPruefen() {
   durchlaufKnopfZeigen()
 }
 window.addEventListener('popstate', pfadPruefen)
+// takt-ok: 1 s, steigt bei unverändertem Pfad nach titelBindung.pruefen (0,01 ms/s) aus; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`): pfadPruefen < 0,01 ms/s
 setInterval(pfadPruefen, 1000)
 
 /**
@@ -5076,6 +5077,7 @@ setInterval(pfadPruefen, 1000)
  * Pfad sofort aus, und genau dort steht der Fall — dieselbe Seite, nur die
  * Prüfliste kommt Sekunden später aus dem Speicher.
  */
+// takt-ok: 1 s, hält an, solange ein Durchgang zeichnet; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`): dieser Takt 0,03 ms/s, die ganze Erweiterung auf der Netflix-Seite 5–7 ms/s (0,5–0,7 %)
 setInterval(() => {
   /*
     **Während eines Durchlaufs zeichnet nur der Durchlauf.**

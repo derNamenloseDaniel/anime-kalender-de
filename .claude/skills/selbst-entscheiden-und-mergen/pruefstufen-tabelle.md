@@ -1,4 +1,4 @@
-# Prüfstufe zuerst
+# Prüfstufen-Tabelle
 
 *Teil des Skills `selbst-entscheiden-und-mergen` (Einstieg: [SKILL.md](SKILL.md)). Wann lesen: vor jedem Merge, um die Stufe zu bestimmen.*
 
@@ -26,7 +26,7 @@ Datei es erlaubt. Tatsachenzahlen (IDs, Termine, Uhrzeiten, Folgenzahlen, Synchr
   Exit 1 Kette abwarten und erneut aufrufen, Exit 2 Meldung lesen (UNKNOWN: kurz warten, erneut), Exit 4 „PRÜFER VERLANGT ÄNDERUNG“
   (letzter Prüfer-Kommentar „ändern“, danach kein Commit, seit 12.11.2026, `tools/pr-nachrechnen-pruefer.mjs`): nicht mergen, Nachbesserung abwarten
   (PR 3393 und 3398 gingen am 10.11. so ungeprüft durch); ein späteres „ok“ für den jetzigen Kopf hebt die Sperre auf. Nach „Dirigent entscheidet“ schreibt dieses „ok“ nie der, der mergt: E-Zeile je Kopf, Daniel gibt „E<n> ja“ (Lehre 194/197); `prueferSperre` wird dafür nicht aufgeweicht. Nach „E<n> ja“ braucht es **zwei** Kommentare auf denselben Kopf: das Prüfer-„ok“ (hebt die Sperre) und den Abnahme-Nachtrag `## Nachtrag (Abnahme Dirigent, E<n>) für <kopf>` (setzt das APPROVE, Job `abnahme` in `pr-pruefer-nachtrag.yml`); mit dem ok allein endet der Merge mit „base branch policy prohibits the merge“ (01.12.2026, 5628). Darum kein
-  `--auto` für Code-PR (Stufe 0 eingeschlossen); auch `tools/pr-einreichen.sh` setzt keinen mehr (PR 1609), Sammler mergen per App-Token. Die Auto-Merge-Absätze unten gelten nur noch für ältere PR, an denen er noch gesetzt ist. Nach jeder Konfliktauflösung `check:vor-commit` (tsx prüft keine Typen),
+  `--auto` für Code-PR (Stufe 0 eingeschlossen); auch `tools/pr-einreichen.sh` setzt keinen mehr (PR 1609), Sammler mergen per App-Token. Die Auto-Merge-Absätze (hier oben und in `merge-vorbedingungen-ci-pruefer.md`) gelten nur noch für ältere PR, an denen er noch gesetzt ist. Nach jeder Konfliktauflösung `check:vor-commit` (tsx prüft keine Typen),
   und gepusht wird erst, nachdem `ENDE 0` gelesen ist, nie in derselben Befehlskette. Nie `git checkout --ours/--theirs`
   auf eine Datei mit Konflikt: Das verwirft auch die konfliktfreien Stellen der Gegenseite (15.10.2026, Manifest
   verlor `netflix-zurueckgestellt.js`). Nur den Konfliktblock auflösen.

@@ -19,6 +19,12 @@ Bei dem Impuls „Daniel soll mergen/entscheiden“, vor jedem Merge und bei jed
 3. Nur bei grüner Kette und freigebendem Urteil mergen: `node tools/pr-mergen.mjs <nr>` (Kopf merken, `pr-nachrechnen.mjs` Exit 0, Squash-Merge nur auf genau diesem Kopf). Kein Auto-Merge.
 4. Danach Livemessung und das Ticket abnehmen (gehört zum Merge).
 
+## Pflichtlektüre (verbindlich, je Anlass)
+
+- **Vor jedem Merge:** `pruefstufen-tabelle.md`, `merge-vorbedingungen-ci-pruefer.md` und `selbst-mergen-und-abnahme.md` (Exit-Codes von `pr-nachrechnen.mjs`, Kopfvergleich, CI-Urteil).
+- **Vor der Abnahme eines PR:** `auflagen-und-abnahme-protokoll.md` (Abnahme-Überschrift mit Kopf, Auflagen).
+- **Bei mehreren PRs oder einem Nachtrag:** `merge-reihenfolge-im-stapel.md`, `nachtraege-und-regel-anfang.md`; nach dem Merge `ticket-abnehmen-und-nacht-merger.md`.
+
 ## Harte Regeln
 
 - PRs, die ich oder meine Subagenten erzeugt haben, merge ich selbst; Daniel wird dafür nie gebeten.

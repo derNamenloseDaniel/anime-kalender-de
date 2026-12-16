@@ -6821,6 +6821,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
+  // takt-ok: steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35): adresseNeuPruefen 0,07 ms/s bei 6,7 Aufrufen/s
   setInterval(adresseNeuPruefen, 150)
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
@@ -7767,6 +7768,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
     } finally {
+      // takt-ok: ohne Lauf liest primeKoordinieren nur den Tab-Speicher (primeTakt 0,02 + primeKoordinieren 0,03 + primeLaufLesen 0,01 ms/s, gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35)); mit Lauf endet er spätestens nach PRIME_LAUF_HOECHSTENS_MS (2 h)
       setTimeout(primeTakt, 500)
     }
   }

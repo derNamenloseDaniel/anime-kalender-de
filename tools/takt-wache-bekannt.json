@@ -1,17 +1,5 @@
 [
   {
-    "datei": "extension/amazon.js",
-    "art": "setInterval",
-    "aufruf": "setInterval(adresseNeuPruefen, 150)",
-    "grund": "Adresswächter: der Rumpf vergleicht laut Kommentar/Code zuerst die Adresse und steigt bei unverändertem Stand sofort aus (amazon.js adresseNeuPruefen: `if (location.href === letzteAdresse) return`); kein Abbruch nötig, solange der Rumpf so bleibt. Rumpf nicht neu gemessen."
-  },
-  {
-    "datei": "extension/amazon.js",
-    "art": "setTimeout-Kette",
-    "aufruf": "setTimeout(primeTakt, 500)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): `primeTakt` läuft als Dauerkette alle 500 ms ohne Leerlauf-Bremse (anders als `taktGeber` in `taktBremse`); `primeKoordinieren()` vor einem Fix mit `tools/prime-last-messen.mjs` messen, ob ein Takt ohne Fortschritt noch teuer ist."
-  },
-  {
     "datei": "extension/box.js",
     "art": "MutationObserver",
     "aufruf": "new MutationObserver(akPruefen)",

@@ -46,6 +46,9 @@
     # Attack on Titan: The Last Attack (MOVIE 2024)
     - id: 10019527
       unsicher: "Film nicht genannt (Tabelle: Staffel 1–4 und OVA)"
+    # Attack on Titan Final Season THE FINAL CHAPTERS Special 2 (SPECIAL 2023)
+    - id: 162314
+      unsicher: "Special nicht genannt (Tabelle: Staffel 1–4 und OVA)"
 - seite: Cells at Work!
   fixture: cells-at-work.wikitext
   titel:
@@ -102,6 +105,9 @@
   titel:
     # Haikyu!! Movie 1 - Ende und Anfang (MOVIE 2015)
     - id: 21120
+      unsicher: Film nicht genannt
+    # Haikyu!! Movie 2 - Gewinner und Verlierer (MOVIE 2015)
+    - id: 21244
       unsicher: Film nicht genannt
     # Haikyu!! Movie 3 - Talent Und Gespür (MOVIE 2017)
     - id: 98884
@@ -540,3 +546,14 @@
     # Code Geass: Lelouch of the Rebellion - Verherrlichung (MOVIE)
     - id: 101813
       unsicher: Zusammenschnitt der Serie, Film in der Tabelle nicht genannt
+- seite: "Pororo: The Racing Adventure"
+  fixture: pororo-the-racing-adventure.wikitext
+  titel:
+    # Pororo: The Racing Adventure (MOVIE 2013)
+    - id: 102365
+- seite: Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo
+  fixture: kimi-no-koto-ga-dai-dai-dai-dai-daisuki-na-100-nin-no-kanojo.wikitext
+  titel:
+    # The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You: Staffel 3 (TV 2026)
+    - id: 200637
+      unsicher: "Staffel 3 nicht genannt (Tabelle: Staffel 1 und 2)"

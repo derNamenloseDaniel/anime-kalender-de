@@ -2,8 +2,6 @@
 
 Teil 1 von 4 des Skills `erkenntnisse-festhalten`; Einstieg: [SKILL.md](SKILL.md).
 
-# Erkenntnisse festhalten
-
 Eine überwundene Schwierigkeit ist zweimal wertvoll: einmal, weil das Problem weg ist, und einmal,
 weil jetzt etwas bekannt ist, das vorher niemand wusste. Der zweite Teil verfällt, wenn er nicht
 aufgeschrieben wird — und zwar dort, wo er beim nächsten Mal **gefunden** wird, nicht dort, wo er

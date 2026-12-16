@@ -1,13 +1,13 @@
 {
   "format": 2,
-  "stand": "2026-12-15",
+  "stand": "2026-12-16",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 13,
-    "block-feld-nicht-gelesen": 4,
-    "artikel-mit-einer-aussage-verworfen": 1,
-    "tv-zeile-unlesbar": 1,
-    "stream-anbieter-ohne-plattform": 2
+    "block-ohne-felder-und-tag": 54,
+    "stream-noch-nicht-verfuegbar": 38,
+    "block-datum-nicht-lesbar": 5,
+    "block-feld-nicht-gelesen": 3,
+    "artikel-mit-einer-aussage-verworfen": 1
   },
   "aussagen": [
     {
@@ -8535,7 +8535,7 @@
         "bestand": {
           "status": "bekannt",
           "release": {
-            "slug": "auto-a2y-109-disc-2027-03-25",
+            "slug": "auto-109-disc",
             "firstEpisodeDate": "2027-03-25"
           }
         }
@@ -9696,7 +9696,7 @@
         "bestand": {
           "status": "bekannt",
           "release": {
-            "slug": "auto-a2y-109-disc-2027-03-25",
+            "slug": "auto-109-disc",
             "firstEpisodeDate": "2027-03-25"
           }
         }
@@ -9880,7 +9880,7 @@
         "bestand": {
           "status": "bekannt",
           "release": {
-            "slug": "auto-a2y-109-disc-2027-03-25",
+            "slug": "auto-109-disc",
             "firstEpisodeDate": "2027-03-25"
           }
         }
@@ -11288,6 +11288,2298 @@
         "bestand": {
           "status": "nicht-abgeglichen"
         }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Dengeki Daisy||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "db76b267a27b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dengeki Daisy",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Dengeki Daisy«\nStart: 9. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 213052,
+          "name": "Dengeki Daisy",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 402
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too|Staffel 2|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "2890298e0d4c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
+        "zusatz": "Staffel 2",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2\nStart: 10. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 209980,
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "wie": "name+start",
+          "abstandTage": 3
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 407
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Lord of Mysteries|Staffel 2|synchro-angekuendigt|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "62a844d3b3b4",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Lord of Mysteries",
+        "zusatz": "Staffel 2",
+        "art": "synchro-angekuendigt",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Lord of Mysteries« – Staffel 2\nStart: Januar 2027 (OmU)\nSprache: Deutsch, Chinesisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 404
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Magical Buffs: The Support Caster is Stronger Than He Realized!||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "b3714a51fb6b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Magical Buffs: The Support Caster is Stronger Than He Realized!«\nStart: 4. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 209661,
+          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "bekannt",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 424
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Marriagetoxin|Staffel 2|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "1a7b961af898",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Marriagetoxin",
+        "zusatz": "Staffel 2",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Marriagetoxin« – Staffel 2\nStart: 5. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 213752,
+          "name": "MARRIAGETOXIN 2nd Season",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 419
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Mashle: Magic and Muscles|Staffel 3|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "640bb4dbc9c9",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mashle: Magic and Muscles",
+        "zusatz": "Staffel 3",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Mashle: Magic and Muscles« – Staffel 3\nStart: 9. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 177704,
+          "name": "Mashle: Magic and Muscles - Staffel 3",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 433
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|One Punch Man|Staffel 3, Part 2|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "489c07012018",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "One Punch Man",
+        "zusatz": "Staffel 3, Part 2",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»One Punch Man« – Staffel 3, Part 2\nStart: 9. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 204747,
+          "name": "One Punch Man Season 3 Part 2",
+          "wie": "name+start",
+          "abstandTage": 0,
+          "vorbehalt": "Zusatz „Staffel 3, Part 2\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 396
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Sekiro: No Defeat||synchro-angekuendigt|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "8fc86c0818e8",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sekiro: No Defeat",
+        "art": "synchro-angekuendigt",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Sekiro: No Defeat«\nStart: Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 197620,
+          "name": "Sekiro: No Defeat",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 383
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Shangri-La Frontier|Staffel 3|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "0f95520c921a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Shangri-La Frontier",
+        "zusatz": "Staffel 3",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Shangri-La Frontier« – Staffel 3\nStart: 10. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 189323,
+          "name": "Shangri-La Frontier Staffel 3",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 452
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Spice and Wolf: Merchant Meets the Wise Wolf|Staffel 2|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "784b4813a53a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
+        "zusatz": "Staffel 2",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-13",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 2\nStart: 13. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 181951,
+          "name": "Spice and Wolf: Merchant Meets the Wise Wolf - Staffel 2",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 434
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|SSS-Class Revival Hunter||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "a7c8d50e61ac",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "SSS-Class Revival Hunter",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»SSS-Class Revival Hunter«\nStart: 6. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 216624,
+          "name": "SSS-Class Revival Hunter",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "bekannt",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 423
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|The Guy She Was Interested In Wasn’t a Guy at All||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "0e9e399294de",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Guy She Was Interested In Wasn’t a Guy at All",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-08",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»The Guy She Was Interested In Wasn’t a Guy at All«\nStart: 8. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 186822,
+          "name": "The Guy She Was Interested in Wasn’t a Guy at All",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 413
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat|Staffel 2|omu-start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "9cc33b17d6d4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+        "zusatz": "Staffel 2",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-13",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat« – Staffel 2\nStart: 13. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 169579,
+          "name": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 437
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Welcome to Demon School! Iruma-kun: IruMafia Edition||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "4215d60fb425",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Welcome to Demon School! Iruma-kun: IruMafia Edition«\nStart: 4. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 207251,
+          "name": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 373
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Dengeki Daisy||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "62cde674b5fb",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dengeki Daisy",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»Dengeki Daisy« (+ Dub)\n»Dengeki Daisy«\nStart: 9. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 213052,
+          "name": "Dengeki Daisy",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 273
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|I Got a Cheat Skill in Another World|Staffel 2|start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "81aea38c626e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Got a Cheat Skill in Another World",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "(+ Dub)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»I Got a Cheat Skill in Another World« – Staffel 2 (+ Dub)",
+        "zuordnung": {
+          "anilistId": 209980,
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Lord of Mysteries|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "6da7e536ff95",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Lord of Mysteries",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt"
+        ],
+        "zitat": "»Lord of Mysteries« – Staffel 2 (+ Dub)\n»Lord of Mysteries« – Staffel 2\nStart: Januar 2027\nSprache: Chinesisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 307
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Magical Buffs||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "1d994afdfe7c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magical Buffs",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "(+ Dub)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Magical Buffs« (+ Dub)",
+        "zuordnung": {
+          "anilistId": 209661,
+          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|MARRIAGETOXIN|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "18341762bfb2",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "MARRIAGETOXIN",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»MARRIAGETOXIN« – Staffel 2 (+ Dub)\n»MARRIAGETOXIN« – Staffel 2\nStart: 5. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 213752,
+          "name": "MARRIAGETOXIN 2nd Season",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 288
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Mashle: Magic and Muscles|Staffel 3|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "2ce5dfa0d966",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mashle: Magic and Muscles",
+        "zusatz": "Staffel 3",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»Mashle: Magic and Muscles« – Staffel 3 (+ Dub)\n»Mashle: Magic and Muscles« – Staffel 3\nStart: 9. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 177704,
+          "name": "Mashle: Magic and Muscles - Staffel 3",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 323
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|One Punch Man|Staffel 3, Part 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "50918fa24703",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "One Punch Man",
+        "zusatz": "Staffel 3, Part 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»One Punch Man« – Staffel 3, Part 2 (+ Dub)\n»One Punch Man« – Staffel 3, Part 2\nStart: 9. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 204747,
+          "name": "One Punch Man Season 3 Part 2",
+          "wie": "name-genau",
+          "abstandTage": 0,
+          "vorbehalt": "Zusatz „Staffel 3, Part 2\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 314
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Sekiro: No Defeat||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "9695558fb531",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sekiro: No Defeat",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "kein Tag genannt"
+        ],
+        "zitat": "»Sekiro: No Defeat« (+ Dub)\n»Sekiro: No Defeat«\nStart: Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 197620,
+          "name": "Sekiro: No Defeat",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 316
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Shangri-La Frontier|Staffel 3|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "6a773e7d47ef",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Shangri-La Frontier",
+        "zusatz": "Staffel 3",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»Shangri-La Frontier« – Staffel 3 (+ Dub)\n»Shangri-La Frontier« – Staffel 3\nStart: 10. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 189323,
+          "name": "Shangri-La Frontier Staffel 3",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 306
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Spice and Wolf|Staffel 2|start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "99233a5f0174",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spice and Wolf",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "(+ Dub)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Spice and Wolf« – Staffel 2 (+ Dub)",
+        "zuordnung": {
+          "anilistId": 5341,
+          "name": "Spice and Wolf II",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|SSS-Class Revival Hunter||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "6a47c6aacdb1",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "SSS-Class Revival Hunter",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»SSS-Class Revival Hunter« (+ Dub)\n»SSS-Class Revival Hunter«\nStart: 6. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 216624,
+          "name": "SSS-Class Revival Hunter",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 329
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Guy She Was Interested In Wasn’t a Guy at All||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "246326849d25",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Guy She Was Interested In Wasn’t a Guy at All",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-08",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»The Guy She Was Interested In Wasn’t a Guy at All« (+ Dub)\n»The Guy She Was Interested In Wasn’t a Guy at All«\nStart: 8. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 186822,
+          "name": "The Guy She Was Interested in Wasn’t a Guy at All",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 316
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The World’s Finest Assassin|Staffel 2|start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "27c177d514f8",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The World’s Finest Assassin",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "(+ Dub)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»The World’s Finest Assassin« – Staffel 2 (+ Dub)",
+        "zuordnung": {
+          "anilistId": 169579,
+          "name": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Welcome to Demon School! Iruma-kun: IruMafia Edition||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "1dad1b0f2da8",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "»Welcome to Demon School! Iruma-kun: IruMafia Edition« (+ Dub)\n»Welcome to Demon School! Iruma-kun: IruMafia Edition«\nStart: 4. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 207251,
+          "name": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 272
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|ARCANADEA||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "cd6681cd54be",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "ARCANADEA",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»ARCANADEA«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 185697,
+          "name": "ARCANADEA",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 270
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Are You a Jirai Girl, Chihara-san?||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "02af99f92b00",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Are You a Jirai Girl, Chihara-san?",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Are You a Jirai Girl, Chihara-san?«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 295
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Because I, the True Saint, was Banished, that Country is Done For!||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "4956a710ea57",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Because I, the True Saint, was Banished, that Country is Done For!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Because I, the True Saint, was Banished, that Country is Done For!«\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 286
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|BLESS||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "7097167dfd8e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "BLESS",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-08",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»BLESS«\nStart: 8. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 208766,
+          "name": "Bless",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 302
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Gacha Girl Corps||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "9fc20c1749d7",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Gacha Girl Corps",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Gacha Girl Corps«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 326
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Huo Wang||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "32d7e03d8e53",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Huo Wang",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Chinesisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Huo Wang«\nStart: Bereits gestartet\nSprache: Chinesisch (UT)\nHinweis: Neue Episoden erscheinen samstags um 11:00 Uhr.\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 205907,
+          "name": "Dao of the Bizarre Immortal",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 297
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "0c3a86443f7c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT), Deutsch (Termin offen)"
+        ],
+        "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2\nStart: 10. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 209980,
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "wie": "name-genau",
+          "abstandTage": 3
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 280
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "817e124a91f1",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 302
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Inherit the Winds||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "87aa6773bc6f",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Inherit the Winds",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Inherit the Winds«\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 198728,
+          "name": "Inherit the Winds",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 270
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Isshiki-san Wants to Know Love||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "a16fb4c18db2",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Isshiki-san Wants to Know Love",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Isshiki-san Wants to Know Love«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 200578,
+          "name": "Isshiki-san Wants to Know About Love",
+          "wie": "name-teil",
+          "abstandTage": null
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 270
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Magical Buffs: The Support Caster is Stronger Than He Realized!||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "6bd1639011cf",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT), Deutsch (Termin offen)"
+        ],
+        "zitat": "»Magical Buffs: The Support Caster is Stronger Than He Realized!«\nStart: 4. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 209661,
+          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 332
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Medaka Kuroiwa is Impervious to My Charms|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "6cc24b4a7f73",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Medaka Kuroiwa is Impervious to My Charms",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Medaka Kuroiwa is Impervious to My Charms« – Staffel 2\nStart: 5. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 188892,
+          "name": "Medaka Kuroiwa Is Impervious to My Charms 2",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 298
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Mercedes and the Waning Moon||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "b120cdea0beb",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mercedes and the Waning Moon",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Mercedes and the Waning Moon«\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 296
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Multi-mind Mayhem||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "b4814f703bbe",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Multi-mind Mayhem",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Multi-mind Mayhem«\nStart: 6. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 209221,
+          "name": "Isekai Tensei Soudouki",
+          "wie": "name-teil",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 330
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|My Sword Saint Master Is Too Cute to Live With!||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "91ccfa018f49",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "My Sword Saint Master Is Too Cute to Live With!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»My Sword Saint Master Is Too Cute to Live With!«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 206798,
+          "name": "My Sword Saint Master Is Too Cute to Live With!",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 325
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Now That We Draw||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "e3d9a433c2d4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Now That We Draw",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-08",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Now That We Draw«\nStart: 8. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 202564,
+          "name": "Kakunaru Ue wa",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 320
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "bef8fd6a9e05",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 183960,
+          "name": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 318
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Red Riding Hood: A Detective Story||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "8cb07c889a94",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Red Riding Hood: A Detective Story",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-11",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Red Riding Hood: A Detective Story«\nStart: 11. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 292
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Reincarnation in the Game World Dan-Katsu||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "e0a658b0e13a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Reincarnation in the Game World Dan-Katsu",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Reincarnation in the Game World Dan-Katsu«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 209224,
+          "name": "Game Sekai Tensei <Dankatsu>: Gamer wa [Dungeon Shuukatsu no Susume] wo <Hajime kara> Play Suru",
+          "wie": "name-teil",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 304
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Shin Oishinbo||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "7dfd28962802",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Shin Oishinbo",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Shin Oishinbo«\nStart: 4. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 217008,
+          "name": "Shin Oishinbo",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 297
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Spice and Wolf: Merchant Meets the Wise Wolf|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "d8c3d447c05d",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-13",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT), Deutsch (Termin offen)"
+        ],
+        "zitat": "»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 2\nStart: 13. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 181951,
+          "name": "Spice and Wolf: Merchant Meets the Wise Wolf - Staffel 2",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 281
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Spirit Circle||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "5e4106c4ed49",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spirit Circle",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-12-27",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Spirit Circle«\nStart: 27. Dezember 2026\nSprache: Japanisch (UT)\nHinweis: Zum Auftakt erscheinen die ersten sieben Episoden. Ab dem 8. Januar 2027 wird der Simulcast mit der achten Episode fortgesetzt.\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 219548,
+          "name": "Spirit Circle",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 309
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Star Gate||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "7aca8c16d381",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Star Gate",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-12-30",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Chinesisch (UT)"
+        ],
+        "zitat": "»Star Gate«\nStart: 30. Dezember 2026\nSprache: Chinesisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 430
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Tales of Matsurika: The Girl Who Never Forgets||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "f734229e830e",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tales of Matsurika: The Girl Who Never Forgets",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Tales of Matsurika: The Girl Who Never Forgets«\nStart: 5. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 318
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Cat and the Dragon|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "d5df0c5415e4",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Cat and the Dragon",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-02",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Cat and the Dragon« – Staffel 2\nStart: 2. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 297
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Diary of a Middle-Aged Sage’s Carefree Life in Another World||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "7753b6ab44ce",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Diary of a Middle-Aged Sage’s Carefree Life in Another World«\nStart: 4. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 318
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "38938fa87d68",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 207328,
+          "name": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
+          "wie": "name-genau",
+          "abstandTage": 6
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 287
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "076a78182f47",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me«\nStart: 1. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 337
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Fledgling Demon Lord’s Starter Shop||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "03d77496de0a",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Fledgling Demon Lord’s Starter Shop",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Fledgling Demon Lord’s Starter Shop«\nStart: 4. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 295
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Kept Man of the Princess Knight||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "f757d4045672",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Kept Man of the Princess Knight",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Kept Man of the Princess Knight«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 186741,
+          "name": "The Kept Man of the Princess Knight",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 297
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "6b7d3b2e31cf",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-12-30",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend«\nStart: 30. Dezember 2026\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 202503,
+          "name": "Moteamashita Jumyou de Ikeru Densetsu to Naru",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 321
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat|Staffel 2|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "5567f527c5a3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-13",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT), Deutsch (Termin offen)"
+        ],
+        "zitat": "»The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat« – Staffel 2\nStart: 13. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 169579,
+          "name": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 322
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Though I Am an Inept Villainess|2nd Cour|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "8b43498ce485",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Though I Am an Inept Villainess",
+        "zusatz": "2nd Cour",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Though I Am an Inept Villainess« – 2nd Cour\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 188139,
+          "name": "Though I Am an Inept Villainess",
+          "wie": "name-genau",
+          "abstandTage": 182,
+          "vorbehalt": "Zusatz „2nd Cour\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "though-i-am-an-inept-villainess",
+            "firstEpisodeDate": "2026-08-02"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 308
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Wound & Bandage||start|crunchyroll",
+      "erstGesehen": "2026-12-16",
+      "fingerabdruck": "1ff8b05c3180",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-15",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Wound & Bandage",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Wound & Bandage«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 278
       }
     }
   ]

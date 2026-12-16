@@ -1,4 +1,4 @@
-# Belege ohne Fundstelle (45)
+# Belege ohne Fundstelle (44)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
@@ -11,7 +11,7 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://news.animationdigitalnetwork.com/de/2026/05/22/adn-animagic-live-synchro-mit-mayumi-tanaka/ (gelesen 2026-12-06) — Dragon Ball Super (21175), Dan Da Dan: Staffel 2 (185660)
 - https://news.animationdigitalnetwork.com/de/2026/09/30/tougen-anki-start-von-staffel-2-im-simulcast-bei-adn/ (gelesen 2026-12-10) — Tougen Anki (177474)
 - https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/ (gelesen 2026-11-30) — Sailor Moon: Das Mädchen mit den Zauberkräften (530), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon S (532), Bishoujo Senshi Sailor Moon SuperS (1239)
-- https://de.wikipedia.org/wiki/Pok%C3%A9mon_(Anime)/Horizonte (gelesen 2026-12-09) — Pokémon Horizonte – Staffel 4 (158871)
+- https://de.wikipedia.org/wiki/Pok%C3%A9mon_(Anime)/Horizonte (gelesen 2026-12-16) — Pokémon Horizonte – Staffel 4 (158871)
 - https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste (gelesen 2026-12-13) — Detective Conan (235)
 - https://de.wikipedia.org/wiki/Dragon_Ball/Episodenliste (gelesen 2026-12-13) — Dragon Ball (223)
 - https://www.kinoheld.de/film/your-name-gestern-heute-und-fuer-immer (gelesen 2026-11-02) — Your Name. Gestern, heute und für immer (21519)
@@ -23,7 +23,6 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/ (gelesen 2026-11-12) — Kill La Kill (18679)
 - https://news.animationdigitalnetwork.com/de/2026/10/26/die-1-euro-aktion-ist-zurueck-streame-anime-fuer-1e-bei-adn/ (gelesen 2026-12-06) — Shingeki no Kyojin (16498)
 - https://news.animationdigitalnetwork.com/de/2026/10/15/reincarnated-as-a-dragon-hatchling-cast-alle-infos-zur-deutschen-synchro/ (gelesen 2026-12-06) — Tensei Shitara Dragon no Tamago Datta: Saikyou Igai Mezasa Nee (187941)
-- https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/ (gelesen 2026-12-09) — Yu-Gi-Oh! Zexal (10015)
 - https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/ (gelesen 2026-12-12) — Watashi no Shiawase na Kekkon Tokubetsu-hen (190054)
 - https://news.animationdigitalnetwork.com/de/2026/11/03/adn-bringt-tv-app-heraus-streame-anime-auf-fernseher-und-konsole/ (gelesen 2026-12-13) — Shingeki no Kyojin (16498)
 - https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/ (gelesen 2026-12-09) — BORUTO-ボルト- NARUTO NEXT GENERATIONS (97938)
@@ -32,7 +31,7 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://news.animationdigitalnetwork.com/de/2026/11/02/i-parry-everything-jetzt-auf-deutsch-im-stream-bei-adn/ (gelesen 2026-12-06) — Ore wa Subete wo [Parry] Suru: Gyaku Kanchigai no Sekai Saikyou wa Boukensha ni Naritai (170695)
 - https://www.joyn.de/serien/to-love-ru-darkness (gelesen 2026-11-13) — To Love Ru: Darkness 2nd (20995), To LOVEる -とらぶる- ダークネス (13663)
 - https://www.joyn.de/filme/akira (gelesen 2026-11-30) — Akira (47)
-- https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/ (gelesen 2026-12-09) — Sailor Moon: Das Mädchen mit den Zauberkräften (530), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon S (532), Bishoujo Senshi Sailor Moon SuperS (1239), Bishoujo Senshi Sailor Moon: Sailor Stars (996), Dragon Ball Super (21175), Dan Da Dan (171018), Dan Da Dan: Staffel 2 (185660), Shingeki no Kyojin (16498)
+- https://news.animationdigitalnetwork.com/de/2026/11/10/adn-erscheint-mit-app-auf-fire-tv-und-ps4/ (gelesen 2026-12-16) — Sailor Moon: Das Mädchen mit den Zauberkräften (530), Bishoujo Senshi Sailor Moon R (740), Bishoujo Senshi Sailor Moon S (532), Bishoujo Senshi Sailor Moon SuperS (1239), Bishoujo Senshi Sailor Moon: Sailor Stars (996), Dragon Ball Super (21175), Dan Da Dan (171018), Dan Da Dan: Staffel 2 (185660), Shingeki no Kyojin (16498)
 - https://de.wikipedia.org/wiki/My_Hero_Academia/Episodenliste (gelesen 2026-12-13) — My Hero Academia Staffel 6 (139630)
 - https://news.animationdigitalnetwork.com/de/2026/11/16/witch-watch-staffel-2-ausstrahlung-in-2027-manga-beendet/ (gelesen 2026-11-17) — Witch Watch (180367)
 - https://www.anime2you.de/news/1062132/disc-neuheiten-november-2026/ (gelesen 2026-11-29) — Master Detective Ron Kamonohashi – Staffel 2 – Vol. 2 (172355)
@@ -40,9 +39,9 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://de.wikipedia.org/wiki/The_Mighty_Nein (gelesen 2026-12-15) — The Mighty Nein (-219080)
 - https://www.anime2you.de/news/1063615/crunchyroll-apotheke-staffel-3-synchro-und-mehr/ (gelesen 2026-12-15) — Yasei no Last Boss ga Arawareta! 2nd Season (204389)
 - https://www.anisearch.de/article/156743,to-love-ru-darkness-2nd-komplettset (gelesen 2026-11-28) — To LOVE-Ru Darkness 2nd Specials (21852)
-- https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/ (gelesen 2026-12-09) — Die Königin der tausend Jahre – Komplettbox (1548)
+- https://www.anime2you.de/news/1076668/ksm-animoon-vier-disc-verschiebungen/ (gelesen 2026-12-16) — Die Königin der tausend Jahre – Komplettbox (1548)
 - https://de.wikipedia.org/wiki/Shaolin_Wuzang (gelesen 2026-11-30) — Zhong Hua Xiao Zi (102501)
-- https://www.joyn.de/serien/the-eminence-in-shadow (gelesen 2026-12-09) — Kage no Jitsuryokusha ni Naritakute! (130298), Kage no Jitsuryokusha ni Naritakute! 2nd season (161964)
+- https://www.joyn.de/serien/the-eminence-in-shadow (gelesen 2026-12-16) — Kage no Jitsuryokusha ni Naritakute! (130298), Kage no Jitsuryokusha ni Naritakute! 2nd season (161964)
 - https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/ (gelesen 2026-12-13) — Girls und Panzer: Saishuushou 5 (202390)
 - https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray (gelesen 2026-12-07) — Bitte zieh dich an, Takamine! – Vol. 2 (179965)
 - https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray (gelesen 2026-12-07) — Virgin Road: Die Henkerin und ihre Art zu leben (129193)

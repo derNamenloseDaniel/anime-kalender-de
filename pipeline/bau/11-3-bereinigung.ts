@@ -1,6 +1,8 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { type Title } from '../../shared/types.ts'
-import { log } from '../lib/util.ts'
+import { log, readJson } from '../lib/util.ts'
+import { handYoutubeAdressen } from '../lib/hand-youtube.ts'
+import { ladeDeutscheKanaele } from '../lib/youtube-kanal-deutsch.ts'
 import { type AnisearchEintrag } from './01-quellen.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 import {
@@ -47,7 +49,13 @@ export function bereinigeWege({
 
   entferneWegeNachNein({ verweiseEntfernt, titles })
 
-  entferneStummeYoutubeWege({ titles })
+  const youtubeBefunde = readJson<Record<string, { kanal?: string }>>('data/youtube-befunde.json', {})
+  entferneStummeYoutubeWege({
+    titles,
+    handAdressen: handYoutubeAdressen(),
+    kanalZu: (url) => youtubeBefunde[url]?.kanal,
+    deutscheKanaele: ladeDeutscheKanaele(),
+  })
 
 
   entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, suchOffen })

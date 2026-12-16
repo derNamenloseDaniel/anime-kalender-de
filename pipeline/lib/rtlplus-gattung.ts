@@ -110,6 +110,9 @@ export type Kandidat = { url: string; slug: string; titel: string | null; fenste
 /** Bekannte Hörbuch-Adressen (Adresse → Tag der Feststellung) werden so lange nicht erneut gelesen. */
 export const HOERBUCH_NEU_LESEN_NACH_TAGEN = 90
 
+/** Seiten, die kein Erstausstrahlungsjahr nennen (Adresse → Tag des Lesens), werden so lange nicht erneut gelesen. */
+export const OHNE_JAHR_NEU_LESEN_NACH_TAGEN = 90
+
 const tageZwischen = (von: string, bis: string): number => Math.round((Date.parse(bis) - Date.parse(von)) / 86_400_000)
 
 export type KandidatenLauf = {
@@ -119,6 +122,10 @@ export type KandidatenLauf = {
   unklar: string[]
   hoerbuecher: Record<string, string>
   uebersprungen: number
+  /** Adressen ohne Jahresangabe, die innerhalb der Wiedervorlagefrist nicht erneut gelesen wurden. */
+  jahrUebersprungen: number
+  /** Prüfstempel „Seite ohne Jahresangabe gelesen“ (Adresse → Tag); beim nächsten Lauf als `ohneJahrBekannt` übergeben. */
+  ohneJahr: Record<string, string>
   /** Treffer, deren Seitenjahr dem Titel widerspricht (`<id> <Adresse> Jahr <n>`): nicht zugeordnet, ein vorhandener Eintrag fällt weg. */
   jahrWiderspruch: string[]
   /** Treffer ohne Jahresangabe auf der Seite (`<id> <Adresse>`): neu nicht zugeordnet, ein alter Eintrag bleibt ungeprüft. */
@@ -138,15 +145,18 @@ export async function uebernimmKandidaten(
   melde: (zeile: string) => void,
   heute: string,
   bekannt: Record<string, string>,
+  ohneJahrBekannt: Record<string, string> = {},
 ): Promise<KandidatenLauf> {
   const neu: string[] = []
   const verworfen: string[] = []
   const unklar: string[] = []
   const ergebnis = { ...bestand }
   const hoerbuecher = { ...bekannt }
+  const ohneJahr = { ...ohneJahrBekannt }
   const jahrWiderspruch: string[] = []
   const jahrOhneAngabe: string[] = []
   let uebersprungen = 0
+  let jahrUebersprungen = 0
   for (const [id, liste] of kandidaten) {
     const alt = ergebnis[id]
     const jahrGeprueft = alt?.jahr !== undefined || !liste.some((k) => k.fenster)
@@ -155,6 +165,11 @@ export async function uebernimmKandidaten(
       const seit = bekannt[k.url]
       if (seit !== undefined && tageZwischen(seit, heute) < HOERBUCH_NEU_LESEN_NACH_TAGEN) {
         uebersprungen++
+        continue
+      }
+      const gelesen = ohneJahr[k.url]
+      if (k.fenster && gelesen !== undefined && tageZwischen(gelesen, heute) < OHNE_JAHR_NEU_LESEN_NACH_TAGEN) {
+        jahrUebersprungen++
         continue
       }
       try {
@@ -169,6 +184,7 @@ export async function uebernimmKandidaten(
         }
         const seitenJahr = rtlJahr(html)
         const urteil = k.fenster ? jahrUrteil(seitenJahr, k.fenster) : 'passt'
+        if (urteil !== 'ohne-angabe') delete ohneJahr[k.url]
         if (urteil === 'widerspruch') {
           jahrWiderspruch.push(`${id} ${k.url} Jahr ${seitenJahr}`)
           melde(`[rtlplus] Jahr widerspricht (${id}): ${k.url} nennt ${seitenJahr}, erwartet ${k.fenster!.von}-${k.fenster!.bis}`)
@@ -177,11 +193,14 @@ export async function uebernimmKandidaten(
         }
         if (urteil === 'ohne-angabe') {
           jahrOhneAngabe.push(`${id} ${k.url}`)
+          ohneJahr[k.url] = heute
           melde(`[rtlplus] Jahr fehlt auf der Seite (${id}): ${k.url}`)
           continue
         }
-        ergebnis[id] = { url: k.url, slug: k.slug, titel: k.titel, gefundenAm: heute, gattung, ...(seitenJahr === undefined ? {} : { jahr: seitenJahr }) }
-        neu.push(id)
+        const bestaetigt = alt?.url === k.url
+        const gefundenAm = bestaetigt ? (alt.gefundenAm ?? heute) : heute
+        ergebnis[id] = { url: k.url, slug: k.slug, titel: k.titel, gefundenAm, gattung, ...(seitenJahr === undefined ? {} : { jahr: seitenJahr }) }
+        if (!bestaetigt) neu.push(id)
         melde(`[rtlplus]   ${k.titel} → ${k.url}`)
         break
       } catch (err) {
@@ -191,5 +210,5 @@ export async function uebernimmKandidaten(
       }
     }
   }
-  return { bestand: ergebnis, neu, verworfen, unklar, hoerbuecher, uebersprungen, jahrWiderspruch, jahrOhneAngabe }
+  return { bestand: ergebnis, neu, verworfen, unklar, hoerbuecher, uebersprungen, jahrUebersprungen, ohneJahr, jahrWiderspruch, jahrOhneAngabe }
 }

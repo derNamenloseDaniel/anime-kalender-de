@@ -175,6 +175,14 @@ function schalterInAdresse(params: URLSearchParams, route: AppRoute): void {
 
 const basisVonEnv = (): string => (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '')
 
+/**
+ * Ob der Router den Pfad der Seite umschreiben darf (`seitenAdresseFuer`): nur innerhalb von `base`. Liegt die Seite außerhalb
+ * (die Bühne mit `base './'` unter `/buehne.html`), bleibt der Reiter in der Raute, sonst fiele die Ansicht nach jedem Filter auf Woche (16.12.2026, Zug-Halt).
+ */
+function pfadSchreibbar(pathname: string, base: string): boolean {
+  return pathname.startsWith(`${base}/`)
+}
+
 /** Die Ansicht, deren eigene Seite der Pfad ist (`<base>/verpasst/`), sonst `undefined`. */
 export function ansichtAusPfad(pathname: string, base = basisVonEnv()): ViewId | undefined {
   return ANSICHT_SEITEN.find((a) => pathname === `${base}/${a}/` || pathname === `${base}/${a}`)
@@ -296,7 +304,7 @@ export function hashAufraeumen(neu: AppRoute, umg: Umgebung): void {
     (istKalender(neu.view) && KALENDER_FILTER_PARAM.test(ort.hash)) ||
     doppelterReiter(ort, umg.base)
   )
-    verlauf.replaceState(verlauf.state, '', pfadFuer(neu, umg) + ort.search + adressHash(neu, ort.pathname))
+    verlauf.replaceState(verlauf.state, '', pfadFuer(neu, umg) + ort.search + adressHash(neu, ort.pathname, umg.base))
 }
 
 /** Alte Adresse `/verpasst/#/verpasst` (Lesezeichen, geteilte Links): Der Pfad nennt den Reiter schon, die Raute sagt ihn noch einmal. */
@@ -378,9 +386,10 @@ export function titelAdresseNeu(pfad: string, search: string, hash: string, tite
  * nicht der bisherige: beim Reiterwechsel ändert sich der Pfad im selben Schritt). Mit offenem Titel nennt der Pfad den
  * Reiter nie, die Raute behält ihn.
  */
-export function adressHash(route: AppRoute, pathname = window.location.pathname): string {
+export function adressHash(route: AppRoute, pathname = window.location.pathname, base = basisVonEnv()): string {
   const hash = buildHash(route)
   if (route.title) return titelAusPfad(pathname) === route.title ? hashOhneTitel(hash) : hash
+  if (!pfadSchreibbar(pathname, base)) return hash
   const seite = ansichtPfad(route.view)
   return seite ? hashOhneAnsicht(hash, seite) : hash
 }
@@ -388,7 +397,7 @@ export function adressHash(route: AppRoute, pathname = window.location.pathname)
 /** Die echte Adresse eines Reiters (Mittelklick, neuer Tab): Seite des Reiters + Raute, ohne offenen Titel. */
 export function reiterHref(route: AppRoute, base = import.meta.env.BASE_URL): string {
   const seite = ansichtPfad(route.view)
-  return `${base}${seite ? `${seite}/` : ''}${adressHash({ ...route, title: undefined, disc: undefined }, '')}`
+  return `${base}${seite ? `${seite}/` : ''}${adressHash({ ...route, title: undefined, disc: undefined }, '/', '')}`
 }
 
 /** Der Pfad zum geöffneten Titel (`/t/<ak>/`), ohne Titel der Seite des Reiters (`/verpasst/`) oder `/`. */
@@ -418,7 +427,7 @@ export function panelUnterlegen(route: AppRoute, umg: Umgebung = browser()): voi
   const { ort, verlauf, base } = umg
   if (!panelOffen(route) || verlauf.state?.panel) return
   const url = ort.pathname + ort.search + ort.hash
-  verlauf.replaceState(null, '', zielPfad(undefined, base, route.view) + ort.search + adressHash({ ...route, title: undefined, disc: undefined }, ort.pathname))
+  verlauf.replaceState(null, '', zielPfad(undefined, base, route.view) + ort.search + adressHash({ ...route, title: undefined, disc: undefined }, ort.pathname, base))
   verlauf.pushState({ panel: true, tief: true }, '', url)
 }
 
@@ -446,11 +455,11 @@ export function navigiere(route: AppRoute, next: Partial<AppRoute>, merged: AppR
   const art = panelVerlauf(route, next, merged, hist.state)
   /* Ein geteilter Link (Newsletter) hat kein Vorher in der App: ✕ und Klick daneben ersetzen die Adresse, statt zurückzugehen (Daniel, 07.10.2026). */
   if (art === 'zurueck' && hist.state?.tief) {
-    hist.replaceState(null, '', zielPfad(undefined, base, merged.view) + ort.search + adressHash(merged, ort.pathname))
+    hist.replaceState(null, '', zielPfad(undefined, base, merged.view) + ort.search + adressHash(merged, ort.pathname, base))
     return setRoute(merged)
   }
   if (art === 'zurueck') return hist.back()
-  const hash = adressHash(merged, ort.pathname)
+  const hash = adressHash(merged, ort.pathname, base)
   if (art === 'eintrag') {
     hist.pushState({ panel: true }, '', zielPfad(undefined, base, merged.view) + ort.search + hash)
     return setRoute(merged)
@@ -481,7 +490,7 @@ function schreibeRaute({ ort, verlauf }: Umgebung, hash: string, danach: () => v
 /** Schalter umlegen: die Adresse wird ersetzt (kein Verlaufseintrag, kein `hashchange`). */
 export function ersetzeAdresse(merged: AppRoute, umg: Umgebung, setRoute: (r: AppRoute) => void): void {
   const { ort, verlauf } = umg
-  verlauf.replaceState(verlauf.state, '', pfadFuer(merged, umg) + ort.search + adressHash(merged, ort.pathname))
+  verlauf.replaceState(verlauf.state, '', pfadFuer(merged, umg) + ort.search + adressHash(merged, ort.pathname, umg.base))
   setRoute(merged)
 }
 
@@ -490,6 +499,7 @@ export function ersetzeAdresse(merged: AppRoute, umg: Umgebung, setRoute: (r: Ap
  * der Pfad schon der Zielpfad sein — auch wenn die Adresse eben noch auf `/` stand (Wurzel-Link `/#/verpasst`, vor `syncSharePath`).
  */
 function pfadFuer(route: AppRoute, { ort, base }: Umgebung): string {
+  if (!pfadSchreibbar(ort.pathname, base)) return ort.pathname
   return !route.title && ansichtPfad(route.view) ? zielPfad(undefined, base, route.view) : ort.pathname
 }
 

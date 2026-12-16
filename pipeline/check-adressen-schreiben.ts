@@ -174,6 +174,13 @@ t = umgebung('/', '#/woche')
 schreiber(route(), () => {}, () => t.umg).ersetze({ date: '2026-12-02' })
 pruefe('Andere Reiter unverändert: Woche schreibt /#/woche?d=…', letzteAdresse(t) === '/#/woche?d=2026-12-02', t.aufrufe)
 pruefe('Reiter ohne eigene Seite: adressHash(Woche) nennt den Reiter, Datenbank und Monat (eigene Seite) nicht', adressHash(route(), '/') === '#/woche' && adressHash({ ...route(), view: 'datenbank' } as AppRoute, '/') === '' && adressHash({ ...route(), view: 'monat' } as AppRoute, '/') === '')
+/* Seite außerhalb von `base` (die Bühne: base „.“ unter /buehne.html, Zug-Halt 16.12.2026): der Pfad wird nie umgeschrieben, also muss die Raute den Reiter nennen. */
+const datenbank = { ...route(), view: 'datenbank' } as AppRoute
+pruefe('Seite außerhalb der Basis: adressHash nennt den Reiter in der Raute', adressHash(datenbank, '/buehne.html', '.') === '#/datenbank', adressHash(datenbank, '/buehne.html', '.'))
+t = umgebung('/buehne.html', '#/datenbank?q=x&y=2003')
+t.umg.base = '.'
+ersetzeAdresse({ ...datenbank, filters: { ...EMPTY_FILTERS, search: 'x' } }, t.umg, () => {})
+pruefe('Seite außerhalb der Basis: Schalter umlegen behält Pfad und Reiter in der Raute', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/buehne.html#/datenbank?q=x', t.aufrufe)
 pruefe('Navigationslink Verpasst: /verpasst/ ohne Raute', reiterHref(verpasst(), '/') === '/verpasst/', reiterHref(verpasst(), '/'))
 pruefe('Navigationslink Verpasst mit Datum: /verpasst/#?d=…', reiterHref(verpasst(undefined, '2026-12-01'), '/') === '/verpasst/#?d=2026-12-01', reiterHref(verpasst(undefined, '2026-12-01'), '/'))
 pruefe('Navigationslink Woche wie bisher: /#/woche', reiterHref(route(), '/') === '/#/woche', reiterHref(route(), '/'))

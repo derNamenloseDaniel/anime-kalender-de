@@ -1,15 +1,64 @@
 {
-  "scrapedAt": "2026-12-16T00:03:28.127Z",
+  "scrapedAt": "2026-12-16T13:02:39.098Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 10,
+    "schon in einem Rubrik-Feed gelesen": 11,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
     "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
+    {
+      "articleTitle": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "publishedAt": "2026-12-16",
+      "category": "streaming",
+      "platforms": [
+        "rtlplus"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "articleUrl": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "publishedAt": "2026-12-16",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-19",
+          "context": "der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 […] Der Beitrag Zweite »Demon Slave«-Staffel auf Blu-r"
+        },
+        {
+          "month": "2027-03",
+          "context": "auch bei Amazon vorbestellt werden. Wir fassen zusammen. Disc-Release ab März 2027 Das erste Volume mit den ersten sechs Episoden in der deu"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »The Greatest Magicmaster’s Retirement Plan« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1086211/start-von-the-greatest-magicmasters-retirement-plan/",
+      "publishedAt": "2026-12-16",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "Magicmaster’s Retirement Plan« wurde heute verkündet, dass die Serie ab April 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
       "articleUrl": "https://www.anime2you.de/news/1085216/akiba-pass-shop-haikyu-rabattaktion/",
@@ -86,7 +135,362 @@
           "satz": "l allerdings echte Mitstreiterinnen, darunter die talentierte Schwertkämpferin Norl. »Huo Wang« Start: Bereits gestartet Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen samstags um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
         }
       ],
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "ARCANADEA",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Are You a Jirai Girl, Chihara-san?",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Because I, the True Saint, was Banished, that Country is Done For!",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "BLESS",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-08"
+        },
+        {
+          "titel": "Dengeki Daisy",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Gacha Girl Corps",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Huo Wang",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Inherit the Winds",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Isshiki-san Wants to Know Love",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Lord of Mysteries",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "MARRIAGETOXIN",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-05"
+        },
+        {
+          "titel": "Mashle: Magic and Muscles",
+          "zusatz": "Staffel 3",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Medaka Kuroiwa is Impervious to My Charms",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-05"
+        },
+        {
+          "titel": "Mercedes and the Waning Moon",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Multi-mind Mayhem",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-06"
+        },
+        {
+          "titel": "My Sword Saint Master Is Too Cute to Live With!",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-03"
+        },
+        {
+          "titel": "Now That We Draw",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-08"
+        },
+        {
+          "titel": "One Punch Man",
+          "zusatz": "Staffel 3, Part 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Red Riding Hood: A Detective Story",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-11"
+        },
+        {
+          "titel": "Reincarnation in the Game World Dan-Katsu",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Sekiro: No Defeat",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": []
+        },
+        {
+          "titel": "Shangri-La Frontier",
+          "zusatz": "Staffel 3",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Shin Oishinbo",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-13"
+        },
+        {
+          "titel": "Spirit Circle",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2026-12-27"
+        },
+        {
+          "titel": "SSS-Class Revival Hunter",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-06"
+        },
+        {
+          "titel": "Star Gate",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2026-12-30"
+        },
+        {
+          "titel": "Tales of Matsurika: The Girl Who Never Forgets",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-05"
+        },
+        {
+          "titel": "The Cat and the Dragon",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-02"
+        },
+        {
+          "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-03"
+        },
+        {
+          "titel": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-01"
+        },
+        {
+          "titel": "The Fledgling Demon Lord’s Starter Shop",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "The Guy She Was Interested In Wasn’t a Guy at All",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-08"
+        },
+        {
+          "titel": "The Kept Man of the Princess Knight",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-03"
+        },
+        {
+          "titel": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2026-12-30"
+        },
+        {
+          "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-13"
+        },
+        {
+          "titel": "Though I Am an Inept Villainess",
+          "zusatz": "2nd Cour",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "Wound & Bandage",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        }
+      ],
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -737,16 +1141,16 @@
       ],
       "dates": [
         {
-          "iso": "2027-01-22",
-          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulär"
+          "iso": "2027-02-19",
+          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 19. Februar 2027 im polyband-Shop und ab dem 26. Februar 2027 im regul"
         },
         {
-          "iso": "2027-01-29",
-          "context": "st voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blue"
+          "iso": "2027-02-26",
+          "context": "t voraussichtlich ab dem 19. Februar 2027 im polyband-Shop und ab dem 26. Februar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blu"
         },
         {
-          "month": "2027-01",
-          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episoden"
+          "month": "2027-02",
+          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Februar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episode"
         }
       ],
       "dub": "ja",
@@ -870,7 +1274,7 @@
           "datum": "2026-12-27"
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -1247,7 +1651,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -1862,7 +2266,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-15"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2152,13 +2556,9 @@
       "platforms": [
         "rtlplus"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-15",
-          "context": "Heidi« (1974) und »Wickie und die starken Männer« (1974-1976), die am 15. Dezember 2026 mit deutscher Synchronisation erscheinen. Die […]"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -2616,7 +3016,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -2707,7 +3107,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",

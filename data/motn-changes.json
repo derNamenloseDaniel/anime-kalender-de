@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 36
+    "2026-12": 39
   },
   "gesehen": {
     "26341901:netflix": {
@@ -19627,7 +19627,29 @@
       "am": "2026-12-14",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "removed:27777480:disney": {
+      "art": "removed",
+      "titel": "Laura's Star",
+      "originalTitel": "Lauras Stern",
+      "imdbId": "tt0836301",
+      "tmdbId": "tv/40625",
+      "dienst": "disney",
+      "am": "2026-12-16",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:60990:prime": {
+      "art": "removed",
+      "titel": "Straight to Video: The B-Movie Odyssey",
+      "originalTitel": "Straight to Video: The B-Movie Odyssey",
+      "imdbId": "tt4515590",
+      "tmdbId": "tv/126775",
+      "dienst": "prime",
+      "am": "2026-12-15",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-15T04:11:09.499Z"
+  "fetchedAt": "2026-12-16T04:11:28.029Z"
 }

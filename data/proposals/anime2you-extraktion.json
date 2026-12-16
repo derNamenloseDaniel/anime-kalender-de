@@ -3722,6 +3722,14 @@
       "vorschlaege": 0,
       "grund": "SATURN-Filialschließung, kein Anime-Bezug"
     },
+    "1085903": {
+      "am": "2026-12-16",
+      "vorschlaege": 6
+    },
+    "1085961": {
+      "am": "2026-12-16",
+      "vorschlaege": 2
+    },
     "1085975": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -3734,6 +3742,20 @@
     "1086054": {
       "am": "2026-12-15",
       "vorschlaege": 1
+    },
+    "1086202": {
+      "am": "2026-12-16",
+      "vorschlaege": 1
+    },
+    "1086211": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "nur japanischer TV-Termin"
+    },
+    "1086224": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -27807,6 +27829,196 @@
       "quelle": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
       "veroeffentlicht": "2026-12-15",
       "gelesenAm": "2026-12-15"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier",
+      "zitat": "Das erste Volume mit den ersten sechs Episoden in der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 als Blu-ray in den Handel, während das zweite Volume mit den Episoden 7 bis 12 am 21. Mai 2027 folgt.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "die ersten sechs Episoden",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085961",
+      "artikel": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "quelle": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier",
+      "zitat": "Das erste Volume mit den ersten sechs Episoden in der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 als Blu-ray in den Handel, während das zweite Volume mit den Episoden 7 bis 12 am 21. Mai 2027 folgt.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-05-21",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "7 bis 12",
+      "unsicher": "Deutsche Sprachfassung im Zitat nur für Volume 1 ausdrücklich genannt.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085961",
+      "artikel": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "quelle": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Die Biene Maja",
+      "zitat": "»Die Biene Maja« Episoden: 104 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "104 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Die Biene Maja",
+      "zitat": "»Die Biene Maja« Episoden: 104 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "104 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Heidi",
+      "zitat": "»Heidi« Episoden: 52 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "52 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Heidi",
+      "zitat": "»Heidi« Episoden: 52 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "52 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Wickie und die starken Männer",
+      "zitat": "»Wickie und die starken Männer« Episoden: 78 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "78 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Wickie und die starken Männer",
+      "zitat": "»Wickie und die starken Männer« Episoden: 78 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "78 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
     }
   ]
 }

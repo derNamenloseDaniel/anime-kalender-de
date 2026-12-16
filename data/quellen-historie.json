@@ -9505,11 +9505,18 @@
   ],
   "auto-176276-disc": [
     {
+      "url": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-19",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1070298/demon-slave-staffel-blu-ray-termin/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-18",
       "sagt": "2027-03-19",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-338-disc": [
@@ -10910,6 +10917,33 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-15",
       "sagt": "2027-03-25",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-209661-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-01-04",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-5341-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-01-13",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-216624-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-01-06",
       "stand": "aktuell"
     }
   ]

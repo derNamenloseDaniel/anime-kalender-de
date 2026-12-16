@@ -6,6 +6,9 @@
  * füllt. `with` löst jeden bloßen Namen im Rumpf dort auf — der Rumpf blieb dadurch Zeile für Zeile
  * unverändert. Lädt im Manifest vor `amazon.js`; Aufruf: `globalThis.AK_KNOPF_ZEICHNEN()`.
  */
+/* Adressschlüssel ohne `autoplay`: Amazon räumt `?autoplay=0` nach dem Laden weg, Antworten blieben sonst „überholt“ (docs/wissen/erweiterung.md, 16.12.2026). */
+globalThis.akPrimeAdressSchluessel = (adresse) =>
+  typeof adresse === 'string' ? adresse.replace(/([?&])autoplay(=[^&]*)?(&|$)/g, (_, vor, _wert, nach) => (nach ? vor : '')) : adresse
 globalThis.AK_ZEICHNEN_WELT = { __proto__: null }
 with (globalThis.AK_ZEICHNEN_WELT) {
   globalThis.AK_KNOPF_ZEICHNEN = function zeichnenRoh() {
@@ -236,7 +239,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     if (!veraltet) widerspruchSeit = 0
     else if (!widerspruchSeit) widerspruchSeit = Date.now()
     /* Gewartet wird auf die Antwort zur jetzigen Adresse, nicht auf einen frischen Quelltext (Golden Kamuy S3); kommt keine, bleibt das Neuladen. */
-    const nochKeineAntwort = gesehen.fuerAdresse !== location.pathname + location.search
+    const nochKeineAntwort = gesehen.fuerAdresse !== globalThis.akPrimeAdressSchluessel(location.pathname + location.search)
     if (nochKeineAntwort && veraltet) {
       const wartetAufStaffel = Date.now() - widerspruchSeit < WIDERSPRUCH_MS
       knopf.disabled = wartetAufStaffel
@@ -278,7 +281,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       const adrStaffel = staffelAusAdresse()
       const qtStaffel = quelltextPasst() ? staffelAusSeite() : null
       /* Nur solange noch keine Antwort für diese Adresse da ist: bei einem Kanal-Titel bliebe der Quelltext dauerhaft alt und der Riegel zu (Kill Blue). */
-      const frischeAntwort = gesehen?.fuerAdresse === location.pathname + location.search
+      const frischeAntwort = gesehen?.fuerAdresse === globalThis.akPrimeAdressSchluessel(location.pathname + location.search)
       if (!frischeAntwort && Number.isFinite(adrStaffel) && Number.isFinite(qtStaffel) && adrStaffel !== qtStaffel) {
         notiere('staffel-uneins', { adresse: adrStaffel, quelltext: qtStaffel })
         knopf.style.display = ''
@@ -847,7 +850,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     if (istFilmSeite() && !quelltextVeraltet() && !gesehen.jeFolge.size) {
       const film = filmAusSeite()
       if (film) {
-        gesehen.fuerAdresse = location.pathname + location.search
+        gesehen.fuerAdresse = globalThis.akPrimeAdressSchluessel(location.pathname + location.search)
         gesehen.gesamt = null
         gesehen.jeFolge.set(1, film.sprachen)
         gesehen.nummern.add(1)

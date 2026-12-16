@@ -67,6 +67,7 @@ export default [
         akDebugLeiste: 'readonly',
         akBerichtSchalter: 'readonly',
         akPrimeHatTitelseite: 'readonly',
+        akPrimeAdressSchluessel: 'readonly',
         akPrimeVergleich: 'readonly',
         akPrimeStartKennung: 'readonly',
         akPrimeFrameAdresse: 'readonly',

@@ -387,7 +387,7 @@ function veraltetTest(schritte) {
   pruefe('eine Meldung ohne Adresse zaehlt weiterhin', nimmAn(undefined, clannad) === true)
 
   const quelle = require('node:fs').readFileSync(require('node:path').resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + require('node:fs').readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
-  pruefe('der Empfaenger prueft die Adresse', /e\.data\.fuerAdresse !== location\.pathname/.test(quelle))
+  pruefe('der Empfaenger prueft die Adresse', /akPrimeAdressSchluessel\(e\.data\.fuerAdresse\) !== globalThis\.akPrimeAdressSchluessel\(location\.pathname \+ location\.search\)/.test(quelle))
   /* Free!, 15.09.2026: „S1, S2, S3 gemeldet" auf einer Seite mit einer Staffel. */
   const kurz = /function gemeldetKurz\(asinEintrag\) \{[\s\S]*?\n  \}/.exec(quelle)?.[0] ?? ''
   /* Touken Ranbu, 15.09.2026: Die bestätigte Auswahl kam nach dem ersten Zeichnen und löste keins mehr aus. */

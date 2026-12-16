@@ -199,3 +199,5 @@ Present findings as:
 2. **Top Issues** - Prioritized list of problems with estimated impact (high/medium/low)
 3. **Recommendations** - Specific, actionable fixes with code snippets or config changes
 4. **Codebase Findings** - Framework/bundler detected, optimization opportunities (omit if no codebase access)
+
+Dach: Skill [performance-zuerst](../performance-zuerst/SKILL.md) (Laufzeitlast von Takt, Regex, Schleifen, DOM, Abrufen; Wächter `tools/takt-wache.mjs`, `tools/regex-last.mjs`).

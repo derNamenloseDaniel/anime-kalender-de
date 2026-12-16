@@ -1,0 +1,86 @@
+[
+  {
+    "datei": "extension/adn.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(pruefeAdresse, 1000)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/amazon-leser.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(takt, 2000)",
+    "grund": "Adresswächter: der Rumpf vergleicht laut Kommentar/Code zuerst die Adresse und steigt bei unverändertem Stand sofort aus (amazon.js adresseNeuPruefen: `if (location.href === letzteAdresse) return`); kein Abbruch nötig, solange der Rumpf so bleibt. Rumpf nicht neu gemessen."
+  },
+  {
+    "datei": "extension/amazon.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(adresseNeuPruefen, 150)",
+    "grund": "Adresswächter: der Rumpf vergleicht laut Kommentar/Code zuerst die Adresse und steigt bei unverändertem Stand sofort aus (amazon.js adresseNeuPruefen: `if (location.href === letzteAdresse) return`); kein Abbruch nötig, solange der Rumpf so bleibt. Rumpf nicht neu gemessen."
+  },
+  {
+    "datei": "extension/amazon.js",
+    "art": "setTimeout-Kette",
+    "aufruf": "setTimeout(primeTakt, 500)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): `primeTakt` läuft als Dauerkette alle 500 ms ohne Leerlauf-Bremse (anders als `taktGeber` in `taktBremse`); `primeKoordinieren()` vor einem Fix mit `tools/prime-last-messen.mjs` messen, ob ein Takt ohne Fortschritt noch teuer ist."
+  },
+  {
+    "datei": "extension/box.js",
+    "art": "MutationObserver",
+    "aufruf": "new MutationObserver(akPruefen)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/box.js",
+    "art": "MutationObserver",
+    "aufruf": "new MutationObserver(pruefen)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/box.js",
+    "art": "MutationObserver",
+    "aufruf": "new MutationObserver(pruefen)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/disney-durchgang.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(lauf.takt, 5000)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/disney.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(pruefeAdresse, 1000)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/leser.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(melden, 250)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/melder.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(pfadPruefen, 1000)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/melder.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(() => {",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/netflix-profilwahl.js",
+    "art": "setInterval",
+    "aufruf": "setInterval(() => {",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  },
+  {
+    "datei": "extension/netflix-stumm.js",
+    "art": "MutationObserver",
+    "aufruf": "new MutationObserver((eintraege) => {",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
+  }
+]

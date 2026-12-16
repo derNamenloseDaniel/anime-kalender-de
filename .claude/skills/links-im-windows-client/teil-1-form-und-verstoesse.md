@@ -2,8 +2,6 @@
 
 Teil 1 von 4 des Skills `links-im-windows-client`; Einstieg: [SKILL.md](SKILL.md).
 
-# Dateilinks im Claude-Windows-Client
-
 Es gibt genau **eine** verlässliche Form (geprüft 08.08.2026, Stand des Windows-Clients):
 
 ```

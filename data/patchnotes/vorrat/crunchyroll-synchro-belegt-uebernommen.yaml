@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Vier Titel zeigen ihre belegte Synchro bei Crunchyroll
+untertitel: Darunter K-On! The Movie und Steins;Gate 0
+wartetAuf: "Bestandsbau, der den Befund des Sammlers aus data/crunchyroll-offene.json auch an spät entstandenen Wegen übernimmt. Probe: public/data/titles.json, Titel 9617, 21127, 101166 und 107068, Crunchyroll-Weg trägt dub: true (am 16.12.2026 alle vier ohne dub). Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-16'

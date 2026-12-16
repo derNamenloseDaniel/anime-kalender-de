@@ -5355,10 +5355,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * und eine überholte Antwort ist schlimmer als keine.
    */
   function antwortUeberholt(e) {
-    return (
-      typeof e?.data?.fuerAdresse === 'string' &&
-      e.data.fuerAdresse !== location.pathname + location.search
-    )
+    return typeof e?.data?.fuerAdresse === 'string' && globalThis.akPrimeAdressSchluessel(e.data.fuerAdresse) !== globalThis.akPrimeAdressSchluessel(location.pathname + location.search)
   }
 
   /**
@@ -5403,7 +5400,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
   */
   function standAnAntwortBinden(e) {
-    const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
+    const jetzigeAdresse = globalThis.akPrimeAdressSchluessel(e.data.fuerAdresse ?? location.pathname + location.search)
     antwortVermerken(e, jetzigeAdresse)
     /*
       **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**

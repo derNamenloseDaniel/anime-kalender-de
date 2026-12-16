@@ -350,6 +350,18 @@ davor war verlorene Zeit.
 Empfänger verwirft Fremdes. Hier ist es `fuerAdresse` an jeder Mitleser-Meldung. Eine überholte
 Antwort ist schlimmer als keine — sie sieht aus wie ein Ergebnis.
 
+**Die Kehrseite (16.12.2026): Ein zu strenger Adressvergleich verwirft alles.** Seit F177 (13.12.)
+öffnet die Seite Prime-Titel mit `?autoplay=0`. Amazon räumt den Parameter etwa eine Sekunde nach
+dem Laden per `replaceState` weg, auch ohne jede Erweiterung. Der Mitleser stempelte seine
+Antworten mit der Startadresse samt Parameter, `amazon.js` verglich roh mit der geräumten Adresse
+und warf **jede** Antwort als überholt weg: 0 von 7 Folgen, nie Sparmodus, der 500-ms-Takt
+arbeitete dauerhaft 412 ms (Spitze 956 ms). Daniel sah es als Prime-Tab mit 100 % CPU, Hover
+hakte sekundenlang (Devils' Crest aus „Verpasst?“). Seitdem vergleicht jede Stelle an
+`fuerAdresse` nur den Schlüssel `akPrimeAdressSchluessel(…)` (`amazon-knopf-zeichnen.js`), der
+`autoplay` weglässt; Test `amazon-autoplay-adresse.test.cjs`. Hängt die Seite künftig einen
+weiteren Parameter an Prime-Links, den Amazon wegräumt, gehört er in diesen Schlüssel, und
+`node tools/prime-last-messen.mjs <adresse>` misst vor dem Merge, ob der Sparmodus greift.
+
 
 ### Ein `let` weiter unten ist kein `undefined`, sondern ein Absturz
 

@@ -2,8 +2,6 @@
 
 Teil 1 von 4 des Skills `korrektur-schaerft-die-regel`; Einstieg: [SKILL.md](SKILL.md).
 
-# Eine Korrektur gilt der Regel, nicht dem Einzelfall
-
 Wenn Daniel eine Arbeitsweise korrigiert, ist der Einzelfall die kleinere Hälfte.
 Die größere: **Irgendein Dokument hat diesen Fehler zugelassen** — eine Regel in
 `.claude/rules/`, ein Skill, eine `CLAUDE.md`, ein Memory. Solange dieses Dokument

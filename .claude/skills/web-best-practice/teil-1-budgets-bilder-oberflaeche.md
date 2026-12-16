@@ -2,8 +2,6 @@
 
 Teil 1 von 2 des Skills `web-best-practice`; Einstieg: [SKILL.md](SKILL.md).
 
-# Web-Best-Practice — vor der Entscheidung lesen, nicht nachher messen
-
 **Leitziel (Daniel, 07.10.2026):** eine möglichst perfekt entwickelte Webseite — auf einem Handy mit schwacher Leitung immer
 schnell und flüssig. Best Practice gilt bei **jeder** Entscheidung, nicht nur bei Performance-Aufgaben.
 

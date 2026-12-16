@@ -17,10 +17,12 @@ description: "Deutsche Synchro eines Titels belegen: Quellenreihenfolge, Suche �
 - Eine Titelangabe belegt keine Folge; Tonspurliste für den ganzen Titel gilt nur bei Filmen.
 - Ein Lauf mit blockierten oder fehlgeschlagenen Aufrufen ist nicht verwertbar: Nichtauskunft ist kein Befund.
 - Ein Beleg gilt nur für die genannte Staffel.
+- Erster Schritt jedes Laufs ist die Netzprobe (Stand 16.12.2026): WebFetch auf je eine Seite von `de.wikipedia.org`, `api.themoviedb.org` und `www.justwatch.com` oder ein Repo-Werkzeug, das wirklich abruft; Einzelheiten in Teil 2, vor dem Lauf lesen.
+- curl ist für Bauer verboten (`.claude/agents/bauer.md:13`); die Synchronkartei ist laut Teil 2 untersagt (`docs/wissen/quellen.md`), dort nachlesen, bevor sie angesprochen wird.
 
 ## Teile
 
 Jede Datei liegt im Skill-Ordner und wird nur bei Bedarf gelesen.
 
 - [teil-1-stufen-und-suche.md](teil-1-stufen-und-suche.md) — Beleg-Stufen, Suche über alle Typen und Titelvarianten, Anime2You-Suche; lesen vor jeder Beleg-Recherche.
-- [teil-2-lauf-und-folgestellen.md](teil-2-lauf-und-folgestellen.md) — Rest: wann ein Lauf zählt (Netzprobe, Nichtauskunft ist kein Befund), Eichfall Nezha, Folgestellen beim Umhängen von Belegen, Handbeleg-Block mit Lücken-Titel, Beleg gilt nur für die genannte Staffel; lesen beim Auswerten eines Laufs und beim Eintragen.
+- [teil-2-lauf-und-folgestellen.md](teil-2-lauf-und-folgestellen.md) — Rest: wann ein Lauf zählt, Erster Schritt jedes Laufs (Netzprobe, Stand 16.12.2026), Eichfall Nezha, Folgestellen beim Umhängen von Belegen, Handbeleg-Block mit Lücken-Titel, Beleg gilt nur für die genannte Staffel; lesen vor jedem Lauf (Netzprobe) und beim Auswerten und Eintragen.

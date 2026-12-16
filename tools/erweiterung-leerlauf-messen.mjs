@@ -7,7 +7,7 @@
  * „Takt ohne Fortschritt“. Gemessen wird dieselbe Seite einmal ohne und einmal mit Erweiterung über `Performance.getMetrics`
  * (Aufgabenzeit, Skriptzeit, Layouts, Stil-Neuberechnungen); der Unterschied ist die Last der Erweiterung.
  *
- * Aufruf: `node tools/erweiterung-leerlauf-messen.mjs [netflix|disney|adn|prime …] [--dauer 20]`
+ * Aufruf: `node tools/erweiterung-leerlauf-messen.mjs [netflix|disney|adn|prime …] [--dauer 20] [--anlauf s] [--profil [--top 8]] [--sturm]`
  * Ausgabe je Seite: Aufgabenzeit in ms je Sekunde (CPU-Anteil in %), Skriptzeit, Layouts und Stil-Neuberechnungen je Sekunde.
  * Exit 1, wenn die Erweiterung im Leerlauf mehr als `GRENZE_PROZENT` der Zeit des Hauptstrangs braucht. Lokal und einzeln, nie in CI.
  */
@@ -27,8 +27,8 @@ const DAUER_S = Number(arg('dauer', 20))
 const STURM = process.argv.includes('--sturm')
 /** `--profil`: zeigt, in welchen Funktionen der Erweiterung die Zeit steckt (Stichproben alle 0,2 ms, nur Eigenzeit). */
 const PROFIL = process.argv.includes('--profil')
-/** Wartezeit vor der Messung (s): lang genug, dass Sparmodi greifen (Prime: Leerlauf-Bremse nach 30 s). */
-const ANLAUF_S = Number(arg('anlauf', 8))
+/** Wartezeit vor der Messung (s): lang genug, dass Sparmodi greifen (Prime: Leerlauf-Bremse nach 30 s, daher 35 s). */
+const ANLAUF_S = (name) => Number(arg('anlauf', name === 'prime' ? 35 : 8))
 
 /** Aufbau der Seite: viele Knoten, damit Abfragen über das Dokument Gewicht haben. */
 const knoten = (n) => Array.from({ length: n }, (_, i) => `<div class="k${i % 7}" data-i="${i}"><span>Zeile ${i}</span><a href="/x/${i}">Link ${i}</a></div>`).join('')
@@ -67,7 +67,7 @@ async function messe(name, mitErweiterung) {
     await cdp.send('Runtime.enable')
     await cdp.send('Performance.enable')
     await page.goto(adresse, { waitUntil: 'load', timeout: 30000 })
-    await page.waitForTimeout(ANLAUF_S * 1000) // Anlauf der Erweiterung (document_idle, schnelle Anfangstakte) abwarten
+    await page.waitForTimeout(ANLAUF_S(name) * 1000) // Anlauf der Erweiterung (document_idle, schnelle Anfangstakte) abwarten
     const lies = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]))
     const a = await lies()
     if (PROFIL && mitErweiterung) {

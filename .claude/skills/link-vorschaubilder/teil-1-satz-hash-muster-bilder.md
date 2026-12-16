@@ -2,8 +2,6 @@
 
 Teil 1 von 2 des Skills `link-vorschaubilder`; Einstieg: [SKILL.md](SKILL.md).
 
-# Link-Vorschaubilder
-
 ## Der eine Satz, aus dem alles folgt
 
 **Kein einziger dieser Dienste führt JavaScript aus.** WhatsApp, Discord, Telegram, Slack,

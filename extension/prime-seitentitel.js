@@ -4,6 +4,26 @@
  * Lädt im Manifest vor `amazon.js`.
  */
 {
+  /**
+   * Stelle des Ankers „␣– Staffel N“ (Beginn des Leerraums vor dem Strich), sonst null — dieselbe Stelle wie
+   * `/\s+[-–—]\s+(?:Staffel|Season)\s+\d+/i.exec(html).index`, aber in linearer Zeit.
+   *
+   * **Das führende `\s+` war quadratisch (16.12.2026, E168):** Ohne Treffer — Devils' Crest hat kein Staffel-Auswahlfeld —
+   * startet der Motor an jedem Zeichen eines Leerraumblocks und läuft bis zu dessen Ende: 20 000 Leerzeichen am Stück
+   * 303 ms, 50 000 schon 1,9 s je Aufruf. In Daniels angemeldetem Prime-Tab waren das 82 % der Rechenzeit (Trace
+   * 17:20, `akPrimeTitelAusAuswahlfeld` 9,9 s von 12 s), Tab über 100 % CPU. Jetzt beginnt die Suche am Strich, der
+   * Leerraum davor wird rückwärts gezählt; jeder Leerraumblock wird höchstens zweimal gelesen.
+   */
+  const staffelAnker = (html) => {
+    const nachStrich = /[-–—]\s+(?:Staffel|Season)\s+\d+/gi
+    for (let m = nachStrich.exec(html); m; m = nachStrich.exec(html)) {
+      let start = m.index
+      while (start > 0 && /\s/.test(html[start - 1])) start--
+      if (start < m.index) return start
+    }
+    return null
+  }
+
   /** Der Serientitel aus dem Auswahlfeld der Staffeln, gelesen vor dem Anker „– Staffel N"; sonst null. */
   globalThis.akPrimeTitelAusAuswahlfeld = (html, saeubern) => {
     /**
@@ -53,9 +73,9 @@
      * höchstens so viele Startstellen wie es Trennzeichen gibt, statt einer je
      * Zeichen.
      */
-    const anker = /\s+[-–—]\s+(?:Staffel|Season)\s+\d+/i.exec(html)
-    if (anker) {
-      const davor = html.slice(Math.max(0, anker.index - 120), anker.index)
+    const anker = staffelAnker(html)
+    if (anker !== null) {
+      const davor = html.slice(Math.max(0, anker - 120), anker)
       const ausAuswahl = /([^<>"]{3,120})$/.exec(davor)?.[1]
       if (ausAuswahl) {
         const sauber = saeubern(ausAuswahl)

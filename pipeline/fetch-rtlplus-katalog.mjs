@@ -47,7 +47,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { todayIso } from '../shared/time.ts'
-import { pruefeGattungen, uebernimmKandidaten } from './lib/rtlplus-gattung.ts'
+import { jahrFensterVon, pruefeGattungen, uebernimmKandidaten } from './lib/rtlplus-gattung.ts'
 
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -135,7 +135,7 @@ for (const [i, karte] of arbeit.entries()) {
     if (!t) continue
     const url = `https://plus.rtl.de/${pfad}`
     const liste = kandidaten.get(String(t.id)) ?? []
-    if (!liste.some((k) => k.url === url)) liste.push({ url, slug: pfad, titel: t.titleDe ?? t.titleEn ?? null })
+    if (!liste.some((k) => k.url === url)) liste.push({ url, slug: pfad, titel: t.titleDe ?? t.titleEn ?? null, fenster: jahrFensterVon(t) })
     kandidaten.set(String(t.id), liste)
   }
   if ((i + 1) % 20 === 0) console.log(`[rtlplus] ${i + 1}/${arbeit.length} Karten, ${kandidaten.size} Titel mit Treffer`)
@@ -156,6 +156,15 @@ const geprueft = aufnahme.neu.length + aufnahme.verworfen.length + aufnahme.unkl
 console.log(
   `[rtlplus] Gattung: ${geprueft} Seiten geprüft, ${verworfen} Hörbücher/Hörspiele verworfen, ${ohneAuskunft} ohne Auskunft, ${aufnahme.uebersprungen} bekannte Hörbuch-Adressen übersprungen`,
 )
+
+/*
+  Gleichnamige Serien (Wickie 1974 und CGI 2013): das Erstausstrahlungsjahr der Seite muss ins Fenster des Titels fallen
+  (`jahrFensterVon`). Widerspruch oder fehlende Angabe ordnet nicht zu und wird hier gezählt und namentlich gemeldet.
+*/
+console.log(
+  `[rtlplus] Jahr: ${aufnahme.jahrWiderspruch.length} Treffer mit widersprechendem Seitenjahr nicht zugeordnet, ${aufnahme.jahrOhneAngabe.length} ohne Jahresangabe auf der Seite`,
+)
+for (const z of [...aufnahme.jahrWiderspruch, ...aufnahme.jahrOhneAngabe]) console.log(`[rtlplus]   Jahr offen: ${z}`)
 
 writeFileSync(ZIEL, `${JSON.stringify({ ...gattung.bestand, _verworfen: aufnahme.hoerbuecher }, null, 2)}\n`, 'utf8')
 console.log(

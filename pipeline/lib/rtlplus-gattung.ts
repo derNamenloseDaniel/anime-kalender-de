@@ -60,7 +60,52 @@ export async function pruefeGattungen(
   return { bestand: neu, verworfen, unklar, geprueft }
 }
 
-export type Kandidat = { url: string; slug: string; titel: string | null }
+/** Jahre, in denen die RTL+-Seite eines Titels liegen darf (unser Erstjahr minus 1 bis Jahr der deutschen Erstausgabe plus 1). */
+export type JahrFenster = { von: number; bis: number }
+
+export type JahrUrteil = 'passt' | 'widerspruch' | 'ohne-angabe'
+
+const JAHR = /^(?:19|20)\d{2}/
+
+/**
+ * Das Erstausstrahlungsjahr einer RTL+-Seite: aus den JSON-LD-Blöcken (`TVSeries`/`Movie`: datePublished, dateCreated,
+ * startDate, copyrightYear), sonst aus dem Seitentext „Erstausstrahlung … <Jahr>“. Ohne beides `undefined`.
+ * Achtung: die Feldnamen sind nach schema.org und dem Befund vom 15.12. angesetzt, nicht an einem gespeicherten Abruf
+ * belegt (plus.rtl.de war beim Bau gesperrt); fehlt die Angabe, ist das Urteil `ohne-angabe`, nie `passt`.
+ */
+export function rtlJahr(html: string): number | undefined {
+  for (const m of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const j = JSON.parse(m[1]!) as Record<string, unknown>
+      for (const block of (Array.isArray(j) ? j : [j]) as Record<string, unknown>[]) {
+        if (block?.['@type'] !== 'TVSeries' && block?.['@type'] !== 'Movie') continue
+        for (const feld of ['datePublished', 'dateCreated', 'startDate', 'copyrightYear']) {
+          const wert = String(block[feld] ?? '')
+          if (JAHR.test(wert)) return Number(wert.slice(0, 4))
+        }
+      }
+    } catch {
+      /* kaputter Block: kein Jahr daraus */
+    }
+  }
+  const text = /Erstausstrahlung[^0-9<]{0,40}((?:19|20)\d{2})/.exec(html)
+  return text ? Number(text[1]) : undefined
+}
+
+/** Seitenjahr gegen das Fenster des Titels: außerhalb = Widerspruch (gleichnamiges Remake), fehlend = ohne Angabe. */
+export function jahrUrteil(seitenJahr: number | undefined, fenster: JahrFenster): JahrUrteil {
+  if (seitenJahr === undefined) return 'ohne-angabe'
+  return seitenJahr >= fenster.von && seitenJahr <= fenster.bis ? 'passt' : 'widerspruch'
+}
+
+/** Fenster aus Titeldaten (`jpYear`, `deErstausgabe.von`); ohne Erstjahr `undefined` (dann bleibt der Treffer ungeprüft). */
+export function jahrFensterVon(t: { jpYear?: number | null; deErstausgabe?: { von?: string | null } | null }): JahrFenster | undefined {
+  if (typeof t.jpYear !== 'number') return undefined
+  const de = Number(t.deErstausgabe?.von?.slice(0, 4))
+  return { von: t.jpYear - 1, bis: Math.max(t.jpYear, Number.isFinite(de) ? de : t.jpYear) + 1 }
+}
+
+export type Kandidat = { url: string; slug: string; titel: string | null; fenster?: JahrFenster }
 
 /** Bekannte Hörbuch-Adressen (Adresse → Tag der Feststellung) werden so lange nicht erneut gelesen. */
 export const HOERBUCH_NEU_LESEN_NACH_TAGEN = 90
@@ -74,6 +119,10 @@ export type KandidatenLauf = {
   unklar: string[]
   hoerbuecher: Record<string, string>
   uebersprungen: number
+  /** Treffer, deren Seitenjahr dem Titel widerspricht (`<id> <Adresse> Jahr <n>`): nicht zugeordnet, ein vorhandener Eintrag fällt weg. */
+  jahrWiderspruch: string[]
+  /** Treffer ohne Jahresangabe auf der Seite (`<id> <Adresse>`): neu nicht zugeordnet, ein alter Eintrag bleibt ungeprüft. */
+  jahrOhneAngabe: string[]
 }
 
 /**
@@ -95,10 +144,13 @@ export async function uebernimmKandidaten(
   const unklar: string[] = []
   const ergebnis = { ...bestand }
   const hoerbuecher = { ...bekannt }
+  const jahrWiderspruch: string[] = []
+  const jahrOhneAngabe: string[] = []
   let uebersprungen = 0
   for (const [id, liste] of kandidaten) {
     const alt = ergebnis[id]
-    if (alt?.gattung === 'video' && liste.some((k) => k.url === alt.url)) continue
+    const jahrGeprueft = alt?.jahr !== undefined || !liste.some((k) => k.fenster)
+    if (alt?.gattung === 'video' && jahrGeprueft && liste.some((k) => k.url === alt.url)) continue
     for (const k of liste) {
       const seit = bekannt[k.url]
       if (seit !== undefined && tageZwischen(seit, heute) < HOERBUCH_NEU_LESEN_NACH_TAGEN) {
@@ -106,7 +158,8 @@ export async function uebernimmKandidaten(
         continue
       }
       try {
-        const gattung = rtlGattung(await hole(k.url))
+        const html = await hole(k.url)
+        const gattung = rtlGattung(html)
         await pause()
         if (gattung === 'nicht-video') {
           verworfen.push(k.url)
@@ -114,7 +167,20 @@ export async function uebernimmKandidaten(
           melde(`[rtlplus] verworfen (Hörbuch/Hörspiel): ${id} ${k.url}`)
           continue
         }
-        ergebnis[id] = { url: k.url, slug: k.slug, titel: k.titel, gefundenAm: heute, gattung }
+        const seitenJahr = rtlJahr(html)
+        const urteil = k.fenster ? jahrUrteil(seitenJahr, k.fenster) : 'passt'
+        if (urteil === 'widerspruch') {
+          jahrWiderspruch.push(`${id} ${k.url} Jahr ${seitenJahr}`)
+          melde(`[rtlplus] Jahr widerspricht (${id}): ${k.url} nennt ${seitenJahr}, erwartet ${k.fenster!.von}-${k.fenster!.bis}`)
+          if (alt?.url === k.url) delete ergebnis[id]
+          continue
+        }
+        if (urteil === 'ohne-angabe') {
+          jahrOhneAngabe.push(`${id} ${k.url}`)
+          melde(`[rtlplus] Jahr fehlt auf der Seite (${id}): ${k.url}`)
+          continue
+        }
+        ergebnis[id] = { url: k.url, slug: k.slug, titel: k.titel, gefundenAm: heute, gattung, ...(seitenJahr === undefined ? {} : { jahr: seitenJahr }) }
         neu.push(id)
         melde(`[rtlplus]   ${k.titel} → ${k.url}`)
         break
@@ -125,5 +191,5 @@ export async function uebernimmKandidaten(
       }
     }
   }
-  return { bestand: ergebnis, neu, verworfen, unklar, hoerbuecher, uebersprungen }
+  return { bestand: ergebnis, neu, verworfen, unklar, hoerbuecher, uebersprungen, jahrWiderspruch, jahrOhneAngabe }
 }

@@ -74,7 +74,7 @@ export function importeVon(datei, lies = (p) => readFileSync(join(WURZEL, p), 'u
   return ziele
 }
 
-/** Skripte samt allem, was sie aus `tools/` importieren (abgeschlossene Hülle; `shared/` ist Anwendungscode, den löst `web/src` aus). */
+/** Skripte samt allem, was sie aus `tools/` importieren (abgeschlossene Hülle; `shared/` ist Anwendungscode und löst die Aussehen-Jobs selbst aus). */
 export function huelle(start, lies) {
   const alle = new Set(start)
   for (const datei of alle) importeVon(datei, lies).filter((z) => z.startsWith('tools/')).forEach((z) => alle.add(z))

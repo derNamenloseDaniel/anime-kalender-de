@@ -1,23 +1,5 @@
 [
   {
-    "datei": "extension/box.js",
-    "art": "MutationObserver",
-    "aufruf": "new MutationObserver(akPruefen)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  },
-  {
-    "datei": "extension/box.js",
-    "art": "MutationObserver",
-    "aufruf": "new MutationObserver(pruefen)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  },
-  {
-    "datei": "extension/box.js",
-    "art": "MutationObserver",
-    "aufruf": "new MutationObserver(pruefen)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): Dauertakt/Beobachter ohne Bremse, Rumpf bei diesem PR nicht gemessen; mit `tools/tempo-kern.mjs`/`leerlauf-tempo.mjs` Rechenzeit je Takt messen, dann Sparmodus bei Leerlauf oder `// takt-ok: <Messwert>` setzen."
-  },
-  {
     "datei": "extension/disney-durchgang.js",
     "art": "setInterval",
     "aufruf": "setInterval(lauf.takt, 5000)",

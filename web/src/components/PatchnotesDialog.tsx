@@ -4,7 +4,8 @@ import { createPortal } from 'react-dom'
 import type { Patchnote } from '@shared/patchnotes.ts'
 import { addDays, todayIso } from '@shared/time.ts'
 import { useEscape } from '../lib/escape.ts'
-import { ladePatchnotes } from '../lib/patchnotes.ts'
+import { ladePatchnotes, teileNachFassung } from '../lib/patchnotes.ts'
+import { PatchNeuladenKasten } from './PatchNeuladenKasten.tsx'
 import { PT } from '../lib/patchnotes-texte.ts'
 import { PatchFilter, PatchKopf, PatchTagBlock, SCHLIESS_MS, fokusfalle, useWischen } from './patchnotes-teile.tsx'
 import { tageVon, type Filter } from '../lib/patchnotes-tage.ts'
@@ -55,7 +56,10 @@ export default function PatchnotesDialog({ laden, beiZu }: { laden: Promise<Patc
   const wischen = useWischen(panel, () => schliessen('wisch'))
   const alle = useMemo(() => (Array.isArray(liste) ? liste : []), [liste])
   const zaehl = useMemo(() => ({ alles: alle.length, feature: alle.filter((n) => n.kategorie === 'feature').length, bugfix: alle.filter((n) => n.kategorie === 'bugfix').length }), [alle])
-  const tage = useMemo(() => tageVon(alle, filter), [alle, filter])
+  // Alter Tab: was diese Fassung nicht kennt, steht oben im Kasten „Neuladen für folgende Patches“ (Daniel, 16.12.2026).
+  const teile = useMemo(() => teileNachFassung(alle), [alle])
+  const tage = useMemo(() => tageVon(teile.bekannt, filter), [teile, filter])
+  const neuerTage = useMemo(() => tageVon(teile.neuer, filter), [teile, filter])
   const heute = todayIso()
 
   return createPortal(
@@ -77,7 +81,8 @@ export default function PatchnotesDialog({ laden, beiZu }: { laden: Promise<Patc
               </button>
             </div>
           )}
-          {Array.isArray(liste) && !tage.length && <div className="pn-leer">{PT.leer}</div>}
+          <PatchNeuladenKasten tage={neuerTage} heute={heute} schliessen={zu} />
+          {Array.isArray(liste) && !tage.length && !neuerTage.length && <div className="pn-leer">{PT.leer}</div>}
           {tage.map((tag, i) => (
             <PatchTagBlock key={tag.datum} tag={tag} index={i} heute={heute} gestern={addDays(heute, -1)} schliessen={zu} />
           ))}

@@ -113,7 +113,7 @@ hashAufraeumen(parseHash('#/empfehlung'), {
   verlauf: { state: null, replaceState: (_s: unknown, _t: string, url?: string | URL | null) => void ersetzt.push(String(url)), pushState() {}, back() {} },
   base: '',
 })
-pruefe('die Adressleiste zeigt danach #/entdecken', ersetzt.length === 1 && ersetzt[0].endsWith('#/entdecken'), ersetzt)
+pruefe('die Adressleiste zeigt danach /entdecken/ (eigene Seite, Reiter nur im Pfad)', ersetzt.length === 1 && ersetzt[0] === '/entdecken/', ersetzt)
 
 console.log(`empfehlung-sichtbar: ${verletzt === 0 ? 'alle Zusicherungen erfüllt' : `${verletzt} verletzt`}`)
 process.exit(verletzt === 0 ? 0 : 1)

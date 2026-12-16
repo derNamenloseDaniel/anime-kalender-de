@@ -120,8 +120,8 @@ function main(): void {
    */
   const volleTitel = new Map(ladeAlleTitel().map((t) => [t.id, t]))
   schreibeUebersicht(releases, titleById, belegteTermine(releases, volleTitel), today, before, after, ROOT_TAG, adresseVon)
-  /* Reiter mit eigener Vorschau (`/verpasst/`): Markenbild statt Tagesbild, Text ohne Nutzerdaten. */
-  log(`Reiter-Seiten: ${schreibeAnsichtSeiten(DIST, before, after, SITE, standardKennung).join(', ')}`)
+  /* Reiter mit eigener Vorschau (`/verpasst/`, `/news/` …): je Reiter ein eigenes Bild (`og/ansicht-<Reiter>.jpg`), Text ohne Nutzerdaten. */
+  log(`Reiter-Seiten: ${schreibeAnsichtSeiten(DIST, before, after, SITE, today).join(', ')}`)
   /* Zuerst die Titelseiten samt Verzeichnis: Die Startseite verlinkt dessen Buchstaben. */
   const buchstaben = schreibeAlleTitelSeiten(akVon, kennungsZeilen, { before, after, rootTag: ROOT_TAG, today, synopses, jeTitel, standardKennung, masse: ladeVorschauMasse() })
   const startVorlage = startseiteFuerTag(template, SITE, releases, volleTitel, today, DIST)

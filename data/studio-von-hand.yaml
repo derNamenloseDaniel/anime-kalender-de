@@ -156,3 +156,12 @@
   studios: [AQUA ARIS]
   quellen:
     - https://myanimelist.net/anime/45999
+# Abruf 16.12.2026 (Wikipedia-Infobox; Auftrag N-408; 7 weitere Titel ohne eindeutige Quelle bleiben offen)
+- id: 2033
+  studios: [Kinétique]
+  quellen:
+    - https://en.wikipedia.org/wiki/Tamala_2010:_A_Punk_Cat_in_Space
+- id: 102501
+  studios: [Fantasia Animation]
+  quellen:
+    - https://en.wikipedia.org/wiki/Shaolin_Wuzang

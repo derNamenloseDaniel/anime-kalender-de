@@ -585,7 +585,7 @@ jobs:
           mkdir dist
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
           [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
-          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/assets-speicher" || fehler "Vorversion nicht eingemischt"
+          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/merker-eigen.json" || fehler "Vorversion nicht eingemischt"
           npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
 
       # Probe (Ausfall 03.12.2026): liefert die Domain das Bündel? Rot färbt diesen Job (anders als der Upload davor), damit der Fehler nicht still bleibt.
@@ -595,8 +595,9 @@ jobs:
         run: node tools/worker-probe.mjs dist
 
       # Pushes der Daten-App laufen in einer eigenen Gruppe (`app-push-<run_id>`), also parallel zu einem Code-Deploy. Zwei Läufe stellen denselben Stand her und speichern je einen neuen Schlüssel;
-      # der zuletzt gespeicherte gewinnt. Darum nimmt dieser Lauf vor dem Speichern nach, was ein anderer inzwischen gespeichert hat (Dateien werden nur ergänzt, nie entfernt; der Merker
-      # des anderen ersetzt unseren, unsere Dateien zählen dann beim nächsten Lauf ab „jetzt“, das verlängert höchstens). Ein enges Fenster von Sekunden bleibt; verloren ginge dann nur Behaltenes.
+      # der zuletzt gespeicherte gewinnt. Darum nimmt dieser Lauf vor dem Speichern nach, was ein anderer inzwischen gespeichert hat (Dateien werden nur ergänzt, nie entfernt). Das Nachladen ersetzt
+      # `_gesehen.json`; deshalb sichert das Skript den eigenen Merker außerhalb des Cache-Ordners (`merker-eigen.json`) und der Schritt danach führt beide zusammen (je Name die jüngere Zeit).
+      # Ein enges Fenster von Sekunden bleibt; verloren ginge dann nur Behaltenes.
       - name: Worker — Bündel anderer Läufe vor dem Speichern dazunehmen
         if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
         continue-on-error: true
@@ -605,6 +606,11 @@ jobs:
           path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-dazu-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: assets-vorversion-
+
+      - name: Worker — Merker nach dem Nachladen zusammenführen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        run: node tools/worker-dist-vorbereiten.mjs --merker-mischen "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/merker-eigen.json"
 
       - name: Worker — Assets für den nächsten Deploy merken
         if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
@@ -694,7 +700,7 @@ jobs:
           mkdir dist
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C dist || fehler "artifact.tar nicht entpackt"
           [ -f dist/index.html ] || fehler "dist/index.html fehlt im Artefakt"
-          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/assets-speicher" || fehler "Vorversion nicht eingemischt"
+          node tools/worker-dist-vorbereiten.mjs dist "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/merker-eigen.json" || fehler "Vorversion nicht eingemischt"
           npx --yes wrangler@4.126.0 deploy --config wrangler.web.jsonc || fehler "wrangler deploy fehlgeschlagen"
 
       # Probe (Ausfall 03.12.2026): liefert die Domain das Bündel? Rot färbt diesen Job (anders als der Upload davor), damit der Fehler nicht still bleibt.
@@ -704,8 +710,9 @@ jobs:
         run: node tools/worker-probe.mjs dist
 
       # Pushes der Daten-App laufen in einer eigenen Gruppe (`app-push-<run_id>`), also parallel zu einem Code-Deploy. Zwei Läufe stellen denselben Stand her und speichern je einen neuen Schlüssel;
-      # der zuletzt gespeicherte gewinnt. Darum nimmt dieser Lauf vor dem Speichern nach, was ein anderer inzwischen gespeichert hat (Dateien werden nur ergänzt, nie entfernt; der Merker
-      # des anderen ersetzt unseren, unsere Dateien zählen dann beim nächsten Lauf ab „jetzt“, das verlängert höchstens). Ein enges Fenster von Sekunden bleibt; verloren ginge dann nur Behaltenes.
+      # der zuletzt gespeicherte gewinnt. Darum nimmt dieser Lauf vor dem Speichern nach, was ein anderer inzwischen gespeichert hat (Dateien werden nur ergänzt, nie entfernt). Das Nachladen ersetzt
+      # `_gesehen.json`; deshalb sichert das Skript den eigenen Merker außerhalb des Cache-Ordners (`merker-eigen.json`) und der Schritt danach führt beide zusammen (je Name die jüngere Zeit).
+      # Ein enges Fenster von Sekunden bleibt; verloren ginge dann nur Behaltenes.
       - name: Worker — Bündel anderer Läufe vor dem Speichern dazunehmen
         if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
         continue-on-error: true
@@ -714,6 +721,11 @@ jobs:
           path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-dazu-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: assets-vorversion-
+
+      - name: Worker — Merker nach dem Nachladen zusammenführen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        run: node tools/worker-dist-vorbereiten.mjs --merker-mischen "$RUNNER_TEMP/assets-speicher" "$RUNNER_TEMP/merker-eigen.json"
 
       - name: Worker — Assets für den nächsten Deploy merken
         if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}

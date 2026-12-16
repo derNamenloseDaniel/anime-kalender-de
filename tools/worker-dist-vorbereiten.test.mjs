@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { MAX_GEERBT_BYTES, MAX_GEERBT_DATEIEN, REGEL_GRENZE, headersMitDateiRegeln, vorbereiten } from './worker-dist-vorbereiten.mjs'
+import { MAX_GEERBT_BYTES, MAX_GEERBT_DATEIEN, REGEL_GRENZE, headersMitDateiRegeln, merkerMischen, vorbereiten } from './worker-dist-vorbereiten.mjs'
 import { buendelPfade, durchgang, urteilFehlpfad } from './worker-probe.mjs'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'worker-dist-'))
@@ -239,7 +239,7 @@ assert.deepEqual(pfade, Array(6).fill('assets-speicher'), 'je Deploy-Job Restore
 const aufrufe = [...deployYml.matchAll(/worker-dist-vorbereiten\.mjs dist "\$RUNNER_TEMP\/(\S+)" "\$RUNNER_TEMP\/(\S+)"/g)]
 assert.deepEqual(aufrufe.map((m) => [m[1], m[2]]), [['assets-speicher', 'assets-speicher'], ['assets-speicher', 'assets-speicher']], 'der Aufruf liest und schreibt denselben Ordner')
 // Reihenfolge je Deploy-Job (Prüfer-Befund 1, parallele Läufe der Daten-App): holen, Aufruf, fremde Bündel dazunehmen, speichern, ältere Caches löschen
-const reihenfolge = ['Worker — Assets der Vorversion holen', 'worker-dist-vorbereiten.mjs dist', 'Worker — Bündel anderer Läufe vor dem Speichern dazunehmen', 'Worker — Assets für den nächsten Deploy merken', 'Worker — ältere Bündel-Caches löschen']
+const reihenfolge = ['Worker — Assets der Vorversion holen', 'worker-dist-vorbereiten.mjs dist', 'Worker — Bündel anderer Läufe vor dem Speichern dazunehmen', 'Worker — Merker nach dem Nachladen zusammenführen', 'Worker — Assets für den nächsten Deploy merken', 'Worker — ältere Bündel-Caches löschen']
 for (const job of ['  deploy_hart:', '  deploy_schlank:']) {
   const ab = deployYml.indexOf(`\n${job}`)
   assert.ok(ab > 0, `${job} gefunden`)
@@ -262,6 +262,49 @@ writeFileSync(join(w10, 'alt', '_gesehen.json'), '{kaputt')
 const kaputt = lauf(join(w10, 'dist'), join(w10, 'alt'), join(w10, 'neu'))
 assert.match(kaputt.stdout, /^::warning::\[worker-dist\] _gesehen\.json nicht lesbar \(.+\), behaltene Dateien zählen ab jetzt$/m, 'kaputter Merker: Warnzeile für den Workflow')
 assert.ok(readdirSync(join(w10, 'dist', 'assets')).includes('g.js'), 'trotz kaputtem Merker bleibt die Datei erhalten')
+
+// Prüfer-Befund (Runde 3): `actions/cache/restore` ersetzt `_gesehen.json` durch den des Vorlaufs. Ohne Zusammenführen ginge die Zeit eines unveränderten Bündels zurück.
+assert.equal((deployYml.match(/worker-dist-vorbereiten\.mjs dist "\$RUNNER_TEMP\/assets-speicher" "\$RUNNER_TEMP\/assets-speicher" "\$RUNNER_TEMP\/merker-eigen\.json"/g) ?? []).length, 2, 'der Aufruf sichert den eigenen Merker außerhalb des Cache-Ordners (beide Jobs)')
+assert.equal((deployYml.match(/--merker-mischen "\$RUNNER_TEMP\/assets-speicher" "\$RUNNER_TEMP\/merker-eigen\.json"/g) ?? []).length, 2, 'der Mischschritt liest dieselbe Sicherung (beide Jobs)')
+const w11 = join(wurzel, 'elf')
+const sp11 = join(w11, 'speicher')
+mkdirSync(w11)
+// Vor-Deploy (T0): `stabil.js` und `ersetzt.js`; dieser Deploy (T0 + 2 Tage) bringt `stabil.js` mit und ersetzt `ersetzt.js`
+deploy(w11, sp11, ['stabil.js', 'ersetzt.js'], T0)
+const eigenerMerker = join(w11, 'merker-eigen.json')
+const dist11 = join(w11, 'dist')
+mkdirSync(join(dist11, 'assets'), { recursive: true })
+writeFileSync(join(dist11, 'assets', 'stabil.js'), 'x')
+writeFileSync(join(dist11, 'assets', 'neu.js'), 'x')
+const lauf11 = lauf(dist11, sp11, sp11, eigenerMerker)
+assert.equal(lauf11.status, 0, lauf11.stderr)
+assert.ok(existsSync(eigenerMerker), 'Kopie des eigenen Merkers liegt außerhalb des Speichers')
+// Das Nachladen eines parallelen Laufs ersetzt den Merker im Speicher durch den alten (Zeit T0)
+const alterMerker = { 'stabil.js': T0, 'ersetzt.js': T0, 'fremd.js': T0 + 5 }
+writeFileSync(join(sp11, '_gesehen.json'), JSON.stringify(alterMerker))
+writeFileSync(join(sp11, 'fremd.js'), 'x')
+const n = merkerMischen(sp11, eigenerMerker)
+const gemischt = JSON.parse(readFileSync(join(sp11, '_gesehen.json'), 'utf8'))
+const eigen11 = JSON.parse(readFileSync(eigenerMerker, 'utf8'))
+assert.ok(eigen11['stabil.js'] > T0, 'Testannahme: der eigene Merker hat für stabil.js eine jüngere Zeit als der Vorlauf')
+assert.equal(gemischt['stabil.js'], eigen11['stabil.js'], 'unverändertes Bündel behält die jüngere (eigene) Zeit')
+assert.equal(gemischt['neu.js'], eigen11['neu.js'], 'neue Datei aus dem eigenen Merker bleibt')
+assert.equal(gemischt['ersetzt.js'], T0, 'Datei nur im fremden Merker: Zeit bleibt (ersetzt.js, zuletzt T0)')
+assert.equal(gemischt['fremd.js'], T0 + 5, 'Datei des anderen Laufs bleibt')
+assert.equal(n, 4, 'vier Namen im neuen Merker')
+// Ist der fremde Merker jünger, gewinnt er (die Zeit geht nie zurück)
+writeFileSync(join(sp11, '_gesehen.json'), JSON.stringify({ 'stabil.js': eigen11['stabil.js'] + 1000 }))
+merkerMischen(sp11, eigenerMerker)
+assert.equal(JSON.parse(readFileSync(join(sp11, '_gesehen.json'), 'utf8'))['stabil.js'], eigen11['stabil.js'] + 1000, 'jüngere fremde Zeit gewinnt')
+// Fehlende Sicherung (erster Lauf): der Merker im Speicher bleibt unverändert, kein Fehler
+const vorher11 = readFileSync(join(sp11, '_gesehen.json'), 'utf8')
+merkerMischen(sp11, join(w11, 'gibt-es-nicht.json'))
+assert.deepEqual(JSON.parse(readFileSync(join(sp11, '_gesehen.json'), 'utf8')), JSON.parse(vorher11), 'ohne eigene Sicherung bleibt der Merker im Speicher unverändert')
+// Als Programm
+const mischen = spawnSync(process.execPath, [SKRIPT, '--merker-mischen', sp11, eigenerMerker], { encoding: 'utf8', timeout: 60000 })
+assert.equal(mischen.status, 0, mischen.stderr)
+assert.match(mischen.stdout, /^\[worker-dist\] Merker zusammengeführt: \d+ Namen$/m, 'Zählzeile')
+assert.equal(spawnSync(process.execPath, [SKRIPT, '--merker-mischen', sp11], { encoding: 'utf8' }).status, 2, 'Aufruf ohne Sicherung: Exit 2')
 
 rmSync(wurzel, { recursive: true, force: true })
 console.log('worker-dist-vorbereiten: Alles grün')

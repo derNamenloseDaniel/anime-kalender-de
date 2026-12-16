@@ -12,9 +12,10 @@
  *    ein solcher 404 war ein Jahr cachebar. Hier steht stattdessen je vorhandener Datei eine Regel: die eigenen, dann die jüngsten behaltenen, bis die Regelgrenze
  *    (100 Regeln in Workers Static Assets) erreicht ist. Älteren behaltenen Dateien fehlt die Regel (Cloudflare-Standard: revalidieren); die Sammelregel kehrt nie zurück.
  *
- * Aufruf: `node tools/worker-dist-vorbereiten.mjs <dist> <alt> <neu>`; `<alt>` darf fehlen (erster Lauf, Cache verfallen).
+ * Aufruf: `node tools/worker-dist-vorbereiten.mjs <dist> <alt> <neu> [<eigener-merker>]`; `<alt>` darf fehlen (erster Lauf, Cache verfallen). Nach dem Nachladen eines parallelen Laufs:
+ * `node tools/worker-dist-vorbereiten.mjs --merker-mischen <speicher> <eigener-merker>` (je Name die jüngere Zeit).
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -29,13 +30,13 @@ const SICHERER_NAME = /^[A-Za-z0-9._-]+$/
 
 const dateien = (ordner) => (existsSync(ordner) ? readdirSync(ordner, { withFileTypes: true }).filter((e) => e.isFile() && e.name !== MERKER).map((e) => e.name) : [])
 
-function leseMerker(alt) {
+function leseMerker(pfad) {
   try {
-    const roh = JSON.parse(readFileSync(join(alt, MERKER), 'utf8'))
+    const roh = JSON.parse(readFileSync(pfad, 'utf8'))
     return roh && typeof roh === 'object' && !Array.isArray(roh) ? roh : {}
   } catch (fehler) {
     // Fehlender Merker = erster Lauf (still); kaputter Merker: melden, die Dateien zählen dann ab jetzt.
-    if (existsSync(join(alt, MERKER))) console.log(`::warning::[worker-dist] ${MERKER} nicht lesbar (${fehler.message}), behaltene Dateien zählen ab jetzt`)
+    if (existsSync(pfad)) console.log(`::warning::[worker-dist] ${MERKER} nicht lesbar (${fehler.message}), behaltene Dateien zählen ab jetzt`)
     return {}
   }
 }
@@ -48,7 +49,7 @@ export function vorversionEinmischen(dist, alt, neu, jetzt = Date.now()) {
   const ziel = join(dist, 'assets')
   mkdirSync(ziel, { recursive: true })
   const eigene = dateien(ziel)
-  const merker = leseMerker(alt)
+  const merker = leseMerker(join(alt, MERKER))
   const kandidaten = dateien(alt).filter((name) => !eigene.includes(name))
   const zeit = (name) => (Number.isFinite(merker[name]) ? merker[name] : jetzt) // ohne Eintrag (Altbestand): ab jetzt zählen
   const frisch = kandidaten.filter((name) => jetzt - zeit(name) <= BEHALTEN_TAGE * TAG_MS)
@@ -90,6 +91,20 @@ export function headersMitDateiRegeln(text, namen) {
   return { text: `${regeln.join('\n\n')}\n`, warnung: unsicher ? `${unsicher} Dateiname(n) mit Sonderzeichen ohne Regel` : '' }
 }
 
+/**
+ * Führt den Merker im Speicher (nach dem Nachladen eines anderen Laufs, `actions/cache/restore` ersetzt `_gesehen.json`) mit dem eigenen zusammen:
+ * je Name die jüngere Zeit. Ohne das ginge die Zeit eines unveränderten Bündels auf den Stand des Vor-Deploys zurück und die 7 Tage zählten ab dem vorletzten Aktuell-Sein.
+ * Gibt die Zahl der Namen im neuen Merker zurück.
+ */
+export function merkerMischen(speicher, eigenPfad) {
+  const eigen = leseMerker(eigenPfad)
+  const fremd = leseMerker(join(speicher, MERKER))
+  const gemischt = { ...fremd }
+  for (const [name, zeit] of Object.entries(eigen)) if (Number.isFinite(zeit) && !(Number.isFinite(fremd[name]) && fremd[name] > zeit)) gemischt[name] = zeit
+  writeFileSync(join(speicher, MERKER), `${JSON.stringify(gemischt)}\n`)
+  return Object.keys(gemischt).length
+}
+
 /** Wie viele Einzelregeln neben den übrigen Blöcken von `_headers` noch Platz haben. */
 export function regelPlatz(text) {
   const fremde = text.split(/\n(?=\S)/).filter((b) => b.trim() && !/^\/assets\/\*\s*(\n|$)/.test(b)).length
@@ -109,12 +124,21 @@ export function vorbereiten(dist, alt, neu, jetzt = Date.now()) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [dist, alt, neu] = process.argv.slice(2)
+  const [dist, alt, neu, eigenerMerker] = process.argv.slice(2)
+  if (dist === '--merker-mischen') {
+    if (!alt || !neu) {
+      console.error('Aufruf: node tools/worker-dist-vorbereiten.mjs --merker-mischen <speicher> <eigener-merker>')
+      process.exit(2)
+    }
+    console.log(`[worker-dist] Merker zusammengeführt: ${merkerMischen(alt, neu)} Namen`)
+    process.exit(0)
+  }
   if (!dist || !alt || !neu) {
-    console.error('Aufruf: node tools/worker-dist-vorbereiten.mjs <dist> <alt> <neu>')
+    console.error('Aufruf: node tools/worker-dist-vorbereiten.mjs <dist> <alt> <neu> [<eigener-merker>]')
     process.exit(2)
   }
   const r = vorbereiten(dist, alt, neu)
+  if (eigenerMerker) copyFileSync(join(neu, MERKER), eigenerMerker) // Kopie außerhalb des Cache-Ordners, für `--merker-mischen`
   console.log(
     `[worker-dist] ${r.eigene} eigene Assets, ${r.geerbt} aus der Vorversion behalten (${r.abgelaufen} älter als ${BEHALTEN_TAGE} Tage verworfen, ${r.ueberGrenze} über der Obergrenze verworfen, ${r.ohneRegel} ohne immutable-Regel)`,
   )

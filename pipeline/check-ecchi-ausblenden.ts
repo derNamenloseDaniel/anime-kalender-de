@@ -6,7 +6,7 @@
 import { act, createElement as h, type ReactElement, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { attrappeUhr, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 
 const g = globalThis as Record<string, unknown>
 class BeobachterAttrappe {
@@ -73,6 +73,7 @@ g.fetch = async (url: string) => {
   return { ok: inhalt !== undefined, status: inhalt === undefined ? 404 : 200, json: async () => inhalt }
 }
 
+ignoriereCss()
 const { ecchiZeigen, ecchiSetzen, istEcchi, ohneEcchi, versteckteEcchi, vergissVersteckte, istAusgeblendet, ohneEcchiGenre, ohneAusgeblendete } = await import('../web/src/lib/ecchi.ts')
 const { loadDataset, loadAllTitles, loadOhneSynchro, loadOhneSynchroNamen } = await import('../web/src/lib/data.ts')
 const { reihenTeileVon } = await import('../web/src/components/detail/reihen-daten.ts')

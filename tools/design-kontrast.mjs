@@ -99,7 +99,8 @@ const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0'
 
 /** Die `--ak-*`-Deklarationen eines Themenblocks als Rohtext je Name. */
 function rohwerte(css, selektor) {
-  const werte = new Map()
+  /* Themenblöcke erben, was nur in `:root` steht (`--ak-logo-marke`), wie im Browser; der Block selbst überschreibt. */
+  const werte = selektor.startsWith('html') ? new Map([...rohwerte(css, ':root')].filter(([, v]) => /^#[0-9a-f]{6}$/i.test(v))) : new Map()
   const re = new RegExp(`${selektor.replace(/[.()]/g, '\\$&')}\\s*\\{([^}]*)\\}`, 'g')
   for (const block of css.matchAll(re)) {
     for (const z of block[1].matchAll(/--ak-([a-z0-9-]+)\s*:\s*([^;]+);/g)) werte.set(z[1], z[2].trim())

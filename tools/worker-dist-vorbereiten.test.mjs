@@ -235,9 +235,33 @@ assert.ok(deploy(w9, join(w9, 'speicher'), ['n.js'], T0).assets.includes('a.js')
 // bis dahin stand „Cache not found“ in jedem Deploy-Protokoll, obwohl danach „Cache saved“ kam). Beide Deploy-Jobs, je Restore, Aufruf und Save.
 const deployYml = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8')
 const pfade = [...deployYml.matchAll(/path: \$\{\{ runner\.temp \}\}\/(assets-[a-z]+)$/gm)].map((m) => m[1])
-assert.deepEqual(pfade, ['assets-speicher', 'assets-speicher', 'assets-speicher', 'assets-speicher'], 'je Deploy-Job Restore und Save am selben Pfad')
+assert.deepEqual(pfade, Array(6).fill('assets-speicher'), 'je Deploy-Job Restore, Nachladen vor dem Speichern und Save am selben Pfad')
 const aufrufe = [...deployYml.matchAll(/worker-dist-vorbereiten\.mjs dist "\$RUNNER_TEMP\/(\S+)" "\$RUNNER_TEMP\/(\S+)"/g)]
 assert.deepEqual(aufrufe.map((m) => [m[1], m[2]]), [['assets-speicher', 'assets-speicher'], ['assets-speicher', 'assets-speicher']], 'der Aufruf liest und schreibt denselben Ordner')
+// Reihenfolge je Deploy-Job (Prüfer-Befund 1, parallele Läufe der Daten-App): holen, Aufruf, fremde Bündel dazunehmen, speichern, ältere Caches löschen
+const reihenfolge = ['Worker — Assets der Vorversion holen', 'worker-dist-vorbereiten.mjs dist', 'Worker — Bündel anderer Läufe vor dem Speichern dazunehmen', 'Worker — Assets für den nächsten Deploy merken', 'Worker — ältere Bündel-Caches löschen']
+for (const job of ['  deploy_hart:', '  deploy_schlank:']) {
+  const ab = deployYml.indexOf(`\n${job}`)
+  assert.ok(ab > 0, `${job} gefunden`)
+  const ende = deployYml.indexOf('\n  # Abmeldung', ab)
+  const text = deployYml.slice(ab, ende)
+  const stellen = reihenfolge.map((s) => text.indexOf(s))
+  assert.ok(stellen.every((p, i) => p > 0 && (i === 0 || p > stellen[i - 1])), `${job} Schritte in der Reihenfolge: ${stellen}`)
+}
+assert.equal([...deployYml.matchAll(/--key assets-vorversion- .*\.\[3:\]/g)].length, 2, 'die drei jüngsten Caches bleiben, in beiden Jobs')
+
+// Neue Warnung (Prüfer-Befund 2): ein kaputter Merker wird gemeldet, ein fehlender nicht (erster Lauf)
+const w10 = join(wurzel, 'zehn')
+mkdirSync(join(w10, 'dist', 'assets'), { recursive: true })
+mkdirSync(join(w10, 'alt'))
+writeFileSync(join(w10, 'dist', 'assets', 'e.js'), 'x')
+writeFileSync(join(w10, 'alt', 'g.js'), 'x')
+const ohneMerker = lauf(join(w10, 'dist'), join(w10, 'alt'), join(w10, 'neu'))
+assert.ok(!ohneMerker.stdout.includes('nicht lesbar'), 'fehlender Merker: keine Warnung')
+writeFileSync(join(w10, 'alt', '_gesehen.json'), '{kaputt')
+const kaputt = lauf(join(w10, 'dist'), join(w10, 'alt'), join(w10, 'neu'))
+assert.match(kaputt.stdout, /^::warning::\[worker-dist\] _gesehen\.json nicht lesbar \(.+\), behaltene Dateien zählen ab jetzt$/m, 'kaputter Merker: Warnzeile für den Workflow')
+assert.ok(readdirSync(join(w10, 'dist', 'assets')).includes('g.js'), 'trotz kaputtem Merker bleibt die Datei erhalten')
 
 rmSync(wurzel, { recursive: true, force: true })
 console.log('worker-dist-vorbereiten: Alles grün')

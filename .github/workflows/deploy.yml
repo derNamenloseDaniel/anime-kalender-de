@@ -594,6 +594,18 @@ jobs:
         timeout-minutes: 3
         run: node tools/worker-probe.mjs dist
 
+      # Pushes der Daten-App laufen in einer eigenen Gruppe (`app-push-<run_id>`), also parallel zu einem Code-Deploy. Zwei Läufe stellen denselben Stand her und speichern je einen neuen Schlüssel;
+      # der zuletzt gespeicherte gewinnt. Darum nimmt dieser Lauf vor dem Speichern nach, was ein anderer inzwischen gespeichert hat (Dateien werden nur ergänzt, nie entfernt; der Merker
+      # des anderen ersetzt unseren, unsere Dateien zählen dann beim nächsten Lauf ab „jetzt“, das verlängert höchstens). Ein enges Fenster von Sekunden bleibt; verloren ginge dann nur Behaltenes.
+      - name: Worker — Bündel anderer Läufe vor dem Speichern dazunehmen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/assets-speicher
+          key: assets-vorversion-dazu-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: assets-vorversion-
+
       - name: Worker — Assets für den nächsten Deploy merken
         if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
         continue-on-error: true
@@ -601,6 +613,17 @@ jobs:
         with:
           path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Jeder Lauf legt einen neuen Eintrag an (bis 150 MiB geerbt plus die eigenen Assets). Bei rund 7 Tagen und mehreren Dutzend Deploys am Tag
+      # wären das Gigabytes neben den anderen Caches des Repos (Grenze 10 GB, die ältesten fliegen zuerst). Der Restore nimmt immer den jüngsten, ältere sind überflüssig: es bleiben die drei jüngsten.
+      - name: Worker — ältere Bündel-Caches löschen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --repo "$GITHUB_REPOSITORY" --key assets-vorversion- --sort created_at --order desc --limit 100 --json id --jq '.[3:][].id' |
+            while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" || echo "::warning::Cache $id nicht gelöscht"; done
 
   deploy_schlank:
     needs: build
@@ -679,6 +702,18 @@ jobs:
         timeout-minutes: 3
         run: node tools/worker-probe.mjs dist
 
+      # Pushes der Daten-App laufen in einer eigenen Gruppe (`app-push-<run_id>`), also parallel zu einem Code-Deploy. Zwei Läufe stellen denselben Stand her und speichern je einen neuen Schlüssel;
+      # der zuletzt gespeicherte gewinnt. Darum nimmt dieser Lauf vor dem Speichern nach, was ein anderer inzwischen gespeichert hat (Dateien werden nur ergänzt, nie entfernt; der Merker
+      # des anderen ersetzt unseren, unsere Dateien zählen dann beim nächsten Lauf ab „jetzt“, das verlängert höchstens). Ein enges Fenster von Sekunden bleibt; verloren ginge dann nur Behaltenes.
+      - name: Worker — Bündel anderer Läufe vor dem Speichern dazunehmen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/assets-speicher
+          key: assets-vorversion-dazu-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: assets-vorversion-
+
       - name: Worker — Assets für den nächsten Deploy merken
         if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
         continue-on-error: true
@@ -686,6 +721,17 @@ jobs:
         with:
           path: ${{ runner.temp }}/assets-speicher
           key: assets-vorversion-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Jeder Lauf legt einen neuen Eintrag an (bis 150 MiB geerbt plus die eigenen Assets). Bei rund 7 Tagen und mehreren Dutzend Deploys am Tag
+      # wären das Gigabytes neben den anderen Caches des Repos (Grenze 10 GB, die ältesten fliegen zuerst). Der Restore nimmt immer den jüngsten, ältere sind überflüssig: es bleiben die drei jüngsten.
+      - name: Worker — ältere Bündel-Caches löschen
+        if: ${{ steps.veraltet.outputs.veraltet != '1' && steps.worker_aus.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --repo "$GITHUB_REPOSITORY" --key assets-vorversion- --sort created_at --order desc --limit 100 --json id --jq '.[3:][].id' |
+            while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" || echo "::warning::Cache $id nicht gelöscht"; done
 
   # Abmeldung und Aufräumen nach allen Jobs: Sie brauchen das Meldeskript (Auscheckvorgang) und den Gesamtstand.
   # Danach (30.10.2026): Kachelränder an der ausgelieferten Seite, dieselbe Pixelmessung wie in der PR-Kette, aber gegen die echte Adresse (Service Worker gesperrt, fremde Bilder ersetzt).

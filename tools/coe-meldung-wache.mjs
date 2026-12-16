@@ -52,6 +52,8 @@ export const AUSNAHMEN = [
   { datei: 'deploy.yml', schritt: 'Worker — gebautes Artefakt holen', grund: 'Scheitert der Download, meldet der folgende Schritt „Worker ausliefern“ es (Ergebnis dieses Schritts, FEHLER:-Zeile); Pages ist da schon live.' },
   { datei: 'deploy.yml', schritt: 'Worker — Assets der Vorversion holen', grund: 'Fehlt der Cache, behält der Upload keine Vorversion (Zustand wie vor dem Schritt); `worker-dist-vorbereiten` meldet „0 aus der Vorversion behalten“ im Protokoll.' },
   { datei: 'deploy.yml', schritt: 'Worker — Assets für den nächsten Deploy merken', grund: 'Der Upload und die Probe davor sind schon gelaufen; fehlt der Cache, behält der nächste Deploy keine Vorversion (siehe „Assets der Vorversion holen“).' },
+  { datei: 'deploy.yml', schritt: 'Worker — Bündel anderer Läufe vor dem Speichern dazunehmen', grund: 'Ergänzt nur Dateien eines parallelen Laufs; fehlt es, bleibt der eigene Stand (das Speichern folgt, nur ein enges Zeitfenster bleibt offen).' },
+  { datei: 'deploy.yml', schritt: 'Worker — ältere Bündel-Caches löschen', grund: 'Aufräumen nach dem Speichern; scheitert es, wächst der Cache bis zur Repo-Grenze und die ältesten Einträge fliegen von selbst heraus.' },
   { datei: 'deploy.yml', schritt: 'Überholte rote Läufe abnehmen', grund: 'Aufräumhilfe nach dem Deploy; `laeufe-aufraeumen` läuft an jeder Wachphase erneut.' },
   { datei: 'deploy.yml', schritt: './.github/actions/kette-einrichten', grund: 'Einrichtung für die nachfolgende Live-Messung; scheitert sie, scheitert die Messung selbst sichtbar.' },
   { datei: 'deploy.yml', schritt: 'Kachelränder live messen', grund: 'Messung nach dem Deploy; der Aussehen-Job der Kette misst dieselben Ränder vor dem Merge.' },

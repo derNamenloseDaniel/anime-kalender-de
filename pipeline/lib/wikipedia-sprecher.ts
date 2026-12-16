@@ -125,7 +125,7 @@ function stimmen(zellText: string, spaltenZusatz: string | null): DeutscheStimme
 
 const DEUTSCH_KOPF = /^(?:deutsch|deu\.|dt\.)/i
 /** Kopf „Synchronsprecher“ ohne „Deutsch“ davor (Seven Deadly Sins): nur mit japanischer Spalte daneben oder im Abschnitt „Synchronisation“. */
-const SYNCHRON_KOPF = /^synchron(?:sprecher|stimme)/i
+const SYNCHRON_KOPF = /^synchron(?:sprecher|stimme)(?!.*\((?:[^()]*\b)?(?:englisch|französisch|japanisch|koreanisch|chinesisch|italienisch|spanisch|russisch|portugiesisch|polnisch|türkisch|niederländisch|mandarin|kantonesisch|original|english|french|japanese)\b)/i // „(englisch)“ u. a.: fremde Sprache, nie deutsch
 const JAPANISCH_KOPF = /^(?:jap|seiy)/i
 const sauber = (p: string): string => p.replace(/'{2,}/g, '').trim()
 

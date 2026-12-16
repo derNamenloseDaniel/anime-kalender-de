@@ -117,6 +117,7 @@ pruefe('Kopf „Synchronsprecher“ allein ohne Abschnitt: keine deutsche Spalte
 pruefe('Kopf „Synchronsprecher“ allein im Abschnitt „Synchronisation“: deutsche Spalte', liesSprechertabelle(tab('! Rolle !! Synchronsprecher', '| A || Anna'), true).zeilen.map(kurz).join(';') === 'A=Anna[]')
 pruefe('Kopf „Synchronsprecher (deutsch)“ neben „Seiyū“', lesen(tab('! Rolle !! Seiyū !! Synchronsprecher (deutsch)', '| A || Ja || Anna')) === 'A=Anna[]')
 pruefe('Kopf „Synchronsprecher“ allein: die Seitenfunktion meldet den Abschnitt „Synchronisation“ an den Parser', sprecherAusSeite(`== Synchronisation ==\n${tab('! Rolle !! Synchronsprecher', '| A || Anna')}`).zeilen.map(kurz).join(';') === 'A=Anna[]')
+pruefe('„Synchronsprecher (englisch)“ neben „Seiyū“ und im Abschnitt wird nicht gelesen (fremde Sprache, Auflage 6993)', !liesSprechertabelle(tab('! Rolle !! Seiyū !! Synchronsprecher (englisch)', '| A || Ja || Anna')).deutscheSpalte && !liesSprechertabelle(tab('! Rolle !! Synchronsprecher (Französisch)', '| A || Anna'), true).deutscheSpalte && liesSprechertabelle(tab('! Rolle !! Seiyū !! Synchronsprecher (deutsch)', '| A || Ja || Anna')).deutscheSpalte)
 pruefe('„Japanische Synchronsprecher“ wird auch im Abschnitt nie deutsch', !liesSprechertabelle(tab('! Rolle !! Japanische Synchronsprecher', '| A || Ja'), true).deutscheSpalte)
 const bleach = sprecherAusSeite(fixture('bleach'))
 pruefe('Bleach: zwei deutsche Spalten, 47 Rollen', bleach.deutscheSpalte && bleach.zeilen.length === 47, bleach.zeilen.length)

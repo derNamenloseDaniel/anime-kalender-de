@@ -999,5 +999,6 @@
 
   void briefkastenHolen().then(zeigeUebersicht)
   pruefeAdresse()
+  // takt-ok: 1 s, steigt bei unveränderter Adresse sofort aus; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs disney --profil`): pruefeAdresse 0,01 ms/s
   setInterval(pruefeAdresse, 1000)
 })()

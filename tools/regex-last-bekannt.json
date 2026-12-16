@@ -45,21 +45,6 @@
     "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
   },
   {
-    "datei": "extension/prime-seiten-lage.js",
-    "muster": "(\\d+)[  ]*Staffeln?\\b(?![  ]*\\d)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
-  },
-  {
-    "datei": "extension/prime-seiten-lage.js",
-    "muster": "(^|>)\\s*Folgen\\s*(<|$)",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
-  },
-  {
-    "datei": "extension/prime-seiten-lage.js",
-    "muster": "\\d+\\s*Std\\.\\s*\\d+\\s*Min\\.|\\b\\d{2,3}\\s*Min\\.\\B",
-    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
-  },
-  {
     "datei": "extension/prime-titel-abgleich.js",
     "muster": "\\s*[-–—:]\\s*(ova|ona|oad|tv|movie|film)\\s*$",
     "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."

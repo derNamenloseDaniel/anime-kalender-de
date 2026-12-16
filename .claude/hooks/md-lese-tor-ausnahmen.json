@@ -1,0 +1,4 @@
+{
+  "hinweis": "Ausnahmen vom Lese-Tor: Schlüssel = Pfad relativ zur Repo-Wurzel, Wert = Begründung, warum die Datei ganz gelesen werden muss. Leer lassen, wenn es geht; eine zu große Datei wird aufgeteilt, nicht freigestellt.",
+  "ausnahmen": {}
+}

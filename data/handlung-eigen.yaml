@@ -1865,3 +1865,38 @@
       url: https://anilist.co/anime/146885
     - name: Wikipedia (EN)
       url: https://en.wikipedia.org/wiki/Bakugan:_Evolutions
+
+# --- Runde 15.12.2026 (Auftrag N-405): AniList-API und Wikipedia (raw) je Eintrag gelesen; `node tools/handlung-ueberschneidung.mjs` je Eintrag ---
+
+- id: 21271 # Pokémon: Pikachu, What's This Key? (2014, Special, 21 min)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Pikachu-Kurzfilm von etwa 21 Minuten, der im Sommer 2014 in Japan als Vorfilm des Pokémon-Kinofilms um Diancie (englisch „Diancie and the Cocoon of Destruction“) gezeigt wurde. Schon der Titel fragt, wozu ein bestimmter Schlüssel gehört. Laut der Ankündigung vor dem Kinostart steht das neue Pokémon Klefki im Mittelpunkt; als Gäste wurden Jirachi, Victini, Manaphy und Darkrai genannt.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/21271
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Pok%C3%A9mon_the_Movie:_Diancie_and_the_Cocoon_of_Destruction
+
+- id: 99643 # Ookami Heart (2014, Musikvideo, 2 Videos à ca. 3 min)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Die Band ORESAMA brachte „Ookami Heart“ als ihre erste Single heraus; das Lied dient als Abspann der Anime-Serie „Wolf Girl and Black Prince“ (japanisch „Ōkami Shōjo to Kuro Ōji“), die auf dem Manga von Ayuko Hatta aus der Zeitschrift „Bessatsu Margaret“ beruht; es besingt die Liebe zwischen der Hauptfigur Erika und ihrem Mitschüler Kyoya, die aus einer Lüge entstand. Zum Lied gibt es zwei Videos mit je eigener Animation von Utomaru, einer in Tokio freiberuflich tätigen Person für Illustration und Grafikdesign, die auch das Cover der Single gestaltete. Die Maxi-Single, stilistisch zwischen J-Pop und Funk, kam beim Label Vap heraus und erreichte in den Oricon-Charts Platz 155. Das erste Video, eine gekürzte Fassung, warb für die erste Single vom 3. Dezember 2014. Das zweite läuft in voller Länge und gehörte zur zweiten Single im Mai 2015.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/99643
+    - name: Wikipedia (JA)
+      url: https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%AA%E3%82%AB%E3%83%9F%E3%83%8F%E3%83%BC%E3%83%88
+
+- id: 170535 # Detective Pikachu & the Mystery of the Missing Flan (2023, ONA, 7 min)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Polygon Pictures zeichnete diesen siebenminütigen Anime als Begleitstück zum Nintendo-Switch-Spiel „Detective Pikachu Returns“, das am 6. Oktober 2023 erschien und die Fortsetzung des ersten Detective-Pikachu-Spiels ist; der Kurzfilm lief am 25. Oktober 2023 erstmals auf YouTube. Wie im Spiel ermitteln der junge Tim und Pikachu in Ryme City, doch diesmal geht es um etwas Alltägliches: Tims Flan, ein Pudding, ist verschwunden. Viele Verdächtige kommen nicht infrage, trotzdem nimmt Detektiv Pikachu sich der Sache an und ermittelt.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/170535
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Detective_Pikachu_Returns

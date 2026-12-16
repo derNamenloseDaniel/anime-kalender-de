@@ -2,8 +2,6 @@
 
 Teil 1 von 2 des Skills `datenlaeufe-entwerfen`; Einstieg: [SKILL.md](SKILL.md).
 
-# Datenläufe entwerfen und ändern
-
 Entstanden am 05.10.2026 aus einer Vollprüfung der Läufe von anime-kalender-de (Messwerte und Fälle: `docs/wissen/betrieb.md`, Abschnitt „Datenläufe neu geschnitten").
 
 ## Das Zielbild

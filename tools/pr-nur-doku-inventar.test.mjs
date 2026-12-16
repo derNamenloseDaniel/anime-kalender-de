@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DOKU_AUSNAHMEN, DOKU_PRUEFUNGEN } from './pr-nur-doku.mjs'
 import { fundzeile, ohneKommentare, pruefungen, unklassifiziert } from './pr-nur-doku-inventar.mjs'
+import { leseAbschnitt } from './wissen-abschnitt.mjs'
 
 // ohneKommentare: Blockkommentar und reine Kommentarzeilen fallen weg, Code mit Zeilenende-Kommentar bleibt
 assert.equal(ohneKommentare('/** docs/wissen/a.md */\nconst a = 1\n'), '\nconst a = 1\n', 'Blockkommentar')
@@ -102,10 +103,7 @@ const ohneFund = DOKU_AUSNAHMEN.filter((e) => fundzeile(readFileSync(join(echt, 
 assert.deepEqual(ohneFund, [], `Ausnahme ohne Fund im Quelltext ist überholt, bitte streichen:\n${ohneFund.join('\n')}`)
 
 // Die Doku nennt jede Prüfung der Liste im Abschnitt dafür
-const betrieb = readFileSync(join(echt, 'docs/wissen/betrieb.md'), 'utf8')
-const start = betrieb.indexOf('## Prüfungen, die Doku lesen')
-assert.ok(start >= 0, 'docs/wissen/betrieb.md hat den Abschnitt „Prüfungen, die Doku lesen“')
-const rest = betrieb.slice(start + 3)
-const abschnitt = rest.slice(0, rest.search(/\n## /) >= 0 ? rest.search(/\n## /) : undefined)
+const abschnitt = leseAbschnitt(echt, 'betrieb', 'Prüfungen, die Doku lesen')
+assert.ok(abschnitt !== null, 'docs/wissen/betrieb hat den Abschnitt „Prüfungen, die Doku lesen“')
 for (const e of DOKU_PRUEFUNGEN) assert.ok(abschnitt.includes(`\`${e.pfad}\``), `betrieb.md, Abschnitt „Prüfungen, die Doku lesen“, nennt nicht: ${e.pfad}`)
 console.log(`pr-nur-doku-inventar: ${DOKU_PRUEFUNGEN.length} Prüfungen im Schnellweg, ${DOKU_AUSNAHMEN.length} Ausnahmen, ${echteAlle.size} Prüfungen der Kette ohne offenen Fund`)

@@ -90,7 +90,7 @@ jobs:
   dokuschnell:
     name: Kette – Doku-Schnellweg
     needs: [scope]
-    if: ${{ (needs.scope.outputs.nur_doku == '1' || github.head_ref == 'feat/doku-schnellweg') && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_doku == '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

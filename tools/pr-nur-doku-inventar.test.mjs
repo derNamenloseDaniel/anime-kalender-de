@@ -31,6 +31,18 @@ assert.match(fundzeile("sh('git grep -l x -- docs')") ?? '', /git grep/, 'git gr
 assert.match(fundzeile("const h2 = 'docs/konzept/a.md'") ?? '', /konzept/, 'docs/konzept im Code')
 assert.match(fundzeile("const h3 = '.claude/baum/bauen'") ?? '', /baum/, 'Wissensbaum im Code')
 assert.match(fundzeile('const k = 1\nconst l = "docs"\n') ?? '', /"docs"/, 'Doppelte Anführungszeichen, spätere Zeile')
+// fundzeile: Rollenordner des Doku-Schnellwegs (16.12.2026), jeder einzeln
+assert.match(fundzeile("const r1 = join(w, '.claude/handgriffe/INDEX.md')") ?? '', /handgriffe/, 'Handgriffe als Pfad')
+assert.match(fundzeile("const r2 = readdirSync('.claude/agents')") ?? '', /agents/, 'Agenten als Pfad')
+assert.match(fundzeile("const r3 = '.claude/dirigent/stand.md'") ?? '', /dirigent/, 'Dirigent als Pfad')
+assert.match(fundzeile("const r4 = join(ordner, 'SKILL.md')") ?? '', /SKILL\.md/, 'Skill-Datei')
+assert.match(fundzeile("const HANDGRIFFE = x + '/h'") ?? '', /HANDGRIFFE/, 'Handgriffe-Konstante')
+assert.match(fundzeile("const r5 = join(wurzel, '.claude', 'baum')") ?? '', /'baum'/, 'Baum als einzelner Ordnername')
+assert.match(fundzeile("const r6 = join(wurzel, '.claude', 'skills')") ?? '', /'skills'/, 'Skills als einzelner Ordnername')
+assert.match(fundzeile("const r7 = join(wurzel, '.claude', 'agents')") ?? '', /'agents'/, 'Agenten als einzelner Ordnername')
+assert.match(fundzeile('const r8 = join(wurzel, ".claude", "dirigent")') ?? '', /"dirigent"/, 'Dirigent als einzelner Ordnername')
+assert.match(fundzeile("const r9 = join(wurzel, 'handgriffe')") ?? '', /'handgriffe'/, 'Handgriffe als einzelner Ordnername')
+assert.equal(fundzeile("const r10 = 'baumhaus' + 'skillset'"), null, 'ähnliche Namen zählen nicht')
 assert.equal(fundzeile("const a1 = 1\nconst e1 = join(wurzel, 'docs')  \nconst z1 = 2\n"), "const e1 = join(wurzel, 'docs')", 'die Fundzeile ist genau die Zeile, getrimmt')
 // fundzeile: kein Treffer
 assert.equal(fundzeile("const m = './lib/patchnotes.ts' // nur ein Name, kein Import\n"), null, 'Modulname ohne Import zählt nicht')

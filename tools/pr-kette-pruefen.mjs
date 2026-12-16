@@ -21,15 +21,15 @@ import { DATENBAU_NAME, pruefeDatenbau } from './pr-kette-datenbau.mjs'
 import { ortFehler, ortZeile } from './pr-kette-ort.mjs'
 import { WAECHTER_NAME, pruefeWaechter } from './pr-kette-waechter.mjs'
 import { pruefeRahmen, pruefeSchrittfolge } from './pr-kette-rahmen.mjs'
-import { IF_VOLLE_KETTE, NEEDS_SCOPE, SCHNELLWEG_NAME, SCOPE_NAME, pruefeSchnellweg } from './pr-kette-schnellweg.mjs'
+import { DOKU_NAME, IF_VOLLE_KETTE, NEEDS_SCOPE, SCHNELLWEG_NAME, SCOPE_NAME, pruefeSchnellweg } from './pr-kette-schnellweg.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const SAMMEL = 'PR-Prüfkette'
 const AUSSEHEN = 'PR-Aussehen'
 /** Aussehen-Jobs (Matrix, eigene Form, kein Teil von check:vor-commit); sie zählen im Sammeljob trotzdem (seit 16.10.2026). */
 const istAussehen = (job) => String(job.name ?? '').startsWith(AUSSEHEN)
-/** Jobs mit eigener Form (Aussehen-Matrix, Datenbau, Umfang und Mod-Schnellweg), die nicht Teil von check:vor-commit sind. */
-const istSonderjob = (job) => istAussehen(job) || [DATENBAU_NAME, SCOPE_NAME, SCHNELLWEG_NAME, WAECHTER_NAME].includes(job.name)
+/** Jobs mit eigener Form (Aussehen-Matrix, Datenbau, Umfang, Mod- und Doku-Schnellweg), die nicht Teil von check:vor-commit sind. */
+const istSonderjob = (job) => istAussehen(job) || [DATENBAU_NAME, SCOPE_NAME, SCHNELLWEG_NAME, DOKU_NAME, WAECHTER_NAME].includes(job.name)
 const TEILJOB_BEDINGUNG = "!startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft"
 
 /** Alle `npm run X`-Namen in einem Text (für `check:vor-commit`). */

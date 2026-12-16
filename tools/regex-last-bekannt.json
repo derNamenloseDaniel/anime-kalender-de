@@ -1,0 +1,172 @@
+[
+  {
+    "datei": "extension/amazon.js",
+    "muster": "(?:^|\\n)\\s*(\\d{1,3})\\.\\s+\\S",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
+  },
+  {
+    "datei": "extension/amazon.js",
+    "muster": "\\s*[|–—-]\\s*(Prime Video|Amazon\\.de|Amazon Prime).*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/amazon.js",
+    "muster": "\\s+(ansehen|anschauen|streamen)\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/amazon.js",
+    "muster": "(\\d+)[\\s ]*(?:Staffeln|Seasons)\\b",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/amazon.js",
+    "muster": "\\s*\\([^)]*\\)\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/melder.js",
+    "muster": "\\s*-\\s*Netflix\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/melder.js",
+    "muster": "\\s*\\(?\\s*\\d+\\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\\s*\\)?\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/netflix-liste-ansicht.js",
+    "muster": "\\s*\\(.*\\)\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/netflix-staffel.js",
+    "muster": "(\\d+)\\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\\b",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/prime-seiten-lage.js",
+    "muster": "(\\d+)[  ]*Staffeln?\\b(?![  ]*\\d)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
+  },
+  {
+    "datei": "extension/prime-seiten-lage.js",
+    "muster": "(^|>)\\s*Folgen\\s*(<|$)",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
+  },
+  {
+    "datei": "extension/prime-seiten-lage.js",
+    "muster": "\\d+\\s*Std\\.\\s*\\d+\\s*Min\\.|\\b\\d{2,3}\\s*Min\\.\\B",
+    "grund": "Folgeauftrag (Performance-PR 16.12.2026): läuft auf Seitentext (`innerText`/`textContent` ganzer Seiten oder Ahnenelemente, bis zu mehreren 10 000 Zeichen); echte Seiten haben keine 50 000 gleichen Zeichen am Stück, eine Rückverfolgung bleibt aber ohne Anker quadratisch. Mit Anker/Begrenzung entschärfen."
+  },
+  {
+    "datei": "extension/prime-titel-abgleich.js",
+    "muster": "\\s*[-–—:]\\s*(ova|ona|oad|tv|movie|film)\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/prime-titel-abgleich.js",
+    "muster": "[\\s:–—-]+(?:the\\s+)?(?:animation|movie|film|serie|series|anime|edition)\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/prime-titel-abgleich.js",
+    "muster": "\\s*[[(](?!\\s*\\d{4}\\s*[\\])])[^\\])]*[\\])]\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/prime-titel-abgleich.js",
+    "muster": "\\s*[-–]\\s*(?:dt\\.?|omu|ov|uncut|subbed|dubbed)[\\s\\S]*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "extension/prime-treffer-kopf.js",
+    "muster": "[:\\s]+$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/akibapass-vorschau.ts",
+    "muster": "\\/+$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/folgen-zuordnung.ts",
+    "muster": "\\s+BD$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/katalog-release.ts",
+    "muster": "restlichen|\\bTeil\\b|\\d+ der \\d+",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/mappings-anbieter.ts",
+    "muster": "[\\s-]+(standard[\\s-]+)?(free[\\s-]+)?with[\\s-]+ads$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/staffel-part.ts",
+    "muster": "^(.*?)[\\s:–—(-]*\\(?\\s*Teil\\s+(\\d+|[IVX]+)\\s*\\)?\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/staffel-part.ts",
+    "muster": "^(.+?)[\\s:–—-]+(?:Phase|Part|Teil)\\s+(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/titles.ts",
+    "muster": "\\s*[:–—]\\s+|\\s+-\\s+",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/titles.ts",
+    "muster": "\\s*[:–—]\\s|\\s-\\s|\\s…(?=\\s)",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "shared/titles.ts",
+    "muster": "\\s*[–—-]?\\s*\\(?(Staffel|Season)\\s*1\\)?\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/components/detail/antwort-kopf.tsx",
+    "muster": "\\s*-\\s*\\?\\s*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/components/detail/disc-ausgabe.ts",
+    "muster": "\\s+([,:;])",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/components/detail/pillen.tsx",
+    "muster": "\\s*\\(über TMDB\\)$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/components/detail/pillen.tsx",
+    "muster": "^(.+?)\\s+\\((.+)\\)$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/components/detail/reihen-reiter-liste.ts",
+    "muster": "\\s*-\\s*Teil\\s+(\\d+(?:–\\d+)?)$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/lib/anbieter-icon.tsx",
+    "muster": "\\s*\\(.*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/lib/anbieter-wegname.ts",
+    "muster": "\\s*\\(.*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  },
+  {
+    "datei": "web/src/lib/anbieter-wegname.ts",
+    "muster": "\\s+über\\s.*$",
+    "grund": "Eingabe ist ein einzelner Titel, eine Staffel-/Anbieterbezeichnung oder eine Zeile (praktisch < 300 Zeichen, Quelle: Katalogdaten bzw. ein Menüeintrag); gemessen quadratisch erst bei Tausenden gleichen Zeichen am Stück, die dort nicht vorkommen. Bei einem Umbau mit Anker/Trim ersetzen."
+  }
+]

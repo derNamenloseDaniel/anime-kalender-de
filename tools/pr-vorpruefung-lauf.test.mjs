@@ -122,6 +122,20 @@ try {
   assert.equal(kindFrist.status, 0, `spawnSync mit timeout bleibt grün: ${kindFrist.text}`)
   const kindAus = lauf('kindaus', SORTIERT, undefined, 0, { nurReadme: true, readme: 'k\na b\nc\n', basis: { 'tools/alt.test.mjs': OHNE } })
   assert.equal(kindAus.status, 0, `ohne berührten Test läuft die Ratsche nicht: ${kindAus.text}`)
+  // Last-Wächter (Skill performance-zuerst): Attrappen geben ihre Argumente aus; rot, nur für Dateien im Umfang des Diffs, Gesamtlauf bei Änderung des Wächters selbst.
+  const LAST_ROT = "console.error('LAST-ARGV:' + process.argv.slice(2).join(' '))\nprocess.exit(1)\n"
+  const LAST_GRUEN = "console.log('ok')\n"
+  const lastRot = lauf('lastrot', SORTIERT, undefined, 0, { basis: { 'tools/regex-last.mjs': LAST_ROT, 'tools/takt-wache.mjs': LAST_GRUEN }, extra: { 'extension/x.js': 'const a = 1\n' }, zusatz: ' extension/x.js' })
+  assert.equal(lastRot.status, 1, `roter Regex-Wächter bei geänderter Erweiterungsdatei macht die Vorprüfung rot: ${lastRot.text}`)
+  assert.match(lastRot.text, /Regex-Last \(regex-last\) rot:[\s\S]*LAST-ARGV:--dateien extension\/x\.js/, 'der Wächter bekommt genau die Dateien des Diffs über --dateien')
+  assert.doesNotMatch(lastRot.text, /Takt ohne Bremse/, 'grüner Takt-Wächter meldet nichts')
+  const lastGruen = lauf('lastgruen', SORTIERT, undefined, 0, { basis: { 'tools/regex-last.mjs': LAST_GRUEN, 'tools/takt-wache.mjs': LAST_GRUEN }, extra: { 'extension/x.js': 'const a = 1\n' }, zusatz: ' extension/x.js' })
+  assert.equal(lastGruen.status, 0, `grüne Last-Wächter lassen die Vorprüfung grün: ${lastGruen.text}`)
+  const lastAus = lauf('lastaus', SORTIERT, undefined, 0, { extra: { 'tools/regex-last.mjs': LAST_ROT, 'tools/takt-wache.mjs': LAST_ROT } })
+  assert.equal(lastAus.status, 1, 'Änderung am Wächter selbst löst den Gesamtlauf aus')
+  assert.match(lastAus.text, /LAST-ARGV:\s*$/m, 'Gesamtlauf ohne --dateien')
+  const lastNichts = lauf('lastnichts', SORTIERT, undefined, 0, { basis: { 'tools/regex-last.mjs': LAST_ROT, 'tools/takt-wache.mjs': LAST_ROT } })
+  assert.equal(lastNichts.status, 0, `ohne Datei im Umfang laufen die Last-Wächter nicht: ${lastNichts.text}`)
   const MUT = JSON.stringify([{ name: 'neu', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'b' }] }])
   const mutant = lauf('mutant', SORTIERT, undefined, 0, { basis: { 'a.ts': 'a', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n' }, extra: { 'tools/mutationen/x.json': MUT }, zusatz: ' tools/mutationen/x.json' })
   assert.match(mutant.text, /! Hinweis: tools\/mutationen\/x\.json: neuer Mutant „neu“ ohne Feld tests/, 'main meldet den Mutanten ohne tests')

@@ -94,3 +94,5 @@ nicht Rechenzeit auf einem Server, sondern eine ruckelnde Seite.
 
 Derselbe Gedanke steht projektbezogen in `anime-kalender-de/extension/PERFORMANCE.md`, mit den
 Stellen, die dort teuer aussehen und keine sind.
+
+Dach: Skill [performance-zuerst](../performance-zuerst/SKILL.md) (Lastklassen mit Erkennungsfrage, Messwerkzeug je Klasse, Pflicht „vorher/nachher messen, Zahlen in den PR“).

@@ -27,6 +27,7 @@ import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } fr
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { lastRot } from './pr-vorpruefung-last.mjs'
 import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
@@ -165,9 +166,9 @@ export function hinweiseVon({ gelb, dateien, nameStatus, text, lies, liesBasis, 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 })
 
 /** Fährt einen Wächter als eigenen Prozess im Repo-Wurzelordner; rot = Exit ≠ 0, samt Ausgabe. */
-function waechterRot(skript, name) {
+function waechterRot(skript, name, args = []) {
   try {
-    execFileSync(process.execPath, [skript], { encoding: 'utf8', stdio: 'pipe' })
+    execFileSync(process.execPath, [skript, ...args], { encoding: 'utf8', stdio: 'pipe' })
     return []
   } catch (e) {
     return [`${name} rot:\n${String(e.stdout ?? '') + String(e.stderr ?? '')}`.trimEnd()]
@@ -235,7 +236,7 @@ function main() {
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
   const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
   const zeilenAnker = zeilenAnkerRot(dateien, { wurzel: process.cwd(), basisRef })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...zeilenAnker, ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus)]
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus)]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)

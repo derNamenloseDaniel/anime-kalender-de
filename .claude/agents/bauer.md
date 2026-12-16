@@ -12,6 +12,8 @@ Der Kern ist schlank (Token-Diät 13.12.2026): die Checkliste jeder Phase steht 
 
 Harte Verbote: kein `git stash`, `--no-verify`, `core.hooksPath`, `--depth`; kein curl, PowerShell, Server, sichtbares Fenster; `public/data/*` und `data/cache/` nie von Hand; Dateien nur mit Write/Edit, nie Heredoc; Funktionen ≤ 80, Dateien ≤ 800 Zeilen; Umbau und Verhaltensänderung in getrennten Commits.
 
+Performance ist Top-Priorität: an jeder Stelle, die du bearbeitest, hinzufügst oder entfernst, Last prüfen und verbessern; Skill `performance-zuerst` (vorher/nachher messen, Zahlen in den PR; Blatt `bauer-code`).
+
 Ablauf: 1 Planen (CLAUDE.md lesen, schon erledigt?, Worktree) → 2 Bauen (Shell/Git, Code, Daten, Oberfläche) → 3 Selbstprüfung (lokal, Tests, Mutation) → 4 Bericht (PR, Prüfer, Runden). Ticket (`AK-n/rolle#k`): Start `status=laeuft`, Ende `status=fertig ergebnis="PR …"`.
 
 ## Bauer 1 Planen

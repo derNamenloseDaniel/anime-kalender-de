@@ -33,10 +33,17 @@ pruefe('ähnlicher Name bleibt (autoplayX)', schluessel(`${pfad}?autoplayX=1`) =
 pruefe('Staffelwechsel bleibt unterscheidbar', schluessel(`${pfad}?ref_=a_s1`) !== schluessel(`${pfad}?ref_=a_s2`))
 pruefe('kein Text bleibt unverändert', schluessel(null) === null, schluessel(null))
 
-for (const datei of ['amazon.js', 'amazon-knopf-zeichnen.js']) {
+vm.runInContext(lies('prime-stand.js'), kontext, { filename: 'prime-stand.js' })
+const frisch = (fuer, search) => kontext.akPrimeFolgenStandFrisch({ fuerAdresse: fuer }, { pathname: pfad, search })
+pruefe('Kasten: Stand bleibt frisch, solange ?autoplay=0 noch in der Adresse steht', frisch(pfad, '?autoplay=0') && frisch(pfad, ''))
+pruefe('Kasten: anderer Titel bleibt nicht frisch', !frisch('/gp/video/detail/B0ANDERS000', '?autoplay=0'))
+
+/* Jede Datei der Erweiterung: keine Zeile mit `fuerAdresse` und rohem `<ort>.pathname + <ort>.search` (Prüfer 7023: prime-stand.js nahm `ort.`). */
+const quellen = require('node:fs').readdirSync(__dirname).filter((n) => n.endsWith('.js') && !n.includes('.test.'))
+for (const datei of quellen) {
   const roh = lies(datei)
     .split('\n')
-    .filter((z) => /fuerAdresse/.test(z) && /location\.pathname \+ location\.search/.test(z.replace(/akPrimeAdressSchluessel\([^)]*\)/g, '')))
+    .filter((z) => /fuerAdresse/.test(z) && /\b\w+\.pathname \+ \w+\.search\b/.test(z.replace(/akPrimeAdressSchluessel\([^)]*\)/g, '')))
   pruefe(`${datei}: kein roher Adressvergleich an fuerAdresse`, roh.length === 0, roh)
 }
 

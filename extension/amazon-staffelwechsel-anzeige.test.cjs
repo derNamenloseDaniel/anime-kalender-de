@@ -21,6 +21,7 @@ const lies = (datei) => readFileSync(`${__dirname}/${datei}`, 'utf8')
 const quelle = lies('amazon-knopf-zeichnen.js') + lies('amazon.js')
 const k = { Set, Number, Object, Array, String, Boolean }
 k.globalThis = k
+vm.runInNewContext(lies('amazon-knopf-zeichnen.js').split('globalThis.AK_ZEICHNEN_WELT')[0], k)
 vm.runInNewContext(lies('prime-stand.js'), k)
 
 /* Punkt 1: Daniels Kennungen wörtlich (Staffel 20 → 21) */

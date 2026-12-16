@@ -135,7 +135,7 @@ globalThis.akPrimeNaechsteStaffel = (reiter, zahl, fertige, jetzt) => {
 globalThis.akPrimeKennungAlt = (angezeigt, ausAdresse) => Boolean(angezeigt && ausAdresse && angezeigt !== ausAdresse)
 
 /** Gehört der Folgenstand zur offenen Adresse? Sonst sagt der Kasten nichts über die Folgen. */
-globalThis.akPrimeFolgenStandFrisch = (gesehen, ort) => gesehen?.fuerAdresse === ort.pathname + ort.search
+globalThis.akPrimeFolgenStandFrisch = (gesehen, ort) => gesehen?.fuerAdresse === globalThis.akPrimeAdressSchluessel(ort.pathname + ort.search)
 
 /** Was am Folgenstand den Kasten neu bauen lässt: die Zahl und ob sie frisch ist. */
 globalThis.akPrimeFolgenStand = (gesehen, ort) => `${gesehen?.gesamt ?? 0}|${globalThis.akPrimeFolgenStandFrisch(gesehen, ort) ? 1 : 0}`

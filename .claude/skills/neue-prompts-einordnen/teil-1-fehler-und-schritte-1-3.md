@@ -1,6 +1,25 @@
-# Ein neuer Prompt ist eine Einordnung, kein Themenwechsel — Die vier Schritte: Merken, Einordnen
+# Ein neuer Prompt ist eine Einordnung, kein Themenwechsel — Der Fehler, Schritte 1–3 (Merken, Einordnen, Wechseln)
 
-Teil 2 von 4 des Skills `neue-prompts-einordnen`; Einstieg: [SKILL.md](SKILL.md).
+Teil 1 von 4 des Skills `neue-prompts-einordnen`; Einstieg: [SKILL.md](SKILL.md).
+
+## Der Fehler, gegen den dieser Skill gebaut ist
+
+Am 07.09.2026 kamen drei Nachrichten in drei Minuten (11:43, 11:44, 11:46), während
+das Panel-Layout eines Titels halbfertig dastand:
+
+| Zeit | Nachricht | was passierte |
+|---|---|---|
+| 11:43 | Hover-Markierung in der Erweiterung reparieren, Label ändern | **Vollwechsel**, Panel-Arbeit liegen gelassen |
+| 11:44 | „warum roter lauf, warum pinker lauf. prüf und handle" | **Vollwechsel**, Erweiterung liegen gelassen |
+| 11:46 | Daniels Korrektur | drei angefangene Sachen, keine fertig |
+
+Sein Urteil: „du sollst nicht immer wechseln, du hast vorher an anderer aufgabe
+gearbeitet."
+
+Der Reflex ist verständlich und trotzdem falsch: Eine neue Nachricht **fühlt sich
+dringend an, weil sie neu ist**. Neuheit ist aber keine Dringlichkeit. Und wer bei
+jeder Nachricht wechselt, hinterlässt nach fünf Nachrichten fünf halbe Sachen —
+also nichts, was ausgeliefert werden kann.
 
 ## Die vier Schritte, ausnahmslos in dieser Reihenfolge
 
@@ -52,35 +71,3 @@ Gedächtnis fortsetzen lässt:
 
 Prüffrage: **Könnte jemand anders — oder ich nach einem Neustart — hier
 weitermachen?** Wenn nein, ist der Stand nicht sicher.
-
-### 4. Ansagen — als Allererstes in der Antwort, nicht am Ende
-
-**Die Einordnung steht in der ersten Zeile der nächsten Antwort, vor jedem
-Werkzeugaufruf.** Nicht am Ende, nicht im Footer, nicht implizit dadurch, dass
-etwas passiert. Daniel am 07.09.2026: „wann immer neue prompts reinkommen musst
-du direkt darauf antworten und sagen wie du es einordnest … es muss direkt
-sofort ersichtlich sein für mich, das du verstanden hast was ich gesagt habe,
-und es entsprechende wirkung haben wird."
-
-Sie beantwortet **vier** Dinge, in ein bis zwei Sätzen:
-
-1. **Wie ich es einordne** — welche der vier Schubladen (A/B/C/D).
-2. **Was ich jetzt genau tue** — weiterarbeiten, Ansatz ändern, wechseln.
-3. **Wann der neue Punkt drankommt** — „gleich danach", „nach dem Commit",
-   „als Nächstes nach X".
-4. **Welche Wirkung er auf die laufende Arbeit hat** — auch wenn die Antwort
-   „keine" lautet; dann steht genau das da.
-
-> „Eigenständige Aufgabe — notiert, kommt direkt nach dem Panel-Fix, der gerade
-> in der Prüfkette steht. Ändert daran nichts."
-> „Das ändert den Ansatz: Ich werfe die halbe Zuordnung über die Folgenzahl weg
-> und baue sie über die Kennung, wie du sagst."
-> „Kritisch — ich committe den halben Stand und sehe mir den roten Lauf sofort an."
-
-**Kein Zurückspiegeln seiner Nachricht**, keine Begründung, kein Dank. Die
-Ansage sagt, was passiert, nicht was er geschrieben hat.
-
-**Die häufigste Verfehlung ist nicht das Schweigen, sondern das Handeln
-statt Sagen:** Sofort den ersten Werkzeugaufruf machen, weil man es ja
-verstanden hat. Für Daniel sieht das identisch aus zu „hat es überlesen" — er
-sieht Werkzeuge laufen und weiß nicht, wozu.

@@ -1,20 +1,6 @@
-# Ein neuer Prompt ist eine Einordnung, kein Themenwechsel — Reihenfolge, Dirigent, Abgrenzung
+# Ein neuer Prompt ist eine Einordnung, kein Themenwechsel — Als Dirigent, Abgrenzung
 
 Teil 4 von 4 des Skills `neue-prompts-einordnen`; Einstieg: [SKILL.md](SKILL.md).
-
-## Reihenfolge, wenn mehrere Sachen offen sind
-
-Abgearbeitet wird **nicht** nach Eingang und **nicht** nach Neuheit, sondern:
-
-1. **Kaputtes vor Neuem.** Was falsche Auskunft gibt oder einen Bau blockiert.
-2. **Angefangenes vor Angefragtem.** Eine halbe Sache ist wertlos; sie fertig zu
-   machen kostet meist weniger als sie wieder aufzunehmen.
-3. **Blockierendes vor Blockiertem.** Was andere Punkte freischaltet.
-4. **Der Rest nach Nähe zum Projektziel.**
-
-Die Ausnahme von Punkt 2: Wenn die neue Nachricht (Fall A) zeigt, dass die
-angefangene Arbeit **am falschen Problem** arbeitet. Dann wird sie nicht
-fertiggemacht, sondern verworfen oder umgebaut — und das wird gesagt.
 
 ## Als Dirigent: wohin geht der Auftrag? (Daniel, 10.10.2026)
 

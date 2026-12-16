@@ -48,7 +48,7 @@ console.log('  ✓ namenBereinigt')
 // Umfang: genau die genannten Dateien.
 const dateien = ['CLAUDE.md', 'docs/wissen/a.md', 'docs/wissen/u/b.md', 'docs/konzept/c.md', '.claude/agents/bauer.md', '.claude/agents/x/y.md', '.claude/baum/a/b/c.md', '.claude/baum/a.txt',
   '.claude/skills/s/SKILL.md', '.claude/skills/s/anlaesse.md', '.claude/skills/s/t/SKILL.md', 'README.md', 'status.md']
-assert.deepEqual(dateien.filter(istPruefDatei), ['CLAUDE.md', 'docs/wissen/a.md', '.claude/agents/bauer.md', '.claude/baum/a/b/c.md', '.claude/skills/s/SKILL.md'])
+assert.deepEqual(dateien.filter(istPruefDatei), ['CLAUDE.md', 'docs/wissen/a.md', 'docs/wissen/u/b.md', '.claude/agents/bauer.md', '.claude/baum/a/b/c.md', '.claude/skills/s/SKILL.md'])
 console.log('  ✓ Umfang der geprüften Dateien')
 
 // Verdrahtung: der Wächter läuft als Gate in check:logic.
@@ -93,7 +93,7 @@ try {
     '.claude/baum/k/x.md': '`npm run check:weg4`\n',
     '.claude/skills/s/SKILL.md': '`npm run check:weg5` und `npm run test`\n',
     'README.md': '`npm run check:readme-nicht-geprueft`\n',
-    'docs/wissen/u/tief.md': '`npm run check:tief`\n',
+    'docs/wissen/u/tief.md': 'ohne Skript (liegt in einem Unterordner, aufgeteilte Wissensdateien)\n',
   })
   baue(sauber, { 'package.json': paket, 'CLAUDE.md': '`npm run check:logic`\n' })
   const bericht = lauf(rot, '--bericht')
@@ -101,7 +101,7 @@ try {
   const zeilen = bericht.stdout.split('\n')
   assert.ok(zeilen.includes('CLAUDE.md: fehlend 1') && zeilen.includes('docs/wissen/a.md: fehlend 2') && zeilen.includes('.claude/baum/k/x.md: fehlend 1') && zeilen.includes('.claude/skills/s/SKILL.md: fehlend 1'), bericht.stdout)
   assert.ok(zeilen.includes('  docs/wissen/a.md:2 npm run check:weg2') && zeilen.includes('  CLAUDE.md:1 npm run check:weg1'), 'Datei:Zeile und Name')
-  assert.ok(!bericht.stdout.includes('README') && !bericht.stdout.includes('tief'), 'Wurzel-README und Unterordner von docs/wissen nicht geprüft')
+  assert.ok(!bericht.stdout.includes('README'), 'Wurzel-README nicht geprüft')
   assert.deepEqual(zeilen.slice(-6, -1), ['Summe: fehlend 5', 'vorhanden 3', 'Platzhalter 2', 'überholt vermerkt 1', 'fremdes Paket 0'])
   const gruen = lauf(sauber)
   assert.equal(gruen.status, 0, `ohne fehlende: Exit 0 (${gruen.stderr})`)

@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writ
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { leseAbschnitt } from './wissen-abschnitt.mjs'
 import { ausloeser, claudeErholung, kontingentFunde, zahlBefunde, pruefeLauf, registerBefunde, spezMitFrist, vomWecker, wachePlanBefunde, wacheLauf, weckplanLuecken } from './zugangs-waechter.mjs'
 
 const schritt = (name, conclusion, von, bis) => ({ name, conclusion, started_at: von, completed_at: bis })
@@ -223,19 +224,17 @@ assert.equal(zahlBefunde('## Anderes\n\nSieben Zugänge\n', 20).length, 1)
 assert.equal(zahlBefunde(`${abschnitt('20')}\n## Weiter\n\n5 Zugänge\n`, 20).length, 0)
 assert.equal(zahlBefunde('## Davor\n\n20 Zugänge\n\n## Register der Zugänge und Wächter (x)\n\nohne\n', 20).length, 1)
 // Echte betrieb.md gegen das echte Register.
-assert.deepEqual(zahlBefunde(readFileSync(new URL('docs/wissen/betrieb.md', wurzel), 'utf8'), JSON.parse(readFileSync(new URL('data/zugangs-register.json', wurzel), 'utf8')).zugaenge.length), [])
+assert.deepEqual(zahlBefunde(leseAbschnitt(fileURLToPath(wurzel), 'betrieb', 'Register der Zugänge') ?? '', JSON.parse(readFileSync(new URL('data/zugangs-register.json', wurzel), 'utf8')).zugaenge.length), [])
 
 // main() mit --register-pruefen als eigener Prozess an einer Wegwerf-Kopie: die Zahlprüfung muss im Lauf verdrahtet sein (WURZEL hängt an import.meta.url).
 function registerLauf(zahl) {
   const kopie = mkdtempSync(join(tmpdir(), 'zugangs-waechter-'))
   try {
     const quelle = fileURLToPath(wurzel)
-    for (const teil of ['tools/zugangs-waechter.mjs', 'tools/wache-fristen.mjs', 'tools/zugangs-secret-wache.mjs', 'data/zugangs-register.json', 'shared/weckplan.ts', '.github/workflows']) cpSync(join(quelle, teil), join(kopie, teil), { recursive: true })
-    const betrieb = readFileSync(join(quelle, 'docs/wissen/betrieb.md'), 'utf8').split(/^## /m)
-    const i = betrieb.findIndex((a) => a.startsWith('Register der Zugänge'))
-    betrieb[i] = betrieb[i].replace(/\d+ Zugänge/, `${zahl} Zugänge`)
-    mkdirSync(join(kopie, 'docs/wissen'), { recursive: true })
-    writeFileSync(join(kopie, 'docs/wissen/betrieb.md'), betrieb.join('## '))
+    for (const teil of ['tools/zugangs-waechter.mjs', 'tools/wache-fristen.mjs', 'tools/zugangs-secret-wache.mjs', 'tools/wissen-abschnitt.mjs', 'data/zugangs-register.json', 'shared/weckplan.ts', '.github/workflows']) cpSync(join(quelle, teil), join(kopie, teil), { recursive: true })
+    const register = leseAbschnitt(quelle, 'betrieb', 'Register der Zugänge').replace(/\d+ Zugänge/, `${zahl} Zugänge`)
+    mkdirSync(join(kopie, 'docs/wissen/betrieb'), { recursive: true })
+    writeFileSync(join(kopie, 'docs/wissen/betrieb/register.md'), register)
     return spawnSync(process.execPath, [join(kopie, 'tools/zugangs-waechter.mjs'), '--register-pruefen'], { encoding: 'utf8', timeout: 60000, windowsHide: true })
   } finally {
     rmSync(kopie, { recursive: true, force: true })

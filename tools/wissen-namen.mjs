@@ -113,8 +113,8 @@ export function basisFehler(grenze, basis) {
   return `${GRENZE_PFAD}: veraltet ${grenze} > Basis ${basis.veraltet}, die Grenze darf nur sinken.`
 }
 
-/** Welche Dateien geprüft werden: `docs/wissen/*.md`, flach, sortiert. */
-export const pruefDateien = (repoPfade) => [...repoPfade].filter((p) => /^docs\/wissen\/[^/]+\.md$/.test(p)).sort()
+/** Welche Dateien geprüft werden: `docs/wissen/*.md`, auch in Unterordnern aufgeteilter Dateien, sortiert. */
+export const pruefDateien = (repoPfade) => [...repoPfade].filter((p) => /^docs\/wissen\/.+\.md$/.test(p)).sort()
 
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 

@@ -95,7 +95,7 @@ assert.deepEqual(['', 'foo', 'foo()', 'a.b[0]', 'tv-programm', 'npm run x', 'tic
 assert.deepEqual([...zitateJeBeleg('`tools/d.ts:2` wirft `HTTP 503`.').values()], [['HTTP 503']])
 console.log('  ✓ zitat: Treffer, Nicht-Treffer, Bereich, Gruppe, Satzgrenze, Pfad/Befehl/Bezeichner ignoriert')
 
-assert.deepEqual(pruefDateien(new Set(['docs/wissen/b.md', 'docs/wissen/a.md', 'docs/wissen/u/c.md', 'docs/konzept/k.md', 'status.md'])), ['docs/wissen/a.md', 'docs/wissen/b.md'])
+assert.deepEqual(pruefDateien(new Set(['docs/wissen/b.md', 'docs/wissen/a.md', 'docs/wissen/u/c.md', 'docs/konzept/k.md', 'status.md'])), ['docs/wissen/a.md', 'docs/wissen/b.md', 'docs/wissen/u/c.md'])
 assert.ok(lies(join(dirname(fileURLToPath(import.meta.url)), 'check-logic-liste.txt'), 'utf8').split(/\r?\n/).includes('tools/wissen-zeilen.mjs'), 'in check-logic-liste.txt')
 console.log('  ✓ Umfang und Verdrahtung in check:logic')
 
@@ -123,7 +123,6 @@ try {
   const dat = {
     'tools/a.ts': a.join('\n') + '\n',
     'docs/wissen/x.md': 'Tot `tools/a.ts:11`, tot `tools/a.ts:12`.\nWeg `alpha` (`tools/a.ts:9`), gut `beta` (`tools/a.ts:8`).\nFehlt `tools/weg.ts:1`.\nWirft `HTTP 503` (`tools/a.ts:2`) und `Fehler 404`.\n',
-    'docs/wissen/unter/y.md': '`tools/a.ts:99`\n',
   }
   for (const [n, inhalt] of Object.entries(dat)) {
     mkdirSync(dirname(join(wegwerf, n)), { recursive: true })
@@ -138,7 +137,6 @@ try {
   assert.ok(zeilen.includes('  docs/wissen/x.md:2 verrutscht tools/a.ts:9 (alpha)'), bericht.stdout)
   assert.ok(zeilen.includes('Summe: tot 2, verrutscht 1, zitat 1 (von 1 Belegen mit Zitat), Datei fehlt 1 (nicht gezählt, das meldet wissen-pfade)'), bericht.stdout)
   assert.ok(zeilen.includes('docs/wissen/x.md: tot 2, verrutscht 1, zitat 1'), `Dateizeile mit allen Klassen: ${bericht.stdout}`)
-  assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
   const grenzDatei = join(wegwerf, 'tools', 'wissen-zeilen-grenze.json')
   const ohne = lauf(wegwerf)
   assert.equal(ohne.status, 1, 'ohne Grenzdatei: 0/0, rot')

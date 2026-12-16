@@ -12,6 +12,8 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { FRISTEN_STUNDEN } from './wache-fristen.mjs'
+import { fileURLToPath } from 'node:url'
+import { leseAbschnitt } from './wissen-abschnitt.mjs'
 import { secretZeilen } from './zugangs-secret-wache.mjs'
 
 const WURZEL = new URL('..', import.meta.url)
@@ -253,7 +255,7 @@ function main() {
   }
   if (process.argv.includes('--register-pruefen')) {
     const b = registerBefunde()
-    b.push(...zahlBefunde(readFileSync(new URL('docs/wissen/betrieb.md', WURZEL), 'utf8'), register.zugaenge.length))
+    b.push(...zahlBefunde(leseAbschnitt(fileURLToPath(WURZEL), 'betrieb', 'Register der Zugänge') ?? '', register.zugaenge.length))
     b.push(...wachePlanBefunde(readFileSync(new URL('shared/weckplan.ts', WURZEL), 'utf8'), readFileSync(new URL('.github/workflows/wecker-wache.yml', WURZEL), 'utf8')))
     b.push(...weckplanLuecken(readFileSync(new URL('shared/weckplan.ts', WURZEL), 'utf8'), workflowTexte()))
     if (b.length) {

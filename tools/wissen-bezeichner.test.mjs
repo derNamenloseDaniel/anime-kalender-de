@@ -191,7 +191,6 @@ try {
     'data/x.json': '{ "nurInDaten": 1 }\n',
     'tools/bin.dat': 'nurInBinaer\0\n',
     'docs/wissen/x.md': 'Weg `gammaDrei` und gut `alphaEins`.\nGut `betaZwei()`.\n## Lehre (01.12.2026)\nWeg `deltaVier`.\nNur in Daten `nurInDaten`.\nBinär `nurInBinaer`.\nNur in Doku `nurInDoku`.\n',
-    'docs/wissen/unter/y.md': 'Weg `gammaDrei`.\n',
     'docs/wissen/z.md': 'Nur hier `nurInDoku` und `nurInDoku()`.\n',
   })
   git(wegwerf, 'init', '-q')
@@ -207,7 +206,6 @@ try {
   assert.ok(zeilen.includes('docs/wissen/x.md: veraltet 5'), bericht.stdout)
   assert.ok(zeilen.includes('docs/wissen/z.md: veraltet 2'), bericht.stdout)
   assert.ok(!bericht.stdout.includes('alphaEins)') && !bericht.stdout.includes('betaZwei)'), `Namen im Code: kein Befund (${bericht.stdout})`)
-  assert.ok(!bericht.stdout.includes('unter'), 'Unterordner von docs/wissen nicht geprüft')
   assert.ok(zeilen.includes('Summe: veraltet 7, davon in datierten Abschnitten 4 (7 verschiedene Namen geprüft, 0 fremde Namen mit Quelle in tools/wissen-bezeichner-fremd.json)'), bericht.stdout)
   const grenzDatei = join(wegwerf, 'tools', 'wissen-bezeichner-grenze.json')
   const ohne = lauf(wegwerf)

@@ -251,6 +251,11 @@ export function mitPfad(route: AppRoute, pathname: string): AppRoute {
   return route.title ? route : { ...route, title: titelAusPfad(pathname) }
 }
 
+/** Die Route aus Pfad und Raute: der offene Titel kommt aus dem Pfad, wenn die Raute keinen nennt. */
+export function routeAusAdresse(ort: { pathname: string; hash: string }): AppRoute {
+  return mitPfad(parseHash(ort.hash), ort.pathname)
+}
+
 /**
  * **Der Adressbalken bekommt die kurze Fassung.** Eine alte Ansicht
  * (`#/agenda`), ein doppeltes `r=` oder ein Filter an Woche und Monat (alter geteilter Link) wird ersetzt
@@ -328,6 +333,11 @@ export function adressHash(route: AppRoute, pathname = window.location.pathname)
   return route.title && titelAusPfad(pathname) === route.title ? hashOhneTitel(hash) : hash
 }
 
+/** Die echte Adresse eines Reiters (Mittelklick, neuer Tab): Basis-Pfad + Raute, ohne offenen Titel. */
+export function reiterHref(route: AppRoute, base = import.meta.env.BASE_URL): string {
+  return `${base}${buildHash({ ...route, title: undefined, disc: undefined })}`
+}
+
 /** Der Pfad zum geöffneten Titel (`/t/<ak>/`), ohne Titel der Seite des Reiters (`/verpasst/`) oder `/`. */
 function zielPfad(titelSlug?: string, base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, ''), ansicht?: ViewId): string {
   if (titelSlug) return `${base}/t/${encodeURIComponent(titelSlug)}/`
@@ -399,8 +409,13 @@ export function navigiere(route: AppRoute, next: Partial<AppRoute>, merged: AppR
   if (hist.state?.filter && Object.keys(next).every((k) => k === 'filters')) return ersetzeAdresse(merged, umg, setRoute)
   /* Der Pfad `/t/<ak>/` des offenen Titels schreibt das Panel selbst; hier nur das Zurücksetzen beim Schließen. */
   if (!merged.title) syncSharePath(undefined, umg, merged.view)
-  if (hash !== ort.hash) ort.hash = hash
-  else setRoute(merged)
+  schreibeRaute(umg, hash, () => setRoute(merged))
+}
+
+/** Setzt die Raute; ist sie schon so, wird nur die Route gesetzt (kein `hashchange` zu erwarten). */
+function schreibeRaute({ ort }: Umgebung, hash: string, danach: () => void): void {
+  if (hash === ort.hash) return danach()
+  ort.hash = hash
 }
 
 /** Schalter umlegen: die Adresse wird ersetzt (kein Verlaufseintrag, kein `hashchange`). */
@@ -419,13 +434,13 @@ function mitStabilenFiltern(alt: AppRoute, neu: AppRoute): AppRoute {
 }
 
 export function useRoute(): [AppRoute, (next: Partial<AppRoute>) => void, (next: Partial<AppRoute>) => void] {
-  const [route, setzeRoute] = useState<AppRoute>(() => mitPfad(parseHash(window.location.hash), window.location.pathname))
+  const [route, setzeRoute] = useState<AppRoute>(() => routeAusAdresse(window.location))
   const setRoute = useCallback((neu: AppRoute) => setzeRoute((alt) => mitStabilenFiltern(alt, neu)), [])
 
   useEffect(() => {
     const onChange = () => liesAdresse(browser(), setRoute)
     onChange()
-    panelUnterlegen(mitPfad(parseHash(window.location.hash), window.location.pathname))
+    panelUnterlegen(routeAusAdresse(window.location))
     /*
       **Auch `popstate`, nicht nur `hashchange`**. `syncSharePath` schreibt nach jedem Hash-Wechsel den
       Pfad auf `/r/<slug>/` um. Zwei Verlaufseinträge unterscheiden sich dann nicht nur im Hash,
@@ -450,7 +465,7 @@ export function useRoute(): [AppRoute, (next: Partial<AppRoute>) => void, (next:
 
 /** Die Route aus der Adressleiste lesen, die Adresse dabei aufräumen und die Route setzen. */
 export function liesAdresse(umg: Umgebung, setRoute: (r: AppRoute) => void): void {
-  const neu = mitPfad(parseHash(umg.ort.hash), umg.ort.pathname)
+  const neu = routeAusAdresse(umg.ort)
   hashAufraeumen(neu, umg)
   setRoute(neu)
 }

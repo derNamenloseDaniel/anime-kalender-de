@@ -26,10 +26,14 @@ export function NeueVersionHinweis() {
         <button
           type="button"
           onClick={() => void neuLadenAufWunsch()}
-          className="pointer-events-auto inline-flex min-h-6 max-w-full cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-ak-neu-rand bg-ak-neu px-2.5 text-xs font-semibold text-ak-auf-neu shadow-md hover:underline"
+          className="group pointer-events-auto flex min-h-6 max-w-full cursor-pointer flex-col items-start whitespace-nowrap rounded-xl border border-ak-neu-rand bg-ak-neu px-2.5 py-1 text-left text-ak-auf-neu shadow-md"
         >
-          <NeuLadenZeichen />
-          {t('kopf.neueVersion')}
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold leading-tight group-hover:underline">
+            <NeuLadenZeichen />
+            {t('kopf.neueVersion')}
+          </span>
+          {/* Unterzeile (Daniel, 16.12.2026): wo man nachliest, was neu ist. */}
+          <span className="text-[11px] font-normal leading-tight">{t('kopf.neueVersionInfo')}</span>
         </button>
       )}
     </div>

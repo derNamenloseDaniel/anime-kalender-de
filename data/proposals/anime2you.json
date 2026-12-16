@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-16T04:15:21.791Z",
+  "scrapedAt": "2026-12-16T08:01:50.625Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 45,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 32,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 57,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
-    "Sprachhinweis älter als 45 Tage": 7
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -1092,16 +1092,16 @@
       ],
       "dates": [
         {
-          "iso": "2027-01-22",
-          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulär"
+          "iso": "2027-02-19",
+          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 19. Februar 2027 im polyband-Shop und ab dem 26. Februar 2027 im regul"
         },
         {
-          "iso": "2027-01-29",
-          "context": "st voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blue"
+          "iso": "2027-02-26",
+          "context": "t voraussichtlich ab dem 19. Februar 2027 im polyband-Shop und ab dem 26. Februar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blu"
         },
         {
-          "month": "2027-01",
-          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episoden"
+          "month": "2027-02",
+          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Februar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episode"
         }
       ],
       "dub": "ja",

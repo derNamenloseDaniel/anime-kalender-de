@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
-import { ersetzeAdresse, liesAdresse, navigiere, panelUnterlegen, schreiber, syncSharePath, type AppRoute, type Umgebung } from '../web/src/lib/router.ts'
+import { adressHash, ansichtAusPfad, ersetzeAdresse, liesAdresse, navigiere, panelUnterlegen, reiterHref, schreiber, syncSharePath, type AppRoute, type Umgebung } from '../web/src/lib/router.ts'
 import { todayIso } from '../shared/time.ts'
 
 let verletzt = 0
@@ -17,15 +17,23 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 type Aufruf = [string, ...unknown[]]
-function umgebung(pathname: string, hash: string, state: unknown = null): { umg: Umgebung; aufrufe: Aufruf[] } {
+function umgebung(pathname: string, hash: string, state: unknown = null, folgen = true): { umg: Umgebung; aufrufe: Aufruf[] } {
   const aufrufe: Aufruf[] = []
+  const ort = { pathname, search: '', hash }
+  /* Wie der Browser: Pfad und Raute der Leiste folgen dem geschriebenen Eintrag (ohne `#` bleibt die Raute leer). */
+  const folge = (url?: string | URL | null) => {
+    if (!folgen) return
+    const [pfad = '', raute] = String(url).split('#')
+    ort.pathname = pfad
+    ort.hash = raute === undefined ? '' : `#${raute}`
+  }
   const verlauf = {
     state,
-    replaceState: (_s: unknown, _t: string, url?: string | URL | null) => void aufrufe.push(['ersetzt', String(url)]),
-    pushState: (_s: unknown, _t: string, url?: string | URL | null) => void aufrufe.push(['neu', String(url)]),
+    replaceState: (_s: unknown, _t: string, url?: string | URL | null) => (aufrufe.push(['ersetzt', String(url)]), folge(url)),
+    pushState: (_s: unknown, _t: string, url?: string | URL | null) => (aufrufe.push(['neu', String(url)]), folge(url)),
     back: () => void aufrufe.push(['zurueck']),
   }
-  return { umg: { ort: { pathname, search: '', hash }, verlauf, base: '' }, aufrufe }
+  return { umg: { ort, verlauf, base: '' }, aufrufe }
 }
 const route = (titel?: number): AppRoute => ({ view: 'woche', date: todayIso(), title: titel, filters: { ...EMPTY_FILTERS } }) as AppRoute
 
@@ -92,38 +100,126 @@ t = umgebung('/t/15957/', '#/woche', { panel: true })
 schreiber(route(15957), (r) => void neueRoute.push(r), () => t.umg).navigate({ title: undefined })
 pruefe('navigate kennt das offene Panel: Schließen geht einen Schritt zurück', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'zurueck', t.aufrufe)
 
-console.log('\nReiter mit eigener Seite: Verpasst steht unter /verpasst/, die übrigen unter / (07.12.2026):')
-const verpasst = (titel?: number): AppRoute => ({ ...route(titel), view: 'verpasst' }) as AppRoute
+console.log('\nReiter mit eigener Seite: Verpasst steht unter /verpasst/ und dort nicht noch einmal in der Raute (16.12.2026):')
+const verpasst = (titel?: number, datum?: string): AppRoute => ({ ...route(titel), view: 'verpasst', ...(datum ? { date: datum } : {}) }) as AppRoute
+const letzteAdresse = (x: { aufrufe: Aufruf[] }) => x.aufrufe.at(-1)?.[1]
 t = umgebung('/', '#/verpasst')
 syncSharePath(undefined, t.umg, 'verpasst')
-pruefe('Wurzel mit #/verpasst → /verpasst/#/verpasst', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'ersetzt' && t.aufrufe[0]![1] === '/verpasst/#/verpasst', t.aufrufe)
-t = umgebung('/verpasst/', '#/verpasst')
+pruefe('Wurzel mit #/verpasst → /verpasst/ (ohne Raute)', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'ersetzt' && t.aufrufe[0]![1] === '/verpasst/', t.aufrufe)
+t = umgebung('/verpasst/', '')
 syncSharePath(undefined, t.umg, 'verpasst')
 pruefe('… schon richtig: nichts geschrieben', t.aufrufe.length === 0, t.aufrufe)
+
+console.log('  Laden:')
+t = umgebung('/verpasst/', '')
+let geladen: AppRoute | undefined
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('/verpasst/ ohne Raute öffnet Verpasst, ohne die Adresse anzufassen', geladen?.view === 'verpasst' && t.aufrufe.length === 0, [geladen?.view, t.aufrufe])
+t = umgebung('/verpasst/', '#?d=2026-12-01')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('/verpasst/#?d=… öffnet Verpasst mit dem Datum', geladen?.view === 'verpasst' && geladen.date === '2026-12-01' && t.aufrufe.length === 0, [geladen?.view, geladen?.date, t.aufrufe])
+t = umgebung('/verpasst/', '#/verpasst')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Alte Doppeladresse /verpasst/#/verpasst wird auf /verpasst/ gekürzt', geladen?.view === 'verpasst' && t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'ersetzt' && t.aufrufe[0]![1] === '/verpasst/', [geladen?.view, t.aufrufe])
+t = umgebung('/verpasst/', '#/verpasst?d=2026-12-01')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('… mit Parametern: /verpasst/#?d=…', geladen?.date === '2026-12-01' && t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/#?d=2026-12-01', t.aufrufe)
+t = umgebung('/', '#/verpasst')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Wurzel-Link /#/verpasst öffnet Verpasst (die Leiste kürzt danach syncSharePath)', geladen?.view === 'verpasst' && t.aufrufe.length === 0, [geladen?.view, t.aufrufe])
+t = umgebung('/verpasst/', '#/woche')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Nennt die Raute eine andere Ansicht, gilt sie, nicht der Pfad (und die Adresse bleibt)', geladen?.view === 'woche' && t.aufrufe.length === 0, [geladen?.view, t.aufrufe])
+pruefe('ansichtAusPfad: mit und ohne Schrägstrich, mit Basis, sonst nichts', ansichtAusPfad('/verpasst/', '') === 'verpasst' && ansichtAusPfad('/verpasst', '') === 'verpasst' && ansichtAusPfad('/sub/verpasst/', '/sub') === 'verpasst' && ansichtAusPfad('/verpasst/', '/sub') === undefined && ansichtAusPfad('/', '') === undefined && ansichtAusPfad('/t/15957/', '') === undefined)
+t = umgebung('/sub/verpasst/', '')
+liesAdresse({ ...t.umg, base: '/sub' }, (r) => (geladen = r))
+pruefe('Läuft die App unter einer Basis (/sub), gilt /sub/verpasst/ als Verpasst', geladen?.view === 'verpasst' && t.aufrufe.length === 0, [geladen?.view, t.aufrufe])
+t = umgebung('/verpasst/', '#/unbekannt')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Eine unbekannte Ansicht in der Raute ist keine leere: Woche, nicht der Pfad', geladen?.view === 'woche', geladen?.view)
+t = umgebung('/', '')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Ohne eigene Seite bleibt die Woche der Standard', geladen?.view === 'woche' && t.aufrufe.length === 0, [geladen?.view, t.aufrufe])
+t = umgebung('/t/15957/', '#/verpasst')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Titel offen: Der Pfad nennt den Reiter nicht, die Raute #/verpasst bleibt', geladen?.view === 'verpasst' && geladen.title === 15957 && t.aufrufe.length === 0, [geladen?.view, geladen?.title, t.aufrufe])
+t = umgebung('/verpasst/', '#/verpasst?r=1')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Ein anderer Aufräumgrund (r=) behält den Reiter im Pfad, nicht in der Raute', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/', t.aufrufe)
+t = umgebung('/', '#/verpasst?r=1')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('… auch von der Wurzel aus: der Reiter geht nicht verloren', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/', t.aufrufe)
+
+console.log('  Reiterwechsel:')
 t = umgebung('/', '#/woche')
-schreiber(route(), () => {}, () => t.umg).navigate({ view: 'verpasst' })
-pruefe('Reiter Verpasst wählen: Pfad /verpasst/, dann Hash #/verpasst', t.aufrufe.at(-1)?.[1] === '/verpasst/#/woche' && t.umg.ort.hash === '#/verpasst', [t.aufrufe, t.umg.ort.hash])
-t = umgebung('/verpasst/', '#/verpasst')
+let wechsel = 0
+schreiber(route(), () => void wechsel++, () => t.umg).navigate({ view: 'verpasst' })
+pruefe('Woche → Verpasst: Pfad /verpasst/, Raute leer', t.umg.ort.pathname === '/verpasst/' && t.umg.ort.hash === '' && letzteAdresse(t) === '/verpasst/' && wechsel === 1, [t.aufrufe, t.umg.ort, wechsel])
+t = umgebung('/verpasst/', '')
 schreiber(verpasst(), () => {}, () => t.umg).navigate({ view: 'woche' })
-pruefe('Zurück zur Woche: Pfad wieder /', t.aufrufe.at(-1)?.[1] === '/#/verpasst' && t.umg.ort.hash === '#/woche', [t.aufrufe, t.umg.ort.hash])
-t = umgebung('/verpasst/', '#/verpasst')
+pruefe('Verpasst → Woche: Pfad wieder /, Raute #/woche', t.umg.ort.pathname === '/' && t.umg.ort.hash === '#/woche', [t.aufrufe, t.umg.ort])
+t = umgebung('/verpasst/', '')
 schreiber(verpasst(), () => {}, () => t.umg).navigate({ view: 'datenbank' })
-pruefe('… ebenso zur Datenbank', t.aufrufe.at(-1)?.[1] === '/#/verpasst' && t.umg.ort.hash.startsWith('#/datenbank'), [t.aufrufe, t.umg.ort.hash])
-t = umgebung('/verpasst/', '#/verpasst')
+pruefe('… ebenso zur Datenbank', t.umg.ort.pathname === '/' && t.umg.ort.hash.startsWith('#/datenbank'), [t.aufrufe, t.umg.ort])
+t = umgebung('/', '#/woche?d=2026-12-01')
+schreiber(route(), () => {}, () => t.umg).navigate({ view: 'verpasst', date: '2026-12-01' })
+pruefe('Woche → Verpasst mit Datum: /verpasst/#?d=…', t.umg.ort.pathname === '/verpasst/' && t.umg.ort.hash === '#?d=2026-12-01', t.umg.ort)
+t = umgebung('/verpasst/', '')
+schreiber(verpasst(undefined, '2026-12-01'), () => {}, () => t.umg).ersetze({ date: '2026-12-02' })
+pruefe('Schalter in Verpasst ersetzen die Adresse: /verpasst/#?d=…', letzteAdresse(t) === '/verpasst/#?d=2026-12-02', t.aufrufe)
+t = umgebung('/', '#/verpasst')
+schreiber(verpasst(undefined, '2026-12-01'), () => {}, () => t.umg).ersetze({ date: '2026-12-02' })
+pruefe('… auch vor dem ersten Abgleich des Pfads (Leiste noch auf /): der Reiter geht nicht verloren', letzteAdresse(t) === '/verpasst/#?d=2026-12-02', t.aufrufe)
+t = umgebung('/', '#/woche')
+schreiber(route(), () => {}, () => t.umg).ersetze({ date: '2026-12-02' })
+pruefe('Andere Reiter unverändert: Woche schreibt /#/woche?d=…', letzteAdresse(t) === '/#/woche?d=2026-12-02', t.aufrufe)
+pruefe('Andere Reiter unverändert: adressHash(Datenbank) nennt den Reiter', adressHash({ ...route(), view: 'datenbank' } as AppRoute, '/') === '#/datenbank' && adressHash(route(), '/') === '#/woche')
+pruefe('Navigationslink Verpasst: /verpasst/ ohne Raute', reiterHref(verpasst(), '/') === '/verpasst/', reiterHref(verpasst(), '/'))
+pruefe('Navigationslink Verpasst mit Datum: /verpasst/#?d=…', reiterHref(verpasst(undefined, '2026-12-01'), '/') === '/verpasst/#?d=2026-12-01', reiterHref(verpasst(undefined, '2026-12-01'), '/'))
+pruefe('Navigationslink Woche wie bisher: /#/woche', reiterHref(route(), '/') === '/#/woche', reiterHref(route(), '/'))
+pruefe('Navigationslink aus offenem Titel: ohne Titel, Reiter im Pfad', reiterHref(verpasst(15957), '/') === '/verpasst/', reiterHref(verpasst(15957), '/'))
+
+console.log('  Titel in Verpasst öffnen und schließen, Zurück:')
+t = umgebung('/verpasst/', '')
 navigiere(verpasst(), { title: 15957 }, verpasst(15957), t.umg, () => {})
-pruefe('Panel öffnen in Verpasst: Eintrag unter /verpasst/ (den Titel-Pfad schreibt das Panel)', t.aufrufe[0]?.[0] === 'neu' && t.aufrufe[0][1] === '/verpasst/#/verpasst?t=15957', t.aufrufe)
+pruefe('Panel öffnen: Eintrag unter /verpasst/, die Raute nennt den Reiter (der Titel-Pfad trägt ihn nicht)', t.aufrufe[0]?.[0] === 'neu' && t.aufrufe[0][1] === '/verpasst/#/verpasst?t=15957', t.aufrufe)
+t = umgebung('/verpasst/', '#/verpasst?t=15957')
+syncSharePath('15957', t.umg)
+pruefe('… das Panel schreibt dann /t/15957/#/verpasst (Reiter bleibt in der Raute)', t.aufrufe[0]?.[1] === '/t/15957/#/verpasst', t.aufrufe)
+t = umgebung('/verpasst/', '#?d=2026-12-01&t=15957')
+syncSharePath('15957', t.umg)
+pruefe('… mit Datum: /t/15957/#/verpasst?d=…', t.aufrufe[0]?.[1] === '/t/15957/#/verpasst?d=2026-12-01', t.aufrufe)
+t = umgebung('/verpasst/', '#/woche?t=15957')
+syncSharePath('15957', t.umg)
+pruefe('Nennt die Raute eine andere Ansicht, bleibt sie beim Titel-Pfad (nicht der Reiter des alten Pfads)', t.aufrufe[0]?.[1] === '/t/15957/#/woche', t.aufrufe)
+t = umgebung('/verpasst/', '#?t=15957')
+syncSharePath('15957', t.umg)
+pruefe('Lesezeichen /verpasst/#?t=… verliert den Reiter nicht, wenn der Titel-Pfad entsteht', t.aufrufe[0]?.[1] === '/t/15957/#/verpasst', t.aufrufe)
 t = umgebung('/t/15957/', '#/verpasst', { panel: true, tief: true })
 navigiere(verpasst(15957), { title: undefined }, verpasst(), t.umg, () => {})
-pruefe('Panel schließen (geteilter Titel-Link in Verpasst): zurück auf /verpasst/', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/#/verpasst', t.aufrufe)
+pruefe('Panel schließen (geteilter Titel-Link in Verpasst): zurück auf /verpasst/ ohne Raute', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/', t.aufrufe)
 t = umgebung('/t/15957/', '#/verpasst')
+let reiterGesetzt = 0
+navigiere(verpasst(15957), { title: undefined }, verpasst(), t.umg, () => void reiterGesetzt++)
+pruefe('Panel schließen ohne Verlaufseintrag: Pfad /verpasst/ ohne Raute, Route einmal gesetzt', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/' && reiterGesetzt === 1, [t.aufrufe, reiterGesetzt])
+t = umgebung('/t/15957/', '#/verpasst')
+schreiber(verpasst(15957), () => {}, () => t.umg).ersetze({ date: '2026-12-02' })
+pruefe('Schalter bei offenem Titel in Verpasst: Pfad bleibt /t/…/, die Raute nennt den Reiter', letzteAdresse(t) === '/t/15957/#/verpasst?d=2026-12-02', t.aufrufe)
+t = umgebung('/t/15957/', '#/verpasst', { panel: true })
 navigiere(verpasst(15957), { title: undefined }, verpasst(), t.umg, () => {})
-pruefe('Panel schließen ohne Verlaufseintrag: Pfad /verpasst/', t.aufrufe.length === 1 && t.aufrufe[0]![1] === '/verpasst/#/verpasst', t.aufrufe)
+pruefe('Panel schließen mit eigenem Eintrag: Zurück-Taste (history.back)', t.aufrufe.length === 1 && t.aufrufe[0]![0] === 'zurueck', t.aufrufe)
+t = umgebung('/verpasst/', '')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('… nach Zurück liest die Leiste /verpasst/ wieder als Verpasst, ohne zu schreiben', geladen?.view === 'verpasst' && !geladen.title && t.aufrufe.length === 0, [geladen?.view, geladen?.title, t.aufrufe])
+t = umgebung('/', '#/woche')
+liesAdresse(t.umg, (r) => (geladen = r))
+pruefe('Zurück von Verpasst zur Woche: / mit #/woche liest die Woche', geladen?.view === 'woche' && t.aufrufe.length === 0, [geladen?.view, t.aufrufe])
 t = umgebung('/', '#/verpasst?t=15957')
 syncSharePath('15957', t.umg, 'verpasst')
 pruefe('Offener Titel gewinnt vor dem Reiter-Pfad', t.aufrufe[0]?.[1] === '/t/15957/#/verpasst', t.aufrufe)
 t = umgebung('/t/15957/', '#/verpasst')
 panelUnterlegen(verpasst(15957), t.umg)
-pruefe('Geteilter Titel-Link in Verpasst: darunter liegt /verpasst/, darüber der Link', t.aufrufe.length === 2 && t.aufrufe[0]![1] === '/verpasst/#/verpasst' && t.aufrufe[1]![0] === 'neu' && t.aufrufe[1]![1] === '/t/15957/#/verpasst', t.aufrufe)
+pruefe('Geteilter Titel-Link in Verpasst: darunter liegt /verpasst/, darüber der Link', t.aufrufe.length === 2 && t.aufrufe[0]![1] === '/verpasst/' && t.aufrufe[1]![0] === 'neu' && t.aufrufe[1]![1] === '/t/15957/#/verpasst', t.aufrufe)
 t = umgebung('/t/15957/', '#/woche')
 panelUnterlegen(route(15957), t.umg)
 pruefe('… in der Woche liegt / darunter', t.aufrufe[0]?.[1] === '/#/woche', t.aufrufe)
@@ -147,7 +243,7 @@ for (const [ansicht, f1, f2] of [['Liste', mitKw(['Cartoon']), mitKw(['Cartoon',
   const start = '#/datenbank'
   const r0 = dbRoute()
   const gesetzteRouten: AppRoute[] = []
-  t = umgebung('/', start, { filter: 1 })
+  t = umgebung('/', start, { filter: 1 }, false)
   schreiber(r0, (r) => void gesetzteRouten.push(r), () => t.umg).navigate({ filters: f1 })
   schreiber({ ...r0, filters: f1 }, (r) => void gesetzteRouten.push(r), () => t.umg).navigate({ filters: f2 })
   pruefe(`${ansicht}: zwei Chip-Klicks bei offenem Fenster → kein neuer Eintrag`, t.umg.ort.hash === start && t.aufrufe.length === 2 && t.aufrufe.every((a) => a[0] === 'ersetzt'), [t.aufrufe, t.umg.ort.hash])

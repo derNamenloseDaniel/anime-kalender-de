@@ -2,8 +2,6 @@
 
 Teil 1 von 3 des Skills `befehle-fuer-daniel`; Einstieg: [SKILL.md](SKILL.md).
 
-# Befehle, die Daniel ausführen soll
-
 ## 0 · Die erste Frage: Muss er das überhaupt selbst tun?
 
 **Der beste Befehlsblock ist der, den es nicht gibt.** Bevor einer geschrieben

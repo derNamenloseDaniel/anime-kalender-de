@@ -65,6 +65,10 @@ const pfadUndSuche = (u: string) => {
   return a.pathname + a.search
 }
 const PRIME = FAELLE.filter((f): f is string => typeof f === 'string' && /amazon\.de\/gp\/video\/detail\//i.test(f) && !/autoplay/.test(f))
+/* Ohne Schlüssel wären beide Seiten unten `undefined` und die Zeile still grün (Prüfer PR 7027): erst Funktion, Fälle und Textwerte sichern. */
+pruefe('Erweiterung stellt akPrimeAdressSchluessel bereit', typeof schluesselWelt.akPrimeAdressSchluessel, 'function')
+pruefe('Prime-Fälle für den Schlüssel vorhanden', PRIME.length > 0, true)
+pruefe('Schlüssel liefert für jeden Fall Text', PRIME.every((f) => typeof schluesselWelt.akPrimeAdressSchluessel?.(pfadUndSuche(primeUebersicht(f))) === 'string'), true)
 pruefe(
   'Zusatz der Seite fällt aus dem Adressschlüssel der Erweiterung',
   PRIME.map((f) => schluesselWelt.akPrimeAdressSchluessel?.(pfadUndSuche(primeUebersicht(f)))),

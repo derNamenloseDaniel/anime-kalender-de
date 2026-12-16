@@ -647,6 +647,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   let langsam = false
   let leerlauf = false
   const LEERLAUF_MS = 30000
+  /* Adresswechsel zählt für die Leerlauf-Bremse als Aktivität; `letzterFortschritt` bleibt unberührt (Geduld und Freigabefristen hängen daran). */
+  let letzterAdresswechsel = Date.now()
   let frischeStaffel = null
   let eintrag = null
   let meldeSperre = null
@@ -6690,7 +6692,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
        Warum (45 % Rechenzeit, 25.08.2026): docs/wissen/erweiterung.md, „Der Takt und sein Sparmodus“. */
     const fertig = Boolean(gesehen.gesamt) && geladeneFolgen() >= gesehen.gesamt
     /* Leerlauf-Bremse (16.12.2026): 30 s ohne Fortschritt spart auch ungelesen. Ein Fehler, der jede Antwort verwirft, kostete sonst endlos ~400 ms je 500 ms. */
-    leerlauf = !fertig && Date.now() - letzterFortschritt > LEERLAUF_MS
+    leerlauf = !fertig && Date.now() - Math.max(letzterFortschritt, letzterAdresswechsel) > LEERLAUF_MS
     if ((fertig || leerlauf) !== langsam) {
       langsam = fertig || leerlauf
       clearInterval(taktGeber)
@@ -6776,6 +6778,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function adresseNeuPruefen() {
     if (location.href === letzteAdresse) return
     letzteAdresse = location.href
+    letzterAdresswechsel = Date.now()
     /*
       **Der Quelltext der alten Seite wird weggeworfen, nicht abgewartet.**
 

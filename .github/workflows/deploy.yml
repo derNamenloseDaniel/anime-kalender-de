@@ -623,6 +623,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh cache list --repo "$GITHUB_REPOSITORY" --key assets-vorversion- --sort created_at --order desc --limit 100 --json id --jq '.[3:][].id' |
+            # stumm: ein nicht gelöschter Eintrag wird als ::warning:: gemeldet und die Schleife (bash -e) läuft für die übrigen weiter; der Schritt ist continue-on-error
             while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" || echo "::warning::Cache $id nicht gelöscht"; done
 
   deploy_schlank:
@@ -731,6 +732,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh cache list --repo "$GITHUB_REPOSITORY" --key assets-vorversion- --sort created_at --order desc --limit 100 --json id --jq '.[3:][].id' |
+            # stumm: ein nicht gelöschter Eintrag wird als ::warning:: gemeldet und die Schleife (bash -e) läuft für die übrigen weiter; der Schritt ist continue-on-error
             while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" || echo "::warning::Cache $id nicht gelöscht"; done
 
   # Abmeldung und Aufräumen nach allen Jobs: Sie brauchen das Meldeskript (Auscheckvorgang) und den Gesamtstand.

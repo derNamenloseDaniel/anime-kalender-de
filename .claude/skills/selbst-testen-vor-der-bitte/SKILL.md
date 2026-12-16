@@ -37,7 +37,7 @@ Und für alles, was diese Frage zutage fördert: erst selbst versuchen.
 
 | Bitte enthält | selbst prüfbar durch |
 |---|---|
-| einen Link | `curl -s -o /dev/null -w "%{http_code}"` — führt er irgendwohin? |
+| einen Link | WebFetch auf die Adresse (Stand 16.12.2026; `curl` ist für Bauer verboten, `.claude/agents/bauer.md:13`) — führt er irgendwohin? |
 | einen Bezeichner (ID, ASIN, Pfad) | steht er wörtlich in einer Werkzeugausgabe dieses Gesprächs? |
 | einen Befehl | einmal selbst ausführen, wenn er nichts Fremdes verändert |
 | eine neu gebaute Oberfläche | die Auswertung dahinter mit echten Daten durchrechnen |

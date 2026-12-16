@@ -47,6 +47,14 @@ for (const datei of quellen) {
   pruefe(`${datei}: kein roher Adressvergleich an fuerAdresse`, roh.length === 0, roh)
 }
 
+/*
+  Leerlauf-Bremse: Liest der Takt 30 s nichts Neues, spart er auch ungelesen (4 s statt 500 ms). Headless belegt am Mutanten mit dem
+  alten rohen Vergleich: Rechenanteil 83 % → 10 %, `leerlauf: true` (PR-Text). Hier nur, dass die Bremse an `taktBremse` hängt.
+*/
+const bremse = /function taktBremse\(\)[\s\S]{0,700}leerlauf = !fertig && Date\.now\(\) - letzterFortschritt > LEERLAUF_MS[\s\S]{0,80}\(fertig \|\| leerlauf\) !== langsam/
+pruefe('taktBremse spart auch bei Leerlauf ohne Fortschritt', bremse.test(lies('amazon.js')))
+pruefe('Leerlauf steht im Diagnosebericht', /leerlauf: sicher\(\(\) => leerlauf\)/.test(lies('amazon.js')))
+
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)
   process.exit(1)

@@ -33,7 +33,9 @@ function leseMerker(alt) {
   try {
     const roh = JSON.parse(readFileSync(join(alt, MERKER), 'utf8'))
     return roh && typeof roh === 'object' && !Array.isArray(roh) ? roh : {}
-  } catch {
+  } catch (fehler) {
+    // Fehlender Merker = erster Lauf (still); kaputter Merker: melden, die Dateien zählen dann ab jetzt.
+    if (existsSync(join(alt, MERKER))) console.log(`::warning::[worker-dist] ${MERKER} nicht lesbar (${fehler.message}), behaltene Dateien zählen ab jetzt`)
     return {}
   }
 }

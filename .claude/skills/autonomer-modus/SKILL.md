@@ -30,7 +30,7 @@ Wenn Daniel selbstständiges Arbeiten über einen Zeitraum aufträgt („autonom
 ## Schritte
 
 1. **Wecker stellen, sofort:** Endzeit bestimmen (Systemzeit aus dem Vermerk am Prompt), Wecker setzen (`autonomer-schritt-1-wecker-stellen.md`).
-2. **Wachphase:** Zeit prüfen, Stand einsammeln ohne zu raten, Arbeit verteilen und delegieren, Regeln aktuell halten (`autonomer-schritt-2-*.md`).
+2. **Wachphase:** Zeit prüfen; Stand einsammeln ohne zu raten, beginnend mit dem Lesestapel (`.claude/dirigent/lage.md` ganz, erste 30 Zeilen `.claude/dirigent/protokoll.md`, `daniel-zum-abarbeiten/stand.md` bis Ende „In Arbeit“; Markdown über 5 KB nie ganz lesen); Arbeit verteilen und delegieren, Regeln aktuell halten (`autonomer-schritt-2-*.md`).
 3. **Nächsten Weckruf setzen**, nach jedem Turn neu; die Antwort an Daniel steht nach dem Wecker (`autonomer-schritt-3-weckruf.md`).
 4. **Arbeit finden,** wenn die Liste leer ist; Rückfragegrenzen, Melden und Beenden (`autonomer-schritt-4-arbeit-grenzen-ende.md`).
 

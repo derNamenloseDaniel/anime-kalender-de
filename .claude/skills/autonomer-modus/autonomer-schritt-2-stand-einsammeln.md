@@ -9,7 +9,7 @@ Immer in dieser Reihenfolge:
 1. **Zeit prüfen.** Systemzeit gegen die Endzeit. Ist sie erreicht oder überschritten:
    Abschluss (siehe unten), sonst weiter.
 2. **Stand einsammeln**, ohne zu raten:
-   - **zuerst das Lagebuch** `.claude/dirigent/lage.md` lesen und `git pull --ff-only` im Hauptordner (hält „Kalender heute“ in der Leiste aktuell); jede Änderung dieser Wachphase dort im selben Zug nachführen (19.11.2026)
+   - **zuerst der gemeinsame Lesestapel von Dirigent und Orchester** (Daniel, 16.12.2026), in dieser Reihenfolge: (a) `.claude/dirigent/lage.md` ganz (nur Lage); (b) die ersten 30 Zeilen von `.claude/dirigent/protokoll.md` (das Protokoll steht seit 16.12.2026 dort, neueste Zeile oben); (c) `daniel-zum-abarbeiten/stand.md` bis Ende „In Arbeit“. Der Verlauf eines Eintrags steht nicht in `stand.md`, sondern in `stand-archiv.md`. Markdown über 5 KB nie ganz lesen (`grep -n "^## "`, dann nur den Abschnitt). Dazu `git pull --ff-only` im Hauptordner (hält „Kalender heute“ in der Leiste aktuell); jede Änderung dieser Wachphase in `lage.md` im selben Zug nachführen (19.11.2026)
    - `status.md` des Projekts (Abschnitte „In Arbeit", „Queue", Dauerauftrag)
    - `TODO.md`, falls vorhanden
    - laufende und fertige Läufe (`gh run list`), Ergebnisse auswerten, die seit dem letzten

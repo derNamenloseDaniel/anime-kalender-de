@@ -15,8 +15,8 @@
   {
     "name": "WACHEN: --pruefen weg (nur Auflistung)",
     "datei": "package.json",
-    "suche": "node tools/md-groesse.mjs --pruefen",
-    "ersetze": "node tools/md-groesse.mjs",
+    "suche": " && node tools/md-groesse.mjs --pruefen",
+    "ersetze": " && node tools/md-groesse.mjs",
     "tests": [
       "node tools/workflows-beleg.test.mjs"
     ]

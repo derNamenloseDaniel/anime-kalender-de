@@ -993,6 +993,7 @@
    * Der Preis ist gering: Gelesen wird die Tonspurliste des Players und eine
    * Überschrift, kein Netzabruf.
    */
+  // takt-ok: 4 Hz, liest Spurenliste und Überschrift, kein Abruf; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`): melden samt reihenNummer, folgenNummer, netflixSpuren 0,24 ms/s (0,02 %)
   setInterval(melden, 250)
   melden()
 })()

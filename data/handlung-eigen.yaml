@@ -1798,6 +1798,41 @@
     - name: TMDB
       url: https://www.themoviedb.org/tv/45039-tayo-the-little-bus/season/5
 
+# --- Runde 16.12.2026 (Auftrag N-409, nach Runde 10.12. eingefügt): nur Titel, deren zwei Quellfamilien in dieser Sitzung gelesen wurden (Wikipedia raw, Apple-TV-Seite); `node tools/handlung-ueberschneidung.mjs` je Eintrag ---
+
+- id: 10014545 # Wheely: Voll durchgedreht (2018, Film, malaysischer Animationsfilm)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Malaysischer Animationsfilm von 2018, der erste Trickfilm von Regisseur Yusry Abdul Halim; die deutsche Fassung heißt „Wheely – Voll durchgedreht“. In Gasket City, einer Stadt voller sprechender Fahrzeuge, wollte der gelbe Rennwagen Wheely einmal König der Straße werden. Nach einem schweren Unfall bleiben ihm Schulden und ein angeschlagenes Selbstbewusstsein, und er fährt nun als Taxi. Den Unfall hat ausgerechnet Putt Putt verursacht, ein Fan, der sich mit Feng Shui beschäftigt und danach sein bester Freund wird. Dann trifft Wheely das Model Bella und verliebt sich. Als Verbrecher in einem großen Truck sie verschleppen, bricht er mit Putt Putt zu ihrer Rettung auf. Animierte Komödie.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Wheely_(film)
+    - name: Apple TV
+      url: https://tv.apple.com/de/movie/wheely---voll-durchgedreht/umc.cmc.1prt3nge8cph5uee9zbu95wca
+
+- id: 10018944 # Hero Inside (2023, TV, südkoreanische Animationsserie)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Südkoreanische Animationsserie von Million Volt, englisch gesprochen. Hundert Superhelden hat sich der Comiczeichner Scott für hundert Hefte ausgedacht. Sie treten auf, sobald ein Leser ihren Namen ausspricht, aber nicht jeder, der sie ruft, meint es gut. Dem Schüler Mike wird ein Comicheft über den Helden Crying Man überlassen, und sobald er dessen Namen ausruft, steht die Figur leibhaftig vor ihm. Sein Freund Nick will aus Mike selbst einen Helden machen und hofft, durch Videos berühmt zu werden, während weitere Comicfiguren auftauchen und der Bösewicht Dirk O. für Ärger sorgt. Superhelden-Action mit Komik.
+  quellen:
+    - name: Wikipedia (KO)
+      url: https://ko.wikipedia.org/wiki/%ED%9E%88%EC%96%B4%EB%A1%9C_%EC%9D%B8%EC%82%AC%EC%9D%B4%EB%93%9C
+    - name: Apple TV
+      url: https://tv.apple.com/de/show/hero-inside/umc.cmc.3mpil484b5s7xcbn7fb320akf
+
+- id: 10017352 # Super Wings: Staffel 6 (2022, TV, südkoreanische Kinderserie)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Sechste Staffel der südkoreanischen Kinderserie „Super Wings“. Das Düsenflugzeug Jett liefert Pakete an Kinder rund um den Globus, und wenn bei einer Lieferung etwas schiefgeht, ruft er seine Freunde, die Super Wings, zu Hilfe. In dieser Staffel arbeiten sie als Team namens „World Guardians“. Den früheren Super-Charge-Modus ersetzen die „Super Balls“ mit Elementarkräften wie Wind, Feuer, Wasser oder Blitz. Wird eine Lage zu verzwickt, verwandelt sich ihr fliegender Stützpunkt, die World Aircraft, in einen riesigen Roboter. Auch die beschenkten Kinder können sich dem Einsatz anschließen. Als Gegenspieler ist Golden Boy zurück, jetzt mit einer Komplizin namens Golden Wheels.
+  quellen:
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Super_Wings
+    - name: Apple TV
+      url: https://tv.apple.com/de/show/super-wings/umc.cmc.5che82k4xbnj4as4ezv3hjf0g
+
 # --- Runde 14.12.2026 (Auftrag N-388): nur Titel, deren zwei Quellfamilien in dieser Sitzung gelesen wurden (AniList-API, Wikipedia raw); `node tools/handlung-ueberschneidung.mjs` je Eintrag ---
 
 - id: 204650 # Tougen Anki: Nikko Kegon Falls Arc (2026, TV, 12 Folgen)

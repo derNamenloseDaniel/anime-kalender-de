@@ -24,11 +24,19 @@ export function zaehltPartAlsStaffel(namenNachAusstrahlung: string[]): boolean {
 
 /** Ein „Teil N" am Namensende (auch „(Teil 2)", römisch): Basisname davor und Nummer; für die eingedeutschte Form („Part 2", „Cour 2" → „Teil 2"). */
 function teilAmEnde(name: string): { basis: string; nr: number } | undefined {
-  const m = /^(.*?)[\s:–—(-]*\(?\s*Teil\s+(\d+|[IVX]+)\s*\)?\s*$/i.exec(name)
-  if (!m?.[1]) return undefined
-  const nr = /^\d+$/.test(m[2]!) ? Number(m[2]) : ROEMISCH[m[2]!.toUpperCase()]
-  return nr ? { basis: m[1], nr } : undefined
+  // Linear statt `^(.*?)[\s:–—(-]*\(?\s*Teil…`: erst das Ende finden, dann Trenner rückwärts abstreifen (Messwerte im PR 16.12.2026).
+  const m = TEIL_ENDE.exec(name)
+  if (!m) return undefined
+  let ende = m.index
+  while (ende > 0 && TRENNER.test(name[ende - 1]!)) ende--
+  const basis = name.slice(0, ende)
+  if (!basis || ZEILENENDE.test(basis)) return undefined // `.` im alten Ausdruck stoppte an Zeilenenden
+  const nr = /^\d+$/.test(m[1]!) ? Number(m[1]) : ROEMISCH[m[1]!.toUpperCase()]
+  return nr ? { basis, nr } : undefined
 }
+const TEIL_ENDE = /Teil\s+(\d+|[IVX]+)\s*\)?\s*$/i
+const TRENNER = /[\s:–—(-]/
+const ZEILENENDE = /[\n\r\u2028\u2029]/
 
 /** Die Wörter eines Namens ohne Reihenfolge und Satzzeichen („Saint Seiya: Knights of the Zodiac" = „Knights of the Zodiac: Saint Seiya"). */
 function woerter(name: string): string {

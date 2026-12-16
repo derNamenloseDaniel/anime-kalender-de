@@ -275,7 +275,7 @@ export const lesehinweisNeu = (text, name) => text.replace(ALTER_LESEHINWEIS, ()
 export function zeilenEntfernen(text, name) {
   const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const spanne = '\\d+(?:[-–]\\d+)?'
-  return text.replace(new RegExp(`((?<![\\w-])(?:(?:\\.\\.?/)*(?:docs/)?(?:wissen/)?)${esc}\\.md):${spanne}(?:,\\s*${spanne})*`, 'g'), '$1')
+  return text.replace(new RegExp(`((?<![\\w/-])(?:(?:\\.\\.?/)*(?:docs/)?(?:wissen/)?)${esc}\\.md):${spanne}(?:,\\s*${spanne})*`, 'g'), '$1')
 }
 
 const ZITAT = /„([^“\n]{3,160})“|"([^"\n]{3,160})"|»([^«\n]{3,160})«|`([^`\n]{3,160})`/g
@@ -288,7 +288,7 @@ const ZITAT = /„([^“\n]{3,160})“|"([^"\n]{3,160})"|»([^«\n]{3,160})«|`(
 export function schreibeVerweise(text, ctx) {
   const esc = ctx.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const spanne = '\\d+(?:[-–]\\d+)?'
-  const token = new RegExp(`(?<![\\w-])((?:\\.\\.?/)*(?:docs/)?(?:wissen/)?)${esc}\\.md(?![\\w-])(:${spanne}(?:,\\s*${spanne})*)?`, 'g')
+  const token = new RegExp(`(?<![\\w/-])((?:\\.\\.?/)*(?:docs/)?(?:wissen/)?)${esc}\\.md(?![\\w-])(:${spanne}(?:,\\s*${spanne})*)?`, 'g')
   const zeilen = text.split('\n')
   const aenderungen = []
   const offen = []

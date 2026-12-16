@@ -13,5 +13,7 @@
   { "name": "überlange Zeile wird nicht geteilt", "aenderungen": [{ "datei": "tools/wissen-aufteilen.mjs", "suche": "!z.startsWith('|') && bytes(z) > platz) {", "ersetze": "!z.startsWith('|') && false) {" }], "tests": ["node tools/wissen-aufteilen.test.mjs"] },
   { "name": "Bestandsdatei über 5 KB darf durch längere Pfade wachsen", "aenderungen": [{ "datei": "tools/wissen-aufteilen.mjs", "suche": "&& Buffer.byteLength(r.text) > Buffer.byteLength(alt) && Buffer.byteLength(r.text) > 5120", "ersetze": "&& false" }], "tests": ["node tools/wissen-aufteilen.test.mjs"] },
   { "name": "Zeilenbelege in wachsenden Bestandsdateien bleiben stehen (tot nach dem Teilen)", "aenderungen": [{ "datei": "tools/wissen-aufteilen.mjs", "suche": "if (gekuerzt !== alt) {", "ersetze": "if (false) {" }], "tests": ["node tools/wissen-aufteilen.test.mjs"] },
+  {"name":"zeilenEntfernen streicht auch Zeilen fremder Verzeichnisse","aenderungen":[{"datei":"tools/wissen-aufteilen.mjs","suche":"((?<![\\\\w/-])(?:(?:","ersetze":"((?<![\\\\w-])(?:(?:"}],"tests":["node tools/wissen-aufteilen.test.mjs"]},
+  {"name":"Verweis-Umschreiber trifft den Namen hinter fremdem Verzeichnis","aenderungen":[{"datei":"tools/wissen-aufteilen.mjs","suche":"(?<![\\\\w/-])((?:","ersetze":"(?<![\\\\w-])((?:"}],"tests":["node tools/wissen-aufteilen.test.mjs"]},
   { "name": "Trockenlauf schreibt trotzdem", "aenderungen": [{ "datei": "tools/wissen-aufteilen.mjs", "suche": "if (!argv.includes('--schreiben')) {", "ersetze": "if (false) {" }], "tests": ["node tools/wissen-aufteilen.test.mjs"] }
 ]

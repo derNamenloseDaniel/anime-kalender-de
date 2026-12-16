@@ -9,6 +9,7 @@ Detail zu `.claude/agents/bauer.md`; Wortlaut aus dem Kern (13.12.2026, Token-Di
 - Fällt eine Bedingung weg: Kommentare und Tests nach dem Anlassfall greppen (K5b). Lizenztexte wörtlich. Erfüllte „nicht möglich“-Aussagen in `docs/wissen/` nachführen.
 - `public/data/*` nie von Hand; Korrektur über `data/…`, nie `data/cache/`; `public/data/pruefstand.json` nur über `node tools/erneut-melden.mjs --neu-erzeugen`.
 - Erweiterung: `extension/manifest.json` nie anheben; `chrome.*` nur über `akKontext`; neuer `globalThis`-Name in `globals`.
+- Last (16.12.2026, Prime-Tab 100 % CPU): Wer die Form von Anbieterlinks (`shared/prime-uebersicht.ts`, Parameter, Hash) oder den Takt der Erweiterung ändert, misst vor dem PR `node tools/prime-last-messen.mjs` und schreibt die Zeilen in den PR-Text; rot (Takt > 50 ms, kein Sparmodus) heißt kein PR.
 - Vor dem ersten Edit an `web/src`, Panel, Kacheln, Bühne oder sichtbarer `extension/`-Oberfläche: `.claude/skills/pruef-technik/bauer-oberflaeche.md` (K9, K16, K16b, K19, K31).
 - Gebaut wird nach dem Bild des freigegebenen Mockup-Commits; das Mockup ändert nur Daniel.
 - Weg-Eigenschaften nur über `web/src/lib/wege-filter.ts`, neues Listenfeld in `filter-ebenen.ts`, Fixture mit mehreren Wegen, Speicher je Ansicht.

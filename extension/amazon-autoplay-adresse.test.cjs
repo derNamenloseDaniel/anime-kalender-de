@@ -47,6 +47,13 @@ for (const datei of quellen) {
   pruefe(`${datei}: kein roher Adressvergleich an fuerAdresse`, roh.length === 0, roh)
 }
 
+/*
+  Leerlauf-Bremse: Liest der Takt 30 s nichts Neues, spart er auch ungelesen (4 s statt 500 ms). Headless belegt am Mutanten mit dem
+  alten rohen Vergleich: Rechenanteil 83 % → 10 %, `leerlauf: true` (PR-Text). Das Verhalten (30 s → 4 s, Adresswechsel → 500 ms)
+  prüft `amazon-leerlauf-bremse.test.cjs` mit gedrehter Uhr; hier nur, dass der Diagnosebericht den Zustand nennt.
+*/
+pruefe('Leerlauf steht im Diagnosebericht', /leerlauf: sicher\(\(\) => leerlauf\)/.test(lies('amazon.js')))
+
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)
   process.exit(1)

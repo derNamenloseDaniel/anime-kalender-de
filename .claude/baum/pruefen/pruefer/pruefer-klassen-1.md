@@ -15,3 +15,4 @@ Detail zu `.claude/agents/pruefer.md`; Wortlaut aus dem Kern (13.12.2026, Token-
 - **K4 Bilanz:** jede Wirkungsaussage gegen `bau-vergleich.mjs` (Merge-Basis); 0 bei behaupteter Wirkung, ungenannter Titel ist Auflage; Titel einzeln (Lehre 212). **K4b Patch Notes:** „keine“ nur für Umbau, Test, Werkzeug, CI, Erweiterungs-Interna.
 - **K4f Geteilte Adresse:** `staffelZuordnung()` selbst fahren, Summe gegen `data/anbieter-staffeln.json`. **K4d Vollständigkeitsangabe:** „N von N“ gegen offene Staffeln halten. **K4e Sammeltitel:** jede zählende Stelle am echten Titel zitieren. **K4c Zählkategorie:** alle Anzeigen gegen eine Quelle.
 - **K5 Wächter:** Syntaxbaum statt Regex; Umgehungsliste je ein Fall; Scanner am echten Bestand; nie die Funktion als Orakel.
+- **K5c Last:** PR ändert Anbieterlinks oder Erweiterungstakt ohne `tools/prime-last-messen.mjs`-Zeilen im Text → Auflage.

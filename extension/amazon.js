@@ -645,6 +645,10 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   let letzteZahl = -1
   let letzteKennung = null
   let langsam = false
+  let leerlauf = false
+  const LEERLAUF_MS = 30000
+  /* Adresswechsel zählt für die Leerlauf-Bremse als Aktivität; `letzterFortschritt` bleibt unberührt (Geduld und Freigabefristen hängen daran). */
+  let letzterAdresswechsel = Date.now()
   let frischeStaffel = null
   let eintrag = null
   let meldeSperre = null
@@ -1044,6 +1048,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
       wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
       langsam: sicher(() => langsam),
+      leerlauf: sicher(() => leerlauf),
       taktMs: sicher(() => taktMs),
       taktMax: sicher(() => taktMax),
       takte: sicher(() => takte),
@@ -6683,27 +6688,13 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   function taktBremse() {
-    /**
-     * **Der Takt hält an, sobald es nichts mehr zu tun gibt.**
-     *
-     * Gemessen am 25.08.2026 in Daniels Sitzung: `taktSchnitt: 226 ms` bei
-     * einem Takt von 500 ms — die Erweiterung verbrauchte **45 % der Zeit**,
-     * Spitze 417 ms. Der Quelltext einer Prime-Seite ist dabei **2,2 Millionen
-     * Zeichen** groß, nicht die zuvor angenommene knappe Million.
-     *
-     * Das ist die Erklärung für „it impacts performance drastically": Nicht
-     * eine teure Einzelstelle, sondern zwanzig Regex-Läufe über zwei Megabyte,
-     * zweimal je Sekunde, **auch wenn längst alles gelesen ist**.
-     *
-     * Ist der Zählstand vollständig — alle Folgen der Staffel liegen vor —,
-     * ändert weiteres Lesen nichts mehr. Der Takt geht dann auf vier Sekunden
-     * und kehrt sofort zurück, sobald sich Adresse oder Zählstand ändern. Das
-     * ist derselbe Gedanke, den `amazon-leser.js` mit seinem gemächlichen Modus
-     * schon verfolgt.
-     */
+    /* Der Takt hält an, sobald es nichts mehr zu tun gibt: fertig gelesen → 4 s statt 500 ms, zurück bei Adress- oder Zählstandwechsel.
+       Warum (45 % Rechenzeit, 25.08.2026): docs/wissen/erweiterung.md, „Der Takt und sein Sparmodus“. */
     const fertig = Boolean(gesehen.gesamt) && geladeneFolgen() >= gesehen.gesamt
-    if (fertig !== langsam) {
-      langsam = fertig
+    /* Leerlauf-Bremse (16.12.2026): 30 s ohne Fortschritt spart auch ungelesen. Ein Fehler, der jede Antwort verwirft, kostete sonst endlos ~400 ms je 500 ms. */
+    leerlauf = !fertig && Date.now() - Math.max(letzterFortschritt, letzterAdresswechsel) > LEERLAUF_MS
+    if ((fertig || leerlauf) !== langsam) {
+      langsam = fertig || leerlauf
       clearInterval(taktGeber)
       taktGeber = setInterval(taktSchritt, langsam ? 4000 : 500)
     }
@@ -6787,6 +6778,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function adresseNeuPruefen() {
     if (location.href === letzteAdresse) return
     letzteAdresse = location.href
+    letzterAdresswechsel = Date.now()
     /*
       **Der Quelltext der alten Seite wird weggeworfen, nicht abgewartet.**
 

@@ -1,0 +1,33 @@
+# Prüfungen des Doku-Schnellwegs (Job `dokuschnell`, .github/workflows/pr-pruefung.yml; Daniel, 16.12.2026): jede, die Markdown unter .claude/skills, baum, handgriffe, agents, dirigent oder docs liest.
+# Begründung je Eintrag: DOKU_PRUEFUNGEN in tools/pr-nur-doku.mjs. Beide Listen gemeinsam ändern: tools/pr-nur-doku.test.mjs verlangt dieselben Pfade (jede Prüfung einmal).
+# Läuft mit dem Pool von check:logic (tools/check-logic-alle.mjs, bis zu 6 gleichzeitig, in CI alle durch), ohne Bestandssperre.
+tools/wissen-pfade.mjs
+tools/wissen-zeilen.mjs
+tools/wissen-kopf.mjs
+tools/wissen-namen.mjs
+tools/wissen-npm-skripte.mjs
+tools/wissen-bezeichner.mjs
+tools/wissen-hook-pfade.mjs
+tools/design-kontrast.mjs
+pipeline/check-tbt-drift.ts
+tools/zugangs-waechter.test.mjs
+pipeline/check-patchnotes.ts
+pipeline/check-patchnotes-stempel.ts
+pipeline/check-patchnotes-fassung.ts
+pipeline/check-patchnotes-stempel-regel.ts
+pipeline/check-patchnotes-titel.ts
+tools/wissensbaum-pruefen.mjs
+tools/wissensbaum-erhalt.test.mjs
+.claude/hooks/anleitungs-pfade-test.mjs
+tools/wissen-namen.test.mjs
+tools/wissen-kopf.test.mjs
+tools/wissensbaum-pruefen.test.mjs
+tools/mutationsanker-alle.test.mjs
+tools/mutationsanker-zeilen.test.mjs
+tools/pr-stufe-kette.test.mjs
+tools/claude-global-privat.test.mjs
+pipeline/check-privatkennungen.ts
+tools/pr-nur-doku-inventar.test.mjs
+tools/pr-kettenlog-budget.test.mjs
+tools/prtext-im-baum.mjs
+tools/check-pfade.mjs

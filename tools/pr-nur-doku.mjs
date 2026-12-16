@@ -60,6 +60,7 @@ export const DOKU_PRUEFUNGEN = [
   { pfad: 'tools/check-patchnotes-pflicht.mjs', liest: 'patchnotes', grund: 'Patch-Notes-Pflicht: neue Datei unter data/patchnotes oder begründete „keine“-Zeile' },
   { pfad: 'pipeline/check-patchnotes.ts', liest: 'patchnotes', grund: 'Zusicherung für data/patchnotes (Pflichtfelder, Titel, Länge, Auslieferung)' },
   { pfad: 'pipeline/check-patchnotes-stempel.ts', liest: 'patchnotes', grund: 'Stempel `_ueberarbeitet-bis.txt` gegen die echten Einträge' },
+  { pfad: 'pipeline/check-patchnotes-fassung.ts', liest: 'patchnotes', grund: 'Kennungen aus den Dateinamen in data/patchnotes eindeutig und an jedem ausgelieferten Eintrag' },
   { pfad: 'pipeline/check-patchnotes-stempel-regel.ts', liest: 'patchnotes', grund: 'Stempelregel der PR-Kette liest die echten Einträge' },
   { pfad: 'pipeline/check-patchnotes-titel.ts', liest: 'patchnotes', grund: 'Titel der geänderten Einträge gegen titles.json' },
   { pfad: 'tools/claude-global-privat.test.mjs', liest: 'skills', grund: 'liest jede Datei unter .claude/ (auch Skill-Texte) auf private Namen und Kontopfade; der Pfad entsteht zur Laufzeit, das Netz des Inventars fängt ihn nicht' },

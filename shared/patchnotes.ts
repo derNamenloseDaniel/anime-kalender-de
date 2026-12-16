@@ -23,6 +23,18 @@ export interface Patchnote {
   link?: string
   /** Der Tag liegt nach `data/patchnotes/_ueberarbeitet-bis.txt`: Text noch nicht überarbeitet (Stift im Dialog). */
   entwurf?: true
+  /** Kurzkennung der Quelldatei (`patchKennung`): ein alter Tab erkennt daran Einträge, die neuer sind als seine Fassung. */
+  id?: string
+}
+
+/**
+ * Kurzkennung eines Eintrags aus seinem Dateinamen (FNV-1a, 32 Bit, Basis 36): bleibt beim Überarbeiten des Textes gleich.
+ * Der Bau legt die Kennungen aller Dateien ins Programm (`__PATCHNOTES_KENNUNGEN__`, vite.config.ts); was ein Tab nicht kennt, ist neuer als er (Daniel, 16.12.2026).
+ */
+export function patchKennung(dateiname: string): string {
+  let h = 0x811c9dc5
+  for (let i = 0; i < dateiname.length; i++) h = Math.imul(h ^ dateiname.charCodeAt(i), 0x01000193)
+  return (h >>> 0).toString(36)
 }
 
 export const MAX_WOERTER = 8
@@ -99,6 +111,7 @@ export function auslieferbarePatchnotes(roh: Record<string, unknown>[], ueberarb
         ...(e.symbol !== undefined && { symbol: e.symbol as PatchSymbol }),
         ...(e.link !== undefined && { link: e.link as string }),
         ...(ueberarbeitetBis !== undefined && (e.datum as string) > ueberarbeitetBis && { entwurf: true as const }),
+        ...(typeof e.id === 'string' && { id: e.id }),
       })),
   )
 }

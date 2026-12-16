@@ -3209,6 +3209,7 @@ Anlass: Quelle 6 der Nacht 10./11.12.2026 (Analyse N-107, Auftrag B, Aufgabe N-1
 | `tools/check-patchnotes-pflicht.mjs` | patchnotes | Patch-Notes-Pflicht: neue Datei oder begründete „keine“-Zeile |
 | `pipeline/check-patchnotes.ts` | patchnotes | Pflichtfelder, Titel, Länge und Auslieferung der Einträge |
 | `pipeline/check-patchnotes-stempel.ts` | patchnotes | Stempel „überarbeitet bis“ gegen die echten Einträge |
+| `pipeline/check-patchnotes-fassung.ts` | patchnotes | Kennungen aus den Dateinamen eindeutig und an jedem ausgelieferten Eintrag |
 | `pipeline/check-patchnotes-stempel-regel.ts` | patchnotes | Stempelregel der PR-Kette liest die echten Einträge |
 | `pipeline/check-patchnotes-titel.ts` | patchnotes | Titel der geänderten Einträge gegen die Titel der Basis |
 | `tools/claude-global-privat.test.mjs` | skills | liest jede Datei unter `.claude/` (auch Skill-Texte) auf private Namen; Pfad entsteht zur Laufzeit, von Hand eingetragen |

@@ -1,7 +1,20 @@
 import { lazy, type ComponentType } from 'react'
+import { useNeueVersion } from '../lib/neue-version.ts'
+import { NeueVersionKnopf } from './NeueVersionKnopf.tsx'
 
-/** Kleiner Rückfall, wenn ein Nachlade-Paket fehlt: Meldung und Neuladen, der Rest der Seite bleibt stehen. */
+/**
+ * Kleiner Rückfall, wenn ein Nachlade-Paket fehlt: Meldung und Neuladen, der Rest der Seite bleibt stehen.
+ * Ist eine neue Fassung erkannt (`vite:preloadError`, Version verschieden), steht stattdessen der Knopf „Neue Version verfügbar" (16.12.2026): die Ursache ist der Stand der Seite, kein Netzfehler.
+ */
 export function LadeRueckfall() {
+  const veraltet = useNeueVersion()
+  if (veraltet) {
+    return (
+      <div role="alert" className="flex flex-wrap items-center gap-2 p-4">
+        <NeueVersionKnopf />
+      </div>
+    )
+  }
   return (
     <div role="alert" className="flex flex-wrap items-center gap-2 p-4 text-xs text-ak-leise">
       <span>Dieser Teil konnte nicht geladen werden.</span>

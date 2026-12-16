@@ -1,6 +1,8 @@
 import { useRef, useState, type ComponentType } from 'react'
+import { useNeueVersion } from '../lib/neue-version.ts'
 import { PT } from '../lib/patchnotes-texte.ts'
 import { ladePatchnotes, leseGesehen, merkeGesehen } from '../lib/patchnotes.ts'
+import { NeueVersionKnopf } from './NeueVersionKnopf.tsx'
 
 type DialogProps = { laden: ReturnType<typeof ladePatchnotes>; beiZu: () => void }
 
@@ -9,9 +11,10 @@ type DialogProps = { laden: ReturnType<typeof ladePatchnotes>; beiZu: () => void
  * den Ungelesen-Punkt liefert `meta.patchnotesStand`, das ohnehin im Start steht.
  * Der Chunk wird von Hand geladen statt per `lazy`: Ein Ladefehler (alter Cache, neuer Hash) würde dort ohne Fehlergrenze die ganze Seite abräumen.
  */
-export function PatchnotesKnopf({ stand }: { stand?: string }) {
+export function PatchnotesKnopf({ stand, ladeDialog = () => import('./PatchnotesDialog.tsx') }: { stand?: string; ladeDialog?: () => Promise<{ default: ComponentType<DialogProps> }> }) {
   const [Dialog, setDialog] = useState<ComponentType<DialogProps>>()
   const [fehler, setFehler] = useState(false)
+  const veraltet = useNeueVersion() // fehlt das Paket, weil die Seite veraltet ist, bietet der Knopf das Neuladen statt der Fehlermeldung an
   const [gesehen, setGesehen] = useState(leseGesehen)
   const laden = useRef<ReturnType<typeof ladePatchnotes>>(undefined)
   const knopf = useRef<HTMLButtonElement>(null)
@@ -22,7 +25,7 @@ export function PatchnotesKnopf({ stand }: { stand?: string }) {
     laden.current = ladePatchnotes()
     setFehler(false)
     // Nach vite:preloadError (preventDefault) löst import() mit undefined auf — auch das ist ein Ladefehler.
-    import('./PatchnotesDialog.tsx')
+    ladeDialog()
       .then((m) => m.default)
       .then((D) => setDialog(() => D))
       .catch(() => setFehler(true))
@@ -51,7 +54,12 @@ export function PatchnotesKnopf({ stand }: { stand?: string }) {
           </>
         )}
       </button>
-      {fehler && (
+      {fehler && veraltet && (
+        <span role="alert" className="ml-2 inline-block align-middle">
+          <NeueVersionKnopf />
+        </span>
+      )}
+      {fehler && !veraltet && (
         <span role="alert" className="ml-2 text-xs text-ak-leise">
           {PT.fehler}
         </span>

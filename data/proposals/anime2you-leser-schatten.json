@@ -4663,19 +4663,19 @@
     },
     {
       "am": "2026-12-17",
-      "leser": 344,
-      "verglichen": 219,
-      "gleich": 216,
+      "leser": 361,
+      "verglichen": 236,
+      "gleich": 233,
       "abweichend": 3,
       "nurLeser": 125,
-      "nurClaude": 46,
-      "quote": 0.0137,
-      "belastbar": 112,
+      "nurClaude": 50,
+      "quote": 0.0127,
+      "belastbar": 123,
       "widerspruch": 1,
-      "deutschJa": 187,
+      "deutschJa": 192,
       "ausgelassen": {
-        "Tag nicht genannt (tag-der-meldung)": 111,
-        "kein genauer Tag": 54,
+        "Tag nicht genannt (tag-der-meldung)": 114,
+        "kein genauer Tag": 57,
         "Anbieter nicht eindeutig": 19,
         "Tag nicht genannt (abgeleitet-kw)": 34,
         "Art omu-start ist kein Termin": 12,
@@ -5050,7 +5050,7 @@
           "tag": "2026-12-08"
         }
       ],
-      "faelleGekappt": 114
+      "faelleGekappt": 118
     }
   ]
 }

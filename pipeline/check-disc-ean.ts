@@ -5,13 +5,13 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { amazonAsin, amazonEanUrl, amazonLinkArt } from '../shared/plattform-suche.ts'
+import { amazonAsin, amazonEanUrl, amazonLinkArt, amazonProduktUrl } from '../shared/plattform-suche.ts'
 import type { DiscIndex } from './lib/disc-ean.ts'
 
 // `AK_ROOT` muss stehen, bevor `util.ts` geladen wird (liest ihn beim Import) — darum erst danach importieren.
 const wurzel = mkdtempSync(join(tmpdir(), 'disc-ean-'))
 process.env.AK_ROOT = wurzel
-const { discEan, discKaufUrl } = await import('./lib/disc-ean.ts')
+const { discEan, discKaufUrl, eanProduktUrl } = await import('./lib/disc-ean.ts')
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -108,6 +108,8 @@ pruefe('Titel-Pfad ohne /dp/ und zwei Segmente vor /dp/ sind keine Produktseite'
 pruefe('anderer Shop und leer', amazonLinkArt('https://www.akibapassshop.de/x') === undefined && amazonLinkArt(undefined) === undefined)
 pruefe('ASIN: /dp/, Titel-Pfad, /gp/product/, mit Zusatz', amazonAsin(dp) === 'B0HGB36K4K' && amazonAsin(dpLang) === 'B0H26RZXLW' && amazonAsin('https://www.amazon.de/gp/product/B0H26RZXLW/ref=x') === 'B0H26RZXLW' && amazonAsin(`${dp}#x`) === 'B0HGB36K4K')
 pruefe('ASIN: keine bei Suche, amazon.com, zwei Segmenten vor /dp/, elf Zeichen, leer', [amazonAsin('https://www.amazon.de/s?k=B0HGB36K4K'), amazonAsin('https://www.amazon.com/dp/B0HGB36K4K'), amazonAsin('https://www.amazon.de/a/b/dp/B0H26RZXLW'), amazonAsin('https://www.amazon.de/dp/B0HGB36K4KX'), amazonAsin(undefined)].every((x) => x === undefined))
+pruefe('Produktseite: amazonProduktUrl ohne Zusatz', amazonProduktUrl('B0HGB36K4K') === dp)
+pruefe('Produktseite zur EAN: eanProduktUrl nur mit bekannter ASIN', eanProduktUrl(conanA, '7630017545978') === EAN_URL && eanProduktUrl(conanA, '4020628531904') === undefined && eanProduktUrl(conanA, undefined) === undefined && eanProduktUrl(conan, '7630017545978') === undefined)
 
 console.log('\nTerminverschiebung (Phase 08, verschiebungenAnwenden):')
 {

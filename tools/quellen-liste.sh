@@ -415,6 +415,7 @@ QUELLEN=(
   # Widersprüche unserer Messung zu JustWatchs „de“ an derselben Seite, Wächter je Anbieter, Seiten ohne eigenen Weg (16.10.2026).
   daniel-zum-abarbeiten/listen/justwatch-widersprueche.md
   data/suchadressen-offen.json
+  data/disc-asin-offen.json
   # Cartoons, deren Staffelangaben sich widersprechen oder nicht zur Gesamtfolgenzahl passen (11.10.2026).
   data/cartoon-staffeln-pruefliste.json
   # Geteilte Crunchyroll-Seiten, auf denen kein Folgenbereich sicher zuzuordnen ist, mit Grund (11.10.2026).

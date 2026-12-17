@@ -4,6 +4,7 @@
  * Cloud gesperrt) und trägt `EAN → ASIN` in `data/disc-asin.json` ein; der nächste Bau setzt dann die Produktseite
  * (`lib/disc-ean.ts`). Liest `public/data` (Kennung `ak`, die Ausgaben sind nach AniList-Kennung `al` geordnet). Kein Abruf.
  */
+import { pathToFileURL } from 'node:url'
 import { discEan, discIndexLaden } from './lib/disc-ean.ts'
 import { ergaenzeEanHaendlerWege } from './lib/disc-haendler-weg.ts'
 import { readJson, writeJson } from './lib/util.ts'
@@ -31,7 +32,7 @@ export function asinOffen(releases: Release[], titles: Title[], index = discInde
   return { stand, termine, titel }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const r = readJson<Release[] | { releases: Release[] }>('public/data/releases.json', [])
   const t = readJson<Title[] | { titles: Title[] }>('public/data/titles.json', [])
   const offen = asinOffen(Array.isArray(r) ? r : r.releases, Array.isArray(t) ? t : t.titles)

@@ -10,7 +10,7 @@ Nach Fall 1 deckten `// takt-ok`-Kommentare mit gemessener Rechenzeit (≤ 0,24 
 
 - Dauer-Takt in der Erweiterung: `globalThis.akSichtbarerTakt(rumpf, ms, { auchVerdeckt })` (`extension/sichtbarer-takt.js`) statt `setInterval`. Verdeckt hält der nächste Schlag den Takt an, beim Sichtbarwerden läuft `rumpf` sofort einmal.
 - `auchVerdeckt` nennt den Durchgang des Anbieters: `selbstAn` (Netflix), Frame oder `primeLaufLesen()` (Prime), `AK_DISNEY_DURCHGANG.laeuft()` (Disney+); ADN hat keinen. Ein Durchgang beginnt nur per Klick im sichtbaren Tab, ein ruhender Takt verpasst also keinen Anfang.
-- Beobachter trennen sich verdeckt (`box.js`, `netflix-stumm.js`) und verbinden sich beim Sichtbarwerden neu; eine `setTimeout`-Kette schläft mit Flag und wacht über `visibilitychange` auf (`amazon.js`, `primeAufwachen`).
+- Beobachter trennen sich verdeckt (`box.js`, `netflix-stumm.js`) und verbinden sich beim Sichtbarwerden neu; eine `setTimeout`-Kette läuft über `akSichtbareKette` (Prime-Takt in `amazon.js`), die Seitenwelt liest den Durchgang über `akMerkerDa(name)` aus dem `sessionStorage`.
 - Ergebnis: verdeckt 0 Aufrufe/min, sichtbar unverändert; `extension/` trägt keinen `takt-ok` mehr.
 
 ## Messrezept: Aufrufe je Minute im verdeckten Tab
@@ -27,7 +27,8 @@ Chromes eigene Drosselung verdeckter Tabs bildet das nicht ab; gezählt wird, wa
 ## Fallen beim Einbau
 
 - Der Helfer steht im Manifest vor jeder nutzenden Datei, auch in der Seitenwelt (`leser.js`, `amazon-leser.js`). Sandkasten-Tests bekommen ihn über `extension/test-kontext.cjs`; Werkzeuge mit eigener Dateiliste (`tools/amazon-startseite-pruefen.cjs`, `tools/melder-leiste-pruefen.cjs`) tragen ihn selbst.
-- In `amazon.js` läuft vor dem Warten auf eine Kennung schon Code: Zustand eines Takts vor seinem ersten Start deklarieren, Hörer als hochgezogene Funktion auf oberster Ebene anmelden (`tools/amazon-tdz-pruefen.cjs`).
+- In `amazon.js` läuft vor dem Warten auf eine Kennung schon Code (`tools/amazon-tdz-pruefen.cjs`): Schlafzustand und Hörer gehören in den Helfer, nicht in die Datei; das hält auch Überlängen-Dateien klein (`tools/umfang-pruefen.mjs`).
+- Im Testgerüst `test-kontext.cjs` brach eine Regex-Probe auf den geladenen Code mit `RegExpCompiler Allocation failed` ab (Node 22, nur in einem Sandkasten-Test); `includes` je Name hält.
 
 ## Lehre
 

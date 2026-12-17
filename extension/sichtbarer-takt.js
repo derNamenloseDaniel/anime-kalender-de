@@ -43,3 +43,36 @@ globalThis.akSichtbarerTakt = (rumpf, ms, { auchVerdeckt = () => false } = {}) =
     },
   }
 }
+
+/**
+ * Dasselbe als `setTimeout`-Kette (Prime-Takt in `amazon.js`, seit 25.09.2026 Kette statt `setInterval`): `rumpf` läuft `ms` nach
+ * dem Ende des vorigen Laufs, auch wenn er warf (`finally`, 29.09.2026: sonst stand der Durchgang still). Verdeckt schläft die
+ * Kette nach dem nächsten Lauf, außer `auchVerdeckt()`; wird die Seite sichtbar, läuft sie sofort weiter.
+ */
+globalThis.akSichtbareKette = (rumpf, ms, { auchVerdeckt = () => false } = {}) => {
+  const dok = globalThis.document
+  let schlaeft = false
+  function kettenSchritt() {
+    try {
+      rumpf()
+    } finally {
+      if (Boolean(dok?.hidden) && !auchVerdeckt()) schlaeft = true
+      else setTimeout(kettenSchritt, ms)
+    }
+  }
+  dok?.addEventListener?.('visibilitychange', () => {
+    if (!schlaeft || dok.hidden) return
+    schlaeft = false
+    kettenSchritt()
+  })
+  setTimeout(kettenSchritt, ms)
+}
+
+/** Trägt der `sessionStorage` dieses Tabs den Merker `name` (ein Durchgang läuft)? Nur ob er da ist, nicht seine Frist: im Zweifel ja. */
+globalThis.akMerkerDa = (name) => {
+  try {
+    return Boolean(sessionStorage.getItem(name))
+  } catch {
+    return true
+  }
+}

@@ -999,6 +999,5 @@
 
   void briefkastenHolen().then(zeigeUebersicht)
   pruefeAdresse()
-  /* 1 s, steigt bei unveränderter Adresse sofort aus; ruht im verdeckten Tab, außer ein Durchgang läuft (er wechselt die Seiten auch dort). */
-  globalThis.akSichtbarerTakt(pruefeAdresse, 1000, { auchVerdeckt: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()) })
+  globalThis.akSichtbarerTakt(pruefeAdresse, 1000, { auchVerdeckt: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()) }) // ruht verdeckt ohne Durchgang
 })()

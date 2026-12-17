@@ -5001,20 +5001,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Meldung geht dann mit der Adresse der Seite raus und ohne unsere Kennung;
    * zuordnen lässt sie sich später über den Titel.
    */
-  /*
-    **Ohne Lauf ruht die Kette im verdeckten Tab** (17.12.2026, Takt-Wache): Ohne Lauf räumt `primeKoordinieren` nur Frames
-    weg, die es dann nicht gibt. Im Frame läuft sie immer (Frames gibt es nur während eines Laufs, er entfernt sie am Ende).
-    Ein Lauf beginnt nur per Klick im sichtbaren Tab; wird der Tab wieder sichtbar, geht die Kette sofort weiter. Steht vor
-    dem ersten Start: Die Startseite stellt den Takt, bevor das Skript auf eine Kennung wartet (`amazon-durchgang-takt.test.cjs`).
-  */
-  let primeSchlaeft = false
-  const primeRuht = () => !IM_FRAME && document.hidden && !primeLaufLesen()
-  /* Angemeldet wie der Start darunter: auf oberster Ebene, mit der hochgezogenen Funktion (`tools/amazon-tdz-pruefen.cjs`). */
-  document.addEventListener?.('visibilitychange', primeAufwachen)
-
   /* Startseite: nie eine Kennung, also Hörer und Takt vor dem Warten. Im Frame erst am Ende (`frameSchritt()` braucht `knopf`, `gesehen`). */
   window.addEventListener('message', primeHoerer)
-  if (!IM_FRAME) setTimeout(primeTakt, 500)
+  if (!IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => Boolean(primeLaufLesen()) }) // ruht verdeckt ohne Lauf
 
   /**
    * Keine Titelseite? Dann wird gewartet, nicht ausgestiegen.
@@ -6813,11 +6802,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
-  /*
-    150 ms, steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich). Ruht im verdeckten Tab, außer im Frame oder
-    während eines Laufs (`primeLaufLesen`): dort wechselt die Seite auch verdeckt. Beim Zurückkehren prüft er sofort.
-  */
-  globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) })
+  globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) }) // ruht verdeckt, außer im Frame oder Lauf
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
     das Ereignis nicht gibt, trägt der Vergleich oben allein; deshalb steht der
@@ -7752,16 +7737,9 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   /*
-    setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026) - und finally: Warf ein Takt einmal,
-    gab es keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
+    setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026), gestellt von `akSichtbareKette` (`sichtbarer-takt.js`): mit finally,
+    warf ein Takt einmal, gab es sonst keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
   */
-  /** Tab wieder sichtbar: eine ruhende Kette läuft sofort weiter. Ruht nur außerhalb des Frames, `frameSchritt` läuft hier nie früh. */
-  function primeAufwachen() {
-    if (!primeSchlaeft || primeRuht()) return
-    primeSchlaeft = false
-    primeTakt()
-  }
-
   function primeTakt() {
     try {
       if (IM_FRAME) frameSchritt()
@@ -7769,10 +7747,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       primeFehler = 0
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
-    } finally {
-      if (primeRuht()) primeSchlaeft = true
-      else setTimeout(primeTakt, 500)
     }
   }
-  if (IM_FRAME) setTimeout(primeTakt, 500)
+  if (IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => true }) // Frames gibt es nur während eines Laufs
 })()

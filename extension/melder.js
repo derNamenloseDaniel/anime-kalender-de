@@ -5057,11 +5057,7 @@ function pfadPruefen() {
   durchlaufKnopfZeigen()
 }
 window.addEventListener('popstate', pfadPruefen)
-/*
-  1 s, steigt bei unverändertem Pfad nach `titelBindung.pruefen` aus. Ruht im verdeckten Tab, außer der Durchgang ist an
-  (`selbstAn`: er springt auch dort von Titel zu Titel); beim Zurückkehren prüft er sofort.
-*/
-globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn })
+globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn }) // ruht verdeckt, außer der Durchgang ist an (er springt auch dort)
 
 /**
  * **Der Melde-Knopf gehört in den Takt, nicht nur an eine Nachricht.**
@@ -5079,7 +5075,7 @@ globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn })
  * Pfad sofort aus, und genau dort steht der Fall — dieselbe Seite, nur die
  * Prüfliste kommt Sekunden später aus dem Speicher.
  */
-globalThis.akSichtbarerTakt(() => {
+globalThis.akSichtbarerTakt(() => { // 1 s; ruht verdeckt, außer der Durchgang ist an (`selbstAn`: dieser Takt fängt den nächsten Titel an)
   /*
     **Während eines Durchlaufs zeichnet nur der Durchlauf.**
 
@@ -5144,7 +5140,6 @@ globalThis.akSichtbarerTakt(() => {
   void vielleichtSelbstStarten().catch(() => {
     /* Ein gescheiterter Start haelt den Takt nicht auf. */
   })
-  /* 1 s; ruht im verdeckten Tab, außer der Durchgang ist an (`selbstAn`: dieser Takt fängt den nächsten Titel an). */
 }, 1000, { auchVerdeckt: () => selbstAn })
 
 /**

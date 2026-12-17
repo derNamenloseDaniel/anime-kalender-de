@@ -8,7 +8,7 @@ const vm = require('node:vm')
 const { readFileSync } = require('node:fs')
 
 const KONTEXT = readFileSync(`${__dirname}/kontext.js`, 'utf8')
-/* Ebenso `sichtbarer-takt.js` (im Manifest vor jeder Datei, die `akSichtbarerTakt` ruft; 17.12.2026). */
+/* Ebenso `sichtbarer-takt.js` (im Manifest vor jeder Datei, die seine Helfer `akSichtbarerTakt`, `akSichtbareKette`, `akMerkerDa` ruft; 17.12.2026). */
 const SICHTBAR = readFileSync(`${__dirname}/sichtbarer-takt.js`, 'utf8')
 
 function brauchtKontext(code, kontext) {
@@ -21,7 +21,7 @@ function brauchtKontext(code, kontext) {
 }
 
 function brauchtSichtbar(code, kontext) {
-  if (code === SICHTBAR || !String(code).includes('akSichtbarerTakt')) return false
+  if (code === SICHTBAR || !['akSichtbarerTakt', 'akSichtbareKette', 'akMerkerDa'].some((n) => String(code).includes(n))) return false
   try {
     return vm.runInContext('typeof globalThis.akSichtbarerTakt', kontext) !== 'function'
   } catch {

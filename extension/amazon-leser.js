@@ -620,26 +620,14 @@
   }
 
   /**
-   * Der Zweisekundentakt ruht im verdeckten Tab, außer im Frame (Frames gibt es nur während eines Laufs) oder während eines
-   * Laufs (`PRIME_LAUF` in `amazon.js`, `sichtbarer-takt.test.cjs` vergleicht den Namen): Dort wechselt die Seite auch
-   * verdeckt. Nur ob der Merker da ist, nicht seine Frist: im Zweifel läuft der Takt weiter.
-   */
-  const laufOderFrame = () => {
-    try {
-      return window !== window.top || Boolean(sessionStorage.getItem('ak-prime-lauf'))
-    } catch {
-      return true
-    }
-  }
-
-  /**
    * Halbsekundentakt beim Laden, danach alle zwei Sekunden: Ab dann wird nur noch
    * gefragt, ob die Seite gewechselt hat — ein Zeichenkettenvergleich.
    */
   const schnell = setInterval(() => {
     if (++takte >= ANLAUF_TAKTE) {
       clearInterval(schnell)
-      globalThis.akSichtbarerTakt(takt, 2000, { auchVerdeckt: laufOderFrame })
+      /* Ruht verdeckt, außer im Frame (nur während eines Laufs) oder während eines Laufs (Merker wie PRIME_LAUF in amazon.js). */
+      globalThis.akSichtbarerTakt(takt, 2000, { auchVerdeckt: () => window !== window.top || globalThis.akMerkerDa('ak-prime-lauf') })
     }
     takt()
   }, 500)

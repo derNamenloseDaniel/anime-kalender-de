@@ -6,7 +6,9 @@
  *    Schlag; `auchVerdeckt` hält ihn verdeckt am Laufen (Durchgang). Aufrufe je Minute stehen in der Ausgabe.
  * 2. `box.js`: die Beobachter trennen sich verdeckt und verbinden sich beim Zurückkehren neu.
  * 3. `netflix-stumm.js`: der Beobachter ruht verdeckt ohne Durchgang, mit Durchgang bleibt er.
- * 4. Die Seitenwelt (`leser.js`, `amazon-leser.js`) liest den Durchgangs-Merker unter demselben Namen wie `melder.js`/`amazon.js`.
+ * 4. Die Seitenwelt (`leser.js`, `amazon-leser.js`) liest den Durchgangs-Merker (`akMerkerDa`) unter demselben Namen wie
+ *    `melder.js`/`amazon.js`.
+ * 1b. `akSichtbareKette` (Prime-Takt in `amazon.js`): dasselbe als `setTimeout`-Kette, auch nach einem Wurf.
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
@@ -19,7 +21,7 @@ function pruefe(name, bedingung, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-/** Falsche Uhr mit setInterval/clearInterval und eine Seite, die man verdecken kann. */
+/** Falsche Uhr mit setInterval/clearInterval/setTimeout, ein sessionStorage und eine Seite, die man verdecken kann. */
 function welt() {
   let jetzt = 0
   let nummer = 0
@@ -32,6 +34,8 @@ function welt() {
   const w = {
     dokument,
     setInterval: (f, ms) => (uhren.set(++nummer, { f, ms, naechster: jetzt + ms }), nummer),
+    setTimeout: (f, ms) => (uhren.set(++nummer, { f, ms, naechster: jetzt + ms, einmal: true }), nummer),
+    merker: new Map(),
     clearInterval: (id) => uhren.delete(id),
     /** Lässt `ms` Millisekunden vergehen und feuert fällige Takte in zeitlicher Reihenfolge. */
     vergehen(ms) {
@@ -42,7 +46,13 @@ function welt() {
         const [id, u] = faellig
         jetzt = u.naechster
         u.naechster += u.ms
-        if (uhren.has(id)) u.f()
+        if (u.einmal) uhren.delete(id)
+        else if (!uhren.has(id)) continue
+        try {
+          u.f()
+        } catch (e) {
+          if (!u.einmal) throw e /* eine Kette fängt ihren Wurf selbst (finally); im Browser meldet ihn nur die Konsole */
+        }
       }
       jetzt = ende
     },
@@ -52,11 +62,14 @@ function welt() {
     },
     laufend: () => uhren.size,
   }
-  const kontext = { document: dokument, setInterval: w.setInterval, clearInterval: w.clearInterval }
+  const sessionStorage = { getItem: (name) => w.merker.get(name) ?? null }
+  const kontext = { document: dokument, setInterval: w.setInterval, clearInterval: w.clearInterval, setTimeout: w.setTimeout, sessionStorage }
   kontext.globalThis = kontext
   vm.createContext(kontext)
   vm.runInContext(lies('sichtbarer-takt.js'), kontext, { filename: 'sichtbarer-takt.js' })
   w.akSichtbarerTakt = kontext.akSichtbarerTakt
+  w.akSichtbareKette = kontext.akSichtbareKette
+  w.akMerkerDa = kontext.akMerkerDa
   return w
 }
 
@@ -147,6 +160,51 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
   s.verdecken(false)
   s.vergehen(5000)
   pruefe('stopp: endgültig, auch nach Sichtbarwechsel', k === 5 && s.laufend() === 0, [k, s.laufend()])
+}
+
+/* 1b. Die Kette (500 ms wie der Prime-Takt): sichtbar 120/min, verdeckt nach dem fälligen Schritt still, zurück sofort weiter. */
+{
+  const w = welt()
+  let n = 0
+  w.akSichtbareKette(() => n++, 500)
+  w.vergehen(60_000)
+  const sichtbar = n
+  w.verdecken(true)
+  n = 0
+  w.vergehen(60_000)
+  const verdeckt = n
+  w.verdecken(false)
+  const sofort = n - verdeckt
+  w.vergehen(60_000)
+  const zurueck = n - verdeckt - sofort
+  console.log(`    Kette 500 ms: sichtbar ${sichtbar}/min, verdeckt ${verdeckt}/min, zurück ${zurueck}/min (+${sofort} sofort)`)
+  pruefe('Kette sichtbar: 120/min', sichtbar === 120, sichtbar)
+  pruefe('Kette verdeckt: nur der schon fällige Schritt, dann still', verdeckt === 1, verdeckt)
+  pruefe('Kette verdeckt: keine Uhr läuft', (w.verdecken(true), w.vergehen(500), w.laufend() === 0), w.laufend())
+  w.verdecken(false)
+  pruefe('Kette zurück: sofort ein Schritt, dann 120/min, nur eine Kette', sofort === 1 && zurueck === 120 && w.laufend() === 1, [sofort, zurueck, w.laufend()])
+}
+{
+  const w = welt()
+  let n = 0
+  let lauf = true
+  let wurf = true
+  w.akSichtbareKette(() => {
+    n++
+    if (n === 2 && wurf) throw ((wurf = false), new Error('einmal'))
+  }, 500, { auchVerdeckt: () => lauf })
+  w.verdecken(true)
+  w.vergehen(60_000)
+  pruefe('Kette verdeckt mit Lauf: 120/min, auch über einen Wurf hinweg', n === 120, n)
+  lauf = false
+  n = 0
+  w.vergehen(60_000)
+  pruefe('Kette: Lauf verdeckt beendet, nach dem nächsten Schritt still', n === 1, n)
+  w.verdecken(false)
+  w.verdecken(false)
+  pruefe('Kette: zweimal sichtbar startet keine zweite Kette', w.laufend() === 1, w.laufend())
+  w.merker.set('ak-probe', '{"bis":1}')
+  pruefe('akMerkerDa: gesetzt ja, fehlend nein', w.akMerkerDa('ak-probe') === true && w.akMerkerDa('ak-fehlt') === false)
 }
 
 /* 2. box.js: verdeckt getrennt, zurück neu verbunden; Kästen außerhalb des Dokuments fallen heraus. */
@@ -251,10 +309,10 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
 /* 4. Gleicher Merker in Seitenwelt und Isolated World. */
 {
   const melder = /const LAUF_SCHLUESSEL = '([^']+)'/.exec(lies('melder.js'))?.[1]
-  const leser = /sessionStorage\.getItem\('([^']+)'\)/.exec(lies('leser.js'))?.[1]
+  const leser = /akMerkerDa\('([^']+)'\)/.exec(lies('leser.js'))?.[1]
   pruefe('leser.js liest den Netflix-Merker unter dem Namen aus melder.js', Boolean(melder) && leser === melder, [leser, melder])
   const amazon = /const PRIME_LAUF = '([^']+)'/.exec(lies('amazon.js'))?.[1]
-  const aleser = /sessionStorage\.getItem\('([^']+)'\)/.exec(lies('amazon-leser.js'))?.[1]
+  const aleser = /akMerkerDa\('([^']+)'\)/.exec(lies('amazon-leser.js'))?.[1]
   pruefe('amazon-leser.js liest den Prime-Merker unter dem Namen aus amazon.js', Boolean(amazon) && aleser === amazon, [aleser, amazon])
 }
 
@@ -270,14 +328,16 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
     ['melder.js', 'globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn })'],
     ['melder.js', '}, 1000, { auchVerdeckt: () => selbstAn })'],
     ['netflix-profilwahl.js', "}, AK_PROFILWAHL_TAKT_MS, { auchVerdeckt: () => typeof selbstAn !== 'undefined' && selbstAn })"],
-    ['leser.js', 'globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: durchgangAn })'],
+    ['leser.js', "globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: () => globalThis.akMerkerDa('ak-netflix-lauf') })"],
     ['amazon.js', 'globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) })'],
-    ['amazon-leser.js', 'globalThis.akSichtbarerTakt(takt, 2000, { auchVerdeckt: laufOderFrame })'],
+    ['amazon.js', 'if (!IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => Boolean(primeLaufLesen()) })'],
+    ['amazon.js', 'if (IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => true })'],
+    ['amazon-leser.js', "globalThis.akSichtbarerTakt(takt, 2000, { auchVerdeckt: () => window !== window.top || globalThis.akMerkerDa('ak-prime-lauf') })"],
   ]
   for (const [datei, aufruf] of stellen) pruefe(`${datei}: ${aufruf.trim().slice(0, 90)}`, lies(datei).includes(aufruf))
   const manifest = JSON.parse(lies('manifest.json'))
   for (const gruppe of manifest.content_scripts) {
-    const nutzer = gruppe.js.findIndex((d) => d !== 'sichtbarer-takt.js' && lies(d).includes('akSichtbarerTakt('))
+    const nutzer = gruppe.js.findIndex((d) => d !== 'sichtbarer-takt.js' && /akSichtbare(rTakt|Kette)\(|akMerkerDa\(/.test(lies(d)))
     if (nutzer < 0) continue
     const helfer = gruppe.js.indexOf('sichtbarer-takt.js')
     pruefe(`Manifest: sichtbarer-takt.js vor ${gruppe.js[nutzer]} (${gruppe.world ?? 'ISOLATED'})`, helfer >= 0 && helfer < nutzer, [helfer, nutzer])

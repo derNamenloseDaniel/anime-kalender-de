@@ -35,6 +35,8 @@ pruefe('Serienseite mit Slug ohne Ziffernende ist keine Folgenseite', teilMit('h
 pruefe('Serienseite mit kurzer Zahl im Slug ist keine Folgenseite', teilMit('https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on-2') === 1)
 const serieZuletzt = waehleStaffeln([abruf(FOLGE, '2026-11-30', TEIL), abruf(SERIE, '2026-10-28', VOLL), abruf(SERIE, '2026-09-17', [VOLL[0]!])])
 pruefe('von zwei Serienabrufen zählt der jüngere, auch wenn der ältere später in der Datei steht', namen(serieZuletzt, 'GXJHM3N2E').length === 2, namen(serieZuletzt, 'GXJHM3N2E'))
+const serieSpaeter = waehleStaffeln([abruf(SERIE, '2026-09-17', [VOLL[0]!]), abruf(SERIE, '2026-10-28', VOLL), abruf(FOLGE, '2026-11-30', TEIL)])
+pruefe('von zwei Serienabrufen zählt der jüngere, auch wenn er in der Datei später steht (Teilabruf als jüngster)', namen(serieSpaeter, 'GXJHM3N2E').length === 2, namen(serieSpaeter, 'GXJHM3N2E'))
 
 console.log('Gegenfälle: der jüngere Abruf gilt weiter')
 const gleicherTag = waehleStaffeln([abruf(SERIE, '2026-09-17', [VOLL[0]!]), abruf(SERIE, '2026-09-17', VOLL)])

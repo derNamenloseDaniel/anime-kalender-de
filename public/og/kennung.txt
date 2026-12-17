@@ -258,7 +258,7 @@ auto-176276-disc b53cb7fc13
 auto-176496-tv-prosieben-maxx 8e9d103f48
 auto-177132-disc 8bb3c90c26
 auto-177686-disc d76a2756e0
-auto-177704-crunchyroll 9f692e6ba8
+auto-177704-crunchyroll f3addb1581
 auto-178025-tv-prosieben-maxx 8911ce11a7
 auto-178869-disc 51e26d3fb3
 auto-179813-netflix c143f826aa

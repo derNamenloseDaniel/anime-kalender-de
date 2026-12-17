@@ -68,6 +68,14 @@ const URL_IM_STUB = [
   "const r = spawnSync(process.execPath, ['--import', stub, './laeufe-aufraeumen.mjs'], {})",
 ]
 assert.deepEqual(zeilen(URL_IM_STUB), [], '// in einer Zeichenkette ist kein Kommentar')
+const FORTGESETZT = [
+  "const stub = 'globalThis.fetch=async()=>new Response(\"[]\",{status:200})'",
+  "  + ';Date.now=()=>0'",
+  "const r = spawnSync(process.execPath, ['--import', stub, './laeufe-aufraeumen.mjs'], {})",
+  "const v = 'if(Date.now===f)throw 1'",
+  "const s = spawnSync(process.execPath, ['--import', v, './laeufe-aufraeumen.mjs'], {})",
+]
+assert.deepEqual(zeilen(FORTGESETZT), [5], 'Zeile mit + davor setzt die Bindung fort; Date.now=== ist keine feste Uhr')
 const REGEX = ["assert.match(x, /it's \"(/)", "const r = fork('./laeufe-aufraeumen.mjs', [], { env: process.env })", 'const y = a / b / c', "const s = execSync('node tools/laeufe-aufraeumen.mjs')"]
 assert.deepEqual(zeilen(REGEX), [2, 4], 'Regex mit Anführungszeichen und Klammer, Division: Starts danach gefunden')
 
@@ -95,6 +103,7 @@ assert.deepEqual(zeilen(ersetze(DIREKT, 4, 'const r = wendeBekannteAn(echt, [], 
 assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], Date.parse('2026-12-02T12:00:00Z'))")), [], 'feste Uhr: kein Fund (Form von tools/bekannte-warnungen.test.mjs)')
 assert.deepEqual(zeilen(ersetze(DIREKT, 3, 'const echt = ladeBekannte(DATEI)')), [], 'eigener Pfad: kein Fund')
 assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], new Date('2026-12-02').getTime())")), [], 'new Date mit Argument ist keine echte Uhr')
+assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], 0) // nie Date.now()")), [], 'echte Uhr nur im Kommentar: kein Fund')
 
 // Maske: Kommentare leer in beiden, Zeichenketten-Inhalt nur in `code`, Code in ${…} bleibt, Länge und Umbrüche gleich.
 const roh = "a // b\n'c', /d'/, `x${y}z` /* q */ e / f"

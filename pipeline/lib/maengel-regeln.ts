@@ -141,7 +141,12 @@ const erschienenOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWeg(t, 
 /** Handbeleg „kein Deutsch“, aber der Kalendertermin trägt keine Sprachkennzeichnung (`omu`/`offen`): Der Besucher sieht einen Termin ohne Hinweis (103631, 105228, 180829). */
 const terminTrotzNein = (t: Title, k: Kontext): boolean =>
   begonnenOhneWeg(t, k).some((r) => !r.sprache && k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? ''))
-const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated)
+/**
+ * Ein geschätzter Prime-Termin mit Zusatzkanal (`kanal`: „Aniverse“, „Crunchyroll“) ist schon bedient, wenn der Titel einen Weg der Kanal-Plattform hat (N-435, Chrono Crusade 60):
+ * Ein zweiter Weg `primevideo` mit derselben Adresse wäre eine doppelte Pille, der Mangel mit Daten nicht lösbar. Andere Plattform, anderer Kanal oder kein Kanal zählen weiter.
+ */
+const kanalWegVorhanden = (r: Release, t: Title): boolean => r.platform === 'primevideo' && !!r.kanal && (t.streams ?? []).some((s) => s.platform === r.kanal!.toLowerCase())
+const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t))
 
 /** Zu Recht ohne Weg: Für jeden dieser Termine belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
 const belegtesNein = (t: Title, k: Kontext): string | undefined =>

@@ -233,6 +233,17 @@ pruefe('termin-geschaetzt-ohne-weg: sicherer Termin, Weg vorhanden, künftiger T
   adnTermin(), mitReleases(rel({ platform: 'netflix', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })),
   mitReleases(rel({ platform: 'adn', schedule: { firstEpisodeDate: '2999-01-01', estimated: true } as never })), mitReleases(rel({ platform: 'adn', sources: [], schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })),
 ].every((k) => !arten(gut(1), k).includes('termin-geschaetzt-ohne-weg')))
+const kanalTermin = (kanal: string) => mitReleases(rel({ platform: 'primevideo', kanal, schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never }))
+const mitWeg = (platform: string) => gut(1, { streams: [{ platform, url: 'u1' }] as Title['streams'] })
+const geschaetztOffen = (t: Title, k: Kontext): boolean => arten(t, k).includes('termin-geschaetzt-ohne-weg')
+pruefe('termin-geschaetzt-ohne-weg: geschätzter Prime-Termin mit Kanal zählt nicht, wenn der Titel einen Weg dieser Kanal-Plattform hat (Aniverse, Crunchyroll)',
+  !geschaetztOffen(mitWeg('aniverse'), kanalTermin('Aniverse')) && !geschaetztOffen(mitWeg('crunchyroll'), kanalTermin('Crunchyroll')))
+pruefe('termin-geschaetzt-ohne-weg: ohne Kanal-Weg, bei anderem Kanal-Weg oder ohne Kanal zählt er weiter',
+  geschaetztOffen(gut(1), kanalTermin('Aniverse')) && geschaetztOffen(gut(1), kanalTermin('Crunchyroll'))
+  && geschaetztOffen(mitWeg('crunchyroll'), kanalTermin('Aniverse')) && geschaetztOffen(mitWeg('aniverse'), kanalTermin('Crunchyroll'))
+  && geschaetztOffen(mitWeg('aniverse'), mitReleases(rel({ platform: 'adn', kanal: 'Aniverse', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })))
+  && geschaetztOffen(mitWeg('netflix'), mitReleases(rel({ platform: 'adn', kanal: 'Netflix', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })))
+  && geschaetztOffen(mitWeg('aniverse'), mitReleases(rel({ platform: 'primevideo', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never }))))
 pruefe('erschienen-ohne-weg: ein Termin ohne Quelle zählt nicht', arten(gut(1), adnTermin({ sources: [] })).length === 0)
 pruefe('erschienen-ohne-weg: belegtes Nein ist Ausnahme, ohne Nein bleibt es offen', arten(gut(1), { ...adnTermin(), neinGilt: () => true }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg:belegtes-nein' && arten(gut(1), adnTermin()).join() === 'erschienen-ohne-weg')
 pruefe('erschienen-ohne-weg: Nein nur für eine von zwei Plattformen bleibt offen', arten(gut(1), { ...mitReleases(rel({ platform: 'adn' }), rel({ platform: 'primevideo' })), neinGilt: (_i, p) => p === 'adn' }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg')

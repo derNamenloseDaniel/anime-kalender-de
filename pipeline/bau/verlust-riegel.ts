@@ -33,8 +33,12 @@ export function pruefeVerlust(slim: { id: number }[], verschoben: Title[], heute
   }
   if (vorher.length) {
     const jetzt = new Set(slim.map((t) => t.id))
-    // Eine frische Ankündigung (`angekuendigt`) darf keinen gebauten Titel verschieben, auch nicht hinter den Toggle (N-431, N-451; `lib/ankuendigung-wegnahme.ts`).
-    brichAbBeiWiderspruch(ankuendigungNimmtTitelWeg(vorher, jetzt, verschoben, ankuendigungenLaden(ROOT), heuteIso), 'Titel nimmt eine Ankündigung aus data/ankuendigungen.yaml weg: Eintrag zurücknehmen (node tools/bau-vergleich.mjs zeigt es vor dem Einreichen).')
+    const hinterToggle = new Set(verschoben.map((t) => t.id))
+    // Gewollt fehlend, nicht hinter dem Toggle: umgezogene und aufgegangene Kennungen sowie zurückgestellte Titel (Quarantäne, `11-9-quarantaene.ts`, `meta.quarantaene`).
+    const gewollt = new Set<number>(umgezogeneKennungen(jetzt, hinterToggle, new Set(verschoben.filter((t) => t.jpStatus === 'NOT_YET_RELEASED' || mitAnkuendigung(t).ankuendigung).map((t) => t.id))))
+    for (const e of ladeQuarantaene()) gewollt.add(e.titleId)
+    // Eine frische Ankündigung (`angekuendigt`) darf keinen gebauten Titel verschieben, auch nicht hinter den Toggle (N-431, N-451; `lib/ankuendigung-wegnahme.ts`); gewollt Fehlende nimmt nicht sie weg.
+    brichAbBeiWiderspruch(ankuendigungNimmtTitelWeg(vorher, jetzt, verschoben, ankuendigungenLaden(ROOT), heuteIso, gewollt), 'Titel nimmt eine Ankündigung aus data/ankuendigungen.yaml weg: Eintrag zurücknehmen (node tools/bau-vergleich.mjs zeigt es vor dem Einreichen).')
     /**
      * **Wer hinter den Toggle verschoben wurde, ist kein Verlust** (PR #187, Issue #186).
      *
@@ -48,10 +52,7 @@ export function pruefeVerlust(slim: { id: number }[], verschoben: Title[], heute
      * Der Pull Request lag seit dem 21.09. offen und ließ sich nach den Änderungen vom
      * 23.09. nicht mehr sauber zusammenführen; die Zeile steht deshalb direkt hier.
      */
-    const hinterToggle = new Set(verschoben.map((t) => t.id))
-    for (const id of umgezogeneKennungen(jetzt, hinterToggle, new Set(verschoben.filter((t) => t.jpStatus === 'NOT_YET_RELEASED' || mitAnkuendigung(t).ankuendigung).map((t) => t.id)))) hinterToggle.add(id)
-    // Zurückgestellte Titel (Quarantäne, `11-9-quarantaene.ts`) fehlen absichtlich und stehen in `meta.quarantaene`.
-    for (const e of ladeQuarantaene()) hinterToggle.add(e.titleId)
+    for (const id of gewollt) hinterToggle.add(id)
     const verloren = vorher.filter((id) => !jetzt.has(id) && !hinterToggle.has(id))
     if (verloren.length > ERLAUBTER_VERLUST) {
       warn(

@@ -111,6 +111,17 @@ function handleVon(aufruf) {
   return null
 }
 
+/** Hat der Beobachter `n` eine Bremse: `<Handle>.disconnect()` in der Datei oder `disconnect()` über den Beobachter-Parameter des Rückrufs? */
+function beobachterBremse(n, q, text) {
+  const handle = handleVon(n)
+  const rueckruf = n.arguments?.[0]
+  let bremse = false
+  if (handle && new RegExp(`${handle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(?:\\?\\.)?\\.?disconnect\\s*\\(`).test(text)) bremse = true
+  const beobachter = rueckruf && istFunktion(rueckruf) ? rueckruf.parameters[1]?.name?.getText(q) : null
+  if (beobachter && text.slice(rueckruf.getStart(), rueckruf.getEnd()).includes(`${beobachter}.disconnect(`)) bremse = true
+  return bremse
+}
+
 /** Alle Takt-Aufrufe einer Datei mit Urteil `bremse` (true/false). */
 export function taktFunde(text, datei) {
   const art = /\.tsx$/.test(datei) ? ts.ScriptKind.TSX : /\.ts$/.test(datei) ? ts.ScriptKind.TS : ts.ScriptKind.JS
@@ -184,16 +195,7 @@ export function taktFunde(text, datei) {
   }
 
   // MutationObserver
-  for (const n of knoten) {
-    if (!ts.isNewExpression(n) || n.expression.getText(q) !== 'MutationObserver') continue
-    const handle = handleVon(n)
-    const rueckruf = n.arguments?.[0]
-    let bremse = false
-    if (handle && new RegExp(`${handle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(?:\\?\\.)?\\.?disconnect\\s*\\(`).test(text)) bremse = true
-    const beobachter = rueckruf && istFunktion(rueckruf) ? rueckruf.parameters[1]?.name?.getText(q) : null
-    if (beobachter && text.slice(rueckruf.getStart(), rueckruf.getEnd()).includes(`${beobachter}.disconnect(`)) bremse = true
-    melde(n, 'MutationObserver', bremse)
-  }
+  for (const n of knoten) if (ts.isNewExpression(n) && n.expression.getText(q) === 'MutationObserver') melde(n, 'MutationObserver', beobachterBremse(n, q, text))
   return aufrufe
 }
 

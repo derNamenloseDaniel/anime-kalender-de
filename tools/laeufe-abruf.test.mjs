@@ -302,6 +302,14 @@ assert.match(abgelaufen.stdout, /^abgelaufen: Bestand — zusammenführen und ba
 assert.match(abgelaufen.stdout, /^WARNUNG im Verlauf: /m)
 assert.equal(posts(abgelaufen), 0)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-14T00:00:00Z' })), 0, 'nach bis: kein POST')
+// Vorwarnung (N-438) im ganzen Werkzeug: am bis-Tag selbst (Ablauf in 12 h) eigene ⚠ WARNUNG-Zeile, die Warnung wird weiter abgenommen.
+const BALD_ZEILE = /^⚠ WARNUNG bekannte Warnung läuft bald ab: Bestand — zusammenführen und bauen „Mängel Stillstand:\.\*— gestiegen: termin-fehlt-laufend\$“ \(bis 2026-12-13\) – verlängern oder entfernen$/m
+const bald = bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-13T12:00:00Z' })
+assert.equal(bald.status, 0, bald.stderr)
+assert.match(bald.stdout, BALD_ZEILE)
+assert.equal(posts(bald), 1, 'Vorwarnung: weiter genau ein POST')
+assert.doesNotMatch(bald.stdout, /^ALARM.*läuft bald ab/m, 'Vorwarnung ist kein ALARM')
+assert.doesNotMatch(passend.stdout, /läuft bald ab/, '26.11.: keine Vorwarnung (Ablauf in 18 Tagen)')
 console.log('laeufe-abruf bekannte Warnungen: ok')
 
 // Gleichstand beim Abnehmen roter App-Läufe (N-328, Befund N-325): ein grüner Lauf zählt nur, wenn er STRIKT nach der Meldung

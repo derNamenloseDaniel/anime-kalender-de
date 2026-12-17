@@ -14,8 +14,14 @@ export function ladeBekannte(datei = DATEI) {
   return JSON.parse(readFileSync(datei, 'utf8'))
 }
 
-/** `bis` gilt den ganzen Tag (UTC) mit. */
-const abgelaufen = (eintrag, jetztMs) => jetztMs >= Date.parse(eintrag.bis) + TAG_MS
+/** Vorwarnung (N-438): so lange vor dem Ablauf meldet die Wache einen noch gültigen Eintrag, damit er vorher verlängert oder gelöscht wird. */
+const VORWARNUNG_MS = TAG_MS
+
+/** `bis` gilt den ganzen Tag (UTC) mit: Ablauf um 00:00 UTC des Folgetags. */
+const ablaufMs = (eintrag) => Date.parse(eintrag.bis) + TAG_MS
+const abgelaufen = (eintrag, jetztMs) => jetztMs >= ablaufMs(eintrag)
+/** Noch gültig, läuft aber in höchstens `VORWARNUNG_MS` ab. */
+const laeuftBaldAb = (eintrag, jetztMs) => !abgelaufen(eintrag, jetztMs) && ablaufMs(eintrag) - jetztMs <= VORWARNUNG_MS
 
 const SEGMENT_TRENNER = ' · '
 
@@ -28,7 +34,8 @@ const trifft = (eintrag, segment) => new RegExp(`^(?:${eintrag.muster})$`).test(
 /**
  * `warnungen`: `{ workflow, notiz }`. `bekannt` (mit den Einträgen je Segment) nur, wenn JEDES Segment der Notiz bekannt ist;
  * sonst bleibt die ganze Warnung sichtbar, `unbekannt` nennt die Reste. `abgelaufen`: alle Einträge nach `bis`, auch ohne
- * passende Warnung (entfernen oder verlängern).
+ * passende Warnung (entfernen oder verlängern). `baldAb`: gültige Einträge, die in höchstens einem Tag ablaufen (sie nehmen
+ * weiter ab; Vorwarnung, nicht rot).
  */
 export function wendeBekannteAn(eintraege, warnungen, jetztMs) {
   const gueltig = eintraege.filter((e) => !abgelaufen(e, jetztMs))
@@ -40,11 +47,13 @@ export function wendeBekannteAn(eintraege, warnungen, jetztMs) {
     if (treffer.every(Boolean)) bekannt.push({ warnung: w, eintraege: [...new Set(treffer)] })
     else unbekannt.push({ warnung: w, rest: segmente.filter((_, i) => !treffer[i]) })
   }
-  return { bekannt, unbekannt, abgelaufen: eintraege.filter((e) => abgelaufen(e, jetztMs)) }
+  return { bekannt, unbekannt, abgelaufen: eintraege.filter((e) => abgelaufen(e, jetztMs)), baldAb: eintraege.filter((e) => laeuftBaldAb(e, jetztMs)) }
 }
 
 export const bekanntZeile = (e) => `bekannt bis ${e.bis}: ${e.notiz} (${e.workflow})`
 export const abgelaufenZeile = (e) => `abgelaufen: ${e.workflow} „${e.muster}“ (bis ${e.bis}) – entfernen oder verlängern`
+/** Eigene Warnzeile (kein ALARM, `tools/alarm-issue.mjs` liest nur ALARM-Zeilen): der Dirigent verlängert oder löscht vorher. */
+export const baldAbZeile = (e) => `⚠ WARNUNG bekannte Warnung läuft bald ab: ${e.workflow} „${e.muster}“ (bis ${e.bis}) – verlängern oder entfernen`
 
 /**
  * Nimmt vollständig bekannte Warnungen ab (`senden(laufId, notiz)` = POST an den Worker), zeigt alle anderen samt unbekanntem
@@ -52,7 +61,7 @@ export const abgelaufenZeile = (e) => `abgelaufen: ${e.workflow} „${e.muster}�
  * Gesendet wird nur bei vollständig bekannter Warnung: der Verlaufseintrag verliert so nie einen fremden Warnungsteil.
  */
 export async function nimmBekannteAb({ eintraege, warnungen, jetztMs, trocken, token, senden, zeigeWarnung, log }) {
-  const { bekannt, unbekannt, abgelaufen } = wendeBekannteAn(eintraege, warnungen, jetztMs)
+  const { bekannt, unbekannt, abgelaufen, baldAb } = wendeBekannteAn(eintraege, warnungen, jetztMs)
   for (const { warnung, rest } of unbekannt) log(zeigeWarnung(warnung, rest.join(SEGMENT_TRENNER)))
   for (const { warnung, eintraege: treffer } of bekannt) {
     const zusatz = trocken
@@ -66,4 +75,5 @@ export async function nimmBekannteAb({ eintraege, warnungen, jetztMs, trocken, t
     if (!zusatz) await senden(warnung.laufId, treffer.map((e) => `bekannt bis ${e.bis}: ${e.notiz}`).join(SEGMENT_TRENNER))
   }
   for (const e of abgelaufen) log(abgelaufenZeile(e))
+  for (const e of baldAb) log(baldAbZeile(e))
 }

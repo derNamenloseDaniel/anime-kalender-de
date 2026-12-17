@@ -119,7 +119,8 @@ const aufrufEnde = (code, auf) => anweisungsEnde(code, auf + 1) + 1
 export function bindungen(code) {
   const liste = []
   for (const m of code.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=|\bfunction\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(/g)) {
-    liste.push({ name: m[1] ?? m[2], von: m.index, bis: anweisungsEnde(code, m.index + m[0].length) })
+    // const: ab dem `=`; function: ab der `(` der Parameter, damit der Rumpf mit dazugehört.
+    liste.push({ name: m[1] ?? m[2], von: m.index, bis: anweisungsEnde(code, m.index + m[0].length - (m[2] ? 1 : 0)) })
   }
   return liste
 }
@@ -139,7 +140,7 @@ export function erweitere({ ohne, code }, liste, von, bis) {
     if (tiefe >= TIEFE) return
     for (const m of code.slice(a, b).matchAll(NAME)) {
       const bindung = bindungAn(liste, m[0], a + m.index)
-      if (!bindung || besucht.has(bindung) || (bindung.von >= a && bindung.bis <= b)) continue
+      if (!bindung || besucht.has(bindung)) continue
       besucht.add(bindung)
       schritt(bindung.von, bindung.bis, tiefe + 1)
     }
@@ -180,7 +181,8 @@ export function zeitbombenFunde(text, leser) {
 }
 
 const istTest = (pfad) => /\.test\.(?:mjs|ts)$|-test\.mjs$|(?:^|\/)check-[^/]*\.ts$/.test(pfad)
-const IMPORT_RE = /\bimport\b[^'"`;]*?\bfrom\s*['"]\.{1,2}\/([^'"]+)['"]|\bimport\s*\(\s*['"]\.{1,2}\/([^'"]+)['"]/g
+// Relativer Import: `import … from './x'`, `import './x'` (nur Seiteneffekt) und `import('./x')`.
+const IMPORT_RE = /\bimport\b[^'"`;]*?\bfrom\s*['"]\.{1,2}\/([^'"]+)['"]|\bimport\s*\(?\s*['"]\.{1,2}\/([^'"]+)['"]/g
 
 /** Alle Dateien eines Ordners mit Endung, rekursiv (ohne `node_modules`, `archiv`), Pfade relativ zur Wurzel mit `/`. */
 function dateien(wurzel, ordner, endung, rekursiv) {

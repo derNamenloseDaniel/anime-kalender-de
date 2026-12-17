@@ -1,6 +1,9 @@
 // Zeitbomben-Wächter (N-438, 17.12.2026): kein Test liest tools/bekannte-warnungen.json mit echter Uhr. Zuerst feste Texte
 // (darunter die Form von tools/laeufe-abruf.test.mjs vor PR 7088), dann das ganze Repo. Aufruf: node tools/bekannte-warnungen-zeitbombe.test.mjs
 import assert from 'node:assert/strict'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { leserNamen, maskiere, pruefeRepo, zeitbombenFunde } from './bekannte-warnungen-zeitbombe.mjs'
 
@@ -50,6 +53,22 @@ const HUELLE = [
 ]
 assert.deepEqual(zeilen(HUELLE), [4, 6], 'Hülle: beide Aufrufe mit Leser, nicht der mit anderem Werkzeug')
 assert.deepEqual(zeilen(ersetze(HUELLE, 4, "  const r = lauf('laeufe-aufraeumen.mjs', ['--trocken'], { ...env, BEKANNTE_WARNUNGEN_DATEI: LEER })")), [6], 'Hülle: Schalter am Aufruf')
+// Zwei Hüllen, ein Lesehelfer vor dem ersten Start (keine Hülle) und ein direkter Start mit Fund danach: der Fund im direkten
+// Start nimmt den Hüllen ihre Aufrufe nicht weg, die Funde stehen nach Zeile sortiert und tragen ihre Art.
+const ZWEI_HUELLEN = [
+  "const lies = (p) => readFileSync(p, 'utf8')",
+  "const lauf = (skript) => spawnSync(process.execPath, [skript], { env: process.env })",
+  "const lauf2 = (skript) => execFileSync(process.execPath, [skript], { env: process.env })",
+  "const q = lies('./laeufe-aufraeumen.mjs')",
+  "lauf('./laeufe-aufraeumen.mjs')",
+  "lauf2('./laeufe-aufraeumen.mjs')",
+  "const d = spawnSync(process.execPath, ['./laeufe-aufraeumen.mjs'], {})",
+]
+assert.deepEqual(funde(['', ...ZWEI_HUELLEN]), [{ zeile: 6, art: 'prozess' }, { zeile: 7, art: 'prozess' }, { zeile: 8, art: 'prozess' }], 'zwei Hüllen und ein Start; Leerzeile am Anfang zählt mit')
+// Ende eines Starts: die schließende Klammer des Aufrufs, auch wenn das erste Argument mit [ beginnt oder ein zweiter Aufruf folgt.
+assert.deepEqual(zeilen(["const w = './laeufe-aufraeumen.mjs'", 'const r = execFileSync([w][0], [], { env: { BEKANNTE_WARNUNGEN_DATEI: L } })']), [], 'erstes Argument beginnt mit [')
+assert.deepEqual(zeilen(["const w = './laeufe-aufraeumen.mjs'", 'const r = [spawnSync(process.execPath, [w], {}), spawnSync(process.execPath, [w], { env: { BEKANNTE_WARNUNGEN_DATEI: L } })]']), [2], 'zwei Starts in einer Zeile: der Schalter des zweiten schützt den ersten nicht')
+assert.deepEqual(zeilen(["function werkzeug() { return './laeufe-aufraeumen.mjs' }", 'const r = spawnSync(process.execPath, [werkzeug()], {})']), [2], 'Bindung als function-Deklaration')
 
 // Kommentare zählen nie; Zeichenketten zählen (Kulissen stehen dort).
 const KOMMENTAR = [
@@ -116,8 +135,9 @@ const roh2 = [
   String.raw`x = 'it\'s' + "a\"b"`,
   '/* block',
   '   über */ y',
-  String.raw`r = /a\/'/.test(s) || /[/']/.test(s)`,
+  String.raw`r = /a\/'/.test(s) || /[a/']/.test(s)`,
   "t = `p${ {a: 1}.a }q${/'/.source}r`",
+  "u = `${/'/.source}`",
   'z = a / b / c',
 ].join('\n')
 const m2 = maskiere(roh2)
@@ -125,8 +145,9 @@ assert.deepEqual(m2.code.split('\n'), [
   `x = '     ' + "    "`,
   '        ',
   '           y',
-  'r = /    /.test(s) || /    /.test(s)',
+  'r = /    /.test(s) || /     /.test(s)',
   't = ` ${ {a: 1}.a } ${/ /.source} `',
+  'u = `${/ /.source}`',
   'z = a / b / c',
 ])
 assert.deepEqual(m2.ohne.split('\n'), [roh2.split('\n')[0], '        ', '           y', ...roh2.split('\n').slice(3)])
@@ -142,6 +163,41 @@ const texte = new Map([
   ['tools/e.mjs', "const p = 'tools/bekannte-warnungen.json'"],
 ])
 assert.deepEqual(leserNamen(texte), ['a.mjs', 'b.mjs', 'e.mjs', 'f.mjs'])
+
+// Wegwerf-Wurzel: welche Ordner zählen (tools/ flach, tools/lib, pipeline/ samt Unterordnern ohne node_modules und archiv,
+// .claude/hooks), welche Dateien Tests sind, und dass jeder Fund mit Datei und Zeile ankommt.
+const START = "const r = spawnSync(process.execPath, ['./laeufe-aufraeumen.mjs'], {})"
+const wegwerf = mkdtempSync(join(tmpdir(), 'ak-zeitbombe-'))
+try {
+  const lege = (pfad, inhalt) => {
+    mkdirSync(dirname(join(wegwerf, pfad)), { recursive: true })
+    writeFileSync(join(wegwerf, pfad), inhalt)
+  }
+  lege('tools/bekannte-warnungen.mjs', "const D = './bekannte-warnungen.json'")
+  lege('tools/laeufe-aufraeumen.mjs', "import { ladeBekannte } from './bekannte-warnungen.mjs'")
+  lege('tools/huelle.mjs', "import './laeufe-aufraeumen.mjs'")
+  lege('tools/nur-text.mjs', "const t = 'laeufe-aufraeumen.mjs'")
+  lege('tools/liste.txt', 'bekannte-warnungen.json')
+  lege('tools/a.test.mjs', `// Fund\n${START}`)
+  lege('tools/b.test.mjs', "const r = spawnSync(process.execPath, ['./huelle.mjs'], { env: { BEKANNTE_WARNUNGEN_DATEI: L } })")
+  lege('tools/i.test.mjs', 'const { ladeBekannte } = await import(pfad)\nconst e = ladeBekannte()\nconst t = Date.now()')
+  lege('tools/j.test.mjs', 'const x = 1')
+  lege('tools/h.mjs', START)
+  lege('tools/sub/k.test.mjs', START)
+  lege('tools/lib/c.test.mjs', `\n\n${START}`)
+  lege('pipeline/sub/check-d.ts', START)
+  lege('pipeline/sub/x.ts', START)
+  lege('pipeline/node_modules/check-e.ts', START)
+  lege('pipeline/archiv/check-f.ts', START)
+  lege('.claude/hooks/g-test.mjs', `\n${START.replace('laeufe-aufraeumen', 'huelle')}`)
+  const r = pruefeRepo(wegwerf)
+  assert.deepEqual(r.leser, ['bekannte-warnungen.mjs', 'huelle.mjs', 'laeufe-aufraeumen.mjs'], 'Leser: Nennung im Code und Import bis zum Fixpunkt, keine .txt')
+  assert.deepEqual(r.funde.map((f) => `${f.datei}:${f.zeile}:${f.art}`).sort(), ['.claude/hooks/g-test.mjs:2:prozess', 'pipeline/sub/check-d.ts:1:prozess', 'tools/a.test.mjs:2:prozess', 'tools/i.test.mjs:2:direkt', 'tools/lib/c.test.mjs:3:prozess'])
+  assert.equal(r.tests, 7, 'Tests: a, b, i, j, lib/c, check-d, g-test (nicht sub/k, node_modules, archiv, x.ts)')
+  assert.equal(r.mitLeser, 6, 'alle Tests außer j nennen einen Leser oder ladeBekannte')
+} finally {
+  rmSync(wegwerf, { recursive: true, force: true })
+}
 
 // Das Repo: kein Test liest die echte Liste mit echter Uhr.
 const wurzel = fileURLToPath(new URL('..', import.meta.url))

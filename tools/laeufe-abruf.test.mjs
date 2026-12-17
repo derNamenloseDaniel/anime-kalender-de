@@ -54,7 +54,12 @@ const SL = ['--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', join(t
 // 13.12.2026: 38,9 s mit, 0,5 s ohne `gh`); ohne `gh` scheitern die Aufrufe sofort, die Fälle prüfen dasselbe.
 // ohneGh: PATH ohne Ordner mit gh (tools/test-umgebung.mjs). Grundumgebung nur der Node-Ordner wie zuvor (kein git, keine Proxy-Variablen): mit der vollen Umgebung (Proxy-,
 // Git-Variablen) lief der Test doppelt so lange (gemessen 13.12.2026: 21,5 s statt 10,6 s).
-const ohneGhKarg = (extra) => ohneGh(extra, { umgebung: {}, pfad: dirname(process.execPath) })
+// Bekannte Warnungen: ohne eigene Vorgabe eine leere Liste, nie tools/bekannte-warnungen.json (ein dort ablaufender Eintrag
+// färbte den Test rot, 17.12.2026: Eintrag bis 16.12. und echte Uhr). Fälle mit Einträgen setzen BEKANNTE_WARNUNGEN_DATEI selbst.
+const LEERE_BEKANNTE = join(tmpdir(), `ak-test-bekannte-leer-${process.pid}.json`)
+writeFileSync(LEERE_BEKANNTE, '[]')
+process.on('exit', () => rmSync(LEERE_BEKANNTE, { force: true }))
+const ohneGhKarg = (extra) => ohneGh({ BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE, ...extra }, { umgebung: {}, pfad: dirname(process.execPath) })
 const lauf = (...args) =>
   spawnSync(process.execPath, ['--import', vorlauf, werkzeug, ...SL, ...args], {
     encoding: 'utf8',

@@ -1,4 +1,4 @@
-import { pillenZiel } from '../../shared/pillen-ziel.ts'
+import { pillenZiel, suchNameVon } from '../../shared/pillen-ziel.ts'
 import type { Release, Title } from '../../shared/types.ts'
 
 /**
@@ -9,12 +9,15 @@ import type { Release, Title } from '../../shared/types.ts'
  */
 export function pillenZielFehler(releases: Release[], titles: Title[]): string[] {
   const fehler: string[] = []
+  /* Wie die Oberfläche (`terminZiel`): gesucht wird nach dem Titelnamen, sonst nach dem Namen des Termins. */
+  const namen = new Map(titles.map((t) => [t.id, suchNameVon(t)]))
   for (const r of releases) {
-    const ziel = pillenZiel({ platform: r.platform, name: r.name, url: r.platformUrl, buyUrl: r.buyUrl, sources: r.sources })
-    if (!ziel) fehler.push(`Termin „${r.name}“ (${r.slug}, ${r.platform}): die Pille hätte kein Ziel (weder Adresse noch Suche noch Quelle)`)
+    const name = namen.get(r.titleId) ?? r.name
+    const ziel = pillenZiel({ platform: r.platform, name, url: r.platformUrl, buyUrl: r.buyUrl, sources: r.sources })
+    if (!ziel) fehler.push(`Termin „${name ?? '?'}“ (${r.slug}, ${r.platform}): die Pille hätte kein Ziel (weder Adresse noch Suche noch Quelle)`)
   }
   for (const t of titles) {
-    const name = t.titleDe || t.titleEn || t.titleRomaji
+    const name = suchNameVon(t)
     for (const s of t.streams ?? []) {
       if (!pillenZiel({ platform: s.platform, name, url: s.url })) fehler.push(`Titel ${t.id} „${name ?? '?'}“: der Weg ${s.platform} hätte kein Ziel (keine Adresse, kein Titel zum Suchen oder keine Suche des Anbieters)`)
     }

@@ -34,9 +34,11 @@ pruefe('Adresse geht vor, ohne Kennzeichnung', pillenZiel({ platform: 'rtlplus',
 pruefe('Kaufadresse geht vor Anbieteradresse', pillenZiel({ platform: 'disc', url: 'https://a/', buyUrl: 'https://b/' })?.url === 'https://b/')
 pruefe('Suche kürzt den Titel (Staffel)', pillenZiel({ platform: 'joyn', name: 'Wickie – Staffel 2' })?.url === 'https://www.joyn.de/suche?search=Wickie')
 pruefe('Prime: Suche mit dem Namen unverändert', pillenZiel({ platform: 'primevideo', name: 'Reborn: Test!' })?.url === 'https://www.amazon.de/s?k=Reborn%3A%20Test!&i=instant-video')
+pruefe('Prime: auch der Staffelzusatz bleibt in der Suche', pillenZiel({ platform: 'primevideo', name: 'Reborn – Staffel 2' })?.url.includes('Staffel%202') === true)
 pruefe('Disc ohne Shop: Amazon-Suche, gekennzeichnet', pillenZiel({ platform: 'disc', name: 'Naruto Box 1' })?.anbieter === 'Amazon')
 pruefe('TV: Programm (ersatz) vor Quelle', pillenZiel({ platform: 'tv', ersatz: 'https://tv/p', sources: ['https://q'] })?.url === 'https://tv/p')
 pruefe('TV ohne Programm: erste Quelle', pillenZiel({ platform: 'tv', sources: ['https://q'] })?.url === 'https://q')
+pruefe('TV: eine API-Adresse wird nie Klickziel, die nächste echte Seite schon', pillenZiel({ platform: 'tv', sources: ['https://api.example.de/v1/x', 'https://q'] })?.url === 'https://q' && pillenZiel({ platform: 'tv', sources: ['https://api.example.de/v1/x'] }) === undefined)
 pruefe('Kino: Kinoheld-Filmseite vor der Meldung', pillenZiel({ platform: 'kino', sources: ['https://www.anime2you.de/a', 'https://www.kinoheld.de/film/x'] })?.url === 'https://www.kinoheld.de/film/x')
 pruefe('Kino nur mit Meldung: die Meldung (keine erfundene Kinosuche)', pillenZiel({ platform: 'kino', sources: ['https://www.anime2you.de/a'] })?.art === 'quelle')
 pruefe('Ohne Namen und Adresse: kein Ziel (der Wächter meldet es)', pillenZiel({ platform: 'netflix' }) === undefined)
@@ -51,7 +53,8 @@ const titel = { id: 1, slug: 'heidi', titleDe: 'Heidi', streams: [{ platform: 'r
 pruefe('Wächter: Heidi (RTL+ ohne Adresse) und Wege ohne Adresse sind in Ordnung', pillenZielFehler([termin('rtlplus'), termin('tv'), termin('kino')], [titel]).length === 0)
 pruefe('Wächter: Anbieter ohne Suche und ohne Adresse wird gemeldet', pillenZielFehler([termin('unbekannt')], []).length === 1)
 pruefe('Wächter: Weg ohne Adresse und ohne Titelnamen wird gemeldet', pillenZielFehler([], [{ ...titel, titleDe: undefined } as unknown as Title]).length === 2)
-pruefe('Wächter: TV ohne jede Quelle wird gemeldet', pillenZielFehler([termin('tv', { sources: [] })], []).length === 1)
+pruefe('Wächter: Termin ohne eigenen Namen sucht wie die Oberfläche nach dem Titelnamen', pillenZielFehler([termin('netflix', { name: undefined })], [titel]).length === 0 && pillenZielFehler([termin('netflix', { name: undefined })], []).length === 1)
+pruefe('Wächter: TV ohne jede Quelle wird gemeldet',pillenZielFehler([termin('tv', { sources: [] })], []).length === 1)
 
 /* 3. Die echten Pillen. */
 const anker = (html: string): string[] => html.match(/<a [^>]*>/g) ?? []

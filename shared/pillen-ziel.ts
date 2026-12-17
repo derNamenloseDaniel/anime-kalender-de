@@ -1,5 +1,6 @@
 import { PLATFORMS, type PlatformId } from './types.ts'
 import { platformSearchUrl, primeVideoSearchUrl, searchableName } from './plattform-suche.ts'
+import { istLink } from './quelle.ts'
 
 /**
  * **Wohin eine Anbieter-Pille führt — immer irgendwohin** (Daniel, 17.12.2026, Heidi auf RTL+: „kein Klick möglich … das muss
@@ -9,7 +10,7 @@ import { platformSearchUrl, primeVideoSearchUrl, searchableName } from './plattf
  * - `suche`: keine Adresse bekannt → die Suche des Anbieters mit dem Titel; die Oberfläche kennzeichnet sie (Lupe, Hinweis).
  *   Die Daten behalten ihre Regel (`11-3-3`): Suchadressen stehen nie im Datensatz, nur hier im Rückfall.
  * - `quelle`: Fernsehen und Kino haben keine Suche, die man belegen könnte (Kinoheld sperrt Agenten); dort führt die Pille zur
- *   Quelle des Termins (Programm, Kinoheld-Filmseite, sonst die Meldung).
+ *   Quelle des Termins (Programm, Kinoheld-Filmseite, sonst die Meldung), nur eine echte Seite (`istLink`, nie eine API-Adresse).
  */
 export type PillenZiel = { url: string; art: 'direkt' | 'suche' | 'quelle'; suche: boolean; /** Name des Anbieters für den Hinweis „Suche bei …“. */ anbieter?: string }
 
@@ -34,7 +35,8 @@ export function pillenZiel(e: PillenEingabe): PillenZiel | undefined {
   const adresse = e.buyUrl || e.url
   if (adresse) return { url: adresse, art: 'direkt', suche: false }
   if (e.platform === 'tv' || e.platform === 'kino') {
-    const quelle = e.ersatz || (e.platform === 'kino' ? e.sources?.find((q) => KINOHELD.test(q)) : undefined) || e.sources?.[0]
+    const kinoheld = e.platform === 'kino' ? e.sources?.find((q) => KINOHELD.test(q)) : undefined
+    const quelle = [e.ersatz, kinoheld, ...(e.sources ?? [])].find(istLink)
     return quelle ? { url: quelle, art: 'quelle', suche: false } : undefined
   }
   const name = e.name?.trim()

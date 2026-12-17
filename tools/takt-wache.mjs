@@ -11,6 +11,7 @@
  *    (Backoff) oder `clearTimeout` des Handles.
  *  - `requestAnimationFrame`-Schleife (derselbe Aufbau): Bedingung/früher Ausstieg oder `cancelAnimationFrame` in der Datei.
  *  - `new MutationObserver`: Bremse = `<Handle>.disconnect()` in der Datei oder `disconnect()` über den Beobachter-Parameter des Rückrufs.
+ *  - `akSichtbarerTakt(rumpf, ms, …)` (Helfer `extension/sichtbarer-takt.js`): zählt als Takt mit Bremse (ruht im verdeckten Tab).
  * Bestand mit Begründung: `tools/takt-wache-bekannt.json` (Schlüssel Datei + Art + Aufruftext); ein Eintrag ohne Fund ist rot.
  *
  * Aufruf: `node tools/takt-wache.mjs [--dateien a.js …]`. Exit 1 bei neuem Fund oder veraltetem Bestandseintrag.
@@ -160,6 +161,10 @@ export function taktFunde(text, datei) {
     } else if (!istFest(n.arguments[1])) bremse = true
     melde(n, 'setInterval', bremse)
   }
+
+  // Takt über den Helfer `akSichtbarerTakt` (`extension/sichtbarer-takt.js`, 17.12.2026): ruht im verdeckten Tab. Seine Bremse prüft
+  // `extension/sichtbarer-takt.test.cjs` im Verhalten (falsche Uhr, verdeckte Seite), nicht diese Wache am Text.
+  for (const n of rufe('akSichtbarerTakt')) melde(n, 'sichtbarer Takt', true)
 
   // rekursive setTimeout-Kette und requestAnimationFrame-Schleife
   for (const [name, artName, cancel] of [['setTimeout', 'setTimeout-Kette', clearT], ['requestAnimationFrame', 'requestAnimationFrame-Schleife', cancelA]]) {

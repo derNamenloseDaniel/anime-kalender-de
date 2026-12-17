@@ -3,7 +3,9 @@
  * automatischer Termin bekommt seine Adresse auf demselben Weg wie ein Handtermin — Weg des Titels, vorher gefüllt aus dem geprüften
  * RTL+-Katalog —, und der Wächter im Bau wird rot, wenn er trotzdem ohne bleibt. Läuft in `check:logic`.
  */
+import { readFileSync } from 'node:fs'
 import type { Release, StreamLink, Title } from '../shared/types.ts'
+import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
 import { katalogAdresse, ladeRtlKatalog, type RtlKatalog, uebernehmeKatalogAdressen } from './bau/13-1-weg-adresse-katalog.ts'
 import { richteTerminAdressen } from './bau/13-1-termin-adressen.ts'
 import { autoTerminOhneAdresseFehler } from './bau/termin-adresse-waechter.ts'
@@ -59,6 +61,11 @@ pruefe('Wächter: nach richteTerminAdressen ist der Heidi-Fall grün', autoTermi
 /* Laden: die Merklisten des Sammlers sind keine Titel. */
 const geladen = ladeRtlKatalog(<T>() => ({ 2225: { url: HEIDI, gattung: 'video' }, _verworfen: { a: '2026-01-01' }, _ohneJahr: {} }) as T)
 pruefe('ladeRtlKatalog lässt _verworfen und _ohneJahr weg', Object.keys(geladen).join() === '2225', Object.keys(geladen))
+
+/* Verdrahtung: `schreibeKernUndNews` reicht Termine, Titel und geladenen Katalog unbedingt an den Wächter (Mutanten: `[]`, `{}`, vertauschte Argumente). */
+const kern = unbedingteAufrufe(readFileSync(new URL('./bau/13-5-kerndateien.ts', import.meta.url), 'utf8'), 'schreibeKernUndNews')
+const waechterAufruf = kern.filter((a) => a.name === 'bruecheBeiWiderspruchAb').find((a) => a.args.join('').includes('autoTerminOhneAdresseFehler('))
+pruefe('13-5-kerndateien: bruecheBeiWiderspruchAb ruft autoTerminOhneAdresseFehler(releases, titles, ladeRtlKatalog()) im fehler-Feld', /fehler: \[[^\n]*\.\.\.autoTerminOhneAdresseFehler\(releases, titles, ladeRtlKatalog\(\)\)(?:, |\])/.test(waechterAufruf?.args[0] ?? ''), waechterAufruf?.args)
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

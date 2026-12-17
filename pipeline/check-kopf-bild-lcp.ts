@@ -2,7 +2,7 @@
  * **Titelseite: erst das Banner, dann die großen Dateien** (N-442, 17.12.2026; Befund A-78: Titel-LCP 7,9 s, Banner als CSS-Hintergrund in `w1280`).
  *
  * Geprüft wird:
- * 1. `bannerBild` (web/src/lib/cover.ts): TMDB-Banner als `w780` mit `srcset` `w780`/`w1280` und der Panelbreite als `sizes`; AniList-Banner unverändert.
+ * 1. `bannerBild` (web/src/lib/banner-bild.ts): TMDB-Banner als `w780` mit `srcset` `w780`/`w1280` und der Panelbreite als `sizes`; AniList-Banner unverändert.
  * 2. `KopfGrund` (web/src/components/detail/kopf-bild.tsx) als Markup: ein `<img>` mit `fetchpriority="high"`, `alt=""`, Zuschnitt `object-cover`
  *    mit `50% 30%` (wie der alte Hintergrund), kein `background-image` mehr; ohne Banner das Cover unscharf, ohne beides kein Bild.
  * 3. Die Reihenfolge der Anforderungen (Attrappe für `fetch` und Uhr): `titles.json`, `synonyme.json`, `cartoons.json` warten bei offenem Panel
@@ -17,7 +17,7 @@ import type { Dataset } from '../web/src/lib/data.ts'
 import type { AppRoute } from '../web/src/lib/router.ts'
 
 ignoriereCss()
-const { bannerBild, PANEL_BILD_SIZES } = await import('../web/src/lib/cover.ts')
+const { bannerBild, PANEL_BILD_SIZES } = await import('../web/src/lib/banner-bild.ts')
 const { KopfGrund } = await import('../web/src/components/detail/kopf-bild.tsx')
 const { KOPF_BILD_FRIST_MS, kopfBildFertig, nachKopfBild } = await import('../web/src/lib/kopf-bild-signal.ts')
 const { kopfBildZuerst } = await import('../web/src/lib/datenbank-nach-kopf.ts')

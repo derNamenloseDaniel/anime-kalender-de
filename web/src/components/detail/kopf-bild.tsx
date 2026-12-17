@@ -1,4 +1,4 @@
-import { bannerBild } from '../../lib/cover.ts'
+import { bannerBild } from '../../lib/banner-bild.ts'
 import { kopfBildFertig } from '../../lib/kopf-bild-signal.ts'
 
 /**

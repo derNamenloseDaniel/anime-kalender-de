@@ -104,6 +104,7 @@ assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], 
 assert.deepEqual(zeilen(ersetze(DIREKT, 3, 'const echt = ladeBekannte(DATEI)')), [], 'eigener Pfad: kein Fund')
 assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], new Date('2026-12-02').getTime())")), [], 'new Date mit Argument ist keine echte Uhr')
 assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], 0) // nie Date.now()")), [], 'echte Uhr nur im Kommentar: kein Fund')
+assert.deepEqual(zeilen(ersetze(DIREKT, 4, "const r = wendeBekannteAn(echt, [], 0, 'Date.now()')")), [], 'echte Uhr nur in einer Zeichenkette (Kulisse für ein Kind): kein direkter Fund')
 
 // Maske: Kommentare leer in beiden, Zeichenketten-Inhalt nur in `code`, Code in ${…} bleibt, Länge und Umbrüche gleich.
 const roh = "a // b\n'c', /d'/, `x${y}z` /* q */ e / f"

@@ -13,6 +13,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
+| aniverse | 1 | 0 | 0.0 % | Flagge |
 | crunchyroll | 7 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
 | primevideo | 142 | 0 | 0.0 % | Flagge |
@@ -22,7 +23,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (627)
+### Kandidaten für neue Wege (626)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -395,7 +396,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Journey: Die Legende vom guten Dieb (110224) | Amazon Prime Video | amazon:amzn1.dv.gti.8f956063-1f24-48a6-88b8-c5bc7c82a4bb | ja |
 | The Dawn of the Witch (133175) | Crunchyroll | crunchyroll:GMKUX8D78 | ja |
 | The Dawn of the Witch (133175) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.5bff1017-b719-414f-affc-d9443bedd596 | ja |
-| Overlord: The Sacred Kingdom (133845) | Amazon Video | amazon:amzn1.dv.gti.038b705f-90ee-4922-8992-6b7009558f3b | ja |
 | Dragon Ball Super: Super Hero (133898) | Crunchyroll | crunchyroll:G2XU041M5 | nein |
 | Dragon Ball Super: Super Hero (133898) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.b7e226ee-ce27-4f7b-bc33-0723bca5ac99 | ja |
 | Deep Insanity: The Lost Child (136947) | Crunchyroll | crunchyroll:GVWU097PN | ja |

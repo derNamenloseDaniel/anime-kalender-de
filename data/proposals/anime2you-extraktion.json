@@ -3785,6 +3785,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1086244": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
     "1086293": {
       "am": "2026-12-16",
       "vorschlaege": 0,
@@ -28378,6 +28382,38 @@
       "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
       "veroeffentlicht": "2026-12-16",
       "gelesenAm": "2026-12-16"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray Volumes Staffel 1",
+        "Blu-ray Volumes Staffel 2",
+        "Acrylaufsteller",
+        "matte Buttons",
+        "Lanyard-Schlüsselanhänger",
+        "Frühstücksbrettchen",
+        "Handtuch",
+        "Wandkalender"
+      ],
+      "titel": "The Eminence in Shadow",
+      "zitat": "Hinter dem 17. Adventskalender-Türchen im AKIBA PASS SHOP warten zahlreiche Angebote rund um »The Eminence in Shadow«, die ausschließlich am 17. Dezember 2026 bis 23:59 Uhr gelten.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": "2026-12-17",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1086244",
+      "artikel": "Nur heute: Zahlreiche »Eminence in Shadow«-Produkte zu Sonderpreisen",
+      "quelle": "https://www.anime2you.de/news/1086244/akiba-pass-eminence-in-shadow-rabattaktion/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
     }
   ]
 }

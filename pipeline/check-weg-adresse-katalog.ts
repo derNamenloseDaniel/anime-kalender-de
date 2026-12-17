@@ -53,6 +53,7 @@ pruefe('Wächter: kein Weg, kein geprüfter Eintrag → still (nichts zu überne
 pruefe('Wächter: zwei verschiedene Seiten (mehrdeutig) → still', autoTerminOhneAdresseFehler([termin()], map(titel([weg({ url: HEIDI }), weg({ url: 'https://plus.rtl.de/heidi-p_7599' })])), {}).length === 0)
 pruefe('Wächter: Handtermin (nicht automatisch) urteilt er nicht', autoTerminOhneAdresseFehler([termin({ automatisch: undefined })], map(titel([weg({ url: HEIDI })])), {}).length === 0)
 pruefe('Wächter: Kaufadresse zählt als Adresse', autoTerminOhneAdresseFehler([termin({ buyUrl: 'https://www.amazon.de/dp/B0' })], map(titel([weg({ url: HEIDI })])), {}).length === 0)
+pruefe('Wächter: Kaufadresse zählt auch neben leerem Weg und geprüftem Katalog', autoTerminOhneAdresseFehler([termin({ buyUrl: 'https://www.amazon.de/dp/B0' })], map(titel()), geprueft).length === 0)
 pruefe('Wächter: nach richteTerminAdressen ist der Heidi-Fall grün', autoTerminOhneAdresseFehler(termine, map(heidi), geprueft).length === 0)
 
 /* Laden: die Merklisten des Sammlers sind keine Titel. */

@@ -11,6 +11,7 @@
  *    (Backoff) oder `clearTimeout` des Handles.
  *  - `requestAnimationFrame`-Schleife (derselbe Aufbau): Bedingung/früher Ausstieg oder `cancelAnimationFrame` in der Datei.
  *  - `new MutationObserver`: Bremse = `<Handle>.disconnect()` in der Datei oder `disconnect()` über den Beobachter-Parameter des Rückrufs.
+ *  - `akSichtbarerTakt` / `akSichtbareKette(rumpf, ms, …)` (Helfer `extension/sichtbarer-takt.js`): Takt mit Bremse (ruht im verdeckten Tab).
  * Bestand mit Begründung: `tools/takt-wache-bekannt.json` (Schlüssel Datei + Art + Aufruftext); ein Eintrag ohne Fund ist rot.
  *
  * Aufruf: `node tools/takt-wache.mjs [--dateien a.js …]`. Exit 1 bei neuem Fund oder veraltetem Bestandseintrag.
@@ -110,6 +111,17 @@ function handleVon(aufruf) {
   return null
 }
 
+/** Hat der Beobachter `n` eine Bremse: `<Handle>.disconnect()` in der Datei oder `disconnect()` über den Beobachter-Parameter des Rückrufs? */
+function beobachterBremse(n, q, text) {
+  const handle = handleVon(n)
+  const rueckruf = n.arguments?.[0]
+  let bremse = false
+  if (handle && new RegExp(`${handle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(?:\\?\\.)?\\.?disconnect\\s*\\(`).test(text)) bremse = true
+  const beobachter = rueckruf && istFunktion(rueckruf) ? rueckruf.parameters[1]?.name?.getText(q) : null
+  if (beobachter && text.slice(rueckruf.getStart(), rueckruf.getEnd()).includes(`${beobachter}.disconnect(`)) bremse = true
+  return bremse
+}
+
 /** Alle Takt-Aufrufe einer Datei mit Urteil `bremse` (true/false). */
 export function taktFunde(text, datei) {
   const art = /\.tsx$/.test(datei) ? ts.ScriptKind.TSX : /\.ts$/.test(datei) ? ts.ScriptKind.TS : ts.ScriptKind.JS
@@ -161,6 +173,10 @@ export function taktFunde(text, datei) {
     melde(n, 'setInterval', bremse)
   }
 
+  // Takt über die Helfer `akSichtbarerTakt`/`akSichtbareKette` (`extension/sichtbarer-takt.js`, 17.12.2026): ruht verdeckt. Die Bremse prüft
+  // `extension/sichtbarer-takt.test.cjs` im Verhalten (falsche Uhr, verdeckte Seite), nicht diese Wache am Text.
+  for (const [name, artName] of [['akSichtbarerTakt', 'sichtbarer Takt'], ['akSichtbareKette', 'sichtbare Kette']]) for (const n of rufe(name)) melde(n, artName, true)
+
   // rekursive setTimeout-Kette und requestAnimationFrame-Schleife
   for (const [name, artName, cancel] of [['setTimeout', 'setTimeout-Kette', clearT], ['requestAnimationFrame', 'requestAnimationFrame-Schleife', cancelA]]) {
     for (const n of rufe(name)) {
@@ -179,16 +195,7 @@ export function taktFunde(text, datei) {
   }
 
   // MutationObserver
-  for (const n of knoten) {
-    if (!ts.isNewExpression(n) || n.expression.getText(q) !== 'MutationObserver') continue
-    const handle = handleVon(n)
-    const rueckruf = n.arguments?.[0]
-    let bremse = false
-    if (handle && new RegExp(`${handle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(?:\\?\\.)?\\.?disconnect\\s*\\(`).test(text)) bremse = true
-    const beobachter = rueckruf && istFunktion(rueckruf) ? rueckruf.parameters[1]?.name?.getText(q) : null
-    if (beobachter && text.slice(rueckruf.getStart(), rueckruf.getEnd()).includes(`${beobachter}.disconnect(`)) bremse = true
-    melde(n, 'MutationObserver', bremse)
-  }
+  for (const n of knoten) if (ts.isNewExpression(n) && n.expression.getText(q) === 'MutationObserver') melde(n, 'MutationObserver', beobachterBremse(n, q, text))
   return aufrufe
 }
 

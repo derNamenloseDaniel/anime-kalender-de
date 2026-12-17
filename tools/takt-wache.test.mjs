@@ -30,6 +30,22 @@ assert.equal(ohne('function schleife() { zeichne(); if (laeuft) requestAnimation
 assert.equal(ohne('new MutationObserver(f).observe(document, {})').length, 1)
 assert.equal(ohne('const b = new MutationObserver(f)\nb.observe(document, {})\nfunction ende() { b.disconnect() }').length, 0)
 assert.equal(ohne('new MutationObserver((m, o) => { if (da) o.disconnect() }).observe(document, {})').length, 0)
+// Handle mit Punkt: wörtlich gesucht (`this.b`), ein ähnlicher Name (`thisXb`) zählt nicht.
+assert.equal(ohne('this.b = new MutationObserver(f)\nfunction ende() { this.b.disconnect() }').length, 0)
+assert.equal(ohne('this.b = new MutationObserver(f)\nfunction ende() { thisXb.disconnect() }').length, 1)
+
+// Helfer akSichtbarerTakt: zählt als Takt mit Bremse (bloß und über globalThis); derselbe Rumpf als setInterval ist rot.
+assert.deepEqual(alle('globalThis.akSichtbarerTakt(pruefe, 1000)').map((f) => [f.art, f.bremse]), [['sichtbarer Takt', true]])
+assert.deepEqual(alle('akSichtbarerTakt(() => arbeit(), 250, { auchVerdeckt: () => an })').map((f) => [f.art, f.bremse]), [['sichtbarer Takt', true]])
+// Kette über den Helfer: zählt als Takt mit Bremse; dieselbe Kette von Hand ohne Bedingung ist rot.
+assert.deepEqual(alle('globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => lauf })').map((f) => [f.art, f.bremse]), [['sichtbare Kette', true]])
+assert.equal(ohne('function primeTakt() { try { arbeit() } finally { setTimeout(primeTakt, 500) } }').length, 1)
+const adn = readFileSync(new URL('../extension/adn.js', import.meta.url), 'utf8')
+const SICHTBAR = 'globalThis.akSichtbarerTakt(pruefeAdresse, 1000)'
+assert.ok(adn.includes(SICHTBAR), 'Anker des sichtbaren Takts in adn.js vorhanden')
+const adnStand = (text) => pruefeDateien(['extension/adn.js'], { texte: { 'extension/adn.js': text } }).ohne
+assert.equal(adnStand(adn).length, 0, 'adn.js unverändert: keine Takte ohne Bremse')
+assert.equal(adnStand(adn.replace(SICHTBAR, 'setInterval(pruefeAdresse, 1000)')).length, 1, 'zurück auf setInterval: rot')
 
 // Mutationsprobe: die Leerlauf-Bremse in amazon.js (taktBremse: Takt auf 4 s) fällt weg → ein neuer Fund; Bestand der Datei ist sonst bekannt.
 const echt = readFileSync(new URL('../extension/amazon.js', import.meta.url), 'utf8')

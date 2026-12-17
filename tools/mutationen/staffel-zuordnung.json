@@ -38,7 +38,7 @@
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 228
+        "zeile": 231
       }
     ],
     "tests": [

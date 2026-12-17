@@ -34,6 +34,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-sammelartikel.ts': ['data/sammelartikel-stand.json'],
   'pipeline/check-rtlplus-gattung.ts': ['data/rtlplus-katalog.json'],
   'pipeline/check-rtlplus-jahr.ts': ['data/rtlplus-katalog.json'],
+  'pipeline/check-rtlplus-gezielt-lauf.ts': ['data/rtlplus-katalog.json'],
   'pipeline/check-tmdb-von-hand-abgeleitet.ts': ['data/tmdb-poster-grund.json'],
   'pipeline/check-vorfaelle-ablauf.ts': ['daniel-zum-abarbeiten/listen/17-vorfaelle.md'],
   'pipeline/check-fetch-pruefungen-bausteine.ts': ['data/anbieter-vorschlaege.json'],

@@ -12,6 +12,8 @@ import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 const RING = '[--pille-ring:var(--pille-ring-wert)]'
 const PILLE_MARKE = 'bg-ak-pille text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring),inset_3px_0_0_var(--marke)]'
 const PILLE_OHNE_MARKE = 'bg-ak-pille text-ak-text shadow-[inset_0_0_0_1px_var(--pille-ring)]'
+/** Hover nur, wenn die Pille ein Link ist (`href`); ohne Link („Link folgt“) bleibt die Fläche ruhig. */
+const PILLE_HOVER = 'transition hover:bg-ak-pille-hover'
 /* Mit Fußzeile malt das Kind (`<a>`) seinen Hover-Hintergrund über einen inset-Schatten des Außen-div; Ring und Streifen
    liegen deshalb auf einem Overlay darüber (20.11.2026, TOGGO plus: Streifen verschwand beim Hover). */
 const FUSS_OVERLAY = "after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
@@ -53,7 +55,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
   const flaeche = farbe ? PILLE_MARKE : PILLE_OHNE_MARKE
   const form = fuss ? 'flex w-full rounded-b-none' : breit ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined
-  const klasse = `relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} ${href ? 'transition hover:bg-ak-pille-hover' : ''} ${form}`
+  const klasse = `relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} ${href ? PILLE_HOVER : ''} ${form}`
   const inhalt = (
     <>
       {icon && (

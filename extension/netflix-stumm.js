@@ -70,7 +70,16 @@ globalThis.akNetflixStummStarten = (umg) => {
     for (const v of wurzel.querySelectorAll?.('video') ?? []) stumm(v)
   }
 
-  beobachter.observe(dokument.documentElement, { childList: true, subtree: true })
+  /*
+    **Verdeckt und ohne Durchgang ruht der Beobachter** (17.12.2026, Takt-Wache). Sichtbar bleibt er verbunden, auch ohne
+    Durchgang: Der Durchgang springt per Seitennavigation (ohne Neuladen) in den Player, das eingefügte Video muss dann schon
+    stumm werden. Verdeckt beginnt kein Durchgang (er startet per Klick); läuft einer, bleibt der Beobachter auch verdeckt
+    verbunden. Endet er verdeckt, trennt der nächste Rückruf.
+  */
+  const verbinden = () => beobachter.observe(dokument.documentElement, { childList: true, subtree: true })
+  const ruht = () => Boolean(dokument.hidden) && !globalThis.akNetflixLaufAktiv(speicher, Date.now())
+  dokument.addEventListener?.('visibilitychange', () => (ruht() ? beobachter.disconnect() : verbinden()))
+  if (!ruht()) verbinden()
   /* Capture am Fenster: vor jedem Hörer der Seite. `play` und `volumechange` fangen, was später kommt. */
   fenster.addEventListener(
     'play',
@@ -90,24 +99,28 @@ globalThis.akNetflixStummStarten = (umg) => {
     },
     true,
   )
-  return { alleStumm, zurueck }
+  return { alleStumm, zurueck, aktiv, ruht }
 }
 
 globalThis.akNetflixStummAmStart = () => {
   if (typeof document === 'undefined' || typeof MutationObserver === 'undefined' || typeof sessionStorage === 'undefined') return
+  /* Ohne Durchgang auf `/watch/` steigt der Rückruf einmal je Schub aus, nicht je eingefügtem Knoten. */
+  const beobachter = new MutationObserver((eintraege) => {
+    if (lauf.ruht()) return beobachter.disconnect()
+    if (!lauf.aktiv()) return
+    for (const e of eintraege) {
+      for (const k of e.addedNodes) {
+        if (k.nodeType === 1) lauf.alleStumm(k)
+      }
+    }
+  })
   const lauf = globalThis.akNetflixStummStarten({
     fenster: window,
     dokument: document,
     speicher: sessionStorage,
     takt: (f, ms) => setInterval(f, ms),
     taktStopp: (uhr) => clearInterval(uhr),
-    // takt-ok: arbeitet nur an neu eingefügten Knoten und nur auf /watch/ mit laufendem Durchgang; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm: 500 Knoten/s): 1,7 ms/s (0,17 %), im Leerlauf nichts
-    beobachter: new MutationObserver((eintraege) => {
-      const neue = eintraege.flatMap((e) => [...e.addedNodes])
-      for (const k of neue) {
-        if (k.nodeType === 1) lauf.alleStumm(k)
-      }
-    }),
+    beobachter,
   })
 }
 globalThis.akNetflixStummAmStart()

@@ -85,15 +85,19 @@ assert.equal(wendeBekannteAn(echt, [andereArt], jetzt).bekannt.length, 0, 'Repo-
 // folgentitel/fsk (bis 16.12.2026): nur der Satz ohne gestiegene oder weitere Arten wird abgenommen (Zeilenform aus maengel-stillstand.ts).
 const STILL = { workflow: WF, notiz: 'Mängel Stillstand: seit 2026-11-29: 2 auto-Arten ohne Abbau (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — ohne Abbau: folgentitel; fsk' }
 const amTag = am('2026-12-02T12:00:00Z')
-assert.equal(wendeBekannteAn(echt, [STILL], amTag).bekannt.length, 1, 'Repo: folgentitel/fsk allein abgenommen')
+// Der Eintrag ist seit 17.12.2026 gestrichen (abgelaufen, Zahlen kaum gesunken): im Repo bleibt die Warnung sichtbar. Die
+// Mustergrenzen prüft die eigene Kopie des früheren Eintrags mit fester Uhr, nie die echte Datei.
+assert.equal(wendeBekannteAn(echt, [STILL], amTag).bekannt.length, 0, 'Repo: folgentitel/fsk-Warnung bleibt sichtbar')
+const STILL_EINTRAG = [{ workflow: WF, muster: 'Mängel Stillstand: seit [0-9-]+: 2 auto-Arten ohne Abbau \\(Arten: Logzeile MAENGEL_STILLSTAND_ARTEN\\) — ohne Abbau: folgentitel; fsk', bis: '2026-12-16', notiz: 'Kopie des gestrichenen Eintrags' }]
+assert.equal(wendeBekannteAn(STILL_EINTRAG, [STILL], amTag).bekannt.length, 1, 'Kopie: folgentitel/fsk allein abgenommen')
 for (const notiz of [
   'Mängel Stillstand: seit 2026-11-29: 2 auto-Arten ohne Abbau, 2 gestiegen (Arten: Logzeile MAENGEL_STILLSTAND_ARTEN) — ohne Abbau: folgentitel; fsk | gestiegen: titel-de; staffel-zuordnung',
   STILL.notiz.replace('fsk', 'fsk; cover'),
   STILL.notiz.replace('folgentitel; ', ''),
   STILL.notiz.replace('auto-Arten', 'auto/hand-Arten') + ' | ohne Abbau: titel-de',
   `Fremdtext · ${STILL.notiz}`,
-]) assert.equal(wendeBekannteAn(echt, [{ workflow: WF, notiz }], amTag).bekannt.length, 0, `Repo: bleibt sichtbar: ${notiz}`)
-assert.equal(wendeBekannteAn(echt, [STILL], am('2026-12-17T00:00:00Z')).bekannt.length, 0, 'Repo: nach dem 16.12. sichtbar')
+]) assert.equal(wendeBekannteAn(STILL_EINTRAG, [{ workflow: WF, notiz }], amTag).bekannt.length, 0, `Kopie: bleibt sichtbar: ${notiz}`)
+assert.equal(wendeBekannteAn(STILL_EINTRAG, [STILL], am('2026-12-17T00:00:00Z')).bekannt.length, 0, 'Kopie: nach dem 16.12. sichtbar')
 // Ein Kurzname („Bestandsbau“) traf nie eine Warnung (29.11.2026): jeder Eintrag nennt den `name:` eines Workflows.
 const wfDir = new URL('../.github/workflows/', import.meta.url)
 const namen = new Set(readdirSync(wfDir).filter((d) => d.endsWith('.yml')).map((d) => readFileSync(new URL(d, wfDir), 'utf8').match(/^name:\s*(.+)$/m)?.[1].trim()))

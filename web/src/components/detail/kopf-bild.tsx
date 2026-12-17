@@ -1,19 +1,37 @@
+import { bannerBild } from '../../lib/cover.ts'
+import { kopfBildFertig } from '../../lib/kopf-bild-signal.ts'
+
 /**
  * Das Bild im Panel-Kopf (Variante B, 12.10.2026). Ohne Banner (962 Titel, `listen/luecken/banner.md`) trägt das Cover selbst den Grund:
  * unscharf, einmalig auf diesem einen Element — sonst nirgends im Panel ein `filter` oder `backdrop-filter`.
+ * Seit N-442 (17.12.2026) ein `<img>` statt CSS-Hintergrund: Der Browser fragt es mit hohem Vorrang und in Handybreite (`w780`) an;
+ * `object-cover` mit `50% 30%` schneidet wie vorher `background-size: cover` mit `background-position: 50% 30%`. Der Kasten hat
+ * feste Höhe (`buehne.tsx`), das Bild liegt absolut darin: kein Layoutsprung. Geladen oder gescheitert gibt es die großen Dateien frei.
  */
 const PANEL_GRUND = 'to-ak-flaeche'
 
 export function KopfGrund({ banner, cover }: { banner: string | undefined; cover: string | undefined }) {
   const unscharf = !banner
-  const bild = banner ?? cover
+  /* Ohne Banner und Cover (4 von 3864 Titeln, 17.12.2026) gibt die Frist von `nachKopfBild` die Dateien frei. */
+  const bild = banner ? bannerBild(banner) : { src: cover }
   return (
     <>
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bg-cover ${unscharf ? 'inset-[-24px] scale-[1.15] opacity-90 [filter:blur(22px)_saturate(1.1)]' : 'inset-0'}`}
-        style={{ backgroundImage: bild ? `url(${bild})` : undefined, backgroundPosition: '50% 30%' }}
-      />
+        className={`pointer-events-none absolute ${unscharf ? 'inset-[-24px] scale-[1.15] opacity-90 [filter:blur(22px)_saturate(1.1)]' : 'inset-0'}`}
+      >
+        {bild.src && (
+          <img
+            data-kopfbild
+            {...bild}
+            alt=""
+            fetchPriority="high"
+            onLoad={kopfBildFertig}
+            onError={kopfBildFertig}
+            className="size-full object-cover object-[50%_30%]"
+          />
+        )}
+      </div>
       {unscharf && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[rgba(8,12,18,.28)]" />}
       <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent ${PANEL_GRUND}`} />
     </>

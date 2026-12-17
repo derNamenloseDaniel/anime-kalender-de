@@ -134,6 +134,9 @@ pruefe('loadNews: zweiter Aufruf fragt neu (fünfte Anfrage, Antwort 200)', zwei
 /* `loadFranchisesNachTiteln` (Direktaufruf eines Titels, Handy: `franchises.json` und `titles.json` teilen die Leitung). */
 const { loadFranchisesNachTiteln, loadAllTitles } = await import('../web/src/lib/data.ts')
 const { zusageVon } = await import('../web/src/lib/lade-neuversuch.ts')
+/* Das Warten auf das Kopfbild prüft `check-kopf-bild-lcp.ts`; hier ist es schon da. */
+const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
+kopfBildFertig()
 const gefragt: string[] = []
 const freigabe: Array<() => void> = []
 const abrufe = async (a: unknown): Promise<Response> => {

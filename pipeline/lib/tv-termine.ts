@@ -305,11 +305,15 @@ function untertitelKern(name: string | undefined): string {
 /**
  * **Einzelwerk der Reihe** (17.12.2026, N-446): tv.de meldete am 15.11.2026 „Kampf der Gigantchen“ als Folge von „Yuna & Stitch“ (5027); das ist das
  * Special 8963 „Yuna & Stitch: Kampf der Gigantchen“ (SPECIAL, eine Folge, 25 Minuten im 30-Minuten-Platz). Ist der Folgentitel der Untertitel genau
- * eines Einzelwerks derselben Reihe (`istEinzelwerk`, deutscher, englischer oder Romaji-Name), gehört die Sendung ihm.
+ * eines Einzelwerks derselben Reihe (`istEinzelwerk`, deutscher, englischer oder Romaji-Name), gehört die Sendung ihm. Die Tafel je Reihe
+ * (Untertitel → Werke) entsteht einmal je Aufruf, nicht je Sendung.
  */
-function einzelwerkGeschwister(folge: string, eigen: number, reihe: Title[]): number | undefined {
-  const treffer = reihe.filter((t) => t.id !== eigen && istEinzelwerk(t) && [t.titleDe, t.titleEn, t.titleRomaji].some((n) => untertitelKern(n) === folge))
-  return treffer.length === 1 ? treffer[0]!.id : undefined
+function einzelwerkeJeUntertitel(reihe: Title[]): Map<string, number[]> {
+  const aus = new Map<string, number[]>()
+  for (const t of reihe.filter(istEinzelwerk)) {
+    for (const k of new Set([t.titleDe, t.titleEn, t.titleRomaji].map(untertitelKern))) if (k) aus.set(k, [...(aus.get(k) ?? []), t.id])
+  }
+  return aus
 }
 
 export function sendungNeuZuordnen(
@@ -328,17 +332,20 @@ export function sendungNeuZuordnen(
     const f = t.franchiseId ?? t.id
     reihe.set(f, [...(reihe.get(f) ?? []), t.id])
   }
+  const werkTafeln = new Map<number, Map<string, number[]>>()
   return sendungen.map((s) => {
     const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
     const t = titles.get(s.titleId)
-    const reiheTitel = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).map((id) => titles.get(id)!)
+    const reiheId = t?.franchiseId ?? s.titleId
+    const reiheTitel = (reihe.get(reiheId) ?? []).map((id) => titles.get(id)!)
     const nachName = vorspannGeschwister(s, folge, t, reiheTitel, kern)
     if (nachName !== undefined) return { ...s, titleId: nachName, nummernAus: s.titleId }
     const eigene = kern(s.titleId)
     const kennt = eigene.has(folge) || aehnlicherKern(eigene, folge) !== undefined
-    const werk = kennt ? undefined : einzelwerkGeschwister(folge, s.titleId, reiheTitel)
-    if (werk !== undefined) return { ...s, titleId: werk }
+    if (!kennt && !werkTafeln.has(reiheId)) werkTafeln.set(reiheId, einzelwerkeJeUntertitel(reiheTitel))
+    const werke = kennt ? [] : (werkTafeln.get(reiheId)!.get(folge) ?? []).filter((id) => id !== s.titleId)
+    if (werke.length === 1) return { ...s, titleId: werke[0]! }
     if (!eigene.size || kennt) return s
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))
     return geschwister.length === 1 ? { ...s, titleId: geschwister[0]! } : s

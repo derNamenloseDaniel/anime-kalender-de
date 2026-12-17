@@ -278,7 +278,8 @@ console.log('\nVerdrahtung: app-ansicht.ts')
 {
   const quelltext = readFileSync(new URL('../web/src/lib/app-ansicht.ts', import.meta.url), 'utf8')
   pruefe('die Liste steht mit den Kacheln (geladen und Quelle fallen auf startTitel zurück)', quelltext.includes('geladen: !!(allTitles ?? startTitel)') && quelltext.includes('allTitles ?? startTitel, ohneSynchro'))
-  pruefe('der Ablauf startet aus loadDatenbankStart und plant das Nachladen nach den Bildern der Karten', quelltext.includes('start: () => loadDatenbankStart(data)') && quelltext.includes("planen: (los) => planeNachladen(los, 'main img')"))
+  pruefe('der Ablauf startet aus loadDatenbankStart und plant das Nachladen nach den Bildern der Karten', quelltext.includes('start: () => Promise.all([loadDatenbankStart(data), loadCartoons(data)])') && quelltext.includes("planen: (los) => planeNachladen(los, 'main img')"))
+  pruefe('die Cartoons stehen im selben Zug wie die Kacheln in der Liste (ein Sprung der Karten, nicht zwei; CLS der Seite „Titel“, PR 7166)', quelltext.includes('setCartoons(cartoonsZumStart)') && quelltext.indexOf('setCartoons(cartoonsZumStart)') < quelltext.indexOf('setStartTitel(kacheln)'))
   pruefe('die vollen Titel kommen mit den Synonymen und ersetzen die Kacheln', quelltext.includes('Promise.all([loadAllTitles(data), loadSynonyme()])') && quelltext.includes('zeigeVoll: setAllTitles'))
   pruefe('Cartoons der Datenbank warten auf das freie Nachladen (der Direktaufruf eines Cartoons nicht)', quelltext.includes("(route.view === 'datenbank' && nachladenFrei) || (route.title !== undefined"))
 }

@@ -42,12 +42,18 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   /* Die Datenbank startet aus der Kachel-Datei (`datenbank-laden.ts`); `titles.json`, Synonyme und Cartoons folgen, sobald die ersten Bilder da sind. Der Kalender führt nur die Titel mit Termin. */
   useEffect(() => {
     if (!data || allTitles || route.view !== 'datenbank') return
+    /* Die Cartoons kommen mit der Kachel-Datei und stehen im selben Zug in der Liste: kämen sie erst nach der ersten Liste, mischten sie sich in die Reihenfolge und
+       verschöben die sichtbaren Karten ein zweites Mal (PR 7166: CLS der Seite „Titel“ 0,111 statt 0,056). */
+    let cartoonsZumStart: Title[] | undefined
     return starteDatenbankLaden({
-      start: () => loadDatenbankStart(data),
+      start: () => Promise.all([loadDatenbankStart(data), loadCartoons(data)]).then(([kacheln, c]) => { cartoonsZumStart = c; return kacheln }),
       /* Die Synonyme kommen mit — erst danach gilt die volle Liste, damit die Suche sie kennt. */
       voll: () => Promise.all([loadAllTitles(data), loadSynonyme()]).then(([alle]) => alle).catch(() => data.titles),
       planen: (los) => planeNachladen(los, 'main img'),
-      zeigeStart: setStartTitel,
+      zeigeStart: (kacheln) => {
+        setCartoons(cartoonsZumStart)
+        setStartTitel(kacheln)
+      },
       zeigeVoll: setAllTitles,
       nachladenFrei: () => setNachladenFrei(true),
     })

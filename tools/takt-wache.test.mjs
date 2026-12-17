@@ -37,6 +37,9 @@ assert.equal(ohne('this.b = new MutationObserver(f)\nfunction ende() { thisXb.di
 // Helfer akSichtbarerTakt: zählt als Takt mit Bremse (bloß und über globalThis); derselbe Rumpf als setInterval ist rot.
 assert.deepEqual(alle('globalThis.akSichtbarerTakt(pruefe, 1000)').map((f) => [f.art, f.bremse]), [['sichtbarer Takt', true]])
 assert.deepEqual(alle('akSichtbarerTakt(() => arbeit(), 250, { auchVerdeckt: () => an })').map((f) => [f.art, f.bremse]), [['sichtbarer Takt', true]])
+// Kette über den Helfer: zählt als Takt mit Bremse; dieselbe Kette von Hand ohne Bedingung ist rot.
+assert.deepEqual(alle('globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => lauf })').map((f) => [f.art, f.bremse]), [['sichtbare Kette', true]])
+assert.equal(ohne('function primeTakt() { try { arbeit() } finally { setTimeout(primeTakt, 500) } }').length, 1)
 const adn = readFileSync(new URL('../extension/adn.js', import.meta.url), 'utf8')
 const SICHTBAR = 'globalThis.akSichtbarerTakt(pruefeAdresse, 1000)'
 assert.ok(adn.includes(SICHTBAR), 'Anker des sichtbaren Takts in adn.js vorhanden')

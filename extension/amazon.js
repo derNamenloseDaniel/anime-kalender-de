@@ -1595,8 +1595,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function saeubern(roh) {
     const geputzt = String(roh)
       .replace(/^Amazon\.de\s*:\s*/i, '')
-      .replace(/\s*[|–—-]\s*(Prime Video|Amazon\.de|Amazon Prime).*$/i, '')
-      .replace(/\s+(ansehen|anschauen|streamen)\s*$/i, '')
+      .replace(/(?<!\s)\s*[|–—-]\s*(Prime Video|Amazon\.de|Amazon Prime).*$/i, '')
+      .replace(/(?<!\s)\s+(ansehen|anschauen|streamen)\s*$/i, '')
       .trim()
     if (!geputzt || geputzt.length < 3) return null
     if (/^(season|staffel)\s*\d+$/i.test(geputzt)) return null
@@ -3046,7 +3046,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     // Weg mit dem, was Prime nicht führt: Zusatz in Bindestrichen, Klammer, alles ab dem Doppelpunkt.
     const kurzform = begriff
       .replace(/\s-[^-]+-\s*$/, '')
-      .replace(/\s*\([^)]*\)\s*$/, '')
+      .replace(/(?<!\s)\s*\([^)]*\)\s*$/, '')
       .split(':')[0]
       .trim()
     // Verglichen wird mit der Suche, auf der wir stehen, nicht mit der des Auftrags: nach „Anders schreiben" steht die Variante schon in der Adresse.

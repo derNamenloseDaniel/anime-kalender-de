@@ -1114,7 +1114,7 @@ function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
     titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
     sprachen: echte.map((s) => `${s.code}|${s.name}`),
     ...beobachtung(!ohneFolge, deutsch),
-    titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
+    titel: (stand.serientitel || stand.titel || '').replace(/(?<!\s)\s*-\s*Netflix\s*$/i, '').trim() || null,
     // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
     folge: stand.folge,
     // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für

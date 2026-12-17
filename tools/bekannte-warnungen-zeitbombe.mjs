@@ -185,7 +185,7 @@ const istTest = (pfad) => /\.test\.(?:mjs|ts)$|-test\.mjs$|(?:^|\/)check-[^/]*\.
 const IMPORT_RE = /\bimport\b[^'"`;]*?\bfrom\s*['"]\.{1,2}\/([^'"]+)['"]|\bimport\s*\(?\s*['"]\.{1,2}\/([^'"]+)['"]/g
 
 /** Alle Dateien eines Ordners mit Endung, mit `rekursiv` auch in Unterordnern (ohne `node_modules`, `archiv`), Pfade relativ zur Wurzel mit `/`. */
-function dateien(wurzel, ordner, endung, rekursiv = false) {
+function dateien(wurzel, ordner, endung, rekursiv) {
   const aus = []
   for (const e of readdirSync(join(wurzel, ordner), { withFileTypes: true })) {
     const rel = `${ordner}/${e.name}`

@@ -69,6 +69,7 @@ assert.deepEqual(funde(['', ...ZWEI_HUELLEN]), [{ zeile: 6, art: 'prozess' }, { 
 assert.deepEqual(zeilen(["const w = './laeufe-aufraeumen.mjs'", 'const r = execFileSync([w][0], [], { env: { BEKANNTE_WARNUNGEN_DATEI: L } })']), [], 'erstes Argument beginnt mit [')
 assert.deepEqual(zeilen(["const w = './laeufe-aufraeumen.mjs'", 'const r = [spawnSync(process.execPath, [w], {}), spawnSync(process.execPath, [w], { env: { BEKANNTE_WARNUNGEN_DATEI: L } })]']), [2], 'zwei Starts in einer Zeile: der Schalter des zweiten schützt den ersten nicht')
 assert.deepEqual(zeilen(["function werkzeug() { return './laeufe-aufraeumen.mjs' }", 'const r = spawnSync(process.execPath, [werkzeug()], {})']), [2], 'Bindung als function-Deklaration')
+assert.deepEqual(zeilen(["lauf('./laeufe-aufraeumen.mjs')", 'function lauf(s) { return spawnSync(process.execPath, [s], {}) }']), [1], 'Hülle in der letzten Zeile ohne Zeilenende')
 
 // Kommentare zählen nie; Zeichenketten zählen (Kulissen stehen dort).
 const KOMMENTAR = [

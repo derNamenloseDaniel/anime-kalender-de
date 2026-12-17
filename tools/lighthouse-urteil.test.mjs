@@ -1,5 +1,6 @@
 /** Test des Lighthouse-Urteils (`lighthouse-urteil.mjs`): Kennzahlen aus dem Bericht, Median, Grenzen in beide Richtungen, Ratsche samt Ausnahmeweg `LOCKERUNGEN`. */
 import assert from 'node:assert/strict'
+import { teilenPfad } from '../shared/teilen.ts'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
 import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpElement, lcpUrsache, fruehAnfragen, mediane, tabelle, ursacheZeilen, verstoesse } from './lighthouse-urteil.mjs'
 
@@ -45,7 +46,17 @@ assert.match(tabelle({ Kalender: k }, { Kalender: g }), /\| Kalender \| 923 \(�
 
 for (const profil of ['pr', 'live']) {
   for (const seite of Object.keys(SEITEN)) assert.deepEqual(verstoesse(seite, { ...k, lcp: 0, tbt: 0, bytes: 0, cls: 0, performance: 100, accessibility: 100, 'best-practices': 100, seo: 100, benchmark: 3500 }, GRENZEN[profil][seite]), [], `${profil}/${seite}: jede Grenze gesetzt`)
+  assert.deepEqual(Object.keys(GRENZEN[profil]).sort(), Object.keys(SEITEN).sort(), `${profil}: Grenzen genau für die gemessenen Seiten`)
+  // N-441 (17.12.2026): die Titelseite ist vorläufig so streng wie „Titel“ (noch keine Kettenmessung), je Profil dessen Bytes (pr 3 800 000, live 4 000 000).
+  assert.deepEqual(GRENZEN[profil].Titelseite, GRENZEN[profil].Titel, `${profil}: Titelseite vorläufig mit den Grenzen von Titel`)
 }
+assert.deepEqual([GRENZEN.pr.Titelseite.bytes, GRENZEN.live.Titelseite.bytes, GRENZEN.pr.Titelseite.lcp], [3800000, 4000000, 19500], 'Titelseite: Bytes je Profil, LCP wie Titel')
+
+// N-441: „Titelseite“ ist dieselbe Kennung wie die Raute von „Titel“, unter dem Pfad, den der Seitenbau schreibt (`teilenPfad`), ohne Raute.
+const titelKennung = new URLSearchParams(SEITEN.Titel.split('?')[1]).get('t')
+assert.equal(titelKennung, '21', 'Titel misst Kennung 21')
+assert.equal(SEITEN.Titelseite, teilenPfad(titelKennung), 'Titelseite = Pfad des Seitenbaus für dieselbe Kennung')
+assert.equal(SEITEN.Titelseite, 't/21/', 'Titelseite misst t/21/')
 
 // Runner-Normierung (21.11.2026): echte Lauf-Mediane der Datenbank-Seite aus den Kettenläufen; Messwerte der übrigen Kennzahlen sind gleichgültig (grün).
 const db = { ...k, lcp: 14000, cls: 0.001, bytes: 2956332, accessibility: 100, 'best-practices': 100, seo: 100 }

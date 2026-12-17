@@ -19,6 +19,7 @@
         "https://www.netflix.com/tudum/*"
       ],
       "js": [
+        "sichtbarer-takt.js",
         "leser.js"
       ],
       "world": "MAIN",
@@ -59,6 +60,7 @@
       "js": [
         "kontext.js",
         "tageslimit.js",
+        "sichtbarer-takt.js",
         "box.js",
         "durchgang-ende.js",
         "titel-bindung.js",
@@ -117,6 +119,7 @@
         "https://www.amazon.de/*"
       ],
       "js": [
+        "sichtbarer-takt.js",
         "amazon-leser.js"
       ],
       "world": "MAIN",
@@ -130,6 +133,7 @@
       "js": [
         "kontext.js",
         "tageslimit.js",
+        "sichtbarer-takt.js",
         "box.js",
         "durchgang-ende.js",
         "titel-bindung.js",
@@ -179,6 +183,7 @@
       "js": [
         "kontext.js",
         "tageslimit.js",
+        "sichtbarer-takt.js",
         "box.js",
         "durchgang-ende.js",
         "titel-bindung.js",
@@ -210,6 +215,7 @@
       "js": [
         "kontext.js",
         "tageslimit.js",
+        "sichtbarer-takt.js",
         "box.js",
         "titel-bindung.js",
         "melde-sperre.js",

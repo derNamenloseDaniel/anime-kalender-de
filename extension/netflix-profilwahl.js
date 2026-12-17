@@ -23,8 +23,11 @@ function akProfilwahlTakt(doc, durchgangLaeuft, beenden) {
   return da
 }
 
-// takt-ok: 0,5 s, ein querySelector und ein classList.toggle; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`, --sturm): 0,01 ms/s im Leerlauf, 0,19 ms/s bei 500 Knoten/s
-setInterval(() => {
+/*
+  0,5 s, ein querySelector und ein classList.toggle. Ruht im verdeckten Tab, außer ein Durchgang ist an: Landet er dort auf der
+  Profilauswahl, muss er auch verdeckt enden.
+*/
+globalThis.akSichtbarerTakt(() => {
   try {
     akProfilwahlTakt(
       document,
@@ -34,4 +37,4 @@ setInterval(() => {
   } catch {
     /* Vor dem Laden von melder.js gibt es noch keinen Durchgang. */
   }
-}, AK_PROFILWAHL_TAKT_MS)
+}, AK_PROFILWAHL_TAKT_MS, { auchVerdeckt: () => typeof selbstAn !== 'undefined' && selbstAn })

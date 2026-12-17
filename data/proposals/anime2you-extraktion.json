@@ -3239,6 +3239,11 @@
       "vorschlaege": 0,
       "grund": "nur japanische Tasche, kein Deutschlandbezug"
     },
+    "1082604": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "Nur Figur in Japan, Serie bereits erhältlich ohne neuen Termin"
+    },
     "1082711": {
       "am": "2026-12-09",
       "vorschlaege": 2
@@ -3834,6 +3839,11 @@
     "1086498": {
       "am": "2026-12-17",
       "vorschlaege": 1
+    },
+    "1086707": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1086751": {
       "am": "2026-12-17",

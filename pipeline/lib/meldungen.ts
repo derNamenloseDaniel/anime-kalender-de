@@ -267,6 +267,8 @@ function reihenTeil(basis: Title, alle: Title[], text: string): Title | undefine
   // „Erste Staffel" bei einer Reihe, die wir gar nicht als Reihe kennen, ist
   // trotzdem eindeutig — sie meint den Titel selbst.
   if (mitglieder.length < 2) return teil.nummer === 1 ? basis : undefined
+  /* Staffel N ≥ 2 einer benannten Serie liegt nicht vor ihr: Die Zählung vom Reihenanfang träfe sonst eine ältere Serie (Neuauflage 2024 → „Spice and Wolf II“ von 2009). */
+  if (teil.art === 'staffel' && teil.nummer >= 2 && mitglieder.findIndex((t) => t.id === basis.id) > teil.nummer - 1) return undefined
   return mitglieder[teil.nummer - 1]
 }
 

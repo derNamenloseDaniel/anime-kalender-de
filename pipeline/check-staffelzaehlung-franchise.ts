@@ -35,6 +35,16 @@ const reihe = [titel(1, 1, 2020, 'Foo'), titel(2, 1, 2022, 'Foo II'), titel(3, 1
 pruefe('Foo – Staffel 3 findet „Foo III“ per Zählung', aus(reihe, '»Foo« – Staffel 3').join() === '3', aus(reihe, '»Foo« – Staffel 3'))
 pruefe('Foo – Staffel 1 bleibt der Titel selbst', aus(reihe, '»Foo« – Staffel 1').join() === '1')
 
+/* Spice and Wolf (Franchise 2966): „»…Merchant Meets the Wise Wolf« – Staffel 2“ (Neuauflage 2024) landete am älteren „Spice and Wolf II“ (2009), weil die Zählung die ältere Serie mitzählte. */
+const wolf = [titel(2966, 2966, 2008, 'Spice and Wolf', 'TV', 13), titel(5341, 2966, 2009, 'Spice and Wolf II', 'TV', 12), titel(145728, 2966, 2024, 'Spice and Wolf: Merchant Meets the Wise Wolf', 'TV', 25)]
+const neuauflage = aus(wolf, '»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 2')
+pruefe('Staffel 2 der Neuauflage von 2024 hängt nicht an der älteren Serie „Spice and Wolf II“', neuauflage.join() === '', neuauflage)
+pruefe('Staffel 2 der älteren »Spice and Wolf« bleibt „Spice and Wolf II“', aus(wolf, '»Spice and Wolf« – Staffel 2').join() === '5341', aus(wolf, '»Spice and Wolf« – Staffel 2'))
+pruefe('Staffel 3 der älteren »Spice and Wolf« bleibt die Neuauflage (Zählung über die Reihe vom Beginn)', aus(wolf, '»Spice and Wolf« – Staffel 3').join() === '145728', aus(wolf, '»Spice and Wolf« – Staffel 3'))
+pruefe('Foo III – Staffel 3 meint den benannten Titel selbst (Stelle gleich Zahl, kein Verwerfen)', aus(reihe, '»Foo III« – Staffel 3').join() === '3', aus(reihe, '»Foo III« – Staffel 3'))
+/* Staffel 1 ist nicht Teil der Sperre (Verhalten unverändert: die Zählung beginnt am Reihenanfang). */
+pruefe('Staffel 1 der Neuauflage zählt weiter vom Reihenanfang (unverändert)', aus(wolf, '»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 1').join() === '2966', aus(wolf, '»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 1'))
+
 /* Filme zählen weiter über die ganze Reihe. */
 const filme = [titel(1, 1, 2020, 'Foo'), titel(5, 1, 2022, 'Foo: The Movie', 'MOVIE'), titel(6, 1, 2024, 'Foo: Das Finale', 'MOVIE')]
 pruefe('Zweiter Film von »Foo« findet den zweiten Film, auch ohne Zählung im Namen', aus(filme, 'Zweiter Film von »Foo«').join() === '6', aus(filme, 'Zweiter Film von »Foo«'))

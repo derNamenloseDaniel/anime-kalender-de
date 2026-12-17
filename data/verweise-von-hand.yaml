@@ -464,6 +464,21 @@
   belegtAm: '2026-12-14'
   beleg: 'JustWatch-Seite des Titels (Abruf 14.12.2026): einziges deutsches Angebot „Aniverse Amazon Channel“, Ziel obige Adresse; Prime-Termin auto-20806-primevideo (Anime2You 1083341, 10.12.2026). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
 
+# Wege zu geschätzten Terminen und fehlender Adresse (16.12.2026, N-434): Detektiv Conan Film 27 bei Joyn (der Handbeleg vom 14.12.2026 legte den Weg nicht an, die Linkprüfung vom 04.11.2026 führt die Joyn-Seite noch mit 404), Overlord Film mit Aniverse-Adresse.
+- anilistId: 169754
+  title: 'Detektiv Conan: Das 1-Million-Dollar-Pentagramm'
+  platform: joyn
+  url: https://www.joyn.de/filme/detektiv-conan-film-27-das-1-million-dollar-pentagram
+  belegtAm: '2026-12-16'
+  zugang: kostenlos
+  beleg: 'Joyn-Seite am 14.12.2026 und 16.12.2026 gelesen (robots erlaubt /filme/): Titel „Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram“, 106 Min., ab 12, „kostenlos streamen“ im Seitentitel; die Linkprüfung vom 04.11.2026 (404) ist älter, der Film steht seit 05.12.2026 dort (Anime2You 1080994). Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+- anilistId: 133845
+  title: 'Overlord: The Sacred Kingdom'
+  platform: aniverse
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.038b705f-90ee-4922-8992-6b7009558f3b
+  belegtAm: '2026-12-16'
+  beleg: 'JustWatch-Seite des Films (Abruf 16.12.2026): Anbieter „Aniverse Amazon Channel“ (Flatrate), Ziel obige Adresse, dieselbe wie das Kaufangebot „Amazon Video“; der Abruf vom 23.11.2026 in data/justwatch-audio.json kannte den Kanal noch nicht (Start 03.12.2026, Anime2You 1080180). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg Aniverse vom 06.12.2026, dieser Eintrag urteilt nicht.'
+
 # Nachtrag aus PR 6497 (Eintrag fehlte im Diff): Staffel 2 hatte als Prime-Weg nur den Kanal ohne Adresse (weg-ohne-adresse).
 - anilistId: 152677
   title: 'The Detective Is Already Dead Season 2'

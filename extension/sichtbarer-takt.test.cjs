@@ -206,14 +206,16 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
 
 /* 3. netflix-stumm.js: verdeckt ohne Durchgang getrennt; mit Durchgang verbunden; endet er verdeckt, trennt der nächste Rückruf. */
 {
-  const kontext = { Date }
+  /* Feste Uhr: 17.12.2026, 19:00 Berlin. */
+  const JETZT = 1_797_530_400_000
+  const kontext = { Date: { now: () => JETZT } }
   kontext.globalThis = kontext
   vm.createContext(kontext)
   vm.runInContext(lies('netflix-stumm.js').replace(/globalThis\.akNetflixStummAmStart\(\)\s*$/, ''), kontext)
   const fall = (lauf) => {
     const hoerer = []
     const b = { verbunden: false, observe() { this.verbunden = true }, disconnect() { this.verbunden = false } }
-    const werte = new Map(lauf ? [['ak-netflix-lauf', String(Date.now())]] : [])
+    const werte = new Map(lauf ? [['ak-netflix-lauf', String(JETZT - 60_000)]] : [])
     const dokument = { hidden: false, documentElement: {}, addEventListener: (art, f) => art === 'visibilitychange' && hoerer.push(f) }
     const r = kontext.akNetflixStummStarten({
       fenster: { location: { pathname: '/watch/1' }, addEventListener() {} },

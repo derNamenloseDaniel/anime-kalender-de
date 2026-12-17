@@ -1,6 +1,6 @@
 # Wurzel — anime-kalender-de
 
-Immer geladen, auch in Subagenten. Hier steht der Kern; den Volltext liest du im Blatt, sobald die Klammer seiner „Blätter:“-Zeile zutrifft. Projektziel und Wissen: `CLAUDE.md`. Rollenkerne `.claude/agents/bauer.md` und `.claude/agents/pruefer.md` haben eigene Blätter. Neue Regeln ins Blatt, hier höchstens ein Kurzpunkt (≤ 4000 Zeichen, `tools/wissensbaum-pruefen.mjs`).
+Immer geladen, auch in Subagenten. Volltext im Blatt, sobald die Klammer seiner „Blätter:“-Zeile zutrifft. Projektziel und Wissen: `CLAUDE.md`. Rollenkerne bauer.md und pruefer.md (`.claude/agents/`) haben eigene Blätter. Neue Regeln ins Blatt, hier höchstens ein Kurzpunkt (≤ 4000 Zeichen, `tools/wissensbaum-pruefen.mjs`).
 
 ## Kern, gilt immer
 
@@ -11,7 +11,7 @@ Immer geladen, auch in Subagenten. Hier steht der Kern; den Volltext liest du im
 5. Fragen blockieren nie: kein `AskUserQuestion`, Fragen an Daniel als `F<n>` in `stand.md`.
 6. Korrektur gefunden: die Regel schärfen, die den Fehler zugelassen hat, im selben Zug.
 7. Jeder Prompt: die erste sichtbare Zeile ordnet ihn ein, vor jedem Werkzeugaufruf. Wartet Daniel auf eine Antwort, hat sie Vorrang; „Diskussion:“ heißt nur besprechen.
-8. Vorher fragen nur bei Geld, Außenwirkung, schwer Umkehrbarem, Serverstart, Umkehr einer Entscheidung, Rechtsgrauzone.
+8. Fragen nur bei Geld, Außenwirkung, schwer Umkehrbarem, Serverstart, Umkehr einer Entscheidung, Rechtsgrauzone. Technisches nie (Daniel: nur Fachliches).
 9. Kein Force-Push auf main, kein `--no-verify`. Secrets, die Daniel teilt, sofort nach `my_secrets.md`. DSGVO-Pflichten nie entfernen.
 
 ## Blätter je Kategorie

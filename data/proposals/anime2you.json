@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-16T18:06:24.249Z",
+  "scrapedAt": "2026-12-17T00:01:56.647Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
@@ -10,6 +10,21 @@
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Zahlreiche »Eminence in Shadow«-Produkte zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1086244/akiba-pass-eminence-in-shadow-rabattaktion/",
+      "publishedAt": "2026-12-17",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-17",
+          "context": "iche Angebote rund um »The Eminence in Shadow«, die ausschließlich am 17. Dezember 2026 bis 23:59 Uhr gelten. Wir fassen zusammen. 36 Produk"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
       "articleUrl": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",

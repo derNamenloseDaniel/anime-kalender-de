@@ -3,7 +3,7 @@ import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../..
 import { type AdnBlock } from '../lib/adn.ts'
 import { TAG_AS_GENRE_MIN_RANK, TAG_AS_GENRE, platformFromSite, PLATFORM_PRIORITY } from '../../shared/mappings.ts'
 import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
-import { isUnusablePrimeLink, platformSearchUrl, primeVideoSearchUrl, searchableName } from '../../shared/plattform-suche.ts'
+import { isUnusablePrimeLink, primeVideoSearchUrl } from '../../shared/plattform-suche.ts'
 import { entwirreWeiterleitung } from '../../shared/adresse-passt.ts'
 import { log, slugify } from '../lib/util.ts'
 import { addDays } from '../../shared/time.ts'
@@ -642,9 +642,7 @@ export function pickPlatformUrl(entry: CuratedEntry, title: Title | undefined): 
   if (entry.platformUrl) return entry.platformUrl
   const match = title?.streams.find((s) => s.platform === entry.platform)
   if (match) return match.url
-  // Kein Deeplink bekannt: lieber zur Suche des Anbieters schicken als die
-  // Plattform als toten Text stehen lassen. Bei `kino` gibt es keine, dann
-  // bleibt es leer.
-  const query = searchableName(entry.titleDe ?? title?.titleEn ?? title?.titleRomaji ?? entry.search)
-  return query ? platformSearchUrl(entry.platform, query) : undefined
+  /* Kein Deeplink bekannt: keine Adresse, nie eine Suche (Daniel, 17.12.2026: „keine suchadresse fallback … nirgends“). Die Pille
+     zeigt „Link folgt“, der Bau führt den Termin in der Liste ohne Titelseite (`pillen-ziel-fehler.ts`). */
+  return undefined
 }

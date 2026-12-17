@@ -49,7 +49,7 @@ export function PreisaktionBereich({ teil, today, titel }: { teil: AktionsTeil; 
           key={p.url}
           breit
           name={p.name}
-          ziel={pillenZiel({ platform: 'disc', name: p.name, url: p.url })}
+          ziel={pillenZiel({ platform: 'disc', url: p.url })}
           titel={hinweis}
           unten={<span className="font-semibold text-ak-akzent-text">{aktion.anbieter} <span aria-hidden="true">↗</span></span>}
           icon={

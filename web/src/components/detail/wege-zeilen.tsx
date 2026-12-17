@@ -150,7 +150,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           name={s.kanal ? `${PLATFORMS[s.platform].name} (${s.kanal})` : PLATFORMS[s.platform].name}
           farbe={PLATFORMS[s.platform].color}
           icon={<AnbieterIcon was={s.platform} />}
-          ziel={wegZiel(s.platform, s.url, title)}
+          ziel={wegZiel(s.platform, s.url)}
           unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : unten}
           /*
             **Was in der Pille kürzt, steht hier ausgeschrieben.**
@@ -189,7 +189,7 @@ function ausgabePillen(title: Title, t: Translate) {
       key={`ausgabe-${a.url}`}
       name={PLATFORMS[a.platform]?.name ?? a.platform}
       farbe={PLATFORMS[a.platform]?.color}
-      ziel={wegZiel(a.platform, a.url, title)}
+      ziel={wegZiel(a.platform, a.url)}
       durchgestrichen
       unten={[
         a.kanal ? t('detail.ausgabeKanal', { kanal: a.kanal }) : t('detail.ausgabeAndere'),
@@ -212,7 +212,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
       <Pille
         key={`sw-${g.shop}-${g.eintraege[0].url}`}
         name={g.shop}
-        ziel={wegZiel('unbekannt', g.eintraege[0].url, title)}
+        ziel={wegZiel('unbekannt', g.eintraege[0].url)}
         /*
           **Dasselbe Zeichen wie am Verweis mit derselben Adresse.**
 
@@ -302,7 +302,7 @@ function kaufwegPillen({ sortiertNachZugang, t, folgenAngabeFuer, discAusgaben }
         <Pille
           key={g.shop + g.eintraege[0].url}
           name={g.shop}
-          ziel={wegZiel('unbekannt', g.eintraege[0].url, undefined)}
+          ziel={wegZiel('disc', g.eintraege[0].url)}
           unten={
             g.eintraege.length > 1
               ? t('where.angebote', { count: g.eintraege.length })

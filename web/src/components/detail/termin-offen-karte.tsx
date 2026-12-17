@@ -56,7 +56,7 @@ export function TerminOffenKarte({ title, ankuendigung: a, gemerkt, onToggleFavo
     <PanelKarte symbol={<GlockeZeichen />} titel={t('termin.titel')} akzent="akzent">
       <div className="flex flex-col gap-2">
         <p className="text-t3 text-ak-text">
-          <AnbieterLink name={anbieter} url={wegZiel(a.platform, title.streams.find((s) => s.platform === a.platform)?.url, title)?.url} /> {t('termin.angekuendigt')}
+          <AnbieterLink name={anbieter} url={wegZiel(a.platform, title.streams.find((s) => s.platform === a.platform)?.url)?.url} /> {t('termin.angekuendigt')}
         </p>
         <p className={LEISE}>
           {t('detail.stand', { datum: formatDate(a.stand) })}

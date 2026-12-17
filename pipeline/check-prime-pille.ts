@@ -88,17 +88,15 @@ const ohneCr = primeTermin([])
 pruefe('Ohne Crunchyroll-Termin bleibt es bei der Meldung (eine Folge, keine Uhrzeit)', Boolean(ohneCr) && ohneCr?.schedule.episodeCount === undefined && ohneCr?.schedule.time === undefined, ohneCr?.schedule)
 const anderesCour = primeTermin([crTermin('2026-07-05')])
 pruefe('Anderer Starttag bei Crunchyroll: nichts übernommen', anderesCour?.schedule.episodeCount === undefined, anderesCour?.schedule)
-/* Ohne Adresse führt jede Pille zur Suche des Anbieters (Prime seit 11.10.2026, alle seit 17.12.2026). */
+/* Ohne Adresse führt keine Pille in eine Suche, auch nicht bei Prime (Daniel, 17.12.2026: „keine suchadresse fallback … nirgends“). */
 const pille = (platform: string, extra: Partial<Release> = {}): Release =>
   ({ slug: 's', titleId: 1, name: 'Testserie', platform, releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-10-04' }, ...extra }) as unknown as Release
-const suche = terminZiel(pille('primevideo'), 'Reborn: Test!')!
-pruefe('Prime ohne Adresse: Suche mit Titel', suche.url === primeVideoSearchUrl('Reborn: Test!') && suche.url.includes('Reborn%3A%20Test!') && suche.url.endsWith('&i=instant-video'), suche)
-pruefe('Die Suche ist als Suche gekennzeichnet', suche.suche && suche.art === 'suche' && suche.anbieter === 'Prime Video', suche)
-pruefe('Ohne Titelzeile zählt der Name des Termins', terminZiel(pille('primevideo'), undefined)?.url === primeVideoSearchUrl('Testserie'))
-const direkt = terminZiel(pille('primevideo', { platformUrl: 'https://www.amazon.de/gp/video/detail/B0TEST' }), 'X')!
-pruefe('Mit Adresse bleibt sie, ohne Kennzeichnung', direkt.url === 'https://www.amazon.de/gp/video/detail/B0TEST' && !direkt.suche, direkt)
-pruefe('Kaufadresse geht vor', terminZiel(pille('primevideo', { buyUrl: 'https://shop/x' }), 'X')?.url === 'https://shop/x')
-pruefe('ADN ohne Adresse: Suche bei ADN', terminZiel(pille('adn'), 'X')?.url === 'https://animationdigitalnetwork.com/de/search?q=X')
+pruefe('Prime ohne Adresse: kein Ziel (die Pille zeigt „Link folgt“)', terminZiel(pille('primevideo')) === undefined)
+pruefe('Prime mit Suchadresse als Adresse: kein Ziel', terminZiel(pille('primevideo', { platformUrl: primeVideoSearchUrl('Reborn: Test!') })) === undefined)
+const direkt = terminZiel(pille('primevideo', { platformUrl: 'https://www.amazon.de/gp/video/detail/B0TEST' }))
+pruefe('Mit Adresse bleibt sie', direkt?.url === 'https://www.amazon.de/gp/video/detail/B0TEST' && direkt.art === 'direkt', direkt)
+pruefe('Kaufadresse geht vor', terminZiel(pille('primevideo', { buyUrl: 'https://shop/x', platformUrl: 'https://www.amazon.de/gp/video/detail/B0TEST' }))?.url === 'https://shop/x')
+pruefe('ADN ohne Adresse: kein Ziel', terminZiel(pille('adn')) === undefined)
 
 /* Prime-Adressen: Abfrage und ref fallen weg, die Kennung im Pfad bleibt (Daniel, 11.10.2026). */
 const asin = 'https://www.amazon.de/gp/video/detail/B0HKFFGQ7F'

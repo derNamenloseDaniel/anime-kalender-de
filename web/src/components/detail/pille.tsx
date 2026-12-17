@@ -27,7 +27,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
 export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
-  /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); Eine Suche zeigt Lupe und Hinweis. */
+  /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); ohne Ziel zeigt sie „Link folgt“ und ist kein Link. */
   ziel?: PillenZiel
   /** Nur für Bühne, Mockups und Messwerkzeuge (feste Adresse); in `web/src/components` verboten, dort gilt `ziel` (Wächter `pipeline/check-pillen-ziel.ts`). */
   url?: string
@@ -46,35 +46,39 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
   breit?: boolean
 }) {
   const { t } = useLang()
-  const sucheText = ziel?.suche ? t('detail.suchen', { anbieter: ziel.anbieter ?? String(name) }) : undefined
+  const href = primeUebersicht(ziel?.url ?? url) || undefined
+  /* Ohne Titelseite kein Link und keine Suche (Daniel, 17.12.2026): die Pille sagt „Link folgt“ und reagiert nicht wie ein Link.
+     Mit Fußzeile tragen deren Knöpfe die Links (TOGGO-Staffeln, TV-Programm), dort steht der Hinweis nicht. */
+  const folgt = href || fuss ? undefined : t('detail.linkFolgt')
   const flaeche = farbe ? PILLE_MARKE : PILLE_OHNE_MARKE
   const form = fuss ? 'flex w-full rounded-b-none' : breit ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined
-  const haupt = (
-    <a
-      href={primeUebersicht(ziel?.url ?? url) || undefined}
-      data-suche={sucheText ? '' : undefined}
-      target="_blank"
-      rel="noreferrer noopener"
-      style={fuss ? undefined : marke}
-      className={`relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} transition hover:bg-ak-pille-hover ${form}`}
-    >
+  const klasse = `relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} ${href ? 'transition hover:bg-ak-pille-hover' : ''} ${form}`
+  const inhalt = (
+    <>
       {icon && (
         <span className="flex shrink-0 items-center" style={farbe ? { color: farbe } : undefined}>
           {icon}
         </span>
       )}
       <span className={`flex min-w-0 flex-col ${breit ? 'flex-1' : ''}`}>
-        <span className={`text-t3 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>
-          {name}
-          {sucheText && <SucheZeichen text={sucheText} />}
-        </span>
+        <span className={`text-t3 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>{name}</span>
         {unten && <span className="text-t4 text-ak-leise">{unten}</span>}
+        {folgt && <span data-link-folgt className="text-t5 text-ak-leise">{folgt}</span>}
         {status}
       </span>
-    </a>
+    </>
   )
-  const hinweis = [titel, sucheText].filter(Boolean).join('\n')
+  const haupt = href ? (
+    <a href={href} target="_blank" rel="noreferrer noopener" style={fuss ? undefined : marke} className={klasse}>
+      {inhalt}
+    </a>
+  ) : (
+    <span style={fuss ? undefined : marke} className={klasse}>
+      {inhalt}
+    </span>
+  )
+  const hinweis = titel
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className="min-w-0 max-w-full">
       {haupt}
@@ -97,19 +101,6 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
       {eckKnopf}
       {aktion}
     </div>
-  )
-}
-
-/** Die Lupe hinter dem Namen: diese Pille führt zur Suche des Anbieters, nicht zur Seite des Titels (der Text ist für Vorleser). */
-function SucheZeichen({ text }: { text: string }) {
-  return (
-    <>
-      <svg aria-hidden viewBox="0 0 16 16" className="ml-1 inline-block size-3 align-[-1px] text-ak-leise" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <circle cx="6.5" cy="6.5" r="4.5" />
-        <path d="M10 10l4.5 4.5" />
-      </svg>
-      <span className="sr-only">{`, ${text}`}</span>
-    </>
   )
 }
 

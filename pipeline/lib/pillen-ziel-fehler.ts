@@ -1,26 +1,54 @@
-import { pillenZiel, suchNameVon } from '../../shared/pillen-ziel.ts'
+import { istDiscSuchausnahme, istSuchadresse, pillenZiel } from '../../shared/pillen-ziel.ts'
 import type { Release, Title } from '../../shared/types.ts'
 
 /**
- * **Wächter: keine Pille ohne Ziel** (Daniel, 17.12.2026, Heidi auf RTL+: „kein Klick möglich … das muss immer funktionieren").
- * Jeder Termin und jeder Weg (`streams[]`) muss über `shared/pillen-ziel.ts` irgendwohin führen: Adresse, Suche des Anbieters,
- * bei TV/Kino die Quelle. Fehlt das, bräche der Bau ab (`13-5-kerndateien.ts`), statt eine tote Pille auszuliefern.
- * Die Suchadresse selbst kommt nie in die Daten (Regel `11-3-3`); hier wird nur gerechnet, ob die Oberfläche sie bilden kann.
+ * **Wächter: nirgends eine Suchadresse** (Daniel, 17.12.2026 20:10: „keine suchadresse fallback … dürfen wir auch nirgends benutzen“).
+ * Rot (Bau-Abbruch in `13-5-kerndateien.ts`), sobald ein gebauter Termin, ein Weg (`streams[]`, `watchLinks[]`) oder das Ziel einer
+ * Pille (`shared/pillen-ziel.ts`) auf eine Suche zeigt. Ausnahme bis zu Daniels Entscheidung: Disc-Kauflinks über die Amazon-Suche
+ * (`istDiscSuchausnahme`), gezählt in `discSuchausnahmen`.
  */
-export function pillenZielFehler(releases: Release[], titles: Title[]): string[] {
+export function suchadressenFehler(releases: Release[], titles: Title[]): string[] {
   const fehler: string[] = []
-  /* Wie die Oberfläche (`terminZiel`): gesucht wird nach dem Titelnamen, sonst nach dem Namen des Termins. */
-  const namen = new Map(titles.map((t) => [t.id, suchNameVon(t)]))
+  const pruefe = (wo: string, platform: Release['platform'], url: string | undefined) => {
+    if (istSuchadresse(url) && !istDiscSuchausnahme(platform, url)) fehler.push(`${wo}: Suchadresse ${url}`)
+  }
   for (const r of releases) {
-    const name = namen.get(r.titleId) ?? r.name
-    const ziel = pillenZiel({ platform: r.platform, name, url: r.platformUrl, buyUrl: r.buyUrl, sources: r.sources })
-    if (!ziel) fehler.push(`Termin „${name ?? '?'}“ (${r.slug}, ${r.platform}): die Pille hätte kein Ziel (weder Adresse noch Suche noch Quelle)`)
+    const wo = `Termin ${r.slug} (${r.platform})`
+    pruefe(wo, r.platform, r.platformUrl)
+    pruefe(wo, r.platform, r.buyUrl)
+    pruefe(`${wo}, Pille`, r.platform, terminPille(r)?.url)
   }
   for (const t of titles) {
-    const name = suchNameVon(t)
-    for (const s of t.streams ?? []) {
-      if (!pillenZiel({ platform: s.platform, name, url: s.url })) fehler.push(`Titel ${t.id} „${name ?? '?'}“: der Weg ${s.platform} hätte kein Ziel (keine Adresse, kein Titel zum Suchen oder keine Suche des Anbieters)`)
-    }
+    for (const s of t.streams ?? []) pruefe(`Titel ${t.id}, Weg ${s.platform}`, s.platform, s.url)
+    for (const w of t.watchLinks ?? []) pruefe(`Titel ${t.id}, ${w.name}`, w.kind === 'buy' ? 'disc' : 'unbekannt', w.url)
   }
   return fehler
+}
+
+/** Wie die Termin-Pille der Oberfläche (`terminZiel`, ohne TV-Programm). */
+function terminPille(r: Release) {
+  return pillenZiel({ platform: r.platform, url: r.platformUrl, buyUrl: r.buyUrl, sources: r.sources })
+}
+
+/**
+ * **Termine ohne Titelseite** — die Liste im Bau-Bericht: Titel und Anbieter je Termin, dessen Pille „Link folgt“ zeigt. Das ist kein
+ * Fehler (die Seite gibt es oft noch nicht), aber jeder steht namentlich da, bis die gezielte Suche (`fetch-rtlplus-gezielt.ts`) oder
+ * eine Hand ihn findet.
+ */
+export function termineOhneTitelseite(releases: Release[], titles: ReadonlyMap<number, Title>): string[] {
+  const zeilen: string[] = []
+  for (const r of releases) {
+    if (terminPille(r)) continue
+    const t = titles.get(r.titleId)
+    zeilen.push(`ohne Titelseite: ${t?.titleDe || t?.titleEn || t?.titleRomaji || r.name || r.slug} (${r.titleId}) bei ${r.platform}, Termin ${r.slug}`)
+  }
+  return zeilen
+}
+
+/** Wie viele Disc-Kauflinks noch über die Amazon-Suche laufen (die gezählte Ausnahme). */
+export function discSuchausnahmen(releases: Release[], titles: Title[]): number {
+  let n = 0
+  for (const r of releases) for (const u of [r.platformUrl, r.buyUrl]) if (istSuchadresse(u) && istDiscSuchausnahme(r.platform, u)) n++
+  for (const t of titles) for (const w of t.watchLinks ?? []) if (w.kind === 'buy' && istSuchadresse(w.url) && istDiscSuchausnahme('disc', w.url)) n++
+  return n
 }

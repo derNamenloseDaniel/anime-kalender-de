@@ -1,16 +1,15 @@
-import type { PlatformId, Release, Title } from '@shared/types.ts'
-import { pillenZiel, suchNameVon, type PillenZiel } from '@shared/pillen-ziel.ts'
+import type { PlatformId, Release } from '@shared/types.ts'
+import { pillenZiel, type PillenZiel } from '@shared/pillen-ziel.ts'
 
 /**
- * Wohin die Pille eines Termins führt: Adresse, sonst die Suche des Anbieters (Prime seit 11.10.2026, alle Anbieter seit 17.12.2026:
- * Heidi auf RTL+, „kein Klick möglich“), bei TV und Kino die Quelle. `ersatz` ist bei TV das Programm bzw. die Quelle der Zeile.
- * Die Pille kennzeichnet eine Suche selbst (`Pille`, Lupe und Hinweis).
+ * Wohin die Pille eines Termins führt: Adresse, bei TV und Kino die Quelle; sonst kein Ziel, die Pille zeigt „Link folgt“
+ * (Daniel, 17.12.2026: nie eine Suchadresse). `ersatz` ist bei TV das Programm bzw. die Quelle der Zeile.
  */
-export function terminZiel(release: Release, titel: string | undefined, ersatz?: string): PillenZiel | undefined {
-  return pillenZiel({ platform: release.platform, name: titel ?? release.name, url: release.platformUrl, buyUrl: release.buyUrl, sources: release.sources, ersatz })
+export function terminZiel(release: Release, ersatz?: string): PillenZiel | undefined {
+  return pillenZiel({ platform: release.platform, url: release.platformUrl, buyUrl: release.buyUrl, sources: release.sources, ersatz })
 }
 
-/** Wohin die Pille eines Wegs (Stream, Ausgabe, Shop) führt; ohne Adresse zur Suche nach dem Titel beim Anbieter. */
-export function wegZiel(platform: PlatformId, url: string | undefined, title: Title | undefined): PillenZiel | undefined {
-  return pillenZiel({ platform, name: suchNameVon(title), url })
+/** Wohin die Pille eines Wegs (Stream, Ausgabe, Shop) führt; ohne Adresse kein Ziel. */
+export function wegZiel(platform: PlatformId, url: string | undefined): PillenZiel | undefined {
+  return pillenZiel({ platform, url })
 }

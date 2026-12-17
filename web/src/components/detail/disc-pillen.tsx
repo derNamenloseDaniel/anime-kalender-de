@@ -69,7 +69,7 @@ export function DiscPillen({ liste, today, titel, aktion }: { liste: Variante[];
           <Pille
             breit
             name={<Name v={v} />}
-            ziel={pillenZiel({ platform: 'disc', name: v.name, url: zielVon(v)?.url })}
+            ziel={pillenZiel({ platform: 'disc', url: zielVon(v)?.url })}
             titel={aktion?.hinweis}
             unten={<Unten v={v} today={today} />}
             icon={

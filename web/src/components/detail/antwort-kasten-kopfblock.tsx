@@ -79,7 +79,7 @@ export function KastenKopfblock(p: KopfblockProps) {
           ausgeblieben={istAusgeblieben(antwort.haupt)}
           episode={antwort.haupt.episode}
           anbieter={PLATFORMS[antwort.haupt.platform]?.name ?? antwort.haupt.platform}
-          anbieterUrl={wegZiel(antwort.haupt.platform, (title.streams ?? []).find((s) => s.platform === antwort.haupt.platform)?.url, title)?.url}
+          anbieterUrl={wegZiel(antwort.haupt.platform, (title.streams ?? []).find((s) => s.platform === antwort.haupt.platform)?.url)?.url}
           today={today}
           T={T}
         />

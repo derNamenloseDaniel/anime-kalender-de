@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-14 · 11 offen_
+_Stand 2026-12-17 · 12 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -13,6 +13,12 @@ hinter einem /dp/ kann eine DVD liegen.
 ## Magical Buffs: The Support Caster Is Stronger Than He Realized!
 
 - Anbieter: **crunchyroll** · unser Titel 209661
+- war verlinkt als: <https://crunchyroll.com>
+- **Antwort:** 
+
+## The Guy She Was Interested in Wasn’t a Guy at All
+
+- Anbieter: **crunchyroll** · unser Titel 186822
 - war verlinkt als: <https://crunchyroll.com>
 - **Antwort:** 
 

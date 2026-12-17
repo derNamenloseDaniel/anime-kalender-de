@@ -272,7 +272,7 @@ const werk = (id: number, format: string, episodes: number, titleDe: string, fra
 const werke = new Map([
   werk(YM, 'TV', 25, 'Insel und Alien'),
   werk(YA, 'SPECIAL', 1, 'Insel und Alien: Die Flut am Riff'),
-  werk(YB, 'SPECIAL', 1, 'Insel und Alien: Kampf der Riesenkrabben'),
+  werk(YB, 'SPECIAL', 1, 'Insel und Alien: Kampf der Riesenkrabben', YM, 'Island Alien: Kampf der Riesenkrabben'),
   werk(YC, 'MOVIE', 1, 'Insel und Alien – Der Film', YM, 'Island Alien: Der lange Weg nach Hause'),
   werk(YO, 'OVA', 2, 'Insel und Alien: Der doppelte Ausflug'),
   werk(YT, 'TV_SHORT', 1, 'Insel und Alien: Das kurze Abenteuer'),
@@ -288,6 +288,10 @@ pruefe('Einzelwerk: Serienformat (TV_SHORT) mit einer Folge → bleibt', werkZie
 pruefe('Einzelwerk: Untertitel eines Specials einer anderen Reihe → bleibt', werkZiel('Der Sturm im Wasserglas') === YM)
 pruefe('Einzelwerk: zwei Einzelwerke mit demselben Untertitel → bleibt (nicht geraten)', werkZiel('Kampf der Riesenkrabben', new Map([...werke, werk(900068, 'MOVIE', 1, 'Insel und Alien: Kampf der Riesenkrabben')])) === YM)
 pruefe('Einzelwerk: Folgentitel nur Teil des Untertitels → bleibt', werkZiel('Kampf der Riesen') === YM)
+pruefe('Einzelwerk: Name ohne Doppelpunkt hat keinen Untertitel → bleibt', werkZiel('Insel und Alien – Der Film') === YM)
+const mitVariante = new Map([...werke, werk(900069, 'SPECIAL', 1, 'Insel und Alien: Die Flut am Rif')])
+pruefe('Einzelwerk: eigene Liste führt eine Schreibvariante (ein Zeichen daneben) → bleibt, auch wenn ein Special den Untertitel wörtlich trägt', werkZiel('Die Flut am Rif', mitVariante) === YM)
+pruefe('Einzelwerk: Sendung steht schon beim Special, ein zweites Werk trägt denselben Untertitel → bleibt beim Special', sendungNeuZuordnen([{ ...programm('Kampf der Riesenkrabben'), titleId: YB }], new Map([...werke, werk(900068, 'MOVIE', 1, 'Insel und Alien: Kampf der Riesenkrabben')]), werkListen)[0]!.titleId === YB)
 const werkTermine = releasesAusTvProgramm([{ ...programm('Kampf der Riesenkrabben'), titleId: YM }, { ...programm('Der erste Tag am Strand'), titleId: YM, start: '2026-11-14T17:15:00+01:00', ende: '2026-11-14T17:45:00+01:00' }], werke, [], werkListen)
 pruefe('Einzelwerk: Bau legt den TV-Termin beim Special an, die Folge 1 bleibt bei der Serie', werkTermine.map((r) => r.titleId).sort().join() === [YM, YB].join())
 const werkMessung = (titleId: number, folge: string) => titelMitSichtungOhneFolge(werkTermine, [{ ...programm(folge), titleId: YM }], werkListen, werke).has(titleId)

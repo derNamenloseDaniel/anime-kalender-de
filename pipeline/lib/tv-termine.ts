@@ -344,7 +344,8 @@ export function sendungNeuZuordnen(
     const eigene = kern(s.titleId)
     const kennt = eigene.has(folge) || aehnlicherKern(eigene, folge) !== undefined
     if (!kennt && !werkTafeln.has(reiheId)) werkTafeln.set(reiheId, einzelwerkeJeUntertitel(reiheTitel))
-    const werke = kennt ? [] : (werkTafeln.get(reiheId)!.get(folge) ?? []).filter((id) => id !== s.titleId)
+    /* Steht die Sendung schon beim Werk, bleibt sie dort (gleiche Kennung); zwei Werke mit dem Untertitel: nicht geraten. */
+    const werke = kennt ? [] : (werkTafeln.get(reiheId)!.get(folge) ?? [])
     if (werke.length === 1) return { ...s, titleId: werke[0]! }
     if (!eigene.size || kennt) return s
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))

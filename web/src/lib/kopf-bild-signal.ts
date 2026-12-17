@@ -18,8 +18,8 @@ const wartende = new Set<() => void>()
 export function kopfBildFertig(): void {
   if (fertig) return
   fertig = true
+  /* Jeder Wartende nimmt sich selbst aus der Menge (`ende`); danach kommt keiner mehr hinzu. */
   for (const los of wartende) los()
-  wartende.clear()
 }
 
 /** Erfüllt sich, sobald das Kopfbild fertig ist, spätestens nach `frist` ms (ein Panel ohne Kopfbild hält nichts auf). */

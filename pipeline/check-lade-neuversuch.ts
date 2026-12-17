@@ -139,12 +139,13 @@ const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
 kopfBildFertig()
 const gefragt: string[] = []
 const freigabe: Array<() => void> = []
+let titelStatus = 200
 const abrufe = async (a: unknown): Promise<Response> => {
   const name = String(a).includes('franchises') ? 'franchises' : 'titles'
   gefragt.push(name)
   if (name === 'franchises') return new Response('', { status: 404 }) // 404: Ersatz `{}`, die Zusage wird nicht gemerkt — der nächste Fall fragt neu
   await new Promise<void>((f) => freigabe.push(f))
-  return new Response('[]', { status: 200 })
+  return titelStatus === 200 ? new Response('[]', { status: 200 }) : new Response('', { status: titelStatus })
 }
 globalThis.fetch = abrufe as typeof fetch
 const leer: Dataset = { titleById: new Map() } as unknown as Dataset
@@ -152,6 +153,18 @@ pruefe('zusageVon: unbekannter Schlüssel löst keinen Abruf aus', zusageVon('al
 /* Fall B (Kalender, `titles.json` nie angefordert): sofort, ohne die große Datei auszulösen. */
 await loadFranchisesNachTiteln()
 pruefe('Franchises ohne angeforderte titles.json: sofort geladen, titles.json nicht angefordert', gefragt.join() === 'franchises', gefragt)
+/* Fall C (`titles.json` unterwegs, dann 404): die Reihe wartet und kommt trotzdem; die gescheiterte Zusage fällt aus dem Speicher (Fall A fragt neu). */
+titelStatus = 404
+gefragt.length = 0
+const gescheitert = loadAllTitles(leer).then(() => 'geladen', () => 'gescheitert')
+const reiheTrotzdem = loadFranchisesNachTiteln()
+await new Promise((f) => setTimeout(f, 20))
+pruefe('Franchises bei laufender, später gescheiterter titles.json: noch nicht angefordert', gefragt.join() === 'titles', gefragt)
+freigabe.splice(0).forEach((f) => f())
+const ausgang = await gescheitert
+await reiheTrotzdem
+pruefe('Franchises nach gescheiterter titles.json: trotzdem angefordert', ausgang === 'gescheitert' && gefragt.join() === 'titles,franchises', [ausgang, gefragt])
+titelStatus = 200
 /* Fall A (Datenbank, `titles.json` unterwegs): die Reihe wartet, bis sie ankommt. */
 gefragt.length = 0
 const titel = loadAllTitles(leer)

@@ -528,7 +528,7 @@
         "datei": "shared/titles.ts",
         "suche": "(Staffel|Season)",
         "ersetze": "(Staffel)",
-        "zeile": 600
+        "zeile": 601
       }
     ],
     "tests": [
@@ -542,7 +542,7 @@
         "datei": "shared/titles.ts",
         "suche": "1\\)?\\s*$",
         "ersetze": "1\\s*$",
-        "zeile": 600
+        "zeile": 601
       }
     ],
     "tests": [
@@ -556,7 +556,7 @@
         "datei": "shared/titles.ts",
         "suche": "\\(?(Staffel",
         "ersetze": "(Staffel",
-        "zeile": 600
+        "zeile": 601
       }
     ],
     "tests": [
@@ -570,7 +570,7 @@
         "datei": "shared/titles.ts",
         "suche": "(?:[–—-]\\s*)?",
         "ersetze": "(?:[–—]\\s*)?",
-        "zeile": 600
+        "zeile": 601
       }
     ],
     "tests": [
@@ -584,7 +584,7 @@
         "datei": "shared/titles.ts",
         "suche": "1\\)?\\s*$",
         "ersetze": "1\\)?\\s*",
-        "zeile": 600
+        "zeile": 601
       }
     ],
     "tests": [
@@ -598,7 +598,7 @@
         "datei": "shared/titles.ts",
         "suche": "Season)\\s*1",
         "ersetze": "Season)\\s*2",
-        "zeile": 600
+        "zeile": 601
       }
     ],
     "tests": [

@@ -14,6 +14,9 @@ assert.equal(zustandAus(500, HALT), null, 'nur 200 zählt als Halt, auch wenn de
 const z = zustandAus(200, HALT)
 assert.deepEqual(z, { halt: true, sha: 'a757cd626', zeit: '2026-12-10T12:02:05Z', grund: 'Zug-Halt: fremder Commit 0c6397ccb im Zug: PR #6443: Kette offen' })
 assert.ok(text(z).startsWith('[ALARM Zug steht seit 2026-12-10T12:02:05Z (origin/zug-halt a757cd626): Zug-Halt: fremder Commit'), text(z))
+// Daniel 17.12.2026: Technisches löst der Dirigent selbst; die Meldung darf den Halt nie an Daniel verweisen.
+assert.match(text(z), /selbst lösen/, 'Meldung nennt den eigenen Weg')
+assert.doesNotMatch(text(z), /Daniels „E/, 'Meldung verlangt keine Freigabe von Daniel')
 assert.equal(text({ halt: false }), '', 'fährt der Zug, bleibt es still')
 assert.equal(text(null), '', 'ohne Stand still')
 

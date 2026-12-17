@@ -4987,3 +4987,11 @@ Der Parser `pipeline/lib/wikipedia-sprecher.ts` liest zusätzlich (Fixtures `sev
 - **Kopf „Synchronsprecher“** (auch `Synchronstimme`) zählt als deutsche Spalte, wenn die Tabelle eine japanische Spalte („Jap…“, „Seiyū“) führt oder im Abschnitt „Synchron…“ steht; „Japanische Synchronsprecher“ nie.
 - **Zwei deutsche Spalten ohne Unterkopf:** die Klammer der Überschrift („Deutscher Sprecher (1. Synchro, 2008/2018)“) wird `zusatz`, aber nur, wenn die Klammern die Spalten unterscheiden; ein Unterkopf geht vor, eine Zelle über beide Spalten (Conan) bleibt ohne Zusatz.
 - **rowspan in Datenzeilen** wird in die Folgezeilen übertragen (Strike Witches, Bullet/Bullet, Girls und Panzer u. a.); ist eine Datenzeile danach breiter als der Kopf, wird die Tabelle verworfen (`verworfeneTabellen`), der Sammler nennt die Seite (`tabellenVerworfen`, Warnung im Lauf) statt falsche Sprecher zu schreiben.
+
+## Mangel `folgentitel` (auto:tmdb): 269 offen, kein fehlender Abruf (17.12.2026)
+
+Messung: `node tools/maengel.mjs` (269 offen, 7 Ausnahme), dazu `data/tmdb-titles.json`, `data/tmdb-folgen.json`, `data/tmdb-folgen-404.json`. `npx tsx pipeline/fetch-tmdb-folgen.ts --nur-luecke --limit 60` mit gesetztem Schlüssel wählte 0 Titel; es gab nichts nachzuholen.
+- **88** ohne TMDB-Kennung, **1** Film: der Weg `auto:tmdb` hat keinen Zugriff.
+- **171** mit Eintrag in `tmdb-folgen.json`: bei **120** führt TMDB keinen deutschen Titel (nur „Folge N“ oder gleich dem englischen). Bei **51** gibt es einige; die Sperre im Bau ist Absicht: Bobobo-bo Bo-bobo (1050) hat bei TMDB 76 Folgen, aber Staffel 1 mit Datum 2005 gegen `jpYear` 2003, und TMDBs Folge 1 heißt anders als unser aniSearch-Titel (`tmdbFolgentitel`, `folgentitel-tmdb.ts`); Reporter Blues (10003873) hat bei TMDB 52 Folgen gegen unsere 26. Eine Lockerung würde Titel anderer Zählung oder Fassung übernehmen.
+- **9** ohne Eintrag: 8 OVA/Special, die der Sammler nicht holt (`tmdbFolgenNutzbar`; der Lauf wählte 0), eines mit 404-Vermerk (Bleach Kashin-tan, 185874).
+Kein Code-Fehler gefunden, keine Daten geändert. Der Mangel sinkt nur, wenn TMDB deutsche Titel nachträgt.

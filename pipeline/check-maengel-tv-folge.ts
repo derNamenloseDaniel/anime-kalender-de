@@ -265,4 +265,34 @@ pruefe('Versatz: Messung: ein Titel, den keine Liste kennt, bleibt Mangel', tite
 const doppelt = { ...pvFuehrend, [PV]: { ...pvFuehrend[PV]!, folgen: [...pvFuehrend[PV]!.folgen, { nr: 505, dt: SENDER_TITEL }, { nr: 1008, dt: SENDER_TITEL }] } }
 pruefe('Versatz: Titel zweimal in der führenden Liste (505 und 1008): die aniSearch-Nummer entscheidet (1008)', pvNummer(mitAnisearchErsatz(doppelt, pvAni), SENDER_TITEL) === 1008)
 
+// Einzelwerk der Reihe (17.12.2026, N-446): „Kampf der Gigantchen“ unter „Yuna & Stitch“ (5027, Disney Channel 15.11.2026) ist das Special 8963
+// „Yuna & Stitch: Kampf der Gigantchen“ (SPECIAL, 1 Folge). Der Folgentitel ist der Untertitel genau eines Werks mit einer Folge in derselben Reihe.
+const [YM, YA, YB, YC, YO, YT, YF] = [900061, 900062, 900063, 900064, 900065, 900066, 900067]
+const werk = (id: number, format: string, episodes: number, titleDe: string, franchiseId = YM, titleEn?: string) => [id, { id, franchiseId, format, episodes, titleDe, titleEn }] as unknown as [number, Title]
+const werke = new Map([
+  werk(YM, 'TV', 25, 'Insel und Alien'),
+  werk(YA, 'SPECIAL', 1, 'Insel und Alien: Die Flut am Riff'),
+  werk(YB, 'SPECIAL', 1, 'Insel und Alien: Kampf der Riesenkrabben'),
+  werk(YC, 'MOVIE', 1, 'Insel und Alien – Der Film', YM, 'Island Alien: Der lange Weg nach Hause'),
+  werk(YO, 'OVA', 2, 'Insel und Alien: Der doppelte Ausflug'),
+  werk(YT, 'TV_SHORT', 1, 'Insel und Alien: Das kurze Abenteuer'),
+  werk(YF, 'SPECIAL', 1, 'Andere Reihe: Der Sturm im Wasserglas', YF),
+])
+const werkListen: WikiListen = { [YM]: { seite: 'aniSearch', url: 'u', folgen: [{ nr: 1, dt: 'Der erste Tag am Strand' }, { nr: 2, dt: 'Die Flut am Riff' }] } }
+const werkZiel = (folge: string, titel = werke) => sendungNeuZuordnen([{ ...programm(folge), titleId: YM }], titel, werkListen)[0]!.titleId
+pruefe('Einzelwerk: Untertitel des Specials in der Mitte (drei Einzelwerke) → umgehängt', werkZiel('Kampf der Riesenkrabben') === YB)
+pruefe('Einzelwerk: Untertitel steht nur im englischen Namen des Films → umgehängt', werkZiel('Der lange Weg nach Hause') === YC)
+pruefe('Einzelwerk: die eigene Liste führt den Folgentitel → bleibt (Folge 2, nicht das Special)', werkZiel('Die Flut am Riff') === YM)
+pruefe('Einzelwerk: OVA mit zwei Folgen ist kein Einzelwerk → bleibt', werkZiel('Der doppelte Ausflug') === YM)
+pruefe('Einzelwerk: Serienformat (TV_SHORT) mit einer Folge → bleibt', werkZiel('Das kurze Abenteuer') === YM)
+pruefe('Einzelwerk: Untertitel eines Specials einer anderen Reihe → bleibt', werkZiel('Der Sturm im Wasserglas') === YM)
+pruefe('Einzelwerk: zwei Einzelwerke mit demselben Untertitel → bleibt (nicht geraten)', werkZiel('Kampf der Riesenkrabben', new Map([...werke, werk(900068, 'MOVIE', 1, 'Insel und Alien: Kampf der Riesenkrabben')])) === YM)
+pruefe('Einzelwerk: Folgentitel nur Teil des Untertitels → bleibt', werkZiel('Kampf der Riesen') === YM)
+const werkTermine = releasesAusTvProgramm([{ ...programm('Kampf der Riesenkrabben'), titleId: YM }, { ...programm('Der erste Tag am Strand'), titleId: YM, start: '2026-11-14T17:15:00+01:00', ende: '2026-11-14T17:45:00+01:00' }], werke, [], werkListen)
+pruefe('Einzelwerk: Bau legt den TV-Termin beim Special an, die Folge 1 bleibt bei der Serie', werkTermine.map((r) => r.titleId).sort().join() === [YM, YB].join())
+const werkMessung = (titleId: number, folge: string) => titelMitSichtungOhneFolge(werkTermine, [{ ...programm(folge), titleId: YM }], werkListen, werke).has(titleId)
+pruefe('Einzelwerk: Messung: Serie ohne Mangel, das Special (eine Folge, keine Nummer zu vergeben) auch nicht', !werkMessung(YM, 'Kampf der Riesenkrabben') && !werkMessung(YB, 'Kampf der Riesenkrabben'))
+const ovaTermin = { titleId: YO, platform: 'tv', sender: 'Super RTL', schedule: { firstEpisodeDate: '2026-09-01' } } as unknown as Release
+pruefe('Einzelwerk: Messung: Werk mit zwei Folgen und Sichtung ohne Nummer bleibt Mangel', titelMitSichtungOhneFolge([ovaTermin], [{ ...programm('Ein unbekannter Ausflug'), titleId: YO }], werkListen, werke).has(YO))
+
 process.exit(verletzt ? 1 : 0)

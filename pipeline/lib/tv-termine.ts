@@ -133,6 +133,9 @@ export const istEinzelsendung = (s: { titel: string; folge?: string }): boolean 
 /** Formate einer Serie: eine Einzelsendung ist dort kein Termin einer Folge. Filme, Specials und unbekanntes Format bleiben wie bisher zugeordnet. */
 const SERIEN_FORMATE = new Set(['TV', 'TV_SHORT', 'ONA'])
 
+/** Ein Werk mit genau einer Folge, das kein Serienformat ist (Special, Film, OVA): Es hat keine Folgennummer zu vergeben. */
+export const istEinzelwerk = (t: Pick<Title, 'format' | 'episodes'> | undefined): boolean => t?.episodes === 1 && !SERIEN_FORMATE.has(t.format ?? '')
+
 /** Die Bau-Warnung über verschobene Einzelsendungen: Zahl und Liste (Kennung, Titel, Tag). */
 export const einzelsendungenMeldung = (verschoben: TvSendung[]): string =>
   `${verschoben.length} Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): ${verschoben.map((s) => `${s.titleId} ${s.titel} ${s.start.slice(0, 10)}`).join(', ')}`
@@ -293,6 +296,22 @@ function vorspannGeschwister(s: TvSendung, folge: string, eigen: Title | undefin
   return treffer.length === 1 && (kennt(treffer[0]!.id) || kennt(s.titleId)) ? treffer[0]!.id : undefined
 }
 
+/** Der Name nach dem ersten Doppelpunkt als Kern („Yuna & Stitch: Kampf der Gigantchen“ → „kampf der gigantchen“), ohne Doppelpunkt leer. */
+function untertitelKern(name: string | undefined): string {
+  const i = name?.indexOf(':') ?? -1
+  return i < 0 ? '' : folgenKern(name!.slice(i + 1))
+}
+
+/**
+ * **Einzelwerk der Reihe** (17.12.2026, N-446): tv.de meldete am 15.11.2026 „Kampf der Gigantchen“ als Folge von „Yuna & Stitch“ (5027); das ist das
+ * Special 8963 „Yuna & Stitch: Kampf der Gigantchen“ (SPECIAL, eine Folge, 25 Minuten im 30-Minuten-Platz). Ist der Folgentitel der Untertitel genau
+ * eines Einzelwerks derselben Reihe (`istEinzelwerk`, deutscher, englischer oder Romaji-Name), gehört die Sendung ihm.
+ */
+function einzelwerkGeschwister(folge: string, eigen: number, reihe: Title[]): number | undefined {
+  const treffer = reihe.filter((t) => t.id !== eigen && istEinzelwerk(t) && [t.titleDe, t.titleEn, t.titleRomaji].some((n) => untertitelKern(n) === folge))
+  return treffer.length === 1 ? treffer[0]!.id : undefined
+}
+
 export function sendungNeuZuordnen(
   sendungen: TvSendung[],
   titles: Map<number, Title>,
@@ -313,10 +332,14 @@ export function sendungNeuZuordnen(
     const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
     const t = titles.get(s.titleId)
-    const nachName = vorspannGeschwister(s, folge, t, (reihe.get(t?.franchiseId ?? s.titleId) ?? []).map((id) => titles.get(id)!), kern)
+    const reiheTitel = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).map((id) => titles.get(id)!)
+    const nachName = vorspannGeschwister(s, folge, t, reiheTitel, kern)
     if (nachName !== undefined) return { ...s, titleId: nachName, nummernAus: s.titleId }
     const eigene = kern(s.titleId)
-    if (!eigene.size || eigene.has(folge) || aehnlicherKern(eigene, folge)) return s
+    const kennt = eigene.has(folge) || aehnlicherKern(eigene, folge) !== undefined
+    const werk = kennt ? undefined : einzelwerkGeschwister(folge, s.titleId, reiheTitel)
+    if (werk !== undefined) return { ...s, titleId: werk }
+    if (!eigene.size || kennt) return s
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))
     return geschwister.length === 1 ? { ...s, titleId: geschwister[0]! } : s
   })

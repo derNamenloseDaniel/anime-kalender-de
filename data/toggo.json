@@ -1,15 +1,6 @@
 {
-  "geholtAm": "2026-12-17T01:45:19.009Z",
+  "geholtAm": "2026-12-17T04:11:01.281Z",
   "katalog": [
-    {
-      "id": "VSE123",
-      "uname": "mister-maker-vse123",
-      "titel": "Mister Maker",
-      "figuren": [
-        "mister-maker"
-      ],
-      "frei": true
-    },
     {
       "id": "VSE179",
       "uname": "super-toy-club-vse179",
@@ -1001,11 +992,11 @@
       "frei": true
     },
     {
-      "id": "VSE120",
-      "uname": "familie-fox--die-geheimnishueter",
-      "titel": "Familie Fox - Die Geheimnishüter",
+      "id": "VSE123",
+      "uname": "mister-maker-vse123",
+      "titel": "Mister Maker",
       "figuren": [
-        "familie-fox"
+        "mister-maker"
       ],
       "frei": true
     },
@@ -1026,6 +1017,15 @@
         "die-biene-maja-pty546"
       ],
       "frei": false
+    },
+    {
+      "id": "VSE120",
+      "uname": "familie-fox--die-geheimnishueter",
+      "titel": "Familie Fox - Die Geheimnishüter",
+      "figuren": [
+        "familie-fox"
+      ],
+      "frei": true
     },
     {
       "id": "VSE429",
@@ -1123,6 +1123,24 @@
       "titel": "Rubble & Crew - Kurze Clips",
       "figuren": [
         "rubble--crew-pty561"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE396",
+      "uname": "die-thundermans-vse396",
+      "titel": "Die Thundermans",
+      "figuren": [
+        "die-thundermans-pty625"
+      ],
+      "frei": false
+    },
+    {
+      "id": "VSE451",
+      "uname": "die-thundermans-undercover-vse451",
+      "titel": "Die Thundermans: Undercover",
+      "figuren": [
+        "die-thundermans-pty625"
       ],
       "frei": true
     },
@@ -1267,24 +1285,6 @@
       "titel": "Ninjago - Wettkampf der Elemente",
       "figuren": [
         "ninjago"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE396",
-      "uname": "die-thundermans-vse396",
-      "titel": "Die Thundermans",
-      "figuren": [
-        "die-thundermans-pty625"
-      ],
-      "frei": false
-    },
-    {
-      "id": "VSE451",
-      "uname": "die-thundermans-undercover-vse451",
-      "titel": "Die Thundermans: Undercover",
-      "figuren": [
-        "die-thundermans-pty625"
       ],
       "frei": true
     },
@@ -2198,24 +2198,6 @@
       "frei": false
     },
     {
-      "id": "VSE320",
-      "uname": "grizzy--die-lemminge-vse320",
-      "titel": "Grizzy & die Lemminge",
-      "figuren": [
-        "grizzy--die-lemminge"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE231",
-      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
-      "titel": "Grizzy & die Lemminge - Kurze Clips",
-      "figuren": [
-        "grizzy--die-lemminge"
-      ],
-      "frei": true
-    },
-    {
       "id": "VSE272",
       "uname": "batwheels-vse272",
       "titel": "Batwheels",
@@ -2293,6 +2275,24 @@
       "titel": "Zig & Sharko - Meerjungfrauen frisst man nicht!",
       "figuren": [
         "zig--sharko"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE320",
+      "uname": "grizzy--die-lemminge-vse320",
+      "titel": "Grizzy & die Lemminge",
+      "figuren": [
+        "grizzy--die-lemminge"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE231",
+      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
+      "titel": "Grizzy & die Lemminge - Kurze Clips",
+      "figuren": [
+        "grizzy--die-lemminge"
       ],
       "frei": true
     }

@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-17T00:01:56.647Z",
+  "scrapedAt": "2026-12-17T04:14:54.512Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 45,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 32,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 58,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -84,7 +84,28 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Kaiju No. 8",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "The Irregular at Magic High School",
+          "zusatz": "Staffel 1",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ],
+          "folgen": 26
+        }
+      ],
+      "sammelGelesen": "2026-12-17"
     },
     {
       "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
@@ -744,7 +765,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-17"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
@@ -1003,7 +1024,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-17"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -1088,7 +1109,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-17"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -2293,7 +2314,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-17"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -3172,7 +3193,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-17"
     },
     {
       "articleTitle": "Black-Friday-Deal: Bis zu 59 % Rabatt auf AniMoon-Blu-rays bei Amazon",

@@ -1,6 +1,10 @@
 import { umgezogeneKennungen } from './mal-teilung.ts'
 import { mitAnkuendigung } from './grundlagen.ts'
-import { warn } from '../lib/util.ts'
+import { ROOT, warn } from '../lib/util.ts'
+import { todayIso } from '../../shared/time.ts'
+import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
+import { ankuendigungNimmtTitelWeg } from '../lib/ankuendigung-wegnahme.ts'
+import { ankuendigungenLaden } from '../lib/ankuendigungen.ts'
 import { ladeVorstand } from '../lib/vorstand.ts'
 import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import { type Title } from '../../shared/types.ts'
@@ -17,7 +21,7 @@ import { type Title } from '../../shared/types.ts'
  * Detail-Panel sagt "keine Metadaten". So hat Daniel es am 23.08. entdeckt,
  * nicht der Lauf.
  */
-export function pruefeVerlust(slim: { id: number }[], verschoben: Title[]): void {
+export function pruefeVerlust(slim: { id: number }[], verschoben: Title[], heuteIso: string = todayIso()): void {
   /** Ein einzelner Wegfall ist erklaerbar, mehrere sind ein Symptom. */
   const ERLAUBTER_VERLUST = 1
   let vorher: number[] = []
@@ -29,6 +33,8 @@ export function pruefeVerlust(slim: { id: number }[], verschoben: Title[]): void
   }
   if (vorher.length) {
     const jetzt = new Set(slim.map((t) => t.id))
+    // Eine frische Ankündigung (`angekuendigt`) darf keinen gebauten Titel verschieben, auch nicht hinter den Toggle (N-431, N-451; `lib/ankuendigung-wegnahme.ts`).
+    brichAbBeiWiderspruch(ankuendigungNimmtTitelWeg(vorher, jetzt, verschoben, ankuendigungenLaden(ROOT), heuteIso), 'Titel nimmt eine Ankündigung aus data/ankuendigungen.yaml weg: Eintrag zurücknehmen (node tools/bau-vergleich.mjs zeigt es vor dem Einreichen).')
     /**
      * **Wer hinter den Toggle verschoben wurde, ist kein Verlust** (PR #187, Issue #186).
      *

@@ -292,6 +292,10 @@ pruefe('Einzelwerk: Untertitel eines Specials einer anderen Reihe → bleibt', w
 pruefe('Einzelwerk: zwei Einzelwerke mit demselben Untertitel → bleibt (nicht geraten)', werkZiel('Kampf der Riesenkrabben', new Map([...werke, werk(900068, 'MOVIE', 1, 'Insel und Alien: Kampf der Riesenkrabben')])) === YM)
 pruefe('Einzelwerk: Folgentitel nur Teil des Untertitels → bleibt', werkZiel('Kampf der Riesen') === YM)
 pruefe('Einzelwerk: Name ohne Doppelpunkt hat keinen Untertitel → bleibt', werkZiel('Insel und Alien – Der Film') === YM)
+const kurzeListe: WikiListen = { [YM]: { ...werkListen[YM]!, folgen: [...werkListen[YM]!.folgen, { nr: 3, dt: 'Am Strand' }] } }
+const mitKurzem = new Map([...werke, werk(900070, 'SPECIAL', 1, 'Insel und Alien: Am Strand')])
+pruefe('Einzelwerk: kurzer Folgentitel (Kern 9) wörtlich in der eigenen Liste → bleibt, auch wenn ein Special so heißt', sendungNeuZuordnen([{ ...programm('Am Strand'), titleId: YM }], mitKurzem, kurzeListe)[0]!.titleId === YM)
+pruefe('Einzelwerk: derselbe kurze Folgentitel ohne Eintrag in der eigenen Liste → zum Special', werkZiel('Am Strand', mitKurzem) === 900070)
 const mitVariante = new Map([...werke, werk(900069, 'SPECIAL', 1, 'Insel und Alien: Die Flut am Rif')])
 pruefe('Einzelwerk: eigene Liste führt eine Schreibvariante (ein Zeichen daneben) → bleibt, auch wenn ein Special den Untertitel wörtlich trägt', werkZiel('Die Flut am Rif', mitVariante) === YM)
 pruefe('Einzelwerk: Sendung steht schon beim Special, ein zweites Werk trägt denselben Untertitel → bleibt beim Special', sendungNeuZuordnen([{ ...programm('Kampf der Riesenkrabben'), titleId: YB }], new Map([...werke, werk(900068, 'MOVIE', 1, 'Insel und Alien: Kampf der Riesenkrabben')]), werkListen)[0]!.titleId === YB)

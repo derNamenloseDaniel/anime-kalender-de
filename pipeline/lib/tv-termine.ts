@@ -298,8 +298,7 @@ function vorspannGeschwister(s: TvSendung, folge: string, eigen: Title | undefin
 
 /** Der Name nach dem ersten Doppelpunkt als Kern („Yuna & Stitch: Kampf der Gigantchen“ → „kampf der gigantchen“), ohne Doppelpunkt leer. */
 function untertitelKern(name: string | undefined): string {
-  const i = name?.indexOf(':') ?? -1
-  return i < 0 ? '' : folgenKern(name!.slice(i + 1))
+  return folgenKern(name?.split(':').slice(1).join(':'))
 }
 
 /**
@@ -333,6 +332,7 @@ export function sendungNeuZuordnen(
     reihe.set(f, [...(reihe.get(f) ?? []), t.id])
   }
   const werkTafeln = new Map<number, Map<string, number[]>>()
+  const werkTafel = (id: number, reiheTitel: Title[]) => werkTafeln.get(id) ?? werkTafeln.set(id, einzelwerkeJeUntertitel(reiheTitel)).get(id)!
   return sendungen.map((s) => {
     const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
@@ -343,9 +343,8 @@ export function sendungNeuZuordnen(
     if (nachName !== undefined) return { ...s, titleId: nachName, nummernAus: s.titleId }
     const eigene = kern(s.titleId)
     const kennt = eigene.has(folge) || aehnlicherKern(eigene, folge) !== undefined
-    if (!kennt && !werkTafeln.has(reiheId)) werkTafeln.set(reiheId, einzelwerkeJeUntertitel(reiheTitel))
     /* Steht die Sendung schon beim Werk, bleibt sie dort (gleiche Kennung); zwei Werke mit dem Untertitel: nicht geraten. */
-    const werke = kennt ? [] : (werkTafeln.get(reiheId)!.get(folge) ?? [])
+    const werke = kennt ? [] : (werkTafel(reiheId, reiheTitel).get(folge) ?? [])
     if (werke.length === 1) return { ...s, titleId: werke[0]! }
     if (!eigene.size || kennt) return s
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))

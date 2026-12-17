@@ -1,6 +1,7 @@
 import { log, readJson } from '../lib/util.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import type { Fsk, Title } from '../../shared/types.ts'
+import type { JwDateiEintrag, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
 export const FSK_STUFEN: readonly number[] = [0, 6, 12, 16, 18]
 
@@ -31,7 +32,7 @@ export function fskQuelleFehler(titles: Iterable<Title>, tmdbFsk: (id: number) =
   return fehler
 }
 
-export type JwBefund = { ohneTreffer?: boolean; altersangabe?: string | null }
+export type JwBefund = JwDateiTeil<JwDateiEintrag, never, 'ohneTreffer' | 'altersangabe'>
 
 /**
  * Wohin jeder Titel ohne Freigabe (`offen`) geht: genau ein Zähler je Titel (`gesetzt` + die fünf Verwerfungen = `offen`);

@@ -67,4 +67,4 @@ wie `public/data` (`tools/bestand-sperre.cjs`); offen.
 3. Deploy: `pruefen` als Matrix mit 3 Teilen (Tests `--teil k/3`, Erweiterung nur in Teil 3), `zusicherungen` mit 4 Teilen (`check:logic --teil k/4`),
    `node_modules` aus dem Cache statt `npm ci`. Erwartet je Teil ≈ 3–4 min, Zeit bis live ≈ 4,5 min (Schätzung aus den Schrittzeiten, gemessen erst nach dem Merge).
 
-Messung nachher: im PR (Kommentar) und hier nachgetragen, sobald Läufe da sind.
+Messung nachher: Kommentare an PR 7138 (Ketten-Läufe des PR); Deploy erst nach dem Merge messbar. Erster Lauf: `check:tests-2` 271 s, `check:tests-1` 196 s, `check:logic-2` 182 s, `check:logic-1` 174 s, Checkout `Kette – Umfang` 3 s.

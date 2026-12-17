@@ -5001,6 +5001,17 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * Meldung geht dann mit der Adresse der Seite raus und ohne unsere Kennung;
    * zuordnen lässt sie sich später über den Titel.
    */
+  /*
+    **Ohne Lauf ruht die Kette im verdeckten Tab** (17.12.2026, Takt-Wache): Ohne Lauf räumt `primeKoordinieren` nur Frames
+    weg, die es dann nicht gibt. Im Frame läuft sie immer (Frames gibt es nur während eines Laufs, er entfernt sie am Ende).
+    Ein Lauf beginnt nur per Klick im sichtbaren Tab; wird der Tab wieder sichtbar, geht die Kette sofort weiter. Steht vor
+    dem ersten Start: Die Startseite stellt den Takt, bevor das Skript auf eine Kennung wartet (`amazon-durchgang-takt.test.cjs`).
+  */
+  let primeSchlaeft = false
+  const primeRuht = () => !IM_FRAME && document.hidden && !primeLaufLesen()
+  /* Angemeldet wie der Start darunter: auf oberster Ebene, mit der hochgezogenen Funktion (`tools/amazon-tdz-pruefen.cjs`). */
+  document.addEventListener?.('visibilitychange', primeAufwachen)
+
   /* Startseite: nie eine Kennung, also Hörer und Takt vor dem Warten. Im Frame erst am Ende (`frameSchritt()` braucht `knopf`, `gesehen`). */
   window.addEventListener('message', primeHoerer)
   if (!IM_FRAME) setTimeout(primeTakt, 500)
@@ -6802,7 +6813,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
-  setInterval(adresseNeuPruefen, 150) // takt-ok: steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35): adresseNeuPruefen 0,07 ms/s bei 6,7 Aufrufen/s
+  /*
+    150 ms, steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich). Ruht im verdeckten Tab, außer im Frame oder
+    während eines Laufs (`primeLaufLesen`): dort wechselt die Seite auch verdeckt. Beim Zurückkehren prüft er sofort.
+  */
+  globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) })
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
     das Ereignis nicht gibt, trägt der Vergleich oben allein; deshalb steht der
@@ -7740,6 +7755,13 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026) - und finally: Warf ein Takt einmal,
     gab es keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
   */
+  /** Tab wieder sichtbar: eine ruhende Kette läuft sofort weiter. Ruht nur außerhalb des Frames, `frameSchritt` läuft hier nie früh. */
+  function primeAufwachen() {
+    if (!primeSchlaeft || primeRuht()) return
+    primeSchlaeft = false
+    primeTakt()
+  }
+
   function primeTakt() {
     try {
       if (IM_FRAME) frameSchritt()
@@ -7748,7 +7770,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
     } finally {
-      setTimeout(primeTakt, 500) // takt-ok: ohne Lauf liest primeKoordinieren nur den Tab-Speicher (primeTakt 0,02 + primeKoordinieren 0,03 + primeLaufLesen 0,01 ms/s, gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35)); mit Lauf endet er spätestens nach PRIME_LAUF_HOECHSTENS_MS (2 h)
+      if (primeRuht()) primeSchlaeft = true
+      else setTimeout(primeTakt, 500)
     }
   }
   if (IM_FRAME) setTimeout(primeTakt, 500)

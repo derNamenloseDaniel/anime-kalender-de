@@ -47,8 +47,8 @@ function element() {
 }
 
 /** Lädt `amazon.js` einmal und liefert Zeitgeber, Warnungen und die gelesenen Speicherschlüssel. */
-function lade({ imFrame, pfad, search = '', suche = {}, karten = [] }) {
-  const w = { zeitgeber: [], warnungen: [], gelesen: [], absturz: null, gepostet: [], uhr: 1_000_000 }
+function lade({ imFrame, pfad, search = '', suche = {}, karten = [], verdeckt = false, lauf = null }) {
+  const w = { zeitgeber: [], warnungen: [], gelesen: [], absturz: null, gepostet: [], uhr: 1_000_000, sicht: [], lauf }
   const fenster = { addEventListener() {}, location: { pathname: pfad, search }, name: imFrame ? 'ak-durchgang' : '' }
   fenster.top = imFrame ? {} : fenster
   fenster.parent = { postMessage: (d) => w.gepostet.push(d) }
@@ -60,7 +60,7 @@ function lade({ imFrame, pfad, search = '', suche = {}, karten = [] }) {
     URL,
     location: { pathname: pfad, search, origin: 'https://www.amazon.de', href: 'https://www.amazon.de' + pfad },
     sessionStorage: {
-      getItem: (k) => { w.gelesen.push(k); return null },
+      getItem: (k) => { w.gelesen.push(k); return k === PRIME_LAUF && w.lauf ? JSON.stringify(w.lauf) : null },
       setItem() {},
       removeItem() {},
     },
@@ -73,7 +73,8 @@ function lade({ imFrame, pfad, search = '', suche = {}, karten = [] }) {
       createTextNode: (text) => ({ textContent: text }),
       querySelector: () => null,
       querySelectorAll: (sel) => (sel === 'article[data-testid="card"]' ? karten : []),
-      addEventListener() {},
+      addEventListener: (art, f) => art === 'visibilitychange' && w.sicht.push(f),
+      hidden: verdeckt,
     },
     chrome: { runtime: { id: 'test' }, storage: { local: { get: () => ({ amazonErledigt: {}, amazonSuche: {} }), set: () => Promise.resolve() } } },
     window: fenster,
@@ -99,8 +100,12 @@ function lade({ imFrame, pfad, search = '', suche = {}, karten = [] }) {
   sandkasten.decodeURIComponent = decodeURIComponent
   sandkasten.globalThis = sandkasten
   fenster.document = sandkasten.document
-  const lauf = vm.runInNewContext(quelle, sandkasten, { filename: 'amazon.js' })
-  lauf.catch((e) => { w.absturz = e })
+  w.verdecken = (v) => {
+    sandkasten.document.hidden = v
+    for (const f of w.sicht) f()
+  }
+  const skript = vm.runInNewContext(quelle, sandkasten, { filename: 'amazon.js' })
+  skript.catch((e) => { w.absturz = e })
   return { w }
 }
 
@@ -132,6 +137,35 @@ async function haupt() {
     pruefe('Startseite: der Takt läuft immer weiter', gelaufen === 6, gelaufen)
     pruefe('Startseite: er sucht den Durchgangs-Auftrag', w.gelesen.includes(PRIME_LAUF), [...new Set(w.gelesen)])
     pruefe('Startseite: der Takt wirft nicht', !w.warnungen.some((x) => /Takt wirft/.test(x)), w.warnungen)
+  }
+
+  /*
+    **Verdeckter Tab (17.12.2026, Takt-Wache):** Ohne Lauf ruht die Kette nach dem nächsten Takt (0 Takte je Minute statt 120);
+    wird der Tab sichtbar, läuft sofort ein Takt und die Kette geht weiter. Mit Lauf läuft sie verdeckt weiter, im Frame immer.
+  */
+  {
+    const { w } = lade({ imFrame: false, pfad: '/' })
+    await new Promise((r) => setImmediate(r))
+    pruefe('verdeckt: sichtbar 120 Takte je Minute (500 ms)', taktDrehen(w, 120) === 120)
+    w.verdecken(true)
+    const verdeckt = taktDrehen(w, 120)
+    pruefe('verdeckt ohne Lauf: ein letzter Takt, dann keiner mehr (vorher 120/min)', verdeckt === 1, verdeckt)
+    w.verdecken(false)
+    pruefe('zurück: die Kette ist wieder angemeldet', w.zeitgeber.some((z) => z.fn.name === 'primeTakt' && z.ms === 500), w.zeitgeber.map((z) => z.fn.name))
+    pruefe('zurück: wieder 120 Takte je Minute', taktDrehen(w, 120) === 120)
+    w.verdecken(false)
+    pruefe('sichtbar ohne Pause: keine zweite Kette', w.zeitgeber.filter((z) => z.fn.name === 'primeTakt').length === 1, w.zeitgeber.length)
+  }
+  {
+    const { w } = lade({ imFrame: false, pfad: '/', lauf: { seit: 1_000_000, titel: null, plan: [], laufend: [], fertig: [] } })
+    await new Promise((r) => setImmediate(r))
+    w.verdecken(true)
+    pruefe('verdeckt mit Lauf: die Kette läuft weiter', taktDrehen(w, 120) === 120)
+  }
+  {
+    const { w } = lade({ imFrame: true, pfad: '/gp/video/detail/B07VP6VPVR', verdeckt: true })
+    await new Promise((r) => setImmediate(r))
+    pruefe('verdeckt im Frame: die Kette läuft weiter', taktDrehen(w, 20) === 20)
   }
 
   /* Frame ohne Kennung: nichts darf werfen — der Takt ist hier noch gar nicht angemeldet (sein Zustand fehlt noch). */

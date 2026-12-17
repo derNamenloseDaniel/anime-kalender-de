@@ -999,5 +999,6 @@
 
   void briefkastenHolen().then(zeigeUebersicht)
   pruefeAdresse()
-  setInterval(pruefeAdresse, 1000) // takt-ok: 1 s, steigt bei unveränderter Adresse sofort aus; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs disney --profil`): pruefeAdresse 0,01 ms/s
+  /* 1 s, steigt bei unveränderter Adresse sofort aus; ruht im verdeckten Tab, außer ein Durchgang läuft (er wechselt die Seiten auch dort). */
+  globalThis.akSichtbarerTakt(pruefeAdresse, 1000, { auchVerdeckt: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()) })
 })()

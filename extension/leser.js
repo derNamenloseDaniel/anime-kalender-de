@@ -982,6 +982,18 @@
   }
 
   /**
+   * Läuft in diesem Tab ein Netflix-Durchgang? Der Merker steht im `sessionStorage` (`LAUF_SCHLUESSEL` in `melder.js`,
+   * `sichtbarer-takt.test.cjs` vergleicht den Namen). Nur ob er da ist, nicht seine Frist: im Zweifel läuft der Takt weiter.
+   */
+  const durchgangAn = () => {
+    try {
+      return Boolean(sessionStorage.getItem('ak-netflix-lauf'))
+    } catch {
+      return false
+    }
+  }
+
+  /**
    * Vier Blicke pro Sekunde statt einem alle anderthalb.
    *
    * Daniel am 22.08.2026: „der text sollte schneller den echten zustand
@@ -991,8 +1003,9 @@
    * zeigte der Knopf den alten Stand.
    *
    * Der Preis ist gering: Gelesen wird die Tonspurliste des Players und eine
-   * Überschrift, kein Netzabruf.
+   * Überschrift, kein Netzabruf. Im verdeckten Tab ruht er (niemand sieht den Knopf), außer ein Durchgang läuft: der braucht
+   * die Meldungen auch dort.
    */
-  setInterval(melden, 250) // takt-ok: 4 Hz, liest Spurenliste und Überschrift, kein Abruf; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs netflix --profil`): melden samt reihenNummer, folgenNummer, netflixSpuren 0,24 ms/s (0,02 %)
+  globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: durchgangAn })
   melden()
 })()

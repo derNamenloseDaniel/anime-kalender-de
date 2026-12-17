@@ -656,7 +656,7 @@ for (const [text, teil, ort] of [
   */
   pruefe(
     'der Takt wird auch nach einem Fehler neu gestellt',
-    /finally \{\s*setTimeout\(primeTakt, 500\)/.test(quelle),
+    /finally \{\s*if \(primeRuht\(\)\) primeSchlaeft = true\s*else setTimeout\(primeTakt, 500\)/.test(quelle),
   )
   pruefe('der Fehler wird sichtbar statt lautlos weiterzulaufen', /Takt wirft/.test(quelle))
 }

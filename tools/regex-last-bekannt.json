@@ -108,15 +108,5 @@
     "datei": "web/src/lib/anbieter-wegname.ts",
     "muster": "\\s+über\\s.*$",
     "grund": "Messung 16.12.2026 (Node, `node tools/regex-last.mjs --dateien <datei>` plus Wegwerfmessung): längster echter Wert in data/ (1,98 Mio. Zeichenketten) 255 Zeichen (Titel), längster Leerraum-Block 7, höchstens 15 „(“ je Zeichenkette; der Ausdruck braucht auf 255 Zeichen Leerraum/Klammern <0,2 ms, auf 1000 Zeichen <2 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück, die in Titeln, Anbieternamen und Zeiträumen nicht vorkommen."
-  },
-  {
-    "datei": "shared/plattform-suche.ts",
-    "muster": "\\s*[–—-]\\s*(Staffel|Season|Vol\\.?|Part|Box)\\s*\\d+.*$",
-    "grund": "Unverändert aus `pipeline/bau/titel-hilfen.ts` verschoben (Umbau 17.12.2026, `searchableName`). Eingabe ist ein Titel (längster in data/ 255 Zeichen). Gemessen 17.12.2026 (Node, Wegwerfskript): Leerraum × 300 = 0,45 ms, × 2 000 = 1,5 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück."
-  },
-  {
-    "datei": "shared/plattform-suche.ts",
-    "muster": "\\s*\\((\\d{4}|Remaster|2K-Remaster)\\)\\s*$",
-    "grund": "Unverändert aus `pipeline/bau/titel-hilfen.ts` verschoben (Umbau 17.12.2026, `searchableName`). Eingabe ist ein Titel (längster in data/ 255 Zeichen). Gemessen 17.12.2026 (Node, Wegwerfskript): Leerraum × 300 = 0,43 ms, × 2 000 = 1,5 ms; quadratisch erst ab Zehntausenden gleicher Zeichen am Stück."
   }
 ]

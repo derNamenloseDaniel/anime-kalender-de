@@ -1,5 +1,3 @@
-import type { PlatformId } from './types.ts'
-
 /** Amazon-Suchlink als Fallback für Kauf-Releases. */
 export function amazonSearchUrl(query: string): string {
   return `https://www.amazon.de/s?k=${encodeURIComponent(`${query} Anime Blu-ray`)}`
@@ -40,64 +38,7 @@ export function primeVideoSearchUrl(query: string): string {
   return `https://www.amazon.de/s?k=${encodeURIComponent(query)}&i=instant-video`
 }
 
-/**
- * Suchadressen der Streamingdienste — der Rettungsanker, wenn AniList keinen
- * Deeplink kennt.
- *
- * Gerade bei Katalogtiteln ist das die Regel: AniList pflegt Anbieter-Links
- * vor allem für neue Simulcasts, ein 2000er-Jahrgang wie „Yu-Gi-Oh!" hat dort
- * keinen. Ohne Fallback stünde die Plattform als toter Text da, obwohl der
- * Titel dort nachweislich läuft. Eine Suche mit dem richtigen Begriff führt in
- * zwei Klicks ans Ziel — und sie kann nicht veralten.
- */
-const PLATFORM_SEARCH: Partial<Record<PlatformId, (q: string) => string>> = {
-  netflix: (q) => `https://www.netflix.com/search?q=${encodeURIComponent(q)}`,
-  disneyplus: (q) => `https://www.disneyplus.com/de-de/search?q=${encodeURIComponent(q)}`,
-  crunchyroll: (q) => `https://www.crunchyroll.com/de/search?q=${encodeURIComponent(q)}`,
-  primevideo: primeVideoSearchUrl,
-  paramountplus: (q) => `https://www.paramountplus.com/de/search/?q=${encodeURIComponent(q)}`,
-  adn: (q) => `https://animationdigitalnetwork.com/de/search?q=${encodeURIComponent(q)}`,
-  wow: (q) => `https://www.wowtv.de/suche?q=${encodeURIComponent(q)}`,
-  joyn: (q) => `https://www.joyn.de/suche?search=${encodeURIComponent(q)}`,
-  rtlplus: (q) => `https://plus.rtl.de/suche?q=${encodeURIComponent(q)}`,
-  youtube: (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
-  aniverse: (q) => `https://www.aniverse.de/?s=${encodeURIComponent(q)}`,
-  disc: amazonSearchUrl,
-}
-
-/**
- * Notfall-Adresse für eine Plattform. `undefined` für `kino` — ein Kinostart
- * hat keine eine Adresse, an die man schicken könnte, und eine erfundene wäre
- * schlechter als gar keine.
- */
-export function platformSearchUrl(platform: PlatformId, query: string): string | undefined {
-  return PLATFORM_SEARCH[platform]?.(query)
-}
-
-/**
- * Reduziert einen Anzeigenamen auf den Serientitel.
- *
- * „Yu-Gi-Oh! – Staffel 2" findet bei Disney+ nichts, „Yu-Gi-Oh!" schon: Die
- * Suchfelder der Anbieter sind keine Volltextsuche, jeder Zusatz kostet Treffer.
- * Staffel-, Volume- und Part-Angaben fliegen deshalb raus.
- */
-export function searchableName(name: string | undefined): string | undefined {
-  if (!name) return undefined
-  const trimmed = name
-    .replace(/\s*[–—-]\s*(Staffel|Season|Vol\.?|Part|Box)\s*\d+.*$/i, '')
-    .replace(/\s*\((\d{4}|Remaster|2K-Remaster)\)\s*$/i, '')
-    /*
-      **Ein alternativer Titel in Bindestrichen findet nichts.**
-
-      `Doukyuusei -Classmates-` und `Free! -Dive to the Future-` liefern bei
-      Prime null Treffer, `Doukyuusei` und `Free!` finden die Serie sofort
-      (Daniel, 27.08.2026, beide mit Bild). Die Schreibweise stammt aus der
-      japanischen Titelkonvention und steht bei keinem Anbieter so im Katalog.
-
-      Der Doppelpunkt-Zusatz bleibt: „Horimiya: The Missing Pieces" ist ein
-      eigenes Werk, kein Beiwerk zum Haupttitel.
-    */
-    .replace(/\s-[^-]+-\s*$/, '')
-    .trim()
-  return trimmed || name
-}
+/*
+  Suchadressen der Streamingdienste (`platformSearchUrl`) und `searchableName` sind am 17.12.2026 entfallen: Daniel, „keine
+  suchadresse fallback … dürfen wir auch nirgends benutzen“. Eine Pille ohne Titelseite zeigt „Link folgt“ (`shared/pillen-ziel.ts`).
+*/

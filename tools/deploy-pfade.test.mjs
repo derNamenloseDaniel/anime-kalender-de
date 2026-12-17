@@ -145,7 +145,7 @@ assert.equal(ueberholer({ eigener, laeufe: [lauf(11, 'neu'), lauf(12, 'neuer')],
   const pruefen = deploy.jobs.pruefen.steps
   const ext = pruefen.find((s) => s.run === 'npm run check:extension')
   assert.ok(ext.if.includes("steps.pfade.outputs.extension != '0'"), 'check:extension nur bei berührten Pfaden (fehlende Ausgabe heißt: läuft)')
-  const wf = pruefen.find((s) => s.run === 'npm run check:workflows')
+  const wf = pruefen.find((s) => s.run === 'npm run check:workflows -- --teil ${{ matrix.teil }}/3')
   assert.ok(wf.if.includes("steps.pfade.outputs.workflows != '0'") && wf.if.includes("steps.wbeleg.outputs.gueltig != '1'"), 'check:workflows nur bei berührten Pfaden und ohne Beleg')
   const zus = deploy.jobs.zusicherungen.steps.find((s) => s.name === 'Zusicherungen prüfen')
   assert.ok(zus.run.includes('check:pfade') && zus.run.includes('check:search'), 'die Datenzusicherungen bleiben vor dem Deploy')

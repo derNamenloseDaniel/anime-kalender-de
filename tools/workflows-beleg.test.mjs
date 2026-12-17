@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { ohneKommentare } from './pr-nachrechnen-leser.mjs'
-import { ECHT, JOBS_HOECHSTENS, LAEUFE_HOECHSTENS, ZAEHLT, LETZTER_PRUEFSCHRITT, abdruckAusBaum, gueltigkeit, main, pruefenGruen, sucheBeleg } from './workflows-beleg.mjs'
+import { ECHT, JOBS_HOECHSTENS, LAEUFE_HOECHSTENS, ZAEHLT, LETZTER_PRUEFSCHRITT, TEILE, abdruckAusBaum, gueltigkeit, main, pruefenGruen, sucheBeleg } from './workflows-beleg.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const wegwerf = mkdtempSync(join(tmpdir(), 'workflows-beleg-'))
@@ -197,6 +197,22 @@ const suche = (laeufe, jobsVon, eigeneId = 9999, abdruck = 'abdruck-A') => suche
   ok(!pruefenGruen(pruefen('cancelled', geprueft)), 'Job abgebrochen trotz grünem Schritt: kein Beleg')
   ok(!pruefenGruen(pruefen('skipped', geprueft)), 'Job übersprungen trotz grünem Schritt: kein Beleg')
   ok(!pruefenGruen(pruefen('success', geprueft, 'build')), 'anderer Jobname mit demselben Schritt: kein Beleg')
+  // Matrix (17.12.2026): `pruefen (1)` … `pruefen (TEILE)`; belegt nur, wenn alle Teile da und grün sind.
+  const teil = (k, conclusion = 'success', schritte = geprueft) => ({ name: `pruefen (${k})`, conclusion, steps: schritte })
+  const alleTeile = Array.from({ length: TEILE }, (_, i) => teil(i + 1))
+  ok(pruefenGruen(alleTeile), 'Matrix: alle Teile grün: Beleg')
+  ok(pruefenGruen([{ name: 'build', conclusion: 'failure' }, ...alleTeile]), 'Matrix: fremde Jobs zählen nicht')
+  for (let k = 1; k <= TEILE; k += 1) {
+    ok(!pruefenGruen(alleTeile.map((j, i) => (i === k - 1 ? teil(k, 'failure') : j))), `Matrix: Teil ${k} rot: kein Beleg`)
+    ok(!pruefenGruen(alleTeile.filter((_, i) => i !== k - 1)), `Matrix: Teil ${k} fehlt: kein Beleg`)
+    ok(!pruefenGruen(alleTeile.map((j, i) => (i === k - 1 ? teil(k, 'success', [schritt('Workflow-Prüfung belegt', 'skipped')]) : j))), `Matrix: Teil ${k} ohne Prüfschritt: kein Beleg`)
+  }
+  ok(!pruefenGruen([teil(1)]), 'Matrix: ein einzelner Teil belegt nicht das Ganze')
+  ok(!pruefenGruen([...alleTeile, teil(TEILE)]), 'Matrix: ein Teil doppelt (unklare Antwort): kein Beleg')
+  ok(!pruefenGruen([teil(1), teil(1), teil(2)].slice(0, TEILE)), 'Matrix: doppelter Teil statt aller: kein Beleg')
+  ok(!pruefenGruen([...alleTeile.slice(1), teil(0)]), 'Matrix: Teil 0 zählt nicht')
+  ok(!pruefenGruen([...alleTeile.slice(1), teil(TEILE + 1)]), 'Matrix: Teil über TEILE zählt nicht')
+  ok(!pruefenGruen([...alleTeile, ...pruefen('success', geprueft)]), 'Matrix und Einzeljob gemischt: kein Beleg')
 }
 
 // 3. gueltigkeit mit Kulisse (baum + api), jeder Fehler heißt "nicht gültig".
@@ -267,7 +283,9 @@ const ENV = { GITHUB_REPOSITORY: 'o/r', GITHUB_RUN_ID: '99' }
   gleich(beleg.env, { GH_TOKEN: '${{ github.token }}' }, 'deploy.yml: gh bekommt das Token, sonst nichts')
   ok(beleg['continue-on-error'] === undefined && beleg.if === keinTreffer, 'deploy.yml: Beleg-Schritt läuft ohne Treffer des geprüften Baus (Fehler stecken im Skript)')
   const pruefung = schritte.find((s) => s.name === 'Workflow-Dateien prüfen')
-  gleich(pruefung.run, 'npm run check:workflows', 'deploy.yml: die Prüfung bleibt npm run check:workflows')
+  gleich(pruefung.run, `npm run check:workflows -- --teil \${{ matrix.teil }}/${TEILE}`, 'deploy.yml: die Prüfung bleibt npm run check:workflows, je Matrix-Teil ein Drittel der Tests')
+  gleich(deploy.jobs.pruefen.strategy?.matrix?.teil, Array.from({ length: TEILE }, (_, i) => i + 1), `deploy.yml: Matrix von pruefen hat genau die Teile 1…${TEILE} (TEILE im Beleg)`)
+  gleich(deploy.jobs.pruefen.strategy['fail-fast'], false, 'deploy.yml: ein roter Teil bricht die anderen nicht ab (alle Befunde in einem Lauf)')
   gleich(pruefung.if, "${{ steps.herkunft.outputs.treffer != '1' && steps.wbeleg.outputs.gueltig != '1' && steps.pfade.outputs.workflows != '0' }}", 'deploy.yml: Prüfung nur ohne Treffer, ohne Beleg und bei berührten Pfaden')
   const letzter = schritte.find((s) => s.name === LETZTER_PRUEFSCHRITT)
   gleich(letzter?.if, "${{ steps.herkunft.outputs.treffer != '1' && (steps.wbeleg.outputs.gueltig == '1' || steps.pfade.outputs.workflows != '0') }}", 'deploy.yml: Beleg-Schritt läuft nur, wenn check:workflows lief oder belegt war (Pfad-Auslassung belegt nichts)')

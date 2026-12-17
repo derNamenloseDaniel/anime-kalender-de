@@ -40,6 +40,7 @@ pruefe('Sendung vom 13.11. zählt, auch außerhalb des Bau-Fensters ab gestern',
 pruefe('Sendung ohne Folgentitel: kein Mangel', !messe([tvTermin('Super RTL')], ['']).has(ID))
 pruefe('Termin eines anderen Senders: Sendung gehört nicht dazu', !messe([tvTermin('TOGGO plus')], [UNBEKANNT]).has(ID))
 pruefe('Streaming-Termin zählt nicht', !messe([{ ...tvTermin('Super RTL'), platform: 'netflix' } as Release], [UNBEKANNT]).has(ID))
+pruefe('Sendungen aus dem gebauten Termin zählen nicht, nur der Programmbestand (Sender ohne Sendung im Programm)', !messe([{ ...tvTermin('TOGGO plus'), sendungen: [sendung(UNBEKANNT)] } as Release], [UNBEKANNT]).has(ID))
 
 pruefe('Termine: einer ohne Nummer unter gezählten genügt (outer some)', tvSichtungOhneFolge([termin([sendung('A', 1)]), termin([sendung(UNBEKANNT)])]))
 pruefe('Termine: der ohne Nummer zuerst, gezählter danach', tvSichtungOhneFolge([termin([sendung(UNBEKANNT)]), termin([sendung('A', 1)])]))

@@ -32,8 +32,7 @@ import { vorladeBasis } from './pr-basis.mjs'
 import { vorladeMain } from './ratsche-main.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
-import { dauernZeile } from './pruef-dauern.mjs'
-import { langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
+import { dauernZeile, langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log('Aufruf: node tools/check-logic-alle.mjs [liste] [name] [--alle]\n  liste: Prüfliste (Standard tools/check-logic-liste.txt), name: Anzeigename (Standard check:logic), --alle: auch nach einem Fehler weiterlaufen.')

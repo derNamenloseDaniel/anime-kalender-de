@@ -13,6 +13,8 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+export { dauernZeile } from './tests-teil.mjs'
+
 export const JOBS = ['Kette – Logik 1', 'Kette – Logik 2', 'Kette – Workflows', 'Kette – Workflows 2']
 export const AB = 1
 
@@ -57,11 +59,6 @@ export function tabelle(werte) {
   return { tests: art(werte.tests), logik: art(werte.logik) }
 }
 
-/** Die Zeile für die CI: alle Dauern einer Teilmenge als ein JSON (`check-logic-alle.mjs`), nur gelaufene, auf 0,1 s gerundet. */
-export function dauernZeile(name, namen, sekunden) {
-  const werte = Object.fromEntries(namen.map((n, i) => [n, sekunden[i]]).filter(([, s]) => typeof s === 'number').map(([n, s]) => [n, Math.round(s * 10) / 10]))
-  return `${name} Dauern: ${JSON.stringify(werte)}`
-}
 
 function main(anzahl) {
   const repo = process.env.GH_REPO ?? 'derNamenloseDaniel/anime-kalender-de'

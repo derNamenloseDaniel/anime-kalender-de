@@ -62,6 +62,12 @@ export function langsteZuerst(namen, dauer) {
     .map((e) => e.i)
 }
 
+/** Die Zeile für die CI: alle Dauern einer Teilmenge als ein JSON (`check-logic-alle.mjs`; gelesen von `tools/pruef-dauern.mjs`), nur gelaufene, auf 0,1 s gerundet. */
+export function dauernZeile(name, namen, sekunden) {
+  const werte = Object.fromEntries(namen.map((n, i) => [n, sekunden[i]]).filter(([, s]) => typeof s === 'number').map(([n, s]) => [n, Math.round(s * 10) / 10]))
+  return `${name} Dauern: ${JSON.stringify(werte)}`
+}
+
 /** Messdauern einer Art (`tests` oder `logik`) aus `tools/pruef-dauern.json`; fehlt die Datei oder ist sie kaputt, null (dann gilt die alte Teilung). */
 export function leseDauern(wurzel, art) {
   const datei = join(wurzel, 'tools', 'pruef-dauern.json')

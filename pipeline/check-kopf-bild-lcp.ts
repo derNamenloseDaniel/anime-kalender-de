@@ -72,14 +72,15 @@ pruefe('Kern noch nicht da: sofort', kopfBildZuerst(route(21), undefined) === fa
 
 /*
  * Ab hier: Attrappe für fetch und Uhr. Reihenfolge der Fälle ist Absicht — das Zeichen gilt einmal je Seitenaufruf. Die Antwort 404 lässt
- * `gemerkt` die Zusage fallen (`lade-neuversuch.ts`), so fragt der nächste Fall dieselbe Datei neu an.
+ * `gemerkt` die Zusage fallen (`lade-neuversuch.ts`), so fragt der nächste Fall dieselbe Datei neu an; `antworten` liefert echte Inhalte.
  */
 const gefragt: string[] = []
+let antworten: Record<string, unknown> = {}
 const echtFetch = globalThis.fetch
 globalThis.fetch = (async (a: unknown) => {
   const name = /data\/([\w-]+)\.json/.exec(String(a))?.[1] ?? String(a)
   gefragt.push(name)
-  return new Response('', { status: 404 })
+  return name in antworten ? new Response(JSON.stringify(antworten[name]), { status: 200 }) : new Response('', { status: 404 })
 }) as typeof fetch
 const uhr = attrappeUhr()
 const g = globalThis as unknown as Record<string, unknown>
@@ -97,8 +98,9 @@ const dom = installiereMiniDom(fenster, () => ({}))
 const { createRoot } = await import('react-dom/client')
 /* `app-ansicht.ts` zieht `pwa.ts` nach, das beim Laden `window` liest: erst nach dem Mini-DOM. */
 const { useNachladeTitel } = await import('../web/src/lib/app-ansicht.ts')
+let geladen: ReturnType<typeof useNachladeTitel> | undefined
 function Nachladen({ r }: { r: AppRoute }) {
-  useNachladeTitel(voll, voll, r, false)
+  geladen = useNachladeTitel(voll, voll, r, false)
   return null
 }
 const nachladen = async (r: AppRoute) => {
@@ -117,13 +119,18 @@ const fremd = await nachladen(route(22))
 pruefe('Panel mit Titel außerhalb des Kerns: sofort (das Panel braucht die Dateien selbst)', [...gefragt].sort().join() === 'cartoons,synonyme,titles', gefragt)
 await act(async () => fremd.unmount())
 gefragt.length = 0
+antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }] }
 const mitPanel = await nachladen(route(21))
 pruefe('Panel offen: titles.json, synonyme.json, cartoons.json warten auf das Kopfbild', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
-await schiebe(KOPF_BILD_FRIST_MS - 1)
-pruefe(`Panel offen, ${KOPF_BILD_FRIST_MS - 1} ms ohne Kopfbild: noch nichts angefordert`, gefragt.length === 0, gefragt)
+/* Frist als Zahl aus der Absicht (3 s), nicht aus dem Prüfling. */
+pruefe('Frist ist 3000 ms', KOPF_BILD_FRIST_MS === 3000, KOPF_BILD_FRIST_MS)
+await schiebe(2999)
+pruefe('Panel offen, 2999 ms ohne Kopfbild: noch nichts angefordert', gefragt.length === 0, gefragt)
 await schiebe(1)
-pruefe(`Panel offen, Frist ${KOPF_BILD_FRIST_MS} ms erreicht: alle drei angefordert, kein Zeitgeber übrig`, [...gefragt].sort().join() === 'cartoons,synonyme,titles' && uhr.offen() === 0, [gefragt, uhr.offen()])
+pruefe('Panel offen, Frist 3000 ms erreicht: alle drei angefordert, kein Zeitgeber übrig', [...gefragt].sort().join() === 'cartoons,synonyme,titles' && uhr.offen() === 0, [gefragt, uhr.offen()])
+pruefe('Panel offen, nach der Frist: Liste und Cartoons kommen im Zustand an', geladen?.allTitles?.map((t) => t.id).join() === '900001' && geladen.cartoons?.map((t) => t.id).join() === '900002', [geladen?.allTitles, geladen?.cartoons])
 await act(async () => mitPanel.unmount())
+antworten = {}
 
 gefragt.length = 0
 const reihe = loadFranchisesNachTiteln()

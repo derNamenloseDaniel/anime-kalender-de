@@ -111,6 +111,26 @@ const roh = "a // b\n'c', /d'/, `x${y}z` /* q */ e / f"
 const m = maskiere(roh)
 assert.equal(m.ohne, "a     \n'c', /d'/, `x${y}z`         e / f")
 assert.equal(m.code, "a     \n' ', /  /, ` ${y} `         e / f")
+// Escapes in Zeichenketten und Regex, Block über Zeilen, Klasse mit / und ', verschachtelte {} und Regex in ${…}, Division.
+const roh2 = [
+  String.raw`x = 'it\'s' + "a\"b"`,
+  '/* block',
+  '   über */ y',
+  String.raw`r = /a\/'/.test(s) || /[/']/.test(s)`,
+  "t = `p${ {a: 1}.a }q${/'/.source}r`",
+  'z = a / b / c',
+].join('\n')
+const m2 = maskiere(roh2)
+assert.deepEqual(m2.code.split('\n'), [
+  `x = '     ' + "    "`,
+  '        ',
+  '           y',
+  'r = /    /.test(s) || /    /.test(s)',
+  't = ` ${ {a: 1}.a } ${/ /.source} `',
+  'z = a / b / c',
+])
+assert.deepEqual(m2.ohne.split('\n'), [roh2.split('\n')[0], '        ', '           y', ...roh2.split('\n').slice(3)])
+assert.deepEqual(zeilen(["const w = './laeufe-aufraeumen.mjs'; const z = 'Date.now=()=>0'", 'const r = spawnSync(process.execPath, [w], {})']), [2], '; beendet die Bindung: die feste Uhr der Nachbarbindung zählt nicht')
 
 // Leser: nennt bekannte-warnungen.json/.mjs im Code (nicht im Kommentar) oder importiert einen Leser, auch dynamisch, bis zum Fixpunkt.
 const texte = new Map([

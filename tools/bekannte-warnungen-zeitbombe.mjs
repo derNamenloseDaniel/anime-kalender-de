@@ -35,70 +35,66 @@ export function maskiere(text) {
   const stapel = []
   let modus = 'code'
   let letztes = ''
-  const leere = (i, auch) => {
-    if (text[i] === '\n') return
-    code[i] = ' '
-    if (auch) ohne[i] = ' '
+  // Zeilenumbrüche bleiben in beiden Masken (Zeilennummern der Funde); Kommentare leeren beide, Zeichenketten nur `code`.
+  const leereCode = (i) => {
+    if (text[i] !== '\n') code[i] = ' '
+  }
+  const leereBeide = (i) => {
+    leereCode(i)
+    if (text[i] !== '\n') ohne[i] = ' '
   }
   for (let i = 0; i < text.length; i++) {
     const c = text[i]
     if (modus === 'zeile') {
       if (c === '\n') modus = 'code'
-      else leere(i, true)
+      else leereBeide(i)
     } else if (modus === 'block') {
+      leereBeide(i)
       if (c === '*' && text[i + 1] === '/') {
-        leere(i, true)
-        leere(++i, true)
+        leereBeide(++i)
         modus = 'code'
-      } else leere(i, true)
+      }
     } else if (modus === 'code') {
-      if (c === '/' && text[i + 1] === '/') {
-        modus = 'zeile'
-        leere(i, true)
-      } else if (c === '/' && text[i + 1] === '*') {
-        modus = 'block'
-        leere(i, true)
-      } else if (c === '/' && (letztes === '' || VOR_REGEX.includes(letztes))) modus = 'regex'
+      if (c === '/' && text[i + 1] === '/') modus = 'zeile'
+      else if (c === '/' && text[i + 1] === '*') modus = 'block'
+      else if (c === '/' && (letztes === '' || VOR_REGEX.includes(letztes))) modus = 'regex'
       else if (c === "'" || c === '"' || c === '`') modus = c
       else if (c === '{' && stapel.length) stapel[stapel.length - 1]++
       else if (c === '}' && stapel.length && stapel[stapel.length - 1]-- === 0) {
         stapel.pop()
         modus = '`'
       }
+      if (modus === 'zeile' || modus === 'block') leereBeide(i)
       if (!/\s/.test(c)) letztes = c
     } else if (modus === 'regex' || modus === 'klasse') {
-      if (c === '\\') leere(++i, false)
-      else if (modus === 'regex' && c === '[') modus = 'klasse'
+      // Regex-Inhalt wie eine Zeichenkette; `/` in einer Klasse [...] oder nach `\` beendet ihn nicht.
+      if (c === '\\') leereCode(i++)
+      else if (c === '[') modus = 'klasse'
       else if (modus === 'klasse' && c === ']') modus = 'regex'
-      else if (modus === 'regex' && c === '/') {
-        modus = 'code'
-        letztes = ')'
-        continue
-      }
-      if (modus !== 'code') leere(i, false)
-    } else {
-      if (c === '\\') {
-        leere(i, false)
-        leere(++i, false)
-      } else if (c === modus) {
-        modus = 'code'
-        letztes = ')'
-      } else if (modus === '`' && c === '$' && text[i + 1] === '{') {
-        stapel.push(0)
-        modus = 'code'
-        letztes = '{'
-        i++
-      } else leere(i, false)
-    }
+      else if (modus === 'regex' && c === '/') modus = 'code'
+      if (modus !== 'code') leereCode(i)
+    } else if (c === '\\') {
+      leereCode(i)
+      leereCode(++i)
+    } else if (c === modus) modus = 'code'
+    else if (modus === '`' && c === '$' && text[i + 1] === '{') {
+      // ${…}: Code bis zur passenden `}`; `letztes` = `{`, damit ein Regex gleich am Anfang erkannt wird.
+      stapel.push(0)
+      modus = 'code'
+      letztes = '{'
+      i++
+    } else leereCode(i)
   }
   return { ohne: ohne.join(''), code: code.join('') }
 }
 
 const FORTSETZUNG_VOR = '=,([{+?:&|>.'
 const FORTSETZUNG_NACH = '.?:+&|,'
+/** Erstes Zeichen ab `i + schritt` in Richtung `schritt`, das kein Leerraum ist (auch über Zeilen und geleerte Kommentare; am Rand `undefined`). */
 const naechstes = (code, i, schritt) => {
-  for (let j = i + schritt; j >= 0 && j < code.length; j += schritt) if (!/\s/.test(code[j])) return code[j]
-  return ''
+  let j = i + schritt
+  while (/\s/.test(code[j])) j += schritt
+  return code[j]
 }
 
 /** Ende einer Anweisung ab `ab` (Index des ersten Zeichens danach): `;`, schließende Klammer oder Zeilenende auf Tiefe 0 ohne Fortsetzung. */

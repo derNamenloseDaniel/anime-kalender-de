@@ -112,15 +112,15 @@ export function anweisungsEnde(code, ab) {
   return code.length
 }
 
-/** Ende des Aufrufs, dessen `(` bei `auf` steht (Index nach der passenden `)`). */
-const aufrufEnde = (code, auf) => anweisungsEnde(code, auf + 1) + 1
+/** Ende des Aufrufs, dessen `(` bei `auf` steht (Index der passenden `)`). */
+const aufrufEnde = (code, auf) => anweisungsEnde(code, auf + 1)
 
 /** Bindungen `const|let|var NAME =` und `function NAME(` mit Bereich [von, bis). */
 export function bindungen(code) {
   const liste = []
   for (const m of code.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=|\bfunction\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(/g)) {
-    // const: ab dem `=`; function: ab der `(` der Parameter, damit der Rumpf mit dazugehört.
-    liste.push({ name: m[1] ?? m[2], von: m.index, bis: anweisungsEnde(code, m.index + m[0].length - (m[2] ? 1 : 0)) })
+    // Ab dem letzten Zeichen des Treffers: `=` bei const, `(` der Parameter bei function (so gehört der Rumpf mit dazu).
+    liste.push({ name: m[1] ?? m[2], von: m.index, bis: anweisungsEnde(code, m.index + m[0].length - 1) })
   }
   return liste
 }
@@ -134,9 +134,9 @@ const bindungAn = (liste, name, pos) => {
 /** Text von [von, bis) samt Bindungen aller darin genannten Namen (bis Tiefe 4, jede Bindung einmal). */
 export function erweitere({ ohne, code }, liste, von, bis) {
   const besucht = new Set()
-  const teile = []
+  let text = ''
   const schritt = (a, b, tiefe) => {
-    teile.push(ohne.slice(a, b))
+    text += `${ohne.slice(a, b)}\n`
     if (tiefe >= TIEFE) return
     for (const m of code.slice(a, b).matchAll(NAME)) {
       const bindung = bindungAn(liste, m[0], a + m.index)
@@ -146,7 +146,7 @@ export function erweitere({ ohne, code }, liste, von, bis) {
     }
   }
   schritt(von, bis, 0)
-  return teile.join('\n')
+  return text
 }
 
 const zeileVon = (text, index) => text.slice(0, index).split('\n').length
@@ -184,12 +184,12 @@ const istTest = (pfad) => /\.test\.(?:mjs|ts)$|-test\.mjs$|(?:^|\/)check-[^/]*\.
 // Relativer Import: `import … from './x'`, `import './x'` (nur Seiteneffekt) und `import('./x')`.
 const IMPORT_RE = /\bimport\b[^'"`;]*?\bfrom\s*['"]\.{1,2}\/([^'"]+)['"]|\bimport\s*\(?\s*['"]\.{1,2}\/([^'"]+)['"]/g
 
-/** Alle Dateien eines Ordners mit Endung, rekursiv (ohne `node_modules`, `archiv`), Pfade relativ zur Wurzel mit `/`. */
-function dateien(wurzel, ordner, endung, rekursiv) {
+/** Alle Dateien eines Ordners mit Endung, mit `rekursiv` auch in Unterordnern (ohne `node_modules`, `archiv`), Pfade relativ zur Wurzel mit `/`. */
+function dateien(wurzel, ordner, endung, rekursiv = false) {
   const aus = []
   for (const e of readdirSync(join(wurzel, ordner), { withFileTypes: true })) {
     const rel = `${ordner}/${e.name}`
-    if (e.isDirectory() && rekursiv && e.name !== 'node_modules' && e.name !== 'archiv') aus.push(...dateien(wurzel, rel, endung, rekursiv))
+    if (e.isDirectory() && rekursiv && e.name !== 'node_modules' && e.name !== 'archiv') aus.push(...dateien(wurzel, rel, endung, true))
     else if (e.isFile() && e.name.endsWith(endung)) aus.push(rel)
   }
   return aus
@@ -217,7 +217,7 @@ export function leserNamen(texte) {
 
 /** Repo prüfen: Leser bestimmen, dann jeden Test unter `tools/`, `.claude/hooks/` und `pipeline/` nach Funden absuchen. */
 export function pruefeRepo(wurzel) {
-  const pfade = [...dateien(wurzel, 'tools', '.mjs', false), ...dateien(wurzel, 'tools/lib', '.mjs', false), ...dateien(wurzel, 'pipeline', '.ts', true), ...dateien(wurzel, '.claude/hooks', '.mjs', false)]
+  const pfade = [...dateien(wurzel, 'tools', '.mjs'), ...dateien(wurzel, 'tools/lib', '.mjs'), ...dateien(wurzel, 'pipeline', '.ts', true), ...dateien(wurzel, '.claude/hooks', '.mjs')]
   const texte = new Map(pfade.map((p) => [p, readFileSync(join(wurzel, p), 'utf8')]))
   const leser = leserNamen(new Map([...texte].filter(([p]) => !istTest(p))))
   const tests = pfade.filter(istTest)

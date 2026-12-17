@@ -145,6 +145,11 @@ jobs:
       - name: Sammelartikel von Anime2You als Vorschläge lesen
         run: bash tools/schritt.sh --zeit 8m "Sammelartikel (Vorschläge)" -- npm run data:sammelartikel
 
+      # Ein RTL+-Termin ohne Adresse (Anime2You-Automatik) wartet nicht auf den wöchentlichen Katalog (17.12.2026, Heidi): nur die neuesten
+      # 40 Teilkarten der Programm-Sitemap, nur Seiten mit passendem Slug, jede gegen Folgentitel oder Jahr und Laufzeit geprüft. Ohne offenen Titel kein Abruf.
+      - name: RTL+ — gezielte Suche für Termine ohne Adresse
+        run: bash tools/schritt.sh --zeit 5m "RTL+ gezielt" -- npm run data:rtlplus:gezielt
+
       # Der Abruf darüber holt die Meldungen, dieser Schritt macht sie sichtbar: `15-news-vorschau.md` listet jede Ankündigung mit künftigem Termin, die noch nicht im
       # Datensatz steht (bis 07.09.2026 lief `data:report` in keinem Workflow; bei „Kill Blue" lag die Ankündigung vier Tage vor dem Termin ungesehen im Repo).
       - name: Was angekündigt ist und noch fehlt

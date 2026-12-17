@@ -156,6 +156,7 @@
     "data:cr-katalog": "node pipeline/fetch-cr-katalog.mjs",
     "data:rtlplus:katalog": "node pipeline/fetch-rtlplus-katalog.mjs",
     "data:rtlplus:folgen": "tsx pipeline/fetch-rtlplus-folgen.ts",
+    "data:rtlplus:gezielt": "tsx pipeline/fetch-rtlplus-gezielt.ts",
     "data:toggo": "tsx pipeline/fetch-toggo.ts",
     "data:akibapass-sprache": "tsx pipeline/fetch-akibapass-sprache.ts",
     "data:freenet-sprache": "tsx pipeline/fetch-freenet-sprache.ts",

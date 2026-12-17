@@ -8,7 +8,7 @@ import type { Release, Title } from '../shared/types.ts'
 import { titelMitSichtungOhneFolge, tvSichtungOhneFolge } from './lib/maengel-tv-folge.ts'
 import { REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
 import { belegeHandTermine } from './lib/tv-hand-belege.ts'
-import { einzelsendungenBeiSerien, einzelsendungenMelden, einzelsendungenMeldung, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
+import { einzelsendungenBeiSerien, einzelsendungenMelden, einzelsendungenMeldung, istEinzelwerk, releasesAusTvProgramm, sendungenAnhaengen, sendungNeuZuordnen, type WikiListen } from './lib/tv-termine.ts'
 import { ersatzNummerGilt, mitAnisearchErsatz, zaehlVersatz } from './lib/tv-folgen-ersatz.ts'
 
 let verletzt = 0
@@ -278,6 +278,8 @@ const werke = new Map([
   werk(YT, 'TV_SHORT', 1, 'Insel und Alien: Das kurze Abenteuer'),
   werk(YF, 'SPECIAL', 1, 'Andere Reihe: Der Sturm im Wasserglas', YF),
 ])
+pruefe('istEinzelwerk: Special und Film mit einer Folge ja; OVA mit zwei, TV_SHORT mit einer, unbekannte Folgenzahl und fehlender Titel nein',
+  istEinzelwerk(werke.get(YA)) && istEinzelwerk(werke.get(YC)) && !istEinzelwerk(werke.get(YO)) && !istEinzelwerk(werke.get(YT)) && !istEinzelwerk({ format: 'SPECIAL' }) && !istEinzelwerk(undefined))
 const werkListen: WikiListen = { [YM]: { seite: 'aniSearch', url: 'u', folgen: [{ nr: 1, dt: 'Der erste Tag am Strand' }, { nr: 2, dt: 'Die Flut am Riff' }] } }
 const werkZiel = (folge: string, titel = werke) => sendungNeuZuordnen([{ ...programm(folge), titleId: YM }], titel, werkListen)[0]!.titleId
 pruefe('Einzelwerk: Untertitel des Specials in der Mitte (drei Einzelwerke) → umgehängt', werkZiel('Kampf der Riesenkrabben') === YB)

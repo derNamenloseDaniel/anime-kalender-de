@@ -1959,3 +1959,82 @@
       url: https://anilist.co/anime/216624
     - name: Wikipedia (EN)
       url: https://en.wikipedia.org/wiki/SSS-Class_Revival_Hunter
+
+# --- Runde 17.12.2026, Teil A (Auftrag N-443): AniList-API und Wikipedia je Eintrag gelesen; `node tools/handlung-ueberschneidung.mjs` je Eintrag; 18325, 145564, 167418 ausgelassen (nur eine Quellfamilie mit Handlungsstoff) ---
+
+- id: 16678 # Pokémon: Evoli & seine Freunde (2013, Special, Vorfilm)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Kurzfilm des Studios OLM, in japanischen Kinos ab dem 13. Juli 2013 als Vorprogramm des 16. Pokémon-Films gezeigt, in dem Genesect und Mewtu auftreten; in Nordamerika folgte er im Dezember 2013. Pikachu begegnet zusammen mit anderen Pokémon einem Evoli und dessen Geschwistern, die sich schon in verschiedene Formen weiterentwickelt haben. Mit dabei ist auch Feelinara.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/16678
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Pikachu_shorts
+
+- id: 21270 # Pokémon: Pikachu und die Pokémon-Musiktruppe (2015, Special, Vorfilm)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Pikachu-Kurzfilm von OLM mit rund einer Viertelstunde Laufzeit; in Japan startete er am 18. Juli 2015 zusammen mit dem Pokémon-Kinofilm jenes Jahres, in dem Hoopa im Mittelpunkt steht, in Nordamerika im Dezember 2015. Pikachu und die Pokémon von Ash und seinen Reisegefährten gründen eine Band, deren Instrumente ihre eigenen Stimmen sind. Gemeinsam wird gesungen und getanzt, und die Truppe arbeitet auf einen großen Auftritt hin, bei dem aus den Rufen der Pokémon ein harmonisches Stück werden soll.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/21270
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Pikachu_shorts
+
+- id: 169579 # The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat, Staffel 2 (TV, Start 13.01.2027 angekündigt)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fortsetzung der Fantasy-Serie um einen wiedergeborenen Attentäter, nach den Light Novels von Rui Tsukiyo, illustriert von Reia. Die zweite Staffel entsteht bei Silver Link, angekündigt wurde sie im September 2023. Die Ausstrahlung in Japan soll am 13. Januar 2027 beginnen. Erzählt wird von einem betagten Profikiller, dem besten der Welt, der kurz vor dem Ruhestand stirbt, weil jemand sein Flugzeug sabotiert hat. Eine Göttin holt ihn in eine Welt mit Schwertern und Zauberei und verlangt von ihm, den dortigen Helden aufzuhalten, bevor dieser alles zerstört. Er kommt als Lugh Tuatha Dé neu zur Welt und will sein zweites Leben diesmal genießen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/169579
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/The_World%27s_Finest_Assassin_Gets_Reincarnated_in_Another_World_as_an_Aristocrat
+
+- id: 177704 # Mashle: Magic and Muscles, Tri-Magicathlon-Arc (TV, Start Januar 2027 angekündigt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    „Mashle: Magic and Muscles“ geht in den dritten Abschnitt: A-1 Pictures setzt den Manga von Hajime Kōmoto weiter um, der Start in Japan ist für Januar 2027 angekündigt, AniList nennt den 10. Januar. In Mashs Welt zählt nur, wer zaubern kann. Mash Burnedead kann es nicht und gleicht das mit gewaltiger Muskelkraft aus. Um mit seinem Ziehvater Regro unbehelligt leben zu dürfen, strebt er den Titel des Gottessehers an, die höchste Ehre unter Magiern. Die Kandidatenprüfung samt Angriff von Innocent Zero hat er hinter sich; jetzt folgt die Endprüfung, zu der die besten Schüler der führenden Zauberschulen anreisen. Gleichzeitig bringen sich im Hintergrund neue Meuchelmörder in Stellung.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/177704
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Mashle
+
+- id: 186822 # The Guy She Was Interested in Wasn’t a Guy at All (TV, Start 08.01.2027 angekündigt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Romantische Komödie von CloverWorks unter der Regie von Masashi Ishihama, nach dem Manga von Sumiko Arai, der zuerst auf ihrem Twitter-Konto und bei Pixiv Comic erschien und in Buchform bei Kadokawa Shoten veröffentlicht wird. Nippon TV plant die Erstausstrahlung für den 8. Januar 2027 auf dem Sendeplatz „Friday Anime Night“. Die Oberschülerin Aya Osawa ist in einen Verkäufer verliebt, den sie in einem kleinen Laden für Platten und CDs kennengelernt hat; mit ihm redet sie gern über Rockmusik. Was sie nicht weiß: Der vermeintliche junge Mann ist Mitsuki Koga aus ihrer eigenen Klasse, ein stilles Mädchen, das im Unterricht gleich neben ihr sitzt. Mitsuki hält ihr Doppelleben geheim, merkt aber, wie gern sie Aya näher wäre. Über die Musik wachsen die beiden langsam zusammen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/186822
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/The_Guy_She_Was_Interested_in_Wasn%27t_a_Guy_at_All
+
+- id: 189323 # Shangri-La Frontier, Staffel 3 (TV, Start 10.01.2027 angekündigt)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fortsetzung von „Shangri-La Frontier“, wieder vom Studio C2C: Die dritte Staffel soll in Japan am 10. Januar 2027 anlaufen und zwei Cours am Stück umfassen. Neu auf dem Regiestuhl sitzt Hiro Ōki, Toshiyuki Kubooka wird Chefregisseur. Vorlage ist der Manga von Ryosuke Fuji, der auf einem Web-Roman von Katarina beruht. In der nahen Zukunft der Reihe sind Spiele, in die man mit allen Sinnen eintaucht, längst Alltag, und viele davon stecken voller Fehler. Gerade solche missratenen Spiele liebt Rakuro Hizutome, der unter dem Namen Sunraku antritt. Ausgebrannt nach einem endlos langen Onlinespiel lässt er sich im Laden seines Vertrauens das gefeierte „Shangri-La Frontier“ empfehlen, das 30 Millionen Menschen spielen, und dort zahlt sich seine Erfahrung mit Murksspielen aus.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/189323
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Shangri-La_Frontier
+
+- id: 209980 # I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too, Staffel 2 (TV, Start Januar 2027 angekündigt)
+  umfang: reihe
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Die zweite Staffel dieser Isekai-Geschichte über Yūya Tenjō beruht auf den Light Novels von Miku mit Bildern von Rein Kuwashima. Animiert wird erneut bei Millepensee, Regie führt wieder Shin Itagaki; los gehen soll es im Januar 2027, beim Streamingdienst FOD läuft die erste Folge laut Ankündigung einen Tag vor der Fernsehausstrahlung. Yūya ist ein Mittelschüler, der in der Klasse schikaniert wird und auch daheim nur Ablehnung erfährt; allein sein Großvater war gut zu ihm. Als der Großvater stirbt, bekommt Yūya dessen Haus und entdeckt dort einen Durchgang nach Argena; in dieser Welt gewinnt er an Kraft, was ihn auch im Alltag verändert. Die neue Staffel zeigt, wie er eine weitere Kraft beherrschen lernt, während sein Leben zwischen den Welten finsterer wird.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/209980
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/I_Got_a_Cheat_Skill_in_Another_World_and_Became_Unrivaled_in_the_Real_World,_Too

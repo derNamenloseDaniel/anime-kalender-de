@@ -10,28 +10,27 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import yaml from 'js-yaml'
 import { todayIso } from '../shared/time.ts'
-import { gezielteSuche, offeneTitel, type TitelZeile } from './lib/rtlplus-gezielt.ts'
+import { gezielteSuche, offeneTitel, type SuchAblauf, type TitelZeile } from './lib/rtlplus-gezielt.ts'
 
-const wurzel = process.env.AK_ROOT ?? resolve(import.meta.dirname, '..')
-const args = process.argv.slice(2)
-const zahl = (name: string, vorgabe: number) => {
-  const i = args.indexOf(name)
-  return i >= 0 && args[i + 1] ? Number(args[i + 1]) : vorgabe
-}
 const KENNUNG = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127 Safari/537.36'
-const lies = <T>(pfad: string, vorgabe: T): T => (existsSync(resolve(wurzel, pfad)) ? (JSON.parse(readFileSync(resolve(wurzel, pfad), 'utf8')) as T) : vorgabe)
-const liesYaml = (pfad: string): Record<string, unknown>[] => {
-  const roh = existsSync(resolve(wurzel, pfad)) ? yaml.load(readFileSync(resolve(wurzel, pfad), 'utf8')) : []
-  return Array.isArray(roh) ? (roh as Record<string, unknown>[]) : []
-}
 
 /** RTL+-Zeilen einer Handliste ohne bzw. mit Adresse. */
 const rtlKennungen = (zeilen: Record<string, unknown>[], mitAdresse: boolean) =>
   new Set(zeilen.filter((z) => z.platform === 'rtlplus' && Boolean(z.url) === mitAdresse).map((z) => Number(z.anilistId)))
 
-async function main(): Promise<number> {
+/**
+ * Der ganze Lauf über den Dateien unter `wurzel`; Abruf, Pause und Meldungen kommen von außen (`check-rtlplus-gezielt-lauf.ts` legt eine
+ * Kulisse an und liefert die Sitemap selbst). Gibt den Exit-Code zurück.
+ */
+export async function rtlplusGezieltLauf(wurzel: string, a: Omit<SuchAblauf, 'maxSeiten'>): Promise<number> {
+  const lies = <T>(pfad: string, vorgabe: T): T => (existsSync(resolve(wurzel, pfad)) ? (JSON.parse(readFileSync(resolve(wurzel, pfad), 'utf8')) as T) : vorgabe)
+  const liesYaml = (pfad: string): Record<string, unknown>[] => {
+    const roh = existsSync(resolve(wurzel, pfad)) ? yaml.load(readFileSync(resolve(wurzel, pfad), 'utf8')) : []
+    return Array.isArray(roh) ? (roh as Record<string, unknown>[]) : []
+  }
   const katalogPfad = 'data/rtlplus-katalog.json'
   const katalog = lies<Record<string, Record<string, unknown>>>(katalogPfad, {})
   const geprueft = new Set(Object.entries(katalog).filter(([k, e]) => !k.startsWith('_') && typeof e.beleg === 'string').map(([k]) => Number(k)))
@@ -42,29 +41,37 @@ async function main(): Promise<number> {
     [...(tmdb[String(id)]?.folgen ?? []).map((f) => f.titel), ...(wiki[String(id)]?.folgen ?? []).map((f) => f.dt)].filter((f): f is string => Boolean(f))
   const offen = offeneTitel(lies<TitelZeile[]>('public/data/titles.json', []), rtlKennungen(liesYaml('data/dub-confirmed.yaml'), false), abgedeckt, folgenVon)
   if (!offen.length) {
-    console.log('[rtlplus-gezielt] kein RTL+-Titel ohne Adresse offen — kein Abruf')
+    a.melde('[rtlplus-gezielt] kein RTL+-Titel ohne Adresse offen — kein Abruf')
     return 0
   }
-  console.log(`[rtlplus-gezielt] ${offen.length} offen: ${offen.map((t) => `${t.namen[0]} (${t.id})`).join(', ')}`)
-  const pauseMs = zahl('--pause', 400)
-  const funde = await gezielteSuche(offen, {
-    hole: async (url) => {
-      const antwort = await fetch(url, { headers: { 'User-Agent': KENNUNG } })
-      if (!antwort.ok) throw new Error(`HTTP ${antwort.status} für ${url}`)
-      return antwort.text()
-    },
-    pause: () => new Promise((r) => setTimeout(r, pauseMs)),
-    melde: (z) => console.log(z),
-    heute: todayIso(),
-    maxKarten: zahl('--karten', 40),
-    maxSeiten: 5,
-  })
+  a.melde(`[rtlplus-gezielt] ${offen.length} offen: ${offen.map((t) => `${t.namen[0]} (${t.id})`).join(', ')}`)
+  const funde = await gezielteSuche(offen, { ...a, maxSeiten: 5 })
   if (!funde.size) return 0
   /* Ein Fund ersetzt einen ungeprüften Eintrag desselben Titels (Wickie: p_5062, die CGI-Neuauflage). */
   for (const [id, fund] of funde) katalog[String(id)] = fund
   writeFileSync(resolve(wurzel, katalogPfad), `${JSON.stringify(katalog, null, 2)}\n`, 'utf8')
-  console.log(`[rtlplus-gezielt] ${funde.size} von ${offen.length} offenen Titeln zugeordnet → ${katalogPfad}`)
+  a.melde(`[rtlplus-gezielt] ${funde.size} von ${offen.length} offenen Titeln zugeordnet → ${katalogPfad}`)
   return 0
 }
 
-process.exit(await main())
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const args = process.argv.slice(2)
+  const zahl = (name: string, vorgabe: number) => {
+    const i = args.indexOf(name)
+    return i >= 0 && args[i + 1] ? Number(args[i + 1]) : vorgabe
+  }
+  const pauseMs = zahl('--pause', 400)
+  process.exit(
+    await rtlplusGezieltLauf(process.env.AK_ROOT ?? resolve(import.meta.dirname, '..'), {
+      hole: async (url) => {
+        const antwort = await fetch(url, { headers: { 'User-Agent': KENNUNG } })
+        if (!antwort.ok) throw new Error(`HTTP ${antwort.status} für ${url}`)
+        return antwort.text()
+      },
+      pause: () => new Promise((r) => setTimeout(r, pauseMs)),
+      melde: (z) => console.log(z),
+      heute: todayIso(),
+      maxKarten: zahl('--karten', 40),
+    }),
+  )
+}

@@ -60,9 +60,8 @@ export const PANEL_BILD_SIZES = '(min-width: 512px) 512px, 100vw'
  * das Handy (412 px × 1,75) braucht `w780`, erst breitere Schirme `w1280`. AniList-Banner gibt es nur in einer Größe: unverändert.
  */
 export function bannerBild(url: string | undefined): { src?: string; srcSet?: string; sizes?: string } {
-  if (!url) return {}
-  const t = /\/t\/p\/w\d+\//.exec(url)
-  if (!t) return { src: url }
+  const t = url && /\/t\/p\/w\d+\//.exec(url)
+  if (!url || !t) return url ? { src: url } : {}
   const variante = (w: number) => url.replace(t[0], `/t/p/w${w}/`)
   return { src: variante(780), srcSet: `${variante(780)} 780w, ${variante(1280)} 1280w`, sizes: PANEL_BILD_SIZES }
 }

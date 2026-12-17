@@ -73,3 +73,31 @@ const PLATFORM_SEARCH: Partial<Record<PlatformId, (q: string) => string>> = {
 export function platformSearchUrl(platform: PlatformId, query: string): string | undefined {
   return PLATFORM_SEARCH[platform]?.(query)
 }
+
+/**
+ * Reduziert einen Anzeigenamen auf den Serientitel.
+ *
+ * „Yu-Gi-Oh! – Staffel 2" findet bei Disney+ nichts, „Yu-Gi-Oh!" schon: Die
+ * Suchfelder der Anbieter sind keine Volltextsuche, jeder Zusatz kostet Treffer.
+ * Staffel-, Volume- und Part-Angaben fliegen deshalb raus.
+ */
+export function searchableName(name: string | undefined): string | undefined {
+  if (!name) return undefined
+  const trimmed = name
+    .replace(/\s*[–—-]\s*(Staffel|Season|Vol\.?|Part|Box)\s*\d+.*$/i, '')
+    .replace(/\s*\((\d{4}|Remaster|2K-Remaster)\)\s*$/i, '')
+    /*
+      **Ein alternativer Titel in Bindestrichen findet nichts.**
+
+      `Doukyuusei -Classmates-` und `Free! -Dive to the Future-` liefern bei
+      Prime null Treffer, `Doukyuusei` und `Free!` finden die Serie sofort
+      (Daniel, 27.08.2026, beide mit Bild). Die Schreibweise stammt aus der
+      japanischen Titelkonvention und steht bei keinem Anbieter so im Katalog.
+
+      Der Doppelpunkt-Zusatz bleibt: „Horimiya: The Missing Pieces" ist ein
+      eigenes Werk, kein Beiwerk zum Haupttitel.
+    */
+    .replace(/\s-[^-]+-\s*$/, '')
+    .trim()
+  return trimmed || name
+}

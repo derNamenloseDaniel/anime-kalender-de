@@ -2,6 +2,10 @@
  * Bekannte, geprüfte Warnungen mit Besitzer und Nachprüftermin (`tools/bekannte-warnungen.json`): `laeufe-aufraeumen.mjs`
  * nimmt sie ab, solange `bis` nicht vorbei ist. Ein Eintrag gilt nur für seinen Workflow und seinen Warnungstext (`muster`,
  * regulärer Ausdruck), nie für den ganzen Workflow; jede andere Warnung bleibt sichtbar.
+ * Vorwarnung (17.12.2026, N-438): ab 00:00 UTC des `bis`-Tags je Eintrag eine `⚠ WARNUNG`-Zeile (kein ALARM), der Eintrag
+ * nimmt bis zum Ablauf weiter ab. Tests lesen die echte Liste nie mit echter Uhr: jeder Start von `laeufe-aufraeumen.mjs`
+ * setzt `BEKANNTE_WARNUNGEN_DATEI` (Leerliste `LEERE_BEKANNTE_WARNUNGEN`, `tools/test-umgebung.mjs`) oder legt `Date.now`
+ * fest; Wächter `tools/bekannte-warnungen-zeitbombe.test.mjs` (Anlass PR 7088: Eintrag bis 16.12. lief ab, Kette 19 h rot).
  */
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

@@ -678,6 +678,7 @@ pipeline/check-phasenfolge.ts
 pipeline/check-pille-ab-blase.ts
 pipeline/check-pille-fuss-rand.ts
 pipeline/check-pille-nur-untertitel.ts
+pipeline/check-pillen-ziel.ts
 pipeline/check-plattform-rang.ts
 pipeline/check-plot-erschienen.ts
 pipeline/check-pokemon-staffeln.ts

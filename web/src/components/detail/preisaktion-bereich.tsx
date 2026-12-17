@@ -3,6 +3,7 @@ import { useLang } from '../../lib/i18n.tsx'
 import { DiscZeichen } from '../ui.tsx'
 import { DiscPillen } from './disc-pillen.tsx'
 import { Pille } from './pille.tsx'
+import { pillenZiel } from '@shared/pillen-ziel.ts'
 import { reduziertText, type AktionsTeil } from './preisaktion-teilen.ts'
 
 /*
@@ -48,7 +49,7 @@ export function PreisaktionBereich({ teil, today, titel }: { teil: AktionsTeil; 
           key={p.url}
           breit
           name={p.name}
-          url={p.url}
+          ziel={pillenZiel({ platform: 'disc', name: p.name, url: p.url })}
           titel={hinweis}
           unten={<span className="font-semibold text-ak-akzent-text">{aktion.anbieter} <span aria-hidden="true">↗</span></span>}
           icon={

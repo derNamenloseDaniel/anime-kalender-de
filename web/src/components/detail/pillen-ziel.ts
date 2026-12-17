@@ -1,19 +1,16 @@
-import type { Release } from '@shared/types.ts'
-import type { Translate } from '../../lib/i18n.tsx'
-
-/** Die Prime-Suche, wie die Erweiterung sie öffnet (`tools/extension-offene-amazon.mjs`). */
-export function primeSuchAdresse(name: string): string {
-  return `https://www.amazon.de/s?k=${encodeURIComponent(name)}&i=instant-video`
-}
+import type { PlatformId, Release, Title } from '@shared/types.ts'
+import { pillenZiel, suchNameVon, type PillenZiel } from '@shared/pillen-ziel.ts'
 
 /**
- * Wohin eine Termin-Pille führt. **Eine Prime-Pille ohne Adresse führt zur Suche statt ins Leere**
- * (Daniel, 11.10.2026: Reborn as a Space Mercenary, „nicht klickbar"); der Hinweis sagt, dass es nur die Suche ist.
- * Andere Anbieter ohne Adresse bleiben ohne Ziel, dort gäbe es nichts Passendes zu suchen.
+ * Wohin die Pille eines Termins führt: Adresse, sonst die Suche des Anbieters (Prime seit 11.10.2026, alle Anbieter seit 17.12.2026:
+ * Heidi auf RTL+, „kein Klick möglich“), bei TV und Kino die Quelle. `ersatz` ist bei TV das Programm bzw. die Quelle der Zeile.
+ * Die Pille kennzeichnet eine Suche selbst (`Pille`, Lupe und Hinweis).
  */
-export function pillenZiel(release: Release, titel: string | undefined, t: Translate): { ziel?: string; hinweis?: string } {
-  const adresse = release.buyUrl ?? release.platformUrl
-  if (adresse) return { ziel: adresse }
-  if (release.platform !== 'primevideo') return {}
-  return { ziel: primeSuchAdresse(titel ?? release.name), hinweis: t('detail.primeSuchen') }
+export function terminZiel(release: Release, titel: string | undefined, ersatz?: string): PillenZiel | undefined {
+  return pillenZiel({ platform: release.platform, name: titel ?? release.name, url: release.platformUrl, buyUrl: release.buyUrl, sources: release.sources, ersatz })
+}
+
+/** Wohin die Pille eines Wegs (Stream, Ausgabe, Shop) führt; ohne Adresse zur Suche nach dem Titel beim Anbieter. */
+export function wegZiel(platform: PlatformId, url: string | undefined, title: Title | undefined): PillenZiel | undefined {
+  return pillenZiel({ platform, name: suchNameVon(title), url })
 }

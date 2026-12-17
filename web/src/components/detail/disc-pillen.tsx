@@ -6,6 +6,7 @@ import { formateJeDatum, istKommend, kompaktDatum, zielVon, type Variante } from
 import { aniSearchTermine } from './disc-termine.ts'
 import { MerkenKnopf } from './merken.tsx'
 import { Pille } from './pille.tsx'
+import { pillenZiel } from '@shared/pillen-ziel.ts'
 
 /*
   Die Varianten des Disc-Bereichs als Pillen (Mockup `disc-bereich-3`, Variante A, 26.11.2026): gebaut wie die Stream-Pillen,
@@ -68,7 +69,7 @@ export function DiscPillen({ liste, today, titel, aktion }: { liste: Variante[];
           <Pille
             breit
             name={<Name v={v} />}
-            url={zielVon(v)?.url}
+            ziel={pillenZiel({ platform: 'disc', name: v.name, url: zielVon(v)?.url })}
             titel={aktion?.hinweis}
             unten={<Unten v={v} today={today} />}
             icon={

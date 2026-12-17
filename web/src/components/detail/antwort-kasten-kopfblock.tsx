@@ -1,3 +1,4 @@
+import { wegZiel } from './pillen-ziel.ts'
 import { type ReactNode } from 'react'
 import { MitFachwoertern } from '../fachwort.tsx'
 import { mitHinweis } from '../ui.tsx'
@@ -78,7 +79,7 @@ export function KastenKopfblock(p: KopfblockProps) {
           ausgeblieben={istAusgeblieben(antwort.haupt)}
           episode={antwort.haupt.episode}
           anbieter={PLATFORMS[antwort.haupt.platform]?.name ?? antwort.haupt.platform}
-          anbieterUrl={(title.streams ?? []).find((s) => s.platform === antwort.haupt.platform)?.url}
+          anbieterUrl={wegZiel(antwort.haupt.platform, (title.streams ?? []).find((s) => s.platform === antwort.haupt.platform)?.url, title)?.url}
           today={today}
           T={T}
         />

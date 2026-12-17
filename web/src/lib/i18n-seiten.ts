@@ -11,7 +11,7 @@ export const TEXTE_SEITEN = {
   'view.saison': 'Saison',
   /* Quellen werden nach Dokument gezählt — ein aktualisierter Artikel bleibt eine Quelle. */
   /* Der Tag, an dem die Quelle es sagte — bei eigener Messung der Tag, an dem wir nachsahen (news-plan.md). */
-  'detail.primeSuchen': 'Öffnet die Suche bei Prime Video – eine Direktadresse fehlt noch',
+  'detail.suchen': 'Bei {anbieter} suchen – keine Direktadresse bekannt',
   'sub.title': 'Kalender abonnieren',
   // Bleibt: Die Verzögerung ist nicht herleitbar und erzeugt sonst die Frage
   // „warum ist mein Termin nicht da?".

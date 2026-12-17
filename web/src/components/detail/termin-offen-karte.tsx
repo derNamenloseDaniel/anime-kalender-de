@@ -1,3 +1,4 @@
+import { wegZiel } from './pillen-ziel.ts'
 import { formatDate } from '@shared/time.ts'
 import { PLATFORMS, type Title } from '@shared/types.ts'
 import type { Translate } from '../../lib/i18n.tsx'
@@ -55,7 +56,7 @@ export function TerminOffenKarte({ title, ankuendigung: a, gemerkt, onToggleFavo
     <PanelKarte symbol={<GlockeZeichen />} titel={t('termin.titel')} akzent="akzent">
       <div className="flex flex-col gap-2">
         <p className="text-t3 text-ak-text">
-          <AnbieterLink name={anbieter} url={title.streams.find((s) => s.platform === a.platform)?.url} /> {t('termin.angekuendigt')}
+          <AnbieterLink name={anbieter} url={wegZiel(a.platform, title.streams.find((s) => s.platform === a.platform)?.url, title)?.url} /> {t('termin.angekuendigt')}
         </p>
         <p className={LEISE}>
           {t('detail.stand', { datum: formatDate(a.stand) })}

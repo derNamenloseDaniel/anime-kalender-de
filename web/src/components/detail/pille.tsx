@@ -2,6 +2,7 @@ import { createContext, useContext, type CSSProperties, type ReactNode } from 'r
 import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { primeUebersicht } from '@shared/prime-uebersicht.ts'
+import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 
 /*
@@ -23,9 +24,12 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
+export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
+  /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); Eine Suche zeigt Lupe und Hinweis. */
+  ziel?: PillenZiel
+  /** Nur für Bühne, Mockups und Messwerkzeuge (feste Adresse); in `web/src/components` verboten, dort gilt `ziel` (Wächter `pipeline/check-pillen-ziel.ts`). */
   url?: string
   unten?: ReactNode
   titel?: string
@@ -41,12 +45,15 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
   /** In einer Liste untereinander (Disc-Varianten): die Pille füllt die Zeile, damit alle gleich breit sind. */
   breit?: boolean
 }) {
+  const { t } = useLang()
+  const sucheText = ziel?.suche ? t('detail.suchen', { anbieter: ziel.anbieter ?? String(name) }) : undefined
   const flaeche = farbe ? PILLE_MARKE : PILLE_OHNE_MARKE
   const form = fuss ? 'flex w-full rounded-b-none' : breit ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined
   const haupt = (
     <a
-      href={primeUebersicht(url) || undefined}
+      href={primeUebersicht(ziel?.url ?? url) || undefined}
+      data-suche={sucheText ? '' : undefined}
       target="_blank"
       rel="noreferrer noopener"
       style={fuss ? undefined : marke}
@@ -58,14 +65,18 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
         </span>
       )}
       <span className={`flex min-w-0 flex-col ${breit ? 'flex-1' : ''}`}>
-        <span className={`text-t3 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>{name}</span>
+        <span className={`text-t3 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>
+          {name}
+          {sucheText && <SucheZeichen text={sucheText} />}
+        </span>
         {unten && <span className="text-t4 text-ak-leise">{unten}</span>}
         {status}
       </span>
     </a>
   )
-  const kopf = titel ? (
-    <Tooltip text={titel} seite="oben" className="min-w-0 max-w-full">
+  const hinweis = [titel, sucheText].filter(Boolean).join('\n')
+  const kopf = hinweis ? (
+    <Tooltip text={hinweis} seite="oben" className="min-w-0 max-w-full">
       {haupt}
     </Tooltip>
   ) : (
@@ -86,6 +97,19 @@ export function Pille({ name, farbe, url, unten, titel, icon, durchgestrichen, s
       {eckKnopf}
       {aktion}
     </div>
+  )
+}
+
+/** Die Lupe hinter dem Namen: diese Pille führt zur Suche des Anbieters, nicht zur Seite des Titels (der Text ist für Vorleser). */
+function SucheZeichen({ text }: { text: string }) {
+  return (
+    <>
+      <svg aria-hidden viewBox="0 0 16 16" className="ml-1 inline-block size-3 align-[-1px] text-ak-leise" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <circle cx="6.5" cy="6.5" r="4.5" />
+        <path d="M10 10l4.5 4.5" />
+      </svg>
+      <span className="sr-only">{`, ${text}`}</span>
+    </>
   )
 }
 

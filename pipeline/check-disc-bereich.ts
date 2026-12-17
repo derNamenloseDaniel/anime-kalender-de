@@ -173,7 +173,11 @@ console.log('Disc-Bereich: Kauflink je Art (EAN, Produkt) und aniSearch nie Hän
   await produkt.abbau()
   const ani = await zeige(fall, mitUrl('https://www.anisearch.de/article/201864'))
   const pillen = ani.pillen()
-  pruefe('aniSearch ist Quelle, kein Händler: jedes Ziel ist ein Artikel und heißt „Details bei aniSearch“, nie „Kaufen“ oder „Bei …“', pillen.length > 0 && pillen.every((p) => !p.href || (/anisearch\.de\/article\/\d+$/.test(p.href) && /Details bei aniSearch/.test(p.text))) && !/Amazon|Kaufen|Bei /.test(ani.text()), pillen)
+  /* Ohne Shop-Adresse führt die Pille seit 17.12.2026 zur gekennzeichneten Amazon-Suche („Bei Amazon suchen“); der Artikel von aniSearch bleibt Quelle. */
+  const istSuche = (p: { href?: string | null; text: string }) => /amazon\.de\/s\?k=/.test(p.href ?? '') && /Bei Amazon suchen/.test(p.text)
+  const artikel = pillen.filter((p) => !istSuche(p))
+  pruefe('aniSearch ist Quelle, kein Händler: jedes Ziel ist ein Artikel und heißt „Details bei aniSearch“, nie „Kaufen“ oder „Bei …“ (Suchpillen ausgenommen)', artikel.length > 0 && artikel.every((p) => !p.href || (/anisearch\.de\/article\/\d+$/.test(p.href) && /Details bei aniSearch/.test(p.text))) && artikel.every((p) => !/Amazon|Kaufen|Bei /.test(p.text)), pillen)
+  pruefe('die übrigen Pillen ohne Shop führen zur gekennzeichneten Amazon-Suche', pillen.every((p) => artikel.includes(p) || istSuche(p)) && pillen.length > artikel.length, pillen)
   await ani.abbau()
 }
 

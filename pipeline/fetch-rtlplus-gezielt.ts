@@ -34,12 +34,16 @@ export async function rtlplusGezieltLauf(wurzel: string, a: Omit<SuchAblauf, 'ma
   const katalogPfad = 'data/rtlplus-katalog.json'
   const katalog = lies<Record<string, Record<string, unknown>>>(katalogPfad, {})
   const geprueft = new Set(Object.entries(katalog).filter(([k, e]) => !k.startsWith('_') && typeof e.beleg === 'string').map(([k]) => Number(k)))
-  const abgedeckt = new Set([...geprueft, ...rtlKennungen(liesYaml('data/verweise-von-hand.yaml'), true)])
+  const handbelege = liesYaml('data/dub-confirmed.yaml')
+  /* Ein Handbeleg „nein“ (`available: false`, `dub: false`) ist ein Urteil über RTL+, keine Lücke: die Suche darf es nicht überstimmen
+     (Demon Slayer Mugen Train 112151: „Seite zeigt nicht diesen Titel“, Prüfer-Befund an #7134). */
+  const verneint = handbelege.filter((z) => z.platform === 'rtlplus' && (z.available === false || z.dub === false)).map((z) => Number(z.anilistId))
+  const abgedeckt = new Set([...geprueft, ...rtlKennungen(liesYaml('data/verweise-von-hand.yaml'), true), ...verneint])
   const tmdb = lies<Record<string, { folgen?: { titel?: string }[] }>>('data/tmdb-folgen.json', {})
   const wiki = lies<{ titel?: Record<string, { folgen?: { dt?: string }[] }> }>('data/wikipedia-folgen.json', {}).titel ?? {}
   const folgenVon = (id: number) =>
     [...(tmdb[String(id)]?.folgen ?? []).map((f) => f.titel), ...(wiki[String(id)]?.folgen ?? []).map((f) => f.dt)].filter((f): f is string => Boolean(f))
-  const offen = offeneTitel(lies<TitelZeile[]>('public/data/titles.json', []), rtlKennungen(liesYaml('data/dub-confirmed.yaml'), false), abgedeckt, folgenVon)
+  const offen = offeneTitel(lies<TitelZeile[]>('public/data/titles.json', []), rtlKennungen(handbelege, false), abgedeckt, folgenVon)
   if (!offen.length) {
     a.melde('[rtlplus-gezielt] kein RTL+-Titel ohne Adresse offen — kein Abruf')
     return 0

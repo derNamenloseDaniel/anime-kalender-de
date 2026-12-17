@@ -750,6 +750,7 @@ pipeline/check-rohfolgen-staffelmisch.ts
 pipeline/check-rohfolgen-titelwahl.ts
 pipeline/check-rtlplus-gattung.ts
 pipeline/check-rtlplus-gezielt.ts
+pipeline/check-rtlplus-gezielt-lauf.ts
 pipeline/check-rtlplus-jahr.ts
 pipeline/check-saison-deutsch.ts
 pipeline/check-saison-karte-chip.ts

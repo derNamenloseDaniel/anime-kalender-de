@@ -3146,11 +3146,3 @@ Anlass: Nach „alle durchgehen“ zeigte die Erweiterung Disney+ 0 offen („1 
 ## Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)
 
 Daniel nach einem Durchgang (Undead Unluck): roter Kasten trotz regulärem Ende, und „Children of the Sea zurückgestellt bis 20.12.“ stand als Zeile in der Liste. `akDisneyEndeRot` (`disney-durchgang.js`): rot nur bei Störung (keine Antwort, Meldung kam nicht an, Zeitablauf); „nicht verfügbar (Startseite)“ ist eine Auskunft. `akDisneyListe`: Zurückgestellte sind keine Zeilen, der Knopf „N zurückgestellt zeigen“ tauscht die Liste gegen sie (wie Netflix). Prime und ADN kennen keine Zurückgestellten (Prime: Wiedervorlage bleibt offen, andere Sache). Tests `disney-ende-farbe`, `disney-liste-zurueck`.
-
-## Takte ruhen im verdeckten Tab, außer ein Durchgang läuft (17.12.2026)
-
-- Neuer Dauer-Takt in der Erweiterung: `globalThis.akSichtbarerTakt(rumpf, ms, { auchVerdeckt })` (`extension/sichtbarer-takt.js`) statt `setInterval`. Verdeckt hält der nächste Schlag den Takt an, beim Sichtbarwerden läuft `rumpf` sofort einmal. `auchVerdeckt` nennt den Durchgang des Anbieters (`selbstAn` bei Netflix, `primeLaufLesen()`/Frame bei Prime, `AK_DISNEY_DURCHGANG.laeuft()` bei Disney+); ADN hat keinen.
-- Der Helfer muss im Manifest vor jeder nutzenden Datei stehen, auch in der Seitenwelt (`leser.js`, `amazon-leser.js`); Sandkasten-Tests bekommen ihn über `extension/test-kontext.cjs`, Werkzeuge mit eigener Dateiliste (`tools/amazon-startseite-pruefen.cjs`, `tools/melder-leiste-pruefen.cjs`) tragen ihn selbst.
-- Ein Durchgang beginnt nur per Klick im sichtbaren Tab (keine `runtime.onMessage` in den Content-Scripts), darum verpasst ein ruhender Takt keinen Anfang.
-- In `amazon.js` läuft vor dem Warten auf eine Kennung schon Code (`tools/amazon-tdz-pruefen.cjs`): Zustand des Prime-Takts steht vor seinem ersten Start, der Hörer ist eine hochgezogene Funktion, auf oberster Ebene angemeldet.
-- Messen: Headless Chromium verdeckt keine Tabs (neuer Tab nach vorn geholt, minimiertes Fenster unter Xvfb: `visibilityState` bleibt `visible`). Verdecken per CDP `Runtime.evaluate` in jeder Welt (`document.hidden` überschreiben) und `visibilitychange` auslösen; Aufrufe je Funktion über `Profiler.startPreciseCoverage({ callCount: true })`.

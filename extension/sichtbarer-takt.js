@@ -10,7 +10,9 @@
  * ein ruhender Takt verpasst also keinen Anfang; lädt die Seite verdeckt mit laufendem Durchgang neu, läuft er von Beginn an.
  *
  * Steht im Manifest vor jeder Datei, die es nutzt (auch in der Seitenwelt: `leser.js`, `amazon-leser.js`); die Tests laden es
- * über `test-kontext.cjs` nach. Liefert `{ stopp }`, das den Takt endgültig beendet.
+ * über `test-kontext.cjs` nach, Werkzeuge mit eigener Dateiliste (`tools/amazon-startseite-pruefen.cjs`,
+ * `tools/melder-leiste-pruefen.cjs`) tragen es selbst. Liefert `{ stopp }`, das den Takt endgültig beendet.
+ * Befund, Messrezept und Fallen: `.claude/skills/performance-zuerst/fall-2-verdeckter-tab.md`.
  */
 globalThis.akSichtbarerTakt = (rumpf, ms, { auchVerdeckt = () => false } = {}) => {
   const dok = globalThis.document

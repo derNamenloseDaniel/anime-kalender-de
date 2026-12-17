@@ -66,12 +66,16 @@ pruefe('WOW → wow, Wow Fiction ist kein WOW-Abo', katalogPlattform('WOW') === 
 pruefe('RTL+ → rtlplus, Joyn Plus → joyn', katalogPlattform('RTL+') === 'rtlplus' && katalogPlattform('Joyn Plus') === 'joyn')
 
 console.log('\nWächter und Zählzeile')
-pruefe('eindeutig → Exit 1', urteil(eineStaffel).code === 1)
-pruefe('nur unsicher und erklärt → Exit 0', urteil([...lauf({}), ...mitNein]).code === 0)
-pruefe('leer → Exit 0', urteil([]).code === 0)
+const still = () => {}
+pruefe('eindeutig → Exit 1, ein Verstoß', urteil(eineStaffel, still).code === 1 && urteil(eineStaffel, still).verstoesse === 1)
+pruefe('nur unsicher und erklärt → Exit 0, kein Verstoß', urteil([...lauf({}), ...mitNein], still).code === 0 && urteil([...lauf({}), ...mitNein], still).verstoesse === 0)
+const marken: [number, string][] = []
+urteil([...eineStaffel, ...lauf({}), ...mitNein], (id, pruefung) => void marken.push([id, pruefung]))
+pruefe('Marke je eindeutigem Titel, nicht für unsichere und erklärte', JSON.stringify(marken) === JSON.stringify([[161476, 'katalog-ohne-weg']]), marken)
+pruefe('leer → Exit 0', urteil([], still).code === 0)
 pruefe('Zählzeile je Urteil und Grund', katalogZeile([...lauf({}), ...mitNein, ...eineStaffel]) === 'Katalogtreffer ohne Weg: 3 — eindeutig 1, erklaert (Handbeleg: nein) 1, unsicher (nicht jede Staffel beim Anbieter deutsch) 1', katalogZeile([...lauf({}), ...mitNein, ...eineStaffel]))
 pruefe('Zählzeile zählt gleiche Gründe zusammen', katalogZeile(kamisama) === 'Katalogtreffer ohne Weg: 2 — unsicher (JustWatch-Kennung an mehreren Titeln) 2', katalogZeile(kamisama))
-pruefe('Wächter nennt Titel und Plattform', urteil(eineStaffel).zeilen.some((z) => z.includes('T161476 (161476, disneyplus)')), urteil(eineStaffel).zeilen)
+pruefe('Wächter nennt Titel und Plattform', urteil(eineStaffel, still).zeilen.some((z) => z.includes('T161476 (161476, disneyplus)')))
 pruefe('build.ts ruft schreibeKatalogPruefliste()', /\n  schreibeKatalogPruefliste\(\)\n/.test(readFileSync(new URL('./build.ts', import.meta.url), 'utf8')))
 
 if (verletzt) {

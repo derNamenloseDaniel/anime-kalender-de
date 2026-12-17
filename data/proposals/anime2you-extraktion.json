@@ -3703,6 +3703,11 @@
       "vorschlaege": 0,
       "grund": "Kinorekorde in Japan, kein Deutschland-Termin"
     },
+    "1085517": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "Jubiläums-Interview, kein neuer Deutschland-Termin"
+    },
     "1085551": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -3719,6 +3724,11 @@
     },
     "1085641": {
       "am": "2026-12-15",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1085698": {
+      "am": "2026-12-17",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
@@ -3803,10 +3813,23 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Kinostart 2027, kein Deutschland-Termin"
     },
+    "1086418": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
     "1086425": {
       "am": "2026-12-17",
       "vorschlaege": 0,
       "grund": "nur japanischer Termin"
+    },
+    "1086455": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Kinostart, Deutschlandstart offen"
+    },
+    "1086477": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -28422,6 +28445,48 @@
       "artikelId": "1086244",
       "artikel": "Nur heute: Zahlreiche »Eminence in Shadow«-Produkte zu Sonderpreisen",
       "quelle": "https://www.anime2you.de/news/1086244/akiba-pass-eminence-in-shadow-rabattaktion/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "Cosmic Princess Kaguya!",
+      "zitat": "Der rund 142-minütige Originalfilm »Cosmic Princess Kaguya!« entstand unter der Regie von Shingo Yamashita in den Studios Colorido und Chromato und steht mit deutscher und japanischer Sprachausgabe bei Netflix auf Abruf zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1086418",
+      "artikel": "McDonald’s wirbt mit erfolgreichem Netflix-Anime für Burgermenü",
+      "quelle": "https://www.anime2you.de/news/1086418/netflix-cosmic-princess-kaguya-kooperation/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "The Wrong Way to Use Healing Magic",
+      "zitat": "Die zweite Staffel von »The Wrong Way to Use Healing Magic« startet im Juli 2027 im japanischen Fernsehen sowie hierzulande mit deutschen Untertiteln bei Crunchyroll im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1086477",
+      "artikel": "Start der zweiten »Wrong Way to Use Healing Magic«-Staffel + Simulcast",
+      "quelle": "https://www.anime2you.de/news/1086477/wrong-way-to-use-healing-magic-staffel-2-start/",
       "veroeffentlicht": "2026-12-17",
       "gelesenAm": "2026-12-17"
     }

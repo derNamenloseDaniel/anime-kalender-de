@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { liesMarken } from '../tools/quarantaene.mjs'
 import type { NewsEintrag, NewsMeldung, Release } from '../shared/types.ts'
 import { meldungenOhneRelease } from './lib/news-verweise.ts'
 
@@ -63,8 +64,10 @@ try {
   }
   const rot = lauf([rel(900001), rel(900002)], [eintrag(900001, [meldung(900001)]), eintrag(900003, [meldung(900003)]), eintrag(900004, [meldung(900004)])])
   pruefe('Rot: Exit 1, ✖-Zeile mit Kennung, Zähler 2', rot.status === 1 && rot.ausgabe.includes('VERSTÖSSE: 2') && rot.ausgabe.includes('✖ news-verweis') && rot.ausgabe.includes('(900003)') && rot.ausgabe.includes('auto-900004-netflix') && !rot.ausgabe.includes('(900001)'), rot.ausgabe)
+  const marken = liesMarken(rot.ausgabe)
+  pruefe('Rot: Marke je betroffenem Titel (900003, 900004), keine für den Nachbarn 900001', marken.map((m) => m.titleId).sort().join() === '900003,900004' && marken.every((m) => m.pruefung === 'news-verweis' && m.grund.includes('auto-')), marken)
   const gruen = lauf([rel(900001), rel(900002)], [eintrag(900001, [meldung(900001)]), eintrag(900002, [meldung(900002), meldung(900002, { release: 'alt', ersetzt: {} })])])
-  pruefe('Grün: Exit 0, Zähler der Meldungen und Termine in der Ergebniszeile', gruen.status === 0 && gruen.ausgabe.includes('(3 in 2 Einträgen)') && gruen.ausgabe.includes('2 Terminen') && gruen.ausgabe.includes('VERSTÖSSE: 0'), gruen.ausgabe)
+  pruefe('Grün: Exit 0, keine Marke, Zähler der Meldungen und Termine in der Ergebniszeile', gruen.status === 0 && liesMarken(gruen.ausgabe).length === 0 && gruen.ausgabe.includes('(3 in 2 Einträgen)') && gruen.ausgabe.includes('2 Terminen') && gruen.ausgabe.includes('VERSTÖSSE: 0'), gruen.ausgabe)
   const leerNews = lauf([rel(900001)], [])
   pruefe('Leere Meldungsliste ist rot, nicht grün', leerNews.status === 1 && leerNews.ausgabe.includes('nichts zu prüfen'), leerNews.ausgabe)
   const leerRel = lauf([], [eintrag(900001, [meldung(900001)])])

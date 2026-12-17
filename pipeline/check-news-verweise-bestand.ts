@@ -11,6 +11,7 @@ import { join } from 'node:path'
 import type { NewsEintrag, Release } from '../shared/types.ts'
 import { ROOT } from './lib/util.ts'
 import { meldungenOhneRelease } from './lib/news-verweise.ts'
+import { melde } from './lib/quarantaene.ts'
 
 const lies = <T>(datei: string): T => JSON.parse(readFileSync(join(ROOT, 'public', 'data', datei), 'utf8')) as T
 const releases = lies<Release[]>('releases.json')
@@ -22,7 +23,10 @@ if (!releases.length || !meldungen) {
   process.exit(1)
 }
 const treffer = meldungenOhneRelease(news, releases)
-for (const t of treffer) console.error(`✖ news-verweis: ${t.titel} (${t.titelId}), ${t.art}: Release ${t.release} steht nicht in releases.json`)
+for (const t of treffer) {
+  console.error(`✖ news-verweis: ${t.titel} (${t.titelId}), ${t.art}: Release ${t.release} steht nicht in releases.json`)
+  melde(t.titelId, 'news-verweis', `Meldung „${t.art}“ zeigt auf Release ${t.release}, das nicht in releases.json steht`)
+}
 if (treffer.length) {
   console.log(`VERSTÖSSE: ${treffer.length}`)
   process.exit(1)

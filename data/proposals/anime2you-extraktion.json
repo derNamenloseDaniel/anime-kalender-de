@@ -3830,6 +3830,34 @@
     "1086477": {
       "am": "2026-12-17",
       "vorschlaege": 1
+    },
+    "1086498": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086751": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Kinotermin, kein Deutschland-Bezug"
+    },
+    "1086884": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "Preisaktion ohne Anime-Titel (Abo-Rabatt)"
+    },
+    "1086899": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086904": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086944": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -28487,6 +28515,51 @@
       "artikelId": "1086477",
       "artikel": "Start der zweiten »Wrong Way to Use Healing Magic«-Staffel + Simulcast",
       "quelle": "https://www.anime2you.de/news/1086477/wrong-way-to-use-healing-magic-staffel-2-start/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Crunchyroll und Sony Pictures bringen diesen am 30. März 2027 unter dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« mit deutscher und japanischer Sprachausgabe ins Kino.",
+      "art": "kino",
+      "sprache": "deutsch",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll und Sony Pictures",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1086498",
+      "artikel": "»Apothecary Diaries«-Sprecherin berichtet von Problemen bei Filmaufnahmen",
+      "quelle": "https://www.anime2you.de/news/1086498/apothecary-diaries-film-synchronaufnahmen-probleme/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "Demon Slayer",
+      "zitat": "Bei der 26-teiligen ersten Staffel von »Demon Slayer« lässt sich aktuell die deutsche Tonspur nicht mehr auswählen.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Unklar, ob technisches Problem oder Lizenzgrund.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1086904",
+      "artikel": "Crunchyroll verliert deutsche Synchro der ersten »Demon Slayer«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1086904/crunchyroll-verliert-demon-slayer-synchro/",
       "veroeffentlicht": "2026-12-17",
       "gelesenAm": "2026-12-17"
     }

@@ -110,16 +110,28 @@ export interface CrStaffel {
 let staffelnGeladen: Map<string, CrStaffel[]> | undefined
 /** Die deutschen Staffeln je Serienkennung (Name, Folgenzahl), wie die Inhaltsschnittstelle sie zuletzt führte (`data/crunchyroll-dub.json`). */
 export function crStaffeln(): Map<string, CrStaffel[]> {
-  if (staffelnGeladen) return staffelnGeladen
+  staffelnGeladen ??= waehleStaffeln(readJson<{ serien?: CrAbruf[] }>('data/crunchyroll-dub.json', {}).serien ?? [])
+  return staffelnGeladen
+}
+
+/** Ein Abruf aus `data/crunchyroll-dub.json`, soweit die Wahl ihn braucht. */
+export interface CrAbruf {
+  seriesId?: string
+  url?: string
+  geprueftAm?: string
+  staffeln?: { name?: string; folgen?: number }[]
+}
+
+/** Je Serienkennung die Staffeln des jüngsten Abrufs. */
+export function waehleStaffeln(serien: CrAbruf[]): Map<string, CrStaffel[]> {
   const jung = new Map<string, { geprueftAm: string; staffeln: CrStaffel[] }>()
-  for (const e of readJson<{ serien?: { seriesId?: string; geprueftAm?: string; staffeln?: { name?: string; folgen?: number }[] }[] }>('data/crunchyroll-dub.json', {}).serien ?? []) {
+  for (const e of serien) {
     const staffeln = (e.staffeln ?? []).filter((st): st is { name: string; folgen: number } => typeof st.folgen === 'number' && st.folgen > 0 && typeof st.name === 'string')
     if (!e.seriesId || !staffeln.length) continue
     const alt = jung.get(e.seriesId)
     if (!alt || String(e.geprueftAm) > alt.geprueftAm) jung.set(e.seriesId, { geprueftAm: String(e.geprueftAm), staffeln })
   }
-  staffelnGeladen = new Map([...jung].map(([k, v]) => [k, v.staffeln]))
-  return staffelnGeladen
+  return new Map([...jung].map(([k, v]) => [k, v.staffeln]))
 }
 
 const FUELL = new Set(['the', 'of', 'and', 'season', 'staffel', 'german', 'dub', 'deutsch', 'part', 'cour', 'tv', 'st', 'nd', 'rd', 'th'])

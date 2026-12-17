@@ -252,13 +252,14 @@ const fuerTitel = (titel: number, ...r: Release[]) => kontext({ releases: new Ma
 pruefe('termin-geschaetzt-ohne-weg: geschätzter Aniverse-Kanal-Termin zählt nicht, wenn der Titel am selben Tag einen echten Aniverse-Termin hat',
   !geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin()))
   && !geschaetztOffen(gut(1), mitReleases(aniverseTermin({ releaseType: 'weekly' }), primeAniverse(), rel({ platform: 'netflix' }))))
-pruefe('termin-geschaetzt-ohne-weg: anderer Tag, anderer Kanal, anderer Titel, geschätzter oder quellenloser Aniverse-Termin zählen weiter',
+pruefe('termin-geschaetzt-ohne-weg: anderer Tag, anderer Kanal, anderer Titel, anderer Anbieter oder quellenloser Aniverse-Termin zählen weiter',
   geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: '2025-12-31' } as never })))
   && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: '2026-01-02' } as never })))
   && geschaetztOffen(gut(1), mitReleases(primeAniverse({ kanal: 'Crunchyroll' }), aniverseTermin()))
   && geschaetztOffen(gut(1), mitReleases(primeAniverse({ kanal: undefined }), aniverseTermin()))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ platform: 'adn' }), aniverseTermin())) && geschaetztOffen(gut(1), mitReleases(primeAniverse({ platform: 'joyn' }), aniverseTermin()))
   && geschaetztOffen(gut(1), fuerTitel(2, aniverseTermin({ titleId: 2 }))) && geschaetztOffen(gut(1), fuerTitel(3, aniverseTermin({ titleId: 3 })))
-  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: TAG, estimated: true } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), rel({ platform: 'adn', schedule: { firstEpisodeDate: TAG } as never })))
   && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ sources: [] }))))
 pruefe('erschienen-ohne-weg: ein Termin ohne Quelle zählt nicht', arten(gut(1), adnTermin({ sources: [] })).length === 0)
 pruefe('erschienen-ohne-weg: belegtes Nein ist Ausnahme, ohne Nein bleibt es offen', arten(gut(1), { ...adnTermin(), neinGilt: () => true }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg:belegtes-nein' && arten(gut(1), adnTermin()).join() === 'erschienen-ohne-weg')

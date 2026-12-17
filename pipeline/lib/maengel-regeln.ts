@@ -146,7 +146,11 @@ const terminTrotzNein = (t: Title, k: Kontext): boolean =>
  * Ein zweiter Weg `primevideo` mit derselben Adresse wäre eine doppelte Pille, der Mangel mit Daten nicht lösbar. Andere Plattform, anderer Kanal oder kein Kanal zählen weiter.
  */
 const kanalWegVorhanden = (r: Release, t: Title): boolean => r.platform === 'primevideo' && !!r.kanal && (t.streams ?? []).some((s) => s.platform === r.kanal!.toLowerCase())
-const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t))
+const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
+/** Ein belegter Aniverse-Termin (ist er selbst geschätzt, bleibt er als eigener Mangel offen) desselben Titels am selben Tag bedient den geschätzten Prime-Termin mit Kanal „Aniverse“ (N-457); anderer Kanal, anderer Tag oder anderer Titel nicht. */
+const aniverseTerminAmTag = (r: Release, t: Title, k: Kontext): boolean =>
+  r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'
+  && (k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse' && (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)
 
 /** Zu Recht ohne Weg: Für jeden dieser Termine belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
 const belegtesNein = (t: Title, k: Kontext): string | undefined =>

@@ -16,7 +16,7 @@
   },
   {
     "name": "maengel-regeln.ts geschaetztOhneWeg: Kanal-Weg nicht verdrahtet",
-    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "r.schedule?.estimated && !kanalWegVorhanden(r, t))", "ersetze": "r.schedule?.estimated)", "zeile": 149 }],
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "!kanalWegVorhanden(r, t) && ", "ersetze": "", "zeile": 149 }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   }
 ]

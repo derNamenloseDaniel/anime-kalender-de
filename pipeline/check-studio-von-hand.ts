@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import yaml from 'js-yaml'
 import type { Title } from '../shared/types.ts'
-import { ladeStudioVonHand, pruefeStudioVonHand, setzeStudiosVonHand } from './lib/studio-von-hand.ts'
+import { ladeStudioVonHand, ohneStudioGruende, pruefeStudioVonHand, setzeStudiosVonHand } from './lib/studio-von-hand.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -45,6 +45,22 @@ pruefe('Fehlertext der Quelle nennt https', fehler([{ ...gut, quellen: [] }]).in
 pruefe('Fehlertext: keine Liste', fehler({ id: 1 }).includes('keine Liste'), fehler({ id: 1 }))
 pruefe('Prüfung gibt Quellen zurück', pruefeStudioVonHand([gut])[0]?.quellen.join() === 'https://example.org/a')
 
+// N-449: Eintrag „ohneStudio“ (Pflichtgrund, Quelle); zwei Glieder je Rolle.
+const ohne = { id: 2, ohneStudio: 'Musikvideo aus Illustrationen', quellen: ['https://example.org/o'] }
+pruefe('ohneStudio mit Grund und Quelle ist gültig (zwei Einträge)', !wirft([ohne, { ...ohne, id: 3, ohneStudio: 'Kurzfilm aus Fotos' }]))
+pruefe('ohneStudio: Prüfung gibt Grund zurück und leere Studios', pruefeStudioVonHand([ohne])[0]?.ohneStudio === 'Musikvideo aus Illustrationen' && pruefeStudioVonHand([ohne])[0]?.studios.length === 0)
+pruefe('ohneStudio ohne Grund (leerer Text) ist rot', wirft([{ ...ohne, ohneStudio: ' ' }]))
+pruefe('ohneStudio ohne Grund (kein Text) ist rot, mit dem Fehlertext der Prüfung (kein TypeError)', fehler([{ ...ohne, ohneStudio: true }]).includes('ohneStudio braucht einen Grund'), fehler([{ ...ohne, ohneStudio: true }]))
+pruefe('ohneStudio ohne Quelle ist rot', wirft([{ ...ohne, quellen: [] }]))
+pruefe('ohneStudio mit Quelle ohne https ist rot', wirft([{ ...ohne, quellen: ['http://example.org/o'] }]))
+pruefe('ohneStudio zusammen mit studios ist rot', wirft([{ ...ohne, studios: ['A'] }]))
+pruefe('Fehlertext: ohneStudio nennt den Grund', fehler([gut, { ...ohne, ohneStudio: '' }]).includes('Eintrag 2 (id 2): ohneStudio braucht einen Grund'), fehler([gut, { ...ohne, ohneStudio: '' }]))
+pruefe('normaler Studio-Eintrag bleibt ohne ohneStudio', pruefeStudioVonHand([gut])[0]?.ohneStudio === undefined)
+pruefe('ohneStudioGruende: nur Einträge mit Grund (Kennung → Grund)', JSON.stringify(ohneStudioGruende(pruefeStudioVonHand([gut, ohne, { ...ohne, id: 3, ohneStudio: 'Kurzfilm aus Fotos' }]))) === JSON.stringify({ 2: 'Musikvideo aus Illustrationen', 3: 'Kurzfilm aus Fotos' }))
+const karte2 = new Map<number, Title>([[2, { id: 2, studios: [] } as unknown as Title], [3, { id: 3, studios: [] } as unknown as Title], [1, { id: 1, studios: [] } as unknown as Title]])
+const gesetzt2 = setzeStudiosVonHand(karte2, pruefeStudioVonHand([gut, ohne, { ...ohne, id: 3 }]))
+pruefe('ohneStudio setzt kein Studio und zählt nicht (zwei Titel leer, einer gesetzt)', karte2.get(2)!.studios?.length === 0 && karte2.get(3)!.studios?.length === 0 && karte2.get(1)!.studios?.join() === 'A' && gesetzt2 === 1, gesetzt2)
+
 const titel = (id: number, studios: string[]): [number, Title] => [id, { id, studios } as Title]
 const karte = new Map([titel(1, []), titel(2, ['AniList']), titel(3, [])])
 const gesetzt = setzeStudiosVonHand(karte, [
@@ -68,6 +84,7 @@ pruefe('unbekannte Kennung 99 gibt eine Warnzeile', zeilen.some((z) => z.include
 // Die echte Datei besteht die Strukturprüfung (ladeStudioVonHand wirft sonst).
 const echt = ladeStudioVonHand()
 pruefe('echte Datei hat Einträge', echt.length > 0, echt.length)
+pruefe('echte Datei: 99643 Ookami Heart führt ohneStudio mit Grund (N-449)', Boolean(ohneStudioGruende(echt)['99643']), ohneStudioGruende(echt))
 
 // Verdrahtung: baueMeta im Kindprozess gegen eine Kulisse (Mutant „Aufruf in baueMeta entfernt“ muss rot werden).
 const wurzel = mkdtempSync(join(tmpdir(), 'studio-von-hand-'))

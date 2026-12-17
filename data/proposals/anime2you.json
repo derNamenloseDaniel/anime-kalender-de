@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-17T17:07:14.639Z",
+  "scrapedAt": "2026-12-17T19:01:45.782Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
-    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -50,6 +50,24 @@
       "dates": [],
       "dub": "ja",
       "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll bei Prime Video vier Monate lang zum halben Preis",
+      "articleUrl": "https://www.anime2you.de/news/1086884/crunchyroll-bei-prime-video-zum-halben-preis/",
+      "publishedAt": "2026-12-17",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll",
+        "primevideo"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-04",
+          "context": "alle Details für euch zusammen. Vier Monate zum halben Preis Bis zum 4. Januar 2027 gibt es das »Fan«-Abonnement von Crunchyroll bei Prime"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

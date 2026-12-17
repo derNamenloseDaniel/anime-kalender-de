@@ -56,10 +56,16 @@ interface ErstausgabeZaehler {
   disc: number
 }
 
-/** Frühester eigener Starttag je Titel. */
+/**
+ * Frühester eigener Starttag je Titel. Eine Sichtung im TV-Programm (`tvLetzteSichtung`, Termin aus `releasesAusTvProgramm`) ist kein Start: Sie verdrängte
+ * sonst aniSearchs Erstausgabe (Special 8963, Sichtung 15.11.2026 gegen Disney 02.08.2010, 17.12.2026, N-446).
+ */
 function eigeneStartTage(releases: Release[]): Map<number, string> {
   const eigenerStart = new Map<number, string>()
-  for (const r of releases) if (r.schedule?.firstEpisodeDate && !(eigenerStart.get(r.titleId)! <= r.schedule.firstEpisodeDate)) eigenerStart.set(r.titleId, r.schedule.firstEpisodeDate)
+  for (const r of releases) {
+    if (r.platform === 'tv' && r.tvLetzteSichtung) continue
+    if (r.schedule?.firstEpisodeDate && !(eigenerStart.get(r.titleId)! <= r.schedule.firstEpisodeDate)) eigenerStart.set(r.titleId, r.schedule.firstEpisodeDate)
+  }
   return eigenerStart
 }
 

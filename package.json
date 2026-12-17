@@ -149,6 +149,7 @@
     "data:folgen-zuordnung": "tsx pipeline/fetch-folgen-zuordnung.ts",
     "data:urteile": "tsx pipeline/fetch-urteile.ts",
     "data:disc-ausgaben": "tsx pipeline/extract-disc-ausgaben.ts",
+    "data:disc:asin-offen": "tsx pipeline/disc-asin-offen.ts",
     "data:start-liste": "tsx pipeline/report-start.ts",
     "data:arbeitslisten": "npm run data:vorschlaege && npm run data:dub-checks && npm run data:extension-liste && npm run data:start-liste",
     "data:cr-einzelwerke": "node pipeline/fetch-cr-einzelwerke.mjs",

@@ -667,7 +667,23 @@ Eine Quelle für Folgentage gibt es nicht (aniSearch-Folgen nennen nur Nummern; 
 
 `13-3-angebot-seit.ts` (Movie of the Night) und `13-7-erstausgabe-angebot.ts` (aniSearch-Erstausgabe) füllen nur Titel ohne Termin. Ein Disc-Termin zählte dabei als Termin und nahm Titeln mit Streaming-Katalogdatum das „Im Angebot seit“ (Pokémon „Die Anfänge“, Titel 527, Netflix seit 02.2025, Box am 27.11.2026: deshalb damals nicht eingetragen). Ein Erscheinungstag einer DVD- oder Blu-ray-Box sagt nichts darüber, seit wann ein Anbieter den Titel führt; es sind verschiedene Wege. Jetzt zählt `titelMitTermin` (`bau/titel-mit-termin.ts`) alle Termine außer `disc`; Streaming, TV und Kino ersetzen das „Im Angebot seit“ wie bisher. **Gemessen** (Bauvergleich 13.10.2026, 30b8bfdd1 gegen e70713317): 9 Titel mit nur einer Disc als Termin bekommen ihr „Im Angebot seit“ am Titel (Detektei Layton, The Quintessential Quintuplets, Jujutsu Kaisen, Die Tagebücher der Apothekerin, Sakamoto Days und vier mit Datum ab 2026), davon 4 auch als Kalendereintrag (`motn-…`: My Next Life as a Villainess X, My Dress-Up Darling, The Café Terrace and Its Goddesses ×2). Offen: Ob TV- oder Kino-Termine das „Im Angebot seit“ verdrängen sollen, ist nicht untersucht; ihre Wege (Fernsehsender, Kinosaal) sind auch keine Streaming-Kataloge.
 
-## Kauflink einer Disc: EAN zuerst (06.11.2026)
+## Kauflink einer Disc: nur Produktseiten, nie eine Suche (17.12.2026)
+
+Daniel, 17.12.2026: „keine suchadresse … dürfen wir auch nirgends benutzen“, ausdrücklich auch für Disc-Kauflinks. Reihenfolge
+`discKaufUrl` / `buyUrlNachVerschiebung` / `kaufwegFuerDiscs` (`pipeline/lib/disc-ean.ts`): **Handlink eines anderen Händlers >
+Produktseite zur ASIN der eindeutigen EAN (`data/disc-asin.json`, `zuordnung`: EAN → ASIN) > ASIN eines Amazon-Handlinks
+(`/dp/`, `/<Titel>/dp/`, `/gp/product/`, nur amazon.de) > kein Kauflink**. Jeder Amazon-Link ist `https://www.amazon.de/dp/<ASIN>`
+(`amazonProduktUrl`, ohne Partner-Kennung). `kaufwegFuerDiscs` (11-1) ist die letzte Stelle und entfernt eine Amazon-Suche aus
+einer Quelle. Titel-Wege aus der EAN (`disc-haendler-weg.ts`) nur mit ASIN. Was ohne ASIN bleibt, schreibt
+`npm run data:disc:asin-offen` (nach einem Bau) als Restliste mit Titel und EAN nach `data/disc-asin-offen.json`; amazon.de ist aus
+der Cloud gesperrt, ein lokaler Lauf löst die Liste auf und trägt EAN → ASIN in `data/disc-asin.json` ein. **Gemessen** (Simulation
+auf dem Live-Bestand 17.12.2026, `releases.json`/`titles.json`): Disc-Termine vorher 198 EAN-Suchen, 63 Namenssuchen, 10 `/dp/`;
+nachher 34 `/dp/`, 237 ohne Kauflink (155 davon mit EAN). Titel-Wege vorher 424 EAN-Suchen, nachher 0 (422 auf der Restliste).
+Tests: `check-disc-ean.ts`, `check-disc-kaufweg-auto.ts`, `check-disc-haendler-weg.ts`, `check-disc-asin-offen.ts`. Die
+Handlink-Ratsche (`check-disc-handlinks-bestand.ts`, „Handlinks ohne EAN dürfen nur weniger werden“) entfiel: Eine Produktseite
+ist jetzt das Ziel, nicht der Rest.
+
+## Kauflink einer Disc: EAN zuerst (06.11.2026, abgelöst 17.12.2026)
 
 Reihenfolge `discKaufUrl` / `buyUrlNachVerschiebung` / `kaufwegFuerDiscs` (`pipeline/lib/disc-ean.ts`): **eindeutige EAN-Suche (`amazon.de/s?k=<EAN>`) > Handlink > Namenssuche** (vorher Handlink zuerst, 27.10.2026). Grund: Amazon-Händler ersetzen Angebote unter derselben `/dp/`-Adresse, die EAN-Suche findet immer die Ausgabe selbst. „Eindeutig“ heißt `discEan`: genau eine Ausgabe (Bezeichnung, Verlage, Umfang) von Titel und Tag. Ein Handlink bleibt, wenn die EAN fehlt oder mehrdeutig ist und wenn er nicht zu Amazon gehört (`buyUrl` trägt nur einen Link, ein zweiter Weg ist im Datenmodell nicht vorgesehen). Wächter: `pipeline/check-disc-ean.ts`, `check-disc-kaufweg-auto.ts`. Was als Amazon-Handlink ohne eindeutige EAN übrig bleibt (12 am 09.11.2026, `amazonLinkArt` = `produkt`, auch `amazon.de/<Titel>/dp/<ASIN>`), kann veralten: `pipeline/check-disc-handlinks-bestand.ts` (check:bestand) listet es mit Titel und Datum, die Zahl darf nur sinken (`data/disc-handlinks-stand.json`, nur Warnung; Test `check-disc-handlinks.ts`).
 

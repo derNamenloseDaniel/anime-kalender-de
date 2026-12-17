@@ -192,7 +192,7 @@ function releaseAusTeilen(t: ReleaseTeile): Release {
     platform: entry.platform,
     ...(entry.sender ? { sender: entry.sender } : {}),
     platformUrl,
-    buyUrl: discKaufUrl(entry, titleId, schedule.firstEpisodeDate, name, discIndex),
+    buyUrl: discKaufUrl(entry, titleId, schedule.firstEpisodeDate, discIndex),
     releaseType: entry.releaseType,
     ...(entry.dateMeaning ? { dateMeaning: entry.dateMeaning } : {}),
     fsk,

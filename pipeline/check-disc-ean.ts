@@ -1,11 +1,11 @@
 /**
- * Kauflink einer Disc: EAN-Suche > Handlink > Namenssuche (06.11.2026, vorher Handlink zuerst). Rechenregel (`discEan`, `discKaufUrl`), Linkart (`amazonLinkArt`)
+ * Kauflink einer Disc: Produktseite der EAN > ASIN des Amazon-Handlinks > keiner, nie eine Suche (17.12.2026; vorher EAN-Suche > Handlink > Namenssuche). Rechenregel (`discEan`, `discKaufUrl`), Linkart (`amazonLinkArt`, `amazonAsin`)
  * und der echte Bau-Aufruf (`baueReleases` gegen einen Wegwerf-Ordner über `AK_ROOT`, Kulissen-Dateien ohne Bezug zu `public/data`).
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { amazonEanUrl, amazonLinkArt } from '../shared/plattform-suche.ts'
+import { amazonAsin, amazonEanUrl, amazonLinkArt } from '../shared/plattform-suche.ts'
 import type { DiscIndex } from './lib/disc-ean.ts'
 
 // `AK_ROOT` muss stehen, bevor `util.ts` geladen wird (liest ihn beim Import) — darum erst danach importieren.
@@ -58,27 +58,40 @@ const eanLaenge = (ean: string) => discEan(mit({ '1': [aus(1, 'DVD')] }, { '1': 
 pruefe('EAN-Länge: 8 und 14 Ziffern gelten, 7 und 15 nicht', eanLaenge('12345678') === '12345678' && eanLaenge('12345678901234') === '12345678901234' && eanLaenge('1234567') === undefined && eanLaenge('123456789012345') === undefined, [eanLaenge('12345678'), eanLaenge('12345678901234'), eanLaenge('1234567'), eanLaenge('123456789012345')])
 pruefe('Blu-ray ohne EAN, DVD mit EAN: die DVD-EAN', discEan(mit({ '1': [aus(1, 'Blu-ray'), aus(2, 'DVD')] }, { '1': art(undefined, 'Blu-ray'), '2': art('222222222222', 'DVD') }), 1, TAG) === '222222222222')
 
-console.log('\nKauflink (reihenfolge EAN > Handlink > Name):')
+console.log('\nKauflink (Produktseite der EAN > ASIN des Amazon-Handlinks > keiner, nie eine Suche):')
 const dp = 'https://www.amazon.de/dp/B0HGB36K4K'
 const dpLang = 'https://www.amazon.de/Banana-Fish-Staffel-Vol-1-Blu-ray/dp/B0H26RZXLW'
 const andererHaendler = 'https://www.example-shop.de/conan-box-1'
-const EAN_URL = 'https://www.amazon.de/s?k=7630017545978'
-const link = (e: { buyUrl?: string; ean?: string; releaseType: string }) => discKaufUrl(e, 900301, TAG, 'Detektiv Conan – Box 1', conan)
-pruefe('eindeutige EAN schlägt Amazon-Handlink', link({ buyUrl: dp, releaseType: 'disc' }) === EAN_URL, link({ buyUrl: dp, releaseType: 'disc' }))
-pruefe('eindeutige EAN schlägt Amazon-Handlink mit Titel im Pfad', link({ buyUrl: dpLang, releaseType: 'disc' }) === EAN_URL)
-pruefe('eindeutige EAN schlägt gespeicherte Namenssuche', link({ buyUrl: 'https://www.amazon.de/s?k=Conan', releaseType: 'disc' }) === EAN_URL)
+const P = (asin: string) => `https://www.amazon.de/dp/${asin}`
+const EAN_URL = P('B0CONAN001')
+const conanA: DiscIndex = { ...conan, asin: { '7630017545978': 'B0CONAN001', '4059251663324': 'B0HANDEAN1' } }
+const link = (e: { buyUrl?: string; ean?: string; releaseType: string }, index = conanA) => discKaufUrl(e, 900301, TAG, index)
+pruefe('ASIN der eindeutigen EAN schlägt Amazon-Handlink', link({ buyUrl: dp, releaseType: 'disc' }) === EAN_URL, link({ buyUrl: dp, releaseType: 'disc' }))
+pruefe('ASIN der eindeutigen EAN schlägt Amazon-Handlink mit Titel im Pfad', link({ buyUrl: dpLang, releaseType: 'disc' }) === EAN_URL)
+pruefe('gespeicherte Namenssuche wird zur Produktseite der EAN', link({ buyUrl: 'https://www.amazon.de/s?k=Conan', releaseType: 'disc' }) === EAN_URL)
 pruefe('Handlink eines anderen Händlers bleibt trotz EAN', link({ buyUrl: andererHaendler, releaseType: 'disc' }) === andererHaendler)
 const mehrdeutig = mit({ '1': [aus(1, 'Blu-ray', 'Box 01'), aus(2, 'Blu-ray', 'Box 02')] }, { '1': art('111111111111', 'Blu-ray'), '2': art('222222222222', 'Blu-ray') })
-pruefe('mehrdeutige EAN: Handlink bleibt', discKaufUrl({ buyUrl: dp, releaseType: 'disc' }, 1, TAG, 'X', mehrdeutig) === dp)
-pruefe('Titel ohne Ausgabe: Handlink bleibt', discKaufUrl({ buyUrl: dp, releaseType: 'disc' }, 900399, TAG, 'X', conan) === dp)
-pruefe('anderer Tag: Handlink bleibt', discKaufUrl({ buyUrl: dp, releaseType: 'disc' }, 900301, '2026-12-19', 'X', conan) === dp)
-pruefe('Disc mit EAN: EAN-Suche', link({ releaseType: 'disc' }) === 'https://www.amazon.de/s?k=7630017545978', link({ releaseType: 'disc' }))
-pruefe('Hand-EAN gewinnt vor der Index-EAN', link({ ean: '4059251663324', releaseType: 'disc' }) === 'https://www.amazon.de/s?k=4059251663324')
-pruefe('Hand-EAN schlägt Amazon-Handlink', link({ buyUrl: dp, ean: '4059251663324', releaseType: 'disc' }) === 'https://www.amazon.de/s?k=4059251663324')
+pruefe('mehrdeutige EAN: Handlink bleibt', discKaufUrl({ buyUrl: dp, releaseType: 'disc' }, 1, TAG, mehrdeutig) === dp)
+pruefe('Titel ohne Ausgabe: Handlink bleibt', discKaufUrl({ buyUrl: dp, releaseType: 'disc' }, 900399, TAG, conanA) === dp)
+pruefe('anderer Tag: Handlink bleibt', discKaufUrl({ buyUrl: dp, releaseType: 'disc' }, 900301, '2026-12-19', conanA) === dp)
+pruefe('EAN ohne bekannte ASIN: Handlink bleibt', link({ buyUrl: dp, releaseType: 'disc' }, conan) === dp, link({ buyUrl: dp, releaseType: 'disc' }, conan))
+const kurz = (buyUrl: string) => discKaufUrl({ buyUrl, releaseType: 'disc' }, 900399, TAG, conanA)
+pruefe('Handlink mit Titel im Pfad: kurze Produktseite', kurz(dpLang) === P('B0H26RZXLW'), kurz(dpLang))
+pruefe('Handlink /gp/product/: Produktseite', kurz('https://www.amazon.de/gp/product/B0H26RZXLW') === P('B0H26RZXLW'))
+pruefe('Handlink mit Partner-Kennung: ohne Zusatz', kurz(`${dp}?tag=movie0c6-21&psc=1`) === dp, kurz(`${dp}?tag=movie0c6-21&psc=1`))
+pruefe('Handlink ohne www.: Produktseite', kurz('https://amazon.de/dp/B0H26RZXLW') === P('B0H26RZXLW'))
+pruefe('Handlink amazon.com (ASIN gilt nicht für amazon.de): kein Kauflink', kurz('https://www.amazon.com/dp/B0H26RZXLW') === undefined)
+pruefe('Handlink mit kaputter ASIN (9 Zeichen, Kleinbuchstaben): kein Kauflink', kurz('https://www.amazon.de/dp/B0H26RZXL') === undefined && kurz('https://www.amazon.de/dp/b0h26rzxlw') === undefined)
+pruefe('Amazon-Suche als Handlink ohne EAN: kein Kauflink', kurz('https://www.amazon.de/s?k=Conan%20Anime%20Blu-ray') === undefined && kurz('https://www.amazon.de/s?k=7630017545978') === undefined)
+pruefe('Disc mit EAN und ASIN: Produktseite', link({ releaseType: 'disc' }) === EAN_URL, link({ releaseType: 'disc' }))
+pruefe('Disc mit EAN ohne ASIN: kein Kauflink (keine Suche)', link({ releaseType: 'disc' }, conan) === undefined, link({ releaseType: 'disc' }, conan))
+pruefe('Hand-EAN gewinnt vor der Index-EAN', link({ ean: '4059251663324', releaseType: 'disc' }) === P('B0HANDEAN1'))
+pruefe('Hand-EAN schlägt Amazon-Handlink', link({ buyUrl: dp, ean: '4059251663324', releaseType: 'disc' }) === P('B0HANDEAN1'))
+pruefe('Hand-EAN ohne ASIN: Handlink bleibt (nicht die ASIN der Index-EAN)', link({ buyUrl: dp, ean: '4020628531904', releaseType: 'disc' }) === dp)
 pruefe('Handlink eines anderen Händlers gewinnt vor der Hand-EAN', link({ buyUrl: andererHaendler, ean: '4059251663324', releaseType: 'disc' }) === andererHaendler)
-pruefe('ungültige Hand-EAN fällt auf Index-EAN zurück', link({ ean: 'abc', releaseType: 'disc' }) === 'https://www.amazon.de/s?k=7630017545978')
-const ohneEan = discKaufUrl({ releaseType: 'disc' }, 900399, TAG, 'Nur Name', conan)
-pruefe('Disc ohne EAN: Namenssuche', ohneEan === `https://www.amazon.de/s?k=${encodeURIComponent('Nur Name Anime Blu-ray')}`, ohneEan)
+pruefe('ungültige Hand-EAN fällt auf Index-EAN zurück', link({ ean: 'abc', releaseType: 'disc' }) === EAN_URL)
+const ohneEan = discKaufUrl({ releaseType: 'disc' }, 900399, TAG, conanA)
+pruefe('Disc ohne EAN und ohne Handlink: kein Kauflink (keine Namenssuche)', ohneEan === undefined, ohneEan)
 pruefe('kein Disc-Termin: nichts erfunden', link({ releaseType: 'weekly' }) === undefined)
 pruefe('kein Disc-Termin: Handlink bleibt', link({ buyUrl: dp, releaseType: 'weekly' }) === dp)
 
@@ -93,6 +106,8 @@ pruefe('Produktseite', amazonLinkArt(dp) === 'produkt')
 pruefe('Produktseite mit Titel im Pfad', amazonLinkArt(dpLang) === 'produkt')
 pruefe('Titel-Pfad ohne /dp/ und zwei Segmente vor /dp/ sind keine Produktseite', amazonLinkArt('https://www.amazon.de/Banana-Fish/B0H26RZXLW') === undefined && amazonLinkArt('https://www.amazon.de/a/b/dp/B0H26RZXLW') === undefined)
 pruefe('anderer Shop und leer', amazonLinkArt('https://www.akibapassshop.de/x') === undefined && amazonLinkArt(undefined) === undefined)
+pruefe('ASIN: /dp/, Titel-Pfad, /gp/product/, mit Zusatz', amazonAsin(dp) === 'B0HGB36K4K' && amazonAsin(dpLang) === 'B0H26RZXLW' && amazonAsin('https://www.amazon.de/gp/product/B0H26RZXLW/ref=x') === 'B0H26RZXLW' && amazonAsin(`${dp}#x`) === 'B0HGB36K4K')
+pruefe('ASIN: keine bei Suche, amazon.com, zwei Segmenten vor /dp/, elf Zeichen, leer', [amazonAsin('https://www.amazon.de/s?k=B0HGB36K4K'), amazonAsin('https://www.amazon.com/dp/B0HGB36K4K'), amazonAsin('https://www.amazon.de/a/b/dp/B0H26RZXLW'), amazonAsin('https://www.amazon.de/dp/B0HGB36K4KX'), amazonAsin(undefined)].every((x) => x === undefined))
 
 console.log('\nTerminverschiebung (Phase 08, verschiebungenAnwenden):')
 {
@@ -102,34 +117,37 @@ console.log('\nTerminverschiebung (Phase 08, verschiebungenAnwenden):')
   const artikel = (name: string) => [{ articleUrl: 'https://www.anime2you.de/x', publishedAt: '2026-10-01', verschiebungen: [{ titel: name, alt: ALT, neu: NEU }] }]
   const suche = (n: string) => `https://www.amazon.de/s?k=${encodeURIComponent(`${n} Anime Blu-ray`)}`
   const rel = (name: string, titleId: number, extra: object = {}) => ({ slug: name, titleId, name, releaseType: 'disc', buyUrl: suche(name), schedule: { firstEpisodeDate: ALT }, year: 2026, sources: [], ...extra })
-  const nachNeu = (ausgaben: DiscIndex['ausgaben'], artikelIdx: DiscIndex['artikel'], r: object, mitIndex = true) => {
+  const CAFE = { '4020628531904': 'B0CAFE0001' }
+  const nachNeu = (ausgaben: DiscIndex['ausgaben'], artikelIdx: DiscIndex['artikel'], r: object, mitIndex = true, asin: Record<string, string> = CAFE) => {
     const rs = [r as never]
-    verschiebungenAnwenden(rs, artikel((r as { name: string }).name), '2026-10-28', new Map(), mitIndex ? mit(ausgaben, artikelIdx) : undefined)
+    verschiebungenAnwenden(rs, artikel((r as { name: string }).name), '2026-10-28', new Map(), mitIndex ? { ...mit(ausgaben, artikelIdx), asin } : undefined)
     return rs[0] as { buyUrl?: string; schedule: { firstEpisodeDate: string } }
   }
   const eine = { '7': [aus(1, 'Blu-ray', 'Box 01', NEU)] }
   const eanArt = { '1': art('4020628531904', 'Blu-ray') }
   const a = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7))
-  pruefe('verschoben: Termin neu und EAN-Link statt Namenssuche', a.schedule.firstEpisodeDate === NEU && a.buyUrl === 'https://www.amazon.de/s?k=4020628531904', a)
+  pruefe('verschoben: Termin neu und Produktseite der EAN statt Namenssuche', a.schedule.firstEpisodeDate === NEU && a.buyUrl === P('B0CAFE0001'), a)
+  const ohneAsin = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7), true, {})
+  pruefe('verschoben, EAN ohne ASIN: Link bleibt (11-1 entfernt eine Suche)', ohneAsin.buyUrl === suche('Cafe Terrace Box 1'), ohneAsin)
   const zwei = { '7': [aus(1, 'Blu-ray', 'Box 01', NEU), aus(2, 'Blu-ray', 'Box 02', NEU)] }
-  const m = nachNeu(zwei, { '1': art('111111111111', 'Blu-ray'), '2': art('222222222222', 'Blu-ray') }, rel('Cafe Terrace Box 1', 7))
-  pruefe('verschoben, mehrdeutig: Namenssuche bleibt', m.schedule.firstEpisodeDate === NEU && m.buyUrl === suche('Cafe Terrace Box 1'), m)
+  const m = nachNeu(zwei, { '1': art('111111111111', 'Blu-ray'), '2': art('222222222222', 'Blu-ray') }, rel('Cafe Terrace Box 1', 7), true, { '111111111111': 'B0ZWEI0001' })
+  pruefe('verschoben, mehrdeutig: Link bleibt', m.schedule.firstEpisodeDate === NEU && m.buyUrl === suche('Cafe Terrace Box 1'), m)
   const alt = nachNeu({ '7': [aus(1, 'Blu-ray', 'Box 01', ALT)] }, eanArt, rel('Cafe Terrace Box 1', 7))
-  pruefe('verschoben, Ausgabe nur am alten Tag: Namenssuche bleibt', alt.buyUrl === suche('Cafe Terrace Box 1'), alt)
+  pruefe('verschoben, Ausgabe nur am alten Tag: Link bleibt', alt.buyUrl === suche('Cafe Terrace Box 1'), alt)
   const h = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7, { buyUrl: dp }))
-  pruefe('verschoben, eindeutig: EAN-Suche ersetzt Amazon-Handlink', h.buyUrl === 'https://www.amazon.de/s?k=4020628531904', h)
+  pruefe('verschoben, eindeutig mit ASIN: Produktseite ersetzt Amazon-Handlink', h.buyUrl === P('B0CAFE0001'), h)
   const hm = nachNeu(zwei, { '1': art('111111111111', 'Blu-ray'), '2': art('222222222222', 'Blu-ray') }, rel('Cafe Terrace Box 1', 7, { buyUrl: dp }))
   pruefe('verschoben, mehrdeutig: Handlink bleibt', hm.buyUrl === dp, hm)
   const hf = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7, { buyUrl: andererHaendler }))
   pruefe('verschoben, eindeutig: Handlink eines anderen Händlers bleibt', hf.buyUrl === andererHaendler, hf)
   const ohneLink = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7, { buyUrl: undefined }))
   pruefe('verschoben, ohne Link: bleibt ohne (11-1 verknüpft nur Termine ohne buyUrl)', ohneLink.buyUrl === undefined, ohneLink)
-  const alteEan = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7, { buyUrl: 'https://www.amazon.de/s?k=999999999999' }))
-  pruefe('verschoben, EAN-Link des alten Tags: die EAN des neuen Tags (Good Luck Girl Vol. 2)', alteEan.buyUrl === 'https://www.amazon.de/s?k=4020628531904', alteEan)
+  const alteEan = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7, { buyUrl: P('B0ALT00001') }))
+  pruefe('verschoben, Produktseite des alten Tags: die des neuen Tags (Good Luck Girl Vol. 2)', alteEan.buyUrl === P('B0CAFE0001'), alteEan)
   const o = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 7), false)
-  pruefe('ohne Index (Aufrufer ohne Ausgaben): Namenssuche bleibt', o.buyUrl === suche('Cafe Terrace Box 1'), o)
+  pruefe('ohne Index (Aufrufer ohne Ausgaben): Link bleibt', o.buyUrl === suche('Cafe Terrace Box 1'), o)
   const f = nachNeu(eine, eanArt, rel('Cafe Terrace Box 1', 8))
-  pruefe('verschoben, andere Titelkennung: Namenssuche bleibt', f.buyUrl === suche('Cafe Terrace Box 1'), f)
+  pruefe('verschoben, andere Titelkennung: Link bleibt', f.buyUrl === suche('Cafe Terrace Box 1'), f)
 }
 
 console.log('\nBau (baueReleases gegen Wegwerf-Ordner):')
@@ -140,6 +158,7 @@ console.log('\nBau (baueReleases gegen Wegwerf-Ordner):')
   writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
   writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), JSON.stringify(conan.ausgaben))
   writeFileSync(join(wurzel, 'data', 'anisearch-artikel.json'), JSON.stringify(conan.artikel))
+  writeFileSync(join(wurzel, 'data', 'disc-asin.json'), JSON.stringify({ zuordnung: { '7630017545978': 'B0CONAN001' } }))
   try {
     const { baueReleases } = await import('./bau/05-releases.ts')
     const eintrag = (slug: string, extra: object = {}) => ({ slug, platform: 'disc', releaseType: 'disc', titleDe: slug, schedule: { firstEpisodeDate: TAG }, sources: [], ...extra })
@@ -155,14 +174,14 @@ console.log('\nBau (baueReleases gegen Wegwerf-Ordner):')
       crunchyroll: { window: { from: '2026-01-01', to: '2027-01-01' }, entries: [] } as never,
     })
     const url = (slug: string) => releases.find((r) => r.slug === slug)?.buyUrl
-    pruefe('Bau: Disc mit eindeutiger EAN → EAN-Suche', url('mit-ean') === 'https://www.amazon.de/s?k=7630017545978', url('mit-ean'))
-    pruefe('Bau: Amazon-Handlink mit eindeutiger EAN → EAN-Suche', url('mit-hand') === EAN_URL, url('mit-hand'))
+    pruefe('Bau: Disc mit eindeutiger EAN → Produktseite aus data/disc-asin.json', url('mit-ean') === EAN_URL, url('mit-ean'))
+    pruefe('Bau: Amazon-Handlink mit eindeutiger EAN → Produktseite der EAN', url('mit-hand') === EAN_URL, url('mit-hand'))
     pruefe('Bau: Handlink ohne eindeutige EAN bleibt', url('hand-ohne-ean') === dp, url('hand-ohne-ean'))
-    pruefe('Bau: Titel ohne Ausgabe → Namenssuche', amazonLinkArt(url('ohne-titel-ausgabe')) === 'name', url('ohne-titel-ausgabe'))
-    pruefe('Bau: anderer Tag → Namenssuche', amazonLinkArt(url('anderer-tag')) === 'name', url('anderer-tag'))
+    pruefe('Bau: Titel ohne Ausgabe → kein Kauflink', url('ohne-titel-ausgabe') === undefined, url('ohne-titel-ausgabe'))
+    pruefe('Bau: anderer Tag → kein Kauflink', url('anderer-tag') === undefined, url('anderer-tag'))
     pruefe('Bau: alle fünf Releases entstanden', releases.length === 5, releases.length)
 
-    // Disc-Termine aus den News (`automatisch`) laufen nicht durch `discKaufUrl`; der echte Bauschritt 11-1 setzt EAN- oder Namenssuche (`kaufwegFuerDiscs`).
+    // Disc-Termine aus den News (`automatisch`) laufen nicht durch `discKaufUrl`; der echte Bauschritt 11-1 setzt die Produktseite oder entfernt eine Suche (`kaufwegFuerDiscs`).
     const { ergaenzeDiscUndZugang } = await import('./bau/11-1-disc-und-zugang.ts')
     const news = (slug: string, titleId: number, tag: string, extra: object = {}) => ({ slug, titleId, name: slug, platform: 'disc', releaseType: 'disc', automatisch: true, schedule: { firstEpisodeDate: tag }, year: 2026, sources: [], ...extra })
     const nr = [
@@ -172,6 +191,7 @@ console.log('\nBau (baueReleases gegen Wegwerf-Ordner):')
       news('n-titel', 900399, TAG),
       news('n-hand', 900301, TAG, { buyUrl: dp }),
       news('n-hand-ohne', 900399, TAG, { buyUrl: dp }),
+      news('n-suche', 900399, TAG, { buyUrl: 'https://www.amazon.de/s?k=n-suche%20Anime%20Blu-ray' }),
       news('n-kein-news', 900301, TAG, { automatisch: undefined }),
       news('n-stream', 900301, TAG, { releaseType: 'weekly' }),
     ]
@@ -184,23 +204,25 @@ console.log('\nBau (baueReleases gegen Wegwerf-Ordner):')
     } finally {
       console.log = logAlt
     }
-    const gezaehlt = zeilen.find((z) => z.includes('ohne Kaufweg bekamen'))
-    pruefe('Bau-Log zählt die gesetzten Kaufwege (EAN-Disc, Verknüpfte, anderer Tag, Titel ohne Ausgabe, ohne News-Herkunft, Amazon-Handlink mit EAN = 6; Handlink ohne EAN bleibt unverändert und zählt nicht)', /\] 6 Disc-Termin\(e\) ohne Kaufweg bekamen/.test(gezaehlt ?? ''), gezaehlt)
+    const gezaehlt = zeilen.find((z) => z.includes('Disc-Kauflink(s)'))
+    pruefe('Bau-Log zählt geänderte Kauflinks (EAN-Disc, Verknüpfte, Amazon-Handlink mit EAN, ohne News-Herkunft, entfernte Suche = 5) und Termine ohne Kauflink (anderer Tag, Titel ohne Ausgabe, Suche, ohne Datum = 4)', /\] 5 Disc-Kauflink\(s\) .*; 4 Disc-Termin\(e\) ohne Kauflink/.test(gezaehlt ?? ''), gezaehlt)
     const nurl = (slug: string) => (nr.find((r) => r.slug === slug) as { buyUrl?: string }).buyUrl
-    pruefe('News-Disc mit eindeutiger EAN → EAN-Suche (Bauschritt 11-1)', nurl('n-ean') === 'https://www.amazon.de/s?k=7630017545978', nurl('n-ean'))
+    pruefe('News-Disc mit eindeutiger EAN → Produktseite (Bauschritt 11-1)', nurl('n-ean') === EAN_URL, nurl('n-ean'))
     const verkn = nr.find((r) => r.slug === 'n-verkn') as { edition?: string; platformUrl?: string }
-    pruefe('News-Disc mit Nummer im Hinweis: Verknüpfung (edition, platformUrl) UND EAN-Suche (Reihenfolge in 11-1)', !!verkn.edition && verkn.platformUrl === 'https://www.anisearch.de/article/216718,x' && nurl('n-verkn') === 'https://www.amazon.de/s?k=7630017545978', [verkn, nurl('n-verkn')])
-    const namen = (n: string) => `https://www.amazon.de/s?k=${encodeURIComponent(`${n} Anime Blu-ray`)}`
-    pruefe('News-Disc, anderer Tag → Namenssuche', nurl('n-tag') === namen('n-tag'), nurl('n-tag'))
-    pruefe('News-Disc, Titel ohne Ausgabe → Namenssuche', nurl('n-titel') === namen('n-titel'), nurl('n-titel'))
-    pruefe('News-Disc mit Amazon-Handlink und eindeutiger EAN → EAN-Suche', nurl('n-hand') === EAN_URL, nurl('n-hand'))
+    pruefe('News-Disc mit Nummer im Hinweis: Verknüpfung (edition, platformUrl) UND Produktseite (Reihenfolge in 11-1)', !!verkn.edition && verkn.platformUrl === 'https://www.anisearch.de/article/216718,x' && nurl('n-verkn') === EAN_URL, [verkn, nurl('n-verkn')])
+    pruefe('News-Disc, anderer Tag → kein Kauflink', nurl('n-tag') === undefined, nurl('n-tag'))
+    pruefe('News-Disc, Titel ohne Ausgabe → kein Kauflink', nurl('n-titel') === undefined, nurl('n-titel'))
+    pruefe('News-Disc mit Amazon-Handlink und eindeutiger EAN → Produktseite der EAN', nurl('n-hand') === EAN_URL, nurl('n-hand'))
     pruefe('News-Disc mit Handlink ohne EAN bleibt', nurl('n-hand-ohne') === dp, nurl('n-hand-ohne'))
-    pruefe('Disc ohne News-Herkunft: gleicher Weg (EAN-Suche)', nurl('n-kein-news') === 'https://www.amazon.de/s?k=7630017545978', nurl('n-kein-news'))
+    pruefe('News-Disc mit Amazon-Suche aus der Quelle: Suche fällt weg', nurl('n-suche') === undefined && !('buyUrl' in nr.find((r) => r.slug === 'n-suche')!), nurl('n-suche'))
+    pruefe('Disc ohne News-Herkunft: gleicher Weg (Produktseite)', nurl('n-kein-news') === EAN_URL, nurl('n-kein-news'))
     pruefe('kein Disc-Termin bleibt unberührt', nurl('n-stream') === undefined, nurl('n-stream'))
     pruefe('News-Disc ohne Termin-Datum bleibt ohne Kaufweg', nurl('n-ohne-datum') === undefined, nurl('n-ohne-datum'))
+    pruefe('kein Disc-Kauflink ist eine Amazon-Suche', nr.every((r) => !amazonLinkArt((r as { buyUrl?: string }).buyUrl)?.match(/name|ean/)), nr.map((r) => (r as { buyUrl?: string }).buyUrl))
     const { kaufwegFuerDiscs } = await import('./lib/disc-ean.ts')
     const direkt = [news('d-1', 900301, TAG), news('d-2', 900399, TAG), news('d-hand', 900301, TAG, { buyUrl: dp }), news('d-hand-ohne', 900399, TAG, { buyUrl: dp }), news('d-stream', 900301, TAG, { releaseType: 'weekly' }), news('d-ohne', 900301, TAG, { schedule: {} })]
-    pruefe('kaufwegFuerDiscs zählt nur geänderte Kaufwege (3 von 6)', kaufwegFuerDiscs(direkt as never, conan) === 3)
+    const k = kaufwegFuerDiscs(direkt as never, conanA)
+    pruefe('kaufwegFuerDiscs zählt geänderte Kauflinks (2 von 6) und Disc-Termine ohne Kauflink (2)', k.geaendert === 2 && k.ohneLink === 2, k)
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

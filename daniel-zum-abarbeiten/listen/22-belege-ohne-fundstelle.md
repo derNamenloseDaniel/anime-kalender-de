@@ -1,4 +1,4 @@
-# Belege ohne Fundstelle (44)
+# Belege ohne Fundstelle (42)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
 
@@ -43,6 +43,4 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://de.wikipedia.org/wiki/Shaolin_Wuzang (gelesen 2026-11-30) — Zhong Hua Xiao Zi (102501)
 - https://www.joyn.de/serien/the-eminence-in-shadow (gelesen 2026-12-16) — Kage no Jitsuryokusha ni Naritakute! (130298), Kage no Jitsuryokusha ni Naritakute! 2nd season (161964)
 - https://www.anime2you.de/news/1037106/ksm-30-neue-lizenzen-und-disc-titel/ (gelesen 2026-12-13) — Girls und Panzer: Saishuushou 5 (202390)
-- https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray (gelesen 2026-12-07) — Bitte zieh dich an, Takamine! – Vol. 2 (179965)
-- https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray (gelesen 2026-12-07) — Virgin Road: Die Henkerin und ihre Art zu leben (129193)
 - https://www.joyn.de/serien/fairy-fails (gelesen 2026-12-10) — Fairy Tail (6702)

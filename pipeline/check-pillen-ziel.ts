@@ -102,6 +102,7 @@ for (const datei of dateien(join(wurzel, 'web/src/components'))) {
   }
 }
 pruefe('mindestens acht Pillen-Stellen gefunden (Muster greift)', pillenStellen >= 8, pillenStellen)
+pruefe('Der Bau ruft den Wächter auf (13-5-kerndateien.ts)', readFileSync(join(wurzel, 'pipeline/bau/13-5-kerndateien.ts'), 'utf8').includes('...pillenZielFehler(releases'))
 
 if (fehler) process.exit(1)
 console.log('check-pillen-ziel: ok')

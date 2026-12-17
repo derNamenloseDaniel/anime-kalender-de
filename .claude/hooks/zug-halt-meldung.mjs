@@ -23,7 +23,7 @@ export function zustandAus(status, json) {
 /** Zustand → Zeile für den Kontext; leer, wenn der Zug fährt. */
 export function text(z) {
   if (!z?.halt) return ''
-  return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; selbst lösen, sobald Ursache, Fix auf zug und Grün belegt sind (E152, Blatt R daten-laeufe-architektur), nie als Frage an Daniel]`
+  return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; Freigabe nur mit Daniels „E<n> ja“ (docs/wissen/betrieb.md „Rote Fahrt“)]`
 }
 
 // node:https mit agent:false statt fetch: fetch hält einen Keep-alive-Socket offen, und das `process.exit` des

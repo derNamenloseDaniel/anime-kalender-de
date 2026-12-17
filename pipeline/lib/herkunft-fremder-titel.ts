@@ -1,8 +1,8 @@
 import type { Release, Title } from '../../shared/types.ts'
-import { teilAusUeberschrift } from './meldungen.ts'
+import { teilAusUeberschrift } from './reihen-teil.ts'
 import { artikelNamen, nameTrifft, titelNamen } from './titel-name-trifft.ts'
 
-/** Wie `LAENGSTE_STAFFEL` in `meldungen.ts`: ein Titel darüber umfasst mehrere Staffeln, seine Staffel N steht nicht im Namen. */
+/** Wie `LAENGSTE_STAFFEL` in `reihen-teil.ts`: ein Titel darüber umfasst mehrere Staffeln, seine Staffel N steht nicht im Namen. */
 const MEHRERE_STAFFELN = 26
 
 /**

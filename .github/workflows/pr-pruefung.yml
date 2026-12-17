@@ -48,10 +48,16 @@ jobs:
       aussehen: ${{ steps.aussehen.outputs.aussehen }}
       nur_doku: ${{ steps.doku.outputs.nur_doku }}
     steps:
-      # Tiefe 2: HEAD^1 ist die Basis (main im Merge-Ref), HEAD der Merge-Commit.
+      # Tiefe 2: HEAD^1 ist die Basis (main im Merge-Ref), HEAD der Merge-Commit. Nur `tools` und `.github` mit Inhalt, sonst Bäume ohne Blobs (17.12.2026: voller
+      # Checkout 16 s im Median, auf dem kritischen Pfad jedes PR): die drei Skripte lesen Dateinamen per `git diff`, Dateien nur aus tools/ und .github/ und
+      # package.json per `git show` (Blob wird nachgeladen).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            .github
       - name: Nur Mod-Dateien?
         id: pfad
         run: node tools/pr-nur-mod.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
@@ -242,8 +248,12 @@ jobs:
       contents: read
       actions: write
       pull-requests: read
+    # Checkout nur `tools` ohne fremde Blobs (17.12.2026): das Urteil liest nur tools/kette-urteil.mjs, zug-tor.mjs, zug-aktiv.mjs samt zug-aktiv.json; voller Checkout 16 s am Ende jedes PR.
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: tools
       - name: Alle Teiljobs grün?
         env:
           NEEDS: ${{ toJSON(needs) }}

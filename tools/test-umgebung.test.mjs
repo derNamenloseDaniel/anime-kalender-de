@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { hatGh, ohneGh } from './test-umgebung.mjs'
+import { hatGh, LEERE_BEKANNTE_WARNUNGEN, ohneGh } from './test-umgebung.mjs'
 
 const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'test-umgebung-'))
 try {
@@ -76,4 +76,7 @@ try {
 } finally {
   fs.rmSync(wurzel, { recursive: true, force: true })
 }
+// Leere Liste bekannter Warnungen (N-438): die Datei gibt es und sie ist eine leere Liste, nie die echte tools/bekannte-warnungen.json.
+assert.deepEqual(JSON.parse(fs.readFileSync(LEERE_BEKANNTE_WARNUNGEN, 'utf8')), [])
+assert.equal(path.basename(LEERE_BEKANNTE_WARNUNGEN), 'bekannte-warnungen-leer.json')
 console.log('test-umgebung: ok')

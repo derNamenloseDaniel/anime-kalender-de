@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fristMinuten, grenzeMinuten, haengendeJobs, haengerWache, haengerZeile, holeLaeufeMitJobs, jobTimeouts, neustartPlan } from './job-haenger.mjs'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const JETZT = Date.parse('2026-11-05T17:00:00Z')
 const YAML = `name: X
@@ -319,7 +320,7 @@ globalThis.fetch = async () => new Response('{}', { status: 500 })
   const leereGesundheit = join(wegwerf, 'g.json')
   writeFileSync(leereGesundheit, '{}')
   const fahre = (...zusatz) => {
-    const r = spawnMitLimit(process.execPath, ['--import', `file:///${kulisse.replace(/\\/g, '/')}`, aufraeumen, ...zusatz, '--gesundheit', leereGesundheit, '--haenger-speicher', join(wegwerf, 'p-merk.json'), '--schreiblast-speicher', join(wegwerf, 'p-schreiblast.json')], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
+    const r = spawnMitLimit(process.execPath, ['--import', `file:///${kulisse.replace(/\\/g, '/')}`, aufraeumen, ...zusatz, '--gesundheit', leereGesundheit, '--haenger-speicher', join(wegwerf, 'p-merk.json'), '--schreiblast-speicher', join(wegwerf, 'p-schreiblast.json')], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
     return r
   }
   const p1 = fahre('--trocken')

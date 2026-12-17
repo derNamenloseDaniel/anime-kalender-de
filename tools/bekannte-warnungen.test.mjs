@@ -1,7 +1,7 @@
 // Bekannte Warnungen: gültiger Eintrag nimmt ab, abgelaufener nicht, anderer Text bleibt sichtbar; dazu der echte Eintrag im Repo.
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { abgelaufenZeile, bekanntZeile, ladeBekannte, nimmBekannteAb, wendeBekannteAn } from './bekannte-warnungen.mjs'
+import { abgelaufenZeile, baldAbZeile, bekanntZeile, ladeBekannte, nimmBekannteAb, wendeBekannteAn } from './bekannte-warnungen.mjs'
 
 // Die Wache vergleicht mit der Art im Verlauf, und die ist der `name:` des Workflows (bestand-bauen.yml), nicht ein Kurzname.
 const WF = 'Bestand — zusammenführen und bauen'
@@ -73,6 +73,34 @@ for (const fehlt of [undefined, null]) {
 }
 const alt = await fahre([], { jetztMs: am('2026-12-01T00:00:00Z') })
 assert.deepEqual(alt.zeilen, [abgelaufenZeile(EINTRAG)], 'abgelaufener Eintrag: gemeldet auch ohne Warnung')
+
+// Vorwarnung (N-438): ein gültiger Eintrag, der in höchstens einem Tag abläuft, erscheint als eigene ⚠ WARNUNG-Zeile (nie ALARM),
+// nimmt aber weiter ab. Feste Uhr 16.12.2026 00:00 UTC; je Rolle zwei Einträge: abgelaufen, läuft morgen ab, läuft später ab.
+const V = (muster, bis) => ({ workflow: WF, muster, bis, notiz: `Notiz ${muster}` })
+const ALT_A = V('Alt A', '2026-12-15') // Ablauf 16.12. 00:00, genau jetzt: abgelaufen
+const ALT_B = V('Alt B', '2026-12-01')
+const BALD_A = V('Bald A', '2026-12-16') // Ablauf 17.12. 00:00, genau ein Tag: Vorwarnung
+const BALD_B = V('Mängel Stillstand:.*— gestiegen: sprecher', '2026-12-16')
+const SPAET_A = V('Spät A', '2026-12-17') // Ablauf 18.12. 00:00, zwei Tage: still
+const SPAET_B = V('Spät B', '2027-01-31')
+const VIER = [SPAET_A, BALD_A, ALT_A, SPAET_B, ALT_B, BALD_B]
+const morgen = am('2026-12-16T00:00:00Z')
+const vor = wendeBekannteAn(VIER, [SPRECHER], morgen)
+assert.deepEqual(vor.baldAb, [BALD_A, BALD_B], 'läuft in höchstens einem Tag ab: beide, Reihenfolge der Liste')
+assert.deepEqual(vor.abgelaufen, [ALT_A, ALT_B], 'abgelaufen: nie zugleich Vorwarnung')
+assert.deepEqual(vor.bekannt.map((b) => b.eintraege), [[BALD_B]], 'Eintrag mit Vorwarnung nimmt weiter ab')
+assert.equal(baldAbZeile(BALD_A), '⚠ WARNUNG bekannte Warnung läuft bald ab: Bestand — zusammenführen und bauen „Bald A“ (bis 2026-12-16) – verlängern oder entfernen')
+// Grenzen: 1 ms früher hat BALD_A noch einen Tag und 1 ms (still), ALT_A noch 1 ms (Vorwarnung statt abgelaufen).
+const knapp = wendeBekannteAn(VIER, [], morgen - 1)
+assert.deepEqual(knapp.baldAb, [ALT_A], '1 ms vor Ablauf: Vorwarnung; ein Tag und 1 ms: still')
+assert.deepEqual(knapp.abgelaufen, [ALT_B])
+assert.deepEqual(wendeBekannteAn(VIER, [], am('2026-12-16T23:59:59.999Z')).baldAb, [BALD_A, BALD_B], 'letzte Millisekunde des bis-Tags: Vorwarnung')
+assert.deepEqual(wendeBekannteAn([SPAET_A], [], am('2026-12-17T00:00:00Z')).baldAb, [SPAET_A], 'SPAET_A einen Tag vor Ablauf')
+const vorAus = await fahre([], { eintraege: VIER, jetztMs: morgen })
+assert.deepEqual(vorAus.zeilen, [abgelaufenZeile(ALT_A), abgelaufenZeile(ALT_B), baldAbZeile(BALD_A), baldAbZeile(BALD_B)], 'nimmBekannteAb druckt abgelaufene, dann Vorwarnungen')
+assert.ok(vorAus.zeilen.every((z) => !z.startsWith('ALARM')), 'Vorwarnung ist kein ALARM (tools/alarm-issue.mjs)')
+const vorPost = await fahre([lauf(SPRECHER)], { eintraege: VIER, jetztMs: morgen })
+assert.deepEqual(vorPost.gesendet, [['L1', 'bekannt bis 2026-12-16: Notiz Mängel Stillstand:.*— gestiegen: sprecher']], 'mit Vorwarnung: weiter genau ein POST')
 
 // Der echte Eintrag im Repo trifft den Text, den bestand-bauen.yml erzeugt, und nur ihn.
 const echt = ladeBekannte()

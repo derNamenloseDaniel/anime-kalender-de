@@ -13,7 +13,7 @@
 import type { NewsBeleg, NewsEintrag, NewsMeldung } from '../../shared/types.ts'
 import { anbieterVon, belegTyp } from '../../shared/beleg-anbieter.ts'
 import { apiBelegFehler } from './beleg-api.ts'
-import { log } from './util.ts'
+import { log, warn } from './util.ts'
 
 export interface Entfallen {
   titel: string
@@ -26,11 +26,18 @@ export interface Entfallen {
 const glatt = (s: string): string =>
   `-${s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-')}-`.replace(/-+/g, '-')
 
-/** Die Namen, unter denen ein Artikel dem Titel gewidmet sein kann: Anzeigename, Kennung ohne Nummer, jeweils auch der Teil vor dem Doppelpunkt. */
-function namenVon(e: Pick<NewsEintrag, 'titel' | 'slug'>): string[] {
-  const roh = [e.titel, e.titel.split(':')[0]!, e.slug.replace(/-\d+$/, '')]
+/**
+ * Die Namen, unter denen ein Artikel dem Titel gewidmet sein kann: Anzeigename, Kennung ohne Nummer, jeweils auch der Teil vor dem Doppelpunkt.
+ * Ein Eintrag aus dem Termin-Verlauf zu einem Titel, den der Bestand nicht mehr kennt, trägt keinen `slug` (`news-verlauf.ts`, `verlaufsKette`):
+ * dann zählt nur der Anzeigename; gemeldet wird das in `entdoppeleUndMelde` (`eintraegeOhneSlug`).
+ */
+function namenVon(e: Pick<NewsEintrag, 'titel'> & Partial<Pick<NewsEintrag, 'slug'>>): string[] {
+  const roh = [e.titel, e.titel.split(':')[0]!, ...(e.slug ? [e.slug.replace(/-\d+$/, '')] : [])]
   return [...new Set(roh.map(glatt))].filter((n) => n.length >= 7)
 }
+
+/** Die Einträge ohne `slug` (fehlt oder leer); `entdoppeleUndMelde` meldet sie gezählt, damit der Ausfall der Namensform nicht still bleibt. */
+export const eintraegeOhneSlug = (eintraege: NewsEintrag[]): NewsEintrag[] => eintraege.filter((e) => !e.slug)
 
 function glatterPfad(url: string): string {
   let pfad = url
@@ -138,6 +145,11 @@ export function entdoppeleUndMelde(eintraege: NewsEintrag[]): NewsEintrag[] {
   const r = entdoppeleBelege(eintraege)
   log(`Belege je Anbieter: ${r.entfallen.length} von ${r.vorher} entfallen (stärkster je Anbieter und Typ bleibt)`)
   for (const x of r.entfallen.slice(0, 5)) log(`  ${x.titel} (${x.am}): bleibt ${x.behalten}, entfällt ${x.entfallen}`)
+  const ohneSlug = eintraegeOhneSlug(eintraege)
+  if (ohneSlug.length) {
+    const beispiele = ohneSlug.slice(0, 5).map((e) => `${e.titel} (${e.am}, Kennung ${e.titelId})`).join('; ')
+    warn(`WARNUNG: News-Einträge ohne Adress-Kennung (slug): ${ohneSlug.length} von ${eintraege.length}, Belege nur über den Titel zugeordnet — ${beispiele}${ohneSlug.length > 5 ? '; …' : ''}`)
+  }
   const fehler = belegFehler(eintraege, r)
   if (fehler.length) throw new Error(fehler.join('\n'))
   return r.eintraege

@@ -9,7 +9,8 @@
 import type { Quelle, Release, StreamLink, Title } from '../shared/types.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
 import { belegterWeg, handbelegFuer, hatHandbelegQuelle, HANDBELEG_SAGT, istDeutschBelegt, istSprachNotiz, netflixOriginalMitSynchro, quelleAusHandbeleg } from './lib/deutsch-belegt.ts'
-import { cartoonPasstZumTermin, findeTitel, quellenName, SPRACH_NOTIZEN, taktDerMeldung, teilAusUeberschrift } from './lib/meldungen.ts'
+import { cartoonPasstZumTermin, findeTitel, quellenName, SPRACH_NOTIZEN, taktDerMeldung } from './lib/meldungen.ts'
+import { teilAusUeberschrift } from './lib/reihen-teil.ts'
 
 const fehler: string[] = []
 const pruefe = (name: string, ok: boolean, info?: unknown) => {

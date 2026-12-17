@@ -10,7 +10,7 @@
  *   node tools/wissen-kopf.mjs --schreiben Verzeichnis neu erzeugen (Kurzlage muss schon stehen)
  *   ... --nur <datei>                      zusätzlich zu Gate oder --schreiben: nur diese eine Datei aus DATEIEN (voller Pfad oder Kurzname wie
  *                                          `betrieb.md`); eine fremde Datei oder ein fehlender Wert ist Exit 1, nie „alle“ (N-483)
- *   node tools/wissen-kopf.mjs --liste    Dateien in docs/wissen über der Grenze, denen der Kopf noch fehlt (nur melden, Exit 0)
+ *   node tools/wissen-kopf.mjs --liste     Dateien in docs/wissen über der Grenze, denen der Kopf noch fehlt (nur melden, Exit 0)
  *
  * Reine Logik: `verzeichnisNeu(text)` und `kopfFehler(text)`. Titel im Verzeichnis ohne Backticks, damit Wächter, die Code-Namen und
  * Pfade in Backticks zählen (`wissen-pfade`, `wissen-bezeichner`, `wissen-zeilen`), keine Doppelfunde bekommen.

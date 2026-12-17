@@ -14,7 +14,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { istSuchadresse, pillenZiel } from '../shared/pillen-ziel.ts'
+import { istDiscSuchausnahme, istSuchadresse, pillenZiel } from '../shared/pillen-ziel.ts'
 import { amazonEanUrl, primeVideoSearchUrl } from '../shared/plattform-suche.ts'
 import type { Release, Title } from '../shared/types.ts'
 import { discSuchausnahmen, suchadressenFehler, termineOhneTitelseite } from './lib/pillen-ziel-fehler.ts'
@@ -47,6 +47,7 @@ const SUCHEN = [
 pruefe('istSuchadresse erkennt die Suchen aller Anbieter', SUCHEN.every(istSuchadresse), SUCHEN.filter((u) => !istSuchadresse(u)))
 const SEITEN = ['https://plus.rtl.de/heidi-classics-p_269133', 'https://animationdigitalnetwork.com/de/video/427-sailor-moon?s=2', 'https://www.amazon.de/gp/video/detail/B0TEST', 'https://www.youtube.com/watch?v=abc']
 pruefe('istSuchadresse: Titelseiten (auch ADN ?s=2 = Staffel) sind keine Suche', !SEITEN.some(istSuchadresse), SEITEN.filter(istSuchadresse))
+pruefe('istDiscSuchausnahme: nur der Disc-Kauflink über die Amazon-Suche (bis derNamenloseDaniel/anime-kalender-de#7146)', istDiscSuchausnahme('disc', 'https://www.amazon.de/s?k=4020628530846') && !istDiscSuchausnahme('primevideo', 'https://www.amazon.de/s?k=x') && !istDiscSuchausnahme('disc', 'https://www.netflix.com/search?q=x'))
 pruefe('RTL+ ohne Adresse: kein Ziel (keine Suche)', pillenZiel({ platform: 'rtlplus' }) === undefined)
 pruefe('Suchadresse als Adresse zählt wie keine', SUCHEN.every((u) => pillenZiel({ platform: 'rtlplus', url: u }) === undefined && pillenZiel({ platform: 'primevideo', buyUrl: u }) === undefined))
 pruefe('Adresse geht vor', pillenZiel({ platform: 'rtlplus', url: 'https://plus.rtl.de/x' })?.art === 'direkt')
@@ -66,6 +67,11 @@ pruefe('Ohne Adresse: kein Ziel', pillenZiel({ platform: 'netflix' }) === undefi
 const eintrag = { platform: 'netflix', titleDe: 'LEGO One Piece', search: 'LEGO One Piece' } as unknown as CuratedEntry
 pruefe('pickPlatformUrl ohne Deeplink: keine Adresse (keine Suche)', pickPlatformUrl(eintrag, undefined) === undefined)
 pruefe('pickPlatformUrl: Weg des Titels gilt', pickPlatformUrl(eintrag, { streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }] } as unknown as Title) === 'https://www.netflix.com/title/1')
+/* Yu-Gi-Oh! (481, PR-Datenbau 17.12.2026): der Prime-Weg des Titels war der AniList-Rückfall, eine Suche; 11-3-3 entfernt ihn erst nach Phase 05. */
+const prime = { platform: 'primevideo', titleDe: 'Yu-Gi-Oh!' } as unknown as CuratedEntry
+const yugioh = { streams: [{ platform: 'primevideo', url: 'https://www.amazon.de/s?k=Yu-Gi-Oh!&i=instant-video' }, { platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0X' }] } as unknown as Title
+pruefe('pickPlatformUrl: Suche als Weg des Titels zählt nicht, der nächste Weg desselben Anbieters gilt', pickPlatformUrl(prime, yugioh) === 'https://www.amazon.de/gp/video/detail/B0X', pickPlatformUrl(prime, yugioh))
+pruefe('pickPlatformUrl: nur eine Suche als Weg des Titels → keine Adresse', pickPlatformUrl(prime, { streams: [yugioh.streams[0]] } as unknown as Title) === undefined)
 
 /* 2. Der Bau-Wächter. */
 const termin = (platform: string, extra: Partial<Release> = {}): Release =>

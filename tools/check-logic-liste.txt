@@ -135,6 +135,7 @@ pipeline/check-auto-disc-handeintrag.ts
 pipeline/check-banner-ersatz.ts
 pipeline/check-banner-franchise.ts
 pipeline/check-banner-serienbild.ts
+pipeline/check-banner-vorladen.ts
 pipeline/check-beleg-abzeichen.ts
 pipeline/check-beleg-adresswechsel.ts
 pipeline/check-beleg-anbieter.ts

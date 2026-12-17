@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-17T00:01:56.647Z",
+  "scrapedAt": "2026-12-17T12:02:17.038Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 10,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -20,6 +20,21 @@
         {
           "iso": "2026-12-17",
           "context": "iche Angebote rund um »The Eminence in Shadow«, die ausschließlich am 17. Dezember 2026 bis 23:59 Uhr gelten. Wir fassen zusammen. 36 Produk"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »Would You Like To Be a Tanuki?« steht fest + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1086425/start-von-would-you-like-to-be-a-tanuki/",
+      "publishedAt": "2026-12-17",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-07",
+          "context": "»Omae, Tanuki ni Naranee ka?«) wurde heute verkündet, dass die Serie im Juli 2027 im japanischen Fernsehen startet. Ein neues Visual findet"
         }
       ],
       "dub": "unklar",

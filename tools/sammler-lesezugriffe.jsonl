@@ -141,7 +141,6 @@
 {"datei":"pipeline/check-disc-anisearch-bestand.ts","liest":"data/disc-ausgaben.json","grund":"Bestandsprüfung (Z.27): Disc-Ausgaben je Titel als Ganzes, nur Warnzeile mit Tagesfrist, kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-archiv-bestand.ts","liest":"data/anisearch.json","grund":"Bestandsprüfung (Z.17): Brücke für besitzerVon als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-archiv-bestand.ts","liest":"data/disc-archiv-stand.json","grund":"Bestandsprüfung (Z.15): Ratschen-Stand (höchstens, Kennungen), Handpflege, als Ganzes, kein fester Schlüssel"}
-{"datei":"pipeline/check-disc-handlinks-bestand.ts","liest":"data/disc-handlinks-stand.json","grund":"Bestandsprüfung (Z.14): Ratschen-Stand der Handlinks (höchstens, Slugs), als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-ohne-lesequelle-bestand.ts","liest":"data/anime-ids.json","grund":"Bestandswächter (Z.15): Brücke aniSearch-Kennungen als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-ohne-lesequelle-bestand.ts","liest":"data/anisearch.json","grund":"Bestandswächter (Z.14): aniSearch-Einträge als Ganzes (Titel ohne Eintrag werden gemeldet), kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-ohne-lesequelle-bestand.ts","liest":"data/disc-ausgaben.json","grund":"Bestandswächter (Z.13): Disc-Termine je Titel als Ganzes, kein fester Schlüssel"}

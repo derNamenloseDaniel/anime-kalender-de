@@ -137,7 +137,7 @@ Rund 60 brechen (Zusicherungen: Cartoon-Aufnahme, Crunchyroll-Batch/Auftakt/Kata
 | Datei | zählt | Wert/Grenze | je Titel | Wirkung |
 |---|---|---|---|---|
 | `data/streaming-luecke-stand.json` | Haupttitel ohne Streaming-Weg / ohne Weg | 06.11.: 1.044/316; heute 990/201 | ja | Warnung |
-| `data/disc-archiv-stand.json`, `disc-handlinks-stand.json`, `disc-suchlinks-stand.json` | Disc ohne Verweis / Handlink ohne EAN / Namenssuche | 20 / 12 (13) / 33 (39) | ja | Warnung |
+| `data/disc-archiv-stand.json`, `disc-suchlinks-stand.json` | Disc ohne Verweis / Namenssuche (Handlink-Ratsche entfiel 17.12.2026: Produktseite ist das Ziel) | 20 / 0 (seit 17.12.2026 nie eine Suche) | ja | Warnung |
 | `data/gleiche-adresse-stand.json` | Amazon-Seite mit Handbelegen zweier Titel | Grenze 0, erlaubt 6 | ja | Warnung |
 | `check-cover-vorschau-bestand.ts` | Cover, aber Standardbild als Vorschau | Grenze 27 | ja | Warnung |
 | `check-prime-seite-ohne-weg-bestand.ts` | Prime-Titelseite ohne Weg | Grenze 290 | ja | Abbruch |

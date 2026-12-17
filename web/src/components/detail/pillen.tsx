@@ -69,7 +69,7 @@ export const istToggo = (url: string | undefined) => /(^|\.)toggo\.de$/i.test(((
 
 export function farbeZuAnbieter(voll: string): string | undefined {
   /* „maxdome (über TMDB)" trägt die Farbe von maxdome (22.09.2026). */
-  const name = voll.replace(/(?<!\s)\s*\(über TMDB\)$/, '')
+  const name = voll.replace(/(^|\S)\s*\(über TMDB\)$/, '$1')
   /*
     **„Amazon Prime" steht nicht in `PLATFORMS`** — dort heißt der Anbieter
     „Prime Video". Seit der Umbenennung am 07.09.2026 („das kanalabo ist

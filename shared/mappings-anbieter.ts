@@ -254,7 +254,7 @@ export function anisearchPlatform(provider: string): PlatformId | undefined {
  * Ergebnis auf Leere prüfen. Werbetarife („… with Ads“) tragen den Namen ihres Anbieters (03.11.2026).
  */
 export function providerName(provider: string): string {
-  const key = canonicalProvider(provider.replace(/(?<![\s-])[\s-]+(standard[\s-]+)?(free[\s-]+)?with[\s-]+ads$/i, ''))
+  const key = canonicalProvider(provider.replace(/(^|[^\s-])[\s-]+(standard[\s-]+)?(free[\s-]+)?with[\s-]+ads$/i, '$1'))
   const treffer = PROVIDER_NAMES[key] ?? PROVIDER_NAMES[provider]
   if (treffer !== undefined) return treffer
   return key.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())

@@ -32,7 +32,7 @@ function ausSammeltitel(sammel: number, titel: Title[], today: string): ReihenRe
 
 /** „Staffel 3 - Teil 2“ wird am Reiter „3.2“, „Staffel 1–5“ „1–5“; Reihenliste und Tooltip behalten den langen Namen. */
 export function reiterKurzform(beschriftung: string): string {
-  return beschriftung.replace(/^Staffel\s+/, '').replace(/(?<!\s)\s*-\s*Teil\s+(\d+(?:–\d+)?)$/, '.$1')
+  return beschriftung.replace(/^Staffel\s+/, '').replace(/(^|\S)\s*-\s*Teil\s+(\d+(?:–\d+)?)$/, '$1.$2')
 }
 
 /**

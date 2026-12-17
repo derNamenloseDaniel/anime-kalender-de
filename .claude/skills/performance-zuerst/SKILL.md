@@ -44,3 +44,9 @@ Messwerte: vorher 412 ms je Takt, 0/7 gelesen; nachher 11 ms, 7/7; Daniels Gegen
 **Lehre:** Keiner der Fehler war am Diff zu sehen. Der eine fiel erst auf, als ein Takt ohne Fortschritt weiterlief, der andere, als ein Regex echte Eingabegrößen sah. Darum fragt man bei jedem Takt „was, wenn er nichts mehr erreicht?“, bei jedem Ausdruck „was, wenn lange Eingabe ohne Treffer?“, und lässt es die Wächter jedes Mal mechanisch tun.
 
 Weitere Fälle hier unten anhängen (Datum, Klasse, Zahlen, Lehre), nicht in die Tabelle.
+
+## Fall 2 (17.12.2026): Regex linear gemacht, aber mit Lookbehind im Web-Bündel
+
+Regex-Bestand in `shared/` und `web/src` mit `(?<!\s)` linear gemacht (gleiche Treffer belegt, 50 000 Leerzeichen > 1 s → < 2 ms). Prüfer-Befund an PR 7135: Lookbehind war im Web-Bündel neu, `vite.config.ts` setzt kein `build.target` (Vite-Standard Safari 14), iOS Safari vor 16.4 scheitert schon beim Parsen, also die ganze Seite. Fix: `(^|\S)\s*…` mit `$1` in der Ersetzung bzw. Leerraum vorher zusammenfassen.
+
+**Lehre:** Ein Umbau für Tempo darf keine Syntax über der Zielgrenze des Baus einführen. In `web/src` und in `shared/`, was `web/src` importiert, kein Lookbehind (`(?<`) und keine andere neuere Syntax, ohne `build.target` und Zielbrowser zu prüfen; in `extension/` (Chrome) ist Lookbehind üblich. Vor dem Umbau mit `grep -rn "(?<" web/src shared` nachsehen, ob es dort schon steht.

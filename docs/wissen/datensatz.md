@@ -5,134 +5,133 @@ Ausgelagert aus `CLAUDE.md` am 18.09.2026, wortgleich. **Wann lesen:** Vor Ände
 **Kurzlage:** Bau und Anzeige: Anzeigelogik in `pipeline/build.ts`, Detail-Panel, Termine und Folgenzählung, Adressen und Slugs. Jeder `##`-Abschnitt ist ein Anlass, ungefähr alt nach neu: die jüngsten (Dezember 2026) stehen am Ende. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`.
 
 <!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->
-- 138 Zwei Ausgaben derselben Staffel beim selben Anbieter — beide werden gezeigt
-- 164 Eine Notiz für Besucher ist keine Notiz über unsere Zuordnung
-- 172 Eine Notiz nennt nur, was der Bildschirm nicht schon sagt (13.10.2026)
-- 180 Ein Teil gehört zu seiner Staffel — gezählt wird über den Namen, nicht über die Position
-- 190 Ein verstrichener Termin ist keine erschienene Folge — und das entscheidet eine Funktion
-- 212 Cartoons sind Titel wie alle anderen — auch im Panel
-- 231 Fernsehen ist ein eigener Anbieter — mit Sender und Sendetagen
-- 271 Ein Film hat Termine, keine Folgen
-- 282 Eine Liste wird nach Entitäten gebündelt, nicht nach Ereignissen
-- 327 Wer die Schreibweise von Adressen im Bestand ändert, prüft jeden Vergleich
-- 340 Ein Slug ist eine Adresse, und Adressen dürfen nicht wandern
-- 402 Ein neues Feld ist erst eingebaut, wenn es am Ziel angekommen ist
-- 437 Ein Riegel prüft den Wert, den er sieht — nicht den, der gleich daraus wird
-- 477 Ein Beleg über eine laufende Serie endet am Prüftag — der Wochenplan läuft weiter (25.09.2026)
-- 499 Poster-Gestaltung: Kalender, Kopfleiste, Navigation (26.09.2026)
-- 576 Link-Vorschau im Poster-Stil (27.09.2026)
-- 606 Standard-Vorschaubild bleibt aktuell (13.10.2026)
-- 616 Neuigkeiten im Detail-Panel (27.09.2026)
-- 632 „0 von 12 erschienen" über einer fertigen Synchro: drei Quellen, keine kam durch (02.10.2026)
-- 657 Folgenliste mit deutscher Flagge (04.10.2026)
-- 663 Magilumière Staffel 2 und das „Im Angebot seit" je Staffel (05.10.2026)
-- 671 Eine Disc nimmt dem Titel das „Im Angebot seit“ nicht (13.10.2026)
-- 675 Kauflink einer Disc: nur Produktseiten, nie eine Suche (17.12.2026)
-- 691 Kauflink einer Disc: EAN zuerst (06.11.2026, abgelöst 17.12.2026)
-- 695 Lückenlisten je Feld des Detail-Panels (14.10.2026)
-- 704 Titel ohne Streaming-Weg: ohne-weg.json nennt den belegten Grund (18.11.2026)
-- 723 Große Cover, Titelrang und Suche in Zeitscheiben (07.10.2026)
-- 737 Ladegewicht des Erstaufrufs und „Wochen-Datei zuerst" (08.10.2026)
-- 793 Wochen-Datei zuerst umgesetzt (08.10.2026)
-- 812 Kachel-Datei: Wochenstart ohne Panel-Daten (25.10.2026)
-- 823 Bilder und CLS am Start behoben (08.10.2026)
-- 832 Gleiche MAL-Kennung bei aniSearch- und AniList-Titeln: 27 Fälle, 4 echte Dubletten (08.10.2026)
-- 857 Datenbank-Vorgabe „Relevanz" mit Gruppen (09.10.2026)
-- 867 Sprecher-Suche hinter der Vorschau sprecher-suche (08.10.2026)
-- 876 Sprecher-Filter der Datenbank (09.10.2026)
-- 885 Rollbare Reihen auf dem Handy: sr-only braucht einen positionierten Vorfahren (08.10.2026)
-- 895 Vergrößertes Cover zeigt ein anderes Plakat als das Panel (Ishura, 08.10.2026)
-- 910 TBT-Befund nach 501–503 und Plakat Dress-Up Darling (08.10.2026)
-- 915 Ein Werk, das auch Anime ist, ist kein Cartoon: Rooster Fighter (09.10.2026)
-- 935 aniSearch-Zeile und AniList-Katalogtitel: ein Werk, eine Zeile (09.10.2026)
-- 974 Lief nur noch früher im Fernsehen (09.10.2026)
-- 985 Herkunftsland im Hauptbestand: land nur bei ≠ JP (09.10.2026)
-- 993 TV-Premiere nur, wo sie belegt ist (09.10.2026)
-- 999 Fußzeile: „belegt“ heißt Stufe stark (09.10.2026)
-- 1005 Datenschutztext folgt dem Datenfluss (09.10.2026)
-- 1009 Saison-Ausblick: kommende Saisons nach Terminschärfe (09.10.2026)
-- 1013 Premiere und Premiere*: Handbeleg premiere am Release (10.10.2026)
-- 1021 Nachleger-Zeilen im Antwortkasten (Daniel, 10.10.2026, Option 2)
-- 1025 Folgenblock in der Überschrift des Antwortkastens (Daniel, 13.10.2026)
-- 1029 Belege: je Aussage und Anbieter nur der stärkste (10.10.2026)
-- 1039 Netflix-Staffelzählung im Handbeleg (01.11.2026)
-- 1046 Dasselbe Werk ohne MAL: Dubletten Stufe 1 (10.10.2026)
-- 1057 Zweitanbieter: Marke im Bau, Zeile unter dem Raster (11.10.2026, Daniel wählte Variante B)
-- 1063 Folgenzahl der Pille: Belegtes ohne, Abgeleitetes mit „≈“ (11.10.2026)
-- 1069 Cover: TMDB, sonst AniList, sonst keins (11.10.2026, Daniel)
-- 1077 Synchro-Beleg am kuratierten Termin und Quellen im Panel (11.10.2026)
-- 1088 Handbelege mit Folgenbereich im Wortlaut tragen dubRanges (11.10.2026)
-- 1092 Cartoons: staffeln am Titel (11.10.2026, Teil 1 von 3)
-- 1099 Weg aus einem sicheren Kalendertermin (11.10.2026)
-- 1105 Cartoons: Wege je Staffel (11.10.2026, Teil 2 von 3)
-- 1113 Cartoons: Wege im Panel falten (14.10.2026, Teil 3 von 3)
-- 1121 Geteilte Crunchyroll-Seiten: Folgenbereich je Titel (11.10.2026)
-- 1129 Crunchyroll: Eine Folge allein ist kein Abwurf (26.10.2026)
-- 1137 Geteilte Prime-Seiten: Folgenbereich je Titel (11.10.2026)
-- 1145 Dublette ohne MAL auf AniList-Seite: Bookworm Staffel 5 (11.10.2026)
-- 1153 Release ohne Titel: Bleach „Memories of Nobody" (12.10.2026)
-- 1161 AniList-Katalogtitel ohne aniSearch-Treffer: eigene Stammdaten, eingefroren (11.10.2026, Daniel)
-- 1177 Eingefrorene Medien für den Hauptbestand: Transformers 2265 und 2268 (29.11.2026)
-- 1183 Fremde Originalschrift bei einem aniSearch-Titel: 1 Fall, Feld geleert (14.10.2026)
-- 1189 Dieselbe aniSearch-Kennung bei mehreren Titeln: 42 Kennungen, alle gewollt (12.10.2026; 41 Kennungen mit 115 …
-- 1199 Deutsche Folgenzahl bei Teilsynchro (12.10.2026)
-- 1207 Eigene Handlungstexte: Faktensammler, Faktenkarte, Wortnähe (12.10.2026)
-- 1229 Snowball Earth: veraltetes „Nein" und stehengebliebene Messung (12.10.2026)
-- 1238 Folgen desselben Tages, Katalog-Release, Komplettabwurf (13.10.2026)
-- 1249 Erfassungswellen von „Im Angebot seit“: Nachbartage nicht mitzählen (13.10.2026)
-- 1260 Eine MAL-Kennung, mehrere aniSearch-Seiten: Messung und Regel „Teilung“ (13.10.2026)
-- 1291 „Im Angebot seit“ 2026: Termine und Kern-Titel fehlten seit 27.08.2026 (13.10.2026)
-- 1298 „Erstveröffentlichung“ statt „Neu bei“ (14.10.2026, F9)
-- 1304 Synchro-Fortschreibung nach den Originalterminen (15.10.2026)
-- 1311 Kalender-Plausibilität: fünf Widersprüche am gebauten Bestand (16.10.2026)
-- 1315 Cartoon-Aufnahme braucht einen Beleg (16.10.2026)
-- 1321 Interne Notizen und Namen aus der Pflege gehören nie in public/data (26.10.2026)
-- 1335 empfehlung.json: Pool für „Was gucke ich als Nächstes?“ (20.10.2026)
-- 1347 Kopfzeile bei TV-Premiere, OmU-Adresse, „seit“ nur ohne Zukunft (21.10.2026)
-- 1353 Handbelege: sonderfolgen für Bonusfolgen der Anbieter-Liste (28.10.2026)
-- 1363 Entfernte Fehlbelege: data/belege-entfernt.yaml (28.10.2026)
-- 1373 Prime-Handbelege: url ist oft die Einstiegsseite (29.10.2026)
-- 1381 Folgen-Zuordnung ohne fremde Adressen (29.10.2026)
-- 1388 Folgen-Zuordnung: aufgeteilte Amazon-Staffeln nach Folgenjahr (31.10.2026)
-- 1392 Eigene Titel aus belegter Ankündigung (04.11.2026)
-- 1401 Jüngere Kanal-Messung überholt „nicht verfügbar“ (06.11.2026)
-- 1405 Doppelstart: Artikeltext nennt mehr Folgen als observed (13.11.2026)
-- 1409 Termin zählt nur mit tonführender Quelle als Synchro-Beleg (17.11.2026)
-- 1415 Gründe ohne Weg messen: tools/ohne-weg-gruende.ts (19.11.2026)
-- 1445 Welcher Handbeleg gewinnt je Titel und Plattform (19.11.2026, PR 4312)
-- 1451 Letzte „offen“-Fälle bei JustWatch (19.11.2026)
-- 1457 Die letzten sechs „offen“ (20.11.2026, Zweig fix/ohne-weg-offen-6)
-- 1467 JustWatch-Handzuordnung und Wächter „anderes Werk“ (30.11.2026, Zweig fix/jw-handzuordnung)
-- 1474 Gegenprobe ohne Weg: Gibt es für kein-angebot, nur-disc, nur-kauf einen Abo-Weg mit Deutsch in den Repo-Quell…
-- 1503 Pokémon: deutsche Staffelgrenzen innerhalb der Sammeltitel (20.11.2026)
-- 1510 Pokémon Horizonte: eigene Staffeln 1–4 im AniList-Sammeleintrag (20.11.2026)
-- 1519 TMDB-Anbieterliste als Kopie des Namensvetters: Stargazer 120892 (22.11.2026)
-- 1523 Pokémon Horizonte: Aktivierung der Staffel-Titel, was der Bau-Vergleich übersah (22.11.2026)
-- 1538 Filterebene Titel/Weg (22.11.2026)
-- 1542 Quelle unter der Handlung (24.11.2026)
-- 1546 Angekündigte Staffel ohne eigene Seite: The Mighty Nein Staffel 2 (24.11.2026)
-- 1552 Staffel-Reiter im Panel (24.11.2026, F157 Welle 1c)
-- 1563 Reihen-Reiter am Antwortkasten (24.11.2026, F157)
-- 1576 Pokémon Horizonte wieder ein Titel, jede Staffel ein Abschnitt (F157, 24.11.2026)
-- 1587 Folgen vor dem ersten Termin (26.11.2026, The Mighty Nein)
-- 1593 Handbeleg-Nein nach dem Starttag widerlegt den deutschen Start (27.11.2026, Last Boss Queen)
-- 1601 Neulistung ist kein „Neu bei …“ (27.11.2026, Exception)
-- 1605 Stream-Reiter: kein „nur Untertitel“, jeder Prime-Kanal einmal (26.11.2026, PR 5107)
-- 1609 OmU erreicht nie einen Besucher (Daniel, 26.11.2026)
-- 1613 Anbieter-Zuschnitt: FranchiseMember.anbieterStaffel (28.11.2026, Staffelzuschnitt 2/4)
-- 1617 Trailer-Knopf: kein Review, kein ganzer Film (28.11.2026)
-- 1621 Ohne Katalog ist ohne-synchro.json der Vorstand (29.11.2026)
-- 1625 Handweg für jpEnd bei reinen aniSearch-Titeln: bis im Eintrag (29.11.2026)
-- 1629 Reihentitel mit „…“: „Es war einmal …“ statt „… der Mensch“ (29.11.2026, Daniel)
-- 1633 Disc-Bonus erbt die Tonspur der Ausgabe nicht (29.11.2026, Auftrag anisearch-bonus-falle)
-- 1637 Disc-Weg bei Bonus-/OVA-Titeln: kein falscher Weg, nur eine Sammelbox vor der Einzelausgabe (29.11.2026, Aufl…
-- 1643 findeTitel: gleicher Name bei mehreren Titeln ist mehrdeutig, nicht der erste der Liste (13.12.2026, Auftrag …
-- 1649 Belegart am Weg: dubBeleg (03.12.2026, Daniel: „wie genau wir es belegt haben“)
-- 1653 hauptstaffeln: TV-Teil mit beiwerk: true zählt immer, ONA mit beiwerk nie (04.12.2026, Auftrag Q6az, nur Befu…
-- 1670 Sammelzeile „Episode N bis M“ bei Titel ohne Folgenzahl wird ein Termin mit Folgenbereich (12.12.2026, Auftra…
-- 1674 Wege: leere Adresse aus JustWatch füllen (14.12.2026, Auftrag N-385)
-- 1678 Folgenzahl ausgebliebener CR-Folgen (14.12.2026)
-- 1682 Befund des Sammlers kommt auch an spät entstandenen Crunchyroll-Wegen an (16.12.2026, Auftrag N-414)
+- 137 Zwei Ausgaben derselben Staffel beim selben Anbieter — beide werden gezeigt
+- 163 Eine Notiz für Besucher ist keine Notiz über unsere Zuordnung
+- 171 Eine Notiz nennt nur, was der Bildschirm nicht schon sagt (13.10.2026)
+- 179 Ein Teil gehört zu seiner Staffel — gezählt wird über den Namen, nicht über die Position
+- 189 Ein verstrichener Termin ist keine erschienene Folge — und das entscheidet eine Funktion
+- 211 Cartoons sind Titel wie alle anderen — auch im Panel
+- 230 Fernsehen ist ein eigener Anbieter — mit Sender und Sendetagen
+- 270 Ein Film hat Termine, keine Folgen
+- 281 Eine Liste wird nach Entitäten gebündelt, nicht nach Ereignissen
+- 326 Wer die Schreibweise von Adressen im Bestand ändert, prüft jeden Vergleich
+- 339 Ein Slug ist eine Adresse, und Adressen dürfen nicht wandern
+- 401 Ein neues Feld ist erst eingebaut, wenn es am Ziel angekommen ist
+- 436 Ein Riegel prüft den Wert, den er sieht — nicht den, der gleich daraus wird
+- 476 Ein Beleg über eine laufende Serie endet am Prüftag — der Wochenplan läuft weiter (25.09.2026)
+- 498 Poster-Gestaltung: Kalender, Kopfleiste, Navigation (26.09.2026)
+- 575 Link-Vorschau im Poster-Stil (27.09.2026)
+- 605 Standard-Vorschaubild bleibt aktuell (13.10.2026)
+- 615 Neuigkeiten im Detail-Panel (27.09.2026)
+- 631 „0 von 12 erschienen" über einer fertigen Synchro: drei Quellen, keine kam durch (02.10.2026)
+- 656 Folgenliste mit deutscher Flagge (04.10.2026)
+- 662 Magilumière Staffel 2 und das „Im Angebot seit" je Staffel (05.10.2026)
+- 670 Eine Disc nimmt dem Titel das „Im Angebot seit“ nicht (13.10.2026)
+- 674 Kauflink einer Disc: nur Produktseiten, nie eine Suche (17.12.2026)
+- 682 Lückenlisten je Feld des Detail-Panels (14.10.2026)
+- 691 Titel ohne Streaming-Weg: ohne-weg.json nennt den belegten Grund (18.11.2026)
+- 710 Große Cover, Titelrang und Suche in Zeitscheiben (07.10.2026)
+- 724 Ladegewicht des Erstaufrufs und „Wochen-Datei zuerst" (08.10.2026)
+- 780 Wochen-Datei zuerst umgesetzt (08.10.2026)
+- 799 Kachel-Datei: Wochenstart ohne Panel-Daten (25.10.2026)
+- 810 Bilder und CLS am Start behoben (08.10.2026)
+- 819 Gleiche MAL-Kennung bei aniSearch- und AniList-Titeln: 27 Fälle, 4 echte Dubletten (08.10.2026)
+- 844 Datenbank-Vorgabe „Relevanz" mit Gruppen (09.10.2026)
+- 854 Sprecher-Suche hinter der Vorschau sprecher-suche (08.10.2026)
+- 863 Sprecher-Filter der Datenbank (09.10.2026)
+- 872 Rollbare Reihen auf dem Handy: sr-only braucht einen positionierten Vorfahren (08.10.2026)
+- 882 Vergrößertes Cover zeigt ein anderes Plakat als das Panel (Ishura, 08.10.2026)
+- 897 TBT-Befund nach 501–503 und Plakat Dress-Up Darling (08.10.2026)
+- 902 Ein Werk, das auch Anime ist, ist kein Cartoon: Rooster Fighter (09.10.2026)
+- 922 aniSearch-Zeile und AniList-Katalogtitel: ein Werk, eine Zeile (09.10.2026)
+- 961 Lief nur noch früher im Fernsehen (09.10.2026)
+- 972 Herkunftsland im Hauptbestand: land nur bei ≠ JP (09.10.2026)
+- 980 TV-Premiere nur, wo sie belegt ist (09.10.2026)
+- 986 Fußzeile: „belegt“ heißt Stufe stark (09.10.2026)
+- 992 Datenschutztext folgt dem Datenfluss (09.10.2026)
+- 996 Saison-Ausblick: kommende Saisons nach Terminschärfe (09.10.2026)
+- 1000 Premiere und Premiere*: Handbeleg premiere am Release (10.10.2026)
+- 1008 Nachleger-Zeilen im Antwortkasten (Daniel, 10.10.2026, Option 2)
+- 1012 Folgenblock in der Überschrift des Antwortkastens (Daniel, 13.10.2026)
+- 1016 Belege: je Aussage und Anbieter nur der stärkste (10.10.2026)
+- 1026 Netflix-Staffelzählung im Handbeleg (01.11.2026)
+- 1033 Dasselbe Werk ohne MAL: Dubletten Stufe 1 (10.10.2026)
+- 1044 Zweitanbieter: Marke im Bau, Zeile unter dem Raster (11.10.2026, Daniel wählte Variante B)
+- 1050 Folgenzahl der Pille: Belegtes ohne, Abgeleitetes mit „≈“ (11.10.2026)
+- 1056 Cover: TMDB, sonst AniList, sonst keins (11.10.2026, Daniel)
+- 1064 Synchro-Beleg am kuratierten Termin und Quellen im Panel (11.10.2026)
+- 1075 Handbelege mit Folgenbereich im Wortlaut tragen dubRanges (11.10.2026)
+- 1079 Cartoons: staffeln am Titel (11.10.2026, Teil 1 von 3)
+- 1086 Weg aus einem sicheren Kalendertermin (11.10.2026)
+- 1092 Cartoons: Wege je Staffel (11.10.2026, Teil 2 von 3)
+- 1100 Cartoons: Wege im Panel falten (14.10.2026, Teil 3 von 3)
+- 1108 Geteilte Crunchyroll-Seiten: Folgenbereich je Titel (11.10.2026)
+- 1116 Crunchyroll: Eine Folge allein ist kein Abwurf (26.10.2026)
+- 1124 Geteilte Prime-Seiten: Folgenbereich je Titel (11.10.2026)
+- 1132 Dublette ohne MAL auf AniList-Seite: Bookworm Staffel 5 (11.10.2026)
+- 1140 Release ohne Titel: Bleach „Memories of Nobody" (12.10.2026)
+- 1148 AniList-Katalogtitel ohne aniSearch-Treffer: eigene Stammdaten, eingefroren (11.10.2026, Daniel)
+- 1164 Eingefrorene Medien für den Hauptbestand: Transformers 2265 und 2268 (29.11.2026)
+- 1170 Fremde Originalschrift bei einem aniSearch-Titel: 1 Fall, Feld geleert (14.10.2026)
+- 1176 Dieselbe aniSearch-Kennung bei mehreren Titeln: 42 Kennungen, alle gewollt (12.10.2026; 41 Kennungen mit 115 …
+- 1186 Deutsche Folgenzahl bei Teilsynchro (12.10.2026)
+- 1194 Eigene Handlungstexte: Faktensammler, Faktenkarte, Wortnähe (12.10.2026)
+- 1216 Snowball Earth: veraltetes „Nein" und stehengebliebene Messung (12.10.2026)
+- 1225 Folgen desselben Tages, Katalog-Release, Komplettabwurf (13.10.2026)
+- 1236 Erfassungswellen von „Im Angebot seit“: Nachbartage nicht mitzählen (13.10.2026)
+- 1247 Eine MAL-Kennung, mehrere aniSearch-Seiten: Messung und Regel „Teilung“ (13.10.2026)
+- 1278 „Im Angebot seit“ 2026: Termine und Kern-Titel fehlten seit 27.08.2026 (13.10.2026)
+- 1285 „Erstveröffentlichung“ statt „Neu bei“ (14.10.2026, F9)
+- 1291 Synchro-Fortschreibung nach den Originalterminen (15.10.2026)
+- 1298 Kalender-Plausibilität: fünf Widersprüche am gebauten Bestand (16.10.2026)
+- 1302 Cartoon-Aufnahme braucht einen Beleg (16.10.2026)
+- 1308 Interne Notizen und Namen aus der Pflege gehören nie in public/data (26.10.2026)
+- 1322 empfehlung.json: Pool für „Was gucke ich als Nächstes?“ (20.10.2026)
+- 1334 Kopfzeile bei TV-Premiere, OmU-Adresse, „seit“ nur ohne Zukunft (21.10.2026)
+- 1340 Handbelege: sonderfolgen für Bonusfolgen der Anbieter-Liste (28.10.2026)
+- 1350 Entfernte Fehlbelege: data/belege-entfernt.yaml (28.10.2026)
+- 1360 Prime-Handbelege: url ist oft die Einstiegsseite (29.10.2026)
+- 1368 Folgen-Zuordnung ohne fremde Adressen (29.10.2026)
+- 1375 Folgen-Zuordnung: aufgeteilte Amazon-Staffeln nach Folgenjahr (31.10.2026)
+- 1379 Eigene Titel aus belegter Ankündigung (04.11.2026)
+- 1388 Jüngere Kanal-Messung überholt „nicht verfügbar“ (06.11.2026)
+- 1392 Doppelstart: Artikeltext nennt mehr Folgen als observed (13.11.2026)
+- 1396 Termin zählt nur mit tonführender Quelle als Synchro-Beleg (17.11.2026)
+- 1402 Gründe ohne Weg messen: tools/ohne-weg-gruende.ts (19.11.2026)
+- 1432 Welcher Handbeleg gewinnt je Titel und Plattform (19.11.2026, PR 4312)
+- 1438 Letzte „offen“-Fälle bei JustWatch (19.11.2026)
+- 1444 Die letzten sechs „offen“ (20.11.2026, Zweig fix/ohne-weg-offen-6)
+- 1454 JustWatch-Handzuordnung und Wächter „anderes Werk“ (30.11.2026, Zweig fix/jw-handzuordnung)
+- 1461 Gegenprobe ohne Weg: Gibt es für kein-angebot, nur-disc, nur-kauf einen Abo-Weg mit Deutsch in den Repo-Quell…
+- 1490 Pokémon: deutsche Staffelgrenzen innerhalb der Sammeltitel (20.11.2026)
+- 1497 Pokémon Horizonte: eigene Staffeln 1–4 im AniList-Sammeleintrag (20.11.2026)
+- 1506 TMDB-Anbieterliste als Kopie des Namensvetters: Stargazer 120892 (22.11.2026)
+- 1510 Pokémon Horizonte: Aktivierung der Staffel-Titel, was der Bau-Vergleich übersah (22.11.2026)
+- 1525 Filterebene Titel/Weg (22.11.2026)
+- 1529 Quelle unter der Handlung (24.11.2026)
+- 1533 Angekündigte Staffel ohne eigene Seite: The Mighty Nein Staffel 2 (24.11.2026)
+- 1539 Staffel-Reiter im Panel (24.11.2026, F157 Welle 1c)
+- 1550 Reihen-Reiter am Antwortkasten (24.11.2026, F157)
+- 1563 Pokémon Horizonte wieder ein Titel, jede Staffel ein Abschnitt (F157, 24.11.2026)
+- 1574 Folgen vor dem ersten Termin (26.11.2026, The Mighty Nein)
+- 1580 Handbeleg-Nein nach dem Starttag widerlegt den deutschen Start (27.11.2026, Last Boss Queen)
+- 1588 Neulistung ist kein „Neu bei …“ (27.11.2026, Exception)
+- 1592 Stream-Reiter: kein „nur Untertitel“, jeder Prime-Kanal einmal (26.11.2026, PR 5107)
+- 1596 OmU erreicht nie einen Besucher (Daniel, 26.11.2026)
+- 1600 Anbieter-Zuschnitt: FranchiseMember.anbieterStaffel (28.11.2026, Staffelzuschnitt 2/4)
+- 1604 Trailer-Knopf: kein Review, kein ganzer Film (28.11.2026)
+- 1608 Ohne Katalog ist ohne-synchro.json der Vorstand (29.11.2026)
+- 1612 Handweg für jpEnd bei reinen aniSearch-Titeln: bis im Eintrag (29.11.2026)
+- 1616 Reihentitel mit „…“: „Es war einmal …“ statt „… der Mensch“ (29.11.2026, Daniel)
+- 1620 Disc-Bonus erbt die Tonspur der Ausgabe nicht (29.11.2026, Auftrag anisearch-bonus-falle)
+- 1624 Disc-Weg bei Bonus-/OVA-Titeln: kein falscher Weg, nur eine Sammelbox vor der Einzelausgabe (29.11.2026, Aufl…
+- 1630 findeTitel: gleicher Name bei mehreren Titeln ist mehrdeutig, nicht der erste der Liste (13.12.2026, Auftrag …
+- 1636 Belegart am Weg: dubBeleg (03.12.2026, Daniel: „wie genau wir es belegt haben“)
+- 1640 hauptstaffeln: TV-Teil mit beiwerk: true zählt immer, ONA mit beiwerk nie (04.12.2026, Auftrag Q6az, nur Befu…
+- 1657 Sammelzeile „Episode N bis M“ bei Titel ohne Folgenzahl wird ein Termin mit Folgenbereich (12.12.2026, Auftra…
+- 1661 Wege: leere Adresse aus JustWatch füllen (14.12.2026, Auftrag N-385)
+- 1665 Folgenzahl ausgebliebener CR-Folgen (14.12.2026)
+- 1669 Befund des Sammlers kommt auch an spät entstandenen Crunchyroll-Wegen an (16.12.2026, Auftrag N-414)
 <!-- inhalt-ende -->
 
 ## Zwei Ausgaben derselben Staffel beim selben Anbieter — beide werden gezeigt
@@ -674,23 +673,11 @@ Eine Quelle für Folgentage gibt es nicht (aniSearch-Folgen nennen nur Nummern; 
 
 ## Kauflink einer Disc: nur Produktseiten, nie eine Suche (17.12.2026)
 
-Daniel, 17.12.2026: „keine suchadresse … dürfen wir auch nirgends benutzen“, ausdrücklich auch für Disc-Kauflinks. Reihenfolge
-`discKaufUrl` / `buyUrlNachVerschiebung` / `kaufwegFuerDiscs` (`pipeline/lib/disc-ean.ts`): **Handlink eines anderen Händlers >
-Produktseite zur ASIN der eindeutigen EAN (`data/disc-asin.json`, `zuordnung`: EAN → ASIN) > ASIN eines Amazon-Handlinks
-(`/dp/`, `/<Titel>/dp/`, `/gp/product/`, nur amazon.de) > kein Kauflink**. Jeder Amazon-Link ist `https://www.amazon.de/dp/<ASIN>`
-(`amazonProduktUrl`, ohne Partner-Kennung). `kaufwegFuerDiscs` (11-1) ist die letzte Stelle und entfernt eine Amazon-Suche aus
-einer Quelle. Titel-Wege aus der EAN (`disc-haendler-weg.ts`) nur mit ASIN. Was ohne ASIN bleibt, schreibt
-`npm run data:disc:asin-offen` (nach einem Bau) als Restliste mit Titel und EAN nach `data/disc-asin-offen.json`; amazon.de ist aus
-der Cloud gesperrt, ein lokaler Lauf löst die Liste auf und trägt EAN → ASIN in `data/disc-asin.json` ein. **Gemessen** (Simulation
-auf dem Live-Bestand 17.12.2026, `releases.json`/`titles.json`): Disc-Termine vorher 198 EAN-Suchen, 63 Namenssuchen, 10 `/dp/`;
-nachher 34 `/dp/`, 237 ohne Kauflink (155 davon mit EAN). Titel-Wege vorher 424 EAN-Suchen, nachher 0 (422 auf der Restliste).
-Tests: `check-disc-ean.ts`, `check-disc-kaufweg-auto.ts`, `check-disc-haendler-weg.ts`, `check-disc-asin-offen.ts`. Die
-Handlink-Ratsche (`check-disc-handlinks-bestand.ts`, „Handlinks ohne EAN dürfen nur weniger werden“) entfiel: Eine Produktseite
-ist jetzt das Ziel, nicht der Rest.
-
-## Kauflink einer Disc: EAN zuerst (06.11.2026, abgelöst 17.12.2026)
-
-Reihenfolge `discKaufUrl` / `buyUrlNachVerschiebung` / `kaufwegFuerDiscs` (`pipeline/lib/disc-ean.ts`): **eindeutige EAN-Suche (`amazon.de/s?k=<EAN>`) > Handlink > Namenssuche** (vorher Handlink zuerst, 27.10.2026). Grund: Amazon-Händler ersetzen Angebote unter derselben `/dp/`-Adresse, die EAN-Suche findet immer die Ausgabe selbst. „Eindeutig“ heißt `discEan`: genau eine Ausgabe (Bezeichnung, Verlage, Umfang) von Titel und Tag. Ein Handlink bleibt, wenn die EAN fehlt oder mehrdeutig ist und wenn er nicht zu Amazon gehört (`buyUrl` trägt nur einen Link, ein zweiter Weg ist im Datenmodell nicht vorgesehen). Wächter: `pipeline/check-disc-ean.ts`, `check-disc-kaufweg-auto.ts`. Was als Amazon-Handlink ohne eindeutige EAN übrig bleibt (12 am 09.11.2026, `amazonLinkArt` = `produkt`, auch `amazon.de/<Titel>/dp/<ASIN>`), kann veralten: `pipeline/check-disc-handlinks-bestand.ts` (check:bestand) listet es mit Titel und Datum, die Zahl darf nur sinken (`data/disc-handlinks-stand.json`, nur Warnung; Test `check-disc-handlinks.ts`). Ratsche und Stand-Datei entfernt 17.12.2026.
+Daniel, 17.12.2026: nirgends eine Suchadresse. `pipeline/lib/disc-ean.ts`: **Handlink eines anderen Händlers > `amazon.de/dp/<ASIN>` zur
+eindeutigen EAN (`data/disc-asin.json`) > ASIN eines Amazon-Handlinks > kein Kauflink**; `kaufwegFuerDiscs` (11-1) entfernt jede
+Amazon-Suche. Rest ohne ASIN: `npm run data:disc:asin-offen` → `data/disc-asin-offen.json` (lokal auflösen, amazon.de ist aus der Cloud
+gesperrt). Gemessen am Live-Bestand: Disc-Termine 198 EAN- und 63 Namenssuchen → 34 `/dp/`, 237 ohne Link; Titel-Wege 424 → 0.
+Vorher (06.11.–17.12.) galt EAN-Suche > Handlink > Namenssuche; die Handlink-Ratsche entfiel.
 
 ## Lückenlisten je Feld des Detail-Panels (14.10.2026)
 

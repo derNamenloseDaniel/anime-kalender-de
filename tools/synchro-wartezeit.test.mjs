@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { holeSynchroJson, staffelnummern, synchroWartende, synchroWartezeitZeilen } from './synchro-wartezeit.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const URL_BC = 'https://www.crunchyroll.com/de/series/GRE50KV36/black-clover'
 const FOLGE_171 = '2026-11-07T16:00:00Z'
@@ -221,7 +222,7 @@ try {
     mkdirSync(dir, { recursive: true })
     writeFileSync(join(dir, 'katalog.json'), JSON.stringify(BC))
     writeFileSync(join(dir, 'releases.json'), JSON.stringify(releases))
-    const env = { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: dir }
+    const env = { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: dir, BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN }
     return spawnSync(process.execPath, ['--import', stub(laeufe, fetchTeil), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], { encoding: 'utf8', timeout: 120_000, env })
   }
   const alarm = fahre([omu()])
@@ -241,7 +242,7 @@ try {
     spawnSync(process.execPath, ['--import', stub(laeufe, fetchTeil), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
-      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: '' },
+      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
     })
   const nachAlarm = ohneQuelle(rot, SOFORT_500)
   assert.equal(nachAlarm.status, 0, nachAlarm.stderr)

@@ -14,8 +14,16 @@
  */
 import { existsSync } from 'node:fs'
 import { delimiter, dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const GH_NAMEN = ['gh', 'gh.exe', 'gh.cmd']
+
+/**
+ * Leere Liste bekannter Warnungen für Kindprozesse der Wache (`BEKANNTE_WARNUNGEN_DATEI`): ein Test hängt nie an den echten
+ * Einträgen in `tools/bekannte-warnungen.json`, die mit echter Uhr ablaufen (N-438, 17.12.2026; Wächter
+ * `tools/bekannte-warnungen-zeitbombe.test.mjs`).
+ */
+export const LEERE_BEKANNTE_WARNUNGEN = fileURLToPath(new URL('./testdaten/bekannte-warnungen-leer.json', import.meta.url))
 
 /** Ist in `ordner` ein `gh` zu finden? */
 export const hatGh = (ordner) => GH_NAMEN.some((n) => existsSync(join(ordner, n)))

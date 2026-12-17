@@ -122,16 +122,38 @@ export interface CrAbruf {
   staffeln?: { name?: string; folgen?: number }[]
 }
 
-/** Je Serienkennung die Staffeln des jüngsten Abrufs. */
+/** Ist die Adresse eine Folgenseite (`/episode-…`, `?ssid=`, `/watch/`, Folgenkennung am Ende)? Sie führt nur die Staffel der einen Folge, nicht die der Serie. */
+export const istFolgenseite = (url: string | undefined): boolean => /\/episode-|\/watch\/|[?&]ssid=|-\d{5,}(?:[/?#]|$)/.test(url ?? '')
+
+interface Gewaehlt {
+  geprueftAm: string
+  staffeln: CrStaffel[]
+  folgenseite: boolean
+}
+const juengerAls = (e: { geprueftAm: string }, alt: Gewaehlt | undefined): boolean => !alt || e.geprueftAm > alt.geprueftAm
+
+/**
+ * Je Serienkennung die Staffeln des jüngsten Abrufs — **außer ein Folgenseiten-Abruf führt weniger Staffeln als der jüngste Serienseiten-Abruf**:
+ * Dann ist er ein Teilabruf (K-ON GXJHM3N2E, 30.11.2026: nur „K-On!: Season 2" mit 1 Folge gegen zwei Staffeln vom 17.09.2026), und es gilt der Serienabruf.
+ * Weder vereinigt noch erfunden: Es zählt immer die vollständige Liste eines einzigen echten Abrufs; ein jüngerer Serienabruf mit weniger Staffeln
+ * (Crunchyroll hat eine genommen) und eine Folgenseite mit gleich vielen oder mehr Staffeln gelten weiter.
+ */
 export function waehleStaffeln(serien: CrAbruf[]): Map<string, CrStaffel[]> {
-  const jung = new Map<string, { geprueftAm: string; staffeln: CrStaffel[] }>()
+  const jung = new Map<string, Gewaehlt>()
+  const jungSerie = new Map<string, Gewaehlt>()
   for (const e of serien) {
     const staffeln = (e.staffeln ?? []).filter((st): st is { name: string; folgen: number } => typeof st.folgen === 'number' && st.folgen > 0 && typeof st.name === 'string')
     if (!e.seriesId || !staffeln.length) continue
-    const alt = jung.get(e.seriesId)
-    if (!alt || String(e.geprueftAm) > alt.geprueftAm) jung.set(e.seriesId, { geprueftAm: String(e.geprueftAm), staffeln })
+    const neu = { geprueftAm: String(e.geprueftAm), staffeln, folgenseite: istFolgenseite(e.url) }
+    if (juengerAls(neu, jung.get(e.seriesId))) jung.set(e.seriesId, neu)
+    if (!neu.folgenseite && juengerAls(neu, jungSerie.get(e.seriesId))) jungSerie.set(e.seriesId, neu)
   }
-  return new Map([...jung].map(([k, v]) => [k, v.staffeln]))
+  return new Map(
+    [...jung].map(([k, v]) => {
+      const serie = jungSerie.get(k)
+      return [k, v.folgenseite && serie && serie.staffeln.length > v.staffeln.length ? serie.staffeln : v.staffeln]
+    }),
+  )
 }
 
 const FUELL = new Set(['the', 'of', 'and', 'season', 'staffel', 'german', 'dub', 'deutsch', 'part', 'cour', 'tv', 'st', 'nd', 'rd', 'th'])

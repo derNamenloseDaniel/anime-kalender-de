@@ -1,9 +1,10 @@
 /**
  * Führt jede `tools/*.test.mjs` und `.claude/hooks/*-test.mjs` aus: bis zu 6 gleichzeitig (`tools/arbeiterpool.mjs`), Ausgabe je Test gepuffert und alphabetisch.
- * Die langsamsten Tests starten zuerst (sonst läuft am Ende einer allein, Messung 15.10.2026: zusammen 110 s).
+ * Die langsamsten Tests starten zuerst (sonst läuft am Ende einer allein, Messung 15.10.2026: zusammen 110 s); maßgeblich sind die Messdauern aus `tools/pruef-dauern.json`
+ * (17.12.2026), ohne sie die Liste `LANGSAM`.
  * Ohne `--alle` startet nach dem ersten roten Test keiner mehr, und die Zeile „Nicht gestartet (N): …“ nennt alle, die nie liefen (lief nicht ≠ fehlt); mit `--alle` laufen alle durch, am Ende steht die Liste der roten (Exit 1).
  * Alle Tests laufen unter der Bestandssperre (`tools/bestand-sperre.cjs`, wie `check:logic`); sie dürfen `public/data` nicht lesen.
- * Mit `--teil k/n` nur Teil k von n (`tools/tests-teil.mjs`; die PR-Kette fährt zwei Teile in zwei Jobs).
+ * Mit `--teil k/n` nur Teil k von n (`tools/tests-teil.mjs`, nach Messdauer ausgeglichen; die PR-Kette fährt zwei Teile in zwei Jobs, der Deploy zwei Matrix-Teile).
  * Ohne `--nachts` fehlen die Tests, die `tools/pruefung-ort.json` für die Nacht nennt; `--nachts` fährt nur sie (`npm run check:nachts`).
  * Im PR-Ereignis laufen davon die mit, deren `liest`-Datei der PR ändert (`beruehrteDateien`).
  * Läuft in `npm run check:workflows`. Eine neue Test-Datei ist damit ohne Eintrag in `package.json` dabei:
@@ -16,7 +17,7 @@ import { ohneCiToken } from './bau-umgebung.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
 import { findeTests } from './tests-liste.mjs'
-import { leseTeil, waehleTeil } from './tests-teil.mjs'
+import { langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const wurzel = join(tools, '..')
@@ -29,14 +30,15 @@ if (modus === 'pr' && nachtsMit.length > 0) console.log(`tests-alle: Nacht-Tests
 const alle = process.argv.includes('--alle')
 const LANGSAM = ['quellen-pr.test.mjs', 'quellen-pr-pruefung.test.mjs', 'bash-an-angehaengtes-log.test.mjs', 'commit-data.test.mjs', 'akroot-schreibziel.test.mjs', 'akroot-schreibziel-2.test.mjs', 'kopf-pruefen.test.mjs', 'ladezeiten-messen.test.mjs', 'ladezeiten-lauf.test.mjs', 'lauf-status-pillen-bild.test.mjs']
 const teil = leseTeil(process.argv)
-const tests = teil ? waehleTeil(alleTests, teil, LANGSAM) : alleTests
+const dauer = leseDauern(wurzel, 'tests')
+const tests = teil ? waehleTeil(alleTests, teil, LANGSAM, dauer) : alleTests
 if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von ${alleTests.length} Tests.`)
 
 const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: ohneCiToken(sperreUmgebung()) }))
 const { rote, gelaufen, ungestartet, veraendert } = await laufePool(auftraege, {
   wurzel,
   alle,
-  anfang: LANGSAM.map((t) => tests.indexOf(t)).filter((i) => i >= 0),
+  anfang: dauer ? langsteZuerst(tests, dauer) : LANGSAM.map((t) => tests.indexOf(t)).filter((i) => i >= 0),
   meldung: (i, sekunden) => console.log(`[tests-alle] tools/${tests[i]} (${sekunden.toFixed(1)} s)`),
 })
 if (rote.length > 0 && !alle) {

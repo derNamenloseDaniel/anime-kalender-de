@@ -819,14 +819,14 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
   const fahrt = weltMitFahrt()
   const zugVorher = refOrigin(fahrt.w, 'refs/heads/zug')
   const r = probeWelt(UMFANG, 'failure', undefined, fahrt, SCHARF)
-  pruefe('scharf, art main → Exit 1, Zweig zug-halt mit Grund in der Nachricht', r.exit === 1 && hatRef(r.w, 'refs/heads/zug-halt') && r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() === `Zug-Halt: rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main), rot: Fahrt: Kette – Bau und Installation`, r.c.zeilen)
+  pruefe('scharf, art main → Exit 1, Zweig zug-halt mit Grund in der Nachricht', r.exit === 1 && hatRef(r.w, 'refs/heads/zug-halt') && r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() === `Zug-Halt: rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main), rot: Fahrt: Kette – Bau und Installation (roter Test unbekannt)`, r.c.zeilen)
   pruefe('… Halt-Commit auf dem Fahrt-Kopf (Baum gleich), zug unverändert, kein Kommentar an einen Unter-PR', refOrigin(r.w, 'refs/heads/zug-halt^') === refOrigin(r.w, 'refs/heads/zug-fahrt') && refOrigin(r.w, 'refs/heads/zug') === zugVorher && !r.schreib.some((s) => /^pr comment 10[12] /.test(s)), r.schreib)
   pruefe('… Fahrt-Log trägt die ALARM-Zeile', r.kommentar.includes(`ALARM Sammelzug angehalten (Zweig zug-halt): rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main)`), r.kommentar)
   pruefe('… Probe-PR wird trotzdem geschlossen', r.schreib.includes('pr close 8'), r.schreib)
 }
 {
   const r = probeWelt(UMFANG, 'success', undefined, weltMitFahrt(), SCHARF)
-  pruefe('scharf, art ratsche → Halt (Ratsche ist keinem PR anzulasten)', r.exit === 1 && /Schuldsuche ohne eindeutigen PR \(ratsche\), rot: Fahrt: Kette – Bau und Installation$/.test(r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim()), r.c.zeilen)
+  pruefe('scharf, art ratsche → Halt (Ratsche ist keinem PR anzulasten)', r.exit === 1 && /Schuldsuche ohne eindeutigen PR \(ratsche\), rot: Fahrt: Kette – Bau und Installation \(roter Test unbekannt\)$/.test(r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim()), r.c.zeilen)
 }
 {
   const r = probeWelt(WORKFLOWS_ROT, 'success', undefined, weltMitFahrt(), { extra: { schieben: true, trocken: true } })
@@ -847,7 +847,7 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
     return fahrt.w.git(a)
   }
   const r = probeWelt(WORKFLOWS_ROT, 'success', undefined, fahrt, { extra: { schieben: true, git } })
-  pruefe('Revert-Push zweimal abgelehnt → Halt mit Grund, kein Kommentar an #102', r.exit === 1 && r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() === `Zug-Halt: rote Fahrt ${r.kopf.slice(0, 9)}, Push auf zug abgelehnt: remote: protected branch, rot: Fahrt: Kette – Workflows` && !r.schreib.some((s) => s.startsWith('pr comment 102')), r.c.zeilen)
+  pruefe('Revert-Push zweimal abgelehnt → Halt mit Grund, kein Kommentar an #102', r.exit === 1 && r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() === `Zug-Halt: rote Fahrt ${r.kopf.slice(0, 9)}, Push auf zug abgelehnt: remote: protected branch, rot: Fahrt: Kette – Workflows (roter Test unbekannt)` && !r.schreib.some((s) => s.startsWith('pr comment 102')), r.c.zeilen)
 }
 {
   const w = weltMitZug()
@@ -870,29 +870,24 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
 }
 
 console.log('rote Fahrt scharf ohne eindeutigen PR: roter Job einmal neu, erst danach Halt (E163, 13.12.2026)')
-const TYPEN_ROT = logZeile('Kette – Typen und Worker', '> tsc --noEmit -p worker/tsconfig.json && tsx tools/worker-tagesdeckel.test.ts && node tools/stand-ablage.test.mjs') +
-  logZeile('Kette – Typen und Worker', '  ok   erste Seite unter dem Limit') +
-  logZeile('Kette – Typen und Worker', '  FEHL Fortsetzungsseite (nach > 0): auch ohne COUNT(*) (der Bau setzt über `weiter` fort)')
-/** Fahrt mit der Testdatei auf main, damit die Zuordnung der FEHL-Zeile (git grep) sie findet. */
-function weltMitTestdatei() {
-  const w = weltMitZug()
-  w.schreibe('tools/worker-tagesdeckel.test.ts', "pruefe(x, 'Fortsetzungsseite (nach > 0): auch ohne COUNT(*) (der Bau setzt über `weiter` fort)')\n", 'test: Tagesdeckel')
-  w.git(['push', '-q', 'origin', 'main'])
-  return weltMitFahrt(w)
-}
+// Form des Halts 17.12.2026 (N-439, Kettenlauf 49944746302): grüne Testdateien vor der roten, rot ist nur, was tests-alle mit Exit ≠ 0 nennt.
+const TYPEN_ROT = logZeile('Kette – Typen und Worker', '[tests-alle] tools/abnahme-freigabe.test.mjs (0.1 s)') +
+  logZeile('Kette – Typen und Worker', '[tests-alle] tools/worker-tagesdeckel.test.ts (2.0 s)') +
+  logZeile('Kette – Typen und Worker', 'tests-alle: tools/worker-tagesdeckel.test.ts ist rot.')
+const weltMitTestdatei = () => weltMitFahrt()
 const haltText = (w) => (hatRef(w, 'refs/heads/zug-halt') ? w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim() : '')
 {
   const r = probeWelt(TYPEN_ROT, 'failure', undefined, weltMitTestdatei(), { ...SCHARF, versuch: 1 })
   pruefe('erster Durchgang, Schuldsuche ohne PR → Exit 0, KEIN Halt', r.exit === 0 && !hatRef(r.w, 'refs/heads/zug-halt'), { zeilen: r.c.zeilen, schreib: r.schreib })
   pruefe('… roter Job der Fahrt-Kette (Lauf 5) einmal neu gestartet', r.schreib.filter((s) => s.startsWith('run rerun')).join('|') === 'run rerun 5 --failed', r.schreib)
-  pruefe('… Fahrt-Log nennt die Wiederholung samt roter Datei', /Wiederholung: roter Job der Fahrt-Kette \(Lauf 5\) neu gestartet, rot: Fahrt: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)/.test(r.kommentar), r.kommentar)
+  pruefe('… Fahrt-Log nennt die Wiederholung samt roter Datei', /Wiederholung: roter Job der Fahrt-Kette \(Lauf 5\) neu gestartet, rot: Fahrt: Kette – Typen und Worker \(tools\/worker-tagesdeckel\.test\.ts\)/.test(r.kommentar), r.kommentar)
   pruefe('… zug unverändert, kein Revert, Probe aufgeräumt', !/^Revert /.test(r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug']).trim()) && r.schreib.includes('pr close 8'), r.schreib)
 }
 {
   const r = probeWelt(TYPEN_ROT, 'failure', undefined, weltMitTestdatei(), { ...SCHARF, versuch: 2 })
   const halt = haltText(r.w)
   pruefe('Wiederholung wieder rot → Halt, Exit 1, kein dritter Versuch', r.exit === 1 && halt !== '' && !r.schreib.some((s) => s.startsWith('run rerun')), { halt, schreib: r.schreib })
-  pruefe('… Halt-Text sagt „auch nach Wiederholung rot“ und nennt worker-tagesdeckel.test.ts, nicht stand-ablage', /^Zug-Halt: rote Fahrt [0-9a-f]{9}, Schuldsuche ohne eindeutigen PR \(\w+\), auch nach Wiederholung rot, rot: Fahrt: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)$/.test(halt), halt)
+  pruefe('… Halt-Text sagt „auch nach Wiederholung rot“ und nennt worker-tagesdeckel.test.ts (Exit ≠ 0), nicht die grüne abnahme-freigabe.test.mjs davor', /^Zug-Halt: rote Fahrt [0-9a-f]{9}, Schuldsuche ohne eindeutigen PR \(\w+\), auch nach Wiederholung rot, rot: Fahrt: Kette – Typen und Worker \(tools\/worker-tagesdeckel\.test\.ts\)$/.test(halt), halt)
 }
 {
   const r = probeWelt(WORKFLOWS_ROT, 'success', undefined, weltMitFahrt(), { ...SCHARF, versuch: 1 })
@@ -915,7 +910,7 @@ const haltText = (w) => (hatRef(w, 'refs/heads/zug-halt') ? w.gitOrigin(['log', 
   const c = ctx(w, gh)
   const exit = urteil(c, 'zug-fahrt', '9')
   pruefe('… gelesen wird der rote Versuch davor (Versuch 1), nicht der grüne', abrufe.filter((a) => a.includes('--log-failed')).join('|') === 'run view 9 --attempt 1 --log-failed', abrufe)
-  pruefe('Wiederholung grün → Ausreißer-Zeile mit Job und Datei, kein Halt, die Fahrt fährt normal weiter (Dry-Run)', exit === 0 && !hatRef(w, 'refs/heads/zug-halt') && schreib.length === 1 && /\nAusreißer: Kette – Typen und Worker \(worker-tagesdeckel\.test\.ts\)/.test(schreib[0]) && /Schritt ff-pruefen.*Dry-Run ok/s.test(schreib[0]), schreib)
+  pruefe('Wiederholung grün → Ausreißer-Zeile mit Job und Datei, kein Halt, die Fahrt fährt normal weiter (Dry-Run)', exit === 0 && !hatRef(w, 'refs/heads/zug-halt') && schreib.length === 1 && /\nAusreißer: Kette – Typen und Worker \(tools\/worker-tagesdeckel\.test\.ts\)/.test(schreib[0]) && /Schritt ff-pruefen.*Dry-Run ok/s.test(schreib[0]), schreib)
 }
 {
   const { w, kopf } = weltMitFahrt()
@@ -926,8 +921,8 @@ const haltText = (w) => (hatRef(w, 'refs/heads/zug-halt') ? w.gitOrigin(['log', 
 }
 
 console.log('urteil auf zug-probe: Probe main allein wird vor dem Halt einmal wiederholt (V39, 12.12.2026)')
-const FAHRT_ROT = logZeile('Kette – Aussehen', 'not ok 1 - tools/ladezeiten-messen.test.mjs: Kalender sichtbar 1808 ms, Grenze 1344') + logZeile('Kette – Daten', 'FEHL data/x.json kaputt')
-const PROBE_ROT_LOG = logZeile('Kette – Logik 2', 'not ok 7 - tools/leistung-messen.test.mjs: Summe Handy 329 ms gegen Desktop 298 ms') + logZeile('Kette – Logik 2', 'not ok 8 - tools/zug.test.mjs')
+const FAHRT_ROT = logZeile('Kette – Aussehen', 'not ok 1 - tools/ladezeiten-messen.test.mjs: Kalender sichtbar 1808 ms, Grenze 1344') + logZeile('Kette – Aussehen', '--- tools/ladezeiten-messen.test.mjs (Exit 1), letzte Zeilen:') + logZeile('Kette – Daten', 'FEHL data/x.json kaputt')
+const PROBE_ROT_LOG = logZeile('Kette – Logik 2', '--- tools/leistung-messen.test.mjs (Exit 1), letzte Zeilen:') + logZeile('Kette – Logik 2', '--- tools/zug.test.mjs (Exit 1), letzte Zeilen:')
 /** Probe mit Nummer in der Commit-Nachricht: der Kopf liegt auf origin/zug-probe, wie ihn starteProbe pusht. */
 function probeNr(nr, rot, ergebnis, extra = { schieben: true }) {
   const fahrt = weltMitFahrt()
@@ -939,16 +934,16 @@ function probeNr(nr, rot, ergebnis, extra = { schieben: true }) {
   const r = probeNr(1, '', 'failure')
   const kopfNachricht = r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-probe']).trim()
   pruefe('erste Probe rot → probe-wiederholen, kein Halt, Exit 0', r.exit === 0 && !hatRef(r.w, 'refs/heads/zug-halt') && /Schritt probe-wiederholen/.test(r.kommentar), r.kommentar)
-  pruefe('… Log nennt beide roten Checks der Fahrt mit Testdatei', /Roter Check: Fahrt: Kette – Aussehen \(ladezeiten-messen\.test\.mjs\), Kette – Daten; Probe 1: Kette – Logik 2 \(leistung-messen\.test\.mjs, zug\.test\.mjs\)/.test(r.kommentar), r.kommentar)
+  pruefe('… Log nennt beide roten Checks der Fahrt mit Testdatei', /Roter Check: Fahrt: Kette – Aussehen \(tools\/ladezeiten-messen\.test\.mjs\), Kette – Daten \(roter Test unbekannt\); Probe 1: Kette – Logik 2 \(tools\/leistung-messen\.test\.mjs, tools\/zug\.test\.mjs\)/.test(r.kommentar), r.kommentar)
   pruefe('… keine Schuldsuche (nichts zurückgenommen, kein Urteil)', !/Schuldsuche:/.test(r.kommentar) && !/Revert-Plan/.test(r.kommentar), r.kommentar)
-  pruefe('… zweite Probe auf zug-probe: Nachricht trägt Nummer 2 und die rote Prüfung der ersten, ein Commit über main', /^Probe 2: main allein \(Sammelzug\); erste Probe rot: Kette – Logik 2 \(leistung-messen\.test\.mjs, zug\.test\.mjs\)$/.test(kopfNachricht) && r.w.gitOrigin(['rev-list', '--count', 'refs/heads/main..refs/heads/zug-probe']).trim() === '1', kopfNachricht)
+  pruefe('… zweite Probe auf zug-probe: Nachricht trägt Nummer 2 und die rote Prüfung der ersten, ein Commit über main', /^Probe 2: main allein \(Sammelzug\); erste Probe rot: Kette – Logik 2 \(tools\/leistung-messen\.test\.mjs, tools\/zug\.test\.mjs\)$/.test(kopfNachricht) && r.w.gitOrigin(['rev-list', '--count', 'refs/heads/main..refs/heads/zug-probe']).trim() === '1', kopfNachricht)
   pruefe('… Probe-PR bleibt offen, Zweig bleibt (aufgeräumt wird nach der zweiten)', !r.schreib.includes('pr close 8') && hatRef(r.w, 'refs/heads/zug-probe'), r.schreib)
 }
 {
   const r = probeNr(2, 'Kette – Logik 2 (leistung-messen.test.mjs)', 'failure')
   const halt = r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim()
   pruefe('zweite Probe rot → altes Verhalten: Schuldsuche main, Halt gesetzt, Exit 1', r.exit === 1 && /"art":"main"/.test(r.kommentar) && hatRef(r.w, 'refs/heads/zug-halt'), r.kommentar)
-  pruefe('… Halt-Commit nennt rote Fahrt, erste und zweite Probe mit Job und Testdatei', /^Zug-Halt: rote Fahrt [0-9a-f]{9}, Schuldsuche ohne eindeutigen PR \(main\), rot: Fahrt: Kette – Aussehen \(ladezeiten-messen\.test\.mjs\), Kette – Daten; erste Probe: Kette – Logik 2 \(leistung-messen\.test\.mjs\); Probe 2: Kette – Logik 2 \(leistung-messen\.test\.mjs, zug\.test\.mjs\)$/.test(halt), halt)
+  pruefe('… Halt-Commit nennt rote Fahrt, erste und zweite Probe mit Job und Testdatei', /^Zug-Halt: rote Fahrt [0-9a-f]{9}, Schuldsuche ohne eindeutigen PR \(main\), rot: Fahrt: Kette – Aussehen \(tools\/ladezeiten-messen\.test\.mjs\), Kette – Daten \(roter Test unbekannt\); erste Probe: Kette – Logik 2 \(leistung-messen\.test\.mjs\); Probe 2: Kette – Logik 2 \(tools\/leistung-messen\.test\.mjs, tools\/zug\.test\.mjs\)$/.test(halt), halt)
   pruefe('… Probe-PR geschlossen, Zweig gelöscht', r.schreib.includes('pr close 8') && !hatRef(r.w, 'refs/heads/zug-probe'), r.schreib)
 }
 {

@@ -1935,3 +1935,27 @@
       url: https://anilist.co/anime/170535
     - name: Wikipedia (EN)
       url: https://en.wikipedia.org/wiki/Detective_Pikachu_Returns
+
+# --- Runde 17.12.2026 (Auftrag N-432): AniList-API und Wikipedia (EN) je Eintrag gelesen; `node tools/handlung-ueberschneidung.mjs` je Eintrag; Honigbiene (10022153) ausgelassen, keine Quelle mit Handlungsstoff ---
+
+- id: 209661 # Magical Buffs: The Support Caster Is Stronger Than He Realized! (TV, Start 04.01.2027 angekündigt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fantasy-Serie nach einer Light Novel, produziert bei J.C.Staff; der Start im japanischen Fernsehen ist für den 4. Januar 2027 angekündigt. Wim Strauss beherrscht Unterstützungsmagie, mit der er die Kraft seiner Gefährten steigern kann. Weil sie im direkten Kampf nichts bewirkt, wird er in seiner Abenteurergruppe gering geschätzt und schließlich hinausgeworfen. Seine Jugendfreundin Heidemarie verschafft ihm ein Vorspiel bei ihrer Gruppe Nachtlibelle, die zu den hochrangigen Abenteurertrupps zählt. Dort muss Wim beweisen, dass seine Zauber mehr taugen, als die anderen annehmen.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/209661
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Magical_Buffs:_The_Support_Caster_Is_Stronger_Than_He_Realized!
+
+- id: 216624 # SSS-Class Revival Hunter (TV, Start 07.01.2027 angekündigt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Anime des Studios Fu nach einem koreanischen Webroman von Sinnoa und dessen Manhwa-Fassung; im japanischen Fernsehen ist der Start für den 7. Januar 2027 angekündigt. In dieser Welt steht plötzlich ein Turm voller Monster, und wer sich hineinwagt, hofft auf Ruhm und Reichtum. Gong-Ja Kim gehört nur dem untersten Jägerrang an und schaut zum Flame Emperor auf, dem erfolgreichsten Jäger überhaupt. Gemeinsam mit dem Sword Emperor bekommt er schließlich eine seltene Fähigkeit des obersten Rangs, allerdings mit einem Haken: Sie wirkt nur, wenn er stirbt.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/216624
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/SSS-Class_Revival_Hunter

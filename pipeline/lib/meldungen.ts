@@ -269,15 +269,14 @@ function reihenTeil(basis: Title, alle: Title[], text: string): Title | undefine
   if (mitglieder.length < 2) return teil.nummer === 1 ? basis : undefined
   /* Staffel N ≥ 2 einer benannten Serie liegt nicht vor ihr: Die Zählung vom Reihenanfang träfe sonst eine ältere Serie (Neuauflage 2024 → „Spice and Wolf II“ von 2009). */
   if (teil.art === 'staffel' && teil.nummer >= 2 && mitglieder.findIndex((t) => t.id === basis.id) > teil.nummer - 1) return undefined
+  /* Staffel 1 des benannten Titels ist der Titel selbst, auch wenn ältere Reihenmitglieder davor liegen (Neuauflage 2024 → nicht die Serie von 2008). */
+  if (teil.art === 'staffel' && teil.nummer === 1 && mitglieder.findIndex((t) => t.id === basis.id) > 0) return basis
   return mitglieder[teil.nummer - 1]
 }
 
 /**
  * Wandelt Vorschläge in Meldungen um — nur die mit Titelbezug und Terminbezug.
- *
- * `bekannt` bildet AniList-Kennungen auf Titel ab; ein Vorschlag ohne
- * zuordenbaren Titel wird verworfen. Eine Meldung, die niemand einem Anime
- * zuordnen kann, hilft auch niemandem.
+ * `bekannt` bildet AniList-Kennungen auf Titel ab; ein Vorschlag ohne zuordenbaren Titel wird verworfen.
  */
 export function meldungenAus(vorschlaege: Vorschlag[], titel: Title[], heute: string, mehrdeutig?: Vorschlag[], reihenZuordnung?: Vorschlag[]): Meldung[] {
   const out: Meldung[] = []

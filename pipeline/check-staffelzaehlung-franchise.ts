@@ -42,11 +42,22 @@ pruefe('Staffel 2 der Neuauflage von 2024 hängt nicht an der älteren Serie „
 pruefe('Staffel 2 der älteren »Spice and Wolf« bleibt „Spice and Wolf II“', aus(wolf, '»Spice and Wolf« – Staffel 2').join() === '5341', aus(wolf, '»Spice and Wolf« – Staffel 2'))
 pruefe('Staffel 3 der älteren »Spice and Wolf« bleibt die Neuauflage (Zählung über die Reihe vom Beginn)', aus(wolf, '»Spice and Wolf« – Staffel 3').join() === '145728', aus(wolf, '»Spice and Wolf« – Staffel 3'))
 pruefe('Foo III – Staffel 3 meint den benannten Titel selbst (Stelle gleich Zahl, kein Verwerfen)', aus(reihe, '»Foo III« – Staffel 3').join() === '3', aus(reihe, '»Foo III« – Staffel 3'))
-/* Staffel 1 ist nicht Teil der Sperre (Verhalten unverändert: die Zählung beginnt am Reihenanfang). */
-pruefe('Staffel 1 der Neuauflage zählt weiter vom Reihenanfang (unverändert)', aus(wolf, '»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 1').join() === '2966', aus(wolf, '»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 1'))
+/* Staffel 1 des benannten Titels ist der Titel selbst, auch wenn ältere Reihenmitglieder davor liegen (N-437): die Zählung vom Reihenanfang träfe die Serie von 2008. */
+const wolfEins = aus(wolf, '»Spice and Wolf: Merchant Meets the Wise Wolf« – Staffel 1')
+pruefe('Staffel 1 der Neuauflage von 2024 hängt an der Neuauflage, nicht an der Serie von 2008', wolfEins.join() === '145728', wolfEins)
+const bar = [titel(31, 31, 2000, 'Bar'), titel(32, 31, 2005, 'Bar II'), titel(33, 31, 2012, 'Bar Zero'), titel(34, 31, 2023, 'Bar: Reboot')]
+const barEins = aus(bar, '»Bar: Reboot« – Staffel 1')
+pruefe('Zweite Reihe: Staffel 1 der Neuauflage „Bar: Reboot“ (vierte Stelle) bleibt die Neuauflage', barEins.join() === '34', barEins)
+pruefe('Staffel 1 der Originalserie »Spice and Wolf« bleibt die Serie von 2008', aus(wolf, '»Spice and Wolf« – Staffel 1').join() === '2966', aus(wolf, '»Spice and Wolf« – Staffel 1'))
+pruefe('Zweite Reihe: Staffel 1 der Originalserie »Bar« bleibt „Bar“', aus(bar, '»Bar« – Staffel 1').join() === '31', aus(bar, '»Bar« – Staffel 1'))
+pruefe('Reihe ohne Neuauflage (Minami-ke): Staffel 1 bleibt die erste Serie', aus(minami, '»Minami-ke« – Staffel 1').join() === '2963', aus(minami, '»Minami-ke« – Staffel 1'))
+pruefe('Staffel 1 der Fortsetzung „Bar II“ (zweite Stelle) meint „Bar II“ selbst', aus(bar, '»Bar II« – Staffel 1').join() === '32', aus(bar, '»Bar II« – Staffel 1'))
+pruefe('Staffel 3 von »Bar II« zählt weiter vom Reihenanfang (nur Staffel 1 ist der Titel selbst)', aus(bar, '»Bar II« – Staffel 3').join() === '33', aus(bar, '»Bar II« – Staffel 3'))
+pruefe('Staffel 2 der Neuauflage „Bar: Reboot“ bleibt gesperrt (7079)', aus(bar, '»Bar: Reboot« – Staffel 2').join() === '', aus(bar, '»Bar: Reboot« – Staffel 2'))
 
 /* Filme zählen weiter über die ganze Reihe. */
 const filme = [titel(1, 1, 2020, 'Foo'), titel(5, 1, 2022, 'Foo: The Movie', 'MOVIE'), titel(6, 1, 2024, 'Foo: Das Finale', 'MOVIE')]
+pruefe('Erster Film von »Foo: Das Finale« zählt über die Filme der Reihe (Film bleibt wie in 7079)', aus(filme, 'Erster Film von »Foo: Das Finale«').join() === '5', aus(filme, 'Erster Film von »Foo: Das Finale«'))
 pruefe('Zweiter Film von »Foo« findet den zweiten Film, auch ohne Zählung im Namen', aus(filme, 'Zweiter Film von »Foo«').join() === '6', aus(filme, 'Zweiter Film von »Foo«'))
 
 /* Entfällt ein Auto-Termin, weil die Zuordnung ihn nicht mehr bildet, führt der Verlauf ihn als zurückgezogen (nichts verschwindet still). */

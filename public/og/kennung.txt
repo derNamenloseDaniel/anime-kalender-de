@@ -318,7 +318,6 @@ auto-5000002-primevideo 0a2b7a3b47
 auto-5000003-primevideo 84ee06be96
 auto-5027-tv-disney-channel ddb377a21e
 auto-527-disc 238f4b7d5e
-auto-5341-crunchyroll 0cfe6136a8
 auto-544-disc 3867784ac6
 auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa

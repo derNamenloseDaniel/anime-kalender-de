@@ -306,7 +306,7 @@ body {
   nirgends definiert — der Fallback galt also immer.
 
   Im dunklen Thema stimmte damit alles: weißer Titel auf abgedunkeltem Bild.
-  Im hellen war der Titel dunkel (`text-slate-900`) und lag auf demselben
+  Im hellen war der Titel dunkel (alte Tailwind-Titelfarbe, Schiefergrau 900) und lag auf demselben
   dunklen Verlauf. Daniel am 25.08.2026 mit Bild: „styling kaputt im light
   mode" — Titel und Terminkasten waren praktisch unlesbar.
 
@@ -432,7 +432,7 @@ html:not(.dark) {
  * Die aufgeklappte Liste eines <select> zeichnet das Betriebssystem, nicht die
  * Seite — und es nimmt dafür Hintergrund und Schriftfarbe des Elements.
  *
- * Im Dunkelmodus stand dort `bg-white/5`, also ein zu 95 % durchsichtiges Weiß.
+ * Im Dunkelmodus stand dort ein Weiß mit 5 % Deckkraft, also ein zu 95 % durchsichtiges Weiß.
  * Geschlossen sah das richtig aus (der dunkle Seitenhintergrund schien durch),
  * aufgeklappt malte Windows es über Weiß — und die helle Schrift des
  * Dunkelmodus stand hellgrau auf Weiß. Lesbar war das nur beim markierten

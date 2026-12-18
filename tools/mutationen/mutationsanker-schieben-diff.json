@@ -1168,7 +1168,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "process.argv.indexOf('--schieben')",
         "ersetze": "process.argv.indexOf()",
-        "zeile": 246
+        "zeile": 243
       }
     ],
     "tests": [
@@ -1183,7 +1183,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "si !== -1",
         "ersetze": "si === -1",
-        "zeile": 247
+        "zeile": 244
       }
     ],
     "tests": [
@@ -1198,7 +1198,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 247,
+        "zeile": 244,
         "nr": 1
       }
     ],
@@ -1214,7 +1214,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))",
         "ersetze": "schiebeMain()",
-        "zeile": 247
+        "zeile": 244
       }
     ],
     "tests": [
@@ -1229,7 +1229,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "process.argv.slice(si + 1)",
         "ersetze": "process.argv.slice()",
-        "zeile": 247
+        "zeile": 244
       }
     ],
     "tests": [
@@ -1244,7 +1244,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 247,
+        "zeile": 244,
         "nr": 2
       }
     ],

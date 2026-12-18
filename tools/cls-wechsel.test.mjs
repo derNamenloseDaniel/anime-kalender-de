@@ -25,8 +25,11 @@ assert.equal(fussUrteil({ platz: 1, fuss: 'hidden', hinweis: 1 }, 'ladend', 0), 
 assert.equal(fussUrteil({ platz: 1, fuss: 'hidden', hinweis: 0 }, 'ladend'), true)
 assert.deepEqual(LADEFAELLE.map((f) => `${f.erwartet}:${f.verhalten}`), [
   'ladend:haengen', 'ladend:haengen', 'ladend:haengen', 'ladend:verzoegern', 'ladend:verzoegern',
-  'frei:abweisen', 'frei:abweisen', 'frei:haengen', 'frei:haengen', 'frei:haengen',
+  'frei:abweisen', 'frei:abweisen', 'frei:haengen', 'frei:haengen', 'frei:haengen', 'frei:haengen',
 ])
+// Die Datenbank startet aus der Kachel-Datei: Start- und Vollbestand-Fall halten je ihre eigene Datei an (PR 7166)
+const dbDateien = LADEFAELLE.filter((f) => f.route === '#/datenbank' && f.verhalten === 'haengen').map((f) => f.datei.source)
+assert.deepEqual(dbDateien, ['datenbank-kacheln\\.json', 'datenbank-kacheln\\.json', 'titles\\.json'], 'Kachel-Datei lädt und hängt, Vollbestand hängt')
 // Ohne Verzögerung gewinnt das Laden gegen das erste Zeichnen, und die Messung sieht den Sprung nicht (Prüfer 4042, N3)
 assert.ok(DATEN_VERZOEGERUNG_MS >= 200, `Datenverzögerung ${DATEN_VERZOEGERUNG_MS} ms ist zu klein`)
 console.log('cls-erstladen: fussUrteil, Ladefälle und Mindest-Verzögerung in Ordnung')

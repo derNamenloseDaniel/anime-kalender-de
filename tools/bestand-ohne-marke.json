@@ -148,6 +148,10 @@
     "grund": "Stand 26.10.2026: keine Titelmarke; sperrt den Bestandsbau ganz. Streichen, sobald der Wächter Titel meldet."
   },
   {
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "grund": "Stand 18.12.2026 (DD-24): bewusst keine Titelmarke; der Titel bleibt im Bestand (Unsicheres kennzeichnen statt weglassen), nur der Bau hält an. Streichen, sobald der Wächter Titel meldet."
+  },
+  {
     "datei": "pipeline/check-prime-teilseiten-bestand.ts",
     "grund": "Stand 26.10.2026: keine Titelmarke; sperrt den Bestandsbau ganz. Streichen, sobald der Wächter Titel meldet."
   },

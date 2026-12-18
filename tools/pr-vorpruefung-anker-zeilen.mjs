@@ -44,7 +44,7 @@ export function zeilenAnkerMeldung(rot, lies, basisRef) {
   return [
     `Verrutschte Mutationsanker über der Basis ${basisRef} (Bestandsprüfung wie tools/mutationsanker-zeilen.test.mjs, Lehre 226): ${rot.join('; ')}`,
     ...fund,
-    `Rezept (nach Einfügung/Löschung in der angekerten Datei; <ab> = erste verschobene Zeile in alter Zählung, <n> = Zeilen, auch negativ), je Datei: ${rezept.join(' | ')}. Je Anker eine andere Zeile: node tools/mutationsanker.mjs --ankern`,
+    `Rezept (nach Einfügung/Löschung in der angekerten Datei; <ab> = erste verschobene Zeile in alter Zählung, <n> = Zeilen, auch negativ), je Datei: ${rezept.join(' | ')}. Je Anker eine andere Zeile: node tools/mutationsanker.mjs --ankern. Danach die Zeilenzahl im Mutantennamen mitziehen (tools/mutantenname-zeile.test.mjs, sonst rot in der Kette)`,
   ].join('\n')
 }
 

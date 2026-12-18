@@ -13,6 +13,7 @@ import { AbBlase, DubStatus, Pille, type AbAngabe } from './pille.tsx'
 import { erschieneneSpanne } from './folgen-spanne.ts'
 import { PROSIEBEN_MAXX_ROT, TOGGO_ORANGE } from './pillen.tsx'
 import { terminZiel } from './pillen-ziel.ts'
+import { istSuchadresse } from '@shared/pillen-ziel.ts'
 import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
 import { kaufTextSchluessel, kurzeAusgabe } from './disc-ausgabe.ts'
 import { tvQuelle } from './tv-quelle.ts'
@@ -87,10 +88,10 @@ export function haendlerAus(url?: string): string {
 
 /**
  * Führt die Pille zu einem Shop? aniSearch ist keiner: Ein Disc-Termin mit aniSearch-Ausgabe
- * (Dragon Ball Z Box 4, 26.09.2026) verlinkt dorthin, heißt aber weiter „Kaufausgabe".
+ * (Dragon Ball Z Box 4, 26.09.2026) verlinkt dorthin, heißt aber weiter „Kaufausgabe". Eine Suche ist auch keiner (17.12.2026).
  */
-function hatShop(release: Release): boolean {
-  return Boolean(release.buyUrl || (release.platformUrl && !/anisearch\./i.test(release.platformUrl)))
+function shopAdresse(release: Release): string | undefined {
+  return [release.buyUrl, release.platformUrl].find((u) => u && !istSuchadresse(u) && !/anisearch\./i.test(u))
 }
 
 /** Ein Trennzeichen, das in keinem Text vorkommt — dann bleibt der Text ein Stück. */
@@ -127,7 +128,8 @@ function TvZeichen() {
 function kurzerNameVon(release: Release, titel: string | undefined, t: Translate): string {
   if (release.releaseType === 'disc') {
     /* Ohne Adresse kein Händler: „Shop“ versprach einen Klick, den es nicht gab (Dragon Ball Z, aniSearch kennt nur den Termin). */
-    return hatShop(release) ? t(kaufTextSchluessel(release.buyUrl ?? release.platformUrl), { shop: haendlerAus(release.buyUrl ?? release.platformUrl) }) : t('detail.kaufausgabe')
+    const shop = shopAdresse(release)
+    return shop ? t(kaufTextSchluessel(shop), { shop: haendlerAus(shop) }) : t('detail.kaufausgabe')
   }
   const anbieter = anbieterName(release.platform, release.sender)
   return (anbieter && release.kanal ? `${anbieter} (${release.kanal})` : anbieter) ?? kuerzeUmTitel(release.name, titel)

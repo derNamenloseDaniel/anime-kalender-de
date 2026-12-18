@@ -1,6 +1,6 @@
 import { log, warn } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { istDiscSuchausnahme, istSuchadresse } from '../../shared/pillen-ziel.ts'
+import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 
 export function entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, suchOffen }: {
   titles: Map<number, Title>
@@ -56,14 +56,13 @@ export function entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, 
       return false
     })
   }
-  /* Auch Kauf- und Leihwege (`watchLinks`) prüft der Wächter; eine Suche dort fällt hier weg und steht auf derselben Liste. Ausnahme bis #7146:
-     der Disc-Kauflink über die Amazon-Suche (`istDiscSuchausnahme`), den der Wächter zählt statt abbricht. */
+  /* Auch Kauf- und Leihwege (`watchLinks`) prüft der Wächter; eine Suche dort fällt hier weg und steht auf derselben Liste, ohne Ausnahme. */
   let linkSuchen = 0
   for (const title of titles.values()) {
     if (!title.watchLinks?.length) continue
     const name = title.titleDe ?? title.titleEn ?? title.titleRomaji ?? ''
     title.watchLinks = title.watchLinks.filter((w) => {
-      if (!istSuchadresse(w.url) || (w.kind === 'buy' && istDiscSuchausnahme('disc', w.url))) return true
+      if (!istSuchadresse(w.url)) return true
       linkSuchen++
       suchOffen.push({ id: title.id, titel: name, plattform: w.name, url: w.url })
       return false

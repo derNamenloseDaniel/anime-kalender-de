@@ -29,7 +29,7 @@ import { quellenName, quellenZusammenfuehren, type Vorschlag, meldungenAus } fro
 import { mehrdeutigeMeldungenZeile, reihenZuordnungZeile } from '../lib/meldungen-ohne-release-zeilen.ts'
 import { reihenFuerKatalog } from './titel-hilfen.ts'
 import { mitArtikeldaten, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
-import { mitUeberholtDurchTermin } from '../lib/quelle-ueberholt.ts'
+import { mitUeberholtDurchTermin, sagtFolgtAusgabe } from '../lib/quelle-ueberholt.ts'
 import { behalteLesetag, ladeAdnLesetage, mitLesetag, ohneFehlzuordnung } from './adn-lesetag.ts'
 import { keinAnimeFehler, keinAnimeVonHand } from './ohne-beleg.ts'
 import { ordneCartoonReihen } from './cartoon-reihen.ts'
@@ -460,9 +460,10 @@ export function quellenPflegen(releases: Release[]): void {
         : { ...q, stand: 'vermutlich-ueberholt' as const }
     })
 
-    const zusammen = mitUeberholtDurchTermin(release, quellenZusammenfuehren(alt, neu))
+    const zusammen = mitUeberholtDurchTermin(release, quellenZusammenfuehren(alt, neu, release.platform === 'disc'))
     historie[release.slug] = zusammen
-    release.quellen = mitArtikeldaten(zusammen, lesungen, release.titleId)
+    /* Erst nach den Artikeldaten: `ausgabeAm` ist die heutige Messung der Seite; folgt `sagt` ihr, greift die Stütze des Termins erneut. */
+    release.quellen = mitUeberholtDurchTermin(release, sagtFolgtAusgabe(release, mitArtikeldaten(zusammen, lesungen, release.titleId)))
   }
 
   writeJson(QUELLEN_HISTORIE, historie, true)

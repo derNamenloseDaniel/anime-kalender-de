@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { todayIso } from '../shared/time.ts'
 import { ladeKanalWissen } from './lib/kanal-wissen.ts'
+import { ladeBelegeEntfernt } from './lib/belege-entfernt.ts'
 import { kanalAdressenOhneBeleg } from './lib/kanal-titel.ts'
 import { plausibilitaet, REGELN } from './lib/kalender-plausibilitaet.ts'
 import { festschreiben, meldeNeueTreffer, ueberschreitungen, zeile, type Grenzen, type TrefferJeRegel } from './lib/kalender-plausibilitaet-grenzen.ts'
@@ -28,6 +29,7 @@ function laden(): TrefferJeRegel {
     news: json('public/data/news.json'),
     urteile: json('data/urteile.json'),
     kanal: kanalAdressenOhneBeleg(ladeKanalWissen()),
+    gesperrt: ladeBelegeEntfernt(resolve(ROOT, 'data/belege-entfernt.yaml')),
     heute: todayIso(),
   })
 }

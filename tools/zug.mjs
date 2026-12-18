@@ -10,6 +10,7 @@
 import { checkStand, urteile, urteileAufKopf } from './liegegut.mjs'
 import { NEU_ZEILE } from './ratsche-main.mjs'
 import { roteDateien } from './pr-kettenlog-rot.mjs'
+import { sammelzeilen } from './pr-datenbilanz-erklaeren.mjs'
 
 export const MAX_ZUG = 16 // Messung 06.11.2026: Kette Median 10 min, Maximum 16 min; 16 PRs je Fahrt ≈ 96 je Stunde bei zwei Läufen im Takt.
 
@@ -120,6 +121,26 @@ export function ratschenMeldung(text) {
   return null
 }
 
+const DATENBILANZ = /Datenbilanz: (\d+) Titel mit unerklärter Änderung/
+
+/**
+ * Der benannte rote Test „Datenbilanz“ (tools/pr-datenbilanz.mjs, Fehlerzeile `Datenbilanz: N Titel mit unerklärter Änderung …`) aus dem Log eines Jobs:
+ * { n, arten } oder null. `arten` aus den Tabellenzeilen des Berichts im selben Log (`**offen: weg**`), leer, wenn der Bericht fehlt.
+ * Anlass: Zug-Halt 18.12.2026 (Lauf 50299341640) nannte den Fehler „roter Test unbekannt“ und halbierte statt den PR mit der passenden Sammelzeile zu nennen.
+ */
+export function datenbilanzMeldung(text) {
+  const m = DATENBILANZ.exec(String(text ?? ''))
+  if (!m) return null
+  const arten = new Set()
+  for (const z of String(text).matchAll(/\*\*offen: ([^*]+)\*\*/g)) for (const a of z[1].split(',')) arten.add(a.trim())
+  return { n: Number(m[1]), arten: [...arten] }
+}
+
+/** Unter-PRs, deren Text eine Sammelzeile der gesuchten Arten trägt (ohne Arten: irgendeine Sammelzeile); Nummern. */
+export function sammelzeilenPrs(prs, texte, arten = []) {
+  return prs.filter((p) => sammelzeilen(texte[p.nr] ?? '').some((s) => arten.length === 0 || arten.includes(s.art))).map((p) => p.nr)
+}
+
 /** Zug-PRs, die eines der Module der Meldung ändern (Nummern); ohne Module leer. Genau einer ist der Schuldige, mehrere oder keiner: keine Zuordnung. */
 export function ratschenPr(prs, module = []) {
   if (!module.length) return []
@@ -182,11 +203,13 @@ export function verdaechtige(zugPrs, jobs) {
  *  1. main allein (Zug ohne Unter-PRs) rot → { art: 'main' }, nichts zurücknehmen
  *  2a. eine Ratsche nennt ihre neuen Module (shared-ungetestet) und genau ein Zug-PR ändert sie → { art: 'pr', nr, wie: 'ratsche-liste' }
  *  2b. eine Ratsche gerissen und nicht vom Zug selbst → { art: 'ratsche', ... }, nichts zurücknehmen
+ *  2c. ein Job meldet die Datenbilanz (`datenbilanzMeldung`) → { art: 'datenbilanz', unerklaert, arten, prs, text }: kein Halbieren, der Halt nennt die Titelzahl
+ *      und die Unter-PRs mit passender Sammelzeile (`prTexte`: Nummer → PR-Text; ohne Text keine Zuordnung, nie geraten)
  *  3. Job + Dateien nennen genau einen Unter-PR → { art: 'pr', nr } (die nächste Fahrt bestätigt; bleibt sie rot, kommt er in `ausgeschlossen`)
  *  4. sonst Halbierung über die Verdächtigen (`halbierungStart`)
  * `fehlschlag.jobs`: [{ name, meldung }]; `grenzeBasis`: je Ratschen-Name die Grenze des Basisstands; `ausgeschlossen`: schon vergeblich zurückgenommen.
  */
-export function schuldsuche({ zugPrs, fehlschlag, mainAllein, grenzeBasis = {}, ausgeschlossen = [] }) {
+export function schuldsuche({ zugPrs, fehlschlag, mainAllein, grenzeBasis = {}, ausgeschlossen = [], prTexte = {} }) {
   if (mainAllein === 'rot') return { art: 'main' }
   const offen = zugPrs.filter((p) => !ausgeschlossen.includes(p.nr))
   for (const job of fehlschlag.jobs) {
@@ -198,6 +221,13 @@ export function schuldsuche({ zugPrs, fehlschlag, mainAllein, grenzeBasis = {}, 
     if (r.wert > r.grenze && taeter.length === 1) return { art: 'pr', nr: taeter[0], wie: 'ratsche-liste', ratsche: r.name, job: job.name }
     const fall = ratschenFall(r, grenzeBasis[r.schluessel] ?? grenzeBasis[r.name])
     if (fall !== 'zug' && fall !== 'ok') return { art: 'ratsche', ratsche: r.name, fall, job: job.name }
+  }
+  for (const job of fehlschlag.jobs) {
+    const d = datenbilanzMeldung(job.meldung)
+    if (!d) continue
+    const prs = sammelzeilenPrs(offen, prTexte, d.arten)
+    const wen = prs.length ? `Unter-PR mit passender Sammelzeile: ${prs.map((n) => `PR ${n}`).join(', ')}` : 'kein Unter-PR mit passender Sammelzeile'
+    return { art: 'datenbilanz', job: job.name, unerklaert: d.n, arten: d.arten, prs, text: `Datenbilanz: ${d.n} Titel unerklärt${d.arten.length ? ` (${d.arten.join(', ')})` : ''}, ${wen}` }
   }
   const gefiltert = ausgeschlossen.length === 0 ? verdaechtige(offen, fehlschlag.jobs) : []
   const eng = gefiltert.length > 0 ? gefiltert : offen.map((p) => p.nr) // nichts passt zum Job: Eingrenzung war falsch, also alle
@@ -288,7 +318,9 @@ const ZEITSTEMPEL = /^\d{4}-\d\d-\d\dT[\d:.]+Z ?/
 export function rotePruefungen(jobs) {
   return jobs.map((j) => {
     const dateien = roteDateien(String(j.meldung ?? '').split('\n').map((z) => z.replace(ZEITSTEMPEL, '')))
-    return `${j.name} (${dateien.length ? dateien.join(', ') : 'roter Test unbekannt'})`
+    const bilanz = datenbilanzMeldung(j.meldung)
+    const namen = [...dateien, ...(bilanz ? [`Datenbilanz: ${bilanz.n} Titel unerklärt`] : [])]
+    return `${j.name} (${namen.length ? namen.join(', ') : 'roter Test unbekannt'})`
   })
 }
 
@@ -298,6 +330,7 @@ export function rotePruefungen(jobs) {
  */
 export function rotReaktion({ urteil, versuch }) {
   if (urteil.art === 'pr') return { art: 'herausnehmen' }
+  if (urteil.art === 'datenbilanz') return { art: 'halt', grund: null } // die Messung ist deterministisch, eine Wiederholung ändert nichts
   if (versuch === 1) return { art: 'wiederholen' }
   return { art: 'halt', grund: Number.isInteger(versuch) && versuch > 1 ? 'auch nach Wiederholung rot' : null }
 }

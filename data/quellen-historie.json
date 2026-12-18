@@ -2984,19 +2984,25 @@
   ],
   "auto-171018-disc": [
     {
+      "url": "https://www.anisearch.de/article/214677,dan-da-dan-staffel-1-gesamtausgabe-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1045863/animoon-monatsangebot-dan-da-dan/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
+      "stand": "ueberholt",
       "sagt": "2026-09-30",
-      "stand": "aktuell"
+      "grund": "Termin: 2026-10-30"
     },
     {
       "url": "https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-09-02",
-      "sagt": "2026-10-30",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2026-09-30"
+      "stand": "aktuell",
+      "sagt": "2026-10-30"
     }
   ],
   "auto-166216-netflix": [
@@ -8476,11 +8482,18 @@
   ],
   "auto-4224-disc": [
     {
+      "url": "https://www.anisearch.de/article/98909,toradora-gesamtausgabe-gold-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-01",
+      "stand": "ueberholt",
       "sagt": "2026-11-30",
-      "stand": "aktuell"
+      "grund": "Termin: 2021-08-13"
     }
   ],
   "adn-1265": [

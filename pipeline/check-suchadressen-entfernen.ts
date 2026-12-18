@@ -59,12 +59,12 @@ pruefe('Titelseite bleibt', wege(6).join() === 'https://plus.rtl.de/heidi-classi
 pruefe('beantwortete Suche fällt ohne Listeneintrag', wege(7).length === 0 && !suchOffen.some((o) => o.id === 7), suchOffen)
 
 const links = titles.get(8)!.watchLinks!.map((w) => w.name)
-pruefe('watchLinks: Suche eines Händlers und Stream-Suche fallen, Disc-Ausnahme und Produktseite bleiben', links.join() === 'Amazon,Thalia', links)
+pruefe('watchLinks: Suche eines Händlers, Stream-Suche und Disc-Kauflink über die Amazon-Suche fallen (keine Ausnahme mehr), die Produktseite bleibt', links.join() === 'Thalia', links)
 
 const liste = suchOffen.map((o) => `${o.id}|${o.plattform}`).join()
-pruefe('Liste: neue Suchen ohne Seite, Händler mit Namen; nicht 3 (Seite daneben), nicht 5 (repariert), nicht 7 (beantwortet); 9 zweimal (eine Suche ist keine Seite)', liste === '1|youtube,2|joyn,4|primevideo,9|primevideo,9|primevideo,8|Videobuster,8|Amazon Video', liste)
-pruefe('Log nennt Stream-Suchen (7: 1, 2, 3, 4, 7, 9 zweimal), Reparatur (1) und Kauf-/Leihwege (2)',
-  zeilen.some((z) => z.includes('7 Suchadressen entfernt')) && zeilen.some((z) => z.includes('1 Suchadressen über den deutschen Katalog')) && zeilen.some((z) => z.includes('2 Kauf-/Leihwege mit Suchadresse entfernt (auf der Liste')),
+pruefe('Liste: neue Suchen ohne Seite, Händler mit Namen; nicht 3 (Seite daneben), nicht 5 (repariert), nicht 7 (beantwortet); 9 zweimal (eine Suche ist keine Seite)', liste === '1|youtube,2|joyn,4|primevideo,9|primevideo,9|primevideo,8|Amazon,8|Videobuster,8|Amazon Video', liste)
+pruefe('Log nennt Stream-Suchen (7: 1, 2, 3, 4, 7, 9 zweimal), Reparatur (1) und Kauf-/Leihwege (3)',
+  zeilen.some((z) => z.includes('7 Suchadressen entfernt')) && zeilen.some((z) => z.includes('1 Suchadressen über den deutschen Katalog')) && zeilen.some((z) => z.includes('3 Kauf-/Leihwege mit Suchadresse entfernt (auf der Liste')),
   zeilen)
 
 if (fehler) {

@@ -1,3 +1,4 @@
+import { istSuchadresse } from '@shared/pillen-ziel.ts'
 import { amazonLinkArt } from '@shared/plattform-suche.ts'
 import type { Release } from '@shared/types.ts'
 import { kurzeAusgabe } from './disc-ausgabe.ts'
@@ -155,12 +156,12 @@ export function kompaktDatum(iso: string): string {
 const LINK_RANG = { produkt: 0, ean: 1, name: 2 }
 
 /**
- * Wohin der eine Klick einer Variante führt: zum genauesten Händlerlink (Produktseite vor EAN-Suche vor Namenssuche),
- * ohne Händler zum aniSearch-Artikel — der ist Quelle, kein Händler, und heißt auch so.
+ * Wohin der eine Klick einer Variante führt: zum genauesten Händlerlink, ohne Händler zum aniSearch-Artikel — der ist Quelle,
+ * kein Händler, und heißt auch so. Eine Suche ist kein Händlerlink (Daniel, 17.12.2026: nirgends eine Suchadresse).
  */
 export function zielVon(v: Variante): { url: string; haendler?: string } | undefined {
   const rang = (url: string): number => LINK_RANG[amazonLinkArt(url) ?? 'produkt']
-  const bester = [...v.haendler].sort((a, b) => rang(a.url) - rang(b.url))[0]
+  const bester = v.haendler.filter((h) => !istSuchadresse(h.url)).sort((a, b) => rang(a.url) - rang(b.url))[0]
   if (bester) return { url: bester.url, haendler: bester.name }
   return v.quelle ? { url: v.quelle } : undefined
 }

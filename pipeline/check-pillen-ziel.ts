@@ -4,7 +4,7 @@
  * werden mit `renderToStaticMarkup` zu HTML).
  *
  * 1. `pillenZiel` (shared): Adresse → bei TV/Kino die Quelle → sonst kein Ziel; eine Suchadresse zählt wie keine Adresse
- *    (Ausnahme: Disc-Kauflinks über die Amazon-Suche, bis Daniel entscheidet).
+ *    (ohne Ausnahme, auch beim Disc-Kauflink, seit PR 7146).
  * 2. Bau-Wächter: `suchadressenFehler` meldet jede Suchadresse an Termin, Weg und Pille; `termineOhneTitelseite` nennt Titel und Anbieter.
  * 3. Die echten Pillen: mit Ziel ein `<a href>`, ohne Ziel kein Link und „Link folgt“; nirgends eine Suchadresse im HTML.
  * 4. Jede `<Pille` in `web/src/components` bekommt `ziel=` und nie `url=`.
@@ -14,10 +14,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { istDiscSuchausnahme, istSuchadresse, pillenZiel } from '../shared/pillen-ziel.ts'
+import { istSuchadresse, pillenZiel } from '../shared/pillen-ziel.ts'
 import { amazonEanUrl, primeVideoSearchUrl } from '../shared/plattform-suche.ts'
 import type { Release, Title } from '../shared/types.ts'
-import { discSuchausnahmen, suchadressenFehler, termineOhneTitelseite } from './lib/pillen-ziel-fehler.ts'
+import { suchadressenFehler, termineOhneTitelseite } from './lib/pillen-ziel-fehler.ts'
 import { pickPlatformUrl } from './bau/titel-hilfen.ts'
 import { TerminZeile } from '../web/src/components/detail/termin-zeile.tsx'
 import { DiscPillen } from '../web/src/components/detail/disc-pillen.tsx'
@@ -47,14 +47,12 @@ const SUCHEN = [
 pruefe('istSuchadresse erkennt die Suchen aller Anbieter', SUCHEN.every(istSuchadresse), SUCHEN.filter((u) => !istSuchadresse(u)))
 const SEITEN = ['https://plus.rtl.de/heidi-classics-p_269133', 'https://animationdigitalnetwork.com/de/video/427-sailor-moon?s=2', 'https://www.amazon.de/gp/video/detail/B0TEST', 'https://www.youtube.com/watch?v=abc']
 pruefe('istSuchadresse: Titelseiten (auch ADN ?s=2 = Staffel) sind keine Suche', !SEITEN.some(istSuchadresse), SEITEN.filter(istSuchadresse))
-pruefe('istDiscSuchausnahme: nur der Disc-Kauflink über die Amazon-Suche (bis derNamenloseDaniel/anime-kalender-de#7146)', istDiscSuchausnahme('disc', 'https://www.amazon.de/s?k=4020628530846') && !istDiscSuchausnahme('primevideo', 'https://www.amazon.de/s?k=x') && !istDiscSuchausnahme('disc', 'https://www.netflix.com/search?q=x'))
 pruefe('RTL+ ohne Adresse: kein Ziel (keine Suche)', pillenZiel({ platform: 'rtlplus' }) === undefined)
 pruefe('Suchadresse als Adresse zählt wie keine', SUCHEN.every((u) => pillenZiel({ platform: 'rtlplus', url: u }) === undefined && pillenZiel({ platform: 'primevideo', buyUrl: u }) === undefined))
 pruefe('Adresse geht vor', pillenZiel({ platform: 'rtlplus', url: 'https://plus.rtl.de/x' })?.art === 'direkt')
 pruefe('Kaufadresse geht vor Anbieteradresse', pillenZiel({ platform: 'disc', url: 'https://a/', buyUrl: 'https://b/' })?.url === 'https://b/')
 pruefe('Suche als Kaufadresse: die Anbieteradresse gilt', pillenZiel({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0TEST', buyUrl: primeVideoSearchUrl('X') })?.url === 'https://www.amazon.de/gp/video/detail/B0TEST')
-pruefe('Disc-Kauflink über die Amazon-EAN-Suche: Ausnahme, bleibt Ziel', pillenZiel({ platform: 'disc', buyUrl: amazonEanUrl('4020628531904') })?.url === amazonEanUrl('4020628531904'))
-pruefe('… nur bei Disc: Prime mit derselben Adresse hat kein Ziel', pillenZiel({ platform: 'primevideo', buyUrl: amazonEanUrl('4020628531904') }) === undefined)
+pruefe('Disc-Kauflink über die Amazon-EAN-Suche: keine Ausnahme mehr, kein Ziel', pillenZiel({ platform: 'disc', buyUrl: amazonEanUrl('4020628531904') }) === undefined)
 pruefe('TV: Programm (ersatz) vor Quelle', pillenZiel({ platform: 'tv', ersatz: 'https://tv/p', sources: ['https://q'] })?.url === 'https://tv/p')
 pruefe('TV ohne Programm: erste Quelle', pillenZiel({ platform: 'tv', sources: ['https://q'] })?.art === 'quelle')
 pruefe('TV: eine API-Adresse wird nie Klickziel, die nächste echte Seite schon', pillenZiel({ platform: 'tv', sources: ['https://api.example.de/v1/x', 'https://q'] })?.url === 'https://q' && pillenZiel({ platform: 'tv', sources: ['https://api.example.de/v1/x'] }) === undefined)
@@ -82,7 +80,7 @@ pruefe('Wächter: Suchadresse am Termin ist rot', suchadressenFehler([termin('ne
 pruefe('Wächter: Suchadresse als Kaufadresse ist rot', suchadressenFehler([termin('primevideo', { buyUrl: SUCHEN[2] })], []).length >= 1)
 pruefe('Wächter: Suchadresse am Weg ist rot', suchadressenFehler([], [{ ...titel, streams: [{ platform: 'joyn', url: SUCHEN[3] }] } as unknown as Title]).length === 1)
 pruefe('Wächter: Suchadresse an einem Ansehen-Weg (watchLinks) ist rot', suchadressenFehler([], [{ ...titel, watchLinks: [{ name: 'X', kind: 'stream', url: SUCHEN[0] }] } as unknown as Title]).length === 1)
-pruefe('Wächter: Disc-Kauflinks über die Amazon-Suche sind die gezählte Ausnahme', suchadressenFehler([termin('disc', { buyUrl: amazonEanUrl('4020628531904') })], [{ ...titel, watchLinks: [{ name: 'Amazon', kind: 'buy', url: amazonEanUrl('1') }] } as unknown as Title]).length === 0 && discSuchausnahmen([termin('disc', { buyUrl: amazonEanUrl('4020628531904') })], [{ ...titel, watchLinks: [{ name: 'Amazon', kind: 'buy', url: amazonEanUrl('1') }] } as unknown as Title]) === 2)
+pruefe('Wächter: Disc-Kauflinks über die Amazon-Suche sind rot wie jede Suche (Termin und Kaufweg je einmal)', suchadressenFehler([termin('disc', { buyUrl: amazonEanUrl('4020628531904') })], [{ ...titel, watchLinks: [{ name: 'Amazon', kind: 'buy', url: amazonEanUrl('1') }] } as unknown as Title]).length === 2)
 const liste = termineOhneTitelseite([termin('rtlplus'), termin('tv'), termin('netflix', { platformUrl: 'https://www.netflix.com/title/1' })], new Map([[1, titel]]))
 pruefe('Liste ohne Titelseite: nur Heidi bei RTL+, mit Titel und Anbieter', liste.length === 1 && liste[0]!.includes('Heidi') && liste[0]!.includes('rtlplus'), liste)
 

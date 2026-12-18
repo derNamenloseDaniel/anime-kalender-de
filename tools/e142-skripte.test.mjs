@@ -21,11 +21,12 @@ test('pr-mergen: Squash auf festem Kopf, nie --admin, „(#N)“ nicht doppelt',
 })
 
 /** Protokolliert die Schritte des Merge-Ablaufs; der Kopf wechselt nach dem Nachrechnen auf SHA2 (Push dazwischen). */
-function mergeWelt(nachExit, { entwurf = 'false', bereitExit = 0 } = {}) {
+function mergeWelt(nachExit, { entwurf = 'false', bereitExit = 0, laeufe = [] } = {}) {
   const schritte = []
   let kopf = SHA
   const exit = mergeAblauf('5949', {
     lies: (f) => { schritte.push(`lies ${f}`); return f === 'headRefOid' ? kopf : f === 'isDraft' ? entwurf : 'fix: x' },
+    prueferLaeufe: () => { schritte.push('pruefer'); return laeufe },
     bereit: () => { schritte.push('ready'); return bereitExit },
     rechneNach: () => { schritte.push('nachrechnen'); kopf = SHA2; return nachExit },
     merge: (args) => { schritte.push(`merge ${args.at(-1)}`); return 0 },
@@ -36,7 +37,7 @@ function mergeWelt(nachExit, { entwurf = 'false', bereitExit = 0 } = {}) {
 test('pr-mergen Ablauf: Kopf vor dem Nachrechnen, Merge auf diesem Kopf', () => {
   const { exit, schritte } = mergeWelt(0)
   assert.equal(exit, 0)
-  assert.deepEqual(schritte, ['lies isDraft', 'lies headRefOid', 'nachrechnen', 'lies title', `merge ${SHA}`])
+  assert.deepEqual(schritte, ['lies isDraft', 'lies headRefOid', 'pruefer', 'nachrechnen', 'lies title', `merge ${SHA}`])
 })
 
 test('pr-mergen Ablauf: Entwurf → nur ready, Exit 7, kein Nachrechnen und kein Merge', () => {
@@ -83,4 +84,10 @@ test('zweig-neu-pushen Ablauf: Push nur mit Lease auf den alten Kopf, Grenze →
   assert.equal(pushAblauf('main', SHA, welt(SHA)), 2)
   assert.equal(pushAblauf('fix/a', SHA, welt(SHA2)), 2)
   assert.equal(pushes.length, 1)
+})
+
+test('pr-mergen Ablauf: Prüfer-Lauf läuft auf dem Kopf → Exit 8, weder Nachrechnen noch Merge', () => {
+  const { exit, schritte } = mergeWelt(0, { laeufe: [{ displayTitle: `PR-Prüfer #5949 ${SHA.slice(0, 9)}`, status: 'in_progress' }] })
+  assert.equal(exit, 8)
+  assert.deepEqual(schritte, ['lies isDraft', 'lies headRefOid', 'pruefer'])
 })

@@ -1151,5 +1151,6 @@ pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
 pipeline/check-news-verweise-regel.ts
 pipeline/check-jw-ton-ohne-weg-regel.ts
+pipeline/check-termin-ohne-weg-regel.ts
 pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts

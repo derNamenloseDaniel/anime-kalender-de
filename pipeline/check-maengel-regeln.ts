@@ -3,7 +3,7 @@ import type { Release, Title } from '../shared/types.ts'
 import { adresseMehrfach, REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
 import { laufzeitAusnahme, WERTUNG_OHNE_ANILIST_EINTRAG, wertungAusnahme } from './lib/maengel-wertung.ts'
 import { baueNeinGilt } from './lib/maengel-nein.ts'
-import { alsLookup, bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
+import { alsLookup, bildOhneTmdbWerk } from './lib/bild-sprache.ts'
 import { franchiseTeile, type FranchiseTeil } from './lib/folgenzahl-erklaerung.ts'
 
 let verletzt = 0
@@ -104,8 +104,8 @@ const keinWechsel = (id: number, k: Partial<Kontext>) => arten(gut(id, { bannerI
 pruefe('bild-fremdsprachig: wechsel braucht TMDB-Banner und fremde Serie – nie gesuchtes Banner und eigenes Serienbild bleiben offen', keinWechsel(1, { banner: () => undefined, serienbildFremd: () => true }) === 'bild-fremdsprachig' && keinWechsel(2, { banner: () => undefined, serienbildFremd: () => true }) === 'bild-fremdsprachig' && keinWechsel(3, { banner: () => ({ p: '/b.jpg' }) }) === 'bild-fremdsprachig' && keinWechsel(4, { banner: () => ({ p: '/b.jpg' }) }) === 'bild-fremdsprachig')
 pruefe('bild-fremdsprachig: wechsel beim Banner entschuldigt nicht das nie gesuchte Plakat', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ banner: () => ({ p: '/s.jpg' }), serienbildFremd: () => true })).join() === 'bild-fremdsprachig')
 /* Titel ohne TMDB-Serie (Suche ohne Treffer): kein Banner-Abruf, also „TMDB hat keins“ statt „nie gesucht“ */
-const ohneSerie = bannerOhneTmdbSerie(alsLookup({ 5: { p: '/b.jpg' }, 6: null }, { 5: { p: '/b.jpg' }, 6: null }), new Set([1, 5, 6]))
-pruefe('bannerOhneTmdbSerie: ohne Serie und ohne Eintrag null, Eintrag gewinnt, andere bleiben undefined', ohneSerie(1) === null && ohneSerie(5)?.p === '/b.jpg' && ohneSerie(6) === null && ohneSerie(2) === undefined)
+const ohneSerie = bildOhneTmdbWerk(alsLookup({ 5: { p: '/b.jpg' }, 6: null }, { 5: { p: '/b.jpg' }, 6: null }), new Set([1, 5, 6]))
+pruefe('bildOhneTmdbWerk: ohne Serie und ohne Eintrag null, Eintrag gewinnt, andere bleiben undefined', ohneSerie(1) === null && ohneSerie(5)?.p === '/b.jpg' && ohneSerie(6) === null && ohneSerie(2) === undefined)
 pruefe('banner: Titel ohne TMDB-Serie, allein in der Reihe: Ausnahme', arten(ohneBanner, kontext({ banner: ohneSerie })).join() === 'banner:kein-banner-bekannt')
 pruefe('banner: Titel ohne TMDB-Serie, Teil mit Banner in der Reihe: offen', arten(ohneBanner, kontext({ banner: ohneSerie, franchiseTeile: (t) => (t.id === 1 ? teile(true) : []) })).join() === 'banner')
 pruefe('bild-fremdsprachig: AniList-Banner und -Cover, Titel ohne TMDB-Serie und ohne Plakat: Ausnahme', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ plakat: () => null, banner: ohneSerie })).join() === 'bild-fremdsprachig:keine-lesbare-fassung')

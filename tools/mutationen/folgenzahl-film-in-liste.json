@@ -30,7 +30,7 @@
   {
     "name": "13-12-maengel.ts baueKontext: Handliste Film in der Liste nicht verdrahtet",
     "aenderungen": [
-      { "datei": "pipeline/bau/13-12-maengel.ts", "suche": "folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),", "ersetze": "folgenFilm: {},", "zeile": 102 }
+      { "datei": "pipeline/bau/13-12-maengel.ts", "suche": "folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),", "ersetze": "folgenFilm: {},", "zeile": 105 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
   }

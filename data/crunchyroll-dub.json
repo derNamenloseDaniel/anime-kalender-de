@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-17T17:07:00.194Z",
+  "scrapedAt": "2026-12-18T16:03:05.595Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -51207,7 +51207,7 @@
       "seriesId": "G3KHEVDJ7",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-11",
+      "geprueftAm": "2026-12-18",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -51523,9 +51523,9 @@
         {
           "name": "Die Tagebücher der Apothekerin Staffel 3",
           "staffelId": "GS00384044JAJP",
-          "folgen": 11,
-          "kacheln": 11,
-          "deutsch": 8,
+          "folgen": 12,
+          "kacheln": 12,
+          "deutsch": 9,
           "fremd": 1,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -51576,11 +51576,18 @@
               "guid": "GE00384334DEDE",
               "laufend": 8,
               "verfuegbarAb": "2026-12-11T15:10:00Z"
+            },
+            {
+              "nummer": 57,
+              "guid": "GE00384335DEDE",
+              "laufend": 9,
+              "verfuegbarAb": "2026-12-18T15:15:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384335DEDE",
         "GE00384334DEDE",
         "GE00384333DEDE",
         "GE00384332DEDE",
@@ -167102,15 +167109,15 @@
       "seriesId": "GT00383999",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-11",
+      "geprueftAm": "2026-12-18",
       "deutschImAngebot": true,
       "staffeln": [
         {
           "name": "Staffel 1",
           "staffelId": "GS00384024JAJP",
-          "folgen": 10,
-          "kacheln": 10,
-          "deutsch": 7,
+          "folgen": 11,
+          "kacheln": 11,
+          "deutsch": 8,
           "fremd": 1,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -167155,11 +167162,18 @@
               "guid": "GE00384161DEDE",
               "laufend": 7,
               "verfuegbarAb": "2026-12-11T16:00:00Z"
+            },
+            {
+              "nummer": 8,
+              "guid": "GE00384162DEDE",
+              "laufend": 8,
+              "verfuegbarAb": "2026-12-18T16:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384162DEDE",
         "GE00384161DEDE",
         "GE00384160DEDE",
         "GE00384159DEDE",

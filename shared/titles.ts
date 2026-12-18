@@ -151,6 +151,8 @@ type StaffelFeld = {
   gruppe?: { nr: number; teil: number }
   /** Kennung des Originals, wenn dieser Eintrag eine Neuverfilmung ist (`zaehlgruppen`). */
   remakeVon?: number
+  /** Dieser Eintrag beginnt eine Unterreihe mit eigener Staffelfolge (`data/unterreihe-von-hand.yaml`); er und alles danach zählt für sich von 1 (`zaehlgruppen`). */
+  neueZaehlung?: boolean
 }
 
 /** Sortierschlüssel der Ausstrahlung: Start, sonst Jahr (`jahrZumSortieren`). */
@@ -294,9 +296,9 @@ function zaehleStaffeln<T extends StaffelFeld>(staffeln: T[], reihenName: string
  * startet, zählt für sich von 1; was davor liegt, bleibt in der Gruppe des Originals. Ohne Neuverfilmung kommt die
  * Liste unverändert als eine Gruppe zurück. Reihenfolge: Original-Linie zuerst, dann nach Start der Neuverfilmung.
  */
-export function zaehlgruppen<T extends Pick<StaffelFeld, 'id' | 'jpYear' | 'jpStart' | 'remakeVon'>>(teile: T[]): T[][] {
+export function zaehlgruppen<T extends Pick<StaffelFeld, 'id' | 'jpYear' | 'jpStart' | 'remakeVon' | 'neueZaehlung'>>(teile: T[]): T[][] {
   const frueher = (a: T, b: T) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id
-  const wurzeln = teile.filter((m) => m.remakeVon !== undefined).sort(frueher)
+  const wurzeln = teile.filter((m) => m.remakeVon !== undefined || m.neueZaehlung).sort(frueher)
   if (!wurzeln.length) return [teile]
   const gruppen: T[][] = [[], ...wurzeln.map((): T[] => [])]
   for (const m of teile) {
@@ -307,7 +309,7 @@ export function zaehlgruppen<T extends Pick<StaffelFeld, 'id' | 'jpYear' | 'jpSt
 }
 
 /** Die Zählgruppe, in der `id` liegt (leer, wenn die Kennung nicht in `teile` steht). */
-export function zaehlgruppeVon<T extends Pick<StaffelFeld, 'id' | 'jpYear' | 'jpStart' | 'remakeVon'>>(teile: T[], id: number): T[] {
+export function zaehlgruppeVon<T extends Pick<StaffelFeld, 'id' | 'jpYear' | 'jpStart' | 'remakeVon' | 'neueZaehlung'>>(teile: T[], id: number): T[] {
   return zaehlgruppen(teile).find((g) => g.some((m) => m.id === id)) ?? []
 }
 

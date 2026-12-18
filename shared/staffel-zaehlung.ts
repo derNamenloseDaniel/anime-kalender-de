@@ -13,6 +13,7 @@ export type Zaehlteil = {
   staffelQuelle?: number
   staffelBis?: number
   remakeVon?: number
+  neueZaehlung?: boolean
   beiwerk?: boolean
   eigenesWerk?: boolean
 }

@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { FranchiseMember } from '../shared/types.ts'
+import { BEKANNT_HOECHSTENS } from './lib/remake-zaehlung-bekannt.ts'
 
 const REPO = resolve(import.meta.dirname, '..')
 const tsx = pathToFileURL(join(REPO, 'node_modules/tsx/dist/esm/index.mjs')).href
@@ -35,9 +36,9 @@ try {
   rmSync(wurzel, { recursive: true, force: true })
 }
 
-const erwartet = 'Zählung: Bestand 2 liegt unter der Grenze 11, Grenze auf 2 nachziehen'
+const erwartet = `Zählung: Bestand 2 liegt unter der Grenze ${BEKANNT_HOECHSTENS}, Grenze auf 2 nachziehen`
 if (!r.stdout.includes(erwartet)) {
   console.error(`[check-remake-zaehlung-bestand-lauf] Zeile „${erwartet}“ fehlt (Exit ${r.status})\n${r.stdout.slice(-1500)}\n${r.stderr.slice(-1500)}`)
   process.exit(1)
 }
-console.log('[check-remake-zaehlung-bestand-lauf] 1 Fall grün (Ratschen-Zeile bei Bestand 2 unter Grenze 11 aus dem echten Skript)')
+console.log('[check-remake-zaehlung-bestand-lauf] 1 Fall grün (Ratschen-Zeile bei Bestand 2 unter der Grenze aus dem echten Skript)')

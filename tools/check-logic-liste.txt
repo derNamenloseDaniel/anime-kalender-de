@@ -750,6 +750,7 @@ pipeline/check-remake-verdrahtung.ts
 pipeline/check-remake-zaehlung-bestand-lauf.ts
 pipeline/check-remake-zaehlung-pipeline.ts
 pipeline/check-remake-zaehlung.ts
+pipeline/check-unterreihe-zaehlung.ts
 pipeline/check-rohfolgen-ablauf.ts
 pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts

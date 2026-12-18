@@ -7,7 +7,7 @@
  * aufgeht (wie `netflix-staffeln.ts`): unsere Folgen vor den Gliedern = Netflix' Folgen vor der Staffel, Summe der Glieder = Folgen
  * der Staffel. Kennungen, Titel und Kalender bleiben unberührt; die Nummer ist die der Reihe, vom Anbieter kommen nur die Grenzen.
  */
-import { ausstrahlungsZeit } from '../../shared/titles.ts'
+import { ausstrahlungsZeit, hauptstaffeln, zaehlgruppen, zaehlgruppeVon } from '../../shared/titles.ts'
 import { staffelStandVon } from '../../shared/staffel-zaehlung.ts'
 import type { AnbieterZuschnitt, FranchiseMember } from '../../shared/franchise-typ.ts'
 import type { Title } from '../../shared/types.ts'
@@ -76,10 +76,17 @@ export function zuschnittGruppen(listen: StaffelListen, titel: ZuschnittTitel[])
   return gruppen
 }
 
+/** Bilden die Glieder die einzige Hauptstaffel ihrer Zählgruppe (Unterreihe oder Neuverfilmung, Baki-Dou), ist das dort „Staffel 1“, auch wenn das Panel bei einer Staffel keine Nummer trägt. */
+function alleinInLinie(reihe: FranchiseMember[], glieder: number[]): boolean {
+  if (zaehlgruppen(reihe).length < 2) return false
+  const haupt = hauptstaffeln(zaehlgruppeVon(reihe, glieder[0]!))
+  return haupt.length > 0 && haupt.every((m) => glieder.includes(m.id)) && glieder.every((g) => haupt.some((m) => m.id === g))
+}
+
 /** Die Staffelnummer der Reihe für alle Glieder; Text statt Zahl, wenn sie fehlt oder die Glieder verschiedene zählen. */
 export function reihennummer(reihe: FranchiseMember[], glieder: number[]): number | string {
   const nummern = [...new Set(glieder.map((g) => staffelStandVon(reihe, g)?.staffel).filter((n): n is number => n !== undefined))]
-  if (!nummern.length) return 'keine Staffelnummer der Reihe für die Glieder'
+  if (!nummern.length) return alleinInLinie(reihe, glieder) ? 1 : 'keine Staffelnummer der Reihe für die Glieder'
   return nummern.length > 1 ? `unsere Zählung nennt die Glieder Staffel ${nummern.join(' und ')}` : nummern[0]!
 }
 

@@ -1,0 +1,7 @@
+## Netflix-Durchgang: ein Urteil je Titel, gemeldet heißt fertig (17.11.2026, Issue 4071 Schnitt 1)
+
+Ursache der Doppelmeldungen (Bericht 16.11.2026, 13 Posts für 10 Titel, „besucht 14“): `akNetflixUmgeleitet` (Sekundentakt, greift ab 1,5 s nach dem Sprung) und `akNetflixSprung` (Vorprüfung) riefen beide `selbstWeiter` für denselben Titel, solange der Post des Workers lief; der Titel galt erst nach dem Post als erledigt. Nachgespielt in `extension/netflix-durchgang-doppelt.test.cjs` (virtuelle Uhr, echte `selbstWeiter` und `naechsterAuftrag` aus `melder.js`).
+- Fall A wie im Auftrag (Antworten 130–470 ms) war auf main schon grün: Der Takt greift erst nach 1,5 s. Rot wird es mit einzelnen Posts von 2 s (A2: 13 Posts, `besucht` 13, Anzeige „11 von 11“ bei zehn Meldungen) und bei abgelaufener Probe (B: Sprung auf den gemeldeten Titel).
+- Fix: `unterwegs` (nur im Tab) vor dem Post, `besetzt(id)` für den Takt, `beurteilt(id)` nach der Probe, ein anders erledigter Titel geht zurück (sonst hielte der Takt die Startseite für eine Umleitung); `besucht` und `erledigt` sind Mengen von Kennungen, der Bericht liest `gezaehlt` aus `akNetflixFortschrittStand`.
+- Lehre: Ein Test mit einem Promise, das nie endet, lässt Node still mit Exit 0 enden; der Test hat einen Exit-Wächter. Der Zweig „Urteil gibt false zurück“ im Sprung war unerreichbar (Überlebender der Mutationsprobe) und wurde entfernt.
+- Nicht in diesem Schnitt: Tab-Fälle (Besitz, `zuletztGeoeffnet`, Merkliste), Knopfzahl, alte Version nach dem Neuladen (Schnitt 2 und 3).

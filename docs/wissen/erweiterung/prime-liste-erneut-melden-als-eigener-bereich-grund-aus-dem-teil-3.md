@@ -1,0 +1,2 @@
+<!-- Fortsetzung von „Prime-Liste: „Erneut melden“ als eigener Bereich, Grund aus dem Stand, eine Zeile je Seite (07.12.2026)“ (Teil 3 von 3), Teil 1: prime-liste-erneut-melden-als-eigener-bereich-grund-aus-dem.md -->
+- **Tests:** `tools/wiedervorlage-zwei-adressen.test.mjs` (gegen `origin/zug` 2 Fehler), `tools/prime-grund-im-stand.test.mjs` (alt 4 Fehler), `tools/prime-erneut-bereich.test.mjs` (alt Absturz; drei Mutanten rot), `tools/nein-zuletzt-text.test.mjs` (alt 2 Fehler). Keine Versionsanhebung im PR (`extension-version.yml` zählt nach dem Merge).

@@ -1,0 +1,3 @@
+## Prime: gemeldete Suche in der Lücke vor dem Stand (4.32.1, 24.10.2026)
+
+Daniel: „Es war einmal …“ stand nach dem Melden wieder in der Liste. **Ursache:** `briefkastenHolen` setzte `briefkastenSuchen` (Zählung, bis 2 h alt) vor dem Laden von `standZiele`. In dieser Lücke hielt `istGemeldet` die frische Suche für nicht geführt und `vermerkVerwerfen` löschte den Vermerk. **Fix:** ein Vermerk innerhalb der Brücke (`akPrimeBruecke`) wird nie verworfen, und `briefkastenSuchen`/`-Seiten`/`-Erwartungen` werden erst gemeinsam mit `standZiele` gesetzt. **Wächter:** `extension/prime-such-vermerk-luecke.test.cjs` lässt das echte `briefkastenHolen` mit angehaltener Stand-Antwort laufen und fragt in der Lücke `istGemeldet`.

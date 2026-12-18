@@ -49,6 +49,7 @@ function alleWege(comments) {
   let gemergt = false
   const exitMergen = ablauf('7', {
     lies: (feld) => (feld === 'headRefOid' ? KOPF : 'Titel'),
+    prueferLaeufe: () => [],
     rechneNach: () => nachrechnen(7, k3.gh, k3.melde, false),
     merge: () => { gemergt = true; return 0 },
   })

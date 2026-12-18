@@ -11,6 +11,7 @@ import { LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { ankerRotAmTestMerge, ankerVorlader } from './nacht-merger-anker.mjs'
 import { mitZaehler, zaehlTeil } from './nacht-merger-ereignis.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
+import { pruefLaeufeLesen } from './pruefer-laeuft.mjs'
 import { warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
@@ -281,12 +282,20 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       gemergt.add(pr.nummer)
     },
     ...labelWelt(gh, repo),
-    // Der Lauf `PR-Prüfer #<PR> <sha>` (run-name in pr-pruefer.yml) steht schon in der Warteschlange oder läuft: ein zweiter Start bräche ihn ab (concurrency)
-    pruefungLaeuft: (nummer) => laeuftSchon(JSON.parse(gh(['run', 'list', '--workflow', 'pr-pruefer.yml', '--limit', '100', '--json', 'displayTitle,status'])), nummer),
-    uebernahmeAnstossen: (nummer, kopf) => gh(['workflow', 'run', 'pr-pruefer.yml', '--ref', 'main', '-f', `pr=${nummer}`, '-f', `sha=${kopf}`]),
+    ...prueferLaufWelt(gh),
   }
   return welt
 }
+
+/**
+ * Prüfer-Läufe der Welt: `pruefungLaeuft` (Lauf `PR-Prüfer #<PR> <sha>`, run-name in pr-pruefer.yml, steht schon in der Warteschlange oder läuft: ein zweiter Start bräche ihn ab, concurrency),
+ * `prueferLaeufe` (Liste für das Tor „Prüfer läuft noch“, `pruefer-laeuft.mjs`; wirft bei Abruffehler) und `uebernahmeAnstossen`.
+ */
+const prueferLaufWelt = (gh) => ({
+  pruefungLaeuft: (nummer) => laeuftSchon(JSON.parse(gh(['run', 'list', '--workflow', 'pr-pruefer.yml', '--limit', '100', '--json', 'displayTitle,status'])), nummer),
+  prueferLaeufe: () => pruefLaeufeLesen(gh),
+  uebernahmeAnstossen: (nummer, kopf) => gh(['workflow', 'run', 'pr-pruefer.yml', '--ref', 'main', '-f', `pr=${nummer}`, '-f', `sha=${kopf}`]),
+})
 
 /** Gibt es zum PR einen Prüfer-Lauf (`displayTitle` „PR-Prüfer #<PR> …“) in der Warteschlange oder in Arbeit? */
 export const laeuftSchon = (laeufe, nummer) => laeufe.some((l) => ['queued', 'in_progress', 'waiting', 'pending'].includes(l.status) && l.displayTitle.startsWith(`PR-Prüfer #${nummer} `))

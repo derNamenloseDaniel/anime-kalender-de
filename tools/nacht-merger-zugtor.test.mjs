@@ -190,6 +190,7 @@ function welt(prs, o = {}) {
     merge: (p) => log.aufrufe.push(`merge ${p.nummer}`),
     markiere: () => {},
     pruefungLaeuft: () => false,
+    prueferLaeufe: () => [],
     uebernahmeAnstossen: () => {},
     // Auftrag C: `o.stand[n]` = Felder aus zugStand (Error wird geworfen), `o.checks[n]` = Rollup des Fahrt-PR (Error wird geworfen)
     zugStand: (p) => {

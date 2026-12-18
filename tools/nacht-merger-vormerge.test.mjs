@@ -103,6 +103,7 @@ function welt(prs, o = {}) {
     },
     markiere: () => {},
     pruefungLaeuft: () => false,
+    prueferLaeufe: () => [],
     uebernahmeAnstossen: () => {},
   }
 }

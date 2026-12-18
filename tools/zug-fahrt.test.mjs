@@ -1048,6 +1048,12 @@ function probeStart(h, extra = {}) {
   pruefe('Halt steht, grüner Lauf ist nicht die Probefahrt → kein Urteil, nichts geschoben, Halt bleibt', exit === 0 && refOrigin(h.w, 'refs/heads/main') === mainVorher && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && schreib.length === 0 && /nicht die Probefahrt des Halts/.test(c.zeilen.at(-1)), c.zeilen)
 }
 {
+  const h = weltMitHalt()
+  const { gh, schreib } = fakeGh()
+  const c = ctx(h.w, gh, { schieben: true })
+  pruefe('Probefahrt ohne offenen Fahrt-PR → PR zug-fahrt → main angelegt (Kette startet), Kopf auf zug-fahrt', start(c) === 0 && schreib.filter((x) => x.startsWith('pr create --base main --head zug-fahrt')).length === 1 && refOrigin(h.w, 'refs/heads/zug-fahrt') !== h.kopf, { schreib, zeilen: c.zeilen })
+}
+{
   const h = weltMitHalt({ fix: false })
   // Rennen: ls-remote meldet eine neue Spitze, der Fetch danach liefert die alte → die zweite Prüfung im Schnappschuss verhindert die Probe
   const git = (a) => (a[0] === 'ls-remote' && a.at(-1) === 'zug' ? `${'f'.repeat(40)}\trefs/heads/zug\n` : h.w.git(a))

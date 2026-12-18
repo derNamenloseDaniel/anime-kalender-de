@@ -2,7 +2,8 @@
  * Regeln über Titel und Stammdaten: Dubletten, Lücken, Zahlen gegen Zweitquellen.
  */
 import type { Bestand } from './laden.ts'
-import { anisearchMarke, titelName } from './laden.ts'
+import { titelName } from './laden.ts'
+import { ohneJedenBeleg as ohneJedenBelegMessen } from '../../pipeline/lib/ohne-jeden-beleg.ts'
 import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { doppelteWerke } from '../../pipeline/lib/doppelte-werke.ts'
@@ -91,11 +92,9 @@ export function folgenzahlGegenAnisearch(b: Bestand): Regel {
 
 /** DD-24: Im Hauptbestand, aber ohne jeden Beleg einer deutschen Synchro (B-01). Vertont (`d`) oder abgebrochen (`c`) bei aniSearch ist ein Beleg, wie im Bau (`deutschLautAnisearch`, 12.10.2026); ebenso ein Eintrag in `data/synchro-von-hand.yaml` (`Bestand.synchroVonHand`, 04.12.2026). */
 export function ohneJedenBeleg(b: Bestand): Regel {
-  const mitRelease = new Set(b.releases.map((r) => r.titleId))
-  const treffer = b.titles
-    .filter((t) => !t.streams.some((s) => s.dub === true) && !mitRelease.has(t.id) && !t.deErstausgabe && !t.watchLinks?.length && !t.ankuendigung && !t.westlich && !b.synchroVonHand.has(t.id) && !['d', 'c'].includes(anisearchMarke(b, t) ?? ''))
-    .map((t) => ({ schluessel: String(t.id), text: `${titelName(t)}: dubConfidence ${t.dubConfidence}, kein Stream, Termin, Weg, aniSearch-Ausgabe${anisearchMarke(b, t) === 'p' ? ' — aniSearch führt Deutsch nur als geplant' : ''}`, ort: `/t/${t.slug}/` }))
-  return regel('DD-24', 'Im Bestand ohne jeden Beleg', 'Zählt als „belegte deutsche Synchro", ohne dass irgendetwas sie belegt', b.titles.length, treffer)
+  const m = ohneJedenBelegMessen(b)
+  const treffer = m.treffer.map(({ titel: t, marke }) => ({ schluessel: String(t.id), text: `${titelName(t)}: dubConfidence ${t.dubConfidence}, kein Stream, Termin, Weg, aniSearch-Ausgabe${marke === 'p' ? ' — aniSearch führt Deutsch nur als geplant' : ''}`, ort: `/t/${t.slug}/` }))
+  return regel('DD-24', 'Im Bestand ohne jeden Beleg', 'Zählt als „belegte deutsche Synchro", ohne dass irgendetwas sie belegt', m.geprueft, treffer)
 }
 
 /** DD-25: Synopsis fehlt im ausgelieferten Satz. */

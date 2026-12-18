@@ -5,6 +5,7 @@ import { ROOT } from './util.ts'
 import { neinWiedervorlage, type DeutscheQuelle, type NeinBeleg, type NeinFall } from '../../shared/nein-wiedervorlage.ts'
 import type { Release } from '../../shared/types.ts'
 import { ladeAnkuendigungsAnlaesse } from './nein-anlass-ankuendigung.ts'
+import type { JwDateiAngebot } from './jw-eintrag.ts'
 
 /** Ein vom Bau entfernter Verweis (`data/verweise-entfernt.json`), soweit die Wiedervorlage ihn liest. */
 export interface EntfernterEintrag {
@@ -23,7 +24,7 @@ export function adresseJeWeg(entfernt: EntfernterEintrag[]): Map<string, string>
 }
 
 /** Ein Eintrag aus `data/justwatch-audio.json` (JustWatch DE), soweit hier gelesen. */
-type JustwatchBefund = { angebote?: { anbieter?: string }[] }
+type JustwatchBefund = { angebote?: Partial<Pick<JwDateiAngebot, 'anbieter'>>[] }
 
 /** JustWatchs Anbietername je Plattform, deren Gebiets-Nein eine deutsche Quelle braucht (`istGebietsNein`). */
 const JW_ANBIETER: Record<string, string> = { disneyplus: 'Disney Plus' }

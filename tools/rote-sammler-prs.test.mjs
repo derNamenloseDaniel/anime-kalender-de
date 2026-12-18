@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { legeGhAttrappe } from './gh-attrappe.mjs'
 import { abzuloesen, meldeRoteSammlerPrs, rotePrs, schluesselVon, zeilen } from './rote-sammler-prs.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const JETZT = Date.parse('2026-10-17T12:00:00Z')
 const vorStunden = (h) => new Date(JETZT - h * 3600_000).toISOString()
@@ -87,7 +88,7 @@ try {
   const wache = (antwort) =>
     spawnSync(process.execPath, ['--import', `data:text/javascript,globalThis.fetch=async()=>${antwort}`, werkzeug, ...SL, '--trocken'], {
       encoding: 'utf8',
-      env: { ...process.env, ...ghEnv },
+      env: { ...process.env, ...ghEnv, BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
     })
   const r = wache('new Response("[]",{status:200})')
   assert.equal(r.status, 0, r.stderr)

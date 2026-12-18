@@ -4,6 +4,8 @@
  * (7 von 12 Ketten, Messung 27.11.2026: 19 Jobs, zusammen 286–324 s), hinter den Ketten-Jobs anderer PRs in der Warteschlange (20-Jobs-Grenze).
  *
  * Zur Oberfläche zählt auch `shared/`, das die Seite einbindet (PR 6996 änderte nur dort, die Aussehen-Jobs liefen nicht, der Zug-Halt vom 16.12.2026 folgte).
+ * Ebenso zählen genau die Erzeuger der gebauten Seitenköpfe und -körper unter `pipeline/` (N-495: PR 7159 änderte das Vorladen in `pipeline/lib/titel-seite.ts`, die Jobs
+ * blieben übersprungen, die LCP-Änderung ungemessen); nicht ganz `pipeline/lib/`, sonst liefe die Kette bei jeder Datenänderung.
  * Außer der Oberfläche zählen genau die Dateien, die diese Jobs ausführen: die Werkzeuge von check:panel und check:ansichten, deren direkte Importe
  * (Liste `tools/pr-aussehen-pfade.txt`, Test `tools/pr-aussehen-pfade.test.mjs`), der Workflow und dieses Werkzeug selbst (sonst käme ein PR, der es auf `aussehen=0` umstellt, ohne Aussehen-Jobs durch).
  * `package.json` zählt nur, wenn die Oberfläche davon etwas hat (N-114; PR 6446 änderte nur `check:worker` und löste 19 Aussehen-Jobs aus): bei jeder Änderung außerhalb
@@ -15,7 +17,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-export const PFADE = /^(web\/src\/|shared\/|web\/buehne\/|extension\/.*\.css$|\.github\/workflows\/pr-pruefung\.yml$|tools\/pr-aussehen-pfade\.txt$|tools\/pr-aussehen-betroffen\.mjs$)/
+export const PFADE = /^(web\/src\/|shared\/|web\/buehne\/|extension\/.*\.css$|\.github\/workflows\/pr-pruefung\.yml$|tools\/pr-aussehen-pfade\.txt$|tools\/pr-aussehen-betroffen\.mjs$|pipeline\/(?:build-share-pages|lib\/(?:titel-seite|termin-seite|ansicht-seiten|titel-verzeichnis|startseite))\.ts$)/
 export const PAKET = 'package.json'
 export const WORKFLOW = '.github/workflows/pr-pruefung.yml'
 export const LISTE_DATEI = 'tools/pr-aussehen-pfade.txt'

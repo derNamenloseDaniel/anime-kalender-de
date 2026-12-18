@@ -195,7 +195,7 @@ auto-101291-adn 7cde5193b8
 auto-101347-tv-prosieben-fun be753618b3
 auto-103631-primevideo 5f1981d234
 auto-10490-primevideo cf5d1634da
-auto-108553-joyn 481a8653db
+auto-108553-joyn 34888db4fc
 auto-109-disc 23f228b197
 auto-110547-disc 76670cb4ee
 auto-112153-tv-toggo-plus da89aedc01
@@ -247,6 +247,7 @@ auto-166216-netflix 012a9b0bfe
 auto-166477-disc d56fde8b28
 auto-167142-primevideo 74cebd8e64
 auto-16870-tv-prosieben-maxx fef4b4378b
+auto-169579-crunchyroll 2396490d2c
 auto-169969-netflix 7d7d1657d5
 auto-170577-disc f994a66b7e
 auto-171018-disc 9a67a43c95
@@ -257,6 +258,7 @@ auto-176276-disc b53cb7fc13
 auto-176496-tv-prosieben-maxx 8e9d103f48
 auto-177132-disc 8bb3c90c26
 auto-177686-disc d76a2756e0
+auto-177704-crunchyroll f3addb1581
 auto-178025-tv-prosieben-maxx 8911ce11a7
 auto-178869-disc 51e26d3fb3
 auto-179813-netflix c143f826aa
@@ -268,9 +270,11 @@ auto-183423-tv-prosieben-maxx e29d493b0b
 auto-184591-disc 90f559cc42
 auto-185756-primevideo a437c1ff61
 auto-186541-primevideo 4d5dc693dd
+auto-186822-crunchyroll 0d6bd73830
 auto-187331-primevideo 1dc014ec09
 auto-187663-disc 1a4bd65437
 auto-189123-netflix 32d5063f06
+auto-189323-crunchyroll 5e634c25e5
 auto-196144-disc 9f2aa64255
 auto-196144-disneyplus 42d6d9597b
 auto-196144-primevideo cc6ff8b2ee
@@ -282,11 +286,14 @@ auto-20701-primevideo bb96149a50
 auto-20806-primevideo f2b6459d58
 auto-209661-crunchyroll 573acc9fb9
 auto-20981-primevideo e51b4f4cba
+auto-209980-crunchyroll fb3d104176
 auto-21-netflix 5d186612f4
 auto-21-tv-prosieben-maxx 6d74d7812e
 auto-21175-tv-prosieben-maxx 9cfc3e0188
 auto-21220-tv-prosieben-maxx cfea242913
-auto-213805-netflix c6d5c5d4d5
+auto-213052-crunchyroll 753885c12a
+auto-213752-crunchyroll 048be85deb
+auto-213805-netflix 32f9b0a3df
 auto-216624-crunchyroll 172b6f115d
 auto-21685-adn ea2fb6070f
 auto-2225-rtlplus e8a6ec61c0
@@ -298,7 +305,7 @@ auto-269-disneyplus baa1c7cc25
 auto-27-primevideo 1f3cbaa6a9
 auto-2836-rtlplus 807258962a
 auto-30-disc 2802ec307a
-auto-3231-primevideo acf68d6700
+auto-3231-primevideo 9e4b08106b
 auto-33-disc 96155f1e9e
 auto-338-disc 6fb48e183f
 auto-384-disc 7a8ef8096e
@@ -310,8 +317,7 @@ auto-5000002-joyn 906cf9433d
 auto-5000002-primevideo 0a2b7a3b47
 auto-5000003-primevideo 84ee06be96
 auto-5027-tv-disney-channel ddb377a21e
-auto-527-disc 238f4b7d5e
-auto-5341-crunchyroll 0cfe6136a8
+auto-527-disc e7871bff29
 auto-544-disc 3867784ac6
 auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa
@@ -331,7 +337,7 @@ auto-a2y-100181-tv-prosieben-maxx dec1153e39
 auto-a2y-10019527-disc-2027-03-05 62fd7c0839
 auto-a2y-100723-tv-prosieben-maxx a76491f00e
 auto-a2y-101759-disc-2026-12-04 9d2adb6c7c
-auto-a2y-108553-tv-prosieben-maxx d3f4f473b0
+auto-a2y-108553-tv-prosieben-maxx 609c9d972b
 auto-a2y-110547-disc-2027-01-29 697cdd2db1
 auto-a2y-119978-tv-prosieben-maxx b811cb6110
 auto-a2y-124080-disc-2027-02-05 71b51d6399
@@ -358,7 +364,7 @@ auto-a2y-21500-tv-prosieben-maxx 6b42fbb2da
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
-auto-a2y-3231-aniverse 4cea172cfe
+auto-a2y-3231-aniverse e32f1f80f7
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-759-tv-zdfneo 1d77613a7d
 auto-a2y-8373-primevideo 017b7a0ff1
@@ -399,7 +405,7 @@ blue-exorcist-blue-night-saga-vol1 ae4da04332
 blue-exorcist-blue-night-saga-vol2 a2360752cc
 blue-exorcist-shimane-illuminati-saga-crunchyroll-de-2024-02-03 820c6be050
 blue-exorcist-the-blue-night-saga-crunchyroll-de-2025-01-26 9e23fd232e
-bocchi-the-rock-vol1 ec5534d18c
+bocchi-the-rock-vol1 2bfeb23f6a
 bocchi-the-rock-vol2 4ac221feb8
 bocchi-the-rock-vol3 a87b32837f
 bofuri-i-don-t-want-to-get-hurt-so-i-ll-max-out-my-defense-crunchyrol-2024-01-17 bb9e093dc5
@@ -430,7 +436,7 @@ code-geass-lelouch-of-the-rebellion-2026-09-18 4d286d82f5
 code-geass-lelouch-of-the-rebellion-r2-2026-09-18 0b33fd409d
 concrete-revolutio-primevideo 051ac2a9b5
 coppelion-crunchyroll-de-2022-09-22 97e160ffb4
-cr-G24H1N334 e9a58d66cd
+cr-G24H1N334 7b559777dd
 cr-G24H1NWKE d63b2ec745
 cr-G4PH0WX5J 23a12aa6a7
 cr-G6793XKZY 38b9987c75
@@ -439,7 +445,7 @@ cr-G6NVG970Y c6f6ce5db8
 cr-G6QWV3976 ef08301d68
 cr-G6ZJMGEXY 6b6803353d
 cr-G79H23VNQ cd13507530
-cr-GDKHZEP21 6d4b695c73
+cr-GDKHZEP21 e5c2ec3261
 cr-GG5H5XQ7D 6a8d2039cf
 cr-GNVHKN933 f23f80576b
 cr-GRGG9798R f9957f54fa
@@ -452,7 +458,7 @@ cr-GT00371866 867d27d13f
 cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
-cr-GT00383994 8f2cc4ccc3
+cr-GT00383994 7364d537fd
 cr-GT00383999 bad35da7b4
 cr-GT00384004 80ea4b2bcd
 cr-GT00384006 ab7c48c182
@@ -497,7 +503,7 @@ der-koenig-der-affen-limited-deluxe-edition-2022-11-25 63a26b28fa
 der-staerkste-held-mit-dem-mal-der-schwaeche-crunchyroll-de-2022-01-08 7ad51e6266
 detective-conan-box9 b9d3124f64
 detektei-layton-katrielles-raetselhafte-faelle-2026-10-22 aab82d3edd
-detektiv-conan-box1-30th-anniversary 2b13258251
+detektiv-conan-box1-30th-anniversary 3ac5d9d43f
 detektiv-conan-film-27-joyn 3065381dcd
 detektiv-conan-film-27-prosieben-maxx d593d6630c
 detektiv-conan-film-28-disc fb09f813cd
@@ -538,9 +544,9 @@ exception-netflix-2022 163249c717
 failure-frame-box cb0afd9c40
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
 fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
-fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe 712c1020ae
-fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe e9bcd7fc89
-fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe e4624868ad
+fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe ed78738f1a
+fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5aafd042d6
+fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe facdf9b230
 flip-flappers-crunchyroll-de-2016-10-06 1fd4d61bd3
 fool-night-netflix d66189167d
 fragtime-crunchyroll-de-2021-06-09 f043ba4c76
@@ -591,7 +597,7 @@ im-standing-on-a-million-lives-s1-box 324e72e573
 im-standing-on-a-million-lives-s2-box b0cf09abdd
 in-the-land-of-leadale-crunchyroll-de-2022-01-05 6081a79fc2
 inazuma-eleven-movie-team-oger 923ce1afcc
-inazuma-eleven-s1-box e229606a60
+inazuma-eleven-s1-box 90448b5dbe
 infinite-dendrogram-vol2 19569c8523
 inuyasha-crunchyroll-de-2026-02-26 c048cad074
 inuyasha-der-film-das-traumschloss-im-inneren-der-spiegel-crunchyroll-2026-02-26 72d2f60dee
@@ -651,8 +657,6 @@ magical-girl-raising-project-crunchyroll-de-2016-10-01 ff1d37ddea
 magical-girl-spec-ops-asuka-crunchyroll-de-2019-01-11 db323094ed
 manga-love-story-step-up-gesamtausgabe-ova 9e271b9c05
 maria-the-virgin-witch-crunchyroll-de-2021-11-17 dbfac99766
-mashle-magic-and-muscles-crunchyroll-de-2023-05-05 add12576c8
-mashle-magic-and-muscles-the-divine-visionary-candidate-exam-arc-crun-2024-01-27 14885b10f4
 may-i-ask-for-one-final-thing-crunchyroll-de-2025-10-03 855229213d
 meine-wiedergeburt-als-schleim-in-einer-anderen-welt-der-film-die-tra-2026-07-31 7f3b0804d6
 meisterdetektiv-ron-kamonohashi-crunchyroll-de-2024-02-14 cfdbefc963
@@ -715,9 +719,11 @@ motn-146233-primevideo b6b4e2bb83
 motn-146493-primevideo c1c3f6d8c2
 motn-146850-primevideo b57946e3fb
 motn-14719-primevideo f5786682af
+motn-151801-crunchyroll aeebbab546
 motn-1530-primevideo 8bf5f3842a
 motn-1548-primevideo d2a90ed0cf
 motn-1663-primevideo e82da52028
+motn-166610-crunchyroll 2841c67140
 motn-180436-disneyplus 19fc43034d
 motn-180746-netflix 38bb1e3717
 motn-185262-primevideo 0e453c32a7
@@ -795,7 +801,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx da1084b52e
+one-piece-whole-cake-island-prosieben-maxx 2a90ff3ad6
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 oshi-no-ko-s3-vol1 d34ec20ab5
@@ -853,13 +859,13 @@ ron-kamonohashi-s2-vol2 5a4ab81dbb
 sacrificial-princess-and-the-king-of-beasts-crunchyroll-de-2023-04-20 131db91855
 saga-of-tanya-the-evil-s2 947efb40a2
 sailor-moon-r-2026-11-06 4e55ca87a7
-sailor-moon-s-2026-11-06 efceaef250
+sailor-moon-s-2026-11-06 8f7662f863
 sailor-moon-s1-steelbook 96daf29f1b
 sailor-moon-sailor-stars-2027-01-15 cccfe9e9eb
 sailor-moon-super-s-2026-12-04 039384ba35
 sakamoto-days-teil-2-vol-3-2026-11-13 ec20138d46
 sakamoto-days-teil-2-vol-4-2026-12-18 2d19b1cc1e
-sakamoto-days-vol1 e49b003094
+sakamoto-days-vol1 d8c16f2b64
 sakamoto-days-vol2 023c91a44b
 sakugan-crunchyroll-de-2021-10-08 577423c971
 schwarzesmarken-crunchyroll-de-2016-01-10 3f4f488a79

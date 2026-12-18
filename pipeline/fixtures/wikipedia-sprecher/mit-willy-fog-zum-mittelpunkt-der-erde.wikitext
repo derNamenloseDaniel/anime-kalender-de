@@ -1,0 +1,33 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Mit_Willy_Fog_zum_Mittelpunkt_der_Erde (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 2026-12-18.
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte https://de.wikipedia.org/w/index.php?title=Mit_Willy_Fog_zum_Mittelpunkt_der_Erde&action=history
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+=== Synchronisation ===
+{| class="wikitable"
+! Figur
+! Spanischer Sprecher
+! Deutscher Sprecher
+|-
+| Willy Fog
+| [[Claudio Rodriguez]]
+| [[Herbert Weicker]]
+|- 
+| Romy
+| [[Glòria Camara]]
+| [[Michaela Degen]]
+|-
+| Tico
+| [[Jose Moratalla]]
+| [[Michael Habeck]]
+|- 
+| Rigodón
+| [[Manuel Peiró]]
+| [[Florian Halm]]
+|- 
+| Transfer
+| [[Eduardo Jover]]
+| [[Michael Rüth]]
+|- 
+| Sullivan
+| [[Daniel Dicenta]]
+| [[Holger Schwiers]]
+|}

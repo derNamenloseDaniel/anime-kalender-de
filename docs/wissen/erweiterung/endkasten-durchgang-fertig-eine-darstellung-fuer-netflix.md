@@ -1,0 +1,10 @@
+## Endkasten „Durchgang fertig“: eine Darstellung für Netflix, Prime und Disney+ (13.12.2026)
+
+Daniel, 13.12.2026 (4.32.268): „warum wird durchgang fertig bei amazon anders dargestellt als bei anderen seiten?“ Bis dahin baute jede Plattform ihren Bericht selbst: Prime als Fließtext mit rohen Adressen oben in der Prüfliste (`akPrimeEndeText`), Disney+ als Text im roten Melde-Knopf (`akDisneyEndeText`, rot bei jedem Übersprungenen), Netflix als graue Zeile in der Meldezeile (`akNetflixEndeZeigen`).
+
+- **Eine Datei:** `extension/durchgang-ende.js` (Modell, Farbregel, Text, DOM) mit Stil `.ak-ende*` in `melder.css`. Jede Plattform liefert nur Daten (`akNetflixEndeDaten`, `akPrimeEndeDaten`, `akDisneyEndeDaten`): `{ fertig, grund, fehler?, zahlen, gruppen, hinweis? }`.
+- **Ort:** im Kasten unten rechts (`akBox`), eigener Platz `.ak-z-ende` vor der Fußzeile; der Kasten liegt über der Prime-Prüfliste (z-index), Prime zeichnet ihn im Kasten-Takt (`kastenTakt`). Auf Amazon-Seiten außerhalb von Prime Video gibt es keinen Kasten, also auch keinen Bericht.
+- **Farbregel:** rot nur bei Fehler (Abbruchgrund außer „von Hand…“, „abgebrochen“, „Tageslimit…“; Netflix „nichts gemessen“; Disney+ „Meldung kam nicht an“), gelb bei „selbst prüfen“/„übersprungen“ oder einer Zahl mit `achtung` (Netflix-Bremse, Prime-Suchaufträge), sonst grün (fertig) oder grau (von Hand, Tageslimit).
+- **Gruppen** als `<details>`: „selbst prüfen“ und „übersprungen“ offen bis 12 Einträge, „zurückgestellt“ und „gemeldet“ zu. Titel sind Links (nur `https:`), Prime trennt Titel, Grund und Adresse aus der Handliste (`akPrimeHandEintrag`, am ersten „ – “).
+- **Schließen:** × merkt den Bericht im `sessionStorage` (`ak-durchgang-ende-zu`, Schlüssel = Text des Berichts); derselbe Bericht bleibt im Tab zu, ein neuer erscheint wieder. Gleicher Inhalt wird nicht neu gebaut (sonst klappten Gruppen bei jedem Takt zu).
+- **Tests:** `durchgang-ende.test.cjs` (Aufbau, Farbregel je Fall, Platz, Schließen), `durchgang-ende-plattformen.test.cjs` (jede Plattform ruft den gemeinsamen Kasten). Hilfs-DOM ohne jsdom: `test-mini-dom.cjs`.

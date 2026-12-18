@@ -1,0 +1,9 @@
+## Prüfstand zählt wie die Erweiterung: Zwillinge, Disney+-Zurückstellung, wartende Antwort (13.12.2026)
+
+Anlass: Nach „alle durchgehen“ zeigte die Erweiterung Disney+ 0 offen („1 zurückgestellt bis 20.12.“), Amazon 2 Titel + 4 Suchen; die Laufstatus-Pillen (`?stand=1`) „Disney+ 1 Titel“, „Amazon 4 Titel · 2 Karten · 6 Suchen“, Ziel ein schon gemeldeter Zwilling.
+
+- **Prime-Zwillinge im Worker:** `worker/src/pruefung-zwillinge.ts` übernimmt die Regel von `akPrimeZwillinge` (gleicher Grund, gleicher Titelkern). Ein Zwilling, dessen Geschwister erledigt ist oder schon gezählt wurde, zählt nicht, ist nie `ziel` und steht mit `zwilling: true` am Ende von `ziele` (nie entfernen: die Erweiterung hält Fehlendes für erledigt). Die Paket-Kennungen (`eintraege`) kennt der Worker nicht.
+- **Disney+-Zurückstellungen erreichen den Worker:** Der Durchgang stellte nur lokal zurück (`ak-disney-zurueck`). `extension/disney-zurueck-melden.js` meldet die Menge wie Netflix (`POST ?zurueck=1`, nur bei Änderung, nach Fehlschlag 10 min Pause); `ZURUECK_PLATTFORMEN` kennt `disneyplus`, Kennungen bis 64 Zeichen (`entity-<uuid>` hat 43).
+- **Wartende Antwort auf eine Wiedervorlage:** Der Prüfstand entsteht stündlich, die Übernahme später. Eine Meldung nach `seit`, die noch wartet, erledigt die Wiedervorlage jetzt auch, wenn sie vor dem Prüfstand-Bau kam (`wartendeZeiten`, `offeneZeilen` liest `gemeldet_am`). Ältere wartende Meldungen wirken weiter nicht („7 statt 9“).
+- **Offen, nicht im Worker nachbildbar:** Suchen und Karten weichen nur um Browser-Zustand ab (eigene Wahl 125 min, eigene Meldung 24 h, Brücke 10 min). Live nicht gemessen (Worker aus der Cloud-Sitzung gesperrt).
+- **Test:** `tools/worker-wie-erweiterung.test.ts` rechnet beide Seiten an einer Fixture (alt 11 rot), `extension/disney-zurueck-melden.test.cjs`. Wirksam erst nach Worker-Deploy und Neuladen der Erweiterung.

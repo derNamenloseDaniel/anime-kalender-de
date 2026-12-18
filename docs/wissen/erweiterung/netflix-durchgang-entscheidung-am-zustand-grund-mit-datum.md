@@ -1,0 +1,10 @@
+## Netflix-Durchgang: Entscheidung am Zustand, Grund mit Datum, ein Sprung je Titel (18.11.2026, Erweiterung 4.32.158)
+
+Anlass: Daniels Bericht 09:42 mit sechs Erinnern-Titeln (AnoHana, Banana Fish, One Piece Fan Letter, Pokémon Sonne & Mond, Quintuplets Movie, Yu-Gi-Oh!).
+
+- **Entscheidung (`netflix-erinnern.js`):** Zeigt das Titelfenster als erste Handlung „Erinnern“ (`dialoge.anfang`), gilt der Zustand sofort (vorher 3 s Schonzeit); das volle Neuladen bestätigt weiter. Ohne Fenster-Merkmal bleibt `ERINNERN_NACH_MS` als Rückfall, die Listenfrist (20 s) als Notausgang. Der Wartetext nennt gemessene Sekunden und den Notausgang („4 s (Notausgang nach 20 s)“).
+- **Film:** `folgenFuerFilmErgaenzen()` läuft in jedem Takt von `selbstStartenSchritt`; vorher entstand die Filmliste nur beim Neuzeichnen, und das „Erinnern“ des vorigen Titels hielt One Piece Fan Letter 20 s fest.
+- **Grund und Frist:** „Erinnern-Knopf mit Datum (19.11.)“ bzw. „Erinnern-Knopf ohne Datum“; `zurueckBis` liest das Datum aus dem Grund (eine Messung). Ohne Datum 7 Tage (gewählt, nicht gemessen), heutiges Datum 1 Stunde, höchstens 30 Tage. „NICHTS GEMESSEN“ gilt nicht, wenn die besuchten Titel eine Erinnern-Auskunft haben; Störungen und Notausgang bleiben rot.
+- **Melde-Knopf:** ohne Termin „Zurückstellen — Erinnern-Knopf ohne Datum“ (stellt zurück, meldet nichts), danach „Zurückgestellt bis 25.11. ✓“; er bleibt auf gesuchten Titelseiten immer sichtbar (ohne Text abgeblendet „Nichts zu melden“), ein Adresswechsel räumt die Rückmeldung.
+- **Ein Sprung je Titel:** `akNetflixSprungWiederholt` hält einen zweiten Sprung auf (Grund „zweiter Sprung im selben Durchgang vermieden“); die Spur liegt im `sessionStorage` und überlebt das Neuladen (vorher gingen alle Einträge vor dem letzten Laden verloren). Den Grund des doppelten AnoHana-Besuchs (66 s ohne Entscheidung) belegt der Bericht nicht.
+- **Offen:** ein gemeinsamer Zustandsrechner für den ganzen Kasten ist nicht gebaut. (Die Leiste ohne Folgenliste ist seit 19.11.2026 erledigt, siehe unten.)

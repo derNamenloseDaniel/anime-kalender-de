@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { folgeDesTermins, kachelAngabe, kastenZustand, laufendeSendung, linienStand, restText, sendungZuTermin } from '../shared/laeuft-jetzt.ts'
+import { folgeDesTermins, fruehesteKommende, kachelAngabe, kastenZustand, laufendeSendung, linienStand, restText, sendungZuTermin } from '../shared/laeuft-jetzt.ts'
 
 const T = '2026-10-16'
 const tv = (time, extra = {}) => ({ date: T, time, platform: 'tv', ...extra })
@@ -117,5 +117,61 @@ assert.equal(sendungZuTermin(bund, tv('18:51')), undefined)
 assert.equal(folgeDesTermins(tv('18:50', { episode: 32 }), bund[1]), 32)
 assert.equal(folgeDesTermins(tv('18:50', { episode: 32, sichtung: true }), bund[1]), 1105)
 assert.equal(folgeDesTermins(tv('18:50'), undefined), undefined)
+
+// N-587 (Mutationsprobe): Grenzen und Lücken, die die Fälle oben nicht trafen.
+// Minutenrechnung über die Zehnerstelle hinweg (09:50 → 10:05 sind 15 Minuten, nicht 585 oder -585).
+assert.deepEqual(kachelAngabe({ date: T, time: '10:05' }, T, '09:50', '10:05'), { in: 'in 15 Min' })
+assert.equal(stand([[tv('20:10')]], [[]], '19:55').zustand.zeilen[0].minuten, 15)
+// Ein Bündel ohne belegte Folgen: die zweite Zeile trägt die Folge der Sendung im Programm, die erste keine.
+const ohneFolge = [[tv('18:25'), tv('18:50')]]
+const ohneFolgeS = [[sendung('18:25', '18:50', 1104), sendung('18:50', '19:15', 1105)]]
+assert.deepEqual(stand(ohneFolge, ohneFolgeS, '18:55').zustand.zeilen[0], { art: 'laeuft', bis: '19:15', folge: 1105 })
+assert.deepEqual(stand(ohneFolge, ohneFolgeS, '18:30').zustand.zeilen[0], { art: 'laeuft', bis: '18:50' })
+// Zeile ohne Sendung im Programm: Beginn == jetzt heißt „vorbei" (kein „später"), auch als einzige Zeile → „alleVorbei".
+const einzigeJetzt = stand([[tv('17:00')]], [[]], '17:00')
+assert.deepEqual(art(einzigeJetzt), ['vorbei'])
+assert.equal(einzigeJetzt.zustand.alleVorbei, true)
+assert.deepEqual(einzigeJetzt.linie, { linieVor: 1, nichtsMehr: true, restInZeile: false })
+// Die erste Zeile selbst kann „nächste" sein (10 Min vor Dragon Ball).
+const vorErster = stand(gruppen, sendungen, '17:00')
+assert.deepEqual(art(vorErster), ['naechste', 'spaeter', 'spaeter'])
+assert.deepEqual(vorErster.zustand.zeilen[0], { art: 'naechste', minuten: 10 })
+// Drei Stunden genau sind noch „nächste", eine Minute mehr nicht.
+assert.deepEqual(stand([[tv('18:00')]], [[]], '15:00').zustand.zeilen[0], { art: 'naechste', minuten: 180 })
+assert.deepEqual(stand([[tv('18:00')]], [[]], '14:59').zustand.zeilen[0], { art: 'spaeter' })
+// Ein Bündel, dessen erste Uhrzeit genau jetzt ist (ohne Sendung): ausstehend wegen der späteren, aber weder „nächste" noch Linie vor der Zeile.
+const buendelJetzt = stand([[tv('17:00'), tv('18:00')]], [[]], '17:00')
+assert.deepEqual(art(buendelJetzt), ['spaeter'])
+assert.deepEqual(buendelJetzt.linie, { nichtsMehr: false, restInZeile: false })
+
+// fruehesteKommende: nur feste Streaming-Termine von heute, die noch aussteht; Grenze, Sortierung, Ausschlüsse je Bedingung.
+const st = (time, extra = {}) => ({ date: T, time, platform: 'crunchyroll', ...extra })
+assert.equal(fruehesteKommende([], T, '12:00'), undefined)
+assert.equal(fruehesteKommende([st('22:00'), st('20:00'), st('21:00')], T, '12:00'), '20:00', 'die früheste, unabhängig von der Reihenfolge')
+assert.equal(fruehesteKommende([st('20:00')], T, '20:00'), undefined, 'Beginn == jetzt steht nicht mehr aus')
+assert.equal(fruehesteKommende([st('20:01')], T, '20:00'), '20:01')
+assert.equal(fruehesteKommende([st('19:00'), st('20:00')], T, '19:30'), '20:00', 'Vergangenes zählt nicht')
+const ausschluesse = {
+  'anderer Tag': st('20:00', { date: '2026-10-17' }),
+  Fernsehen: st('20:00', { platform: 'tv' }),
+  Disc: st('20:00', { releaseType: 'disc' }),
+  Zweitanbieter: st('20:00', { zweitanbieter: { name: 'x' } }),
+  verpasst: st('20:00', { verpasst: { seit: T } }),
+  geschätzt: st('20:00', { timeEstimated: true }),
+  'ohne Uhrzeit': st(undefined),
+}
+for (const [grund, termin] of Object.entries(ausschluesse)) {
+  assert.equal(fruehesteKommende([termin, st('23:00')], T, '12:00'), '23:00', `ausgeschlossen: ${grund}`)
+  assert.equal(fruehesteKommende([termin], T, '12:00'), undefined, `allein ausgeschlossen: ${grund}`)
+}
+
+// kachelAngabe: verpasst sagt nichts; ab Beginn „seit"; „in" nur für die früheste und höchstens drei Stunden hin.
+assert.deepEqual(kachelAngabe({ date: T, time: '17:00', verpasst: { seit: T } }, T, '17:42', undefined), {})
+assert.deepEqual(kachelAngabe({ date: T, time: '18:00', verpasst: { seit: T } }, T, '17:42', '18:00'), {})
+assert.deepEqual(kachelAngabe({ date: T, time: '17:42' }, T, '17:42', undefined), { seit: '17:42' }, 'Beginn == jetzt heißt „seit"')
+assert.deepEqual(kachelAngabe({ date: T, time: '18:00' }, T, '17:42', '17:50'), {}, 'nur die früheste Kachel bekommt „in"')
+assert.deepEqual(kachelAngabe({ date: T, time: '18:00' }, T, '15:00', '18:00'), { in: 'in 3 Std' })
+assert.deepEqual(kachelAngabe({ date: T, time: '18:00' }, T, '14:59', '18:00'), {}, 'über drei Stunden hin sagt die Seite nichts')
+assert.deepEqual(kachelAngabe({ date: '2026-10-17', time: '18:00' }, T, '14:59', '18:00'), {}, 'anderer Tag')
 
 console.log('laeuft-jetzt.test: ok')

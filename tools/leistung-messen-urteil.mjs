@@ -37,13 +37,26 @@ export function ohneTrace(m) {
 }
 
 /**
+ * Desktop-Summe der Fixture-Aufgabe in leistung-messen.test.mjs liegt unbelastet bei 126-152 ms; deutlich darüber (Lauf 50287354511: 323 ms bei
+ * Handy 64 ms) hat der Runner den Lauf gestreckt: kein Befund über die Drosselung. 230 ms = 1,5 × die gemessene Obergrenze; eine wirkungslose
+ * Drossel zeigt Handy ≈ Desktop ≈ 140 ms und bleibt darunter, also rot.
+ */
+export const DESKTOP_BELASTET_AB = 230
+
+/** Lauf mit gestrecktem Desktop (Runner-Last): Werkzeug endete mit 0, Desktop-Summe über DESKTOP_BELASTET_AB. */
+export function desktopBelastet(m) {
+  return Boolean(m.r.code === 0 && m.desktop && m.handy && Number(m.desktop[6]) > DESKTOP_BELASTET_AB)
+}
+
+/**
  * Wiederholt die Messung `messe` (bis VERSUCHE-mal, mit Pause), bis `laufGelungen` zutrifft; der Aufrufer in tools/leistung-messen.test.mjs ruft nur diese Funktion.
  * `nichtMessbar`: nicht gelungen, aber JEDER Versuch ohne Trace-Ereignisse (Messausfall des Runners, Läufe 49071269314, 49468394170): kein Befund über die Seite.
+ * Ebenso „nicht messbar“, wenn jeder Versuch ohne Trace ODER mit gestrecktem Desktop (`desktopBelastet`, Lauf 50287354511) war.
  * Ein Verhältnis unter 2 bei vorhandenen Tasks bleibt nicht gelungen und nicht „nicht messbar“ (rot).
  */
 export function messeLeistung(messe, pauseMs = PAUSE_MS, schlafe) {
   const e = ersterGelungener(messe, laufGelungen, undefined, pauseMs, schlafe)
-  return { ...e, nichtMessbar: !e.gelungen && e.alle.every(ohneTrace) }
+  return { ...e, nichtMessbar: !e.gelungen && e.alle.every((m) => ohneTrace(m) || desktopBelastet(m)) }
 }
 
 /**

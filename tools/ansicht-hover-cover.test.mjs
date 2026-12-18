@@ -53,10 +53,22 @@ assert.equal(urteil({ nach: 90, verspaetung: 0 }).length, 1, 'zu früh bleibt ro
  */
 /** Fehlerliste aus Paaren [Bedingung gilt, Text]. */
 const verletzt = (...paare) => paare.filter(([gilt]) => !gilt).map(([, text]) => text)
-/** Misst bis zu VERSUCHE-mal und verlangt am Ende, dass der gewählte Versuch keine Bedingung verletzt. */
+const AUSFALL = 'Messausfall: keine Vorschau binnen 3 s (Messwert null)'
+/**
+ * Misst bis zu VERSUCHE-mal und verlangt am Ende, dass der gewählte Versuch keine Bedingung verletzt.
+ * Ein fehlender Messwert (`messeVorschau` liefert null, wenn die Seite unter Last die Vorschau nicht binnen 3 s zeigt; Lauf 50288676884) zählt als
+ * Fehlversuch statt als TypeError. Fehlt er in JEDEM Versuch: `::warning::` und Rückgabe null („nicht messbar“, kein Befund über die Seite).
+ * Ein vorhandener, aber falscher Messwert (z. B. Last-Meldung fehlt) bleibt in jedem Versuch rot.
+ */
 async function gemessen(messe, fehler, schlafe = schlafeAsync) {
-  const { ergebnis, alle } = await ersterGelungenerAsync(messe, fehler, VERSUCHE, PAUSE_MS, schlafe)
-  assert.deepEqual(fehler(ergebnis), [], `${alle.length} Versuche, letzter: ${JSON.stringify(ergebnis)}`)
+  const urteilt = (m) => (m ? fehler(m) : [AUSFALL])
+  const { ergebnis, alle } = await ersterGelungenerAsync(messe, urteilt, VERSUCHE, PAUSE_MS, schlafe)
+  if (alle.every((m) => !m)) {
+    console.log(`::warning::ansicht-hover-cover.test: nicht messbar, kein Messwert in ${alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
+    return null
+  }
+  const bericht = ergebnis ?? alle.findLast(Boolean)
+  assert.deepEqual(ergebnis ? urteilt(ergebnis) : [AUSFALL], [], `${alle.length} Versuche, letzter: ${JSON.stringify(bericht)}`)
   return ergebnis
 }
 
@@ -70,6 +82,16 @@ async function gemessen(messe, fehler, schlafe = schlafeAsync) {
   pausen.length = 0
   await gemessen(async () => ({ nach: 150 }), (m) => verletzt([m.nach <= 600, 'zu spät']), attrappe)
   assert.deepEqual(pausen, [], 'keine Pause im Normalfall')
+}
+
+// Fehlender Messwert (null): ein Fehlversuch mit Wiederholung, nie ein TypeError; in allen Versuchen „nicht messbar“ (null), echte Verletzung bleibt rot.
+{
+  const still = async () => {}
+  const bed = (m) => verletzt([m.nach <= 600, 'zu spät'])
+  assert.deepEqual(await gemessen(async (nr) => [null, { nach: 150 }][nr], bed, still), { nach: 150 }, 'null, dann gut: der gute Versuch gilt')
+  assert.equal(await gemessen(async () => null, bed, still), null, 'nur null: nicht messbar')
+  await assert.rejects(gemessen(async (nr) => [null, { nach: 700 }, null][nr], bed, still), /3 Versuche, letzter: \{"nach":700\}/, 'null neben echter Verletzung: rot')
+  await assert.rejects(gemessen(async () => ({ nach: 700 }), bed, still), /3 Versuche, letzter: \{"nach":700\}/, 'echte Verletzung in jedem Versuch: rot')
 }
 
 /** Worker-Quelle mit simulierter Läuferlast: der Worker rechnet nach dem Eintreffen `ms` ms, bevor er seinen Timer stellt. */
@@ -142,12 +164,12 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
     for (let i = 0; i < 4; i++) {
       await gemessen(async () => {
         const m = await miss(seite, FRIST, FRIST + 500, workerMitLast(500), 600)
-        assert.ok(m.verspaetung > 400, `beschäftigte Seite, Worker meldet die Last: ${m.verspaetung}`)
+        if (m) assert.ok(m.verspaetung > 400, `beschäftigte Seite, Worker meldet die Last: ${m.verspaetung}`)
         return m
       }, (m) => verletzt([zuSpaet(urteil(m)).length === 0, 'beschäftigte Seite, gleichmäßige Läuferlast grün']))
       await gemessen(async () => {
         const m = await miss(seite, 2000, 300, workerMitLast(300), 600)
-        assert.ok(m.verspaetung > 200, `beschäftigte Seite, späte Vorschau: Worker meldet die Last: ${m.verspaetung}`)
+        if (m) assert.ok(m.verspaetung > 200, `beschäftigte Seite, späte Vorschau: Worker meldet die Last: ${m.verspaetung}`)
         return m
       }, (m) => verletzt([zuSpaet(urteil(m)).length === 1, `beschäftigte Seite, zu späte Vorschau rot`]))
     }

@@ -32,13 +32,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 Zahl 2 → 0",
+    "name": "pipeline/lib/maengel-regeln.ts:233 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 231
+        "zeile": 233
       }
     ],
     "tests": [
@@ -48,7 +48,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-regeln.ts:233 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
@@ -64,7 +64,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 Argumente getauscht laeuftNoch",
+    "name": "pipeline/lib/maengel-regeln.ts:233 Argumente getauscht laeuftNoch",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",

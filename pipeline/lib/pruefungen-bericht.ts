@@ -2,7 +2,7 @@ import { log, warn, ROOT } from './util.ts'
 import { zaehleSeiteFremd } from './meldung-seite.ts'
 import { type Zaehler, zaehlzeile } from './unbekannte-seite.ts'
 import { staffelNummern, type Reiheneintrag } from './staffel-nummern.ts'
-import { trifftNochZu, schreibeAuffaelligkeiten, warnungsText } from './meldungs-auffaelligkeiten.ts'
+import { quellenAdressen, trifftNochZu, schreibeAuffaelligkeiten, warnungsText } from './meldungs-auffaelligkeiten.ts'
 import { resolve } from 'node:path'
 import { appendFileSync } from 'node:fs'
 import { type ListenTitel, type Pruefung } from './pruefungen-hilfen.ts'
@@ -58,7 +58,8 @@ if (!TROCKEN) {
     const reihe = reiheVon.get(id)
     return reihe ? staffelNummern(reihe).get(id) : undefined
   }
-  const offen = (text: string): boolean => trifftNochZu(text, liste, staffelNr)
+  const quellen = quellenAdressen(liste)
+  const offen = (text: string): boolean => trifftNochZu(text, liste, staffelNr, quellen)
   const { jetzt, neue } = schreibeAuffaelligkeiten(resolve(ROOT, 'data/meldungs-auffaelligkeiten.json'), auffaellig, heute, offen)
   if (process.env.GITHUB_ENV && neue.length) {
     const alt = process.env.DATEN_WARNUNG ? process.env.DATEN_WARNUNG + ' · ' : ''

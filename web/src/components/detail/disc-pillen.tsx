@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
 import { DiscZeichen } from '../ui.tsx'
-import { kaufTextSchluessel } from './disc-ausgabe.ts'
 import { formateJeDatum, istKommend, kompaktDatum, zielVon, type Variante } from './disc-varianten.ts'
 import { aniSearchTermine } from './disc-termine.ts'
 import { MerkenKnopf } from './merken.tsx'
@@ -43,7 +42,7 @@ function Unten({ v, today }: { v: Variante; today: string }) {
       </span>
       {ziel && (
         <span className="whitespace-nowrap font-semibold text-ak-akzent-text" data-disc-ziel>
-          {ziel.haendler ? t(kaufTextSchluessel(ziel.url), { shop: ziel.haendler }) : t('disc.details')} <span aria-hidden="true">↗</span>
+          {ziel.haendler ? t('detail.kaufenBei', { shop: ziel.haendler }) : t('disc.details')} <span aria-hidden="true">↗</span>
         </span>
       )}
     </span>

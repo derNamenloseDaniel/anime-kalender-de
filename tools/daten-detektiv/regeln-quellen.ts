@@ -7,9 +7,8 @@ import { anisearchMarke, titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { synchroHinterToggle } from '../../pipeline/lib/invarianten-auslieferung.ts'
 import type { Title } from '../../shared/types.ts'
+import { terminOhneWeg as terminOhneWegMessung } from '../../pipeline/lib/termin-ohne-weg.ts'
 import { amazonLinkArt } from '../../shared/plattform-suche.ts'
-
-const STREAM_PLATTFORMEN = new Set(['crunchyroll', 'netflix', 'primevideo', 'disneyplus', 'adn', 'aniverse', 'wow', 'joyn', 'rtlplus', 'youtube'])
 
 /** DD-03: Ein Weg im Bestand, den die Link-Prüfung als tot (404) kennt — oder nie geprüft hat. Ein Netflix-404, das das Gate nicht wertet (CI-Rauschen), zählt nicht, steht aber im Namen. */
 export function toteWege(b: Bestand): Regel {
@@ -127,22 +126,10 @@ export function newsVerweise(b: Bestand): Regel {
   return regel('DD-17', 'News-Meldung zeigt auf verschwundenes Release', 'Meldung verliert ihren Beleg-Link (fällt auf die Anbieterseite zurück), Termin-Verlauf reißt ab', geprueft, treffer)
 }
 
-/** DD-19: Termin bei Anbieter P (vergangen), aber der Titel hat keinen Weg zu P — wo soll man es ansehen? */
+/** DD-19: Termin bei Anbieter P (vergangen), aber der Titel hat keinen Weg zu P — wo soll man es ansehen? Die Rechnung steht in `pipeline/lib/termin-ohne-weg.ts`, die Bestandsprüfung liest dieselbe. */
 export function terminOhneWeg(b: Bestand): Regel {
-  const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const treffer: Treffer[] = []
-  let geprueft = 0
-  for (const r of b.releases) {
-    const t = titel.get(r.titleId)
-    if (!t || !STREAM_PLATTFORMEN.has(r.platform) || r.widerlegt || r.schedule.firstEpisodeDate > b.heute) continue
-    // Aniverse-Kanal hat keinen eigenen Anbieter-Weg (quellen.md); mit belegter deutscher Fassung ist der Termin gewollt (Trinity Seven, Yandere Dark Elf).
-    // Beleg: `deErstausgabe.synchro` oder aniSearch vertont/abgebrochen (`d`/`c`, wie DD-24 und der Bau; Cross Ange 11.12.2026), `p` (geplant) nicht.
-    if (r.kanal?.toLowerCase() === 'aniverse' && (t.deErstausgabe?.synchro === true || ['d', 'c'].includes(anisearchMarke(b, t) ?? ''))) continue
-    geprueft++
-    if (t.streams.some((s) => s.platform === r.platform) || r.platformUrl) continue
-    const entfernt = t.entfernteStreams?.find((s) => s.platform === r.platform)
-    treffer.push({ schluessel: r.slug, text: `${r.name}: Termin ${r.schedule.firstEpisodeDate} bei ${r.platform}, Titel hat dort keinen Weg${entfernt ? ` (entfernt am ${entfernt.entferntAm})` : ''}`, ort: `/r/${r.slug}/` })
-  }
+  const { geprueft, treffer: funde } = terminOhneWegMessung(b.titles, b.releases, b.heute, (t) => anisearchMarke(b, t))
+  const treffer: Treffer[] = funde.map((f) => ({ schluessel: f.slug, text: `${f.name}: Termin ${f.termin} bei ${f.platform}, Titel hat dort keinen Weg${f.entferntAm ? ` (entfernt am ${f.entferntAm})` : ''}`, ort: `/r/${f.slug}/` }))
   return regel('DD-19', 'Termin bei einem Anbieter ohne Weg dorthin', 'Panel nennt den Anbieter, aber keinen Link', geprueft, treffer)
 }
 

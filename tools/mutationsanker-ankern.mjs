@@ -1,8 +1,10 @@
 /**
  * Zeilen-Hinweise (`zeile`) der Mutationslisten neu verankern, wenn die Abstände je Anker verschieden sind (mehrere Änderungen an einer Datei):
  * jeder Anker bekommt die Ist-Zeile, die `findeStelle` (tools/mutationslaeufer.mjs, dieselbe Suche wie Läufer und Wächter) für ihn findet.
- * Nur der Wert von `zeile` wird ersetzt, der Listentext bleibt sonst byte-gleich. Anker ohne `zeile`, auf der richtigen Zeile oder in
- * anderen Dateien bleiben; nicht gefundene Anker bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
+ * Nur der Wert von `zeile` wird ersetzt, der Listentext bleibt sonst byte-gleich. Anker auf der richtigen Zeile oder in
+ * anderen Dateien bleiben; nicht gefundene und mehrdeutige Anker (auch ohne `zeile`, N-485) bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
+ * Beide Listenformate (Anker mit `datei`/`zeile` oben im Mutanten oder in `aenderungen`) liest dieselbe Objektsuche; auch neue Listen des Zweigs
+ * werden nachgezogen (N-485: die Ist-Zeile ist immer die der Suche, ein Anker im Endstand bleibt unberührt).
  * Mehrdeutiger Suchtext (mehrere Fundstellen), dessen `zeile` keine mehr trifft: der Treffer, der der alten `zeile` am nächsten liegt, gilt (N-344);
  * gleich weit davor und danach: keine Wahl, Meldung mit den gleich nahen Zeilen, der Anker bleibt.
  * Aufruf: node tools/mutationsanker.mjs --ankern [<datei>]   (ohne <datei> alle Anker aller Listen; Exit 1, wenn ein Anker nicht verankert werden kann)
@@ -39,12 +41,12 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
   for (const [von, bis] of objektSpannen(listeText)) {
     const stueck = listeText.slice(von, bis)
     const a = JSON.parse(stueck)
-    if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || typeof a.suche !== 'string' || typeof a.ersetze !== 'string') continue
+    if (typeof a.datei !== 'string' || typeof a.suche !== 'string' || typeof a.ersetze !== 'string' || (a.zeile !== undefined && !Number.isInteger(a.zeile))) continue
     if (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad) continue
     const quelle = lies(a.datei)
     const stelle = quelle === null ? { fehler: 'Datei fehlt' } : stelleDesAnkers(quelle, a)
     if (stelle.fehler) {
-      fehler.push(`${a.datei}: Anker „${a.suche.slice(0, 60)}“ (zeile ${a.zeile}) bleibt: ${stelle.fehler}`)
+      fehler.push(`${a.datei}: Anker „${a.suche.slice(0, 60)}“ (${a.zeile === undefined ? 'ohne zeile' : `zeile ${a.zeile}`}) bleibt: ${stelle.fehler}`)
       continue
     }
     if (!stelle.verrutscht) continue

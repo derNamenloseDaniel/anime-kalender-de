@@ -8,7 +8,7 @@ import { regel, type Regel, type Treffer } from './regel.ts'
 import { synchroHinterToggle } from '../../pipeline/lib/invarianten-auslieferung.ts'
 import type { Title } from '../../shared/types.ts'
 import { terminOhneWeg as terminOhneWegMessung } from '../../pipeline/lib/termin-ohne-weg.ts'
-import { amazonLinkArt } from '../../shared/plattform-suche.ts'
+import { discOhneProduktseite } from '../../pipeline/lib/disc-ohne-produktseite.ts'
 
 /** DD-03: Ein Weg im Bestand, den die Link-Prüfung als tot (404) kennt — oder nie geprüft hat. Ein Netflix-404, das das Gate nicht wertet (CI-Rauschen), zählt nicht, steht aber im Namen. */
 export function toteWege(b: Bestand): Regel {
@@ -102,13 +102,11 @@ export function dubGegenZweitquelle(b: Bestand): Regel {
 
 /** DD-16: Erschienene Disc ohne Kaufweg oder mit einer Namenssuche als Kaufweg (B-09); die EAN-Suche zeigt ein Produkt und zählt nicht. */
 export function discKaufweg(b: Bestand): Regel {
-  const treffer: Treffer[] = []
-  const discs = b.releases.filter((r) => r.releaseType === 'disc')
-  for (const r of discs) {
-    if (!r.buyUrl) treffer.push({ schluessel: r.slug, text: `${r.name}: kein Kaufweg`, ort: `/r/${r.slug}/` })
-    else if (amazonLinkArt(r.buyUrl) === 'name') treffer.push({ schluessel: r.slug, text: `${r.name}: Kaufweg ist eine Amazon-Suche`, ort: r.buyUrl })
-  }
-  return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', discs.length, treffer)
+  const { geprueft, treffer } = discOhneProduktseite(b.releases)
+  const t: Treffer[] = treffer.map((d) => d.art === 'suche'
+    ? { schluessel: d.slug, text: `${d.name}: Kaufweg ist eine Amazon-Suche`, ort: d.buyUrl }
+    : { schluessel: d.slug, text: `${d.name}: kein Kaufweg`, ort: `/r/${d.slug}/` })
+  return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', geprueft, t)
 }
 
 /** DD-17: News-Meldungen, deren Release oder Titel es im Bestand nicht mehr gibt. */

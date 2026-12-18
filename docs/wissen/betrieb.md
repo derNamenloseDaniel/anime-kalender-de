@@ -823,7 +823,7 @@ Seit dem 03.09.2026 gibt es dafür drei Stufen, und keine ersetzt die andere:
 | Stufe | Wer | Wo das Ergebnis liegt |
 |---|---|---|
 | **finden** | `delta-wache.yml`, täglich 09:20 | `daniel-zum-abarbeiten/00-wache.md` |
-| **auswerten** | `claude-reparatur.yml`, bei jedem Befund | `daniel-zum-abarbeiten/00-wache-auswertung.md` |
+| **auswerten** | `claude-reparatur.yml`, bei jedem Befund | `daniel-zum-abarbeiten/00-wache-auswertung.md`; Aufgabe nur im offenen Issue, keine `status.md`-Zeile (18.12.2026) |
 | **durchsehen** | ich, **bei jedem Start des Clients** | im Gespräch, mit den nötigen Aufgaben |
 
 Daniel am 03.09.2026: „die wache soll files ablegen, cloud claude soll sie prüfen
@@ -2899,7 +2899,7 @@ Daniel, 10.12.2026: Zweignamen nach Art scopen, `<kategorie>/<name>` („machen�
 ## Drei rote Wachen am 26./27.11.2026: Ursachen und Lücken der Kette
 
 - **Nachtprüfung 45919999909** (`commit-data.test`, Fall „Vollständig“): PR 5150 legte `meldeWarnungen` (Schreiben ins Step Summary, Pfad aus `process.env`) in `pipeline/lib/warnungen-zaehlen.ts`, das `util.ts` einbindet — damit lag ein Schreibziel ohne festen Pfad im Importgraph von `fetch.ts`. Fix: eigenes Modul `warnungen-melden.ts` (nur `build.ts`). **Lücke:** der Scan des echten `fetch.ts` lief nur in `commit-data.test`, das seit 18.11.2026 nachts läuft und keine `liest`-Spur auf `pipeline/` hat. Jetzt prüft `tools/fetch-schreibziele.test.mjs` (PR-Kette, < 1 s) auch den echten Bestand. Regel: ein Modul unter `pipeline/lib/`, das `util.ts` einbindet oder von ihm eingebunden wird, schreibt nur feste Pfade.
-- **Delta-Wache 45896232930**: Zugangswächter meldete den Schnellabbruch von `claude-reparatur` 45870267412 (14 s, `is_error`, keine Modellnutzung = Kontingentfenster) noch Stunden nach grünen Läufen anderer Claude-Workflows. Fix siehe Abschnitt Register der Zugänge (`claudeErholung`). Der rote Lauf um 17:43Z davor (`claude-anime2you-extraktion` 4 h ohne Erfolg, Frist 3 h) war dasselbe Kontingentfenster, also eine echte Dienststörung, kein Codefehler.
+- **Delta-Wache 45896232930**: Zugangswächter meldete den Schnellabbruch von `claude-reparatur` 45870267412 (14 s, `is_error`, keine Modellnutzung = Kontingentfenster) noch Stunden nach grünen Läufen anderer Claude-Workflows. Fix siehe Abschnitt Register der Zugänge (`claudeErholung`).
 - **D1-Wache 45871569491**: Cron-CPU p99 72,8 ms über 8 ms — Grenzwert ohne Messgrundlage (Datensatz bis 25.11. leer). Fix siehe Abschnitt Kapazitätsmessung. **Lücke:** eine Schwelle, die seit Einführung nie einen Messwert sah, galt als „scharf“; neue Schwellen werden erst nach der ersten echten Messung rot geschaltet.
 
 ## Liegegut-Schwellen für Wachphasen alle 10–60 min (27.11.2026)

@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { alleAufrufe } from './gh-stapel.mjs'
 import { ersteFehlerZeile, LAUF_ALTER_TAGE, stapelVon, weicheSchritte, weichWache, weichZeilen, workflowMitWeichemSchritt } from './wache-weicher-schritt.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const JETZT = Date.parse('2026-10-30T20:00:00Z')
 const TAG = 86_400_000
@@ -180,7 +181,7 @@ try {
       encoding: 'utf8',
       windowsHide: true,
       timeout: 60000,
-      env: { ...process.env, LAUF_TOKEN: '', GH_KULISSE: JSON.stringify(kulissenTabelle) },
+      env: { ...process.env, LAUF_TOKEN: '', GH_KULISSE: JSON.stringify(kulissenTabelle), BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
     })
   const treffer = new RegExp(`^WEICH refresh-weekly\\.yml / anilist / Link-Check: FEHLER: 3 Links tot \\(${URL_LAUF.replace(/\./g, '\\.')}\\)$`, 'm')
   const r = fahre(tabelle, 'prozess.json')

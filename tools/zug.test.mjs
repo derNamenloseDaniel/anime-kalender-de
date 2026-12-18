@@ -334,10 +334,50 @@ pruefe('zweite Probe rot → schuldsuche (Halt wie bisher)', fahrtSchritt({ kett
 pruefe('zweite Probe grün → ausreisser', fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: 2 }).art === 'ausreisser')
 pruefe('erste Probe grün → schuldsuche, Nummer unlesbar → altes Urteil', fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: 1 }).art === 'schuldsuche' && fahrtSchritt({ kette: 'rot', mainAllein: 'rot', probe: undefined }).art === 'schuldsuche' && fahrtSchritt({ kette: 'rot', mainAllein: 'gruen', probe: undefined }).art === 'schuldsuche')
 pruefe('probeNachricht ↔ probeNummer ↔ ersteProbeRot', probeNachricht(1) === 'Probe 1: main allein (Sammelzug)' && probeNummer(probeNachricht(1)) === 1 && probeNummer(probeNachricht(2, ['A (a.test.mjs)', 'B'])) === 2 && ersteProbeRot(probeNachricht(2, ['A (a.test.mjs)', 'B'])) === 'A (a.test.mjs), B' && ersteProbeRot(probeNachricht(1)) === '' && probeNummer('Probe: main allein (Sammelzug)') === undefined && probeNummer(null) === undefined)
-const ROT2 = rotePruefungen([{ name: 'Kette – Logik 1', meldung: 'x tools/leistung-messen.test.mjs y\nnochmal leistung-messen.test.mjs und tools/zug.test.mjs' }, { name: 'Kette – Bau', meldung: 'FEHL ohne Datei' }])
-pruefe('rotePruefungen: Job mit Testdateien (einmalig), Job ohne Datei nur Name', gleich(ROT2, ['Kette – Logik 1 (leistung-messen.test.mjs, zug.test.mjs)', 'Kette – Bau']), ROT2)
+console.log('rotePruefungen: nur Dateien mit Exit ≠ 0 (N-439, Halt 17.12.2026 01:01Z, Kettenlauf 49944746302)')
+// Echter Ausschnitt (gekürzt) aus „Kette – Workflows“, Schritt check:tests-1: drei grüne Testdateien vor der roten, die Schlusszeile von tests-alle nennt
+// laeufe-abruf.test.mjs, danach listet „Nicht gestartet“ weitere Dateien. Der Halt nannte die drei grünen (erste Dateinamen der Meldung).
+const zeitW = (t) => `Kette – Workflows\tRun npm run check:tests-1\t2026-12-17T00:55:47.4803963Z ${t}`
+const HALT_1712 = logJobs([
+  '> node tools/tests-alle.mjs --teil 1/2',
+  'tests-alle: Teil 1/2, 323 von 646 Tests.',
+  '[tests-alle] tools/../.claude/hooks/zug-halt-meldung-test.mjs (0.0 s)',
+  '[tests-alle] tools/abnahme-freigabe.test.mjs (0.1 s)',
+  '✓ abnahme-freigabe: 40 Fälle (Autor, OWNER, Präfix, Hash kurz/alt/gültig, Lauf mit gh-Attrappe, Workflow-Struktur)',
+  '[tests-alle] tools/abschnitt-schnittstelle.test.mjs (22.7 s)',
+  'abschnitt-schnittstelle.test: 20 Fälle ok',
+  '[tests-alle] tools/adn-ausschnitte-erzeugen.test.mjs (0.4 s)',
+  'adn-ausschnitte-erzeugen.test: 8 Fälle ok',
+  '    at file:///home/runner/work/anime-kalender-de/anime-kalender-de/tools/laeufe-abruf.test.mjs:144:8 {',
+  "  code: 'ERR_ASSERTION',",
+  '[tests-alle] tools/laeufe-abruf.test.mjs (2.0 s)',
+  '[tests-alle] tools/quellen-pr.test.mjs (39.4 s)',
+  '  ✓ das Skript endet mit Erfolg',
+  'tests-alle: tools/laeufe-abruf.test.mjs ist rot.',
+  'Weitere Fehler dahinter bleiben verdeckt. Alle roten Tests auf einmal: `node tools/tests-alle.mjs --alle`.',
+  'Nicht gestartet (171): tools/lauf-arten-lesen.test.mjs, tools/leerlauf-urteil.test.mjs,',
+  '  tools/zug-herkunft.test.mjs, tools/zug-schalter-tests.test.mjs, tools/zug.test.mjs,',
+  '##[error]Process completed with exit code 1.',
+].map(zeitW).join('\n'))
+const R1712 = rotePruefungen([...HALT_1712, { name: 'PR-Prüfkette', meldung: '' }])
+pruefe('Halt 17.12.: nennt laeufe-abruf.test.mjs (Exit ≠ 0), keine der grünen davor und keine ungestartete; Job ohne Exit-Block: roter Test unbekannt',
+  gleich(R1712, ['Kette – Workflows (tools/laeufe-abruf.test.mjs)', 'PR-Prüfkette (roter Test unbekannt)']), R1712)
+// Zwei rote Dateien in einem Job (Form tools/check-logic-alle.mjs meldeRote): grüne Datei mit erwartetem ✖ davor und dazwischen zählt nicht.
+const zeitL = (t) => `Kette – Logik 1\tRun npm run check:logic-1\t2026-12-17T00:55:47.4803963Z ${t}`
+const ZWEI_ROT = logJobs([
+  '[check:logic-1 1/90] pipeline/check-gruen-a.ts',
+  '  ✖ Kennung doppelt unter den Einstiegen',
+  '[check:logic-1 2/90] tools/gruen-b.test.mjs',
+  '--- pipeline/check-rot-a.ts (Exit 1), letzte Zeilen:',
+  '    ✖ echter Fehler a',
+  '--- tools/rot-b.test.mjs (Exit 2), letzte Zeilen:',
+  '    ✖ echter Fehler b in tools/gruen-b.test.mjs',
+  'check:logic-1: pipeline/check-rot-a.ts ist rot (86 von 90 Prüfungen grün gelaufen).',
+].map(zeitL).join('\n'))
+const RZWEI = rotePruefungen(ZWEI_ROT)
+pruefe('zwei rote Dateien (Exit 1 und Exit 2): beide in Reihenfolge, einmal, ohne die grünen', gleich(RZWEI, ['Kette – Logik 1 (pipeline/check-rot-a.ts, tools/rot-b.test.mjs)']), RZWEI)
 
-console.log('rotePruefungen: die Datei der roten Zeile (E163, Fahrt 13.12.2026 06:00Z, Lauf 49074608721)')
+console.log('rotePruefungen: ohne Exit-Block kein geratener Name (E163-Fall 13.12.2026 06:00Z, Lauf 49074608721)')
 // Form wie der echte Job-Log: npm druckt die ganze &&-Kette in eine Zeile, danach nur noch ok-/FEHL-Zeilen ohne Dateinamen.
 const zeit = (t) => `Kette – Typen und Worker\tRun npm run check:worker\t2026-12-13T06:03:53.5647155Z ${t}`
 const KETTE_ZEILE = '> tsc --noEmit -p worker/tsconfig.json && tsx tools/worker-stapel.test.ts && tsx tools/worker-tagesdeckel.test.ts && tsx tools/worker-wecker.test.ts && node tools/stand-ablage.test.mjs'
@@ -352,24 +392,10 @@ const FALL_LOG = logJobs([
   zeit('1 Prüfung(en) fehlgeschlagen.'),
   zeit('##[error]Process completed with exit code 1.'),
 ].join('\n'))
-const gesucht = []
-const finde = (text) => {
-  gesucht.push(text)
-  return text === FEHL_TEXT ? ['tools/worker-tagesdeckel.test.ts'] : []
-}
-const FALL = rotePruefungen(FALL_LOG, finde)
-pruefe('Fall 13.12.: nennt worker-tagesdeckel.test.ts (Text der FEHL-Zeile), nicht stand-ablage.test.mjs aus der Kettenzeile', gleich(FALL, ['Kette – Typen und Worker (worker-tagesdeckel.test.ts)']), FALL)
-pruefe('… gesucht wird genau der Text hinter FEHL', gleich(gesucht, [FEHL_TEXT]), gesucht)
-const FALSCH = rotePruefungen(FALL_LOG, () => ['tools/anderswo.test.ts'])
-pruefe('Fundstelle außerhalb der Kettenzeile zählt nicht → alte Heuristik (jetzt mit .ts)', gleich(FALSCH, ['Kette – Typen und Worker (worker-stapel.test.ts, worker-tagesdeckel.test.ts, worker-wecker.test.ts)']), FALSCH)
-const VIELE = rotePruefungen(FALL_LOG, () => ['tools/stand-ablage.test.mjs', 'tools/worker-wecker.test.ts', 'tools/worker-tagesdeckel.test.ts', 'tools/worker-stapel.test.ts'])
-pruefe('Text in mehr als drei Dateien (zu allgemein) → keine Zuordnung, alte Heuristik', gleich(VIELE, ['Kette – Typen und Worker (worker-stapel.test.ts, worker-tagesdeckel.test.ts, worker-wecker.test.ts)']), VIELE)
-const EINZELN = rotePruefungen(logJobs([zeit('> tsx tools/a.test.ts'), zeit('  ok   x'), zeit('> tsx tools/b.test.tsx'), zeit('  ✖ y kaputt'), zeit('> node tools/c.test.mjs')].join('\n')))
-pruefe('ein Befehl unmittelbar davor („> tsx tools/b.test.tsx“) → diese Datei, ohne Suche', gleich(EINZELN, ['Kette – Typen und Worker (b.test.tsx)']), EINZELN)
-const IN_ZEILE = rotePruefungen([{ name: 'J', meldung: 'erwähnt tools/x.test.mjs\nnot ok 3 - tools/y.test.ts: zu langsam\n✗ tools/z.test.mjs bricht' }])
-pruefe('Datei in der roten Zeile selbst (not ok, ✗) → nur diese, in Reihenfolge', gleich(IN_ZEILE, ['J (y.test.ts, z.test.mjs)']), IN_ZEILE)
-const ALT_TS = rotePruefungen([{ name: 'J', meldung: 'Fehler in tools/q.test.ts und web/src/r.test.tsx' }])
-pruefe('ohne rote Zeile: alte Heuristik, jetzt auch .test.ts/.test.tsx', gleich(ALT_TS, ['J (q.test.ts, r.test.tsx)']), ALT_TS)
+const FALL = rotePruefungen(FALL_LOG)
+pruefe('Fall 13.12.: FEHL-Zeile und &&-Kette ohne Exit-Block → roter Test unbekannt, keine Datei aus der Kettenzeile', gleich(FALL, ['Kette – Typen und Worker (roter Test unbekannt)']), FALL)
+const OHNE = rotePruefungen([{ name: 'J', meldung: 'erwähnt tools/x.test.mjs\nnot ok 3 - tools/y.test.ts: zu langsam\n✗ tools/z.test.mjs bricht\n--- tools/n.test.mjs (Exit 0), letzte Zeilen:' }])
+pruefe('rote Zeilen (not ok, ✗), bloße Nennung und „(Exit 0)“ sind kein Exit-Block → roter Test unbekannt', gleich(OHNE, ['J (roter Test unbekannt)']), OHNE)
 
 console.log('Rote Fahrt ohne eindeutigen PR: einmal wiederholen je Fahrt-Kopf (E163)')
 const reaktion = Z.rotReaktion ?? (() => ({}))

@@ -8,11 +8,22 @@ const vm = require('node:vm')
 const { readFileSync } = require('node:fs')
 
 const KONTEXT = readFileSync(`${__dirname}/kontext.js`, 'utf8')
+/* Ebenso `sichtbarer-takt.js` (im Manifest vor jeder Datei, die seine Helfer `akSichtbarerTakt`, `akSichtbareKette`, `akMerkerDa` ruft; 17.12.2026). */
+const SICHTBAR = readFileSync(`${__dirname}/sichtbarer-takt.js`, 'utf8')
 
 function brauchtKontext(code, kontext) {
   if (code === KONTEXT || !String(code).includes('akKontext')) return false
   try {
     return vm.runInContext('typeof globalThis.akKontext', kontext) !== 'object'
+  } catch {
+    return false
+  }
+}
+
+function brauchtSichtbar(code, kontext) {
+  if (code === SICHTBAR || !['akSichtbarerTakt', 'akSichtbareKette', 'akMerkerDa'].some((n) => String(code).includes(n))) return false
+  try {
+    return vm.runInContext('typeof globalThis.akSichtbarerTakt', kontext) !== 'function'
   } catch {
     return false
   }
@@ -29,6 +40,13 @@ for (const name of ['runInContext', 'runInNewContext']) {
         original.call(vm, KONTEXT, kontext, { filename: 'kontext.js' })
       } catch {
         /* Sandkasten ohne `globalThis`: dort braucht der Code `akKontext` ohnehin nicht. */
+      }
+    }
+    if (brauchtSichtbar(code, kontext)) {
+      try {
+        original.call(vm, SICHTBAR, kontext, { filename: 'sichtbarer-takt.js' })
+      } catch {
+        /* Sandkasten ohne `globalThis`: dort ruft niemand den Helfer. */
       }
     }
     return original.call(vm, code, kontext, ...rest)

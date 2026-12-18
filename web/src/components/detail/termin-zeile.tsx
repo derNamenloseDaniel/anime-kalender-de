@@ -12,7 +12,7 @@ import { MerkenKnopf } from './merken.tsx'
 import { AbBlase, DubStatus, Pille, type AbAngabe } from './pille.tsx'
 import { erschieneneSpanne } from './folgen-spanne.ts'
 import { PROSIEBEN_MAXX_ROT, TOGGO_ORANGE } from './pillen.tsx'
-import { pillenZiel } from './pillen-ziel.ts'
+import { terminZiel } from './pillen-ziel.ts'
 import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
 import { kaufTextSchluessel, kurzeAusgabe } from './disc-ausgabe.ts'
 import { tvQuelle } from './tv-quelle.ts'
@@ -261,12 +261,12 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
 }) {
   const { t } = useLang()
   const tv = release.platform === 'tv'
-  /* Eine Prime-Zeile ohne Adresse führt zur Suche; der Hinweis sagt es (#842). */
-  const ziel = pillenZiel(release, titel, t)
   const zweite = [release.publisher, kurzeAusgabe(release.edition)].filter(Boolean).join(' · ')
   const ab = terminAbBlase(release, tvText, today, t, Boolean(deutsch))
   const text = [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean).join(' · ')
   const tvLink = tv ? programmZiel(release, tvText, t) : undefined
+  /* Ohne Adresse zeigt die Pille „Link folgt“, bei TV führt sie zum Programm bzw. zur Quelle (Heidi auf RTL+, 17.12.2026: nie eine Suche). */
+  const ziel = terminZiel(release, tvLink?.href)
   const live = tv ? liveAdresse(release.sender) : undefined
   const unten = (
     <>
@@ -291,8 +291,7 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
     <Pille
       name={terminName(release, titel, t, zeigtPremiere(release, tvText?.premiere))}
       farbe={farbeVon(release)}
-      url={ziel.ziel}
-      titel={ziel.hinweis}
+      ziel={ziel}
       icon={release.releaseType !== 'disc' ? <AnbieterIcon was={tv ? (release.sender ?? '') : release.platform} groesse={18} /> : undefined}
       unten={unten}
       status={deutsch ? <DubStatus art="belegt" /> : ab ? <AbBlase ab={ab} /> : undefined}

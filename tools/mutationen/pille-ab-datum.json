@@ -2335,7 +2335,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2353,7 +2353,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argumente getauscht seitOhneDoppelung",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argumente getauscht seitOhneDoppelung",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2371,7 +2371,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitOhneDoppelung (1. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitOhneDoppelung (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2389,7 +2389,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitOhneDoppelung (2. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitOhneDoppelung (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2407,7 +2407,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitOhneDoppelung (3. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitOhneDoppelung (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2425,7 +2425,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitOhneDoppelung (1. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitOhneDoppelung (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2443,7 +2443,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitOhneDoppelung (2. durch 1.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitOhneDoppelung (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2461,7 +2461,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitOhneDoppelung (2. durch 3.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitOhneDoppelung (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2479,7 +2479,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitOhneDoppelung (3. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitOhneDoppelung (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2497,7 +2497,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argumente getauscht seitDatumFuerPille",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argumente getauscht seitDatumFuerPille",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2515,7 +2515,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitDatumFuerPille (1. von 4)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitDatumFuerPille (1. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2533,7 +2533,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitDatumFuerPille (2. von 4)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitDatumFuerPille (2. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2551,7 +2551,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitDatumFuerPille (3. von 4)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitDatumFuerPille (3. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2569,7 +2569,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Parameter am Aufrufort entfernt seitDatumFuerPille (4. von 4)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Parameter am Aufrufort entfernt seitDatumFuerPille (4. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2587,7 +2587,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitDatumFuerPille (1. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitDatumFuerPille (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2605,7 +2605,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitDatumFuerPille (2. durch 1.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitDatumFuerPille (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2623,7 +2623,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitDatumFuerPille (2. durch 3.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitDatumFuerPille (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2641,7 +2641,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitDatumFuerPille (3. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitDatumFuerPille (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2659,7 +2659,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitDatumFuerPille (3. durch 4.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitDatumFuerPille (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2677,7 +2677,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:28 Argument → Nachbar seitDatumFuerPille (4. durch 3.)",
+    "name": "web/src/components/detail/pille-unten.ts:30 Argument → Nachbar seitDatumFuerPille (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2695,7 +2695,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2713,7 +2713,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/pille-unten.ts:35 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2731,7 +2731,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 === → !==",
+    "name": "web/src/components/detail/pille-unten.ts:35 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2749,7 +2749,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argumente getauscht streamStatus",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argumente getauscht streamStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2767,7 +2767,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2785,7 +2785,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2803,7 +2803,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar streamStatus (1. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar streamStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2822,7 +2822,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar streamStatus (2. durch 1.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar streamStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2840,7 +2840,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar streamStatus (2. durch 3.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar streamStatus (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2858,7 +2858,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar streamStatus (3. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar streamStatus (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2876,7 +2876,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argumente getauscht abBlasenAngabe",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argumente getauscht abBlasenAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2894,7 +2894,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt abBlasenAngabe (1. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Parameter am Aufrufort entfernt abBlasenAngabe (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2912,7 +2912,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt abBlasenAngabe (2. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Parameter am Aufrufort entfernt abBlasenAngabe (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2930,7 +2930,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt abBlasenAngabe (3. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Parameter am Aufrufort entfernt abBlasenAngabe (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2948,7 +2948,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar abBlasenAngabe (1. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar abBlasenAngabe (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2966,7 +2966,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar abBlasenAngabe (2. durch 1.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar abBlasenAngabe (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -2984,7 +2984,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar abBlasenAngabe (2. durch 3.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar abBlasenAngabe (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3002,7 +3002,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Argument → Nachbar abBlasenAngabe (3. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Argument → Nachbar abBlasenAngabe (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3020,7 +3020,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:33 Parameter am Aufrufort entfernt seitDerPille (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:35 Parameter am Aufrufort entfernt seitDerPille (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3038,7 +3038,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/pille-unten.ts:50 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3056,7 +3056,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Parameter am Aufrufort entfernt pilleAb (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Parameter am Aufrufort entfernt pilleAb (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3074,7 +3074,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Argumente getauscht seitAbText",
+    "name": "web/src/components/detail/pille-unten.ts:50 Argumente getauscht seitAbText",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3092,7 +3092,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Parameter am Aufrufort entfernt seitAbText (1. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Parameter am Aufrufort entfernt seitAbText (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3110,7 +3110,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Parameter am Aufrufort entfernt seitAbText (2. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Parameter am Aufrufort entfernt seitAbText (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3128,7 +3128,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Parameter am Aufrufort entfernt seitAbText (3. von 3)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Parameter am Aufrufort entfernt seitAbText (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3146,7 +3146,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Argument → Nachbar seitAbText (1. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Argument → Nachbar seitAbText (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3164,7 +3164,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Argument → Nachbar seitAbText (2. durch 1.)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Argument → Nachbar seitAbText (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3182,7 +3182,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Argument → Nachbar seitAbText (2. durch 3.)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Argument → Nachbar seitAbText (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3200,7 +3200,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Argument → Nachbar seitAbText (3. durch 2.)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Argument → Nachbar seitAbText (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3218,7 +3218,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:48 Parameter am Aufrufort entfernt seitDerPille (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:50 Parameter am Aufrufort entfernt seitDerPille (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3236,7 +3236,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:57 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille-unten.ts:59 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3254,7 +3254,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:57 Objekt-Eigenschaft entfernt unten",
+    "name": "web/src/components/detail/pille-unten.ts:59 Objekt-Eigenschaft entfernt unten",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3272,7 +3272,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:57 Parameter am Aufrufort entfernt pilleUnten (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:59 Parameter am Aufrufort entfernt pilleUnten (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3290,7 +3290,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:57 Objekt-Eigenschaft entfernt ab",
+    "name": "web/src/components/detail/pille-unten.ts:59 Objekt-Eigenschaft entfernt ab",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3308,7 +3308,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:57 Parameter am Aufrufort entfernt pilleAb (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:59 Parameter am Aufrufort entfernt pilleAb (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
@@ -3326,13 +3326,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:113 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille.tsx:136 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" />",
         "ersetze": "{ if (false) return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" /> }",
-        "zeile": 119
+        "zeile": 136
       }
     ],
     "tests": [
@@ -3344,13 +3344,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/pille.tsx:152 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined",
         "ersetze": "art === 'belegt' || art === 'jwDeutsch' ? undefined : belegArt(art, beleg)",
-        "zeile": 135
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3364,13 +3364,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 || → &&",
+    "name": "web/src/components/detail/pille.tsx:149 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch'",
         "ersetze": "art === 'belegt' && art === 'jwDeutsch'",
-        "zeile": 135
+        "zeile": 149
       }
     ],
     "tests": [
@@ -3384,13 +3384,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 === → !==",
+    "name": "web/src/components/detail/pille.tsx:149 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt'",
         "ersetze": "art !== 'belegt'",
-        "zeile": 135
+        "zeile": 149
       }
     ],
     "tests": [
@@ -3404,13 +3404,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 === → !==",
+    "name": "web/src/components/detail/pille.tsx:149 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'jwDeutsch'",
         "ersetze": "art !== 'jwDeutsch'",
-        "zeile": 135
+        "zeile": 149
       }
     ],
     "tests": [
@@ -3424,13 +3424,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 Argumente getauscht belegArt",
+    "name": "web/src/components/detail/pille.tsx:152 Argumente getauscht belegArt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, art)",
-        "zeile": 135
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3444,13 +3444,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 Parameter am Aufrufort entfernt belegArt (1. von 2)",
+    "name": "web/src/components/detail/pille.tsx:152 Parameter am Aufrufort entfernt belegArt (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg)",
-        "zeile": 135
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3464,13 +3464,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 Parameter am Aufrufort entfernt belegArt (2. von 2)",
+    "name": "web/src/components/detail/pille.tsx:152 Parameter am Aufrufort entfernt belegArt (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art)",
-        "zeile": 135
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3484,13 +3484,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 Argument → Nachbar belegArt (1. durch 2.)",
+    "name": "web/src/components/detail/pille.tsx:152 Argument → Nachbar belegArt (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, beleg)",
-        "zeile": 135
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3504,13 +3504,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:129 Argument → Nachbar belegArt (2. durch 1.)",
+    "name": "web/src/components/detail/pille.tsx:152 Argument → Nachbar belegArt (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art, art)",
-        "zeile": 135
+        "zeile": 152
       }
     ],
     "tests": [
@@ -3524,13 +3524,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:142 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille.tsx:165 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  )",
         "ersetze": "{ if (false) return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  ) }",
-        "zeile": 148
+        "zeile": 165
       }
     ],
     "tests": [
@@ -4298,13 +4298,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argumente getauscht terminAbBlase",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argumente getauscht terminAbBlase",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(tvText, release, today, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4316,13 +4316,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Parameter am Aufrufort entfernt terminAbBlase (1. von 5)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Parameter am Aufrufort entfernt terminAbBlase (1. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(tvText, today, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4334,13 +4334,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Parameter am Aufrufort entfernt terminAbBlase (2. von 5)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Parameter am Aufrufort entfernt terminAbBlase (2. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, today, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4352,13 +4352,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Parameter am Aufrufort entfernt terminAbBlase (3. von 5)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Parameter am Aufrufort entfernt terminAbBlase (3. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4370,13 +4370,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Parameter am Aufrufort entfernt terminAbBlase (4. von 5)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Parameter am Aufrufort entfernt terminAbBlase (4. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, today, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4388,13 +4388,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Parameter am Aufrufort entfernt terminAbBlase (5. von 5)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Parameter am Aufrufort entfernt terminAbBlase (5. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, today, t)",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4406,13 +4406,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (1. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(tvText, tvText, today, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4424,13 +4424,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (2. durch 1.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, release, today, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4442,13 +4442,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (2. durch 3.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, today, today, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4460,13 +4460,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (3. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, tvText, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4478,13 +4478,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (3. durch 4.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, t, t, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4496,13 +4496,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (4. durch 3.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, today, today, Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4514,13 +4514,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (4. durch 5.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (4. durch 5.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, today, Boolean(deutsch), Boolean(deutsch))",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4532,13 +4532,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Argument → Nachbar terminAbBlase (5. durch 4.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Argument → Nachbar terminAbBlase (5. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminAbBlase(release, tvText, today, t, Boolean(deutsch))",
         "ersetze": "terminAbBlase(release, tvText, today, t, t)",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4550,13 +4550,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:267 Parameter am Aufrufort entfernt Boolean (1. von 1)",
+    "name": "web/src/components/detail/termin-zeile.tsx:265 Parameter am Aufrufort entfernt Boolean (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "Boolean(deutsch)",
         "ersetze": "Boolean()",
-        "zeile": 267
+        "zeile": 265
       }
     ],
     "tests": [
@@ -4568,13 +4568,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean).join (1. von 1)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean).join(' · ')",
         "ersetze": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean).join()",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4587,13 +4587,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter (1. von 1)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt [zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter(Boolean)",
         "ersetze": "[zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t)].filter()",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4605,13 +4605,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 || → &&",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "deutsch?.folgen || fortschrittVon(release, t)",
         "ersetze": "deutsch?.folgen && fortschrittVon(release, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4623,13 +4623,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argumente getauscht fortschrittVon",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argumente getauscht fortschrittVon",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(t, release)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4642,13 +4642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt fortschrittVon (1. von 2)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt fortschrittVon (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4661,13 +4661,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt fortschrittVon (2. von 2)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt fortschrittVon (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(release)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4679,13 +4679,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar fortschrittVon (1. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar fortschrittVon (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(t, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4698,13 +4698,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar fortschrittVon (2. durch 1.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar fortschrittVon (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "fortschrittVon(release, t)",
         "ersetze": "fortschrittVon(release, release)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4716,13 +4716,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "ab ? '' : terminTeil(release, tvText, today, t)",
         "ersetze": "ab ? terminTeil(release, tvText, today, t) : ''",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4734,13 +4734,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argumente getauscht terminTeil",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argumente getauscht terminTeil",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(tvText, release, today, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4752,13 +4752,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt terminTeil (1. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt terminTeil (1. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(tvText, today, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4770,13 +4770,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt terminTeil (2. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt terminTeil (2. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, today, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4788,13 +4788,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt terminTeil (3. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt terminTeil (3. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4806,13 +4806,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Parameter am Aufrufort entfernt terminTeil (4. von 4)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Parameter am Aufrufort entfernt terminTeil (4. von 4)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, today)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4824,13 +4824,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar terminTeil (1. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar terminTeil (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(tvText, tvText, today, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4842,13 +4842,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar terminTeil (2. durch 1.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar terminTeil (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, release, today, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4860,13 +4860,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar terminTeil (2. durch 3.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar terminTeil (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, today, today, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4878,13 +4878,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar terminTeil (3. durch 2.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar terminTeil (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, tvText, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4896,13 +4896,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar terminTeil (3. durch 4.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar terminTeil (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, t, t)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4914,13 +4914,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:268 Argument → Nachbar terminTeil (4. durch 3.)",
+    "name": "web/src/components/detail/termin-zeile.tsx:266 Argument → Nachbar terminTeil (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "terminTeil(release, tvText, today, t)",
         "ersetze": "terminTeil(release, tvText, today, today)",
-        "zeile": 268
+        "zeile": 266
       }
     ],
     "tests": [
@@ -4932,13 +4932,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:298 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/termin-zeile.tsx:297 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "deutsch ? <DubStatus art=\"belegt\" /> : ab ? <AbBlase ab={ab} /> : undefined",
         "ersetze": "deutsch ? ab ? <AbBlase ab={ab} /> : undefined : <DubStatus art=\"belegt\" />",
-        "zeile": 298
+        "zeile": 297
       }
     ],
     "tests": [
@@ -4950,13 +4950,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/termin-zeile.tsx:298 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/termin-zeile.tsx:297 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/termin-zeile.tsx",
         "suche": "ab ? <AbBlase ab={ab} /> : undefined",
         "ersetze": "ab ? undefined : <AbBlase ab={ab} />",
-        "zeile": 298
+        "zeile": 297
       }
     ],
     "tests": [
@@ -4968,13 +4968,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Parameter am Aufrufort entfernt pillenAngaben (1. von 1)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt pillenAngaben (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })",
         "ersetze": "pillenAngabenMitFolge()",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -4986,13 +4986,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt title",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt title",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "title",
         "ersetze": "...{}",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5004,7 +5004,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt s",
+    "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt s",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5023,13 +5023,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt releases",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt releases",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "releases",
         "ersetze": "...{}",
-        "zeile": 139,
+        "zeile": 140,
         "nr": 1
       }
     ],
@@ -5042,13 +5042,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt folgenAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt folgenAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe",
         "ersetze": "...{}",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5060,13 +5060,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt today",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt today",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "today",
         "ersetze": "...{}",
-        "zeile": 139,
+        "zeile": 140,
         "nr": 1
       }
     ],
@@ -5079,7 +5079,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt t",
+    "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt t",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5098,13 +5098,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt staffelAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt staffelAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe: staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "...{}",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5118,13 +5118,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argumente getauscht staffelAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argumente getauscht staffelAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, staffeln, releases, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5138,13 +5138,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Parameter am Aufrufort entfernt staffelAngabe (1. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (1. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, releases, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5158,13 +5158,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Parameter am Aufrufort entfernt staffelAngabe (2. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (2. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, releases, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5178,13 +5178,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Parameter am Aufrufort entfernt staffelAngabe (3. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (3. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5198,13 +5198,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Parameter am Aufrufort entfernt staffelAngabe (4. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (4. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5218,13 +5218,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Parameter am Aufrufort entfernt staffelAngabe (5. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (5. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, today)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5238,13 +5238,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, s, releases, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5258,13 +5258,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, staffeln, releases, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5278,13 +5278,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, releases, releases, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5298,13 +5298,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, s, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5318,13 +5318,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (3. durch 4.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, today, today, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5338,13 +5338,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (4. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, releases, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5357,13 +5357,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (4. durch 5.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (4. durch 5.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, t, t)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5377,13 +5377,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:138 Argument → Nachbar staffelAngabe (5. durch 4.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (5. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, today, today)",
-        "zeile": 139
+        "zeile": 140
       }
     ],
     "tests": [
@@ -5397,13 +5397,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />",
         "ersetze": "ab ? <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} /> : <AbBlase ab={ab} />",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5417,13 +5417,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Argumente getauscht streamStatus",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argumente getauscht streamStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, title, releases)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5435,13 +5435,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, releases)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5453,13 +5453,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5471,13 +5471,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5490,13 +5490,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Argument → Nachbar streamStatus (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, s, releases)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5509,13 +5509,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Argument → Nachbar streamStatus (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, title, releases)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5527,13 +5527,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Argument → Nachbar streamStatus (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases, releases)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5545,13 +5545,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Argument → Nachbar streamStatus (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s, s)",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5565,13 +5565,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Objekt-Eigenschaft entfernt herkunft",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Objekt-Eigenschaft entfernt herkunft",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "herkunft: s.herkunft",
         "ersetze": "...{}",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5585,13 +5585,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Objekt-Eigenschaft entfernt stand",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Objekt-Eigenschaft entfernt stand",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "...{}",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5604,13 +5604,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "s.dubQuelle === 'justwatch' ? undefined : s.dubStand",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5623,13 +5623,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 === → !==",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch'",
         "ersetze": "s.dubQuelle !== 'justwatch'",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [
@@ -5642,13 +5642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:174 Objekt-Eigenschaft entfernt beleg",
+    "name": "web/src/components/detail/wege-zeilen.tsx:177 Objekt-Eigenschaft entfernt beleg",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "beleg: s.dubBeleg",
         "ersetze": "...{}",
-        "zeile": 176
+        "zeile": 177
       }
     ],
     "tests": [

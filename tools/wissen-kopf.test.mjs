@@ -1,6 +1,10 @@
 // Test zu tools/wissen-kopf.mjs. Erwartete Zeilennummern stehen als Zahl im Test (nicht aus dem Prüfling berechnet).
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { ANFANG, DATEIEN, ENDE, kopfBefund, kopfFehler, verzeichnisNeu } from './wissen-kopf.mjs'
 
 const kopf = ['# Titel', '', 'Einleitung.', '', '**Kurzlage:** Worum es geht.', '']
@@ -77,5 +81,38 @@ assert.deepEqual(kopfBefund([...kopf, ANFANG, '- 1 X', ...rumpf].join('\n')), { 
 
 // 8. Die echten Dateien tragen Kurzlage und ein aktuelles Verzeichnis (ohne jeden Fehler).
 for (const pfad of DATEIEN) assert.deepEqual(kopfFehler(readFileSync(pfad, 'utf8')), [], pfad)
+
+// 9. `--schreiben --nur <datei>` (N-483): nur diese Datei wird neu geschrieben; Prozess im Wegwerf-Ordner (cwd), zwei Dateien aus DATEIEN.
+const werkzeug = join(dirname(fileURLToPath(import.meta.url)), 'wissen-kopf.mjs')
+const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
+const wegwerf = mkdtempSync(join(tmpdir(), 'wissen-kopf-'))
+try {
+  mkdirSync(join(wegwerf, 'docs/wissen'), { recursive: true })
+  const roh = [...kopf, ...rumpf].join('\n')
+  for (const n of ['betrieb', 'quellen']) writeFileSync(join(wegwerf, `docs/wissen/${n}.md`), roh)
+  const gelesen = (n) => readFileSync(join(wegwerf, `docs/wissen/${n}.md`), 'utf8')
+  const nurEine = lauf(wegwerf, '--schreiben', '--nur', 'docs/wissen/quellen.md')
+  assert.equal(nurEine.status, 0, nurEine.stdout + nurEine.stderr)
+  assert.equal(gelesen('quellen'), verzeichnisNeu(roh), 'die genannte Datei bekommt ihr Verzeichnis')
+  assert.equal(gelesen('betrieb'), roh, 'die andere Datei bleibt unberührt')
+  assert.equal(lauf(wegwerf, '--nur', 'docs/wissen/quellen.md').status, 0, 'Prüfung nur dieser Datei: in Ordnung, obwohl die anderen fehlen')
+  assert.equal(lauf(wegwerf, '--nur', 'betrieb.md').status, 1, 'Prüfung nur der anderen Datei (Kurzname): ohne Verzeichnis rot')
+  const nurBetrieb = lauf(wegwerf, '--nur', 'betrieb.md', '--schreiben')
+  assert.equal(nurBetrieb.status, 0, 'Reihenfolge der Schalter egal')
+  assert.equal(gelesen('betrieb'), verzeichnisNeu(roh), 'jetzt auch die zweite Datei')
+  const fremd = lauf(wegwerf, '--schreiben', '--nur', 'docs/wissen/gibtsnicht.md')
+  assert.equal(fremd.status, 1, 'Datei, die nicht zu DATEIEN gehört: rot')
+  assert.match(fremd.stdout, /nicht in der Liste/, 'Meldung nennt den Grund')
+  assert.equal(lauf(wegwerf, '--schreiben', '--nur').status, 1, '--nur ohne Datei: rot, nicht „alle schreiben“')
+  assert.equal(gelesen('quellen'), verzeichnisNeu(roh), 'nach den roten Läufen nichts verändert')
+  // ohne --nur: alle Dateien aus DATEIEN; die fehlenden (datensatz, erweiterung, maengel) sind rot, die vorhandenen werden geschrieben
+  writeFileSync(join(wegwerf, 'docs/wissen/betrieb.md'), roh)
+  const alle = lauf(wegwerf, '--schreiben')
+  assert.equal(alle.status, 1, 'ohne --nur: fehlende Dateien rot')
+  assert.equal(gelesen('betrieb'), verzeichnisNeu(roh), 'ohne --nur schreibt es alle vorhandenen')
+} finally {
+  rmSync(wegwerf, { recursive: true, force: true })
+}
+console.log('  ✓ --nur: eine Datei schreiben/prüfen, Kurzname, Fremdname und fehlender Wert rot')
 
 console.log('wissen-kopf: Tests in Ordnung')

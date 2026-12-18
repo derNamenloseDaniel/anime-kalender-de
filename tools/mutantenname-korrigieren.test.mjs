@@ -57,6 +57,25 @@ pruefe('Anker ohne Mutantennamen (zwei Anker): unberührt, kein Wurf', korr(unbe
 const fund = korrigierbareNamen(falsch)
 pruefe('Fund nennt alten und neuen Namen', fund.length === 2 && fund[0].name === 'q.mjs:25 Bedingung gedreht' && fund[0].neu === 'q.mjs:31 Bedingung gedreht' && fund[1].neu === 'q.mjs:6 Aufruf entfernt')
 
+// Namen „Regel:Zeile“ (N-574): nur mit Ankern in tools/daten-detektiv/regeln-*.ts; Kennung bleibt, Bereich wird die Spanne.
+const RA = 'tools/daten-detektiv/regeln-a.ts'
+const RB = 'tools/daten-detektiv/regeln-b.ts'
+const regelFalsch = liste(mit('DD-15:88 Grenze > 1 -> > 0', anker(RA, 56)), flach('DD-08:75 Fixture Ort', RB, 43))
+pruefe('Regel:Zeile falsch (zwei Mutanten, beide Formate): Zahl auf die Ankerzeile, Kennung und Rest bleiben', korr(regelFalsch) === liste(mit('DD-15:56 Grenze > 1 -> > 0', anker(RA, 56)), flach('DD-08:43 Fixture Ort', RB, 43)))
+const regelRichtig = liste(mit('DD-15:56 a', anker(RA, 56)), flach('DD-08:43 b', RB, 43))
+pruefe('Regel:Zeile richtig (zwei Mutanten): unberührt', korr(regelRichtig) === regelRichtig)
+const regelBereich = liste(mit('DD-25:10-20 Block', anker(RA, 30), anker(RA, 34)), mit('DD-25:15-20 Block', anker(RA, 18), anker(RA, 40)))
+pruefe('Regel:Zeile mit Bereich: falscher wird die Spanne (30-34), treffender (18 im Bereich) bleibt', korr(regelBereich) === liste(mit('DD-25:30-34 Block', anker(RA, 30), anker(RA, 34)), mit('DD-25:15-20 Block', anker(RA, 18), anker(RA, 40))))
+const regelFremd = liste(mit('DD-15:88 a', anker('tools/q.mjs', 56)), flach('DD-08:75 b', 'tools/daten-detektiv/wache-a.ts', 43))
+pruefe('Regel:Zeile bei Ankern außerhalb von regeln-*.ts (zwei Mutanten): unberührt', korr(regelFremd) === regelFremd)
+const regelMix = liste(mit('DD-15:88 Regel und q.mjs:9 Werkzeug', anker(RA, 56), anker('tools/q.mjs', 12)))
+pruefe('Regel:Zeile und datei:zeile in einem Namen: jede Nennung folgt dem Anker ihrer Art', korr(regelMix) === liste(mit('DD-15:56 Regel und q.mjs:12 Werkzeug', anker(RA, 56), anker('tools/q.mjs', 12))))
+pruefe('Regel:Zeile: abweichendeNamen von mutantenname-zeile meldet danach weiter nichts, Fund nennt alten Namen', korrigierbareNamen(regelFalsch)[0].name === 'DD-15:88 Grenze > 1 -> > 0' && korrigierbareNamen(korr(regelFalsch)).length === 0)
+const regelGrenzen = liste(mit('DD-25:56-60 Rand unten', anker(RA, 56), anker(RA, 80)), mit('DD-25:50-56 Rand oben', anker(RA, 56), anker(RA, 80)))
+pruefe('Regel:Zeile: Anker genau auf der Bereichsgrenze (zwei Mutanten): unberührt', korr(regelGrenzen) === regelGrenzen)
+const regelKlein = liste(mit('DD-15:4 Aufruf', anker(RA, 12), anker(RA, 8)), mit('DD-25:10-20 Block', anker(RA, 30)), mit('DD-25:10–20 Block', anker(RA, 30), anker(RA, 34)))
+pruefe('Regel:Zeile: kleinste Ankerzeile; ein Anker im Bereich-Namen: einzelne Zahl; Gedankenstrich bleibt', korr(regelKlein) === liste(mit('DD-15:8 Aufruf', anker(RA, 12), anker(RA, 8)), mit('DD-25:30 Block', anker(RA, 30)), mit('DD-25:30–34 Block', anker(RA, 30), anker(RA, 34))))
+
 // Wegwerf-Repo mit echtem git: Listen, Fremdnennung, Hauptlauf über main().
 const wurzelOrdner = mkdtempSync(join(tmpdir(), 'namen-korr-'))
 const gitT = (args, cwd) => git(['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], cwd)

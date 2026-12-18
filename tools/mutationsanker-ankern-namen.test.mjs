@@ -16,7 +16,7 @@ const pruefe = (name, ok) => {
 // a.mjs: Zeile 1 kopf, 2 alpha, 3 beta, 4 gamma, 5 delta, 6 epsilon. Die Anker unten stehen alle 3 Zeilen zu hoch oder zu tief (Ist-Zeile + Differenz).
 const A = 'kopf\nalpha\nbeta\ngamma\ndelta\nepsilon\n'
 const rahmen = (text) => `[\n ${text}\n]\n`
-const lies = (p) => ({ 'a.mjs': A, 'b.mjs': A })[p.replace(/^\.\//, '').replace(/^tools\//, '')] ?? null
+const lies = (p) => ({ 'a.mjs': A, 'b.mjs': A, 'daten-detektiv/regeln-a.ts': A, 'daten-detektiv/regeln-b.ts': A, 'daten-detektiv/regeln-a.test.mjs': A })[p.replace(/^\.\//, '').replace(/^tools\//, '')] ?? null
 const flach = (name, datei, suche, zeile) => `{"name": ${JSON.stringify(name)}, "datei": "${datei}", "suche": "${suche}", "ersetze": "X", "zeile": ${zeile}}`
 const mutant = (name, anker) => `{"name": ${JSON.stringify(name)}, "aenderungen": [${anker.map(([d, s, z]) => `{"datei": "${d}", "suche": "${s}", "ersetze": "Y", "zeile": ${z}}`).join(', ')}]}`
 const lauf = (text, nurDatei = null) => {
@@ -37,6 +37,21 @@ pruefe('ziehNamenMit: Zahl ungleich alt (a.mjs:6, alt 5) und Bereich ohne alt (a
 pruefe('ziehNamenMit: zwei Nennungen, nur die zum Anker passende wandert (a.mjs:5 und b.mjs:5 -> a.mjs:9)', ziehNamenMit('"a.mjs:5 statt b.mjs:5"', v('a.mjs', 5, 9)) === '"a.mjs:9 statt b.mjs:5"')
 pruefe('ziehNamenMit: Ergebnis unter Zeile 1 wird nie geschrieben', ziehNamenMit('"a.mjs:2 x"', v('a.mjs', 2, -3)) === '"a.mjs:2 x"')
 pruefe('ziehNamenMit: Dateiname mit Punkten und Bindestrich (mutationsanker-ankern.test.mjs:12)', ziehNamenMit('"mutationsanker-ankern.test.mjs:12 x"', v('tools/mutationsanker-ankern.test.mjs', 12, 20)) === '"mutationsanker-ankern.test.mjs:20 x"')
+
+// Namen „Regel:Zeile“ (N-574): wandert ein Anker in tools/daten-detektiv/regeln-*.ts, zieht die Zahl nach; Anker anderer Dateien zählen dafür nicht.
+const RA = 'tools/daten-detektiv/regeln-a.ts'
+pruefe('ziehNamenMit Regel: DD-15:88 mit Anker regeln-a.ts 88 -> 56 wird DD-15:56', ziehNamenMit('"DD-15:88 Grenze"', v(RA, 88, 56)) === '"DD-15:56 Grenze"')
+pruefe('ziehNamenMit Regel: Bereich DD-25:10-12 mit alt 11 (neu 21) wird DD-25:20-22', ziehNamenMit('"DD-25:10-12 Block"', v(RA, 11, 21)) === '"DD-25:20-22 Block"')
+pruefe('ziehNamenMit Regel: Anker in anderer Datei (a.mjs, wache-a.ts) lässt DD-15:88 stehen', ziehNamenMit('"DD-15:88 x"', v('tools/a.mjs', 88, 56)) === '"DD-15:88 x"' && ziehNamenMit('"DD-15:88 x"', v('tools/daten-detektiv/wache-a.ts', 88, 56)) === '"DD-15:88 x"')
+pruefe('ziehNamenMit Regel: Zahl ungleich alt und Ergebnis unter Zeile 1 bleiben', ziehNamenMit('"DD-15:87 x"', v(RA, 88, 56)) === '"DD-15:87 x"' && ziehNamenMit('"DD-15:2 x"', v(RA, 2, -3)) === '"DD-15:2 x"')
+pruefe('ziehNamenMit Regel und Datei zugleich: beide Nennungen folgen ihrem Anker', ziehNamenMit('"DD-15:88 und a.mjs:5"', [{ datei: RA, alt: 88, neu: 56 }, { datei: 'tools/a.mjs', alt: 5, neu: 2 }]) === '"DD-15:56 und a.mjs:2"')
+pruefe('ziehNamenMit Regel: Bereich mit Gedankenstrich DD-25:10–12 bleibt mit Gedankenstrich (alt 10, neu 20)', ziehNamenMit('"DD-25:10–12 Block"', v(RA, 10, 20)) === '"DD-25:20–22 Block"')
+const r1 = lauf(mutant('DD-15:9 beta weg', [[RA, 'beta', 9]]))
+pruefe('ziehNamenNach Regel (aenderungen): zeile und Name DD-15:9 -> 3', r1.text === rahmen(mutant('DD-15:3 beta weg', [[RA, 'beta', 3]])) && r1.namenMit === 1)
+const r2 = lauf(flach('DD-08:9 delta', 'tools/daten-detektiv/regeln-b.ts', 'delta', 9))
+pruefe('ziehNamenNach Regel (flach): zeile und Name DD-08:9 -> 5', r2.text === rahmen(flach('DD-08:5 delta', 'tools/daten-detektiv/regeln-b.ts', 'delta', 5)) && r2.namenMit === 1)
+const r3 = lauf(mutant('DD-15:9 beta in Testdatei', [['tools/daten-detektiv/regeln-a.test.mjs', 'beta', 9]]))
+pruefe('ziehNamenNach Regel: Anker in anderer Datei (keine Regel-Datei): Name bleibt, namenOhne 1', r3.text === rahmen(mutant('DD-15:9 beta in Testdatei', [['tools/daten-detektiv/regeln-a.test.mjs', 'beta', 3]])) && r3.namenMit === 0 && r3.namenOhne === 1)
 
 pruefe('ziehNamenNach: Texte mit verschiedener Objektzahl bleiben unverändert (kein Wurf)', ziehNamenNach('[{"datei": "a.mjs", "zeile": 1, "name": "a.mjs:1"}]', '[]').text === '[]' && ziehNamenNach('[]', '[{"name": "a.mjs:1", "datei": "a.mjs", "zeile": 2}]').namenMit === 0)
 

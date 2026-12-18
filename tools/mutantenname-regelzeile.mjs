@@ -7,7 +7,7 @@
  * Name ohne Muster, Mutant ohne Änderung in einer regeln-Datei, Änderungen ohne `zeile`. Namen werden nicht umbenannt (Gründe wie bei mutantenname-zeile.mjs: modul-umzug-anker, mutationsanker-umhaengen, Läufer).
  * Grenze: Zahl je Liste in tools/mutantenname-regelzeile-grenze.json (nur Listen mit Treffern), Grundstand 18.12.2026; sie darf nur sinken, Basis wie bei der Schwester (`basisRefImOrdner`), verwaiste Einträge sind rot (N-554).
  * Aufruf: node tools/mutantenname-regelzeile.mjs [--liste] [--festschreiben] [<basis-ref>]; --liste nennt jeden Fund, --festschreiben senkt die Grenze (erhöht nie; nur der Bestandsbau, nie ein PR).
- * Beheben: Zahl im Namen von Hand auf die `zeile` setzen; `--korrigieren` und `--ankern` kennen das Muster noch nicht (Folgeaufgabe). Test: tools/mutantenname-regelzeile.test.mjs.
+ * Beheben: Zahl im Namen von Hand auf die `zeile` setzen; `--korrigieren` (tools/mutantenname-korrigieren.mjs) und `--ankern` (ziehNamenNach, tools/mutationsanker-ankern.mjs) kennen das Muster seit N-574 und nutzen REGEL_MUSTER und REGEL_DATEI von hier. Test: tools/mutantenname-regelzeile.test.mjs.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
@@ -17,11 +17,11 @@ import { normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
 import { gesenkteGrenze, namenRatscheRot, verwaisteGrenzen, verwaisteMeldung } from './mutantenname-zeile.mjs'
 
 export const REGEL_GRENZE_PFAD = 'tools/mutantenname-regelzeile-grenze.json'
-const MUSTER = /(?<![\w-])([A-Z]{2,}-\d+):(\d+)(?:[-–](\d+))?/g
-const REGEL_DATEI = /(?:^|\/)daten-detektiv\/regeln-[^/]+\.ts$/
+export const REGEL_MUSTER = /(?<![\w-])([A-Z]{2,}-\d+):(\d+)(?:[-–](\d+))?/g
+export const REGEL_DATEI = /(?:^|\/)daten-detektiv\/regeln-[^/]+\.ts$/
 
 /** Alle `Regel:zeile`-Nennungen eines Namens als `{ regel, von, bis }` (Bereich `von-bis`, sonst von = bis). */
-export const regelnImNamen = (name) => [...String(name).matchAll(MUSTER)].map((t) => ({ regel: t[1], von: Number(t[2]), bis: Number(t[3] ?? t[2]) }))
+export const regelnImNamen = (name) => [...String(name).matchAll(REGEL_MUSTER)].map((t) => ({ regel: t[1], von: Number(t[2]), bis: Number(t[3] ?? t[2]) }))
 
 /** Fund je Mutant, dessen Name eine Regel-Zeile nennt, die zu keiner `zeile` seiner Änderungen in tools/daten-detektiv/regeln-*.ts passt: `{ name, regel, imName, zeilen }`. */
 export function abweichendeRegelNamen(listeText) {

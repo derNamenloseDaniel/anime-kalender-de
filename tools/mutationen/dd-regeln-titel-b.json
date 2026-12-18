@@ -203,7 +203,7 @@
     ]
   },
   {
-    "name": "DD-08:75 Schlüssel slug statt Kennung",
+    "name": "DD-08:43 Schlüssel slug statt Kennung",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -217,7 +217,7 @@
     ]
   },
   {
-    "name": "DD-08:75 ort /t/ -> /r/",
+    "name": "DD-08:43 ort /t/ -> /r/",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -245,7 +245,7 @@
     ]
   },
   {
-    "name": "DD-08:77 Namenszusatz Kandidatenzahl -> Fundzahl",
+    "name": "DD-08:45 Namenszusatz Kandidatenzahl -> Fundzahl",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -259,7 +259,7 @@
     ]
   },
   {
-    "name": "DD-15:83 bekannt ohne Toggle-Titel",
+    "name": "DD-15:51 bekannt ohne Toggle-Titel",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -273,7 +273,7 @@
     ]
   },
   {
-    "name": "DD-15:83 bekannt ohne Cartoons",
+    "name": "DD-15:51 bekannt ohne Cartoons",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -287,7 +287,7 @@
     ]
   },
   {
-    "name": "DD-15:83 bekannt ohne Bestandstitel",
+    "name": "DD-15:51 bekannt ohne Bestandstitel",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -301,7 +301,7 @@
     ]
   },
   {
-    "name": "DD-15:87 franchiseId != null -> truthy (Kennung 0 fällt weg)",
+    "name": "DD-15:55 franchiseId != null -> truthy (Kennung 0 fällt weg)",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -315,7 +315,7 @@
     ]
   },
   {
-    "name": "DD-15:87 Zählschritt + 1 -> + 2",
+    "name": "DD-15:55 Zählschritt + 1 -> + 2",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "name": "DD-15:88 Einzeltitel-Grenze > 1 -> > 0",
+    "name": "DD-15:56 Einzeltitel-Grenze > 1 -> > 0",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -343,7 +343,7 @@
     ]
   },
   {
-    "name": "DD-15:88 Grenze > 1 -> > 2",
+    "name": "DD-15:56 Grenze > 1 -> > 2",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -357,7 +357,7 @@
     ]
   },
   {
-    "name": "DD-15:88 Eintrag-Prüfung verneint",
+    "name": "DD-15:56 Eintrag-Prüfung verneint",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -371,7 +371,7 @@
     ]
   },
   {
-    "name": "DD-15:88 Eintrag-Prüfung entfernt",
+    "name": "DD-15:56 Eintrag-Prüfung entfernt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -385,7 +385,7 @@
     ]
   },
   {
-    "name": "DD-15:88 Schlüssel titel: -> reihe:",
+    "name": "DD-15:56 Schlüssel titel: -> reihe:",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -399,7 +399,7 @@
     ]
   },
   {
-    "name": "DD-15:89 Glied-Prüfung verneint",
+    "name": "DD-15:57 Glied-Prüfung verneint",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -413,7 +413,7 @@
     ]
   },
   {
-    "name": "DD-15:89 Schlüssel reihe:fid:id -> reihe:fid",
+    "name": "DD-15:57 Schlüssel reihe:fid:id -> reihe:fid",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "name": "DD-15:90 Nenner Titel -> Titel plus Toggle",
+    "name": "DD-15:58 Nenner Titel -> Titel plus Toggle",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",

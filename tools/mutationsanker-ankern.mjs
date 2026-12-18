@@ -97,7 +97,7 @@ export function ziehNamenMit(nameRoh, verschiebungen) {
 }
 
 /** Ort des Namens eines Mutanten im Listentext: { pos, roh } des Stringliterals (erste `"name"`-Fundstelle im Objekt, deren Wert der geparste Name ist) oder null. */
-function nameOrt(listeText, von, bis, name) {
+export function nameOrt(listeText, von, bis, name) {
   for (const m of listeText.slice(von, bis).matchAll(NAME_SCHLUESSEL)) {
     if (JSON.parse(m[1]) === name) return { pos: von + m.index + m[0].length - m[1].length, roh: m[1] }
   }
@@ -105,7 +105,7 @@ function nameOrt(listeText, von, bis, name) {
 }
 
 /** Das Objekt, das den Namen zum Anker i trägt: das kleinste Objekt mit `name`, das den Anker umschließt oder er selbst ist (flaches Format: `name` im Anker; sonst der Mutant mit `aenderungen`); -1 ohne. */
-function namensTraeger(spannen, objekte, i) {
+export function namensTraeger(spannen, objekte, i) {
   let best = -1
   spannen.forEach(([v, b], j) => {
     if (v > spannen[i][0] || b < spannen[i][1] || typeof objekte[j].name !== 'string') return

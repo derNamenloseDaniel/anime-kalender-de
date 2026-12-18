@@ -1,11 +1,13 @@
 /**
  * Wächter zum Vorladen des Banners auf `/t/<Kennung>/` (17.12.2026, N-461): Der gebaute Kopf einer Seite mit Banner trägt ein `preload` auf
- * genau die Adresse, die das Panel als Hintergrund zeigt (`title.bannerImage`, unverändert); ohne Banner keine solche Zeile. Beide Seitenarten
+ * genau die Datei, die das `<img>` im Panel anfordert (Adresse, `srcset`, `sizes` aus `bannerBild`, seit N-442; 18.12.2026 angepasst: früher die
+ * unveränderte Adresse des CSS-Hintergrunds); ohne Banner keine solche Zeile. Beide Seitenarten
  * (schlichte Titelseite und Seite mit Termin) und beide Bildquellen (TMDB, AniList) sind belegt. Feste Daten. Läuft in `check:logic`.
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Release, Title } from '../shared/types.ts'
+import { bannerBild } from '../web/src/lib/banner-bild.ts'
 import { bannerVorladen } from './lib/banner-vorladen.ts'
 import { head } from './lib/termin-seite.ts'
 import { titelKopf } from './lib/titel-seite.ts'
@@ -46,7 +48,15 @@ for (const [quelle, banner] of [['TMDB', TMDB], ['AniList', ANILIST]] as const) 
   for (const [art, html] of seiten(titel({ bannerImage: banner }))) {
     const p = preloads(html)
     pruefe(`${art}, ${quelle}: genau ein preload`, p.length === 1, String(p.length))
-    pruefe(`${art}, ${quelle}: preload als Bild mit hoher Priorität auf die Adresse des Banners`, p[0] === `    <link rel="preload" as="image" href="${banner}" fetchpriority="high" />`, p[0])
+    const bild = bannerBild(banner)
+    const soll = bild.srcSet
+      ? `    <link rel="preload" as="image" href="${bild.src}" imagesrcset="${bild.srcSet}" imagesizes="${bild.sizes}" fetchpriority="high" />`
+      : `    <link rel="preload" as="image" href="${bild.src}" fetchpriority="high" />`
+    pruefe(`${art}, ${quelle}: preload als Bild mit hoher Priorität, Adresse und srcset wie das <img> (bannerBild)`, p[0] === soll, p[0])
+    /* Gegenprobe ohne den Helfer: feste Werte, damit ein Fehler in bannerBild nicht beide Seiten gleich verschiebt. */
+    pruefe(`${art}, ${quelle}: feste Werte`, quelle === 'TMDB'
+      ? p[0].includes('href="https://image.tmdb.org/t/p/w780/7SJ4Oz86UgKuKivmMXvOanTVCJa.jpg"') && p[0].includes('1280w"') && p[0].includes('imagesizes="(min-width: 512px) 512px, 100vw"')
+      : !p[0].includes('imagesrcset') && p[0].includes(`href="${banner}"`), p[0])
     pruefe(`${art}, ${quelle}: preconnect auf dieselbe Herkunft, ohne crossorigin`, zeilen(html, /rel="preconnect"/).join() === `    <link rel="preconnect" href="${new URL(banner).origin}" />`)
     pruefe(`${art}, ${quelle}: preload steht vor dem Skript, das den Hash setzt`, html.indexOf('rel="preload"') < html.indexOf('<script>'))
   }
@@ -67,7 +77,10 @@ pruefe('& wird maskiert', bannerVorladen('https://a.example/x.jpg?a=1&b=2').incl
 const buehne = readFileSync(resolve(ROOT, 'web/src/components/detail/buehne.tsx'), 'utf8')
 pruefe('Panel-Kopf nimmt title.bannerImage unverändert', buehne.includes('<KopfGrund banner={title.bannerImage} '))
 const kopfBild = readFileSync(resolve(ROOT, 'web/src/components/detail/kopf-bild.tsx'), 'utf8')
-pruefe('Hintergrund nutzt die Adresse unverändert', kopfBild.includes('const bild = banner ?? cover') && kopfBild.includes('backgroundImage: bild ? `url(${bild})`'))
+pruefe('Das <img> nimmt Adresse, srcset und sizes aus bannerBild(banner)', kopfBild.includes('const bild = banner ? bannerBild(banner) : { src: cover }') && kopfBild.includes('{...bild}'))
+pruefe('Das <img> hat kein CSS-Hintergrundbild mehr', !kopfBild.includes('backgroundImage'))
+/* Zwei Fälle ohne Banner: keine Vorladezeile. */
+pruefe('bannerVorladen ohne Banner: leer', bannerVorladen(undefined) === '' && bannerVorladen('') === '')
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

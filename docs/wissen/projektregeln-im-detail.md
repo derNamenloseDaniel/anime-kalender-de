@@ -6,7 +6,7 @@ Die `CLAUDE.md` im Repo ist seit dem 26.09.2026 eine Kurzfassung (Daniel: „you
 
 Ein **Gesamtüberblick aller Anime, für die es eine deutsche Synchronfassung gibt oder geben
 wird** — die bereits erschienenen ebenso wie die angekündigten. Dazu **filterbar**, **durchsuchbar**
-und als **Kalendereintrag** übernehmbar (Daniel, 11.08.2026).
+und als **Kalendereintrag** übernehmbar (Daniel, 11.08.2026; heute: Animation, nicht nur Anime, `CLAUDE.md`).
 
 Fünf Punkte gehören aus der bisherigen Arbeit dazu, weil ohne sie keiner der vier oben trägt:
 
@@ -193,7 +193,7 @@ Fruits Basket, KONOSUBA, Food Wars, Free!, den US-Katalog — und zieht darunter
 **Untergrenze auf dem echten Bestand**: Fällt die Auswertung unter 300 Urteile (Stand
 23.08.2026: 470), ist etwas gebrochen, auch wenn jeder Einzelfall noch stimmt.
 
-`npm run check:handbelege` hält seit dem 23.08.2026 die **1.946 von Hand geprüften Angaben**
+`npm run check:handbelege` hält seit dem 23.08.2026 die **von Hand geprüften Angaben** (23.08.: 1.946; 18.12.2026: 5.040)
 aus `data/dub-confirmed.yaml` gegen den gebauten Datensatz. Sie sind die einzige Quelle im
 Projekt, die weder rät noch schweigt — und die teuerste, weil sie Daniels Zeit kostet statt
 Rechenzeit.
@@ -380,8 +380,8 @@ Leser, während der schreibende Prozess noch läuft (spätestens nach 5 s).
 die Phasen liegen in `pipeline/bau/` (größte Funktion 619 Zeilen). `DetailPanel.tsx` 6.237 →
 1.478, Teile in `web/src/components/detail/`. `handlePruefung` 1.244 → rund 70 (die Hälfte davon
 Kommentar), Teile in `worker/src/pruefung-*.ts`. Jeder Schritt bau- bzw. panelgleich
-nachgewiesen. Offen, bewusst: `extension/amazon.js` (11.225 Zeilen, eine Hülle ohne Bündler) —
-zerlegen, wenn dort ohnehin gearbeitet wird.
+nachgewiesen. Offen, bewusst: `extension/amazon.js` (11.225 Zeilen, eine Hülle ohne Bündler; 18.12.2026: 7.753) —
+zerlegen, wenn dort ohnehin gearbeitet wird. 18.12.2026: `build.ts` 59, `DetailPanel.tsx` 108 Z.
 
 ## Keine Information zweimal
 
@@ -421,7 +421,7 @@ bleiben englisch (`releaseType`, `firstEpisodeDate`), damit sie zu den Fremd-API
 - `shared/` wird von Pipeline, Web-App **und** Worker importiert. Nichts hier hineinschreiben,
   was Node-APIs oder DOM braucht.
 - Statusberechnung (`airing`/`abgeschlossen`/`tba`/`unbekannt`) steht in `shared/logic.ts` (`releaseStatus()`) und
-  wird nie gespeichert, sondern immer gegen das heutige Datum gerechnet. (Dieser Satz stand bis 12.12.2026 zerrissen hinter dem nächsten Punkt.)
+  wird nie gespeichert, sondern immer gegen das heutige Datum gerechnet.
 - **Diese Statusberechnung nie selbst nachbauen — auch nicht für ein Hilfsskript.**
   `schedule.lastEpisodeDate` ist bei den meisten Releases **nicht gesetzt**; es entsteht zur
   Laufzeit aus Startdatum, Folgenzahl und Sendepausen. Wer das Feld direkt liest und sein
@@ -435,7 +435,6 @@ bleiben englisch (`releaseType`, `firstEpisodeDate`), damit sie zu den Fremd-API
   mit Netflix nichts zu tun. Nach der Berichtigung beider Fehler blieben von elf angeblich
   laufenden Netflix-Reihen **null** übrig.
 
-  (Der alte Satzrest „wird nie gespeichert, sondern immer gegen das heutige Datum gerechnet“ steht seit 12.12.2026 oben beim Punkt zur Statusberechnung.)
 - Zeitzonen laufen ausschließlich über `shared/time.ts`. Alle Datumsangaben im Datensatz sind
   Ortszeit Europe/Berlin; die Umrechnung nach UTC für ICS und Google Calendar passiert dort
   über `Intl`, damit die Sommerzeit stimmt. „Heute“ ist `todayIso()`, nie
@@ -737,6 +736,8 @@ Zusätzlich vor dem Push, was die CI zusätzlich fährt: `check:ansichten` und `
 
 
 ## Ordnung unter C:/code: Worktrees und Wegwerfdateien (25.10.2026)
+
+Gilt für Daniels Windows-Rechner; Cloud-Sitzungen: `.claude/worktrees/<name>`.
 
 Anlass (Daniel, 25.10.2026): Im Explorer standen unter `C:/code/ai` Dutzende `.wt-*`/`_wt-*`-Ordner, im Hauptordner lose `_q.mjs`, `_vc-*.log`, `.liste1397.txt`. Regel: **Jeder Worktree jedes Repos liegt unter `C:/code/_worktrees/<repo>/<thema>`** (ohne `_wt-`-Präfix), Wegwerfdateien (Logs, Probeskripte, PR-Texte) nur im Scratchpad der Sitzung, nie in einem Repo- oder Projektordner.
 

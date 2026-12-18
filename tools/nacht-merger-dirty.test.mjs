@@ -68,6 +68,7 @@ function welt(prs, o = {}) {
     merge: (p) => log.aufrufe.push(`merge ${p.nummer}`),
     markiere: () => {},
     pruefungLaeuft: () => false,
+    prueferLaeufe: () => [],
     uebernahmeAnstossen: () => {},
     vorgaenger: (p) => {
       log.aufrufe.push(`vorgaenger ${p.nummer}`)

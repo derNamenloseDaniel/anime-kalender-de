@@ -238,6 +238,40 @@ let akBadge = null
 let akPruefen = null
 const akBeobachtet = new WeakSet()
 
+/*
+  **Die Beobachter ruhen im verdeckten Tab** (17.12.2026, Takt-Wache): Ihr Rückruf plant nur einen Frame
+  (`requestAnimationFrame`), und der läuft verdeckt ohnehin nicht. Getrennt kostet eine Seite, die sich verdeckt umbaut,
+  nichts; beim Zurückkehren verbinden sie sich neu, und `akPruefen` holt den Stand sofort nach. Kästen, die nicht mehr im
+  Dokument hängen, fallen bei jedem neuen Beobachter und jedem Umschalten aus der Liste (kein Wachstum über Seitenwechsel);
+  hängt einer wieder drin, bekommt er beim nächsten `akIconSichtbarkeit()` einen neuen Beobachter.
+*/
+let akBeobachter = []
+function akBeobachterAufraeumen() {
+  const bleiben = []
+  for (const eintrag of akBeobachter) {
+    if (eintrag.ziel.isConnected !== false) bleiben.push(eintrag)
+    else {
+      eintrag.beobachter.disconnect()
+      akBeobachtet.delete(eintrag.ziel)
+    }
+  }
+  akBeobachter = bleiben
+}
+function akBeobachten(ziel, rueckruf, optionen) {
+  akBeobachterAufraeumen()
+  const beobachter = new MutationObserver(rueckruf)
+  akBeobachter.push({ beobachter, ziel, optionen })
+  if (!document.hidden) beobachter.observe(ziel, optionen)
+}
+function akBeobachterUmschalten() {
+  akBeobachterAufraeumen()
+  for (const { beobachter, ziel, optionen } of akBeobachter) {
+    if (document.hidden) beobachter.disconnect()
+    else beobachter.observe(ziel, optionen)
+  }
+  if (!document.hidden) akPruefen?.()
+}
+
 /** Badge-Text: leer ohne Auskunft, „✓" bei 0, ab 100 „99+". */
 function akBadgeText(zahl) {
   if (zahl === null || zahl === undefined) return ''
@@ -288,7 +322,7 @@ function akIconSichtbarkeit() {
   for (const k of kaesten) {
     if (akBeobachtet.has(k)) continue
     akBeobachtet.add(k)
-    new MutationObserver(akPruefen).observe(k, { childList: true, subtree: true, characterData: true })
+    akBeobachten(k, akPruefen, { childList: true, subtree: true, characterData: true })
   }
   const inhalt = kaesten.some((k) => k.querySelector(':scope > :not(:empty)'))
   const imPlayer = html.classList.contains('ak-im-player') && !html.classList.contains('ak-durchgang')
@@ -396,7 +430,9 @@ function akIconStarten() {
     })
   }
   akPruefen = pruefen
-  new MutationObserver(pruefen).observe(document.documentElement, { childList: true })
-  new MutationObserver(pruefen).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  /* Kinder von <html> und ihr Klassenwert, gebündelt je Frame. */
+  akBeobachten(document.documentElement, pruefen, { childList: true })
+  akBeobachten(document.documentElement, pruefen, { attributes: true, attributeFilter: ['class'] })
+  document.addEventListener?.('visibilitychange', akBeobachterUmschalten)
   pruefen()
 }

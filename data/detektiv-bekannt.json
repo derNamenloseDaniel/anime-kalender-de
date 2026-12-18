@@ -170,11 +170,28 @@
    "ablauf": "2027-03-03"
   }
  },
+ "DD-03": {
+  "169754|https://www.joyn.de/filme/detektiv-conan-film-27-das-1-million-dollar-pentagram": {
+   "grund": "Fehlalarm: Die Link-Prüfung vom 04.11.2026 ist älter als der Joyn-Start; Anime2You 1080994 (05.12.2026) meldet den 27. Film ab sofort auf Deutsch bei Joyn, die Seite war am 14. und 16.12.2026 laut Handbeleg erreichbar (verweise-von-hand, dub-confirmed); der Fund fällt mit der nächsten Link-Prüfung weg",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-01-18"
+  }
+ },
  "DD-16": {
   "2-5-dimensional-seduction-2026-09-07": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "7th-prince-s2-box": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
+  "auto-109-disc": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "auto-110547-disc": {
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
@@ -185,6 +202,11 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "auto-166477-disc": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "auto-171018-disc": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
@@ -200,6 +222,16 @@
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
+  },
+  "auto-179950-disc": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
+  "auto-196144-disc": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "auto-198113-disc": {
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
@@ -226,10 +258,20 @@
    "geprueft": "2026-12-05",
    "ablauf": "2027-03-05"
   },
+  "auto-a2y-10019527-disc-2027-03-05": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
   "auto-a2y-109-disc-2027-03-25": {
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
+  },
+  "auto-a2y-128893-disc-2027-03-05": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "auto-a2y-130003-disc-2027-01-15": {
    "grund": "Disc aus Anime2You-Artikeln (1084173, 1076668, 1072337) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
@@ -240,6 +282,21 @@
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
+  },
+  "auto-a2y-176276-disc-2027-05-21": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
+  "auto-a2y-176298-disc-2027-03-05": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
+  "auto-a2y-176301-disc-2027-03-05": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "auto-a2y-177709-disc-2026-12-11": {
    "grund": "Disc aus Anime2You-Artikeln (1084173, 1076668, 1072337) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
@@ -256,6 +313,11 @@
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
   },
+  "auto-a2y-186794-disc-2027-03-05": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
   "auto-a2y-196144-disc-2027-03-25": {
    "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht zu aniSearch), der Anime2You-Artikel verlinkt teils eine Amazon-Produktseite, die nicht übernommen wird: Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (Daniel 06.11.2026); Kill Blue und Arte: Shop-Termin 22.01. (polyband-Shop) und Handelstermin 29.01. stehen als zwei Einträge",
    "geprueft": "2026-12-11",
@@ -266,6 +328,11 @@
    "geprueft": "2026-12-11",
    "ablauf": "2027-03-11"
   },
+  "auto-a2y-9032-disc-2027-01-29": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
+  },
   "auto-a2y-966-disc-2027-01-29": {
    "grund": "Disc aus Anime2You-Artikeln (1084173, 1076668, 1072337) mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet (detail.beiShopSuchen); keine eindeutige EAN in data/disc-ausgaben.json, ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json und die EAN-Suche geht vor (Daniel 06.11.2026); amazon.de wird nicht abgerufen",
    "geprueft": "2026-12-13",
@@ -275,6 +342,11 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "cafe-terrace-and-its-goddesses-s1-box": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "dan-da-dan-s2-vol2-exklusiv": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
@@ -320,6 +392,11 @@
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",
    "geprueft": "2026-12-03",
    "ablauf": "2027-03-03"
+  },
+  "im-standing-on-a-million-lives-s2-box": {
+   "grund": "Disc mit Amazon-Suche (Namenssuche) als Kaufweg, im Panel als Suche beschriftet; keine eindeutige EAN in data/disc-ausgaben.json (Datum oder Ausgabe passt nicht), die Anime2You-Artikel verlinken teils eine Produktseite, die nicht übernommen wird: ein Handlink ohne EAN zählt in die Ratsche data/disc-handlinks-stand.json, die EAN-Suche geht vor (06.11.2026); Prüfung 18.12.2026 (N-569)",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-03-18"
   },
   "inazuma-eleven-movie-team-oger": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",

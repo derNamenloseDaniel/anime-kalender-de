@@ -1,7 +1,8 @@
 /**
- * Automatische Disc-Termine (aus Anime2You-Meldungen, Phase 08) bekommen ihren Kaufweg wie Handeinträge (EAN > Handlink > Name).
+ * Automatische Disc-Termine (aus Anime2You-Meldungen, Phase 08) bekommen ihren Kaufweg wie Handeinträge (Produktseite der EAN >
+ * ASIN des Handlinks > keiner; nie eine Suche, 17.12.2026).
  * Läuft den echten Bauschritt `ergaenzeDiscUndZugang` gegen einen Wegwerf-Ordner (`AK_ROOT`); Ausgaben und Artikel sind Kulisse.
- * Ohne den Aufruf in `11-1` bleibt eine Auto-Disc ohne Kaufweg (19 von 195 am 01.11.2026) — dann wird dieser Test rot.
+ * Ohne den Aufruf in `11-1` bleibt eine Auto-Disc mit bekannter ASIN ohne Kaufweg (19 von 195 am 01.11.2026) — dann wird dieser Test rot.
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -23,6 +24,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const TAG = '2027-01-28'
 const EAN = '4020628530846'
 const dp = 'https://www.amazon.de/dp/B0HGB36K4K'
+const PRODUKT = 'https://www.amazon.de/dp/B0AUTODSC1'
 const ausgabe = { datum: TAG, url: 'https://www.anisearch.de/article/777,x', format: 'Blu-ray', kurz: 'Box 1', edition: 'Box 1 Blu-ray' }
 // Titel 900501 hat am Tag eine eindeutige Ausgabe mit EAN, 900502 keine Ausgabeliste.
 const ausgaben = { '900501': [ausgabe] }
@@ -45,31 +47,37 @@ try {
   mkdirSync(join(wurzel, 'data'))
   writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), JSON.stringify(ausgaben))
   writeFileSync(join(wurzel, 'data', 'anisearch-artikel.json'), JSON.stringify(artikel))
+  writeFileSync(join(wurzel, 'data', 'disc-asin.json'), JSON.stringify({ zuordnung: { [EAN]: 'B0AUTODSC1' } }))
   const { ergaenzeDiscUndZugang } = await import('./bau/11-1-disc-und-zugang.ts')
   const releases = [
     rel('auto-mit-ean', 900501, { herkunft: 'Box 1 laut Meldung' }),
     rel('auto-ohne-ausgabe', 900502),
     rel('auto-hand', 900501, { buyUrl: dp }),
     rel('auto-hand-ohne-ean', 900502, { buyUrl: dp }),
+    rel('auto-suche', 900502, { buyUrl: 'https://www.amazon.de/s?k=auto-suche%20Anime%20Blu-ray' }),
     rel('auto-weekly', 900501, { releaseType: 'weekly', platform: 'netflix' }),
     rel('auto-ohne-datum', 900501, { schedule: undefined }),
+    rel('auto-suche-ohne-datum', 900501, { schedule: undefined, buyUrl: 'https://www.amazon.de/s?k=x' }),
   ]
   ergaenzeDiscUndZugang({ titles: new Map(), anisearch: {}, releases: releases as never, zugangJeAdresse: new Map() })
   const von = (slug: string) => releases.find((r) => r.slug === slug) as { buyUrl?: string; edition?: string; platformUrl?: string }
 
   console.log('\nBau (ergaenzeDiscUndZugang):')
-  pruefe('Auto-Disc mit eindeutiger EAN: EAN-Suche', von('auto-mit-ean').buyUrl === `https://www.amazon.de/s?k=${EAN}`, von('auto-mit-ean').buyUrl)
-  pruefe('Auto-Disc ohne Ausgabe: Namenssuche statt nichts', amazonLinkArt(von('auto-ohne-ausgabe').buyUrl) === 'name', von('auto-ohne-ausgabe').buyUrl)
-  pruefe('Amazon-Handlink mit eindeutiger EAN: EAN-Suche', von('auto-hand').buyUrl === `https://www.amazon.de/s?k=${EAN}`, von('auto-hand').buyUrl)
+  pruefe('Auto-Disc mit eindeutiger EAN und ASIN: Produktseite', von('auto-mit-ean').buyUrl === PRODUKT, von('auto-mit-ean').buyUrl)
+  pruefe('Auto-Disc ohne Ausgabe: kein Kauflink statt einer Suche', von('auto-ohne-ausgabe').buyUrl === undefined, von('auto-ohne-ausgabe').buyUrl)
+  pruefe('Amazon-Handlink mit eindeutiger EAN: Produktseite der EAN', von('auto-hand').buyUrl === PRODUKT, von('auto-hand').buyUrl)
+  pruefe('Amazon-Suche aus der Meldung fällt weg', von('auto-suche').buyUrl === undefined, von('auto-suche').buyUrl)
   pruefe('Handlink ohne EAN bleibt', von('auto-hand-ohne-ean').buyUrl === dp, von('auto-hand-ohne-ean').buyUrl)
   pruefe('Kein Disc-Termin: nichts erfunden', von('auto-weekly').buyUrl === undefined, von('auto-weekly').buyUrl)
   pruefe('Disc ohne Datum: nichts erfunden', von('auto-ohne-datum').buyUrl === undefined, von('auto-ohne-datum').buyUrl)
+  pruefe('Disc ohne Datum mit Amazon-Suche: Suche fällt weg', von('auto-suche-ohne-datum').buyUrl === undefined, von('auto-suche-ohne-datum').buyUrl)
   // Reihenfolge: Die Verknüpfung mit der aniSearch-Ausgabe (11-1) überspringt Termine mit buyUrl — sie muss davor laufen.
   pruefe('Reihenfolge: Edition aus der Ausgabe bleibt', von('auto-mit-ean').edition === 'Box 1 · Blu-ray', von('auto-mit-ean').edition)
   pruefe('Reihenfolge: aniSearch-Seite der Ausgabe bleibt als platformUrl', von('auto-mit-ean').platformUrl === ausgabe.url, von('auto-mit-ean').platformUrl)
   pruefe('Ohne Ausgabe keine Edition', von('auto-ohne-ausgabe').edition === undefined, von('auto-ohne-ausgabe').edition)
   const ohne = releases.filter((r) => r.releaseType === 'disc' && r.schedule && !(r as { buyUrl?: string }).buyUrl)
-  pruefe('keine Auto-Disc mit Datum bleibt ohne Kaufweg', ohne.length === 0, ohne.map((r) => r.slug))
+  pruefe('ohne Kaufweg bleiben genau die Auto-Discs ohne ASIN (ohne Ausgabe, Suche)', ohne.map((r) => r.slug).join() === 'auto-ohne-ausgabe,auto-suche', ohne.map((r) => r.slug))
+  pruefe('kein Kauflink ist eine Amazon-Suche', releases.every((r) => !/^(name|ean)$/.test(amazonLinkArt((r as { buyUrl?: string }).buyUrl) ?? '')), releases.map((r) => (r as { buyUrl?: string }).buyUrl))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

@@ -23,7 +23,11 @@ function akProfilwahlTakt(doc, durchgangLaeuft, beenden) {
   return da
 }
 
-setInterval(() => {
+/*
+  0,5 s, ein querySelector und ein classList.toggle. Ruht im verdeckten Tab, außer ein Durchgang ist an: Landet er dort auf der
+  Profilauswahl, muss er auch verdeckt enden.
+*/
+globalThis.akSichtbarerTakt(() => {
   try {
     akProfilwahlTakt(
       document,
@@ -33,4 +37,4 @@ setInterval(() => {
   } catch {
     /* Vor dem Laden von melder.js gibt es noch keinen Durchgang. */
   }
-}, AK_PROFILWAHL_TAKT_MS)
+}, AK_PROFILWAHL_TAKT_MS, { auchVerdeckt: () => typeof selbstAn !== 'undefined' && selbstAn })

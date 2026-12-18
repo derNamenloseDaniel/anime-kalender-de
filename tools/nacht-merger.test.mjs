@@ -236,6 +236,7 @@ function welt(prs, o = {}) {
     // jede Abfrage 10 weniger: vor und nach dem Lauf unterscheidbar
     kontingent: () => ({ rest: 4000 - 10 * log.kontingent++, graphql: 4900 }),
     pruefungLaeuft: (n) => o.laeuft?.includes(n) === true,
+    prueferLaeufe: () => o.prueferLaeufe ?? [],
     uebernahmeAnstossen: (n, kopf) => {
       if (o.anstossFehler === n) throw new Error('HTTP 403: Resource not accessible\nZweite Zeile')
       log.aufrufe.push(`anstoss ${n} ${kopf}`)

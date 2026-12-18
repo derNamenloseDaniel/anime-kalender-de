@@ -17,6 +17,8 @@ import { fremdeBilder, KEINE_LESBARE, type BildLookup, type PlakatWahl } from '.
  */
 /** Handliste (Kennung → Grund), von Hand gepflegt, nicht von einem Lauf geschrieben. */
 export const COVER_BEKANNT_DATEI = 'data/cover-ohne-bekannt.json'
+/** Handliste `Kennung → Beleg` (`folgenFilm`): Die Folgenliste führt genau einen Film als Folge mehr als AniList zählt. */
+export const FOLGEN_FILM_DATEI = 'data/folgenzahl-film-in-liste.json'
 
 export type Gruppe = 'fehlend' | 'schwach' | 'falsch'
 export type Wer = `auto:${string}` | `hand:${string}` | 'daniel'
@@ -29,6 +31,10 @@ export interface Kontext {
   heute: string
   /** Kennung → Grund der Handliste (`COVER_BEKANNT_DATEI`): Titel, für die es nachweislich kein Cover gibt. */
   coverBekannt: Record<string, string>
+  /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt. */
+  folgenFilm: Record<string, string>
+  /** Kennung → Grund der Einträge `ohneStudio` in `data/studio-von-hand.yaml`: Titel, die belegbar kein Animationsstudio haben. */
+  studioOhne: Record<string, string>
   synopse: (id: number) => Synopse | undefined
   folgen: (id: number) => FolgenListe | undefined
   /** Titel mit mindestens einem Termin ab heute. */
@@ -112,6 +118,16 @@ function folgenzahlWiderspruch(t: Title, k: Kontext): boolean {
   return zuViele || listenLaenge(t, k) > n
 }
 
+/**
+ * Zu Recht länger: Der Titel steht mit Beleg auf der Handliste `FOLGEN_FILM_DATEI`, die Folgenliste ist genau einen Eintrag länger als `episodes`
+ * (der Film), und kein Termin nennt mehr Folgen als `episodes`. Weicht die Länge ab oder kommt ein Termin dazu, bleibt der Mangel offen.
+ */
+function filmInListe(t: Title, k: Kontext): string | undefined {
+  const n = t.episodes ?? 0
+  const terminZuViele = (k.releases.get(t.id) ?? []).some((r) => r.releaseType !== 'disc' && (r.schedule?.episodeCount ?? 0) > n)
+  return k.folgenFilm[t.id] && !terminZuViele && listenLaenge(t, k) === n + 1 ? 'film-in-liste' : undefined
+}
+
 /** Streaming-Termine mit Quelle, die begonnen haben, ohne dass der Titel einen Weg zu dieser Plattform führt. */
 function begonnenOhneWegAlle(t: Title, k: Kontext): Release[] {
   const plattformen = new Set<string>((t.streams ?? []).map((s) => s.platform))
@@ -127,7 +143,16 @@ const erschienenOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWeg(t, 
 /** Handbeleg „kein Deutsch“, aber der Kalendertermin trägt keine Sprachkennzeichnung (`omu`/`offen`): Der Besucher sieht einen Termin ohne Hinweis (103631, 105228, 180829). */
 const terminTrotzNein = (t: Title, k: Kontext): boolean =>
   begonnenOhneWeg(t, k).some((r) => !r.sprache && k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? ''))
-const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated)
+/**
+ * Ein geschätzter Prime-Termin mit Zusatzkanal (`kanal`: „Aniverse“, „Crunchyroll“) ist schon bedient, wenn der Titel einen Weg der Kanal-Plattform hat (N-435, Chrono Crusade 60):
+ * Ein zweiter Weg `primevideo` mit derselben Adresse wäre eine doppelte Pille, der Mangel mit Daten nicht lösbar. Andere Plattform, anderer Kanal oder kein Kanal zählen weiter.
+ */
+const kanalWegVorhanden = (r: Release, t: Title): boolean => r.platform === 'primevideo' && !!r.kanal && (t.streams ?? []).some((s) => s.platform === r.kanal!.toLowerCase())
+const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
+/** Ein belegter Aniverse-Termin (ist er selbst geschätzt, bleibt er als eigener Mangel offen) desselben Titels am selben Tag bedient den geschätzten Prime-Termin mit Kanal „Aniverse“ (N-457); anderer Kanal, anderer Tag oder anderer Titel nicht. */
+const aniverseTerminAmTag = (r: Release, t: Title, k: Kontext): boolean =>
+  r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'
+  && (k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse' && (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)
 
 /** Zu Recht ohne Weg: Für jeden dieser Termine belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
 const belegtesNein = (t: Title, k: Kontext): string | undefined =>
@@ -190,7 +215,7 @@ export const REGELN: Regel[] = [
   { art: 'folgenzahl', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anilist', zaehle: (t) => SERIE.has(t.format ?? '') && !t.episodes, ausnahme: (t, k) => (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'fsk', gruppe: 'fehlend', wirkung: 2, wer: 'auto:justwatch', zaehle: (t) => t.fsk == null },
   { art: 'wertung', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anilist', zaehle: (t) => !t.score, ausnahme: wertungAusnahme },
-  { art: 'studio', gruppe: 'fehlend', wirkung: 1, wer: 'hand:studio-von-hand', zaehle: (t) => !t.studios?.length, ausnahme: (t) => (t.id >= ANISEARCH_ID_BASIS ? 'quelle-ohne-studio' : undefined) },
+  { art: 'studio', gruppe: 'fehlend', wirkung: 1, wer: 'hand:studio-von-hand', zaehle: (t) => !t.studios?.length, ausnahme: (t, k) => (k.studioOhne[t.id] ? 'ohne-studio-belegt' : t.id >= ANISEARCH_ID_BASIS ? 'quelle-ohne-studio' : undefined) },
   { art: 'genre', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anilist', zaehle: (t) => !t.genres?.length, ausnahme: (t, k) => (t.id >= ANISEARCH_ID_BASIS || k.quelleOhneGenre(t) ? 'quelle-ohne-genre' : undefined) },
   { art: 'laufzeit', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anisearch', zaehle: (t) => !t.runtimeMin, ausnahme: laufzeitAusnahme },
   { art: 'jahr', gruppe: 'fehlend', wirkung: 2, wer: 'auto:anilist', zaehle: luecke('j'), ausnahme: jahrNochOhneStart },
@@ -203,7 +228,7 @@ export const REGELN: Regel[] = [
   { art: 'erschienen-ohne-weg', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: erschienenOhneWeg, ausnahme: belegtesNein },
   { art: 'termin-trotz-nein', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: terminTrotzNein },
   { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: geschaetztOhneWeg },
-  { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) },
+  { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) ?? filmInListe(t, k) },
   { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : undefined) },
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'herkunft-fremder-titel', gruppe: 'falsch', wirkung: 3, wer: 'auto:bau', zaehle: (t, k) => herkunftFremderTitel(t, k.releases.get(t.id) ?? []) },

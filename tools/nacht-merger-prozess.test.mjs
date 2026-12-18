@@ -53,6 +53,7 @@ if (a[0] === 'pr' && a[1] === 'view' && j.includes('headRefOid') && !j.includes(
 if (a[0] === 'pr' && a[1] === 'view' && j.includes('mergeable')) aus({ number: Number(a[2]), state: 'OPEN', mergeable: process.env.PR_MERGEABLE, headRefOid: '${KOPF}', headRefName: 'fix/x', comments: [], commits: [] })
 if (a[0] === 'pr' && a[1] === 'view' && j.includes('mergeStateStatus')) aus((process.env.PR_STATUS || 'UNKNOWN') + '\\n')
 if (a[0] === 'pr' && a[1] === 'merge') { require('node:fs').appendFileSync(process.env.MERGE_LOG, j + '\\n'); aus('') }
+if (a[0] === 'api' && j.includes('workflows/pr-pruefer.yml/runs')) aus('[]')
 if (a[0] === 'run' && a[1] === 'list') aus(j.includes('--jq') ? '' : '[]')
 if (j === 'api rate_limit') aus({ resources: { core: { remaining: 4800 }, graphql: { remaining: 4900 } } })
 console.error('Ersatz-gh kennt den Aufruf nicht: ' + j)

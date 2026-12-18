@@ -8,6 +8,7 @@
  * setzt PR_TEXT (Text des Aufrufs bzw. Beschreibung des offenen PR), deshalb ist der Text dort nie leer. Einzeln ohne alle drei Angaben meldet das Werkzeug „PR-Text ist leer“
  * (Stand 06.12.2026: kein Lesen von stdin oder Datei, kein Rückgriff auf Commit-Betreffe); einzeln also `--text "<Text>"` oder `PR_TEXT=…` angeben.
  * Berührt der Diff eine Kettendatei, fährt sie auch den Bot-Pfade-Wächter (pr-vorpruefung-bot-pfade.mjs).
+ * Berührt der Diff eine Datei, die eine Mutationsliste ankert, rechnet sie den Bestand „verrutschte Anker nur sinkend“ wie die Kette nach (pr-vorpruefung-anker-zeilen.mjs, seit 16.12.2026).
  * Der Diff ist `git diff origin/<Basis>...HEAD` (nur Committetes; Basis wie in pr-einreichen.sh: PR_BASIS, sonst `zug` bei gelegtem Schalter tools/zug-aktiv.json, sonst main).
  * Exit 1 bei jedem roten Befund, Hinweise (gelb) brechen nicht ab.
  */
@@ -21,10 +22,12 @@ import { anhebungRot } from './extension-version.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { leerraumRot } from './lib/leerraum-diff.mjs'
 import { ankerRot } from './mutationsanker.mjs'
+import { zeilenAnkerRot } from './pr-vorpruefung-anker-zeilen.mjs'
 import { mutantenOhneTestsHinweise, neuerTestBasisHinweise, stempelHinweise } from './pr-vorpruefung-hinweise.mjs'
 import { heuteBerlin } from './patchnotes-stempel-alter.mjs'
 import { BOT_PFADE_TEST, botPfadeRot } from './pr-vorpruefung-bot-pfade.mjs'
 import { kindFristRot } from './pr-vorpruefung-kind-frist.mjs'
+import { lastRot } from './pr-vorpruefung-last.mjs'
 import { leckschutzRot } from './pr-leckschutz-privat.mjs'
 import { UEBERHOLT } from './wissen-pfade.mjs'
 import { werkzeugOhneTestRot } from './pr-vorpruefung-werkzeug.mjs'
@@ -163,9 +166,9 @@ export function hinweiseVon({ gelb, dateien, nameStatus, text, lies, liesBasis, 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 })
 
 /** Fährt einen Wächter als eigenen Prozess im Repo-Wurzelordner; rot = Exit ≠ 0, samt Ausgabe. */
-function waechterRot(skript, name) {
+function waechterRot(skript, name, args = []) {
   try {
-    execFileSync(process.execPath, [skript], { encoding: 'utf8', stdio: 'pipe' })
+    execFileSync(process.execPath, [skript, ...args], { encoding: 'utf8', stdio: 'pipe' })
     return []
   } catch (e) {
     return [`${name} rot:\n${String(e.stdout ?? '') + String(e.stderr ?? '')}`.trimEnd()]
@@ -232,7 +235,8 @@ function main() {
   const botPfade = botPfadeRot(dateien, process.cwd(), () => waechterRot(BOT_PFADE_TEST, 'Bot-Pfade-Wächter (Dateinamen von Bot-Dateien in Tests der Kette)'))
   const kindFrist = kindFristRot(dateien, () => waechterRot('tools/test-kind-frist.mjs', 'Kindprozess in Tests ohne Frist (test-kind-frist)'))
   const werkzeug = werkzeugOhneTestRot({ nameStatus, dateien: leseDateien(process.cwd()), freigabeText: lies(FREIGABE) })
-  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus)]
+  const zeilenAnker = zeilenAnkerRot(dateien, { wurzel: process.cwd(), basisRef })
+  const rot = [...urteil.rot, ...listenRot(lies), ...werkzeug, ...umfangRot(), ...uhrRot(dateien), ...botPfade, ...kindFrist, ...zeilenAnker, ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])), ...versionRot(basisRef), ...leerraum, ...leck, ...prtextRot(nameStatus)]
   const liesBasis = (name) => {
     try {
       return git('show', `${basisRef}:${name}`)

@@ -2062,7 +2062,7 @@
         "Shin Seiki Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-07T04:01:39.776Z"
+    "fetchedAt": "2026-12-16T04:01:59.752Z"
   },
   "31": {
     "anisearchId": 1301,
@@ -2195,7 +2195,7 @@
         "Neon Genesis Evangelion: Death and Rebirth"
       ]
     },
-    "fetchedAt": "2026-12-07T04:02:01.674Z"
+    "fetchedAt": "2026-12-16T04:02:21.714Z"
   },
   "32": {
     "anisearchId": 2877,
@@ -2327,7 +2327,7 @@
         "Shin Seiki Evangelion Gekijouban: The End of Evangelion"
       ]
     },
-    "fetchedAt": "2026-12-07T04:02:08.924Z"
+    "fetchedAt": "2026-12-16T04:02:28.996Z"
   },
   "33": {
     "anisearchId": 927,
@@ -2444,7 +2444,7 @@
         "Berserk TV"
       ]
     },
-    "fetchedAt": "2026-12-07T04:01:47.185Z"
+    "fetchedAt": "2026-12-16T04:02:07.174Z"
   },
   "43": {
     "anisearchId": 2088,
@@ -30485,7 +30485,7 @@
         "The Scarlet Pig"
       ]
     },
-    "fetchedAt": "2026-12-08T04:01:23.016Z"
+    "fetchedAt": "2026-12-17T06:01:33.596Z"
   },
   "417": {
     "anisearchId": 914,
@@ -112503,7 +112503,7 @@
         "Zero no Tsukaima: Ritter der Zwillingsmonde"
       ]
     },
-    "fetchedAt": "2026-12-09T04:02:11.359Z"
+    "fetchedAt": "2026-12-18T06:02:16.332Z"
   },
   "1841": {
     "anisearchId": 10331,
@@ -114684,7 +114684,7 @@
         "When They Cry II: Solutions"
       ]
     },
-    "fetchedAt": "2026-12-09T04:02:18.585Z"
+    "fetchedAt": "2026-12-18T06:02:23.304Z"
   },
   "1891": {
     "anisearchId": 2819,
@@ -140386,7 +140386,7 @@
         "School Days TV"
       ]
     },
-    "fetchedAt": "2026-12-09T04:02:25.838Z"
+    "fetchedAt": "2026-12-18T06:01:34.295Z"
   },
   "2482": {
     "anisearchId": 3146,
@@ -171606,7 +171606,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-09T04:02:33.048Z"
+    "fetchedAt": "2026-12-18T06:02:30.266Z"
   },
   "3332": {
     "anisearchId": 558,
@@ -201198,7 +201198,7 @@
         "To Aru Majutsu no Index"
       ]
     },
-    "fetchedAt": "2026-12-08T04:01:29.770Z"
+    "fetchedAt": "2026-12-17T06:01:40.390Z"
   },
   "4657": {
     "anisearchId": 5062,
@@ -516975,7 +516975,7 @@
           "released": "09.01.2019 - 28.03.2019",
           "publisher": [
             "Wakanim SAS",
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -517037,7 +517037,7 @@
         "Yakuneba"
       ]
     },
-    "fetchedAt": "2026-12-09T04:01:35.011Z"
+    "fetchedAt": "2026-12-18T06:01:41.363Z"
   },
   "101773": {
     "anisearchId": 13638,
@@ -531673,12 +531673,16 @@
     "descriptionDe": "Zu Beginn von »Strike Witches: Road to Berlin«, der dritten Staffel der Anime-Adaption der von Shimada Fumikane verfassten und illustrierten »Strike Witches«-Light-Novels, ist der 501st Joint Fighter Wing derzeit aufgelöst und seine ehemaligen Mitglieder über ganz Europa verstreut.\n\nYoshika Miyafuji studiert als Austauschschülerin Medizin in der Helvetischen Föderation, als sie Besuch von Mio Sakamoto bekommt, die Yoshika zurück ins Militär holen will. Kurz darauf Erscheinen Neuroi vor der Küste Antwerpens. Yoshika überlegt nicht lange und macht sich auf dem Weg zur Nordsee. Damit beginnt die Wiedervereinigung der Strike Witches zur Befreiung Europas von den außerirdischen Invasoren. \n\nQuelle: www.anisearch.de/anime/13739",
     "streams": [
       {
-        "provider": "primevideo-channel-crunchyroll-de",
-        "url": "https://www.amazon.de/dp/B0CJMM9NBH?tag=anisearch.de-21"
+        "provider": "amazon-de",
+        "url": "https://www.amazon.de/dp/B0DVB75FLS?tag=anisearch.de-21"
       },
       {
         "provider": "crunchyroll",
         "url": "http://www.crunchyroll.com/strike-witches"
+      },
+      {
+        "provider": "primevideo-channel-crunchyroll-de",
+        "url": "https://www.amazon.de/dp/B0CJMM9NBH?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -531769,7 +531773,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-11-17T06:00:52.504Z"
+    "fetchedAt": "2026-12-17T06:02:21.164Z"
   },
   "103123": {
     "anisearchId": 15192,
@@ -565980,7 +565984,7 @@
         "Jobless Reincarnation"
       ]
     },
-    "fetchedAt": "2026-12-09T04:01:42.408Z"
+    "fetchedAt": "2026-12-18T06:01:48.450Z"
   },
   "108478": {
     "anisearchId": 14255,
@@ -630955,7 +630959,7 @@
         "Hori-san to Miyamura-kun (堀さんと宮村くん)"
       ]
     },
-    "fetchedAt": "2026-12-09T04:01:49.644Z"
+    "fetchedAt": "2026-12-18T06:01:55.412Z"
   },
   "124114": {
     "anisearchId": 15738,
@@ -634067,7 +634071,7 @@
         "Tsukimichi: Moonlight Fantasy"
       ]
     },
-    "fetchedAt": "2026-12-09T04:01:56.894Z"
+    "fetchedAt": "2026-12-18T06:02:02.391Z"
   },
   "125208": {
     "anisearchId": 15514,
@@ -646918,7 +646922,7 @@
         "Sacrificial Princess & the King of Beasts"
       ]
     },
-    "fetchedAt": "2026-12-09T04:02:04.118Z"
+    "fetchedAt": "2026-12-18T06:02:09.353Z"
   },
   "128737": {
     "anisearchId": 15954,
@@ -770258,22 +770262,23 @@
           "title": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei Suru Dai 2 Ki",
           "titleNative": "Sekai Saikō no Ansatsusha, Isekai Kizoku ni Tensei Suru Dai 2 Ki",
           "status": "Zukünftig",
-          "released": "01.2027 - ?"
+          "released": "13.01.2027 - ?"
         },
         {
           "language": "Englisch",
           "title": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
-          "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "status": "Pausiert",
+          "released": "14.12.2026 - ?",
           "publisher": [
-            "Crunchyroll"
+            "Crunchyroll",
+            "Muse Communication Co.,Ltd."
           ]
         },
         {
           "language": "Deutsch",
           "title": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "13.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -770282,7 +770287,7 @@
           "language": "Spanisch",
           "title": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat temporada 2",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "13.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -770291,7 +770296,7 @@
           "language": "Französisch",
           "title": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat saison 2",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "13.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -770300,7 +770305,7 @@
           "language": "Italienisch",
           "title": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat stagione 2",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "13.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -770356,7 +770361,7 @@
         "Reincarnated in a Different World as an Aristocrat 2"
       ]
     },
-    "fetchedAt": "2026-10-06T07:37:54.000Z"
+    "fetchedAt": "2026-12-17T06:01:47.181Z"
   },
   "169580": {
     "anisearchId": 18710,
@@ -784251,7 +784256,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-15T06:01:07.960Z"
+    "fetchedAt": "2026-12-18T06:00:59.504Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -796085,10 +796090,55 @@
       "languages": [
         {
           "language": "Japanisch",
-          "title": "Mashle (Zokuhen)",
-          "titleNative": "マッシュル （続編）",
+          "title": "Mashle: Sanma Taisou Shinkakusha Saishuu Shiken-hen",
+          "titleNative": "Mashle: Sanma Taisō Shinkakusha Saishū Shiken-hen",
           "status": "Zukünftig",
-          "released": "01.2027 - ?"
+          "released": "09.01.2027 - ?"
+        },
+        {
+          "language": "Englisch",
+          "title": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
+          "status": "Pausiert",
+          "released": "14.12.2026 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
+          "status": "Zukünftig",
+          "released": "09.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
+          "status": "Zukünftig",
+          "released": "09.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
+          "status": "Zukünftig",
+          "released": "09.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
+          "status": "Zukünftig",
+          "released": "09.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
         }
       ],
       "issues": [
@@ -796143,7 +796193,7 @@
         "Mashle: Magic and Muscles - Staffel 3"
       ]
     },
-    "fetchedAt": "2026-10-06T07:46:27.768Z"
+    "fetchedAt": "2026-12-17T06:01:53.948Z"
   },
   "177709": {
     "anisearchId": 19307,
@@ -820684,7 +820734,7 @@
         "Hell Mode: The Hardcore Gamer Dominates in Another World with Garbage Balancing"
       ]
     },
-    "fetchedAt": "2026-12-07T04:01:54.426Z"
+    "fetchedAt": "2026-12-16T04:02:14.435Z"
   },
   "185407": {
     "anisearchId": 19933,
@@ -828444,22 +828494,23 @@
           "title": "Kininatteru Hito ga Otoko ja Nakatta",
           "titleNative": "気になってる人が男じゃなかった",
           "status": "Zukünftig",
-          "released": "01.2027 - ?"
+          "released": "08.01.2027 - ?"
         },
         {
           "language": "Englisch",
           "title": "The Guy She Was Interested in Wasn’t a Guy at All",
-          "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "status": "Pausiert",
+          "released": "14.12.2026 - ?",
           "publisher": [
-            "Crunchyroll"
+            "Crunchyroll",
+            "Netflix, Inc."
           ]
         },
         {
           "language": "Deutsch",
           "title": "The Guy She Was Interested in Wasn’t a Guy at All",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "08.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -828468,7 +828519,7 @@
           "language": "Spanisch",
           "title": "The Guy She Was Interested in Wasn’t a Guy at All",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "08.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -828477,16 +828528,16 @@
           "language": "Französisch",
           "title": "She Wasn’t a Guy",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "08.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
         },
         {
           "language": "Italienisch",
-          "title": "The Guy She Was Interested in Wasn’t a Guy at All",
+          "title": "La Persona che Mi Piace Non È un Ragazzo",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "08.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -828510,6 +828561,10 @@
         {
           "name": "Kanna HIRAYAMA",
           "role": "Character Design"
+        },
+        {
+          "name": "Takayuki “Kojiro” Sasaki",
+          "role": "Music"
         }
       ],
       "adaptedFrom": "Manga",
@@ -828528,12 +828583,12 @@
         }
       ],
       "synonyms": [
+        "KiniOto",
         "Green Yuri",
-        "El chico que me gusta no es un chico",
-        "La Persona che Mi Piace Non È un Ragazzo"
+        "El chico que me gusta no es un chico"
       ]
     },
-    "fetchedAt": "2026-10-06T07:54:20.969Z"
+    "fetchedAt": "2026-12-17T06:02:00.766Z"
   },
   "186833": {
     "anisearchId": 21378,
@@ -836048,8 +836103,8 @@
         {
           "language": "Englisch",
           "title": "Shangri-La Frontier Season 3",
-          "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "status": "Pausiert",
+          "released": "14.12.2026 - ?",
           "publisher": [
             "Crunchyroll",
             "Muse Communication Co.,Ltd."
@@ -836059,7 +836114,7 @@
           "language": "Deutsch",
           "title": "Shangri-La Frontier Staffel 3",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "10.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -836068,7 +836123,7 @@
           "language": "Spanisch",
           "title": "Shangri-La Frontier Temporada 3",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "10.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -836077,7 +836132,7 @@
           "language": "Französisch",
           "title": "Shangri-La Frontier Saison 3",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "10.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -836086,7 +836141,7 @@
           "language": "Italienisch",
           "title": "Shangri-La Frontier Stagione 3",
           "status": "Zukünftig",
-          "released": "01.2027 - ?",
+          "released": "10.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -836109,6 +836164,23 @@
         {
           "name": "Ryousuke FUJI",
           "role": "Original Work"
+        },
+        {
+          "name": "Hiro OOKI",
+          "role": "Direction"
+        },
+        {
+          "name": "Ayumi KURASHIMA",
+          "role": "Character Design"
+        },
+        {
+          "name": "Keiichi HIROKAWA"
+        },
+        {
+          "name": "Kuniyuki TAKAHASHI"
+        },
+        {
+          "name": "Ryuuichi TAKADA"
         }
       ],
       "adaptedFrom": "Manga",
@@ -836131,7 +836203,7 @@
         "Shangri-La Frontier 3"
       ]
     },
-    "fetchedAt": "2026-10-06T07:56:15.759Z"
+    "fetchedAt": "2026-12-17T06:02:07.620Z"
   },
   "189326": {
     "anisearchId": 20381,
@@ -851728,7 +851800,7 @@
         "There’s No Freaking Way I’ll Be Your Lover! Unless… (Folge 13-17)"
       ]
     },
-    "fetchedAt": "2026-12-15T06:01:15.096Z"
+    "fetchedAt": "2026-12-18T06:01:06.436Z"
   },
   "199150": {
     "anisearchId": 20902,
@@ -871741,6 +871813,46 @@
     },
     "fetchedAt": "2026-10-06T08:04:09.044Z"
   },
+  "213020": {
+    "anisearchId": 22163,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Juuheisou-gata Joshikousei",
+          "titleNative": "Jūheisō-gata Joshikōsei",
+          "status": "Zukünftig",
+          "released": "04.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Frühling 2027",
+      "studios": [
+        "Polygon Pictures Inc."
+      ],
+      "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/juheiso_anime"
+        },
+        {
+          "name": "Juheiso",
+          "url": "https://juheiso.jp/"
+        }
+      ],
+      "synonyms": [
+        "Heavily Armed High School Girls"
+      ]
+    },
+    "fetchedAt": "2026-12-16T06:01:33.689Z"
+  },
   "213052": {
     "anisearchId": 21730,
     "streams": [],
@@ -871751,13 +871863,13 @@
           "title": "Dengeki Daisy",
           "titleNative": "電撃デイジー",
           "status": "Zukünftig",
-          "released": "01.2027 - ?"
+          "released": "09.01.2027 - ?"
         },
         {
           "language": "Englisch",
           "title": "Dengeki Daisy",
           "status": "Zukünftig",
-          "released": "2027 - ?",
+          "released": "09.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -871766,7 +871878,7 @@
           "language": "Deutsch",
           "title": "Dengeki Daisy",
           "status": "Zukünftig",
-          "released": "2027 - ?",
+          "released": "09.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -871775,7 +871887,7 @@
           "language": "Spanisch",
           "title": "Dengeki Daisy",
           "status": "Zukünftig",
-          "released": "2027 - ?",
+          "released": "09.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -871784,7 +871896,7 @@
           "language": "Französisch",
           "title": "Dengeki Daisy",
           "status": "Zukünftig",
-          "released": "2027 - ?",
+          "released": "09.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -871793,7 +871905,7 @@
           "language": "Italienisch",
           "title": "Dengeki Daisy",
           "status": "Zukünftig",
-          "released": "2027 - ?",
+          "released": "09.01.2027 - ?",
           "publisher": [
             "Crunchyroll"
           ]
@@ -871847,7 +871959,7 @@
         "Elettroshock Daisy"
       ]
     },
-    "fetchedAt": "2026-10-09T10:57:24.379Z"
+    "fetchedAt": "2026-12-17T06:02:14.390Z"
   },
   "213068": {
     "anisearchId": 21969,
@@ -882729,6 +882841,47 @@
       ]
     },
     "fetchedAt": "2026-12-13T06:02:39.536Z"
+  },
+  "220983": {
+    "anisearchId": 22161,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Exorcist no Kiyoshi-kun",
+          "titleNative": "悪祓士のキヨシくん",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "TV-Serie",
+      "staff": [
+        {
+          "name": "Shouichi USUI",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/kiyoshikunanime"
+        },
+        {
+          "name": "Kiyoshikun Anime",
+          "url": "https://kiyoshikun-anime.jp"
+        },
+        {
+          "name": "Kiyoshikun Anime",
+          "url": "https://kiyoshikun-anime.jp/en/"
+        }
+      ],
+      "synonyms": [
+        "Ultimate Exorcist Kiyoshi"
+      ]
+    },
+    "fetchedAt": "2026-12-16T06:01:40.448Z"
   },
   "221027": {
     "anisearchId": 22162,

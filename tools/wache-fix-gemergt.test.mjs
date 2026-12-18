@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { eskalationsZeilen } from './wache-eskalation.mjs'
 import { commitsZuPfaden, fixGemergtText, fixZusatz, quellenPfade } from './wache-fix-gemergt.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 // Reine Regel: strikt nach dem Bezugspunkt, neuester gewinnt, Datum aus dem Commit.
 const c = (sha, iso) => ({ sha, iso })
@@ -107,7 +108,7 @@ try {
   const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
   const gesundheit = join(wegwerf, 'gesundheit.json')
   writeFileSync(gesundheit, JSON.stringify({ alpha: { lastOk: '2026-01-01T00:00:00Z', lastRun: '2026-10-05T12:00:00Z' }, 'alpha-lang': { lastOk: '2026-01-01T00:00:00Z', lastRun: '2026-10-07T00:00:00Z' } }))
-  const lauf = spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`, '--wurzel', repo], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
+  const lauf = spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', gesundheit, '--schreiblast-speicher', `${gesundheit}.schreiblast`, '--wurzel', repo], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
   assert.equal(lauf.status, 0, lauf.stderr)
   assert.match(lauf.stdout, new RegExp(`^ALARM Quelle alpha seit \\d+\\.\\d Tagen ohne Erfolg \\(Frist 4 Tage, Eskalation ab 8\\) — Änderung an Schreiber oder Workflow gemergt 2026-10-12 \\(${sha2}\\), nächster Lauf steht aus$`, 'm'))
   assert.match(lauf.stdout, /^ALARM Quelle alpha-lang seit \d+\.\d Tagen ohne Erfolg \(Frist 4 Tage, Eskalation ab 8\)$/m, 'Quelle ohne neuen Commit: Alarm ohne Zusatz')

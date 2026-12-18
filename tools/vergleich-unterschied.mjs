@@ -30,17 +30,42 @@ function merkeReihenfolge(aus, pfad) {
   merke(aus, `${pfad}[] (nur Reihenfolge)`, 'gleiche Elemente, andere Reihenfolge')
 }
 
+/**
+ * Paart Elemente mit eigener Kennung nach Kennung. Teilen mehrere Elemente eine Kennung (`weitere` in `worker-termine.json`:
+ * ein Titel, mehrere Anbieter), fallen zuerst inhaltsgleiche Paare heraus, der Rest wird je Kennung der Reihe nach gepaart;
+ * ein Überschuss ist entfallen bzw. hinzugekommen. Sonst stünde jedes Element gegen das letzte der Kennung und eine gleiche
+ * Liste meldete einen Unterschied (N-528). `paare` folgen der Reihenfolge von `a`; Glied 3 eines Paars ist die Stelle in `b`.
+ */
+function paareNachKennung(a, b) {
+  const stellenB = new Map()
+  b.forEach((e, i) => stellenB.set(e.id, [...(stellenB.get(e.id) ?? []), i]))
+  const partner = new Array(a.length).fill(-1)
+  const vergeben = new Set()
+  const frei = (id) => (stellenB.get(id) ?? []).filter((k) => !vergeben.has(k))
+  const binde = (i, k) => {
+    if (k === undefined) return
+    partner[i] = k
+    vergeben.add(k)
+  }
+  const stellenA = new Map()
+  for (const e of a) stellenA.set(e.id, (stellenA.get(e.id) ?? 0) + 1)
+  // Eindeutige Kennung auf beiden Seiten: Paarung steht fest, der Inhaltsvergleich ist dann unnötig (Last).
+  const mehrdeutig = (e) => stellenA.get(e.id) > 1 || (stellenB.get(e.id)?.length ?? 0) > 1
+  a.forEach((e, i) => mehrdeutig(e) && binde(i, frei(e.id).find((k) => JSON.stringify(b[k]) === JSON.stringify(e))))
+  a.forEach((e, i) => partner[i] < 0 && binde(i, frei(e.id)[0]))
+  const paare = []
+  const entfallen = []
+  a.forEach((e, i) => (partner[i] >= 0 ? paare.push([e, b[partner[i]], partner[i]]) : entfallen.push(e)))
+  return { paare, entfallen, hinzu: b.filter((_, k) => !vergeben.has(k)) }
+}
+
 function vergleicheListen(a, b, pfad, kennung, aus) {
   if (mitKennung(a) && mitKennung(b)) {
-    const jeId = new Map(b.map((e) => [e.id, e]))
-    for (const e of a) {
-      if (jeId.has(e.id)) vergleiche(e, jeId.get(e.id), `${pfad}[]`, mitName(e), aus)
-      else merke(aus, `${pfad}[] (entfallen)`, `Kennung ${mitName(e)}`, true)
-    }
-    const alt = new Set(a.map((e) => e.id))
-    for (const e of b) if (!alt.has(e.id)) merke(aus, `${pfad}[] (hinzugekommen)`, `Kennung ${mitName(e)}`)
-    const inBeiden = (liste) => liste.filter((e) => alt.has(e.id) && jeId.has(e.id)).map((e) => e.id)
-    if (inBeiden(a).join() !== inBeiden(b).join()) merkeReihenfolge(aus, pfad)
+    const { paare, entfallen, hinzu } = paareNachKennung(a, b)
+    for (const [ea, eb] of paare) vergleiche(ea, eb, `${pfad}[]`, mitName(ea), aus)
+    for (const e of entfallen) merke(aus, `${pfad}[] (entfallen)`, `Kennung ${mitName(e)}`, true)
+    for (const e of hinzu) merke(aus, `${pfad}[] (hinzugekommen)`, `Kennung ${mitName(e)}`)
+    if (paare.some(([, , ib], i) => i > 0 && ib < paare[i - 1][2])) merkeReihenfolge(aus, pfad)
     return
   }
   const [restA, restB] = ohneGleiche(a, b)

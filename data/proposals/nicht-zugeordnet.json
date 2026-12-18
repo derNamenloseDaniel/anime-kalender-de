@@ -1,6 +1,25 @@
 {
-  "stand": "2026-12-13",
+  "stand": "2026-12-17",
   "eintraege": [
+    {
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
+      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "tag": "2027-01-13",
+      "anbieter": [
+        "crunchyroll",
+        "primevideo"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "tag": "2027-01-04",
+      "anbieter": [
+        "crunchyroll"
+      ],
+      "quelle": "Sammelartikel"
+    },
     {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
@@ -11,13 +30,44 @@
       "quelle": "Sammelartikel"
     },
     {
-      "titel": "RTL+ nimmt drei beliebte Anime-Klassiker in sein Programm auf",
-      "artikel": "https://www.anime2you.de/news/1077491/rtl-plus-drei-anime-klassiker/",
-      "tag": "2026-12-15",
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "artikel": "https://www.anime2you.de/news/1086498/apothecary-diaries-film-synchronaufnahmen-probleme/",
+      "tag": "2027-03-30",
       "anbieter": [
-        "rtlplus"
+        "kino"
       ],
-      "quelle": "Einzelartikel"
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Attack on Titan: The Last Attack (Standard)",
+      "artikel": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "tag": "2027-03-05",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Spy x Family – Staffel 1 (Steelbook3)",
+      "artikel": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "tag": "2027-03-05",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Dragon Ball Z – Movies Box – Vol. 3",
+      "artikel": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "tag": "2027-03-19",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Cyborg 009: Call of Justice",
@@ -728,6 +778,17 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "One Punch Man",
+      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "tag": "2027-01-09",
+      "anbieter": [
+        "crunchyroll",
+        "primevideo"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Staffel 3, Part 2“ — keine Staffel geraten, kein Release"
     },
     {
       "titel": "One Punch Man",

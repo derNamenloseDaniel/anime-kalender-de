@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "Verdrahtung: Last-Wächter-Aufruf weg", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": " ...lastRot(dateien, (s, n, m) => waechterRot(s, n, m.length ? ['--dateien', ...m] : [])),", "ersetze": "" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Verdrahtung: --dateien nicht übergeben", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "m.length ? ['--dateien', ...m] : []", "ersetze": "[]" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "Verdrahtung: immer Dateiliste, nie Gesamtlauf", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "m.length ? ['--dateien', ...m] : []", "ersetze": "['--dateien', ...m]" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] }
+]

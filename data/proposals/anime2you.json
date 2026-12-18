@@ -1,15 +1,182 @@
 {
-  "scrapedAt": "2026-12-15T19:01:42.421Z",
+  "scrapedAt": "2026-12-18T14:03:55.977Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
-    "Sprachhinweis älter als 45 Tage": 6
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 3,
+    "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "articleUrl": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "publishedAt": "2026-12-18",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "fünf Anime-Filme angekündigt. Wir fassen zusammen. Anime-Schwerpunkt im April 2027 Im Rahmen des für April 2027 angekündigten Anime-Schwerp"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »Seven Sleeping Beauties« steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087228/start-von-seven-sleeping-beauties/",
+      "publishedAt": "2026-12-18",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "(jap.: »7-nin no Nemuri Hime«) wurde heute verkündet, dass die Serie im April 2027 im japanischen Fernsehen startet. Einen ersten Teaser un"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Konkreter Termin von »Kindergarten WARS« steht fest + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1087172/termin-von-kindergarten-wars/",
+      "publishedAt": "2026-12-18",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-04-10",
+          "context": "(jap.: »Youchien WARS«) wurde heute verkündet, dass die Serie ab dem 10. April 2027 im japanischen Fernsehen ausgestrahlt wird. Wir fassen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Nur heute: Zahlreiche »Eminence in Shadow«-Produkte zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1086244/akiba-pass-eminence-in-shadow-rabattaktion/",
+      "publishedAt": "2026-12-17",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-17",
+          "context": "iche Angebote rund um »The Eminence in Shadow«, die ausschließlich am 17. Dezember 2026 bis 23:59 Uhr gelten. Wir fassen zusammen. 36 Produk"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »Would You Like To Be a Tanuki?« steht fest + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1086425/start-von-would-you-like-to-be-a-tanuki/",
+      "publishedAt": "2026-12-17",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-07",
+          "context": "»Omae, Tanuki ni Naranee ka?«) wurde heute verkündet, dass die Serie im Juli 2027 im japanischen Fernsehen startet. Ein neues Visual findet"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll verliert deutsche Synchro der ersten »Demon Slayer«-Staffel",
+      "articleUrl": "https://www.anime2you.de/news/1086904/crunchyroll-verliert-demon-slayer-synchro/",
+      "publishedAt": "2026-12-17",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll bei Prime Video vier Monate lang zum halben Preis",
+      "articleUrl": "https://www.anime2you.de/news/1086884/crunchyroll-bei-prime-video-zum-halben-preis/",
+      "publishedAt": "2026-12-17",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll",
+        "primevideo"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-04",
+          "context": "alle Details für euch zusammen. Vier Monate zum halben Preis Bis zum 4. Januar 2027 gibt es das »Fan«-Abonnement von Crunchyroll bei Prime"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "publishedAt": "2026-12-16",
+      "category": "streaming",
+      "platforms": [
+        "rtlplus"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "articleUrl": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "publishedAt": "2026-12-16",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-19",
+          "context": "der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 […] Der Beitrag Zweite »Demon Slave«-Staffel auf Blu-r"
+        },
+        {
+          "month": "2027-03",
+          "context": "auch bei Amazon vorbestellt werden. Wir fassen zusammen. Disc-Release ab März 2027 Das erste Volume mit den ersten sechs Episoden in der deu"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »The Greatest Magicmaster’s Retirement Plan« + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1086211/start-von-the-greatest-magicmasters-retirement-plan/",
+      "publishedAt": "2026-12-16",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "Magicmaster’s Retirement Plan« wurde heute verkündet, dass die Serie ab April 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+      "publishedAt": "2026-12-16",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
       "articleUrl": "https://www.anime2you.de/news/1085216/akiba-pass-shop-haikyu-rabattaktion/",
@@ -18,13 +185,9 @@
       "platforms": [
         "disc"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-15",
-          "context": "lreiche Angebote rund um das »Haikyu!!«-Franchise – allerdings nur am 15. Dezember 2026 bis 23:59 Uhr. Wir fassen zusammen. 33 Produkte zu S"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -58,16 +221,16 @@
       ],
       "dates": [
         {
-          "iso": "2027-01-22",
-          "context": "27 Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären H"
+          "iso": "2027-02-19",
+          "context": "27 Das erste Blu-ray-Volume mit den ersten fünf Episoden erscheint am 19. Februar 2027 im polyband-Shop und am 26. Februar 2027 im regulären"
         },
         {
-          "iso": "2027-01-29",
-          "context": "en fünf Episoden erscheint am 22. Januar 2027 im polyband-Shop und am 29. Januar 2027 im regulären Handel. Die limitierte Erstauflage beinha"
+          "iso": "2027-02-26",
+          "context": "n fünf Episoden erscheint am 19. Februar 2027 im polyband-Shop und am 26. Februar 2027 im regulären Handel. Die limitierte Erstauflage beinh"
         },
         {
-          "month": "2027-01",
-          "context": "ädchen im Spiel des Todes« bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume mit den ersten fünf Episoden e"
+          "month": "2027-02",
+          "context": "ädchen im Spiel des Todes« bekannt. Wir fassen zusammen. Disc-Release ab Februar 2027 Das erste Blu-ray-Volume mit den ersten fünf Episoden"
         }
       ],
       "dub": "unklar",
@@ -90,7 +253,362 @@
           "satz": "l allerdings echte Mitstreiterinnen, darunter die talentierte Schwertkämpferin Norl. »Huo Wang« Start: Bereits gestartet Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen samstags um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
         }
       ],
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "ARCANADEA",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Are You a Jirai Girl, Chihara-san?",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Because I, the True Saint, was Banished, that Country is Done For!",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "BLESS",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-08"
+        },
+        {
+          "titel": "Dengeki Daisy",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Gacha Girl Corps",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Huo Wang",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Inherit the Winds",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Isshiki-san Wants to Know Love",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Lord of Mysteries",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "MARRIAGETOXIN",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-05"
+        },
+        {
+          "titel": "Mashle: Magic and Muscles",
+          "zusatz": "Staffel 3",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Medaka Kuroiwa is Impervious to My Charms",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-05"
+        },
+        {
+          "titel": "Mercedes and the Waning Moon",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Multi-mind Mayhem",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-06"
+        },
+        {
+          "titel": "My Sword Saint Master Is Too Cute to Live With!",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-03"
+        },
+        {
+          "titel": "Now That We Draw",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-08"
+        },
+        {
+          "titel": "One Punch Man",
+          "zusatz": "Staffel 3, Part 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-07"
+        },
+        {
+          "titel": "Red Riding Hood: A Detective Story",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-11"
+        },
+        {
+          "titel": "Reincarnation in the Game World Dan-Katsu",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Sekiro: No Defeat",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": []
+        },
+        {
+          "titel": "Shangri-La Frontier",
+          "zusatz": "Staffel 3",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Shin Oishinbo",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-13"
+        },
+        {
+          "titel": "Spirit Circle",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2026-12-27"
+        },
+        {
+          "titel": "SSS-Class Revival Hunter",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-06"
+        },
+        {
+          "titel": "Star Gate",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2026-12-30"
+        },
+        {
+          "titel": "Tales of Matsurika: The Girl Who Never Forgets",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-05"
+        },
+        {
+          "titel": "The Cat and the Dragon",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-02"
+        },
+        {
+          "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-03"
+        },
+        {
+          "titel": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-01"
+        },
+        {
+          "titel": "The Fledgling Demon Lord’s Starter Shop",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "The Guy She Was Interested In Wasn’t a Guy at All",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-08"
+        },
+        {
+          "titel": "The Kept Man of the Princess Knight",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-03"
+        },
+        {
+          "titel": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2026-12-30"
+        },
+        {
+          "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-13"
+        },
+        {
+          "titel": "Though I Am an Inept Villainess",
+          "zusatz": "2nd Cour",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "Crunchyroll",
+            "Prime Video"
+          ],
+          "datum": "2027-01-10"
+        },
+        {
+          "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-04"
+        },
+        {
+          "titel": "Wound & Bandage",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [],
+          "datum": "2027-01-09"
+        }
+      ],
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -741,16 +1259,16 @@
       ],
       "dates": [
         {
-          "iso": "2027-01-22",
-          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulär"
+          "iso": "2027-02-19",
+          "context": "pisoden auf Deutsch und Japanisch enthält, ist voraussichtlich ab dem 19. Februar 2027 im polyband-Shop und ab dem 26. Februar 2027 im regul"
         },
         {
-          "iso": "2027-01-29",
-          "context": "st voraussichtlich ab dem 22. Januar 2027 im polyband-Shop und ab dem 29. Januar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blue"
+          "iso": "2027-02-26",
+          "context": "t voraussichtlich ab dem 19. Februar 2027 im polyband-Shop und ab dem 26. Februar 2027 im regulären […] Der Beitrag Action-Anime »Kill Blu"
         },
         {
-          "month": "2027-01",
-          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Januar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episoden"
+          "month": "2027-02",
+          "context": "ll Blue« (jap.: »Kill Ao«) bekannt. Wir fassen zusammen. Disc-Release ab Februar 2027 Das erste Blu-ray-Volume, das die ersten sechs Episode"
         }
       ],
       "dub": "ja",
@@ -874,7 +1392,7 @@
           "datum": "2026-12-27"
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren",
@@ -1251,7 +1769,7 @@
           "stream": []
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
@@ -1866,7 +2384,7 @@
       "dub": "unklar",
       "alreadyCurated": false,
       "sammel": [],
-      "sammelGelesen": "2026-12-15"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "RTL+ entfernt drei Anime-Serien aus seinem Programm",
@@ -2156,13 +2674,9 @@
       "platforms": [
         "rtlplus"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-15",
-          "context": "Heidi« (1974) und »Wickie und die starken Männer« (1974-1976), die am 15. Dezember 2026 mit deutscher Synchronisation erscheinen. Die […]"
-        }
-      ],
+      "dates": [],
       "dub": "ja",
+      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -2620,7 +3134,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "ProSieben MAXX zeigt 13 Anime-Filme zu Weihnachten 2026",
@@ -2711,7 +3225,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-13"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
@@ -3056,19 +3570,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Episodenanzahl des Action-Anime »Tank Chair« steht fest",
-      "articleUrl": "https://www.anime2you.de/news/1074274/tank-chair-episodenanzahl/",
-      "publishedAt": "2026-11-21",
-      "category": "allgemein",
-      "platforms": [
-        "primevideo"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -4877,27 +5378,6 @@
       "sammelGelesen": "2026-11-30"
     },
     {
-      "articleTitle": "AniMoon-Angebot: RomCom-Serie »Toradora!« zum Sonderpreis",
-      "articleUrl": "https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/",
-      "publishedAt": "2026-11-01",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-11-30",
-          "context": "erpreis auf Blu-ray. Wir fassen zusammen. Nur in diesem Monat Bis zum 30. November 2026 verkauft der Publisher die »Toradora! Gold Edition«"
-        },
-        {
-          "month": "2026-11",
-          "context": "Sonderpreis AniMoon Publishing hat ein neues Monatsangebot gestartet: Im November 2026 gibt es »Toradora!« zum Sonderpreis auf Blu-ray. Wir"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Prime Video ergänzt Neuzugang und verlängert Serienlizenz",
       "articleUrl": "https://www.anime2you.de/news/1066653/prime-video-goblin-slayer-ii-und-mehr/",
       "publishedAt": "2026-11-01",
@@ -5075,19 +5555,6 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Drei weitere Anime-Serien ab sofort auf Deutsch bei Crunchyroll",
-      "articleUrl": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/",
-      "publishedAt": "2026-10-31",
-      "category": "streaming",
-      "platforms": [
-        "crunchyroll"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -9552,27 +10019,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Limitierte Steelcase-Edition von »DAN DA DAN« zum Sonderpreis",
-      "articleUrl": "https://www.anime2you.de/news/1045863/animoon-monatsangebot-dan-da-dan/",
-      "publishedAt": "2026-09-01",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-09-30",
-          "context": "»DAN DA DAN« zum Sonderpreis auf Blu-ray. Nur in diesem Monat Bis zum 30. September 2026 verkauft AniMoon Publishing die erste Staffel von »"
-        },
-        {
-          "month": "2026-09",
-          "context": "Sonderpreis AniMoon Publishing hat ein neues Monatsangebot gestartet: Im September 2026 gibt es die erste Staffel von »DAN DA DAN« zum Sonde"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Erste »A Wild Last Boss Appeared!«-Staffel erscheint auf Blu-ray",
       "articleUrl": "https://www.anime2you.de/news/1044401/a-wild-last-boss-appeared-staffel-1-blu-ray-release/",
       "publishedAt": "2026-09-01",
@@ -10757,27 +11203,6 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Erste »DAN DA DAN«-Staffel erscheint als Blu-ray-Komplettbox",
-      "articleUrl": "https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/",
-      "publishedAt": "2026-08-09",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-10-30",
-          "context": "x der ersten »DAN DA DAN«-Staffel erscheint nach aktueller Planung am 30. Oktober 2026 als DVD und Blu-ray. Diese enthält alle drei Volumes"
-        },
-        {
-          "month": "2026-10",
-          "context": "ttbox in den Handel. Ein erstes Produktbild findet ihr unten. Release im Oktober 2026 Die Komplettbox der ersten »DAN DA DAN«-Staffel ersche"
-        }
-      ],
-      "dub": "unklar",
       "alreadyCurated": false
     },
     {

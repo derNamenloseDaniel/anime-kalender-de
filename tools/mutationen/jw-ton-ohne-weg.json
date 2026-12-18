@@ -1,0 +1,331 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:26 Termin-Menge nach id statt titleId",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "releases.map((r) => r.titleId)",
+        "ersetze": "releases.map((r) => r.id)",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:27 Weg-Bedingung streams entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "!t.streams.length && !t.watchLinks",
+        "ersetze": "!t.watchLinks",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:27 Weg-Bedingung watchLinks entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "!t.watchLinks?.length && !mitRelease",
+        "ersetze": "!mitRelease",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:27 Termin-Bedingung entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "!mitRelease.has(t.id) && !t.angebotSeit",
+        "ersetze": "!t.angebotSeit",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:27 angebotSeit-Bedingung entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": " && !t.angebotSeit)",
+        "ersetze": ")",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:27 streams-Bedingung verneint",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "(t) => !t.streams.length",
+        "ersetze": "(t) => t.streams.length",
+        "zeile": 27
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:29 Schleife über alle Titel statt Kandidaten",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "for (const t of kandidaten)",
+        "ersetze": "for (const t of titles)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:30 Ton de -> ja",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "includes('de')",
+        "ersetze": "includes('ja')",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:30 audio?. -> audio. (Angebot ohne Ton wirft)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "a.audio?.includes",
+        "ersetze": "a.audio.includes",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:30 Tonfilter entfernt (jedes Angebot zählt)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": ".filter((a) => a.audio?.includes('de'))",
+        "ersetze": "",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:31 Schwelle de.length > 1",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "if (de.length) treffer",
+        "ersetze": "if (de.length > 1) treffer",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:31 Anbieter nicht entdoppelt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "[...new Set(de.map((a) => a.anbieter))]",
+        "ersetze": "de.map((a) => a.anbieter)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:31 Name ohne titleDe",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "name: t.titleDe ?? t.titleRomaji ?? t.titleEn ?? String(t.id)",
+        "ersetze": "name: t.titleRomaji ?? t.titleEn ?? String(t.id)",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:33 Nenner alle Titel statt Kandidaten",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "geprueft: kandidaten.length",
+        "ersetze": "geprueft: titles.length",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:45 neu: Bekannte statt Unbekannte",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "!bekannt.has(String(t.id))), vomDetektiv",
+        "ersetze": "bekannt.has(String(t.id))), vomDetektiv",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "jw-ton-ohne-weg.ts:45 vomDetektiv zählt Unbekannte",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "vomDetektiv: treffer.filter((t) => bekannt.has(String(t.id)))",
+        "ersetze": "vomDetektiv: treffer.filter((t) => !bekannt.has(String(t.id)))",
+        "zeile": 45
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:18 Leerwache: || -> &&",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "!titles.length || !Object.keys(justwatch).length",
+        "ersetze": "!titles.length && !Object.keys(justwatch).length",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:18 Leerwache: Titel nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "!titles.length ||",
+        "ersetze": "false ||",
+        "zeile": 18
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:24 Blindwache entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "if (!geprueft) {",
+        "ersetze": "if (false) {",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:29 Bekannt-Block der falschen Regel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "['DD-08']",
+        "ersetze": "['DD-07']",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:34 Titelmarke entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "melde(t.id, 'jw-ton-ohne-weg',",
+        "ersetze": "void (t.id, 'jw-ton-ohne-weg',",
+        "zeile": 34
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:36 Exit 1 bei neuem Fund entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "if (urteil.neu.length) {",
+        "ersetze": "if (false) {",
+        "zeile": 36
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-jw-ton-ohne-weg-bestand.ts:30 Bekannt-Liste nicht übergeben",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-jw-ton-ohne-weg-bestand.ts",
+        "suche": "new Set(Object.keys(detektiv))",
+        "ersetze": "new Set<string>()",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-jw-ton-ohne-weg-regel.ts"
+    ]
+  }
+]

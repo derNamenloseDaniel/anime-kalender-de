@@ -13,6 +13,7 @@ import { HOECHSTENS } from './news.ts'
 import { ausloeserZeile } from './ausloeser-zeilen.ts'
 import { alleTermineGekennzeichnet } from './pruefung.ts'
 import { urteilDarfBelegen } from './urteil-weg.ts'
+import { wegIstGesperrt, type BelegEntfernt } from './belege-entfernt.ts'
 import { hinweisGegenTermin } from './kalender-hinweis-termin.ts'
 
 export const REGELN = ['erschienenOhneTermin', 'schaetzungNachEnde', 'spracheOffenTrotzMeldung', 'ereignisOhneNews', 'terminOhneBeleg', 'primeOhneTitelseite', 'hinweisGegenTermin'] as const
@@ -34,6 +35,8 @@ export interface Bestand {
   urteile: Record<string, { urteil?: string; art?: string }>
   /** Prime-Kanal-Adressen ohne Beleg (`kanalAdressenOhneBeleg`): dort ist Amazons Sprachangabe kein Beleg. */
   kanal: ReadonlySet<string>
+  /** `data/belege-entfernt.yaml`: ein gesperrter Weg trägt kein Urteil (`streicheGesperrteBelege`); fehlt die Liste, sperrt nichts. */
+  gesperrt?: readonly BelegEntfernt[]
   heute: string
 }
 
@@ -120,6 +123,7 @@ export function spracheOffenTrotzMeldung(b: Bestand): Treffer[] {
       if (s.dub === true || (s.dubQuelle === 'justwatch' && s.dubStand)) continue
       if (!gemessen.has(`${t.id}|${s.platform}`)) continue
       if (!urteilDarfBelegen(t.id, s, b.kanal, gekennzeichnet)) continue
+      if (b.gesperrt && wegIstGesperrt(b.gesperrt, t.id, s)) continue
       treffer.push({ titleId: t.id, schluessel: `${t.id}|${s.platform}`, text: `${name(t, t.id)}: ${s.platform} „Sprache offen“, Erweiterung hat Deutsch gemessen` })
     }
   }
@@ -193,7 +197,7 @@ export function terminOhneBeleg(b: Bestand): Treffer[] {
 
 /**
  * 6. Ein Prime-Streaming-Termin verlinkt eine Amazon-Suche statt der Titelseite (Daniel, 18.10.2026: „keine Titelseite ist eine echte Lücke“).
- * Disc-Termine zählen nicht: ihre Produktsuche ist Absicht (`amazonSearchUrl` in `05-releases.ts`).
+ * Disc-Termine zählen nicht: ihr Kauflink ist eine Produktseite oder fehlt (`discKaufUrl` in `lib/disc-ean.ts`).
  */
 export function primeOhneTitelseite(b: Bestand): Treffer[] {
   const titel = new Map(b.titles.map((t) => [t.id, t]))

@@ -8,9 +8,9 @@ import assert from 'node:assert/strict'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { pathToFileURL, fileURLToPath } from 'node:url'
 
-const ORT = new URL('.', import.meta.url).pathname
+const ORT = fileURLToPath(new URL('.', import.meta.url))
 const wurzel = mkdtempSync(join(tmpdir(), 'hover-weitere-'))
 mkdirSync(join(wurzel, 'tools'))
 mkdirSync(join(wurzel, 'dist', 'data'), { recursive: true })

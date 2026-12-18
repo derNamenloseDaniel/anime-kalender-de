@@ -1,4 +1,4 @@
-const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
+const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', import.meta.url)) // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Prüft, dass das D1-Tageslimit (Worker antwortet 503 mit JSON, oder 1101 als HTML/Text) eine klare Zeile ergibt
 // statt eines JSON-Stacktraces, und dass `laeufe-aufraeumen.mjs --trocken` dabei mit Exit 0 endet. Kein Netz, kein Token.
 import assert from 'node:assert/strict'
@@ -54,7 +54,12 @@ const SL = ['--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', join(t
 // 13.12.2026: 38,9 s mit, 0,5 s ohne `gh`); ohne `gh` scheitern die Aufrufe sofort, die Fälle prüfen dasselbe.
 // ohneGh: PATH ohne Ordner mit gh (tools/test-umgebung.mjs). Grundumgebung nur der Node-Ordner wie zuvor (kein git, keine Proxy-Variablen): mit der vollen Umgebung (Proxy-,
 // Git-Variablen) lief der Test doppelt so lange (gemessen 13.12.2026: 21,5 s statt 10,6 s).
-const ohneGhKarg = (extra) => ohneGh(extra, { umgebung: {}, pfad: dirname(process.execPath) })
+// Bekannte Warnungen: ohne eigene Vorgabe eine leere Liste, nie tools/bekannte-warnungen.json (ein dort ablaufender Eintrag
+// färbte den Test rot, 17.12.2026: Eintrag bis 16.12. und echte Uhr). Fälle mit Einträgen setzen BEKANNTE_WARNUNGEN_DATEI selbst.
+const LEERE_BEKANNTE = join(tmpdir(), `ak-test-bekannte-leer-${process.pid}.json`)
+writeFileSync(LEERE_BEKANNTE, '[]')
+process.on('exit', () => rmSync(LEERE_BEKANNTE, { force: true }))
+const ohneGhKarg = (extra) => ohneGh({ BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE, ...extra }, { umgebung: {}, pfad: dirname(process.execPath) })
 const lauf = (...args) =>
   spawnSync(process.execPath, ['--import', vorlauf, werkzeug, ...SL, ...args], {
     encoding: 'utf8',
@@ -297,6 +302,14 @@ assert.match(abgelaufen.stdout, /^abgelaufen: Bestand — zusammenführen und ba
 assert.match(abgelaufen.stdout, /^WARNUNG im Verlauf: /m)
 assert.equal(posts(abgelaufen), 0)
 assert.equal(posts(bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-14T00:00:00Z' })), 0, 'nach bis: kein POST')
+// Vorwarnung (N-438) im ganzen Werkzeug: am bis-Tag selbst (Ablauf in 12 h) eigene ⚠ WARNUNG-Zeile, die Warnung wird weiter abgenommen.
+const BALD_ZEILE = /^⚠ WARNUNG bekannte Warnung läuft bald ab: Bestand — zusammenführen und bauen „Mängel Stillstand:\.\*— gestiegen: termin-fehlt-laufend\$“ \(bis 2026-12-13\) – verlängern oder entfernen$/m
+const bald = bekanntLauf(BEKANNT_STILLSTAND, [], { jetzt: '2026-12-13T12:00:00Z' })
+assert.equal(bald.status, 0, bald.stderr)
+assert.match(bald.stdout, BALD_ZEILE)
+assert.equal(posts(bald), 1, 'Vorwarnung: weiter genau ein POST')
+assert.doesNotMatch(bald.stdout, /^ALARM.*läuft bald ab/m, 'Vorwarnung ist kein ALARM')
+assert.doesNotMatch(passend.stdout, /läuft bald ab/, '26.11.: keine Vorwarnung (Ablauf in 18 Tagen)')
 console.log('laeufe-abruf bekannte Warnungen: ok')
 
 // Gleichstand beim Abnehmen roter App-Läufe (N-328, Befund N-325): ein grüner Lauf zählt nur, wenn er STRIKT nach der Meldung

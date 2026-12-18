@@ -26,6 +26,7 @@ const zweite = mkdtempSync(join(tmpdir(), 'lib-direkt-y2-'))
 process.env.AK_ROOT = wurzel
 // Erst nach dem Setzen von AK_ROOT laden: `util.ts` liest die Wurzel beim Laden.
 const { ansichtKopf, ansichtSeiteMaengel } = await import('./lib/ansicht-seiten.ts')
+const { ansichtKarte, ansichtKennung } = await import('./lib/og-ansicht.ts')
 const { mitNachtraeglichemZuAk } = await import('./lib/bestand-pendel.ts')
 const { ladeByIdMitEingefrorenen } = await import('./lib/by-id-eingefroren.ts')
 const { ladePlakatVon } = await import('./lib/cover-von-hand.ts')
@@ -48,8 +49,10 @@ const leereDaten = (): void => {
 }
 
 // ---------- ansicht-seiten: ansichtKopf ----------
+const HEUTE = '2026-12-16'
+const KENNUNG = ansichtKennung(ansichtKarte('verpasst', HEUTE))
 function pruefeAnsichtKopf(): void {
-  const kopf = ansichtKopf('verpasst', 'https://x.test/', 'k7')
+  const kopf = ansichtKopf('verpasst', 'https://x.test/', HEUTE)
   const soll = [
     '    <title>Verpasst? – Anime-Kalender DE</title>',
     '    <meta name="description" content="Neue Folgen deiner Favoriten, die du noch nicht gesehen hast." />',
@@ -61,25 +64,21 @@ function pruefeAnsichtKopf(): void {
     '    <meta property="og:url" content="https://x.test/verpasst/" />',
     '    <meta property="og:title" content="Verpasst? – Anime-Kalender DE" />',
     '    <meta property="og:description" content="Neue Folgen deiner Favoriten, die du noch nicht gesehen hast." />',
-    '    <meta property="og:image" content="https://x.test/og/default.jpg?v=k7" />',
+    '    <meta property="og:image" content="https://x.test/og/ansicht-verpasst.jpg?v=' + KENNUNG + '" />',
     '    <meta property="og:image:type" content="image/jpeg" />',
     '    <meta property="og:image:width" content="1200" />',
     '    <meta property="og:image:height" content="630" />',
-    '    <meta property="og:image:alt" content="anime·kalender – Alle Anbieter. Auf Deutsch." />',
+    '    <meta property="og:image:alt" content="anime·kalender – Verpasst?: Neue Folgen deiner Favoriten, die du noch nicht gesehen hast." />',
     '    <meta name="twitter:card" content="summary_large_image" />',
     '    <meta name="twitter:title" content="Verpasst? – Anime-Kalender DE" />',
     '    <meta name="twitter:description" content="Neue Folgen deiner Favoriten, die du noch nicht gesehen hast." />',
-    '    <meta name="twitter:image" content="https://x.test/og/default.jpg?v=k7" />',
-    '    <script>',
-    '      if (!location.hash) location.hash = "#/verpasst";',
-    '    </script>',
+    '    <meta name="twitter:image" content="https://x.test/og/ansicht-verpasst.jpg?v=' + KENNUNG + '" />',
   ].join('\n')
   gleich('ansichtKopf: der ganze Kopf Zeile für Zeile', kopf, soll)
-  // Die Bildadresse trägt die Kennung und wird maskiert (& im Attribut), die Seite folgt der Site.
-  const anders = ansichtKopf('verpasst', 'https://y.test/sub/', 'a&b')
-  pruefe('ansichtKopf: Kennung mit & wird maskiert', anders.includes('content="https://y.test/sub/og/default.jpg?v=a&amp;b"'), anders)
+  // Die Bildadresse trägt die Kennung des Reiters, die Seite folgt der Site.
+  const anders = ansichtKopf('verpasst', 'https://y.test/sub/', HEUTE)
+  pruefe('ansichtKopf: Bildadresse folgt der Site und trägt die Kennung', anders.includes('content="https://y.test/sub/og/ansicht-verpasst.jpg?v=' + KENNUNG + '"'), anders)
   pruefe('ansichtKopf: kanonische Adresse folgt der Site', anders.includes('<link rel="canonical" href="https://y.test/sub/verpasst/" />'), anders)
-  pruefe('ansichtKopf: Kennung steht nicht unmaskiert im Kopf', !anders.includes('v=a&b'), anders)
 }
 
 // ---------- ansicht-seiten: ansichtSeiteMaengel ----------
@@ -90,18 +89,17 @@ const GUTE_SEITE = [
   '<meta property="og:url" content="https://x.test/verpasst/" />',
   '<meta property="og:title" content="Verpasst?" />',
   '<meta property="og:description" content="Neue Folgen" />',
-  '<meta property="og:image" content="https://x.test/og/default.jpg?v=k7" />',
+  '<meta property="og:image" content="https://x.test/og/ansicht-verpasst.jpg?v=k7" />',
   '<meta property="og:image:width" content="1200" />',
   '<meta property="og:image:height" content="630" />',
   '<meta name="twitter:card" content="summary_large_image" />',
-  '<script>if (!location.hash) location.hash = "#/verpasst";</script>',
   '</head></html>',
 ].join('\n')
 
 function pruefeSeiteMaengel(): void {
   const dist = join(zweite, 'dist')
   const seite = join(dist, 'verpasst', 'index.html')
-  schreibe(join(dist, 'og', 'default.jpg'), 'bild')
+  schreibe(join(dist, 'og', 'ansicht-verpasst.jpg'), 'bild')
   schreibe(join(dist, 'og', 'tag-2026-12-08.jpg'), 'tagesbild')
   const mit = (alt: string, neu: string): string[] => {
     pruefe(`Fixture trägt "${alt}"`, GUTE_SEITE.includes(alt), alt)
@@ -138,18 +136,18 @@ function pruefeSeiteMaengel(): void {
   )
   gleich(
     'Maengel: Bilddatei fehlt im dist',
-    mit('og/default.jpg?v=k7', 'og/fehlt.jpg?v=k7'),
-    ['/verpasst/ ohne og:image-Datei (https://x.test/og/fehlt.jpg?v=k7)'],
+    mit('og/ansicht-verpasst.jpg?v=k7', 'og/fehlt.jpg?v=k7'),
+    ['/verpasst/ ohne og:image-Datei (https://x.test/og/fehlt.jpg?v=k7), eigenes og:image (og/ansicht-<Reiter>.jpg)'],
   )
   gleich(
     'Maengel: Bild auf fremdem Host zählt nicht als Datei im dist',
-    mit('https://x.test/og/default.jpg?v=k7', 'https://y.test/og/default.jpg?v=k7'),
-    ['/verpasst/ ohne og:image-Datei (https://y.test/og/default.jpg?v=k7)'],
+    mit('https://x.test/og/ansicht-verpasst.jpg?v=k7', 'https://y.test/og/ansicht-verpasst.jpg?v=k7'),
+    ['/verpasst/ ohne og:image-Datei (https://y.test/og/ansicht-verpasst.jpg?v=k7)'],
   )
   gleich(
     'Maengel: Tagesbild als Vorschau (Datei vorhanden, trotzdem Mangel)',
-    mit('og/default.jpg?v=k7', 'og/tag-2026-12-08.jpg?v=k7'),
-    ['/verpasst/ ohne og:image ist das Tagesbild'],
+    mit('og/ansicht-verpasst.jpg?v=k7', 'og/tag-2026-12-08.jpg?v=k7'),
+    ['/verpasst/ ohne og:image ist das Tagesbild, eigenes og:image (og/ansicht-<Reiter>.jpg)'],
   )
   gleich(
     'Maengel: Breite falsch, Höhe richtig',
@@ -162,9 +160,14 @@ function pruefeSeiteMaengel(): void {
     ['/verpasst/ ohne Bildmaße 1200×630'],
   )
   gleich(
-    'Maengel: Weiterleitung auf den Hash fehlt',
-    mit('<script>if (!location.hash) location.hash = "#/verpasst";</script>', ''),
-    ['/verpasst/ ohne Weiterleitung auf #/verpasst'],
+    'Maengel: ein Hash-Skript doppelt den Reiter in die Adresse',
+    mit('</head></html>', '<script>if (!location.hash) location.hash = "#/verpasst";</script></head></html>'),
+    ['/verpasst/ setzt einen Hash (der Pfad nennt den Reiter schon)'],
+  )
+  gleich(
+    'Maengel: auch andere Schreibweise des Hash-Skripts (Leerzeichen, window.)',
+    mit('</head></html>', '<script>window.location.hash  = "#/woche"</script></head></html>'),
+    ['/verpasst/ setzt einen Hash (der Pfad nennt den Reiter schon)'],
   )
   schreibe(seite, GUTE_SEITE.replace('<link rel="canonical" href="https://x.test/verpasst/" />', '').replace('content="summary_large_image"', 'content="summary"'))
   gleich('Maengel: mehrere Mängel in einer Zeile, in der Reihenfolge der Prüfung', ansichtSeiteMaengel(dist, SITE, 'verpasst'), ['/verpasst/ ohne canonical, twitter:card'])

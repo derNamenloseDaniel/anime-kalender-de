@@ -1,13 +1,13 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-15. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-18. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
 sind acht. Und ein fehlendes `de` belegt nichts: Netflix meldet dort gar keine
 Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
-33 offene Verweise, zu denen JustWatch eine Tonspur nennt.
+32 offene Verweise, zu denen JustWatch eine Tonspur nennt.
 
 | Titel | Anbieter | JustWatch sagt | Tonspuren | Quelle |
 |---|---|---|---|---|
@@ -18,15 +18,14 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [Rosario + Vampire Capu2](https://anime-kalender.de/#/datenbank?t=4214) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja` | [JustWatch](https://www.justwatch.com/de/Serie/Rosario-Vampire) |
 | [K-On!](https://anime-kalender.de/#/datenbank?t=5680) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/K-On) |
 | [K-On!!](https://anime-kalender.de/#/datenbank?t=7791) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/K-On) |
-| [K-On! The Movie](https://anime-kalender.de/#/datenbank?t=9617) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Film/K-ON-The-Movie) |
-| [Steins;Gate 0](https://anime-kalender.de/#/datenbank?t=21127) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Steins-Gate-0) |
 | [Konosuba: God’s Blessing on This Wonderful World!](https://anime-kalender.de/#/datenbank?t=21202) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
 | [KonoSuba: God’s Blessing on This Wonderful World! 2](https://anime-kalender.de/#/datenbank?t=21699) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
-| [Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Arrow of the Orion](https://anime-kalender.de/#/datenbank?t=101166) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Film/Is-It-Wrong-to-Try-to-Pick-Up-Girls-in-a-Dungeon-Arrow-of-the-Orion) |
-| [Karakai Jozu no Takagi-san: Staffel 2](https://anime-kalender.de/#/datenbank?t=107068) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, ja, ru` | [JustWatch](https://www.justwatch.com/de/Serie/karakaiShang-Shou-noGao-Mu-san) |
 | [Beauty Water](https://anime-kalender.de/#/datenbank?t=119978) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
 | [Tokyo Revengers: Christmas Showdown](https://anime-kalender.de/#/datenbank?t=142853) | crunchyroll | 🇩🇪 **Deutsch dabei** | `ar, de, en, es, fr, id, it, ja, pt, ru, th` | [JustWatch](https://www.justwatch.com/de/Serie/Tokyo-Revengers) |
+| [The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Staffel 2](https://anime-kalender.de/#/datenbank?t=169579) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, ja, pt, ru, th` | [JustWatch](https://www.justwatch.com/de/Serie/The-Worlds-Finest-Assassin-Gets-Reincarnated-in-Another-World-as-an-Aristocrat) |
 | [Dan Da Dan: Staffel 2](https://anime-kalender.de/#/datenbank?t=185660) | primevideo | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dan-da-dan) |
+| [Shangri-La Frontier Staffel 3](https://anime-kalender.de/#/datenbank?t=189323) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, hi, it, ja, pt, ta, te` | [JustWatch](https://www.justwatch.com/de/Serie/shangri-la-frontier) |
+| [Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta 2nd Season](https://anime-kalender.de/#/datenbank?t=209980) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, hi, id, it, ja, pt, th` | [JustWatch](https://www.justwatch.com/de/Serie/i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-world-too) |
 | [Saint Seiya: Die Krieger des Zodiac](https://anime-kalender.de/#/datenbank?t=102427) | crunchyroll | kein Deutsch | `en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Saint-Seiya-Knights-of-the-Zodiac-2019) |
 | [Sonic X Season 2](https://anime-kalender.de/#/datenbank?t=129610) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sonic-X) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-204084) | crunchyroll | kein Deutsch | `en, fr, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dreamland-2026) |

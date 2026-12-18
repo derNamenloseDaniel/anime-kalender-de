@@ -1,0 +1,112 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Bleach_(Manga) (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 16.12.2026
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte der Seite.
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+==== Synchronisation ====
+Die deutsche Synchronisation der Episoden 1 bis 53 entstanden noch im Auftrag von Panini. Panini beauftragte 2008/2018 das Synchronsationsstudio ''G&G Studios'' in [[Kaarst]].<ref name="dt_synchrokartei:1">{{Synchronkartei |Typ=serie |ID=14033 |Linktext=Bleach (2004–2012) – 1. Synchro: G&G Tonstudios (2008/2018) |Abruf=2025-07-1}}</ref> [[Richard Westerhaus]] führte die Dialogregie. Christian Schneider schrieb das Dialogbuch für die Episoden 1 bis 53, während Richard Westerhaus ab Episode 54 sowohl für die Dialogregie als auch für das Dialogbuch verantwortlich war.
+
+Von Episode 54 bis 205 entstand die deutsche Synchronisation im Auftrag von Kazé Deutschland.<ref name="kaze_synchro:1">{{Internetquelle |url=http://www.kaze-online.de/news/artikel/synchro-bankai-fuer-die-3-bleach-box/ |titel=Kazé Online – Synchro-Bankai für die 3. Bleach-Box |titelerg=Kazé Deutschland |werk=kaze-online.de |hrsg=VIZ Media Switzerland SA |datum=2017-01-22 |offline=1 |archiv-url=https://web.archive.org/web/20170912191406/http://www.kaze-online.de/news/artikel/synchro-bankai-fuer-die-3-bleach-box/ |archiv-datum=2017-09-12 |abruf=2025-07-01 |kommentar=Kaze}}</ref> Kazé konnte für die Synchronisation fast alle alten Sprecher des alten Castes gewinnen.<ref name="kaze_synchro:2">{{Internetquelle |url=http://www.kaze-online.de/news/artihrokel/alles-beim-alten-bei-ichigo-co/ |titel=Kazé Online – Alles beim Alten bei Ichigo & Co! |titelerg=Kazé Deutschland |werk=kaze-online.de |hrsg=VIZ Media Switzerland SA |datum=2017-07-23 |offline=1 |abruf=2025-07-01 |kommentar=Ursprungslink unauffindbar im [[Internet Archive]], [[archive.today]]}}</ref><ref name="anime_nachrichten:1">{{Internetquelle |autor=Steffen |url=https://www.animenachrichten.de/news/33058/bleach-informationen-zur-synchro-der-neuen-deutschen-episoden |titel=Bleach: Informationen zur Synchro der neuen deutschen Episoden |titelerg=Nachrichten – AnimeDVD / Blu-ray |werk=animenachrichten.de |datum=2017-07-23 |abruf=2025-07-01}}</ref><ref name="anime_nachrichten:2">{{Internetquelle |autor=nyavi |url=https://www.animenachrichten.de/news/35182/review-bleach-box-1 |titel=Review: Bleach Box 1 – Ton und Synchronisation |titelerg=Reviews – Filme / Serien Reviews |werk=animenachrichten.de |datum=2017-09-26 |abruf=2025-07-01}}</ref>
+
+Eine neue Synchronisation im Auftrag von [[Viz Media]] entstand 2023/2024, wobei alle Episoden komplett neu gesprochen wurden.<ref name="anime2you:1">{{Internetquelle |autor=Sarah Dumann |url=https://www.anime2you.de/news/881958/disney-plus-drei-anime-auf-deutsch/ |titel=Drei Anime-Serien ab sofort auf Deutsch bei Disney+ |titelerg=»Bleach« – Episode 1 |werk=anime2you.de |hrsg=Anime2You GmbH |datum=2025-03-17 |abruf=2025-07-01 |kommentar=Hinweis: Auftraggeber der Neusynchronisation der Animeserie Bleach ist weiterhin [[Viz Media]] und nicht der [[Disney+]]}}</ref><ref name="anime2you:2">{{Internetquelle |autor=Sarah Dumann |url=https://www.anime2you.de/news/907124/disney-plus-zwei-neue-dub-upgrades/ |titel=Disney+ nimmt zwei Synchro-Upgrades in sein Programm auf |titelerg=»Bleach« – Episode 206 bis 366 |werk=anime2you.de |hrsg=Anime2You GmbH |datum=2025-06-13 |abruf=2025-07-01 |kommentar=Hinweis: Auftraggeber der Neusynchronisation der Animeserie Bleach ist weiterhin [[Viz Media]] und nicht der [[Disney+]]}}</ref><ref name="dt_synchrokartei:2">{{Synchronkartei |Typ=serie |ID=58480 |Linktext=Bleach (2004–2012) – 2. Synchro: Iyuno-SDI (2023/2024) |Abruf=2025-07-01}}</ref> Hierbei wurden, bis auf wenige Ausnahmen, alle alten Sprecher ersetzt.<ref name="dt_synchrokartei:2" />
+
+Die neue Synchronfassung der Serie wurde beim [[Iyuno Germany|Iyuno-SDI Group Germany GmbH]] in Auftrag gegeben und im [[München]]er [[Tonstudio|Aufnahmestudio]] des Unternehmens aufgenommen. Die Dialogregie übernahmen [[Jakob Balogh]], [[Oliver Mink]] und [[Felix Mayer (Synchronsprecher)|Felix Mayer]]. Die Dialogbücher schrieben [[Peter Lehn]], [[Tanja Paidar]], [[Katharina von Daake]] und [[Dirk Meyer (Synchronsprecher)|Dirk Meyer]].<ref name="dt_synchrokartei:2" />
+
+{| class="wikitable zebra sortable"
+! Rolle
+! Japanischer Sprecher ([[Seiyū]])
+! Deutscher Sprecher (1. Synchro, 2008/2018)<ref name="dt_synchrokartei:1" />
+! Deutscher Sprecher (2. Synchro, 2023/2024)<ref name="dt_synchrokartei:2" /> 
+|-
+| Ichigo Kurosaki || [[Masakazu Morita]] || [[Konrad Bösherz]] || [[Felix Mayer (Synchronsprecher)|Felix Mayer]]
+|-
+| Rukia Kuchiki || [[Fumiko Orikasa]] || [[Antje von der Ahe]] || [[Leslie-Vanessa Lill]]
+|-
+| Orihime Inoue || [[Yuki Matsuoka]] || [[Ilona Brokowski|Ilona Otto]] || [[Friederike Sipp]]
+|-
+| Isshin Kurosaki || [[Toshiyuki Morikawa]] || [[Hans Bayer (Schauspieler)|Hans Bayer]] || [[Hans Bayer (Schauspieler)|Hans Bayer]]
+|-
+| Yuzu Kurosaki || [[Ayumi Sena]] || [[Katja Liebing]] || [[Kerstin Julia Dietrich]]
+|-
+| Masaki Kurosaki || [[Sayaka Ohara]] || [[Tanja Schumann]] || [[Nomen nominandum|N. N.]]
+|-
+| Karin Kurosaki || [[Rie Kugimiya]] || [[Maximiliane Häcke]] <small>(Folge 1–50)</small><br />[[Tabea Hilbert]] <small>(Folge 54–55)</small><br />[[Mayke Dähn]] <small>(ab Folge 64)</small> || [[Melanie Olbert]]
+|-
+| Yasutora Sado || [[Hiroki Yasumoto]] || [[Björn Schalla]] || [[Stefan Günther]]
+|-
+| Uryū Ishida || [[Noriaki Sugiyama]] ||[[Markus Pfeiffer]] <small>(bis Folge 53)</small><br />[[Arne Stephan]] <small>(ab Folge 54)</small> || [[Philipp Moog]]
+|-
+| Renji Abarai || [[Kentarō Itō]] || [[David Nathan]] || [[David Nathan]] <small>(1. Stimme)</small><br />[[Manou Lubowski]] <small>(2. Stimme)</small>
+|-
+| Marechiyo Omaeda || [[Shoto Kashii]] || [[Thomas Balou Martin]] || [[Christoph Jablonka]]
+|-
+| Shigekuni Yamamoto-Genryusai || [[Maasaki Tsukada]] || [[Hans-Gerd Kilbinger]] || [[Gudo Hoegel]]
+|-
+| Mayuri Kurotsuchi || [[Ryusei Nakao]] || [[Dieter Maise]] || [[Ole Pfennig]]
+|-
+| Shunsui Kyoraku|| [[Akio Ootsuka]] || [[Bernd Vollbrecht]] || [[Jochen Paletschek]]
+|-
+| Kisuke Urahara || [[Shin'ichiro Miki]] || [[Kim Hasper]] || [[Julian Manuel]]
+|-
+| Ururu Tsumugiya || [[Noriko Shitaya]] || [[Kirstin Hesse]] || [[Lea Kalbhenn]]
+|-
+| Jinta Hanakari || [[Takako Honda]] || [[Patrick Mölleken]] || [[Kevin Iannotta]]
+|-
+| Nanao Ise || [[Hitomi Nabatame]] || [[Vanessa Wunsch]] || [[Alexandra Ludwig (Synchronsprecherin)|Alexandra Ludwig]]
+|-
+| Byakuya Kuchiki || [[Ryōtarō Okiayu]] || [[Lars Schmidtke]] || [[René Oltmanns]]
+|-
+| Kon || [[Mitsuaki Madono]] || [[David Turba]] || [[Jakob Balogh]]
+|-
+| Yoruichi Shihōin || [[Satsuki Yukino]] ||[[Susanne Dobrusskin]] <small>(bis Folge 53)</small><br />[[Julia von Tettenborn]] <small>(ab Folge 54)</small> || [[Pia Amofa-Antwi]]
+|-
+| Yoruichi Shihōin als Katze || [[Shirō Saitō]] || [[Olaf Reitz]] || [[Peter Lehn]]
+|-
+| Jūshirō Ukitake || [[Hideo Ishikawa]] || [[Andreas Meese]] <small>(1. Stimme, Episode 9)</small><br />[[Philipp Schepmann]] <small>(2. Stimme, ab 40)</small> || [[Peter Frerich]]
+|-
+| Gin Ichimaru || [[Kōji Yusa]] || [[Wanja Gerick]] <small>(Folge 20–63, ab 152)</small><br />[[Richard Westerhaus]] <small>(Folge 122–151)</small> || [[Robinson Reichel]]
+|-
+| Soifon || [[Tomoko Kawakami]] <small>(Folge 24–186)</small><br />[[Hōko Kuwashima]] <small>(ab Folge 206)</small> || [[Gabriele Wienand]] || [[Ilena Gwisdalla]]
+|-
+| Neliel Tu Oderschvank || [[Tomoko Kaneda]] || [[Moira May]] || [[Anna Ewelina]]
+|-
+| Pesche Guatiche || [[Takehito Koyasu]] || [[Daniel Berger (Schauspieler)|Daniel Berger]] || [[Marcantonio Moschettini]]
+|-
+| Dondoschakka Bilstein || [[Daisuke Gori]] || [[Sascha von Zembelly]] || [[Uwe Thomsen]]
+|-
+| Retsu Unohana || [[Aya Hisakawa]] || [[Brit Gülland]] || [[Katharina Friedl]]
+|-
+| Isane Kotetsu || [[Yukana]] || [[Katja Liebing]] <small>(Folge 45)</small><br />[[Daniela Bette-Koch]] <small>(ab Folge 54)</small> || [[Nomen nominandum|N. N.]]
+|-
+| Hiyori Sarugaki || [[Reiko Takagi]] || [[Taby Pilgrim]] || [[Zina Laus]]
+|-
+| Tōshirō Hitsugaya || [[Romi Park]] || [[Dennis Saemann]] || [[Benjamin Mereis]]
+|-
+| Rangiku Matsumoto || [[Kaya Matsutani]] || [[Ilya Welter]] || [[Anja Taborsky]]
+|-
+| Kenpachi Zaraki || [[Fumihiko Tachiki]] || [[Michael-Che Koch]] || [[Martin Schülke]]
+|-
+| Yachiru Kusajishi || [[Hisayo Mochizuki]] || [[Rieke Werner]] || [[Amira Leisner]]
+|-
+| Ikkaku Madarame || [[Nobuyuki Hiyama]] || [[René Dawn-Claude]] || [[Philipp Rafferty]]
+|-
+| Hanatarō Yamada || [[Kōki Miyata]] || [[Dirk Stollberg]] || [[Leonard Rosemann]]
+|-
+| Grimmjow Jaegerjaques || [[Jun'ichi Suwabe]] || [[Tim Knauer]] || [[Tim Knauer]]
+|-
+| Szayel Aporro Granz || [[Kosuke Toriumi]] || [[Matthias Kiel]] || [[Pirmin Sedlmeir]]
+|-
+| Nnoitra Jiruga || [[Nobutoshi Kanna]] || [[Ben Steinhoff]] || [[Nomen nominandum|N. N.]]
+|-
+| Ulquiorra Cifer || [[Daisuke Namikawa]] || [[Bastian Sierich]] || [[Bastian Sierich]]
+|-
+| Zommari Leroux || [[Taiten Kusunoki]] || [[Nomen nominandum|N. N.]] || [[Nomen nominandum|N. N.]]
+|-
+| Katen Kyokotsu || [[Ayumi Fujimura]] || [[Nomen nominandum|N. N.]] || [[Carolin Hartmann]]
+|-
+| Tenken || [[Masafumi Kimura]] || [[Nomen nominandum|N. N.]] || [[Niko Macoulis]]
+|-
+| Tensa Zangetsu || [[Shotaro Morikubo]] || [[Nomen nominandum|N. N.]] || [[Julian Bayer]]
+|-
+| Zangetsu || [[Takayuki Sugo]] || [[Patrick Feiter]] <small>(1. Stimme)</small><br />[[Tobias Brecklinghaus]] <small>(2. Stimme)</small> || [[Gerd Meyer (Synchronsprecher)|Gerd Meyer]]
+|-
+| Sōsuke Aizen || [[Sho Hayami]] || [[Andreas Meese]] || [[Xiduo Zhao]]
+|}

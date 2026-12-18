@@ -8,9 +8,12 @@ import { schreibeReleasesJson } from '../lib/release-ohne-notiz.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
 import { cartoonsAusReleases } from './cartoon-kern.ts'
 import { auslieferungsInvarianten } from './auslieferung-pruefen.ts'
+import { autoTerminOhneAdresseFehler } from './termin-adresse-waechter.ts'
+import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
 import { deutschNurAusSpracheTermin, releasesAusNurOriginalton } from '../lib/pruefung.ts'
 import { handJaSchluessel, ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { autoReleaseWidersprueche } from '../lib/auto-release-pruefung.ts'
+import { suchadressenFehler, termineOhneTitelseite } from '../lib/pillen-ziel-fehler.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { alsMeldung } from '../lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from '../lib/anime2you-bestand.ts'
@@ -53,8 +56,12 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
     `watchLinks` mit eigener Plattform und bleiben unberührt.
   */
   bruecheBeiWiderspruchAb(pruefeInvarianten(releases, events, titles))
-  bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases)], warnungen: [] })
+  bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases), ...autoTerminOhneAdresseFehler(releases, titles, ladeRtlKatalog())], warnungen: [] })
   bruecheBeiWiderspruchAb({ fehler: deutschNurAusSpracheTermin(releases, titles, handJaSchluessel(ladeHandbelege())), warnungen: [] })
+  /* Nirgends eine Suchadresse (Daniel, 17.12.2026); jeder Termin ohne Titelseite steht namentlich im Bericht. */
+  const ohneSeite = termineOhneTitelseite(releases, titles)
+  log(`[pillen] ${ohneSeite.length} Termine ohne Titelseite (Pille „Link folgt“)`)
+  bruecheBeiWiderspruchAb({ fehler: suchadressenFehler(releases, [...titles.values()]), warnungen: ohneSeite })
   schreibeReleasesJson(releases, `${OUT}/releases.json`, writeJson)
   writeJson(`${OUT}/events.json`, events)
 

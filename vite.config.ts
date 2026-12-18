@@ -10,6 +10,8 @@ import { iconKennungen } from './tools/icon-kennung.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { quellBaum } from './tools/quell-baum.ts'
+import { lesePatchnotesDateien } from './pipeline/lib/patchnotes.ts'
+import { patchKennung } from './shared/patchnotes.ts'
 
 // Basis-Pfad: die Seite liegt an der Wurzel ihrer Domain (anime-kalender.de); CI baut mit PAGES_BASE=/
 const base = process.env.PAGES_BASE ?? '/'
@@ -39,6 +41,9 @@ const buildId = datenKennung(fileURLToPath(new URL('./public/data', import.meta.
 
 /** Kennung des Codes: im CI die Commit-Kennung, lokal die Bauzeit. Sie steht im Bündel und in `version.json` (siehe `web/src/lib/aktualisierung.ts`). */
 const appVersion = (process.env.GITHUB_SHA ?? `lokal-${Date.now()}`).slice(0, 12)
+
+/** Kennungen aller Patch-Notes-Dateien dieses Stands: Der Dialog im alten Tab zeigt, was er nicht kennt, im Kasten „Neuladen für folgende Patches“ (Daniel, 16.12.2026). */
+const patchnotesKennungen = lesePatchnotesDateien(fileURLToPath(new URL('./data/patchnotes', import.meta.url))).map((d) => patchKennung(d.name))
 
 /**
  * Inhalts-Kennung je Datendatei bzw. Datenordner: nur geänderte Dateien bekommen eine neue Adresse (`web/src/lib/daten-adresse.ts`);
@@ -95,6 +100,7 @@ export default defineConfig({
     __BUILD_ID__: JSON.stringify(buildId),
     __DATEI_KENNUNGEN__: JSON.stringify(adressKennungen),
     __APP_VERSION__: JSON.stringify(appVersion),
+    __PATCHNOTES_KENNUNGEN__: JSON.stringify(patchnotesKennungen),
   },
   plugins: [react(), tailwindcss(), datenVorladen(), eigeneKennungen(uebersetzt), versionDatei(), iconKennungen(fileURLToPath(new URL('./public', import.meta.url)))],
   resolve: {

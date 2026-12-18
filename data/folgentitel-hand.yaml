@@ -155,6 +155,24 @@
 - {anilistId: 10014481, folge: 9, titel: "Reflekdoll", quelle: "TMDB Staffel 3 Folge 9; de.wikipedia Episodenliste Staffel 3 Nr. 9 „Reflekdoll“ (Abruf 26.11.2026)"}
 - {anilistId: 10014481, folge: 20, titel: "Gamer 2.0", quelle: "TMDB Staffel 3 Folge 20; de.wikipedia Episodenliste Staffel 3 Nr. 20 „Gamer 2.0“ (Abruf 26.11.2026)"}
 
+# Miraculous Staffel 2 (10013153): zehn Eigennamen, die TMDB deutsch wie englisch führt (Abruf 18.12.2026, `data/tmdb-folgen.json`). Unsere Zählung 1–25 lässt die Weihnachtsfolge (Titel 10012133) aus; fernsehserien.de und de.wikipedia führen sie als Nr. 2.01 bzw. 1, daher steht dort jede Nummer um eins höher.
+# Reihenfolge Staffel 2 gegen fernsehserien.de und de.wikipedia (Abruf 18.12.2026): 15 von 15 vorhandenen und diese 10 Titel stehen dort unter unserer Nummer + 1; Staffel 1 und 3 stimmen 26 von 26 mit fernsehserien.de überein.
+- {anilistId: 10013153, folge: 3, titel: "Prime Queen", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.04 „Prime Queen“; de.wikipedia Episodenliste Staffel 2 Nr. 4 „Prime Queen“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 3); TMDB Staffel 2 Folge 3 gleich"}
+- {anilistId: 10013153, folge: 4, titel: "Befana", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.05 „Befana“; de.wikipedia Episodenliste Staffel 2 Nr. 5 „Befana“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 4); TMDB Staffel 2 Folge 4 gleich"}
+- {anilistId: 10013153, folge: 5, titel: "Riposte", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.06 „Riposte“; de.wikipedia Episodenliste Staffel 2 Nr. 6 „Riposte“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 5); TMDB Staffel 2 Folge 5 gleich"}
+- {anilistId: 10013153, folge: 6, titel: "Robostus", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.07 „Robostus“; de.wikipedia Episodenliste Staffel 2 Nr. 7 „Robostus“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 6); TMDB Staffel 2 Folge 6 gleich"}
+- {anilistId: 10013153, folge: 11, titel: "Gorizilla", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.12 „Gorizilla“; de.wikipedia Episodenliste Staffel 2 Nr. 12 „Gorizilla“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 11); TMDB Staffel 2 Folge 11 gleich"}
+- {anilistId: 10013153, folge: 12, titel: "Captain Hardrock", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.13 „Captain Hardrock“; de.wikipedia Episodenliste Staffel 2 Nr. 13 „Captain Hardrock“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 12); TMDB Staffel 2 Folge 12 gleich"}
+- {anilistId: 10013153, folge: 16, titel: "Troublemaker", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.17 „Troublemaker“; de.wikipedia Episodenliste Staffel 2 Nr. 17 „Troublemaker“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 16); TMDB Staffel 2 Folge 16 gleich"}
+- {anilistId: 10013153, folge: 18, titel: "Sandboy", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.19 „Sandboy“; de.wikipedia Episodenliste Staffel 2 Nr. 19 „Sandboy“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 18); TMDB Staffel 2 Folge 18 gleich"}
+- {anilistId: 10013153, folge: 19, titel: "Reverser", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.20 „Reverser“; de.wikipedia Episodenliste Staffel 2 Nr. 20 „Reverser“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 19); TMDB Staffel 2 Folge 19 gleich"}
+- {anilistId: 10013153, folge: 20, titel: "Frozer", quelle: "fernsehserien.de Episodenführer Staffel 2 Nr. 2.21 „Frozer“; de.wikipedia Episodenliste Staffel 2 Nr. 21 „Frozer“ (beide Abruf 18.12.2026, ohne Weihnachtsfolge = unsere Nr. 20); TMDB Staffel 2 Folge 20 gleich"}
+
+# Miraculous Staffel 4 (10016892): Reihenfolge = TMDB Staffel 4 = fernsehserien.de (Abruf 18.12.2026: 24 von 24 Titeln auf derselben Nummer; Folge 1–4 auch de.wikipedia). de.wikipedia zählt Staffel 4 anders (Produktionsreihenfolge): dort stehen nur 6 von 26 Titeln unter derselben Nummer wie bei fernsehserien.de und TMDB, darum zählt Wikipedia für 5 bis 24 nicht als Beleg der Nummer.
+# Unsicher bleibt die Doppelfolge 25/26: TMDB „Risiko (Der letzte Angriff der Schattenmotte - Teil 1)“ / „Zurückschlagen (… Teil 2)“, fernsehserien.de und de.wikipedia „Shadow Moths Falle (1)“ / „(2)“. Die Nummern sind belegt, der Titel nicht eindeutig; der Bau behält den TMDB-Titel.
+- {anilistId: 10016892, folge: 4, titel: "Mr. Pigeon 72", quelle: "fernsehserien.de Episodenführer Staffel 4 Nr. 4.04 „Mr. Pigeon 72“; de.wikipedia Episodenliste Staffel 4 Nr. 4 „Mr. Pigeon 72“ (beide Abruf 18.12.2026); TMDB Staffel 4 Folge 4 gleich, deutsch wie englisch"}
+- {anilistId: 10016892, folge: 10, titel: "Optigami", quelle: "fernsehserien.de Episodenführer Staffel 4 Nr. 4.10 „Optigami“ (Abruf 18.12.2026); TMDB Staffel 4 Folge 10 gleich, deutsch wie englisch; de.wikipedia führt „Optigami“ unter Nr. 13 (andere Zählung, siehe oben), Titel gleich"}
+
 # Es war einmal … Amerika (10004750): TMDB führt zwei Eigennamen gleich dem englischen Titel. de.wikipedia „Es war einmal … Amerika" (Abruf 26.11.2026, Episodenliste) nennt Nr. 12 „Jacques Cartier" und Nr. 23 „Simon Bolivar"; 24 von 24 vorhandenen Titeln stehen dort unter derselben Nummer (deutsche Erstausstrahlung 02.01.1992, Das Erste).
 - {anilistId: 10004750, folge: 12, titel: "Jacques Cartier", quelle: "de.wikipedia Es war einmal … Amerika, Episodenliste Nr. 12 (Abruf 26.11.2026); TMDB Staffel 1 Folge 12 gleich"}
 - {anilistId: 10004750, folge: 23, titel: "Simon Bolivar", quelle: "de.wikipedia Es war einmal … Amerika, Episodenliste Nr. 23 (Abruf 26.11.2026); TMDB Staffel 1 Folge 23 gleich"}
@@ -227,7 +245,7 @@
 - {anilistId: 112153, folge: 131, titel: "Wer gibt hier den Takt an?!", quelle: "de.wikipedia 'Pokémon (Anime)/Reisen', gesamt Nr. 1218 = unsere Folge 131 (Versatz 1087) (Abruf 26.11.2026); 124 von 131 vorhandenen Titeln gleich auf derselben Nummer, 7 nur in der Schreibweise"}
 
 # Tougen Anki: Nikko Kegon Falls Arc (204650): ADN Show 1311 zählt je Staffel neu; ADN-Staffel 2 (seasonReference tougenanki_tv2) Folge n = unsere Folge n,
-# Erstausstrahlung wöchentlich ab 02.10.2026 wie unser ADN-Termin; die zwei Recap-Specials (30.09./01.10.) zählt ADN ohne Folgennummer. Folgen 11–12 noch nicht erschienen.
+# Erstausstrahlung wöchentlich ab 02.10.2026 wie unser ADN-Termin; die zwei Recap-Specials (30.09./01.10.) zählt ADN ohne Folgennummer. Folge 12 noch nicht erschienen (Stand 14.12.2026).
 - {anilistId: 204650, folge: 1, titel: "Trainingsbeginn", quelle: "ADN Show 1311 Staffel 2 Folge 1, Video 32922, 02.10.2026 (data/adn-catalog.json, Feld title, Stand 07.12.2026)"}
 - {anilistId: 204650, folge: 2, titel: "Der Weg zu Stärke", quelle: "ADN Show 1311 Staffel 2 Folge 2, Video 32923, 09.10.2026"}
 - {anilistId: 204650, folge: 3, titel: "Sinn", quelle: "ADN Show 1311 Staffel 2 Folge 3, Video 32924, 16.10.2026"}
@@ -238,6 +256,7 @@
 - {anilistId: 204650, folge: 8, titel: "Jeder geht seinen Weg", quelle: "ADN Show 1311 Staffel 2 Folge 8, Video 32929, 20.11.2026"}
 - {anilistId: 204650, folge: 9, titel: "Live-Konzert", quelle: "ADN Show 1311 Staffel 2 Folge 9, Video 32930, 27.11.2026"}
 - {anilistId: 204650, folge: 10, titel: "Was das Herz sieht", quelle: "ADN Show 1311 Staffel 2 Folge 10, Video 32931, 04.12.2026"}
+- {anilistId: 204650, folge: 11, titel: "Ärger", quelle: "ADN Show 1311 Staffel 2 Folge 11, Video 32932, 11.12.2026 (data/adn-catalog.json, Feld title, Stand 14.12.2026)"}
 
 # Sonic X: The Metarex Saga (Sonic X Season 2, 26 Folgen): de.wikipedia führt die Metarex-Staffel als Staffel 3 (Nr. 53–78), TMDB 10926 Staffel 3 hat 26 Folgen mit denselben deutschen Titeln; Nr. 52+n = unsere Folge n (Abruf 11.12.2026).
 - {anilistId: 129610, folge: 1, titel: "Die Botin aus dem All", quelle: "de.wikipedia „Sonic X“, Episodenliste Staffel 3 (Metarex), Nr. 53 = unsere Folge 1, Feld Deutscher Episodentitel; gegen TMDB 10926 Staffel 3 (de-DE) 26 von 26 gleich; abgerufen 11.12.2026"}

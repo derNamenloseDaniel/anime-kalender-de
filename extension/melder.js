@@ -1114,7 +1114,7 @@ function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
     titelId: titelIdFuer(gemeinteReihe(), stand.staffel ?? null),
     sprachen: echte.map((s) => `${s.code}|${s.name}`),
     ...beobachtung(!ohneFolge, deutsch),
-    titel: (stand.serientitel || stand.titel || '').replace(/\s*-\s*Netflix\s*$/i, '').trim() || null,
+    titel: (stand.serientitel || stand.titel || '').replace(/(?<!\s)\s*-\s*Netflix\s*$/i, '').trim() || null,
     // Die laufende Folge als Beleg, nie als Ersatz fuer die Reihe.
     folge: stand.folge,
     // Die Nummer der laufenden Folge — daraus leitet die Pipeline ab, für
@@ -2372,7 +2372,7 @@ function offeneGruppen() {
 function gruppenLabel(gruppe) {
   const passend = akNetflixMenue(letztesMenue, gemeinteReihe()).filter((e) => e.folgen === gruppe.length)
   if (passend.length !== 1) return null
-  return passend[0].text.replace(/\s*\(?\s*\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?\s*$/i, '').trim() || null
+  return passend[0].text.trimEnd().replace(/(?:\(\s*)?(?<!\d)\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?$/i, '').trim() || null
 }
 
 /**
@@ -5057,7 +5057,7 @@ function pfadPruefen() {
   durchlaufKnopfZeigen()
 }
 window.addEventListener('popstate', pfadPruefen)
-setInterval(pfadPruefen, 1000)
+globalThis.akSichtbarerTakt(pfadPruefen, 1000, { auchVerdeckt: () => selbstAn }) // ruht verdeckt, außer der Durchgang ist an (er springt auch dort)
 
 /**
  * **Der Melde-Knopf gehört in den Takt, nicht nur an eine Nachricht.**
@@ -5075,7 +5075,7 @@ setInterval(pfadPruefen, 1000)
  * Pfad sofort aus, und genau dort steht der Fall — dieselbe Seite, nur die
  * Prüfliste kommt Sekunden später aus dem Speicher.
  */
-setInterval(() => {
+globalThis.akSichtbarerTakt(() => { // 1 s; ruht verdeckt, außer der Durchgang ist an (`selbstAn`: dieser Takt fängt den nächsten Titel an)
   /*
     **Während eines Durchlaufs zeichnet nur der Durchlauf.**
 
@@ -5140,7 +5140,7 @@ setInterval(() => {
   void vielleichtSelbstStarten().catch(() => {
     /* Ein gescheiterter Start haelt den Takt nicht auf. */
   })
-}, 1000)
+}, 1000, { auchVerdeckt: () => selbstAn })
 
 /**
  * Der erste Blick wartet auf den gespeicherten Stand.

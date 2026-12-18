@@ -5,130 +5,131 @@ Ausgelagert aus `CLAUDE.md` am 18.09.2026, wortgleich. **Wann lesen:** Vor jeder
 **Kurzlage:** Die Browser-Erweiterung (Amazon, Netflix, Disney+, ADN): Leser, Melde-Knopf, Kasten, Durchlauf und ihre Fehlerklassen. Jeder `##`-Abschnitt ist ein Anlass, ungefähr alt nach neu: die jüngsten (Dezember 2026) stehen am Ende. Nicht ganz lesen: Inhalt unten (Zeile, Abschnitt), dann `sed -n <von>,<bis>p`; Suche mit `grep -n`.
 
 <!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->
-- 966 Ein Test über den Quelltext fängt keinen doppelt vergebenen Namen
-- 1003 Eine Diagnose, die in der Konsole endet, ist keine
-- 1042 Eine Überbrückung gehört nicht in den Speicher, den sie überbrückt
-- 1076 Ein Rückfall, den niemand befüllt, ist kein Rückfall
-- 1106 Ein „bisheriger Eintrag" überlebt den Seitenwechsel nur für dieselbe Serie (07.11.2026)
-- 1131 Unbekannte Prime-Seiten melden: „Nicht auf der Prüfliste" + „Sprache melden" (F109 = A, 07.11.2026)
-- 1154 Wer einen Fehlalarm abstellt, muss sagen, was der Wächter noch fangen soll
-- 1847 Eine Fehlerseite ist keine Staffel ohne Folgen (19.09.2026)
-- 1851 Der Stand muss vollständig sein — die Erweiterung zählt, was fehlt, als erledigt (19.09.2026)
-- 1873 Eine Kachel auf der Seite ist noch keine Folge in Amazons Daten
-- 1926 Zurück auf die Prüfliste: ein Aufruf, tools/erneut-melden.mjs
-- 1946 Der Durchgang entscheidet mit der Liste der eigenen Seite (24.09.2026)
-- 1967 Der Durchgang besucht jede Staffel — die Zuordnung macht der Zuordner (24.09.2026)
-- 2016 „Alle Folgen anzeigen" lädt jede Staffel einzeln nach — das Menü bleibt vorerst (24.09.2026)
-- 2038 Erst alles laden, dann Staffel für Staffel — ohne Menüwechsel (4.22.0, 24.09.2026)
-- 2071 Randprobe in Stapeln zu zehn (25.09.2026, 4.22.4)
-- 2075 Prime-Durchgang: Staffelseiten statt Player (25.09.2026, 4.22.7)
-- 2100 Disney+: abgebrochenes Nachladen hieß „vollständig" (25.09.2026, 4.22.10)
-- 2104 Prime-Durchgang in Frames statt per Navigation (25.09.2026, 4.23.0)
-- 2122 Eine laufende Synchro kommt wöchentlich zurück auf die Prüfliste (26.09.2026, 4.23.2)
-- 2152 Prime-Seiten ohne Titel bekommen ihren Kasten in der Warteschleife (26.09.2026, 4.23.4)
-- 2167 Alles, was Hörer und Takt vor dem Warten erreichen, steht vor dem await (18.11.2026)
-- 2185 „▶ alle durchgehen" für Disney+ (4.24.0, 27.09.2026)
-- 2348 Disney+: frisch Gemeldetes sofort erledigt, Senden mit Wiederholung (4.24.13, 08.10.2026)
-- 2354 Disney+: Der Prüfstand entscheidet, ob ein Titel „offen" ist (4.24.14, 08.10.2026)
-- 2358 Disney+: Gesamtnummer bei mehreren Staffeln unter einem Eintrag (4.24.15, 08.10.2026)
-- 2362 ADN: Sprache je Video aus der Schnittstelle, gemeldet auf Klick (4.31.0, 14.10.2026)
-- 2392 Kasten auf Wiedergabeseiten ausgeblendet (4.24.16, 08.10.2026)
-- 2396 Kasten einklappbar mit Zähler-Icon (4.24.17, 09.10.2026)
-- 2400 Netflix-Player ohne Anzeige und Knopf (4.24.18, 09.10.2026)
-- 2406 Prime-Seitenregeln für button verschoben Icon und Melde-Knopf (4.24.19, 10.10.2026)
-- 2410 Lücke in der Netflix-Melde-Zeile (4.24.20, 10.10.2026)
-- 2414 Netflix: „✓ gemeldet“ nach dem Lauf; „Neue Folgen“ bei Netflix und Disney+ (4.24.21, 10.10.2026)
-- 2420 Netflix: Rücksprung des Kastens — Stapel nicht bestätigt; Zustandsprotokoll (4.24.22, 10.10.2026)
-- 2430 Prüfliste für alle Pillen-Lücken, hinter einem Schalter (11.10.2026)
-- 2466 Stichprobe 50 + 50: Stimmt JustWatch bei Cartoons? (11.10.2026, Schalter bleibt aus)
-- 2485 Prime-Durchgang: 116 von 124 Titeln lagen unter JustWatchs Adresse und blieben liegen (4.26.0, 11.10.2026)
-- 2494 Prime-Zahl folgt dem Worker, nicht dem Paket (29.10.2026)
-- 2498 Netflix-Durchgang: keine Titelzahl als Grenze mehr (4.27.0, 11.10.2026)
-- 2510 Statusanzeige und Erweiterung zählen „offen" gleich (11.10.2026)
-- 2514 Prime-Durchgang hing auf der Startseite: Hörer und Takt standen hinter dem Warten auf eine Kennung (4.26.1, 1…
-- 2524 Offen ist erst, was erschienen und unbelegt ist (11.10.2026)
-- 2528 Tageslimit des Workers: Durchgänge pausieren (4.28.0, 11.10.2026)
-- 2532 ?gemeldet= je Durchgang statt je Seite (4.29.0, 11.10.2026)
-- 2542 Serverfehler pausieren wie das Tageslimit; Prime zeigt den Grund (4.29.1, 12.10.2026)
-- 2546 Netflix-Sammeldurchgang: gemischte Randprobe wird voll gemessen (4.30.0, 12.10.2026)
-- 2550 Voller Lauf sendet in Stapeln (4.30.1, 12.10.2026)
-- 2554 Randprobe: Randfolgen gemessen, Stapel nacheinander (4.30.2, 12.10.2026)
-- 2568 Prime-Sendeweg liest die Folgen, nicht das Sammel-Set (4.30.3, 12.10.2026)
-- 2574 Disney+-Meldung je Folge liest im Worker nur ihre Folge (12.10.2026, ohne Erweiterungs-Release)
-- 2578 Prime-Durchgang: Einträge mit vorrang zuerst (4.30.4, 12.10.2026)
-- 2584 Durchgang: „Erinnern" ohne Folgenliste und „nicht in deinem Gebiet" gehen sofort weiter (4.30.6, 13.10.2026)
-- 2592 Netflix-Durchgang spielt stumm (4.30.7, 13.10.2026)
-- 2604 Prime-Pille bleibt kurz (4.30.8, 13.10.2026)
-- 2608 Drei Befunde aus den Durchgängen vom 13.10.2026 (4.30.9)
-- 2617 Netflix-Durchgang: übersprungene Titel bleiben zurückgestellt (4.31.3, 15.10.2026)
-- 2623 Prime-Stand aus dem gecachten Briefkasten statt der Token-Liste (4.31.4, 15.10.2026)
-- 2631 ADN: nur melden, was der Worker je Zeile angenommen hat (4.31.5, 16.10.2026)
-- 2635 Die Erweiterung verändert die Fremdseite nicht: html.ak-zu traf den X-Knopf-Stil (4.31.6, 16.10.2026)
-- 2641 Prüfliste nur als letzter Ausweg: kein „Sprache offen“ fällt durch beide Netze (16.10.2026)
-- 2655 Netflix-Meldung trägt die Staffel: Nummer und Menütext (4.32.0, 16.10.2026)
-- 2667 Melde-Knopf nach „gemeldet ✓" gesperrt: melde-sperre.js (4.31.7, 16.10.2026)
-- 2671 Das Urteil erreicht auch spät entstandene Wege (17.10.2026)
-- 2675 „nichts da" nimmt den Titel sofort aus der Liste: Netflix und Disney+ (4.31.9, 21.10.2026)
-- 2679 Disney+-Durchgang meldet den Gebiets-Dialog (4.31.13, 21.10.2026)
-- 2683 Zählregel der Statusanzeige: Hauptzahl = Erweiterungsknopf (4.31.15, 24.10.2026)
-- 2687 Lokale Vermerke zählen nur nach dem Prüfstand (4.31.16, 24.10.2026)
-- 2697 Prime: eine gemeldete Suche / Titelseite kehrt nach dem Seitenwechsel nicht zurück (4.31.10, 21.10.2026)
-- 2701 Prime: regionsgesperrte Folgen sind gelesen, nicht offen (4.31.17, 24.10.2026)
-- 2705 Prime: Knopf und Klick eine Regel, jeder Ausstieg nennt den Grund (4.32.1, 24.10.2026)
-- 2709 Prime: Melden vereinigt gesamt und folgen mit dem Speicher (4.32.4, 24.10.2026)
-- 2713 Prime: lange Staffeln ehrlich lesen, Abschnittslog (4.32.2, 24.10.2026)
-- 2717 Prime: gemeldete Suche in der Lücke vor dem Stand (4.32.1, 24.10.2026)
-- 2721 Prime: gemeldete Suche gilt bis zum Prüfstand, nicht nur zehn Minuten (29.10.2026)
-- 2725 Disney+: „nichts da?“ kam nach jedem Bau zurück (4.32.5, 24.10.2026)
-- 2736 Meldekasten nach der Meldung nie leer, Sperre übersteht das Neuladen (4.31.14, 16.10.2026)
-- 2744 Prime: Fassungen aus „Weitere Versionen verfügbar“ in der Auswahl (4.32.2, 24.10.2026)
-- 2748 Prime-Kartenabgleich: ß, Umlaute und Karten ohne Untertitel (31.10.2026)
-- 2752 Durchgang durch Suchaufträge, Staffel-Auswahl unter einer ASIN, Frame-Tagebuch (31.10.2026, Weg B)
-- 2762 Suchaufträge sind nur noch eine Auswahl (20.11.2026)
-- 2774 Durchgang: Frist mit Marke, Grund in der Liste, Disney+ zurückgestellt (31.10.2026)
-- 2784 Prime: „gemeldet" gehört der Seite, das X versteckt die Meldezeile nicht (31.10.2026)
-- 2788 Die Version der Erweiterung zählt nach dem Merge ein Workflow (25.10.2026)
-- 2794 Version zählt mit jeder Code-Änderung (04.12.2026)
-- 2804 Prime: Meldungen vor dem Staffelwechsel-Fix sind unsicher (28.10.2026)
-- 2808 Prime: Melde-Knopf erschien erst nach 9 s (Miraculous Staffel 20, 31.10.2026)
-- 2812 Gemeldet bleibt gemeldet, solange die Meldung offen liegt (31.10.2026)
-- 2816 Folgen-Reiter mit + im Token blieben leer (Dragon Quest Dai, 75 von 99; 01.11.2026)
-- 2822 Netflix: Meldung nur unter der Adresse ihrer Folgen (03.11.2026)
-- 2830 Netflix: Profilauswahl klappt alles ein (a-32, 05.11.2026)
-- 2834 Netflix-Durchgang: Bremse, Tab-Besitz, erst voll laden (12.11.2026)
-- 2839 Netflix-Durchgang: Tempo, Fortschritt, kein grauer Hintergrund (12.11.2026, 20:30)
-- 2854 Netflix-Durchgang: „nicht bei Netflix“ sofort, UI3012, Zählung (15.11.2026)
-- 2858 Netflix-Durchgang: Fortschritt zählt zurückgegebene Titel, Knopf zeigt Titel (16.11.2026)
-- 2864 Prüflisten-Dialog: eine Sammelanfrage statt einer je Titel (16.11.2026, Issue 4058)
-- 2869 Netflix-Durchgang: ein Urteil je Titel, gemeldet heißt fertig (17.11.2026, Issue 4071 Schnitt 1)
-- 2877 Netflix-Durchgang: ein Durchgang je Browser, andere Tabs stören nicht (17.11.2026, Issue 4071 Schnitt 2)
-- 2886 Netflix: Knopfzahl nur mit Ereignis, Merkliste je Titel (17.11.2026, Issue 4071 Schnitt 3)
-- 2895 Netflix: Zurückstellung überlebt das Laden, „Erinnern“ ohne Termin ist „angekündigt“ (18.11.2026, Erweiterung…
-- 2902 Netflix-Durchgang: Entscheidung am Zustand, Grund mit Datum, ein Sprung je Titel (18.11.2026, Erweiterung 4.3…
-- 2913 Netflix-Durchgang: Leiste ohne Folgenliste, Mutanten nachgezogen (19.11.2026, Rest aus PR 4190)
-- 2919 Netflix-Durchgang: Standardfrist sichtbar, Stand des Restes aus 4190/4581/4155 (23.11.2026)
-- 2924 Netflix-Umleitungs-Totmeldungen: Stichtag belegt, Textvergleich-Falle (18.11.2026)
-- 2929 Netflix-Meldungen tragen die Erweiterungsversion (18.11.2026)
-- 2935 Netflix-Totbelege nach dem Stichtag zählen auch im Bau (18.11.2026)
-- 2941 Das Panel gehört zum Titel der Adresse (19.11.2026)
-- 2949 Jede Meldung trägt die Adresse ihrer Seite, der Einleser hält fremde Titelseiten zurück (19.11.2026)
-- 2956 Prime-Meldungen ohne Version werden abgewiesen (21.11.2026, Aufgabe 18)
-- 2962 Ein Netflix-Film lässt sich von Hand melden — auf seiner Titelseite (22.11.2026)
-- 2970 Der Meldungskörper des Prime-Klicks liegt in prime-meldung-koerper.js (29.11.2026)
-- 2976 Der Klick-Handler der Prime-Taste besteht aus Hilfsfunktionen (30.11.2026)
-- 2982 Die Titelsuche im Quelltext liegt in prime-seitentitel.js (30.11.2026)
-- 2986 Prime-Wiedervorlagen: der Worker-Stand entscheidet, der Frame meldet „gesendet“ (04.12.2026)
-- 2994 Disney+: Die offene Staffel beantworten, auch wenn Disney+ sie nicht führt (04.12.2026)
-- 3004 Prime: „nicht bei Prime“ vor dem Termin wartet bis zum Termin-Datum (04.12.2026)
-- 3010 Disney+: Knopf zählt Gemeldete nicht als offen und zeichnet mit dem Kasten nach (05.12.2026)
-- 3017 Wiedervorlage muss durch ihre Meldung schließbar sein (06.12.2026)
-- 3029 Gewählte Karten bleiben erledigt, auch nach Übernahme und neuem Prüfstand (06.12.2026)
-- 3039 Prime-Durchgang: jeder Ausfall mit Grund und Titel, nie „?“ (06.12.2026)
-- 3052 Prime-Liste: „Erneut melden“ als eigener Bereich, Grund aus dem Stand, eine Zeile je Seite (07.12.2026)
-- 3067 Endkasten „Durchgang fertig“: eine Darstellung für Netflix, Prime und Disney+ (13.12.2026)
-- 3078 Prüfstand zählt wie die Erweiterung: Zwillinge, Disney+-Zurückstellung, wartende Antwort (13.12.2026)
-- 3088 Disney+ „nicht in deinem Gebiet“ ohne deutsche Quelle: keine Wiedervorlage (13.12.2026)
-- 3092 Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)
+- 1006 Ein Test über den Quelltext fängt keinen doppelt vergebenen Namen
+- 1043 Eine Diagnose, die in der Konsole endet, ist keine
+- 1082 Eine Überbrückung gehört nicht in den Speicher, den sie überbrückt
+- 1116 Ein Rückfall, den niemand befüllt, ist kein Rückfall
+- 1146 Ein „bisheriger Eintrag" überlebt den Seitenwechsel nur für dieselbe Serie (07.11.2026)
+- 1171 Unbekannte Prime-Seiten melden: „Nicht auf der Prüfliste" + „Sprache melden" (F109 = A, 07.11.2026)
+- 1194 Wer einen Fehlalarm abstellt, muss sagen, was der Wächter noch fangen soll
+- 1887 Eine Fehlerseite ist keine Staffel ohne Folgen (19.09.2026)
+- 1891 Der Stand muss vollständig sein — die Erweiterung zählt, was fehlt, als erledigt (19.09.2026)
+- 1913 Eine Kachel auf der Seite ist noch keine Folge in Amazons Daten
+- 1966 Zurück auf die Prüfliste: ein Aufruf, tools/erneut-melden.mjs
+- 1986 Der Durchgang entscheidet mit der Liste der eigenen Seite (24.09.2026)
+- 2007 Der Durchgang besucht jede Staffel — die Zuordnung macht der Zuordner (24.09.2026)
+- 2056 „Alle Folgen anzeigen" lädt jede Staffel einzeln nach — das Menü bleibt vorerst (24.09.2026)
+- 2078 Erst alles laden, dann Staffel für Staffel — ohne Menüwechsel (4.22.0, 24.09.2026)
+- 2111 Randprobe in Stapeln zu zehn (25.09.2026, 4.22.4)
+- 2115 Prime-Durchgang: Staffelseiten statt Player (25.09.2026, 4.22.7)
+- 2140 Disney+: abgebrochenes Nachladen hieß „vollständig" (25.09.2026, 4.22.10)
+- 2144 Prime-Durchgang in Frames statt per Navigation (25.09.2026, 4.23.0)
+- 2162 Eine laufende Synchro kommt wöchentlich zurück auf die Prüfliste (26.09.2026, 4.23.2)
+- 2192 Prime-Seiten ohne Titel bekommen ihren Kasten in der Warteschleife (26.09.2026, 4.23.4)
+- 2207 Alles, was Hörer und Takt vor dem Warten erreichen, steht vor dem await (18.11.2026)
+- 2225 „▶ alle durchgehen" für Disney+ (4.24.0, 27.09.2026)
+- 2388 Disney+: frisch Gemeldetes sofort erledigt, Senden mit Wiederholung (4.24.13, 08.10.2026)
+- 2394 Disney+: Der Prüfstand entscheidet, ob ein Titel „offen" ist (4.24.14, 08.10.2026)
+- 2398 Disney+: Gesamtnummer bei mehreren Staffeln unter einem Eintrag (4.24.15, 08.10.2026)
+- 2402 ADN: Sprache je Video aus der Schnittstelle, gemeldet auf Klick (4.31.0, 14.10.2026)
+- 2432 Kasten auf Wiedergabeseiten ausgeblendet (4.24.16, 08.10.2026)
+- 2436 Kasten einklappbar mit Zähler-Icon (4.24.17, 09.10.2026)
+- 2440 Netflix-Player ohne Anzeige und Knopf (4.24.18, 09.10.2026)
+- 2446 Prime-Seitenregeln für button verschoben Icon und Melde-Knopf (4.24.19, 10.10.2026)
+- 2450 Lücke in der Netflix-Melde-Zeile (4.24.20, 10.10.2026)
+- 2454 Netflix: „✓ gemeldet“ nach dem Lauf; „Neue Folgen“ bei Netflix und Disney+ (4.24.21, 10.10.2026)
+- 2460 Netflix: Rücksprung des Kastens — Stapel nicht bestätigt; Zustandsprotokoll (4.24.22, 10.10.2026)
+- 2470 Prüfliste für alle Pillen-Lücken, hinter einem Schalter (11.10.2026)
+- 2506 Stichprobe 50 + 50: Stimmt JustWatch bei Cartoons? (11.10.2026, Schalter bleibt aus)
+- 2525 Prime-Durchgang: 116 von 124 Titeln lagen unter JustWatchs Adresse und blieben liegen (4.26.0, 11.10.2026)
+- 2534 Prime-Zahl folgt dem Worker, nicht dem Paket (29.10.2026)
+- 2538 Netflix-Durchgang: keine Titelzahl als Grenze mehr (4.27.0, 11.10.2026)
+- 2550 Statusanzeige und Erweiterung zählen „offen" gleich (11.10.2026)
+- 2554 Prime-Durchgang hing auf der Startseite: Hörer und Takt standen hinter dem Warten auf eine Kennung (4.26.1, 1…
+- 2564 Offen ist erst, was erschienen und unbelegt ist (11.10.2026)
+- 2568 Tageslimit des Workers: Durchgänge pausieren (4.28.0, 11.10.2026)
+- 2572 ?gemeldet= je Durchgang statt je Seite (4.29.0, 11.10.2026)
+- 2582 Serverfehler pausieren wie das Tageslimit; Prime zeigt den Grund (4.29.1, 12.10.2026)
+- 2586 Netflix-Sammeldurchgang: gemischte Randprobe wird voll gemessen (4.30.0, 12.10.2026)
+- 2590 Voller Lauf sendet in Stapeln (4.30.1, 12.10.2026)
+- 2594 Randprobe: Randfolgen gemessen, Stapel nacheinander (4.30.2, 12.10.2026)
+- 2608 Prime-Sendeweg liest die Folgen, nicht das Sammel-Set (4.30.3, 12.10.2026)
+- 2614 Disney+-Meldung je Folge liest im Worker nur ihre Folge (12.10.2026, ohne Erweiterungs-Release)
+- 2618 Prime-Durchgang: Einträge mit vorrang zuerst (4.30.4, 12.10.2026)
+- 2624 Durchgang: „Erinnern" ohne Folgenliste und „nicht in deinem Gebiet" gehen sofort weiter (4.30.6, 13.10.2026)
+- 2632 Netflix-Durchgang spielt stumm (4.30.7, 13.10.2026)
+- 2644 Prime-Pille bleibt kurz (4.30.8, 13.10.2026)
+- 2648 Drei Befunde aus den Durchgängen vom 13.10.2026 (4.30.9)
+- 2657 Netflix-Durchgang: übersprungene Titel bleiben zurückgestellt (4.31.3, 15.10.2026)
+- 2663 Prime-Stand aus dem gecachten Briefkasten statt der Token-Liste (4.31.4, 15.10.2026)
+- 2671 ADN: nur melden, was der Worker je Zeile angenommen hat (4.31.5, 16.10.2026)
+- 2675 Die Erweiterung verändert die Fremdseite nicht: html.ak-zu traf den X-Knopf-Stil (4.31.6, 16.10.2026)
+- 2681 Prüfliste nur als letzter Ausweg: kein „Sprache offen“ fällt durch beide Netze (16.10.2026)
+- 2695 Netflix-Meldung trägt die Staffel: Nummer und Menütext (4.32.0, 16.10.2026)
+- 2707 Melde-Knopf nach „gemeldet ✓" gesperrt: melde-sperre.js (4.31.7, 16.10.2026)
+- 2711 Das Urteil erreicht auch spät entstandene Wege (17.10.2026)
+- 2715 „nichts da" nimmt den Titel sofort aus der Liste: Netflix und Disney+ (4.31.9, 21.10.2026)
+- 2719 Disney+-Durchgang meldet den Gebiets-Dialog (4.31.13, 21.10.2026)
+- 2723 Zählregel der Statusanzeige: Hauptzahl = Erweiterungsknopf (4.31.15, 24.10.2026)
+- 2727 Lokale Vermerke zählen nur nach dem Prüfstand (4.31.16, 24.10.2026)
+- 2737 Prime: eine gemeldete Suche / Titelseite kehrt nach dem Seitenwechsel nicht zurück (4.31.10, 21.10.2026)
+- 2741 Prime: regionsgesperrte Folgen sind gelesen, nicht offen (4.31.17, 24.10.2026)
+- 2745 Prime: Knopf und Klick eine Regel, jeder Ausstieg nennt den Grund (4.32.1, 24.10.2026)
+- 2749 Prime: Melden vereinigt gesamt und folgen mit dem Speicher (4.32.4, 24.10.2026)
+- 2753 Prime: lange Staffeln ehrlich lesen, Abschnittslog (4.32.2, 24.10.2026)
+- 2757 Prime: gemeldete Suche in der Lücke vor dem Stand (4.32.1, 24.10.2026)
+- 2761 Prime: gemeldete Suche gilt bis zum Prüfstand, nicht nur zehn Minuten (29.10.2026)
+- 2765 Disney+: „nichts da?“ kam nach jedem Bau zurück (4.32.5, 24.10.2026)
+- 2776 Meldekasten nach der Meldung nie leer, Sperre übersteht das Neuladen (4.31.14, 16.10.2026)
+- 2784 Prime: Fassungen aus „Weitere Versionen verfügbar“ in der Auswahl (4.32.2, 24.10.2026)
+- 2788 Prime-Kartenabgleich: ß, Umlaute und Karten ohne Untertitel (31.10.2026)
+- 2792 Durchgang durch Suchaufträge, Staffel-Auswahl unter einer ASIN, Frame-Tagebuch (31.10.2026, Weg B)
+- 2802 Suchaufträge sind nur noch eine Auswahl (20.11.2026)
+- 2814 Durchgang: Frist mit Marke, Grund in der Liste, Disney+ zurückgestellt (31.10.2026)
+- 2824 Prime: „gemeldet" gehört der Seite, das X versteckt die Meldezeile nicht (31.10.2026)
+- 2828 Die Version der Erweiterung zählt nach dem Merge ein Workflow (25.10.2026)
+- 2834 Version zählt mit jeder Code-Änderung (04.12.2026)
+- 2844 Prime: Meldungen vor dem Staffelwechsel-Fix sind unsicher (28.10.2026)
+- 2848 Prime: Melde-Knopf erschien erst nach 9 s (Miraculous Staffel 20, 31.10.2026)
+- 2852 Gemeldet bleibt gemeldet, solange die Meldung offen liegt (31.10.2026)
+- 2856 Folgen-Reiter mit + im Token blieben leer (Dragon Quest Dai, 75 von 99; 01.11.2026)
+- 2862 Netflix: Meldung nur unter der Adresse ihrer Folgen (03.11.2026)
+- 2870 Netflix: Profilauswahl klappt alles ein (a-32, 05.11.2026)
+- 2874 Netflix-Durchgang: Bremse, Tab-Besitz, erst voll laden (12.11.2026)
+- 2879 Netflix-Durchgang: Tempo, Fortschritt, kein grauer Hintergrund (12.11.2026, 20:30)
+- 2894 Netflix-Durchgang: „nicht bei Netflix“ sofort, UI3012, Zählung (15.11.2026)
+- 2898 Netflix-Durchgang: Fortschritt zählt zurückgegebene Titel, Knopf zeigt Titel (16.11.2026)
+- 2904 Prüflisten-Dialog: eine Sammelanfrage statt einer je Titel (16.11.2026, Issue 4058)
+- 2909 Netflix-Durchgang: ein Urteil je Titel, gemeldet heißt fertig (17.11.2026, Issue 4071 Schnitt 1)
+- 2917 Netflix-Durchgang: ein Durchgang je Browser, andere Tabs stören nicht (17.11.2026, Issue 4071 Schnitt 2)
+- 2926 Netflix: Knopfzahl nur mit Ereignis, Merkliste je Titel (17.11.2026, Issue 4071 Schnitt 3)
+- 2935 Netflix: Zurückstellung überlebt das Laden, „Erinnern“ ohne Termin ist „angekündigt“ (18.11.2026, Erweiterung…
+- 2942 Netflix-Durchgang: Entscheidung am Zustand, Grund mit Datum, ein Sprung je Titel (18.11.2026, Erweiterung 4.3…
+- 2953 Netflix-Durchgang: Leiste ohne Folgenliste, Mutanten nachgezogen (19.11.2026, Rest aus PR 4190)
+- 2959 Netflix-Durchgang: Standardfrist sichtbar, Stand des Restes aus 4190/4581/4155 (23.11.2026)
+- 2964 Netflix-Umleitungs-Totmeldungen: Stichtag belegt, Textvergleich-Falle (18.11.2026)
+- 2969 Netflix-Meldungen tragen die Erweiterungsversion (18.11.2026)
+- 2975 Netflix-Totbelege nach dem Stichtag zählen auch im Bau (18.11.2026)
+- 2981 Das Panel gehört zum Titel der Adresse (19.11.2026)
+- 2989 Jede Meldung trägt die Adresse ihrer Seite, der Einleser hält fremde Titelseiten zurück (19.11.2026)
+- 2996 Prime-Meldungen ohne Version werden abgewiesen (21.11.2026, Aufgabe 18)
+- 3002 Ein Netflix-Film lässt sich von Hand melden — auf seiner Titelseite (22.11.2026)
+- 3010 Der Meldungskörper des Prime-Klicks liegt in prime-meldung-koerper.js (29.11.2026)
+- 3016 Der Klick-Handler der Prime-Taste besteht aus Hilfsfunktionen (30.11.2026)
+- 3022 Die Titelsuche im Quelltext liegt in prime-seitentitel.js (30.11.2026)
+- 3026 Prime-Wiedervorlagen: der Worker-Stand entscheidet, der Frame meldet „gesendet“ (04.12.2026)
+- 3034 Disney+: Die offene Staffel beantworten, auch wenn Disney+ sie nicht führt (04.12.2026)
+- 3044 Prime: „nicht bei Prime“ vor dem Termin wartet bis zum Termin-Datum (04.12.2026)
+- 3050 Disney+: Knopf zählt Gemeldete nicht als offen und zeichnet mit dem Kasten nach (05.12.2026)
+- 3057 Wiedervorlage muss durch ihre Meldung schließbar sein (06.12.2026)
+- 3069 Gewählte Karten bleiben erledigt, auch nach Übernahme und neuem Prüfstand (06.12.2026)
+- 3079 Prime-Durchgang: jeder Ausfall mit Grund und Titel, nie „?“ (06.12.2026)
+- 3092 Prime-Liste: „Erneut melden“ als eigener Bereich, Grund aus dem Stand, eine Zeile je Seite (07.12.2026)
+- 3107 Altes Nein kommt nur mit Anlass zurück, Stichtag je Anbieter (13.12.2026)
+- 3122 Endkasten „Durchgang fertig“: eine Darstellung für Netflix, Prime und Disney+ (13.12.2026)
+- 3133 Prüfstand zählt wie die Erweiterung: Zwillinge, Disney+-Zurückstellung, wartende Antwort (13.12.2026)
+- 3143 Disney+ „nicht in deinem Gebiet“ ohne deutsche Quelle: keine Wiedervorlage (13.12.2026)
+- 3147 Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)
 <!-- inhalt-ende -->
 
 ### Amazon: die Folgenliste kommt seitenweise, und die Seite verrät ihre eigenen Zugänge
@@ -251,7 +252,7 @@ für `amazon.js` nach; Zugang und Kanal stimmten danach, „🇩🇪 Deutsch" bl
 zeigte es auf die Zehntelsekunde: 19,896 s nach dem Wechsel „✕ kein Deutsch", 0,18 s später
 wieder „Deutsch" mit zwölf Folgen „Deutsch Dialogue Boost" — die Tonspuren von Staffel 3. Der
 **Mitleser** (`amazon-leser.js`) las den Hydration-Block aus dem DOM und stempelte ihn mit der
-neuen Adresse; `hydrationFinger()` (Stand 11.12.2026: entfallen, Commit 141e692d8) enthält den Pfad, also las er bei jedem Wechsel denselben
+neuen Adresse; `hydrationFinger()` (11.12.: entfallen, Commit 141e692d8) enthält den Pfad, also las er bei jedem Wechsel denselben
 alten Block „neu". Seit 4.20.9 liest er den DOM-Block nur auf der geladenen Seite
 (`startPfad`); nach einem Wechsel holt `ausNachgeholterSeite()` die neue Seite, liest den Block aus
 der Antwort und reicht den Quelltext an `amazon.js` weiter — ein Abruf statt zwei.
@@ -349,6 +350,45 @@ davor war verlorene Zeit.
 **Der Fix ist immer derselbe:** Jede asynchrone Antwort trägt mit, wozu sie gehört, und der
 Empfänger verwirft Fremdes. Hier ist es `fuerAdresse` an jeder Mitleser-Meldung. Eine überholte
 Antwort ist schlimmer als keine — sie sieht aus wie ein Ergebnis.
+
+**Die Kehrseite (16.12.2026): Ein zu strenger Adressvergleich verwirft alles.** Seit F177 (13.12.)
+öffnet die Seite Prime-Titel mit `?autoplay=0`. Amazon räumt den Parameter etwa eine Sekunde nach
+dem Laden per `replaceState` weg, auch ohne jede Erweiterung. Der Mitleser stempelte seine
+Antworten mit der Startadresse samt Parameter, `amazon.js` verglich roh mit der geräumten Adresse
+und warf **jede** Antwort als überholt weg: 0 von 7 Folgen, nie Sparmodus, der 500-ms-Takt
+arbeitete dauerhaft 412 ms (Spitze 956 ms). Daniel sah es als Prime-Tab mit 100 % CPU, Hover
+hakte sekundenlang (Devils' Crest aus „Verpasst?“). Seitdem vergleicht jede Stelle an
+`fuerAdresse` nur den Schlüssel `akPrimeAdressSchluessel(…)` (`amazon-knopf-zeichnen.js`), der
+`autoplay` weglässt; Test `amazon-autoplay-adresse.test.cjs`. Hängt die Seite künftig einen
+weiteren Parameter an Prime-Links, den Amazon wegräumt, gehört er in diesen Schlüssel, und
+`node tools/prime-last-messen.mjs <adresse>` misst vor dem Merge, ob der Sparmodus greift.
+
+### Der Takt und sein Sparmodus
+
+(Aus dem Kommentar an `taktBremse()` in `amazon.js` hierher verlegt, 16.12.2026.)
+
+**Der Takt hält an, sobald es nichts mehr zu tun gibt.** Gemessen am 25.08.2026 in Daniels
+Sitzung: `taktSchnitt: 226 ms` bei einem Takt von 500 ms, die Erweiterung verbrauchte **45 % der
+Zeit**, Spitze 417 ms. Der Quelltext einer Prime-Seite ist dabei **2,2 Millionen Zeichen** groß,
+nicht die zuvor angenommene knappe Million.
+
+Das ist die Erklärung für „it impacts performance drastically“: Nicht eine teure Einzelstelle,
+sondern zwanzig Regex-Läufe über zwei Megabyte, zweimal je Sekunde, **auch wenn längst alles
+gelesen ist**.
+
+Ist der Zählstand vollständig, alle Folgen der Staffel liegen vor, ändert weiteres Lesen nichts
+mehr. Der Takt geht dann auf vier Sekunden und kehrt sofort zurück, sobald sich Adresse oder
+Zählstand ändern. Das ist derselbe Gedanke, den `amazon-leser.js` mit seinem gemächlichen Modus
+schon verfolgt.
+
+**Leerlauf-Bremse (16.12.2026):** Der Sparmodus griff nur bei vollständigem Zählstand. Ein Fehler,
+der jede Antwort verwirft (`?autoplay=0`, siehe oben), hielt den teuren Takt deshalb endlos am
+Laufen. Jetzt spart der Takt auch, wenn `letzterFortschritt` 30 s alt ist (`LEERLAUF_MS`);
+Fortschritt, Adress- oder Titelwechsel holen den 500-ms-Takt zurück. Der Diagnosebericht nennt
+`leerlauf`. Gemessen am Mutanten mit dem alten rohen Vergleich: Rechenanteil 83 % → 10 %.
+Messung und Budget: `node tools/prime-last-messen.mjs <adresse>` (lokal, headless; rot bei Takt
+über 50 ms oder ohne Sparmodus nach 40 s). Wer Anbieterlinks oder den Takt ändert, legt die
+Messzeilen in den PR (Bauer-Blatt `bauer-code.md`, Prüfer K5c).
 
 
 ### Ein `let` weiter unten ist kein `undefined`, sondern ein Absturz
@@ -1973,8 +2013,8 @@ Daniel: „man kann die extension einfach alle staffeln durchgehen und melden la
 (wenn nicht bereits getan), das geht schneller und ist sowieso das ziel alles zu melden".
 
 Seit 4.21.8 prüft sie die angezeigte Staffel, wenn dort etwas offen ist, und geht danach jede
-noch nicht besuchte Staffel im Menü durch (`selbstStaffelnBesucht` [Stand 11.12.2026: entfallen, Commit acf0d1864], Schlüssel über
-`menueSchluessel()` [Stand 11.12.2026: entfallen, Commit acf0d1864], weil Menüeintrag „Staffel 2 (27 Folgen)" und Knopf „Staffel 2" sich
+noch nicht besuchte Staffel im Menü durch (`selbstStaffelnBesucht` [11.12.: entfallen, Commit acf0d1864], Schlüssel über
+`menueSchluessel()` [11.12.: entfallen, Commit acf0d1864], weil Menüeintrag „Staffel 2 (27 Folgen)" und Knopf „Staffel 2" sich
 unterscheiden). Ein Lauf ohne neue Meldung macht die Staffel fertig (`selbstStaffelnGeprueft`),
 sonst drehte eine uneinheitliche Randprobe endlos.
 
@@ -2004,7 +2044,7 @@ Konsole — Daniel hielt das stille Ende für ein Hängen.
 - **Der Zuordner liest `staffel` in Netflix' Zählung, sobald die Meldung Netflix' Staffelliste
   trägt** (`ordneMeldungZu`: `anbieter.seq === meldung.staffel`). Bei Titeln, deren Folgen nur
   Nummern als Titel haben, ist das der einzige Weg (Daniel). Bei unklarer eigener Staffel geht
-  deshalb Netflix' Zahl mit — nur zusammen mit der Liste (`netflixStaffelFuerZuordner`; Stand 11.12.2026: entfallen, Commit 255e6cec1), ohne
+  deshalb Netflix' Zahl mit — nur zusammen mit der Liste (`netflixStaffelFuerZuordner`; 11.12.: entfallen, Commit 255e6cec1), ohne
   `titelId`.
 - **Der Staffelname aus dem Menü geht mit jeder Meldung hinaus** — in der Notiz („— Netflix:
   Golden Wind") und als `staffelText`. Dabei gemessen: Die Notiz der Einzelmeldung lautete
@@ -2053,7 +2093,7 @@ sind wie im Menü, der Leser nichts mehr nachlädt (`leserLaedtNach`, aus dem Ab
 Liste drei Sekunden ruht; nach 40 Sekunden geht es mit dem weiter, was da ist (Spur
 „gesammelt"). Danach prüft `selbstStartenSchritt()` jede Staffel mit offenen Folgen über
 `DURCHLAUF.folgen = gruppe` — die Leser-Liste bleibt über die Player-Besuche hinweg erhalten, das
-Menü wird nicht mehr angefasst. Die Menü-Logik (`menueSchluessel`, `naechsteOffeneNetflixStaffel` [Stand 11.12.2026: beide entfallen, Commit acf0d1864],
+Menü wird nicht mehr angefasst. Die Menü-Logik (`menueSchluessel`, `naechsteOffeneNetflixStaffel` [11.12.: beide entfallen, Commit acf0d1864],
 Wechsel-Warten) ist entfernt.
 
 **Nachtrag 4.22.2 (24.09.2026): „Offen" entscheiden die Folgenkennungen, nicht die Zuordnung.**
@@ -2080,7 +2120,7 @@ Die Staffeln stammen aus `seasons` im Quelltext. Gemessen am 25.09.2026 an Narut
 
 Suchaufträge überspringt der Durchgang (seit 31.10.2026 nicht mehr, siehe „Durchgang durch Suchaufträge“); welcher Treffer gemeint ist, entscheidet Daniel. Hängt eine Seite eine Minute, wird sie übersprungen. Das Ende steht im Dialog, der Verlauf im Bericht unter `durchgang`. Zwei Fallen, beide im Sandkasten gefunden (`amazon-durchgang.test.cjs`):
 
-- Nach `location.href = …` läuft der Takt auf der alten Seite weiter, bis der Browser sie verlässt. Ohne Sperre (`primeVerlassen`; Stand 11.12.2026: entfallen, Commit 733c3df73) sprang der Durchgang zweimal und ließ eine Staffel aus.
+- Nach `location.href = …` läuft der Takt auf der alten Seite weiter, bis der Browser sie verlässt. Ohne Sperre (`primeVerlassen`; 11.12.: entfallen, Commit 733c3df73) sprang der Durchgang zweimal und ließ eine Staffel aus.
 - Die Amazon-Sandkästen stellen die Uhr je `setInterval` um 500 ms vor. Ein zusätzliches Intervall ließ in `amazon-uebersicht.test.cjs` die Zeit doppelt so schnell laufen. Der Durchgang taktet deshalb über eine `setTimeout`-Kette.
 
 
@@ -2670,7 +2710,7 @@ Daniel (Prime, Arifureta, 21:19/21:22): Nach der Meldung stand „gemeldet ✓",
 
 ## Das Urteil erreicht auch spät entstandene Wege (17.10.2026)
 
-Bestandsbau rot: `spracheOffenTrotzMeldung` 19 Treffer, erlaubt 7 (12 neue Prime-Wege, sichtbar nach den neuen Urteilen aus `folgen-zuordnung.json`). **Ursache:** `urteilSchliesstLuecken` läuft in Phase 10; JustWatch-Wege (11-2: Trigun, Digimon, Yu-Gi-Oh! Zexal II, Urusei Yatsura) und Termin-Wege (11-7: fünf Demon-Slayer-Titel, Samurai Girls 1/2, Danganronpa) entstehen danach und bekamen das Urteil nie. **Fix:** `urteilSchliesstSpaeteLuecken` in `bau/urteil-schliesst-luecken.ts:48` (Aufruf über `schliesseSpaeteLuecken` in `13-schreiben.ts:93`), nach der Anreicherung (13-1 setzt `kanal`) und vor dem Kanal-Erbe; ein Termin-Weg mit Urteil verliert `herkunft: 'termin'`. Bau und Prüfung fragen dasselbe Prädikat (`lib/urteil-weg.ts`): kein Ja auf einem Prime-Kanal (Handbeleg-Adresse oder `kanal` am Weg) und keins, wenn alle Termine des Anbieters `sprache` tragen (sonst bricht `deutschNurAusSpracheTermin` ab). Ein gemischtes Urteil (Trigun: einzelne Folgen „nicht verfügbar“, die übrigen deutsch) ist ein Ja: „nicht verfügbar“ sagt nichts über den Ton. **Bilanz** (Bau-Vergleich d06dbfa17 gegen den Fix, Prüfung auf beiden Ausgaben): 19 → 4 (die vier Netflix-Cartoons aus der alten Grenze). **Offen:** Phase 10 wendet das Urteil weiter ohne die Sprach-Termin-Ausnahme an; ein Kanal-Ja aus Rohfolgen behandelt PR 1394.
+Bestandsbau rot: `spracheOffenTrotzMeldung` 19 Treffer, erlaubt 7 (12 neue Prime-Wege, sichtbar nach den neuen Urteilen aus `folgen-zuordnung.json`). **Ursache:** `urteilSchliesstLuecken` läuft in Phase 10; JustWatch-Wege (11-2: Trigun, Digimon, Yu-Gi-Oh! Zexal II, Urusei Yatsura) und Termin-Wege (11-7: fünf Demon-Slayer-Titel, Samurai Girls 1/2, Danganronpa) entstehen danach und bekamen das Urteil nie. **Fix:** `urteilSchliesstSpaeteLuecken` in `bau/urteil-schliesst-luecken.ts:48` (Aufruf über `schliesseSpaeteLuecken` in `13-schreiben.ts:94`), nach der Anreicherung (13-1 setzt `kanal`) und vor dem Kanal-Erbe; ein Termin-Weg mit Urteil verliert `herkunft: 'termin'`. Bau und Prüfung fragen dasselbe Prädikat (`lib/urteil-weg.ts`): kein Ja auf einem Prime-Kanal (Handbeleg-Adresse oder `kanal` am Weg) und keins, wenn alle Termine des Anbieters `sprache` tragen (sonst bricht `deutschNurAusSpracheTermin` ab). Ein gemischtes Urteil (Trigun: einzelne Folgen „nicht verfügbar“, die übrigen deutsch) ist ein Ja: „nicht verfügbar“ sagt nichts über den Ton. **Bilanz** (Bau-Vergleich d06dbfa17 gegen den Fix, Prüfung auf beiden Ausgaben): 19 → 4 (die vier Netflix-Cartoons aus der alten Grenze). **Offen:** Phase 10 wendet das Urteil weiter ohne die Sprach-Termin-Ausnahme an; ein Kanal-Ja aus Rohfolgen behandelt PR 1394.
 
 ## „nichts da" nimmt den Titel sofort aus der Liste: Netflix und Disney+ (4.31.9, 21.10.2026)
 
@@ -2754,9 +2794,9 @@ Daniel (Prime, 23:27 „Vom Landei zum Schwertheiligen“ Staffel 2; 23:29/23:32
 Nur die Erweiterung ändert sich; Worker und D1-Schema bleiben. Neue Dateien: `extension/prime-durchgang-suche.js` (reine Rechnung auf dem Lauf-Objekt), `extension/prime-treffer-kopf.js`.
 
 - **Staffeln einer ASIN (Miraculous):** Das Dropdown führt 24 Staffeln plus „Tagebuch Besonders“ und „Besonders“ unter B0B6HHFR44. Der Plan hielt nur Kennungen und verwarf jede zweite Staffel derselben ASIN. Ein Planeintrag ist jetzt die Kennung (erste Staffel dieser ASIN) oder `<Kennung><Query des seasonLink>` (`?ref_=atv_dp_season_select_sN`); `amazon-leser.js` reicht dafür `link` durch, `frameFertig` zusätzlich `gewaehlt`. Das ist dieselbe Unterscheidung, mit der der Leser Sammel-Kennungen (JoJo) pro Seite trennt (`staffelAusAdresse`). **Nicht gemessen:** Wie die echte Miraculous-Seite die 26 Einträge benennt, wurde von hier aus nicht abgerufen; die Fixture im Test (`amazon-durchgang.test.cjs`) ist nach dem Aufbau der Zexal-Fixture und Daniels Beschreibung gebaut. Zeigt der Durchgang bei Miraculous weniger als 26 Seiten, nennt das Tagebuch des Berichts (`durchgang-plan`) die gefundenen Einträge. Von Hand geöffnete Seiten melden weiter nur die gezeigte Staffel; ein „Alle Staffeln dieser Seite“ ohne Durchgang gibt es nicht.
-- **Suchaufträge:** Sind die Titel der Liste durch, öffnet der Lauf die Suchseite als Frame (mit dem deutschen `suchbegriff`). Der Such-Frame liest die Karten (`suchTreffer`, `beurteileTreffer`) und meldet dem Lauf seine **genauen** Treffer plus die von Daniel bestätigte Auswahl (`akPrimeSucheUrteil`; Stand 11.12.2026: entfallen, Commit 566991de2; frühestens nach 3 s, bei nicht gelesener Liste Fehlschlag nach 25 s). Der Lauf besucht jeden Treffer wie einen Titel samt Staffeln, **einen Frame zugleich**, weil der Auftrag (`suchauftragMerken`, mit `zielAsin`) nur einmal im Tab-Speicher liegt. Nur „ähnliche“ Treffer oder keiner: nichts wird besucht oder als „nicht bei Prime“ gemeldet, der Auftrag steht benannt auf der Liste „offen (Fehler beim Melden)“ im Schluss. Welcher Treffer zum Titel gehört, entscheidet weiter der Abgleich und der Meldeknopf der Zielseite. **Grenze:** Dass ein Suchauftrag erst nach allen Staffeln geschlossen wird, kann der Worker nicht abbilden (die Erwartung kennt Kennungen, keine Staffeln); schließt der Worker den Auftrag nach der ersten Meldung, laufen die übrigen Staffeln im selben Lauf trotzdem weiter, weil der Lauf seinen Plan führt und nicht `istGemeldet`.
+- **Suchaufträge:** Sind die Titel der Liste durch, öffnet der Lauf die Suchseite als Frame (mit dem deutschen `suchbegriff`). Der Such-Frame liest die Karten (`suchTreffer`, `beurteileTreffer`) und meldet dem Lauf seine **genauen** Treffer plus die von Daniel bestätigte Auswahl (`akPrimeSucheUrteil`; 11.12.: entfallen, Commit 566991de2; frühestens nach 3 s, bei nicht gelesener Liste Fehlschlag nach 25 s). Der Lauf besucht jeden Treffer wie einen Titel samt Staffeln, **einen Frame zugleich**, weil der Auftrag (`suchauftragMerken`, mit `zielAsin`) nur einmal im Tab-Speicher liegt. Nur „ähnliche“ Treffer oder keiner: nichts wird besucht oder als „nicht bei Prime“ gemeldet, der Auftrag steht benannt auf der Liste „offen (Fehler beim Melden)“ im Schluss. Welcher Treffer zum Titel gehört, entscheidet weiter der Abgleich und der Meldeknopf der Zielseite. **Grenze:** Dass ein Suchauftrag erst nach allen Staffeln geschlossen wird, kann der Worker nicht abbilden (die Erwartung kennt Kennungen, keine Staffeln); schließt der Worker den Auftrag nach der ersten Meldung, laufen die übrigen Staffeln im selben Lauf trotzdem weiter, weil der Lauf seinen Plan führt und nicht `istGemeldet`.
 - **Übersicht der Suchseite:** Die Kästen sind vorbefüllt (auch bei „ähnlich“) und dienen als Ausschluss, darüber steht „Alles angehakt – nimm ab, was nicht zum Titel gehört.“ Die Jahreswarnung („Diese Seite ist von …“) entfällt auf Seiten der bestätigten Auswahl (Ribbit: deutsche Fassung 2020, Film von 2014).
-- **Runde 1 des Prüfers (31.10.2026):** Der Such-Frame hat eigenen Takt und Zustand (`SUCHE_IM_FRAME`, `sucheFrame`; Stand 11.12.2026: `sucheFrame` entfallen, Commit 566991de2; vor dem Warten auf die Kennung angemeldet): Auf `/s` gibt es nie eine Kennung, das Skript wartet dort bis zu fünf Minuten, und ein Takt am Skriptende wurde nie erreicht. `amazon-durchgang-takt.test.cjs` lädt das ganze Skript auf `/s` und belegt Takt und Antwort. `akPrimePlanEintraege` meldet jeden Eintrag, der nicht in den Plan kommt (keine Kennung, kein Link, gleicher Link), mit Grund in der Plan-Spur und als Warnzeile auf der Handliste („Name · Dropdown: N von M Einträgen nicht unterscheidbar“). Eine gti geht ohne Query in `akPrimeFrameAdresse` und `gtiMerken`; die Handliste nennt den Namen auch bei einer fehlgeschlagenen Suche.
+- **Runde 1 des Prüfers (31.10.2026):** Der Such-Frame hat eigenen Takt und Zustand (`SUCHE_IM_FRAME`, `sucheFrame`; 11.12.: `sucheFrame` entfallen, Commit 566991de2; vor dem Warten auf die Kennung angemeldet): Auf `/s` gibt es nie eine Kennung, das Skript wartet dort bis zu fünf Minuten, und ein Takt am Skriptende wurde nie erreicht. `amazon-durchgang-takt.test.cjs` lädt das ganze Skript auf `/s` und belegt Takt und Antwort. `akPrimePlanEintraege` meldet jeden Eintrag, der nicht in den Plan kommt (keine Kennung, kein Link, gleicher Link), mit Grund in der Plan-Spur und als Warnzeile auf der Handliste („Name · Dropdown: N von M Einträgen nicht unterscheidbar“). Eine gti geht ohne Query in `akPrimeFrameAdresse` und `gtiMerken`; die Handliste nennt den Namen auch bei einer fehlgeschlagenen Suche.
 - **Frame-Tagebuch:** Scheitert ein Frame, trägt die Antwort seine letzten acht Knopftexte mit Millisekunden seit Seitenstart (`tagebuch`), die Spur `durchgang-seite` im Bericht zeigt sie.
 
 ## Suchaufträge sind nur noch eine Auswahl (20.11.2026)
@@ -2863,7 +2903,7 @@ Nachtrag 16.11.2026 (Endzeile): `besucht` der Endzeile nennt Zähler plus zurüc
 
 ## Prüflisten-Dialog: eine Sammelanfrage statt einer je Titel (16.11.2026, Issue 4058)
 
-Anlass: Der Klick auf „Anime-Kalender N“ (Netflix) wartete bis zu 1,5 s, weil `dialogOeffnen()` je Titel `?gemeldet=` fragte (98 bis 230 Anfragen je Klick). Jetzt: Worker-Route `?gemeldet-liste=<Endungen>&vor=<Anfang>` (`worker/src/pruefung-gemeldet-sammel.ts`, Riegel 400 Adressen, Edge-Cache 120 s, Schlüsselabfragen in `DB.batch`), Client `akGemeldetSammel` in `netflix-uebernahme.js:86` (den Namen `akMeldungenSammeln` gibt es im Code nicht; Stand 11.12.2026: entfernt, Commit 86570652a). Der Dialog öffnet sofort mit dem bekannten Stand und zeichnet sich mit der einen Antwort neu (`dialogNeuZeichnen`); ein Worker ohne die Route (403) löst den Rückfall je Reihe aus. Nicht umgestellt: `akNetflixUebernahme` und Disney+ (`frischGemeldet`, je Adresse, 30 Minuten in `localStorage` gemerkt, Takt statt Klick), ADN (eine Adresse je Seite), Amazon (`?zaehlen=1`, eine Anfrage).
+Anlass: Der Klick auf „Anime-Kalender N“ (Netflix) wartete bis zu 1,5 s, weil `dialogOeffnen()` je Titel `?gemeldet=` fragte (98 bis 230 Anfragen je Klick). Jetzt: Worker-Route `?gemeldet-liste=<Endungen>&vor=<Anfang>` (`worker/src/pruefung-gemeldet-sammel.ts`, Riegel 400 Adressen, Edge-Cache 120 s, Schlüsselabfragen in `DB.batch`), Client `akGemeldetSammel` in `netflix-uebernahme.js:86` (den Namen `akMeldungenSammeln` gibt es im Code nicht; 11.12.: entfernt, Commit 86570652a). Der Dialog öffnet sofort mit dem bekannten Stand und zeichnet sich mit der einen Antwort neu (`dialogNeuZeichnen`); ein Worker ohne die Route (403) löst den Rückfall je Reihe aus. Nicht umgestellt: `akNetflixUebernahme` und Disney+ (`frischGemeldet`, je Adresse, 30 Minuten in `localStorage` gemerkt, Takt statt Klick), ADN (eine Adresse je Seite), Amazon (`?zaehlen=1`, eine Anfrage).
 Zählweise: Ob D1 eine `batch`-Anweisung einzeln oder den Aufruf als Ganzes zählt, ist offen (`pruefung-speichern.ts` sagt einzeln); der Test hält darum die Aufrufe klein (16 Batches zu höchstens 50 bei 400 Adressen) und beweist die Zählung nicht.
 
 ## Netflix-Durchgang: ein Urteil je Titel, gemeldet heißt fertig (17.11.2026, Issue 4071 Schnitt 1)

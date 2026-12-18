@@ -58,7 +58,7 @@ kommentar_setzen() {
 
 # Ein PR; Rückgabe 0 = bearbeitet (auch „bleibt“), 1 = ein Schritt scheiterte. Freigegebene Nummern sammelt FREIGEGEBEN.
 erneut_pr() {
-  local nr="$1" titel ergebnis befund text datei entscheidung
+  local nr="$1" titel ergebnis befund body text datei entscheidung
   titel="$(gh pr view "$nr" --json title -q .title)" || return 1
   case "$titel" in
     "$MARKE_ROT"*) ;;
@@ -66,6 +66,9 @@ erneut_pr() {
   esac
   ergebnis="$(erneut_befund "$nr")" || { echo "::warning::PR $nr: Zweig oder main nicht abrufbar, nichts geändert."; return 1; }
   befund="${ergebnis%%$'\n'*}"
+  # Ein Probebau-Rot (Datensatzbau, check:bestand) sieht diese Neuprüfung nie: Grün aus check:logic gibt so einen PR nicht frei (18.12.2026).
+  body="$(gh pr view "$nr" --json body -q .body)" || return 1
+  befund="$(printf '%s' "$body" | node "$WURZEL/tools/rote-sammler-erneut.mjs" probebau-befund "$befund")" || return 1
   text="${ergebnis#*$'\n'}"
   datei="$(mktemp)"
   entscheidung="$(printf '%s\n' "$text" | node "$WURZEL/tools/rote-sammler-erneut.mjs" entscheide "$befund" "$datei")" || { rm -f "$datei"; return 1; }

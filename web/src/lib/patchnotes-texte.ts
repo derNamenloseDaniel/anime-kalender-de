@@ -1,6 +1,9 @@
 /** Texte des Dialogs „Neu auf der Webseite“ — eigene Datei, damit sie samt Dialog erst beim Klick geladen werden (die Seite ist nur deutsch). */
 export const PT = {
   knopf: 'Neu auf der Webseite',
+  /** Kasten oben im Dialog: Einträge, die neuer sind als die Fassung dieses Tabs (Daniel, 16.12.2026). */
+  neuladenKasten: 'Neuladen für folgende Patches',
+  neuladenKnopf: 'Neu laden',
   neu: ' (Neues seit dem letzten Besuch)',
   kicker: 'Patch Notes',
   titel1: 'Neu auf',

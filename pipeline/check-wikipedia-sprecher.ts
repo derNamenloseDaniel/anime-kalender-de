@@ -1,5 +1,5 @@
 /**
- * Sprechertabellen aus de.wikipedia (Vorstufe, `pipeline/lib/wikipedia-sprecher.ts`): die 68 abgerufenen Abschnitte
+ * Sprechertabellen aus de.wikipedia (Vorstufe, `pipeline/lib/wikipedia-sprecher.ts`): die 73 abgerufenen Abschnitte
  * „Synchronisation“ unter `pipeline/fixtures/wikipedia-sprecher/` (Stand 22.11.2026 und 26.11.2026) und Kleinstfälle für jede Weiche
  * des Parsers (Kopf mit rowspan/colspan, <br>, <small>, Strich als „kein Sprecher“, Verweise, Vorlagen, Links, keine deutsche Spalte).
  * Dazu die Handliste Seite → Titel. Kein Netzabruf. Aufruf: `npm run check:logic`.
@@ -57,7 +57,7 @@ const tab = (kopf: string, ...zeilen: string[]): string => `{| class="wikitable"
 const einfach = liesSprechertabelle(tab('! Rolle !! Japanisch !! Deutsch', '| A || [[X]] || [[P|Anna]]', '| B || Y || Berta<ref name="q">{{Vorlage|a=b}}</ref>', '| C || Z || {{Vorlage|a=b}}'))
 pruefe('Link, Verweis und Vorlage; Zeile ohne Sprecher entfällt', einfach.zeilen.map(kurz).join(';') === 'A=Anna[];B=Berta[]', einfach.zeilen.map(kurz))
 const zwei = liesSprechertabelle(tab('! Rolle !! Deutsch (Serie) !! Deutsch (Film)', '| A || Anna || —', '| B || – || Berta', '| C || - || '))
-pruefe('Striche und leere Zellen sind kein Sprecher; zwei deutsche Spalten ohne Unterkopf', zwei.zeilen.map(kurz).join(';') === 'A=Anna[];B=Berta[]', zwei.zeilen.map(kurz))
+pruefe('Striche und leere Zellen sind kein Sprecher; zwei deutsche Spalten ohne Unterkopf: die Klammer der Überschrift ist die Fassung (N-426)', zwei.zeilen.map(kurz).join(';') === 'A=Anna[Serie];B=Berta[Film]', zwei.zeilen.map(kurz))
 const zweiKopf = liesSprechertabelle('{| class="wikitable"\n! rowspan="2"| Rolle !! colspan="2"| Deutsch\n|-\n! Alt !! Neu\n|-\n| A || Anna || Anja\n|}')
 pruefe('rowspan/colspan: Rolle bleibt Spalte 0, Unterköpfe werden Zusatz', zweiKopf.zeilen.map(kurz).join(';') === 'A=Anna[Alt]+Anja[Neu]', zweiKopf.zeilen.map(kurz))
 const zweiKopfSpalte = liesSprechertabelle('{| class="wikitable"\n! rowspan="2"| Rolle !! colspan="2"| Japanisch !! rowspan="2"| Deutsch\n|-\n! Alt !! Neu\n|-\n| A || Ja || Jo || Anna\n|}')
@@ -108,16 +108,50 @@ pruefe('fünf falsche Stimmen verworfen, Zeile ohne Stimme entfällt, Berta blei
 pruefe('Meldung nennt Rolle, Sprecher und Grund', w.verworfen[0] === 'Aoi Kaguragi → „Aoi Kaguragi“ (Sprecher gleich Rolle)' && w.verworfen[1] === 'Aoi Kaguragi → „N. N.“ (Platzhalter)', w.verworfen)
 pruefe('echter Sprecher mit „N“ im Namen ist kein Platzhalter', !istPlatzhalter('Nils Nolte') && istPlatzhalter('N.N.') && istPlatzhalter('???'))
 
+console.log('N-426: Kopf „Synchronsprecher“, zwei Fassungen in zwei Spalten, verrutschte Spalten (Seven Deadly Sins, Bleach, Strike Witches, Stand 16.12.2026)')
+const sds = sprecherAusSeite(fixture('seven-deadly-sins'))
+pruefe('Seven Deadly Sins: Kopf „Synchronsprecher“ neben japanischer Spalte gilt, 57 Rollen', sds.deutscheSpalte && sds.abschnitt === 'Synchronisation' && sds.zeilen.length === 57, sds.zeilen.length)
+pruefe('Seven Deadly Sins: Meliodas und Hawk deutsch, kein japanischer Sprecher darunter', kurz(sds.zeilen[0]) === 'Meliodas=Patrick Bach[]' && kurz(zeile(sds.zeilen, 'Hawk')) === 'Hawk=Daniela Reidies[]' && !JSON.stringify(sds.zeilen).includes('Kaji'), sds.zeilen.slice(0, 2).map(kurz))
+pruefe('Seven Deadly Sins: ohne Abschnitt wirkt der Kopf nur mit japanischer Spalte daneben (hier vorhanden)', liesSprechertabelle(fixture('seven-deadly-sins')).zeilen.length === 57)
+pruefe('Kopf „Synchronsprecher“ allein ohne Abschnitt: keine deutsche Spalte (unklar, welche Sprache)', !liesSprechertabelle(tab('! Rolle !! Synchronsprecher', '| A || Anna')).deutscheSpalte)
+pruefe('Kopf „Synchronsprecher“ allein im Abschnitt „Synchronisation“: deutsche Spalte', liesSprechertabelle(tab('! Rolle !! Synchronsprecher', '| A || Anna'), true).zeilen.map(kurz).join(';') === 'A=Anna[]')
+pruefe('Kopf „Synchronsprecher (deutsch)“ neben „Seiyū“', lesen(tab('! Rolle !! Seiyū !! Synchronsprecher (deutsch)', '| A || Ja || Anna')) === 'A=Anna[]')
+pruefe('Kopf „Synchronsprecher“ allein: die Seitenfunktion meldet den Abschnitt „Synchronisation“ an den Parser', sprecherAusSeite(`== Synchronisation ==\n${tab('! Rolle !! Synchronsprecher', '| A || Anna')}`).zeilen.map(kurz).join(';') === 'A=Anna[]')
+pruefe('„Synchronsprecher (englisch)“ neben „Seiyū“ und im Abschnitt wird nicht gelesen (fremde Sprache, Auflage 6993)', !liesSprechertabelle(tab('! Rolle !! Seiyū !! Synchronsprecher (englisch)', '| A || Ja || Anna')).deutscheSpalte && !liesSprechertabelle(tab('! Rolle !! Synchronsprecher (Französisch)', '| A || Anna'), true).deutscheSpalte && liesSprechertabelle(tab('! Rolle !! Seiyū !! Synchronsprecher (deutsch)', '| A || Ja || Anna')).deutscheSpalte)
+pruefe('„Japanische Synchronsprecher“ wird auch im Abschnitt nie deutsch', !liesSprechertabelle(tab('! Rolle !! Japanische Synchronsprecher', '| A || Ja'), true).deutscheSpalte)
+const bleach = sprecherAusSeite(fixture('bleach'))
+pruefe('Bleach: zwei deutsche Spalten, 47 Rollen', bleach.deutscheSpalte && bleach.zeilen.length === 47, bleach.zeilen.length)
+pruefe('Bleach: Ichigo mit Fassung aus der Überschrift (1. und 2. Synchro)', kurz(zeile(bleach.zeilen, 'Ichigo Kurosaki')) === 'Ichigo Kurosaki=Konrad Bösherz[1. Synchro, 2008/2018]+Felix Mayer[2. Synchro, 2023/2024]', kurz(zeile(bleach.zeilen, 'Ichigo Kurosaki')))
+pruefe('Bleach: gleicher Sprecher in beiden Fassungen bleibt zweimal, je mit seiner Fassung (Isshin)', kurz(zeile(bleach.zeilen, 'Isshin Kurosaki')) === 'Isshin Kurosaki=Hans Bayer[1. Synchro, 2008/2018]+Hans Bayer[2. Synchro, 2023/2024]', kurz(zeile(bleach.zeilen, 'Isshin Kurosaki')))
+const gans = sprecherAusSeite(fixture('gans-im-gluck'))
+pruefe('Gans im Glück: „Deutscher Sprecher (Kino)“ und „(Netflix)“ tragen die Fassung', kurz(zeile(gans.zeilen, 'Peng')) === 'Peng=Markus Pfeiffer[Kino]+Rainer Doering[Netflix]', kurz(zeile(gans.zeilen, 'Peng')))
+pruefe('Klammern gleich oder fehlend: kein Zusatz erfunden', lesen(tab('! Rolle !! Deutsch (Serie) !! Deutsch (Serie)', '| A || Anna || Anja')) === 'A=Anna[]+Anja[]' && lesen(tab('! Rolle !! Deutsch (Serie) !! Deutsch', '| A || Anna || Anja')) === 'A=Anna[]+Anja[]')
+pruefe('Ein Unterkopf geht der Klammer vor (Baki bleibt)', kurz(zeile(baki.zeilen, 'Baki Hanma')).includes('[1. Serie (2001)]'))
+pruefe('Ein Unterkopf geht der Klammer vor (Kleinstfall: zwei Spalten mit Klammer und Unterkopf)', lesen('{| class="wikitable"\n! rowspan="2"| Rolle !! Deutsch (Serie) !! Deutsch (Film)\n|-\n! Alt !! Neu\n|-\n| A || Anna || Anja\n|}') === 'A=Anna[Alt]+Anja[Neu]')
+pruefe('Eine einzelne deutsche Spalte mit Klammer behält keinen Zusatz („Deutsch (Serie)“ ist keine Fassung)', lesen(tab('! Rolle !! Deutsch (Serie)', '| A || Anna')) === 'A=Anna[]')
+const strike = sprecherAusSeite(fixture('strike-witches'))
+pruefe('Strike Witches: rowspan „Geschwader“ verschiebt die deutsche Spalte nicht, 11 Rollen', strike.deutscheSpalte && strike.zeilen.length === 11 && strike.verworfeneTabellen === 0, strike.zeilen.length)
+pruefe('Strike Witches: Mio und Minna mit deutscher Sprecherin, keine „Staffel“-Zelle als Sprecher', kurz(zeile(strike.zeilen, 'Mio Sakamoto')) === 'Mio Sakamoto=Esra Vural[]' && kurz(zeile(strike.zeilen, 'Minna-Dietlinde Wilcke')) === 'Minna-Dietlinde Wilcke=Alice Bauer[]' && !JSON.stringify(strike.zeilen).includes('Staffel'), strike.zeilen.map(kurz))
+const bullet = sprecherAusSeite(fixture('bullet-bullet'))
+pruefe('Bullet/Bullet: rowspan in der japanischen Spalte, Navi nicht mehr verschluckt (38 statt 31 Rollen)', bullet.zeilen.length === 38 && kurz(zeile(bullet.zeilen, 'Navi')) === 'Navi=Annika Tenter[]', bullet.zeilen.length)
+pruefe('rowspan in der Rollenspalte: die Rolle gilt auch in der Folgezeile', lesen(tab('! Rolle !! Deutsch', '| rowspan="2"| A || Anna', '| Berta')) === 'A=Anna[];A=Berta[]')
+pruefe('rowspan im Kleinstfall: Folgezeile ohne die Zelle liest die Sprecherin aus der richtigen Spalte', lesen(tab('! Rolle !! Gruppe !! Japanisch !! Deutsch', '| A || rowspan="2"| G || Ja || Anna', '| B || Jo || Berta')) === 'A=Anna[];B=Berta[]')
+const zuBreit = liesSprechertabelle(tab('! Rolle !! Japanisch !! Deutsch', '| A || x || Anna || Zugabe'))
+pruefe('Datenzeile breiter als der Kopf: Tabelle verworfen und gezählt, keine Sprecher', !zuBreit.deutscheSpalte && zuBreit.zeilen.length === 0 && zuBreit.verworfeneTabellen === 1, zuBreit)
+const zweiTabellen = sprecherAusSeite(`== Synchronisation ==\n${tab('! Rolle !! Japanisch !! Deutsch', '| A || x || Anna || Zugabe')}\n${tab('! Rolle !! Deutsch', '| B || Berta')}`)
+pruefe('Nach einer verworfenen Tabelle wird die nächste gelesen, die verworfene bleibt gezählt', zweiTabellen.zeilen.map(kurz).join(';') === 'B=Berta[]' && zweiTabellen.verworfeneTabellen === 1, zweiTabellen)
+pruefe('Seite mit nur verworfener Tabelle: keine deutsche Spalte, Zählung bleibt', sprecherAusSeite(`== Synchronisation ==\n${tab('! Rolle !! Japanisch !! Deutsch', '| A || x || Anna || Zugabe')}`).verworfeneTabellen === 1)
+
 console.log('Handliste')
 type Eintrag = { seite: string; fixture: string; titel: { id: number; fassung?: string; unsicher?: string }[] }
 const liste = yaml.load(readFileSync(join(REPO, 'data', 'wikipedia-sprecher-seiten.yaml'), 'utf8')) as Eintrag[]
-pruefe('68 Seiten, jede einmal, jede mit eigener Fixture-Datei', liste.length === 68 && new Set(liste.map((e) => e.seite)).size === 68 && new Set(liste.map((e) => e.fixture)).size === 68, liste.length)
+pruefe('73 Seiten, jede einmal, jede mit eigener Fixture-Datei', liste.length === 73 && new Set(liste.map((e) => e.seite)).size === 73 && new Set(liste.map((e) => e.fixture)).size === 73, liste.length)
 pruefe('die vier ersten Seiten wie auf der Wikipedia', liste.slice(0, 4).map((e) => e.seite).join('|') === 'Yū Yū Hakusho|Grappler Baki|Meisterdetektiv Ron Kamonohashi|Ranma ½', liste.map((e) => e.seite))
 pruefe('jede Fixture-Datei liegt vor und liefert Zeilen oder (Ron) keine deutsche Spalte', liste.every((e) => liesSprechertabelle(fixture(e.fixture.replace(/\.wikitext$/, ''))).deutscheSpalte === (e.seite !== 'Meisterdetektiv Ron Kamonohashi')))
 pruefe('jedes Ziel hat eine Kennung', liste.every((e) => e.titel.length > 0 && e.titel.every((t) => Number.isInteger(t.id))))
 const ziele = liste.flatMap((e) => e.titel)
-pruefe('Kennungen eindeutig über die Liste, 116 Ziele (darf nur steigen)', new Set(ziele.map((t) => t.id)).size === ziele.length && ziele.length >= 116, ziele.length)
-pruefe('jeder Eintrag mit `unsicher` nennt einen Grund, 15 Ziele ohne (Tabelle nennt den Titel selbst)', ziele.every((t) => t.unsicher === undefined || (typeof t.unsicher === 'string' && t.unsicher.length > 5)) && ziele.filter((t) => !t.unsicher).length === 15, ziele.filter((t) => !t.unsicher).length)
+pruefe('Kennungen eindeutig über die Liste, 138 Ziele (darf nur steigen)', new Set(ziele.map((t) => t.id)).size === ziele.length && ziele.length >= 138, ziele.length)
+pruefe('jeder Eintrag mit `unsicher` nennt einen Grund, 23 Ziele ohne (Tabelle nennt den Titel selbst)', ziele.every((t) => t.unsicher === undefined || (typeof t.unsicher === 'string' && t.unsicher.length > 5)) && ziele.filter((t) => !t.unsicher).length === 23, ziele.filter((t) => !t.unsicher).length)
 const ranmaFassungen = liste[3]!.titel.map((t) => t.fassung)
 pruefe('Fassung jedes Ziels kommt in der Tabelle vor', liste.every((e) => e.titel.every((t) => !t.fassung || liesSprechertabelle(fixture(e.fixture.replace(/\.wikitext$/, ''))).zeilen.some((z) => z.deutsch.some((d) => d.zusatz?.includes(t.fassung!))))) && ranmaFassungen.length === 3)
 
@@ -125,4 +159,4 @@ if (fehler) {
   console.error(`\n${fehler} Prüfung(en) fehlgeschlagen`)
   process.exit(1)
 }
-console.log('\nWikipedia-Sprecher: 68 Fixtures, 68 Seiten in der Handliste, alle Prüfungen ok')
+console.log('\nWikipedia-Sprecher: 73 Fixtures, 73 Seiten in der Handliste, alle Prüfungen ok')

@@ -415,12 +415,15 @@ QUELLEN=(
   # Widersprüche unserer Messung zu JustWatchs „de“ an derselben Seite, Wächter je Anbieter, Seiten ohne eigenen Weg (16.10.2026).
   daniel-zum-abarbeiten/listen/justwatch-widersprueche.md
   data/suchadressen-offen.json
+  data/disc-asin-offen.json
   # Cartoons, deren Staffelangaben sich widersprechen oder nicht zur Gesamtfolgenzahl passen (11.10.2026).
   data/cartoon-staffeln-pruefliste.json
   # Geteilte Crunchyroll-Seiten, auf denen kein Folgenbereich sicher zuzuordnen ist, mit Grund (11.10.2026).
   data/cr-teilseiten-pruefliste.json
   # Geteilte Prime-Seiten ohne eindeutigen Folgenbereich (Kanal-Titel, fehlende oder mehrdeutige Meldung), mit Grund (11.10.2026).
   data/prime-teilseiten-pruefliste.json
+  # Katalogtreffer (JustWatch-Abo mit deutschem oder unbekanntem Ton) bei Titeln ohne Weg, die nicht sicher genug für einen Weg sind, mit Grund (17.12.2026).
+  data/katalog-ohne-weg-pruefliste.json
   daniel-zum-abarbeiten/listen/12-verpasste-termine.md
   daniel-zum-abarbeiten/listen/13-tonspur-verdacht.md
   daniel-zum-abarbeiten/listen/07-crunchyroll.md

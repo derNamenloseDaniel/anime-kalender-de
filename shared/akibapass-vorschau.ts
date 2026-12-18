@@ -25,6 +25,8 @@ function titelSagtDeutsch(html: string): boolean {
  */
 export function dubVorschauDeutsch(url: string, html = ''): boolean {
   if (!istAkibapassDubVorschau(url)) return false
-  const pfad = new URL(url).pathname.replace(/\/+$/, '')
-  return /-de$/i.test(pfad) || titelSagtDeutsch(html)
+  const roh = new URL(url).pathname
+  let ende = roh.length
+  while (ende > 0 && roh.charCodeAt(ende - 1) === 47) ende-- // schlussschrägstriche ohne Regex (linear)
+  return /-de$/i.test(roh.slice(0, ende)) || titelSagtDeutsch(html)
 }

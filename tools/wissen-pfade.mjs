@@ -99,7 +99,7 @@ export function wissenPfade(text, repoPfade, ausnahme = () => null, datei = null
 
 /** Welche versionierten Dateien der Wächter prüft (sortiert). */
 export function pruefDateien(repoPfade) {
-  return [...repoPfade].filter((p) => /^docs\/wissen\/[^/]+\.md$/.test(p) || /^docs\/konzept\/.+\.md$/.test(p) || /^[^/]+\.md$/.test(p)).sort()
+  return [...repoPfade].filter((p) => /^docs\/wissen\/.+\.md$/.test(p) || /^docs\/konzept\/.+\.md$/.test(p) || /^[^/]+\.md$/.test(p)).sort()
 }
 
 /** Urteil der Ratsche: rot, wenn mehr fehlen als erlaubt; `senkbar`, wenn weniger fehlen (dann --festschreiben). */

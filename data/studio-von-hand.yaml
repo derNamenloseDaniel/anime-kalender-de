@@ -156,3 +156,37 @@
   studios: [AQUA ARIS]
   quellen:
     - https://myanimelist.net/anime/45999
+# Abruf 16.12.2026 (Wikipedia-Infobox; Auftrag N-408; 7 weitere Titel ohne eindeutige Quelle bleiben offen)
+- id: 2033
+  studios: [Kinétique]
+  quellen:
+    - https://en.wikipedia.org/wiki/Tamala_2010:_A_Punk_Cat_in_Space
+- id: 102501
+  studios: [Fantasia Animation]
+  quellen:
+    - https://en.wikipedia.org/wiki/Shaolin_Wuzang
+# Abruf 17.12.2026 (Auftrag N-445). Offen ohne Quelle: 99643 Ookami Heart (Musikvideo nach Illustrationen von Utomaru, ja.wikipedia nennt kein Studio),
+# 102473 Fengshen Bang (en.wikipedia „List of animated feature films of 1975“: Studiospalte leer), 5000002 Zorros Geheimnis (TMDB ohne Firma, Zuordnung zur Serie unbelegt).
+- id: 2941 # Elysium (2003): Infobox „studio“ nennt Big Film Entertainment, Hanho Heung-Up, Toei Animation, OLM Digital; geführt wird die erste (Hauptproduktion)
+  studios: [Big Film Entertainment]
+  quellen:
+    - https://en.wikipedia.org/wiki/Elysium_(2003_animated_film)
+- id: 9488 # Cencoroll Connect (Cencoroll 2, 2019): Stab „制作協力 CloverWorks“, „製作・配給 アニプレックス“ (Aniplex ist Produzent, kein Animationsstudio)
+  studios: [CloverWorks]
+  quellen:
+    - https://ja.wikipedia.org/wiki/%E3%82%BB%E3%83%B3%E3%82%B3%E3%83%AD%E3%83%BC%E3%83%AB2
+- id: 102234 # Die Legende des Kung Fu Kaninchens (2011): Spalte „Production company“ = „Beijing Film Academy, Tianjin Film Studio“
+  studios: [Beijing Film Academy, Tianjin Film Studio]
+  quellen:
+    - https://en.wikipedia.org/wiki/List_of_animated_feature_films_of_2011
+- id: 5000001 # Z wie Zorro – Der Film: TMDB Originaltitel 快傑ゾロ, Schlagwort „edited from tv series“; die Serie (1996) zeichnete Ashi Productions (Infobox de/ja/en)
+  studios: [Ashi Productions]
+  quellen:
+    - https://www.themoviedb.org/movie/290462
+    - https://de.wikipedia.org/wiki/Z_wie_Zorro
+    - https://ja.wikipedia.org/wiki/%E5%BF%AB%E5%82%91%E3%82%BE%E3%83%AD_(%E3%82%A2%E3%83%8B%E3%83%A1)
+# Abruf 17.12.2026 (Auftrag N-449): ohne Animationsstudio, Beleg statt offenem Mangel.
+- id: 99643 # Ookami Heart (Musikvideo 2014): ja.wikipedia „ミュージックビデオはutomaruのイラストが使用された“ (Illustrationen von Utomaru), kein Animationsstudio genannt
+  ohneStudio: Musikvideo aus Illustrationen von Utomaru, kein Animationsstudio genannt
+  quellen:
+    - https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%AA%E3%82%AB%E3%83%9F%E3%83%8F%E3%83%BC%E3%83%88

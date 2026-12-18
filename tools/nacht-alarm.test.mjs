@@ -1,4 +1,4 @@
-const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
+const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', import.meta.url)) // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 /**
  * Alarm „Nachtprüfung rot“ (`nachtAlarmZeile`, `nachtText` in tools/bestand-rot-alarm.mjs, 18.11.2026): Die Nachtprüfung (nacht-pruefung.yml) ist das Netz unter den aus der PR-Kette
  * verschobenen Prüfungen. Dieser Test bleibt in der PR-Kette (anders als tools/bestand-rot-alarm.test.mjs, das nachts läuft). Fälle: Grenze 26 h genau und eine Sekunde mehr,
@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { nachtAlarmZeile, nachtText, rotAlarmText } from './bestand-rot-alarm.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const JETZT = Date.parse('2026-11-19T12:00:00Z')
 const lauf = (conclusion, createdAt, status = 'completed', headSha = 'ffffffffffffffffffffffffffffffffffffffff') => ({ status, conclusion, createdAt, databaseId: 77, headSha })
@@ -97,7 +98,7 @@ try {
       encoding: 'utf8',
       timeout: 120_000,
       windowsHide: true,
-      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: synchro },
+      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: synchro, BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
     })
   const rot = fahre([lauf('failure', '2999-12-31T01:00:00Z')])
   assert.match(rot.stdout, /^ALARM Nachtprüfung rot \(neuester Lauf 2999-12-31T01:00:00Z/m, rot.stdout + rot.stderr)

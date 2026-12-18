@@ -122,8 +122,22 @@ try {
   assert.equal(kindFrist.status, 0, `spawnSync mit timeout bleibt grün: ${kindFrist.text}`)
   const kindAus = lauf('kindaus', SORTIERT, undefined, 0, { nurReadme: true, readme: 'k\na b\nc\n', basis: { 'tools/alt.test.mjs': OHNE } })
   assert.equal(kindAus.status, 0, `ohne berührten Test läuft die Ratsche nicht: ${kindAus.text}`)
+  // Last-Wächter (Skill performance-zuerst): Attrappen geben ihre Argumente aus; rot, nur für Dateien im Umfang des Diffs, Gesamtlauf bei Änderung des Wächters selbst.
+  const LAST_ROT = "console.error('LAST-ARGV:' + process.argv.slice(2).join(' '))\nprocess.exit(1)\n"
+  const LAST_GRUEN = "console.log('ok')\n"
+  const lastRot = lauf('lastrot', SORTIERT, undefined, 0, { basis: { 'tools/regex-last.mjs': LAST_ROT, 'tools/takt-wache.mjs': LAST_GRUEN }, extra: { 'extension/x.js': 'const a = 1\n' }, zusatz: ' extension/x.js' })
+  assert.equal(lastRot.status, 1, `roter Regex-Wächter bei geänderter Erweiterungsdatei macht die Vorprüfung rot: ${lastRot.text}`)
+  assert.match(lastRot.text, /Regex-Last \(regex-last\) rot:[\s\S]*LAST-ARGV:--dateien extension\/x\.js/, 'der Wächter bekommt genau die Dateien des Diffs über --dateien')
+  assert.doesNotMatch(lastRot.text, /Takt ohne Bremse/, 'grüner Takt-Wächter meldet nichts')
+  const lastGruen = lauf('lastgruen', SORTIERT, undefined, 0, { basis: { 'tools/regex-last.mjs': LAST_GRUEN, 'tools/takt-wache.mjs': LAST_GRUEN }, extra: { 'extension/x.js': 'const a = 1\n' }, zusatz: ' extension/x.js' })
+  assert.equal(lastGruen.status, 0, `grüne Last-Wächter lassen die Vorprüfung grün: ${lastGruen.text}`)
+  const lastAus = lauf('lastaus', SORTIERT, undefined, 0, { extra: { 'tools/regex-last.mjs': LAST_ROT, 'tools/takt-wache.mjs': LAST_ROT } })
+  assert.equal(lastAus.status, 1, 'Änderung am Wächter selbst löst den Gesamtlauf aus')
+  assert.match(lastAus.text, /LAST-ARGV:\s*$/m, 'Gesamtlauf ohne --dateien')
+  const lastNichts = lauf('lastnichts', SORTIERT, undefined, 0, { basis: { 'tools/regex-last.mjs': LAST_ROT, 'tools/takt-wache.mjs': LAST_ROT } })
+  assert.equal(lastNichts.status, 0, `ohne Datei im Umfang laufen die Last-Wächter nicht: ${lastNichts.text}`)
   const MUT = JSON.stringify([{ name: 'neu', aenderungen: [{ datei: 'a.ts', suche: 'a', ersetze: 'b' }] }])
-  const mutant = lauf('mutant', SORTIERT, undefined, 0, { basis: { 'a.ts': 'a' }, extra: { 'tools/mutationen/x.json': MUT }, zusatz: ' tools/mutationen/x.json' })
+  const mutant = lauf('mutant', SORTIERT, undefined, 0, { basis: { 'a.ts': 'a', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n' }, extra: { 'tools/mutationen/x.json': MUT }, zusatz: ' tools/mutationen/x.json' })
   assert.match(mutant.text, /! Hinweis: tools\/mutationen\/x\.json: neuer Mutant „neu“ ohne Feld tests/, 'main meldet den Mutanten ohne tests')
   assert.equal(mutant.status, 0, `der Hinweis bricht nicht ab: ${mutant.text}`)
   // Ein alter Stempel (feste Vergangenheit, nie „heute“) bei umgeschriebenem Eintrag; ein neuer Eintrag löst nichts aus.
@@ -202,7 +216,19 @@ try {
   assert.equal(leckSauber.status, 0, `Diff und Text ohne Treffer bleiben grün: ${leckSauber.text}`)
   const leckOhneOrdner = lauf('leckohne', SORTIERT, undefined, 0, { env: { PR_PRIVAT_ORDNER: join(wurzel, 'gibt-es-nicht') }, extra: { 'docs/notiz-leck.md': `${GEHEIM[3]}\n` }, zusatz: ' docs/notiz-leck.md' })
   assert.equal(leckOhneOrdner.status, 0, `fehlender privater Ordner: Prüfung läuft still durch: ${leckOhneOrdner.text}`)
-  console.log('pr-vorpruefung-lauf.test: ok (Leckschutz Diff rot, Text rot, sauber grün, ohne Ordner grün, prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
+  // Verrutschte Anker (16.12.2026, PR 6983): Zeile in eine angekerte Datei eingefügt, Liste nicht nachgezogen = rot mit Rezept; nachgezogen = grün; ohne berührte angekerte Datei läuft die Prüfung nicht.
+  const ANKER_BASIS = { 'q.ts': 'eins\nzwei\ndrei\n', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n', 'tools/mutationen/l.json': JSON.stringify([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 3 }]) }
+  const ANKER_NEU = 'neu\neins\nzwei\ndrei\n'
+  const verrutscht = lauf('verrutscht', SORTIERT, undefined, 0, { basis: ANKER_BASIS, extra: { 'q.ts': ANKER_NEU }, zusatz: ' q.ts' })
+  assert.equal(verrutscht.status, 1, `Zeile in angekerte Datei eingefügt, Liste nicht nachgezogen macht die Vorprüfung rot: ${verrutscht.text}`)
+  assert.match(verrutscht.text, /✖ Vorprüfung: Verrutschte Mutationsanker über der Basis origin\/main.*l\.json: 1 verrutschte Anker, erlaubt 0/, 'Meldung nennt Liste und Zahl')
+  assert.match(verrutscht.text, /l\.json: „e“: q\.ts: zeile 3, Anker steht auf 4/, 'Meldung nennt die Fundstelle')
+  assert.match(verrutscht.text, /node tools\/mutationsanker\.mjs --schieben q\.ts <ab> <n>/, 'Meldung nennt das Rezept')
+  const nachgezogen = lauf('nachgezogen', SORTIERT, undefined, 0, { basis: ANKER_BASIS, extra: { 'q.ts': ANKER_NEU, 'tools/mutationen/l.json': JSON.stringify([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 4 }]) }, zusatz: ' q.ts tools/mutationen/l.json' })
+  assert.equal(nachgezogen.status, 0, `Liste nachgezogen bleibt grün: ${nachgezogen.text}`)
+  const unberuehrt = lauf('unberuehrt', SORTIERT, undefined, 0, { nurReadme: true, readme: 'k\na b\nc\n', basis: { ...ANKER_BASIS, 'q.ts': ANKER_NEU } })
+  assert.equal(unberuehrt.status, 0, `ohne berührte angekerte Datei läuft die Bestandsprüfung nicht (Basis hat selbst verrutschte Anker): ${unberuehrt.text}`)
+  console.log('pr-vorpruefung-lauf.test: ok (verrutschte Anker rot, nachgezogen grün, unberührt nicht gefahren, Leckschutz Diff rot, Text rot, sauber grün, ohne Ordner grün, prtext angelegt rot, gelöscht grün, doppelt rot, Reihenfolge egal, sortiert grün, Uhr über Grenze rot, an Grenze grün, Leerraum rot, Ausweg grün, Daten-Titel rot, Bot-Pfade-Wächter bei Kettendatei rot, ohne Kettendatei nicht gefahren, Kindprozess ohne Frist rot, mit Frist grün, ohne berührten Test nicht gefahren, Mutant ohne tests und alter Stempel als Hinweis, neuer Eintrag ohne Stempel-Hinweis, neuer Test mit/ohne Basis-Beleg, neues Werkzeug ohne Test rot, mit Test oder Freigabe grün, geändertes Altwerkzeug grün, Basis zug, Schalter an gibt zug, PR_BASIS vor Schalter)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

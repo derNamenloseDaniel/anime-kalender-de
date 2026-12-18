@@ -8,6 +8,7 @@
  * Die reinen Funktionen stehen in `prime-stand.js`; die Aufrufe in `amazon.js` prüft der Quelltextteil unten.
  */
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const vm = require('node:vm')
 
 const fehler = []
@@ -18,9 +19,10 @@ function pruefe(name, ok, gefunden) {
 }
 
 const lies = (datei) => readFileSync(`${__dirname}/${datei}`, 'utf8')
-const quelle = lies('amazon-knopf-zeichnen.js') + lies('amazon.js')
+const quelle = amazonQuelltext()
 const k = { Set, Number, Object, Array, String, Boolean }
 k.globalThis = k
+vm.runInNewContext(lies('amazon-knopf-zeichnen.js').split('globalThis.AK_ZEICHNEN_WELT')[0], k)
 vm.runInNewContext(lies('prime-stand.js'), k)
 
 /* Punkt 1: Daniels Kennungen wörtlich (Staffel 20 → 21) */

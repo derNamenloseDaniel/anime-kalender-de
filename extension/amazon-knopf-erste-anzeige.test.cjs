@@ -8,6 +8,7 @@
  * Geprüft wird der echte Aufruf aus amazon.js (Argumentliste wird herausgeschnitten und ausgewertet).
  */
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const vm = require('node:vm')
 
 const fehler = []
@@ -18,7 +19,7 @@ function pruefe(name, ok, gefunden) {
 }
 
 const lies = (datei) => readFileSync(`${__dirname}/${datei}`, 'utf8')
-const quelle = lies('amazon-knopf-zeichnen.js') + lies('amazon.js')
+const quelle = amazonQuelltext()
 const k = {}
 k.globalThis = k
 vm.runInNewContext(lies('prime-stand.js'), k)

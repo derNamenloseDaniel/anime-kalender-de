@@ -32,7 +32,7 @@ const NPM_RUN = /\bnpm run((?:\s+-{1,2}[\w-]+)*)\s+([^\s`'")„“”‚‘’»
 
 /** Ist die Datei eine, die der Wächter liest? (Pfad aus `git ls-files`.) */
 export const istPruefDatei = (p) =>
-  /^docs\/wissen\/[^/]+\.md$/.test(p) || p === 'CLAUDE.md' || /^\.claude\/agents\/[^/]+\.md$/.test(p) || /^\.claude\/baum\/.+\.md$/.test(p) || /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(p)
+  /^docs\/wissen\/.+\.md$/.test(p) || p === 'CLAUDE.md' || /^\.claude\/agents\/[^/]+\.md$/.test(p) || /^\.claude\/baum\/.+\.md$/.test(p) || /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(p)
 
 /** Skriptname aus dem Rohstück hinter `npm run`: Satzzeichen am Ende ab (`name.`, `name,`, `name:`), sonst unverändert. */
 export const namenBereinigt = (roh) => roh.replace(/[.,;:!?]+$/, '')

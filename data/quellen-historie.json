@@ -2984,19 +2984,25 @@
   ],
   "auto-171018-disc": [
     {
+      "url": "https://www.anisearch.de/article/214677,dan-da-dan-staffel-1-gesamtausgabe-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1045863/animoon-monatsangebot-dan-da-dan/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
+      "stand": "ueberholt",
       "sagt": "2026-09-30",
-      "stand": "aktuell"
+      "grund": "Termin: 2026-10-30"
     },
     {
       "url": "https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-09-02",
-      "sagt": "2026-10-30",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2026-09-30"
+      "stand": "aktuell",
+      "sagt": "2026-10-30"
     }
   ],
   "auto-166216-netflix": [
@@ -6741,6 +6747,12 @@
   ],
   "tank-chair-primevideo": [
     {
+      "url": "https://www.anime2you.de/news/1074274/tank-chair-episodenanzahl/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-06",
@@ -8470,11 +8482,18 @@
   ],
   "auto-4224-disc": [
     {
+      "url": "https://www.anisearch.de/article/98909,toradora-gesamtausgabe-gold-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-01",
+      "stand": "ueberholt",
       "sagt": "2026-11-30",
-      "stand": "aktuell"
+      "grund": "Termin: 2021-08-13"
     }
   ],
   "adn-1265": [
@@ -9505,11 +9524,18 @@
   ],
   "auto-176276-disc": [
     {
+      "url": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-19",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1070298/demon-slave-staffel-blu-ray-termin/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-18",
       "sagt": "2027-03-19",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-338-disc": [
@@ -10910,6 +10936,174 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-15",
       "sagt": "2027-03-25",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-209661-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-01-04",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-5341-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-01-13",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-216624-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-01-06",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-10019527-disc-2027-03-05": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-05",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-176301-disc-2027-03-05": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-05",
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 3"
+    }
+  ],
+  "auto-a2y-128893-disc-2027-03-05": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-05",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-186794-disc-2027-03-05": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-05",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-176298-disc-2027-03-05": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-03-05",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-176276-disc-2027-05-21": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-16",
+      "sagt": "2027-05-21",
+      "stand": "aktuell",
+      "ausgabeHinweis": "Vol 2"
+    }
+  ],
+  "auto-213052-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-09",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-209980-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-10",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-213752-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-05",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-177704-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-09",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-189323-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-10",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-186822-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-08",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-169579-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-17",
+      "sagt": "2027-01-13",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-8963-tv-disney-channel": [
+    {
+      "url": "https://tv.de/sendung/r/s,2467250122/",
+      "name": "tv.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    }
+  ],
+  "die-biene-maja-staffel-1-rtlplus": [
+    {
+      "url": "https://www.anime2you.de/news/1084799/streaming-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.fernsehserien.de/news/heidi-wickie-und-biene-maja-klassiker-in-ueberraschender-neuer-streaming-heimat",
+      "name": "fernsehserien.de",
+      "gesehenAm": "2026-12-18",
       "stand": "aktuell"
     }
   ]

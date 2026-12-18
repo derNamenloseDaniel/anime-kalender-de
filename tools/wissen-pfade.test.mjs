@@ -115,9 +115,9 @@ assert.equal(z(rl.platzhalter), '5:<name>.md')
 assert.equal(wissenPfade(links, repo, ausnahme).fehlend.length, 0, 'ohne Datei keine Linkprüfung')
 console.log('  ✓ Links: relativ aufgelöst, Schema/Anker/Zaun/Inline-Code ausgenommen, Vermerk, lokal, Platzhalter')
 
-// Umfang: docs/wissen flach, docs/konzept rekursiv, Wurzel-.md; Archiv und Tieferes nicht.
+// Umfang: docs/wissen und docs/konzept rekursiv (aufgeteilte Wissensdateien liegen in docs/wissen/<name>/), Wurzel-.md; Archiv und Tieferes nicht.
 assert.deepEqual(pruefDateien(new Set(['status.md', 'README.md', 'docs/wissen/a.md', 'docs/wissen/unter/b.md', 'docs/konzept/f/plan.md', 'docs/archiv/alt.md', 'docs/c.md', 'tools/x.md', 'a.txt'])),
-  ['README.md', 'docs/konzept/f/plan.md', 'docs/wissen/a.md', 'status.md'])
+  ['README.md', 'docs/konzept/f/plan.md', 'docs/wissen/a.md', 'docs/wissen/unter/b.md', 'status.md'])
 console.log('  ✓ Umfang der geprüften Dateien')
 
 // Verdrahtung: der Wächter läuft als Gate in check:logic.
@@ -163,7 +163,7 @@ try {
     'docs/konzept/k/plan.md': '[da](../../../tools/da.mjs) [weg](../../../tools/linkweg.mjs) [ext](https://x.de/a.md)\n',
     'README.md': '[fehlt](FEHLT.md) und `tools/rootweg.mjs`\n',
     'docs/archiv/alt.md': '`tools/archivweg.mjs` [a](weg.md)\n',
-    'docs/wissen/unter/tief.md': '`tools/tiefweg.mjs`\n',
+    'docs/wissen/unter/tief.md': 'ohne Pfad (liegt in einem Unterordner, aufgeteilte Wissensdateien)\n',
   }, '/docs/lokal-x\n')
   baue(sauber, { 'tools/da.mjs': 'x\n', 'docs/wissen/a.md': '`tools/da.mjs` `tools/`\n' }, '')
   const bericht = lauf(rot, '--bericht')
@@ -175,7 +175,7 @@ try {
   assert.ok(zeilen.includes('  docs/wissen/a.md:2 tools/weg.mjs') && zeilen.includes('  docs/wissen/b.md:1 tools/weg2.mjs'), 'Datei:Zeile und Pfad')
   assert.ok(zeilen.includes('docs/konzept/k/plan.md: fehlend 1, ausgenommen (ignoriert) 0, ausgenommen (lokal) 0, Platzhalter 0, überholt vermerkt 0'), bericht.stdout)
   assert.ok(zeilen.includes('README.md: fehlend 2, ausgenommen (ignoriert) 0, ausgenommen (lokal) 0, Platzhalter 0, überholt vermerkt 0'), bericht.stdout)
-  assert.ok(!bericht.stdout.includes('archiv') && !bericht.stdout.includes('tief'), 'Archiv und Unterordner von docs/wissen nicht geprüft')
+  assert.ok(!bericht.stdout.includes('archiv'), 'Archiv nicht geprüft')
   assert.deepEqual(zeilen.slice(-6, -1), ['Summe: fehlend 6', 'ausgenommen (ignoriert) 4', 'ausgenommen (lokal) 2', 'Platzhalter 2', 'überholt vermerkt 3'])
   assert.equal(lauf(rot, '--streng').status, 1, '--streng bei fehlend > 0: Exit 1')
   const gruen = lauf(sauber, '--streng')

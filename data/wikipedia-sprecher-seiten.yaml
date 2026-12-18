@@ -46,6 +46,9 @@
     # Attack on Titan: The Last Attack (MOVIE 2024)
     - id: 10019527
       unsicher: "Film nicht genannt (Tabelle: Staffel 1–4 und OVA)"
+    # Attack on Titan Final Season THE FINAL CHAPTERS Special 2 (SPECIAL 2023)
+    - id: 162314
+      unsicher: "Special nicht genannt (Tabelle: Staffel 1–4 und OVA)"
 - seite: Cells at Work!
   fixture: cells-at-work.wikitext
   titel:
@@ -102,6 +105,9 @@
   titel:
     # Haikyu!! Movie 1 - Ende und Anfang (MOVIE 2015)
     - id: 21120
+      unsicher: Film nicht genannt
+    # Haikyu!! Movie 2 - Gewinner und Verlierer (MOVIE 2015)
+    - id: 21244
       unsicher: Film nicht genannt
     # Haikyu!! Movie 3 - Talent Und Gespür (MOVIE 2017)
     - id: 98884
@@ -540,3 +546,76 @@
     # Code Geass: Lelouch of the Rebellion - Verherrlichung (MOVIE)
     - id: 101813
       unsicher: Zusammenschnitt der Serie, Film in der Tabelle nicht genannt
+- seite: "Pororo: The Racing Adventure"
+  fixture: pororo-the-racing-adventure.wikitext
+  titel:
+    # Pororo: The Racing Adventure (MOVIE 2013)
+    - id: 102365
+- seite: Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo
+  fixture: kimi-no-koto-ga-dai-dai-dai-dai-daisuki-na-100-nin-no-kanojo.wikitext
+  titel:
+    # The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You: Staffel 3 (TV 2026)
+    - id: 200637
+      unsicher: "Staffel 3 nicht genannt (Tabelle: Staffel 1 und 2)"
+- seite: Seven Deadly Sins
+  fixture: seven-deadly-sins.wikitext
+  titel:
+    # The Seven Deadly Sins (TV 2014), Staffel 1
+    - id: 20789
+    # The Seven Deadly Sins: Signs of a Holy War (TV 2016), Staffel 2
+    - id: 21385
+    # The Seven Deadly Sins: Revival of the Commandments (TV 2018), Staffel 3
+    - id: 99539
+    # The Seven Deadly Sins: Imperial Wrath of the Gods (TV 2019), Staffel 4
+    - id: 108928
+    # The Seven Deadly Sins: Dragon's Judgement (TV 2021), Staffel 5
+    - id: 116752
+    # The Seven Deadly Sins: Prisoners of the Sky (MOVIE 2018)
+    - id: 99540
+    # The Seven Deadly Sins: Cursed by Light (MOVIE 2021)
+    - id: 128740
+    # The Seven Deadly Sins: Grudge of Edinburgh Part 1 (ONA 2022)
+    - id: 141352
+      unsicher: "Grudge of Edinburgh nicht genannt (Tabelle: Staffel 1–5 und Filme)"
+    # The Seven Deadly Sins: Grudge of Edinburgh Part 2 (ONA 2023)
+    - id: 162291
+      unsicher: "Grudge of Edinburgh nicht genannt (Tabelle: Staffel 1–5 und Filme)"
+- seite: Bleach (Manga)
+  fixture: bleach.wikitext
+  # Die Tabelle trägt zwei Fassungen als Spalten (1. Synchro 2008/2018, 2. Synchro 2023/2024). Thousand-Year Blood War gilt zur 2. Synchro (Auftrag N-429); die Tabelle nennt die Reihe nicht beim Namen.
+  titel:
+    # Bleach: Thousand-Year Blood War (TV 2022)
+    - id: 116674
+      fassung: 2. Synchro, 2023/2024
+      unsicher: "Thousand-Year Blood War nicht genannt (Tabelle: Bleach, 2. Synchro 2023/2024)"
+    # Bleach: Thousand-Year Blood War - The Separation (TV 2023)
+    - id: 159322
+      fassung: 2. Synchro, 2023/2024
+      unsicher: "Teil 2 nicht genannt (Tabelle: Bleach, 2. Synchro 2023/2024)"
+    # Bleach: Thousand-Year Blood War - The Conflict (TV 2024)
+    - id: 169755
+      fassung: 2. Synchro, 2023/2024
+      unsicher: "Teil 3 nicht genannt (Tabelle: Bleach, 2. Synchro 2023/2024)"
+    # Bleach: Thousand-Year Blood War - The Calamity (TV 2026)
+    - id: 185874
+      fassung: 2. Synchro, 2023/2024
+      unsicher: "Teil 4 nicht genannt (Tabelle: Bleach, 2. Synchro 2023/2024)"
+- seite: Strike Witches
+  fixture: strike-witches.wikitext
+  # Eine deutsche Spalte; Staffel, Film und OVA stehen nur in den Nebenspalten „Hauptrolle“ und „Nebenrolle“.
+  titel:
+    # Strike Witches OVA (OVA 2007)
+    - id: 1862
+      unsicher: "OVA nicht genannt (Nebenspalten: Staffel 1–3, Film, Operation Victory Arrow)"
+    # Strike Witches (TV 2008), Staffel 1
+    - id: 3667
+      unsicher: "Staffel steht in Nebenspalte (Staffel 1–3, Film)"
+    # Strike Witches 2 (TV 2010), Staffel 2
+    - id: 6381
+      unsicher: "Staffel steht in Nebenspalte (Staffel 1–3, Film)"
+    # Strike Witches: Operation Victory Arrow (OVA 2014)
+    - id: 20650
+      unsicher: "Titel steht nur in Nebenspalte (Hauptrolle und Nebenrolle)"
+    # Strike Witches: Road to Berlin (TV 2020), Staffel 3
+    - id: 103119
+      unsicher: "Staffel 3 steht in Nebenspalte (Staffel 1–3, Film)"

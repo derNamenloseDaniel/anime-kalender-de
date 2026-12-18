@@ -300,7 +300,11 @@ export function gruppiereNachAusgabe<T extends { url: string; nummer: number | n
 
 /** aniSearch hängt bei Blu-ray-Fassungen „ BD“ an den Titel („Girl meets Hirsch BD“); Prime kennt das Suffix nicht. */
 function ohneBd(t: string | null | undefined): string | null {
-  return t ? t.replace(/\s+BD$/, '') : null
+  if (!t) return null
+  if (!t.endsWith('BD')) return t
+  const davor = t.slice(0, -2)
+  const gekuerzt = davor.trimEnd() // trimEnd kürzt genau die `\s`-Zeichen; mindestens eines muss vor „BD“ stehen
+  return gekuerzt.length < davor.length ? gekuerzt : t
 }
 
 export function ausAnisearch(folgen: AsFolgeRoh[]): TmdbFolge[] {

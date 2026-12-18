@@ -242,5 +242,6 @@ function ergaenzeDiscWege(titles: Map<number, Title>, releases: Release[]) {
   log(`${verknuepft} Disc-Termin(e) aus den News mit ihrer aniSearch-Ausgabe verknüpft`)
 
   /* Erst jetzt: Die Verknüpfung oben überspringt Termine mit `buyUrl`. */
-  log(`${kaufwegFuerDiscs(releases, discIndexLaden())} Disc-Termin(e) ohne Kaufweg bekamen EAN- oder Namenssuche`)
+  const kauf = kaufwegFuerDiscs(releases, discIndexLaden())
+  log(`${kauf.geaendert} Disc-Kauflink(s) auf die Amazon-Produktseite gesetzt oder als Suche entfernt; ${kauf.ohneLink} Disc-Termin(e) ohne Kauflink (Restliste: npm run data:disc:asin-offen)`)
 }

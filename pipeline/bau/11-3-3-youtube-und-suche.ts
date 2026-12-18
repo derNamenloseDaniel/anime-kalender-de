@@ -1,5 +1,6 @@
-import { log } from '../lib/util.ts'
+import { log, warn } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
+import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 
 export function entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, suchOffen }: {
   titles: Map<number, Title>
@@ -24,15 +25,9 @@ export function entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, 
     if (!title.streams?.length) continue
     const name = title.titleDe ?? title.titleEn ?? title.titleRomaji ?? ''
     title.streams = title.streams.filter((stream) => {
-      let suche = false
-      try {
-        const u = new URL(stream.url)
-        /* Amazons `/s?k=`, Crunchyrolls `/search?q=`, Netflix' `/search?q=`. */
-        suche = /\/search(\/|$)|^\/s$/.test(u.pathname) || u.searchParams.has('k') || u.searchParams.has('q')
-      } catch {
-        suche = false
-      }
-      if (!suche) return true
+      /* Dieselbe Erkennung wie der Bau-Wächter (`suchadressenFehler`, 13-5): was hier durchrutscht, bräche dort den ganzen Bau ab
+         (Prüfer-Befund an #7128, 18.12.2026). Vorher nur `/search`, `/s`, `k`, `q`; YouTube `results?search_query=` oder `/suche` kamen durch. */
+      if (!istSuchadresse(stream.url)) return true
       /*
         **Auch hier wird erst repariert.** Die Suchadresse steht heute nicht
         mehr nur im Bau: Ein früherer Lauf hat sie aus dem Datensatz nach
@@ -55,26 +50,35 @@ export function entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, 
         fünf Suchen blieben offen, nachdem ihre Seiten in `verweise-von-hand.yaml`
         standen).
       */
-      const hatSeite = title.streams.some((s) => {
-        if (s === stream || s.platform !== stream.platform) return false
-        try {
-          const v = new URL(s.url)
-          return !(/\/search(\/|$)|^\/s$/.test(v.pathname) || v.searchParams.has('k') || v.searchParams.has('q'))
-        } catch {
-          return false
-        }
-      })
+      const hatSeite = title.streams.some((s) => s !== stream && s.platform === stream.platform && Boolean(s.url) && !istSuchadresse(s.url))
       if (!hatSeite && !beantworteteSuchen.has(`${title.id}|${stream.platform}`))
         suchOffen.push({ id: title.id, titel: name, plattform: stream.platform, url: stream.url })
       return false
     })
   }
+  /* Auch Kauf- und Leihwege (`watchLinks`) prüft der Wächter; eine Suche dort fällt hier weg und steht auf derselben Liste, ohne Ausnahme. */
+  let linkSuchen = 0
+  for (const title of titles.values()) {
+    if (!title.watchLinks?.length) continue
+    const name = title.titleDe ?? title.titleEn ?? title.titleRomaji ?? ''
+    title.watchLinks = title.watchLinks.filter((w) => {
+      if (!istSuchadresse(w.url)) return true
+      linkSuchen++
+      suchOffen.push({ id: title.id, titel: name, plattform: w.name, url: w.url })
+      return false
+    })
+  }
   if (ausSuche) log(`${ausSuche} Suchadressen über den deutschen Katalog auf ihre Serienadresse gesetzt`)
   if (suchAdressen) log(`${suchAdressen} Suchadressen entfernt — eine Suche ist kein Weg zu einem Titel`)
+  if (linkSuchen) log(`${linkSuchen} Kauf-/Leihwege mit Suchadresse entfernt (auf der Liste der offenen Suchen)`)
 }
 
-export function entferneStummeYoutubeWege({ titles }: {
+export function entferneStummeYoutubeWege({ titles, handAdressen, kanalZu, deutscheKanaele }: {
   titles: Map<number, Title>
+  /** Adressen aus `watch-links.yaml` und `verweise-von-hand.yaml`: Fällt eine davon, wird sie genannt. */
+  handAdressen: Set<string>
+  kanalZu: (url: string) => string | undefined
+  deutscheKanaele: Set<string>
 }) {
   /**
    * **Ein YouTube-Verweis bleibt, wenn sein Umfang dransteht — nicht, wenn er groß genug ist.**
@@ -105,22 +109,44 @@ export function entferneStummeYoutubeWege({ titles }: {
    * Beleg, wie bisher.
    */
   let youtubeStumm = 0
+  const handVerworfen: string[] = []
   for (const title of titles.values()) {
     if (!title.streams?.length) continue
     const vorher = title.streams.length
     title.streams = title.streams.filter((s) => {
-      if (s.platform !== 'youtube') return true
-      if (s.dub !== true) return false
-      const bereiche = s.dubRanges ?? []
-      if (!bereiche.length) return true
-      const gesamt = title.episodes
-      if (!gesamt) return true
-      /* Reicht die Beschreibung bis zur letzten Folge? Dann steht der Umfang in der Pille. */
-      const bisWohin = bereiche.reduce((n, r) => Math.max(n, r.to), 0)
-      return bisWohin >= gesamt
+      const grund = youtubeVerwerfGrund(s, title)
+      if (!grund) return true
+      if (handAdressen.has(s.url)) handVerworfen.push(`${title.id} ${s.url} — ${grund}${kanalZusatz(s, grund, kanalZu, deutscheKanaele)}`)
+      return false
     })
     youtubeStumm += vorher - title.streams.length
   }
   if (youtubeStumm)
     log(`${youtubeStumm} YouTube-Verweise entfernt, deren Umfang unbekannt bleibt — dort führen wir nur ausgewiesene Wege`)
+  /* Ein Handweg ist eine Zusage von Hand; fällt er hier, merkt es sonst niemand (N-398: Infamomo, 10019036). */
+  if (handVerworfen.length) {
+    warn(`${handVerworfen.length} YouTube-Handwege vom Bau verworfen — ohne Synchro-Beleg kein Weg (Handbeleg in data/dub-confirmed.yaml oder Kanal in data/curated/youtube-kanaele-deutsch.yaml mit Befund):`)
+    for (const z of handVerworfen) warn(`  Handweg verworfen: ${z}`)
+  }
+}
+
+/** Warum der Bau einen YouTube-Weg verwirft; `undefined`, wenn er bleibt. Ein Weg ohne `dub: true` fällt, ebenso einer, dessen Bereiche vor der letzten Folge enden. */
+function youtubeVerwerfGrund(s: NonNullable<Title['streams']>[number], title: Title): string | undefined {
+  if (s.platform !== 'youtube') return undefined
+  if (s.dub !== true) return s.dub === false ? 'Synchro verneint (dub: false)' : 'ohne Synchro-Beleg (dub fehlt)'
+  const bereiche = s.dubRanges ?? []
+  if (!bereiche.length) return undefined
+  const gesamt = title.episodes
+  if (!gesamt) return undefined
+  /* Reicht die Beschreibung bis zur letzten Folge? Dann steht der Umfang in der Pille. */
+  const bisWohin = bereiche.reduce((n, r) => Math.max(n, r.to), 0)
+  return bisWohin >= gesamt ? undefined : 'Folgenbereiche enden vor der letzten Folge'
+}
+
+/** Beim fehlenden Beleg: Kanal des Wegs und ob er in der Kanalliste steht (sagt, ob ein Handbeleg oder ein Befund fehlt). */
+function kanalZusatz(s: { url: string }, grund: string, kanalZu: (url: string) => string | undefined, deutscheKanaele: Set<string>): string {
+  if (!grund.startsWith('ohne Synchro-Beleg')) return ''
+  const kanal = kanalZu(s.url)
+  if (kanal === undefined) return ' · Kanal unbekannt (kein Befund in data/youtube-befunde.json)'
+  return ` · Kanal ${kanal} ${deutscheKanaele.has(kanal) ? 'steht' : 'steht nicht'} in der Kanalliste`
 }

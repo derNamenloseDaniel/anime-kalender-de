@@ -67,6 +67,7 @@ export default [
         akDebugLeiste: 'readonly',
         akBerichtSchalter: 'readonly',
         akPrimeHatTitelseite: 'readonly',
+        akPrimeAdressSchluessel: 'readonly',
         akPrimeVergleich: 'readonly',
         akPrimeStartKennung: 'readonly',
         akPrimeFrameAdresse: 'readonly',
@@ -174,7 +175,7 @@ export default [
   },
   {
     // Die Namen aus `amazon.js`, die `zeichnenRoh` über `with (welt)` erreicht (`AK_ZEICHNEN_WELT`, in amazon.js gefüllt).
-    files: ['**/amazon-knopf-zeichnen.js'],
+    files: ['**/amazon-knopf-zeichnen.js', '**/amazon-knopf-ungeladen.js'],
     languageOptions: {
       globals: {
         GEDULD_MS: 'readonly',
@@ -244,6 +245,7 @@ export default [
         weiterTextPfad: 'readonly',
         widerspruchSeit: 'readonly',
         wiedervorlage: 'readonly',
+        zeichnenUngeladen: 'readonly',
         zugangsart: 'readonly',
         zustandAlsText: 'readonly',
       },

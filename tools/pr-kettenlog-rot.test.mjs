@@ -1,6 +1,6 @@
 /** Tests für tools/pr-kettenlog-rot.mjs (N-180): als rot zählt nur, was der Sammelwächter so nennt, nie eine ✖-Zeile einer Datei mit Exit 0. */
 import { baueDateien } from './pr-kettenlog.mjs'
-import { rotEintraege, rotKopfzeilen } from './pr-kettenlog-rot.mjs'
+import { roteDateien, rotEintraege, rotKopfzeilen } from './pr-kettenlog-rot.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -70,6 +70,16 @@ pruefe('baueDateien: Übersicht nennt die rote Datei und liegt vor den Job-Absch
 pruefe('baueDateien: Zeilen 1 bis 3 bleiben HINWEIS und Lauf-Satz (kettenOffen liest sie)', text.split('\n')[1].startsWith('Lauf 9 der PR-Prüfkette'), text.split('\n').slice(0, 3))
 const ohneLauf = baueDateien({ kopf: 'a'.repeat(40), lauf: null, jobs: [] }).uebersicht
 pruefe('baueDateien: ohne Lauf keine Rot-Zeile', !ohneLauf.includes('Rot (Exit≠0)'), ohneLauf)
+
+// roteDateien (N-439, Zug-Halt 17.12.2026): nur die Dateinamen derselben Formen, für Halt-Text und Fahrt-Log (tools/zug.mjs rotePruefungen).
+gleich('roteDateien: Datei mit Exit 1, nicht die mit ✖ und Exit 0; Schlusszeile derselben Datei einmal', roteDateien(LOG_LOGIK), ['tools/echt-rot.test.mjs'])
+gleich('roteDateien: tests-alle „<datei> ist rot.“ ohne Exit-Block', roteDateien(LOG_TESTS), ['tools/zwei.test.mjs'])
+gleich('roteDateien: zwei Exit-Blöcke vor der Schlusszeile, die die erste nennt', roteDateien(['--- tools/a.test.mjs (Exit 1), letzte Zeilen:', '--- pipeline/check-b.ts (Exit 3), letzte Zeilen:', 'check:logic-2: tools/a.test.mjs ist rot (5 von 7 Prüfungen grün gelaufen).']),
+  ['tools/a.test.mjs', 'pipeline/check-b.ts'])
+const LISTE = ['tests-alle: 2 von 646 Tests rot:', '  - tools/eins.test.mjs', '  - tools/zwei.test.mjs', 'danach', '  - tools/fremd.test.mjs']
+gleich('roteDateien: --alle-Liste „N von M Tests rot:“ mit „  - datei“, endet an der ersten anderen Zeile', roteDateien(LISTE), ['tools/eins.test.mjs', 'tools/zwei.test.mjs'])
+gleich('roteDateien: „  - datei“ ohne Kopfzeile davor zählt nicht', roteDateien(['  - tools/fremd.test.mjs', 'check:logic: 5 von 5 Prüfungen grün.', '  - tools/auch-fremd.test.mjs']), [])
+gleich('roteDateien: Exit 0, fremdes „ist rot“, nur ✖ → nichts', roteDateien([...LOG_GRUEN, '--- tools/x.mjs (Exit 0), letzte Zeilen:', 'meinwaechter: tools/y.mjs ist rot.']), [])
 
 if (fehler.length) {
   console.error(`pr-kettenlog-rot.test: ${fehler.length} Fehler`)

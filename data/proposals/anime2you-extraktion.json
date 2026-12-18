@@ -2663,6 +2663,10 @@
       "am": "2026-11-30",
       "vorschlaege": 0
     },
+    "1078891": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
     "1079055": {
       "am": "2026-12-02",
       "vorschlaege": 2
@@ -3234,6 +3238,16 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082507": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "nur japanische Tasche, kein Deutschlandbezug"
+    },
+    "1082604": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "Nur Figur in Japan, Serie bereits erhältlich ohne neuen Termin"
+    },
     "1082711": {
       "am": "2026-12-09",
       "vorschlaege": 2
@@ -3436,6 +3450,11 @@
       "am": "2026-12-11",
       "vorschlaege": 0,
       "grund": "Schuhkollektion, kein Termin, keine Preisaktion"
+    },
+    "1083739": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "Merch-Kollektion, keine Preisaktion/Termin"
     },
     "1083850": {
       "am": "2026-12-13",
@@ -3693,6 +3712,11 @@
       "vorschlaege": 0,
       "grund": "Kinorekorde in Japan, kein Deutschland-Termin"
     },
+    "1085517": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "Jubiläums-Interview, kein neuer Deutschland-Termin"
+    },
     "1085551": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -3703,8 +3727,17 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin, kein Simulcast"
     },
+    "1085599": {
+      "am": "2026-12-16",
+      "vorschlaege": 3
+    },
     "1085641": {
       "am": "2026-12-15",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1085698": {
+      "am": "2026-12-17",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
@@ -3718,6 +3751,18 @@
       "vorschlaege": 0,
       "grund": "SATURN-Filialschließung, kein Anime-Bezug"
     },
+    "1085891": {
+      "am": "2026-12-16",
+      "vorschlaege": 12
+    },
+    "1085903": {
+      "am": "2026-12-16",
+      "vorschlaege": 6
+    },
+    "1085961": {
+      "am": "2026-12-16",
+      "vorschlaege": 2
+    },
     "1085975": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -3729,6 +3774,153 @@
     },
     "1086054": {
       "am": "2026-12-15",
+      "vorschlaege": 1
+    },
+    "1086202": {
+      "am": "2026-12-16",
+      "vorschlaege": 1
+    },
+    "1086207": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "Filmtitel unbekannt, nur japanische Präsentation angekündigt"
+    },
+    "1086211": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "nur japanischer TV-Termin"
+    },
+    "1086213": {
+      "am": "2026-12-16",
+      "vorschlaege": 1
+    },
+    "1086214": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "grund": "FSK-Debatte um Kinofreigaben, kein Starttermin zu einem Titel"
+    },
+    "1086224": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086244": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086293": {
+      "am": "2026-12-16",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086302": {
+      "am": "2026-12-16",
+      "vorschlaege": 2
+    },
+    "1086416": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Kinostart 2027, kein Deutschland-Termin"
+    },
+    "1086418": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086425": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin"
+    },
+    "1086455": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Kinostart, Deutschlandstart offen"
+    },
+    "1086477": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086492": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "Marktstrategie, kein konkreter Titel-Termin"
+    },
+    "1086495": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "kein Deutschland-Bezug (japanischer Gerichtsfall)"
+    },
+    "1086498": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086582": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
+    "1086658": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086691": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
+    "1086707": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086751": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Kinotermin, kein Deutschland-Bezug"
+    },
+    "1086884": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "Preisaktion ohne Anime-Titel (Abo-Rabatt)"
+    },
+    "1086899": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1086904": {
+      "am": "2026-12-17",
+      "vorschlaege": 1
+    },
+    "1086944": {
+      "am": "2026-12-17",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
+    },
+    "1087014": {
+      "am": "2026-12-18",
+      "vorschlaege": 5
+    },
+    "1087062": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "Kinostart offen, kein Deutschland-Bezug"
+    },
+    "1087143": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
+    "1087172": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "japanischer TV-Start, deutscher Simulcast noch offen"
+    },
+    "1087228": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "nur japanischer TV-Start, kein Deutschland-Bezug"
+    },
+    "1087271": {
+      "am": "2026-12-18",
       "vorschlaege": 1
     }
   },
@@ -27803,6 +27995,866 @@
       "quelle": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/",
       "veroeffentlicht": "2026-12-15",
       "gelesenAm": "2026-12-15"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier",
+      "zitat": "Das erste Volume mit den ersten sechs Episoden in der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 als Blu-ray in den Handel, während das zweite Volume mit den Episoden 7 bis 12 am 21. Mai 2027 folgt.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "die ersten sechs Episoden",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085961",
+      "artikel": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "quelle": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier",
+      "zitat": "Das erste Volume mit den ersten sechs Episoden in der deutschen und japanischen Sprachfassung kommt voraussichtlich am 19. März 2027 als Blu-ray in den Handel, während das zweite Volume mit den Episoden 7 bis 12 am 21. Mai 2027 folgt.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-05-21",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "7 bis 12",
+      "unsicher": "Deutsche Sprachfassung im Zitat nur für Volume 1 ausdrücklich genannt.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085961",
+      "artikel": "Zweite »Demon Slave«-Staffel auf Blu-ray vorbestellbar + Design",
+      "quelle": "https://www.anime2you.de/news/1085961/demon-slave-staffel-2-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Die Biene Maja",
+      "zitat": "»Die Biene Maja« Episoden: 104 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "104 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Die Biene Maja",
+      "zitat": "»Die Biene Maja« Episoden: 104 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "104 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Heidi",
+      "zitat": "»Heidi« Episoden: 52 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "52 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Heidi",
+      "zitat": "»Heidi« Episoden: 52 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "52 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Wickie und die starken Männer",
+      "zitat": "»Wickie und die starken Männer« Episoden: 78 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "rtlplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "RTL+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "78 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „RTL+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „rtl+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Wickie und die starken Männer",
+      "zitat": "»Wickie und die starken Männer« Episoden: 78 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "78 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085903",
+      "artikel": "Drei Anime-Klassiker ab sofort auf RTL+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Kaiju No. 8",
+      "zitat": "»Kaiju No. 8« Episoden: 2 von 12 Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "2 von 12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1086302",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "The Irregular at Magic High School",
+      "zitat": "»The Irregular at Magic High School« – Staffel 1 Episoden: 26 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "26 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1086302",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "THE ONE PIECE",
+      "zitat": "Darüber hinaus erwartet Fans im kommenden Jahr mit »THE ONE PIECE« eine neue Anime-Adaption aus dem Hause WIT Studio, welche die Geschichte der Strohhutbande noch einmal von Anfang an erzählt und weltweit auf Netflix veröffentlicht wird.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1086213",
+      "artikel": "»One Piece« erhält neue Sammleredition mit exklusiven Extras",
+      "quelle": "https://www.anime2you.de/news/1086213/one-piece-neue-sammleredition/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Attack on Titan: The Last Attack (Standard)",
+      "zitat": "Attack on Titan: The Last Attack (Standard) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Attack on Titan: The Last Attack (Steelbook)",
+      "zitat": "Attack on Titan: The Last Attack (Steelbook) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 3",
+      "zitat": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 3 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Dragon Ball Z – Movies Box – Vol. 3",
+      "zitat": "Dragon Ball Z – Movies Box – Vol. 3 19.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Hell’s Paradise – Staffel 1 (Steelbook)",
+      "zitat": "Hell’s Paradise – Staffel 1 (Steelbook) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "My Status as an Assassin Obviously Exceeds the Hero’s (Komplettbox)",
+      "zitat": "My Status as an Assassin Obviously Exceeds the Hero’s (Komplettbox) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Spy x Family – Staffel 1 (Steelbook3)",
+      "zitat": "Spy x Family – Staffel 1 (Steelbook3) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Tales of Wedding Rings – Staffel 2 (Komplettbox)",
+      "zitat": "Tales of Wedding Rings – Staffel 2 (Komplettbox) 05.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 1",
+      "zitat": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 1 19.03. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 2",
+      "zitat": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 2 21.05. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-05-21",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "titel": "Oshi no Ko – Staffel 3 – Vol. 1",
+      "zitat": "Oshi no Ko – Staffel 3 – Vol. 1 16.04. Blu-ray",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-04-16",
+      "uhrzeit": null,
+      "anbieter": "peppermint anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „peppermint anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085891",
+      "artikel": "Zwölf Blu-ray-Neuheiten ab sofort bei Amazon vorbestellbar",
+      "quelle": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "veroeffentlicht": "2026-12-16",
+      "gelesenAm": "2026-12-16"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Blu-ray Volumes Staffel 1",
+        "Blu-ray Volumes Staffel 2",
+        "Acrylaufsteller",
+        "matte Buttons",
+        "Lanyard-Schlüsselanhänger",
+        "Frühstücksbrettchen",
+        "Handtuch",
+        "Wandkalender"
+      ],
+      "titel": "The Eminence in Shadow",
+      "zitat": "Hinter dem 17. Adventskalender-Türchen im AKIBA PASS SHOP warten zahlreiche Angebote rund um »The Eminence in Shadow«, die ausschließlich am 17. Dezember 2026 bis 23:59 Uhr gelten.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": "2026-12-17",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1086244",
+      "artikel": "Nur heute: Zahlreiche »Eminence in Shadow«-Produkte zu Sonderpreisen",
+      "quelle": "https://www.anime2you.de/news/1086244/akiba-pass-eminence-in-shadow-rabattaktion/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "Cosmic Princess Kaguya!",
+      "zitat": "Der rund 142-minütige Originalfilm »Cosmic Princess Kaguya!« entstand unter der Regie von Shingo Yamashita in den Studios Colorido und Chromato und steht mit deutscher und japanischer Sprachausgabe bei Netflix auf Abruf zur Verfügung.",
+      "art": "sprachfassung",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1086418",
+      "artikel": "McDonald’s wirbt mit erfolgreichem Netflix-Anime für Burgermenü",
+      "quelle": "https://www.anime2you.de/news/1086418/netflix-cosmic-princess-kaguya-kooperation/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "The Wrong Way to Use Healing Magic",
+      "zitat": "Die zweite Staffel von »The Wrong Way to Use Healing Magic« startet im Juli 2027 im japanischen Fernsehen sowie hierzulande mit deutschen Untertiteln bei Crunchyroll im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1086477",
+      "artikel": "Start der zweiten »Wrong Way to Use Healing Magic«-Staffel + Simulcast",
+      "quelle": "https://www.anime2you.de/news/1086477/wrong-way-to-use-healing-magic-staffel-2-start/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Crunchyroll und Sony Pictures bringen diesen am 30. März 2027 unter dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« mit deutscher und japanischer Sprachausgabe ins Kino.",
+      "art": "kino",
+      "sprache": "deutsch",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll und Sony Pictures",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1086498",
+      "artikel": "»Apothecary Diaries«-Sprecherin berichtet von Problemen bei Filmaufnahmen",
+      "quelle": "https://www.anime2you.de/news/1086498/apothecary-diaries-film-synchronaufnahmen-probleme/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "titel": "Demon Slayer",
+      "zitat": "Bei der 26-teiligen ersten Staffel von »Demon Slayer« lässt sich aktuell die deutsche Tonspur nicht mehr auswählen.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Unklar, ob technisches Problem oder Lizenzgrund.",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1086904",
+      "artikel": "Crunchyroll verliert deutsche Synchro der ersten »Demon Slayer«-Staffel",
+      "quelle": "https://www.anime2you.de/news/1086904/crunchyroll-verliert-demon-slayer-synchro/",
+      "veroeffentlicht": "2026-12-17",
+      "gelesenAm": "2026-12-17"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Girls Band Cry Volume 1 (Standard-Ausgabe)",
+        "Girls Band Cry Volume 1 (Limited Edition mit Sammelschuber)",
+        "Acrylaufsteller der Bandmitglieder",
+        "Acrylplatten im DIN-A5-Format",
+        "Frühstücksbrettchen",
+        "Untersetzer-Sets"
+      ],
+      "titel": "Girls Band Cry",
+      "zitat": "Am 18. Tag des Adventskalenders im AKIBA PASS SHOP stehen die Musikserie »Girls Band Cry« und das dazugehörige Merchandise im Mittelpunkt. Die Angebote gelten nur bis heute um 23:59 Uhr.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1086691",
+      "artikel": "Nur heute: Zahlreiche »Girls Band Cry«-Produkte zu Sonderpreisen",
+      "quelle": "https://www.anime2you.de/news/1086691/akiba-pass-girls-band-cry-aktion/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Bride of the Barrier Master",
+      "zitat": "Netflix zeigt den Anime ab dem 6. Januar 2027 wöchentlich mit verschiedenen Sprachfassungen im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-01-06",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [],
+      "artikelId": "1087143",
+      "artikel": "Neuer Trailer zum Netflix-Anime »Bride of the Barrier Master« + Visual",
+      "quelle": "https://www.anime2you.de/news/1087143/bride-of-the-barrier-master-trailer-ending/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "My Dress-Up Darling",
+      "zitat": "Die zwölfteilige erste Staffel ist ab Dezember 2026 in einer Steelbook-Komplettbox auf Blu-ray erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078891",
+      "artikel": "Neue »My Dress-Up Darling«-Figur zeigt Marin im Shizuku-Cosplay",
+      "quelle": "https://www.anime2you.de/news/1078891/my-dress-up-darling-cyberz-figur-marin-shizuku/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "BELLE",
+      "zitat": "»BELLE« Termin: April 2027 Laufzeit: 116 Minuten Hinweis: Deutsche TV-Premiere",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ARTE",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Der Junge und der Reiher",
+      "zitat": "»Der Junge und der Reiher« Termin: April 2027 Laufzeit: 119 Minuten Hinweis: Deutsche TV-Premiere",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ARTE",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Hello World – Keine Welt ohne dich",
+      "zitat": "»Hello World – Keine Welt ohne dich« Termin: April 2027 Laufzeit: 97 Minuten Hinweis: Nur in der Mediathek",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ARTE",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Schwarz & Weiß – Tekkonkinkreet",
+      "zitat": "»Schwarz & Weiß – Tekkonkinkreet« Termin: April 2027 Laufzeit: 107 Minuten Hinweis: Nur in der Mediathek",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ARTE",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "The First Slam Dunk – Der perfekte Wurf",
+      "zitat": "»The First Slam Dunk – Der perfekte Wurf« Termin: April 2027 Laufzeit: 120 Minuten Hinweis: Nur in der Mediathek",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ARTE",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Welcome to Demon School! Iruma-kun: IruMafia",
+      "zitat": "Die zwölfteilige Spin-off-Serie startet am 4. Januar 2027 im japanischen Fernsehen und beim Streaming-Dienst Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1087271",
+      "artikel": "Neuer Trailer zu »Welcome to Demon School! Iruma-kun: IruMafia« + Visual",
+      "quelle": "https://www.anime2you.de/news/1087271/welcome-to-demon-school-iruma-kun-irumafia-trailer/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Devils’ Crest",
+      "zitat": "Die Anime-Serie »Devils’ Crest« entsteht im Studio Production I.G und wird seit dem 6. November 2026 im Simulcast bei Prime Video veröffentlicht.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "primevideo",
+      "datum": "2026-11-06",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1086582",
+      "artikel": "»Sword Art Online«-Autor legt keinen großen Wert auf Vorlagentreue",
+      "quelle": "https://www.anime2you.de/news/1086582/sword-art-online-autor-befuerwortet-abweichungen/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
     }
   ]
 }

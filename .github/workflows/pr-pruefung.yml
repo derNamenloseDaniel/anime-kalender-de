@@ -5,7 +5,7 @@ name: PR-Prüfkette
 # Pflicht-Check im Ruleset. Berührt keinen Datenlauf: nur `pull_request`, nur lesen.
 #
 # Seit 16.10.2026 laufen die Prüfungen von `check:vor-commit` in parallelen Teiljobs (Logik und Tests je in zwei Teilen); `kette` ist der Sammeljob und nur grün,
-# wenn alle Teiljobs `success` melden (übersprungen oder Mix = rot, außer beim Mod-Schnellweg unten; nur `cancelled` = abgebrochener Lauf, Urteil in tools/kette-urteil.mjs). Jede Prüfung aus `check:vor-commit` steht in genau einem
+# wenn alle Teiljobs `success` melden (übersprungen oder Mix = rot, außer beim Mod- und Doku-Schnellweg unten; nur `cancelled` = abgebrochener Lauf, Urteil in tools/kette-urteil.mjs). Jede Prüfung aus `check:vor-commit` steht in genau einem
 # Teiljob; `tools/pr-kette-pruefen.mjs` (Test in `check:workflows`) rechnet das nach und prüft die `needs` des Sammeljobs.
 #
 # **Schlanke Kette (seit 18.11.2026, Ziel unter 10 min):** Die Kette fährt den schnellen Kern. Die langsamen Logik-Prüfungen und Tests, die nur Code prüfen, laufen nachts gegen main
@@ -46,6 +46,7 @@ jobs:
     outputs:
       nur_mod: ${{ steps.pfad.outputs.nur_mod }}
       aussehen: ${{ steps.aussehen.outputs.aussehen }}
+      nur_doku: ${{ steps.doku.outputs.nur_doku }}
     steps:
       # Tiefe 2: HEAD^1 ist die Basis (main im Merge-Ref), HEAD der Merge-Commit.
       - uses: actions/checkout@v4
@@ -58,6 +59,10 @@ jobs:
       - name: Betrifft der PR die Oberfläche?
         id: aussehen
         run: node tools/pr-aussehen-betroffen.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
+      # Doku-Schnellweg (Daniel, 16.12.2026): jede Datei eine `.md` unter .claude/skills, baum, handgriffe, agents, dirigent oder docs (tools/pr-nur-doku.mjs).
+      - name: Nur Doku-Markdown?
+        id: doku
+        run: node tools/pr-nur-doku.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"
 
   modschnell:
     name: Kette – Mod-Schnellweg
@@ -78,11 +83,31 @@ jobs:
       - name: Prüfungen, die Mod und Skill-Texte lesen
         run: node tools/naechster.test.mjs && npx tsx pipeline/check-privatkennungen.ts && node tools/mutationsanker-alle.test.mjs && node tools/claude-global-privat.test.mjs && node tools/umfang-pruefen.mjs
 
+  # Doku-Schnellweg (Daniel, 16.12.2026): Ändert ein PR nur Markdown unter .claude/skills, baum, handgriffe, agents, dirigent oder docs, melden sich alle Teiljobs
+  # übersprungen (`needs.scope.outputs.nur_doku`), und dieser Job fährt allein die Prüfungen, die diese Texte lesen (tools/check-doku-liste.txt, Begründung je Eintrag in
+  # tools/pr-nur-doku.mjs). Gemessen: ~35 Runner-Minuten je Doku-PR in der vollen Kette (PR 7037), 20-Jobs-Grenze im öffentlichen Repo. Der Modell-Prüfer bleibt (pr-pruefer.yml
+  # unverändert), nur die Kette wird kürzer. Urteil: tools/kette-urteil.mjs (übersprungen zählt nur bei `nur_doku == '1'` und grünem Doku-Job); Form: tools/pr-kette-schnellweg.mjs.
+  dokuschnell:
+    name: Kette – Doku-Schnellweg
+    needs: [scope]
+    if: ${{ needs.scope.outputs.nur_doku == '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/kette-einrichten
+      # Jede Prüfung, die Markdown aus den Doku-Ordnern liest (Begründung je Eintrag: DOKU_PRUEFUNGEN in tools/pr-nur-doku.mjs). Alle laufen durch (CI=true), auch nach einer roten.
+      - name: Prüfungen, die Doku-Markdown lesen
+        run: node tools/check-logic-alle.mjs tools/check-doku-liste.txt check:doku
+      # `check:wachen` liest docs/wissen/betrieb.md (zugangs-waechter --register-pruefen, Spur 16.12.2026) und kostet 6 s: ganz mit, statt nur den einen Aufruf.
+      - name: Wachen (Zugangsregister gegen docs/wissen/betrieb.md)
+        run: npm run check:wachen
+
   # `check:logic` in zwei Jobs (`--teil k/2`, tools/tests-teil.mjs: jede zweite Prüfung je Teil; Wächter tools/check-logic-teil.test.mjs, 18.11.2026).
   logik:
     name: Kette – Logik 1
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -98,7 +123,7 @@ jobs:
   logik2:
     name: Kette – Logik 2
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -113,7 +138,7 @@ jobs:
   bau:
     name: Kette – Bau und Installation
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -142,7 +167,7 @@ jobs:
   workflows:
     name: Kette – Workflows
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -157,7 +182,7 @@ jobs:
   workflows2:
     name: Kette – Workflows 2
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -170,7 +195,7 @@ jobs:
   typen:
     name: Kette – Typen und Worker
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -183,7 +208,7 @@ jobs:
   uebrige:
     name: Kette – Daten, Erweiterung, Belege
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -207,7 +232,7 @@ jobs:
   # diesen Job überspringen, und übersprungen zählt als bestanden. Hier zählt nur `success`; sind alle Teiljobs `cancelled` (Neustart durch Push), ist es kein Fehlschlag.
   kette:
     name: PR-Prüfkette
-    needs: [scope, modschnell, logik, logik2, bau, workflows, workflows2, typen, uebrige, datenbau, aussehen]
+    needs: [scope, modschnell, dokuschnell, logik, logik2, bau, workflows, workflows2, typen, uebrige, datenbau, aussehen]
     if: ${{ always() && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -245,7 +270,7 @@ jobs:
   datenbau:
     name: PR-Datenbau
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # pull-requests: write nur für den einen Bilanz-Kommentar (tools/pr-datenbilanz.mjs); der Bau führt PR-Code aus, darum legt der Checkout das Token nicht in die Git-Konfiguration (persist-credentials: false), und es steht nur dem Bilanzschritt in der Umgebung (env). Prüfer-Auflage PR 6034.
@@ -316,7 +341,7 @@ jobs:
   aussehen:
     name: PR-Aussehen – ${{ matrix.teil }}
     needs: [scope]
-    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.aussehen != '0' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
+    if: ${{ needs.scope.outputs.nur_mod != '1' && needs.scope.outputs.nur_doku != '1' && needs.scope.outputs.aussehen != '0' && !startsWith(github.head_ref, 'daten/') && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.frist || 20 }}
     strategy:

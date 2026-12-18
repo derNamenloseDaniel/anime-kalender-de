@@ -1,0 +1,241 @@
+{
+  "hinweis": "Bestandsliste für tools/md-groesse.mjs --pruefen: Anweisungs- und Wissensdateien, die am 16.12.2026 schon über 5 KB lagen. Nur abbauen: nie neue Einträge, nie größere Bytes ohne Begründung im PR. Größen mit --nachziehen senken.",
+  "eintraege": {
+    ".claude/agents/bauer.md": {
+      "bytes": 5129,
+      "grund": "Rollenkern, in zug auf 5129 Bytes gewachsen vor der Einbindung dieser Prüfung in die Kette; Stand 16.12.2026, 9 Bytes über der Grenze, wird gekürzt oder aufgeteilt (Folgeauftrag, PR performance-zuerst berührt die Datei)"
+    },
+    ".claude/skills/delegieren-und-parallelisieren/auftragsvorlage-anlaesse.md": {
+      "bytes": 12201,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/farbdesign/SKILL.md": {
+      "bytes": 5625,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/hintergrundprozesse/SKILL.md": {
+      "bytes": 17504,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/link-vorschaubilder/SKILL.md": {
+      "bytes": 6486,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/netzwerkverkehr-statt-scraping/SKILL.md": {
+      "bytes": 17171,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/performance-zuerst/SKILL.md": {
+      "bytes": 6599,
+      "grund": "Neu in zug (PR performance-zuerst) vor der Einbindung dieser Prüfung in die Kette; Stand 16.12.2026, wird aufgeteilt (Folgeauftrag)"
+    },
+    ".claude/skills/pruef-technik/anlaesse.md": {
+      "bytes": 213054,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/pruef-technik/bauer-daten.md": {
+      "bytes": 6063,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/prueftisch/SKILL.md": {
+      "bytes": 18187,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/regeln-im-detail/10-sprache-und-ausgabe.md": {
+      "bytes": 12901,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/regeln-im-detail/20-arbeitsweise.md": {
+      "bytes": 27464,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/regeln-im-detail/40-wissen-und-werkzeuge.md": {
+      "bytes": 10481,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/stille-ausfaelle-verhindern/SKILL.md": {
+      "bytes": 6544,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/web-best-practice/SKILL.md": {
+      "bytes": 5240,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    ".claude/skills/web-perf/SKILL.md": {
+      "bytes": 8059,
+      "grund": "Bestand 16.12.2026 (auf 8059 angehoben: zwischen Liste und Einbindung in die Kette in zug gewachsen, 7879 → 8059); wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    "ARCHITEKTUR.md": {
+      "bytes": 12868,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    "docs/wissen/agenten-modelle-2026-10-04.md": {
+      "bytes": 18586,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/architektur-bewertung.md": {
+      "bytes": 13029,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/befund-2026-10-02.md": {
+      "bytes": 16655,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/betrieb.md": {
+      "bytes": 711619,
+      "grund": "Bestand 16.12.2026 (auf 711784 angehoben: durch einen PR in zug gewachsen, 705851 → 711784, vor der Einbindung des Wächters in die Kette gelandet); wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/cartoon-reihen.md": {
+      "bytes": 17072,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/cloud-orchester.md": {
+      "bytes": 23868,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/daten-detektiv.md": {
+      "bytes": 41192,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/datenbank-plan.md": {
+      "bytes": 7564,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/datensatz.md": {
+      "bytes": 345010,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/design-regeln.md": {
+      "bytes": 51265,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/erweiterung.md": {
+      "bytes": 385072,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/farblehre.md": {
+      "bytes": 8875,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/folgentitel-quellen.md": {
+      "bytes": 35577,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/gegenentwurf-horizonte-staffel-eintraege.md": {
+      "bytes": 16056,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/hosting-vergleich-2026-10-06.md": {
+      "bytes": 18510,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/ideen-2026-10-08.md": {
+      "bytes": 27694,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/karte.md": {
+      "bytes": 26782,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/konzept-dev-prod-und-agenten.md": {
+      "bytes": 7735,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/konzept-eigene-ids.md": {
+      "bytes": 16154,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/konzept-einordnung-sonderfaelle.md": {
+      "bytes": 5368,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/maengel.md": {
+      "bytes": 288987,
+      "grund": "Bestand 16.12.2026 (auf 291291 angehoben: zwischen Liste und Einbindung in die Kette in zug gewachsen, 291268 → 291291); wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/meine-woche.md": {
+      "bytes": 12601,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/news-plan.md": {
+      "bytes": 48020,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/plan-horizonte-staffel-eintraege.md": {
+      "bytes": 35592,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/poc-anisearch-felder.md": {
+      "bytes": 8003,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/pokemon-staffeln.md": {
+      "bytes": 11353,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/projektregeln-im-detail.md": {
+      "bytes": 87725,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/pruefungen-laufzeiten-2026-11-21.md": {
+      "bytes": 8136,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/quellen.md": {
+      "bytes": 651583,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/reihen-karussell-entwurf.md": {
+      "bytes": 12653,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/sammelartikel-poc.md": {
+      "bytes": 35972,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/schattenlauf-anisearch.md": {
+      "bytes": 7416,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/schattenlauf-reihen.md": {
+      "bytes": 18712,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/seo.md": {
+      "bytes": 20891,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/server-anbieter-recherche.md": {
+      "bytes": 12296,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/sitzung-2026-10-02-analyse-und-umstellung.md": {
+      "bytes": 57809,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/synchro-recherche-2026-10-06.md": {
+      "bytes": 57691,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/toggo-seiten-inventur.md": {
+      "bytes": 21753,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "docs/wissen/ungefaehr-klassen-2026-11-13.md": {
+      "bytes": 10110,
+      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
+    },
+    "README.md": {
+      "bytes": 6095,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    "status.md": {
+      "bytes": 108836,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    },
+    "ZIELE.md": {
+      "bytes": 10632,
+      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
+    }
+  }
+}

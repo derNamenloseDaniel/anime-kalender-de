@@ -27,7 +27,7 @@ declare module './types.ts' {
 }
 
 /** Eine eigene Herkunft, die von einem Teil spricht („24 der 60 Folgen“, „die restlichen“), beschreibt keine ganze Staffel. */
-const NUR_TEIL = /restlichen|\bTeil\b|\d+ der \d+/i
+const NUR_TEIL = /restlichen|\bTeil\b|\d der \d/i
 
 const mitErscheinungsdatum = (r: Release | undefined): r is Release =>
   !!r && r.dateMeaning !== 'available-from' && !r.widerlegt && !NUR_TEIL.test(r.herkunft ?? '')

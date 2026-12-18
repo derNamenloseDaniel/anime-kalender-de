@@ -184,7 +184,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       for (let i = 0; i < treffer.snapshotLength; i++) {
         let el = treffer.snapshotItem(i)
         for (let hoch = 0; el && hoch < 8; hoch++, el = el.parentElement) {
-          const n = /(?:^|\n)\s*(\d{1,3})\.\s+\S/.exec(el.innerText ?? '')?.[1]
+          const n = globalThis.akPrimeZeilenNummer(el.innerText ?? '')
           if (n) {
             nummern.add(Number(n))
             break
@@ -645,6 +645,10 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   let letzteZahl = -1
   let letzteKennung = null
   let langsam = false
+  let leerlauf = false
+  const LEERLAUF_MS = 30000
+  /* Adresswechsel zählt für die Leerlauf-Bremse als Aktivität; `letzterFortschritt` bleibt unberührt (Geduld und Freigabefristen hängen daran). */
+  let letzterAdresswechsel = Date.now()
   let frischeStaffel = null
   let eintrag = null
   let meldeSperre = null
@@ -1044,6 +1048,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
       wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
       langsam: sicher(() => langsam),
+      leerlauf: sicher(() => leerlauf),
       taktMs: sicher(() => taktMs),
       taktMax: sicher(() => taktMax),
       takte: sicher(() => takte),
@@ -1590,8 +1595,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function saeubern(roh) {
     const geputzt = String(roh)
       .replace(/^Amazon\.de\s*:\s*/i, '')
-      .replace(/\s*[|–—-]\s*(Prime Video|Amazon\.de|Amazon Prime).*$/i, '')
-      .replace(/\s+(ansehen|anschauen|streamen)\s*$/i, '')
+      .replace(/(?<!\s)\s*[|–—-]\s*(Prime Video|Amazon\.de|Amazon Prime).*$/i, '')
+      .replace(/(?<!\s)\s+(ansehen|anschauen|streamen)\s*$/i, '')
       .trim()
     if (!geputzt || geputzt.length < 3) return null
     if (/^(season|staffel)\s*\d+$/i.test(geputzt)) return null
@@ -2210,7 +2215,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
         zugang: k.getAttribute('data-card-entitlement') ?? '',
         url: k.querySelector('a[href*="/gp/video/detail/"]')?.getAttribute('href') ?? null,
         /* „2021 · 2 Staffeln": Die Reihenkarte führt weitere Staffeln im Wähler (`beurteileTreffer`, 13.12.2026). */
-        staffeln: Number(/(\d+)[\s ]*(?:Staffeln|Seasons)\b/.exec(k.textContent ?? '')?.[1]) || null,
+        staffeln: Number(/(?<!\d)(\d+)[\s ]*(?:Staffeln|Seasons)\b/.exec(k.textContent ?? '')?.[1]) || null,
       })),
       /*
         **Eine Suche ohne jede Karte, die das selbst sagt, ist gelesen.**
@@ -3041,7 +3046,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     // Weg mit dem, was Prime nicht führt: Zusatz in Bindestrichen, Klammer, alles ab dem Doppelpunkt.
     const kurzform = begriff
       .replace(/\s-[^-]+-\s*$/, '')
-      .replace(/\s*\([^)]*\)\s*$/, '')
+      .replace(/(?<!\s)\s*\([^)]*\)\s*$/, '')
       .split(':')[0]
       .trim()
     // Verglichen wird mit der Suche, auf der wir stehen, nicht mit der des Auftrags: nach „Anders schreiben" steht die Variante schon in der Adresse.
@@ -4998,7 +5003,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    */
   /* Startseite: nie eine Kennung, also Hörer und Takt vor dem Warten. Im Frame erst am Ende (`frameSchritt()` braucht `knopf`, `gesehen`). */
   window.addEventListener('message', primeHoerer)
-  if (!IM_FRAME) setTimeout(primeTakt, 500)
+  if (!IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => Boolean(primeLaufLesen()) }) // ruht verdeckt ohne Lauf
 
   /**
    * Keine Titelseite? Dann wird gewartet, nicht ausgestiegen.
@@ -5355,10 +5360,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * und eine überholte Antwort ist schlimmer als keine.
    */
   function antwortUeberholt(e) {
-    return (
-      typeof e?.data?.fuerAdresse === 'string' &&
-      e.data.fuerAdresse !== location.pathname + location.search
-    )
+    return typeof e?.data?.fuerAdresse === 'string' && globalThis.akPrimeAdressSchluessel(e.data.fuerAdresse) !== globalThis.akPrimeAdressSchluessel(location.pathname + location.search)
   }
 
   /**
@@ -5403,7 +5405,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     Abruf und die nachlaufenden Abschnitte, und braucht keinen Sonderfall.
   */
   function standAnAntwortBinden(e) {
-    const jetzigeAdresse = e.data.fuerAdresse ?? location.pathname + location.search
+    const jetzigeAdresse = globalThis.akPrimeAdressSchluessel(e.data.fuerAdresse ?? location.pathname + location.search)
     antwortVermerken(e, jetzigeAdresse)
     /*
       **Ein Schnappschuss ersetzt den Zählstand — ohne Zusammenführen.**
@@ -6686,27 +6688,13 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   function taktBremse() {
-    /**
-     * **Der Takt hält an, sobald es nichts mehr zu tun gibt.**
-     *
-     * Gemessen am 25.08.2026 in Daniels Sitzung: `taktSchnitt: 226 ms` bei
-     * einem Takt von 500 ms — die Erweiterung verbrauchte **45 % der Zeit**,
-     * Spitze 417 ms. Der Quelltext einer Prime-Seite ist dabei **2,2 Millionen
-     * Zeichen** groß, nicht die zuvor angenommene knappe Million.
-     *
-     * Das ist die Erklärung für „it impacts performance drastically": Nicht
-     * eine teure Einzelstelle, sondern zwanzig Regex-Läufe über zwei Megabyte,
-     * zweimal je Sekunde, **auch wenn längst alles gelesen ist**.
-     *
-     * Ist der Zählstand vollständig — alle Folgen der Staffel liegen vor —,
-     * ändert weiteres Lesen nichts mehr. Der Takt geht dann auf vier Sekunden
-     * und kehrt sofort zurück, sobald sich Adresse oder Zählstand ändern. Das
-     * ist derselbe Gedanke, den `amazon-leser.js` mit seinem gemächlichen Modus
-     * schon verfolgt.
-     */
+    /* Der Takt hält an, sobald es nichts mehr zu tun gibt: fertig gelesen → 4 s statt 500 ms, zurück bei Adress- oder Zählstandwechsel.
+       Warum (45 % Rechenzeit, 25.08.2026): docs/wissen/erweiterung.md, „Der Takt und sein Sparmodus“. */
     const fertig = Boolean(gesehen.gesamt) && geladeneFolgen() >= gesehen.gesamt
-    if (fertig !== langsam) {
-      langsam = fertig
+    /* Leerlauf-Bremse (16.12.2026): 30 s ohne Fortschritt spart auch ungelesen. Ein Fehler, der jede Antwort verwirft, kostete sonst endlos ~400 ms je 500 ms. */
+    leerlauf = !fertig && Date.now() - Math.max(letzterFortschritt, letzterAdresswechsel) > LEERLAUF_MS
+    if ((fertig || leerlauf) !== langsam) {
+      langsam = fertig || leerlauf
       clearInterval(taktGeber)
       taktGeber = setInterval(taktSchritt, langsam ? 4000 : 500)
     }
@@ -6790,6 +6778,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   function adresseNeuPruefen() {
     if (location.href === letzteAdresse) return
     letzteAdresse = location.href
+    letzterAdresswechsel = Date.now()
     /*
       **Der Quelltext der alten Seite wird weggeworfen, nicht abgewartet.**
 
@@ -6813,7 +6802,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
-  setInterval(adresseNeuPruefen, 150)
+  globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) }) // ruht verdeckt, außer im Frame oder Lauf
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
     das Ereignis nicht gibt, trägt der Vergleich oben allein; deshalb steht der
@@ -7748,8 +7737,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   /*
-    setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026) - und finally: Warf ein Takt einmal,
-    gab es keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
+    setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026), gestellt von `akSichtbareKette` (`sichtbarer-takt.js`): mit finally,
+    warf ein Takt einmal, gab es sonst keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
   */
   function primeTakt() {
     try {
@@ -7758,9 +7747,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       primeFehler = 0
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
-    } finally {
-      setTimeout(primeTakt, 500)
     }
   }
-  if (IM_FRAME) setTimeout(primeTakt, 500)
+  if (IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => true }) // Frames gibt es nur während eines Laufs
 })()

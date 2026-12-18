@@ -52,5 +52,28 @@ const FAELLE = [D, `${D}?ref_=atv_dl_rdr`, `${D}#episodes`, `${D}?a=1#x`, `${D}?
   'https://www.amazon.de/dp/B09FRLPFK4', 'https://www.amazon.de/s?k=x&i=instant-video', 'https://www.netflix.com/title/80057281', '', null, undefined]
 pruefe('Erweiterung liefert dasselbe wie shared (Kopie)', FAELLE.map((f) => welt.akPrimeUebersicht?.(f)), FAELLE.map((f) => primeUebersicht(f)))
 
+/*
+  **Was die Seite an Prime-Links hängt, fällt aus dem Adressschlüssel der Erweiterung** (16.12.2026). Amazon räumt `autoplay=0`
+  nach dem Laden weg; zählte der Zusatz im Schlüssel, verwarf die Erweiterung jede Antwort und rechnete endlos (Prime-Tab 100 % CPU).
+  Bekommt `primeUebersicht` einen weiteren Zusatz, wird diese Zeile rot, bis der Schlüssel in `extension/amazon-knopf-zeichnen.js` ihn kennt.
+*/
+const schluesselWelt: { akPrimeAdressSchluessel?: (a: string) => string } = {}
+const zeichnen = readFileSync(new URL('../extension/amazon-knopf-zeichnen.js', import.meta.url), 'utf8')
+new Function('globalThis', zeichnen.slice(0, zeichnen.indexOf('globalThis.AK_ZEICHNEN_WELT')))(schluesselWelt)
+const pfadUndSuche = (u: string) => {
+  const a = new URL(u)
+  return a.pathname + a.search
+}
+const PRIME = FAELLE.filter((f): f is string => typeof f === 'string' && /amazon\.de\/gp\/video\/detail\//i.test(f) && !/autoplay/.test(f))
+/* Ohne Schlüssel wären beide Seiten unten `undefined` und die Zeile still grün (Prüfer PR 7027): erst Funktion, Fälle und Textwerte sichern. */
+pruefe('Erweiterung stellt akPrimeAdressSchluessel bereit', typeof schluesselWelt.akPrimeAdressSchluessel, 'function')
+pruefe('Prime-Fälle für den Schlüssel vorhanden', PRIME.length > 0, true)
+pruefe('Schlüssel liefert für jeden Fall Text', PRIME.every((f) => typeof schluesselWelt.akPrimeAdressSchluessel?.(pfadUndSuche(primeUebersicht(f))) === 'string'), true)
+pruefe(
+  'Zusatz der Seite fällt aus dem Adressschlüssel der Erweiterung',
+  PRIME.map((f) => schluesselWelt.akPrimeAdressSchluessel?.(pfadUndSuche(primeUebersicht(f)))),
+  PRIME.map((f) => schluesselWelt.akPrimeAdressSchluessel?.(pfadUndSuche(f))),
+)
+
 if (fehler) process.exit(1)
 console.log('check-prime-uebersicht: ok')

@@ -41,7 +41,7 @@ try {
   const gemessen = messeLeistung(() => lesen(laufe(skript, [], { cwd: wurzel, frist: 90_000 })))
   const { r, zeilen, desktop, antworten, handy } = gemessen.ergebnis
   assert.equal(r.code, 0, r.aus)
-  if (gemessen.nichtMessbar) console.log(`::warning::leistung-messen.test: nicht messbar, kein langer Task in ${gemessen.alle.length} Versuchen (Messausfall des Runners, kein Befund über die Seite)`)
+  if (gemessen.nichtMessbar) console.log(`::warning::leistung-messen.test: nicht messbar, kein Messwert oder gestreckter Desktop (Summe > 230 ms) in ${gemessen.alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
   assert.equal(zeilen.length, 3, r.stdout)
   assert.ok(desktop && handy, r.stdout)
   assert.equal(desktop[1], 'Desktop')

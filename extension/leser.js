@@ -991,8 +991,8 @@
    * zeigte der Knopf den alten Stand.
    *
    * Der Preis ist gering: Gelesen wird die Tonspurliste des Players und eine
-   * Überschrift, kein Netzabruf.
+   * Überschrift, kein Netzabruf. Verdeckt ruht er, außer ein Durchgang läuft (er braucht die Meldungen auch dort).
    */
-  setInterval(melden, 250)
+  globalThis.akSichtbarerTakt(melden, 250, { auchVerdeckt: () => globalThis.akMerkerDa('ak-netflix-lauf') }) // Merker wie LAUF_SCHLUESSEL in melder.js
   melden()
 })()

@@ -58,6 +58,39 @@ assert.equal(kettenUrteil(jobs('0', { scope: 'cancelled', logik: 'cancelled', ba
 assert.equal(kettenUrteil(jobs('0', { scope: 'failure', logik: 'cancelled', bau: 'cancelled' })), 'rot', 'Umfangsjob rot, Rest abgebrochen')
 assert.equal(kettenUrteil({ scope: { result: 'success', outputs: { nur_mod: '1' } } }), 'rot', 'nur Mod ohne Schnellweg in needs')
 
+// Doku-Schnellweg (16.12.2026): `scope.outputs.nur_doku` und der Job `dokuschnell`, Form wie beim Mod-Schnellweg
+const dok = (nurDoku, ergebnisse, nurMod = '0') => ({
+  scope: { result: ergebnisse.scope ?? 'success', outputs: { nur_mod: nurMod, ...(nurDoku === undefined ? {} : { nur_doku: nurDoku }) } },
+  logik: { result: ergebnisse.logik ?? 'success' },
+  bau: { result: ergebnisse.bau ?? 'success' },
+  modschnell: { result: ergebnisse.modschnell ?? 'skipped' },
+  dokuschnell: { result: ergebnisse.dokuschnell ?? 'skipped' },
+})
+const DOK = { logik: 'skipped', bau: 'skipped', dokuschnell: 'success' }
+assert.equal(kettenUrteil(dok('0', {})), 'gruen', 'volle Kette: beide Schnellwege übersprungen')
+assert.equal(kettenUrteil(dok('1', DOK)), 'gruen', 'nur Doku: Teiljobs und Mod-Schnellweg übersprungen, Doku-Schnellweg success')
+assert.equal(kettenUrteil(dok('1', { ...DOK, dokuschnell: 'failure' })), 'rot', 'nur Doku: Doku-Schnellweg rot')
+assert.equal(kettenUrteil(dok('1', { ...DOK, dokuschnell: 'skipped' })), 'rot', 'nur Doku: Doku-Schnellweg übersprungen = nichts geprüft')
+assert.equal(kettenUrteil(dok('1', { ...DOK, dokuschnell: 'cancelled' })), 'abgebrochen', 'nur Doku: Doku-Schnellweg abgebrochen')
+assert.equal(kettenUrteil(dok('1', { ...DOK, logik: 'failure' })), 'rot', 'nur Doku: ein Teiljob trotzdem rot')
+assert.equal(kettenUrteil(dok('1', { ...DOK, logik: 'success' })), 'gruen', 'nur Doku: ein Teiljob success schadet nicht')
+assert.equal(kettenUrteil(dok('1', { ...DOK, modschnell: 'failure' })), 'rot', 'nur Doku: Mod-Schnellweg rot zählt')
+assert.equal(kettenUrteil(dok('1', { ...DOK, scope: 'failure' })), 'rot', 'nur Doku: Umfangsjob rot')
+assert.equal(kettenUrteil(dok('1', { ...DOK, scope: 'skipped' })), 'rot', 'nur Doku: Umfangsjob übersprungen')
+assert.equal(kettenUrteil(dok('0', { logik: 'skipped' })), 'rot', 'volle Kette: übersprungener Teiljob ist rot')
+assert.equal(kettenUrteil(dok(undefined, { logik: 'skipped', bau: 'skipped' })), 'rot', 'fehlendes nur_doku: übersprungen ist rot')
+assert.equal(kettenUrteil(dok('', { logik: 'skipped' })), 'rot', 'leeres nur_doku: übersprungen ist rot')
+assert.equal(kettenUrteil(dok('true', { logik: 'skipped' })), 'rot', 'nur_doku nur genau 1')
+assert.equal(kettenUrteil(dok('0', { dokuschnell: 'failure' })), 'rot', 'Doku-Schnellweg rot zählt immer')
+assert.equal(kettenUrteil(dok('0', { dokuschnell: 'success' })), 'gruen', 'Doku-Schnellweg läuft nie ohne nur_doku; success schadet nicht')
+assert.equal(kettenUrteil(dok('1', { ...DOK, dokuschnell: 'success' }, '1')), 'rot', 'nur_mod und nur_doku beide 1: widersprüchlich, rot')
+assert.equal(kettenUrteil(dok('1', { logik: 'skipped', bau: 'skipped', modschnell: 'success', dokuschnell: 'success' }, '1')), 'rot', 'nur_mod und nur_doku beide 1, beide Schnellwege grün: der Widerspruch allein macht es rot')
+assert.equal(kettenUrteil({ scope: { result: 'success', outputs: { nur_doku: '1' } } }), 'rot', 'nur Doku ohne Schnellweg in needs')
+assert.equal(kettenUrteil({ scope: { result: 'success', outputs: { nur_doku: '1' } }, modschnell: { result: 'success' } }), 'rot', 'nur Doku: grüner Mod-Schnellweg ersetzt den Doku-Schnellweg nicht')
+assert.equal(kettenUrteil({ ...jobs('1', UEB), dokuschnell: { result: 'skipped' } }), 'gruen', 'nur Mod: Doku-Schnellweg übersprungen ist in Ordnung')
+assert.equal(kettenUrteil({ ...jobs('1', UEB), dokuschnell: { result: 'failure' } }), 'rot', 'nur Mod: roter Doku-Schnellweg zählt')
+assert.equal(kettenUrteil({ ...dok('1', DOK), aussehen: { result: 'skipped' } }), 'gruen', 'nur Doku: Aussehen übersprungen ist in Ordnung')
+
 // Aussehen-Jobs ohne Oberfläche (27.11.2026, Issue 5209): `scope.outputs.aussehen == '0'` erlaubt „übersprungen“ für den Job `aussehen`, nur für ihn
 const mitAussehen = (aussehen, ergebnis, rest = {}) => ({
   ...jobs('0', rest),

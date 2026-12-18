@@ -16,6 +16,9 @@ import { findeTests } from './tests-liste.mjs'
 /** Muster im Quelltext, die auf einen Zugriff auf Doku-Bereiche oder den ganzen Baum deuten. */
 export const LESEMUSTER = /docs\/(wissen|konzept)|data\/patchnotes|\.claude\/skills|\.claude\/baum|['"]docs['"]|ls-files|git grep|'grep'/
 
+/** Rollenordner des Doku-Schnellwegs (16.12.2026), die das erste Muster nicht nennt: Handgriffe, Agenten, Dirigent, Skill-Datei, und als Ordnername einzeln (`join(w, 'baum')`). */
+export const ROLLENMUSTER = /\.claude\/(handgriffe|agents|dirigent)|SKILL\.md|HANDGRIFFE|['"](handgriffe|baum|skills|agents|dirigent)['"]/
+
 /** Module, die den echten Patchnotes-Ordner lesen; wer sie einführt, liest Patchnotes mit. */
 export const LESER_MODULE = ['lib/patchnotes.ts', 'lib/patchnotes-titel-pr.ts', 'shared/patchnotes.ts']
 
@@ -32,7 +35,7 @@ export function ohneKommentare(text) {
 export function fundzeile(text) {
   const code = ohneKommentare(text)
   for (const zeile of code.split('\n')) {
-    if (LESEMUSTER.test(zeile)) return zeile.trim()
+    if (LESEMUSTER.test(zeile) || ROLLENMUSTER.test(zeile)) return zeile.trim()
     if (/\b(?:from|import)\b/.test(zeile) && LESER_MODULE.some((m) => zeile.includes(`/${m}`))) return zeile.trim()
   }
   return null

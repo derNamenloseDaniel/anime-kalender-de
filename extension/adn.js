@@ -231,5 +231,6 @@
 
   globalThis.AK_ADN = { bericht, zustand: S }
   pruefeAdresse()
-  setInterval(pruefeAdresse, 1000)
+  /* 1 s, steigt bei unveränderter Adresse sofort aus; ruht im verdeckten Tab (ADN kennt keinen Durchgang). */
+  globalThis.akSichtbarerTakt(pruefeAdresse, 1000)
 })()

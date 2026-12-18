@@ -999,5 +999,5 @@
 
   void briefkastenHolen().then(zeigeUebersicht)
   pruefeAdresse()
-  setInterval(pruefeAdresse, 1000)
+  globalThis.akSichtbarerTakt(pruefeAdresse, 1000, { auchVerdeckt: () => Boolean(globalThis.AK_DISNEY_DURCHGANG?.laeuft()) }) // ruht verdeckt ohne Durchgang
 })()

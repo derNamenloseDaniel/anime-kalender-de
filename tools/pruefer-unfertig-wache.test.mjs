@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { MARKE_OHNE_MODELL, hatUrteil, prueferZeilen } from './pruefer-unfertig-wache.mjs'
 import { pruefpflichtig } from './pr-pruefer-start.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const BOT = 'github-actions[bot]'
 const KOPF = 'c'.repeat(40)
@@ -104,7 +105,7 @@ const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.ur
 const SCHLUESSEL = 'api repos/derNamenloseDaniel/anime-kalender-de/pulls?state=open&per_page=100'
 const starte = (antwort, mehr = {}) => {
   writeFileSync(join(ordner, 'daten.json'), JSON.stringify({ [SCHLUESSEL]: antwort, ...mehr }))
-  const env = { ...process.env, ATTRAPPE_LOG: join(ordner, 'log.txt'), ATTRAPPE_DATEN: join(ordner, 'daten.json'), LAUF_TOKEN: '' }
+  const env = { ...process.env, ATTRAPPE_LOG: join(ordner, 'log.txt'), ATTRAPPE_DATEN: join(ordner, 'daten.json'), LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN }
   const args = ['--import', vorlader, '--import', pathToFileURL(abruf).href, werkzeug, '--trocken', '--wurzel', ordner, '--gesundheit', join(ordner, 'fehlt.json'), '--schreiblast-speicher', join(ordner, 'schreiblast.json')]
   return spawnSync(process.execPath, args, { encoding: 'utf8', windowsHide: true, timeout: 60_000, env })
 }

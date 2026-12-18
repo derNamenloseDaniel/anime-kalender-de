@@ -302,5 +302,6 @@
   globalThis.AK_DISNEY_DURCHGANG = lauf
   document.addEventListener('ak-disney-geprueft', (ev) => lauf.geprueft(ev.detail))
   document.addEventListener('ak-disney-gemeldet', (ev) => lauf.gemeldet(ev.detail))
-  setInterval(lauf.takt, 5000)
+  /* 5 s, ohne laufenden Durchgang nur ein Lesen des Tab-Speichers; ruht im verdeckten Tab, solange kein Durchgang läuft. */
+  globalThis.akSichtbarerTakt(lauf.takt, 5000, { auchVerdeckt: lauf.laeuft })
 })()

@@ -4,8 +4,9 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const WAECHTER = new URL('./check-folgen-nummern-bestand.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+const WAECHTER = fileURLToPath(new URL('./check-folgen-nummern-bestand.ts', import.meta.url))
 
 function lauf(listen: Record<string, [number, string][]>) {
   const wurzel = mkdtempSync(join(tmpdir(), 'folgen-nummern-'))

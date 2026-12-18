@@ -29,9 +29,8 @@ export interface SuchlinkBilanz {
   ueberGrenze: boolean
 }
 
-/** `art` 'name' = Namenssuchen (Standard), 'produkt' = Amazon-Handlinks ohne eindeutige EAN (Wächter `check-disc-handlinks-bestand.ts`). */
-export function suchlinkBilanz(releases: ReleaseKurz[], stand: SuchlinkStand, art: 'name' | 'produkt' = 'name'): SuchlinkBilanz {
-  const suchen = releases.filter((r) => r.releaseType === 'disc' && amazonLinkArt(r.buyUrl) === art)
+export function suchlinkBilanz(releases: ReleaseKurz[], stand: SuchlinkStand): SuchlinkBilanz {
+  const suchen = releases.filter((r) => r.releaseType === 'disc' && amazonLinkArt(r.buyUrl) === 'name')
   const bekannt = new Set(stand.slugs)
   const jetzt = new Set(suchen.map((r) => r.slug))
   return {

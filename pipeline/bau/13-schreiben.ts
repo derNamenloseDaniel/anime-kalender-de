@@ -37,6 +37,8 @@ import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
+import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
+import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
 import { log } from '../lib/util.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { type StaffelSammel } from './staffel-titel.ts'
@@ -92,9 +94,11 @@ export function schreibeDatensatz({
 
   const spaet = schliesseSpaeteLuecken(allTitles, releases)
   if (spaet) log(`${spaet} spät entstandene Weg(e) über das Urteil aus Stufe 3 belegt`)
+  uebernehmeSpaeteBefunde(allTitles)
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
   kennzeichneBelegeAusDateien(allTitles, motnTon)
+  streicheGesperrteBelegeImBau(allTitles)
 
   const { slim } = baueAuslieferung({
     allTitles: mitBelegstaerke(allTitles, releases, motnTon),

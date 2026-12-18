@@ -1,0 +1,6 @@
+## AKIBA PASS SHOP gegen Bestand: Sailor Moon Staffel 2–5 und A New Dawn (13.10.2026)
+
+- **Sailor Moon Staffel 2–5 (Steelbook-Gesamtausgaben):** Der Shop (Anime2You 1056789, 02.10.) nennt 20.11./18.12./15.01./19.02. Bestand war der aniSearch-Stand vor den Verschiebungen (Anime2You 1045437, 01.09.: 11-06→12-18, 12-04→01-15, 01-15→02-19). Phase 08 (`verschiebungenAnwenden`) griff nicht, weil der Name abweicht („Sailor Moon – Staffel 3“ gegen „Sailor Moon S“). Staffel 2: Shop-Seite am 13.10. `releaseDate: "20.11.2026"`, die Tabelle von 1045437 nannte 06.11. — der Shop gilt. Jahre ohne Jahresangabe im Artikel sind abgeleitet (`estimated`), nur Staffel 2 hat sie belegt.
+- **Doppelter Eintrag:** `sailor-moon-s-2026-12-04` trug die aniSearch-Adresse der Super-S-DVD (210270) und fiel weg.
+- **A New Dawn (Blu-ray):** Meldung 1056972 (03.10.) „nach aktuellem Stand 4. Dezember“, Shop 11.12. (Artikel 02.10., Shop-Seite am 13.10. `releaseDate: "11.12.2026"`). Gleiche Art (Blu-ray gegen Blu-ray), der Shop gilt nach der Rangfolge oben. Offen: ob polyband selbst 04.12. hält; jpc oder die polyband-Seite würden es klären. Das Kino (15.10.) ist eine andere Art und unberührt.
+- **Shopify-Seiten von akibapassshop.de:** robots.txt erlaubt Produktseiten; das Datum steht im Seitenquelltext als `releaseDate: "TT.MM.JJJJ"`, nicht im sichtbaren Text.

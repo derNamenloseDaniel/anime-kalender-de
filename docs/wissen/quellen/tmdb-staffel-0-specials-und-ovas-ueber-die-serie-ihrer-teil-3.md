@@ -1,0 +1,3 @@
+<!-- Fortsetzung von „TMDB-Staffel 0: Specials und OVAs über die Serie ihrer Reihe (14.10.2026)“ (Teil 3 von 3), Teil 1: tmdb-staffel-0-specials-und-ovas-ueber-die-serie-ihrer.md -->
+- **Kosten:** je Wochenlauf zwei Abrufe je Serie mit offenen Kandidaten (rund 215 Serien, etwa 1 Minute bei 120 ms Pause) plus Bilder der neu zugeordneten Titel. Der Bestand `tmdb-folgen.json` (875 Einträge) reichte nicht: er führt Staffel 0 nur für Titel mit Kennung.
+- **Fallstrick:** Git Bash schreibt Argumente, die mit `/` beginnen (TMDB-Bildpfade), in Windows-Pfade um; für Messskripte `MSYS_NO_PATHCONV=1` setzen.

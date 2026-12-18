@@ -1,0 +1,6 @@
+<!-- Fortsetzung von „TMDB-API-Bedingungen: Zwischenspeicher höchstens 6 Monate, keine Derivate (12.10.2026)“ (Teil 3 von 3), Teil 1: tmdb-api-bedingungen-zwischenspeicher-hoechstens-6-monate.md -->
+**Offen (nicht gebaut):**
+- **Eine Anfrage für beide Bilder:** Plakat und Hintergrund holen dieselbe `/images`-Antwort (zwei getrennte Abrufe je Titel); bei der Erneuerung ließe sich die Hälfte sparen. Nicht umgebaut (Umfang).
+- **Cartoons:** Einträge, die `discover` nicht mehr liefert, werden nie erneuert (`fetch-cartoons.ts`, Fällig-Liste ist die Kandidatenliste); heute alle unter 31 Tagen, der Bestandscheck fängt sie ab dem 181. Tag.
+- **Derivate:** `overviewDe` wird unverändert (nur `trim`) ausgeliefert; Folgentitel gehen in eine Rangfolge der Quellen ein (`bau/folgentitel-*.ts`), geändert wird nichts. Zuordnungsurteile (Stufe, Grund) und die Cartoon-Reihen sind eigene Arbeit, aber aus TMDB-Namen abgeleitet: Auslegungsfrage, nicht angefasst.
+- **Kommerzielle Nutzung** (Abschnitt 2): die Seite ist nichtkommerziell und werbefrei (`CLAUDE.md`); der Punkt „destination website … for driving traffic" ist ein Grenzfall, den die Bedingungen mit „in TMDB's sole discretion" belegen. Hier nur vermerkt.

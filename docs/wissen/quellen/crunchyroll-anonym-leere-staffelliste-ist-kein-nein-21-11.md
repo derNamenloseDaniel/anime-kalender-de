@@ -1,0 +1,3 @@
+## Crunchyroll anonym: leere Staffelliste ist kein Nein (21.11.2026)
+
+Der anonyme Zugang (`/content/v2/cms/series/<id>/seasons`) antwortet bei Sammelreihen mit HTTP 200 und einer leeren Staffelliste, ohne Fehlerfeld — gemessen an Detektiv Conan `GVDHX8DWX` beim Streaming-Durchgang C1/C2 (29 Titel ab 2020). Eine stille Null ist deshalb kein Befund „keine deutsche Fassung“: Das Nein stützt sich in diesem Fall nur auf Katalog und Suche, und das wird im Bericht so genannt. Wer eine Staffelliste auswertet, behandelt `total: 0` bei einer Reihe mit bekannten Folgen als „nicht gelesen“, nicht als „nicht vorhanden“.

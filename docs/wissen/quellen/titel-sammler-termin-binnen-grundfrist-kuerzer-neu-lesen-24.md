@@ -1,0 +1,6 @@
+## Titel-Sammler: Termin binnen Grundfrist kürzer neu lesen (24.11.2026, B3)
+
+- **Regel (`terminNahFaellig` in `pipeline/lib/titel-termin-frist.ts`):** Liegt ein Termin zwischen heute und heute plus Grundfrist des Sammlers und ist die Lesung mindestens `FRISCH_TAGE` (6, wie bei den Folgen) alt, ist der Titel fällig. Termine ohne Tag („2026-12-00“) und vergangene zählen nicht; ein Termin jenseits der Grundfrist ändert nichts.
+- **Termin je Sammler:** `fetch-tmdb-titles.ts` (60 Tage): künftiger Kinostart in `kinoDe`, solche Titel stehen vor den übrigen Fälligen. `fetch-anisearch-titel.ts` (180): Disc-Ausgabe des Titels in `data/disc-ausgaben.json`. `fetch-anisearch-artikel.ts` (180): Datum der Ausgabe, deren Adresse die Artikelnummer trägt. Die aniSearch-Titelseite trägt selbst keinen Termin (siehe oben); die Disc-Ausgabe ist der Anlass, einen geänderten deutschen Namen vor dem Erscheinen zu sehen.
+- **Last (Messung 24.11.2026, echte Funktionen auf dem Bestand):** TMDB 1 Eintrag zusätzlich, aniSearch-Titel 1 zusätzlich (561 sind ohnehin fällig), aniSearch-Artikel 105 zusätzlich, rund 11 Minuten bei 6 Sekunden Takt; im Beharrungszustand wöchentlich dieselbe Größe.
+- **Fälligkeit der aniSearch-Lesungen** steht seit diesem Umbau in `pipeline/lib/anisearch-faellig.ts` (Ausgabe gleich, 0 Abweichungen auf 4.579 Titel- und 9.353 Artikeleinträgen).

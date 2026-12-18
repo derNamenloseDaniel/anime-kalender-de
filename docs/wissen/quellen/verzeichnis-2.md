@@ -1,0 +1,28 @@
+# Datenquellen und ihre Grenzen — Verzeichnis 2 von 7
+
+Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [quellen.md](../quellen.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Wer eine Datei anwendet, muss hinter jeder Stelle stehen, die Verweise anlegt](wer-eine-datei-anwendet-muss-hinter-jeder-stelle-stehen-die.md)
+- [Linkprüfung: jede aniSearch-Amazon-Adresse kommt in die Schlange (12.11.2026)](linkpruefung-jede-anisearch-amazon-adresse-kommt-in-die.md)
+- [Die Linkprüfung maß Amazons Shop-Adresse, nicht die Video-Seite](die-linkpruefung-mass-amazons-shop-adresse-nicht-die-video.md)
+- [Ein einzelnes Netflix-404 der Linkprüfung ist Rauschen (02.11.2026)](ein-einzelnes-netflix-404-der-linkpruefung-ist-rauschen-02.md)
+- [Eine falsche TMDB-Kennung verteilt fremde Wege über den ganzen Titel](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den.md) (weiter: [2](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-2.md), [3](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-3.md), [4](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-4.md), [5](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-5.md), [6](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-6.md), [7](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-7.md), [8](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-8.md), [9](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-9.md), [10](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-10.md), [11](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-11.md), [12](eine-falsche-tmdb-kennung-verteilt-fremde-wege-ueber-den-teil-12.md))
+- [„maxdome (über TMDB)" bei nummerierten Filmkapiteln führt zum falschen Kapitel (31.10.2026)](maxdome-ueber-tmdb-bei-nummerierten-filmkapiteln-fuehrt-zum.md)
+- [Joyn: nicht selbst auslesen — JustWatch liefert die Adressen (22.09.2026)](joyn-nicht-selbst-auslesen-justwatch-liefert-die-adressen.md)
+- [Kein Weg auf eine Datenbank — Videoload über die MagentaTV-Kennung (22.09.2026)](kein-weg-auf-eine-datenbank-videoload-ueber-die-magentatv.md) (weiter: [2](kein-weg-auf-eine-datenbank-videoload-ueber-die-magentatv-teil-2.md), [3](kein-weg-auf-eine-datenbank-videoload-ueber-die-magentatv-teil-3.md))
+- [Ein Befund über eine laufende Serie altert im Wochentakt (23.09.2026)](ein-befund-ueber-eine-laufende-serie-altert-im-wochentakt.md)
+- [JustWatch drosselt nach mehreren Läufen kurz hintereinander (23.09.2026)](justwatch-drosselt-nach-mehreren-laeufen-kurz.md)
+- [aniSearch weist unsere Kennung ab, nicht unsere Leitung (23.09.2026)](anisearch-weist-unsere-kennung-ab-nicht-unsere-leitung-23.md)
+- [Angekündigte Crunchyroll-Serien stehen nur in den Season-Artikeln (25.09.2026)](angekuendigte-crunchyroll-serien-stehen-nur-in-den-season.md)
+- [RTL+: Dragon Ball Daima steht in keiner Programm-Sitemap (25.09.2026)](rtl-dragon-ball-daima-steht-in-keiner-programm-sitemap-25.md)
+- [News-Quellen im Vergleich: was früher, besser oder anders ist (25.09.2026)](news-quellen-im-vergleich-was-frueher-besser-oder-anders.md)
+- [PoC: Crunchyrolls Wochenprogramm gegen den Bestand (25.09.2026)](poc-crunchyrolls-wochenprogramm-gegen-den-bestand-25-09-2026.md)
+- [„Alle Crunchyroll-Blöcke deutsch" gilt nicht für eine Staffel, die danach begann (27.09.2026)](alle-crunchyroll-bloecke-deutsch-gilt-nicht-fuer-eine.md)
+- [Disc-Verschiebungen aus Anime2You-Sammelartikeln (27.09.2026)](disc-verschiebungen-aus-anime2you-sammelartikeln-27-09-2026.md)
+- [Eine Messung vor dem Untertitel-Start sagt nichts über die neue Staffel (27.09.2026)](eine-messung-vor-dem-untertitel-start-sagt-nichts-ueber-die.md)
+- [Erkannt am 02.10.2026: das Crunchyroll-Wochenprogramm widerlegt deutsche Termine](erkannt-am-02-10-2026-das-crunchyroll-wochenprogramm.md)
+- [Crunchyrolls Season-Lineup-Artikel: in Edge lesbar, von hier nicht (02.10.2026)](crunchyrolls-season-lineup-artikel-in-edge-lesbar-von-hier.md)
+- [Crunchyrolls Simulcast-Kalender: `date` nimmt jeden Tag, die Seite belegt Ausfälle (02.10.2026)](crunchyrolls-simulcast-kalender-date-nimmt-jeden-tag-die.md)
+- [Crunchyroll-Simulcast-Kalender entfallen, Wochenprogramm ist die Quelle (27.10.2026)](crunchyroll-simulcast-kalender-entfallen-wochenprogramm-ist.md) (weiter: [2](crunchyroll-simulcast-kalender-entfallen-wochenprogramm-ist-teil-2.md), [3](crunchyroll-simulcast-kalender-entfallen-wochenprogramm-ist-teil-3.md))
+- [aniSearch hat eine freie Database-API — Konto und OAuth sind dafür nicht nötig (02.10.2026)](anisearch-hat-eine-freie-database-api-konto-und-oauth-sind.md)
+- [Crunchyroll: Weg auf fremde Serie, und Verspätung der Uhrzeit (04.10.2026)](crunchyroll-weg-auf-fremde-serie-und-verspaetung-der.md)

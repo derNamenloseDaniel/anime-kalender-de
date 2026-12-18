@@ -43,14 +43,15 @@ function dateiListe(zahl, namen) {
 }
 
 /**
- * Abstand des Kopfs zu zug: { hinter, basis, pfade }. `hinter` = Commits, die zug dem Kopf voraus hat (unlesbar wirft); `basis` (Merge-Basis) und
- * `pfade` (Dateien des PR) nur, wenn lesbar und vollständig, sonst null (dann gilt eine Überschneidung als möglich, fail closed).
+ * Abstand des Kopfs zu zug: { hinter, basis, pfade }. `hinter` = Commits, die zug dem Kopf voraus hat (unlesbar wirft); `basis` (Merge-Basis) nur,
+ * wenn ein SHA; `pfade` (Dateien des PR) nur, wenn lesbar und vollständig (unter 300), sonst null (dann liest `prPfadeSeit` über git, fail closed).
  */
 export function zugAbstandVon(gh, repoPfad, kopf) {
   const [roh = '', basis = '', zahl = '', ...namen] = zeilenVon(gh(['api', `repos/${repoPfad}/compare/${ZUG}...${kopf}`, '--jq', ZUG_ABSTAND_JQ]))
   if (!/^\d+$/.test(roh)) throw new Error(`compare ${ZUG}...${kopf.slice(0, 9)}: behind_by „${roh}“ unlesbar`)
-  const pfade = SHA.test(basis) ? dateiListe(zahl, namen) : null
-  return { hinter: Number(roh), basis: pfade === null ? null : basis, pfade }
+  const basisOk = SHA.test(basis) ? basis : null
+  // Die Basis bleibt auch bei unlesbarer Liste (über 300 Dateien): `prPfadeSeit` liest die PR-Dateien dann über git
+  return { hinter: Number(roh), basis: basisOk, pfade: basisOk === null ? null : dateiListe(zahl, namen) }
 }
 
 /** git im aktuellen Ordner (Klon des Repos), mit Frist; wirft bei Exit ≠ 0. */
@@ -83,16 +84,35 @@ export function zugPfadeSeit(basis, { gh, git = gitLokal, repoPfad = '{owner}/{r
 }
 
 /**
+ * Dateien, die der PR seit der Merge-Basis ändert, über git im Klon (Baum-Diff Basis → Kopf, ohne Umbenennungserkennung: beide Namen zählen), für PRs
+ * mit 300 und mehr Dateien, deren compare keine Liste liefert (Anlass 18.12.2026: PR 7072, zweimal grundlos nachgezogen). Im flachen Checkout Basis und
+ * Kopf mit Tiefe 1 holen. Fehler oder leere Liste = null (unlesbar, fail closed: der Aufrufer behandelt es wie eine mögliche Überschneidung).
+ */
+export function prPfadeSeit(basis, kopf, git = gitLokal) {
+  try {
+    const flach = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'
+    git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', basis, kopf])
+    const pfade = zeilenVon(git(['diff', '--name-only', '--no-renames', basis, kopf])).filter((z) => z !== '')
+    return pfade.length > 0 ? pfade : null
+  } catch (e) {
+    console.error(`PR-Dateien seit ${basis.slice(0, 9)} unlesbar (git gescheitert): ${String(e?.message ?? e).split('\n')[0]}`)
+    return null
+  }
+}
+
+/**
  * Stand des Kopfs gegenüber zug für das Tor (F176, Daniel 11.12.2026): { hinter, ueberschneidung }. `ueberschneidung` = Dateien, die der PR ändert
  * und zug seit der Merge-Basis auch geändert hat ([] = keine, null = unlesbar). Enthält der Kopf die Spitze, wird nichts weiter gelesen.
- * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare.
+ * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare. Die PR-Seite kommt aus
+ * dem compare, bei Liste unlesbar (300 und mehr Dateien) aus git (`prPfadeSeit`).
  */
 export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
   const a = zugAbstandVon(gh, repoPfad, kopf)
   if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
-  if (a.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
+  const prPfade = a.pfade ?? (a.basis === null ? null : prPfadeSeit(a.basis, kopf, git))
+  if (prPfade === null) return { hinter: a.hinter, ueberschneidung: null }
   const zugPfade = zugPfadeSeit(a.basis, { gh, git, repoPfad })
-  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ohneUnionDateien(ueberschneidung(a.pfade, zugPfade), git) }
+  return { hinter: a.hinter, ueberschneidung: zugPfade === null ? null : ohneUnionDateien(ueberschneidung(prPfade, zugPfade), git) }
 }
 
 /**

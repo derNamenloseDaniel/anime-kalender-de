@@ -183,7 +183,29 @@ pruefe('zugAbstandVon: Basis kein SHA -> unlesbar', zugAbstandVon(antwort([2, 'n
     return ''
   })
   pruefe('zugStandAmKopf: Kopf enthält die Spitze -> git nie gefragt', gitGefragt === false)
-  pruefe('zugStandAmKopf: PR-Liste unlesbar -> null, git nie gefragt', zugStandAmKopf(antwort([1, BASIS, COMPARE_DATEIEN_MAX]), 'o/r', KOPF, () => { throw new Error('nie') }).ueberschneidung === null)
+  pruefe('zugStandAmKopf: PR-Liste unlesbar und git scheitert -> null (fail closed)', zugStandAmKopf(antwort([1, BASIS, COMPARE_DATEIEN_MAX]), 'o/r', KOPF, () => { throw new Error('weg') }).ueberschneidung === null)
+  // Anlass 18.12.2026 (PR 7072, über 300 Dateien): compare liefert keine Liste, git liest beide Seiten
+  const gross = antwort([1, BASIS, COMPARE_DATEIEN_MAX])
+  const grossGit = (prDateien, zugDateien, aufrufe = []) => (a) => {
+    aufrufe.push(a.join(' '))
+    if (a[0] === 'rev-parse') return 'true\n'
+    if (a[0] === 'fetch') return ''
+    if (a[0] === 'diff') return `${(a[a.length - 1] === KOPF ? prDateien : zugDateien).join('\n')}\n`
+    throw new Error('weg')
+  }
+  const grossAufrufe = []
+  pruefe('zugStandAmKopf: compare ohne Liste (über 300), git ohne gemeinsame Datei -> []', JSON.stringify(zugStandAmKopf(gross, 'o/r', KOPF, grossGit(['a.ts', 'c.ts'], ['b.ts'], grossAufrufe))) === JSON.stringify({ hinter: 1, ueberschneidung: [] }), grossAufrufe)
+  pruefe('zugStandAmKopf: PR-Seite im flachen Checkout: Basis und Kopf mit Tiefe 1, Diff Basis → Kopf ohne Umbenennung', grossAufrufe.includes(`fetch --quiet --no-tags --depth=1 origin ${BASIS} ${KOPF}`) && grossAufrufe.includes(`diff --name-only --no-renames ${BASIS} ${KOPF}`), grossAufrufe)
+  pruefe('zugStandAmKopf: compare ohne Liste, git mit gemeinsamer Datei -> genannt (Tor bleibt zu)', JSON.stringify(zugStandAmKopf(gross, 'o/r', KOPF, grossGit(['a.ts', 'c.ts'], ['c.ts', 'b.ts'])).ueberschneidung) === '["c.ts"]')
+  pruefe('zugStandAmKopf: compare ohne Liste, PR-Diff leer -> null (fail closed)', zugStandAmKopf(gross, 'o/r', KOPF, grossGit([], ['b.ts'])).ueberschneidung === null)
+  const ohneKopf = (a) => {
+    if (a[0] === 'fetch' && a.includes(KOPF)) throw new Error('Kopf nicht holbar')
+    return grossGit(['a.ts'], ['b.ts'])(a)
+  }
+  pruefe('zugStandAmKopf: compare ohne Liste, Kopf nicht holbar (z. B. Fork) -> null, nicht []', zugStandAmKopf(gross, 'o/r', KOPF, ohneKopf).ueberschneidung === null)
+  const lesbar = []
+  zugStandAmKopf(antwort([1, BASIS, 1, 'a.ts']), 'o/r', KOPF, (a) => { lesbar.push(a.join(' ')); return a[0] === 'rev-parse' ? 'false\n' : a[0] === 'fetch' ? '' : 'b.ts\n' })
+  pruefe('zugStandAmKopf: lesbare compare-Liste -> kein git für die PR-Seite', !lesbar.some((t) => t.includes(KOPF)), lesbar)
   const scheitert = () => {
     throw new Error('weg')
   }

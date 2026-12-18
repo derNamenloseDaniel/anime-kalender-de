@@ -1,13 +1,16 @@
 {
   "format": 2,
-  "stand": "2026-12-16",
+  "stand": "2026-12-18",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 54,
+    "block-ohne-felder-und-tag": 61,
+    "disc-jahr-unsicher": 1,
+    "artikel-mit-einer-aussage-verworfen": 1,
     "stream-noch-nicht-verfuegbar": 38,
     "block-datum-nicht-lesbar": 5,
     "block-feld-nicht-gelesen": 3,
-    "artikel-mit-einer-aussage-verworfen": 1
+    "tv-zeile-unlesbar": 1,
+    "stream-anbieter-ohne-plattform": 2
   },
   "aussagen": [
     {
@@ -11293,7 +11296,7 @@
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Dengeki Daisy||omu-start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "db76b267a27b",
+      "fingerabdruck": "0d7b845ebc43",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11318,20 +11321,24 @@
         "zuordnung": {
           "anilistId": 213052,
           "name": "Dengeki Daisy",
-          "wie": "name+start",
-          "abstandTage": 0
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-213052-crunchyroll",
+            "firstEpisodeDate": "2027-01-09"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 402
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too|Staffel 2|omu-start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "2890298e0d4c",
+      "fingerabdruck": "094357f1c6ea",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11357,16 +11364,21 @@
         "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2\nStart: 10. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 209980,
-          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
           "wie": "name+start",
           "abstandTage": 3
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-209980-crunchyroll",
+            "firstEpisodeDate": "2027-01-10"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 407
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Lord of Mysteries|Staffel 2|synchro-angekuendigt|crunchyroll+primevideo",
@@ -11406,7 +11418,7 @@
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Magical Buffs: The Support Caster is Stronger Than He Realized!||omu-start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "b3714a51fb6b",
+      "fingerabdruck": "3e4e4558f3d6",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11430,25 +11442,29 @@
         "zitat": "»Magical Buffs: The Support Caster is Stronger Than He Realized!«\nStart: 4. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Noch nicht verfügbar",
         "zuordnung": {
           "anilistId": 209661,
-          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
-          "wie": "name+start",
-          "abstandTage": 0
+          "name": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
+          "wie": "name-genau"
         },
         "bestand": {
           "status": "bekannt",
+          "release": {
+            "slug": "auto-209661-crunchyroll",
+            "firstEpisodeDate": "2027-01-04"
+          },
           "ankuendigung": {
             "omuAb": "2027-01",
             "synchro": "offen"
           },
-          "hatSynchroBelege": false
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 424
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Marriagetoxin|Staffel 2|omu-start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "1a7b961af898",
+      "fingerabdruck": "3000bf87dbc9",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11474,21 +11490,26 @@
         "zitat": "»Marriagetoxin« – Staffel 2\nStart: 5. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 213752,
-          "name": "MARRIAGETOXIN 2nd Season",
+          "name": "MARRIAGETOXIN Season 2",
           "wie": "name+start",
           "abstandTage": 0
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-213752-crunchyroll",
+            "firstEpisodeDate": "2027-01-05"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 419
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|Mashle: Magic and Muscles|Staffel 3|omu-start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "640bb4dbc9c9",
+      "fingerabdruck": "da03dd976e57",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11514,16 +11535,21 @@
         "zitat": "»Mashle: Magic and Muscles« – Staffel 3\nStart: 9. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 177704,
-          "name": "Mashle: Magic and Muscles - Staffel 3",
+          "name": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
           "wie": "name+start",
           "abstandTage": 1
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-177704-crunchyroll",
+            "firstEpisodeDate": "2027-01-09"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 433
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|One Punch Man|Staffel 3, Part 2|omu-start|crunchyroll+primevideo",
@@ -11684,7 +11710,7 @@
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|SSS-Class Revival Hunter||omu-start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "a7c8d50e61ac",
+      "fingerabdruck": "c801a0703a6a",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11709,24 +11735,28 @@
         "zuordnung": {
           "anilistId": 216624,
           "name": "SSS-Class Revival Hunter",
-          "wie": "name+start",
-          "abstandTage": 1
+          "wie": "name-genau"
         },
         "bestand": {
           "status": "bekannt",
+          "release": {
+            "slug": "auto-216624-crunchyroll",
+            "firstEpisodeDate": "2027-01-06"
+          },
           "ankuendigung": {
             "omuAb": "2027-01",
             "synchro": "offen"
           },
-          "hatSynchroBelege": false
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 423
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|The Guy She Was Interested In Wasn’t a Guy at All||omu-start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "0e9e399294de",
+      "fingerabdruck": "901ccfa22cb2",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11751,15 +11781,19 @@
         "zuordnung": {
           "anilistId": 186822,
           "name": "The Guy She Was Interested in Wasn’t a Guy at All",
-          "wie": "name+start",
-          "abstandTage": 0
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-186822-crunchyroll",
+            "firstEpisodeDate": "2027-01-08"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 413
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/|The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat|Staffel 2|omu-start|crunchyroll+primevideo",
@@ -11842,7 +11876,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Dengeki Daisy||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "62cde674b5fb",
+      "fingerabdruck": "1df1ec424659",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11864,20 +11898,24 @@
         "zuordnung": {
           "anilistId": 213052,
           "name": "Dengeki Daisy",
-          "wie": "name-genau",
-          "abstandTage": 0
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-213052-crunchyroll",
+            "firstEpisodeDate": "2027-01-09"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 273
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|I Got a Cheat Skill in Another World|Staffel 2|start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "81aea38c626e",
+      "fingerabdruck": "949173d52f55",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11900,14 +11938,19 @@
         "zitat": "»I Got a Cheat Skill in Another World« – Staffel 2 (+ Dub)",
         "zuordnung": {
           "anilistId": 209980,
-          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
           "wie": "name-teil"
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-209980-crunchyroll",
+            "firstEpisodeDate": "2027-01-10"
+          },
+          "hatSynchroBelege": true
         }
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Lord of Mysteries|Staffel 2|start|crunchyroll+primevideo",
@@ -11946,7 +11989,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Magical Buffs||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "1d994afdfe7c",
+      "fingerabdruck": "1ddbfa3af5af",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -11968,23 +12011,28 @@
         "zitat": "»Magical Buffs« (+ Dub)",
         "zuordnung": {
           "anilistId": 209661,
-          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "name": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
           "wie": "name-teil"
         },
         "bestand": {
-          "status": "neu",
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-209661-crunchyroll",
+            "firstEpisodeDate": "2027-01-04"
+          },
           "ankuendigung": {
             "omuAb": "2027-01",
             "synchro": "offen"
           },
-          "hatSynchroBelege": false
+          "hatSynchroBelege": true
         }
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|MARRIAGETOXIN|Staffel 2|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "18341762bfb2",
+      "fingerabdruck": "3336514bd50a",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12007,21 +12055,26 @@
         "zitat": "»MARRIAGETOXIN« – Staffel 2 (+ Dub)\n»MARRIAGETOXIN« – Staffel 2\nStart: 5. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 213752,
-          "name": "MARRIAGETOXIN 2nd Season",
+          "name": "MARRIAGETOXIN Season 2",
           "wie": "name-genau",
           "abstandTage": 0
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-213752-crunchyroll",
+            "firstEpisodeDate": "2027-01-05"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 288
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Mashle: Magic and Muscles|Staffel 3|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "2ce5dfa0d966",
+      "fingerabdruck": "8d65e41a0c90",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12044,16 +12097,21 @@
         "zitat": "»Mashle: Magic and Muscles« – Staffel 3 (+ Dub)\n»Mashle: Magic and Muscles« – Staffel 3\nStart: 9. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 177704,
-          "name": "Mashle: Magic and Muscles - Staffel 3",
+          "name": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
           "wie": "name-genau",
           "abstandTage": 1
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-177704-crunchyroll",
+            "firstEpisodeDate": "2027-01-09"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 323
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|One Punch Man|Staffel 3, Part 2|start|crunchyroll+primevideo",
@@ -12202,7 +12260,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|SSS-Class Revival Hunter||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "6a47c6aacdb1",
+      "fingerabdruck": "2616f39022c8",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12224,24 +12282,28 @@
         "zuordnung": {
           "anilistId": 216624,
           "name": "SSS-Class Revival Hunter",
-          "wie": "name-genau",
-          "abstandTage": 1
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-216624-crunchyroll",
+            "firstEpisodeDate": "2027-01-06"
+          },
           "ankuendigung": {
             "omuAb": "2027-01",
             "synchro": "offen"
           },
-          "hatSynchroBelege": false
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 329
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Guy She Was Interested In Wasn’t a Guy at All||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "246326849d25",
+      "fingerabdruck": "ccdbe60e34c9",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12263,15 +12325,19 @@
         "zuordnung": {
           "anilistId": 186822,
           "name": "The Guy She Was Interested in Wasn’t a Guy at All",
-          "wie": "name-genau",
-          "abstandTage": 0
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-186822-crunchyroll",
+            "firstEpisodeDate": "2027-01-08"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 316
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The World’s Finest Assassin|Staffel 2|start|crunchyroll",
@@ -12383,8 +12449,8 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Are You a Jirai Girl, Chihara-san?||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "02af99f92b00",
-      "offenOderUnklar": true,
+      "fingerabdruck": "f575b4c35f0f",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
@@ -12404,21 +12470,25 @@
           "Sprache: Japanisch (UT)"
         ],
         "zitat": "»Are You a Jirai Girl, Chihara-san?«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 204579,
+          "name": "Are You a Jirai Girl, Chihara-san?",
+          "wie": "name-genau",
+          "abstandTage": 1
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 295
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Because I, the True Saint, was Banished, that Country is Done For!||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "4956a710ea57",
-      "offenOderUnklar": true,
+      "fingerabdruck": "7f1d8d75727b",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
@@ -12438,15 +12508,19 @@
           "Sprache: Japanisch (UT)"
         ],
         "zitat": "»Because I, the True Saint, was Banished, that Country is Done For!«\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 214461,
+          "name": "Because I, the True Saint, was Banished, that Country is Done For!",
+          "wie": "name-genau",
+          "abstandTage": 0
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 286
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|BLESS||start|crunchyroll",
@@ -12488,8 +12562,8 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Gacha Girl Corps||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "9fc20c1749d7",
-      "offenOderUnklar": true,
+      "fingerabdruck": "bb7fafc0b89b",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
@@ -12509,15 +12583,19 @@
           "Sprache: Japanisch (UT)"
         ],
         "zitat": "»Gacha Girl Corps«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 194030,
+          "name": "Gacha Girl Corps",
+          "wie": "name-genau",
+          "abstandTage": 0
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 326
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Huo Wang||start|crunchyroll+primevideo",
@@ -12558,7 +12636,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too|Staffel 2|start|crunchyroll+primevideo",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "0c3a86443f7c",
+      "fingerabdruck": "b235ff0ade7b",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12583,22 +12661,27 @@
         "zitat": "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2\nStart: 10. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Crunchyroll, Prime Video",
         "zuordnung": {
           "anilistId": 209980,
-          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too Season 2",
+          "name": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
           "wie": "name-genau",
           "abstandTage": 3
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-209980-crunchyroll",
+            "firstEpisodeDate": "2027-01-10"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 280
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "817e124a91f1",
-      "offenOderUnklar": true,
+      "fingerabdruck": "ad4b026e9683",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
@@ -12618,15 +12701,19 @@
           "Sprache: Japanisch (UT)"
         ],
         "zitat": "»I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 205430,
+          "name": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
+          "wie": "name-genau",
+          "abstandTage": 1
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 302
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Inherit the Winds||start|crunchyroll",
@@ -12668,7 +12755,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Isshiki-san Wants to Know Love||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "a16fb4c18db2",
+      "fingerabdruck": "71f819658659",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12691,21 +12778,22 @@
         "zitat": "»Isshiki-san Wants to Know Love«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
         "zuordnung": {
           "anilistId": 200578,
-          "name": "Isshiki-san Wants to Know About Love",
-          "wie": "name-teil",
-          "abstandTage": null
+          "name": "Isshiki-san Wants to Know Love",
+          "wie": "name-genau",
+          "abstandTage": 0
         },
         "bestand": {
           "status": "neu",
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 270
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Magical Buffs: The Support Caster is Stronger Than He Realized!||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "6bd1639011cf",
+      "fingerabdruck": "83d787a83414",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -12728,20 +12816,24 @@
         "zitat": "»Magical Buffs: The Support Caster is Stronger Than He Realized!«\nStart: 4. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar",
         "zuordnung": {
           "anilistId": 209661,
-          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
-          "wie": "name-genau",
-          "abstandTage": 0
+          "name": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-209661-crunchyroll",
+            "firstEpisodeDate": "2027-01-04"
+          },
           "ankuendigung": {
             "omuAb": "2027-01",
             "synchro": "offen"
           },
-          "hatSynchroBelege": false
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 332
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Medaka Kuroiwa is Impervious to My Charms|Staffel 2|start|crunchyroll+primevideo",
@@ -13001,7 +13093,7 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Reincarnation in the Game World Dan-Katsu||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "e0a658b0e13a",
+      "fingerabdruck": "a2181cd59e05",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -13024,7 +13116,7 @@
         "zitat": "»Reincarnation in the Game World Dan-Katsu«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
         "zuordnung": {
           "anilistId": 209224,
-          "name": "Game Sekai Tensei <Dankatsu>: Gamer wa [Dungeon Shuukatsu no Susume] wo <Hajime kara> Play Suru",
+          "name": "REINCARNATED IN A WORLD OF ROLEPLAYING GAME DAN-KATSU A GAMER STARTS A NEW GAME OF \"ADVICES TO PROGRESS THROUGH THE DUNGEONS\"",
           "wie": "name-teil",
           "abstandTage": 1
         },
@@ -13033,7 +13125,8 @@
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 304
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Shin Oishinbo||start|crunchyroll",
@@ -13185,8 +13278,8 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Tales of Matsurika: The Girl Who Never Forgets||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "f734229e830e",
-      "offenOderUnklar": true,
+      "fingerabdruck": "3cb633a92ec8",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
@@ -13206,15 +13299,19 @@
           "Sprache: Japanisch (UT)"
         ],
         "zitat": "»Tales of Matsurika: The Girl Who Never Forgets«\nStart: 5. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
-        "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+        "zuordnung": {
+          "anilistId": 199590,
+          "name": "Tales of Matsurika: The Girl Who Never Forgets",
+          "wie": "name-genau",
+          "abstandTage": 0
         },
         "bestand": {
-          "status": "ohne-zuordnung"
+          "status": "neu",
+          "hatSynchroBelege": false
         },
         "inhaltZeichen": 318
-      }
+      },
+      "geaendert": "2026-12-18"
     },
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|The Cat and the Dragon|Staffel 2|start|crunchyroll+primevideo",
@@ -13551,8 +13648,8 @@
     {
       "id": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/|Wound & Bandage||start|crunchyroll",
       "erstGesehen": "2026-12-16",
-      "fingerabdruck": "1ff8b05c3180",
-      "offenOderUnklar": true,
+      "fingerabdruck": "47500af01fda",
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
@@ -13572,14 +13669,717 @@
           "Sprache: Japanisch (UT)"
         ],
         "zitat": "»Wound & Bandage«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 214049,
+          "name": "Wound & Bandage",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 278
+      },
+      "geaendert": "2026-12-18"
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/|Kaiju No. 8||start|primevideo",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "923e6ba83b79",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Kaiju No. 8",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Kaiju No. 8«\nEpisoden: 2 von 12\nSprache: Deutsch\nHinweis: Die Episoden 3 bis 12 sind im Channel von ProSieben FUN verfügbar\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 153288,
+          "name": "Kaiju No. 8",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 388
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/|The Irregular at Magic High School|Staffel 1|start|primevideo",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "b1d4483b6e32",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Irregular at Magic High School",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "folgen": 26,
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch",
+          "kein Tag genannt"
+        ],
+        "zitat": "»The Irregular at Magic High School« – Staffel 1\nEpisoden: 26 (komplett)\nSprache: Deutsch\nHinweis: Die Serie war zuvor schon einmal verfügbar\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 20458,
+          "name": "The Irregular at Magic High School",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 389
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Attack on Titan: The Last Attack|Standard|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "c312eb50a331",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Attack on Titan: The Last Attack",
+        "zusatz": "Standard",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Attack on Titan: The Last Attack (Standard) 05.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 10019527,
+          "name": "Attack on Titan: The Last Attack",
+          "wie": "name-genau",
+          "abstandTage": 847,
+          "vorbehalt": "Zusatz „Standard\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-10019527-disc-2027-03-05",
+            "firstEpisodeDate": "2027-03-05"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Attack on Titan: The Last Attack|4K-Steelbook|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "14f43b6c6862",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Attack on Titan: The Last Attack",
+        "zusatz": "4K-Steelbook",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "4K-Blu-ray & Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Attack on Titan: The Last Attack (4K-Steelbook) 05.03. 4K-Blu-ray & Blu-ray",
+        "zuordnung": {
+          "anilistId": 10019527,
+          "name": "Attack on Titan: The Last Attack",
+          "wie": "name-genau",
+          "abstandTage": 847,
+          "vorbehalt": "Zusatz „4K-Steelbook\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-10019527-disc-2027-03-05",
+            "firstEpisodeDate": "2027-03-05"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Die Tagebücher der Apothekerin|Staffel 2 – Vol. 3|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "e6edb3e66314",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Die Tagebücher der Apothekerin",
+        "zusatz": "Staffel 2 – Vol. 3",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 3 05.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 161645,
+          "name": "Die Tagebücher der Apothekerin",
+          "wie": "name-genau",
+          "abstandTage": 1230,
+          "vorbehalt": "Zusatz „Staffel 2 – Vol. 3\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Dragon Ball Z|Movies Box – Vol. 3|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "0b1d6e0a1346",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Dragon Ball Z",
+        "zusatz": "Movies Box – Vol. 3",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-19",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Dragon Ball Z – Movies Box – Vol. 3 19.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 813,
+          "name": "Dragon Ball Z",
+          "wie": "name-genau",
+          "abstandTage": 13841,
+          "vorbehalt": "Zusatz „Movies Box – Vol. 3\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Hell’s Paradise|Staffel 1 (Steelbook)|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "530126772e2c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Hell’s Paradise",
+        "zusatz": "Staffel 1 (Steelbook)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Hell’s Paradise – Staffel 1 (Steelbook) 05.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 128893,
+          "name": "Hell’s Paradise",
+          "wie": "name-genau",
+          "abstandTage": 1434,
+          "vorbehalt": "Zusatz „Staffel 1 (Steelbook)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-128893-disc-2027-03-05",
+            "firstEpisodeDate": "2027-03-05"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|My Status as an Assassin Obviously Exceeds the Hero’s|Komplettbox|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "18cc0d29b5a5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "My Status as an Assassin Obviously Exceeds the Hero’s",
+        "zusatz": "Komplettbox",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "My Status as an Assassin Obviously Exceeds the Hero’s (Komplettbox) 05.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 186794,
+          "name": "My Status as an Assassin Obviously Exceeds the Hero’s",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Komplettbox\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-186794-disc-2027-03-05",
+            "firstEpisodeDate": "2027-03-05"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Spy x Family|Staffel 1 (Steelbook)|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "c23f2cb7b60d",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Spy x Family",
+        "zusatz": "Staffel 1 (Steelbook)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Spy x Family – Staffel 1 (Steelbook) 05.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 140960,
+          "name": "Spy × Family",
+          "wie": "name-genau",
+          "abstandTage": 1791,
+          "vorbehalt": "Zusatz „Staffel 1 (Steelbook)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Tales of Wedding Rings|Staffel 2 (Komplettbox)|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "d6082a4816b8",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Tales of Wedding Rings",
+        "zusatz": "Staffel 2 (Komplettbox)",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "Crunchyroll",
+        "datum": "2027-03-05",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Tales of Wedding Rings – Staffel 2 (Komplettbox) 05.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 160389,
+          "name": "Tales of Wedding Rings",
+          "wie": "name-genau",
+          "abstandTage": 1154,
+          "vorbehalt": "Zusatz „Staffel 2 (Komplettbox)\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Demon Slave: The Chained Soldier|Staffel 2 – Vol. 1|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "8c806eb4884b",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Demon Slave: The Chained Soldier",
+        "zusatz": "Staffel 2 – Vol. 1",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "peppermint anime",
+        "datum": "2027-03-19",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 1 19.03. Blu-ray",
+        "zuordnung": {
+          "anilistId": 141821,
+          "name": "Demon Slave: The Chained Soldier",
+          "wie": "name-genau",
+          "abstandTage": 1170,
+          "vorbehalt": "Zusatz „Staffel 2 – Vol. 1\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Demon Slave: The Chained Soldier|Staffel 2 – Vol. 2|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "6bcfddafcee7",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Demon Slave: The Chained Soldier",
+        "zusatz": "Staffel 2 – Vol. 2",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "peppermint anime",
+        "datum": "2027-05-21",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Demon Slave: The Chained Soldier – Staffel 2 – Vol. 2 21.05. Blu-ray",
+        "zuordnung": {
+          "anilistId": 141821,
+          "name": "Demon Slave: The Chained Soldier",
+          "wie": "name-genau",
+          "abstandTage": 1233,
+          "vorbehalt": "Zusatz „Staffel 2 – Vol. 2\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Oshi no Ko|Staffel 3 – Vol. 1|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "2e1800bcd2ce",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Oshi no Ko",
+        "zusatz": "Staffel 3 – Vol. 1",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "peppermint anime",
+        "datum": "2027-04-16",
+        "datumBedeutung": "genannt",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Jahr aus dem Artikeltag ergänzt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Oshi no Ko – Staffel 3 – Vol. 1 16.04. Blu-ray",
+        "zuordnung": {
+          "anilistId": 150672,
+          "name": "Oshi no Ko: Mein Star",
+          "wie": "name-genau",
+          "abstandTage": 1465,
+          "vorbehalt": "Zusatz „Staffel 3 – Vol. 1\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Oshi no Ko|Staffel 3 – Vol. 2|disc|disc",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "824a71494ecc",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Oshi no Ko",
+        "zusatz": "Staffel 3 – Vol. 2",
+        "art": "disc",
+        "plattformen": [
+          "disc"
+        ],
+        "verlag": "peppermint anime",
+        "format": "Blu-ray",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Sprache nicht genannt",
+          "kein Tag genannt"
+        ],
+        "zitat": "Oshi no Ko – Staffel 3 – Vol. 2 18.06. Blu-ray",
+        "zuordnung": {
+          "anilistId": 150672,
+          "name": "Oshi no Ko: Mein Star",
+          "wie": "name-genau",
+          "vorbehalt": "Zusatz „Staffel 3 – Vol. 2\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/|Die Biene Maja||start|primevideo+rtlplus",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "6e10bc39cb4c",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Die Biene Maja",
+        "art": "start",
+        "plattformen": [
+          "rtlplus",
+          "primevideo"
+        ],
+        "datum": "2026-12-16",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 104,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Die Biene Maja«\nEpisoden: 104 (komplett)\nSprache: Deutsch\nStream: RTL+, Prime Video",
         "offen": {
-          "grund": "kein Titel mit diesem Namen",
-          "kandidaten": []
+          "grund": "2 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 2571,
+              "name": "Die Biene Maja",
+              "jpStart": "1975-04-01"
+            },
+            {
+              "id": 8373,
+              "name": "Die Biene Maja",
+              "jpStart": "1982-10-12"
+            }
+          ]
         },
         "bestand": {
           "status": "ohne-zuordnung"
         },
-        "inhaltZeichen": 278
+        "inhaltZeichen": 408
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/|Heidi||start|primevideo+rtlplus",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "d38ebb677154",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Heidi",
+        "art": "start",
+        "plattformen": [
+          "rtlplus",
+          "primevideo"
+        ],
+        "datum": "2026-12-16",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 52,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Heidi«\nEpisoden: 52 (komplett)\nSprache: Deutsch\nStream: RTL+, Prime Video",
+        "zuordnung": {
+          "anilistId": 2225,
+          "name": "Heidi",
+          "wie": "name-genau",
+          "abstandTage": 19337
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-2225-rtlplus",
+            "firstEpisodeDate": "2026-12-15"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 380
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/|Wickie und die starken Männer||start|primevideo+rtlplus",
+      "erstGesehen": "2026-12-18",
+      "fingerabdruck": "3ab8c9a4dc09",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1085903/drei-anime-klassiker-bei-rtl-plus/",
+          "veroeffentlicht": "2026-12-16",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Wickie und die starken Männer",
+        "art": "start",
+        "plattformen": [
+          "rtlplus",
+          "primevideo"
+        ],
+        "datum": "2026-12-16",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 78,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Wickie und die starken Männer«\nEpisoden: 78 (komplett)\nSprache: Deutsch\nStream: RTL+, Prime Video",
+        "zuordnung": {
+          "anilistId": 2836,
+          "name": "Wickie und die starken Männer",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-2836-rtlplus",
+            "firstEpisodeDate": "2026-12-15"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 408
       }
     }
   ]

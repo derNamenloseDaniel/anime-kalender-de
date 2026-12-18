@@ -1,0 +1,103 @@
+/**
+ * Zusicherungen zu `check-ankuendigung-frische-bestand.ts` und `lib/ankuendigung-frische.ts` (DD-20, künftiger Termin ohne Quelle der
+ * letzten 90 Tage): erst die Regel mit Fixtures (zwei Glieder je Rolle), dann die Wache als eigener Prozess gegen eine Wegwerf-Wurzel
+ * (`AK_ROOT`) mit festem `--heute`. Kennungen ab 900000, kein Bestand, keine Uhr.
+ * Aufruf: npx tsx pipeline/check-ankuendigung-frische-regel.ts
+ */
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { liesMarken } from '../tools/quarantaene.mjs'
+import type { Release } from '../shared/types.ts'
+import { ankuendigungOhneFrischeQuelle, FRISCHE_TAGE } from './lib/ankuendigung-frische.ts'
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const HEUTE = '2026-12-18'
+// 90 Tage vor HEUTE = 2026-09-19 (Grenztag, noch frisch); 2026-09-18 ist 91 Tage her.
+const GRENZE = '2026-09-19'
+const VOR_GRENZE = '2026-09-18'
+const termin = (n: number, quellen: Record<string, unknown>[] | undefined, extra: Record<string, unknown> = {}): Release =>
+  ({ slug: `probe-${n}`, titleId: 900000 + n, name: `Probe ${n}`, platform: 'netflix', releaseType: 'weekly', schedule: { firstEpisodeDate: '2027-02-01' }, sources: ['a', 'b'].slice(0, quellen?.length ?? 0), ...(quellen ? { quellen } : {}), ...extra }) as unknown as Release
+const slugs = (r: Release[]): string[] => ankuendigungOhneFrischeQuelle(r, HEUTE).treffer.map((x) => x.slug)
+
+console.log('Regel: künftiger Termin, den nichts mehr bestätigt')
+{
+  pruefe('Rot A: einzige Quelle 91 Tage alt', slugs([termin(1, [{ gesehenAm: VOR_GRENZE }])]).join() === 'probe-1' && FRISCHE_TAGE === 90)
+  pruefe('Rot B: Termin ganz ohne Quellenangaben', slugs([termin(2, undefined)]).join() === 'probe-2')
+  pruefe('Rot C: „aktuell“, aber zuletzt vor dem Grenztag gesehen', slugs([termin(3, [{ stand: 'aktuell', aktualisiertAm: '2026-08-01', gesehenAm: VOR_GRENZE }])]).join() === 'probe-3')
+  pruefe('Rot D: Stand „angekuendigt“ rettet nicht, auch mit frischem gesehenAm', slugs([termin(4, [{ stand: 'angekuendigt', aktualisiertAm: '2026-08-01', gesehenAm: '2026-11-01' }])]).join() === 'probe-4')
+  pruefe('Rot E: aktualisiertAm schlägt ein frisches gesehenAm', slugs([termin(5, [{ aktualisiertAm: '2026-08-27', gesehenAm: '2026-11-01' }])]).join() === 'probe-5')
+  const gemischt = slugs([termin(6, [{ gesehenAm: VOR_GRENZE }]), termin(7, [{ gesehenAm: '2026-12-01' }]), termin(8, [{ gesehenAm: '2026-01-01' }, { veroeffentlichtAm: '2026-02-01' }])])
+  pruefe('nur die alten schlagen an, auch bei drei Terminen (jüngste Quelle zählt)', gemischt.join() === 'probe-6,probe-8', gemischt)
+  const m = ankuendigungOhneFrischeQuelle([termin(9, [{ gesehenAm: '2026-07-01' }, { veroeffentlichtAm: '2026-08-01' }], { platform: 'adn' })], HEUTE).treffer[0]
+  pruefe('Treffer nennt Slug, Name, Anbieter, Termin, jüngste Quelle und Quellenzahl', m?.slug === 'probe-9' && m.name === 'Probe 9' && m.platform === 'adn' && m.termin === '2027-02-01' && m.juengste === '2026-08-01' && m.quellen === 2, m)
+  const ohne = ankuendigungOhneFrischeQuelle([termin(2, undefined)], HEUTE).treffer[0]
+  pruefe('Ohne Quellen fehlt „jüngste“ und die Quellenzahl ist 0', ohne?.juengste === undefined && ohne.quellen === 0, ohne)
+}
+
+console.log('\nRegel: bleibt still')
+{
+  pruefe('Grün A: Quelle genau am Grenztag (90 Tage) ist noch frisch', slugs([termin(1, [{ gesehenAm: GRENZE }])]).length === 0)
+  pruefe('Grün B: jüngste von zwei Quellen ist frisch', slugs([termin(2, [{ gesehenAm: '2026-05-01' }, { gesehenAm: '2026-11-20' }])]).length === 0)
+  pruefe('Grün C: aktualisiertAm frisch, gesehenAm uralt', slugs([termin(3, [{ aktualisiertAm: '2026-11-01', gesehenAm: '2026-01-01' }])]).length === 0)
+  pruefe('Grün D: „aktuell“ mit frischem gesehenAm rettet eine alte Veröffentlichung', slugs([termin(4, [{ stand: 'aktuell', aktualisiertAm: '2026-08-01', gesehenAm: '2026-11-01' }])]).length === 0)
+  pruefe('Grün E: „aktuell“ am Grenztag gesehen rettet noch', slugs([termin(5, [{ stand: 'aktuell', aktualisiertAm: '2026-08-01', gesehenAm: GRENZE }])]).length === 0)
+  pruefe('Grün F: Termin heute oder vergangen ist nicht mehr „künftig“', slugs([termin(6, [{ gesehenAm: '2026-01-01' }], { schedule: { firstEpisodeDate: HEUTE } }), termin(7, [{ gesehenAm: '2026-01-01' }], { schedule: { firstEpisodeDate: '2026-10-01' } })]).length === 0)
+  pruefe('Grün G: widerlegte Termine sind erledigt', slugs([termin(8, [{ gesehenAm: '2026-01-01' }], { widerlegt: { am: '2026-11-01' } }), termin(9, undefined, { widerlegt: { am: '2026-11-01' } })]).length === 0)
+  const gez = ankuendigungOhneFrischeQuelle([termin(1, [{ gesehenAm: '2026-01-01' }]), termin(2, [{ gesehenAm: HEUTE }]), termin(3, [{ gesehenAm: '2026-01-01' }], { widerlegt: { am: HEUTE } }), termin(4, [{ gesehenAm: '2026-01-01' }], { schedule: { firstEpisodeDate: HEUTE } })], HEUTE)
+  pruefe('geprueft zählt nur künftige, nicht widerlegte Termine (2 von 4)', gez.geprueft === 2 && gez.treffer.length === 1, gez)
+}
+
+console.log('\nWache als Prozess (Wegwerf-Wurzel)')
+const repo = fileURLToPath(new URL('..', import.meta.url))
+const wurzel = mkdtempSync(join(tmpdir(), 'ankuendigung-frische-'))
+try {
+  mkdirSync(join(wurzel, 'public/data'), { recursive: true })
+  const lauf = (releases: unknown[], args: string[] = ['--heute', HEUTE]): { status: number | null; ausgabe: string } => {
+    writeFileSync(join(wurzel, 'public/data/releases.json'), JSON.stringify(releases))
+    const r = spawnSync(process.execPath, [join(repo, 'node_modules/tsx/dist/cli.mjs'), join(repo, 'pipeline/check-ankuendigung-frische-bestand.ts'), ...args], {
+      encoding: 'utf8',
+      timeout: 120_000,
+      windowsHide: true,
+      env: { ...process.env, AK_ROOT: wurzel },
+    })
+    return { status: r.status, ausgabe: `${r.stdout}${r.stderr}` }
+  }
+  const alt = [{ gesehenAm: '2026-03-01' }]
+  const frisch = [{ gesehenAm: '2026-12-01' }]
+  const rot = lauf([termin(1, alt), termin(2, frisch), termin(3, undefined)])
+  pruefe('Rot: Exit 1, ✖-Zeile mit Slug, Zähler 2, der Nachbar probe-2 bleibt still', rot.status === 1 && rot.ausgabe.includes('VERSTÖSSE: 2') && rot.ausgabe.includes('✖ ankuendigung-frische') && rot.ausgabe.includes('probe-1') && rot.ausgabe.includes('probe-3') && !rot.ausgabe.includes('probe-2'), rot.ausgabe)
+  const marken = liesMarken(rot.ausgabe)
+  pruefe('Rot: Marke je betroffenem Titel (900001, 900003), keine für den Nachbarn', marken.map((x) => x.titleId).sort().join() === '900001,900003' && marken.every((x) => x.pruefung === 'ankuendigung-frische' && x.grund.includes('2027-02-01')), marken)
+  const gruen = lauf([termin(1, frisch), termin(2, [{ stand: 'aktuell', aktualisiertAm: '2026-03-01', gesehenAm: '2026-12-10' }]), termin(3, alt, { schedule: { firstEpisodeDate: '2026-10-01' } })])
+  pruefe('Grün: Exit 0, keine Marke, Zähler der geprüften und aller Termine in der Ergebniszeile', gruen.status === 0 && liesMarken(gruen.ausgabe).length === 0 && gruen.ausgabe.includes('2 künftige Termine') && gruen.ausgabe.includes('von 3') && gruen.ausgabe.includes('VERSTÖSSE: 0'), gruen.ausgabe)
+  const spaeter = lauf([termin(1, frisch, { schedule: { firstEpisodeDate: '2027-12-01' } })], ['--heute', '2027-06-01'])
+  pruefe('--heute wird gelesen: dieselbe Quelle ist ein halbes Jahr später zu alt', spaeter.status === 1 && spaeter.ausgabe.includes('probe-1'), spaeter.ausgabe)
+  const schief = lauf([termin(1, frisch)], ['--heute', 'gestern'])
+  pruefe('Ein unlesbares --heute ist rot, nicht still', schief.status === 1 && schief.ausgabe.includes('--heute'), schief.ausgabe)
+  // Ohne --heute gilt der heutige Tag: Termine im Jahr 2101 sind immer künftig, Quellen von 2099 immer frisch, von 2020 immer alt.
+  const fern = { schedule: { firstEpisodeDate: '2101-01-01' } }
+  const ohneArg = lauf([termin(1, [{ gesehenAm: '2020-01-01' }], fern), termin(2, [{ gesehenAm: '2099-01-01' }], fern)], [])
+  pruefe('Ohne --heute rechnet die Wache mit dem heutigen Tag: alte Quelle rot, Quelle aus 2099 still', ohneArg.status === 1 && ohneArg.ausgabe.includes('VERSTÖSSE: 1') && ohneArg.ausgabe.includes('probe-1') && !ohneArg.ausgabe.includes('probe-2'), ohneArg.ausgabe)
+  pruefe('Die ✖-Zeile nennt Name, Anbieter, Slug, Termin, jüngste Quelle und Quellenzahl', rot.ausgabe.includes('✖ ankuendigung-frische: Probe 1 (netflix, probe-1): Termin 2027-02-01, jüngste Quelle 2026-03-01 (1 Quelle(n))') && rot.ausgabe.includes('jüngste Quelle ohne Datum (0 Quelle(n))'), rot.ausgabe)
+  const leer = lauf([])
+  pruefe('Leere Terminliste ist rot, nicht grün', leer.status === 1 && leer.ausgabe.includes('nichts zu prüfen'), leer.ausgabe)
+  const blind = lauf([termin(1, alt, { schedule: { firstEpisodeDate: '2026-10-01' } }), termin(2, alt, { widerlegt: { am: '2026-11-01' } })])
+  pruefe('Ohne einen einzigen künftigen Termin ist die Prüfung blind und rot', blind.status === 1 && blind.ausgabe.includes('blind'), blind.ausgabe)
+} finally {
+  rmSync(wurzel, { recursive: true, force: true })
+}
+
+if (verletzt) {
+  console.error(`\n${verletzt} Zusicherung(en) verletzt`)
+  process.exit(1)
+}
+console.log('\nAlle Zusicherungen erfüllt')

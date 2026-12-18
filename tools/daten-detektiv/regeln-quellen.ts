@@ -6,8 +6,9 @@ import type { Bestand } from './laden.ts'
 import { anisearchMarke, titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { synchroHinterToggle } from '../../pipeline/lib/invarianten-auslieferung.ts'
+import { premiereGegenErstausgabe as premiereMessen } from '../../pipeline/lib/premiere-erstausgabe.ts'
 import type { Title } from '../../shared/types.ts'
-import { amazonLinkArt } from '../../shared/plattform-suche.ts'
+import { discOhneProduktseite } from '../../pipeline/lib/disc-ohne-produktseite.ts'
 
 const STREAM_PLATTFORMEN = new Set(['crunchyroll', 'netflix', 'primevideo', 'disneyplus', 'adn', 'aniverse', 'wow', 'joyn', 'rtlplus', 'youtube'])
 
@@ -46,27 +47,15 @@ export function toggleTrotzSynchroQuelle(b: Bestand): Regel {
   return regel('DD-06', 'Hinter dem Toggle, aber Quelle führt Synchro', 'Ein Titel mit deutscher Fassung fehlt im Hauptbestand', b.ohneSynchro.length, treffer)
 }
 
-/**
- * Kino und TV behaupten keine Premiere der Fassung: der Kinostart trägt bei Wiederaufführung das Banner „Wiederaufführung"
- * (`KinoBanner`), TV-Termine tragen Premiere/Wiederholung je Folge (`shared/tv-signale.ts`); `note` wird nicht ausgeliefert.
- */
-export const OHNE_PREMIERE_BEHAUPTUNG = new Set(['kino', 'tv'])
-
-/** DD-11: Release sagt „Premiere" in Jahr X, aniSearch kennt die deutsche Erstausgabe Jahre früher (SAO-Fehlerklasse). */
+/** DD-11: Release sagt „Premiere" in Jahr X, aniSearch kennt die deutsche Erstausgabe Jahre früher (SAO-Fehlerklasse). Die Regel selbst steht in `lib/premiere-erstausgabe.ts` (die harte Bestandsprüfung liest dieselbe). */
 export function premiereGegenErstausgabe(b: Bestand): Regel {
-  const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const treffer: Treffer[] = []
-  let geprueft = 0
-  for (const r of b.releases) {
-    const t = titel.get(r.titleId)
-    const von = t?.deErstausgabe?.von ?? t?.deErstausgabe?.zeitraum?.match(/\d{4}/)?.[0]
-    if (!von || r.dateMeaning === 'available-from' || r.releaseType === 'disc' || OHNE_PREMIERE_BEHAUPTUNG.has(r.platform) || !t?.deErstausgabe?.synchro) continue
-    geprueft++
-    const jahrRelease = Number(r.schedule.firstEpisodeDate.slice(0, 4)), jahrErst = Number(von.slice(0, 4))
-    if (jahrRelease - jahrErst >= 2 && !r.herkunft && !r.note)
-      treffer.push({ schluessel: r.slug, text: `${r.name} (${r.platform}): Termin ${r.schedule.firstEpisodeDate} als Premiere, aniSearch nennt deutsche Erstausgabe ${von}${t.deErstausgabe?.publisher ? ` (${t.deErstausgabe.publisher})` : ''}`, ort: `/r/${r.slug}/` })
-  }
-  return regel('DD-11', '„Premiere" Jahre nach der aniSearch-Erstausgabe', '„Start der deutschen Fassung" für eine Fassung, die es seit Jahren gibt', geprueft, treffer)
+  const { geprueft, treffer } = premiereMessen(b.titles, b.releases)
+  const liste: Treffer[] = treffer.map((t) => ({
+    schluessel: t.slug,
+    text: `${t.name} (${t.platform}): Termin ${t.termin} als Premiere, aniSearch nennt deutsche Erstausgabe ${t.erstausgabe}${t.publisher ? ` (${t.publisher})` : ''}`,
+    ort: `/r/${t.slug}/`,
+  }))
+  return regel('DD-11', '„Premiere" Jahre nach der aniSearch-Erstausgabe', '„Start der deutschen Fassung" für eine Fassung, die es seit Jahren gibt', geprueft, liste)
 }
 
 /** DD-12: Weg mit `dub: true`, aber eine gemessene Zweitquelle sagt „kein Deutsch" für die ganze Staffel. */
@@ -103,13 +92,11 @@ export function dubGegenZweitquelle(b: Bestand): Regel {
 
 /** DD-16: Erschienene Disc ohne Kaufweg oder mit einer Namenssuche als Kaufweg (B-09); die EAN-Suche zeigt ein Produkt und zählt nicht. */
 export function discKaufweg(b: Bestand): Regel {
-  const treffer: Treffer[] = []
-  const discs = b.releases.filter((r) => r.releaseType === 'disc')
-  for (const r of discs) {
-    if (!r.buyUrl) treffer.push({ schluessel: r.slug, text: `${r.name}: kein Kaufweg`, ort: `/r/${r.slug}/` })
-    else if (amazonLinkArt(r.buyUrl) === 'name') treffer.push({ schluessel: r.slug, text: `${r.name}: Kaufweg ist eine Amazon-Suche`, ort: r.buyUrl })
-  }
-  return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', discs.length, treffer)
+  const { geprueft, treffer } = discOhneProduktseite(b.releases)
+  const t: Treffer[] = treffer.map((d) => d.art === 'suche'
+    ? { schluessel: d.slug, text: `${d.name}: Kaufweg ist eine Amazon-Suche`, ort: d.buyUrl }
+    : { schluessel: d.slug, text: `${d.name}: kein Kaufweg`, ort: `/r/${d.slug}/` })
+  return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', geprueft, t)
 }
 
 /** DD-17: News-Meldungen, deren Release oder Titel es im Bestand nicht mehr gibt. */

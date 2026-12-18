@@ -14,8 +14,9 @@
  *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung);
  *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand; bei 0 verschobenen Ankern nennt es die Anker der Datei mit ihren Zeilen (ab ist die erste Zeile, die rutscht, in alter Zählung, nicht die Zeile nach der Einfügung; Anlass N-304)
  *         --ankern [<datei>]                            je verrutschtem Anker die Ist-Zeile aus derselben Suche (findeStelle) eintragen, nur `zeile` ändert sich (tools/mutationsanker-ankern.mjs);
- *                                                       für verschiedene Abstände je Anker, wo --schieben nicht passt; nicht gefundene Anker und Gleichstände zwischen gleich nahen Treffern bleiben, je eine Meldung, Exit 1; bei mehreren Fundstellen gilt der der alten `zeile` nächste Treffer; neue Listen des Zweigs bleiben unberührt
- *         --mit-neuen (zusätzlich zu --ankern/--schieben)  bearbeitet auch die Listen, die der Zweig neu anlegt (N-310), statt sie auszulassen: wer nach der eigenen Einfügung
+ *                                                       beide Listenformate (Anker oben im Mutanten oder in `aenderungen`), alle Listen auch die neuen des Zweigs, ohne Zusatzoption (N-485);
+ *                                                       für verschiedene Abstände je Anker, wo --schieben nicht passt; nicht gefundene, mehrdeutige (auch ohne `zeile`) und Gleichstände zwischen gleich nahen Treffern bleiben, je eine Meldung, Exit 1; bei mehreren Fundstellen gilt der der alten `zeile` nächste Treffer
+ *         --mit-neuen (zusätzlich zu --schieben; bei --ankern ohne Wirkung, nur angenommen)  bearbeitet auch die Listen, die der Zweig neu anlegt (N-310), statt sie auszulassen: wer nach der eigenen Einfügung
  *                                                       Anker seiner NEUEN Listen nachziehen muss, braucht sie nicht mehr von Hand zu schieben. Ohne Schalter bleibt das Auslassen (oben),
  *                                                       die Ergebniszeile nennt dann den Schalter. Nur nutzen, wenn die neue Liste vor der Einfügung geschrieben wurde; stand sie schon im Endstand, verrückt --schieben sie.
  * Verrutschte Anker (eindeutig gefunden, aber nicht auf `zeile`) zählt die Ratsche tools/mutationsanker-zeilen.mjs (Test mutationsanker-zeilen.test.mjs, Stand tools/mutationsanker-verrutscht-bekannt.json).
@@ -190,16 +191,12 @@ function basisListen() {
   return null
 }
 
-/** --ankern [<datei>]: `zeile` jedes verrutschten Ankers auf die Ist-Zeile der Suche setzen (nicht verankerbare Anker bleiben, je eine Meldung, Exit 1); neue Listen des Zweigs bleiben unberührt. */
-function ankernMain(rest, mitNeuen) {
+/** --ankern [<datei>]: `zeile` jedes verrutschten Ankers auf die Ist-Zeile der Suche setzen, in allen Listen auch den neuen des Zweigs (N-485; nicht verankerbare Anker bleiben, je eine Meldung, Exit 1). `--mit-neuen` ist hier ohne Wirkung (gilt nur für --schieben). */
+function ankernMain(rest) {
   const [ziel] = rest.filter((a) => a !== MIT_NEUEN)
-  const listen = listenAufPlatte()
-  const basis = basisListen()
-  const neu = auszulassende(listen, basis, mitNeuen)
-  if (!basis) console.warn('mutationsanker: weder origin/zug noch origin/main lesbar, neue Listen des Zweigs werden nicht ausgelassen')
-  const r = ankereAlle(listen, leseDatei, (name, text) => writeFileSync(name, text), neu, ziel ?? null)
+  const r = ankereAlle(listenAufPlatte(), leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
-  console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar${neueListenNachsatz(neu.size, mitNeuen && basis ? neueListen(listen, basis).size : 0)}`)
+  console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar\nMutationsanker (ankern): ${r.namenMit} Namen mit datei:zeile mitgezogen, ${r.namenOhne} Mutanten mit verschobenem Anker, deren Name unberührt blieb`)
   return r.fehler.length ? 1 : 0
 }
 
@@ -242,7 +239,7 @@ function main() {
     return rot.length ? 1 : 0
   }
   const ai = process.argv.indexOf('--ankern')
-  if (ai !== -1) return ankernMain(process.argv.slice(ai + 1), process.argv.includes(MIT_NEUEN))
+  if (ai !== -1) return ankernMain(process.argv.slice(ai + 1))
   const si = process.argv.indexOf('--schieben')
   if (si !== -1) return schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))
   const umhaengen = process.argv.includes('--umhaengen')

@@ -1,8 +1,10 @@
 /**
  * Zeilen-Hinweise (`zeile`) der Mutationslisten neu verankern, wenn die Abstände je Anker verschieden sind (mehrere Änderungen an einer Datei):
  * jeder Anker bekommt die Ist-Zeile, die `findeStelle` (tools/mutationslaeufer.mjs, dieselbe Suche wie Läufer und Wächter) für ihn findet.
- * Nur der Wert von `zeile` wird ersetzt, der Listentext bleibt sonst byte-gleich. Anker ohne `zeile`, auf der richtigen Zeile oder in
- * anderen Dateien bleiben; nicht gefundene Anker bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
+ * Nur der Wert von `zeile` wird ersetzt (der Name zieht in ziehNamenNach mit, N-525), der Listentext bleibt sonst byte-gleich. Anker auf der richtigen Zeile oder in
+ * anderen Dateien bleiben; nicht gefundene und mehrdeutige Anker (auch ohne `zeile`, N-485) bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
+ * Beide Listenformate (Anker mit `datei`/`zeile` oben im Mutanten oder in `aenderungen`) liest dieselbe Objektsuche; auch neue Listen des Zweigs
+ * werden nachgezogen (N-485: die Ist-Zeile ist immer die der Suche, ein Anker im Endstand bleibt unberührt).
  * Mehrdeutiger Suchtext (mehrere Fundstellen), dessen `zeile` keine mehr trifft: der Treffer, der der alten `zeile` am nächsten liegt, gilt (N-344);
  * gleich weit davor und danach: keine Wahl, Meldung mit den gleich nahen Zeilen, der Anker bleibt.
  * Aufruf: node tools/mutationsanker.mjs --ankern [<datei>]   (ohne <datei> alle Anker aller Listen; Exit 1, wenn ein Anker nicht verankert werden kann)
@@ -39,12 +41,12 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
   for (const [von, bis] of objektSpannen(listeText)) {
     const stueck = listeText.slice(von, bis)
     const a = JSON.parse(stueck)
-    if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || typeof a.suche !== 'string' || typeof a.ersetze !== 'string') continue
+    if (typeof a.datei !== 'string' || typeof a.suche !== 'string' || typeof a.ersetze !== 'string' || (a.zeile !== undefined && !Number.isInteger(a.zeile))) continue
     if (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad) continue
     const quelle = lies(a.datei)
     const stelle = quelle === null ? { fehler: 'Datei fehlt' } : stelleDesAnkers(quelle, a)
     if (stelle.fehler) {
-      fehler.push(`${a.datei}: Anker „${a.suche.slice(0, 60)}“ (zeile ${a.zeile}) bleibt: ${stelle.fehler}`)
+      fehler.push(`${a.datei}: Anker „${a.suche.slice(0, 60)}“ (${a.zeile === undefined ? 'ohne zeile' : `zeile ${a.zeile}`}) bleibt: ${stelle.fehler}`)
       continue
     }
     if (!stelle.verrutscht) continue
@@ -55,18 +57,97 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
   return { text: ergebnis + listeText.slice(ende), geaendert, fehler }
 }
 
-/** Alle Listen außer `ausgelassen` (neue Listen des Zweigs): geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geaendert: Zahl, fehler: Zeilen mit Listenname }. */
+/** Alle Listen außer `ausgelassen` (neue Listen des Zweigs): geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geaendert, fehler (Zeilen mit Listenname), namenMit, namenOhne (Namen mit `datei:zeile`, N-525: ziehNamenNach) }. */
 export function ankereAlle(listen, lies, schreibe, ausgelassen = new Set(), nurDatei = null) {
-  let geaendert = 0
+  let geaendert = 0, namenMit = 0, namenOhne = 0
   const fehler = []
   for (const name of listen) {
     if (ausgelassen.has(name)) continue
     const text = lies(name)
     if (text === null) continue
     const r = ankereListeText(text, lies, nurDatei)
+    const n = ziehNamenNach(text, r.text)
     geaendert += r.geaendert
+    namenMit += n.namenMit
+    namenOhne += n.namenOhne
     fehler.push(...r.fehler.map((f) => `${name}: ${f}`))
-    if (r.text !== text) schreibe(name, r.text)
+    if (n.text !== text) schreibe(name, n.text)
   }
-  return { geaendert, fehler }
+  return { geaendert, fehler, namenMit, namenOhne }
+}
+
+const NAME_MUSTER = /([\w./-]+\.[A-Za-z0-9]+):(\d+)(?:([-–])(\d+))?/g
+const NAME_SCHLUESSEL = /"name"\s*:\s*("(?:[^"\\]|\\.)*")/g
+const dateiname = (pfad) => pfad.split(/[\\/]/).pop()
+
+/**
+ * Zieht die `datei:zeile`-Nennungen im Rohtext eines Namens (JSON-Stringliteral samt Anführungszeichen) mit: steht dort dieselbe Datei (Dateiname, Ordner egal)
+ * mit `alt` (oder einem Bereich `von-bis`, der `alt` enthält), verschieben sich die Zahlen um `neu - alt`. Nennungen anderer Dateien oder mit anderer Zahl bleiben,
+ * ebenso eine Verschiebung unter Zeile 1. `verschiebungen` = Liste { datei, alt, neu }; rein, der Rest des Textes bleibt byte-gleich.
+ */
+export function ziehNamenMit(nameRoh, verschiebungen) {
+  return nameRoh.replace(NAME_MUSTER, (voll, datei, von, strich, bis) => {
+    const v = Number(von)
+    const b = bis === undefined ? v : Number(bis)
+    const s = verschiebungen.find((x) => dateiname(x.datei) === dateiname(datei) && x.alt >= v && x.alt <= b)
+    if (!s || v + s.neu - s.alt < 1) return voll
+    const d = s.neu - s.alt
+    return `${datei}:${v + d}${bis === undefined ? '' : strich + (b + d)}`
+  })
+}
+
+/** Ort des Namens eines Mutanten im Listentext: { pos, roh } des Stringliterals (erste `"name"`-Fundstelle im Objekt, deren Wert der geparste Name ist) oder null. */
+function nameOrt(listeText, von, bis, name) {
+  for (const m of listeText.slice(von, bis).matchAll(NAME_SCHLUESSEL)) {
+    if (JSON.parse(m[1]) === name) return { pos: von + m.index + m[0].length - m[1].length, roh: m[1] }
+  }
+  return null
+}
+
+/** Das Objekt, das den Namen zum Anker i trägt: das kleinste Objekt mit `name`, das den Anker umschließt oder er selbst ist (flaches Format: `name` im Anker; sonst der Mutant mit `aenderungen`); -1 ohne. */
+function namensTraeger(spannen, objekte, i) {
+  let best = -1
+  spannen.forEach(([v, b], j) => {
+    if (v > spannen[i][0] || b < spannen[i][1] || typeof objekte[j].name !== 'string') return
+    if (best < 0 || b - v < spannen[best][1] - spannen[best][0]) best = j
+  })
+  return best
+}
+
+/**
+ * Zieht in `neuText` (das Ergebnis von ankereListeText für `altText`, gleiche Objekte, nur andere `zeile`-Zahlen) die `datei:zeile`-Nennungen in den Mutantennamen mit (N-525):
+ * ist ein Anker von zeile alt auf neu gewandert und nennt der Name seines Mutanten dieselbe Datei mit alt (oder einem Bereich, der alt enthält), wandern die Zahlen um dieselbe Differenz.
+ * Namen ohne Muster, mit anderer Datei oder mit Zahl ungleich alt bleiben und werden nur gezählt. Rückgabe: { text, namenMit, namenOhne } mit namenMit = Zahl der gezogenen Namen,
+ * namenOhne = Zahl der Mutanten mit verschobenem Anker, deren Name unberührt blieb. Nur die Namenszahlen ändern sich, der Rest des Textes bleibt byte-gleich.
+ */
+export function ziehNamenNach(altText, neuText) {
+  const altSpannen = objektSpannen(altText)
+  const spannen = objektSpannen(neuText)
+  if (altSpannen.length !== spannen.length) return { text: neuText, namenMit: 0, namenOhne: 0 }
+  const alt = altSpannen.map(([von, bis]) => JSON.parse(altText.slice(von, bis)))
+  const objekte = spannen.map(([von, bis]) => JSON.parse(neuText.slice(von, bis)))
+  const traeger = new Map()
+  objekte.forEach((a, i) => {
+    if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || !Number.isInteger(alt[i].zeile) || a.zeile === alt[i].zeile) return
+    const t = namensTraeger(spannen, objekte, i)
+    if (t >= 0) traeger.set(t, [...(traeger.get(t) ?? []), { datei: a.datei, alt: alt[i].zeile, neu: a.zeile }])
+  })
+  let namenMit = 0
+  let namenOhne = 0
+  const edits = []
+  for (const [t, verschiebungen] of traeger) {
+    const ort = nameOrt(neuText, spannen[t][0], spannen[t][1], objekte[t].name)
+    const neuRoh = ort && ziehNamenMit(ort.roh, verschiebungen)
+    if (ort && neuRoh !== ort.roh) {
+      namenMit++
+      edits.push({ von: ort.pos, bis: ort.pos + ort.roh.length, neu: neuRoh })
+    } else namenOhne++
+  }
+  let ergebnis = ''
+  let ende = 0
+  for (const e of edits.sort((x, y) => x.von - y.von)) {
+    ergebnis += neuText.slice(ende, e.von) + e.neu
+    ende = e.bis
+  }
+  return { text: ergebnis + neuText.slice(ende), namenMit, namenOhne }
 }

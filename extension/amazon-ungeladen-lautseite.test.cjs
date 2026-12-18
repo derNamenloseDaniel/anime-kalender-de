@@ -1,6 +1,6 @@
 /**
  * Der Knopf, wenn noch keine Folge gelesen ist, die Seite aber eine Folgenzahl zeigt
- * (`ungeladenLautSeite` in `amazon-knopf-zeichnen.js`).
+ * (`ungeladenLautSeite` in `amazon-knopf-ungeladen.js`).
  *
  * Vor acht Sekunden heißt es „Folgen werden geladen …", danach „Tonspuren nicht gefunden — Seite neu
  * laden" samt Vorfall `ohne_tonspur`. Auf einer Fehler-, Region- oder Nicht-verfügbar-Seite greift der
@@ -9,7 +9,7 @@
  */
 const { readFileSync } = require('node:fs')
 
-const quelltext = readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8')
+const quelltext = readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon-knopf-ungeladen.js', 'utf8')
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
   if (bedingung) return console.log(`  ✓ ${name}`)

@@ -1,4 +1,4 @@
-const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
+const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', import.meta.url)) // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Zeitlimit für Kindprozesse der Wachphase (tools/kind-mit-limit.mjs): Fehlerzeile bei Hänger, Durchreichen anderer Fehler,
 // und die Verdrahtung: die Wachphase (laeufe-aufraeumen --trocken) endet mit einem hängenden gh und nennt es klar.
 import assert from 'node:assert/strict'

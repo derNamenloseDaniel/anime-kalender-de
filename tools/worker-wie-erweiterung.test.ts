@@ -23,6 +23,7 @@ import { rechnePruefstand, type Anbieter, type Zeile, type ZurueckZeile } from '
 import { pruefeZurueck } from '../worker/src/pruefung-zurueck.ts'
 /* Prime-`ziel` trägt `autoplay=0` (F177, PR 6772); verglichen wird über dieselbe Funktion. */
 import { primeUebersicht } from '../shared/prime-uebersicht.ts'
+import { fileURLToPath } from 'node:url'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -30,7 +31,7 @@ const pruefe = (bedingung: boolean, text: string) => {
   if (!bedingung) fehler++
 }
 
-const ordner = new URL('../extension', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+const ordner = fileURLToPath(new URL('../extension', import.meta.url))
 const lies = (datei: string) => readFileSync(join(ordner, datei), 'utf8')
 const ERZEUGT = '2026-12-13T14:14:48.594Z'
 const JETZT = Date.parse('2026-12-13T17:10:00Z')

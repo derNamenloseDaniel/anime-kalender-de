@@ -25,7 +25,7 @@ for (const datei of ['stand-ablegen.mjs', 'stand-holen.mjs']) {
 
 // Netzweg: `fetch` durch die Attrappe ersetzt, die Anfrage wird aufgezeichnet.
 const ordner = mkdtempSync(join(tmpdir(), 'stand-'))
-const attrappe = new URL('./stand-fetch-attrappe.mjs', import.meta.url).pathname
+const attrappe = new URL('./stand-fetch-attrappe.mjs', import.meta.url).href // --import erwartet eine URL, keinen Pfad
 const SHA40 = 'ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12'
 function mitAttrappe(datei, args, env = {}, mitWorker = true) {
   const log = join(ordner, 'anfrage.json')

@@ -33,7 +33,7 @@ console.log('Regel: Termin nennt mehr Folgen als der Titel')
   const gemischt = slugs([titel(900001, 11), titel(900004, 12)], [termin(900001, 'adn', 11), termin(900004, 'netflix', 24), termin(900001, 'primevideo', 12)])
   pruefe('nur die Termine über der Titelzahl schlagen an, auch bei zwei Titeln', gemischt.join() === 'probe-900004-netflix,probe-900001-primevideo', gemischt)
   const m = releaseFolgenUeberTitel([titel(900001, 11)], [termin(900001, 'adn', 23, { herkunft: 'Sammelartikel' }, { episodeCountAssumed: true })]).treffer[0]
-  pruefe('Treffer nennt Slug, Kennung, Anbieter, beide Zahlen, Annahme und Herkunft', m?.slug === 'probe-900001-adn' && m.titleId === 900001 && m.platform === 'adn' && m.folgen === 23 && m.titelFolgen === 11 && m.angenommen === true && m.herkunft === 'Sammelartikel', m)
+  pruefe('Treffer nennt Slug, Name, Kennung, Anbieter, beide Zahlen, Annahme und Herkunft', m?.slug === 'probe-900001-adn' && m.name === 'Probe 900001' && m.titleId === 900001 && m.platform === 'adn' && m.folgen === 23 && m.titelFolgen === 11 && m.angenommen === true && m.herkunft === 'Sammelartikel', m)
 }
 
 console.log('\nRegel: bleibt still')

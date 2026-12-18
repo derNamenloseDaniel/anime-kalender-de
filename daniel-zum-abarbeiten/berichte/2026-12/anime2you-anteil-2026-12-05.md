@@ -36,7 +36,7 @@ Vorher (24.10.–06.11.): 157 gelesene Artikel in 14 Tagen (≈ 79/Woche), alle 
 
 ## Methode
 
-1. Code gelesen (Router, Workflow, Lauf-Bibliothek, Wissensabschnitt `docs/wissen/quellen.md` „Anime2You ohne Claude: Artikel-Router“).
+1. Code gelesen (Router, Workflow, Lauf-Bibliothek, Wissensabschnitt `docs/wissen/quellen/anime2you-ohne-claude-artikel-router-07-11-2026.md` „Anime2You ohne Claude: Artikel-Router“).
 2. Wochensummen aus `anime2you-schatten.json` (127 Läufe, 08.11.–05.12., Wochen nach ISO-KW des Feldes `am`).
 3. Vorher-Zahlen aus `extraktion.json`/`gelesen` (kein Router-Log vor dem 08.11.; vor dem Router las Claude per Konstruktion alles, Regel-Anteil also 0).
 4. Mergedaten per REST; Variablenstand nicht lesbar (Actions-Pfade sind per Proxy gesperrt), stattdessen aus dem Log abgeleitet: `scharf:false` in jedem Lauf.

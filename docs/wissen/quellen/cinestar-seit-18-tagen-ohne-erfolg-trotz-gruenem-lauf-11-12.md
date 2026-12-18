@@ -1,0 +1,3 @@
+## CineStar „seit 18 Tagen ohne Erfolg“ trotz grünem Lauf (11.12.2026)
+
+Ursache: `fetch-cinestar.ts` meldete `recordSource("cinestar", 0)` ohne `gearbeitet`; bei 0 Anime-Filmen (Normalfall, Sondervorstellungen) galt der Lauf als Misserfolg, `lastOk` blieb am 23.11. stehen. Fix: `gesundheitMeldung()` meldet erreichte Standorte als `gearbeitet`; auch „keine Kinoliste“ wird jetzt als Fehler gemeldet. Test `tools/cinestar-gesundheit.test.ts`. Der Host war aus der Cloud-Umgebung nicht erreichbar (Proxy 403), die Antwortform wurde nicht neu gemessen; `data/cinestar.json` vom 30.11. zeigt 42 Standorte, 0 Filme.

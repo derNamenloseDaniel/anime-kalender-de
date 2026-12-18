@@ -1,0 +1,27 @@
+# Datenquellen und ihre Grenzen — Verzeichnis 4 von 7
+
+Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [quellen.md](../quellen.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Sammelartikel-Zeilen: Titel im Bestand finden (04.11.2026)](sammelartikel-zeilen-titel-im-bestand-finden-04-11-2026.md)
+- [Anime2You-Extraktion: Weg vom Vorschlag zum Handeintrag (11.10.2026)](anime2you-extraktion-weg-vom-vorschlag-zum-handeintrag-11.md)
+- [Anime2You-Extraktion: Art „rhythmus“ und Artikel aus `sources` (12.10.2026)](anime2you-extraktion-art-rhythmus-und-artikel-aus-sources.md)
+- [Sprecher aus aniSearch statt AniList, Stufe D (11.10.2026)](sprecher-aus-anisearch-statt-anilist-stufe-d-11-10-2026.md)
+- [JustWatch-Vertrauensregel „Deutsch laut JustWatch" für Prime (11.10.2026)](justwatch-vertrauensregel-deutsch-laut-justwatch-fuer-prime.md)
+- [Eigene Kopien der aniSearch-Cover: Sammler (11.10.2026)](eigene-kopien-der-anisearch-cover-sammler-11-10-2026.md) (weiter: [2](eigene-kopien-der-anisearch-cover-sammler-11-10-2026-teil-2.md), [3](eigene-kopien-der-anisearch-cover-sammler-11-10-2026-teil-3.md))
+- [aniSearch-API: keine Suche, aber die Titelliste trägt den Katalogabgleich (11.10.2026)](anisearch-api-keine-suche-aber-die-titelliste-traegt-den.md) (weiter: [2](anisearch-api-keine-suche-aber-die-titelliste-traegt-den-teil-2.md), [3](anisearch-api-keine-suche-aber-die-titelliste-traegt-den-teil-3.md))
+- [Bewertung, Schlagworte und Banner ohne AniList (11.10.2026)](bewertung-schlagworte-und-banner-ohne-anilist-11-10-2026.md)
+- [Eigene aniSearch-Cover: R2-Bucket, Domain, Pipeline (11.10.2026)](eigene-anisearch-cover-r2-bucket-domain-pipeline-11-10-2026.md)
+- [TMDB-Zuordnung der Nur-AniList-Titel (Volllauf 11.10.2026)](tmdb-zuordnung-der-nur-anilist-titel-volllauf-11-10-2026.md) (weiter: [2](tmdb-zuordnung-der-nur-anilist-titel-volllauf-11-10-2026-teil-2.md))
+- [Prime-Pille ohne Adresse: Crunchyroll-Kanal, Uhrzeit, Suchlink (11.10.2026)](prime-pille-ohne-adresse-crunchyroll-kanal-uhrzeit-suchlink.md) (weiter: [2](prime-pille-ohne-adresse-crunchyroll-kanal-uhrzeit-suchlink-teil-2.md), [3](prime-pille-ohne-adresse-crunchyroll-kanal-uhrzeit-suchlink-teil-3.md))
+- [aniSearch-Marke „Geplant“ überstimmt den deutschen Block (11.10.2026)](anisearch-marke-geplant-ueberstimmt-den-deutschen-block-11.md) (weiter: [2](anisearch-marke-geplant-ueberstimmt-den-deutschen-block-11-teil-2.md))
+- [TMDB-Zuordnung verlangt das Genre Animation (21.10.2026)](tmdb-zuordnung-verlangt-das-genre-animation-21-10-2026.md)
+- [TMDB-Staffel 0: Specials und OVAs über die Serie ihrer Reihe (14.10.2026)](tmdb-staffel-0-specials-und-ovas-ueber-die-serie-ihrer.md) (weiter: [2](tmdb-staffel-0-specials-und-ovas-ueber-die-serie-ihrer-teil-2.md), [3](tmdb-staffel-0-specials-und-ovas-ueber-die-serie-ihrer-teil-3.md))
+- [TMDB-API-Bedingungen: Zwischenspeicher höchstens 6 Monate, keine Derivate (12.10.2026)](tmdb-api-bedingungen-zwischenspeicher-hoechstens-6-monate.md) (weiter: [2](tmdb-api-bedingungen-zwischenspeicher-hoechstens-6-monate-teil-2.md), [3](tmdb-api-bedingungen-zwischenspeicher-hoechstens-6-monate-teil-3.md))
+- [Reihen rein aus aniSearch hinter `REIHEN_QUELLE=anisearch` (12.10.2026)](reihen-rein-aus-anisearch-hinter-reihen-quelle-anisearch-12.md) (weiter: [2](reihen-rein-aus-anisearch-hinter-reihen-quelle-anisearch-12-teil-2.md), [3](reihen-rein-aus-anisearch-hinter-reihen-quelle-anisearch-12-teil-3.md))
+- [Avatar: Die sieben Häfen — Artikel, Rhythmus, warum der Sammler es nicht brachte (12.10.2026)](avatar-die-sieben-haefen-artikel-rhythmus-warum-der-sammler.md)
+- [Deutsche Handlung aus dem aniSearch-Seitenarchiv (12.10.2026)](deutsche-handlung-aus-dem-anisearch-seitenarchiv-12-10-2026.md)
+- [Anime2You-Extraktion: erste Runde Handeinträge aus den Vorschlägen (12.10.2026)](anime2you-extraktion-erste-runde-handeintraege-aus-den.md)
+- [Ein belegtes Nein kommt wieder zur Prüfung (13.10.2026)](ein-belegtes-nein-kommt-wieder-zur-pruefung-13-10-2026.md)
+- [Nein-Handbeleg neben einem Ja: Entfernen vorsichtig, Neuanlegen streng (14.10.2026)](nein-handbeleg-neben-einem-ja-entfernen-vorsichtig.md)
+- [Offizielle Websites als Quelle: Sammler und Vorschlagsdatei (13.10.2026)](offizielle-websites-als-quelle-sammler-und-vorschlagsdatei.md) (weiter: [2](offizielle-websites-als-quelle-sammler-und-vorschlagsdatei-teil-2.md), [3](offizielle-websites-als-quelle-sammler-und-vorschlagsdatei-teil-3.md))
+- [freenet meinVOD: Deutsch laut Schwester-Shop (13.10.2026)](freenet-meinvod-deutsch-laut-schwester-shop-13-10-2026.md)

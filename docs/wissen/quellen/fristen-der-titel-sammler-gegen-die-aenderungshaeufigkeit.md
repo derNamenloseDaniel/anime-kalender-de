@@ -1,0 +1,7 @@
+## Fristen der Titel-Sammler gegen die Änderungshäufigkeit (26.11.2026, Auftrag reste-funde-2411)
+
+**Messung:** Alle Fassungen von `data/tmdb-titles.json` (33 Commits, ab 07.08.), `anisearch-titel.json` (31, ab 31.08.) und `anisearch-artikel.json` (24, ab 03.10.) über die REST-API geholt; je Eintrag jeder Neuabruf (anderes `fetchedAt`) verglichen, ohne `fetchedAt`, `stand`, `inhaltAm`.
+- **TMDB (60 Tage):** 6.104 Neuabrufe; ohne Neuzuordnung (gleiche `tmdbId`/`miss`) änderten sich Inhaltsfelder bei 0 % der Abrufe unter 30 Tagen, 44 % bei 30–59 Tagen (fast nur `kinoDe` 667, `offers` 444, `providers` 149) und 27 % bei 60–89 Tagen. Handlung und FSK (`overviewDe` 45, `fsk` 19) ändern sich bei 1,2 % der Neuabrufe. → 60 Tage bleiben; Anbieter und Kino kommen aus eigenen Läufen.
+- **aniSearch-Titel (180 Tage):** 13.024 Neuabrufe; bei gleichem `stand` änderte sich `titel` in 30 (0,2 %), `synonyme` in 14; `quelle`/`englisch` (1.689/1.002) sind Verbesserungen der eigenen Zuordnung, keine Änderung der Quelle. Nach 30–59 Tagen nur 1,1 % geändert. → 180 Tage bleiben; die Messspanne reicht nur bis 86 Tage, 90 Tage verdoppelten die Last für ≈ 0,2 %.
+- **aniSearch-Artikel (180 Tage):** 104 Neuabrufe, 4 geändert (3,8 %; `ean`, `audio`, `untertitel`), Spanne nur 53 Tage, zu wenig für eine Aussage. → 180 Tage bleiben, ab Januar 2027 neu messen.
+- **Disc-Termine** (die einzige zeitkritische Angabe) lesen die Titelseiten ohnehin alle 7 Tage (`DISC_FRIST_TAGE`).

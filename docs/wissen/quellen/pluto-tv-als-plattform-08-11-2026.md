@@ -1,0 +1,9 @@
+## Pluto TV als Plattform (08.11.2026)
+
+`plutotv` ist eine `PlatformId` (`shared/types.ts`), Zugang **kostenlos** (mit Werbung, `KOSTENLOS` in `shared/zugangsart.ts`), Adressen `pluto.tv` (`shared/adresse-passt.ts`). Anlass: Anime2You meldet deutsche Synchro bei Pluto TV (Black Clover, Dr. STONE, My Hero Academia; Artikel 1066055 und 1068729); der Auto-Beleg verwarf sie, weil es keine Kennung gab.
+
+- **Gemeint ist der Abruf (Serien und Filme auf Abruf), nicht der lineare Kanalplan.** Es gibt keine Termine, keine Uhrzeiten und keine Folgenzahl aus dem Anbieter; Pluto TV bekommt nur Wege (Pille) und Belege. Ein Wegfall von Folgen steht im Handbeleg (`dubRanges`), nicht in einer Schätzung.
+- **Titeladresse:** `https://pluto.tv/gsa/shows/<name>/` (so verlinkt Anime2You); ältere JustWatch-Adressen sind `pluto.tv/on-demand/series/<name>/season/…`. Die Seite ist eine App ohne Auszug, ob ein Titel läuft, steht nur im Artikel.
+- **robots.txt (`https://pluto.tv/robots.txt`, abgerufen 08.11.2026):** `User-agent: *` sperrt `*/account/*`, `*path=*`, `*region=*`, `*redirectUrl=*`, `*term=*`. Titelseiten sind erlaubt; **eine Suchadresse gibt es nicht** (`term=` gesperrt), `PLATFORM_SEARCH` führt Pluto TV deshalb nicht. Es gibt kein Zeichen in `public/anbieter/` (kein geprüft freies Logo), die Pille trägt nur den Namen.
+- **Wege kommen von Hand** (`data/verweise-von-hand.yaml`), weil JustWatch Pluto-Angebote ohne Tonspur führt (`audio: []`, 9 Angebote, alle Yu-Gi-Oh!) und `providerToPlatform` Pluto bewusst nicht kennt: sonst verschwänden diese Bezugswege aus `watchLinks`, ohne dass ein Weg entsteht.
+- **Auto-Beleg:** `mitPlattformAusAnbieter` liest bei bereits gespeicherten Vorschlägen mit `plattform: null` und Anbieter „Pluto TV“ die Plattform nach (`NACHTRAEGLICH`, nur Pluto TV; zu streichen, wenn der 90-Tage-Bestand vom 08.11.2026 abgelaufen ist, also ab 06.02.2027). Neue Vorschläge tragen `plutotv` schon beim Lesen (Anleitung der Extraktion).

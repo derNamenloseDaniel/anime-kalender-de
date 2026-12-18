@@ -1,0 +1,3 @@
+## Fremdzuordnung: Wächter für Seiten an Titeln verschiedener Reihen (29.10.2026)
+
+`check-zuordnung-fremd-bestand.ts` meldet zusätzlich jede Prime-/Plattform-Seite in `prime-zugeordnet.json`, an der Titel mit verschiedener `franchiseId` liegen (Meldung nennt beide Besitzer samt „laut Adresse Staffel k“ aus dem Handbeleg). Gemessen am Bestand 29.10.2026 (355418756): 37 Seiten mit mehreren Kennungen, alle gleiche Reihe (Staffelseiten, legitim) → 0 Funde. Verworfen: „mehrere Kennungen an einer Seite“ (37 falsch-positiv) und „Folgenzahl der Seite ≫ Folgen des Titels“ (Belegnotiz „alle N Folgen“ größer als `episodes`: 225 von 1.803 Belegen, ≥ doppelt 36, überwiegend ganze Reihenseiten wie Slime, JoJo, Space Dandy).

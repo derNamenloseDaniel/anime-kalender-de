@@ -1,0 +1,17 @@
+## Prime-Titelseite aus einem GitHub-Runner: CAPTCHA statt Seite (01.11.2026)
+
+**PoC** (Lauf 41316611857, 01.11.2026 14:31 UTC, Zweig `poc/prime-ci-abruf`, Skript und Wegwerf-Workflow in Commit `9eca886d2`, vor dem Merge entfernt): `ubuntu-latest`, Node 22, fünf Abrufe von `www.amazon.de` mit 5 s Pause, Chrome-User-Agent, ohne Cookie und Anmeldung, je einmal. Gegenprobe war derselbe Abruf von Daniels Heim-IP am selben Tag (`daniel-zum-abarbeiten/berichte/2026-11/prime-disney-adn-ohne-login-2026-11-01.md`): dort HTTP 200 mit 0,6–1 MB und `audioTracks` je Folge.
+
+| Seite | Runner |
+|---|---|
+| `/dp/B0CK5N448R` (Date a Live IV) | 200, 3.815 Byte, CAPTCHA, 0 × `audioTracks` |
+| `/dp/B09MDQX4CW` (Appare-Ranman!) | 200, 3.815 Byte, CAPTCHA, 0 × `audioTracks` |
+| `/dp/B0F9FWKDXT` (JoJo, Diamond Is Unbreakable) | 200, 3.815 Byte, CAPTCHA, 0 × `audioTracks` |
+| `/dp/B0C93YWD34` (Serie, 7 Folgen Deutsch laut Bestand) | 200, 3.815 Byte, CAPTCHA, 0 × `audioTracks` |
+| `/gp/video/detail/amzn1.dv.gti.8ca9f6c3-…` (Film) | 302 auf `/dp/B0HHYTYPJK`, nicht gefolgt, kein Text |
+
+Alle vier ausgelieferten Seiten sind byte-gleich groß (Robot-Check-Seite, `captcha`-Muster im Text). Gelesen wurde also **0 von 5**, kein Vergleich mit `prime-zugeordnet.json` möglich. Nicht getestet (laut Auftrag höchstens fünf Abrufe): andere Header, Cookie-Sitzung, andere Runner-Region; eine Cookie- oder Sitzungsumgehung ist ohnehin nicht vorgesehen (AGB: keine Robots).
+
+**Hochrechnung** für die offenen Prime-Titel (Prüfliste `extension/offene-amazon.js` 44 Titel plus 2 Suchadressen, Stand 01.11.2026): rund 46 Abrufe, mit 5 s Pause unter 5 Minuten, ein Lauf je Woche genügt. Der Engpass ist nicht die Dauer, sondern die Sperre: Aus CI ist der Weg nach dieser Messung zu, ein Sammler dafür lohnt nicht. **Ausweichweg:** die Erweiterung („Hintergrund lesen“, PoC 25.09.2026, `erweiterung.md`) bzw. ein Browser von Daniels Rechner, der die Seite ohne Navigation lädt; liest das HTML mit derselben Hydration (`ausHydration` in `extension/amazon-leser.js`), höchstens 24 Folgen je Seite. Ob die CI-Sperre an der Rechenzentrums-IP oder am Header liegt, ist offen; ein Wiederholungsversuch lohnt erst bei neuem Anlass (z. B. selbst gehosteter Runner).
+
+**Worker-Weg: Probeläufe 41717249195 und 41926675821 sagen nichts über das Gateway (korrigiert 05.11.2026 00:10):** `adn-laufende.yml` checkt `ref: main` aus, und main kannte `AK_ADN_PROXY` nicht; beide Läufe fragten ADN direkt vom Runner (deshalb auch keine Herkunftszeile „Worker-Colo …“), das Ergebnis `vostf`/`vf` („0 von 24“) belegt nur die französische Sicht des direkten Wegs. Die frühere Annahme „die Platzierung wirkt am echten Worker nicht“ ist damit nicht belegt. Direkter Abruf des deployten Gateways mit Token am 05.11.2026 00:10 von deutscher IP: Status 200, `X-Gw-Colo` FRA, `cf-placement` local-FRA, Serie 1125 `vostde`. **Offen:** ob die Platzierung vom US-Runner aus nach FRA zieht; belegt erst der erste Lauf nach dem Merge (Herkunftszeile im Log: endet der `cf-ray` nicht auf `-FRA`, wirkt die Platzierung nicht, Ausweichen Durable Object mit `locationHint`; `-FRA` und trotzdem Französisch: ADN entscheidet nicht nach dem Rand). Der Worker antwortet mit `X-Gw-Colo` und `X-Gw-Adn-Ray`; `fetch-adn.ts` loggt beides bei französischer Sicht und zu Beginn jedes Laufs den Weg („ADN über Worker: <host>“ bzw. „ADN direkt (kein AK_ADN_PROXY)“), damit jeder Lauf zeigt, welcher Weg galt. `adn-laufende.yml` wird bei gescheitertem Schritt (z. B. mehr als 5 verworfene Serien) rot statt grün.

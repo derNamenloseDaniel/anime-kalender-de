@@ -1,0 +1,3 @@
+## ADN: Kalenderserien ohne Katalog und Liste (24.10.2026)
+
+`adn-catalog.json` und `adn-anisearch-offen.json` betreffen nur Katalogserien (nur mit `vde`, Zuordnung im Katalog-Lauf). Serien aus `adn.json` (Kalender) sind davon nicht erfasst: Am 24.10. fehlten 5 von 12 in beiden Dateien (Dreamland 887, Madoka-Serie 1318 und Filme 1319–1321). Dreamland: im Archiv ohne `vde` (12.10.), `--laufend` fragt Archivserien nicht neu; der Wochenlauf holt sie nach, in dem Bau steht sie ohne Titel (Warnung `entferneOhneTitel`, kein AniList-Titel im Bestand). Madoka: Katalog-Lauf hinkt. Absicht, kein stiller Verwurf; `check-adn-anisearch.ts` gibt die Lücke als `::warning::` aus (`kalenderOhneNetz`), ohne Fehler, weil eine neue Serie bis zum nächsten Lauf fehlen darf.

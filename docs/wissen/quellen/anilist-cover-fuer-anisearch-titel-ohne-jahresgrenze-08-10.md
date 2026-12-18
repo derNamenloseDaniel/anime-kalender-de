@@ -1,0 +1,4 @@
+## AniList-Cover für aniSearch-Titel ohne Jahresgrenze (08.10.2026)
+
+`holeAnisearchCover` (`pipeline/lib/anisearch-cover.ts`) fragt Einträge mit deutscher Fassung (d/p/c) ohne Jahresgrenze, die übrigen ab Vorjahr. Inkrementell: nur MAL-Kennungen ohne Cache-Eintrag, Blöcke zu 50, Cache nach jedem Block geschrieben. Wen AniList nicht kennt, bekommt keinen Eintrag und wird im nächsten Lauf wieder gefragt (Nichtauskunft ist kein Befund). Scheitert ein Block nach den Wartezeiten von `gql` (Retry-After, bis fünf Versuche), ruht der Abruf bis zum nächsten Lauf.
+Messung: 771 Kennungen abgefragt, 615 neue Cover. Von den 93 älteren aniSearch-Titeln ohne Cover bekamen nur 2 eines: 67 sind Specials/Bonus ohne Anime-Eintrag bei AniList (die MAL-Kennung gehört dort zu einem Manga), 24 stehen als AniList-Titel schon im Bestand (gleiche MAL-Kennung, also vermutlich doppelt geführt; 4 davon `isAdult`).

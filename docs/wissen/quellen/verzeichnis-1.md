@@ -1,0 +1,26 @@
+# Datenquellen und ihre Grenzen — Verzeichnis 1 von 7
+
+Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [quellen.md](../quellen.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Einleitung](einleitung.md)
+- [„Wo läuft es" — ein Verweis ist keine Sprachangabe](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe.md) (weiter: [2](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-2.md), [3](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-3.md), [4](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-4.md), [5](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-5.md), [6](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-6.md), [7](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-7.md), [8](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-8.md), [9](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-9.md), [10](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-10.md), [11](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-11.md), [12](wo-laeuft-es-ein-verweis-ist-keine-sprachangabe-teil-12.md))
+- [Ein Beleg gehört einer Ausgabe, nicht einem Titel](ein-beleg-gehoert-einer-ausgabe-nicht-einem-titel.md)
+- [Eine Serie ist bei Crunchyroll kein Block — und ein Block ist kein Beleg über die Serie](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist.md) (weiter: [2](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist-teil-2.md), [3](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist-teil-3.md), [4](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist-teil-4.md), [5](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist-teil-5.md), [6](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist-teil-6.md), [7](eine-serie-ist-bei-crunchyroll-kein-block-und-ein-block-ist-teil-7.md))
+- [Wer eine Abdeckung misst, zählt alle Quellen — nicht die eine, die am Verweis steht](wer-eine-abdeckung-misst-zaehlt-alle-quellen-nicht-die-eine.md)
+- [Ein Kinostart ist keine Sprachfassung — bei Anime fallen beide regelmäßig auseinander](ein-kinostart-ist-keine-sprachfassung-bei-anime-fallen.md)
+- [„Zuletzt im Kino: April 2026“ — TMDB `release_dates` rückwärts gelesen (13.10.2026)](zuletzt-im-kino-april-2026-tmdb-release-dates-rueckwaerts.md)
+- [Ein Anbieter meldet, was neu ist — fragen muss man ihn selbst](ein-anbieter-meldet-was-neu-ist-fragen-muss-man-ihn-selbst.md) (weiter: [2](ein-anbieter-meldet-was-neu-ist-fragen-muss-man-ihn-selbst-teil-2.md))
+- [Für 85 Titel ist „kein Anbieter bekannt" die Antwort, nicht die Lücke](fuer-85-titel-ist-kein-anbieter-bekannt-die-antwort-nicht.md)
+- [Ein Pinyin-Titel ist kein Name — und das Synonym daneben ist einer](ein-pinyin-titel-ist-kein-name-und-das-synonym-daneben-ist.md)
+- [Eine Warteschlange, die sich aus dem Bestand bildet, kann eine Lücke nie schließen](eine-warteschlange-die-sich-aus-dem-bestand-bildet-kann.md) (weiter: [2](eine-warteschlange-die-sich-aus-dem-bestand-bildet-kann-teil-2.md))
+- [Ein deutscher Sprachblock bei aniSearch ist keine Synchro — die Marke daneben ist es](ein-deutscher-sprachblock-bei-anisearch-ist-keine-synchro.md)
+- [Terminquellen: der Shop schlägt die News schlägt die Datenbank](terminquellen-der-shop-schlaegt-die-news-schlaegt-die.md) (weiter: [2](terminquellen-der-shop-schlaegt-die-news-schlaegt-die-teil-2.md), [3](terminquellen-der-shop-schlaegt-die-news-schlaegt-die-teil-3.md), [4](terminquellen-der-shop-schlaegt-die-news-schlaegt-die-teil-4.md))
+- [Eine Störung ist kein Befund — und ein unplausibler Lauf schreibt nicht](eine-stoerung-ist-kein-befund-und-ein-unplausibler-lauf.md)
+- [Ein Lauf ergänzt und berichtigt — er löscht keine Metadaten](ein-lauf-ergaenzt-und-berichtigt-er-loescht-keine-metadaten.md)
+- [Ein Abruf, der nur ergänzt, veraltet zwangsläufig](ein-abruf-der-nur-ergaenzt-veraltet-zwangslaeufig.md)
+- [Beim Scrapen nichts wegwerfen](beim-scrapen-nichts-wegwerfen.md) (weiter: [2](beim-scrapen-nichts-wegwerfen-teil-2.md), [3](beim-scrapen-nichts-wegwerfen-teil-3.md))
+- [Ein Notbehelf, der auf eine Suche zeigt, ist schlechter als kein Weg](ein-notbehelf-der-auf-eine-suche-zeigt-ist-schlechter-als.md)
+- [Eine Datei zu schreiben ist nicht dasselbe wie sie zu benutzen](eine-datei-zu-schreiben-ist-nicht-dasselbe-wie-sie-zu.md)
+- [Eine Summe belegt, dass es passt — nicht, dass es die richtigen sind](eine-summe-belegt-dass-es-passt-nicht-dass-es-die-richtigen.md)
+- [Der Anbieter zählt kumulativ — Position gegen Position ist keine Zuordnung](der-anbieter-zaehlt-kumulativ-position-gegen-position-ist.md)
+- [Eine fremde Quelle taugt als Wegweiser, auch wo sie als Zeuge nicht taugt](eine-fremde-quelle-taugt-als-wegweiser-auch-wo-sie-als.md)

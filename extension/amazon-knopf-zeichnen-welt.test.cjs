@@ -14,6 +14,8 @@ const path = require('node:path')
 const { Linter } = require('eslint')
 
 const BROWSER = ['document', 'location']
+/* Namen, die `amazon-knopf-ungeladen.js` selbst in die Welt legt (nicht `amazon.js`); der Eintrag wird unten fest geprüft. */
+const AUS_TEILDATEI = ['zeichnenUngeladen']
 
 /** Meldet jeden Eintrag des Objektliterals, das in die Welt geschrieben wird, als `welt:<art>:<name>`. */
 const weltEintraege = {
@@ -68,6 +70,7 @@ function weltProbleme(zeichnenText, amazonText) {
   const zugewiesen = new Set(meldungen.filter((m) => m.ruleId === 'lokal/zu').map((m) => m.message.slice(3)))
   frei.delete('AK_ZEICHNEN_WELT')
   frei.delete('AK_KNOPF_ZEICHNEN')
+  for (const n of AUS_TEILDATEI) frei.delete(n)
   const probleme = []
   if (!hat.size) probleme.push('keine Welt in amazon.js gefunden')
   for (const n of frei) if (!hat.has(n) && !BROWSER.includes(n)) probleme.push(`fehlt in der Welt: ${n}`)
@@ -84,8 +87,13 @@ function pruefe(name, bedingung, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const zeichnen = fs.readFileSync(path.resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8')
+const zeichnen = fs.readFileSync(path.resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + fs.readFileSync(path.resolve(__dirname, 'amazon-knopf-ungeladen.js'), 'utf8')
 const amazon = fs.readFileSync(path.resolve(__dirname, 'amazon.js'), 'utf8')
+
+const ungeladenText = fs.readFileSync(path.resolve(__dirname, 'amazon-knopf-ungeladen.js'), 'utf8')
+for (const n of AUS_TEILDATEI) {
+  pruefe(`die Teildatei legt ${n} in die Welt`, ungeladenText.includes(`globalThis.AK_ZEICHNEN_WELT.${n} = ${n}\n`))
+}
 
 const echt = weltProbleme(zeichnen, amazon)
 pruefe('freie und zugewiesene Namen von zeichnenRoh passen zur Welt, kein Überschuss', echt.length === 0, echt)

@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-18T13:01:45.194Z",
+  "scrapedAt": "2026-12-18T14:03:55.977Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
     "schon in einem Rubrik-Feed gelesen": 3,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -5378,27 +5378,6 @@
       "sammelGelesen": "2026-11-30"
     },
     {
-      "articleTitle": "AniMoon-Angebot: RomCom-Serie »Toradora!« zum Sonderpreis",
-      "articleUrl": "https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/",
-      "publishedAt": "2026-11-01",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-11-30",
-          "context": "erpreis auf Blu-ray. Wir fassen zusammen. Nur in diesem Monat Bis zum 30. November 2026 verkauft der Publisher die »Toradora! Gold Edition«"
-        },
-        {
-          "month": "2026-11",
-          "context": "Sonderpreis AniMoon Publishing hat ein neues Monatsangebot gestartet: Im November 2026 gibt es »Toradora!« zum Sonderpreis auf Blu-ray. Wir"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Prime Video ergänzt Neuzugang und verlängert Serienlizenz",
       "articleUrl": "https://www.anime2you.de/news/1066653/prime-video-goblin-slayer-ii-und-mehr/",
       "publishedAt": "2026-11-01",
@@ -10040,27 +10019,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Limitierte Steelcase-Edition von »DAN DA DAN« zum Sonderpreis",
-      "articleUrl": "https://www.anime2you.de/news/1045863/animoon-monatsangebot-dan-da-dan/",
-      "publishedAt": "2026-09-01",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-09-30",
-          "context": "»DAN DA DAN« zum Sonderpreis auf Blu-ray. Nur in diesem Monat Bis zum 30. September 2026 verkauft AniMoon Publishing die erste Staffel von »"
-        },
-        {
-          "month": "2026-09",
-          "context": "Sonderpreis AniMoon Publishing hat ein neues Monatsangebot gestartet: Im September 2026 gibt es die erste Staffel von »DAN DA DAN« zum Sonde"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Erste »A Wild Last Boss Appeared!«-Staffel erscheint auf Blu-ray",
       "articleUrl": "https://www.anime2you.de/news/1044401/a-wild-last-boss-appeared-staffel-1-blu-ray-release/",
       "publishedAt": "2026-09-01",
@@ -11245,27 +11203,6 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Erste »DAN DA DAN«-Staffel erscheint als Blu-ray-Komplettbox",
-      "articleUrl": "https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/",
-      "publishedAt": "2026-08-09",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-10-30",
-          "context": "x der ersten »DAN DA DAN«-Staffel erscheint nach aktueller Planung am 30. Oktober 2026 als DVD und Blu-ray. Diese enthält alle drei Volumes"
-        },
-        {
-          "month": "2026-10",
-          "context": "ttbox in den Handel. Ein erstes Produktbild findet ihr unten. Release im Oktober 2026 Die Komplettbox der ersten »DAN DA DAN«-Staffel ersche"
-        }
-      ],
-      "dub": "unklar",
       "alreadyCurated": false
     },
     {

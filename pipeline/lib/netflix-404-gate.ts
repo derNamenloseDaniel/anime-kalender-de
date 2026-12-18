@@ -2,6 +2,7 @@ import type { LinkBefund } from './link-befund.ts'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ROOT } from './util.ts'
+import type { JwDateiAngebot, JwDateiEintrag } from './jw-eintrag.ts'
 
 /**
  * Ein Netflix-404 aus der Linkprüfung entfernt einen Weg nur, wenn es echt ist. Die CI bekommt von Netflix zeitweise
@@ -20,13 +21,8 @@ export const LAUF_MINDESTMENGE = 20
 
 export const netflixId = (url: string): string | undefined => /^https?:\/\/(?:www\.)?netflix\.com\/(?:[a-z-]+\/)?(?:title|watch)\/(\d+)/i.exec(url)?.[1]
 
-interface JwAngebot {
-  anbieter?: string
-  art?: string
-  url?: string
-}
-export interface JwEintrag {
-  geprueftAm?: string
+type JwAngebot = Partial<Pick<JwDateiAngebot, 'anbieter' | 'art' | 'url'>>
+export type JwEintrag = Partial<Pick<JwDateiEintrag, 'geprueftAm'>> & {
   angebote?: JwAngebot[]
   staffeln?: { angebote?: JwAngebot[] }[]
 }

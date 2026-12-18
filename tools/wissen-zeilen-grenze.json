@@ -1,6 +1,7 @@
 {
-  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 09.12.2026.",
+  "_hinweis": "Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 09.12.2026; kurzform (Belege name.ext:zeile ohne Ordner) Grundstand 17.12.2026.",
   "tot": 0,
   "verrutscht": 0,
-  "zitat": 2
+  "zitat": 2,
+  "kurzform": 20
 }

@@ -431,8 +431,8 @@
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "> 1 && !b.franchises[String(t.franchiseId)]",
-        "ersetze": "> 1 && b.franchises[String(t.franchiseId)]",
+        "suche": "> 1 && !b.franchises[t.franchiseId]",
+        "ersetze": "> 1 && b.franchises[t.franchiseId]",
         "zeile": 91
       }
     ],
@@ -445,7 +445,7 @@
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": " && !b.franchises[String(t.franchiseId)]) treffer",
+        "suche": " && !b.franchises[t.franchiseId]) treffer",
         "ersetze": ") treffer",
         "zeile": 91
       }

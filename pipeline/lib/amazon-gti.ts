@@ -18,12 +18,10 @@
  *    gar nicht nennen. Sonst zeigte ein „DE ✓" auf eine Ausgabe, die JustWatch nur
  *    mit anderem Ton kennt.
  */
-export interface JwAngebot {
-  anbieter: string
-  art?: string
-  audio?: string[]
-  url?: string
-}
+
+import type { JwDateiAngebot, JwDateiTeil } from './jw-eintrag.ts'
+
+export type JwAngebot = JwDateiTeil<JwDateiAngebot, 'anbieter', 'art' | 'audio' | 'url'>
 
 export interface GtiWahl {
   gti: string

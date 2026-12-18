@@ -53,7 +53,7 @@ Zerlegung **vor** Phase 09 würde vier gleichnamige Titel um dieselben Belege ko
   Der Bereich 6–10 Mio. ist frei, aber Prüfungen führen dort Testkennungen (9.000.0xx): 7 Mio. kollidiert nicht (`eigene-titel.ts`, Kommentar). Eigene Konstante und
   Prädikat `istStaffelTitel(id)` in `shared/` (ohne Node/DOM), damit `ohneEigene`-artige Filter („Erstmals mit deutscher Synchro“) sie ausnehmen können.
 - Öffentliche `ak` aus `tools/kennungen-erzeugen.mjs` (liest `titles.json`; neue Zeilen `[ak, id, 0]`, nächste frei 26460 ff.). `al` bleibt **158871**
-  (Quellenverweis auf AniList; `ausgabe-kennung.ts` setzt `al: id`, dort ist ein eigenes Feld (Entwurf) nötig, sonst zeigt der AniList-Link ins Leere).
+  (Quellenverweis auf AniList; `ausgabe-kennung.ts` setzt `al: id`, dort ist ein neues Feld nötig, sonst zeigt der AniList-Link ins Leere).
 - **Die alte `ak` 14839:** Entscheidung nötig (Abschnitt „Adressen und Abos“); Empfehlung: Umleitung auf die laufende Staffel.
 
 **Was die Phase aus dem Sammeltitel macht** (neue Datei `pipeline/bau/staffel-titel.ts`, eine Funktion je Schritt, Daten als Parameter):
@@ -122,7 +122,7 @@ etwas ändern (Kopf der Prüfliste: Dateien außerhalb der oben genannten Liste 
    keine neue Behauptung — aber jede Rundung wäre eine erfundene Ton-Aussage. Muss mit einem Wächter laufen (Summe der Staffelbereiche = Bereich der Serie).
 2. **Releases über Staffelgrenzen.** Das TV-Release 1–58 hat eine **angenommene** Folgenzahl (`episodeCountAssumed`); die Teilung bei Folge 45/46 darf kein
    Ende erfinden. Beide Teile tragen die Kennzeichnung weiter, die zweite offen.
-3. **`al`-Feld und Quellenverweise.** Ohne dieses Feld führen Quellenübersicht, Datenfehler-Meldung und Erweiterung auf eine nicht existierende AniList-Seite
+3. **`al`-Feld und Quellenverweise.** Ohne es führen Quellenübersicht, Datenfehler-Meldung und Erweiterung auf eine nicht existierende AniList-Seite
    (`al` = interne Kennung ≥ 7 Mio.). Die Prüfungen mit Fake-Daten sehen das nicht; ein Test an echten Titeln nötig (`check-panel-eigenes-werk.ts` deckt „alle 55
    Kennungen der Handlisten“ ab, nicht diese).
 4. **Verlorene Doppelmeldung.** Der Worker und `news.json` nennen 158871 (`news.json`: Meldungen mit der Kennung). Meldungen sind „Aussage zu ihrem Tag, nie

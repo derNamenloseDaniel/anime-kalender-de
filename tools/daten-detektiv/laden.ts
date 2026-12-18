@@ -7,10 +7,14 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse as yaml } from 'yaml'
-import type { NewsEintrag, Release, ReleaseEvent, Title } from '../../shared/types.ts'
+import type { DataMeta, Franchises, NewsEintrag, Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ladeGewerteteBefunde } from '../../pipeline/lib/netflix-404-gate.ts'
 import type { BelegSonder } from '../../pipeline/lib/bereich-folgenzahl.ts'
+import type { AnisearchFolgen } from '../../pipeline/lib/anisearch-folgen-liste.ts'
+import type { CrSerie } from '../../pipeline/lib/crunchyroll-dub.ts'
+import type { TmdbPlakate } from '../../pipeline/lib/cover-quelle.ts'
+import type { LinkBefund } from '../../pipeline/lib/link-befund.ts'
 
 export const WURZEL = process.env.AK_ROOT ?? resolve(fileURLToPath(new URL('../../', import.meta.url)))
 
@@ -20,13 +24,8 @@ function lies<T>(pfad: string, leer: T): T {
   return JSON.parse(readFileSync(voll, 'utf8')) as T
 }
 
-export interface Linkstatus { status: number | string; geprueftAm: string }
 export interface JustwatchAngebot { anbieter: string; art: string; audio: string[]; untertitel: string[]; url: string }
 export interface MotnTonspur { titleId: number; platform: string; deutsch: boolean; von: number; bis: number; stand: string }
-export interface CrSerie {
-  url: string; seriesId: string; deutschImAngebot?: boolean; fehler?: string
-  staffeln?: Array<{ name: string; staffelId: string; folgen: number; deutsch: number; deutscheFassung: boolean }>
-}
 
 export interface Bestand {
   heute: string
@@ -35,21 +34,21 @@ export interface Bestand {
   cartoons: Title[]
   releases: Release[]
   events: ReleaseEvent[]
-  franchises: Record<string, Array<{ id: number; name: string }>>
+  franchises: Franchises
   /** Echter Typ aus `shared/news-typen.ts`: ein falscher Feldname (`titleId` statt `titelId`) ist ein tsc-Fehler (N-476). */
   news: NewsEintrag[]
-  meta: { titleCount: number; releaseCount: number; eventCount: number; generatedAt: string }
+  meta: DataMeta
   synopsen: Set<number>
   // Zweitquellen
-  linkCheck: Record<string, Linkstatus>
+  linkCheck: Record<string, LinkBefund>
   /** `linkCheck` so, wie der Bau es liest: Netflix-404 ohne Rückhalt (Massen-404-Lauf, `rausch`, JustWatch führt die Adresse) stehen als `unklar` (`pipeline/lib/netflix-404-gate.ts`). */
-  linkGewertet: Record<string, Linkstatus>
+  linkGewertet: Record<string, LinkBefund>
   anisearchDubs: Record<string, string>
   anisearchDubIds: Record<string, string>
   /** Folgenlisten je aniSearch-Kennung (`data/anisearch-folgen.json`). */
-  anisearchFolgen: Record<string, { folgen: Array<{ nr: number; datum?: string }> }>
+  anisearchFolgen: AnisearchFolgen
   anisearchCover: Record<string, { cover: string }>
-  tmdbPoster: Record<string, { p: string }>
+  tmdbPoster: TmdbPlakate
   justwatch: Record<string, { angebote?: JustwatchAngebot[] }>
   motnTonspur: MotnTonspur[]
   crDub: CrSerie[]
@@ -141,10 +140,10 @@ export function ladeBestand(heute = todayIso()): Bestand {
     events: lies('public/data/events.json', []),
     franchises: lies('public/data/franchises.json', {}),
     news: lies('public/data/news.json', []),
-    meta: lies('public/data/meta.json', { titleCount: 0, releaseCount: 0, eventCount: 0, generatedAt: '' }),
+    meta: lies<DataMeta>('public/data/meta.json', { titleCount: 0, releaseCount: 0, eventCount: 0, generatedAt: '', genres: [], keywords: [], platforms: [], providers: [], years: [], attribution: [] }),
     synopsen: synopsenIds(),
     linkCheck: lies('data/link-check.json', {}),
-    linkGewertet: ladeGewerteteBefunde(heute).befunde as Record<string, Linkstatus>,
+    linkGewertet: ladeGewerteteBefunde(heute).befunde,
     anisearchDubs: lies('data/anisearch-dubs.json', {}),
     anisearchDubIds: lies('data/anisearch-dub-ids.json', {}),
     anisearchFolgen: lies('data/anisearch-folgen.json', {}),

@@ -95,10 +95,10 @@
   {"name":"anilist.ts:457 500 zählt als Ausfall","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/anilist.ts","zeile":457,"suche":"|503|","ersetze":"|500|503|"}]},
   {"name":"anilist-cover-masse.ts:29 Vorsatz fehlt","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/anilist-cover-masse.ts","zeile":29,"suche":"`anilist:${datei}`","ersetze":"`${datei}`"}]},
   {"name":"anilist-cover-masse.ts:29 falscher Vorsatz","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/anilist-cover-masse.ts","zeile":29,"suche":"`anilist:${datei}`","ersetze":"`anilist/${datei}`"}]},
-  {"name":"amazon-gti.ts:36 gti nur als erster Parameter","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":36,"suche":"[?&]gti=","ersetze":"[?]gti="}]},
-  {"name":"amazon-gti.ts:36 gti auch ohne Parametertrenner","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":36,"suche":"[?&]gti=","ersetze":"gti="}]},
-  {"name":"amazon-gti.ts:36 Vorsatz amzn1.dv.gti. entfällt","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":36,"suche":"amzn1\\.dv\\.gti\\.[0-9a-f-]","ersetze":"amzn1\\.dv\\.[0-9a-f-]"}]},
-  {"name":"amazon-gti.ts:36 Länge 35","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":36,"suche":"{36}","ersetze":"{35}"}]},
-  {"name":"amazon-gti.ts:36 Großbuchstaben erlaubt","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":36,"suche":"[0-9a-f-]","ersetze":"[0-9a-fA-F-]"}]},
-  {"name":"amazon-gti.ts:39 ganzer Treffer statt Gruppe","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":39,"suche":"?.[1]","ersetze":"?.[0]"}]}
+  {"name":"amazon-gti.ts:36 gti nur als erster Parameter","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":34,"suche":"[?&]gti=","ersetze":"[?]gti="}]},
+  {"name":"amazon-gti.ts:36 gti auch ohne Parametertrenner","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":34,"suche":"[?&]gti=","ersetze":"gti="}]},
+  {"name":"amazon-gti.ts:36 Vorsatz amzn1.dv.gti. entfällt","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":34,"suche":"amzn1\\.dv\\.gti\\.[0-9a-f-]","ersetze":"amzn1\\.dv\\.[0-9a-f-]"}]},
+  {"name":"amazon-gti.ts:36 Länge 35","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":34,"suche":"{36}","ersetze":"{35}"}]},
+  {"name":"amazon-gti.ts:36 Großbuchstaben erlaubt","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":34,"suche":"[0-9a-f-]","ersetze":"[0-9a-fA-F-]"}]},
+  {"name":"amazon-gti.ts:39 ganzer Treffer statt Gruppe","tests":["npx tsx pipeline/check-lib-direkt-q.ts"],"aenderungen":[{"datei":"pipeline/lib/amazon-gti.ts","zeile":37,"suche":"?.[1]","ersetze":"?.[0]"}]}
 ]

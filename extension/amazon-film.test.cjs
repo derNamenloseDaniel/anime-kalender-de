@@ -16,6 +16,7 @@
  * nichts zu parsen, der Block ist gültiges JSON in einem `<script>`-Element.
  */
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const { resolve } = require('node:path')
 const vm = require('node:vm')
 
@@ -87,7 +88,7 @@ sandkasten.window.document = sandkasten.document
   der Quelldatei geschnitten und im Sandkasten ausgewertet. Ändert sich die
   Funktion, ändert sich die Prüfung mit.
 */
-const quelle = readFileSync(resolve(__dirname, 'amazon-leser.js'), 'utf8')
+const quelle = amazonQuelltext('amazon-leser.js')
 
 function schneide(name) {
   const start = quelle.indexOf(`function ${name}(`)

@@ -22,6 +22,7 @@
 import { PLATFORMS, type PlatformId, type StreamLink, type Title } from '../../shared/types.ts'
 import { slugify } from './util.ts'
 import type { CartoonStaffel } from '../../shared/cartoon-staffeln-typ.ts'
+import type { JwDateiAngebot } from './jw-eintrag.ts'
 
 export interface CartoonEintrag {
   id: number
@@ -149,12 +150,7 @@ export function alsTitel(e: CartoonEintrag): Title {
   }
 }
 
-export interface JwAngebotTon {
-  anbieter?: string
-  art?: string
-  audio?: string[]
-  untertitel?: string[]
-}
+export type JwAngebotTon = Partial<Pick<JwDateiAngebot, 'anbieter' | 'art' | 'audio' | 'untertitel'>>
 
 /**
  * Anbieter, bei denen JustWatch für die Serie einen Flatrate-Weg mit deutscher Tonspur führt.

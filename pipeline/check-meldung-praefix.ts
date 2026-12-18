@@ -74,13 +74,11 @@ pruefe('Gegenfall Preisangebot: das Datum ist das Ende der Aktion → kein Termi
 const SAO = [titel(11757, 'Sword Art Online', 11757, 2012)]
 const saoAktion = lauf(meldung('Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP', '2026-12-13', { publishedAt: '2026-12-13' }), SAO)
 pruefe('Preisaktion mit vollem Titelnamen: das Datum ist das Ende der Aktion → kein Release', saoAktion.neu.length === 0, saoAktion.neu)
-const saoSonder = lauf(meldung('AniMoon-Angebot: »Sword Art Online« zum Sonderpreis', '2026-11-30'), SAO)
-pruefe('Preisangebot („zum Sonderpreis“) mit vollem Titelnamen → kein Release', saoSonder.neu.length === 0, saoSonder.neu)
 const saoBox = lauf(meldung('»Sword Art Online« erscheint als Blu-ray-Komplettbox', '2027-03-25'), SAO)
 pruefe('Gegenfall: dieselbe Reihe mit echter Ankündigung bleibt ein Release am 25.03.2027', saoBox.neu.length === 1 && saoBox.neu[0]!.schedule.firstEpisodeDate === '2027-03-25', saoBox.neu)
 
-pruefe('istPreisaktion: Aktionswörter der Überschrift (Rabattaktion, Sonderpreis, Türchen, Sale) werden erkannt',
-  ['Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP', 'AniMoon-Angebot: »Toradora!« zum Sonderpreis', 'Türchen 13: »Sword Art Online«', 'Winter-Sale bei Anime Planet'].every(istPreisaktion))
+pruefe('istPreisaktion: Aktionswörter der Überschrift (Nur heute, Rabattaktion, Türchen, Sale) werden erkannt',
+  ['Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP', 'Türchen 13: »Sword Art Online«', 'Winter-Sale bei Anime Planet', 'Amazon vergrößert Anime-Rabattaktion'].every(istPreisaktion))
 pruefe('istPreisaktion: Ankündigungen bleiben Ankündigungen (Komplettbox, Neuzugänge, Angebot ohne Aktionswort)',
   !['»Sword Art Online« erscheint als Blu-ray-Komplettbox', 'Netflix: Alle Anime-Neuzugänge im Dezember 2026', 'Neu im Angebot von Netflix: »Sword Art Online«'].some(istPreisaktion))
 

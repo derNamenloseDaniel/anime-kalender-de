@@ -2,7 +2,6 @@ import type { Title } from '../../shared/types.ts'
 import { nachJahrUndId } from '../../shared/titles.ts'
 import type { Vorschlag } from './meldungen.ts'
 import { sammelName, namensWoerter } from './sammel-titel.ts'
-import { AKTION_WORT } from './anime2you-aktion.ts'
 
 /**
  * **Kurzname in »…« als Namensanfang eines Bestandstitels** (18.11.2026): „Hell Mode“ (Blu-ray 25.02.2027) ist nur der Anfang von „Hell Mode: The Hardcore
@@ -55,10 +54,12 @@ export function praefixTitel(v: Pick<Vorschlag, 'articleTitle' | 'category'>, an
 }
 
 /**
- * Eine Überschrift, die eine Preisaktion meldet („Nur heute: Große »Sword Art Online«-Rabattaktion“, „AniMoon-Angebot … zum Sonderpreis“): Das Datum
- * ist das Ende der Aktion, kein Erscheinungstermin; auch bei vollem Titelnamen wird daraus kein Release (18.12.2026, Artikel 1084481). Engere Wortliste
- * als `ANGEBOT` (nur die Aktionswörter der Extraktion, `AKTION_WORT`), weil sie auch für volle Namen gilt.
+ * Eine Überschrift, die eine **Tagesaktion** eines Shops meldet („Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP“, Türchen, Sale):
+ * Das Datum ist das Ende der Aktion, kein Erscheinungstermin; auch bei vollem Titelnamen wird daraus kein Release (18.12.2026, Artikel 1084481).
+ * Bewusst eng: „AniMoon-Angebot … zum Sonderpreis“ (Monatsangebote) bleibt außen, weil dort der Titel sonst ganz aus dem Bestand fiele (Toradora).
  */
+const TAGESAKTION = /\bnur heute\b|rabattaktion|preisaktion|\bsale\b|collections\/sales|adventskalender|türchen|black friday|cyber monday/i
+
 export function istPreisaktion(ueberschrift: string): boolean {
-  return AKTION_WORT.test(ueberschrift)
+  return TAGESAKTION.test(ueberschrift)
 }

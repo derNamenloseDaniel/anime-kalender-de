@@ -139,7 +139,7 @@ const diffOhne = 'diff --git a/b b/b\n@@ -1 +1 @@\n-x\n+y\n'
 const diffMitName = 'diff --git a/a b/a\n@@ -1 +1 @@\n-alt\n+neu fooBar\n'
 const gitAttrappe = (flach, vorhanden, beruehrt, diffGeht = false) => (_w, args) => {
   aufrufe.push(args.join(' '))
-  if (args[0] === 'diff-tree') return diffGeht ? { status: 0, stdout: beruehrt ? diffMitName : diffOhne } : { status: vorhanden ? null : 128, stdout: '' }
+  if (args[0] === 'diff-tree') return diffGeht ? { status: 0, stdout: beruehrt ? diffMitName : diffOhne } : { status: vorhanden ? null : 128, stdout: '', stderr: vorhanden ? '' : "fatal: ambiguous argument 'a1b2c3d^{commit}': unknown revision or path not in the working tree.\n" }
   if (args[0] === 'cat-file') return { status: vorhanden ? 0 : 1, stdout: '' }
   if (args[0] === 'rev-parse') return { status: 0, stdout: `${flach}\n` }
   return { status: 0, stdout: beruehrt ? 'abc\n' : '' }
@@ -158,6 +158,28 @@ aufrufe.length = 0
 const einDiff = gitPruefer('.', gitAttrappe(false, true, true, true))
 for (const name of ['fooBar', 'barBaz', 'quxQux']) einDiff('a1b2c3d', name)
 assert.equal(aufrufe.length, 1, 'ein Prozess je Commit, nicht je Name')
+aufrufe.length = 0
+// Flacher Klon, Commit fehlt: ein diff-tree und ein rev-parse für alle Namen, kein cat-file (der Prozessweg darf dort nicht doppelt laufen).
+const fehlt = gitPruefer('.', gitAttrappe(true, false, true))
+for (const name of ['fooBar', 'barBaz', 'quxQux']) assert.equal(fehlt('a1b2c3d', name), 'unbekannt')
+assert.deepEqual(aufrufe.map((a) => a.split(' ')[0]), ['diff-tree', 'rev-parse'], `fehlender Commit: ein diff-tree, ein rev-parse, kein cat-file: ${aufrufe}`)
+aufrufe.length = 0
+// Diff nicht lesbar, Commit da (zu groß): cat-file einmal je Commit, dann log -S je Name.
+const zuGross = gitPruefer('.', gitAttrappe(false, true, true))
+for (const name of ['fooBar', 'barBaz']) assert.equal(zuGross('a1b2c3d', name), 'ok')
+assert.deepEqual(aufrufe.map((a) => a.split(' ')[0]), ['diff-tree', 'cat-file', 'log', 'log'], `ein cat-file je Commit, nicht je Name: ${aufrufe}`)
+aufrufe.length = 0
+// Diff ohne Fehlertext „unknown revision“ (anderer Fehlschlag), cat-file sagt „fehlt“: der alte Weg entscheidet (kein Kurzschluss, kein log).
+const anderer = (flach) => (_w, args) => {
+  aufrufe.push(args.join(' '))
+  if (args[0] === 'diff-tree') return { status: null, stdout: '' }
+  if (args[0] === 'cat-file') return { status: 1, stdout: '' }
+  if (args[0] === 'rev-parse') return { status: 0, stdout: `${flach}\n` }
+  return { status: 0, stdout: 'abc\n' }
+}
+assert.equal(gitPruefer('.', anderer(true))('a1b2c3d', 'fooBar'), 'unbekannt', 'cat-file: fehlt, flacher Klon')
+assert.equal(gitPruefer('.', anderer(false))('a1b2c3d', 'fooBar'), 'nein', 'cat-file: fehlt, voller Klon: erfunden')
+assert.ok(!aufrufe.some((a) => a.startsWith('log ')), `fehlender Commit: kein log: ${aufrufe}`)
 aufrufe.length = 0
 const gemerkt = gitPruefer('.', gitAttrappe(false, true, true))
 gemerkt('a1b2c3d', 'fooBar')

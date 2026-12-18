@@ -183,12 +183,20 @@ export function gitPruefer(wurzel, lauf = git) {
   const gemerkt = new Map()
   const diffs = new Map()
   let flach = null
+  const da = new Map()
   const diffVon = (sha) => {
     if (!diffs.has(sha)) {
       const r = lauf(wurzel, ['diff-tree', '-r', '-p', '-a', '-U0', '--no-renames', '--root', '--no-commit-id', `${sha}^{commit}`])
       diffs.set(sha, r.status === 0 && typeof r.stdout === 'string' ? aenderungenVon(r.stdout) : null)
+      // Der Commit fehlt (flacher Klon): schon `diff-tree` sagt es („unknown revision“), der `cat-file` danach wäre ein zweiter Prozess für nichts.
+      if (r.status === 128 && /unknown revision/.test(r.stderr ?? '')) da.set(sha, false)
     }
     return diffs.get(sha)
+  }
+  /** Alter Weg, einmal je Commit (nicht je Name): ein fehlender Commit (flacher Klon) kostet höchstens einen `cat-file`. */
+  const gibtEs = (sha) => {
+    if (!da.has(sha)) da.set(sha, lauf(wurzel, ['cat-file', '-e', `${sha}^{commit}`]).status === 0)
+    return da.get(sha)
   }
   return (sha, name) => {
     const schluessel = `${sha}\0${name}`
@@ -196,7 +204,7 @@ export function gitPruefer(wurzel, lauf = git) {
     let u
     const dateien = diffVon(sha)
     if (dateien) u = beruehrtName(dateien, name) ? 'ok' : 'nein'
-    else if (lauf(wurzel, ['cat-file', '-e', `${sha}^{commit}`]).status !== 0) {
+    else if (!gibtEs(sha)) {
       flach ??= lauf(wurzel, ['rev-parse', '--is-shallow-repository']).stdout.trim() === 'true'
       u = flach ? 'unbekannt' : 'nein'
     } else {

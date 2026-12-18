@@ -32,7 +32,7 @@ const q = (url: string, sagt?: string) => ({ url, name: 'x', gesehenAm: '2026-10
 
 try {
   const { quellenPflegen } = await import('./bau/nebendateien.ts')
-  const { aktuelleMitAbweichung } = await import('./lib/quelle-ueberholt.ts')
+  const { aktuelleMitAbweichung, sagtFolgtAusgabe } = await import('./lib/quelle-ueberholt.ts')
   const release = (slug: string, platform: string, schedule: object, sources: string[]) => ({ slug, titleId: 900010, platform, schedule, sources })
   const historie = {
     disc: [q(SHOP), q(A2Y, '2026-12-04')],
@@ -82,6 +82,9 @@ try {
   pruefe('Disc: frische Aussage derselben Adresse ersetzt das erste `sagt`', sagtVon('meldung', MELDUNG) === '2027-02-19', stand(rs, 'meldung', MELDUNG))
   pruefe('Gegenprobe: außerhalb von Disc bleibt das erste `sagt` (Seite, Meldung)', sagtVon('seiteCr', SEITE) === '2026-11-13' && sagtVon('meldungCr', MELDUNG) === '2027-01-22', [sagtVon('seiteCr', SEITE), sagtVon('meldungCr', MELDUNG)])
   pruefe('Gegenprobe: Disc-Quelle ohne eigene Aussage bekommt keine aus der Messung', sagtVon('seiteOhne', SEITE) === undefined, stand(rs, 'seiteOhne', SEITE))
+  const direkt = (platform: string, quelle: object) => (sagtFolgtAusgabe({ platform } as never, [quelle as never])[0] as { sagt?: string }).sagt
+  const mitAusgabe = { ...q(SEITE, '2026-11-13'), ausgabeAm: '2026-12-18' }
+  pruefe('sagtFolgtAusgabe direkt: Disc folgt, tv und überholte Quelle nicht', direkt('disc', mitAusgabe) === '2026-12-18' && direkt('tv', mitAusgabe) === '2026-11-13' && direkt('disc', { ...mitAusgabe, stand: 'ueberholt' }) === '2026-11-13', 0)
   const offen = rs.flatMap((r) => aktuelleMitAbweichung(r as never, (r as { quellen?: never[] }).quellen ?? []).map((x) => `${r.slug}:${x.url}`))
   pruefe('übrig bleiben nur die echten Abweichungen', offen.join() === `allein:${NEWS},zwei:${NEWS},zwei:${NEWS2},seiteCr:${SEITE},meldungCr:${MELDUNG}`, offen)
 
@@ -98,4 +101,4 @@ if (fehler.length) {
   console.error(`check-quelle-ueberholt: ${fehler.join('; ')}`)
   process.exit(1)
 }
-console.log('check-quelle-ueberholt: Disc-Shop, Folge 1, Gegenproben (allein, zwei, tv, gleich), zweiter Lauf: Disc-`sagt` folgt Seite und frischer Aussage (nicht außerhalb Disc): alle 18 Fälle ok')
+console.log('check-quelle-ueberholt: Disc-Shop, Folge 1, Gegenproben (allein, zwei, tv, gleich), zweiter Lauf: Disc-`sagt` folgt Seite und frischer Aussage (nicht außerhalb Disc): alle 19 Fälle ok')

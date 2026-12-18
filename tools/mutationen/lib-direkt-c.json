@@ -2214,7 +2214,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t.titleDe ?? t.titleEn",
     "ersetze": "t.titleEn ?? t.titleDe",
-    "zeile": 36
+    "zeile": 37
    }
   ]
  },
@@ -2228,7 +2228,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t.titleDe ?? t.titleEn",
     "ersetze": "t.titleDe || t.titleEn",
-    "zeile": 36
+    "zeile": 37
    }
   ]
  },
@@ -2242,7 +2242,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t.titleEn ?? t.titleRomaji",
     "ersetze": "t.titleRomaji ?? t.titleEn",
-    "zeile": 36
+    "zeile": 37
    }
   ]
  },
@@ -2256,7 +2256,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "?? t.slug",
     "ersetze": "?? ''",
-    "zeile": 36
+    "zeile": 37
    }
   ]
  },
@@ -2270,7 +2270,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "synchroBelegt(t!)",
-    "zeile": 57
+    "zeile": 58
    }
   ]
  },
@@ -2284,7 +2284,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "!(t && synchroBelegt(t))",
-    "zeile": 57
+    "zeile": 58
    }
   ]
  },
@@ -2298,7 +2298,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "true",
-    "zeile": 57
+    "zeile": 58
    }
   ]
  },
@@ -2312,7 +2312,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "synchroBelegt(t!)",
-    "zeile": 62
+    "zeile": 63
    }
   ]
  },
@@ -2326,7 +2326,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "!(t && synchroBelegt(t))",
-    "zeile": 62
+    "zeile": 63
    }
   ]
  },
@@ -2340,7 +2340,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "true",
-    "zeile": 62
+    "zeile": 63
    }
   ]
  },
@@ -2354,7 +2354,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "inLanguage: 'de'",
     "ersetze": "inLanguage: 'en'",
-    "zeile": 62
+    "zeile": 63
    }
   ]
  },
@@ -2368,7 +2368,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "andere.length ?",
     "ersetze": "true ?",
-    "zeile": 89
+    "zeile": 90
    }
   ]
  },
@@ -2382,7 +2382,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "andere.map(esc)",
     "ersetze": "andere",
-    "zeile": 89
+    "zeile": 90
    }
   ]
  },
@@ -2396,7 +2396,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "join(' · ')",
     "ersetze": "join(', ')",
-    "zeile": 89
+    "zeile": 90
    }
   ]
  },
@@ -2410,7 +2410,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "Auch bekannt als: ",
     "ersetze": "Auch bekannt: ",
-    "zeile": 89
+    "zeile": 90
    }
   ]
  },
@@ -2424,7 +2424,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "synopsis ?",
     "ersetze": "true ?",
-    "zeile": 126
+    "zeile": 127
    }
   ]
  },
@@ -2438,7 +2438,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "esc(synopsis.text)",
     "ersetze": "synopsis.text",
-    "zeile": 126
+    "zeile": 127
    }
   ]
  },
@@ -2452,7 +2452,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "${synopsis.quelle}",
     "ersetze": "${esc(synopsis.quelle)}",
-    "zeile": 126
+    "zeile": 127
    }
   ]
  },
@@ -2466,7 +2466,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "${synopsis.quelle}",
     "ersetze": "",
-    "zeile": 126
+    "zeile": 127
    }
   ]
  }

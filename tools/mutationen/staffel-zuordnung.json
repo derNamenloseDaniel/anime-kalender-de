@@ -6,7 +6,7 @@
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
         "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -22,7 +22,7 @@
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "readJson(ANBIETER_STAFFELN_DATEI, {})",
         "ersetze": "readJson({}, ANBIETER_STAFFELN_DATEI)",
-        "zeile": 117
+        "zeile": 119
       }
     ],
     "tests": [
@@ -32,13 +32,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 Zahl 2 → 0",
+    "name": "pipeline/lib/maengel-regeln.ts:233 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 227
+        "zeile": 233
       }
     ],
     "tests": [
@@ -48,13 +48,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-regeln.ts:233 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k) ? 'laeuft' : undefined",
         "ersetze": "laeuftNoch(t, k) ? undefined : 'laeuft'",
-        "zeile": 227
+        "zeile": 233
       }
     ],
     "tests": [
@@ -64,13 +64,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 Argumente getauscht laeuftNoch",
+    "name": "pipeline/lib/maengel-regeln.ts:233 Argumente getauscht laeuftNoch",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k)",
         "ersetze": "laeuftNoch(k, t)",
-        "zeile": 227
+        "zeile": 233
       }
     ],
     "tests": [

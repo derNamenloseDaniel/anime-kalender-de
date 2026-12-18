@@ -195,7 +195,7 @@ auto-101291-adn 7cde5193b8
 auto-101347-tv-prosieben-fun be753618b3
 auto-103631-primevideo 5f1981d234
 auto-10490-primevideo cf5d1634da
-auto-108553-joyn 481a8653db
+auto-108553-joyn 34888db4fc
 auto-109-disc 23f228b197
 auto-110547-disc 76670cb4ee
 auto-112153-tv-toggo-plus da89aedc01
@@ -293,7 +293,7 @@ auto-21175-tv-prosieben-maxx 9cfc3e0188
 auto-21220-tv-prosieben-maxx cfea242913
 auto-213052-crunchyroll 753885c12a
 auto-213752-crunchyroll 048be85deb
-auto-213805-netflix c6d5c5d4d5
+auto-213805-netflix 32f9b0a3df
 auto-216624-crunchyroll 172b6f115d
 auto-21685-adn ea2fb6070f
 auto-2225-rtlplus e8a6ec61c0
@@ -305,7 +305,7 @@ auto-269-disneyplus baa1c7cc25
 auto-27-primevideo 1f3cbaa6a9
 auto-2836-rtlplus 807258962a
 auto-30-disc 2802ec307a
-auto-3231-primevideo 4428b173e0
+auto-3231-primevideo 9e4b08106b
 auto-33-disc 96155f1e9e
 auto-338-disc 6fb48e183f
 auto-384-disc 7a8ef8096e
@@ -317,7 +317,7 @@ auto-5000002-joyn 906cf9433d
 auto-5000002-primevideo 0a2b7a3b47
 auto-5000003-primevideo 84ee06be96
 auto-5027-tv-disney-channel ddb377a21e
-auto-527-disc 238f4b7d5e
+auto-527-disc e7871bff29
 auto-544-disc 3867784ac6
 auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa
@@ -337,7 +337,7 @@ auto-a2y-100181-tv-prosieben-maxx dec1153e39
 auto-a2y-10019527-disc-2027-03-05 62fd7c0839
 auto-a2y-100723-tv-prosieben-maxx a76491f00e
 auto-a2y-101759-disc-2026-12-04 9d2adb6c7c
-auto-a2y-108553-tv-prosieben-maxx d3f4f473b0
+auto-a2y-108553-tv-prosieben-maxx 609c9d972b
 auto-a2y-110547-disc-2027-01-29 697cdd2db1
 auto-a2y-119978-tv-prosieben-maxx b811cb6110
 auto-a2y-124080-disc-2027-02-05 71b51d6399
@@ -364,7 +364,7 @@ auto-a2y-21500-tv-prosieben-maxx 6b42fbb2da
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
-auto-a2y-3231-aniverse b1c58eef8f
+auto-a2y-3231-aniverse e32f1f80f7
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-759-tv-zdfneo 1d77613a7d
 auto-a2y-8373-primevideo 017b7a0ff1
@@ -405,7 +405,7 @@ blue-exorcist-blue-night-saga-vol1 ae4da04332
 blue-exorcist-blue-night-saga-vol2 a2360752cc
 blue-exorcist-shimane-illuminati-saga-crunchyroll-de-2024-02-03 820c6be050
 blue-exorcist-the-blue-night-saga-crunchyroll-de-2025-01-26 9e23fd232e
-bocchi-the-rock-vol1 ec5534d18c
+bocchi-the-rock-vol1 2bfeb23f6a
 bocchi-the-rock-vol2 4ac221feb8
 bocchi-the-rock-vol3 a87b32837f
 bofuri-i-don-t-want-to-get-hurt-so-i-ll-max-out-my-defense-crunchyrol-2024-01-17 bb9e093dc5
@@ -445,7 +445,7 @@ cr-G6NVG970Y c6f6ce5db8
 cr-G6QWV3976 ef08301d68
 cr-G6ZJMGEXY 6b6803353d
 cr-G79H23VNQ cd13507530
-cr-GDKHZEP21 6d4b695c73
+cr-GDKHZEP21 e5c2ec3261
 cr-GG5H5XQ7D 6a8d2039cf
 cr-GNVHKN933 f23f80576b
 cr-GRGG9798R f9957f54fa
@@ -503,7 +503,7 @@ der-koenig-der-affen-limited-deluxe-edition-2022-11-25 63a26b28fa
 der-staerkste-held-mit-dem-mal-der-schwaeche-crunchyroll-de-2022-01-08 7ad51e6266
 detective-conan-box9 b9d3124f64
 detektei-layton-katrielles-raetselhafte-faelle-2026-10-22 aab82d3edd
-detektiv-conan-box1-30th-anniversary 2b13258251
+detektiv-conan-box1-30th-anniversary 3ac5d9d43f
 detektiv-conan-film-27-joyn 3065381dcd
 detektiv-conan-film-27-prosieben-maxx d593d6630c
 detektiv-conan-film-28-disc fb09f813cd
@@ -544,9 +544,9 @@ exception-netflix-2022 163249c717
 failure-frame-box cb0afd9c40
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
 fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
-fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe 712c1020ae
-fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe e9bcd7fc89
-fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe e4624868ad
+fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe ed78738f1a
+fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5aafd042d6
+fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe facdf9b230
 flip-flappers-crunchyroll-de-2016-10-06 1fd4d61bd3
 fool-night-netflix d66189167d
 fragtime-crunchyroll-de-2021-06-09 f043ba4c76
@@ -597,7 +597,7 @@ im-standing-on-a-million-lives-s1-box 324e72e573
 im-standing-on-a-million-lives-s2-box b0cf09abdd
 in-the-land-of-leadale-crunchyroll-de-2022-01-05 6081a79fc2
 inazuma-eleven-movie-team-oger 923ce1afcc
-inazuma-eleven-s1-box e229606a60
+inazuma-eleven-s1-box 90448b5dbe
 infinite-dendrogram-vol2 19569c8523
 inuyasha-crunchyroll-de-2026-02-26 c048cad074
 inuyasha-der-film-das-traumschloss-im-inneren-der-spiegel-crunchyroll-2026-02-26 72d2f60dee
@@ -801,7 +801,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx 70ce31be81
+one-piece-whole-cake-island-prosieben-maxx 2a90ff3ad6
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 oshi-no-ko-s3-vol1 d34ec20ab5
@@ -859,13 +859,13 @@ ron-kamonohashi-s2-vol2 5a4ab81dbb
 sacrificial-princess-and-the-king-of-beasts-crunchyroll-de-2023-04-20 131db91855
 saga-of-tanya-the-evil-s2 947efb40a2
 sailor-moon-r-2026-11-06 4e55ca87a7
-sailor-moon-s-2026-11-06 efceaef250
+sailor-moon-s-2026-11-06 8f7662f863
 sailor-moon-s1-steelbook 96daf29f1b
 sailor-moon-sailor-stars-2027-01-15 cccfe9e9eb
 sailor-moon-super-s-2026-12-04 039384ba35
 sakamoto-days-teil-2-vol-3-2026-11-13 ec20138d46
 sakamoto-days-teil-2-vol-4-2026-12-18 2d19b1cc1e
-sakamoto-days-vol1 e49b003094
+sakamoto-days-vol1 d8c16f2b64
 sakamoto-days-vol2 023c91a44b
 sakugan-crunchyroll-de-2021-10-08 577423c971
 schwarzesmarken-crunchyroll-de-2016-01-10 3f4f488a79

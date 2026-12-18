@@ -7,14 +7,11 @@
  * K  angekündigt oder Kino · B1/B2 keine TMDB-Kennung (Einzelwerk / übrige) · C1 JW ohne Treffer · C2 JW ohne Angebot · C3 JW nur Disc/Kauf/Leihe · C4 sonst
  */
 import type { Title } from '../../shared/types.ts'
+import type { JwDateiAngebot, JwDateiEintrag, JwDateiTeil } from './jw-eintrag.ts'
 
 export type TitelFuerKlasse = Pick<Title, 'id' | 'ankuendigung' | 'jpYear' | 'jpEnd' | 'format' | 'episodes'>
 
-export interface JwEintrag {
-  tmdbId?: number
-  ohneTreffer?: boolean
-  angebote?: { art: string; anbieter: string; audio?: string[] }[]
-}
+export type JwEintrag = Partial<Pick<JwDateiEintrag, 'tmdbId' | 'ohneTreffer'>> & { angebote?: JwDateiTeil<JwDateiAngebot, 'art' | 'anbieter', 'audio'>[] }
 
 export interface LueckenQuellen {
   /** `data/justwatch-audio.json`, Schlüssel Titelkennung. */

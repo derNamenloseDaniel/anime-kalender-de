@@ -30,3 +30,32 @@ export function rotKopfzeilen(jobs, zeilenVon, name) {
   const regel = 'Rot zählt nur, was so genannt ist (`--- <datei> (Exit n)`, „tests-alle: … ist rot.“, „check:… N von M Prüfungen rot“); ✖-Zeilen in Dateien mit Exit 0 sind erwartete Negativfälle bestandener Tests.'
   return zeilen.length ? [...zeilen, regel] : [`Rot (Exit≠0): keine Datei und kein Sammelwächter im Kettenlog als rot genannt. ${regel}`]
 }
+
+const EINZEL_DATEI = /^\S+: (\S+) ist rot[.( ]/
+const LISTEN_POSTEN = /^ {2}- (\S+)\s*$/
+
+/**
+ * Nur die Dateinamen der roten Einträge (N-439, Zug-Halt 17.12.2026 nannte drei grüne Tests): aus `--- <datei> (Exit n)`, aus der Schlusszeile
+ * „<wächter>: <datei> ist rot“ und aus der `--alle`-Liste „<wächter>: N von M … rot:“ mit Zeilen „  - <datei>“ direkt darunter (tests-alle druckt dort
+ * keine Exit-Zeilen). Dieselben Formen wie rotEintraege, keine eigene Regel; leer heißt: kein Exit-Block im Log.
+ */
+export function roteDateien(zeilen) {
+  const aus = []
+  let liste = false
+  for (const z of zeilen) {
+    const posten = liste ? LISTEN_POSTEN.exec(z) : null
+    if (posten) {
+      aus.push(posten[1])
+      continue
+    }
+    liste = false
+    const d = DATEI_ROT.exec(z)
+    if (d) aus.push(d[1])
+    else if (SAMMEL_ROT.test(z)) {
+      const einzeln = EINZEL_DATEI.exec(z)
+      if (einzeln) aus.push(einzeln[1])
+      else liste = true
+    }
+  }
+  return [...new Set(aus)]
+}

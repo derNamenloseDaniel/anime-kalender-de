@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReleaseEvent, Title } from '@shared/types.ts'
 import { addDays, startOfWeek } from '@shared/time.ts'
-import { loadAllTitles, loadCartoons, loadOhneSynchro, loadSynonyme, type Dataset } from './data.ts'
+import { loadOhneSynchro, type Dataset } from './data.ts'
+import { kopfBildZuerst, ladeDatenbankCartoons, ladeDatenbankTitel } from './datenbank-nach-kopf.ts'
 import { eventsFuerAnsichtGen, titelFuerAnsichtGen, type FilterState } from './filters.ts'
 import { wertungNurMitVollenDaten } from './filter-wertung.ts'
 import { useSprecherAuswahl } from './sprecher.ts'
@@ -35,14 +36,14 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   const [allTitles, setAllTitles] = useState<Title[]>()
   const [ohneSynchro, setOhneSynchro] = useState<Title[]>()
   const [cartoons, setCartoons] = useState<Title[]>()
+  const kopfZuerst = kopfBildZuerst(route, voll)
   // Die vollständige Titelliste kommt erst mit der Datenbank; der Kalender führt nur die Titel mit Termin.
   useEffect(() => {
     if (!data || allTitles || route.view !== 'datenbank') return
-    /* Die Synonyme kommen mit — erst danach steht die Liste, damit die Suche sie kennt. */
-    Promise.all([loadAllTitles(data), loadSynonyme()])
-      .then(([alle]) => setAllTitles(alle))
+    ladeDatenbankTitel(data, kopfZuerst)
+      .then(setAllTitles)
       .catch(() => setAllTitles(data.titles))
-  }, [data, allTitles, route.view])
+  }, [data, allTitles, route.view, kopfZuerst])
 
   // Die Titel ohne Synchro kommen erst, wenn jemand sie sehen will — und dann genau einmal.
   useEffect(() => {
@@ -54,8 +55,8 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   const brauchtCartoons = route.view === 'datenbank' || (route.title !== undefined && !!voll && !voll.titleById.has(route.title))
   useEffect(() => {
     if (!data || cartoons || !brauchtCartoons) return
-    loadCartoons(data).then(setCartoons)
-  }, [data, cartoons, brauchtCartoons])
+    ladeDatenbankCartoons(data, kopfZuerst).then(setCartoons)
+  }, [data, cartoons, brauchtCartoons, kopfZuerst])
   return { allTitles, ohneSynchro, cartoons }
 }
 

@@ -2,7 +2,7 @@
 /**
  * **Lighthouse mobil (gedrosselt, Standardprofil) gegen den Build oder die Live-Seite** (18.11.2026, Auftrag perf-waechter).
  *
- * Misst die Seiten aus `tools/lighthouse-grenzen.mjs` (`SEITEN`: Name → Hash-Adresse) je `--n`-mal, bildet den Median je Kennzahl
+ * Misst die Seiten aus `tools/lighthouse-grenzen.mjs` (`SEITEN`: Name → Adresse relativ zur Basis, Raute oder Pfad wie `t/21/`) je `--n`-mal, bildet den Median je Kennzahl
  * (LCP, CLS, TBT, Byte-Gewicht als Minimum, vier Kategorien) und vergleicht ihn mit den Grenzen des Profils. Lighthouse kommt per `npx` in fester
  * Fassung (keine Abhängigkeit im Lockfile), Chrome ist Playwrights Chromium (`CHROME_PATH` geht vor).
  *

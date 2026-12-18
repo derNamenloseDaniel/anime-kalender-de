@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { REPO, kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
-const DATEIEN = ['kontext', 'box', 'titel-bindung', 'netflix-uebernahme', 'netflix-erinnern', 'netflix-durchgang-steuerung', 'netflix-zurueckgestellt', 'netflix-staffelzaehlung', 'melder', 'amazon', 'disney', 'pruefstand-zeit']
+const DATEIEN = ['kontext', 'sichtbarer-takt', 'box', 'titel-bindung', 'netflix-uebernahme', 'netflix-erinnern', 'netflix-durchgang-steuerung', 'netflix-zurueckgestellt', 'netflix-staffelzaehlung', 'melder', 'amazon', 'disney', 'pruefstand-zeit']
 
 const rot = (aus) => aus.split('\n').filter((z) => z.startsWith('  ✗ ')).map((z) => z.slice(4).replace(/ — .*$/, ''))
 const haken = (aus) => aus.split('\n').filter((z) => z.startsWith('  ✓ ')).length

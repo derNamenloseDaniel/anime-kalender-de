@@ -231,6 +231,6 @@
 
   globalThis.AK_ADN = { bericht, zustand: S }
   pruefeAdresse()
-  // takt-ok: 1 s, steigt bei unveränderter Adresse sofort aus; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs adn --profil`): pruefeAdresse 0,04 ms/s
-  setInterval(pruefeAdresse, 1000)
+  /* 1 s, steigt bei unveränderter Adresse sofort aus; ruht im verdeckten Tab (ADN kennt keinen Durchgang). */
+  globalThis.akSichtbarerTakt(pruefeAdresse, 1000)
 })()

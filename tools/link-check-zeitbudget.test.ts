@@ -134,13 +134,22 @@ assert.equal(netflixGeprueft(), 20, 'Lauf 2: auch die zweiten 10 Netflix-Adresse
 /* Ein erstes Netflix-404 steht als unklar und bliebe fällig; hier gelten die 20 als bestätigt (404, frisch), damit nur noch Amazon fällig ist. */
 const standNachLauf2 = JSON.parse(readFileSync(join(tmp3, 'data', 'link-check.json'), 'utf8')) as Record<string, { status: unknown; geprueftAm: string }>
 for (let i = 0; i < 20; i++) standNachLauf2[netflixUrl(i)] = { status: 404, geprueftAm: '2999-12-31' }
+/* Die beiden Läufe haben die Amazon-Adressen frisch auf unklar gesetzt (nach der 7-Tage-Frist nicht fällig): wieder alt. */
+for (let i = 0; i < 70; i++) standNachLauf2[amazonUrl(i)] = { status: 'unklar', geprueftAm: '2000-01-01' }
 writeFileSync(join(tmp3, 'data', 'link-check.json'), JSON.stringify(standNachLauf2))
 /* Nur noch die 70 Amazon-Adressen sind fällig: der Zustand des Vorlaufs entscheidet über die Drossel. */
 const setzeVorlauf = (gesperrt: boolean): void =>
   writeFileSync(join(tmp3, 'data', 'source-health.json'), JSON.stringify({ 'link-check': { lastOk: '2000-01-01T00:00:00.000Z', lastRun: '2000-01-01T00:00:00.000Z', lastCount: 5, gesperrt } }))
+/* Jeder Lauf setzt geprüfte Amazon-Adressen frisch auf unklar (7-Tage-Frist): vor dem nächsten wieder alt machen. */
+const amazonWiederAlt = (): void => {
+  const stand = JSON.parse(readFileSync(join(tmp3, 'data', 'link-check.json'), 'utf8')) as Record<string, { status: unknown; geprueftAm: string }>
+  for (let i = 0; i < 70; i++) stand[amazonUrl(i)] = { status: 'unklar', geprueftAm: '2000-01-01' }
+  writeFileSync(join(tmp3, 'data', 'link-check.json'), JSON.stringify(stand))
+}
 setzeVorlauf(true)
 assert.ok(lauf3().includes('70 fällig, 60 in diesem Lauf'), 'Vorlauf gesperrt: Amazon auf 60 gedrosselt')
 setzeVorlauf(false)
+amazonWiederAlt()
 const frei = lauf3()
 assert.ok(frei.includes('70 fällig, 70 in diesem Lauf'), `Vorlauf frei: keine Drossel:\n${frei}`)
 /* Lauf ohne Sperre (nur Netflix fällig) löscht den Zustand des Vorlaufs. */

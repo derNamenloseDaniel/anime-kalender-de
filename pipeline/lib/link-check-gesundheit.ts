@@ -70,6 +70,13 @@ export function drosselNachVorlauf(vorlaufGesperrt: boolean | undefined): number
   return vorlaufGesperrt ? GEDROSSELT_JE_LAUF : Number.POSITIVE_INFINITY
 }
 
+/**
+ * Plätze je Lauf für fällige `unklar`-Adressen (18.12.2026): Nach „ältestes Datum zuerst“ standen 25 unklar-Adressen
+ * vom 16.11. hinter über 2.000 Alt-Befunden vom 20.09., und Amazon bekommt nur `GEDROSSELT_JE_LAUF` Plätze — sie kamen nie dran.
+ * 20 je Lauf (ein Drittel des Amazon-Rahmens): die 137 unklar-Adressen sind in sieben Wochenläufen durch, nie alle auf einmal.
+ */
+export const UNKLAR_JE_LAUF = 20
+
 export function waehleArbeit(
   offen: string[],
   geprueftAm: (url: string) => string | undefined,
@@ -77,9 +84,14 @@ export function waehleArbeit(
   limit: number,
   gedrosselt: (url: string) => boolean = () => false,
   maxGedrosselt = GEDROSSELT_JE_LAUF,
+  istUnklar: (url: string) => boolean = () => false,
+  maxUnklar = UNKLAR_JE_LAUF,
 ): string[] {
   const alter = (u: string) => geprueftAm(u) ?? ''
-  const sortiert = [...offen].sort((a, b) => Number(vorrang.has(b)) - Number(vorrang.has(a)) || alter(a).localeCompare(alter(b)))
+  const nachAlter = [...offen].sort((a, b) => Number(vorrang.has(b)) - Number(vorrang.has(a)) || alter(a).localeCompare(alter(b)))
+  /* Hinter dem Vorrang, vor dem Rest: die ältesten fälligen unklar-Adressen, höchstens `maxUnklar`. */
+  const reserviert = new Set(nachAlter.filter((u) => !vorrang.has(u) && istUnklar(u)).slice(0, maxUnklar))
+  const sortiert = [...nachAlter.filter((u) => vorrang.has(u)), ...reserviert, ...nachAlter.filter((u) => !vorrang.has(u) && !reserviert.has(u))]
   let drossel = 0
   const zugelassen = sortiert.filter((u) => !gedrosselt(u) || ++drossel <= maxGedrosselt)
   return limit > 0 ? zugelassen.slice(0, limit) : zugelassen

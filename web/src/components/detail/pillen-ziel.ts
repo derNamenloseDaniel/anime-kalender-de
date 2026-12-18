@@ -1,19 +1,15 @@
-import type { Release } from '@shared/types.ts'
-import type { Translate } from '../../lib/i18n.tsx'
-
-/** Die Prime-Suche, wie die Erweiterung sie öffnet (`tools/extension-offene-amazon.mjs`). */
-export function primeSuchAdresse(name: string): string {
-  return `https://www.amazon.de/s?k=${encodeURIComponent(name)}&i=instant-video`
-}
+import type { PlatformId, Release } from '@shared/types.ts'
+import { pillenZiel, type PillenZiel } from '@shared/pillen-ziel.ts'
 
 /**
- * Wohin eine Termin-Pille führt. **Eine Prime-Pille ohne Adresse führt zur Suche statt ins Leere**
- * (Daniel, 11.10.2026: Reborn as a Space Mercenary, „nicht klickbar"); der Hinweis sagt, dass es nur die Suche ist.
- * Andere Anbieter ohne Adresse bleiben ohne Ziel, dort gäbe es nichts Passendes zu suchen.
+ * Wohin die Pille eines Termins führt: Adresse, bei TV und Kino die Quelle; sonst kein Ziel, die Pille zeigt „Link folgt“
+ * (Daniel, 17.12.2026: nie eine Suchadresse). `ersatz` ist bei TV das Programm bzw. die Quelle der Zeile.
  */
-export function pillenZiel(release: Release, titel: string | undefined, t: Translate): { ziel?: string; hinweis?: string } {
-  const adresse = release.buyUrl ?? release.platformUrl
-  if (adresse) return { ziel: adresse }
-  if (release.platform !== 'primevideo') return {}
-  return { ziel: primeSuchAdresse(titel ?? release.name), hinweis: t('detail.primeSuchen') }
+export function terminZiel(release: Release, ersatz?: string): PillenZiel | undefined {
+  return pillenZiel({ platform: release.platform, url: release.platformUrl, buyUrl: release.buyUrl, sources: release.sources, ersatz })
+}
+
+/** Wohin die Pille eines Wegs (Stream, Ausgabe, Shop) führt; ohne Adresse kein Ziel. */
+export function wegZiel(platform: PlatformId, url: string | undefined): PillenZiel | undefined {
+  return pillenZiel({ platform, url })
 }

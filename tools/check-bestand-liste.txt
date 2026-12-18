@@ -133,6 +133,7 @@ pipeline/check-ankuendigung-eigener-titel-bestand.ts
 pipeline/check-bereich-folgenzahl-bestand.ts
 pipeline/check-nein-nach-start-bestand.ts
 pipeline/check-netflix-fremde-genutzt-bestand.ts
+pipeline/check-katalog-ohne-weg-bestand.ts
 pipeline/check-release-folgen-bestand.ts
 pipeline/check-news-verweise-bestand.ts
 pipeline/check-jw-ton-ohne-weg-bestand.ts

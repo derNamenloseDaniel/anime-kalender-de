@@ -14,7 +14,7 @@
   /** Der Teil vor dem ersten Gedankenstrich mit Leerzeichen drumherum, sonst `null`. */
   function kopfVorStrich(titel) {
     const teile = String(titel ?? '').split(/\s[-–—]\s/)
-    return teile.length > 1 ? teile[0].replace(/[:\s]+$/, '').trim() : null
+    return teile.length > 1 ? teile[0].replace(/(?<![:\s])[:\s]+$/, '').trim() : null
   }
 
   /**

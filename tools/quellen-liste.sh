@@ -422,6 +422,8 @@ QUELLEN=(
   data/cr-teilseiten-pruefliste.json
   # Geteilte Prime-Seiten ohne eindeutigen Folgenbereich (Kanal-Titel, fehlende oder mehrdeutige Meldung), mit Grund (11.10.2026).
   data/prime-teilseiten-pruefliste.json
+  # Katalogtreffer (JustWatch-Abo mit deutschem oder unbekanntem Ton) bei Titeln ohne Weg, die nicht sicher genug für einen Weg sind, mit Grund (17.12.2026).
+  data/katalog-ohne-weg-pruefliste.json
   daniel-zum-abarbeiten/listen/12-verpasste-termine.md
   daniel-zum-abarbeiten/listen/13-tonspur-verdacht.md
   daniel-zum-abarbeiten/listen/07-crunchyroll.md

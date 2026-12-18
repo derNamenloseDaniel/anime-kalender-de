@@ -11065,5 +11065,13 @@
       "sagt": "2027-01-13",
       "stand": "aktuell"
     }
+  ],
+  "auto-8963-tv-disney-channel": [
+    {
+      "url": "https://tv.de/sendung/r/s,2467250122/",
+      "name": "tv.de",
+      "gesehenAm": "2026-12-18",
+      "stand": "aktuell"
+    }
   ]
 }

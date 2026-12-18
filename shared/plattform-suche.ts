@@ -8,6 +8,16 @@ export function amazonEanUrl(ean: string): string {
   return `https://www.amazon.de/s?k=${ean}`
 }
 
+/** Die ASIN einer Amazon-Produktseite (`/dp/<ASIN>`, `/<Titel>/dp/<ASIN>`, `/gp/product/<ASIN>`); Suchen und andere Shops: nichts. */
+export function amazonAsin(url: string | undefined): string | undefined {
+  return /^https:\/\/(?:www\.)?amazon\.de\/(?:[^/?#]+\/)?(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(url ?? '')?.[1]
+}
+
+/** Produktseite einer ASIN auf amazon.de, ohne Partner-Kennung und Zusätze. */
+export function amazonProduktUrl(asin: string): string {
+  return `https://www.amazon.de/dp/${asin}`
+}
+
 /** Wie genau führt ein Amazon-Link zum Produkt? `name` = Namenssuche (viele Treffer), `ean` = ein Treffer, `produkt` = Produktseite. */
 export function amazonLinkArt(url: string | undefined): 'name' | 'ean' | 'produkt' | undefined {
   const m = /^https:\/\/(?:www\.)?amazon\.[a-z.]+\/(s\?|(?:[^/?#]+\/)?dp\/|gp\/product\/)(?:k=([^&]*))?/.exec(url ?? '')

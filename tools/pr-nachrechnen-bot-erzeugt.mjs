@@ -140,6 +140,7 @@ export const ERZEUGT_AUSNAHMEN = {
   'data/cartoon-umzug.json': 'Handliste',
   'data/cartoon-reihen-von-hand.yaml': 'Handliste',
   'data/curated-ids.json': 'Handliste',
+  'data/disc-asin-offen.json': 'Restliste, die ein lokaler Lauf schreibt (npm run data:disc:asin-offen, amazon.de aus der Cloud gesperrt), kein Bot',
   'data/cr-zeit-korrekturen.json': 'Handliste',
   'data/curated/disc-anisearch.yaml': 'kuratiert',
   'data/dub-confirmed.yaml': 'Handbelege',

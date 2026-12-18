@@ -518,7 +518,7 @@ function pruefeZeitbudget(): void {
 // ---------- disc-anisearch-datum: discPruefQuellenLaden ----------
 function pruefeDiscQuellen(): void {
   const leer = discPruefQuellenLaden()
-  gleich('discPruefQuellenLaden: ohne Dateien → leerer Index und keine Veröffentlichungstage', [leer.index, [...leer.veroeffentlicht]], [{ ausgaben: {}, artikel: {} }, []])
+  gleich('discPruefQuellenLaden: ohne Dateien → leerer Index und keine Veröffentlichungstage', [leer.index, [...leer.veroeffentlicht]], [{ ausgaben: {}, artikel: {}, asin: {} }, []])
   schreibe('data/disc-ausgaben.json', { 7: [{ datum: '2026-12-20', kurz: 'Vol. 1', url: 'https://anisearch.example/article/501' }] })
   schreibe('data/anisearch-artikel.json', { 501: { fetchedAt: '2026-12-02T10:00:00Z', ean: '4000000000001' } })
   schreibe('data/proposals/anime2you.json', {
@@ -531,6 +531,7 @@ function pruefeDiscQuellen(): void {
   gleich('discPruefQuellenLaden: Index aus Ausgaben und Artikeln der Wurzel', voll.index, {
     ausgaben: { 7: [{ datum: '2026-12-20', kurz: 'Vol. 1', url: 'https://anisearch.example/article/501' }] },
     artikel: { 501: { fetchedAt: '2026-12-02T10:00:00Z', ean: '4000000000001' } },
+    asin: {},
   })
   gleich('discPruefQuellenLaden: Veröffentlichungstage nach Adresse ohne abschließenden Schrägstrich', [...voll.veroeffentlicht], [['https://a2y.example/m1', '2026-10-02'], ['https://a2y.example/m2', '2026-11-05']])
   schreibe('data/proposals/anime2you.json', { andere: [] })

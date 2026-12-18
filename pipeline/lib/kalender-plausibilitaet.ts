@@ -193,7 +193,7 @@ export function terminOhneBeleg(b: Bestand): Treffer[] {
 
 /**
  * 6. Ein Prime-Streaming-Termin verlinkt eine Amazon-Suche statt der Titelseite (Daniel, 18.10.2026: „keine Titelseite ist eine echte Lücke“).
- * Disc-Termine zählen nicht: ihre Produktsuche ist Absicht (`amazonSearchUrl` in `05-releases.ts`).
+ * Disc-Termine zählen nicht: ihr Kauflink ist eine Produktseite oder fehlt (`discKaufUrl` in `lib/disc-ean.ts`).
  */
 export function primeOhneTitelseite(b: Bestand): Treffer[] {
   const titel = new Map(b.titles.map((t) => [t.id, t]))

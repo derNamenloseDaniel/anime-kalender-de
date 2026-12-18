@@ -32,6 +32,7 @@ import { teilHinweis } from './teil-hinweis.ts'
 import type { Verschiebung } from './disc-verschiebungen.ts'
 import type { SammelEintrag } from './sammelartikel.ts'
 import { folgenzahlUeberWerk } from './pruefung.ts'
+import { folgenIstReihenSumme, ohneReihenSumme } from './reihen-summe.ts'
 import { komplettstartZahl } from './komplettstart-zahl.ts'
 import { spracheDerMeldung, type Sprachbefund } from './sprachbefund.ts'
 import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
@@ -565,7 +566,9 @@ export function releasesAus(
     }
     if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)
 
-    const release = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
+    const roh = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
+    /* Reihen-Zuordnung (kein Teil genannt): ist die Zahl die Summe mehrerer Titel der Reihe, gehört sie keinem einen (N-524). */
+    const release = gemeint.reihe && v.folgen && roh.schedule.episodeCount === v.folgen && folgenIstReihenSumme(v.folgen, treffer, kandidaten) ? ohneReihenSumme(roh, v.folgen) : roh
     const unsicher = gemeint.praefix ? `Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` : gemeint.reihe ? REIHEN_HINWEIS : undefined
     out.push(unsicher ? { ...release, herkunft: `${release.herkunft} ${unsicher}` } : release)
   }

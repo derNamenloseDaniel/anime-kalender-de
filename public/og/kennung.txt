@@ -446,7 +446,7 @@ cr-G6NVG970Y c6f6ce5db8
 cr-G6QWV3976 ef08301d68
 cr-G6ZJMGEXY 6b6803353d
 cr-G79H23VNQ cd13507530
-cr-GDKHZEP21 e5c2ec3261
+cr-GDKHZEP21 b5dee01c94
 cr-GG5H5XQ7D 6a8d2039cf
 cr-GNVHKN933 f23f80576b
 cr-GRGG9798R f9957f54fa
@@ -940,6 +940,7 @@ the-gorilla-god-s-go-to-girl-crunchyroll-de-2025-04-27 60097d3289
 the-great-cleric-crunchyroll-de-2023-07-28 06a6090d3c
 the-greatest-demon-lord-is-reborn-as-a-typical-nobody-crunchyroll-de-2022-04-27 17e3892e82
 the-hidden-dungeon-only-i-can-enter-crunchyroll-de-2021-01-08 c6ad5bdc1b
+the-iceblade-sorcerer-shall-rule-the-world-crunchyroll-de-2023-01-06 e553b5e480
 the-last-naruto-the-movie-2026-11-19 0b442aff6d
 the-legendary-hero-is-dead-crunchyroll-de-2023-04-06 0e906a1adc
 the-maid-i-hired-recently-is-mysterious-crunchyroll-de-2022-08-14 245457e0d8

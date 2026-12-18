@@ -6,7 +6,7 @@
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
         "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
-        "zeile": 119
+        "zeile": 122
       }
     ],
     "tests": [
@@ -22,7 +22,7 @@
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "readJson(ANBIETER_STAFFELN_DATEI, {})",
         "ersetze": "readJson({}, ANBIETER_STAFFELN_DATEI)",
-        "zeile": 119
+        "zeile": 122
       }
     ],
     "tests": [

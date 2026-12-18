@@ -116,6 +116,7 @@ console.log('Selbstheilung: Zug-Spitze im Halt, Probe-Entscheidung, Halt fortsch
   pruefe('probeNoetig: Probe auf dieser Spitze schon gestartet → nein', probeNoetig({ spitze: S, probe: N }, N) === false)
   pruefe('probeNoetig: alter Halt ohne Zug-Spitze → nein (von Hand)', probeNoetig({ spitze: null, probe: null }, N) === false)
   pruefe('probeNoetig: zug fehlt → nein', probeNoetig({ spitze: S, probe: null }, null) === false)
+  pruefe('probeNoetig: zug fehlt bei laufender Probe → nein (Mutationsprobe 50265016540, Überlebender 5)', probeNoetig({ spitze: S, probe: N }, null) === false)
 }
 {
   const w = welt()

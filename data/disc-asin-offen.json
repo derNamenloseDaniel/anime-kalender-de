@@ -1,0 +1,3457 @@
+{
+  "stand": "2026-12-17",
+  "termine": [
+    {
+      "slug": "detektei-layton-katrielles-raetselhafte-faelle-2026-10-22",
+      "titel": "Detektei Layton: Katrielles rätselhafte Fälle",
+      "datum": "2026-10-22",
+      "ean": "4020628531904"
+    },
+    {
+      "slug": "the-quintessential-quintuplets-2026-09-18",
+      "titel": "The Quintessential Quintuplets",
+      "datum": "2026-09-18",
+      "ean": "7630017546692"
+    },
+    {
+      "slug": "naruto-shippuden-the-movie-5-blood-prison-2026-11-19",
+      "titel": "Naruto Shippuden: The Movie 5 - Blood Prison",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "naruto-shippuden-the-ova-naruto-ein-genie-und-drei-wuensche-2026-11-19",
+      "titel": "Naruto Shippuden: The OVA - Naruto, ein Genie und drei Wünsche",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "naruto-shippuden-flammende-chunin-pruefung-naruto-gegen-konohamaru-2026-11-19",
+      "titel": "Naruto Shippuden: Flammende Chunin-Prüfung - Naruto gegen Konohamaru!",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "miss-kobayashi-s-dragon-maid-s-2026-11-06",
+      "titel": "Miss Kobayashi’s Dragon Maid S",
+      "datum": "2026-12-04",
+      "ean": "7630017544445"
+    },
+    {
+      "slug": "the-quintessential-quintuplets-2-2026-09-18",
+      "titel": "The Quintessential Quintuplets 2",
+      "datum": "2026-09-18",
+      "ean": "7630017546692"
+    },
+    {
+      "slug": "zombie-land-saga-revenge-2026-10-02",
+      "titel": "Zombie Land Saga Revenge",
+      "datum": "2026-10-02",
+      "ean": "7630017546746"
+    },
+    {
+      "slug": "jujutsu-kaisen-2026-12-04",
+      "titel": "Jujutsu Kaisen",
+      "datum": "2026-12-04",
+      "ean": "7630017544469"
+    },
+    {
+      "slug": "jujutsu-kaisen-2027-05-07",
+      "titel": "Jujutsu Kaisen",
+      "datum": "2027-05-07",
+      "ean": "7630017544063"
+    },
+    {
+      "slug": "the-familiar-of-zero-2026-12-04",
+      "titel": "The Familiar of Zero",
+      "datum": "2026-12-04",
+      "ean": "4260497795612"
+    },
+    {
+      "slug": "sailor-moon-super-s-2026-12-04",
+      "titel": "Sailor Moon Super S",
+      "datum": "2027-01-15",
+      "ean": "7630017542151"
+    },
+    {
+      "slug": "the-devil-is-a-part-timer-ii-2026-09-04",
+      "titel": "The Devil Is a Part-Timer! II",
+      "datum": "2026-09-04",
+      "ean": "7630017546555"
+    },
+    {
+      "slug": "a-couple-of-cuckoos-2026-09-04",
+      "titel": "A Couple of Cuckoos",
+      "datum": "2026-09-04",
+      "ean": "7630017546562"
+    },
+    {
+      "slug": "good-luck-girl-vol-1-2026-11-20",
+      "titel": "Good Luck Girl! – Vol. 1",
+      "datum": "2027-02-05",
+      "ean": "4262457850454"
+    },
+    {
+      "slug": "good-luck-girl-vol-2-2027-02-05",
+      "titel": "Good Luck Girl! – Vol. 2",
+      "datum": "2027-03-05",
+      "ean": "4262457850461"
+    },
+    {
+      "slug": "road-to-ninja-naruto-the-movie-2026-11-19",
+      "titel": "Road to Ninja: Naruto the Movie",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "vampire-princess-miyu-2026-09-08",
+      "titel": "Vampire Princess Miyu",
+      "datum": "2026-09-08"
+    },
+    {
+      "slug": "gods-games-we-play-2026-12-01",
+      "titel": "Gods’ Games We Play",
+      "datum": "2026-12-01"
+    },
+    {
+      "slug": "the-ancient-magus-bride-staffel-2-2026-09-18",
+      "titel": "The Ancient Magus’ Bride: Staffel 2",
+      "datum": "2026-09-18",
+      "ean": "7630017546579"
+    },
+    {
+      "slug": "code-geass-lelouch-of-the-rebellion-2026-09-18",
+      "titel": "Code Geass: Lelouch of the Rebellion",
+      "datum": "2026-09-18",
+      "ean": "7630017546623"
+    },
+    {
+      "slug": "2-5-dimensional-seduction-2026-09-07",
+      "titel": "2.5 Dimensional Seduction",
+      "datum": "2026-09-07"
+    },
+    {
+      "slug": "the-ancient-magus-bride-staffel-2-cour-2-2026-09-18",
+      "titel": "The Ancient Magus’ Bride Staffel 2 (Teil 2)",
+      "datum": "2026-09-18",
+      "ean": "7630017546579"
+    },
+    {
+      "slug": "the-last-naruto-the-movie-2026-11-19",
+      "titel": "The Last: Naruto the Movie",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "my-hero-academia-yuei-heroes-battle-2026-10-20",
+      "titel": "My Hero Academia: Yuei Heroes Battle",
+      "datum": "2026-10-20",
+      "ean": "0704400112089"
+    },
+    {
+      "slug": "i-parry-everything-2026-09-28",
+      "titel": "I Parry Everything!",
+      "datum": "2026-09-28"
+    },
+    {
+      "slug": "promise-of-wizard-2026-09-17",
+      "titel": "Promise of Wizard",
+      "datum": "2026-09-17",
+      "ean": "4020628556976"
+    },
+    {
+      "slug": "yaiba-samurai-legend-vol-1-2026-12-04",
+      "titel": "Yaiba: Samurai Legend – Vol. 1",
+      "datum": "2026-12-04"
+    },
+    {
+      "slug": "yaiba-samurai-legend-vol-2-2027-02-19",
+      "titel": "Yaiba: Samurai Legend – Vol. 2",
+      "datum": "2027-02-19"
+    },
+    {
+      "slug": "sakamoto-days-teil-2-vol-3-2026-11-13",
+      "titel": "Sakamoto Days: Teil 2 – Vol. 3",
+      "datum": "2027-01-29"
+    },
+    {
+      "slug": "sakamoto-days-teil-2-vol-4-2026-12-18",
+      "titel": "Sakamoto Days: Teil 2 – Vol. 4",
+      "datum": "2027-03-05"
+    },
+    {
+      "slug": "my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-i-m-out-for-",
+      "titel": "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I’m Out for Revenge!",
+      "datum": "2026-09-08"
+    },
+    {
+      "slug": "kamisama-kiss-staffel-2-2026-11-15",
+      "titel": "Kamisama Kiss: Staffel 2",
+      "datum": "2026-11-15"
+    },
+    {
+      "slug": "a-silent-voice-2026-11-06",
+      "titel": "A Silent Voice",
+      "datum": "2026-11-06",
+      "ean": "7630017544452"
+    },
+    {
+      "slug": "steins-gate-0-2026-10-16",
+      "titel": "Steins;Gate 0",
+      "datum": "2026-10-16",
+      "ean": "7630017546029"
+    },
+    {
+      "slug": "boruto-naruto-the-movie-2026-11-19",
+      "titel": "Boruto: Naruto the Movie",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "naruto-shippuden-the-movie-2026-11-19",
+      "titel": "Naruto Shippuden: The Movie",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "code-geass-lelouch-of-the-rebellion-r2-2026-09-18",
+      "titel": "Code Geass: Lelouch of the Rebellion R2",
+      "datum": "2026-09-18",
+      "ean": "7630017546623"
+    },
+    {
+      "slug": "hallo-kurt-2026-12-03",
+      "titel": "Hallo Kurt!",
+      "datum": "2026-12-03",
+      "ean": "4262477519942"
+    },
+    {
+      "slug": "hakaba-kitaro-der-junge-vom-friedhof-2026-09-04",
+      "titel": "Hakaba Kitaro: Der Junge vom Friedhof",
+      "datum": "2026-09-04",
+      "ean": "4006448368579"
+    },
+    {
+      "slug": "naruto-shippuden-the-movie-bonds-2026-11-19",
+      "titel": "Naruto Shippuden: The Movie - Bonds",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "sailor-moon-s-2026-11-06",
+      "titel": "Sailor Moon S",
+      "datum": "2026-12-18",
+      "ean": "7630017542144"
+    },
+    {
+      "slug": "naruto-shippuden-the-movie-die-erben-des-willens-des-feuers-2026-11-19",
+      "titel": "Naruto Shippuden: The Movie - Die Erben des Willens des Feuers",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "sailor-moon-r-2026-11-06",
+      "titel": "Sailor Moon R",
+      "datum": "2026-11-20",
+      "ean": "7630017542137"
+    },
+    {
+      "slug": "naruto-shippuden-the-movie-4-the-lost-tower-2026-11-19",
+      "titel": "Naruto Shippuden: The Movie 4 - The Lost Tower",
+      "datum": "2026-11-19",
+      "ean": "4020628530617"
+    },
+    {
+      "slug": "princess-principal-2026-09-04",
+      "titel": "Princess Principal",
+      "datum": "2026-09-04",
+      "ean": "7630017546678"
+    },
+    {
+      "slug": "miss-kobayashi-s-dragon-maid-valentinstag-und-onsen-erwartet-nicht-zu-viel-2026-",
+      "titel": "Miss Kobayashi's Dragon Maid: Valentinstag und Onsen (Erwartet nicht zu viel!)",
+      "datum": "2026-12-04",
+      "ean": "7630017544438"
+    },
+    {
+      "slug": "sailor-moon-sailor-stars-2027-01-15",
+      "titel": "Sailor Moon Sailor Stars",
+      "datum": "2027-02-19",
+      "ean": "7630017542168"
+    },
+    {
+      "slug": "der-koenig-der-affen-limited-deluxe-edition-2022-11-25",
+      "titel": "Der König der Affen",
+      "datum": "2022-11-25"
+    },
+    {
+      "slug": "die-wilden-schwaene-dvd-2024-11-08",
+      "titel": "Die Wilden Schwäne",
+      "datum": "2024-11-08"
+    },
+    {
+      "slug": "voltron-verteidiger-des-universums-collection-1-dvd-2008-03-31",
+      "titel": "Voltron: Verteidiger des Universums",
+      "datum": "2008-03-31"
+    },
+    {
+      "slug": "voltron-verteidiger-des-universums-collection-2-dvd-2008-08-25",
+      "titel": "Voltron: Verteidiger des Universums",
+      "datum": "2008-08-25"
+    },
+    {
+      "slug": "voltron-verteidiger-des-universums-collection-3-dvd-2008-10-06",
+      "titel": "Voltron: Verteidiger des Universums",
+      "datum": "2008-10-06"
+    },
+    {
+      "slug": "voltron-verteidiger-des-universums-collection-4-dvd-2009-01-26",
+      "titel": "Voltron: Verteidiger des Universums",
+      "datum": "2009-01-26"
+    },
+    {
+      "slug": "voltron-verteidiger-des-universums-collection-5-dvd-2010-05-28",
+      "titel": "Voltron: Verteidiger des Universums",
+      "datum": "2010-05-28"
+    },
+    {
+      "slug": "voltron-verteidiger-des-universums-collection-6-dvd-2011-04-29",
+      "titel": "Voltron: Verteidiger des Universums",
+      "datum": "2011-04-29"
+    },
+    {
+      "slug": "laughing-under-the-clouds-gaiden-part-1-komplettbox-dvd-2019-07-12",
+      "titel": "Laughing Under the Clouds: Gaiden Teil 1",
+      "datum": "2019-07-12"
+    },
+    {
+      "slug": "laughing-under-the-clouds-gaiden-part-1-komplettbox-blu-ray-2019-07-12",
+      "titel": "Laughing Under the Clouds: Gaiden Teil 1",
+      "datum": "2019-07-12"
+    },
+    {
+      "slug": "laughing-under-the-clouds-gaiden-part-2-komplettbox-dvd-2019-07-12",
+      "titel": "Laughing Under the Clouds: Gaiden Teil 2",
+      "datum": "2019-07-12"
+    },
+    {
+      "slug": "laughing-under-the-clouds-gaiden-part-2-komplettbox-blu-ray-2019-07-12",
+      "titel": "Laughing Under the Clouds: Gaiden Teil 2",
+      "datum": "2019-07-12"
+    },
+    {
+      "slug": "laughing-under-the-clouds-gaiden-part-3-komplettbox-dvd-2019-07-12",
+      "titel": "Laughing Under the Clouds: Gaiden Teil 3",
+      "datum": "2019-07-12"
+    },
+    {
+      "slug": "laughing-under-the-clouds-gaiden-part-3-komplettbox-blu-ray-2019-07-12",
+      "titel": "Laughing Under the Clouds: Gaiden Teil 3",
+      "datum": "2019-07-12"
+    },
+    {
+      "slug": "free-the-final-stroke-the-first-volume-blu-ray-2022-09-01",
+      "titel": "Free! the Final Stroke: The First Volume",
+      "datum": "2022-09-01"
+    },
+    {
+      "slug": "date-a-bullet-dead-or-bullet-blu-ray-2022-02-07",
+      "titel": "Date A Bullet: Dead or Bullet & Nightmare or Queen",
+      "datum": "2022-02-07"
+    },
+    {
+      "slug": "date-a-bullet-nightmare-or-queen-blu-ray-2022-02-07",
+      "titel": "Date A Bullet: Dead or Bullet & Nightmare or Queen",
+      "datum": "2022-02-07"
+    },
+    {
+      "slug": "attack-on-titan-final-season-steelbook",
+      "titel": "Attack on Titan – Finale Staffel",
+      "datum": "2026-08-07",
+      "ean": "7630017546524"
+    },
+    {
+      "slug": "black-clover-s3-bundle",
+      "titel": "Black Clover – Staffel 3",
+      "datum": "2026-08-07",
+      "ean": "7630017545671"
+    },
+    {
+      "slug": "blue-exorcist-beyond-the-snow-saga-vol2",
+      "titel": "Blue Exorcist: Beyond the Snow Saga – Vol. 2",
+      "datum": "2026-08-07",
+      "ean": "7630017541420"
+    },
+    {
+      "slug": "campfire-cooking-s1-box",
+      "titel": "Campfire Cooking in Another World – Staffel 1",
+      "datum": "2026-08-07",
+      "ean": "7630017544407"
+    },
+    {
+      "slug": "girls-band-cry-vol1",
+      "titel": "Girls Band Cry – Vol. 1",
+      "datum": "2026-08-07"
+    },
+    {
+      "slug": "reincarnated-as-the-7th-prince-s1-box",
+      "titel": "I Was Reincarnated as the 7th Prince – Staffel 1",
+      "datum": "2026-09-04",
+      "ean": "4260497796848"
+    },
+    {
+      "slug": "villainess-who-goes-down-in-history-box",
+      "titel": "I'll Become a Villainess Who Goes Down in History",
+      "datum": "2026-08-07",
+      "ean": "7630017541376"
+    },
+    {
+      "slug": "im-standing-on-a-million-lives-s1-box",
+      "titel": "I'm Standing on a Million Lives – Staffel 1",
+      "datum": "2026-09-04",
+      "ean": "4260497796299"
+    },
+    {
+      "slug": "my-one-hit-kill-sister-s1-box",
+      "titel": "My One-Hit Kill Sister – Staffel 1",
+      "datum": "2026-09-04",
+      "ean": "4260497796275"
+    },
+    {
+      "slug": "re-monster-s1-box",
+      "titel": "Re:Monster – Staffel 1",
+      "datum": "2026-09-04",
+      "ean": "4260497796282"
+    },
+    {
+      "slug": "strike-witches-s2-vol1",
+      "titel": "Strike Witches (Staffel 2) – Vol. 1",
+      "datum": "2026-11-27",
+      "ean": "4260497796442"
+    },
+    {
+      "slug": "cafe-terrace-and-its-goddesses-s1-box",
+      "titel": "The Café Terrace and Its Goddesses – Staffel 1",
+      "datum": "2027-02-05"
+    },
+    {
+      "slug": "virgin-road-vol1",
+      "titel": "Virgin Road – Vol. 1",
+      "datum": "2026-11-20"
+    },
+    {
+      "slug": "wind-breaker-s2-vol1",
+      "titel": "Wind Breaker (Staffel 2) – Vol. 1",
+      "datum": "2026-08-07",
+      "ean": "7630017543639"
+    },
+    {
+      "slug": "worlds-end-harem-vol2",
+      "titel": "World's End Harem – Vol. 2",
+      "datum": "2026-08-07",
+      "ean": "4260497795827"
+    },
+    {
+      "slug": "2-5-dimensional-seduction-vol4",
+      "titel": "2.5 Dimensional Seduction – Vol. 4",
+      "datum": "2026-11-20",
+      "ean": "4260497795186"
+    },
+    {
+      "slug": "inazuma-eleven-s1-box",
+      "titel": "Inazuma Eleven – Staffel 1",
+      "datum": "2026-12-18"
+    },
+    {
+      "slug": "infinite-dendrogram-vol2",
+      "titel": "Infinite Dendrogram – Vol. 2",
+      "datum": "2026-11-20"
+    },
+    {
+      "slug": "robin-hood-box",
+      "titel": "Robin Hood",
+      "datum": "2026-08-20",
+      "ean": "4020628651701"
+    },
+    {
+      "slug": "sword-of-the-demon-hunter-vol1",
+      "titel": "Sword of the Demon Hunter – Vol. 1",
+      "datum": "2026-08-20"
+    },
+    {
+      "slug": "most-heretical-last-boss-queen-s1-box",
+      "titel": "The Most Heretical Last Boss Queen – Staffel 1",
+      "datum": "2026-09-03",
+      "ean": "4020628654016"
+    },
+    {
+      "slug": "witch-watch-vol1",
+      "titel": "Witch Watch – Vol. 1",
+      "datum": "2026-08-20",
+      "ean": "4020628653538"
+    },
+    {
+      "slug": "as-a-reincarnated-aristocrat-s1-vol1",
+      "titel": "As a Reincarnated Aristocrat (Staffel 1) – Vol. 1",
+      "datum": "2026-08-21",
+      "ean": "7630017539328"
+    },
+    {
+      "slug": "please-put-them-on-takamine-vol1",
+      "titel": "Bitte zieh dich an, Takamine! – Vol. 1",
+      "datum": "2027-01-15",
+      "ean": "4260497796183"
+    },
+    {
+      "slug": "demon-slayer-s1-steelbook",
+      "titel": "Demon Slayer – Staffel 1",
+      "datum": "2026-08-21",
+      "ean": "7630017546395"
+    },
+    {
+      "slug": "my-love-story-with-yamada-kun-vol1",
+      "titel": "My Love Story with Yamada-kun at Lv999 – Vol. 1",
+      "datum": "2026-11-20",
+      "ean": "4260497796213"
+    },
+    {
+      "slug": "sakamoto-days-vol1",
+      "titel": "Sakamoto Days – Vol. 1",
+      "datum": "2026-12-18",
+      "ean": "4260497796664"
+    },
+    {
+      "slug": "tougen-anki-part1",
+      "titel": "Tougen Anki – Teil 1",
+      "datum": "2026-08-21",
+      "ean": "4061229719667"
+    },
+    {
+      "slug": "vampire-knight-guilty-box",
+      "titel": "Vampire Knight Guilty",
+      "datum": "2026-08-21",
+      "ean": "7630017542212"
+    },
+    {
+      "slug": "dandadan-s2-vol3",
+      "titel": "DAN DA DAN (Staffel 2) – Vol. 3",
+      "datum": "2026-08-28",
+      "ean": "4006448368388"
+    },
+    {
+      "slug": "inazuma-eleven-movie-team-oger",
+      "titel": "Inazuma Eleven – The Movie: Team Oger Attacks!",
+      "datum": "2026-11-06"
+    },
+    {
+      "slug": "nukitashi-vol1",
+      "titel": "Nukitashi – Vol. 1",
+      "datum": "2026-12-10"
+    },
+    {
+      "slug": "recovery-of-an-mmo-junkie-vol2",
+      "titel": "Recovery of an MMO Junkie – Vol. 2",
+      "datum": "2026-08-28",
+      "ean": "4006448368593"
+    },
+    {
+      "slug": "dandadan-s2-vol1-steelcase",
+      "titel": "DAN DA DAN (Staffel 2) – Vol. 1",
+      "datum": "2026-08-31"
+    },
+    {
+      "slug": "please-put-them-on-takamine-vol2",
+      "titel": "Bitte zieh dich an, Takamine! – Vol. 2",
+      "datum": "2027-03-19",
+      "ean": "4260497796190"
+    },
+    {
+      "slug": "im-standing-on-a-million-lives-s2-box",
+      "titel": "I'm Standing on a Million Lives – Staffel 2",
+      "datum": "2027-02-05"
+    },
+    {
+      "slug": "sakamoto-days-vol2",
+      "titel": "Sakamoto Days – Vol. 2",
+      "datum": "2027-01-15",
+      "ean": "4260497796688"
+    },
+    {
+      "slug": "hell-mode-staffel-1-komplettbox",
+      "titel": "Hell Mode – Staffel 1 – Komplettbox",
+      "datum": "2027-02-25",
+      "ean": "4020628653989"
+    },
+    {
+      "slug": "blue-exorcist-blue-night-saga-vol1",
+      "titel": "Blue Exorcist: The Blue Night Saga – Vol. 1",
+      "datum": "2026-09-04",
+      "ean": "7630017542519"
+    },
+    {
+      "slug": "detective-conan-box9",
+      "titel": "Detektiv Conan – Box 9",
+      "datum": "2026-09-04",
+      "ean": "7630017537805"
+    },
+    {
+      "slug": "log-horizon-s3-box",
+      "titel": "Log Horizon – Staffel 3",
+      "datum": "2026-09-04",
+      "ean": "7630017539694"
+    },
+    {
+      "slug": "my-hero-academia-vigilantes-s1-box",
+      "titel": "My Hero Academia: Vigilantes – Staffel 1",
+      "datum": "2026-09-04",
+      "ean": "7630017543677"
+    },
+    {
+      "slug": "re-zero-s3-vol1",
+      "titel": "Re:ZERO – Staffel 3 – Vol. 1",
+      "datum": "2026-09-04",
+      "ean": "7630017541260"
+    },
+    {
+      "slug": "sailor-moon-s1-steelbook",
+      "titel": "Sailor Moon – Staffel 1",
+      "datum": "2026-10-16",
+      "ean": "7630017542120"
+    },
+    {
+      "slug": "bocchi-the-rock-vol1",
+      "titel": "Bocchi the Rock! – Vol. 1",
+      "datum": "2026-12-18"
+    },
+    {
+      "slug": "yu-gi-oh-komplettbox-ksm",
+      "titel": "Yu-Gi-Oh! – Komplettbox",
+      "datum": "2026-09-17",
+      "ean": "4020628653552"
+    },
+    {
+      "slug": "as-a-reincarnated-aristocrat-s1-vol2",
+      "titel": "As a Reincarnated Aristocrat – Vol. 2",
+      "datum": "2026-09-18",
+      "ean": "7630017539335"
+    },
+    {
+      "slug": "kaiju-no8-mission-recon-steelbook",
+      "titel": "Kaiju No. 8: Mission Recon – Der Film",
+      "datum": "2026-09-18",
+      "ean": "7630017544322"
+    },
+    {
+      "slug": "ron-kamonohashi-s2-vol1",
+      "titel": "Master Detective Ron Kamonohashi – Staffel 2 – Vol. 1",
+      "datum": "2026-09-18",
+      "ean": "7630017541468"
+    },
+    {
+      "slug": "my-hero-academia-s7-vol3",
+      "titel": "My Hero Academia – Staffel 7 – Vol. 3",
+      "datum": "2026-09-18",
+      "ean": "7630017539205"
+    },
+    {
+      "slug": "black-butler-emerald-witch-vol1",
+      "titel": "Black Butler: Emerald Witch Arc – Vol. 1",
+      "datum": "2027-01-31"
+    },
+    {
+      "slug": "bocchi-the-rock-vol2",
+      "titel": "Bocchi the Rock! – Vol. 2",
+      "datum": "2027-02-05",
+      "ean": "4260497796404"
+    },
+    {
+      "slug": "dr-stone-science-future-part1",
+      "titel": "Dr. STONE: Science Future – Teil 1",
+      "datum": "2026-10-16",
+      "ean": "7630017542441"
+    },
+    {
+      "slug": "oshi-no-ko-s3-vol1",
+      "titel": "Oshi no Ko – Staffel 3 – Vol. 1",
+      "datum": "2027-04-16"
+    },
+    {
+      "slug": "oshi-no-ko-s3-vol2",
+      "titel": "Oshi no Ko – Staffel 3 – Vol. 2",
+      "datum": "2027-06-18"
+    },
+    {
+      "slug": "all-you-need-is-kill-disc",
+      "titel": "All You Need is Kill",
+      "datum": "2026-10-22",
+      "ean": "4020628652784"
+    },
+    {
+      "slug": "afro-samurai-steelbook",
+      "titel": "Afro Samurai + Afro Samurai Resurrection",
+      "datum": "2027-05-07",
+      "ean": "7630017539953"
+    },
+    {
+      "slug": "failure-frame-box",
+      "titel": "Failure Frame – Komplettbox",
+      "datum": "2026-11-06",
+      "ean": "7630017545879"
+    },
+    {
+      "slug": "tougen-anki-part2",
+      "titel": "Tougen Anki – Teil 2",
+      "datum": "2026-11-06",
+      "ean": "4061229719766"
+    },
+    {
+      "slug": "detektiv-conan-film-28-disc",
+      "titel": "Detektiv Conan – 28. Film: Der Flashback des Einäugigen",
+      "datum": "2026-11-20",
+      "ean": "7630017542878"
+    },
+    {
+      "slug": "dragon-maid-s1-steelbook",
+      "titel": "Miss Kobayashi’s Dragon Maid – Staffel 1",
+      "datum": "2026-12-04",
+      "ean": "7630017544438"
+    },
+    {
+      "slug": "the-100-girlfriends-s2-vol1",
+      "titel": "The 100 Girlfriends – Staffel 2, Vol. 1",
+      "datum": "2026-12-04",
+      "ean": "7630017542557"
+    },
+    {
+      "slug": "detektiv-conan-box1-30th-anniversary",
+      "titel": "Detektiv Conan – Box 1 (30th Anniversary Edition)",
+      "datum": "2026-12-18",
+      "ean": "7630017545978"
+    },
+    {
+      "slug": "7th-prince-s2-box",
+      "titel": "I Was Reincarnated as the 7th Prince – Staffel 2",
+      "datum": "2027-02-05"
+    },
+    {
+      "slug": "summer-wars-ultimate-edition",
+      "titel": "Summer Wars – Ultimate Edition",
+      "datum": "2026-10-22",
+      "ean": "4020628552602"
+    },
+    {
+      "slug": "ame-und-yuki-ultimate-edition",
+      "titel": "Ame & Yuki – Die Wolfskinder – Ultimate Edition",
+      "datum": "2026-10-22",
+      "ean": "4020628553456"
+    },
+    {
+      "slug": "maedchen-durch-die-zeit-ultimate-edition",
+      "titel": "Das Mädchen, das durch die Zeit sprang – Ultimate Edition",
+      "datum": "2026-10-22",
+      "ean": "4020628552701"
+    },
+    {
+      "slug": "junge-und-das-biest-ultimate-edition",
+      "titel": "Der Junge und das Biest – Ultimate Edition",
+      "datum": "2026-10-22",
+      "ean": "4020628552657"
+    },
+    {
+      "slug": "panties-returns-polyband",
+      "titel": "I Want You To Show Me Your Panties With a Disgusted Face Returns",
+      "datum": "2026-10-30",
+      "ean": "4006448368623"
+    },
+    {
+      "slug": "dan-da-dan-s2-vol2-exklusiv",
+      "titel": "DAN DA DAN (Staffel 2) – Vol. 2",
+      "datum": "2026-10-30"
+    },
+    {
+      "slug": "fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe",
+      "titel": "Fate/stay night [Heaven's Feel] – Gesamtausgabe (I. presage flower)",
+      "datum": "2026-12-18"
+    },
+    {
+      "slug": "fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe",
+      "titel": "Fate/stay night [Heaven's Feel] – Gesamtausgabe (II. lost butterfly)",
+      "datum": "2026-12-18"
+    },
+    {
+      "slug": "fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe",
+      "titel": "Fate/stay night [Heaven's Feel] – Gesamtausgabe (III. spring song)",
+      "datum": "2026-12-18"
+    },
+    {
+      "slug": "apothecary-diaries-s2-vol2",
+      "titel": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 2",
+      "datum": "2027-01-15",
+      "ean": "7630017542496"
+    },
+    {
+      "slug": "kaiju-no8-s2-komplettbox",
+      "titel": "Kaiju No. 8 – Staffel 2 – Komplettbox",
+      "datum": "2027-05-07"
+    },
+    {
+      "slug": "auto-177132-disc",
+      "titel": "A New Dawn",
+      "datum": "2026-12-11"
+    },
+    {
+      "slug": "lord-of-mysteries-s1-komplettbox",
+      "titel": "Lord of Mysteries – Staffel 1 – Komplettbox",
+      "datum": "2026-11-06",
+      "ean": "7630017544216"
+    },
+    {
+      "slug": "re-zero-s3-vol2",
+      "titel": "Re:ZERO – Staffel 3 – Vol. 2",
+      "datum": "2026-11-06",
+      "ean": "7630017541284"
+    },
+    {
+      "slug": "ron-kamonohashi-s2-vol2",
+      "titel": "Master Detective Ron Kamonohashi – Staffel 2 – Vol. 2",
+      "datum": "2026-11-20",
+      "ean": "7630017541482"
+    },
+    {
+      "slug": "shield-hero-s4-vol1",
+      "titel": "The Rising of the Shield Hero – Staffel 4 – Vol. 1",
+      "datum": "2026-11-20",
+      "ean": "7630017544247"
+    },
+    {
+      "slug": "angeloid-sora-no-otoshimono-s1-s2-bundle",
+      "titel": "Angeloid – Sora no Otoshimono – Staffel 1 & 2 – Komplett-Bundle",
+      "datum": "2026-11-20",
+      "ean": "7630017547729"
+    },
+    {
+      "slug": "spice-and-wolf-2024-vol1",
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 1",
+      "datum": "2026-11-20",
+      "ean": "4260497796244"
+    },
+    {
+      "slug": "spice-and-wolf-2024-vol2",
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 2",
+      "datum": "2027-01-15",
+      "ean": "4260497796251"
+    },
+    {
+      "slug": "virgin-road-vol2",
+      "titel": "Virgin Road – Vol. 2",
+      "datum": "2027-01-15",
+      "ean": "4260497796633"
+    },
+    {
+      "slug": "virgin-road-vol3",
+      "titel": "Virgin Road – Vol. 3",
+      "datum": "2027-02-26",
+      "ean": "4260497796640"
+    },
+    {
+      "slug": "as-a-reincarnated-aristocrat-s2-vol1",
+      "titel": "As a Reincarnated Aristocrat – Staffel 2 – Vol. 1",
+      "datum": "2026-11-20",
+      "ean": "7630017541352"
+    },
+    {
+      "slug": "air-gear-komplett-bundle",
+      "titel": "Air Gear – Komplett-Bundle",
+      "datum": "2026-11-20",
+      "ean": "7630017547705"
+    },
+    {
+      "slug": "d-gray-man-komplett-bundle",
+      "titel": "D.Gray-man – Komplett-Bundle",
+      "datum": "2026-11-20",
+      "ean": "7630017547644"
+    },
+    {
+      "slug": "love-hina-komplett-bundle",
+      "titel": "Love Hina – Komplett-Bundle",
+      "datum": "2026-11-20",
+      "ean": "7630017547668"
+    },
+    {
+      "slug": "ouran-high-school-host-club-komplett-bundle",
+      "titel": "Ouran High School Host Club – Komplett-Bundle",
+      "datum": "2026-11-20",
+      "ean": "7630017547682"
+    },
+    {
+      "slug": "shakugan-no-shana-komplett-bundle",
+      "titel": "Shakugan no Shana – Staffel 1 und 2 – Komplett-Bundle",
+      "datum": "2026-11-20",
+      "ean": "7630017547637"
+    },
+    {
+      "slug": "pokemon-die-anfaenge-staffel-1-2-dvd",
+      "titel": "Pokémon: Die Anfänge – Staffel 1 und 2",
+      "datum": "2026-11-27"
+    },
+    {
+      "slug": "pokemon-schwarz-und-weiss-staffel-14-16-dvd",
+      "titel": "Pokémon: Schwarz und Weiß – Staffel 14 bis 16",
+      "datum": "2026-11-27"
+    },
+    {
+      "slug": "shin-chan-vol9-12",
+      "titel": "Shin Chan – Vol. 9-12",
+      "datum": "2026-11-27",
+      "ean": "4006448774615"
+    },
+    {
+      "slug": "apothecary-diaries-s2-vol1",
+      "titel": "Die Tagebücher der Apothekerin – Staffel 2 – Vol. 1",
+      "datum": "2026-12-04",
+      "ean": "7630017542472"
+    },
+    {
+      "slug": "koenigin-der-tausend-jahre-komplettbox",
+      "titel": "Die Königin der tausend Jahre – Komplettbox",
+      "datum": "2027-01-28",
+      "ean": "4020628528416"
+    },
+    {
+      "slug": "auto-173693-disc",
+      "titel": "Loner Life in Another World – Vol. 1",
+      "datum": "2026-12-04",
+      "ean": "4006448368739"
+    },
+    {
+      "slug": "loner-life-vol2",
+      "titel": "Loner Life in Another World – Vol. 2",
+      "datum": "2027-01-29",
+      "ean": "4006448368746"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-1-die-todeszone-des-garlic-jr",
+      "titel": "Dragon Ball Z: Die Todeszone des Garlic Jr.",
+      "datum": "2026-11-20",
+      "ean": "7630017545022"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-1-der-staerkste-auf-erden",
+      "titel": "Dragon Ball Z: Der Stärkste auf Erden",
+      "datum": "2026-11-20",
+      "ean": "7630017545022"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-1-die-entscheidungsschlacht",
+      "titel": "Dragon Ball Z: Die Entscheidungsschlacht",
+      "datum": "2026-11-20",
+      "ean": "7630017545022"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-1-super-saiyajin-son-goku",
+      "titel": "Dragon Ball Z: Super-Saiyajin Son-Goku",
+      "datum": "2026-11-20",
+      "ean": "7630017545022"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-2-rache-fuer-freezer",
+      "titel": "Dragon Ball Z: Rache für Freezer",
+      "datum": "2027-01-15",
+      "ean": "7630017545039"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-2-coolers-rueckkehr",
+      "titel": "Dragon Ball Z: Coolers Rückkehr",
+      "datum": "2027-01-15",
+      "ean": "7630017545039"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-2-angriff-der-cyborgs",
+      "titel": "Dragon Ball Z: Angriff der Cyborgs",
+      "datum": "2027-01-15",
+      "ean": "7630017545039"
+    },
+    {
+      "slug": "dragon-ball-z-filmbox-2-der-legendaere-super-saiyajin",
+      "titel": "Dragon Ball Z: Der Legendäre Super-Saiyajin",
+      "datum": "2027-01-15",
+      "ean": "7630017545039"
+    },
+    {
+      "slug": "wolfs-rain-ova-peppermint-classics-5-blu-ray-2017-07-28",
+      "titel": "Wolf's Rain OVA",
+      "datum": "2017-07-28"
+    },
+    {
+      "slug": "techno-police-das-gesetz-der-zukunft-dvd-2017-08-31",
+      "titel": "Techno Police: Das Gesetz der Zukunft",
+      "datum": "2017-08-31"
+    },
+    {
+      "slug": "sinbad-mahou-no-lamp-trilogie-uncut-2019-06-14",
+      "titel": "Sinbad: The Magic Lamp and the Moving Islands",
+      "datum": "2019-06-14",
+      "ean": "7630017517128"
+    },
+    {
+      "slug": "sinbad-mahiru-no-yoru-trilogie-uncut-2019-06-14",
+      "titel": "Sinbad: Night at High Noon and the Wonder Gate",
+      "datum": "2019-06-14",
+      "ean": "7630017517128"
+    },
+    {
+      "slug": "to-love-ru-darkness-2nd-specials-komplettset-2024-03-08",
+      "titel": "To Love Ru Darkness 2 Specials",
+      "datum": "2024-03-08"
+    },
+    {
+      "slug": "shaolin-wuzang-komplette-serie-rough-trade-dvd-2016-10-21",
+      "titel": "Shaolin Wuzang",
+      "datum": "2016-10-21"
+    },
+    {
+      "slug": "pikachus-ferien-pokemon-der-film-dvd-2001-11-08",
+      "titel": "Pokémon: Pikachu's Vacation",
+      "datum": "2001-11-08"
+    },
+    {
+      "slug": "auto-176276-disc",
+      "titel": "Demon Slave: Staffel 2",
+      "datum": "2027-03-19"
+    },
+    {
+      "slug": "auto-109-disc",
+      "titel": "Burst Angel",
+      "datum": "2027-03-25"
+    },
+    {
+      "slug": "auto-196144-disc",
+      "titel": "Snowball Earth",
+      "datum": "2027-03-25"
+    },
+    {
+      "slug": "auto-179950-disc",
+      "titel": "Petals of Reincarnation",
+      "datum": "2027-03-25"
+    },
+    {
+      "slug": "auto-110547-disc",
+      "titel": "Arte",
+      "datum": "2027-01-22"
+    },
+    {
+      "slug": "auto-198113-disc",
+      "titel": "Kill Blue",
+      "datum": "2027-02-19"
+    },
+    {
+      "slug": "auto-1132-disc",
+      "titel": "Digimon Frontier",
+      "datum": "2027-02-25",
+      "ean": "4020628525774"
+    },
+    {
+      "slug": "auto-184591-disc",
+      "titel": "There’s No Freaking Way I’ll Be Your Lover! Unless…",
+      "datum": "2026-11-19",
+      "ean": "4020628549480"
+    },
+    {
+      "slug": "auto-30-disc",
+      "titel": "Neon Genesis Evangelion",
+      "datum": "2027-02-05",
+      "ean": "4061229154819"
+    },
+    {
+      "slug": "auto-237-disc",
+      "titel": "Eureka Seven",
+      "datum": "2027-01-28",
+      "ean": "4020628530846"
+    },
+    {
+      "slug": "auto-177686-disc",
+      "titel": "Die letzte Blüte",
+      "datum": "2027-01-28",
+      "ean": "4020628526801"
+    },
+    {
+      "slug": "auto-180523-disc",
+      "titel": "A Wild Last Boss Appeared!",
+      "datum": "2026-11-06",
+      "ean": "7630017545824"
+    },
+    {
+      "slug": "auto-1313-disc",
+      "titel": "Digimon 02",
+      "datum": "2026-12-10",
+      "ean": "4020628528423"
+    },
+    {
+      "slug": "auto-132405-disc",
+      "titel": "My Dress-Up Darling",
+      "datum": "2026-12-04",
+      "ean": "7630017545923"
+    },
+    {
+      "slug": "auto-1550-disc",
+      "titel": "Mila Superstar",
+      "datum": "2026-11-19",
+      "ean": "4020628530822"
+    },
+    {
+      "slug": "auto-11757-disc",
+      "titel": "Sword Art Online",
+      "datum": "2026-12-13"
+    },
+    {
+      "slug": "auto-813-disc",
+      "titel": "Dragon Ball Z",
+      "datum": "2027-02-19",
+      "ean": "7630017531117"
+    },
+    {
+      "slug": "auto-527-disc",
+      "titel": "Pokémon",
+      "datum": "2026-12-18"
+    },
+    {
+      "slug": "auto-9041-disc",
+      "titel": "Infinite Stratos",
+      "datum": "2027-01-22"
+    },
+    {
+      "slug": "auto-170577-disc",
+      "titel": "Campfire Cooking in Another World with My Absurd Skill: Staffel 2",
+      "datum": "2027-02-19",
+      "ean": "7630017545749"
+    },
+    {
+      "slug": "auto-156092-disc",
+      "titel": "To Be Hero X",
+      "datum": "2027-02-19",
+      "ean": "7630017543776"
+    },
+    {
+      "slug": "auto-158927-disc",
+      "titel": "Spy × Family: Staffel 2",
+      "datum": "2027-02-19",
+      "ean": "7630017547477"
+    },
+    {
+      "slug": "auto-112609-disc",
+      "titel": "Elainas Reise",
+      "datum": "2027-02-05",
+      "ean": "4260497797005"
+    },
+    {
+      "slug": "auto-33-disc",
+      "titel": "Berserk",
+      "datum": "2027-02-25",
+      "ean": "4020628525798"
+    },
+    {
+      "slug": "auto-885-disc",
+      "titel": "Angel’s Egg",
+      "datum": "2027-02-25",
+      "ean": "4020628525781"
+    },
+    {
+      "slug": "auto-4224-disc",
+      "titel": "Toradora!",
+      "datum": "2026-11-30"
+    },
+    {
+      "slug": "auto-544-disc",
+      "titel": "Venus Wars",
+      "datum": "2026-12-11",
+      "ean": "7640141950135"
+    },
+    {
+      "slug": "auto-338-disc",
+      "titel": "Lady Oscar: Die Rose von Versailles",
+      "datum": "2027-01-28",
+      "ean": "4020628526795"
+    },
+    {
+      "slug": "auto-171019-disc",
+      "titel": "Isekai Onsen Paradise",
+      "datum": "2027-01-28",
+      "ean": "4020628526825"
+    },
+    {
+      "slug": "auto-142770-disc",
+      "titel": "Suzume",
+      "datum": "2026-12-04",
+      "ean": "7630017544650"
+    },
+    {
+      "slug": "auto-127050-disc",
+      "titel": "Love of Kill",
+      "datum": "2026-11-27",
+      "ean": "4006448368777"
+    },
+    {
+      "slug": "auto-384-disc",
+      "titel": "Gantz",
+      "datum": "2026-11-20"
+    },
+    {
+      "slug": "auto-166477-disc",
+      "titel": "The Café Terrace and Its Goddesses",
+      "datum": "2027-03-19"
+    },
+    {
+      "slug": "auto-178869-disc",
+      "titel": "Clevatess",
+      "datum": "2026-11-06",
+      "ean": "7630017544179"
+    },
+    {
+      "slug": "auto-183291-disc",
+      "titel": "Pass the Monster Meat, Milady!",
+      "datum": "2026-12-04",
+      "ean": "7630017545817"
+    },
+    {
+      "slug": "auto-171018-disc",
+      "titel": "Dan Da Dan",
+      "datum": "2026-09-30"
+    },
+    {
+      "slug": "auto-148969-disc",
+      "titel": "Kubo Won’t Let Me Be Invisible",
+      "datum": "2026-11-19"
+    },
+    {
+      "slug": "auto-187663-disc",
+      "titel": "Das Reisetagebuch des Sammlers",
+      "datum": "2026-12-04",
+      "ean": "7630017545756"
+    },
+    {
+      "slug": "auto-a2y-10019527-disc-2027-03-05",
+      "titel": "Attack on Titan: The Last Attack",
+      "datum": "2027-03-05"
+    },
+    {
+      "slug": "auto-a2y-176301-disc-2027-03-05",
+      "titel": "Die Tagebücher der Apothekerin: Staffel 2",
+      "datum": "2027-03-05"
+    },
+    {
+      "slug": "auto-a2y-128893-disc-2027-03-05",
+      "titel": "Hell’s Paradise",
+      "datum": "2027-03-05"
+    },
+    {
+      "slug": "auto-a2y-186794-disc-2027-03-05",
+      "titel": "My Status as an Assassin Obviously Exceeds the Hero’s",
+      "datum": "2027-03-05"
+    },
+    {
+      "slug": "auto-a2y-176298-disc-2027-03-05",
+      "titel": "Tales of Wedding Rings: Staffel 2",
+      "datum": "2027-03-05"
+    },
+    {
+      "slug": "auto-a2y-176276-disc-2027-05-21",
+      "titel": "Demon Slave: Staffel 2",
+      "datum": "2027-05-21"
+    },
+    {
+      "slug": "auto-a2y-966-disc-2027-01-29",
+      "titel": "Shin-chan",
+      "datum": "2027-01-29"
+    },
+    {
+      "slug": "auto-a2y-148969-disc-2026-12-10",
+      "titel": "Kubo Won’t Let Me Be Invisible",
+      "datum": "2026-12-10",
+      "ean": "4020628550561"
+    },
+    {
+      "slug": "auto-a2y-110547-disc-2027-01-29",
+      "titel": "Arte",
+      "datum": "2027-01-29",
+      "ean": "4006448368760"
+    },
+    {
+      "slug": "auto-a2y-9041-disc-2027-01-29",
+      "titel": "Infinite Stratos",
+      "datum": "2027-01-29",
+      "ean": "4006448368852"
+    },
+    {
+      "slug": "auto-a2y-198113-disc-2027-01-29",
+      "titel": "Kill Blue",
+      "datum": "2027-01-29"
+    },
+    {
+      "slug": "auto-a2y-180746-disc-2027-01-29",
+      "titel": "Shiboyugi: Das Phantom-Mädchen im Spiel des Todes",
+      "datum": "2027-01-29"
+    },
+    {
+      "slug": "auto-a2y-179054-disc-2026-12-04",
+      "titel": "Black Butler: Emerald Witch Arc",
+      "datum": "2026-12-04",
+      "ean": "7630017543752"
+    },
+    {
+      "slug": "auto-a2y-177709-disc-2026-12-11",
+      "titel": "Sakamoto Days",
+      "datum": "2026-12-11"
+    },
+    {
+      "slug": "auto-a2y-151801-disc-2027-02-05",
+      "titel": "Mashle: Magic and Muscles",
+      "datum": "2027-02-05"
+    },
+    {
+      "slug": "auto-a2y-9032-disc-2027-01-29",
+      "titel": "Inazuma Eleven: The Movie - Team Oger greift an",
+      "datum": "2027-01-29"
+    },
+    {
+      "slug": "auto-a2y-178869-disc-2027-02-05",
+      "titel": "Clevatess",
+      "datum": "2027-02-05",
+      "ean": "7630017544186"
+    },
+    {
+      "slug": "auto-a2y-124080-disc-2027-02-05",
+      "titel": "Horimiya",
+      "datum": "2027-02-05",
+      "ean": "7630017547262"
+    },
+    {
+      "slug": "auto-a2y-128715-disc-2027-02-19",
+      "titel": "Sacrificial Princess and the King of Beasts",
+      "datum": "2027-02-19",
+      "ean": "7630017547446"
+    },
+    {
+      "slug": "auto-a2y-130003-disc-2027-01-15",
+      "titel": "Bocchi the Rock!",
+      "datum": "2027-01-15"
+    },
+    {
+      "slug": "auto-a2y-101759-disc-2026-12-04",
+      "titel": "The Promised Neverland",
+      "datum": "2026-12-04",
+      "ean": "7630017547798"
+    }
+  ],
+  "titel": [
+    {
+      "al": 7,
+      "titel": "Witch Hunter Robin",
+      "ean": "3760192330046"
+    },
+    {
+      "al": 24,
+      "titel": "School Rumble",
+      "ean": "7630017528209"
+    },
+    {
+      "al": 44,
+      "titel": "Rurouni Kenshin: Trust & Betrayal",
+      "ean": "7630017524294"
+    },
+    {
+      "al": 46,
+      "titel": "Rurouni Kenshin: The Movie",
+      "ean": "7630017524294"
+    },
+    {
+      "al": 48,
+      "titel": ".hack//SIGN",
+      "ean": "4260408050052"
+    },
+    {
+      "al": 49,
+      "titel": "Oh! My Goddess (OVA)",
+      "ean": "9783898857680"
+    },
+    {
+      "al": 52,
+      "titel": "Angelic Layer",
+      "ean": "0886972070292"
+    },
+    {
+      "al": 67,
+      "titel": "Basilisk: Chronik der Koga-Ninja",
+      "ean": "4260408050458"
+    },
+    {
+      "al": 117,
+      "titel": "El Hazard: Die phantastische Welt",
+      "ean": "4042907100755"
+    },
+    {
+      "al": 142,
+      "titel": "Jeanne, die Kamikaze-Diebin",
+      "ean": "7640105235995"
+    },
+    {
+      "al": 145,
+      "titel": "Kare Kano: Mein Geheimnis, dein Geheimnis",
+      "ean": "4260408051455"
+    },
+    {
+      "al": 149,
+      "titel": "Loveless",
+      "ean": "4260408050120"
+    },
+    {
+      "al": 150,
+      "titel": "Blood+",
+      "ean": "7630017500076"
+    },
+    {
+      "al": 152,
+      "titel": "Solty Rei",
+      "ean": "4260408052308"
+    },
+    {
+      "al": 156,
+      "titel": "X: TV-Serie",
+      "ean": "4260408052551"
+    },
+    {
+      "al": 157,
+      "titel": "Magister Negi Magi",
+      "ean": "7640105233243"
+    },
+    {
+      "al": 167,
+      "titel": "Scrapped Princess",
+      "ean": "4260408052520"
+    },
+    {
+      "al": 174,
+      "titel": "Tenjo Tenge",
+      "ean": "4260408051165"
+    },
+    {
+      "al": 182,
+      "titel": "The Vision of Escaflowne",
+      "ean": "4280000135636"
+    },
+    {
+      "al": 198,
+      "titel": "Speed Grapher",
+      "ean": "4260408050106"
+    },
+    {
+      "al": 222,
+      "titel": "Mezzo",
+      "ean": "0886971502893"
+    },
+    {
+      "al": 225,
+      "titel": "Dragon Ball GT",
+      "ean": "7640105238972"
+    },
+    {
+      "al": 236,
+      "titel": "E’s Otherwise",
+      "ean": "0886975301898"
+    },
+    {
+      "al": 240,
+      "titel": "Genshiken",
+      "ean": "7640105232505"
+    },
+    {
+      "al": 243,
+      "titel": "Gravitation",
+      "ean": "7640105231089"
+    },
+    {
+      "al": 256,
+      "titel": "The Voices of a Distant Star",
+      "ean": "4061229304771"
+    },
+    {
+      "al": 268,
+      "titel": "Golden Boy",
+      "ean": "4280000135896"
+    },
+    {
+      "al": 272,
+      "titel": "Noir",
+      "ean": "4280000135681"
+    },
+    {
+      "al": 287,
+      "titel": "Baki",
+      "ean": "7630017500007"
+    },
+    {
+      "al": 297,
+      "titel": "Grenadier",
+      "ean": "4260408050502"
+    },
+    {
+      "al": 298,
+      "titel": ".hack//Legend of the Twilight",
+      "ean": "4260408050151"
+    },
+    {
+      "al": 303,
+      "titel": "Mini-Göttinnen",
+      "ean": "7640105230198"
+    },
+    {
+      "al": 321,
+      "titel": "Najica",
+      "ean": "9783938881972"
+    },
+    {
+      "al": 322,
+      "titel": "Paradise Kiss",
+      "ean": "0693723025032"
+    },
+    {
+      "al": 323,
+      "titel": "Paranoia Agent",
+      "ean": "7640105233144"
+    },
+    {
+      "al": 336,
+      "titel": "Meine Liebe",
+      "ean": "9783865807304"
+    },
+    {
+      "al": 342,
+      "titel": "Starship Operators",
+      "ean": "0693723913179"
+    },
+    {
+      "al": 350,
+      "titel": "DoReMi",
+      "ean": "4260623480641"
+    },
+    {
+      "al": 351,
+      "titel": "DoReMi Staffel 2",
+      "ean": "4260495766959"
+    },
+    {
+      "al": 366,
+      "titel": "Agent Aika",
+      "ean": "4260408051196"
+    },
+    {
+      "al": 377,
+      "titel": "éX-Driver",
+      "ean": "0693723002378"
+    },
+    {
+      "al": 385,
+      "titel": "Gilgamesh",
+      "ean": "0886975301690"
+    },
+    {
+      "al": 389,
+      "titel": "The Karas",
+      "ean": "4260408052476"
+    },
+    {
+      "al": 393,
+      "titel": "Escaflowne: The Movie",
+      "ean": "4280000135575"
+    },
+    {
+      "al": 401,
+      "titel": "Rurouni Kenshin: The Chapter of Atonement",
+      "ean": "7630017524294"
+    },
+    {
+      "al": 412,
+      "titel": "He Is My Master: Stets zu Ihren Diensten",
+      "ean": "7630017502117"
+    },
+    {
+      "al": 448,
+      "titel": "Tenjo Tenge OVA",
+      "ean": "4260408051165"
+    },
+    {
+      "al": 486,
+      "titel": "Kino’s Journey",
+      "ean": "0886970190299"
+    },
+    {
+      "al": 492,
+      "titel": "Armitage III: Dual-Matrix",
+      "ean": "4260408051684"
+    },
+    {
+      "al": 493,
+      "titel": "Armitage III: Poly-Matrix",
+      "ean": "4260408051684"
+    },
+    {
+      "al": 502,
+      "titel": "Dragon Ball: Die Legende von Shenlong",
+      "ean": "7630017521934"
+    },
+    {
+      "al": 507,
+      "titel": "Gravitation OVA",
+      "ean": "7640105231089"
+    },
+    {
+      "al": 514,
+      "titel": "Das Bildnis der Petit Cossette",
+      "ean": "9783865807335"
+    },
+    {
+      "al": 517,
+      "titel": "School Rumble: Heute - Nachhilfe",
+      "ean": "7630017528209"
+    },
+    {
+      "al": 536,
+      "titel": "Slayers Perfect",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 548,
+      "titel": "Wonderful Days: Die Tage der Hoffnung",
+      "ean": "4043962213671"
+    },
+    {
+      "al": 551,
+      "titel": "Baki (2)",
+      "ean": "7630017500014"
+    },
+    {
+      "al": 571,
+      "titel": "Moldiver",
+      "ean": "4021924020093"
+    },
+    {
+      "al": 595,
+      "titel": "X OVA",
+      "ean": "4260408052551"
+    },
+    {
+      "al": 596,
+      "titel": "Chibits: Sumomo und Kotoko liefern",
+      "ean": "7640105233397"
+    },
+    {
+      "al": 599,
+      "titel": "Phantom Quest Corporation",
+      "ean": "0693723906171"
+    },
+    {
+      "al": 618,
+      "titel": "Ninja Scroll: Die Serie",
+      "ean": "7640105232307"
+    },
+    {
+      "al": 620,
+      "titel": "Mermaid Forest",
+      "ean": "4042564021028"
+    },
+    {
+      "al": 659,
+      "titel": "Azumanga Daioh: Mini-Movie",
+      "ean": "0886971502794"
+    },
+    {
+      "al": 669,
+      "titel": "Kujibiki Unbalance",
+      "ean": "7640105232505"
+    },
+    {
+      "al": 673,
+      "titel": "My-Hime: Mini-Episoden",
+      "ean": "3760192330534"
+    },
+    {
+      "al": 678,
+      "titel": "Shadow Skill",
+      "ean": "0886975301799"
+    },
+    {
+      "al": 811,
+      "titel": "I\"s Pure",
+      "ean": "7640105233274"
+    },
+    {
+      "al": 812,
+      "titel": "Arjuna",
+      "ean": "4021924077769"
+    },
+    {
+      "al": 861,
+      "titel": "xxxHolic: Die Serie",
+      "ean": "7640105232185"
+    },
+    {
+      "al": 866,
+      "titel": "Slayers Premium",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 867,
+      "titel": "Slayers Gorgeous",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 868,
+      "titel": "Slayers Great",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 869,
+      "titel": "Slayers Return",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 888,
+      "titel": "The Candidate for Goddess",
+      "ean": "4260408050762"
+    },
+    {
+      "al": 891,
+      "titel": "Dragon Ball: Das Schloss der Dämonen",
+      "ean": "7630017521934"
+    },
+    {
+      "al": 892,
+      "titel": "Dragon Ball: Son-Gokus erstes Turnier",
+      "ean": "7630017521934"
+    },
+    {
+      "al": 894,
+      "titel": "Dragon Ball Z: Die Todeszone des Garlic Jr.",
+      "ean": "7630017545022"
+    },
+    {
+      "al": 896,
+      "titel": "Dragon Ball Z: Die Entscheidungsschlacht",
+      "ean": "7630017545022"
+    },
+    {
+      "al": 897,
+      "titel": "Dragon Ball Z: Super-Saiyajin Son-Goku",
+      "ean": "7630017545022"
+    },
+    {
+      "al": 901,
+      "titel": "Dragon Ball Z: Der Legendäre Super-Saiyajin",
+      "ean": "7630017545039"
+    },
+    {
+      "al": 902,
+      "titel": "Dragon Ball Z: Super-Saiyajin Son-Gohan",
+      "ean": "7630017521965"
+    },
+    {
+      "al": 903,
+      "titel": "Dragon Ball Z: Brolys Rückkehr",
+      "ean": "7630017521965"
+    },
+    {
+      "al": 906,
+      "titel": "Dragon Ball Z: Drachenfaust",
+      "ean": "7630017521965"
+    },
+    {
+      "al": 907,
+      "titel": "Princess Princess",
+      "ean": "3700091021577"
+    },
+    {
+      "al": 942,
+      "titel": "The Good Witch of the West: Astraea Testament",
+      "ean": "7640105235049"
+    },
+    {
+      "al": 985,
+      "titel": "Dragon Ball Z: Die Geschichte von Trunks",
+      "ean": "7630017522399"
+    },
+    {
+      "al": 986,
+      "titel": "Dragon Ball Z: Son-Gokus Vater - Das Bardock Special",
+      "ean": "7630017522399"
+    },
+    {
+      "al": 987,
+      "titel": "Dragon Ball GT: The Movie - Son-Goku Jr.",
+      "ean": "7630017522399"
+    },
+    {
+      "al": 1003,
+      "titel": "Oh! My Goddess Specials",
+      "ean": "7630017514028"
+    },
+    {
+      "al": 20461,
+      "titel": "Le Chevalier D’Eon",
+      "ean": "4047528005571"
+    },
+    {
+      "al": 1051,
+      "titel": "Blue Submarine No. 6",
+      "ean": "4260408050748"
+    },
+    {
+      "al": 1079,
+      "titel": "Armitage III: OVA",
+      "ean": "4260408051684"
+    },
+    {
+      "al": 1080,
+      "titel": "Yukikaze",
+      "ean": "4280000135247"
+    },
+    {
+      "al": 1081,
+      "titel": "Space Pirate Captain Herlock: The Endless Odyssey - Outside Legend",
+      "ean": "0828768900895"
+    },
+    {
+      "al": 1084,
+      "titel": "From I\"s",
+      "ean": "7640105233274"
+    },
+    {
+      "al": 1095,
+      "titel": "Mobile Police Patlabor 1: Der Film",
+      "ean": "7640105239580"
+    },
+    {
+      "al": 1096,
+      "titel": "Mobile Police Patlabor 2: Der Film",
+      "ean": "7640105239597"
+    },
+    {
+      "al": 1108,
+      "titel": "Soul Hunter: Im Auftrag der Unsterblichen",
+      "ean": "4260408050144"
+    },
+    {
+      "al": 1143,
+      "titel": ".hack//SIGN: Intermezzo",
+      "ean": "3760076636660"
+    },
+    {
+      "al": 1157,
+      "titel": "Final Fantasy: Unlimited",
+      "ean": "0886970190398"
+    },
+    {
+      "al": 1164,
+      "titel": "Rune Soldier",
+      "ean": "4021924002457"
+    },
+    {
+      "al": 1167,
+      "titel": "Samurai Gun",
+      "ean": "0886973576090"
+    },
+    {
+      "al": 1170,
+      "titel": "Slayers Special: The Book of Spells",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 1171,
+      "titel": "Slayers Excellent",
+      "ean": "4260408052490"
+    },
+    {
+      "al": 1182,
+      "titel": "Shamanic Princess",
+      "ean": "4021924003829"
+    },
+    {
+      "al": 1191,
+      "titel": "Saber Marionette J Again",
+      "ean": "4260039679110"
+    },
+    {
+      "al": 1194,
+      "titel": "Coyote Ragtime Show",
+      "ean": "7640105235254"
+    },
+    {
+      "al": 1224,
+      "titel": "Aquarian Age: Sign for Evolution",
+      "ean": "0828768193396"
+    },
+    {
+      "al": 1247,
+      "titel": "Project Blue Earth SOS",
+      "ean": "0693723025070"
+    },
+    {
+      "al": 1252,
+      "titel": "Nadia: The Secret of Blue Water - The Movie",
+      "ean": "9783938881316"
+    },
+    {
+      "al": 1285,
+      "titel": "M.D. Geist",
+      "ean": "4021924042064"
+    },
+    {
+      "al": 1286,
+      "titel": "M.D. Geist II: Death Force",
+      "ean": "4021924042064"
+    },
+    {
+      "al": 1299,
+      "titel": "Flag",
+      "ean": "4047528005823"
+    },
+    {
+      "al": 1352,
+      "titel": "Cyber City Oedo 808",
+      "ean": "5413505331756"
+    },
+    {
+      "al": 1357,
+      "titel": "Fist of the North Star (OVA)",
+      "ean": "4021924066695"
+    },
+    {
+      "al": 1371,
+      "titel": "Hinotori: The Phoenix",
+      "ean": "4047528005137"
+    },
+    {
+      "al": 1444,
+      "titel": "Sol Bianca",
+      "ean": "4038925191738"
+    },
+    {
+      "al": 1448,
+      "titel": "Voltron: Verteidiger des Universums",
+      "ean": "4260039672487"
+    },
+    {
+      "al": 1456,
+      "titel": "L/R: Licensed by Royalty",
+      "ean": "0693723908779"
+    },
+    {
+      "al": 1487,
+      "titel": ".hack//SIGN: Einstimmig",
+      "ean": "3760076636660"
+    },
+    {
+      "al": 1498,
+      "titel": "Black Blood Brothers",
+      "ean": "4260408050618"
+    },
+    {
+      "al": 1520,
+      "titel": "Black Jack",
+      "ean": "4262457850034"
+    },
+    {
+      "al": 1521,
+      "titel": "Black Jack: The Movie",
+      "ean": "4280000135544"
+    },
+    {
+      "al": 1531,
+      "titel": "Shakugan no Shana: Schulausflug der Liebe und heißen Quellen!",
+      "ean": "7630017538307"
+    },
+    {
+      "al": 1533,
+      "titel": "Wedding Peach: Die Engel der Liebe",
+      "ean": "4260408050878"
+    },
+    {
+      "al": 1546,
+      "titel": "Magister Negi Magi Negima!?",
+      "ean": "7640105235018"
+    },
+    {
+      "al": 1645,
+      "titel": "Harlock Saga: Der Ring der Nibelungen - Rheingold",
+      "ean": "4021924003911"
+    },
+    {
+      "al": 1699,
+      "titel": "Romeo × Juliet",
+      "ean": "4260408050755"
+    },
+    {
+      "al": 1731,
+      "titel": "Tales of Symphonia: Sylvarant Arc",
+      "ean": "4260394337397"
+    },
+    {
+      "al": 1760,
+      "titel": "Golgo 13: The Professional",
+      "ean": "4251896124011"
+    },
+    {
+      "al": 1773,
+      "titel": "Fist of the North Star: Legend of Raoh - Death for Love",
+      "ean": "7630017512567"
+    },
+    {
+      "al": 1774,
+      "titel": "Heat Guy J: Angel",
+      "ean": "4260408051202"
+    },
+    {
+      "al": 1957,
+      "titel": "Wedding Peach DX",
+      "ean": "4260408050878"
+    },
+    {
+      "al": 2025,
+      "titel": "Darker than Black",
+      "ean": "0889854407193"
+    },
+    {
+      "al": 2030,
+      "titel": "El Cazador de la Bruja",
+      "ean": "7640105239368"
+    },
+    {
+      "al": 2127,
+      "titel": "Reideen: Im Kampf gegen die Mächte der Finsternis",
+      "ean": "4280000135872"
+    },
+    {
+      "al": 2142,
+      "titel": "Blue Dragon",
+      "ean": "7640105236350"
+    },
+    {
+      "al": 2150,
+      "titel": "Die Mumins",
+      "ean": "4260009912360"
+    },
+    {
+      "al": 2163,
+      "titel": "AIKa R-16: Virgin Mission",
+      "ean": "4260408051196"
+    },
+    {
+      "al": 2174,
+      "titel": "Fist of the North Star: Legend of Raoh - Fierce Fight",
+      "ean": "7630017512567"
+    },
+    {
+      "al": 2221,
+      "titel": "Rock'n' Roll Kids",
+      "ean": "0886977529894"
+    },
+    {
+      "al": 2224,
+      "titel": "Hikari: Die kleinen Superstars",
+      "ean": "4260181989037"
+    },
+    {
+      "al": 2281,
+      "titel": "Flint Hammerhead",
+      "ean": "4260009911165"
+    },
+    {
+      "al": 2282,
+      "titel": "Der kleine Bibelfuchs",
+      "ean": "4260158199407"
+    },
+    {
+      "al": 2298,
+      "titel": "Mobile Suit Gundam Seed: Epilog",
+      "ean": "3760192330015"
+    },
+    {
+      "al": 2385,
+      "titel": "One Piece: Jackos Tanz Festival",
+      "ean": "7630017529268"
+    },
+    {
+      "al": 2386,
+      "titel": "One Piece: Die Könige des Fußballs",
+      "ean": "7630017529275"
+    },
+    {
+      "al": 2448,
+      "titel": "Ghost in the Shell: S.A.C 2nd GIG - Individual Eleven",
+      "ean": "4260495766379"
+    },
+    {
+      "al": 2486,
+      "titel": "Rumiko Takahashi Anthology",
+      "ean": "4042564021011"
+    },
+    {
+      "al": 2487,
+      "titel": "Der Planet der Dinosaurier",
+      "ean": "0617957538786"
+    },
+    {
+      "al": 2490,
+      "titel": "One Piece: Die Könige des Piraten-Baseballs",
+      "ean": "7640105238804"
+    },
+    {
+      "al": 2556,
+      "titel": "Leo: Der kleine Löwenkönig",
+      "ean": "4260408051356"
+    },
+    {
+      "al": 2565,
+      "titel": "Boubou, König der Tiere",
+      "ean": "4260408051349"
+    },
+    {
+      "al": 2576,
+      "titel": "Rascal, der Waschbär",
+      "ean": "5414233173267"
+    },
+    {
+      "al": 2577,
+      "titel": "Tom Sawyers Abenteuer",
+      "ean": "7640105230174"
+    },
+    {
+      "al": 2815,
+      "titel": "Ollies total verrückte Farm",
+      "ean": "4260497420088"
+    },
+    {
+      "al": 2912,
+      "titel": "Hallo Kurt!",
+      "ean": "4262477519942"
+    },
+    {
+      "al": 2952,
+      "titel": "Final Fantasy VII: Advent Children - Director’s Cut",
+      "ean": "4030521710627"
+    },
+    {
+      "al": 3012,
+      "titel": "Crush Gear Turbo",
+      "ean": "4042564016819"
+    },
+    {
+      "al": 3027,
+      "titel": "Fist of the North Star: Legend of Yuria",
+      "ean": "7630017512567"
+    },
+    {
+      "al": 3075,
+      "titel": "Fliegendes Haus",
+      "ean": "4015698917178"
+    },
+    {
+      "al": 3087,
+      "titel": "Cencoroll",
+      "ean": "7630017524683"
+    },
+    {
+      "al": 3138,
+      "titel": "Solty Rei: Mit dem vorbeigehenden Gefühl, mit dem Herz des Gedankens",
+      "ean": "4260408052308"
+    },
+    {
+      "al": 3162,
+      "titel": "Das Mädchen von der Farm",
+      "ean": "4260394339155"
+    },
+    {
+      "al": 3312,
+      "titel": "Dr. Slump",
+      "ean": "0743219692191"
+    },
+    {
+      "al": 3313,
+      "titel": "Montana",
+      "ean": "4260497423058"
+    },
+    {
+      "al": 3315,
+      "titel": "Spezialeinheit Metal Jack",
+      "ean": "4280000135865"
+    },
+    {
+      "al": 3342,
+      "titel": "Rin: Daughters of Mnemosyne",
+      "ean": "4280000698032"
+    },
+    {
+      "al": 3354,
+      "titel": "Zombie-Loan OVA",
+      "ean": "7640105236169"
+    },
+    {
+      "al": 3485,
+      "titel": "Ghost in the Shell: S.A.C. 2nd GIG - Der Alltag der Tachikoma",
+      "ean": "7630017544995"
+    },
+    {
+      "al": 3652,
+      "titel": "Higurashi no Naku Koro ni Rei",
+      "ean": "4260497796589"
+    },
+    {
+      "al": 3791,
+      "titel": "Air Gear: Special Trick",
+      "ean": "7630017547705"
+    },
+    {
+      "al": 3927,
+      "titel": "Mobile Suit Gundam 00 Second Season",
+      "ean": "3760192330350"
+    },
+    {
+      "al": 4182,
+      "titel": "Darker than Black: Unter voll erblühten Kirschbäumen",
+      "ean": "0889854407193"
+    },
+    {
+      "al": 4312,
+      "titel": "Fist of the North Star: Legend of Toki",
+      "ean": "7630017512567"
+    },
+    {
+      "al": 4472,
+      "titel": "Lucky Star OVA",
+      "ean": "4260497793076"
+    },
+    {
+      "al": 4718,
+      "titel": "Agent Aika: Special Trial",
+      "ean": "4260408051196"
+    },
+    {
+      "al": 4901,
+      "titel": "Black Lagoon: Roberta’s Blood Trail",
+      "ean": "7630017526748"
+    },
+    {
+      "al": 5136,
+      "titel": "FLAG - The Movie (Director’s Cut)",
+      "ean": "4047528005847"
+    },
+    {
+      "al": 5167,
+      "titel": "Cream Lemon: New Generation",
+      "ean": "4260201231047"
+    },
+    {
+      "al": 5291,
+      "titel": "Fist of the North Star: Legend of Kenshiro",
+      "ean": "7630017512567"
+    },
+    {
+      "al": 5306,
+      "titel": "Tales of Symphonia: Tethe’alla Arc",
+      "ean": "4260394337731"
+    },
+    {
+      "al": 5356,
+      "titel": "Canaan",
+      "ean": "0887654223593"
+    },
+    {
+      "al": 5578,
+      "titel": "Gosho Aoyama’s Collection of Short Stories",
+      "ean": "7630017509604"
+    },
+    {
+      "al": 6007,
+      "titel": "Spice and Wolf OVA",
+      "ean": "7630017528230"
+    },
+    {
+      "al": 6114,
+      "titel": "Rainbow: Die Sieben von Zelle Sechs",
+      "ean": "4061229116213"
+    },
+    {
+      "al": 6127,
+      "titel": "Toradora SOS! Hurra, es schmeckt so lecker!",
+      "ean": "4260497792352"
+    },
+    {
+      "al": 6205,
+      "titel": "Kämpfer",
+      "ean": "7630017500434"
+    },
+    {
+      "al": 6381,
+      "titel": "Strike Witches 2",
+      "ean": "4260497796480"
+    },
+    {
+      "al": 6572,
+      "titel": "Shakugan no Shana S",
+      "ean": "7630017543400"
+    },
+    {
+      "al": 6707,
+      "titel": "Black Butler II",
+      "ean": "7630017505446"
+    },
+    {
+      "al": 6747,
+      "titel": "Dance in the Vampire Bund",
+      "ean": "4280000698117"
+    },
+    {
+      "al": 6793,
+      "titel": "Black Butler: Sein Butler - Eine Aufführung",
+      "ean": "7630017505439"
+    },
+    {
+      "al": 6862,
+      "titel": "K-On! Extrafolge: Livemusik-Klub!",
+      "ean": "7630017543172"
+    },
+    {
+      "al": 6880,
+      "titel": "Deadman Wonderland",
+      "ean": "4280000698056"
+    },
+    {
+      "al": 6927,
+      "titel": "Eden of the East: Air Communication",
+      "ean": "0888837858694"
+    },
+    {
+      "al": 7004,
+      "titel": "Calimero: Staffel 2",
+      "ean": "0886971837698"
+    },
+    {
+      "al": 7279,
+      "titel": "To: A Space Fantasy",
+      "ean": "4260034632868"
+    },
+    {
+      "al": 7472,
+      "titel": "Gintama: The Movie",
+      "ean": "4260394336109"
+    },
+    {
+      "al": 7858,
+      "titel": "Angeloid: Sora no Otoshimono - Project Pink",
+      "ean": "7630017547729"
+    },
+    {
+      "al": 8100,
+      "titel": "Mardock Scramble: The First Compression",
+      "ean": "4013575701261"
+    },
+    {
+      "al": 8460,
+      "titel": "Mirai Nikki OVA 2",
+      "ean": "7630017515162"
+    },
+    {
+      "al": 8507,
+      "titel": "Ikki Tousen: Xtreme Xecutor - Bonus",
+      "ean": "7630017524560"
+    },
+    {
+      "al": 8995,
+      "titel": "Tales of Symphonia: The United World Arc",
+      "ean": "4260394338042"
+    },
+    {
+      "al": 9032,
+      "titel": "Inazuma Eleven: The Movie - Team Oger greift an",
+      "ean": "4260497796893"
+    },
+    {
+      "al": 9136,
+      "titel": "Black Butler 2: Side Stories",
+      "ean": "7630017505453"
+    },
+    {
+      "al": 9362,
+      "titel": "Samurai Girls OVA: Muneakiras Albtraum",
+      "ean": "4260090986837"
+    },
+    {
+      "al": 9365,
+      "titel": "Sisters of Wellber: Elegy for a Sad Warrior",
+      "ean": "4260034633001"
+    },
+    {
+      "al": 9366,
+      "titel": "Maid-sama: Special - Das ist ein Bonus!",
+      "ean": "7630017524218"
+    },
+    {
+      "al": 9488,
+      "titel": "Cencoroll Connect",
+      "ean": "7630017524683"
+    },
+    {
+      "al": 9515,
+      "titel": "Highschool of the Dead OVA: Drifters of the Dead",
+      "ean": "4280000698100"
+    },
+    {
+      "al": 10067,
+      "titel": "Angel Beats! Another Epilogue",
+      "ean": "0888430690493"
+    },
+    {
+      "al": 10076,
+      "titel": "Kämpfer: Für die Liebe",
+      "ean": "7630017500397"
+    },
+    {
+      "al": 10162,
+      "titel": "Usagi Drop",
+      "ean": "4260497795629"
+    },
+    {
+      "al": 10418,
+      "titel": "Deadman Wonderland: Der Besitzer der roten Messer",
+      "ean": "4280000698056"
+    },
+    {
+      "al": 10620,
+      "titel": "Mirai Nikki",
+      "ean": "7630017529824"
+    },
+    {
+      "al": 10659,
+      "titel": "Naruto Shippuden: The OVA - Naruto, ein Genie und drei Wünsche",
+      "ean": "4020628530617"
+    },
+    {
+      "al": 10686,
+      "titel": "Naruto Shippuden: Flammende Chunin-Prüfung - Naruto gegen Konohamaru!",
+      "ean": "4020628530617"
+    },
+    {
+      "al": 10689,
+      "titel": "Appleseed XIII: Tartaros",
+      "ean": "0888430307391"
+    },
+    {
+      "al": 10693,
+      "titel": "Appleseed XIII: Ouranos",
+      "ean": "0888430307391"
+    },
+    {
+      "al": 11005,
+      "titel": "Holy Knight",
+      "ean": "4260034635296"
+    },
+    {
+      "al": 11077,
+      "titel": "Hellsing Ultimate: The Dawn",
+      "ean": "4260408050939"
+    },
+    {
+      "al": 11113,
+      "titel": "Usagi Drop Mini-Episoden",
+      "ean": "4260497795629"
+    },
+    {
+      "al": 11209,
+      "titel": "Maken-ki! OVA",
+      "ean": "7630017544735"
+    },
+    {
+      "al": 11266,
+      "titel": "Blue Exorcist: Kuro reißt aus",
+      "ean": "7630017524409"
+    },
+    {
+      "al": 11359,
+      "titel": "Dragon Ball Z Kai: Frieden für die Zukunft!",
+      "ean": "7630017506672"
+    },
+    {
+      "al": 11441,
+      "titel": "Rurouni Kenshin: New Kyoto Arc",
+      "ean": "7630017524294"
+    },
+    {
+      "al": 11553,
+      "titel": "Toradora! Das wahre Bento",
+      "ean": "4260497792352"
+    },
+    {
+      "al": 11701,
+      "titel": "Another: Die Andere",
+      "ean": "7630017524508"
+    },
+    {
+      "al": 11759,
+      "titel": "Accel World",
+      "ean": "7630017520722"
+    },
+    {
+      "al": 12029,
+      "titel": "Star Blazers 2199: Space Battleship Yamato",
+      "ean": "4020628554316"
+    },
+    {
+      "al": 12413,
+      "titel": "Jormungand",
+      "ean": "4260039673484"
+    },
+    {
+      "al": 12445,
+      "titel": "Dusk Maiden of Amnesia",
+      "ean": "7630017515186"
+    },
+    {
+      "al": 12449,
+      "titel": "Maken-ki! Geheimes Training",
+      "ean": "7630017544735"
+    },
+    {
+      "al": 13215,
+      "titel": "Das Leben des Budori Gusko",
+      "ean": "4260039674627"
+    },
+    {
+      "al": 13331,
+      "titel": "Jormungand: Perfect Order",
+      "ean": "4260039673484"
+    },
+    {
+      "al": 13333,
+      "titel": "Tari Tari",
+      "ean": "4260039670155"
+    },
+    {
+      "al": 13357,
+      "titel": "Highschool D×D: Mini-Episoden",
+      "ean": "7630017531001"
+    },
+    {
+      "al": 14027,
+      "titel": "Haganai: Die Rundlauf-Geschichte",
+      "ean": "4260497791584"
+    },
+    {
+      "al": 14189,
+      "titel": "Dusk Maiden of Amnesia: Mädchen der Austreibung",
+      "ean": "7630017515186"
+    },
+    {
+      "al": 14345,
+      "titel": "Btooom!",
+      "ean": "7630017518729"
+    },
+    {
+      "al": 14751,
+      "titel": "Pretty Guardian Sailor Moon Crystal",
+      "ean": "7630017507631"
+    },
+    {
+      "al": 15037,
+      "titel": "Corpse Party: Tortured Souls",
+      "ean": "7630017527295"
+    },
+    {
+      "al": 15323,
+      "titel": "One Piece: Episode of Nami - Die Tränen der Navigatorin. Die Verbundenheit der Kameraden.",
+      "ean": "7630017507396"
+    },
+    {
+      "al": 15411,
+      "titel": "Arcana Famiglia: Capriccio im Stil der Arcana Famiglia",
+      "ean": "4260039670131"
+    },
+    {
+      "al": 15811,
+      "titel": "Girls & Panzer OVA",
+      "ean": "4260623487381"
+    },
+    {
+      "al": 16239,
+      "titel": "One Piece: Episode of Ruffy - Abenteuer auf Hand Island",
+      "ean": "7630017507372"
+    },
+    {
+      "al": 16397,
+      "titel": "Photo Kano",
+      "ean": "7630017507105"
+    },
+    {
+      "al": 16512,
+      "titel": "Devil Survivor 2: The Animation",
+      "ean": "7630017531919"
+    },
+    {
+      "al": 16762,
+      "titel": "Mirai Nikki: Redial",
+      "ean": "7630017515162"
+    },
+    {
+      "al": 16934,
+      "titel": "Love, Chunibyo & Other Delusions! Extra Episode - Funkelndes... explosives Weihnachtsfest",
+      "ean": "7630017527011"
+    },
+    {
+      "al": 17187,
+      "titel": "Ghost in the Shell: Arise - Border 1: Ghost Pain",
+      "ean": "0889853970698"
+    },
+    {
+      "al": 17641,
+      "titel": "Date a Live: Date to Date",
+      "ean": "4260497792932"
+    },
+    {
+      "al": 17821,
+      "titel": "Stella Women’s Academy, High School Division Class C3",
+      "ean": "7630017507846"
+    },
+    {
+      "al": 17909,
+      "titel": "The Eccentric Family",
+      "ean": "4061229007115"
+    },
+    {
+      "al": 18851,
+      "titel": "Fate/Kaleid Liner Prisma Illya: Der Tanz am Sporttag",
+      "ean": "7630017543530"
+    },
+    {
+      "al": 19109,
+      "titel": "Fate/Kaleid Liner Prisma Illya Mini-Episoden",
+      "ean": "7630017543530"
+    },
+    {
+      "al": 19123,
+      "titel": "One Piece: Episode of Merry - Die Geschichte über ein ungewöhnliches Crewmitglied",
+      "ean": "7630017507419"
+    },
+    {
+      "al": 19157,
+      "titel": "Yo-Kai Watch",
+      "ean": "7630017509161"
+    },
+    {
+      "al": 19191,
+      "titel": "Ghost in the Shell: Arise - Border 2: Ghost Whispers",
+      "ean": "0889853970698"
+    },
+    {
+      "al": 19193,
+      "titel": "Ghost in the Shell: Arise - Border 3: Ghost Tears",
+      "ean": "0889853970896"
+    },
+    {
+      "al": 19195,
+      "titel": "Ghost in the Shell: Arise - Border 4: Ghost Stands Alone",
+      "ean": "0889853970896"
+    },
+    {
+      "al": 19255,
+      "titel": "Samurai Girls 2: Samurai Bride Specials",
+      "ean": "7630017530219"
+    },
+    {
+      "al": 19671,
+      "titel": "Free! Short Movies",
+      "ean": "7630017508355"
+    },
+    {
+      "al": 20455,
+      "titel": "Super Sonico The Animation",
+      "ean": "7630017529848"
+    },
+    {
+      "al": 20496,
+      "titel": "Sekai Seifuku: World Conquest Zvezda Plot",
+      "ean": "7630017504913"
+    },
+    {
+      "al": 20506,
+      "titel": "Atelier Escha & Logy: Alchemists of the Dusk Sky",
+      "ean": "4260495761367"
+    },
+    {
+      "al": 20572,
+      "titel": "Kill la Kill: Episode 25 - Erneuter Abschied",
+      "ean": "7630017541895"
+    },
+    {
+      "al": 20590,
+      "titel": "Rage of Bahamut: Genesis",
+      "ean": "4260495766966"
+    },
+    {
+      "al": 20603,
+      "titel": "Kuroko’s Basketball: Kannst du das gleich nochmal machen?",
+      "ean": "4260497796558"
+    },
+    {
+      "al": 20606,
+      "titel": "Black Butler: Book of Circus",
+      "ean": "7640105239429"
+    },
+    {
+      "al": 20602,
+      "titel": "Amagi Brilliant Park",
+      "ean": "7630017527202"
+    },
+    {
+      "al": 20767,
+      "titel": "Date a Live II: Kurumi Star Festival",
+      "ean": "4260497792956"
+    },
+    {
+      "al": 20905,
+      "titel": "Tenkai Knights: Die Tenkai Ritter",
+      "ean": "7630017502988"
+    },
+    {
+      "al": 20779,
+      "titel": "Beyond the Boundary: Kyoukai no Kanata - Morgendämmerung",
+      "ean": "7630017527448"
+    },
+    {
+      "al": 20711,
+      "titel": "Re:␣Hamatora",
+      "ean": "7630017504531"
+    },
+    {
+      "al": 20695,
+      "titel": "Sekai Seifuku: World Conquest Zvezda Plot - Operation “Neues Zvezda”",
+      "ean": "7630017504913"
+    },
+    {
+      "al": 20750,
+      "titel": "Maken-ki! Privates",
+      "ean": "7630017544742"
+    },
+    {
+      "al": 20724,
+      "titel": "Chaika, die Sargprinzessin OVA",
+      "ean": "4260408051622"
+    },
+    {
+      "al": 20730,
+      "titel": "Tales of Zestiria: Dawn of the Shepherd",
+      "ean": "4020628551988"
+    },
+    {
+      "al": 20769,
+      "titel": "No Game No Life OVAs",
+      "ean": "4020628553975"
+    },
+    {
+      "al": 20835,
+      "titel": "One Piece 3D2Y: Überwinde Ace’s Tod! Das Gelübde der Kameraden",
+      "ean": "7630017507457"
+    },
+    {
+      "al": 20775,
+      "titel": "Akame ga Kill! Theater",
+      "ean": "7630017505903"
+    },
+    {
+      "al": 20862,
+      "titel": "Fate/Kaleid Liner Prisma Illya 2wei! Die Magical Girls auf Onsen-Reise",
+      "ean": "7630017543530"
+    },
+    {
+      "al": 21091,
+      "titel": "Free Extra! Verbotenes aufs Ganze gehen",
+      "ean": "7630017508379"
+    },
+    {
+      "al": 20829,
+      "titel": "Seraph of the End",
+      "ean": "4020628604127"
+    },
+    {
+      "al": 20839,
+      "titel": "Triage X",
+      "ean": "7630017511607"
+    },
+    {
+      "al": 21155,
+      "titel": "Sword Art Offline II",
+      "ean": "7630017538390"
+    },
+    {
+      "al": 21007,
+      "titel": "Wolf Girl & Black Prince: Misstrauen - Happening Kiss",
+      "ean": "7630017511676"
+    },
+    {
+      "al": 21190,
+      "titel": "The Perfect Insider",
+      "ean": "0889853570393"
+    },
+    {
+      "al": 20993,
+      "titel": "Seraph of the End: Battle in Nagoya",
+      "ean": "4020628604127"
+    },
+    {
+      "al": 20997,
+      "titel": "Charlotte",
+      "ean": "0889853572090"
+    },
+    {
+      "al": 21056,
+      "titel": "Ghost in the Shell: Arise - Pyrophoric Cult",
+      "ean": "0889853971091"
+    },
+    {
+      "al": 21032,
+      "titel": "Die Abenteuer des jungen Sinbad – Movie 1",
+      "ean": "7630017500267"
+    },
+    {
+      "al": 21049,
+      "titel": "ReLIFE",
+      "ean": "7630017543301"
+    },
+    {
+      "al": 21077,
+      "titel": "Amagi Brilliant Park: Keine Zeit zum Ausruhen!",
+      "ean": "7630017527202"
+    },
+    {
+      "al": 21338,
+      "titel": "Triage X: Recollection XOXO",
+      "ean": "7630017511607"
+    },
+    {
+      "al": 21180,
+      "titel": "Saekano: How to Raise a Boring Girlfriend.flat",
+      "ean": "7630017543585"
+    },
+    {
+      "al": 21505,
+      "titel": "Ajin - Film 2: Collision",
+      "ean": "7630017530875"
+    },
+    {
+      "al": 21681,
+      "titel": "Ajin - Film 3: Clash",
+      "ean": "7630017530875"
+    },
+    {
+      "al": 21235,
+      "titel": "Kuroko’s Basketball: Das Beste Geschenk",
+      "ean": "4260497796565"
+    },
+    {
+      "al": 21325,
+      "titel": "Fate/Kaleid Liner Prisma Illya 2wei Herz! Mini-Episoden",
+      "ean": "7630017543530"
+    },
+    {
+      "al": 21248,
+      "titel": "Persona 3: The Movie 4 - Winter of Rebirth",
+      "ean": "7630017509253"
+    },
+    {
+      "al": 21493,
+      "titel": "Sky Wizards Academy OVA: Lecty, die Tierpflegerin",
+      "ean": "4260495763866"
+    },
+    {
+      "al": 21387,
+      "titel": "Bikini Warriors: Seinen Kunden zeigt man natürlich Dinge, die sie nicht kennen",
+      "ean": "4020628652753"
+    },
+    {
+      "al": 21230,
+      "titel": "One Piece: Episode of Sabo - Das Band der 3 Brüder, die wundersame Wiedervereinigung und die vererbte Entschlossenheit",
+      "ean": "7630017515384"
+    },
+    {
+      "al": 21279,
+      "titel": "Highschool D×D BorN: Mini-Episoden",
+      "ean": "7630017508065"
+    },
+    {
+      "al": 21123,
+      "titel": "Drifters",
+      "ean": "5053083132156"
+    },
+    {
+      "al": 21318,
+      "titel": "Fate/Stay Night: Unlimited Blade Works - Sunny Day",
+      "ean": "7630017502124"
+    },
+    {
+      "al": 21339,
+      "titel": "Charlotte Special: Starke Persönlichkeiten",
+      "ean": "0889853572090"
+    },
+    {
+      "al": 21462,
+      "titel": "Pretty Guardian Sailor Moon Crystal Season III",
+      "ean": "7630017507709"
+    },
+    {
+      "al": 21390,
+      "titel": "The Asterisk War II",
+      "ean": "7630017524386"
+    },
+    {
+      "al": 21414,
+      "titel": "Aoharu × Machinegun: Das Schlachtfeld der Bestien!",
+      "ean": "4260495764771"
+    },
+    {
+      "al": 21416,
+      "titel": "One Punch Man OVAs",
+      "ean": "7630017531209"
+    },
+    {
+      "al": 21368,
+      "titel": "Die Abenteuer des jungen Sinbad – Movie 2: Die magische Wunderlampe",
+      "ean": "7630017500267"
+    },
+    {
+      "al": 100658,
+      "titel": "Die Abenteuer des jungen Sinbad – Movie 3: Das wundersame Tor",
+      "ean": "7630017500267"
+    },
+    {
+      "al": 21711,
+      "titel": "91 Days",
+      "ean": "4260623480344"
+    },
+    {
+      "al": 98814,
+      "titel": "Dimension W OVA: Do Robots Dream of Bathhouses?",
+      "ean": "7630017514929"
+    },
+    {
+      "al": 21791,
+      "titel": "Bungo Stray Dogs: Der Einzelgänger",
+      "ean": "4260623480443"
+    },
+    {
+      "al": 21790,
+      "titel": "Joker Game: Die Abenteuer der Schwarzen Katze Yoru",
+      "ean": "4260623480481"
+    },
+    {
+      "al": 21830,
+      "titel": "Atom: The Beginning",
+      "ean": "4061229056717"
+    },
+    {
+      "al": 87488,
+      "titel": "Fate/Kaleid Liner Prisma Illya 3rei!! Mini-Episoden",
+      "ean": "7630017543530"
+    },
+    {
+      "al": 97815,
+      "titel": "Fate/Grand Order: First Order",
+      "ean": "7630017513137"
+    },
+    {
+      "al": 97922,
+      "titel": "Inuyashiki Last Hero",
+      "ean": "4061229099615"
+    },
+    {
+      "al": 98778,
+      "titel": "91 Days: Day 13",
+      "ean": "4260623480344"
+    },
+    {
+      "al": 98202,
+      "titel": "Tsukigakirei",
+      "ean": "4260623484632"
+    },
+    {
+      "al": 98878,
+      "titel": "My First Girlfriend Is a Gal OVA",
+      "ean": "7630017510570"
+    },
+    {
+      "al": 98635,
+      "titel": "ReLIFE: Final Arc",
+      "ean": "7630017543301"
+    },
+    {
+      "al": 98820,
+      "titel": "Just Because!",
+      "ean": "7630017500700"
+    },
+    {
+      "al": 100979,
+      "titel": "ACCA: 13-Territory Inspection Dept. OVAs",
+      "ean": "4260623482713"
+    },
+    {
+      "al": 100469,
+      "titel": "Granblue Fantasy: The Animation - OVA2",
+      "ean": "7630017531605"
+    },
+    {
+      "al": 99420,
+      "titel": "Girls’ Last Tour",
+      "ean": "4061229057110"
+    },
+    {
+      "al": 99531,
+      "titel": "Devils’ Line",
+      "ean": "4061229104012"
+    },
+    {
+      "al": 100780,
+      "titel": "Legend of the Galactic Heroes: Die Neue These",
+      "ean": "4061229131711"
+    },
+    {
+      "al": 100332,
+      "titel": "Kokkoku: Moment für Moment",
+      "ean": "4061229102766"
+    },
+    {
+      "al": 100523,
+      "titel": "Eromanga Sensei OVA",
+      "ean": "7630017538321"
+    },
+    {
+      "al": 100675,
+      "titel": "Saekano the Movie: Finale",
+      "ean": "7630017507730"
+    },
+    {
+      "al": 102347,
+      "titel": "K: Seven Stories Movie 3 - Side:Green - The Overwritten World",
+      "ean": "4260623481648"
+    },
+    {
+      "al": 102348,
+      "titel": "K: Seven Stories Movie 4 - Lost Small World - Outside the Cage",
+      "ean": "4260623481662"
+    },
+    {
+      "al": 102832,
+      "titel": "Devils’ Line: Anytime Anywhere",
+      "ean": "4061229104012"
+    },
+    {
+      "al": 103588,
+      "titel": "Free! Dive to the Future: Warmup im Vorfrühling",
+      "ean": "7630017544605"
+    },
+    {
+      "al": 104325,
+      "titel": "Why the Hell Are You Here, Teacher!?",
+      "ean": "7630017538086"
+    },
+    {
+      "al": 104679,
+      "titel": "Chidori RSC: Rifle Is Beautiful",
+      "ean": "4260039675402"
+    },
+    {
+      "al": 104721,
+      "titel": "Laidbackers",
+      "ean": "4260039675358"
+    },
+    {
+      "al": 105245,
+      "titel": "W’z OVA",
+      "ean": "4260623485660"
+    },
+    {
+      "al": 113924,
+      "titel": "Why the Hell Are You Here, Teacher!? Episode 13",
+      "ean": "7630017538086"
+    },
+    {
+      "al": 108945,
+      "titel": "One Punch Man Season 2 OVAs",
+      "ean": "7630017540539"
+    },
+    {
+      "al": 111729,
+      "titel": "Arifureta: From Commonplace to World’s Strongest OVAs",
+      "ean": "4260497794707"
+    },
+    {
+      "al": 111944,
+      "titel": "On-Gaku: Our Sound",
+      "ean": "4262457850171"
+    },
+    {
+      "al": 112125,
+      "titel": "Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Familia Myth II OVA",
+      "ean": "7630017506092"
+    },
+    {
+      "al": 112323,
+      "titel": "Arifureta: From Commonplace to World’s Strongest 2nd Season",
+      "ean": "4260497794721"
+    },
+    {
+      "al": 113864,
+      "titel": "Special 7: Special Crime Investigation Unit - Ein Jahr zuvor: Die Leiden des jungen Nijo",
+      "ean": "4260039675501"
+    },
+    {
+      "al": 118936,
+      "titel": "Marudase Kintaro",
+      "ean": "7630017502667"
+    },
+    {
+      "al": 138103,
+      "titel": "How Heavy Are the Dumbbells You Lift? Gnadenlose Trainingsstunde",
+      "ean": "7630017513182"
+    },
+    {
+      "al": 124896,
+      "titel": "Bear Bear Bear Kuma!",
+      "ean": "7630017529480"
+    },
+    {
+      "al": 127863,
+      "titel": "Bear Bear Bear Kuma! Special: Der Bärdam",
+      "ean": "7630017529480"
+    },
+    {
+      "al": 129193,
+      "titel": "Virgin Road: Die Henkerin und ihre Art zu leben",
+      "ean": "4260497796640"
+    },
+    {
+      "al": 132232,
+      "titel": "Re:cycle of the Penguindrum",
+      "ean": "7630017536228"
+    },
+    {
+      "al": 136080,
+      "titel": "Magia Record: Puella Magi Madoka Magica Side Story Final Season - Dawn of a Shallow Dream",
+      "ean": "7630017547750"
+    },
+    {
+      "al": 141400,
+      "titel": "Peter Grill and the Philosopher’s Time: Super Extra",
+      "ean": "4260497794523"
+    },
+    {
+      "al": 143846,
+      "titel": "Arifureta: From Commonplace to World’s Strongest - Über Umwege zum stärksten der Welt",
+      "ean": "4260497794721"
+    },
+    {
+      "al": 146921,
+      "titel": "Arifureta: From Commonplace to World’s Strongest - Die wundersame Begegnung und das phantasmagorische Abenteuer",
+      "ean": "4260497794721"
+    },
+    {
+      "al": 151126,
+      "titel": "I’m Quitting Heroing OVA",
+      "ean": "4260623489361"
+    },
+    {
+      "al": 153791,
+      "titel": "Made in Abyss: Mit Papa",
+      "ean": "4061229360418"
+    },
+    {
+      "al": 156001,
+      "titel": "The Eminence in Shadow: Mini Episoden",
+      "ean": "7630017533548"
+    },
+    {
+      "al": 158869,
+      "titel": "Pokémon: Blauer Himmel in der Ferne!",
+      "ean": "4006448772956"
+    },
+    {
+      "al": 177686,
+      "titel": "Die letzte Blüte",
+      "ean": "4020628526801"
+    },
+    {
+      "al": 105,
+      "titel": "Boys Be...",
+      "ean": "4038925191745"
+    },
+    {
+      "al": 136668,
+      "titel": "BeyWheelz",
+      "ean": "4029759083078"
+    },
+    {
+      "al": 10005879,
+      "titel": "Gosho Aoyama’s Collection of Short Stories (2)",
+      "ean": "7630017509604"
+    },
+    {
+      "al": 10006828,
+      "titel": "Spice and Wolf: Die Wölfin und der Schweif des Glücks",
+      "ean": "7630017528216"
+    },
+    {
+      "al": 10006864,
+      "titel": "Angel Beats! Stairway to Heaven",
+      "ean": "0888430690493"
+    },
+    {
+      "al": 10006984,
+      "titel": "Durarara!!: Gottes Mühlen mahlen langsam, aber sicher",
+      "ean": "0889853790098"
+    },
+    {
+      "al": 10006990,
+      "titel": "Black Butler 2: Making of Black Butler",
+      "ean": "7630017505453"
+    },
+    {
+      "al": 10006994,
+      "titel": "Black Butler 2: Ciel im Wunderland",
+      "ean": "7630017505453"
+    },
+    {
+      "al": 10007051,
+      "titel": "K-On!! Planungssitzung!",
+      "ean": "7630017543172"
+    },
+    {
+      "al": 10007052,
+      "titel": "K-On!! Besuch!",
+      "ean": "7630017543172"
+    },
+    {
+      "al": 10007069,
+      "titel": "K-On! Extrafolge: Wintertag!",
+      "ean": "7630017543172"
+    },
+    {
+      "al": 10009303,
+      "titel": "Arjuna: Vor der Geburt",
+      "ean": "4021924077769"
+    },
+    {
+      "al": 10009632,
+      "titel": "Manga Love Story: The One And Only Step Up Love Story",
+      "ean": "4006448368616"
+    },
+    {
+      "al": 10009647,
+      "titel": "Mermaid Forest: Schatten der Unsterblichkeit",
+      "ean": "4042564021028"
+    },
+    {
+      "al": 10009991,
+      "titel": "Rage of Bahamut: Genesis - Special 6.5 Zusammenfassung",
+      "ean": "4260394335706"
+    },
+    {
+      "al": 10010005,
+      "titel": "Fate/Stay Night: Unlimited Blade Works - Prolog",
+      "ean": "7630017502124"
+    },
+    {
+      "al": 10010468,
+      "titel": "Blood Blockade Battlefront: Trotz allem - Die besten und schlechtesten Zeiten",
+      "ean": "4020628589226"
+    },
+    {
+      "al": 10010586,
+      "titel": "Detektiv Conan Making-of: Das mysteriöse Mordkomplott",
+      "ean": "7630017509604"
+    },
+    {
+      "al": 10011387,
+      "titel": "Saekano: How to Raise a Boring Girlfriend - Fan-Service der Liebe und Jugend",
+      "ean": "7630017543561"
+    },
+    {
+      "al": 10011570,
+      "titel": "Tales of Zestiria the X Prologue: The Age of Chaos",
+      "ean": "4020628551988"
+    },
+    {
+      "al": 10011635,
+      "titel": "Bikini Warriors (Episode 14+15)",
+      "ean": "4020628652753"
+    },
+    {
+      "al": 10011938,
+      "titel": "Pokémon: Die Serie - XYZ: Die Legende von X, Y und Z!",
+      "ean": "4006448773977"
+    },
+    {
+      "al": 10012084,
+      "titel": "Samurai Gun: Unauslöschbare Vergangenheit",
+      "ean": "0886973576090"
+    },
+    {
+      "al": 10012133,
+      "titel": "Miraculous: Eine böse Weihnachtsüberraschung",
+      "ean": "4029759151975"
+    },
+    {
+      "al": 10012341,
+      "titel": "My Hero Academia: Superheldennotizen",
+      "ean": "7630017529220"
+    },
+    {
+      "al": 10012390,
+      "titel": "Saekano: How to Raise a Boring Girlfriend.flat - Fan Service der Liebe und reinen Herzens",
+      "ean": "7630017543585"
+    },
+    {
+      "al": 10012493,
+      "titel": "Tsukigakirei: Wie Alles Enstand",
+      "ean": "4260623484632"
+    },
+    {
+      "al": 10013220,
+      "titel": "Bikini Warriors: Auch abseits der Figuren wollten wir etwas Schönes erzählen",
+      "ean": "4020628652753"
+    },
+    {
+      "al": 10013560,
+      "titel": "Highschool D×D Hero: Holy hinter der Turnhalle",
+      "ean": "7630017534941"
+    },
+    {
+      "al": 10013612,
+      "titel": "Sword Art Online Alternative: Gun Gale Online - Refrain",
+      "ean": "7630017531551"
+    },
+    {
+      "al": 10013694,
+      "titel": "Kickers (Harry-Episoden)",
+      "ean": "7630017513410"
+    },
+    {
+      "al": 10013695,
+      "titel": "Kickers: Unsere Legende",
+      "ean": "7630017513410"
+    },
+    {
+      "al": 10014175,
+      "titel": "Sword Art Online: Alicization - Recollection",
+      "ean": "7630017524584"
+    },
+    {
+      "al": 10014211,
+      "titel": "Midnight Occult Civil Servants: Gefangen in der Zeitschleife",
+      "ean": "4260495767857"
+    },
+    {
+      "al": 10014281,
+      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Veldoras Tagebuch",
+      "ean": "7630017535269"
+    },
+    {
+      "al": 10014497,
+      "titel": "Danmachi: Is It Wrong to Try to Pick Up Girls in a Dungeon? Familia Myth II: Episode 0",
+      "ean": "4260039675969"
+    },
+    {
+      "al": 10014631,
+      "titel": "L/R: Licensed by Royalty – Sweet Enemies in the Same Desert",
+      "ean": "9783938881293"
+    },
+    {
+      "al": 10014663,
+      "titel": "Sword Art Online: Alicization - War of Underworld Reflection",
+      "ean": "7427040698203"
+    },
+    {
+      "al": 10014867,
+      "titel": "Re:Zero - Starting Life in Another World: Director’s Cut",
+      "ean": "7630017538857"
+    },
+    {
+      "al": 10014885,
+      "titel": "Chidori RSC: Rifle Is Beautiful - Die Landesmeisterschaft ist nah",
+      "ean": "4260039675402"
+    },
+    {
+      "al": 10014908,
+      "titel": "Kandagawa Jet Girls: Höhepunkte",
+      "ean": "4020628608309"
+    },
+    {
+      "al": 10015206,
+      "titel": "Baki: Staatsfeind Nummer 1",
+      "ean": "7630017500014"
+    },
+    {
+      "al": 10015492,
+      "titel": "Super HxEros: Der HxEros-Bericht",
+      "ean": "7630017538383"
+    },
+    {
+      "al": 10015501,
+      "titel": "Sword Art Online: Alicization - War of Underworld Episode 12.5",
+      "ean": "7630017523228"
+    },
+    {
+      "al": 10015876,
+      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Hinata Sakaguchi",
+      "ean": "7630017541048"
+    },
+    {
+      "al": 10015966,
+      "titel": "The Promised Neverland Season 2 Episode 5.5",
+      "ean": "7630017538406"
+    },
+    {
+      "al": 10016435,
+      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Veldoras Tagebuch 2",
+      "ean": "7630017541048"
+    },
+    {
+      "al": 10016980,
+      "titel": "The Faraway Paladin - Zusammenfassung: Der eingeschlagene Weg",
+      "ean": "7630017536846"
+    },
+    {
+      "al": 10018499,
+      "titel": "Mushoku Tensei: Jobless Reincarnation - Der Leibwächter Fitts",
+      "ean": "7630017536532"
+    },
+    {
+      "al": 10018543,
+      "titel": "Regina Regenbogen",
+      "ean": "4262477519959"
+    },
+    {
+      "al": 10019141,
+      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Diablos Tagebuch",
+      "ean": "7630017538963"
+    },
+    {
+      "al": 10019221,
+      "titel": "My Hero Academia: Memories",
+      "ean": "7630017539205"
+    },
+    {
+      "al": 10019260,
+      "titel": "Gurren Lagann: Es gibt ein paar Dinge, die ich unbedingt sehen muss",
+      "ean": "7630017544988"
+    },
+    {
+      "al": 10019810,
+      "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Nebengeschichte - Luminas’ Erinnerungen",
+      "ean": "7630017539007"
+    }
+  ]
+}

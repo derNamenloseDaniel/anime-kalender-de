@@ -8,6 +8,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { parse } from 'yaml'
 import { laeufeVon, laufTitel, main, pruefpflichtig, starte, ziel } from './pr-pruefer-start.mjs'
+import { fileURLToPath } from 'node:url'
 
 const fehler = []
 const gleich = (name, ist, soll) => {
@@ -84,7 +85,7 @@ try {
   gleich('main: PR nicht lesbar: Exit 1 mit Grund, keine Ausgabe', [kaputt.code, kaputt.ausgabe, kaputt.zeilen.some((z) => z.includes('FEHLGESCHLAGEN PR 7') && z.includes('404'))], [1, '', true])
   // CLI wie im Job `ziel`: ungültige Eingabe -> Exit 1 als eigener Prozess (process.exit(main())), nichts abgerufen.
   const { spawnSync } = await import('node:child_process')
-  const cli = spawnSync(process.execPath, [new URL('./pr-pruefer-start.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], { encoding: 'utf8', timeout: 30_000, windowsHide: true, env: { PATH: process.env.PATH, GITHUB_REPOSITORY: 'o/r', PR_EINGABE: 'x' } })
+  const cli = spawnSync(process.execPath, [fileURLToPath(new URL('./pr-pruefer-start.mjs', import.meta.url))], { encoding: 'utf8', timeout: 30_000, windowsHide: true, env: { PATH: process.env.PATH, GITHUB_REPOSITORY: 'o/r', PR_EINGABE: 'x' } })
   gleich('Prozess: ungültige PR-Eingabe -> Exit 1 mit FEHLGESCHLAGEN', [cli.status, cli.stdout.includes('Prüfer-Ziel: FEHLGESCHLAGEN')], [1, true])
 } finally {
   fs.rmSync(ordner, { recursive: true, force: true })

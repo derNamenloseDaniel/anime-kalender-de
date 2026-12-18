@@ -1,5 +1,6 @@
 /**
- * Titel mit nur dem aniSearch-Artikel als Weg bekommen zusätzlich die Amazon-Suche nach der EAN derselben Ausgabe.
+ * Titel mit nur dem aniSearch-Artikel als Weg bekommen zusätzlich die Amazon-Produktseite der EAN derselben Ausgabe, wenn
+ * `data/disc-asin.json` ihre ASIN kennt; nie eine Suche (17.12.2026).
  * Läuft den echten Abschluss `schliesseWegeAb` (11-wege-abschluss) gegen einen Wegwerf-Ordner (`AK_ROOT`); Ausgaben und Artikel sind Kulisse.
  * Ohne den Aufruf im Abschluss — oder vor `bereinigeWege` — bleibt der Händler-Weg weg: dann wird dieser Test rot.
  */
@@ -59,12 +60,15 @@ const artikel = {
 }
 const ani = { name: 'aniSearch', url: A1, kind: 'buy' as const, zugang: 'kauf' as const }
 const amazon = { name: 'Amazon', url: 'https://www.amazon.de/dp/B0HGB36K4K', kind: 'buy' as const, zugang: 'kauf' as const }
+const P = (asin: string) => `https://www.amazon.de/dp/${asin}`
+const ASIN = { '4020628530846': 'B0EAN00001', '7630017528209': 'B0EAN00002', '3333333333338': 'B0EAN00003' }
 const titel = (id: number, extra: object = {}) => ({ id, streams: [], keywords: [], genres: [], watchLinks: [{ ...ani }], ...extra })
 
 try {
   mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
   writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), JSON.stringify(ausgaben))
   writeFileSync(join(wurzel, 'data', 'anisearch-artikel.json'), JSON.stringify(artikel))
+  writeFileSync(join(wurzel, 'data', 'disc-asin.json'), JSON.stringify({ zuordnung: ASIN }))
   // Handdateien, die der Abschluss ohne Rückfallwert liest: leer genügt.
   for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml']) writeFileSync(join(wurzel, 'data', leer), '[]\n')
   // Die Marke eines Titels (`deutschMarke`) liest die Brücke samt Handdatei der aniSearch-Kennungen.
@@ -110,19 +114,19 @@ try {
     belegFuer: () => undefined,
   })
   const ws = (id: number) => (t.find((x) => x.id === id)!.watchLinks as { name: string; url: string; kind: string; zugang?: string }[])
-  const ean = (id: number) => ws(id).filter((w) => w.url.startsWith('https://www.amazon.de/s?k='))
+  const ean = (id: number) => ws(id).filter((w) => w.url.startsWith('https://www.amazon.de/dp/B0EAN'))
 
   console.log('\nBau (schliesseWegeAb):')
-  pruefe('nur aniSearch, EAN der ersten Ausgabe: Amazon-Suche dahinter', ws(900601).length === 2 && ws(900601)[1]!.url === 'https://www.amazon.de/s?k=4020628530846', ws(900601))
+  pruefe('nur aniSearch, EAN der ersten Ausgabe: Amazon-Produktseite dahinter', ws(900601).length === 2 && ws(900601)[1]!.url === P('B0EAN00001'), ws(900601))
   pruefe('Weg ist ein Kaufweg „Amazon“ mit Zugangsart kauf', ws(900601)[1]!.name === 'Amazon' && ws(900601)[1]!.kind === 'buy' && ws(900601)[1]!.zugang === 'kauf', ws(900601)[1])
   pruefe('aniSearch-Weg bleibt unverändert vorn', ws(900601)[0]!.url === A1, ws(900601)[0])
   pruefe('mit Stream: kein EAN-Weg', ean(900602).length === 0, ws(900602))
   pruefe('mit Amazon-Handlink neben aniSearch: unverändert', ws(900603).length === 2 && ean(900603).length === 0, ws(900603))
   pruefe('Amazon-Handlink + später angelegter aniSearch-Weg: kein EAN-Weg daneben', ws(900604).length === 2 && ean(900604).length === 0, ws(900604))
   pruefe('Artikel ohne EAN: kein Weg', ean(900605).length === 0, ws(900605))
-  pruefe('Titel ohne Wege (hier: nur Disc-Weg aus Phase 11-1) bekommt die EAN-Suche der ersten Ausgabe', ws(900606).length === 2 && ws(900606)[1]!.url === 'https://www.amazon.de/s?k=4020628530846', ws(900606))
+  pruefe('Titel ohne Wege (hier: nur Disc-Weg aus Phase 11-1) bekommt die Produktseite der ersten Ausgabe', ws(900606).length === 2 && ws(900606)[1]!.url === P('B0EAN00001'), ws(900606))
   pruefe('zwei Ausgaben am selben Tag, verschieden: keine eindeutige EAN, kein Weg', ean(900607).length === 0, ws(900607))
-  pruefe('erste Ausgabe nur Japanisch/Englisch, zweite Deutsch: EAN der deutschen', ean(900609).length === 1 && ean(900609)[0]!.url === 'https://www.amazon.de/s?k=7630017528209', ws(900609))
+  pruefe('erste Ausgabe nur Japanisch/Englisch, zweite Deutsch: EAN der deutschen', ean(900609).length === 1 && ean(900609)[0]!.url === P('B0EAN00002'), ws(900609))
   pruefe('Artikel nur Japanisch/Englisch: kein Weg', ean(900610).length === 0, ws(900610))
   pruefe('Artikel ohne Audio-Feld: kein Weg', ean(900611).length === 0, ws(900611))
   pruefe('nur Bonus neben einer Serie auf der Ausgabe: kein Weg (Tonspur gilt der Serie)', ean(900612).length === 0, ws(900612))
@@ -131,13 +135,16 @@ try {
   pruefe('Bonus neben der Serie, Dub-Liste `c`: EAN-Weg', ean(900616).length === 1, ws(900616))
   pruefe('Bonus neben der Serie, Dub-Liste `p` (geplant): kein Weg', ean(900617).length === 0, ws(900617))
   pruefe('Titel ohne Ausgabeliste (aniSearch von anderswo): kein EAN-Weg', ws(900608).length === 1 && ean(900608).length === 0, ws(900608))
+  pruefe('kein Weg ist eine Amazon-Suche', t.every((x) => ws(x.id).every((w) => !/amazon\.de\/s\?/.test(w.url))), t.map((x) => ws(x.id)))
 
   console.log('\nZählung (ergaenzeEanHaendlerWege):')
   const { ergaenzeEanHaendlerWege } = await import('./lib/disc-haendler-weg.ts')
   const { discIndexLaden } = await import('./lib/disc-ean.ts')
   const frisch = [titel(900601), titel(900605), titel(900608), titel(900602, { streams: [{ platform: 'netflix' }] }), titel(900602, { watchLinks: [] }), titel(900612, { anisearchId: 777 })]
   const anzahl = ergaenzeEanHaendlerWege(frisch as never, discIndexLaden())
-  pruefe('zählt genau die Titel, die den Weg bekamen (1 von 6) und nennt den Bonus-Titel ohne Marke', anzahl.gesetzt === 1 && anzahl.nebenbei.join() === '900612', anzahl)
+  pruefe('zählt genau die Titel, die den Weg bekamen (1 von 6) und nennt den Bonus-Titel ohne Marke', anzahl.gesetzt === 1 && anzahl.nebenbei.join() === '900612' && anzahl.ohneAsin.length === 0, anzahl)
+  const ohne = ergaenzeEanHaendlerWege([titel(900601), titel(900605)] as never, { ...discIndexLaden(), asin: {} })
+  pruefe('EAN ohne bekannte ASIN: kein Weg, Titel mit EAN auf der Restliste', ohne.gesetzt === 0 && ohne.ohneAsin.length === 1 && ohne.ohneAsin[0]!.id === 900601 && ohne.ohneAsin[0]!.ean === '4020628530846', ohne)
 
   console.log('\nDisc-Beleg am Titel (discBonusAnwenden):')
   const { discBonusAnwenden } = await import('./lib/disc-bonus.ts')

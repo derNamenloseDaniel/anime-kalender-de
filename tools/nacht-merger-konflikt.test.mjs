@@ -101,6 +101,7 @@ function welt(prs, o = {}) {
       log.aufrufe.push(`labelEntfernen ${n} ${label}`)
     },
     pruefungLaeuft: () => false,
+    prueferLaeufe: () => [],
     uebernahmeAnstossen: () => {},
     zugStand: (p) => p,
     checksVon: () => [],

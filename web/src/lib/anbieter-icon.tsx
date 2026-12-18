@@ -77,7 +77,7 @@ const MAX_BREITE = 2.8
  * (Crunchyroll)" ist ein Prime-Weg. Für das Zeichen zählt, wo man landet.
  */
 export function anbieterDatei(was: string): string | undefined {
-  const kern = was.toLowerCase().replace(/\s*\(.*$/, '').trim()
+  const kern = was.toLowerCase().replace(/(^|\S)\s*\(.*$/, '$1').trim()
   if (DATEI[kern]) return DATEI[kern]
   const plattform = plattformVonWegName(was)
   if (plattform && DATEI[plattform]) return DATEI[plattform]

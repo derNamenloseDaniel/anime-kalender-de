@@ -5,13 +5,18 @@
  * Aufruf: node tools/pr-mergen.mjs <PR>   Exit 2: Aufruf falsch; sonst der Exit des gescheiterten Schritts.
  * Exit 7 (15.12.2026, Lehre 294): der PR war ein Entwurf (Hook `pruefer-entwurf.js`). Das Werkzeug setzt `gh pr ready` und mergt nicht:
  * `ready_for_review` startet die Prüfkette neu, und ein Push während des Entwurfs hatte nur übersprungene Jobs. Nach grüner Kette erneut aufrufen.
+ * Exit 8 (18.12.2026, PR 7246): für den Kopf läuft oder wartet noch ein Prüfer-Lauf (`pruefer-laeuft.mjs`); Exit 9: der Abruf scheiterte
+ * (kein Lauf gilt nicht als Beleg). Nach Ende des Laufs erneut aufrufen.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { pruefLaeufeLesen, pruefLaufAmKopf, pruefLaufText } from './pruefer-laeuft.mjs'
 
 const FRIST_GH_MS = 60000
 const FRIST_NACHRECHNEN_MS = 300000
 export const EXIT_ENTWURF = 7
+export const EXIT_PRUEFER_LAEUFT = 8
+export const EXIT_PRUEFER_ABRUF = 9
 
 /** PR-Nummer aus den Argumenten oder null. */
 export function prNummer(argv) {
@@ -30,13 +35,24 @@ export function mergeArgumente(nr, titel, kopf) {
  * Ein Entwurf wird nur auf bereit gesetzt (Exit 7, oder der Exit von `bereit`). Der Kopf wird vor dem Nachrechnen gelesen;
  * ist das Nachrechnen nicht 0, wird nicht gemergt.
  */
-export function ablauf(nr, { lies, bereit, rechneNach, merge }) {
+export function ablauf(nr, { lies, prueferLaeufe, bereit, rechneNach, merge }) {
   if (lies('isDraft') === 'true') {
     const b = bereit()
     console.error(b === 0 ? `PR ${nr} war ein Entwurf: auf bereit gesetzt, Kette läuft neu. Nach grüner Kette erneut aufrufen.` : `PR ${nr} ist ein Entwurf, gh pr ready scheiterte (Exit ${b}).`)
     return b === 0 ? EXIT_ENTWURF : b
   }
   const kopf = lies('headRefOid')
+  let lauf
+  try {
+    lauf = pruefLaufAmKopf(prueferLaeufe(), nr, kopf)
+  } catch (e) {
+    console.error(`PR ${nr}: Prüfer-Läufe nicht abrufbar, kein Merge (${String(e.message).split('\n')[0]})`)
+    return EXIT_PRUEFER_ABRUF
+  }
+  if (lauf !== null) {
+    console.error(`PR ${nr}: ${pruefLaufText(lauf)}`)
+    return EXIT_PRUEFER_LAEUFT
+  }
   const nach = rechneNach()
   if (nach !== 0) return nach
   return merge(mergeArgumente(nr, lies('title'), kopf))
@@ -47,6 +63,7 @@ function main() {
   if (!nr) { console.error('Aufruf: node tools/pr-mergen.mjs <PR>'); process.exit(2) }
   const exit = ablauf(nr, {
     lies: (feld) => execFileSync('gh', ['pr', 'view', nr, '--json', feld, '-q', `.${feld}`], { encoding: 'utf8', timeout: FRIST_GH_MS }).trim(),
+    prueferLaeufe: () => pruefLaeufeLesen((args) => execFileSync('gh', args, { encoding: 'utf8', timeout: FRIST_GH_MS })),
     bereit: () => spawnSync('gh', ['pr', 'ready', nr], { stdio: 'inherit', timeout: FRIST_GH_MS }).status ?? 1,
     rechneNach: () => spawnSync(process.execPath, ['tools/pr-nachrechnen.mjs', nr], { stdio: 'inherit', timeout: FRIST_NACHRECHNEN_MS }).status ?? 1,
     merge: (args) => spawnSync('gh', args, { stdio: 'inherit', timeout: FRIST_GH_MS }).status ?? 1,

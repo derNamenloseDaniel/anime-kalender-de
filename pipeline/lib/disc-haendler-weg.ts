@@ -2,16 +2,17 @@
  * **Händler-Weg aus der EAN für Titel, die nur den aniSearch-Artikel als Bezugsweg haben.**
  *
  * Der Kauflink aus der EAN (`disc-ean.ts`) hing bisher nur an Disc-Terminen in `releases.json`. Ein Titel mit belegter
- * deutscher Disc-Ausgabe, aber ohne Termin, zeigte nur den aniSearch-Artikel. Hier bekommt er zusätzlich dieselbe
- * Amazon-Suche nach der EAN einer deutschen Ausgabe (Tonspurzeile des Artikels nennt „Deutsch“; ohne Audio-Feld kein Weg).
+ * deutscher Disc-Ausgabe, aber ohne Termin, zeigte nur den aniSearch-Artikel. Hier bekommt er zusätzlich die Amazon-Produktseite
+ * der EAN einer deutschen Ausgabe (Tonspurzeile des Artikels nennt „Deutsch“; ohne Audio-Feld kein Weg), sofern
+ * `data/disc-asin.json` ihre ASIN kennt. Eine Suche ist nie ein Weg (Daniel, 17.12.2026); ohne ASIN steht der Titel auf der
+ * Restliste (`ohneAsin`, `pipeline/disc-asin-offen.ts`).
  *
- * Kein Abruf und keine Aussage über Lieferbarkeit: Der Weg ist eine Suche („Bei Amazon suchen“), kein Angebot.
- * Nur Titel ohne Stream und ohne anderen Weg als aniSearch; wer schon einen Händler hat, behält ihn.
+ * Kein Abruf und keine Aussage über Lieferbarkeit. Nur Titel ohne Stream und ohne anderen Weg als aniSearch; wer schon einen
+ * Händler hat, behält ihn.
  */
-import { amazonEanUrl } from '../../shared/plattform-suche.ts'
 import type { Title } from '../../shared/types.ts'
 import { eigeneSynchroMarke, erbtTonspur } from './disc-bonus.ts'
-import { discEan, discIndexLaden, type DiscIndex } from './disc-ean.ts'
+import { discEan, discIndexLaden, eanProduktUrl, type DiscIndex } from './disc-ean.ts'
 import { log } from './util.ts'
 
 const nurAniSearch = (t: Title): boolean => {
@@ -24,8 +25,8 @@ const nurAniSearch = (t: Title): boolean => {
  * (Adresse ohne Query), und die Händler-Ergänzung aus JustWatch weicht einem vorhandenen Händler.
  */
 export function baueEanHaendlerWege(titles: Map<number, Title>): void {
-  const { gesetzt, nebenbei } = ergaenzeEanHaendlerWege(titles.values(), discIndexLaden())
-  log(`${gesetzt} Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (${nebenbei.length} nicht, nur als Bonus neben anderem Inhalt ohne eigene Marke: ${nebenbei.join(', ') || '–'})`)
+  const { gesetzt, nebenbei, ohneAsin } = ergaenzeEanHaendlerWege(titles.values(), discIndexLaden())
+  log(`${gesetzt} Titel bekamen neben dem aniSearch-Artikel die Amazon-Produktseite der EAN, ${ohneAsin.length} nicht (ASIN unbekannt, Restliste: npm run data:disc:asin-offen; ${nebenbei.length} nur als Bonus neben anderem Inhalt ohne eigene Marke: ${nebenbei.join(', ') || '–'})`)
 }
 
 /** Artikel einer Ausgabe nennt in der Tonspurzeile „Deutsch“ (ohne Audio-Feld nicht belegt); der Titel erbt sie (`erbtTonspur`) oder trägt selbst eine deutsche Marke (`eigen`). */
@@ -45,10 +46,14 @@ function deutscheEan(titleId: number, aid: number | undefined, index: DiscIndex,
   return undefined
 }
 
-/** Hängt den EAN-Weg an; `nebenbei` nennt die Titel, die ihn nur als Bonus neben anderem Inhalt bekämen. */
-export function ergaenzeEanHaendlerWege(titles: Iterable<Title>, index: DiscIndex): { gesetzt: number; nebenbei: number[] } {
+/** Hängt den Weg an; `nebenbei` nennt die Titel, die ihn nur als Bonus neben anderem Inhalt bekämen, `ohneAsin` die mit EAN, aber ohne bekannte ASIN. */
+export function ergaenzeEanHaendlerWege(
+  titles: Iterable<Title>,
+  index: DiscIndex,
+): { gesetzt: number; nebenbei: number[]; ohneAsin: { id: number; name: string; ean: string }[] } {
   let gesetzt = 0
   const nebenbei: number[] = []
+  const ohneAsin: { id: number; name: string; ean: string }[] = []
   for (const title of titles) {
     if (!nurAniSearch(title)) continue
     const ean = deutscheEan(title.id, title.anisearchId, index, eigeneSynchroMarke(title))
@@ -56,8 +61,13 @@ export function ergaenzeEanHaendlerWege(titles: Iterable<Title>, index: DiscInde
       if (title.anisearchId !== undefined && deutscheEan(title.id, undefined, index, false)) nebenbei.push(title.id)
       continue
     }
-    title.watchLinks = [...(title.watchLinks ?? []), { name: 'Amazon', url: amazonEanUrl(ean), kind: 'buy', zugang: 'kauf' }]
+    const url = eanProduktUrl(index, ean)
+    if (!url) {
+      ohneAsin.push({ id: title.id, name: title.titleDe ?? title.titleRomaji ?? String(title.id), ean })
+      continue
+    }
+    title.watchLinks = [...(title.watchLinks ?? []), { name: 'Amazon', url, kind: 'buy', zugang: 'kauf' }]
     gesetzt++
   }
-  return { gesetzt, nebenbei }
+  return { gesetzt, nebenbei, ohneAsin }
 }

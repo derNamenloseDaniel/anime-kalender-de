@@ -40,7 +40,7 @@
     titelKern(
       (t ?? '')
         .toLowerCase()
-        .replace(/\s*[-–—:]\s*(ova|ona|oad|tv|movie|film)\s*$/i, ' ')
+        .replace(/(?<!\s)\s*[-–—:]\s*(ova|ona|oad|tv|movie|film)\s*$/i, ' ')
         .replace(/[[(]\s*(ova|ona|oad|tv)\s*[\])]\s*$/i, ' ')
         .replace(/\b\d\b/g, ' '),
     )
@@ -228,7 +228,7 @@
     */
     /* Im Rumpf, nicht daneben: Die Zusicherungen schneiden Funktionen einzeln aus. */
     const ohneGattung = s.replace(
-      /[\s:–—-]+(?:the\s+)?(?:animation|movie|film|serie|series|anime|edition)\s*$/i,
+      /(?<![\s:–—-])[\s:–—-]+(?:the\s+)?(?:animation|movie|film|serie|series|anime|edition)\s*$/i,
       '',
     )
     const nackt = /\s([2-9])\s*$/.exec(ohneGattung)?.[1]
@@ -305,8 +305,8 @@
       (t ?? '')
         .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
         /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
-        .replace(/\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
-        .replace(/\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
+        .replace(/(?<!\s)\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
+        .replace(/(?<!\s)\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
     )
   }
 

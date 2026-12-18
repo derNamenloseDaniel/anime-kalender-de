@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { anzeigeName } from '../../shared/titles.ts'
+import { schluesselAdresse } from './zuordnung.ts'
 
 export type Auffaelligkeit = { am: string; text: string }
 
@@ -60,21 +61,42 @@ export function pruefeFolgenzahl(
   return { befund: `Meldung ${gruppe.map((x) => x.id).join(',')}: ${text}`, ungeprueft: false }
 }
 
+/** Letztes Pfadstück einer Adresse in Kleinschrift (bei Amazon die ASIN, die der Befund statt der Adresse nennt). */
+const kennungVon = (adresse: string): string => schluesselAdresse(adresse).split('/').pop() ?? ''
+
+/** Titel → Kennungen seiner Verweise (letztes Pfadstück; deckt ASIN und volle Adresse der Meldung), einmal je Lauf gebaut (18.12.2026). */
+export function quellenAdressen(liste: Array<{ id: number; streams?: Array<{ url: string; seite?: string }> }>): Map<number, Set<string>> {
+  const nachTitel = new Map<number, Set<string>>()
+  for (const t of liste) {
+    const adressen = new Set<string>()
+    for (const s of t.streams ?? []) {
+      for (const u of [s.url, s.seite]) if (u) adressen.add(kennungVon(u))
+    }
+    nachTitel.set(t.id, adressen)
+  }
+  return nachTitel
+}
+
 /**
  * Trifft ein bisheriger Befund am geladenen Bestand noch zu? Ein Eintrag lebt so lange wie sein Befund, nicht bis zum
- * Abhaken seiner Meldung. Unlesbarer Text gilt als erledigt.
+ * Abhaken seiner Meldung. Unlesbarer Text gilt als erledigt. Der Staffel-Widerspruch gilt nur, solange die Seite noch ein Verweis
+ * des Titels ist (`quellen`, aus `quellenAdressen`): Wurde der Beleg getauscht, ist der Befund verwaist (PR 3605, Meldung 8401).
  */
 export function trifftNochZu(
   text: string,
   liste: Array<{ id: number; episodes?: number }>,
   staffelNr: (id: number) => number | undefined,
+  quellen: Map<number, Set<string>>,
 ): boolean {
   const folgen = /: (\d+) Folgen gemeldet \(je Staffel\), Titel (-?\d+)(?: \(.*?\))? hat \d+ \(/.exec(text)
   if (folgen) return folgenzahlIstBefund(Number(folgen[1]), liste.find((x) => x.id === Number(folgen[2]))?.episodes)
-  const staffel = /: Titel (-?\d+)(?: \(.*?\))? ist Staffel (\d+), die Seite .* Staffel (\d+)$/.exec(text)
+  const staffel = /: Titel (-?\d+)(?: \(.*?\))? ist Staffel (\d+), die Seite (.*) Staffel (\d+)$/.exec(text)
   if (!staffel) return false
+  const adressen = quellen.get(Number(staffel[1]))
+  const seite = staffel[3]!
+  if (!adressen?.has(kennungVon(seite))) return false
   const nr = staffelNr(Number(staffel[1]))
-  return nr === Number(staffel[2]) && nr !== Number(staffel[3])
+  return nr === Number(staffel[2]) && nr !== Number(staffel[4])
 }
 
 /** Momentaufnahme: offene Befunde bleiben samt Datum, neue kommen mit `heute` dazu, erledigte fallen weg. */

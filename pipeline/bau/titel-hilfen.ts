@@ -3,7 +3,8 @@ import { type Fsk, type Title, type StreamLink, type DubConfidence } from '../..
 import { type AdnBlock } from '../lib/adn.ts'
 import { TAG_AS_GENRE_MIN_RANK, TAG_AS_GENRE, platformFromSite, PLATFORM_PRIORITY } from '../../shared/mappings.ts'
 import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
-import { isUnusablePrimeLink, platformSearchUrl, primeVideoSearchUrl } from '../../shared/plattform-suche.ts'
+import { isUnusablePrimeLink, primeVideoSearchUrl } from '../../shared/plattform-suche.ts'
+import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 import { entwirreWeiterleitung } from '../../shared/adresse-passt.ts'
 import { log, slugify } from '../lib/util.ts'
 import { addDays } from '../../shared/time.ts'
@@ -640,39 +641,10 @@ export function observedEpisodes(slot: CrunchyrollEntry): Record<number, string>
 
 export function pickPlatformUrl(entry: CuratedEntry, title: Title | undefined): string | undefined {
   if (entry.platformUrl) return entry.platformUrl
-  const match = title?.streams.find((s) => s.platform === entry.platform)
+  /* Ein Weg des Titels, der selbst eine Suche ist (AniList-Rückfall für Prime, Yu-Gi-Oh! 481), zählt nicht; 11-3-3 nimmt ihn erst später heraus. */
+  const match = title?.streams.find((s) => s.platform === entry.platform && !istSuchadresse(s.url))
   if (match) return match.url
-  // Kein Deeplink bekannt: lieber zur Suche des Anbieters schicken als die
-  // Plattform als toten Text stehen lassen. Bei `kino` gibt es keine, dann
-  // bleibt es leer.
-  const query = searchableName(entry.titleDe ?? title?.titleEn ?? title?.titleRomaji ?? entry.search)
-  return query ? platformSearchUrl(entry.platform, query) : undefined
-}
-
-/**
- * Reduziert einen Anzeigenamen auf den Serientitel.
- *
- * „Yu-Gi-Oh! – Staffel 2" findet bei Disney+ nichts, „Yu-Gi-Oh!" schon: Die
- * Suchfelder der Anbieter sind keine Volltextsuche, jeder Zusatz kostet Treffer.
- * Staffel-, Volume- und Part-Angaben fliegen deshalb raus.
- */
-function searchableName(name: string | undefined): string | undefined {
-  if (!name) return undefined
-  const trimmed = name
-    .replace(/\s*[–—-]\s*(Staffel|Season|Vol\.?|Part|Box)\s*\d+.*$/i, '')
-    .replace(/\s*\((\d{4}|Remaster|2K-Remaster)\)\s*$/i, '')
-    /*
-      **Ein alternativer Titel in Bindestrichen findet nichts.**
-
-      `Doukyuusei -Classmates-` und `Free! -Dive to the Future-` liefern bei
-      Prime null Treffer, `Doukyuusei` und `Free!` finden die Serie sofort
-      (Daniel, 27.08.2026, beide mit Bild). Die Schreibweise stammt aus der
-      japanischen Titelkonvention und steht bei keinem Anbieter so im Katalog.
-
-      Der Doppelpunkt-Zusatz bleibt: „Horimiya: The Missing Pieces" ist ein
-      eigenes Werk, kein Beiwerk zum Haupttitel.
-    */
-    .replace(/\s-[^-]+-\s*$/, '')
-    .trim()
-  return trimmed || name
+  /* Kein Deeplink bekannt: keine Adresse, nie eine Suche (Daniel, 17.12.2026: „keine suchadresse fallback … nirgends“). Die Pille
+     zeigt „Link folgt“, der Bau führt den Termin in der Liste ohne Titelseite (`pillen-ziel-fehler.ts`). */
+  return undefined
 }

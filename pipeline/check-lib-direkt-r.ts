@@ -306,7 +306,7 @@ function pruefeTitelKern(): void {
 }
 
 // ---------------------------------------------------------------- buyUrlNachVerschiebung
-const index = (ausgaben: DiscIndex['ausgaben'], artikel: DiscIndex['artikel']): DiscIndex => ({ ausgaben, artikel })
+const index = (ausgaben: DiscIndex['ausgaben'], artikel: DiscIndex['artikel'], asin: Record<string, string> = { '4020628000001': 'B0LIBDR001' }): DiscIndex => ({ ausgaben, artikel, asin })
 const eineAusgabe = index(
   {
     '42': [
@@ -329,10 +329,11 @@ const eineAusgabe = index(
 const amazonSuche = 'https://www.amazon.de/s?k=Conan+Box+1'
 
 function pruefeBuyUrlNachVerschiebung(): void {
-  const ean = 'https://www.amazon.de/s?k=4020628000001'
-  gleich('buyUrlNachVerschiebung: Namenssuche wird durch die EAN-Suche ersetzt', buyUrlNachVerschiebung(amazonSuche, 42, '2026-12-10', eineAusgabe), ean)
+  const ean = 'https://www.amazon.de/dp/B0LIBDR001'
+  gleich('buyUrlNachVerschiebung: Namenssuche wird durch die Produktseite der EAN ersetzt', buyUrlNachVerschiebung(amazonSuche, 42, '2026-12-10', eineAusgabe), ean)
   gleich('buyUrlNachVerschiebung: Amazon-Handlink wird ersetzt', buyUrlNachVerschiebung('https://www.amazon.de/dp/B0C9H2BQWM', 42, '2026-12-10', eineAusgabe), ean)
   gleich('buyUrlNachVerschiebung: Amazon ohne www wird ersetzt', buyUrlNachVerschiebung('https://amazon.de/dp/B0C9H2BQWM', 42, '2026-12-10', eineAusgabe), ean)
+  gleich('buyUrlNachVerschiebung: EAN ohne bekannte ASIN, Link bleibt', buyUrlNachVerschiebung(amazonSuche, 42, '2026-12-10', { ...eineAusgabe, asin: {} }), amazonSuche)
   gleich('buyUrlNachVerschiebung: kein Link, keine Ergänzung', buyUrlNachVerschiebung(undefined, 42, '2026-12-10', eineAusgabe), undefined)
   gleich('buyUrlNachVerschiebung: leerer Link bleibt leer', buyUrlNachVerschiebung('', 42, '2026-12-10', eineAusgabe), '')
   gleich('buyUrlNachVerschiebung: fremder Händler bleibt', buyUrlNachVerschiebung('https://www.rightstuf.com/p/1', 42, '2026-12-10', eineAusgabe), 'https://www.rightstuf.com/p/1')
@@ -379,6 +380,7 @@ function schreibeKulisse(): void {
       '900306': [ausgabe('306', '2026-12-10')],
       '900307': [ausgabe('307', '2026-12-10')],
       '900308': [ausgabe('308', '2026-12-10')],
+      '900309': [ausgabe('309', '2026-12-10')],
     }),
   )
   const artikel = (ean: string, audio: string[], enthalten: { anisearchId: number; typ: string }[] = []) => ({ ean, publisher: 'Kazé Deutschland', umfang: '2 Discs', audio, enthalten })
@@ -393,11 +395,14 @@ function schreibeKulisse(): void {
       '306': artikel('4020628000306', ['Deutsch (DTS-HD 2.0)'], [{ anisearchId: 8, typ: 'Bonus' }, { anisearchId: 9, typ: 'TV-Serie' }]),
       '307': artikel('4020628000307', ['Deutsch (DTS-HD 2.0)'], [{ anisearchId: 8, typ: 'Bonus' }, { anisearchId: 9, typ: 'TV-Serie' }]),
       '308': artikel('4020628000308', ['Deutsch (DTS-HD 2.0)']),
+      '309': artikel('4020628000309', ['Deutsch (DTS-HD 2.0)']),
     }),
   )
+  // 309 ohne ASIN: kein Weg, steht auf der Restliste
+  writeFileSync(join(wurzel, 'data', 'disc-asin.json'), JSON.stringify({ zuordnung: { '4020628000301': 'B0LIBDR301', '4020628000306': 'B0LIBDR306', '4020628000308': 'B0LIBDR308' } }))
 }
 
-const amazonWeg = (ean: string) => ({ name: 'Amazon', url: `https://www.amazon.de/s?k=${ean}`, kind: 'buy', zugang: 'kauf' })
+const amazonWeg = (asin: string) => ({ name: 'Amazon', url: `https://www.amazon.de/dp/${asin}`, kind: 'buy', zugang: 'kauf' })
 
 function pruefeBaueEanHaendlerWege(): void {
   schreibeKulisse()
@@ -410,6 +415,7 @@ function pruefeBaueEanHaendlerWege(): void {
   const bonusEigen = nurAniSearch(900306, { anisearchId: 8 })
   const bonus2 = nurAniSearch(900307, { anisearchId: 8 })
   const mitEan2 = nurAniSearch(900308)
+  const ohneAsin = nurAniSearch(900309)
   const ohneWeg = nurAniSearch(900305, { watchLinks: [] })
   const titel = new Map<number, Title>([
     [900301, mitEan],
@@ -420,23 +426,26 @@ function pruefeBaueEanHaendlerWege(): void {
     [900306, bonusEigen],
     [900307, bonus2],
     [900308, mitEan2],
+    [900309, ohneAsin],
     [3, ohneWeg],
   ])
   const zeilen = leise(() => baueEanHaendlerWege(titel))
-  gleich('baueEanHaendlerWege: Titel mit deutscher Tonspur bekommt die EAN-Suche hinter den aniSearch-Weg', mitEan.watchLinks, [aniSearchWeg, amazonWeg('4020628000301')])
+  gleich('baueEanHaendlerWege: Titel mit deutscher Tonspur bekommt die Produktseite der EAN hinter den aniSearch-Weg', mitEan.watchLinks, [aniSearchWeg, amazonWeg('B0LIBDR301')])
+  gleich('baueEanHaendlerWege: zweiter Titel mit ASIN bekommt seine Produktseite', mitEan2.watchLinks, [aniSearchWeg, amazonWeg('B0LIBDR308')])
+  gleich('baueEanHaendlerWege: EAN ohne bekannte ASIN bekommt keinen Weg (keine Suche)', ohneAsin.watchLinks, [aniSearchWeg])
   gleich('baueEanHaendlerWege: Ausgabe ohne deutsche Tonspur bleibt', ohneDeutsch.watchLinks, [aniSearchWeg])
   gleich('baueEanHaendlerWege: Titel mit Stream bleibt', mitStream.watchLinks, [aniSearchWeg])
   gleich('baueEanHaendlerWege: Titel mit eigenem Händler bleibt', mitHaendler.watchLinks, [aniSearchWeg, { name: 'Amazon', url: 'https://www.amazon.de/s?k=alt', kind: 'buy' }])
   gleich('baueEanHaendlerWege: Bonus neben anderem Inhalt erbt die Tonspur nicht', bonus.watchLinks, [aniSearchWeg])
-  gleich('baueEanHaendlerWege: Bonus mit eigener Synchro-Marke erbt sie', bonusEigen.watchLinks, [aniSearchWeg, amazonWeg('4020628000306')])
+  gleich('baueEanHaendlerWege: Bonus mit eigener Synchro-Marke erbt sie', bonusEigen.watchLinks, [aniSearchWeg, amazonWeg('B0LIBDR306')])
   gleich('baueEanHaendlerWege: Titel ohne Weg bleibt ohne Weg', ohneWeg.watchLinks, [])
   gleich(
-    'baueEanHaendlerWege: Meldung zählt drei gesetzte, zwei Bonus-Titel als „nicht“',
+    'baueEanHaendlerWege: Meldung zählt drei gesetzte, einen ohne ASIN und zwei Bonus-Titel',
     zeilen,
-    ['[pipeline] 3 Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (2 nicht, nur als Bonus neben anderem Inhalt ohne eigene Marke: 900304, 900307)'],
+    ['[pipeline] 3 Titel bekamen neben dem aniSearch-Artikel die Amazon-Produktseite der EAN, 1 nicht (ASIN unbekannt, Restliste: npm run data:disc:asin-offen; 2 nur als Bonus neben anderem Inhalt ohne eigene Marke: 900304, 900307)'],
   )
   gleich('baueEanHaendlerWege: leere Sammlung meldet null', leise(() => baueEanHaendlerWege(new Map())), [
-    '[pipeline] 0 Titel bekamen neben dem aniSearch-Artikel die Amazon-Suche nach der EAN (0 nicht, nur als Bonus neben anderem Inhalt ohne eigene Marke: –)',
+    '[pipeline] 0 Titel bekamen neben dem aniSearch-Artikel die Amazon-Produktseite der EAN, 0 nicht (ASIN unbekannt, Restliste: npm run data:disc:asin-offen; 0 nur als Bonus neben anderem Inhalt ohne eigene Marke: –)',
   ])
   setzeMarkenFuerPruefung(undefined)
 }

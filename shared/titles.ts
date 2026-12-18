@@ -532,11 +532,13 @@ export function reihenVertreter<T extends Pick<Title, 'jpYear' | 'jpSeason' | 'i
  * „Reihe: Teil" → „Reihe" (Rurouni Kenshin, Sailor Moon, City Hunter, Resident Evil …).
  */
 export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = false): string {
+  /* Ohne `\s*`/`\s+` vor dem Trenner, sonst läuft der Ausdruck auf langem Leerraum quadratisch (tools/regex-last.mjs): erst Leerraum zusammenfassen, dann trägt jeder Lauf höchstens ein Leerzeichen; in `anfaenge` beginnt der Treffer am Trenner, den Leerraum davor nimmt `trim` ohnehin weg. Kein Lookbehind (Safari < 16.4). */
   const vereinheitlicht = (x: string) =>
     x
       .toLowerCase()
       .replace(/[’']/g, "'")
-      .replace(/\s*[:–—]\s+|\s+-\s+/g, ' | ')
+      .replace(/\s+/g, ' ')
+      .replace(/ ?[:–—] | - /g, ' | ')
       .replace(/\s+/g, ' ')
       .trim()
   const traegt = (name: string, anfang: string) => {
@@ -547,7 +549,7 @@ export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = fal
   /* „Es war einmal … der Mensch“: das „…“ gehört zum Reihennamen, der Anfang endet mit ihm (Daniel, 29.11.2026). */
   const anfaenge = (name: string) => [
     name,
-    ...[...name.matchAll(/\s*[:–—]\s|\s-\s|\s…(?=\s)/g)]
+    ...[...name.matchAll(/[:–—]\s|\s-\s|\s…(?=\s)/g)]
       .map((m) => name.slice(0, m[0].trim() === '…' ? m.index + m[0].trimEnd().length : m.index).trim())
       .reverse(),
   ]
@@ -597,7 +599,7 @@ export function reihenAnfang(kopf: string, namen: string[], kopfIstDeutsch = fal
  */
 export function ohneStaffelEins(name: string): string {
   return eindeutschenStaffel(name)
-    .replace(/\s*(?:[–—-]\s*)?\(?(Staffel|Season)\s*1\)?\s*$/i, '')
+    .replace(/(^|\S)\s*(?:[–—-]\s*)?\(?(Staffel|Season)\s*1\)?\s*$/i, '$1')
     .trim()
 }
 

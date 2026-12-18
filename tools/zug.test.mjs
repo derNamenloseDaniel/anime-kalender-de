@@ -455,6 +455,28 @@ pruefe('fahrtWeg: 20 Pfade stehen ganz im Log', W(JA, pfade(20)).zeilen[2].endsW
 pruefe('fahrtWeg: 21 Pfade → 20 und „… und 1 weitere“', W(JA, pfade(21)).zeilen[2].endsWith('public/data/f19.json … und 1 weitere') && !W(JA, pfade(21)).zeilen[2].includes('f20'))
 pruefe('fahrtWeg: 21 fremde Pfade → ebenso gekürzt', W(JA, pfade(21).map((p) => `web/${p}`)).zeilen[2].endsWith('web/public/data/f19.json … und 1 weitere'))
 
+console.log('Datenbilanz als benannter roter Test (Zug-Halt 18.12.2026, Lauf 50299341640)')
+const BILANZ_LOG = [
+  '| Kennung | Titel | termin | weg | sprache | titel | Erklärt durch |',
+  '| 1 | a | | - ⚠ | | | **offen: weg** |',
+  '| 2 | b | | - ⚠ | | | **offen: weg** |',
+  '##[error]Datenbilanz: 421 Titel mit unerklärter Änderung — jede Bilanzzeile gehört mit Begründung in den PR-Text',
+].join('\n')
+const jobDaten = { name: 'Kette – Daten, Erweiterung, Belege', meldung: BILANZ_LOG }
+const texte = { 1: 'Code ohne Daten', 2: 'Amazon-EAN-Suche entfällt.\nBilanz: 423 Titel verlieren Händler-Weg', 3: 'Bilanz: 5 Titel ändern Termin' }
+pruefe('datenbilanzMeldung: Zahl und Arten aus dem Log', gleich(Z.datenbilanzMeldung(BILANZ_LOG), { n: 421, arten: ['weg'] }))
+pruefe('datenbilanzMeldung: ohne Fehlerzeile null', Z.datenbilanzMeldung('FEHL irgendwas') === null && Z.datenbilanzMeldung(undefined) === null)
+pruefe('rotePruefungen: „Datenbilanz: 421 Titel unerklärt“ statt „roter Test unbekannt“', gleich(rotePruefungen([jobDaten]), ['Kette – Daten, Erweiterung, Belege (Datenbilanz: 421 Titel unerklärt)']))
+pruefe('rotePruefungen: Datenbilanz neben einer roten Datei', rotePruefungen([{ name: 'J', meldung: `--- tools/x.test.mjs (Exit 1), letzte Zeilen:\n${BILANZ_LOG}` }])[0] === 'J (tools/x.test.mjs, Datenbilanz: 421 Titel unerklärt)')
+const sd = (extra) => schuldsuche({ zugPrs: [{ nr: 1, dateien: ['a'] }, { nr: 2, dateien: ['data/x.json'] }, { nr: 3, dateien: ['data/y.json'] }], fehlschlag: { jobs: [jobDaten] }, mainAllein: 'gruen', prTexte: texte, ...extra })
+const ud = sd({})
+pruefe('Schuldsuche: Datenbilanz → art datenbilanz, nicht halbieren', ud.art === 'datenbilanz' && ud.unerklaert === 421 && gleich(ud.arten, ['weg']))
+pruefe('… nennt den Unter-PR, dessen Sammelzeile zur Art passt (PR 2, nicht PR 3 mit Termin)', gleich(ud.prs, [2]) && ud.text === 'Datenbilanz: 421 Titel unerklärt (weg), Unter-PR mit passender Sammelzeile: PR 2', ud)
+pruefe('… ohne lesbare PR-Texte keine geratene Zuordnung', gleich(sd({ prTexte: {} }).prs, []) && sd({ prTexte: {} }).text.endsWith('kein Unter-PR mit passender Sammelzeile'))
+pruefe('… main allein rot geht vor', sd({ mainAllein: 'rot' }).art === 'main')
+pruefe('… ohne Datenbilanz bleibt die Suche wie bisher', schuldsuche({ zugPrs: PRS, fehlschlag: JOBS_ROT, mainAllein: 'gruen' }).art === 'pr')
+pruefe('rotReaktion: Datenbilanz → sofort halt, keine Wiederholung', gleich(Z.rotReaktion({ urteil: ud, versuch: 1 }), { art: 'halt', grund: null }))
+
 if (fehler.length > 0) {
   console.error(`zug.test: ${fehler.length} Fehler`)
   process.exit(1)

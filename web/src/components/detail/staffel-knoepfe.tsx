@@ -18,6 +18,7 @@ export function PilleMitKnoepfen({ eig, ziele }: { eig: PilleEigenschaften; ziel
     <Pille
       {...eig}
       name={`${String(eig.name)} · ${bereich}`}
+      ziel={undefined}
       url={undefined}
       fuss={
         <div role="group" aria-label={`${String(eig.name)}, ${bereich}`} className="flex flex-wrap gap-1 pl-2.5">

@@ -1,14 +1,60 @@
 {
-  "scrapedAt": "2026-12-17T19:01:45.782Z",
+  "scrapedAt": "2026-12-18T14:03:55.977Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
-    "schon in einem Rubrik-Feed gelesen": 6,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 3,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "articleUrl": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "publishedAt": "2026-12-18",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "fünf Anime-Filme angekündigt. Wir fassen zusammen. Anime-Schwerpunkt im April 2027 Im Rahmen des für April 2027 angekündigten Anime-Schwerp"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start von »Seven Sleeping Beauties« steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087228/start-von-seven-sleeping-beauties/",
+      "publishedAt": "2026-12-18",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "(jap.: »7-nin no Nemuri Hime«) wurde heute verkündet, dass die Serie im April 2027 im japanischen Fernsehen startet. Einen ersten Teaser un"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Konkreter Termin von »Kindergarten WARS« steht fest + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1087172/termin-von-kindergarten-wars/",
+      "publishedAt": "2026-12-18",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-04-10",
+          "context": "(jap.: »Youchien WARS«) wurde heute verkündet, dass die Serie ab dem 10. April 2027 im japanischen Fernsehen ausgestrahlt wird. Wir fassen"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Zahlreiche »Eminence in Shadow«-Produkte zu Sonderpreisen",
       "articleUrl": "https://www.anime2you.de/news/1086244/akiba-pass-eminence-in-shadow-rabattaktion/",
@@ -3527,19 +3573,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Episodenanzahl des Action-Anime »Tank Chair« steht fest",
-      "articleUrl": "https://www.anime2you.de/news/1074274/tank-chair-episodenanzahl/",
-      "publishedAt": "2026-11-21",
-      "category": "allgemein",
-      "platforms": [
-        "primevideo"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Prime Video entfernt zwei Anime-Titel aus seinem Programm",
       "articleUrl": "https://www.anime2you.de/news/1074323/prime-video-entfernt-karakuri-circus-und-mehr/",
       "publishedAt": "2026-11-21",
@@ -5343,27 +5376,6 @@
         }
       ],
       "sammelGelesen": "2026-11-30"
-    },
-    {
-      "articleTitle": "AniMoon-Angebot: RomCom-Serie »Toradora!« zum Sonderpreis",
-      "articleUrl": "https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/",
-      "publishedAt": "2026-11-01",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-11-30",
-          "context": "erpreis auf Blu-ray. Wir fassen zusammen. Nur in diesem Monat Bis zum 30. November 2026 verkauft der Publisher die »Toradora! Gold Edition«"
-        },
-        {
-          "month": "2026-11",
-          "context": "Sonderpreis AniMoon Publishing hat ein neues Monatsangebot gestartet: Im November 2026 gibt es »Toradora!« zum Sonderpreis auf Blu-ray. Wir"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
     },
     {
       "articleTitle": "Prime Video ergänzt Neuzugang und verlängert Serienlizenz",
@@ -10007,27 +10019,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Limitierte Steelcase-Edition von »DAN DA DAN« zum Sonderpreis",
-      "articleUrl": "https://www.anime2you.de/news/1045863/animoon-monatsangebot-dan-da-dan/",
-      "publishedAt": "2026-09-01",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-09-30",
-          "context": "»DAN DA DAN« zum Sonderpreis auf Blu-ray. Nur in diesem Monat Bis zum 30. September 2026 verkauft AniMoon Publishing die erste Staffel von »"
-        },
-        {
-          "month": "2026-09",
-          "context": "Sonderpreis AniMoon Publishing hat ein neues Monatsangebot gestartet: Im September 2026 gibt es die erste Staffel von »DAN DA DAN« zum Sonde"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
       "articleTitle": "Erste »A Wild Last Boss Appeared!«-Staffel erscheint auf Blu-ray",
       "articleUrl": "https://www.anime2you.de/news/1044401/a-wild-last-boss-appeared-staffel-1-blu-ray-release/",
       "publishedAt": "2026-09-01",
@@ -11212,27 +11203,6 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Erste »DAN DA DAN«-Staffel erscheint als Blu-ray-Komplettbox",
-      "articleUrl": "https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/",
-      "publishedAt": "2026-08-09",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-10-30",
-          "context": "x der ersten »DAN DA DAN«-Staffel erscheint nach aktueller Planung am 30. Oktober 2026 als DVD und Blu-ray. Diese enthält alle drei Volumes"
-        },
-        {
-          "month": "2026-10",
-          "context": "ttbox in den Handel. Ein erstes Produktbild findet ihr unten. Release im Oktober 2026 Die Komplettbox der ersten »DAN DA DAN«-Staffel ersche"
-        }
-      ],
-      "dub": "unklar",
       "alreadyCurated": false
     },
     {

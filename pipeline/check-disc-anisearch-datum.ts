@@ -34,6 +34,8 @@ function index(daten: { datum: string; gelesen?: string; edition?: string }[] = 
       })),
     },
     artikel: Object.fromEntries(daten.map((d, i) => [i === 0 ? '198024' : `19802${4 + i}`, { ean: EAN, publisher: 'AniMoon Publishing GmbH', umfang: 'Einzelnes Vol.', fetchedAt: d.gelesen }])),
+    // Kulisse: die ASIN ist erfunden, `data/disc-asin.json` kennt die echte noch nicht.
+    asin: { [EAN]: 'B0VIRGIN01' },
   }
 }
 
@@ -62,7 +64,7 @@ const rs = [virgin()]
 const geaendert = aniSearchDatumAnwenden(rs, index(), tage('2026-10-02'), HEUTE)
 pruefe('Virgin Road Vol. 1: 30.10. wird 06.11.', rs[0]!.schedule.firstEpisodeDate === '2026-11-06' && rs[0]!.year === 2026, rs[0]!.schedule)
 pruefe('gemeldet wird die Änderung mit altem und neuem Tag', geaendert.length === 1 && geaendert[0]!.von === '2026-10-30' && geaendert[0]!.nach === '2026-11-06', geaendert)
-pruefe('Amazon-Link: aus der Namens- wird die EAN-Suche', rs[0]!.buyUrl === `https://www.amazon.de/s?k=${EAN}`, rs[0]!.buyUrl)
+pruefe('Amazon-Link: aus der Namenssuche wird die Produktseite der EAN', rs[0]!.buyUrl === 'https://www.amazon.de/dp/B0VIRGIN01', rs[0]!.buyUrl)
 const q = rs[0]!.quellen ?? []
 pruefe('Belege: Anime2You überholt, aniSearch aktuell mit neuem Tag', q.find((x) => x.url === A2Y)?.stand === 'ueberholt' && q.find((x) => x.url === ARTIKEL)?.stand === 'aktuell' && q.find((x) => x.url === ARTIKEL)?.sagt === '2026-11-06', q)
 pruefe('aniSearch-Artikel steht bei den Quellen', rs[0]!.sources.includes(ARTIKEL), rs[0]!.sources)

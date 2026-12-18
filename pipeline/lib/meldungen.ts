@@ -676,13 +676,14 @@ function wochenstartOhneAngabe(v: Partial<Pick<Vorschlag, 'articleTitle' | 'date
  * sagen, woher der alte Stand kam — und genau diese Frage stellt sich, sobald
  * zwei Quellen sich widersprechen.
  */
-export function quellenZusammenfuehren(alt: Quelle[], neu: Quelle[]): Quelle[] {
+export function quellenZusammenfuehren(alt: Quelle[], neu: Quelle[], aussageFolgt = false): Quelle[] {
   const nachUrl = new Map<string, Quelle>()
   for (const q of alt) nachUrl.set(q.url, q)
   for (const q of neu) {
     const bisher = nachUrl.get(q.url)
     // Anhängend (01.10.2026): Der erste Beleg bleibt, wird nicht überschrieben.
-    nachUrl.set(q.url, bisher ? { ...q, gesehenAm: bisher.gesehenAm, sagt: bisher.sagt ?? q.sagt } : q)
+    // `aussageFolgt` (Disc, 18.12.2026): Dieselbe Seite nennt nach einer Verschiebung heute einen anderen Tag; ihre frische Aussage ersetzt die erste.
+    nachUrl.set(q.url, bisher ? { ...q, gesehenAm: bisher.gesehenAm, sagt: aussageFolgt ? (q.sagt ?? bisher.sagt) : (bisher.sagt ?? q.sagt) } : q)
   }
   // Aktuelle zuerst, dann nach Sichtung absteigend.
   return [...nachUrl.values()].sort(

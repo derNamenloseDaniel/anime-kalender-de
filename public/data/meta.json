@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T00:14:00.622Z",
+  "generatedAt": "2026-12-18T14:18:54.578Z",
   "titleCount": 2941,
   "belegtCount": 2655,
-  "releaseCount": 1027,
-  "eventCount": 4836,
+  "releaseCount": 1029,
+  "eventCount": 4849,
   "genres": [
     "Action",
     "Adventure",
@@ -183,7 +183,6 @@
   ],
   "providers": [
     "aniSearch",
-    "Amazon",
     "Amazon Prime (Crunchyroll)",
     "Apple TV",
     "maxdome",
@@ -247,6 +246,7 @@
     "Amazon Prime (ProSieben Fun)",
     "Verleihshop (Leih-DVD)",
     "Videobuster (Leih-Disc)",
+    "Amazon",
     "Ard Plus",
     "Behind The Tree",
     "Hbo Max Amazon Channel",
@@ -308,7 +308,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-17",
+  "patchnotesStand": "2026-12-18",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",

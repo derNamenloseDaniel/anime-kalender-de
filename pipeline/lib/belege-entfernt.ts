@@ -25,6 +25,11 @@ export function istEntfernt(liste: readonly BelegEntfernt[], anilistId: number |
   return !!kern && liste.some((e) => e.anilistId === anilistId && sperrKern(e.url) === kern)
 }
 
+/** Sperrt `belege-entfernt.yaml` diesen Weg für diesen Titel? Adresse und Seitenkennung am Weg (`seite`) zählen; die Form (`/dp/`, `/gp/video/detail/`) nicht. */
+export function wegIstGesperrt(liste: readonly BelegEntfernt[], titleId: number, weg: { url?: string; seite?: string }): boolean {
+  return istEntfernt(liste, titleId, weg.url) || (!!weg.seite && istEntfernt(liste, titleId, `https://www.amazon.de/dp/${weg.seite}`))
+}
+
 /**
  * Ein Beleg-Block (YAML-Zeilen eines `- anilistId: …`-Eintrags) gehört zu einem entfernten Beleg: seine Adresse oder die
  * gemessene Seite aus der Notiz („Amazon-Seite X“) ist für die Kennung gesperrt (Oshi no Ko S3: Block an der Adresse von

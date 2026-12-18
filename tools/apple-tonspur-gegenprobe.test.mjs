@@ -10,9 +10,9 @@ import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { pathToFileURL, fileURLToPath } from 'node:url'
 
-const ORIGINAL = new URL('./apple-tonspur-gegenprobe.mjs', import.meta.url).pathname
+const ORIGINAL = fileURLToPath(new URL('./apple-tonspur-gegenprobe.mjs', import.meta.url))
 
 const ATTRAPPE = `
 const tabelle = JSON.parse(process.env.AK_ANTWORTEN)

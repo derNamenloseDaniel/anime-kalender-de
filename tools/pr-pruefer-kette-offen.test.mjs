@@ -9,6 +9,7 @@ import path from 'node:path'
 import { parse } from 'yaml'
 import { baueDateien } from './pr-kettenlog.mjs'
 import { kettenLaeuft, kettenOffen, main } from './pr-pruefer-kette-offen.mjs'
+import { fileURLToPath } from 'node:url'
 
 const fehler = []
 const gleich = (name, ist, soll) => {
@@ -47,7 +48,7 @@ try {
     fs.writeFileSync(p, inhalt)
     return p
   }
-  const lauf = (arg) => spawnSync(process.execPath, [new URL('./pr-pruefer-kette-offen.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), ...(arg ? [arg] : [])], { encoding: 'utf8', timeout: 30_000, windowsHide: true }).status
+  const lauf = (arg) => spawnSync(process.execPath, [fileURLToPath(new URL('./pr-pruefer-kette-offen.mjs', import.meta.url)), ...(arg ? [arg] : [])], { encoding: 'utf8', timeout: 30_000, windowsHide: true }).status
   gleich('Prozess: offene Kette Exit 0', lauf(f('offen.txt', offen)), 0)
   gleich('Prozess: fertige Kette Exit 1', lauf(f('fertig.txt', fertig)), 1)
   gleich('Prozess: Datei fehlt Exit 1', lauf(path.join(ordner, 'gibtsnicht.txt')), 1)

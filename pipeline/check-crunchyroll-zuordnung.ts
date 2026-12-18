@@ -172,6 +172,18 @@ console.log('Zusicherungen für die Crunchyroll-Zuordnung\n')
   pruefe('Mashle: Staffel 1 deutsch über den Blocknamen', mashleDub(151801) === true, mashleDub(151801))
   pruefe('Mashle: Staffel 2 bekommt aus der Gruppe von drei Einträgen kein Urteil (Staffel 3 von 2027 bleibt darin)', mashleDub(166610) === undefined, mashleDub(166610))
   pruefe('Mashle: Staffel 3 von 2027 ohne Urteil', mashleDub(177704) === undefined, mashleDub(177704))
+  /* Issue 7221 in der Bauphase 09-4-2: Staffel 2 (Japan 2027) bekam in der Runde über den Blocknamen das Ja des ganz deutschen Blocks von Staffel 1. */
+  const heiratUrl = 'https://www.crunchyroll.com/de/series/GT00371857/marriagetoxin'
+  const heiratStaffel2 = (jpYear: number) => {
+    const reihe2 = [titel(199547, 13, 2026), { ...titel(213752, 13, jpYear), episodes: undefined } as Title].map((t) => ({ ...t, titleEn: t.id === 199547 ? 'MARRIAGETOXIN' : 'MARRIAGETOXIN Season 2', format: 'TV', streams: [{ platform: 'crunchyroll', url: heiratUrl }] }) as unknown as Title)
+    const heiratTitel = new Map(reihe2.map((t) => [t.id, t]))
+    heiratTitel.get(199547)!.streams[0]!.dub = true // wie nach 09-4-1: der ganz deutsche Block hat Staffel 1 schon ein Ja gegeben
+    const heiratSerie = { ...serie([]), staffeln: [mashleBlock('Season 1', Array.from({ length: 13 }, (_, i) => 1 + i), Array.from({ length: 13 }, (_, i) => 1 + i), 13)], deutschImAngebot: true, url: heiratUrl, seriesId: 'GT00371857', geprueftAm: '2026-11-23' } as unknown as CrSerie
+    ordneCrBloeckeZu({ crDub: { scrapedAt: '', serien: [heiratSerie] } as unknown as CrDubData, nachUrl: new Map([[heiratUrl, reihe2]]), titles: heiratTitel, katalogEintraege: [] })
+    return heiratTitel.get(213752)!.streams[0]!.dub
+  }
+  pruefe('Staffel von 2027 bekommt in der Bauphase 09-4-2 kein Ja des Blocks der Staffel 1', heiratStaffel2(2027) === undefined, heiratStaffel2(2027))
+  pruefe('Kontrolle: dieselbe Staffel mit Japan-Jahr 2026 bekommt es', heiratStaffel2(2026) === true, heiratStaffel2(2026))
 }
 
 /**

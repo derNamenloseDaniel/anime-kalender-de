@@ -28,7 +28,7 @@ import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { istBotDatei } from './pr-nachrechnen-bot-pfade.mjs'
 import { HALT_ZWEIG, aktualisiereHalt, liesHalt, loeseHalt, nimmAusDemZug, probeNoetig, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
 import { zugHerkunft, zugPrVonCommit } from './zug-herkunft.mjs'
-import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, rotReaktion, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
+import { FAHRT_ZWEIG, KETTE_NAME, PROBE_ZWEIG, datenbilanzMeldung, ersteProbeRot, probeNachricht, probeNummer, rotePruefungen, rotReaktion, basisGrenzen, basisRef, bauUndDeployBefehle, fahrtLog, fahrtSchritt, fahrtWeg, ffEntscheidung, ketteArt, ratschenZustand, revertPlan, schuldsuche, zugEintraege, zugStandGeprueft } from './zug.mjs'
 
 const KETTE = 'pr-pruefung.yml'
 const SCHALTER_PFAD = 'tools/zug-aktiv.json'
@@ -260,6 +260,17 @@ const liesAm = (git, ref) => (datei) => versuche(() => git(['show', `${ref}:${da
 const zugPrsVon = (git) =>
   zugEintraege(git(['log', '-m', '--first-parent', '--name-only', '--format=%x01%H%x09%P%x09%s', `origin/main..origin/${FAHRT_ZWEIG}`])).filter((e) => e.nr !== null)
 
+/** Texte der Unter-PRs (Nummer → Beschreibung), nur wenn ein Job die Datenbilanz meldet (je PR ein Abruf); nicht lesbar → fehlt, keine Zuordnung. */
+function prTexteBeiDatenbilanz(gh, zugPrs, jobs) {
+  const texte = {}
+  if (!jobs.some((j) => datenbilanzMeldung(j.meldung))) return texte
+  for (const p of zugPrs) {
+    const body = versuche(() => JSON.parse(gh(['pr', 'view', String(p.nr), '--json', 'body'])).body)
+    if (typeof body === 'string') texte[p.nr] = body
+  }
+  return texte
+}
+
 function grenzenDerFahrt(git) {
   const [, , zweiter] = git(['rev-list', '--parents', '-n', '1', `origin/${FAHRT_ZWEIG}`]).trim().split(' ')
   // Die Marke (main steckte schon im Zug) hat zwei Eltern, holte aber nichts: Basis wie ohne Merge.
@@ -365,7 +376,7 @@ function reagiereAufRot(ctx, { urteil, zugPrs, fahrtLauf, log, rot = [] }) {
     return false
   }
   const reaktion = rotReaktion({ urteil, versuch: fahrtLauf.attempt })
-  const ohnePr = `Schuldsuche ohne eindeutigen PR (${urteil.art})`
+  const ohnePr = urteil.art === 'datenbilanz' ? urteil.text : `Schuldsuche ohne eindeutigen PR (${urteil.art})`
   const gescheitert = reaktion.art === 'wiederholen' ? wiederholeFahrtKette(ctx, fahrtLauf, log, rot) : null
   if (reaktion.art === 'wiederholen' && gescheitert === null) return false
   const r = plan ? nimmAusDemZug(git, plan) : { art: 'nein', grund: [ohnePr, reaktion.grund, gescheitert].filter(Boolean).join(', ') }
@@ -410,7 +421,7 @@ function probeFertig(ctx, probe) {
     starteProbe(ctx, { nr: 2, rot: probeRot })
     return { log, halt: false, wiederholt: true }
   }
-  const urteil = schuldsuche({ zugPrs, fehlschlag: { jobs }, mainAllein, grenzeBasis })
+  const urteil = schuldsuche({ zugPrs, fehlschlag: { jobs }, mainAllein, grenzeBasis, prTexte: prTexteBeiDatenbilanz(gh, zugPrs, jobs) })
   const log = fahrtLog({ kopf: fahrtLauf.headSha, kette: 'rot', schritt, ratschen: ratschenZustand(jobs, grenzeBasis), grenzeBasis, urteil, rot })
   log.push(`Probe main allein: ${mainAllein}`)
   const halt = reagiereAufRot(ctx, { urteil, zugPrs, fahrtLauf, log, rot })

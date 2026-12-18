@@ -1,0 +1,13 @@
+[
+  { "name": "Kontrolle", "aenderungen": [] },
+  { "name": "Erkennung: Status egal (auch fertige Läufe sperren)", "datei": "tools/pruefer-laeuft.mjs", "suche": "if (t === null || !OFFEN.has(l.status)) continue", "ersetze": "if (t === null) continue", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Erkennung: Kopf egal (alter Kopf sperrt)", "datei": "tools/pruefer-laeuft.mjs", "suche": "if (sha === '' || kopf.startsWith(sha) || sha.startsWith(kopf)) return l", "ersetze": "return l", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Erkennung: PR-Nummer nur als Präfix", "datei": "tools/pruefer-laeuft.mjs", "suche": "(?: ([0-9a-f]*))?\\\\s*$`", "ersetze": "(?: ([0-9a-f]*))?`", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Erkennung: nur in_progress, nicht queued", "datei": "tools/pruefer-laeuft.mjs", "suche": "const OFFEN = new Set(['queued', 'in_progress',", "ersetze": "const OFFEN = new Set(['in_progress',", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Erkennung: keine Liste gilt als kein Lauf", "datei": "tools/pruefer-laeuft.mjs", "suche": "if (!Array.isArray(laeufe)) throw new Error('Läufe von pr-pruefer.yml nicht lesbar (keine Liste)')", "ersetze": "if (!Array.isArray(laeufe)) return null", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Handweg: Sperre aus", "datei": "tools/pr-mergen.mjs", "suche": "if (lauf !== null) {", "ersetze": "if (false) {", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Handweg: Abruffehler gilt als kein Lauf", "datei": "tools/pr-mergen.mjs", "suche": "    return EXIT_PRUEFER_ABRUF\n", "ersetze": "    lauf = null\n", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Handweg: Exit 0 bei laufendem Prüfer", "datei": "tools/pr-mergen.mjs", "suche": "export const EXIT_PRUEFER_LAEUFT = 8", "ersetze": "export const EXIT_PRUEFER_LAEUFT = 0", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Nacht-Merger: Sperre aus", "datei": "tools/nacht-merger.mjs", "suche": "if (lauf !== null) return { grund: pruefLaufText(lauf), unentschieden: true }", "ersetze": "", "tests": ["node tools/pruefer-laeuft.test.mjs"] },
+  { "name": "Nacht-Merger: Abruffehler verschluckt", "datei": "tools/nacht-merger.mjs", "suche": "const lauf = pruefLaufAmKopf(welt.prueferLaeufe(), pr.nummer, pr.kopf)", "ersetze": "let lauf = null\n  try { lauf = pruefLaufAmKopf(welt.prueferLaeufe(), pr.nummer, pr.kopf) } catch { lauf = null }", "tests": ["node tools/pruefer-laeuft.test.mjs"] }
+]

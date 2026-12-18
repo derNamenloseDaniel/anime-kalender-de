@@ -1,4 +1,5 @@
 import { readJson, log } from './util.ts'
+import type { JwDateiEintrag } from './jw-eintrag.ts'
 /**
  * **Ein Special erbt den Serien-Treffer nicht.** TMDB und JustWatch führen Specials, OVAs und ONAs oft unter der Hauptserie;
  * unser Titel bekäme deren Verweise (Netflix-Pille, Beschreibung, FSK) und behauptete damit etwas über Folgen, die dort nicht
@@ -42,7 +43,7 @@ export interface MedienAngabe {
   title: { romaji: string | null; english: string | null }
 }
 type TmdbEintrag = { tmdbId?: number; kind?: 'tv' | 'movie'; nameDe?: string }
-type JustwatchEintrag = { jwId?: string; jwPfad?: string }
+type JustwatchEintrag = Partial<Pick<JwDateiEintrag, 'jwId' | 'jwPfad'>>
 
 export function folgenzahlen(f: { s: number }[] | undefined): number[] {
   const je = new Map<number, number>()

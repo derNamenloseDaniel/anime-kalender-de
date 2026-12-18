@@ -251,6 +251,23 @@ pruefe('termin-geschaetzt-ohne-weg: ohne Kanal-Weg, bei anderem Kanal-Weg oder o
   && geschaetztOffen(mitWeg('aniverse'), mitReleases(rel({ platform: 'adn', kanal: 'Aniverse', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })))
   && geschaetztOffen(mitWeg('netflix'), mitReleases(rel({ platform: 'adn', kanal: 'Netflix', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })))
   && geschaetztOffen(mitWeg('aniverse'), mitReleases(rel({ platform: 'primevideo', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never }))))
+/* Aniverse-Termin am selben Tag statt Weg (N-457, Chrono Crusade 60): der geschätzte Prime-Termin ist durch ihn bedient, ein zweiter Weg wäre eine doppelte Pille */
+const TAG = '2026-01-01'
+const primeAniverse = (ueber: Partial<Release> = {}) => rel({ platform: 'primevideo', kanal: 'Aniverse', schedule: { firstEpisodeDate: TAG, estimated: true } as never, ...ueber })
+const aniverseTermin = (ueber: Partial<Release> = {}) => rel({ platform: 'aniverse', schedule: { firstEpisodeDate: TAG } as never, ...ueber })
+const fuerTitel = (titel: number, ...r: Release[]) => kontext({ releases: new Map([[1, [primeAniverse()]], [titel, r]]) })
+pruefe('termin-geschaetzt-ohne-weg: geschätzter Aniverse-Kanal-Termin zählt nicht, wenn der Titel am selben Tag einen echten Aniverse-Termin hat',
+  !geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin()))
+  && !geschaetztOffen(gut(1), mitReleases(aniverseTermin({ releaseType: 'weekly' }), primeAniverse(), rel({ platform: 'netflix' }))))
+pruefe('termin-geschaetzt-ohne-weg: anderer Tag, anderer Kanal, anderer Titel, anderer Anbieter oder quellenloser Aniverse-Termin zählen weiter',
+  geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: '2025-12-31' } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: '2026-01-02' } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ kanal: 'Crunchyroll' }), aniverseTermin()))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ kanal: undefined }), aniverseTermin()))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ platform: 'adn' }), aniverseTermin())) && geschaetztOffen(gut(1), mitReleases(primeAniverse({ platform: 'joyn' }), aniverseTermin()))
+  && geschaetztOffen(gut(1), fuerTitel(2, aniverseTermin({ titleId: 2 }))) && geschaetztOffen(gut(1), fuerTitel(3, aniverseTermin({ titleId: 3 })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), rel({ platform: 'adn', schedule: { firstEpisodeDate: TAG } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ sources: [] }))))
 pruefe('erschienen-ohne-weg: ein Termin ohne Quelle zählt nicht', arten(gut(1), adnTermin({ sources: [] })).length === 0)
 pruefe('erschienen-ohne-weg: belegtes Nein ist Ausnahme, ohne Nein bleibt es offen', arten(gut(1), { ...adnTermin(), neinGilt: () => true }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg:belegtes-nein' && arten(gut(1), adnTermin()).join() === 'erschienen-ohne-weg')
 pruefe('erschienen-ohne-weg: Nein nur für eine von zwei Plattformen bleibt offen', arten(gut(1), { ...mitReleases(rel({ platform: 'adn' }), rel({ platform: 'primevideo' })), neinGilt: (_i, p) => p === 'adn' }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg')

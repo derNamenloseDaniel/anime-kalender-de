@@ -30,13 +30,15 @@ import { ladeBasis } from './pr-basis.mjs'
 import { ANFAENGE } from './wissen-pfade.mjs'
 
 export const GRENZE_PFAD = 'tools/wissen-zeilen-grenze.json'
-const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 09.12.2026.'
+const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 09.12.2026; kurzform (Belege name.ext:zeile ohne Ordner) Grundstand 17.12.2026.'
 const SPANNE = '\\d+(?:[-–]\\d+)?'
 const BELEG = new RegExp(`^([^\\s:]+):(${SPANNE}(?:,\\s*${SPANNE})*)(?=$|[\\s,;)])`)
 const BEZEICHNER = /^[A-Za-z_$][\w$]*(?:\(\))?$/
 const SPIELRAUM = 2
 /** Gezählte Klassen der Ratsche (Reihenfolge = Ausgabe). */
-export const KLASSEN = ['tot', 'verrutscht', 'zitat']
+export const KLASSEN = ['tot', 'verrutscht', 'zitat', 'kurzform']
+/** Kurzform eines Belegs: `name.ext` ohne Ordner (N-483). */
+const KURZNAME = /^[^\s:/]+\.[A-Za-z]{1,5}$/
 
 /** Zeilenbereiche (`[von, bis]`) aus `12`, `12-15`, `260,362`. */
 export function bereiche(spec) {
@@ -88,10 +90,10 @@ function satzNummer(zeile) {
 }
 
 /** Zitate je Beleg einer Zeile: Map Startposition des Beleg-Spans → Zitate. Ein Zitat gehört zu den Belegen, die unmittelbar (Span an Span, im selben Satz) davor oder danach stehen; steht auf beiden Seiten ein Beleg, kein Urteil. */
-export function zitateJeBeleg(zeile) {
+export function zitateJeBeleg(zeile, kurzVon = null) {
   const spans = [...zeile.matchAll(/`([^`]+)`/g)].map((m) => ({ start: m.index, text: m[1] }))
   const satz = satzNummer(zeile)
-  const istBeleg = (s) => { const b = BELEG.exec(s.text.trim()); return Boolean(b) && ANFAENGE.some((a) => b[1].startsWith(a)) }
+  const istBeleg = (s) => { const b = BELEG.exec(s.text.trim()); return Boolean(b) && (ANFAENGE.some((a) => b[1].startsWith(a)) || kurzPfad(b[1], kurzVon).pfad !== null) }
   const lauf = (k, schritt) => {
     const aus = []
     for (let j = k + schritt; spans[j] && istBeleg(spans[j]) && satz(spans[j].start) === satz(spans[k].start); j += schritt) aus.push(spans[j])
@@ -107,30 +109,51 @@ export function zitateJeBeleg(zeile) {
   return je
 }
 
-/** Befund je Beleg: tot, verrutscht, zitat, fehlt (Datei) oder in Ordnung (kein Eintrag); `zitiert` = Belege mit eindeutig zugeordnetem Zitat. */
-export function wissenZeilen(text, zeilenVon) {
-  const aus = { tot: [], verrutscht: [], zitat: [], zitiert: [], fehlt: [] }
+/**
+ * Pfad zu einem Kurzform-Namen (`name.ext`, ohne Ordner): `kurzVon(name)` liefert alle Repo-Pfade mit diesem Dateinamen.
+ * `pfad` nur bei genau einem Treffer; sonst `null` und `kandidaten` (0 = unbekannt, ab 2 = mehrdeutig, nie geraten).
+ */
+export function kurzPfad(name, kurzVon) {
+  if (!kurzVon || !KURZNAME.test(name)) return { pfad: null, kandidaten: -1 }
+  const treffer = kurzVon(name)
+  return { pfad: treffer.length === 1 ? treffer[0] : null, kandidaten: treffer.length }
+}
+
+/**
+ * Befund je Beleg: tot, verrutscht, zitat, fehlt (Datei) oder in Ordnung (kein Eintrag); `zitiert` = Belege mit eindeutig zugeordnetem Zitat.
+ * Mit `kurzVon` (siehe `kurzPfad`) werden auch Kurzform-Belege `name.ext:zeile` mit eindeutigem Dateinamen geprüft wie volle Pfade; ihre
+ * Funde stehen in `kurzform` (mit `art` tot, verrutscht oder zitat). `kurzMehrdeutig` (ab 2 Dateien) und `kurzUnbekannt` (keine Datei)
+ * werden nicht beurteilt, nur gezählt. Ohne `kurzVon` bleibt die Kurzform unbeachtet.
+ */
+export function wissenZeilen(text, zeilenVon, kurzVon = null) {
+  const aus = { tot: [], verrutscht: [], zitat: [], kurzform: [], zitiert: [], fehlt: [], kurzMehrdeutig: [], kurzUnbekannt: [] }
   let imZaun = false
   text.split('\n').forEach((zeile, i) => {
     if (/^\s*(```|~~~)/.test(zeile)) { imZaun = !imZaun; return }
     if (imZaun) return
-    const zitate = zitateJeBeleg(zeile)
+    const zitate = zitateJeBeleg(zeile, kurzVon)
     for (const m of zeile.matchAll(/`([^`]+)`/g)) {
       const b = BELEG.exec(m[1].trim())
-      if (!b || !ANFAENGE.some((a) => b[1].startsWith(a))) continue
+      if (!b) continue
+      const voll = ANFAENGE.some((a) => b[1].startsWith(a))
+      const kurz = voll ? { pfad: b[1], kandidaten: 1 } : kurzPfad(b[1], kurzVon)
       const eintrag = { zeile: i + 1, beleg: `${b[1]}:${b[2]}` }
-      const zeilen = zeilenVon(b[1])
+      if (!voll && kurz.kandidaten > 1) { aus.kurzMehrdeutig.push({ ...eintrag, kandidaten: kurz.kandidaten }); continue }
+      if (!voll && kurz.kandidaten === 0) { aus.kurzUnbekannt.push(eintrag); continue }
+      if (!kurz.pfad) continue
+      const melde = (art, extra) => (voll ? aus[art].push({ ...eintrag, ...extra }) : aus.kurzform.push({ ...eintrag, ...extra, art, pfad: kurz.pfad }))
+      const zeilen = zeilenVon(kurz.pfad)
       if (!zeilen) { aus.fehlt.push(eintrag); continue }
       const br = bereiche(b[2])
-      if (br.some(([von, bis]) => von < 1 || bis < von || bis > zeilen.length)) { aus.tot.push(eintrag); continue }
+      if (br.some(([von, bis]) => von < 1 || bis < von || bis > zeilen.length)) { melde('tot'); continue }
       const name = nachbar(zeile, m.index, m.index + m[0].length)
-      if (name && !br.every(([von, bis]) => kommtVor(zeilen, name, von, bis))) aus.verrutscht.push({ ...eintrag, name })
+      if (name && !br.every(([von, bis]) => kommtVor(zeilen, name, von, bis))) melde('verrutscht', { name })
       const gesucht = zitate.get(m.index) ?? []
       if (!gesucht.length) continue
       aus.zitiert.push(eintrag)
       const belegt = br.flatMap(([von, bis]) => zeilen.slice(von - 1, bis)).join('\n')
       const fehlend = gesucht.filter((t) => !belegt.includes(t))
-      if (fehlend.length) aus.zitat.push({ ...eintrag, fehlend })
+      if (fehlend.length) melde('zitat', { fehlend })
     }
   })
   return aus
@@ -188,14 +211,20 @@ function messen(wurzel) {
     }
     return cache.get(pfad)
   }
-  const summe = { tot: 0, verrutscht: 0, zitat: 0, fehlt: 0, zitiert: 0 }
+  const jeName = new Map()
+  for (const p of repoPfade) jeName.set(p.split('/').pop(), [...(jeName.get(p.split('/').pop()) ?? []), p])
+  const kurzVon = (name) => jeName.get(name) ?? []
+  const summe = { tot: 0, verrutscht: 0, zitat: 0, kurzform: 0, fehlt: 0, zitiert: 0, kurzMehrdeutig: 0, kurzUnbekannt: 0 }
   for (const datei of pruefDateien(repoPfade)) {
-    const r = wissenZeilen(readFileSync(join(wurzel, datei), 'utf8'), zeilenVon)
+    const r = wissenZeilen(readFileSync(join(wurzel, datei), 'utf8'), zeilenVon, kurzVon)
     for (const k of Object.keys(summe)) summe[k] += r[k].length
     if (KLASSEN.some((k) => r[k].length)) console.log(`${datei}: ${KLASSEN.map((k) => `${k} ${r[k].length}`).join(', ')}`)
     for (const e of r.tot) console.log(`  ${datei}:${e.zeile} tot ${e.beleg}`)
     for (const e of r.verrutscht) console.log(`  ${datei}:${e.zeile} verrutscht ${e.beleg} (${e.name})`)
     for (const e of r.zitat) console.log(`  ${datei}:${e.zeile} zitat ${e.beleg} (${e.fehlend.join(' | ')})`)
+    for (const e of r.kurzform) console.log(`  ${datei}:${e.zeile} kurzform ${e.art} ${e.beleg} (${e.pfad})${e.name ? ` (${e.name})` : ''}${e.fehlend ? ` (${e.fehlend.join(' | ')})` : ''}`)
+    for (const e of r.kurzMehrdeutig) console.log(`  Hinweis ${datei}:${e.zeile} mehrdeutig ${e.beleg} (${e.kandidaten} Dateien, nicht geprüft)`)
+    for (const e of r.kurzUnbekannt) console.log(`  Hinweis ${datei}:${e.zeile} ohne Datei im Repo ${e.beleg} (nicht geprüft)`)
   }
   return summe
 }
@@ -203,7 +232,7 @@ function messen(wurzel) {
 function main() {
   const wurzel = process.env.AK_ROOT ?? fileURLToPath(new URL('..', import.meta.url))
   const summe = messen(wurzel)
-  console.log(`Summe: tot ${summe.tot}, verrutscht ${summe.verrutscht}, zitat ${summe.zitat} (von ${summe.zitiert} Belegen mit Zitat), Datei fehlt ${summe.fehlt} (nicht gezählt, das meldet wissen-pfade)`)
+  console.log(`Summe: tot ${summe.tot}, verrutscht ${summe.verrutscht}, zitat ${summe.zitat} (von ${summe.zitiert} Belegen mit Zitat), kurzform ${summe.kurzform} (Kurzform name.ext:zeile bei eindeutigem Dateinamen; ${summe.kurzMehrdeutig} mehrdeutige und ${summe.kurzUnbekannt} Belege ohne Datei nicht geprüft), Datei fehlt ${summe.fehlt} (nicht gezählt, das meldet wissen-pfade)`)
   if (process.argv.includes('--bericht')) return 0
   const grenzDatei = join(wurzel, GRENZE_PFAD)
   const grenze = leseGrenze(grenzDatei)

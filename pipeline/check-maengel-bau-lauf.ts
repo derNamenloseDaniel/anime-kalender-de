@@ -100,6 +100,7 @@ const weitere = () => [
   ...[5_000_001, 5_000_002, 5_000_003, 5_000_004].map((id) => einfach(id, { genres: [] })),
   ...staffelGruppen(),
   einfach(31),
+  einfach(34, { coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx34.jpg', bannerImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/banner/34.jpg' }),
   einfach(36, { studios: [] }),
   einfach(37, { studios: [] }),
   ...[29, 30].map((id) => einfach(id, { jpYear: 1992, jpEnd: undefined, episodes: undefined, streams: [{ platform: 'netflix', url: `u${id}` }] })),
@@ -123,7 +124,7 @@ schreibe('public/data/folgen/2.json', { f: [[1, 'A'], [2, ''], [3, 'C']] })
 schreibe('public/data/synopses/1.json', { 1: { de: 'Text' }, 33: { de: 'Text' } })
 for (const id of [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]) schreibe(`public/data/synopses/${id}.json`, { [id]: { de: 'Text' } })
 // Titel 60 bis 74 teilen die Gruppendateien (id % 32) mit den Titeln davor: die Datei einer Gruppe führt alle ihre Titel.
-for (const id of [36, 37, ...Array.from({ length: 15 }, (_, i) => 60 + i)]) {
+for (const id of [34, 36, 37, ...Array.from({ length: 15 }, (_, i) => 60 + i)]) {
   const datei = join(wurzel, 'public/data/synopses', `${id % 32}.json`)
   schreibe(`public/data/synopses/${id % 32}.json`, { ...(existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : {}), [id]: { de: 'Text' } })
 }
@@ -139,13 +140,13 @@ schreibe(FOLGEN_FILM_DATEI, { 31: 'Kulisse' })
 /* Titel 36 und 37 ohne Studio: 36 steht mit ohneStudio auf der Handliste → Ausnahme ohne-studio-belegt, 37 ohne Eintrag bleibt offen (Verdrahtung Handliste → Regel, N-449). */
 schreibe('data/studio-von-hand.yaml', '- id: 36\n  ohneStudio: Kulisse\n  quellen:\n    - https://example.org/36\n')
 schreibe('public/data/folgen/31.json', { f: [[1, 'A'], [2, 'B']] })
-/* Titel 15: AniList-Cover und -Banner, TMDB hat keins; Titel 16: japanisches Plakat mit Beleg `nurJa`; Titel 17: AniList-Cover, Plakat eines geteilten Films → alle drei Ausnahme bei bild-fremdsprachig (Verdrahtung der Bildbestände). */
+/* Titel 15: AniList-Cover und -Banner, TMDB hat keins; Titel 16: japanisches Plakat mit Beleg `nurJa`; Titel 17: AniList-Cover, Plakat eines geteilten Films; Titel 34: AniList-Cover und -Banner, Handzeile `ohne: true` (kein Plakateintrag, keine Plakatsuche) → alle vier Ausnahme bei bild-fremdsprachig (Verdrahtung der Bildbestände). */
 schreibe('data/tmdb-poster.json', { 15: null, 16: { p: '/j16.jpg', w: 1000, h: 1500, l: 'ja', inhaltAm: '2026-12-01', nurJa: true }, 17: { p: '/g17.jpg', w: 1000, h: 1500, l: 'de' } })
 schreibe('data/tmdb-banner.json', { 15: null })
 /* Titel 21 bis 25 ohne AniList-Banner: 21 `miss` ohne Kennung, 22 `miss` mit Kennung, 23 kein Eintrag, 24 Handkennung auf `miss` → alle offen („kein Treffer“ ist kein Beleg); 25 `miss` plus `ohne: true` von Hand → Ausnahme (Verdrahtung Bau → Banner-Lookup). */
 /* Eigentitel ohne Genre: 5000001 TMDB nur Animation → Ausnahme, 5000002 TMDB mit Komödie (die Phase `genre-aus-tmdb` läuft hier nicht) → offen, 5000003 ohne TMDB-Eintrag → offen, 5000004 TMDB-Werk ohne Kategorien → Ausnahme. */
 schreibe('data/tmdb-titles.json', { 21: { miss: true }, 22: { miss: true, tmdbId: 5 }, 24: { miss: true }, 25: { miss: true }, 5000001: { tmdbId: 7, genreIds: [16] }, 5000002: { tmdbId: 8, genreIds: [16, 35] }, 5000004: { tmdbId: 9 } })
-schreibe('data/tmdb-von-hand.yaml', '- anilistId: 24\n  tmdbId: 99\n  kind: tv\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n- anilistId: 25\n  ohne: true\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n')
+schreibe('data/tmdb-von-hand.yaml', '- anilistId: 24\n  tmdbId: 99\n  kind: tv\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n- anilistId: 25\n  ohne: true\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n- anilistId: 34\n  ohne: true\n  titel: T\n  geprueftAm: "2026-01-01"\n  grund: Kulisse\n')
 /* Titel 26: AniList führt ihn selbst mit leerer Genre-Liste → Ausnahme quelle-ohne-genre; 27: AniList hat Genres, im Bestand fehlen sie → offen; 28: leer im eingefrorenen Katalog → Ausnahme (Verdrahtung Bau → Quelle). */
 schreibe('data/cache/anilist-media.json', { 9026: { genres: [] }, 9027: { genres: ['Drama'] } })
 /* Titel 29 und 30 (ohne dub: sprachurteil-offen ist erwartet): altes Jahr, kein Ende, keine Folgenzahl; AniList-Stand je Kennung RELEASING → Ausnahme laeuft, FINISHED → offen (Verdrahtung Bau → anilistStatus). */
@@ -171,7 +172,7 @@ pruefe('Lauf 1: Erstlauf kennt kein „neu“', Object.values(r1.zaehler).every(
 pruefe('Lauf 1: erschienen-ohne-weg: Titel 1 offen, Titel 9 (Handbeleg dub:false) Ausnahme', r1.zaehler['erschienen-ohne-weg']?.offen === 1 && r1.zaehler['erschienen-ohne-weg']?.ausnahme === 1, r1.zaehler['erschienen-ohne-weg'])
 pruefe('Lauf 1: studio: Titel 36 (ohneStudio von Hand) ist Ausnahme, Titel 37 ohne Eintrag bleibt offen (N-449)', r1.zaehler.studio?.offen === 1 && r1.zaehler.studio?.ausnahme === 1 && !r1.zeilen.some((z) => z.art === 'studio' && z.t === 36), r1.zaehler.studio)
 pruefe('Lauf 1: alle 28 Arten im Zähler', Object.keys(r1.zaehler).length === 28, Object.keys(r1.zaehler))
-pruefe('Lauf 1: bild-fremdsprachig: Titel 15 (TMDB ohne Bild), 16 (nur japanisch) und 17 (geteilter Film) sind Ausnahme', r1.zaehler['bild-fremdsprachig']?.offen === 0 && r1.zaehler['bild-fremdsprachig']?.ausnahme === 3, r1.zaehler['bild-fremdsprachig'])
+pruefe('Lauf 1: bild-fremdsprachig: Titel 15 (TMDB ohne Bild), 16 (nur japanisch), 17 (geteilter Film) und 34 (Handzeile „TMDB führt ihn nicht“) sind Ausnahme', r1.zaehler['bild-fremdsprachig']?.offen === 0 && r1.zaehler['bild-fremdsprachig']?.ausnahme === 4, r1.zaehler['bild-fremdsprachig'])
 
 pruefe('Lauf 1: genre: Titel 26, 28 Ausnahme, 27 offen; Eigentitel 5000001 und 5000004 Ausnahme (TMDB ohne Genre), 5000002 und 5000003 offen', r1.zaehler.genre?.offen === 3 && r1.zaehler.genre?.ausnahme === 4, r1.zaehler.genre)
 pruefe('Lauf 1: banner: Titel 25 (von Hand belegt „ohne TMDB“) ist Ausnahme, 21 bis 24 bleiben offen', r1.zaehler.banner?.offen === 4 && r1.zaehler.banner?.ausnahme === 1, r1.zaehler.banner)

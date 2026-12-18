@@ -52,3 +52,14 @@ export function praefixTitel(v: Pick<Vorschlag, 'articleTitle' | 'category'>, an
   const eineReihe = treffer.every((t) => reihe(t) === reihe(treffer[0]!))
   return eineReihe && teilAngabe ? { titel: [...treffer].sort(nachJahrUndId)[0]! } : { mehrdeutig: true }
 }
+
+/**
+ * Eine Überschrift, die eine **Tagesaktion** eines Shops meldet („Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP“, Türchen, Sale):
+ * Das Datum ist das Ende der Aktion, kein Erscheinungstermin; auch bei vollem Titelnamen wird daraus kein Release (18.12.2026, Artikel 1084481).
+ * Bewusst eng: „AniMoon-Angebot … zum Sonderpreis“ (Monatsangebote) bleibt außen, weil dort der Titel sonst ganz aus dem Bestand fiele (Toradora).
+ */
+const TAGESAKTION = /\bnur heute\b|rabattaktion|preisaktion|\bsale\b|collections\/sales|adventskalender|türchen|black friday|cyber monday/i
+
+export function istPreisaktion(ueberschrift: string): boolean {
+  return TAGESAKTION.test(ueberschrift)
+}

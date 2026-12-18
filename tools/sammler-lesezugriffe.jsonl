@@ -214,3 +214,4 @@
 {"datei":"pipeline/check-termin-ohne-weg-bestand.ts","liest":"data/anisearch-dubs.json","grund":"ganze Marken-Liste als Eingabe der Ausnahme für Aniverse-Kanal-Termine (Marke d/c je Titel, wie der Detektiv), kein fester Schlüssel"}
 {"datei":"pipeline/check-termin-ohne-weg-bestand.ts","liest":"data/anisearch-dub-ids.json","grund":"ganze Marken-Liste als Eingabe der Ausnahme für Aniverse-Kanal-Termine (Marke über die aniSearch-Kennung, wie der Detektiv), kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-ohne-produktseite-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.31): nur der Block der Regel DD-16 (Schlüssel = Slug), um bekannte Funde der Wochenwache von neuen zu trennen; Ratsche"}
+{"datei":"pipeline/check-doppelte-werke-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.30): nur der Block der Regel DD-07 (Schlüssel = Fundschlüssel), um bekannte Funde der Wochenwache von neuen zu trennen"}

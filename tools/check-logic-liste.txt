@@ -1154,3 +1154,4 @@ pipeline/check-jw-ton-ohne-weg-regel.ts
 pipeline/check-termin-ohne-weg-regel.ts
 pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts
+pipeline/check-doppelte-werke-regel.ts

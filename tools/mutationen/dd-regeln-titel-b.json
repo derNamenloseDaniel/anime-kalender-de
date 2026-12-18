@@ -7,76 +7,6 @@
     ]
   },
   {
-    "name": "DD-07:46 Ausnahme verbundener Staffeln entfernt (jede Gruppe ab zwei Titeln)",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": ".filter(([, g]) => reihen(g) > 1)",
-        "ersetze": ".filter(([, g]) => g.length > 1)",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:46 Grenze: erst ab drei Reihen",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "reihen(g) > 1",
-        "ersetze": "reihen(g) > 2",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:46 Grenze: auch eine Reihe allein",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "reihen(g) > 1",
-        "ersetze": "reihen(g) > 0",
-        "zeile": 41
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:45 Titel ohne Reihe zählen als eine Reihe",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "t.franchiseId ?? -t.id",
-        "ersetze": "t.franchiseId ?? 0",
-        "zeile": 40
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:45 Reihe ignoriert, jeder Titel eine eigene",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "g.map((t) => t.franchiseId ?? -t.id)",
-        "ersetze": "g.map((t) => -t.id)",
-        "zeile": 40
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
     "name": "DD-08:26 Release-Menge nach id statt titleId",
     "aenderungen": [
       {
@@ -279,7 +209,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: String(f.id)",
         "ersetze": "schluessel: f.slug",
-        "zeile": 68
+        "zeile": 43
       }
     ],
     "tests": [
@@ -293,7 +223,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "ort: `/t/${f.slug}/`",
         "ersetze": "ort: `/r/${f.slug}/`",
-        "zeile": 68
+        "zeile": 43
       }
     ],
     "tests": [
@@ -321,7 +251,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(${geprueft} ohne Weg und Termin)",
         "ersetze": "(${funde.length} ohne Weg und Termin)",
-        "zeile": 70
+        "zeile": 45
       }
     ],
     "tests": [
@@ -335,7 +265,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.cartoons]",
-        "zeile": 76
+        "zeile": 51
       }
     ],
     "tests": [
@@ -349,7 +279,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.ohneSynchro]",
-        "zeile": 76
+        "zeile": 51
       }
     ],
     "tests": [
@@ -363,7 +293,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.ohneSynchro, ...b.cartoons]",
-        "zeile": 76
+        "zeile": 51
       }
     ],
     "tests": [
@@ -377,7 +307,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "for (const t of b.titles) if (t.franchiseId != null) glieder",
         "ersetze": "for (const t of b.titles) if (t.franchiseId) glieder",
-        "zeile": 80
+        "zeile": 55
       }
     ],
     "tests": [
@@ -391,7 +321,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(glieder.get(t.franchiseId) ?? 0) + 1)",
         "ersetze": "(glieder.get(t.franchiseId) ?? 0) + 2)",
-        "zeile": 80
+        "zeile": 55
       }
     ],
     "tests": [
@@ -405,7 +335,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 0 && !b.franchises",
-        "zeile": 81
+        "zeile": 56
       }
     ],
     "tests": [
@@ -419,7 +349,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 2 && !b.franchises",
-        "zeile": 81
+        "zeile": 56
       }
     ],
     "tests": [
@@ -433,7 +363,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "> 1 && !b.franchises[t.franchiseId]",
         "ersetze": "> 1 && b.franchises[t.franchiseId]",
-        "zeile": 81
+        "zeile": 56
       }
     ],
     "tests": [
@@ -447,7 +377,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": " && !b.franchises[t.franchiseId]) treffer",
         "ersetze": ") treffer",
-        "zeile": 81
+        "zeile": 56
       }
     ],
     "tests": [
@@ -461,7 +391,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `titel:${t.id}`",
         "ersetze": "schluessel: `reihe:${t.id}`",
-        "zeile": 81
+        "zeile": 56
       }
     ],
     "tests": [
@@ -475,7 +405,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "if (!bekannt.has(g.id))",
         "ersetze": "if (bekannt.has(g.id))",
-        "zeile": 82
+        "zeile": 57
       }
     ],
     "tests": [
@@ -489,7 +419,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `reihe:${fid}:${g.id}`",
         "ersetze": "schluessel: `reihe:${fid}`",
-        "zeile": 82
+        "zeile": 57
       }
     ],
     "tests": [
@@ -503,7 +433,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length",
         "ersetze": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length + b.ohneSynchro.length",
-        "zeile": 83
+        "zeile": 58
       }
     ],
     "tests": [

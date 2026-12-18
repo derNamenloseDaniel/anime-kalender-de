@@ -27,6 +27,10 @@ assert.deepEqual(r7.treffer.map((t) => t.schluessel), ['MAL:501|TV|13|2004', 'an
 assert.match(r7.treffer[2].text, /\[7\] \/ .*\[8\]$/)
 assert.equal(r7.geprueft, 17)
 assert.deepEqual(dubletten({ titles: b7.titles.slice(0, 4), ohneSynchro: [] }).treffer, [], 'zwei Staffelpaare je Reihe: grün')
+const r7t = dubletten({ titles: b7.titles.slice(0, 2), ohneSynchro: [dd(1)] })
+assert.deepEqual(r7t.treffer.map((t) => t.schluessel), ['beides:1'], 'derselbe Titel im Bestand und hinter dem Toggle (nur Schlüssel und Text, keine Marke)')
+assert.deepEqual(Object.keys(r7t.treffer[0]).sort(), ['schluessel', 'text'])
+assert.equal(r7t.geprueft, 3)
 
 /* ---------- DD-08 ---------- */
 const stream = { platform: 'Prime', url: 'https://p/1', dub: true }

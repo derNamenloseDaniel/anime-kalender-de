@@ -791,15 +791,15 @@
     - https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/
 
 # DAN DA DAN Staffel 1: Anime2You 1039547 nennt die Komplettbox „nach aktueller Planung am 30. Oktober 2026 als DVD und Blu-ray“ (aniSearch: Gesamtausgabe
-# Limited Edition, 30.10.2026). Das Monatsangebot vom September (1045863, Ende 30.09.) hatte diesen Termin als „verschoben“ überholt.
+# Limited Edition, 30.10.2026, Label polyband Medien GmbH). Im Repo liegt keine Lesung nach dem 29.10., die das Erscheinen bestätigt: estimated. Das Monatsangebot vom September (1045863, Ende 30.09.) hatte diesen Termin als „verschoben“ überholt.
 - slug: auto-171018-disc
   anilistId: 171018
   titleDe: "DAN DA DAN"
   platform: disc
   releaseType: disc
-  publisher: "AniMoon Publishing"
+  publisher: "polyband Medien GmbH"
   edition: "Staffel 1 Komplettbox: Limited Edition, DVD & Blu-ray"
-  schedule: { firstEpisodeDate: "2026-10-30" }
+  schedule: { firstEpisodeDate: "2026-10-30", estimated: true }
   sources:
     - https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/
     - https://www.anisearch.de/article/214677,dan-da-dan-staffel-1-gesamtausgabe-limited-edition-blu-ray

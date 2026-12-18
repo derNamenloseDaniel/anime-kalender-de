@@ -7,7 +7,7 @@
  {
   "name": "M1 entferneStummeYoutubeWege meldet keinen Handweg (Bedingung immer falsch)",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 119,
+  "zeile": 120,
   "suche": "if (handAdressen.has(s.url)) handVerworfen.push(",
   "ersetze": "if (false && handAdressen.has(s.url)) handVerworfen.push(",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -15,7 +15,7 @@
  {
   "name": "M2 entferneStummeYoutubeWege meldet jeden YouTube-Weg, nicht nur Handwege",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 119,
+  "zeile": 120,
   "suche": "if (handAdressen.has(s.url)) handVerworfen.push(",
   "ersetze": "if (true) handVerworfen.push(",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -23,7 +23,7 @@
  {
   "name": "M3 entferneStummeYoutubeWege Zählzeile erst ab zwei Handwegen",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 127,
+  "zeile": 128,
   "suche": "if (handVerworfen.length) {",
   "ersetze": "if (handVerworfen.length > 1) {",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -31,7 +31,7 @@
  {
   "name": "M4 entferneStummeYoutubeWege Liste ohne Einzelzeilen",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 129,
+  "zeile": 130,
   "suche": "for (const z of handVerworfen) warn(",
   "ersetze": "for (const z of []) warn(",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -39,7 +39,7 @@
  {
   "name": "M5 youtubeVerwerfGrund dub false heißt fehlender Beleg",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 136,
+  "zeile": 137,
   "suche": "return s.dub === false ? 'Synchro verneint (dub: false)' : ",
   "ersetze": "return false ? 'Synchro verneint (dub: false)' : ",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -47,7 +47,7 @@
  {
   "name": "M6 youtubeVerwerfGrund Bereichsgrenze verschoben (gleich zählt als Lücke)",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 143,
+  "zeile": 144,
   "suche": "return bisWohin >= gesamt ? undefined",
   "ersetze": "return bisWohin > gesamt ? undefined",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -55,7 +55,7 @@
  {
   "name": "M7 kanalZusatz nennt den Kanal nie als gelistet",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 151,
+  "zeile": 152,
   "suche": "${deutscheKanaele.has(kanal) ? 'steht'",
   "ersetze": "${false ? 'steht'",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]
@@ -63,7 +63,7 @@
  {
   "name": "M8 kanalZusatz Zusatz auch bei verneintem Urteil",
   "datei": "pipeline/bau/11-3-3-youtube-und-suche.ts",
-  "zeile": 148,
+  "zeile": 149,
   "suche": "if (!grund.startsWith('ohne Synchro-Beleg')) return ''",
   "ersetze": "if (false) return ''",
   "tests": ["npx tsx pipeline/check-youtube-handweg-verworfen.ts"]

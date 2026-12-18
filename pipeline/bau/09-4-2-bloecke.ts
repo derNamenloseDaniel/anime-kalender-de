@@ -9,7 +9,7 @@ import { beurteileBlockkettenOhneLuecke } from '../lib/cr-ja-deckung.ts'
 import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
 import { type KatalogEintrag } from '../lib/anilist.ts'
-import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
+import { vorOmuStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { ordneGeschwisterBloeckeZu } from './09-4-2-1-geschwister.ts'
 
@@ -104,8 +104,8 @@ function gruppiereNachSerienId(crDub: CrDubData, nachUrl: Map<string, Title[]>):
     const bisher = (eintrag.serie.staffeln ?? []).reduce((n, s) => n + (s.deutscheFolgen?.length ?? 0), 0)
     const jetzt = (serie.staffeln ?? []).reduce((n, s) => n + (s.deutscheFolgen?.length ?? 0), 0)
     if (jetzt > bisher) eintrag.serie = serie
-    // Ein Titel, der erst nach dem Abruf startet, kann in dessen Blöcken nicht stehen.
-    for (const t of nachUrl.get(serie.url) ?? []) if (!vorDemStart(t, serie.geprueftAm)) eintrag.titel.set(t.id, t)
+    // Ein Titel mit Untertitel-Start nach dem Abruf steht in dessen Blöcken nicht. Das Japan-Jahr nimmt ihn nicht aus der Gruppe: sonst rechnet die Kennung über weniger Einträge (Mashle).
+    for (const t of nachUrl.get(serie.url) ?? []) if (!vorOmuStart(t, serie.geprueftAm)) eintrag.titel.set(t.id, t)
     nachSerienId.set(serie.seriesId, eintrag)
   }
   return nachSerienId

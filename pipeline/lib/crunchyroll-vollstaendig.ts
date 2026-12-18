@@ -38,7 +38,15 @@ export function startetNachDerMessung(t: Title, stand: string | undefined): bool
  * `startetNachDerMessung` ist der Jahresteil allein: ohne `ankuendigungen.yaml`, für Stellen, die nur den Titel haben.
  */
 export function vorDemStart(t: Title, stand: string | undefined): boolean {
-  if (startetNachDerMessung(t, stand)) return true
+  return startetNachDerMessung(t, stand) || vorOmuStart(t, stand)
+}
+
+/**
+ * Nur der Ankündigungsteil von `vorDemStart` (Untertitel-Start nach der Messung). Wo ein Titel die **Gruppe** einer Serienkennung
+ * mitzählt (09-4-2), nimmt der Jahresteil ihn nicht heraus: Mashle Staffel 3 (Japan 2027) unter der Kennung von Staffel 1 und 2 rückte
+ * sonst aus der Gruppe, und die Folgennummern gaben Staffel 2 „13–24“ (Datenbilanz PR 7223, 18.12.2026).
+ */
+export function vorOmuStart(t: Title, stand: string | undefined): boolean {
   const omuAb = ankuendigungVon(t)?.omuAb
   return Boolean(stand && omuAb && omuAb > stand.slice(0, 10))
 }

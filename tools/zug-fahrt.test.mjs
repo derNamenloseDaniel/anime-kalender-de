@@ -414,8 +414,25 @@ const UMFANG = logZeile('Kette – Bau und Installation', '  pipeline: Überlän
   })
   const c = ctx(w, gh)
   urteil(c, 'zug-probe', '6')
-  pruefe('Probe fertig, aber keine rote Fahrt (z. B. schon neu gefahren) → nichts zu tun', /keine rote Fahrt/.test(c.zeilen.join('\n')), c.zeilen)
+  pruefe('Probe fertig, Fahrt-Kopf nicht rot (z. B. schon neu gefahren) → nichts zu tun', /nicht rot \(completed\/success, Versuch 1\): nichts zu tun/.test(c.zeilen.join('\n')), c.zeilen)
   pruefe('… und der Probe-PR wird trotzdem aufgeräumt', schreib.includes('pr close 8'), schreib)
+}
+{
+  // 18.12.2026: neuester Lauf des Fahrt-Kopfs neu gestartet (Versuch 2, läuft), ein älterer Lauf eines früheren Kopfs ist rot → kein Urteil, kein Halt
+  const { w, kopf } = weltMitFahrt()
+  const { gh, schreib } = fakeGh({
+    prs: { 'zug-fahrt': 7, 'zug-probe': 8 },
+    laeufe: { 'zug-fahrt': [
+      { databaseId: 5, headSha: kopf, status: 'in_progress', conclusion: '', attempt: 2 },
+      { databaseId: 4, headSha: 'a'.repeat(40), status: 'completed', conclusion: 'failure', attempt: 1 },
+    ] },
+    lauf: { 6: { databaseId: 6, headSha: 'b'.repeat(40), status: 'completed', conclusion: 'success' } },
+    log: { 4: UMFANG },
+  })
+  const c = ctx(w, gh, { schieben: true })
+  const exit = urteil(c, 'zug-probe', '6')
+  pruefe('alter roter Lauf eines früheren Kopfs, neuester läuft (Versuch 2) → kein Halt, kein Urteil', exit === 0 && !hatRef(w, 'refs/heads/zug-halt') && /nicht rot \(in_progress\/-, Versuch 2\)/.test(c.zeilen.join('\n')) && !c.zeilen.some((z) => /Schuldsuche/.test(z)), { exit, zeilen: c.zeilen })
+  pruefe('… Probe-PR wird aufgeräumt, nichts anderes geschrieben', schreib.includes('pr close 8') && !schreib.some((s) => /Sammelzug angehalten/.test(s)), schreib)
 }
 {
   const r = probeWelt(UMFANG, 'success')

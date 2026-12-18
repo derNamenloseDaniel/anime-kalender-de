@@ -6,6 +6,7 @@ import type { Bestand } from './laden.ts'
 import { anisearchMarke, titelName } from './laden.ts'
 import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
+import { jwTonOhneWeg } from '../../pipeline/lib/jw-ton-ohne-weg.ts'
 
 /** DD-02: Ein Release behauptet mehr Folgen als der Titel hat (ohne erklärten Teilbereich). */
 export function releaseFolgenUeberTitel(b: Bestand): Regel {
@@ -69,15 +70,11 @@ export function dubletten(b: Bestand): Regel {
 
 /** DD-08: Titel im Hauptbestand ohne jeden Weg und ohne Termin — obwohl JustWatch einen deutschen Ton nennt. */
 export function ohneWegTrotzJustwatch(b: Bestand): Regel {
-  const mitRelease = new Set(b.releases.map((r) => r.titleId))
-  const kandidaten = b.titles.filter((t) => !t.streams.length && !t.watchLinks?.length && !mitRelease.has(t.id) && !t.angebotSeit)
-  const treffer: Treffer[] = []
-  for (const t of kandidaten) {
-    const de = (b.justwatch[String(t.id)]?.angebote ?? []).filter((a) => a.audio?.includes('de'))
-    if (de.length) treffer.push({ schluessel: String(t.id), text: `${titelName(t)}: kein Weg im Bestand, JustWatch nennt deutschen Ton bei ${[...new Set(de.map((a) => a.anbieter))].join(', ')}`, ort: `/t/${t.slug}/` })
-  }
-  const r = regel('DD-08', 'Titel ohne Weg, JustWatch kennt einen mit deutschem Ton', 'Besucher erfährt nicht, wo er den Titel sehen kann', kandidaten.length, treffer)
-  r.name += ` (${kandidaten.length} ohne Weg und Termin)`
+  const { geprueft, treffer: funde } = jwTonOhneWeg(b.titles, b.releases, b.justwatch)
+  const titel = new Map(b.titles.map((t) => [t.id, t]))
+  const treffer: Treffer[] = funde.map((f) => ({ schluessel: String(f.id), text: `${titelName(titel.get(f.id))}: kein Weg im Bestand, JustWatch nennt deutschen Ton bei ${f.anbieter.join(', ')}`, ort: `/t/${f.slug}/` }))
+  const r = regel('DD-08', 'Titel ohne Weg, JustWatch kennt einen mit deutschem Ton', 'Besucher erfährt nicht, wo er den Titel sehen kann', geprueft, treffer)
+  r.name += ` (${geprueft} ohne Weg und Termin)`
   return r
 }
 

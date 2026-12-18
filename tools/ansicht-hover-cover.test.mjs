@@ -56,19 +56,20 @@ const verletzt = (...paare) => paare.filter(([gilt]) => !gilt).map(([, text]) =>
 const AUSFALL = 'Messausfall: keine Vorschau binnen 3 s (Messwert null)'
 /**
  * Misst bis zu VERSUCHE-mal und verlangt am Ende, dass der gewählte Versuch keine Bedingung verletzt.
- * Ein fehlender Messwert (`messeVorschau` liefert null, wenn die Seite unter Last die Vorschau nicht binnen 3 s zeigt; Lauf 50288676884) zählt als
- * Fehlversuch statt als TypeError. Fehlt er in JEDEM Versuch: `::warning::` und Rückgabe null („nicht messbar“, kein Befund über die Seite).
+ * Ein fehlender Messwert (`messeVorschau` liefert null, wenn die Seite unter Last die Vorschau nicht binnen 3 s zeigt) ist standardmäßig ROT
+ * (Befund statt TypeError, ein kaputtes Messwerkzeug darf nicht still grün werden). Nur mit `ausfallOk` (belegt allein für Fall (b2), Lauf 50288676884)
+ * zählt null als Fehlversuch mit Wiederholung; fehlt er dort in JEDEM Versuch: `::warning::` mit Fallname und Rückgabe null („nicht messbar“).
  * Ein vorhandener, aber falscher Messwert (z. B. Last-Meldung fehlt) bleibt in jedem Versuch rot.
  */
-async function gemessen(messe, fehler, schlafe = schlafeAsync) {
+async function gemessen(messe, fehler, { name = '', ausfallOk = false, schlafe = schlafeAsync } = {}) {
   const urteilt = (m) => (m ? fehler(m) : [AUSFALL])
   const { ergebnis, alle } = await ersterGelungenerAsync(messe, urteilt, VERSUCHE, PAUSE_MS, schlafe)
-  if (alle.every((m) => !m)) {
-    console.log(`::warning::ansicht-hover-cover.test: nicht messbar, kein Messwert in ${alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
+  if (ausfallOk && alle.every((m) => !m)) {
+    console.log(`::warning::ansicht-hover-cover.test: nicht messbar (${name}), kein Messwert in ${alle.length} Versuchen (Last des Runners, kein Befund über die Seite)`)
     return null
   }
   const bericht = ergebnis ?? alle.findLast(Boolean)
-  assert.deepEqual(ergebnis ? urteilt(ergebnis) : [AUSFALL], [], `${alle.length} Versuche, letzter: ${JSON.stringify(bericht)}`)
+  assert.deepEqual(ergebnis ? urteilt(ergebnis) : [AUSFALL], [], `${name} ${alle.length} Versuche, letzter: ${JSON.stringify(bericht)}`)
   return ergebnis
 }
 
@@ -77,10 +78,10 @@ async function gemessen(messe, fehler, schlafe = schlafeAsync) {
   const pausen = []
   const attrappe = async (ms) => { pausen.push(ms) }
   const folge = [{ nach: 700 }, { nach: 150 }]
-  await gemessen(async (nr) => folge[nr], (m) => verletzt([m.nach <= 600, 'zu spät']), attrappe)
+  await gemessen(async (nr) => folge[nr], (m) => verletzt([m.nach <= 600, 'zu spät']), { schlafe: attrappe })
   assert.deepEqual(pausen, [3000], 'eine Pause von 3000 ms zwischen Fehlversuch und Wiederholung')
   pausen.length = 0
-  await gemessen(async () => ({ nach: 150 }), (m) => verletzt([m.nach <= 600, 'zu spät']), attrappe)
+  await gemessen(async () => ({ nach: 150 }), (m) => verletzt([m.nach <= 600, 'zu spät']), { schlafe: attrappe })
   assert.deepEqual(pausen, [], 'keine Pause im Normalfall')
 }
 
@@ -88,10 +89,12 @@ async function gemessen(messe, fehler, schlafe = schlafeAsync) {
 {
   const still = async () => {}
   const bed = (m) => verletzt([m.nach <= 600, 'zu spät'])
-  assert.deepEqual(await gemessen(async (nr) => [null, { nach: 150 }][nr], bed, still), { nach: 150 }, 'null, dann gut: der gute Versuch gilt')
-  assert.equal(await gemessen(async () => null, bed, still), null, 'nur null: nicht messbar')
-  await assert.rejects(gemessen(async (nr) => [null, { nach: 700 }, null][nr], bed, still), /3 Versuche, letzter: \{"nach":700\}/, 'null neben echter Verletzung: rot')
-  await assert.rejects(gemessen(async () => ({ nach: 700 }), bed, still), /3 Versuche, letzter: \{"nach":700\}/, 'echte Verletzung in jedem Versuch: rot')
+  assert.deepEqual(await gemessen(async (nr) => [null, { nach: 150 }][nr], bed, { schlafe: still }), { nach: 150 }, 'null, dann gut: der gute Versuch gilt')
+  assert.equal(await gemessen(async () => null, bed, { schlafe: still, ausfallOk: true }), null, 'nur null in b2: nicht messbar')
+  await assert.rejects(gemessen(async () => null, bed, { schlafe: still }), /Messausfall/, 'nur null außerhalb von b2: rot')
+  assert.deepEqual(await gemessen(async (nr) => [null, { nach: 150 }][nr], bed, { schlafe: still }), { nach: 150 }, 'null, dann gut, auch ohne ausfallOk')
+  await assert.rejects(gemessen(async (nr) => [null, { nach: 700 }, null][nr], bed, { schlafe: still, ausfallOk: true }), /3 Versuche, letzter: \{"nach":700\}/, 'null neben echter Verletzung: rot')
+  await assert.rejects(gemessen(async () => ({ nach: 700 }), bed, { schlafe: still, ausfallOk: true }), /3 Versuche, letzter: \{"nach":700\}/, 'echte Verletzung in jedem Versuch: rot')
 }
 
 /** Worker-Quelle mit simulierter Läuferlast: der Worker rechnet nach dem Eintreffen `ms` ms, bevor er seinen Timer stellt. */
@@ -166,12 +169,12 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
         const m = await miss(seite, FRIST, FRIST + 500, workerMitLast(500), 600)
         if (m) assert.ok(m.verspaetung > 400, `beschäftigte Seite, Worker meldet die Last: ${m.verspaetung}`)
         return m
-      }, (m) => verletzt([zuSpaet(urteil(m)).length === 0, 'beschäftigte Seite, gleichmäßige Läuferlast grün']))
+      }, (m) => verletzt([zuSpaet(urteil(m)).length === 0, 'beschäftigte Seite, gleichmäßige Läuferlast grün']), { name: '(b2) Läuferlast', ausfallOk: true })
       await gemessen(async () => {
         const m = await miss(seite, 2000, 300, workerMitLast(300), 600)
         if (m) assert.ok(m.verspaetung > 200, `beschäftigte Seite, späte Vorschau: Worker meldet die Last: ${m.verspaetung}`)
         return m
-      }, (m) => verletzt([zuSpaet(urteil(m)).length === 1, `beschäftigte Seite, zu späte Vorschau rot`]))
+      }, (m) => verletzt([zuSpaet(urteil(m)).length === 1, `beschäftigte Seite, zu späte Vorschau rot`]), { name: '(b2) späte Vorschau', ausfallOk: true })
     }
 
     // (c) Absichtlich späte Vorschau ohne Last bleibt rot.
@@ -201,6 +204,7 @@ if (browserDa('ansicht-hover-cover.test', chromium)) {
       if (dauern[nr] < 1800) break
     }
     assert.ok(dauern[dauern.length - 1] < 1800, `Worker-Fehler beendet das Warten: ${dauern.join(', ')} ms`)
+    assert.ok(ohneWorker, 'Messung ohne Worker (Messwert fehlt)')
     assert.equal(ohneWorker.verspaetung, undefined, 'ohne Worker keine Verspätung')
     assert.equal(zuSpaet(urteil(ohneWorker)).length, 1, 'ohne Worker Blockade rot')
 

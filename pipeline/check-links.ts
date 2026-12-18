@@ -28,7 +28,7 @@ import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { readSourceHealth, recordSource } from './lib/health.ts'
 import { netflixTonspurSchritt } from './lib/netflix-tonspur-schritt.ts'
 import { fortschritt, drosselNachVorlauf, passtInsBudget, pauseMitStand, waehleArbeit, ZEITBUDGET_SEKUNDEN, linkCheckEnde, zaehleBefund } from './lib/link-check-gesundheit.ts'
-import { istFaellig, istTot } from './lib/link-befund.ts'
+import { istFaellig, istTot, unklarGrenze } from './lib/link-befund.ts'
 import { meldeWechsel, nimmBefund, zweitesNetflix404, type WechselPaar } from './lib/link-rauschen.ts'
 import { AMAZON_VIDEO } from './lib/amazon-adresse.ts'
 import { aniSearchAmazon, begrenzeZusatz, ZUSATZ_JE_LAUF } from './lib/anisearch-amazon-adressen.ts'
@@ -324,15 +324,18 @@ function waehleFaellige(titles: Title[], bestand: Bestand, adressen: Set<string>
   if (vorrang.size) log(`${vorrang.size} Adressen könnten eine Suche ablösen — sie kommen zuerst dran`)
 
   const grenze = new Date(Date.now() - ALTER * 86_400_000).toISOString().slice(0, 10)
+  const unklarAb = unklarGrenze(heute())
   const faellig = pruefbare(adressen).filter((u) => {
     const alt = bestand[u]
     /*
       **`unklar` ist kein Befund, sondern eine offene Frage.** Es steht dort, wo
       Amazon mit 200 geantwortet, aber keine Produktseite geliefert hat. Wäre es
       wie ein echter Befund dreißig Tage haltbar, hätte der Riegel nur den
-      falschen Eintrag umbenannt statt ihn zu beheben.
+      falschen Eintrag umbenannt statt ihn zu beheben. Er ist deshalb nach 7 Tagen
+      wieder fällig (`unklarGrenze`), nicht erst nach 30; je Lauf bekommen höchstens
+      `UNKLAR_JE_LAUF` davon einen Platz vor den Alt-Befunden (`waehleArbeit`).
     */
-    return istFaellig(alt, grenze)
+    return istFaellig(alt, grenze, unklarAb)
   })
   const offen = begrenzeZusatz(faellig, zusatz, ZUSATZ_JE_LAUF)
   /*
@@ -340,7 +343,7 @@ function waehleFaellige(titles: Title[], bestand: Bestand, adressen: Set<string>
     Adressen sonst nie erreichen — der wöchentliche Lauf prüft 400 von mehreren
     Tausend, und die neuen stehen hinten.
   */
-  const arbeit = waehleArbeit(offen, (u) => bestand[u]?.geprueftAm, vorrang, LIMIT, istAmazonAdresse, drosselNachVorlauf(readSourceHealth()['link-check']?.gesperrt))
+  const arbeit = waehleArbeit(offen, (u) => bestand[u]?.geprueftAm, vorrang, LIMIT, istAmazonAdresse, drosselNachVorlauf(readSourceHealth()['link-check']?.gesperrt), (u) => bestand[u]?.status === 'unklar')
   log(`Verweise: ${adressen.size} bekannt, ${offen.length} fällig, ${arbeit.length} in diesem Lauf.`)
   return { offen, arbeit }
 }

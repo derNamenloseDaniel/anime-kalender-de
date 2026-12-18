@@ -66,11 +66,26 @@ export function juengsteJeKern(befunde: Record<string, LinkBefund>): Map<string,
 }
 
 /**
- * Ob eine Adresse im Link-Lauf dran ist: nie geprüft, `unklar` oder 5xx (Dienst nicht erreichbar, sagt
- * nichts über die Adresse) sind beim nächsten Lauf wieder fällig, alles andere erst nach `grenze` (ISO-Datum).
+ * Frist für `unklar` in Tagen (18.12.2026): kürzer als die 30 Tage eines echten Befunds, weil `unklar` keiner ist
+ * („Amazon hat nichts gezeigt“), aber nicht „sofort“: Der Wochenlauf fragt dieselbe Adresse sonst bei jedem Lauf
+ * erneut, und Amazons Abwehr sieht Wiederholungen. Eine Woche = ein Wochenlauf, daher 7.
  */
-export function istFaellig(alt: LinkBefund | undefined, grenze: string): boolean {
-  if (!alt || alt.status === 'unklar') return true
+export const UNKLAR_FRIST_TAGE = 7
+
+/** Stichtag, vor dem `unklar` wieder fällig ist: heute minus Frist plus 1, damit der Lauf genau nach 7 Tagen es erfasst. */
+export function unklarGrenze(heuteIso: string): string {
+  const tag = new Date(`${heuteIso}T00:00:00Z`).getTime() - (UNKLAR_FRIST_TAGE - 1) * 86_400_000
+  return new Date(tag).toISOString().slice(0, 10)
+}
+
+/**
+ * Ob eine Adresse im Link-Lauf dran ist: nie geprüft oder 5xx (Dienst nicht erreichbar, sagt nichts über die
+ * Adresse) sind beim nächsten Lauf wieder fällig, `unklar` vor `unklarAb` (`unklarGrenze`; ohne Angabe immer, wie
+ * früher), alles andere erst nach `grenze` (ISO-Datum).
+ */
+export function istFaellig(alt: LinkBefund | undefined, grenze: string, unklarAb = '9999-12-31'): boolean {
+  if (!alt) return true
+  if (alt.status === 'unklar') return (alt.geprueftAm ?? '') < unklarAb
   if (typeof alt.status === 'number' && alt.status >= 500) return true
   return (alt.geprueftAm ?? 'z') < grenze
 }

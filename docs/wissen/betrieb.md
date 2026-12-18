@@ -836,9 +836,8 @@ nächstes mal wenn ich auf meinem pc claude client starte."
 nicht, warten sieben Auswertungen — und die werden dann gelesen, nicht
 übersprungen.
 
-**Der Cloud-Lauf trägt seinen Befund nur als offenes Issue ein** (seit 18.12.2026; vorher Zeile in
-`status.md`, Daniel 03.09.2026: „etwas, was du automatisch im blick hast“). `status.md` liegt
-über der Größengrenze, jede neue Zeile machte den PR rot. **Lücke:** Belegt ist
+**Der Cloud-Lauf trägt seinen Befund nur als offenes Issue ein** (seit 18.12.2026, `status.md` liegt
+über der Größengrenze). **Lücke:** Belegt ist
 nicht, welcher Start offene Issues von selbst liest.
 
 Ein Vorsatz, der bei jedem Sitzungsstart neu eingehalten werden muss, wird
@@ -2897,7 +2896,7 @@ Daniel, 10.12.2026: Zweignamen nach Art scopen, `<kategorie>/<name>` („machen�
 ## Drei rote Wachen am 26./27.11.2026: Ursachen und Lücken der Kette
 
 - **Nachtprüfung 45919999909** (`commit-data.test`, Fall „Vollständig“): PR 5150 legte `meldeWarnungen` (Schreiben ins Step Summary, Pfad aus `process.env`) in `pipeline/lib/warnungen-zaehlen.ts`, das `util.ts` einbindet — damit lag ein Schreibziel ohne festen Pfad im Importgraph von `fetch.ts`. Fix: eigenes Modul `warnungen-melden.ts` (nur `build.ts`). **Lücke:** der Scan des echten `fetch.ts` lief nur in `commit-data.test`, das seit 18.11.2026 nachts läuft und keine `liest`-Spur auf `pipeline/` hat. Jetzt prüft `tools/fetch-schreibziele.test.mjs` (PR-Kette, < 1 s) auch den echten Bestand. Regel: ein Modul unter `pipeline/lib/`, das `util.ts` einbindet oder von ihm eingebunden wird, schreibt nur feste Pfade.
-- **Delta-Wache 45896232930**: Zugangswächter meldete den Schnellabbruch von `claude-reparatur` 45870267412 (14 s, `is_error`, keine Modellnutzung = Kontingentfenster) noch Stunden nach grünen Läufen anderer Claude-Workflows. Fix siehe Abschnitt Register der Zugänge (`claudeErholung`). Der rote Lauf davor (`claude-anime2you-extraktion`) war dasselbe Kontingentfenster.
+- **Delta-Wache 45896232930**: Zugangswächter meldete den Schnellabbruch von `claude-reparatur` 45870267412 (14 s, `is_error`, keine Modellnutzung = Kontingentfenster) noch Stunden nach grünen Läufen anderer Claude-Workflows. Fix siehe Abschnitt Register der Zugänge (`claudeErholung`). Der rote Lauf um 17:43Z davor (`claude-anime2you-extraktion` 4 h ohne Erfolg, Frist 3 h) war dasselbe Kontingentfenster, also eine echte Dienststörung, kein Codefehler.
 - **D1-Wache 45871569491**: Cron-CPU p99 72,8 ms über 8 ms — Grenzwert ohne Messgrundlage (Datensatz bis 25.11. leer). Fix siehe Abschnitt Kapazitätsmessung. **Lücke:** eine Schwelle, die seit Einführung nie einen Messwert sah, galt als „scharf“; neue Schwellen werden erst nach der ersten echten Messung rot geschaltet.
 
 ## Liegegut-Schwellen für Wachphasen alle 10–60 min (27.11.2026)

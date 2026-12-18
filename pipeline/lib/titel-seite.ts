@@ -11,6 +11,7 @@ import { andereNamen, titelJsonLd } from './titel-namen.ts'
 import { standardBildAdresse } from './og-standard.ts'
 import { bildMeta, folgenText, vorschauBild, type PlakatMasse } from './titel-vorschau.ts'
 import type { Umfeld } from './titel-umfeld.ts'
+import { bannerVorladen } from './banner-vorladen.ts'
 
 export { seitenTitel }
 
@@ -112,7 +113,7 @@ ${bildMeta(vorschau)}    <meta property="og:image:alt" content="${esc(name)}" />
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${esc(bild)}" />
     <link rel="canonical" href="${url}" />
-${titelJsonLd(titelDaten(t, name, url, description, eigenesBild))}
+${bannerVorladen(t.bannerImage)}${titelJsonLd(titelDaten(t, name, url, description, eigenesBild))}
 ${umfeld.krumenJsonLd}
     <script>
       if (!location.hash) location.hash = ${JSON.stringify(titelHash(t.id, t.slug))};

@@ -1,16 +1,13 @@
 import type { Title } from '../../shared/types.ts'
 import { jahre } from './jw-namenssuche.ts'
+import type { JwDateiEintrag } from './jw-eintrag.ts'
 
 /**
  * **Eine JustWatch-Kennung gehört einer TMDB-Reihe** (04.11.2026, Anlass: „Fancy Nancy: Fancy It Yourself“ (TMDB 112652, 20 Folgen)
  * bekam im Tiefendurchlauf dieselbe `jwId` wie „Fancy Nancy Clancy“ (80056, 123 Folgen) — Disney-Seite an zwei Reihen, der
  * Bestandsbau stand rot). Zwölf solche Paare standen im Bestand (Spin-offs und Ableger auf der Hauptserie).
  */
-export interface JwKennungBefund {
-  jwId?: string
-  tmdbId?: number
-  ohneTreffer?: boolean
-}
+export type JwKennungBefund = Partial<Pick<JwDateiEintrag, 'jwId' | 'tmdbId' | 'ohneTreffer'>>
 
 /** Schlüssel eines anderen Eintrags, der `jwId` schon mit einer anderen TMDB-Kennung hält. */
 export function fremderHalter(bestand: Record<string, JwKennungBefund>, eigener: string, jwId: string, tmdbId: number | undefined): string | undefined {

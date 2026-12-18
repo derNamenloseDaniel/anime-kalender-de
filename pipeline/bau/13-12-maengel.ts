@@ -8,6 +8,7 @@ import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
 import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
 import { anilistOhneGenre, anilistStatus, eigenerTitelOhneTmdbGenre, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
 import { adresseMehrfach, COVER_BEKANNT_DATEI, FOLGEN_FILM_DATEI, laeuftNoch, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
+import { ladeStudioVonHand, ohneStudioGruende } from '../lib/studio-von-hand.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
 import { titelMitSichtungOhneFolge } from '../lib/maengel-tv-folge.ts'
@@ -19,9 +20,9 @@ import { baueNeinGilt } from '../lib/maengel-nein.ts'
 import { MAENGEL_DATEI, schreibeFort, serialisiere, type Register } from '../lib/maengel-register.ts'
 import { BANNER_DATEI } from '../lib/tmdb-banner.ts'
 import { ohneGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
-import { alsLookup, bannerOhneTmdbSerie, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
+import { alsLookup, bildOhneTmdbWerk, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
 import { mitHandvorrang, ohneKennungen } from '../lib/tmdb-von-hand.ts'
-import { serienbildFremd } from './banner-serienbild.ts'
+import { nurStaffelDerReihe, serienbildFremd } from './banner-serienbild.ts'
 import { serienDaten } from './produkt-regel.ts'
 
 const OUT = 'public/data'
@@ -46,15 +47,18 @@ function bildBestand<T>(datei: string, was: string): BildLookup<T> {
 }
 
 /** Die Bildbestände von TMDB (gewähltes Plakat mit Sprache, Banner) für `banner` und `bild-fremdsprachig`. */
-function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
+function bildLeser(titel: Title[]): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
   const bannerBestand = bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)')
+  const plakatBestand = bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)')
+  const ohneWerk = ohneKennungen()
   return {
     serienbildFremd: (t) => {
       const { zuordnung, folgen, geteilt } = serienDaten()
       return serienbildFremd(t, zuordnung, folgen, geteilt)
     },
-    plakat: bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)'),
-    banner: bannerOhneTmdbSerie(bannerBestand, ohneKennungen()),
+    /* Die Handzeile `ohne: true` löscht den Plakateintrag (`uebernimmVonHand`) und nimmt den Titel aus jeder Plakatsuche: „nie gesucht“ wäre hier falsch. */
+    plakat: bildOhneTmdbWerk(plakatBestand, ohneWerk),
+    banner: bildOhneTmdbWerk(bannerBestand, new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])),
   }
 }
 
@@ -99,6 +103,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     heute,
     coverBekannt: readJson(COVER_BEKANNT_DATEI, {}),
     folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),
+    studioOhne: ohneStudioGruende(ladeStudioVonHand()),
     kuenftig: new Set(events.filter((e) => (e.date ?? '') >= heute).map((e) => e.titleId!)),
     releases,
     discTitel: discTitelIds(alle),
@@ -109,7 +114,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     neinGilt: lazyNeinGilt(),
     quelleOhneGenre: (t) => anilistOhneGenre(t, anilist()) || eigenerTitelOhneTmdbGenre(t, tmdbTitel(), genresAusTmdb),
     anilistStatus: (t) => anilistStatus(t, anilist()),
-    ...bildLeser(),
+    ...bildLeser(titel),
     ...leser(),
   }
   /* „Läuft“ wie die Einzel-Ausnahme (`laeuftNoch`) oder: hatte am Meldetag der Liste noch kein Ende. Hängt am Meldetag, nicht nur an heute: nach dem Ende bleibt die Liste veraltet. */

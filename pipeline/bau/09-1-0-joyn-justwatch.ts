@@ -3,6 +3,7 @@ import { readJson, log } from '../lib/util.ts'
 import { providerToPlatform } from './titel-hilfen.ts'
 import { type StreamLink, type Title } from '../../shared/types.ts'
 import { type TmdbTitelEintrag } from './01-quellen.ts'
+import type { JwDateiAngebot, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
 /**
  * **Joyn-Angebote von JustWatch werden Joyn-Verweise** (22.09.2026).
@@ -40,7 +41,7 @@ export function ergaenzeJoynAusJustwatch({ titles, tmdbMehrdeutig, tmdbTitles, t
   */
   const joynZugang = new Map<string, Zugangsart>()
   {
-    const jw = readJson<Record<string, { angebote?: { anbieter: string; art?: string; url?: string }[] }>>(
+    const jw = readJson<Record<string, { angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter', 'art' | 'url'>[] }>>(
       'data/justwatch-audio.json',
       {},
     )

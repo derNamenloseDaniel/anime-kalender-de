@@ -49,6 +49,22 @@ assert.deepEqual(
 )
 assert.deepEqual(festzuschreiben(nurDD02, bekanntNur, null)['DD-16'], { x: e('gx'), y: e('gy') }, 'auch ohne Aufnahme bleiben sie')
 
+// --regel/--schluessel: nur die gewählten Regeln werden angefasst; tote Einträge anderer weicher Regeln bleiben (N-568: DD-03 räumte DD-16 ab)
+const beideRegeln = [
+  { id: 'DD-03', name: 'a', folge: 'f', geprueft: 1, treffer: [tr('a'), tr('n')] },
+  { id: 'DD-16', name: 'b', folge: 'f', geprueft: 1, treffer: [tr('x')] },
+]
+const bekanntTot = { 'DD-03': { a: e('ga'), tot3: e('g3') }, 'DD-16': { x: e('gx'), tot16: e('g16') } }
+const nachRegel = festzuschreiben(beideRegeln, bekanntTot, { ...neue, regeln: ['DD-03'] })
+assert.deepEqual(nachRegel['DD-16'], { x: e('gx'), tot16: e('g16') }, 'mit --regel DD-03 bleibt der tote Eintrag von DD-16')
+assert.deepEqual(nachRegel['DD-03'], { a: e('ga'), n: { grund: 'gewollt', geprueft: '2026-12-03', ablauf: '2027-03-03' } }, 'die gewählte Regel wird wie bisher aufgeräumt und ergänzt')
+const nachSchluessel = festzuschreiben(beideRegeln, bekanntTot, { ...neue, schluessel: ['n'] })
+assert.deepEqual(nachSchluessel['DD-16'], { x: e('gx'), tot16: e('g16') }, 'mit --schluessel n bleibt DD-16 (kein Treffer mit diesem Schlüssel) unberührt')
+assert.deepEqual(Object.keys(nachSchluessel['DD-03']).sort(), ['a', 'n'], 'DD-03 trägt den Schlüssel n und räumt tot3 ab')
+const nachBeiden = festzuschreiben(beideRegeln, bekanntTot, { ...neue, regeln: ['DD-03'], schluessel: ['x'] })
+assert.deepEqual(nachBeiden, bekanntTot, '--regel DD-03 mit --schluessel x (Fund von DD-16): beides muss passen, keine Regel wird angefasst, nichts ändert sich')
+assert.deepEqual(festzuschreiben(beideRegeln, bekanntTot, neue)['DD-16'], { x: e('gx') }, 'ohne Filter räumt die Aufnahme weiter alle weichen Regeln auf')
+
 // Wächter für die Liste selbst: tote, abgelaufene und unvollständige Schlüssel.
 const heute = '2026-12-03'
 const fall = (ablauf, grund = 'gewollt') => ({ grund, geprueft: '2026-09-01', ablauf })

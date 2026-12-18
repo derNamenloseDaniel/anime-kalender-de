@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { istBauJob, luftAusAnnotationen, startBudgetZeilen } from './start-budget-wache.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 let faelle = 0
 const gleich = (name, ist, soll) => {
@@ -91,7 +92,7 @@ const werkzeug = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.ur
 const ECHT = 'derNamenloseDaniel/anime-kalender-de'
 const starte = (daten) => {
   writeFileSync(join(ordner, 'daten.json'), JSON.stringify(daten))
-  const env = { ...process.env, ATTRAPPE_LOG: join(ordner, 'log.txt'), ATTRAPPE_DATEN: join(ordner, 'daten.json'), LAUF_TOKEN: '' }
+  const env = { ...process.env, ATTRAPPE_LOG: join(ordner, 'log.txt'), ATTRAPPE_DATEN: join(ordner, 'daten.json'), LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN }
   const args = ['--import', vorlader, '--import', pathToFileURL(abruf).href, werkzeug, '--trocken', '--wurzel', ordner, '--gesundheit', join(ordner, 'fehlt.json'), '--schreiblast-speicher', join(ordner, 'schreiblast.json')]
   return spawnSync(process.execPath, args, { encoding: 'utf8', windowsHide: true, timeout: 60_000, env })
 }

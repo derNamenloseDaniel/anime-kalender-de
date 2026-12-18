@@ -24,6 +24,7 @@ import type { WikiFolge } from './wikipedia-folgen.ts'
 import { folgenKern } from '../../shared/folgen-zuordnung.ts'
 import { warn } from './util.ts'
 import { ersatzNummerGilt } from './tv-folgen-ersatz.ts'
+import { doppelfolgeNummer } from './tv-doppelfolge.ts'
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -133,6 +134,9 @@ export const istEinzelsendung = (s: { titel: string; folge?: string }): boolean 
 /** Formate einer Serie: eine Einzelsendung ist dort kein Termin einer Folge. Filme, Specials und unbekanntes Format bleiben wie bisher zugeordnet. */
 const SERIEN_FORMATE = new Set(['TV', 'TV_SHORT', 'ONA'])
 
+/** Ein Werk mit genau einer Folge, das kein Serienformat ist (Special, Film, OVA): Es hat keine Folgennummer zu vergeben. */
+export const istEinzelwerk = (t: Pick<Title, 'format' | 'episodes'> | undefined): boolean => t?.episodes === 1 && !SERIEN_FORMATE.has(t.format ?? '')
+
 /** Die Bau-Warnung über verschobene Einzelsendungen: Zahl und Liste (Kennung, Titel, Tag). */
 export const einzelsendungenMeldung = (verschoben: TvSendung[]): string =>
   `${verschoben.length} Einzelsendungen unter Serientiteln nicht als Folge übernommen (bleiben im Programmbestand): ${verschoben.map((s) => `${s.titleId} ${s.titel} ${s.start.slice(0, 10)}`).join(', ')}`
@@ -201,6 +205,8 @@ export function sendungenAnhaengen(
         const vorspannOhne = s.nummernAus !== undefined && s.folge ? s.folge.replace(VORSPANN, '') : s.folge
         const adn = s.folge ? adnNummer(eigene?.adn, s.folge) : undefined
         const nr = vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined
+        // Doppelfolge „A / B“: Nummer der ersten Hälfte, aber nach der Nummer der ganzen Folge (`tv-doppelfolge.ts`).
+        const doppel = vorspannOhne ? doppelfolgeNummer(vorspannOhne, (h) => nummerFuer(nummern, h)) : undefined
         /*
           Die Detailseite der Sendung bei tv.de. `/sendung/r/s,<kennung>/` leitet per 301 auf die
           sprechende Adresse weiter — gemessen am 22.09.2026 an One Piece 23.09. 18:20
@@ -211,7 +217,7 @@ export function sendungenAnhaengen(
           start: s.start.slice(0, 16),
           ende: s.ende.slice(0, 16),
           ...(s.folge ? { folge: s.folge } : {}),
-          ...(nr ? { nr } : {}),
+          ...(nr ?? doppel ? { nr: nr ?? doppel } : {}),
           ...(url ? { url } : {}),
         }
       }), eigene)
@@ -293,6 +299,25 @@ function vorspannGeschwister(s: TvSendung, folge: string, eigen: Title | undefin
   return treffer.length === 1 && (kennt(treffer[0]!.id) || kennt(s.titleId)) ? treffer[0]!.id : undefined
 }
 
+/** Der Name nach dem ersten Doppelpunkt als Kern („Yuna & Stitch: Kampf der Gigantchen“ → „kampf der gigantchen“), ohne Doppelpunkt leer. */
+function untertitelKern(name: string | undefined): string {
+  return folgenKern(name?.split(':').slice(1).join(':'))
+}
+
+/**
+ * **Einzelwerk der Reihe** (17.12.2026, N-446): tv.de meldete am 15.11.2026 „Kampf der Gigantchen“ als Folge von „Yuna & Stitch“ (5027); das ist das
+ * Special 8963 „Yuna & Stitch: Kampf der Gigantchen“ (SPECIAL, eine Folge, 25 Minuten im 30-Minuten-Platz). Ist der Folgentitel der Untertitel genau
+ * eines Einzelwerks derselben Reihe (`istEinzelwerk`, deutscher, englischer oder Romaji-Name), gehört die Sendung ihm. Die Tafel je Reihe
+ * (Untertitel → Werke) entsteht einmal je Aufruf, nicht je Sendung.
+ */
+function einzelwerkeJeUntertitel(reihe: Title[]): Map<string, number[]> {
+  const aus = new Map<string, number[]>()
+  for (const t of reihe.filter(istEinzelwerk)) {
+    for (const k of new Set([t.titleDe, t.titleEn, t.titleRomaji].map(untertitelKern))) if (k) aus.set(k, [...(aus.get(k) ?? []), t.id])
+  }
+  return aus
+}
+
 export function sendungNeuZuordnen(
   sendungen: TvSendung[],
   titles: Map<number, Title>,
@@ -309,14 +334,22 @@ export function sendungNeuZuordnen(
     const f = t.franchiseId ?? t.id
     reihe.set(f, [...(reihe.get(f) ?? []), t.id])
   }
+  const werkTafeln = new Map<number, Map<string, number[]>>()
+  const werkTafel = (id: number, reiheTitel: Title[]) => werkTafeln.get(id) ?? werkTafeln.set(id, einzelwerkeJeUntertitel(reiheTitel)).get(id)!
   return sendungen.map((s) => {
     const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
     const t = titles.get(s.titleId)
-    const nachName = vorspannGeschwister(s, folge, t, (reihe.get(t?.franchiseId ?? s.titleId) ?? []).map((id) => titles.get(id)!), kern)
+    const reiheId = t?.franchiseId ?? s.titleId
+    const reiheTitel = (reihe.get(reiheId) ?? []).map((id) => titles.get(id)!)
+    const nachName = vorspannGeschwister(s, folge, t, reiheTitel, kern)
     if (nachName !== undefined) return { ...s, titleId: nachName, nummernAus: s.titleId }
     const eigene = kern(s.titleId)
-    if (!eigene.size || eigene.has(folge) || aehnlicherKern(eigene, folge)) return s
+    const kennt = eigene.has(folge) || aehnlicherKern(eigene, folge) !== undefined
+    /* Steht die Sendung schon beim Werk, bleibt sie dort (gleiche Kennung); zwei Werke mit dem Untertitel: nicht geraten. */
+    const werke = kennt ? [] : (werkTafel(reiheId, reiheTitel).get(folge) ?? [])
+    if (werke.length === 1) return { ...s, titleId: werke[0]! }
+    if (!eigene.size || kennt) return s
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))
     return geschwister.length === 1 ? { ...s, titleId: geschwister[0]! } : s
   })

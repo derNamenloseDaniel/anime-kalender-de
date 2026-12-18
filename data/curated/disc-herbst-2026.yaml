@@ -771,3 +771,36 @@
   schedule: { firstEpisodeDate: "2027-02-19" }
   sources:
     - https://www.anime2you.de/news/1078206/prinzessin-mononoke-limitierte-4k-blu-ray-edition/
+
+# ---------------------------------------------------------------- Monatsangebote AniMoon (Nachtrag 18.12.2026, N-575)
+# Die Anime2You-Meldungen zu den AniMoon-Monatsangeboten (1066485 Toradora!, 1045863 DAN DA DAN) nennen als Datum das ENDE des Angebots
+# (30.11. bzw. 30.09.), keinen Erscheinungstag; der Bau machte daraus den automatischen Disc-Termin. Die Handeinträge tragen den Artikel als Quelle
+# („eingearbeitet“, pipeline/lib/meldungen.ts vonHandEingearbeitet): der Angebots-Termin entfällt, der Slug bleibt, der Titel bleibt im Bestand.
+# Toradora!: das Angebot gilt der gleichen „Gold Edition“ wie die aniSearch-Ausgabe vom 13.08.2021 (Gesamtausgabe, Blu-ray und DVD, AniMoon); die
+# Erstausgabe der Einzelvolumes (ab 2017) hat in den Daten kein belegtes Einzeldatum und steht deshalb nicht hier.
+- slug: auto-4224-disc
+  anilistId: 4224
+  titleDe: "Toradora!"
+  platform: disc
+  releaseType: disc
+  publisher: "AniMoon Publishing"
+  edition: "Gesamtausgabe: Gold Edition, Blu-ray & DVD"
+  schedule: { firstEpisodeDate: "2021-08-13" }
+  sources:
+    - https://www.anisearch.de/article/98909,toradora-gesamtausgabe-gold-edition-blu-ray
+    - https://www.anime2you.de/news/1066485/animoon-monatsangebot-toradora/
+
+# DAN DA DAN Staffel 1: Anime2You 1039547 nennt die Komplettbox „nach aktueller Planung am 30. Oktober 2026 als DVD und Blu-ray“ (aniSearch: Gesamtausgabe
+# Limited Edition, 30.10.2026, Label polyband Medien GmbH). Im Repo liegt keine Lesung nach dem 29.10., die das Erscheinen bestätigt: estimated. Das Monatsangebot vom September (1045863, Ende 30.09.) hatte diesen Termin als „verschoben“ überholt.
+- slug: auto-171018-disc
+  anilistId: 171018
+  titleDe: "DAN DA DAN"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband Medien GmbH"
+  edition: "Staffel 1 Komplettbox: Limited Edition, DVD & Blu-ray"
+  schedule: { firstEpisodeDate: "2026-10-30", estimated: true }
+  sources:
+    - https://www.anime2you.de/news/1039547/dan-da-dan-staffel-1-blu-ray-komplettbox/
+    - https://www.anisearch.de/article/214677,dan-da-dan-staffel-1-gesamtausgabe-limited-edition-blu-ray
+    - https://www.anime2you.de/news/1045863/animoon-monatsangebot-dan-da-dan/

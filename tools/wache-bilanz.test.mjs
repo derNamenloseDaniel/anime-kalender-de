@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { wacheZeilen } from './wache-bilanz.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const RUHIG_ROT = ['Bestandsbau: kein Alarm (letzter grüner Lauf x, 0 rote/abgebrochene danach)', 'Deploy: kein Alarm', 'Nachtprüfung: kein Alarm', 'Nachlauf: kein Alarm']
 const NAMEN = 'Bestandsbau, Fehlerschritte, Deploy, Nachtprüfung, Nachlauf, Sammelzug, Sammelzug-Fracht, Synchro-Wartezeit, Quellen'
@@ -74,7 +75,7 @@ try {
     spawnSync(process.execPath, ['--import', stub(laeufe, fracht), aufraeumen, '--trocken', '--gesundheit', gesundheit, '--waechter-alarme', WAECHTER_LEER, '--schreiblast-speicher', `${gesundheit}.schreiblast`], {
       encoding: 'utf8',
       timeout: 120_000,
-      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: synchro },
+      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: synchro, BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
     })
   const letzteZeile = (r) => r.stdout.trim().split('\n').at(-1)
 

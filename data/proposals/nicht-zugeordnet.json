@@ -1,66 +1,8 @@
 {
-  "stand": "2026-12-16",
+  "stand": "2026-12-17",
   "eintraege": [
     {
-      "titel": "Dengeki Daisy",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-09",
-      "anbieter": [
-        "crunchyroll"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-10",
-      "anbieter": [
-        "crunchyroll",
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "MARRIAGETOXIN",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-05",
-      "anbieter": [
-        "crunchyroll",
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Mashle: Magic and Muscles",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-09",
-      "anbieter": [
-        "crunchyroll",
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Shangri-La Frontier",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-10",
-      "anbieter": [
-        "crunchyroll",
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "The Guy She Was Interested In Wasn’t a Guy at All",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-08",
-      "anbieter": [
-        "crunchyroll"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat",
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
       "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
       "tag": "2027-01-13",
       "anbieter": [
@@ -86,6 +28,16 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "artikel": "https://www.anime2you.de/news/1086498/apothecary-diaries-film-synchronaufnahmen-probleme/",
+      "tag": "2027-03-30",
+      "anbieter": [
+        "kino"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Attack on Titan: The Last Attack (Standard)",

@@ -11,19 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:auto-a2y-60-aniverse@2026-12-10@anime-kalender-de
-DTSTAMP:20261216T211220Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:Chrono Crusade (neu bei Aniverse)
-DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
-  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit 
- noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/42/
-CATEGORIES:Aniverse
-END:VEVENT
-BEGIN:VEVENT
 UID:auto-a2y-3231-aniverse@2026-12-17@anime-kalender-de
-DTSTAMP:20261216T211220Z
+DTSTAMP:20261218T001400Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Gunslinger Girl: Il Teatrino (neu bei Aniverse)

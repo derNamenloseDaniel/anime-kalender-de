@@ -1,12 +1,12 @@
 [
   {
-    "name": "pipeline/bau/13-12-maengel.ts:116 Argumente getauscht staffelZuordnung",
+    "name": "pipeline/bau/13-12-maengel.ts:122 Argumente getauscht staffelZuordnung",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
         "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
-        "zeile": 117
+        "zeile": 122
       }
     ],
     "tests": [
@@ -16,13 +16,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:48 Argumente getauscht readJson",
+    "name": "pipeline/bau/13-12-maengel.ts:122 Argumente getauscht readJson",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "readJson(ANBIETER_STAFFELN_DATEI, {})",
         "ersetze": "readJson({}, ANBIETER_STAFFELN_DATEI)",
-        "zeile": 117
+        "zeile": 122
       }
     ],
     "tests": [
@@ -32,13 +32,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 Zahl 2 → 0",
+    "name": "pipeline/lib/maengel-regeln.ts:233 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 227
+        "zeile": 233
       }
     ],
     "tests": [
@@ -48,13 +48,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-regeln.ts:233 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k) ? 'laeuft' : undefined",
         "ersetze": "laeuftNoch(t, k) ? undefined : 'laeuft'",
-        "zeile": 227
+        "zeile": 233
       }
     ],
     "tests": [
@@ -64,13 +64,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:195 Argumente getauscht laeuftNoch",
+    "name": "pipeline/lib/maengel-regeln.ts:233 Argumente getauscht laeuftNoch",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k)",
         "ersetze": "laeuftNoch(k, t)",
-        "zeile": 227
+        "zeile": 233
       }
     ],
     "tests": [
@@ -144,7 +144,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:48 Aufruf entfernt",
+    "name": "pipeline/lib/maengel-staffel.ts:56 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:48 Argumente getauscht (je.get(id) ?? je.set(id, new Map()).get(id)!).set",
+    "name": "pipeline/lib/maengel-staffel.ts:56 Argumente getauscht (je.get(id) ?? je.set(id, new Map()).get(id)!).set",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:48 Argumente getauscht je.set",
+    "name": "pipeline/lib/maengel-staffel.ts:56 Argumente getauscht je.set",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -192,7 +192,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 || → &&",
+    "name": "pipeline/lib/maengel-staffel.ts:62 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -208,7 +208,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 || → &&",
+    "name": "pipeline/lib/maengel-staffel.ts:62 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -224,7 +224,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 < → <=",
+    "name": "pipeline/lib/maengel-staffel.ts:62 < → <=",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -240,7 +240,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 < → >=",
+    "name": "pipeline/lib/maengel-staffel.ts:62 < → >=",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -272,7 +272,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 > → >=",
+    "name": "pipeline/lib/maengel-staffel.ts:62 > → >=",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -288,7 +288,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:54 > → <=",
+    "name": "pipeline/lib/maengel-staffel.ts:62 > → <=",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -336,7 +336,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:56 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-staffel.ts:64 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -628,7 +628,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:58 >= → >",
+    "name": "pipeline/lib/maengel-staffel.ts:66 >= → >",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -644,7 +644,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:58 >= → <",
+    "name": "pipeline/lib/maengel-staffel.ts:66 >= → <",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -660,7 +660,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:59 Aufruf entfernt",
+    "name": "pipeline/lib/maengel-staffel.ts:67 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -676,7 +676,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:59 Argumente getauscht aus.set",
+    "name": "pipeline/lib/maengel-staffel.ts:67 Argumente getauscht aus.set",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",
@@ -692,7 +692,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-staffel.ts:59 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-staffel.ts:67 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-staffel.ts",

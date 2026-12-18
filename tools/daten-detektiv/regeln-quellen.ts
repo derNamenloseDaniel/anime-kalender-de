@@ -6,10 +6,10 @@ import type { Bestand } from './laden.ts'
 import { anisearchMarke, titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { synchroHinterToggle } from '../../pipeline/lib/invarianten-auslieferung.ts'
+import { premiereGegenErstausgabe as premiereMessen } from '../../pipeline/lib/premiere-erstausgabe.ts'
 import type { Title } from '../../shared/types.ts'
-import { amazonLinkArt } from '../../shared/plattform-suche.ts'
-
-const STREAM_PLATTFORMEN = new Set(['crunchyroll', 'netflix', 'primevideo', 'disneyplus', 'adn', 'aniverse', 'wow', 'joyn', 'rtlplus', 'youtube'])
+import { terminOhneWeg as terminOhneWegMessung } from '../../pipeline/lib/termin-ohne-weg.ts'
+import { discOhneProduktseite } from '../../pipeline/lib/disc-ohne-produktseite.ts'
 
 /** DD-03: Ein Weg im Bestand, den die Link-Prüfung als tot (404) kennt — oder nie geprüft hat. Ein Netflix-404, das das Gate nicht wertet (CI-Rauschen), zählt nicht, steht aber im Namen. */
 export function toteWege(b: Bestand): Regel {
@@ -46,27 +46,15 @@ export function toggleTrotzSynchroQuelle(b: Bestand): Regel {
   return regel('DD-06', 'Hinter dem Toggle, aber Quelle führt Synchro', 'Ein Titel mit deutscher Fassung fehlt im Hauptbestand', b.ohneSynchro.length, treffer)
 }
 
-/**
- * Kino und TV behaupten keine Premiere der Fassung: der Kinostart trägt bei Wiederaufführung das Banner „Wiederaufführung"
- * (`KinoBanner`), TV-Termine tragen Premiere/Wiederholung je Folge (`shared/tv-signale.ts`); `note` wird nicht ausgeliefert.
- */
-export const OHNE_PREMIERE_BEHAUPTUNG = new Set(['kino', 'tv'])
-
-/** DD-11: Release sagt „Premiere" in Jahr X, aniSearch kennt die deutsche Erstausgabe Jahre früher (SAO-Fehlerklasse). */
+/** DD-11: Release sagt „Premiere" in Jahr X, aniSearch kennt die deutsche Erstausgabe Jahre früher (SAO-Fehlerklasse). Die Regel selbst steht in `lib/premiere-erstausgabe.ts` (die harte Bestandsprüfung liest dieselbe). */
 export function premiereGegenErstausgabe(b: Bestand): Regel {
-  const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const treffer: Treffer[] = []
-  let geprueft = 0
-  for (const r of b.releases) {
-    const t = titel.get(r.titleId)
-    const von = t?.deErstausgabe?.von ?? t?.deErstausgabe?.zeitraum?.match(/\d{4}/)?.[0]
-    if (!von || r.dateMeaning === 'available-from' || r.releaseType === 'disc' || OHNE_PREMIERE_BEHAUPTUNG.has(r.platform) || !t?.deErstausgabe?.synchro) continue
-    geprueft++
-    const jahrRelease = Number(r.schedule.firstEpisodeDate.slice(0, 4)), jahrErst = Number(von.slice(0, 4))
-    if (jahrRelease - jahrErst >= 2 && !r.herkunft && !r.note)
-      treffer.push({ schluessel: r.slug, text: `${r.name} (${r.platform}): Termin ${r.schedule.firstEpisodeDate} als Premiere, aniSearch nennt deutsche Erstausgabe ${von}${t.deErstausgabe?.publisher ? ` (${t.deErstausgabe.publisher})` : ''}`, ort: `/r/${r.slug}/` })
-  }
-  return regel('DD-11', '„Premiere" Jahre nach der aniSearch-Erstausgabe', '„Start der deutschen Fassung" für eine Fassung, die es seit Jahren gibt', geprueft, treffer)
+  const { geprueft, treffer } = premiereMessen(b.titles, b.releases)
+  const liste: Treffer[] = treffer.map((t) => ({
+    schluessel: t.slug,
+    text: `${t.name} (${t.platform}): Termin ${t.termin} als Premiere, aniSearch nennt deutsche Erstausgabe ${t.erstausgabe}${t.publisher ? ` (${t.publisher})` : ''}`,
+    ort: `/r/${t.slug}/`,
+  }))
+  return regel('DD-11', '„Premiere" Jahre nach der aniSearch-Erstausgabe', '„Start der deutschen Fassung" für eine Fassung, die es seit Jahren gibt', geprueft, liste)
 }
 
 /** DD-12: Weg mit `dub: true`, aber eine gemessene Zweitquelle sagt „kein Deutsch" für die ganze Staffel. */
@@ -103,13 +91,11 @@ export function dubGegenZweitquelle(b: Bestand): Regel {
 
 /** DD-16: Erschienene Disc ohne Kaufweg oder mit einer Namenssuche als Kaufweg (B-09); die EAN-Suche zeigt ein Produkt und zählt nicht. */
 export function discKaufweg(b: Bestand): Regel {
-  const treffer: Treffer[] = []
-  const discs = b.releases.filter((r) => r.releaseType === 'disc')
-  for (const r of discs) {
-    if (!r.buyUrl) treffer.push({ schluessel: r.slug, text: `${r.name}: kein Kaufweg`, ort: `/r/${r.slug}/` })
-    else if (amazonLinkArt(r.buyUrl) === 'name') treffer.push({ schluessel: r.slug, text: `${r.name}: Kaufweg ist eine Amazon-Suche`, ort: r.buyUrl })
-  }
-  return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', discs.length, treffer)
+  const { geprueft, treffer } = discOhneProduktseite(b.releases)
+  const t: Treffer[] = treffer.map((d) => d.art === 'suche'
+    ? { schluessel: d.slug, text: `${d.name}: Kaufweg ist eine Amazon-Suche`, ort: d.buyUrl }
+    : { schluessel: d.slug, text: `${d.name}: kein Kaufweg`, ort: `/r/${d.slug}/` })
+  return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', geprueft, t)
 }
 
 /** DD-17: News-Meldungen, deren Release oder Titel es im Bestand nicht mehr gibt. */
@@ -122,27 +108,15 @@ export function newsVerweise(b: Bestand): Regel {
     geprueft++
     /* Eine abgelöste oder zurückgezogene Meldung bleibt mit ihrem alten Release-Slug stehen — das ist der Verlauf (`lib/news-verlauf.ts`), kein Verweis ins Leere. */
     if (m.release && !slugs.has(m.release) && !m.ersetzt && !m.zurueckgezogen) treffer.push({ schluessel: `${n.titel}|${m.release}`, text: `„${n.titel}" (${m.art}, ${m.datum ?? '?'}): Release ${m.release} gibt es nicht mehr` })
-    else if (n.titleId != null && !ids.has(n.titleId)) treffer.push({ schluessel: `${n.titel}|${n.titleId}`, text: `„${n.titel}" (${m.art}): Titel ${n.titleId} gibt es nicht` })
+    else if (n.titelId != null && !ids.has(n.titelId)) treffer.push({ schluessel: `${n.titel}|${n.titelId}`, text: `„${n.titel}" (${m.art}): Titel ${n.titelId} gibt es nicht` })
   }
   return regel('DD-17', 'News-Meldung zeigt auf verschwundenes Release', 'Meldung verliert ihren Beleg-Link (fällt auf die Anbieterseite zurück), Termin-Verlauf reißt ab', geprueft, treffer)
 }
 
-/** DD-19: Termin bei Anbieter P (vergangen), aber der Titel hat keinen Weg zu P — wo soll man es ansehen? */
+/** DD-19: Termin bei Anbieter P (vergangen), aber der Titel hat keinen Weg zu P — wo soll man es ansehen? Die Rechnung steht in `pipeline/lib/termin-ohne-weg.ts`, die Bestandsprüfung liest dieselbe. */
 export function terminOhneWeg(b: Bestand): Regel {
-  const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const treffer: Treffer[] = []
-  let geprueft = 0
-  for (const r of b.releases) {
-    const t = titel.get(r.titleId)
-    if (!t || !STREAM_PLATTFORMEN.has(r.platform) || r.widerlegt || r.schedule.firstEpisodeDate > b.heute) continue
-    // Aniverse-Kanal hat keinen eigenen Anbieter-Weg (quellen.md); mit belegter deutscher Fassung ist der Termin gewollt (Trinity Seven, Yandere Dark Elf).
-    // Beleg: `deErstausgabe.synchro` oder aniSearch vertont/abgebrochen (`d`/`c`, wie DD-24 und der Bau; Cross Ange 11.12.2026), `p` (geplant) nicht.
-    if (r.kanal?.toLowerCase() === 'aniverse' && (t.deErstausgabe?.synchro === true || ['d', 'c'].includes(anisearchMarke(b, t) ?? ''))) continue
-    geprueft++
-    if (t.streams.some((s) => s.platform === r.platform) || r.platformUrl) continue
-    const entfernt = t.entfernteStreams?.find((s) => s.platform === r.platform)
-    treffer.push({ schluessel: r.slug, text: `${r.name}: Termin ${r.schedule.firstEpisodeDate} bei ${r.platform}, Titel hat dort keinen Weg${entfernt ? ` (entfernt am ${entfernt.entferntAm})` : ''}`, ort: `/r/${r.slug}/` })
-  }
+  const { geprueft, treffer: funde } = terminOhneWegMessung(b.titles, b.releases, b.heute, (t) => anisearchMarke(b, t))
+  const treffer: Treffer[] = funde.map((f) => ({ schluessel: f.slug, text: `${f.name}: Termin ${f.termin} bei ${f.platform}, Titel hat dort keinen Weg${f.entferntAm ? ` (entfernt am ${f.entferntAm})` : ''}`, ort: `/r/${f.slug}/` }))
   return regel('DD-19', 'Termin bei einem Anbieter ohne Weg dorthin', 'Panel nennt den Anbieter, aber keinen Link', geprueft, treffer)
 }
 

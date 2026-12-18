@@ -63,7 +63,7 @@ export function baueKachelDatei(woche: WochenDatei, jetzt: string = jetztBerlin(
 }
 
 /** Ob `klein` aus `gross` stammt: jedes Feld gleich, Listen gleich lang, nichts Neues. */
-function teilVon(klein: unknown, gross: unknown): boolean {
+export function teilVon(klein: unknown, gross: unknown): boolean {
   if (Array.isArray(klein)) return Array.isArray(gross) && klein.length === gross.length && klein.every((k, i) => teilVon(k, gross[i]))
   if (klein !== null && typeof klein === 'object') {
     if (gross === null || typeof gross !== 'object' || Array.isArray(gross)) return false

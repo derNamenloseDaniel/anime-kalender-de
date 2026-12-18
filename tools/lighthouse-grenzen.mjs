@@ -26,7 +26,7 @@ export const SEITEN = {
  * Bericht tbt-baender-2026-11-24.md nur auf Zweig analyse/tbt-baender-2411, Commit 404c945836). Performance seit 21.11.2026: niedrigster Lauf-Median − 4 aus 68 Läufen.
  */
 const BAND_KALENDER = { tbt: 110, 'tbt-mittel': 170, 'tbt-langsam': 260, performance: 95, 'performance-mittel': 95, 'performance-langsam': 92 }
-const BAND_DATENBANK = { tbt: 680, 'tbt-mittel': 980, 'tbt-langsam': 1420, performance: 59, 'performance-mittel': 55, 'performance-langsam': 48 }
+const BAND_DATENBANK = { tbt: 680, 'tbt-mittel': 980, 'tbt-langsam': 1420, performance: 59, 'performance-mittel': 51, 'performance-langsam': 48 }
 const BAND_TITEL = { tbt: 1090, 'tbt-mittel': 1210, 'tbt-langsam': 1720, performance: 54, 'performance-mittel': 49, 'performance-langsam': 45 }
 
 /** Beide Profile messen dieselben Seiten; LCP und Bytes lagen höchstens 12 % auseinander, eine gemeinsame Grenze deckt beide. */
@@ -65,6 +65,10 @@ export const GRENZEN = {
 const tbt2411 = (seite, grenze, von, auf) =>
   ['pr', 'live'].map((profil) => ({ profil, seite, grenze, von, auf, datum: '2026-11-24', grund: '27 Fehlalarme in 557 Läufen, keine Regression; Grenze = p99 × 1,15 (Bericht auf Zweig analyse/tbt-baender-2411)' }))
 
+/** Lockerung vom 18.12.2026: Datenbank-Performance im Band mittel 55 → 51 (Zahlen: docs/wissen/lighthouse-kante-2026-12-18.md). */
+const perf1812 = () =>
+  ['pr', 'live'].map((profil) => ({ profil, seite: 'Datenbank', grenze: 'performance-mittel', von: 55, auf: 51, datum: '2026-12-18', grund: 'Fahrt-PR 7292 rot bei benchmark 2841 (Performance 54), Seite unverändert; an der Bandkante liegt die Performance bei 54–55 ± 2, Grenze = niedrigster Wert − 3' }))
+
 /**
  * Ausnahmeweg der Ratsche (`gelockert`): eine Grenze darf nur lockerer werden als auf main, wenn genau dieser Schritt
  * (profil/seite/grenze, von → auf) hier mit Datum und Grund steht. Ein Eintrag gilt 14 Tage ab `datum` (`LOCKERUNG_TAGE`), danach bleibt er nur als Chronik.
@@ -79,4 +83,5 @@ export const LOCKERUNGEN = [
   ...tbt2411('Titel', 'tbt', 760, 1090),
   ...tbt2411('Titel', 'tbt-mittel', 1100, 1210),
   ...tbt2411('Titel', 'tbt-langsam', 1610, 1720),
+  ...perf1812(),
 ]

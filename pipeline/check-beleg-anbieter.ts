@@ -4,7 +4,10 @@
  */
 import type { NewsBeleg, NewsEintrag, NewsMeldung } from '../shared/types.ts'
 import { belegTyp } from '../shared/beleg-anbieter.ts'
-import { belegFehler, entdoppeleBelege } from './lib/beleg-anbieter.ts'
+import { belegFehler, eintraegeOhneSlug, entdoppeleBelege, entdoppeleUndMelde } from './lib/beleg-anbieter.ts'
+import { baueNews } from './lib/news.ts'
+import { belegeFuerAlle } from './lib/beleg-lesung.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -103,6 +106,92 @@ console.log('\nBelege je Anbieter: Zusicherung des Baus')
   pruefe('eine Meldung ohne Belege wird gemeldet', belegFehler(vorher, leer).some((f) => f.includes('verlor alle')))
   const viele = [eintrag(beleg(`${A2Y}/1/yaiba-a/`), beleg(`${A2Y}/2/yaiba-b/`), beleg(`${A2Y}/3/yaiba-c/`))]
   pruefe('zu hoher Anteil entfallener Belege wird gemeldet', belegFehler(viele, entdoppeleBelege(viele)).some((f) => f.includes('mehr als')))
+}
+
+console.log('\nBelege je Anbieter: Eintrag ohne slug (Titel aus dem Bestand entfallen, Verweis im Verlauf bleibt; N-462)')
+{
+  const ohneSlug = (titel: string, ...belege: NewsBeleg[]): NewsEintrag => {
+    const { slug: _s, ...rest } = { ...eintrag(...belege), titel, titelId: 999 }
+    return rest as unknown as NewsEintrag
+  }
+  const mitSlug = eintrag(beleg(NEBENSATZ), beleg(YAIBA))
+  const weg = ohneSlug('YAIBA: Samurai Legend', beleg(NEBENSATZ), beleg(YAIBA))
+  let r: ReturnType<typeof entdoppeleBelege> | undefined
+  let wurf = ''
+  try {
+    r = entdoppeleBelege([weg, mitSlug])
+  } catch (e) {
+    wurf = (e as Error).message
+  }
+  pruefe('entdoppeleBelege: Eintrag ohne slug wirft nicht', r !== undefined, wurf)
+  pruefe('ohne slug zählt der Titel: der gewidmete Artikel bleibt, der Nebensatz entfällt', r !== undefined && urls([r.eintraege[0]!]).join() === YAIBA && r.entfallen.length === 2, r && urls([r.eintraege[0]!]))
+  pruefe('mit slug wie bisher: der Eintrag daneben verliert nichts', r !== undefined && urls([r.eintraege[1]!]).join() === YAIBA)
+  const anders = { ...eintrag(beleg(NEBENSATZ), beleg(YAIBA)), titel: 'Ein ganz anderer Anzeigename' }
+  const andersOhne = { ...anders, slug: undefined } as unknown as NewsEintrag
+  pruefe('mit slug entscheidet die Kennung ohne Nummer, wo der Anzeigename nichts trifft', urls(entdoppeleBelege([anders]).eintraege).join() === YAIBA)
+  pruefe('ohne slug fällt diese Namensform weg: Gleichstand, die Reihenfolge entscheidet (gezählt gemeldet)', urls(entdoppeleBelege([andersOhne]).eintraege).join() === NEBENSATZ)
+  const gezaehlt = eintraegeOhneSlug([weg, mitSlug, { ...mitSlug, slug: '' }, ohneSlug('Zweiter', beleg(YAIBA))])
+  pruefe('eintraegeOhneSlug: zählt fehlenden und leeren slug, nicht den vorhandenen', gezaehlt.length === 3 && gezaehlt.every((e) => !e.slug), gezaehlt.map((e) => e.titel))
+  pruefe('eintraegeOhneSlug: Bestand mit slug ergibt 0', eintraegeOhneSlug([mitSlug, eintrag(beleg(YAIBA))]).length === 0)
+
+  const warnEcht = console.warn
+  const gewarnt: string[] = []
+  console.warn = (...a: unknown[]) => void gewarnt.push(a.join(' '))
+  let nachBau: NewsEintrag[] | undefined
+  try {
+    nachBau = entdoppeleUndMelde([ohneSlug('Erster', beleg(YAIBA)), ohneSlug('Zweiter', beleg(YAIBA)), mitSlug])
+  } catch (e) {
+    wurf = (e as Error).message
+  } finally {
+    console.warn = warnEcht
+  }
+  pruefe('entdoppeleUndMelde: Eintrag ohne slug bricht den Bau nicht ab', nachBau?.length === 3, wurf)
+  pruefe('entdoppeleUndMelde: meldet Zahl, Titel und Kennung (nicht still)', gewarnt.length === 1 && gewarnt[0]!.includes('WARNUNG') && gewarnt[0]!.includes(': 2 von 3,') && gewarnt[0]!.includes('Zweiter') && gewarnt[0]!.includes('999'), gewarnt)
+  const still: string[] = []
+  console.warn = (...a: unknown[]) => void still.push(a.join(' '))
+  try {
+    entdoppeleUndMelde([eintrag(beleg(YAIBA))])
+  } finally {
+    console.warn = warnEcht
+  }
+  pruefe('entdoppeleUndMelde: ohne fehlenden slug keine Meldung', still.length === 0, still)
+  const fuenf: string[] = []
+  console.warn = (...a: unknown[]) => void fuenf.push(a.join(' '))
+  try {
+    entdoppeleUndMelde(Array.from({ length: 5 }, (_, i) => ohneSlug(`Titel ${i}`, beleg(YAIBA))))
+  } finally {
+    console.warn = warnEcht
+  }
+  pruefe('entdoppeleUndMelde: genau fünf ohne slug, alle genannt, kein „…“', fuenf.length === 1 && (fuenf[0]!.match(/, Kennung \d+\)/g) ?? []).length === 5 && !fuenf[0]!.endsWith('…'), fuenf)
+  const viele: string[] = []
+  console.warn = (...a: unknown[]) => void viele.push(a.join(' '))
+  try {
+    entdoppeleUndMelde(Array.from({ length: 7 }, (_, i) => ohneSlug(`Titel ${i}`, beleg(YAIBA))))
+  } finally {
+    console.warn = warnEcht
+  }
+  pruefe('entdoppeleUndMelde: sieben ohne slug, genannt werden fünf, der Rest als „…“', viele.length === 1 && viele[0]!.includes(': 7 von 7,') && (viele[0]!.match(/, Kennung \d+\)/g) ?? []).length === 5 && viele[0]!.endsWith('; …'), viele)
+
+  console.log('  Kette des Baus: Verlauf-Eintrag zu einem Titel, den der Bestand nicht mehr kennt')
+  const zurueck = festeUhr('2026-12-17T12:00:00Z')
+  const gewarnt2: string[] = []
+  console.warn = (...a: unknown[]) => void gewarnt2.push(a.join(' '))
+  let kette: NewsEintrag[] | undefined
+  let roh: NewsEintrag[] = []
+  try {
+    const alt = { datum: '2026-12-30', art: 'angekuendigt', titelId: 999, name: 'Verschwundener Titel', wurzel: 999, am: '2026-12-10', quelle: `${A2Y}/1/verschwundener-titel/` }
+    const zweiter = { ...alt, titelId: 998, wurzel: 998, name: 'Zweiter Verschwundener', am: '2026-12-11' }
+    roh = baueNews([], [], [], [], { zuerst: {}, vergangen: { 'r-weg': [alt, zweiter] } } as never, [], [], new Set(), undefined, [])
+    kette = entdoppeleUndMelde(belegeFuerAlle(roh, {}))
+  } catch (e) {
+    wurf = (e as Error).message
+  } finally {
+    console.warn = warnEcht
+    zurueck()
+  }
+  pruefe('Ausgangslage: der Verlauf liefert Einträge ohne slug', roh.length === 2 && roh.every((e) => !e.slug), roh)
+  pruefe('Kette: baueNews → belegeFuerAlle → entdoppeleUndMelde läuft durch', kette?.length === 2, wurf)
+  pruefe('Kette: beide Einträge gezählt gemeldet', gewarnt2.length === 1 && gewarnt2[0]!.includes(': 2 von 2,') && gewarnt2[0]!.includes('Verschwundener Titel') && gewarnt2[0]!.includes('998'), gewarnt2)
 }
 
 if (fehler) {

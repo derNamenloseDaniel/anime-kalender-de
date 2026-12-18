@@ -2,35 +2,35 @@
   {
     "name": "maengel-regeln.ts filmInListe: Handliste ignoriert, jede um eins längere Liste gilt als erklärt",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "return k.folgenFilm[t.id] && !terminZuViele", "ersetze": "return true && !terminZuViele", "zeile": 126 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "return k.folgenFilm[t.id] && !terminZuViele", "ersetze": "return true && !terminZuViele", "zeile": 128 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Termin mit mehr Folgen hebt die Ausnahme nicht auf",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "&& !terminZuViele &&", "ersetze": "&&", "zeile": 126 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "&& !terminZuViele &&", "ersetze": "&&", "zeile": 128 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts filmInListe: Liste um mindestens eins länger statt genau eins",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "listenLaenge(t, k) === n + 1", "ersetze": "listenLaenge(t, k) >= n + 1", "zeile": 126 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "listenLaenge(t, k) === n + 1", "ersetze": "listenLaenge(t, k) >= n + 1", "zeile": 128 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "maengel-regeln.ts folgenzahl-widerspruch: Regel fragt die Handliste nicht",
     "aenderungen": [
-      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "?? filmInListe(t, k) }", "ersetze": "}", "zeile": 229 }
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "?? filmInListe(t, k) }", "ersetze": "}", "zeile": 231 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
     "name": "13-12-maengel.ts baueKontext: Handliste Film in der Liste nicht verdrahtet",
     "aenderungen": [
-      { "datei": "pipeline/bau/13-12-maengel.ts", "suche": "folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),", "ersetze": "folgenFilm: {},", "zeile": 101 }
+      { "datei": "pipeline/bau/13-12-maengel.ts", "suche": "folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),", "ersetze": "folgenFilm: {},", "zeile": 102 }
     ],
     "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
   }

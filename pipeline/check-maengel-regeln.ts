@@ -40,6 +40,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   heute: HEUTE,
   coverBekannt: {},
   folgenFilm: {},
+  studioOhne: {},
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
   kuenftig: new Set(),
@@ -175,6 +176,12 @@ pruefe('studio: Titel ohne aniSearch-Eintrag (Eigentitel, AniList) bleibt offen'
 pruefe('genre: aniSearch-Zeile ohne Genre (g leer/Unbestimmt, TMDB-Rückfall ohne Treffer) ist Ausnahme quelle-ohne-genre; AniList-Titel und Eigentitel bleiben offen', [10_000_000, 10_000_042].every((id) => arten(gut(id, { genres: [] })).join() === 'genre:quelle-ohne-genre') && arten(gut(9_999_999, { genres: [] })).join() === 'genre' && arten(gut(5_000_001, { genres: [] })).join() === 'genre')
 pruefe('studio: Grenze — 10 Mio. ist die erste aniSearch-Kennung, 9.999.999 noch nicht; Gruppe bleibt fehlend', arten(gut(10_000_000, { studios: [] })).join() === 'studio:quelle-ohne-studio' && arten(gut(9_999_999, { studios: [] })).join() === 'studio' && REGELN.find((r) => r.art === 'studio')!.gruppe === 'fehlend')
 pruefe('studio: aniSearch-Zeile mit Studio ist kein Mangel', arten(gut(10_000_042, { studios: ['X'] })).length === 0)
+// N-449: belegte Ausnahme „ohneStudio“ (Handliste `studio-von-hand`, Kontext `studioOhne`); zwei Glieder je Rolle.
+const ohneStudio = kontext({ studioOhne: { 7: 'Musikvideo aus Illustrationen', 8: 'Kurzfilm aus Fotos' } })
+pruefe('studio: AniList-Titel auf der Liste ohneStudio ist Ausnahme ohne-studio-belegt (zwei Titel)', [7, 8].every((id) => arten(gut(id, { studios: [] }), ohneStudio).join() === 'studio:ohne-studio-belegt'))
+pruefe('studio: AniList-Titel ohne Eintrag bleibt offen, auch wenn andere Titel auf der Liste stehen (zwei Titel)', [5, 9].every((id) => arten(gut(id, { studios: [] }), ohneStudio).join() === 'studio'))
+pruefe('studio: Eintrag ohneStudio gilt auch für eine aniSearch-Kennung und schlägt quelle-ohne-studio', arten(gut(10_000_042, { studios: [] }), kontext({ studioOhne: { 10_000_042: 'x' } })).join() === 'studio:ohne-studio-belegt')
+pruefe('studio: Titel mit Studio bleibt auch auf der Liste ohneStudio kein Mangel (zwei Titel)', [7, 8].every((id) => arten(gut(id, { studios: ['S'] }), ohneStudio).length === 0))
 pruefe('genre: Treffer', arten(gut(1, { genres: [] })).join() === 'genre')
 pruefe('genre: AniList selbst ohne Genre (quelleOhneGenre) ist Ausnahme; andere Titel und Eigentitel bleiben offen', arten(gut(1, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre:quelle-ohne-genre' && arten(gut(2, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre' && arten(gut(5_000_001, { genres: [] })).join() === 'genre')
 pruefe('genre: Titel mit Genre ist kein Mangel, auch wenn die Quelle leer wäre', arten(gut(1), kontext({ quelleOhneGenre: () => true })).length === 0)

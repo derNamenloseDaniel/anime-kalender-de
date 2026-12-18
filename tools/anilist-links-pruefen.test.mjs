@@ -10,8 +10,9 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const WERKZEUG = new URL('./anilist-links-pruefen.mjs', import.meta.url).pathname
+const WERKZEUG = fileURLToPath(new URL('./anilist-links-pruefen.mjs', import.meta.url))
 const cr = (serie) => ({ platform: 'crunchyroll', url: `https://www.crunchyroll.com/de/series/${serie}/slug` })
 
 function lauf(titles, eintraege) {

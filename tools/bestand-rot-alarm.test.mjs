@@ -1,4 +1,4 @@
-const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
+const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', import.meta.url)) // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Alarm „Bestandsbau rot“: Grenze 6 h, Gegenfälle, Lesefehler und die zwei Verdrahtungen (laeufe-aufraeumen, Wachen-Dossier) als echte Prozesse.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'

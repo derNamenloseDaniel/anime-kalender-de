@@ -1,4 +1,4 @@
-const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
+const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', import.meta.url)) // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 /**
  * Alarm „Nachtprüfung rot“ (`nachtAlarmZeile`, `nachtText` in tools/bestand-rot-alarm.mjs, 18.11.2026): Die Nachtprüfung (nacht-pruefung.yml) ist das Netz unter den aus der PR-Kette
  * verschobenen Prüfungen. Dieser Test bleibt in der PR-Kette (anders als tools/bestand-rot-alarm.test.mjs, das nachts läuft). Fälle: Grenze 26 h genau und eine Sekunde mehr,

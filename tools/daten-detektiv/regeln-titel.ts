@@ -6,21 +6,14 @@ import type { Bestand } from './laden.ts'
 import { anisearchMarke, titelName } from './laden.ts'
 import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
+import { releaseFolgenUeberTitel as releaseFolgenMessen } from '../../pipeline/lib/release-folgen.ts'
 
-/** DD-02: Ein Release behauptet mehr Folgen als der Titel hat (ohne erklärten Teilbereich). */
+/** DD-02: Ein Release behauptet mehr Folgen als der Titel hat (ohne erklärten Teilbereich). Die Regel selbst steht in `lib/release-folgen.ts` (die harte Bestandsprüfung liest dieselbe). */
 export function releaseFolgenUeberTitel(b: Bestand): Regel {
+  const { geprueft, treffer } = releaseFolgenMessen(b.titles, b.releases)
   const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const treffer: Treffer[] = []
-  let geprueft = 0
-  for (const r of b.releases) {
-    const t = titel.get(r.titleId)
-    const n = r.schedule.episodeCount
-    if (!t?.episodes || !n || r.releaseType === 'disc') continue
-    geprueft++
-    if (n > t.episodes && !r.schedule.firstEpisodeNumber)
-      treffer.push({ schluessel: r.slug, text: `${r.name} (${r.platform}, ${r.slug}): ${n} Folgen, Titel ${titelName(t)}${r.schedule.episodeCountAssumed ? ' (Folgenzahl angenommen)' : ''}${r.herkunft ? ` — ${r.herkunft.slice(0, 90)}` : ''}`, ort: `/r/${r.slug}/` })
-  }
-  return regel('DD-02', 'Release-Folgenzahl über der Titel-Folgenzahl', 'Panel verspricht Folgen, die das Werk nicht hat', geprueft, treffer)
+  const liste: Treffer[] = treffer.map((t) => ({ schluessel: t.slug, text: `${t.name} (${t.platform}, ${t.slug}): ${t.folgen} Folgen, Titel ${titelName(titel.get(t.titleId)!)}${t.angenommen ? ' (Folgenzahl angenommen)' : ''}${t.herkunft ? ` — ${t.herkunft.slice(0, 90)}` : ''}`, ort: `/r/${t.slug}/` }))
+  return regel('DD-02', 'Release-Folgenzahl über der Titel-Folgenzahl', 'Panel verspricht Folgen, die das Werk nicht hat', geprueft, liste)
 }
 
 /** DD-05: Titel ohne Cover, obwohl eine Zweitquelle eines kennt. */

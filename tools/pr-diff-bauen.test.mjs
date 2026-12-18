@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { MAX_REST_BYTE, verschiebbar, zeilenAusDiff } from './pr-diff-verschiebung.mjs'
 import { baueDiff, gitDiffRunner, gitInhaltRunner, istDatenJs, ladeQuellen, stubbar, GRENZE_STUB, GRENZE_GESAMT } from './pr-diff-bauen.mjs'
 
 const fehler = []
@@ -197,6 +198,110 @@ pruefe('gelöscht ohne lieferbaren Diff: nie verschoben, unvollstaendig', ohnePa
 const riesig = bau([...codeAlt, geloeschtDatei('tools/alt-a.mjs', 300000), geloeschtDatei('tools/alt-b.mjs', 300000)])
 pruefe('geloescht.diff über der Grenze → unvollstaendig, gekürzt', riesig.zustand === 'unvollstaendig' && Buffer.byteLength(riesig.geloescht) <= GRENZE_GESAMT && riesig.verschoben.length === 2)
 pruefe('Löschungen genau am Rand: Hinweis ersetzt nur, wenn kürzer', bau([geloeschtDatei('a.txt', 10), ...Array.from({ length: 5 }, (_, i) => datei(`p/c${i}.ts`, '@@\n' + mitGroesse(80000)))]).verschoben.length === 0)
+
+// Verschobene Doku (18.12.2026, PR 7072): reine Verschiebung zwischen Doku-Dateien wird nur über GRENZE_GESAMT gestubbt, der Rest bleibt sichtbar.
+const zeile = (i) => `Zeile ${i}: ` + 'a'.repeat(90)
+// Jede 50. Zeile ist leer (Absatzgrenze): Leerzeilen zählen nicht und fallen weg.
+const zeilenVon = (a, b) => Array.from({ length: b - a }, (_, i) => ((a + i) % 50 === 49 ? '' : zeile(a + i)))
+const hunk = (minus, plus) => `@@ -${minus.length ? 1 : 0},${minus.length} +${plus.length ? 1 : 0},${plus.length} @@\n` + [...minus.map((z) => '-' + z), ...plus.map((z) => '+' + z)].join('\n')
+const quelleMd = (minus, plus = [], pfad = 'docs/wissen/gross.md', extra = {}) => ({ filename: pfad, status: 'modified', additions: plus.length, deletions: minus.length, patch: hunk(minus, plus), ...extra })
+const teilMd = (pfad, plus, extra = {}) => ({ filename: pfad, status: 'added', additions: plus.length, deletions: 0, patch: hunk([], plus), ...extra })
+const ALLE = 4400
+const TEILE = 8
+const teileVon = (alle, mutiere = (_k, z) => z, ordner = 'docs/wissen/gross', endung = '.md') => {
+  const je = alle.length / TEILE
+  return Array.from({ length: TEILE }, (_, k) => teilMd(`${ordner}/teil-${k}${endung}`, mutiere(k, alle.slice(k * je, (k + 1) * je))))
+}
+const alleZeilen = zeilenVon(0, ALLE)
+// Alte Fassung ohne Feld `verschiebung`: die Tests sollen dort rot werden, nicht abstürzen.
+const bauV = (dateien, ...rest) => { const r = baueDiff(dateien, quellen, ...rest); return { ...r, verschiebung: r.verschiebung ?? [] } }
+const sichtbar = (r, text) => r.diff.split(text).length - 1
+const rein = bauV([quelleMd(alleZeilen, ['Neuer Verweis auf docs/wissen/gross/']), ...teileVon(alleZeilen), codeDatei])
+pruefe('Verschiebung: 8 Teile + Quelle über GRENZE_GESAMT → ok, 9 Dateien gestubbt', rein.zustand === 'ok' && rein.verschiebung.length === 9 && Buffer.byteLength(rein.diff) < GRENZE_GESAMT)
+pruefe('Verschiebung: Inhalt verborgen, Code und neue Quellzeile sichtbar', !rein.diff.includes(zeile(1234)) && rein.diff.includes('+codezeile') && rein.diff.includes('+Neuer Verweis auf docs/wissen/gross/'))
+pruefe('Verschiebung: Stub nennt Pfad, Herkunft und Zahl', rein.diff.includes('Verschobene Datei docs/wissen/gross/teil-0.md: +539 Zeilen aus docs/wissen/gross.md verschoben') && rein.diff.includes('Verschobene Zeilen docs/wissen/gross.md: -4400 Zeilen in 8 Zieldateien wiedergefunden'))
+const kleineVerschiebung = bauV([quelleMd(zeilenVon(0, 20)), teilMd('docs/wissen/gross/teil-0.md', zeilenVon(0, 20))])
+pruefe('unter GRENZE_GESAMT bleibt jede Zeile sichtbar (kein Stub)', kleineVerschiebung.verschiebung.length === 0 && kleineVerschiebung.diff.includes('+' + zeile(7)) && kleineVerschiebung.diff.includes('-' + zeile(7)))
+const ausGit = (d) => (d.filename === 'docs/wissen/gross.md' ? 'diff --git a/docs/wissen/gross.md b/docs/wissen/gross.md\nindex 1..2 100644\n--- a/docs/wissen/gross.md\n+++ b/docs/wissen/gross.md\n' + hunk(alleZeilen, ['Neu']) : null)
+const ohnePatch = baueDiff([quelleMd(alleZeilen, ['Neu'], undefined, { patch: undefined }), ...teileVon(alleZeilen)], quellen, ausGit)
+pruefe('Quelle ohne API-Patch (Git-Diff) wird erkannt', ohnePatch.zustand === 'ok' && (ohnePatch.verschiebung ?? []).length === 9)
+
+// (2) eine neue Zeile in einem Teil: genau diese Zeile bleibt sichtbar; zu viele oder zu lange neue Zeilen: ganze Datei sichtbar.
+const eineNeue = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z, 'EINGESCHLEUSTE-ZEILE'] : z))])
+pruefe('(2) eine neue Zeile im Teil: sichtbar, Teil trotzdem gestubbt', eineNeue.zustand === 'ok' && sichtbar(eineNeue, '+EINGESCHLEUSTE-ZEILE') === 1 && !eineNeue.diff.includes(zeile(1700)) && eineNeue.verschiebung.includes('docs/wissen/gross/teil-3.md'))
+const leerzeichen = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z.slice(0, 5), z[5] + ' ', ...z.slice(6)] : z))])
+pruefe('(2) Zeile mit einem Leerzeichen mehr gilt als neu (kein Trim), alte Zeile bleibt entfernt-sichtbar', sichtbar(leerzeichen, '+' + zeile(1650 + 5) + ' \n') === 1 && sichtbar(leerzeichen, '-' + zeile(1650 + 5) + '\n') === 1)
+const crlf = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z.slice(0, 5), z[5] + '\r', ...z.slice(6)] : z))])
+pruefe('(2) Zeile mit \\r am Ende gilt als neu', sichtbar(crlf, '+' + zeile(1650 + 5) + '\r') === 1)
+const vieleNeue = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z, ...Array.from({ length: 5 }, (_, n) => `Neu ${n}`)] : z))])
+pruefe('(2) mehr neue Zeilen als MAX_REST: Teil bleibt vollständig im Diff', !vieleNeue.verschiebung.includes('docs/wissen/gross/teil-3.md') && vieleNeue.diff.includes('+' + zeile(1700)) && vieleNeue.diff.includes('+Neu 4'))
+const langeNeue = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z, 'L'.repeat(MAX_REST_BYTE + 1)] : z))])
+pruefe('(2) eine neue Zeile über MAX_REST_BYTE: Teil bleibt vollständig', !langeNeue.verschiebung.includes('docs/wissen/gross/teil-3.md') && langeNeue.diff.includes('+' + 'L'.repeat(MAX_REST_BYTE + 1)))
+const nurNeu = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen), teilMd('docs/wissen/gross/neu.md', ['Eins', 'Zwei'])])
+pruefe('(2) Datei ohne ein einziges Gegenstück wird nie gestubbt', !nurNeu.verschiebung.includes('docs/wissen/gross/neu.md') && nurNeu.diff.includes('+Eins\n+Zwei'))
+const echtGeloescht = bauV([quelleMd([...alleZeilen, 'ENTFERNTE-REGEL']), ...teileVon(alleZeilen)])
+pruefe('Quelle: eine Zeile, die nirgends wiederkehrt, bleibt als entfernt sichtbar', echtGeloescht.zustand === 'ok' && sichtbar(echtGeloescht, '-ENTFERNTE-REGEL') === 1 && !echtGeloescht.diff.includes('-' + zeile(100)))
+
+// (3) Verschiebung in Code oder immer geladene Regeln wird nie gestubbt.
+const mjs = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen).map((d, k) => (k === 7 ? { ...d, filename: 'tools/teil-7.mjs' } : d))])
+pruefe('(3) Ziel .mjs: nie gestubbt, Zeilen sichtbar', !mjs.verschiebung.includes('tools/teil-7.mjs') && mjs.diff.includes('+' + zeile(4000)) && mjs.diff.includes('-' + zeile(4000)) && !mjs.diff.includes('-' + zeile(100)))
+for (const pfad of ['.claude/rules/00-wurzel.md', '.claude/agents/bauer.md', 'CLAUDE.md', 'README.md', '.github/workflows/x.md', 'data/x.md', 'docs/wissen/x.mdx', 'docs/wissen/a\nb.md', 'docs/../tools/x.md', 'docs/wissen/x.md.js']) {
+  const ziel = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen).map((d, k) => (k === 7 ? { ...d, filename: pfad } : d))])
+  pruefe(`(3) Ziel ${JSON.stringify(pfad)} nie gestubbt`, ziel.verschiebung.every((p) => p === 'docs/wissen/gross.md' || p.startsWith('docs/wissen/gross/')) && ziel.diff.includes('+' + zeile(4000)))
+  const quelle = bauV([quelleMd(alleZeilen, [], pfad), ...teileVon(alleZeilen)])
+  pruefe(`(3) Quelle ${JSON.stringify(pfad)} liefert nichts zum Verbergen`, quelle.verschiebung.length === 0 && quelle.zustand === 'unvollstaendig')
+}
+pruefe('Positivliste: Blätter und Skills ja, rules/agents/commands nie', verschiebbar('.claude/baum/a/b.md') && verschiebbar('.claude/skills/x/y.md') && verschiebbar('docs/wissen/a.md') && !verschiebbar('.claude/rules/a.md') && !verschiebbar('.claude/agents/a.md') && !verschiebbar('.claude/commands/a.md'))
+const umbenanntNachRegel = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen).map((d, k) => (k === 7 ? { ...d, status: 'renamed', previous_filename: '.claude/rules/alt.md' } : d))])
+pruefe('(3) Umbenennung aus .claude/rules/ nie gestubbt', !umbenanntNachRegel.verschiebung.includes('docs/wissen/gross/teil-7.md'))
+const zaehlFalsch = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen).map((d, k) => (k === 3 ? { ...d, additions: d.additions - 1 } : d))])
+pruefe('API-Zahl passt nicht zum Diff-Text (abgeschnitten?) → nie gestubbt', !zaehlFalsch.verschiebung.includes('docs/wissen/gross/teil-3.md'))
+pruefe('zeilenAusDiff: Zeile „-- x“ als entfernt, Kontext, \\ No newline', JSON.stringify(zeilenAusDiff('diff --git a/x b/x\n--- a/x\n+++ b/x\n@@ -1,2 +1,2 @@\n ctx\n--- x\n+neu\n\\ No newline at end of file\n')) === JSON.stringify({ plus: ['neu'], minus: ['-- x'] }))
+pruefe('zeilenAusDiff: zu kurzer Hunk und fremde Zeile → null', zeilenAusDiff('@@ -1,3 +1 @@\n-a\n') === null && zeilenAusDiff('@@ -1 +1 @@\n-a\n+b\nfremd\n') === null && zeilenAusDiff('@@ -1 +1 @@\n-a\n+b\n\n@@ -5 +5 @@\n-c\n+d') === null)
+
+// (4) Eine Zeile, die zweimal hinzugefügt, aber nur einmal entfernt wurde, wird höchstens einmal verborgen.
+const dopp = zeilenVon(0, ALLE)
+const doppelt = bauV([quelleMd(dopp), ...teileVon(dopp, (k, z) => (k < 2 ? [...z.slice(0, 9), 'DOPPELT-HINZUGEFUEGT', ...z.slice(10)] : z))].map((d) => d))
+const einmalEntfernt = bauV([quelleMd([...dopp.slice(0, 9), 'DOPPELT-HINZUGEFUEGT', ...dopp.slice(10)]), ...teileVon(dopp, (k, z) => (k < 2 ? [...z.slice(0, 9), 'DOPPELT-HINZUGEFUEGT', ...z.slice(10)] : z))])
+pruefe('(4) Zeile zweimal hinzugefügt, einmal entfernt: genau eine Kopie bleibt sichtbar', sichtbar(einmalEntfernt, '+DOPPELT-HINZUGEFUEGT') === 1 && einmalEntfernt.zustand === 'ok')
+pruefe('(4) Gegenfall: Zeile einmal hinzugefügt und einmal entfernt wird verborgen', sichtbar(bauV([quelleMd([...dopp.slice(0, 9), 'DOPPELT-HINZUGEFUEGT', ...dopp.slice(10)]), ...teileVon(dopp, (k, z) => (k === 0 ? [...z.slice(0, 9), 'DOPPELT-HINZUGEFUEGT', ...z.slice(10)] : z))]), 'DOPPELT-HINZUGEFUEGT') === 0)
+const kopieAlles = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen), teilMd('docs/wissen/gross/kopie.md', alleZeilen.slice(0, 550))])
+pruefe('(4) komplette zweite Kopie eines Teils: nicht gestubbt, voll sichtbar', !kopieAlles.verschiebung.includes('docs/wissen/gross/kopie.md') && kopieAlles.diff.includes('+' + zeile(500)) && sichtbar(kopieAlles, '+' + zeile(500) + '\n') === 1)
+const eigeneQuelle = bauV([quelleMd(alleZeilen, alleZeilen.slice(0, 550)), ...teileVon(alleZeilen).slice(1)])
+pruefe('Zeilen derselben Datei zählen nicht als Verschiebung (Umordnung bleibt sichtbar)', eigeneQuelle.diff.includes('+' + zeile(100)))
+const mitZaun = alleZeilen.map((z, i) => (i === 10 || i === 20 ? '```' : z))
+pruefe('Code-Block-Zeilen zählen wie jede andere: zwei Zäune entfernt und hinzugefügt → verborgen', sichtbar(bauV([quelleMd(mitZaun), ...teileVon(mitZaun)]), '```') === 0)
+// Grenzen und Schutz der Ziel-/Quellregel.
+const vier = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z, 'Neu 1', 'Neu 2', 'Neu 3', 'Neu 4'] : z))])
+pruefe('MAX_REST neue Zeilen (4): Teil gestubbt, alle 4 sichtbar', vier.verschiebung.includes('docs/wissen/gross/teil-3.md') && vier.diff.includes('+Neu 1\n+Neu 2\n+Neu 3\n+Neu 4'))
+const genau = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z, 'L'.repeat(MAX_REST_BYTE)] : z))])
+pruefe('Restzeile genau MAX_REST_BYTE lang: Teil gestubbt, Zeile sichtbar', genau.verschiebung.includes('docs/wissen/gross/teil-3.md') && genau.diff.includes('+' + 'L'.repeat(MAX_REST_BYTE)))
+const langerPfad = 'docs/wissen/gross/' + 'p'.repeat(175) + '.md'
+const ohneGegenstueck = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen), teilMd(langerPfad, ['kurz'])])
+pruefe('Datei ganz ohne Gegenstück nie gestubbt, auch wenn der Stub bei langem Pfad kürzer wäre', !ohneGegenstueck.verschiebung.includes(langerPfad) && ohneGegenstueck.diff.includes('+kurz'))
+const mitEntfernt = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen).slice(0, 7), quelleMd(['GESCHUETZT-ENTFERNT'], teileVon(alleZeilen)[7].patch.split('\n').slice(1).map((z) => z.slice(1)), 'docs/wissen/gross/teil-7.md')])
+pruefe('Datei mit eigenen entfernten Zeilen wird nie Ziel (ihr Entfernt-Teil bliebe verborgen)', sichtbar(mitEntfernt, '-GESCHUETZT-ENTFERNT') === 1 && !mitEntfernt.verschiebung.includes('docs/wissen/gross/teil-7.md'))
+const kleinesZiel = bauV([quelleMd([...alleZeilen, 'E1-ZEILE']), teilMd('docs/wissen/gross/klein.md', ['E1-ZEILE']), ...teileVon(alleZeilen)])
+pruefe('Stub nur, wenn er spart: Einzeiler bleibt, seine Quellzeile bleibt entfernt-sichtbar', !kleinesZiel.verschiebung.includes('docs/wissen/gross/klein.md') && sichtbar(kleinesZiel, '+E1-ZEILE') === 1 && sichtbar(kleinesZiel, '-E1-ZEILE') === 1)
+const extra = zeilenVon(5000, 5550)
+const zurueck = bauV([quelleMd([...alleZeilen, 'E1-ZEILE', ...extra]), teilMd('docs/wissen/gross/klein.md', ['E1-ZEILE']), ...teileVon(alleZeilen), teilMd('docs/wissen/gross/spaeter.md', ['E1-ZEILE', ...extra])])
+pruefe('Zurückgegebene Zeilen (Einzeiler zu klein) stehen einem späteren Ziel wieder zur Verfügung', sichtbar(zurueck, '+E1-ZEILE') === 1 && zurueck.verschiebung.includes('docs/wissen/gross/spaeter.md') && !zurueck.diff.includes(zeile(5100)))
+const spaeterKopie = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen, (k, z) => (k === 3 ? [...z, ...Array.from({ length: 5 }, (_, n) => `Neu ${n}`)] : z)).slice(0, 4), teilMd('docs/wissen/gross/spaeter.md', alleZeilen.slice(1650, 1650 + 550))])
+pruefe('Zeilen eines verworfenen Ziels (zu viele neue Zeilen) bleiben für eine spätere Datei frei', spaeterKopie.verschiebung.includes('docs/wissen/gross/spaeter.md') && !spaeterKopie.verschiebung.includes('docs/wissen/gross/teil-3.md'))
+const quelleZahl = bauV([quelleMd(alleZeilen, [], undefined, { deletions: ALLE - 1 }), ...teileVon(alleZeilen)])
+pruefe('API-Zahl der Quelle passt nicht → Quelle nie Vorrat, nichts gestubbt', quelleZahl.verschiebung.length === 0)
+const steuerPfad = bauV([quelleMd(alleZeilen), ...teileVon(alleZeilen).map((d, k) => (k === 7 ? { ...d, filename: 'docs/wissen/gross/teil-\u00007.md' } : d))])
+pruefe('Pfad mit Steuerzeichen: Teil nie gestubbt, Pfad maskiert', steuerPfad.verschiebung.every((p) => !p.includes('x00')) && steuerPfad.diff.includes('+' + zeile(4000)))
+pruefe('verschiebbar: Steuerzeichen und .. in Pfaden nie', !verschiebbar('docs/wissen/a\nb.md') && !verschiebbar('docs/wissen/a\u0001b.md') && !verschiebbar('docs/../tools/x.md') && !verschiebbar('docs/wissen/x.md\n') && !verschiebbar(undefined) && !verschiebbar('.claude/baum/../rules/a.md'))
+const zweimalEntfernt = bauV([quelleMd([...alleZeilen, 'ZWEIMAL-ENTFERNT', 'ZWEIMAL-ENTFERNT']), ...teileVon(alleZeilen, (k, z) => (k === 0 ? [...z, 'ZWEIMAL-ENTFERNT'] : z))])
+pruefe('Quelle: zweimal entfernt, einmal wiedergefunden → genau ein „-“ bleibt sichtbar', sichtbar(zweimalEntfernt, '-ZWEIMAL-ENTFERNT') === 1 && zweimalEntfernt.zustand === 'ok')
+pruefe('Quelle: entfernte Leerzeilen sind verborgen, hinzugefügte Zeile sichtbar', rein.diff.includes('Rest (0 entfernt, 1 hinzugefügt):\n+Neuer Verweis'))
+const fuenfQuellen = bauV([datei('pipeline/lib/fuell.ts', '@@ -1 +1 @@\n-a\n+' + 'x'.repeat(380000)), ...[0, 1, 2, 3, 4].map((k) => quelleMd(zeilenVon(k * 150, k * 150 + 150), [], `docs/wissen/q${k}.md`)), teilMd('docs/wissen/sammel.md', zeilenVon(0, 750))])
+pruefe('Herkunft: mehr als drei Quellen → „und N weitere“', fuenfQuellen.diff.includes('aus docs/wissen/q0.md, docs/wissen/q1.md, docs/wissen/q2.md und 2 weitere verschoben'))
+pruefe('zeilenAusDiff: „\\ No newline“ mitten im Hunk zählt nicht', JSON.stringify(zeilenAusDiff('@@ -1 +1 @@\n-a\n\\ No newline at end of file\n+b\n')) === JSON.stringify({ plus: ['b'], minus: ['a'] }))
+pruefe('zeilenAusDiff: fremde Zeile mitten im Hunk → null', zeilenAusDiff('@@ -1,2 +1,2 @@\n-a\nfremd\n+b\n c\n') === null)
+pruefe('zeilenAusDiff: Hunk ohne Zahl bedeutet eine Zeile', JSON.stringify(zeilenAusDiff('@@ -1 +1 @@\n-a\n+b\n')) === JSON.stringify({ plus: ['b'], minus: ['a'] }))
+pruefe('Code-Block-Zeilen: ein dritter, nie entfernter Zaun bleibt sichtbar', sichtbar(bauV([quelleMd(mitZaun), ...teileVon(mitZaun, (k, z) => (k === 0 ? [...z, '```'] : z))]), '+```') === 1)
 
 // Aufruf wie im Workflow: geloescht.diff liegt neben pr.diff, ein alter Stand verschwindet, wenn nichts verschoben wird.
 const ordner = mkdtempSync(join(tmpdir(), 'pr-diff-'))

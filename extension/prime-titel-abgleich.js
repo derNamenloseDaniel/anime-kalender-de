@@ -306,7 +306,9 @@
         .replace(/^\s*(?:[A-Z]\.){2,}\s*/, '')
         /* Eine Jahreszahl bleibt: Sie trennt Neuauflagen — „Captain Tsubasa (1983)". */
         .replace(/(?<!\s)\s*[[(](?!\s*\d{4}\s*[\])])[^\])]*[\])]\s*$/, '')
-        .replace(/(?<!\s)\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, ''),
+        .replace(/(?<!\s)\s*[-–]\s*(?:dt\.?|omu|ov|uncut|subbed|dubbed)[\s\S]*$/i, '')
+        /* „Fischen Impossible Uncut [dt./OV]“: nach der Klammer steht „Uncut“ ohne Strich am Ende. */
+        .replace(/(?<=\S)\s+uncut\s*$/i, ''),
     )
   }
 

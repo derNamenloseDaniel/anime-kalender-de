@@ -119,13 +119,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 TV nicht mehr Staffel",
+    "name": "shared/titles.ts:466 TV nicht mehr Staffel",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'TV' ||",
         "ersetze": "format === 'TX' ||",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [
@@ -133,13 +133,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 TV_SHORT nicht mehr Staffel",
+    "name": "shared/titles.ts:466 TV_SHORT nicht mehr Staffel",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'TV_SHORT'",
         "ersetze": "format === 'TV_SHORX'",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [
@@ -147,13 +147,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 ONA nicht mehr Staffel",
+    "name": "shared/titles.ts:466 ONA nicht mehr Staffel",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'ONA'",
         "ersetze": "format === 'ONX'",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [
@@ -161,13 +161,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 OVA zählt mit",
+    "name": "shared/titles.ts:466 OVA zählt mit",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'ONA'",
         "ersetze": "format === 'ONA' || format === 'OVA'",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [
@@ -175,13 +175,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 MOVIE zählt mit",
+    "name": "shared/titles.ts:466 MOVIE zählt mit",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'ONA'",
         "ersetze": "format === 'ONA' || format === 'MOVIE'",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [
@@ -189,13 +189,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 oder → und",
+    "name": "shared/titles.ts:466 oder → und",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'TV' || format === 'TV_SHORT'",
         "ersetze": "format === 'TV' && format === 'TV_SHORT'",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [
@@ -203,13 +203,13 @@
     ]
   },
   {
-    "name": "shared/titles.ts:464 Kleinschreibung toleriert",
+    "name": "shared/titles.ts:466 Kleinschreibung toleriert",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
         "suche": "format === 'TV'",
         "ersetze": "format?.toUpperCase() === 'TV'",
-        "zeile": 464
+        "zeile": 466
       }
     ],
     "tests": [

@@ -14,6 +14,7 @@ import { ladeUnterreihenHand, markiereUnterreihen, unterreihenBeginne } from './
 import { doppelteNummern } from './lib/remake-zaehlung-pruefung.ts'
 import { staffelDesTitels } from './bau/widerlegung-staffel.ts'
 import { reihenIndex, staffelNummer } from './lib/disc-verschiebungen-staffel.ts'
+import { bewerteAbweichung } from './lib/staffelzaehlung-abweichung.ts'
 
 let verletzt = 0
 let faelle = 0
@@ -84,6 +85,11 @@ function pipelineZaehler(): void {
   const allein = [titel(287, 'Baki', '2001-01-09', 24), titel(97888, 'Baki (2018)', '2018-06-25', 26)]
   const alleinNr = [staffelDesTitels(allein[1]!, allein), staffelNummer(allein[1]!, reihenIndex(allein))]
   pruefe('Baki (2018) allein in seiner Unterreihe ist Staffel 1, nicht Staffel 2 der Reihe', JSON.stringify(alleinNr) === '[1,1]', alleinNr)
+  const urteil = bewerteAbweichung(reihe[2]!, reihe, 1, 5)
+  pruefe('abweichende Nummer in einer Reihe mit Unterreihe gilt als erklärt', urteil === 'neuverfilmung', urteil)
+  const ohneBeginn = [titel(700, 'Alpha', '2000-01-01'), titel(701, 'Alpha Zwei', '2002-01-01')].map((t) => ({ ...t, franchiseId: 700 }) as Title)
+  const ungeklaert = bewerteAbweichung(ohneBeginn[1]!, ohneBeginn, 1, 2)
+  pruefe('ohne Unterreihe bleibt dieselbe Abweichung unerklärt', ungeklaert === 'unerklaert', ungeklaert)
   const einzel = [titel(500, 'Einzel', '2000-01-01', 13, 500)]
   pruefe('eine Reihe ohne Unterreihe mit einer Staffel bleibt ohne Nummer', staffelDesTitels(einzel[0]!, einzel) === undefined)
 }

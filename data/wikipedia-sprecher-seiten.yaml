@@ -21,6 +21,18 @@
       unsicher: Special nicht genannt
     - id: 97888
       fassung: 2. Serie (2018)
+    # Baki Hanma: Staffel 2 (ONA 2023), Fortsetzung der 2. Serie; Baki Hanma (124195) trägt dieselbe Besetzung
+    - id: 146646
+      fassung: 2. Serie (2018)
+      unsicher: "Fortsetzung nicht genannt (Tabelle: 1. Serie 2001 und 2. Serie 2018)"
+    # Baki-Dou: The Invincible Samurai (ONA 2026), Fortsetzung der 2. Serie
+    - id: 176509
+      fassung: 2. Serie (2018)
+      unsicher: "Fortsetzung nicht genannt (Tabelle: 1. Serie 2001 und 2. Serie 2018)"
+    # Baki-Dou: The Invincible Samurai, Teil 2 (ONA 2026)
+    - id: 210032
+      fassung: 2. Serie (2018)
+      unsicher: "Fortsetzung nicht genannt (Tabelle: 1. Serie 2001 und 2. Serie 2018)"
 - seite: Meisterdetektiv Ron Kamonohashi
   fixture: ron-kamonohashi.wikitext
   # Die Tabelle nennt nur japanische Sprecher: keine deutsche Spalte, nichts zu übernehmen.
@@ -619,3 +631,15 @@
     # Strike Witches: Road to Berlin (TV 2020), Staffel 3
     - id: 103119
       unsicher: "Staffel 3 steht in Nebenspalte (Staffel 1–3, Film)"
+- seite: Saiki Kusuo no Psi Nan
+  fixture: saiki-kusuo-no-psi-nan.wikitext
+  titel:
+    # The Disastrous Life of Saiki K. (TV_SHORT 2016); die Tabelle nennt die Webserie von 2019 (Kennung 112625)
+    - id: 21804
+      unsicher: "Tabelle gilt der Webserie 2019 (Reawakened), die Serie 2016 nicht genannt"
+- seite: Mit Willy Fog zum Mittelpunkt der Erde
+  fixture: mit-willy-fog-zum-mittelpunkt-der-erde.wikitext
+  titel:
+    # Mit Willy Fog 20.000 Meilen unter dem Meer, Teil 2 (TV 1993); die Tabelle steht bei Teil 1 (Kennung 10004442), gleiche Besetzung wie Um die Welt mit Willy Fog
+    - id: 10004821
+      unsicher: "Tabelle gilt Teil 1 (Mittelpunkt der Erde), Teil 2 nicht genannt"

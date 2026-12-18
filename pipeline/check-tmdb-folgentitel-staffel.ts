@@ -73,9 +73,14 @@ const andereFranchise = mitFremdTiteln(titel(2, 25, { franchiseId: 900099 }), le
 pruefe('Eintrag einer fremden Franchise-Kennung wird nicht benutzt', andereFranchise?.every((f) => !f.de) === true)
 const eigenEintrag = mitFremdTiteln(titel(2, 25), leer, quellen(eintrag(), { nameDe: NAME, folgen: staffel(1, 25, 2018) }))
 pruefe('ein eigener TMDB-Eintrag des Titels hat Vorrang vor der Franchise-Staffel', eigenEintrag?.[0].de === 'S1E1' && eigenEintrag[24].de === 'S1E25', eigenEintrag?.[0])
+const leer26 = bis(26).map((nr) => ({ nr }))
+const jahrFalsch = mitFremdTiteln(titel(4, 26, { jpYear: 2022 }), leer26, quellen(eintrag()))
+pruefe('Staffel 4 mit jpYear 2022: Folge 1 trägt den Titel der TMDB-Staffel 4, nie den der Staffel 5', jahrFalsch?.[0].de === 'S4E1', jahrFalsch?.[0])
+const eigenFalsch = mitFremdTiteln(titel(4, 26, { jpYear: 2022, id: 900012 }), leer26, quellen(undefined, eintrag()))
+pruefe('eigener Eintrag mit allen Staffeln: „Staffel 4“ nimmt nicht die Jahres-Nachbarin 5 (Miraculous, 18.12.2026)', eigenFalsch?.every((f) => f.de !== 'S5E1') === true, eigenFalsch?.[0])
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
   process.exit(1)
 }
-console.log('\nTMDB-Folgentitel Container-Staffeln: alle Zusicherungen erfüllt (22 Fälle).')
+console.log('\nTMDB-Folgentitel Container-Staffeln: alle Zusicherungen erfüllt (24 Fälle).')

@@ -10,7 +10,7 @@
  *
  * Kein Urteil (der Satz zählt nirgends): Codezaun, Überschrift, Satz mit Vermerkwort der Vergangenheit („früher“, „nicht mehr“,
  * „umbenannt“ … `VERGANGEN` aus `wissen-namen.mjs`) NUR MIT Beleg-Commit im Satz (Kurz-SHA 7–40 Hex oder `#NNN`); der Kurz-SHA muss stimmen: der Commit
- * existiert (`git cat-file -e`) und berührt den Namen (`git log -S<name> <sha>^!`, `gitPruefer`); ein erfundener oder fremder Commit ist kein Beleg.
+ * existiert (`git cat-file -e`) und berührt den Namen (`git log -S<name> <sha>^!` oder gleichwertig aus dem Diff des Commits, `gitPruefer`); ein erfundener oder fremder Commit ist kein Beleg.
  * Fehlt der Commit in einem flachen Klon (CI mit `fetch-depth`), ist das kein Fehler, sondern eine `⚠ WARNUNG … nicht prüfbar` (der Vermerk gilt vorläufig;
  * die PR-Läufe klonen flach, voll geprüft wird in einem vollen Klon). `#NNN`/`PR NNN` gelten der Form nach. Ohne stimmenden Beleg bleibt der
  * Name Kandidat (Fall 6617: „nie gebaut“ an Fremdnamen schaltete den Wächter ab). Abschnitte mit Datum in der Überschrift (ab `##`, geerbt) zählen mit, werden aber
@@ -150,18 +150,53 @@ export function leseFremd(wurzel) {
 const git = (wurzel, args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true })
 
 /**
- * Prüfer für Beleg-Commits gegen das echte Git: der Commit muss existieren (`cat-file -e <sha>^{commit}`) und den Namen berühren (`log -S<name> <sha>^!`, nur dieser Commit).
+ * Geänderte Zeilen eines Commits je Datei aus `diff-tree -p -U0` (ohne Umbenennung, Binärdateien als Text, Merge-Commits ohne Diff wie bei `log -S`):
+ * `[{ plus, minus }]` mit den hinzugefügten und entfernten Zeilen. Ein Prozess je Commit statt je (Commit, Name).
+ * Die Kopfzeilen (`+++ b/<pfad>`) zählen nicht: gelesen wird erst ab dem ersten `@@` einer Datei.
+ */
+export function aenderungenVon(patch) {
+  const dateien = []
+  let aktuell = null
+  for (const zeile of patch.split('\n')) {
+    if (zeile.startsWith('diff --git ')) { aktuell = null; continue }
+    if (zeile.startsWith('@@')) { if (!aktuell) dateien.push((aktuell = { plus: [], minus: [] })); continue }
+    if (!aktuell) continue
+    if (zeile.startsWith('+')) aktuell.plus.push(zeile.slice(1))
+    else if (zeile.startsWith('-')) aktuell.minus.push(zeile.slice(1))
+  }
+  return dateien
+}
+
+/** Wie oft steht `name` (nicht überlappend, wie bei `log -S`) in den Zeilen? */
+const vorkommen = (zeilen, name) => zeilen.reduce((n, z) => n + z.split(name).length - 1, 0)
+
+/** `log -S<name>` auf einem Commit: ändert er die Zahl der Vorkommen in mindestens einer Datei? */
+export const beruehrtName = (dateien, name) => dateien.some((d) => vorkommen(d.plus, name) !== vorkommen(d.minus, name))
+
+/**
+ * Prüfer für Beleg-Commits gegen das echte Git: der Commit muss existieren und den Namen berühren (`-S<name>` nur auf diesem Commit). Gelesen wird sein Diff
+ * einmal je Commit (`aenderungenVon`). Scheitert das (Commit fehlt, Ausgabe zu groß), gilt der alte Weg: `cat-file -e <sha>^{commit}`, dann `log -S<name> <sha>^!`.
  * Fehlt der Commit in einem flachen Klon (CI mit `fetch-depth`), ist das kein Fehler, sondern `'unbekannt'` (Warnung „nicht prüfbar“); in einem vollen Klon ist er erfunden (`'nein'`).
  * Ergebnisse je (sha, name) gemerkt; `lauf` ist die Git-Funktion (Tests setzen eine Attrappe).
  */
 export function gitPruefer(wurzel, lauf = git) {
   const gemerkt = new Map()
+  const diffs = new Map()
   let flach = null
+  const diffVon = (sha) => {
+    if (!diffs.has(sha)) {
+      const r = lauf(wurzel, ['diff-tree', '-r', '-p', '-a', '-U0', '--no-renames', '--root', '--no-commit-id', `${sha}^{commit}`])
+      diffs.set(sha, r.status === 0 && typeof r.stdout === 'string' ? aenderungenVon(r.stdout) : null)
+    }
+    return diffs.get(sha)
+  }
   return (sha, name) => {
     const schluessel = `${sha}\0${name}`
     if (gemerkt.has(schluessel)) return gemerkt.get(schluessel)
     let u
-    if (lauf(wurzel, ['cat-file', '-e', `${sha}^{commit}`]).status !== 0) {
+    const dateien = diffVon(sha)
+    if (dateien) u = beruehrtName(dateien, name) ? 'ok' : 'nein'
+    else if (lauf(wurzel, ['cat-file', '-e', `${sha}^{commit}`]).status !== 0) {
       flach ??= lauf(wurzel, ['rev-parse', '--is-shallow-repository']).stdout.trim() === 'true'
       u = flach ? 'unbekannt' : 'nein'
     } else {

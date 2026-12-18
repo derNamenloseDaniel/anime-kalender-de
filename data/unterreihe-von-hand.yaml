@@ -1,0 +1,72 @@
+# Unterreihen: Teile einer Reihe, die die deutsche Quelle als eigene Serie mit eigener Staffelfolge führt.
+#
+# Wirkung: Der hier genannte Teil beginnt eine Unterreihe (`FranchiseMember.neueZaehlung`, `pipeline/bau/unterreihe.ts`); er und alles
+# danach zählt für sich von 1 (`zaehlgruppen()` in shared/titles.ts) — in der Reihenliste unter „Eigene Staffelfolge“. Anders als eine
+# Neuverfilmung (`remake-von-hand.yaml`) ist die Unterreihe keine Wiedererzählung, sondern ein Ableger mit eigenem Titel und eigener Zählung.
+# Der Beginn einer weiteren Unterreihe beendet die davor.
+#
+# Nur mit Quelle (https) und dem Tag, an dem sie gelesen wurde; wer widerlegt, löscht den Eintrag im Commit.
+# Ein neuer Eintrag löst einen Schlüssel in `pipeline/lib/remake-zaehlung-bekannt.ts` ab: dort streichen und `BEKANNT_HOECHSTENS` senken.
+#
+# Felder: beginn (AniList-Kennung des ersten Teils), titel (zum Wiederfinden), grund, quelle, belegtAm.
+
+# fernsehserien.de führt „Baki“ (2001) mit Staffel 1 und 2, „Baki (2018)“ mit Staffel 1 und 2 (je 13 Folgen, 2018) und Staffel 3 „Die Saga vom
+# Raitai-Turnier“ (13 Folgen, 2020), „Baki Hanma“ mit Staffel 1 (12) und 2 (27) — drei Serien mit je eigener Zählung. AniList-Reihe: 1 bis 5.
+- beginn: 97888
+  titel: 'Baki (2018)'
+  grund: 'Baki (2018) ist bei fernsehserien.de eine eigene Serie mit Staffel 1 bis 3 (die Saga vom Raitai-Turnier ist dort Staffel 3), nicht Staffel 3 und 4 von Baki (2001)'
+  quelle: 'https://www.fernsehserien.de/baki-2018/episodenguide'
+  belegtAm: '2026-12-18'
+- beginn: 124195
+  titel: 'Baki Hanma'
+  grund: 'Baki Hanma ist bei fernsehserien.de eine eigene Serie mit Staffel 1 (2021, 12 Folgen) und Staffel 2 (2023, 27 Folgen), nicht Staffel 5 und 6 von Baki'
+  quelle: 'https://www.fernsehserien.de/baki-hanma/episodenguide'
+  belegtAm: '2026-12-18'
+- beginn: 176509
+  titel: 'Baki-Dou: The Invincible Samurai'
+  grund: 'Baki-Dou ist bei fernsehserien.de eine eigene Serie mit Staffel 1 (25 Folgen, Teil 1 am 26.02.2026, Teil 2 am 18.06.2026), nicht Staffel 6 von Baki Hanma'
+  quelle: 'https://www.fernsehserien.de/baki-dou-the-invincible-samurai/episodenguide'
+  belegtAm: '2026-12-18'
+
+# fernsehserien.de führt „Ghost in the Shell Stand Alone Complex“ mit genau zwei Staffeln: Staffel 1 (26 Folgen) und Staffel 2 „2nd GIG“ (26 Folgen);
+# SAC_2045, Arise und die Serie von 2026 stehen dort nicht. SAC_2045 hat laut de.wikipedia zwei Staffeln (24 Folgen), die Serie von 2026 hat einen
+# eigenen Artikel (10 Folgen, Science Saru, Navigationsleiste: eigener Eintrag neben SAC, 2nd GIG und SAC_2045). Ohne Eintrag stand SAC_2045 als „Staffel 4“,
+# seine zweite Staffel („Staffel 2“ im deutschen Namen) neben 2nd GIG und die Serie von 2026 neben Arise als „Staffel 3“.
+- beginn: 21056
+  titel: 'Ghost in the Shell: Arise'
+  grund: 'Arise erzählt einen alternativen Ursprung außerhalb von Stand Alone Complex (4 Filmteile, 2015 als Fernsehfassung samt „Pyrophoric Cult“) und ist keine Staffel 3 davon'
+  quelle: 'https://en.wikipedia.org/wiki/Ghost_in_the_Shell:_Arise'
+  belegtAm: '2026-12-18'
+- beginn: 106154
+  titel: 'Ghost in the Shell: SAC_2045'
+  grund: 'SAC_2045 hat zwei Staffeln (24 Folgen) und zählt für sich, nicht als Staffel 4 und 5 von Stand Alone Complex'
+  quelle: 'https://de.wikipedia.org/wiki/Ghost_in_the_Shell:_SAC_2045'
+  belegtAm: '2026-12-18'
+- beginn: 177699
+  titel: 'The Ghost in the Shell (2026)'
+  grund: 'Die Serie von 2026 (Science Saru, 10 Folgen) hat einen eigenen Artikel und steht in der Navigationsleiste als eigener Eintrag, keine Staffel von SAC'
+  quelle: 'https://de.wikipedia.org/wiki/The_Ghost_in_the_Shell'
+  belegtAm: '2026-12-18'
+
+# fernsehserien.de führt Bleach (2004) mit 18 Staffeln; die Disc-Händlerliste trägt „Thousand Year Blood War: Staffel 1“, „Staffel 2“ und „Staffel 3“ (je 2 DVDs)
+# als eigene Zählung. AniList: 116674 (Teil 1), 159322 (The Separation), 169755 (The Conflict, im Bestand schon Staffel 3), 185874 (The Calamity).
+# Ohne Eintrag standen The Separation und The Conflict beide als „Staffel 3“.
+- beginn: 116674
+  titel: 'Bleach: Thousand-Year Blood War'
+  grund: 'Thousand-Year Blood War zählt bei den Disc-Veröffentlichungen für sich (Staffel 1 bis 3), nicht als Staffel 2 bis 4 von Bleach'
+  quelle: 'https://www.fernsehserien.de/bleach/dvd'
+  belegtAm: '2026-12-18'
+
+# de.wikipedia „Berserk“: 2016 und 2017 wurde „eine weitere Anime-Serie über zwei Staffeln mit jeweils 12 Folgen“ ausgestrahlt (Gemba/Millepensee), getrennt von der Serie von 1997
+# und der Filmserie. AniList: 21560 (2016) und 97643 („Staffel 2“ im Namen). Ohne Eintrag stand 2016 als „Staffel 2“ und 2017 ebenfalls.
+- beginn: 21560
+  titel: 'Berserk (2016)'
+  grund: 'Berserk (2016) und (2017) sind eine eigene Anime-Serie mit zwei Staffeln, nicht Staffel 2 der Serie von 1997'
+  quelle: 'https://de.wikipedia.org/wiki/Berserk'
+  belegtAm: '2026-12-18'
+# Dieselbe Seite führt die „Memorial Edition“ (2022, 13 Folgen, überarbeitete Fassung der Filme) als „3. Serie“; sie ist keine Staffel 3 der Serie von 2016.
+- beginn: 155011
+  titel: 'Berserk: Das Goldene Zeitalter - Memorial Edition'
+  grund: 'Die Memorial Edition ist eine überarbeitete Fassung der Filme und führt bei de.wikipedia als dritte Serie, keine Staffel 3 von Berserk (2016)'
+  quelle: 'https://de.wikipedia.org/wiki/Berserk'
+  belegtAm: '2026-12-18'

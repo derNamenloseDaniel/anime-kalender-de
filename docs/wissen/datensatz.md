@@ -1641,18 +1641,7 @@ Der Bau setzt `dub: true` an über dreißig Stellen (`grep -n "dub = true\|dub: 
 
 Regel heute (`shared/titles.ts`, `hauptstaffelnAllerTeile`): Gibt es einen TV-Teil, zählt **jeder** TV-Teil (Zeile `m.format === 'TV' || langeOna.includes(m)`), auch mit `beiwerk`. ONA zählen nur ohne `beiwerk`. Ohne TV-Teil fallen Teile mit `beiwerk` heraus. `beiwerk` kommt aus AniList `PARENT` (`FranchiseMember.beiwerk`).
 
-Absicht: kein Commit- oder PR-Text sagt, dass TV mit `beiwerk` bewusst zählt. `ffe91126bc` (13.09.2026, Staffelzählung) und `258b75890d` (16.09.2026, Streaming-Staffeln) behandeln `beiwerk` nur für ONA; die Marke wurde für chinesische ONA-Specials eingeführt (Kommentar an `FranchiseMember.beiwerk`). Die TV-Seite ist also nicht entschieden, nicht belegt als gewollt.
-
-Messung am Bestand (`public/data/franchises.json`, 918 Reihen, 04.12.2026, Stand Zweig zug): 23 Reihen haben einen TV-Teil mit `beiwerk: true`, in 3 davon (Kiss × Sis 5042, Super Sonico 20455, Rokujouma 20638) ist **jeder** TV-Teil Beiwerk. Ließe man TV-Beiwerk nicht zählen, änderte sich in allen 23 die Zahl der TV-Staffeln (Verteilung vorher→nachher z. B. 2→1 in 4, 3→2 in 5, 16→13 in 1).
-
-Die Beispiele stützen keine einheitliche Änderung, die AniList-Marke trifft Echtes und Unechtes:
-- Full Metal Panic (71): „Fumoffu“ (72) ist die echte zweite Staffel, hat aber `beiwerk`; Nichtzählen ließe die zweite Staffel aus der Zählung fallen.
-- Haruhi Suzumiya (849): „Das Verschwinden der Yuki Nagato“ (20566) ist ein Spin-off, Nichtzählen wäre richtig.
-- One Piece (21): „One Piece Log: Fish-Man Island Saga“ (183423) ist eine Zusammenfassung, Nichtzählen wäre richtig.
-- Hamtaro (508) und Chibi Maruko-chan (951): der Haupteintrag selbst trägt `beiwerk`; Nichtzählen nähme der Reihe ihre erste Staffel.
-- Duel Masters (1685): drei Teile mit `beiwerk` (1685, 10525, 98378) neben 13 ohne.
-
-Folge: ein pauschaler Fix (TV mit `beiwerk` nicht zählen) wäre falsch; sinnvoll wäre nur eine Einzelzuordnung (Ausnahmeliste) oder eine bessere Herkunft der Marke. Kein Code geändert. Offene Frage: gewollt? (Haupteinträge mit `beiwerk` und Fumoffu sprechen für „TV zählt immer“.) Die Messung ist ein Wegwerfskript über die Datei, kein Wächter.
+Absicht ungeklärt (kein Commit-/PR-Text sagt, dass TV mit `beiwerk` bewusst zählt; die Marke entstand für chinesische ONA-Specials). Messung (918 Reihen, 04.12.2026): 23 Reihen mit TV-Beiwerk, in 3 (Kiss × Sis 5042, Super Sonico 20455, Rokujouma 20638) ist jeder TV-Teil Beiwerk; die Marke trifft Echtes (Fumoffu 72, Hamtaro 508) wie Unechtes (Haruhi 20566, One Piece Log 183423). Ein pauschaler Fix wäre falsch, nur eine Einzelzuordnung; kein Code geändert, offen: gewollt?
 
 ## Sammelzeile „Episode N bis M“ bei Titel ohne Folgenzahl wird ein Termin mit Folgenbereich (12.12.2026, Auftrag N-302)
 
@@ -1669,3 +1658,14 @@ Ein Weg mit `url: ""` (Mangel `weg-ohne-adresse`) bekam bisher von keiner Runde 
 ## Befund des Sammlers kommt auch an spät entstandenen Crunchyroll-Wegen an (16.12.2026, Auftrag N-414)
 
 `beurteileOffeneCrVerweise` (`pipeline/bau/09-4-3-3-offene-verweise.ts`) wendet `data/crunchyroll-offene.json` an, aber nur auf Wege, die in Phase 09-4 schon am Titel stehen. JustWatch-Wege (11-2) und Termin-Wege entstehen danach und blieben ohne `dub`, obwohl der Sammler `dub: true` belegt hatte (Stand 16.12.2026: 6 Titel, 5 Adressen; K-On!! und K-On! The Movie standen deshalb im Mängel-Register als „sprachurteil-offen“). Der Code der frühen Runde war nicht schuld: Auf den Bestand angewandt setzt er `dub` für alle sechs. Seit N-414 übernimmt `befundAnSpaetenWegen` (`pipeline/bau/offene-befunde-spaet.ts`) in Schritt 13 neben `schliesseSpaeteLuecken` ein `dub: true`. An einer Adresse, die mehrere Titel teilen, nur wenn der Staffelname des Befunds (`gleicherBlock`) genau einem der Titel entspricht; nennt der Befund eine Folge („3. Klasse!“ für K-On! und K-On!!), bleibt der Weg offen und der Bau meldet die Zahl. Ein Nein setzt hier nichts. Zusicherung: `pipeline/check-cr-offene-spaet.ts`.
+
+## Unterreihen: eigene Staffelfolge für Baki und Ghost in the Shell (18.12.2026, Auftrag staffel-unterreihen-1812)
+
+Gemessen an `franchises.json` (Seite zeigt `staffelStaende`, Liste `staffelBeschriftungen`), Quelle je Fall: fernsehserien.de, de.wikipedia. `data/unterreihe-von-hand.yaml` setzt `neueZaehlung`; `zaehlgruppen()` schneidet dort eine Gruppe (Reihenliste „Eigene Staffelfolge“), `pipeline/bau/unterreihe.ts`, Test `check-unterreihe-zaehlung.ts`.
+
+| Fall | angezeigt | richtig | Quelle |
+|---|---|---|---|
+| Baki Hanma 2021 / 2023 | Staffel 5 / „Staffel 2“ (doppelt mit Baki 2001) | Staffel 1 / 2 | fernsehserien.de/baki-hanma/episodenguide |
+| Baki (2018), Raitai-Saga | Staffel 3, 4 | Staffel 1–2, 3 | fernsehserien.de/baki-2018/episodenguide |
+| GitS SAC 2nd GIG, SAC_2045 S2, Arise, 2026 | „Staffel 2“ und „3“ doppelt, SAC_2045 „4“ | SAC 1–2; SAC_2045 1–2; Arise, 2026 ohne Nummer | fernsehserien.de/ghost-in-the-shell-stand-alone-complex/episodenguide, de.wikipedia SAC_2045 |
+| Bleach (Suchtreffer: Disney+ zählt 1–3, fernsehserien.de 17–18), Berserk, Bakemonogatari 2, 3, Fate/Stay Night, Pokémon 16, Pretty Cure 22, 23 | doppelte Nummer | ohne einheitliche deutsche Quelle nicht entscheidbar | bleiben in `remake-zaehlung-bekannt.ts` (8) |

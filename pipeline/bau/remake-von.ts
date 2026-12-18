@@ -79,9 +79,9 @@ export function remakeVonDerReihe(reihe: Title[], quellen: { kanten?: Kante[]; h
  * Ist `id` die einzige Hauptstaffel ihrer Zählgruppe, obwohl die Reihe eine Neuverfilmung hat? Dann trägt sie im Panel keine Nummer
  * (`staffelStaende` braucht zwei), heißt im Katalog und bei Disc aber „Staffel 1“ — wie ein Titel allein in seiner Reihe.
  */
-export function einzigeStaffelDerLinie(reihe: Title[], remakeVon: Map<number, number>, id: number): boolean {
-  if (!remakeVon.size) return false
-  const teile = reihe.map((x) => ({ id: x.id, format: x.format, episodes: x.episodes, jpYear: x.jpYear, jpStart: x.jpStart, remakeVon: remakeVon.get(x.id) }))
+export function einzigeStaffelDerLinie(reihe: Title[], remakeVon: Map<number, number>, id: number, beginne: ReadonlySet<number> = new Set()): boolean {
+  if (!remakeVon.size && !reihe.some((x) => beginne.has(x.id))) return false
+  const teile = reihe.map((x) => ({ id: x.id, format: x.format, episodes: x.episodes, jpYear: x.jpYear, jpStart: x.jpStart, remakeVon: remakeVon.get(x.id), neueZaehlung: beginne.has(x.id) }))
   const haupt = hauptstaffeln(zaehlgruppeVon(teile, id))
   return haupt.length === 1 && haupt[0]!.id === id
 }

@@ -1,5 +1,6 @@
 import { type PlatformId, type Release, type Title } from '../../shared/types.ts'
-import { type CrunchyrollEntry } from '../lib/crunchyroll.ts'
+import { crunchyrollSeriesId, type CrunchyrollEntry } from '../lib/crunchyroll.ts'
+import { startetNachDerMessung } from '../lib/crunchyroll-vollstaendig.ts'
 import { quelleNenntTon } from '../lib/ton-quelle.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { ergaenzeVerweiseVonHand } from '../lib/verweise-von-hand.ts'
@@ -57,6 +58,15 @@ type SammleBelegeEingabe = {
   crDub: CrDubData
 }
 
+/**
+ * Der Kalender-Slot gehört der Staffel, die er zeigt: Der letzte Tag des Slots liegt vor dem Start des Titels, dann ist es eine frühere
+ * Staffel derselben Serienkennung (Issue 7221: MARRIAGETOXIN Staffel 2, Japan 2027, erbte den Slot von Staffel 1 vom Sommer 2026).
+ */
+function slotVorDemStart(title: Title, url: string, imKalender: Map<string, CrunchyrollEntry>): boolean {
+  const id = crunchyrollSeriesId(url)
+  return startetNachDerMessung(title, id ? imKalender.get(id)?.dates?.at(-1) : undefined)
+}
+
 /** Ein Stream-Link sagt nichts über die Sprache — belegt ist nur, was nachgewiesen wurde. */
 function setzeDubAusTermin({
   releases,
@@ -73,7 +83,7 @@ function setzeDubAusTermin({
         stream.dub = true
         continue
       }
-      if (stream.platform === 'crunchyroll' && slotBelegt(stream.url, crBySeriesId, serienMitNullBlock)) stream.dub = true
+      if (stream.platform === 'crunchyroll' && slotBelegt(stream.url, crBySeriesId, serienMitNullBlock) && !slotVorDemStart(title, stream.url, crBySeriesId)) stream.dub = true
     }
   }
 }

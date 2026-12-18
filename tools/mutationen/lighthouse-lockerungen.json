@@ -8,7 +8,7 @@
  { "name": "auf nicht verglichen", "datei": "tools/lighthouse-urteil.mjs", "suche": "e.auf === n", "ersetze": "true", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "auf: weiter als eingetragen erlaubt", "datei": "tools/lighthouse-urteil.mjs", "suche": "e.auf === n", "ersetze": "e.auf <= n", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Verdrahtung: LOCKERUNGEN nicht übergeben", "datei": "tools/lighthouse-messen.mjs", "suche": "await grenzenAufMain(), LOCKERUNGEN)", "ersetze": "await grenzenAufMain())", "tests": ["node tools/lighthouse-messen.test.mjs"] },
- { "name": "Liste: nur Profil pr eingetragen", "datei": "tools/lighthouse-grenzen.mjs", "suche": "['pr', 'live'].map((profil)", "ersetze": "['pr'].map((profil)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Liste: nur Profil pr eingetragen", "datei": "tools/lighthouse-grenzen.mjs", "suche": "['pr', 'live'].map((profil) => ({ profil, seite, grenze", "ersetze": "['pr'].map((profil) => ({ profil, seite, grenze", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Liste: Titel mittel falscher Schritt", "datei": "tools/lighthouse-grenzen.mjs", "suche": "tbt2411('Titel', 'tbt-mittel', 1100, 1210)", "ersetze": "tbt2411('Titel', 'tbt-mittel', 1100, 1200)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Band Titel mittel wieder 1100 (Alarm 45424597997 rot)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "'tbt-mittel': 1210", "ersetze": "'tbt-mittel': 1100", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Band Datenbank langsam 1420 -> 1430", "datei": "tools/lighthouse-grenzen.mjs", "suche": "'tbt-langsam': 1420", "ersetze": "'tbt-langsam': 1430", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
@@ -18,5 +18,8 @@
  { "name": "Verfall: Grenze > statt >=", "datei": "tools/lighthouse-urteil.mjs", "suche": "Date.parse(e.datum) >= ab", "ersetze": "Date.parse(e.datum) > ab", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Verfall: 15 statt 14 Tage", "datei": "tools/lighthouse-urteil.mjs", "suche": "LOCKERUNG_TAGE = 14", "ersetze": "LOCKERUNG_TAGE = 15", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Verfall: 13 statt 14 Tage", "datei": "tools/lighthouse-urteil.mjs", "suche": "LOCKERUNG_TAGE = 14", "ersetze": "LOCKERUNG_TAGE = 13", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Lockerung 18.12.: nur Profil pr eingetragen", "datei": "tools/lighthouse-grenzen.mjs", "suche": "['pr', 'live'].map((profil) => ({ profil, seite: 'Datenbank'", "ersetze": "['pr'].map((profil) => ({ profil, seite: 'Datenbank'", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Band Datenbank Performance mittel 51 -> 50", "datei": "tools/lighthouse-grenzen.mjs", "suche": "'performance-mittel': 51", "ersetze": "'performance-mittel': 50", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Band Datenbank Performance mittel 51 -> 55 (Lauf 50356458960 wieder rot)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "'performance-mittel': 51", "ersetze": "'performance-mittel': 55", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Kontrolle", "aenderungen": [], "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] }
 ]

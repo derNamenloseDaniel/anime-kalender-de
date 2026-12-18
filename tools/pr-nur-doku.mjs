@@ -87,6 +87,7 @@ export const DOKU_AUSNAHMEN = [
   ...aus(CODE_NUR, 'pipeline/check-leerzeichen-gleich.ts', 'pipeline/check-prime-zugeordnet-leser.ts', 'tools/heute-utc.mjs', 'tools/shared-ungetestet.mjs', 'tools/skript-aufrufer-wache.mjs', 'tools/start-pruefung-wacht.mjs', 'tools/title-tooltips.mjs', 'tools/uhr-in-tests.mjs', 'tools/werkzeug-ohne-test-wache.mjs'),
   ...aus('Patch-Notes-Pflicht greift nur bei sichtbaren Pfaden (SICHTBAR in der Datei: web/src, shared, data/curated, Handdateien in data/); Markdown unter docs/ und .claude/ gehört nie dazu, und die Prüfung braucht im PR-Ereignis GH_TOKEN (Kommentare des PR)', 'tools/check-patchnotes-pflicht.mjs'),
   ...aus('nennt docs/wissen/design-regeln.md nur im Hinweistext der Meldung; geprüft wird web/src', 'tools/design-klassen.mjs'),
+  ...aus('baut Diffs aus erfundenen Dateiobjekten (Pfade wie docs/wissen/gross.md sind Prüfwerte); liest keine Doku des Repos', 'tools/pr-diff-bauen.test.mjs'),
   ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'),
   ...aus(
     KULISSE,

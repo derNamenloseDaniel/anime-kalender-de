@@ -88,7 +88,7 @@ const { sammleBelege } = await import('./bau/09-1-belege.ts')
 
 const stream = (platform: string, url: string) => ({ platform, url })
 const titel = (id: number, streams: unknown[], titleDe = `Titel ${id}`, format = 'TV') => ({ id, slug: `t${id}`, titleDe, format, streams }) as unknown as Title
-const eintrag = { time: '18:00', weekday: 0, dates: [], rawTitle: 'x' }
+const eintrag = { time: '18:00', weekday: 0, dates: ['2026-07-21'], rawTitle: 'x' }
 const ADN = 'https://gw.api.animationdigitalnetwork.com/x'
 const termin = (titleId: number, quelle: string) =>
   ({ titleId, platform: 'adn', schedule: { firstEpisodeDate: '2000-01-01' }, sources: [quelle] }) as unknown as Release
@@ -103,6 +103,7 @@ const titles = new Map<number, Title>(
     titel(900006, [stream('netflix', 'https://www.netflix.com/title/90000006')]),
     titel(900007, [stream('crunchyroll', 'https://www.crunchyroll.com/series/CRBBB/b')]),
     titel(900008, [stream('crunchyroll', 'https://www.crunchyroll.com/series/CRDDD/d')]),
+    { ...titel(900017, [stream('crunchyroll', 'https://www.crunchyroll.com/series/CRBBB/b')]), jpYear: 2027 } as Title,
     titel(900009, [stream('adn', 'https://animationdigitalnetwork.com/video/900009')]),
     titel(900010, [stream('adn', 'https://animationdigitalnetwork.com/video/900010')]),
     titel(900011, [stream('crunchyroll', 'https://crunchyroll.com')], 'Kaiju No. 8'),
@@ -131,6 +132,7 @@ pruefe('Termin mit Ton-Quelle setzt dub (900009)', dub(900009)[0] === true, dub(
 pruefe('Termin ohne Ton-Quelle setzt kein dub (900010)', dub(900010)[0] === false, dub(900010))
 pruefe('Kalender-Slot setzt dub (900007)', dub(900007)[0] === true, dub(900007))
 pruefe('Serie nicht im Kalender setzt kein dub (900008)', dub(900008)[0] === false, dub(900008))
+pruefe('Slot einer früheren Staffel gilt nicht für den Titel von 2027 (900017, Issue 7221)', dub(900017)[0] === false, dub(900017))
 console.log('Handverweise')
 pruefe('900002 bekommt den Handverweis mit Kanal', JSON.stringify(titles.get(900002)!.streams[1]) === JSON.stringify({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0CCC00001', kanal: 'Crunchyroll' }), titles.get(900002)!.streams)
 pruefe('900001 bekommt den Handverweis', urls(900001).length === 2 && urls(900001)[1] === 'https://www.netflix.com/title/90000001', urls(900001))

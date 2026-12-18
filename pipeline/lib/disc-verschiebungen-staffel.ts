@@ -7,6 +7,7 @@ import type { Title } from '../../shared/types.ts'
 import { anzeigeName, zaehlgruppeVon } from '../../shared/titles.ts'
 import { staffelStandVon } from '../../shared/staffel-zaehlung.ts'
 import { einzigeStaffelDerLinie, remakeVonDerReihe } from '../bau/remake-von.ts'
+import { unterreihenBeginne } from '../bau/unterreihe.ts'
 import { staffelnDesFranchise } from './adn.ts'
 
 /** „Reihenname staffel N" am Ende eines `discSchluessel()`; Zusätze wie „vol. 2" passen nicht. */
@@ -31,9 +32,10 @@ export function reihenIndex(titel: Iterable<Title>): Map<number, Title[]> {
 export function staffelNummer(t: Title, reihen: Map<number, Title[]>, remakeQuellen?: Parameters<typeof remakeVonDerReihe>[1]): number | undefined {
   if (t.franchiseId === undefined) return undefined
   const remakeVon = remakeVonDerReihe(reihen.get(t.franchiseId) ?? [], remakeQuellen)
+  const beginne = unterreihenBeginne()
   /* Eine Neuverfilmung zählt mit ihren Fortsetzungen für sich von 1 (wie das Panel, `zaehlgruppeVon`). */
   const gruppe = zaehlgruppeVon(
-    (reihen.get(t.franchiseId) ?? []).map((x) => ({ ...x, remakeVon: remakeVon.get(x.id) })),
+    (reihen.get(t.franchiseId) ?? []).map((x) => ({ ...x, remakeVon: remakeVon.get(x.id), neueZaehlung: beginne.has(x.id) })),
     t.id,
   )
   const lauf = staffelnDesFranchise(gruppe, t.franchiseId).filter((x) => !x.eigenesWerk)
@@ -41,7 +43,7 @@ export function staffelNummer(t: Title, reihen: Map<number, Title[]>, remakeQuel
   if (!stelle) return undefined
   const teile = lauf.map((x) => ({ id: x.id, name: anzeigeName(x), format: x.format, episodes: x.episodes, jpYear: x.jpYear, jpStart: x.jpStart, beiwerk: x.beiwerk }))
   const stand = staffelStandVon(teile, t.id)
-  if (!stand) return einzigeStaffelDerLinie(reihen.get(t.franchiseId) ?? [], remakeVon, t.id) ? 1 : undefined
+  if (!stand) return einzigeStaffelDerLinie(reihen.get(t.franchiseId) ?? [], remakeVon, t.id, beginne) ? 1 : undefined
   return stand.teil === undefined && stand.staffel === stelle ? stelle : undefined
 }
 

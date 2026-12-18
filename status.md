@@ -59,9 +59,6 @@ Ziel (Daniel, 08.10.2026): Daten aktuell halten und Neuigkeiten einarbeiten, ohn
 
 
 ### In Arbeit
-- [ ] Wache 18.12. (#7272, 1 SP): Vorrat `super-wings-laufnummer`: „Jett, der Surfer“ kommt in `releases.json` nicht mit Nr. 116 an (Wikipedia-Daten haben 144 `nr`). Einzelheiten im Issue.
-- [ ] Wache 16.12. (#6989, 1 SP): Eyeshield 21 (15) trägt für „Der Götterbote“/„Halbzeit für die Bats“ Position 1/2 statt Folge 85/88, `adnFolgenListe` nicht gemessen. Einzelheiten im Issue.
-- [ ] Wache 15.12. (#6901, 1 SP): Joyn-Wege bei neun Titeln (u. a. 21459, 105333, 184492) fehlen seit Tiefendurchlauf 8e7f35ca; nächsten Durchlauf abwarten. Einzelheiten im Issue.
 - [ ] Bestandsbau rot 13.12. (#6779, 1 SP): Läufe 49137830634, 49144320643, 49144915919 rot an Meldungs-Block 99147@B0HLSJNZNQ (AoT-Staffelseite, gti 8c56b814, Quarantäne `handbeleg-notizseite`) plus Folgefehler `check-prime-teilseiten-bestand`; Läufe liefen vor Fix #6782 (Quarantäne-Toleranz), kein weiterer Code. Zu prüfen: nächster Bestandsbau mit der Meldung grün; sonst Besitz der Seite B0HLSJNZNQ klären (99147, 104578 oder 20958).
 - [ ] Bestandsbau rot 13.12. (#6779, 1 SP): Lauf 49157057511 (Stand 1acebfa4) rot an `pipeline/check-sonderfolgen.ts`: im Lauf-Stand trugen zwei Undead-Unluck-Disney+-Belege (154116) `to: 25` mit `sonderfolgen [25]` (im Repo nur einer, Prüfung lokal grün); daneben Quarantäne 99147 und 137612. Kein Code-Fehler belegt, Ursache nicht nachgestellt (der rote Pfad setzt `dub-confirmed.yaml` vor dem Artefakt zurück). Zu prüfen: nächster Bestandsbau grün; sonst Meldungen zu 154116 im Briefkasten ansehen.
 - [x] Bestandsbau rot 12.12. (#6587, 1 SP): Lauf 48966252133 (Stand c342a6b1) rot allein an `pipeline/check-pille-folgen-kalender.ts` (1 von 1092): `angabeAusReleases` las die echte Uhr statt `today`. Auf main behoben (Zug-Merge d6f27c95, `jetzt` in `folgen-angabe.ts`); Prüfung lokal grün. Zu prüfen: nächster Bestandsbau grün, #6587 schließen.

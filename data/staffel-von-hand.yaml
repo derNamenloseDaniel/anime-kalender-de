@@ -34,3 +34,12 @@
   quelle: 'https://www.netflix.com/title/80050063'
   belegtAm: '2026-09-24'
   grund: 'Netflix führt die fünfte Staffel mit 24 Folgen; aniSearch-„Staffel 4“ lässt die 4-Folgen-Staffel 2 aus'
+
+# fernsehserien.de zählt Baki (2018) als Staffel 1 und 2 (je 13 Folgen, 2018) und „Die Saga vom Raitai-Turnier“ (13 Folgen, 2020) als Staffel 3;
+# AniList führt 2018 als einen Eintrag mit 26 Folgen, die Position zählt die Saga deshalb als Staffel 2 (Unterreihe: `data/unterreihe-von-hand.yaml`, 97888).
+- anilistId: 108522
+  staffel: 3
+  titel: 'Baki: Die Saga vom Raitai-Turnier'
+  quelle: 'https://www.fernsehserien.de/baki-2018/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'fernsehserien.de führt die Saga vom Raitai-Turnier als Staffel 3 von Baki (2018); der Eintrag davor trägt Staffel 1 und 2 mit 26 Folgen'

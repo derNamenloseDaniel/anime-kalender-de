@@ -51,7 +51,7 @@ function ansichtZeilen(eintraege, infoVon) {
 }
 
 /** Der Grund ohne Klammerzusatz („Netflix zeigt ihn nicht (E103)“ → „Netflix zeigt ihn nicht“): ein Filterknopf je Art. */
-const ansichtGrundArt = (grund) => grund.replace(/\s*\(.*\)\s*$/, '')
+const ansichtGrundArt = (grund) => grund.replace(/(?<!\s)\s*\(.*\)\s*$/, '')
 
 /** Zeilen, deren Titel oder Grund das Suchwort enthält und deren Grund zur gewählten Art gehört (leer = alle). */
 function ansichtGefiltert(zeilen, wort, art) {

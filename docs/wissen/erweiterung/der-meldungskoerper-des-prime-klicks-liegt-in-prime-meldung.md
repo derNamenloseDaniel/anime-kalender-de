@@ -1,0 +1,5 @@
+## Der Meldungskörper des Prime-Klicks liegt in `prime-meldung-koerper.js` (29.11.2026)
+
+- Der Klick-Handler in `amazon.js` (766 → 476 Zeilen, Datei 8980 → 8691) baut den Körper nicht mehr selbst: `globalThis.akPrimeMeldungKoerper(teil, welt)` bekommt, was der Handler beim Senden gelesen hat (Werte und Lesefunktionen der Seite). Feldnamen, Reihenfolge und Werte sind unverändert; das doppelte `zugang` bleibt (zweiter Wert an erster Stelle).
+- Beleg: `extension/amazon-meldung-koerper.test.cjs` spielt 19 Zustände (gemischt, Film, gesperrt, Kanal-Abo, fremde Seite …) durch den echten Handler und vergleicht jeden gesendeten Körper mit `amazon-meldung-koerper.fixture.json`, aufgenommen am Stand vor dem Umbau. Mutationsliste: `tools/mutationen/amazon-meldung-koerper.json` (je Eintrag der Welt und je Feld des Moduls).
+- Wer den Handler in einem Test aus dem Quelltext schneidet, lädt das Modul mit (`vm.runInContext(lies('prime-meldung-koerper.js'), …)`), sonst meldet der Knopf „Nicht erreichbar“. Das Modul nennt `akKontext` nicht im Text (der Test-Kontext lädt sonst `kontext.js` vor die Attrappe); `meldungKopf` kommt als Funktion aus dem Handler.

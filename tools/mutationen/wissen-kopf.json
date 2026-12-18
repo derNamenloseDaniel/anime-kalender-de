@@ -23,5 +23,5 @@
   {"name":"wissen-kopf.mjs:134 --nur: Kurzname wird nicht erkannt","aenderungen":[{"datei":"tools/wissen-kopf.mjs","suche":"p === wert || p.endsWith(`/${wert}`)","ersetze":"p === wert"}],"tests":["node tools/wissen-kopf.test.mjs"]},
   {"name":"wissen-kopf.mjs:141 --nur: --schreiben wird nicht erkannt","aenderungen":[{"datei":"tools/wissen-kopf.mjs","suche":"args.includes('--schreiben') ? '--schreiben'","ersetze":"false ? '--schreiben'"}],"tests":["node tools/wissen-kopf.test.mjs"]},
   {"name":"wissen-kopf.mjs:147 --nur: Ablehnung ohne Meldung","aenderungen":[{"datei":"tools/wissen-kopf.mjs","suche":"if (!dateien) {","ersetze":"if (false) {"}],"tests":["node tools/wissen-kopf.test.mjs"]},
-  {"name":"wissen-kopf.mjs DATEIEN: erweiterung.md fehlt in der Liste","aenderungen":[{"datei":"tools/wissen-kopf.mjs","suche":"['docs/wissen/erweiterung.md', ","ersetze":"["}],"tests":["node tools/wissen-kopf.test.mjs"]}
+  {"name":"wissen-kopf.mjs DATEIEN: maengel.md fehlt in der Liste","aenderungen":[{"datei":"tools/wissen-kopf.mjs","suche":", 'docs/wissen/maengel.md']","ersetze":"]"}],"tests":["node tools/wissen-kopf.test.mjs"]}
 ]

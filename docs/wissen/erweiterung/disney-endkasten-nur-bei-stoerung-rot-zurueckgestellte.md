@@ -1,0 +1,3 @@
+## Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)
+
+Daniel nach einem Durchgang (Undead Unluck): roter Kasten trotz regulärem Ende, und „Children of the Sea zurückgestellt bis 20.12.“ stand als Zeile in der Liste. `akDisneyEndeRot` (`disney-durchgang.js`): rot nur bei Störung (keine Antwort, Meldung kam nicht an, Zeitablauf); „nicht verfügbar (Startseite)“ ist eine Auskunft. `akDisneyListe`: Zurückgestellte sind keine Zeilen, der Knopf „N zurückgestellt zeigen“ tauscht die Liste gegen sie (wie Netflix). Prime und ADN kennen keine Zurückgestellten (Prime: Wiedervorlage bleibt offen, andere Sache). Tests `disney-ende-farbe`, `disney-liste-zurueck`.

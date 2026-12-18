@@ -23,7 +23,7 @@ Quelle oder über einen Zeitraum auffällt, und sagt je Regel, ob sie hart, weic
 | DD-06 Hinter dem Toggle, aber Quelle führt Synchro | 6 / 20.656 | 6/6: Handbeleg `dub: true` Prime (Our Last Crusade S2), aniSearch „d" (Scott Pilgrim hebt ab, Rick and Morty: The Anime, BeyWheelz, Titipo 2), JustWatch de-Ton (FMA 4-koma) | 3,0 | **hart** (Verlust der Kernaussage) |
 | DD-01 Datum steigt nicht mit der Folge (B-05) | 1 / 642 | 1/1 Lycoris Recoil Folge 6 = 06.08.2022; TV-Sichtungen ausgenommen (Wiederholungen) | 3,0 | **hart** |
 | DD-23 Widerlegt, aber Termine | 0 / 764 | — | 3,0 | hart |
-| DD-02 Release-Folgen > Titel-Folgen | 7 / 564 | 6/7: **86 bei ADN 23 Folgen auf dem 11-Folgen-Titel** (beide Staffeln auf S1), Wolf’s Rain 30/26, Clannad 25/23, Sankarea 13/12, zwei TV-Filme; Air Gear in `herkunft` erklärt | 2,6 | weich (hart ab Faktor 2 gibt es schon) |
+| DD-02 Release-Folgen > Titel-Folgen | 7 / 564 | 6/7: 86 bei ADN 23 Folgen auf dem 11-Folgen-Titel, Wolf’s Rain 30/26, Clannad 25/23, Sankarea 13/12, Air Gear in `herkunft` erklärt | 2,6 | weich (hart ab Faktor 2; Bestand: `check-release-folgen-bestand.ts`) |
 | DD-13 Film mit mehreren Folgen | 3 / 764 | 2/3: The Last und Boruto bei ProSieben MAXX „2 Folgen" = 2 Sendungen; Steel Ball Run ONA bekannte Ausnahme | 2,0 | **hart** (Film ⇒ `episodeCount ≤ 1`, außer `firstEpisodeNumber`/`herkunft`) |
 | DD-16 Disc ohne Produktseite (B-09) | 157 / 160 | 138 Amazon-Suchen, 19 ohne Kaufweg | 2,0 | weich |
 | DD-17 News-Meldung auf verschwundenem Release | 8 / 480 | 8/8: `adn-1423-s1-…` → `auto-116589-adn`, vier Disc-Slugs abgeschnitten (`…-2026-10-1`, `…vorbestimm`) | 2,0 | weich |

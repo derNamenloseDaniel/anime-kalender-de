@@ -3,12 +3,12 @@
  * Namen ohne Zeile oder ohne Anker in der genannten Datei zählen nie. Die Zahl je Liste darf nur sinken (tools/mutantenname-zeile-grenze.json).
  * Optionales Argument: Basis-Ref (`node tools/mutantenname-zeile.test.mjs origin/zug`).
  */
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { basisZeile, git } from './ratsche-basis.mjs'
-import { GRENZE_PFAD, abweichendeNamen, abweichungenJeListe, gesenkteGrenze, namenBestand, namenRatscheRot, zeilenImNamen } from './mutantenname-zeile.mjs'
+import { GRENZE_PFAD, abweichendeNamen, abweichungenJeListe, gesenkteGrenze, main, namenBestand, namenRatscheRot, verwaisteGrenzen, verwaisteMeldung, zeilenImNamen } from './mutantenname-zeile.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -68,6 +68,24 @@ pruefe('Ratsche: neue Liste ohne falschen Namen = grün', rot({ 'neu.json': 0 },
 pruefe('ohne Basis: Vergleich mit der eigenen Datei', rot({ 'a.json': 5 }, { 'a.json': 4 }, null).length === 1 && rot({ 'a.json': 4 }, { 'a.json': 4 }, null).length === 0)
 pruefe('festschreiben: senkt, lässt 0 weg, erhöht nie', JSON.stringify(gesenkteGrenze({ 'a.json': 2, 'b.json': 0, 'c.json': 5 }, { 'a.json': 3, 'b.json': 1, 'c.json': 4 })) === '{"a.json":2}')
 
+// Verwaiste Grenzeinträge (N-554, 18.12.2026): Eine Liste in der Grenzdatei ohne Treffer ist ein Fehler des Werkzeugs selbst, nicht erst des Bestandstests.
+pruefe('verwaist: Liste ohne Treffer (zwei Fälle: 0 und fehlende Liste) wird genannt, sortiert', JSON.stringify(verwaisteGrenzen({ 'a.json': 0, 'b.json': 2 }, { 'z.json': 4, 'a.json': 3, 'b.json': 2 })) === '["a.json","z.json"]')
+pruefe('verwaist: Listen mit Treffern (zwei Fälle) und leere Grenzdatei (zwei Fälle): nichts', verwaisteGrenzen({ 'a.json': 1, 'b.json': 5 }, { 'a.json': 1, 'b.json': 9 }).length === 0 && verwaisteGrenzen({ 'a.json': 0, 'b.json': 3 }, {}).length === 0 && verwaisteGrenzen({}, {}).length === 0)
+pruefe('verwaist: Meldung nennt Listenname und Hinweis auf --festschreiben', verwaisteMeldung('a.json').includes('a.json') && verwaisteMeldung('a.json').includes('Eintrag aus der Grenzdatei entfernen (`--festschreiben`)') && verwaisteMeldung('b.json').startsWith('b.json'))
+pruefe('festschreiben entfernt verwaiste Einträge (zwei Listen), erhöht nie', JSON.stringify(gesenkteGrenze({ 'a.json': 0, 'b.json': 2 }, { 'a.json': 3, 'z.json': 1, 'b.json': 2 })) === '{"b.json":2}')
+/** Fährt `main` gegen eine Wurzel und fängt die Ausgabe: `{ code, aus, fehl }`. */
+function lauf(wurzel, argv = []) {
+  const [alt, altFehl, aus, fehl] = [console.log, console.error, [], []]
+  console.log = (z) => aus.push(String(z))
+  console.error = (z) => fehl.push(String(z))
+  try {
+    return { code: main(argv, wurzel), aus, fehl }
+  } finally {
+    console.log = alt
+    console.error = altFehl
+  }
+}
+
 // Prozess-nah: Wegwerf-Repo mit echtem git. Auf main passt der Name; der PR ändert die zeile des Ankers, der Name bleibt stehen.
 const wurzelOrdner = mkdtempSync(join(tmpdir(), 'namen-zeile-'))
 const gitT = (args, cwd) => git(['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], cwd)
@@ -94,6 +112,18 @@ try {
   pruefe('Wegwerf-Repo: PR hebt die Grenze selbst an = weiter rot (Basis ist main)', namenBestand(klon, {}).rot.length === 2)
   schreibe(klon, {}, [3, 1])
   pruefe('Wegwerf-Repo: Namen und zeile stimmen wieder = grün', namenBestand(klon, {}).rot.length === 0)
+  const gruen = lauf(klon)
+  pruefe('Werkzeug grün: Exit 0, Zahlzeile als „Bestand (nur Info)“ gekennzeichnet (zwei Teile)', gruen.code === 0 && gruen.aus.length === 1 && gruen.aus[0].startsWith('Bestand (nur Info): '))
+  schreibe(klon, { 'l.json': 2, 'weg.json': 1 }, [3, 1])
+  const verwaist = lauf(klon)
+  pruefe('Werkzeug: zwei verwaiste Einträge = Exit 1, je Listenname und Hinweis auf --festschreiben', verwaist.code === 1 && verwaist.fehl.some((z) => z.includes('l.json:') && z.includes('(`--festschreiben`)')) && verwaist.fehl.some((z) => z.includes('weg.json:') && z.includes('(`--festschreiben`)')))
+  pruefe('Werkzeug: verwaiste Einträge, Zahlzeile trägt nicht „nur Info“ als Fund (Fehler stehen auf stderr)', verwaist.aus.every((z) => !z.includes('entfernen')))
+  schreibe(klon, { 'l.json': 2 }, [4, 2])
+  pruefe('Werkzeug: Liste mit Treffern in der Grenzdatei ist nicht verwaist (zwei Listen: l.json mit 2 Treffern)', !lauf(klon).fehl.some((z) => z.includes('--festschreiben')))
+  schreibe(klon, { 'l.json': 2, 'weg.json': 1 }, [4, 2])
+  lauf(klon, ['--festschreiben'])
+  pruefe('Werkzeug --festschreiben: entfernt den verwaisten Eintrag, behält l.json, erhöht nie', readFileSync(join(klon, GRENZE_PFAD), 'utf8').replace(/\s/g, '') === '{"l.json":2}')
+  schreibe(klon, {}, [3, 1])
 } finally {
   rmSync(wurzelOrdner, { recursive: true, force: true })
 }

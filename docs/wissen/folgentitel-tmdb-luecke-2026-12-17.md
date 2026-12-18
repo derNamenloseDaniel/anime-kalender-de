@@ -14,7 +14,7 @@ Messung des Cloud-Laufs vom 17.12.2026: `node tools/maengel.mjs` (269 offen, 7 A
 
 88 + 1 + 120 + 51 + 9 = 269.
 
-Die Sperre der 51 ist Absicht: `tmdbFolgentitel` (`pipeline/bau/folgentitel-tmdb.ts:134-157`) nimmt Titel nur bei gleichem Namen, genau einer Staffel mit unserer Folgenzahl und gleichem Beginnjahr (Zeile 141-144; nur bei einer einzigen Staffel darf das Jahr um eins abweichen).
+Die Sperre der 51 ist Absicht: `tmdbFolgentitel` (`pipeline/bau/folgentitel-tmdb.ts:134-154`) nimmt Titel nur bei gleichem Namen, genau einer Staffel mit unserer Folgenzahl und gleichem Beginnjahr (Zeilen 136-145; nur bei einer einzigen Staffel darf das Jahr um eins abweichen).
 - Bobobo-bo Bo-bobo (1050): bei TMDB 76 Folgen, aber Staffel 1 mit Datum 2005 gegen `jpYear` 2003, und TMDBs Folge 1 heißt anders als unser aniSearch-Titel.
 - Reporter Blues (10003873): bei TMDB 52 Folgen gegen unsere 26.
 

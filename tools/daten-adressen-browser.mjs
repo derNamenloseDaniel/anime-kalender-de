@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Laufzeitprobe der Datenadressen: lädt das gebaute `dist/` in Chromium (wie `install-zustaende-pruefen.mjs`: `page.route()` liefert aus `dist/`)
- * und prüft die echten Anfragen an `/data/*.json` beim Start, im vollen Pfad (`#/datenbank`) und im Wochen-Pfad (`#/woche`),
+ * und prüft die echten Anfragen an `/data/*.json` beim Start, im vollen Pfad (`#/datenbank?sort=titel`: ein Zusatz in der Adresse, also nicht die Kopfdatei der Datenbank, N-591) und im Wochen-Pfad (`#/woche`),
  * gegen `dist/data/meta.json` (Regeln: `tools/daten-adressen-bewerten.ts`). Fängt, was Text-Prüfungen nicht sehen:
  * ein Vorlade-Skript oder `loadJson()`, das die Tabelle umgeht.
  * Aufruf: node tools/daten-adressen-browser.mjs [--dist <ordner>]   (nach `npm run build`)
@@ -52,7 +52,7 @@ async function main() {
   const browser = await chromium.launch()
   const fehler = []
   const zeilen = []
-  for (const [name, hash, erwartetWoche] of [['voll', '#/datenbank', false], ['Woche', '#/woche', true]]) {
+  for (const [name, hash, erwartetWoche] of [['voll', '#/datenbank?sort=titel', false], ['Woche', '#/woche', true]]) {
     const r = await start(browser, hash, zeit)
     zeilen.push(`${name}: ${r.anfragen.length} Datenabrufe, ${r.vorgeladen.length} vorgeladen`)
     if (!erwartetWoche && r.wochenpfad) fehler.push(`${name}: Wochen-Pfad statt der vollen Dateien`)

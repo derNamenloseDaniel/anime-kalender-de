@@ -1,6 +1,7 @@
 import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
 import { useMemo } from 'react'
 import type { Title } from '@shared/types.ts'
+import type { KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { zaehleHerkunft } from '../lib/herkunft.ts'
 import { HerkunftZaehlungContext } from '../lib/herkunft-zaehlung.ts'
 import type { Dataset } from '../lib/data.ts'
@@ -33,6 +34,8 @@ export interface DatenbankBereichProps {
   ohneSynchro: boolean
   onOhneSynchroChange: (next: boolean) => void
   laedt: boolean
+  /** Die Liste steht erst aus der Kopfdatei: die Zahlen der ganzen Liste; Herkunftszahlen und Zähler am Filter fehlen, bis alle Titel da sind. */
+  teil?: KopfZahlen
   favorites: Set<number>
   hidden: Set<number>
   onToggleFavorite: (id: number) => void
@@ -55,8 +58,10 @@ export function DatenbankBereich(p: DatenbankBereichProps) {
   const { t } = useLang()
   const { data, route } = p
   const mobil = useMobil()
-  const herkunftZaehlung = useMemo(() => zaehleHerkunft(p.quelle), [p.quelle])
-  const kern = useMemo(() => ({ titel: p.quelle, releasesByTitle: data.releasesByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [p.quelle, data.releasesByTitle, p.grouped, route.sort, route.filters.search])
+  /* Mit der Kopfdatei allein wären die Zahlen falsch (60 statt rund 3.500 Titel): ohne Zählung zeigt das Filterfenster keine. */
+  const teilweise = p.teil !== undefined
+  const herkunftZaehlung = useMemo(() => (teilweise ? undefined : zaehleHerkunft(p.quelle)), [p.quelle, teilweise])
+  const kern = useMemo(() => (teilweise ? undefined : { titel: p.quelle, releasesByTitle: data.releasesByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [teilweise, p.quelle, data.releasesByTitle, p.grouped, route.sort, route.filters.search])
   const ansicht = (
     <>
       {p.geladen ? (
@@ -69,6 +74,7 @@ export function DatenbankBereich(p: DatenbankBereichProps) {
             ohneSynchro={p.ohneSynchro}
             onOhneSynchroChange={p.onOhneSynchroChange}
             ohneSynchroLaedt={p.laedt}
+            teil={p.teil}
             favorites={p.favorites}
             hidden={p.hidden}
             onToggleFavorite={p.onToggleFavorite}

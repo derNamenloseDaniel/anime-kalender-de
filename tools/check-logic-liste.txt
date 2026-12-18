@@ -1154,6 +1154,7 @@ pipeline/check-katalog-pruefliste-bau.ts
 pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
+pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-start.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts

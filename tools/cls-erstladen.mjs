@@ -59,15 +59,17 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN }) {
  * `verhalten`: abweisen (Fehler), haengen (nie), verzoegern (`ms` später).
  */
 export const LADEFAELLE = [
-  { name: 'Datenbank lädt', route: '#/datenbank', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 0 },
+  { name: 'Datenbank lädt', route: '#/datenbank?sort=titel', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 0 },
   { name: 'News lädt', route: '#/news', datei: /news\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 1 },
   { name: 'Saison lädt', route: '#/saison', datei: /saison\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 1 },
   { name: 'Datenbank-Paket lädt', route: '#/datenbank', datei: /DatenbankBereich-.*\.js/, verhalten: 'verzoegern', ms: 2500, warteMs: 1200, erwartet: 'ladend', hinweis: 1 },
   { name: 'Seiten-Paket lädt', route: '#/quellen', datei: /SeitenAnsicht-.*\.js/, verhalten: 'verzoegern', ms: 2500, warteMs: 1200, erwartet: 'ladend', hinweis: 1 },
   { name: 'News abgewiesen', route: '#/news', datei: /news\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
   { name: 'Saison abgewiesen', route: '#/saison', datei: /saison\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
-  { name: 'Datenbank hängt', route: '#/datenbank', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
+  { name: 'Datenbank hängt', route: '#/datenbank?sort=titel', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Datenbank-Vollbestand hängt', route: '#/datenbank', datei: /titles\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
+  /* Die Vorgabe startet aus der Kopfdatei (N-591); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Liste steht und der Fuß ist da. */
+  { name: 'Datenbank-Kopf hängt', route: '#/datenbank', datei: /datenbank-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'News hängt', route: '#/news', datei: /news\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Saison hängt', route: '#/saison', datei: /saison\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
 ]

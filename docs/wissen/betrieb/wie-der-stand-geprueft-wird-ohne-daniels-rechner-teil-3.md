@@ -8,7 +8,7 @@ gepostet von Hand über `tools/discord-news.sh` (Kanal-ID 1559515427330068592, a
 ### Der stündliche Lauf läuft fünfmal am Tag, nicht vierundzwanzigmal
 
 Gemessen am 03.09.2026 über die letzten zwanzig Läufe von „Stündlich —
-Sendezeiten" (`refresh-hourly.yml`, `cron: '23 * * * *'`):
+Sendezeiten" (`refresh-hourly.yml`, `cron: '23 * * * *'`, heute ohne `cron`, siehe Stunden-Wecker):
 
     Abstand zwischen zwei Läufen:  min 2,5 h  ·  median 4,7 h  ·  max 8,3 h
     Läufe je Tag:                  5,2 statt 24

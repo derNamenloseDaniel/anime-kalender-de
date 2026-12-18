@@ -8,6 +8,8 @@ import { schreibeReleasesJson } from '../lib/release-ohne-notiz.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
 import { cartoonsAusReleases } from './cartoon-kern.ts'
 import { auslieferungsInvarianten } from './auslieferung-pruefen.ts'
+import { autoTerminOhneAdresseFehler } from './termin-adresse-waechter.ts'
+import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
 import { deutschNurAusSpracheTermin, releasesAusNurOriginalton } from '../lib/pruefung.ts'
 import { handJaSchluessel, ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { autoReleaseWidersprueche } from '../lib/auto-release-pruefung.ts'
@@ -53,7 +55,7 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
     `watchLinks` mit eigener Plattform und bleiben unberührt.
   */
   bruecheBeiWiderspruchAb(pruefeInvarianten(releases, events, titles))
-  bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases)], warnungen: [] })
+  bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases), ...autoTerminOhneAdresseFehler(releases, titles, ladeRtlKatalog())], warnungen: [] })
   bruecheBeiWiderspruchAb({ fehler: deutschNurAusSpracheTermin(releases, titles, handJaSchluessel(ladeHandbelege())), warnungen: [] })
   schreibeReleasesJson(releases, `${OUT}/releases.json`, writeJson)
   writeJson(`${OUT}/events.json`, events)

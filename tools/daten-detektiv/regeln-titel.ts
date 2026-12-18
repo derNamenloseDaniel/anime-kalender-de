@@ -33,7 +33,7 @@ export function coverFehltTrotzQuelle(b: Bestand): Regel {
 /** DD-07: Dasselbe Werk zweimal — gleiche MAL-/aniSearch-Kennung oder gleicher Name und Jahr; oder gleichzeitig im Bestand und hinter dem Toggle. Die Regel selbst steht in `lib/doppelte-werke.ts` (die harte Bestandsprüfung liest dieselbe). */
 export function dubletten(b: Bestand): Regel {
   const { geprueft, treffer } = doppelteWerke(b.titles, b.ohneSynchro)
-  return regel('DD-07', 'Doppelte Werke', 'Zwei Karten für ein Werk, Termine auf der falschen', geprueft, treffer)
+  return regel('DD-07', 'Doppelte Werke', 'Zwei Karten für ein Werk, Termine auf der falschen', geprueft, treffer.map(({ schluessel, text }) => ({ schluessel, text })))
 }
 
 /** DD-08: Titel im Hauptbestand ohne jeden Weg und ohne Termin — obwohl JustWatch einen deutschen Ton nennt. */

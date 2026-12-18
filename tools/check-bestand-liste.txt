@@ -140,3 +140,4 @@ pipeline/check-jw-ton-ohne-weg-bestand.ts
 pipeline/check-termin-ohne-weg-bestand.ts
 pipeline/check-ankuendigung-frische-bestand.ts
 pipeline/check-disc-ohne-produktseite-bestand.ts
+pipeline/check-doppelte-werke-bestand.ts

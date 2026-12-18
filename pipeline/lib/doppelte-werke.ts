@@ -4,6 +4,8 @@ import type { Title } from '../../shared/types.ts'
 export interface DoppelFund {
   schluessel: string
   text: string
+  /** Der Titel, den die Quarantäne-Marke trifft: bei einer Gruppe der mit der höchsten Kennung (der jüngere), bei „beides“ der Titel hinter dem Toggle. */
+  marke: number
 }
 
 export interface DoppelMessung {
@@ -25,7 +27,7 @@ function doppelNach(titles: readonly Title[], schluessel: (t: Title) => string |
   }
   /* Staffeln einer Reihe sind kein Doppel: AniList verbindet sie per PREQUEL/SEQUEL, der Bau macht daraus dieselbe `franchiseId` (`pipeline/bau/03-1-reihen-bilden.ts`, Kanten `FRANCHISE_RELATIONS` in `shared/mappings.ts`); aniSearch teilt die Kennung nur (Gantz 384/395, `data/anisearch-ids-hand.yaml`). Ein Doppel braucht zwei verschiedene Reihen. */
   const reihen = (g: Title[]): number => new Set(g.map((t) => t.franchiseId ?? -t.id)).size
-  return [...gruppen].filter(([, g]) => reihen(g) > 1).map(([k, g]) => ({ schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${name(t)} [${t.id}]`).join(' / ')}` }))
+  return [...gruppen].filter(([, g]) => reihen(g) > 1).map(([k, g]) => ({ marke: Math.max(...g.map((t) => t.id)), schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${name(t)} [${t.id}]`).join(' / ')}` }))
 }
 
 /**
@@ -45,9 +47,9 @@ export function doppelteWerke(titles: readonly Title[], ohneSynchro: readonly Ti
   const mal = new Map(titles.filter((t) => t.malId).map((t) => [t.malId!, t]))
   for (const o of ohneSynchro) {
     const im = o.malId ? mal.get(o.malId) : undefined
-    if (ids.has(o.id)) treffer.push({ schluessel: `beides:${o.id}`, text: `${name(o)} steht im Bestand und hinter dem Toggle` })
+    if (ids.has(o.id)) treffer.push({ marke: o.id, schluessel: `beides:${o.id}`, text: `${name(o)} steht im Bestand und hinter dem Toggle` })
     else if (im && im.episodes === o.episodes && im.jpYear === o.jpYear)
-      treffer.push({ schluessel: `MAL-beides:${o.malId}`, text: `MAL ${o.malId}: ${name(o)} [${o.id}] hinter dem Toggle, ${name(im)} [${im.id}] im Bestand` })
+      treffer.push({ marke: o.id, schluessel: `MAL-beides:${o.malId}`, text: `MAL ${o.malId}: ${name(o)} [${o.id}] hinter dem Toggle, ${name(im)} [${im.id}] im Bestand` })
   }
   return { geprueft: titles.length + ohneSynchro.length, treffer }
 }

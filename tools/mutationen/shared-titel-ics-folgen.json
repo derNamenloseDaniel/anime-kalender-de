@@ -522,7 +522,7 @@
     ]
   },
   {
-    "name": "shared/titles.ts:600 Wort „Season“ nicht mehr erkannt",
+    "name": "shared/titles.ts:602 Wort „Season“ nicht mehr erkannt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
@@ -536,7 +536,7 @@
     ]
   },
   {
-    "name": "shared/titles.ts:600 schließende Klammer nicht mehr erlaubt",
+    "name": "shared/titles.ts:602 schließende Klammer nicht mehr erlaubt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "name": "shared/titles.ts:600 öffnende Klammer nicht mehr erlaubt",
+    "name": "shared/titles.ts:602 öffnende Klammer nicht mehr erlaubt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
@@ -564,7 +564,7 @@
     ]
   },
   {
-    "name": "shared/titles.ts:600 Strich nicht mehr erlaubt",
+    "name": "shared/titles.ts:602 Strich nicht mehr erlaubt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
@@ -578,7 +578,7 @@
     ]
   },
   {
-    "name": "shared/titles.ts:600 Ende nicht mehr verankert („Season 10“)",
+    "name": "shared/titles.ts:602 Ende nicht mehr verankert („Season 10“)",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",
@@ -592,7 +592,7 @@
     ]
   },
   {
-    "name": "shared/titles.ts:600 Staffel 1 → Staffel 2 entfernt",
+    "name": "shared/titles.ts:602 Staffel 1 → Staffel 2 entfernt",
     "aenderungen": [
       {
         "datei": "shared/titles.ts",

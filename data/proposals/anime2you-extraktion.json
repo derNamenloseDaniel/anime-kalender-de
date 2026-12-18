@@ -3940,6 +3940,10 @@
     "1087271": {
       "am": "2026-12-18",
       "vorschlaege": 1
+    },
+    "1087320": {
+      "am": "2026-12-18",
+      "vorschlaege": 3
     }
   },
   "vorschlaege": [
@@ -29132,6 +29136,48 @@
       "artikelId": "1087072",
       "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
       "quelle": "https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin",
+      "zitat": "Auf dem offiziellen X-Account von »Die Tagebücher der Apothekerin« (The Apothecary Diaries) wurde heute verkündet, dass der zweite Part der dritten Staffel am 2. April 2027 startet.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": "2027-04-02",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1087320",
+      "artikel": "Starttermin des zweiten Teils der dritten »Apothekerin«-Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1087320/apothekerin-staffel-3-teil-2-starttermin/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
+      "zitat": "Noch vor Beginn des zweiten Cours kommt der erste Original-Film mit dem Titel »Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame« am 30. März 2027 auf Deutsch und Japanisch in die hiesigen Lichtspielhäuser.",
+      "art": "kino",
+      "sprache": "deutsch+omu",
+      "plattform": "kino",
+      "datum": "2027-03-30",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1087320",
+      "artikel": "Starttermin des zweiten Teils der dritten »Apothekerin«-Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1087320/apothekerin-staffel-3-teil-2-starttermin/",
       "veroeffentlicht": "2026-12-18",
       "gelesenAm": "2026-12-18"
     }

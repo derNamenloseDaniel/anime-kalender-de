@@ -7,7 +7,7 @@
 import { pathToFileURL } from 'node:url'
 import { katalogTreffer, katalogZeile, type KatalogTreffer } from './lib/katalog-ohne-weg.ts'
 import { melde } from './lib/quarantaene.ts'
-import { eindeutigZeile, ladeKatalogEingabe } from './bau/13-14-katalog-pruefliste.ts'
+import { eindeutigZeile, ladeKatalogEingabe } from './bau/13-15-katalog-pruefliste.ts'
 
 export const PRUEFUNG = 'katalog-ohne-weg'
 

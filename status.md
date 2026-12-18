@@ -59,7 +59,6 @@ Ziel (Daniel, 08.10.2026): Daten aktuell halten und Neuigkeiten einarbeiten, ohn
 
 
 ### In Arbeit
-- [x] Bestandsbau rot 18.12. (#7221, 1 SP): Lauf 50226392646 rot an `geplantNichtDeutschHeute` (213752 MARRIAGETOXIN S2, Crunchyroll `dub:true` gegen aniSearch „Geplant“). Ursache: `setzeDubAusTermin` (`09-1-belege.ts`) gab den Simulcast-Slot von Staffel 1 an jeden Titel derselben Serienkennung weiter; behoben im PR, lokaler Bau grün, genau ein Titel ändert sich. Zu prüfen: erster grüner Bestandsbau nach dem Merge; die Wache zählt die Wegnahme als „1 Synchro-Beleg weniger“, das ist gewollt.
 - [ ] Wache 18.12. (#7272, 1 SP): Vorrat `super-wings-laufnummer`: „Jett, der Surfer“ kommt in `releases.json` nicht mit Nr. 116 an (Wikipedia-Daten haben 144 `nr`). Einzelheiten im Issue.
 - [ ] Wache 16.12. (#6989, 1 SP): Eyeshield 21 (15) trägt für „Der Götterbote“/„Halbzeit für die Bats“ Position 1/2 statt Folge 85/88, `adnFolgenListe` nicht gemessen. Einzelheiten im Issue.
 - [ ] Wache 15.12. (#6901, 1 SP): Joyn-Wege bei neun Titeln (u. a. 21459, 105333, 184492) fehlen seit Tiefendurchlauf 8e7f35ca; nächsten Durchlauf abwarten. Einzelheiten im Issue.

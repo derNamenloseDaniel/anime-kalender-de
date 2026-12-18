@@ -64,7 +64,7 @@ type SammleBelegeEingabe = {
  */
 function slotVorDemStart(title: Title, url: string, imKalender: Map<string, CrunchyrollEntry>): boolean {
   const id = crunchyrollSeriesId(url)
-  return startetNachDerMessung(title, id ? imKalender.get(id)?.dates.at(-1) : undefined)
+  return startetNachDerMessung(title, id ? imKalender.get(id)?.dates?.at(-1) : undefined)
 }
 
 /** Ein Stream-Link sagt nichts über die Sprache — belegt ist nur, was nachgewiesen wurde. */

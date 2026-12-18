@@ -55,13 +55,16 @@ export function schreibeNamen(listeText, funde) {
   return ergebnis + listeText.slice(ende)
 }
 
+/** Suchtexte zu einem Namen für `git grep -F`: der Name selbst und sein Rohtext mit JSON-Escapes (so steht er in einer anderen Liste); nie mit Zeilenumbruch (er trennt die Muster). */
+export const suchmuster = (name) => [...new Set([name, JSON.stringify(name).slice(1, -1)])].filter((p) => !p.includes('\n'))
+
 /** Dateien (Pfad ab Wurzel) je Name, in denen ein Name aus `namen` wörtlich steht (auch als Rohtext mit Escapes): ein `git grep -F` für alle Namen. Leere Karte ohne Treffer. */
 export function fundorteJeName(wurzel, namen) {
-  const muster = new Map(namen.map((n) => [n, [...new Set([n, JSON.stringify(n).slice(1, -1)])].filter((p) => !p.includes('\n'))]))
+  const muster = new Map(namen.map((n) => [n, suchmuster(n)]))
   const alle = [...new Set([...muster.values()].flat())]
   const orte = new Map(namen.map((n) => [n, new Set()]))
   if (alle.length === 0) return orte
-  const r = spawnMitLimit('git', ['grep', '-I', '-F', '-f', '-'], { cwd: wurzel, input: alle.join('\n') + '\n', encoding: 'utf8', maxBuffer: 1 << 28 }, { limitMs: 120_000 })
+  const r = spawnMitLimit('git', ['grep', '-I', '-F', '-f', '-'], { cwd: wurzel, input: alle.join('\n') + '\n', maxBuffer: Infinity })
   if (r.status !== 0 && r.status !== 1) throw new Error(`FEHLER: git grep fehlgeschlagen (${r.status}): ${String(r.stderr).trim()}`)
   for (const zeile of String(r.stdout).split('\n')) {
     const i = zeile.indexOf(':')
@@ -81,9 +84,9 @@ export function listenPfade(wurzel, args) {
 
 /**
  * Korrigiert die Namen der Listen `pfade` (Pfade ab Wurzel) und schreibt sie. Namen, die außerhalb ihrer Liste vorkommen, bleiben und kommen mit den Fundorten zurück.
- * Rückgabe je Liste: `{ liste, geaendert, uebersprungen: [{ name, neu, orte }] }`.
+ * Rückgabe je Liste: `{ liste, geaendert, uebersprungen: [{ name, neu, orte }] }`. `schreibe(pfad, text)` ist einspeisbar (Standard: Datei schreiben) und wird nur für Listen mit Änderung gerufen.
  */
-export function korrigiereListen(wurzel, pfade) {
+export function korrigiereListen(wurzel, pfade, schreibe = (pfad, text) => writeFileSync(join(wurzel, pfad), text)) {
   const texte = pfade.map((p) => readFileSync(join(wurzel, p), 'utf8'))
   const funde = texte.map((t) => korrigierbareNamen(t))
   const orte = fundorteJeName(wurzel, [...new Set(funde.flat().map((f) => f.name))])
@@ -95,7 +98,7 @@ export function korrigiereListen(wurzel, pfade) {
       if (fremd.length === 0) frei.push(f)
       else uebersprungen.push({ name: f.name, neu: f.neu, orte: fremd })
     }
-    if (frei.length > 0) writeFileSync(join(wurzel, pfad), schreibeNamen(texte[i], frei))
+    if (frei.length > 0) schreibe(pfad, schreibeNamen(texte[i], frei))
     return { liste: basename(pfad), geaendert: frei.length, uebersprungen }
   })
 }

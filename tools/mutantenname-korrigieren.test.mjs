@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { git } from './ratsche-basis.mjs'
 import { abweichendeNamen, main } from './mutantenname-zeile.mjs'
-import { korrigierbareNamen, korrigiereListen, schreibeNamen } from './mutantenname-korrigieren.mjs'
+import { fundorteJeName, korrigierbareNamen, korrigiereListen, schreibeNamen, suchmuster } from './mutantenname-korrigieren.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -95,9 +95,12 @@ try {
   pruefe('c.json: ein falscher Name, korrigiert; der richtige unberührt', lies(w, 'c.json') === liste(flach('s.mjs:4 e', 'tools/s.mjs', 4), flach('s.mjs:1 gut', 'tools/s.mjs', 1)))
   // Der alte Name steht in einer zweiten Liste: übersprungen, auch dort nicht geändert.
   gitT(['checkout', '-q', '--', '.'], w)
-  aufnehmen(w, { 'tools/mutationen/d.json': liste(flach('s.mjs:1 e', 'tools/s.mjs', 3), flach('q.mjs:25 a', 'tools/q.mjs', 1)) })
+  aufnehmen(w, { 'tools/mutationen/d.json': liste(flach('s.mjs:1 e', 'tools/s.mjs', 3), flach('q.mjs:25 a', 'tools/q.mjs', 1)), 'docs2.md': 'Auch hier: q.mjs:26 b\n' })
   const r2 = korrigiereListen(w, ['tools/mutationen/c.json'])
-  pruefe('alter Name steht in einer anderen Liste (d.json): übersprungen, c.json unverändert', r2[0].geaendert === 0 && r2[0].uebersprungen.length === 1 && r2[0].uebersprungen[0].orte.join() === 'tools/mutationen/d.json' && lies(w, 'c.json') === c)
+  pruefe('alter Name steht in einer anderen Liste (d.json): übersprungen mit neuem Namen, c.json unverändert', r2[0].geaendert === 0 && r2[0].uebersprungen.length === 1 && r2[0].uebersprungen[0].orte.join() === 'tools/mutationen/d.json' && r2[0].uebersprungen[0].neu === 's.mjs:4 e' && lies(w, 'c.json') === c)
+  const geschrieben = []
+  korrigiereListen(w, ['tools/mutationen/b.json', 'tools/mutationen/c.json'], (pfad) => geschrieben.push(pfad))
+  pruefe('Schreiber wird nur für Listen mit Änderung gerufen (b.json ja, c.json nein)', geschrieben.join() === 'tools/mutationen/b.json' && lies(w, 'b.json') === b)
   // Hauptlauf: ohne Argument alle Listen, mit Argument nur diese; Exit 0; Grenzdatei unberührt, Hinweis auf --festschreiben.
   const grenzeVorher = readFileSync(join(w, 'tools', 'mutantenname-zeile-grenze.json'), 'utf8')
   const nur = lauf(w, ['--korrigieren', 'b.json'])
@@ -105,7 +108,7 @@ try {
   pruefe('Ausgabe nennt je Liste geändert/übersprungen und --festschreiben', nur.aus.some((z) => z.includes('b.json') && z.includes('2 geändert')) && nur.aus.some((z) => z.includes('--festschreiben')))
   pruefe('Zusammenfassung nach --korrigieren b.json: 2 Namen in 1 Liste, 0 übersprungen', nur.aus.some((z) => z.startsWith('Korrigiert: 2 Namen in 1 Listen, übersprungen 0.')) && nur.aus.includes('b.json: 2 geändert, 0 übersprungen'))
   const alle = lauf(w, ['--korrigieren'])
-  pruefe('Ausgabe je Liste: Zahlen und Fundorte der übersprungenen Namen (a.json, d.json), Summe', alle.aus.includes('a.json: 0 geändert, 2 übersprungen') && alle.aus.includes('d.json: 0 geändert, 2 übersprungen') && alle.aus.some((z) => z.includes('„q.mjs:26 b“') && z.includes('docs.md')) && alle.aus.some((z) => z.startsWith('Korrigiert: 0 Namen in 0 Listen, übersprungen 5.')))
+  pruefe('Ausgabe je Liste: Zahlen und Fundorte der übersprungenen Namen (a.json, d.json), Summe', alle.aus.includes('a.json: 0 geändert, 2 übersprungen') && alle.aus.includes('d.json: 0 geändert, 2 übersprungen') && alle.aus.some((z) => z.includes('„q.mjs:26 b“') && z.includes('steht auch in: docs.md, docs2.md')) && alle.aus.some((z) => z.startsWith('Korrigiert: 0 Namen in 0 Listen, übersprungen 5.')))
   pruefe('--korrigieren ohne Liste: alle Listen (je eine Zeile), Exit 0; Grenzdatei nicht selbst gesenkt', alle.code === 0 && ['a.json', 'b.json', 'c.json', 'd.json'].every((l) => alle.aus.some((z) => z.startsWith(l))) && readFileSync(join(w, 'tools', 'mutantenname-zeile-grenze.json'), 'utf8') === grenzeVorher)
   const vorZweitem = lies(w, 'b.json')
   pruefe('zweiter Lauf: nichts mehr zu ändern (idempotent), Exit 0', lauf(w, ['--korrigieren', 'b.json']).code === 0 && lies(w, 'b.json') === vorZweitem)
@@ -117,12 +120,29 @@ try {
   mkdirSync(w2)
   git(['init', '-q', '-b', 'main'], w2)
   const zitat = (n, zeile) => flach(`q.mjs:${n} hat \\"Zitat ${n}\\"`, 'tools/q.mjs', zeile)
-  aufnehmen(w2, { 'tools/mutationen/g.json': liste(zitat(25, 25), zitat(26, 26)), 'tools/mutationen/e.json': liste(zitat(25, 31), zitat(26, 40)) })
+  const gross = `${`${'x'.repeat(240)} q.mjs:77 gross\n`.repeat(5000)}`
+  aufnehmen(w2, { 'tools/mutationen/g.json': liste(zitat(25, 25)), 'docs.md': 'Doku: q.mjs:26 hat \\"Zitat 26\\" im Text.\n', 'tools/mutationen/e.json': liste(zitat(25, 31), zitat(26, 40)), 'q.mjs': '25 a und q.mjs:99 zz\n', 'gross.md': gross })
   const rz = korrigiereListen(w2, ['tools/mutationen/e.json'])
-  pruefe('Namen mit Anführungszeichen stehen escaped in g.json (zwei Namen): beide übersprungen, e.json unverändert', rz[0].geaendert === 0 && rz[0].uebersprungen.length === 2 && rz[0].uebersprungen.every((u) => u.orte.join() === 'tools/mutationen/g.json') && lies(w2, 'e.json') === liste(zitat(25, 31), zitat(26, 40)))
+  pruefe('Namen mit Anführungszeichen stehen escaped in g.json und docs.md (zwei Namen): beide übersprungen, e.json unverändert', rz[0].geaendert === 0 && rz[0].uebersprungen.map((u) => u.orte.join()).join('|') === 'tools/mutationen/g.json|docs.md' && lies(w2, 'e.json') === liste(zitat(25, 31), zitat(26, 40)))
+  const orteStrich = fundorteJeName(w2, ['q.mjs:25 a', 'q.mjs:99 zz'])
+  pruefe('Pfad und Inhalt werden nicht zusammengelesen (Datei q.mjs, Zeile „25 a …“): „q.mjs:25 a“ nirgends, „q.mjs:99 zz“ in q.mjs', orteStrich.get('q.mjs:25 a').size === 0 && [...orteStrich.get('q.mjs:99 zz')].join() === 'q.mjs')
+  pruefe('über 1 MB Treffer-Ausgabe von git grep (5000 Zeilen in gross.md): kein Abbruch, Fundort gross.md', [...fundorteJeName(w2, ['q.mjs:77 gross']).get('q.mjs:77 gross')].join() === 'gross.md')
+  pruefe('Suchmuster: Name und Rohtext (zwei Fälle), ohne Zeilenumbruch, ohne Doppelte', JSON.stringify(suchmuster('x"y')) === '["x\\"y","x\\\\\\"y"]' && JSON.stringify(suchmuster('a\nb')) === '["a\\\\nb"]' && JSON.stringify(suchmuster('x')) === '["x"]')
+  const leer = join(wurzelOrdner, 'leer')
+  mkdirSync(join(leer, 'tools', 'mutationen'), { recursive: true })
+  writeFileSync(join(leer, 'tools', 'mutationen', 'x.json'), liste(flach('q.mjs:1 a', 'tools/q.mjs', 4)))
+  let meldung = ''
+  try {
+    korrigiereListen(leer, ['tools/mutationen/x.json'])
+  } catch (e) {
+    meldung = e.message
+  }
+  pruefe('git grep scheitert (kein Repo): wirft mit Status und Fehlertext des Werkzeugs', /^FEHLER: git grep fehlgeschlagen \(128\): \S/.test(meldung) && lies(leer, 'x.json').includes('q.mjs:1 a'))
   writeFileSync(join(w2, 'tools', 'mutationen', 'neu.json'), liste(flach('q.mjs:1 neu a', 'tools/q.mjs', 4), flach('q.mjs:2 neu b', 'tools/q.mjs', 5)))
   const rn = korrigiereListen(w2, ['tools/mutationen/neu.json'])
   pruefe('Liste ohne Treffer im git (nicht aufgenommen, zwei Namen): beide korrigiert', rn[0].geaendert === 2 && lies(w2, 'neu.json') === liste(flach('q.mjs:4 neu a', 'tools/q.mjs', 4), flach('q.mjs:5 neu b', 'tools/q.mjs', 5)))
+  writeFileSync(join(w2, 'tools', 'mutationen', 'neu.json'), liste(flach('q.mjs:1 neu a', 'tools/q.mjs', 4), flach('q.mjs:5 neu b', 'tools/q.mjs', 5)))
+  pruefe('Zusammenfassung bei genau einem geänderten Namen: „1 Namen in 1 Listen“', lauf(w2, ['--korrigieren', 'neu.json']).aus.some((z) => z.startsWith('Korrigiert: 1 Namen in 1 Listen, übersprungen 0.')))
 } finally {
   rmSync(wurzelOrdner, { recursive: true, force: true })
 }

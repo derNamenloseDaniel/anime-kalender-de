@@ -173,5 +173,7 @@ assert.deepEqual(kachelAngabe({ date: T, time: '18:00' }, T, '17:42', '17:50'), 
 assert.deepEqual(kachelAngabe({ date: T, time: '18:00' }, T, '15:00', '18:00'), { in: 'in 3 Std' })
 assert.deepEqual(kachelAngabe({ date: T, time: '18:00' }, T, '14:59', '18:00'), {}, 'über drei Stunden hin sagt die Seite nichts')
 assert.deepEqual(kachelAngabe({ date: '2026-10-17', time: '18:00' }, T, '14:59', '18:00'), {}, 'anderer Tag')
+assert.deepEqual(kachelAngabe({ date: '2026-10-17', time: '17:00' }, T, '17:42', undefined), {}, 'anderer Tag, Uhrzeit schon „vorbei"')
+assert.deepEqual(kachelAngabe({ date: T }, T, '17:42', '18:00'), {}, 'ohne Uhrzeit')
 
 console.log('laeuft-jetzt.test: ok')

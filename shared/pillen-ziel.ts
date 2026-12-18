@@ -11,8 +11,7 @@ import { istLink } from './quelle.ts'
  * - kein Ziel: Die Pille zeigt „Link folgt“, bis die Titelseite gefunden ist.
  *
  * **Nie eine Suchadresse** (Daniel, 17.12.2026 20:10: „keine suchadresse fallback … dürfen wir auch nirgends benutzen“): Eine
- * Suche als Adresse zählt wie keine Adresse. Ausnahme bis zu Daniels Entscheidung: Disc-Kauflinks über die Amazon-Suche
- * (`amazonEanUrl`, 27.10.2026: die EAN-Suche zeigt genau ein Produkt), gezählt im Bau-Wächter `pillen-ziel-fehler.ts`.
+ * Suche als Adresse zählt wie keine Adresse, auch beim Disc-Kauflink (nur Amazon-Produktseiten, PR 7146); Bau-Wächter `pillen-ziel-fehler.ts`.
  */
 export type PillenZiel = { url: string; art: 'direkt' | 'quelle' }
 
@@ -47,17 +46,11 @@ export function istSuchadresse(url: string | undefined): boolean {
   }
 }
 
-/** Disc-Kauflink über die Amazon-Suche: die gezählte Ausnahme (siehe oben). */
-export function istDiscSuchausnahme(platform: PlatformId, url: string | undefined): boolean {
-  return platform === 'disc' && /^https:\/\/www\.amazon\.de\/s\?k=/.test(url ?? '')
-}
-
-const brauchbar = (platform: PlatformId, url: string | undefined): url is string =>
-  Boolean(url) && (!istSuchadresse(url) || istDiscSuchausnahme(platform, url))
+const brauchbar = (url: string | undefined): url is string => Boolean(url) && !istSuchadresse(url)
 
 /** Das Ziel einer Pille; `undefined`, solange keine Titelseite (bzw. bei TV/Kino keine Quelle) bekannt ist. */
 export function pillenZiel(e: PillenEingabe): PillenZiel | undefined {
-  const adresse = [e.buyUrl, e.url].find((u) => brauchbar(e.platform, u))
+  const adresse = [e.buyUrl, e.url].find(brauchbar)
   if (adresse) return { url: adresse, art: 'direkt' }
   if (e.platform !== 'tv' && e.platform !== 'kino') return undefined
   const kinoheld = e.platform === 'kino' ? e.sources?.find((q) => KINOHELD.test(q)) : undefined

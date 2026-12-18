@@ -167,7 +167,7 @@ Offen, mit Empfehlung (Daniel entscheidet nicht jetzt, der Bauer arbeitet mit de
 
 ## 5. Bauliste (Umbau und Verhaltensänderung getrennt)
 
-Jeder Schritt ist ein eigener PR. „Fertig erst mit Mutationstabelle aus `node tools/diff-mutanten.mjs` und Beleg ‚rot an der Basis‘ im PR“ (Lehre 211, `delegieren-und-parallelisieren/SKILL.md:57`) gilt für **jeden** Schritt, der einen Wächter baut. Bau-Vergleich: `tools/bau-vergleich.mjs` (Basis gegen Zweig).
+Jeder Schritt ist ein eigener PR. „Fertig erst mit Mutationstabelle aus `node tools/diff-mutanten.mjs` und Beleg ‚rot an der Basis‘ im PR“ (Lehre 211 im Skill `delegieren-und-parallelisieren`) gilt für **jeden** Schritt, der einen Wächter baut. Bau-Vergleich: `tools/bau-vergleich.mjs` (Basis gegen Zweig).
 
 | # | Art | Schritt | Fertig, wenn | Wächter und Mutationsbeleg |
 |---|---|---|---|---|

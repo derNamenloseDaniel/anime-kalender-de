@@ -1,0 +1,2 @@
+## Fälligkeit eines ausgebliebenen Termins: eine Tabelle (17.11.2026, PR 4116)
+Wann nachgesehen wird, steht in `shared/ausbleiben-plan.ts` (`STUFEN`, `faelligeArten`): Arten `sichtung`, `recherche`, `abgleich-anime2you` (bei jedem Lauf, ab 15 min, ohne Altersgrenze). Die Karenz „ausgeblieben ab 15 min“ ist ein Urteil, kein Takt: `AUSBLEIBEN_NACH_MS`. Die Tabelle ist halboffen `[von, bis)`; `rechercheFaellig` rief früher mit `>` und lag an genau 60 d und 14 d eine Millisekunde daneben. Offen: `naechsteRecherche` wählt den Takt noch nach `letzte + 20 h`.

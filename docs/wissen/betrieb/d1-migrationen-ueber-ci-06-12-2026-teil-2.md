@@ -1,0 +1,2 @@
+<!-- Fortsetzung von „D1-Migrationen über CI (06.12.2026)“ (Teil 2 von 2), Teil 1: d1-migrationen-ueber-ci-06-12-2026.md -->
+**Mutationsprobe (28 Mutanten, Basislauf grün):** alle getötet — Verbotsliste verkürzt (ALTER-Folgewort, CREATE ohne IF NOT EXISTS, AS SELECT, nur erster Befehl), Zerlegung (String, Kommentar, ungeschlossen), Abgleich entfernt (fremd, geändert, nur M), Listenformat still leer, Budget (Grenze aus, Lesen/Schreiben, `>=`, ohne Zahlen grün), Nachprüfung, Workflow (Dispatch, Pfadfilter, Abbruch, Schreibrecht, Bedingung, Tor, Budget, Befund, Deploy).

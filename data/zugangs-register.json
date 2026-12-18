@@ -74,7 +74,7 @@
       ],
       "gueltig": {
         "text": "Laufzeit des Tokens im Repo nicht belegt; das Kontingent des Abos begrenzt die Nutzung",
-        "beleg": "docs/wissen/betrieb.md „Claude-Läufe scheitern in einer Sekunde“; docs/archiv/status-archiv.md (setup-token)",
+        "beleg": "docs/wissen/betrieb/claude-laeufe-scheitern-in-einer-sekunde-wenn-daniels.md „Claude-Läufe scheitern in einer Sekunde“; docs/archiv/status-archiv.md (setup-token)",
         "gueltigBis": null
       },
       "erneuerung": {

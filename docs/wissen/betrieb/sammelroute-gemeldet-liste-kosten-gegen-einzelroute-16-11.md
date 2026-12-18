@@ -1,0 +1,3 @@
+## Sammelroute `?gemeldet-liste=`: Kosten gegen Einzelroute (16.11.2026, Issue 4058)
+
+Die Einzelroute `?gemeldet=` liest eine Zeile je Anfrage und hält die Antwort 30 Minuten im Edge-Cache; die Sammelroute liest bis zu `SAMMEL_MAX` (250, größte Liste der Erweiterung: 230 Titel) Zeilen je Anfrage, hält 120 s, und wechselnde Listen umgehen den Cache — sie zählt also gegen den Tagesdeckel der gelesenen Zeilen, bei einem Klick ohne Cache-Treffer bis 250 Zeilen statt (bei kaltem Cache) 230 Anfragen zu je einer. Der Test `tools/worker-gemeldet-sammel.test.ts` hält die Batchgröße (höchstens 50 Anweisungen, 5 + 5 Batches bei 250 Adressen) und das Lesen schreibfrei.

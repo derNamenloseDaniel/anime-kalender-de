@@ -216,7 +216,7 @@ export function weckplanLuecken(weckplanText, workflows, ausnahmen = OHNE_WECKPL
 /** Die Zahl „N Zugänge“ im Abschnitt „Register der Zugänge“ von betrieb.md muss die Registereinträge zählen (leer = stimmig). */
 export function zahlBefunde(betriebText, anzahl) {
   const abschnitt = betriebText.split(/^## /m).find((a) => a.startsWith('Register der Zugänge'))
-  if (abschnitt === undefined) return ['betrieb.md: Abschnitt „Register der Zugänge“ fehlt']
+  if (abschnitt === undefined) return ['betrieb/register-der-zugaenge-und-waechter-08-10-2026.md: Abschnitt „Register der Zugänge“ fehlt']
   const m = abschnitt.match(/(\d+) Zugänge/)
   if (!m) return ['betrieb.md, Register der Zugänge: keine Zahl „N Zugänge“ gefunden']
   if (Number(m[1]) !== anzahl) return [`betrieb.md nennt ${m[1]} Zugänge, das Register hat ${anzahl} Einträge`]

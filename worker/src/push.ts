@@ -71,7 +71,7 @@ export async function leererPush(env: PushEnv, endpoint: string): Promise<{ stat
 
 /**
  * So viele Pushes (Abrufe beim Push-Dienst) höchstens je stündlichem Aufruf (23.10.2026). Die Free-Stufe erlaubt 50 Unteraufrufe
- * je Aufruf, der stündliche Cron braucht ohne Push schon 35 (`docs/wissen/betrieb.md`, Abschnitt „Worker-Cron“); dazu kommen
+ * je Aufruf, der stündliche Cron braucht ohne Push schon 35 (`docs/wissen/betrieb/worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem.md`, Abschnitt „Worker-Cron“); dazu kommen
  * Abfrage der Abos, Kennungen und zwei Stapel. Die übrigen Abos mit Neuigkeiten behalten ihren Stand (`zuletzt`) und bekommen
  * ihren Push im nächsten Lauf, das am längsten wartende zuerst.
  */

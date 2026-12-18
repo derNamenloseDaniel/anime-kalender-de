@@ -1,5 +1,5 @@
 /**
- * **TBT-Drift-Wächter** (26.11.2026; Auftrag reste-funde-2411, Lücke aus `docs/wissen/betrieb.md`, „TBT auf den Runner normiert“):
+ * **TBT-Drift-Wächter** (26.11.2026; Auftrag reste-funde-2411, Lücke aus `docs/wissen/betrieb/tbt-auf-den-runner-normiert-21-11-2026-nachlauf-datenbank.md`, „TBT auf den Runner normiert“):
  * Eine feste Grenze fängt eine langsame Drift nicht (21.–24.11.: Datenbank und Titel +8 bis +10 % auf gleichem Runner, 2,5–3,5 % am Tag).
  * Verglichen wird der Median der letzten 7 Tage mit dem der 7 Tage davor, je Seite und Runner-Band (die Bänder von `lighthouse-urteil.mjs`).
  */

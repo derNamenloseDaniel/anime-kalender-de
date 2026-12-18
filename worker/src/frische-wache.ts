@@ -6,7 +6,7 @@ import { alarmSetzen } from './waechter-alarm.ts'
  * „Seite antwortet mit 200“ prüft schon der Monitor (`sites.ts`: Startseite und `events.json`, Mail bei Ausfall); ein zweiter Abruf der Startseite
  * sprengte das Unteraufruf-Budget des Stunden-Triggers (`tools/worker-digest-versand.test.ts`: 45 + 5 Puffer < 50).
  * Schwelle 6 h (360 min): der Bestandsbau läuft stündlich, sein ALARM greift bei 6 h Rot (`tools/bestand-rot-alarm.mjs`); die Lücken über
- * 180 min (11 in 30 Tagen, betrieb.md „Notbetrieb“) sind meist gesundes GitHub und keinen Alarm wert.
+ * 180 min (11 in 30 Tagen, betrieb/notbetrieb-der-oracle-vm-springt-bei-ausfall-von-github-von.md „Notbetrieb“) sind meist gesundes GitHub und keinen Alarm wert.
  */
 export const FRISCHE_MAX_MIN = 360
 /** Name des Alarms in der Ablage (`waechter-alarm.ts`). */

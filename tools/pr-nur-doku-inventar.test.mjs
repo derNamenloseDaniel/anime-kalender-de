@@ -105,5 +105,5 @@ assert.deepEqual(ohneFund, [], `Ausnahme ohne Fund im Quelltext ist überholt, b
 // Die Doku nennt jede Prüfung der Liste im Abschnitt dafür
 const abschnitt = leseAbschnitt(echt, 'betrieb', 'Prüfungen, die Doku lesen')
 assert.ok(abschnitt !== null, 'docs/wissen/betrieb hat den Abschnitt „Prüfungen, die Doku lesen“')
-for (const e of DOKU_PRUEFUNGEN) assert.ok(abschnitt.includes(`\`${e.pfad}\``), `betrieb.md, Abschnitt „Prüfungen, die Doku lesen“, nennt nicht: ${e.pfad}`)
+for (const e of DOKU_PRUEFUNGEN) assert.ok(abschnitt.includes(`\`${e.pfad}\``), `betrieb/pruefungen-die-doku-lesen-stand-11-12-2026.md, Abschnitt „Prüfungen, die Doku lesen“, nennt nicht: ${e.pfad}`)
 console.log(`pr-nur-doku-inventar: ${DOKU_PRUEFUNGEN.length} Prüfungen im Schnellweg, ${DOKU_AUSNAHMEN.length} Ausnahmen, ${echteAlle.size} Prüfungen der Kette ohne offenen Fund`)

@@ -1,7 +1,7 @@
 name: Zweige aufräumen
 
 # Wöchentlicher Räumer für alte Zweige (E158, Daniel 10.12.2026: „permanent lösen“). Regeln, Ausnahmen, Wiederherstellung und Kosten:
-# tools/zweige-aufraeumen.mjs und docs/wissen/betrieb.md, Abschnitt „Zweige aufräumen“. Kurz: gelöscht wird (a) ein Zweig, dessen geschlossener oder
+# tools/zweige-aufraeumen.mjs und docs/wissen/betrieb/zweige-aufraeumen-wochenlauf-und-loeschen-nach-der-abgabe.md, Abschnitt „Zweige aufräumen“. Kurz: gelöscht wird (a) ein Zweig, dessen geschlossener oder
 # gemergter PR genau diesen Kopf hat, seit ≥ 7 Tagen zu; (b) prtext/* mit letztem Commit vor mehr als 2 Tagen; (c) ein Zweig ohne PR mit letztem
 # Commit vor ≥ 30 Tagen. Nie main, zug, ein Zweig mit offenem PR, claude/auftrag-* (eigener Räumer) und archiv/*.
 #

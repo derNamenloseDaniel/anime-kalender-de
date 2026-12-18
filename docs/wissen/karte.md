@@ -2,8 +2,8 @@
 
 Stand 02.10.2026, aus Code, Datensatz und Live-Seite gelesen (Zahlen gemessen, nicht aus der Doku übernommen).
 **Wann lesen:** vor jeder Änderung, bei der unklar ist, *wo* sie hingehört. Die übrigen Dateien in `docs/wissen/` sind
-Chronik („warum so, nach welchem Vorfall"); diese Datei ist der Index dazu. Befunde: [befund-2026-10-02.md](befund-2026-10-02.md),
-Bewertung: [architektur-bewertung.md](architektur-bewertung.md).
+Chronik („warum so"); große sind aufgeteilt: Einstieg, Verzeichnis, dann nur der Teil
+(`docs/wissen/<datei>/`). [Befunde](befund-2026-10-02.md), [Bewertung](architektur-bewertung.md).
 
 ## 1. Was das Produkt ist (ein Absatz)
 

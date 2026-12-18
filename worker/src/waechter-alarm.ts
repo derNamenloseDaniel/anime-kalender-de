@@ -13,7 +13,7 @@ import { fehlerLog } from './werte.ts'
  * `export-speicher.ts` nutzt dieselbe Ablage schon für Zwischenstände. `GET /waechter-alarme` liefert die offenen Alarme;
  * `tools/laeufe-aufraeumen.mjs` macht daraus `ALARM Worker-Wächter …`-Zeilen im Überblick von Dirigent und Nacht-Orchester.
  *
- * **Budget:** R2 zählt als Unteraufruf (betrieb.md „Worker-Cron: 50 Unteraufrufe“), `tools/worker-digest-versand.test.ts` lässt dem Stunden-Trigger
+ * **Budget:** R2 zählt als Unteraufruf (betrieb/worker-cron-50-unteraufrufe-je-aufruf-digest-mit-eigenem.md „Worker-Cron: 50 Unteraufrufe“), `tools/worker-digest-versand.test.ts` lässt dem Stunden-Trigger
  * kaum Luft. Darum: (1) Wer sein `seit` kennt (Frische: Datenstand + Schwelle, Monitor: letzter grüner Stand, Schnellmessung: Zeile in D1), schreibt blind,
  * ein Aufruf je Alarm. (2) Ein grüner Durchlauf löscht (`alarmLoeschen`) nur dort, wo ein eigenes Budget gilt: Schnellmessung (eigener Aufruf) und
  * Konto-Wache im 5-Minuten-Cron. Die Stunden-Wächter lassen den Alarm ablaufen (`bis`, `FRIST_STUENDLICH_MIN`): jeder rote Durchlauf verlängert ihn, der Endpunkt

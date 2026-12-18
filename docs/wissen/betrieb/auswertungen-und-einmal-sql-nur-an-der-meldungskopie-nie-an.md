@@ -1,0 +1,3 @@
+## Auswertungen und Einmal-SQL nur an der Meldungskopie, nie an der echten D1 (14.10.2026)
+
+**Regel:** Eine Auswertung (Zählen, Gruppieren, Vergleichen) und jedes Einmal-SQL wird an einer SQLite-Kopie gerechnet. An die echte D1 geht danach nur, was ein Schlüssel-`INSERT`/`UPDATE` mit bekannten Schlüsseln ist (das Plan-Tor sperrt die anderen Wege). Anlass: Am 14.10.2026 kamen 11,7 von 12,5 Mio. gelesenen Zeilen von Einmal-SQL (Einspielen der Titelzeile, 9,13 Mio.) und zwei Auswertungen (je 1,3 Mio.); dasselbe Einspiel-SQL läuft an einer Datei in 324 ms (Analyse `daniel-zum-abarbeiten/berichte/2026-10/weg-vom-d1-kontingent.md`).

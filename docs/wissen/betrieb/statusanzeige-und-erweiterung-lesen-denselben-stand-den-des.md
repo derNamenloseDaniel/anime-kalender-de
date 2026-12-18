@@ -1,0 +1,22 @@
+## Statusanzeige und Erweiterung lesen denselben Stand — den des Workers
+
+Daniel am 14.09.2026, mit zwei Bildern: Die Statusanzeige zeigte „Amazon 6 · Suchadressen 6" und keine Netflix-Pille, die Erweiterung auf Prime „2 Prime-Titel zu prüfen" — aus derselben Prüfliste. „wieso passen pills nicht zum echten status? das sollte doch single source of truth sein."
+
+Drei Rechnungen, drei Fehler:
+
+| Stelle | rechnete | was fehlte |
+|---|---|---|
+| `extension-offene-amazon.mjs` | schrieb den Grund einer Wiedervorlage ins Feld `wiedervorlage` | **keine Stelle liest es** — `amazon.js` fragt `erneut`, `pruefstand.mjs` zählt `eintraege[].offen`, und das stand für Verdachtsfälle auf `false` |
+| `public/data/pruefstand.json` | aus den Listen des letzten vollen Laufs | ich hatte nach der Änderung nur zwei der sechs Generatoren laufen lassen |
+| `amazon.js` | Meldungen **aller Zeiten** plus zwei lokale Speicher (`amazonErledigt`, `amazonWiedervorlage`) | ein früher gemeldeter Titel blieb ausgeblendet, auch wenn die Liste ihn neu vorlegt |
+| `build.ts` (Suchadressen) | schrieb `data/suchadressen-offen.json` nur, wenn etwas offen war | beim Übergang auf „nichts offen" blieb die Datei mit sechs längst geklärten Titeln stehen — die Pille „Suchadressen 6" zählte Arbeit, die es nicht gab |
+
+Seitdem: Eine Wiedervorlage trägt `erneut` und ist offen; die Kette läuft nur ganz (`npm run data:extension-liste`); und `fertig()` in `amazon.js` fragt zuerst `?stand=1` — **dieselbe Antwort, die die Statusanzeige zeigt**. Lokal überbrückt nur noch `frischGemeldet` die Sekunden nach der eigenen Meldung. Der Netflix-Melder hatte dieselbe Lücke eine Stufe versteckter: Er holte den Stand seit dem 26.08.2026, las daraus aber nur `offen` für eine Nebenzeile — Zahl und Liste kamen weiter aus `erledigt`. Am selben Tag zeigte die Statusanzeige „Netflix 2", die Prüfliste „1 Titel" (FGO Babylonia als gemeldet, obwohl als Zuordnungsauftrag neu vorgelegt). Seit 4.20.4 fragt auch dort `fertig()` die offenen Adressen des Stands. **Und der Prüfstand führt alle Ziele, nicht 25** — sonst gälte Eintrag 26 in beiden Erweiterungen als erledigt.
+
+**Prüffrage für jede neue Zahl „offen" in einer Oberfläche:** *Rechnet sie selbst, oder liest sie `?stand=1`?* Rechnet sie selbst, läuft sie früher oder später auseinander — hier dreimal in drei Wochen.
+
+**Und am Tag danach ein viertes Mal, in derselben Datei.** Daniel am 15.09.2026: Statusanzeige „8 Titel · 3 Suchen", Erweiterung „8 Prime-Titel · 2 Suchen offen". Umgestellt hatte ich am 14.09. nur `fertig()` für Titelseiten; die Suchen zählt `istGemeldet()`, und die las weiter Meldungen aller Zeiten. Die neue Ausgaben-Suche „Bungo Stray Dogs" trägt wörtlich die Adresse einer Suche, die Wochen vorher gemeldet worden war. Seit 4.20.6 fragt `istGemeldet()` für jede Adresse der Prüfliste zuerst den Stand; die Stand-Probe in `amazon-startseite-pruefen.cjs` zählt jetzt Titel **und** Suchen (Gegenprobe ohne die Regel: „1 Prime-Titel offen"). **Wer eine Zahl auf eine Quelle umstellt, sucht vorher jede Stelle, die zur selben Anzeige beiträgt** — hier stand sie im selben Knopftext, eine Funktion weiter.
+
+**Fünfter Fall, eine Ebene tiefer: der Worker selbst.** Am 15.09.2026 zeigte Nukitashi „gemeldet ✓" ohne Melde-Knopf, obwohl der Stand den Titel als offen führte, und bei Touken Ranbu verschwand der Knopf. `?zaehlen=1` lieferte `gemeldeteSeiten` über **alle** Meldungen, während die Ziele in `?stand=1` nur Meldungen nach `erzeugtAm` des Prüfstands abziehen. Eine eingearbeitete Kanal-Meldung ohne Urteil sperrte ihre Seite damit dauerhaft. Seitdem zählt auch `gemeldeteSeiten` erst ab `erzeugtAm`. **Zwei Felder derselben Antwort mit zwei Zeitfenstern sind zwei Quellen**, auch wenn sie aus einer Tabelle kommen.
+
+**Sechster Fall, am selben Abend: die Sekunden vor der Antwort.** Solo Leveling zeigte „gemeldet ✓" neben dem Melde-Knopf (4.20.19, Bericht 20:13). Bevor `?stand=1` und `?zaehlen=1` geantwortet hatten, fiel `fertig()` auf eine lokale Meldung von 11:07 zurück und `seiteOffen()` auf „nicht offen"; „alles gemeldet" griff, merkte sich den Pfad, und nichts nahm die Marke zurück. Seit 4.20.20 verlangt der Zweig beide Antworten, und seine Marke hat einen eigenen Merker, der wieder fällt. **Ein Rückfall für „noch keine Antwort" darf nichts für erledigt erklären** — dieselbe Unterscheidung wie „keine Antwort" gegen „Antwort ohne Inhalt" in der Statusanzeige.

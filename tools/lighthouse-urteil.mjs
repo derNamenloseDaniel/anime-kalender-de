@@ -8,7 +8,7 @@ export const HOECHSTENS = ['lcp', 'cls', 'tbt', 'bytes']
 export const MINDESTENS = ['performance', 'accessibility', 'best-practices', 'seo']
 
 /**
- * TBT und Performance hängen am Runner (benchmarkIndex, Median der Läufe; Herleitung: docs/wissen/betrieb.md, „TBT auf den Runner normiert“).
+ * TBT und Performance hängen am Runner (benchmarkIndex, Median der Läufe; Herleitung: docs/wissen/betrieb/tbt-auf-den-runner-normiert-21-11-2026-nachlauf-datenbank.md, „TBT auf den Runner normiert“).
  * Die Grundgrenze (`tbt`) gilt für schnelle Runner (≥ 3250), `tbt-mittel` ab 2750, `tbt-langsam` darunter; fehlt eine Bandgrenze, gilt die Grundgrenze.
  */
 export const NORMIERT = ['tbt', 'performance']

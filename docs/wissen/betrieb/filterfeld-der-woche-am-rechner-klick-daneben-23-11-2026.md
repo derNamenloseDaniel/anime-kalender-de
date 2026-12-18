@@ -1,0 +1,3 @@
+## Filterfeld der Woche am Rechner: Klick daneben (23.11.2026)
+
+Das Feld (`KalenderFilter.tsx`) hatte keinen Schleier: Ein Klick daneben ließ es offen und öffnete die Karte dahinter. Jetzt liegt ein unsichtbarer Schleier (`z-20`, unter Feld und Kopf) darunter; der Klick schließt nur das Feld. Wächter: `tools/ansicht-filterfeld-klick.mjs` (in `check:ansichten`, Woche am Rechner; gegen den Stand davor rot, Mutation „Schleier ohne Schließen“ rot). Im Bühnen-Filterfenster am Handy waren 2 Ziele klein: das Suchfeld (40 px, echter Layoutfehler, jetzt `h-11`) und „mehr Filter“ (20 px Box, aber 44 px Trefferfläche über `::after`, ein Messfehler; `tippzieleImRahmen` misst jetzt die wirksame Fläche). Danach 0 kleine Ziele im Filterfenster.

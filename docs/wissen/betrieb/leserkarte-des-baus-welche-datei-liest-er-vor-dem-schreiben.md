@@ -1,0 +1,3 @@
+## Leserkarte des Baus: welche Datei liest er vor dem Schreiben (29.11.2026)
+
+`node tools/bau-leserkarte.mjs [Wurzel]` fährt `pipeline/build.ts` unter einer Laufzeit-Sonde (`tools/bau-leserkarte.cjs`: `readFileSync`, `existsSync`, `readdirSync`, `writeFileSync`, `renameSync` unter `public/data`) und druckt je Datei und Aufrufstelle, was gelesen wird, bevor der Bau sie schreibt: der Vorstand. Jede Stelle sollte über `pipeline/lib/vorstand.ts` laufen; eine andere ist ein Fund (Anlass: Nachprüfung zu PR 5352, drei Leser daran vorbei). Der Bau schreibt in die Wurzel, also nur in einem Wegwerf-Arbeitsbaum fahren. Mit `--auswerten <log>` nur eine Aufzeichnung auswerten. Test: `tools/bau-leserkarte.test.mjs`.

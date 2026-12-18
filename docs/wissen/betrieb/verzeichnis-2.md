@@ -1,0 +1,27 @@
+# Betrieb: Läufe, Worker, Git, Prüfungen — Verzeichnis 2 von 8
+
+Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [betrieb.md](../betrieb.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Warum Commits an Datendateien warten mussten — und was daran geändert ist (04.10.2026)](warum-commits-an-datendateien-warten-mussten-und-was-daran.md)
+- [aniSearch-Katalog: eigener Workflow, eigene Gruppe, Pull Request (04.10.2026)](anisearch-katalog-eigener-workflow-eigene-gruppe-pull.md)
+- [D1-Kontingent, Mail-Zustellung und Worker-Befehle (04.10.2026, Abend)](d1-kontingent-mail-zustellung-und-worker-befehle-04-10-2026.md)
+- [D1-Kontingent: Vollexporte in R2 statt im Edge-Cache (05.10.2026)](d1-kontingent-vollexporte-in-r2-statt-im-edge-cache-05-10.md)
+- [Leeres D1-Tageskontingent: Auffangnetz im Worker und Anzeige (14.10.2026)](leeres-d1-tageskontingent-auffangnetz-im-worker-und-anzeige.md)
+- [Belege: Quellen-Knopf, Abdeckung und Wand-Prüfung (05.10.2026)](belege-quellen-knopf-abdeckung-und-wand-pruefung-05-10-2026.md)
+- [Datenläufe neu geschnitten (05.10.2026)](datenlaeufe-neu-geschnitten-05-10-2026.md) (weiter: [2](datenlaeufe-neu-geschnitten-05-10-2026-teil-2.md))
+- [Ein Hand-Nein kann den Bestandsbau blockieren (06./07.10.2026)](ein-hand-nein-kann-den-bestandsbau-blockieren-06-07-10-2026.md) (weiter: [2](ein-hand-nein-kann-den-bestandsbau-blockieren-06-07-10-2026-teil-2.md), [3](ein-hand-nein-kann-den-bestandsbau-blockieren-06-07-10-2026-teil-3.md))
+- [Prüfkette: das Ende der Ausgabe lesen, nicht den Rest (07.10.2026)](pruefkette-das-ende-der-ausgabe-lesen-nicht-den-rest-07-10.md) (weiter: [2](pruefkette-das-ende-der-ausgabe-lesen-nicht-den-rest-07-10-teil-2.md))
+- [Lokaler Bau: aktueller `data/cache/` mit einem Befehl (11.10.2026)](lokaler-bau-aktueller-data-cache-mit-einem-befehl-11-10-2026.md)
+- [Register der Zugänge und Wächter (08.10.2026)](register-der-zugaenge-und-waechter-08-10-2026.md)
+- [Der Vortagsvergleich der Wache fand nie einen Vortag (08.10.2026)](der-vortagsvergleich-der-wache-fand-nie-einen-vortag-08-10.md)
+- [Prüfweg für Pull Requests: PR-Prüfkette und Prüfer-Review (10.10.2026)](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer.md) (weiter: [2](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer-teil-2.md), [3](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer-teil-3.md), [4](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer-teil-4.md), [5](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer-teil-5.md), [6](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer-teil-6.md), [7](pruefweg-fuer-pull-requests-pr-pruefkette-und-pruefer-teil-7.md))
+- [Schlanke PR-Kette: Ort jeder Prüfung, Nachtprüfung (18.11.2026)](schlanke-pr-kette-ort-jeder-pruefung-nachtpruefung-18-11.md)
+- [`pull_request_target` braucht ab 02.12.2026 eine Actions-Policy (09.11.2026)](pull-request-target-braucht-ab-02-12-2026-eine-actions.md)
+- [Worker: ein Meldungsstapel wirft nie (10.10.2026)](worker-ein-meldungsstapel-wirft-nie-10-10-2026.md)
+- [Wachen-Urteil als Claude-Lauf (11.10.2026)](wachen-urteil-als-claude-lauf-11-10-2026.md)
+- [Datenläufe liefern mit dem Token der App anime-kalender-daten (11.10.2026)](datenlaeufe-liefern-mit-dem-token-der-app-anime-kalender.md) (weiter: [2](datenlaeufe-liefern-mit-dem-token-der-app-anime-kalender-teil-2.md), [3](datenlaeufe-liefern-mit-dem-token-der-app-anime-kalender-teil-3.md), [4](datenlaeufe-liefern-mit-dem-token-der-app-anime-kalender-teil-4.md), [5](datenlaeufe-liefern-mit-dem-token-der-app-anime-kalender-teil-5.md), [6](datenlaeufe-liefern-mit-dem-token-der-app-anime-kalender-teil-6.md))
+- [Bestandsbau: Doppelläufe bei Push und selbstschließende Rot-Issues (11.10.2026)](bestandsbau-doppellaeufe-bei-push-und-selbstschliessende.md)
+- [Bestandsbau verliert den Push-Wettlauf: Neuversuch nur so lang wie nötig (24.10.2026)](bestandsbau-verliert-den-push-wettlauf-neuversuch-nur-so.md)
+- [Briefkasten-Rückstau, 11.10.2026: Zeilen sind keine Adressen](briefkasten-rueckstau-11-10-2026-zeilen-sind-keine-adressen.md)
+- [Bühne: Mockups auf der echten App, 11.10.2026](buehne-mockups-auf-der-echten-app-11-10-2026.md) (weiter: [2](buehne-mockups-auf-der-echten-app-11-10-2026-teil-2.md), [3](buehne-mockups-auf-der-echten-app-11-10-2026-teil-3.md), [4](buehne-mockups-auf-der-echten-app-11-10-2026-teil-4.md), [5](buehne-mockups-auf-der-echten-app-11-10-2026-teil-5.md), [6](buehne-mockups-auf-der-echten-app-11-10-2026-teil-6.md), [7](buehne-mockups-auf-der-echten-app-11-10-2026-teil-7.md), [8](buehne-mockups-auf-der-echten-app-11-10-2026-teil-8.md))
+- [Worker: abgelehnte Meldungen stehen im Protokoll (11.10.2026)](worker-abgelehnte-meldungen-stehen-im-protokoll-11-10-2026.md)

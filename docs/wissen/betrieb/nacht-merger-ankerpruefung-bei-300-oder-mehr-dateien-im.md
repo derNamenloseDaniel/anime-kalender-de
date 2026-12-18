@@ -1,0 +1,7 @@
+## Nacht-Merger: Ankerprüfung bei 300 oder mehr Dateien im Vergleich (N-366, 13.12.2026)
+
+- **Anlass:** Lauf 49080002027 (07:05 UTC) übersprang alle 11 abgenommenen PRs mit „Vergleich Basis gegen PR-Kopf hat 300 oder mehr Dateien“. zug lag 25 bis 26 Commits vor den Köpfen, darunter ein main-Merge mit 139 Dateien; der Vergleich der Schnittstelle liefert höchstens 300 Dateien, die Antwort nennt den gemeinsamen Vorfahr (`merge_base_commit`) aber trotzdem (an einem Vergleich mit 300 Dateien gemessen). Das dauerhafte „unklar“ löst keinen Nachzug aus; der Stau ging nur durch Nachzüge von Hand weg.
+- **Jetzt:** Ab `VERGLEICH_GRENZE` (unverändert 300) nimmt `basisDateien` nur den Vorfahr aus dem Vergleich und liest die Dateiliste der Basis seit dem Vorfahr per git im Checkout (`basisPfadeSeit`: Baum-Diff Vorfahr zu Basis, ohne Umbenennungserkennung, beide Namen zählen; vollständig). Die Ankerprüfung (Listen des PR, Listen mit Ziel im Diff, gemeinsame Dateien als „unklar“) bleibt unverändert.
+- **Fail closed:** Fehlt der Vorfahr in der Antwort oder scheitert git (Fetch, Diff), gilt wie bisher „unklar, dauerhaft“. Der Weg ändert weder Riegel noch Sperren noch das Prüfer-Tor.
+- **Wirkung erst nach der nächsten Fahrt:** Der Merger läuft mit dem Code von main; der PR wirkt also erst nach seinem Merge, ab der nächsten Fahrt danach.
+- Test: `tools/nacht-merger-anker.test.mjs` (je zwei PRs mit großem und normalem Vergleich), Mutationsliste `tools/mutationen/nacht-merger-grosser-vergleich.json`.

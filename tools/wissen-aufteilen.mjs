@@ -290,7 +290,8 @@ export function zeilenEntfernen(text, name) {
   return text.replace(new RegExp(`((?<![\\w/-])(?:(?:\\.\\.?/)*(?:docs/)?(?:wissen/)?)${esc}\\.md):${spanne}(?:,\\s*${spanne})*`, 'g'), '$1')
 }
 
-const ZITAT = /„([^“\n]{3,160})“|"([^"\n]{3,160})"|»([^«\n]{3,160})«|`([^`\n]{3,160})`/g
+// „…“ (richtig geschlossen), „…" (öffnend deutsch, schließend gerade: so steht es oft in Kommentaren), "…", »…«, `…`
+const ZITAT = /„([^“\n]{3,160})“|„([^"“\n]{3,160})"|"([^"\n]{3,160})"|»([^«\n]{3,160})«|`([^`\n]{3,160})`/g
 
 /**
  * Verweise in einem Text umschreiben.
@@ -307,7 +308,7 @@ export function schreibeVerweise(text, ctx) {
   const titelNorm = ctx.ueberschriften.map((u) => ({ ...u, n: norm(u.titel) }))
   const finde = (kontext) => {
     for (const m of kontext.matchAll(ZITAT)) {
-      const q = norm(m[1] ?? m[2] ?? m[3] ?? m[4])
+      const q = norm(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[5])
       if (q.length < 4) continue
       const gleich = titelNorm.filter((u) => u.n === q)
       const treffer = gleich.length ? gleich : titelNorm.filter((u) => u.n.startsWith(q) || (q.length >= 12 && q.startsWith(u.n)))

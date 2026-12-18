@@ -85,6 +85,7 @@ schreibe('docs/andere.md', [
   `Zweiter Beleg: \`probe.md:${zUnter2}\`.`,
   `Nach der langen Zeile: docs/wissen/probe.md:${zSchluss}.`,
   'Abschnitt: docs/wissen/probe.md, „Klein C“ steht dort.',
+  'Gerade zu: `docs/wissen/probe.md`, „Klein A (01.01.2026)" steht dort.',
   'Ohne Abschnitt: docs/wissen/probe.md allgemein.',
   'Anker: [x](probe.md#klein-c) bleibt.',
   'Fremd: notprobe.md:3, anderer/probe.md:4 und docs/konzept/probe.md:5 bleiben.',
@@ -139,11 +140,13 @@ assert.ok(bereich, `Bereich umgeschrieben: ${andere[1]}`)
 assert.equal(hole(`docs/wissen/probe/${bereich[1]}`, Number(bereich[2])), alt[zUnter1 - 1], 'Bereichsanfang')
 assert.equal(hole(`docs/wissen/probe/${bereich[1]}`, Number(bereich[3])), alt[zUnter1 + 1], 'Bereichsende')
 // Abschnittsverweise
+const geradeZu = andere[5].match(/probe\/([\w-]+\.md)/)
+assert.ok(geradeZu && p.dateien.get(`docs/wissen/probe/${geradeZu[1]}`).startsWith('## Klein A'), `Abschnittsverweis mit geraden Schlussanführungszeichen: ${andere[5]}`)
 const kleinC = andere[4].match(/probe\/([\w-]+\.md)/)
 assert.ok(kleinC && p.dateien.get(`docs/wissen/probe/${kleinC[1]}`).startsWith('## Klein C'), `Abschnittsverweis auf Klein C: ${andere[4]}`)
-assert.equal(andere[5], 'Ohne Abschnitt: docs/wissen/probe.md allgemein.', 'ohne Abschnitt bleibt auf dem Einstieg')
-assert.equal(andere[6], 'Anker: [x](probe.md#klein-c) bleibt.', 'Anker bleibt')
-assert.equal(andere[7], 'Fremd: notprobe.md:3, anderer/probe.md:4 und docs/konzept/probe.md:5 bleiben.', 'Fremdes bleibt')
+assert.equal(andere[6], 'Ohne Abschnitt: docs/wissen/probe.md allgemein.', 'ohne Abschnitt bleibt auf dem Einstieg')
+assert.equal(andere[7], 'Anker: [x](probe.md#klein-c) bleibt.', 'Anker bleibt')
+assert.equal(andere[8], 'Fremd: notprobe.md:3, anderer/probe.md:4 und docs/konzept/probe.md:5 bleiben.', 'Fremdes bleibt')
 assert.ok(p.uebersprungen.some((u) => u.datei === 'ZIELE.md'), 'wachsende Bestandsdatei wird gemeldet')
 assert.ok(p.dateien.get('ZIELE.md').includes('Beleg docs/wissen/probe.md.') && !p.dateien.get('ZIELE.md').includes('probe/'), 'Bestandsdatei: nur die Zeilenangabe entfällt, kein längerer Pfad')
 assert.ok(p.offen.some((o) => o.grund === 'ohne Abschnitt') && p.offen.some((o) => o.grund === 'Anker'), 'offene Fälle gemeldet')

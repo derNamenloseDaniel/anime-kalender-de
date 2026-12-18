@@ -117,6 +117,22 @@ console.log('\nKalender-Plausibilität 3: „Sprache offen“ trotz gemessenem D
   pruefe('Kanal am Prime-Weg (auch in `seite`) und lauter gekennzeichnete Termine treffen nicht, der Rest schon', gleich(t, [20, 21, 23, 24, 25, 26]), t)
 }
 
+{
+  /* Ein Weg, den `belege-entfernt.yaml` für diesen Titel sperrt, trägt kein Urteil (Chaika S2 20719, B07MXMCF4V): kein Treffer. Gleiche Adresse an anderem Titel und andere Seite am selben Titel treffen weiter. */
+  const gesperrt = [{ anilistId: 900301, url: 'https://www.amazon.de/gp/video/detail/B0SPERR001', grund: 'Probe', entferntAm: '2026-12-18' }]
+  const wegAn = (id: number, url: string, extra = {}) => titel(id, { streams: [{ platform: 'primevideo', url, ...extra }] as never })
+  const titles = [
+    wegAn(900301, 'https://www.amazon.de/dp/B0SPERR001?tag=x'),
+    wegAn(900302, 'https://www.amazon.de/gp/video/detail/B0SPERR001'),
+    wegAn(900303, 'https://www.amazon.de/gp/video/detail/B0ANDERE01'),
+    wegAn(900304, 'gti900304', { seite: 'B0SPERR001' }),
+  ]
+  gesperrt.push({ anilistId: 900304, url: 'https://www.amazon.de/dp/B0SPERR001', grund: 'Probe', entferntAm: '2026-12-18' })
+  const urteile = Object.fromEntries(titles.map((x) => [`${x.id}|primevideo|1`, urteil]))
+  const t = treffer('spracheOffenTrotzMeldung', { titles, releases: [], urteile, kanal: new Set(), gesperrt })
+  pruefe('gesperrter Weg (andere Adressform, auch über `seite`) trifft nicht, fremder Titel und andere Seite schon', gleich(t, [900302, 900303]), t)
+}
+
 console.log('\nKalender-Plausibilität 4: Ereignis ohne News')
 {
   const titles = [titel(1), titel(2, { franchiseId: 1 }), ...[3, 4, 5, 6, 7, 8, 9].map((id) => titel(id)), titel(10, { franchiseId: 11 }), titel(11), titel(12), titel(13)]

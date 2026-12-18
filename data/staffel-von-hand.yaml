@@ -43,3 +43,66 @@
   quelle: 'https://www.fernsehserien.de/baki-2018/episodenguide'
   belegtAm: '2026-12-18'
   grund: 'fernsehserien.de führt die Saga vom Raitai-Turnier als Staffel 3 von Baki (2018); der Eintrag davor trägt Staffel 1 und 2 mit 26 Folgen'
+
+# fernsehserien.de („Monogatari“, /bakemonogatari/episodenguide, gelesen 18.12.2026) zählt vier Staffeln mit Titeln und Sendetagen, die an den AniList-Grenzen liegen:
+# Staffel 1 „First Season“ endet am 31.12.2012 (Bakemonogatari 15 + Nisemonogatari 11 + Nekomonogatari: Black 4 = 30 Folgen, genau die Seitenzahl),
+# Staffel 2 „Second Season“ läuft 07.07.2013 bis 16.08.2014 (Second Season und Hanamonogatari, Letzteres am 16.08.2014), Staffel 3 „Final Season“ 31.12.2014 bis
+# 13.08.2017 (Tsukimonogatari „Yotsugi Doll“ bis Owarimonogatari 2), Staffel 4 ab 2024 (OFF & MONSTER Season, 14 Folgen). Ohne die Einträge zählte die Position
+# Nisemonogatari als 2, Nekomonogatari als 3 und den zweiten Teil von Owarimonogatari (aniSearch-Synonym „Staffel 2“) neben Nisemonogatari als 2.
+# Offen: Die Folgenzahlen von Staffel 2 (28) und 3 (32) weichen von der Summe der AniList-Teile (31, 35) ab; die Grenzen stützen sich auf die Sendetage, nicht auf einen
+# Folgenvergleich je Folge. Koyomimonogatari (3.18–3.29) liegt bei uns als Beiwerk außerhalb der Zählung; Zoku Owarimonogatari (2019) steht nicht auf der Seite.
+- anilistId: 11597
+  staffel: 1
+  teil: 2
+  titel: 'Nisemonogatari'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Staffel 1 (First Season) umfasst 30 Folgen bis 31.12.2012: Bakemonogatari, Nisemonogatari, Nekomonogatari: Black'
+- anilistId: 15689
+  staffel: 1
+  teil: 3
+  titel: 'Nekomonogatari: Black'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Letzter Teil der Staffel 1 (First Season), Sendetag 31.12.2012 wie Folge 1.30'
+- anilistId: 17074
+  staffel: 2
+  teil: 1
+  titel: 'Monogatari Series Second Season'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Staffel 2 (Second Season) beginnt am 07.07.2013 mit „Tsubasa Tiger“'
+- anilistId: 20593
+  staffel: 2
+  teil: 2
+  titel: 'Hanamonogatari'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Staffel 2 endet am 16.08.2014 mit „Suruga Devil“, dem Sendetag von Hanamonogatari'
+- anilistId: 20918
+  staffel: 3
+  teil: 1
+  titel: 'Tsukimonogatari'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Staffel 3 (Final Season) beginnt am 31.12.2014 mit „Yotsugi Doll“'
+- anilistId: 21262
+  staffel: 3
+  teil: 2
+  titel: 'Owarimonogatari'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Staffel 3 führt Owarimonogatari (Ōgi Formula, Sodachi Riddle, Sodachi Lost) nach Yotsugi Doll'
+- anilistId: 21745
+  staffel: 3
+  teil: 3
+  titel: 'Owarimonogatari: Staffel 2'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'Staffel 3 endet am 13.08.2017 mit „Ōgi Dark“; der aniSearch-Name „Staffel 2“ zählt innerhalb von Owarimonogatari, nicht in der Reihe'
+- anilistId: 173533
+  staffel: 4
+  titel: 'MONOGATARI Series: OFF & MONSTER Season'
+  quelle: 'https://www.fernsehserien.de/bakemonogatari/episodenguide'
+  belegtAm: '2026-12-18'
+  grund: 'fernsehserien.de führt die OFF & MONSTER Season (14 Folgen, ab 2024) als Staffel 4'

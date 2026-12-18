@@ -66,6 +66,15 @@ pruefe('Ohne Teil stünden die drei als Staffel 1 ohne Platz (die Kollision)', [
 const teile = alleStaffelTeile([{ ...gut, staffel: 1, teil: 2 }, { ...gut, anilistId: 5, staffel: 3 }])
 pruefe('Teile aus der Handdatei: nur Einträge mit Teil', teile.size === 1 && teile.get(188139) === 2)
 
+/* Bakemonogatari (fernsehserien.de, 18.12.2026): vier Staffeln aus zehn Titeln; die Grenzen liegen an den Sendetagen. */
+const monogatari = { 11597: [1, 2], 15689: [1, 3], 17074: [2, 1], 20593: [2, 2], 20918: [3, 1], 21262: [3, 2], 21745: [3, 3], 173533: [4, undefined] } as const
+const handTeile = alleStaffelTeile()
+pruefe(
+  'Bakemonogatari: Staffel und Teil je Titel aus der Handdatei',
+  Object.entries(monogatari).every(([id, [staffel, teil]]) => quellen.get(Number(id)) === staffel && handTeile.get(Number(id)) === teil),
+  JSON.stringify(Object.keys(monogatari).map((id) => [id, quellen.get(Number(id)), handTeile.get(Number(id))])),
+)
+
 /* Hand schlägt Ableitung. */
 const [abgeleitetId, abgeleitetNr] = [...staffelQuellenAusAnisearch()][0]!
 const hand = [

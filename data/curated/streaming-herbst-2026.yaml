@@ -197,10 +197,14 @@
       date: "2026-10-18"
       source: eigene Sichtung
     # Anime2You (04.10.2026): ab sofort, „Jeden Sonntag eine neue Episode", Deutsch und Japanisch (UT). Die Folgenzahl nennt die Meldung nicht.
+    # Folgenzahl 12 (18.12.2026): Anime2You 21.11.2026 „umfasst demnach insgesamt zwölf Episoden" (aus dem Sendeplan, keine offizielle Angabe);
+    # die Episodenliste der englischen Wikipedia führt Folge 12 am 20.12.2026. AniList hat keine feste Zahl (episodes leer, Zeitplan reicht bis Folge 25).
+    episodeCount: 12
     observed:
       1: "2026-10-04"
   sources:
     - https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/
+    - https://www.anime2you.de/news/1074274/tank-chair-episodenanzahl/
 
 # Nachtrag 06.10.2026: Katalogstarts mit deutscher Synchro aus den Anime2You-Meldungen zu Disney+, Joyn+ und Prime Video (Abgleich mit den Oktober-Übersichten).
 - slug: spy-x-family-s1-teil1-disneyplus

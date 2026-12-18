@@ -1,26 +1,20 @@
 /**
  * Regeln über Titel und Stammdaten: Dubletten, Lücken, Zahlen gegen Zweitquellen.
  */
-import type { Title } from '../../shared/types.ts'
 import type { Bestand } from './laden.ts'
 import { anisearchMarke, titelName } from './laden.ts'
 import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
+import { doppelteWerke } from '../../pipeline/lib/doppelte-werke.ts'
+import { jwTonOhneWeg } from '../../pipeline/lib/jw-ton-ohne-weg.ts'
+import { releaseFolgenUeberTitel as releaseFolgenMessen } from '../../pipeline/lib/release-folgen.ts'
 
-/** DD-02: Ein Release behauptet mehr Folgen als der Titel hat (ohne erklärten Teilbereich). */
+/** DD-02: Ein Release behauptet mehr Folgen als der Titel hat (ohne erklärten Teilbereich). Die Regel selbst steht in `lib/release-folgen.ts` (die harte Bestandsprüfung liest dieselbe). */
 export function releaseFolgenUeberTitel(b: Bestand): Regel {
+  const { geprueft, treffer } = releaseFolgenMessen(b.titles, b.releases)
   const titel = new Map(b.titles.map((t) => [t.id, t]))
-  const treffer: Treffer[] = []
-  let geprueft = 0
-  for (const r of b.releases) {
-    const t = titel.get(r.titleId)
-    const n = r.schedule.episodeCount
-    if (!t?.episodes || !n || r.releaseType === 'disc') continue
-    geprueft++
-    if (n > t.episodes && !r.schedule.firstEpisodeNumber)
-      treffer.push({ schluessel: r.slug, text: `${r.name} (${r.platform}, ${r.slug}): ${n} Folgen, Titel ${titelName(t)}${r.schedule.episodeCountAssumed ? ' (Folgenzahl angenommen)' : ''}${r.herkunft ? ` — ${r.herkunft.slice(0, 90)}` : ''}`, ort: `/r/${r.slug}/` })
-  }
-  return regel('DD-02', 'Release-Folgenzahl über der Titel-Folgenzahl', 'Panel verspricht Folgen, die das Werk nicht hat', geprueft, treffer)
+  const liste: Treffer[] = treffer.map((t) => ({ schluessel: t.slug, text: `${t.name} (${t.platform}, ${t.slug}): ${t.folgen} Folgen, Titel ${titelName(titel.get(t.titleId)!)}${t.angenommen ? ' (Folgenzahl angenommen)' : ''}${t.herkunft ? ` — ${t.herkunft.slice(0, 90)}` : ''}`, ort: `/r/${t.slug}/` }))
+  return regel('DD-02', 'Release-Folgenzahl über der Titel-Folgenzahl', 'Panel verspricht Folgen, die das Werk nicht hat', geprueft, liste)
 }
 
 /** DD-05: Titel ohne Cover, obwohl eine Zweitquelle eines kennt. */
@@ -36,48 +30,19 @@ export function coverFehltTrotzQuelle(b: Bestand): Regel {
   return r
 }
 
-function dublettenNach(titles: Title[], schluessel: (t: Title) => string | undefined, art: string): Treffer[] {
-  const gruppen = new Map<string, Title[]>()
-  for (const t of titles) {
-    const k = schluessel(t)
-    if (k) (gruppen.get(k) ?? gruppen.set(k, []).get(k)!).push(t)
-  }
-  /* Staffeln einer Reihe sind kein Doppel: AniList verbindet sie per PREQUEL/SEQUEL, der Bau macht daraus dieselbe `franchiseId` (`pipeline/bau/03-1-reihen-bilden.ts`, Kanten `FRANCHISE_RELATIONS` in `shared/mappings.ts`); aniSearch teilt die Kennung nur (Gantz 384/395, `data/anisearch-ids-hand.yaml`). Ein Doppel braucht zwei verschiedene Reihen. */
-  const reihen = (g: Title[]): number => new Set(g.map((t) => t.franchiseId ?? -t.id)).size
-  return [...gruppen].filter(([, g]) => reihen(g) > 1).map(([k, g]) => ({ schluessel: `${art}:${k}`, text: `${art} ${k}: ${g.map((t) => `${titelName(t)} [${t.id}]`).join(' / ')}` }))
-}
-
-/** DD-07: Dasselbe Werk zweimal — gleiche MAL-/aniSearch-Kennung oder gleicher Name und Jahr; oder gleichzeitig im Bestand und hinter dem Toggle. */
+/** DD-07: Dasselbe Werk zweimal — gleiche MAL-/aniSearch-Kennung oder gleicher Name und Jahr; oder gleichzeitig im Bestand und hinter dem Toggle. Die Regel selbst steht in `lib/doppelte-werke.ts` (die harte Bestandsprüfung liest dieselbe). */
 export function dubletten(b: Bestand): Regel {
-  /* Gleiche MAL allein ist keine Dublette (MAL fasst Specials zusammen, AniList trennt) — erst mit gleichem Format, gleicher Folgenzahl und gleichem Jahr (datensatz.md, 08.10.2026). */
-  /* Einzelwerke (Filmreihen, OVAs) bündeln MAL und aniSearch unter einer Kennung — dort zählt nur ein gleicher Name. */
-  const kern = (t: Title): string => (t.episodes ?? 0) > 1 ? `${t.episodes}|${t.jpYear}` : `${t.titleRomaji?.toLowerCase()}|${t.jpYear}`
-  const treffer = [
-    ...dublettenNach(b.titles, (t) => t.malId ? `${t.malId}|${t.format}|${kern(t)}` : undefined, 'MAL'),
-    ...dublettenNach(b.titles, (t) => t.anisearchId ? `${t.anisearchId}|${kern(t)}` : undefined, 'aniSearch'),
-    ...dublettenNach(b.titles, (t) => t.titleRomaji && t.jpYear ? `${t.titleRomaji.toLowerCase()}|${t.jpYear}|${t.format}` : undefined, 'Name+Jahr'),
-  ]
-  const ids = new Set(b.titles.map((t) => t.id))
-  const mal = new Map(b.titles.filter((t) => t.malId).map((t) => [t.malId!, t]))
-  for (const o of b.ohneSynchro) {
-    if (ids.has(o.id)) treffer.push({ schluessel: `beides:${o.id}`, text: `${titelName(o)} steht im Bestand und hinter dem Toggle` })
-    else if (o.malId && mal.has(o.malId) && mal.get(o.malId)!.episodes === o.episodes && mal.get(o.malId)!.jpYear === o.jpYear)
-      treffer.push({ schluessel: `MAL-beides:${o.malId}`, text: `MAL ${o.malId}: ${titelName(o)} [${o.id}] hinter dem Toggle, ${titelName(mal.get(o.malId))} [${mal.get(o.malId)!.id}] im Bestand` })
-  }
-  return regel('DD-07', 'Doppelte Werke', 'Zwei Karten für ein Werk, Termine auf der falschen', b.titles.length + b.ohneSynchro.length, treffer)
+  const { geprueft, treffer } = doppelteWerke(b.titles, b.ohneSynchro)
+  return regel('DD-07', 'Doppelte Werke', 'Zwei Karten für ein Werk, Termine auf der falschen', geprueft, treffer.map(({ schluessel, text }) => ({ schluessel, text })))
 }
 
 /** DD-08: Titel im Hauptbestand ohne jeden Weg und ohne Termin — obwohl JustWatch einen deutschen Ton nennt. */
 export function ohneWegTrotzJustwatch(b: Bestand): Regel {
-  const mitRelease = new Set(b.releases.map((r) => r.titleId))
-  const kandidaten = b.titles.filter((t) => !t.streams.length && !t.watchLinks?.length && !mitRelease.has(t.id) && !t.angebotSeit)
-  const treffer: Treffer[] = []
-  for (const t of kandidaten) {
-    const de = (b.justwatch[String(t.id)]?.angebote ?? []).filter((a) => a.audio?.includes('de'))
-    if (de.length) treffer.push({ schluessel: String(t.id), text: `${titelName(t)}: kein Weg im Bestand, JustWatch nennt deutschen Ton bei ${[...new Set(de.map((a) => a.anbieter))].join(', ')}`, ort: `/t/${t.slug}/` })
-  }
-  const r = regel('DD-08', 'Titel ohne Weg, JustWatch kennt einen mit deutschem Ton', 'Besucher erfährt nicht, wo er den Titel sehen kann', kandidaten.length, treffer)
-  r.name += ` (${kandidaten.length} ohne Weg und Termin)`
+  const { geprueft, treffer: funde } = jwTonOhneWeg(b.titles, b.releases, b.justwatch)
+  const titel = new Map(b.titles.map((t) => [t.id, t]))
+  const treffer: Treffer[] = funde.map((f) => ({ schluessel: String(f.id), text: `${titelName(titel.get(f.id))}: kein Weg im Bestand, JustWatch nennt deutschen Ton bei ${f.anbieter.join(', ')}`, ort: `/t/${f.slug}/` }))
+  const r = regel('DD-08', 'Titel ohne Weg, JustWatch kennt einen mit deutschem Ton', 'Besucher erfährt nicht, wo er den Titel sehen kann', geprueft, treffer)
+  r.name += ` (${geprueft} ohne Weg und Termin)`
   return r
 }
 
@@ -88,7 +53,7 @@ export function reihenVerweise(b: Bestand): Regel {
   /* franchises.json führt nur Reihen mit mehr als einem Glied — ein Einzeltitel ohne Eintrag ist normal. */
   const glieder = new Map<number, number>()
   for (const t of b.titles) if (t.franchiseId != null) glieder.set(t.franchiseId, (glieder.get(t.franchiseId) ?? 0) + 1)
-  for (const t of b.titles) if (t.franchiseId != null && (glieder.get(t.franchiseId) ?? 0) > 1 && !b.franchises[String(t.franchiseId)]) treffer.push({ schluessel: `titel:${t.id}`, text: `${titelName(t)}: franchiseId ${t.franchiseId} (${glieder.get(t.franchiseId)} Titel) fehlt in franchises.json` })
+  for (const t of b.titles) if (t.franchiseId != null && (glieder.get(t.franchiseId) ?? 0) > 1 && !b.franchises[t.franchiseId]) treffer.push({ schluessel: `titel:${t.id}`, text: `${titelName(t)}: franchiseId ${t.franchiseId} (${glieder.get(t.franchiseId)} Titel) fehlt in franchises.json` })
   for (const [fid, glieder] of Object.entries(b.franchises)) for (const g of glieder) if (!bekannt.has(g.id)) treffer.push({ schluessel: `reihe:${fid}:${g.id}`, text: `Reihe ${fid}: Glied „${g.name}" [${g.id}] ist kein bekannter Titel` })
   return regel('DD-15', 'Reihen-Verweis ins Leere', 'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length, treffer)
 }

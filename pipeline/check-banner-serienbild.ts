@@ -3,7 +3,7 @@
  * (AniList 14719, live /t/6041/) trug das Hintergrundbild von Steel Ball Run (27.11.2026). Erst die reine Regel, dann der Bau-Leser und die Bauschleife
  * an einer Kulisse (`AK_ROOT`) statt an den Bestandsdaten. Aufruf: `npx tsx pipeline/check-banner-serienbild.ts` (`check:logic`).
  */
-import { geteilteSerien, serienbildFremd, type SerienFolgen, type SerienZuordnung } from './bau/banner-serienbild.ts'
+import { geteilteSerien, nurStaffelDerReihe, serienbildFremd, type SerienFolgen, type SerienZuordnung } from './bau/banner-serienbild.ts'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -32,6 +32,15 @@ pruefe('Film: nie fremd', !fremd(4, 1))
 pruefe('Specials (Staffel 0) zählen nicht als zweite Staffel', !fremd(5, 12))
 pruefe('ohne Zuordnung: eigen', !fremd(6, 12) && !fremd(7, 12))
 pruefe('Folgen einer anderen TMDB-Kennung zählen nicht', !fremd(1, 26, { 1: { tmdbId: 99, folgen: staffeln(26, 48) } }))
+
+/* Reihe 1: Serie bei Titel 1, Teil 11 mit Staffelplakat, Teil 12 ohne Plakat · Reihe 4: Serie ist ein Film · Titel 13: Plakat, aber keine Reihenserie */
+const reihenTitel = [{ id: 1 }, { id: 11, franchiseId: 1 }, { id: 12, franchiseId: 1 }, { id: 4 }, { id: 41, franchiseId: 4 }, { id: 13 }]
+const plakate: Record<number, { p?: string } | null> = { 11: { p: '/s11.jpg' }, 12: null, 41: { p: '/s41.jpg' }, 13: { p: '/s13.jpg' } }
+const nurStaffel = nurStaffelDerReihe(reihenTitel, zuordnung, (id) => plakate[id])
+pruefe('nur Staffel der Reihe: Teil ohne eigene Kennung mit Plakat der Reihenserie zählt dazu', nurStaffel.has(11), [...nurStaffel])
+pruefe('nur Staffel der Reihe: Teil ohne Plakat bleibt draußen (kein Beleg einer Staffel)', !nurStaffel.has(12))
+pruefe('nur Staffel der Reihe: Film als Reihenwerk zählt nicht (Filme haben keine Staffeln)', !nurStaffel.has(41))
+pruefe('nur Staffel der Reihe: eigene Kennung und Titel ohne Reihenserie bleiben draußen', !nurStaffel.has(1) && !nurStaffel.has(13))
 
 
 console.log('Bau-Leser und Bauschleife an einer Kulisse (AK_ROOT, keine Bestandsdaten)')

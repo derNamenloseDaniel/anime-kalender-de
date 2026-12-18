@@ -5003,7 +5003,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    */
   /* Startseite: nie eine Kennung, also Hörer und Takt vor dem Warten. Im Frame erst am Ende (`frameSchritt()` braucht `knopf`, `gesehen`). */
   window.addEventListener('message', primeHoerer)
-  if (!IM_FRAME) setTimeout(primeTakt, 500)
+  if (!IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => Boolean(primeLaufLesen()) }) // ruht verdeckt ohne Lauf
 
   /**
    * Keine Titelseite? Dann wird gewartet, nicht ausgestiegen.
@@ -6802,7 +6802,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     taktSchritt()
   }
 
-  setInterval(adresseNeuPruefen, 150) // takt-ok: steigt bei unveränderter Adresse sofort aus (Zeichenkettenvergleich); gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35): adresseNeuPruefen 0,07 ms/s bei 6,7 Aufrufen/s
+  globalThis.akSichtbarerTakt(adresseNeuPruefen, 150, { auchVerdeckt: () => IM_FRAME || Boolean(primeLaufLesen()) }) // ruht verdeckt, außer im Frame oder Lauf
   /*
     `popstate` ist die Zugabe für Vor und Zurück — nicht die Grundlage. Wo es
     das Ereignis nicht gibt, trägt der Vergleich oben allein; deshalb steht der
@@ -7737,8 +7737,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   }
 
   /*
-    setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026) - und finally: Warf ein Takt einmal,
-    gab es keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
+    setTimeout-Kette statt setInterval (Sandkasten, 25.09.2026), gestellt von `akSichtbareKette` (`sichtbarer-takt.js`): mit finally,
+    warf ein Takt einmal, gab es sonst keinen naechsten mehr und der Durchgang stand still (29.09.2026, mit Bild).
   */
   function primeTakt() {
     try {
@@ -7747,9 +7747,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       primeFehler = 0
     } catch (fehler) {
       if (++primeFehler === 3) console.warn('[Anime-Kalender] Durchgang: Takt wirft ' + String(fehler?.message ?? fehler))
-    } finally {
-      setTimeout(primeTakt, 500) // takt-ok: ohne Lauf liest primeKoordinieren nur den Tab-Speicher (primeTakt 0,02 + primeKoordinieren 0,03 + primeLaufLesen 0,01 ms/s, gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, --anlauf 35)); mit Lauf endet er spätestens nach PRIME_LAUF_HOECHSTENS_MS (2 h)
     }
   }
-  if (IM_FRAME) setTimeout(primeTakt, 500)
+  if (IM_FRAME) globalThis.akSichtbareKette(primeTakt, 500, { auchVerdeckt: () => true }) // Frames gibt es nur während eines Laufs
 })()

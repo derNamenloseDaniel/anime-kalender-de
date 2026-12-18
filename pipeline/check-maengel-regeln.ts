@@ -3,7 +3,7 @@ import type { Release, Title } from '../shared/types.ts'
 import { adresseMehrfach, REGELN, zaehleMaengel, type Kontext } from './lib/maengel-regeln.ts'
 import { laufzeitAusnahme, WERTUNG_OHNE_ANILIST_EINTRAG, wertungAusnahme } from './lib/maengel-wertung.ts'
 import { baueNeinGilt } from './lib/maengel-nein.ts'
-import { alsLookup, bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
+import { alsLookup, bildOhneTmdbWerk } from './lib/bild-sprache.ts'
 import { franchiseTeile, type FranchiseTeil } from './lib/folgenzahl-erklaerung.ts'
 
 let verletzt = 0
@@ -40,6 +40,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   heute: HEUTE,
   coverBekannt: {},
   folgenFilm: {},
+  studioOhne: {},
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
   kuenftig: new Set(),
@@ -103,8 +104,8 @@ const keinWechsel = (id: number, k: Partial<Kontext>) => arten(gut(id, { bannerI
 pruefe('bild-fremdsprachig: wechsel braucht TMDB-Banner und fremde Serie – nie gesuchtes Banner und eigenes Serienbild bleiben offen', keinWechsel(1, { banner: () => undefined, serienbildFremd: () => true }) === 'bild-fremdsprachig' && keinWechsel(2, { banner: () => undefined, serienbildFremd: () => true }) === 'bild-fremdsprachig' && keinWechsel(3, { banner: () => ({ p: '/b.jpg' }) }) === 'bild-fremdsprachig' && keinWechsel(4, { banner: () => ({ p: '/b.jpg' }) }) === 'bild-fremdsprachig')
 pruefe('bild-fremdsprachig: wechsel beim Banner entschuldigt nicht das nie gesuchte Plakat', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ banner: () => ({ p: '/s.jpg' }), serienbildFremd: () => true })).join() === 'bild-fremdsprachig')
 /* Titel ohne TMDB-Serie (Suche ohne Treffer): kein Banner-Abruf, also „TMDB hat keins“ statt „nie gesucht“ */
-const ohneSerie = bannerOhneTmdbSerie(alsLookup({ 5: { p: '/b.jpg' }, 6: null }, { 5: { p: '/b.jpg' }, 6: null }), new Set([1, 5, 6]))
-pruefe('bannerOhneTmdbSerie: ohne Serie und ohne Eintrag null, Eintrag gewinnt, andere bleiben undefined', ohneSerie(1) === null && ohneSerie(5)?.p === '/b.jpg' && ohneSerie(6) === null && ohneSerie(2) === undefined)
+const ohneSerie = bildOhneTmdbWerk(alsLookup({ 5: { p: '/b.jpg' }, 6: null }, { 5: { p: '/b.jpg' }, 6: null }), new Set([1, 5, 6]))
+pruefe('bildOhneTmdbWerk: ohne Serie und ohne Eintrag null, Eintrag gewinnt, andere bleiben undefined', ohneSerie(1) === null && ohneSerie(5)?.p === '/b.jpg' && ohneSerie(6) === null && ohneSerie(2) === undefined)
 pruefe('banner: Titel ohne TMDB-Serie, allein in der Reihe: Ausnahme', arten(ohneBanner, kontext({ banner: ohneSerie })).join() === 'banner:kein-banner-bekannt')
 pruefe('banner: Titel ohne TMDB-Serie, Teil mit Banner in der Reihe: offen', arten(ohneBanner, kontext({ banner: ohneSerie, franchiseTeile: (t) => (t.id === 1 ? teile(true) : []) })).join() === 'banner')
 pruefe('bild-fremdsprachig: AniList-Banner und -Cover, Titel ohne TMDB-Serie und ohne Plakat: Ausnahme', arten(gut(1, { coverImage: ANILIST, bannerImage: ANILIST }), kontext({ plakat: () => null, banner: ohneSerie })).join() === 'bild-fremdsprachig:keine-lesbare-fassung')
@@ -175,6 +176,12 @@ pruefe('studio: Titel ohne aniSearch-Eintrag (Eigentitel, AniList) bleibt offen'
 pruefe('genre: aniSearch-Zeile ohne Genre (g leer/Unbestimmt, TMDB-Rückfall ohne Treffer) ist Ausnahme quelle-ohne-genre; AniList-Titel und Eigentitel bleiben offen', [10_000_000, 10_000_042].every((id) => arten(gut(id, { genres: [] })).join() === 'genre:quelle-ohne-genre') && arten(gut(9_999_999, { genres: [] })).join() === 'genre' && arten(gut(5_000_001, { genres: [] })).join() === 'genre')
 pruefe('studio: Grenze — 10 Mio. ist die erste aniSearch-Kennung, 9.999.999 noch nicht; Gruppe bleibt fehlend', arten(gut(10_000_000, { studios: [] })).join() === 'studio:quelle-ohne-studio' && arten(gut(9_999_999, { studios: [] })).join() === 'studio' && REGELN.find((r) => r.art === 'studio')!.gruppe === 'fehlend')
 pruefe('studio: aniSearch-Zeile mit Studio ist kein Mangel', arten(gut(10_000_042, { studios: ['X'] })).length === 0)
+// N-449: belegte Ausnahme „ohneStudio“ (Handliste `studio-von-hand`, Kontext `studioOhne`); zwei Glieder je Rolle.
+const ohneStudio = kontext({ studioOhne: { 7: 'Musikvideo aus Illustrationen', 8: 'Kurzfilm aus Fotos' } })
+pruefe('studio: AniList-Titel auf der Liste ohneStudio ist Ausnahme ohne-studio-belegt (zwei Titel)', [7, 8].every((id) => arten(gut(id, { studios: [] }), ohneStudio).join() === 'studio:ohne-studio-belegt'))
+pruefe('studio: AniList-Titel ohne Eintrag bleibt offen, auch wenn andere Titel auf der Liste stehen (zwei Titel)', [5, 9].every((id) => arten(gut(id, { studios: [] }), ohneStudio).join() === 'studio'))
+pruefe('studio: Eintrag ohneStudio gilt auch für eine aniSearch-Kennung und schlägt quelle-ohne-studio', arten(gut(10_000_042, { studios: [] }), kontext({ studioOhne: { 10_000_042: 'x' } })).join() === 'studio:ohne-studio-belegt')
+pruefe('studio: Titel mit Studio bleibt auch auf der Liste ohneStudio kein Mangel (zwei Titel)', [7, 8].every((id) => arten(gut(id, { studios: ['S'] }), ohneStudio).length === 0))
 pruefe('genre: Treffer', arten(gut(1, { genres: [] })).join() === 'genre')
 pruefe('genre: AniList selbst ohne Genre (quelleOhneGenre) ist Ausnahme; andere Titel und Eigentitel bleiben offen', arten(gut(1, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre:quelle-ohne-genre' && arten(gut(2, { genres: [] }), kontext({ quelleOhneGenre: (t) => t.id === 1 })).join() === 'genre' && arten(gut(5_000_001, { genres: [] })).join() === 'genre')
 pruefe('genre: Titel mit Genre ist kein Mangel, auch wenn die Quelle leer wäre', arten(gut(1), kontext({ quelleOhneGenre: () => true })).length === 0)
@@ -244,6 +251,23 @@ pruefe('termin-geschaetzt-ohne-weg: ohne Kanal-Weg, bei anderem Kanal-Weg oder o
   && geschaetztOffen(mitWeg('aniverse'), mitReleases(rel({ platform: 'adn', kanal: 'Aniverse', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })))
   && geschaetztOffen(mitWeg('netflix'), mitReleases(rel({ platform: 'adn', kanal: 'Netflix', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never })))
   && geschaetztOffen(mitWeg('aniverse'), mitReleases(rel({ platform: 'primevideo', schedule: { firstEpisodeDate: '2026-01-01', estimated: true } as never }))))
+/* Aniverse-Termin am selben Tag statt Weg (N-457, Chrono Crusade 60): der geschätzte Prime-Termin ist durch ihn bedient, ein zweiter Weg wäre eine doppelte Pille */
+const TAG = '2026-01-01'
+const primeAniverse = (ueber: Partial<Release> = {}) => rel({ platform: 'primevideo', kanal: 'Aniverse', schedule: { firstEpisodeDate: TAG, estimated: true } as never, ...ueber })
+const aniverseTermin = (ueber: Partial<Release> = {}) => rel({ platform: 'aniverse', schedule: { firstEpisodeDate: TAG } as never, ...ueber })
+const fuerTitel = (titel: number, ...r: Release[]) => kontext({ releases: new Map([[1, [primeAniverse()]], [titel, r]]) })
+pruefe('termin-geschaetzt-ohne-weg: geschätzter Aniverse-Kanal-Termin zählt nicht, wenn der Titel am selben Tag einen echten Aniverse-Termin hat',
+  !geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin()))
+  && !geschaetztOffen(gut(1), mitReleases(aniverseTermin({ releaseType: 'weekly' }), primeAniverse(), rel({ platform: 'netflix' }))))
+pruefe('termin-geschaetzt-ohne-weg: anderer Tag, anderer Kanal, anderer Titel, anderer Anbieter oder quellenloser Aniverse-Termin zählen weiter',
+  geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: '2025-12-31' } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ schedule: { firstEpisodeDate: '2026-01-02' } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ kanal: 'Crunchyroll' }), aniverseTermin()))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ kanal: undefined }), aniverseTermin()))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse({ platform: 'adn' }), aniverseTermin())) && geschaetztOffen(gut(1), mitReleases(primeAniverse({ platform: 'joyn' }), aniverseTermin()))
+  && geschaetztOffen(gut(1), fuerTitel(2, aniverseTermin({ titleId: 2 }))) && geschaetztOffen(gut(1), fuerTitel(3, aniverseTermin({ titleId: 3 })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), rel({ platform: 'adn', schedule: { firstEpisodeDate: TAG } as never })))
+  && geschaetztOffen(gut(1), mitReleases(primeAniverse(), aniverseTermin({ sources: [] }))))
 pruefe('erschienen-ohne-weg: ein Termin ohne Quelle zählt nicht', arten(gut(1), adnTermin({ sources: [] })).length === 0)
 pruefe('erschienen-ohne-weg: belegtes Nein ist Ausnahme, ohne Nein bleibt es offen', arten(gut(1), { ...adnTermin(), neinGilt: () => true }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg:belegtes-nein' && arten(gut(1), adnTermin()).join() === 'erschienen-ohne-weg')
 pruefe('erschienen-ohne-weg: Nein nur für eine von zwei Plattformen bleibt offen', arten(gut(1), { ...mitReleases(rel({ platform: 'adn' }), rel({ platform: 'primevideo' })), neinGilt: (_i, p) => p === 'adn' }).filter((a) => a.startsWith('erschienen')).join() === 'erschienen-ohne-weg')

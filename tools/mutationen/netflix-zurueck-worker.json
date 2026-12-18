@@ -1,6 +1,6 @@
 [
  {
-  "name": "extension/melder.js:2476 Argumente getauscht akNetflixZurueckNeu",
+  "name": "extension/melder.js:2301 Argumente getauscht akNetflixZurueckNeu",
   "aenderungen": [
    {
     "datei": "extension/melder.js",
@@ -15,7 +15,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:19 Zahl 10 → 0",
+  "name": "extension/netflix-zurueckgestellt.js:24 Zahl 10 → 0",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -31,7 +31,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:19 Zahl 60 → 0",
+  "name": "extension/netflix-zurueckgestellt.js:24 Zahl 60 → 0",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -46,7 +46,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:19 Zahl 1000 → 0",
+  "name": "extension/netflix-zurueckgestellt.js:24 Zahl 1000 → 0",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -61,7 +61,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:101 > → >=",
+  "name": "extension/netflix-zurueckgestellt.js:178 > → >=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -76,7 +76,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:101 > → <=",
+  "name": "extension/netflix-zurueckgestellt.js:178 > → <=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -91,7 +91,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:113 Argumente getauscht zurueckEintraege",
+  "name": "extension/netflix-zurueckgestellt.js:190 Argumente getauscht zurueckEintraege",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -106,7 +106,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:116 || → &&",
+  "name": "extension/netflix-zurueckgestellt.js:193 || → &&",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -121,7 +121,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:116 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:193 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -136,7 +136,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:116 && → ||",
+  "name": "extension/netflix-zurueckgestellt.js:193 && → ||",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -151,7 +151,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:116 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:193 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -166,7 +166,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:116 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:193 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -181,7 +181,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:118 > → >=",
+  "name": "extension/netflix-zurueckgestellt.js:195 > → >=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -196,7 +196,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:118 > → <=",
+  "name": "extension/netflix-zurueckgestellt.js:195 > → <=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -211,7 +211,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:118 Zahl 0 → 1",
+  "name": "extension/netflix-zurueckgestellt.js:195 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -226,7 +226,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:121 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:198 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -241,7 +241,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:123 Argumente getauscht o.holen",
+  "name": "extension/netflix-zurueckgestellt.js:200 Argumente getauscht o.holen",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -256,7 +256,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:132 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:209 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -271,7 +271,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:140 Argumente getauscht setTimeout",
+  "name": "extension/netflix-zurueckgestellt.js:217 Argumente getauscht setTimeout",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -286,7 +286,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:146 Argumente getauscht globalThis.akKontext.lesen",
+  "name": "extension/netflix-zurueckgestellt.js:223 Argumente getauscht globalThis.akKontext.lesen",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -301,7 +301,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:152 || → &&",
+  "name": "extension/netflix-zurueckgestellt.js:230 || → &&",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -316,7 +316,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:152 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:230 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -331,7 +331,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:154 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:232 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -346,7 +346,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:154 Argumente getauscht warten",
+  "name": "extension/netflix-zurueckgestellt.js:232 Argumente getauscht warten",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -361,7 +361,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:156 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:234 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -376,7 +376,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:167 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:245 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -391,7 +391,7 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:183 Argumente getauscht zurueckMitMelden",
+  "name": "extension/netflix-zurueckgestellt.js:317 Argumente getauscht zurueckMitMelden",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
@@ -406,7 +406,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:105 Argumente getauscht leseZurueck",
+  "name": "worker/src/pruefung-zurueck.ts:117 Argumente getauscht leseZurueck",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -420,7 +420,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:106 Argumente getauscht ohneZurueck",
+  "name": "worker/src/pruefung-zurueck.ts:118 Argumente getauscht ohneZurueck",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -434,7 +434,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-stand.ts:113 Argumente getauscht rechneAnbieter",
+  "name": "worker/src/pruefung-stand.ts:116 Argumente getauscht rechneAnbieter",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-stand.ts",
@@ -448,7 +448,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:22 Argumente getauscht kontext.antwort",
+  "name": "worker/src/pruefung-zurueck-route.ts:23 Argumente getauscht kontext.antwort",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -462,7 +462,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:22 Zahl 400 → 0",
+  "name": "worker/src/pruefung-zurueck-route.ts:23 Zahl 400 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -476,7 +476,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:25 Argumente getauscht pruefeZurueck",
+  "name": "worker/src/pruefung-zurueck-route.ts:26 Argumente getauscht pruefeZurueck",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -490,7 +490,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:27 Aufruf entfernt",
+  "name": "worker/src/pruefung-zurueck-route.ts:28 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -504,7 +504,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:27 Argumente getauscht ablehnungLoggen",
+  "name": "worker/src/pruefung-zurueck-route.ts:28 Argumente getauscht ablehnungLoggen",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -518,7 +518,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:28 Argumente getauscht kontext.antwort",
+  "name": "worker/src/pruefung-zurueck-route.ts:29 Argumente getauscht kontext.antwort",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -532,7 +532,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:30 Argumente getauscht mitTagesdeckel",
+  "name": "worker/src/pruefung-zurueck-route.ts:31 Argumente getauscht mitTagesdeckel",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -546,7 +546,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:32 Aufruf entfernt",
+  "name": "worker/src/pruefung-zurueck-route.ts:33 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -560,7 +560,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:32 Argumente getauscht speichereZurueck",
+  "name": "worker/src/pruefung-zurueck-route.ts:33 Argumente getauscht speichereZurueck",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -574,7 +574,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:36 Aufruf entfernt",
+  "name": "worker/src/pruefung-zurueck-route.ts:37 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -588,7 +588,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:36 Argumente getauscht ablehnungLoggen",
+  "name": "worker/src/pruefung-zurueck-route.ts:37 Argumente getauscht ablehnungLoggen",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -602,7 +602,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:36 Zahl 503 → 0",
+  "name": "worker/src/pruefung-zurueck-route.ts:37 Zahl 503 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -616,7 +616,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck-route.ts:37 Argumente getauscht k.antwort",
+  "name": "worker/src/pruefung-zurueck-route.ts:38 Argumente getauscht k.antwort",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck-route.ts",
@@ -630,7 +630,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:16 Zahl 2000 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:17 Zahl 2000 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -658,7 +658,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:18 Zahl 24 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:19 Zahl 24 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -672,7 +672,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:18 Zahl 3600 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:19 Zahl 3600 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -687,7 +687,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:18 Zahl 1000 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:19 Zahl 1000 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -702,7 +702,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:19 Zahl 80 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:20 Zahl 80 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -716,7 +716,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:27 ?: Zweige vertauscht",
+  "name": "worker/src/pruefung-zurueck.ts:35 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -730,7 +730,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:27 && → ||",
+  "name": "worker/src/pruefung-zurueck.ts:35 && → ||",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -744,7 +744,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:27 === → !==",
+  "name": "worker/src/pruefung-zurueck.ts:35 === → !==",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -758,7 +758,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:28 || → &&",
+  "name": "worker/src/pruefung-zurueck.ts:36 || → &&",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -772,7 +772,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:28 !== → ===",
+  "name": "worker/src/pruefung-zurueck.ts:36 !== → ===",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -786,7 +786,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:29 Zahl 400 → 0",
+  "name": "worker/src/pruefung-zurueck.ts:37 Zahl 400 → 0",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -800,7 +800,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:32 || → &&",
+  "name": "worker/src/pruefung-zurueck.ts:40 || → &&",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -814,7 +814,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:32 || → &&",
+  "name": "worker/src/pruefung-zurueck.ts:40 || → &&",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -828,7 +828,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:32 !== → ===",
+  "name": "worker/src/pruefung-zurueck.ts:40 !== → ===",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -842,7 +842,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:35 > → >=",
+  "name": "worker/src/pruefung-zurueck.ts:43 > → >=",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -856,7 +856,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:35 > → <=",
+  "name": "worker/src/pruefung-zurueck.ts:43 > → <=",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -870,7 +870,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:39 ?: Zweige vertauscht",
+  "name": "worker/src/pruefung-zurueck.ts:47 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -884,7 +884,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:39 && → ||",
+  "name": "worker/src/pruefung-zurueck.ts:47 && → ||",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -898,7 +898,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:39 === → !==",
+  "name": "worker/src/pruefung-zurueck.ts:47 === → !==",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -912,7 +912,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:40 || → &&",
+  "name": "worker/src/pruefung-zurueck.ts:48 || → &&",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -926,7 +926,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:40 || → &&",
+  "name": "worker/src/pruefung-zurueck.ts:48 || → &&",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -940,7 +940,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:40 !== → ===",
+  "name": "worker/src/pruefung-zurueck.ts:48 !== → ===",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -954,7 +954,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:41 <= → <",
+  "name": "worker/src/pruefung-zurueck.ts:49 <= → <",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -968,7 +968,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:41 <= → >",
+  "name": "worker/src/pruefung-zurueck.ts:49 <= → >",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -982,7 +982,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:42 ?: Zweige vertauscht",
+  "name": "worker/src/pruefung-zurueck.ts:50 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -996,7 +996,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:42 === → !==",
+  "name": "worker/src/pruefung-zurueck.ts:50 === → !==",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1010,7 +1010,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:42 Argumente getauscht w.grund.slice",
+  "name": "worker/src/pruefung-zurueck.ts:50 Argumente getauscht w.grund.slice",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1024,7 +1024,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:42 Zahl 0 → 1",
+  "name": "worker/src/pruefung-zurueck.ts:50 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1038,7 +1038,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:50 Aufruf entfernt",
+  "name": "worker/src/pruefung-zurueck.ts:61 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1052,7 +1052,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:50 Argumente getauscht env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind",
+  "name": "worker/src/pruefung-zurueck.ts:61 Argumente getauscht env.DB.prepare(\n    `INSERT INTO pruefung_zurueck (plattform, daten, gemeldet_am, ext_version) VALUES (?1, ?2, ?3, ?4)\n     ON CONFLICT(plattform) DO UPDATE SET daten = excluded.daten, gemeldet_am = excluded.gemeldet_am, ext_version = excluded.ext_version\n     WHERE pruefung_zurueck.daten <> excluded.daten`,\n  )\n    .bind",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1066,7 +1066,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:70 !== → ===",
+  "name": "worker/src/pruefung-zurueck.ts:81 !== → ===",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1080,7 +1080,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:77 && → ||",
+  "name": "worker/src/pruefung-zurueck.ts:88 && → ||",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1094,7 +1094,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:77 === → !==",
+  "name": "worker/src/pruefung-zurueck.ts:88 === → !==",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1108,7 +1108,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:77 > → >=",
+  "name": "worker/src/pruefung-zurueck.ts:88 > → >=",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1122,7 +1122,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:77 > → <=",
+  "name": "worker/src/pruefung-zurueck.ts:88 > → <=",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1136,7 +1136,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:78 Aufruf entfernt",
+  "name": "worker/src/pruefung-zurueck.ts:89 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1150,7 +1150,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:78 Argumente getauscht ergebnis.set",
+  "name": "worker/src/pruefung-zurueck.ts:89 Argumente getauscht ergebnis.set",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1164,7 +1164,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:93 && → ||",
+  "name": "worker/src/pruefung-zurueck.ts:105 && → ||",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1178,7 +1178,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:93 !== → ===",
+  "name": "worker/src/pruefung-zurueck.ts:105 !== → ===",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1192,7 +1192,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:93 Argumente getauscht Object.hasOwn",
+  "name": "worker/src/pruefung-zurueck.ts:105 Argumente getauscht Object.hasOwn",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1206,7 +1206,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:95 Argumente getauscht a.ziele.slice",
+  "name": "worker/src/pruefung-zurueck.ts:107 Argumente getauscht a.ziele.slice",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
@@ -1220,7 +1220,7 @@
   ]
  },
  {
-  "name": "worker/src/pruefung.ts:97 === → !==",
+  "name": "worker/src/pruefung.ts:16 === → !==",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung.ts",

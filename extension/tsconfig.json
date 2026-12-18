@@ -23,6 +23,7 @@
     "durchgang-ende.js",
     "disney-zurueck-melden.js",
     "melde-sperre.js",
+    "sichtbarer-takt.js",
     "netflix-alle-staffeln.js",
     "netflix-staffelwahl.js",
     "netflix-staffelzaehlung.js",

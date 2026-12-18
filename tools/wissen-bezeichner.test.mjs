@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync as lies, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AUSGENOMMEN, BELEG, ausgenommen, ausnahmeUrteil, basisFehler, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, leseFremd, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
+import { AUSGENOMMEN, BELEG, aenderungenVon, ausgenommen, ausnahmeUrteil, basisFehler, beruehrtName, bezeichnerVon, fremdFehler, gitPruefer, hatBeleg, leseFremd, kandidaten, neueGrenze, urteil, veraltet, vermerkAusnahme, woerter } from './wissen-bezeichner.mjs'
 
 assert.equal(process.exitCode, undefined, 'der Import startet main() nicht')
 const z = (r) => r.veraltet.map((e) => `${e.zeile}:${e.name}${e.datiert ? '*' : ''}`).join(' ')
@@ -124,25 +124,67 @@ const warnungen = []
 assert.equal(z(veraltet(textBeleg, new Set(), echt, (w) => warnungen.push(`${w.zeile}:${w.name}`))), '1:alphaEinsBis 2:gammaDrei', 'je Name geurteilt: a1b2c3d trägt gammaDrei, nicht alphaEinsBis; b2c3d4e1 trägt nichts')
 assert.deepEqual(warnungen, ['3:gammaDrei'], 'nicht prüfbar: Warnung statt Fehler')
 assert.equal(z(veraltet(textBeleg, new Set(), echt)), '1:alphaEinsBis 2:gammaDrei', 'ohne warn-Hörer wirft ein nicht prüfbarer Beleg nicht')
-// gitPruefer mit Attrappe: Exit-Codes von cat-file (Commit da?) und log -S (berührt?) und flacher Klon.
+// Diff eines Commits lesen (reine Logik): je Datei die hinzugefügten und entfernten Zeilen; Kopfzeilen und Pfade zählen nicht.
+const patchBeispiel = ['diff --git a/x/fooBar.ts b/x/fooBar.ts', '--- a/x/fooBar.ts', '+++ b/x/fooBar.ts', '@@ -1 +1 @@', '-alt fooBar', '+neu', '@@ -9,0 +10 @@', '+noch fooBar fooBar', 'diff --git a/y.ts b/y.ts', '--- a/y.ts', '+++ b/y.ts', '@@ -1 +1 @@', '-fooBar', '+fooBar'].join('\n')
+assert.deepEqual(aenderungenVon(patchBeispiel), [{ plus: ['neu', 'noch fooBar fooBar'], minus: ['alt fooBar'] }, { plus: ['fooBar'], minus: ['fooBar'] }])
+assert.deepEqual(aenderungenVon(''), [], 'Merge-Commit oder leerer Commit: kein Diff')
+assert.equal(beruehrtName(aenderungenVon(patchBeispiel), 'fooBar'), true, 'Datei 1: 1 → 2 Vorkommen')
+assert.equal(beruehrtName(aenderungenVon(['diff --git a/a b/a', '@@ -1 +1 @@', '-fooBar', '+fooBar'].join('\n')), 'fooBar'), false, 'gleiche Zahl in derselben Datei: berührt nicht')
+assert.equal(beruehrtName(aenderungenVon(['diff --git a/a b/a', '@@ -1 +1 @@', '-fooBar', '+x', 'diff --git a/b b/b', '@@ -1 +1 @@', '-y', '+fooBar'].join('\n')), 'fooBar'), true, 'Zahl je Datei, nicht über Dateien summiert (-S wie git)')
+assert.equal(beruehrtName(aenderungenVon(patchBeispiel), 'x/fooBar'), false, 'der Pfad in der Kopfzeile ist kein Fundort')
+assert.equal(beruehrtName(aenderungenVon(patchBeispiel), 'bazQux'), false)
+// gitPruefer mit Attrappe: Diff (diff-tree), alter Weg bei Fehlschlag (cat-file: Commit da?, log -S: berührt?) und flacher Klon.
 const aufrufe = []
-const gitAttrappe = (flach, vorhanden, beruehrt) => (_w, args) => {
+const diffOhne = 'diff --git a/b b/b\n@@ -1 +1 @@\n-x\n+y\n'
+const diffMitName = 'diff --git a/a b/a\n@@ -1 +1 @@\n-alt\n+neu fooBar\n'
+const gitAttrappe = (flach, vorhanden, beruehrt, diffGeht = false) => (_w, args) => {
   aufrufe.push(args.join(' '))
+  if (args[0] === 'diff-tree') return diffGeht ? { status: 0, stdout: beruehrt ? diffMitName : diffOhne } : { status: vorhanden ? null : 128, stdout: '', stderr: vorhanden ? '' : "fatal: ambiguous argument 'a1b2c3d^{commit}': unknown revision or path not in the working tree.\n" }
   if (args[0] === 'cat-file') return { status: vorhanden ? 0 : 1, stdout: '' }
   if (args[0] === 'rev-parse') return { status: 0, stdout: `${flach}\n` }
   return { status: 0, stdout: beruehrt ? 'abc\n' : '' }
 }
 assert.equal(gitPruefer('.', gitAttrappe(false, true, true))('a1b2c3d', 'fooBar'), 'ok')
-assert.ok(aufrufe.includes('log -SfooBar --format=%H -n1 a1b2c3d^!'), `nur dieser Commit, nur dieser Name: ${aufrufe}`)
+assert.ok(aufrufe.includes('log -SfooBar --format=%H -n1 a1b2c3d^!'), `alter Weg: nur dieser Commit, nur dieser Name: ${aufrufe}`)
 assert.equal(gitPruefer('.', gitAttrappe(false, true, false))('a1b2c3d', 'fooBar'), 'nein', 'Commit da, Name nicht berührt')
 assert.equal(gitPruefer('.', gitAttrappe(false, false, true))('a1b2c3d', 'fooBar'), 'nein', 'voller Klon, Commit fehlt: erfunden')
 assert.equal(gitPruefer('.', gitAttrappe(true, false, true))('a1b2c3d', 'fooBar'), 'unbekannt', 'flacher Klon, Commit fehlt: nicht prüfbar')
 assert.equal(gitPruefer('.', gitAttrappe(true, true, false))('a1b2c3d', 'fooBar'), 'nein', 'flacher Klon, Commit da, Name nicht berührt: geprüft')
 aufrufe.length = 0
+assert.equal(gitPruefer('.', gitAttrappe(false, true, true, true))('a1b2c3d', 'fooBar'), 'ok', 'Diff liest den Namen')
+assert.equal(gitPruefer('.', gitAttrappe(false, true, false, true))('a1b2c3d', 'fooBar'), 'nein', 'Diff ohne den Namen')
+assert.ok(!aufrufe.some((a) => a.startsWith('log ') || a.startsWith('cat-file')), `geht der Diff, braucht es weder log noch cat-file: ${aufrufe}`)
+aufrufe.length = 0
+const einDiff = gitPruefer('.', gitAttrappe(false, true, true, true))
+for (const name of ['fooBar', 'barBaz', 'quxQux']) einDiff('a1b2c3d', name)
+assert.equal(aufrufe.length, 1, 'ein Prozess je Commit, nicht je Name')
+aufrufe.length = 0
+// Flacher Klon, Commit fehlt: ein diff-tree und ein rev-parse für alle Namen, kein cat-file (der Prozessweg darf dort nicht doppelt laufen).
+const fehlt = gitPruefer('.', gitAttrappe(true, false, true))
+for (const name of ['fooBar', 'barBaz', 'quxQux']) assert.equal(fehlt('a1b2c3d', name), 'unbekannt')
+assert.deepEqual(aufrufe.map((a) => a.split(' ')[0]), ['diff-tree', 'rev-parse'], `fehlender Commit: ein diff-tree, ein rev-parse, kein cat-file: ${aufrufe}`)
+aufrufe.length = 0
+// Diff nicht lesbar, Commit da (zu groß): cat-file einmal je Commit, dann log -S je Name.
+const zuGross = gitPruefer('.', gitAttrappe(false, true, true))
+for (const name of ['fooBar', 'barBaz']) assert.equal(zuGross('a1b2c3d', name), 'ok')
+assert.deepEqual(aufrufe.map((a) => a.split(' ')[0]), ['diff-tree', 'cat-file', 'log', 'log'], `ein cat-file je Commit, nicht je Name: ${aufrufe}`)
+aufrufe.length = 0
+// Diff ohne Fehlertext „unknown revision“ (anderer Fehlschlag), cat-file sagt „fehlt“: der alte Weg entscheidet (kein Kurzschluss, kein log).
+const anderer = (flach) => (_w, args) => {
+  aufrufe.push(args.join(' '))
+  if (args[0] === 'diff-tree') return { status: null, stdout: '' }
+  if (args[0] === 'cat-file') return { status: 1, stdout: '' }
+  if (args[0] === 'rev-parse') return { status: 0, stdout: `${flach}\n` }
+  return { status: 0, stdout: 'abc\n' }
+}
+assert.equal(gitPruefer('.', anderer(true))('a1b2c3d', 'fooBar'), 'unbekannt', 'cat-file: fehlt, flacher Klon')
+assert.equal(gitPruefer('.', anderer(false))('a1b2c3d', 'fooBar'), 'nein', 'cat-file: fehlt, voller Klon: erfunden')
+assert.ok(!aufrufe.some((a) => a.startsWith('log ')), `fehlender Commit: kein log: ${aufrufe}`)
+aufrufe.length = 0
 const gemerkt = gitPruefer('.', gitAttrappe(false, true, true))
 gemerkt('a1b2c3d', 'fooBar')
 gemerkt('a1b2c3d', 'fooBar')
-assert.equal(aufrufe.length, 2, 'dasselbe Paar wird einmal gefragt (cat-file, log)')
+assert.equal(aufrufe.length, 3, 'dasselbe Paar wird einmal gefragt (diff-tree, cat-file, log)')
 console.log('  ✓ Beleg-Commit: existiert und berührt den Namen; erfunden, falscher Commit, flacher Klon')
 
 // Liste fremder Namen (reine Logik): Quelle Pflicht, Name im Code ist eigen, ungenannt warnt.

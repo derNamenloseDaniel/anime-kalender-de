@@ -12,7 +12,7 @@ const FUNKTION = 'schreibeZusatzdateien'
 const aufruf = (n: ts.Node | undefined, name: string): n is ts.CallExpression =>
   n !== undefined && ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === name
 
-/** Alle Abweichungen von `writeJson(`${OUT}/franchises.json`, markiereAnbieterStaffeln(markiereEigeneWerke(markiereRemakes(reihen, <Titel>), mitStaffelTiteln(<Handlisten>, <Titel>)), titles.values()))`. */
+/** Alle Abweichungen von `writeJson(`${OUT}/franchises.json`, markiereAnbieterStaffeln(markiereEigeneWerke(markiereUnterreihen(markiereRemakes(reihen, <Titel>)), mitStaffelTiteln(<Handlisten>, <Titel>)), titles.values()))`. */
 export function verdrahtungsFehler(quelltext: string): string[] {
   const datei = ts.createSourceFile('x.ts', quelltext, ts.ScriptTarget.Latest, true)
   const rumpf = datei.statements.find((s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === FUNKTION)?.body
@@ -32,7 +32,9 @@ export function verdrahtungsFehler(quelltext: string): string[] {
   }
   const eigene = aussen.arguments[0]
   if (!aufruf(eigene, 'markiereEigeneWerke') || eigene.arguments.length !== 2 || !aufruf(eigene.arguments[1], 'mitStaffelTiteln')) return ['franchises.json muss aus markiereEigeneWerke(<Reihen>, mitStaffelTiteln(…)) kommen']
-  const remakes = eigene.arguments[0]
+  const unterreihen = eigene.arguments[0]
+  if (!aufruf(unterreihen, 'markiereUnterreihen') || unterreihen.arguments.length !== 1) return ['markiereEigeneWerke muss die Reihen aus markiereUnterreihen(markiereRemakes(…)) bekommen']
+  const remakes = unterreihen.arguments[0]
   if (!aufruf(remakes, 'markiereRemakes')) return ['markiereEigeneWerke muss die Reihen aus markiereRemakes(reihen, <Titel>) bekommen']
   if (remakes.arguments.length !== 2) fehler.push(`markiereRemakes braucht genau Reihen und Titel (gefunden: ${remakes.arguments.length} Argumente)`)
   if (remakes.arguments[0]?.getText(datei) !== 'reihen') fehler.push(`markiereRemakes muss die Reihen bekommen (gefunden: ${remakes.arguments[0]?.getText(datei)})`)
@@ -64,6 +66,8 @@ const abweichungen: [string, string][] = [
   ['Titel aus der Bau-Karte statt der ausgelieferten (ohne aniSearch-Kennung)', quelle.replace(AUFRUF, 'markiereRemakes(reihen, [...titles.values()])')],
   ['falsche Reihen', quelle.replace(AUFRUF, 'markiereRemakes({}, fuerReihen)')],
   ['Staffel-Titel nicht als eigene Werke', quelle.replace(', mitStaffelTiteln(ladeAlleEigenenWerke(), titles.values())', '')],
+  ['Unterreihen nicht markiert', quelle.replace('markiereUnterreihen(' + AUFRUF + ')', AUFRUF)],
+  ['Unterreihen-Aufruf hinter `0 &&`', quelle.replace('markiereUnterreihen(' + AUFRUF + ')', '0 && markiereUnterreihen(' + AUFRUF + ')')],
   ['Aufruf mit drittem Argument', quelle.replace(AUFRUF, 'markiereRemakes(reihen, fuerReihen, {})')],
   ['Aufruf außerhalb der Schreibzeile', quelle.replace(AUFRUF, 'reihen').replace('  writeJson(`${OUT}/franchises.json`', `  ${AUFRUF}\n  writeJson(\`\${OUT}/franchises.json\``)],
   ['Anbieter-Zuschnitt fehlt', quelle.replace('markiereAnbieterStaffeln(markiereEigeneWerke(', 'markiereEigeneWerke(').replace('titles.values())), titles.values()))', 'titles.values())))')],

@@ -3,6 +3,7 @@ import { anzeigeName } from '../../shared/titles.ts'
 import { crunchyrollSeriesId } from '../lib/crunchyroll.ts'
 import { staffelStandVon } from '../../shared/staffel-zaehlung.ts'
 import { einzigeStaffelDerLinie, remakeVonDerReihe } from './remake-von.ts'
+import { unterreihenBeginne } from './unterreihe.ts'
 
 /**
  * Die Staffelnummer eines Titels in seiner Reihe, so wie das Panel sie zählt (`staffelStaende`) — auch für eine
@@ -13,8 +14,10 @@ export function staffelDesTitels(t: Title, titles: Iterable<Title>, remakeQuelle
   if (t.franchiseId === undefined) return undefined
   const reihe = [...titles].filter((x) => x.franchiseId === t.franchiseId)
   const remakeVon = remakeVonDerReihe(reihe, remakeQuellen)
+  const beginne = unterreihenBeginne()
   const teile = reihe.map((x) => ({
     remakeVon: remakeVon.get(x.id),
+    neueZaehlung: beginne.has(x.id),
     id: x.id,
     name: anzeigeName(x),
     format: x.format,
@@ -26,7 +29,7 @@ export function staffelDesTitels(t: Title, titles: Iterable<Title>, remakeQuelle
   }))
   const stand = staffelStandVon(teile, t.id)
   if (stand) return stand.teil === undefined ? stand.staffel : undefined
-  return einzigeStaffelDerLinie(reihe, remakeVon, t.id) ? 1 : undefined
+  return einzigeStaffelDerLinie(reihe, remakeVon, t.id, beginne) ? 1 : undefined
 }
 
 /** „Staffel 3“ / „Season 3“ am Ende des Staffelnamens im Katalog. */

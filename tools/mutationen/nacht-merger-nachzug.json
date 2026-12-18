@@ -188,7 +188,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:538 Ablauf: Riegel zählt nicht",
+    "name": "tools/nacht-merger.mjs:542 Ablauf: Riegel zählt nicht",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:521 Ablauf: Vorgänger nie gefragt",
+    "name": "tools/nacht-merger.mjs:525 Ablauf: Vorgänger nie gefragt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:320 Ablauf: Kandidat ohne Vorgänger-Prüfung",
+    "name": "tools/nacht-merger.mjs:324 Ablauf: Kandidat ohne Vorgänger-Prüfung",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -230,7 +230,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:659 Ablauf: DIRTY-PRs auf main nie nachgezogen",
+    "name": "tools/nacht-merger.mjs:663 Ablauf: DIRTY-PRs auf main nie nachgezogen",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",

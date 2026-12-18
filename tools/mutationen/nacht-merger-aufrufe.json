@@ -4,7 +4,7 @@
     "aenderungen": []
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:88 Parameter-Vorgabe → 0 gemergt",
+    "name": "tools/nacht-merger-welt.mjs:89 Parameter-Vorgabe → 0 gemergt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -19,7 +19,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Parameter am Aufrufort entfernt speicher.has (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:92 Parameter am Aufrufort entfernt speicher.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -34,7 +34,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Aufruf entfernt",
+    "name": "tools/nacht-merger-welt.mjs:92 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -49,7 +49,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Argumente getauscht speicher.set",
+    "name": "tools/nacht-merger-welt.mjs:92 Argumente getauscht speicher.set",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -64,7 +64,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Parameter am Aufrufort entfernt speicher.set (1. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:92 Parameter am Aufrufort entfernt speicher.set (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -79,7 +79,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Parameter am Aufrufort entfernt speicher.set (2. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:92 Parameter am Aufrufort entfernt speicher.set (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -94,7 +94,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Argument → Nachbar speicher.set (1. durch 2.)",
+    "name": "tools/nacht-merger-welt.mjs:92 Argument → Nachbar speicher.set (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -109,7 +109,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Argument → Nachbar speicher.set (2. durch 1.)",
+    "name": "tools/nacht-merger-welt.mjs:92 Argument → Nachbar speicher.set (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -124,7 +124,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:92 Anweisung → if (false)",
+    "name": "tools/nacht-merger-welt.mjs:93 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -139,7 +139,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:92 Parameter am Aufrufort entfernt speicher.get (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:93 Parameter am Aufrufort entfernt speicher.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:94 Anweisung → if (false)",
+    "name": "tools/nacht-merger-welt.mjs:95 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -169,7 +169,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 === → !==",
+    "name": "tools/nacht-merger-welt.mjs:96 === → !==",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt args.join (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt args.join (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -199,7 +199,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -214,7 +214,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt JSON.parse(gemerkt('ersetzer', () => gh(args))).filter (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt JSON.parse(gemerkt('ersetzer', () => gh(args))).filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -229,7 +229,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -244,7 +244,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Argumente getauscht gemerkt",
+    "name": "tools/nacht-merger-welt.mjs:96 Argumente getauscht gemerkt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -259,7 +259,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt gemerkt (1. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gemerkt (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -274,7 +274,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt gemerkt (2. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gemerkt (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -289,7 +289,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -304,7 +304,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:95 Parameter am Aufrufort entfernt gemergt.has (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gemergt.has (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -319,7 +319,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 && → ||",
+    "name": "tools/nacht-merger-welt.mjs:97 && → ||",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -334,7 +334,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 && → ||",
+    "name": "tools/nacht-merger-welt.mjs:97 && → ||",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -349,7 +349,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 === → !==",
+    "name": "tools/nacht-merger-welt.mjs:97 === → !==",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -364,7 +364,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Zahl 0 → 1",
+    "name": "tools/nacht-merger-welt.mjs:97 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -379,7 +379,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt FESTER_COMMIT.test (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt FESTER_COMMIT.test (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -394,7 +394,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Zahl 1 → 0",
+    "name": "tools/nacht-merger-welt.mjs:97 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -409,7 +409,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt args.includes (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt args.includes (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -424,7 +424,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Argumente getauscht gemerkt",
+    "name": "tools/nacht-merger-welt.mjs:97 Argumente getauscht gemerkt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -439,7 +439,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gemerkt (1. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt gemerkt (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -454,7 +454,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gemerkt (2. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt gemerkt (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -469,7 +469,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt JSON.stringify (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -484,7 +484,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:96 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -499,7 +499,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:97 Anweisung → if (false)",
+    "name": "tools/nacht-merger-welt.mjs:98 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -514,7 +514,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:97 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:98 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -529,7 +529,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:216 Argumente getauscht mitLaufSpeicher",
+    "name": "tools/nacht-merger-welt.mjs:217 Argumente getauscht mitLaufSpeicher",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -544,7 +544,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:216 Parameter am Aufrufort entfernt mitLaufSpeicher (1. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:217 Parameter am Aufrufort entfernt mitLaufSpeicher (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -559,7 +559,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:216 Parameter am Aufrufort entfernt mitLaufSpeicher (2. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:217 Parameter am Aufrufort entfernt mitLaufSpeicher (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -574,7 +574,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:216 Argument → Nachbar mitLaufSpeicher (1. durch 2.)",
+    "name": "tools/nacht-merger-welt.mjs:217 Argument → Nachbar mitLaufSpeicher (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -589,7 +589,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:216 Argument → Nachbar mitLaufSpeicher (2. durch 1.)",
+    "name": "tools/nacht-merger-welt.mjs:217 Argument → Nachbar mitLaufSpeicher (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -604,7 +604,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:251 Objekt-Eigenschaft entfernt pfade",
+    "name": "tools/nacht-merger-welt.mjs:252 Objekt-Eigenschaft entfernt pfade",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -619,7 +619,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:251 Parameter am Aufrufort entfernt zeilen (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:252 Parameter am Aufrufort entfernt zeilen (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -634,7 +634,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:251 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:252 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -649,7 +649,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:253 Objekt-Eigenschaft entfernt kommentare",
+    "name": "tools/nacht-merger-welt.mjs:254 Objekt-Eigenschaft entfernt kommentare",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -664,7 +664,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:247 Parameter am Aufrufort entfernt zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:248 Parameter am Aufrufort entfernt zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -679,7 +679,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:247 Parameter am Aufrufort entfernt zeilen (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:248 Parameter am Aufrufort entfernt zeilen (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -694,7 +694,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:247 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:248 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -709,7 +709,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:247 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:248 Parameter am Aufrufort entfernt JSON.parse (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -724,7 +724,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:269 Argumente getauscht nachrechnenMain",
+    "name": "tools/nacht-merger-welt.mjs:270 Argumente getauscht nachrechnenMain",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -739,7 +739,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:269 Parameter am Aufrufort entfernt nachrechnenMain (1. von 3)",
+    "name": "tools/nacht-merger-welt.mjs:270 Parameter am Aufrufort entfernt nachrechnenMain (1. von 3)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -754,7 +754,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:269 Parameter am Aufrufort entfernt nachrechnenMain (2. von 3)",
+    "name": "tools/nacht-merger-welt.mjs:270 Parameter am Aufrufort entfernt nachrechnenMain (2. von 3)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -769,7 +769,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:269 Parameter am Aufrufort entfernt nachrechnenMain (3. von 3)",
+    "name": "tools/nacht-merger-welt.mjs:270 Parameter am Aufrufort entfernt nachrechnenMain (3. von 3)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -784,7 +784,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:269 Parameter am Aufrufort entfernt String (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:270 Parameter am Aufrufort entfernt String (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -799,7 +799,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:269 Parameter am Aufrufort entfernt meldungen.push (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:270 Parameter am Aufrufort entfernt meldungen.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -814,7 +814,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:279 Objekt-Eigenschaft entfernt merge",
+    "name": "tools/nacht-merger-welt.mjs:280 Objekt-Eigenschaft entfernt merge",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -829,7 +829,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:280 Aufruf entfernt",
+    "name": "tools/nacht-merger-welt.mjs:281 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -844,7 +844,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:280 Argumente getauscht mergeMit5xxPruefung",
+    "name": "tools/nacht-merger-welt.mjs:281 Argumente getauscht mergeMit5xxPruefung",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -859,7 +859,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:280 Parameter am Aufrufort entfernt mergeMit5xxPruefung (1. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:281 Parameter am Aufrufort entfernt mergeMit5xxPruefung (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -874,7 +874,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:280 Parameter am Aufrufort entfernt mergeMit5xxPruefung (2. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:281 Parameter am Aufrufort entfernt mergeMit5xxPruefung (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -889,7 +889,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:280 Argument → Nachbar mergeMit5xxPruefung (1. durch 2.)",
+    "name": "tools/nacht-merger-welt.mjs:281 Argument → Nachbar mergeMit5xxPruefung (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -904,7 +904,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:280 Argument → Nachbar mergeMit5xxPruefung (2. durch 1.)",
+    "name": "tools/nacht-merger-welt.mjs:281 Argument → Nachbar mergeMit5xxPruefung (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -919,7 +919,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:281 Aufruf entfernt",
+    "name": "tools/nacht-merger-welt.mjs:282 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -934,7 +934,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:281 Parameter am Aufrufort entfernt gemergt.add (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:282 Parameter am Aufrufort entfernt gemergt.add (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
@@ -949,7 +949,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:294 Aufruf entfernt",
+    "name": "tools/nacht-merger.mjs:298 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -964,7 +964,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:294 Parameter am Aufrufort entfernt vorKandidaten.push (1. von 1)",
+    "name": "tools/nacht-merger.mjs:298 Parameter am Aufrufort entfernt vorKandidaten.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -979,7 +979,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:296 Anweisung → if (false)",
+    "name": "tools/nacht-merger.mjs:300 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -994,7 +994,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:318 Parameter am Aufrufort entfernt welt.details (1. von 1)",
+    "name": "tools/nacht-merger.mjs:322 Parameter am Aufrufort entfernt welt.details (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1009,7 +1009,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:319 Parameter am Aufrufort entfernt kandidat (1. von 1)",
+    "name": "tools/nacht-merger.mjs:323 Parameter am Aufrufort entfernt kandidat (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1024,7 +1024,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:325 Objekt-Eigenschaft entfernt ...",
+    "name": "tools/nacht-merger.mjs:329 Objekt-Eigenschaft entfernt ...",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1039,7 +1039,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:325 Objekt-Eigenschaft entfernt grund",
+    "name": "tools/nacht-merger.mjs:329 Objekt-Eigenschaft entfernt grund",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1054,7 +1054,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:327 Aufruf entfernt",
+    "name": "tools/nacht-merger.mjs:331 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1069,7 +1069,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:327 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
+    "name": "tools/nacht-merger.mjs:331 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1084,7 +1084,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:328 Anweisung → if (false)",
+    "name": "tools/nacht-merger.mjs:332 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1099,7 +1099,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:644 Argumente getauscht sammleVorKandidaten",
+    "name": "tools/nacht-merger.mjs:648 Argumente getauscht sammleVorKandidaten",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1114,7 +1114,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:644 Parameter am Aufrufort entfernt sammleVorKandidaten (1. von 2)",
+    "name": "tools/nacht-merger.mjs:648 Parameter am Aufrufort entfernt sammleVorKandidaten (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1129,7 +1129,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:644 Parameter am Aufrufort entfernt sammleVorKandidaten (2. von 2)",
+    "name": "tools/nacht-merger.mjs:648 Parameter am Aufrufort entfernt sammleVorKandidaten (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1144,7 +1144,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:644 Argument → Nachbar sammleVorKandidaten (1. durch 2.)",
+    "name": "tools/nacht-merger.mjs:648 Argument → Nachbar sammleVorKandidaten (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1159,7 +1159,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:644 Argument → Nachbar sammleVorKandidaten (2. durch 1.)",
+    "name": "tools/nacht-merger.mjs:648 Argument → Nachbar sammleVorKandidaten (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1202,7 +1202,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:653 Argumente getauscht reihenfolge",
+    "name": "tools/nacht-merger.mjs:657 Argumente getauscht reihenfolge",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1217,7 +1217,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:653 Parameter am Aufrufort entfernt reihenfolge (1. von 2)",
+    "name": "tools/nacht-merger.mjs:657 Parameter am Aufrufort entfernt reihenfolge (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1232,7 +1232,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:653 Parameter am Aufrufort entfernt reihenfolge (2. von 2)",
+    "name": "tools/nacht-merger.mjs:657 Parameter am Aufrufort entfernt reihenfolge (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1247,7 +1247,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:653 Argument → Nachbar reihenfolge (1. durch 2.)",
+    "name": "tools/nacht-merger.mjs:657 Argument → Nachbar reihenfolge (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1262,7 +1262,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:653 Argument → Nachbar reihenfolge (2. durch 1.)",
+    "name": "tools/nacht-merger.mjs:657 Argument → Nachbar reihenfolge (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1277,7 +1277,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:581 >= → >",
+    "name": "tools/nacht-merger.mjs:585 >= → >",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1292,7 +1292,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:581 >= → <",
+    "name": "tools/nacht-merger.mjs:585 >= → <",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1307,7 +1307,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:583 Aufruf entfernt",
+    "name": "tools/nacht-merger.mjs:587 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1322,7 +1322,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:583 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
+    "name": "tools/nacht-merger.mjs:587 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1337,7 +1337,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:585 Anweisung → if (false)",
+    "name": "tools/nacht-merger.mjs:589 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1366,7 +1366,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:552 Argumente getauscht pruefeKandidat",
+    "name": "tools/nacht-merger.mjs:556 Argumente getauscht pruefeKandidat",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1381,7 +1381,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:552 Parameter am Aufrufort entfernt pruefeKandidat (1. von 2)",
+    "name": "tools/nacht-merger.mjs:556 Parameter am Aufrufort entfernt pruefeKandidat (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1396,7 +1396,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:552 Parameter am Aufrufort entfernt pruefeKandidat (2. von 2)",
+    "name": "tools/nacht-merger.mjs:556 Parameter am Aufrufort entfernt pruefeKandidat (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1411,7 +1411,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:552 Argument → Nachbar pruefeKandidat (1. durch 2.)",
+    "name": "tools/nacht-merger.mjs:556 Argument → Nachbar pruefeKandidat (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1426,7 +1426,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:552 Argument → Nachbar pruefeKandidat (2. durch 1.)",
+    "name": "tools/nacht-merger.mjs:556 Argument → Nachbar pruefeKandidat (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1441,7 +1441,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:594 === → !==",
+    "name": "tools/nacht-merger.mjs:598 === → !==",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1456,7 +1456,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:599 Anweisung → if (false)",
+    "name": "tools/nacht-merger.mjs:603 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1485,7 +1485,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:660 Aufruf entfernt",
+    "name": "tools/nacht-merger.mjs:664 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1500,7 +1500,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:660 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
+    "name": "tools/nacht-merger.mjs:664 Parameter am Aufrufort entfernt welt.zeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1515,7 +1515,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:660 ?: Zweige vertauscht",
+    "name": "tools/nacht-merger.mjs:664 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1530,7 +1530,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:660 ?: Zweige vertauscht",
+    "name": "tools/nacht-merger.mjs:664 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1545,7 +1545,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:660 > → >=",
+    "name": "tools/nacht-merger.mjs:664 > → >=",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
@@ -1560,7 +1560,7 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:660 > → <=",
+    "name": "tools/nacht-merger.mjs:664 > → <=",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",

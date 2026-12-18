@@ -90,6 +90,7 @@ export function zaehlerWelt({ anzahl = 15, rotKette = [], beschreibung = {}, zug
       merges.push(n)
       return ''
     }
+    if (args[0] === 'api' && j.includes('workflows/pr-pruefer.yml/runs')) return '[]'
     if (args[0] === 'run' && args[1] === 'list') return j.includes('--jq') ? '' : '[]'
     throw new Error(`Zähl-gh kennt den Aufruf nicht: ${j}`)
   }

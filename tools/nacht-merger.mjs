@@ -27,6 +27,7 @@ import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.
 import { MERGER_LABEL, NACHPRUEFUNG_LABEL, brauchtNachpruefung, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
+import { pruefLaufAmKopf, pruefLaufText } from './pruefer-laeuft.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
 export const HOECHSTENS_VORGABE = 3
@@ -175,6 +176,9 @@ function kaltstartBuchen(welt, zeiten, pr) {
  */
 function toreVorMerge(welt, pr, z) {
   const zeiten = zeitenVon(z, pr.nummer)
+  // 18.12.2026 (PR 7246): läuft für diesen Kopf noch ein Prüfer, wird nicht gemergt; ein Abruffehler wirft und landet in `mergeKandidat` als „Abruf fehlgeschlagen“
+  const lauf = pruefLaufAmKopf(welt.prueferLaeufe(), pr.nummer, pr.kopf)
+  if (lauf !== null) return { grund: pruefLaufText(lauf), unentschieden: true }
   const r = messe(welt, zeiten, 'nachrechnen', () => nachrechnenMitWiederholung(welt, pr.nummer))
   // Exit 6: zug ist seit der Einzelprüfung weitergerückt, nur der Nachzug fehlt (`zugNachzug`)
   if (r.exit === EXIT_HINTER_ZUG) return { grund: `nachrechnen Exit ${r.exit}: ${r.text}`, hinterZug: true }

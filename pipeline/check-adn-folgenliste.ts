@@ -118,6 +118,21 @@ const tag = (n: number, folge: string) => ({ ...sendung(A, folge), start: `2026-
 const ausAdn = releasesAusTvProgramm([tag(20, 'Der Götterbote'), tag(27, 'Willkommen zum Windbeutel-Cup')], titles, [], verbunden)
 pruefe('A: beide Sichtungen nur bei ADN → beobachtet unter 2 und 4, nicht unter 1 und 2', JSON.stringify(ausAdn[0]?.schedule.observed) === JSON.stringify({ 2: '2026-09-20', 4: '2026-09-27' }), ausAdn[0]?.schedule)
 pruefe('A: Herkunft nennt ADN, Quelle ist ADN statt der führenden Liste', /Folgennummern aus den Folgentiteln von ADN/.test(ausAdn[0]?.herkunft ?? '') && ausAdn[0]?.sources.includes('https://animationdigitalnetwork.com/de') === true && !ausAdn[0]?.sources.includes('u'), ausAdn[0] && { herkunft: ausAdn[0].herkunft, sources: ausAdn[0].sources })
+const beob = (r: Release[]): string => JSON.stringify(r[0]?.schedule.observed)
+const lauf = (folgen: string[], nurVoll = false, wiki: WikiListen = verbunden): Release[] => releasesAusTvProgramm(folgen.map((f, i) => tag(10 + i, f)), titles, [], wiki, nurVoll)
+const GOETT = 'Der Götterbote'
+const WIND = 'Willkommen zum Windbeutel-Cup'
+const adnHerkunft = (r: Release[]): boolean => /Folgentiteln von ADN/.test(r[0]?.herkunft ?? '')
+const unter = lauf([GOETT, 'Unbekannter Titel X', 'Unbekannter Titel Y'])
+pruefe('ADN trifft nur 1 von 3 (unter der Hälfte): Rückfall auf Positionen 1–3, Herkunft ohne ADN', beob(unter) === JSON.stringify({ 1: '2026-09-10', 2: '2026-09-11', 3: '2026-09-12' }) && !adnHerkunft(unter), unter[0]?.schedule)
+const hälfte = lauf([GOETT, WIND, 'Unbekannter Titel X', 'Unbekannter Titel Y'])
+pruefe('ADN trifft genau die Hälfte (2 von 4): zählt, Herkunft nennt ADN und die 2 ohne Nummer', beob(hälfte) === JSON.stringify({ 2: '2026-09-10', 4: '2026-09-11' }) && adnHerkunft(hälfte) && /2 davon ohne Treffer/.test(hälfte[0]?.herkunft ?? ''), hälfte[0] && { o: hälfte[0].schedule.observed, h: hälfte[0].herkunft })
+const voll = lauf([GOETT, WIND, 'Unbekannter Titel X', 'Unbekannter Titel Y'], true)
+pruefe('nurVollstaendig: 2 von 4 ADN-Treffern genügen nicht, Positionen 1–4', beob(voll) === JSON.stringify({ 1: '2026-09-10', 2: '2026-09-11', 3: '2026-09-12', 4: '2026-09-13' }) && !adnHerkunft(voll), voll[0]?.schedule)
+const vollAlle = lauf([GOETT, WIND], true)
+pruefe('nurVollstaendig: 2 von 2 ADN-Treffern genügen, Nummern 2 und 4', beob(vollAlle) === JSON.stringify({ 2: '2026-09-10', 4: '2026-09-11' }) && adnHerkunft(vollAlle), vollAlle[0]?.schedule)
+const fuehrend = lauf(['Die Ankunft in Deimon', 'Der von Gott geliebte Mann'])
+pruefe('Führende Liste genügt: ihre Nummern 1 und 2, ADN bleibt ungenutzt (Herkunft und Quelle ohne ADN)', beob(fuehrend) === JSON.stringify({ 1: '2026-09-10', 2: '2026-09-11' }) && !adnHerkunft(fuehrend) && !fuehrend[0]?.sources.includes('https://animationdigitalnetwork.com/de'), fuehrend[0] && { o: fuehrend[0].schedule.observed, s: fuehrend[0].sources })
 const ohneAdn = releasesAusTvProgramm([tag(20, 'Der Götterbote'), tag(27, 'Willkommen zum Windbeutel-Cup')], titles, [], { [A]: { ...verbunden[A]!, adn: undefined } })
 pruefe('Gegenprobe ohne ADN-Liste: Plätze 1 und 2 wie bisher', JSON.stringify(ohneAdn[0]?.schedule.observed) === JSON.stringify({ 1: '2026-09-20', 2: '2026-09-27' }), ohneAdn[0]?.schedule)
 

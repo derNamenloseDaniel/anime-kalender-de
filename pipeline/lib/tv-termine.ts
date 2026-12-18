@@ -451,7 +451,7 @@ function nummeriereGruppe(
   }
   /* Trifft die führende Liste nicht genug (Eyeshield 21: TMDB 0 von 39), zählen die ADN-Folgentitel, wenn sie genug treffen (33 von 39: Folge 85 statt Position 1). */
   const ausAdn = genuegt(direkt) ? undefined : liste.map((s) => (s.folge ? adnNummer(wikiListe?.adn, s.folge) : undefined))
-  const zugeordnet = ausAdn && genuegt(ausAdn) ? ausAdn : direkt
+  const zugeordnet = ausAdn ?? direkt
   const erstJeKern = erstJeFolgenKern(wikiListe)
   const ersteDeutsch: Record<number, string> = {}
   const vergeben = zugeordnet.filter((x): x is number => x !== undefined)

@@ -105,13 +105,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:574 Anteil 0.2 → 0.25",
+  "name": "pipeline/lib/tv-termine.ts:593 Anteil 0.2 → 0.25",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "0.2",
     "ersetze": "0.25",
-    "zeile": 574
+    "zeile": 593
    }
   ],
   "tests": [
@@ -119,13 +119,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:574 Anteil 0.2 → 0.15",
+  "name": "pipeline/lib/tv-termine.ts:593 Anteil 0.2 → 0.15",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "0.2",
     "ersetze": "0.15",
-    "zeile": 574
+    "zeile": 593
    }
   ],
   "tests": [
@@ -133,13 +133,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:574 Mindestkern 10 → 9",
+  "name": "pipeline/lib/tv-termine.ts:594 Mindestkern 10 → 9",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "10",
     "ersetze": "9",
-    "zeile": 574
+    "zeile": 594
    }
   ],
   "tests": [
@@ -147,13 +147,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:574 Mindestkern 10 → 11",
+  "name": "pipeline/lib/tv-termine.ts:594 Mindestkern 10 → 11",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "10",
     "ersetze": "11",
-    "zeile": 574
+    "zeile": 594
    }
   ],
   "tests": [

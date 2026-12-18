@@ -117,6 +117,7 @@ console.log('\nreleasesAusTvProgramm: ADN-Nummern, wenn die führende Liste die 
 const tag = (n: number, folge: string) => ({ ...sendung(A, folge), start: `2026-09-${n}T00:10:00+02:00`, ende: `2026-09-${n}T00:30:00+02:00` })
 const ausAdn = releasesAusTvProgramm([tag(20, 'Der Götterbote'), tag(27, 'Willkommen zum Windbeutel-Cup')], titles, [], verbunden)
 pruefe('A: beide Sichtungen nur bei ADN → beobachtet unter 2 und 4, nicht unter 1 und 2', JSON.stringify(ausAdn[0]?.schedule.observed) === JSON.stringify({ 2: '2026-09-20', 4: '2026-09-27' }), ausAdn[0]?.schedule)
+pruefe('A: Herkunft nennt ADN, Quelle ist ADN statt der führenden Liste', /Folgennummern aus den Folgentiteln von ADN/.test(ausAdn[0]?.herkunft ?? '') && ausAdn[0]?.sources.includes('https://animationdigitalnetwork.com/de') === true && !ausAdn[0]?.sources.includes('u'), ausAdn[0] && { herkunft: ausAdn[0].herkunft, sources: ausAdn[0].sources })
 const ohneAdn = releasesAusTvProgramm([tag(20, 'Der Götterbote'), tag(27, 'Willkommen zum Windbeutel-Cup')], titles, [], { [A]: { ...verbunden[A]!, adn: undefined } })
 pruefe('Gegenprobe ohne ADN-Liste: Plätze 1 und 2 wie bisher', JSON.stringify(ohneAdn[0]?.schedule.observed) === JSON.stringify({ 1: '2026-09-20', 2: '2026-09-27' }), ohneAdn[0]?.schedule)
 

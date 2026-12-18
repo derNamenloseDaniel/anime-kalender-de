@@ -420,6 +420,8 @@ interface Nummerierung {
   mitWiki: boolean
   /** Sendungen, die die Liste keiner Folge zuordnet (nur bei `mitWiki`): ohne Nummer, nicht in `observed`. */
   ohneNummer: number
+  /** Die Nummern stammen aus den ADN-Folgentiteln, nicht aus der führenden Liste. */
+  ausAdn: boolean
   sichtungen: TvSendung[]
   observed: Record<number, string>
   zeitJeFolge: Record<number, string>
@@ -485,7 +487,7 @@ function nummeriereGruppe(
     n = zaehleOhneListe(sichtungen, observed, zeitJeFolge)
   }
   const ohneNummer = mitWiki ? zugeordnet.length - vergeben.length : 0
-  return { title, mitWiki, ohneNummer, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
+  return { title, mitWiki, ohneNummer, ausAdn: mitWiki && ausAdn !== undefined && zugeordnet === ausAdn, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
 }
 
 /** Herkunftstext und Quellen: tv.de für die Sender aus `TVDE_SENDER`, sonst das RTL+-Programm; mit Liste kommt ihre Seite hinzu. */
@@ -494,12 +496,14 @@ function herkunftUndQuellen(
   mitWiki: boolean,
   wikiListe: WikiListen[string] | undefined,
   ohneNummer = 0,
+  ausAdn = false,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
   const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
-  const nr = !mitWiki ? '' : ` Folgennummern aus ${wikiListe!.url ? wikiListe!.seite : 'der Episodenliste der Wikipedia'}.${teil}`
-  const wikiQuelle = !mitWiki ? [] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`]
+  const quelleName = ausAdn ? 'den Folgentiteln von ADN' : wikiListe?.url ? wikiListe.seite : 'der Episodenliste der Wikipedia'
+  const nr = !mitWiki ? '' : ` Folgennummern aus ${quelleName}.${teil}`
+  const wikiQuelle = !mitWiki ? [] : ausAdn ? ['https://animationdigitalnetwork.com/de'] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`]
   return tvde
     ? {
         herkunft: `Automatisch aus dem TV-Programm von tv.de (${liste.length} Sendungen gesichtet).${nr}`,
@@ -541,7 +545,7 @@ function tvReleaseAusGruppe(
     ...(mitWiki ? { folgenBelegt: true } : {}),
     ...(mitWiki && Object.keys(ersteDeutsch).length ? { ersteDeutsch } : {}),
     year: Number(erste.start.slice(0, 4)),
-    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer),
+    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer, nm.ausAdn),
     automatisch: true,
   }
 }

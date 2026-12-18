@@ -24,6 +24,7 @@ import type { WikiFolge } from './wikipedia-folgen.ts'
 import { folgenKern } from '../../shared/folgen-zuordnung.ts'
 import { warn } from './util.ts'
 import { ersatzNummerGilt } from './tv-folgen-ersatz.ts'
+import { doppelfolgeNummer } from './tv-doppelfolge.ts'
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -204,6 +205,8 @@ export function sendungenAnhaengen(
         const vorspannOhne = s.nummernAus !== undefined && s.folge ? s.folge.replace(VORSPANN, '') : s.folge
         const adn = s.folge ? adnNummer(eigene?.adn, s.folge) : undefined
         const nr = vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined
+        // Doppelfolge „A / B“: Nummer der ersten Hälfte, aber nach der Nummer der ganzen Folge (`tv-doppelfolge.ts`).
+        const doppel = vorspannOhne ? doppelfolgeNummer(vorspannOhne, (h) => nummerFuer(nummern, h)) : undefined
         /*
           Die Detailseite der Sendung bei tv.de. `/sendung/r/s,<kennung>/` leitet per 301 auf die
           sprechende Adresse weiter — gemessen am 22.09.2026 an One Piece 23.09. 18:20
@@ -214,7 +217,7 @@ export function sendungenAnhaengen(
           start: s.start.slice(0, 16),
           ende: s.ende.slice(0, 16),
           ...(s.folge ? { folge: s.folge } : {}),
-          ...(nr ? { nr } : {}),
+          ...(nr ?? doppel ? { nr: nr ?? doppel } : {}),
           ...(url ? { url } : {}),
         }
       }), eigene)

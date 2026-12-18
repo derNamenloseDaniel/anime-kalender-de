@@ -1,6 +1,7 @@
 import { hauptstaffeln, nachAusstrahlung, reihenVertreter, staffelStaende, zaehlgruppen, zaehlgruppeVon } from '../../shared/titles.ts'
 import type { FranchiseMember } from '../../shared/types.ts'
 import { zaehltAlsNeuverfilmung } from '../bau/remake-von.ts'
+import { geteilteStaffeln } from './pokemon-staffeln.ts'
 
 export interface DoppelteNummer {
   reihe: string
@@ -16,8 +17,10 @@ export interface DoppelteNummer {
  * Zwei Teile derselben Zählgruppe mit gleicher Staffelnummer (und gleichem Teil), so wie das Panel zählt
  * (`staffelStaende`, auch bei eigenem Namen). Yaiba: 2025 und 2027 hießen beide „Staffel 2".
  */
-export function doppelteNummern(reihen: Record<string, FranchiseMember[]>): DoppelteNummer[] {
+export function doppelteNummern(reihen: Record<string, FranchiseMember[]>, geteilt: Map<number, [number, number, number][]> = geteilteStaffeln()): DoppelteNummer[] {
   const aus: DoppelteNummer[] = []
+  /* Eine deutsche Staffel, die laut Staffelliste (`data/curated/*-staffeln.yaml`) bewusst auf mehreren AniList-Einträgen liegt (Pokémon 16), ist keine Kollision: die Reihenliste nennt je Karte die Folgenspanne (`reihen-doppelt.ts`). */
+  const teiltStaffel = (m: FranchiseMember, staffel: string) => geteilt.get(m.id)?.some(([nr]) => String(nr) === staffel) ?? false
   for (const reihe of Object.values(reihen)) {
     const haupt = hauptstaffeln(reihe)
     if (haupt.length < 2) continue
@@ -33,6 +36,7 @@ export function doppelteNummern(reihen: Record<string, FranchiseMember[]>): Dopp
       }
       for (const [nummer, glieder] of jeNummer) {
         if (glieder.length < 2) continue
+        if (nummer.endsWith('/-') && glieder.every((m) => teiltStaffel(m, nummer.slice(0, -2)))) continue
         const teile = glieder.map((m) => `${m.name} (${m.jpYear})`)
         aus.push({ reihe: name, nummer, teile, ids: glieder.map((m) => m.id), mitRemake: reihe.some((m) => m.remakeVon !== undefined) })
       }

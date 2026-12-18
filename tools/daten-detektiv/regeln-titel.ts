@@ -85,7 +85,7 @@ export function reihenVerweise(b: Bestand): Regel {
   /* franchises.json führt nur Reihen mit mehr als einem Glied — ein Einzeltitel ohne Eintrag ist normal. */
   const glieder = new Map<number, number>()
   for (const t of b.titles) if (t.franchiseId != null) glieder.set(t.franchiseId, (glieder.get(t.franchiseId) ?? 0) + 1)
-  for (const t of b.titles) if (t.franchiseId != null && (glieder.get(t.franchiseId) ?? 0) > 1 && !b.franchises[String(t.franchiseId)]) treffer.push({ schluessel: `titel:${t.id}`, text: `${titelName(t)}: franchiseId ${t.franchiseId} (${glieder.get(t.franchiseId)} Titel) fehlt in franchises.json` })
+  for (const t of b.titles) if (t.franchiseId != null && (glieder.get(t.franchiseId) ?? 0) > 1 && !b.franchises[t.franchiseId]) treffer.push({ schluessel: `titel:${t.id}`, text: `${titelName(t)}: franchiseId ${t.franchiseId} (${glieder.get(t.franchiseId)} Titel) fehlt in franchises.json` })
   for (const [fid, glieder] of Object.entries(b.franchises)) for (const g of glieder) if (!bekannt.has(g.id)) treffer.push({ schluessel: `reihe:${fid}:${g.id}`, text: `Reihe ${fid}: Glied „${g.name}" [${g.id}] ist kein bekannter Titel` })
   return regel('DD-15', 'Reihen-Verweis ins Leere', 'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length, treffer)
 }

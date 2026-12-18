@@ -1,0 +1,14 @@
+[
+ {"name": "Kontrolle", "aenderungen": []},
+ {"name": "Amazon-Quellen: Manifest-Inhalt aus dem Parameter ignoriert", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "const gruppe = inhalt.content_scripts.find", "ersetze": "const gruppe = manifest.content_scripts.find", "zeile": 28}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: unbekannte Zieldatei ohne klaren Fehler", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "if (!gruppe) throw new Error", "ersetze": "if (false) throw new Error", "zeile": 29}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: Namensfilter nicht am Anfang verankert", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "/^amazon[\\w-]*\\.js$/", "ersetze": "/amazon[\\w-]*\\.js$/", "zeile": 30}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: Namensfilter ohne Bindestrich", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "/^amazon[\\w-]*\\.js$/", "ersetze": "/^amazon[\\w]*\\.js$/", "zeile": 30}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: Gruppe ohne Amazon-Quelle liefert still leer", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "if (dateien.length === 0) throw", "ersetze": "if (false) throw", "zeile": 31}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: fehlende Datei nicht geprüft", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "if (!existsSync(join(ordner, datei))) throw", "ersetze": "if (false) throw", "zeile": 33}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: Ordner-Parameter ignoriert", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "existsSync(join(ordner, datei))", "ersetze": "existsSync(join(__dirname, datei))", "zeile": 33}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: Reihenfolge umgekehrt", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "  return dateien\n}", "ersetze": "  return dateien.slice().reverse()\n}", "zeile": 35}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quelltext: Trenner zwischen den Dateien", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": ".join('')", "ersetze": ".join('\\n')", "zeile": 42}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quelltext: Zieldatei nicht weitergereicht", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "return amazonQuellen(ziel)", "ersetze": "return amazonQuellen()", "zeile": 40}], "tests": ["node extension/test-lader.test.cjs"]},
+ {"name": "Amazon-Quellen: Standardziel ist der Leser", "aenderungen": [{"datei": "extension/test-lader.cjs", "suche": "function amazonQuellen(ziel = 'amazon.js'", "ersetze": "function amazonQuellen(ziel = 'amazon-leser.js'", "zeile": 27}], "tests": ["node extension/test-lader.test.cjs"]}
+]

@@ -16,6 +16,7 @@
  * Felder, dieselben Werte, 65 KB statt 544.
  */
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const { resolve } = require('node:path')
 const vm = require('node:vm')
 
@@ -29,7 +30,7 @@ function pruefe(name, bedingung, gefunden) {
 console.log('Zusicherungen für den Serien-Weg (Yu-Gi-Oh! ZEXAL S2, B0GV8N71SL)\n')
 
 const fixture = readFileSync(resolve(__dirname, 'zexal-hydration.fixture.json'), 'utf8')
-const quelle = readFileSync(resolve(__dirname, 'amazon-leser.js'), 'utf8')
+const quelle = amazonQuelltext('amazon-leser.js')
 
 /* Geprüft wird der Produktivcode: die Funktionen werden aus ihm geschnitten. */
 function schneide(name) {

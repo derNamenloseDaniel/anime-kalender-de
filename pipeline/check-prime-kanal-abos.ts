@@ -111,7 +111,7 @@ pruefe('Erzeugerformat: Termin „Aniverse“ nimmt die Seite', rEcht[0]!.platfo
 /* Verdrahtung: `schreibeSynopsenUndReichereAn` reicht die Belegkarte unbedingt an `richteTerminAdressen` (Mutant: Aufruf ohne Karte, `new Map()`). */
 const anreichern = unbedingteAufrufe(readFileSync(new URL('./bau/13-1-anreichern.ts', import.meta.url), 'utf8'), 'schreibeSynopsenUndReichereAn')
 const terminAufruf = anreichern.find((a) => a.name === 'richteTerminAdressen')
-pruefe('13-1-anreichern: richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()))', terminAufruf?.args.join('|') === 'releases|allTitles|kanaeleJeSeite(ladeHandbelege())', terminAufruf?.args)
+pruefe('13-1-anreichern: richteTerminAdressen(releases, allTitles, kanaeleJeSeite(ladeHandbelege()), ladeRtlKatalog())', terminAufruf?.args.join('|') === 'releases|allTitles|kanaeleJeSeite(ladeHandbelege())|ladeRtlKatalog()', terminAufruf?.args)
 
 if (fehler) process.exit(1)
 console.log('check-prime-kanal-abos: ok')

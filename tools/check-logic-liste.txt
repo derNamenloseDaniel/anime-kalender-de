@@ -136,6 +136,7 @@ pipeline/check-auto-disc-handeintrag.ts
 pipeline/check-banner-ersatz.ts
 pipeline/check-banner-franchise.ts
 pipeline/check-banner-serienbild.ts
+pipeline/check-banner-vorladen.ts
 pipeline/check-beleg-abzeichen.ts
 pipeline/check-beleg-adresswechsel.ts
 pipeline/check-beleg-anbieter.ts
@@ -212,6 +213,7 @@ pipeline/check-cr-einzelwerk-urteil.ts
 pipeline/check-cr-faellig.ts
 pipeline/check-messer-bestaetigt.ts
 pipeline/check-cr-film-wege.ts
+pipeline/check-cr-staffeln-abruf.ts
 pipeline/check-cr-folgenzahl-untergrenze.ts
 pipeline/check-cr-folgestaffel.ts
 pipeline/check-cr-frisch.ts
@@ -1139,4 +1141,7 @@ tools/wissen-kopf.mjs
 pipeline/check-weg-adresse-aus-jw.ts
 pipeline/check-verpasst-anteil.ts
 pipeline/check-og-kennung.ts
+pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
+pipeline/check-tv-doppelfolge.ts
+pipeline/check-news-verweise-regel.ts

@@ -5,8 +5,9 @@
  */
 import { plattformVon } from '../lib/cartoons.ts'
 import type { Title } from '../../shared/types.ts'
+import type { JwDateiAngebot } from '../lib/jw-eintrag.ts'
 
-type JwJoyn = Record<string, { angebote?: { anbieter?: string; art?: string; url?: string }[] }>
+type JwJoyn = Record<string, { angebote?: Partial<Pick<JwDateiAngebot, 'anbieter' | 'art' | 'url'>>[] }>
 
 /** Gibt die Zahl der ergänzten Wege zurück. Ein Handbeleg "dort nicht abrufbar" nimmt den Weg danach wieder heraus (`wendeCartoonBelegeAn`). */
 export function ergaenzeCartoonJoyn(titel: Title[], jw: JwJoyn): number {

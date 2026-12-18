@@ -11,7 +11,7 @@
  * 10.09.2026. Eine Roh-Seite liegt nicht im Repo (kein Abruf von Amazon); die Blöcke sind nach dem Muster
  * von `amazon-nachladen.test.cjs` gebaut, mit genau den Feldern, die `ausHydration` liest.
  */
-const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const vm = require('node:vm')
 
 const fehler = []
@@ -84,7 +84,7 @@ const sandkasten = {
 }
 sandkasten.globalThis = sandkasten
 vm.createContext(sandkasten)
-vm.runInContext(readFileSync(__dirname + '/amazon-leser.js', 'utf8'), sandkasten)
+vm.runInContext(amazonQuelltext('amazon-leser.js'), sandkasten)
 
 const staffelDerNachrichten = (pfad) =>
   nachrichten.filter((n) => n.fuerAdresse === pfad && n.seite).map((n) => n.seite.staffel)

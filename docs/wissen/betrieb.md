@@ -823,7 +823,7 @@ Seit dem 03.09.2026 gibt es dafür drei Stufen, und keine ersetzt die andere:
 | Stufe | Wer | Wo das Ergebnis liegt |
 |---|---|---|
 | **finden** | `delta-wache.yml`, täglich 09:20 | `daniel-zum-abarbeiten/00-wache.md` |
-| **auswerten** | `claude-reparatur.yml`, bei jedem Befund | `daniel-zum-abarbeiten/00-wache-auswertung.md` |
+| **auswerten** | `claude-reparatur.yml`, bei jedem Befund | `daniel-zum-abarbeiten/00-wache-auswertung.md`; Aufgabe nur im offenen Issue, keine `status.md`-Zeile (18.12.2026) |
 | **durchsehen** | ich, **bei jedem Start des Clients** | im Gespräch, mit den nötigen Aufgaben |
 
 Daniel am 03.09.2026: „die wache soll files ablegen, cloud claude soll sie prüfen
@@ -836,12 +836,9 @@ nächstes mal wenn ich auf meinem pc claude client starte."
 nicht, warten sieben Auswertungen — und die werden dann gelesen, nicht
 übersprungen.
 
-**Und der Cloud-Lauf trägt seinen Befund als Aufgabe in `status.md` ein.** Das
-ist der Punkt, an dem die Kette ohne Zutun schließt: Der Footer jeder Antwort
-zählt aus `status.md`, also steht der Eintrag beim nächsten Start von selbst da
-— auch wenn niemand daran denkt. Daniel am 03.09.2026: „etwas, was du
-automatisch im blick hast und mitbekommst, auch wenn ich nicht explizit darauf
-hinweise bei der nächsten session an meinem pc."
+**Der Cloud-Lauf trägt seinen Befund nur als offenes Issue ein** (seit 18.12.2026, `status.md` liegt
+über der Größengrenze). **Lücke:** Belegt ist
+nicht, welcher Start offene Issues von selbst liest.
 
 Ein Vorsatz, der bei jedem Sitzungsstart neu eingehalten werden muss, wird
 übersehen — eine Zeile im Footer nicht. Dieselbe Überlegung wie beim Werkzeug

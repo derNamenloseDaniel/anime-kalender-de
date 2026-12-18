@@ -29,27 +29,26 @@ public/data/*.json  (titles-core, titles, releases, events, news, franchises, ca
 
 Reihenfolge im Bau (`pipeline/bau/phasenfolge.ts`, Bilanz je Phase in `phasen-bilanz.ts`: leere Phase bricht ab): 01 Quellen laden → 02 Titel → 03 Reihen → 04 CR-Sendeplätze → 05 Releases →
 06 CR-Simuldubs → 07 ADN → 08 News/TV → 09 Synchro je Plattform (`09-1…09-7`, die größte Phase) → 10 Termine ausrollen →
-11 Wege abschließen (`11-1…11-4`) → 12 Meta → 13 Schreiben (`13-1…13-5`) → 14 ICS. Am Ende prüft
+11 Wege abschließen (`11-1…11-9`) → 12 Meta → 13 Schreiben (`13-1…13-13`) → 14 ICS. Am Ende prüft
 `pipeline/lib/pruefung.ts` den erzeugten Datensatz (siehe Befund B-07: lückenhaft).
 
 ## 3. Verzeichnisse
 
-| Pfad | Inhalt | Umfang 02.10.2026 |
+| Pfad | Inhalt | Umfang 18.12.2026 |
 |---|---|---|
-| `shared/` | Typen und reine Logik für Pipeline, Web **und** Worker (`types.ts`, `logic.ts`, `time.ts`, `titles.ts`, `kostenlos.ts`, `tv-signale.ts` …). Keine Node-/DOM-APIs | 19 Dateien, 4,8 k Zeilen |
-| `pipeline/` | Bau (`build.ts`, `bau/`), Abrufer (`fetch-*.ts`, `scrape-*.ts`), Prüfungen (`check-*.ts`), Helfer (`lib/`) | 200 Dateien, 55 k Zeilen |
-| `web/src/` | React-App: `App.tsx`, `components/` (Kalender in `kalender/`, Panel in `detail/`), `lib/` | 94 Dateien, 19,6 k Zeilen |
-| `worker/` | Cloudflare Worker `src/index.ts` (Routen), D1-Migrationen, Mail, Push, Beleg-Ablage (R2) | 24 Dateien, 5,3 k Zeilen |
-| `extension/` | Chrome-Erweiterung (Manifest v3), `amazon.js` 11,2 k, `melder.js` 6,6 k Zeilen | 50 Dateien, 31,8 k Zeilen |
-| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` prüft Backtick-Pfade und relative Links in `docs/wissen/`, `docs/konzept/` und den Wurzel-`.md` gegen das Repo, zählt gitignorierte, lokal ausgeschlossene, Platzhalter und Pfade in Zeilen mit „überholt“/„entfernt“/„gelöscht“ je gesondert; seit 06.12.2026 Gate in `check:logic` mit Ratsche `tools/wissen-pfade-grenze.json`) | 337 Dateien, 40,8 k Zeilen (beide 13.10.2026, alles Getrackte samt `archiv/`, `testdaten/`) |
-| `data/` | Rohdaten, Gedächtnis, Handbelege (209 MB, 11 k Dateien) — nie ausgeliefert | |
-| `public/` | Ausgeliefertes: `data/`, `og/` (Link-Bilder), Icons, `sw.js`, `404.html` | 81 MB |
-| `docs/` | `wissen/*` (Chronik je Thema, 8 k Zeilen), `recherche-*`, `messung-*`, `archiv/` | |
-| `daniel-zum-abarbeiten/` | Maschinell erzeugte Arbeitslisten für Daniel (Wache, Prüflisten) | 34 Dateien |
-| `.github/workflows/` | 18 Workflows (3,9 k Zeilen YAML; Stand 10.12.2026: 43 Dateien in `.github/workflows/`) | |
+| `shared/` | Typen und reine Logik für Pipeline, Web **und** Worker (`types.ts`, `logic.ts`, `time.ts`, `titles.ts`, `kostenlos.ts`, `tv-signale.ts` …). Keine Node-/DOM-APIs | 110 Dateien, 10,4 k Zeilen |
+| `pipeline/` | Bau (`build.ts`, `bau/`), Abrufer (`fetch-*.ts`, `scrape-*.ts`), Prüfungen (`check-*.ts`), Helfer (`lib/`) | 2.319 Dateien, 251 k Zeilen |
+| `web/src/` | React-App: `App.tsx`, `components/` (Kalender in `kalender/`, Panel in `detail/`), `lib/` | 436 Dateien, 36,9 k Zeilen |
+| `worker/` | Cloudflare Worker `src/index.ts` (Routen), D1-Migrationen, Mail, Push, Beleg-Ablage (R2) | 106 Dateien, 11,1 k Zeilen |
+| `extension/` | Chrome-Erweiterung (Manifest v3), `amazon.js` 7,8 k, `melder.js` 5,4 k Zeilen | 241 Dateien, 61,4 k Zeilen |
+| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` prüft Backtick-Pfade und relative Links in `docs/wissen/`, `docs/konzept/` und den Wurzel-`.md` gegen das Repo; seit 06.12.2026 Gate in `check:logic` mit Ratsche `tools/wissen-pfade-grenze.json`) | 1.463 Dateien, 177 k Zeilen (getrackte .ts/.mjs/.js) |
+| `data/` | Rohdaten, Gedächtnis, Handbelege (18.12.2026: 36.935 getrackte Dateien, 19,9 MB) — nie ausgeliefert | |
+| `public/` | Ausgeliefertes: `data/`, `og/` (Link-Bilder), Icons, `sw.js`, `404.html` | 107 MB getrackt, 6.780 Dateien |
+| `docs/` | `wissen/*` (Chronik je Thema, 39 .md, 20 k Zeilen, 18.12.2026), `recherche-*`, `messung-*`, `archiv/` | |
+| `daniel-zum-abarbeiten/` | Maschinell erzeugte Arbeitslisten für Daniel (Wache, Prüflisten) | 190 Dateien |
+| `.github/workflows/` | 44 Workflows, 7,96 k Zeilen YAML | |
 
-Wurzel-Altlasten: `.anisearch*.log`, `crdub-lauf2.log`, `katalog-lauf*.log`, `.tmdb.log`, `weiche-vercel/`, `worker-cr/` (leer),
-`dist/` und `.wrangler/` — nicht versioniert oder reiner Müll, siehe Befund B-20.
+Wurzel-Altlasten (`*.log`, `dist/`, `.wrangler/`): gitignoriert, Befund B-20. `weiche-vercel/` ist getrackt und lebt (Crunchyroll-Weiche, `quellen.md`).
 
 ## 4. Datenmodell in fünf Sätzen
 
@@ -80,16 +79,16 @@ Auslieferungsdateien (`public/data/`), gzip auf der Leitung, gemessen 02.10.2026
 | `ohne-synchro.json` (15.147) | 5,5 MB | 1,28 MB | Schalter „ohne Synchro" |
 | `synopses/N`, `disc/N` (32 Gruppen, `id % 32`), `voices/<id>` | klein | | Panel |
 
-**Erstaufruf ≈ 236 KB gzip** (Stand 25.10.2026; Seitenansichten lazy: `SeitenAnsichtLazy.tsx`, Schrift E: Systemschrift im Text, Serifen-Stack für Überschriften (`--ak-schrift-text`, `--ak-schrift-titel` in `styles.css`), keine Webschrift: Bündel, CSS, HTML, Wochendaten; Wächter `tools/start-budget.mjs`, Grenze 250 KB; Wochendaten aus `woche-kacheln.json`). Am 02.10.2026 waren es noch ≈ 470 KB mit den vier vollen Startdateien; Aufschlüsselung in `ARCHITEKTUR.md`.
+**Erstaufruf ≈ 236 KB gzip** (Stand 25.10.2026; Seitenansichten lazy: `SeitenAnsichtLazy.tsx`, Schrift E: Systemschrift im Text, Serifen-Stack für Überschriften (`--ak-schrift-text`, `--ak-schrift-titel` in `styles.css`), keine Webschrift: Bündel, CSS, HTML, Wochendaten; Wächter `tools/start-budget.mjs`, Grenze seit 05.11.2026 190 KB (vorher 250; `start-budget.mjs:21`); Wochendaten aus `woche-kacheln.json`). Am 02.10.2026 waren es noch ≈ 470 KB mit den vier vollen Startdateien; Aufschlüsselung in `ARCHITEKTUR.md`.
 
 ## 5. Oberfläche (Routen und Komponenten)
 
-Hash-Router (`web/src/lib/router.ts`): `#/woche`, `#/monat`, `#/datenbank`, `#/news`, `#/abo`, `#/newsletter`, `#/quellen`,
+Hash-Router (`web/src/lib/router.ts`): `#/woche`, `#/monat`, `#/datenbank`, `#/news`, `#/saison`, `#/abo`, `#/newsletter`, `#/quellen`,
 `#/impressum`, `#/datenschutz`; Filter-Pillen als Query (`p`, `anb`, `rt`, `st`, `fsk`, `y`, `g`, `kw`, `x…` = Ausschluss, `q`, `conf`, `d`, `t`, `sort`).
 **Die fünf Schnellfilter** (Nur Favoriten, Kostenlos, Nur bestätigte, Disc ausblenden, Nur verfügbar) sind seit 02.10.2026 **Vorlieben in
 `localStorage`** (`lib/vorlieben.ts`, Schlüssel `vorlieben.kalender` und `vorlieben.datenbank`, der alte Schlüssel `vorlieben` wird nur noch als Kopie gelesen, siehe weiter unten; TV ausblenden: `tvAus`); `fav=1`, `frei=1`, `sicher=1`, `wo=1` werden nur noch gelesen
 (einmalige Aktivierung, z. B. Push-Link), nie geschrieben. Der offene Titel steht **im Pfad**: `/r/<release-slug>/` (vorgerenderte Teilen-Seite mit
-OG-Tags, `build-share-pages.ts`) bzw. `/t/<titel-slug>/`. Alte Adressen `#/agenda|favoriten|wo` leiten um (`ALTE_ANSICHTEN`).
+OG-Tags, `build-share-pages.ts`) bzw. `/t/<titel-slug>/`. Alte Adressen `#/agenda|favoriten|wo|empfehlung` leiten um (`ALTE_ANSICHTEN`, `router.ts:62`).
 
 | Soll geändert werden … | … dann hier |
 |---|---|
@@ -112,23 +111,23 @@ Oberflächenregeln, die man kennt, bevor man Text schreibt: keine Information zw
 
 | Quelle | Skript | Takt (Workflow) | Liefert |
 |---|---|---|---|
-| Crunchyroll Wochenprogramm (Simulcast-Kalender entfiel 27.10.2026) | `scrape-crunchyroll-woche.ts` | stündlich (`refresh-hourly`, :23) | Termine, Uhrzeit, Folge, Sprache; legt neue Serien in `data/crunchyroll.json` an |
+| Crunchyroll Wochenprogramm (Simulcast-Kalender entfiel 27.10.2026) | `scrape-crunchyroll-woche.ts` | stündlich (`refresh-hourly`, Wecker `shared/weckplan.ts:27`, kein GitHub-Cron) | Termine, Uhrzeit, Folge, Sprache; legt neue Serien in `data/crunchyroll.json` an |
 | Crunchyroll Content-API (de-Katalog, braucht 24-h-Zugangspaket aus Deutschland: `tools/cr-zugang-holen.mjs`) | `scrape-crunchyroll-dub.ts`, `fetch-crunchyroll-offene.ts` | täglich/Nachholen | Sprachfassung je Block |
 | ADN | `fetch-adn.ts` (`--laufend` alle 6 h) | `adn-laufende`, täglich | Datum, Uhrzeit, `vde`/`vostde` |
 | AniList | `fetch.ts`, `fetch-anilist-katalog.ts` | täglich | Stammdaten, Reihen |
 | aniSearch | `fetch-anisearch*.ts` | wöchentlich | deutsche Titel/Beschreibung, Ausgaben, Anbieter, Folgen |
 | TMDB / JustWatch / MotN | `fetch-tmdb*.ts`, `fetch-justwatch-audio.ts`, `fetch-motn*.ts` | täglich/wöchentlich/monatlich | Anbieter, FSK, Tonspur (Netflix) |
 | Anime2You (RSS) | `scrape-anime2you.ts` | täglich | Vorschläge → `data/proposals` |
-| Offizielle Websites (News-Listen) | `fetch-offizielle-news.ts` (`data/offizielle-seiten.yaml`) | täglich 13 UTC (`offizielle-news.yml`, Wecker-Eintrag seit 13.10.2026) | Vorschläge → `data/proposals/offizielle-news.json`, nie ohne Freigabe |
+| Offizielle Websites (News-Listen) | `fetch-offizielle-news.ts` (`data/offizielle-seiten.yaml`) | täglich 13 UTC (`offizielle-news.yml`, `shared/weckplan.ts:46`) | Vorschläge → `data/proposals/offizielle-news.json`, nie ohne Freigabe |
 | TV (tv.de, plus.rtl.de), TOGGO, RTL+, Joyn(via JW) | `fetch-tv-programm.ts`, `fetch-toggo.ts`, `check-rtlplus.mjs` | stündlich/täglich | Sendungen, Fenster |
 | Kino | `fetch-cinestar.ts`, `fetch-kinoheld.ts`, `fetch-tmdb-kino.ts` | täglich | Kinostarts |
 | Wikipedia/ANN/RTL+ Folgenlisten | `fetch-wikipedia-folgen.ts`, `fetch-ann-*.ts` | wöchentlich | Folgentitel, Sprecher |
-| ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:116`) | mit dem Bau | nur Folgennummer der Sendung |
+| ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:118`) | mit dem Bau | nur Folgennummer der Sendung |
 | Erweiterung (Netflix/Prime/Disney+) | `extension/*` → Worker → `fetch-pruefungen.ts` | von Hand | Tonspuren je Folge |
 
 Wache/Überwachung: `check-sources.ts` (Frist je Quelle), `delta-wache.yml` (07:20 UTC, Verluste im Bestand),
 `d1-verbrauch.yml`, `tools/laeufe-aufraeumen.mjs`, Statusanzeige über den Worker (`/lauf`), `daniel-zum-abarbeiten/00-wache*.md`.
-Claude-Läufe in Actions: `claude-verpasst-recherche.yml` (täglich 11:17 UTC, darf nur drei Felder schreiben),
+Claude-Läufe in Actions: `claude-verpasst-recherche.yml` (täglich 11 UTC, `shared/weckplan.ts:36`, darf nur drei Felder schreiben),
 `claude-reparatur.yml`, `claude-auftrag.yml`, `claude-daten-merge.yml`.
 
 ## 7. Worker (`worker/src/index.ts`)
@@ -136,7 +135,7 @@ Claude-Läufe in Actions: `claude-verpasst-recherche.yml` (täglich 11:17 UTC, d
 Routen: `/subscribe /confirm /unsubscribe /prefs /favorites /push/*` (öffentlich, Newsletter/Push), `/lauf /pruefung /netzfund /vorfall /beleg`
 (Header `X-Lauf-Token` = ein gemeinsames Geheimnis `LAUF_TOKEN`, GET teils auch `?token=`), `/status /ereignisse /verlauf /health` (Statusanzeige per
 Durable Object `EREIGNISSE`), `/cr-zugang`, `/land`, `/debug/*` (eigenes `DEBUG_TOKEN`, ebenfalls als Query), `/restore`, `/sync`, `/rhythmus`,
-`/feed/favoriten.ics`. Cron stündlich (`0 * * * *`: Monitor, Wecker, Push), eigener Digest-Trigger `0 5,6 * * *` (`DIGEST_CRON`) und alle fünf Minuten `*/5 * * * *` (`PUSH_CRON`, `worker/src/push-takt.ts:14`; `worker/wrangler.toml:12`); ob versendet wird, entscheidet die Berliner Ortszeit (`SEND_HOUR_BERLIN=7`).
+`/feed/favoriten.ics`, `/feed-token`, `/waechter-alarme` (im Code). Cron stündlich (`0 * * * *`: Monitor, Wecker, Push), eigener Digest-Trigger `0 5,6 * * *` (`DIGEST_CRON`) und alle fünf Minuten `*/5 * * * *` (`PUSH_CRON`, `worker/src/push-takt.ts:14`; `worker/wrangler.toml:12`); ob versendet wird, entscheidet die Berliner Ortszeit (`SEND_HOUR_BERLIN=7`).
 Bindings: D1 `DB`, R2 `BELEGE`, DO `EREIGNISSE`. Migrationen in `worker/migrations`; ausliefern **nur** mit
 `cd worker && npx wrangler deploy --config wrangler.toml`. Der Worker (`newsletter`) ist von der Wurzel-`wrangler.web.jsonc`
 (Website `anime-kalender-web`, nur Assets, seit 17.10.2026; mit `--config` in `npm run preview`/`deploy`) getrennt — zwei Cloudflare-Konfigurationen im selben Repo.
@@ -156,7 +155,7 @@ Bindings: D1 `DB`, R2 `BELEGE`, DO `EREIGNISSE`. Migrationen in `worker/migratio
 | Große Funktion zerlegen | Skill `zerlegen`, `tools/modul-umzug.mjs`, Gleichheitsbeweis `tools/bau-vergleich.mjs` / `panel-vergleich.mjs` |
 | Vor dem Commit | `npm run check:vor-commit`; bei `web/src` zusätzlich `check:ansichten`, `check:panel` |
 
-## 9. Werkzeug-Fallen in dieser Umgebung (02.10.2026 gemessen)
+## 9. Werkzeug-Fallen (Stand 02.10.2026, Windows, nicht nachgeprüft)
 
 - Das Bash-Werkzeug auf Daniels Rechner kennt weder `ls`/`wc`/`tail`/`head`/`cat` (Hook ersetzt sie durch ein fehlendes `rtk`) noch
   `node` im PATH. Funktioniert: `"/c/Program Files/nodejs/node.exe" skript.cjs`, Read/Glob/Grep, `tsx` über

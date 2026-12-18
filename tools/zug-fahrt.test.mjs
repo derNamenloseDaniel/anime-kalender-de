@@ -738,6 +738,18 @@ const ghHerkunft = (kopf, herkunft, abrufe) => fakeGh({ prs: { 'zug-fahrt': 7 },
 }
 {
   const { w, kopf } = weltMitFahrt()
+  const zugDerFahrt = refOrigin(w, 'refs/heads/zug')
+  const fremd = zugCommit(w, 'ci(b): zweiter Unter-PR (#102)')
+  w.git(['checkout', '-q', 'zug'])
+  w.schreibe('web/src/y.ts', 'y\n', 'fix(c): kam nach dem Bau der Fahrt (#104)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  const { gh } = ghHerkunft(kopf, { fremd })
+  urteil(ctx(w, gh, { schieben: true }), 'zug-fahrt', '9')
+  const halt = liesHalt(w.git)
+  pruefe('Herkunfts-Halt: Grund ist der fremde Commit, Zug-Spitze die der Fahrt (nicht die danach gewachsene)', halt?.grund === `fremder Commit ${fremd.slice(0, 9)} im Zug: kein gemergter PR mit Basis zug` && halt.spitze === zugDerFahrt && refOrigin(w, 'refs/heads/zug') !== zugDerFahrt, halt)
+}
+{
+  const { w, kopf } = weltMitFahrt()
   const mainVorher = refOrigin(w, 'refs/heads/main')
   const { gh, schreib } = ghHerkunft(kopf, { fremd: zugCommit(w, 'feat(a): erster Unter-PR (#101)') })
   const c = ctx(w, gh)
@@ -999,7 +1011,7 @@ function probeStart(h, extra = {}) {
   const h = weltMitHalt()
   const mainVorher = refOrigin(h.w, 'refs/heads/main')
   const s = probeStart(h, { trocken: true })
-  pruefe('Halt, neue Spitze, trocken → nichts geschrieben, Halt unverändert', s.exit === 0 && s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && refOrigin(h.w, 'refs/heads/main') === mainVorher, s.c.zeilen)
+  pruefe('Halt, neue Spitze, trocken → nichts geschrieben, Halt unverändert', s.exit === 0 && s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && refOrigin(h.w, 'refs/heads/main') === mainVorher && /^## Probefahrt [0-9a-f]{9}: zug [0-9a-f]{9} ist neu seit dem Halt \([0-9a-f]{9}\), .*; trocken: kein Push, kein PR, Halt unverändert$/.test(s.c.zeilen.at(-1)), s.c.zeilen)
 }
 {
   const h = weltMitHalt()
@@ -1008,7 +1020,7 @@ function probeStart(h, extra = {}) {
   const halt = liesHalt(h.w.git)
   pruefe('Halt, neue zug-Spitze → Probefahrt: zug-fahrt = neue Spitze plus main (Kettenweg), main unberührt', s.exit === 0 && s.kopf !== h.kopf && h.w.gitOrigin(['rev-parse', `${s.kopf}^1`]).trim() === h.spitze && refOrigin(h.w, 'refs/heads/main') === mainVorher, s.c.zeilen)
   pruefe('… Probe im Halt vermerkt (Nachfolger des Halts), Zug-Spitze beim Halt bleibt', halt.probe === h.spitze && halt.spitze === h.alteSpitze && refOrigin(h.w, 'refs/heads/zug-halt^') === h.halt, halt)
-  pruefe('… Kommentar an den Fahrt-PR nennt die Probefahrt', s.schreib.length === 1 && /^pr comment 7 --body ## Probefahrt [0-9a-f]{9}: zug [0-9a-f]{9} ist neu seit dem Halt/.test(s.schreib[0]), s.schreib)
+  pruefe('… Kommentar an den Fahrt-PR nennt die Probefahrt', s.schreib.length === 1 && s.schreib[0].startsWith(`pr comment 7 --body ## Probefahrt ${s.kopf.slice(0, 9)}: zug ${h.spitze.slice(0, 9)} ist neu seit dem Halt (${h.alteSpitze.slice(0, 9)}), volle Kette`), s.schreib)
   botCommitAufMain(h.w)
   const haltVorher = refOrigin(h.w, 'refs/heads/zug-halt')
   const s2 = probeStart(h)
@@ -1022,7 +1034,7 @@ function probeStart(h, extra = {}) {
   const c = ctx(h.w, gh, { git: gitMitProtokoll(h.w, aufgerufen), schieben: true })
   const exit = urteil(c, 'zug-fahrt', '9')
   pruefe('Probe grün → Halt gelöst, Push --delete ohne --force', exit === 0 && !hatRef(h.w, 'refs/heads/zug-halt') && aufgerufen.some((a) => JSON.stringify(a) === JSON.stringify(['push', 'origin', '--delete', 'zug-halt'])) && !aufgerufen.some((a) => a[0] === 'push' && a.some((x) => String(x).startsWith('--force'))), { zeilen: c.zeilen, aufgerufen: aufgerufen.filter((a) => a[0] === 'push') })
-  pruefe('… danach fährt die Fahrt normal: main = Probekopf, Bau und Deploy, Log nennt die gelöste Probe', refOrigin(h.w, 'refs/heads/main') === s.kopf && schreib.includes('workflow run deploy.yml --ref main') && /^pr comment 7 --body Probefahrt [0-9a-f]{9} grün: Halt gelöst/.test(schreib[0]), schreib)
+  pruefe('… danach fährt die Fahrt normal: main = Probekopf, Bau und Deploy, Log nennt die gelöste Probe', refOrigin(h.w, 'refs/heads/main') === s.kopf && schreib.includes('workflow run deploy.yml --ref main') && schreib[0].startsWith(`pr comment 7 --body Probefahrt ${s.kopf.slice(0, 9)} grün: Halt gelöst (zug ${h.spitze.slice(0, 9)}), die Fahrt fährt normal`), schreib)
 }
 {
   const h = weltMitHalt()
@@ -1048,10 +1060,23 @@ function probeStart(h, extra = {}) {
   pruefe('Halt steht, grüner Lauf ist nicht die Probefahrt → kein Urteil, nichts geschoben, Halt bleibt', exit === 0 && refOrigin(h.w, 'refs/heads/main') === mainVorher && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && schreib.length === 0 && /nicht die Probefahrt des Halts/.test(c.zeilen.at(-1)), c.zeilen)
 }
 {
+  // Wie im Workflow: der Checkout ist älter als der Probekopf, urteilBeiHalt holt zug-fahrt erst (sonst „nicht die Probefahrt“)
+  const h = weltMitHalt()
+  const ordner = path.dirname(h.w.klon)
+  const zweit = path.join(ordner, 'zweit')
+  gitIn(ordner)(['clone', '-q', path.join(ordner, 'origin.git'), zweit])
+  const g2 = gitIn(zweit)
+  for (const [k, v] of [['user.name', 'Test'], ['user.email', 'test@example.invalid'], ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']]) g2(['config', k, v])
+  const s = probeStart(h)
+  const { gh } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { git: g2, schieben: true })
+  pruefe('Probekopf fehlt im Checkout → urteilBeiHalt holt ihn, Probe grün → Halt gelöst, main = Probekopf', urteil(c, 'zug-fahrt', '9') === 0 && !hatRef(h.w, 'refs/heads/zug-halt') && refOrigin(h.w, 'refs/heads/main') === s.kopf, c.zeilen)
+}
+{
   const h = weltMitHalt()
   const { gh, schreib } = fakeGh()
   const c = ctx(h.w, gh, { schieben: true })
-  pruefe('Probefahrt ohne offenen Fahrt-PR → PR zug-fahrt → main angelegt (Kette startet), Kopf auf zug-fahrt', start(c) === 0 && schreib.filter((x) => x.startsWith('pr create --base main --head zug-fahrt')).length === 1 && refOrigin(h.w, 'refs/heads/zug-fahrt') !== h.kopf, { schreib, zeilen: c.zeilen })
+  pruefe('Probefahrt ohne offenen Fahrt-PR → PR zug-fahrt → main angelegt (Kette startet), Kopf auf zug-fahrt', start(c) === 0 && schreib.filter((x) => x.startsWith('pr create --base main --head zug-fahrt --title chore(zug): Fahrt --body ')).length === 1 && refOrigin(h.w, 'refs/heads/zug-fahrt') !== h.kopf, { schreib, zeilen: c.zeilen })
 }
 {
   const h = weltMitHalt({ fix: false })

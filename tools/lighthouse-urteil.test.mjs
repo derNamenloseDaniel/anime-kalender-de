@@ -71,7 +71,13 @@ assert.deepEqual(lauf(250, 58, 4304), ['Datenbank: performance 58 < 59 [benchmar
 assert.deepEqual(lauf(542, 61, 2984), [], 'mittlerer Runner (ab 2750): Median aus den Kettenläufen grün')
 assert.deepEqual(lauf(981, 61, 2984), ['Datenbank: tbt 981 > 980 [benchmark 2984]'], 'mittlerer Runner: eigene Grenze')
 assert.equal(lauf(1000, 54, 2749).length, 0, 'knapp unter 2750: langsames Band')
-assert.equal(lauf(1000, 54, 2750).length, 2, 'ab 2750: mittleres Band (TBT und Performance rot)')
+assert.equal(lauf(1000, 50, 2750).length, 2, 'ab 2750: mittleres Band (TBT und Performance rot)')
+// Kante 2750 (18.12.2026, Fahrt-PR 7292, Lauf 50356458960): Performance 54 bei benchmark 2841 war mit 55 rot, Seite unverändert; jetzt grün.
+assert.deepEqual(lauf(950, 54, 2841), [], 'Lauf 50356458960: Performance 54 an der Bandkante grün')
+assert.deepEqual(lauf(950, 51, 2750), [], 'Untergrenze im Band mittel: 51 grün')
+assert.deepEqual(lauf(950, 45, 2841), ['Datenbank: performance 45 < 51 [benchmark 2841]'], 'echte Verschlechterung (45) im Band mittel bleibt rot')
+assert.deepEqual(lauf(950, 50, 2841), ['Datenbank: performance 50 < 51 [benchmark 2841]'], 'ein Punkt unter der Grenze: rot')
+assert.equal(lauf(300, 54, 3300).length, 1, 'schnelles Band bleibt bei 59: 54 rot')
 assert.equal(lauf(680, 66, 3250).length, 0, 'ab 3250 schnelles Band, 680 ≤ 680')
 assert.deepEqual(lauf(500, 60, 0), ['Datenbank: benchmark nicht gemessen'], 'ohne benchmark kein stilles Grün');
 for (const [profil, seiten] of Object.entries(GRENZEN)) {
@@ -101,6 +107,12 @@ assert.deepEqual(gelockert({ pr: { Datenbank: { tbt: 540, performance: 59, 'perf
 const main2111 = { pr: { Titel: { tbt: 760, 'tbt-mittel': 1100, 'tbt-langsam': 1610 } }, live: { Kalender: { tbt: 100 } } }
 assert.deepEqual(gelockert(GRENZEN, main2111, LOCKERUNGEN, heute), [], 'Lockerung vom 24.11.2026 steht in LOCKERUNGEN (pr und live)')
 assert.equal(gelockert(GRENZEN, main2111, [], JETZT_FEST).length, 4, 'dieselbe Lockerung ohne LOCKERUNGEN: rot')
+// Lockerung vom 18.12.2026: Datenbank performance-mittel 55 → 51 in pr und live, nur mit Eintrag und nur 14 Tage.
+const main1812 = { pr: { Datenbank: { performance: 59, 'performance-mittel': 55 } }, live: { Datenbank: { performance: 59, 'performance-mittel': 55 } } }
+const am1812 = new Date('2026-12-18T20:00:00Z')
+assert.deepEqual(gelockert(GRENZEN, main1812, LOCKERUNGEN, am1812), [], 'Lockerung vom 18.12.2026 steht in LOCKERUNGEN (pr und live)')
+assert.equal(gelockert(GRENZEN, main1812, [], JETZT_FEST).length, 2, 'ohne Eintrag: rot in pr und live')
+assert.equal(gelockert(GRENZEN, main1812, LOCKERUNGEN, new Date('2027-01-02T00:00:00Z')).length, 2, 'Eintrag nach 14 Tagen nur noch Chronik: rot')
 // Alarm 24.11.2026 (Nachlauf 45424597997): Titel TBT 1102 bei benchmark 2754 ist im Band mittel jetzt grün.
 assert.deepEqual(verstoesse('Titel', { ...db, lcp: 14000, bytes: 3459355, tbt: 1102, performance: 50, benchmark: 2754 }, GRENZEN.pr.Titel), [], 'Nachlauf 45424597997: grün')
 assert.match(tabelle({ Datenbank: { ...db, tbt: 1047, performance: 53, benchmark: 2483 } }, { Datenbank: dbGrenze }), /1047 \(≤ 1420\).* 53 \(≥ 48\).* 2483 \|$/m, 'Tabelle zeigt die Grenze des Bands und den benchmark')

@@ -135,9 +135,43 @@ function handDatei(): void {
   pruefe('jeder echte Eintrag hat https-Quelle und Lesetag', echteQuellen)
 }
 
+/** Rest der Staffelzählung (zweiter Zug 18.12.2026): Berserk und Bleach als Unterreihen, Pokémon 16 als geteilte Staffel. */
+function restfaelle(): void {
+  console.log('\nBerserk, Bleach, geteilte Staffel:')
+  const berserk = [
+    tv(33, 'Berserk', '1997-10-07', { episodes: 25 }),
+    tv(21560, 'Berserk (2016)', '2016-07-01', { episodes: 12, neueZaehlung: true }),
+    tv(97643, 'Berserk: Staffel 2', '2017-04-07', { episodes: 12, staffelQuelle: 2 }),
+    tv(155011, 'Berserk: Das Goldene Zeitalter - Memorial Edition', '2022-10-02', { episodes: 13, neueZaehlung: true }),
+  ]
+  const stand = staffelStaende(hauptstaffeln(zaehlgruppen(berserk)[1]!), 'Berserk')
+  pruefe('Berserk (2016) ist Staffel 1 von 2, 2017 Staffel 2 von 2', nr(stand, 21560) === '1/2' && nr(stand, 97643) === '2/2', [...stand])
+  pruefe('Berserk: die Memorial Edition zählt nicht als Staffel 3', zaehlgruppen(berserk).length === 3 && !stand.has(155011))
+  pruefe('Berserk: keine doppelte Nummer', doppelteNummern({ 1: berserk }, new Map()).length === 0)
+  const bleach = [
+    tv(269, 'Bleach', '2004-10-05', { episodes: 366 }),
+    tv(116674, 'Bleach: Thousand-Year Blood War', '2022-10-11', { neueZaehlung: true }),
+    tv(159322, 'Bleach: Thousand-Year Blood War — The Separation', '2023-07-08'),
+    tv(169755, 'Bleach: Thousand-Year Blood War — The Conflict', '2024-10-05', { episodes: 14, staffelQuelle: 3 }),
+    tv(185874, 'Bleach: Thousand-Year Blood War - The Calamity', '2026-07-25', { episodes: 10 }),
+  ]
+  const tybw = staffelStaende(zaehlgruppen(bleach)[1]!, 'Bleach')
+  pruefe('Bleach TYBW zählt 1, 2, 3 (Disc-Staffeln) und The Calamity 4', [116674, 159322, 169755, 185874].map((id) => nr(tybw, id)).join(' ') === '1/4 2/4 3/4 4/4', [...tybw])
+  pruefe('Bleach: keine doppelte Nummer', doppelteNummern({ 1: bleach }, new Map()).length === 0)
+  const pokemon = [tv(17115, 'Pokémon: Schwarz & Weiß Staffel 2 - Episode N', '2013-01-17', { staffelQuelle: 16 }), tv(17873, 'Pokémon: Schwarz & Weiß - Abenteuer in Einall', '2013-04-25', { staffelQuelle: 16 })]
+  const geteilt = new Map<number, [number, number, number][]>([[17115, [[16, 1, 14]]], [17873, [[16, 15, 34]]]])
+  pruefe('ohne Staffelliste meldet der Wächter die gleiche Nummer', doppelteNummern({ 1: pokemon }, new Map()).length === 1)
+  pruefe('mit geteilter Staffel (Staffelliste) ist es keine Kollision', doppelteNummern({ 1: pokemon }, geteilt).length === 0)
+  const andereNummer = new Map<number, [number, number, number][]>([[17115, [[15, 1, 14]]], [17873, [[15, 15, 34]]]])
+  pruefe('geteilt ist nur die Staffel 15, nicht die gemeinsame 16: Kollision bleibt', doppelteNummern({ 1: pokemon }, andereNummer).length === 1)
+  const nurEiner = new Map<number, [number, number, number][]>([[17115, [[16, 1, 14]]]])
+  pruefe('teilt nur einer die Staffel, bleibt die Kollision', doppelteNummern({ 1: pokemon }, nurEiner).length === 1)
+}
+
 zaehlung()
 gruppen()
 pipelineZaehler()
 handDatei()
+restfaelle()
 console.log(`\ncheck-unterreihe-zaehlung: ${faelle} Zusicherungen, ${verletzt} verletzt`)
 if (verletzt) process.exit(1)

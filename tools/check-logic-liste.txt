@@ -1142,3 +1142,4 @@ pipeline/check-og-kennung.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-start.ts
+pipeline/check-news-verweise-regel.ts

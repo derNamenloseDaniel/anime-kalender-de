@@ -22,7 +22,7 @@ import { BANNER_DATEI } from '../lib/tmdb-banner.ts'
 import { ohneGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
 import { alsLookup, bildOhneTmdbWerk, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
 import { mitHandvorrang, ohneKennungen } from '../lib/tmdb-von-hand.ts'
-import { serienbildFremd } from './banner-serienbild.ts'
+import { nurStaffelDerReihe, serienbildFremd } from './banner-serienbild.ts'
 import { serienDaten } from './produkt-regel.ts'
 
 const OUT = 'public/data'
@@ -47,8 +47,9 @@ function bildBestand<T>(datei: string, was: string): BildLookup<T> {
 }
 
 /** Die Bildbestände von TMDB (gewähltes Plakat mit Sprache, Banner) für `banner` und `bild-fremdsprachig`. */
-function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
+function bildLeser(titel: Title[]): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
   const bannerBestand = bildBestand<{ p: string }>(BANNER_DATEI, 'Banner (Bildsprache)')
+  const plakatBestand = bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)')
   const ohneWerk = ohneKennungen()
   return {
     serienbildFremd: (t) => {
@@ -56,8 +57,8 @@ function bildLeser(): Pick<Kontext, 'plakat' | 'banner' | 'serienbildFremd'> {
       return serienbildFremd(t, zuordnung, folgen, geteilt)
     },
     /* Die Handzeile `ohne: true` löscht den Plakateintrag (`uebernimmVonHand`) und nimmt den Titel aus jeder Plakatsuche: „nie gesucht“ wäre hier falsch. */
-    plakat: bildOhneTmdbWerk(bildBestand<PlakatWahl>('data/tmdb-poster.json', 'Plakate (Bildsprache)'), ohneWerk),
-    banner: bildOhneTmdbWerk(bannerBestand, ohneWerk),
+    plakat: bildOhneTmdbWerk(plakatBestand, ohneWerk),
+    banner: bildOhneTmdbWerk(bannerBestand, new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])),
   }
 }
 
@@ -113,7 +114,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     neinGilt: lazyNeinGilt(),
     quelleOhneGenre: (t) => anilistOhneGenre(t, anilist()) || eigenerTitelOhneTmdbGenre(t, tmdbTitel(), genresAusTmdb),
     anilistStatus: (t) => anilistStatus(t, anilist()),
-    ...bildLeser(),
+    ...bildLeser(titel),
     ...leser(),
   }
   /* „Läuft“ wie die Einzel-Ausnahme (`laeuftNoch`) oder: hatte am Meldetag der Liste noch kein Ende. Hängt am Meldetag, nicht nur an heute: nach dem Ende bleibt die Liste veraltet. */

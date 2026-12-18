@@ -34,7 +34,7 @@ console.log('Regel: Termin gilt als Start, die deutsche Fassung lief längst')
   const gemischt = slugs([titel(900001, ALT), titel(900004, ALT)], [termin(900001, 'netflix', '2026-01-01', { dateMeaning: 'available-from' }), termin(900004, 'netflix', '2026-01-01'), termin(900001, 'adn', '2026-02-01')])
   pruefe('nur die ungekennzeichneten Termine schlagen an, auch bei zwei Titeln', gemischt.join() === 'probe-900004-netflix,probe-900001-adn', gemischt)
   const m = premiereGegenErstausgabe([titel(900001, { ...ALT, publisher: 'Probe Verlag' })], [termin(900001, 'netflix', '2026-08-18')]).treffer[0]
-  pruefe('Treffer nennt Slug, Kennung, Anbieter, Termin, Erstausgabe und Herausgeber', m?.slug === 'probe-900001-netflix' && m.titleId === 900001 && m.platform === 'netflix' && m.termin === '2026-08-18' && m.erstausgabe === '2003-06-19' && m.publisher === 'Probe Verlag', m)
+  pruefe('Treffer nennt Slug, Name, Kennung, Anbieter, Termin, Erstausgabe und Herausgeber', m?.slug === 'probe-900001-netflix' && m.name === 'Probe 900001' && m.titleId === 900001 && m.platform === 'netflix' && m.termin === '2026-08-18' && m.erstausgabe === '2003-06-19' && m.publisher === 'Probe Verlag', m)
 }
 
 console.log('\nRegel: bleibt still')

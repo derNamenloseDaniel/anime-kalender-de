@@ -1,6 +1,6 @@
 [
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:47 DD-04 leere Beobachtung nicht mehr übersprungen",
+    "name": "tools/daten-detektiv/regeln-termine.ts:48 DD-04 leere Beobachtung nicht mehr übersprungen",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -14,7 +14,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:47 DD-04 Typ-Weiche weg",
+    "name": "tools/daten-detektiv/regeln-termine.ts:48 DD-04 Typ-Weiche weg",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -28,7 +28,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:48 DD-04 früheste statt jüngste Beobachtung",
+    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 früheste statt jüngste Beobachtung",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -42,7 +42,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 estimated-Bedingung weg",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 estimated-Bedingung weg",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 heute inklusive",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 heute inklusive",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -70,7 +70,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 heute-Bedingung weg",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 heute-Bedingung weg",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -84,7 +84,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 Gleichtag zählt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 Gleichtag zählt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -98,7 +98,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 Bedingung letzte Beobachtung weg",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 Bedingung letzte Beobachtung weg",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 verpasst nicht mehr ausgenommen",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 verpasst nicht mehr ausgenommen",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -126,7 +126,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 Folge ohne Nummer zählt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 Folge ohne Nummer zählt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -140,7 +140,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:49 DD-04 gesehene Folge zählt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 gesehene Folge zählt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -154,7 +154,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:50 DD-04 Nenner zählt nicht",
+    "name": "tools/daten-detektiv/regeln-termine.ts:51 DD-04 Nenner zählt nicht",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -168,7 +168,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:51 DD-04 Treffer ohne offene Termine",
+    "name": "tools/daten-detektiv/regeln-termine.ts:52 DD-04 Treffer ohne offene Termine",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -182,7 +182,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:51 DD-04 Folgennummer textuell sortiert",
+    "name": "tools/daten-detektiv/regeln-termine.ts:52 DD-04 Folgennummer textuell sortiert",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -196,7 +196,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:51 DD-04 Zahl falsch",
+    "name": "tools/daten-detektiv/regeln-termine.ts:52 DD-04 Zahl falsch",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -210,7 +210,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:62 DD-09 Typ-Weiche weg",
+    "name": "tools/daten-detektiv/regeln-termine.ts:63 DD-09 Typ-Weiche weg",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -224,7 +224,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:62 DD-09 Sendetage nicht mehr ausgenommen",
+    "name": "tools/daten-detektiv/regeln-termine.ts:63 DD-09 Sendetage nicht mehr ausgenommen",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -238,7 +238,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:62 DD-09 TV nicht mehr ausgenommen",
+    "name": "tools/daten-detektiv/regeln-termine.ts:63 DD-09 TV nicht mehr ausgenommen",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:63 DD-09 leere Beobachtung bleibt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:64 DD-09 leere Beobachtung bleibt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -266,7 +266,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:63 DD-09 Folgen absteigend sortiert",
+    "name": "tools/daten-detektiv/regeln-termine.ts:64 DD-09 Folgen absteigend sortiert",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -280,7 +280,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:64 DD-09 eine Beobachtung wird geprüft",
+    "name": "tools/daten-detektiv/regeln-termine.ts:65 DD-09 eine Beobachtung wird geprüft",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -294,7 +294,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:64 DD-09 zwei Beobachtungen reichen nicht",
+    "name": "tools/daten-detektiv/regeln-termine.ts:65 DD-09 zwei Beobachtungen reichen nicht",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -308,7 +308,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:68 DD-09 Nummernlücke nicht übersprungen",
+    "name": "tools/daten-detektiv/regeln-termine.ts:69 DD-09 Nummernlücke nicht übersprungen",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -322,7 +322,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:69 DD-09 Vorzeichen vertauscht",
+    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Vorzeichen vertauscht",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -336,7 +336,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:69 DD-09 Tagesdivisor halbiert",
+    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Tagesdivisor halbiert",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Nullabstand zählt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:71 DD-09 Nullabstand zählt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -364,7 +364,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Siebentageabstand zählt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:71 DD-09 Siebentageabstand zählt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -378,7 +378,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Sprungtage nicht nötig",
+    "name": "tools/daten-detektiv/regeln-termine.ts:71 DD-09 Sprungtage nicht nötig",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -392,7 +392,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Sprungtage ohne Wirkung",
+    "name": "tools/daten-detektiv/regeln-termine.ts:71 DD-09 Sprungtage ohne Wirkung",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -406,7 +406,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:70 DD-09 Sprungtage Modulo gedreht",
+    "name": "tools/daten-detektiv/regeln-termine.ts:71 DD-09 Sprungtage Modulo gedreht",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -420,7 +420,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:72 DD-09 fünf statt vier genannt",
+    "name": "tools/daten-detektiv/regeln-termine.ts:73 DD-09 fünf statt vier genannt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -434,7 +434,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:72 DD-09 Zusatzschwelle 3",
+    "name": "tools/daten-detektiv/regeln-termine.ts:73 DD-09 Zusatzschwelle 3",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -448,7 +448,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:72 DD-09 Zusatzschwelle 5",
+    "name": "tools/daten-detektiv/regeln-termine.ts:73 DD-09 Zusatzschwelle 5",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",
@@ -462,7 +462,7 @@
     ]
   },
   {
-    "name": "tools/daten-detektiv/regeln-termine.ts:72 DD-09 Treffer ohne Abweichung",
+    "name": "tools/daten-detektiv/regeln-termine.ts:73 DD-09 Treffer ohne Abweichung",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-termine.ts",

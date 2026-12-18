@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 
 const gti = (n) => `https://watch.amazon.de/detail?gti=amzn1.dv.gti.0000000${n}-0000-0000-0000-000000000000`
-const titel = (id, folgen) => ({ id, titleDe: `Gti-Titel ${id}`, episodes: folgen, streams: [{ platform: 'primevideo', url: gti(id) }] })
+const titel = (id, folgen) => ({ id, titleDe: `Gti-Titel ${id}`, episodes: folgen, streams: [{ platform: 'primevideo', url: gti(id), seite: `https://www.amazon.de/dp/0TESTGTI${id}` }] })
 const reihe = [
   { id: 4, name: 'Reihe', format: 'TV', jpYear: 2020 },
   { id: 5, name: 'Reihe 2', format: 'TV', jpYear: 2021 },

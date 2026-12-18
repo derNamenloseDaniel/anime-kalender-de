@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import { KETTEN_WORKFLOWS, baumPasst, githubUnbedenklich, laufe, waehleLauf, waehlePR } from './deploy-aus-build.mjs'
+import { TEILE as WORKFLOWS_TEILE } from './workflows-beleg.mjs'
 
 const SHA = 'a'.repeat(40)
 const BAUM = 'b'.repeat(40)
@@ -169,10 +170,24 @@ const KEIN_TREFFER = "${{ steps.herkunft.outputs.treffer != '1' }}"
 // 18.11.2026: `check:workflows` und `check:extension` zusätzlich nur bei berührten Pfaden (tools/deploy-pfade.mjs, Test deploy-pfade.test.mjs; fehlende Ausgabe heißt: läuft).
 const WENN = {
   'check:workflows': "${{ steps.herkunft.outputs.treffer != '1' && steps.wbeleg.outputs.gueltig != '1' && steps.pfade.outputs.workflows != '0' }}",
-  'check:extension': "${{ steps.herkunft.outputs.treffer != '1' && steps.pfade.outputs.extension != '0' }}",
+  // 17.12.2026: nur im dritten Matrix-Teil (die Tests sind auf drei Teile verteilt); Teil 3 gibt es (Matrix unten geprüft).
+  'check:extension': "${{ steps.herkunft.outputs.treffer != '1' && steps.pfade.outputs.extension != '0' && matrix.teil == 3 }}",
 }
+// 17.12.2026: `pruefen` (3 Teile) und `zusicherungen` (4 Teile) laufen als Matrix; `check:workflows` und `check:logic` hängen genau `-- --teil ${{ matrix.teil }}/<n>` an.
+// Matrixwerte und das n der Teilung müssen gleich sein, sonst fiele ein Teil still weg (n größer) oder liefe ein Teil leer (n kleiner).
+const TEILE = { pruefen: WORKFLOWS_TEILE, zusicherungen: 4 }
+const GETEILT = { 'check:workflows': 'pruefen', 'check:logic': 'zusicherungen' }
+for (const [id, n] of Object.entries(TEILE)) {
+  assert.deepEqual(jobs[id].strategy?.matrix?.teil, Array.from({ length: n }, (_, i) => i + 1), `${id}: Matrix mit genau den Teilen 1…${n}`)
+  assert.deepEqual(Object.keys(jobs[id].strategy.matrix), ['teil'], `${id}: keine weitere Matrix-Achse`)
+  assert.equal(jobs[id].strategy['fail-fast'], false, `${id}: ein roter Teil bricht die anderen nicht ab`)
+}
+const zeileVon = (befehl) => `npm run ${befehl}${GETEILT[befehl] ? ` -- --teil \${{ matrix.teil }}/${TEILE[GETEILT[befehl]]}` : ''}`
 for (const [befehl, job] of Object.entries(PRUEFUNGEN)) {
-  const treffer = (j) => jobs[j].steps.filter((s) => String(s.run ?? '').split('\n').some((z) => z.trim() === `npm run ${befehl}`))
+  const treffer = (j) => jobs[j].steps.filter((s) => String(s.run ?? '').split('\n').some((z) => z.trim() === zeileVon(befehl)))
+  // Jede andere Fassung desselben Aufrufs (ungeteilt, anderes n, fester Teil) ist ein Fehler, keine zweite Fundstelle.
+  const fassungen = ['pruefen', 'zusicherungen'].flatMap((j) => jobs[j].steps.flatMap((s) => String(s.run ?? '').split('\n').map((z) => z.trim()))).filter((z) => z === `npm run ${befehl}` || z.startsWith(`npm run ${befehl} `))
+  assert.deepEqual([...new Set(fassungen)], [zeileVon(befehl)], `${befehl}: einzige Fassung ist „${zeileVon(befehl)}“`)
   assert.deepEqual(['pruefen', 'zusicherungen'].filter((j) => treffer(j).length > 0), [job], `${befehl} läuft genau in ${job}`)
   assert.equal(treffer(job).length, 1, `${befehl}: genau ein Schritt`)
   const s = treffer(job)[0]

@@ -136,5 +136,6 @@ pipeline/check-nein-nach-start-bestand.ts
 pipeline/check-netflix-fremde-genutzt-bestand.ts
 pipeline/check-release-folgen-bestand.ts
 pipeline/check-news-verweise-bestand.ts
+pipeline/check-termin-ohne-weg-bestand.ts
 pipeline/check-ankuendigung-frische-bestand.ts
 pipeline/check-disc-ohne-produktseite-bestand.ts

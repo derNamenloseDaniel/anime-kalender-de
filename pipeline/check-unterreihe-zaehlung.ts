@@ -15,6 +15,7 @@ import { doppelteNummern } from './lib/remake-zaehlung-pruefung.ts'
 import { staffelDesTitels } from './bau/widerlegung-staffel.ts'
 import { reihenIndex, staffelNummer } from './lib/disc-verschiebungen-staffel.ts'
 import { bewerteAbweichung } from './lib/staffelzaehlung-abweichung.ts'
+import { reihennummer } from './lib/anbieter-zuschnitt.ts'
 
 let verletzt = 0
 let faelle = 0
@@ -90,6 +91,9 @@ function pipelineZaehler(): void {
   const ohneBeginn = [titel(700, 'Alpha', '2000-01-01'), titel(701, 'Alpha Zwei', '2002-01-01')].map((t) => ({ ...t, franchiseId: 700 }) as Title)
   const ungeklaert = bewerteAbweichung(ohneBeginn[1]!, ohneBeginn, 1, 2)
   pruefe('ohne Unterreihe bleibt dieselbe Abweichung unerklärt', ungeklaert === 'unerklaert', ungeklaert)
+  const dou = [...BAKI_MARKIERT(), tv(176509, 'Baki-Dou', '2026-02-26', { neueZaehlung: true }), tv(210032, 'Baki-Dou Teil 2', '2026-06-18')]
+  pruefe('Anbieter-Zuschnitt: zwei Teile als einzige Staffel ihrer Linie sind Staffel 1', reihennummer(dou, [176509, 210032]) === 1, reihennummer(dou, [176509, 210032]))
+  pruefe('Anbieter-Zuschnitt: Teile, die nicht die ganze Linie sind, bleiben ohne Nummer', typeof reihennummer(dou, [176509]) === 'string', reihennummer(dou, [176509]))
   const einzel = [titel(500, 'Einzel', '2000-01-01', 13, 500)]
   pruefe('eine Reihe ohne Unterreihe mit einer Staffel bleibt ohne Nummer', staffelDesTitels(einzel[0]!, einzel) === undefined)
 }

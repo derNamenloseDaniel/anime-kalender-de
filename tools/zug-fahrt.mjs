@@ -400,8 +400,10 @@ function reagiereAufRot(ctx, { urteil, zugPrs, fahrtLauf, log, rot = [] }) {
  */
 function probeFertig(ctx, probe) {
   const { gh, git } = ctx
-  const fahrtLauf = ketteLaeufe(gh, FAHRT_ZWEIG).find((l) => ketteArt(l) === 'rot')
-  if (!fahrtLauf) return { log: ['Probe fertig, aber keine rote Fahrt gefunden: nichts zu tun'], halt: false }
+  // Nur der neueste Kettenlauf gehört zur Probe (Liste: neueste zuerst). Ein älterer roter Lauf eines früheren Fahrt-Kopfs ist kein Beleg (18.12.2026: falscher Halt).
+  const fahrtLauf = ketteLaeufe(gh, FAHRT_ZWEIG).at(0)
+  if (!fahrtLauf) return { log: ['Probe fertig, aber keine Fahrt gefunden: nichts zu tun'], halt: false }
+  if (ketteArt(fahrtLauf) !== 'rot') return { log: [`Probe fertig, Fahrt-Kopf ${fahrtLauf.headSha.slice(0, 9)} nicht rot (${fahrtLauf.status}/${fahrtLauf.conclusion || '-'}, Versuch ${fahrtLauf.attempt ?? 1}): nichts zu tun`], halt: false }
   git(['fetch', '--quiet', 'origin', 'main', FAHRT_ZWEIG])
   const jobs = logJobs(gh(['run', 'view', String(fahrtLauf.databaseId), '--log-failed']))
   const grenzeBasis = grenzenDerFahrt(git)

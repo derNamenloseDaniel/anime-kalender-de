@@ -6689,7 +6689,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   function taktBremse() {
     /* Der Takt hält an, sobald es nichts mehr zu tun gibt: fertig gelesen → 4 s statt 500 ms, zurück bei Adress- oder Zählstandwechsel.
-       Warum (45 % Rechenzeit, 25.08.2026): docs/wissen/erweiterung.md, „Der Takt und sein Sparmodus“. */
+       Warum (45 % Rechenzeit, 25.08.2026): docs/wissen/erweiterung/einleitung-fortsetzung-teil-5.md, „Der Takt und sein Sparmodus“. */
     const fertig = Boolean(gesehen.gesamt) && geladeneFolgen() >= gesehen.gesamt
     /* Leerlauf-Bremse (16.12.2026): 30 s ohne Fortschritt spart auch ungelesen. Ein Fehler, der jede Antwort verwirft, kostete sonst endlos ~400 ms je 500 ms. */
     leerlauf = !fertig && Date.now() - Math.max(letzterFortschritt, letzterAdresswechsel) > LEERLAUF_MS

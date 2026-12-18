@@ -9,4 +9,4 @@
 
 **Beleg am 28.11.:** Der Test spielt die Zeitreihe aus dem Lagebuch (Konto und Repo ab 17:51Z 404, Domain 404 bis 20:54Z, danach Worker mit `generatedAt` 17:19Z) im 30-min-Takt ab: erster Notlauf 20:30Z. Die Reihe ist aus den Lagebuch-Messungen rekonstruiert, keine aufgezeichnete Probe.
 
-**Probelauf 29.11. (Simulation, kein Deploy):** `tick --simuliere --art stuendlich` auf der VM sammelte, der Bau endete rot an der FSK-Zusicherung (`pipeline/bau/11-2-1-fsk-justwatch.ts:107`) wegen veralteter VM-`data/cache/`; die Folge ist `cache_auffrischen` in `vm-lauf.sh`. **Bis ein VM-Bau grün ist, den Schalter nicht scharf stellen.**
+**Probelauf 29.11. (Simulation, kein Deploy):** `tick --simuliere --art stuendlich` auf der VM sammelte, der Bau endete rot an der FSK-Zusicherung (`pipeline/bau/11-2-1-fsk-justwatch.ts:111`) wegen veralteter VM-`data/cache/`; die Folge ist `cache_auffrischen` in `vm-lauf.sh`. **Bis ein VM-Bau grün ist, den Schalter nicht scharf stellen.**

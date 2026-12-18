@@ -3854,6 +3854,10 @@
       "am": "2026-12-17",
       "vorschlaege": 1
     },
+    "1086582": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
     "1086658": {
       "am": "2026-12-18",
       "vorschlaege": 0,
@@ -3895,6 +3899,11 @@
     "1087014": {
       "am": "2026-12-18",
       "vorschlaege": 5
+    },
+    "1087062": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "Kinostart offen, kein Deutschland-Bezug"
     },
     "1087143": {
       "am": "2026-12-18",
@@ -28823,6 +28832,27 @@
       "artikelId": "1087271",
       "artikel": "Neuer Trailer zu »Welcome to Demon School! Iruma-kun: IruMafia« + Visual",
       "quelle": "https://www.anime2you.de/news/1087271/welcome-to-demon-school-iruma-kun-irumafia-trailer/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Devils’ Crest",
+      "zitat": "Die Anime-Serie »Devils’ Crest« entsteht im Studio Production I.G und wird seit dem 6. November 2026 im Simulcast bei Prime Video veröffentlicht.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "primevideo",
+      "datum": "2026-11-06",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1086582",
+      "artikel": "»Sword Art Online«-Autor legt keinen großen Wert auf Vorlagentreue",
+      "quelle": "https://www.anime2you.de/news/1086582/sword-art-online-autor-befuerwortet-abweichungen/",
       "veroeffentlicht": "2026-12-18",
       "gelesenAm": "2026-12-18"
     }

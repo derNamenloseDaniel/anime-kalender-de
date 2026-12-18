@@ -127,14 +127,23 @@ function analysiereKopf({ zeilen, zaun }, ordnerName) {
     if (i === titelIdx || imBlock(i) || (absatzIdx && i >= absatzIdx[0] && i < absatzIdx[1])) continue
     restIdx.push(i)
   }
-  const gefuellt = restIdx.filter((i) => zeilen[i].trim() !== '')
+  // Der Rest des Kopfs liegt in Läufen (vor und nach dem erzeugten Block); je Lauf ohne Leerzeilen an den Rändern, 1-basiert.
+  const laeufe = []
+  let lauf = null
+  for (const i of restIdx) {
+    if (lauf && i === lauf.bis) lauf.bis = i + 1
+    else { lauf = { von: i + 1, bis: i + 1 }; laeufe.push(lauf) }
+  }
+  for (const l of laeufe) {
+    while (l.von <= l.bis && zeilen[l.von - 1].trim() === '') l.von++
+    while (l.bis >= l.von && zeilen[l.bis - 1].trim() === '') l.bis--
+  }
   return {
     titel: titelIdx >= 0 ? zeilen[titelIdx].replace(/^#\s+/, '') : ordnerName,
     absatz: absatzIdx ? zeilen.slice(absatzIdx[0], absatzIdx[1]) : [],
     kopfEnde,
     entfallen,
-    // Zeilen dazwischen, die zum Block oder Absatz gehören, würden die Zeilenzuordnung zerreißen: der Rest liegt in einem Stück ab `von`.
-    einleitung: gefuellt.length ? { von: gefuellt[0] + 1, bis: gefuellt[gefuellt.length - 1] + 1, ausschluss: restIdx } : null,
+    einleitungen: laeufe.filter((l) => l.von <= l.bis),
   }
 }
 
@@ -180,16 +189,16 @@ function waehleStuecke({ zeilen, zaun }, s, platz) {
   return stuecke
 }
 
-/** Teil als Datensatz; `kopf` = optionale erste Zeile (Fortsetzungsvermerk), `ausschluss` = nur diese Zeilen (0-basiert) übernehmen. */
-function baueTeil(zeilen, { datei, titel, art, nr, von, bis, kopf, ausschluss }) {
+/** Teil als Datensatz; `kopf` = optionale erste Zeile (Fortsetzungsvermerk). */
+function baueTeil(zeilen, { datei, titel, art, nr, von, bis, kopf }) {
   const sichtbar = []
-  for (let l = von; l <= bis; l++) if (!ausschluss || ausschluss.includes(l - 1)) sichtbar.push(zeilen[l - 1])
+  for (let l = von; l <= bis; l++) sichtbar.push(zeilen[l - 1])
   const t = (kopf ? [kopf, ...sichtbar] : sichtbar).join('\n')
-  return { datei, titel, art, nr, von, bis, kopf: kopf ? 1 : 0, text: t.endsWith('\n') ? t : `${t}\n`, ausschluss }
+  return { datei, titel, art, nr, von, bis, kopf: kopf ? 1 : 0, text: t.endsWith('\n') ? t : `${t}\n` }
 }
 
 /** Teile eines Abschnitts (ein Teil, oder mehrere mit Fortsetzungsvermerk) samt Überschriften für die Titelsuche der Verweise. */
-function teileAbschnitt(k, s, { grenze, eindeutig }) {
+function teileAbschnitt(k, s, { grenze, eindeutig, art = 'abschnitt' }) {
   const basis = eindeutig(slug(s.titel))
   const groesse = k.zeilen.slice(s.von - 1, s.bis).reduce((n, z) => n + bytes(z), 0)
   const unter = []
@@ -200,7 +209,7 @@ function teileAbschnitt(k, s, { grenze, eindeutig }) {
   stuecke.forEach(([von, bis], idx) => {
     const nr = idx + 1
     const kopf = nr === 1 ? null : `<!-- Fortsetzung von „${s.titel.replace(/-->/g, '→').replace(/`/g, '')}“ (Teil ${nr} von ${stuecke.length}), Teil 1: ${basis}.md -->`
-    const t = baueTeil(k.zeilen, { datei: nr === 1 ? basis : eindeutig(`${basis}-teil-${nr}`), titel: s.titel, art: 'abschnitt', nr, von, bis, kopf })
+    const t = baueTeil(k.zeilen, { datei: nr === 1 ? basis : eindeutig(`${basis}-teil-${nr}`), titel: s.titel, art, nr, von, bis, kopf })
     teile.push(t)
     if (nr === 1) ueberschriften.push({ titel: s.titel, ebene: 2, teil: t })
     for (const u of unter) if (u.zeile >= von && u.zeile <= bis) ueberschriften.push({ titel: u.titel, ebene: 3, teil: t })
@@ -228,7 +237,13 @@ export function zerlege(text, { grenze = GRENZE, ordnerName = '' } = {}) {
   }
   const teile = []
   const ueberschriften = []
-  if (kopf.einleitung) teile.push(baueTeil(k.zeilen, { datei: eindeutig('einleitung'), titel: 'Einleitung', art: 'einleitung', nr: 1, ...kopf.einleitung }))
+  // Der Rest des Dateikopfs wird wie ein Abschnitt geteilt: große Köpfe tragen ###-Abschnitte vor dem ersten ##.
+  kopf.einleitungen.forEach((e, i) => {
+    const titel = i === 0 ? 'Einleitung' : 'Einleitung (Fortsetzung)'
+    const r = teileAbschnitt(k, { titel, von: e.von, bis: e.bis }, { grenze, eindeutig, art: 'einleitung' })
+    teile.push(...r.teile)
+    ueberschriften.push(...r.ueberschriften)
+  })
   for (const s of findeAbschnitte(k, kopf.kopfEnde)) {
     const r = teileAbschnitt(k, s, { grenze, eindeutig })
     teile.push(...r.teile)
@@ -244,10 +259,7 @@ export function zeilenAbbildung(zerlegt) {
     if (!alt) return null
     for (const t of zerlegt.teile) {
       if (alt < t.von || alt > t.bis) continue
-      if (t.ausschluss && !t.ausschluss.includes(alt - 1)) return null
-      let idx = alt - t.von
-      if (t.ausschluss) idx = t.ausschluss.filter((i) => i < alt - 1 && i >= t.von - 1).length
-      return { teil: t, zeile: idx + t.kopf + 1 }
+      return { teil: t, zeile: alt - t.von + t.kopf + 1 }
     }
     return null
   }

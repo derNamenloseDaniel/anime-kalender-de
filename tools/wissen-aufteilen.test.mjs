@@ -32,6 +32,12 @@ const quelle = [
   '- 14 Groß mit Unterteilen',
   '<!-- inhalt-ende -->',
   '',
+  '### Vorspann A',
+  ...zeilenVon(10, 'Vor'),
+  '',
+  '### Vorspann B',
+  ...zeilenVon(10, 'Spann'),
+  '',
   '## Klein A (01.01.2026)',
   'Text A1',
   'Text A2 mit `datei.mjs` Beleg',
@@ -110,6 +116,8 @@ for (const k of teilPfade) assert.ok(Buffer.byteLength(p.dateien.get(k)) <= (k.i
 assert.ok(p.einstieg <= 5120, 'Einstieg ≤ 5 KB')
 assert.equal(p.warnungen.length, 0, p.warnungen.join(';'))
 assert.ok(p.zerlegt.teile.filter((t) => t.titel === 'Groß mit Unterteilen').length >= 2, 'großer Abschnitt in mehrere Teile geteilt')
+assert.ok(p.zerlegt.teile.filter((t) => t.art === 'einleitung').length >= 3, 'Dateikopf in Läufen (vor und nach dem Block) und ### vor dem ersten ## in mehrere Teile geteilt')
+assert.ok(p.zerlegt.teile.some((t) => t.titel === 'Einleitung (Fortsetzung)'), 'Rest nach dem erzeugten Block ist ein eigener Lauf')
 assert.ok(!p.zerlegt.teile.some((t) => t.titel.startsWith('kein Abschnitt')), 'Überschrift im Codezaun ist kein Abschnitt')
 assert.ok(p.dateien.get('docs/wissen/probe.md').includes('Zweck der Probe. **Wann lesen:** nur im Test.'), 'Einstieg trägt den Zweck')
 

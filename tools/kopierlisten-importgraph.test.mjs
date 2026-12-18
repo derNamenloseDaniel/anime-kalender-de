@@ -5,7 +5,7 @@
  * Aufruf: `node tools/kopierlisten-importgraph.test.mjs`
  */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { abschluss, direkteNachbarn } from './importgraph.mjs'
@@ -35,6 +35,75 @@ const QUELLEN_PR_AUSNAHMEN = ['daten-pr-mergen.sh']
 // kopiert, würde er dort Grenzdateien festschreiben. umfang-ketten.mjs kommt nur über umfang-pruefen.mjs (umfang-basis.mjs auch über shared-ungetestet.mjs, darum kopiert).
 const COMMIT_AUSNAHMEN = ['design-klassen.mjs', 'heute-utc.mjs', 'uhr-in-tests.mjs', 'umfang-pruefen.mjs', 'umfang-ketten.mjs', 'stumme-pfade.mjs']
 
+// Kulissen-Konvention (N-578, PR 7237: anker-wache.test und werkzeug-flags.test kopierten die neu importierte Datei nicht mit, Kette zweimal rot):
+// Jeder Test, der Werkzeuge in ein Wegwerf-Verzeichnis kopiert, führt die Kopierliste als `const KOPIEN = [...]` oder `const DATEIEN = [...]` (Namen
+// mit oder ohne `tools/`) bzw. ein Kopiermuster als `const KOPIE_MUSTER = /…/` (gilt für alle Dateien in tools/ ohne `.test.`). Die Importe der kopierten
+// Dateien müssen selbst kopiert sein; diese Erkennung gilt für alle Tests (tools/*.test.mjs, pipeline/check-*.ts), nicht für eine feste Aufzählung.
+const KULISSEN_ENDUNG = /\.(mjs|cjs|js|sh)$/
+const KULISSEN_MARKE = /KOPIEN|DATEIEN|KOPIE_MUSTER/
+
+/** Kopierte Werkzeugnamen (in `tools/`) aus dem Text eines Tests: benannte Listen und Muster; `null`, wenn der Test keine Kulisse in dieser Form führt. */
+export function kopierteWerkzeuge(text, werkzeuge) {
+  const namen = new Set()
+  let gefunden = false
+  for (const m of text.matchAll(/^(?:export )?const (?:KOPIEN|DATEIEN) = \[([^\]]*)\]/gm)) {
+    gefunden = true
+    for (const s of m[1].matchAll(/'([^']+)'/g)) {
+      const name = s[1].replace(/^tools\//, '')
+      if (KULISSEN_ENDUNG.test(name) && !name.includes('/')) namen.add(name)
+    }
+  }
+  for (const m of text.matchAll(/^(?:export )?const KOPIE_MUSTER = \/(.+)\/([a-z]*)$/gm)) {
+    gefunden = true
+    const muster = new RegExp(m[1], m[2])
+    for (const w of werkzeuge) if (muster.test(w) && !w.includes('.test.')) namen.add(w)
+  }
+  return gefunden ? [...namen].sort() : null
+}
+
+/** Je Test mit Kulisse die Importe der kopierten Werkzeuge, die nicht kopiert und nicht ausgenommen sind: `{ test, kopiert, fehlt }`. */
+export function kulissenLuecken(wurzel, ausnahmen = {}) {
+  const werkzeuge = readdirSync(join(wurzel, 'tools')).filter((n) => KULISSEN_ENDUNG.test(n))
+  const tests = [...werkzeuge.filter((n) => n.endsWith('.test.mjs')).map((n) => `tools/${n}`)]
+  if (existsSync(join(wurzel, 'pipeline'))) tests.push(...readdirSync(join(wurzel, 'pipeline')).filter((n) => /^check-.*\.ts$/.test(n)).map((n) => `pipeline/${n}`))
+  const ergebnis = []
+  for (const test of tests) {
+    const text = readFileSync(join(wurzel, test), 'utf8')
+    if (!KULISSEN_MARKE.test(text)) continue
+    const kopiert = kopierteWerkzeuge(text, werkzeuge)
+    if (kopiert === null) continue
+    const fehlt = fehlende(abschluss(kopiert, wurzel), kopiert, ausnahmen[test] ?? [])
+    ergebnis.push({ test, kopiert, fehlt })
+  }
+  return ergebnis
+}
+
+function prueffaelleKulissen() {
+  const faelle = [
+    ["const KOPIEN = ['a.mjs']\n", ['a.mjs'], ['b.mjs'], 'Liste ohne den Import: rot'],
+    ["const DATEIEN = ['tools/a.mjs', 'tools/b.mjs', 'data/x.json']\n", ['a.mjs', 'b.mjs'], [], 'DATEIEN mit tools/-Vorsatz, vollständig: grün'],
+    ["const KOPIE_MUSTER = /^(a)/\n", ['a.mjs'], ['b.mjs'], 'Muster ohne den Import: rot'],
+    ["const KOPIE_MUSTER = /^(a|b)/\n", ['a.mjs', 'b.mjs'], [], 'Muster mit Import: grün'],
+  ]
+  const ordner = mkdtempSync(join(tmpdir(), 'kulissen-'))
+  try {
+    mkdirSync(join(ordner, 'tools'))
+    writeFileSync(join(ordner, 'tools', 'a.mjs'), "import './b.mjs'\n")
+    writeFileSync(join(ordner, 'tools', 'b.mjs'), 'export {}\n')
+    writeFileSync(join(ordner, 'tools', 'ohne.test.mjs'), "const x = 'keine Kulisse'\n")
+    for (const [text, kopiert, fehlt, was] of faelle) {
+      writeFileSync(join(ordner, 'tools', 'k.test.mjs'), text)
+      const treffer = kulissenLuecken(ordner).filter((e) => e.test === 'tools/k.test.mjs')
+      assert.deepEqual(treffer, [{ test: 'tools/k.test.mjs', kopiert, fehlt }], was)
+    }
+    writeFileSync(join(ordner, 'tools', 'k.test.mjs'), "const KOPIEN = ['a.mjs']\n")
+    assert.deepEqual(kulissenLuecken(ordner, { 'tools/k.test.mjs': ['b.mjs'] }).find((e) => e.test === 'tools/k.test.mjs').fehlt, [], 'Ausnahme gilt je Test')
+    assert.equal(kulissenLuecken(ordner).some((e) => e.test === 'tools/ohne.test.mjs'), false, 'Test ohne Kulisse wird übersprungen')
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
+  }
+}
+
 function prueffaelleGraph() {
   assert.deepEqual(direkteNachbarn('a.mjs', "import { x } from './b.mjs'\nconst c = require('./c.cjs')\nawait import('./d.mjs')\nimport y from 'node:fs'\nimport z from '../pipeline/z.ts'\n"), ['b.mjs', 'c.cjs', 'd.mjs'])
   assert.deepEqual(direkteNachbarn('a.mjs', "// import { x } from './kommentar.mjs'\n/* require('./block.cjs') */\nimport { y } from './echt.mjs'\n"), ['echt.mjs'])
@@ -54,6 +123,7 @@ function prueffaelleGraph() {
 }
 
 prueffaelleGraph()
+prueffaelleKulissen()
 const wache = abschluss(['check-logic-alle.mjs', 'tests-alle.mjs'], WURZEL)
 assert.ok(wache.length >= 8, `wache-verdrahtung: Importgraph leer (${wache.length})`)
 assert.deepEqual(fehlende(wache, wacheKopien()), [], 'KOPIEN in tools/wache-verdrahtung.test.mjs: erreichte Dateien fehlen')
@@ -71,4 +141,10 @@ for (const [pfad, name, endung] of RUNNER_KULISSEN) assert.deepEqual(fehlende(ru
 const testsAlle = abschluss(['tests-alle.mjs'], WURZEL)
 assert.ok(testsAlle.includes('arbeiterpool.mjs') && testsAlle.includes('ergebnis-muster.mjs'), `tests-alle: Importgraph unvollständig (${testsAlle.join(' ')})`)
 for (const pfad of ['tools/tests-alle-nicht-gestartet.test.mjs', 'tools/tests-alle-ci-token.test.mjs']) assert.deepEqual(fehlende(testsAlle, listeIn(pfad, 'KOPIEN')), [], `KOPIEN in ${pfad}: von tests-alle.mjs erreichte Dateien fehlen`)
-console.log(`kopierlisten-importgraph.test: ok (wache-verdrahtung ${wache.length} erreicht, commit-data-test ${commit.length} erreicht, ${COMMIT_AUSNAHMEN.length} ausgenommen, quellen-pr-pruefung ${quellenPr.length} erreicht)`)
+// Alle Tests mit Kulisse in der Konvention (KOPIEN, DATEIEN, KOPIE_MUSTER), nicht nur die oben fest eingetragenen (N-578).
+const kulissen = kulissenLuecken(WURZEL, { 'tools/quellen-pr-pruefung.test.mjs': QUELLEN_PR_AUSNAHMEN })
+const kulissenNamen = kulissen.map((k) => k.test)
+assert.ok(kulissen.length >= 10, `Kulissen-Erkennung: nur ${kulissen.length} Tests gefunden`)
+for (const pflicht of ['tools/anker-wache.test.mjs', 'tools/werkzeug-flags.test.mjs', 'tools/diff-mutanten-basis.test.mjs', 'tools/wache-verdrahtung.test.mjs']) assert.ok(kulissenNamen.includes(pflicht), `Kulissen-Erkennung findet ${pflicht} nicht (Konstante KOPIEN, DATEIEN oder KOPIE_MUSTER umbenannt?)`)
+assert.deepEqual(kulissen.filter((k) => k.fehlt.length).map((k) => `${k.test}: ${k.fehlt.join(' ')}`), [], 'Kopierliste oder KOPIE_MUSTER fehlt ein importiertes Werkzeug (erreichte Dateien fehlen in der Kulisse)')
+console.log(`kopierlisten-importgraph.test: ok (${kulissen.length} Kulissen in Konvention geprüft; wache-verdrahtung ${wache.length} erreicht, commit-data-test ${commit.length} erreicht, ${COMMIT_AUSNAHMEN.length} ausgenommen, quellen-pr-pruefung ${quellenPr.length} erreicht)`)

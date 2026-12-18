@@ -125,14 +125,14 @@ const b17 = {
   titles: [titel(1), titel(2)],
   cartoons: [titel(900)],
   news: [
-    { titel: 'Beides da', titleId: 1, meldungen: [meldung({ release: 'r-da-1' }), meldung({ release: 'r-da-2' })] },
-    { titel: 'Release fehlt', titleId: 1, meldungen: [meldung({ release: 'r-weg-1' }), meldung({ release: 'r-da-1' }), meldung({ release: 'r-weg-2', datum: undefined })] },
-    { titel: 'Titel fehlt', titleId: 77, meldungen: [meldung({ release: 'r-da-1' }), meldung({})] },
-    { titel: 'Beides fehlt', titleId: 78, meldungen: [meldung({ release: 'r-weg-3' })] },
-    { titel: 'Cartoon', titleId: 900, meldungen: [meldung({})] },
+    { titel: 'Beides da', titelId: 1, meldungen: [meldung({ release: 'r-da-1' }), meldung({ release: 'r-da-2' })] },
+    { titel: 'Release fehlt', titelId: 1, meldungen: [meldung({ release: 'r-weg-1' }), meldung({ release: 'r-da-1' }), meldung({ release: 'r-weg-2', datum: undefined })] },
+    { titel: 'Titel fehlt', titelId: 77, meldungen: [meldung({ release: 'r-da-1' }), meldung({})] },
+    { titel: 'Beides fehlt', titelId: 78, meldungen: [meldung({ release: 'r-weg-3' })] },
+    { titel: 'Cartoon', titelId: 900, meldungen: [meldung({})] },
     { titel: 'Ohne Titelkennung', meldungen: [meldung({}), meldung({ release: 'r-da-2' })] },
-    { titel: 'Abgelöst', titleId: 2, meldungen: [meldung({ release: 'r-alt', ersetzt: { von: 'x' } }), meldung({ release: 'r-alt2', zurueckgezogen: true })] },
-    { titel: 'Abgelöst, Titel weg', titleId: 79, meldungen: [meldung({ release: 'r-alt3', ersetzt: true })] },
+    { titel: 'Abgelöst', titelId: 2, meldungen: [meldung({ release: 'r-alt', ersetzt: { von: 'x' } }), meldung({ release: 'r-alt2', zurueckgezogen: true })] },
+    { titel: 'Abgelöst, Titel weg', titelId: 79, meldungen: [meldung({ release: 'r-alt3', ersetzt: true })] },
   ],
 }
 const r17 = newsVerweise(b17)

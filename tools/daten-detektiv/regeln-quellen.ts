@@ -111,7 +111,7 @@ export function newsVerweise(b: Bestand): Regel {
     geprueft++
     /* Eine abgelöste oder zurückgezogene Meldung bleibt mit ihrem alten Release-Slug stehen — das ist der Verlauf (`lib/news-verlauf.ts`), kein Verweis ins Leere. */
     if (m.release && !slugs.has(m.release) && !m.ersetzt && !m.zurueckgezogen) treffer.push({ schluessel: `${n.titel}|${m.release}`, text: `„${n.titel}" (${m.art}, ${m.datum ?? '?'}): Release ${m.release} gibt es nicht mehr` })
-    else if (n.titleId != null && !ids.has(n.titleId)) treffer.push({ schluessel: `${n.titel}|${n.titleId}`, text: `„${n.titel}" (${m.art}): Titel ${n.titleId} gibt es nicht` })
+    else if (n.titelId != null && !ids.has(n.titelId)) treffer.push({ schluessel: `${n.titel}|${n.titelId}`, text: `„${n.titel}" (${m.art}): Titel ${n.titelId} gibt es nicht` })
   }
   return regel('DD-17', 'News-Meldung zeigt auf verschwundenes Release', 'Meldung verliert ihren Beleg-Link (fällt auf die Anbieterseite zurück), Termin-Verlauf reißt ab', geprueft, treffer)
 }

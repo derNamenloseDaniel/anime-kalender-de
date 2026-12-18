@@ -1144,3 +1144,4 @@ pipeline/check-og-kennung.ts
 pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-news-verweise-regel.ts
+pipeline/check-disc-ohne-produktseite-regel.ts

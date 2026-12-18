@@ -29,3 +29,29 @@ export function discOhneProduktseite(releases: readonly Release[]): DiscMessung 
   }
   return { geprueft: discs.length, treffer }
 }
+
+export interface DiscUrteil {
+  /** Funde, die weder der Detektiv (`bekannt`) noch die offene Liste der Bestandsprüfung kennt: rot. */
+  neu: DiscOhneProduktseite[]
+  /** Einträge der offenen Liste, die der Bestand nicht mehr trifft: gehören gestrichen (Ratsche sinkt). */
+  veraltet: string[]
+  /** Funde, die der Detektiv schon führt. */
+  vomDetektiv: number
+  /** Funde der offenen Liste. */
+  offen: number
+}
+
+/**
+ * Ratsche zu `discOhneProduktseite`: Bekannt ist, was die Wochenwache des Detektivs führt (Schlüssel = Slug) oder die offene Liste der
+ * Bestandsprüfung; jeder weitere Fund ist neu. Die offene Liste darf nur kürzer werden, die Zahl aller Funde also nur sinken.
+ */
+export function discNeuGegenBekannt(treffer: readonly DiscOhneProduktseite[], bekannt: ReadonlySet<string>, offen: Readonly<Record<string, string>>): DiscUrteil {
+  const slugs = new Set(treffer.map((t) => t.slug))
+  const neu = treffer.filter((t) => !bekannt.has(t.slug) && !(t.slug in offen))
+  return {
+    neu,
+    veraltet: Object.keys(offen).filter((s) => !slugs.has(s)),
+    vomDetektiv: treffer.filter((t) => bekannt.has(t.slug)).length,
+    offen: treffer.filter((t) => !bekannt.has(t.slug) && t.slug in offen).length,
+  }
+}

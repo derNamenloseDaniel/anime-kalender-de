@@ -209,3 +209,4 @@
 {"datei":"pipeline/check-trailer-bestand.ts","liest":"data/trailer.json","grund":"Bestandsprüfung (Z.15): Standardwert des Arguments, Trailerliste als Ganzes auf Nicht-Trailer und fremde Werke, kein fester Schlüssel"}
 {"datei":"pipeline/check-wochen-datei-bestand.ts","liest":"data/kennungen.json","grund":"Bestandsprüfung (Z.30): ladeAkVon liest die Kennungsdatei als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-zuordnung-fremd-bestand.ts","liest":"data/zuordnung-fremd-bekannt.json","grund":"Bestandsprüfung (Z.17): Handliste bekannter Altfälle (4 Strings), als Ganzes gegen die Treffer, Ratsche, kein fester Schlüssel"}
+{"datei":"pipeline/check-disc-ohne-produktseite-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.31): nur der Block der Regel DD-16 (Schlüssel = Slug), um bekannte Funde der Wochenwache von neuen zu trennen; Ratsche"}

@@ -1454,3 +1454,15 @@ Urteil: Quelle verändert (JustWatch) · Bestandsstand 85c86c0e · 1 Joyn-Beleg 
 **Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Offen ist allein, ob `adnFolgenListe` (`pipeline/lib/adn-folgen-liste.ts`) für Titel 15 eine Liste liefert und `pipeline/bau/08-news-tv.ts` sie nutzt. Bis das gemessen ist, den Vorrats-Eintrag weder freigeben noch löschen.
 
 Urteil: kein Bestandsverlust · Hinweis auf Vorrat · Probe nicht erfüllt, Ursache offen
+
+## 18.12.2026, Nachmittag — Wache: nur Patch-Notes-Hinweis, kein Verlust (Lauf 50309342037, Issue #7272)
+
+**Was läuft korrekt.** Die Wache hat gemeldet, was sie sieht: Im Bestand der letzten 24 Stunden gibt es nur Zuwächse (Urteile +5, offen −4, Titel 0); Briefkasten und alle Workflow-Fristen sind ✓. Rot wurde der Lauf allein wegen der Vorrats-Zeile „super-wings-laufnummer“ (`data/patchnotes/vorrat/super-wings-laufnummer.yaml`, seit 10.12.). Gemessen: `data/wikipedia-folgen.json` (geholt 16.12.) trägt für Titel 10012621 144 verschiedene `nr` (bisher 52), „Jett, der Surfer“ hat `nr` 116, `st` 12. Die Datenhälfte der Probe ist erfüllt.
+
+**Wo ist Verbesserungspotenzial?** Dieselbe Lücke wie am 16.12.: Ein Vorrats-Hinweis färbt die Wache rot, obwohl am Bestand nichts verloren ging. Ein ℹ-Hinweis oder eine einmalige rote Meldung je Eintrag würde die Rotfärbung als Signal erhalten.
+
+**Wo sind echte Risiken und Lücken?** Die zweite Hälfte der Probe („trägt im nächsten Bau Folge 116 statt 12“) ist nicht belegt: In `public/data/releases.json` führt `auto-10012621-tv-super-rtl` die Sendungen nur als Position (`schedule.zeiten`/`observed`, 1–95), „Jett, der Surfer“ taucht dort nicht auf; `public/data/folgen/10012621.json` ist nur 1451 Zeichen groß und enthält ihn auch nicht. Ob die Laufnummer irgendwo sichtbar ankommt, ist nicht nachgestellt. Die Patch Note verspricht „richtige Folgennummer im Fernsehen“; ohne Nachweis wäre die Freigabe eine Behauptung.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Offen: Wo die Nummer 116 im Bau ankommen sollte (`pipeline/bau/08-news-tv.ts`, `pipeline/bau/folgen-dateien.ts`) und ob sie es tut. Bis das gemessen ist, den Vorrats-Eintrag weder freigeben noch löschen.
+
+Urteil: kein Bestandsverlust · Hinweis auf Vorrat · Probe halb erfüllt (Daten ja, Anzeige nicht belegt)

@@ -71,10 +71,16 @@ export function aussagenAusLineup(zeilen: string[], quelle: Aussage['quelle']): 
     if (omu.length === 7) gruende.push('nur Monat genannt')
     const inhalt = block.find((z, k) => k > block.indexOf(omuZeile) && !/^(DE|OmU|Studio|Verfügbarkeit)\s*:/.test(z) && !z.startsWith('## ') && z.length > 15)
     const a: Aussage = {
-      quelle, titel, art: de ? 'start' : 'omu-start', plattformen: ['crunchyroll'],
+      quelle,
+      titel,
+      art: de ? 'start' : 'omu-start',
+      plattformen: ['crunchyroll'],
       ...(de ? { datum: de, datumBedeutung: 'genannt' } : omu ? { datum: omu, datumBedeutung: 'omu-start' } : {}),
-      deutsch, woechentlich: true,
-      ...(inhalt ? { inhalt } : {}), konfidenz: 0, gruende,
+      deutsch,
+      woechentlich: true,
+      ...(inhalt ? { inhalt } : {}),
+      konfidenz: 0,
+      gruende,
       zitat: [zeilen[i]!, studio, omuZeile, deZeile].filter(Boolean).join('\n'),
     }
     /* Ein OmU-Tag ist ein genannter Tag — nur eben für die Untertitelfassung; die Konfidenz misst die Lesung. */
@@ -97,8 +103,14 @@ export function aussagenAusSynchros(zeilen: string[], quelle: Aussage['quelle'])
     for (let j = i + 2 + inhaltAb; j < zeilen.length && !zeilen[j]!.startsWith('## '); j++) absaetze.push(zeilen[j]!)
     const gruende = ['im Synchro-Artikel aufgeführt']
     const a: Aussage = {
-      quelle, titel, art: 'synchro-angekuendigt', plattformen: ['crunchyroll'], deutsch: 'angekuendigt',
-      ...(absaetze.length ? { inhalt: absaetze.join(' ') } : {}), konfidenz: 0, gruende,
+      quelle,
+      titel,
+      art: 'synchro-angekuendigt',
+      plattformen: ['crunchyroll'],
+      deutsch: 'angekuendigt',
+      ...(absaetze.length ? { inhalt: absaetze.join(' ') } : {}),
+      konfidenz: 0,
+      gruende,
       zitat: `${zeilen[i]!}\nInhalt: ${absaetze[0]?.slice(0, 80) ?? ''}…`,
     }
     a.konfidenz = konfidenz(a, gruende)

@@ -8,9 +8,26 @@ import { ordneTeilHinweis, teilHinweis } from './teil-hinweis.ts'
 import { filmGenreZusatz } from './film-genre-zusatz.ts'
 
 const ORDINALZAHLEN: Record<string, number> = {
-  erste: 1, ersten: 1, zweite: 2, zweiten: 2, dritte: 3, dritten: 3, vierte: 4, vierten: 4,
-  fünfte: 5, fünften: 5, sechste: 6, sechsten: 6, siebte: 7, siebten: 7, achte: 8, achten: 8,
-  neunte: 9, neunten: 9, zehnte: 10, zehnten: 10,
+  erste: 1,
+  ersten: 1,
+  zweite: 2,
+  zweiten: 2,
+  dritte: 3,
+  dritten: 3,
+  vierte: 4,
+  vierten: 4,
+  fünfte: 5,
+  fünften: 5,
+  sechste: 6,
+  sechsten: 6,
+  siebte: 7,
+  siebten: 7,
+  achte: 8,
+  achten: 8,
+  neunte: 9,
+  neunten: 9,
+  zehnte: 10,
+  zehnten: 10,
 }
 
 /**

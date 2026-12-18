@@ -7,6 +7,7 @@ import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe } from '@shared/types.ts'
 import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
+import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
@@ -136,6 +137,18 @@ export function loadAllTitles(data: Dataset): Promise<Title[]> {
     }
     return ohneEcchi(titles.map((t) => data.titleById.get(t.id)!))
   }))
+}
+
+/**
+ * Der Start der Datenbank: die Kachel-Datei (`shared/datenbank-kacheln.ts`, rund 565 KB gzip statt 889 KB) trägt dieselben Titel in derselben
+ * Reihenfolge wie `titles.json`, nur ohne die Felder, die Liste, Filter und Suche nie lesen. Der Kern geht vor (wie in `loadAllTitles`), Ecchi
+ * bleibt ausgeblendet. Der Index (`titleById`) bleibt unberührt: Die Kachel-Titel sind nicht vollständig, das Panel holt sich die vollen.
+ */
+export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
+  return gemerkt('dbStart', () => loadJson<Title[]>(`${DB_KACHEL_DATEI}.json`).then((kacheln) => ohneEcchi(kacheln.map((t) => {
+    const kern = data.titleById.get(t.id)
+    return kern ? { ...t, ...kern } : t
+  }))))
 }
 
 /**

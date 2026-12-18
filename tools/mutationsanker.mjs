@@ -196,7 +196,7 @@ function ankernMain(rest) {
   const [ziel] = rest.filter((a) => a !== MIT_NEUEN)
   const r = ankereAlle(listenAufPlatte(), leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
-  console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar`)
+  console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar\nMutationsanker (ankern): ${r.namenMit} Namen mit datei:zeile mitgezogen, ${r.namenOhne} Mutanten mit verschobenem Anker, deren Name unberührt blieb`)
   return r.fehler.length ? 1 : 0
 }
 

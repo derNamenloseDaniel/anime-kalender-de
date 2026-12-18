@@ -3840,6 +3840,11 @@
       "am": "2026-12-17",
       "vorschlaege": 1
     },
+    "1086492": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "Marktstrategie, kein konkreter Titel-Termin"
+    },
     "1086495": {
       "am": "2026-12-18",
       "vorschlaege": 0,
@@ -3887,6 +3892,10 @@
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
     },
+    "1087014": {
+      "am": "2026-12-18",
+      "vorschlaege": 5
+    },
     "1087143": {
       "am": "2026-12-18",
       "vorschlaege": 1
@@ -3900,6 +3909,10 @@
       "am": "2026-12-18",
       "vorschlaege": 0,
       "grund": "nur japanischer TV-Start, kein Deutschland-Bezug"
+    },
+    "1087271": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -28674,6 +28687,142 @@
       "artikelId": "1078891",
       "artikel": "Neue »My Dress-Up Darling«-Figur zeigt Marin im Shizuku-Cosplay",
       "quelle": "https://www.anime2you.de/news/1078891/my-dress-up-darling-cyberz-figur-marin-shizuku/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "BELLE",
+      "zitat": "»BELLE« Termin: April 2027 Laufzeit: 116 Minuten Hinweis: Deutsche TV-Premiere",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ARTE",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Der Junge und der Reiher",
+      "zitat": "»Der Junge und der Reiher« Termin: April 2027 Laufzeit: 119 Minuten Hinweis: Deutsche TV-Premiere",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ARTE",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "sender „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Hello World – Keine Welt ohne dich",
+      "zitat": "»Hello World – Keine Welt ohne dich« Termin: April 2027 Laufzeit: 97 Minuten Hinweis: Nur in der Mediathek",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ARTE",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Schwarz & Weiß – Tekkonkinkreet",
+      "zitat": "»Schwarz & Weiß – Tekkonkinkreet« Termin: April 2027 Laufzeit: 107 Minuten Hinweis: Nur in der Mediathek",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ARTE",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "The First Slam Dunk – Der perfekte Wurf",
+      "zitat": "»The First Slam Dunk – Der perfekte Wurf« Termin: April 2027 Laufzeit: 120 Minuten Hinweis: Nur in der Mediathek",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ARTE",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ARTE“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087014",
+      "artikel": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
+      "quelle": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Welcome to Demon School! Iruma-kun: IruMafia",
+      "zitat": "Die zwölfteilige Spin-off-Serie startet am 4. Januar 2027 im japanischen Fernsehen und beim Streaming-Dienst Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1087271",
+      "artikel": "Neuer Trailer zu »Welcome to Demon School! Iruma-kun: IruMafia« + Visual",
+      "quelle": "https://www.anime2you.de/news/1087271/welcome-to-demon-school-iruma-kun-irumafia-trailer/",
       "veroeffentlicht": "2026-12-18",
       "gelesenAm": "2026-12-18"
     }

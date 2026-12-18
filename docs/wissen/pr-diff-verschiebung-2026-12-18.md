@@ -20,4 +20,4 @@ Ein Stub verbirgt nie eine Zeile, die an der Basis nicht stand (Multiset gegen e
 
 ## Messung an PR 7072 (Kopf e0daf4c3, Basis d529318c)
 
-Vorher `unvollstaendig` (gekürzt auf 400000 Byte); nachher `ok`, 254494 Byte, 285 Dateien gestubbt (284 Teile und `betrieb.md`), 13 Teile (Verzeichnisse, Einleitung, umgeschriebene Sätze) und alle 26 Dateien außerhalb `docs/wissen/betrieb/` vollständig.
+Vorher `unvollstaendig` (gekürzt auf 400000 Byte); nachher `ok`, 254494 Byte, 285 Dateien gestubbt (284 Teile und `betrieb.md`), 13 Teile (Verzeichnisse, Einleitung, umgeschriebene Sätze) und alle 26 Dateien außerhalb des Teile-Ordners von `betrieb.md` vollständig.

@@ -36,7 +36,7 @@ export function doppelteNummern(reihen: Record<string, FranchiseMember[]>, getei
       }
       for (const [nummer, glieder] of jeNummer) {
         if (glieder.length < 2) continue
-        if (nummer.endsWith('/-') && glieder.every((m) => teiltStaffel(m, nummer.slice(0, -2)))) continue
+        if (glieder.every((m) => teiltStaffel(m, nummer.split('/')[0]!))) continue
         const teile = glieder.map((m) => `${m.name} (${m.jpYear})`)
         aus.push({ reihe: name, nummer, teile, ids: glieder.map((m) => m.id), mitRemake: reihe.some((m) => m.remakeVon !== undefined) })
       }

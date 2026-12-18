@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { haltGesetzt, haltZeile, nimmAusDemZug, ruecknahmeText, setzeHalt, zugHaltZeilen } from './zug-halt.mjs'
 import { revertPlan, zugEintraege } from './zug.mjs'
 import { gitIn } from './zug-fahrt.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -197,7 +198,7 @@ console.log('Verdrahtung: laeufe-aufraeumen als Prozess')
   writeFileSync(g, '{}')
   const fahre = (refs) => spawnSync(process.execPath, ['--import', stub(refs), aufraeumen, '--trocken', '--gesundheit', g, '--schreiblast-speicher', `${g}.schreiblast`], {
       encoding: 'utf8',
-      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: path.join(path.dirname(g), 'ohne-synchro') },
+      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: path.join(path.dirname(g), 'ohne-synchro'), BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
       timeout: 120_000,
       windowsHide: true,
     })

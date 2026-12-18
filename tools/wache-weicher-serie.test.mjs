@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stapelVon } from './wache-weicher-schritt.mjs'
 import { gemeinsame, reihe, schluesselAus, serienWache, serienZeilen } from './wache-weicher-serie.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const JETZT = Date.parse('2026-11-05T12:00:00Z')
 const TAG = 86_400_000
@@ -148,7 +149,7 @@ try {
       encoding: 'utf8',
       windowsHide: true,
       timeout: 60000,
-      env: { ...process.env, LAUF_TOKEN: '', GH_KULISSE: JSON.stringify(tabelle) },
+      env: { ...process.env, LAUF_TOKEN: '', GH_KULISSE: JSON.stringify(tabelle), BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
     })
   }
   const rot3 = fahre(jobsJe(ROT, ROT, ROT), 'p1.json')

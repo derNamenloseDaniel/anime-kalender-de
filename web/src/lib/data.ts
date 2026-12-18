@@ -1,6 +1,7 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { datenAdresse } from './daten-adresse.ts'
 import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
+import { nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe } from '@shared/types.ts'
@@ -267,12 +268,15 @@ export function loadFranchises(): Promise<Franchises> {
 /**
  * Wie `loadFranchises`, aber erst nach `titles.json`, wenn diese schon unterwegs ist (Direktaufruf eines Titels in der Datenbank).
  * Beide teilen sich auf dem Handy dieselbe Leitung; die Reihe (Reiter, Reihenname) braucht das Panel nicht für den ersten Aufbau,
- * die Liste wartet aber auf den vollen Bestand. Hat niemand `titles.json` angefordert (Kalender), lädt die Reihe sofort und löst die große Datei nicht aus.
+ * die Liste wartet aber auf den vollen Bestand. Hat niemand `titles.json` angefordert (Kalender), lädt die Reihe ohne sie und löst die große Datei nicht aus.
+ * In beiden Fällen erst nach dem Kopfbild des Panels (`nachKopfBild`, N-442): Die Datei wiegt 225 KB gzip, das Banner ist das größte Bild.
  */
 export function loadFranchisesNachTiteln(): Promise<Franchises> {
-  const titel = zusageVon('allTitles')
-  if (!titel) return loadFranchises()
-  return titel.then(() => undefined, () => undefined).then(() => loadFranchises())
+  return nachKopfBild().then(() => {
+    const titel = zusageVon('allTitles')
+    if (!titel) return loadFranchises()
+    return titel.then(() => undefined, () => undefined).then(() => loadFranchises())
+  })
 }
 
 /**

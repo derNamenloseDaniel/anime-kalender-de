@@ -33,6 +33,8 @@ export interface Kontext {
   coverBekannt: Record<string, string>
   /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt. */
   folgenFilm: Record<string, string>
+  /** Kennung → Grund der Einträge `ohneStudio` in `data/studio-von-hand.yaml`: Titel, die belegbar kein Animationsstudio haben. */
+  studioOhne: Record<string, string>
   synopse: (id: number) => Synopse | undefined
   folgen: (id: number) => FolgenListe | undefined
   /** Titel mit mindestens einem Termin ab heute. */
@@ -209,7 +211,7 @@ export const REGELN: Regel[] = [
   { art: 'folgenzahl', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anilist', zaehle: (t) => SERIE.has(t.format ?? '') && !t.episodes, ausnahme: (t, k) => (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'fsk', gruppe: 'fehlend', wirkung: 2, wer: 'auto:justwatch', zaehle: (t) => t.fsk == null },
   { art: 'wertung', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anilist', zaehle: (t) => !t.score, ausnahme: wertungAusnahme },
-  { art: 'studio', gruppe: 'fehlend', wirkung: 1, wer: 'hand:studio-von-hand', zaehle: (t) => !t.studios?.length, ausnahme: (t) => (t.id >= ANISEARCH_ID_BASIS ? 'quelle-ohne-studio' : undefined) },
+  { art: 'studio', gruppe: 'fehlend', wirkung: 1, wer: 'hand:studio-von-hand', zaehle: (t) => !t.studios?.length, ausnahme: (t, k) => (k.studioOhne[t.id] ? 'ohne-studio-belegt' : t.id >= ANISEARCH_ID_BASIS ? 'quelle-ohne-studio' : undefined) },
   { art: 'genre', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anilist', zaehle: (t) => !t.genres?.length, ausnahme: (t, k) => (t.id >= ANISEARCH_ID_BASIS || k.quelleOhneGenre(t) ? 'quelle-ohne-genre' : undefined) },
   { art: 'laufzeit', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anisearch', zaehle: (t) => !t.runtimeMin, ausnahme: laufzeitAusnahme },
   { art: 'jahr', gruppe: 'fehlend', wirkung: 2, wer: 'auto:anilist', zaehle: luecke('j'), ausnahme: jahrNochOhneStart },

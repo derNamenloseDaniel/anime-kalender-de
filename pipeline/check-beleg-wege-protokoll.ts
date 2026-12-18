@@ -23,6 +23,8 @@ mkdirSync(join(kulisse, 'data', 'curated'), { recursive: true })
 mkdirSync(join(kulisse, 'public', 'data'), { recursive: true })
 process.env.AK_ROOT = kulisse
 for (const d of ['kino-ankuendigungen', 'ohne-synchro-von-hand']) writeFileSync(join(kulisse, 'data', `${d}.yaml`), '[]\n')
+// Der Verlust-Riegel (`bau/verlust-riegel.ts`) lädt die Ankündigungen immer; im echten Bau muss die Datei da sein, die Kulisse legt sie leer an.
+writeFileSync(join(kulisse, 'data', 'ankuendigungen.yaml'), 'eintraege: []\n')
 const { belegGestrichen } = await import('./bau/beleg-wege-protokoll.ts')
 const { gedaechtnisAusgabe } = await import('./bau/verweise-gedaechtnis.ts')
 const { baueAuslieferung } = await import('./bau/13-2-auslieferung.ts')

@@ -59,7 +59,6 @@ Ziel (Daniel, 08.10.2026): Daten aktuell halten und Neuigkeiten einarbeiten, ohn
 
 
 ### In Arbeit
-- [ ] Wache 18.12. (#7272, 1 SP): Vorrat `super-wings-laufnummer`: „Jett, der Surfer“ kommt in `releases.json` nicht mit Nr. 116 an (Wikipedia-Daten haben 144 `nr`). Einzelheiten im Issue.
 - [ ] Wache 16.12. (#6989, 1 SP): Eyeshield 21 (15) trägt für „Der Götterbote“/„Halbzeit für die Bats“ Position 1/2 statt Folge 85/88, `adnFolgenListe` nicht gemessen. Einzelheiten im Issue.
 - [ ] Wache 15.12. (#6901, 1 SP): Joyn-Wege bei neun Titeln (u. a. 21459, 105333, 184492) fehlen seit Tiefendurchlauf 8e7f35ca; nächsten Durchlauf abwarten. Einzelheiten im Issue.
 - [ ] Bestandsbau rot 13.12. (#6779, 1 SP): Läufe 49137830634, 49144320643, 49144915919 rot an Meldungs-Block 99147@B0HLSJNZNQ (AoT-Staffelseite, gti 8c56b814, Quarantäne `handbeleg-notizseite`) plus Folgefehler `check-prime-teilseiten-bestand`; Läufe liefen vor Fix #6782 (Quarantäne-Toleranz), kein weiterer Code. Zu prüfen: nächster Bestandsbau mit der Meldung grün; sonst Besitz der Seite B0HLSJNZNQ klären (99147, 104578 oder 20958).

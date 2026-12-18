@@ -4,16 +4,17 @@
 // Die Regel stand schon in .claude/skills/selbst-entscheiden-und-mergen/nachtraege-und-regel-anfang.md; gelesen wurde sie nicht.
 const { aufrufe } = require('./abnahme-auflagen-sperre.js')
 
-const RICHTIG = /^##\s+(nachtrag|nachbesserung)/i
+// Genau wie der Workflow: startsWith(body, '## Nachtrag'), ein Leerzeichen, nichts davor (GitHub vergleicht ohne Groß/Klein).
+const RICHTIG = /^## (nachtrag|nachbesserung)/i
 const NENNT = /(?<!\p{L})(nachtrag|nachbesserung)(?!\p{L})/iu
 
-/** Fehlformat der ersten nicht leeren Zeile oder null. */
+/** Fehlformat oder null: nennt die erste nicht leere Zeile Nachtrag/Nachbesserung, muss der ungetrimmte Text so beginnen. */
 function fehlformat(text) {
-  const erste = String(text ?? '').split('\n').find((z) => z.trim() !== '')
-  if (!erste) return null
-  const zeile = erste.trim()
-  if (RICHTIG.test(zeile) || !NENNT.test(zeile)) return null
-  return zeile.slice(0, 80)
+  const roh = String(text ?? '')
+  const erste = roh.split('\n').find((z) => z.trim() !== '')
+  if (!erste || !NENNT.test(erste)) return null
+  if (RICHTIG.test(roh)) return null
+  return JSON.stringify(erste.slice(0, 80))
 }
 
 /** Grund für die Ablehnung oder null. */

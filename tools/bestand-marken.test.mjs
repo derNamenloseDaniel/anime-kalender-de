@@ -56,8 +56,8 @@ assert.deepEqual(
   [],
   'Eintrag in tools/bestand-ohne-marke.json ohne Grund: der Wächter meldet Titel oder kann nicht mehr rot enden, Eintrag streichen',
 )
-// Obergrenze fest eingetragen: sie darf nur sinken (Stand 18.12.2026: 52, davon der Wächter für interne Angaben mit Begründung). Wer einen Wächter ohne Marke einträgt, hebt sie an und muss das im PR begründen.
-assert.ok(stehen.length <= 52, `Liste hat ${stehen.length} Einträge, erlaubt sind höchstens 52`)
+// Obergrenze fest eingetragen: sie darf nur sinken (Stand 18.12.2026: 53, N-591 Kopfdatei-Bestandswache ohne Titelmarke (sie prüft eine Datei, keine Titel), davon der Wächter für interne Angaben mit Begründung). Wer einen Wächter ohne Marke einträgt, hebt sie an und muss das im PR begründen.
+assert.ok(stehen.length <= 53, `Liste hat ${stehen.length} Einträge, erlaubt sind höchstens 53`)
 assert.equal(new Set(stehen).size, stehen.length, 'Eintrag doppelt')
 assert.ok(eintraege.every((e) => typeof e.grund === 'string' && e.grund.length > 10), 'jeder Eintrag hat einen Grund')
 assert.deepEqual([...stehen].sort(), stehen, 'Liste alphabetisch')

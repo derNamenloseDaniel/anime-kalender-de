@@ -41,7 +41,7 @@ aniSearch uns schon einmal). Eine eigene Zahl kostet eine kleine Tabelle und mac
    Skript); die Entscheidung dazu steht aus.
 3. **Umstellung vor dem Katalog-Lauf.** Durch die Zuordnung ändert sich für den Besucher nichts, vorher oder nachher.
 
-**Stand 11.12.2026 zu Punkt 2:** Eine Alias-Tabelle gibt es trotzdem, aber nur für zusammengeführte Titel (Dubletten, 08.10.2026): `zuAk` in `data/kennungen.json` wird als `ak-umleitung.json` ausgeliefert (`pipeline/lib/ausgabe-kennung.ts:182` und `:204`) und im Browser von `web/src/lib/ak-umleitung.ts` gelesen (aufgerufen in `web/src/main.tsx`). Für AniList-Kennungen und alte Teilen-Seiten gilt weiter: keine Rückwärtskompatibilität (`public/404.html`).
+**Stand 11.12.2026 zu Punkt 2:** Eine Alias-Tabelle gibt es trotzdem, aber nur für zusammengeführte Titel (Dubletten, 08.10.2026): zuAk in `data/kennungen.json` wird als `ak-umleitung.json` ausgeliefert (`pipeline/lib/ausgabe-kennung.ts:183` und `:204`) und im Browser von `web/src/lib/ak-umleitung.ts` gelesen (aufgerufen in `web/src/main.tsx`). Für AniList-Kennungen und alte Teilen-Seiten gilt weiter: keine Rückwärtskompatibilität (`public/404.html`).
 
 ## Plan in Stufen
 

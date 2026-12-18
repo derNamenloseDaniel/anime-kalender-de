@@ -11,6 +11,7 @@
  */
 import { findeStelle, normalisierePfad, trefferZeilen } from './mutationslaeufer.mjs'
 import { objektSpannen, setzeZeile } from './mutationsanker-schieben.mjs'
+import { REGEL_DATEI, REGEL_MUSTER } from './mutantenname-regelzeile.mjs'
 
 /** Die Trefferzeilen mit dem kleinsten Abstand zu `soll` (eine = klarer nächster Treffer, mehrere = Gleichstand, keine = keine Treffer). */
 export function naechsteZeilen(zeilen, soll) {
@@ -86,13 +87,22 @@ const dateiname = (pfad) => pfad.split(/[\\/]/).pop()
  * ebenso eine Verschiebung unter Zeile 1. `verschiebungen` = Liste { datei, alt, neu }; rein, der Rest des Textes bleibt byte-gleich.
  */
 export function ziehNamenMit(nameRoh, verschiebungen) {
-  return nameRoh.replace(NAME_MUSTER, (voll, datei, von, strich, bis) => {
+  const dateiZiehen = nameRoh.replace(NAME_MUSTER, (voll, datei, von, strich, bis) => {
     const v = Number(von)
     const b = bis === undefined ? v : Number(bis)
     const s = verschiebungen.find((x) => dateiname(x.datei) === dateiname(datei) && x.alt >= v && x.alt <= b)
     if (!s || v + s.neu - s.alt < 1) return voll
     const d = s.neu - s.alt
     return `${datei}:${v + d}${bis === undefined ? '' : strich + (b + d)}`
+  })
+  // Namen „Regel:Zeile“ (N-574, „DD-15:88“): nur Verschiebungen einer Regel-Datei unter tools/daten-detektiv/ (REGEL_DATEI) zählen, sonst wie oben.
+  return dateiZiehen.replace(REGEL_MUSTER, (voll, regel, von, bis) => {
+    const v = Number(von)
+    const b = bis === undefined ? v : Number(bis)
+    const s = verschiebungen.find((x) => REGEL_DATEI.test(x.datei.replaceAll('\\', '/')) && x.alt >= v && x.alt <= b)
+    if (!s || v + s.neu - s.alt < 1) return voll
+    const d = s.neu - s.alt
+    return `${regel}:${v + d}${bis === undefined ? '' : voll.slice(regel.length + 1).match(/[-–]/)[0] + (b + d)}`
   })
 }
 

@@ -1,6 +1,8 @@
 /**
  * `node tools/mutantenname-zeile.mjs --korrigieren [<liste>…]` (N-563, 18.12.2026): setzt die Zahl in `datei:zeile` eines Mutantennamens auf die Ankerzeile, damit der Rest-Bestand der Ratsche
  * (tools/mutantenname-zeile.mjs) und künftige Abweichungen mit einem Befehl statt von Hand behoben sind. `--ankern` (ziehNamenNach, tools/mutationsanker-ankern.mjs) deckt nur Verschiebungen ab, nicht schon falsche Namen.
+ * Das Listenargument braucht `.json` (`node tools/mutantenname-zeile.mjs --korrigieren dd25-synopsis.json`); ohne Endung kennt `listenPfade` die Liste nicht. Seit N-574 auch Namen der Form `Regel:zeile` („DD-15:88 …“):
+ * es gilt die kleinste Zeile der Anker in tools/daten-detektiv/regeln-*.ts (REGEL_DATEI und REGEL_MUSTER aus tools/mutantenname-regelzeile.mjs), Bereiche `von-bis` werden die Spanne dieser Anker.
  * Geändert wird nur die Zahl: je Nennung `datei:zeile` im Namen, deren Datei Anker im Mutanten hat und die keinen davon trifft (dieselbe Regel wie `abweichendeNamen`), gilt die kleinste Ankerzeile dieser Datei;
  * ein Bereich `von-bis` wird die Spanne der Anker (bei einer Zeile nur diese). Rest des Namens, Schreibweise von `"name":` und der übrige Listentext bleiben byte-gleich (Ort wie in ziehNamenNach: `nameOrt`).
  * Vor dem Schreiben sucht ein einziger `git grep -F` im Repo nach allen alten Namen: steht ein Name in einer anderen Datei (Doku, andere Liste, Test), wird er NICHT geändert, sondern mit den Fundorten gemeldet.
@@ -11,6 +13,7 @@ import { basename, join } from 'node:path'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
 import { nameOrt, namensTraeger } from './mutationsanker-ankern.mjs'
 import { objektSpannen } from './mutationsanker-schieben.mjs'
+import { REGEL_DATEI, REGEL_MUSTER } from './mutantenname-regelzeile.mjs'
 
 const MUSTER = /([\w./-]+\.[A-Za-z0-9]+):(\d+)(?:([-–])(\d+))?/g
 const LISTEN_ORDNER = 'tools/mutationen'
@@ -25,6 +28,19 @@ const ersetzeNennung = (ankerListe) => (voll, datei, von, strich, bis) => {
   return `${datei}:${bis === undefined || klein === gross ? klein : `${klein}${strich}${gross}`}`
 }
 
+/** Wie ersetzeNennung für `Regel:zeile` (N-574, z. B. „DD-15:88“): Anker zählen nur, wenn ihre Datei eine Regel-Datei unter tools/daten-detektiv/ ist (REGEL_DATEI); die Kennung bleibt. */
+const ersetzeRegelNennung = (ankerListe) => (voll, regel, von, bis) => {
+  const zeilen = ankerListe.filter((a) => REGEL_DATEI.test(a.datei.replaceAll('\\', '/'))).map((a) => a.zeile)
+  const v = Number(von)
+  const b = bis === undefined ? v : Number(bis)
+  if (zeilen.length === 0 || zeilen.some((z) => z >= v && z <= b)) return voll
+  const [klein, gross] = [Math.min(...zeilen), Math.max(...zeilen)]
+  return `${regel}:${bis === undefined || klein === gross ? klein : `${klein}${voll.slice(regel.length + 1).match(/[-–]/)[0]}${gross}`}`
+}
+
+/** Rohtext eines Namens mit korrigierten Nennungen `datei:zeile` und `Regel:zeile`. */
+const korrigiereRoh = (roh, ankerListe) => roh.replace(MUSTER, ersetzeNennung(ankerListe)).replace(REGEL_MUSTER, ersetzeRegelNennung(ankerListe))
+
 /** Mutanten mit falscher Zahl im Namen: `{ name, neu, pos, roh, neuRoh }` (Ort des Stringliterals im Text, alter und neuer Rohtext samt Anführungszeichen). Paar-Listen und Namen ohne Muster liefern nichts. */
 export function korrigierbareNamen(listeText) {
   const spannen = objektSpannen(listeText)
@@ -38,7 +54,7 @@ export function korrigierbareNamen(listeText) {
   const funde = []
   for (const [t, ankerListe] of traeger) {
     const ort = nameOrt(listeText, spannen[t][0], spannen[t][1], objekte[t].name)
-    const neuRoh = ort && ort.roh.replace(MUSTER, ersetzeNennung(ankerListe))
+    const neuRoh = ort && korrigiereRoh(ort.roh, ankerListe)
     if (ort && neuRoh !== ort.roh) funde.push({ name: objekte[t].name, neu: JSON.parse(neuRoh), pos: ort.pos, roh: ort.roh, neuRoh })
   }
   return funde

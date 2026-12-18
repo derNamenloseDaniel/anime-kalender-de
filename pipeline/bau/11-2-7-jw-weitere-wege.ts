@@ -3,8 +3,9 @@ import { type WatchLink, type Title } from '../../shared/types.ts'
 import { providerName, stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { providerToPlatform } from './titel-hilfen.ts'
 import { PHYSISCHE_SHOPS, ohneBelegDeutsch } from './11-2-2-wege-ohne-weg.ts'
+import type { JwDateiAngebot, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
-type JwAngebote = Record<string, { angebote?: { anbieter: string; art?: string; url?: string; audio?: string[] }[] }>
+type JwAngebote = Record<string, { angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter', 'art' | 'url' | 'audio'>[] }>
 
 /**
  * **Auch Titel mit Wegen bekommen JustWatchs übrige Angebote** (Daniel, 17.09.2026,

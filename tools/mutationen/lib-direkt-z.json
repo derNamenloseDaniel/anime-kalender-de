@@ -786,7 +786,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "|videoload\\.de\\/",
     "ersetze": "",
-    "zeile": 25
+    "zeile": 26
    }
   ]
  },
@@ -800,7 +800,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "magenta\\.tv\\/|",
     "ersetze": "",
-    "zeile": 25
+    "zeile": 26
    }
   ]
  },
@@ -814,7 +814,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "return undefined",
     "ersetze": "return ''",
-    "zeile": 25
+    "zeile": 26
    }
   ]
  },
@@ -828,7 +828,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": ")/i.exec",
     "ersetze": ")/.exec",
-    "zeile": 26
+    "zeile": 27
    }
   ]
  },
@@ -842,7 +842,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "?.toUpperCase()",
     "ersetze": "",
-    "zeile": 26
+    "zeile": 27
    }
   ]
  },
@@ -856,7 +856,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "/\\/(GN_",
     "ersetze": "/(GN_",
-    "zeile": 26
+    "zeile": 27
    }
   ]
  },
@@ -870,7 +870,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "[A-Z0-9_]+",
     "ersetze": "[A-Z0-9]+",
-    "zeile": 26
+    "zeile": 27
    }
   ]
  },
@@ -884,7 +884,7 @@
     "datei": "pipeline/lib/telekom-annahme.ts",
     "suche": "[A-Z0-9_]+",
     "ersetze": "[A-Z0-9_]",
-    "zeile": 26
+    "zeile": 27
    }
   ]
  },

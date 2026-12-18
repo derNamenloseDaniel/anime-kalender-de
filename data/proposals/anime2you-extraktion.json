@@ -3900,10 +3900,23 @@
       "am": "2026-12-18",
       "vorschlaege": 5
     },
+    "1087056": {
+      "am": "2026-12-18",
+      "vorschlaege": 6
+    },
     "1087062": {
       "am": "2026-12-18",
       "vorschlaege": 0,
       "grund": "Kinostart offen, kein Deutschland-Bezug"
+    },
+    "1087065": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "Gesetzesbericht ohne Titel- oder Terminaussage"
+    },
+    "1087072": {
+      "am": "2026-12-18",
+      "vorschlaege": 5
     },
     "1087143": {
       "am": "2026-12-18",
@@ -3913,6 +3926,11 @@
       "am": "2026-12-18",
       "vorschlaege": 0,
       "grund": "japanischer TV-Start, deutscher Simulcast noch offen"
+    },
+    "1087197": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1087228": {
       "am": "2026-12-18",
@@ -22411,7 +22429,8 @@
       "unsicher": null,
       "wochentag": null,
       "warnungen": [
-        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:05 (Artikel 1087072) – gegenlesen"
       ],
       "artikelId": "1080480",
       "artikel": "ProSieben MAXX beendet wochenlange Pause der »Anime Night« mit TV-Premiere",
@@ -23250,7 +23269,9 @@
       "folgen": null,
       "unsicher": "Artikel nennt die Uhrzeit nur als Richtwert („ab circa 22:25 Uhr“).",
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 22:05 (Artikel 1087072) – gegenlesen"
+      ],
       "artikelId": "1080994",
       "artikel": "Zwei neue Anime-Titel ab sofort kostenlos auf Joyn verfügbar",
       "quelle": "https://www.anime2you.de/news/1080994/joyn-elainas-reise-und-mehr/",
@@ -28853,6 +28874,264 @@
       "artikelId": "1086582",
       "artikel": "»Sword Art Online«-Autor legt keinen großen Wert auf Vorlagentreue",
       "quelle": "https://www.anime2you.de/news/1086582/sword-art-online-autor-befuerwortet-abweichungen/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+      "zitat": "»Evangelion: 1.11 – You Are (Not) Alone.« Laufzeit: 100 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087056",
+      "artikel": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+      "zitat": "»Evangelion: 2.22 – You Can (Not) Advance.« Laufzeit: 112 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087056",
+      "artikel": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+      "zitat": "»Evangelion: 3.33 – You Can (Not) Redo.« Laufzeit: 95 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087056",
+      "artikel": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+      "zitat": "»Evangelion: 3.0+1.01 – Thrice Upon a Time« Laufzeit: 155 Minuten Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087056",
+      "artikel": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Sword Art Online: Alicization",
+      "zitat": "»Sword Art Online: Alicization« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (komplett)",
+      "unsicher": "Rückkehr in den Katalog, laut Artikel Ende 2025 entfernt",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087056",
+      "artikel": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Sword Art Online: Alicization – War of Underworld",
+      "zitat": "»Sword Art Online: Alicization – War of Underworld« Episoden: 23 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "23 (komplett)",
+      "unsicher": "Rückkehr in den Katalog, laut Artikel Ende 2025 entfernt",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087056",
+      "artikel": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Anime Night",
+      "zitat": "Am 1. Januar 2027 verzichtet ProSieben MAXX ausnahmsweise auf die Ausstrahlung seines wöchentlichen Anime-Blocks am Freitagabend und setzt stattdessen sowohl tagsüber als auch zur Primetime auf einen Marathon der Reality-Show »In Teufels Küche mit Gordon Ramsay«.",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2027-01-01",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1087072",
+      "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
+      "quelle": "https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Black Fox",
+      "zitat": "Eine Woche später, am 8. Januar 2027, kehrt die »Anime Night« dann regulär mit dem Film »Black Fox« um 20:15 Uhr zurück, bevor es ab 22:05 Uhr die letzten drei Episoden von »Elainas Reise: The Wandering Witch« zu sehen gibt.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2027-01-08",
+      "uhrzeit": "20:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087072",
+      "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
+      "quelle": "https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Elainas Reise: The Wandering Witch",
+      "zitat": "Eine Woche später, am 8. Januar 2027, kehrt die »Anime Night« dann regulär mit dem Film »Black Fox« um 20:15 Uhr zurück, bevor es ab 22:05 Uhr die letzten drei Episoden von »Elainas Reise: The Wandering Witch« zu sehen gibt.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2027-01-08",
+      "uhrzeit": "22:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": "letzte drei Episoden",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "Uhrzeit widerspricht 22:25 (Artikel 1080480), 22:25 (Artikel 1080994) – gegenlesen"
+      ],
+      "artikelId": "1087072",
+      "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
+      "quelle": "https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Chainsaw Man",
+      "zitat": "Eine Woche später, am 8. Januar 2027, kehrt die »Anime Night« dann regulär mit dem Film »Black Fox« um 20:15 Uhr zurück, bevor es ab 22:05 Uhr die letzten drei Episoden von »Elainas Reise: The Wandering Witch« zu sehen gibt. Im Anschluss folgen »Chainsaw Man« und »Oshi no Ko«.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2027-01-08",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Genaue Sendezeit nicht genannt, läuft laut Artikel im Anschluss an Elainas Reise",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087072",
+      "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
+      "quelle": "https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "Eine Woche später, am 8. Januar 2027, kehrt die »Anime Night« dann regulär mit dem Film »Black Fox« um 20:15 Uhr zurück, bevor es ab 22:05 Uhr die letzten drei Episoden von »Elainas Reise: The Wandering Witch« zu sehen gibt. Im Anschluss folgen »Chainsaw Man« und »Oshi no Ko«.",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2027-01-08",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Genaue Sendezeit nicht genannt, läuft laut Artikel im Anschluss an Elainas Reise",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087072",
+      "artikel": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
+      "quelle": "https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/",
       "veroeffentlicht": "2026-12-18",
       "gelesenAm": "2026-12-18"
     }

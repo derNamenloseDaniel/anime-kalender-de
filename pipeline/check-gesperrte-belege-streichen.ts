@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 import type { StreamLink, Title } from '../shared/types.ts'
 import type { BelegEntfernt } from './lib/sperr-kern.ts'
 import { streicheGesperrteBelege } from './bau/gesperrte-belege-streichen.ts'
+import { wegIstGesperrt } from './lib/belege-entfernt.ts'
 import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
 
 let fehler = 0
@@ -43,6 +44,14 @@ pruefe('die Seitenkennung am Weg sperrt, auch wenn die Adresse eine gti ist', s(
 pruefe('ein Weg ohne Sprachangabe wird nicht gezählt', s(ohneUrteil).dub === undefined && gestrichen.length === 4, gestrichen)
 pruefe('anderer Anbieter am selben Titel bleibt belegt', zweiWege.streams[0]!.dub === true && zweiWege.streams[1]!.dub === undefined, zweiWege.streams)
 pruefe('leere Sperrliste ändert nichts', streicheGesperrteBelege([titel(900009, [weg({})])], []).length === 0)
+
+/* Der Helfer selbst: Titel, Adresse (jede Form) und Seitenkennung entscheiden, jede Bedingung allein. */
+pruefe('wegIstGesperrt: Adresse und Titel gleich', wegIstGesperrt(entfernt, 900001, { url: gesperrt }))
+pruefe('wegIstGesperrt: anderer Titel nicht', !wegIstGesperrt(entfernt, 900002, { url: gesperrt }))
+pruefe('wegIstGesperrt: /dp/-Form derselben Seite', wegIstGesperrt(entfernt, 900001, { url: 'https://www.amazon.de/dp/B0TESTSP01' }))
+pruefe('wegIstGesperrt: nur die Seitenkennung trifft', wegIstGesperrt(entfernt, 900001, { url: 'https://x.example/y', seite: 'B0TESTSP01' }))
+pruefe('wegIstGesperrt: andere Seitenkennung nicht', !wegIstGesperrt(entfernt, 900001, { url: 'https://x.example/y', seite: 'B0TESTAND1' }))
+pruefe('wegIstGesperrt: ohne Adresse und Seite nicht', !wegIstGesperrt(entfernt, 900001, {}))
 
 /* Verdrahtung: unbedingt, mit allen Titeln, nachdem alle späten Setzstellen gelaufen sind, vor der Auslieferung. */
 const schreiben = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')

@@ -328,6 +328,7 @@ auto-813-disc c6fc95abaf
 auto-8277-primevideo f7d1d13bc2
 auto-885-disc 6cf223a9f3
 auto-885-primevideo 0030d610cf
+auto-8963-tv-disney-channel e500eb1eb8
 auto-8964-tv-disney-channel 1a66122cf4
 auto-9041-disc 4ca924310e
 auto-97682-primevideo 8b29e34269

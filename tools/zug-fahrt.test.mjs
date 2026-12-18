@@ -1060,6 +1060,32 @@ function probeStart(h, extra = {}) {
   const exit = urteil(c, 'zug-fahrt', '9')
   pruefe('Halt steht, grüner Lauf ist nicht die Probefahrt → kein Urteil, nichts geschoben, Halt bleibt', exit === 0 && refOrigin(h.w, 'refs/heads/main') === mainVorher && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && schreib.length === 0 && /nicht die Probefahrt des Halts/.test(c.zeilen.at(-1)), c.zeilen)
 }
+/** Wettlauf (Prüfer A2 PR 7246): während die Probe auf S1 läuft, kommt S2 auf zug. */
+function probeMitNachzuegler() {
+  const h = weltMitHalt()
+  const s = probeStart(h)
+  h.w.git(['checkout', '-q', 'zug'])
+  h.w.schreibe('web/src/z.ts', 'z\n', 'feat(d): kam während der Probe (#105)')
+  h.w.git(['push', '-q', 'origin', 'zug'])
+  return { h, s, s2: refOrigin(h.w, 'refs/heads/zug') }
+}
+{
+  const { h, s, s2 } = probeMitNachzuegler()
+  const { gh } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { schieben: true })
+  const exit = urteil(c, 'zug-fahrt', '9')
+  pruefe('Wettlauf, Probe auf S1 grün → Halt gelöst, main = geprüfter Probekopf (S1 plus main), S2 nicht auf main', exit === 0 && !hatRef(h.w, 'refs/heads/zug-halt') && refOrigin(h.w, 'refs/heads/main') === s.kopf && !istVorfahr(h.w, s2, 'refs/heads/main'), c.zeilen)
+  pruefe('… S2 bleibt im Zug, main ist nachgezogen: die nächste Fahrt bringt S2 ohne Halt und voll geprüft', istVorfahr(h.w, s2, 'refs/heads/zug') && istVorfahr(h.w, 'refs/heads/main', 'refs/heads/zug'), c.zeilen)
+}
+{
+  const { h, s, s2 } = probeMitNachzuegler()
+  const { gh } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { databaseId: 9, headSha: s.kopf, status: 'completed', conclusion: 'failure' } }, log: { 9: FAHRT_ROT } })
+  const exit = urteil(ctx(h.w, gh, { schieben: true }), 'zug-fahrt', '9')
+  const halt = liesHalt(h.w.git)
+  pruefe('Wettlauf, Probe auf S1 rot → Halt bleibt mit Zug-Spitze S1 (nicht S2)', exit === 1 && halt.spitze === h.spitze && halt.spitze !== s2 && halt.probe === null, halt)
+  const n = probeStart(h)
+  pruefe('… nächste Fahrt probt S2 (neue Spitze), Probe-Marke S2 im Halt', n.exit === 0 && n.kopf !== s.kopf && h.w.gitOrigin(['rev-parse', `${n.kopf}^1`]).trim() === s2 && liesHalt(h.w.git).probe === s2, n.c.zeilen)
+}
 {
   // Wie im Workflow: der Checkout ist älter als der Probekopf, urteilBeiHalt holt zug-fahrt erst (sonst „nicht die Probefahrt“)
   const h = weltMitHalt()

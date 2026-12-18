@@ -17,13 +17,18 @@ export function zustandAus(status, json) {
   if (status === 404) return { halt: false }
   const c = json?.commit
   if (status !== 200 || !c?.sha) return null
-  return { halt: true, sha: c.sha.slice(0, 9), zeit: c.commit?.committer?.date ?? '', grund: (c.commit?.message ?? '').split('\n')[0] }
+  const nachricht = c.commit?.message ?? ''
+  // ohneSpitze: Halt ohne Marke `Zug-Spitze:` (vor der Selbstheilung, 18.12.2026, gesetzt) probt nie (tools/zug-halt.mjs probeNoetig)
+  return { halt: true, sha: c.sha.slice(0, 9), zeit: c.commit?.committer?.date ?? '', grund: nachricht.split('\n')[0], ohneSpitze: !/^Zug-Spitze: /m.test(nachricht) }
 }
 
 /** Zustand → Zeile für den Kontext; leer, wenn der Zug fährt. */
 export function text(z) {
   if (!z?.halt) return ''
-  return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; selbst lösen, ohne Frage an Daniel (E152, Daniel 17.12.): Ursache im Log, Fix-PR auf zug mergen; der Halt löst sich bei grüner Probe selbst (nächste Fahrt probt die neue zug-Spitze, früher mit zug-fahrt.yml -f modus=start); zug-halt von Hand löschen nur, wenn die Probe trotz Fix rot bleibt (docs/wissen/betrieb.md „Rote Fahrt“)]`
+  const loesen = z.ohneSpitze
+    ? 'dieser Halt trägt keine Zug-Spitze (vor der Selbstheilung gesetzt) und löst sich nicht selbst: nach grünem Fix zug-halt von Hand löschen, dann zug-fahrt.yml -f modus=start'
+    : 'der Halt löst sich bei grüner Probe selbst (nächste Fahrt probt die neue zug-Spitze, früher mit zug-fahrt.yml -f modus=start); zug-halt von Hand löschen nur, wenn die Probe trotz Fix rot bleibt'
+  return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; selbst lösen, ohne Frage an Daniel (E152, Daniel 17.12.): Ursache im Log, Fix-PR auf zug mergen; ${loesen} (docs/wissen/betrieb.md „Rote Fahrt“)]`
 }
 
 // node:https mit agent:false statt fetch: fetch hält einen Keep-alive-Socket offen, und das `process.exit` des

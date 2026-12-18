@@ -121,7 +121,10 @@ export function haltZeile(refs, commit) {
   if (!ref) return 'Sammelzug: kein Halt'
   const grund = String(commit?.message ?? '').split('\n')[0].replace(HALT_PRAEFIX, '') || '(Grund nicht lesbar)'
   const seit = String(commit?.committer?.date ?? '?').slice(0, 16).replace('T', ' ')
-  return `ALARM Sammelzug steht seit ${seit} UTC: ${grund}; löst sich bei grüner Probefahrt auf neuer zug-Spitze selbst, von Hand (git push origin --delete ${HALT_ZWEIG}) nur, wenn sie trotz Fix rot bleibt`
+  const loesen = haltStand(commit?.message).spitze
+    ? `löst sich bei grüner Probefahrt auf neuer zug-Spitze selbst, von Hand (git push origin --delete ${HALT_ZWEIG}) nur, wenn sie trotz Fix rot bleibt`
+    : `Halt ohne Zug-Spitze (vor der Selbstheilung gesetzt), löst sich nicht selbst: nach grünem Fix von Hand freigeben (git push origin --delete ${HALT_ZWEIG})`
+  return `ALARM Sammelzug steht seit ${seit} UTC: ${grund}; ${loesen}`
 }
 
 /** Wache: liest den Halt über die API (`gh(...args)` wie in laeufe-aufraeumen); Lesefehler → `ALARM?`-Zeile (scheitert geschlossen). */

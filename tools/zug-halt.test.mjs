@@ -28,9 +28,17 @@ pruefe('kein Ref → kein Halt', haltZeile([], null) === 'Sammelzug: kein Halt')
 pruefe('nur ein Zweig mit gleichem Anfang (zug-halt-alt) → kein Halt', haltZeile([{ ref: 'refs/heads/zug-halt-alt', object: { sha: 'd'.repeat(40) } }], null) === 'Sammelzug: kein Halt')
 pruefe(
   'Halt → ALARM-Zeile mit Zeit (UTC, Minuten) und Grund ohne Präfix',
-  haltZeile([REF], COMMIT) === 'ALARM Sammelzug steht seit 2026-12-01 10:04 UTC: rote Fahrt abcdef123, Schuldsuche ohne eindeutigen PR (main); löst sich bei grüner Probefahrt auf neuer zug-Spitze selbst, von Hand (git push origin --delete zug-halt) nur, wenn sie trotz Fix rot bleibt',
+  haltZeile([REF], COMMIT) === 'ALARM Sammelzug steht seit 2026-12-01 10:04 UTC: rote Fahrt abcdef123, Schuldsuche ohne eindeutigen PR (main); Halt ohne Zug-Spitze (vor der Selbstheilung gesetzt), löst sich nicht selbst: nach grünem Fix von Hand freigeben (git push origin --delete zug-halt)',
   haltZeile([REF], COMMIT),
 )
+{
+  const mit = { ...COMMIT, message: `${COMMIT.message}\nZug-Spitze: ${'a'.repeat(40)}\n` }
+  pruefe(
+    'Halt mit Marke Zug-Spitze → ALARM-Zeile sagt: löst sich bei grüner Probe selbst (Prüfer A1 PR 7246)',
+    haltZeile([REF], mit) === 'ALARM Sammelzug steht seit 2026-12-01 10:04 UTC: rote Fahrt abcdef123, Schuldsuche ohne eindeutigen PR (main); löst sich bei grüner Probefahrt auf neuer zug-Spitze selbst, von Hand (git push origin --delete zug-halt) nur, wenn sie trotz Fix rot bleibt',
+    haltZeile([REF], mit),
+  )
+}
 pruefe('Halt ohne lesbaren Grund bleibt ALARM', /^ALARM Sammelzug steht seit \? UTC: \(Grund nicht lesbar\)/.test(haltZeile([REF], {})), haltZeile([REF], {}))
 {
   const aufrufe = []

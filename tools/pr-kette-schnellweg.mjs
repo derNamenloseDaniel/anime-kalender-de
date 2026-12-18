@@ -32,8 +32,8 @@ export const SOLL_SCOPE = {
   'timeout-minutes': 5,
   outputs: { nur_mod: '${{ steps.pfad.outputs.nur_mod }}', aussehen: '${{ steps.aussehen.outputs.aussehen }}', nur_doku: '${{ steps.doku.outputs.nur_doku }}' },
   steps: [
-    // Tiefe 2: HEAD^1 ist die Basis (main im Merge-Ref), HEAD der Merge-Commit.
-    { uses: 'actions/checkout@v4', with: { 'fetch-depth': 2 } },
+    // Tiefe 2: HEAD^1 ist die Basis (main im Merge-Ref), HEAD der Merge-Commit. Nur tools/ und .github/ mit Inhalt (17.12.2026, 16 s Checkout gespart).
+    { uses: 'actions/checkout@v4', with: { 'fetch-depth': 2, filter: 'blob:none', 'sparse-checkout': 'tools\n.github\n' } },
     { name: 'Nur Mod-Dateien?', id: 'pfad', run: 'node tools/pr-nur-mod.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"' },
     { name: 'Betrifft der PR die Oberfläche?', id: 'aussehen', run: 'node tools/pr-aussehen-betroffen.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"' },
     { name: 'Nur Doku-Markdown?', id: 'doku', run: 'node tools/pr-nur-doku.mjs HEAD^1 HEAD >> "$GITHUB_OUTPUT"' },

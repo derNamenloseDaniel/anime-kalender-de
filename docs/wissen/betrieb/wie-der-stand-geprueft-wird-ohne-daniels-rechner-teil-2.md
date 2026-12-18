@@ -6,7 +6,7 @@ Seit dem 03.09.2026 gibt es dafür drei Stufen, und keine ersetzt die andere:
 | Stufe | Wer | Wo das Ergebnis liegt |
 |---|---|---|
 | **finden** | `delta-wache.yml`, täglich 09:20 | `daniel-zum-abarbeiten/00-wache.md` |
-| **auswerten** | `claude-reparatur.yml`, bei jedem Befund | `daniel-zum-abarbeiten/00-wache-auswertung.md` |
+| **auswerten** | `claude-reparatur.yml`, bei jedem Befund | `daniel-zum-abarbeiten/00-wache-auswertung.md`; Aufgabe nur im offenen Issue, keine `status.md`-Zeile (18.12.2026) |
 | **durchsehen** | ich, **bei jedem Start des Clients** | im Gespräch, mit den nötigen Aufgaben |
 
 Daniel am 03.09.2026: „die wache soll files ablegen, cloud claude soll sie prüfen
@@ -19,12 +19,9 @@ nächstes mal wenn ich auf meinem pc claude client starte."
 nicht, warten sieben Auswertungen — und die werden dann gelesen, nicht
 übersprungen.
 
-**Und der Cloud-Lauf trägt seinen Befund als Aufgabe in `status.md` ein.** Das
-ist der Punkt, an dem die Kette ohne Zutun schließt: Der Footer jeder Antwort
-zählt aus `status.md`, also steht der Eintrag beim nächsten Start von selbst da
-— auch wenn niemand daran denkt. Daniel am 03.09.2026: „etwas, was du
-automatisch im blick hast und mitbekommst, auch wenn ich nicht explizit darauf
-hinweise bei der nächsten session an meinem pc."
+**Der Cloud-Lauf trägt seinen Befund nur als offenes Issue ein** (seit 18.12.2026, `status.md` liegt
+über der Größengrenze). **Lücke:** Belegt ist
+nicht, welcher Start offene Issues von selbst liest.
 
 Ein Vorsatz, der bei jedem Sitzungsstart neu eingehalten werden muss, wird
 übersehen — eine Zeile im Footer nicht. Dieselbe Überlegung wie beim Werkzeug
@@ -65,3 +62,18 @@ gh run list --limit 8 --repo derNamenloseDaniel/anime-kalender-de
 
 Dazu die beiden Dateien, die den Stand dauerhaft festhalten und im Repo liegen — sie sind auch
 dann lesbar, wenn gerade kein Lauf sichtbar ist:
+
+- **`data/source-health.json`** — je Quelle der Zeitpunkt des letzten erfolgreichen Abrufs.
+  `npm run data:check` misst ihn gegen die Frist aus `pipeline/check-sources.ts` und macht den
+  Lauf rot, wenn eine Quelle stumm geworden ist. **Das ist der Alarm**, und er kommt als
+  Fehlermail von GitHub.
+- **`public/data/meta.json`** — `generatedAt`, `titleCount`, `releaseCount`, `eventCount` des
+  zuletzt ausgelieferten Datensatzes. Dieselben Zahlen stehen im Seitenfuß.
+- **`public/data/eingabe-stand.json`** (seit 07.11.2026, A2a) — Abrufzeitpunkt je Sammler-Eingabe des Baus
+  (19 Dateien mit eigenem Zeitstempel, Liste `EINGABEN` in `pipeline/lib/eingabe-stand.ts`) und die
+  Rückschritte dieses Baus gegenüber dem vorigen. Bewusst nicht in `meta.json` (die lädt jeder Besucher);
+  das Web lädt die Datei nicht, `sw.js` führt sie nicht. Ein Rückschritt druckt im Bau
+  `⚠ WARNUNG Eingabestand zurück: <Eingabe> alt → neu` und erscheint über
+  `check-eingabe-stand-bestand.ts` als `::warning::` des Laufs (`bestand_warnungen`). Warnung statt Abbruch,
+  weil ein zurückgenommener Sammler-Stand legitim vorkommt. Nicht aufgenommen: `stand` in `anisearch-*.json`
+  (Tag des Baus), `verweise-entfernt.json` (Gedächtnis des Baus), `sammelartikel-stand.json` (Sammler-Zustand, vom Bau ungelesen).

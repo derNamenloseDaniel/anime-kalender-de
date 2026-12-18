@@ -30,6 +30,9 @@ export const OHNE_LESER_WORKFLOWS = ['anisearch-raw', 'crunchyroll-raw', 'crunch
 export const ZAEHLT = (pfad) => !istDatenpfad(pfad) && !OHNE_LESER_WORKFLOWS.some((p) => pfad === p || pfad.startsWith(`${p}/`))
 export const WORKFLOW = 'deploy.yml'
 export const JOB = 'pruefen'
+/** Teile der Matrix von `pruefen` in deploy.yml (17.12.2026); tools/workflows-beleg.test.mjs hält den Wert gleich der Matrix. */
+export const TEILE = 3
+const TEIL_NAME = /^pruefen \((\d+)\)$/
 export const LETZTER_PRUEFSCHRITT = 'Workflow-Prüfung belegt'
 /** Läufe, die der Abruf der Deploy-Historie höchstens liest (neueste zuerst); die Checkout-Tiefe (30 Commits) begrenzt ohnehin, was lokal lesbar ist. */
 export const LAEUFE_HOECHSTENS = 50
@@ -54,8 +57,14 @@ export function abdruckAusBaum(roh) {
  * Haben die Prüfungen unter diesen Jobs gelaufen und bestanden? Der Job `pruefen` ist seit 10.11.2026 bei Treffer des geprüften Baus grün, ohne zu prüfen
  * (die Herkunftsprüfung steht als Schritt in ihm, nicht mehr als eigener Job davor): deshalb zählt der letzte Schritt „Workflow-Prüfung belegt“ (grün, nicht übersprungen; er läuft nur, wenn check:workflows lief oder belegt war, nicht bei Pfad-Auslassung, 18.11.2026).
  */
-export const pruefenGruen = (jobs) =>
-  jobs.some((j) => j.name === JOB && j.conclusion === 'success' && (j.steps ?? []).some((s) => s.name === LETZTER_PRUEFSCHRITT && s.conclusion === 'success'))
+export const pruefenGruen = (jobs) => {
+  // Seit 17.12.2026 ist `pruefen` eine Matrix (`pruefen (1)` … `pruefen (TEILE)`, je ein Drittel der Tests): belegt nur, wenn genau alle Teile da und grün sind.
+  // Ältere Läufe ohne Matrix (ein Job `pruefen`) belegen weiter.
+  const teile = jobs.filter((j) => j.name === JOB || TEIL_NAME.test(j.name))
+  const gruen = (j) => j.conclusion === 'success' && (j.steps ?? []).some((s) => s.name === LETZTER_PRUEFSCHRITT && s.conclusion === 'success')
+  const vollstaendig = teile.length === 1 ? teile[0].name === JOB : teile.length === TEILE && new Set(teile.map((j) => j.name)).size === TEILE && teile.every((j) => { const k = Number(TEIL_NAME.exec(j.name)?.[1]); return k >= 1 && k <= TEILE })
+  return vollstaendig && teile.every(gruen)
+}
 
 /**
  * Neuester Lauf (ohne den eigenen), dessen Stand denselben Abdruck hat und dessen Job `pruefen` grün war, sonst null.

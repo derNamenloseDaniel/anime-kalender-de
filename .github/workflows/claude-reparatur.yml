@@ -304,21 +304,12 @@ jobs:
                 die alten stehen — sie sind der Verlauf, an dem sich zeigt, ob
                 eine Lücke wiederkehrt.
 
-            0b. **Und trage eine Aufgabe in `status.md` ein**, im Abschnitt
-                „In Arbeit", mit Story Points und einer Notiz, die den Befund in
-                zwei Sätzen nennt. Das ist kein Zierrat: Der Footer jeder Antwort
-                zählt aus `status.md`, also taucht dein Eintrag beim nächsten
-                Start des Clients von selbst auf — ohne dass jemand daran denken
-                muss.
-
-                Daniel am 03.09.2026: „also sollte entsprechend ein todo angelegt
-                werden vom cloud claude, etwas, was du automatisch im blick hast
-                und mitbekommst, auch wenn ich nicht explizit darauf hinweise bei
-                der nächsten session an meinem pc."
-
-                Hast du die Ursache im selben Lauf behoben, trägst du sie
-                trotzdem ein — als erledigt, mit dem, was zu prüfen bleibt. Eine
-                Reparatur, die niemand gegenprüft, ist eine Behauptung.
+            0b. **Trage nichts in `status.md` ein.** Die Datei ist über der Größengrenze
+                (`tools/md-groesse.mjs` erlaubt nur Abbau), jede neue Zeile machte den
+                Pull Request rot (PR 7273, 18.12.2026). Die Aufgabe steht im Issue: Es
+                bleibt offen, mit Marke wie bisher, und nennt den Befund in zwei Sätzen,
+                die Story Points und was zu prüfen bleibt. Hast du die Ursache im selben
+                Lauf behoben, steht im Issue trotzdem, was zu prüfen bleibt.
 
             0. **Zuerst den Befund festhalten, dann reparieren.** Sobald du die
                Ursache kennst, öffne ein Issue mit ihr — auch wenn du gleich

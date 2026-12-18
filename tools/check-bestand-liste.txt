@@ -133,3 +133,4 @@ pipeline/check-ankuendigung-eigener-titel-bestand.ts
 pipeline/check-bereich-folgenzahl-bestand.ts
 pipeline/check-nein-nach-start-bestand.ts
 pipeline/check-netflix-fremde-genutzt-bestand.ts
+pipeline/check-release-folgen-bestand.ts

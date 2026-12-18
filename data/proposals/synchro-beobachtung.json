@@ -2,6 +2,13 @@
   "stand": "2026-12-18",
   "eintraege": [
     {
+      "titel": "Kubo Won’t Let Me Be Invisible",
+      "id": 148969,
+      "anbieter": "disc",
+      "start": "2026-12-10",
+      "seit": "2026-12-06"
+    },
+    {
       "titel": "Nukitashi: Welcome to Love Island!",
       "id": 174188,
       "anbieter": "disc",
@@ -535,13 +542,6 @@
     }
   ],
   "abgeloest": [
-    {
-      "titel": "Kubo Won’t Let Me Be Invisible",
-      "id": 148969,
-      "anbieter": "disc",
-      "start": "2026-12-10",
-      "seit": "2026-12-06"
-    },
     {
       "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
       "id": 220663,

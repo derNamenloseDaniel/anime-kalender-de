@@ -17,7 +17,7 @@
 | `?alle=1` Seite 1 (`pruefung-lesen.ts:135`) | R2 | 10.000 |
 | `?gemeldet=<url>` (`pruefung-lesen.ts:26`) | Edge 30 min | 2 |
 | `/verlauf` (`verlauf.ts:9`), `/lauf` (`lauf.ts:42`, `:164`) | – | 1–4 |
-| `/status` (`worker/src/index.ts:569`, `site_status`), `/health` (`worker/src/index.ts:590`) | – | Tabellengröße (Dutzende) bzw. aktive Abonnenten |
+| `/status` (`worker/src/index.ts:569`, `site_status`), `/health` (`subscribers` in `worker/src/index.ts:590`) | – | Tabellengröße (Dutzende) bzw. aktive Abonnenten |
 
 **Was jetzt gilt:** Jede Anfrage läuft über `mitEingang` (`auffangnetz.ts`) → `mitLesedeckel`: zählende Datenbank (auch `first()`), gelesene Zeilen je Isolate gesammelt und ab 1.000 in `schreib_tag.gelesen` gebucht (höchstens 5.000 Buchungen am Tag statt einer je Anfrage). Ab `DECKEL_LESEN` (jetzt 3,0 Mio.: Die Grundlast steckt im Zähler, aber nach dem Deckel lesen Cron, Schnellmesser-DO, D1-API-Werkzeuge und freie Bau-Abrufe ungezählt weiter, zusammen höchstens ~1,8 Mio.; bei 3,5 Mio. wären es im schlimmsten Fall 5,3 Mio.) bekommen `/pruefung`, `/netzfund`, `/vorfall` ohne gültiges Token beim ersten D1-Zugriff 429; Cache-Treffer laufen weiter. `/lauf`, `/verlauf`, `/status` (zusammen unter 30.000 Zeilen am Tag) werden gezählt, aber nie gesperrt (15.10.2026), damit die Statusanzeige am Deckel nicht blind ist. Frei: Token-Anfragen (Bau, Läufe, Meldungen unter ihrem eigenen Deckel) und Besucher-Wege. Nicht gezählt: Cron (`scheduled`), Newsletter-Worker, Board, Sammelstände verlorener Isolates (< 1.000 je Isolate), Hintergrundaufgaben nach der Antwort.
 

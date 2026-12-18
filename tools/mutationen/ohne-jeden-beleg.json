@@ -1,0 +1,459 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:37 Termin-Schlüssel verschoben",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 37,
+    "suche": "r.titleId",
+    "ersetze": "r.titleId + 1",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Stream-Beleg ignoriert",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "!t.streams.some((s) => s.dub === true)",
+    "ersetze": "true",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Stream ohne dub zählt als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "s.dub === true",
+    "ersetze": "s.dub !== false",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Termin zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": " && !mitRelease.has(t.id)",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Termin-Bedingung umgekehrt",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "!mitRelease.has(t.id)",
+    "ersetze": "mitRelease.has(t.id)",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Erstausgabe zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": " && !t.deErstausgabe",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Weg zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": " && !t.watchLinks?.length",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 leerer Weg zählt als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "!t.watchLinks?.length",
+    "ersetze": "!t.watchLinks",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Ankündigung zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": " && !t.ankuendigung",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 westliche Herkunft zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": " && !t.westlich",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 Handbeleg zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": " && !b.synchroVonHand.has(t.id)",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 aniSearch-Marke zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "!['d', 'c'].includes(dubMarke(b, t) ?? '')",
+    "ersetze": "true",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 abgebrochen (c) zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "['d', 'c']",
+    "ersetze": "['d']",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 vertont (d) zählt nicht als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "['d', 'c']",
+    "ersetze": "['c']",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:39 geplant (p) zählt als Beleg",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 39,
+    "suche": "['d', 'c']",
+    "ersetze": "['d', 'c', 'p']",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:40 Treffer ohne Marke",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 40,
+    "suche": "marke: dubMarke(b, t)",
+    "ersetze": "marke: undefined",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:41 Nenner nur Treffer",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 41,
+    "suche": "b.titles.length",
+    "ersetze": "treffer.length",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:29 AniList-Kennung nicht gelesen",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 29,
+    "suche": "b.anisearchDubs[String(t.id)] ?? ",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:29 aniSearch-Kennung vor AniList-Kennung",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 29,
+    "suche": "b.anisearchDubs[String(t.id)] ?? b.anisearchDubIds[String(t.anisearchId ?? '')]",
+    "ersetze": "b.anisearchDubIds[String(t.anisearchId ?? '')] ?? b.anisearchDubs[String(t.id)]",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:29 aniSearch-Kennung nicht gelesen",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 29,
+    "suche": "b.anisearchDubIds[String(t.anisearchId ?? '')]",
+    "ersetze": "undefined",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:60 veraltet: Funde unbekannt",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 60,
+    "suche": "new Set(treffer.map((t) => String(t.titel.id)))",
+    "ersetze": "new Set<string>()",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:61 Bekannt-Liste des Detektivs ignoriert",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 61,
+    "suche": "!bekannt.has(String(t.titel.id)) && ",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:61 offene Liste ignoriert",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 61,
+    "suche": " && !(String(t.titel.id) in offen)",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:61 Bekannt-Liste umgekehrt",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 61,
+    "suche": "!bekannt.has(String(t.titel.id))",
+    "ersetze": "bekannt.has(String(t.titel.id))",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:64 veraltet: Bedingung umgekehrt",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 64,
+    "suche": "!ids.has(s)",
+    "ersetze": "ids.has(s)",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:64 veraltet nie gemeldet",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 64,
+    "suche": "Object.keys(offen).filter((s) => !ids.has(s))",
+    "ersetze": "[]",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:65 vomDetektiv zählt alle",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 65,
+    "suche": "treffer.filter((t) => bekannt.has(String(t.titel.id))).length",
+    "ersetze": "treffer.length",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:66 offen zählt auch Bekannte",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 66,
+    "suche": "!bekannt.has(String(t.titel.id)) && ",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "ohne-jeden-beleg.ts:66 offen zählt alle Unbekannten",
+    "datei": "pipeline/lib/ohne-jeden-beleg.ts",
+    "zeile": 66,
+    "suche": " && String(t.titel.id) in offen",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:25 leere Titelliste nicht abgefangen",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 25,
+    "suche": "!titles.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:24 falsche Titeldatei",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 24,
+    "suche": "'public/data/titles.json'",
+    "ersetze": "'public/data/ohne-synchro.json'",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:26 Marken-Datei der AniList-Kennungen falsch",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 26,
+    "suche": "'data/anisearch-dubs.json'",
+    "ersetze": "'data/anisearch-dubs-x.json'",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:27 Marken-Datei der aniSearch-Kennungen falsch",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 27,
+    "suche": "'data/anisearch-dub-ids.json'",
+    "ersetze": "'data/anisearch-dub-ids-x.json'",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:28 blinde Prüfung nicht abgefangen",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 28,
+    "suche": "!Object.keys(anisearchDubs).length && !Object.keys(anisearchDubIds).length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:28 blind schon bei einer leeren Markenliste",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 28,
+    "suche": "&&",
+    "ersetze": "||",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:33 Termindatei falsch",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 33,
+    "suche": "'public/data/releases.json'",
+    "ersetze": "'public/data/releases-x.json'",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:36 Handbelege nicht gelesen",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 36,
+    "suche": "new Set(loadSynchroVonHand().map((e) => e.anilistId))",
+    "ersetze": "new Set<number>()",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:38 falsche Regel in der Bekannt-Liste",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 38,
+    "suche": "['DD-24']",
+    "ersetze": "['DD-16']",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:39 offene Liste falsch gelesen",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 39,
+    "suche": "'tools/ohne-jeden-beleg-offen.json'",
+    "ersetze": "'tools/ohne-jeden-beleg-offen-x.json'",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:43 Vermerk „nur als geplant“ fehlt",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 43,
+    "suche": "t.marke === 'p'",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:46 Warnung zu veralteten Einträgen fehlt",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 46,
+    "suche": "urteil.veraltet.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:48 neue Funde bleiben grün",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 48,
+    "suche": "urteil.neu.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:21 Abbruch endet grün",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 21,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:50 neuer Fund endet grün",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 50,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ohne-jeden-beleg-bestand.ts:49 Zähler der Verstöße 0",
+    "datei": "pipeline/check-ohne-jeden-beleg-bestand.ts",
+    "zeile": 49,
+    "suche": "urteil.neu.length",
+    "ersetze": "0",
+    "tests": [
+      "npx tsx pipeline/check-ohne-jeden-beleg-regel.ts"
+    ]
+  }
+]

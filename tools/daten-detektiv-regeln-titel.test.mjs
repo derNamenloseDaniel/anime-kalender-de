@@ -1,6 +1,6 @@
-/** Test für tools/daten-detektiv/regeln-titel.ts, Regeln DD-05 (`coverFehltTrotzQuelle`), DD-18 (`wegFelder`), DD-22 (`folgenzahlGegenAnisearch`): Fixture-Bestand, kein Datensatz-Zugriff. */
+/** Test für tools/daten-detektiv/regeln-titel.ts, Regeln DD-05 (`coverFehltTrotzQuelle`), DD-18 (`wegFelder`), DD-22 (`folgenzahlGegenAnisearch`), Text von DD-24 (`ohneJedenBeleg`): Fixture-Bestand, kein Datensatz-Zugriff. */
 import assert from 'node:assert/strict'
-import { coverFehltTrotzQuelle, wegFelder, folgenzahlGegenAnisearch } from './daten-detektiv/regeln-titel.ts'
+import { coverFehltTrotzQuelle, wegFelder, folgenzahlGegenAnisearch, ohneJedenBeleg } from './daten-detektiv/regeln-titel.ts'
 
 const titel = (id, extra = {}) => ({ id, slug: `t${id}`, titleRomaji: `Name ${id}`, jpYear: 2020, episodes: 12, streams: [], ...extra })
 const leer = { titles: [], belegeSonder: [], ohneSynchro: [], releases: [], anisearchCover: {}, tmdbPoster: {}, anisearchFolgen: {} }
@@ -125,6 +125,26 @@ const wege = (b) => wegFelder({ ...leer, ...b })
   assert.match(r.treffer[0].text, /12 Folgen laut AniList, aniSearch-Folgenliste hat 14/)
   assert.equal(r.treffer[0].ort, '/t/t2/')
   assert.equal(r.geprueft, 5, 'Nenner = geprüfte Titel (1, 2, 3, 4, 9); Film, ohne Folgenzahl, leere Liste, ohne Kennung zählen nicht')
+}
+
+// ---- DD-24: Treffertext, Schlüssel, Ort und Nenner (die Auswahl prüft pipeline/check-ohne-jeden-beleg-regel.ts) ----
+{
+  const b = {
+    ...leer,
+    synchroVonHand: new Set(),
+    anisearchDubs: { 2: 'p' },
+    anisearchDubIds: {},
+    titles: [titel(1, { dubConfidence: 'low' }), titel(2, { dubConfidence: 'medium' }), titel(3, { streams: [{ platform: 'prime', url: 'u', dub: true }] })],
+  }
+  const r = ohneJedenBeleg(b)
+  assert.equal(r.id, 'DD-24')
+  assert.deepEqual(keys(r), ['1', '2'], 'Titel 3 hat einen Stream mit dub: true')
+  assert.equal(r.treffer[0].text, 'Name 1 (2020, 12 Fg.): dubConfidence low, kein Stream, Termin, Weg, aniSearch-Ausgabe')
+  assert.equal(r.treffer[1].text, 'Name 2 (2020, 12 Fg.): dubConfidence medium, kein Stream, Termin, Weg, aniSearch-Ausgabe — aniSearch führt Deutsch nur als geplant')
+  assert.equal(r.treffer[1].ort, '/t/t2/')
+  assert.equal(r.geprueft, 3, 'Nenner = alle Titel des Bestands')
+  assert.equal(r.name, 'Im Bestand ohne jeden Beleg')
+  assert.equal(r.folge, 'Zählt als „belegte deutsche Synchro", ohne dass irgendetwas sie belegt')
 }
 
 console.log('daten-detektiv-regeln-titel.test: ok')

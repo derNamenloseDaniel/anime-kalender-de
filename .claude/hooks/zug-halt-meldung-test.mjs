@@ -14,6 +14,13 @@ assert.equal(zustandAus(500, HALT), null, 'nur 200 zählt als Halt, auch wenn de
 const z = zustandAus(200, HALT)
 assert.deepEqual(z, { halt: true, sha: 'a757cd626', zeit: '2026-12-10T12:02:05Z', grund: 'Zug-Halt: fremder Commit 0c6397ccb im Zug: PR #6443: Kette offen' })
 assert.ok(text(z).startsWith('[ALARM Zug steht seit 2026-12-10T12:02:05Z (origin/zug-halt a757cd626): Zug-Halt: fremder Commit'), text(z))
+// N-450 (17.12.2026, E152): der Halt wird selbst gelöst, nie auf Daniels „E<n> ja“ gewartet; zwei Halt-Fälle
+for (const h of [HALT, { commit: { sha: 'b1c2d3e4f5a6', commit: { committer: { date: '2026-12-17T01:00:00Z' }, message: 'Zug-Halt: Fahrt rot' } } }]) {
+  const t = text(zustandAus(200, h))
+  assert.ok(!/E<n> ja|Freigabe nur mit/.test(t), `keine Wartepflicht auf Daniel: ${t}`)
+  assert.match(t, /selbst lösen, ohne Frage an Daniel \(E152, Daniel 17\.12\.\)/, t)
+  assert.match(t, /zug-fahrt\.yml -f modus=start/, 'nennt den Neustart')
+}
 assert.equal(text({ halt: false }), '', 'fährt der Zug, bleibt es still')
 assert.equal(text(null), '', 'ohne Stand still')
 

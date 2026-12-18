@@ -1,5 +1,0 @@
-kategorie: feature
-text: Railgun S zeigt Deutsch bei Prime Video
-untertitel: A Certain Scientific Railgun S, Staffel 2 der Serie
-wartetAuf: "Bestandsbau, der den Prime-Weg von A Certain Scientific Railgun S mit zweiter Quelle übernimmt. Probe: public/data/titles.json, Titel 16049, trägt unter streams für primevideo dub=true (Bau-Vergleich am 16.12.2026: dub fehlt auf zug, true im Kandidaten). Ändert sich nichts, wird der Eintrag gelöscht."
-seit: '2026-12-16'

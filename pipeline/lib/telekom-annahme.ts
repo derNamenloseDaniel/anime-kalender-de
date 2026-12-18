@@ -1,4 +1,5 @@
 import type { Title, WatchLink } from '../../shared/types.ts'
+import type { JwDateiAngebot } from './jw-eintrag.ts'
 
 /**
  * **Videoload und MagentaTV (Kauf/Leihe) gelten als deutsch** (Daniel, 22.09.2026: Telekom Deutschland, Katalog
@@ -11,7 +12,7 @@ import type { Title, WatchLink } from '../../shared/types.ts'
  * die Oberfläche zeigt „Deutsch angenommen“ statt „✓ Deutsch“, und kein freenet-Weg leitet daraus etwas ab.
  * Ein Weg mit eigener Angabe (`dubRanges`) behält sie. MagentaTV-Abo (Magenta TV+) ist ein anderer Katalog und bleibt offen.
  */
-export type JwAngebot = { anbieter?: string; audio?: string[] }
+export type JwAngebot = Partial<Pick<JwDateiAngebot, 'anbieter' | 'audio'>>
 
 const istTelekomShop = (w: WatchLink): boolean => w.name === 'Videoload' || (w.name === 'MagentaTV' && w.zugang === 'kauf')
 

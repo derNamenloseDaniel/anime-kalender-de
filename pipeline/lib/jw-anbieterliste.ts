@@ -6,6 +6,7 @@
  */
 import type { Title } from '../../shared/types.ts'
 import { warn } from './util.ts'
+import type { JwDateiAngebot, JwDateiEintrag, JwDateiTeil } from './jw-eintrag.ts'
 
 export interface AnbieterListe {
   /** Name des Anbieters am Angebot im Befund (Anfang, ohne Groß-/Kleinschreibung: „Joyn“ und „Joyn Plus“). */
@@ -49,10 +50,7 @@ export async function holeListe(liste: AnbieterListe, seite: SeiteHolen, pause: 
   return { tmdbIds, abrufe, abgeschnitten: !!nach }
 }
 
-interface BefundKurz {
-  geprueftAm: string
-  angebote?: { anbieter: string }[]
-}
+type BefundKurz = JwDateiTeil<JwDateiEintrag, 'geprueftAm'> & { angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter'>[] }
 
 /**
  * Titel, die die Liste führt, deren Befund den Anbieter nicht kennt und mindestens `LISTE_ALTER_TAGE` alt ist.

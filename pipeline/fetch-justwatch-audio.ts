@@ -47,7 +47,8 @@ import { abweisungsZeile, jahrAbweisungsZeile, jahrFremd, nimmTreffer } from './
 import { besterNamensTreffer, type NamensTreffer } from './lib/jw-namenstreffer.ts'
 import { todayIso } from '../shared/time.ts'
 import type { Title } from '../shared/types.ts'
-import { STAFFELN_ABFRAGE, staffelnVon, type Staffel, type StaffelRoh } from './lib/jw-staffeln.ts'
+import { STAFFELN_ABFRAGE, staffelnVon, type StaffelRoh } from './lib/jw-staffeln.ts'
+import type { JwDateiAngebot as Angebot, JwDateiEintrag as Befund } from './lib/jw-eintrag.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
 import { darfNachfragen, knotenZuPfad, nachfrageUeberPfad, zaehltAlsLeer } from './lib/jw-nachfrage.ts'
 import { handNachTitel, ladeHandzuordnung, type HandZuordnung } from './lib/jw-handzuordnung.ts'
@@ -65,41 +66,6 @@ const SPERREN_BIS_ABBRUCH = 3
 const DATEI = 'data/justwatch-audio.json'
 /** Titel ohne TMDB-Kennung kommen im Tageslauf nach 21 Tagen wieder dran (7 Tage Luft); der Bau liest Befunde nur bis 28 Tage (`BEFUND_MAX_TAGE`). */
 const NAMEN_ALTER_TAGE = 21
-
-interface Angebot {
-  anbieter: string
-  art: string
-  audio: string[]
-  untertitel: string[]
-  url?: string
-}
-
-interface Befund {
-  geprueftAm: string
-  jwId?: string
-  tmdbId?: number
-  jwPfad?: string
-  /**
-   * Altersangabe von JustWatch (DE), roh wie geliefert („12", „16", auch ""). Fehlt das Feld, wurde noch
-   * nicht danach gefragt; `null` = JustWatch nennt keine. Anbieter-Einstufung, keine FSK-Freigabe (08.10.2026).
-   */
-  altersangabe?: string | null
-  /** Ton und Adresse je Staffel (Serien, seit 11.10.2026) — nur gesammelt, `lib/jw-staffeln.ts`. */
-  staffeln?: Staffel[]
-  angebote: Angebot[]
-  /** Kein Treffer bei JustWatch — festgehalten, damit der Titel nicht täglich neu gesucht wird. */
-  ohneTreffer?: boolean
-  /** Erste Antwort von JustWatch zu diesem Titel (seit 17.09.2026) — siehe `jwFrisch()`. */
-  erstAm?: string
-  /** Die letzte Suche fand den Titel nicht; die Angebote stammen von der Antwort davor. */
-  verfehltAm?: string
-  /** Nur bei `ohneTreffer`: bester Namenstreffer mit abweichender TMDB-Kennung — gespeichert, nie zugeordnet (`lib/jw-namenstreffer.ts`). */
-  namenTreffer?: NamensTreffer
-  /** Das Erscheinungsjahr, das JustWatch zur Seite führt (seit 23.11.2026) — macht messbar, wie oft `jahrFremd` greift. */
-  jahr?: number | null
-  /** Zugeordnet über Namen, Jahr und Art statt über eine TMDB-Kennung unserer Seite (`lib/jw-namenssuche.ts`, seit 06.11.2026). */
-  ueberName?: boolean
-}
 
 const SUCHE = `
 query Suche($q: String!, $country: Country!, $language: Language!) {

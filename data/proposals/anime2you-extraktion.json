@@ -2663,6 +2663,10 @@
       "am": "2026-11-30",
       "vorschlaege": 0
     },
+    "1078891": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
     "1079055": {
       "am": "2026-12-02",
       "vorschlaege": 2
@@ -3836,9 +3840,19 @@
       "am": "2026-12-17",
       "vorschlaege": 1
     },
+    "1086495": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "kein Deutschland-Bezug (japanischer Gerichtsfall)"
+    },
     "1086498": {
       "am": "2026-12-17",
       "vorschlaege": 1
+    },
+    "1086658": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     },
     "1086691": {
       "am": "2026-12-18",
@@ -3872,6 +3886,20 @@
       "am": "2026-12-17",
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
+    },
+    "1087143": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
+    "1087172": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "japanischer TV-Start, deutscher Simulcast noch offen"
+    },
+    "1087228": {
+      "am": "2026-12-18",
+      "vorschlaege": 0,
+      "grund": "nur japanischer TV-Start, kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -28604,6 +28632,48 @@
       "artikelId": "1086691",
       "artikel": "Nur heute: Zahlreiche »Girls Band Cry«-Produkte zu Sonderpreisen",
       "quelle": "https://www.anime2you.de/news/1086691/akiba-pass-girls-band-cry-aktion/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Bride of the Barrier Master",
+      "zitat": "Netflix zeigt den Anime ab dem 6. Januar 2027 wöchentlich mit verschiedenen Sprachfassungen im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-01-06",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [],
+      "artikelId": "1087143",
+      "artikel": "Neuer Trailer zum Netflix-Anime »Bride of the Barrier Master« + Visual",
+      "quelle": "https://www.anime2you.de/news/1087143/bride-of-the-barrier-master-trailer-ending/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "My Dress-Up Darling",
+      "zitat": "Die zwölfteilige erste Staffel ist ab Dezember 2026 in einer Steelbook-Komplettbox auf Blu-ray erhältlich.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078891",
+      "artikel": "Neue »My Dress-Up Darling«-Figur zeigt Marin im Shizuku-Cosplay",
+      "quelle": "https://www.anime2you.de/news/1078891/my-dress-up-darling-cyberz-figur-marin-shizuku/",
       "veroeffentlicht": "2026-12-18",
       "gelesenAm": "2026-12-18"
     }

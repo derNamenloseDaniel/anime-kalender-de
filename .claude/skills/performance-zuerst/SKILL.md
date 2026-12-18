@@ -43,4 +43,4 @@ Messwerte: vorher 412 ms je Takt, 0/7 gelesen; nachher 11 ms, 7/7; Daniels Gegen
 
 **Lehre:** Keiner der Fehler war am Diff zu sehen. Der eine fiel erst auf, als ein Takt ohne Fortschritt weiterlief, der andere, als ein Regex echte Eingabegrößen sah. Darum fragt man bei jedem Takt „was, wenn er nichts mehr erreicht?“, bei jedem Ausdruck „was, wenn lange Eingabe ohne Treffer?“, und lässt es die Wächter jedes Mal mechanisch tun.
 
-Weitere Fälle je eigene Datei: [Fall 2, verdeckter Tab](fall-2-verdeckter-tab.md).
+Fälle: [2 Tab](fall-2-verdeckter-tab.md), [3 Lookbehind](fall-3-lookbehind.md).

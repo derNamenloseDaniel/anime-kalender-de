@@ -3840,6 +3840,10 @@
       "am": "2026-12-17",
       "vorschlaege": 1
     },
+    "1086691": {
+      "am": "2026-12-18",
+      "vorschlaege": 1
+    },
     "1086707": {
       "am": "2026-12-17",
       "vorschlaege": 0,
@@ -28572,6 +28576,36 @@
       "quelle": "https://www.anime2you.de/news/1086904/crunchyroll-verliert-demon-slayer-synchro/",
       "veroeffentlicht": "2026-12-17",
       "gelesenAm": "2026-12-17"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "Girls Band Cry Volume 1 (Standard-Ausgabe)",
+        "Girls Band Cry Volume 1 (Limited Edition mit Sammelschuber)",
+        "Acrylaufsteller der Bandmitglieder",
+        "Acrylplatten im DIN-A5-Format",
+        "Frühstücksbrettchen",
+        "Untersetzer-Sets"
+      ],
+      "titel": "Girls Band Cry",
+      "zitat": "Am 18. Tag des Adventskalenders im AKIBA PASS SHOP stehen die Musikserie »Girls Band Cry« und das dazugehörige Merchandise im Mittelpunkt. Die Angebote gelten nur bis heute um 23:59 Uhr.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1086691",
+      "artikel": "Nur heute: Zahlreiche »Girls Band Cry«-Produkte zu Sonderpreisen",
+      "quelle": "https://www.anime2you.de/news/1086691/akiba-pass-girls-band-cry-aktion/",
+      "veroeffentlicht": "2026-12-18",
+      "gelesenAm": "2026-12-18"
     }
   ]
 }

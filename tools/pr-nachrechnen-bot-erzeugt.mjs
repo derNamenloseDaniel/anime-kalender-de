@@ -71,6 +71,7 @@ export const ERZEUGTE_DATEIEN = [
   'imdb-ids.json',
   'justwatch-audio.json',
   'kanal-widerspruch.json',
+  'katalog-ohne-weg-pruefliste.json',
   'kennungen.json',
   'kinoheld.json',
   'kitsu-folgen.json',

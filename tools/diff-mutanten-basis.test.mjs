@@ -12,6 +12,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// Kopiermuster der Kulisse in fester Form: tools/kopierlisten-importgraph.test.mjs prüft, dass die Importe der kopierten Werkzeuge darin vorkommen.
+const KOPIE_MUSTER = /^(mutation|mutantenname-|ratsche-basis|pr-basis|zug-aktiv|kind-mit-limit|diff-mutanten|flags-pruefen)/
 const hier = dirname(fileURLToPath(import.meta.url))
 const quelle = resolve(process.argv[2] ?? hier)
 
@@ -43,7 +45,7 @@ const dateienIn = (json) => [...new Set(JSON.parse(json).map((m) => m.aenderunge
 try {
   mkdirSync(join(wurzel, 'tools'))
   for (const n of readdirSync(quelle)) {
-    if (/^(mutation|diff-mutanten|flags-pruefen)/.test(n) && !n.endsWith('.test.mjs')) cpSync(join(quelle, n), join(wurzel, 'tools', n), { recursive: true })
+    if (KOPIE_MUSTER.test(n) &&!n.endsWith('.test.mjs')) cpSync(join(quelle, n), join(wurzel, 'tools', n), { recursive: true })
   }
   symlinkSync(join(hier, '..', 'node_modules'), join(wurzel, 'node_modules'), 'junction')
   schreibe('.gitignore', 'node_modules\n')

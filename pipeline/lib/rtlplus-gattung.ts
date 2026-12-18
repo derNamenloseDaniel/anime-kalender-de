@@ -159,6 +159,8 @@ export async function uebernimmKandidaten(
   let jahrUebersprungen = 0
   for (const [id, liste] of kandidaten) {
     const alt = ergebnis[id]
+    // Ein gezielt geprüfter Fund (mit beleg) steht über dem Slug-Abgleich.
+    if (typeof alt?.beleg === 'string') continue
     const jahrGeprueft = alt?.jahr !== undefined || !liste.some((k) => k.fenster)
     if (alt?.gattung === 'video' && jahrGeprueft && liste.some((k) => k.url === alt.url)) continue
     for (const k of liste) {

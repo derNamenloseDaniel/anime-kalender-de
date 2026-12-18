@@ -170,6 +170,13 @@
    "ablauf": "2027-03-03"
   }
  },
+ "DD-03": {
+  "169754|https://www.joyn.de/filme/detektiv-conan-film-27-das-1-million-dollar-pentagram": {
+   "grund": "Fehlalarm: Die Link-Prüfung vom 04.11.2026 ist älter als der Joyn-Start; Anime2You 1080994 (05.12.2026) meldet den 27. Film ab sofort auf Deutsch bei Joyn, die Seite war am 14. und 16.12.2026 laut Handbeleg erreichbar (verweise-von-hand, dub-confirmed); der Fund fällt mit der nächsten Link-Prüfung weg",
+   "geprueft": "2026-12-18",
+   "ablauf": "2027-01-18"
+  }
+ },
  "DD-16": {
   "2-5-dimensional-seduction-2026-09-07": {
    "grund": "Disc mit Amazon-Suche als einzigem Kaufweg, so gekennzeichnet",

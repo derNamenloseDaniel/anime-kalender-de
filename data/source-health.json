@@ -7,8 +7,9 @@
   },
   "anime2you": {
     "lastOk": "2026-12-18T14:03:55.967Z",
-    "lastRun": "2026-12-18T14:03:55.967Z",
-    "lastCount": 41
+    "lastRun": "2026-12-18T15:03:30.856Z",
+    "lastCount": 0,
+    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
   "anisearch": {
     "lastOk": "2026-12-18T06:02:36.534Z",
@@ -85,7 +86,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-14T06:12:37.005Z",
-    "lastRun": "2026-12-18T14:15:03.303Z",
+    "lastRun": "2026-12-18T15:13:31.476Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -114,14 +115,14 @@
     "lastCount": 13
   },
   "vorfaelle": {
-    "lastOk": "2026-12-18T14:14:59.465Z",
-    "lastRun": "2026-12-18T14:14:59.465Z",
+    "lastOk": "2026-12-18T15:13:27.445Z",
+    "lastRun": "2026-12-18T15:13:27.445Z",
     "lastCount": 0,
     "leerSeit": "2026-12-18T04:48:12.251Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-18T14:03:37.430Z",
-    "lastRun": "2026-12-18T14:03:37.430Z",
+    "lastOk": "2026-12-18T15:03:20.972Z",
+    "lastRun": "2026-12-18T15:03:20.972Z",
     "lastCount": 249
   },
   "cartoons": {
@@ -140,8 +141,8 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-18T14:03:59.241Z",
-    "lastRun": "2026-12-18T14:03:59.241Z",
+    "lastOk": "2026-12-18T15:03:34.226Z",
+    "lastRun": "2026-12-18T15:03:34.226Z",
     "lastCount": 293
   },
   "tv-de": {
@@ -176,8 +177,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-18T14:03:35.992Z",
-    "lastRun": "2026-12-18T14:03:35.992Z",
+    "lastOk": "2026-12-18T15:03:19.285Z",
+    "lastRun": "2026-12-18T15:03:19.285Z",
     "lastCount": 61
   },
   "adn-news": {
@@ -186,8 +187,8 @@
     "lastCount": 58
   },
   "messbelege": {
-    "lastOk": "2026-12-18T14:03:58.166Z",
-    "lastRun": "2026-12-18T14:03:58.166Z",
+    "lastOk": "2026-12-18T15:03:33.306Z",
+    "lastRun": "2026-12-18T15:03:33.306Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

@@ -28,7 +28,7 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
 2. **Merken:** Stern an Karte oder im Panel — wie heute. Jeder Stern macht „Meine Woche" voller; die Zahl
    im Kopf („5 Termine deiner 7 Favoriten") gibt Rückmeldung.
 3. **Plattformen wählen:** Chips „Meine Plattformen" (Crunchyroll, Netflix, …, TV). Nichts gewählt = alle.
-   Wahl bleibt im Browser (`meinePlattformen`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe), geht nie in die Adresse, nie an den Worker.
+   Wahl bleibt im Browser (`meinePlattformen`; Stand 11.12.2026: Entwurfsname, entfallen mit 2e62863fe), geht nie in die Adresse, nie an den Worker.
 4. **Woche lesen:** Je Tag die eigenen Termine als Zeile (Cover, Titel, „Anbieter · Folge 4/12 · ≈ 10:00",
    Knopf „Ansehen ↗" zum Anbieter aus `release.platformUrl`). Darunter „Diese Woche nur auf abgewählten
    Anbietern: …" und „Gerade ruhig · n" mit dem nächsten Termin je Favorit — niemand glaubt, die Seite hätte
@@ -37,7 +37,7 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
    acht Wochen voraus, mit Wecker (`shared/ics.ts`, `erinnerung: true`); (b) Kalender-Abo, das sich selbst
    aktualisiert — der vorhandene Favoriten-Feed des Workers (`#/abo`); (c) Push am Tag der Folge (`#/abo`).
 6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`, Entwurfsname, entfallen mit 2e62863fe); der nächste Besuch startet
-   dort. Push-Links führen schon heute auf `#/woche?fav=1` (`worker/src/push-text.ts:56`), Newsletter-Links auf die Teilen-Seite `/t/<ak>/` (`calendarUrl`, `mail-abschnitte.ts`); künftig direkt in „Meine Woche".
+   dort. Push-Links führen schon heute bei mehreren Folgen auf `#/woche?fav=1` (`worker/src/push-text.ts:56`), Newsletter-Links auf die Teilen-Seite `/t/<ak>/` (`calendarUrl`, `mail-abschnitte.ts`); künftig direkt in „Meine Woche".
 
 ## Datenmodell
 
@@ -51,7 +51,7 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 | `meineWoche` (Entwurfsname, entfallen mit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 
 Die Rechnung ist eine reine Funktion `meineWoche(events, favoriten, plattformen, anker, namen)` in
-`web/src/lib/meine-woche.ts` (gelöscht mit #546, entfernt in 2e62863fe): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
+`web/src/lib/meine-woche.ts` (gelöscht mit #546, 2e62863fe): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
 Favoriten nur auf abgewählten Anbietern. Eingabe ist der volle `data.events`-Bestand, nicht die gefilterte
 Ansicht — die Schnellfilter („nur kostenlos", „TV aus") gelten hier bewusst nicht; die Plattformwahl ist der
 Filter. Keine neue Datei im Datensatz, kein neues Feld in `titles.json` (ARCHITEKTUR: nur, was die Mehrheit
@@ -84,8 +84,8 @@ Newsletter) — eine Zeile, kein neues Schema.
 - **E-Mail-Erinnerung am Tag der Folge ohne neue Infrastruktur:** geht heute schon — Newsletter „täglich"
   um 07:00 nennt im Betreff zuerst die Favoriten des Tages. Eine Mail *zur Uhrzeit der Folge* bräuchte nur
   einen stündlichen Lauf über dieselben Tabellen (`subscribers.favorites`, `send_log`), also Code, keine
-  Infrastruktur; Kosten im Mail-Kontingent (Brevo 300/Tag, `docs/recherche-quellen.md:117`, nicht nachgeprüft) — deshalb nicht Teil dieses Entwurfs.
-- Impressum/Datenschutz: Abschnitt „Kalender-Abo mit Favoriten" und „Push" existieren; „Meine Woche" braucht
+  Infrastruktur; Kosten im Mail-Kontingent (Resend Free 100/Tag, `newsletter-kapazitaet.ts:17`) — deshalb nicht Teil dieses Entwurfs.
+- Impressum/Datenschutz: `Datenschutz.tsx`: Abschnitte „Newsletter" (mit Kalender-Feed) und „Browser-Benachrichtigungen"; „Meine Woche" braucht
   nur den Satz, dass Plattformwahl und Favoriten im Browser bleiben (steht als Hinweis in der Ansicht).
 
 ## Aufwand je Baustein
@@ -136,7 +136,7 @@ Stand 10.12.2026: Der Prototyp ist gelöscht (entfernt in 2e62863fe); „Prototy
 Stand 10.12.2026: Prototyp gelöscht; „dieser Zweig“ meint den Entwurfszweig von damals, die Punkte darunter sind Geschichte (Git-Historie, `git show 909ec0cbfb`).
 
 - Die Vorschau-Schalter (`akVorschau`) und der Debug-Bereich sind seit 09.10.2026 entfernt; der Prototyp liegt in der Git-Historie (vor Commit "UI aufräumen").
-- Dateien: `web/src/lib/meine-woche.ts` (gelöscht mit #546, entfernt in 2e62863fe; Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx` (gelöscht mit #546, entfernt in 2e62863fe)
+- Dateien: `web/src/lib/meine-woche.ts` (gelöscht mit #546, 2e62863fe; Speicher, Rechnung, ICS), `web/src/components/kalender/MeineWoche.tsx` (gelöscht mit #546, 2e62863fe)
   (Ansicht, per `lazy()` als eigener Chunk — die Standardansicht lädt ihn nie), Schalter in
   `KalenderBereich.tsx`, Texte `mw.*` in `i18n-kalender.ts`.
 - Screenshots (Playwright aus `dist/`, ohne Server): `docs/meine-woche-{an,leer,aus}-{hell,dunkel}.png`,

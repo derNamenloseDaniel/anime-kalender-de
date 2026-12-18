@@ -67,6 +67,8 @@ export interface FranchiseMember {
   eigenesWerk?: boolean
   /** Belegte deutsche Staffelnummer (aniSearch); steuert `staffelBeschriftungen()`, nicht den Titel. */
   staffelQuelle?: number
+  /** Platz in der deutschen Staffel, wenn mehrere unserer Titel zu ihr gehören (Bakemonogatari: Staffel 1 = drei Titel); nur mit `staffelQuelle` oder als Teil ab 2, `data/staffel-von-hand.yaml`. */
+  staffelTeil?: number
   /** Letzte deutsche Staffel eines Sammeltitels (Pokémon: `data/curated/pokemon-staffeln.yaml`); nur bei mehr als einer. */
   staffelBis?: number
   /** Folgenbereich `[Staffel, von, bis]` (Zählung innerhalb der deutschen Staffel) der Staffeln, die ein zweiter Titel der Reihe mitträgt; nur Pokémon (`geteilteStaffeln()`). */

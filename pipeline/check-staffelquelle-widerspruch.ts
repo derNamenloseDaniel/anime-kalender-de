@@ -25,6 +25,12 @@ pruefe('Ausnahme gilt nur für ihre Kennungen: dritter Eintrag mit 16 meldet', s
 pruefe('Beiwerk zählt nicht', staffelQuellenWidersprueche([g(900051, 'A', 2), g(900052, 'Special', 2, { format: 'SPECIAL', beiwerk: true })], new Set()).length === 0)
 pruefe('zwei getrennte Staffelnummern doppelt: zwei Widersprüche', staffelQuellenWidersprueche([g(900061, 'A', 2), g(900062, 'B', 2), g(900063, 'C', 3), g(900064, 'D', 3)], new Set()).length === 2)
 
+/* Teil (Bakemonogatari, 18.12.2026): mehrere Titel einer deutschen Staffel mit verschiedenen Plätzen sind kein Widerspruch, gleicher Platz schon. */
+const teil = (id: number, name: string, staffel: number, platz: number) => g(id, name, staffel, { staffelTeil: platz })
+pruefe('Teile 1 bis 3 derselben Staffel: kein Widerspruch', staffelQuellenWidersprueche([teil(900071, 'A', 1, 1), teil(900072, 'B', 1, 2), teil(900073, 'C', 1, 3)], new Set()).length === 0)
+pruefe('Ohne Teil dieselbe Lage: Widerspruch', staffelQuellenWidersprueche([g(900081, 'A', 1), g(900082, 'B', 1), g(900083, 'C', 1)], new Set()).length === 1)
+pruefe('Gleicher Platz in derselben Staffel: Widerspruch', staffelQuellenWidersprueche([teil(900091, 'A', 1, 2), teil(900092, 'B', 1, 2)], new Set()).length === 1)
+
 /* Handdatei: :re 2 steht in Staffel 4, √A behält 2 (aniSearch), sonst bliebe der Widerspruch. */
 const quellen = alleStaffelQuellen()
 pruefe('Handdatei: Tokyo Ghoul:re — 2 (102351) = Staffel 4', quellen.get(102351) === 4, String(quellen.get(102351)))

@@ -49,6 +49,10 @@ pruefe(trifftNochZu(staffelText.replace('https://x/y', 'https://www.amazon.de/gp
 pruefe(trifftNochZu(staffelText.replace('https://x/y', 'https://www.amazon.de/dp/B013PQIF2U'), liste, staffel, quellen), 'Seite in anderer Adressform (dp statt gp/video/detail), dieselbe Kennung: der Befund bleibt')
 pruefe(!trifftNochZu(asinText.replace('B013PQIF2U', 'B013PTWL2W'), liste, staffel, quellen), 'Seite nicht mehr am Titel (Beleg getauscht): der Befund fällt weg')
 pruefe(!trifftNochZu(staffelText, liste, staffel, quellenAdressen([{ id: 3 }])) && !trifftNochZu(staffelText, liste, staffel, new Map()), 'Titel ohne Verweise oder ohne Eintrag: der Staffel-Befund fällt weg')
+const gti = (n: string): string => `https://watch.amazon.de/detail?gti=amzn1.dv.gti.${n.repeat(8)}-${n.repeat(4)}-${n.repeat(4)}-${n.repeat(4)}-${n.repeat(12)}`
+const quellenGti = quellenAdressen([{ id: 3, streams: [{ url: gti('a') }] }])
+pruefe(trifftNochZu(`Meldung 1: Titel 3 (Name) ist Staffel 1, die Seite ${gti('a')} Staffel 2`, liste, staffel, quellenGti), 'gti-Adresse des Titels (Kennung steht im Query): der Befund bleibt')
+pruefe(!trifftNochZu(`Meldung 1: Titel 3 (Name) ist Staffel 1, die Seite ${gti('b')} Staffel 2`, liste, staffel, quellenGti), 'andere gti-Adresse (nicht am Titel): der Befund fällt weg, die Kennung „detail“ gleicht nicht alle gti-Seiten')
 pruefe(!trifftNochZu(staffelText, liste, () => undefined, quellen), 'Staffel-Widerspruch trifft ohne Reihe noch zu')
 pruefe(!trifftNochZu('Meldung 1: 40 Folgen gemeldet, Titel 3 (Name) hat 12 (X)', liste, staffel, quellen), 'Altform ohne „(je Staffel)“ (Zahl über alle Staffeln) bleibt stehen')
 pruefe(trifftNochZu('Meldung 1: ' + folgenBefundText(40, 'Titel 3 (Name)', 12, 'X'), liste, staffel, quellen) && !trifftNochZu('Meldung 1: ' + folgenBefundText(14, 'Titel 3 (Name)', 12, 'X'), liste, staffel, quellen), 'folgenBefundText: Text wird nicht gelesen oder Zahl nicht gegen den Bestand gerechnet')

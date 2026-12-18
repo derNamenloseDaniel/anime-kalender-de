@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Eyeshield 21: TV-Folgen mit ihrer richtigen Nummer"
+untertitel: Sendungen zählen ab Folge 85 statt ab Folge 1
+wartetAuf: "Bestandsbau nach dem PR zu fix/wache-6989. Probe: public/data/releases.json, auto-15-tv-prosieben-maxx, schedule.observed hat den Schlüssel 85 (2026-09-20, „Der Götterbote“) und 88 (2026-09-26, „Halbzeit für die Bats“) statt 1 und 2. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-18'

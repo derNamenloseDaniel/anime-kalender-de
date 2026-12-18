@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[]},
+  {"name":"pipeline/lib/tv-termine.ts:453 ADN-Rückfall nie versucht","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"const ausAdn = genuegt(direkt) ? undefined :","ersetze":"const ausAdn = true ? undefined :","zeile":453}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]},
+  {"name":"pipeline/lib/tv-termine.ts:454 Nummern nie aus ADN","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"const zugeordnet = ausAdn ?? direkt","ersetze":"const zugeordnet = direkt","zeile":454}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]},
+  {"name":"pipeline/lib/tv-termine.ts:490 Herkunft nie ADN","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"ausAdn: mitWiki && ausAdn !== undefined && zugeordnet === ausAdn,","ersetze":"ausAdn: false,","zeile":490}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]},
+  {"name":"pipeline/lib/tv-termine.ts:490 Herkunft immer ADN bei Treffern","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"ausAdn: mitWiki && ausAdn !== undefined && zugeordnet === ausAdn,","ersetze":"ausAdn: mitWiki,","zeile":490}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]},
+  {"name":"pipeline/lib/tv-termine.ts:450 Hälfte zählt nicht mehr","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"n * 2 >= z.length","ersetze":"n * 2 > z.length","zeile":450}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]},
+  {"name":"pipeline/lib/tv-termine.ts:450 nurVollstaendig ohne Wirkung","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"(!nurVollstaendig && n * 2 >= z.length)","ersetze":"(n * 2 >= z.length)","zeile":450}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]},
+  {"name":"pipeline/lib/tv-termine.ts:506 Quelle bleibt die führende Liste","aenderungen":[{"datei":"pipeline/lib/tv-termine.ts","suche":"ausAdn ? ['https://animationdigitalnetwork.com/de'] :","ersetze":"false ? ['https://animationdigitalnetwork.com/de'] :","zeile":506}],"tests":["npx tsx pipeline/check-adn-folgenliste.ts"]}
+]

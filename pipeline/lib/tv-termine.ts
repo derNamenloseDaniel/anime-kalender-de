@@ -420,6 +420,8 @@ interface Nummerierung {
   mitWiki: boolean
   /** Sendungen, die die Liste keiner Folge zuordnet (nur bei `mitWiki`): ohne Nummer, nicht in `observed`. */
   ohneNummer: number
+  /** Die Nummern stammen aus den ADN-Folgentiteln, nicht aus der führenden Liste. */
+  ausAdn: boolean
   sichtungen: TvSendung[]
   observed: Record<number, string>
   zeitJeFolge: Record<number, string>
@@ -440,14 +442,20 @@ function nummeriereGruppe(
   const erste = liste[0]!
   let title = titles.get(erste.titleId)!
   const nummern = wikiListe?.folgen.length ? nummernNachTitel(wikiListe.folgen, !wikiListe.url) : undefined
-  const zugeordnet = liste.map((s) => (s.folge ? nummerFuer(nummern, s.folge) : undefined))
+  const direkt = liste.map((s) => (s.folge ? nummerFuer(nummern, s.folge) : undefined))
+  /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
+  /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
+  const genuegt = (z: (number | undefined)[]): boolean => {
+    const n = z.filter((x) => x !== undefined).length
+    return n > 0 && (n === z.length || (!nurVollstaendig && n * 2 >= z.length))
+  }
+  /* Trifft die führende Liste nicht genug (Eyeshield 21: TMDB 0 von 39), zählen die ADN-Folgentitel, wenn sie genug treffen (33 von 39: Folge 85 statt Position 1). */
+  const ausAdn = genuegt(direkt) ? undefined : liste.map((s) => (s.folge ? adnNummer(wikiListe?.adn, s.folge) : undefined))
+  const zugeordnet = ausAdn ?? direkt
   const erstJeKern = erstJeFolgenKern(wikiListe)
   const ersteDeutsch: Record<number, string> = {}
   const vergeben = zugeordnet.filter((x): x is number => x !== undefined)
-  /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
-  const volle = vergeben.length === zugeordnet.length
-  /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
-  let mitWiki = vergeben.length > 0 && (volle || (!nurVollstaendig && vergeben.length * 2 >= zugeordnet.length))
+  let mitWiki = genuegt(zugeordnet)
   let versatz = 0
   if (mitWiki && title.episodes && Math.max(...vergeben) > title.episodes) {
     const platz = spaetereStaffel(title, Math.min(...vergeben), Math.max(...vergeben), titles)
@@ -479,7 +487,7 @@ function nummeriereGruppe(
     n = zaehleOhneListe(sichtungen, observed, zeitJeFolge)
   }
   const ohneNummer = mitWiki ? zugeordnet.length - vergeben.length : 0
-  return { title, mitWiki, ohneNummer, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
+  return { title, mitWiki, ohneNummer, ausAdn: mitWiki && ausAdn !== undefined && zugeordnet === ausAdn, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
 }
 
 /** Herkunftstext und Quellen: tv.de für die Sender aus `TVDE_SENDER`, sonst das RTL+-Programm; mit Liste kommt ihre Seite hinzu. */
@@ -488,12 +496,14 @@ function herkunftUndQuellen(
   mitWiki: boolean,
   wikiListe: WikiListen[string] | undefined,
   ohneNummer = 0,
+  ausAdn = false,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
   const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
-  const nr = !mitWiki ? '' : ` Folgennummern aus ${wikiListe!.url ? wikiListe!.seite : 'der Episodenliste der Wikipedia'}.${teil}`
-  const wikiQuelle = !mitWiki ? [] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`]
+  const quelleName = ausAdn ? 'den Folgentiteln von ADN' : wikiListe?.url ? wikiListe.seite : 'der Episodenliste der Wikipedia'
+  const nr = !mitWiki ? '' : ` Folgennummern aus ${quelleName}.${teil}`
+  const wikiQuelle = !mitWiki ? [] : ausAdn ? ['https://animationdigitalnetwork.com/de'] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`]
   return tvde
     ? {
         herkunft: `Automatisch aus dem TV-Programm von tv.de (${liste.length} Sendungen gesichtet).${nr}`,
@@ -535,7 +545,7 @@ function tvReleaseAusGruppe(
     ...(mitWiki ? { folgenBelegt: true } : {}),
     ...(mitWiki && Object.keys(ersteDeutsch).length ? { ersteDeutsch } : {}),
     year: Number(erste.start.slice(0, 4)),
-    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer),
+    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer, nm.ausAdn),
     automatisch: true,
   }
 }

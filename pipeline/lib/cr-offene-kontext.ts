@@ -6,6 +6,7 @@
 import type { Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { Handpruefung } from './jw-handpruefung.ts'
+import type { JwDateiAngebot, JwDateiEintrag } from './jw-eintrag.ts'
 
 export interface Befund {
   /** Woher das Urteil stammt — für den Leser wichtiger als das Urteil selbst. */
@@ -29,12 +30,7 @@ export interface Katalogeintrag {
   folgen?: number | null
 }
 
-export interface JustwatchEintrag {
-  erstAm?: string
-  geprueftAm?: string
-  jwPfad?: string
-  angebote?: { anbieter?: string; url?: string }[]
-}
+export type JustwatchEintrag = Partial<Pick<JwDateiEintrag, 'erstAm' | 'geprueftAm' | 'jwPfad'>> & { angebote?: Partial<Pick<JwDateiAngebot, 'anbieter' | 'url'>>[] }
 
 /** Eine Staffel einer Crunchyroll-Serie mit ihren Tonspuren. */
 export interface Staffel {

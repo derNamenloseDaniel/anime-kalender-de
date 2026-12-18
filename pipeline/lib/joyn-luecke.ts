@@ -4,7 +4,9 @@
  * (`data/joyn-luecke-ausnahmen.json`). Der Bestandswächter `check-joyn-luecke-bestand.ts` ruft das auf.
  */
 
-type JwBefunde = Record<string, { angebote?: { anbieter?: string; url?: string }[] }>
+import type { JwDateiAngebot } from './jw-eintrag.ts'
+
+type JwBefunde = Record<string, { angebote?: Partial<Pick<JwDateiAngebot, 'anbieter' | 'url'>>[] }>
 type MitWegen = { id: number; streams?: { platform: string }[] }
 export type Ausnahme = { id: number; grund: string }
 

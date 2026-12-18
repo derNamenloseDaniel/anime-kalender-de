@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReleaseEvent, Title } from '@shared/types.ts'
 import { addDays, startOfWeek } from '@shared/time.ts'
-import { loadAllTitles, loadCartoons, loadOhneSynchro, loadSynonyme, type Dataset } from './data.ts'
+import { loadDatenbankStart, loadOhneSynchro, type Dataset } from './data.ts'
+import { starteDatenbankLaden } from './datenbank-laden.ts'
+import { kopfBildZuerst, ladeDatenbankCartoons, ladeDatenbankTitel } from './datenbank-nach-kopf.ts'
+import { planeNachladen } from './start-daten.ts'
 import { eventsFuerAnsichtGen, titelFuerAnsichtGen, type FilterState } from './filters.ts'
 import { wertungNurMitVollenDaten } from './filter-wertung.ts'
 import { useSprecherAuswahl } from './sprecher.ts'
@@ -35,14 +38,30 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   const [allTitles, setAllTitles] = useState<Title[]>()
   const [ohneSynchro, setOhneSynchro] = useState<Title[]>()
   const [cartoons, setCartoons] = useState<Title[]>()
-  // Die vollständige Titelliste kommt erst mit der Datenbank; der Kalender führt nur die Titel mit Termin.
+  const [startTitel, setStartTitel] = useState<Title[]>()
+  const [nachladenFrei, setNachladenFrei] = useState(false)
+  const kopfZuerst = kopfBildZuerst(route, voll)
+  /* Die Datenbank startet aus der Kachel-Datei (`datenbank-laden.ts`); `titles.json`, Synonyme und Cartoons folgen, sobald die ersten Bilder da sind. Der Kalender führt nur die Titel mit Termin.
+     Liegt ein Panel über der Liste (`kopfZuerst`), warten die großen Dateien zusätzlich auf dessen Kopfbild (N-442). */
   useEffect(() => {
     if (!data || allTitles || route.view !== 'datenbank') return
-    /* Die Synonyme kommen mit — erst danach steht die Liste, damit die Suche sie kennt. */
-    Promise.all([loadAllTitles(data), loadSynonyme()])
-      .then(([alle]) => setAllTitles(alle))
-      .catch(() => setAllTitles(data.titles))
-  }, [data, allTitles, route.view])
+    /* Die Cartoons kommen mit der Kachel-Datei und stehen im selben Zug in der Liste: kämen sie erst nach der ersten Liste, mischten sie sich in die Reihenfolge und
+       verschöben die sichtbaren Karten ein zweites Mal (PR 7166: CLS der Seite „Titel“ 0,111 statt 0,056). Mit offenem Panel (`kopfZuerst`) gibt es keinen Kachel-Start:
+       die Kachel-Datei stritte mit dem Kopfbild um die Leitung; `titles.json`, Synonyme und Cartoons warten wie vorher auf das Kopfbild (`brauchtCartoons`). */
+    let cartoonsZumStart: Title[] | undefined
+    return starteDatenbankLaden({
+      start: kopfZuerst ? undefined : () => Promise.all([loadDatenbankStart(data), ladeDatenbankCartoons(data, false)]).then(([kacheln, c]) => { cartoonsZumStart = c; return kacheln }),
+      /* Die Synonyme kommen mit — erst danach gilt die volle Liste, damit die Suche sie kennt. */
+      voll: () => ladeDatenbankTitel(data, kopfZuerst).catch(() => data.titles),
+      planen: (los) => planeNachladen(los, 'main img'),
+      zeigeStart: (kacheln) => {
+        if (cartoonsZumStart) setCartoons(cartoonsZumStart)
+        setStartTitel(kacheln)
+      },
+      zeigeVoll: setAllTitles,
+      nachladenFrei: () => setNachladenFrei(true),
+    })
+  }, [data, allTitles, route.view, kopfZuerst])
 
   // Die Titel ohne Synchro kommen erst, wenn jemand sie sehen will — und dann genau einmal.
   useEffect(() => {
@@ -51,12 +70,12 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   }, [data, zeigeOhneSynchro, ohneSynchro])
 
   /* Cartoons mit Termin stehen schon im Kern; die übrigen lädt die Seite nur für die Datenbank und für einen direkt geöffneten Cartoon (18.09.2026). */
-  const brauchtCartoons = route.view === 'datenbank' || (route.title !== undefined && !!voll && !voll.titleById.has(route.title))
+  const brauchtCartoons = (route.view === 'datenbank' && nachladenFrei) || (route.title !== undefined && !!voll && !voll.titleById.has(route.title))
   useEffect(() => {
     if (!data || cartoons || !brauchtCartoons) return
-    loadCartoons(data).then(setCartoons)
-  }, [data, cartoons, brauchtCartoons])
-  return { allTitles, ohneSynchro, cartoons }
+    ladeDatenbankCartoons(data, kopfZuerst).then(setCartoons)
+  }, [data, cartoons, brauchtCartoons, kopfZuerst])
+  return { allTitles, startTitel, ohneSynchro, cartoons }
 }
 
 interface TitelAnsichtEingabe {
@@ -86,16 +105,16 @@ export interface DatenbankEingabe {
 /** Die Titelliste der Datenbank samt Quelle und Sprecher-Auswahl. */
 export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   const { data, filters, today, favorites, grouped, zeigeOhneSynchro } = e
-  const { allTitles, ohneSynchro, cartoons } = e.nachgeladen
+  const { allTitles, startTitel, ohneSynchro, cartoons } = e.nachgeladen
   const sprecher = useSprecherAuswahl(filters)
-  const quelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, ohneSynchro, zeigeOhneSynchro, cartoons])
+  const quelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles ?? startTitel, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, startTitel, ohneSynchro, zeigeOhneSynchro, cartoons])
   const { wert: titles, laeuft: titelRechnet } = useZeitscheibe(
     () => (data ? titelFuerAnsichtGen(quelle, data, filters, today, favorites, grouped, sprecher.auswahl) : leeresErgebnis(LEERE_ANSICHT)),
     [data, quelle, filters, today, favorites, grouped, sprecher.auswahl],
     LEERE_ANSICHT,
   )
   return {
-    geladen: !!allTitles,
+    geladen: !!(allTitles ?? startTitel),
     titles,
     quelle,
     grouped,

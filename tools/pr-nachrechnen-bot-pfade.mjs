@@ -52,7 +52,6 @@ export const BOT_DATEIEN_OHNE_LESER = [
   'data/proposals/anime2you-schatten.json',
   'data/proposals/offizielle-news.json',
   'data/qualitaet-verlauf.json',
-  'data/rtlplus-katalog.json',
   'data/sammelartikel-stand.json',
   'data/source-health.json',
   'data/tmdb-kino.json',

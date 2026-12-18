@@ -11,6 +11,7 @@ import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueF
 import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-wege.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
 import { ergaenzeKaufWege, primeNeinTitel, type JwKauf } from './11-2-4-kauf-wege.ts'
+import type { JwDateiAngebot, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
 type Runde = {
   titles: Map<number, Title>
@@ -55,7 +56,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
   })
 }
 
-type JwAnbieterAngebot = { anbieter: string; art?: string; url?: string; audio?: string[] }
+type JwAnbieterAngebot = JwDateiTeil<JwDateiAngebot, 'anbieter', 'art' | 'url' | 'audio'>
 type JwAngebote = Record<string, { angebote?: JwAnbieterAngebot[] }>
 type DatenbankZaehler = { videoloadDirekt: number; youtubeDirekt: number; videoloadDeutsch: number; datenbankWege: number }
 
@@ -185,7 +186,7 @@ function belegeFilmDeutsch(titles: Runde['titles'], tmdbMehrdeutig: Runde['tmdbM
  */
 function richteDatenbankWege(titles: Runde['titles']) {
   const z: DatenbankZaehler = { videoloadDirekt: 0, youtubeDirekt: 0, videoloadDeutsch: 0, datenbankWege: 0 }
-  const jwAlle = readJson<Record<string, { angebote?: (JwAngebot & { url?: string })[] }>>('data/justwatch-audio.json', {})
+  const jwAlle = readJson<Record<string, { angebote?: (JwAngebot & Partial<Pick<JwDateiAngebot, 'url'>>)[] }>>('data/justwatch-audio.json', {})
   /* YouTube-Kaufangebote aus `fetch-youtube-kauf.ts` — nur genaue Treffer („YouTube Movies", gleicher Titel). */
   const ytKaufListe = readJson<Record<string, { video?: string }>>('data/youtube-kauf.json', {})
   for (const title of titles.values()) {

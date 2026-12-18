@@ -7,8 +7,9 @@ import { gtiAus } from '../lib/amazon-gti.ts'
 import { AMAZON_VIDEO_SHOP } from '../lib/jw-frische.ts'
 import { jwTonAnSeite, nurSerie } from '../lib/jw-seite.ts'
 import { titelJeJustwatchKennung, type JwBefund } from '../lib/jw-vertrauen.ts'
+import type { JwDateiAngebot, JwDateiEintrag, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
-export type JwKauf = { ohneTreffer?: boolean; angebote?: { anbieter: string; art: string; url?: string; audio?: string[] }[] }
+export type JwKauf = JwDateiTeil<JwDateiEintrag, never, 'ohneTreffer'> & { angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter' | 'art', 'url' | 'audio'>[] }
 
 /** Titel mit einem belegten Nein bei Prime im Gedächtnis der entfernten Verweise (`data/verweise-entfernt.json`, wie in `11-4-ausgaben.ts`). */
 export function primeNeinTitel(datei = 'data/verweise-entfernt.json'): Set<number> {

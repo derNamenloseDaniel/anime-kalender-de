@@ -8,12 +8,11 @@
  * (Kauf-Duplikate des Nachbarn ausgenommen). Eine bloße Teilmenge genügt nicht: ein Film darf einzelne Anbieter seiner Serie führen.
  */
 import { log, readJson } from './util.ts'
+import type { JwDateiAngebot, JwDateiEintrag, JwDateiNamenTreffer, JwDateiTeil } from './jw-eintrag.ts'
 
-export interface JwBefundKopf {
-  ohneTreffer?: boolean
-  jwId?: string
-  angebote?: { anbieter: string; art?: string }[]
-  namenTreffer?: { jwId: string; gleicherName?: boolean }
+export type JwBefundKopf = Partial<Pick<JwDateiEintrag, 'ohneTreffer' | 'jwId'>> & {
+  angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter', 'art'>[]
+  namenTreffer?: JwDateiTeil<JwDateiNamenTreffer, 'jwId', 'gleicherName'>
 }
 
 /** Gleicher Anbieter unter wechselnder Schreibweise; Videoload und MagentaTV sind derselbe Telekom-Katalog. */

@@ -23,7 +23,7 @@ export function zustandAus(status, json) {
 /** Zustand → Zeile für den Kontext; leer, wenn der Zug fährt. */
 export function text(z) {
   if (!z?.halt) return ''
-  return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; Freigabe nur mit Daniels „E<n> ja“ (docs/wissen/betrieb.md „Rote Fahrt“)]`
+  return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; selbst lösen, ohne Frage an Daniel (E152, Daniel 17.12.): Ursache im Log, Fix-PR auf zug gemergt, Fix mit main grün, dann zug-halt löschen und zug-fahrt.yml -f modus=start (docs/wissen/betrieb.md „Rote Fahrt“)]`
 }
 
 // node:https mit agent:false statt fetch: fetch hält einen Keep-alive-Socket offen, und das `process.exit` des

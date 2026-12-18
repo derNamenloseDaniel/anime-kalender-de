@@ -158,6 +158,7 @@
         "prime-briefkasten.js",
         "prime-seiten-lage.js",
         "amazon-knopf-zeichnen.js",
+        "amazon-knopf-ungeladen.js",
         "amazon.js"
       ],
       "css": [

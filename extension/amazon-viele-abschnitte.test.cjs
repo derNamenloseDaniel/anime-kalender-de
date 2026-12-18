@@ -10,7 +10,7 @@
  * Die Abschnittsantworten sind erfunden (Form wie in der echten Antwort von
  * `amazon-nachladen.test.cjs`); sie belegen die Regel, nicht Amazons Verhalten bei Dai.
  */
-const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const vm = require('node:vm')
 
 const fehler = []
@@ -110,7 +110,7 @@ function starte(abschnitt4) {
   }
   sandkasten.globalThis = sandkasten
   vm.createContext(sandkasten)
-  vm.runInContext(readFileSync(__dirname + '/amazon-leser.js', 'utf8'), sandkasten)
+  vm.runInContext(amazonQuelltext('amazon-leser.js'), sandkasten)
   return {
     uhr,
     nachrichten,

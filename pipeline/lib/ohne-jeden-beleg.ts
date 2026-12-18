@@ -40,3 +40,29 @@ export function ohneJedenBeleg(b: BelegBestand): BelegMessung {
     .map((t) => ({ titel: t, marke: dubMarke(b, t) }))
   return { geprueft: b.titles.length, treffer }
 }
+
+export interface BelegUrteil {
+  /** Funde, die weder der Detektiv (`bekannt`) noch die offene Liste der Bestandsprüfung kennt: rot. */
+  neu: OhneBeleg[]
+  /** Einträge der offenen Liste, die der Bestand nicht mehr trifft: gehören gestrichen (Ratsche sinkt). */
+  veraltet: string[]
+  /** Funde, die der Detektiv schon führt. */
+  vomDetektiv: number
+  /** Funde der offenen Liste. */
+  offen: number
+}
+
+/**
+ * Ratsche zu `ohneJedenBeleg`: Bekannt ist, was die Wochenwache des Detektivs führt (Schlüssel = Titel-Kennung als Text) oder die offene
+ * Liste der Bestandsprüfung; jeder weitere Fund ist neu. Die offene Liste darf nur kürzer werden, die Zahl aller Funde also nur sinken.
+ */
+export function belegNeuGegenBekannt(treffer: readonly OhneBeleg[], bekannt: ReadonlySet<string>, offen: Readonly<Record<string, string>>): BelegUrteil {
+  const ids = new Set(treffer.map((t) => String(t.titel.id)))
+  const neu = treffer.filter((t) => !bekannt.has(String(t.titel.id)) && !(String(t.titel.id) in offen))
+  return {
+    neu,
+    veraltet: Object.keys(offen).filter((s) => !ids.has(s)),
+    vomDetektiv: treffer.filter((t) => bekannt.has(String(t.titel.id))).length,
+    offen: treffer.filter((t) => !bekannt.has(String(t.titel.id)) && String(t.titel.id) in offen).length,
+  }
+}

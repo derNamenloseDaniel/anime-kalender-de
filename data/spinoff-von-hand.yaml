@@ -149,3 +149,6 @@
 - ids: [101410]
   grund: 'The King’s Avatar Specials (3 Folgen, 27.04. bis 11.05.2018) sind laut aniSearch „ein Special zu The Kings Avatar“ (Format Web, 3 Folgen), keine Staffel; sie nahmen „2“ und „Season 3“ die Nummer (beide „Staffel 3“)'
   quelle: https://www.anisearch.de/anime/13595
+- ids: [162720, 162722]
+  grund: 'Power of Hope: PreCure Full Bloom (2023) und Witchy PreCure!! Mirai Days (Season 13 Sequel, 2025) führt en.wikipedia unter „Spin-offs“ der Reihe (je 12 Folgen, direkte Fortsetzungen früherer Serien), keine eigene Staffel; sie verschoben „Season 22“ und „Star Detective“ um zwei Plätze'
+  quelle: https://en.wikipedia.org/wiki/Pretty_Cure

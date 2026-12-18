@@ -45,6 +45,8 @@ const MODULE = [
   ['nachbesserungs-sperre.js', 'grund'],
   // Abnahme-Auflagen-Tor (06.12.2026, PR 6162): gh pr comment „## Nachtrag (Abnahme Dirigent“ nennt jede Auflage des ersten Prüferurteils „ändern“ als A<n>.
   ['abnahme-auflagen-sperre.js', 'grund'],
+  // Nachtrag-Format-Tor (18.12.2026, PR 7250): gh pr comment, dessen erste Zeile Nachtrag/Nachbesserung nennt, beginnt mit „## Nachtrag“/„## Nachbesserung“ (sonst kein Prüfer-Neustart).
+  ['nachtrag-format-tor.js', 'grund'],
   // Cloud-Stillstand-Tor (07.12.2026, Auftrag cloud-stillstand-tor-0712): ScheduleWakeup im autonomen Modus erst nach frischer Cloud-Übersicht.
   ['cloud-stillstand-tor.js', 'grund'],
   // Urteilsformat-Tor (02.12.2026, PR 5708/5709): Prüferauftrag gibt kein eigenes Urteilsformat für den PR-Kommentar vor.

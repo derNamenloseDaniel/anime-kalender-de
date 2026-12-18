@@ -6,7 +6,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "t.bannerVon === undefined && t.bannerImage?.includes('anilist.co')",
         "ersetze": "t.bannerVon === undefined || t.bannerImage?.includes('anilist.co')",
-        "zeile": 40
+        "zeile": 41
       }
     ],
     "tests": [
@@ -20,7 +20,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "t.bannerVon === undefined",
         "ersetze": "t.bannerVon !== undefined",
-        "zeile": 40
+        "zeile": 41
       }
     ],
     "tests": [
@@ -34,7 +34,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "t.bannerImage?.includes('anilist.co')",
         "ersetze": "t.bannerImage?.includes()",
-        "zeile": 40
+        "zeile": 41
       }
     ],
     "tests": [
@@ -48,7 +48,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "banner(t.id)",
         "ersetze": "banner()",
-        "zeile": 41
+        "zeile": 42
       }
     ],
     "tests": [
@@ -62,7 +62,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "aus.push(tmdb === null || (tmdb !== undefined && serienbildFremd(t)))",
         "ersetze": "void 0",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [
@@ -76,7 +76,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "aus.push(tmdb === null || (tmdb !== undefined && serienbildFremd(t)))",
         "ersetze": "aus.push()",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [
@@ -90,7 +90,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "tmdb === null || (tmdb !== undefined && serienbildFremd(t))",
         "ersetze": "tmdb === null && (tmdb !== undefined && serienbildFremd(t))",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [
@@ -104,7 +104,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "tmdb === null",
         "ersetze": "tmdb !== null",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [
@@ -118,7 +118,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "tmdb !== undefined && serienbildFremd(t)",
         "ersetze": "tmdb !== undefined || serienbildFremd(t)",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [
@@ -132,7 +132,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "tmdb !== undefined",
         "ersetze": "tmdb === undefined",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [
@@ -146,7 +146,7 @@
         "datei": "pipeline/lib/bild-sprache.ts",
         "suche": "serienbildFremd(t)",
         "ersetze": "serienbildFremd()",
-        "zeile": 42
+        "zeile": 43
       }
     ],
     "tests": [

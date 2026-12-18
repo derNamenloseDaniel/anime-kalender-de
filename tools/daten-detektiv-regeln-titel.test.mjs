@@ -143,6 +143,8 @@ const wege = (b) => wegFelder({ ...leer, ...b })
   assert.equal(r.treffer[1].text, 'Name 2 (2020, 12 Fg.): dubConfidence medium, kein Stream, Termin, Weg, aniSearch-Ausgabe — aniSearch führt Deutsch nur als geplant')
   assert.equal(r.treffer[1].ort, '/t/t2/')
   assert.equal(r.geprueft, 3, 'Nenner = alle Titel des Bestands')
+  assert.equal(r.name, 'Im Bestand ohne jeden Beleg')
+  assert.equal(r.folge, 'Zählt als „belegte deutsche Synchro", ohne dass irgendetwas sie belegt')
 }
 
 console.log('daten-detektiv-regeln-titel.test: ok')

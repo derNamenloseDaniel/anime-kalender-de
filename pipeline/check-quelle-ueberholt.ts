@@ -25,6 +25,8 @@ const SHOP = 'https://example.org/shop-11-12'
 const NEWS = 'https://example.org/news-02-10'
 const NEWS2 = 'https://example.org/news2-02-10'
 const SERIE = 'https://example.org/serie'
+const SEITE = 'https://www.anisearch.de/article/201859,test-produktseite'
+const MELDUNG = 'https://example.org/meldung-aktualisiert'
 const PLAN = 'https://example.org/tv-programm'
 const q = (url: string, sagt?: string) => ({ url, name: 'x', gesehenAm: '2026-10-01', stand: 'aktuell', ...(sagt ? { sagt } : {}) })
 
@@ -39,8 +41,15 @@ try {
     zwei: [q(NEWS, '2026-10-02'), q(NEWS2, '2026-10-03')],
     tv: [q(PLAN, '2026-09-29')],
     gleich: [q(NEWS, '2026-10-23'), { ...q(SERIE), stand: 'ueberholt' }],
+    seite: [q(SEITE, '2026-11-13')],
+    seiteCr: [q(SEITE, '2026-11-13')],
+    seiteOhne: [q(SEITE)],
+    meldung: [q(MELDUNG, '2027-01-22')],
+    meldungCr: [q(MELDUNG, '2027-01-22')],
   }
   writeFileSync(join(tmp, 'data', 'quellen-historie.json'), JSON.stringify(historie))
+  /* Beleg-Lesung: die Produktseite zeigt heute den Erscheinungstag 18.12. (nur Disc darf ihm folgen). */
+  writeFileSync(join(tmp, 'data', 'beleg-lesungen.json'), JSON.stringify({ [SEITE]: { zuletzt: '2026-12-07', lesungen: [{ am: '2026-12-07', hash: 'x', ausgabe: '2026-12-18' }] } }))
   const lauf = () => [
     release('disc', 'disc', { firstEpisodeDate: '2026-12-11' }, [SHOP, A2Y]),
     release('cr', 'crunchyroll', { firstEpisodeDate: '2026-10-23', observed: { 1: '2026-10-23', 2: '2026-10-30' } }, [SERIE, NEWS, NEWS2]),
@@ -48,6 +57,11 @@ try {
     release('zwei', 'crunchyroll', { firstEpisodeDate: '2026-10-23' }, [NEWS, NEWS2]),
     release('tv', 'tv', { firstEpisodeDate: '2026-09-24', observed: { 1: '2026-09-24', 2: '2026-09-25' } }, [PLAN]),
     release('gleich', 'crunchyroll', { firstEpisodeDate: '2026-10-23', observed: { 1: '2026-10-23' } }, [NEWS, SERIE]),
+    release('seite', 'disc', { firstEpisodeDate: '2026-12-18' }, [SEITE]),
+    release('seiteCr', 'crunchyroll', { firstEpisodeDate: '2026-12-18' }, [SEITE]),
+    release('seiteOhne', 'disc', { firstEpisodeDate: '2026-12-17' }, [SEITE]),
+    { ...release('meldung', 'disc', { firstEpisodeDate: '2027-02-19' }, [MELDUNG]), quellen: [q(MELDUNG, '2027-02-19')] },
+    { ...release('meldungCr', 'crunchyroll', { firstEpisodeDate: '2027-02-19' }, [MELDUNG]), quellen: [q(MELDUNG, '2027-02-19')] },
   ]
   const stand = (rs: ReturnType<typeof lauf>, slug: string, url: string) => (rs.find((r) => r.slug === slug) as { quellen?: { url: string; stand?: string; grund?: string }[] }).quellen?.find((x) => x.url === url)
 
@@ -63,8 +77,13 @@ try {
   pruefe('Sendeplan `tv`: Sichtungstag in `sagt` bleibt aktuell, auch mit Folge 1', stand(rs, 'tv', PLAN)?.stand === 'aktuell', stand(rs, 'tv', PLAN))
   pruefe('Quelle mit Tag gleich Termin bleibt aktuell', stand(rs, 'gleich', NEWS)?.stand === 'aktuell', stand(rs, 'gleich', NEWS))
   pruefe('Quelle, die in der Historie überholt war und wieder in `sources` steht, ist aktuell', stand(rs, 'gleich', SERIE)?.stand === 'aktuell', stand(rs, 'gleich', SERIE))
+  const sagtVon = (slug: string, url: string) => (stand(rs, slug, url) as { sagt?: string } | undefined)?.sagt
+  pruefe('Disc: `sagt` der Produktseite folgt dem gemessenen Erscheinungstag', sagtVon('seite', SEITE) === '2026-12-18' && stand(rs, 'seite', SEITE)?.stand === 'aktuell', stand(rs, 'seite', SEITE))
+  pruefe('Disc: frische Aussage derselben Adresse ersetzt das erste `sagt`', sagtVon('meldung', MELDUNG) === '2027-02-19', stand(rs, 'meldung', MELDUNG))
+  pruefe('Gegenprobe: außerhalb von Disc bleibt das erste `sagt` (Seite, Meldung)', sagtVon('seiteCr', SEITE) === '2026-11-13' && sagtVon('meldungCr', MELDUNG) === '2027-01-22', [sagtVon('seiteCr', SEITE), sagtVon('meldungCr', MELDUNG)])
+  pruefe('Gegenprobe: Disc-Quelle ohne eigene Aussage bekommt keine aus der Messung', sagtVon('seiteOhne', SEITE) === undefined, stand(rs, 'seiteOhne', SEITE))
   const offen = rs.flatMap((r) => aktuelleMitAbweichung(r as never, (r as { quellen?: never[] }).quellen ?? []).map((x) => `${r.slug}:${x.url}`))
-  pruefe('übrig bleiben nur die echten Abweichungen', offen.join() === `allein:${NEWS},zwei:${NEWS},zwei:${NEWS2}`, offen)
+  pruefe('übrig bleiben nur die echten Abweichungen', offen.join() === `allein:${NEWS},zwei:${NEWS},zwei:${NEWS2},seiteCr:${SEITE},meldungCr:${MELDUNG}`, offen)
 
   const zweiter = lauf()
   quellenPflegen(zweiter as never)
@@ -79,4 +98,4 @@ if (fehler.length) {
   console.error(`check-quelle-ueberholt: ${fehler.join('; ')}`)
   process.exit(1)
 }
-console.log('check-quelle-ueberholt: Disc-Shop, Folge 1, Gegenproben (allein, zwei, tv, gleich), zweiter Lauf: alle 14 Fälle ok')
+console.log('check-quelle-ueberholt: Disc-Shop, Folge 1, Gegenproben (allein, zwei, tv, gleich), zweiter Lauf: Disc-`sagt` folgt Seite und frischer Aussage (nicht außerhalb Disc): alle 18 Fälle ok')

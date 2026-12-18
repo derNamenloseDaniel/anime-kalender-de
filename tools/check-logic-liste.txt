@@ -1150,4 +1150,5 @@ pipeline/check-datenbank-start.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
 pipeline/check-news-verweise-regel.ts
+pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts

@@ -70,6 +70,15 @@ pruefe('Gegenfall Twisted-Wonderland: ein Treffer, aber Staffel 2 gibt es im Bes
 const angebot = lauf(meldung('AniMoon-Angebot: Zweite »Demon Slave«-Staffel zum Sonderpreis', '2026-10-31'))
 pruefe('Gegenfall Preisangebot: das Datum ist das Ende der Aktion → kein Termin, als „ohne Titel“ gezählt', angebot.neu.length === 0 && angebot.verluste.ohneTitel.length === 1, angebot.verluste)
 
+/* Preisaktion mit vollem Titelnamen (18.12.2026, Artikel 1084481 „Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP“, Datum 13.12. = Ende der Aktion): kein Release, auch ohne Kurznamen-Sperre. */
+const SAO = [titel(11757, 'Sword Art Online', 11757, 2012)]
+const saoAktion = lauf(meldung('Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP', '2026-12-13', { publishedAt: '2026-12-13' }), SAO)
+pruefe('Preisaktion mit vollem Titelnamen: das Datum ist das Ende der Aktion → kein Release', saoAktion.neu.length === 0, saoAktion.neu)
+const saoSonder = lauf(meldung('AniMoon-Angebot: »Sword Art Online« zum Sonderpreis', '2026-11-30'), SAO)
+pruefe('Preisangebot („zum Sonderpreis“) mit vollem Titelnamen → kein Release', saoSonder.neu.length === 0, saoSonder.neu)
+const saoBox = lauf(meldung('»Sword Art Online« erscheint als Blu-ray-Komplettbox', '2027-03-25'), SAO)
+pruefe('Gegenfall: dieselbe Reihe mit echter Ankündigung bleibt ein Release am 25.03.2027', saoBox.neu.length === 1 && saoBox.neu[0]!.schedule.firstEpisodeDate === '2027-03-25', saoBox.neu)
+
 for (const satz of ['mit Rabatt', 'mit Rabattaktion', 'in der Aktion', 'im Sale', 'im Angebot', 'zum Sonderpreis', 'in der Sparaktion', 'zum Black Friday', 'in den Black-Weeks', 'reduziert', 'zum Deal-Preis', 'günstiger', 'Vorbestellphase endet am 31.10.', 'bis zum 31.10.']) {
   const l = lauf(meldung(`Zweite »Demon Slave«-Staffel ${satz}`, '2026-10-31'))
   pruefe(`Angebotsformulierung „${satz}“ sperrt den Kurznamen`, l.neu.length === 0 && l.verluste.ohneTitel.length === 1, l.verluste)

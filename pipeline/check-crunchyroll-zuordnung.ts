@@ -144,9 +144,22 @@ console.log('Zusicherungen für die Crunchyroll-Zuordnung\n')
     Die Gruppe bleibt also bei drei Einträgen; Staffel 3 selbst bekommt kein Urteil.
   */
   const mashleUrl = 'https://www.crunchyroll.com/de/series/GDKHZEP8W/mashle'
-  const mashleBlock = (name: string, nummern: number[], laufend: number[], folgen: number) => ({ name, staffelId: name, folgen, kacheln: folgen, deutsch: nummern.length, fremd: 0, deutscheFassung: true, deutscheFolgen: nummern.map((nummer, i) => ({ nummer, laufend: laufend[i] })) })
+  const mashleBlock = (name: string, nummern: number[], laufend: number[], folgen: number) => ({
+    name,
+    staffelId: name,
+    folgen,
+    kacheln: folgen,
+    deutsch: nummern.length,
+    fremd: 0,
+    deutscheFassung: true,
+    deutscheFolgen: nummern.map((nummer, i) => ({ nummer, laufend: laufend[i] })),
+  })
   const mashleSerie = {
-    ...serie([]), url: mashleUrl, seriesId: 'GDKHZEP8W', geprueftAm: '2026-12-14', deutschImAngebot: true,
+    ...serie([]),
+    url: mashleUrl,
+    seriesId: 'GDKHZEP8W',
+    geprueftAm: '2026-12-14',
+    deutschImAngebot: true,
     staffeln: [
       mashleBlock('MASHLE: MAGIC AND MUSCLES', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13], 13),
       mashleBlock('The Divine Visionary Candidate Exam Arc', Array.from({ length: 12 }, (_, i) => 13 + i), Array.from({ length: 12 }, (_, i) => 1 + i), 12),

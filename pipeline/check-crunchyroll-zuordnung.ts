@@ -31,7 +31,7 @@ import { ergaenzeWegeAusTmdbUndMotn } from './bau/13-3-1-tmdb-wege.ts'
 import { crStaffeln, entferneFremdeNachStaffeln, kennungAusAdresse } from './bau/cr-serie-geteilt.ts'
 import { readJson, ROOT } from './lib/util.ts'
 import { ankuendigungenLaden } from './lib/ankuendigungen.ts'
-import { vorDemStart } from './lib/crunchyroll-vollstaendig.ts'
+import { startetNachDerMessung, vorDemStart } from './lib/crunchyroll-vollstaendig.ts'
 import { resolve } from 'node:path'
 import type { StreamLink, Title } from '../shared/types.ts'
 
@@ -133,6 +133,10 @@ console.log('Zusicherungen für die Crunchyroll-Zuordnung\n')
   /* Die Sperre gilt dem Messstand, nicht der Ankündigung: Eine spätere Prüfung darf wieder urteilen. */
   pruefe('angekündigte Synchro: Prüfung nach dem Start urteilt wieder', urteil(serie([['Staffel 1', 12, 12]], { geprueftAm: '2026-10-05' }), [staffel2]).get(2) === true)
   pruefe('Katalog vom 09.09. sagt nichts über einen Start am 26.09.', vorDemStart(staffel2, '2026-09-09T17:26:33Z') && !vorDemStart(staffel2, '2026-09-26') && !vorDemStart(staffel2, undefined))
+  /* Issue 7221: ohne Ankündigung zählt das Japan-Jahr — eine Staffel von 2027 steht in einer Messung vom 23.11.2026 nicht. */
+  pruefe('Japan-Jahr nach der Messung: vor dem Start, auch ohne Ankündigung', vorDemStart(titel(900001, 12, 2027), '2026-11-23') && !vorDemStart(titel(900001, 12, 2026), '2026-11-23'))
+  pruefe('startetNachDerMessung: nur das Jahr zählt, ohne Messung nie', startetNachDerMessung(titel(900001, 12, 2027), '2026-11-23') && !startetNachDerMessung(titel(900001, 12, 2027), undefined) && !startetNachDerMessung(titel(900001, 12, 2026), '2026-12-31'))
+  pruefe('Staffel von 2027 bekommt vom ganz deutschen Block der Staffel 1 kein Urteil', urteil(serie([['Season 1', 13, 13]], { geprueftAm: '2026-11-23' }), [titel(900002, 13, 2026), titel(900003, 12, 2027)]).get(900003) === undefined)
 }
 
 /**

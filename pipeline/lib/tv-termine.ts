@@ -440,14 +440,20 @@ function nummeriereGruppe(
   const erste = liste[0]!
   let title = titles.get(erste.titleId)!
   const nummern = wikiListe?.folgen.length ? nummernNachTitel(wikiListe.folgen, !wikiListe.url) : undefined
-  const zugeordnet = liste.map((s) => (s.folge ? nummerFuer(nummern, s.folge) : undefined))
+  const direkt = liste.map((s) => (s.folge ? nummerFuer(nummern, s.folge) : undefined))
+  /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
+  /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
+  const genuegt = (z: (number | undefined)[]): boolean => {
+    const n = z.filter((x) => x !== undefined).length
+    return n > 0 && (n === z.length || (!nurVollstaendig && n * 2 >= z.length))
+  }
+  /* Trifft die führende Liste nicht genug (Eyeshield 21: TMDB 0 von 39), zählen die ADN-Folgentitel, wenn sie genug treffen (33 von 39: Folge 85 statt Position 1). */
+  const ausAdn = genuegt(direkt) ? undefined : liste.map((s) => (s.folge ? adnNummer(wikiListe?.adn, s.folge) : undefined))
+  const zugeordnet = ausAdn && genuegt(ausAdn) ? ausAdn : direkt
   const erstJeKern = erstJeFolgenKern(wikiListe)
   const ersteDeutsch: Record<number, string> = {}
   const vergeben = zugeordnet.filter((x): x is number => x !== undefined)
-  /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
-  const volle = vergeben.length === zugeordnet.length
-  /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
-  let mitWiki = vergeben.length > 0 && (volle || (!nurVollstaendig && vergeben.length * 2 >= zugeordnet.length))
+  let mitWiki = genuegt(zugeordnet)
   let versatz = 0
   if (mitWiki && title.episodes && Math.max(...vergeben) > title.episodes) {
     const platz = spaetereStaffel(title, Math.min(...vergeben), Math.max(...vergeben), titles)

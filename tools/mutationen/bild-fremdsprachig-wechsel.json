@@ -1,6 +1,6 @@
 [
   {
-    "name": "pipeline/lib/bild-sprache.ts:40 && → ||",
+    "name": "pipeline/lib/bild-sprache.ts:41 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -14,7 +14,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:40 === → !==",
+    "name": "pipeline/lib/bild-sprache.ts:41 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -28,7 +28,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:40 Parameter am Aufrufort entfernt t.bannerImage?.includes (1. von 1)",
+    "name": "pipeline/lib/bild-sprache.ts:41 Parameter am Aufrufort entfernt t.bannerImage?.includes (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -42,7 +42,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:41 Parameter am Aufrufort entfernt banner (1. von 1)",
+    "name": "pipeline/lib/bild-sprache.ts:42 Parameter am Aufrufort entfernt banner (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 Aufruf entfernt",
+    "name": "pipeline/lib/bild-sprache.ts:43 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -70,7 +70,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 Parameter am Aufrufort entfernt aus.push (1. von 1)",
+    "name": "pipeline/lib/bild-sprache.ts:43 Parameter am Aufrufort entfernt aus.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -84,7 +84,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 || → &&",
+    "name": "pipeline/lib/bild-sprache.ts:43 || → &&",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -98,7 +98,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 === → !==",
+    "name": "pipeline/lib/bild-sprache.ts:43 === → !==",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 && → ||",
+    "name": "pipeline/lib/bild-sprache.ts:43 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -126,7 +126,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 !== → ===",
+    "name": "pipeline/lib/bild-sprache.ts:43 !== → ===",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",
@@ -140,7 +140,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/bild-sprache.ts:42 Parameter am Aufrufort entfernt serienbildFremd (1. von 1)",
+    "name": "pipeline/lib/bild-sprache.ts:43 Parameter am Aufrufort entfernt serienbildFremd (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/bild-sprache.ts",

@@ -16,3 +16,4 @@ Detail zu `.claude/agents/bauer.md`; Wortlaut aus dem Kern (13.12.2026, Token-Di
 - **Nummer aus Freitext (03.12., PR 5793):** Standardfälle „zwei verschiedene Nummern“ und „bloßes #N“.
 - **Kulissen:** drei Kandidaten, der richtige in der Mitte; Kennung des Prüflings (K38), Testkennungen ab 900000 (K41); das Soll aus der Absicht.
 - Tests gegen `AK_ROOT` bzw. `os.tmpdir()`, `git status --porcelain` vorher gleich nachher; Fixtures nie unter `data/`.
+- **Kulisse (N-578, PR 7237):** Kopierliste `const KOPIEN`/`DATEIEN = [...]`, Muster `const KOPIE_MUSTER = /…/`; kopierlisten-importgraph.test prüft die Importe.

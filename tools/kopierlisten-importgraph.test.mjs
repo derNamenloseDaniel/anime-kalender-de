@@ -91,6 +91,8 @@ function prueffaelleKulissen() {
     writeFileSync(join(ordner, 'tools', 'a.mjs'), "import './b.mjs'\n")
     writeFileSync(join(ordner, 'tools', 'b.mjs'), 'export {}\n')
     writeFileSync(join(ordner, 'tools', 'ohne.test.mjs'), "const x = 'keine Kulisse'\n")
+    writeFileSync(join(ordner, 'tools', 'a.test.mjs'), 'export {}\n') // passt auf das Muster /^(a)/, ist aber ein Test und wird nie kopiert
+    writeFileSync(join(ordner, 'tools', 'marke.test.mjs'), "// KOPIEN steht nur im Kommentar\nconst DATEIEN_ANZAHL = 3\n")
     for (const [text, kopiert, fehlt, was] of faelle) {
       writeFileSync(join(ordner, 'tools', 'k.test.mjs'), text)
       const treffer = kulissenLuecken(ordner).filter((e) => e.test === 'tools/k.test.mjs')
@@ -98,7 +100,7 @@ function prueffaelleKulissen() {
     }
     writeFileSync(join(ordner, 'tools', 'k.test.mjs'), "const KOPIEN = ['a.mjs']\n")
     assert.deepEqual(kulissenLuecken(ordner, { 'tools/k.test.mjs': ['b.mjs'] }).find((e) => e.test === 'tools/k.test.mjs').fehlt, [], 'Ausnahme gilt je Test')
-    assert.equal(kulissenLuecken(ordner).some((e) => e.test === 'tools/ohne.test.mjs'), false, 'Test ohne Kulisse wird übersprungen')
+    assert.deepEqual(kulissenLuecken(ordner).filter((e) => /^tools\/(ohne|marke)\.test\.mjs$/.test(e.test)), [], 'Test ohne Kulisse in Konvention (auch mit Markewort im Text) wird übersprungen')
   } finally {
     rmSync(ordner, { recursive: true, force: true })
   }

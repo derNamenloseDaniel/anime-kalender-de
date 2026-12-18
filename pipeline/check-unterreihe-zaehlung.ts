@@ -164,7 +164,7 @@ function restfaelle(): void {
   pruefe('mit geteilter Staffel (Staffelliste) ist es keine Kollision', doppelteNummern({ 1: pokemon }, geteilt).length === 0)
   const andereNummer = new Map<number, [number, number, number][]>([[17115, [[15, 1, 14]]], [17873, [[15, 15, 34]]]])
   pruefe('geteilt ist nur die Staffel 15, nicht die gemeinsame 16: Kollision bleibt', doppelteNummern({ 1: pokemon }, andereNummer).length === 1)
-  const nurEiner =new Map<number, [number, number, number][]>([[17115, [[16, 1, 14]]]])
+  const nurEiner = new Map<number, [number, number, number][]>([[17115, [[16, 1, 14]]]])
   pruefe('teilt nur einer die Staffel, bleibt die Kollision', doppelteNummern({ 1: pokemon }, nurEiner).length === 1)
 }
 

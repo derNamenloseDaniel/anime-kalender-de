@@ -13,7 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Kopiermuster der Kulisse in fester Form: tools/kopierlisten-importgraph.test.mjs prüft, dass die Importe der kopierten Werkzeuge darin vorkommen.
-const KOPIE_MUSTER = /^(mutation|diff-mutanten|flags-pruefen)/
+const KOPIE_MUSTER = /^(mutation|mutantenname-|ratsche-basis|pr-basis|zug-aktiv|kind-mit-limit|diff-mutanten|flags-pruefen)/
 const hier = dirname(fileURLToPath(import.meta.url))
 const quelle = resolve(process.argv[2] ?? hier)
 

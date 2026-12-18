@@ -445,9 +445,12 @@ function nummeriereGruppe(
   const ersteDeutsch: Record<number, string> = {}
   const vergeben = zugeordnet.filter((x): x is number => x !== undefined)
   /* Teilzuordnung (04.12.2026): Treffer behalten ihre Folge. Ein von Hand gepflegter Termin verlangt weiter jede Sendung (`nurVollstaendig`, `belegeHandTermine`). */
-  const volle = vergeben.length === zugeordnet.length
   /* Mindestens jede zweite Sendung muss treffen: darunter fehlt die Gegenkontrolle der Gesamtzuordnung, und es gingen viele Sichtungen verloren (Super Wings 16 von 85, Dororo 10 von 24; gemessen 04.12.2026). */
-  let mitWiki = vergeben.length > 0 && (volle || (!nurVollstaendig && vergeben.length * 2 >= zugeordnet.length))
+  const genuegt = (z: (number | undefined)[]): boolean => {
+    const n = z.filter((x) => x !== undefined).length
+    return n > 0 && (n === z.length || (!nurVollstaendig && n * 2 >= z.length))
+  }
+  let mitWiki = genuegt(zugeordnet)
   let versatz = 0
   if (mitWiki && title.episodes && Math.max(...vergeben) > title.episodes) {
     const platz = spaetereStaffel(title, Math.min(...vergeben), Math.max(...vergeben), titles)

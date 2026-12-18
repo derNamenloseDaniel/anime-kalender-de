@@ -23,12 +23,16 @@
  * Stubben über GRENZE_GESAMT, wandern gelöschte Dateien (größte zuerst, nur so viele wie nötig) mit vollem Patch in `geloescht.diff` neben
  * pr.diff; in pr.diff bleibt je Datei Kopf plus Hinweiszeile. Der Inhalt geht so nicht verloren, steht nur nicht im Hauptdiff. Dateien mit
  * Steuerzeichen im Pfad und NIE_STUB bleiben in pr.diff. `ok` setzt voraus, dass auch geloescht.diff höchstens GRENZE_GESAMT Byte hat.
+ * Verschobene Doku (18.12.2026, PR 7072: 297 Teile aus docs/wissen/betrieb.md, 711 KB „neu“, alles entfernte Zeilen): Ist der Diff nach den
+ * Schritten oben noch über GRENZE_GESAMT, ersetzt `tools/pr-diff-verschiebung.mjs` Abschnitte reiner Verschiebungen zwischen Doku-Dateien durch
+ * eine Stub-Zeile (Regel, Positivliste und Bedrohungsmodell dort); nicht verschobene Zeilen bleiben sichtbar, Code und Daten nie betroffen.
  * Ist der Rest über GRENZE_GESAMT Byte, fehlt der Diff einer nicht stubbaren Datei oder die Liste ist leer, ist der Zustand `unvollstaendig`.
  */
 import { spawnSync } from 'node:child_process'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stubbeVerschiebung } from './pr-diff-verschiebung.mjs'
 
 export const GRENZE_STUB = 50000
 export const GRENZE_GESAMT = 400000
@@ -199,6 +203,8 @@ export function baueDiff(dateien, quellen, gitDiff = () => null, inhalt = () => 
   const sicher = dateien.map((d) => ({ ...d, filename: maskiere(d.filename), previous_filename: maskiere(d.previous_filename), steuer: steuer(d) }))
   const teile = sicher.map((d) => abschnitt(d, quellen, gitDiff, inhalt))
   stubbeBisPasst(sicher, teile, quellen, inhalt)
+  // Verschobene Doku (18.12.2026): erst wenn auch das Stubben der Daten nicht reicht; ein passender Diff zeigt jede Zeile.
+  const verschiebung = Buffer.byteLength(teile.map((t) => t.text).join('\n') + '\n') > GRENZE_GESAMT ? stubbeVerschiebung(sicher, teile, kopf) : []
   const abschnitte = []
   verschiebeGeloeschte(sicher, teile, abschnitte)
   let geloescht = abschnitte.length > 0 ? abschnitte.join('\n') + '\n' : ''
@@ -215,19 +221,20 @@ export function baueDiff(dateien, quellen, gitDiff = () => null, inhalt = () => 
   }
   const gestubbt = sicher.filter((_, i) => teile[i].gestubbt).map((d) => d.filename)
   const verschoben = teile.flatMap((t) => (t.verschoben ? [t.verschoben] : []))
-  return { diff, zustand, gestubbt, geloescht, verschoben }
+  return { diff, zustand, gestubbt, geloescht, verschoben, verschiebung }
 }
 
 function main() {
   const [eingabe, ausgabe, basis, kopf] = process.argv.slice(2)
   const zeilen = readFileSync(eingabe, 'utf8').split('\n').filter((z) => z.trim() !== '')
   const quellen = ladeQuellen(readFileSync(new URL('./quellen-liste.sh', import.meta.url), 'utf8'))
-  const { diff, zustand, gestubbt, geloescht, verschoben } = baueDiff(zeilen.map((z) => JSON.parse(z)), quellen, gitDiffRunner(basis, kopf), gitInhaltRunner(kopf))
+  const { diff, zustand, gestubbt, geloescht, verschoben, verschiebung } = baueDiff(zeilen.map((z) => JSON.parse(z)), quellen, gitDiffRunner(basis, kopf), gitInhaltRunner(kopf))
   writeFileSync(ausgabe, diff)
   const geloeschtPfad = join(dirname(ausgabe), 'geloescht.diff')
   if (geloescht) writeFileSync(geloeschtPfad, geloescht)
   else rmSync(geloeschtPfad, { force: true })
   for (const pfad of gestubbt) console.error(`gestubbt: ${pfad}`)
+  if (verschiebung.length) console.error(`verschobene Doku gestubbt: ${verschiebung.length} Dateien`)
   for (const pfad of verschoben) console.error(`nach geloescht.diff verschoben: ${pfad}`)
   console.log(zustand)
 }

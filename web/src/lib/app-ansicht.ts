@@ -46,11 +46,11 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
   useEffect(() => {
     if (!data || allTitles || route.view !== 'datenbank') return
     /* Die Cartoons kommen mit der Kachel-Datei und stehen im selben Zug in der Liste: kämen sie erst nach der ersten Liste, mischten sie sich in die Reihenfolge und
-       verschöben die sichtbaren Karten ein zweites Mal (PR 7166: CLS der Seite „Titel“ 0,111 statt 0,056). Mit offenem Panel (`kopfZuerst`) bleiben sie draußen:
-       sie warten auf das Kopfbild und kommen über `brauchtCartoons`. */
+       verschöben die sichtbaren Karten ein zweites Mal (PR 7166: CLS der Seite „Titel“ 0,111 statt 0,056). Mit offenem Panel (`kopfZuerst`) gibt es keinen Kachel-Start:
+       die Kachel-Datei stritte mit dem Kopfbild um die Leitung; `titles.json`, Synonyme und Cartoons warten wie vorher auf das Kopfbild (`brauchtCartoons`). */
     let cartoonsZumStart: Title[] | undefined
     return starteDatenbankLaden({
-      start: () => Promise.all([loadDatenbankStart(data), kopfZuerst ? Promise.resolve(undefined) : ladeDatenbankCartoons(data, false)]).then(([kacheln, c]) => { cartoonsZumStart = c; return kacheln }),
+      start: kopfZuerst ? undefined : () => Promise.all([loadDatenbankStart(data), ladeDatenbankCartoons(data, false)]).then(([kacheln, c]) => { cartoonsZumStart = c; return kacheln }),
       /* Die Synonyme kommen mit — erst danach gilt die volle Liste, damit die Suche sie kennt. */
       voll: () => ladeDatenbankTitel(data, kopfZuerst).catch(() => data.titles),
       planen: (los) => planeNachladen(los, 'main img'),

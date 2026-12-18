@@ -137,6 +137,25 @@ console.log('\nAblauf: erst die Kacheln, dann die vollen Titel')
   pruefe('ohne Kachel-Datei: sofort die volle Datei, ohne Plan und ohne Kacheln', ereignis.join() === 'frei,voll,zeigeVoll 48', ereignis)
 }
 {
+  /* Offenes Panel: kein Kachel-Start, die volle Datei wartet selbst auf das Kopfbild (check-kopf-bild-lcp.ts). */
+  const ereignis: string[] = []
+  starteDatenbankLaden({
+    voll: async () => {
+      ereignis.push('voll')
+      return TITEL
+    },
+    planen: () => {
+      ereignis.push('geplant')
+      return () => {}
+    },
+    zeigeStart: () => void ereignis.push('start'),
+    zeigeVoll: (t) => void ereignis.push(`zeigeVoll ${t.length}`),
+    nachladenFrei: () => void ereignis.push('frei'),
+  })
+  await new Promise((f) => setTimeout(f, 5))
+  pruefe('ohne `start` (Panel offen): sofort die volle Datei, ohne Plan und ohne Kacheln', ereignis.join() === 'frei,voll,zeigeVoll 48', ereignis)
+}
+{
   const ereignis: string[] = []
   let abgebaut = 0
   const abbruch = starteDatenbankLaden({
@@ -278,7 +297,7 @@ console.log('\nVerdrahtung: app-ansicht.ts')
 {
   const quelltext = readFileSync(new URL('../web/src/lib/app-ansicht.ts', import.meta.url), 'utf8')
   pruefe('die Liste steht mit den Kacheln (geladen und Quelle fallen auf startTitel zurück)', quelltext.includes('geladen: !!(allTitles ?? startTitel)') && quelltext.includes('allTitles ?? startTitel, ohneSynchro'))
-  pruefe('der Ablauf startet aus loadDatenbankStart und plant das Nachladen nach den Bildern der Karten', quelltext.includes('start: () => Promise.all([loadDatenbankStart(data), kopfZuerst ? Promise.resolve(undefined) : ladeDatenbankCartoons(data, false)])') && quelltext.includes("planen: (los) => planeNachladen(los, 'main img')"))
+  pruefe('der Ablauf startet aus loadDatenbankStart und plant das Nachladen nach den Bildern der Karten', quelltext.includes('start: kopfZuerst ? undefined : () => Promise.all([loadDatenbankStart(data), ladeDatenbankCartoons(data, false)])') && quelltext.includes("planen: (los) => planeNachladen(los, 'main img')"))
   pruefe('die Cartoons stehen im selben Zug wie die Kacheln in der Liste (ein Sprung der Karten, nicht zwei; CLS der Seite „Titel“, PR 7166)', quelltext.includes('setCartoons(cartoonsZumStart)') && quelltext.indexOf('setCartoons(cartoonsZumStart)') < quelltext.indexOf('setStartTitel(kacheln)'))
   pruefe('die vollen Titel kommen mit den Synonymen und ersetzen die Kacheln', readFileSync(new URL('../web/src/lib/datenbank-nach-kopf.ts', import.meta.url), 'utf8').includes('Promise.all([loadAllTitles(data), loadSynonyme()])') && quelltext.includes('voll: () => ladeDatenbankTitel(data, kopfZuerst)') && quelltext.includes('zeigeVoll: setAllTitles'))
   pruefe('Cartoons der Datenbank warten auf das freie Nachladen (der Direktaufruf eines Cartoons nicht)', quelltext.includes("(route.view === 'datenbank' && nachladenFrei) || (route.title !== undefined"))

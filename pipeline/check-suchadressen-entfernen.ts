@@ -64,7 +64,7 @@ pruefe('watchLinks: Suche eines Händlers und Stream-Suche fallen, Disc-Ausnahme
 const liste = suchOffen.map((o) => `${o.id}|${o.plattform}`).join()
 pruefe('Liste: neue Suchen ohne Seite, Händler mit Namen; nicht 3 (Seite daneben), nicht 5 (repariert), nicht 7 (beantwortet); 9 zweimal (eine Suche ist keine Seite)', liste === '1|youtube,2|joyn,4|primevideo,9|primevideo,9|primevideo,8|Videobuster,8|Amazon Video', liste)
 pruefe('Log nennt Stream-Suchen (7: 1, 2, 3, 4, 7, 9 zweimal), Reparatur (1) und Kauf-/Leihwege (2)',
-  zeilen.some((z) => z.includes('7 Suchadressen entfernt')) && zeilen.some((z) => z.includes('1 Suchadressen über den deutschen Katalog')) && zeilen.some((z) => z.includes('2 Kauf-/Leihwege mit Suchadresse entfernt')),
+  zeilen.some((z) => z.includes('7 Suchadressen entfernt')) && zeilen.some((z) => z.includes('1 Suchadressen über den deutschen Katalog')) && zeilen.some((z) => z.includes('2 Kauf-/Leihwege mit Suchadresse entfernt (auf der Liste')),
   zeilen)
 
 if (fehler) {

@@ -71,7 +71,7 @@ export function entferneSuchadressen({ titles, crAdresseZu, beantworteteSuchen, 
   }
   if (ausSuche) log(`${ausSuche} Suchadressen über den deutschen Katalog auf ihre Serienadresse gesetzt`)
   if (suchAdressen) log(`${suchAdressen} Suchadressen entfernt — eine Suche ist kein Weg zu einem Titel`)
-  if (linkSuchen) log(`${linkSuchen} Kauf-/Leihwege mit Suchadresse entfernt (Liste 18-suchadressen.md)`)
+  if (linkSuchen) log(`${linkSuchen} Kauf-/Leihwege mit Suchadresse entfernt (auf der Liste der offenen Suchen)`)
 }
 
 export function entferneStummeYoutubeWege({ titles, handAdressen, kanalZu, deutscheKanaele }: {

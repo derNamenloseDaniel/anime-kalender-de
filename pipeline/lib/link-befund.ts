@@ -85,7 +85,8 @@ export function unklarGrenze(heuteIso: string): string {
  */
 export function istFaellig(alt: LinkBefund | undefined, grenze: string, unklarAb = '9999-12-31'): boolean {
   if (!alt) return true
-  if (alt.status === 'unklar') return (alt.geprueftAm ?? '') < unklarAb
+  /* Ein vermerktes erstes Netflix-404 (`erstes404`) wartet auf die Zweitprüfung nach 2 Tagen und bleibt sofort fällig. */
+  if (alt.status === 'unklar') return alt.erstes404 !== undefined || (alt.geprueftAm ?? '') < unklarAb
   if (typeof alt.status === 'number' && alt.status >= 500) return true
   return (alt.geprueftAm ?? 'z') < grenze
 }

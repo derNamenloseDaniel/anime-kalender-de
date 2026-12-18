@@ -343,7 +343,7 @@ function waehleFaellige(titles: Title[], bestand: Bestand, adressen: Set<string>
     Adressen sonst nie erreichen — der wöchentliche Lauf prüft 400 von mehreren
     Tausend, und die neuen stehen hinten.
   */
-  const arbeit = waehleArbeit(offen, (u) => bestand[u]?.geprueftAm, vorrang, LIMIT, istAmazonAdresse, drosselNachVorlauf(readSourceHealth()['link-check']?.gesperrt), (u) => bestand[u]?.status === 'unklar')
+  const arbeit = waehleArbeit(offen, (u) => bestand[u]?.geprueftAm, vorrang, LIMIT, istAmazonAdresse, drosselNachVorlauf(readSourceHealth()['link-check']?.gesperrt), (u) => istAmazonAdresse(u) && bestand[u]?.status === 'unklar')
   log(`Verweise: ${adressen.size} bekannt, ${offen.length} fällig, ${arbeit.length} in diesem Lauf.`)
   return { offen, arbeit }
 }

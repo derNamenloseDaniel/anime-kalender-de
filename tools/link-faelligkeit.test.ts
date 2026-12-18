@@ -34,6 +34,7 @@ assert.equal(istFaellig({ status: 'unklar', geprueftAm: '2026-12-11' }, GRENZE, 
 assert.equal(istFaellig({ status: 'unklar', geprueftAm: '2026-12-12' }, GRENZE, AB), false, 'unklar 6 Tage alt: noch nicht fällig')
 assert.equal(istFaellig({ status: 'unklar', geprueftAm: HEUTE }, GRENZE, AB), false, 'unklar frisch: nicht fällig')
 assert.equal(istFaellig({ status: 'unklar' }, GRENZE, AB), true, 'unklar ohne Datum: fällig')
+assert.equal(istFaellig({ status: 'unklar', geprueftAm: HEUTE, erstes404: HEUTE }, GRENZE, AB), true, 'Netflix-Erst-404 (unklar mit erstes404), frisch: bleibt sofort fällig für die Zweitprüfung')
 assert.equal(istFaellig({ status: 200, geprueftAm: '2026-12-11' }, '2026-11-18', AB), false, '200 hängt weiter an der 30-Tage-Grenze')
 
 /* --- Deckel: höchstens UNKLAR_JE_LAUF unklar-Adressen kommen vor den Altbefunden dran --- */
@@ -92,6 +93,8 @@ assert.equal(geprueft(404, '2000-01-01'), 1, 'Lauf: alter 404 ist nach 30 Tagen 
   const stand: Record<string, { status: number | string; geprueftAm: string }> = {}
   for (let i = 0; i < 30; i++) stand[nf(i)] = { status: 200, geprueftAm: '2000-01-01' }
   for (let i = 0; i < 5; i++) stand[am(i)] = { status: 'unklar', geprueftAm: '2001-01-01' }
+  /* Netflix-unklar (älter als die Amazon-Adressen) darf der Amazon-Quote keine Plätze nehmen. */
+  for (let i = 100; i < 105; i++) stand[nf(i)] = { status: 'unklar', geprueftAm: '2000-06-01' }
   writeFileSync(join(tmp, 'public', 'data', 'titles.json'), JSON.stringify([]))
   writeFileSync(join(tmp, 'data', 'link-check.json'), JSON.stringify(stand))
   const stub = join(tmp, 'fetch-stub.mjs')

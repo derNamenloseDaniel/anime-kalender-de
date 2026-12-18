@@ -37,7 +37,7 @@ import { komplettstartZahl } from './komplettstart-zahl.ts'
 import { spracheDerMeldung, type Sprachbefund } from './sprachbefund.ts'
 import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
-import { praefixTitel } from './meldung-praefix.ts'
+import { istPreisaktion, praefixTitel } from './meldung-praefix.ts'
 import { namensgleichLoesen, REIHEN_HINWEIS, type NamensBefund } from './titel-namensgleich.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenbereich } from './folgenbereich-meldung.ts'
@@ -533,9 +533,8 @@ export function releasesAus(
     if (!tag) continue
 
     /**
-     * Für einen **Termin** reicht ein Präfix-Treffer nicht. „Re:ZERO" in einer
-     * Überschrift sagt nicht, welche der vier Staffeln gemeint ist; als Meldung
-     * ist das in Ordnung, als Kalendereintrag wäre es eine Falschangabe.
+     * Für einen **Termin** reicht ein Präfix-Treffer nicht. „Re:ZERO" in einer Überschrift sagt nicht, welche der vier
+     * Staffeln gemeint ist; als Meldung in Ordnung, als Kalendereintrag eine Falschangabe.
      */
     const gemeint = basisDerMeldung(v, titel, cartoons, tag, synonyme)
     if (!gemeint || 'mehrdeutig' in gemeint) {
@@ -543,6 +542,7 @@ export function releasesAus(
       continue
     }
     const basis = gemeint.titel
+    if (istPreisaktion(v.articleTitle)) continue
 
     const teilText = istSammelMeldung(v) ? ohneSammelName(v.articleTitle) : v.articleTitle
     const treffer = reihenTeil(basis, kandidaten, teilText) ?? vermerkeTeilHinweis(teilText, verworfen)
@@ -676,13 +676,14 @@ function wochenstartOhneAngabe(v: Partial<Pick<Vorschlag, 'articleTitle' | 'date
  * sagen, woher der alte Stand kam — und genau diese Frage stellt sich, sobald
  * zwei Quellen sich widersprechen.
  */
-export function quellenZusammenfuehren(alt: Quelle[], neu: Quelle[]): Quelle[] {
+export function quellenZusammenfuehren(alt: Quelle[], neu: Quelle[], aussageFolgt = false): Quelle[] {
   const nachUrl = new Map<string, Quelle>()
   for (const q of alt) nachUrl.set(q.url, q)
   for (const q of neu) {
     const bisher = nachUrl.get(q.url)
     // Anhängend (01.10.2026): Der erste Beleg bleibt, wird nicht überschrieben.
-    nachUrl.set(q.url, bisher ? { ...q, gesehenAm: bisher.gesehenAm, sagt: bisher.sagt ?? q.sagt } : q)
+    // `aussageFolgt` (Disc, 18.12.2026): Dieselbe Seite nennt nach einer Verschiebung heute einen anderen Tag; ihre frische Aussage ersetzt die erste.
+    nachUrl.set(q.url, bisher ? { ...q, gesehenAm: bisher.gesehenAm, sagt: aussageFolgt ? (q.sagt ?? bisher.sagt) : (bisher.sagt ?? q.sagt) } : q)
   }
   // Aktuelle zuerst, dann nach Sichtung absteigend.
   return [...nachUrl.values()].sort(

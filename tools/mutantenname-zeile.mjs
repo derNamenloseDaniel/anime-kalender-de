@@ -9,13 +9,14 @@
  * erster Elternteil des Merge-Commits, sonst origin/zug bei aktivem Sammelzug, sonst origin/main; `basisRefImOrdner`, tools/ratsche-basis.mjs).
  * Aufruf: node tools/mutantenname-zeile.mjs [--liste] [--festschreiben] [<basis-ref>]; --liste nennt jeden Fund, --festschreiben senkt die Grenze auf den gesunkenen Stand (erhöht nie; nur der Bestandsbau, nie ein PR).
  * Verwaist (N-554, 18.12.2026): Führt die Grenzdatei eine Liste ohne Treffer (oder ohne Liste im Ordner), meldet das Werkzeug selbst rot (Exit 1, Listenname, Hinweis `--festschreiben`) – dieselbe Regel wie der Bestandstest. Die Zahlzeile im grünen Fall ist nur Info („Bestand (nur Info): …“), kein Fund.
- * Beheben: die Zahl im Namen auf die `zeile` des Ankers setzen. Test: tools/mutantenname-zeile.test.mjs.
+ * Beheben: `--korrigieren [<liste>…]` setzt die Zahl im Namen auf die Ankerzeile (N-563; Namen, die anderswo im Repo stehen, bleiben und werden gemeldet; Grenzdatei unberührt, tools/mutantenname-korrigieren.mjs), sonst von Hand. Test: tools/mutantenname-zeile.test.mjs.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { angehobeneListen, basisImOrdner, basisRefImOrdner } from './ratsche-basis.mjs'
 import { normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
+import { korrigiereListen, listenPfade } from './mutantenname-korrigieren.mjs'
 
 export const GRENZE_PFAD = 'tools/mutantenname-zeile-grenze.json'
 const MUSTER = /([\w./-]+\.[A-Za-z0-9]+):(\d+)(?:[-–](\d+))?/g
@@ -72,8 +73,23 @@ export function namenBestand(wurzel, env = process.env, optionen = {}) {
   return { eigen, ist, funde, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: [...namenRatscheRot(ist, eigen, basis), ...verwaisteGrenzen(ist, eigen).map(verwaisteMeldung)] }
 }
 
+/** `--korrigieren [<liste>…]`: Zahl im Namen auf die Ankerzeile (tools/mutantenname-korrigieren.mjs); je Liste eine Zeile, Name mit Fundorten bei Übersprungenen; Exit 1 nur bei unbekannter Liste. */
+function korrigiere(listen, wurzel) {
+  const { pfade, unbekannt } = listenPfade(wurzel, listen)
+  for (const u of unbekannt) console.error(`✗ ${u}: keine Liste in tools/mutationen`)
+  const ergebnis = korrigiereListen(wurzel, pfade)
+  for (const r of ergebnis) {
+    console.log(`${r.liste}: ${r.geaendert} geändert, ${r.uebersprungen.length} übersprungen`)
+    for (const u of r.uebersprungen) console.log(`  übersprungen „${u.name}“ (neu wäre „${u.neu}“), der Name steht auch in: ${u.orte.join(', ')}`)
+  }
+  const summe = ergebnis.reduce((x, r) => x + r.geaendert, 0)
+  console.log(`Korrigiert: ${summe} Namen in ${ergebnis.filter((r) => r.geaendert > 0).length} Listen, übersprungen ${ergebnis.reduce((x, r) => x + r.uebersprungen.length, 0)}. Die Grenzdatei bleibt unberührt: \`--festschreiben\` senkt sie (nur der Bestandsbau, nie ein PR).`)
+  return unbekannt.length === 0 ? 0 : 1
+}
+
 /** Werkzeug-Lauf gegen eine Wurzel (Standard: dieses Repo); liefert den Exit-Code. */
 export function main(argv, wurzel = fileURLToPath(new URL('../', import.meta.url))) {
+  if (argv.includes('--korrigieren')) return korrigiere(argv.filter((a) => !a.startsWith('--')), wurzel)
   const b = namenBestand(wurzel, process.env, { argument: argv.find((a) => !a.startsWith('--')) })
   const summe = Object.values(b.ist).reduce((x, y) => x + y, 0)
   if (argv.includes('--liste')) for (const [liste, fs] of Object.entries(b.funde)) for (const f of fs) console.log(`${liste}: „${f.name}“: Name nennt ${f.datei}:${f.imName}, Anker steht auf ${f.zeilen.join('/')}`)

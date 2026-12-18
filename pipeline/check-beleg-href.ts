@@ -31,7 +31,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
   'web/src/components/empfehlung/Leinwand.tsx': { 'belegLink(s)': 'Anbieterseite des Wegs (Seite, sonst Adresse), nie eine API-Adresse' },
   'web/src/components/detail/kino.tsx': { suche: 'Kino-Suchseite, selbst gebaut', kinoheld: 'Kinoheld-Seite, selbst gebaut' },
   'web/src/components/detail/merken.tsx': { 'googleCalendarUrl(ev, {}, wochenserie(kuenftige))': 'selbst gebaute Kalenderadresse' },
-  'web/src/components/detail/pille.tsx': { 'primeUebersicht(url) || undefined': 'Anbieter-Adresse (platformUrl/Weg), keine Beleg-Quelle' },
+  'web/src/components/detail/pille.tsx': { href: 'primeUebersicht(ziel?.url ?? url): Titelseite des Anbieters (pillenZiel, nie eine Suchadresse) bzw. bei TV/Kino die Quelle (istLink)' },
   'web/src/components/detail/hilfen.tsx': { url: 'blob:-Adresse der ICS-Datei aus URL.createObjectURL (downloadIcs), keine Adresse aus den Daten' },
   'web/src/components/detail/live-link.tsx': {
     url: 'Parameter von LiveLink; einziger Aufrufer übergibt liveAdresse().url (feste Tabelle in lib/live-adresse.ts)',

@@ -12,14 +12,25 @@ assert.equal(zustandAus(500, null), null, 'Serverfehler ist unlesbar, nicht „k
 assert.equal(zustandAus(200, {}), null, '200 ohne Commit ist unlesbar')
 assert.equal(zustandAus(500, HALT), null, 'nur 200 zählt als Halt, auch wenn der Körper einen Commit trägt')
 const z = zustandAus(200, HALT)
-assert.deepEqual(z, { halt: true, sha: 'a757cd626', zeit: '2026-12-10T12:02:05Z', grund: 'Zug-Halt: fremder Commit 0c6397ccb im Zug: PR #6443: Kette offen' })
+assert.deepEqual(z, { halt: true, sha: 'a757cd626', zeit: '2026-12-10T12:02:05Z', grund: 'Zug-Halt: fremder Commit 0c6397ccb im Zug: PR #6443: Kette offen', ohneSpitze: true })
 assert.ok(text(z).startsWith('[ALARM Zug steht seit 2026-12-10T12:02:05Z (origin/zug-halt a757cd626): Zug-Halt: fremder Commit'), text(z))
 // N-450 (17.12.2026, E152): der Halt wird selbst gelöst, nie auf Daniels „E<n> ja“ gewartet; zwei Halt-Fälle
-for (const h of [HALT, { commit: { sha: 'b1c2d3e4f5a6', commit: { committer: { date: '2026-12-17T01:00:00Z' }, message: 'Zug-Halt: Fahrt rot' } } }]) {
+const MIT_SPITZE = { commit: { sha: 'b1c2d3e4f5a6', commit: { committer: { date: '2026-12-17T01:00:00Z' }, message: `Zug-Halt: Fahrt rot\n\nZug-Spitze: ${'c'.repeat(40)}` } } }
+for (const h of [HALT, MIT_SPITZE]) {
   const t = text(zustandAus(200, h))
   assert.ok(!/E<n> ja|Freigabe nur mit/.test(t), `keine Wartepflicht auf Daniel: ${t}`)
   assert.match(t, /selbst lösen, ohne Frage an Daniel \(E152, Daniel 17\.12\.\)/, t)
   assert.match(t, /zug-fahrt\.yml -f modus=start/, 'nennt den Neustart')
+}
+// Selbstheilung (18.12.2026, Prüfer A1 PR 7246): mit Marke Zug-Spitze löst grüne Probe den Halt, ohne Marke (alter Halt) nur von Hand
+{
+  assert.equal(zustandAus(200, MIT_SPITZE).ohneSpitze, false)
+  const mit = text(zustandAus(200, MIT_SPITZE))
+  assert.match(mit, /der Halt löst sich bei grüner Probe selbst/, mit)
+  assert.match(mit, /von Hand löschen nur, wenn die Probe trotz Fix rot bleibt/, mit)
+  const ohne = text(zustandAus(200, HALT))
+  assert.match(ohne, /dieser Halt trägt keine Zug-Spitze \(vor der Selbstheilung gesetzt\) und löst sich nicht selbst: nach grünem Fix zug-halt von Hand löschen/, ohne)
+  assert.ok(!/löst sich bei grüner Probe selbst/.test(ohne), ohne)
 }
 assert.equal(text({ halt: false }), '', 'fährt der Zug, bleibt es still')
 assert.equal(text(null), '', 'ohne Stand still')

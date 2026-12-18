@@ -13,6 +13,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import vm from 'node:vm'
 import { rechnePruefstand, type Anbieter, type Zeile } from './worker-pruefstand-attrappe.ts'
+import { fileURLToPath } from 'node:url'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -20,7 +21,7 @@ const pruefe = (bedingung: boolean, text: string) => {
   if (!bedingung) fehler++
 }
 
-const ordner = process.argv[2] ?? new URL('../extension', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+const ordner = process.argv[2] ?? fileURLToPath(new URL('../extension', import.meta.url))
 const lies = (datei: string) => readFileSync(join(ordner, datei), 'utf8')
 const FEST = Date.parse('2026-10-29T12:00:00Z')
 const ERZEUGT = '2026-10-29T06:00:00.000Z'

@@ -8,41 +8,38 @@ aus `data/` (`link-check.json`, `anisearch-dubs.json`, `anisearch-dub-ids.json`,
 bis 06.12.2026 lag beides direkt in `daniel-zum-abarbeiten/`).
 Sortierung: **Hebel = Nutzerwirkung (1–3) × Sicherheit (1 − Fehlalarmquote der Handstichprobe)**, dann
 Trefferzahl. Nur lesen, Exit 0, nicht in den Bau eingehängt. Module: `tools/daten-detektiv/`
-(`laden.ts`, `regeln-termine.ts`, `regeln-titel.ts`, `regeln-quellen.ts`, `einstufung.ts`, `bericht.ts`; Stand 10.12.2026 zusätzlich `regel.ts`, `wache.ts`, `wache-lauf.ts`, Beleg `ls tools/daten-detektiv/`).
+(`ls tools/daten-detektiv/`). **Datenstand (N-576):** `datenstand.ts` meldet „ÄLTER“, wenn `generatedAt` vor dem jüngsten Handdaten-Commit ist (`data/*.yaml`, `data/curated`); Zeile im Vollauf, Feld bei `--wache`.
 
 **Abgrenzung.** Die Wache (`delta-pruefen.mjs`) sieht Verluste zwischen zwei Ständen, die Invarianten
 (`pipeline/lib/invarianten.ts`, PR 479) brechen den Bau bei innerem Widerspruch ab, `tools/daten-befund.mjs`
 ist die alte Gegenprobe ohne Zweitquellen. Der Detektiv findet, was nur im Vergleich mit einer zweiten
 Quelle oder über einen Zeitraum auffällt, und sagt je Regel, ob sie hart, weich oder gar nicht laufen soll.
 
-## Zahlen vom 08.10.2026 (Datensatz-Stand 14:13 UTC, `--heute 2026-10-08`)
+## Regel-Tabelle (Stichprobe 08.10.2026)
 
-| Regel | Treffer / geprüft | Stichprobe von Hand | Hebel | Empfehlung |
+Zahlen: **Stand 18.12.2026**, Bau b51c8b393 (`npx tsx tools/daten-detektiv.ts --heute 2026-12-18`); Stichprobe 08.10.; DD-07 nicht neu gemessen.
+
+| Regel | Treffer / geprüft (18.12.) | Stichprobe von Hand | Hebel | Empfehlung |
 |---|---|---|---|---|
-| DD-24 Im Bestand ohne jeden Beleg (B-01) | 16 / 2.925 | 16/16 per Definition echt; Specials/OVAs älterer Serien | 3,0 | weich (Wache) |
-| DD-06 Hinter dem Toggle, aber Quelle führt Synchro | 6 / 20.656 | 6/6: Handbeleg `dub: true` Prime (Our Last Crusade S2), aniSearch „d" (Scott Pilgrim hebt ab, Rick and Morty: The Anime, BeyWheelz, Titipo 2), JustWatch de-Ton (FMA 4-koma) | 3,0 | **hart** (Verlust der Kernaussage) |
-| DD-01 Datum steigt nicht mit der Folge (B-05) | 1 / 642 | 1/1 Lycoris Recoil Folge 6 = 06.08.2022; TV-Sichtungen ausgenommen (Wiederholungen) | 3,0 | **hart** |
-| DD-23 Widerlegt, aber Termine | 0 / 764 | — | 3,0 | hart |
-| DD-02 Release-Folgen > Titel-Folgen | 7 / 564 | 6/7: 86 bei ADN 23 Folgen auf dem 11-Folgen-Titel, Wolf’s Rain 30/26, Clannad 25/23, Sankarea 13/12, Air Gear in `herkunft` erklärt | 2,6 | weich (hart ab Faktor 2; Bestand: `check-release-folgen-bestand.ts`) |
-| DD-13 Film mit mehreren Folgen | 3 / 764 | 2/3: The Last und Boruto bei ProSieben MAXX „2 Folgen" = 2 Sendungen; Steel Ball Run ONA bekannte Ausnahme | 2,0 | **hart** (Film ⇒ `episodeCount ≤ 1`, außer `firstEpisodeNumber`/`herkunft`) |
-| DD-16 Disc ohne Produktseite (B-09) | 157 / 160 | 138 Amazon-Suchen, 19 ohne Kaufweg | 2,0 | weich |
-| DD-17 News-Meldung auf verschwundenem Release | 8 / 480 | 8/8: `adn-1423-s1-…` → `auto-116589-adn`, vier Disc-Slugs abgeschnitten (`…-2026-10-1`, `…vorbestimm`) | 2,0 | weich |
-| DD-11 „Premiere" Jahre nach der aniSearch-Erstausgabe | 13 / 45 | 13/13: Disney+-Katalogaufnahmen aus `batch-2026.yaml` ohne `dateMeaning` (Yu-Gi-Oh! S4 — S2 und S3 tragen es schon —, Naruto S4, Naruto Shippuden S1, Black Clover S1 …), deutsche Fassung laut aniSearch seit 2003–2023 | 2,0 | weich; Bestand hart: `check-premiere-erstausgabe-bestand.ts` |
-| DD-19 Termin ohne Weg zum Anbieter | 3 / 548 | 3/3: 86 bei ADN, Kamisama Kiss und Kotesashi-kun bei Prime — Termin, aber weder Stream noch `platformUrl` | 2,0 | weich |
-| DD-07 Doppelte Werke | 1 / 23.581 | 1/1: Gantz 384 und Gantz 395 (2nd Stage) tragen beide aniSearch 585 — seit 10.12.2026 kein Treffer mehr: zwei Staffeln derselben Reihe (AniList SEQUEL, gleiche `franchiseId`) sind kein Doppel, aniSearch teilt nur die Kennung | 2,0 | weich (Wochenwache seit 10.12.2026) |
-| DD-08 Ohne Weg, JustWatch kennt de-Ton | 4 / 387 | nicht gegengeprüft (JustWatch steht unter Anbieter-API) | 1,5 | weich |
-| DD-10 „Läuft" ohne Lebenszeichen > 60 Tage | 0 / 37 | — | 1,5 | weich |
-| DD-03 Weg 404 laut Link-Prüfung | 0 / 1.284 | 870 Wege (CR 672, ADN 139, YouTube 55) kennt `link-check.json` nicht; CR/ADN laufen über ihre Kataloge | 1,5 | weich — **17.11.2026:** zählt nur Nicht-Netflix-404 und vom Gate gewertete Netflix-404 (`ladeGewerteteBefunde`, wie Bau und Wächter); Rauschen steht im Regelnamen („n Netflix-404 als Rauschen nicht gezählt“). Wache 16.11. meldete 58 von 79 Funden falsch (Netflix-CI-404); am Bestand 49 → 0 |
-| DD-12 Weg „deutsch", Zweitquelle „kein Deutsch" | 0 / 270 | 16 MotN-Widersprüche durch gemessene Urteile entschieden (Prüfhierarchie karte.md §10) | 1,5 | weich |
-| DD-04, DD-14, DD-15, DD-20, DD-21, DD-05, DD-25 | 1 / 0 / 0 / 0 / 0 / 0 / 0 | DD-04 Thunder 3 (Beobachtung ab Folge 6, Termine tragen „≈"); DD-05: keine der 148 Cover-Lücken hat eine Zweitquelle; DD-25: keine der 158 Handlungs-Lücken | ≤ 1,0 | DD-14/15/21 hart (billig, nie falsch), DD-20 weich, Rest nein |
-| DD-22 Folgenzahl AniList ≠ aniSearch-Liste | 29 / 1.979 | 5 geprüft, 0 Fehler bei uns (Wolf’s Rain 30 = 26 + OVA, Hamtaro 296 = Gesamtserie) | 0,6 | nein |
-| DD-09 Wochentakt-Abweichung | 49 / 151 | Bündel/Pausen sind Normalfall | 0,5 | nein (Kennzahl) |
-| DD-18 Weg-Felder | 29 / 2.154 | 3 Bereiche über der Folgenzahl echt (B-12), 26 `sharedWith` zählen Titel außerhalb des Bestands | 0,3 | nein |
-
-**Top-Funde nach Hebel:** (1) sechs Titel mit belegter Synchro hinter dem Toggle (DD-06) — darunter ein
-Handbeleg Daniels, die höchste Beweisstufe; (2) 86 bei ADN mit 23 Folgen auf dem 11-Folgen-Titel (DD-02/DD-19,
-Plattform-Kennung = Franchise); (3) zwei Kinofilme als Zweiteiler aus zwei TV-Sendungen (DD-13); (4) 13
-Disney+-Katalogaufnahmen als „Premiere" (DD-11); (5) acht News-Meldungen ohne gültigen Release-Slug (DD-17).
+| DD-24 Im Bestand ohne jeden Beleg (B-01) | 19 / 2.941 | 08.10.: 16 / 2.925, 16/16 per Definition echt; Specials/OVAs älterer Serien | 3,0 | weich (Wache) |
+| DD-06 Hinter dem Toggle, aber Quelle führt Synchro | 0 / 17.812 | 6/6: Handbeleg `dub: true` Prime (Our Last Crusade S2), aniSearch „d" (Scott Pilgrim hebt ab, Rick and Morty: The Anime, BeyWheelz, Titipo 2), JustWatch de-Ton (FMA 4-koma) | 3,0 | **hart** (Verlust der Kernaussage) |
+| DD-01 Datum steigt nicht mit der Folge (B-05) | 0 / 1.024 | 1/1 Lycoris Recoil Folge 6 = 06.08.2022; TV-Sichtungen ausgenommen (Wiederholungen) | 3,0 | **hart** |
+| DD-23 Widerlegt, aber Termine | 0 / 1.027 | 08.10.: 0 / 764 | 3,0 | hart |
+| DD-02 Release-Folgen > Titel-Folgen | 11 / 641 | 08.10.: 7 / 564, 6/7: 86 bei ADN 23 Folgen auf dem 11-Folgen-Titel, Wolf’s Rain 30/26, Clannad 25/23, Sankarea 13/12, Air Gear in `herkunft` erklärt | 2,6 | weich (hart ab Faktor 2; Bestand: `check-release-folgen-bestand.ts`) |
+| DD-13 Film mit mehreren Folgen | 0 / 1.027 | 08.10.: 3 / 764, 2/3: The Last und Boruto bei ProSieben MAXX „2 Folgen" = 2 Sendungen; Steel Ball Run ONA bekannte Ausnahme | 2,0 | **hart** (Film ⇒ `episodeCount ≤ 1`, außer `firstEpisodeNumber`/`herkunft`) |
+| DD-16 Disc ohne Produktseite (B-09) | 63 / 271 | 08.10.: 157 / 160, 138 Amazon-Suchen, 19 ohne Kaufweg; 18.12.: 48 bekannt, 15 neu (`--wache`) | 2,0 | weich |
+| DD-17 News-Meldung auf verschwundenem Release | 0 / 496 | 8/8: `adn-1423-s1-…` → `auto-116589-adn`, vier Disc-Slugs abgeschnitten (`…-2026-10-1`, `…vorbestimm`) | 2,0 | weich |
+| DD-11 „Premiere" Jahre nach der aniSearch-Erstausgabe | 0 / 30 | 13/13: Disney+-Katalogaufnahmen aus `batch-2026.yaml` ohne `dateMeaning` (Yu-Gi-Oh! S4 — S2 und S3 tragen es schon —, Naruto S4, Naruto Shippuden S1, Black Clover S1 …), deutsche Fassung laut aniSearch seit 2003–2023 | 2,0 | weich; Bestand hart: `check-premiere-erstausgabe-bestand.ts` |
+| DD-19 Termin ohne Weg zum Anbieter | 0 / 637 | 3/3: 86 (ADN), Kamisama Kiss, Kotesashi-kun (Prime), ohne Weg | 2,0 | weich; hart: `check-termin-ohne-weg-bestand.ts` |
+| DD-07 Doppelte Werke | 1 / 23.581 | 1/1: Gantz 384 und Gantz 395 (2nd Stage) tragen beide aniSearch 585 — seit 10.12.2026 kein Treffer mehr: zwei Staffeln derselben Reihe (gleiche `franchiseId`) sind kein Doppel | 2,0 | weich (Wochenwache seit 10.12.2026); hart: `check-doppelte-werke-bestand.ts` |
+| DD-08 Ohne Weg, JustWatch kennt de-Ton | 0 / 189 | kein Fund; `check-jw-ton-ohne-weg-bestand` rot bei neuem | 1,5 | weich |
+| DD-10 „Läuft" ohne Lebenszeichen > 60 Tage | 4 / 27 | 08.10.: 0 / 37; 18.12.: 4, bekannt | 1,5 | weich |
+| DD-03 Weg 404 laut Link-Prüfung | 1 / 1.643 | 08.10.: 0 / 1.284, 870 Wege (CR 672, ADN 139, YouTube 55) kennt `link-check.json` nicht; CR/ADN laufen über ihre Kataloge | 1,5 | weich — **17.11.2026:** zählt nur Nicht-Netflix-404 und vom Gate gewertete Netflix-404 (`ladeGewerteteBefunde`, wie Bau und Wächter); Rauschen steht im Regelnamen („n Netflix-404 als Rauschen nicht gezählt“). Wache 16.11. meldete 58 von 79 Funden falsch (Netflix-CI-404); am Bestand 49 → 0 |
+| DD-12 Weg „deutsch", Zweitquelle „kein Deutsch" | 0 / 364 | 08.10.: 0 / 270, 16 MotN-Widersprüche durch gemessene Urteile entschieden (Prüfhierarchie karte.md §10) | 1,5 | weich |
+| DD-04, DD-14, DD-15, DD-20, DD-21, DD-05, DD-25 | 2 / 0 / 0 / 0 / 0 / 0 / 0 | DD-04 Thunder 3 (Beobachtung ab Folge 6, Termine tragen „≈"), 18.12. dazu Blue Box S2; DD-05: keine der 148 Cover-Lücken hat eine Zweitquelle (18.12.: 2); DD-25: keine der 158 Handlungs-Lücken (18.12.: 5); DD-20 18.12.: 0 / 104 | ≤ 1,0 | DD-14/15/21 hart (billig, nie falsch), DD-20 weich, Rest nein |
+| DD-22 Folgenzahl AniList ≠ aniSearch-Liste | 39 / 2.050 | 08.10.: 29 / 1.979, 5 geprüft, 0 Fehler bei uns (Wolf’s Rain 30 = 26 + OVA, Hamtaro 296 = Gesamtserie) | 0,6 | nein |
+| DD-09 Wochentakt-Abweichung | 62 / 196 | 08.10.: 49 / 151, Bündel/Pausen sind Normalfall | 0,5 | nein (Kennzahl) |
+| DD-18 Weg-Felder | 51 / 2.566 | 08.10.: 29 / 2.154, 3 Bereiche über der Folgenzahl echt (B-12), 26 `sharedWith` zählen Titel außerhalb des Bestands | 0,3 | nein |
 
 ## Betrieb (umgesetzt 08.10.2026, PR „Funde des Daten-Detektivs")
 
@@ -58,8 +55,8 @@ Disney+-Katalogaufnahmen als „Premiere" (DD-11); (5) acht News-Meldungen ohne 
 - **Weich — Wochenwache:** `tools/wache-woechentlich.mjs` ruft `tools/daten-detektiv.ts --wache` (DD-02, DD-03, DD-07, DD-08, DD-10, DD-11, DD-12, DD-16, DD-17, DD-19, DD-20, DD-24) und meldet
   nur Schlüssel, die nicht in `data/detektiv-bekannt.json` stehen. Neue Funde: beheben oder mit `npx tsx tools/daten-detektiv.ts --bekannt-schreiben --neue-aufnehmen --grund "…" [--ablauf JJJJ-MM-TT] [--regel DD-02,DD-10] [--schluessel a,b]`
   bewusst aufnehmen; ohne `--neue-aufnehmen` wird die Datei nur kleiner. `--regel` (nur diese Regeln) und `--schluessel` (nur diese Schlüssel, beides zusammen = Schnittmenge) nehmen nur die gewählten neuen Funde auf, damit jede Regel ihren eigenen Grund bekommt; alle anderen neuen Funde bleiben offen, bestehende Einträge aller Regeln bleiben unverändert (anders als bei `--nur`); unbekannte Regeln oder Schlüssel und Filter ohne `--neue-aufnehmen` sind ein Fehler (Stand 04.12.2026). Die Datei enthält nur Fälle, die geprüft und als gegeben eingestuft sind; Format
-  `{Regel: {Schlüssel: {grund, geprueft, ablauf}}}` (Stand 03.12.2026: 52 Schlüssel, 152 tote entfernt; Stand 10.12.2026: 69 Schlüssel, DD-02 9, DD-10 3, DD-16 38, DD-24 19, gemessen als Summe der Schlüssel aller Regeln in `data/detektiv-bekannt.json`; Ablauf Standard 90 Tage, offene Fehler 14 Tage). Echte Fehler gehören als Korrektur in `data/`, nicht hierher.
-  Die Wochenwache meldet zusätzlich Mängel der Liste (`bekanntBefunde` in `tools/daten-detektiv/wache.ts`): tot (Schlüssel schlägt nicht mehr an), abgelaufen (Ablauf vor heute), unvollständig (ohne Grund oder Datum).
+  `{Regel: {Schlüssel: {grund, geprueft, ablauf}}}` (Stand 10.12.2026: 69 Schlüssel, DD-02 9, DD-10 3, DD-16 38, DD-24 19, Summe der Schlüssel in `data/detektiv-bekannt.json`; Ablauf Standard 90 Tage, offene Fehler 14 Tage). Echte Fehler: Korrektur in `data/`.
+  Die Wochenwache meldet zusätzlich Mängel der Liste (`bekanntBefunde` in `tools/daten-detektiv/wache.ts`): tot (Schlüssel schlägt nicht mehr an), abgelaufen (Ablauf vor heute), unvollständig (ohne Grund oder Datum). `--regel`/`--schluessel` fassen nur die gewählten Regeln an; tote Einträge der übrigen bleiben (N-571).
 - **Nicht laufen lassen:** DD-04, DD-05, DD-09, DD-18, DD-22, DD-25 — Kennzahlen ohne Handlung oder Zählweise-Unterschiede.
 
 ## Funde und was daraus wurde (08.10.2026)
@@ -169,7 +166,7 @@ Der Punkt „nicht umgesetzt (eigener Auftrag)“ oben ist erledigt: `tools/chec
 | DD-10 Marronniers (Prime) | Kein Datenfehler: AniList (GraphQL, 11.12.2026) führt RELEASING, 20 Folgen, Folge 10 lief am 05.12., Folge 11 am 12.12., Finale 13.02.2027; beobachtet sind nur Folge 1 und 2 | Bekannt, Ablauf 13.02.2027 |
 | DD-02 Wolf Girl & Black Prince (13 statt 12) | Anime2You nennt am 03.12. 13 Folgen (komplett), am 28.10. noch 12; AniList: 12 plus eine OVA (21007, 1 Folge). Vermutung: Aniverse zählt die OVA mit; Anbieterseite nicht abrufbar | Zahl der Quelle bleibt, Bekannt |
 | DD-19 Cross Ange (Aniverse-Kanal) | **Regelfehler:** aniSearch führt `d` (vertont), der Titel hat kein `deErstausgabe`; die Ausnahme für Aniverse-Kanal-Termine kannte nur `deErstausgabe.synchro` | Regel nimmt auch aniSearch `d`/`c` aus (nicht `p`), `anisearchMarke` liegt jetzt in `laden.ts` (DD-24 nutzt dieselbe Funktion); Test und 7 Mutanten |
-| DD-16, 11 Namenssuchen | Keine eindeutige EAN (Datum oder Ausgabe passt nicht zu `data/disc-ausgaben.json`); das Panel beschriftet die Namenssuche als Suche. Die Anime2You-Tabellen verlinken teils eine Produktseite (Petals of Reincarnation, Snowball Earth, Burst Angel, Kill Blue Vol. 1, Shiboyugi, nach Name und Tag gleich); nicht übernommen, weil ein Handlink ohne EAN in die Ratsche `data/disc-handlinks-stand.json` zählt und die EAN-Suche vorgeht | Bekannt (90 Tage) |
+| DD-16, 11 Namenssuchen | Keine eindeutige EAN (Datum oder Ausgabe passt nicht zu `data/disc-ausgaben.json`); das Panel beschriftet die Namenssuche als Suche. Die Anime2You-Tabellen verlinken teils eine Produktseite (Petals of Reincarnation, Snowball Earth, Burst Angel, Kill Blue Vol. 1, Shiboyugi, nach Name und Tag gleich); nicht übernommen, weil ein Handlink ohne EAN in die Ratsche (entfernt 17.12.2026) zählt und die EAN-Suche vorgeht | Bekannt (90 Tage) |
 | DD-16 Inazuma Eleven (`auto-5231-disc`) | Doppel des Handeintrags `inazuma-eleven-s1-box` (gleicher Tag 18.12.); Artikel 1074177 stand nicht in dessen `sources` | Quelle am Handeintrag ergänzt; Teilbau `releasesAus` (11.12.2026, Handeintrag mit Kuratierungsdatum 04.09., echte `anime2you.json`): ohne die Quelle entsteht `auto-5231-disc`, mit ihr nicht (39 gegen 38 neue Termine); der volle Bau steht aus |
 | DD-16, 7 `auto-a2y-*` (Bocchi ×3, Sakamoto Days ×2, Yamada-kun 05.02., Infinite Dendrogram) | Zwischentermine aus Verschiebungsartikeln. Die Annahme „überholt, der nächste Bau erzeugt sie nicht mehr“ ist **nicht belegt**: der Teilbau `releasesAus` plus `termineAusClaude` (11.12.2026, Handeinträge mit Kuratierungsdatum, echte Extraktion) erzeugt alle neun Schlüssel der Bekannt-Liste weiter (46 Claude-Termine) | Keine Änderung; Bekannt-Liste trägt sie, Ursache offen |
 | DD-16 Yamada-kun 06.11. und Dragon Ball Z 15.01. | **Offen (Bekannt nur 14 Tage):** Yamada: Artikel 1060934 nennt 06.11. für Vol. 1 (Versand im AniMoon-Shop), der Handeintrag trägt 20.11.; DBZ: der 15.01. gehört laut Artikel 1080380 zur Filmkollektion (Movies Box Vol. 2), der Eintrag `auto-a2y-813-disc-2027-01-15` trägt aber Ausgabe „Box 05/10 (Uncut)“ und den Artikel zu Box 5 (19.02. = `auto-813-disc`) | Ursache im Bau ungeklärt, eigener Auftrag |
@@ -199,5 +196,5 @@ Die 17 Funde der Wochenwache (12.12. 14:33) stammen vom Stand vor #6576 (gemergt
 | DD-10 Marronniers, Tank Chair, Tokyo Revengers S3, Space Mercenary | schon bekannt (#6576); Marronniers: Quelle AniList 11.12.2026 (RELEASING, Folge 11 am 12.12., Finale 13.02.2027), nicht neu abgerufen | keine Änderung |
 | DD-02 Wolf Girl & Black Prince (13 statt 12) | schon bekannt (#6576), Beurteilung dort | keine Änderung |
 | DD-16 Inazuma Eleven S1 | Doppel schon in #6576 behoben; der Fund `inazuma-eleven-s1-box` ist keine neue Meldung von `--wache` | keine Änderung |
-| DD-16 4 neue Namenssuchen: `koenigin-der-tausend-jahre-komplettbox` (handgepflegt, löst den toten Schlüssel `auto-a2y-1548-disc-2027-01-28` ab), Shin-chan 29.01., Sakamoto Days 11.12., Bocchi the Rock! 15.01. | gleiche Klasse wie die 51 bekannten: Namenssuche ohne eindeutige EAN, im Panel als Suche beschriftet; ein Handlink ohne EAN zählt in die Ratsche `data/disc-handlinks-stand.json`; amazon.de wird nicht abgerufen | Bekannt (90 Tage) |
+| DD-16 4 neue Namenssuchen: `koenigin-der-tausend-jahre-komplettbox` (handgepflegt, löst den toten Schlüssel `auto-a2y-1548-disc-2027-01-28` ab), Shin-chan 29.01., Sakamoto Days 11.12., Bocchi the Rock! 15.01. | gleiche Klasse wie die 51 bekannten: Namenssuche ohne eindeutige EAN, im Panel als Suche beschriftet; ein Handlink ohne EAN zählt in die Ratsche (entfernt 17.12.2026); amazon.de wird nicht abgerufen | Bekannt (90 Tage) |
 | 3 tote Schlüssel (`auto-a2y-1548-disc-2027-01-28`, `auto-a2y-154965-disc-2026-11-06`, `auto-a2y-813-disc-2027-01-15`) | schlagen im Bestand nicht mehr an: Yamada-kun Vol. 1 trägt 20.11., Dragon Ball Z 15.01. steht als Filmbox Movies Vol. 2 (`releases.json`, 13.12.2026); die zwei als „OFFEN“ geführten Fälle sind damit im Bestand erledigt, die Ursache im Bau habe ich nicht untersucht | aus der Liste entfernt (`--bekannt-schreiben` räumt tote Schlüssel selbst) |

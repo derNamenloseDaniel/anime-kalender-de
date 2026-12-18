@@ -11,7 +11,7 @@ import type { TmdbEintrag, TmdbFolge } from './bau/folgentitel-tmdb.ts'
 import { istKurzeSerie, tmdbFolgenNutzbar, tmdbKurzeSerie, tmdbStaffelMitGegenprobe } from './bau/folgentitel-tmdb-gegenprobe.ts'
 import { mitFremdTiteln, type TitelQuellen } from './bau/folgentitel-stufen.ts'
 import { waehleAbrufe, waehleLuecke } from './lib/tmdb-folgen-luecke.ts'
-import { bannerOhneTmdbSerie } from './lib/bild-sprache.ts'
+import { bildOhneTmdbWerk } from './lib/bild-sprache.ts'
 import { REGELN, type Kontext } from './lib/maengel-regeln.ts'
 import { ohneKennungen } from './lib/tmdb-von-hand.ts'
 
@@ -128,7 +128,7 @@ pruefe('die vorhandenen Titel bleiben unangetastet', baubaki?.slice(0, 23).every
 
 console.log('\nBanner 220622 (Handzeile „ohne“ in data/tmdb-von-hand.yaml)')
 const bannerRegel = REGELN.find((r) => r.art === 'banner')
-const bannerKontext = { banner: bannerOhneTmdbSerie(() => undefined, ohneKennungen()), franchiseTeile: () => [] } as unknown as Kontext
+const bannerKontext = { banner: bildOhneTmdbWerk(() => undefined, ohneKennungen()), franchiseTeile: () => [] } as unknown as Kontext
 const steelBallRun = { id: 220622, streams: [] } as unknown as Title
 pruefe('Steel Ball Run 4th–6th: ohne Banner und von Hand als „TMDB führt es nicht“ belegt, gilt der Mangel als Ausnahme', bannerRegel?.ausnahme?.(steelBallRun, bannerKontext) === 'kein-banner-bekannt', bannerRegel?.ausnahme?.(steelBallRun, bannerKontext))
 pruefe('ein Titel ohne Handzeile bleibt offen (kein Schluss aus „nie gesucht“)', bannerRegel?.ausnahme?.({ id: 1, streams: [] } as unknown as Title, bannerKontext) === undefined)

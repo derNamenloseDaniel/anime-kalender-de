@@ -32,3 +32,13 @@ export function mitUeberholtDurchTermin(r: Pick<Release, 'platform' | 'schedule'
     return grund ? { ...q, stand: 'ueberholt' as const, grund } : q
   })
 }
+
+/**
+ * **Bei einer Disc folgt `sagt` dem heute gemessenen Erscheinungstag der Seite** (18.12.2026, acht Fälle am Live-Bestand: Sakamoto Days, Spice and Wolf, Virgin Road,
+ * Takamine; Kill Blue über `quellenZusammenfuehren`). Eine aniSearch-Produktseite nennt nur einen Tag; wurde die Ausgabe verschoben, blieb ihr erstes `sagt` stehen,
+ * während `ausgabeAm` (Beleg-Lesung) den neuen Tag trug. Gilt nur für aktuelle Quellen mit vorhandenem `sagt` (keine neue Aussage aus dem Nichts); ein anderer Tag als der Termin bleibt sichtbar abweichend.
+ */
+export function sagtFolgtAusgabe(r: Pick<Release, 'platform'>, quellen: Quelle[]): Quelle[] {
+  if (r.platform !== 'disc') return quellen
+  return quellen.map((q) => ((q.stand ?? 'aktuell') === 'aktuell' && ISO_TAG.test(q.ausgabeAm ?? '') && ISO_TAG.test(q.sagt ?? '') && q.sagt !== q.ausgabeAm ? { ...q, sagt: q.ausgabeAm } : q))
+}

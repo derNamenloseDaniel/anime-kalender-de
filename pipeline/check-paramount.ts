@@ -3,7 +3,6 @@
  * und der Eintrag „Avatar: Die sieben Häfen" mit seinen Folgenblöcken. Läuft in `check:logic`.
  */
 import { adressePasst, plattformAusAdresse } from '../shared/adresse-passt.ts'
-import { platformSearchUrl } from '../shared/plattform-suche.ts'
 import { expandEvents } from '../shared/logic.ts'
 import { PLATFORMS, type Release } from '../shared/types.ts'
 import { zugangsart } from '../shared/zugangsart.ts'
@@ -28,7 +27,6 @@ pruefe('Paramount+ heißt „Paramount+"', PLATFORMS.paramountplus.name === 'Par
 pruefe('paramountplus.com gehört zu Paramount+', adressePasst('https://www.paramountplus.com/de/shows/x/', 'paramountplus'))
 pruefe('… und wird aus der Adresse erkannt', plattformAusAdresse('https://www.paramountplus.com/de/') === 'paramountplus')
 pruefe('Paramount+ ist ein Abo', zugangsart('paramountplus') === 'abo')
-pruefe('Suchlink führt auf die deutsche Suche', platformSearchUrl('paramountplus', 'Avatar')?.startsWith('https://www.paramountplus.com/de/search/') === true)
 
 const eintrag = loadCurated().find((e) => e.slug === 'avatar-die-sieben-haefen-paramountplus')
 pruefe('Avatar: Die sieben Häfen steht bei Paramount+', eintrag?.platform === 'paramountplus')

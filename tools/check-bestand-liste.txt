@@ -34,7 +34,6 @@ pipeline/check-deutsche-folgenzahl-bestand.ts
 pipeline/check-erstausgabe-ankuendigung-bestand.ts
 pipeline/check-disc-anisearch-bestand.ts
 pipeline/check-disc-archiv-bestand.ts
-pipeline/check-disc-handlinks-bestand.ts
 pipeline/check-disc-ohne-lesequelle-bestand.ts
 pipeline/check-disc-suchlinks-bestand.ts
 pipeline/check-disc-termin-frische-bestand.ts
@@ -134,7 +133,11 @@ pipeline/check-ankuendigung-eigener-titel-bestand.ts
 pipeline/check-bereich-folgenzahl-bestand.ts
 pipeline/check-nein-nach-start-bestand.ts
 pipeline/check-netflix-fremde-genutzt-bestand.ts
+pipeline/check-katalog-ohne-weg-bestand.ts
 pipeline/check-release-folgen-bestand.ts
 pipeline/check-news-verweise-bestand.ts
+pipeline/check-jw-ton-ohne-weg-bestand.ts
+pipeline/check-termin-ohne-weg-bestand.ts
 pipeline/check-ankuendigung-frische-bestand.ts
 pipeline/check-disc-ohne-produktseite-bestand.ts
+pipeline/check-doppelte-werke-bestand.ts

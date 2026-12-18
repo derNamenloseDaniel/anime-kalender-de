@@ -7,8 +7,9 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const WERKZEUG = new URL('./angebot-wellen-messen.mjs', import.meta.url).pathname
+const WERKZEUG = fileURLToPath(new URL('./angebot-wellen-messen.mjs', import.meta.url))
 
 /** `n` Sendungen, die bei `anbieter` seit `tag` laufen. */
 const sendungen = (anbieter, tag, n) => Array.from({ length: n }, () => ({ dienste: { [anbieter]: tag === null ? {} : { seit: tag } } }))

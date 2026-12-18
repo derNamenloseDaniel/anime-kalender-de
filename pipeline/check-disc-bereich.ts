@@ -2,13 +2,15 @@
  * Lässt den echten Disc-Bereich (`disc-bereich.tsx`, `disc-pillen.tsx`) auf dem Mini-DOM laufen (Mockup `disc-bereich-3` A, 26.11.2026):
  * jede Variante eine Pille, die ohne Aufklappen zum Händler führt (ohne Händler zum aniSearch-Artikel); eine Gruppe mit einem Eintrag
  * und eine einzige Gruppe klappen nie zu, Volumes und Filme mit mehreren Einträgen neben Gesamtausgaben oder Boxen starten zugeklappt
- * (Zahl und Jahre am Kopf); Kauflink „Bei Amazon“ (EAN) bzw. „Bei Amazon suchen“ (Name).
+ * (Zahl und Jahre am Kopf); Kauflink nur zu einer Produktseite („Kaufen bei Amazon“), eine Suche ist kein Händlerziel
+ * (dann der aniSearch-Artikel, ohne ihn „Link folgt“; Daniel, 17.12.2026: nirgends eine Suchadresse).
  * Fälle wörtlich aus der Bühne (`web/buehne/faelle.json`): Dan Da Dan, Detektiv Conan, Sakamoto Days, Last Boss Queen. Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'
 import { act, createElement as h, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { DiscAusgabe, Release, Title } from '../shared/types.ts'
+import { istSuchadresse } from '../shared/pillen-ziel.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
 ignoriereCss()
 const { DiscBereich } = await import('../web/src/components/detail/disc-bereich.tsx')
@@ -88,8 +90,8 @@ console.log('Disc-Bereich: Dan Da Dan (Gesamtausgabe, Volumes)')
   pruefe('ein Tipp auf Volumes zeigt die Pillen, der Pfeil zeigt nach oben', vol3.length > 0 && /▴$/.test(d.knopf(/^Volumes/)!.textContent), alle.map((p) => p.text))
   const erschienen = alle.find((p) => /seit \d/.test(p.text))
   pruefe('Erschienenes steht leise, ohne Akzent', erschienen !== undefined && !/font-bold|akzent/.test(erschienen.datumKlasse), erschienen?.datumKlasse)
-  pruefe('jede Pille mit Händler führt ohne weiteren Tipp dorthin: Namenssuche heißt „Bei Amazon suchen“', vol3.some((p) => /amazon\.de\/s\?k=/.test(p.href ?? '') && /Bei Amazon suchen/.test(p.text)), vol3)
-  pruefe('keine Pille ohne Ziel', alle.every((p) => p.href), alle.filter((p) => !p.href))
+  pruefe('eine Suche ist kein Händlerziel: Vol. 3 mit Amazon-Namenssuche führt ohne weiteren Tipp zum aniSearch-Artikel', vol3.every((p) => /anisearch\.de\/article\/\d+$/.test(p.href ?? '') && /Details bei aniSearch/.test(p.text) && !/suchen|Bei Amazon/.test(p.text)), vol3)
+  pruefe('jede Pille hat ein Ziel, das keine Suche ist, oder sagt „Link folgt“', alle.every((p) => (p.href ? !istSuchadresse(p.href) : /Link folgt/.test(p.text))), alle.filter((p) => !p.href || istSuchadresse(p.href)))
   pruefe('Kalenderknopf nur an Kommendem mit Termin', alle.some((p) => p.merken === 1) && alle.filter((p) => /seit \d/.test(p.text) && !/ab \d/.test(p.text)).every((p) => p.merken === 0), alle.map((p) => [p.text, p.merken]))
   await d.klick(vol)
   pruefe('zweiter Tipp klappt die Volumes wieder zu', d.pillen().length === d.pillen().filter((p) => !/^Vol\./.test(p.text)).length)
@@ -154,7 +156,7 @@ console.log('Disc-Bereich: The Most Heretical Last Boss Queen (eine Box aus zwei
   const d = await zeige(fall, undefined, fall.disc[String(fall.titleId)])
   const pillen = d.pillen()
   pruefe('eine Pille statt „Gesamtausgaben · 1“ und „Sonstiges · 1“', pillen.length === 1 && /^Gesamtausgabe/.test(pillen[0]!.text) && !/Sonstiges|Gesamtausgaben/.test(d.text()), d.text())
-  pruefe('kein Klappknopf, kein Tipp nötig: die Pille führt zur EAN-Suche („Bei Amazon“, ohne „suchen“)', d.knoepfe().length === 0 && /amazon\.de\/s\?k=4020628654016$/.test(pillen[0]!.href ?? '') && /Bei Amazon/.test(pillen[0]!.text) && !/suchen/.test(pillen[0]!.text), pillen)
+  pruefe('kein Klappknopf, kein Tipp nötig: die EAN-Suche ist kein Händlerziel, die Pille führt zum aniSearch-Artikel', d.knoepfe().length === 0 && /anisearch\.de\/article\/209535$/.test(pillen[0]!.href ?? '') && /Details bei aniSearch/.test(pillen[0]!.text) && !/Bei Amazon/.test(pillen[0]!.text), pillen)
   pruefe('Erschienenes heißt „seit“, der Verlag steht am Kopf, „1 Variante“ nicht', /Blu-rayseit 03\.09\.26/.test(pillen[0]!.text) && /^KSM Anime/.test(d.text()) && !/Variante/.test(d.text()), d.text())
   await d.abbau()
 }
@@ -165,8 +167,7 @@ console.log('Disc-Bereich: Kauflink je Art (EAN, Produkt) und aniSearch nie Hän
   const mitUrl = (url: string) => (rs: Release[]) => rs.map((r) => ({ ...r, buyUrl: url, platformUrl: url }))
   const ean = await zeige(fall, mitUrl('https://www.amazon.de/s?k=4061229123456'))
   const mitTermin = (d: Awaited<ReturnType<typeof zeige>>) => d.pillen().filter((p) => p.href && !/anisearch/.test(p.href))
-  const eanText = mitTermin(ean)[0]?.text ?? ''
-  pruefe('EAN-Suche heißt „Bei Amazon“, ohne „suchen“', /Bei Amazon/.test(eanText) && !/suchen/.test(eanText), eanText)
+  pruefe('EAN-Suche ist kein Kauflink: keine Pille führt dorthin oder heißt „Bei Amazon“', ean.pillen().length > 0 && ean.pillen().every((p) => !istSuchadresse(p.href ?? undefined) && !/Bei Amazon/.test(p.text)), ean.pillen())
   await ean.abbau()
   const produkt = await zeige(fall, mitUrl('https://www.amazon.de/dp/B0CJ3GKPHF'))
   pruefe('Produktseite heißt „Kaufen bei Amazon“', /Kaufen bei Amazon/.test(mitTermin(produkt)[0]?.text ?? ''), mitTermin(produkt)[0]?.text)
@@ -224,12 +225,12 @@ console.log('Varianten: Randfälle')
   const suche = { name: 'Amazon', url: 'https://www.amazon.de/s?k=Probe%20Blu-ray' }
   const eanLink = { name: 'Amazon', url: 'https://www.amazon.de/s?k=4020628654016' }
   const seite = { name: 'Amazon', url: 'https://www.amazon.de/dp/B0CJ3GKPHF' }
-  pruefe('zielVon: Produktseite vor EAN-Suche vor Namenssuche, gleich in welcher Reihenfolge', zielVon(v({ haendler: [suche, eanLink, seite] }))?.url === seite.url && zielVon(v({ haendler: [suche, eanLink] }))?.url === eanLink.url && zielVon(v({ haendler: [suche] }))?.haendler === 'Amazon')
+  pruefe('zielVon: eine Suche (Name oder EAN) ist kein Händlerziel, die Produktseite schon', zielVon(v({ haendler: [suche, eanLink, seite] }))?.url === seite.url && zielVon(v({ haendler: [suche, eanLink] })) === undefined && zielVon(v({ haendler: [suche] })) === undefined)
   const reihen = [[seite, suche], [suche, seite], [eanLink, suche], [suche, eanLink], [seite, eanLink, suche], [eanLink, seite], [eanLink, suche, seite]]
   const beste = reihen.map((haendler) => zielVon(v({ haendler }))?.url)
-  pruefe('zielVon: jede Reihenfolge liefert den genauesten Link', JSON.stringify(beste) === JSON.stringify([seite.url, seite.url, eanLink.url, eanLink.url, seite.url, seite.url, seite.url]), beste)
+  pruefe('zielVon: in jeder Reihenfolge die Produktseite, nie eine Suche', JSON.stringify(beste) === JSON.stringify([seite.url, seite.url, undefined, undefined, seite.url, seite.url, seite.url]), beste)
   pruefe('zielVon: ohne Händler der aniSearch-Artikel, ohne Händlernamen', JSON.stringify(zielVon(v({ quelle: artikel.quelle }))) === JSON.stringify({ url: artikel.quelle }))
-  pruefe('zielVon: Händler schlägt den Artikel; ohne beides kein Ziel', zielVon(v({ haendler: [suche], quelle: artikel.quelle }))?.url === suche.url && zielVon(v({})) === undefined)
+  pruefe('zielVon: Händler schlägt den Artikel, eine Suche nicht; ohne beides kein Ziel', zielVon(v({ haendler: [seite], quelle: artikel.quelle }))?.url === seite.url && zielVon(v({ haendler: [suche, eanLink], quelle: artikel.quelle }))?.url === artikel.quelle && zielVon(v({})) === undefined)
   pruefe('formateJeDatum: gleiches Datum zusammen, verschiedene getrennt, in Formatreihenfolge', JSON.stringify(formateJeDatum(v({ formate: ['b', 'd', 'u'], datumJe: { b: '2026-11-13', d: '2026-11-20', u: '2026-11-13' } }))) === JSON.stringify([{ datum: '2026-11-13', formate: ['b', 'u'] }, { datum: '2026-11-20', formate: ['d'] }]))
   pruefe('formateJeDatum: Format ohne Datum bleibt stehen', JSON.stringify(formateJeDatum(v({ formate: ['b'], datumJe: {} }))) === JSON.stringify([{ datum: '', formate: ['b'] }]))
 }

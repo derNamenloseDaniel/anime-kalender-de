@@ -83,6 +83,7 @@ function welt(prs, o = {}) {
     merge: (p) => schritt('merge', p.nummer, () => log.gemergt.push(p.nummer)),
     markiere: () => {},
     pruefungLaeuft: () => false,
+    prueferLaeufe: () => [],
   }
 }
 const zeilen = (w, muster) => w.log.zeilen.filter((z) => muster.test(z))

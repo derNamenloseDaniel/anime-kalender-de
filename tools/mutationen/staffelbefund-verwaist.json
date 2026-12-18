@@ -1,0 +1,10 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"trifftNochZu: Wächter Seite am Titel entfernt","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":"if (!adressen?.has(kennungVon(seite))) return false","ersetze":"if (false) return false","zeile":97}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"trifftNochZu: Wächter immer wahr (alles fällt weg)","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":"if (!adressen?.has(kennungVon(seite))) return false","ersetze":"if (true) return false","zeile":97}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"trifftNochZu: Seite nicht gekürzt","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":"adressen?.has(kennungVon(seite))","ersetze":"adressen?.has(seite)","zeile":97}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"quellenAdressen: seite nicht gelesen","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":"for (const u of [s.url, s.seite])","ersetze":"for (const u of [s.url])","zeile":73}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"quellenAdressen: url nicht gelesen","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":"for (const u of [s.url, s.seite])","ersetze":"for (const u of [s.seite])","zeile":73}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"kennungVon: erstes statt letztes Stück","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":".split('/').pop() ?? ''","ersetze":".split('/')[0] ?? ''","zeile":65}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]},
+  {"name":"trifftNochZu: Staffel-Abweichung entfällt","aenderungen":[{"datei":"pipeline/lib/meldungs-auffaelligkeiten.ts","suche":"&& nr !== Number(staffel[4])","ersetze":"","zeile":99}],"tests":["npx tsx pipeline/check-meldungs-auffaelligkeiten.ts"]}
+]

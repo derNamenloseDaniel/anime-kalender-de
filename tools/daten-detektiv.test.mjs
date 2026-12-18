@@ -49,7 +49,7 @@ schreibe('public/data/releases.json', [
 
 // ── --nur: alle Treffer, keine Dateien ───────────────────────────────────────────────────────────────────
 const nur = lauf('--nur', 'DD-21')
-pruefe('--nur DD-21: Kopfzeile mit Zähler 4 / 8 und Hebel, alle vier Treffer (nicht nur drei), nichts sonst', JSON.stringify(nur.zeilen.filter(Boolean)) === JSON.stringify(['DD-21 Event-Kennung doppelt: 4 / 8 (Hebel 1.0)', '    e1 2×', '    e2 2×', '    e3 2×', '    e4 2×']))
+pruefe('--nur DD-21: Kopfzeile mit Zähler 4 / 8 und Hebel, alle vier Treffer (nicht nur drei), nichts sonst außer der Datenstand-Zeile', JSON.stringify(nur.zeilen.filter((z) => z && !z.startsWith('Datenstand: '))) === JSON.stringify(['DD-21 Event-Kennung doppelt: 4 / 8 (Hebel 1.0)', '    e1 2×', '    e2 2×', '    e3 2×', '    e4 2×']))
 pruefe('--nur schreibt keinen Bericht', lies('daniel-zum-abarbeiten/listen/daten-detektiv.md') === null)
 const zwei = lauf('--nur', 'DD-21,DD-16')
 pruefe('--nur mit Liste: beide Regeln erscheinen, andere nicht', zwei.aus.includes('DD-16 Disc ohne Produktseite als Kaufweg: 1 / 2') && zwei.aus.includes('DD-21 ') && !zwei.aus.includes('DD-01'))
@@ -78,15 +78,17 @@ pruefe('zweiter Lauf: Delta nennt DD-21 mit +0 −2 und die Schlusszeile trägt 
 schreibe('public/data/events.json', doppelt4)
 
 // ── Wache und Bekannt-Liste ──────────────────────────────────────────────────────────────────────────────
+// Die Wache-Zeile trägt seit N-576 zusätzlich das Feld datenstand (Wegwerf-Wurzel ohne Git: unbekannt); neu und liste bleiben, wie wache-woechentlich sie liest.
+const ohneDatenstand = (aus) => { const { datenstand, ...rest } = JSON.parse(aus); return datenstand?.urteil === 'unbekannt' ? JSON.stringify(rest) + '\n' : 'Datenstand fehlt: ' + aus }
 const wache = lauf('--wache')
-pruefe('--wache: eine JSON-Zeile mit dem neuen Fund der weichen Regel DD-16, keine harte Regel, keine Dateien', wache.aus === `${JSON.stringify({ neu: [{ id: 'DD-16', schluessel: 'disc-1', text: 'Disc Eins: kein Kaufweg' }], liste: [] })}\n`)
+pruefe('--wache: eine JSON-Zeile mit dem neuen Fund der weichen Regel DD-16, keine harte Regel, keine Dateien', ohneDatenstand(wache.aus) === `${JSON.stringify({ neu: [{ id: 'DD-16', schluessel: 'disc-1', text: 'Disc Eins: kein Kaufweg' }], liste: [] })}\n`)
 
 const ohneGrund = lauf('--bekannt-schreiben', '--neue-aufnehmen')
 pruefe('--neue-aufnehmen ohne --grund: Fehler, nichts geschrieben', ohneGrund.exit !== 0 && ohneGrund.fehlerAus.includes('--neue-aufnehmen braucht --grund') && lies('data/detektiv-bekannt.json') === null)
 
 const schreibt = lauf('--bekannt-schreiben', '--neue-aufnehmen', '--grund', 'Handprobe', '--ablauf', '2027-03-03')
 pruefe('--bekannt-schreiben: Meldung und Eintrag mit Grund, Stichtag und gesetztem Ablauf', schreibt.aus.includes('Bekannt: 1 Schlüssel in 1 Regeln geschrieben') && JSON.stringify(JSON.parse(lies('data/detektiv-bekannt.json'))) === JSON.stringify({ 'DD-16': { 'disc-1': { grund: 'Handprobe', geprueft: '2026-12-01', ablauf: '2027-03-03' } } }))
-pruefe('--wache danach: Fund ist bekannt, keine Mängel', lauf('--wache').aus === '{"neu":[],"liste":[]}\n')
+pruefe('--wache danach: Fund ist bekannt, keine Mängel', ohneDatenstand(lauf('--wache').aus) === '{"neu":[],"liste":[]}\n')
 rmSync(join(wurzel, 'data/detektiv-bekannt.json'))
 lauf('--bekannt-schreiben', '--neue-aufnehmen', '--grund', 'Handprobe')
 pruefe('ohne --ablauf gilt Stichtag + 90 Tage (01.12.2026 → 01.03.2027)', JSON.parse(lies('data/detektiv-bekannt.json'))['DD-16']['disc-1'].ablauf === '2027-03-01')

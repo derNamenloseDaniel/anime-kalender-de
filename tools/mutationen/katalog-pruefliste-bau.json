@@ -1,0 +1,13 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[]},
+  {"name":"Prüfliste: Filter unsicher → erklaert","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"t.urteil === 'unsicher') }","ersetze":"t.urteil === 'erklaert') }"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: Filter unsicher → eindeutig","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"t.urteil === 'unsicher') }","ersetze":"t.urteil === 'eindeutig') }"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: Filter negiert","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"t.urteil === 'unsicher') }","ersetze":"t.urteil !== 'unsicher') }"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: Filter weg, alle Treffer","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"{ unsicher: treffer.filter((t) => t.urteil === 'unsicher') }","ersetze":"{ unsicher: treffer }"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: Datei nicht schreiben","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"  writeJson(KATALOG_PRUEFLISTE","ersetze":"  if (0) writeJson(KATALOG_PRUEFLISTE"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: falscher Schlüssel","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"{ unsicher: treffer","ersetze":"{ offen: treffer"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: Logzeile weg","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"  log(katalogZeile(treffer))","ersetze":"  void katalogZeile"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"Prüfliste: Warnung umgekehrt","aenderungen":[{"datei":"pipeline/bau/13-15-katalog-pruefliste.ts","suche":"  if (zeile) warn(","ersetze":"  if (!zeile) warn("}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"build.ts: Aufruf weg","aenderungen":[{"datei":"pipeline/build.ts","suche":"  schreibeKatalogPruefliste()\n}","ersetze":"}"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]},
+  {"name":"build.ts: Aufruf bedingt","aenderungen":[{"datei":"pipeline/build.ts","suche":"  schreibeKatalogPruefliste()\n}","ersetze":"  if (rest) schreibeKatalogPruefliste()\n}"}],"tests":["npx tsx pipeline/check-katalog-pruefliste-bau.ts"]}
+]

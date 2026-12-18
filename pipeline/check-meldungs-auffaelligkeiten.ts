@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { folgenBefundText, folgenzahlIstBefund, gemeldeteFolgen, momentaufnahme, neueBefunde, titelMitName, trifftNochZu, warnungsText } from './lib/meldungs-auffaelligkeiten.ts'
+import { quellenAdressen, folgenBefundText, folgenzahlIstBefund, gemeldeteFolgen, momentaufnahme, neueBefunde, titelMitName, trifftNochZu, warnungsText } from './lib/meldungs-auffaelligkeiten.ts'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
@@ -32,20 +32,27 @@ pruefe(titelMitName(7, [{ id: 7, titleEn: 'Seventh' }]) === 'Titel 7 (Seventh)',
 pruefe(titelMitName(8, [{ id: 7, titleDe: 'Siebter' }]) === 'Titel 8', 'unbekannte Kennung ohne Namen')
 const liste = [{ id: 3, episodes: 12 }, { id: -4, episodes: 12 }]
 const staffel = (id: number): number | undefined => (id === 3 ? 1 : undefined)
+const quellen = quellenAdressen([{ id: 3, streams: [{ url: 'https://x/y' }, { url: 'X' }, { url: 'https://www.amazon.de/gp/video/detail/B013PQIF2U?ref_=a' }] }])
 const folgenText = 'Meldung 1: 40 Folgen gemeldet (je Staffel), Titel 3 (Name (2020)) hat 12 (X)'
-pruefe(trifftNochZu(folgenText, liste, staffel), 'Folgen-Befund mit Klammer im Namen trifft noch zu')
-pruefe(!trifftNochZu(folgenText, [{ id: 3, episodes: 40 }], staffel), 'Folgen-Befund trifft nach geänderter Folgenzahl noch zu')
-pruefe(!trifftNochZu(folgenText, [], staffel), 'Folgen-Befund trifft für einen verschwundenen Titel noch zu')
-pruefe(trifftNochZu('Meldung 1: 40 Folgen gemeldet (je Staffel), Titel -4 hat 12 (X)', liste, staffel), 'Befund an negativer Kennung ohne Namen')
+pruefe(trifftNochZu(folgenText, liste, staffel, quellen), 'Folgen-Befund mit Klammer im Namen trifft noch zu')
+pruefe(!trifftNochZu(folgenText, [{ id: 3, episodes: 40 }], staffel, quellen), 'Folgen-Befund trifft nach geänderter Folgenzahl noch zu')
+pruefe(!trifftNochZu(folgenText, [], staffel, quellen), 'Folgen-Befund trifft für einen verschwundenen Titel noch zu')
+pruefe(trifftNochZu('Meldung 1: 40 Folgen gemeldet (je Staffel), Titel -4 hat 12 (X)', liste, staffel, quellen), 'Befund an negativer Kennung ohne Namen')
 const staffelText = 'Meldung 1: Titel 3 (Name) ist Staffel 1, die Seite https://x/y Staffel 2'
-pruefe(trifftNochZu(staffelText, liste, staffel), 'Staffel-Widerspruch trifft noch zu')
-pruefe(!trifftNochZu(staffelText, liste, () => 2), 'Staffel-Widerspruch trifft nach geänderter Staffelnummer noch zu')
-pruefe(!trifftNochZu(staffelText, liste, () => 3), 'Staffel-Widerspruch trifft bei Nummer 3 statt 1 noch zu')
-pruefe(!trifftNochZu('Meldung 1: Titel 3 ist Staffel 1, die Seite X Staffel 1', liste, staffel), 'Staffel 1 gegen Staffel 1 ist ein Widerspruch')
-pruefe(!trifftNochZu(staffelText, liste, () => undefined), 'Staffel-Widerspruch trifft ohne Reihe noch zu')
-pruefe(!trifftNochZu('Meldung 1: 40 Folgen gemeldet, Titel 3 (Name) hat 12 (X)', liste, staffel), 'Altform ohne „(je Staffel)“ (Zahl über alle Staffeln) bleibt stehen')
-pruefe(trifftNochZu('Meldung 1: ' + folgenBefundText(40, 'Titel 3 (Name)', 12, 'X'), liste, staffel) && !trifftNochZu('Meldung 1: ' + folgenBefundText(14, 'Titel 3 (Name)', 12, 'X'), liste, staffel), 'folgenBefundText: Text wird nicht gelesen oder Zahl nicht gegen den Bestand gerechnet')
-pruefe(!trifftNochZu('Meldung 1: etwas anderes', liste, staffel), 'unlesbarer Text gilt als offen')
+pruefe(trifftNochZu(staffelText, liste, staffel, quellen), 'Staffel-Widerspruch trifft noch zu')
+pruefe(!trifftNochZu(staffelText, liste, () => 2, quellen), 'Staffel-Widerspruch trifft nach geänderter Staffelnummer noch zu')
+pruefe(!trifftNochZu(staffelText, liste, () => 3, quellen), 'Staffel-Widerspruch trifft bei Nummer 3 statt 1 noch zu')
+pruefe(!trifftNochZu('Meldung 1: Titel 3 ist Staffel 1, die Seite X Staffel 1', liste, staffel, quellen), 'Staffel 1 gegen Staffel 1 ist ein Widerspruch')
+const asinText = 'Meldung 1: Titel 3 (Name) ist Staffel 1, die Seite B013PQIF2U Staffel 2'
+pruefe(trifftNochZu(asinText, liste, staffel, quellen), 'Seite (ASIN) noch am Titel, Staffel weicht ab: der Befund bleibt')
+pruefe(trifftNochZu(staffelText.replace('https://x/y', 'https://www.amazon.de/gp/video/detail/B013PQIF2U'), liste, staffel, quellen), 'Seite (volle Adresse, Amazon) noch am Titel: der Befund bleibt')
+pruefe(trifftNochZu(staffelText.replace('https://x/y', 'https://www.amazon.de/dp/B013PQIF2U'), liste, staffel, quellen), 'Seite in anderer Adressform (dp statt gp/video/detail), dieselbe Kennung: der Befund bleibt')
+pruefe(!trifftNochZu(asinText.replace('B013PQIF2U', 'B013PTWL2W'), liste, staffel, quellen), 'Seite nicht mehr am Titel (Beleg getauscht): der Befund fällt weg')
+pruefe(!trifftNochZu(staffelText, liste, staffel, quellenAdressen([{ id: 3 }])) && !trifftNochZu(staffelText, liste, staffel, new Map()), 'Titel ohne Verweise oder ohne Eintrag: der Staffel-Befund fällt weg')
+pruefe(!trifftNochZu(staffelText, liste, () => undefined, quellen), 'Staffel-Widerspruch trifft ohne Reihe noch zu')
+pruefe(!trifftNochZu('Meldung 1: 40 Folgen gemeldet, Titel 3 (Name) hat 12 (X)', liste, staffel, quellen), 'Altform ohne „(je Staffel)“ (Zahl über alle Staffeln) bleibt stehen')
+pruefe(trifftNochZu('Meldung 1: ' + folgenBefundText(40, 'Titel 3 (Name)', 12, 'X'), liste, staffel, quellen) && !trifftNochZu('Meldung 1: ' + folgenBefundText(14, 'Titel 3 (Name)', 12, 'X'), liste, staffel, quellen), 'folgenBefundText: Text wird nicht gelesen oder Zahl nicht gegen den Bestand gerechnet')
+pruefe(!trifftNochZu('Meldung 1: etwas anderes', liste, staffel, quellen), 'unlesbarer Text gilt als offen')
 const alt = [{ am: '2026-01-01', text: 'bleibt' }, { am: '2026-01-01', text: 'fällt weg' }]
 const eintraege = momentaufnahme(['bleibt', 'bleibt', 'neu'], alt, '2026-10-19', (t) => t === 'bleibt')
 pruefe(JSON.stringify(eintraege) === JSON.stringify([{ am: '2026-01-01', text: 'bleibt' }, { am: '2026-10-19', text: 'neu' }]), `Momentaufnahme: ${JSON.stringify(eintraege)}`)

@@ -38,7 +38,7 @@ export function datumMonoton(b: Bestand): Regel {
   return regel('DD-01', 'Datum steigt nicht mit der Folgennummer', 'Kalender zeigt eine spätere Folge vor einer früheren', je.size, treffer)
 }
 
-/** DD-04: Ein fortgeschriebener Termin ist verstrichen, der Anbieter-Kalender wird gelesen, aber die Folge wurde nie gesehen. */
+/** DD-04: Ein fortgeschriebener Termin ist verstrichen, der Anbieter-Kalender wird gelesen, aber die Folge wurde nie gesehen. Nur Folgen nach der ersten gesehenen: was vor Beginn der Sichtreihe lag, ist nicht „nie erschienen“ (Blue Box S2, Thunder 3); eine Lücke mitten in der Reihe bleibt das Signal. */
 export function vergangenOhneBeobachtung(b: Bestand): Regel {
   const treffer: Treffer[] = []
   const je = eventsJeRelease(b.events)
@@ -47,7 +47,8 @@ export function vergangenOhneBeobachtung(b: Bestand): Regel {
     const obs = r.schedule.observed ?? {}
     if (!Object.keys(obs).length || r.releaseType !== 'weekly') continue
     const letzteBeobachtung = Object.values(obs).sort().at(-1) ?? ''
-    const offen = (je.get(r.slug) ?? []).filter((e) => e.estimated && e.date < b.heute && e.date < letzteBeobachtung && !e.verpasst && e.episode != null && !obs[e.episode])
+    const ersteGesehene = Math.min(...Object.keys(obs).map(Number))
+    const offen = (je.get(r.slug) ?? []).filter((e) => e.estimated && e.date < b.heute && e.date < letzteBeobachtung && !e.verpasst && e.episode != null && e.episode > ersteGesehene && !obs[e.episode])
     geprueft++
     if (offen.length) treffer.push({ schluessel: r.slug, text: `${r.name}: ${offen.length} vergangene Termine ohne Beobachtung (Folge ${offen.map((e) => e.episode).join(', ')}), obwohl Folge ${Object.keys(obs).sort((x, y) => Number(x) - Number(y)).at(-1)} am ${letzteBeobachtung} gesehen wurde`, ort: `/r/${r.slug}/` })
   }

@@ -580,6 +580,7 @@ pipeline/check-mappings-anbieter.ts
 pipeline/check-meldung-cartoon.ts
 pipeline/check-meldung-gti.ts
 pipeline/check-meldung-praefix.ts
+pipeline/check-meldung-reihe-summe.ts
 pipeline/check-meldung-seite.ts
 pipeline/check-meldung-summenseite.ts
 pipeline/check-meldungen-liste.ts
@@ -1143,6 +1144,7 @@ pipeline/check-verpasst-anteil.ts
 pipeline/check-og-kennung.ts
 pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
+pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
 pipeline/check-news-verweise-regel.ts
 pipeline/check-jw-ton-ohne-weg-regel.ts

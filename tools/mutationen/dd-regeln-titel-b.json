@@ -13,7 +13,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": ".filter(([, g]) => reihen(g) > 1)",
         "ersetze": ".filter(([, g]) => g.length > 1)",
-        "zeile": 48
+        "zeile": 41
       }
     ],
     "tests": [
@@ -27,7 +27,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "reihen(g) > 1",
         "ersetze": "reihen(g) > 2",
-        "zeile": 48
+        "zeile": 41
       }
     ],
     "tests": [
@@ -41,7 +41,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "reihen(g) > 1",
         "ersetze": "reihen(g) > 0",
-        "zeile": 48
+        "zeile": 41
       }
     ],
     "tests": [
@@ -55,7 +55,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "t.franchiseId ?? -t.id",
         "ersetze": "t.franchiseId ?? 0",
-        "zeile": 47
+        "zeile": 40
       }
     ],
     "tests": [
@@ -69,7 +69,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "g.map((t) => t.franchiseId ?? -t.id)",
         "ersetze": "g.map((t) => -t.id)",
-        "zeile": 47
+        "zeile": 40
       }
     ],
     "tests": [
@@ -279,7 +279,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: String(f.id)",
         "ersetze": "schluessel: f.slug",
-        "zeile": 75
+        "zeile": 68
       }
     ],
     "tests": [
@@ -293,7 +293,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "ort: `/t/${f.slug}/`",
         "ersetze": "ort: `/r/${f.slug}/`",
-        "zeile": 75
+        "zeile": 68
       }
     ],
     "tests": [
@@ -321,7 +321,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(${geprueft} ohne Weg und Termin)",
         "ersetze": "(${funde.length} ohne Weg und Termin)",
-        "zeile": 77
+        "zeile": 70
       }
     ],
     "tests": [
@@ -335,7 +335,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.cartoons]",
-        "zeile": 83
+        "zeile": 76
       }
     ],
     "tests": [
@@ -349,7 +349,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.ohneSynchro]",
-        "zeile": 83
+        "zeile": 76
       }
     ],
     "tests": [
@@ -363,7 +363,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.ohneSynchro, ...b.cartoons]",
-        "zeile": 83
+        "zeile": 76
       }
     ],
     "tests": [
@@ -377,7 +377,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "for (const t of b.titles) if (t.franchiseId != null) glieder",
         "ersetze": "for (const t of b.titles) if (t.franchiseId) glieder",
-        "zeile": 87
+        "zeile": 80
       }
     ],
     "tests": [
@@ -391,7 +391,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(glieder.get(t.franchiseId) ?? 0) + 1)",
         "ersetze": "(glieder.get(t.franchiseId) ?? 0) + 2)",
-        "zeile": 87
+        "zeile": 80
       }
     ],
     "tests": [
@@ -405,7 +405,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 0 && !b.franchises",
-        "zeile": 88
+        "zeile": 81
       }
     ],
     "tests": [
@@ -419,7 +419,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 2 && !b.franchises",
-        "zeile": 88
+        "zeile": 81
       }
     ],
     "tests": [
@@ -433,7 +433,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "> 1 && !b.franchises[t.franchiseId]",
         "ersetze": "> 1 && b.franchises[t.franchiseId]",
-        "zeile": 88
+        "zeile": 81
       }
     ],
     "tests": [
@@ -447,7 +447,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": " && !b.franchises[t.franchiseId]) treffer",
         "ersetze": ") treffer",
-        "zeile": 88
+        "zeile": 81
       }
     ],
     "tests": [
@@ -461,7 +461,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `titel:${t.id}`",
         "ersetze": "schluessel: `reihe:${t.id}`",
-        "zeile": 88
+        "zeile": 81
       }
     ],
     "tests": [
@@ -475,7 +475,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "if (!bekannt.has(g.id))",
         "ersetze": "if (bekannt.has(g.id))",
-        "zeile": 89
+        "zeile": 82
       }
     ],
     "tests": [
@@ -489,7 +489,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `reihe:${fid}:${g.id}`",
         "ersetze": "schluessel: `reihe:${fid}`",
-        "zeile": 89
+        "zeile": 82
       }
     ],
     "tests": [
@@ -503,7 +503,7 @@
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length",
         "ersetze": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length + b.ohneSynchro.length",
-        "zeile": 90
+        "zeile": 83
       }
     ],
     "tests": [

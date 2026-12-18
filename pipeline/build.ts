@@ -17,6 +17,7 @@ import { schreibeCoverLuecken } from './bau/13-11-cover-luecken.ts'
 import { schreibeMaengel } from './bau/13-12-maengel.ts'
 import { schreibeOhneWeg } from './bau/13-13-ohne-weg.ts'
 import { schreibeDatenbankKacheln } from './bau/13-14-datenbank-kacheln.ts'
+import { schreibeDatenbankKopf } from './bau/13-14-1-datenbank-kopf.ts'
 import { schreibeKatalogPruefliste } from './bau/13-15-katalog-pruefliste.ts'
 import { schreibeAboFeeds } from './bau/14-ics.ts'
 import { pruefeSchalter } from './bau/phasen-zustand.ts'
@@ -55,6 +56,7 @@ function liefereAus({ synchro, quarantaene, ...rest }: Phasenergebnis): void {
   schreibeMaengel()
   schreibeOhneWeg()
   schreibeDatenbankKacheln()
+  schreibeDatenbankKopf()
   schreibeKatalogPruefliste()
 }
 

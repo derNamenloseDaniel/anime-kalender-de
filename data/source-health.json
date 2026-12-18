@@ -6,8 +6,8 @@
     "lastError": "Kalender leer, Archiv kennt 72 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 345, vostf 182"
   },
   "anime2you": {
-    "lastOk": "2026-12-17T23:04:29.765Z",
-    "lastRun": "2026-12-17T23:04:29.765Z",
+    "lastOk": "2026-12-18T00:02:14.237Z",
+    "lastRun": "2026-12-18T00:02:14.237Z",
     "lastCount": 39
   },
   "anisearch": {
@@ -85,7 +85,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-14T06:12:37.005Z",
-    "lastRun": "2026-12-17T23:19:55.887Z",
+    "lastRun": "2026-12-18T00:13:28.622Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -114,14 +114,14 @@
     "lastCount": 13
   },
   "vorfaelle": {
-    "lastOk": "2026-12-17T23:19:51.771Z",
-    "lastRun": "2026-12-17T23:19:51.771Z",
+    "lastOk": "2026-12-18T00:13:24.525Z",
+    "lastRun": "2026-12-18T00:13:24.525Z",
     "lastCount": 0,
     "leerSeit": "2026-12-16T22:43:22.153Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-17T23:04:06.881Z",
-    "lastRun": "2026-12-17T23:04:06.881Z",
+    "lastOk": "2026-12-18T00:01:53.249Z",
+    "lastRun": "2026-12-18T00:01:53.249Z",
     "lastCount": 249
   },
   "cartoons": {
@@ -140,8 +140,8 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-17T23:04:34.644Z",
-    "lastRun": "2026-12-17T23:04:34.644Z",
+    "lastOk": "2026-12-18T00:02:18.115Z",
+    "lastRun": "2026-12-18T00:02:18.115Z",
     "lastCount": 293
   },
   "tv-de": {
@@ -151,8 +151,8 @@
     "lastError": "gesperrt (HTTP 403)"
   },
   "toggo": {
-    "lastOk": "2026-12-17T04:11:47.963Z",
-    "lastRun": "2026-12-17T04:11:47.963Z",
+    "lastOk": "2026-12-18T00:23:14.587Z",
+    "lastRun": "2026-12-18T00:23:14.587Z",
     "lastCount": 24
   },
   "wikipedia-folgen": {
@@ -176,8 +176,8 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-17T23:04:05.361Z",
-    "lastRun": "2026-12-17T23:04:05.361Z",
+    "lastOk": "2026-12-18T00:01:51.768Z",
+    "lastRun": "2026-12-18T00:01:51.768Z",
     "lastCount": 61
   },
   "adn-news": {
@@ -186,8 +186,8 @@
     "lastCount": 58
   },
   "messbelege": {
-    "lastOk": "2026-12-17T23:04:32.973Z",
-    "lastRun": "2026-12-17T23:04:32.973Z",
+    "lastOk": "2026-12-18T00:02:16.855Z",
+    "lastRun": "2026-12-18T00:02:16.855Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

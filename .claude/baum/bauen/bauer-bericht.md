@@ -13,3 +13,4 @@ Detail zu `.claude/agents/bauer.md`; Wortlaut aus dem Kern (13.12.2026, Token-Di
 - Fertig, sobald die Checks grün sind und der CI-Prüfer auf dem Kopf „ok“ sagt: sofort berichten. Jeden „Fertig, wenn“-Punkt mit Ort abhaken.
 - Bericht über SubagentHandback, höchstens zehn Zeilen, Deutsch: Ergebnis / Beleg / Offen, „Schätzung vs. Ist“, „Prozesse: keine übrig“, Rückblick in höchstens fünf Zeilen (`.claude/skills/prueftisch/SKILL.md`).
 - Fehlermeldung von Daniel: Ursache, Klasse, Fix, Wächter mit Mutationsprobe, Lehre (Skill `korrektur-schaerft-die-regel` 4c).
+- **Änderung unter docs/: vor jedem Push `node tools/md-groesse.mjs`** (Wissensdateien dürfen nicht wachsen; PRs 7130, 7142, 7144, 7145 waren am 17.12.2026 rot, weil betrieb.md/maengel.md wuchsen; N-450).

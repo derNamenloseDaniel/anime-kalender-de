@@ -9,6 +9,7 @@
  */
 import { checkStand, urteile, urteileAufKopf } from './liegegut.mjs'
 import { NEU_ZEILE } from './ratsche-main.mjs'
+import { roteDateien } from './pr-kettenlog-rot.mjs'
 
 export const MAX_ZUG = 16 // Messung 06.11.2026: Kette Median 10 min, Maximum 16 min; 16 PRs je Fahrt ≈ 96 je Stunde bei zwei Läufen im Takt.
 
@@ -277,38 +278,17 @@ export function probeNummer(nachricht) {
 /** Rote Prüfung der ersten Probe aus der Nachricht der zweiten, sonst ''. */
 export const ersteProbeRot = (nachricht) => String(nachricht ?? '').split('\n')[0].split(PROBE_ROT)[1] ?? ''
 
-const TESTDATEI = /[\w.-]+\.test\.(?:m?js|tsx?)/g
-const testdateien = (text) => String(text).match(TESTDATEI) ?? []
 const ZEITSTEMPEL = /^\d{4}-\d\d-\d\dT[\d:.]+Z ?/
-const ROTE_ZEILE = /^\s*(?:FEHL|not ok|✖|✗)\s+(?:\d+ - )?(.*)$/
 
 /**
- * Testdateien einer roten Zeile (FEHL, not ok, ✖, ✗): steht eine in der Zeile selbst, diese; sonst nennt die letzte Befehlszeile davor („> tsx tools/x.test.ts“)
- * genau eine, diese; sonst sucht `findeDatei(Text)` die Datei mit dem Text der Zeile, bei einer &&-Kette nur unter deren Dateien. Nichts gefunden → [].
- * Fall 13.12.2026: npm druckt die ganze Kette check:worker in eine Zeile, die FEHL-Zeile selbst nennt keine Datei.
+ * Rote Prüfungen als Lesetext je Job: `Job (datei, …)` mit genau den Dateien, die ein Sammelwächter mit Exit ≠ 0 nennt (roteDateien aus
+ * tools/pr-kettenlog-rot.mjs, dieselbe Regel wie kettenlog.txt); ohne solchen Block `Job (roter Test unbekannt)`, nie ein geratener Name.
+ * N-439 (Halt 17.12.2026 01:01Z, Kettenlauf 49944746302): Vorher nannte ein Rückfall die ersten drei Testdateien der Meldung, drei grüne statt laeufe-abruf.test.mjs.
  */
-function dateienDerRotenZeile(text, befehl, findeDatei) {
-  const inZeile = testdateien(text)
-  if (inZeile.length) return inZeile
-  const kette = testdateien(befehl)
-  if (kette.length === 1) return kette
-  const gefunden = (findeDatei(text) ?? []).map((d) => d.split('/').pop()).filter((d) => kette.length === 0 || kette.includes(d))
-  return gefunden.length <= 3 ? gefunden : []
-}
-
-/** Rote Prüfungen als Lesetext je Job: `Job (Testdatei, …)`. Vorrang hat die Datei der roten Zeile (dateienDerRotenZeile), sonst die ersten Testdateien der Meldung (bis zu drei). */
-export function rotePruefungen(jobs, findeDatei = () => []) {
+export function rotePruefungen(jobs) {
   return jobs.map((j) => {
-    const meldung = String(j.meldung ?? '')
-    let befehl = ''
-    const rot = []
-    for (const zeile of meldung.split('\n').map((z) => z.replace(ZEITSTEMPEL, ''))) {
-      if (zeile.startsWith('> ')) befehl = zeile
-      const m = ROTE_ZEILE.exec(zeile)
-      if (m) rot.push(...dateienDerRotenZeile(m[1].trim(), befehl, findeDatei))
-    }
-    const dateien = [...new Set(rot.length ? rot : testdateien(meldung))].slice(0, 3)
-    return dateien.length ? `${j.name} (${dateien.join(', ')})` : j.name
+    const dateien = roteDateien(String(j.meldung ?? '').split('\n').map((z) => z.replace(ZEITSTEMPEL, '')))
+    return `${j.name} (${dateien.length ? dateien.join(', ') : 'roter Test unbekannt'})`
   })
 }
 

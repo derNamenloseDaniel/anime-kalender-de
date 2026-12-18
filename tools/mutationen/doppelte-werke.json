@@ -1,0 +1,625 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:26 Gruppen: Titel ohne Schlüssel mitgezählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "if (k) (gruppen",
+        "ersetze": "if (true) (gruppen",
+        "zeile": 26
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:29 Titel ohne Reihe zählen als eine Reihe",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "t.franchiseId ?? -t.id",
+        "ersetze": "t.franchiseId ?? 0",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:29 Reihe ignoriert, jeder Titel eine eigene",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "g.map((t) => t.franchiseId ?? -t.id)",
+        "ersetze": "g.map((t) => -t.id)",
+        "zeile": 29
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:30 Ausnahme verbundener Staffeln entfernt (jede Gruppe ab zwei Titeln)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": ".filter(([, g]) => reihen(g) > 1)",
+        "ersetze": ".filter(([, g]) => g.length > 1)",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:30 Grenze: erst ab drei Reihen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "reihen(g) > 1",
+        "ersetze": "reihen(g) > 2",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:30 Grenze: auch eine Reihe allein",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "reihen(g) > 1",
+        "ersetze": "reihen(g) > 0",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:30 Marke: niedrigste statt höchste Kennung",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "Math.max(...g.map((t) => t.id))",
+        "ersetze": "Math.min(...g.map((t) => t.id))",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:30 Fundschlüssel ohne Art",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "schluessel: `${art}:${k}`",
+        "ersetze": "schluessel: `${k}`",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:30 Text nennt nur den ersten Titel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "g.map((t) => `${name(t)} [${t.id}]`).join(' / ')",
+        "ersetze": "g.slice(0, 1).map((t) => `${name(t)} [${t.id}]`).join(' / ')",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:40 Einzelwerk: Jahr statt Namen als Kern",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "? `${t.episodes}|${t.jpYear}` : `${t.titleRomaji?.toLowerCase()}|${t.jpYear}`",
+        "ersetze": "? `${t.episodes}|${t.jpYear}` : `${t.jpYear}`",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:40 Mehrteiler: Folgenzahl nicht im Kern",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "? `${t.episodes}|${t.jpYear}` :",
+        "ersetze": "? `${t.jpYear}` :",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:40 Mehrteiler: Jahr nicht im Kern",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "? `${t.episodes}|${t.jpYear}` :",
+        "ersetze": "? `${t.episodes}` :",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:40 Grenze Einzelwerk: ab einer Folge Mehrteiler",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "(t.episodes ?? 0) > 1",
+        "ersetze": "(t.episodes ?? 0) > 0",
+        "zeile": 40
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:42 MAL: Format nicht im Schlüssel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "`${t.malId}|${t.format}|${kern(t)}`",
+        "ersetze": "`${t.malId}|${kern(t)}`",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:42 MAL: Kern nicht im Schlüssel (Specials gleich Hauptserie)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "`${t.malId}|${t.format}|${kern(t)}`",
+        "ersetze": "`${t.malId}|${t.format}`",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:42 MAL-Gruppe entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "t.malId ? `${t.malId}|${t.format}|${kern(t)}` : undefined",
+        "ersetze": "undefined",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:43 aniSearch: Kern nicht im Schlüssel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "`${t.anisearchId}|${kern(t)}`",
+        "ersetze": "`${t.anisearchId}`",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:43 aniSearch-Gruppe entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "t.anisearchId ? `${t.anisearchId}|${kern(t)}` : undefined",
+        "ersetze": "undefined",
+        "zeile": 43
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:44 Name+Jahr: Jahr nicht verlangt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "t.titleRomaji && t.jpYear ?",
+        "ersetze": "t.titleRomaji ?",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:44 Name+Jahr: Format nicht im Schlüssel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "|${t.jpYear}|${t.format}`",
+        "ersetze": "|${t.jpYear}`",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:44 Name+Jahr: Schreibweise zählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "${t.titleRomaji.toLowerCase()}|${t.jpYear}|${t.format}",
+        "ersetze": "${t.titleRomaji}|${t.jpYear}|${t.format}",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:44 Name+Jahr-Gruppe entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "t.titleRomaji && t.jpYear ? `${t.titleRomaji.toLowerCase()}|${t.jpYear}|${t.format}` : undefined",
+        "ersetze": "undefined",
+        "zeile": 44
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:46 Bestandsmenge aus Slugs statt Kennungen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "new Set(titles.map((t) => t.id))",
+        "ersetze": "new Set(titles.map((t) => t.slug))",
+        "zeile": 46
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:50 beides: nie gemeldet",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "if (ids.has(o.id))",
+        "ersetze": "if (false)",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:50 beides: Marke auf der Kennung plus eins",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "marke: o.id, schluessel: `beides:",
+        "ersetze": "marke: o.id + 1, schluessel: `beides:",
+        "zeile": 50
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:51 MAL-beides: Folgenzahl nicht verglichen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "im.episodes === o.episodes && ",
+        "ersetze": "",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:51 MAL-beides: Jahr nicht verglichen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": " && im.jpYear === o.jpYear",
+        "ersetze": "",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:51 MAL-beides: Folgenzahl verneint",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "im.episodes === o.episodes",
+        "ersetze": "im.episodes !== o.episodes",
+        "zeile": 51
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:52 MAL-beides: Marke auf dem Bestandstitel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "marke: o.id, schluessel: `MAL-beides:",
+        "ersetze": "marke: im.id, schluessel: `MAL-beides:",
+        "zeile": 52
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:54 Nenner nur Bestand",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "titles.length + ohneSynchro.length",
+        "ersetze": "titles.length",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:54 Nenner nur Toggle plus eins",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "titles.length + ohneSynchro.length",
+        "ersetze": "titles.length + 1",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:66 Urteil: Bekannt-Liste ignoriert",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "treffer.filter((t) => !bekannt.has(t.schluessel))",
+        "ersetze": "treffer.slice()",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:66 Urteil: Bekannt-Liste umgekehrt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "treffer.filter((t) => !bekannt.has(t.schluessel))",
+        "ersetze": "treffer.filter((t) => bekannt.has(t.schluessel))",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "doppelte-werke.ts:66 Urteil: bekannte Funde nicht gezählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/doppelte-werke.ts",
+        "suche": "vomDetektiv: treffer.filter((t) => bekannt.has(t.schluessel)).length",
+        "ersetze": "vomDetektiv: 0",
+        "zeile": 66
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:19 leere Titelliste ist grün",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "if (!titles.length) {",
+        "ersetze": "if (false) {",
+        "zeile": 19
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:24 Blindprüfung entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "if (!titles.some((t) => t.malId || t.anisearchId || (t.titleRomaji && t.jpYear))) {",
+        "ersetze": "if (false) {",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:24 Blindprüfung ohne Name und Jahr",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "|| (t.titleRomaji && t.jpYear)",
+        "ersetze": "",
+        "zeile": 24
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:30 Bekannt-Liste aus dem Block DD-08",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "['DD-07']",
+        "ersetze": "['DD-08']",
+        "zeile": 30
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:31 Bekannt-Liste nicht übergeben",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "new Set(Object.keys(bekannt))",
+        "ersetze": "new Set()",
+        "zeile": 31
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:35 Marke entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "  melde(f.marke, 'doppelte-werke', `Werk doppelt im Bestand (${f.schluessel})`)\n",
+        "ersetze": "",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:35 Marke auf der falschen Kennung",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "melde(f.marke,",
+        "ersetze": "melde(f.marke + 1,",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:37 Exit 1 bei neuem Fund entfernt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "if (urteil.neu.length) {",
+        "ersetze": "if (false) {",
+        "zeile": 37
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "check-doppelte-werke-bestand.ts:38 Zähler nennt alle Funde statt der neuen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/check-doppelte-werke-bestand.ts",
+        "suche": "`VERSTÖSSE: ${urteil.neu.length}`",
+        "ersetze": "`VERSTÖSSE: ${treffer.length}`",
+        "zeile": 38
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-doppelte-werke-regel.ts"
+    ]
+  },
+  {
+    "name": "regeln-titel.ts:35 Detektiv reicht den Toggle nicht weiter",
+    "aenderungen": [
+      {
+        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "suche": "doppelteWerke(b.titles, b.ohneSynchro)",
+        "ersetze": "doppelteWerke(b.titles, [])",
+        "zeile": 35
+      }
+    ],
+    "tests": [
+      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
+    ]
+  }
+]

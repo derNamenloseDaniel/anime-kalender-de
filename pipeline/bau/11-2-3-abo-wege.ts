@@ -5,6 +5,7 @@ import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { dubKey, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { plattformVon } from '../lib/cartoons.ts'
 import { hatStreamingWeg } from '../../tools/streaming-weg-zaehlen.mjs'
+import type { JwDateiAngebot, JwDateiEintrag, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
 /** Der Kanalname eines Amazon-Kanal-Angebots in der Schreibweise der Wege („ADN“, „aniverse“), sonst `undefined`. */
 export function amazonKanal(anbieter: string): string | undefined {
@@ -14,7 +15,7 @@ export function amazonKanal(anbieter: string): string | undefined {
   return /^Aniverse$/i.test(name) ? 'aniverse' : name
 }
 
-export type JwAbo = { ohneTreffer?: boolean; angebote?: { anbieter: string; art: string; url?: string; audio?: string[] }[] }
+export type JwAbo = JwDateiTeil<JwDateiEintrag, never, 'ohneTreffer'> & { angebote?: JwDateiTeil<JwDateiAngebot, 'anbieter' | 'art', 'url' | 'audio'>[] }
 
 /**
  * Die jüngsten Ja-Handbelege ohne eigene Adresse, je `anilistId|platform`. Ein Weg, den dieser Lauf erst anlegt, kam an der

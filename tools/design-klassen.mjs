@@ -27,6 +27,33 @@ const HINWEIS =
 
 const HEX_AUSNAHMEN = /(^|\/)(detail\/pillen\.tsx|filter\/Flagge\.tsx|de-flagge\.tsx|styles\.css)$/
 
+/**
+ * Hex-Werte, die als Ausnahme gelten: nur genau diese Werte in genau dieser Datei (Pfad relativ zu `web/src`).
+ * Jeder andere Hex, auch in derselben Datei, zählt weiter. Neue Einträge nur mit Grund.
+ */
+export const HEX_AUSNAHMEN_LISTE = [
+  {
+    datei: 'components/kalender/PosterKarte.tsx',
+    hex: ['#888'],
+    grund: 'Fallback für eine Anbieterfarbe ohne Eintrag; die Farbe läuft in anbieterVerlauf und bekommt dort Hex-Alpha, ein Token ginge nicht.',
+  },
+  {
+    datei: 'components/ui.tsx',
+    hex: ['#111', '#fff'],
+    grund: 'Schrift auf der dynamischen Anbieterfarbe (je nach Helligkeit); der Hintergrund ist zur Laufzeit gesetzt, daher kein festes Token.',
+  },
+  {
+    datei: 'lib/anbieter-kachel.ts',
+    hex: ['#888'],
+    grund: 'Fallback der Mischfarbe, wenn keine Anbieterfarbe vorliegt; die Farbe wird weiter mit Hex-Alpha (`${farbe}55`) verlängert.',
+  },
+  {
+    datei: 'lib/kontrast.ts',
+    hex: ['#111', '#fff'],
+    grund: 'Rückgabe der Kontrastrechnung gegen Weiß (255) und fast Schwarz (17); die Werte müssen zu den Zahlen der Rechnung passen, kein Token.',
+  },
+]
+
 /** Je Muster: Name, Regex, optional ein Filter auf den Pfad relativ zu `web/src`. */
 export const MUSTER = [
   ...FARBEN.map((f) => ({ name: `${f}-`, regex: farbklasse(f) })),
@@ -88,6 +115,11 @@ function ohneKommentare(text, endung) {
   return aus
 }
 
+/** Ist dieser Hex-Wert in dieser Datei eine begründete Ausnahme (HEX_AUSNAHMEN_LISTE)? */
+function hexAusnahme(pfad, wert) {
+  return HEX_AUSNAHMEN_LISTE.some((e) => e.datei === pfad && e.hex.includes(wert.toLowerCase()))
+}
+
 function dateien(ordner) {
   return readdirSync(ordner, { withFileTypes: true }).flatMap((e) => {
     const pfad = join(ordner, e.name)
@@ -105,9 +137,10 @@ export function fundstellen(quelle) {
     const code = ohneKommentare(text, pfad.split('.').pop())
     for (const m of MUSTER) {
       if (m.gilt && !m.gilt(pfad)) continue
-      // Hex-Farben zählen nur im Code: „#842“ im Kommentar ist eine Issue-Nummer.
-      const quelltext = m.gilt ? code : text
+      // Nur der Code zählt: „#842“ im Kommentar ist eine Issue-Nummer, „text-slate-900“ im Kommentar keine Klasse.
+      const quelltext = code
       for (const treffer of quelltext.matchAll(m.regex)) {
+        if (m.gilt && hexAusnahme(pfad, treffer[0])) continue
         funde[m.name].push(`${pfad}:${quelltext.slice(0, treffer.index).split('\n').length}`)
       }
     }

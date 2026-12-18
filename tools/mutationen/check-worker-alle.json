@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "schritteAus: Kette nur an „ && “ getrennt (a &&b bliebe ein Schritt)", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 21, "suche": "split('&&')", "ersetze": "split(' && ')" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "fuehreAus: roter Exit-Code zählt nicht", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 37, "suche": "if (status !== 0)", "ersetze": "if (status > 99)" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "fuehreAus: Status null (Signal) zählt als grün", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 37, "suche": "if (status !== 0)", "ersetze": "if (status)" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "fuehreAus: Exit-Code geht verloren", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 37, "suche": "status: status ?? 1", "ersetze": "status: 1" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "schlusszeilen: grüne Schlusszeile bei Rot", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 44, "suche": "rote.length === 0", "ersetze": "rote.length < 3" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "schlusszeilen: Schlusszeile zählt falsch (rote statt Schritte)", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 45, "suche": "${rote.length} von ${anzahl}", "ersetze": "${rote.length} von ${rote.length}" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "schlusszeilen: Liste „  - Schritt“ fehlt", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 45, "suche": ", ...rote.map((r) => `  - ${r.schritt}`)", "ersetze": "" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "schlusszeilen: Datei-Zeile ohne Exit-Code in bekannter Form", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 46, "suche": "(Exit ${r.status})", "ersetze": "(${r.status})" }], "tests": ["node tools/check-worker-alle.test.mjs"] },
+  { "name": "hauptlauf: Exit 0 trotz Rot", "aenderungen": [{ "datei": "tools/check-worker-alle.mjs", "zeile": 74, "suche": "gruen ? 0 : 1", "ersetze": "0" }], "tests": ["node tools/check-worker-alle.test.mjs"] }
+]

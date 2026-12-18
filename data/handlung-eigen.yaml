@@ -1224,7 +1224,7 @@
     - name: AniList
       url: https://anilist.co/anime/119837
 
-- id: 209499 # Tank Chair (2026, TV, ~25 min je Folge; Folgenzahl offen)
+- id: 209499 # Tank Chair (2026, TV, ~25 min je Folge; 12 Folgen laut Anime2You 21.11.2026)
   umfang: titel
   lizenz: CC BY-SA 4.0
   text: >-
@@ -2038,3 +2038,27 @@
       url: https://anilist.co/anime/209980
     - name: Wikipedia (EN)
       url: https://en.wikipedia.org/wiki/I_Got_a_Cheat_Skill_in_Another_World_and_Became_Unrivaled_in_the_Real_World,_Too
+
+# --- Runde 17.12.2026 (Auftrag N-444, zweite Hälfte): AniList-API und Wikipedia (EN) je Eintrag gelesen; `node tools/handlung-ueberschneidung.mjs` je Eintrag; ausgelassen ohne lesbare Quelle mit Handlung aus zwei Familien: 5000002, 10015166, 10019845, 10019909, 10020137, 10020560, 10021154 ---
+
+- id: 213052 # Dengeki Daisy (TV, Start 09.01.2027 angekündigt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Romantische Komödie nach dem Shōjo-Manga von Kyousuke Motomi, der zwischen 2007 und 2013 erschien. Umgesetzt wird sie von Studio Deen; im japanischen Fernsehen soll sie am 9. Januar 2027 beginnen und über zwei Staffelhälften am Stück laufen. Seit ihr großer Bruder tot ist, hat die Oberschülerin Teru Kurebayashi keine Familie mehr. Trost findet sie bei einem Unbekannten, der sich Daisy nennt und ihr über das geerbte Handy des Bruders schreibt. Nachdem sie in der Schule ein Fenster zu Bruch gebracht hat, muss Teru den Schaden abarbeiten, und zwar als Gehilfin des launischen Hausmeisters Tasuku Kurosaki. Er scheucht sie herum, hilft ihr aber, wann immer es darauf ankommt. Aus dem Gespann wird langsam ein Paar wider Willen, doch Kurosaki hält Abstand: Er glaubt, am Tod ihres Bruders schuld zu sein.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/213052
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Dengeki_Daisy
+
+- id: 213752 # MARRIAGETOXIN Season 2 (TV, Start 05.01.2027 angekündigt)
+  umfang: titel
+  lizenz: CC BY-SA 4.0
+  text: >-
+    Fortsetzung der Actionkomödie nach dem Manga von Joumyaku (Text) und Mizuki Yoda (Zeichnungen), der seit 2022 auf Shōnen Jump+ erscheint. Produziert wird sie erneut bei Bones Film, das schon die zwischen April und Juni 2026 ausgestrahlte Auftaktstaffel umsetzte; angekündigt wurde die Fortsetzung direkt nach deren Finale, als Sendebeginn in Japan gilt der 5. Januar 2027. Hikaru Gero ist Erbe einer Giftmischer-Sippe, die zu den fünf großen Familien der Auftragsmörder gehört, und soll endlich heiraten und für Nachwuchs sorgen. Damit diese Pflicht nicht an seiner jüngeren Schwester Akari hängen bleibt, macht er sich selbst auf Brautsuche. Unterricht im Werben gibt ihm ausgerechnet Mei Kinosaki, ein Heiratsschwindler in Frauenkleidern, den er eigentlich hätte töten sollen. In der zweiten Staffel greift die Familie Gero selbst stärker ins Geschehen ein.
+  quellen:
+    - name: AniList
+      url: https://anilist.co/anime/213752
+    - name: Wikipedia (EN)
+      url: https://en.wikipedia.org/wiki/Marriagetoxin

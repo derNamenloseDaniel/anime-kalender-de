@@ -6,6 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { kopfZeiten, liegtZeile, meldeLiegt } from './liegegut.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -95,7 +96,7 @@ console.log('liegt-wachphase: eigener Prozess laeufe-aufraeumen --trocken')
     fs.writeFileSync(path.join(werk, 'daten.json'), JSON.stringify(d))
     const schreiblast = path.join(werk, 'schreiblast.json') // frischer Stand, sonst fragt die Wache gh (Kulisse kennt die Abfrage nicht)
     fs.writeFileSync(schreiblast, JSON.stringify({ zeit: Date.now(), werte: { commits: 0, prs: 0, kommentare: 0, laeufe: 0 } }))  // uhr-echt: die Wache prüft die Frische gegen die echte Uhr
-    const env = { ...process.env, ATTRAPPE_LOG: path.join(werk, 'log.txt'), ATTRAPPE_DATEN: path.join(werk, 'daten.json') }
+    const env = { ...process.env, ATTRAPPE_LOG: path.join(werk, 'log.txt'), ATTRAPPE_DATEN: path.join(werk, 'daten.json'), BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN }
     return spawnSync(process.execPath, ['--import', vorlader, '--import', pathToFileURL(abruf).href, skript, '--trocken', '--wurzel', werk, '--gesundheit', path.join(werk, 'fehlt.json'), '--schreiblast-speicher', schreiblast], { encoding: 'utf8', env })
   }
   const ok = starte(daten)

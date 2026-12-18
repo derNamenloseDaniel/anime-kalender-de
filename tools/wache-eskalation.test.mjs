@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { eskalation, eskalationsText, eskalationsZeilen } from './wache-eskalation.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const JETZT = Date.parse('2026-10-25T12:00:00Z')
 const vor = (minuten) => new Date(JETZT - minuten * 60_000).toISOString()
@@ -66,7 +67,7 @@ try {
   const fahre = (inhalt) => {
     const datei = join(wegwerf, 'gesundheit.json')
     writeFileSync(datei, JSON.stringify(inhalt))
-    return spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', datei, '--schreiblast-speicher', `${datei}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' } })
+    return spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', datei, '--schreiblast-speicher', `${datei}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
   }
   const alt = fahre({ 'cr-einzelwerke': { lastOk: '2026-01-01T00:00:00Z' }, 'cr-filmbloecke': { lastOk: '2026-01-01T00:00:00Z' }, frisch: { lastOk: '2999-12-31T00:00:00Z' } })
   assert.equal(alt.status, 0, alt.stderr)

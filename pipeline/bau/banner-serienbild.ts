@@ -25,3 +25,28 @@ export function serienbildFremd(t: Pick<Title, 'id' | 'episodes'>, zuordnung: Se
   const regulaer = f?.tmdbId === z.tmdbId ? (f.folgen ?? []).filter((x) => x.s > 0) : []
   return new Set(regulaer.map((x) => x.s)).size >= 2 && (t.episodes ?? 0) > 0 && t.episodes! < regulaer.length
 }
+
+/**
+ * Titel, die TMDB nur als Staffel einer Reihenserie führt: ohne eigene Kennung, aber mit Plakat — das kommt dann aus der Staffelwahl der Serie
+ * eines anderen Reihenteils (`staffelPlakate` in `pipeline/fetch-tmdb-poster.ts`). Ein Hintergrundbild dieses Teils gibt es dort nicht:
+ * `/tv/<Serie>/season/<n>/images` antwortet nur mit `posters` (geprüft 18.12.2026), und das Bild der Serie zeigt einen anderen Teil
+ * (`serienbildFremd`). Für sie ist „nie gesucht“ beim Banner so falsch wie bei `bildOhneTmdbWerk`.
+ */
+export function nurStaffelDerReihe(
+  titel: Pick<Title, 'id' | 'franchiseId'>[],
+  zuordnung: SerienZuordnung,
+  plakat: (id: number) => { p?: string } | null | undefined,
+): Set<number> {
+  const jeReihe = new Map<number, number[]>()
+  for (const t of titel) {
+    const reihe = t.franchiseId ?? t.id
+    jeReihe.set(reihe, [...(jeReihe.get(reihe) ?? []), t.id])
+  }
+  const kennung = (id: number): SerienZuordnung[string] => zuordnung[String(id)]
+  const aus = new Set<number>()
+  for (const teile of jeReihe.values()) {
+    if (!teile.some((id) => kennung(id)?.kind === 'tv' && kennung(id)?.tmdbId)) continue
+    for (const id of teile) if (!kennung(id)?.tmdbId && plakat(id)?.p) aus.add(id)
+  }
+  return aus
+}

@@ -40,6 +40,9 @@ Object.assign(MiniKnoten.prototype, { closest: () => null, querySelector: () => 
 Object.assign(globalThis, { cancelAnimationFrame() {} })
 ignoriereCss()
 const { DetailPanel } = await import('../web/src/components/DetailPanel.tsx')
+/* Im Mini-DOM lädt kein Bild: das Kopfbild gilt als da, sonst wartet `franchises.json` die Frist ab (`check-kopf-bild-lcp.ts`). */
+const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
+kopfBildFertig()
 const { kopfNameVon } = await import('../web/src/components/detail/reihen-namen.ts')
 
 let verletzt = 0

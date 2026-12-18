@@ -8,7 +8,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:119 Argumente getauscht mitAnisearchErsatz",
+  "name": "pipeline/bau/08-news-tv.ts:125 Argumente getauscht mitAnisearchErsatz",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -23,7 +23,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:119 Parameter am Aufrufort entfernt mitAnisearchErsatz (1. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:125 Parameter am Aufrufort entfernt mitAnisearchErsatz (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -38,7 +38,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:119 Parameter am Aufrufort entfernt mitAnisearchErsatz (2. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:125 Parameter am Aufrufort entfernt mitAnisearchErsatz (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -53,7 +53,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:145 Argumente getauscht lies",
+  "name": "pipeline/bau/08-news-tv.ts:151 Argumente getauscht lies",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -68,7 +68,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:145 Parameter am Aufrufort entfernt lies (1. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:151 Parameter am Aufrufort entfernt lies (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -83,7 +83,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:145 Parameter am Aufrufort entfernt lies (2. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:151 Parameter am Aufrufort entfernt lies (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -98,7 +98,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:145 Objekt-Eigenschaft entfernt shows",
+  "name": "pipeline/bau/08-news-tv.ts:151 Objekt-Eigenschaft entfernt shows",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -113,7 +113,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:147 Aufruf entfernt",
+  "name": "pipeline/bau/08-news-tv.ts:153 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -128,7 +128,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:147 Argumente getauscht adnZuordnen",
+  "name": "pipeline/bau/08-news-tv.ts:153 Argumente getauscht adnZuordnen",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -143,7 +143,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:147 Parameter am Aufrufort entfernt adnZuordnen (1. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:153 Parameter am Aufrufort entfernt adnZuordnen (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -158,7 +158,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:147 Parameter am Aufrufort entfernt adnZuordnen (2. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:153 Parameter am Aufrufort entfernt adnZuordnen (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -173,7 +173,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:147 Parameter am Aufrufort entfernt adnZuordnen (3. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:153 Parameter am Aufrufort entfernt adnZuordnen (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -188,7 +188,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Anweisung → if (false)",
+  "name": "pipeline/bau/08-news-tv.ts:154 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -203,7 +203,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Argumente getauscht mitAdnFolgen",
+  "name": "pipeline/bau/08-news-tv.ts:154 Argumente getauscht mitAdnFolgen",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -218,7 +218,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt mitAdnFolgen (1. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:154 Parameter am Aufrufort entfernt mitAdnFolgen (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -233,7 +233,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt mitAdnFolgen (2. von 2)",
+  "name": "pipeline/bau/08-news-tv.ts:154 Parameter am Aufrufort entfernt mitAdnFolgen (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -248,7 +248,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Argumente getauscht adnFolgenListe",
+  "name": "pipeline/bau/08-news-tv.ts:154 Argumente getauscht adnFolgenListe",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -263,7 +263,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt adnFolgenListe (1. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:154 Parameter am Aufrufort entfernt adnFolgenListe (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -278,7 +278,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt adnFolgenListe (2. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:154 Parameter am Aufrufort entfernt adnFolgenListe (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -293,7 +293,7 @@
   ]
  },
  {
-  "name": "pipeline/bau/08-news-tv.ts:148 Parameter am Aufrufort entfernt adnFolgenListe (3. von 3)",
+  "name": "pipeline/bau/08-news-tv.ts:154 Parameter am Aufrufort entfernt adnFolgenListe (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/bau/08-news-tv.ts",
@@ -1728,13 +1728,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:144 && → ||",
+  "name": "pipeline/lib/tv-termine.ts:148 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNr !== undefined && ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
     "ersetze": "ersatzNr !== undefined || ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
-    "zeile": 144
+    "zeile": 148
    }
   ],
   "tests": [
@@ -1743,13 +1743,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:144 !== → ===",
+  "name": "pipeline/lib/tv-termine.ts:148 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNr !== undefined",
     "ersetze": "ersatzNr === undefined",
-    "zeile": 144
+    "zeile": 148
    }
   ],
   "tests": [
@@ -1758,13 +1758,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:144 Argumente getauscht ersatzNummerGilt",
+  "name": "pipeline/lib/tv-termine.ts:148 Argumente getauscht ersatzNummerGilt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
     "ersetze": "ersatzNummerGilt(ersatzNr, eigene!.ersatz!, folge)",
-    "zeile": 144
+    "zeile": 148
    }
   ],
   "tests": [
@@ -1773,13 +1773,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:144 Parameter am Aufrufort entfernt ersatzNummerGilt (1. von 3)",
+  "name": "pipeline/lib/tv-termine.ts:148 Parameter am Aufrufort entfernt ersatzNummerGilt (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
     "ersetze": "ersatzNummerGilt(ersatzNr, folge)",
-    "zeile": 144
+    "zeile": 148
    }
   ],
   "tests": [
@@ -1788,13 +1788,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:144 Parameter am Aufrufort entfernt ersatzNummerGilt (2. von 3)",
+  "name": "pipeline/lib/tv-termine.ts:148 Parameter am Aufrufort entfernt ersatzNummerGilt (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
     "ersetze": "ersatzNummerGilt(eigene!.ersatz!, folge)",
-    "zeile": 144
+    "zeile": 148
    }
   ],
   "tests": [
@@ -1803,13 +1803,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:144 Parameter am Aufrufort entfernt ersatzNummerGilt (3. von 3)",
+  "name": "pipeline/lib/tv-termine.ts:148 Parameter am Aufrufort entfernt ersatzNummerGilt (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr, folge)",
     "ersetze": "ersatzNummerGilt(eigene!.ersatz!, ersatzNr)",
-    "zeile": 144
+    "zeile": 148
    }
   ],
   "tests": [
@@ -1818,13 +1818,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:145 Anweisung → if (false)",
+  "name": "pipeline/lib/tv-termine.ts:149 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "return adnNummer(eigene?.adn, folge) !== undefined",
     "ersetze": "{ if (false) return adnNummer(eigene?.adn, folge) !== undefined }",
-    "zeile": 145
+    "zeile": 149
    }
   ],
   "tests": [
@@ -1833,13 +1833,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:145 !== → ===",
+  "name": "pipeline/lib/tv-termine.ts:149 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, folge) !== undefined",
     "ersetze": "adnNummer(eigene?.adn, folge) === undefined",
-    "zeile": 145
+    "zeile": 149
    }
   ],
   "tests": [
@@ -1848,13 +1848,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:145 Argumente getauscht adnNummer",
+  "name": "pipeline/lib/tv-termine.ts:149 Argumente getauscht adnNummer",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, folge)",
     "ersetze": "adnNummer(folge, eigene?.adn)",
-    "zeile": 145
+    "zeile": 149
    }
   ],
   "tests": [
@@ -1863,13 +1863,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:145 Parameter am Aufrufort entfernt adnNummer (1. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:149 Parameter am Aufrufort entfernt adnNummer (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, folge)",
     "ersetze": "adnNummer(folge)",
-    "zeile": 145
+    "zeile": 149
    }
   ],
   "tests": [
@@ -1878,13 +1878,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:145 Parameter am Aufrufort entfernt adnNummer (2. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:149 Parameter am Aufrufort entfernt adnNummer (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, folge)",
     "ersetze": "adnNummer(eigene?.adn)",
-    "zeile": 145
+    "zeile": 149
    }
   ],
   "tests": [
@@ -1893,13 +1893,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:150 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tv-termine.ts:154 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adn ? nummerFuer(nummernNachTitel(adn, false), folge) : undefined",
     "ersetze": "adn ? undefined : nummerFuer(nummernNachTitel(adn, false), folge)",
-    "zeile": 150
+    "zeile": 154
    }
   ],
   "tests": [
@@ -1908,13 +1908,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:150 Argumente getauscht nummerFuer",
+  "name": "pipeline/lib/tv-termine.ts:154 Argumente getauscht nummerFuer",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummernNachTitel(adn, false), folge)",
     "ersetze": "nummerFuer(folge, nummernNachTitel(adn, false))",
-    "zeile": 150
+    "zeile": 154
    }
   ],
   "tests": [
@@ -1923,13 +1923,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummerFuer (1. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:154 Parameter am Aufrufort entfernt nummerFuer (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummernNachTitel(adn, false), folge)",
     "ersetze": "nummerFuer(folge)",
-    "zeile": 150
+    "zeile": 154
    }
   ],
   "tests": [
@@ -1938,13 +1938,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummerFuer (2. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:154 Parameter am Aufrufort entfernt nummerFuer (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummernNachTitel(adn, false), folge)",
     "ersetze": "nummerFuer(nummernNachTitel(adn, false))",
-    "zeile": 150
+    "zeile": 154
    }
   ],
   "tests": [
@@ -1953,13 +1953,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:150 Argumente getauscht nummernNachTitel",
+  "name": "pipeline/lib/tv-termine.ts:154 Argumente getauscht nummernNachTitel",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummernNachTitel(adn, false)",
     "ersetze": "nummernNachTitel(false, adn)",
-    "zeile": 150
+    "zeile": 154
    }
   ],
   "tests": [
@@ -1968,13 +1968,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:150 Parameter am Aufrufort entfernt nummernNachTitel (1. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:154 Parameter am Aufrufort entfernt nummernNachTitel (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummernNachTitel(adn, false)",
     "ersetze": "nummernNachTitel(false)",
-    "zeile": 150
+    "zeile": 154
    }
   ],
   "tests": [
@@ -1983,13 +1983,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 Anweisung → if (false)",
+  "name": "pipeline/lib/tv-termine.ts:155 Anweisung → if (false)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "return nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined",
     "ersetze": "{ if (false) return nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined }",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -1998,13 +1998,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tv-termine.ts:155 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? nr : undefined",
     "ersetze": "nr !== undefined && ersatzNummerGilt(adn!, nr, folge) ? undefined : nr",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2013,13 +2013,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 && → ||",
+  "name": "pipeline/lib/tv-termine.ts:155 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nr !== undefined && ersatzNummerGilt(adn!, nr, folge)",
     "ersetze": "nr !== undefined || ersatzNummerGilt(adn!, nr, folge)",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2028,13 +2028,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 !== → ===",
+  "name": "pipeline/lib/tv-termine.ts:155 !== → ===",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nr !== undefined",
     "ersetze": "nr === undefined",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2043,13 +2043,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 Argumente getauscht ersatzNummerGilt",
+  "name": "pipeline/lib/tv-termine.ts:155 Argumente getauscht ersatzNummerGilt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(adn!, nr, folge)",
     "ersetze": "ersatzNummerGilt(nr, adn!, folge)",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2058,13 +2058,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 Parameter am Aufrufort entfernt ersatzNummerGilt (1. von 3)",
+  "name": "pipeline/lib/tv-termine.ts:155 Parameter am Aufrufort entfernt ersatzNummerGilt (1. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(adn!, nr, folge)",
     "ersetze": "ersatzNummerGilt(nr, folge)",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2073,13 +2073,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 Parameter am Aufrufort entfernt ersatzNummerGilt (2. von 3)",
+  "name": "pipeline/lib/tv-termine.ts:155 Parameter am Aufrufort entfernt ersatzNummerGilt (2. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(adn!, nr, folge)",
     "ersetze": "ersatzNummerGilt(adn!, folge)",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2088,13 +2088,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:151 Parameter am Aufrufort entfernt ersatzNummerGilt (3. von 3)",
+  "name": "pipeline/lib/tv-termine.ts:155 Parameter am Aufrufort entfernt ersatzNummerGilt (3. von 3)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "ersatzNummerGilt(adn!, nr, folge)",
     "ersetze": "ersatzNummerGilt(adn!, nr)",
-    "zeile": 151
+    "zeile": 155
    }
   ],
   "tests": [
@@ -2103,13 +2103,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:202 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tv-termine.ts:206 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "s.folge ? adnNummer(eigene?.adn, s.folge) : undefined",
     "ersetze": "s.folge ? undefined : adnNummer(eigene?.adn, s.folge)",
-    "zeile": 202
+    "zeile": 206
    }
   ],
   "tests": [
@@ -2118,13 +2118,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:202 Argumente getauscht adnNummer",
+  "name": "pipeline/lib/tv-termine.ts:206 Argumente getauscht adnNummer",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, s.folge)",
     "ersetze": "adnNummer(s.folge, eigene?.adn)",
-    "zeile": 202
+    "zeile": 206
    }
   ],
   "tests": [
@@ -2133,13 +2133,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:202 Parameter am Aufrufort entfernt adnNummer (1. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:206 Parameter am Aufrufort entfernt adnNummer (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, s.folge)",
     "ersetze": "adnNummer(s.folge)",
-    "zeile": 202
+    "zeile": 206
    }
   ],
   "tests": [
@@ -2148,13 +2148,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:202 Parameter am Aufrufort entfernt adnNummer (2. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:206 Parameter am Aufrufort entfernt adnNummer (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "adnNummer(eigene?.adn, s.folge)",
     "ersetze": "adnNummer(eigene?.adn)",
-    "zeile": 202
+    "zeile": 206
    }
   ],
   "tests": [
@@ -2163,13 +2163,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 ?: Zweige vertauscht",
+  "name": "pipeline/lib/tv-termine.ts:207 ?: Zweige vertauscht",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "vorspannOhne ? (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)) : undefined",
     "ersetze": "vorspannOhne ? undefined : (nummerFuer(nummern, vorspannOhne) ?? ersatz ?? adn ?? nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne))",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2178,13 +2178,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Argumente getauscht nummerFuer",
+  "name": "pipeline/lib/tv-termine.ts:207 Argumente getauscht nummerFuer",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummern, vorspannOhne)",
     "ersetze": "nummerFuer(vorspannOhne, nummern)",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2193,13 +2193,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerFuer (1. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:207 Parameter am Aufrufort entfernt nummerFuer (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummern, vorspannOhne)",
     "ersetze": "nummerFuer(vorspannOhne)",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2208,13 +2208,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerFuer (2. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:207 Parameter am Aufrufort entfernt nummerFuer (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerFuer(nummern, vorspannOhne)",
     "ersetze": "nummerFuer(nummern)",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2223,13 +2223,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Argumente getauscht nummerAusMutter",
+  "name": "pipeline/lib/tv-termine.ts:207 Argumente getauscht nummerAusMutter",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
     "ersetze": "nummerAusMutter(vorspannOhne, wiki[String(s.nummernAus)])",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2238,13 +2238,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerAusMutter (1. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:207 Parameter am Aufrufort entfernt nummerAusMutter (1. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
     "ersetze": "nummerAusMutter(vorspannOhne)",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2253,13 +2253,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt nummerAusMutter (2. von 2)",
+  "name": "pipeline/lib/tv-termine.ts:207 Parameter am Aufrufort entfernt nummerAusMutter (2. von 2)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nummerAusMutter(wiki[String(s.nummernAus)], vorspannOhne)",
     "ersetze": "nummerAusMutter(wiki[String(s.nummernAus)])",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [
@@ -2268,13 +2268,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:203 Parameter am Aufrufort entfernt String (1. von 1)",
+  "name": "pipeline/lib/tv-termine.ts:207 Parameter am Aufrufort entfernt String (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "String(s.nummernAus)",
     "ersetze": "String()",
-    "zeile": 203
+    "zeile": 207
    }
   ],
   "tests": [

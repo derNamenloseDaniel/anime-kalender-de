@@ -4,9 +4,13 @@ import { type Title, type WatchLink } from '../../shared/types.ts'
 import { providerName, stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { wegVerneint } from '../lib/dub-confirmed.ts'
 import { plattformVon } from '../lib/cartoons.ts'
+import type { JwDateiAngebot, JwDateiEintrag, JwDateiStaffel, JwDateiTeil } from '../lib/jw-eintrag.ts'
 
-export type JwAngebot = { anbieter: string; art: string; url?: string; audio?: string[] }
-export type JwEintrag = { ohneTreffer?: boolean; jwId?: string; angebote?: JwAngebot[]; staffeln?: { nr?: number; folgen?: number; angebote?: JwAngebot[] }[] }
+export type JwAngebot = JwDateiTeil<JwDateiAngebot, 'anbieter' | 'art', 'url' | 'audio'>
+export type JwEintrag = JwDateiTeil<JwDateiEintrag, never, 'ohneTreffer' | 'jwId'> & {
+  angebote?: JwAngebot[]
+  staffeln?: (JwDateiTeil<JwDateiStaffel, never, 'nr' | 'folgen'> & { angebote?: JwAngebot[] })[]
+}
 
 /**
  * Händler, die bei JustWatch eine **Disc** verkaufen oder verleihen. Alle übrigen

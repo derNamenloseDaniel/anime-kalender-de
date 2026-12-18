@@ -626,8 +626,8 @@
   const schnell = setInterval(() => {
     if (++takte >= ANLAUF_TAKTE) {
       clearInterval(schnell)
-      // takt-ok: 2 s, ein Pfadtest, dann Vergleich mit dem Zustand; gemessen 16.12.2026 (`node tools/erweiterung-leerlauf-messen.mjs prime --profil`, 40 Zeilen): taucht nicht auf, < 0,01 ms/s
-      setInterval(takt, 2000)
+      /* Ruht verdeckt, außer im Frame (nur während eines Laufs) oder während eines Laufs (Merker wie PRIME_LAUF in amazon.js). */
+      globalThis.akSichtbarerTakt(takt, 2000, { auchVerdeckt: () => window !== window.top || globalThis.akMerkerDa('ak-prime-lauf') })
     }
     takt()
   }, 500)

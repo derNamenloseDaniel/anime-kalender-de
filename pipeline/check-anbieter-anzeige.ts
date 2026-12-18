@@ -125,6 +125,9 @@ Object.assign(globalThis, {
 })
 ignoriereCss()
 const { DetailPanel } = await import('../web/src/components/DetailPanel.tsx')
+/* Im Mini-DOM lädt kein Bild: das Kopfbild gilt als da, sonst wartet `franchises.json` die Frist ab (`check-kopf-bild-lcp.ts`). */
+const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
+kopfBildFertig()
 const echteUhr = festeUhr(`${HEUTE}T12:00:00Z`)
 const dom = installiereMiniDom(
   { ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), location: ort, scrollTo() {}, innerWidth: 400, innerHeight: 800, getComputedStyle: () => ({}) } as never,

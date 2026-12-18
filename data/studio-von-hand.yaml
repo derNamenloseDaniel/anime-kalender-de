@@ -185,3 +185,8 @@
     - https://www.themoviedb.org/movie/290462
     - https://de.wikipedia.org/wiki/Z_wie_Zorro
     - https://ja.wikipedia.org/wiki/%E5%BF%AB%E5%82%91%E3%82%BE%E3%83%AD_(%E3%82%A2%E3%83%8B%E3%83%A1)
+# Abruf 17.12.2026 (Auftrag N-449): ohne Animationsstudio, Beleg statt offenem Mangel.
+- id: 99643 # Ookami Heart (Musikvideo 2014): ja.wikipedia „ミュージックビデオはutomaruのイラストが使用された“ (Illustrationen von Utomaru), kein Animationsstudio genannt
+  ohneStudio: Musikvideo aus Illustrationen von Utomaru, kein Animationsstudio genannt
+  quellen:
+    - https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%AA%E3%82%AB%E3%83%9F%E3%83%8F%E3%83%BC%E3%83%88

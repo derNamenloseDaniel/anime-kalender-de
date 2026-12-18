@@ -6,6 +6,7 @@ import { type Ausloeser, ausloeserZeilen } from '../lib/ausloeser-zeilen.ts'
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 import { uebernehmeBezugswegAdressen } from './13-1-weg-adresse-bezugsweg.ts'
 import { type KanaeleJeSeite, primeSeiteMitKanalAbo } from './13-1-prime-kanal-abos.ts'
+import { type RtlKatalog, uebernehmeKatalogAdressen } from './13-1-weg-adresse-katalog.ts'
 
 /**
  * **Hat ein Termin keine eigene Adresse, nimmt seine Pille die des Weges desselben Titels** (11.10.2026, Reborn as a Space Mercenary:
@@ -39,10 +40,12 @@ function primeVerweisDesKanals(r: Release, titel: Title): string | undefined {
 
 /**
  * Prime-Termine auf die Video-Adresse richten (`amazonAdresseRichten`) und Terminen ohne Adresse die ihres Weges geben.
+ * Wege ohne Adresse füllen vorher Bezugsweg und RTL+-Katalog, damit automatische Termine dieselben Quellen haben wie Handtermine.
  * Gibt zurück, wie viele Adressen gerichtet wurden; die übernommenen stehen im Protokoll.
  */
-export function richteTerminAdressen(releases: Release[], titles: Title[], kanaele: KanaeleJeSeite = new Map()): number {
+export function richteTerminAdressen(releases: Release[], titles: Title[], kanaele: KanaeleJeSeite = new Map(), katalog: RtlKatalog = {}): number {
   uebernehmeBezugswegAdressen(titles)
+  uebernehmeKatalogAdressen(titles, katalog)
   const titelNachId = new Map(titles.map((t) => [t.id, t]))
   let gerichtet = 0
   let uebernommen = 0

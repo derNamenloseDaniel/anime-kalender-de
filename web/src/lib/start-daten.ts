@@ -17,8 +17,8 @@ const wochenansicht = (route: AppRoute): boolean => route.view === 'woche'
 const wochenStartMoeglich = (route: AppRoute): boolean => wochenansicht(route) && route.title === undefined
 
 /** Ob die Karten im Sichtfeld ihr Bild haben: Dann hat die Leitung Platz für die vollen Daten. */
-function sichtbareBilderFertig(): boolean {
-  const karten = [...document.querySelectorAll<HTMLImageElement>('article img')].filter((b) => {
+function sichtbareBilderFertig(bilder: string): boolean {
+  const karten = [...document.querySelectorAll<HTMLImageElement>(bilder)].filter((b) => {
     const r = b.getBoundingClientRect()
     return r.top < window.innerHeight && r.bottom > 0
   })
@@ -29,7 +29,7 @@ function sichtbareBilderFertig(): boolean {
  * Plant das Nachladen der vollen Daten: sobald die sichtbaren Karten ihr Bild haben (spätestens nach 6 s), im Leerlauf — oder sofort,
  * wenn jemand die Seite bedient (Tippen, Scrollen, Taste). Gibt die Aufräumfunktion zurück.
  */
-function planeNachladen(starte: () => void): () => void {
+export function planeNachladen(starte: () => void, bilder = 'article img'): () => void {
   const abbau: (() => void)[] = []
   const los = () => {
     abbau.forEach((a) => a())
@@ -41,7 +41,7 @@ function planeNachladen(starte: () => void): () => void {
   }
   const begonnen = Date.now()
   const takt = window.setInterval(() => {
-    if (!sichtbareBilderFertig() && Date.now() - begonnen < NACHLADEN_SPAETESTENS_MS) return
+    if (!sichtbareBilderFertig(bilder) && Date.now() - begonnen < NACHLADEN_SPAETESTENS_MS) return
     window.clearInterval(takt)
     /* Safari kennt requestIdleCallback nicht. */
     const hatLeerlauf = 'requestIdleCallback' in window

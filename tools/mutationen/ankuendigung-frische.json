@@ -1,0 +1,379 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:5 Frist: 89 statt 90 Tage",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 5,
+    "suche": "FRISCHE_TAGE = 90",
+    "ersetze": "FRISCHE_TAGE = 89",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:5 Frist: 91 statt 90 Tage",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 5,
+    "suche": "FRISCHE_TAGE = 90",
+    "ersetze": "FRISCHE_TAGE = 91",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:34 Auswahl: Termin heute zählt als künftig",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 34,
+    "suche": "firstEpisodeDate <= heute",
+    "ersetze": "firstEpisodeDate < heute",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:34 Auswahl: widerlegter Termin zählt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 34,
+    "suche": " || r.widerlegt",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:35 Zähler: geprüfte Termine werden nicht gezählt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 35,
+    "suche": "geprueft++",
+    "ersetze": "void 0",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:36 Quelldatum: gesehenAm vor aktualisiertAm",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 36,
+    "suche": "q.aktualisiertAm ?? q.veroeffentlichtAm ?? q.gesehenAm",
+    "ersetze": "q.gesehenAm ?? q.aktualisiertAm ?? q.veroeffentlichtAm",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:36 Quelldatum: älteste statt jüngste Quelle",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 36,
+    "suche": ".sort().at(-1)",
+    "ersetze": ".sort().at(0)",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:37 Frische: Grenztag zählt als alt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 37,
+    "suche": "juengste >= grenze",
+    "ersetze": "juengste > grenze",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:37 Frische: frische Quelle rettet nie",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 37,
+    "suche": "juengste >= grenze",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:38 Aktuell: Stand nicht nötig",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 38,
+    "suche": "q.stand === 'aktuell'",
+    "ersetze": "true",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:38 Aktuell: gesehenAm muss nicht frisch sein",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 38,
+    "suche": "q.gesehenAm >= grenze",
+    "ersetze": "true",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:38 Aktuell: Grenztag zählt als alt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 38,
+    "suche": "q.gesehenAm >= grenze",
+    "ersetze": "q.gesehenAm > grenze",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:38 Aktuell: alle Quellen müssen aktuell sein",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 38,
+    "suche": ".some(",
+    "ersetze": ".every(",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:39 Treffer: Slug fehlt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 39,
+    "suche": "slug: r.slug",
+    "ersetze": "slug: ''",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:39 Treffer: Name fehlt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 39,
+    "suche": "name: r.name",
+    "ersetze": "name: ''",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:39 Treffer: Anbieter fehlt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 39,
+    "suche": "platform: r.platform",
+    "ersetze": "platform: ''",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:39 Treffer: Termin fehlt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 39,
+    "suche": "termin: r.schedule.firstEpisodeDate",
+    "ersetze": "termin: ''",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:39 Treffer: jüngste Quelle fehlt",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 39,
+    "suche": "juengste, quellen",
+    "ersetze": "juengste: undefined, quellen",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:39 Treffer: Quellenzahl falsch",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 39,
+    "suche": "quellen: r.sources.length",
+    "ersetze": "quellen: 0",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "ankuendigung-frische.ts:41 Ergebnis: Treffer werden nicht zurückgegeben",
+    "datei": "pipeline/lib/ankuendigung-frische.ts",
+    "zeile": 41,
+    "suche": "return { geprueft, treffer }",
+    "ersetze": "return { geprueft, treffer: [] }",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:19 Bestand: nur der erste Termin gelesen",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 19,
+    "suche": "'releases.json'), 'utf8')) as Release[]",
+    "ersetze": "'releases.json'), 'utf8')).slice(0, 1) as Release[]",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:20 Leerlauf: leere Terminliste gilt als grün",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 20,
+    "suche": "!releases.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:25 Argument: --heute wird nicht gelesen",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 25,
+    "suche": "process.argv.indexOf('--heute')",
+    "ersetze": "-1",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:26 Argument: Wert wird um eins verschoben",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 26,
+    "suche": "process.argv[nachHeute + 1]",
+    "ersetze": "process.argv[nachHeute + 2]",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:26 Standard: heute ist ein fester alter Tag",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 26,
+    "suche": ": todayIso()",
+    "ersetze": ": '2020-01-01'",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:26 Standard: heute ist ein ferner Tag",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 26,
+    "suche": ": todayIso()",
+    "ersetze": ": '2200-01-01'",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:27 Argument: unlesbares Datum bleibt unbemerkt",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 27,
+    "suche": "!/^\\d{4}-\\d{2}-\\d{2}$/.test(heute)",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:33 Blindheit: Prüfung ohne künftige Termine bleibt grün",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 33,
+    "suche": "!geprueft",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:39 Meldung: ✖-Zeile ohne Slug",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 39,
+    "suche": "${t.platform}, ${t.slug})",
+    "ersetze": "${t.platform})",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:39 Meldung: ✖-Zeile ohne jüngste Quelle",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 39,
+    "suche": "${t.juengste ?? 'ohne Datum'} (${t.quellen}",
+    "ersetze": "(${t.quellen}",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:41 Marke: Slug-Kennung falsch zugeordnet",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 41,
+    "suche": "r.slug, r.titleId",
+    "ersetze": "r.name, r.titleId",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Aufruf von melde entfällt",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 44,
+    "suche": "melde(id, 'ankuendigung-frische', ",
+    "ersetze": "void (",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Prüfname geändert",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 44,
+    "suche": "'ankuendigung-frische'",
+    "ersetze": "'anderes'",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Grund ohne Termin",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 44,
+    "suche": "Termin ${t.slug} (${t.termin}): ",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:44 Marke: Kennung falsch",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 44,
+    "suche": "melde(id,",
+    "ersetze": "melde(id + 1,",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:46 Ausgang: Treffer-Bedingung verneint",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 46,
+    "suche": "if (treffer.length)",
+    "ersetze": "if (!treffer.length)",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  },
+  {
+    "name": "check-ankuendigung-frische-bestand.ts:48 Ausgang: Treffer bleiben ohne Exit 1",
+    "datei": "pipeline/check-ankuendigung-frische-bestand.ts",
+    "zeile": 48,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "npx tsx pipeline/check-ankuendigung-frische-regel.ts"
+    ]
+  }
+]

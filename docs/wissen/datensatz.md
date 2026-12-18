@@ -1669,8 +1669,3 @@ Ein Weg mit `url: ""` (Mangel `weg-ohne-adresse`) bekam bisher von keiner Runde 
 ## Befund des Sammlers kommt auch an spät entstandenen Crunchyroll-Wegen an (16.12.2026, Auftrag N-414)
 
 `beurteileOffeneCrVerweise` (`pipeline/bau/09-4-3-3-offene-verweise.ts`) wendet `data/crunchyroll-offene.json` an, aber nur auf Wege, die in Phase 09-4 schon am Titel stehen. JustWatch-Wege (11-2) und Termin-Wege entstehen danach und blieben ohne `dub`, obwohl der Sammler `dub: true` belegt hatte (Stand 16.12.2026: 6 Titel, 5 Adressen; K-On!! und K-On! The Movie standen deshalb im Mängel-Register als „sprachurteil-offen“). Der Code der frühen Runde war nicht schuld: Auf den Bestand angewandt setzt er `dub` für alle sechs. Seit N-414 übernimmt `befundAnSpaetenWegen` (`pipeline/bau/offene-befunde-spaet.ts`) in Schritt 13 neben `schliesseSpaeteLuecken` ein `dub: true`. An einer Adresse, die mehrere Titel teilen, nur wenn der Staffelname des Befunds (`gleicherBlock`) genau einem der Titel entspricht; nennt der Befund eine Folge („3. Klasse!“ für K-On! und K-On!!), bleibt der Weg offen und der Bau meldet die Zahl. Ein Nein setzt hier nichts. Zusicherung: `pipeline/check-cr-offene-spaet.ts`.
-
-
-## belege-entfernt.yaml sperrt das Paar für jede Quelle (18.12.2026)
-
-Chaika S2 (20719, B07MXMCF4V) trug `dub: true` ohne `dubBeleg`, obwohl der Eintrag seit 15.11. steht: Das Urteil aus Stufe 3 (`data/urteile.json`, `urteilSchliesstLuecken`) setzt `dub` je Titel und Anbieter und fragte die Liste nie. Fix: `bau/gesperrte-belege-streichen.ts` nimmt am Ende des Baus (13-schreiben, nach allen späten Setzstellen) jedem gesperrten Paar die Sprachangabe; `spracheOffenTrotzMeldung` kennt die Sperre ebenfalls. Probe gegen den Bestand: 248 Einträge, 1 Treffer (20719).

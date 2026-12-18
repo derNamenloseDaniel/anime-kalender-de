@@ -100,6 +100,8 @@ const weitere = () => [
   ...[5_000_001, 5_000_002, 5_000_003, 5_000_004].map((id) => einfach(id, { genres: [] })),
   ...staffelGruppen(),
   einfach(31),
+  einfach(36, { studios: [] }),
+  einfach(37, { studios: [] }),
   ...[29, 30].map((id) => einfach(id, { jpYear: 1992, jpEnd: undefined, episodes: undefined, streams: [{ platform: 'netflix', url: `u${id}` }] })),
 ]
 schreibe('public/data/titles.json', [titel1({ coverImage: undefined }), titel(2), kurz(), ...weitere()])
@@ -121,7 +123,7 @@ schreibe('public/data/folgen/2.json', { f: [[1, 'A'], [2, ''], [3, 'C']] })
 schreibe('public/data/synopses/1.json', { 1: { de: 'Text' }, 33: { de: 'Text' } })
 for (const id of [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]) schreibe(`public/data/synopses/${id}.json`, { [id]: { de: 'Text' } })
 // Titel 60 bis 74 teilen die Gruppendateien (id % 32) mit den Titeln davor: die Datei einer Gruppe führt alle ihre Titel.
-for (let id = 60; id <= 74; id++) {
+for (const id of [36, 37, ...Array.from({ length: 15 }, (_, i) => 60 + i)]) {
   const datei = join(wurzel, 'public/data/synopses', `${id % 32}.json`)
   schreibe(`public/data/synopses/${id % 32}.json`, { ...(existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : {}), [id]: { de: 'Text' } })
 }
@@ -134,6 +136,8 @@ schreibe('data/anbieter-staffeln.json', { 999: { staffeln: [{ folgen: 1 }], geme
 schreibe(COVER_BEKANNT_DATEI, { 5: 'TMDB führt ihn nicht' })
 /* Titel 31 (1 Folge, Liste 2) steht auf der Handliste „Film in der Liste“ → Ausnahme film-in-liste; Titel 14 (3 Folgen, Liste 3, ohne Eintrag) ist der offene Gegenfall (Verdrahtung Handliste → Regel). */
 schreibe(FOLGEN_FILM_DATEI, { 31: 'Kulisse' })
+/* Titel 36 und 37 ohne Studio: 36 steht mit ohneStudio auf der Handliste → Ausnahme ohne-studio-belegt, 37 ohne Eintrag bleibt offen (Verdrahtung Handliste → Regel, N-449). */
+schreibe('data/studio-von-hand.yaml', '- id: 36\n  ohneStudio: Kulisse\n  quellen:\n    - https://example.org/36\n')
 schreibe('public/data/folgen/31.json', { f: [[1, 'A'], [2, 'B']] })
 /* Titel 15: AniList-Cover und -Banner, TMDB hat keins; Titel 16: japanisches Plakat mit Beleg `nurJa`; Titel 17: AniList-Cover, Plakat eines geteilten Films → alle drei Ausnahme bei bild-fremdsprachig (Verdrahtung der Bildbestände). */
 schreibe('data/tmdb-poster.json', { 15: null, 16: { p: '/j16.jpg', w: 1000, h: 1500, l: 'ja', inhaltAm: '2026-12-01', nurJa: true }, 17: { p: '/g17.jpg', w: 1000, h: 1500, l: 'de' } })
@@ -158,13 +162,14 @@ git('commit', '-q', '-m', 'kulisse')
 const l1 = lauf()
 pruefe('Lauf 1 endet mit Exit 0', l1.status === 0, l1.stderr.slice(-300))
 const r1 = register()
-pruefe('Lauf 1: genau die erwarteten Mängel aus den echten Dateiformaten', schluessel(r1) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen cover:1:offen erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen folgenzahl:30:offen genre:27:offen genre:5000002:offen genre:5000003:offen handlung-de:2:offen handlung-de:5000001:offen handlung-de:5000002:offen handlung-de:5000003:offen handlung-de:5000004:offen sprachurteil-offen:29:offen sprachurteil-offen:30:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen staffel-zuordnung:66:offen staffel-zuordnung:67:offen staffel-zuordnung:68:offen staffel-zuordnung:69:offen staffel-zuordnung:70:offen termin-fehlt-laufend:62:offen termin-fehlt-laufend:68:offen termin-fehlt-laufend:71:offen termin-fehlt-laufend:74:offen tv-sichtung-ohne-folge:18:offen', schluessel(r1))
+pruefe('Lauf 1: genau die erwarteten Mängel aus den echten Dateiformaten', schluessel(r1) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen cover:1:offen erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen folgenzahl:30:offen genre:27:offen genre:5000002:offen genre:5000003:offen handlung-de:2:offen handlung-de:5000001:offen handlung-de:5000002:offen handlung-de:5000003:offen handlung-de:5000004:offen sprachurteil-offen:29:offen sprachurteil-offen:30:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen staffel-zuordnung:66:offen staffel-zuordnung:67:offen staffel-zuordnung:68:offen staffel-zuordnung:69:offen staffel-zuordnung:70:offen studio:37:offen termin-fehlt-laufend:62:offen termin-fehlt-laufend:68:offen termin-fehlt-laufend:71:offen termin-fehlt-laufend:74:offen tv-sichtung-ohne-folge:18:offen', schluessel(r1))
 pruefe('Lauf 1: Handliste: Cover von Titel 5 ist Ausnahme (nur im Zähler)', r1.zaehler.cover!.ausnahme === 1 && !r1.zeilen.some((z) => z.art === 'cover' && z.t === 5), r1.zaehler.cover)
 pruefe('Lauf 1: Handliste Film in der Liste: Titel 31 ist Ausnahme, Titel 14 ohne Eintrag bleibt offen', r1.zaehler['folgenzahl-widerspruch']?.ausnahme === 3 && r1.zeilen.some((z) => z.art === 'folgenzahl-widerspruch' && z.t === 14 && z.status === 'offen') && !r1.zeilen.some((z) => z.art === 'folgenzahl-widerspruch' && z.t === 31), r1.zaehler['folgenzahl-widerspruch'])
 pruefe('Lauf 1: Disc-Termin ist ein Weg (kein kein-weg, kein erstausgabe-ohne-weg bei Titel 4)', !r1.zeilen.some((z) => z.t === 4), r1.zeilen.filter((z) => z.t === 4))
 pruefe('Lauf 1: Termin am heutigen Tag zählt als künftig (kein termin-fehlt-laufend bei Titel 8)', !r1.zeilen.some((z) => z.t === 8), r1.zeilen.filter((z) => z.t === 8))
 pruefe('Lauf 1: Erstlauf kennt kein „neu“', Object.values(r1.zaehler).every((z) => z.neu === 0) && r1.zeilen.every((z) => !z.ereignis), r1)
 pruefe('Lauf 1: erschienen-ohne-weg: Titel 1 offen, Titel 9 (Handbeleg dub:false) Ausnahme', r1.zaehler['erschienen-ohne-weg']?.offen === 1 && r1.zaehler['erschienen-ohne-weg']?.ausnahme === 1, r1.zaehler['erschienen-ohne-weg'])
+pruefe('Lauf 1: studio: Titel 36 (ohneStudio von Hand) ist Ausnahme, Titel 37 ohne Eintrag bleibt offen (N-449)', r1.zaehler.studio?.offen === 1 && r1.zaehler.studio?.ausnahme === 1 && !r1.zeilen.some((z) => z.art === 'studio' && z.t === 36), r1.zaehler.studio)
 pruefe('Lauf 1: alle 28 Arten im Zähler', Object.keys(r1.zaehler).length === 28, Object.keys(r1.zaehler))
 pruefe('Lauf 1: bild-fremdsprachig: Titel 15 (TMDB ohne Bild), 16 (nur japanisch) und 17 (geteilter Film) sind Ausnahme', r1.zaehler['bild-fremdsprachig']?.offen === 0 && r1.zaehler['bild-fremdsprachig']?.ausnahme === 3, r1.zaehler['bild-fremdsprachig'])
 
@@ -179,7 +184,7 @@ schreibe('public/data/synopses/3.json', { 3: { de: 'Text' }, 67: { de: 'Text' } 
 schreibe('public/data/titles.json', [titel1(), titel(2), kurz(), einfach(3, { bannerImage: undefined }), ...weitere()])
 pruefe('Lauf 2 endet mit Exit 0', lauf().status === 0)
 const r2 = register()
-pruefe('Lauf 2: Cover behoben, Banner von Titel 3 neu, Rest bleibt', schluessel(r2) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen banner:3:offen cover:1:behoben erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen folgenzahl:30:offen genre:27:offen genre:5000002:offen genre:5000003:offen handlung-de:2:offen handlung-de:5000001:offen handlung-de:5000002:offen handlung-de:5000003:offen handlung-de:5000004:offen sprachurteil-offen:29:offen sprachurteil-offen:30:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen staffel-zuordnung:66:offen staffel-zuordnung:67:offen staffel-zuordnung:68:offen staffel-zuordnung:69:offen staffel-zuordnung:70:offen termin-fehlt-laufend:62:offen termin-fehlt-laufend:68:offen termin-fehlt-laufend:71:offen termin-fehlt-laufend:74:offen tv-sichtung-ohne-folge:18:offen', schluessel(r2))
+pruefe('Lauf 2: Cover behoben, Banner von Titel 3 neu, Rest bleibt', schluessel(r2) === 'adresse-mehrfach:6:offen adresse-mehrfach:7:offen banner:21:offen banner:22:offen banner:23:offen banner:24:offen banner:3:offen cover:1:behoben erschienen-ohne-weg:1:offen folgentitel:2:offen folgenzahl-widerspruch:14:offen folgenzahl:30:offen genre:27:offen genre:5000002:offen genre:5000003:offen handlung-de:2:offen handlung-de:5000001:offen handlung-de:5000002:offen handlung-de:5000003:offen handlung-de:5000004:offen sprachurteil-offen:29:offen sprachurteil-offen:30:offen staffel-zuordnung:10:offen staffel-zuordnung:11:offen staffel-zuordnung:66:offen staffel-zuordnung:67:offen staffel-zuordnung:68:offen staffel-zuordnung:69:offen staffel-zuordnung:70:offen studio:37:offen termin-fehlt-laufend:62:offen termin-fehlt-laufend:68:offen termin-fehlt-laufend:71:offen termin-fehlt-laufend:74:offen tv-sichtung-ohne-folge:18:offen', schluessel(r2))
 pruefe('Lauf 2: `seit` der offenen Zeile bleibt aus der Vorfassung', r2.zeilen.find((z) => z.art === 'handlung-de')!.seit === '2026-01-01', r2.zeilen)
 pruefe('Lauf 2: Zähler neu 1 (banner), behoben 1 (cover)', r2.zaehler.banner!.neu === 1 && r2.zaehler.cover!.behoben === 1, r2.zaehler)
 pruefe('Lauf 2: Ereignis nur an der neuen Zeile', r2.zeilen.filter((z) => z.ereignis).map((z) => `${z.art}:${z.t}:${z.ereignis}`).join() === 'banner:3:neu', r2.zeilen)

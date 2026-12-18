@@ -27,6 +27,7 @@ import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { regeln } from './pruef-bestand.mjs'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
+import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
 import { todayIso } from '../shared/time.ts'
 
 /**
@@ -142,7 +143,8 @@ function ausAnbieterZaehlung(wurzel, plattform, raus) {
     for (const b of juengster.values()) {
       if (raus.has(b.anilistId)) continue
       const n = folgen.get(b.anilistId) ?? 0
-      const bis = Math.max(0, ...(b.dubRanges ?? []).map((r) => r.to ?? 0))
+      /* Sonderfolgen des Anbieters (Higurashi Kai Folge 25) zählen nicht, wie in `check:logic`. */
+      const bis = Math.max(0, ...(b.dubRanges ?? []).map((r) => hoechsteEchteFolge(r, b.sonderfolgen ?? [])))
       if (n > 0 && bis > n) raus.set(b.anilistId, { anbieterZaehlung: { bis, folgen: n } })
     }
   } catch {

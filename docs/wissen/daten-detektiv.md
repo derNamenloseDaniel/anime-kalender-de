@@ -8,7 +8,7 @@ aus `data/` (`link-check.json`, `anisearch-dubs.json`, `anisearch-dub-ids.json`,
 bis 06.12.2026 lag beides direkt in `daniel-zum-abarbeiten/`).
 Sortierung: **Hebel = Nutzerwirkung (1–3) × Sicherheit (1 − Fehlalarmquote der Handstichprobe)**, dann
 Trefferzahl. Nur lesen, Exit 0, nicht in den Bau eingehängt. Module: `tools/daten-detektiv/`
-(`laden.ts`, `regeln-termine.ts`, `regeln-titel.ts`, `regeln-quellen.ts`, `einstufung.ts`, `bericht.ts`; Stand 10.12.2026 zusätzlich `regel.ts`, `wache.ts`, `wache-lauf.ts`, Beleg `ls tools/daten-detektiv/`).
+(`ls tools/daten-detektiv/`). **Datenstand (N-576):** `datenstand.ts` meldet „ÄLTER“, wenn `generatedAt` vor dem jüngsten Handdaten-Commit ist (`data/*.yaml`, `data/curated`); Zeile im Vollauf, Feld bei `--wache`.
 
 **Abgrenzung.** Die Wache (`delta-pruefen.mjs`) sieht Verluste zwischen zwei Ständen, die Invarianten
 (`pipeline/lib/invarianten.ts`, PR 479) brechen den Bau bei innerem Widerspruch ab, `tools/daten-befund.mjs`

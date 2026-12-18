@@ -1143,5 +1143,6 @@ pipeline/check-verpasst-anteil.ts
 pipeline/check-og-kennung.ts
 pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
+pipeline/check-tv-doppelfolge.ts
 pipeline/check-news-verweise-regel.ts
 pipeline/check-termin-ohne-weg-regel.ts

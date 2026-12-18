@@ -93,6 +93,7 @@ function fakeGh(zustand = {}) {
     const herkunft = a === 'api' ? herkunftAntwort(zustand, args) : null
     if (herkunft !== null) return herkunft
     if (a === 'pr' && b === 'view' && args[2] === '500') return JSON.stringify(HERKUNFT_PR)
+    if (a === 'pr' && b === 'view' && zustand.prTexte?.[args[2]] !== undefined) return JSON.stringify({ body: zustand.prTexte[args[2]] })
     if (a === 'pr' && b === 'list') return JSON.stringify(zustand.prs?.[opt('--head')] && opt('--base') === 'main' ? [{ number: zustand.prs[opt('--head')] }] : [])
     if (a === 'run' && b === 'list') return JSON.stringify(zustand.laeufe?.[opt('--branch')] ?? [])
     if (a === 'run' && b === 'view' && args.includes('--log-failed')) return zustand.log?.[args[2]] ?? ''
@@ -932,6 +933,17 @@ const haltText = (w) => (hatRef(w, 'refs/heads/zug-halt') ? w.gitOrigin(['log', 
   const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { ...LAUF_GRUEN[9], headSha: kopf, attempt: 1 } }, abrufe })
   urteil(ctx(w, gh), 'zug-fahrt', '9')
   pruefe('grün im ersten Versuch → keine Ausreißer-Zeile, kein Log-Abruf', schreib.length === 1 && !/Ausreißer/.test(schreib[0]) && !abrufe.some((a) => a.includes('--log-failed')), { schreib, abrufe })
+}
+
+console.log('rote Datenbilanz scharf: benannter Test, kein Halbieren, Halt nennt Titelzahl und Unter-PR mit Sammelzeile (Halt 18.12.2026)')
+{
+  const DATENBILANZ_LOG = logZeile('Kette – Daten, Erweiterung, Belege', '| 7 | a | | - ⚠ | | | **offen: weg** |') + logZeile('Kette – Daten, Erweiterung, Belege', '##[error]Datenbilanz: 421 Titel mit unerklärter Änderung — jede Bilanzzeile gehört mit Begründung in den PR-Text')
+  const prTexte = { 101: 'Nur Code.', 102: 'Amazon-EAN-Suche entfällt.\nBilanz: 423 Titel verlieren Händler-Weg' }
+  const r = probeWelt(DATENBILANZ_LOG, 'success', undefined, weltMitFahrt(), { ...SCHARF, zusatz: { prTexte } })
+  const nachricht = r.w.gitOrigin(['log', '-1', '--format=%s', 'refs/heads/zug-halt']).trim()
+  pruefe('Datenbilanz rot → Halt (Exit 1), keine Halbierung, kein Revert', r.exit === 1 && hatRef(r.w, 'refs/heads/zug-halt') && !/halbieren/.test(r.kommentar) && !r.schreib.some((x) => /^pr comment 10[12] /.test(x)), r.kommentar)
+  pruefe('… Halt-Grund nennt Titelzahl, Art und den PR mit der Sammelzeile', nachricht === `Zug-Halt: rote Fahrt ${r.kopf.slice(0, 9)}, Datenbilanz: 421 Titel unerklärt (weg), Unter-PR mit passender Sammelzeile: PR 102, rot: Fahrt: Kette – Daten, Erweiterung, Belege (Datenbilanz: 421 Titel unerklärt)`, nachricht)
+  pruefe('… Roter Check heißt Datenbilanz, nicht „roter Test unbekannt“', /Roter Check: Fahrt: Kette – Daten, Erweiterung, Belege \(Datenbilanz: 421 Titel unerklärt\)/.test(r.kommentar) && !/roter Test unbekannt/.test(r.kommentar), r.kommentar)
 }
 
 console.log('urteil auf zug-probe: Probe main allein wird vor dem Halt einmal wiederholt (V39, 12.12.2026)')

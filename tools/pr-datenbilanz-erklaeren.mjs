@@ -2,7 +2,9 @@
  * Erklärt oder nicht (tools/pr-datenbilanz.mjs): eine gemessene Änderung ist erklärt, wenn
  *  (1) der PR-Text die Kennung, den Slug oder einen Titelnamen nennt, oder
  *  (2) eine vom PR hinzugefügte Zeile einer Handdatei unter data/ sie direkt nennt (Slug oder `id: N`), oder
- *  (3) der PR-Text eine Sammelzeile „Bilanz: N Titel <verlieren|gewinnen|ändern> <Art>“ trägt, deren Zahl und Art zur Messung passen.
+ *  (3) der PR-Text eine Sammelzeile „Bilanz: N Titel <verlieren|gewinnen|ändern> <Art>“ trägt, deren Zahl und Art zur Messung passen, oder
+ *  (4) in der Fahrt die Sammelzeilen ALLER Unter-PRs derselben Art und Richtung zusammen die Zahl der betroffenen (oder der noch offenen) Titel ergeben
+ *      (Fahrt 18.12.2026: PR 7146 „Bilanz: 423 Titel verlieren Händler-Weg“, gemessen 423 weg; vorher 421 unerklärt, Zug-Halt).
  * Alles andere ist der unerklärte Rest; er macht den Schritt rot.
  */
 const MIN_NAME = 4
@@ -70,6 +72,23 @@ export function sammelzeilen(text) {
 /** Geänderte Titel, die zu Art (und Richtung) einer Sammelzeile gehören. */
 const betrifft = (recs, art, r) => recs.filter((rec) => rec.arten[art] && (!r || rec.arten[art].richtung === r))
 
+/** Summe der Sammelzeilen aller Fracht-PRs je Art und Richtung: [{ art, richtung, summe, prs: [Nr], zeilen }] (nur Zahlen > 0). */
+export function frachtSammelSummen(fracht) {
+  const gruppen = new Map()
+  for (const f of fracht) {
+    for (const s of sammelzeilen(f.text)) {
+      if (s.n <= 0) continue
+      const k = `${s.art}|${s.richtung ?? ''}`
+      const g = gruppen.get(k) ?? { art: s.art, richtung: s.richtung, summe: 0, prs: [], zeilen: 0 }
+      g.summe += s.n
+      g.zeilen++
+      if (!g.prs.includes(f.nr)) g.prs.push(f.nr)
+      gruppen.set(k, g)
+    }
+  }
+  return [...gruppen.values()]
+}
+
 /**
  * Urteil: je Kennung die Arten, die erklärt sind (Grund) und die offenen; dazu je Sammelzeile, ob sie passt.
  * Eine Sammelzeile passt, wenn ihre Zahl der Zahl aller betroffenen Titel entspricht oder der noch offenen (die übrigen nennt der Text einzeln).
@@ -80,7 +99,7 @@ export function erklaere(recs, { text = '', handzeilen = [], fracht = [] }) {
   const handText = handzeilen.join('\n')
   const handKlein = handText.toLowerCase()
   const frachtKennungen = fracht.map((f) => genannteKennungen(f.text))
-  /** Fracht-PR (Fahrt), dessen Text den Titel nennt: „PR <Nr>“. Sammelzeilen der Fracht zählen nie (ihre Zahl gilt für den Unter-PR, nicht für die Fahrt). */
+  /** Fracht-PR (Fahrt), dessen Text den Titel nennt: „PR <Nr>“. Einzelne Sammelzeilen der Fracht zählen hier nie (ihre Zahl gilt für den Unter-PR); die Summe aller steht unten (frachtSammel). */
   const frachtNennt = (rec) => {
     const i = fracht.findIndex((f, k) => textNennt(f.text, rec, frachtKennungen[k]))
     return i < 0 ? null : `PR ${fracht[i].nr}`
@@ -96,9 +115,17 @@ export function erklaere(recs, { text = '', handzeilen = [], fracht = [] }) {
     if (passt) for (const rec of offen) grund.get(rec.id)[s.art] = 'Sammelzeile'
     return { ...s, gemessen: alle.length, offen: offen.length, passt }
   })
+  // Fahrt: Sammelzeilen der Unter-PRs zählen zusammen (eine einzelne gilt für den Unter-PR, nicht für die Fahrt). Passt die Summe nicht, bleibt es rot.
+  const frachtSammel = frachtSammelSummen(fracht).map((g) => {
+    const alle = betrifft(recs, g.art, g.richtung)
+    const offen = alle.filter((rec) => !grund.get(rec.id)[g.art])
+    const passt = offen.length > 0 && (g.summe === alle.length || g.summe === offen.length)
+    if (passt) for (const rec of offen) grund.get(rec.id)[g.art] = `${g.prs.map((n) => `PR ${n}`).join(', ')} (Sammelzeile)`
+    return { ...g, gemessen: alle.length, offen: offen.length, passt }
+  })
   const zeilen = recs.map((rec) => {
     const offen = Object.keys(rec.arten).filter((a) => !grund.get(rec.id)[a])
     return { ...rec, grund: grund.get(rec.id), offen }
   })
-  return { zeilen, sammel, rest: zeilen.filter((z) => z.offen.length > 0).length }
+  return { zeilen, sammel, frachtSammel, rest: zeilen.filter((z) => z.offen.length > 0).length }
 }

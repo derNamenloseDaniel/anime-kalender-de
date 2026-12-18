@@ -125,8 +125,6 @@ export const TEXTE_SPAET = {
     'Interessiert dich dieser Titel und du möchtest direkt informiert werden, wenn es Termine gibt? Dann markier ihn mit dem ☆, wir schreiben dir an {mail}.',
   'detail.noDubWatched': '★ Gemerkt. Du bekommst Bescheid, sobald es eine Synchro gibt.',
   'detail.kaufenBei': 'Kaufen bei {shop}',
-  'detail.beiShop': 'Bei {shop}',
-  'detail.beiShopSuchen': 'Bei {shop} suchen',
   'detail.kaufausgabe': 'Kaufausgabe',
   'detail.merkenTitel': 'In den Kalender übernehmen',
   'kino.ab': 'Ab {datum} im Kino',

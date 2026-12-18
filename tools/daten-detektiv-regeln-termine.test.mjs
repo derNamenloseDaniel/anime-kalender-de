@@ -29,51 +29,56 @@ const gleich = datumMonoton({ ...bestand, releases: [release('x')], events: [ev(
 assert.deepEqual(gleich.treffer, [], 'dieselbe Folge an zwei Tagen ist kein Widerspruch')
 const schluessel = (r) => r.treffer.map((t) => t.schluessel)
 
-/* ---- DD-04: verstrichener fortgeschriebener Termin, Folge nie gesehen, obwohl spätere Folge gesehen wurde. heute = 2026-11-26. ---- */
+/* ---- DD-04: verstrichener fortgeschriebener Termin, Folge nie gesehen, obwohl eine spätere Folge gesehen wurde — aber nur Folgen NACH der ersten gesehenen (N-579: davor begann die Sichtreihe erst, kein „nie erschienen“). heute = 2026-11-26. ---- */
 const geschaetzt = (slug, episode, date, extra = {}) => ({ releaseSlug: slug, episode, date, estimated: true, ...extra })
 const mitBeob = (slug, observed, extra = {}) => release(slug, { schedule: { observed }, ...extra })
 const dd04 = {
   heute: '2026-11-26',
   releases: [
-    mitBeob('a-luecke', { 3: '2026-11-10' }),
-    mitBeob('b-luecke', { 5: '2026-11-12' }),
-    mitBeob('c-gleichtag', { 3: '2026-11-10' }),
-    mitBeob('d-vortag', { 3: '2026-11-10' }),
-    mitBeob('e-heute', { 3: '2026-12-01' }),
-    mitBeob('f-gestern', { 3: '2026-12-01' }),
-    mitBeob('g-verpasst', { 3: '2026-11-10' }),
-    mitBeob('h-gesehen', { 3: '2026-11-10', 1: '2026-10-27' }),
-    mitBeob('i-gerechnet-nicht', { 3: '2026-11-10' }),
-    mitBeob('j-film', { 3: '2026-11-10' }, { releaseType: 'movie' }),
+    mitBeob('a-luecke', { 1: '2026-10-27', 4: '2026-11-10' }),
+    mitBeob('b-luecke', { 2: '2026-10-27', 5: '2026-11-12' }),
+    mitBeob('c-gleichtag', { 1: '2026-10-27', 3: '2026-11-10' }),
+    mitBeob('d-vortag', { 1: '2026-10-27', 3: '2026-11-10' }),
+    mitBeob('e-heute', { 1: '2026-10-27', 3: '2026-12-01' }),
+    mitBeob('f-gestern', { 1: '2026-10-27', 3: '2026-12-01' }),
+    mitBeob('g-verpasst', { 1: '2026-10-27', 3: '2026-11-10' }),
+    mitBeob('h-gesehen', { 1: '2026-10-27', 2: '2026-11-03', 3: '2026-11-10' }),
+    mitBeob('i-gerechnet-nicht', { 1: '2026-10-27', 3: '2026-11-10' }),
+    mitBeob('j-film', { 1: '2026-10-27', 3: '2026-11-10' }, { releaseType: 'movie' }),
     release('k-ohne-beobachtung'),
     mitBeob('l-leer', {}),
-    mitBeob('m-zwei-beob', { 9: '2026-10-27', 10: '2026-11-10' }),
+    mitBeob('m-zwei-beob', { 2: '2026-10-27', 10: '2026-11-10' }),
+    mitBeob('n-vor-erster-sichtung', { 3: '2026-10-18' }),
+    mitBeob('o-vor-erster-sichtung-lang', { 6: '2026-11-10', 7: '2026-11-17' }),
   ],
   events: [
-    geschaetzt('a-luecke', 1, '2026-10-27'), geschaetzt('a-luecke', 2, '2026-11-03'),
+    geschaetzt('a-luecke', 2, '2026-11-03'), geschaetzt('a-luecke', 3, '2026-11-05'),
     geschaetzt('b-luecke', 4, '2026-11-05'),
     geschaetzt('c-gleichtag', 2, '2026-11-10'),
     geschaetzt('d-vortag', 2, '2026-11-09'),
     geschaetzt('e-heute', 2, '2026-11-26'),
     geschaetzt('f-gestern', 2, '2026-11-25'),
-    geschaetzt('g-verpasst', 1, '2026-10-27', { verpasst: true }),
-    geschaetzt('h-gesehen', 1, '2026-10-27'),
-    geschaetzt('i-gerechnet-nicht', 1, '2026-10-27', { estimated: false }),
-    geschaetzt('j-film', 1, '2026-10-27'),
+    geschaetzt('g-verpasst', 2, '2026-11-03', { verpasst: true }),
+    geschaetzt('h-gesehen', 2, '2026-11-03'),
+    geschaetzt('i-gerechnet-nicht', 2, '2026-11-03', { estimated: false }),
+    geschaetzt('j-film', 2, '2026-11-03'),
     geschaetzt('k-ohne-beobachtung', 1, '2026-10-27'),
     geschaetzt('l-leer', 1, '2026-10-27'),
-    geschaetzt('m-zwei-beob', 2, '2026-11-03'),
+    geschaetzt('m-zwei-beob', 5, '2026-11-03'),
+    geschaetzt('n-vor-erster-sichtung', 1, '2026-10-04'), geschaetzt('n-vor-erster-sichtung', 2, '2026-10-11'),
+    ...[1, 2, 3, 4, 5].map((n) => geschaetzt('o-vor-erster-sichtung-lang', n, `2026-10-${String(n * 2).padStart(2, '0')}`)),
     { releaseSlug: 'a-luecke', episode: null, date: '2026-10-20', estimated: true },
   ],
 }
 const r04 = vergangenOhneBeobachtung(dd04)
 assert.equal(r04.id, 'DD-04')
-assert.deepEqual(schluessel(r04), ['a-luecke', 'b-luecke', 'd-vortag', 'f-gestern', 'm-zwei-beob'], 'nur Termine strikt vor Beobachtung und vor heute; Gleichtag, heute, verpasst, gesehen, nicht geschätzt, Film, ohne Beobachtung ausgenommen')
-assert.match(r04.treffer[0].text, /Name a-luecke: 2 vergangene Termine ohne Beobachtung \(Folge 1, 2\), obwohl Folge 3 am 2026-11-10 gesehen wurde/, 'Termin ohne Folgennummer zählt nicht mit')
+assert.deepEqual(schluessel(r04), ['a-luecke', 'b-luecke', 'd-vortag', 'f-gestern', 'm-zwei-beob'], 'nur Lücken mitten in der Sichtreihe, strikt vor Beobachtung und vor heute; Gleichtag, heute, verpasst, gesehen, nicht geschätzt, Film, ohne Beobachtung und alles vor der ersten Sichtung ausgenommen')
+assert.match(r04.treffer[0].text, /Name a-luecke: 2 vergangene Termine ohne Beobachtung \(Folge 2, 3\), obwohl Folge 4 am 2026-11-10 gesehen wurde/, 'Termin ohne Folgennummer zählt nicht mit')
 assert.match(r04.treffer[1].text, /1 vergangene Termine ohne Beobachtung \(Folge 4\), obwohl Folge 5 am 2026-11-12/)
 assert.equal(r04.treffer[0].ort, '/r/a-luecke/')
-assert.match(r04.treffer[4].text, /obwohl Folge 10 am 2026-11-10/, 'höchste Folgennummer numerisch, jüngstes Datum nach Text')
-assert.equal(r04.geprueft, 10, 'Nenner = wöchentliche Releases mit mindestens einer Beobachtung (a bis i und m)')
+assert.match(r04.treffer[4].text, /\(Folge 5\), obwohl Folge 10 am 2026-11-10/, 'erste und höchste Folgennummer numerisch (2 < 10), jüngstes Datum nach Text')
+assert.deepEqual(schluessel(vergangenOhneBeobachtung({ ...dd04, releases: dd04.releases.filter((r) => r.slug.includes('vor-erster')) })), [], 'Blue Box S2 (Folge 1–2 vor erster Sichtung Folge 3) und Thunder 3 (Folge 1–5 vor Folge 6): kein Treffer')
+assert.equal(r04.geprueft, 12, 'Nenner = wöchentliche Releases mit mindestens einer Beobachtung (a bis i, m, n, o)')
 
 /* ---- DD-09: Abstand aufeinanderfolgender beobachteter Folgen weder 0 noch 7 Tage ---- */
 const takt = (slug, observed, schedule = {}, extra = {}) => release(slug, { schedule: { observed, ...schedule }, ...extra })

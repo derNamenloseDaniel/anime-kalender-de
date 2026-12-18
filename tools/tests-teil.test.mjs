@@ -10,7 +10,7 @@ import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parse } from 'yaml'
-import { leseTeil, waehleTeil } from './tests-teil.mjs'
+import { dauerVon, langsteZuerst, leseDauern, leseTeil, STANDARD_DAUER, VORN_AB, waehleTeil } from './tests-teil.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 
@@ -40,6 +40,50 @@ assert.deepEqual(waehleTeil(sechs, { k: 2, n: 2 }, ['d.test.mjs']), ['a.test.mjs
 assert.deepEqual(waehleTeil(sechs, { k: 1, n: 2 }, ['unbekannt.test.mjs', 'd.test.mjs']), ['b.test.mjs', 'd.test.mjs', 'e.test.mjs'], 'ein unbekannter langsamer Name belegt keinen Platz')
 assert.notDeepEqual(waehleTeil(namen, { k: 1, n: 2 }, []), eins, 'die Liste der langsamen Tests ändert die Aufteilung (Kontrolle)')
 
+// 2b. Nach Messdauer (17.12.2026): disjunkt und vollständig bei jeder Tabelle, ausgeglichen (LPT), deterministisch, unbekannte Namen mit STANDARD_DAUER
+let saat = 7
+const zufall = () => ((saat = (saat * 1103515245 + 12345) % 2147483648) / 2147483648)
+for (let runde = 0; runde < 40; runde += 1) {
+  const dauer = Object.fromEntries(namen.filter(() => zufall() < 0.8).map((t) => [t, Math.round(zufall() * 300) / 10]))
+  for (const n of [1, 2, 3, 5]) {
+    const teile = Array.from({ length: n }, (_, i) => waehleTeil(namen, { k: i + 1, n }, langsam, dauer))
+    assert.deepEqual(teile.flat().sort(), namen, `Dauer, Runde ${runde}, n=${n}: Teile ergeben genau alle Tests`)
+    for (const t of teile) assert.deepEqual(t, namen.filter((x) => t.includes(x)), `Dauer, n=${n}: Reihenfolge wie in der Eingabe`)
+    const summen = teile.map((t) => t.reduce((s, x) => s + dauerVon(dauer, x), 0))
+    const groesste = Math.max(...namen.map((x) => dauerVon(dauer, x)))
+    assert.ok(Math.max(...summen) - Math.min(...summen) <= groesste + 1e-9, `Dauer, n=${n}: Summen ${summen.map((s) => s.toFixed(1))} liegen höchstens eine größte Dauer auseinander`)
+    assert.deepEqual(waehleTeil([...namen], { k: 1, n }, [], { ...dauer }), teile[0], 'deterministisch: gleiche Eingabe, gleicher Teil')
+  }
+}
+const vier = ['a.test.mjs', 'b.test.mjs', 'c.test.mjs', 'd.test.mjs']
+assert.deepEqual(waehleTeil(vier, { k: 1, n: 2 }, [], { 'd.test.mjs': 50, 'c.test.mjs': 40 }), ['d.test.mjs'], 'd (50 s) allein in Teil 1')
+assert.deepEqual(waehleTeil(vier, { k: 2, n: 2 }, [], { 'd.test.mjs': 50, 'c.test.mjs': 40 }), ['a.test.mjs', 'b.test.mjs', 'c.test.mjs'], 'c (40 s) und die unbekannten a, b (je 1 s) in Teil 2')
+assert.deepEqual(waehleTeil(vier, { k: 1, n: 2 }, [], {}), ['a.test.mjs', 'c.test.mjs'], 'leere Tabelle: alle gleich schwer, abwechselnd')
+assert.equal(dauerVon({ x: -3, y: 'zehn', z: Infinity, w: 0 }, 'x'), STANDARD_DAUER, 'negative Dauer gilt als Standard')
+assert.deepEqual(['y', 'z', 'w', 'fehlt'].map((n) => dauerVon({ y: 'zehn', z: Infinity, w: 0 }, n)), [STANDARD_DAUER, STANDARD_DAUER, 0, STANDARD_DAUER], 'Text, unendlich, fehlend: Standard; 0 bleibt 0')
+// Reihenfolge im Pool: nur gemessene ab VORN_AB, längste zuerst, Gleichstand nach Eingabe
+assert.deepEqual(langsteZuerst(vier, { 'b.test.mjs': VORN_AB, 'c.test.mjs': 90, 'd.test.mjs': VORN_AB - 0.1, 'a.test.mjs': VORN_AB }), [2, 0, 1], 'c (90 s) vor a und b (je VORN_AB), d darunter nicht vorn')
+assert.deepEqual(langsteZuerst(vier, null), [], 'ohne Tabelle: keine Vorziehung')
+// Tabelle lesen: fehlt oder kaputt → null (alte Teilung), sonst die Art
+const tabellenOrdner = mkdtempSync(join(tmpdir(), 'pruef-dauern-'))
+try {
+  mkdirSync(join(tabellenOrdner, 'tools'))
+  assert.equal(leseDauern(tabellenOrdner, 'tests'), null, 'ohne Datei: null')
+  writeFileSync(join(tabellenOrdner, 'tools', 'pruef-dauern.json'), '{kaputt')
+  assert.equal(leseDauern(tabellenOrdner, 'tests'), null, 'kaputte Datei: null')
+  writeFileSync(join(tabellenOrdner, 'tools', 'pruef-dauern.json'), JSON.stringify({ tests: { 'a.test.mjs': 3 }, logik: [1] }))
+  assert.deepEqual(leseDauern(tabellenOrdner, 'tests'), { 'a.test.mjs': 3 }, 'Art tests gelesen')
+  assert.equal(leseDauern(tabellenOrdner, 'logik'), null, 'Art als Liste statt Objekt: null')
+} finally {
+  rmSync(tabellenOrdner, { recursive: true, force: true })
+}
+// Die Tabelle im Repo ist lesbar und hat für beide Arten Werte (sonst fiele die Kette still auf die alte Teilung zurück)
+for (const art of ['tests', 'logik']) {
+  const werte = leseDauern(WURZEL, art)
+  assert.ok(werte && Object.keys(werte).length > 10, `tools/pruef-dauern.json: Art ${art} mit Werten`)
+  assert.ok(Object.values(werte).every((s) => typeof s === 'number' && s >= 1), `tools/pruef-dauern.json: ${art} nur Zahlen ab 1 s`)
+}
+
 // 3. Läufer: Wegwerf-Repo mit vier Attrappe-Tests (alle Nicht-Test-Dateien aus tools/ kopiert)
 const ordner = mkdtempSync(join(tmpdir(), 'tests-teil-'))
 try {
@@ -64,6 +108,15 @@ try {
     assert.match(r.stdout, /tests-alle: Teil \d\/2, 2 von 4 Tests\./, `Teil ${k}/2 nennt seine Größe`)
     assert.match(r.stdout, /tests-alle: 2 von 2 Tests grün\./, `Teil ${k}/2: Schlusszeile`)
   }
+  // Mit Messdauern im Repo (tools/pruef-dauern.json): der Läufer teilt danach, d (50 s) allein in Teil 1
+  writeFileSync(join(ordner, 'tools', 'pruef-dauern.json'), JSON.stringify({ tests: { 'd.test.mjs': 50, 'c.test.mjs': 40 } }))
+  for (const [k, soll, fehlt] of [[1, ['d'], ['a', 'b', 'c']], [2, ['a', 'b', 'c'], ['d']]]) {
+    const r = lauf('--teil', `${k}/2`)
+    assert.equal(r.status, 0, `Dauer, Teil ${k}/2: Exit ${r.status}\n${r.stdout}\n${r.stderr}`)
+    for (const n of soll) assert.ok(r.stdout.includes(`${n}-lief`), `Dauer, Teil ${k}/2 fährt ${n}`)
+    for (const n of fehlt) assert.ok(!r.stdout.includes(`${n}-lief`), `Dauer, Teil ${k}/2 fährt ${n} nicht`)
+  }
+  rmSync(join(ordner, 'tools', 'pruef-dauern.json'))
   const ganz = lauf()
   assert.equal(ganz.status, 0, ganz.stderr)
   assert.match(ganz.stdout, /tests-alle: 4 von 4 Tests grün\./, 'ohne --teil laufen alle vier')

@@ -17,3 +17,4 @@ tools/pr-pruefer-kulisse-gh.cjs # gh-Attrappe, von tools/pr-pruefer-kulisse.mjs 
 tools/pruefung-zurueckstellen.mjs # Handwerkzeug (09.09.2026, Prüfliste), von Hand gestartet
 tools/wache-woechentlich-gh-attrappe.mjs # gh-Attrappe, vom Prozess-Test tools/wache-woechentlich-prozess.test.mjs per Umgebungsvariable gestartet, keine Prüfung
 tools/farbe-pruefen.mjs # Handwerkzeug für Farbprüfung (Skill farbdesign), Aufruf im Kopfkommentar; die Rechnung prüft tools/farbe-pruefen.test.mjs in check:logic
+tools/pruef-dauern.mjs # Handwerkzeug: schreibt tools/pruef-dauern.json aus grünen Kettenläufen (Messung von Hand), beschrieben in docs/wissen/pruefungen-laufzeiten-2026-12-17.md

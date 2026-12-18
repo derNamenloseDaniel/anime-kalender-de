@@ -205,9 +205,17 @@ jobs:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
         run: bash "$MELDER" schritt "Artefakt hochgeladen"
 
+  # **Matrix je Prüfjob** (17.12.2026, Ziel „Deploy unter 5 min“): `pruefen` läuft in drei Teilen (`tests-alle --teil k/3`), `zusicherungen` in vier (`check:logic --teil k/4`),
+  # beide nach Messdauer ausgeglichen (tools/tests-teil.mjs). Vorher bestimmte `zusicherungen` (check:logic in einem Job, 414 s Median) die Zeit bis live: Median 10,8 min.
+  # Die Teile ergeben zusammen jede Prüfung genau einmal; `matrix.teil` und das `n` in `--teil k/n` hält tools/deploy-aus-build.test.mjs gleich. `needs.<job>.result`
+  # ist nur `success`, wenn alle Teile grün sind; der Workflows-Beleg verlangt alle Teile grün (tools/workflows-beleg.mjs). `node_modules` aus dem Cache wie in der PR-Kette.
   pruefen:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [1, 2, 3]
     outputs:
       treffer: ${{ steps.herkunft.outputs.treffer }}
     permissions:
@@ -271,13 +279,8 @@ jobs:
           cp tools/lauf-melden.sh "$RUNNER_TEMP/lauf-melden.sh"
           echo "MELDER=$RUNNER_TEMP/lauf-melden.sh" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-node@v4
-        if: ${{ steps.herkunft.outputs.treffer != '1' }}
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
+      # node_modules aus dem Cache (Treffer: kein `npm ci`, 24 s je Teil gespart), wie in der PR-Kette; Browser-Tests überspringen sich hier wie bisher (kein Chromium).
+      - uses: ./.github/actions/kette-einrichten
         if: ${{ steps.herkunft.outputs.treffer != '1' }}
 
       - name: Fortschritt — Abhängigkeiten installiert
@@ -307,7 +310,7 @@ jobs:
         if: ${{ steps.herkunft.outputs.treffer != '1' && steps.wbeleg.outputs.gueltig != '1' && steps.pfade.outputs.workflows != '0' }}
         env:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
-        run: npm run check:workflows
+        run: npm run check:workflows -- --teil ${{ matrix.teil }}/3
 
       - name: Fortschritt — Workflow-Dateien geprüft
         if: ${{ steps.herkunft.outputs.treffer != '1' }}
@@ -318,9 +321,9 @@ jobs:
 
       # Die Zusicherungen der Erweiterung. Sie lagen bis zum 23.08.2026 in
       # keiner Kette und liefen deshalb genau einmal — an dem Tag, an dem sie
-      # geschrieben wurden.
+      # geschrieben wurden. Nur im dritten Teil (84 s; die Tests sind auf drei Teile verteilt).
       - name: Erweiterung prüfen
-        if: ${{ steps.herkunft.outputs.treffer != '1' && steps.pfade.outputs.extension != '0' }}
+        if: ${{ steps.herkunft.outputs.treffer != '1' && steps.pfade.outputs.extension != '0' && matrix.teil == 3 }}
         env:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
         run: npm run check:extension
@@ -334,9 +337,14 @@ jobs:
   # **Zusicherungen parallel zu `pruefen`** (18.11.2026): `check:workflows` (Median 452 s) und `check:pfade`/`check:search` (Median 375 s) liefen nacheinander im Job `pruefen`
   # (Median 986 s, Messung 35 Läufe ohne Treffer vom 17./18.11.2026). Jetzt laufen sie als zwei Jobs nebeneinander; `deploy_hart` wartet auf beide, kein Deploy ohne beide grün.
   # `pruefen` behält `check:workflows` samt Workflows-Beleg (tools/workflows-beleg.mjs liest dessen Job und letzten Schritt); die Herkunftsprüfung läuft in beiden Jobs.
+  # Seit 17.12.2026 in vier Teilen (Matrix, siehe `pruefen`; check:logic ist der längste Brocken): `check:logic -- --teil k/4`; `check:pfade`, `check:search` und `check:hooks` (zusammen etwa 12 s) in jedem Teil.
   zusicherungen:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [1, 2, 3, 4]
     outputs:
       treffer: ${{ steps.herkunft.outputs.treffer }}
     permissions:
@@ -398,13 +406,8 @@ jobs:
           cp tools/lauf-melden.sh "$RUNNER_TEMP/lauf-melden.sh"
           echo "MELDER=$RUNNER_TEMP/lauf-melden.sh" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-node@v4
-        if: ${{ steps.herkunft.outputs.treffer != '1' }}
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
+      # node_modules aus dem Cache wie in `pruefen`.
+      - uses: ./.github/actions/kette-einrichten
         if: ${{ steps.herkunft.outputs.treffer != '1' }}
 
       - name: Fortschritt — Abhängigkeiten installiert
@@ -462,7 +465,7 @@ jobs:
           elif [ "$LOGIK_NOETIG" = 0 ]; then
             echo "check:logic übersprungen: seit dem letzten grünen Deploy-Lauf kein Pfad berührt, den es liest (Schritt „Betroffene Pfade“)."
           else
-            npm run check:logic
+            npm run check:logic -- --teil ${{ matrix.teil }}/4
           fi
           npm run check:search
 

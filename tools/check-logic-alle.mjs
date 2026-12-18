@@ -32,7 +32,7 @@ import { vorladeBasis } from './pr-basis.mjs'
 import { vorladeMain } from './ratsche-main.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
-import { leseTeil, waehleTeil } from './tests-teil.mjs'
+import { dauernZeile, langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log('Aufruf: node tools/check-logic-alle.mjs [liste] [name] [--alle]\n  liste: Prüfliste (Standard tools/check-logic-liste.txt), name: Anzeigename (Standard check:logic), --alle: auch nach einem Fehler weiterlaufen.')
@@ -85,8 +85,9 @@ const alleDateien = listenEintraege(readFileSync(resolve(wurzel, listeArg), 'utf
 const modus = mitSperre ? leseModus(process.argv) : 'pr'
 const beruehrt = mitSperre && modus === 'pr' ? beruehrteDateien(wurzel) : []
 const dateienOrt = mitSperre ? nachOrt(alleDateien, leseOrt(wurzel), 'logik', modus, (e) => e, beruehrt) : alleDateien
-// `--teil k/n` (tools/tests-teil.mjs): jede n-te Prüfung nach Ort; die Teile sind disjunkt und ergeben zusammen alle (tools/check-logic-teil.test.mjs).
-const dateien = teil ? waehleTeil(dateienOrt, teil) : dateienOrt
+// `--teil k/n` (tools/tests-teil.mjs): nach Messdauer ausgeglichen (tools/pruef-dauern.json, Art `logik`); die Teile sind disjunkt und ergeben zusammen alle (tools/check-logic-teil.test.mjs).
+const dauer = mitSperre ? leseDauern(wurzel, 'logik') : null
+const dateien = teil ? waehleTeil(dateienOrt, teil, [], dauer) : dateienOrt
 if (mitSperre) console.log(`${name}: Ort ${modus}${teil ? `, Teil ${teil.k}/${teil.n}` : ''}, ${dateien.length} von ${alleDateien.length} Prüfungen der Liste.`)
 if (mitSperre && modus === 'pr') {
   const nachtsMit = dateien.filter((d) => leseOrt(wurzel).logik?.[d]?.ort === 'nachts')
@@ -139,6 +140,8 @@ if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${nam
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,
   alle,
+  // Längste zuerst nach Messdauer, sonst liefe eine lange Prüfung am Ende allein.
+  anfang: langsteZuerst(dateien, dauer),
   meldung: (i) => console.log(`[${name} ${i + 1}/${dateien.length}] ${dateien[i]}`),
   // N-207: Eine grüne Prüfung ohne eigene Ergebniszeile bekäme im Kettenlog-Auszug (tools/pr-kettenlog.mjs) gar keine Zeile.
   stummZeile: (i) => `[${name} ${i + 1}/${dateien.length}] ${dateien[i]}: ok (Prüfung druckte keine eigene Ergebniszeile)`,
@@ -146,6 +149,8 @@ const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
 rmSync(spurOrdner, { recursive: true, force: true })
 // Nur in der CI: Spitzenreiter der Laufzeit (Sammler-PRs brechen bei zu langer Prüfung ab, tools/quellen-pruefen.sh).
 if (process.env.CI === 'true') for (const z of dauerZeilen(dateien, sekunden)) console.log(`${name} Dauer: ${z}`)
+// Alle Dauern in einer Zeile: Quelle für tools/pruef-dauern.mjs (Teilung nach Messdauer).
+if (process.env.CI === 'true' && mitSperre) console.log(dauernZeile(name, dateien, sekunden))
 /** Die roten Prüfungen mit ihren letzten Ausgabezeilen: Erwartete Fehler anderer Prüfungen drucken ✖ wie echte, die Liste am Ende ist die verlässliche Stelle. */
 function meldeRote() {
   for (const r of rote) {

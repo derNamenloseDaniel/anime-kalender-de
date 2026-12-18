@@ -58,7 +58,8 @@ function zaehleVorkommen(teiljobs, vorCommit) {
 
 /** Urteil in `tools/kette-urteil.mjs` (Test dort): success = grün, nur cancelled = abgebrochen, sonst Exit 1. */
 const SAMMEL_ZEILEN = 'node tools/kette-urteil.mjs'
-const CHECKOUT = { uses: 'actions/checkout@v4' }
+/** Nur `tools` ohne fremde Blobs (17.12.2026): das Urteil liest nichts außerhalb von tools/; voller Checkout kostete 16 s am Ende jedes PR. */
+const CHECKOUT = { uses: 'actions/checkout@v4', with: { filter: 'blob:none', 'sparse-checkout': 'tools' } }
 const SAMMEL_ENV = { NEEDS: '${{ toJSON(needs) }}', GH_TOKEN: '${{ github.token }}' }
 /** `actions: write` nur für `force-cancel` (API) im Urteilsskript, `pull-requests: read` für die Labels des Ausnahme-Tors (nichts sonst am Sammeljob). */
 const SAMMEL_RECHTE = { contents: 'read', actions: 'write', 'pull-requests': 'read' }
@@ -94,7 +95,7 @@ function pruefeSammlerSchritte(sammler) {
   const schritte = sammler.steps ?? []
   const fehler = []
   if (schritte.length !== 2) fehler.push(`Sammeljob: genau zwei Schritte verlangt (Checkout, Urteil), gefunden ${schritte.length}`)
-  if (JSON.stringify(schritte[0]) !== JSON.stringify(CHECKOUT)) fehler.push('Sammeljob: erster Schritt ist nicht exakt actions/checkout@v4 ohne Zusätze')
+  if (JSON.stringify(schritte[0]) !== JSON.stringify(CHECKOUT)) fehler.push('Sammeljob: erster Schritt ist nicht exakt actions/checkout@v4 mit Sparse-Checkout tools ohne fremde Blobs')
   for (const s of schritte.slice(1)) {
     for (const k of fremdeSchluessel(s, ['name', 'env', 'run'])) fehler.push(`Sammeljob: Schlüssel "${k}" am Schritt nicht erlaubt`)
     if (JSON.stringify(s.env) !== JSON.stringify(SAMMEL_ENV)) fehler.push('Sammeljob: env ist nicht exakt NEEDS und GH_TOKEN')

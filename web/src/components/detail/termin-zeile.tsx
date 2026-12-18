@@ -15,7 +15,7 @@ import { PROSIEBEN_MAXX_ROT, TOGGO_ORANGE } from './pillen.tsx'
 import { terminZiel } from './pillen-ziel.ts'
 import { istSuchadresse } from '@shared/pillen-ziel.ts'
 import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
-import { kaufTextSchluessel, kurzeAusgabe } from './disc-ausgabe.ts'
+import { kurzeAusgabe } from './disc-ausgabe.ts'
 import { tvQuelle } from './tv-quelle.ts'
 import { liveAdresse } from '../../lib/live-adresse.ts'
 import { LiveLink } from './live-link.tsx'
@@ -129,7 +129,7 @@ function kurzerNameVon(release: Release, titel: string | undefined, t: Translate
   if (release.releaseType === 'disc') {
     /* Ohne Adresse kein Händler: „Shop“ versprach einen Klick, den es nicht gab (Dragon Ball Z, aniSearch kennt nur den Termin). */
     const shop = shopAdresse(release)
-    return shop ? t(kaufTextSchluessel(shop), { shop: haendlerAus(shop) }) : t('detail.kaufausgabe')
+    return shop ? t('detail.kaufenBei', { shop: haendlerAus(shop) }) : t('detail.kaufausgabe')
   }
   const anbieter = anbieterName(release.platform, release.sender)
   return (anbieter && release.kanal ? `${anbieter} (${release.kanal})` : anbieter) ?? kuerzeUmTitel(release.name, titel)

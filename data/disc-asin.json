@@ -1,0 +1,5 @@
+{
+  "stand": "2026-12-17",
+  "hinweis": "EAN → ASIN der Amazon-Produktseite (https://www.amazon.de/dp/<ASIN>), je Eintrag an der Produktseite geprüft. Liest pipeline/lib/disc-ean.ts; offene EANs: data/disc-asin-offen.json (npm run data:disc:asin-offen).",
+  "zuordnung": {}
+}

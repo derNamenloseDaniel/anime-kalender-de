@@ -9,9 +9,10 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
-const hookDatei = path.join(path.dirname(new URL(import.meta.url).pathname), 'md-lese-tor.js')
+const hookDatei = path.join(path.dirname(fileURLToPath(new URL(import.meta.url))), 'md-lese-tor.js')
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'md-lese-tor-'))
 const ordner = path.join(tmp, 'wurzel', 'wissen')
 fs.mkdirSync(ordner, { recursive: true })

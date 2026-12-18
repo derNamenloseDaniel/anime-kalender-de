@@ -277,6 +277,9 @@ Object.assign(globalThis, {
 })
 ignoriereCss()
 const { DetailPanel } = await import('../web/src/components/DetailPanel.tsx')
+/* Im Mini-DOM lädt kein Bild: das Kopfbild gilt als da, sonst wartet `franchises.json` die Frist ab (`check-kopf-bild-lcp.ts`). */
+const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
+kopfBildFertig()
 /* Das Panel nimmt `today` aus der Uhr: fest auf den Stichtag der Liste oben. */
 const echteUhr = festeUhr(`${HEUTE}T12:00:00Z`)
 

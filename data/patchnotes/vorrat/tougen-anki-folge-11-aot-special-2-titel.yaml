@@ -1,5 +1,0 @@
-kategorie: feature
-text: "Tougen Anki Folge 11, AoT Special 2 benannt"
-untertitel: "Folgentitel und deutscher Werktitel ergänzt"
-wartetAuf: "Bestandsbau nach dem PR zu data/maengel-top-termin. Probe: Titel 204650 trägt in public/data/folgen Folge 11 „Ärger“, Titel 162314 trägt titleDe in public/data/titles.json. Ändert sich nichts, wird der Eintrag gelöscht."
-seit: '2026-12-15'

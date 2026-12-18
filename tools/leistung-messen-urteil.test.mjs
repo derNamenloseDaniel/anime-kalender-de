@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict'
 import { ersterGelungener } from './zeit-wiederholung.mjs'
 import { readFileSync } from 'node:fs'
-import { laufGelungen, langeTasksOk, verhaeltnisOk, messeLeistung, ohneTrace, PAUSE_MS, langsameNamen, nurDieseLangsam, MIN_TASK_MS } from './leistung-messen-urteil.mjs'
+import { laufGelungen, desktopBelastet, DESKTOP_BELASTET_AB, langeTasksOk, verhaeltnisOk, messeLeistung, ohneTrace, PAUSE_MS, langsameNamen, nurDieseLangsam, MIN_TASK_MS } from './leistung-messen-urteil.mjs'
 
 const muster = /^(Desktop|Handy 4x CPU): erster Termin nach (\d+) ms, LCP (\d+) ms, DCL (\d+) ms, lange Tasks (\d+) \(Summe (\d+) ms, max (\d+) ms\)$/
 const zeile = (name, anzahl, summe, max) => muster.exec(`${name}: erster Termin nach 320 ms, LCP 120 ms, DCL 40 ms, lange Tasks ${anzahl} (Summe ${summe} ms, max ${max} ms)`)
@@ -98,6 +98,19 @@ r = messeLeistung(folge([LANGSAM_VERHAELTNIS]).messe, 0)
 assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
 // Gemischt (ein Versuch ohne Trace, einer mit zu kleinem Verhältnis): echter Befund, rot.
 r = messeLeistung(folge([OHNE, LANGSAM_VERHAELTNIS, OHNE]).messe, 0)
+assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
+// Gestreckter Desktop (Lauf 50287354511: Handy 64 ms gegen Desktop 323 ms) in allen Versuchen: nicht messbar, nicht rot.
+const GESTRECKT = lauf([1, 323, 323], [1, 64, 64])
+assert.equal(DESKTOP_BELASTET_AB, 230)
+assert.deepEqual([desktopBelastet(GESTRECKT), desktopBelastet(lauf([1, 230, 230], [1, 64, 64])), desktopBelastet(lauf([1, 231, 231], [1, 64, 64]))], [true, false, true])
+assert.equal(desktopBelastet(lauf([1, 323, 323], [1, 64, 64], 1)), false, 'Exit-Code ≠ 0 ist eine Panne')
+r = messeLeistung(folge([GESTRECKT]).messe, 0)
+assert.deepEqual([r.gelungen, r.nichtMessbar], [false, true])
+// Gemischt gestreckt und ohne Trace: weiter nicht messbar; gestreckt neben echtem Befund (Verhältnis falsch, Desktop normal): rot.
+assert.equal(messeLeistung(folge([GESTRECKT, OHNE, GESTRECKT]).messe, 0).nichtMessbar, true)
+assert.equal(messeLeistung(folge([GESTRECKT, LANGSAM_VERHAELTNIS, GESTRECKT]).messe, 0).nichtMessbar, false)
+// Wirkungslose Drossel bei normalem Desktop (Handy ≈ Desktop ≈ 140 ms): rot.
+r = messeLeistung(folge([lauf([1, 140, 140], [1, 145, 145])]).messe, 0)
 assert.deepEqual([r.gelungen, r.nichtMessbar], [false, false])
 // Gelungen ist nie „nicht messbar“.
 assert.equal(messeLeistung(folge([OHNE, GUT]).messe, 0).nichtMessbar, false)

@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { SOFORT_S, alsText, liesFaelle, werteAus } from './ausbleiben-faelle.mjs'
+import { fileURLToPath } from 'node:url'
 
 const fall = (zustand, verzugS, ersteLesungS = 60, slot = '2026-12-05T14:00:00.000Z') => JSON.stringify({ k: 'GT:1:d', slot, zustand, verzugS, ersteLesungS, lesungen: 1 })
 // bewusst unsortiert; ein erschienener Fall ohne Verzugszahl und ein ausgeblieben mit Zahl dürfen den Verzug nicht berühren
@@ -35,7 +36,7 @@ assert.match(alsText(e), /Median 600 s, Höchstwert 5000 s/)
 const ordner = mkdtempSync(join(tmpdir(), 'faelle-'))
 const datei = join(ordner, 'p.jsonl')
 writeFileSync(datei, text)
-const lauf = (...a) => spawnSync(process.execPath, [new URL('./ausbleiben-faelle.mjs', import.meta.url).pathname, ...a], { encoding: 'utf8', timeout: 20_000 })
+const lauf = (...a) => spawnSync(process.execPath, [fileURLToPath(new URL('./ausbleiben-faelle.mjs', import.meta.url)), ...a], { encoding: 'utf8', timeout: 20_000 })
 const gut = lauf(datei)
 assert.equal(gut.status, 0, gut.stderr)
 assert.match(gut.stdout, /Fälle: 10/)

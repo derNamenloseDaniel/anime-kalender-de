@@ -1,10 +1,10 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-16. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-18. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-104 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+107 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Stand: 2026-12-16. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | netflix | ❌ nur Originalton | [Netflix zeigt Slice-of-Life-Anime »Hirayasumi« im Simulcast + Teaser](https://www.anime2you.de/news/1069203/netflix-zeigt-hirayasumi-im-simulcast/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt dritte »Mashle«-Staffel im Simulcast](https://www.anime2you.de/news/1064990/crunchyroll-dritte-mashle-staffel/) |
 
-… und 64 weitere.
+… und 67 weitere.
 
 Dazu 64 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
@@ -57,52 +57,52 @@ Dazu 64 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 14.0 Tage her | 0 |
-| adn-catalog | 1.9 Tage her | 123 |
-| adn-news | 0.1 Tage her | 59 |
-| anilist-voices | 2.0 Tage her | 0 |
-| anime-offline-database | 2.0 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 87 |
-| anisearch | 0.9 Tage her | 6 |
-| anisearch-cover-eigen | 41.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 11987 |
-| anisearch-eintraege | 2.0 Tage her | 400 |
-| anisearch-folgen | 2.0 Tage her | 1799 |
-| anisearch-slugs | 2.0 Tage her | 14955 |
-| anisearch-zuordnung | 1.0 Tage her | 18562 |
-| ann-voices | 2.0 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 60 |
-| cartoon-folgen | 2.0 Tage her | 368 |
+| adn | 16.0 Tage her | 0 |
+| adn-catalog | 3.9 Tage her | 123 |
+| adn-news | 0.1 Tage her | 58 |
+| anilist-voices | 4.0 Tage her | 0 |
+| anime-offline-database | 4.0 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 84 |
+| anisearch | 0.9 Tage her | 13 |
+| anisearch-cover-eigen | 43.6 Tage her | 138 |
+| anisearch-dubs | 1.0 Tage her | 11991 |
+| anisearch-eintraege | 4.0 Tage her | 400 |
+| anisearch-folgen | 4.0 Tage her | 1799 |
+| anisearch-slugs | 4.0 Tage her | 14955 |
+| anisearch-zuordnung | 1.0 Tage her | 18563 |
+| ann-voices | 4.0 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 27 |
+| cartoon-folgen | 4.0 Tage her | 368 |
 | cartoon-reihen | 1.0 Tage her | 0 |
-| cartoons | 1.0 Tage her | 0 |
-| cinestar | 2.0 Tage her | 0 |
-| cr-einzelwerke | 32.5 Tage her | 1 |
-| cr-filmbloecke | 32.5 Tage her | 1 |
-| crunchyroll-dub | 1.9 Tage her | 1165 |
-| crunchyroll-neu | 0.0 Tage her | 246 |
-| crunchyroll-offene | 1.9 Tage her | 13 |
+| cartoons | 1.0 Tage her | 896 |
+| cinestar | 4.0 Tage her | 0 |
+| cr-einzelwerke | 34.5 Tage her | 1 |
+| cr-filmbloecke | 34.5 Tage her | 1 |
+| crunchyroll-dub | 0.5 Tage her | 1165 |
+| crunchyroll-neu | 0.0 Tage her | 249 |
+| crunchyroll-offene | 3.9 Tage her | 13 |
 | crunchyroll-woche | 0.1 Tage her | 61 |
-| justwatch-audio | 1.0 Tage her | 47 |
-| kinoheld | 2.0 Tage her | 0 |
-| kitsu-folgen | 2.0 Tage her | 2 |
-| link-check | 2.0 Tage her | 34 |
+| justwatch-audio | 1.0 Tage her | 4 |
+| kinoheld | 4.0 Tage her | 0 |
+| kitsu-folgen | 4.0 Tage her | 2 |
+| link-check | 4.0 Tage her | 34 |
 | messbelege | 0.1 Tage her | 0 |
-| motn | 3.0 Tage her | 2218 |
-| motn-changes | 0.0 Tage her | 2 |
-| rohfolgen | 1.9 Tage her | 0 |
-| rtlplus-folgen | 2.0 Tage her | 3 |
-| tmdb-banner | 2.0 Tage her | 3 |
-| tmdb-folgen | 2.0 Tage her | 1068 |
-| tmdb-kino | 2.0 Tage her | 2 |
-| tmdb-poster | 2.0 Tage her | 235 |
-| tmdb-titles | 2.0 Tage her | 400 |
+| motn | 5.0 Tage her | 2218 |
+| motn-changes | 0.0 Tage her | 61 |
+| rohfolgen | 3.9 Tage her | 0 |
+| rtlplus-folgen | 4.0 Tage her | 3 |
+| tmdb-banner | 4.0 Tage her | 3 |
+| tmdb-folgen | 4.0 Tage her | 1068 |
+| tmdb-kino | 4.0 Tage her | 2 |
+| tmdb-poster | 4.0 Tage her | 235 |
+| tmdb-titles | 4.0 Tage her | 400 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 5 |
-| tv-de | 40.2 Tage her | 0 |
-| tv-programm | 0.1 Tage her | 292 |
+| trailer | 1.0 Tage her | 2 |
+| tv-de | 42.2 Tage her | 0 |
+| tv-programm | 0.1 Tage her | 293 |
 | vorfaelle | 0.0 Tage her | 0 |
-| wikidata-imdb | 2.0 Tage her | 5399 |
-| wikidata-titel | 2.0 Tage her | 2 |
+| wikidata-imdb | 4.0 Tage her | 5399 |
+| wikidata-titel | 4.0 Tage her | 2 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
-| wikipedia-sprecher | 0.0 Tage her | 67 |
-| youtube-check | 2.0 Tage her | 2 |
+| wikipedia-sprecher | 0.0 Tage her | 72 |
+| youtube-check | 4.0 Tage her | 2 |

@@ -1,0 +1,105 @@
+[
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:48 Reihenwerk ohne kind-Prüfung (Film zählte als Serie)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (!teile.some((id) => kennung(id)?.kind === 'tv' && kennung(id)?.tmdbId)) continue",
+        "ersetze": "if (!teile.some((id) => kennung(id)?.tmdbId)) continue",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:48 ! entfernt (nur Reihen ohne Serie)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (!teile.some((id) => kennung(id)?.kind === 'tv' && kennung(id)?.tmdbId)) continue",
+        "ersetze": "if (teile.some((id) => kennung(id)?.kind === 'tv' && kennung(id)?.tmdbId)) continue",
+        "zeile": 48
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:49 Teile mit eigener Kennung statt ohne",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "for (const id of teile) if (!kennung(id)?.tmdbId && plakat(id)?.p) aus.add(id)",
+        "ersetze": "for (const id of teile) if (kennung(id)?.tmdbId && plakat(id)?.p) aus.add(id)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:49 Plakat-Bedingung entfernt (Teil ohne Staffelbeleg)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "for (const id of teile) if (!kennung(id)?.tmdbId && plakat(id)?.p) aus.add(id)",
+        "ersetze": "for (const id of teile) if (!kennung(id)?.tmdbId) aus.add(id)",
+        "zeile": 49
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:42 Reihe ist der Titel selbst",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "const reihe = t.franchiseId ?? t.id",
+        "ersetze": "const reihe = t.id",
+        "zeile": 42
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts:61 Staffelteile fehlen im Banner-Leser",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
+        "ersetze": "new Set([...ohneWerk])",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts:61 Handzeilen fehlen im Banner-Leser",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
+        "ersetze": "new Set([...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  }
+]

@@ -53,7 +53,7 @@ assert.ok(immerDunkelRot(css.replace('--ak-pille-hover: #26344f;', '--ak-pille-h
 const stellen = [
   ['components/detail/pille.tsx', /const PILLE_MARKE =\s*'([^']*)'/, 'bg-ak-pille'],
   ['components/detail/pille.tsx', /const PILLE_OHNE_MARKE = '([^']*)'/, 'bg-ak-pille'],
-  ['components/detail/pille.tsx', /className=\{`([^`]*rounded-xl[^`]*)`\}/, 'hover:bg-ak-pille-hover'],
+  ['components/detail/pille.tsx', /const PILLE_HOVER = '([^']*)'/, 'hover:bg-ak-pille-hover'],
   ['components/detail/merken-optik.ts', /mitFarbe\s*\? '([^']*)'/, 'bg-ak-pille'],
   ['components/detail/merken-optik.ts', /mitFarbe\s*\? '([^']*)'/, 'hover:bg-ak-pille-hover'],
 ]

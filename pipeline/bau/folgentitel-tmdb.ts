@@ -139,10 +139,13 @@ export function tmdbFolgentitel(titel: Title, tmdbNameDe: string | undefined, ei
   for (const f of eintrag.folgen) if (f.s >= 1) jeStaffel.set(f.s, [...(jeStaffel.get(f.s) ?? []), f])
   /* Gibt es nur eine Staffel, wäre sie bei gleichem Namen und gleicher Folgenzahl die einzige Wahl; das Beginnjahr darf dann um eins abweichen (Es war einmal … Amerika: 1991 bei AniList, 1992 bei TMDB). */
   const einzige = jeStaffel.size === 1
-  const passend = [...jeStaffel.values()].filter((fs) => {
+  /* „… Staffel N" (N ≥ 2) trägt die Staffelzahl im Namen: gibt es TMDB-Staffel N, gilt keine andere (zählt TMDB anders, bleibt Name/Länge/Jahr). Das Jahr allein führte Miraculous Staffel 4 (jpYear 2022 aus der koreanischen Ausstrahlung) zu TMDB-Staffel 5 (2022), 18.12.2026. */
+  const gemeint = Number(/\bStaffel (\d+)$/.exec(titel.titleDe ?? '')?.[1])
+  const passend = [...jeStaffel].filter(([s, fs]) => {
+    if (gemeint >= 2 && jeStaffel.has(gemeint) && s !== gemeint) return false
     const jahr = Math.min(...fs.map((f) => Number(f.datum?.slice(0, 4) ?? 9999)))
     return fs.length === titel.episodes && (jahr === titel.jpYear || (einzige && Math.abs(jahr - titel.jpYear!) <= 1))
-  })
+  }).map(([, fs]) => fs)
   /* Mehrere Staffeln, deren Summe unsere Folgenzahl ist (T・P Bon: 12 + 12 = 24), liegen hintereinander — aber nur mit drei schon benannten Folgen als Gegenprobe der Nummern. */
   if (passend.length !== 1) return vorhanden.size < 3 ? undefined : absoluteTitel(titel.jpYear, eintrag.folgen, Array.from({ length: titel.episodes }, (_, i) => i + 1), vorhanden)
   const aus = new Map<number, string>()

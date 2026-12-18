@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url'
 import { flagWache, pruefeFlags } from './flags-pruefen.mjs'
 import { flagWache as laeuferWache } from './mutationslaeufer.mjs'
 
+// Kopiermuster der Kulisse in fester Form: tools/kopierlisten-importgraph.test.mjs prüft, dass die Importe der kopierten Werkzeuge darin vorkommen.
+const KOPIE_MUSTER = /^(mutation|mutantenname-|ratsche-basis|pr-basis|zug-aktiv|kind-mit-limit|diff-mutanten|flags-pruefen|handbelege-doppel-entfernen\.mjs)/
 const hier = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(hier, '..')
 const quelle = resolve(process.argv[2] ?? hier)
@@ -64,7 +66,7 @@ try {
   // Wegwerf-Repo: Werkzeuge kopieren, eine kleine Datei mit Test, die ein Mutationslauf wirklich verändern würde.
   mkdirSync(join(wurzel, 'tools'))
   for (const n of readdirSync(quelle)) {
-    if (/^(mutation|diff-mutanten|flags-pruefen|handbelege-doppel-entfernen\.mjs)/.test(n) && !n.endsWith('.test.mjs')) cpSync(join(quelle, n), join(wurzel, 'tools', n), { recursive: true })
+    if (KOPIE_MUSTER.test(n) &&!n.endsWith('.test.mjs')) cpSync(join(quelle, n), join(wurzel, 'tools', n), { recursive: true })
   }
   symlinkSync(join(repo, 'node_modules'), join(wurzel, 'node_modules'), 'junction')
   mkdirSync(join(wurzel, 'data'))

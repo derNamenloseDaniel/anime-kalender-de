@@ -8,6 +8,7 @@ import { GENRE_DE } from '../../shared/mappings.ts'
 import { andereNamen } from './titel-namen.ts'
 import { SITE, esc, namenZeile, titelName, seitenTitel, sprachFeld, synchroSatz, termineUeberschrift, synopsenAbsatz, type SynopsenText } from './titel-seite.ts'
 import { type Umfeld } from './titel-umfeld.ts'
+import { bannerVorladen } from './banner-vorladen.ts'
 import { teilenPfad, titelAdresse, titelHash } from '../../shared/teilen.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { ogBildAdresse } from './og-kennung.ts'
@@ -343,7 +344,7 @@ export function head(release: Release, title: Title | undefined, today: string, 
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${image}" />
     <link rel="canonical" href="${url}" />
-${strukturierteDaten(release, title, today, url, staffeln)}
+${bannerVorladen(title?.bannerImage)}${strukturierteDaten(release, title, today, url, staffeln)}
 ${umfeld.krumenJsonLd}
     <script>
       // Läuft vor dem Modul-Skript der App, weil klassische Inline-Skripte

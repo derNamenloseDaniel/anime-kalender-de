@@ -1,0 +1,399 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:25 Auswahl: jede Termin-Art zählt als Disc",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 25,
+    "suche": "r.releaseType === 'disc'",
+    "ersetze": "true",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:25 Auswahl: nur Nicht-Discs",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 25,
+    "suche": "r.releaseType === 'disc'",
+    "ersetze": "r.releaseType !== 'disc'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:27 Fehlt der Kaufweg: Bedingung verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 27,
+    "suche": "!r.buyUrl",
+    "ersetze": "r.buyUrl",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:27 Disc ohne Kaufweg zählt nicht",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 27,
+    "suche": "!r.buyUrl",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:27 Art ohne Kaufweg als Suche gemeldet",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 27,
+    "suche": "art: 'ohne-kaufweg'",
+    "ersetze": "art: 'suche'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:27 Name des Funds ist der Slug (ohne Kaufweg)",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 27,
+    "suche": "name: r.name",
+    "ersetze": "name: r.slug",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:27 Slug des Funds ist der Name (ohne Kaufweg)",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 27,
+    "suche": "slug: r.slug",
+    "ersetze": "slug: r.name",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:28 Suche: Bedingung verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 28,
+    "suche": "=== 'name'",
+    "ersetze": "!== 'name'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:28 Jeder Amazon-Link zählt (auch EAN-Suche und Produktseite)",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 28,
+    "suche": "=== 'name'",
+    "ersetze": "!== undefined",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:28 Nur die EAN-Suche zählt, die Namenssuche nicht",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 28,
+    "suche": "=== 'name'",
+    "ersetze": "=== 'ean'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:28 Art der Suche als fehlender Kaufweg gemeldet",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 28,
+    "suche": "art: 'suche'",
+    "ersetze": "art: 'ohne-kaufweg'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:28 Suche ohne ihre Adresse",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 28,
+    "suche": ", buyUrl: r.buyUrl",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:28 Name des Funds ist der Slug (Suche)",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 28,
+    "suche": "name: r.name",
+    "ersetze": "name: r.slug",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:30 Nenner zählt alle Termine",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 30,
+    "suche": "geprueft: discs.length",
+    "ersetze": "geprueft: releases.length",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:30 Nenner zählt nur die Funde",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 30,
+    "suche": "geprueft: discs.length",
+    "ersetze": "geprueft: treffer.length",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:50 Neu: Bekannt-Liste des Detektivs verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 50,
+    "suche": "!bekannt.has(t.slug)",
+    "ersetze": "bekannt.has(t.slug)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:50 Neu: offene Liste verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 50,
+    "suche": "!(t.slug in offen)",
+    "ersetze": "(t.slug in offen)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:50 Neu: offene Liste ignoriert",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 50,
+    "suche": " && !(t.slug in offen)",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:50 Neu: Bekannt-Liste des Detektivs ignoriert",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 50,
+    "suche": "!bekannt.has(t.slug) && ",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:50 Neu: Liste und Liste statt und",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 50,
+    "suche": " && !(t.slug in offen)",
+    "ersetze": " || !(t.slug in offen)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:53 Veraltet: Bedingung verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 53,
+    "suche": "!slugs.has(s)",
+    "ersetze": "slugs.has(s)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:53 Veraltet: offene Liste nie veraltet",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 53,
+    "suche": "Object.keys(offen)",
+    "ersetze": "Object.keys({})",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:54 Zähler Detektiv: Bedingung verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 54,
+    "suche": "bekannt.has(t.slug)",
+    "ersetze": "!bekannt.has(t.slug)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:55 Zähler offen: zählt auch die vom Detektiv bekannten",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 55,
+    "suche": "!bekannt.has(t.slug) && ",
+    "ersetze": "",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "disc-ohne-produktseite.ts:55 Zähler offen: Bedingung verkehrt",
+    "datei": "pipeline/lib/disc-ohne-produktseite.ts",
+    "zeile": 55,
+    "suche": "t.slug in offen",
+    "ersetze": "!(t.slug in offen)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:20 Leere Terminliste ist grün",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 20,
+    "suche": "!releases.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:26 Ohne Disc nicht blind",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 26,
+    "suche": "!geprueft",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:31 Bekannt-Liste einer anderen Regel gelesen",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 31,
+    "suche": "['DD-16']",
+    "ersetze": "['DD-17']",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:32 Offene Liste mit Fremdeintrag als Rückfall",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 32,
+    "suche": "'tools/disc-ohne-produktseite-offen.json', {}",
+    "ersetze": "'tools/disc-ohne-produktseite-offen.json', { 'x': 'x' }",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:33 Bekannt-Liste des Detektivs wird nicht benutzt",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 33,
+    "suche": "new Set(Object.keys(detektiv))",
+    "ersetze": "new Set()",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:33 Offene Liste wird nicht benutzt",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 33,
+    "suche": ", offen)",
+    "ersetze": ", {})",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:36 Text der ✖-Zeile: Art verkehrt",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 36,
+    "suche": "t.art === 'suche'",
+    "ersetze": "t.art !== 'suche'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:42 Keine Titelmarke",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 42,
+    "suche": "id !== undefined",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:42 Marke trägt falschen Prüfungsnamen",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 42,
+    "suche": "'disc-ohne-produktseite'",
+    "ersetze": "'andere'",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:42 Marke trifft den falschen Titel",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 42,
+    "suche": "melde(id,",
+    "ersetze": "melde(id + 1,",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:44 Keine Warnung für veraltete Einträge",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 44,
+    "suche": "urteil.veraltet.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:46 Neue Funde machen die Prüfung nicht rot",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 46,
+    "suche": "urteil.neu.length",
+    "ersetze": "false",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:48 Neue Funde: Exit 0 statt 1",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 48,
+    "suche": "process.exit(1)",
+    "ersetze": "process.exit(0)",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  },
+  {
+    "name": "check-disc-ohne-produktseite-bestand.ts:47 Zähler VERSTÖSSE nennt alle Funde statt der neuen",
+    "datei": "pipeline/check-disc-ohne-produktseite-bestand.ts",
+    "zeile": 47,
+    "suche": "${urteil.neu.length}",
+    "ersetze": "${treffer.length}",
+    "tests": [
+      "npx tsx pipeline/check-disc-ohne-produktseite-regel.ts"
+    ]
+  }
+]

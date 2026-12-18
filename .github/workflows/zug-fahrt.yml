@@ -20,7 +20,9 @@ name: Zug — Fahrt
 # Kette startet. gh läuft mit dem Workflow-Token (PR anlegen und kommentieren, Läufe lesen, Bau und Deploy anstoßen). Ein PR, den dieses Token öffnet, startet
 # ebenfalls keine Kette: tools/zug-fahrt.mjs pusht darum nach dem Anlegen den Kopf noch einmal (synchronize).
 # Rote Fahrt bei gelegtem Schalter (tools/zug-halt.mjs): nennt die Schuldsuche genau einen PR, nimmt ein Revert auf `zug` ihn heraus (App-Push ohne --force) und der PR
-# bekommt einen Kommentar; sonst hält der Zug an (Zweig `zug-halt`, ALARM-Zeile in laeufe-aufraeumen), bis jemand den Zweig löscht. Ohne Schalter nur der Revert-Plan im Log.
+# bekommt einen Kommentar; sonst hält der Zug an (Zweig `zug-halt`, ALARM-Zeile in laeufe-aufraeumen). Ohne Schalter nur der Revert-Plan im Log.
+# Selbstheilung (18.12.2026): steht der Halt und hat `zug` eine neue Spitze, fährt `start` einmal je Spitze eine Probefahrt mit voller Kette; grün löscht
+# dieser Workflow `zug-halt` (Push --delete des Checkouts mit dem App-Token, ohne --force) und fährt normal, rot schreibt den Grund fort. zug unverändert: keine Probe.
 # Code aus `zug` oder dem Unter-PR läuft hier nie: der Checkout ist main, der Zug wird nur mit git gelesen und gemergt.
 
 on:

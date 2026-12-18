@@ -122,6 +122,7 @@ pipeline/check-ankuendigung-eigener-titel.ts
 pipeline/check-ankuendigung-katalogtitel.ts
 pipeline/check-ankuendigung-news.ts
 pipeline/check-ankuendigung-sichtbar.ts
+pipeline/check-ankuendigung-wegnahme.ts
 pipeline/check-ann-rollen.ts
 pipeline/check-ansicht-scroll.ts
 pipeline/check-antwort-film-naht.ts
@@ -135,6 +136,7 @@ pipeline/check-auto-disc-handeintrag.ts
 pipeline/check-banner-ersatz.ts
 pipeline/check-banner-franchise.ts
 pipeline/check-banner-serienbild.ts
+pipeline/check-banner-vorladen.ts
 pipeline/check-beleg-abzeichen.ts
 pipeline/check-beleg-adresswechsel.ts
 pipeline/check-beleg-anbieter.ts
@@ -154,6 +156,7 @@ pipeline/check-beleg-sonderfolgen.ts
 pipeline/check-beleg-stoerung.ts
 pipeline/check-beleg-wege-protokoll.ts
 pipeline/check-belege-entfernt.ts
+pipeline/check-gesperrte-belege-streichen.ts
 pipeline/check-belege-riegel-schreiben.ts
 pipeline/check-belegstaerke-forum.ts
 pipeline/check-belegstaerke-handbelegt.ts
@@ -211,6 +214,7 @@ pipeline/check-cr-einzelwerk-urteil.ts
 pipeline/check-cr-faellig.ts
 pipeline/check-messer-bestaetigt.ts
 pipeline/check-cr-film-wege.ts
+pipeline/check-cr-staffeln-abruf.ts
 pipeline/check-cr-folgenzahl-untergrenze.ts
 pipeline/check-cr-folgestaffel.ts
 pipeline/check-cr-frisch.ts
@@ -262,9 +266,9 @@ pipeline/check-disc-ean.ts
 pipeline/check-disc-folgewirkung.ts
 pipeline/check-disc-geschwister.ts
 pipeline/check-disc-haendler-weg.ts
-pipeline/check-disc-handlinks.ts
 pipeline/check-disc-hinweis-termin.ts
 pipeline/check-disc-kaufweg-auto.ts
+pipeline/check-disc-asin-offen.ts
 pipeline/check-disc-nachlese.ts
 pipeline/check-disc-reine-titel.ts
 pipeline/check-disc-suchlinks.ts
@@ -515,6 +519,7 @@ pipeline/check-kern-angebot-seit-lauf.ts
 pipeline/check-kern-angebot-seit-verdrahtung.ts
 pipeline/check-kern-angebot-seit.ts
 pipeline/check-kino-zuletzt.ts
+pipeline/check-kopf-bild-lcp.ts
 pipeline/check-kopf-menue.ts
 pipeline/check-kopfzeile-premiere.ts
 pipeline/check-lade-neuversuch.ts
@@ -576,6 +581,7 @@ pipeline/check-mappings-anbieter.ts
 pipeline/check-meldung-cartoon.ts
 pipeline/check-meldung-gti.ts
 pipeline/check-meldung-praefix.ts
+pipeline/check-meldung-reihe-summe.ts
 pipeline/check-meldung-seite.ts
 pipeline/check-meldung-summenseite.ts
 pipeline/check-meldungen-liste.ts
@@ -678,6 +684,7 @@ pipeline/check-phasenfolge.ts
 pipeline/check-pille-ab-blase.ts
 pipeline/check-pille-fuss-rand.ts
 pipeline/check-pille-nur-untertitel.ts
+pipeline/check-pillen-ziel.ts
 pipeline/check-plattform-rang.ts
 pipeline/check-plot-erschienen.ts
 pipeline/check-pokemon-staffeln.ts
@@ -749,6 +756,8 @@ pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
 pipeline/check-rohfolgen-titelwahl.ts
 pipeline/check-rtlplus-gattung.ts
+pipeline/check-rtlplus-gezielt.ts
+pipeline/check-rtlplus-gezielt-lauf.ts
 pipeline/check-rtlplus-jahr.ts
 pipeline/check-saison-deutsch.ts
 pipeline/check-saison-karte-chip.ts
@@ -845,6 +854,7 @@ pipeline/check-stuetzpunkt-ueberholt.ts
 pipeline/check-stumme-quellen.ts
 pipeline/check-such-chip.ts
 pipeline/check-suchadressen-endzustand.ts
+pipeline/check-suchadressen-entfernen.ts
 pipeline/check-suche-staffel-angabe.ts
 pipeline/check-suchfeld-arten.ts
 pipeline/check-suchhinweis-bereich.ts
@@ -1118,6 +1128,7 @@ pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
+pipeline/check-premiere-erstausgabe-regel.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
 tools/wissen-bezeichner.mjs
@@ -1137,3 +1148,17 @@ tools/wissen-kopf.mjs
 pipeline/check-weg-adresse-aus-jw.ts
 pipeline/check-verpasst-anteil.ts
 pipeline/check-og-kennung.ts
+pipeline/check-katalog-ohne-weg.ts
+pipeline/check-katalog-pruefliste-bau.ts
+pipeline/check-weg-adresse-katalog.ts
+pipeline/check-erstausgabe-tv-sichtung.ts
+pipeline/check-datenbank-kacheln.ts
+pipeline/check-datenbank-start.ts
+pipeline/check-release-folgen-regel.ts
+pipeline/check-tv-doppelfolge.ts
+pipeline/check-news-verweise-regel.ts
+pipeline/check-jw-ton-ohne-weg-regel.ts
+pipeline/check-termin-ohne-weg-regel.ts
+pipeline/check-ankuendigung-frische-regel.ts
+pipeline/check-disc-ohne-produktseite-regel.ts
+pipeline/check-doppelte-werke-regel.ts

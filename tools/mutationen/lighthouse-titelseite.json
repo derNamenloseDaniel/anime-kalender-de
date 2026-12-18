@@ -1,0 +1,11 @@
+[
+ { "name": "SEITEN: Titelseite entfernt (Stand zug)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "  Titelseite: 't/21/',\n", "ersetze": "", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "SEITEN: Titelseite wieder als Raute", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Titelseite: 't/21/'", "ersetze": "Titelseite: '#/datenbank?t=21'", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "SEITEN: Titelseite mit anderer Kennung", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Titelseite: 't/21/'", "ersetze": "Titelseite: 't/12/'", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "SEITEN: Titelseite mit Schrägstrich vorn (doppelter Strich nach der Basis)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Titelseite: 't/21/'", "ersetze": "Titelseite: '/t/21/'", "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] },
+ { "name": "GRENZEN pr: keine Grenze für die Titelseite", "datei": "tools/lighthouse-grenzen.mjs", "suche": "pr: mitTitelseite(BASIS_PR)", "ersetze": "pr: BASIS_PR", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "GRENZEN live: keine Grenze für die Titelseite", "datei": "tools/lighthouse-grenzen.mjs", "suche": "live: mitTitelseite(BASIS_18_11)", "ersetze": "live: BASIS_18_11", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "GRENZEN: Titelseite mit den Grenzen der Datenbank", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Titelseite: { ...basis.Titel }", "ersetze": "Titelseite: { ...basis.Datenbank }", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "GRENZEN: Titelseite ohne Byte-Grenze", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Titelseite: { ...basis.Titel }", "ersetze": "Titelseite: { ...basis.Titel, bytes: undefined }", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Kontrolle", "aenderungen": [], "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] }
+]

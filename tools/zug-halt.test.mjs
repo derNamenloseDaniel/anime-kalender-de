@@ -7,9 +7,10 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { haltGesetzt, haltZeile, nimmAusDemZug, ruecknahmeText, setzeHalt, zugHaltZeilen } from './zug-halt.mjs'
+import { aktualisiereHalt, haltGesetzt, haltStand, haltZeile, liesHalt, loeseHalt, nimmAusDemZug, probeNoetig, ruecknahmeText, setzeHalt, zugHaltZeilen } from './zug-halt.mjs'
 import { revertPlan, zugEintraege } from './zug.mjs'
 import { gitIn } from './zug-fahrt.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -27,9 +28,17 @@ pruefe('kein Ref → kein Halt', haltZeile([], null) === 'Sammelzug: kein Halt')
 pruefe('nur ein Zweig mit gleichem Anfang (zug-halt-alt) → kein Halt', haltZeile([{ ref: 'refs/heads/zug-halt-alt', object: { sha: 'd'.repeat(40) } }], null) === 'Sammelzug: kein Halt')
 pruefe(
   'Halt → ALARM-Zeile mit Zeit (UTC, Minuten) und Grund ohne Präfix',
-  haltZeile([REF], COMMIT) === 'ALARM Sammelzug steht seit 2026-12-01 10:04 UTC: rote Fahrt abcdef123, Schuldsuche ohne eindeutigen PR (main); freigeben nach Klärung: git push origin --delete zug-halt',
+  haltZeile([REF], COMMIT) === 'ALARM Sammelzug steht seit 2026-12-01 10:04 UTC: rote Fahrt abcdef123, Schuldsuche ohne eindeutigen PR (main); Halt ohne Zug-Spitze (vor der Selbstheilung gesetzt), löst sich nicht selbst: nach grünem Fix von Hand freigeben (git push origin --delete zug-halt)',
   haltZeile([REF], COMMIT),
 )
+{
+  const mit = { ...COMMIT, message: `${COMMIT.message}\nZug-Spitze: ${'a'.repeat(40)}\n` }
+  pruefe(
+    'Halt mit Marke Zug-Spitze → ALARM-Zeile sagt: löst sich bei grüner Probe selbst (Prüfer A1 PR 7246)',
+    haltZeile([REF], mit) === 'ALARM Sammelzug steht seit 2026-12-01 10:04 UTC: rote Fahrt abcdef123, Schuldsuche ohne eindeutigen PR (main); löst sich bei grüner Probefahrt auf neuer zug-Spitze selbst, von Hand (git push origin --delete zug-halt) nur, wenn sie trotz Fix rot bleibt',
+    haltZeile([REF], mit),
+  )
+}
 pruefe('Halt ohne lesbaren Grund bleibt ALARM', /^ALARM Sammelzug steht seit \? UTC: \(Grund nicht lesbar\)/.test(haltZeile([REF], {})), haltZeile([REF], {}))
 {
   const aufrufe = []
@@ -102,6 +111,39 @@ console.log('setzeHalt und haltGesetzt (echtes git)')
   const vorher = w.ref('refs/heads/zug-halt')
   const z2 = setzeHalt(w.git, 'origin/main', 'zweiter Grund')
   pruefe('zweiter Halt: erster Grund bleibt, Zeile nennt den neuen', w.ref('refs/heads/zug-halt') === vorher && z2 === 'ALARM Sammelzug steht schon (Zweig zug-halt), neuer Grund: zweiter Grund', z2)
+}
+
+console.log('Selbstheilung: Zug-Spitze im Halt, Probe-Entscheidung, Halt fortschreiben und lösen')
+{
+  const S = 'a'.repeat(40)
+  const N = 'b'.repeat(40)
+  pruefe('haltStand liest Grund, Zug-Spitze und Probe aus der Nachricht', JSON.stringify(haltStand(`Zug-Halt: rot\n\nZug-Spitze: ${S}\nProbe: ${N}\n`)) === JSON.stringify({ grund: 'rot', spitze: S, probe: N }))
+  pruefe('haltStand: alter Halt ohne Marken → spitze und probe null', JSON.stringify(haltStand('Zug-Halt: alt\n')) === JSON.stringify({ grund: 'alt', spitze: null, probe: null }))
+  pruefe('probeNoetig: neue Spitze → ja', probeNoetig({ spitze: S, probe: null }, N) === true)
+  pruefe('probeNoetig: zug unverändert seit dem Halt → nein', probeNoetig({ spitze: S, probe: null }, S) === false)
+  pruefe('probeNoetig: Probe auf dieser Spitze schon gestartet → nein', probeNoetig({ spitze: S, probe: N }, N) === false)
+  pruefe('probeNoetig: alter Halt ohne Zug-Spitze → nein (von Hand)', probeNoetig({ spitze: null, probe: null }, N) === false)
+  pruefe('probeNoetig: zug fehlt → nein', probeNoetig({ spitze: S, probe: null }, null) === false)
+  pruefe('probeNoetig: zug fehlt bei laufender Probe → nein (Mutationsprobe 50265016540, Überlebender 5)', probeNoetig({ spitze: S, probe: N }, null) === false)
+}
+{
+  const w = welt()
+  const spitze = w.ref('refs/heads/zug')
+  setzeHalt(w.git, 'origin/main', 'Nachzug gescheitert')
+  pruefe('setzeHalt ohne Spitze → Zug-Spitze = zug auf origin', haltStand(w.gitOrigin(['log', '-1', '--format=%B', 'refs/heads/zug-halt'])).spitze === spitze, w.gitOrigin(['log', '-1', '--format=%B', 'refs/heads/zug-halt']))
+  const halt = liesHalt(w.git)
+  pruefe('liesHalt: SHA und Marken des Halts', halt.sha === w.ref('refs/heads/zug-halt') && halt.spitze === spitze && halt.probe === null && halt.grund === 'Nachzug gescheitert', halt)
+  const zeile = aktualisiereHalt(w.git, halt, { ...halt, probe: 'b'.repeat(40) })
+  const neu = liesHalt(w.git)
+  pruefe('aktualisiereHalt: Nachfolger des alten Halts (Push ohne --force), Probe vermerkt, Grund und Spitze bleiben', w.ref('refs/heads/zug-halt^') === halt.sha && neu.probe === 'b'.repeat(40) && neu.spitze === spitze && neu.grund === 'Nachzug gescheitert' && zeile === 'ALARM Sammelzug steht weiter (Zweig zug-halt): Nachzug gescheitert', { neu, zeile })
+  pruefe('… Baum unverändert (kein neuer Inhalt)', w.ref('refs/heads/zug-halt^{tree}') === w.ref(`${halt.sha}^{tree}`))
+  const z = loeseHalt(w.git)
+  pruefe('loeseHalt: Zweig weg, Zeile sagt es', !haltGesetzt(w.git) && liesHalt(w.git) === null && z === 'Sammelzug-Halt gelöst (Zweig zug-halt gelöscht)', z)
+}
+{
+  const w = welt()
+  setzeHalt(w.git, 'origin/zug', 'rote Fahrt', 'c'.repeat(40))
+  pruefe('setzeHalt mit Spitze → diese steht im Halt', liesHalt(w.git).spitze === 'c'.repeat(40))
 }
 
 console.log('nimmAusDemZug (echtes git)')
@@ -197,7 +239,7 @@ console.log('Verdrahtung: laeufe-aufraeumen als Prozess')
   writeFileSync(g, '{}')
   const fahre = (refs) => spawnSync(process.execPath, ['--import', stub(refs), aufraeumen, '--trocken', '--gesundheit', g, '--schreiblast-speicher', `${g}.schreiblast`], {
       encoding: 'utf8',
-      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: path.join(path.dirname(g), 'ohne-synchro') },
+      env: { ...process.env, LAUF_TOKEN: '', AK_SYNCHRO_QUELLE: path.join(path.dirname(g), 'ohne-synchro'), BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
       timeout: 120_000,
       windowsHide: true,
     })

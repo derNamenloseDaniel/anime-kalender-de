@@ -9,6 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { HEX_AUSNAHMEN_LISTE } from './design-klassen.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const werkzeug = join(tools, 'design-klassen.mjs')
@@ -41,7 +42,7 @@ try {
   for (const [datei, zusatz] of [
     ['Knopf.tsx', '<b className="text-slate-500">y</b>\n'],
     ['lib/x.ts', "export const k = 'dark:bg-black'\n"],
-    ['styles.css', '.a { color: var(--c); } /* ring-sky-400 */\n'],
+    ['styles.css', '.a { @apply ring-sky-400; }\n'],
   ]) {
     const mit = baum('mit', { ...grundlage, [datei]: (grundlage[datei] ?? '') + zusatz })
     const r = lauf(mit, grenzen)
@@ -123,6 +124,43 @@ try {
     const l = lauf(baum('hex-code', { ...grundlage, 'components/N.tsx': text }), grenzen, '--liste').stdout
     assert.match(l, new RegExp(`N\\.tsx:${zeile}\\b`), `${JSON.stringify(text)} meldet Zeile ${zeile}`)
   }
+
+  // Alte Farbklassen im Kommentar zählen nicht (CSS, Zeilen-, Block-, JSX-Kommentar); dieselbe Klasse im Code zählt.
+  const klassenKommentar = baum('klasse-kommentar', {
+    ...grundlage,
+    'styles.css': '/* früher text-slate-900 und bg-white/5 */\n.a { color: var(--c); }\n',
+    'components/K.tsx': '// war dark:bg-black\nconst k = <i>{/* text-sky-400 */}x</i>\n/* a\n ring-sky-300 */\n',
+  })
+  const rkk = lauf(klassenKommentar, grenzen)
+  assert.equal(rkk.status, 0, `Klassen in Kommentaren zählen nicht:\n${rkk.stderr}`)
+  for (const [datei, text, muster, zeile] of [
+    ['styles.css', '/* text-slate-900 */\n.a { @apply text-slate-900; }\n', 'slate-', 2],
+    ['components/K.tsx', '// bg-white/5\nconst k = "bg-white/5"\n', 'white/', 2],
+  ]) {
+    const mitCode = baum('klasse-code', { ...grundlage, [datei]: text })
+    const r = lauf(mitCode, grenzen)
+    assert.equal(r.status, 1, `${datei}: Klasse im Code ist rot`)
+    assert.match(r.stderr, new RegExp(`${muster}: 1 statt`), `${datei}: genau ein Treffer unter ${muster}`)
+    assert.match(lauf(mitCode, grenzen, '--liste').stdout, new RegExp(`${datei}:${zeile}\\b`), `${datei}: Zeile ${zeile}`)
+  }
+
+  // Begründete Hex-Ausnahmen: nur die genannten Werte in der genannten Datei; ein anderer Hex in derselben Datei oder derselbe Wert anderswo zählt.
+  assert.ok(HEX_AUSNAHMEN_LISTE.length >= 4, 'Ausnahmeliste ist gefüllt')
+  for (const e of HEX_AUSNAHMEN_LISTE) {
+    assert.ok(e.grund && e.grund.length > 20, `${e.datei}: Ausnahme braucht einen Grund`)
+    assert.ok(e.hex.length > 0, `${e.datei}: Ausnahme nennt Werte`)
+  }
+  const ausnahme = HEX_AUSNAHMEN_LISTE[0]
+  const wert = ausnahme.hex[0]
+  const ok = baum('ausnahme-ok', { ...grundlage, [ausnahme.datei]: `const c = "${wert}"\n` })
+  assert.equal(lauf(ok, grenzen).status, 0, `${ausnahme.datei}: ${wert} ist Ausnahme`)
+  assert.doesNotMatch(lauf(ok, grenzen, '--liste').stdout, new RegExp(ausnahme.datei.split('/').pop()), 'auch --liste nennt sie nicht')
+  const anderer = baum('ausnahme-anderer', { ...grundlage, [ausnahme.datei]: `const c = "${wert}"\nconst d = "#0d0f14"\n` })
+  const ra = lauf(anderer, grenzen)
+  assert.equal(ra.status, 1, 'anderer Hex in derselben Datei zählt')
+  assert.match(ra.stderr, /Hex in \.tsx?: 1 statt/, 'genau der andere Hex')
+  const anderswo = baum('ausnahme-anderswo', { ...grundlage, 'components/Neu.tsx': `const c = "${wert}"\n` })
+  assert.equal(lauf(anderswo, grenzen).status, 1, 'derselbe Wert in einer anderen Datei zählt')
 
   // CSS kennt keine Zeilenkommentare: „//“ in url(…) darf den echten Hex dahinter nicht verstecken.
   const css = baum('hex-css', { ...grundlage, 'patchnotes.css': '.a { background: url(//cdn.de/a.png); color: #ff5a36 }\n' })

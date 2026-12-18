@@ -33,6 +33,8 @@ export interface Kontext {
   coverBekannt: Record<string, string>
   /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt. */
   folgenFilm: Record<string, string>
+  /** Kennung → Grund der Einträge `ohneStudio` in `data/studio-von-hand.yaml`: Titel, die belegbar kein Animationsstudio haben. */
+  studioOhne: Record<string, string>
   synopse: (id: number) => Synopse | undefined
   folgen: (id: number) => FolgenListe | undefined
   /** Titel mit mindestens einem Termin ab heute. */
@@ -141,7 +143,16 @@ const erschienenOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWeg(t, 
 /** Handbeleg „kein Deutsch“, aber der Kalendertermin trägt keine Sprachkennzeichnung (`omu`/`offen`): Der Besucher sieht einen Termin ohne Hinweis (103631, 105228, 180829). */
 const terminTrotzNein = (t: Title, k: Kontext): boolean =>
   begonnenOhneWeg(t, k).some((r) => !r.sprache && k.neinGilt(t.id, r.platform, r.schedule?.firstEpisodeDate ?? ''))
-const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated)
+/**
+ * Ein geschätzter Prime-Termin mit Zusatzkanal (`kanal`: „Aniverse“, „Crunchyroll“) ist schon bedient, wenn der Titel einen Weg der Kanal-Plattform hat (N-435, Chrono Crusade 60):
+ * Ein zweiter Weg `primevideo` mit derselben Adresse wäre eine doppelte Pille, der Mangel mit Daten nicht lösbar. Andere Plattform, anderer Kanal oder kein Kanal zählen weiter.
+ */
+const kanalWegVorhanden = (r: Release, t: Title): boolean => r.platform === 'primevideo' && !!r.kanal && (t.streams ?? []).some((s) => s.platform === r.kanal!.toLowerCase())
+const geschaetztOhneWeg = (t: Title, k: Kontext): boolean => begonnenOhneWegAlle(t, k).some((r) => r.schedule?.estimated && !kanalWegVorhanden(r, t) && !aniverseTerminAmTag(r, t, k))
+/** Ein belegter Aniverse-Termin (ist er selbst geschätzt, bleibt er als eigener Mangel offen) desselben Titels am selben Tag bedient den geschätzten Prime-Termin mit Kanal „Aniverse“ (N-457); anderer Kanal, anderer Tag oder anderer Titel nicht. */
+const aniverseTerminAmTag = (r: Release, t: Title, k: Kontext): boolean =>
+  r.platform === 'primevideo' && r.kanal?.toLowerCase() === 'aniverse'
+  && (k.releases.get(t.id) ?? []).some((a) => a.platform === 'aniverse' && (a.sources?.length ?? 0) > 0 && a.schedule?.firstEpisodeDate === r.schedule?.firstEpisodeDate)
 
 /** Zu Recht ohne Weg: Für jeden dieser Termine belegt ein Handbeleg „nicht verfügbar“ (nicht älter als der Termin) oder „ohne deutschen Ton“. */
 const belegtesNein = (t: Title, k: Kontext): string | undefined =>
@@ -204,7 +215,7 @@ export const REGELN: Regel[] = [
   { art: 'folgenzahl', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anilist', zaehle: (t) => SERIE.has(t.format ?? '') && !t.episodes, ausnahme: (t, k) => (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'fsk', gruppe: 'fehlend', wirkung: 2, wer: 'auto:justwatch', zaehle: (t) => t.fsk == null },
   { art: 'wertung', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anilist', zaehle: (t) => !t.score, ausnahme: wertungAusnahme },
-  { art: 'studio', gruppe: 'fehlend', wirkung: 1, wer: 'hand:studio-von-hand', zaehle: (t) => !t.studios?.length, ausnahme: (t) => (t.id >= ANISEARCH_ID_BASIS ? 'quelle-ohne-studio' : undefined) },
+  { art: 'studio', gruppe: 'fehlend', wirkung: 1, wer: 'hand:studio-von-hand', zaehle: (t) => !t.studios?.length, ausnahme: (t, k) => (k.studioOhne[t.id] ? 'ohne-studio-belegt' : t.id >= ANISEARCH_ID_BASIS ? 'quelle-ohne-studio' : undefined) },
   { art: 'genre', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anilist', zaehle: (t) => !t.genres?.length, ausnahme: (t, k) => (t.id >= ANISEARCH_ID_BASIS || k.quelleOhneGenre(t) ? 'quelle-ohne-genre' : undefined) },
   { art: 'laufzeit', gruppe: 'fehlend', wirkung: 1, wer: 'auto:anisearch', zaehle: (t) => !t.runtimeMin, ausnahme: laufzeitAusnahme },
   { art: 'jahr', gruppe: 'fehlend', wirkung: 2, wer: 'auto:anilist', zaehle: luecke('j'), ausnahme: jahrNochOhneStart },

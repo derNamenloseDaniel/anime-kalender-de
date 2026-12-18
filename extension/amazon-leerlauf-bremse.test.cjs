@@ -118,7 +118,8 @@ async function haupt() {
   takt(w)
   pruefe('31 s ohne Fortschritt: Takt bremst auf 4 s, obwohl nichts gelesen ist', taktDauer(w) === 4000, taktDauer(w))
 
-  const adresse = w.intervalle.find((i) => i.fn.name === 'adresseNeuPruefen')
+  /* Der Adresstakt läuft über `akSichtbarerTakt` (17.12.2026): angemeldet ist dessen Schlag mit 150 ms, er ruft `adresseNeuPruefen`. */
+  const adresse = w.intervalle.find((i) => i.ms === 150)
   pruefe('Adressprüfung ist angemeldet', Boolean(adresse))
   w.uhr += 1_000
   /* Wie bei Amazon: `?autoplay=0` wird weggeräumt, derselbe Titel, dieselbe Staffel (kein Titelwechsel, Prüfer-Befund 3). */

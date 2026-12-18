@@ -9,9 +9,10 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const WERKZEUG = new URL('./amazon-startseite-pruefen.cjs', import.meta.url).pathname
-const ERWEITERUNG = new URL('../extension', import.meta.url).pathname
+const WERKZEUG = fileURLToPath(new URL('./amazon-startseite-pruefen.cjs', import.meta.url))
+const ERWEITERUNG = fileURLToPath(new URL('../extension', import.meta.url))
 
 /** Fährt das Werkzeug in einer Wurzel mit Kopie der Erweiterung; `aenderung` = [Datei, suche, ersetze] (Treffer werden gezählt). */
 function lauf(aenderung) {

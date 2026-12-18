@@ -8,6 +8,8 @@
  *                                          (sonst würde jeder PR rot, der in diesen Dateien Text anfügt; Anlass PR 6814). Treffen zwei PRs im
  *                                          Verzeichnis zusammen (Konflikt): beliebige Seite nehmen, dann --schreiben.
  *   node tools/wissen-kopf.mjs --schreiben Verzeichnis neu erzeugen (Kurzlage muss schon stehen)
+ *   ... --nur <datei>                      zusätzlich zu Gate oder --schreiben: nur diese eine Datei aus DATEIEN (voller Pfad oder Kurzname wie
+ *                                          `betrieb.md`); eine fremde Datei oder ein fehlender Wert ist Exit 1, nie „alle“ (N-483)
  *   node tools/wissen-kopf.mjs --liste     Dateien in docs/wissen über der Grenze, denen der Kopf noch fehlt (nur melden, Exit 0)
  *
  * Reine Logik: `verzeichnisNeu(text)` und `kopfFehler(text)`. Titel im Verzeichnis ohne Backticks, damit Wächter, die Code-Namen und
@@ -124,15 +126,30 @@ function ohneKopfListe(wurzel) {
   })
 }
 
+/** Dateien, auf die `--nur <datei>` zielt: genau die eine aus DATEIEN (voller Pfad oder Kurzname), sonst `null`. */
+export function nurDateien(args) {
+  const i = args.indexOf('--nur')
+  if (i < 0) return DATEIEN
+  const wert = args[i + 1]
+  const treffer = wert && !wert.startsWith('--') ? DATEIEN.filter((p) => p === wert || p.endsWith(`/${wert}`)) : []
+  return treffer.length === 1 ? treffer : null
+}
+
 function main() {
   const wurzel = process.cwd()
-  const arg = process.argv[2]
+  const args = process.argv.slice(2)
+  const arg = args.includes('--liste') ? '--liste' : args.includes('--schreiben') ? '--schreiben' : undefined
   if (arg === '--liste') {
     for (const p of ohneKopfListe(wurzel)) console.log(p)
     return 0
   }
+  const dateien = nurDateien(args)
+  if (!dateien) {
+    console.log(`✖ --nur: Datei fehlt oder nicht in der Liste (${DATEIEN.join(', ')})`)
+    return 1
+  }
   let rot = 0
-  for (const p of DATEIEN) {
+  for (const p of dateien) {
     const pfad = join(wurzel, p)
     if (!existsSync(pfad)) { console.log(`✖ ${p}: Datei fehlt`); rot++; continue }
     const text = readFileSync(pfad, 'utf8')
@@ -146,7 +163,7 @@ function main() {
     for (const f of b.fehler) { console.log(`✖ ${p}: ${f}`); rot++ }
     for (const w of b.warnungen) console.log(`⚠ WARNUNG ${p}: ${w} (Leser: Agenten beim Nachschlagen)`)
   }
-  if (!rot) console.log(`wissen-kopf: ${DATEIEN.length} Dateien in Ordnung`)
+  if (!rot) console.log(`wissen-kopf: ${dateien.length} Dateien in Ordnung`)
   return rot ? 1 : 0
 }
 

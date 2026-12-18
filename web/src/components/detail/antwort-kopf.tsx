@@ -61,7 +61,7 @@ export function deSeitZeile(
   )
     return ''
   /* Ein offenes Ende („1996 - ?") steht bei aniSearch für „unbekannt" — gezeigt wird nur der Anfang, in jedem Zweig (Superbuch, Stichprobe 17.09.2026). */
-  const zeitraumOffen = e.zeitraum?.replace(/\s*-\s*\?\s*$/, '')
+  const zeitraumOffen = e.zeitraum?.replace(/(^|\S)\s*-\s*\?\s*$/, '$1')
   const wann = e.von ? formatDate(e.von) : (zeitraumOffen ?? '')
   /*
     **Ohne Datum bleibt der Verlag — er ist die ganze Spur, die es gibt.**

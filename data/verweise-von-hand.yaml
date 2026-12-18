@@ -464,6 +464,21 @@
   belegtAm: '2026-12-14'
   beleg: 'JustWatch-Seite des Titels (Abruf 14.12.2026): einziges deutsches Angebot „Aniverse Amazon Channel“, Ziel obige Adresse; Prime-Termin auto-20806-primevideo (Anime2You 1083341, 10.12.2026). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
 
+# Wege zu geschätzten Terminen und fehlender Adresse (16.12.2026, N-434): Detektiv Conan Film 27 bei Joyn (der Handbeleg vom 14.12.2026 legte den Weg nicht an, die Linkprüfung vom 04.11.2026 führt die Joyn-Seite noch mit 404), Overlord Film mit Aniverse-Adresse.
+- anilistId: 169754
+  title: 'Detektiv Conan: Das 1-Million-Dollar-Pentagramm'
+  platform: joyn
+  url: https://www.joyn.de/filme/detektiv-conan-film-27-das-1-million-dollar-pentagram
+  belegtAm: '2026-12-16'
+  zugang: kostenlos
+  beleg: 'Joyn-Seite am 14.12.2026 und 16.12.2026 gelesen (robots erlaubt /filme/): Titel „Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram“, 106 Min., ab 12, „kostenlos streamen“ im Seitentitel; die Linkprüfung vom 04.11.2026 (404) ist älter, der Film steht seit 05.12.2026 dort (Anime2You 1080994). Das Sprachurteil steht im Handbeleg, dieser Eintrag urteilt nicht.'
+- anilistId: 133845
+  title: 'Overlord: The Sacred Kingdom'
+  platform: aniverse
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.038b705f-90ee-4922-8992-6b7009558f3b
+  belegtAm: '2026-12-16'
+  beleg: 'JustWatch-Seite des Films (Abruf 16.12.2026): Anbieter „Aniverse Amazon Channel“ (Flatrate), Ziel obige Adresse, dieselbe wie das Kaufangebot „Amazon Video“; der Abruf vom 23.11.2026 in data/justwatch-audio.json kannte den Kanal noch nicht (Start 03.12.2026, Anime2You 1080180). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg Aniverse vom 06.12.2026, dieser Eintrag urteilt nicht.'
+
 # Nachtrag aus PR 6497 (Eintrag fehlte im Diff): Staffel 2 hatte als Prime-Weg nur den Kanal ohne Adresse (weg-ohne-adresse).
 - anilistId: 152677
   title: 'The Detective Is Already Dead Season 2'
@@ -472,3 +487,22 @@
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b
   belegtAm: '2026-11-16'
   beleg: 'JustWatch-Abruf vom 16.11.2026 (data/justwatch-audio.json, jwId ts279925): Staffel 2 (Eintrag "152677", geprueftAm 16.11.: 6 Folgen; jüngere Zählung im Eintrag "128712", 23.11., gleiche jwId und gti: 7 Folgen), Anbieter „Crunchyroll Amazon Channel“ (Flatrate) führt diese gti, Audio de/en/es/fr/hi/ja/pt; die gti der Staffel 1 (fb11c80b) ist eine andere. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'
+
+# Heidi (2225) und Wickie (2836) bei RTL+ (17.12.2026): Anime2You-Streaming-Guide 51/2026 nennt beide ab 15.12.2026 bei RTL+, die Termine
+# auto-2225-rtlplus und auto-2836-rtlplus blieben ohne Adresse (Daniel: „bei der heidi rtl+ pill … ist kein klick möglich“). Je eine Seite heißt
+# gleich und ist die Neuauflage: heidi-p_7599 (3D-Serie, Erstausstrahlung 06.04.2015 ZDF) und wickie-und-die-starken-manner-p_5062 (CGI-Serie,
+# „Serie • Kinder • 2014 • 12 Min.“, Erstausstrahlung 04.07.2013 Australien, 0 von 12 Folgentiteln in der 78er-Liste) – beide nie zuordnen.
+- anilistId: 2225
+  title: "Heidi"
+  platform: rtlplus
+  url: https://plus.rtl.de/heidi-classics-p_269133
+  belegtAm: '2026-12-17'
+  zugang: abo
+  beleg: 'plus.rtl.de (Abruf 17.12.2026, HTTP 200): TVSeries „Heidi“, Seitentitel „Heidi (Classics)“, Kopfzeile „Serie • Kinder • 1975 • 23 Min.“; 12 von 12 Folgentiteln der Seite (u. a. „Der geheimnisvolle Großvater“, „Großvaters Hütte“, „Ein Brief von Tante Dete“) stehen in der deutschen 52er-Folgenliste von TMDB (data/tmdb-folgen.json, Eintrag 2225). Die Seite steht in der Programm-Sitemap programs.210.sitemap.xml. Der Eintrag urteilt nicht über den Ton.'
+- anilistId: 2836
+  title: "Wickie und die starken Männer"
+  platform: rtlplus
+  url: https://plus.rtl.de/wickie-und-die-starken-manner-p_269136
+  belegtAm: '2026-12-17'
+  zugang: abo
+  beleg: 'plus.rtl.de (Abruf 17.12.2026, HTTP 200): TVSeries „Wickie und die starken Männer“, Kopfzeile „Serie • Kinder • 1972 • 23 Min.“; 10 von 12 Folgentiteln der Seite (u. a. „Der hohle Zahn“, „Die Befreiung“, „Auf der Möweninsel“) stehen in der deutschen 78er-Folgenliste von TMDB (data/tmdb-folgen.json, Eintrag 2836); die gleichnamige Seite p_5062 (CGI-Neuauflage 2013) trifft 0 von 12. Der Eintrag urteilt nicht über den Ton.'

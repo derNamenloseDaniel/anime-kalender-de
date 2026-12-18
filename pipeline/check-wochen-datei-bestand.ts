@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { pruefeWochenDatei, type WochenDatei } from '../shared/wochen-datei.ts'
+import { DB_KACHEL_DATEI, pruefeDatenbankKacheln } from '../shared/datenbank-kacheln.ts'
 import { pruefeKachelDatei } from '../shared/wochen-kacheln.ts'
 import { entpackeKachel } from '../shared/wochen-packen.ts'
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
@@ -15,6 +16,21 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   if (ok) return void console.log(`  ✓ ${name}`)
   verletzt++
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+/**
+ * Die Kachel-Datei der Datenbank liegt im Bestand und passt zu `titles.json`, roh und übersetzt (Einheitenprüfungen: `check-datenbank-kacheln.ts`).
+ * Fehlt sie in `public/data`, steht sie nicht in `dist/data`, `meta.json` trägt keine Kennung für sie, und die Prüfung „Daten-Adressen im Browser“
+ * meldet „keine Kennung in der Tabelle“ (PR 7166, 17.12.2026).
+ */
+function pruefeDatenbankDatei(lies: <T>(name: string) => T, uebersetzt: (name: string, daten: unknown) => unknown): void {
+  const name = `${DB_KACHEL_DATEI}.json`
+  if (!existsSync(`public/data/${name}`)) return pruefe(`public/data/${name} ist da (Bau: schreibeDatenbankKacheln, npm run data:build)`, false)
+  const [kacheln, titel] = [lies<Title[]>(name), lies<Title[]>('titles.json')]
+  const roh = pruefeDatenbankKacheln(kacheln, titel)
+  pruefe(`Bestand: ${name} passt zu titles.json (Titel, Reihenfolge, Felder)`, roh.length === 0, roh.slice(0, 3))
+  const nach = pruefeDatenbankKacheln(uebersetzt(name, kacheln) as Title[], uebersetzt('titles.json', titel) as Title[])
+  pruefe(`Bestand: auch ${name} nach der Übersetzung in eigene Kennungen`, nach.length === 0, nach.slice(0, 3))
 }
 
 {
@@ -37,6 +53,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
     pruefe('Bestand: woche-kacheln.json passt zu woche.json', pruefeKachelDatei(kacheln, woche).length === 0, pruefeKachelDatei(kacheln, woche))
     const kachelNach = pruefeKachelDatei(entpackeKachel(uebersetzt('woche-kacheln.json', gepackt) as WochenDatei), w2)
     pruefe('Bestand: auch die Kachel-Datei nach der Übersetzung in eigene Kennungen', kachelNach.length === 0, kachelNach)
+    pruefeDatenbankDatei(lies, uebersetzt)
   }
 }
 

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { spawnMitLimit } from './kind-mit-limit.mjs'
 import { erzeugeZeilen } from './tageskennzahlen.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 const tools = (name) => fileURLToPath(new URL(`./${name}`, import.meta.url))
 const GH = `#!/usr/bin/env node
@@ -38,7 +39,7 @@ const unter = process.platform === 'win32' ? { skip: 'falsches gh nur unter Linu
 
 test('Wachphase druckt die Schreiblast-Zeilen (Aufruf in laeufe-aufraeumen)', unter, () => {
   mitFalschemGh((ordner, env) => {
-    const r = lauf('laeufe-aufraeumen.mjs', ['--trocken', '--gesundheit', join(ordner, 'g.json'), '--schreiblast-speicher', join(ordner, 's.json')], env)
+    const r = lauf('laeufe-aufraeumen.mjs', ['--trocken', '--gesundheit', join(ordner, 'g.json'), '--schreiblast-speicher', join(ordner, 's.json')], { ...env, BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN })
     assert.match(r.stdout, /^ALARM Schreiblast: Commits 70\/30$/m, r.stdout + r.stderr)
     assert.doesNotMatch(r.stdout, /Schreiblast: PRs/, '70 von 80 PRs sind unter dem Budget')
     assert.doesNotMatch(r.stdout, /Schreiblast: Läufe/, "70 von 500 Läufen sind unter dem Budget")

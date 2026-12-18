@@ -37,7 +37,7 @@ export function istNurDoku(dateien) {
 /**
  * Prüfungen, die Doku (oder Patchnotes, Skill-Texte) wirklich aus dem Repo lesen: sie laufen auch im Doku-Schnellweg.
  * `pfad` ist die Datei aus `tools/check-logic-liste.txt` bzw. der Test aus `tools/*.test.mjs`; `liest` sagt, was sie lesen
- * (`docs`, `patchnotes`, `skills`, `baum` = `.claude/baum`, `alles` = jede getrackte Datei). Begründung je Eintrag: docs/wissen/betrieb.md,
+ * (`docs`, `patchnotes`, `skills`, `baum` = `.claude/baum`, `alles` = jede getrackte Datei). Begründung je Eintrag: docs/wissen/betrieb/pruefungen-die-doku-lesen-stand-11-12-2026.md,
  * Abschnitt „Prüfungen, die Doku lesen (Stand 11.12.2026)“. Der Wächter `tools/pr-nur-doku-inventar.test.mjs` hält die Liste vollständig.
  */
 export const DOKU_PRUEFUNGEN = [

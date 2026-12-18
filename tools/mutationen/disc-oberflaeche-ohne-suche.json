@@ -1,0 +1,9 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "zielVon: Suche wieder Händlerziel", "aenderungen": [{ "datei": "web/src/components/detail/disc-varianten.ts", "suche": "v.haendler.filter((h) => !istSuchadresse(h.url))", "ersetze": "[...v.haendler]" }], "tests": ["npx tsx pipeline/check-disc-bereich.ts"] },
+  { "name": "zielVon: nur die Namenssuche fällt", "aenderungen": [{ "datei": "web/src/components/detail/disc-varianten.ts", "suche": "v.haendler.filter((h) => !istSuchadresse(h.url))", "ersetze": "v.haendler.filter((h) => !/s\\?k=\\D/.test(h.url))" }], "tests": ["npx tsx pipeline/check-disc-bereich.ts"] },
+  { "name": "zielVon: Produktseite fällt mit", "aenderungen": [{ "datei": "web/src/components/detail/disc-varianten.ts", "suche": "v.haendler.filter((h) => !istSuchadresse(h.url))", "ersetze": "v.haendler.filter((h) => false && !istSuchadresse(h.url))" }], "tests": ["npx tsx pipeline/check-disc-bereich.ts"] },
+  { "name": "shopAdresse: Suche wieder Shop", "aenderungen": [{ "datei": "web/src/components/detail/termin-zeile.tsx", "suche": "u && !istSuchadresse(u) && !/anisearch", "ersetze": "u && !/anisearch" }], "tests": ["npx tsx pipeline/check-termin-pille.ts"] },
+  { "name": "shopAdresse: aniSearch wieder Shop", "aenderungen": [{ "datei": "web/src/components/detail/termin-zeile.tsx", "suche": " && !/anisearch\\./i.test(u))", "ersetze": ")" }], "tests": ["npx tsx pipeline/check-termin-pille.ts"] },
+  { "name": "shopAdresse: nie ein Shop", "aenderungen": [{ "datei": "web/src/components/detail/termin-zeile.tsx", "suche": "return [release.buyUrl, release.platformUrl].find(", "ersetze": "return [].find(" }], "tests": ["npx tsx pipeline/check-termin-pille.ts"] }
+]

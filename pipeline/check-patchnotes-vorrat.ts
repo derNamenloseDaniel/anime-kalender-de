@@ -7,6 +7,7 @@ import { vorratFelder } from '../tools/patchnotes-vorrat-alter.mjs'
 import { gibFrei, leseVorrat, pruefeVorrat, veralteterVorrat, VORRAT_MAX_TAGE } from './lib/patchnotes-vorrat.ts'
 import { lesePatchnotesDateien, PATCHNOTES_ORDNER } from './lib/patchnotes.ts'
 import { tageAusGit } from './lib/patchnotes-datum.ts'
+import { fileURLToPath } from 'node:url'
 
 /** Vorrat der Patch Notes („Patch Notes: vertagt“): Schema, Alter, Freigabe (mit echtem git: der Freigabetag wird der Tag des Eintrags), Aufruf als Prozess. */
 let fehler = 0
@@ -106,7 +107,7 @@ try {
 
   // Aufruf als Prozess (Verdrahtung des Werkzeugs): liste und frei im Wegwerf-Repo, Fehlaufruf Exit 1 mit Hinweis.
   writeFileSync(join(ordner, 'vorrat', 'neu.yaml'), "kategorie: bugfix\ntext: Neu im Vorrat\nwartetAuf: nächster Bau\nseit: '2026-11-02'\n")
-  const werkzeug = new URL('./patchnotes-vorrat.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+  const werkzeug = fileURLToPath(new URL('./patchnotes-vorrat.ts', import.meta.url))
   const lauf = (...args: string[]) => spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), werkzeug, ...args], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, windowsHide: true })
   const liste = lauf('liste')
   pruefe('Vorrat: Aufruf „liste“ zeigt Name, seit und wartetAuf', liste.status === 0 && liste.stdout.includes('neu  seit 2026-11-02  wartet auf: nächster Bau'), liste)
@@ -116,7 +117,7 @@ try {
   pruefe('Vorrat: Aufruf ohne Namen endet mit Exit 1 und Hinweis', falsch.status === 1 && falsch.stderr.includes('Aufruf:'), falsch)
   // Die Wache (`tools/delta-pruefen.mjs`) als Prozess: ein alter Vorrat macht sie rot und nennt ihn, ein Vorrat in ferner Zukunft nicht.
   const wache = () => {
-    const pfad = new URL('../tools/delta-pruefen.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+    const pfad = fileURLToPath(new URL('../tools/delta-pruefen.mjs', import.meta.url))
     return spawnSync(process.execPath, [pfad], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, windowsHide: true })
   }
   const ohneVorrat = wache()
@@ -158,7 +159,7 @@ function pflichtImEreignis(beschreibung: string, mitVorrat: boolean): { status: 
     g('merge', '-q', '--no-ff', '-m', 'merge', 'pr')
     const ereignis = join(repo, '..', `ereignis-${process.pid}-${mitVorrat}.json`)
     writeFileSync(ereignis, JSON.stringify({ pull_request: { body: beschreibung, head: { ref: 'feature/probe' } } }))
-    const werkzeug = new URL('../tools/check-patchnotes-pflicht.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+    const werkzeug = fileURLToPath(new URL('../tools/check-patchnotes-pflicht.mjs', import.meta.url))
     const env = { ...process.env, GITHUB_EVENT_NAME: 'pull_request', GITHUB_EVENT_PATH: ereignis }
     const r = spawnSync(process.execPath, [werkzeug], { cwd: repo, env, encoding: 'utf8', timeout: 60_000, windowsHide: true })
     rmSync(ereignis, { force: true })

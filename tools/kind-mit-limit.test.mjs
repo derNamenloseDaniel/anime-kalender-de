@@ -1,4 +1,4 @@
-const WAECHTER_LEER = new URL('./waechter-alarme-leer.json', import.meta.url).pathname // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
+const WAECHTER_LEER = fileURLToPath(new URL('./waechter-alarme-leer.json', import.meta.url)) // Wächter-Alarme des Workers: leer (hermetisch, kein Netz)
 // Zeitlimit für Kindprozesse der Wachphase (tools/kind-mit-limit.mjs): Fehlerzeile bei Hänger, Durchreichen anderer Fehler,
 // und die Verdrahtung: die Wachphase (laeufe-aufraeumen --trocken) endet mit einem hängenden gh und nennt es klar.
 import assert from 'node:assert/strict'
@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { legeGhAttrappe } from './gh-attrappe.mjs'
 import { LIMIT_EINZEL_MS, LIMIT_SKRIPT_MS, LIMIT_STAPEL_MS, LIMIT_TEST_MS, abbruchText, ghApiJson, ghStapel, mitLimit, spawnMitLimit } from './kind-mit-limit.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 
 // 1. Eingespeister Ausführer: Optionen kommen an (Limit, windowsHide), ETIMEDOUT wird zur FEHLER-Zeile.
 const gesehen = []
@@ -60,7 +61,7 @@ try {
   const r = spawnSync(process.execPath, ['--import', 'data:text/javascript,globalThis.fetch=async()=>new Response("[]",{status:200})', werkzeug, ...SL, '--trocken', '--gesundheit', gesundheit], {
     encoding: 'utf8',
     timeout: 120_000,
-    env: { ...process.env, ...ghEnv, WACHE_LIMIT_MS: '2000', AK_SYNCHRO_QUELLE: join(tmpdir(), 'ohne-synchro-quelle-kind-mit-limit') },
+    env: { ...process.env, ...ghEnv, WACHE_LIMIT_MS: '2000', AK_SYNCHRO_QUELLE: join(tmpdir(), 'ohne-synchro-quelle-kind-mit-limit'), BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN },
   })
   assert.equal(r.status, 0, `Wache lief bis zum Ende: ${r.stderr}`)
   assert.match(r.stdout, /^Rote Sammler-PRs nicht lesbar: FEHLER: gh pr list nach 2 s abgebrochen$/m)

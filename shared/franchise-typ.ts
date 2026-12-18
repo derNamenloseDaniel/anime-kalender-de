@@ -73,6 +73,8 @@ export interface FranchiseMember {
   staffelFolgen?: [staffel: number, von: number, bis: number][]
   /** Kennung des Originals, wenn dieser Teil eine Neuverfilmung ist; Remake und Folgendes zählen als eigene Linie (`zaehlgruppen()`). */
   remakeVon?: number
+  /** Beginn einer Unterreihe mit eigener Staffelfolge (Baki 2018): zählt mit allem danach für sich von 1 (`zaehlgruppen()`); `data/unterreihe-von-hand.yaml`. */
+  neueZaehlung?: boolean
   /** Zuschnitt des Anbieters, wenn er mehrere unserer Titel als eine Staffel führt (Stone Ocean: eine Netflix-Staffel mit 38 Folgen); `data/anbieter-zuschnitt.yaml`. */
   anbieterStaffel?: AnbieterZuschnitt
 }

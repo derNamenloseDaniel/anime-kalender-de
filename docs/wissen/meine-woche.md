@@ -36,8 +36,8 @@ Was fehlt, ist die Klammer: eine Ansicht, in der das alles zusammenkommt, und di
 5. **Mitnehmen:** „Nichts verpassen": (a) Kalenderdatei nur mit den eigenen Titeln, im Browser gebaut,
    acht Wochen voraus, mit Wecker (`shared/ics.ts`, `erinnerung: true`); (b) Kalender-Abo, das sich selbst
    aktualisiert — der vorhandene Favoriten-Feed des Workers (`#/abo`); (c) Push am Tag der Folge (`#/abo`).
-6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`; Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe); der nächste Besuch startet
-   dort. Push und Newsletter-Links führen schon heute auf `#/woche?fav=1`, künftig direkt in „Meine Woche".
+6. **Wiederkommen:** Die Umschaltung merkt sich „Meine Woche" (`meineWoche`, Entwurfsname wie oben); der nächste Besuch startet
+   dort. Push-Links führen schon heute auf `#/woche?fav=1` (`worker/src/push-text.ts:56`), Newsletter-Links auf die Teilen-Seite `/t/<ak>/` (`calendarUrl`, `mail-abschnitte.ts`); künftig direkt in „Meine Woche".
 
 ## Datenmodell
 
@@ -47,8 +47,8 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 |---|---|---|
 | `favorites` | `number[]` (ak-Kennungen) | nein |
 | `favorites:seit`, `gesehenBis`, `hidden` | wie bisher | nein |
-| `meinePlattformen` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `PlatformId[]`, leer = alle | **ja** |
-| `meineWoche` (Stand 11.12.2026: Entwurfsname, entfallen mit dem Prototyp, Commit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
+| `meinePlattformen` (Entwurfsname wie oben) | `PlatformId[]`, leer = alle | **ja** |
+| `meineWoche` (Entwurfsname wie oben) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 
 Die Rechnung ist eine reine Funktion `meineWoche(events, favoriten, plattformen, anker, namen)` in
 `web/src/lib/meine-woche.ts` (gelöscht mit #546, entfernt in 2e62863fe): Termine der Woche je Tag, Favoriten ohne Termin (mit nächstem Termin),
@@ -84,7 +84,7 @@ Newsletter) — eine Zeile, kein neues Schema.
 - **E-Mail-Erinnerung am Tag der Folge ohne neue Infrastruktur:** geht heute schon — Newsletter „täglich"
   um 07:00 nennt im Betreff zuerst die Favoriten des Tages. Eine Mail *zur Uhrzeit der Folge* bräuchte nur
   einen stündlichen Lauf über dieselben Tabellen (`subscribers.favorites`, `send_log`), also Code, keine
-  Infrastruktur; Kosten im Mail-Kontingent (Brevo 300/Tag) — deshalb nicht Teil dieses Entwurfs.
+  Infrastruktur; Kosten im Mail-Kontingent (Brevo 300/Tag, `docs/recherche-quellen.md:117`, nicht nachgeprüft) — deshalb nicht Teil dieses Entwurfs.
 - Impressum/Datenschutz: Abschnitt „Kalender-Abo mit Favoriten" und „Push" existieren; „Meine Woche" braucht
   nur den Satz, dass Plattformwahl und Favoriten im Browser bleiben (steht als Hinweis in der Ansicht).
 

@@ -8,6 +8,7 @@ import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'nod
 import os from 'node:os'
 import path from 'node:path'
 import { bauDeploy, bereiteFahrt, gitIn, main, start, urteil } from './zug-fahrt.mjs'
+import { liesHalt, setzeHalt } from './zug-halt.mjs'
 
 const fehler = []
 const pruefe = (name, ok, info) => {
@@ -737,6 +738,18 @@ const ghHerkunft = (kopf, herkunft, abrufe) => fakeGh({ prs: { 'zug-fahrt': 7 },
 }
 {
   const { w, kopf } = weltMitFahrt()
+  const zugDerFahrt = refOrigin(w, 'refs/heads/zug')
+  const fremd = zugCommit(w, 'ci(b): zweiter Unter-PR (#102)')
+  w.git(['checkout', '-q', 'zug'])
+  w.schreibe('web/src/y.ts', 'y\n', 'fix(c): kam nach dem Bau der Fahrt (#104)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  const { gh } = ghHerkunft(kopf, { fremd })
+  urteil(ctx(w, gh, { schieben: true }), 'zug-fahrt', '9')
+  const halt = liesHalt(w.git)
+  pruefe('Herkunfts-Halt: Grund ist der fremde Commit, Zug-Spitze die der Fahrt (nicht die danach gewachsene)', halt?.grund === `fremder Commit ${fremd.slice(0, 9)} im Zug: kein gemergter PR mit Basis zug` && halt.spitze === zugDerFahrt && refOrigin(w, 'refs/heads/zug') !== zugDerFahrt, halt)
+}
+{
+  const { w, kopf } = weltMitFahrt()
   const mainVorher = refOrigin(w, 'refs/heads/main')
   const { gh, schreib } = ghHerkunft(kopf, { fremd: zugCommit(w, 'feat(a): erster Unter-PR (#101)') })
   const c = ctx(w, gh)
@@ -823,6 +836,7 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
   pruefe('… Halt-Commit auf dem Fahrt-Kopf (Baum gleich), zug unverändert, kein Kommentar an einen Unter-PR', refOrigin(r.w, 'refs/heads/zug-halt^') === refOrigin(r.w, 'refs/heads/zug-fahrt') && refOrigin(r.w, 'refs/heads/zug') === zugVorher && !r.schreib.some((s) => /^pr comment 10[12] /.test(s)), r.schreib)
   pruefe('… Fahrt-Log trägt die ALARM-Zeile', r.kommentar.includes(`ALARM Sammelzug angehalten (Zweig zug-halt): rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main)`), r.kommentar)
   pruefe('… Probe-PR wird trotzdem geschlossen', r.schreib.includes('pr close 8'), r.schreib)
+  pruefe('… Halt trägt die zug-Spitze der roten Fahrt (erster Elternteil des Fahrt-Kopfs)', liesHalt(r.w.git).spitze === zugVorher && refOrigin(r.w, 'refs/heads/zug-fahrt^1') === zugVorher, liesHalt(r.w.git))
 }
 {
   const r = probeWelt(UMFANG, 'success', undefined, weltMitFahrt(), SCHARF)
@@ -955,6 +969,164 @@ function probeNr(nr, rot, ergebnis, extra = { schieben: true }) {
 {
   const r = probeNr(1, '', 'success')
   pruefe('erste Probe grün → altes Verhalten (Schuldsuche), keine Wiederholung', /Schritt schuldsuche/.test(r.kommentar) && /Probe main allein: gruen/.test(r.kommentar) && r.schreib.includes('pr close 8'), r.kommentar)
+}
+
+console.log('Selbstheilender Halt: höchstens eine Probefahrt je neuer zug-Spitze (Nacht 18.12.2026, 5,5 h Stillstand)')
+/** Rote Fahrt hat angehalten (Zug-Spitze = Spitze der Fahrt); mit `fix` kommt danach ein Fix-PR #103 auf zug. */
+function weltMitHalt({ fix = true } = {}) {
+  const { w, kopf } = weltMitFahrt()
+  w.git(['fetch', '-q', 'origin', 'zug-fahrt'])
+  setzeHalt(w.git, 'origin/zug-fahrt', `rote Fahrt ${kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main)`, w.git(['rev-parse', 'origin/zug-fahrt^1']).trim())
+  const alteSpitze = refOrigin(w, 'refs/heads/zug')
+  if (fix) {
+    w.git(['checkout', '-q', 'zug'])
+    w.schreibe('web/src/x.ts', 'fix\n', 'fix(a): Ursache behoben (#103)')
+    w.git(['push', '-q', 'origin', 'zug'])
+  }
+  return { w, kopf, alteSpitze, spitze: refOrigin(w, 'refs/heads/zug'), halt: refOrigin(w, 'refs/heads/zug-halt') }
+}
+const ghFertig = (extra = {}) => fakeGh({ prs: { 'zug-fahrt': 7 }, laeufe: { 'zug-fahrt': [{ databaseId: 1, status: 'completed', conclusion: 'failure' }] }, ...extra })
+function probeStart(h, extra = {}) {
+  const { gh, schreib } = ghFertig()
+  const c = ctx(h.w, gh, { schieben: true, ...extra })
+  return { exit: start(c), c, schreib, kopf: hatRef(h.w, 'refs/heads/zug-fahrt') ? refOrigin(h.w, 'refs/heads/zug-fahrt') : null }
+}
+{
+  const h = weltMitHalt({ fix: false })
+  const aufgerufen = []
+  const s = probeStart(h, { git: gitMitProtokoll(h.w, aufgerufen) })
+  pruefe('Halt, zug unverändert → keine Probe, keine Runner (kein Push, kein PR, kein Kommentar, Halt unverändert)', s.exit === 0 && s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && /^Zug steht \(Zweig zug-halt auf origin, Grund: rote Fahrt [0-9a-f]{9}, .*\): zug [0-9a-f]{9} unverändert seit dem Halt, keine Probe$/.test(s.c.zeilen.at(-1)), s.c.zeilen)
+  pruefe('… kein Schnappschuss gebaut (kein merge, kein push)', !aufgerufen.some((a) => ['merge', 'push'].includes(a[0])), aufgerufen.map((a) => a[0]))
+}
+{
+  const fahrt = weltMitFahrt()
+  const zugDerFahrt = refOrigin(fahrt.w, 'refs/heads/zug')
+  fahrt.w.git(['checkout', '-q', 'zug'])
+  fahrt.w.schreibe('web/src/y.ts', 'y\n', 'fix(c): kam während der roten Fahrt (#104)')
+  fahrt.w.git(['push', '-q', 'origin', 'zug'])
+  const r = probeWelt(UMFANG, 'failure', undefined, fahrt, SCHARF)
+  pruefe('zug wuchs während der roten Fahrt → Halt trägt die Spitze der Fahrt, nicht die neue (die nächste Fahrt probt den Fix)', r.exit === 1 && liesHalt(r.w.git)?.spitze === zugDerFahrt && refOrigin(r.w, 'refs/heads/zug') !== zugDerFahrt, liesHalt(r.w.git))
+}
+{
+  const h = weltMitHalt()
+  const mainVorher = refOrigin(h.w, 'refs/heads/main')
+  const s = probeStart(h, { trocken: true })
+  pruefe('Halt, neue Spitze, trocken → nichts geschrieben, Halt unverändert', s.exit === 0 && s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && refOrigin(h.w, 'refs/heads/main') === mainVorher && /^## Probefahrt [0-9a-f]{9}: zug [0-9a-f]{9} ist neu seit dem Halt \([0-9a-f]{9}\), .*; trocken: kein Push, kein PR, Halt unverändert$/.test(s.c.zeilen.at(-1)), s.c.zeilen)
+}
+{
+  const h = weltMitHalt()
+  const mainVorher = refOrigin(h.w, 'refs/heads/main')
+  const s = probeStart(h)
+  const halt = liesHalt(h.w.git)
+  pruefe('Halt, neue zug-Spitze → Probefahrt: zug-fahrt = neue Spitze plus main (Kettenweg), main unberührt', s.exit === 0 && s.kopf !== h.kopf && h.w.gitOrigin(['rev-parse', `${s.kopf}^1`]).trim() === h.spitze && refOrigin(h.w, 'refs/heads/main') === mainVorher, s.c.zeilen)
+  pruefe('… Probe im Halt vermerkt (Nachfolger des Halts), Zug-Spitze beim Halt bleibt', halt.probe === h.spitze && halt.spitze === h.alteSpitze && refOrigin(h.w, 'refs/heads/zug-halt^') === h.halt, halt)
+  pruefe('… Kommentar an den Fahrt-PR nennt die Probefahrt', s.schreib.length === 1 && s.schreib[0].startsWith(`pr comment 7 --body ## Probefahrt ${s.kopf.slice(0, 9)}: zug ${h.spitze.slice(0, 9)} ist neu seit dem Halt (${h.alteSpitze.slice(0, 9)}), volle Kette`), s.schreib)
+  botCommitAufMain(h.w)
+  const haltVorher = refOrigin(h.w, 'refs/heads/zug-halt')
+  const s2 = probeStart(h)
+  pruefe('zweite Fahrt auf derselben Spitze (main weitergelaufen) → keine zweite Probe', s2.exit === 0 && s2.kopf === s.kopf && s2.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === haltVorher && /Probe auf zug [0-9a-f]{9} schon gestartet, keine zweite$/.test(s2.c.zeilen.at(-1)), s2.c.zeilen)
+}
+{
+  const h = weltMitHalt()
+  const s = probeStart(h)
+  const aufgerufen = []
+  const { gh, schreib } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { git: gitMitProtokoll(h.w, aufgerufen), schieben: true })
+  const exit = urteil(c, 'zug-fahrt', '9')
+  pruefe('Probe grün → Halt gelöst, Push --delete ohne --force', exit === 0 && !hatRef(h.w, 'refs/heads/zug-halt') && aufgerufen.some((a) => JSON.stringify(a) === JSON.stringify(['push', 'origin', '--delete', 'zug-halt'])) && !aufgerufen.some((a) => a[0] === 'push' && a.some((x) => String(x).startsWith('--force'))), { zeilen: c.zeilen, aufgerufen: aufgerufen.filter((a) => a[0] === 'push') })
+  pruefe('… danach fährt die Fahrt normal: main = Probekopf, Bau und Deploy, Log nennt die gelöste Probe', refOrigin(h.w, 'refs/heads/main') === s.kopf && schreib.includes('workflow run deploy.yml --ref main') && schreib[0].startsWith(`pr comment 7 --body Probefahrt ${s.kopf.slice(0, 9)} grün: Halt gelöst (zug ${h.spitze.slice(0, 9)}), die Fahrt fährt normal`), schreib)
+}
+{
+  const h = weltMitHalt()
+  const s = probeStart(h)
+  const haltMitProbe = refOrigin(h.w, 'refs/heads/zug-halt')
+  const mainVorher = refOrigin(h.w, 'refs/heads/main')
+  const { gh, schreib } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { databaseId: 9, headSha: s.kopf, status: 'completed', conclusion: 'failure' } }, log: { 9: FAHRT_ROT } })
+  const c = ctx(h.w, gh, { schieben: true })
+  const exit = urteil(c, 'zug-fahrt', '9')
+  const halt = liesHalt(h.w.git)
+  pruefe('Probe rot → Halt bleibt (Nachfolger, kein --force), Exit 1, main unverändert', exit === 1 && halt !== null && refOrigin(h.w, 'refs/heads/zug-halt^') === haltMitProbe && refOrigin(h.w, 'refs/heads/main') === mainVorher, c.zeilen)
+  pruefe('… Grund neu mit beiden roten Jobs (Trenner „, “), Zug-Spitze = geprobte Spitze, Probe-Marke weg', halt.grund === `Probefahrt ${s.kopf.slice(0, 9)} auf zug ${h.spitze.slice(0, 9)} rot, rot: Kette – Aussehen (tools/ladezeiten-messen.test.mjs), Kette – Daten (roter Test unbekannt)` && halt.spitze === h.spitze && halt.probe === null, halt)
+  pruefe('… Kommentar an den Fahrt-PR: Probe rot, Halt bleibt, mit ALARM-Zeile', schreib.some((x) => x.startsWith(`pr comment 7 --body ## Probefahrt ${s.kopf.slice(0, 9)}: rot, Halt bleibt\nALARM Sammelzug steht weiter (Zweig zug-halt): Probefahrt `)), schreib)
+  pruefe('… keine Probe main allein, kein neuer PR', !hatRef(h.w, 'refs/heads/zug-probe') && !schreib.some((x) => x.startsWith('pr create')), schreib)
+  const s2 = probeStart(h)
+  pruefe('… nächster start auf derselben Spitze → keine Probe', s2.kopf === s.kopf && s2.schreib.length === 0 && /unverändert seit dem Halt, keine Probe$/.test(s2.c.zeilen.at(-1)), s2.c.zeilen)
+}
+{
+  const h = weltMitHalt()
+  const mainVorher = refOrigin(h.w, 'refs/heads/main')
+  const { gh, schreib } = ghGruen(h.kopf)
+  const c = ctx(h.w, gh, { schieben: true })
+  const exit = urteil(c, 'zug-fahrt', '9')
+  pruefe('Halt steht, grüner Lauf ist nicht die Probefahrt → kein Urteil, nichts geschoben, Halt bleibt', exit === 0 && refOrigin(h.w, 'refs/heads/main') === mainVorher && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && schreib.length === 0 && /nicht die Probefahrt des Halts/.test(c.zeilen.at(-1)), c.zeilen)
+}
+/** Wettlauf (Prüfer A2 PR 7246): während die Probe auf S1 läuft, kommt S2 auf zug. */
+function probeMitNachzuegler() {
+  const h = weltMitHalt()
+  const s = probeStart(h)
+  h.w.git(['checkout', '-q', 'zug'])
+  h.w.schreibe('web/src/z.ts', 'z\n', 'feat(d): kam während der Probe (#105)')
+  h.w.git(['push', '-q', 'origin', 'zug'])
+  return { h, s, s2: refOrigin(h.w, 'refs/heads/zug') }
+}
+{
+  const { h, s, s2 } = probeMitNachzuegler()
+  const { gh } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { schieben: true })
+  const exit = urteil(c, 'zug-fahrt', '9')
+  pruefe('Wettlauf, Probe auf S1 grün → Halt gelöst, main = geprüfter Probekopf (S1 plus main), S2 nicht auf main', exit === 0 && !hatRef(h.w, 'refs/heads/zug-halt') && refOrigin(h.w, 'refs/heads/main') === s.kopf && !istVorfahr(h.w, s2, 'refs/heads/main'), c.zeilen)
+  pruefe('… S2 bleibt im Zug, main ist nachgezogen: die nächste Fahrt bringt S2 ohne Halt und voll geprüft', istVorfahr(h.w, s2, 'refs/heads/zug') && istVorfahr(h.w, 'refs/heads/main', 'refs/heads/zug'), c.zeilen)
+}
+{
+  const { h, s, s2 } = probeMitNachzuegler()
+  const { gh } = fakeGh({ prs: { 'zug-fahrt': 7 }, lauf: { 9: { databaseId: 9, headSha: s.kopf, status: 'completed', conclusion: 'failure' } }, log: { 9: FAHRT_ROT } })
+  const exit = urteil(ctx(h.w, gh, { schieben: true }), 'zug-fahrt', '9')
+  const halt = liesHalt(h.w.git)
+  pruefe('Wettlauf, Probe auf S1 rot → Halt bleibt mit Zug-Spitze S1 (nicht S2)', exit === 1 && halt.spitze === h.spitze && halt.spitze !== s2 && halt.probe === null, halt)
+  const n = probeStart(h)
+  pruefe('… nächste Fahrt probt S2 (neue Spitze), Probe-Marke S2 im Halt', n.exit === 0 && n.kopf !== s.kopf && h.w.gitOrigin(['rev-parse', `${n.kopf}^1`]).trim() === s2 && liesHalt(h.w.git).probe === s2, n.c.zeilen)
+}
+{
+  // Wie im Workflow: der Checkout ist älter als der Probekopf, urteilBeiHalt holt zug-fahrt erst (sonst „nicht die Probefahrt“)
+  const h = weltMitHalt()
+  const ordner = path.dirname(h.w.klon)
+  const zweit = path.join(ordner, 'zweit')
+  gitIn(ordner)(['clone', '-q', path.join(ordner, 'origin.git'), zweit])
+  const g2 = gitIn(zweit)
+  for (const [k, v] of [['user.name', 'Test'], ['user.email', 'test@example.invalid'], ['commit.gpgsign', 'false'], ['core.autocrlf', 'false']]) g2(['config', k, v])
+  const s = probeStart(h)
+  const { gh } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { git: g2, schieben: true })
+  pruefe('Probekopf fehlt im Checkout → urteilBeiHalt holt ihn, Probe grün → Halt gelöst, main = Probekopf', urteil(c, 'zug-fahrt', '9') === 0 && !hatRef(h.w, 'refs/heads/zug-halt') && refOrigin(h.w, 'refs/heads/main') === s.kopf, c.zeilen)
+}
+{
+  const h = weltMitHalt()
+  const { gh, schreib } = fakeGh()
+  const c = ctx(h.w, gh, { schieben: true })
+  pruefe('Probefahrt ohne offenen Fahrt-PR → PR zug-fahrt → main angelegt (Kette startet), Kopf auf zug-fahrt', start(c) === 0 && schreib.filter((x) => x.startsWith('pr create --base main --head zug-fahrt --title chore(zug): Fahrt --body ')).length === 1 && refOrigin(h.w, 'refs/heads/zug-fahrt') !== h.kopf, { schreib, zeilen: c.zeilen })
+}
+{
+  const h = weltMitHalt({ fix: false })
+  // Rennen: ls-remote meldet eine neue Spitze, der Fetch danach liefert die alte → die zweite Prüfung im Schnappschuss verhindert die Probe
+  const git = (a) => (a[0] === 'ls-remote' && a.at(-1) === 'zug' ? `${'f'.repeat(40)}\trefs/heads/zug\n` : h.w.git(a))
+  const s = probeStart(h, { git })
+  pruefe('Spitze beim Bau des Schnappschusses doch unverändert → keine Probe, Halt unverändert', s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && /unverändert seit dem Halt, keine Probe$/.test(s.c.zeilen.at(-1)), s.c.zeilen)
+}
+{
+  const h = weltMitHalt()
+  const s = probeStart(h)
+  const haltMitProbe = refOrigin(h.w, 'refs/heads/zug-halt')
+  const mainVorher = refOrigin(h.w, 'refs/heads/main')
+  const { gh, schreib } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { schieben: true, trocken: true })
+  pruefe('urteil von Hand trocken, Probe grün → Halt bleibt, main unverändert, nichts geschrieben', urteil(c, 'zug-fahrt', '9') === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === haltMitProbe && refOrigin(h.w, 'refs/heads/main') === mainVorher && schreib.length === 0 && /trocken: Probefahrt [0-9a-f]{9} grün/.test(c.zeilen.at(-1)), c.zeilen)
+}
+{
+  const w = weltMitZug()
+  w.gitOrigin(['update-ref', 'refs/heads/zug-halt', 'refs/heads/main'])
+  const c = ctx(w, fakeGh().gh)
+  start(c)
+  pruefe('alter Halt ohne Zug-Spitze → keine Probe, Zeile sagt „von Hand“', !hatRef(w, 'refs/heads/zug-fahrt') && /ohne Zug-Spitze.*von Hand/.test(c.zeilen.at(-1)), c.zeilen)
 }
 
 rmSync(wurzel, { recursive: true, force: true })

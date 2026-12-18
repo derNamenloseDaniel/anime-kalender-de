@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:12:37.973Z",
+  "generatedAt": "2026-12-18T14:18:54.578Z",
   "titleCount": 2941,
   "belegtCount": 2655,
   "releaseCount": 1029,
@@ -183,7 +183,6 @@
   ],
   "providers": [
     "aniSearch",
-    "Amazon",
     "Amazon Prime (Crunchyroll)",
     "Apple TV",
     "maxdome",
@@ -247,6 +246,7 @@
     "Amazon Prime (ProSieben Fun)",
     "Verleihshop (Leih-DVD)",
     "Videobuster (Leih-Disc)",
+    "Amazon",
     "Ard Plus",
     "Behind The Tree",
     "Hbo Max Amazon Channel",

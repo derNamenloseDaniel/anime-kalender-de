@@ -249,7 +249,7 @@ auto-16870-tv-prosieben-maxx fef4b4378b
 auto-169579-crunchyroll 2396490d2c
 auto-169969-netflix 7d7d1657d5
 auto-170577-disc f994a66b7e
-auto-171018-disc 9a67a43c95
+auto-171018-disc a6bd2f65d6
 auto-171019-disc 6de4d2fa1a
 auto-173693-disc 4b34a62ac4
 auto-175914-primevideo 1afcc406df
@@ -308,7 +308,7 @@ auto-33-disc 96155f1e9e
 auto-338-disc 6fb48e183f
 auto-384-disc 7a8ef8096e
 auto-384-primevideo 91ed568933
-auto-4224-disc e764880ff7
+auto-4224-disc 8a0e487dac
 auto-5000001-joyn 97892c681a
 auto-5000001-primevideo cab48b195f
 auto-5000002-joyn 906cf9433d

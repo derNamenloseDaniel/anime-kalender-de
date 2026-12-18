@@ -4,8 +4,8 @@
  * AniList nennt sie „Part 2", das Panel zeigte „Teil 1"). Prüft die Handdatei `data/staffel-von-hand.yaml`
  * (Pflichtfelder) und ihre Wirkung auf `staffelBeschriftungen()`. Läuft in `check:logic`.
  */
-import { staffelBeschriftungen } from '../shared/titles.ts'
-import { alleStaffelQuellen, fehlerImHandeintrag, staffelEintraegeVonHand, staffelQuellenAusAnisearch } from './bau/staffel-quelle.ts'
+import { staffelBeschriftungen, staffelStaende } from '../shared/titles.ts'
+import { alleStaffelQuellen, alleStaffelTeile, fehlerImHandeintrag, staffelEintraegeVonHand, staffelQuellenAusAnisearch } from './bau/staffel-quelle.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, info = ''): void {
@@ -26,6 +26,9 @@ const fehlerFall = (aenderung: object) => fehlerImHandeintrag({ ...gut, ...aende
 pruefe('Gültiger Eintrag ohne Befund', fehlerFall({}) === 0)
 pruefe('Staffel 1 ist keine Staffelangabe', fehlerFall({ staffel: 1 }) === 1)
 pruefe('Staffel muss eine ganze Zahl sein', fehlerFall({ staffel: 2.5 }) === 1)
+pruefe('Staffel 1 mit Teil 2 ist gültig (mehrere Titel in einer Staffel)', fehlerFall({ staffel: 1, teil: 2 }) === 0)
+pruefe('Staffel 1 mit Teil 1 sagt nichts', fehlerFall({ staffel: 1, teil: 1 }) === 1)
+pruefe('Teil 0 und Teil 1,5 sind ungültig', fehlerFall({ teil: 0 }) === 1 && fehlerFall({ teil: 1.5 }) === 1)
 pruefe('Quelle ohne https', fehlerFall({ quelle: 'http://x' }) === 1)
 pruefe('Quelle fehlt', fehlerFall({ quelle: undefined }) === 1)
 pruefe('Tag der Lesung fehlt', fehlerFall({ belegtAm: undefined }) === 1)
@@ -47,6 +50,21 @@ const quellen = alleStaffelQuellen()
 pruefe('Handdatei liefert Staffel 2 für 217070', quellen.get(217070) === 2)
 const mit = staffelBeschriftungen(glieder.map((g) => ({ ...g, staffelQuelle: quellen.get(g.id) })), VILLAINESS)
 pruefe('Mit Handeintrag: „Staffel 1" und „Staffel 2"', mit.get(188139) === 'Staffel 1' && mit.get(217070) === 'Staffel 2', JSON.stringify([...mit]))
+
+/* Teil: drei Titel in einer deutschen Staffel zählen als Teil 1 bis 3, nicht als drei gleiche Staffelnummern (Bakemonogatari, 18.12.2026). */
+const REIHE = 'Alpha'
+const drei = [
+  { id: 1, name: REIHE, jpStart: '2009-07-03', jpYear: 2009 },
+  { id: 2, name: 'Beta', jpStart: '2012-01-08', jpYear: 2012, staffelQuelle: 1, staffelTeil: 2 },
+  { id: 3, name: 'Gamma', jpStart: '2012-12-31', jpYear: 2012, staffelQuelle: 1, staffelTeil: 3 },
+  { id: 4, name: 'Delta', jpStart: '2013-07-07', jpYear: 2013, staffelQuelle: 2 },
+]
+const stand = staffelStaende(drei, REIHE)
+pruefe('Teile derselben Staffel tragen verschiedene Plätze', [1, 2, 3].map((i) => `${stand.get(i)?.staffel}/${stand.get(i)?.teil}`).join() === '1/1,1/2,1/3' && stand.get(4)?.staffel === 2, JSON.stringify([...stand]))
+const ohneTeil = staffelStaende(drei.map(({ staffelTeil: _t, ...r }: { staffelTeil?: number }) => r) as typeof drei, REIHE)
+pruefe('Ohne Teil stünden die drei als Staffel 1 ohne Platz (die Kollision)', [1, 2, 3].every((i) => ohneTeil.get(i)?.staffel === 1 && ohneTeil.get(i)?.teil === undefined), JSON.stringify([...ohneTeil]))
+const teile = alleStaffelTeile([{ ...gut, staffel: 1, teil: 2 }, { ...gut, anilistId: 5, staffel: 3 }])
+pruefe('Teile aus der Handdatei: nur Einträge mit Teil', teile.size === 1 && teile.get(188139) === 2)
 
 /* Hand schlägt Ableitung. */
 const [abgeleitetId, abgeleitetNr] = [...staffelQuellenAusAnisearch()][0]!

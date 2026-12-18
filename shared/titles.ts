@@ -145,6 +145,8 @@ type StaffelFeld = {
   jpYear?: number
   jpStart?: string
   staffelQuelle?: number
+  /** Platz in der Staffel `staffelQuelle` (`data/staffel-von-hand.yaml`, Feld `teil`). */
+  staffelTeil?: number
   /** Letzte deutsche Staffel, die ein Sammeltitel mit abdeckt (Pokémon 527: Staffel 1 bis 5); nur gesetzt, wenn es mehr als eine ist. */
   staffelBis?: number
   /** Staffel und Teil, die der Anbieter für diesen Eintrag festlegt (Stone Ocean: Staffel 6, Teil 1 und 2); fehlt es, zählt der Name. */
@@ -198,7 +200,7 @@ function spanneBis(m: StaffelFeld): number | undefined {
 
 /** Die von außen festgelegte Staffel: erst die belegte deutsche Quelle, dann die Gruppe des Anbieters. */
 function festeStaffel(m: StaffelFeld): Pick<StaffelEintrag, 'staffel' | 'bis' | 'teil'> | undefined {
-  if (m.staffelQuelle) return { staffel: m.staffelQuelle, bis: spanneBis(m) }
+  if (m.staffelQuelle) return { staffel: m.staffelQuelle, bis: spanneBis(m), teil: m.staffelTeil }
   if (m.gruppe) return { staffel: m.gruppe.nr, teil: m.gruppe.teil }
   return undefined
 }

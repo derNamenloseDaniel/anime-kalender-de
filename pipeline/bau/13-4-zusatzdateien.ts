@@ -11,7 +11,7 @@ import {
   type FranchiseMember, type Release
 } from '../../shared/types.ts'
 import { nachAusstrahlung, unterscheidenderZusatz } from '../../shared/titles.ts'
-import { alleStaffelQuellen } from './staffel-quelle.ts'
+import { alleStaffelQuellen, alleStaffelTeile } from './staffel-quelle.ts'
 import { geteilteStaffeln, ladeStaffelGrenzen, staffelEnden, staffelNamen } from '../lib/pokemon-staffeln.ts'
 import { ANILIST_COVER_BASIS } from '../../shared/mappings.ts'
 import { type AnisearchEintrag } from './01-quellen.ts'
@@ -247,6 +247,7 @@ function baueReihen(fuerReihen: ReihenTitel[], imBestand: Set<number>, kontext: 
   const { releases, jpStartAnzeige, deStart } = kontext
   /* Die belegte deutsche Staffelangabe (aniSearch) steuert die Beschriftung, nicht den Titel. */
   const staffelQuellen = alleStaffelQuellen()
+  const staffelTeile = alleStaffelTeile()
   const staffelBisse = staffelEnden(ladeStaffelGrenzen())
   const staffelGeteilt = geteilteStaffeln()
   const elternVon = ladeElternKanten()
@@ -285,6 +286,7 @@ function baueReihen(fuerReihen: ReihenTitel[], imBestand: Set<number>, kontext: 
       ohneSynchro: (t as { ohneSynchro?: boolean }).ohneSynchro || ohneBelegteSynchro(t, releases) || undefined,
       /* Die belegte deutsche Staffelangabe — sie entscheidet die Beschriftung. */
       staffelQuelle: staffelQuellen.get(t.id),
+      staffelTeil: staffelTeile.get(t.id),
       staffelBis: staffelBisse.get(t.id),
       staffelFolgen: staffelGeteilt.get(t.id),
       /* Hängt er an einem anderen Teil **dieser** Reihe? Eine fremde Elternkante zählt nicht. */

@@ -61,7 +61,7 @@ export function staffelQuellenAusAnisearch(): Map<number, number> {
   return map
 }
 
-export type StaffelVonHand = { anilistId: number; staffel: number; quelle: string; belegtAm: string; titel?: string; grund?: string }
+export type StaffelVonHand = { anilistId: number; staffel: number; teil?: number; quelle: string; belegtAm: string; titel?: string; grund?: string }
 
 /** Liest `data/staffel-von-hand.yaml` (leer, wenn es die Datei nicht gibt). */
 export function staffelEintraegeVonHand(datei = resolve(ROOT, 'data/staffel-von-hand.yaml')): StaffelVonHand[] {
@@ -76,10 +76,16 @@ export function alleStaffelQuellen(eintraege = staffelEintraegeVonHand(), grenze
   return map
 }
 
+/** Titel-Kennung → Platz in der Staffel (nur Handeinträge mit `teil`). */
+export function alleStaffelTeile(eintraege = staffelEintraegeVonHand()): Map<number, number> {
+  return new Map(eintraege.filter((e) => e.teil !== undefined).map((e): [number, number] => [e.anilistId, e.teil!]))
+}
+
 /** Was an einem Handeintrag fehlt oder nicht stimmt (leer = in Ordnung). */
 export function fehlerImHandeintrag(e: StaffelVonHand, reihenIds: Set<number>): string[] {
   return [
-    !(Number.isInteger(e.staffel) && e.staffel >= 2) && 'Staffel ab 2 als Zahl',
+    !(Number.isInteger(e.staffel) && (e.staffel >= 2 || (e.staffel === 1 && (e.teil ?? 0) >= 2))) && 'Staffel ab 2 als Zahl (Staffel 1 nur mit Teil ab 2)',
+    e.teil !== undefined && !(Number.isInteger(e.teil) && e.teil >= 1) && 'Teil als ganze Zahl ab 1',
     !/^https:\/\//.test(e.quelle ?? '') && 'Quelle als Adresse',
     !/^\d{4}-\d{2}-\d{2}$/.test(e.belegtAm ?? '') && 'Tag der Lesung',
     !reihenIds.has(e.anilistId) && 'Kennung steht in keiner Reihe',

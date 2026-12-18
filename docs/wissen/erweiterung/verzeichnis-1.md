@@ -1,0 +1,28 @@
+# Browser-Erweiterung (Amazon, Netflix, Disney+, ADN) — Verzeichnis 1 von 5
+
+Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [erweiterung.md](../erweiterung.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Einleitung](einleitung.md)
+- [Einleitung (Fortsetzung)](einleitung-fortsetzung.md) (weiter: [2](einleitung-fortsetzung-teil-2.md), [3](einleitung-fortsetzung-teil-3.md), [4](einleitung-fortsetzung-teil-4.md), [5](einleitung-fortsetzung-teil-5.md), [6](einleitung-fortsetzung-teil-6.md), [7](einleitung-fortsetzung-teil-7.md), [8](einleitung-fortsetzung-teil-8.md), [9](einleitung-fortsetzung-teil-9.md), [10](einleitung-fortsetzung-teil-10.md), [11](einleitung-fortsetzung-teil-11.md), [12](einleitung-fortsetzung-teil-12.md), [13](einleitung-fortsetzung-teil-13.md), [14](einleitung-fortsetzung-teil-14.md))
+- [Ein Test über den Quelltext fängt keinen doppelt vergebenen Namen](ein-test-ueber-den-quelltext-faengt-keinen-doppelt.md)
+- [Eine Diagnose, die in der Konsole endet, ist keine](eine-diagnose-die-in-der-konsole-endet-ist-keine.md)
+- [Eine Überbrückung gehört nicht in den Speicher, den sie überbrückt](eine-ueberbrueckung-gehoert-nicht-in-den-speicher-den-sie.md)
+- [Ein Rückfall, den niemand befüllt, ist kein Rückfall](ein-rueckfall-den-niemand-befuellt-ist-kein-rueckfall.md)
+- [Ein „bisheriger Eintrag" überlebt den Seitenwechsel nur für dieselbe Serie (07.11.2026)](ein-bisheriger-eintrag-ueberlebt-den-seitenwechsel-nur-fuer.md)
+- [Unbekannte Prime-Seiten melden: „Nicht auf der Prüfliste" + „Sprache melden" (F109 = A, 07.11.2026)](unbekannte-prime-seiten-melden-nicht-auf-der-pruefliste.md)
+- [Wer einen Fehlalarm abstellt, muss sagen, was der Wächter noch fangen soll](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter.md) (weiter: [2](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-2.md), [3](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-3.md), [4](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-4.md), [5](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-5.md), [6](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-6.md), [7](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-7.md), [8](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-8.md), [9](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-9.md), [10](wer-einen-fehlalarm-abstellt-muss-sagen-was-der-waechter-teil-10.md))
+- [Eine Fehlerseite ist keine Staffel ohne Folgen (19.09.2026)](eine-fehlerseite-ist-keine-staffel-ohne-folgen-19-09-2026.md)
+- [Der Stand muss vollständig sein — die Erweiterung zählt, was fehlt, als erledigt (19.09.2026)](der-stand-muss-vollstaendig-sein-die-erweiterung-zaehlt-was.md)
+- [Eine Kachel auf der Seite ist noch keine Folge in Amazons Daten](eine-kachel-auf-der-seite-ist-noch-keine-folge-in-amazons.md)
+- [Zurück auf die Prüfliste: ein Aufruf, `tools/erneut-melden.mjs`](zurueck-auf-die-pruefliste-ein-aufruf-tools-erneut-melden.md)
+- [Der Durchgang entscheidet mit der Liste der eigenen Seite (24.09.2026)](der-durchgang-entscheidet-mit-der-liste-der-eigenen-seite.md)
+- [Der Durchgang besucht jede Staffel — die Zuordnung macht der Zuordner (24.09.2026)](der-durchgang-besucht-jede-staffel-die-zuordnung-macht-der.md)
+- [„Alle Folgen anzeigen" lädt jede Staffel einzeln nach — das Menü bleibt vorerst (24.09.2026)](alle-folgen-anzeigen-laedt-jede-staffel-einzeln-nach-das.md)
+- [Erst alles laden, dann Staffel für Staffel — ohne Menüwechsel (4.22.0, 24.09.2026)](erst-alles-laden-dann-staffel-fuer-staffel-ohne.md)
+- [Randprobe in Stapeln zu zehn (25.09.2026, 4.22.4)](randprobe-in-stapeln-zu-zehn-25-09-2026-4-22-4.md)
+- [Prime-Durchgang: Staffelseiten statt Player (25.09.2026, 4.22.7)](prime-durchgang-staffelseiten-statt-player-25-09-2026-4-22-7.md)
+- [Disney+: abgebrochenes Nachladen hieß „vollständig" (25.09.2026, 4.22.10)](disney-abgebrochenes-nachladen-hiess-vollstaendig-25-09.md)
+- [Prime-Durchgang in Frames statt per Navigation (25.09.2026, 4.23.0)](prime-durchgang-in-frames-statt-per-navigation-25-09-2026-4.md)
+- [Eine laufende Synchro kommt wöchentlich zurück auf die Prüfliste (26.09.2026, 4.23.2)](eine-laufende-synchro-kommt-woechentlich-zurueck-auf-die.md)
+- [Prime-Seiten ohne Titel bekommen ihren Kasten in der Warteschleife (26.09.2026, 4.23.4)](prime-seiten-ohne-titel-bekommen-ihren-kasten-in-der.md)
+- [Alles, was Hörer und Takt vor dem Warten erreichen, steht vor dem `await` (18.11.2026)](alles-was-hoerer-und-takt-vor-dem-warten-erreichen-steht.md)

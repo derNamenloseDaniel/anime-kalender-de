@@ -1,0 +1,3 @@
+## Prime-Liste: „Erneut melden“ als eigener Bereich, Grund aus dem Stand, eine Zeile je Seite (07.12.2026)
+
+Daniel (07.12.2026, 02:03, 4.32.267): „22 Prime-Titel · 1 Suchen offen · Liste veraltet“, fast jede Zeile „… gemeldet“ (Do, Re & Mi, A Silent Voice, Dusk Beyond the End of the World, Edens Zero S2, From Bureaucrat to Villainess, Appare-Ranman!, Bakemonogatari, Free!), Call of the Night zweimal (`B0B6FVJXST`, `0HGZCX1WR9YH6FJX0HXEO8182Y`). Wortlaut: „wenn die erneut gemeldet werden sollen, dann soll das sichtbar sein in der liste, auch der grund muss da stehen, also bereich erneute meldung, kategorisiert nach grund der wiedermeldung — ich vermute die sind falsch“.

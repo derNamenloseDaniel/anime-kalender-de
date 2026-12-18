@@ -1,0 +1,3 @@
+## Prime: Melden vereinigt `gesamt` und `folgen` mit dem Speicher (4.32.4, 24.10.2026)
+
+Beim Melden überschrieb `...wert` die Felder `gesamt` und `folgen` des Speichers: Ein tab mit älterem Eintrag verdrängte eine größere Gesamtzahl und die Folgenzahlen anderer Staffeln aus einem anderen Tab (`staffeln` war schon vereinigt). **Fix:** `akPrimeEintragVereinigen` (`prime-stand.js`): `gesamt` = Maximum, `folgen` und `staffeln` je Staffel vereinigt, bei Streit um dieselbe Staffel gewinnt der Tab. **Wächter:** `prime-stand.test.cjs` (Funktion) und `amazon-melden-vermerk.test.cjs` (echter Klick-Handler, „älterer Tab“).

@@ -8,6 +8,7 @@
  * Grenze: Zahl je Liste in tools/mutantenname-zeile-grenze.json (nur Listen mit Treffern), Grundstand 17.12.2026. Sie darf nur sinken (Basis wie tools/mutationsanker-zeilen.mjs:
  * erster Elternteil des Merge-Commits, sonst origin/zug bei aktivem Sammelzug, sonst origin/main; `basisRefImOrdner`, tools/ratsche-basis.mjs).
  * Aufruf: node tools/mutantenname-zeile.mjs [--liste] [--festschreiben] [<basis-ref>]; --liste nennt jeden Fund, --festschreiben senkt die Grenze auf den gesunkenen Stand (erhöht nie; nur der Bestandsbau, nie ein PR).
+ * Verwaist (N-554, 18.12.2026): Führt die Grenzdatei eine Liste ohne Treffer (oder ohne Liste im Ordner), meldet das Werkzeug selbst rot (Exit 1, Listenname, Hinweis `--festschreiben`) – dieselbe Regel wie der Bestandstest. Die Zahlzeile im grünen Fall ist nur Info („Bestand (nur Info): …“), kein Fund.
  * Beheben: die Zahl im Namen auf die `zeile` des Ankers setzen. Test: tools/mutantenname-zeile.test.mjs.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -51,7 +52,13 @@ export function namenRatscheRot(ist, eigen, basis) {
 /** Die Grenze nach --festschreiben: nur Listen mit Treffern, nie höher als die bisherige Grenze. */
 export const gesenkteGrenze = (ist, eigen) => Object.fromEntries(Object.entries(ist).filter(([liste, n]) => n > 0 && n <= (eigen[liste] ?? n)).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
 
-/** Bestand eines Repo-Ordners: Ist je Liste, Funde je Liste, eigene Datei, Basis (samt Ref und Grund) und rote Zeilen. `optionen`: `argument` (Basis-Ref), `kopf` (Standard HEAD). */
+/** Listen der Grenzdatei ohne Treffer (auch ohne Liste im Ordner), sortiert: verwaiste Einträge (N-554), dieselbe Regel wie der Bestandstest. */
+export const verwaisteGrenzen = (ist, eigen) => Object.keys(eigen).filter((liste) => (ist[liste] ?? 0) <= 0).sort()
+
+/** Rote Zeile zu einer verwaisten Liste: Name und Hinweis. */
+export const verwaisteMeldung = (liste) => `${liste}: Grenzdatei führt die Liste, aber sie hat keine Mutantennamen mit falscher Zeilennummer mehr – Eintrag aus der Grenzdatei entfernen (\`--festschreiben\`)`
+
+/** Bestand eines Repo-Ordners: Ist je Liste, Funde je Liste, eigene Datei, Basis (samt Ref und Grund) und rote Zeilen (Ratsche und verwaiste Einträge). `optionen`: `argument` (Basis-Ref), `kopf` (Standard HEAD). */
 export function namenBestand(wurzel, env = process.env, optionen = {}) {
   const eigen = JSON.parse(readFileSync(join(wurzel, GRENZE_PFAD), 'utf8'))
   const ordner = join(wurzel, 'tools', 'mutationen')
@@ -62,11 +69,11 @@ export function namenBestand(wurzel, env = process.env, optionen = {}) {
   const funde = Object.fromEntries(pfade.map((p) => [basename(p), abweichendeNamen(text(p) ?? '[]')]))
   const gewaehlt = basisRefImOrdner(wurzel, optionen)
   const basis = basisImOrdner(wurzel, env, GRENZE_PFAD, gewaehlt.ref)
-  return { eigen, ist, funde, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: namenRatscheRot(ist, eigen, basis) }
+  return { eigen, ist, funde, basis, ref: gewaehlt.ref, grund: gewaehlt.grund, rot: [...namenRatscheRot(ist, eigen, basis), ...verwaisteGrenzen(ist, eigen).map(verwaisteMeldung)] }
 }
 
-function main(argv) {
-  const wurzel = fileURLToPath(new URL('../', import.meta.url))
+/** Werkzeug-Lauf gegen eine Wurzel (Standard: dieses Repo); liefert den Exit-Code. */
+export function main(argv, wurzel = fileURLToPath(new URL('../', import.meta.url))) {
   const b = namenBestand(wurzel, process.env, { argument: argv.find((a) => !a.startsWith('--')) })
   const summe = Object.values(b.ist).reduce((x, y) => x + y, 0)
   if (argv.includes('--liste')) for (const [liste, fs] of Object.entries(b.funde)) for (const f of fs) console.log(`${liste}: „${f.name}“: Name nennt ${f.datei}:${f.imName}, Anker steht auf ${f.zeilen.join('/')}`)
@@ -75,7 +82,7 @@ function main(argv) {
     console.log(`Grenze gesetzt: ${summe} Mutantennamen mit falscher Zeilennummer.`)
     return 0
   }
-  console.log(`Mutantennamen mit falscher Zeilennummer: ${summe} in ${Object.values(b.ist).filter(Boolean).length} Listen (Basis ${b.ref}, ${b.grund}).`)
+  console.log(`Bestand (nur Info): Mutantennamen mit falscher Zeilennummer: ${summe} in ${Object.values(b.ist).filter(Boolean).length} Listen (Basis ${b.ref}, ${b.grund}).`)
   for (const z of b.rot) console.error(`✗ ${z}`)
   return b.rot.length === 0 ? 0 : 1
 }

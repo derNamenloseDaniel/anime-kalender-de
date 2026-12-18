@@ -37,6 +37,7 @@ Verwendung), ergänzt Importe auf beiden Seiten und räumt sie auf. Zu wissen:
   Einfügung (Zeilen im alten Stand), hängt er `--mit-neuen` an (`--schieben <datei> <ab> <n> --mit-neuen`, `--ankern [<datei>] --mit-neuen`):
   dann werden auch die neuen Listen bearbeitet, kein Schieben von Hand mehr. Stand die neue Liste schon im Endstand,
   den Schalter nicht setzen (`--schieben` verrückte sie); `--ankern --mit-neuen` ist in beiden Fällen sicher, weil es nur auf die Ist-Zeile setzt.
+  **N-485 (17.12.):** `--ankern` fasst neue Listen immer an und kennt beide Listenformate; der Schalter gilt nur noch für `--schieben`, bei `--ankern` ist er ohne Wirkung.
 - **Ziel nie gleich Quelle** (12.11.2026): `abschnitt <datei> … <datei> fn` überschreibt die
   Datei und verliert die neue Funktion. Teilschritte einer schon ausgelagerten Funktion zuerst in
   der Ursprungsdatei herauslösen (Zieldatei = neue Datei), dann die große Funktion dorthin.

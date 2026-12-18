@@ -9,7 +9,7 @@ import { beurteileBlockkettenOhneLuecke } from '../lib/cr-ja-deckung.ts'
 import { log } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
 import { type KatalogEintrag } from '../lib/anilist.ts'
-import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
+import { startetNachDerMessung, vorOmuStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { ordneGeschwisterBloeckeZu } from './09-4-2-1-geschwister.ts'
 
@@ -104,8 +104,8 @@ function gruppiereNachSerienId(crDub: CrDubData, nachUrl: Map<string, Title[]>):
     const bisher = (eintrag.serie.staffeln ?? []).reduce((n, s) => n + (s.deutscheFolgen?.length ?? 0), 0)
     const jetzt = (serie.staffeln ?? []).reduce((n, s) => n + (s.deutscheFolgen?.length ?? 0), 0)
     if (jetzt > bisher) eintrag.serie = serie
-    // Ein Titel, der erst nach dem Abruf startet, kann in dessen Blöcken nicht stehen.
-    for (const t of nachUrl.get(serie.url) ?? []) if (!vorDemStart(t, serie.geprueftAm)) eintrag.titel.set(t.id, t)
+    // Ein Titel mit Untertitel-Start nach dem Abruf steht in dessen Blöcken nicht. Das Japan-Jahr nimmt ihn nicht aus der Gruppe: sonst rechnet die Kennung über weniger Einträge (Mashle).
+    for (const t of nachUrl.get(serie.url) ?? []) if (!vorOmuStart(t, serie.geprueftAm)) eintrag.titel.set(t.id, t)
     nachSerienId.set(serie.seriesId, eintrag)
   }
   return nachSerienId
@@ -219,6 +219,35 @@ function urteileUeberTeilbloecke(nachSerienId: SerienGruppen, titles: Map<number
   if (teilbloecke) log(`${teilbloecke} weitere über Teilblöcke belegt (Titel plus zweiter Teil füllen einen Block)`)
 }
 
+/**
+ * Titel, die in Japan nach der jüngsten Messung ihrer Adresse beginnen (`startetNachDerMessung`): Ihr Block steht in der Messung nicht.
+ * Sie bleiben in der Gruppe der Kennung (die Rechnung über alle Einträge soll dieselbe bleiben, Mashle), bekommen aber kein Ja aus den Blöcken
+ * (Issue 7221: MARRIAGETOXIN Staffel 2 bekam in der Runde über den Blocknamen das Ja von Staffel 1).
+ */
+function titelNachDerMessung(crDub: CrDubData, nachUrl: Map<string, Title[]>): Title[] {
+  const stand = new Map<number, string>()
+  const titel = new Map<number, Title>()
+  for (const serie of crDub.serien) {
+    for (const t of nachUrl.get(serie.url) ?? []) {
+      titel.set(t.id, t)
+      if ((serie.geprueftAm ?? '') > (stand.get(t.id) ?? '')) stand.set(t.id, serie.geprueftAm ?? '')
+    }
+  }
+  return [...titel.values()].filter((t) => startetNachDerMessung(t, stand.get(t.id)))
+}
+
+/** Merkt sich die Crunchyroll-Verweise ohne Urteil und gibt sie zurück, falls die Runden ihnen ein Ja gaben. */
+function sperreJa(titel: Title[]): () => void {
+  const vorher = titel.flatMap((t) => t.streams.filter((s) => s.platform === 'crunchyroll' && s.dub === undefined).map((s) => ({ s, kopie: { ...s } })))
+  return () => {
+    for (const { s, kopie } of vorher) {
+      if (s.dub !== true) continue
+      for (const k of Object.keys(s)) delete (s as unknown as Record<string, unknown>)[k]
+      Object.assign(s, kopie)
+    }
+  }
+}
+
 export function ordneCrBloeckeZu({ crDub, nachUrl, titles, katalogEintraege }: {
   crDub: CrDubData
   nachUrl: Map<string, Title[]>
@@ -227,6 +256,7 @@ export function ordneCrBloeckeZu({ crDub, nachUrl, titles, katalogEintraege }: {
 }) {
   ergaenzeBereicheAusDubBestand(crDub, nachUrl)
   const nachSerienId = gruppiereNachSerienId(crDub, nachUrl)
+  const nimmJaZurueck = sperreJa(titelNachDerMessung(crDub, nachUrl))
   urteileUeberNummern(nachSerienId, titles)
   urteileJeBlock(nachSerienId, titles)
   urteileUeberBlockketten(nachSerienId, titles)
@@ -237,4 +267,5 @@ export function ordneCrBloeckeZu({ crDub, nachUrl, titles, katalogEintraege }: {
     katalogEintraege,
     handNein: neinHandbelege(loadDubChecks()),
   })
+  nimmJaZurueck()
 }

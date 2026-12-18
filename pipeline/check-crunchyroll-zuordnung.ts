@@ -27,11 +27,12 @@ import { pruefe, fehlerZahl } from './lib/cr-zuordnung-pruefe.ts'
 import { fallDritteStufe, fallEinzigeSerie, fallOvaBlockName, fallOvaUndFilmBlock, fallZweiOffeneUndNein } from './lib/cr-zuordnung-faelle-je-block.ts'
 import { fallBlockketten, fallTermineAusFolgen, fallTermineMehrereAdressen, fallTeilblock, fallTeilblockGegenproben } from './lib/cr-zuordnung-faelle-ketten-termine.ts'
 import { ordneCrSerienZu } from './bau/09-4-1-serien.ts'
+import { ordneCrBloeckeZu } from './bau/09-4-2-bloecke.ts'
 import { ergaenzeWegeAusTmdbUndMotn } from './bau/13-3-1-tmdb-wege.ts'
 import { crStaffeln, entferneFremdeNachStaffeln, kennungAusAdresse } from './bau/cr-serie-geteilt.ts'
 import { readJson, ROOT } from './lib/util.ts'
 import { ankuendigungenLaden } from './lib/ankuendigungen.ts'
-import { vorDemStart } from './lib/crunchyroll-vollstaendig.ts'
+import { startetNachDerMessung, vorDemStart } from './lib/crunchyroll-vollstaendig.ts'
 import { resolve } from 'node:path'
 import type { StreamLink, Title } from '../shared/types.ts'
 
@@ -133,6 +134,56 @@ console.log('Zusicherungen für die Crunchyroll-Zuordnung\n')
   /* Die Sperre gilt dem Messstand, nicht der Ankündigung: Eine spätere Prüfung darf wieder urteilen. */
   pruefe('angekündigte Synchro: Prüfung nach dem Start urteilt wieder', urteil(serie([['Staffel 1', 12, 12]], { geprueftAm: '2026-10-05' }), [staffel2]).get(2) === true)
   pruefe('Katalog vom 09.09. sagt nichts über einen Start am 26.09.', vorDemStart(staffel2, '2026-09-09T17:26:33Z') && !vorDemStart(staffel2, '2026-09-26') && !vorDemStart(staffel2, undefined))
+  /* Issue 7221: ohne Ankündigung zählt das Japan-Jahr — eine Staffel von 2027 steht in einer Messung vom 23.11.2026 nicht. */
+  pruefe('Japan-Jahr nach der Messung: vor dem Start, auch ohne Ankündigung', vorDemStart(titel(900001, 12, 2027), '2026-11-23') && !vorDemStart(titel(900001, 12, 2026), '2026-11-23'))
+  pruefe('startetNachDerMessung: nur das Jahr zählt, ohne Messung nie', startetNachDerMessung(titel(900001, 12, 2027), '2026-11-23') && !startetNachDerMessung(titel(900001, 12, 2027), undefined) && !startetNachDerMessung(titel(900001, 12, 2026), '2026-12-31'))
+  pruefe('Staffel von 2027 bekommt vom ganz deutschen Block der Staffel 1 kein Urteil', urteil(serie([['Season 1', 13, 13]], { geprueftAm: '2026-11-23' }), [titel(900002, 13, 2026), titel(900003, 12, 2027)]).get(900003) === undefined)
+  /*
+    Mashle (PR 7223, Datenbilanz 18.12.2026): Staffel 3 (Japan 2027) teilt die Kennung mit Staffel 1 und 2. Nähme das Japan-Jahr sie aus der
+    Gruppe der Bauphase 09-4-2, zählten die Folgennummern Staffel 2 als „13–24“ ein und gäben ihr ein Ja, das `zug` über den Block nicht hat.
+    Die Gruppe bleibt also bei drei Einträgen; Staffel 3 selbst bekommt kein Urteil.
+  */
+  const mashleUrl = 'https://www.crunchyroll.com/de/series/GDKHZEP8W/mashle'
+  const mashleBlock = (name: string, nummern: number[], laufend: number[], folgen: number) => ({
+    name,
+    staffelId: name,
+    folgen,
+    kacheln: folgen,
+    deutsch: nummern.length,
+    fremd: 0,
+    deutscheFassung: true,
+    deutscheFolgen: nummern.map((nummer, i) => ({ nummer, laufend: laufend[i] })),
+  })
+  const mashleSerie = {
+    ...serie([]),
+    url: mashleUrl,
+    seriesId: 'GDKHZEP8W',
+    geprueftAm: '2026-12-14',
+    deutschImAngebot: true,
+    staffeln: [
+      mashleBlock('MASHLE: MAGIC AND MUSCLES', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13], 13),
+      mashleBlock('The Divine Visionary Candidate Exam Arc', Array.from({ length: 12 }, (_, i) => 13 + i), Array.from({ length: 12 }, (_, i) => 1 + i), 12),
+    ],
+  } as unknown as CrSerie
+  const mashle = [titel(151801, 12, 2023), titel(166610, 12, 2024), titel(177704, 12, 2027)].map((t) => ({ ...t, titleEn: t.id === 151801 ? 'MASHLE: MAGIC AND MUSCLES' : t.id === 166610 ? 'MASHLE: MAGIC AND MUSCLES Season 2' : 'MASHLE: MAGIC AND MUSCLES Season 3', streams: [{ platform: 'crunchyroll', url: mashleUrl }] }) as unknown as Title)
+  const mashleTitel = new Map(mashle.map((t) => [t.id, t]))
+  ordneCrBloeckeZu({ crDub: { scrapedAt: '', serien: [mashleSerie] } as unknown as CrDubData, nachUrl: new Map([[mashleUrl, mashle]]), titles: mashleTitel, katalogEintraege: [] })
+  const mashleDub = (id: number) => mashleTitel.get(id)!.streams[0]!.dub
+  pruefe('Mashle: Staffel 1 deutsch über den Blocknamen', mashleDub(151801) === true, mashleDub(151801))
+  pruefe('Mashle: Staffel 2 bekommt aus der Gruppe von drei Einträgen kein Urteil (Staffel 3 von 2027 bleibt darin)', mashleDub(166610) === undefined, mashleDub(166610))
+  pruefe('Mashle: Staffel 3 von 2027 ohne Urteil', mashleDub(177704) === undefined, mashleDub(177704))
+  /* Issue 7221 in der Bauphase 09-4-2: Staffel 2 (Japan 2027) bekam in der Runde über den Blocknamen das Ja des ganz deutschen Blocks von Staffel 1. */
+  const heiratUrl = 'https://www.crunchyroll.com/de/series/GT00371857/marriagetoxin'
+  const heiratStaffel2 = (jpYear: number) => {
+    const reihe2 = [titel(199547, 13, 2026), { ...titel(213752, 13, jpYear), episodes: undefined } as Title].map((t) => ({ ...t, titleEn: t.id === 199547 ? 'MARRIAGETOXIN' : 'MARRIAGETOXIN Season 2', format: 'TV', streams: [{ platform: 'crunchyroll', url: heiratUrl }] }) as unknown as Title)
+    const heiratTitel = new Map(reihe2.map((t) => [t.id, t]))
+    heiratTitel.get(199547)!.streams[0]!.dub = true // wie nach 09-4-1: der ganz deutsche Block hat Staffel 1 schon ein Ja gegeben
+    const heiratSerie = { ...serie([]), staffeln: [mashleBlock('Season 1', Array.from({ length: 13 }, (_, i) => 1 + i), Array.from({ length: 13 }, (_, i) => 1 + i), 13)], deutschImAngebot: true, url: heiratUrl, seriesId: 'GT00371857', geprueftAm: '2026-11-23' } as unknown as CrSerie
+    ordneCrBloeckeZu({ crDub: { scrapedAt: '', serien: [heiratSerie] } as unknown as CrDubData, nachUrl: new Map([[heiratUrl, reihe2]]), titles: heiratTitel, katalogEintraege: [] })
+    return heiratTitel.get(213752)!.streams[0]!.dub
+  }
+  pruefe('Staffel von 2027 bekommt in der Bauphase 09-4-2 kein Ja des Blocks der Staffel 1', heiratStaffel2(2027) === undefined, heiratStaffel2(2027))
+  pruefe('Kontrolle: dieselbe Staffel mit Japan-Jahr 2026 bekommt es', heiratStaffel2(2026) === true, heiratStaffel2(2026))
 }
 
 /**

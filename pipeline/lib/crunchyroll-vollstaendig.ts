@@ -20,13 +20,33 @@ export function vollstaendigDeutsch(serie: CrSerie, staffeln: CrStaffel[], unser
     .map((t) => ({ titleId: t.id, dub: true, grund: `alle ${staffeln.length} Blöcke vollständig deutsch` }))
 }
 
+/** Beginnt der Titel in Japan in einem Jahr nach der Messung? Nur aus dem Titel, ohne Datei. */
+export function startetNachDerMessung(t: Title, stand: string | undefined): boolean {
+  return Boolean(stand && t.jpYear && t.jpYear > Number(stand.slice(0, 4)))
+}
+
 /**
  * **Eine Messung vor dem Untertitel-Start sagt nichts über die Staffel** — sie kann darin nicht
  * vorkommen. Gilt für die Blockliste (`geprueftAm`) wie für den Katalog (`geholtAm`). Gemessen am
  * 27.09.2026: vier Titel mit angekündigter Synchro standen so auf Deutsch (Last Boss S2, Black
  * Clover S2, Apothekerin S3, Reincarnated Aristocrat S3), sonst keiner.
+ *
+ * Auch ohne Ankündigung: Beginnt der Titel in Japan erst in einem Jahr nach der Messung, kann er darin nicht stehen — eine Synchro
+ * läuft nie vor dem Japan-Start. Anlass 18.12.2026 (Issue 7221): MARRIAGETOXIN Staffel 2 (Japan 2027) bekam das Urteil von
+ * Staffel 1 (13 von 13 deutsch, geprüft 23.11.2026); der neue Crunchyroll-Termin vom 05.01.2027 brach dann den Bau.
+ *
+ * `startetNachDerMessung` ist der Jahresteil allein: ohne `ankuendigungen.yaml`, für Stellen, die nur den Titel haben.
  */
 export function vorDemStart(t: Title, stand: string | undefined): boolean {
+  return startetNachDerMessung(t, stand) || vorOmuStart(t, stand)
+}
+
+/**
+ * Nur der Ankündigungsteil von `vorDemStart` (Untertitel-Start nach der Messung). Wo ein Titel die **Gruppe** einer Serienkennung
+ * mitzählt (09-4-2), nimmt der Jahresteil ihn nicht heraus: Mashle Staffel 3 (Japan 2027) unter der Kennung von Staffel 1 und 2 rückte
+ * sonst aus der Gruppe, und die Folgennummern gaben Staffel 2 „13–24“ (Datenbilanz PR 7223, 18.12.2026).
+ */
+export function vorOmuStart(t: Title, stand: string | undefined): boolean {
   const omuAb = ankuendigungVon(t)?.omuAb
   return Boolean(stand && omuAb && omuAb > stand.slice(0, 10))
 }

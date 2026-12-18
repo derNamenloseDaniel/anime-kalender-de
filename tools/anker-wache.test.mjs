@@ -9,6 +9,9 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+schalterFest(false) // Zug-Schalter festlegen: die Kulisse kopiert zug-aktiv.mjs mit (N-574), der eingecheckte Schalter soll den Test nicht kippen
 
 const wurzel = join(import.meta.dirname, '..')
 const { pruefe, pushOrte } = createRequire(import.meta.url)(join(wurzel, '.claude', 'hooks', 'anker-wache.js'))

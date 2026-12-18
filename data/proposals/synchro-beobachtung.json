@@ -1,13 +1,6 @@
 {
-  "stand": "2026-12-17",
+  "stand": "2026-12-18",
   "eintraege": [
-    {
-      "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
-      "id": 220663,
-      "anbieter": "unbekannt",
-      "start": "2026-12-03",
-      "seit": "2026-12-06"
-    },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,
@@ -549,6 +542,13 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "The Chatty Jewel and the Phantom Thieves (PILOT)",
+      "id": 220663,
+      "anbieter": "unbekannt",
+      "start": "2026-12-03",
+      "seit": "2026-12-06"
+    },
     {
       "titel": "Takopii no Genzai: Arigatou, Mata Ashita",
       "id": 212539,

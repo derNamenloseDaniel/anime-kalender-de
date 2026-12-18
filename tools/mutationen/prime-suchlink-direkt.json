@@ -13,7 +13,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "wege.length === 0",
         "ersetze": "wege.length !== 0",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -27,7 +27,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -41,7 +41,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "primeVerweisDesKanals(r, titel)",
         "ersetze": "primeVerweisDesKanals(titel, r)",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -55,7 +55,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "primeVerweisDesKanals(r, titel)",
         "ersetze": "primeVerweisDesKanals(titel)",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -69,7 +69,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "primeVerweisDesKanals(r, titel)",
         "ersetze": "primeVerweisDesKanals(r)",
-        "zeile": 23
+        "zeile": 24
       }
     ],
     "tests": [
@@ -83,7 +83,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "r.platform !== 'primevideo' || !r.kanal",
         "ersetze": "r.platform !== 'primevideo' && !r.kanal",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -97,7 +97,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "r.platform !== 'primevideo'",
         "ersetze": "r.platform === 'primevideo'",
-        "zeile": 32
+        "zeile": 33
       }
     ],
     "tests": [
@@ -111,7 +111,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "(titel.watchLinks ?? []).filter(\n    (w) => w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url) && w.name.toLowerCase().includes(marke),\n  )",
         "ersetze": "(titel.watchLinks ?? []).filter(\n    ,\n  )",
-        "zeile": 34
+        "zeile": 35
       }
     ],
     "tests": [
@@ -125,7 +125,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url) && w.name.toLowerCase().includes(marke)",
         "ersetze": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url) || w.name.toLowerCase().includes(marke)",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -139,7 +139,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) && !istKeineTitelseite(w.url)",
         "ersetze": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url) || !istKeineTitelseite(w.url)",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -153,7 +153,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream' && /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url)",
         "ersetze": "w.kind === 'stream' || /^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url)",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -167,7 +167,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.kind === 'stream'",
         "ersetze": "w.kind !== 'stream'",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -181,7 +181,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "/^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test(w.url)",
         "ersetze": "/^https:\\/\\/(?:www\\.|watch\\.)?amazon\\.de\\//.test()",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -195,7 +195,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "istKeineTitelseite(w.url)",
         "ersetze": "istKeineTitelseite()",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -209,7 +209,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "w.name.toLowerCase().includes(marke)",
         "ersetze": "w.name.toLowerCase().includes()",
-        "zeile": 35
+        "zeile": 36
       }
     ],
     "tests": [
@@ -223,7 +223,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "return treffer.length === 1 ? treffer[0]!.url : undefined",
         "ersetze": "{ if (false) return treffer.length === 1 ? treffer[0]!.url : undefined }",
-        "zeile": 37
+        "zeile": 38
       }
     ],
     "tests": [
@@ -237,7 +237,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "treffer.length === 1 ? treffer[0]!.url : undefined",
         "ersetze": "treffer.length === 1 ? undefined : treffer[0]!.url",
-        "zeile": 37
+        "zeile": 38
       }
     ],
     "tests": [
@@ -251,7 +251,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "treffer.length === 1",
         "ersetze": "treffer.length !== 1",
-        "zeile": 37
+        "zeile": 38
       }
     ],
     "tests": [
@@ -265,7 +265,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 37
+        "zeile": 38
       }
     ],
     "tests": [
@@ -279,7 +279,7 @@
         "datei": "pipeline/bau/13-1-termin-adressen.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 37
+        "zeile": 38
       }
     ],
     "tests": [

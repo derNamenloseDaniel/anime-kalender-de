@@ -1,0 +1,5 @@
+## Prime-Meldungen ohne Version werden abgewiesen (21.11.2026, Aufgabe 18)
+
+- `worker/src/prime-ohne-version.ts`: eine Meldung mit `plattform: primevideo` ohne brauchbare `version` (fehlt, leer, über 20 Zeichen, Sonderzeichen) bekommt HTTP 400 mit `Erweiterungsversion fehlt — Erweiterung neu laden`, nichts wird geschrieben; im Stapel trifft es nur das Element (`ergebnisse[i].status` 400). Gezählt wird über das Ablehnungsprotokoll (`meldung_abgelehnt`, Grund `Erweiterungsversion fehlt …`, Workers Logs). Andere Anbieter bleiben unberührt (Netflix/Disney+ ohne Version gelten weiter).
+- Belegt: alle drei Prime-Sender in `amazon.js` (Suchauftrag, Meldehandler, `vorfall`) tragen die Version seit 20.11.2026 (PR 4393, `akKontext.meldungKopf()`); eine Erweiterung davor sendet sie nicht und wird abgewiesen, bis sie neu geladen ist. Deploy danach: `cd worker && npx wrangler deploy --config wrangler.toml`, sonst nichts (keine Migration).
+- Test: `tools/worker-prime-ohne-version.test.ts` (in `check:worker`); die Prime-Fixtures der übrigen Worker-Tests tragen jetzt `version`.

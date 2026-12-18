@@ -1,0 +1,46 @@
+<!-- Quelle: https://de.wikipedia.org/wiki/Saiki_Kusuo_no_Psi_Nan (Abschnitt Synchronisation), Wikitext per ?action=raw abgerufen am 2026-12-18.
+     Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.de), Autoren: Versionsgeschichte https://de.wikipedia.org/w/index.php?title=Saiki_Kusuo_no_Psi_Nan&action=history
+     Nur dieser Abschnitt, Wortlaut unveraendert. -->
+=== Synchronisation ===
+Die deutsche Synchronfassung der [[Webserie]] von 2019 entstand bei VSI Berlin unter der Regie von Maurice Taube und nach einem Dialogbuch von Peter Baatz-Mechler.
+{| class="wikitable"
+!Rollen
+!japanische Sprecher ([[Seiyū]]) 
+!deutsche Sprecher
+|-
+|Kusuo Saiki
+|[[Hiroshi Kamiya]]
+|[[Sebastian Kluckert (Synchronsprecher)|Sebastian Kluckert]]
+|-
+|Shun Kaido
+|[[Nobunaga Shimazaki]] 
+|[[Sebastian Fitzner]]
+|-
+|Riki Nendo
+|[[Daisuke Ono]] 
+|[[Dennis Sandmann]]
+|-
+|Kokomi Teruhashi
+|[[Ai Kayano]] 
+|[[Laura Elßel]]
+|-
+|Aren Kobuyasu
+|[[Yoshimasa Hosoya]] 
+|[[Lasse Dreyer]]
+|-
+|Kineshi Hairo
+|[[Satoshi Hino]] 
+|
+|-
+|Mikoto Aiura
+|[[Eri Kitamuta]] 
+|
+|-
+|Gintoki Sakata
+|[[Tomokazu Sugita]]
+|
+|-
+|Kagura
+|[[Rie Kugimiya]] 
+|
+|}

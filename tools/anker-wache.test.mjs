@@ -9,6 +9,9 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { schalterFest } from './zug-schalter-fest.mjs'
+
+schalterFest(false) // Zug-Schalter festlegen: die Kulisse kopiert zug-aktiv.mjs mit (N-574), der eingecheckte Schalter soll den Test nicht kippen
 
 const wurzel = join(import.meta.dirname, '..')
 const { pruefe, pushOrte } = createRequire(import.meta.url)(join(wurzel, '.claude', 'hooks', 'anker-wache.js'))
@@ -30,7 +33,7 @@ assert.equal(pruefe({ tool_name: 'Edit', tool_input: { command: 'git push' } }),
 
 // Mutationsprobe: Anker aus tools/mutationen/beleg-marken.json (Datei pipeline/lib/beleg-marken.ts).
 const ZEILE = 'if (gruppen.length < 2) return []'
-const DATEIEN = ['tools/mutationsanker.mjs', 'tools/mutationsanker-umhaengen.mjs', 'tools/mutationsanker-schieben.mjs', 'tools/mutationsanker-ankern.mjs', 'tools/flags-pruefen.mjs', 'tools/mutationslaeufer.mjs', 'tools/mutationen/beleg-marken.json', 'pipeline/lib/beleg-marken.ts']
+const DATEIEN = ['tools/mutationsanker.mjs', 'tools/mutationsanker-umhaengen.mjs', 'tools/mutationsanker-schieben.mjs', 'tools/mutationsanker-ankern.mjs', 'tools/mutantenname-regelzeile.mjs', 'tools/mutantenname-zeile.mjs', 'tools/mutantenname-korrigieren.mjs', 'tools/ratsche-basis.mjs', 'tools/pr-basis.mjs', 'tools/zug-aktiv.mjs', 'tools/kind-mit-limit.mjs', 'tools/flags-pruefen.mjs', 'tools/mutationslaeufer.mjs', 'tools/mutationen/beleg-marken.json', 'pipeline/lib/beleg-marken.ts']
 const repo = mkdtempSync(join(tmpdir(), 'anker-wache-'))
 const git = (...a) => execFileSync('git', ['-C', repo, ...a], { timeout: 60000, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' } }).trim()
 // Commit ohne Hooks: den Hook des Hauptrepos (Umfang, braucht node_modules) braucht der Wegwerf-Ordner nicht.

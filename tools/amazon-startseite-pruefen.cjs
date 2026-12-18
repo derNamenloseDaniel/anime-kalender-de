@@ -14,9 +14,9 @@ const vm = require('node:vm')
 /* `box.js` lädt im Browser vor `amazon.js` — hier genauso, sonst fehlt akBox(). */
 /* Reihenfolge wie im Manifest (ohne die Datenlisten); der Durchgang braucht tageslimit und die prime-*-Helfer. */
 const DATEIEN = [
-  'kontext', 'tageslimit', 'box', 'titel-bindung', 'melde-sperre', 'pruefstand-zeit', 'prime-titelseite', 'prime-durchgang-suche',
+  'kontext', 'tageslimit', 'sichtbarer-takt', 'box', 'titel-bindung', 'melde-sperre', 'pruefstand-zeit', 'prime-titelseite', 'prime-durchgang-suche',
   'prime-stand-ziele', 'prime-fassungen', 'prime-stand', 'prime-such-bruecke', 'prime-region', 'prime-treffer-kopf',
-  'prime-meldung-koerper', 'prime-seitentitel', 'prime-titel-abgleich', 'prime-staffel-treffer', 'prime-listen-zeilen', 'prime-briefkasten', 'prime-seiten-lage', 'amazon-knopf-zeichnen', 'amazon',
+  'prime-meldung-koerper', 'prime-seitentitel', 'prime-titel-abgleich', 'prime-staffel-treffer', 'prime-listen-zeilen', 'prime-briefkasten', 'prime-seiten-lage', 'amazon-knopf-zeichnen', 'amazon-knopf-ungeladen', 'amazon',
 ]
 const quelle = DATEIEN.map((d) => readFileSync(`extension/${d}.js`, 'utf8')).join(String.fromCharCode(10))
 const liste = JSON.parse(
@@ -217,12 +217,13 @@ const startLauf = () => ({
  * Der Prime-Durchgang auf der Startseite, während amazon.js noch auf eine Kennung wartet: Die Antwort
  * eines Frames (`primeHoerer`) und der Takt mit hängendem Frame (`primeKoordinieren`) erreichen
  * Bindungen, die erst nach dem Warten deklariert werden. Erwartet: kein Wurf, Ergebnis im Lauf verbucht.
- * `primeTakt` fängt Würfe selbst ab — deshalb zählt der gespeicherte Lauf (`spur`), nicht der Wurf.
+ * `primeTakt` fängt Würfe selbst ab — deshalb zählt der gespeicherte Lauf (`spur`), nicht der Wurf. Gesammelt wird der Schritt
+ * der Kette (`kettenSchritt` aus `sichtbarer-takt.js`, ruft `primeTakt`; 17.12.2026).
  */
 function pruefeDurchgang(art, { takte, nachrichtenHoerer, erzeugt, sitzung }) {
   const lauf = () => JSON.parse(sitzung.get('ak-prime-lauf') ?? sitzung.get('ak-prime-lauf-ende') ?? 'null')
   const frame = () => erzeugt.find((e) => e.name === 'ak-durchgang')
-  const takt = takte.find((f) => f.name === 'primeTakt')
+  const takt = takte.find((f) => f.name === 'kettenSchritt')
   if (!frame() && takt) takt()
   let wurf = null
   if (!frame()) wurf = new Error('Der Takt hat keinen Durchgangs-Frame geöffnet — der Fall misst nichts')

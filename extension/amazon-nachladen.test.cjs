@@ -21,6 +21,7 @@
  * letzte Zusicherung prüft das bei jedem Lauf nach.
  */
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 const { gunzipSync } = require('node:zlib')
 const vm = require('node:vm')
 
@@ -116,7 +117,7 @@ function starte(quelltext) {
   }
   sandkasten.globalThis = sandkasten
   vm.createContext(sandkasten)
-  vm.runInContext(readFileSync(__dirname + '/amazon-leser.js', 'utf8'), sandkasten)
+  vm.runInContext(amazonQuelltext('amazon-leser.js'), sandkasten)
   return { nachrichten, angefordert }
 }
 

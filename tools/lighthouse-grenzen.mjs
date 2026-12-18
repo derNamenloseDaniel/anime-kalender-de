@@ -14,6 +14,9 @@ export const SEITEN = {
   Kalender: '',
   Datenbank: '#/datenbank',
   Titel: '#/datenbank?t=21',
+  /* Derselbe Titel unter seiner echten Adresse (17.12.2026, N-441): Besucher kommen über `/t/<ak>/` (Seitenbau `pipeline/build-share-pages.ts`,
+   * `schreibeTitelSeiten`, Pfad `teilenPfad` aus `shared/teilen.ts`), nicht über die Raute; die Seite trägt vorgerendertes HTML. */
+  Titelseite: 't/21/',
 }
 
 /**
@@ -47,9 +50,15 @@ const BASIS_PR = {
   Titel: { ...BASIS_18_11.Titel, bytes: 3800000 },
 }
 
+/**
+ * Titelseite (`/t/21/`, seit 17.12.2026, N-441): VORLÄUFIG die Grenzen von „Titel“ im selben Profil — noch keine Kettenmessung dieser Adresse.
+ * Nachschärfen nach 7 Kettenläufen wie bei `BASIS_PR` (Minimum bzw. Median der Läufe, Herleitung oben); bis dahin fängt sie nur den groben Rückfall.
+ */
+const mitTitelseite = (basis) => ({ ...basis, Titelseite: { ...basis.Titel } })
+
 export const GRENZEN = {
-  pr: BASIS_PR,
-  live: BASIS_18_11,
+  pr: mitTitelseite(BASIS_PR),
+  live: mitTitelseite(BASIS_18_11),
 }
 
 /** Lockerung der TBT-Bänder vom 24.11.2026 in beiden Profilen (sie teilen `BAND_*`). */

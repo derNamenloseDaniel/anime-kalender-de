@@ -117,19 +117,55 @@ try {
   git(['commit', '-q', '-m', 'zweig'], gitW)
   lw('n2.json', alt2)
   const g = spawnSync(process.execPath, [skript, '--ankern'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
-  pruefe('Prozess mit git: Exit 1 (vier nicht verankerbare), x und y im Soll, Zeile nennt 9 verankert, 4 offen, 2 neue Listen ausgelassen', g.status === 1 && lese('x.json') === soll1 && lese('y.json') === soll2 && /9 Anker neu verankert, 4 nicht verankerbar, 2 neue Listen ausgelassen/.test(g.stdout))
-  pruefe('Prozess mit git: je nicht verankerbarem Anker genau eine ✖-Zeile (vier); neue Listen n1 (committet) und n2 (unversioniert) byte-gleich', g.stderr.split('\n').filter((z) => z.includes('✖')).length === 4 && lese('n1.json') === alt2 && lese('n2.json') === alt2)
-  pruefe('Prozess mit git: die Ergebniszeile nennt den Schalter --mit-neuen', /2 neue Listen ausgelassen \(mit --mit-neuen/.test(g.stdout))
-  // N-310: mit --mit-neuen werden auch n1 und n2 verankert (an zug ist der Schalter unbekannt: Exit 2, n1/n2 blieben alt).
+  // N-485: --ankern zieht auch die neuen Listen des Zweigs (n1 committet, n2 unversioniert) ohne Zusatzoption nach.
+  pruefe('Prozess mit git: Exit 1 (vier nicht verankerbare), x, y, n1 und n2 im Soll, Zeile nennt 13 verankert, 4 offen, nichts ausgelassen', g.status === 1 && lese('x.json') === soll1 && lese('y.json') === soll2 && lese('n1.json') === soll2 && lese('n2.json') === soll2 && /13 Anker neu verankert, 4 nicht verankerbar$/m.test(g.stdout) && !/ausgelassen/.test(g.stdout))
+  pruefe('Prozess mit git: je nicht verankerbarem Anker genau eine ✖-Zeile (vier), keine aus den neuen Listen', g.stderr.split('\n').filter((z) => z.includes('✖')).length === 4 && !/n[12]\.json/.test(g.stderr))
+  // --mit-neuen ist bei --ankern angenommen, ohne Wirkung (alte Aufrufe laufen weiter).
+  lw('x.json', alt1)
+  lw('y.json', alt2)
+  lw('n1.json', alt2)
+  lw('n2.json', alt2)
   const m = spawnSync(process.execPath, [skript, '--ankern', '--mit-neuen'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
-  pruefe('Prozess mit --mit-neuen: n1 und n2 im Soll (wie x/y vorher), Zeile nennt 2 mitbearbeitet', lese('n1.json') === soll2 && lese('n2.json') === soll2 && /2 neue Listen mitbearbeitet/.test(m.stdout))
+  pruefe('Prozess mit --mit-neuen: gleiches Ergebnis wie ohne (n1, n2 im Soll), keine Zeile über neue Listen', lese('n1.json') === soll2 && lese('n2.json') === soll2 && lese('x.json') === soll1 && /13 Anker neu verankert/.test(m.stdout) && !/neue Listen/.test(m.stdout))
   lw('x.json', alt1)
   lw('y.json', alt2)
   lw('n1.json', alt1)
   const m2 = spawnSync(process.execPath, [skript, '--mit-neuen', '--ankern', 'b.ts'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
-  pruefe('Prozess mit --mit-neuen vor --ankern <datei>: --mit-neuen ist nicht die Datei, n1 (nur b.ts-Anker) verankert, a.ts-Anker byte-gleich', m2.status === 0 && lese('n1.json') === alt1.replace('"zeile": 50', '"zeile": 2') && !/2 neue Listen ausgelassen/.test(m2.stdout) && /neue Listen mitbearbeitet/.test(m2.stdout))
+  pruefe('Prozess mit --mit-neuen vor --ankern <datei>: --mit-neuen ist nicht die Datei, n1 (nur b.ts-Anker) verankert, a.ts-Anker byte-gleich', m2.status === 0 && lese('n1.json') === alt1.replace('"zeile": 50', '"zeile": 2') && /2 Anker neu verankert, 0 nicht verankerbar/.test(m2.stdout))
 } finally {
   rmSync(gitW, { recursive: true, force: true })
+}
+
+// N-485: Anker ohne `zeile` mit mehreren Fundstellen werden gemeldet (nicht still übersprungen), eindeutige ohne `zeile` bleiben ruhig.
+const ohneZeile = ankereListeText(`[${anker('mehr', 'a.ts', 'foo', null)}, ${anker('eins', 'a.ts', 'beta', null)}, ${anker('weg', 'a.ts', 'zzz', null)}]`, lies)
+pruefe('Anker ohne zeile: foo (3-mal) und zzz (0-mal) je eine Meldung „ohne zeile“, beta (eindeutig) keine, nichts geändert', ohneZeile.geaendert === 0 && ohneZeile.fehler.length === 2 && ohneZeile.fehler[0] === 'a.ts: Anker „foo“ (ohne zeile) bleibt: mehrdeutig (3-mal)' && ohneZeile.fehler[1] === 'a.ts: Anker „zzz“ (ohne zeile) bleibt: nicht gefunden')
+
+// N-485: beide Listenformate, je zwei Listen (eine alt im Baum von zug, eine neu im Zweig), je Format ein verrutschter Anker; ein Anker ohne zeile mehrdeutig.
+const flach = (nr, zeile) => `[\n ${anker(`flach${nr}a`, 'a.ts', 'alpha', zeile)},\n ${anker(`flach${nr}b`, 'a.ts', 'gamma', 5)}\n]\n`
+const mitAend = (nr, zeile) => `[\n {"name": "aend${nr}a", "aenderungen": [{"datei": "a.ts", "suche": "beta", "ersetze": "Y", "zeile": ${zeile}}]},\n {"name": "aend${nr}b", "aenderungen": [{"datei": "a.ts", "suche": "delta", "ersetze": "Y", "zeile": 7}]}\n]\n`
+const gitF = mkdtempSync(join(tmpdir(), 'mutankern-format-'))
+try {
+  mkdirSync(join(gitF, 'tools', 'mutationen'), { recursive: true })
+  git(['init', '-q', '-b', 'zweig'], gitF)
+  const schreibe = (n, t) => writeFileSync(join(gitF, 'tools', 'mutationen', n), t)
+  const liesF = (n) => readFileSync(join(gitF, 'tools', 'mutationen', n), 'utf8')
+  writeFileSync(join(gitF, 'a.ts'), A)
+  schreibe('flach-alt.json', flach(1, 12))
+  schreibe('aend-alt.json', mitAend(1, 15))
+  git(['add', '.'], gitF)
+  git(['commit', '-q', '-m', 'basis'], gitF)
+  git(['update-ref', 'refs/remotes/origin/zug', 'HEAD'], gitF)
+  schreibe('flach-neu.json', flach(2, 20))
+  schreibe('aend-neu.json', mitAend(2, 30))
+  git(['add', 'tools/mutationen'], gitF)
+  git(['commit', '-q', '-m', 'zweig'], gitF)
+  const f1 = spawnSync(process.execPath, [skript, '--ankern'], { cwd: gitF, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('zwei Formate, je alte und neue Liste: alle vier verrutschten Anker auf der Ist-Zeile (alpha 2, beta 4), Exit 0, nichts ausgelassen', f1.status === 0 && liesF('flach-alt.json') === flach(1, 2) && liesF('flach-neu.json') === flach(2, 2) && liesF('aend-alt.json') === mitAend(1, 4) && liesF('aend-neu.json') === mitAend(2, 4) && /4 Anker neu verankert, 0 nicht verankerbar$/m.test(f1.stdout) && !/ausgelassen/.test(f1.stdout))
+  schreibe('flach-neu.json', `[\n ${anker('mehrdeutig', 'a.ts', 'foo', null)},\n ${anker('verrutscht', 'a.ts', 'alpha', 9)}\n]\n`)
+  const f2 = spawnSync(process.execPath, [skript, '--ankern'], { cwd: gitF, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('neue Liste mit mehrdeutigem Anker ohne zeile: Exit 1, genau eine Meldung mit „mehrdeutig (3-mal)“, der verrutschte Nachbar wird trotzdem verankert', f2.status === 1 && f2.stderr.split('\n').filter((z) => z.includes('✖')).length === 1 && /✖ tools\/mutationen\/flach-neu\.json: a\.ts: Anker „foo“ \(ohne zeile\) bleibt: mehrdeutig \(3-mal\)/.test(f2.stderr) && /"name": "verrutscht".*"zeile": 2\}/.test(liesF('flach-neu.json')))
+} finally {
+  rmSync(gitF, { recursive: true, force: true })
 }
 
 // Prozess: Wegwerf-Ordner ohne git, alle Anker verankerbar -> Exit 0.

@@ -7,13 +7,13 @@
     ]
   },
   {
-    "name": "DD-07:46 Ausnahme verbundener Staffeln entfernt (jede Gruppe ab zwei Titeln)",
+    "name": "DD-08:26 Release-Menge nach id statt titleId",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": ".filter(([, g]) => reihen(g) > 1)",
-        "ersetze": ".filter(([, g]) => g.length > 1)",
-        "zeile": 47
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "releases.map((r) => r.titleId)",
+        "ersetze": "releases.map((r) => r.id)",
+        "zeile": 26
       }
     ],
     "tests": [
@@ -21,83 +21,13 @@
     ]
   },
   {
-    "name": "DD-07:46 Grenze: erst ab drei Reihen",
+    "name": "DD-08:27 Weg-Bedingung streams entfernt",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "reihen(g) > 1",
-        "ersetze": "reihen(g) > 2",
-        "zeile": 47
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:46 Grenze: auch eine Reihe allein",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "reihen(g) > 1",
-        "ersetze": "reihen(g) > 0",
-        "zeile": 47
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:45 Titel ohne Reihe zählen als eine Reihe",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "t.franchiseId ?? -t.id",
-        "ersetze": "t.franchiseId ?? 0",
-        "zeile": 46
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-07:45 Reihe ignoriert, jeder Titel eine eigene",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "g.map((t) => t.franchiseId ?? -t.id)",
-        "ersetze": "g.map((t) => -t.id)",
-        "zeile": 46
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-08:69 Release-Menge nach id statt titleId",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "b.releases.map((r) => r.titleId)",
-        "ersetze": "b.releases.map((r) => r.id)",
-        "zeile": 72
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-08:70 Weg-Bedingung streams entfernt",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "!t.streams.length && !t.watchLinks",
         "ersetze": "!t.watchLinks",
-        "zeile": 73
+        "zeile": 27
       }
     ],
     "tests": [
@@ -105,13 +35,13 @@
     ]
   },
   {
-    "name": "DD-08:70 Weg-Bedingung watchLinks entfernt",
+    "name": "DD-08:27 Weg-Bedingung watchLinks entfernt",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "!t.watchLinks?.length && !mitRelease",
         "ersetze": "!mitRelease",
-        "zeile": 73
+        "zeile": 27
       }
     ],
     "tests": [
@@ -119,13 +49,13 @@
     ]
   },
   {
-    "name": "DD-08:70 Release-Bedingung entfernt",
+    "name": "DD-08:27 Release-Bedingung entfernt",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "!mitRelease.has(t.id) && !t.angebotSeit",
         "ersetze": "!t.angebotSeit",
-        "zeile": 73
+        "zeile": 27
       }
     ],
     "tests": [
@@ -133,13 +63,13 @@
     ]
   },
   {
-    "name": "DD-08:70 Termin-Bedingung angebotSeit entfernt",
+    "name": "DD-08:27 Termin-Bedingung angebotSeit entfernt",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": " && !t.angebotSeit)",
         "ersetze": ")",
-        "zeile": 73
+        "zeile": 27
       }
     ],
     "tests": [
@@ -147,13 +77,13 @@
     ]
   },
   {
-    "name": "DD-08:70 streams-Bedingung verneint (!-Weg)",
+    "name": "DD-08:27 streams-Bedingung verneint (!-Weg)",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "(t) => !t.streams.length",
         "ersetze": "(t) => t.streams.length",
-        "zeile": 73
+        "zeile": 27
       }
     ],
     "tests": [
@@ -161,13 +91,13 @@
     ]
   },
   {
-    "name": "DD-08:70 && -> || zwischen streams und watchLinks",
+    "name": "DD-08:27 && -> || zwischen streams und watchLinks",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "!t.streams.length && !t.watchLinks",
         "ersetze": "!t.streams.length || !t.watchLinks",
-        "zeile": 73
+        "zeile": 27
       }
     ],
     "tests": [
@@ -175,13 +105,13 @@
     ]
   },
   {
-    "name": "DD-08:72 Schleife über alle Titel statt Kandidaten",
+    "name": "DD-08:29 Schleife über alle Titel statt Kandidaten",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "for (const t of kandidaten)",
-        "ersetze": "for (const t of b.titles)",
-        "zeile": 75
+        "ersetze": "for (const t of titles)",
+        "zeile": 29
       }
     ],
     "tests": [
@@ -189,13 +119,13 @@
     ]
   },
   {
-    "name": "DD-08:73 Fallback angebote ?? [] entfernt",
+    "name": "DD-08:30 Fallback angebote ?? [] entfernt",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "?.angebote ?? [])",
         "ersetze": "?.angebote!)",
-        "zeile": 76
+        "zeile": 30
       }
     ],
     "tests": [
@@ -203,13 +133,13 @@
     ]
   },
   {
-    "name": "DD-08:73 Ton de -> ja",
+    "name": "DD-08:30 Ton de -> ja",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "includes('de')",
         "ersetze": "includes('ja')",
-        "zeile": 76
+        "zeile": 30
       }
     ],
     "tests": [
@@ -217,13 +147,13 @@
     ]
   },
   {
-    "name": "DD-08:73 audio?. -> audio. (Angebot ohne Ton wirft)",
+    "name": "DD-08:30 audio?. -> audio. (Angebot ohne Ton wirft)",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "a.audio?.includes",
         "ersetze": "a.audio.includes",
-        "zeile": 76
+        "zeile": 30
       }
     ],
     "tests": [
@@ -231,13 +161,13 @@
     ]
   },
   {
-    "name": "DD-08:73 Filter entfernt (jedes Angebot zählt)",
+    "name": "DD-08:30 Filter entfernt (jedes Angebot zählt)",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": ".filter((a) => a.audio?.includes('de'))",
         "ersetze": "",
-        "zeile": 76
+        "zeile": 30
       }
     ],
     "tests": [
@@ -245,13 +175,13 @@
     ]
   },
   {
-    "name": "DD-08:74 Schwelle de.length -> de.length > 1",
+    "name": "DD-08:31 Schwelle de.length -> de.length > 1",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "if (de.length) treffer",
         "ersetze": "if (de.length > 1) treffer",
-        "zeile": 77
+        "zeile": 31
       }
     ],
     "tests": [
@@ -259,13 +189,13 @@
     ]
   },
   {
-    "name": "DD-08:74 Anbieter nicht entdoppelt",
+    "name": "DD-08:31 Anbieter nicht entdoppelt",
     "aenderungen": [
       {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
         "suche": "[...new Set(de.map((a) => a.anbieter))]",
         "ersetze": "de.map((a) => a.anbieter)",
-        "zeile": 77
+        "zeile": 31
       }
     ],
     "tests": [
@@ -273,13 +203,13 @@
     ]
   },
   {
-    "name": "DD-08:74 Schlüssel ohne String(t.id) -> slug",
+    "name": "DD-08:43 Schlüssel slug statt Kennung",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "schluessel: String(t.id), text: `${titelName(t)}: kein Weg",
-        "ersetze": "schluessel: t.slug, text: `${titelName(t)}: kein Weg",
-        "zeile": 77
+        "suche": "schluessel: String(f.id)",
+        "ersetze": "schluessel: f.slug",
+        "zeile": 43
       }
     ],
     "tests": [
@@ -287,13 +217,13 @@
     ]
   },
   {
-    "name": "DD-08:74 ort /t/ -> /r/",
+    "name": "DD-08:43 ort /t/ -> /r/",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "ort: `/t/${t.slug}/` })\n  }\n  const r = regel('DD-08'",
-        "ersetze": "ort: `/r/${t.slug}/` })\n  }\n  const r = regel('DD-08'",
-        "zeile": 77
+        "suche": "ort: `/t/${f.slug}/`",
+        "ersetze": "ort: `/r/${f.slug}/`",
+        "zeile": 43
       }
     ],
     "tests": [
@@ -301,13 +231,27 @@
     ]
   },
   {
-    "name": "DD-08:76 Nenner kandidaten -> alle Titel",
+    "name": "DD-08:33 Nenner kandidaten -> alle Titel",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/jw-ton-ohne-weg.ts",
+        "suche": "geprueft: kandidaten.length",
+        "ersetze": "geprueft: titles.length",
+        "zeile": 33
+      }
+    ],
+    "tests": [
+      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
+    ]
+  },
+  {
+    "name": "DD-08:45 Namenszusatz Kandidatenzahl -> Fundzahl",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "'Besucher erfährt nicht, wo er den Titel sehen kann', kandidaten.length",
-        "ersetze": "'Besucher erfährt nicht, wo er den Titel sehen kann', b.titles.length",
-        "zeile": 79
+        "suche": "(${geprueft} ohne Weg und Termin)",
+        "ersetze": "(${funde.length} ohne Weg und Termin)",
+        "zeile": 45
       }
     ],
     "tests": [
@@ -315,27 +259,13 @@
     ]
   },
   {
-    "name": "DD-08:77 Namenszusatz Kandidatenzahl -> Trefferzahl",
-    "aenderungen": [
-      {
-        "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "(${kandidaten.length} ohne Weg und Termin)",
-        "ersetze": "(${treffer.length} ohne Weg und Termin)",
-        "zeile": 80
-      }
-    ],
-    "tests": [
-      "node tools/daten-detektiv-regeln-titel-b.test.mjs"
-    ]
-  },
-  {
-    "name": "DD-15:83 bekannt ohne Toggle-Titel",
+    "name": "DD-15:51 bekannt ohne Toggle-Titel",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.cartoons]",
-        "zeile": 86
+        "zeile": 51
       }
     ],
     "tests": [
@@ -343,13 +273,13 @@
     ]
   },
   {
-    "name": "DD-15:83 bekannt ohne Cartoons",
+    "name": "DD-15:51 bekannt ohne Cartoons",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.ohneSynchro]",
-        "zeile": 86
+        "zeile": 51
       }
     ],
     "tests": [
@@ -357,13 +287,13 @@
     ]
   },
   {
-    "name": "DD-15:83 bekannt ohne Bestandstitel",
+    "name": "DD-15:51 bekannt ohne Bestandstitel",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.ohneSynchro, ...b.cartoons]",
-        "zeile": 86
+        "zeile": 51
       }
     ],
     "tests": [
@@ -371,13 +301,13 @@
     ]
   },
   {
-    "name": "DD-15:87 franchiseId != null -> truthy (Kennung 0 fällt weg)",
+    "name": "DD-15:55 franchiseId != null -> truthy (Kennung 0 fällt weg)",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "for (const t of b.titles) if (t.franchiseId != null) glieder",
         "ersetze": "for (const t of b.titles) if (t.franchiseId) glieder",
-        "zeile": 90
+        "zeile": 55
       }
     ],
     "tests": [
@@ -385,13 +315,13 @@
     ]
   },
   {
-    "name": "DD-15:87 Zählschritt + 1 -> + 2",
+    "name": "DD-15:55 Zählschritt + 1 -> + 2",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(glieder.get(t.franchiseId) ?? 0) + 1)",
         "ersetze": "(glieder.get(t.franchiseId) ?? 0) + 2)",
-        "zeile": 90
+        "zeile": 55
       }
     ],
     "tests": [
@@ -399,13 +329,13 @@
     ]
   },
   {
-    "name": "DD-15:88 Einzeltitel-Grenze > 1 -> > 0",
+    "name": "DD-15:56 Einzeltitel-Grenze > 1 -> > 0",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 0 && !b.franchises",
-        "zeile": 91
+        "zeile": 56
       }
     ],
     "tests": [
@@ -413,13 +343,13 @@
     ]
   },
   {
-    "name": "DD-15:88 Grenze > 1 -> > 2",
+    "name": "DD-15:56 Grenze > 1 -> > 2",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 2 && !b.franchises",
-        "zeile": 91
+        "zeile": 56
       }
     ],
     "tests": [
@@ -427,13 +357,13 @@
     ]
   },
   {
-    "name": "DD-15:88 Eintrag-Prüfung verneint",
+    "name": "DD-15:56 Eintrag-Prüfung verneint",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "> 1 && !b.franchises[String(t.franchiseId)]",
-        "ersetze": "> 1 && b.franchises[String(t.franchiseId)]",
-        "zeile": 91
+        "suche": "> 1 && !b.franchises[t.franchiseId]",
+        "ersetze": "> 1 && b.franchises[t.franchiseId]",
+        "zeile": 56
       }
     ],
     "tests": [
@@ -441,13 +371,13 @@
     ]
   },
   {
-    "name": "DD-15:88 Eintrag-Prüfung entfernt",
+    "name": "DD-15:56 Eintrag-Prüfung entfernt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": " && !b.franchises[String(t.franchiseId)]) treffer",
+        "suche": " && !b.franchises[t.franchiseId]) treffer",
         "ersetze": ") treffer",
-        "zeile": 91
+        "zeile": 56
       }
     ],
     "tests": [
@@ -455,13 +385,13 @@
     ]
   },
   {
-    "name": "DD-15:88 Schlüssel titel: -> reihe:",
+    "name": "DD-15:56 Schlüssel titel: -> reihe:",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `titel:${t.id}`",
         "ersetze": "schluessel: `reihe:${t.id}`",
-        "zeile": 91
+        "zeile": 56
       }
     ],
     "tests": [
@@ -469,13 +399,13 @@
     ]
   },
   {
-    "name": "DD-15:89 Glied-Prüfung verneint",
+    "name": "DD-15:57 Glied-Prüfung verneint",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "if (!bekannt.has(g.id))",
         "ersetze": "if (bekannt.has(g.id))",
-        "zeile": 92
+        "zeile": 57
       }
     ],
     "tests": [
@@ -483,13 +413,13 @@
     ]
   },
   {
-    "name": "DD-15:89 Schlüssel reihe:fid:id -> reihe:fid",
+    "name": "DD-15:57 Schlüssel reihe:fid:id -> reihe:fid",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `reihe:${fid}:${g.id}`",
         "ersetze": "schluessel: `reihe:${fid}`",
-        "zeile": 92
+        "zeile": 57
       }
     ],
     "tests": [
@@ -497,13 +427,13 @@
     ]
   },
   {
-    "name": "DD-15:90 Nenner Titel -> Titel plus Toggle",
+    "name": "DD-15:58 Nenner Titel -> Titel plus Toggle",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length",
         "ersetze": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length + b.ohneSynchro.length",
-        "zeile": 93
+        "zeile": 58
       }
     ],
     "tests": [

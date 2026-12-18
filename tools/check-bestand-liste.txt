@@ -118,6 +118,7 @@ pipeline/check-tmdb-ablauf-bestand.ts
 pipeline/check-tmdb-hauptserie-bestand.ts
 pipeline/check-toggo-seiten-bestand.ts
 pipeline/check-trailer-bestand.ts
+pipeline/check-premiere-erstausgabe-bestand.ts
 pipeline/check-trailer-label.ts
 pipeline/check-verweise-von-hand-bestand.ts
 pipeline/check-woche-groesse-bestand.ts
@@ -133,3 +134,10 @@ pipeline/check-ankuendigung-eigener-titel-bestand.ts
 pipeline/check-bereich-folgenzahl-bestand.ts
 pipeline/check-nein-nach-start-bestand.ts
 pipeline/check-netflix-fremde-genutzt-bestand.ts
+pipeline/check-release-folgen-bestand.ts
+pipeline/check-news-verweise-bestand.ts
+pipeline/check-jw-ton-ohne-weg-bestand.ts
+pipeline/check-termin-ohne-weg-bestand.ts
+pipeline/check-ankuendigung-frische-bestand.ts
+pipeline/check-disc-ohne-produktseite-bestand.ts
+pipeline/check-doppelte-werke-bestand.ts

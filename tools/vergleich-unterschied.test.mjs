@@ -128,4 +128,34 @@ assert.match(beispielVon(5), /Kennung 5 \(Only English\)$/, 'leerer deutscher Ti
 assert.match(beispielVon(6), /Kennung 6 \(Nur Romaji\)$/)
 assert.match(beispielVon(7), /Kennung 7$/, 'ohne Namen nur die Kennung')
 
+// Mehrere Elemente mit derselben Kennung (`weitere` in worker-termine.json: ein Titel, mehrere Anbieter, N-528):
+// gleiche Liste ist kein Unterschied; Paarung nach Kennung, dann Inhalt, dann Reihe.
+const doppelt = [
+  { id: -61071, name: 'Yakari', anbieter: 'Netflix' },
+  { id: -61071, name: 'Yakari', anbieter: 'Prime' },
+  { id: 7, name: 'Anderer', anbieter: 'Netflix' },
+]
+assert.equal(jsonUnterschiede(doppelt, structuredClone(doppelt)).size, 0, 'gleiche Liste mit doppelter Kennung: kein Unterschied')
+const tauschDoppelt = [doppelt[1], doppelt[0], doppelt[2]]
+assert.deepEqual([...jsonUnterschiede(doppelt, tauschDoppelt).keys()], ['[] (nur Reihenfolge)'], 'Tausch innerhalb derselben Kennung ist nur Reihenfolge')
+assert.deepEqual([...jsonUnterschiede(doppelt, [doppelt[2], doppelt[0], doppelt[1]]).keys()], ['[] (nur Reihenfolge)'], 'andere Kennung vorn: nur Reihenfolge')
+const feldDoppelt = jsonUnterschiede(doppelt, [doppelt[0], { ...doppelt[1], anbieter: 'Disney' }, doppelt[2]])
+assert.deepEqual([...feldDoppelt.keys()], ['[].anbieter'], 'echte Feldänderung bleibt die einzige Zeile')
+assert.equal(feldDoppelt.get('[].anbieter').beispiel, '"Prime" → "Disney", Kennung -61071')
+const wegDoppelt = jsonUnterschiede(doppelt, [doppelt[0], doppelt[2]])
+assert.deepEqual([...wegDoppelt.keys()], ['[] (entfallen)'], 'ein Eintrag der doppelten Kennung fehlt')
+assert.equal(wegDoppelt.get('[] (entfallen)').beispiel, 'Kennung -61071')
+const neuDoppelt = jsonUnterschiede([doppelt[0], doppelt[2]], doppelt)
+assert.deepEqual([...neuDoppelt.keys()], ['[] (hinzugekommen)'], 'ein Eintrag der doppelten Kennung kommt dazu')
+
+// Doppelte Kennung nur auf einer Seite: der gleiche Eintrag findet sein Gegenstück, nur der Überschuss ist weg bzw. neu.
+const nurEiner = jsonUnterschiede([doppelt[0], doppelt[1]], [doppelt[1]])
+assert.deepEqual([...nurEiner.keys()], ['[] (entfallen)'], 'a doppelt, b einfach: der gleiche Eintrag bleibt gepaart')
+const nurEinerNeu = jsonUnterschiede([doppelt[1]], [doppelt[0], doppelt[1]])
+assert.deepEqual([...nurEinerNeu.keys()], ['[] (hinzugekommen)'], 'a einfach, b doppelt: der gleiche Eintrag bleibt gepaart')
+// Alle geändert: der Rest wird je Kennung der Reihe nach gepaart (erster alt gegen ersten neu).
+const reihe = jsonUnterschiede([{ id: 1, x: 1 }, { id: 1, x: 2 }], [{ id: 1, x: 3 }, { id: 1, x: 4 }])
+assert.equal(reihe.get('[].x').n, 2)
+assert.equal(reihe.get('[].x').beispiel, '1 → 3, Kennung 1', 'erster gegen ersten')
+
 console.log('vergleich-unterschied: ok')

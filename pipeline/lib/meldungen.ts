@@ -32,11 +32,12 @@ import { teilHinweis } from './teil-hinweis.ts'
 import type { Verschiebung } from './disc-verschiebungen.ts'
 import type { SammelEintrag } from './sammelartikel.ts'
 import { folgenzahlUeberWerk } from './pruefung.ts'
+import { folgenIstReihenSumme, ohneReihenSumme } from './reihen-summe.ts'
 import { komplettstartZahl } from './komplettstart-zahl.ts'
 import { spracheDerMeldung, type Sprachbefund } from './sprachbefund.ts'
 import { frischAngekuendigt } from '../bau/ohne-beleg.ts'
 import { istSammelMeldung, ohneSammelName, sammelName, sammelTitel } from './sammel-titel.ts'
-import { praefixTitel } from './meldung-praefix.ts'
+import { istPreisaktion, praefixTitel } from './meldung-praefix.ts'
 import { namensgleichLoesen, REIHEN_HINWEIS, type NamensBefund } from './titel-namensgleich.ts'
 import { artikelNamen, nameTrifft } from './titel-name-trifft.ts'
 import { bereichBelegtVermerkt, bereichPasst, mitFolgenbereich, type Folgenbereich } from './folgenbereich-meldung.ts'
@@ -532,9 +533,8 @@ export function releasesAus(
     if (!tag) continue
 
     /**
-     * Für einen **Termin** reicht ein Präfix-Treffer nicht. „Re:ZERO" in einer
-     * Überschrift sagt nicht, welche der vier Staffeln gemeint ist; als Meldung
-     * ist das in Ordnung, als Kalendereintrag wäre es eine Falschangabe.
+     * Für einen **Termin** reicht ein Präfix-Treffer nicht. „Re:ZERO" in einer Überschrift sagt nicht, welche der vier
+     * Staffeln gemeint ist; als Meldung in Ordnung, als Kalendereintrag eine Falschangabe.
      */
     const gemeint = basisDerMeldung(v, titel, cartoons, tag, synonyme)
     if (!gemeint || 'mehrdeutig' in gemeint) {
@@ -542,6 +542,7 @@ export function releasesAus(
       continue
     }
     const basis = gemeint.titel
+    if (istPreisaktion(v.articleTitle)) continue
 
     const teilText = istSammelMeldung(v) ? ohneSammelName(v.articleTitle) : v.articleTitle
     const treffer = reihenTeil(basis, kandidaten, teilText) ?? vermerkeTeilHinweis(teilText, verworfen)
@@ -565,7 +566,9 @@ export function releasesAus(
     }
     if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)
 
-    const release = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
+    const roh = mitFolgenbereich(releaseAusMeldung(v, treffer, platform, tag, sprache, vorhanden, heute), v)
+    /* Reihen-Zuordnung (kein Teil genannt): ist die Zahl die Summe mehrerer Titel der Reihe, gehört sie keinem einen (N-524). */
+    const release = gemeint.reihe && v.folgen && roh.schedule.episodeCount === v.folgen && folgenIstReihenSumme(v.folgen, treffer, kandidaten) ? ohneReihenSumme(roh, v.folgen) : roh
     const unsicher = gemeint.praefix ? `Titel über den Kurznamen »${sammelName(v.articleTitle)}« zugeordnet.` : gemeint.reihe ? REIHEN_HINWEIS : undefined
     out.push(unsicher ? { ...release, herkunft: `${release.herkunft} ${unsicher}` } : release)
   }

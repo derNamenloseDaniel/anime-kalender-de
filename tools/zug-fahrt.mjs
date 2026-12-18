@@ -293,9 +293,9 @@ function fahrtGruen(ctx, lauf) {
 }
 
 /** Kette nach der Wiederholung grün (reagiereAufRot): der rote Job des Versuchs davor war ein Ausreißer. Log unlesbar → `?`. */
-function ausreisserZeile({ gh, git }, lauf) {
+function ausreisserZeile({ gh }, lauf) {
   const text = versuche(() => gh(['run', 'view', String(lauf.databaseId), '--attempt', String(lauf.attempt - 1), '--log-failed']))
-  const rot = text ? rotePruefungen(logJobs(text), findeTestdatei(git)) : []
+  const rot = text ? rotePruefungen(logJobs(text)) : []
   return `Ausreißer: ${rot.join(', ') || '?'} (Versuch ${lauf.attempt - 1} rot, Versuch ${lauf.attempt} grün, kein Halt)`
 }
 
@@ -306,13 +306,6 @@ export function starteProbe({ gh, git, melde, trocken }, { nr = 1, rot = [] } = 
   const kopf = git(['commit-tree', 'origin/main^{tree}', '-p', 'origin/main', '-m', probeNachricht(nr, rot)]).trim()
   pushMitPr({ gh, git }, PROBE_ZWEIG, kopf, 'chore(zug): Probe main allein', offenerPr(gh, PROBE_ZWEIG))
   return 0
-}
-
-/** Testdateien auf dem Fahrt-Kopf, die `text` wörtlich enthalten (für rotePruefungen); git grep ohne Treffer endet mit Exit 1 → []. */
-export const findeTestdatei = (git) => (text) => {
-  if (!text) return []
-  const aus = versuche(() => git(['grep', '-l', '-F', '-e', text, `origin/${FAHRT_ZWEIG}`, '--', '*.test.ts', '*.test.tsx', '*.test.mjs', '*.test.js']))
-  return (aus ?? '').split('\n').filter(Boolean).map((z) => z.slice(z.indexOf(':') + 1))
 }
 
 /** Roten Job der Fahrt-Kette einmal neu starten (rotReaktion 'wiederholen'); Rückgabe: null bei Erfolg, sonst der Grund. */
@@ -374,10 +367,9 @@ function probeFertig(ctx, probe) {
   versuche(() => git(['fetch', '--quiet', 'origin', PROBE_ZWEIG]))
   const nachricht = versuche(() => git(['log', '-1', '--format=%s', probe.headSha]))
   const nr = probeNummer(nachricht)
-  const finde = findeTestdatei(git)
-  const probeRot = mainAllein === 'rot' ? rotePruefungen(logJobs(gh(['run', 'view', String(probe.databaseId), '--log-failed'])), finde) : []
+  const probeRot = mainAllein === 'rot' ? rotePruefungen(logJobs(gh(['run', 'view', String(probe.databaseId), '--log-failed']))) : []
   const ersteRot = ersteProbeRot(nachricht)
-  const rot = [`Fahrt: ${rotePruefungen(jobs, finde).join(', ') || '?'}`, ...(ersteRot ? [`erste Probe: ${ersteRot}`] : []), ...(probeRot.length ? [`Probe ${nr ?? '?'}: ${probeRot.join(', ')}`] : [])]
+  const rot = [`Fahrt: ${rotePruefungen(jobs).join(', ') || '?'}`, ...(ersteRot ? [`erste Probe: ${ersteRot}`] : []), ...(probeRot.length ? [`Probe ${nr ?? '?'}: ${probeRot.join(', ')}`] : [])]
   const schritt = fahrtSchritt({ kette: 'rot', mainAllein, probe: nr })
   if (schritt.art === 'probe-wiederholen' || schritt.art === 'ausreisser') {
     const log = fahrtLog({ kopf: fahrtLauf.headSha, kette: 'rot', schritt, grenzeBasis, rot: schritt.art === 'ausreisser' ? [`erste Probe: ${ersteRot || '?'}`] : rot })

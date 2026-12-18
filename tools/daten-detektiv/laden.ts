@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse as yaml } from 'yaml'
-import type { DataMeta, Franchises, Release, ReleaseEvent, Title } from '../../shared/types.ts'
+import type { DataMeta, Franchises, NewsEintrag, Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ladeGewerteteBefunde } from '../../pipeline/lib/netflix-404-gate.ts'
 import type { BelegSonder } from '../../pipeline/lib/bereich-folgenzahl.ts'
@@ -35,7 +35,8 @@ export interface Bestand {
   releases: Release[]
   events: ReleaseEvent[]
   franchises: Franchises
-  news: Array<{ titel: string; titleId?: number; meldungen: Array<{ art: string; datum?: string; release?: string; ersetzt?: unknown; zurueckgezogen?: unknown }> }>
+  /** Echter Typ aus `shared/news-typen.ts`: ein falscher Feldname (`titleId` statt `titelId`) ist ein tsc-Fehler (N-476). */
+  news: NewsEintrag[]
   meta: DataMeta
   synopsen: Set<number>
   // Zweitquellen

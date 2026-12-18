@@ -20,6 +20,9 @@ for (const h of [HALT, { commit: { sha: 'b1c2d3e4f5a6', commit: { committer: { d
   assert.ok(!/E<n> ja|Freigabe nur mit/.test(t), `keine Wartepflicht auf Daniel: ${t}`)
   assert.match(t, /selbst lösen, ohne Frage an Daniel \(E152, Daniel 17\.12\.\)/, t)
   assert.match(t, /zug-fahrt\.yml -f modus=start/, 'nennt den Neustart')
+  // Selbstheilung (18.12.2026): grüne Probe löst den Halt, von Hand nur bei roter Probe trotz Fix
+  assert.match(t, /der Halt löst sich bei grüner Probe selbst/, t)
+  assert.match(t, /von Hand löschen nur, wenn die Probe trotz Fix rot bleibt/, t)
 }
 assert.equal(text({ halt: false }), '', 'fährt der Zug, bleibt es still')
 assert.equal(text(null), '', 'ohne Stand still')

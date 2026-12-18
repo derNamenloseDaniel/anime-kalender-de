@@ -824,6 +824,7 @@ const dateienAuf = (w, ref) => w.gitOrigin(['ls-tree', '-r', '--name-only', ref]
   pruefe('… Halt-Commit auf dem Fahrt-Kopf (Baum gleich), zug unverändert, kein Kommentar an einen Unter-PR', refOrigin(r.w, 'refs/heads/zug-halt^') === refOrigin(r.w, 'refs/heads/zug-fahrt') && refOrigin(r.w, 'refs/heads/zug') === zugVorher && !r.schreib.some((s) => /^pr comment 10[12] /.test(s)), r.schreib)
   pruefe('… Fahrt-Log trägt die ALARM-Zeile', r.kommentar.includes(`ALARM Sammelzug angehalten (Zweig zug-halt): rote Fahrt ${r.kopf.slice(0, 9)}, Schuldsuche ohne eindeutigen PR (main)`), r.kommentar)
   pruefe('… Probe-PR wird trotzdem geschlossen', r.schreib.includes('pr close 8'), r.schreib)
+  pruefe('… Halt trägt die zug-Spitze der roten Fahrt (erster Elternteil des Fahrt-Kopfs)', liesHalt(r.w.git).spitze === zugVorher && refOrigin(r.w, 'refs/heads/zug-fahrt^1') === zugVorher, liesHalt(r.w.git))
 }
 {
   const r = probeWelt(UMFANG, 'success', undefined, weltMitFahrt(), SCHARF)
@@ -980,8 +981,19 @@ function probeStart(h, extra = {}) {
 }
 {
   const h = weltMitHalt({ fix: false })
-  const s = probeStart(h)
+  const aufgerufen = []
+  const s = probeStart(h, { git: gitMitProtokoll(h.w, aufgerufen) })
   pruefe('Halt, zug unverändert → keine Probe, keine Runner (kein Push, kein PR, kein Kommentar, Halt unverändert)', s.exit === 0 && s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && /^Zug steht \(Zweig zug-halt auf origin, Grund: rote Fahrt [0-9a-f]{9}, .*\): zug [0-9a-f]{9} unverändert seit dem Halt, keine Probe$/.test(s.c.zeilen.at(-1)), s.c.zeilen)
+  pruefe('… kein Schnappschuss gebaut (kein merge, kein push)', !aufgerufen.some((a) => ['merge', 'push'].includes(a[0])), aufgerufen.map((a) => a[0]))
+}
+{
+  const fahrt = weltMitFahrt()
+  const zugDerFahrt = refOrigin(fahrt.w, 'refs/heads/zug')
+  fahrt.w.git(['checkout', '-q', 'zug'])
+  fahrt.w.schreibe('web/src/y.ts', 'y\n', 'fix(c): kam während der roten Fahrt (#104)')
+  fahrt.w.git(['push', '-q', 'origin', 'zug'])
+  const r = probeWelt(UMFANG, 'failure', undefined, fahrt, SCHARF)
+  pruefe('zug wuchs während der roten Fahrt → Halt trägt die Spitze der Fahrt, nicht die neue (die nächste Fahrt probt den Fix)', r.exit === 1 && liesHalt(r.w.git)?.spitze === zugDerFahrt && refOrigin(r.w, 'refs/heads/zug') !== zugDerFahrt, liesHalt(r.w.git))
 }
 {
   const h = weltMitHalt()
@@ -1034,6 +1046,22 @@ function probeStart(h, extra = {}) {
   const c = ctx(h.w, gh, { schieben: true })
   const exit = urteil(c, 'zug-fahrt', '9')
   pruefe('Halt steht, grüner Lauf ist nicht die Probefahrt → kein Urteil, nichts geschoben, Halt bleibt', exit === 0 && refOrigin(h.w, 'refs/heads/main') === mainVorher && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && schreib.length === 0 && /nicht die Probefahrt des Halts/.test(c.zeilen.at(-1)), c.zeilen)
+}
+{
+  const h = weltMitHalt({ fix: false })
+  // Rennen: ls-remote meldet eine neue Spitze, der Fetch danach liefert die alte → die zweite Prüfung im Schnappschuss verhindert die Probe
+  const git = (a) => (a[0] === 'ls-remote' && a.at(-1) === 'zug' ? `${'f'.repeat(40)}\trefs/heads/zug\n` : h.w.git(a))
+  const s = probeStart(h, { git })
+  pruefe('Spitze beim Bau des Schnappschusses doch unverändert → keine Probe, Halt unverändert', s.kopf === h.kopf && s.schreib.length === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === h.halt && /unverändert seit dem Halt, keine Probe$/.test(s.c.zeilen.at(-1)), s.c.zeilen)
+}
+{
+  const h = weltMitHalt()
+  const s = probeStart(h)
+  const haltMitProbe = refOrigin(h.w, 'refs/heads/zug-halt')
+  const mainVorher = refOrigin(h.w, 'refs/heads/main')
+  const { gh, schreib } = ghGruen(s.kopf)
+  const c = ctx(h.w, gh, { schieben: true, trocken: true })
+  pruefe('urteil von Hand trocken, Probe grün → Halt bleibt, main unverändert, nichts geschrieben', urteil(c, 'zug-fahrt', '9') === 0 && refOrigin(h.w, 'refs/heads/zug-halt') === haltMitProbe && refOrigin(h.w, 'refs/heads/main') === mainVorher && schreib.length === 0 && /trocken: Probefahrt [0-9a-f]{9} grün/.test(c.zeilen.at(-1)), c.zeilen)
 }
 {
   const w = weltMitZug()

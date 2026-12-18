@@ -4,7 +4,7 @@
  */
 import type { Title } from '../shared/types.ts'
 import { leereVerluste, releasesAus, type Vorschlag } from './lib/meldungen.ts'
-import { praefixTitel } from './lib/meldung-praefix.ts'
+import { istPreisaktion, praefixTitel } from './lib/meldung-praefix.ts'
 import { einzelOhneRelease } from './lib/sammel-unzugeordnet.ts'
 import { mehrdeutigZeile, verlustZeile } from './lib/meldungen-ohne-release-zeilen.ts'
 
@@ -78,6 +78,11 @@ const saoSonder = lauf(meldung('AniMoon-Angebot: »Sword Art Online« zum Sonder
 pruefe('Preisangebot („zum Sonderpreis“) mit vollem Titelnamen → kein Release', saoSonder.neu.length === 0, saoSonder.neu)
 const saoBox = lauf(meldung('»Sword Art Online« erscheint als Blu-ray-Komplettbox', '2027-03-25'), SAO)
 pruefe('Gegenfall: dieselbe Reihe mit echter Ankündigung bleibt ein Release am 25.03.2027', saoBox.neu.length === 1 && saoBox.neu[0]!.schedule.firstEpisodeDate === '2027-03-25', saoBox.neu)
+
+pruefe('istPreisaktion: Aktionswörter der Überschrift (Rabattaktion, Sonderpreis, Türchen, Sale) werden erkannt',
+  ['Nur heute: Große »Sword Art Online«-Rabattaktion im AKIBA PASS SHOP', 'AniMoon-Angebot: »Toradora!« zum Sonderpreis', 'Türchen 13: »Sword Art Online«', 'Winter-Sale bei Anime Planet'].every(istPreisaktion))
+pruefe('istPreisaktion: Ankündigungen bleiben Ankündigungen (Komplettbox, Neuzugänge, Angebot ohne Aktionswort)',
+  !['»Sword Art Online« erscheint als Blu-ray-Komplettbox', 'Netflix: Alle Anime-Neuzugänge im Dezember 2026', 'Neu im Angebot von Netflix: »Sword Art Online«'].some(istPreisaktion))
 
 for (const satz of ['mit Rabatt', 'mit Rabattaktion', 'in der Aktion', 'im Sale', 'im Angebot', 'zum Sonderpreis', 'in der Sparaktion', 'zum Black Friday', 'in den Black-Weeks', 'reduziert', 'zum Deal-Preis', 'günstiger', 'Vorbestellphase endet am 31.10.', 'bis zum 31.10.']) {
   const l = lauf(meldung(`Zweite »Demon Slave«-Staffel ${satz}`, '2026-10-31'))

@@ -112,11 +112,11 @@ const nachladen = async (r: AppRoute) => {
 
 console.log('\nReihenfolge der Anforderungen (echtes useNachladeTitel):')
 const ohnePanel = await nachladen(route(undefined))
-pruefe('Datenbank ohne Panel: titles.json, synonyme.json, cartoons.json sofort', [...gefragt].sort().join() === 'cartoons,synonyme,titles', gefragt)
+pruefe('Datenbank ohne Panel: titles.json, synonyme.json, cartoons.json sofort, dazu die Kachel-Datei des Starts (PR 7166)', [...new Set(gefragt)].sort().join() === 'cartoons,datenbank-kacheln,synonyme,titles', gefragt)
 await act(async () => ohnePanel.unmount())
 gefragt.length = 0
 const fremd = await nachladen(route(22))
-pruefe('Panel mit Titel außerhalb des Kerns: sofort (das Panel braucht die Dateien selbst)', [...gefragt].sort().join() === 'cartoons,synonyme,titles', gefragt)
+pruefe('Panel mit Titel außerhalb des Kerns: sofort, dazu die Kachel-Datei (das Panel braucht die Dateien selbst)', [...new Set(gefragt)].sort().join() === 'cartoons,datenbank-kacheln,synonyme,titles', gefragt)
 await act(async () => fremd.unmount())
 gefragt.length = 0
 antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }] }

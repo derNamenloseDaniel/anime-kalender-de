@@ -9,6 +9,7 @@ import type { Bestand } from './laden.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { DATUM_VOM_ANBIETER, anbieterDatumSchluessel } from '../../pipeline/lib/invarianten.ts'
+import { ankuendigungOhneFrischeQuelle as ankuendigungOhneFrischeQuelleMessung } from '../../pipeline/lib/ankuendigung-frische.ts'
 
 const TAGE_OHNE_LEBENSZEICHEN = 60
 
@@ -122,17 +123,8 @@ export function deutschVorJapan(b: Bestand): Regel {
 
 /** DD-20: Angekündigter Termin, dessen einzige Quelle älter als 90 Tage ist, ohne „aktuell"-Stand. */
 export function ankuendigungOhneFrischeQuelle(b: Bestand): Regel {
-  const treffer: Treffer[] = []
-  const grenze = addDays(b.heute, -90)
-  let geprueft = 0
-  for (const r of b.releases) {
-    if (r.schedule.firstEpisodeDate <= b.heute || r.widerlegt) continue
-    geprueft++
-    const juengste = (r.quellen ?? []).map((q) => q.aktualisiertAm ?? q.veroeffentlichtAm ?? q.gesehenAm).sort().at(-1)
-    if (juengste && juengste >= grenze) continue
-    if ((r.quellen ?? []).some((q) => q.stand === 'aktuell' && q.gesehenAm >= grenze)) continue
-    treffer.push({ schluessel: r.slug, text: `${r.name} (${r.platform}): Termin ${r.schedule.firstEpisodeDate}, jüngste Quelle ${juengste ?? 'ohne Datum'} (${r.sources.length} Quelle(n))`, ort: `/r/${r.slug}/` })
-  }
+  const { geprueft, treffer: funde } = ankuendigungOhneFrischeQuelleMessung(b.releases, b.heute)
+  const treffer: Treffer[] = funde.map((f) => ({ schluessel: f.slug, text: `${f.name} (${f.platform}): Termin ${f.termin}, jüngste Quelle ${f.juengste ?? 'ohne Datum'} (${f.quellen} Quelle(n))`, ort: `/r/${f.slug}/` }))
   return regel('DD-20', 'Künftiger Termin ohne Quelle der letzten 90 Tage', 'Eine verschobene Ankündigung bleibt als Termin stehen', geprueft, treffer)
 }
 

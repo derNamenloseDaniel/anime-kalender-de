@@ -32,3 +32,15 @@ export function jwTonOhneWeg(titles: readonly Title[], releases: readonly Pick<R
   }
   return { geprueft: kandidaten.length, treffer }
 }
+
+export interface JwTonUrteil {
+  /** Funde, die der Detektiv (`bekannt`, Schlüssel = Kennung) nicht führt: rot. */
+  neu: JwTonOhneWeg[]
+  /** Funde, die der Detektiv schon führt. */
+  vomDetektiv: number
+}
+
+/** Urteil zu `jwTonOhneWeg`: bekannt ist nur, was die Wochenwache des Detektivs unter DD-08 führt; jeder weitere Fund ist neu. */
+export function jwTonNeuGegenBekannt(treffer: readonly JwTonOhneWeg[], bekannt: ReadonlySet<string>): JwTonUrteil {
+  return { neu: treffer.filter((t) => !bekannt.has(String(t.id))), vomDetektiv: treffer.filter((t) => bekannt.has(String(t.id))).length }
+}

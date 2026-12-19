@@ -1,6 +1,8 @@
-import type { Title } from '../../shared/types.ts'
+import type { Release, Title } from '../../shared/types.ts'
 import type { TmdbFolgenRoh } from './tmdb-folgen-liste.ts'
 import { staffelReihe, type WikiListen } from './tv-termine.ts'
+import type { TvSendung } from '../fetch-tv-programm.ts'
+import { davorOhneBeleg } from './folgen-vor-start.ts'
 
 /** Folgen je TMDB-Staffel (Staffel 0 = Specials zählt nicht), nach Staffelnummer. */
 function tmdbStaffelGroessen(roh: TmdbFolgenRoh[string] | undefined): number[] {
@@ -41,4 +43,15 @@ export function staffelListenAusAnhang(listen: WikiListen, titles: Map<number, T
     }
   }
   return aus
+}
+
+/**
+ * Die Kennungen, an die umgehängte Sendungen keinen belegten Termin ergäben (Super Wings Staffel 3, 19.12.2026): Beginnen die Sendungen der Kennung hinter Folge 1 und fehlt für die Folgen
+ * davor jeder Beleg (`davorOhneBeleg`: Handbeleg `dubRanges` oder abgeschlossene deutsche Ausstrahlung), meldete `check-folgen-vor-start-bestand` den Titel. Die Sendungen bleiben dann bei
+ * ihrer Kennung, ohne Nummer; `sendungNeuZuordnen(…, gesperrt)` hängt sie nicht um. Geprüft werden nur Kennungen, die durch das Umhängen Sendungen bekommen haben.
+ */
+export function staffelZieleOhneBeleg(vorher: TvSendung[], zugeordnet: TvSendung[], titles: Map<number, Title>, releases: Release[], heute: string): Set<number> {
+  const ziele = new Set(zugeordnet.filter((s, i) => s.titleId !== vorher[i]?.titleId).map((s) => s.titleId))
+  const kandidaten = [...ziele].flatMap((id) => titles.get(id) ?? [])
+  return new Set(davorOhneBeleg(kandidaten, releases, heute).map((f) => f.titleId))
 }

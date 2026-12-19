@@ -5,9 +5,9 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-tmdb-folgen-liste.ts`
  */
 import { folgenListen } from './bau/08-news-tv.ts'
-import { releasesAusTvProgramm, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
+import { releasesAusTvProgramm, sendungNeuZuordnen, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
 import { tmdbFolgenListen, wikiMitTmdbAnhang } from './lib/tmdb-folgen-liste.ts'
-import { staffelListenAusAnhang } from './lib/staffel-listen.ts'
+import { staffelListenAusAnhang, staffelZieleOhneBeleg } from './lib/staffel-listen.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -156,5 +156,22 @@ pruefe('Termin: Sendungen ordnen sich der Staffel ihres Folgentitels zu, Nummern
 pruefe('Termin: Staffel 2 nennt die Wikipedia, Staffel 3 TMDB als Quelle der Nummern', !!jeTitel(6)?.herkunft?.includes('Wikipedia') && !!jeTitel(7)?.herkunft?.includes('TMDB') && !!jeTitel(7)?.sources?.some((q) => q.includes('themoviedb')), [jeTitel(6)?.herkunft, jeTitel(7)?.herkunft])
 const ohneKennung = releasesAusTvProgramm([stSendung('Zirkus im Schnee', '20'), stSendung('Der rote Ballon', '21')], reiheTitel, [], bauSt)
 pruefe('Termin: Folgentitel hinter der letzten Kennung (Nr. 8) bekommt keine Staffel und keine Nummer; Staffel 1 behält Nr. 2', ohneKennung.length === 1 && ohneKennung[0]?.titleId === 5 && !Object.keys(ohneKennung[0].schedule.observed ?? {}).includes('8'), ohneKennung.map((r) => [r.titleId, r.schedule?.observed]))
+
+// Folgen vor der ersten Sendung (Super Wings Staffel 3: Sendungen ab Nr. 12, für 1 bis 11 kein Beleg): ohne Beleg bleibt die Sendung bei Staffel 1, mit Beleg wird umgehängt.
+const heute = '2026-12-19'
+const sperrenFuer = (sendungen: ReturnType<typeof stSendung>[], titelMap: Map<number, Title>) => {
+  const zug = sendungNeuZuordnen(sendungen, titelMap, bauSt)
+  return staffelZieleOhneBeleg(sendungen, zug, titelMap, releasesAusTvProgramm(zug, titelMap, [], bauSt), heute)
+}
+const spaet = [stSendung('Die stille Bucht', '20')]
+const gesperrt = sperrenFuer(spaet, reiheTitel)
+pruefe('Sperre: Staffel 2 (6) beginnt bei Folge 2, Folge 1 ohne Beleg: gesperrt', [...gesperrt].join() === '6', [...gesperrt])
+const gehalten = releasesAusTvProgramm(spaet, reiheTitel, [], bauSt, false, gesperrt)
+pruefe('Termin: gesperrte Staffel bekommt keinen Termin, die Sendung bleibt bei Staffel 1 ohne Nummer 2', gehalten.length === 1 && gehalten[0]?.titleId === 5 && !gehalten[0].schedule.firstEpisodeNumber && !Object.keys(gehalten[0].schedule.observed ?? {}).includes('2'), gehalten.map((r) => [r.titleId, r.schedule]))
+pruefe('Sperre: ohne Sperre hängt dieselbe Sendung an Staffel 2 (Nr. 2) um', releasesAusTvProgramm(spaet, reiheTitel, [], bauSt).map((r) => `${r.titleId}:${r.schedule.firstEpisodeNumber}`).join() === '6:2')
+const belegt = new Map(reiheTitel).set(6, { ...reiheTitel.get(6)!, deErstausgabe: { von: '2020-01-01', bis: '2020-03-01', synchro: true } })
+pruefe('Sperre: abgeschlossene deutsche Ausstrahlung belegt Folge 1: nicht gesperrt', sperrenFuer(spaet, belegt).size === 0)
+pruefe('Sperre: Staffel 3 (7) beginnt bei Folge 1: nicht gesperrt', sperrenFuer([stSendung('Gartenfest der Eulen', '20')], reiheTitel).size === 0)
+pruefe('Sperre: Sendung ohne Umhängen (Staffel 1, Nr. 2) sperrt nichts', sperrenFuer([stSendung('Der rote Ballon', '20')], reiheTitel).size === 0)
 
 if (verletzt) process.exit(1)

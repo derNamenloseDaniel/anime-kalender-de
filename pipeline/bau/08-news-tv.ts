@@ -23,7 +23,7 @@ import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
 import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '../lib/anisearch-folgen-liste.ts'
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
 import { type TmdbFolgenRoh, tmdbFolgenListen, wikiMitTmdbAnhang } from '../lib/tmdb-folgen-liste.ts'
-import { staffelListenAusAnhang } from '../lib/staffel-listen.ts'
+import { staffelListenAusAnhang, staffelZieleOhneBeleg } from '../lib/staffel-listen.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { loeseAdnTitelIds } from './adn-show-titel.ts'
 import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
@@ -95,9 +95,13 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
     dieselben Sendungen hängen danach an den Terminen. Mit den Rohdaten bekam „One Piece Log:
     Fish-Man Island Saga" am 23.09.2026 zwar ein Release, aber keine einzige Sendung.
   */
-  const tvZugeordnet = sendungNeuZuordnen(tvProgramm, titles, tvFolgenListen)
+  const zugeordnet0 = sendungNeuZuordnen(tvProgramm, titles, tvFolgenListen)
+  /* Umhängen nur dorthin, wo die Folgen vor der ersten Sendung belegt sind (sonst bliebe `check-folgen-vor-start-bestand` rot): erst probeweise bauen, dann die Ziele ohne Beleg sperren. */
+  const gesperrt = staffelZieleOhneBeleg(tvProgramm, zugeordnet0, titles, [...releases, ...releasesAusTvProgramm(zugeordnet0, titles, releases, tvFolgenListen)], todayIso())
+  if (gesperrt.size) log(`TV-Sendungen bleiben bei ihrer Kennung, weil die Folgen vor der ersten Sendung der Zielstaffel unbelegt sind: ${[...gesperrt].join(', ')}`)
+  const tvZugeordnet = gesperrt.size ? sendungNeuZuordnen(tvProgramm, titles, tvFolgenListen, gesperrt) : zugeordnet0
   einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)
-  const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen)
+  const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen, false, gesperrt)
   releases.push(...ausTv)
   const handBelegt = belegeHandTermine(releases, tvZugeordnet, titles, tvFolgenListen)
   if (handBelegt) log(`${handBelegt} Hand-TV-Termine mit den Tagen ihrer gesichteten Folgen belegt`)

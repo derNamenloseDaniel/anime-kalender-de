@@ -13,7 +13,7 @@
 const vm = require('node:vm')
 const { lies } = require('./test-kulisse-amazon.cjs')
 const { element, sandkasten, durchlaufen, laufen } = require('./test-kulisse-amazon.cjs')
-const { amazonQuellen } = require('./test-lader.cjs')
+const { amazonQuellen, amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -29,7 +29,7 @@ const FEST = 32503680000000
 const STUNDE = 3600 * 1000
 const SCHLUESSEL = 'akPrimeSeitenGemeldet'
 
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 const seiten = { Set, Object, Boolean, String, Promise }
 seiten.globalThis = seiten
 vm.runInNewContext(lies('prime-stand.js'), seiten)

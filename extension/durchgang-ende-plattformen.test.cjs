@@ -5,6 +5,7 @@
  */
 const vm = require('node:vm')
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const lies = (n) => readFileSync(`${__dirname}/${n}`, 'utf8')
 const faelle = []
@@ -73,7 +74,7 @@ console.log('Prime')
     geworfen = e
   }
   pruefe('… auch ohne geladenen Endkasten (Kulisse ohne durchgang-ende.js)', geworfen === null, String(geworfen))
-  const amazon = lies('amazon.js')
+  const amazon = amazonQuelltext()
   pruefe('amazon.js: der Bericht kommt als letzte Zeile des Kasten-Takts, nach meldeZeileTakt', /meldeZeileTakt\(kasten\)\n {6}listenZeilen\(\)\.durchgangEndeZeigen\(kasten\)\n {4}\} catch/.test(amazon))
   pruefe('amazon.js zeichnet ihn im Kasten-Takt, nicht mehr in der Prüfliste', /\n {6}listenZeilen\(\)\.durchgangEndeZeigen\(kasten\)\n/.test(amazon) && !/durchgangEndeZeile/.test(amazon))
   pruefe('kein eigener Prime-Text mehr (akPrimeEndeText)', !/akPrimeEndeText/.test(amazon + lies('prime-titelseite.js') + lies('prime-listen-zeilen.js')))

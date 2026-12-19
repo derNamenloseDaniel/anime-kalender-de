@@ -113,7 +113,7 @@ Die Phase wandelt je Staffel [von, bis] (durchlaufend) in die Staffelzählung um
 
 - **Termin `pokemon-horizonte-s4-rtlplus`** (`firstEpisodeNumber` 137, `episodeCount` 1): in der Phase auf `firstEpisodeNumber` 1 umgerechnet (Staffel 4, `von` 137), `staffelFolge` ist dann überflüssig. Heute: `pipeline/bau/staffel-folge-termine.ts:8–18` (`schreibeStaffelFolgen`, TV ausgenommen) mit `shared/staffel-folge.ts`.
 - **Stellen, die heute durchlaufend zählen** und danach je Titel zählen müssen:
-  - `pipeline/bau/folgen-dateien.ts` (Folgenliste `f`/`de`/`s`, `zaehleFolgen`, `offeneStaffeln`, `mitStapelFolgen`; Abschnitt „Pokémon Horizonte“ in `datensatz.md:1343 ff.`);
+  - `pipeline/bau/folgen-dateien.ts` (Folgenliste `f`/`de`/`s`, `zaehleFolgen`, `offeneStaffeln`, `mitStapelFolgen`; Abschnitt „Pokémon Horizonte“ in `datensatz.md ff.`);
   - `pipeline/lib/pokemon-staffeln.ts` (`ladeStaffelGrenzen`, `staffelListen`, `staffelEnden`, `letzteFolgen`);
   - `shared/logic.ts` (`stapelFolgen`, `deFolgenZahlText`, `offeneStaffelText`) und `shared/kostenlos.ts`;
   - `web/src/components/detail/folgen-staffeln.ts` (Reiter; bleibt für Pokémon 527 und die sieben anderen Mehrstaffel-Titel, entfällt für Horizonte, weil `s` dort leer ist);

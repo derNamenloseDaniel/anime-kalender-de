@@ -1,0 +1,8 @@
+## Service Worker lädt nichts vor und meldet sich nach `load` im Leerlauf an (19.12.2026, PR 7428)
+
+Der Service Worker legt beim Einrichten keine Datendateien mehr ab (`DATA_FILES` entfällt, auch `icon-512`) und meldet sich nach `load` im Leerlauf an (`planeAnmeldung` in `web/src/lib/sw-anmeldung.ts`, Frist 2 s). Das passt zu „erst auf Absicht“ in `ZIELE.md` (Budgets): der frühere Precache holte `meta`, `events`, `releases` und `titles-core` (≈ 480 KB gzip) unter der Adresse ohne Kennung in den ersten Sekunden ein zweites Mal; die App fragt sie mit `?v=…` ab, `dataFirst` legt genau diese Antworten ab.
+
+- **Wirkung:** Übertragung in den ersten 20 s von 1,26 auf 0,77 MB (Playwright, Handy-Fenster, gegen den Bau; Zahlen im Nachtrag des PR).
+- **Nicht im Startbudget gezählt:** das Nachladen der vollen Dateien (≈ 337 KB, `planeNachladen`) und das Einrichten des Service Workers.
+- **Erste Fassung des PR war falsch (Lauf 50540182990):** Nachladen frühestens nach 10 s und Anmeldung frühestens nach 6 s ließen die Ansichten in den ersten Sekunden ohne die vollen Dateien (Monat sprang: CLS 0,12 beim Wechsel, Saison ohne Anbieter-Chips, Vorschau der Zeilen ohne Cover) und ließen Lighthouse auf der Kalender-Seite 916 KB statt 546 KB zählen: der Worker war im Messfenster noch nicht aktiv, die Abrufe der Seite zählten voll. Eine feste Wartezeit vor dem Nachladen oder dem Einrichten ist deshalb kein Weg.
+- **Lighthouse ist blind für Abrufe über den Worker:** was ein aktiver Worker beantwortet, zählt dort als 0 B (Zugriff `transferSize`). Das Budget am Kalender (800 KB) misst also nur, was die Seite selbst am Worker vorbei lädt; die echte Übertragung steht im Nachtrag.

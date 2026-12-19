@@ -11165,5 +11165,33 @@
       "sagt": "2026-12-18",
       "stand": "aktuell"
     }
+  ],
+  "auto-10016008-tv-super-rtl": [
+    {
+      "url": "https://plus.rtl.de/tv-programm",
+      "name": "plus.rtl.de",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.themoviedb.org/tv/71026",
+      "name": "themoviedb.org",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-10016008-tv-toggo-plus": [
+    {
+      "url": "https://plus.rtl.de/tv-programm",
+      "name": "plus.rtl.de",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.themoviedb.org/tv/71026",
+      "name": "themoviedb.org",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    }
   ]
 }

@@ -1,0 +1,15 @@
+<!-- Fortsetzung von „Welche TMDB-Folgentitel den Abgleich bestehen — und welche nicht (09.12.2026, Prüferrunde 2 zu PR 6380)“ (Teil 2 von 3), Teil 1: welche-tmdb-folgentitel-den-abgleich-bestehen-und-welche.md -->
+### Abgleich je Ziel: vier von sechs bestehen
+
+| Ziel | TMDB | Lücke | zweite Quelle | Abgleich | Ergebnis |
+|---|---|---|---|---|---|
+| 551 Baki (2) | 56425, S2 (24 F, 2001) | Nr 24 | aniSearch 1652 | 23 von 23 deutschen Titeln gleich; die gleich lange S1 desselben Jahres trägt andere | geschlossen (Nr 24 „Staatsfeind Nummer 1") |
+| 10330 Bakugan: Mechtanium Surge | 34109, S4 (46 F, 2011) | 45, 46 | aniSearch 7042 | 42 von 42 deutsch gleich; Nr 45 „Der Anfang vom Ende" gegen aniSearch en „The Beginning of the End", Nr 46 „Das Ende" gegen „End of the Line" | geschlossen |
+| 20650 Strike Witches: Operation Victory Arrow | 67020, S1 (3 F, 2014) | 1–3 | aniSearch 9092 (en/ja) | 3 von 3: „Saint-Trond's Thunder" → „Die Donner von Sint-Truiden", „Goddess of the Aegean Sea" → „Die Göttin der Ägäis", „Arnhem Bridge" → „Die Brücken von Arnheim" | geschlossen |
+| 10020607 Oni | 201213, S1 (4 F, 2022) | 1–4 | en.wikipedia „Oni: Thunder God's Tale", aniSearch-Eintrag 20607 | 4 von 4 englische Titel gleich (Onari's Kushi Power, The Mighty Storm Gods, The Truth, The Demon Moon Rises), das TMDB-Deutsch ist deren Übersetzung an derselben Nummer; aniSearch bestätigt 4 Folgen, 21.10.2022, Netflix | geschlossen |
+| 174188 Nukitashi | 244808, S1 (11 F, 2025) | Nr 9 | aniSearch 19045 | TMDB trägt „Keine Liebe, kein Sex" an Folge 9 **und** 11; englisch heißt die 9 „Ahh, Tying the Knot", bei aniSearch „んほぉ -絆-" | **bleibt offen** (Doppler-Riegel) |
+| 10009632 Manga Love Story | 330593, S1 (3 F, 2014) | 1–3 | aniSearch-Eintrag 9632, de.wikipedia „Manga Love Story" | keine Folgentitel in einer zweiten Quelle; der deutsche TMDB-Text zu den drei Folgen **ist** die aniSearch-Beschreibung (Abruf `tv/330593?language=de-DE`), also keine unabhängige Bestätigung. Englisch führt TMDB nur „Episode 1" bis „Episode 3" | **bleibt offen** (Riegel „ohne echten englischen Titel") |
+
+Beifang: **Burn the Witch** (116673) gewann durch die Kurzserie den Titel „If a lion could speak, we couldn't understand" — das ist der **englische** TMDB-Titel in anderer Groß-/Kleinschreibung. `echterTitel` vergleicht Zeichen für Zeichen und sah den Unterschied; jetzt vergleicht `nurEnglisch` über `tmdbName` (Schreibweise weg, dann genau) und der Titel bleibt draußen. Bei Pokémon Horizonte (158871) fallen damit englische Titel aus derselben Staffel weg.
+
+Bilanz nach den drei Riegeln (aniSearch-Grenze): 57 Titel, die der alte Bau ablehnt, nehmen die neuen Wege an (48 Gegenprobe, 9 Kurzserie); **4 davon gewinnen Titel** (551 +1, 10330 +2, 20650 +3, 10020607 +4). Mit der Dateigrenze sind es 62 angenommene und 5 gewinnende: dazu Pokémon Horizonte (158871) mit +48 Nummern — in den Bau kommt das nicht, weil die aniSearch-Liste dort 122 Einträge hat, 33 davon ohne deutschen Titel, und die Quote damit auf 93 von 122 (76 %) unter die 90 % fällt.

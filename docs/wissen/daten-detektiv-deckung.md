@@ -22,7 +22,7 @@ Teil von [daten-detektiv.md](daten-detektiv.md). Wer eine Regel anfasst oder ein
 | DD-18 | Bestand (nur Bereiche über der Folgenzahl; `sharedWith` und `entferntAm` nicht) | `check-bereich-folgenzahl-bestand.ts` |
 | DD-24 | Wache; Bestand nur die Verdrahtung der Handbelege | `check-detektiv-handbeleg-bestand.ts` |
 | DD-05 | Warnung für Titel ohne Cover, nicht für „Zweitquelle kennt eines“ | `check-cover-luecken-bestand.ts` |
-| DD-04, DD-09, DD-22, DD-25 | keine (Kennzahlen, `daten-detektiv.md` „Nicht laufen lassen“) | — |
+| DD-04, DD-09, DD-22, DD-25 | keine (Kennzahlen, `daten-detektiv/betrieb-umgesetzt-08-10-2026-pr-funde-des-daten-detektivs.md` „Nicht laufen lassen“) | — |
 
 Alle Prüfdateien liegen unter `pipeline/`.
 

@@ -1,0 +1,9 @@
+## Rest „kein TMDB-Eintrag“ und CR-Archiv (11.11.2026)
+
+Auftrag: die 20 Titel „kein TMDB-Eintrag (Abruf ausstehend …)“ und die 10 „CR-Archiv“-Titel einzeln klären (Suche `search/tv` und Staffeln am 11.11.2026, Crunchyroll-Archiv `data/crunchyroll-raw`).
+
+- **TMDB kennt 14 der 15 Seriensuchen**, aber meist ohne deutsche Titel: Staffel 2 von Swordgai, B: The Beginning, Promised Neverland, Hero Mask, Larva Island, Yakuza Goes Hausmann und Tokyo Revengers (ab Folge 51) tragen nur „Folge N“. Eine gemeinsame `tmdbId` bringt dort nichts und würde Handlung und Anbieterwege der Hauptserie an die Fortsetzung hängen (`tmdb-hauptserie.ts`); darum keine Kennung ergänzt.
+- **Fortsetzungen, die TMDB in die erste Staffel durchzählt** (Bleach 41–50, Blue Box 26–37, Ramparts of Ice 15–28): `tmdbFolgentitel` verlangt eine Staffel mit unserer Folgenzahl und kann sie nicht nehmen; hier stehen die deutschen Titel einzeln in `data/folgentitel-hand.yaml` (Starttag = erster Termin unseres Titels, Zahl der Folgen = unsere). Titel, die dem englischen gleichen („Stop and Go“), bleiben offen.
+- **Yu-Gi-Oh! GX:** TMDB-Serie 12536 passt (Folge 1–155 gleichen unseren Titeln, 143 von 155 wortgleich), führt aber für 156–180 nur englische Titel.
+- **Filme bei TMDB** (Free! Take Your Marks, Grisaia Phantom Trigger, Flavors of Youth, Ponoc Short Films 1, Sailor Moon Cosmos 1): Film, keine Folgenliste.
+- **Crunchyroll-Archiv:** Psycho-Pass 3: First Inspector (3) und die vier Quintuplets-Specials (je 2 für „Absehbare Sommerferien“ und „Special 2“) sind über Name oder Jahr und Zahl eindeutig und stehen in der Handliste. Bei Tales of Wedding Rings 2 trägt Crunchyroll nur „Episode N“; Space Dandy, Code Geass Akito, Cells at Work Specials, Princess Principal Crown Handler, Blue Lock Nagi und Konosuba Bonus Stage haben dort keine zuordenbare Staffel (Grund je Titel in `data/folgentitel-offen.json`).

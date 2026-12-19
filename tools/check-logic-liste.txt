@@ -1167,6 +1167,7 @@ pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
+pipeline/check-saison-kopf.ts
 pipeline/check-datenbank-start.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
@@ -1188,4 +1189,5 @@ pipeline/check-einrollen-hook.ts
 pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs
 pipeline/check-region-umfang.ts
+tools/temp-leck-pruefen.mjs
 pipeline/check-jw-takt.ts

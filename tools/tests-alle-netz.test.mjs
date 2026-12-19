@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const WURZEL = resolve(import.meta.dirname, '..')
-const KOPIEN = ['tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'netz-exit.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
+const KOPIEN = ['tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'netz-exit.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'temp-lauf.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
 const ordner = mkdtempSync(join(tmpdir(), 'tests-alle-netz-'))
 
 /** Fake-Test: hängt je Lauf ein Zeichen an `marker/<name>` und liefert die Exit-Codes der Reihe nach (der letzte gilt weiter). */

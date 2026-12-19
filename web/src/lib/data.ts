@@ -9,6 +9,8 @@ import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
+import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
+import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
@@ -25,6 +27,8 @@ export interface Dataset {
   /** Releases, die nur Untertitel nennen: nie angezeigt, nur zum Ausblenden der zugehörigen Wege (`wege-nur-deutsch.ts`). */
   nurUntertitelByTitle: Map<number, Release[]>
   meta: DataMeta
+  /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
+  teil?: true
 }
 
 /**
@@ -102,6 +106,22 @@ export function loadDatenbankKopfStart(): Promise<DatenbankStart> {
     data: baueDataset(k.titles, k.releases, [], meta),
     stand: k.stand,
     gesamt: k.gesamt,
+  })))
+}
+
+/** Der Start der Saison: die Serien der laufenden Saison als kleiner Datensatz (`shared/saison-kopf.ts`); `data.teil` markiert ihn als Ausschnitt. */
+export interface SaisonStart {
+  data: Dataset
+  stand: string
+  saison: SaisonTag
+}
+
+/** `saison-kopf.json` + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Saison (Reiter „Jetzt“). */
+export function loadSaisonKopfStart(): Promise<SaisonStart> {
+  return gemerkt('saisonKopfStart', () => Promise.all([loadJson<SaisonKopf>(`${SAISON_KOPF_DATEI}.json`), loadMeta()]).then(([k, meta]) => ({
+    data: { ...baueDataset(k.titles, k.releases, [], meta), teil: true as const },
+    stand: k.stand,
+    saison: k.saison,
   })))
 }
 

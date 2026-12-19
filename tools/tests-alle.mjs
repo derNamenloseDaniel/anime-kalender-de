@@ -17,6 +17,7 @@ import { ohneCiToken } from './bau-umgebung.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { gitIn, vorladeMain } from './ratsche-main.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
+import { tempLauf } from './temp-lauf.mjs'
 import { findeTests } from './tests-liste.mjs'
 import { langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
@@ -39,7 +40,9 @@ if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von
 // (19.12.2026: fünf rote Ketten „origin/main ließ sich nicht holen“). Einmal vorab laden, dann finden alle den Ref (tools/ratsche-main.mjs, wie check-logic-alle).
 if (vorladeMain((args) => gitIn(wurzel)(args), process.env)) console.log('tests-alle: main für die Ratschen-Grenzen geladen (origin/main oder refs/ratsche/main).')
 
-const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: ohneCiToken(sperreUmgebung()) }))
+// Eigener Temp-Ordner je Lauf (N-767): alle Tests legen ihre Wegwerf-Ordner darin an, am Ende (auch bei rotem Lauf) ist er weg.
+const temp = tempLauf()
+const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: temp.umgebung(ohneCiToken(sperreUmgebung())) }))
 const { rote, gelaufen, ungestartet, veraendert } = await laufePool(auftraege, {
   wurzel,
   alle,

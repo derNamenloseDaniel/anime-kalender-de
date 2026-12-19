@@ -184,6 +184,16 @@ try {
     assert.deepEqual(j.map((x) => x.ergebnis), ["GRÜN", "rot", "GRÜN", "GRÜN", "rot", "ungeprüft", "ungeprüft", "ungeprüft"])
     assert.deepEqual(j.slice(5).map((x) => x.name), ["hängt: HANG", "später A: SPAET", "später B: SPAET2"])
     assert.equal(j[3].gleichwertig, BEGRUENDUNG)
+
+    // N-623: nicht beschreibbarer --json-Pfad (Ordner fehlt, und der Pfad ist ein Ordner): Exit bleibt 130 (prüft der Helfer), Fehler steht auf stderr,
+    // Textzusammenfassung und Rückspiel sind trotzdem geschehen.
+    for (const pfad of [join(ordner, "gibt-es-nicht", "abbruch.json"), ordner]) {
+      const unbeschreibbar = await abbruch(["--json", pfad])
+      assert.match(unbeschreibbar, /ABGEBROCHEN durch SIGTERM: 5 von 8 gelaufen, 3 ungeprüft/, unbeschreibbar)
+      assert.match(unbeschreibbar, /mutationslaeufer: --json-Datei nicht geschrieben \(/, unbeschreibbar)
+      assert.doesNotMatch(unbeschreibbar, /\n\s+at /, `keine Ausnahme mit Stapel: ${unbeschreibbar}`)
+    }
+    assert.ok(!existsSync(join(ordner, "gibt-es-nicht")), "Ordner wurde nicht angelegt")
   }
   console.log("mutationslaeufer-frist.test: ok")
 } finally {

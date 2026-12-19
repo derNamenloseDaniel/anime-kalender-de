@@ -100,9 +100,31 @@ function zustandLesen() {
   }
 }
 
-/** Wartet, bis der Fall seinen Zustand erreicht haben muss. */
-async function auswarten(seite, fall) {
-  await seite.waitForTimeout(fall.warteMs)
+/** Frist, in der die Seite nach dem Laden-Ereignis aufgebaut sein muss (Fuß im Dokument); ein ausgelasteter Rechner braucht Sekunden (N-756). */
+export const AUFBAU_FRIST_MS = 20000
+/** Frist, in der ein erwarteter „Lädt …“-Hinweis nach dem Aufbau erscheinen muss (er kommt 300 ms nach dem Platzhalter und bleibt bis zur Frist von 8 s). */
+export const HINWEIS_FRIST_MS = 6000
+
+/**
+ * Wartepunkte eines Falls statt fester Zeit ab dem Laden-Ereignis (der Aufbau der Seite hängt an der Last des Rechners, N-756):
+ * erst bis der Fuß im Dokument steht (`aufbau`), dann bei erwartetem Hinweis bis er so oft da ist (`hinweisBis`), sonst die feste Zeit `warteMs` ab dem Aufbau.
+ */
+export function wartePlan(fall) {
+  const hinweisErwartet = fall.erwartet === 'ladend' && fall.hinweis >= 1
+  return { aufbau: true, hinweisBis: hinweisErwartet ? fall.hinweis : null, festMs: hinweisErwartet ? 0 : fall.warteMs }
+}
+
+const verfehlt = (e) => console.log(`  Wartepunkt verfehlt: ${String(e.message).split('\n')[0]}`)
+
+/** Wartet, bis der Fall seinen Zustand erreicht haben muss; ein verfehlter Wartepunkt fällt nicht aus, das Urteil über den Zustand folgt danach. */
+export async function auswarten(seite, fall) {
+  const plan = wartePlan(fall)
+  if (plan.aufbau) await seite.waitForSelector('footer', { state: 'attached', timeout: AUFBAU_FRIST_MS }).catch(verfehlt)
+  if (plan.hinweisBis !== null) {
+    const zaehlen = (n) => [...document.querySelectorAll('main [role="status"]')].filter((k) => k.textContent === 'Lädt …').length === n
+    await seite.waitForFunction(zaehlen, plan.hinweisBis, { timeout: HINWEIS_FRIST_MS }).catch(verfehlt)
+  }
+  if (plan.festMs > 0) await seite.waitForTimeout(plan.festMs)
 }
 
 /** Lädt jeden Fall in frischem Kontext und liefert { name, platz, fuss, hinweis, ok }. */

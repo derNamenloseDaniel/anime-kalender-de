@@ -10,8 +10,8 @@ einmal täglich im Netz (Anbieter-News, Social Media, Anime2You) und schreibt `r
 `rechercheQuelle`, `rechercheAm` und — nur mit Quelle, die den Tag nennt — `neuErwartet`.
 Nach zwei Wochen wöchentlich, nach zwei Monaten nicht mehr. Von Hand eintragen geht weiterhin.
 
-Stand: 2026-12-19 03:04 · 1 offen, 16 nachgeholt
+Stand: 2026-12-19 05:28 · 1 offen, 16 nachgeholt
 
 | Titel | Folge | erwartet | beim Anbieter | Kalender gelesen | Anime2You | Recherche | fällig |
 |---|---|---|---|---|---|---|---|
-| PSYREN | 7 | 2026-12-14 14:30 | 6 Folgen | 2026-12-19 03:04 | keine Meldung | nichts gefunden (2026-12-18) | nein |
+| PSYREN | 7 | 2026-12-14 14:30 | 6 Folgen | 2026-12-19 05:28 | keine Meldung | nichts gefunden (2026-12-18) | nein |

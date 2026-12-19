@@ -69,9 +69,21 @@ export function ohneGeteilteFilme<T>(daten: Record<string, T>, was: string): Rec
   return rest
 }
 
+/**
+ * Die Titel, deren Plakat und Banner `ohneGeteilteFilme` verwirft: `mehrdeutig` (geteilte Filme und gesperrte Serien-Treffer) ohne die, deren Treffer
+ * nur von JustWatch kam (`nurJustwatch`, Rückgabe von `sperreSerienTreffer`). Deren Bilder sind je Titel gewählt, nicht geerbt.
+ */
+export const bilderMitSperre = (mehrdeutig: ReadonlySet<string>, nurJustwatch: ReadonlySet<string>): Set<string> => new Set([...mehrdeutig].filter((id) => !nurJustwatch.has(id)))
+
 /** Die Menge am Ende von `ladeQuellen()` (mit den gesperrten Serien-Treffern der Kurzformen), damit Bestandsprüfungen dieselbe Menge sehen. */
 export const GETEILTE_FILME_DATEI = 'data/cache/tmdb-geteilte-filme.json'
 export const schreibeGeteilteFilme = (ids: Set<string>): void => writeJson(GETEILTE_FILME_DATEI, [...ids].sort())
+/** Setzt am Ende von `ladeQuellen()` die Bildsperre (`bilderMitSperre`) für die Leser und die Bestandsprüfungen: Wer nur über JustWatch gesperrt ist, behält Plakat und Banner. */
+export function setzeBildsperre(mehrdeutig: ReadonlySet<string>, nurJustwatch: ReadonlySet<string>): void {
+  const ids = bilderMitSperre(mehrdeutig, nurJustwatch)
+  merkeGeteilteFilme(ids)
+  schreibeGeteilteFilme(ids)
+}
 /** Die vom Bau geschriebene Menge; fehlt die Datei (kein Bau in diesem Ordner), nur die reine Film-Regel auf `tmdbTitles`. */
 export function ladeGeteilteFilme(tmdbTitles: Parameters<typeof mehrdeutigeFilmzuordnungen>[0]): Set<string> {
   const ids = readJson<string[] | null>(GETEILTE_FILME_DATEI, null)

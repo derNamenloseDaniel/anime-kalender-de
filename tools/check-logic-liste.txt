@@ -165,6 +165,7 @@ pipeline/check-belegstaerke-justwatch.ts
 pipeline/check-belegstaerke.ts
 pipeline/check-bereich-auge-lauf.ts
 pipeline/check-bereich-auge.ts
+pipeline/check-berlin-zeit.ts
 pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts

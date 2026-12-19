@@ -1,0 +1,3 @@
+## TMDB-Suchfehler getrennt von „kein Treffer“ (26.11.2026)
+
+`sucheBesten` (`pipeline/lib/tmdb-titel-lookup.ts`) verschluckte eine gescheiterte Suche (Netz, 5xx, 429) mit `warn` und `continue`; `lookup` speicherte danach `{ miss: true }`, ununterscheidbar von „TMDB kennt den Titel nicht“, und der Titel wartete 7 Tage. Jetzt trägt der Eintrag `suchfehler: true`, wenn mindestens eine Suche scheiterte und keine traf; `faelligeTitel` legt ihn im nächsten Lauf wieder vor. Wächter `check-tmdb-suchfehler.ts`. Stand 26.11.2026: 18 Titel mit 133 Dub-Lückenfolgen ohne `tmdbId` (Messung an `public/data`, Liste im PR); alle `miss`-Einträge stammen aus der Zeit vor dem Vermerk, ob ein Suchfehler darunter ist, zeigt erst der nächste Lauf.

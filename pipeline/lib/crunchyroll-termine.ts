@@ -456,9 +456,39 @@ export function alleTermine(serien: CrSerie[], nachUrl: Map<string, Title[]>, je
     const gemeinsam = titelAllerAdressen(serie, serien, nachUrl)
     if (gemeinsam && vereinigt.has(serie.seriesId!)) continue
     if (gemeinsam) vereinigt.add(serie.seriesId!)
-    for (const t of termineAusSerie(serie, gemeinsam ?? nachUrl.get(serie.url) ?? [], jetzt)) raus.push(zeitAusBeleg(t, serie.seriesId, belege))
+    const unsere = gemeinsam ?? nachUrl.get(serie.url) ?? []
+    for (const t of termineAusSerie(serie, unsere, jetzt)) {
+      const titel = unsere.find((x) => x.id === t.titleId)
+      if (titel && istJapanischesSubDatum(t, titel)) {
+        verwirf('Katalogdatum ist das japanische Sendedatum', serie, t.titleId, `${t.firstEpisodeDate} bis ${t.lastEpisodeDate ?? '?'} gegen Ende ${titel.jpEnd}`)
+        continue
+      }
+      raus.push(zeitAusBeleg(t, serie.seriesId, belege))
+    }
   }
   return raus
+}
+
+/**
+ * Der Tag, vor dem es bei Crunchyroll keine deutsche Synchro im Wochentakt gab: der Start des Express-Dubs (netzwelt.de, Tokyo Revengers,
+ * 29.05.2021). Davor führt der Katalog Synchros nur nachträglich, und ihr `premium_available_date` trägt dann das Datum des Sub-Simulcasts.
+ */
+const ERSTE_WOCHEN_SYNCHRO = '2021-05-29'
+
+/**
+ * **Ist der „deutsche“ Wochentermin in Wahrheit das japanische Sendedatum?** (N-696, 19.12.2026) Ja, wenn ein Wochenblock vor
+ * `ERSTE_WOCHEN_SYNCHRO` beginnt **und** seine letzte Folge höchstens einen Tag neben dem japanischen Ende (`jpEnd`) liegt: Plastic Memories
+ * (05.04. bis 28.06.2015, Japan bis 28.06.2015), Akashic Records, Darling in the Franxx. Gemessen: 33 von 34 Wochenblöcken vor dem Stichtag
+ * liegen so. Eine deutsche Fassung im Takt des japanischen Senders gab es bei Crunchyroll vor 2021 nicht. Solche Termine werden nicht
+ * ausgegeben (lieber kein Datum als ein falsches); die Synchro selbst bleibt belegt.
+ */
+export function istJapanischesSubDatum(
+  t: Pick<CrTermin, 'rhythmus' | 'firstEpisodeDate' | 'lastEpisodeDate' | 'beobachtet'>,
+  titel: Pick<Title, 'jpEnd'>,
+): boolean {
+  if (t.rhythmus !== 'weekly' || !titel.jpEnd || t.firstEpisodeDate >= ERSTE_WOCHEN_SYNCHRO) return false
+  const letzte = t.lastEpisodeDate ?? Object.values(t.beobachtet).sort().pop()
+  return letzte !== undefined && Math.abs(tageDazwischen(letzte, titel.jpEnd)) <= 1
 }
 
 const kandidatenZahl = (titel: Title[], url: string): number =>

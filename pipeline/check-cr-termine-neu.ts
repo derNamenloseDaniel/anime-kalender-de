@@ -265,5 +265,31 @@ pruefe('Psyren-Form mit Lücke in den Nummern (1, 3): nicht laufend, Ende gesetz
 const psyZwei = lauf(serie(PSY, [['Staffel 1', 2, 4, [[1, '2026-10-26T14:30:00Z'], [2, '2026-11-02T15:30:00Z']]]]), psyTitel, Date.parse('2026-11-03T05:00:00Z')).raus[0]
 pruefe('Psyren nach der zweiten Woche: weiter wöchentlich, Folgen 1 und 2, Ende offen', psyZwei?.rhythmus === 'weekly' && psyZwei?.zahlOffen === true && psyZwei?.lastEpisodeDate === undefined && JSON.stringify(psyZwei?.beobachtet) === '{"1":"2026-10-26","2":"2026-11-02"}', psyZwei)
 
+/* --- Katalogdatum = japanisches Sendedatum (N-696): Plastic Memories und Akashic Records tragen bei Crunchyroll die Sub-Tage von 2015 und 2017 --- */
+const subTitel = (id: number, titleEn: string, jpYear: number, jpEnd: string, url: string, episodes: number): Title =>
+  ({ ...titel(id, titleEn, jpYear, url, true, episodes), jpEnd }) as Title
+const subLauf = (url: string, t: Title, ab: string, n: number) =>
+  alleTermine([serie(url, [['Staffel 1', n, n, wochen(ab, n)]])], new Map([[url, [t]]]), JETZT)
+const PM = 'http://www.crunchyroll.com/de/plastic-memories'
+const AK = 'http://www.crunchyroll.com/de/akashic-records-of-bastard-magical-instructor'
+const CW = 'http://www.crunchyroll.com/de/cells-at-work-code-black'
+const DD = 'http://www.crunchyroll.com/de/dan-da-dan'
+const subVorher = ausgelassen.length
+pruefe('Plastic Memories: 05.04. bis 28.06.2015, Japan endet 28.06.2015: kein deutscher Termin', subLauf(PM, subTitel(20872, 'Plastic Memories', 2015, '2015-06-28', PM, 13), '2015-04-05T06:59:00Z', 13).length === 0)
+pruefe('Akashic Records: 04.04. bis 20.06.2017, Japan endet 20.06.2017: kein deutscher Termin', subLauf(AK, subTitel(21700, 'Akashic Records', 2017, '2017-06-20', AK, 12), '2017-04-04T15:00:00Z', 12).length === 0)
+pruefe('Sub-Datum: beide Fälle stehen mit Grund in den Ausgelassenen', ausgelassen.slice(subVorher).filter((a) => a.grund === 'Katalogdatum ist das japanische Sendedatum').length === 2, ausgelassen.slice(subVorher))
+const subEinTag = subLauf(PM, subTitel(20872, 'Plastic Memories', 2015, '2015-06-29', PM, 13), '2015-04-05T06:59:00Z', 13)
+pruefe('Japan endet einen Tag später (29.06.): noch immer das Sub-Datum', subEinTag.length === 0, subEinTag)
+const cells = subLauf(CW, subTitel(117533, 'Cells at Work! CODE BLACK', 2021, '2021-03-19', CW, 11), '2021-02-06T15:00:00Z', 11)
+pruefe('Cells at Work CODE BLACK: 06.02. bis 17.04.2021, Japan endete 19.03.: weicht um 29 Tage ab, Termin bleibt', cells.length === 1 && cells[0]?.lastEpisodeDate === '2021-04-17', cells)
+const subZwei = subLauf(PM, subTitel(20872, 'Plastic Memories', 2015, '2015-06-30', PM, 13), '2015-04-05T06:59:00Z', 13)
+pruefe('Japan endet zwei Tage später (30.06.): kein Sub-Datum, Termin bleibt', subZwei.length === 1 && subZwei[0]?.firstEpisodeDate === '2015-04-05', subZwei)
+const dan = subLauf(DD, subTitel(171018, 'DAN DA DAN', 2024, '2024-12-20', DD, 12), '2024-10-03T15:00:00Z', 12)
+pruefe('DAN DA DAN: 03.10. bis 19.12.2024 neben Japan, aber nach dem Express-Dub-Start: Termin bleibt', dan.length === 1 && dan[0]?.lastEpisodeDate === '2024-12-19', dan)
+const vorStich = subLauf(DD, subTitel(1, 'Vor dem Stichtag', 2021, '2021-08-13', DD, 12), '2021-05-28T15:00:00Z', 12)
+const amStich = subLauf(DD, subTitel(2, 'Am Stichtag', 2021, '2021-08-14', DD, 12), '2021-05-29T15:00:00Z', 12)
+pruefe('Stichtag 29.05.2021: ein Start am 28.05. fällt weg', vorStich.length === 0, vorStich)
+pruefe('Stichtag 29.05.2021: ein Start am 29.05. bleibt', amStich.length === 1 && amStich[0]?.firstEpisodeDate === '2021-05-29', amStich)
+
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(fehler ? 1 : 0)

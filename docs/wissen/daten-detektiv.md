@@ -17,7 +17,7 @@ Quelle oder über einen Zeitraum auffällt, und sagt je Regel, ob sie hart, weic
 
 ## Regel-Tabelle (Stichprobe 08.10.2026)
 
-Zahlen: **Stand 18.12.2026**, Bau b51c8b393 (`npx tsx tools/daten-detektiv.ts --heute 2026-12-18`); Stichprobe 08.10.; DD-07 nicht neu gemessen.
+Zahlen: **Stand 18.12.2026**, Bau b51c8b393 (`npx tsx tools/daten-detektiv.ts --heute 2026-12-18`); Stichprobe 08.10.; DD-07 nicht neu gemessen. Deckung je Regel: [daten-detektiv-deckung.md](daten-detektiv-deckung.md).
 
 | Regel | Treffer / geprüft (18.12.) | Stichprobe von Hand | Hebel | Empfehlung |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Zahlen: **Stand 18.12.2026**, Bau b51c8b393 (`npx tsx tools/daten-detektiv.ts --
 | DD-07 Doppelte Werke | 1 / 23.581 | 1/1: Gantz 384 und Gantz 395 (2nd Stage) tragen beide aniSearch 585 — seit 10.12.2026 kein Treffer mehr: zwei Staffeln derselben Reihe (gleiche `franchiseId`) sind kein Doppel | 2,0 | weich (Wochenwache seit 10.12.2026); hart: `check-doppelte-werke-bestand.ts` |
 | DD-08 Ohne Weg, JustWatch kennt de-Ton | 0 / 189 | kein Fund; `check-jw-ton-ohne-weg-bestand` rot bei neuem | 1,5 | weich |
 | DD-10 „Läuft" ohne Lebenszeichen > 60 Tage | 4 / 27 | 08.10.: 0 / 37; 18.12.: 4, bekannt | 1,5 | weich |
-| DD-03 Weg 404 laut Link-Prüfung | 1 / 1.643 | 08.10.: 0 / 1.284, 870 Wege (CR 672, ADN 139, YouTube 55) kennt `link-check.json` nicht; CR/ADN laufen über ihre Kataloge | 1,5 | weich — **17.11.2026:** zählt nur Nicht-Netflix-404 und vom Gate gewertete Netflix-404 (`ladeGewerteteBefunde`, wie Bau und Wächter); Rauschen steht im Regelnamen („n Netflix-404 als Rauschen nicht gezählt“). Wache 16.11. meldete 58 von 79 Funden falsch (Netflix-CI-404); am Bestand 49 → 0 |
+| DD-03 Weg 404 laut Link-Prüfung | 1 / 1.643 | 08.10.: 0 / 1.284, 870 Wege (CR 672, ADN 139, YouTube 55) kennt `link-check.json` nicht; CR/ADN laufen über ihre Kataloge | 1,5 | weich; hart: `check:tote-adressen` — **17.11.:** zählt Nicht-Netflix-404 und vom Gate gewertete Netflix-404 (`ladeGewerteteBefunde`); Rauschen im Regelnamen. Wache 16.11.: 58 von 79 falsch (CI-404), Bestand 49 → 0 |
 | DD-12 Weg „deutsch", Zweitquelle „kein Deutsch" | 0 / 364 | 08.10.: 0 / 270, 16 MotN-Widersprüche durch gemessene Urteile entschieden (Prüfhierarchie karte.md §10) | 1,5 | weich |
 | DD-04, DD-14, DD-15, DD-20, DD-21, DD-05, DD-25 | 0 / 0 / 0 / 0 / 0 / 0 / 0 | DD-04: Thunder 3, Blue Box S2 Fehlalarme (vor erster Sichtung), nur Lücken mittendrin; DD-05: keine der 148 Cover-Lücken hat eine Zweitquelle (18.12.: 2); DD-25: keine der 158 Handlungs-Lücken (18.12.: 5); DD-20 18.12.: 0 / 104 | ≤ 1,0 | DD-14/15/21 hart (billig, nie falsch), DD-20 weich, Rest nein |
 | DD-22 Folgenzahl AniList ≠ aniSearch-Liste | 39 / 2.050 | 08.10.: 29 / 1.979, 5 geprüft, 0 Fehler bei uns (Wolf’s Rain 30 = 26 + OVA, Hamtaro 296 = Gesamtserie) | 0,6 | nein |

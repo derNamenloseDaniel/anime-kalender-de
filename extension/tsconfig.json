@@ -62,6 +62,7 @@
     "prime-such-bruecke.js",
     "prime-titelseite.js",
     "prime-treffer-kopf.js",
-    "pruefstand-zeit.js"
+    "pruefstand-zeit.js",
+    "amazon-bericht.js"
   ]
 }

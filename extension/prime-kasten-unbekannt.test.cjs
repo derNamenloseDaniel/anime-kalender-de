@@ -90,7 +90,7 @@ const kennungsWarten = quelle.includes('if (!id) {\n    id = await new Promise((
 pruefe('Ohne Kennung wartet amazon.js auf eine, statt zu zeichnen (Startseite bekommt keinen Meldeknopf)', kennungsWarten)
 
 /* A3: die Diagnose behält ihren Wahrheitswert (Belegfeld der Air-Gear-Messung), nicht die Funktion selbst. */
-pruefe('Diagnose: seiteGehtUnsAn wird als Wahrheitswert berichtet', quelle.includes('seiteGehtUnsAn: seiteGehtUnsAn(),'))
+pruefe('Diagnose: seiteGehtUnsAn wird als Wahrheitswert berichtet', lies('amazon-bericht.js').includes('seiteGehtUnsAn: seiteGehtUnsAn(),'))
 
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)

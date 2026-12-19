@@ -1296,7 +1296,7 @@ Titel: 195153 Dusk Beyond the End of the World, 3005 Eigi: Shadow Skill, 10947 T
 
 ## 16.12.2026: folgenzahl-widerspruch, Film in der Folgenliste (Handliste)
 
-`data/folgenzahl-film-in-liste.json` (Kennung → Beleg, von Hand gepflegt, Regel `filmInListe` in `pipeline/lib/maengel-regeln.ts`) erklärt den Widerspruch mit dem Grund `film-in-liste`, wenn die Folgenliste genau einen Eintrag länger ist als `episodes` und kein Termin mehr Folgen nennt. Erster Fall 132340 (Little Twins): Folge 7 der aniSearch-Liste 4168 trägt den Namenszusatz des Films 4169 (Typ Film, 1992; `data/anisearch-eintraege.json`). Die übrigen sieben offenen Fälle (508, 99470, 109002, 132232, 135255, 148149, 154147) bleiben offen: dort fehlen Bestandsteile, kein Listeneintrag ist als Film belegt.
+`data/folgenzahl-film-in-liste.json` (Kennung → Beleg, von Hand gepflegt, Regel `filmInListe` in `pipeline/lib/maengel-regeln.ts`) erklärt den Widerspruch, wenn kein Termin mehr Folgen nennt als `episodes` und die Folgenliste genau so lang ist wie der Eintrag sagt: Text = einen Eintrag länger, Grund `film-in-liste` (132340, 99470, 132232, 148149); Objekt `{ mehr, beleg }` = `mehr` länger, Grund `liste-buendelt` (508, 109002, 135255). Der Beleg nennt die weiteren AniList-Einträge mit Datum. Offen bleibt 154147 (aniSearch 4, AniList 2, keine Quelle für die Teilung).
 
 ## `handlung-de`: drei eigene Handlungstexte (16.12.2026, N-409)
 

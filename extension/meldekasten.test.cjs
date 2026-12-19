@@ -9,6 +9,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const lies = (datei) => readFileSync(__dirname + '/' + datei, 'utf8')
 const fehler = []
@@ -18,7 +19,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 const von = quelle.indexOf('  // Sperre nach angekommener Meldung')
 const roh = quelle.indexOf('  function zeichnenRoh() {', von)
 /* zeichnenRoh steht in amazon-knopf-zeichnen.js; Aufruf und Welt-Getter in amazon.js enden mit „  }))“. */

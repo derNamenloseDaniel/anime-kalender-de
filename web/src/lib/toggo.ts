@@ -10,21 +10,21 @@ import type { WatchLink } from '@shared/types.ts'
 
 type Block = NonNullable<WatchLink['toggo']>[number]
 
+/* Der Formatierer entsteht einmal: `new Intl.DateTimeFormat` kostet je Aufruf Millisekunden, die Titelseite ruft `jetztBerlin` rund hundertmal. */
+let berlinFormat: Intl.DateTimeFormat | undefined
+
 /** Jetzt als „YYYY-MM-DDTHH:MM" in Berliner Ortszeit — dieselbe Form wie im Datensatz. */
 export function jetztBerlin(d = new Date()): string {
-  const t = Object.fromEntries(
-    new Intl.DateTimeFormat('de-DE', {
-      timeZone: 'Europe/Berlin',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(d)
-      .map((p) => [p.type, p.value]),
-  )
+  berlinFormat ??= new Intl.DateTimeFormat('de-DE', {
+    timeZone: 'Europe/Berlin',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  })
+  const t = Object.fromEntries(berlinFormat.formatToParts(d).map((p) => [p.type, p.value]))
   return `${t.year}-${t.month}-${t.day}T${t.hour}:${t.minute}`
 }
 

@@ -10,8 +10,9 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
-const quelle = readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon-bericht.js', 'utf8') + readFileSync(__dirname + '/amazon.js', 'utf8')
+const quelle = amazonQuelltext()
 const von = quelle.indexOf('  // --- Durchgang über die Prüfliste')
 const bis = quelle.indexOf('  function primeTakt()')
 /*

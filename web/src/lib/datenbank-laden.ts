@@ -2,7 +2,7 @@ import type { Title } from '@shared/types.ts'
 
 /** Was der Ablauf braucht — im Betrieb die Ladefunktionen und der Zustand der App, im Test Attrappen. */
 export interface DatenbankLaden {
-  /** Die Kachel-Datei: die Liste steht daraus, ohne `titles.json`. Fehlt sie (offenes Panel: das Kopfbild geht vor), lädt gleich `voll`, das selbst wartet. */
+  /** Die Kachel-Datei: die Liste steht daraus, ohne `titles.json`. Fehlt sie (offenes Panel: das Kopfbild geht vor), wird `voll` nach `planen` geladen (Bilder zuerst), nicht sofort. */
   start?: () => Promise<Title[]>
   /** `titles.json` samt Synonymen; scheitert nie (bei Fehlern der Kern). */
   voll: () => Promise<Title[]>
@@ -29,7 +29,8 @@ export function starteDatenbankLaden(l: DatenbankLaden): () => void {
       if (!aus) l.zeigeVoll(titel)
     })
   }
-  if (!l.start) vollLaden()
+  /* Ohne Kachel-Start (offenes Panel) wartet auch die volle Datei auf die Bilder: Das Kopfbild ist da (`voll` wartet selbst darauf), die Karten der Liste noch nicht (N-640). */
+  if (!l.start) abbau = l.planen(vollLaden)
   else l.start().then(
     (titel) => {
       if (aus) return

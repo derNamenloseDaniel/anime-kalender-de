@@ -18,8 +18,40 @@ const partsFormatter = new Intl.DateTimeFormat('en-US', {
   second: '2-digit',
 })
 
-/** Offset der Zone gegenüber UTC in Minuten, für den gegebenen Zeitpunkt. */
+/** Erstes und letztes Jahr, für das die EU-Regel gilt (Ende der Sommerzeit am letzten Sonntag im Oktober seit 1996). */
+const EU_VON = 1996
+const EU_BIS = 2100
+const sommerzeitFenster: Array<readonly [number, number]> = []
+
+/** Tag des letzten Sonntags im Monat `m` (0-basiert) des Jahres `y`. */
+function letzterSonntag(y: number, m: number): number {
+  const letzter = new Date(Date.UTC(y, m + 1, 0))
+  return letzter.getUTCDate() - letzter.getUTCDay()
+}
+
+/**
+ * Offset Berlins gegenüber UTC in Minuten nach der EU-Regel (Sommerzeit von 01:00 UTC am letzten Sonntag im März bis 01:00 UTC am
+ * letzten Sonntag im Oktober), ohne Intl; `undefined` außerhalb der Jahre 1996–2100 und bei ungültigem Datum (dann rechnet Intl).
+ * Das Jahr der Regel ist das UTC-Jahr; der Offset ist vom Sprung an Neujahr unberührt (beide Seiten Winterzeit).
+ */
+function euOffsetMinuten(utcDate: Date): number | undefined {
+  const jahr = utcDate.getUTCFullYear()
+  if (!(jahr >= EU_VON && jahr <= EU_BIS)) return undefined
+  const [von, bis] = (sommerzeitFenster[jahr - EU_VON] ??= [Date.UTC(jahr, 2, letzterSonntag(jahr, 2), 1), Date.UTC(jahr, 9, letzterSonntag(jahr, 9), 1)])
+  const ms = utcDate.getTime()
+  return ms >= von && ms < bis ? 120 : 60
+}
+
+/**
+ * Offset der Zone gegenüber UTC in Minuten, für den gegebenen Zeitpunkt. 1996–2100: Regel ohne Intl (jeder Intl-Aufruf kostet
+ * Mikrosekunden, im Panel sind es mehrere Dutzend, N-666); alles andere wie bisher über Intl. Die Aufrufer übergeben ganze Minuten.
+ */
 function zoneOffsetMinutes(utcDate: Date): number {
+  return euOffsetMinuten(utcDate) ?? intlOffsetMinutes(utcDate)
+}
+
+/** Offset über Intl: gilt für jedes Jahr, ist aber langsam. */
+function intlOffsetMinutes(utcDate: Date): number {
   const parts = partsFormatter.formatToParts(utcDate)
   const get = (t: string) => Number(parts.find((p) => p.type === t)!.value)
   const asUtc = Date.UTC(
@@ -59,6 +91,8 @@ export function berlinToUtc(date: string, time = '00:00'): Date {
 
 /** ISO-Datum "YYYY-MM-DD" eines Date-Objekts in Berliner Ortszeit. */
 export function toIsoDate(d: Date): string {
+  const eu = euOffsetMinuten(d)
+  if (eu !== undefined) return new Date(d.getTime() + eu * 60000).toISOString().slice(0, 10)
   const parts = partsFormatter.formatToParts(d)
   const get = (t: string) => parts.find((p) => p.type === t)!.value
   return `${get('year')}-${get('month')}-${get('day')}`

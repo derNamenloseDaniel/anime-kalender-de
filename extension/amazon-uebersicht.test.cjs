@@ -13,6 +13,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext, amazonQuellen } = require('./test-lader.cjs')
 /* Attribute, die die Knopf-Sperre (melde-sperre.js) am echten DOM setzt. */
 const ATTRAPPE = { setAttribute() {}, removeAttribute() {} }
 
@@ -311,7 +312,7 @@ function takten(takte, durchlaeufe = 5) {
 
 /* Wie im Manifest: `prime-stand.js` und `prime-such-bruecke.js` vor `amazon.js`, das beim Melden `akPrimeMeldungEintragen` und `akPrimeVermerk` aufruft. */
 function ladeSkripte(sandkasten) {
-  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titelseite.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon-knopf-ungeladen.js', 'amazon-bericht.js', 'amazon.js']) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
+  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titelseite.js', 'prime-titel-abgleich.js', ...amazonQuellen()]) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
 }
 
 /*
@@ -682,7 +683,7 @@ void (async () => {
   wachposten[0]()
   pruefe('und die Zahl der Intervalle bleibt gleich', takte.length === vorher, takte.length + ' statt ' + vorher)
 
-  const quellText = readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon-knopf-ungeladen.js', 'utf8') + readFileSync(__dirname + '/amazon.js', 'utf8')
+  const quellText = amazonQuelltext()
   pruefe(
     'der Wachposten löst sofort einen Takt aus, statt auf den nächsten zu warten',
     /function adresseNeuPruefen\(\)[\s\S]{0,900}taktSchritt\(\)/.test(quellText),
@@ -1395,7 +1396,7 @@ void (async () => {
 
     pruefeLeerePruefliste()
     const quelle =
-      readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon-knopf-ungeladen.js', 'utf8') + readFileSync(__dirname + '/amazon.js', 'utf8')
+      amazonQuelltext()
     const css = readFileSync(__dirname + '/melder.css', 'utf8')
     pruefeNurBeiAenderung(quelle)
     pruefeKastenWiederverwendet()
@@ -1864,7 +1865,7 @@ for (const pfad of ['/', '/gp/video/storefront']) {
  * wieder in einer Zeile zusammengesetzt werden.
  */
 {
-  const quelle = readFileSync(require('node:path').join(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'amazon-knopf-ungeladen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'prime-listen-zeilen.js'), 'utf8') + readFileSync(require('node:path').join(__dirname, 'amazon.js'), 'utf8')
+  const quelle = amazonQuelltext() + readFileSync(require('node:path').join(__dirname, 'prime-listen-zeilen.js'), 'utf8')
   pruefe(
     'der Fortschritt steht ausgeschrieben, nicht als Bruch',
     quelle.includes("stand.replace('/', ' von ')") && quelle.includes(' gemeldet`'),

@@ -22,6 +22,33 @@ export function kopfBildFertig(): void {
   for (const los of wartende) los()
 }
 
+/*
+ * Die großen Dateien der Datenbank (`titles.json` samt Synonymen und Cartoons) sind eingeplant, aber noch nicht angefordert (N-640): Sie warten bei offenem
+ * Panel auf die Bilder der Liste (`planeNachladen`). Wer an ihnen hängt (`franchises.json` folgt `titles.json`), wartet mit, statt allein vor ihnen
+ * loszulaufen. Das Warten endet mit der Anforderung von `titles.json` (`gibGrosseFrei`) oder mit dem Abbruch des Plans.
+ */
+let grosseErwartet = false
+const grosseWartende = new Set<() => void>()
+
+/** Die großen Dateien sind eingeplant; gibt die Freigabe zurück (dieselbe wie `gibGrosseFrei`). */
+export function erwarteGrosse(): () => void {
+  grosseErwartet = true
+  return gibGrosseFrei
+}
+
+/** `titles.json` wird angefordert oder der Plan ist abgebrochen: alle Wartenden laufen los. */
+export function gibGrosseFrei(): void {
+  grosseErwartet = false
+  for (const los of [...grosseWartende]) los()
+  grosseWartende.clear()
+}
+
+/** Erfüllt sich sofort, wenn nichts eingeplant ist, sonst mit der Freigabe der großen Dateien. */
+export function nachGrossen(): Promise<void> {
+  if (!grosseErwartet) return Promise.resolve()
+  return new Promise<void>((los) => grosseWartende.add(los))
+}
+
 /** Erfüllt sich, sobald das Kopfbild fertig ist, spätestens nach `frist` ms (ein Panel ohne Kopfbild hält nichts auf). */
 export function nachKopfBild(frist = KOPF_BILD_FRIST_MS): Promise<void> {
   if (fertig) return Promise.resolve()

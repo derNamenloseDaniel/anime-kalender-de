@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/lib/vorgerendert.ts:16 Pfadende nicht mehr verlangt", "aenderungen": [{ "datei": "web/src/lib/vorgerendert.ts", "zeile": 16, "suche": "\\/?$/", "ersetze": "\\/?/" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/lib/vorgerendert.ts:17 Name nicht getrimmt", "aenderungen": [{ "datei": "web/src/lib/vorgerendert.ts", "zeile": 17, "suche": "?.textContent?.trim()", "ersetze": "?.textContent" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/lib/vorgerendert.ts:18 leerer Name zählt", "aenderungen": [{ "datei": "web/src/lib/vorgerendert.ts", "zeile": 18, "suche": "!treffer || !name", "ersetze": "!treffer" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/lib/vorgerendert.ts:19 Beschreibung nicht getrimmt", "aenderungen": [{ "datei": "web/src/lib/vorgerendert.ts", "zeile": 19, "suche": "?.getAttribute('content')?.trim()", "ersetze": "?.getAttribute('content')" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/lib/vorgerendert.ts:20 Beschreibung immer als Feld", "aenderungen": [{ "datei": "web/src/lib/vorgerendert.ts", "zeile": 20, "suche": "...(beschreibung ? { beschreibung } : {})", "ersetze": "beschreibung" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/lib/vorgerendert.ts:28 Kennung nicht verglichen", "aenderungen": [{ "datei": "web/src/lib/vorgerendert.ts", "zeile": 28, "suche": "vor !== undefined && vor.id === titel ? vor : undefined", "ersetze": "vor !== undefined ? vor : undefined" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] },
+  { "name": "N-638 web/src/App.tsx:101 Gerüst ohne Vorgerendertes", "aenderungen": [{ "datei": "web/src/App.tsx", "zeile": 101, "suche": "titel: vorgerendertFuer(route.title)", "ersetze": "titel: undefined" }], "tests": ["npx tsx pipeline/check-vorgerendert.ts"] }
+]

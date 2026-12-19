@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  },
+  {
+    "name": "pipeline/bau/01-quellen.ts:112 der Bau setzt keine Bildsperre (alle Sperren nehmen die Bilder)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/01-quellen.ts",
+        "suche": "setzeBildsperre(tmdbMehrdeutig, sperreSerienTreffer([byAniId, byMal], tmdbTitles, tmdbMehrdeutig))",
+        "ersetze": "sperreSerienTreffer([byAniId, byMal], tmdbTitles, tmdbMehrdeutig)",
+        "zeile": 112
+      }
+    ],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/tmdb-eindeutig.ts:86 das Banner bekommt nur die Plakatsperre",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/tmdb-eindeutig.ts",
+        "suche": "merkeGeteilteFilme(new Set(mehrdeutig))",
+        "ersetze": "merkeGeteilteFilme(bilderMitSperre(mehrdeutig, nurJustwatch))",
+        "zeile": 86
+      }
+    ],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/tmdb-eindeutig.ts:88 die Bestandsprüfung bekommt nur die Plakatsperre",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/tmdb-eindeutig.ts",
+        "suche": "schreibeGeteilteFilme(new Set(mehrdeutig))",
+        "ersetze": "schreibeGeteilteFilme(bilderMitSperre(mehrdeutig, nurJustwatch))",
+        "zeile": 88
+      }
+    ],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/tmdb-eindeutig.ts:79 bilderMitSperre kehrt die Auswahl um (nur JustWatch-Titel verlieren)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/tmdb-eindeutig.ts",
+        "suche": "filter((id) => !nurJustwatch.has(id))",
+        "ersetze": "filter((id) => nurJustwatch.has(id))",
+        "zeile": 79
+      }
+    ],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/treffer-erben.ts:101 jeder gesperrte Titel zählt als nur über JustWatch (eigener TMDB-Treffer behält Bild)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/treffer-erben.ts",
+        "suche": "if (!tmdbTitles[id]?.tmdbId) nurJustwatch.add(id)",
+        "ersetze": "nurJustwatch.add(id)",
+        "zeile": 101
+      }
+    ],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/treffer-erben.ts:101 nur Titel mit eigenem TMDB-Treffer zählen als JustWatch-Fall (Verwechslung)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/treffer-erben.ts",
+        "suche": "if (!tmdbTitles[id]?.tmdbId) nurJustwatch.add(id)",
+        "ersetze": "if (tmdbTitles[id]?.tmdbId) nurJustwatch.add(id)",
+        "zeile": 101
+      }
+    ],
+    "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
+  }
+]

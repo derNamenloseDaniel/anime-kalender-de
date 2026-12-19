@@ -25,6 +25,8 @@ export interface ErstausgabeVonHand {
   anilistId?: number
   title?: string
   von?: string
+  /** Wortlaut der Quelle, wo sie nur einen Zeitraum ohne Tag nennt („Februar 2024“); statt `von`, nie beides. */
+  zeitraum?: string
   publisher?: string
   sources?: string[]
   deFolgen?: DeFolgenHand
@@ -57,10 +59,20 @@ export function deFolgenFehler(eintraege: ErstausgabeVonHand[]): string[] {
 export const deFolgenGilt = (f: DeFolgenHand | undefined, episodes: number | undefined): boolean =>
   Boolean(f && episodes && f.n < episodes)
 
+/** Strukturfehler von Datum und Zeitraum je Eintrag; leer = in Ordnung. Genau eines von beiden, und mit Quelle. */
+export function datumFehler(eintraege: ErstausgabeVonHand[]): string[] {
+  return eintraege.flatMap((e) => {
+    const at = `Erstausgabe von Hand ${e.anilistId} (${e.title ?? '?'})`
+    if (e.von && e.zeitraum) return [`${at}: von und zeitraum zugleich`]
+    if (!e.von && !e.zeitraum?.trim()) return [`${at}: weder von noch zeitraum`]
+    return e.sources?.length ? [] : [`${at}: Quelle fehlt`]
+  })
+}
+
 /** `deErstausgabe` aus einem Handeintrag; `teil`, wenn die deutsche Fassung kürzer ist als das Werk (der Panel-Kasten sagt dann nicht „alle“). */
 export function handErstausgabe(e: ErstausgabeVonHand, title: Title): NonNullable<Title['deErstausgabe']> {
   return {
-    von: e.von,
+    ...(e.von ? { von: e.von } : { zeitraum: e.zeitraum }),
     ...(e.publisher ? { publisher: e.publisher } : {}),
     synchro: true,
     ...(deFolgenGilt(e.deFolgen, title.episodes) ? { teil: true } : {}),

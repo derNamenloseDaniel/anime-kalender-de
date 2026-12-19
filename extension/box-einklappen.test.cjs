@@ -5,6 +5,7 @@
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
@@ -68,7 +69,7 @@ pruefe('Nur gespeichertes false klappt aus', akZuAusSpeicher(false) === false &&
 
 const melder = lies('melder.js')
 const disney = lies('disney.js')
-const amazon = lies('amazon.js')
+const amazon = amazonQuelltext()
 pruefe('Netflix meldet offeneAdressen (Quelle des Knopfes „Anime-Kalender N“)', /akZaehler\(uebersichtKnopf, offeneAdressen\)/.test(melder))
 pruefe('Disney+ meldet nochOffen (Quelle des Knopfes „N offen“)', /nochOffen = akZaehler\(null, /.test(disney))
 pruefe('Prime meldet gesamt (Quelle des Knopfes „N Prime-Titel offen“)', /akZaehler\(uebersichtKnopf, gesamt, /.test(amazon))

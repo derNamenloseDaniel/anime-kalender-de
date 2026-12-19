@@ -439,3 +439,88 @@
   sources:
     - https://www.anime2you.de/news/1084799/streaming-guide-51-2026/
     - https://www.fernsehserien.de/news/heidi-wickie-und-biene-maja-klassiker-in-ueberraschender-neuer-streaming-heimat
+
+# Anime2You 1087056 (18.12.2026, „Neu bei Netflix“, ab sofort): vier Evangelion-Filme, je „Sprache: Deutsch, Japanisch (UT)“. Netflix-Titelseiten am 19.12.2026
+# unter netflix.com/de/title/<Kennung> abgerufen (Status 200, Seitentitel der Film). Der Tag ist der Meldetag (`available-from`).
+- slug: evangelion-1-11-netflix
+  anilistId: 2759
+  platform: netflix
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18" }
+  platformUrl: https://www.netflix.com/title/83162991
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+- slug: evangelion-2-22-netflix
+  anilistId: 3784
+  platform: netflix
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18" }
+  platformUrl: https://www.netflix.com/title/70129020
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+- slug: evangelion-3-33-netflix
+  anilistId: 3785
+  platform: netflix
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18" }
+  platformUrl: https://www.netflix.com/title/70297628
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+- slug: evangelion-3-0-1-01-netflix
+  anilistId: 3786
+  platform: netflix
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18" }
+  platformUrl: https://www.netflix.com/title/83163001
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+# Dieselbe Meldung: Sword Art Online: Alicization (24 Episoden) und Alicization – War of Underworld (23 Episoden), beide „Deutsch, Japanisch (UT)“ und „zurückgekehrt“.
+# Beide Staffeln hängen an der Netflix-Reihe 70302573 (Abruf 19.12.2026: „4 Staffeln“, Staffelliste Sword Art Online, SAO II, Alicization, Alicization – War of Underworld).
+# Die 23 Episoden der Netflix-Staffel sind War of Underworld (12) plus Part 2 (11), beide AniList-Einträge stecken in einer Netflix-Staffel (Regel „Der Anbieter zählt kumulativ“).
+- slug: sword-art-online-alicization-netflix
+  anilistId: 100182
+  platform: netflix
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18", episodeCount: 24 }
+  platformUrl: https://www.netflix.com/title/70302573
+  hinweis: "Zurück im Netflix-Angebot (24 Episoden laut Anime2You); früher schon verfügbar."
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+- slug: sword-art-online-war-of-underworld-netflix
+  anilistId: 108759
+  platform: netflix
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18", episodeCount: 12 }
+  platformUrl: https://www.netflix.com/title/70302573
+  hinweis: "Zurück im Netflix-Angebot; Netflix führt War of Underworld und Part 2 in einer Staffel mit 23 Episoden laut Anime2You (12 plus 11), dieser Teil hat 12."
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+- slug: sword-art-online-war-of-underworld-part-2-netflix
+  anilistId: 114308
+  platform: netflix
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2026-12-18", episodeCount: 11 }
+  platformUrl: https://www.netflix.com/title/70302573
+  hinweis: "Zurück im Netflix-Angebot; Teil der Netflix-Staffel „Alicization – War of Underworld“ mit 23 Episoden laut Anime2You (12 plus 11), dieser Teil hat 11."
+  sources: [https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/]
+
+# Thus Spoke Kishibe Rohan (21778): aniSearch führt die deutsche Fassung bei Netflix, Inc. seit 18.02.2021 (Seiten 13343 und 14752, `dvon`, in data/anisearch-eintraege.json);
+# der MOTN-Feed meldete am 17.12.2026 nur eine Neulistung. Ohne eigenen Termin legte der Bau daraus einen „motn“-Termin am Erstausgabetag 2021 an, den die Grenze
+# „späte Angebots-Releases ab 2026“ (check-angebot-bestand) verbietet (Exception hat denselben Weg, exception-netflix-2022). Netflix-Seite 19.12.2026 abgerufen (Status 200).
+- slug: kishibe-rohan-netflix-2021
+  anilistId: 21778
+  platform: netflix
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2021-02-18", episodeCount: 4 }
+  platformUrl: https://www.netflix.com/title/81280998
+  hinweis: "Tag laut aniSearch-Seiten 13343 und 14752 (Verlag Netflix, Inc., deutsche Fassung ab 18.02.2021; Stand aus data/anisearch-eintraege.json, Seiten aus der Cloud nicht abrufbar)."
+  sources:
+    - https://www.anisearch.de/anime/11869
+    - https://www.netflix.com/title/81280998

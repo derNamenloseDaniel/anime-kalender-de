@@ -165,6 +165,7 @@ pipeline/check-belegstaerke-justwatch.ts
 pipeline/check-belegstaerke.ts
 pipeline/check-bereich-auge-lauf.ts
 pipeline/check-bereich-auge.ts
+pipeline/check-berlin-zeit.ts
 pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
@@ -431,6 +432,7 @@ pipeline/check-hoechstens-ratsche.ts
 pipeline/check-horizonte-kachel.ts
 pipeline/check-horizonte-staffeln-bestand-lauf.ts
 pipeline/check-horizonte-staffeln.ts
+pipeline/check-jetzt-berlin-format.ts
 pipeline/check-ics-dtstamp.ts
 pipeline/check-ics-folgen.ts
 pipeline/check-ics-kopf.ts
@@ -479,6 +481,7 @@ pipeline/check-jw-verfehlt-nachfrage.ts
 pipeline/check-jw-vertrauen.ts
 pipeline/check-jw-wiedervorlage.ts
 pipeline/check-kachel-anbieter.ts
+pipeline/check-kachel-bild.ts
 pipeline/check-kachel-buendel.ts
 pipeline/check-kachel-favorit-render.ts
 pipeline/check-kachel-favorit.ts
@@ -760,6 +763,7 @@ pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
 pipeline/check-rohfolgen-titelwahl.ts
+pipeline/check-routen-daten.ts
 pipeline/check-rtlplus-gattung.ts
 pipeline/check-rtlplus-gezielt.ts
 pipeline/check-rtlplus-gezielt-lauf.ts
@@ -1133,6 +1137,7 @@ pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
+pipeline/check-titles-eindeutschen-echt.ts
 pipeline/check-premiere-erstausgabe-regel.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
@@ -1169,8 +1174,13 @@ pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts
 pipeline/check-doppelte-werke-regel.ts
 pipeline/check-ohne-jeden-beleg-regel.ts
+pipeline/check-einrollen-kern.ts
 pipeline/check-kalender-start-lasten.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
+pipeline/check-vorgerendert.ts
+pipeline/check-einrollen-hook.ts
+pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs
+pipeline/check-region-umfang.ts

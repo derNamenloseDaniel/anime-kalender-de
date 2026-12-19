@@ -7,7 +7,9 @@ import { ordneZu } from '../shared/folgen-zuordnung.ts'
 import { anbieterFolgeAus, folgenDatum } from './lib/folgen-datum.ts'
 
 let fehler = 0
+let gesamt = 0
 function pruefe(name: string, ok: boolean, detail = ''): void {
+  gesamt++
   if (ok) return
   fehler++
   console.error(`FEHLER: ${name} ${detail}`)
@@ -38,6 +40,14 @@ const faelle: [string, string | null | undefined, string | null][] = [
   ['Monat Oktober', '12. Okt. 2024', '2024-10-12'],
   ['Monat November', '13. Nov. 2024', '2024-11-13'],
   ['Monat Dezember', '14. Dezember 2024', '2024-12-14'],
+  /* Schalttag: die Gültigkeit hängt am Jahr der Folge (N-619). */
+  ['Schalttag im Schaltjahr (Klartext)', '29. Feb. 2024', '2024-02-29'],
+  ['Schalttag im Nichtschaltjahr (Klartext)', '29. Feb. 2023', null],
+  ['Schalttag im Jahr 2000 (durch 400 teilbar)', '29. Feb. 2000', '2000-02-29'],
+  ['Schalttag im Jahr 2100 (Jahrhundert, kein Schaltjahr)', '29. Feb. 2100', null],
+  ['Schalttag im Jahr 1900, Punktform', '29.02.1900', null],
+  ['Schalttag im Schaltjahr, Punktform', '29.02.2024', '2024-02-29'],
+  ['Schalttag im Schaltjahr, ISO', '2024-02-29', '2024-02-29'],
   ['unbekannte Form', 'Frühling 2023', null],
   ['unbekannter Monat', '10. Foo 2023', null],
   ['nur Jahr', '2023', null],
@@ -51,8 +61,9 @@ for (const [name, eingabe, soll] of faelle) {
 }
 
 const f = anbieterFolgeAus({ nummer: 3, titel: 'Folge 3', erschienen: '10. Mai 2023', dauer_sek: 1470 })
-pruefe('Folge: Datum als ISO an den Zuordner', f.datum === '2023-05-10' && f.nummer === 3 && f.minuten === 25, JSON.stringify(f))
-pruefe('Folge ohne Datum und Dauer', anbieterFolgeAus({ nummer: null, titel: null, erschienen: null, dauer_sek: null }).datum === null)
+pruefe('Folge: Datum als ISO an den Zuordner', JSON.stringify(f) === '{"nummer":3,"titel":"Folge 3","datum":"2023-05-10","minuten":25}', JSON.stringify(f))
+const leer = anbieterFolgeAus({ nummer: null, titel: null, erschienen: null, dauer_sek: null })
+pruefe('Folge ohne Datum und Dauer', JSON.stringify(leer) === '{"nummer":null,"titel":null,"datum":null,"minuten":null}', JSON.stringify(leer))
 
 /*
   Digimon Tamers, Prime B0CKPCSHMC: Prime führt das Datum der Vorwoche (25 „16. Sept. 2001“, TMDB: 24).
@@ -149,4 +160,4 @@ pruefe('zwei Folgen am selben Tag: Datum ordnet nicht zu', zwei[0]!.unsere === n
 pruefe('zwei Folgen mit demselben Titel: Titel ordnet nicht zu', zwei[1]!.unsere === null, JSON.stringify(zwei))
 
 if (fehler) process.exit(1)
-console.log(`check-folgen-datum: ok (${faelle.length + 2 + 14} Fälle)`)
+console.log(`check-folgen-datum: ok (${gesamt} Fälle)`)

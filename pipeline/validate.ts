@@ -6,6 +6,7 @@ import { loadCurated } from './lib/curated.ts'
 import { dubFeldFehler } from './lib/dub-aus-terminen.ts'
 import { zeitMeldungen } from './lib/sichtungsfenster.ts'
 import { fskVonHandFehler, ladeFskVonHand } from './lib/fsk-von-hand.ts'
+import { datumFehler, ladeErstausgabeVonHand } from './lib/erstausgabe-von-hand.ts'
 import { todayIso } from '../shared/time.ts'
 import { ROOT } from './lib/util.ts'
 import { log } from './lib/util.ts'
@@ -93,6 +94,7 @@ function main(): void {
 
   errors.push(...handdateiLeseFehler())
   errors.push(...fskVonHandFehler(ladeFskVonHand()))
+  errors.push(...datumFehler(ladeErstausgabeVonHand()))
 
   if (errors.length) {
     for (const err of errors) console.error('  ✖', err)

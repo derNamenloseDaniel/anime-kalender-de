@@ -282,17 +282,23 @@ const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test 
 const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--log": 1, "--json": 1 }
 export function flagWache(argv) {
   let unbekannt = null
+  let wertFehler = null
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === "--help" || a === "-h") {
       console.log(`Aufruf: node tools/${NUTZUNG}`)
       return 0
     }
-    if (Object.hasOwn(FLAG_WERTE, a)) i += FLAG_WERTE[a]
-    else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
+    if (Object.hasOwn(FLAG_WERTE, a)) {
+      // N-722: fehlender Wert, Schalter als Wert oder bei --timeout eine Nicht-Zahl enden vor jedem Dateizugriff mit Exit 2 (Befund N-716: --json ohne Datei).
+      const w = argv[i + 1]
+      if (wertFehler === null && (w === undefined || /^--[A-Za-z]/.test(w))) wertFehler = `${a} braucht einen Wert, ${w === undefined ? "es kommt keiner" : `bekam den Schalter ${w}`}`
+      else if (wertFehler === null && a === "--timeout" && !/^-?\d+(\.\d+)?$/.test(w)) wertFehler = `--timeout braucht eine Zahl, bekam „${w}“`
+      i += FLAG_WERTE[a]
+    } else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
   }
-  if (unbekannt === null) return null
-  console.error(`mutationslaeufer.mjs: unbekanntes Flag ${unbekannt}, nichts getan.\nAufruf: node tools/${NUTZUNG}`)
+  if (unbekannt === null && wertFehler === null) return null
+  console.error(`mutationslaeufer.mjs: ${unbekannt === null ? wertFehler : `unbekanntes Flag ${unbekannt}`}, nichts getan.\nAufruf: node tools/${NUTZUNG}`)
   return 2
 }
 

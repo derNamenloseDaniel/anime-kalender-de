@@ -40,7 +40,7 @@ export function ergaenzeErstausgabeAusWikiUndHand({ titles }: {
     /* Von Hand, wo aniSearchs Datum nicht die Synchro meint (`data/erstausgabe-von-hand.yaml`). */
     for (const e of ladeErstausgabeVonHand()) {
       const title = e.anilistId ? titles.get(e.anilistId) : undefined
-      if (!title || !e.von || !e.sources?.length) continue
+      if (!title || !(e.von || e.zeitraum) || !e.sources?.length) continue
       title.deErstausgabe = handErstausgabe(e, title)
     }
   }

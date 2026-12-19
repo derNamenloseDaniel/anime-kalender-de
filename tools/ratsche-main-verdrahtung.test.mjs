@@ -80,15 +80,47 @@ try {
     const gesenkt = { ...eigen, code: Object.fromEntries(Object.entries(eigen.code).map(([p, n]) => [p, n - 1])) }
     const w = kulisse('stumm', code, 'grenzen/stumme-pfade-grenzen.json', eigen, gesenkt) // nicht unter tools/: eslint fände dort keine Quelldatei
     beide('stumme-pfade', 'stumme-pfade.mjs', ['--wurzel', w, '--grenzen', join(w, 'grenzen/stumme-pfade-grenzen.json'), '--git', w], /Neue stumme catch-Blöcke/)
+    // Netz: derselbe Wächter, origin/main fehlt und der Remote ist nicht erreichbar → Exit 3 mit Zeile „Netz: …“.
+    spawnSync('git', ['-C', w, 'update-ref', '-d', 'refs/remotes/origin/main'], { timeout: 30000, windowsHide: true })
+    const netz = lauf('stumme-pfade.mjs', ['--wurzel', w, '--grenzen', join(w, 'grenzen/stumme-pfade-grenzen.json'), '--git', w], ZUG)
+    assert.equal(netz.status, 3, `stumme-pfade ohne erreichbares main: Exit 3: ${netz.stdout}${netz.stderr}`)
+    assert.match(netz.stderr, /^Netz: origin\/main fehlt und ließ sich nicht holen/m)
+    console.log('  ✓ stumme-pfade: ohne erreichbares main Exit 3 mit Netz-Zeile')
   }
   {
-    // Fail closed im Wächter: PR nach zug, Grenzdatei im Repo, origin/main fehlt und ist nicht holbar → rot statt still grün.
-    const w = kulisse('ohne-main', { 'pipeline/a.ts': 'export const t = 1\n' }, 'tools/heute-utc-grenzen.json', { erlaubt: 1 }, { erlaubt: 2 })
+    // pipeline/check-erstausgabe-ankuendigung-bestand.ts (Bestandsprüfung, Exit 3 ohne Zeile „VERSTÖSSE“): Remote weg → 3, main erlaubt weniger → 1 mit „VERSTÖSSE“.
+    const w = kulisse('erstausgabe', { 'data/leer.yaml': "- anilistId: 1\n  von: '2018-11-15'\n" }, 'tools/erstausgabe-abruf-grenze.json', { erlaubt: 1 }, { erlaubt: 0 })
+    const grenze = join(w, 'tools/erstausgabe-abruf-grenze.json')
+    const ts = (env) => spawnSync(process.execPath, ['--import', 'tsx', join(TOOLS, '..', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts'), '--grenze', grenze, join(w, 'data/leer.yaml')], { encoding: 'utf8', timeout: 120000, windowsHide: true, cwd: join(TOOLS, '..'), env: { ...process.env, ...env } })
+    const gruen = ts(OHNE)
+    assert.equal(gruen.status, 0, `ohne Basis zug (eigene Grenze): grün: ${gruen.stdout}${gruen.stderr}`)
+    const rot = ts(ZUG)
+    assert.equal(rot.status, 1, `main erreichbar, erlaubt weniger: Exit 1: ${rot.stdout}${rot.stderr}`)
     spawnSync('git', ['-C', w, 'update-ref', '-d', 'refs/remotes/origin/main'], { timeout: 30000, windowsHide: true })
-    const r = lauf('heute-utc.mjs', ['--quelle', w, '--grenzen', join(w, 'tools/heute-utc-grenzen.json')], ZUG)
-    assert.equal(r.status, 1, `ohne main: rot: ${r.stdout}${r.stderr}`)
-    assert.match(r.stderr, /Grenze auf origin\/main nicht lesbar/)
-    console.log('  ✓ ohne holbares main: rot (fail closed)')
+    const netz = ts(ZUG)
+    assert.equal(netz.status, 3, `ohne erreichbares main: Exit 3: ${netz.stdout}${netz.stderr}`)
+    assert.match(netz.stderr, /^Netz: origin\/main fehlt und ließ sich nicht holen/m)
+    assert.doesNotMatch(netz.stdout, /VERSTÖSSE/, 'Netzfehler nie als „VERSTÖSSE: n“ zählen')
+    console.log('  ✓ erstausgabe-ankuendigung-bestand: Netz Exit 3 ohne VERSTÖSSE-Zeile, Verstoß Exit 1')
+  }
+  {
+    // Fail closed im Wächter: PR nach zug, Grenzdatei im Repo, origin/main fehlt und ist nicht holbar (Remote nicht erreichbar) → nie still grün:
+    // Exit 3 = nicht prüfbar (Netz) mit eigener Zeile „Netz: …“, in jedem Wächter mit wirksamOderNull (Soll-Literal 3; Verstoß bleibt Exit 1, siehe `beide`).
+    const g = (n) => ({ erlaubt: n, erlaubtIndirekt: 9, erlaubtVorgabe: 9, erlaubtLaufzeit: 9, erlaubtPipeline: 9, erlaubtIntern: 9 })
+    const faelle = [
+      ['heute-utc', 'heute-utc.mjs', { 'pipeline/a.ts': 'export const t = 1\n' }, 'tools/heute-utc-grenzen.json', { erlaubt: 1 }, { erlaubt: 2 }, (w, gd) => ['--quelle', w, '--grenzen', gd]],
+      ['uhr-in-tests', 'uhr-in-tests.mjs', { 'tools/a.test.mjs': 'console.log(1)\n' }, 'tools/uhr-in-tests-grenzen.json', g(1), g(2), (w, gd) => ['--quelle', w, '--grenzen', gd]],
+      ['design-klassen', 'design-klassen.mjs', { 'web/src/Knopf.tsx': '<b>y</b>\n' }, 'tools/design-klassen-grenzen.json', { vorkommen: { 'slate-': 1 } }, { vorkommen: { 'slate-': 2 } }, (w, gd) => ['--quelle', join(w, 'web/src'), '--grenzen', gd]],
+    ]
+    for (const [name, werkzeug, dateien, grenzPfad, eigen, main, args] of faelle) {
+      const w = kulisse(`ohne-main-${name}`, dateien, grenzPfad, eigen, main)
+      spawnSync('git', ['-C', w, 'update-ref', '-d', 'refs/remotes/origin/main'], { timeout: 30000, windowsHide: true })
+      const r = lauf(werkzeug, args(w, join(w, grenzPfad)), ZUG)
+      assert.equal(r.status, 3, `${name} ohne erreichbares main: Exit 3 (nicht prüfbar), nie grün, kein Verstoß: ${r.stdout}${r.stderr}`)
+      assert.match(r.stderr, /^Netz: origin\/main fehlt und ließ sich nicht holen .*nicht prüfbar, kein Urteil möglich \(Exit 3/m, name)
+      assert.doesNotMatch(r.stderr, /Grenze auf origin\/main nicht lesbar/, name)
+      console.log(`  ✓ ${name}: ohne erreichbares main Exit 3 mit Netz-Zeile`)
+    }
   }
 } finally {
   rmSync(ordner, { recursive: true, force: true })

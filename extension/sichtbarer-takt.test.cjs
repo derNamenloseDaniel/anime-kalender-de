@@ -12,6 +12,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const lies = (n) => readFileSync(`${__dirname}/${n}`, 'utf8')
 const fehler = []
@@ -311,7 +312,7 @@ for (const ms of [150, 250, 1000, 2000, 5000]) {
   const melder = /const LAUF_SCHLUESSEL = '([^']+)'/.exec(lies('melder.js'))?.[1]
   const leser = /akMerkerDa\('([^']+)'\)/.exec(lies('leser.js'))?.[1]
   pruefe('leser.js liest den Netflix-Merker unter dem Namen aus melder.js', Boolean(melder) && leser === melder, [leser, melder])
-  const amazon = /const PRIME_LAUF = '([^']+)'/.exec(lies('amazon.js'))?.[1]
+  const amazon = /const PRIME_LAUF = '([^']+)'/.exec(amazonQuelltext())?.[1]
   const aleser = /akMerkerDa\('([^']+)'\)/.exec(lies('amazon-leser.js'))?.[1]
   pruefe('amazon-leser.js liest den Prime-Merker unter dem Namen aus amazon.js', Boolean(amazon) && aleser === amazon, [aleser, amazon])
 }

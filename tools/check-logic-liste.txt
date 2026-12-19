@@ -1132,6 +1132,7 @@ pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
+pipeline/check-titles-eindeutschen-echt.ts
 pipeline/check-premiere-erstausgabe-regel.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
@@ -1168,6 +1169,7 @@ pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts
 pipeline/check-doppelte-werke-regel.ts
 pipeline/check-ohne-jeden-beleg-regel.ts
+pipeline/check-kalender-start-lasten.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts

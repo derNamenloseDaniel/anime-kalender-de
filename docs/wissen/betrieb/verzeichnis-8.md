@@ -13,4 +13,5 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Nacht-Merger: Ankerprüfung bei 300 oder mehr Dateien im Vergleich (N-366, 13.12.2026)](nacht-merger-ankerpruefung-bei-300-oder-mehr-dateien-im.md)
 - [Hauptthread messen ohne Server: tools/hauptthread-messen.mjs, nicht gleich Lighthouse (19.12.2026, N-610)](hauptthread-messen-ohne-server-19-12-2026.md)
 - [Seite „Titel“: Liste hinter dem Panel aus der Kopfdatei, große Dateien nach den Kachelbildern (19.12.2026, N-640)](titel-liste-aus-kopfdatei-19-12-2026.md)
+- [Hauptthread vergleichen im Wechselbetrieb: tools/hauptthread-vergleich.mjs, Vorzeichentest je Kennzahl (19.12.2026, N-649)](hauptthread-vergleich-wechselbetrieb-19-12-2026.md)
 - [Exit 3 = nicht prüfbar (Netz): Sammler wiederholen einmal (19.12.2026, N-628)](exit-3-nicht-pruefbar-netz-wird-einmal-wiederholt-19-12-2026.md)

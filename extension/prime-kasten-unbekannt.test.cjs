@@ -10,6 +10,7 @@
  */
 const vm = require('node:vm')
 const { lies, ausschnitt, handlerKompilieren } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -21,7 +22,7 @@ function pruefe(name, ok, gefunden) {
 const k = vm.createContext({ Date, String, Number, Boolean, Object, JSON, Math, Set })
 k.globalThis = k
 vm.runInContext(lies('prime-region.js'), k)
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 
 console.log('Unbekannte Seite: Knopf weg?')
 /* Grundfall: nichts spricht für den Knopf, aber Liste geladen und Prime-Video-Merkmal da → bleibt (unbekannte Seite). */

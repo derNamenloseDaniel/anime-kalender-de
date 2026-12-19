@@ -2,21 +2,32 @@
  * Rechnet die Abrufdaten der TMDB-Bilddateien nach (`inhaltAm`, 13.10.2026): Ein Datum darf nicht nach dem Tag des Commits liegen, in dem der
  * Eintrag samt Datum zuerst steht — geholt wird vor dem Einchecken, nie danach. Das fängt ein erfundenes oder zu junges Datum (auch ein zu spät
  * nachgetragenes für Altbestand, `tools/tmdb-bilddatum.mjs`). Eine flache Git-Kopie sieht nur spätere Commits und prüft dadurch milder, nie strenger.
+ * Netz (19.12.2026, PR 7322/7331): Im teilweisen Checkout holt git fehlende Dateifassungen aus dem Netz (`verlaufAusGit`: gesammelt vorgeladen, je Aufruf
+ * mit Frist). Bleibt das Netz aus, steht „nicht prüfbar (Netz)“ und Exit 3 — kein Verstoß (Exit 1) und nie „VERSTÖSSE: 0“.
  * Aufruf: `npm run check:bestand-liste`.
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { DATEIEN, erstesAuftreten, verlaufAusGit } from './tmdb-bilddatum.mjs'
+import { DATEIEN, erstesAuftreten, GitNetzFehler, verlaufAusGit } from './tmdb-bilddatum.mjs'
 
-/** Rechnet alle Dateien nach. Gibt `{ code, verstoesse, aus, fehler }` zurück (Zeilen für stdout und stderr, nichts gedruckt). */
-export function pruefeBestand(wurzel) {
+export const EXIT_NETZ = 3
+
+/** Rechnet alle Dateien nach; `optionen` (`wurzel`, `git`, `holen`) reicht an `verlaufAusGit` weiter. Gibt `{ code, verstoesse, aus, fehler }` zurück (Zeilen, nichts gedruckt; `verstoesse` ist bei Netzfehler null: dann gibt es keine Zeile „VERSTÖSSE“). */
+export function pruefeBestand(wurzel, optionen = {}) {
   const aus = []
   const fehler = []
   let verletzt = 0
   for (const { datei } of DATEIEN) {
     const daten = JSON.parse(readFileSync(join(wurzel, datei), 'utf8'))
-    const verlauf = verlaufAusGit(datei)
+    let verlauf
+    try {
+      verlauf = verlaufAusGit(datei, { ...optionen, wurzel })
+    } catch (e) {
+      if (!(e instanceof GitNetzFehler)) throw e
+      fehler.push(`  ? ${datei}: ${e.message}`, '\nTMDB-Bilddatum (Bestand): nicht prüfbar (Netz) — Git-Objekte nicht nachladbar; kein Urteil, bitte den Lauf wiederholen.')
+      return { code: EXIT_NETZ, verstoesse: null, aus, fehler }
+    }
     let geprueft = 0
     for (const [id, e] of Object.entries(daten)) {
       if (!e?.inhaltAm) continue
@@ -42,6 +53,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { code, verstoesse, aus, fehler } = pruefeBestand(join(import.meta.dirname, '..'))
   for (const z of aus) console.log(z)
   for (const z of fehler) console.error(z)
-  console.log(`VERSTÖSSE: ${verstoesse}`)
+  if (verstoesse !== null) console.log(`VERSTÖSSE: ${verstoesse}`)
   process.exit(code)
 }

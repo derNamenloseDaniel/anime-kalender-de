@@ -5,10 +5,9 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-tmdb-folgen-liste.ts`
  */
 import { folgenListen } from './bau/08-news-tv.ts'
-import { releasesAusTvProgramm } from './lib/tv-termine.ts'
+import { releasesAusTvProgramm, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
 import { tmdbFolgenListen, wikiMitTmdbAnhang } from './lib/tmdb-folgen-liste.ts'
 import { staffelListenAusAnhang } from './lib/staffel-listen.ts'
-import type { WikiListen } from './lib/tv-termine.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -63,6 +62,12 @@ const liste3 = (...anzahl: number[]) => anzahl.flatMap((n, s) => Array.from({ le
 const teilen = (id: number, titelListe: Map<number, Title>, groessen: number[], wiki: ReturnType<typeof liste3>, ab: number) =>
   staffelListenAusAnhang({ [id]: { seite: 'Test (Anime)/Episodenliste', folgen: wiki, anhang: { ab, url: 'https://www.themoviedb.org/tv/9' } } }, titelListe, { [id]: staffeln(groessen) })
 const nrDtListe = (l: WikiListen[string] | undefined) => l?.folgen.map((f) => `${f.nr}:${f.dt}`).join()
+// staffelReihe: TV-Staffeln der eigenen Reihe nach Jahr, ohne Film und ohne fremde Reihe.
+const gemischt = staffelTitel(100, 3, 2, 2)
+gemischt.set(105, { id: 105, franchiseId: 100, format: 'MOVIE', episodes: 1, jpYear: 2015 } as Title)
+gemischt.set(900, { id: 900, franchiseId: 900, format: 'TV', episodes: 12, jpYear: 2013 } as Title)
+pruefe('staffelReihe: Reihe 100 = Staffeln 100, 101, 102 nach Jahr, ohne Film 105 und fremde Reihe 900', staffelReihe(gemischt.get(101)!, gemischt).map((t) => t.id).join() === '100,101,102', staffelReihe(gemischt.get(101)!, gemischt).map((t) => t.id))
+pruefe('staffelReihe: fremde Reihe 900 allein', staffelReihe(gemischt.get(900)!, gemischt).map((t) => t.id).join() === '900')
 // Reihe 100: Staffeln 3 + 2 + 2 Folgen, Liste 1 bis 9 (Wikipedia 1 bis 5, TMDB ab 6); Nr. 8 und 9 gehören keiner Kennung.
 const geteilt = teilen(100, staffelTitel(100, 3, 2, 2), [3, 2, 2, 5], liste3(3, 2, 2, 2), 6)
 pruefe('Aufteilen: Staffel 1 behält Nr. 1 bis 3, Wikipedia-Seite, kein Anhang', nrDtListe(geteilt['100']) === '1:S1E1,2:S1E2,3:S1E3' && geteilt['100']?.seite === 'Test (Anime)/Episodenliste' && geteilt['100'].anhang === undefined, geteilt['100'])

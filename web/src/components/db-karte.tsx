@@ -11,6 +11,7 @@ import { istOhneBelegteSynchro } from '../lib/titel-sortierung.ts'
 import { teilenZiel } from '@shared/teilen.ts'
 import { HideEye } from './ui.tsx'
 import { KartenCover, KartenText } from './db-karte-teile.tsx'
+import type { KachelBildPlan } from '../lib/kachel-bild.ts'
 
 export interface DbKarteProps {
   main: Title
@@ -33,6 +34,8 @@ export interface DbKarteProps {
   /** Die Staffel, die die Kachel meint: sie wird geöffnet (sonst `main`), `staffel` ist ihre Beschriftung („Staffel 2"). */
   titelId?: number
   staffel?: string
+  /** Wann das Cover der Kachel lädt (die ersten Kacheln der Liste sofort, späte erst nach den ersten Bildern); ohne Angabe: lazy. */
+  bildPlan?: KachelBildPlan
 }
 
 interface AusgeblendeteKarteProps {
@@ -64,7 +67,7 @@ function kartenKlassen(keinDub: boolean, favorite: boolean): string {
 }
 
 /** Eine Kachel der Datenbank (oder, ausgeblendet, ihr Platzhalter). */
-export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen }: DbKarteProps) {
+export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan }: DbKarteProps) {
   const { t } = useLang()
   const releases = members.flatMap((m) => data.releasesByTitle.get(m.id) ?? [])
   const status = titleStatus(releases, today, main)
@@ -122,6 +125,7 @@ export function DbKarte({ main, members, data, today, grouped, favorites, hidden
           share={share}
           copiedSlug={copiedSlug}
           grouped={grouped}
+          bildPlan={bildPlan}
         />
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-2">

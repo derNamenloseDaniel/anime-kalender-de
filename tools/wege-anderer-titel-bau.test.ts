@@ -80,6 +80,20 @@ pruefe('JustWatch führt Pluto nur in Staffel 1: Pluto fällt', !mitJw(25, jwSta
 pruefe('Titel ohne bekannte Folgenzahl (Black Clover Staffel 2): die JustWatch-Nummer allein belegt nichts, Pluto fällt', !mitJw(undefined, jwStaffel(2, 51, PLUTO)).includes('Pluto TV'))
 pruefe('JustWatch-Staffel führt eine andere Seite: Pluto fällt', !mitJw(25, jwStaffel(2, 25, NETFLIX)).includes('Pluto TV'))
 
+/* Zwei Titel derselben JustWatch-Serie, an verschiedenen Tagen abgerufen: der neuere Abruf (Staffel 2 führt Pluto) gilt für beide. */
+const alt = { jwId: 'ts1', geprueftAm: '2026-11-23', staffeln: [{ nr: 2, folgen: 25, angebote: [{ url: NETFLIX }] }] }
+const neu = { jwId: 'ts1', geprueftAm: '2026-12-10', staffeln: [{ nr: 2, folgen: 25, angebote: [{ url: PLUTO }] }] }
+const zweiAbrufe = (jw2: Record<string, typeof alt>) => {
+  const m = bau()
+  m.get(2)!.episodes = 25
+  entferneWegeAndererTitel(m, undefined, jw2)
+  return (m.get(2)!.watchLinks ?? []).map((w) => w.name)
+}
+pruefe('Eigener Abruf alt, Abruf derselben Serie neuer: der neuere gilt, Pluto bleibt', zweiAbrufe({ '2': alt, '9': neu }).includes('Pluto TV'))
+pruefe('Eigener Abruf neu, Abruf derselben Serie älter: der neuere gilt, Pluto bleibt', zweiAbrufe({ '2': neu, '9': alt }).includes('Pluto TV'))
+pruefe('Abruf einer anderen Serie zählt nicht', !zweiAbrufe({ '2': alt, '9': { ...neu, jwId: 'ts2' } }).includes('Pluto TV'))
+pruefe('Ein noch neuerer Abruf ohne Staffelliste ersetzt die Staffelliste nicht', zweiAbrufe({ '2': alt, '9': neu, '10': { jwId: 'ts1', geprueftAm: '2026-12-20' } as never }).includes('Pluto TV'))
+
 const jwRoh = (staffeln: { nr?: number; folgen?: number; angebote: { url?: string }[] }[]) => ({ '2': { staffeln } })
 const ohneNummer = (jw: ReturnType<typeof jwRoh>, episodes: number | undefined) => {
   const m = bau()

@@ -8,7 +8,23 @@ import { log, readJson } from '../lib/util.ts'
 const PRIME_KANAL_WEG = /^(?:Amazon Prime|Prime Video) \(.+\)$/i
 
 /** Was dieser Schritt von JustWatch liest: je Titelkennung die Staffeln mit Folgenzahl und Angeboten (`data/justwatch-audio.json`). */
-export type JwStaffelnBestand = Record<string, { staffeln?: { nr?: number; folgen?: number; angebote?: { url?: string }[] }[] }>
+export type JwStaffelnBestand = Record<string, { jwId?: string; geprueftAm?: string; staffeln?: JwStaffel[] }>
+type JwStaffel = { nr?: number; folgen?: number; angebote?: { url?: string }[] }
+
+/**
+ * Die Staffeln je JustWatch-Serie (`jwId`) aus dem jüngsten Befund: Alle Titel einer Serie tragen dieselbe Staffelliste, abgerufen aber an
+ * verschiedenen Tagen (Fruits Basket: Pluto TV am 23.11. nur Staffel 1, am 10.12. Staffel 1 und 2). Es gilt der neueste Abruf.
+ */
+function neuesteStaffeln(jw: JwStaffelnBestand): Map<string, JwStaffel[]> {
+  const stand = new Map<string, string>()
+  const aus = new Map<string, JwStaffel[]>()
+  for (const e of Object.values(jw)) {
+    if (!e.jwId || !e.staffeln?.length || (stand.get(e.jwId) ?? '') > (e.geprueftAm ?? '')) continue
+    stand.set(e.jwId, e.geprueftAm ?? '')
+    aus.set(e.jwId, e.staffeln)
+  }
+  return aus
+}
 
 /**
  * Führt JustWatch diese Seite **in der Staffel dieses Titels**? Nur wenn die Staffelnummer des Titelnamens bei JustWatch dieselbe Folgenzahl trägt
@@ -16,10 +32,10 @@ export type JwStaffelnBestand = Record<string, { staffeln?: { nr?: number; folge
  * mehrere Staffeln; dann gehört der Weg dazu, auch wenn der Pfad (`/season/1/episode/…`) nur die erste Folge nennt. Ohne bekannte Folgenzahl
  * (Black Clover Staffel 2: JustWatch-Nummer 2 ist dort die alte Staffel 2) bleibt es beim Entfernen: die Nummer allein belegt nichts.
  */
-function jwFuehrtSeiteInStaffel(jw: JwStaffelnBestand, t: Title, staffel: number | undefined, kern: string): boolean {
+function jwFuehrtSeiteInStaffel(staffeln: readonly JwStaffel[], t: Title, staffel: number | undefined, kern: string): boolean {
   if (staffel === undefined || !t.episodes) return false
   const serie = serieKern(kern)
-  return (jw[String(t.id)]?.staffeln ?? []).some((s) => s.nr === staffel && s.folgen === t.episodes && (s.angebote ?? []).some((a) => a.url && serieKern(seitenKern(a.url)) === serie))
+  return staffeln.some((s) => s.nr === staffel && s.folgen === t.episodes && (s.angebote ?? []).some((a) => a.url && serieKern(seitenKern(a.url)) === serie))
 }
 
 /** Die Serie hinter einer Folgenadresse: Pluto TV führt je Staffel `…/series/x/season/2/episode/…`, dieselbe Serie trägt alle Staffeln. */
@@ -40,6 +56,7 @@ export function entferneWegeAndererTitel(
   const jeReihe = new Map<number, Title[]>()
   for (const t of titles.values()) if (t.franchiseId !== undefined) jeReihe.set(t.franchiseId, [...(jeReihe.get(t.franchiseId) ?? []), t])
   const zaehler: Record<FremderWeg, number> = { adresse: 0, staffel: 0 }
+  const neueste = neuesteStaffeln(jw)
   for (const t of titles.values()) {
     if (!t.watchLinks?.length) continue
     const geschwister: Geschwister[] = (jeReihe.get(t.franchiseId ?? -1) ?? [])
@@ -51,9 +68,11 @@ export function entferneWegeAndererTitel(
       }))
     const eigene = seitenKerne((t.streams ?? []).map((s) => s.url))
     const staffel = staffelAusName(t)
+    const eintrag = jw[String(t.id)]
+    const jwStaffeln = (eintrag?.jwId ? neueste.get(eintrag.jwId) : undefined) ?? eintrag?.staffeln ?? []
     t.watchLinks = t.watchLinks.filter((w) => {
       if (handAdressen.has(seitenKern(w.url)) || PRIME_KANAL_WEG.test(w.name)) return true
-      if (jwFuehrtSeiteInStaffel(jw, t, staffel, seitenKern(w.url))) return true
+      if (jwFuehrtSeiteInStaffel(jwStaffeln, t, staffel, seitenKern(w.url))) return true
       const grund = wegVonAnderemTitel(w.url, eigene, staffel, geschwister)
       if (grund) zaehler[grund]++
       return !grund

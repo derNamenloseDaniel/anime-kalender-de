@@ -91,6 +91,20 @@ function umbiegen(fall) {
   }
 }
 
+/** Liest den Zustand der Seite (läuft im Browser, darum in sich geschlossen): Platzhalter, Sichtbarkeit des Fußes, Anzahl „Lädt …“-Hinweise. */
+function zustandLesen() {
+  return {
+    platz: document.querySelectorAll('[data-ladeplatz]').length,
+    fuss: document.querySelector('footer') ? getComputedStyle(document.querySelector('footer')).visibility : 'fehlt',
+    hinweis: [...document.querySelectorAll('main [role="status"]')].filter((k) => k.textContent === 'Lädt …').length,
+  }
+}
+
+/** Wartet, bis der Fall seinen Zustand erreicht haben muss. */
+async function auswarten(seite, fall) {
+  await seite.waitForTimeout(fall.warteMs)
+}
+
 /** Lädt jeden Fall in frischem Kontext und liefert { name, platz, fuss, hinweis, ok }. */
 export async function ladefehlerMessen({ dist, profil }) {
   const browser = await chromium.launch()
@@ -103,12 +117,8 @@ export async function ladefehlerMessen({ dist, profil }) {
       await ctx.route(fall.datei, umbiegen(fall))
       const seite = await ctx.newPage()
       await seite.goto(`${BASIS}${fall.route}`, { waitUntil: 'load' })
-      await seite.waitForTimeout(fall.warteMs)
-      const zustand = await seite.evaluate(() => ({
-        platz: document.querySelectorAll('[data-ladeplatz]').length,
-        fuss: document.querySelector('footer') ? getComputedStyle(document.querySelector('footer')).visibility : 'fehlt',
-        hinweis: [...document.querySelectorAll('main [role="status"]')].filter((k) => k.textContent === 'Lädt …').length,
-      }))
+      await auswarten(seite, fall)
+      const zustand = await seite.evaluate(zustandLesen)
       ergebnisse.push({ name: fall.name, ...zustand, ok: fussUrteil(zustand, fall.erwartet, fall.hinweis) })
       await ctx.close()
     }

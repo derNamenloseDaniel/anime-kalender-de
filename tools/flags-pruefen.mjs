@@ -15,26 +15,42 @@ const ALS_FLAG = /^-[A-Za-z-]/
 const ALS_SCHALTER = /^--[A-Za-z]/
 const ALS_ZAHL = /^-?\d+(\.\d+)?$/
 
+/** Stellen der `anzahl` Werte nach `argv[i]`; die `zwischen`-Schalter (Flags ohne Wert) davor und dazwischen zählen nicht als Wert. */
+function wertStellen(argv, i, anzahl, zwischen) {
+  const stellen = []
+  let j = i
+  for (let k = 0; k < anzahl; k++) {
+    j++
+    while (zwischen.includes(argv[j])) j++
+    stellen.push(j)
+  }
+  return stellen
+}
+
 /** Erstes Problem der Werte von `argv[i]` oder null: fehlender Wert, Schalter als Wert, Nicht-Zahl bei Zahl-Flags (N-722). */
-function wertProblem(argv, i, anzahl, zahl) {
-  for (let k = 1; k <= anzahl; k++) {
-    const w = argv[i + k]
+function wertProblem(argv, i, stellen, zahl) {
+  for (let k = 0; k < stellen.length; k++) {
+    const w = argv[stellen[k]]
     if (w === undefined || ALS_SCHALTER.test(w)) return { art: 'wertfehlt', flag: argv[i], wert: w }
-    if (zahl && k === 1 && !ALS_ZAHL.test(w)) return { art: 'keinezahl', flag: argv[i], wert: w }
+    if (zahl && k === 0 && !ALS_ZAHL.test(w)) return { art: 'keinezahl', flag: argv[i], wert: w }
   }
   return null
 }
 
-/** `{ art: 'ok' | 'hilfe' | 'unbekannt' | 'wertfehlt' | 'keinezahl', flag }`; Hilfe gewinnt vor einem unbekannten Flag, dieses vor Wertfehlern. */
-export function pruefeFlags(argv, bekannt, zahlen = []) {
+/**
+ * `{ art: 'ok' | 'hilfe' | 'unbekannt' | 'wertfehlt' | 'keinezahl', flag }`; Hilfe gewinnt vor einem unbekannten Flag, dieses vor Wertfehlern.
+ * `zwischen`: Schalter ohne Wert, die zwischen einem Flag und seinen Werten stehen dürfen (`--schieben --mit-neuen <datei> 3 2`); sie zählen nicht als Wert.
+ */
+export function pruefeFlags(argv, bekannt, zahlen = [], zwischen = []) {
   let unbekannt = null
   let wert = null
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--help' || a === '-h') return { art: 'hilfe' }
     if (Object.hasOwn(bekannt, a)) {
-      wert ??= wertProblem(argv, i, bekannt[a], zahlen.includes(a))
-      i += bekannt[a]
+      const stellen = wertStellen(argv, i, bekannt[a], zwischen)
+      wert ??= wertProblem(argv, i, stellen, zahlen.includes(a))
+      i = Math.max(i, ...stellen.filter((j) => j < argv.length))
     } else if (ALS_FLAG.test(a) && unbekannt === null) unbekannt = a
   }
   if (unbekannt !== null) return { art: 'unbekannt', flag: unbekannt }
@@ -42,8 +58,8 @@ export function pruefeFlags(argv, bekannt, zahlen = []) {
 }
 
 /** Gibt den Exit-Code zurück (0 Hilfe, 2 unbekanntes Flag) oder `null`, wenn das Werkzeug normal weiterlaufen darf. */
-export function flagWache(argv, { name, nutzung, bekannt, zahlen = [] }) {
-  const u = pruefeFlags(argv, bekannt, zahlen)
+export function flagWache(argv, { name, nutzung, bekannt, zahlen = [], zwischen = [] }) {
+  const u = pruefeFlags(argv, bekannt, zahlen, zwischen)
   if (u.art === 'hilfe') {
     console.log(`Aufruf: node tools/${nutzung}`)
     return 0

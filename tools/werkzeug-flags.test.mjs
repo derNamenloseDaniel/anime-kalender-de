@@ -50,6 +50,17 @@ assert.deepEqual(pruefeFlags(['--timeout', 'abc'], { '--timeout': 1 }), { art: '
 assert.deepEqual(pruefeFlags(['--quatsch', '--test'], bk), { art: 'unbekannt', flag: '--quatsch' }, 'unbekanntes Flag vor Wertfehler')
 assert.deepEqual(pruefeFlags(['--schieben', 'd', '1'], { '--schieben': 3 }), { art: 'wertfehlt', flag: '--schieben', wert: undefined }, 'Wert 3 von 3 fehlt')
 assert.deepEqual(pruefeFlags(['--schieben', 'd', '1', '-1'], { '--schieben': 3 }), { art: 'ok' }, 'drei Werte, einer negativ')
+// Schalter zwischen Flag und Werten (Befund Lauf 50468034667: `--schieben --mit-neuen <datei> 3 2` lief rot); nur die deklarierten Schalter, die Werte bleiben gezählt.
+const sk = { '--schieben': 3, '--mit-neuen': 0 }
+assert.deepEqual(pruefeFlags(['--schieben', '--mit-neuen', 'a.ts', '3', '2'], sk, [], ['--mit-neuen']), { art: 'ok' }, 'gültig: deklarierter Schalter zwischen Flag und Werten')
+assert.deepEqual(pruefeFlags(['--schieben', 'a.ts', '--mit-neuen', '3', '--mit-neuen', '2'], sk, [], ['--mit-neuen']), { art: 'ok' }, 'gültig: deklarierter Schalter mitten in den Werten')
+assert.deepEqual(pruefeFlags(['--schieben', 'a.ts', '3', '2', '--mit-neuen'], sk, [], ['--mit-neuen']), { art: 'ok' }, 'gültig: Schalter hinter den Werten')
+assert.deepEqual(pruefeFlags(['--schieben', '--mit-neuen', 'a.ts', '3', '2'], sk), { art: 'wertfehlt', flag: '--schieben', wert: '--mit-neuen' }, 'ohne Deklaration bleibt der Schalter als Wert ein Fehler')
+assert.deepEqual(pruefeFlags(['--schieben', '--mit-neuen', 'a.ts', '3', '2'], sk, [], ['--andere']), { art: 'wertfehlt', flag: '--schieben', wert: '--mit-neuen' }, 'nur der deklarierte Schalter ist erlaubt')
+assert.deepEqual(pruefeFlags(['--schieben', 'a.ts', '3', '--mit-neuen'], sk, [], ['--mit-neuen']), { art: 'wertfehlt', flag: '--schieben', wert: undefined }, 'der Schalter ersetzt keinen fehlenden Wert')
+assert.deepEqual(pruefeFlags(['--schieben', '--mit-neuen', 'a.ts', '3', '--liste'], { ...sk, '--liste': 0 }, [], ['--mit-neuen']), { art: 'wertfehlt', flag: '--schieben', wert: '--liste' }, 'ein anderer Schalter als Wert bleibt Fehler')
+assert.deepEqual(pruefeFlags(['--schieben', '--mit-neuen', 'a.ts', '3', '2', '--quatsch'], sk, [], ['--mit-neuen']), { art: 'unbekannt', flag: '--quatsch' }, 'Flag nach den Werten wird weiter geprüft')
+assert.deepEqual(pruefeFlags(['--schieben', '--mit-neuen', 'a.ts', '3', '-x'], sk, [], ['--mit-neuen']), { art: 'ok' }, 'gültig: der letzte Wert hinter dem Schalter wird übersprungen')
 const fehlerText = (argv) => {
   const zeilen = []
   const { error } = console
@@ -58,6 +69,11 @@ const fehlerText = (argv) => {
     const code = flagWache(argv, { name: 'x.mjs', nutzung: 'x.mjs', bekannt: { '--json': 1, '--timeout': 1 }, zahlen: ['--timeout'] })
     return { code, text: zeilen.join('\n') }
   } finally { console.error = error }
+}
+const stummWache = (argv, opt) => {
+  const { error } = console
+  console.error = () => {}
+  try { return flagWache(argv, opt) } finally { console.error = error }
 }
 const ohneWert = fehlerText(['l.json', '--json'])
 assert.equal(ohneWert.code, 2)
@@ -68,6 +84,8 @@ assert.match(schalterWert.text, /bekam den Schalter --timeout/)
 const keineZahl = fehlerText(['--timeout', 'abc'])
 assert.equal(keineZahl.code, 2)
 assert.match(keineZahl.text, /braucht eine Zahl, bekam „abc“/)
+assert.equal(flagWache(['--schieben', '--mit-neuen', 'a.ts', '3', '2'], { name: 'x', nutzung: 'x', bekannt: sk, zwischen: ['--mit-neuen'] }), null, 'flagWache reicht zwischen durch')
+assert.equal(stummWache(['--schieben', '--mit-neuen', 'a.ts', '3', '2'], { name: 'x', nutzung: 'x', bekannt: sk }), 2, 'ohne zwischen: Exit 2')
 assert.equal(fehlerText(['l.json', '--json', 'a.json', '--timeout', '20']).code, null)
 assert.equal(fehlerText(['--timeout', '1', '--json', 'a.json']).code, null)
 console.log('  ✓ reine Regel')

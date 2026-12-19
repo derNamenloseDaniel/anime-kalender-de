@@ -1,4 +1,4 @@
-/** Gemeinsame Typen und Pfade des Faktensammlers für eigene deutsche Handlungstexte (docs/wissen/datensatz.md, „Eigene Handlungstexte“). */
+/** Gemeinsame Typen und Pfade des Faktensammlers für eigene deutsche Handlungstexte (docs/wissen/datensatz/eigene-handlungstexte-faktensammler-faktenkarte-wortnaehe.md, „Eigene Handlungstexte“). */
 
 /** Nicht getrackter Ordner (`data/cache/` steht in `.gitignore`): Quelltexte und Faktenkarten gehören nie ins Repo. */
 export const CACHE = 'data/cache/handlung-fakten'

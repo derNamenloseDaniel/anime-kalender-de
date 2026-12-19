@@ -5,7 +5,7 @@
  *   npx tsx tools/handlung-luecken.ts            Zahlen und Liste
  *   npx tsx tools/handlung-luecken.ts --kurz     nur Zahlen
  *
- * Endet mit Exit 0 (Messlauf). Weiter: `tools/handlung-fakten.ts` sammelt die Fakten. Doku: docs/wissen/datensatz.md, „Eigene Handlungstexte“.
+ * Endet mit Exit 0 (Messlauf). Weiter: `tools/handlung-fakten.ts` sammelt die Fakten. Doku: docs/wissen/datensatz/eigene-handlungstexte-faktensammler-faktenkarte-wortnaehe.md, „Eigene Handlungstexte“.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { findeLuecken } from './handlung-fakten/luecken.ts'

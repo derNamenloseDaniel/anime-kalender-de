@@ -1,0 +1,3 @@
+## Block 9: `synchro-schwach` (17.11.2026)
+
+- **Klasse geprüft, keine Ursache gefunden (81 offen):** `belegstaerke()` auf alle 81 Titel mit den Signalen aus `ladeBelegsignale()` gerechnet: bei allen bleibt es `low` (kein Anbieter-`dub`, keine Kartei, kein TV, kein Forum, kein deErstausgabe; JustWatch-Menge im Lauf ohne Cache leer, nicht geprüft). Die Handbelege mit `dub: true` (102349, 102350, 103631, 184591, 5000001, 5000003) sind Amazon-Kanal-Titel („Amazons Sprachangabe ist hier kein Beleg“) und zählen laut Regel nicht. Disc-Händler (6855 „Deutsche Tonspur“, 177132 „laut Anime2You“) sind Spur, nicht Beleg (Skill `synchro-belegen`). Eine Lockerung wäre eine Regeländerung, kein Fehler.

@@ -1,6 +1,6 @@
 ## Quellenprüfung für die Mängel-Lösungskarte (21.11.2026)
 
-Auftrag `maengel-wege-2111`; Ergebnis je Mängelart in `maengel.md`, „Lösungskarte: Wege zu vollen Daten“. Nur Stichproben, kein Massenabruf, kein aniSearch-Seitenabruf, keine Netflix-Serienseite.
+Auftrag `maengel-wege-2111`; Ergebnis je Mängelart in `maengel/loesungskarte-wege-zu-vollen-daten-21-11-2026.md`, „Lösungskarte: Wege zu vollen Daten“. Nur Stichproben, kein Massenabruf, kein aniSearch-Seitenabruf, keine Netflix-Serienseite.
 
 **Geprüft und brauchbar**
 

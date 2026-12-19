@@ -1,0 +1,8 @@
+# Bau und Anzeige — Verzeichnis 5 von 5
+
+Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [datensatz.md](../datensatz.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Wege: leere Adresse aus JustWatch füllen (14.12.2026, Auftrag N-385)](wege-leere-adresse-aus-justwatch-fuellen-14-12-2026-auftrag.md)
+- [Folgenzahl ausgebliebener CR-Folgen (14.12.2026)](folgenzahl-ausgebliebener-cr-folgen-14-12-2026.md)
+- [Befund des Sammlers kommt auch an spät entstandenen Crunchyroll-Wegen an (16.12.2026, Auftrag N-414)](befund-des-sammlers-kommt-auch-an-spaet-entstandenen.md)
+- [Unterreihen: eigene Staffelfolge für Baki und Ghost in the Shell (18.12.2026, Auftrag…](unterreihen-eigene-staffelfolge-fuer-baki-und-ghost-in-the.md)

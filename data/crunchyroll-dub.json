@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-19T14:13:39.503Z",
+  "scrapedAt": "2026-12-19T15:03:17.295Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -68540,7 +68540,7 @@
       "seriesId": "GRE50KV36",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-12",
+      "geprueftAm": "2026-12-19",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -69619,10 +69619,10 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00385471JAJP",
-          "folgen": 11,
-          "kacheln": 11,
-          "deutsch": 6,
-          "fremd": 3,
+          "folgen": 12,
+          "kacheln": 12,
+          "deutsch": 7,
+          "fremd": 2,
           "deutscheFassung": true,
           "deutscheFolgen": [
             {
@@ -69660,11 +69660,18 @@
               "guid": "GE00385477DEDE",
               "laufend": 6,
               "verfuegbarAb": "2026-12-12T15:00:00Z"
+            },
+            {
+              "nummer": 177,
+              "guid": "GE00385478DEDE",
+              "laufend": 7,
+              "verfuegbarAb": "2026-12-19T15:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00385478DEDE",
         "GE00385477DEDE",
         "GE00385476DEDE",
         "GE00385475DEDE",

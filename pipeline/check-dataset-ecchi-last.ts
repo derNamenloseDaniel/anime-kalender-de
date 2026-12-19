@@ -20,7 +20,7 @@ const rel = (slug: string, titleId: number, extra: object = {}) => ({ slug, titl
 const ev = (id: string, titleId: number, date: string, extra: object = {}) => ({ id, releaseSlug: id, titleId, date, ...extra })
 const dateien: Record<string, unknown> = {
   'titles-core.json': KERN,
-  'releases.json': [rel('r-a', 1), rel('r-b', 2), rel('r-c', 99), rel('r-d', 3), rel('r-e', 4), rel('r-omu1', 1, { sprache: 'omu' }), rel('r-omu2', 2, { sprache: 'omu' })],
+  'releases.json': [rel('r-a', 1), rel('r-b', 2), rel('r-c', 99), rel('r-d', 3), rel('r-e', 4), rel('r-omu1', 1, { sprache: 'omu' }), rel('r-omu2', 2, { sprache: 'omu' }), rel('r-omu3', 1, { sprache: 'omu' })],
   'events.json': [ev('e1', 1, '2999-01-01'), ev('e2', 2, '2999-01-01'), ev('e3', 99, '2999-01-02'), ev('e4', 3, '2999-01-02'), ev('e5', 4, '2999-01-03'), ev('e6', 2, '2999-01-03', { sprache: 'omu' }), ev('e7', 1, '2999-01-01', { sprache: 'omu' })],
   'meta.json': { genres: ['Comedy', 'Ecchi', 'Fantasy'] },
   'titles.json': [titel(1, ['Comedy'], { synopsis: 'voll-1' }), titel(2, ['Ecchi'], { synopsis: 'voll-2' }), titel(3, ['Drama'], { synopsis: 'voll-3' }), titel(5, ['Ecchi']), titel(6, ['Drama']), titel(7, undefined)],
@@ -56,7 +56,7 @@ pruefe('releaseBySlug trägt alle deutschen Releases (auch die des Ecchi-Titels)
 pruefe('Termine: Ecchi und nur Untertitel fallen weg', d.events.map((e) => e.id), ['e1', 'e3', 'e4'])
 pruefe('eventsByDate nur mit sichtbaren Terminen', [...d.eventsByDate].map(([k, v]) => [k, v.map((e) => e.id)]), [['2999-01-01', ['e1']], ['2999-01-02', ['e3', 'e4']]])
 pruefe('releasesByTitle trägt auch den Ecchi-Titel', [...d.releasesByTitle].map(([k, v]) => [k, v.map((r) => r.slug)]), [[1, ['r-a']], [2, ['r-b']], [99, ['r-c']], [3, ['r-d']], [4, ['r-e']]])
-pruefe('nurUntertitelByTitle', [...d.nurUntertitelByTitle].map(([k, v]) => [k, v.map((r) => r.slug)]), [[1, ['r-omu1']], [2, ['r-omu2']]])
+pruefe('nurUntertitelByTitle', [...d.nurUntertitelByTitle].map(([k, v]) => [k, v.map((r) => r.slug)]), [[1, ['r-omu1', 'r-omu3']], [2, ['r-omu2']]])
 pruefe('Genre-Liste ohne Ecchi', d.meta.genres, ['Comedy', 'Fantasy'])
 pruefe('Versteckte Titel für den Suchhinweis', versteckteEcchi().map((t) => t.id), [2, 4])
 

@@ -90,14 +90,34 @@ function starte(auftrag, fristS) {
   })
 }
 
+/** Exit-Code „nicht prüfbar (Netz)“ (tools/tmdb-bilddatum-bestand.mjs): weder grün noch Verstoß. */
+export const NETZ_EXIT = 3
+/** Pause vor der einen Wiederholung eines Netz-Exits (Sekunden). */
+export const NETZ_PAUSE_S = 20
+
+/**
+ * Führt einen Auftrag aus. Endet er mit `wiederholeExit`, läuft er nach `pauseS` Sekunden genau einmal erneut (keine Schleife); das zweite Ergebnis zählt.
+ * Endet auch die Wiederholung mit `wiederholeExit`, trägt das Ergebnis `netz: true` (rot, aber „nicht prüfbar“, kein Verstoß). Andere Exit-Codes laufen unverändert einmal.
+ */
+export async function starteMitWiederholung(auftrag, fristS, { wiederholeExit, pauseS = NETZ_PAUSE_S } = {}) {
+  const erst = await starte(auftrag, fristS)
+  if (wiederholeExit === undefined || erst.status !== wiederholeExit) return erst
+  await new Promise((r) => setTimeout(r, pauseS * 1000))
+  const zweit = await starte(auftrag, fristS)
+  zweit.teile.unshift([2, `Exit ${wiederholeExit} (Netz): Prüfung einmal wiederholt nach ${pauseS} s.\n`])
+  zweit.netz = zweit.status === wiederholeExit
+  return zweit
+}
+
 /**
  * Führt die Aufträge aus. `anfang` = Indizes, die zuerst starten (langsame); Ausgabe immer in Auftragsreihenfolge.
  * Ohne `alle` startet nach dem ersten roten Auftrag keiner mehr. `meldung(i, sekunden)` kommt vor der Ausgabe von Auftrag i (mit seiner Laufzeit).
  * Mit `wurzel` (Git-Arbeitsbaum) wird nach dem Lauf geprüft, ob getrackte Dateien verändert wurden (`veraendert`).
  * Jeder Auftrag hat `fristS` Sekunden (Standard `FRIST_S`), danach wird er samt Kindern beendet und ist rot.
- * Liefert `rote` (Indizes in Reihenfolge, mit Exit-Code in `status` und den letzten Ausgabezeilen in `ende`), die Zahl der gelaufenen Aufträge, `ungestartet` (Indizes der Aufträge, die nie liefen) und `veraendert`.
+ * Mit `wiederholeExit` (z. B. `NETZ_EXIT`) wird ein Auftrag mit genau diesem Exit-Code einmal nach `pauseS` wiederholt (`starteMitWiederholung`); `rote` trägt dann `netz`.
+ * Liefert `rote` (Indizes in Reihenfolge, mit Exit-Code in `status`, `netz` und den letzten Ausgabezeilen in `ende`), die Zahl der gelaufenen Aufträge, `ungestartet` (Indizes der Aufträge, die nie liefen) und `veraendert`.
  */
-export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE, meldung, stummZeile, wurzel, fristS = FRIST_S }) {
+export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE, meldung, stummZeile, wurzel, fristS = FRIST_S, wiederholeExit, pauseS }) {
   const reihe = [...anfang, ...auftraege.keys()].filter((v, i, a) => a.indexOf(v) === i)
   const ergebnisse = new Array(auftraege.length)
   let naechster = 0
@@ -118,7 +138,7 @@ export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE,
       const a = auftraege[i]
       a.vorher?.()
       const start = performance.now()
-      const e = await starte(a, fristS)
+      const e = await starteMitWiederholung(a, fristS, { wiederholeExit, pauseS })
       e.sekunden = (performance.now() - start) / 1000
       const fehler = e.status === 0 ? a.nachher?.(e) : null
       if (fehler) e.teile.push([2, `${fehler}\n`])
@@ -133,7 +153,7 @@ export async function laufePool(auftraege, { alle, anfang = [], n = POOLGROESSE,
   await Promise.all(Array.from({ length: Math.min(n, auftraege.length) }, arbeiter))
   ausgeben()
   for (const i of auftraege.keys()) if (ergebnisse[i] && i >= ausgegeben) gib(i)
-  const rote = [...auftraege.keys()].filter((i) => ergebnisse[i]?.rot).map((i) => ({ index: i, status: ergebnisse[i].status, ende: letzteZeilen(ergebnisse[i].teile) }))
+  const rote = [...auftraege.keys()].filter((i) => ergebnisse[i]?.rot).map((i) => ({ index: i, status: ergebnisse[i].status, netz: Boolean(ergebnisse[i].netz), ende: letzteZeilen(ergebnisse[i].teile) }))
   const veraendert = wurzel ? veraenderte(standVorher, gitStand(wurzel)) : []
   if (veraendert.length) console.error(`Der Lauf hat getrackte Dateien verändert (eine Prüfung schreibt ins Repo): ${veraendert.join(', ')}`)
   return { rote, gelaufen: ergebnisse.filter(Boolean).length, ungestartet: [...auftraege.keys()].filter((i) => !ergebnisse[i]), veraendert, sekunden: auftraege.map((_, i) => ergebnisse[i]?.sekunden) }

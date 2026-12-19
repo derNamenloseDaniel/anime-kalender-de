@@ -23,7 +23,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { dauerZeilen, laufePool } from './arbeiterpool.mjs'
+import { dauerZeilen, laufePool, NETZ_EXIT, NETZ_PAUSE_S } from './arbeiterpool.mjs'
 import { mitCiAnmeldung, ohneBauVariablen, ohneCiToken, ohneGeheimnisse } from './bau-umgebung.mjs'
 import { historieErgebnis } from './check-logic-historie.mjs'
 import { pruefeVollstaendig } from './check-logic-vollstaendig.mjs'
@@ -140,6 +140,9 @@ if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${nam
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,
   alle,
+  // Exit 3 = „nicht prüfbar (Netz)“ (tools/tmdb-bilddatum-bestand.mjs): einmal wiederholen; bleibt er, rot mit eigener Zeile (NETZ_WIEDERHOLEN_PAUSE_S nur für Tests).
+  wiederholeExit: NETZ_EXIT,
+  pauseS: Number(process.env.NETZ_WIEDERHOLEN_PAUSE_S ?? NETZ_PAUSE_S),
   // Längste zuerst nach Messdauer, sonst liefe eine lange Prüfung am Ende allein.
   anfang: langsteZuerst(dateien, dauer),
   meldung: (i) => console.log(`[${name} ${i + 1}/${dateien.length}] ${dateien[i]}`),
@@ -154,6 +157,7 @@ if (process.env.CI === 'true' && mitSperre) console.log(dauernZeile(name, dateie
 /** Die roten Prüfungen mit ihren letzten Ausgabezeilen: Erwartete Fehler anderer Prüfungen drucken ✖ wie echte, die Liste am Ende ist die verlässliche Stelle. */
 function meldeRote() {
   for (const r of rote) {
+    if (r.netz) console.error(`${name}: ${dateien[r.index]}: nicht prüfbar (Netz), auch nach einer Wiederholung (Exit ${r.status}); kein Urteil, kein Verstoß, ROT.`)
     console.error(`--- ${dateien[r.index]} (Exit ${r.status}), letzte Zeilen:`)
     for (const z of r.ende) console.error(`    ${z}`)
   }
@@ -161,13 +165,13 @@ function meldeRote() {
 
 if (rote.length > 0 && !alle) {
   meldeRote()
-  console.error(`${name}: ${dateien[rote[0].index]} ist rot (${gelaufen - rote.length} von ${dateien.length} Prüfungen grün gelaufen).`)
+  console.error(`${name}: ${dateien[rote[0].index]} ist ${rote[0].netz ? 'nicht prüfbar (Netz) und damit rot' : 'rot'} (${gelaufen - rote.length} von ${dateien.length} Prüfungen grün gelaufen).`)
   console.error(`Weitere Fehler dahinter bleiben verdeckt. Alle roten Prüfungen auf einmal: \`npm run ${mitSperre ? 'check:logic' : 'check:bestand-liste'} -- --alle\`.`)
   process.exit(rote[0].status)
 }
 if (rote.length > 0) {
   console.error(`${name}: ${rote.length} von ${dateien.length} Prüfungen rot:`)
-  for (const r of rote) console.error(`  - ${dateien[r.index]}`)
+  for (const r of rote) console.error(`  - ${dateien[r.index]}${r.netz ? ' (nicht prüfbar (Netz))' : ''}`)
   meldeRote()
   process.exit(1)
 }

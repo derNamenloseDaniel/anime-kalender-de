@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { REGISTRIERUNG_LEERLAUF_FRIST_MS, registrierungWartezeit } from './sw-anmeldung.ts'
 import { installStellen, KOPF_KNOPF_AB_BREIT_PX, KOPF_KNOPF_AB_PX, KOPF_KNOPF_BIS_PX, type MenueInstall } from './install-stellen.ts'
 
 /**
@@ -153,15 +154,23 @@ export function rememberInstallDialog(): void {
 /**
  * Meldet den Service Worker an.
  *
- * Bewusst erst nach `load`: Vorher konkurriert die Registrierung mit dem
- * Laden der Seite selbst, und der erste Besuch würde spürbar langsamer.
+ * Bewusst spät (19.12.2026): nach `load`, frühestens 6 s nach dem Start (dann sind die vollen
+ * Dateien geladen) und im Leerlauf. Das Einrichten des Workers überträgt Shell und Bündel noch
+ * einmal; in den ersten Sekunden konkurriert das mit Bildern, Daten und der Eingabe.
  */
 export function registerServiceWorker(): void {
   if (!('serviceWorker' in navigator)) return
-  window.addEventListener('load', () => {
+  const anmelden = () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // Ohne Service Worker läuft alles weiter, nur eben nicht offline.
     })
+  }
+  const imLeerlauf = () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(anmelden, { timeout: REGISTRIERUNG_LEERLAUF_FRIST_MS })
+    else setTimeout(anmelden, 0)
+  }
+  window.addEventListener('load', () => {
+    setTimeout(imLeerlauf, registrierungWartezeit(performance.now()))
   })
 }
 

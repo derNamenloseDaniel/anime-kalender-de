@@ -44,7 +44,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "imZitat.length === 1",
     "ersetze": "imZitat.length >= 1",
-    "zeile": 129
+    "zeile": 133
    }
   ]
  },
@@ -58,7 +58,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "imZitat[0] === v.plattform",
     "ersetze": "imZitat[0] !== v.plattform",
-    "zeile": 129
+    "zeile": 133
    }
   ]
  },
@@ -72,7 +72,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "plattformenIn(v.zitat)",
     "ersetze": "plattformenIn(v.artikel)",
-    "zeile": 128
+    "zeile": 132
    }
   ]
  },
@@ -86,7 +86,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "plattformenIn(v.artikel)",
     "ersetze": "plattformenIn(v.zitat)",
-    "zeile": 130
+    "zeile": 134
    }
   ]
  },
@@ -100,7 +100,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "imTitel.length === 1",
     "ersetze": "imTitel.length >= 1",
-    "zeile": 131
+    "zeile": 135
    }
   ]
  },
@@ -114,7 +114,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "imTitel[0] === v.plattform",
     "ersetze": "imTitel[0] !== v.plattform",
-    "zeile": 131
+    "zeile": 135
    }
   ]
  },
@@ -128,7 +128,7 @@
     "datei": "pipeline/lib/synchro-beleg-auswahl.ts",
     "suche": "imTitel.length === 1 && imTitel[0]",
     "ersetze": "imTitel.length === 1 || imTitel[0]",
-    "zeile": 131
+    "zeile": 135
    }
   ]
  },

@@ -3918,6 +3918,10 @@
       "am": "2026-12-18",
       "vorschlaege": 5
     },
+    "1087105": {
+      "am": "2026-12-19",
+      "vorschlaege": 15
+    },
     "1087143": {
       "am": "2026-12-18",
       "vorschlaege": 1
@@ -3949,6 +3953,15 @@
       "am": "2026-12-18",
       "vorschlaege": 0,
       "grund": "Nur Teaser zu möglicher Fortsetzung, keine Bestätigung"
+    },
+    "1087353": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin, kein Deutschlandbezug"
+    },
+    "1087365": {
+      "am": "2026-12-19",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -29185,6 +29198,27 @@
       "quelle": "https://www.anime2you.de/news/1087320/apothekerin-staffel-3-teil-2-starttermin/",
       "veroeffentlicht": "2026-12-18",
       "gelesenAm": "2026-12-18"
+    },
+    {
+      "titel": "Kagurabachi",
+      "zitat": "»Kagurabachi« startet demzufolge am 3. April 2027 im japanischen Fernsehen sowie hierzulande bei Crunchyroll mit deutschen Untertiteln im Simulcast.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-04-03",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1087365",
+      "artikel": "Simulcast-Termin von »Kagurabachi« auf Crunchyroll steht fest + Trailer",
+      "quelle": "https://www.anime2you.de/news/1087365/kagurabachi-simulcast-termin/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
     }
   ]
 }

@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: Dorohedoro Staffel 2 bekommt ihr eigenes Plakat
+untertitel: 'Dorohedoro: Staffel 2'
+wartetAuf: "Bestandsbau mit der Plakatregel dieses PR. Probe: public/data/titles.json, Titel 173172, trägt als coverImage eine Adresse unter image.tmdb.org (mUkyHXRlOPCCCBgytIq6ZJO1EkM.jpg) statt bx173172 von AniList. Bleibt es AniList, wird der Eintrag gelöscht."
+seit: '2026-12-19'

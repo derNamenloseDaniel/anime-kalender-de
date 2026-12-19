@@ -40,6 +40,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   heute: HEUTE,
   coverBekannt: {},
   folgenFilm: {},
+  tvFolgeOhneQuelle: {},
   studioOhne: {},
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
@@ -324,13 +325,20 @@ pruefe('folgenzahl-widerspruch: ein Film erklärt eine andere Zahl nicht — 131
 pruefe('folgenzahl-widerspruch: Film mit der falschen Summe bleibt offen (Liste +2, ein belegter Film von 1) und OVA 12 ohne Teil (132340)', fz3(gut(1, { episodes: 26 }), [...Array.from({ length: 27 }, (_, i) => `Folge ${i + 1}`), 'Der Weg zum Gipfel'], [filmN('Der Weg zum Gipfel')]) === OFFEN && fz2(gut(132340, { format: 'OVA', episodes: 12 }), 13, []) === OFFEN)
 pruefe('folgenzahl-widerspruch: Filme zählen nie als Serie — drei Filme à 1 gegen Liste +3 (nach dem Muster 109002) bleibt offen', fz2(gut(1, { episodes: 10 }), 13, [film(), film(), film()]) === OFFEN)
 // Film in der Liste, Handliste (16.12.2026): Kennung auf `data/folgenzahl-film-in-liste.json` und Liste genau einen Eintrag länger. Zwei Glieder je Rolle (132340, 900010 gelistet; 900011, 900012 nicht).
-const FILM_LISTE = { 132340: 'Beleg', 900010: 'Beleg' }
+const FILM_LISTE: Kontext['folgenFilm'] = { 132340: 'Beleg', 900010: 'Beleg', 900020: { mehr: 3, beleg: 'Beleg' }, 900021: { mehr: 2, beleg: 'Beleg' } }
 const fzFilm = (t: Title, liste: number, ueber: Partial<Kontext> = {}) => wid(t, { ...kontext({ folgen: nFolgen(liste), folgenFilm: FILM_LISTE }), ...ueber }).join()
 const FILM_ERKLAERT = 'folgenzahl-widerspruch:film-in-liste'
 pruefe('folgenzahl-widerspruch: gelistet und Liste genau +1 ist erklärt — 132340 (OVA 12, Liste 13) und 900010 (TV 24, Liste 25)', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 13) === FILM_ERKLAERT && fzFilm(gut(900010, { episodes: 24 }), 25) === FILM_ERKLAERT)
 pruefe('folgenzahl-widerspruch: nicht gelistet bleibt offen trotz +1 — 900011 und 900012', fzFilm(gut(900011, { episodes: 12 }), 13) === OFFEN && fzFilm(gut(900012, { episodes: 24 }), 25) === OFFEN)
 pruefe('folgenzahl-widerspruch: gelistet, aber Liste +2 oder gleich lang bleibt offen bzw. kein Widerspruch — 132340 und 900010', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 14) === OFFEN && fzFilm(gut(900010, { episodes: 24 }), 26) === OFFEN && fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 12) === '' && fzFilm(gut(900010, { episodes: 24 }), 24) === '')
 pruefe('folgenzahl-widerspruch: gelistet und Liste +1, aber ein Termin nennt mehr Folgen bleibt offen — 132340 und 900010', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 13, { releases: new Map([[132340, [primeZahl(30)]]]) }) === OFFEN && fzFilm(gut(900010, { episodes: 24 }), 25, { releases: new Map([[900010, [primeZahl(40)]]]) }) === OFFEN)
+// Liste bündelt weitere AniList-Einträge, Handliste mit Objekt `{ mehr, beleg }` (19.12.2026): Liste genau `mehr` länger. Zwei Glieder je Rolle (900020 mehr 3, 900021 mehr 2; ungelistet 900011, 900012).
+const BUENDEL = 'folgenzahl-widerspruch:liste-buendelt'
+pruefe('folgenzahl-widerspruch: Objekt mit mehr und Liste genau +mehr ist erklärt (liste-buendelt) — 900020 (Special 1, Liste 4) und 900021 (OVA 1, Liste 3)', fzFilm(gut(900020, { format: 'SPECIAL', episodes: 1 }), 4) === BUENDEL && fzFilm(gut(900021, { format: 'OVA', episodes: 1 }), 3) === BUENDEL)
+pruefe('folgenzahl-widerspruch: Objekt mit mehr, aber Liste +1, +mehr+1 oder gleich lang bleibt offen bzw. kein Widerspruch — 900020 und 900021', fzFilm(gut(900020, { format: 'SPECIAL', episodes: 1 }), 2) === OFFEN && fzFilm(gut(900020, { format: 'SPECIAL', episodes: 1 }), 5) === OFFEN && fzFilm(gut(900021, { format: 'OVA', episodes: 1 }), 2) === OFFEN && fzFilm(gut(900021, { format: 'OVA', episodes: 1 }), 4) === OFFEN && fzFilm(gut(900021, { format: 'OVA', episodes: 1 }), 1) === '')
+pruefe('folgenzahl-widerspruch: ungelistet bleibt offen trotz passender Länge — 900011 (Liste +3) und 900012 (Liste +2)', fzFilm(gut(900011, { format: 'SPECIAL', episodes: 1 }), 4) === OFFEN && fzFilm(gut(900012, { format: 'OVA', episodes: 1 }), 3) === OFFEN)
+pruefe('folgenzahl-widerspruch: Objekt mit Termin über der Folgenzahl bleibt offen — 900020 und 900021', fzFilm(gut(900020, { format: 'SPECIAL', episodes: 1 }), 4, { releases: new Map([[900020, [primeZahl(9)]]]) }) === OFFEN && fzFilm(gut(900021, { format: 'OVA', episodes: 1 }), 3, { releases: new Map([[900021, [primeZahl(7)]]]) }) === OFFEN)
+pruefe('folgenzahl-widerspruch: Text-Eintrag trägt weiter nur +1 (film-in-liste), nicht +3 — 132340 und 900010', fzFilm(gut(132340, { format: 'OVA', episodes: 12 }), 15) === OFFEN && fzFilm(gut(900010, { episodes: 24 }), 27) === OFFEN)
 // Remake (05.12.2026): Cat’s Eye 2043 (1983, 36), zweite Serie 146310 (1984, 37), Remake 184718 (2025, ONA 12); Liste 73. Zwei Fälle je Seite der Grenze (15 Jahre).
 const catsEye = gut(2043, { episodes: 36, jpYear: 1983 })
 pruefe('folgenzahl-widerspruch: Neuverfilmung fehlt in der Liste — Cat’s Eye 36 + 37 = 73, Remake (2025, ONA 12) zählt nicht mit', fz2(catsEye, 73, [{ format: 'TV', episodes: 37, jahr: 1984 }, { format: 'ONA', episodes: 12, jahr: 2025 }]) === ERKLAERT)
@@ -400,6 +408,14 @@ pruefe('herkunft-fremder-titel: Staffel mit Zahl im Namen, Staffel 1, kurzer Tit
   && !fremd({ titleDe: 'Minami-ke: Korekara', episodes: 13 }, '»Minami-ke« – Staffel 5') && !fremd({ titleDe: 'Chaika, die Sargprinzessin' }, '»Chaika – Die Sargprinzessin« – Staffel 1'))
 pruefe('herkunft-fremder-titel: Artikelname länger als der Titel („Chaika – Die Sargprinzessin“ an „Chaika“) trifft nicht', !fremd({ titleDe: 'Chaika' }, '»Chaika – Die Sargprinzessin«'))
 pruefe('herkunft-fremder-titel: Termin von Hand oder ohne Artikelnamen zählt nicht', arten(gut(1, { titleDe: 'Boruto' }), mitReleases(rel({ herkunft: '»Naruto«' }), auto('Neue Folgen im Dezember'))).length === 0)
+
+// tv-sichtung-ohne-folge, Handliste `data/tv-folge-ohne-quelle.json` (19.12.2026): nur gelistete Titel mit offener Sichtung sind Ausnahme. Zwei Glieder je Rolle (10012621, 900020 gelistet; 900021, 900022 nicht).
+const TV_OHNE_QUELLE = { 10012621: 'Beleg', 900020: 'Beleg' }
+const tvOhne = (id: number, ueber: Partial<Kontext> = {}) => arten(gut(id), kontext({ tvOhneFolge: new Set([10012621, 900020, 900021, 900022]), tvFolgeOhneQuelle: TV_OHNE_QUELLE, ...ueber })).join()
+pruefe('tv-sichtung-ohne-folge: gelistet und Sichtung ohne Nummer ist Ausnahme — 10012621 und 900020', tvOhne(10012621) === 'tv-sichtung-ohne-folge:folgentitel-in-keiner-quelle' && tvOhne(900020) === 'tv-sichtung-ohne-folge:folgentitel-in-keiner-quelle')
+pruefe('tv-sichtung-ohne-folge: Tabelle — Gruppe fehlend, Wirkung 2, wer auto:bau', ((r) => r?.gruppe === 'fehlend' && r.wirkung === 2 && r.wer === 'auto:bau')(REGELN.find((x) => x.art === 'tv-sichtung-ohne-folge')))
+pruefe('tv-sichtung-ohne-folge: nicht gelistet bleibt offen — 900021 und 900022', tvOhne(900021) === 'tv-sichtung-ohne-folge' && tvOhne(900022) === 'tv-sichtung-ohne-folge')
+pruefe('tv-sichtung-ohne-folge: gelistet, aber ohne Sichtung ohne Nummer zählt gar nicht — 10012621 und 900020', tvOhne(10012621, { tvOhneFolge: new Set() }) === '' && tvOhne(900020, { tvOhneFolge: new Set() }) === '')
 
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)

@@ -6,15 +6,14 @@
     "lastError": "Kalender leer, Archiv kennt 72 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 307, vostf 30"
   },
   "anime2you": {
-    "lastOk": "2026-12-18T23:01:35.470Z",
-    "lastRun": "2026-12-19T00:02:29.071Z",
-    "lastCount": 0,
-    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
+    "lastOk": "2026-12-19T10:05:45.868Z",
+    "lastRun": "2026-12-19T10:05:45.868Z",
+    "lastCount": 44
   },
   "anisearch": {
-    "lastOk": "2026-12-18T06:02:36.534Z",
-    "lastRun": "2026-12-18T06:02:36.534Z",
-    "lastCount": 14
+    "lastOk": "2026-12-19T06:17:29.863Z",
+    "lastRun": "2026-12-19T06:17:29.863Z",
+    "lastCount": 11
   },
   "adn-catalog": {
     "lastOk": "2026-12-14T05:39:37.485Z",
@@ -22,8 +21,8 @@
     "lastCount": 123
   },
   "crunchyroll-dub": {
-    "lastOk": "2026-12-18T16:03:05.621Z",
-    "lastRun": "2026-12-18T16:03:05.621Z",
+    "lastOk": "2026-12-19T10:05:32.689Z",
+    "lastRun": "2026-12-19T10:05:32.689Z",
     "lastCount": 1165
   },
   "anime-offline-database": {
@@ -86,7 +85,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-14T06:12:37.005Z",
-    "lastRun": "2026-12-18T23:12:21.981Z",
+    "lastRun": "2026-12-19T10:19:46.778Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -115,15 +114,15 @@
     "lastCount": 13
   },
   "vorfaelle": {
-    "lastOk": "2026-12-18T23:12:17.511Z",
-    "lastRun": "2026-12-18T23:12:17.511Z",
+    "lastOk": "2026-12-19T10:19:42.867Z",
+    "lastRun": "2026-12-19T10:19:42.867Z",
     "lastCount": 0,
     "leerSeit": "2026-12-18T04:48:12.251Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-19T00:02:19.556Z",
-    "lastRun": "2026-12-19T00:02:19.556Z",
-    "lastCount": 251
+    "lastOk": "2026-12-19T10:05:20.291Z",
+    "lastRun": "2026-12-19T10:05:20.291Z",
+    "lastCount": 252
   },
   "cartoons": {
     "lastOk": "2026-12-18T04:21:20.222Z",
@@ -141,9 +140,9 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-19T00:02:32.358Z",
-    "lastRun": "2026-12-19T00:02:32.358Z",
-    "lastCount": 293
+    "lastOk": "2026-12-19T10:05:49.071Z",
+    "lastRun": "2026-12-19T10:05:49.071Z",
+    "lastCount": 242
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
@@ -152,8 +151,8 @@
     "lastError": "gesperrt (HTTP 403)"
   },
   "toggo": {
-    "lastOk": "2026-12-18T04:14:59.352Z",
-    "lastRun": "2026-12-18T04:14:59.352Z",
+    "lastOk": "2026-12-19T00:18:40.531Z",
+    "lastRun": "2026-12-19T00:18:40.531Z",
     "lastCount": 24
   },
   "wikipedia-folgen": {
@@ -177,18 +176,18 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-19T00:02:18.022Z",
-    "lastRun": "2026-12-19T00:02:18.022Z",
+    "lastOk": "2026-12-19T10:05:17.769Z",
+    "lastRun": "2026-12-19T10:05:17.769Z",
     "lastCount": 61
   },
   "adn-news": {
-    "lastOk": "2026-12-18T02:01:23.686Z",
-    "lastRun": "2026-12-18T02:01:23.686Z",
+    "lastOk": "2026-12-19T02:01:16.444Z",
+    "lastRun": "2026-12-19T02:01:16.444Z",
     "lastCount": 58
   },
   "messbelege": {
-    "lastOk": "2026-12-19T00:02:31.456Z",
-    "lastRun": "2026-12-19T00:02:31.456Z",
+    "lastOk": "2026-12-19T10:05:48.159Z",
+    "lastRun": "2026-12-19T10:05:48.159Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -198,9 +197,9 @@
     "lastCount": 27
   },
   "anisearch-dubs": {
-    "lastOk": "2026-12-18T04:02:08.098Z",
-    "lastRun": "2026-12-18T04:02:08.098Z",
-    "lastCount": 11991
+    "lastOk": "2026-12-19T04:12:36.215Z",
+    "lastRun": "2026-12-19T04:12:36.215Z",
+    "lastCount": 11992
   },
   "anisearch-eintraege": {
     "lastOk": "2026-12-14T05:17:29.189Z",
@@ -208,9 +207,9 @@
     "lastCount": 400
   },
   "anisearch-zuordnung": {
-    "lastOk": "2026-12-18T04:03:49.240Z",
-    "lastRun": "2026-12-18T04:03:49.240Z",
-    "lastCount": 18565
+    "lastOk": "2026-12-19T04:13:40.109Z",
+    "lastRun": "2026-12-19T04:13:40.109Z",
+    "lastCount": 18567
   },
   "cartoon-reihen": {
     "lastOk": "2026-12-18T04:21:26.406Z",

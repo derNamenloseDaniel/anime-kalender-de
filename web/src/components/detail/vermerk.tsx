@@ -3,6 +3,7 @@ import { useLang } from '../../lib/i18n.tsx'
 import { useState, useEffect, type ReactNode } from 'react'
 import { type Meldung, type VermerkAusgeblieben } from '@shared/types.ts'
 import { loadMeldungen } from '../../lib/data.ts'
+import { berlinTagUndZeit } from '../../lib/berlin-zeit.ts'
 import { naechsteRecherche } from '@shared/recherche-plan.ts'
 
 /**
@@ -163,8 +164,7 @@ const LINK_KLASSE =
 function naechsteSuche(vermerk: VermerkAusgeblieben, today: string, T: UebersetzeFn): string | null {
   const n = naechsteRecherche(vermerk, new Date())
   if (!n) return null
-  const tag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(n)
-  const zeit = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(n)
+  const { tag, zeit } = berlinTagUndZeit(n)
   const vorn =
     tag === today
       ? T('antwort.relHeute')
@@ -330,9 +330,7 @@ export function VermerkAuskunft({
  * es um sieben Uhr morgens war.
  */
 function zeitpunktText(iso: string, today: string, T: (k: string) => string): string {
-  const d = new Date(iso)
-  const tag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(d)
-  const zeit = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(d)
+  const { tag, zeit } = berlinTagUndZeit(new Date(iso))
   const vorn = tag === today ? T('antwort.relHeute') : tag === addDays(today, -1) ? T('antwort.relGestern') : formatDate(tag)
   return `${vorn}, ${zeit} Uhr`
 }

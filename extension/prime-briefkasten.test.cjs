@@ -7,6 +7,7 @@
  */
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -16,7 +17,7 @@ function pruefe(name, ok, gefunden) {
 }
 
 const modul = readFileSync(resolve(__dirname, 'prime-briefkasten.js'), 'utf8')
-const amazon = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+const amazon = amazonQuelltext()
 const kasten = {}
 new Function('globalThis', modul)(kasten)
 const lesen = (daten) => kasten.akPrimeBriefkastenLesen(daten)

@@ -17,6 +17,7 @@
  */
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
@@ -27,7 +28,7 @@ function pruefe(name, bedingung, gefunden) {
 
 console.log('Zusicherungen zur mitreisenden Erwartung (Plus-Sized Elf, 10.09.2026)\n')
 
-const quelle = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+const quelle = amazonQuelltext()
 
 const stueck = quelle.match(/function suchauftragMerken\(auftrag\) \{[\s\S]*?\n  \}/)
 pruefe('suchauftragMerken() ist im Quelltext auffindbar', Boolean(stueck))

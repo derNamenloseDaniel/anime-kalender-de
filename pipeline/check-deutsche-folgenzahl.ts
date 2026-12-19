@@ -3,8 +3,9 @@
  * Folgenzahl des Werks liegt; der Bau legt sie in die Detaildaten (nicht in `titles.json`); das Panel sagt dann „26 von 41 Folgen auf Deutsch“ mit der Quelle darunter, sonst bleibt alles wie bisher.
  */
 import type { Release, Title } from '../shared/types.ts'
-import { deFolgenFehler, deFolgenGilt, handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from './lib/erstausgabe-von-hand.ts'
+import { datumFehler, deFolgenFehler, deFolgenGilt, handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from './lib/erstausgabe-von-hand.ts'
 import { ergaenzeDeutscheFolgenzahl } from './bau/deutsche-folgenzahl-einbinden.ts'
+import { ergaenzeErstausgabeAusWikiUndHand } from './bau/09-5-0-erstausgabe.ts'
 import type { SynopsisEintrag } from './bau/13-1-anreichern.ts'
 import { berechneAntwortMitDeFolgen } from '../web/src/components/detail/antwort-de-folgen.ts'
 import { teilweiseNeben } from '../web/src/components/detail/antwort-regeln.ts'
@@ -45,6 +46,28 @@ const titel = (episodes: number) => ({ id: 7, episodes }) as Title
 pruefe('Erstausgabe: kürzere deutsche Fassung trägt „teil“ und „synchro“', handErstausgabe(gut, titel(41)).teil === true && handErstausgabe(gut, titel(41)).synchro === true)
 pruefe('Erstausgabe: ohne deFolgen bleibt es wie bisher', JSON.stringify(handErstausgabe({ ...gut, deFolgen: undefined, publisher: 'VOX' }, titel(41))) === '{"von":"1993-12-24","publisher":"VOX","synchro":true}')
 pruefe('Erstausgabe: deFolgen nicht unter dem Werk setzt kein „teil“', handErstausgabe(gut, titel(26)).teil === undefined)
+
+/* Zeitraum ohne Tag (N-720): „Februar 2024“ statt eines erfundenen Tages; der Antwortkasten zeigt ihn wie jedes `deErstausgabe.zeitraum`. */
+const zeit = (zeitraum: string, publisher?: string): ErstausgabeVonHand => ({ anilistId: 8, title: 'Zeitraum', zeitraum, ...(publisher ? { publisher } : {}), sources: ['https://x.invalid/zeitraum'] })
+pruefe('Zeitraum: nur „zeitraum“, kein „von“, mit Verlag und „synchro“', JSON.stringify(handErstausgabe(zeit('Februar 2024', 'Crunchyroll'), titel(12))) === '{"zeitraum":"Februar 2024","publisher":"Crunchyroll","synchro":true}')
+pruefe('Zeitraum: ohne Verlag bleibt es bei „zeitraum“ und „synchro“', JSON.stringify(handErstausgabe(zeit('2027'), titel(12))) === '{"zeitraum":"2027","synchro":true}')
+pruefe('Tag vor Zeitraum: „von“ gilt, „zeitraum“ entfällt', JSON.stringify(handErstausgabe({ ...zeit('Februar 2024'), von: '2024-02-15' }, titel(12))) === '{"von":"2024-02-15","synchro":true}')
+pruefe('Datum: Tag oder Zeitraum mit Quelle ist in Ordnung (zwei Glieder)', datumFehler([gut, zeit('Februar 2024')]).length === 0, datumFehler([gut, zeit('Februar 2024')]).join('; '))
+pruefe('Datum: beides zugleich ist ein Fehler', datumFehler([{ ...gut, zeitraum: 'Februar 2024' }]).some((f) => f.includes('zugleich')))
+pruefe('Datum: weder Tag noch Zeitraum (auch leer) ist ein Fehler', datumFehler([{ anilistId: 1, sources: ['https://x.invalid'] }, zeit(' ')]).length === 2)
+pruefe('Datum: Zeitraum und Tag ohne Quelle sind je ein Fehler', datumFehler([{ ...zeit('Februar 2024'), sources: [] }, { ...gut, sources: undefined }]).filter((f) => f.includes('Quelle fehlt')).length === 2)
+pruefe('Datei: jeder Eintrag in data/erstausgabe-von-hand.yaml trägt Tag oder Zeitraum und Quelle', datumFehler(ladeErstausgabeVonHand()).length === 0, datumFehler(ladeErstausgabeVonHand()).join('; '))
+
+/* Der Bau (09-5-0): ein Handeintrag mit Zeitraum landet als `zeitraum` ohne `von` im Titel, einer mit Tag weiter als `von` (je Rolle zwei Glieder). */
+{
+  const handZeit = ladeErstausgabeVonHand().filter((e) => e.zeitraum && !e.von)
+  const handTag = ladeErstausgabeVonHand().filter((e) => e.von).slice(0, 2)
+  const titel2 = new Map<number, Title>([...handZeit, ...handTag].map((e) => [e.anilistId!, { id: e.anilistId!, episodes: 12, format: 'TV' } as Title]))
+  ergaenzeErstausgabeAusWikiUndHand({ titles: titel2 })
+  pruefe('Bau: Golden Kamuy 3 trägt den Zeitraum „Februar 2024“ ohne Tag', handZeit.some((e) => e.anilistId === 110355) && titel2.get(110355)?.deErstausgabe?.zeitraum === 'Februar 2024' && titel2.get(110355)?.deErstausgabe?.von === undefined, titel2.get(110355)?.deErstausgabe)
+  pruefe('Bau: jeder Zeitraum-Eintrag der Datei kommt als Zeitraum an', handZeit.every((e) => titel2.get(e.anilistId!)?.deErstausgabe?.zeitraum === e.zeitraum))
+  pruefe('Bau: jeder Tages-Eintrag kommt als „von“ an, ohne Zeitraum', handTag.length === 2 && handTag.every((e) => titel2.get(e.anilistId!)?.deErstausgabe?.von === e.von && titel2.get(e.anilistId!)?.deErstausgabe?.zeitraum === undefined))
+}
 
 const echte = ladeErstausgabeVonHand()
 const mitZahl = echte.filter((e) => e.deFolgen)

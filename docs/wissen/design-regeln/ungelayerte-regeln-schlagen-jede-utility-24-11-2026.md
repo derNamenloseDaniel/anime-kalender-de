@@ -1,0 +1,3 @@
+## Ungelayerte Regeln schlagen jede Utility (24.11.2026)
+
+In Tailwind v4 liegen Utilities in `@layer utilities`; jede ungelayerte Regel gewinnt dagegen, auch ein `*`. Die globale Scrollbar-Regel (`scrollbar-width: thin`) stand ungelayert und machte `[scrollbar-width:none]` an Staffel-Reitern, Kopfzeile, Chips, News und Reihen-Spur wirkungslos (gemessen: alle `thin`; nach dem Umzug in `@layer base` `none`, Kontrolle ohne Klasse `thin`). Wächter: `tools/scrollbar-layer.test.mjs`. Weitere ungelayerte Element-Regeln (nur gelistet): `header { transition }` unter 768 px, `footer p a` im Tippziel-Modus, `select option`, `*` bei reduzierter Bewegung (`!important`, gewollt).

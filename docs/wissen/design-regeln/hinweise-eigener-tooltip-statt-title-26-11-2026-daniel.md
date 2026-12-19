@@ -1,0 +1,3 @@
+## Hinweise: eigener Tooltip statt `title` (26.11.2026, Daniel)
+
+Kein natives `title` als Hover-Tooltip in `web/src`: `<Tooltip>` (`ui.tsx`; `Button`/`Chip` reichen ihr `title` schon durch, `mitHinweis()` hüllt nur bei vorhandenem Text). `fuellend` für Zeilen und abgeschnittenen Text, `ohneTabHalt` für Text ohne eigenen Fokus. Lange Listen (Patchnotes, über 500 Einträge): `data-hinweis="Text"` und `useFlaechenHinweis()` (`hinweis-flaeche.tsx`), ein Zustand und eine Blase für die ganze Fläche. Icon-Knopf behält `aria-label`; Knöpfe zeigen auf Touch keine Blase vor dem Klick (iOS schluckt sonst den ersten Tipp). Wächter `tools/title-tooltips.mjs` (Grenze sinkt nur; iframe-Name und Tabtitel mit `title-ok: Grund`).

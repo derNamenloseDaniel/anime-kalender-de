@@ -36,7 +36,7 @@ function schnitt(von, bis, ab = 0) {
 const knopfStart = quelle.indexOf('    const keinDeutschDaten = {\n      sollFolgen')
 const knopfCode = schnitt('    const keinDeutschDaten = {\n      sollFolgen', '    if (!vollstaendig && !(regionWeg && deutsch)) {').code
 /* Klick: der ganze Handler samt seinen Hilfen; gespielt wird bis zum Senden („sende …" am Knopf), der Körper fehlt der Kulisse. */
-const klickText = klickHandlerText(readFileSync(resolve(__dirname, 'amazon.js'), 'utf8'))
+const klickText = klickHandlerText(amazonQuelltext())
 
 function knopfBietet(e) {
   const knopf = { dataset: { tot: String(e.tot ?? false) }, textContent: '', title: '', disabled: false }

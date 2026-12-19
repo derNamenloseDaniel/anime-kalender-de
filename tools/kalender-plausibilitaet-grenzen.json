@@ -6,7 +6,7 @@
     "spracheOffenTrotzMeldung": 0,
     "ereignisOhneNews": 0,
     "terminOhneBeleg": 0,
-    "primeOhneTitelseite": 1,
+    "primeOhneTitelseite": 0,
     "hinweisGegenTermin": 0
   },
   "bekannt": {
@@ -15,9 +15,7 @@
     "spracheOffenTrotzMeldung": [],
     "ereignisOhneNews": [],
     "terminOhneBeleg": [],
-    "primeOhneTitelseite": [
-      "yu-gi-oh-s1-primevideo"
-    ],
+    "primeOhneTitelseite": [],
     "hinweisGegenTermin": []
   }
 }

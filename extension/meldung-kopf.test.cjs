@@ -6,6 +6,7 @@
  */
 const vm = require('node:vm')
 const { lies, ausschnitt } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const faelle = []
 const pruefe = (name, ok, gefunden) => {
@@ -31,7 +32,7 @@ function kopf() {
 
 async function primeRumpf() {
   console.log('Prime: „nicht bei Prime“ sendet Version und Seite')
-  const funktion = ausschnitt(lies('amazon.js'), 'async function nichtBeiPrimeMelden(auftrag, befund, knopf, nachher) {', '\n  }\n')
+  const funktion = ausschnitt(amazonQuelltext(), 'async function nichtBeiPrimeMelden(auftrag, befund, knopf, nachher) {', '\n  }\n')
   pruefe('Funktion im Quelltext gefunden', funktion !== '', funktion.length)
   const gesendet = []
   const welt = {

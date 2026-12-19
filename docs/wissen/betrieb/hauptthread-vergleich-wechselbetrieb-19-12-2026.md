@@ -1,0 +1,11 @@
+## Hauptthread vergleichen im Wechselbetrieb: `tools/hauptthread-vergleich.mjs` (19.12.2026, N-649)
+
+Anlass: In der Nacht zum 19.12. konnten fünf Perf-PRs ihren TBT-Gewinn nicht belegen, weil getrennte Reihen nacheinander streuen (TBT-Spanne bis 2×, Spannen beider Stände überlappen bis 7 s), die Eigenzeit einzelner Funktionen war dagegen klar. Laständerungen der Maschine trafen immer nur eine Reihe.
+
+- **Aufruf:** `node tools/hauptthread-vergleich.mjs <dist-a> <dist-b> --route titel --titel 21 --paare 7 [--funktion f1,f2] [--json]` (beide Bauten mit Quellkarte: `npx vite build --sourcemap --outDir <ordner>`). A ist der Stand davor, B der Stand danach.
+- **Ablauf:** Je Paar läuft A und B direkt hintereinander, die Reihenfolge wechselt (A,B · B,A · A,B …). Jeder Lauf ist ein Aufruf von `tools/hauptthread-messen.mjs` (ein TBT-Lauf, ein Profil-Lauf, Ausgabe `--json`); die Läufe laufen nacheinander, nie parallel.
+- **Ausgabe je Kennzahl** (TBT und Eigenzeit je `--funktion`): Median der Paar-Differenzen B−A, Spanne, Zahl der Paare mit B<A, Urteil.
+- **Urteilsregel (fest):** Je Paar zählt nur das Vorzeichen von B−A, Gleichstand zählt für keine Seite. „besser“ = B kleiner als A in so vielen Paaren, dass ein einseitiger Vorzeichentest höchstens 1/16 Wahrscheinlichkeit hat: 6 von 7, 7 von 8, 8 von 9 und 10, 6 von 6, 5 von 5, 4 von 4. „schlechter“ ebenso mit B größer. Sonst „im Rauschen“; unter 4 Paaren nie ein Urteil. Die Größe des Unterschieds geht nicht ins Urteil ein, nur in den Median.
+- **Funktionsnamen:** Die Eigenzeit je Name ist die Summe über alle Stellen mit diesem Namen (die Zeile verschiebt sich je Bau). Namenlose Funktionen heißen im Profil `(anonym)`; dafür `--funktion "reihen-spur.tsx (anonym)"` (Datei und Name, ohne Zeile; summiert alle namenlosen der Datei).
+- **Grenze:** Das Urteil gilt nur für diese Maschine und diesen Lauf; auch gepaart streut die TBT (zwei Reihen desselben Paars: 5 von 7 und 6 von 7), deshalb zählt die Eigenzeit der geänderten Funktion mehr als die TBT.
+- **Getestet:** Rechnung in `tools/hauptthread-vergleich-rechnen.mjs` mit `tools/hauptthread-vergleich.test.mjs` gegen Soll-Literale und Mutationsliste `tools/mutationen/hauptthread-vergleich-rechnen.json`; der Browserteil durch echte Läufe (Beleg im PR).

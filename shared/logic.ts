@@ -52,16 +52,23 @@ function stuetzpunkte(s: Release['schedule']): { episode: number; date: string }
     .sort((a, b) => a.episode - b.episode)
 }
 
-/** ISO-Wochentag eines Datums, 1 = Montag … 7 = Sonntag. */
-function isoWochentag(datum: string): number {
-  const tag = new Date(`${datum}T12:00:00Z`).getUTCDay()
-  return tag === 0 ? 7 : tag
+/** Tage seit dem 01.01.1970 (UTC) eines ISO-Datums; aus der Zahl rechnen sich Wochentage ohne Date-Objekt je Schritt. */
+function tageszahl(datum: string): number {
+  const [y, m, d] = datum.split('-').map(Number)
+  return Date.UTC(y!, m! - 1, d!) / 86400000
+}
+
+/** ISO-Wochentag einer Tageszahl, 1 = Montag … 7 = Sonntag (der 01.01.1970 war ein Donnerstag). */
+function isoWochentag(tage: number): number {
+  return ((((tage + 3) % 7) + 7) % 7) + 1
 }
 
 /**
  * **Einen Sendeplatz weiter (oder zurück).** Ohne `wochentage` ist das eine
  * Woche; mit Sendetagen der nächste davon — „Dragon Ball DAIMA" bei TOGGO plus
  * springt vom Freitag auf den Montag.
+ * Gezählt wird in Tagen ab dem Start (`versatz`); das Datum als Text entsteht nur dort, wo eine Pause
+ * es prüft, und einmal am Ende — nicht je Tagesschritt (der Kalender-Start ruft das tausendfach).
  */
 export function sendeplatz(
   s: Release['schedule'],
@@ -72,15 +79,18 @@ export function sendeplatz(
   const tage = (s.wochentage ?? []).filter((t) => t >= 1 && t <= 7)
   if (!tage.length && !pausen?.size) return addDays(datum, 7 * schritte)
   const richtung = schritte < 0 ? -1 : 1
+  const tagesschritt = tage.length ? richtung : 7 * richtung
+  const start = tageszahl(datum)
   let rest = Math.abs(schritte)
-  let d = datum
+  let versatz = 0
   let guard = 0
   while (rest > 0 && guard++ < 7 * 400) {
-    d = addDays(d, tage.length ? richtung : 7 * richtung)
+    versatz += tagesschritt
     /* Ein Pausentag ist kein Sendeplatz: die Zählung rückt nach (wie in `lastEpisodeDate`). */
-    if ((!tage.length || tage.includes(isoWochentag(d))) && !pausen?.has(d)) rest--
+    const sendetag = !tage.length || tage.includes(isoWochentag(start + versatz))
+    if (sendetag && !(pausen?.size && pausen.has(addDays(datum, versatz)))) rest--
   }
-  return d
+  return versatz ? addDays(datum, versatz) : datum
 }
 
 /** Fällt der Start auf eine Pause, rückt Folge 1 auf den nächsten freien Sendeplatz, statt wegzufallen. */

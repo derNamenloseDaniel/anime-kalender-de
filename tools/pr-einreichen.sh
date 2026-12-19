@@ -127,6 +127,13 @@ if ! titel_taugt "$TITEL"; then
   echo "⚠ Titel „$ALT_TITEL“ ist der Zweigname; übernommen aus $herkunft: $TITEL" >&2
 fi
 
+# Flacher Klon (N-626, N-628, N-629, 19.12.2026): die Vorprüfung scheiterte an „no merge base“. Erst vollständig holen (nie --depth/--deepen, das sperrt der Hook), dann main und zug auffrischen.
+# Beides bricht nie still ab: scheitert ein Fetch, steht die Meldung auf stderr, und die Vorprüfung entscheidet mit dem vorhandenen Stand.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ]; then
+  git fetch -q --unshallow origin || echo "⚠ Klon ist flach und 'git fetch --unshallow origin' scheiterte; die Vorprüfung kann an „no merge base“ scheitern (dann von Hand vertiefen)." >&2
+fi
+git fetch -q origin main zug || echo "⚠ 'git fetch origin main zug' scheiterte; die Vorprüfung rechnet mit dem vorhandenen Stand von origin/main und origin/zug." >&2
+
 # Vorprüfung (tools/pr-vorpruefung.mjs): fängt vor dem Push, was der CI-Prüfer sonst mit „ändern“ zurückgibt. Rot bricht ab.
 # Gibt es den PR schon, gilt seine (unveränderliche) Beschreibung, sonst der Text dieses Aufrufs.
 if [ -n "$(pr_feld number)" ]; then

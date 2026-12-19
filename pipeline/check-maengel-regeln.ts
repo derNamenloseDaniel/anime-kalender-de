@@ -40,6 +40,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   heute: HEUTE,
   coverBekannt: {},
   folgenFilm: {},
+  tvFolgeOhneQuelle: {},
   studioOhne: {},
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
@@ -400,6 +401,13 @@ pruefe('herkunft-fremder-titel: Staffel mit Zahl im Namen, Staffel 1, kurzer Tit
   && !fremd({ titleDe: 'Minami-ke: Korekara', episodes: 13 }, '»Minami-ke« – Staffel 5') && !fremd({ titleDe: 'Chaika, die Sargprinzessin' }, '»Chaika – Die Sargprinzessin« – Staffel 1'))
 pruefe('herkunft-fremder-titel: Artikelname länger als der Titel („Chaika – Die Sargprinzessin“ an „Chaika“) trifft nicht', !fremd({ titleDe: 'Chaika' }, '»Chaika – Die Sargprinzessin«'))
 pruefe('herkunft-fremder-titel: Termin von Hand oder ohne Artikelnamen zählt nicht', arten(gut(1, { titleDe: 'Boruto' }), mitReleases(rel({ herkunft: '»Naruto«' }), auto('Neue Folgen im Dezember'))).length === 0)
+
+// tv-sichtung-ohne-folge, Handliste `data/tv-folge-ohne-quelle.json` (19.12.2026): nur gelistete Titel mit offener Sichtung sind Ausnahme. Zwei Glieder je Rolle (10012621, 900020 gelistet; 900021, 900022 nicht).
+const TV_OHNE_QUELLE = { 10012621: 'Beleg', 900020: 'Beleg' }
+const tvOhne = (id: number, ueber: Partial<Kontext> = {}) => arten(gut(id), kontext({ tvOhneFolge: new Set([10012621, 900020, 900021, 900022]), tvFolgeOhneQuelle: TV_OHNE_QUELLE, ...ueber })).join()
+pruefe('tv-sichtung-ohne-folge: gelistet und Sichtung ohne Nummer ist Ausnahme — 10012621 und 900020', tvOhne(10012621) === 'tv-sichtung-ohne-folge:folgentitel-in-keiner-quelle' && tvOhne(900020) === 'tv-sichtung-ohne-folge:folgentitel-in-keiner-quelle')
+pruefe('tv-sichtung-ohne-folge: nicht gelistet bleibt offen — 900021 und 900022', tvOhne(900021) === 'tv-sichtung-ohne-folge' && tvOhne(900022) === 'tv-sichtung-ohne-folge')
+pruefe('tv-sichtung-ohne-folge: gelistet, aber ohne Sichtung ohne Nummer zählt gar nicht — 10012621 und 900020', tvOhne(10012621, { tvOhneFolge: new Set() }) === '' && tvOhne(900020, { tvOhneFolge: new Set() }) === '')
 
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)

@@ -1,12 +1,12 @@
 [
   {
-    "name": "pipeline/bau/13-12-maengel.ts:122 Argumente getauscht staffelZuordnung",
+    "name": "pipeline/bau/13-12-maengel.ts:123 Argumente getauscht staffelZuordnung",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
         "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -16,13 +16,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:122 Argumente getauscht readJson",
+    "name": "pipeline/bau/13-12-maengel.ts:123 Argumente getauscht readJson",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "readJson(ANBIETER_STAFFELN_DATEI, {})",
         "ersetze": "readJson({}, ANBIETER_STAFFELN_DATEI)",
-        "zeile": 122
+        "zeile": 123
       }
     ],
     "tests": [
@@ -32,13 +32,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:233 Zahl 2 → 0",
+    "name": "pipeline/lib/maengel-regeln.ts:234 Zahl 2 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "2",
         "ersetze": "0",
-        "zeile": 233
+        "zeile": 234
       }
     ],
     "tests": [
@@ -48,13 +48,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:233 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-regeln.ts:237 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k) ? 'laeuft' : undefined",
         "ersetze": "laeuftNoch(t, k) ? undefined : 'laeuft'",
-        "zeile": 233
+        "zeile": 237
       }
     ],
     "tests": [
@@ -64,13 +64,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:233 Argumente getauscht laeuftNoch",
+    "name": "pipeline/lib/maengel-regeln.ts:237 Argumente getauscht laeuftNoch",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k)",
         "ersetze": "laeuftNoch(k, t)",
-        "zeile": 233
+        "zeile": 237
       }
     ],
     "tests": [

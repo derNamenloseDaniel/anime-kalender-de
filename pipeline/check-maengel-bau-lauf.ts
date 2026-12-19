@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { todayIso } from '../shared/time.ts'
-import { COVER_BEKANNT_DATEI, FOLGEN_FILM_DATEI } from './lib/maengel-regeln.ts'
+import { COVER_BEKANNT_DATEI, FOLGEN_FILM_DATEI, TV_FOLGE_OHNE_QUELLE_DATEI } from './lib/maengel-regeln.ts'
 import { EINGEFROREN_DATEI } from './lib/katalog-eingefroren.ts'
 
 let verletzt = 0
@@ -215,6 +215,17 @@ pruefe('Lauf 5: nächster Bau mit lesbarer Vorfassung hat keinen Hinweis mehr', 
   git('commit', '-q', '-m', 'wieder lesbar')
   return lauf().status === 0 && register().hinweis === undefined
 })())
+
+/* Handliste „Folgentitel in keiner Quelle“ (19.12.2026): Titel 18 gelistet → Ausnahme (nur im Zähler); ein anderer Eintrag (Titel 19, dessen Sendung zu Titel 20 gehört) lässt Titel 18 offen (Verdrahtung Handliste → Regel). */
+const tvArt = (r: Reg) => r.zaehler['tv-sichtung-ohne-folge']!
+schreibe(TV_FOLGE_OHNE_QUELLE_DATEI, { 18: 'Kulisse' })
+const l6 = lauf()
+const r6 = register()
+pruefe('Lauf 6: Titel 18 auf der Handliste ist Ausnahme, Zeile nicht mehr offen', l6.status === 0 && tvArt(r6).offen === 0 && tvArt(r6).ausnahme === 1 && !r6.zeilen.some((z) => z.art === 'tv-sichtung-ohne-folge' && z.t === 18 && z.status === 'offen'), tvArt(r6))
+schreibe(TV_FOLGE_OHNE_QUELLE_DATEI, { 19: 'Kulisse' })
+const l7 = lauf()
+const r7 = register()
+pruefe('Lauf 7: Titel 18 nicht auf der Handliste bleibt offen', l7.status === 0 && tvArt(r7).offen === 1 && tvArt(r7).ausnahme === 0 && r7.zeilen.some((z) => z.art === 'tv-sichtung-ohne-folge' && z.t === 18 && z.status === 'offen'), tvArt(r7))
 
 if (verletzt) {
   console.error(`${verletzt} Prüfung(en) verletzt`)

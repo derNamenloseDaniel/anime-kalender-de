@@ -61,9 +61,9 @@ try {
   const echt = execFileSync('git', ['-C', import.meta.dirname, 'rev-parse', '--git-common-dir'], { encoding: 'utf8' }).trim()
   assert.ok(existsSync(path.join(hauptordnerAus(echt, import.meta.dirname), '.git')))
 
-  // Ohne Katalog steht der Hinweis im Ergebnis, mit Katalog nicht.
-  assert.ok(einstellungsZeilen(undefined, {}).some((z) => z.startsWith('HINWEIS')))
-  assert.ok(!einstellungsZeilen(katalogA, {}).some((z) => z.startsWith('HINWEIS')))
+  // Die Katalog-Zeile steht nur mit Katalog; den fehlenden Katalog meldet `nichtMitgemessen` (bau-vergleich-eingaben.test.mjs).
+  assert.deepEqual(einstellungsZeilen(undefined, {}), [])
+  assert.deepEqual(einstellungsZeilen(katalogA, {}), [`Katalog-Cache: ${katalogA}`])
   assert.ok(einstellungsZeilen(katalogA, { REIHEN_QUELLE: 'anilist' }).some((z) => z.includes('REIHEN_QUELLE=anilist')))
 
   // `bau-vergleich.mjs` benennt die Ablage nur über das Modul (kein zweiter Namensweg).

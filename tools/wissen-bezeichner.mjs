@@ -35,8 +35,8 @@ import { DATUM, VERGANGEN, pruefDateien, saetze } from './wissen-namen.mjs'
 export const GRENZE_PFAD = 'tools/wissen-bezeichner-grenze.json'
 export const FREMD_PFAD = 'tools/wissen-bezeichner-fremd.json'
 const HINWEIS = 'Nur durch --festschreiben gesenkt, nie von Hand erhöht. Grundstand 10.12.2026.'
-/** Nie Fundort: Doku, Beispielnamen dieses Wächters, Daten (460 MB, kein Code). */
-export const AUSGENOMMEN = ['docs', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-bezeichner-fremd.json', 'tools/mutationen/wissen-bezeichner.json']
+/** Nie Fundort: Doku, Berichte der Wache (daniel-zum-abarbeiten), Beispielnamen dieses Wächters, Daten (460 MB, kein Code). */
+export const AUSGENOMMEN = ['docs', 'daniel-zum-abarbeiten', 'data', 'public/data', 'tools/wissen-bezeichner.test.mjs', 'tools/wissen-bezeichner-fremd.json', 'tools/mutationen/wissen-bezeichner.json']
 
 /** Der Name hinter einem Backtick-Inhalt, wenn er eindeutig ein Code-Name ist (camelCase/PascalCase oder `name()`), sonst null. */
 export function bezeichnerVon(s) {

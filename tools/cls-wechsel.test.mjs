@@ -25,7 +25,7 @@ assert.equal(fussUrteil({ platz: 1, fuss: 'hidden', hinweis: 1 }, 'ladend', 0), 
 assert.equal(fussUrteil({ platz: 1, fuss: 'hidden', hinweis: 0 }, 'ladend'), true)
 assert.deepEqual(LADEFAELLE.map((f) => `${f.erwartet}:${f.verhalten}`), [
   'ladend:haengen', 'ladend:haengen', 'ladend:haengen', 'ladend:verzoegern', 'ladend:verzoegern',
-  'frei:abweisen', 'frei:abweisen', 'frei:haengen', 'frei:haengen', 'frei:haengen', 'frei:haengen', 'frei:haengen',
+  'frei:abweisen', 'frei:abweisen', 'frei:haengen', 'frei:haengen', 'frei:haengen', 'frei:haengen', 'frei:haengen', 'frei:haengen',
 ])
 // Die Datenbank startet in der Vorgabe aus der Kopfdatei (N-591), sonst (hier mit ?sort=titel) aus der Kachel-Datei (PR 7166): jeder Fall hält seine eigene Datei an
 const dbDateien = LADEFAELLE.filter((f) => f.route.startsWith('#/datenbank') && f.verhalten === 'haengen').map((f) => `${f.route}|${f.datei.source}`)

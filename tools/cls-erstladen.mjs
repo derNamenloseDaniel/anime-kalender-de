@@ -71,6 +71,8 @@ export const LADEFAELLE = [
   { name: 'Datenbank-Vollbestand hängt', route: '#/datenbank', datei: /titles\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   /* Die Vorgabe startet aus der Kopfdatei (N-591); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Liste steht und der Fuß ist da. */
   { name: 'Datenbank-Kopf hängt', route: '#/datenbank', datei: /datenbank-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
+  /* Der Reiter „Jetzt“ startet aus der Kopfdatei der Saison (N-750); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Karten stehen und der Fuß ist da. */
+  { name: 'Saison-Kopf hängt', route: '#/saison', datei: /saison-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'News hängt', route: '#/news', datei: /news\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Saison hängt', route: '#/saison', datei: /saison\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
 ]

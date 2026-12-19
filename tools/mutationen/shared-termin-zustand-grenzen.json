@@ -1,0 +1,10 @@
+[
+ {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:56 Parameter-Vorgabe → 0 jetzt","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"jetzt: Date = new Date()","ersetze":"jetzt: Date = 0","zeile":56}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:68 Parameter-Vorgabe → 0 jetzt","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"jetzt: Date = new Date()","ersetze":"jetzt: Date = 0","zeile":68}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:68 Parameter-Vorgabe → 0 katalogAmTagesbeginn","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"katalogAmTagesbeginn = true","ersetze":"katalogAmTagesbeginn = 0","zeile":68}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:69 Parameter am Aufrufort entfernt terminZustand (3. von 3)","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"terminZustand(e, jetzt, katalogAmTagesbeginn)","ersetze":"terminZustand(e, jetzt)","zeile":69}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:69 Argument → Nachbar terminZustand (3. durch 2.)","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"terminZustand(e, jetzt, katalogAmTagesbeginn)","ersetze":"terminZustand(e, jetzt, jetzt)","zeile":69}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:89 > → >=","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"n > episode","ersetze":"n >= episode","zeile":89}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]},
+ {"name":"shared/termin-zustand.ts:105 && → ||","aenderungen":[{"datei":"shared/termin-zustand.ts","suche":"tag && /^\\d{4}-\\d{2}-\\d{2}$/.test(tag)","ersetze":"tag || /^\\d{4}-\\d{2}-\\d{2}$/.test(tag)","zeile":105}],"tests":["npx tsx pipeline/check-termin-zustand-grenzen.ts"]}
+]

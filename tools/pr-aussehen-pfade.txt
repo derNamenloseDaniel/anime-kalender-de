@@ -46,6 +46,7 @@ tools/buehne-pfeile-messen.mjs
 tools/buehne-seite.mjs
 tools/buehne-umfang.mjs
 tools/buehne-zustand-pruefen.mjs
+tools/cls-detail.mjs
 tools/cls-erstladen.mjs
 tools/cls-wechsel.mjs
 tools/dist-frisch.mjs

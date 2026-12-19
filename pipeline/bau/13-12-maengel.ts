@@ -7,7 +7,7 @@ import { log, readJson, ROOT, warn, writeText } from '../lib/util.ts'
 import { discTitelIds } from '../lib/erstausgabe-ohne-weg.ts'
 import { EINGEFROREN_DATEI } from '../lib/katalog-eingefroren.ts'
 import { anilistOhneGenre, anilistStatus, eigenerTitelOhneTmdbGenre, type AnilistQuellen, type AnilistEintrag } from '../lib/maengel-ausnahmen.ts'
-import { adresseMehrfach, COVER_BEKANNT_DATEI, FOLGEN_FILM_DATEI, laeuftNoch, REGELN, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
+import { adresseMehrfach, COVER_BEKANNT_DATEI, FOLGEN_FILM_DATEI, laeuftNoch, REGELN, TV_FOLGE_OHNE_QUELLE_DATEI, zaehleMaengel, type Kontext } from '../lib/maengel-regeln.ts'
 import { ladeStudioVonHand, ohneStudioGruende } from '../lib/studio-von-hand.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { ANBIETER_STAFFELN_DATEI, letzterNetflixStart, staffelZuordnung } from '../lib/maengel-staffel.ts'
@@ -22,7 +22,7 @@ import { BANNER_DATEI } from '../lib/tmdb-banner.ts'
 import { ohneGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
 import { alsLookup, bildOhneTmdbWerk, type BildLookup, type PlakatWahl } from '../lib/bild-sprache.ts'
 import { mitHandvorrang, ohneKennungen } from '../lib/tmdb-von-hand.ts'
-import { nurStaffelDerReihe, serienbildFremd } from './banner-serienbild.ts'
+import { nurStaffelDerReihe, ohneTmdbTreffer, serienbildFremd } from './banner-serienbild.ts'
 import { serienDaten } from './produkt-regel.ts'
 
 const OUT = 'public/data'
@@ -58,7 +58,7 @@ function bildLeser(titel: Title[]): Pick<Kontext, 'plakat' | 'banner' | 'serienb
     },
     /* Die Handzeile `ohne: true` löscht den Plakateintrag (`uebernimmVonHand`) und nimmt den Titel aus jeder Plakatsuche: „nie gesucht“ wäre hier falsch. */
     plakat: bildOhneTmdbWerk(plakatBestand, ohneWerk),
-    banner: bildOhneTmdbWerk(bannerBestand, new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])),
+    banner: bildOhneTmdbWerk(bannerBestand, new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand), ...ohneTmdbTreffer(titel, serienDaten().zuordnung, plakatBestand, readJson('data/tmdb-poster-grund.json', {}))])),
   }
 }
 
@@ -103,6 +103,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     heute,
     coverBekannt: readJson(COVER_BEKANNT_DATEI, {}),
     folgenFilm: readJson(FOLGEN_FILM_DATEI, {}),
+    tvFolgeOhneQuelle: readJson(TV_FOLGE_OHNE_QUELLE_DATEI, {}),
     studioOhne: ohneStudioGruende(ladeStudioVonHand()),
     kuenftig: new Set(events.filter((e) => (e.date ?? '') >= heute).map((e) => e.titleId!)),
     releases,

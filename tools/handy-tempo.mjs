@@ -8,26 +8,43 @@
  *  - Stabil: Tipp bis zur letzten DOM-Änderung bzw. zum letzten langen Task, bevor 500 ms Ruhe herrschen
  *  - lange Tasks (Anzahl, Summe, größter) und DOM-Knoten danach
  *
- * Aufruf: `node tools/handy-tempo.mjs [--dist <Ordner>] [--n 5] [--drossel 4]` (Vorgabe: Live-Seite). Mit `--dist` liefert Playwright
+ * Aufruf: `node tools/handy-tempo.mjs [--dist <Ordner>] [--n 5] [--drossel 4] [--speicher <datei.json>] [--json]` (Vorgabe: Live-Seite). Mit `--dist` liefert Playwright
  * die Dateien dieses Build-Ordners unter der Live-Adresse aus (kein Server); alles andere, etwa Cover, kommt weiter von dort.
+ * Reaktion und größter Task zeigen die Spanne (min–max) in Klammern. `--speicher` setzt vor dem ersten Laden Schlüssel in `localStorage`
+ * (Format und Prüfung wie bei tools/hauptthread-messen.mjs, z. B. die Vorlage tools/hauptthread-speicher-wiederkehrer.json für wiederkehrende
+ * Besucher). `--json` gibt statt der Zeilen ein JSON mit Median, Spanne und Einzelwerten je Aktion aus.
  * Mit Zeitgrenzen und Ladezeit: `tools/ladezeiten-messen.mjs`.
  */
+import { readFileSync } from 'node:fs'
+import { basename } from 'node:path'
 import { chromium, devices } from 'playwright'
-import { BASIS, messhaken, ergebnis, aktionen, median, ausDistLiefern, fehlendUrteil, fremdhostsAbfangen, fremdUrteil } from './tempo-kern.mjs'
+import { BASIS, messhaken, ergebnis, aktionen, ausDistLiefern, fehlendUrteil, fremdhostsAbfangen, fremdUrteil } from './tempo-kern.mjs'
+import { argsLesen, kopfZeile, aktionsZeile, jsonAusgabe } from './handy-tempo-auswerten.mjs'
+import { speicherPruefen, speicherSetzen } from './hauptthread-speicher.mjs'
 
-const arg = (name, vorgabe) => process.argv[process.argv.indexOf(`--${name}`) + 1] ?? vorgabe
-const hat = (name) => process.argv.includes(`--${name}`)
-const DIST = hat('dist') ? arg('dist') : undefined
-const WIEDERHOLUNGEN = Number(hat('n') ? arg('n') : 5)
-const DROSSEL = Number(hat('drossel') ? arg('drossel') : 4)
+const { dist: DIST, n: WIEDERHOLUNGEN, drossel: DROSSEL, speicher: SPEICHER, json: JSON_AUSGABE, fehler: ARG_FEHLER } = argsLesen(process.argv.slice(2))
+const AUFRUF = 'node tools/handy-tempo.mjs [--dist <Ordner>] [--n 5] [--drossel 4] [--speicher <datei.json>] [--json]'
 
-async function main() {
+/** Liest und prüft die Speicher-Datei (`--speicher`): `{ paare }` oder `{ fehler }`; ohne Schalter `{}`. */
+function speicherLaden() {
+  if (!SPEICHER) return {}
+  let text
+  try {
+    text = readFileSync(SPEICHER, 'utf8')
+  } catch (e) {
+    return { fehler: `--speicher: ${basename(SPEICHER)} nicht lesbar (${e.code ?? e.message})` }
+  }
+  return speicherPruefen(text, basename(SPEICHER))
+}
+
+async function main(paare) {
   const browser = await chromium.launch()
   const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' })
   const fehlend = DIST ? await ausDistLiefern(ctx, DIST) : []
   const fremd = DIST ? await fremdhostsAbfangen(ctx) : []
   const seite = await ctx.newPage()
   await seite.addInitScript(messhaken)
+  if (paare) await seite.addInitScript(speicherSetzen, paare)
   const cdp = await ctx.newCDPSession(seite)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: DROSSEL })
   await seite.goto(`${BASIS}#/woche`, { waitUntil: 'load' })
@@ -42,22 +59,28 @@ async function main() {
       proAktion.set(name, [...(proAktion.get(name) ?? []), r])
     }
   }
-  console.log(`${DIST ?? BASIS} · Pixel 7 · ${DROSSEL}× CPU · ${WIEDERHOLUNGEN} Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
-  for (const [name, rs] of proAktion) {
-    const f = (k) => median(rs.map((r) => r[k]))
-    const st = rs.map((r) => r.stabil)
-    console.log(
-      `${name.padEnd(14)} Reaktion ${String(f('reaktion')).padStart(4)} ms · stabil ${String(f('stabil')).padStart(5)} ms (${Math.min(...st)}–${Math.max(...st)}) · lange Tasks ${f('lange')} (Σ ${f('langeSumme')}, max ${f('langeMax')} ms) · Knoten ${f('knoten')}`,
-    )
-  }
   await browser.close()
   const f = fehlendUrteil(fehlend)
-  if (DIST) console.log(f.zeile)
-  if (DIST) console.log(fremdUrteil(fremd).zeile)
+  const speicherName = SPEICHER && basename(SPEICHER)
+  if (JSON_AUSGABE) {
+    const kopf = { ziel: DIST ?? BASIS, drossel: DROSSEL, wiederholungen: WIEDERHOLUNGEN, speicher: speicherName ? { datei: speicherName, schluessel: paare.map(([k]) => k) } : null }
+    const extra = DIST ? { fehlend: f.zeile, fremdhosts: fremdUrteil(fremd).zeile } : {}
+    console.log(JSON.stringify({ ...jsonAusgabe(kopf, proAktion), ...extra }, null, 2))
+  } else {
+    console.log(kopfZeile(DIST ?? BASIS, DROSSEL, WIEDERHOLUNGEN, speicherName))
+    for (const [name, rs] of proAktion) console.log(aktionsZeile(name, rs))
+    if (DIST) console.log(f.zeile)
+    if (DIST) console.log(fremdUrteil(fremd).zeile)
+  }
   process.exit(f.ok ? 0 : 1)
 }
 
-main().catch((e) => {
+const geladen = ARG_FEHLER ? { fehler: ARG_FEHLER } : speicherLaden()
+if (geladen.fehler) {
+  console.error(`handy-tempo: ${geladen.fehler}\nAufruf: ${AUFRUF}`)
+  process.exit(2)
+}
+main(geladen.paare).catch((e) => {
   console.error(e)
   process.exit(1)
 })

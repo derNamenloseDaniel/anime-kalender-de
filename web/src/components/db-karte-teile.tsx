@@ -4,7 +4,7 @@ import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { FskBadge, Tooltip, FavoriteStar, HideEye, ShareIcon, StatusBadge, PlatformBadge } from './ui.tsx'
-import { coverBild } from '../lib/cover.ts'
+import { kachelCover, kachelBildPlan, type KachelBildPlan } from '../lib/kachel-bild.ts'
 import { titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
 import { erscheintErst } from '@shared/logic.ts'
 import { TrefferName, FundstellenZeichen } from './Suchtreffer.tsx'
@@ -82,7 +82,7 @@ function StaffelMarke({ staffel }: { staffel: string }) {
   return <span className="text-[11px] font-semibold leading-none text-ak-leise">{staffel}</span>
 }
 
-export function KartenCover({ main, keinDub, members, t, today, favorite, onToggleFavorite, onToggleHidden, teilbar, share, copiedSlug, grouped }: {
+export function KartenCover({ main, keinDub, members, t, today, favorite, onToggleFavorite, onToggleHidden, teilbar, share, copiedSlug, grouped, bildPlan }: {
   main: Title
   keinDub: boolean
   members: Title[]
@@ -95,14 +95,19 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
   share: (ziel: string, title: string) => Promise<void>
   copiedSlug: string | undefined
   grouped: boolean
+  /** Wann das Cover lädt (`kachel-bild.ts`); ohne Angabe: lazy, mit Quelle. */
+  bildPlan?: KachelBildPlan
 }) {
+  const plan = bildPlan ?? kachelBildPlan(undefined, true)
   return (
     <>
       {main.coverImage && (
         <img
-          {...coverBild(main.coverImage, 262, '(min-width: 1280px) min(17vw, 262px), (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw')}
+          {...(plan.mitQuelle ? kachelCover(main.coverImage) : {})}
+          data-kachel-bild=""
           alt=""
-          loading="lazy"
+          loading={plan.loading}
+          fetchPriority={plan.fetchPriority}
           className={[
             'h-full w-full object-cover transition group-hover:scale-105',
             // Entsättigt statt blass: Ein blasses Bild sieht nach

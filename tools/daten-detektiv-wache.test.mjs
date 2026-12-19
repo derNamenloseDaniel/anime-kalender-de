@@ -1,9 +1,9 @@
 /** Test für tools/daten-detektiv/wache.ts: neue Funde, Festschreiben und Lesen/Schreiben der Bekannt-Liste (Fixture in Temp). */
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { WEICHE_REGELN, bekanntBefunde, festzuschreiben, ladeBekannt, neueFunde, schreibeBekannt, wacheAusgabe } from './daten-detektiv/wache.ts'
+import { WEICHE_REGELN, bekanntBefunde, festzuschreiben, ladeBekannt, ladeOffen, neueFunde, schreibeBekannt, wacheAusgabe } from './daten-detektiv/wache.ts'
 
 const tr = (k) => ({ schluessel: k, text: `Text ${k}` })
 const regeln = [
@@ -112,8 +112,28 @@ assert.deepEqual(
   'die Wache-Zeile trägt neue Funde (neu) und Listenmängel (liste) unter diesen Namen',
 )
 
+// Offene Liste der Bestandsprüfung (19.12.2026: 173 Discs ohne Kaufweg meldeten sich jede Woche als neu): ein Fund darin ist nicht neu, aber nur für seine Regel.
+const mitOffen = [
+  { id: 'DD-16', name: 'b', folge: 'f', geprueft: 4, treffer: [tr('bek'), tr('offen1'), tr('neu16')] },
+  { id: 'DD-02', name: 'a', folge: 'f', geprueft: 1, treffer: [tr('offen1')] },
+]
+const offenListe = { 'DD-16': new Set(['offen1', 'nicht-mehr-da']) }
+const bekanntOffen = { 'DD-16': { bek: e('gb') } }
+assert.deepEqual(
+  neueFunde(mitOffen, bekanntOffen, offenListe),
+  [{ id: 'DD-16', schluessel: 'neu16', text: 'Text neu16' }, { id: 'DD-02', schluessel: 'offen1', text: 'Text offen1' }],
+  'offen1 ist für DD-16 nicht neu, für DD-02 mit gleichem Schlüssel schon; neu16 bleibt neu',
+)
+assert.deepEqual(neueFunde(mitOffen, bekanntOffen).map((f) => `${f.id} ${f.schluessel}`), ['DD-16 offen1', 'DD-16 neu16', 'DD-02 offen1'], 'ohne offene Liste meldet sich alles Unbekannte wie bisher')
+assert.deepEqual(wacheAusgabe([mitOffen[0]], bekanntOffen, heute, offenListe).neu, [{ id: 'DD-16', schluessel: 'neu16', text: 'Text neu16' }], 'die Wache-Zeile kennt die offene Liste')
+assert.deepEqual(wacheAusgabe([mitOffen[0]], bekanntOffen, heute).neu.map((f) => f.schluessel), ['offen1', 'neu16'], 'ohne offene Liste bleiben beide neu')
+
 const ordner = mkdtempSync(join(tmpdir(), 'dd-wache-'))
 try {
+  const offenPfad = join(ordner, 'offen.json')
+  assert.deepEqual(ladeOffen(offenPfad), {}, 'fehlende offene Liste = nichts offen')
+  writeFileSync(offenPfad, JSON.stringify({ 'slug-a': 'Grund a', 'slug-b': 'Grund b' }))
+  assert.deepEqual(ladeOffen(offenPfad), { 'DD-16': new Set(['slug-a', 'slug-b']) }, 'die Schlüssel der offenen Liste gehören DD-16')
   const pfad = join(ordner, 'bekannt.json')
   assert.deepEqual(ladeBekannt(pfad), {}, 'fehlende Datei = leer')
   schreibeBekannt({ 'DD-02': { x: e('gx') } }, pfad)

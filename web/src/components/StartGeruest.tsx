@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useLang } from '../lib/i18n.tsx'
+import type { Vorgerendert } from '../lib/vorgerendert.ts'
 
 /**
  * Kopf und Navigation stehen sofort, darunter ein Wochen-Skelett statt eines
@@ -36,12 +37,18 @@ export function WochenSkelett() {
   )
 }
 
-/** Der Rumpf der Seite, solange die Daten laden. `kopf` ist der echte Header samt Navigation. */
-export function StartGeruest({ kopf }: { kopf: ReactNode }) {
+/** Der Rumpf der Seite, solange die Daten laden. `kopf` ist der echte Header samt Navigation; `titel` (geteilter Link auf einen Titel) nennt, was sich öffnet. */
+export function StartGeruest({ kopf, titel }: { kopf: ReactNode; titel?: Vorgerendert }) {
   return (
     <div className="flex min-h-full flex-col">
       {kopf}
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-10">
+        {titel && (
+          <div className="mb-6 max-w-2xl">
+            <h1 className="mb-2 text-2xl font-bold text-ak-text">{titel.name}</h1>
+            {titel.beschreibung && <p className="text-base text-ak-leise">{titel.beschreibung}</p>}
+          </div>
+        )}
         <WochenSkelett />
       </main>
     </div>

@@ -87,6 +87,11 @@ pruefe('Staffelstart (Folge 1) vor Einzelfolge, auch wenn der Slug der Einzelfol
 pruefe('Zwei Folgen: „Alle 2 Folgen“', text({ schedule: { episodeCount: 2 } }) === 'Alle 2 Folgen', String(text({ schedule: { episodeCount: 2 } })))
 pruefe('Ergebnis trägt die Titelkennung', sieger([komplett])?.titleId === 1 && sieger([folge9])?.titleId === 2)
 
+// Mutationsprobe N-600: der Rang steht im Ergebnis (Kopfkommentar 5 … 1) und bei gleichem Slug bleibt der frühere Termin.
+pruefe('Rang je Art: Erstausgabe 5, Komplettstart 4, Kino 4, Katalog 3, Staffelstart 2, Einzelfolge 1', [sieger([erst])?.rang, sieger([komplett])?.rang, sieger([kino])?.rang, sieger([katalog])?.rang, sieger([folge1])?.rang, sieger([folge9])?.rang].join() === '5,4,4,3,2,1', [sieger([erst])?.rang, sieger([komplett])?.rang, sieger([kino])?.rang, sieger([katalog])?.rang, sieger([folge1])?.rang, sieger([folge9])?.rang].join())
+const gleich = [release('gleich', 7, { releaseType: 'batch' }), release('gleich', 8, { releaseType: 'batch' })]
+pruefe('Gleicher Rang, gleiche Stufe, gleicher Slug: der frühere Termin bleibt, in beiden Reihenfolgen', sieger(gleich)?.titleId === 7 && sieger([...gleich].reverse())?.titleId === 8, `${sieger(gleich)?.titleId}|${sieger([...gleich].reverse())?.titleId}`)
+
 // Ausschlüsse: nie ohne Beleg.
 pruefe('Ohne sources kein Highlight', sieger([{ ...komplett, sources: [] }]) === undefined)
 pruefe('Schwache Synchro-Stufe (low) kein Highlight', sieger([komplett], new Map([[1, titel(1, 'low')]])) === undefined)

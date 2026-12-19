@@ -104,7 +104,7 @@
   { "name": "A2 Seite: Prüflisten-Eintrag verliert 'weg'", "tests": ["node extension/amazon-melden-spa-wechsel.test.cjs"],
     "aenderungen": [{ "datei": "extension/amazon.js", "suche": "if (!geladen && (!nichtAbrufbar || eintrag.unbekannt)) {", "ersetze": "if (!geladen) {" }] },
   { "name": "A3 Seite: Diagnose berichtet die Funktion statt des Werts", "tests": ["node extension/prime-kasten-unbekannt.test.cjs"],
-    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "seiteGehtUnsAn: seiteGehtUnsAn(),", "ersetze": "seiteGehtUnsAn," }] },
+    "aenderungen": [{ "datei": "extension/amazon-bericht.js", "suche": "seiteGehtUnsAn: seiteGehtUnsAn(),", "ersetze": "seiteGehtUnsAn," }] },
   { "name": "A4 Lib: Zählzeile behauptet wieder 'alle in der Liste'", "tests": ["npx tsx pipeline/check-fetch-pruefungen-unbekannt.ts"],
     "aenderungen": [{ "datei": "pipeline/lib/unbekannte-seite.ts", "suche": "${z.keiner} ohne Treffer`", "ersetze": "${z.keiner} ohne Treffer (alle in der Liste ohne Zuordnung)`" }] },
   { "name": "A5 Seite: Pfad /gp/video/ zählt nicht", "tests": ["node extension/prime-kasten-unbekannt.test.cjs"],

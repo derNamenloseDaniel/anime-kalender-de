@@ -1,0 +1,1514 @@
+[
+ {
+  "name": "Kontrolle (unmutiert)",
+  "aenderungen": []
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Objekt-Eigenschaft entfernt normal",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "normal: 1",
+    "ersetze": "...{}",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Objekt-Eigenschaft entfernt high",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "high: 2",
+    "ersetze": "...{}",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Objekt-Eigenschaft entfernt 'very-high'",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "'very-high': 3",
+    "ersetze": "...{}",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:32 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return !e.estimated && !e.sichtung && !istAusgeblieben(e)",
+    "ersetze": "{ if (false) return !e.estimated && !e.sichtung && !istAusgeblieben(e) }",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:32 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!e.estimated && !e.sichtung && !istAusgeblieben(e)",
+    "ersetze": "!e.estimated && !e.sichtung || !istAusgeblieben(e)",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:32 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!e.estimated && !e.sichtung",
+    "ersetze": "!e.estimated || !e.sichtung",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:32 Parameter am Aufrufort entfernt istAusgeblieben (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "istAusgeblieben(e)",
+    "ersetze": "istAusgeblieben()",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:36 Zahl 5 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "5",
+    "ersetze": "0",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:37 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.releaseType === 'movie'",
+    "ersetze": "release.releaseType !== 'movie'",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:37 Zahl 4 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "4",
+    "ersetze": "0",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:38 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.releaseType === 'batch'",
+    "ersetze": "release.releaseType !== 'batch'",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:38 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.dateMeaning === 'available-from' ? 3 : 4",
+    "ersetze": "release.dateMeaning === 'available-from' ? 4 : 3",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:38 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.dateMeaning === 'available-from'",
+    "ersetze": "release.dateMeaning !== 'available-from'",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:38 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:38 Zahl 4 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "4",
+    "ersetze": "0",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:39 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return e.episode === 1 ? 2 : 1",
+    "ersetze": "{ if (false) return e.episode === 1 ? 2 : 1 }",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:39 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "e.episode === 1 ? 2 : 1",
+    "ersetze": "e.episode === 1 ? 1 : 2",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:39 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "e.episode === 1",
+    "ersetze": "e.episode !== 1",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:39 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 39,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:39 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:39 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 39,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:45 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return release.schedule.episodeCount ?? undefined",
+    "ersetze": "{ if (false) return release.schedule.episodeCount ?? undefined }",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:49 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.releaseType === 'movie'",
+    "ersetze": "release.releaseType !== 'movie'",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:49 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'kino' ? 'Kinostart' : 'Film'",
+    "ersetze": "release.platform === 'kino' ? 'Film' : 'Kinostart'",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:49 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'kino'",
+    "ersetze": "release.platform !== 'kino'",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:50 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.releaseType === 'batch'",
+    "ersetze": "release.releaseType !== 'batch'",
+    "zeile": 50
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:51 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.dateMeaning === 'available-from'",
+    "ersetze": "release.dateMeaning !== 'available-from'",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:52 Parameter am Aufrufort entfernt folgenzahl (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgenzahl(release)",
+    "ersetze": "folgenzahl()",
+    "zeile": 52
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:53 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return n && n >= 2 ? `Alle ${n} Folgen` : 'Neu'",
+    "ersetze": "{ if (false) return n && n >= 2 ? `Alle ${n} Folgen` : 'Neu' }",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:53 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "n && n >= 2 ? `Alle ${n} Folgen` : 'Neu'",
+    "ersetze": "n && n >= 2 ? 'Neu' : `Alle ${n} Folgen`",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:53 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "n && n >= 2",
+    "ersetze": "n || n >= 2",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:53 >= → >",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "n >= 2",
+    "ersetze": "n > 2",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:53 >= → <",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "n >= 2",
+    "ersetze": "n < 2",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:53 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:55 == → !=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "e.episode == null",
+    "ersetze": "e.episode != null",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:56 Argumente getauscht folgenblockBis",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgenblockBis(events, e)",
+    "ersetze": "folgenblockBis(e, events)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:56 Parameter am Aufrufort entfernt folgenblockBis (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgenblockBis(events, e)",
+    "ersetze": "folgenblockBis(e)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:56 Parameter am Aufrufort entfernt folgenblockBis (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgenblockBis(events, e)",
+    "ersetze": "folgenblockBis(events)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:56 Argument → Nachbar folgenblockBis (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgenblockBis(events, e)",
+    "ersetze": "folgenblockBis(e, e)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:56 Argument → Nachbar folgenblockBis (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgenblockBis(events, e)",
+    "ersetze": "folgenblockBis(events, events)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:57 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return bis ? `Folgen ${e.episode}–${bis}` : `Folge ${e.episode}`",
+    "ersetze": "{ if (false) return bis ? `Folgen ${e.episode}–${bis}` : `Folge ${e.episode}` }",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:57 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "bis ? `Folgen ${e.episode}–${bis}` : `Folge ${e.episode}`",
+    "ersetze": "bis ? `Folge ${e.episode}` : `Folgen ${e.episode}–${bis}`",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:64 Parameter am Aufrufort entfernt titelVon.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "titelVon.get(release.titleId)",
+    "ersetze": "titelVon.get()",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc' || release.platform === 'unbekannt' || release.platform === 'tv' || titel.dubConfidence === 'low'",
+    "ersetze": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc' || release.platform === 'unbekannt' || release.platform === 'tv' && titel.dubConfidence === 'low'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc' || release.platform === 'unbekannt' || release.platform === 'tv'",
+    "ersetze": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc' || release.platform === 'unbekannt' && release.platform === 'tv'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc' || release.platform === 'unbekannt'",
+    "ersetze": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc' && release.platform === 'unbekannt'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' || release.platform === 'disc'",
+    "ersetze": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc' && release.platform === 'disc'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length || release.sprache || release.releaseType === 'disc'",
+    "ersetze": "!titel || !release.sources?.length || release.sprache && release.releaseType === 'disc'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length || release.sprache",
+    "ersetze": "!titel || !release.sources?.length && release.sprache",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!titel || !release.sources?.length",
+    "ersetze": "!titel && !release.sources?.length",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.releaseType === 'disc'",
+    "ersetze": "release.releaseType !== 'disc'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'disc'",
+    "ersetze": "release.platform !== 'disc'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'unbekannt'",
+    "ersetze": "release.platform !== 'unbekannt'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'tv'",
+    "ersetze": "release.platform !== 'tv'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:65 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "titel.dubConfidence === 'low'",
+    "ersetze": "titel.dubConfidence !== 'low'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:66 Parameter am Aufrufort entfernt expandEvents (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "expandEvents(release)",
+    "ersetze": "expandEvents()",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:67 Parameter am Aufrufort entfernt events.find (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "events.find((x) => x.date === heute && zaehlbar(x))",
+    "ersetze": "events.find()",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:67 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "x.date === heute && zaehlbar(x)",
+    "ersetze": "x.date === heute || zaehlbar(x)",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:67 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "x.date === heute",
+    "ersetze": "x.date !== heute",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:67 Parameter am Aufrufort entfernt zaehlbar (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "zaehlbar(x)",
+    "ersetze": "zaehlbar()",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Objekt-Eigenschaft entfernt release",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release",
+    "ersetze": "...{}",
+    "zeile": 69,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Objekt-Eigenschaft entfernt titleId",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "titleId: titel.id",
+    "ersetze": "...{}",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Objekt-Eigenschaft entfernt rang",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "rang: rangVon(release, e)",
+    "ersetze": "...{}",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argumente getauscht rangVon",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "rangVon(release, e)",
+    "ersetze": "rangVon(e, release)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt rangVon (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "rangVon(release, e)",
+    "ersetze": "rangVon(e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt rangVon (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "rangVon(release, e)",
+    "ersetze": "rangVon(release)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar rangVon (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "rangVon(release, e)",
+    "ersetze": "rangVon(e, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar rangVon (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "rangVon(release, e)",
+    "ersetze": "rangVon(release, release)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Objekt-Eigenschaft entfernt dub",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "dub: DUB_RANG[titel.dubConfidence]",
+    "ersetze": "...{}",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Objekt-Eigenschaft entfernt folge",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folge: folgeText(release, events, e)",
+    "ersetze": "...{}",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argumente getauscht folgeText",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(events, release, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt folgeText (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(events, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt folgeText (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(release, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt folgeText (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(release, events)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar folgeText (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(events, events, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar folgeText (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(release, release, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar folgeText (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(release, e, e)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar folgeText (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "folgeText(release, events, e)",
+    "ersetze": "folgeText(release, events, events)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Objekt-Eigenschaft entfernt ort",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "ort: release.platform === 'kino' ? 'im Kino' : `auf ${anbieterName(release.platform, release.sender)}`",
+    "ersetze": "...{}",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'kino' ? 'im Kino' : `auf ${anbieterName(release.platform, release.sender)}`",
+    "ersetze": "release.platform === 'kino' ? `auf ${anbieterName(release.platform, release.sender)}` : 'im Kino'",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "release.platform === 'kino'",
+    "ersetze": "release.platform !== 'kino'",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argumente getauscht anbieterName",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.sender, release.platform)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt anbieterName (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.sender)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar anbieterName (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.sender, release.sender)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:70 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "!bester || vorn(kandidat, bester)",
+    "ersetze": "!bester && vorn(kandidat, bester)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:70 Argumente getauscht vorn",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "vorn(kandidat, bester)",
+    "ersetze": "vorn(bester, kandidat)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:70 Parameter am Aufrufort entfernt vorn (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "vorn(kandidat, bester)",
+    "ersetze": "vorn(bester)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:70 Parameter am Aufrufort entfernt vorn (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "vorn(kandidat, bester)",
+    "ersetze": "vorn(kandidat)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:70 Argument → Nachbar vorn (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "vorn(kandidat, bester)",
+    "ersetze": "vorn(bester, bester)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:70 Argument → Nachbar vorn (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "vorn(kandidat, bester)",
+    "ersetze": "vorn(kandidat, kandidat)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:74 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return ergebnis",
+    "ersetze": "{ if (false) return ergebnis }",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:78 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.rang !== b.rang",
+    "ersetze": "a.rang === b.rang",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:78 > → <=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.rang > b.rang",
+    "ersetze": "a.rang <= b.rang",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:79 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.dub !== b.dub",
+    "ersetze": "a.dub === b.dub",
+    "zeile": 79
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:79 > → <=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.dub > b.dub",
+    "ersetze": "a.dub <= b.dub",
+    "zeile": 79
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:80 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "return a.release.slug < b.release.slug",
+    "ersetze": "{ if (false) return a.release.slug < b.release.slug }",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:80 < → <=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.release.slug < b.release.slug",
+    "ersetze": "a.release.slug <= b.release.slug",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:80 < → >=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.release.slug < b.release.slug",
+    "ersetze": "a.release.slug >= b.release.slug",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Objekt-Eigenschaft entfernt low",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "low: 0",
+    "ersetze": "...{}",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "DUB_RANG.low wird nie gelesen: Titel mit Stufe low sind in waehleTageshighlight vorher ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "DUB_RANG.low wird nie gelesen: Titel mit Stufe low sind in waehleTageshighlight vorher ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "nur die Reihenfolge der Stufen zählt (normal bleibt unter high und very-high), der Wert ist nirgends sichtbar, dub wird vor der Rückgabe abgetrennt (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt anbieterName (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.platform)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "sender wirkt nur bei Plattform tv, und tv ist in der Auswahl ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar anbieterName (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.platform, release.platform)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "sender wirkt nur bei Plattform tv, und tv ist in der Auswahl ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:78 > → >=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.rang > b.rang",
+    "ersetze": "a.rang >= b.rang",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "steht hinter der Prüfung mit !==, im Zweig sind die Werte ungleich, > und >= liefern dasselbe (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:79 > → >=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.dub > b.dub",
+    "ersetze": "a.dub >= b.dub",
+    "zeile": 79
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "steht hinter der Prüfung mit !==, im Zweig sind die Werte ungleich, > und >= liefern dasselbe (PR 7323)"
+ }
+]

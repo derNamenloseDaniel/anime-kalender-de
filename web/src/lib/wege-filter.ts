@@ -34,7 +34,8 @@ const wegeMerker = new WeakMap<Title, { releases: Release[]; heute: string; wege
  */
 export function wegeVon(t: Title, releases: Release[], heute: string): Weg[] {
   const alt = wegeMerker.get(t)
-  if (alt && alt.releases === releases && alt.heute === heute) return alt.wege
+  /* Titel ohne Release bekommen den Wert aus `?? []`, also jedes Mal ein neues leeres Feld: zwei leere Felder gelten als gleich, sonst rechnet die Datenbank (7252 Aufrufe je Start) jeden Titel jedes Mal neu. */
+  if (alt && alt.heute === heute && (alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))) return alt.wege
   const ohneRelease = releases.length === 0
   const art: ReleaseType | undefined = t.format === 'MOVIE' ? 'movie' : undefined
   /* Ohne Release trägt der Titel Jahr und Status selbst; die Streams erben sie. */

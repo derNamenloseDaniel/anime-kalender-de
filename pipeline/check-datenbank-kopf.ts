@@ -1,0 +1,249 @@
+/**
+ * Zusicherungen zur Kopfdatei der Datenbank (`shared/datenbank-kopf.ts`, Datei `datenbank-kopf.json`, Bau-Phase `13-14-1-datenbank-kopf.ts`, N-591):
+ * 1. Schnitt: Die Kopfdatei trägt die ersten Karten der Liste in der Reihenfolge, die die Seite zeigt (Relevanz-Gruppen, Cartoons nach den Anime ihrer Gruppe),
+ *    mit dem Kern verschmolzen, ohne Titel ohne Synchro und ohne Ecchi; dazu ihre Releases (auch die nur mit Untertiteln) und die Zahlen der ganzen Liste.
+ * 2. Gleiche erste Seite: Die Seite rechnet aus der Kopfdatei allein dieselbe Liste wie aus Kachel-Datei, Cartoons und vollen Releases (Fixture: acht Anime,
+ *    drei Cartoons, ein Titel ohne Synchro, ein Ecchi-Titel; die Kopfdatei trägt zehn Karten, darunter zwei Cartoons).
+ * 3. Prüfung: Widersprüche zwischen Kopfdatei und Liste fallen auf. Gültigkeit: nur am Tag des Baus und am Tag danach; die Vorgabe der Datenbank.
+ * 4. Verdrahtung: Bau, Übersetzung der Kennungen, Vorladen im Kopf der Seite, Start der App.
+ * Aufruf: `npm run check:logic` (steckt darin) oder `tsx pipeline/check-datenbank-kopf.ts`.
+ */
+import { readFileSync } from 'node:fs'
+import type { Release, Title } from '../shared/types.ts'
+import { DB_KOPF_DATEI, DB_SEITE, baueDatenbankKopf, kopfGiltHeute, pruefeDatenbankKopf } from '../shared/datenbank-kopf.ts'
+import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
+import { vorladeSkript } from '../tools/vite-vorladen.ts'
+
+const g = globalThis as Record<string, unknown>
+const speicher = new Map<string, string>()
+g.localStorage = {
+  getItem: (k: string) => speicher.get(k) ?? null,
+  setItem: (k: string, v: string) => void speicher.set(k, v),
+  removeItem: (k: string) => void speicher.delete(k),
+}
+g.window = { localStorage: g.localStorage, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => true }
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const HEUTE = '2026-12-18'
+const ERSTAUSGABE = {
+  laeuft: { von: '2026-12-01', bis: '2027-01-01', synchro: true },
+  bald: { von: '2027-02-01', synchro: true },
+  erschienen: { von: '2020-01-01', bis: '2020-06-01', synchro: true },
+}
+const BASIS = JSON.parse(`{
+  "format": "TV", "episodes": 12, "jpSeason": "SPRING", "genres": ["Action"], "keywords": ["Schule"], "coverImage": "https://example.invalid/c.jpg", "dubConfidence": "high",
+  "streams": [], "trailer": {"site": "youtube", "id": "abc"}, "bannerImage": "https://example.invalid/b.jpg"
+}`) as Record<string, unknown>
+/* Anime 1 bis 8: 1 und 5 laufen, 2 und 6 kommen bald, die übrigen sind erschienen (Wertung sortiert sie: 7 vor 3 vor 4 vor 8 bei gleichem Jahr). */
+const ART = ['laeuft', 'bald', 'erschienen', 'erschienen', 'laeuft', 'bald', 'erschienen', 'erschienen'] as const
+const SCORE = [50, 50, 70, 60, 50, 50, 80, 50]
+const anime = (i: number): Title => ({ ...BASIS, id: i + 1, slug: `t-${i + 1}`, titleRomaji: `Titel ${i + 1}`, jpYear: 2020, score: SCORE[i], deErstausgabe: ERSTAUSGABE[ART[i]!], tr: i }) as unknown as Title
+const cartoon = (n: number): Title => ({ id: -n, slug: `c-${n}`, titleEn: `Cartoon ${n}`, format: 'TV', jpYear: 2021, jpStart: '2021-05-01', genres: ['Animation'], keywords: ['Cartoon'], coverImage: 'https://example.invalid/w.jpg', streams: [], dubConfidence: 'low', westlich: true, score: 90 - n * 10, studios: [] }) as unknown as Title
+const ohneSynchro = { ...BASIS, id: 20, slug: 't-20', titleRomaji: 'Titel 20', jpYear: 2020, os: true, deErstausgabe: ERSTAUSGABE.laeuft } as unknown as Title
+const ecchi = { ...BASIS, id: 21, slug: 't-21', titleRomaji: 'Titel 21', jpYear: 2020, genres: ['Ecchi'], deErstausgabe: ERSTAUSGABE.laeuft } as unknown as Title
+/* Die Kachel-Datei trägt nicht alles (kein Trailer, kein Banner); der Kern (Titel 1 und 2) ergänzt es und geht vor. */
+const kachel = (t: Title): Title => { const { trailer: _t, bannerImage: _b, ...rest } = t as unknown as Record<string, unknown>; return rest as unknown as Title }
+const KACHELN = [...Array.from({ length: 8 }, (_, i) => kachel(anime(i))), kachel(ohneSynchro), kachel(ecchi)]
+const KERN = [{ ...anime(0), titleDe: 'Kern-Name 1' }, anime(1)] as Title[]
+const CARTOONS = [cartoon(1), cartoon(2), { ...cartoon(3), ohneSynchro: true } as Title]
+const release = (titleId: number, extra: object = {}): Release => ({ slug: `r-${titleId}`, titleId, name: `R ${titleId}`, platform: 'netflix', releaseType: 'batch', dateMeaning: 'available-from', schedule: { firstEpisodeDate: '2026-11-01', episodeCount: 12 }, ...extra }) as unknown as Release
+const RELEASES = [release(1), release(3), release(1, { slug: 'r-1-omu', sprache: 'omu' }), release(12), release(5)]
+
+const { vorgabeListe } = await import('../web/src/lib/datenbank-vorgabe.ts')
+const { istVorgabe } = await import('../web/src/lib/datenbank-kopf-start.ts')
+const { EMPTY_FILTERS, titelFuerAnsichtGen } = await import('../web/src/lib/filters.ts')
+const { titelQuelle } = await import('../web/src/lib/titel-quelle.ts')
+const { ordneListe } = await import('../web/src/lib/db-liste.ts')
+const { loadDatenbankKopfStart } = await import('../web/src/lib/data.ts')
+const { datenbankStartMoeglich, holeDatenbankKopf, DB_KOPF_FRIST_MS } = await import('../web/src/lib/start-daten.ts')
+
+const K = 10
+const { liste, gesamt } = vorgabeListe(KACHELN, CARTOONS, KERN, RELEASES, HEUTE)
+const kopf = baueDatenbankKopf(liste, RELEASES, gesamt, HEUTE, K)
+const ids = (l: { id: number }[]) => l.map((t) => t.id).join()
+
+console.log('\nSchnitt: erste Karten der Liste')
+pruefe('die Liste ordnet laufend, demnächst, erschienen (Anime vor Cartoons, Wertung absteigend); Ecchi und Titel ohne Synchro fehlen', ids(liste) === '1,5,2,6,7,3,4,8,-1,-2,-3', ids(liste))
+pruefe('die Kopfdatei trägt die ersten zehn Karten in dieser Reihenfolge, darunter zwei Cartoons', ids(kopf.titles) === '1,5,2,6,7,3,4,8,-1,-2', ids(kopf.titles))
+pruefe('ein Kern-Titel trägt seine vollen Felder (Kern geht vor), ein anderer nicht', 'trailer' in kopf.titles[0]! && kopf.titles[0]!.titleDe === 'Kern-Name 1' && !('trailer' in kopf.titles[4]!), Object.keys(kopf.titles[4]!))
+pruefe('die Seitengröße der Kopfdatei ist die der Datenbank-Ansicht (60)', DB_SEITE === 60 && /const PAGE_SIZE = DB_SEITE/.test(readFileSync(new URL('../web/src/components/DatabaseView.tsx', import.meta.url), 'utf8')))
+pruefe('die Zahlen nennen die ganze Liste: 11 Ergebnisse, 10 mit Synchro (ein Cartoon ohne belegte Synchro), Gruppen 2 / 2 / 7', JSON.stringify(gesamt) === '{"ergebnisse":11,"mitSynchro":10,"zahlen":{"laeuft":2,"bald":2,"erschienen":7}}', gesamt)
+pruefe('die Releases der Kopf-Titel stehen dabei (auch die nur mit Untertiteln), fremde nicht', kopf.releases.map((r) => r.slug).join() === 'r-1,r-3,r-1-omu,r-5', kopf.releases.map((r) => r.slug))
+pruefe('ohne Angabe schneidet baueDatenbankKopf die erste Seite (60)', baueDatenbankKopf(Array.from({ length: 70 }, (_, i) => anime(i % 8)), [], gesamt, HEUTE).titles.length === 60)
+pruefe('eine kurze Liste bleibt ganz', baueDatenbankKopf(liste.slice(0, 3), RELEASES, gesamt, HEUTE).titles.length === 3)
+
+/* Die Seite aus der Kopfdatei allein (kleiner Datensatz, nur ihre Releases) und aus allem (Kachel-Datei, Cartoons, volle Releases). */
+function seite(quelle: Title[], releases: Release[]): string {
+  const releasesByTitle = new Map<number, Release[]>()
+  for (const r of releases.filter((x) => (x as { sprache?: string }).sprache !== 'omu')) releasesByTitle.set(r.titleId, [...(releasesByTitle.get(r.titleId) ?? []), r])
+  const data = { releasesByTitle } as never
+  const lauf = titelFuerAnsichtGen(quelle, data, EMPTY_FILTERS, HEUTE, new Set(), false)
+  let schritt = lauf.next()
+  while (!schritt.done) schritt = lauf.next()
+  const o = ordneListe(schritt.value.liste.map((t) => ({ main: t, members: [t] })), 'relevanz', '', releasesByTitle, HEUTE)
+  return JSON.stringify(o.liste.map((e) => [e.main.id, e.art, e.titelId, e.ab]))
+}
+const ausKopf = JSON.parse(seite(titelQuelle([], kopf.titles, undefined, false, undefined), kopf.releases)) as unknown[][]
+const ausAllem = JSON.parse(seite(titelQuelle([], KACHELN.map((t) => ({ ...t, ...(KERN.find((k) => k.id === t.id) ?? {}) })).filter((t) => !(t.genres ?? []).includes('Ecchi')), undefined, false, CARTOONS), RELEASES)) as unknown[][]
+
+console.log('\nGleiche erste Seite: Kopfdatei und volle Liste')
+pruefe('die Seite aus der Kopfdatei allein ist die erste Seite der vollen Liste (Kennung, Gruppe, Staffel, Start; zwei Anime-Gruppen, zwei Cartoons)', JSON.stringify(ausKopf) === JSON.stringify(ausAllem.slice(0, K)), ausKopf.map((z) => z[0]))
+pruefe('die volle Liste hat mehr Karten als die Kopfdatei', ausAllem.length === 11 && ausKopf.length === 10)
+pruefe('die Gruppen der Kopfdatei sind die der vollen Liste', ausKopf.map((z) => z[1]).join() === 'laeuft,laeuft,bald,bald,erschienen,erschienen,erschienen,erschienen,erschienen,erschienen', ausKopf.map((z) => z[1]))
+pruefe('die Fixture führt zwei Cartoons in der Kopfdatei (Rolle Cartoon) und acht Anime (Rolle Titel)', kopf.titles.filter((t) => t.westlich).length === 2 && kopf.titles.filter((t) => !t.westlich).length === 8)
+
+console.log('\nPrüfung: Widersprüche fallen auf')
+const gut = () => pruefeDatenbankKopf(JSON.parse(JSON.stringify(kopf)), liste.slice(0, K), RELEASES, gesamt, HEUTE)
+pruefe('die gebaute Kopfdatei besteht die Prüfung', gut().length === 0, gut())
+const mit = (f: (k: typeof kopf) => void): string[] => {
+  const k = JSON.parse(JSON.stringify(kopf)) as typeof kopf
+  f(k)
+  return pruefeDatenbankKopf(k, liste.slice(0, K), RELEASES, gesamt, HEUTE)
+}
+pruefe('ein fehlender Titel fällt auf', mit((k) => void k.titles.pop()).length > 0)
+pruefe('vertauschte Reihenfolge fällt auf', mit((k) => void k.titles.reverse()).length > 0)
+pruefe('ein geänderter Wert fällt auf', mit((k) => void (k.titles[0]!.score = 1)).some((f) => f.includes('weicht')))
+pruefe('ein fehlendes Release fällt auf', mit((k) => void k.releases.pop()).length > 0)
+pruefe('ein fremdes Release fällt auf', mit((k) => void k.releases.push(release(12))).length > 0)
+pruefe('falsche Zahlen fallen auf', mit((k) => void (k.gesamt.ergebnisse = 5)).some((f) => f.includes('Zahlen')))
+pruefe('ein anderer Stand fällt auf', mit((k) => void (k.stand = '2026-12-17')).some((f) => f.includes('Stand')))
+pruefe('zu viele Titel in der Liste: die Kopfdatei trägt genau die erste Seite', pruefeDatenbankKopf(baueDatenbankKopf(liste, RELEASES, gesamt, HEUTE, 3), liste, RELEASES, gesamt, HEUTE).length > 0)
+
+console.log('\nGültigkeit: Tag des Baus und Tag danach, nur die Vorgabe')
+pruefe('am Tag des Baus gilt sie', kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-18'))
+pruefe('am Tag danach gilt sie (bis der nächste Bau läuft)', kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-19'))
+pruefe('zwei Tage danach nicht mehr, ein Tag davor nicht', !kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-20') && !kopfGiltHeute({ stand: '2026-12-18' }, '2026-12-17'))
+pruefe('über den Monatswechsel', kopfGiltHeute({ stand: '2026-12-31' }, '2027-01-01'))
+const lage = { view: 'datenbank', filters: EMPTY_FILTERS, grouped: false, zeigeOhneSynchro: false, ecchiZeigen: false } as const
+pruefe('die Vorgabe: Datenbank, kein Filter, Relevanz (auch ausdrücklich), Staffeln einzeln, ohne Synchro-Lose, Ecchi aus', istVorgabe(lage) && istVorgabe({ ...lage, sort: 'relevanz' }))
+pruefe('eine andere Sortierung ist keine Vorgabe', !istVorgabe({ ...lage, sort: 'titel' }) && !istVorgabe({ ...lage, sort: 'jahr' }) && !istVorgabe({ ...lage, sort: 'score' }))
+pruefe('Suche, Genre-Filter und Ausschluss sind keine Vorgabe', !istVorgabe({ ...lage, filters: { ...EMPTY_FILTERS, search: 'x' } }) && !istVorgabe({ ...lage, filters: { ...EMPTY_FILTERS, genres: ['Action'] } }) && !istVorgabe({ ...lage, filters: { ...EMPTY_FILTERS, excluded: { ...EMPTY_FILTERS.excluded, genres: ['Action'] } } }))
+pruefe('Staffeln zusammengefasst, Titel ohne Synchro, Ecchi an und eine andere Ansicht sind keine Vorgabe', !istVorgabe({ ...lage, grouped: true }) && !istVorgabe({ ...lage, zeigeOhneSynchro: true }) && !istVorgabe({ ...lage, ecchiZeigen: true }) && !istVorgabe({ ...lage, view: 'woche' }))
+
+console.log('\nStart: nur die Datenbank in der Vorgabe, ohne Titel, mit vorgeladener Kopfdatei')
+{
+  const fenster = g.window as { __akDbKopf?: boolean }
+  const route = (teil: object = {}) => ({ view: 'datenbank', filters: EMPTY_FILTERS, title: undefined, ...teil }) as never
+  const aus = { grouped: false, zeigeOhneSynchro: false }
+  pruefe('Datenbank in der Vorgabe startet aus der Kopfdatei', datenbankStartMoeglich(route(), aus) === true)
+  pruefe('ein Titel im Link braucht die vollen Daten (das Panel wartet auf sie)', datenbankStartMoeglich(route({ title: 21 }), aus) === false)
+  pruefe('Staffeln zusammengefasst, Titel ohne Synchro oder eine andere Sortierung: nicht aus der Kopfdatei', !datenbankStartMoeglich(route(), { ...aus, grouped: true }) && !datenbankStartMoeglich(route(), { ...aus, zeigeOhneSynchro: true }) && !datenbankStartMoeglich(route({ sort: 'jahr' }), aus))
+  pruefe('eine andere Ansicht startet nicht aus der Kopfdatei', datenbankStartMoeglich(route({ view: 'woche' }), aus) === false)
+  fenster.__akDbKopf = false
+  pruefe('hat das Skript im Kopf der Seite die vollen Dateien vorgeladen (__akDbKopf false), bleibt es dabei', datenbankStartMoeglich(route(), aus) === false)
+  fenster.__akDbKopf = true
+  pruefe('hat es die Kopfdatei vorgeladen, gilt sie', datenbankStartMoeglich(route(), aus) === true)
+  delete fenster.__akDbKopf
+}
+
+console.log('\nHolen: Kopfdatei mit Frist')
+{
+  /* Zeitgeber der Seite als Attrappe: Die Fristen stehen in der Liste, die Probe feuert sie von Hand. */
+  const fenster = g.window as Record<string, unknown>
+  const zeitgeber: { f: () => void; ms: number; weg: boolean }[] = []
+  fenster.setTimeout = (f: () => void, ms: number) => zeitgeber.push({ f, ms, weg: false }) - 1
+  fenster.clearTimeout = (id: number) => void (zeitgeber[id]!.weg = true)
+  const warte = () => new Promise((fertig) => setTimeout(fertig, 5))
+  const start = (stand: string) => ({ data: {}, stand, gesamt }) as never
+  const lauf = async (lade: () => Promise<never>) => {
+    zeitgeber.length = 0
+    const ereignis: string[] = []
+    const abbau = holeDatenbankKopf(HEUTE, () => void ereignis.push('setze'), () => void ereignis.push('voll'), lade)
+    await warte()
+    return { ereignis, abbau, zeitgeber }
+  }
+  pruefe('die Frist ist 4000 ms', DB_KOPF_FRIST_MS === 4000)
+  const gilt = await lauf(async () => start(HEUTE))
+  pruefe('eine heutige Kopfdatei wird gesetzt, der volle Weg startet nicht, die Frist ist weg', gilt.ereignis.join() === 'setze' && gilt.zeitgeber.length === 1 && gilt.zeitgeber[0]!.ms === 4000 && gilt.zeitgeber[0]!.weg, [gilt.ereignis, gilt.zeitgeber])
+  const gestern = await lauf(async () => start('2026-12-17'))
+  pruefe('eine Kopfdatei vom Vortag gilt noch', gestern.ereignis.join() === 'setze', gestern.ereignis)
+  const alt = await lauf(async () => start('2026-12-10'))
+  pruefe('eine alte Kopfdatei wird nicht gesetzt, der volle Weg startet', alt.ereignis.join() === 'voll', alt.ereignis)
+  const fehler = await lauf(async () => Promise.reject(new Error('404')))
+  pruefe('ein Fehler startet den vollen Weg, die Frist ist weg', fehler.ereignis.join() === 'voll' && fehler.zeitgeber[0]!.weg, [fehler.ereignis, fehler.zeitgeber])
+  const haengt = await lauf(() => new Promise<never>(() => {}))
+  pruefe('hängt die Kopfdatei, steht die Frist (4000 ms) und startet nach Ablauf den vollen Weg', haengt.ereignis.length === 0 && haengt.zeitgeber.length === 1 && haengt.zeitgeber[0]!.ms === 4000 && !haengt.zeitgeber[0]!.weg, [haengt.ereignis, haengt.zeitgeber])
+  haengt.zeitgeber[0]!.f()
+  pruefe('nach der Frist ist der volle Weg gestartet', haengt.ereignis.join() === 'voll', haengt.ereignis)
+  const abgebaut = await lauf(() => new Promise<never>(() => {}))
+  abgebaut.abbau()
+  pruefe('die Aufräumfunktion nimmt die Frist zurück', abgebaut.zeitgeber[0]!.weg === true)
+}
+
+console.log('\nLaden: nur die Kopfdatei und meta.json')
+{
+  const dateien: Record<string, unknown> = { [`${DB_KOPF_DATEI}.json`]: kopf, 'meta.json': { genres: ['Action'], titleCount: 11 } }
+  const gefragt: string[] = []
+  g.fetch = async (url: string) => {
+    const datei = String(url).split('?')[0]!.split('/').pop() ?? ''
+    gefragt.push(datei)
+    const inhalt = dateien[datei]
+    return { ok: inhalt !== undefined, status: inhalt === undefined ? 404 : 200, json: async () => inhalt }
+  }
+  const start = await loadDatenbankKopfStart()
+  pruefe('gefragt werden nur die Kopfdatei und meta.json', [...gefragt].sort().join() === 'datenbank-kopf.json,meta.json', gefragt)
+  pruefe('der Datensatz trägt die Karten in der Reihenfolge der Datei, ihre Releases (ohne die mit Untertiteln allein) und keine Termine', ids(start.data.titles) === ids(kopf.titles) && start.data.releases.length === 3 && start.data.events.length === 0, [ids(start.data.titles), start.data.releases.length])
+  pruefe('Stand und Zahlen reisen mit', start.stand === HEUTE && JSON.stringify(start.gesamt) === JSON.stringify(gesamt))
+  pruefe('die Kopf-Titel stehen im Index (Karten, Panel nach dem vollen Datensatz)', start.data.titleById.has(-2) && start.data.titleById.has(1))
+  gefragt.length = 0
+  await loadDatenbankKopfStart()
+  pruefe('ein zweiter Aufruf fragt nicht noch einmal', gefragt.length === 0, gefragt)
+}
+
+console.log('\nVerdrahtung')
+{
+  const quelltext = readFileSync(new URL('./build.ts', import.meta.url), 'utf8')
+  const aufrufe = unbedingteAufrufe(quelltext, 'liefereAus').map((a) => a.name)
+  pruefe('liefereAus() ruft schreibeDatenbankKopf unbedingt auf, nach der Kachel-Datei', aufrufe.indexOf('schreibeDatenbankKopf') > aufrufe.indexOf('schreibeDatenbankKacheln') && aufrufe.indexOf('schreibeDatenbankKacheln') >= 0, aufrufe)
+  const schritt = readFileSync(new URL('./bau/13-14-1-datenbank-kopf.ts', import.meta.url), 'utf8')
+  const inner = unbedingteAufrufe(schritt, 'schreibeDatenbankKopf')
+  const namen = inner.map((a) => a.name)
+  pruefe('der Schritt prüft vor dem Schreiben und bricht bei Widerspruch ab', namen.indexOf('brichAbBeiWiderspruch') >= 0 && namen.indexOf('brichAbBeiWiderspruch') < namen.indexOf('writeJson'), namen)
+  pruefe('der Abbruch hängt an der Prüfung der Kopfdatei gegen die Liste', inner.find((a) => a.name === 'brichAbBeiWiderspruch')?.args[0] === 'pruefeDatenbankKopf(kopf, liste, releases, gesamt, heute)')
+  pruefe('geschrieben wird die Kopfdatei, nicht die Kachel-Datei', inner.find((a) => a.name === 'writeJson')?.args[1] === 'kopf')
+  pruefe('der Schritt liest Kachel-Datei, Cartoons, Kern und Releases und schreibt die Kopfdatei', ['${OUT}/${DB_KACHEL_DATEI}.json', '${OUT}/cartoons.json', '${OUT}/titles-core.json', '${OUT}/releases.json', '${OUT}/${DB_KOPF_DATEI}.json'].every((s) => schritt.includes(s)))
+  pruefe('der Bau rechnet mit dem Tag aus shared/time.ts (Berliner Tag)', schritt.includes('const heute = todayIso()'))
+  const ak = (n: number) => n + 1000
+  const aus = uebersetzeDatei(`${DB_KOPF_DATEI}.json`, kopf, ak) as typeof kopf
+  pruefe('Kennungen: Titel und Releases laufen auf ak, Cartoons (negativ) und Zahlen bleiben', aus.titles[0]!.id === 1001 && aus.titles[0]!.slug === '1001' && aus.titles[8]!.id === -1 && aus.releases[0]!.titleId === 1001 && aus.releases[3]!.titleId === 1005 && JSON.stringify(aus.gesamt) === JSON.stringify(gesamt) && aus.stand === HEUTE, [aus.titles[0], aus.releases[0]])
+
+  const kennungen = { 'meta.json': 'bbbbbbbb', [`${DB_KOPF_DATEI}.json`]: 'kkkkkkkk' }
+  const mitKopf = vorladeSkript({ base: '/', kennungen, ersatz: 'ersatz', datenbank: { von: '2026-12-18', bis: '2026-12-19' } })
+  pruefe('Vorladen: die Kopfdatei und meta.json haben ihre Adresse mit Kennung', mitKopf.includes('"datenbank-kopf":"/data/datenbank-kopf.json?v=kkkkkkkk"') && mitKopf.includes('"meta":"/data/meta.json?v=bbbbbbbb"'))
+  pruefe('Vorladen: das Skript wählt sie nur für die Datenbank ohne Zusatz in der Adresse, ohne gemerkte Zusammenfassung und ohne Ecchi, am Tag des Baus oder danach', mitKopf.includes("h[0] === 'datenbank' && !h[1] && heute >= K.von && heute <= K.bis") && mitKopf.includes("localStorage.getItem('groupSeasons') !== '1'") && mitKopf.includes("localStorage.getItem('ecchiZeigen') !== '1'"))
+  pruefe('Vorladen: die App erfährt es als __akDbKopf', mitKopf.includes('window.__akDbKopf = nimm === db;'))
+  pruefe('Vorladen: ohne Kopfdatei im Bau bleibt es bei den vollen Dateien', vorladeSkript({ base: '/', kennungen, ersatz: 'ersatz' }).includes('K = null'))
+  /* `tools/kachel-felder-messen.mjs` setzt die Woche des Laufs mit genau diesem Muster ein; fände es `var W = {…};` nicht mehr, bliebe die Bauwoche stehen und der Wochenpfad würde nie gewählt (N-603). */
+  const mitWoche = vorladeSkript({ base: '/', kennungen, ersatz: 'ersatz', woche: { von: '2026-12-14', bis: '2026-12-20' }, datenbank: { von: '2026-12-18', bis: '2026-12-19' } })
+  pruefe('Vorladen: `var W = {…};` steht als eigene Anweisung (das Muster der Kachel-Felder-Probe trifft es)', /var W = \{[^}]*\};/.test(mitWoche) && /var K = \{[^}]*\};/.test(mitWoche), mitWoche.match(/var W =[^\n]*/)?.[0])
+
+  const start = readFileSync(new URL('../web/src/lib/start-daten.ts', import.meta.url), 'utf8')
+  pruefe('start-daten: der Start der Datenbank in der Vorgabe geht über holeDatenbankKopf (Kopfdatei mit Frist)', start.includes('return holeDatenbankKopf(heute, setDbTeil, starteVoll)'))
+  pruefe('start-daten: ein offener Titel, andere Filter, Sortierung oder Schalter verlangen sofort die vollen Dateien', start.includes('(dbTeil !== undefined && (!dbGueltig || route.title !== undefined))') && start.includes('datenbankVorgabe(route, schalter)'))
+  pruefe('start-daten: das Nachladen der vollen Dateien wartet auf die Bilder der Karten der Datenbank', start.includes("planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)"))
+  pruefe('start-daten: bis der volle Datensatz da ist, ist die Kopfdatei der Datensatz der Ansicht', start.includes('voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined)'))
+  pruefe('start-daten: die Kopfdatei steht für Kopf und Leiste nur in der Datenbank-Ansicht (sonst wartet die Seite auf den vollen Datensatz)', start.includes("const dbAnsicht = dbTeil !== undefined && kopfGiltHeute(dbTeil, heute) && route.view === 'datenbank'"))
+  const app = readFileSync(new URL('../web/src/lib/app-ansicht.ts', import.meta.url), 'utf8')
+  pruefe('app-ansicht: kein Kachel-Start, solange nur die Kopfdatei steht', app.includes("route.view !== 'datenbank' || nurKopf) return"))
+  pruefe('app-ansicht: die Karten und Zahlen der Kopfdatei stehen, bis die Kachel-Datei oder die vollen Titel da sind', app.includes('const ausKopf = !allTitles && !startTitel && kopfMerk !== undefined') && app.includes('teil: ausKopf ? kopfMerk.gesamt : undefined'))
+  pruefe('app-ansicht: andere Filter, Sortierung oder Schalter nehmen die Kopfdatei aus der Quelle', app.includes('const startTitel = kopfPasst ? e.nachgeladen.startTitel : undefined') && app.includes('istVorgabe({ view:'))
+  const app2 = readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8')
+  pruefe('App: Schalter gehen in den Start, die Kopfdatei und die Sortierung in die Ansicht', app2.includes('useStartdaten(route, today, { grouped, zeigeOhneSynchro })') && app2.includes('useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart, { heute: today, grouped })') && app2.includes('nachgeladen, sort: route.sort'))
+  const db = readFileSync(new URL('../web/src/components/DatabaseView.tsx', import.meta.url), 'utf8')
+  pruefe('Ansicht: Kopfzeile und Gruppenköpfe nennen die Zahlen der ganzen Liste, solange nur die Kopfdatei da ist', db.includes('ergebnisse={teil?.ergebnisse ?? liste.length}') && db.includes('zahlen={teil?.zahlen ?? zahlen}') && db.includes('teil?.mitSynchro ?? zaehleMitSynchro(liste)'))
+  const bereich = readFileSync(new URL('../web/src/components/DatenbankBereich.tsx', import.meta.url), 'utf8')
+  pruefe('Bereich: ohne alle Titel keine Herkunftszahlen und keine Zähler am Filter (sie wären falsch)', bereich.includes('teilweise ? undefined : zaehleHerkunft(p.quelle)') && bereich.includes('teilweise ? undefined : { titel: p.quelle'))
+}
+
+if (verletzt) {
+  console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
+  process.exit(1)
+}
+console.log('\ncheck-datenbank-kopf: ok (Schnitt, gleiche erste Seite, Prüfung, Gültigkeit, Laden, Verdrahtung)')

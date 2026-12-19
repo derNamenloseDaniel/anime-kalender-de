@@ -1,0 +1,120 @@
+[
+ {
+  "name": "Kontrolle",
+  "aenderungen": []
+ },
+ {
+  "name": "shared/wochen-packen.ts:26 Parameter am Aufrufort entfernt nummern.map(Number).sort (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "nummern.map(Number).sort((a, b) => a - b)",
+    "ersetze": "nummern.map(Number).sort()",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:28 < → <=",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "i < k.length",
+    "ersetze": "i <= k.length",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:55 && → || (dritte Stelle, vor TAG.test(b))",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "a.length === 10 && b.length === 10 && TAG.test(a) && TAG.test(b)",
+    "ersetze": "a.length === 10 && b.length === 10 && TAG.test(a) || TAG.test(b)",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:55 && → || (zweite Stelle, vor TAG.test(a))",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "a.length === 10 && b.length === 10 && TAG.test(a)",
+    "ersetze": "a.length === 10 && b.length === 10 || TAG.test(a)",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:55 && → || (erste Stelle, zwischen den Längen)",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "a.length === 10 && b.length === 10",
+    "ersetze": "a.length === 10 || b.length === 10",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:61 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "!s || (!s.observed && !s.zeiten)",
+    "ersetze": "!s && (!s.observed && !s.zeiten)",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:80 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "e.episode !== undefined && e.id === `${plain}#${e.episode}`",
+    "ersetze": "e.episode !== undefined || e.id === `${plain}#${e.episode}`",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:32 > → >= (2. Fundstelle)",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "j > i",
+    "ersetze": "j >= i",
+    "zeile": 32,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ],
+  "gleichwertig": "ein Schritt s ist nur gesetzt, wenn die Schleife mindestens einmal lief, also j > i (PR 7326)"
+ }
+]

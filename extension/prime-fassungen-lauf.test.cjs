@@ -6,6 +6,7 @@
  * Die Zeit ist fest (3000), nie die echte Uhr.
  */
 const { lies, element, sandkasten, durchlaufen, laufen } = require('./test-kulisse-amazon.cjs')
+const { amazonQuellen } = require('./test-lader.cjs')
 const FIXTURE = lies('prime-fassungen.fixture.json')
 const SUCHE = 'https://www.amazon.de/s?k=Fischen+Impossible&i=instant-video'
 const FEST = 32503680000000
@@ -18,7 +19,7 @@ function pruefe(name, bedingung, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = ['kontext.js', 'box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-titel-abgleich.js', 'prime-staffel-treffer.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titelseite.js', 'amazon-knopf-zeichnen.js', 'amazon-knopf-ungeladen.js', 'amazon.js'].map(lies).join('\n')
+const quelle = ['kontext.js', 'box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-titel-abgleich.js', 'prime-staffel-treffer.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titelseite.js', ...amazonQuellen()].map(lies).join('\n')
 
 /** Lädt amazon.js für `pfad`; `seite` kommt als Leser-Nachricht, `erwartungen` vom Briefkasten. */
 async function lauf({ hydration, pfad = SELBST, seite = {}, erwartungen = {}, erwartet = undefined, jahr = undefined } = {}) {

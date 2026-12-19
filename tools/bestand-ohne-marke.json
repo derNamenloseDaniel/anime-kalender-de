@@ -56,6 +56,10 @@
     "grund": "Stand 26.10.2026: keine Titelmarke; sperrt den Bestandsbau ganz. Streichen, sobald der Wächter Titel meldet."
   },
   {
+    "datei": "pipeline/check-datenbank-kopf-bestand.ts",
+    "grund": "Stand 18.12.2026: keine Titelmarke; sperrt den Bestandsbau ganz. Streichen, sobald der Wächter Titel meldet."
+  },
+  {
     "datei": "pipeline/check-deutsche-folgenzahl-bestand.ts",
     "grund": "Stand 26.10.2026: keine Titelmarke; sperrt den Bestandsbau ganz. Streichen, sobald der Wächter Titel meldet."
   },

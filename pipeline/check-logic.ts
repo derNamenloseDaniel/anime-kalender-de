@@ -6538,7 +6538,7 @@ pruefe(
     const block = kopf.exec(daten)?.[0] ?? ''
     return [...block.matchAll(/loadJson<[^>]+>\('([^']+)'\)/g), ...block.matchAll(/(loadMeta)\(\)/g)].map((m) => (m[1] === 'loadMeta' ? 'meta.json' : m[1]!)).sort()
   }
-  for (const [name, kopf, liste] of [['loadDataset()', /export async function loadDataset[\s\S]*?\]\)/, 'VOLL'], ['loadWochenStart()', /export function loadWochenStart[\s\S]*?\]\)/, 'WOCHE']] as const) {
+  for (const [name, kopf, liste] of [['loadDataset()', /export async function loadDataset[\s\S]*?\]\)/, 'VOLL'], ['loadWochenStart()', /export function loadWochenStart[\s\S]*?\]\)/, 'WOCHE'], ['loadDatenbankKopfStart()', /export function loadDatenbankKopfStart[\s\S]*?\]\)/, 'DATENBANK']] as const) {
     pruefe(`die vorgeladenen Startdaten (${liste}) sind genau die, die ${name} holt`, vorgeladen(liste).length > 0 && JSON.stringify(vorgeladen(liste)) === JSON.stringify(geladen(kopf)), `${vorgeladen(liste)} / ${geladen(kopf)}`)
   }
 }
@@ -7034,8 +7034,8 @@ pruefe(
 }
 {
   /* „Auf Deutsch seit" von Hand (19.09.2026): jeder Eintrag mit Tagesdatum und Quelle; Beheneko bleibt beim Disc-Start. */
-  const eh = (yaml.load(readFileSync('data/erstausgabe-von-hand.yaml', 'utf8')) ?? []) as { anilistId?: number; von?: string; sources?: string[] }[]
-  pruefe('Erstausgabe von Hand: Tagesdatum und Quelle je Eintrag', eh.every((e) => e.anilistId && /^\d{4}-\d{2}-\d{2}$/.test(e.von ?? '') && (e.sources?.length ?? 0) > 0))
+  const eh = (yaml.load(readFileSync('data/erstausgabe-von-hand.yaml', 'utf8')) ?? []) as { anilistId?: number; von?: string; zeitraum?: string; sources?: string[] }[]
+  pruefe('Erstausgabe von Hand: Tagesdatum oder Zeitraum ohne Tag, und Quelle je Eintrag', eh.every((e) => e.anilistId && (e.von ? !e.zeitraum && /^\d{4}-\d{2}-\d{2}$/.test(e.von) : Boolean(e.zeitraum?.trim())) && (e.sources?.length ?? 0) > 0))
   pruefe('Beheneko: deutsch seit dem Disc-Start 12.09.2025, nicht seit dem Untertitel-Start', eh.some((e) => e.anilistId === 176158 && e.von === '2025-09-12'))
 }
 {

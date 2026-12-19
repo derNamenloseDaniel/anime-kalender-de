@@ -16,7 +16,11 @@ export interface Zeile {
   wirkung: number
   seit: string
   wer: string
-  status: 'offen' | 'behoben' | 'abwesend'
+  status: 'offen' | 'blockiert' | 'behoben' | 'abwesend'
+  /** Nur bei `blockiert` (Handliste `maengel-gesperrt.ts`): Host der gesperrten Quelle, Grund und Beleg des gescheiterten Abrufs. */
+  quelle?: string
+  grund?: string
+  beleg?: string
   /** Nur bei `behoben` und `abwesend`: Tag, an dem es dazu wurde. */
   bis?: string
   /** Nur in dem Bau, in dem es geschah: neu im Register bzw. behoben und wieder offen. Der Bau danach lässt es weg. */
@@ -24,7 +28,7 @@ export interface Zeile {
 }
 
 /** Wirkung und Abbauweg je Art stehen im Zähler, damit Leser ohne TypeScript (`tools/maengel.mjs`) sie auch bei Arten ohne offene Zeile kennen. */
-export interface Zaehler { wirkung: number; wer: string; offen: number; neu: number; behoben: number; rueckfall: number; ausnahme: number }
+export interface Zaehler { wirkung: number; wer: string; offen: number; neu: number; behoben: number; rueckfall: number; ausnahme: number; /** Offen, aber die Quelle ist gesperrt (zählt nicht in `offen`); ältere Stände kennen das Feld nicht. */ blockiert?: number }
 /** `hinweis` steht nur in dem Bau, in dem etwas auffiel (z. B. kaputte Vorfassung); die Wache gibt ihn weiter. */
 export interface Register { stand: string; zaehler: Record<string, Zaehler>; zeilen: Zeile[]; hinweis?: string }
 export interface ArtInfo { art: string; wirkung: number; wer: string }
@@ -37,8 +41,8 @@ type Offen = Omit<Zeile, 'seit' | 'ereignis'>
 
 /** Eine heutige Zeile für einen offenen Treffer; `neu`/`rueckfall` zählen nur bei einer Art, die die Vorfassung schon kannte. */
 function offeneZeile(x: Treffer, z: Zeile | undefined, artBekannt: boolean, heute: string, zaehler: Zaehler): Zeile {
-  const gemeinsam: Offen = { t: x.t, art: x.art, wirkung: x.wirkung, wer: x.wer, status: 'offen' }
-  if (z?.status === 'offen' || z?.status === 'abwesend') return { ...gemeinsam, seit: z.seit }
+  const gemeinsam: Offen = { t: x.t, art: x.art, wirkung: x.wirkung, wer: x.wer, status: x.blockiert ? 'blockiert' : 'offen', ...x.blockiert }
+  if (z?.status === 'offen' || z?.status === 'blockiert' || z?.status === 'abwesend') return { ...gemeinsam, seit: z.seit }
   if (z) {
     zaehler.rueckfall++
     return { ...gemeinsam, seit: heute, ereignis: 'rueckfall' }
@@ -50,9 +54,10 @@ function offeneZeile(x: Treffer, z: Zeile | undefined, artBekannt: boolean, heut
 
 /** Eine Zeile der Vorfassung, die heute kein offener Treffer ist: behoben, abwesend oder (nach 90 Tagen) weg. */
 function altZeile(z: Zeile, titelDa: boolean, heute: string, zaehler: Zaehler): Zeile | null {
-  const { ereignis: _weg, ...rest } = z
-  if (z.status === 'offen' && !titelDa) return { ...rest, status: 'abwesend', bis: heute }
-  if (z.status === 'offen' || (z.status === 'abwesend' && titelDa)) {
+  const { ereignis: _weg, quelle: _q, grund: _g, beleg: _b, ...rest } = z
+  const lebt = z.status === 'offen' || z.status === 'blockiert'
+  if (lebt && !titelDa) return { ...rest, status: 'abwesend', bis: heute }
+  if (lebt || (z.status === 'abwesend' && titelDa)) {
     zaehler.behoben++
     return { ...rest, status: 'behoben', bis: heute }
   }
@@ -67,7 +72,7 @@ function altZeile(z: Zeile, titelDa: boolean, heute: string, zaehler: Zaehler): 
  */
 export function schreibeFort(alt: Register | null, treffer: Treffer[], arten: ArtInfo[], heute: string, titelIds: ReadonlySet<number>): Register {
   const vorher = new Map((alt?.zeilen ?? []).map((z) => [schluessel(z.art, z.t), z]))
-  const zaehler = Object.fromEntries(arten.map((a) => [a.art, { wirkung: a.wirkung, wer: a.wer, offen: 0, neu: 0, behoben: 0, rueckfall: 0, ausnahme: 0 }])) as Record<string, Zaehler>
+  const zaehler = Object.fromEntries(arten.map((a) => [a.art, { wirkung: a.wirkung, wer: a.wer, offen: 0, neu: 0, behoben: 0, rueckfall: 0, ausnahme: 0, blockiert: 0 }])) as Record<string, Zaehler>
   const zeilen: Zeile[] = []
   const offenHeute = new Set<string>()
 
@@ -79,7 +84,7 @@ export function schreibeFort(alt: Register | null, treffer: Treffer[], arten: Ar
     offenHeute.add(schluessel(x.art, x.t))
     const artBekannt = Boolean(alt && x.art in alt.zaehler)
     zeilen.push(offeneZeile(x, vorher.get(schluessel(x.art, x.t)), artBekannt, heute, zaehler[x.art]!))
-    zaehler[x.art]!.offen++
+    zaehler[x.art]![x.blockiert ? 'blockiert' : 'offen']!++
   }
 
   for (const z of alt?.zeilen ?? []) {

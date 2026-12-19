@@ -1,0 +1,31 @@
+{
+  "weg-ohne-adresse": {
+    "2571": {
+      "quelle": "plus.rtl.de",
+      "grund": "Der Weg rtlplus hat keine Adresse; die Titelseite gibt es nur bei plus.rtl.de, die für uns gesperrt ist.",
+      "beleg": "2026-12-19 N-743: Abruf von plus.rtl.de per WebFetch gesperrt; data/rtlplus-katalog.json und data/rtlplus-adressen.yaml ohne Eintrag zu 2571"
+    },
+    "8373": {
+      "quelle": "plus.rtl.de",
+      "grund": "Der Weg rtlplus hat keine Adresse; die Titelseite gibt es nur bei plus.rtl.de, die für uns gesperrt ist.",
+      "beleg": "2026-12-19 N-743: Abruf von plus.rtl.de per WebFetch gesperrt; data/rtlplus-katalog.json und data/rtlplus-adressen.yaml ohne Eintrag zu 8373"
+    },
+    "108553": {
+      "quelle": "joyn.de",
+      "grund": "Der Weg joyn hat keine Adresse; Joyn darf nicht selbst ausgelesen werden (docs/wissen/quellen.md), gespeicherte Abrufe nennen keine Seite zu diesem Film.",
+      "beleg": "2026-12-19 N-743: Joyn gesperrt, gespeicherte Abrufe im Repo ohne Joyn-Adresse zu 108553"
+    },
+    "3231": {
+      "quelle": "aniverse.de",
+      "grund": "Der Weg aniverse hat keine Adresse; aniverse.de ist für Abrufe gesperrt, die Quelle des Termins (Anime2You) nennt keine Titelseite.",
+      "beleg": "2026-12-19 N-743: aniverse.de gesperrt, gespeicherte Abrufe im Repo ohne aniverse-Adresse zu 3231"
+    }
+  },
+  "termin-geschaetzt-ohne-weg": {
+    "112300": {
+      "quelle": "amazon.de",
+      "grund": "Die Adresse am Termin gehört nach data/anisearch.json zu Staffel 1; die Staffel-2-Seite lässt sich nur an der Amazon-Seite messen, amazon.de ist für Abrufe gesperrt.",
+      "beleg": "2026-12-19 N-743: amazon.de gesperrt; Befund 14.12.2026 (N-382) in docs/wissen/maengel.md: Adresse unbelegt, Messung an der Amazon-Seite nötig"
+    }
+  }
+}

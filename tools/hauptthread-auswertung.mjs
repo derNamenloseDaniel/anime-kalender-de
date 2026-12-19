@@ -137,11 +137,27 @@ export function aufrufZaehler(abdeckung, gesucht, nachschlagen, stelle) {
 
 /**
  * Coverage-Offset einer Funktionsdeklaration zeigt auf „function“, die Quellkarte kennt den Namen aber erst an der Kennung dahinter:
- * springt über „[async] function[*] “, sonst bleibt der Offset.
+ * springt über „[async] function[*] “, sonst bleibt der Offset. Bei einer Pfeilfunktion zeigt er auf Parameter oder Klammer
+ * (die Quellkarte hat dort keinen Namen): zurück zur Kennung vor „=“ oder „:“ (`const f = (x) =>`, `f: x =>`), sonst bleibt der Offset.
  */
 export function nameOffset(text, offset) {
   const m = /^(?:async\s+)?function\*?\s*/.exec(text.slice(offset, offset + 24))
-  return m ? offset + m[0].length : offset
+  return m ? offset + m[0].length : pfeilKennung(text, offset) ?? offset
+}
+
+/** Beginn der Kennung vor einer Pfeilfunktion, die bei `offset` beginnt (Zuweisung oder Eigenschaft); sonst null (anonym, keine Pfeilfunktion). */
+function pfeilKennung(text, offset) {
+  let i = offset + (/^async(?![\w$])\s*/.exec(text.slice(offset, offset + 12))?.[0].length ?? 0)
+  if (text[i] === '(') {
+    for (let tiefe = 0; i < text.length; i++) {
+      if (text[i] === '(') tiefe++
+      else if (text[i] === ')' && --tiefe === 0) { i++; break }
+    }
+  } else i += /^[\w$]*/.exec(text.slice(i, i + 64))[0].length
+  if (!/^\s*=>/.test(text.slice(i, i + 12))) return null
+  const von = Math.max(0, offset - 80)
+  const davor = /([\w$]+)\s*[=:]\s*$/.exec(text.slice(von, offset))
+  return davor ? von + davor.index : null
 }
 
 /** Zeichenabstand im Quelltext → { line (ab 0), column } wie im V8-callFrame. */

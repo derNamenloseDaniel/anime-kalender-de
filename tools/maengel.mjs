@@ -2,7 +2,8 @@
  * Mängel-Register lesen (`data/maengel.json`, Entscheidung 16.11.2026, docs/wissen/maengel.md).
  *   node tools/maengel.mjs                          Übersicht je Art: offen, neu, behoben, Rückfall, Ausnahme, Wirkung, wer
  *                                                   dazu Trend je Art (Δ offen, Δ Ausnahme, Δ behoben) gegen den Vorstand: `--gegen <ref>`, Standard der letzte Commit, der data/maengel.json vor dem aktuellen Stand änderte; ⚠ WARNUNG, wenn „offen“ nur durch Umbuchung in Ausnahmen fiel
- *   node tools/maengel.mjs --top 20 [--wer auto|hand|daniel]   die nächsten Titel nach Wirkung; gleiche Wirkung: Erstausgabe ab 2021 vor 2020 und früher, Termin in 30 Tagen vor laufend vor Rang (`tr`)
+ *                                                   dazu die blockierten Mängel (Quelle gesperrt): zählen nicht als „offen“, `--top` schlägt sie nicht vor
+ *   node tools/maengel.mjs --top 20 [--wer auto|hand|daniel]   die nächsten Titel nach Wirkung (nur Status `offen`); gleiche Wirkung: Erstausgabe ab 2021 vor 2020 und früher, Termin in 30 Tagen vor laufend vor Rang (`tr`)
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -79,7 +80,7 @@ function main() {
     return
   }
   const titel = lies('public/data/titles.json')
-  for (const zeile of [...uebersicht(register), ...jahresZeilen(register, titel)]) console.log(zeile)
+  for (const zeile of [...uebersicht(register), ...blockiertZeilen(register), ...jahresZeilen(register, titel)]) console.log(zeile)
   const vorstand = vorstandLesen(wurzel, wert('--gegen'))
   const trend = vorstand.fehler ? [`Trend: ${vorstand.fehler}`] : [`Trend gegen ${vorstand.ref} (Stand ${vorstand.register.stand})`, ...trendZeilen(vorstand.register, register)]
   for (const zeile of trend) console.log(zeile)
@@ -143,8 +144,20 @@ export function trendZeilen(vorstand, stand) {
     const dBehoben = z.behoben - v.behoben
     if (dOffen || dAusnahme || dBehoben) zeilen.push(art.padEnd(24) + [dOffen, dAusnahme, dBehoben].map((d) => mitVorzeichen(d).padStart(6)).join(' '))
     if (dOffen < 0 && dAusnahme > 0 && dAusnahme > dBehoben) warnungen.push(`⚠ WARNUNG Mängel ${art}: offen −${-dOffen} durch Ausnahme (+${dAusnahme}), behoben ${mitVorzeichen(dBehoben)}`)
+    const dBlockiert = (z.blockiert ?? 0) - (v.blockiert ?? 0)
+    if (dOffen < 0 && dBlockiert > 0 && dBlockiert > dBehoben) warnungen.push(`⚠ WARNUNG Mängel ${art}: offen −${-dOffen} durch Sperre (+${dBlockiert} blockiert), behoben ${mitVorzeichen(dBehoben)}`)
   }
   return [...zeilen, ...warnungen]
+}
+
+/**
+ * Reine Logik (Register → Zeilen): die Mängel mit Status `blockiert` (Quelle gesperrt, Handliste `data/maengel-quelle-gesperrt.json`): sichtbar, nicht in „offen“, von `--top`
+ * nicht vorgeschlagen. Eine Kopfzeile mit der Zahl, je Mangel Art, Kennung, Host, Grund und Beleg; ohne blockierte Zeile keine Ausgabe.
+ */
+export function blockiertZeilen(register) {
+  const zeilen = register.zeilen.filter((z) => z.status === 'blockiert')
+  if (!zeilen.length) return []
+  return [`Blockiert, Quelle gesperrt (${zeilen.length}, nicht in „offen“, nicht lösbar vorgeschlagen):`, ...zeilen.map((z) => `  ${z.art} ${z.t}  ${z.quelle} — ${z.grund} (${z.beleg})`)]
 }
 
 /** Weg-Mängel getrennt nach Erstausgabe: die Summe bleibt die der Übersicht, diese Zeilen zeigen nur, wie sie sich teilt. */

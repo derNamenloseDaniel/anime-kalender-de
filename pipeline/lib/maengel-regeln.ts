@@ -8,6 +8,7 @@ import { zaehleErstausgabeOhneWeg } from './erstausgabe-ohne-weg.ts'
 import { folgenzahlAusnahme, type FranchiseTeil } from './folgenzahl-erklaerung.ts'
 import { herkunftFremderTitel } from './herkunft-fremder-titel.ts'
 import { ohneSprachurteil } from './ohne-sprachurteil.ts'
+import { sperreZu, type Sperre, type SperrListe } from './maengel-gesperrt.ts'
 import { STAFFEL_AUSNAHME, type StaffelBefund } from './maengel-staffel.ts'
 import { fremdeBilder, KEINE_LESBARE, type BildLookup, type PlakatWahl } from './bild-sprache.ts'
 
@@ -67,6 +68,8 @@ export interface Kontext {
   quelleOhneGenre: (t: Title) => boolean
   /** AniList-Status des Titels (`anilistStatus`), wo der Titel kein `jpStatus` trägt (Hauptbestand). */
   anilistStatus: (t: Title) => string | undefined
+  /** Handliste `QUELLE_GESPERRT_DATEI`: Mängel, deren einzige Quelle gesperrt ist (Status `blockiert`); ohne sie bleibt jeder Treffer offen. */
+  quelleGesperrt?: SperrListe
 }
 
 export interface Regel {
@@ -263,7 +266,8 @@ export function adresseMehrfach(titel: Title[]): Map<number, 'fremd' | 'franchis
   return aus
 }
 
-export interface Treffer { t: number; art: string; wirkung: number; wer: Wer; grund?: string }
+/** `grund` gesetzt = Ausnahme (zu Recht leer); `blockiert` gesetzt = offen, aber die Quelle ist gesperrt (nie zusammen mit `grund`). */
+export interface Treffer { t: number; art: string; wirkung: number; wer: Wer; grund?: string; blockiert?: Sperre }
 
 /** Jeder Titel mit jeder zutreffenden Regel; `grund` gesetzt = Ausnahme (zu Recht leer), sonst offen. Sortiert nach Art (Tabellenreihenfolge), dann Kennung. */
 export function zaehleMaengel(titel: Title[], k: Kontext, regeln: Regel[] = REGELN): Treffer[] {
@@ -272,7 +276,8 @@ export function zaehleMaengel(titel: Title[], k: Kontext, regeln: Regel[] = REGE
     for (const t of titel) {
       if (!r.zaehle(t, k)) continue
       const grund = r.ausnahme?.(t, k)
-      aus.push({ t: t.id, art: r.art, wirkung: r.wirkung, wer: r.wer, ...(grund ? { grund } : {}) })
+      const sperre = grund ? undefined : sperreZu(k.quelleGesperrt, r.art, t.id)
+      aus.push({ t: t.id, art: r.art, wirkung: r.wirkung, wer: r.wer, ...(grund ? { grund } : {}), ...(sperre ? { blockiert: sperre } : {}) })
     }
   }
   const rang = new Map(regeln.map((r, i) => [r.art, i]))

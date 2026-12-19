@@ -655,8 +655,8 @@
   checkedAt: '2026-08-21'
   note: >-
     Folgen 1 bis 154 auf Deutsch, ab 155 nicht (Daniel, 21.08.2026, in Netflix'
-    Nummern 1–155 und 156–171). Umrechnung: ab Netflix-Nummer 104 unsere
-    Nummer plus 1, weil Netflix die 103 auslässt (Liste 51 + 51 + 52 + 16 = 170).
+    Nummern 1–155 und 156–171). Umrechnung: ab Netflix-Nummer 104 gilt
+    unsere Nummer = Netflix-Nummer minus 1, weil Netflix die 103 auslässt (Liste 51 + 51 + 52 + 16 = 170).
     Crunchyroll hat alle Folgen synchronisiert und endet bei 170.
 # Eine Prüfung, fünf Einträge: Alle Demon-Slayer-Arcs teilen sich bei Netflix
 # dieselbe Adresse (81091393), und dort sind alle Arcs vollständig auf Deutsch
@@ -13008,7 +13008,7 @@
       dub: false
       checked: [155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170]
   checkedAt: '2026-08-31'
-  note: "Folgen 1–154 mit deutschem Ton, Folgen 155–170 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — ANGENOMMEN aus Randprobe — gemessen: Netflix-Folge 155 (deutsch), 156 und 171 (ohne Deutsch), dazwischen nicht geprüft — Netflix-Folge 171: Ferne Zukunft — Umrechnung: Netflix beziffert die Folgen ab Staffel 3 mit Sprung (Staffel 1 = 1–51, Staffel 2 = 52–102, Staffel 3 = 104–155, Staffel 4 = 156–171, Liste 51 + 51 + 52 + 16 = 170 Folgen in `data/anbieter-staffeln.json`, Adresse 80238012); die Nummer 103 gibt es dort nicht, Netflix-Nummer 171 „Ferne Zukunft“ ist unsere Folge 170 (TMDB: 170 „The Faraway Future“, 30.03.2021). Ab Netflix-Nummer 104 gilt daher unsere Nummer minus 1: Netflix-Folge 155 ist unsere 154, Netflix-Folge 156 ist unsere 155"
+  note: "Folgen 1–154 mit deutschem Ton, Folgen 155–170 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — ANGENOMMEN aus Randprobe — gemessen (Erweiterung, 31.08.): Netflix-Folge 156 und 171 (ohne Deutsch), dazwischen nicht geprüft; Netflix-Folge 155 deutsch laut Daniel 21.08. — Netflix-Folge 171: Ferne Zukunft — Umrechnung: Netflix beziffert die Folgen ab Staffel 3 mit Sprung (Staffel 1 = 1–51, Staffel 2 = 52–102, Staffel 3 = 104–155, Staffel 4 = 156–171, Liste 51 + 51 + 52 + 16 = 170 Folgen in `data/anbieter-staffeln.json`, Adresse 80238012); die Nummer 103 gibt es dort nicht, Netflix-Nummer 171 „Ferne Zukunft“ ist unsere Folge 170 (TMDB: 170 „The Faraway Future“, 30.03.2021). Ab Netflix-Nummer 104 gilt: unsere Nummer = Netflix-Nummer minus 1: Netflix-Folge 155 ist unsere 154, Netflix-Folge 156 ist unsere 155"
 # --- Aus dem Browser gemeldet, abgeholt am 2026-09-01 ---
 
 - anilistId: 98314

@@ -9,8 +9,9 @@
  * Die Funktionen werden wörtlich aus dem Quelltext geschnitten und gegen Attrappen gespielt.
  */
 const { readFileSync } = require('node:fs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
-const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8')
+const quelltext = amazonQuelltext()
 const modul = readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8')
 const fehler = []
 function pruefe(name, bedingung, gefunden) {

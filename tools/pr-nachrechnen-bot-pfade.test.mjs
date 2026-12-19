@@ -66,7 +66,6 @@ const ERWARTET = [
   'data/sammelartikel-stand.json',
   'data/source-health.json',
   'data/tmdb-kino.json',
-  'data/tmdb-poster-grund.json',
   'data/wiedervorlage.json',
   'data/wikidata-titel.json',
   'public/og/fassung.txt',
@@ -89,7 +88,7 @@ const GELESEN = [
   'data/crunchyroll.json', 'data/crunchyroll-woche.json', 'data/termine-verpasst.json', 'data/tv-programm.json', 'data/motn-changes.json',
   'data/cr-einzelwerke.json', 'data/dub-confirmed.yaml', 'data/proposals/anime2you-extraktion.json', 'data/adn-raw/561.json.gz', 'data/crunchyroll-raw/GG5H5XQMD.de.json.gz', 'data/anisearch-raw/1.html.gz',
   'daniel-zum-abarbeiten/listen/justwatch-widersprueche.md', 'daniel-zum-abarbeiten/stand.md', 'daniel-zum-abarbeiten/listen/07-neu.md',
-  'docs/wissen/design-regeln.md', 'tools/design-klassen-grenzen.json', 'tools/umfang-grenzen.json', 'extension/offene-netflix.js', 'extension/offene-amazon.js', 'public/og/default.jpg', 'public/og/default.txt', 'public/og/a.gif', 'public/og/unter/a.jpg',
+  'docs/wissen/design-regeln.md', 'tools/design-klassen-grenzen.json', 'tools/umfang-grenzen.json', 'extension/offene-netflix.js', 'extension/offene-amazon.js', 'public/og/default.jpg', 'public/og/default.txt', 'public/og/a.gif', 'public/og/unter/a.jpg', 'data/tmdb-poster-grund.json',
 ]
 for (const datei of GELESEN) pruefe(`gelesen/ausgeschlossen: ${datei} -> kein Datenpfad`, istDatenpfad(datei) === false)
 

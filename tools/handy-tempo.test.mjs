@@ -32,6 +32,7 @@ const SEITE = `<!doctype html><html><head><meta charset="utf-8"><meta name="view
 <script>
 const $ = (id) => document.getElementById(id)
 if (innerWidth !== 412) $('rest').innerHTML = '<b></b>'.repeat(5)
+try { if (localStorage.getItem('vorlage') === 'ja') $('rest').innerHTML += '<u></u>'.repeat(7) } catch {}
 let vorN = 0
 $('vor').onclick = () => { setTimeout(() => $('rest').appendChild(document.createElement('s')), vorN++ * 100) }
 $('monat').onclick = () => { $('raum').innerHTML = '<i></i>'.repeat(10) }
@@ -48,7 +49,9 @@ document.querySelector('#panel button').onclick = () => { $('panel').hidden = tr
 const CPU_LAST = 'let x = 0; for (let i = 0; i < 3e6; i++) x += Math.sqrt(i); window.__x = x;'
 const SEITE_CPU = SEITE.replace('/*CPU*/', CPU_LAST)
 const ZEILEN = ['Woche → Monat', 'Monat → Woche', 'Woche vor', 'Woche zurück', 'Filter auf', 'Filter zu', 'Panel auf', 'Panel zu']
-const ZEILE = /^(.{14}) Reaktion +(\d+) ms · stabil +(\d+) ms \((\d+)–(\d+)\) · lange Tasks (\d+) \(Σ (\d+), max (\d+) ms\) · Knoten (\d+)$/
+const ZEILE = /^(.{14}) Reaktion +(\d+) ms (?:\(\d+–\d+\) )?· stabil +(\d+) ms \((\d+)–(\d+)\) · lange Tasks (\d+) \(Σ (\d+), max (\d+) ms(?: \(\d+–\d+\))?\) · Knoten (\d+)$/
+const ZEILE_SPANNE = /^(.{14}) Reaktion +(\d+) ms \((\d+)–(\d+)\) · stabil .* max (\d+) ms \((\d+)–(\d+)\)\) · Knoten \d+$/
+const SPEICHER_VORLAGE = '{"_anmerkung":"Test","vorlage":"ja","zweiter":"{}"}'
 
 if (browserDa('handy-tempo.test', chromium)) {
   const wurzel = mkdtempSync(join(tmpdir(), 'handy-tempo-'))
@@ -120,6 +123,46 @@ if (browserDa('handy-tempo.test', chromium)) {
     // wird im selben Versuch gemessen. Wirkt die Drosselung nicht, bleibt jeder Versuch unter Faktor 2: rot.
     const drosselPaar = ersterGelungener(() => ({ ohne: stabil(1), mit: stabil(20) }), (p) => drosselVerstoesse(p).length === 0, 3, 3000).ergebnis
     assert.deepEqual(drosselVerstoesse(drosselPaar), [])
+
+    // 4. Spannen: Reaktion und größter Task tragen (min–max) mit Median zwischen den Grenzen.
+    for (const m of zeilen) {
+      const s = ZEILE_SPANNE.exec(m.input) ?? assert.fail(`Zeile ohne Spanne: ${m.input}`)
+      assert.ok(Number(s[3]) <= Number(s[2]) && Number(s[2]) <= Number(s[4]), `Reaktion innerhalb der Spanne: ${s[1]}`)
+      assert.ok(Number(s[6]) <= Number(s[5]) && Number(s[5]) <= Number(s[7]), `größter Task innerhalb der Spanne: ${s[1]}`)
+    }
+
+    // 5. --speicher: die Vorlage ist vor dem ersten Laden gesetzt (sieben Knoten mehr, Kopf nennt die Datei); ohne Schalter sind es keine.
+    const vorlage = join(wurzel, 'vorlage.json')
+    writeFileSync(vorlage, SPEICHER_VORLAGE)
+    const mitVorlage = lauf('--dist', dist, '--n', '1', '--speicher', vorlage)
+    assert.equal(mitVorlage.status, 0, mitVorlage.stderr)
+    const sp = auswerten(mitVorlage.stdout)
+    assert.equal(sp.kopf, `${dist} · Pixel 7 · 4× CPU · Speicher vorlage.json · 1 Wiederholungen · Median (Streuung min–max der Stabil-Zeit)`)
+    assert.deepEqual(sp.zeilen.map((m) => Number(m[9])), [basis + 17, basis + 7, ...Array(6).fill(basis + 8)], 'mit Vorlage sieben Knoten mehr')
+
+    // 6. --json: reiner JSON-Text auf stdout mit Median, Spanne und Einzelwerten; mit Vorlage nennt er ihre Schlüssel.
+    const jsonLauf = lauf('--dist', dist, '--n', '2', '--json', '--speicher', vorlage)
+    assert.equal(jsonLauf.status, 0, jsonLauf.stderr)
+    const erg = JSON.parse(jsonLauf.stdout)
+    assert.deepEqual(erg.speicher, { datei: 'vorlage.json', schluessel: ['vorlage', 'zweiter'] })
+    assert.deepEqual([erg.ziel, erg.drossel, erg.wiederholungen], [dist, 4, 2])
+    assert.deepEqual(erg.aktionen.map((a) => a.name), ZEILEN)
+    for (const a of erg.aktionen) {
+      assert.equal(a.reaktion.werte.length, 2, `zwei Einzelwerte: ${a.name}`)
+      assert.ok(a.reaktion.min <= a.reaktion.median && a.reaktion.median <= a.reaktion.max, `Median in der Spanne: ${a.name}`)
+    }
+    assert.equal(erg.fehlend, 'Fehlend im Build (abgebrochen, nicht ins Netz): 0')
+    assert.equal(JSON.parse(lauf('--dist', dist, '--n', '1', '--json').stdout).speicher, null)
+
+    // 7. Fehler: Datei fehlt, Datei kein JSON, --speicher ohne Datei: Exit 2, Meldung auf stderr, nichts auf stdout, kein Browserstart nötig.
+    const kaputt = join(wurzel, 'kaputt.json')
+    writeFileSync(kaputt, '[1, 2')
+    for (const [args, teil] of [[['--speicher', join(wurzel, 'fehlt.json')], 'fehlt.json nicht lesbar (ENOENT)'], [['--speicher', kaputt], 'kaputt.json: kein gültiges JSON'], [['--speicher'], '--speicher braucht eine Datei']]) {
+      const f2 = lauf('--dist', dist, ...args)
+      assert.equal(f2.status, 2, f2.stderr)
+      assert.ok(f2.stderr.includes(teil), `Meldung nennt „${teil}“: ${f2.stderr}`)
+      assert.equal(f2.stdout, '')
+    }
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }

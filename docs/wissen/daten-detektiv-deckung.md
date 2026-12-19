@@ -27,3 +27,5 @@ Teil von [daten-detektiv.md](daten-detektiv.md). Wer eine Regel anfasst oder ein
 Alle Prüfdateien liegen unter `pipeline/`.
 
 **Text-Aufbau (N-594).** Kopf (Kennung, Name, Folge, Nenner am leeren Bestand, Reihenfolge der drei Sammlungen) und Meldungstext je Regel prüfen `tools/daten-detektiv-regel-kopf.test.mjs` und `tools/daten-detektiv-regel-texte.test.mjs` mit je zwei Treffern und zwei Nicht-Treffern; die Mutationsliste `tools/mutationen/dd-regeltexte.json` hält die Mutanten fest, die vorher überlebten. DD-24 ist ausgenommen (eigener Auftrag, Wache von DD-24). Sechs Mutanten sind äquivalent (toter Rückfallwert oder Sortierung, die die Reihenfolge ganzzahliger Objektschlüssel nicht ändert) und stehen nicht in der Liste: Zeilen 53, 65 und 102 in `regeln-termine.ts`, Zeilen 56, 72 und 73 in `regeln-titel.ts`.
+
+Wochenwache 19.12.2026 (Zahlen je Regel, Verbleib, offene Disc-Liste in `--wache`): [daten-detektiv-wache-2026-12-19.md](daten-detektiv-wache-2026-12-19.md).

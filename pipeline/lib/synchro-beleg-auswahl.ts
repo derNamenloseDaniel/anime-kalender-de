@@ -73,8 +73,12 @@ const name = (s: string | null | undefined): string => (s ?? '').toLowerCase().r
 /** Bejaht das Zitat die Synchro? Das bloße „auf Deutsch“ zählt nicht (trifft `SYNCHRO_WORTLAUT`, auch „auf Deutsch untertitelt“); Untertitel treffen den Wortlaut ohnehin nicht. */
 export function nenntSynchro(zitat: string): boolean {
   if (VERNEINT.test(zitat)) return false
-  return SYNCHRO_WORTLAUT.test(zitat.replace(/auf deutsch/gi, ' '))
+  const ohneAufDeutsch = zitat.replace(/auf deutsch/gi, ' ')
+  return SYNCHRO_WORTLAUT.test(ohneAufDeutsch) || DEUTSCHE_VERTONUNG.test(ohneAufDeutsch)
 }
+
+/** „eine deutsche Vertonung“, „mit deutscher und japanischer Vertonung“ (Sammelsatz Anime2You 1086051); „japanische Originalvertonung mit deutschen Untertiteln“ trifft nicht. */
+const DEUTSCHE_VERTONUNG = /\bdeutsche[nrm]?(?: und \p{L}+e[nrm]?)? vertonung/iu
 
 const ZAHL_WORT: Record<string, string> = { second: '2', third: '3', fourth: '4', fifth: '5' }
 

@@ -12,6 +12,7 @@ import { BASIS, ausDistLiefern } from './tempo-kern.mjs'
 import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
+import { bestandGleichstand } from './bestand-gleichstand.mjs'
 import { GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. */
@@ -173,6 +174,12 @@ export async function ladefehlerMessen({ dist, profil }) {
   }
 }
 
+/** Hinweiszeile für gemischten Bestand, nur bei rotem Lauf (`rot` wahr); sonst `null`. Eigene Funktion, damit ein Test die Entscheidung ausführt. */
+export function bestandHinweis(wurzel, rot) {
+  const gemischt = rot ? bestandGleichstand(wurzel) : null
+  return gemischt ? `HINWEIS: ${gemischt.text}` : null
+}
+
 async function main() {
   const arg = (name, vorgabe) => (process.argv.includes(`--${name}`) ? process.argv[process.argv.indexOf(`--${name}`) + 1] : vorgabe)
   if (!browserDa('cls-erstladen', chromium)) return
@@ -190,6 +197,9 @@ async function main() {
       if (zu) process.exitCode = 1
     }
   }
+  /* Rot ohne eigene Schuld (N-706, N-710): gemischter Bestand auf `zug` meldet sich hier mit seiner Ursache, bevor der PR verdächtigt wird. */
+  const hinweis = bestandHinweis(wurzel, process.exitCode)
+  if (hinweis) console.log(hinweis)
   const fehlerfaelle = await ladefehlerMessen({ dist: path.join(wurzel, 'dist'), profil: 'desktop' })
   console.log(`cls-erstladen Ladezustände: ${fehlerfaelle.length} Fälle`)
   for (const f of fehlerfaelle) {

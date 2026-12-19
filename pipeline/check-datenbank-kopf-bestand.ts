@@ -10,6 +10,7 @@ import { DB_KOPF_DATEI, DB_SEITE, pruefeDatenbankKopf, type DatenbankKopf } from
 import { DB_KACHEL_DATEI } from '../shared/datenbank-kacheln.ts'
 import { vorgabeListe } from '../web/src/lib/datenbank-vorgabe.ts'
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
+import { bestandGleichstand } from '../tools/bestand-gleichstand.mjs'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -23,6 +24,9 @@ const name = `${DB_KOPF_DATEI}.json`
 
 if (!existsSync(`public/data/${name}`)) pruefe(`public/data/${name} ist da (Bau: schreibeDatenbankKopf, npm run data:build)`, false)
 else {
+  /* Zuerst die Ursache (N-710): Kopfdatei und meta.json aus verschiedenen Bauten, etwa auf `zug` vor dem Nachzug von main; die Inhaltsfehler darunter sind dann Folgen. */
+  const urteil = bestandGleichstand('.')
+  pruefe(urteil ? urteil.text : 'Bestand: Kopfdatei und meta.json stammen aus demselben Bau', urteil === null)
   const kopf = lies<DatenbankKopf>(name)
   const [kacheln, cartoons, kern, releases] = [lies<Title[]>(`${DB_KACHEL_DATEI}.json`), lies<Title[]>('cartoons.json'), lies<Title[]>('titles-core.json'), lies<Release[]>('releases.json')]
   /* Mit dem Tag des Baus gerechnet, nicht mit heute: Die Datei darf einen Tag alt sein, solange die Dateien daneben von demselben Bau stammen. */

@@ -164,7 +164,8 @@ export function loadAllTitles(data: Dataset): Promise<Title[]> {
     for (const t of titles) {
       const existing = data.titleById.get(t.id)
       // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben.
-      data.titleById.set(t.id, existing ? { ...t, ...existing } : t)
+      // `t` kommt frisch aus der Datei und gehört sonst niemandem: ergänzen statt die ~50 Felder in ein neues Objekt zu kopieren.
+      data.titleById.set(t.id, existing ? Object.assign(t, existing) : t)
     }
     return ohneEcchi(titles.map((t) => data.titleById.get(t.id)!))
   }))

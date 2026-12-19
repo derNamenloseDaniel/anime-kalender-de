@@ -306,6 +306,7 @@ pipeline/check-eingabe-stand.ts
 pipeline/check-einzahl-folge.ts
 pipeline/check-empfehlung-ablage.ts
 pipeline/check-empfehlung-ablauf.ts
+pipeline/check-empfehlung-aehnlichkeit.ts
 pipeline/check-empfehlung-aktionen.ts
 pipeline/check-empfehlung-ansicht.ts
 pipeline/check-empfehlung-detail.ts

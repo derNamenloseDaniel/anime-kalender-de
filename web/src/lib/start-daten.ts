@@ -10,6 +10,12 @@ import { nachladeVorwaermen } from './nachlade-vorwaermen.ts'
 
 /** Nach dem Wochen-Start längstens so lange, bis das Nachladen der vollen Daten beginnt (Bilder der ersten Karten haben Vorrang). */
 const NACHLADEN_SPAETESTENS_MS = 6000
+/**
+ * Frühestens so lange nach dem Wochen-Start beginnt das Nachladen ohne Bedienung (19.12.2026); `NACHLADEN_SPAETESTENS_MS` zählt erst danach. Die Wochenansicht steht aus
+ * `woche-kacheln.json`, die vollen Dateien (≈ 480 KB) hatten in den ersten Sekunden kein Ziel und konkurrierten mit Bildern und Eingabe. Wer tippt, scrollt oder eine
+ * andere Ansicht öffnet, löst sie sofort aus. Der Service Worker (ab 6 s) ist dann schon da und legt die Antworten beim einzigen Abruf ab.
+ */
+export const NACHLADEN_FRUEHESTENS_MS = 10000
 const BILD_PRUEFUNG_MS = 300
 const BEDIENUNG = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const
 
@@ -66,10 +72,10 @@ function sichtbareBilderFertig(bilder: string): boolean {
 }
 
 /**
- * Plant das Nachladen der vollen Daten: sobald die sichtbaren Karten ihr Bild haben (spätestens nach 6 s), im Leerlauf — oder sofort,
- * wenn jemand die Seite bedient (Tippen, Scrollen, Taste). Gibt die Aufräumfunktion zurück.
+ * Plant das Nachladen der vollen Daten: frühestens nach `NACHLADEN_FRUEHESTENS_MS`, sobald die sichtbaren Karten ihr Bild haben (danach höchstens 6 s), im Leerlauf — oder sofort,
+ * wenn jemand die Seite bedient (Tippen, Scrollen, Taste). `uhr` liefert die Zeit in ms (Prüfungen reichen eine eigene hinein). Gibt die Aufräumfunktion zurück.
  */
-export function planeNachladen(starte: () => void, bilder = 'article img'): () => void {
+export function planeNachladen(starte: () => void, bilder = 'article img', uhr: () => number = Date.now): () => void {
   const abbau: (() => void)[] = []
   const los = () => {
     abbau.forEach((a) => a())
@@ -79,15 +85,20 @@ export function planeNachladen(starte: () => void, bilder = 'article img'): () =
     window.addEventListener(ereignis, los, { passive: true })
     abbau.push(() => window.removeEventListener(ereignis, los))
   }
-  const begonnen = Date.now()
-  const takt = window.setInterval(() => {
-    if (!sichtbareBilderFertig(bilder) && Date.now() - begonnen < NACHLADEN_SPAETESTENS_MS) return
+  let takt = 0
+  const warten = window.setTimeout(() => {
+    const begonnen = uhr()
+    takt = window.setInterval(() => pruefeBilder(begonnen), BILD_PRUEFUNG_MS)
+  }, NACHLADEN_FRUEHESTENS_MS)
+  const pruefeBilder = (begonnen: number) => {
+    if (!sichtbareBilderFertig(bilder) && uhr() - begonnen < NACHLADEN_SPAETESTENS_MS) return
     window.clearInterval(takt)
     /* Safari kennt requestIdleCallback nicht. */
     const hatLeerlauf = 'requestIdleCallback' in window
     const leerlauf = hatLeerlauf ? window.requestIdleCallback(los, { timeout: 1500 }) : window.setTimeout(los, 100)
     abbau.push(() => (hatLeerlauf ? window.cancelIdleCallback(leerlauf) : window.clearTimeout(leerlauf)))
-  }, BILD_PRUEFUNG_MS)
+  }
+  abbau.push(() => window.clearTimeout(warten))
   abbau.push(() => window.clearInterval(takt))
   return () => abbau.forEach((a) => a())
 }

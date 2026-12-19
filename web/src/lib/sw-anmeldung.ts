@@ -1,4 +1,4 @@
-/** Ab dieser Zeit seit Navigationsbeginn (ms) ist das Nachladen der vollen Dateien (≤ 6 s, `ZIELE.md`) abgeschlossen; erst dann richtet sich der Worker ein. */
+/** Ab dieser Zeit seit Navigationsbeginn (ms) richtet sich der Worker ein: nach dem Start der Seite, vor dem Nachladen der vollen Dateien (frühestens 10 s, `NACHLADEN_FRUEHESTENS_MS`). */
 export const REGISTRIERUNG_FRUEHESTENS_MS = 6000
 /** Spätestens so lange wartet der Leerlauf, danach läuft die Anmeldung trotzdem. */
 export const REGISTRIERUNG_LEERLAUF_FRIST_MS = 2000

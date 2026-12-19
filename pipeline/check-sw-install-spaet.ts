@@ -103,6 +103,46 @@ pruefe('Wartezeit: nach 2,5 s noch 3,5 s', registrierungWartezeit(2500) === 3500
 pruefe('Wartezeit: nach 6 s sofort', registrierungWartezeit(6000) === 0, registrierungWartezeit(6000))
 pruefe('Wartezeit: nach 20 s nie negativ', registrierungWartezeit(20000) === 0, registrierungWartezeit(20000))
 
+/**
+ * 4. `planeNachladen` (`web/src/lib/start-daten.ts`): Die vollen Dateien beginnen ohne Bedienung frühestens nach `NACHLADEN_FRUEHESTENS_MS` (kein Takt davor),
+ *    Bedienung löst sofort aus, nach Ablauf und fertigen Bildern folgt der Leerlauf, der Abbau räumt alles ab. Kulisse: eigene Uhr, kein echtes Warten.
+ */
+async function nachladenKulisse(bilderFertig: boolean) {
+  type Uhr = { f: () => void; t: number; id: number; takt: boolean }
+  let uhr: Uhr[] = []
+  let nr = 0
+  const ereignisse: Record<string, () => void> = {}
+  const plane = (takt: boolean) => (f: () => void, t: number) => (uhr.push({ f, t, id: ++nr, takt }), nr)
+  const weg = (i: number) => void (uhr = uhr.filter((z) => z.id !== i))
+  const g = globalThis as unknown as Record<string, unknown>
+  g.window = { innerHeight: 800, setTimeout: plane(false), setInterval: plane(true), clearTimeout: weg, clearInterval: weg, addEventListener: (n: string, f: () => void) => (ereignisse[n] = f), removeEventListener: (n: string) => delete ereignisse[n] }
+  g.document = { querySelectorAll: () => (bilderFertig ? [{ complete: true, getBoundingClientRect: () => ({ top: 10, bottom: 100 }) }] : []) }
+  const { planeNachladen, NACHLADEN_FRUEHESTENS_MS } = await import('../web/src/lib/start-daten.ts')
+  let gestartet = 0
+  const abbau = planeNachladen(() => gestartet++, undefined, () => 0)
+  const feuere = () => {
+    const z = uhr.shift()
+    z?.f()
+    return z
+  }
+  return { uhr: () => uhr, ereignisse, gestartet: () => gestartet, abbau, feuere, FRUEHESTENS: NACHLADEN_FRUEHESTENS_MS }
+}
+const k1 = await nachladenKulisse(true)
+pruefe('Nachladen: frühestens nach 10 s, davor kein Takt', k1.FRUEHESTENS === 10000 && k1.uhr().length === 1 && k1.uhr()[0].t === 10000 && !k1.uhr()[0].takt, k1.uhr())
+pruefe('Nachladen: vor Ablauf nichts gestartet', k1.gestartet() === 0, k1.gestartet())
+k1.feuere()
+pruefe('Nachladen: nach Ablauf läuft der Bildtakt (300 ms)', k1.uhr().length === 1 && k1.uhr()[0].takt && k1.uhr()[0].t === 300, k1.uhr())
+k1.feuere()
+k1.feuere()
+pruefe('Nachladen: fertige Bilder nach Ablauf starten das Laden', k1.gestartet() === 1, k1.gestartet())
+const k2 = await nachladenKulisse(false)
+k2.ereignisse.pointerdown?.()
+pruefe('Nachladen: Bedienung startet sofort, vor den 10 s', k2.gestartet() === 1, k2.gestartet())
+pruefe('Nachladen: nach Bedienung ist die Uhr abgeräumt', k2.uhr().length === 0, k2.uhr())
+const k3 = await nachladenKulisse(false)
+k3.abbau()
+pruefe('Nachladen: Abbau räumt Uhr und Ereignisse ab', k3.uhr().length === 0 && Object.keys(k3.ereignisse).length === 0, [k3.uhr(), Object.keys(k3.ereignisse)])
+
 if (verletzt) {
   console.error(`${verletzt} Zusicherung(en) verletzt`)
   process.exit(1)

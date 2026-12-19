@@ -154,8 +154,8 @@ export function rememberInstallDialog(): void {
 /**
  * Meldet den Service Worker an.
  *
- * Bewusst spät (19.12.2026): nach `load`, frühestens 6 s nach dem Start (dann sind die vollen
- * Dateien geladen) und im Leerlauf. Das Einrichten des Workers überträgt Shell und Bündel noch
+ * Bewusst spät (19.12.2026): nach `load`, frühestens 6 s nach dem Start (vor dem Nachladen der
+ * vollen Dateien ab 10 s, `planeNachladen`: deren einziger Abruf läuft dann schon über den Worker) und im Leerlauf. Das Einrichten des Workers überträgt Shell und Bündel noch
  * einmal; in den ersten Sekunden konkurriert das mit Bildern, Daten und der Eingabe.
  */
 export function registerServiceWorker(): void {

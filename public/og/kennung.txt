@@ -537,6 +537,10 @@ dragon-maid-lonely-dragon-movie-disc a3bd1d7a40
 dragon-maid-s1-steelbook 9069bf501a
 ein-fremder-am-strand-crunchyroll-de-2022-08-12 44e8f0ee74
 elainas-reise-joyn b51a7a8323
+evangelion-1-11-netflix 58b9b7c897
+evangelion-2-22-netflix 7ad5e65e1a
+evangelion-3-0-1-01-netflix 6db8fff86c
+evangelion-3-33-netflix ad47f3864d
 exception-netflix-2022 163249c717
 failure-frame-box cb0afd9c40
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
@@ -610,6 +614,7 @@ kamisama-kiss-staffel-2-2026-11-15 666f5b9112
 kandagawa-jet-girls-crunchyroll-de-2022-06-15 51605d6d28
 kase-san-and-morning-glories-crunchyroll-de-2021-06-16 c4d53d79a1
 kill-blue-crunchyroll-de-2026-09-06 1b9f8baab8
+kishibe-rohan-netflix-2021 7932e4a071
 koenigin-der-tausend-jahre-komplettbox 0ecb3281bf
 kombattanten-werden-entsandt-crunchyroll-de-2022-03-01 268cd97129
 konosuba-an-explosion-on-this-wonderful-world-crunchyroll-de-2024-05-07 90c364a031
@@ -903,7 +908,10 @@ strike-witches-s2-vol1 49dace07c3
 summer-wars-ultimate-edition 6bb9effcd0
 suzume-crunchyroll-de-2023-11-17 c5940a2432
 sweet-reincarnation-crunchyroll-de-2023-07-03 9edc89c6c9
+sword-art-online-alicization-netflix 7e0788f8dc
 sword-art-online-the-movie-ordinal-scale-crunchyroll-de-2022-06-16 eb8dc35729
+sword-art-online-war-of-underworld-netflix bc2d8fd002
+sword-art-online-war-of-underworld-part-2-netflix a5188b3120
 sword-of-the-demon-hunter-vol1 733b006f05
 sword-of-the-demon-hunter-vol2 2b23d858e7
 tales-of-wedding-rings-crunchyroll-de-2024-01-28 a48fcb6163

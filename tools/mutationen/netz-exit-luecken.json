@@ -21,6 +21,11 @@
     "tests": ["node tools/netz-aufrufer-test.test.mjs"]
   },
   {
+    "name": "uhr-in-tests.test:537 Netz-Zweig des echten Wächters entfällt",
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 537 }],
+    "tests": ["node tools/netz-aufrufer-test.test.mjs"]
+  },
+  {
     "name": "holeMain:56 Abruffehler ohne Netz-Marke",
     "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "), { netz: true })", "ersetze": "), {})", "zeile": 56 }],
     "tests": ["node tools/ratsche-main.test.mjs"]

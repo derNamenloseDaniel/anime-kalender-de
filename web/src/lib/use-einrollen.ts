@@ -31,8 +31,10 @@ export function useEinrollen(kopf: RefObject<HTMLElement | null>, aktiv: boolean
     document.body.appendChild(marke)
     const oben = new IntersectionObserver((eintraege) => {
       if (!eintraege[eintraege.length - 1]?.isIntersecting) return
+      const y = window.scrollY // nach dem Layout, kostet nichts; der Rand (y == hoehe) berührt die Marke, zählt aber wie früher nicht als oben
+      if (y >= hoehe) return
       delete el.dataset.kopfWeg
-      z = { letzte: window.scrollY, summe: 0 }
+      z = { letzte: y, summe: 0 }
     })
     oben.observe(marke)
     const beobachter = new ResizeObserver(() => {
@@ -48,7 +50,15 @@ export function useEinrollen(kopf: RefObject<HTMLElement | null>, aktiv: boolean
     }
     const sperre = () => el.contains(document.activeElement) && document.activeElement instanceof HTMLInputElement
     const scroll = () => {
-      if (!nutzer || hoehe < 0) return // Sprung per Code: nichts lesen
+      if (hoehe < 0) return // noch nicht gemessen
+      if (!nutzer) {
+        // Sprung per Code: kein scrollY lesen; nur die Fokus-Sperre wirkt wie früher bei jedem Ereignis
+        if (sperre()) {
+          delete el.dataset.kopfWeg
+          z = { letzte: z.letzte, summe: 0 }
+        }
+        return
+      }
       const r = einrollSchritt(z, window.scrollY, hoehe, nutzer, sperre)
       z = r.z
       if (r.kopf === 'verstecken') el.dataset.kopfWeg = '1'

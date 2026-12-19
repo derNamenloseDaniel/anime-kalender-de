@@ -11,7 +11,7 @@
 import type { Title } from '../shared/types.ts'
 import type { CrSerie } from './lib/crunchyroll-dub.ts'
 import { titelStaffelNr } from './lib/cr-staffel-nummer.ts'
-import { alleTermine, ausgelassen, termineAusSerie } from './lib/crunchyroll-termine.ts'
+import { alleTermine, ausgelassen, istJapanischesSubDatum, termineAusSerie } from './lib/crunchyroll-termine.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -290,6 +290,13 @@ const vorStich = subLauf(DD, subTitel(1, 'Vor dem Stichtag', 2021, '2021-08-13',
 const amStich = subLauf(DD, subTitel(2, 'Am Stichtag', 2021, '2021-08-14', DD, 12), '2021-05-29T15:00:00Z', 12)
 pruefe('Stichtag 29.05.2021: ein Start am 28.05. fällt weg', vorStich.length === 0, vorStich)
 pruefe('Stichtag 29.05.2021: ein Start am 29.05. bleibt', amStich.length === 1 && amStich[0]?.firstEpisodeDate === '2021-05-29', amStich)
+
+/* Ohne `lastEpisodeDate` (Block nicht voll datiert) zählt die späteste Beobachtung */
+const offen = (beobachtet: Record<number, string>) => ({ rhythmus: 'weekly' as const, firstEpisodeDate: '2018-01-05', lastEpisodeDate: undefined, beobachtet })
+pruefe('Sub-Datum ohne Ende im Termin: späteste Beobachtung 23.06.2018, Japan 23.06.2018: ja', istJapanischesSubDatum(offen({ 1: '2018-01-05', 2: '2018-06-23' }), { jpEnd: '2018-06-23' }) === true)
+pruefe('Sub-Datum ohne Ende im Termin: späteste Beobachtung 23.06.2018, Japan 20.09.2018: nein', istJapanischesSubDatum(offen({ 1: '2018-01-05', 2: '2018-06-23' }), { jpEnd: '2018-09-20' }) === false)
+pruefe('Sub-Datum: ein Abwurf (batch) am Tag des japanischen Endes ist ein Aufnahmetag des Katalogs: nein', istJapanischesSubDatum({ ...offen({ 1: '2018-06-23' }), rhythmus: 'batch', lastEpisodeDate: '2018-06-23' }, { jpEnd: '2018-06-23' }) === false)
+pruefe('Sub-Datum: Titel ohne jpEnd: nein', istJapanischesSubDatum(offen({ 1: '2018-01-05' }), {}) === false)
 
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(fehler ? 1 : 0)

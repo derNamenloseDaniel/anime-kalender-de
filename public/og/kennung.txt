@@ -179,7 +179,7 @@ aoashi-staffel-2-crunchyroll-de-2026-10-25 2e6273dca4
 apothecary-diaries-s1-steelbook 92647fae7b
 apothecary-diaries-s2-vol1 3007af0d1b
 apothecary-diaries-s2-vol2 d0be293bb8
-apothecary-diaries-s3-cour1 169e10ebf1
+apothecary-diaries-s3-cour1 eee3e6be75
 appraisal-aristocrat-s3-crunchyroll d285e14a03
 as-a-reincarnated-aristocrat-i-ll-use-my-appraisal-skill-to-rise-in-t-2024-04-28 a0010bd5bd
 as-a-reincarnated-aristocrat-i-ll-use-my-appraisal-skill-to-rise-in-t-2024-10-20 6337379bbb
@@ -195,7 +195,7 @@ auto-101291-adn 7cde5193b8
 auto-101347-tv-prosieben-fun be753618b3
 auto-103631-primevideo 5f1981d234
 auto-10490-primevideo cf5d1634da
-auto-108553-joyn 34888db4fc
+auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
 auto-110547-disc 76670cb4ee
 auto-112153-tv-toggo-plus da89aedc01
@@ -239,7 +239,6 @@ auto-158927-disc 91d069ceee
 auto-1638-primevideo 3490c9968a
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
-auto-165159-rtlplus-staffel-3 f8598df2a8
 auto-165159-tv-toggo-plus 8c2ceaa17f
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 012a9b0bfe
@@ -315,7 +314,7 @@ auto-5000002-joyn 906cf9433d
 auto-5000002-primevideo 0a2b7a3b47
 auto-5000003-primevideo 84ee06be96
 auto-5027-tv-disney-channel ddb377a21e
-auto-527-disc e7871bff29
+auto-527-disc 7f22a57344
 auto-544-disc 3867784ac6
 auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa
@@ -336,7 +335,7 @@ auto-a2y-100181-tv-prosieben-maxx dec1153e39
 auto-a2y-10019527-disc-2027-03-05 62fd7c0839
 auto-a2y-100723-tv-prosieben-maxx a76491f00e
 auto-a2y-101759-disc-2026-12-04 9d2adb6c7c
-auto-a2y-108553-tv-prosieben-maxx 609c9d972b
+auto-a2y-108553-tv-prosieben-maxx 1451052868
 auto-a2y-110547-disc-2027-01-29 697cdd2db1
 auto-a2y-119978-tv-prosieben-maxx b811cb6110
 auto-a2y-124080-disc-2027-02-05 71b51d6399
@@ -404,7 +403,7 @@ blue-exorcist-blue-night-saga-vol1 ae4da04332
 blue-exorcist-blue-night-saga-vol2 a2360752cc
 blue-exorcist-shimane-illuminati-saga-crunchyroll-de-2024-02-03 820c6be050
 blue-exorcist-the-blue-night-saga-crunchyroll-de-2025-01-26 9e23fd232e
-bocchi-the-rock-vol1 2bfeb23f6a
+bocchi-the-rock-vol1 875b167909
 bocchi-the-rock-vol2 4ac221feb8
 bocchi-the-rock-vol3 a87b32837f
 bofuri-i-don-t-want-to-get-hurt-so-i-ll-max-out-my-defense-crunchyrol-2024-01-17 bb9e093dc5
@@ -458,7 +457,7 @@ cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
 cr-GT00383994 7364d537fd
-cr-GT00383999 bad35da7b4
+cr-GT00383999 84b8087dea
 cr-GT00384004 80ea4b2bcd
 cr-GT00384006 ab7c48c182
 cr-GT00384015 969d13b6d0
@@ -502,7 +501,7 @@ der-koenig-der-affen-limited-deluxe-edition-2022-11-25 63a26b28fa
 der-staerkste-held-mit-dem-mal-der-schwaeche-crunchyroll-de-2022-01-08 7ad51e6266
 detective-conan-box9 b9d3124f64
 detektei-layton-katrielles-raetselhafte-faelle-2026-10-22 aab82d3edd
-detektiv-conan-box1-30th-anniversary 3ac5d9d43f
+detektiv-conan-box1-30th-anniversary 2970d56802
 detektiv-conan-film-27-joyn 3065381dcd
 detektiv-conan-film-27-prosieben-maxx d593d6630c
 detektiv-conan-film-28-disc fb09f813cd
@@ -511,7 +510,7 @@ detektiv-conan-folge-151-235-crunchyroll d69aa57a54
 detektiv-conan-folge-484-486-crunchyroll cf77281fc5
 detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
-devils-crest-primevideo 95804ab735
+devils-crest-primevideo 45fa9a90e5
 die-biene-maja-staffel-1-rtlplus 6285508d09
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-03 0d0e504800
 die-schleim-tagebuecher-crunchyroll-de-2021-04-06 446af07f5a
@@ -544,9 +543,9 @@ exception-netflix-2022 163249c717
 failure-frame-box cb0afd9c40
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
 fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
-fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe ed78738f1a
-fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5aafd042d6
-fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe facdf9b230
+fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe 52a7652026
+fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5eb7e2783c
+fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe 7daae317ff
 flip-flappers-crunchyroll-de-2016-10-06 1fd4d61bd3
 fool-night-netflix d66189167d
 fragtime-crunchyroll-de-2021-06-09 f043ba4c76
@@ -597,7 +596,7 @@ im-standing-on-a-million-lives-s1-box 324e72e573
 im-standing-on-a-million-lives-s2-box b0cf09abdd
 in-the-land-of-leadale-crunchyroll-de-2022-01-05 6081a79fc2
 inazuma-eleven-movie-team-oger 923ce1afcc
-inazuma-eleven-s1-box 90448b5dbe
+inazuma-eleven-s1-box dcbe780a24
 infinite-dendrogram-vol2 19569c8523
 inuyasha-crunchyroll-de-2026-02-26 c048cad074
 inuyasha-der-film-das-traumschloss-im-inneren-der-spiegel-crunchyroll-2026-02-26 72d2f60dee
@@ -801,7 +800,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx 2a90ff3ad6
+one-piece-whole-cake-island-prosieben-maxx 19376ebe40
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 oshi-no-ko-s3-vol1 d34ec20ab5
@@ -859,13 +858,13 @@ ron-kamonohashi-s2-vol2 5a4ab81dbb
 sacrificial-princess-and-the-king-of-beasts-crunchyroll-de-2023-04-20 131db91855
 saga-of-tanya-the-evil-s2 947efb40a2
 sailor-moon-r-2026-11-06 4e55ca87a7
-sailor-moon-s-2026-11-06 8f7662f863
+sailor-moon-s-2026-11-06 8c7b671d3a
 sailor-moon-s1-steelbook 96daf29f1b
 sailor-moon-sailor-stars-2027-01-15 cccfe9e9eb
 sailor-moon-super-s-2026-12-04 039384ba35
 sakamoto-days-teil-2-vol-3-2026-11-13 ec20138d46
 sakamoto-days-teil-2-vol-4-2026-12-18 2d19b1cc1e
-sakamoto-days-vol1 d8c16f2b64
+sakamoto-days-vol1 2bcef03b3a
 sakamoto-days-vol2 023c91a44b
 sakugan-crunchyroll-de-2021-10-08 577423c971
 schwarzesmarken-crunchyroll-de-2016-01-10 3f4f488a79
@@ -956,7 +955,7 @@ thunder-3 14e0580455
 to-be-hero-x-crunchyroll-de-2025-04-05 4e7b149f58
 to-love-ru-darkness-2nd-specials-komplettset-2024-03-08 5ca409bc24
 tokyo-revengers-crunchyroll-de-2021-04-10 d8eb0bce38
-tokyo-revengers-s3-disneyplus ff89b1ca05
+tokyo-revengers-s3-disneyplus a0efa5ae3f
 tomb-raider-king 198f14cc74
 tomo-chan-is-a-girl-crunchyroll-de-2023-01-26 afebcfb1d7
 tougen-anki-crunchyroll-de-2025-11-14 a867a2a0f4

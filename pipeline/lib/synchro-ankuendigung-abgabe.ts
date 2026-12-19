@@ -37,7 +37,7 @@ const TAG = new RegExp(`\\b\\d{1,2}\\.\\s*(?:\\d{1,2}\\.|(?:${MONATE})\\b)`, 'i'
  * „Hinweis: Termin der deutschen Synchronfassung noch offen“). Solche Stellen zählen weder als Tag noch als Zeitraum der Synchro.
  */
 const OMU_TAG = new RegExp(
-  `(?:\\d{1,2}\\.\\s*\\d{1,2}\\.(?:\\s*\\d{2,4})?|(?:\\d{1,2}\\.\\s*)?(?:${MONATE})(?:\\s+\\d{4})?)\\s*\\((?:OmU|OmdU|Simulcast)\\)`,
+  `(?:\\d{1,2}\\.\\s*\\d{1,2}\\.(?:\\s*\\d{2,4})?|(?:\\d{1,2}\\.\\s*)?(?:${MONATE})(?:\\s+\\d{4})?)\\s*\\(OmU\\)`,
   'gi',
 )
 const ohneOmuTag = (zitat: string): string => zitat.replace(OMU_TAG, ' ')

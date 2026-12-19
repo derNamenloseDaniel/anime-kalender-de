@@ -238,6 +238,18 @@ pruefe('Bezugsweg: entfernter Anbieter-Weg erbt nicht', erbeBezug([cr({ dub: tru
 pruefe('Bezugsweg: JustWatch-Nein an der Seite schlägt das Erbe', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)'), () => true).w.dubAbgeleitet === undefined)
 pruefe('Bezugsweg: Kanal ohne Anbieter-Weg im Bestand (Aniverse) erbt nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Aniverse)')).w.dubAbgeleitet === undefined)
 pruefe('Bezugsweg: anderer Kanal erbt nicht vom falschen Anbieter (ADN-Bezugsweg, nur Crunchyroll Ja)', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (ADN)')).w.dubAbgeleitet === undefined)
+/* `jwNein` bekommt Titel und einen Weg mit Plattform, Adresse und Kanal des Bezugswegs; nur genau dieser Weg schlägt das Erbe. */
+const gesehen: Array<{ id: number; platform?: string; url?: string; kanal?: string }> = []
+const genau = (t: Title, s: StreamLink): boolean => {
+  gesehen.push({ id: t.id, platform: s.platform, url: s.url, kanal: s.kanal })
+  return t.id === 1 && s.platform === 'primevideo' && s.url === 'https://www.amazon.de/gp/video/detail/B0TEST' && s.kanal === 'Crunchyroll'
+}
+pruefe('Bezugsweg: JustWatch-Nein bekommt Titel, Plattform, Adresse und Kanal des Bezugswegs', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)'), genau).w.dubAbgeleitet === undefined, gesehen)
+pruefe('Bezugsweg: JustWatch-Nein an einer anderen Seite schlägt das Erbe nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)', { url: 'https://www.amazon.de/gp/video/detail/B0ANDERS' }), genau).w.dubAbgeleitet === 'kanal-erbt')
+pruefe('Bezugsweg: JustWatch-Nein wird nur befragt, wo ein eigenes Ja des Anbieters da ist', (() => { gesehen.length = 0; erbeBezug([cr()], bezug('Amazon Prime (Crunchyroll)'), genau); return gesehen.length === 0 })(), gesehen)
+pruefe('Bezugsweg: ein Ja bei einem fremden Anbieter (Netflix) zählt nicht', erbeBezug([{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true } as StreamLink], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: Ja bei Netflix, Nein bei Crunchyroll: kein Erbe', erbeBezug([{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true } as StreamLink, cr({ dub: false })], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: Anbieter nur mit „ohne Ton“-Bereich: Kennzeichen, aber keine Bereiche kopiert', (() => { const x = erbeBezug([cr({ dub: true, dubRanges: [{ from: 1, to: 2, dub: false }] })], bezug('Amazon Prime (Crunchyroll)')); return x.w.dubAbgeleitet === 'kanal-erbt' && x.w.dubRanges === undefined })())
 pruefe('Bezugsweg: Kaufweg „Amazon Video“ erbt nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Video')).w.dubAbgeleitet === undefined)
 pruefe('Bezugsweg: kind buy erbt nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)', { kind: 'buy' })).w.dubAbgeleitet === undefined)
 pruefe('Bezugsweg: eigene Bereiche am Bezugsweg bleiben unberührt', JSON.stringify(erbeBezug([cr({ dub: true, dubRanges: bereiche })], bezug('Amazon Prime (Crunchyroll)', { dubRanges: [{ from: 3, to: 4, dub: true }] })).w.dubRanges) === JSON.stringify([{ from: 3, to: 4, dub: true }]))

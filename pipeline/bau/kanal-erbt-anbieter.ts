@@ -1,5 +1,5 @@
 import type { StreamLink, Title } from '../../shared/types.ts'
-import { anbieterBelegtKanal, anbieterDesKanals, anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
+import { anbieterDesKanals, anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
 import { kanalImNamen } from './13-1-weg-adresse-bezugsweg.ts'
 import { todayIso } from '../../shared/time.ts'
 import { readJson } from '../lib/util.ts'
@@ -64,12 +64,13 @@ function kanalBezugswegeErben(t: Title, jwNein: (t: Title, s: StreamLink) => boo
     if (w.kind !== 'stream' || w.dubAbgeleitet || w.dubRanges?.length) continue
     const kanal = kanalImNamen(w.name)
     const plattform = anbieterDesKanals(kanal)
-    if (!kanal || !plattform || !anbieterBelegtKanal({ platform: 'primevideo', kanal }, t.streams ?? [])) continue
-    if (jwNein(t, { platform: 'primevideo', url: w.url, kanal } as StreamLink)) continue
+    if (!plattform) continue
+    /* Eigenes Ja des Anbieters wie `anbieterBelegtKanal`: weder abgeleitet noch nur JustWatch-Hinweis noch entfernt. */
     const eigene = (t.streams ?? []).filter((q) => q.platform === plattform && q.dub === true && !q.dubAbgeleitet && !q.dubHintOnly && !q.entferntAm)
-    const bereiche = (eigene.find((q) => q.dubRanges?.some((r) => r.dub)) ?? eigene[0])?.dubRanges
+    if (!eigene.length || jwNein(t, { platform: 'primevideo', url: w.url, kanal } as StreamLink)) continue
+    const bereiche = eigene.find((q) => q.dubRanges?.some((r) => r.dub))?.dubRanges
     w.dubAbgeleitet = 'kanal-erbt'
-    if (bereiche?.some((r) => r.dub)) w.dubRanges = bereiche.map((r) => ({ ...r }))
+    if (bereiche) w.dubRanges = bereiche.map((r) => ({ ...r }))
     geerbt++
   }
   return geerbt

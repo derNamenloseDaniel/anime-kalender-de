@@ -2064,7 +2064,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt sortiert.flatMap (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt sortiert.flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2082,7 +2082,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt x.streamWege.map (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt x.streamWege.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2100,7 +2100,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Argumente getauscht wegOhneVorschauStatus",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Argumente getauscht wegOhneVorschauStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2118,7 +2118,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt wegOhneVorschauStatus (1. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt wegOhneVorschauStatus (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2136,7 +2136,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Parameter am Aufrufort entfernt wegOhneVorschauStatus (2. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt wegOhneVorschauStatus (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2154,7 +2154,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Argument → Nachbar wegOhneVorschauStatus (1. durch 2.)",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Argument → Nachbar wegOhneVorschauStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2172,7 +2172,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:74 Argument → Nachbar wegOhneVorschauStatus (2. durch 1.)",
+    "name": "web/src/components/detail/legende-zeilen.ts:80 Argument → Nachbar wegOhneVorschauStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2191,7 +2191,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt g.eintraege.find (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:86 Parameter am Aufrufort entfernt g.eintraege.find (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2209,7 +2209,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:86 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2227,7 +2227,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 Anweisung → if (false)",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2245,7 +2245,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2263,7 +2263,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 Argumente getauscht streamWegStatus",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Argumente getauscht streamWegStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2281,7 +2281,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt streamWegStatus (1. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Parameter am Aufrufort entfernt streamWegStatus (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2299,7 +2299,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt streamWegStatus (2. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Parameter am Aufrufort entfernt streamWegStatus (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
@@ -2317,7 +2317,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:81 Objekt-Eigenschaft entfernt eintraege",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Objekt-Eigenschaft entfernt eintraege",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",

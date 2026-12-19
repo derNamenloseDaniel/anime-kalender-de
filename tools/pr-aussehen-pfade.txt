@@ -31,6 +31,7 @@ tools/ansicht-tv-reihe.mjs
 tools/bau-vergleich-log.mjs
 tools/bereich-auge-messen.mjs
 tools/bereich-auge-urteil.mjs
+tools/bestand-gleichstand.mjs
 tools/bilder-ordner.mjs
 tools/browser-weiche.mjs
 tools/buehne-absturz.mjs

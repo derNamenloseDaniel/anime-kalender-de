@@ -153,8 +153,8 @@ export function offsetZuStelle(text, offset) {
 
 /** Kommandozeile → Einstellungen (Fehlertext statt Absturz bei unbekanntem Schalter). */
 export function argsLesen(argv) {
-  const e = { dist: null, route: 'kalender', titel: null, laeufe: 5, drossel: 4, dauer: 9000, profilLaeufe: 1, zaehle: [], liste: '.ak-oeffnen', top: 15, json: false, grenze: null }
-  const wert = { '--route': 'route', '--titel': 'titel', '--laeufe': 'laeufe', '--drossel': 'drossel', '--dauer': 'dauer', '--profil-laeufe': 'profilLaeufe', '--liste': 'liste', '--top': 'top', '--zaehle': 'zaehle', '--grenze': 'grenze' }
+  const e = { dist: null, route: 'kalender', titel: null, laeufe: 5, drossel: 4, dauer: 9000, profilLaeufe: 1, zaehle: [], liste: '.ak-oeffnen', top: 15, json: false, grenze: null, speicher: null }
+  const wert = { '--route': 'route', '--titel': 'titel', '--laeufe': 'laeufe', '--drossel': 'drossel', '--dauer': 'dauer', '--profil-laeufe': 'profilLaeufe', '--liste': 'liste', '--top': 'top', '--zaehle': 'zaehle', '--grenze': 'grenze', '--speicher': 'speicher' }
   const zahlen = new Set(['laeufe', 'drossel', 'dauer', 'profilLaeufe', 'top', 'grenze'])
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
@@ -196,6 +196,7 @@ export function bericht(erg) {
   const zeile = (name, k) => `  ${name.padEnd(22)} ${ms(k.median).padStart(8)}   (Spanne ${Math.round(k.spanne[0])}–${Math.round(k.spanne[1])})`
   const kopf = [
     `Hauptthread-Messung · ${erg.route} · ${z.laeufe} Läufe · CPU ${erg.drossel}× gedrosselt`,
+    erg.speicher ? `Speicher: ${erg.speicher.datei} (${erg.speicher.schluessel.length} Schlüssel: ${erg.speicher.schluessel.join(', ')})` : 'Speicher: leer (frischer Besucher)',
     zeile('FCP', z.fcp),
     zeile('TBT nach FCP', z.tbt),
     zeile('  Phase Start', z.start),

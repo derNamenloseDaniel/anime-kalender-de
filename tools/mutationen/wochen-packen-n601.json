@@ -100,5 +100,21 @@
   "tests": [
    "npx tsx pipeline/check-wochen-packen.ts"
   ]
+ },
+ {
+  "name": "shared/wochen-packen.ts:32 > → >= (2. Fundstelle)",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "j > i",
+    "ersetze": "j >= i",
+    "zeile": 32,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ],
+  "gleichwertig": "ein Schritt s ist nur gesetzt, wenn die Schleife mindestens einmal lief, also j > i (PR 7326)"
  }
 ]

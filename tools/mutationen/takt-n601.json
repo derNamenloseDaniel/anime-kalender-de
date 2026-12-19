@@ -45,5 +45,51 @@
   "tests": [
    "npx tsx pipeline/check-takt.ts"
   ]
+ },
+ {
+  "name": "shared/takt.ts:56 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/takt.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-takt.ts"
+  ],
+  "gleichwertig": "alle Zähler um eins höher, die Rangfolge der Wochentage bleibt gleich (PR 7326)"
+ },
+ {
+  "name": "shared/takt.ts:58 Zahl 0 → 1 (1. Fundstelle)",
+  "aenderungen": [
+   {
+    "datei": "shared/takt.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 58,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-takt.ts"
+  ],
+  "gleichwertig": "ohne zweiten Wochentag gibt es mindestens zwei Folgen-Tage, der Zähler ist also 2 oder mehr (PR 7326)"
+ },
+ {
+  "name": "shared/takt.ts:69 Parameter am Aufrufort entfernt sort (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/takt.ts",
+    "suche": "[...jeTag.entries()]\n    .sort((a, b) => a[0].localeCompare(b[0]))",
+    "ersetze": "[...jeTag.entries()]\n    .sort()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-takt.ts"
+  ],
+  "gleichwertig": "ISO-Tage ordnen sich als Text gleich wie mit localeCompare (PR 7326)"
  }
 ]

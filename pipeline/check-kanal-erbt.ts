@@ -218,7 +218,7 @@ pruefe(
 
 /* Der Kanal-Bezugsweg („Amazon Prime (Crunchyroll)“, `watchLinks`, kein Stream) erbt wie der Verweis (19.12.2026, „Sprache offen“: 244 Wege). */
 const bezug = (name: string, extra: Partial<WatchLink> = {}): WatchLink => ({ name, url: 'https://www.amazon.de/gp/video/detail/B0TEST', kind: 'stream', zugang: 'abo', ...extra })
-function erbeBezug(streams: StreamLink[], w: WatchLink, jwNein?: () => boolean): { w: WatchLink; n: number } {
+function erbeBezug(streams: StreamLink[], w: WatchLink, jwNein?: (t: Title, s: StreamLink) => boolean): { w: WatchLink; n: number } {
   const n = kanalErbtVomAnbieter([{ id: 1, streams, watchLinks: [w] } as unknown as Title], jwNein)
   return { w, n }
 }

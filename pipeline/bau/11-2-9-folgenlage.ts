@@ -25,13 +25,13 @@ export function reihenVon(titles: ReadonlyMap<number, Title>): Reihen {
  * `folgestaffel` heißt, dass der Folgenbereich den Titel hinter die ersten Folgen der Serie stellt: Kauf und Leihe, bei JustWatch nie unter einer Staffel,
  * gelten für die ganze Serie und sagen über diese Staffel nichts (Black Clover Staffel 2 bekam so den Amazon-Kauf der Serie).
  */
-export function waehleStaffelnImBau(e: MitStaffeln, titel: Title | undefined, reihen: Reihen): { alle: Staffel[]; moegliche: Staffel[]; bestimmt: boolean; folgestaffel: boolean } {
+export function waehleStaffelnImBau(e: MitStaffeln, titel: Title | undefined, reihen: Reihen): { alle: Staffel[]; moegliche: Staffel[]; bestimmt: boolean; folgestaffel: boolean; lage: boolean } {
   const w = waehleStaffeln(e, titel?.episodes, titel && reihen.nummer(titel))
-  if (w.bestimmt || w.alle.length === 1 || !titel) return { ...w, folgestaffel: false }
+  if (w.bestimmt || w.alle.length === 1 || !titel) return { ...w, folgestaffel: false, lage: false }
   const vor = folgenVorDemTitel(titel, reihen)
   const lage = vor === undefined ? undefined : staffelnImFolgenbereich(e, vor, titel.episodes)
-  if (!lage?.some((s) => s.angebote?.length)) return { ...w, folgestaffel: false }
-  return { alle: w.alle, moegliche: lage, bestimmt: true, folgestaffel: (vor ?? 0) > FOLGEN_ABWEICHUNG }
+  if (!lage?.some((s) => s.angebote?.length)) return { ...w, folgestaffel: false, lage: false }
+  return { alle: w.alle, moegliche: lage, bestimmt: true, folgestaffel: (vor ?? 0) > FOLGEN_ABWEICHUNG, lage: true }
 }
 
 /**

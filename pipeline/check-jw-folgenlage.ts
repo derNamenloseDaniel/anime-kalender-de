@@ -6,7 +6,7 @@
  *
  * Aufruf: `npx tsx pipeline/check-jw-folgenlage.ts`
  */
-import { mitStaffelTreffer, kaufVerworfenZeile } from './bau/11-2-5-wege-nach-begrenzung.ts'
+import { mitStaffelTreffer, kaufVerworfenZeile, staffelOffenZeile, type StaffelVerworfen } from './bau/11-2-5-wege-nach-begrenzung.ts'
 import { folgenVorDemTitel, reihenVon } from './bau/11-2-9-folgenlage.ts'
 import { staffelnImFolgenbereich } from './lib/jw-folgenlage.ts'
 import type { Title } from '../shared/types.ts'
@@ -40,6 +40,7 @@ pruefe('Abstand 3 zur Grenze (168 gegen 171): keine Auswahl', staffelnImFolgenbe
 pruefe('Ende 6 Folgen neben der Grenze 171 und 10 neben 155 (Staffel 1 mit 165 Folgen): keine Auswahl', staffelnImFolgenbereich(bc, 0, 165) === undefined)
 pruefe('Abstand 2 zur Grenze zählt noch', nrn(staffelnImFolgenbereich(bc, 169, undefined)) === '5')
 pruefe('eine Staffel ohne Folgenzahl: keine Auswahl', staffelnImFolgenbereich({ staffeln: [{ nr: 1, folgen: 12 }, { nr: 2 }] }, 12, undefined) === undefined)
+pruefe('Staffel 2 ohne Folgenzahl (12/-/12/10), 24 Folgen davor: keine Auswahl statt der vierten', staffelnImFolgenbereich({ staffeln: [{ nr: 1, folgen: 12 }, { nr: 2 }, { nr: 3, folgen: 12 }, { nr: 4, folgen: 10 }] }, 24, undefined) === undefined)
 pruefe('nur eine Staffel: keine Auswahl', staffelnImFolgenbereich({ staffeln: nrOhne(12) }, 0, 12) === undefined)
 pruefe('Anfang hinter der letzten Grenze: keine Auswahl', staffelnImFolgenbereich(bc, 181, undefined) === undefined)
 pruefe('zwei Grenzen gleich nah (Staffel mit 2 Folgen): keine Auswahl', staffelnImFolgenbereich({ staffeln: nrOhne(10, 2, 10) }, 11, undefined) === undefined)
@@ -52,6 +53,11 @@ const titles = new Map([titel(97940, 170, 2017, 'Black Clover'), titel(195604, u
 const reihen = reihenVon(titles)
 pruefe('Staffel 2: 170 Folgen davor', folgenVorDemTitel(titles.get(195604)!, reihen) === 170, folgenVorDemTitel(titles.get(195604)!, reihen))
 pruefe('Staffel 1: 0 Folgen davor', folgenVorDemTitel(titles.get(97940)!, reihen) === 0)
+/* Zwei Titel mit derselben Nummer kommen im Bestand vor (Reihe 210: 185731 und 149939 beide Staffel 2): Dann ist die Summe davor nicht eindeutig. */
+const t12 = titel(11, 12, 2017, 'Fixture Doppelt'), t12b = titel(12, 12, 2018, 'Fixture Doppelt'), t3 = titel(13, undefined, 2020, 'Fixture Doppelt 3')
+const doppeltNummer = (nr: Record<number, number>) => ({ nummer: (t: Title) => nr[t.id], reihe: () => [t12, t12b, t3] })
+pruefe('Staffel 2 mit zwei Titeln der Nummer 1: Anfang nicht gewusst', folgenVorDemTitel(t3, doppeltNummer({ 11: 1, 12: 1, 13: 2 })) === undefined)
+pruefe('Staffel 2 mit einem Titel der Nummer 1: dessen Folgen', folgenVorDemTitel(t3, doppeltNummer({ 11: 1, 13: 2 })) === 12, folgenVorDemTitel(t3, doppeltNummer({ 11: 1, 13: 2 })))
 const verworfen = { angebote: 0, titel: new Set<string>(), kauf: 0 }
 const aus = mitStaffelTreffer({ 195604: jwBc(), 97940: jwBc() }, titles, verworfen)
 const namen = (id: number) => (aus[String(id)].angebote ?? []).map((a) => a.anbieter).join(',')
@@ -72,6 +78,16 @@ pruefe('Titel allein in seiner Reihe (keine Folgestaffel): nichts verengt', (mit
 const vorrang = new Map([titel(1, 20, 2017, 'Fixture Vorrang'), titel(2, 10, 2026, 'Fixture Vorrang 2')].map((t) => [t.id, t] as const))
 const dreimalZehn = { 2: { angebote: [cr, kanal], staffeln: staffeln([10, []], [10, [cr]], [10, [kanal]]) } } as never
 pruefe('Nummer und Folgenzahl vor Folgenbereich: Staffel 2 mit 10 Folgen ist JW 2, nicht JW 3', (mitStaffelTreffer(dreimalZehn, vorrang)['2'].angebote ?? []).map((a) => a.anbieter).join() === 'Crunchyroll', mitStaffelTreffer(dreimalZehn, vorrang)['2'].angebote)
+
+/* Spätere Runden (nurFolgenbereich): Eine Staffel, die nur über Nummer und nahe Folgenzahl bestimmt ist (Chaika 2: 10 Folgen, JW 11), verengt dort nichts; eine Serienseite trägt oft alle Staffeln. */
+const chaika = new Map([titel(701, 12, 2014, 'Fixture Chaika'), titel(702, 10, 2015, 'Fixture Chaika 2')].map((t) => [t.id, t] as const))
+const jwChaika = { 702: { angebote: [cr, kanal], staffeln: staffeln([12, [cr]], [11, [kanal]]) } } as never
+pruefe('Runde 1 verengt die nahe Staffel (nur der Kanal)', (mitStaffelTreffer(jwChaika, chaika)['702'].angebote ?? []).map((a) => a.anbieter).join() === 'Crunchyroll Amazon Channel')
+pruefe('spätere Runden lassen den Eintrag unverändert (beide Angebote)', (mitStaffelTreffer(jwChaika, chaika, undefined, true)['702'].angebote ?? []).length === 2)
+pruefe('spätere Runden verengen, wo der Folgenbereich bestimmt (Black Clover Staffel 2)', (mitStaffelTreffer({ 195604: jwBc() }, titles, undefined, true)['195604'].angebote ?? []).map((a) => a.anbieter).join() === 'Crunchyroll,Crunchyroll Amazon Channel')
+const vOffen: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+mitStaffelTreffer({ 195604: leereLage() }, titles, vOffen)
+pruefe('Folgestaffel ohne eindeutige Staffel steht in der Offen-Zählung und im Baulog', vOffen.offen?.has('195604') === true && staffelOffenZeile('erste Runde', vOffen) === 'JustWatch-Staffel einer Folgestaffel nicht eindeutig (erste Runde): 1 Titel behalten alle Staffeln', vOffen)
 
 /* Nur der Kauf einer Folgestaffel fällt: der Titel steht trotzdem in der Zählung. */
 const nurKauf = { 195604: { angebote: [cr, kauf], staffeln: staffeln([51, [netflix]], [51, [netflix]], [53, [netflix]], [16, [netflix]], [10, [cr]]) } } as never

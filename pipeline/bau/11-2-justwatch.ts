@@ -6,7 +6,7 @@ import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeTelekomAnnahme, type JwAngebot } from '../lib/telekom-annahme.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
-import { kaufVerworfenZeile, mitStaffelTreffer, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
+import { kaufVerworfenZeile, mitStaffelTreffer, staffelOffenZeile, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-wege.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
@@ -20,7 +20,7 @@ type Runde = {
 }
 
 /* Ein Nein-Handbeleg gilt für alle Runden, die Wege anlegen (Titel ohne Weg, Abo-Weg mit deutschem Ton, Prime-Kauf). */
-function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<string, JwEintrag>) {
+function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<string, JwEintrag>, spaeter: Record<string, JwEintrag>) {
   const handChecks = loadDubChecks()
   const handNein = neinHandbelege(handChecks)
   const jw = mitFolgestaffelEintraegen(basis, titles)
@@ -37,7 +37,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
 
   ergaenzeAboWege({
     titles,
-    jw: basis as Record<string, JwAbo>,
+    jw: spaeter as Record<string, JwAbo>,
     handNein,
     handJa: handJaOhneAdresse(handChecks),
     tmdbMehrdeutig,
@@ -46,7 +46,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
 
   ergaenzeKaufWege({
     titles,
-    jw: basis as Record<string, JwKauf>,
+    jw: spaeter as Record<string, JwKauf>,
     handNein,
     primeNein: primeNeinTitel(),
     tmdbMehrdeutig,
@@ -68,9 +68,12 @@ export function ergaenzeWegeAusJustwatch({ titles, tmdbMehrdeutig, istTot }: Run
   const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
   log(staffelVerworfenZeile('erste Runde', verworfen))
   log(kaufVerworfenZeile('erste Runde', verworfen))
-  legeWegeAn({ titles, tmdbMehrdeutig, istTot }, basis)
-  verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }, basis as JwAngebote)
-  richteDatenbankWege(titles, basis as JwAlle)
+  log(staffelOffenZeile('erste Runde', verworfen))
+  const roh = readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {})
+  const spaeter = mitStaffelTreffer(roh, titles, undefined, true)
+  legeWegeAn({ titles, tmdbMehrdeutig, istTot }, basis, spaeter)
+  verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }, spaeter as JwAngebote)
+  richteDatenbankWege(titles, spaeter as JwAlle)
 }
 
 function verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }: Runde, jw: JwAngebote) {

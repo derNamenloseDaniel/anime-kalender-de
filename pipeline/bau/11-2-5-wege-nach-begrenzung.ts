@@ -35,6 +35,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
   log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
   log(kaufVerworfenZeile('nach der Begrenzung', verworfen))
+  log(staffelOffenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
   ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot })
@@ -49,7 +50,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
  * Disc-Händler, stehen bei JustWatch nie unter einer Staffel (Stand 11.11.2026: `staffeln[].angebote` kennt nur FLATRATE, ADS und FREE, 0 von 6.530
  * Einträgen BUY oder RENT): Ihr Fehlen dort ist keine Auskunft.
  */
-export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen): Record<string, JwEintrag> {
+export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen, nurFolgenbereich = false): Record<string, JwEintrag> {
   const out: Record<string, JwEintrag> = {}
   const reihen = reihenVon(titles)
   for (const [id, e] of Object.entries(jw)) {
@@ -57,7 +58,14 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
       out[id] = e
       continue
     }
-    const { alle, moegliche, bestimmt, folgestaffel } = waehleStaffelnImBau(e, titles.get(Number(id)), reihen)
+    const titel = titles.get(Number(id))
+    const { alle, moegliche, bestimmt, folgestaffel, lage } = waehleStaffelnImBau(e, titel, reihen)
+    /* Die späteren Runden (Abo, Kauf, Verlinkung) ändern nur, wo der Folgenbereich die Staffel bestimmt: Eine Serienseite trägt oft alle Staffeln, ein Weg, den die erste Runde nach Nummer verwirft, bleibt dort, was er war. */
+    if (nurFolgenbereich && !lage) {
+      out[id] = e
+      continue
+    }
+    if (verworfen && !bestimmt && alle.length > 1 && titel && (reihen.nummer(titel) ?? 0) > 1) (verworfen.offen ??= new Set()).add(id)
     /* Kauf und Leihe bleiben, außer bei einer Folgestaffel: dort gelten sie der ganzen Serie, nicht dieser Staffel. */
     const istKauf = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
     const fuehrt = (ss: Staffel[], a: JwAngebot) => (istKauf(a) ? !folgestaffel : ss.some((s) => staffelFuehrt(s, a)))
@@ -75,7 +83,12 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
 }
 
 /** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote, Kauf und Leihe einer Folgestaffel, Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
-export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number }
+export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number; offen?: Set<string> }
+
+/** Die Baulog-Zeile zu den Folgestaffeln, deren JustWatch-Staffel offen blieb (sie behalten alle Staffeln). */
+export function staffelOffenZeile(phase: string, v: StaffelVerworfen): string {
+  return `JustWatch-Staffel einer Folgestaffel nicht eindeutig (${phase}): ${v.offen?.size ?? 0} Titel behalten alle Staffeln`
+}
 
 /** Die Baulog-Zeile dazu. */
 export function staffelVerworfenZeile(phase: string, v: StaffelVerworfen): string {

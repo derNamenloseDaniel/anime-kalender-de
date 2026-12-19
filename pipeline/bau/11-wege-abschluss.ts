@@ -105,7 +105,6 @@ export function schliesseWegeAb({
   kennzeichneFreenetLautSchwester(titles)
   entferneBezugswegeTrotzNein(titles, alleChecks)
   entferneWegeAndererTitel(titles) /* nach allen Verweisen und Wegen: Geschwister-Verweise sind hier endgültig */
-
   fuehrePrimeGleicheGtiZusammen(titles.values(), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
   baueEanHaendlerWege(titles)
   vermerkeGeteilteAdressen(titles.values())

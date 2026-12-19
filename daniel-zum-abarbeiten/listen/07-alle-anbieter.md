@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-19 · **24 offene Verweise** in **17 Zeilen**.
+Stand 2026-12-19 · **23 offene Verweise** in **16 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -34,8 +34,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | Offen je Anbieter | Verweise |
 |---|---|
 | [Disney+](07-disneyplus.md) | 12 |
-| [Prime Video](07-primevideo.md) | 5 |
 | [Netflix](07-netflix.md) | 4 |
+| [Prime Video](07-primevideo.md) | 4 |
 | [Joyn](07-joyn.md) | 1 |
 | [Aniverse](07-aniverse.md) | 1 |
 | [Pluto TV](07-plutotv.md) | 1 |
@@ -54,13 +54,12 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 8 | 2025-12-27 | Spy × Family | [Staffel 3](https://www.disneyplus.com/browse/entity-1ad522c4-bd79-464f-b483-c2fa01aaca2e) |
 | 9 | 2024-03-27 | Classroom of the Elite | [Staffel 2](https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3) · [Staffel 3](https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3) |
 | 10 | 2023-12-22 | The Rising of the Shield Hero | [Staffel 3](https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc) |
-| 11 | 2020-12-24 | Strike Witches | [Road to Berlin](https://www.amazon.de/gp/video/detail/B0DVB75FLS) |
-| 12 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
-| 13 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
-| 14 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 15 | 2014-12-11 | Chaika, die Sargprinzessin | [Avenging Battle](https://www.amazon.de/gp/video/detail/B07MXMCF4V) |
-| 16 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 17 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
+| 11 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
+| 12 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
+| 13 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
+| 14 | 2014-09-28 | The Irregular at Magic High School | [Hauptserie](https://www.amazon.de/gp/video/detail/B0CN3Q9DH8) |
+| 15 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
+| 16 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

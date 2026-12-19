@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-19T12:18:58.631Z",
-  "titleCount": 2943,
-  "belegtCount": 2655,
-  "releaseCount": 1028,
-  "eventCount": 4800,
+  "generatedAt": "2026-12-19T17:42:59.364Z",
+  "titleCount": 2942,
+  "belegtCount": 2657,
+  "releaseCount": 1026,
+  "eventCount": 4809,
   "genres": [
     "Action",
     "Adventure",
@@ -318,5 +318,17 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
+  ],
+  "quarantaene": [
+    {
+      "titleId": 177132,
+      "pruefung": "disc-ohne-produktseite",
+      "grund": "Disc auto-a2y-177132-disc-2026-12-18: kein Kaufweg statt Produktseite",
+      "releases": [
+        "auto-177132-disc",
+        "a-new-dawn-kino",
+        "auto-a2y-177132-disc-2026-12-18"
+      ]
+    }
   ]
 }

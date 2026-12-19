@@ -25,7 +25,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
-import { wirksamOderNull } from './ratsche-main.mjs'
+import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const ORDNER = /^(pipeline|tools|shared|worker|web)\//
@@ -185,7 +185,7 @@ export function main() {
   }
   // Bei Basis zug gilt das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
   const wirksam = wirksamOderNull(eigen, grenzDatei, { cwd: WURZEL })
-  if (!wirksam) return 1
+  if (!wirksam) return ratscheExit()
   const erlaubt = wirksam.erlaubt
   if (funde.length > erlaubt) return zuViel(funde, erlaubt)
   if (process.argv.includes('--festschreiben')) {

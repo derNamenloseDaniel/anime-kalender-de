@@ -64,7 +64,7 @@ pruefe('Datei: jeder Eintrag in data/erstausgabe-von-hand.yaml trägt Tag oder Z
   const handTag = ladeErstausgabeVonHand().filter((e) => e.von).slice(0, 2)
   const titel2 = new Map<number, Title>([...handZeit, ...handTag].map((e) => [e.anilistId!, { id: e.anilistId!, episodes: 12, format: 'TV' } as Title]))
   ergaenzeErstausgabeAusWikiUndHand({ titles: titel2 })
-  pruefe('Bau: Golden Kamuy 3 trägt den Zeitraum „Februar 2024“ ohne Tag', handZeit.some((e) => e.anilistId === 110355) && titel2.get(110355)?.deErstausgabe?.zeitraum === 'Februar 2024' && titel2.get(110355)?.deErstausgabe?.von === undefined, titel2.get(110355)?.deErstausgabe)
+  pruefe('Bau: Golden Kamuy 3 trägt den Zeitraum „Februar 2024“ ohne Tag', handZeit.some((e) => e.anilistId === 110355) && titel2.get(110355)?.deErstausgabe?.zeitraum === 'Februar 2024' && titel2.get(110355)?.deErstausgabe?.von === undefined, JSON.stringify(titel2.get(110355)?.deErstausgabe))
   pruefe('Bau: jeder Zeitraum-Eintrag der Datei kommt als Zeitraum an', handZeit.every((e) => titel2.get(e.anilistId!)?.deErstausgabe?.zeitraum === e.zeitraum))
   pruefe('Bau: jeder Tages-Eintrag kommt als „von“ an, ohne Zeitraum', handTag.length === 2 && handTag.every((e) => titel2.get(e.anilistId!)?.deErstausgabe?.von === e.von && titel2.get(e.anilistId!)?.deErstausgabe?.zeitraum === undefined))
 }

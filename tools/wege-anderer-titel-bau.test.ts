@@ -56,6 +56,11 @@ ohneBereiche.get(1)!.streams = [{ platform: 'netflix', url: NETFLIX, dub: true, 
 entferneWegeAndererTitel(ohneBereiche)
 pruefe('Geschwister-Verweis ohne Folgenbereiche: Netflix bleibt (keine Quelle sagt, was die Seite trägt)', ohneBereiche.get(2)!.watchLinks!.some((w) => w.name === 'Netflix'))
 
+const prime = bau()
+prime.get(2)!.watchLinks!.push({ name: 'Amazon Prime (Aniverse)', url: PLUTO.replace('pluto.tv', 'prime.example'), kind: 'stream' } as never)
+entferneWegeAndererTitel(prime)
+pruefe('Prime-Kanal-Weg bleibt unberührt (eigener Auftrag), auch wenn der Pfad Staffel 1 nennt', prime.get(2)!.watchLinks!.some((w) => w.name === 'Amazon Prime (Aniverse)'))
+
 const hand = bau()
 const handZaehler = entferneWegeAndererTitel(hand, new Set(['pluto.tv/on-demand/series/black-clover/season/1/episode/x-2017-1-1']))
 pruefe('von Hand eingetragener Weg (watch-links.yaml) bleibt, Netflix fällt', JSON.stringify(hand.get(2)!.watchLinks!.map((w) => w.name)) === '["Pluto TV","Amazon Video"]' && handZaehler.adresse === 1, hand.get(2)!.watchLinks)

@@ -4,6 +4,9 @@ import { belegteVerweisKerne, seitenKerne, staffelAusName, wegVonAnderemTitel, t
 import { loadWatchLinks } from '../lib/curated.ts'
 import { log } from '../lib/util.ts'
 
+/** „Amazon Prime (Aniverse)“: Prime-Kanal-Wege hat ein eigener Auftrag, dieser Schritt fasst sie nicht an. */
+const PRIME_KANAL_WEG = /^(?:Amazon Prime|Prime Video) \(.+\)$/i
+
 /**
  * **Ein Weg, der zu einem anderen Titel der Reihe gehört, steht an diesem nicht als „Sprache offen“** (Daniel, 19.12.2026, Black Clover
  * Staffel 2: Netflix, Pluto TV und Amazon Video zeigten Staffel-1-Inhalt). JustWatch führt eine Serie als einen Eintrag; jede Staffel der Reihe
@@ -30,7 +33,7 @@ export function entferneWegeAndererTitel(
     const eigene = seitenKerne((t.streams ?? []).map((s) => s.url))
     const staffel = staffelAusName(t)
     t.watchLinks = t.watchLinks.filter((w) => {
-      if (handAdressen.has(seitenKern(w.url))) return true
+      if (handAdressen.has(seitenKern(w.url)) || PRIME_KANAL_WEG.test(w.name)) return true
       const grund = wegVonAnderemTitel(w.url, eigene, staffel, geschwister)
       if (grund) zaehler[grund]++
       return !grund

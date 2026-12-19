@@ -10,6 +10,7 @@
 import { mitStaffelTreffer, staffelVerworfenZeile } from './bau/11-2-5-wege-nach-begrenzung.ts'
 import { moeglicheStaffeln, staffelFuehrt, staffelNachNummer } from './lib/jw-staffel-des-titels.ts'
 import type { Title } from '../shared/types.ts'
+import { ergaenzeWegeOhneWeg } from './bau/11-2-2-wege-ohne-weg.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -127,6 +128,17 @@ pruefe('Abstand 3 (JW zählt 14 für 11 Folgen, Staffel 2): Staffel unbestimmt, 
 pruefe('Titel ohne Reihe (keine Staffelnummer): beide bleiben', nahNamen(705) === 'Crunchyroll,Crunchyroll Amazon Channel', nahNamen(705))
 pruefe('verworfen: genau das Crunchyroll von 702 wird gezählt', verworfen.angebote === 1 && [...verworfen.titel].join() === '702', { angebote: verworfen.angebote, titel: [...verworfen.titel] })
 pruefe('Baulog-Zeile nennt Zahl und Titel', staffelVerworfenZeile('erste Runde', verworfen) === 'JustWatch-Angebote einer anderen Staffel (erste Runde): 1 bei 1 Titeln nicht übernommen', staffelVerworfenZeile('erste Runde', verworfen))
+
+console.log('\nGanze Kette: Titel ohne jeden Weg (Chaika Staffel 2 ohne Prime-Stream):')
+const leerChaika = (id: number) => ({ ...titel(id, id === 701 ? 12 : 10, 11, id === 701 ? 2014 : 2015), streams: [], watchLinks: [] }) as unknown as Title
+const wegeNamen = (t: Title) => (t.watchLinks ?? []).map((w) => w.url).join(',')
+const kette = (id: number) => {
+  const t = leerChaika(id)
+  ergaenzeWegeOhneWeg({ titles: new Map([[id, t]]), jw: mitStaffelTreffer(jwNah as never, nahTitel) as never, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false })
+  return wegeNamen(t)
+}
+pruefe('Staffel 2 (10 Folgen, JW 11): nur der Kanal der Staffel 2, kein Crunchyroll der Staffel 1', kette(702) === kanal2.url, kette(702))
+pruefe('Staffel 1 (12 Folgen exakt): Crunchyroll der Staffel 1, nicht der Kanal der Staffel 2', kette(701) === cr.url, kette(701))
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(verletzt ? 1 : 0)

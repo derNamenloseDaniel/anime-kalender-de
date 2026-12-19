@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { Title } from '@shared/types.ts'
 import { anzeigeName } from '@shared/titles.ts'
 import { seitenTitel } from '@shared/seiten-titel.ts'
@@ -44,7 +44,10 @@ export function tabTitelFuerId(data: Pick<Dataset, 'titleById' | 'releasesByTitl
  */
 export function useTitelwechsel(titleId: number, title: Title | undefined, mitTermin: boolean): void {
   useTeilenAdresse(title)
+  const gesehen = useRef(titleId)
   useEffect(() => {
+    if (gesehen.current === titleId) return
+    gesehen.current = titleId
     const panel = document.querySelector<HTMLElement>(`[data-panel="${PANEL_KENNUNG}"]`)
     if (panel) panel.scrollTop = 0
   }, [titleId])

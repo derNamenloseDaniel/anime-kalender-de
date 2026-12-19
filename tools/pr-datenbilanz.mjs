@@ -131,12 +131,12 @@ function ladeFracht(ereignis, repo) {
 }
 
 /** Ablagen von Basis und Kopf: die übergebenen Ordner, sonst ein Lauf von `bau-vergleich.mjs` (Exit 0 gleich, 1 verschieden; alles andere bricht ab) und dessen Ablagenamen. */
-function lokaleAblagen(o) {
+export function lokaleAblagen(o, bauVergleich = join(import.meta.dirname, 'bau-vergleich.mjs')) {
   if (o['basis-ordner'] || o['kopf-ordner']) {
     if (!o['basis-ordner'] || !o['kopf-ordner']) throw new Error('--basis-ordner und --kopf-ordner gehören zusammen')
     return { basis: o['basis-ordner'], kopf: o['kopf-ordner'], mitKatalog: Boolean(process.env.BAU_VERGLEICH_KATALOG) }
   }
-  const lauf = spawnSync(process.execPath, [join(import.meta.dirname, 'bau-vergleich.mjs'), o['basis-ref'], o['kopf-ref'] ?? 'HEAD'], { stdio: ['ignore', 2, 2], timeout: 50 * 60 * 1000 })
+  const lauf = spawnSync(process.execPath, [bauVergleich, o['basis-ref'], o['kopf-ref'] ?? 'HEAD'], { stdio: ['ignore', 2, 2], timeout: 50 * 60 * 1000 })
   if (lauf.status !== 0 && lauf.status !== 1) throw new Error(`bau-vergleich Exit ${lauf.status ?? lauf.signal}: kein Bau, keine Bilanz`)
   const basisSha = gitText(['rev-parse', o['basis-ref']]).trim()
   const kopfSha = gitText(['rev-parse', o['kopf-ref'] ?? 'HEAD']).trim()

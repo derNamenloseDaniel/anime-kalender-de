@@ -5,9 +5,9 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-tmdb-folgen-liste.ts`
  */
 import { folgenListen } from './bau/08-news-tv.ts'
-import { releasesAusTvProgramm, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
+import { releasesAusTvProgramm, sendungNeuZuordnen, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
 import { tmdbFolgenListen, wikiMitTmdbAnhang } from './lib/tmdb-folgen-liste.ts'
-import { staffelListenAusAnhang, sendungenHalten } from './lib/staffel-listen.ts'
+import { staffelListenAusAnhang, sendungenHalten, staffelZieleOhneBeleg } from './lib/staffel-listen.ts'
 import type { Title } from '../shared/types.ts'
 import type { TvSendung } from './fetch-tv-programm.ts'
 
@@ -171,6 +171,8 @@ pruefe('Halten: die Eingabe bleibt unverändert', spaet[0]!.bleibt === undefined
 const belegt = new Map(reiheTitel).set(6, { ...reiheTitel.get(6)!, deErstausgabe: { von: '2020-01-01', bis: '2020-03-01', synchro: true } })
 pruefe('Halten: abgeschlossene deutsche Ausstrahlung belegt Folge 1: nicht gehalten', haltenFuer(spaet, belegt)[0]?.bleibt === undefined)
 pruefe('Halten: Staffel 3 (7) beginnt bei Folge 1: nicht gehalten', haltenFuer([stSendung('Gartenfest der Eulen', '20')], reiheTitel)[0]?.bleibt === undefined)
+const zugeordnetSpaet = sendungNeuZuordnen(spaet, reiheTitel, bauSt)
+pruefe('Ziele: staffelZieleOhneBeleg nennt Staffel 2 (6) als Ziel ohne Beleg für Folge 1, nicht Staffel 1', [...staffelZieleOhneBeleg(spaet, zugeordnetSpaet, reiheTitel, releasesAusTvProgramm(zugeordnetSpaet, reiheTitel, [], bauSt), heute, bauSt)].join() === '6')
 const ohneMarke = Object.fromEntries(Object.entries(bauSt).map(([id, l]) => [id, { ...l, aufgeteilt: undefined }])) as WikiListen
 pruefe('Halten: Liste ohne Aufteilung (schon vor der Aufteilung umgehängt, Beleg entsteht später im Bau): nicht gehalten', sendungenHalten(spaet, reiheTitel, [], heute, ohneMarke)[0]?.bleibt === undefined)
 pruefe('Bau: nur die umgehängten Staffeln (6, 7) tragen die Marke der Aufteilung, Staffel 1 (5) nicht', ['5', '6', '7'].map((id) => bauSt[id]?.aufgeteilt === true).join() === 'false,true,true', bauSt)

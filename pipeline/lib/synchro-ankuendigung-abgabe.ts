@@ -32,6 +32,15 @@ export const istOhneTagFall = (v: Pick<Vorschlag, 'art' | 'sprache' | 'datum'>):
 const MONATE = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
 /** „18. Dezember 2026“, „18.12.“: das Zitat nennt doch einen Tag — dann ist es ein Termin, kein Fall ohne Tag. */
 const TAG = new RegExp(`\\b\\d{1,2}\\.\\s*(?:\\d{1,2}\\.|(?:${MONATE})\\b)`, 'i')
+/**
+ * „Start: 9. Januar 2027 (OmU)“, „Start: Januar 2027 (OmU)“: der Tag gehört der Untertitelfassung, nicht der Synchro (Anime2You 1086051, 15.12.2026:
+ * „Hinweis: Termin der deutschen Synchronfassung noch offen“). Solche Stellen zählen weder als Tag noch als Zeitraum der Synchro.
+ */
+const OMU_TAG = new RegExp(
+  `(?:\\d{1,2}\\.\\s*\\d{1,2}\\.(?:\\s*\\d{2,4})?|(?:\\d{1,2}\\.\\s*)?(?:${MONATE})(?:\\s+\\d{4})?)\\s*\\((?:OmU|OmdU|Simulcast)\\)`,
+  'gi',
+)
+const ohneOmuTag = (zitat: string): string => zitat.replace(OMU_TAG, ' ')
 /** Der Zeitraum wörtlich: „Frühjahr 2027“, „1. Halbjahr 2027“, „Januar 2027“, „2027“. */
 const ZEITRAUM = new RegExp(`(?:(?:Anfang|Mitte|Ende|Frühjahr|Frühling|Sommer|Herbst|Winter|\\d\\.\\s*(?:Halbjahr|Quartal)|${MONATE})\\s+)?20\\d\\d`)
 
@@ -40,7 +49,8 @@ const ZEITRAUM = new RegExp(`(?:(?:Anfang|Mitte|Ende|Frühjahr|Frühling|Sommer|
  * Nennt der Kontext zwei verschiedene Jahre, ist der Zeitraum nicht belegt: kein Feld, die Ankündigung gilt dann ein Jahr ab Quelle.
  */
 export function zeitraumAus(zitat: string): string | undefined {
-  const kontext = (zitat.split(/Release:/i)[1] ?? zitat).replace(/»[^«]*«/g, '')
+  const rein = ohneOmuTag(zitat)
+  const kontext = (rein.split(/Release:/i)[1] ?? rein).replace(/»[^«]*«/g, '')
   if (new Set(kontext.match(/20\d\d/g)).size > 1) return undefined
   return kontext.match(ZEITRAUM)?.[0]
 }
@@ -50,7 +60,7 @@ export function zeitraumAus(zitat: string): string | undefined {
  * am Tag des Artikels noch geltend, ohne Tag in `frueher`: sonst gäbe ein zweiter Artikel eine zweite Meldung), Anbieter.
  */
 export function urteileOhneTag(v: Eingabe, katalog: Katalog, frueher: readonly SynchroEintrag[] = []): Omit<SynchroEintrag, 'titel' | 'quelle' | 'stand'> | { verworfen: string } {
-  if (TAG.test(v.zitat)) return { verworfen: 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)' }
+  if (TAG.test(ohneOmuTag(v.zitat))) return { verworfen: 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)' }
   if (!nenntSynchro(v.zitat)) return { verworfen: 'Zitat nennt keine deutsche Synchro' }
   const t = ordneTitelZu(v.titel, katalog, v.plattform ?? undefined)
   if (typeof t === 'string') return { verworfen: t }

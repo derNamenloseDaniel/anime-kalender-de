@@ -203,13 +203,13 @@
     ]
   },
   {
-    "name": "DD-08:43 Schlüssel slug statt Kennung",
+    "name": "DD-08:44 Schlüssel slug statt Kennung",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: String(f.id)",
         "ersetze": "schluessel: f.slug",
-        "zeile": 43
+        "zeile": 44
       }
     ],
     "tests": [
@@ -217,13 +217,13 @@
     ]
   },
   {
-    "name": "DD-08:43 ort /t/ -> /r/",
+    "name": "DD-08:44 ort /t/ -> /r/",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "ort: `/t/${f.slug}/`",
         "ersetze": "ort: `/r/${f.slug}/`",
-        "zeile": 43
+        "zeile": 44
       }
     ],
     "tests": [
@@ -245,13 +245,13 @@
     ]
   },
   {
-    "name": "DD-08:45 Namenszusatz Kandidatenzahl -> Fundzahl",
+    "name": "DD-08:46 Namenszusatz Kandidatenzahl -> Fundzahl",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(${geprueft} ohne Weg und Termin)",
         "ersetze": "(${funde.length} ohne Weg und Termin)",
-        "zeile": 45
+        "zeile": 46
       }
     ],
     "tests": [
@@ -259,13 +259,13 @@
     ]
   },
   {
-    "name": "DD-15:51 bekannt ohne Toggle-Titel",
+    "name": "DD-15:52 bekannt ohne Toggle-Titel",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.cartoons]",
-        "zeile": 51
+        "zeile": 52
       }
     ],
     "tests": [
@@ -273,13 +273,13 @@
     ]
   },
   {
-    "name": "DD-15:51 bekannt ohne Cartoons",
+    "name": "DD-15:52 bekannt ohne Cartoons",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.titles, ...b.ohneSynchro]",
-        "zeile": 51
+        "zeile": 52
       }
     ],
     "tests": [
@@ -287,13 +287,13 @@
     ]
   },
   {
-    "name": "DD-15:51 bekannt ohne Bestandstitel",
+    "name": "DD-15:52 bekannt ohne Bestandstitel",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
         "ersetze": "[...b.ohneSynchro, ...b.cartoons]",
-        "zeile": 51
+        "zeile": 52
       }
     ],
     "tests": [
@@ -301,13 +301,13 @@
     ]
   },
   {
-    "name": "DD-15:55 franchiseId != null -> truthy (Kennung 0 fällt weg)",
+    "name": "DD-15:56 franchiseId != null -> truthy (Kennung 0 fällt weg)",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "for (const t of b.titles) if (t.franchiseId != null) glieder",
         "ersetze": "for (const t of b.titles) if (t.franchiseId) glieder",
-        "zeile": 55
+        "zeile": 56
       }
     ],
     "tests": [
@@ -315,13 +315,13 @@
     ]
   },
   {
-    "name": "DD-15:55 Zählschritt + 1 -> + 2",
+    "name": "DD-15:56 Zählschritt + 1 -> + 2",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "(glieder.get(t.franchiseId) ?? 0) + 1)",
         "ersetze": "(glieder.get(t.franchiseId) ?? 0) + 2)",
-        "zeile": 55
+        "zeile": 56
       }
     ],
     "tests": [
@@ -329,13 +329,13 @@
     ]
   },
   {
-    "name": "DD-15:56 Einzeltitel-Grenze > 1 -> > 0",
+    "name": "DD-15:57 Einzeltitel-Grenze > 1 -> > 0",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 0 && !b.franchises",
-        "zeile": 56
+        "zeile": 57
       }
     ],
     "tests": [
@@ -343,13 +343,13 @@
     ]
   },
   {
-    "name": "DD-15:56 Grenze > 1 -> > 2",
+    "name": "DD-15:57 Grenze > 1 -> > 2",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "?? 0) > 1 && !b.franchises",
         "ersetze": "?? 0) > 2 && !b.franchises",
-        "zeile": 56
+        "zeile": 57
       }
     ],
     "tests": [
@@ -357,13 +357,13 @@
     ]
   },
   {
-    "name": "DD-15:56 Eintrag-Prüfung verneint",
+    "name": "DD-15:57 Eintrag-Prüfung verneint",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "> 1 && !b.franchises[t.franchiseId]",
         "ersetze": "> 1 && b.franchises[t.franchiseId]",
-        "zeile": 56
+        "zeile": 57
       }
     ],
     "tests": [
@@ -371,13 +371,13 @@
     ]
   },
   {
-    "name": "DD-15:56 Eintrag-Prüfung entfernt",
+    "name": "DD-15:57 Eintrag-Prüfung entfernt",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": " && !b.franchises[t.franchiseId]) treffer",
         "ersetze": ") treffer",
-        "zeile": 56
+        "zeile": 57
       }
     ],
     "tests": [
@@ -385,13 +385,13 @@
     ]
   },
   {
-    "name": "DD-15:56 Schlüssel titel: -> reihe:",
+    "name": "DD-15:57 Schlüssel titel: -> reihe:",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `titel:${t.id}`",
         "ersetze": "schluessel: `reihe:${t.id}`",
-        "zeile": 56
+        "zeile": 57
       }
     ],
     "tests": [
@@ -399,13 +399,13 @@
     ]
   },
   {
-    "name": "DD-15:57 Glied-Prüfung verneint",
+    "name": "DD-15:58 Glied-Prüfung verneint",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "if (!bekannt.has(g.id))",
         "ersetze": "if (bekannt.has(g.id))",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -413,13 +413,13 @@
     ]
   },
   {
-    "name": "DD-15:57 Schlüssel reihe:fid:id -> reihe:fid",
+    "name": "DD-15:58 Schlüssel reihe:fid:id -> reihe:fid",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "schluessel: `reihe:${fid}:${g.id}`",
         "ersetze": "schluessel: `reihe:${fid}`",
-        "zeile": 57
+        "zeile": 58
       }
     ],
     "tests": [
@@ -427,13 +427,13 @@
     ]
   },
   {
-    "name": "DD-15:58 Nenner Titel -> Titel plus Toggle",
+    "name": "DD-15:59 Nenner Titel -> Titel plus Toggle",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length",
         "ersetze": "'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length + b.ohneSynchro.length",
-        "zeile": 58
+        "zeile": 59
       }
     ],
     "tests": [

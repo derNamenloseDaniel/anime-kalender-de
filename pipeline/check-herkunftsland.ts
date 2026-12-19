@@ -16,10 +16,26 @@ function pruefe(name: string, ok: boolean, info = ''): void {
 }
 
 const medium = (id: number, countryOfOrigin?: string | null): AniListMedia => ({
-  id, idMal: null, title: { romaji: 'Test', english: null, native: null }, format: 'TV', status: 'FINISHED', episodes: 12,
-  duration: 24, season: null, seasonYear: 2020, startDate: { year: 2020, month: 1, day: 1 }, genres: [], tags: [],
-  externalLinks: [], studios: { nodes: [] }, coverImage: { large: null, extraLarge: null }, bannerImage: null,
-  averageScore: null, isAdult: false, description: null, ...(countryOfOrigin === undefined ? {} : { countryOfOrigin }),
+  id,
+  idMal: null,
+  title: { romaji: 'Test', english: null, native: null },
+  format: 'TV',
+  status: 'FINISHED',
+  episodes: 12,
+  duration: 24,
+  season: null,
+  seasonYear: 2020,
+  startDate: { year: 2020, month: 1, day: 1 },
+  genres: [],
+  tags: [],
+  externalLinks: [],
+  studios: { nodes: [] },
+  coverImage: { large: null, extraLarge: null },
+  bannerImage: null,
+  averageScore: null,
+  isAdult: false,
+  description: null,
+  ...(countryOfOrigin === undefined ? {} : { countryOfOrigin }),
 })
 
 pruefe('Land: Japan steht nie im Feld', landAusAnilist('JP').land === undefined)

@@ -61,7 +61,7 @@ export function loadJson<T>(path: string, opt?: NeuversuchOptionen): Promise<T> 
 }
 
 /** `meta.json` wird vom Wochen-Start und vom vollen Datensatz gebraucht — ein Abruf; ein Fehlschlag wird nicht gemerkt (`gemerkt`), damit „Erneut versuchen“ neu abruft. */
-const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
+export const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
 
 export async function loadDataset(): Promise<Dataset> {
   const [titles, releases, events, meta] = await Promise.all([

@@ -1,0 +1,2 @@
+<!-- Fortsetzung von „Abarbeitung der 43 offenen Aussagen der Wochenwache (12.12.2026)“ (Teil 3 von 3), Teil 1: abarbeitung-der-43-offenen-aussagen-der-wochenwache-12-12.md -->
+Überschneidung mit dem Zweig „detektiv-wochenwache-1112“ (Daten-Detektiv): nur dieselben Disc-Kennungen (`auto-110547-disc`, `auto-198113-disc`, `auto-a2y-109-disc-2027-03-25`) in `data/detektiv-bekannt.json` (Kaufweg-Hinweis, anderes Feld); dieser PR fasst keine davon an.

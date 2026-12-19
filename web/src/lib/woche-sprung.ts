@@ -118,7 +118,11 @@ function useSprungBeiAnkunft(
     if (!el) return
     jumpedFor.current = monday
 
-    const jump = () => scrolleZu(sprungZiel(el))
+    // Das Ziel kann bis zum Frame ersetzt worden sein (volle Daten setzen die Liste neu): dann das aktuelle nehmen.
+    const jump = () => {
+      const aktuell = el.isConnected === false ? (landingRef.current ?? document.querySelector<HTMLElement>('[data-heute="1"]')) : el
+      if (aktuell) scrolleZu(sprungZiel(aktuell))
+    }
 
     // Im Hintergrund geöffnet? Dann läuft die weiche Bewegung nicht, und der
     // Sprung ginge lautlos verloren — die Seite stünde beim Hinschauen oben.
@@ -132,7 +136,10 @@ function useSprungBeiAnkunft(
       document.addEventListener('visibilitychange', onVisible)
       return () => document.removeEventListener('visibilitychange', onVisible)
     }
-    jump()
+    // Erst nach dem ersten Zeichnen: Die Höhe der Kopfleiste zu lesen erzwingt sonst die ganze Layoutberechnung der frisch
+    // gezeichneten Woche mitten im Effekt (Handy, CPU 4×: 67–318 ms, ein Block mit dem React-Zeichnen). Der Frame rechnet
+    // sie ohnehin; danach ist das Lesen billig. Der Sprung beginnt dadurch einen Frame später.
+    window.requestAnimationFrame(() => window.setTimeout(jump, 0))
   }, [days, monday, today, landingId, landingRef, jumpedFor])
 }
 

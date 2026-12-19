@@ -1,3 +1,4 @@
 kategorie: bugfix
-text: Anbieter-Pillen ohne Link zeigen „Link folgt“
-untertitel: Der Link kommt, sobald die Seite des Titels bekannt ist
+highlight: true
+text: Anbieter-Knöpfe ohne Link zeigen „Link folgt“
+untertitel: Statt einer Suche beim Anbieter, bis die Titelseite bekannt ist

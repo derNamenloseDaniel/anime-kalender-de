@@ -319,7 +319,7 @@ function zahlOffenUndLaufend(folgen: Datierte, titel: Title, block: CrStaffel, e
 }
 
 /** Nur die datierten Folgen eines Blocks als Termin; die Länge einer laufenden Staffel ohne Zahl setzt der Bau (`zahlOffen`). */
-function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel): CrTermin | null {
+function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel, offenErlaubt = true): CrTermin | null {
   const folgen = datierte(block)
   const punkte = folgen
     .map((f) => nachBerlin(f.verfuegbarAb!))
@@ -334,7 +334,7 @@ function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel): CrT
   const ab = lueckenlosAb(folgen)
   const laufend = zahlOffenUndLaufend(folgen, titel, block, daten[0]!)
   const rhythmus = messeRhythmus(daten, laufend)
-  const offen = laufend && rhythmus === 'weekly'
+  const offen = offenErlaubt && laufend && rhythmus === 'weekly'
   return {
     titleId: titel.id,
     firstEpisodeDate: daten[0]!,
@@ -347,6 +347,20 @@ function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel): CrT
     blockName: block.name,
     datiert: folgen.length,
   }
+}
+
+/**
+ * Läuft der Block gerade, auch wenn seine erste Folge älter als 21 Tage ist? Nicht vollständig deutsch (`deutsch < folgen`), lückenlos
+ * nummeriert, mindestens zwei Folgen, jede Lücke zwischen zwei Folgentagen fünf bis zehn Tage (Wochentakt wie `messeRhythmus`), und die
+ * jüngste Folge höchstens 21 Tage her (sonst abgesetzt oder Katalog-Altbestand). Aoashi Staffel 2, 19.12.2026.
+ */
+function laeuftWoechentlich(block: CrStaffel, jetzt: number): boolean {
+  const folgen = datierte(block)
+  const tage = [...new Set(folgen.map((f) => nachBerlin(f.verfuegbarAb!)?.datum ?? ''))].sort()
+  if (tage.length < 2 || tage.length !== folgen.length || tage.includes('')) return false
+  const wochentakt = tage.slice(1).every((tag, i) => tageDazwischen(tage[i]!, tag) >= 5 && tageDazwischen(tage[i]!, tag) <= 10)
+  const juengste = folgen.map((f) => String(f.verfuegbarAb).slice(0, 10)).sort().pop()!
+  return wochentakt && lueckenlosAb(folgen) !== null && block.deutsch < block.folgen && jetzt - Date.parse(juengste + 'T00:00:00Z') < 21 * TAG_MS
 }
 
 /**
@@ -364,14 +378,16 @@ function termineAusJuengstem(serie: CrSerie, unsere: Title[], bloecke: CrStaffel
     .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || a.id - b.id)
   const block = [...bloecke].sort((a, b) => (erstesDatum(a) < erstesDatum(b) ? -1 : 1)).pop()
   if (!titel.length || !block) return null
-  if (jetzt - Date.parse(erstesDatum(block).slice(0, 10) + 'T00:00:00Z') > 21 * TAG_MS) return null
+  /* Älter als 21 Tage nur, wenn der Block erkennbar noch läuft (Wochentakt, nicht vollständig): dann bis zur letzten belegten Folge, ohne geratene Länge. */
+  const altLaufend = jetzt - Date.parse(erstesDatum(block).slice(0, 10) + 'T00:00:00Z') > 21 * TAG_MS
+  if (altLaufend && !laeuftWoechentlich(block, jetzt)) return null
   const blockNr = zerlege(block.name).nr
   const nummern = titel.map((t, i) => titelStaffelNr(t) ?? i + 1)
   if (blockNr === null || nummern[nummern.length - 1] !== blockNr || nummern.filter((n) => n === blockNr).length !== 1) return null
   const juengster = titel[titel.length - 1]!
   const termin = juengster.episodes && istLaufend(datierte(block), juengster, jetzt)
     ? terminAusPaar(serie, juengster, block, jetzt)
-    : terminAusDatierten(serie, juengster, block)
+    : terminAusDatierten(serie, juengster, block, !altLaufend)
   return termin ? [termin] : []
 }
 

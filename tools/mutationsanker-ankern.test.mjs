@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ankereAlle, ankereListeText, naechsteZeilen } from './mutationsanker-ankern.mjs'
+import { ankereAlle, ankereListeText, eindeutigeZeile, NACHBARBEREICH } from './mutationsanker-ankern.mjs'
 import { findeStelle, normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
 
 const fehler = []
@@ -22,8 +22,8 @@ const C = 'x\nfoo\nbar\nfoo\nbar\nbar\n'
 const lies = (p) => ({ 'a.ts': A, 'b.ts': B, 'c.ts': C })[p.replace(/^\.\//, '')] ?? null
 const anker = (name, datei, suche, zeile) => `{"name": "${name}", "datei": "${datei}", "suche": "${suche}", "ersetze": "X"${zeile === null ? '' : `, "zeile": ${zeile}`}}`
 
-// Liste 1: je Anker anderer Abstand (alpha -8, beta +3, delta -5 in aenderungen, epsilon +22), gamma stimmt, foo (3-mal) mit zeile 20 und 4 -> nächster Treffer 9 bzw. 3,
-// gleich1/gleich2 Gleichstand (c.ts), zzz und nirgends ohne Treffer.
+// Liste 1: je Anker anderer Abstand (alpha -8, beta +3, delta -5 in aenderungen, epsilon +22), gamma stimmt, foo (3-mal, Zeilen 3, 6, 9) mit zeile 20 und 4 -> alle drei im Nachbarbereich, mehrdeutig,
+// gleich1/gleich2 mehrdeutig (c.ts), zzz und nirgends ohne Treffer.
 const liste1 = (z) => `[
  {"name": "Kontrolle", "aenderungen": []},
  ${anker('alpha', 'a.ts', 'alpha', z.alpha)},
@@ -43,20 +43,20 @@ const liste1 = (z) => `[
 ]
 `
 const alt1 = liste1({ alpha: 10, beta: 1, delta: 2, epsilon: 30, zwei: 50 })
-const soll1 = liste1({ alpha: 2, beta: 4, delta: 7, epsilon: 8, zwei: 2 }).replace(anker('foo', 'a.ts', 'foo', 20), anker('foo', 'a.ts', 'foo', 9)).replace(anker('foo2', 'a.ts', 'foo', 4), anker('foo2', 'a.ts', 'foo', 3))
+const soll1 = liste1({ alpha: 2, beta: 4, delta: 7, epsilon: 8, zwei: 2 })
 const alt2 = `[\n ${anker('alpha2', 'a.ts', 'alpha', 7)},\n ${anker('delta2', 'a.ts', 'delta', 100)}\n]\n`
 const soll2 = `[\n ${anker('alpha2', 'a.ts', 'alpha', 2)},\n ${anker('delta2', 'a.ts', 'delta', 7)}\n]\n`
 
 // Reine Funktion: verschiedene Abstände je Anker, nur `zeile` ändert sich.
 const r = ankereListeText(alt1, lies)
-pruefe('sieben Anker (fünf mit verschiedenem Abstand, zwei mehrdeutige mit nächstem Treffer) bekommen ihre Ist-Zeile; Text gleich Soll (nur die Zahlen)', r.text === soll1 && r.geaendert === 7)
-pruefe('vier Meldungen in Listenreihenfolge: zwei Gleichstände (mit Trefferzeilen), zwei Anker ohne Treffer, je eine Zeile', r.fehler.length === 4 && r.fehler[0] === 'c.ts: Anker „foo“ (zeile 3) bleibt: nicht gefunden auf Zeile 3; Gleichstand zwischen den gleich nahen Treffern auf Zeile 2, 4' && r.fehler[1] === 'c.ts: Anker „bar“ (zeile 4) bleibt: nicht gefunden auf Zeile 4; Gleichstand zwischen den gleich nahen Treffern auf Zeile 3, 5' && r.fehler[2] === 'a.ts: Anker „nirgends“ (zeile 9) bleibt: nicht gefunden' && r.fehler[3] === 'a.ts: Anker „zzz“ (zeile 3) bleibt: nicht gefunden')
-pruefe('Gleichstand-Anker und Anker ohne Treffer bleiben unverändert (zeile 3, 4, 3, 9)', r.text.includes(anker('gleich1', 'c.ts', 'foo', 3)) && r.text.includes(anker('gleich2', 'c.ts', 'bar', 4)) && r.text.includes(anker('tot', 'a.ts', 'zzz', 3)) && r.text.includes(anker('tot2', 'a.ts', 'nirgends', 9)))
-pruefe('mehrdeutiger Anker wandert auf den nächsten Treffer (foo 3-mal auf 3, 6, 9: zeile 20 -> 9, zeile 4 -> 3)', r.text.includes(anker('foo', 'a.ts', 'foo', 9)) && r.text.includes(anker('foo2', 'a.ts', 'foo', 3)))
+pruefe('fünf Anker mit verschiedenem Abstand bekommen ihre Ist-Zeile; Text gleich Soll (nur die Zahlen)', r.text === soll1 && r.geaendert === 5)
+pruefe('sechs Meldungen in Listenreihenfolge: vier mehrdeutige (mit #Name und Kandidaten im Nachbarbereich), zwei Anker ohne Treffer, je eine Zeile', r.fehler.length === 6 && r.fehler[0] === 'mehrdeutig: #foo Kandidaten Zeile 3, 6, 9 (a.ts, Anker „foo“, alte zeile 20)' && r.fehler[1] === 'mehrdeutig: #foo2 Kandidaten Zeile 3, 6, 9 (a.ts, Anker „foo“, alte zeile 4)' && r.fehler[2] === 'mehrdeutig: #gleich1 Kandidaten Zeile 2, 4 (c.ts, Anker „foo“, alte zeile 3)' && r.fehler[3] === 'mehrdeutig: #gleich2 Kandidaten Zeile 3, 5, 6 (c.ts, Anker „bar“, alte zeile 4)' && r.fehler[4] === 'a.ts: Anker „nirgends“ (zeile 9) bleibt: nicht gefunden' && r.fehler[5] === 'a.ts: Anker „zzz“ (zeile 3) bleibt: nicht gefunden')
+pruefe('mehrdeutige Anker und Anker ohne Treffer bleiben unverändert (zeile 20, 4, 3, 4, 3, 9)', r.text.includes(anker('foo', 'a.ts', 'foo', 20)) && r.text.includes(anker('foo2', 'a.ts', 'foo', 4)) && r.text.includes(anker('gleich1', 'c.ts', 'foo', 3)) && r.text.includes(anker('gleich2', 'c.ts', 'bar', 4)) && r.text.includes(anker('tot', 'a.ts', 'zzz', 3)) && r.text.includes(anker('tot2', 'a.ts', 'nirgends', 9)))
+pruefe('mehrdeutiger Anker wandert nicht auf den „nächsten“ Treffer (foo 3-mal auf 3, 6, 9: zeile 20 und 4 sehen alle drei, kein Treffer 9 oder 3)', !r.text.includes(anker('foo', 'a.ts', 'foo', 9)) && !r.text.includes(anker('foo2', 'a.ts', 'foo', 3)))
 pruefe('Anker auf der richtigen Zeile und Anker ohne zeile bleiben', r.text.includes(anker('gamma', 'a.ts', 'gamma', 5)) && r.text.includes(anker('ohne', 'a.ts', 'alpha', null)))
 const nachher = normalisiereListe(parseListeText(r.text)).flatMap((m) => m.aenderungen).filter((a) => a.zeile !== undefined && lies(a.datei) !== null && !findeStelle(lies(a.datei), a).fehler)
-pruefe('danach meldet findeStelle keinen verrutschten Anker mehr (dieselbe Suche wie die Messung)', nachher.every((a) => !findeStelle(lies(a.datei), a).verrutscht) && nachher.length === 8)
-pruefe('zweiter Lauf: nichts mehr zu ändern (Text gleich), die vier Meldungen bleiben', ankereListeText(r.text, lies).text === r.text && ankereListeText(r.text, lies).geaendert === 0 && ankereListeText(r.text, lies).fehler.length === 4)
+pruefe('danach meldet findeStelle keinen verrutschten Anker mehr (dieselbe Suche wie die Messung)', nachher.every((a) => !findeStelle(lies(a.datei), a).verrutscht) && nachher.length === 6)
+pruefe('zweiter Lauf: nichts mehr zu ändern (Text gleich), die sechs Meldungen bleiben', ankereListeText(r.text, lies).text === r.text && ankereListeText(r.text, lies).geaendert === 0 && ankereListeText(r.text, lies).fehler.length === 6)
 
 // Grenzfälle der Suche.
 const crlf = ankereListeText(alt2, (p) => (p === 'a.ts' ? A.replace(/\n/g, '\r\n') : null))
@@ -75,25 +75,47 @@ pruefe('mit <datei> = b.ts: nur der b.ts-Anker (zwei -> 2) ändert sich, keine M
 // Mehrere Listen, neue Liste ausgelassen.
 const geschrieben = {}
 const alle = ankereAlle(['l1.json', 'l2.json', 'neu.json', 'weg.json'], (p) => ({ 'l1.json': alt1, 'l2.json': alt2, 'neu.json': alt2 })[p] ?? lies(p), (n, t) => { geschrieben[n] = t }, new Set(['neu.json']))
-pruefe('ankereAlle: l1 und l2 geschrieben, neue Liste nicht, 9 Anker, 4 Meldungen mit Listenname', JSON.stringify(Object.keys(geschrieben).sort()) === '["l1.json","l2.json"]' && geschrieben['l1.json'] === soll1 && geschrieben['l2.json'] === soll2 && alle.geaendert === 9 && alle.fehler.length === 4 && alle.fehler[0].startsWith('l1.json: c.ts: Anker „foo“'))
+pruefe('ankereAlle: l1 und l2 geschrieben, neue Liste nicht, 7 Anker, 6 Meldungen, die mehrdeutigen mit Liste#Name', JSON.stringify(Object.keys(geschrieben).sort()) === '["l1.json","l2.json"]' && geschrieben['l1.json'] === soll1 && geschrieben['l2.json'] === soll2 && alle.geaendert === 7 && alle.fehler.length === 6 && alle.fehler[0].startsWith('mehrdeutig: l1.json#foo Kandidaten Zeile 3, 6, 9') && alle.fehler[4] === 'l1.json: a.ts: Anker „nirgends“ (zeile 9) bleibt: nicht gefunden')
 
-// naechsteZeilen: reine Entscheidung, feste Werte.
-const nz = (zeilen, soll) => JSON.stringify(naechsteZeilen(zeilen, soll))
-pruefe('naechsteZeilen: nächster Treffer davor oder danach ([3,6,9]: 20 -> 9, 1 -> 3, 4 -> 3, 8 -> 9, 5 -> 6), Gleichstand beide, keine Treffer leer', nz([3, 6, 9], 20) === '[9]' && nz([3, 6, 9], 1) === '[3]' && nz([3, 6, 9], 4) === '[3]' && nz([3, 6, 9], 8) === '[9]' && nz([3, 6, 9], 5) === '[6]' && nz([2, 4], 3) === '[2,4]' && nz([3, 5, 6], 4) === '[3,5]' && nz([], 4) === '[]' && nz([5], 5) === '[5]')
-// CRLF-Quelle und nr: der nächste Treffer gilt, nr zählt innerhalb seiner Zeile.
-const crlfNah = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\nbar","ersetze":"X","zeile":6}]', (p) => (p === 'a.ts' ? 'k\nfoo\nbar\nk\nfoo\nbar\nk\nfoo\nbar\n'.replace(/\n/g, '\r\n') : null))
-pruefe('CRLF-Quelle, Suchtext über das Zeilenende, Treffer auf 2, 5, 8: zeile 6 -> 5', crlfNah.geaendert === 1 && crlfNah.fehler.length === 0 && crlfNah.text.includes('"zeile":5}'))
+// eindeutigeZeile: reine Entscheidung, feste Werte (Nachbarbereich 30).
+const ez = (zeilen, soll) => eindeutigeZeile(zeilen, soll)
+pruefe('eindeutigeZeile: genau ein Treffer im Nachbarbereich gilt ([3,6,9]: alle nah -> null; [3,60] bei 40 -> 60), Rand ±30 zählt, 31 nicht, zwei nahe Treffer (237, 244 bei 240) -> null, ein ferner Zweiter stört nicht, keine Treffer -> null', NACHBARBEREICH === 30 && ez([3, 6, 9], 20) === null && ez([3, 6, 9], 4) === null && ez([3, 60], 40) === 60 && ez([2, 4], 3) === null && ez([237, 244], 240) === null && ez([10], 40) === 10 && ez([10], 41) === null && ez([10, 90], 40) === 10 && ez([], 4) === null && ez([5], 5) === 5)
+// CRLF-Quelle und nr: der einzige Treffer im Nachbarbereich gilt, nr zählt innerhalb seiner Zeile.
+const crlfNah = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\nbar","ersetze":"X","zeile":38}]', (p) => (p === 'a.ts' ? 'k\nfoo\nbar\nk\nfoo\nbar\nk\nfoo\nbar\n'.replace(/\n/g, '\r\n') : null))
+pruefe('CRLF-Quelle, Suchtext über das Zeilenende, Treffer auf 2, 5, 8: zeile 38 -> 8 (nur 8 im Nachbarbereich)', crlfNah.geaendert === 1 && crlfNah.fehler.length === 0 && crlfNah.text.includes('"zeile":8}'))
 const mehrzeilig = 'k\nfoo\nbar\nk\nfoo\nbar\nk\nfoo\nbar\n'
-const lf = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\nbar","ersetze":"X","zeile":9}]', (p) => (p === 'a.ts' ? mehrzeilig : null))
-pruefe('LF-Quelle, Suchtext über das Zeilenende, Treffer auf 2, 5, 8: zeile 9 -> 8', lf.geaendert === 1 && lf.fehler.length === 0 && lf.text.includes('"zeile":8}'))
-const crlfSuche = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\r\\nbar","ersetze":"X","zeile":6}]', (p) => (p === 'a.ts' ? mehrzeilig.replace(/\n/g, '\r\n') : null))
-pruefe('CRLF-Quelle, Suchtext schon mit CRLF (nicht doppelt umgewandelt), Treffer auf 2, 5, 8: zeile 6 -> 5', crlfSuche.geaendert === 1 && crlfSuche.fehler.length === 0 && crlfSuche.text.includes('"zeile":5}'))
-// Zwei Treffer auf der nächsten Zeile ohne nr: der Fehler der Stelle kommt durch, der Anker bleibt.
-const ohneNr = ankereListeText('[{"name":"d","datei":"d.ts","suche":"pp","ersetze":"X","zeile":2}]', (p) => (p === 'd.ts' ? 'pp pp\nx\nx\nx\npp\n' : null))
-pruefe('zwei Treffer auf der nächsten Zeile 1, kein nr: Meldung „mehrdeutig (2-mal)“, Anker bleibt auf 2', ohneNr.geaendert === 0 && ohneNr.fehler.length === 1 && ohneNr.fehler[0].includes('mehrdeutig (2-mal)') && ohneNr.text.includes('"zeile":2}'))
+const lf = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\nbar","ersetze":"X","zeile":38}]', (p) => (p === 'a.ts' ? mehrzeilig : null))
+pruefe('LF-Quelle, Suchtext über das Zeilenende, Treffer auf 2, 5, 8: zeile 38 -> 8', lf.geaendert === 1 && lf.fehler.length === 0 && lf.text.includes('"zeile":8}'))
+const crlfSuche = ankereListeText('[{"name":"n","datei":"a.ts","suche":"foo\\r\\nbar","ersetze":"X","zeile":38}]', (p) => (p === 'a.ts' ? mehrzeilig.replace(/\n/g, '\r\n') : null))
+pruefe('CRLF-Quelle, Suchtext schon mit CRLF (nicht doppelt umgewandelt), Treffer auf 2, 5, 8: zeile 38 -> 8', crlfSuche.geaendert === 1 && crlfSuche.fehler.length === 0 && crlfSuche.text.includes('"zeile":8}'))
+const ppQuelle = 'pp pp\n' + 'x\n'.repeat(60) + 'pp\n'
+// Zwei Treffer auf der einzigen Zeile im Nachbarbereich ohne nr: der Fehler der Stelle kommt durch, der Anker bleibt.
+const ohneNr = ankereListeText('[{"name":"d","datei":"d.ts","suche":"pp","ersetze":"X","zeile":8}]', (p) => (p === 'd.ts' ? ppQuelle : null))
+pruefe('zwei Treffer auf der Zeile 1 im Nachbarbereich (der dritte auf Zeile 62 fern), kein nr: Meldung „mehrdeutig (2-mal)“, Anker bleibt auf 8', ohneNr.geaendert === 0 && ohneNr.fehler.length === 1 && ohneNr.fehler[0].includes('mehrdeutig (2-mal)') && ohneNr.text.includes('"zeile":8}'))
 // Zwei Treffer auf derselben Zeile zählen als ein Treffer (nr wählt innerhalb der Zeile): kein Scheingleichstand.
-const doppelt = ankereListeText('[{"name":"d","datei":"d.ts","suche":"pp","ersetze":"X","zeile":2,"nr":1}]', (p) => (p === 'd.ts' ? 'pp pp\nx\nx\nx\npp\n' : null))
-pruefe('zwei Treffer auf Zeile 1 und einer auf Zeile 5, zeile 2: Zeile 1 gewinnt (kein Gleichstand durch die doppelte Zeile)', doppelt.geaendert === 1 && doppelt.fehler.length === 0 && doppelt.text.includes('"zeile":1,'))
+const doppelt = ankereListeText('[{"name":"d","datei":"d.ts","suche":"pp","ersetze":"X","zeile":8,"nr":1}]', (p) => (p === 'd.ts' ? ppQuelle : null))
+pruefe('zwei Treffer auf Zeile 1 und einer auf Zeile 62, zeile 8: Zeile 1 gewinnt (die doppelte Zeile zählt einmal, kein Scheinkandidat)', doppelt.geaendert === 1 && doppelt.fehler.length === 0 && doppelt.text.includes('"zeile":1,'))
+
+// N-766, echte Fälle: kurzer Suchtext „n = 2“ steht dreimal in der Quelle (Zeilen 2, 9, 50); PR 7370 landete so auf der falschen Zeile.
+const kurzQuelle = Array.from({ length: 60 }, (_, i) => ([2, 9, 50].includes(i + 1) ? 'const n = 2' : 'x')).join('\n') + '\n'
+const kurz = (name, zeile) => `{"name": "${name}", "datei": "q.ts", "suche": "n = 2", "ersetze": "n = 0", "zeile": ${zeile}}`
+const kurzListe = `[\n ${kurz('eindeutig-a', 40)},\n ${kurz('eindeutig-b', 58)},\n ${kurz('mehrdeutig-a', 6)},\n {"name": "mehrdeutig-b", "aenderungen": [{"datei": "q.ts", "suche": "n = 2", "ersetze": "n = 0", "zeile": 5}]}\n]\n`
+const kurzR = ankereListeText(kurzListe, (p) => (p === 'q.ts' ? kurzQuelle : null))
+pruefe('kurzer Suchtext, Treffer 2, 9, 50: die beiden eindeutigen Anker (zeile 40, 58) wandern auf 50, genau zwei geändert', kurzR.geaendert === 2 && kurzR.text.includes(kurz('eindeutig-a', 50)) && kurzR.text.includes(kurz('eindeutig-b', 50)))
+pruefe('kurzer Suchtext: die beiden mehrdeutigen Anker (zeile 6 und 5, Treffer 2 und 9 im Nachbarbereich) bleiben byte-gleich, nichts wandert auf den „nächsten“ Treffer 9', kurzR.text.includes(kurz('mehrdeutig-a', 6)) && kurzR.text.includes('"zeile": 5}]}') && !kurzR.text.includes(kurz('mehrdeutig-a', 9)))
+pruefe('kurzer Suchtext: je mehrdeutigem Anker genau eine Meldung mit #Name und beiden Kandidaten (Zeile 2, 9), die fernen 50 nicht', kurzR.fehler.length === 2 && kurzR.fehler[0].startsWith('mehrdeutig: #mehrdeutig-a Kandidaten Zeile 2, 9 (q.ts') && kurzR.fehler[1].startsWith('mehrdeutig: #mehrdeutig-b Kandidaten Zeile 2, 9 (q.ts'))
+// Prozess: Exit 1 und Meldung „mehrdeutig: <liste>#<name> Kandidaten Zeile …“ auf stderr, Liste mit den eindeutigen Ankern verschoben, den mehrdeutigen unverändert.
+const kurzW = mkdtempSync(join(tmpdir(), 'mutankern-kurz-'))
+try {
+  mkdirSync(join(kurzW, 'tools', 'mutationen'), { recursive: true })
+  writeFileSync(join(kurzW, 'q.ts'), kurzQuelle)
+  const kurzDatei = join(kurzW, 'tools', 'mutationen', 'k.json')
+  writeFileSync(kurzDatei, kurzListe)
+  const k = spawnSync(process.execPath, [fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url)), '--ankern', 'q.ts'], { cwd: kurzW, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  pruefe('Prozess: Exit 1, stderr nennt „mehrdeutig: tools/mutationen/k.json#mehrdeutig-a Kandidaten Zeile 2, 9“, Liste = eindeutige verschoben, mehrdeutige unverändert', k.status === 1 && k.stderr.includes('mehrdeutig: tools/mutationen/k.json#mehrdeutig-a Kandidaten Zeile 2, 9') && readFileSync(kurzDatei, 'utf8') === kurzR.text && /2 Anker neu verankert, 2 nicht verankerbar/.test(k.stdout))
+} finally {
+  rmSync(kurzW, { recursive: true, force: true })
+}
 
 // Prozess mit echtem git (K20): Basis origin/zug hat x.json und y.json; der Zweig legt n1.json (committet) und n2.json (unversioniert) an.
 const git = (args, cwd) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8', timeout: 60000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -118,15 +140,15 @@ try {
   lw('n2.json', alt2)
   const g = spawnSync(process.execPath, [skript, '--ankern'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
   // N-485: --ankern zieht auch die neuen Listen des Zweigs (n1 committet, n2 unversioniert) ohne Zusatzoption nach.
-  pruefe('Prozess mit git: Exit 1 (vier nicht verankerbare), x, y, n1 und n2 im Soll, Zeile nennt 13 verankert, 4 offen, nichts ausgelassen', g.status === 1 && lese('x.json') === soll1 && lese('y.json') === soll2 && lese('n1.json') === soll2 && lese('n2.json') === soll2 && /13 Anker neu verankert, 4 nicht verankerbar$/m.test(g.stdout) && !/ausgelassen/.test(g.stdout))
-  pruefe('Prozess mit git: je nicht verankerbarem Anker genau eine ✖-Zeile (vier), keine aus den neuen Listen', g.stderr.split('\n').filter((z) => z.includes('✖')).length === 4 && !/n[12]\.json/.test(g.stderr))
+  pruefe('Prozess mit git: Exit 1 (sechs nicht verankerbare), x, y, n1 und n2 im Soll, Zeile nennt 11 verankert, 6 offen, nichts ausgelassen', g.status === 1 && lese('x.json') === soll1 && lese('y.json') === soll2 && lese('n1.json') === soll2 && lese('n2.json') === soll2 && /11 Anker neu verankert, 6 nicht verankerbar$/m.test(g.stdout) && !/ausgelassen/.test(g.stdout))
+  pruefe('Prozess mit git: je nicht verankerbarem Anker genau eine ✖-Zeile (sechs), keine aus den neuen Listen', g.stderr.split('\n').filter((z) => z.includes('✖')).length === 6 && !/n[12]\.json/.test(g.stderr))
   // --mit-neuen ist bei --ankern angenommen, ohne Wirkung (alte Aufrufe laufen weiter).
   lw('x.json', alt1)
   lw('y.json', alt2)
   lw('n1.json', alt2)
   lw('n2.json', alt2)
   const m = spawnSync(process.execPath, [skript, '--ankern', '--mit-neuen'], { cwd: gitW, encoding: 'utf8', timeout: 60000, windowsHide: true })
-  pruefe('Prozess mit --mit-neuen: gleiches Ergebnis wie ohne (n1, n2 im Soll), keine Zeile über neue Listen', lese('n1.json') === soll2 && lese('n2.json') === soll2 && lese('x.json') === soll1 && /13 Anker neu verankert/.test(m.stdout) && !/neue Listen/.test(m.stdout))
+  pruefe('Prozess mit --mit-neuen: gleiches Ergebnis wie ohne (n1, n2 im Soll), keine Zeile über neue Listen', lese('n1.json') === soll2 && lese('n2.json') === soll2 && lese('x.json') === soll1 && /11 Anker neu verankert/.test(m.stdout) && !/neue Listen/.test(m.stdout))
   lw('x.json', alt1)
   lw('y.json', alt2)
   lw('n1.json', alt1)

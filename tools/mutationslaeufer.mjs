@@ -46,6 +46,14 @@ import { tmpdir } from "node:os"
 import { join, relative, resolve, sep, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
 
+// Reste und Rettungskopien liegen in einem Nachbarmodul. Die Mutationsprobe kopiert nur diese Datei (mutationsprobe.yml): fehlt das
+// Modul (nur dann, ERR_MODULE_NOT_FOUND), läuft der Läufer ohne – auf einem frischen Runner gibt es weder Reste noch fremde Änderungen.
+const rest = await import("./mutationslaeufer-rest.mjs").catch((e) => {
+  if (e.code !== "ERR_MODULE_NOT_FOUND") throw e
+  return {}
+})
+const { stelleRestWieder = () => [], rettePfad = () => null, rettePfadFremd = () => {} } = rest
+
 export function normalisierePfad(pfad, cwd, plattform = process.platform) {
   const bash = /^\/([a-zA-Z])(\/.*)?$/.exec(pfad)
   // Ein Laufwerkspfad ist nur für win32 aufzulösen; alles andere folgt der Plattform des Aufrufers.
@@ -420,7 +428,7 @@ function setzeZurueck(cwd, pfade, vorher, nachher, git, erlaubt, grund) {
     try {
       if (!erlaubt(pfad)) throw new Error(grund)
       const abs = join(cwd, pfad)
-      const davor = vorher.get(pfad)
+      const davor = vorherMitRettung(pfad, vorher, nachher) // N-735: nie ohne Kopie verwerfen
       if (davor?.bytes) writeFileSync(abs, davor.bytes)
       else if (davor || nachher.get(pfad).xy === "??") rmSync(abs, { force: true })
       else git(["checkout", "--", pfad])
@@ -544,7 +552,7 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen
       if (kontrolleVerdaechtig(z, Date.now() - start)) {
         z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe, Test prüft vermutlich nichts" }
       }
-      for (const [pfad, bytes] of originale) writeFileSync(pfad, bytes)
+      for (const [pfad, bytes] of originale) spieleDateiZurueck(pfad, bytes, plan.texte.get(pfad))
       const wache = pruefeDatenNach(opt.cwd, datenVorher)
       if (wache.daten.length > 0) {
         const text = befundText("in data/", wache.daten, wache.fehler)
@@ -625,75 +633,6 @@ export function legeSicherungAn(pfad, bytes) {
   schreibeAtomar(`${pfad}.mutlauf-orig`, bytes)
 }
 
-// Entscheidung über eine liegengebliebene Sicherung (rein): "lebt" (Schreiber läuft noch), "ohne-marke", "gleich" (Datei ist das
-// Original), "mutant" (Datei ist nachweislich der zuletzt eingespielte Mutant), "fremd" (weder noch: neue Arbeit, nie überschreiben).
-export function beurteileRest({ marke, aktuell, original, lebt, eigenePid = process.pid }) {
-  if (!marke || typeof marke.pid !== "number") return "ohne-marke"
-  if (marke.pid !== eigenePid && lebt(marke.pid)) return "lebt"
-  if (aktuell.equals(original)) return "gleich"
-  if (marke.mutant && sha(aktuell) === marke.mutant) return "mutant"
-  return "fremd"
-}
-
-const RESTGRUND = {
-  lebt: "ein anderer Läufer (PID in der Marke) arbeitet noch an der Datei",
-  "ohne-marke": "keine lesbare Marke `.mutlauf-marke` (Sicherung stammt nicht von diesem Läufer)",
-  fremd: "die Datei ist weder das Original noch der zuletzt eingespielte Mutant (veraltete Sicherung, neue Arbeit?)",
-}
-
-// Ein SIGKILL zwischen Schreiben und Umbenennen in `schreibeAtomar` lässt `<datei>.mutlauf-marke.mutlauf-tmp` neben der Datei liegen
-// (N-13, 09.12.2026: Fragment mit JSON-Namen im Worktree-Wurzelverzeichnis). Entfernt wird nur, wenn kein anderer Schreiber lebt.
-export const FRAGMENT_ENDEN = [".mutlauf-marke.mutlauf-tmp", ".mutlauf-orig.mutlauf-tmp", ".mutlauf-tmp"]
-
-export function raeumeFragmente(pfad, lebt) {
-  const fragmente = FRAGMENT_ENDEN.map((ende) => `${pfad}${ende}`).filter((f) => existsSync(f))
-  if (fragmente.length === 0) return []
-  let marke = null
-  try {
-    marke = JSON.parse(readFileSync(`${pfad}.mutlauf-marke`, "utf8"))
-  } catch {
-    // keine oder kaputte Marke: kein lebender Schreiber nachweisbar
-  }
-  if (marke && typeof marke.pid === "number" && marke.pid !== process.pid && lebt(marke.pid)) return []
-  for (const f of fragmente) unlinkSync(f)
-  return fragmente
-}
-
-// Start nach hartem Abbruch (SIGKILL): liegt `<datei>.mutlauf-orig` da, entscheidet `beurteileRest`. Zurückgespielt wird nur bei
-// „gleich“ und „mutant“; sonst Fehler mit Grund, nichts wird überschrieben (Exit 2). Rückgabe: bereinigte Pfade.
-export function stelleRestWieder(pfade, lebt = prozessLebt) {
-  const wieder = []
-  for (const pfad of pfade) {
-    raeumeFragmente(pfad, lebt)
-    const sicherung = `${pfad}.mutlauf-orig`
-    if (!existsSync(sicherung)) continue
-    let marke = null
-    try {
-      marke = JSON.parse(readFileSync(`${pfad}.mutlauf-marke`, "utf8"))
-    } catch {
-      // keine oder kaputte Marke: „ohne-marke“
-    }
-    let original
-    let art
-    try {
-      original = readFileSync(sicherung)
-      art = beurteileRest({ marke, aktuell: readFileSync(pfad), original, lebt })
-    } catch (e) {
-      throw new Error(`Rest eines abgebrochenen Laufs: Lesen von ${pfad} fehlgeschlagen: ${e.message}`)
-    }
-    if (RESTGRUND[art]) throw new Error(`Rest eines abgebrochenen Laufs: ${sicherung} bleibt liegen, ${RESTGRUND[art]} (Inhalt der Sicherung ist das Original, von Hand prüfen)`)
-    try {
-      if (art === "mutant") writeFileSync(pfad, original)
-      unlinkSync(sicherung)
-      if (existsSync(`${pfad}.mutlauf-marke`)) unlinkSync(`${pfad}.mutlauf-marke`)
-    } catch (e) {
-      throw new Error(`Rest eines abgebrochenen Laufs: Zurückspielen von ${pfad} fehlgeschlagen: ${e.message}`)
-    }
-    wieder.push(pfad)
-  }
-  return wieder
-}
-
 // Kontrolle ohne eigenes tests und ohne --test fährt die tests aller echten Mutanten (wie der Grundlauf).
 export function kontrollenMitTests(mutanten, global) {
   const alle = [...new Set(mutanten.filter((m) => m.aenderungen.length > 0).flatMap((m) => m.tests ?? global))]
@@ -719,7 +658,7 @@ export async function main(argv) {
     for (const a of m.aenderungen) {
       const pfad = normalisierePfad(a.datei, opt.cwd)
       if (!existsSync(pfad)) throw new Error(`Datei fehlt: ${pfad}`)
-      for (const rest of stelleRestWieder([pfad])) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${rest} aus der Sicherung bereinigt`)
+      for (const rest of stelleRestWieder([pfad], prozessLebt)) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${rest} aus der Sicherung bereinigt`)
       originale.set(pfad, readFileSync(pfad))
     }
   }
@@ -761,6 +700,18 @@ export async function main(argv) {
   } finally {
     if (zuruecksetzen().length > 0) throw new Error("Rückspiel kaputt: Dateien prüfen, Sicherungskopien `.mutlauf-orig` sind das Original")
   }
+}
+
+// Rettungskopie vor dem Verwerfen (N-735): Logik in tools/mutationslaeufer-rest.mjs.
+function vorherMitRettung(pfad, vorher, nachher) {
+  rettePfad(pfad, nachher.get(pfad)?.bytes, vorher.get(pfad)?.bytes)
+  return vorher.get(pfad)
+}
+
+// Rückspiel einer mutierten Datei; Kopie vorher, wenn ihr Inhalt weder Mutant noch Original ist (jemand hat sie währenddessen geändert).
+function spieleDateiZurueck(pfad, original, mutantText) {
+  rettePfadFremd(pfad, original, mutantText)
+  writeFileSync(pfad, original)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

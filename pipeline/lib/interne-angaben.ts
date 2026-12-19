@@ -6,7 +6,7 @@
 export const PFLEGE = /daniel|zaiser/i
 
 /** Dateien, in denen das Feld `note` (interne Notiz) nie vorkommen darf, auch ohne Namen im Text. */
-const NOTIZ_DATEIEN = /^(releases|woche|woche-kacheln)\.json$/
+const NOTIZ_DATEIEN = /^(releases|woche|woche-kacheln|saison-kopf)\.json$/
 
 interface Ausnahme {
   /** Dateipfad unter `public/data`, mit `/`. */
@@ -22,7 +22,7 @@ export const NAMEN_AUSNAHMEN: readonly Ausnahme[] = [
   { datei: /^synonyme\.json$/, felder: ['*'] },
   { datei: /^synopses\/[^/]+\.json$/, felder: ['de', 'en', 'satz'] },
   { datei: /^folgen\/[^/]+\.json$/, felder: ['f'] },
-  { datei: /^(cartoons|ohne-synchro|ohne-synchro-namen|titles|titles-core)\.json$/, felder: ['slug', 'url', 'titleDe', 'titleEn', 'titleRomaji'] },
+  { datei: /^(cartoons|ohne-synchro|ohne-synchro-namen|titles|titles-core|saison-kopf)\.json$/, felder: ['slug', 'url', 'titleDe', 'titleEn', 'titleRomaji'] },
 ]
 
 function erlaubt(datei: string, feld: string): boolean {

@@ -24,7 +24,7 @@ export function aufrufAlter(befehle: string[]): { befehl: string; alter: number 
   for (const text of befehle)
     for (const zeile of text.split('\n')) {
       const teile = zeile.trim().split(/\s+/)
-      const i = teile.findIndex((t) => /^data:justwatch(-cartoons)?$/.test(t))
+      const i = teile.findIndex((t) => /^data:justwatch(-cartoons|-nachlese)?$/.test(t))
       if (i >= 0) erg.push({ befehl: zeile.trim(), alter: abrufAlterTage(teile.slice(i + 1)) })
     }
   return erg
@@ -34,7 +34,7 @@ export function aufrufAlter(befehle: string[]): { befehl: string; alter: number 
 function ladeBefehle(): string[] {
   const skripte = Object.entries(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts as Record<string, string>)
   const befehle = skripte
-    .filter(([name, s]) => /^data:justwatch(-cartoons)?$/.test(name) && /fetch-justwatch-audio/.test(s))
+    .filter(([name, s]) => /^data:justwatch(-cartoons|-nachlese)?$/.test(name) && /fetch-justwatch-audio/.test(s))
     .map(([, s]) => s.replace(/^.*?pipeline\/fetch-justwatch-audio\.ts/, 'data:justwatch'))
   const ordner = join(ROOT, '.github', 'workflows')
   for (const datei of readdirSync(ordner).filter((d) => d.endsWith('.yml'))) {

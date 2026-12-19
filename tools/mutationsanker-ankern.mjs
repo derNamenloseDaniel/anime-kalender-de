@@ -5,28 +5,37 @@
  * anderen Dateien bleiben; nicht gefundene und mehrdeutige Anker (auch ohne `zeile`, N-485) bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
  * Beide Listenformate (Anker mit `datei`/`zeile` oben im Mutanten oder in `aenderungen`) liest dieselbe Objektsuche; auch neue Listen des Zweigs
  * werden nachgezogen (N-485: die Ist-Zeile ist immer die der Suche, ein Anker im Endstand bleibt unberührt).
- * Mehrdeutiger Suchtext (mehrere Fundstellen), dessen `zeile` keine mehr trifft: der Treffer, der der alten `zeile` am nächsten liegt, gilt (N-344);
- * gleich weit davor und danach: keine Wahl, Meldung mit den gleich nahen Zeilen, der Anker bleibt.
+ * Mehrdeutiger Suchtext (mehrere Fundstellen), dessen `zeile` keine mehr trifft: gilt nur der einzige Treffer im Nachbarbereich (NACHBARBEREICH Zeilen) der alten `zeile` (N-766;
+ * vorher der nächste, N-344, was bei kurzem oder doppeltem Text still auf die falsche Zeile rutschte); sonst keine Wahl: Meldung „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“, der Anker bleibt, Exit 1.
  * Aufruf: node tools/mutationsanker.mjs --ankern [<datei>]   (ohne <datei> alle Anker aller Listen; Exit 1, wenn ein Anker nicht verankert werden kann)
  */
 import { findeStelle, normalisierePfad, trefferZeilen } from './mutationslaeufer.mjs'
 import { objektSpannen, setzeZeile } from './mutationsanker-schieben.mjs'
 import { REGEL_DATEI, REGEL_MUSTER } from './mutantenname-regelzeile.mjs'
 
-/** Die Trefferzeilen mit dem kleinsten Abstand zu `soll` (eine = klarer nächster Treffer, mehrere = Gleichstand, keine = keine Treffer). */
-export function naechsteZeilen(zeilen, soll) {
-  const nah = Math.min(...zeilen.map((z) => Math.abs(z - soll)))
-  return zeilen.filter((z) => Math.abs(z - soll) === nah)
+const MEHRDEUTIG = 'mehrdeutig: '
+
+/** Nachbarbereich (Zeilen vor und nach der alten `zeile`), in dem genau ein Treffer liegen muss, damit ein mehrdeutiger Anker verschoben wird (N-766). */
+export const NACHBARBEREICH = 30
+
+/** Treffer im Nachbarbereich der alten `zeile`; nur genau einer gilt als eindeutig (sonst null): der „nächste“ Treffer rutschte bei kurzem oder doppeltem Suchtext still auf die falsche Zeile (N-766). */
+export function eindeutigeZeile(zeilen, soll) {
+  const nah = zeilen.filter((z) => Math.abs(z - soll) <= NACHBARBEREICH)
+  return nah.length === 1 ? nah[0] : null
 }
 
-/** Stelle eines Ankers: findeStelle; trifft die `zeile` bei mehreren Fundstellen keinen Treffer mehr, gilt der der alten `zeile` nächste (Gleichstand: Fehler, nichts wird gewählt). */
+/** Stelle eines Ankers: findeStelle; trifft die `zeile` bei mehreren Fundstellen keinen Treffer mehr, gilt der einzige Treffer im Nachbarbereich der alten `zeile`, sonst Abbruch (`kandidaten`: die Treffer im Nachbarbereich, ohne solche alle). */
 function stelleDesAnkers(quelle, a) {
   const stelle = findeStelle(quelle, a)
   if (!stelle.fehler?.startsWith('nicht gefunden auf Zeile')) return stelle
-  const nah = naechsteZeilen(trefferZeilen(quelle, a), a.zeile)
-  if (nah.length !== 1) return { fehler: `${stelle.fehler}; Gleichstand zwischen den gleich nahen Treffern auf Zeile ${nah.join(', ')}` }
+  const zeilen = trefferZeilen(quelle, a)
+  const ist = eindeutigeZeile(zeilen, a.zeile)
+  if (ist === null) {
+    const nah = zeilen.filter((z) => Math.abs(z - a.zeile) <= NACHBARBEREICH)
+    return { fehler: stelle.fehler, kandidaten: nah.length ? nah : zeilen }
+  }
   // Fehler der Stelle (z. B. zwei Treffer auf der nächsten Zeile ohne nr) bleibt im Ergebnis stehen, `verrutscht` wird dann nie gelesen.
-  return { ...findeStelle(quelle, { ...a, zeile: nah[0] }), verrutscht: { ist: nah[0] } }
+  return { ...findeStelle(quelle, { ...a, zeile: ist }), verrutscht: { ist } }
 }
 
 /**
@@ -39,13 +48,20 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
   let geaendert = 0
   let ergebnis = ''
   let ende = 0
-  for (const [von, bis] of objektSpannen(listeText)) {
+  const spannen = objektSpannen(listeText)
+  for (const [i, [von, bis]] of spannen.entries()) {
     const stueck = listeText.slice(von, bis)
     const a = JSON.parse(stueck)
     if (typeof a.datei !== 'string' || typeof a.suche !== 'string' || typeof a.ersetze !== 'string' || (a.zeile !== undefined && !Number.isInteger(a.zeile))) continue
     if (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad) continue
     const quelle = lies(a.datei)
     const stelle = quelle === null ? { fehler: 'Datei fehlt' } : stelleDesAnkers(quelle, a)
+    if (stelle.kandidaten) {
+      const objekte = spannen.map(([v, b]) => JSON.parse(listeText.slice(v, b)))
+      const traeger = namensTraeger(spannen, objekte, i)
+      fehler.push(`${MEHRDEUTIG}#${traeger < 0 ? '?' : objekte[traeger].name} Kandidaten Zeile ${stelle.kandidaten.join(', ')} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile})`)
+      continue
+    }
     if (stelle.fehler) {
       fehler.push(`${a.datei}: Anker „${a.suche.slice(0, 60)}“ (${a.zeile === undefined ? 'ohne zeile' : `zeile ${a.zeile}`}) bleibt: ${stelle.fehler}`)
       continue
@@ -71,7 +87,7 @@ export function ankereAlle(listen, lies, schreibe, ausgelassen = new Set(), nurD
     geaendert += r.geaendert
     namenMit += n.namenMit
     namenOhne += n.namenOhne
-    fehler.push(...r.fehler.map((f) => `${name}: ${f}`))
+    fehler.push(...r.fehler.map((f) => (f.startsWith(MEHRDEUTIG) ? `${MEHRDEUTIG}${name}${f.slice(MEHRDEUTIG.length)}` : `${name}: ${f}`)))
     if (n.text !== text) schreibe(name, n.text)
   }
   return { geaendert, fehler, namenMit, namenOhne }

@@ -149,23 +149,33 @@
 - titel: "Sekiro: No Defeat"
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
-  verworfen: Zitat nennt keine deutsche Synchro
-- titel: SSS-Class Revival Hunter
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt keine deutsche Synchro
+  anilistId: 197620
+  anbieter: Crunchyroll
+  zitat: "Darüber hinaus erhalten »Sekiro: No Defeat«, »SSS-Class Revival Hunter«, »The Guy She Was Interested In Wasn’t a Guy at All« sowie die Fortsetzungen von »Lord of Mysteries«, »Marriagetoxin«, »Spice and Wolf«, »The World’s Finest Assassin« und »I Got a Cheat Skill in Another World« eine deutsche Vertonung."
 - titel: The Guy She Was Interested In Wasn’t a Guy at All
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
-  verworfen: Zitat nennt keine deutsche Synchro
+  anilistId: 186822
+  anbieter: Crunchyroll
+  zitat: "Darüber hinaus erhalten »Sekiro: No Defeat«, »SSS-Class Revival Hunter«, »The Guy She Was Interested In Wasn’t a Guy at All« sowie die Fortsetzungen von »Lord of Mysteries«, »Marriagetoxin«, »Spice and Wolf«, »The World’s Finest Assassin« und »I Got a Cheat Skill in Another World« eine deutsche Vertonung."
+- titel: SSS-Class Revival Hunter
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  verworfen: Titel 216624 hat schon eine Ankündigung (data/ankuendigungen.yaml)
 - titel: Spice and Wolf – Staffel 2
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
-  verworfen: Zitat nennt keine deutsche Synchro
+  verworfen: Titel nicht im Katalog
+  zitat: "Darüber hinaus erhalten »Sekiro: No Defeat«, »SSS-Class Revival Hunter«, »The Guy She Was Interested In Wasn’t a Guy at All« sowie die Fortsetzungen von »Lord of Mysteries«, »Marriagetoxin«, »Spice and Wolf«, »The World’s Finest Assassin« und »I Got a Cheat Skill in Another World« eine deutsche Vertonung."
+  anbieter: Crunchyroll
+  plattform: crunchyroll
 - titel: The World’s Finest Assassin – Staffel 2
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
-  verworfen: Zitat nennt keine deutsche Synchro
+  verworfen: Titel nicht im Katalog
+  zitat: "Darüber hinaus erhalten »Sekiro: No Defeat«, »SSS-Class Revival Hunter«, »The Guy She Was Interested In Wasn’t a Guy at All« sowie die Fortsetzungen von »Lord of Mysteries«, »Marriagetoxin«, »Spice and Wolf«, »The World’s Finest Assassin« und »I Got a Cheat Skill in Another World« eine deutsche Vertonung."
+  anbieter: Crunchyroll
+  plattform: crunchyroll
 - titel: Dengeki Daisy
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"

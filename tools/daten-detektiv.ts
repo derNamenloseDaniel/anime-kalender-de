@@ -22,7 +22,7 @@ import type { Regel } from './daten-detektiv/regel.ts'
 import { regelnQuellen } from './daten-detektiv/regeln-quellen.ts'
 import { regelnTermine } from './daten-detektiv/regeln-termine.ts'
 import { regelnTitel } from './daten-detektiv/regeln-titel.ts'
-import { BEKANNT_PFAD } from './daten-detektiv/wache.ts'
+import { BEKANNT_PFAD, ladeOffen } from './daten-detektiv/wache.ts'
 import { wacheLauf } from './daten-detektiv/wache-lauf.ts'
 import { datenstand, juengsteHanddaten } from './daten-detektiv/datenstand.ts'
 import { todayIso } from '../shared/time.ts'
@@ -40,7 +40,7 @@ function main(): void {
   let regeln: Regel[] = [...regelnTermine(b), ...regelnTitel(b), ...regelnQuellen(b)]
   if (nur) regeln = regeln.filter((r) => nur.includes(r.id))
   const stand = datenstand(b.meta.generatedAt, juengsteHanddaten(WURZEL))
-  if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wacheLauf(regeln, heute, process.argv, BEKANNT_PFAD, console.log, stand)
+  if (process.argv.includes('--wache') || process.argv.includes('--bekannt-schreiben')) return wacheLauf(regeln, heute, process.argv, BEKANNT_PFAD, console.log, stand, ladeOffen())
   console.log(stand.zeile)
 
   for (const r of sortiertNachHebel(regeln)) {

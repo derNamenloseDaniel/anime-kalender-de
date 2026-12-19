@@ -37,6 +37,33 @@
     - https://www.crunchyroll.com/de/series/GRE50KV36
     - https://www.crunchyroll.com/de/news/seasonal-lineup/2026/9/15/crunchyroll-deutsche-synchros-herbst-2026
 
+# Aoashi Staffel 2, deutsche Fassung: Crunchyrolls Katalog (Abruf 13.12.2026, `data/crunchyroll-dub.json`, Staffel „Staffel 2“ der Serie G4PH0WX5J)
+# führt acht deutsche Folgen mit `verfuegbarAb` 25.10., 01.11., 08.11., 15.11., 22.11., 29.11., 06.12. und 13.12.2026 (jeweils Sonntag).
+# Anime2You (26.10.2026): „Simulcast: Jeden Sonntag um 11:00 Uhr“; der Katalog stempelt ab 29.11. 09:00 UTC, deshalb keine Uhrzeit hier.
+# Der Eintrag ersetzt den abgeleiteten Termin, der am 19.12.2026 entfiel, weil AniList die Folgenzahl nicht mehr führt
+# (Block älter als 21 Tage, `termineAusJuengstem`). Keine Folgenzahl und kein `lastEpisodeDate`: nicht belegt.
+- slug: aoashi-staffel-2-crunchyroll-de-2026-10-25
+  anilistId: 191788
+  titleDe: "Aoashi Staffel 2"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/aoashi
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-10-25"
+    observed:
+      1: "2026-10-25"
+      2: "2026-11-01"
+      3: "2026-11-08"
+      4: "2026-11-15"
+      5: "2026-11-22"
+      6: "2026-11-29"
+      7: "2026-12-06"
+      8: "2026-12-13"
+  note: "Die deutsche Synchro läuft bei Crunchyroll seit dem 25.10.2026, sonntags eine neue Folge (Katalog: acht Folgen bis 13.12.2026)."
+  sources:
+    - https://www.crunchyroll.com/de/aoashi
+    - https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/
+
 - slug: dragon-ball-daima-rtlplus
   anilistId: 170083
   search: "Dragon Ball Daima"

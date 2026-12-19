@@ -532,9 +532,16 @@ try {
 
   // Der echte Bestand liegt in der Grenze; im Hauptordner (mit fremden Worktrees auf der Platte) kommt dieselbe Zahl heraus.
   const echt = spawnSync(process.execPath, [werkzeug], { encoding: 'utf8', windowsHide: true })
-  assert.equal(echt.status, 0, `der echte Bestand liegt in der Grenze: ${echt.stderr}`)
-  assert.match(echt.stdout, /^Uhr in Tests in Ordnung: \d+ Vorkommen, höchstens \d+ erlaubt\.$/m)
-  console.log('Alle Prüfungen grün.')
+  // Exit 3 = main nicht holbar (PR nach zug, tools/ratsche-main.mjs): kein Urteil. Der Test endet dann selbst mit 3 (nicht prüfbar, Netz),
+  // statt ein Assertion-Rot zu werfen; tests-alle wiederholt ihn einmal. Jedes andere Ergebnis wird wie bisher geprüft.
+  if (echt.status === 3) {
+    console.error(echt.stderr)
+    process.exitCode = 3
+  } else {
+    assert.equal(echt.status, 0, `der echte Bestand liegt in der Grenze: ${echt.stderr}`)
+    assert.match(echt.stdout, /^Uhr in Tests in Ordnung: \d+ Vorkommen, höchstens \d+ erlaubt\.$/m)
+    console.log('Alle Prüfungen grün.')
+  }
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }

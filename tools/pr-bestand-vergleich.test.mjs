@@ -106,6 +106,16 @@ export function pruefe(name) {
   for (const n of treffer.filter((t) => t.includes('@'))) console.log('QUARANTAENE ' + JSON.stringify({ titleId: Number(n.split('@')[1]), pruefung: name, grund: 'Kulisse' }))
   // Ein Name in ohne-zeile.txt lässt die Schlusszeile weg (Prüfung ohne das Ausgabeformat).
   const ohneZeile = lies(${JSON.stringify(`${CACHE}/ohne-zeile.txt`)}).includes(name)
+  // Ein Eintrag „name=3,0“ in netz.txt: Exit-Codes je Lauf dieser Prüfung der Reihe nach (PR-Bau und Basis zusammen gezählt, der letzte gilt weiter); Exit 3 ohne Zeile „VERSTÖSSE“.
+  const netz = lies(${JSON.stringify(`${CACHE}/netz.txt`)}).find((n) => n.startsWith(name + '='))
+  if (netz) {
+    const codes = netz.split('=')[1].split(',').map(Number)
+    const lauf = readFileSync(${SPUR_JS}, 'utf8').split('\\n').filter((z) => z.endsWith(':' + name)).length
+    if (codes[Math.min(lauf, codes.length) - 1] === 3) {
+      console.log('nicht prüfbar (Netz): ' + name)
+      process.exit(3)
+    }
+  }
   if (zahl === 0) {
     console.log('  - geprüft ' + name)
     if (!ohneZeile) console.log('VERSTÖSSE: 0')
@@ -163,7 +173,7 @@ const LISTE = ['pruef/a.mjs', 'pruef/b.mjs', 'pruef/c.mjs']
 git('init', '-q', '-b', 'main')
 
 /** Ein Basis-Commit (bauRot: was der Basisbau rot macht) und darauf der PR-Stand (prListe, prRot = Ausgabe des PR-Baus). */
-function fall({ bauRot = [], kaputt = false, cacheRot = [], prListe = LISTE, prRot = [], prNach = [], bauKaputtMitQuarantaene = false, schreibt = [], restNeu = [], ohneZeile = [] }) {
+function fall({ bauRot = [], kaputt = false, cacheRot = [], prListe = LISTE, prRot = [], prNach = [], bauKaputtMitQuarantaene = false, schreibt = [], restNeu = [], ohneZeile = [], netz = [] }) {
   schreibe('package.json', paket(REST))
   schreibe('tools/check-bestand-liste.txt', `# Kulisse\n${LISTE.join('\n')}\n`)
   schreibe('bau-rot.txt', bauRot.join('\n'))
@@ -184,10 +194,12 @@ function fall({ bauRot = [], kaputt = false, cacheRot = [], prListe = LISTE, prR
   schreibe('aus/schreibt.txt', schreibt.join('\n'))
   schreibe(`${CACHE}/rot.txt`, cacheRot.join('\n'))
   schreibe(`${CACHE}/ohne-zeile.txt`, ohneZeile.join('\n'))
+  schreibe(`${CACHE}/netz.txt`, netz.join('\n'))
   writeFileSync(spur, '')
   const r = spawnSync(process.execPath, [skript, basis], {
     cwd: k,
     encoding: 'utf8',
+    env: { ...process.env, NETZ_WIEDERHOLEN_PAUSE_S: '0.05' },
   })
   const zeilen = readFileSync(spur, 'utf8').trim().split('\n').filter(Boolean)
   // Nach jedem Lauf: Worktree entfernt, geteilte Ordner unversehrt.
@@ -367,6 +379,35 @@ try {
   e = fall({ prRot: ['pruef/b.mjs@77'], bauKaputtMitQuarantaene: true })
   assert.equal(e.status, 1, e.aus)
   assert.match(e.aus, /keine Quarantäne: die Fehler tragen keine neue Titel-Kennung/)
+  // Netz (Exit 3, keine Zeile „VERSTÖSSE“): Netz kurz weg (3, dann 0) → genau eine Wiederholung, grün, keine Gegenprobe; zwei Prüfungen je Rolle.
+  e = fall({ netz: ['check:r1=3,0', 'check:r3=3,0'] })
+  assert.equal(e.status, 0, e.aus)
+  assert.deepEqual(e.pr, ['check:r1', 'check:r1', 'check:r2', 'check:r3', 'check:r3', 'pruef/a.mjs', 'pruef/b.mjs', 'pruef/c.mjs'], 'beide Netz-Prüfungen liefen zweimal (eine Wiederholung)')
+  assert.equal(e.gebaut, false, 'Netz kurz weg: grün, keine Gegenprobe')
+  assert.match(e.aus, /^Exit 3 \(Netz\): check:r1 einmal wiederholt nach 0\.05 s\.$/m)
+  // Netz bleibt weg (zweimal 3): rot, nie grün, keine Zählung und der wahre Grund statt „Zeile fehlt“; im PR-Bau genau zwei Läufe, keine Schleife.
+  e = fall({ netz: ['check:r1=3,3,3,3', 'check:r3=3,3,3,3'] })
+  assert.equal(e.status, 1, e.aus)
+  for (const n of ['check:r1', 'check:r3']) {
+    assert.equal(e.pr.filter((z) => z === n).length, 2, `${n}: ein Lauf und eine Wiederholung im PR-Bau`)
+    assert.match(e.aus, new RegExp(`::warning::${n}: nicht prüfbar \\(Netz\\), auch nach einer Wiederholung \\(Exit 3\\); kein Urteil, keine Zählung, bleibt rot\\.`))
+    assert.doesNotMatch(e.aus, new RegExp(`::error::${n}: Zeile`))
+  }
+  assert.match(e.aus, /check:r1 \(nicht zählbar\)/)
+  // Prüfungen der Liste (Pool in check-logic-alle.mjs wiederholt): kurz weg → grün; bleibt weg → rot mit Namen ohne Zusatz „(nicht prüfbar (Netz))“, nicht zählbar.
+  e = fall({ netz: ['pruef/a.mjs=3,0', 'pruef/c.mjs=3,0'] })
+  assert.equal(e.status, 0, e.aus)
+  assert.equal(e.pr.filter((z) => z === 'pruef/a.mjs').length, 2, 'Liste: eine Wiederholung durch den Pool')
+  e = fall({ netz: ['pruef/a.mjs=3,3,3,3', 'pruef/c.mjs=3,3,3,3'] })
+  assert.equal(e.status, 1, e.aus)
+  assert.match(e.aus, /::warning::pruef\/a\.mjs: nicht prüfbar \(Netz\), auch nach einer Wiederholung/)
+  assert.match(e.aus, /pruef\/a\.mjs \(nicht zählbar\)/)
+  assert.match(e.aus, /pruef\/c\.mjs \(nicht zählbar\)/)
+  assert.deepEqual(e.basis, ['pruef/a.mjs', 'pruef/a.mjs', 'pruef/c.mjs', 'pruef/c.mjs'], 'die Gegenprobe findet die Namen ohne Zusatz und fährt sie (mit Pool-Wiederholung)')
+  // Echtes Urteil (Exit 1) wird nie wiederholt: ein einziger Lauf, gezählt wie bisher.
+  e = fall({ bauRot: ['check:r2', 'check:r3'], prRot: ['check:r2', 'check:r3'] })
+  assert.equal(e.status, 0, e.aus)
+  for (const n of ['check:r2', 'check:r3']) assert.equal(e.pr.filter((z) => z === n).length, 1, `${n}: Exit 1 wird nicht wiederholt`)
 } finally {
   unlinkSync(join(k, 'node_modules'))
   rmSync(k, { recursive: true, force: true })

@@ -33,9 +33,12 @@ type Slot = { deps?: readonly unknown[]; aufraeumen?: void | (() => void) }
 const intern = (React as unknown as Record<string, { H: unknown }>).__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
 function hakenLauf<A extends unknown[]>(hook: (...a: A) => void) {
   const slots: Slot[] = []
+  const merker: Array<{ current: unknown }> = []
   const render = (...args: A) => {
     let i = 0
+    let j = 0
     intern.H = {
+      useRef: (anfang: unknown) => (merker[j++] ??= { current: anfang }),
       useEffect: (f: () => void | (() => void), deps: readonly unknown[]) => {
         const s = (slots[i] ??= {})
         i++
@@ -63,9 +66,10 @@ const trigun = titel(900102, 'Trigun', { dubConfidence: 'low', streams: [] })
 
 console.log('Titelwechsel im offenen Panel:')
 const lauf = hakenLauf(useTitelwechsel)
+panel.scrollTop = 777
 lauf.render(900101, bebop, true)
 gleich('geöffnet: Tab heißt wie der Titel (mit Termin)', dok.title, 'Cowboy Bebop auf Deutsch: Synchro, Streaming und Termine')
-gleich('gesucht wird das Detail-Panel', anfragen[0], '[data-panel="titel"]')
+gleich('geöffnet: das frische Panel steht oben, es wird nicht gesucht und nicht angefasst (N-666: erzwang ein Layout)', [anfragen.length, panel.scrollTop], [0, 777])
 
 panel.scrollTop = 480
 lauf.render(900101, bebop, true)
@@ -74,6 +78,7 @@ gleich('gleicher Titel, neuer Durchlauf: nicht nach oben', panel.scrollTop, 480)
 /* „Ähnliche Titel“, `wechsleZu`, Link: alle ändern nur die Adresse und damit `titleId`. */
 lauf.render(900102, trigun, false)
 gleich('Wechsel (Ähnliche Titel): Panel oben', panel.scrollTop, 0)
+gleich('Wechsel: gesucht wird das Detail-Panel', anfragen[0], '[data-panel="titel"]')
 gleich('Wechsel: Tab heißt wie der neue Titel (Format der Teilseite, ohne Termin)', dok.title, 'Trigun: Stand der deutschen Synchro')
 gleich('Tab-Titel = Teilseiten-Format', dok.title, tabTitel(trigun, false))
 
@@ -103,7 +108,9 @@ lauf.render(900104, undefined, false)
 gleich('Titel lädt: Panel oben', panel.scrollTop, 0)
 gleich('Titel lädt: Tab ist der Grundtitel, nicht der vorige Titel', dok.title, GRUNDTITEL)
 
+panel.scrollTop = 150
 lauf.render(900101, bebop, false)
+gleich('Rückwechsel zum ersten Titel: Panel oben (der Merker folgt jedem Wechsel)', panel.scrollTop, 0)
 gleich('ohne Termin: kein „und Termine“', dok.title, 'Cowboy Bebop auf Deutsch: Synchro und Streaming')
 
 lauf.schliessen()

@@ -16,6 +16,7 @@
  */
 const vm = require('node:vm')
 const { lies } = require('./test-kulisse-amazon.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -29,7 +30,7 @@ const MIN = 60 * 1000
 const ID = 'B0CVFNLP9D'
 const URL_RAILGUN = `https://www.amazon.de/gp/video/detail/${ID}`
 const GRUND = 'Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden'
-const amazon = lies('amazon.js')
+const amazon = amazonQuelltext()
 const zeichnen = lies('amazon-knopf-zeichnen.js')
 
 const schneide = (quelle, muster) => {

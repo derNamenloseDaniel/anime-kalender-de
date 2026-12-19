@@ -11,6 +11,7 @@
  */
 const vm = require('node:vm')
 const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -19,7 +20,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 const ALT = 'B0D98PQ1FW'
 const NEU = 'B07YTGVXC6'
 

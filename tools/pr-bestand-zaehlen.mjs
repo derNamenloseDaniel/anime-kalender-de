@@ -23,6 +23,15 @@ export function zaehleOderMelde(name, ausgabe, melde = console.log) {
   }
 }
 
+/**
+ * Eine Prüfung, die auch nach der einen Wiederholung mit Exit 3 endete (nicht prüfbar, Netz; tools/netz-exit.mjs), schreibt keine Zeile „VERSTÖSSE“ (nie „VERSTÖSSE: 0“).
+ * Statt der Fehlermeldung „Zeile fehlt“ meldet diese Funktion den wahren Grund und liefert NaN: nicht zählbar, also nie geerbt und nie grün.
+ */
+export function netzOhneZaehlung(name, melde = console.log) {
+  melde(`::warning::${name}: nicht prüfbar (Netz), auch nach einer Wiederholung (Exit 3); kein Urteil, keine Zählung, bleibt rot.`)
+  return NaN
+}
+
 /** Zahl für Meldungen: NaN (Zeile „VERSTÖSSE“ fehlt, meist ein Absturz) heißt „nicht zählbar“, nie „NaN“. */
 export const zahlText = (zahl) => (Number.isNaN(zahl) ? 'nicht zählbar' : String(zahl))
 

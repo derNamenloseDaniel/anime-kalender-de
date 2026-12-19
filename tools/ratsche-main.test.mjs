@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { schuldsuche } from './zug.mjs'
-import { MAIN_HINWEIS, NEU_ZEILE, basisIstZug, minimumGrenzen, mitMainFehlern, vorladeMain, wirksameGrenzen, wirksamOderNull } from './ratsche-main.mjs'
+import { MAIN_HINWEIS, NEU_ZEILE, basisIstZug, minimumGrenzen, mitMainFehlern, netzZeile, ratscheExit, ratscheFehlerExit, vorladeMain, wirksameGrenzen, wirksamOderNull } from './ratsche-main.mjs'
 
 const ZUG = { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' }
 // Scheinrepo für Teil 1: nur ein `.git`-Ordner, damit gitWurzel ihn findet; git selbst ist gespielt.
@@ -64,7 +64,33 @@ assert.throws(() => wirksameGrenzen(eigen, 't/g.json', { cwd: R, env: ZUG, git: 
   const zeilen = []
   assert.equal(wirksamOderNull(eigen, 't/g.json', { cwd: R, env: ZUG, git: spielGit({ main: {}, da: false, holbar: false }).git }, (z) => zeilen.push(z)), null)
   assert.match(zeilen.join('\n'), /kein Urteil möglich/)
+  // Netz (Abruf scheitert): eigene Zeile „Netz: …“, Exit 3 (Soll-Literal, nicht die Konstante).
+  assert.match(zeilen.join('\n'), /^Netz: origin\/main fehlt und ließ sich nicht holen \(kein Netz\): nicht prüfbar, kein Urteil möglich \(Exit 3, PR nach zug/)
+  assert.equal(ratscheExit(), 3, 'Abruf gescheitert: Exit 3 (nicht prüfbar)')
+  assert.equal(wirksamOderNull(eigen, 't/g.json', { cwd: R, env: ZUG, git: spielGit({ main: { libGesamt: 139 } }).git }).libGesamt, 139, 'erreichbar: Minimum aus eigener Grenze und main')
+  assert.equal(ratscheExit(), 1, 'nach einem Erfolg wieder 1 (kein Netz-Rest)')
+  // Remote erreichbar, aber main fehlt auch nach dem Holen: kein Netzfehler, bleibt rot (Exit 1, Zeile ohne „Netz:“).
+  const ohneMain = []
+  assert.equal(wirksamOderNull(eigen, 't/g.json', { cwd: R, env: ZUG, git: spielGit({ main: {}, da: false, bringt: false }).git }, (z) => ohneMain.push(z)), null)
+  assert.match(ohneMain.join('\n'), /^✖ Grenze auf origin\/main nicht lesbar \(origin\/main fehlt auch nach dem Holen\)/)
+  assert.doesNotMatch(ohneMain.join('\n'), /Netz:/)
+  assert.equal(ratscheExit(), 1, 'main fehlt nach dem Holen: Exit 1')
+  assert.equal(ratscheFehlerExit(Object.assign(new Error('x'), { netz: true })), 3)
+  assert.equal(ratscheFehlerExit(new Error('x')), 1)
+  assert.equal(netzZeile(new Error('a\nb')), 'Netz: a: nicht prüfbar, kein Urteil möglich (Exit 3, PR nach zug, tools/ratsche-main.mjs).')
 }
+assert.equal(
+  (() => {
+    try {
+      wirksameGrenzen(eigen, 't/g.json', { cwd: R, env: ZUG, git: spielGit({ main: {}, da: false, holbar: false }).git })
+    } catch (e) {
+      return e.netz
+    }
+  })(),
+  true,
+  'Abruffehler trägt netz: true',
+)
+assert.throws(() => wirksameGrenzen(eigen, 't/g.json', { cwd: R, env: ZUG, git: spielGit({ main: {}, da: false, bringt: false }).git }), (e) => e.netz === undefined, 'fehlt nach dem Holen: kein Netzfehler')
 assert.equal(wirksameGrenzen(eigen, join(tmpdir(), 'ohne-repo-kulisse', 'g.json'), { cwd: R, env: ZUG, git: () => assert.fail('außerhalb kein git') }), eigen, 'Grenzdatei außerhalb des Repos')
 assert.deepEqual(wirksameGrenzen(eigen, join(R, 't/g.json'), { cwd: R, env: ZUG, git: spielGit({ main: { libGesamt: 1 } }).git }).libGesamt, 1, 'absoluter Pfad im Repo')
 assert.equal(wirksameGrenzen(eigen, 't/g.json', { cwd: R, env: ZUG, git: spielGit({ main: null }).git }), eigen, 'neue Ratsche, auf main noch keine Datei')
@@ -143,11 +169,18 @@ try {
   console.log('  ✓ mit Test grün')
 
   git('update-ref', '-d', 'refs/ratsche/main')
-  rmSync(fern, { recursive: true, force: true })
+  git('remote', 'set-url', 'origin', `${fern}-weg`) // Remote nicht erreichbar (Pfad existiert nicht)
   r = lauf(ZUG)
-  assert.equal(r.status, 1, `main nicht holbar: rot (fail closed): ${r.stdout}${r.stderr}`)
-  assert.match(r.stderr, /Basis nicht lesbar \(origin\/main fehlt/)
-  console.log('  ✓ main nicht holbar: rot')
+  assert.equal(r.status, 3, `main nicht holbar (Remote weg): Exit 3 = nicht prüfbar (Netz), nie grün: ${r.stdout}${r.stderr}`)
+  assert.match(r.stderr, /^Netz: origin\/main fehlt und ließ sich nicht holen/m)
+  assert.doesNotMatch(r.stderr, /Basis nicht lesbar/)
+  console.log('  ✓ main nicht holbar (Remote weg): Exit 3 mit Netz-Zeile')
+  // Gegenstück: Remote wieder da, Verstoß bleibt Exit 1 (Soll-Literal).
+  git('remote', 'set-url', 'origin', fern)
+  r = lauf(ZUG)
+  assert.equal(r.status, 1, `Remote erreichbar, Verstoß: Exit 1: ${r.stdout}${r.stderr}`)
+  assert.doesNotMatch(r.stderr, /Netz:/)
+  console.log('  ✓ Remote erreichbar mit Verstoß: Exit 1, keine Netz-Zeile')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
   rmSync(fern, { recursive: true, force: true })

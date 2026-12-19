@@ -1,0 +1,30 @@
+[
+  {
+    "name": "maengel-regeln.ts tv-sichtung-ohne-folge: Handliste ignoriert, jede Sichtung ohne Nummer gilt als erklärt",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined)", "ersetze": "'folgentitel-in-keiner-quelle'", "zeile": 247 }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts tv-sichtung-ohne-folge: Handliste wirkt nie",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "(k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined)", "ersetze": "undefined", "zeile": 247 }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts tv-sichtung-ohne-folge: Ausnahme gilt auch ohne Sichtung (Zählregel ignoriert)",
+    "aenderungen": [
+      { "datei": "pipeline/lib/maengel-regeln.ts", "suche": "zaehle: (t, k) => k.tvOhneFolge.has(t.id), ausnahme:", "ersetze": "zaehle: (t, k) => !k.tvOhneFolge.has(t.id) || k.tvFolgeOhneQuelle[t.id] !== undefined, ausnahme:", "zeile": 247 }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "13-12-maengel.ts baueKontext: Handliste Folgentitel ohne Quelle nicht verdrahtet",
+    "aenderungen": [
+      { "datei": "pipeline/bau/13-12-maengel.ts", "suche": "tvFolgeOhneQuelle: readJson(TV_FOLGE_OHNE_QUELLE_DATEI, {}),", "ersetze": "tvFolgeOhneQuelle: {},", "zeile": 106 }
+    ],
+    "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
+  }
+]

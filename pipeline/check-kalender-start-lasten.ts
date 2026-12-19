@@ -96,6 +96,15 @@ pruefe('Karte: Staffelzählung, Folge 1 der Staffel', neuAnKarte(TERMINE, 3, 0, 
 pruefe('Karte: zweiter Titel, bis 1 → 1 neu', neuAnKarte(TERMINE, 2, 1, karte(TERMINE[5]!), HEUTE, JETZT), 1)
 pruefe('Karte: leere Karte 0', neuAnKarte(TERMINE, 2, 1, [], HEUTE, JETZT), 0)
 
+// Der Merker je Liste: wächst dieselbe Liste, zählt der neue Termin sofort mit.
+const WACHSEND: Termin[] = [t(1, '2026-12-01', 3), t(2, '2026-12-01', 8)]
+pruefe('Merker: erste Frage Titel 1', neuesteErschienen(WACHSEND, 1, HEUTE, JETZT), 3)
+WACHSEND.push(t(1, '2026-12-02', 4), t(2, '2026-12-02', 9))
+pruefe('Merker: Liste gewachsen, Titel 1', neuesteErschienen(WACHSEND, 1, HEUTE, JETZT), 4)
+pruefe('Merker: Liste gewachsen, Titel 2', neuesteErschienen(WACHSEND, 2, HEUTE, JETZT), 9)
+// Die Reihenfolge zählt nicht: die größte erschienene Folge gewinnt, auch wenn sie vorn steht.
+pruefe('Merker: größte Folge vorn', neuesteErschienen([t(1, '2026-12-01', 9), t(1, '2026-12-02', 4)], 1, HEUTE, JETZT), 9)
+pruefe('Karte: ohne gesehen-Eintrag 0 auch bei neuer Folge', neuAnKarte(TERMINE, 1, undefined, karte(TERMINE[2]!), HEUTE, JETZT), 0)
 if (fehler) {
   console.error(`${fehler} Fehler`)
   process.exit(1)

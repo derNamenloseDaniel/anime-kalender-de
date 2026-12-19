@@ -76,15 +76,16 @@
   publisher: 'Universum Film'
   sources:
     - https://www.ofdb.de/fassung/210503,427448,Appleseed-XIII-Tartaros/
-# Appleseed XIII: Ouranos (Abruf 19.12.2026, N-721): dieselbe Disc wie Tartaros — der aniSearch-Artikel führt „Appleseed XIII: Tartaros & Ouranos" als eine Blu-ray (und DVD) vom 21.03.2014
-# (Universum); de.wikipedia „Appleseed XIII": deutsche Fassung bei EuroSync (Regie und Dialogbuch Detlef Klein), „2014 erschienen auch die Filme bei Universum" (AnimaniA 03/2014).
-# Dass die Film-Disc die deutsche Tonspur trägt, folgt aus Universums deutscher Fassung (Serie 2012) und dem OFDb-Eintrag des Schwestertitels Tartaros („Deutsch DTS-HD"); eine eigene OFDb-Seite für Ouranos war aus der Cloud nicht abrufbar.
+# Appleseed XIII: Ouranos (Abruf 19.12.2026, N-739): Tartaros und Ouranos erschienen als EINE Disc „Appleseed XIII - Tartaros/Ouranos" (bluray-disc.de: Release „21.03.2014", Laufzeit „170 Minuten" für beide Filme, Tonspuren „Deutsch DTS-HD MA 5.1" und „Japanisch DTS-HD MA 5.1", Region B);
+# der aniSearch-Artikel führt dieselbe Kombi-Disc ebenfalls als eine Blu-ray (und DVD) vom 21.03.2014 (Universum). de.wikipedia „Appleseed XIII": deutsche Fassung bei EuroSync (Regie und Dialogbuch Detlef Klein), „2014 erschienen auch die Filme bei Universum".
+# Die Seite wurde nur über den Suchtreffer gelesen (bluray-disc.de aus der Cloud nicht direkt abrufbar); die Zusammenführung mit Tartaros beruht auf der gemeinsamen Disc-Seite, nicht auf einer Annahme.
 - anilistId: 10693
   title: 'Appleseed XIII: Ouranos'
   von: '2014-03-21'
   publisher: 'Universum Film'
   sources:
     - https://de.wikipedia.org/wiki/Appleseed_XIII
+    - https://bluray-disc.de/blu-ray-filme/47230-appleseed_xiii_tartarosouranos
     - https://www.anisearch.de/article/20187,appleseed-xiii-tartaros-ouranos-blu-ray
 # Hakuoki Warrior Spirit of the Blue Sky — bluray-disc.de: „08.08.2016", KSM GmbH, „Deutsch DTS-HD MA 5.1"; Synchronkartei: DMT Hamburg.
 - anilistId: 13119

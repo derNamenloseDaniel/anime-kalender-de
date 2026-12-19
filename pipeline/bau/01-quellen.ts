@@ -3,7 +3,7 @@ import { type DubConfidence, type Fsk, type PlatformId } from '../../shared/type
 import { type AniListMedia } from '../lib/anilist.ts'
 import { type TmdbInfo } from '../lib/tmdb.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
-import { mehrdeutigeFilmzuordnungen, merkeGeteilteFilme, schreibeGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
+import { mehrdeutigeFilmzuordnungen, merkeGeteilteFilme, setzeBildsperre } from '../lib/tmdb-eindeutig.ts'
 import { verwirfKopierteAnbieter } from '../lib/tmdb-angebote-kopie.ts'
 import { meldeCacheStand } from './cache-stand.ts'
 import { loadCurated } from '../lib/curated.ts'
@@ -109,8 +109,7 @@ export function ladeQuellen() {
     process.exit(1)
   }
   meldeCacheStand()
-  sperreSerienTreffer([byAniId, byMal], tmdbTitles, tmdbMehrdeutig)
-  schreibeGeteilteFilme(tmdbMehrdeutig)
+  setzeBildsperre(tmdbMehrdeutig, sperreSerienTreffer([byAniId, byMal], tmdbTitles, tmdbMehrdeutig))
   return {
     byMal,
     confidenceRaw,

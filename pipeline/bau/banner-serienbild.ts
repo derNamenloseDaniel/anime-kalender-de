@@ -1,7 +1,7 @@
 import type { Title } from '../../shared/types.ts'
 
 /** Zuordnung Titel → TMDB (`data/tmdb-titles.json`, mit Handvorrang). */
-export type SerienZuordnung = Record<string, { tmdbId?: number; kind?: string } | null | undefined>
+export type SerienZuordnung = Record<string, { tmdbId?: number; kind?: string; miss?: true; suchfehler?: true } | null | undefined>
 /** Folgen der TMDB-Serie je Titel (`data/tmdb-folgen.json`); Staffel 0 sind Specials. */
 export type SerienFolgen = Record<string, { tmdbId?: number; folgen?: { s: number }[] } | undefined>
 
@@ -47,6 +47,32 @@ export function nurStaffelDerReihe(
   for (const teile of jeReihe.values()) {
     if (!teile.some((id) => kennung(id)?.kind === 'tv' && kennung(id)?.tmdbId)) continue
     for (const id of teile) if (!kennung(id)?.tmdbId && plakat(id)?.p) aus.add(id)
+  }
+  return aus
+}
+
+/** Gründe in `data/tmdb-poster-grund.json`, bei denen TMDB ein Werk kennt oder Kandidaten nennt (Handarbeit oder Neuabruf): kein Beleg für „TMDB führt den Teil nicht“. */
+const GRUND_MIT_WERK = new Set(['unsicher', 'mehrere Kandidaten', 'kein Plakat'])
+
+/**
+ * Titel ohne eigene TMDB-Kennung, für die der Namensabgleich fertig nichts fand: `miss` ohne `suchfehler` (ein gescheiterter Abruf trägt den Vermerk,
+ * `lookup` in `lib/tmdb-titel-lookup.ts`) und die Plakatsuche ebenfalls leer (`null`, kein Grund „unsicher“ o. Ä.), dazu kein TMDB-Cover im Bau.
+ * Ohne Kennung holt `holeBanner` nichts, ein Hintergrundbild dieses Teils gibt es bei TMDB also nicht: das AniList-Key-Visual steht zu Recht,
+ * „nie gesucht“ wäre für sie falsch. Titel 336 (TMDB-Cover, Kennung verworfen) bleibt draußen.
+ */
+export function ohneTmdbTreffer(
+  titel: Pick<Title, 'id' | 'coverImage'>[],
+  zuordnung: SerienZuordnung,
+  plakat: (id: number) => unknown,
+  grund: Record<string, { grund?: string } | undefined>,
+): Set<number> {
+  const aus = new Set<number>()
+  for (const t of titel) {
+    const z = zuordnung[String(t.id)]
+    if (!z || z.tmdbId || z.miss !== true || z.suchfehler) continue
+    if (plakat(t.id) !== null || (t.coverImage ?? '').includes('image.tmdb.org')) continue
+    if (GRUND_MIT_WERK.has(grund[String(t.id)]?.grund ?? '')) continue
+    aus.add(t.id)
   }
   return aus
 }

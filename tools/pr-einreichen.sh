@@ -101,7 +101,10 @@ fi
 # Titel (Anlass PR 6100, 06.12.2026: der PR hieß wie sein Zweig `docs/maengel-filme-zugabe-0712`): Der Titel ist das erste Argument (leer: Abbruch oben). Ist er der
 # Zweigname (oder ein einzelnes Pfad-Wort in Zweigform), gilt stattdessen die erste Zeile des PR-Texts, sonst der erste Commit-Betreff des Zweigs gegen origin/<Basis>.
 # Die Ersetzung steht auf stderr; findet sich nichts Brauchbares, bricht das Skript vor dem Push ab. Nie stillschweigend der Zweigname.
-titel_taugt() { [ -n "$1" ] && [ "$1" != "$ZWEIG" ] && ! printf '%s' "$1" | grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$'; }
+# N-667 (PR 7390: der ganze PR-Text ging als Titel durch): ein Titel mit Zeilenumbruch oder über 120 Zeichen taugt ebenfalls nicht (Rückfall wie beim Zweignamen).
+TITEL_MAX=120
+titel_einzeilig() { case "$1" in *$'\n'*) return 1 ;; esac; [ "${#1}" -le "$TITEL_MAX" ]; }
+titel_taugt() { [ -n "$1" ] && titel_einzeilig "$1" && [ "$1" != "$ZWEIG" ] && ! printf '%s' "$1" | grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+$'; }
 if ! titel_taugt "$TITEL"; then
   ALT_TITEL="$TITEL"
   TITEL=''

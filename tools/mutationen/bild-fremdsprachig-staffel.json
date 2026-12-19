@@ -79,8 +79,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
-        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
-        "ersetze": "new Set([...ohneWerk])",
+        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)",
+        "ersetze": "new Set([...ohneWerk",
         "zeile": 61
       }
     ],
@@ -93,8 +93,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
-        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
-        "ersetze": "new Set([...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
+        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)",
+        "ersetze": "new Set([...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)",
         "zeile": 61
       }
     ],

@@ -12,6 +12,7 @@ import { BASIS, ausDistLiefern } from './tempo-kern.mjs'
 import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
+import { GRENZE_DETAIL, detailAusgeben, detailMessen } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
@@ -140,6 +141,8 @@ async function main() {
     console.log(`${f.name.padEnd(22)} Platzhalter ${f.platz}, Hinweis ${f.hinweis}, Fuß ${f.fuss}${f.ok ? '' : '  FUSS FALSCH'}`)
     if (!f.ok) process.exitCode = 1
   }
+  // Titel-Seite am Handy, gedrosselt, Maximum aus mehreren Läufen (PR 7361): Lighthouse trifft den Sprung nur zufällig.
+  detailAusgeben(await detailMessen({ dist: path.join(wurzel, 'dist') }), GRENZE_DETAIL)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

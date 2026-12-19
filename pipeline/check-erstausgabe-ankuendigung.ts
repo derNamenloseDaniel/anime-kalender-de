@@ -67,6 +67,17 @@ pruefe('kaputtes YAML → Abweichung statt Absturz', /kein lesbares YAML/.test(b
 pruefe('keine Liste → Abweichung', bewerteAnkuendigung('anilistId: 900031\n').abweichung[0] === 'Datei ist keine Liste von Einträgen')
 pruefe('leere Datei: keine Einträge, keine Abweichung', JSON.stringify(bewerteAnkuendigung('# nur Kommentar\n')) === '{"rot":[],"nichtPruefbar":[],"hinweise":[],"geprueft":0,"eintraege":0,"abweichung":[]}')
 
+/* Zeitraum ohne Tag („Februar 2024“, N-720): kein „von“, also nichts gegen den Abruftag; ohne Abruftag im Kommentar rot, nie „nicht prüfbar“. */
+const zr = (id: number, zeitraum: string, kopf: string[]): string =>
+  `${kopf.map((z) => `# ${z}`).join('\n')}${kopf.length ? '\n' : ''}- anilistId: ${id}\n  title: 'Kulisse ${id}'\n  zeitraum: '${zeitraum}'\n  sources:\n    - https://x.invalid/${id}\n`
+const zrMit = bewerteAnkuendigung(`${zr(900041, 'Februar 2024', ['Abruf 19.12.2026'])}\n${zr(900042, '2027', ['abgerufen am 01.01.2026'])}`)
+pruefe('Zeitraum mit Abruftag: weder rot noch nicht prüfbar noch geprüft (zwei Einträge)', zrMit.rot.length === 0 && zrMit.nichtPruefbar.length === 0 && zrMit.geprueft === 0 && zrMit.eintraege === 2, zrMit)
+const zrOhne = bewerteAnkuendigung(`${zr(900043, 'Februar 2024', [])}\n${zr(900044, '2027', ['Quelle ohne Tag'])}`)
+pruefe('Zeitraum ohne Abruftag: rot mit Kennung (zwei Einträge), nicht „nicht prüfbar“', zrOhne.rot.map((z) => z.split(':')[0]).join() === '900043,900044' && zrOhne.nichtPruefbar.length === 0 && /Abruf TT\.MM\.JJJJ/.test(zrOhne.rot[0] ?? ''), zrOhne)
+const zrGemischt = bewerteAnkuendigung(`${zr(900045, 'Februar 2024', ['Abruf 19.12.2026'])}\n${eintrag(900046, '2026-12-10', ['Abruf 09.12.2026'])}\n${eintrag(900047, '2026-12-10', [])}`)
+pruefe('Zeitraum neben Tagesdatum: nur der Tag wird geprüft, nur der ohne Abruf bleibt „nicht prüfbar“', zrGemischt.rot.length === 1 && zrGemischt.rot[0]!.startsWith('900046') && zrGemischt.nichtPruefbar.join() === '900047' && zrGemischt.geprueft === 1, zrGemischt)
+pruefe('Leerer Zeitraum zählt wie keiner (nicht prüfbar, nicht rot)', bewerteAnkuendigung(zr(900048, '', ['Abruf 19.12.2026'])).nichtPruefbar.join() === '900048')
+
 /* Ratsche N-250: Zahl der Einträge ohne Abruftag. Steigt → rot, gleich → grün, sinkt → Hinweis „Grenze kann sinken“. */
 pruefe('Ratsche: Zahl über der Grenze ist rot und zählt die Mehrzahl', abrufRatsche(82, 81).ueber === 1 && /82 Einträge ohne Abruftag.*höchstens 81/.test(abrufRatsche(82, 81).fehler ?? ''), abrufRatsche(82, 81))
 pruefe('Ratsche: gleiche Zahl ist grün und still', JSON.stringify(abrufRatsche(81, 81)) === '{"ueber":0}', abrufRatsche(81, 81))

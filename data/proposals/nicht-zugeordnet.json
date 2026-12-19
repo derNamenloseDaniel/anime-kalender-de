@@ -1,25 +1,6 @@
 {
-  "stand": "2026-12-18",
+  "stand": "2026-12-19",
   "eintraege": [
-    {
-      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-13",
-      "anbieter": [
-        "crunchyroll",
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
-      "artikel": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
-      "tag": "2027-01-04",
-      "anbieter": [
-        "crunchyroll"
-      ],
-      "quelle": "Sammelartikel"
-    },
     {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
@@ -373,6 +354,26 @@
       "titel": "2.5 Dimensional Seduction – Vol. 4 (Limited Edition)",
       "artikel": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
       "tag": "2026-11-20",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
+    },
+    {
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 1 (Limited Edition mit Sammelschuber)",
+      "artikel": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "tag": "2026-11-20",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
+    },
+    {
+      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 2 (Limited Edition)",
+      "artikel": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "tag": "2026-12-18",
       "anbieter": [
         "disc"
       ],

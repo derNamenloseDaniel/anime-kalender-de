@@ -4,8 +4,9 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
-const quelltext = readFileSync(__dirname + '/amazon.js', 'utf8') + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
+const quelltext = amazonQuelltext() + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
   if (bedingung) return console.log(`  ✓ ${name}`)

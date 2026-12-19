@@ -9,6 +9,7 @@
  * `listenAbschnitte()` aus `extension/prime-listen-zeilen.js` an einem kleinen DOM; `fertig()` aus `extension/amazon.js` mit Zwillingen.
  */
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import vm from 'node:vm'
 import { verdachtHinweis } from './verdacht.mjs'
 
@@ -102,7 +103,7 @@ pruefe(zeilen.filter((z) => z.titel === 'Kuroko').length === 2, 'gleicher Titel,
 pruefe(k.akPrimeErneutText(saetze.nein) === 'Das „nein“ vom 2026-09-09 ist 89 Tage alt', 'der Grundtext lässt nur „Wiedervorlage:“ und „bitte erneut melden“ weg', k.akPrimeErneutText(saetze.nein))
 
 /* 3. fertig() aus amazon.js: ist ein Zwilling erledigt, ist es der andere auch; Zählung ohne Zwillinge. */
-const amazon = readFileSync(new URL('../extension/amazon.js', import.meta.url), 'utf8')
+const amazon = createRequire(import.meta.url)('../extension/test-lader.cjs').amazonQuelltext()
 const schneide = (muster) => new RegExp(muster).exec(amazon)?.[0] ?? ''
 const FERTIG = schneide('\\n  /\\*\\* Erledigt ist auch[^\\n]*\\n  function fertig\\(a\\)[^\\n]*\\n  function fertigSelbst\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}')
 const ZAHL = schneide('\\n  const offeneZahl = [^\\n]*')

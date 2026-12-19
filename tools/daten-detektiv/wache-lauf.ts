@@ -2,7 +2,7 @@
 import { addDays } from '../../shared/time.ts'
 import type { Datenstand } from './datenstand.ts'
 import type { Regel } from './regel.ts'
-import { WEICHE_REGELN, festzuschreiben, ladeBekannt, schreibeBekannt, wacheAusgabe } from './wache.ts'
+import { WEICHE_REGELN, festzuschreiben, ladeBekannt, schreibeBekannt, wacheAusgabe, type Offen } from './wache.ts'
 
 function argument(argv: string[], name: string): string | undefined {
   const i = argv.indexOf(name)
@@ -28,7 +28,7 @@ function pruefeFilter(regeln: Regel[], gewaehlt: { regeln?: string[]; schluessel
 }
 
 /** `--wache`: eine JSON-Zeile mit den neuen Schlüsseln der weichen Regeln (für `tools/wache-woechentlich.mjs`); `--bekannt-schreiben [--neue-aufnehmen --grund … [--ablauf …] [--regel DD-02,DD-10] [--schluessel a,b]]` schreibt die Bekannt-Liste; `--regel`/`--schluessel` nehmen nur diese neuen Funde auf, die übrigen Einträge bleiben. */
-export function wacheLauf(regeln: Regel[], heute: string, argv: string[], pfad: string, ausgabe: (zeile: string) => void, datenstand?: Datenstand): void {
+export function wacheLauf(regeln: Regel[], heute: string, argv: string[], pfad: string, ausgabe: (zeile: string) => void, datenstand?: Datenstand, offen?: Offen): void {
   const bekannt = ladeBekannt(pfad)
   if (argv.includes('--bekannt-schreiben')) {
     const grund = argument(argv, '--grund')
@@ -42,5 +42,5 @@ export function wacheLauf(regeln: Regel[], heute: string, argv: string[], pfad: 
     ausgabe(`Bekannt: ${Object.values(neu).reduce((n, l) => n + Object.keys(l).length, 0)} Schlüssel in ${Object.keys(neu).length} Regeln geschrieben`)
     return
   }
-  ausgabe(JSON.stringify({ ...wacheAusgabe(regeln, bekannt, heute), ...(datenstand ? { datenstand } : {}) }))
+  ausgabe(JSON.stringify({ ...wacheAusgabe(regeln, bekannt, heute, offen), ...(datenstand ? { datenstand } : {}) }))
 }

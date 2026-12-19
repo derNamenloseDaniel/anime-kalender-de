@@ -62,13 +62,31 @@ export function folgeInStaffel(e: Pick<Termin, 'episode' | 'staffelVersatz'>): n
 }
 
 /**
+ * Die Termine je Titel (Reihenfolge der Liste bleibt), einmal je Liste gemerkt: `WeekView` fragt je Karte, `Fortschritt` je Panel —
+ * ohne Merker liefe jede Frage über alle Termine des Kalenders. Die Liste (`data.events`) wird nach dem Laden nicht mehr verändert;
+ * eine andere Länge baut den Merker neu.
+ */
+const TERMINE_JE_TITEL = new WeakMap<Termin[], { laenge: number; je: Map<number, Termin[]> }>()
+function termineJeTitel(termine: Termin[]): Map<number, Termin[]> {
+  const gemerkt = TERMINE_JE_TITEL.get(termine)
+  if (gemerkt && gemerkt.laenge === termine.length) return gemerkt.je
+  const je = new Map<number, Termin[]>()
+  for (const e of termine) {
+    const liste = je.get(e.titleId)
+    if (liste) liste.push(e)
+    else je.set(e.titleId, [e])
+  }
+  TERMINE_JE_TITEL.set(termine, { laenge: termine.length, je })
+  return je
+}
+
+/**
  * Die neueste erschienene Folge eines Titels — nur Streaming, nur schon Erschienenes. Fernsehen
  * zählt eigene Folgennummern und bleibt deshalb außen vor (dieselbe Zählung wie „gesehen bis").
  */
 export function neuesteErschienen(termine: Termin[], titelId: number, heute: string, jetzt: string): number {
   let max = 0
-  for (const e of termine) {
-    if (e.titleId !== titelId) continue
+  for (const e of termineJeTitel(termine).get(titelId) ?? []) {
     const bis = gezaehlteFolgen(e)?.[1] ?? 0
     if (bis > max && istErschienen(e, heute, jetzt)) max = bis
   }
@@ -82,7 +100,7 @@ export function neuesteErschienen(termine: Termin[], titelId: number, heute: str
  */
 export function neuAnKarte(termine: Termin[], titelId: number, bis: number | undefined, karte: Termin[], heute: string, jetzt: string): number {
   const folge = folgeInStaffel(karte.at(-1) ?? {}) ?? (karte[0] ? folgeInStaffel(karte[0]) : undefined)
-  if (!folge) return 0 // ohne Eintrag (bis fehlt) liefert neuSeitGesehen selbst 0
+  if (!folge || bis === undefined) return 0 // ohne Eintrag (bis fehlt) wäre es 0 (`neuSeitGesehen`): die Suche nach der neuesten Folge spart sich der Start der Karten
   const neueste = neuesteErschienen(termine, titelId, heute, jetzt)
   return folge === neueste ? neuSeitGesehen(bis, neueste) : 0
 }

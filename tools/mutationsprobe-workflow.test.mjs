@@ -110,6 +110,7 @@ try {
     const temp = join(dir, `temp-${Math.random().toString(36).slice(2)}`)
     mkdirSync(join(temp, 'laeufer'), { recursive: true })
     copyFileSync(join(WURZEL, 'tools/mutationslaeufer.mjs'), join(temp, 'laeufer', 'mutationslaeufer.mjs'))
+    copyFileSync(join(WURZEL, 'tools/mutationslaeufer-rest.mjs'), join(temp, 'laeufer', 'mutationslaeufer-rest.mjs'))
     const summary = join(temp, 'summary.md')
     const r = bash(schritt(mutation, 'Mutanten einspielen und Tests laufen lassen').run, {
       LISTE: 'liste.json',

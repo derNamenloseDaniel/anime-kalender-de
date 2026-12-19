@@ -63,7 +63,8 @@ async function fall(browser, seitenStopp) {
     document.addEventListener('ak-report', () => window.__ereignisse.bericht++)
     if (stopp) document.addEventListener('click', (e) => e.stopPropagation(), true)
   }, seitenStopp)
-  for (const d of dateien) await seite.evaluate((t) => (0, eval)(t), readFileSync(resolve(EXT, d), 'utf8'))
+  // Klassische Skripte wie im Browser: Top-Level-let (z. B. dialog) liegt im geteilten globalen Bereich, nicht im eval-Bereich.
+  for (const d of dateien) await seite.addScriptTag({ content: readFileSync(resolve(EXT, d), 'utf8') })
   await seite.waitForSelector('.ak-debugknopf', { state: 'attached' })
   await seite.waitForSelector('.ak-uebersicht-innen', { state: 'attached' })
 

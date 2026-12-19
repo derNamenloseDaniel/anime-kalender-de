@@ -300,6 +300,48 @@ export default [
     rules: { 'no-undef': 'error' },
   },
   {
+    /* Der Dialog steht in netflix-dialog.js, Zustand und Helfer in melder.js: dieselbe Gruppe, derselbe globale Bereich. */
+    files: ['**/netflix-dialog.js'],
+    languageOptions: {
+      globals: {
+        alsBereiche: 'readonly',
+        durchgangBesitzer: 'readonly',
+        fertig: 'readonly',
+        folgeZustand: 'readonly',
+        kuerzelErledigt: 'readonly',
+        meinTab: 'readonly',
+        naechsteUebernahme: 'readonly',
+        offeneTitel: 'readonly',
+        offeneTitelZahl: 'readonly',
+        selbstAn: 'readonly',
+        selbstKlick: 'readonly',
+        selbstUebersprungen: 'readonly',
+        speicherLesen: 'readonly',
+        speicherSchreiben: 'readonly',
+        staffelWegMelden: 'readonly',
+        staffelnVon: 'readonly',
+        titelIdFuer: 'readonly',
+        totGilt: 'readonly',
+        totMelden: 'readonly',
+        uebersichtKnopf: 'readonly',
+        uebersichtZeigen: 'readonly',
+        verbindungLebt: 'readonly',
+        zustandZeilen: 'readonly',
+        erledigt: 'writable',
+      },
+    },
+  },
+  {
+    files: ['**/melder.js'],
+    languageOptions: {
+      globals: {
+        dialog: 'readonly',
+        dialogOeffnen: 'readonly',
+        dialogSchliessen: 'readonly',
+      },
+    },
+  },
+  {
     // Der Name aus `amazon.js`, den die Debug-Leiste über `with (welt)` erreicht (`AK_DEBUGLEISTE_WELT`, in amazon.js gefüllt).
     files: ['**/amazon-debugleiste.js'],
     languageOptions: { globals: { berichtHerunterladen: 'readonly' } },

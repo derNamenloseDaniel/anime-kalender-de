@@ -59,6 +59,28 @@ pruefe('tote Marke wird gezählt (A4)', dubLesart(TOT).marken === 1 && dubLesart
 pruefe('Marke ohne Grund ist tot (A4)', dubLesart(fn(['return s.dub === true // dub-lesart:'])).tote === 1)
 pruefe('gedeckte Marke ist nicht tot', dubLesart(fn(['return s.dub === true // dub-lesart: handbeleg'])).tote === 0)
 
+// N-619: ganze Soll-Werte als Literale (Zeile, beachtet, marke, Markenzahl, tote Marken)
+const wie = (text: string): string => JSON.stringify(dubLesart(text))
+pruefe('Ergebnis roh: eine offene Lesung in Zeile 2, keine Marke', wie(ROH) === '{"lesungen":[{"zeile":2,"beachtet":false,"marke":false}],"marken":0,"tote":0}', wie(ROH))
+pruefe(
+  'Ergebnis Marke davor: Lesung in Zeile 3 gedeckt, die Marke zählt und ist nicht tot (die Marke, nicht die Lesezeile, gilt als genutzt)',
+  wie(fn(['// dub-lesart: handbeleg', 'return s.dub === true'])) === '{"lesungen":[{"zeile":3,"beachtet":false,"marke":true}],"marken":1,"tote":0}',
+  wie(fn(['// dub-lesart: handbeleg', 'return s.dub === true'])),
+)
+const METHODEN = 'class K {\n  a(s) {\n    return s.dub === true\n  }\n  b(s) {\n    return s.dubAbgeleitet\n  }\n}\n'
+pruefe('Methode: das Wort in der Nachbarmethode derselben Klasse deckt nicht', wie(METHODEN) === '{"lesungen":[{"zeile":3,"beachtet":false,"marke":false}],"marken":0,"tote":0}', wie(METHODEN))
+const METHODE_MIT = 'class K {\n  a(s) {\n    return s.dub === true && !s.dubAbgeleitet\n  }\n  b(s) {\n    return 1\n  }\n}\n'
+pruefe('Methode: das Wort in der eigenen Methode deckt', wie(METHODE_MIT) === '{"lesungen":[{"zeile":3,"beachtet":true,"marke":false}],"marken":0,"tote":0}', wie(METHODE_MIT))
+const INNEN = 'function aussen(s) {\n  function innen(t) {\n    return t.dub === true\n  }\n  return s.dubAbgeleitet && innen(s)\n}\n'
+pruefe('verschachtelte Funktion: das Wort in der äußeren Funktion deckt nicht', wie(INNEN) === '{"lesungen":[{"zeile":3,"beachtet":false,"marke":false}],"marken":0,"tote":0}', wie(INNEN))
+const PFEIL_INNEN = 'function aussen(s) {\n  const f = (t) => t.dub === true\n  const g = () => s.dubAbgeleitet\n  return f(s) && g()\n}\n'
+pruefe('verschachtelter Pfeil in const: das Wort im Nachbar-const deckt nicht', wie(PFEIL_INNEN) === '{"lesungen":[{"zeile":2,"beachtet":false,"marke":false}],"marken":0,"tote":0}', wie(PFEIL_INNEN))
+const AUSDRUCK_INNEN = 'function aussen(s) {\n  const f = function (t) {\n    return t.dub === true\n  }\n  const g = () => s.dubAbgeleitet\n  return f(s) && g()\n}\n'
+pruefe('verschachtelte Funktion in const: das Wort im Nachbar-const deckt nicht', wie(AUSDRUCK_INNEN) === '{"lesungen":[{"zeile":3,"beachtet":false,"marke":false}],"marken":0,"tote":0}', wie(AUSDRUCK_INNEN))
+// Ein Bezeichner mit Zeichen außerhalb von ES5 (Unicode-Tabelle ab ES2015) zerlegt nur bei zu altem Sprachstand den Syntaxbaum.
+const ASTRAL = 'const \u{20000} = s.dub === true\n'
+pruefe('Sprachstand neueste: ein Bezeichner mit Zeichen jenseits der Grundebene zerlegt den Baum nicht', wie(ASTRAL) === '{"lesungen":[{"zeile":1,"beachtet":false,"marke":false}],"marken":0,"tote":0}', wie(ASTRAL))
+
 // Urteil über Zählstand, Grenzen, Basis
 const ST = (n: number, m: number, t: string[] = []) => ({ offen: Array.from({ length: n }, (_, i) => `x.ts:${i + 1}`), marken: m, tote: t })
 pruefe('Urteil: Stand gleich Grenze ist in Ordnung', urteil(ST(2, 3), { offen: 2, marken: 3 }).length === 0)

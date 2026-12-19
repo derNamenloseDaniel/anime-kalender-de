@@ -1,0 +1,4 @@
+## 10. Spuren und Karussells ohne CSS-`scroll-smooth` (20.10.2026)
+
+Eine wischbare Spur (`reihen-spur.tsx`) bekommt kein `scroll-behavior: smooth` im Stylesheet. Es ließe jedes `scrollLeft = …` (Startposition) und jedes `scrollIntoView` gleiten: Die Trefferprobe der Kette (`trefferprobe-browser.mjs`, `check:panel`) misst dann mitten in der Bewegung und meldet Karten als „verdeckt" (PR 1698: Fälle „liegt bei -3445/850 unter nichts"). Gleiten soll nur der Pfeilsprung, mit `scrollBy({ behavior })`, und nicht bei „weniger Bewegung" (`sprungVerhalten` in `reihen-spur-regeln.ts`). Pfeile erscheinen nur mit feinem Zeiger (`pointer-fine:`), am Handy wischt man.
+Pixelprobe der Cover-Zustände (gewählt, künftig, gemerkt): Bühne, Mockup `reihen-box` Variante B, `node tools/buehne-reihen-messen.mjs` (nach `npm run buehne:bauen`); kein Teil von `check:vor-commit`.

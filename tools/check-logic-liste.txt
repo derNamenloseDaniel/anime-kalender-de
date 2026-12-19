@@ -1178,6 +1178,7 @@ pipeline/check-kalender-start-lasten.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
+pipeline/check-vorgerendert.ts
 pipeline/check-einrollen-hook.ts
 pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs

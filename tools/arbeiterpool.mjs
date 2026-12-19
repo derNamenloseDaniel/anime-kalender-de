@@ -90,8 +90,8 @@ function starte(auftrag, fristS) {
   })
 }
 
-/** Exit-Code „nicht prüfbar (Netz)“ (tools/tmdb-bilddatum-bestand.mjs): weder grün noch Verstoß. */
-export const NETZ_EXIT = 3
+import { NETZ_EXIT } from './netz-exit.mjs'
+export { NETZ_EXIT }
 /** Pause vor der einen Wiederholung eines Netz-Exits (Sekunden). */
 export const NETZ_PAUSE_S = 20
 

@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-19T05:28:29.648Z",
+  "scrapedAt": "2026-12-19T09:01:34.549Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "schon in einem Rubrik-Feed gelesen": 5,
+    "schon in einem Rubrik-Feed gelesen": 3,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -29,6 +29,36 @@
         }
       ],
       "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der vierten »Jujutsu Kaisen«-Staffel steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1087435/jujutsu-kaisen-staffel-4-start/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "t von »Jujutsu Kaisen« wurde heute verkündet, dass die vierte Staffel ab Oktober 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start des Anime-Reboots von »World Trigger« steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087418/start-des-world-trigger-reboots/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "nt von »World Trigger« wurde heute verkündet, dass das Reboot-Projekt im Oktober 2027 im japanischen Fernsehen startet. Einen neuen Teaser f"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {

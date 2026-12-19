@@ -105,6 +105,11 @@ writeFileSync(join(wurzel2, '.github/a.yml'), 'run: node tools/${{ matrix.skript
 pruefe('Template-Pfad in Workflow → false', istHandwerkzeug('tools/hand.mjs', leseKette(wurzel2)), false)
 writeFileSync(join(wurzel2, '.github/a.yml'), 'run: node tools/${x}.mjs\n')
 pruefe('Template-Pfad ${x} in Workflow → false', istHandwerkzeug('tools/hand.mjs', leseKette(wurzel2)), false)
+// ${{ … }} mit einer „}“ im Ausdruck: der Pfad endet erst bei „}}“, nicht bei der ersten „}“ (sonst bliebe nur ein Rest und das Werkzeug gälte als frei)
+for (const ausdruck of ["format('}{0}', matrix.s)", "format('}-{0}', matrix.t)"]) {
+  writeFileSync(join(wurzel2, '.github/a.yml'), `run: node tools/\${{ ${ausdruck} }}.mjs\n`)
+  pruefe(`Template-Pfad mit „}“ im Ausdruck (${ausdruck}) → false`, istHandwerkzeug('tools/hand.mjs', leseKette(wurzel2)), false)
+}
 writeFileSync(join(wurzel2, '.github/a.yml'), 'run: node tools/fest.mjs\n')
 pruefe('fester anderer Pfad in Workflow → true', istHandwerkzeug('tools/hand.mjs', leseKette(wurzel2)), true)
 writeFileSync(join(wurzel2, '.github/a.yml'), 'run: node tools/fest.mjs\n')

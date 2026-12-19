@@ -40,15 +40,15 @@ export const datenbankStartMoeglich = (route: AppRoute, s: DbSchalterLage): bool
 export const DB_KOPF_FRIST_MS = 4000
 
 /**
- * Holt die Kopfdatei der Datenbank: Gilt sie heute (Tag des Baus oder danach), ist sie der Datensatz der Ansicht (`setze`); sonst, bei einem Fehler und
+ * Holt eine Kopfdatei (`lade`): Gilt sie heute (`gilt`, Vorgabe: Tag des Baus oder danach), ist sie der Datensatz der Ansicht (`setze`); sonst, bei einem Fehler und
  * nach der Frist startet der volle Weg. Gibt die Aufräumfunktion zurück.
  */
-export function holeDatenbankKopf(heute: string, setze: (k: DatenbankStart) => void, starteVoll: () => void, lade: () => Promise<DatenbankStart> = loadDatenbankKopfStart): () => void {
+export function holeKopf<T extends { stand: string }>(heute: string, setze: (k: T) => void, starteVoll: () => void, lade: () => Promise<T>, gilt: (k: T, heute: string) => boolean = kopfGiltHeute): () => void {
   const frist = window.setTimeout(starteVoll, DB_KOPF_FRIST_MS)
   lade()
     .then((k) => {
       window.clearTimeout(frist)
-      if (kopfGiltHeute(k, heute)) setze(k)
+      if (gilt(k, heute)) setze(k)
       else starteVoll()
     })
     .catch(() => {
@@ -56,6 +56,11 @@ export function holeDatenbankKopf(heute: string, setze: (k: DatenbankStart) => v
       starteVoll()
     })
   return () => window.clearTimeout(frist)
+}
+
+/** Holt die Kopfdatei der Datenbank (`holeKopf`). */
+export function holeDatenbankKopf(heute: string, setze: (k: DatenbankStart) => void, starteVoll: () => void, lade: () => Promise<DatenbankStart> = loadDatenbankKopfStart): () => void {
+  return holeKopf(heute, setze, starteVoll, lade)
 }
 
 /** Ob die Karten im Sichtfeld ihr Bild haben: Dann hat die Leitung Platz für die vollen Daten. */

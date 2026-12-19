@@ -45,8 +45,8 @@ function klartext(html: string): string {
 }
 
 /**
- * „dd.mm." zum ISO-Tag. Die Tabellen nennen kein Jahr: Ein neuer Termin liegt nie vor dem Artikel
- * (sonst im Folgejahr), ein alter höchstens ein halbes Jahr davor.
+ * „dd.mm." zum ISO-Tag. Die Tabellen nennen kein Jahr: Ein alter Tag liegt höchstens ein halbes Jahr
+ * (`spielraum` Tage) vor dem Artikel, sonst im Folgejahr; den neuen Tag bestimmt `neuerTag` vom alten aus.
  */
 function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefined {
   const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
@@ -57,6 +57,20 @@ function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefin
   return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
 }
 
+/**
+ * Der neue Tag einer Zeile: der erste „dd.mm." am oder nach dem alten Tag. Er darf vor dem Artikel liegen — ein Händler
+ * meldet oft erst, wenn der verschobene Tag schon da ist („11.12." → „18.12." im Artikel vom 19.12.2026); ihn dann ins
+ * Folgejahr zu rücken, hätte A New Dawn auf den 18.12.2027 gesetzt.
+ */
+function neuerTag(ddmm: string, alt: string): string | undefined {
+  const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
+  if (!m) return undefined
+  const jahr = Number(alt.slice(0, 4))
+  const imJahr = `${jahr}-${m[2]}-${m[1]}`
+  const tag = imJahr < alt ? `${jahr + 1}-${m[2]}-${m[1]}` : imJahr
+  return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
+}
+
 /** Liest alle Tabellenzeilen „Titel | Alt | Neu" eines Sammelartikels. */
 export function leseVerschiebungstabelle(html: string, am: string): Verschiebung[] {
   const zeilen: Verschiebung[] = []
@@ -64,7 +78,7 @@ export function leseVerschiebungstabelle(html: string, am: string): Verschiebung
     const zellen = [...tr.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map((m) => klartext(m[1]!))
     if (zellen.length < 3) continue
     const alt = tagZuIso(zellen[1]!, am, 183)
-    const neu = tagZuIso(zellen[2]!, am, 0)
+    const neu = alt ? neuerTag(zellen[2]!, alt) : undefined
     if (alt && neu && zellen[0]) zeilen.push({ titel: zellen[0], alt, neu })
   }
   return zeilen

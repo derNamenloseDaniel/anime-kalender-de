@@ -2,6 +2,17 @@ import { log } from '../lib/util.ts'
 import { type DubCheck } from '../lib/dub-confirmed.ts'
 import { type Title } from '../../shared/types.ts'
 
+/** Hat die Adresse keinen Pfad, ist sie also nur eine Domain? (Unlesbare Adresse: ohne Pfad.) */
+export function istPfadlos(url: string): boolean {
+  let pfad = ''
+  try {
+    pfad = new URL(url).pathname
+  } catch {
+    pfad = ''
+  }
+  return pfad === '' || pfad === '/'
+}
+
 export function reparierePfadloseWege({ alleChecks, titles, crAdresseZu }: {
   alleChecks: DubCheck[]
   titles: Map<number, Title>
@@ -20,13 +31,7 @@ export function reparierePfadloseWege({ alleChecks, titles, crAdresseZu }: {
     if (!title.streams?.length) continue
     const name = title.titleDe ?? title.titleEn ?? title.titleRomaji ?? ''
     title.streams = title.streams.filter((stream) => {
-      let pfad = ''
-      try {
-        pfad = new URL(stream.url).pathname
-      } catch {
-        pfad = ''
-      }
-      if (pfad !== '' && pfad !== '/') return true
+      if (!istPfadlos(stream.url)) return true
       if (stream.platform === 'crunchyroll' && name) {
         const echte = crAdresseZu(name)
         if (echte) {

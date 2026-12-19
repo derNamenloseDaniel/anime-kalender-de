@@ -240,6 +240,7 @@ pipeline/check-cr-teildeutsch.ts
 pipeline/check-cr-teilseiten-bestand-kulisse.ts
 pipeline/check-cr-teilseiten.ts
 pipeline/check-cr-termine-neu.ts
+pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
 pipeline/check-cr-zaehlung.ts
 pipeline/check-cr-zeit-katalog.ts

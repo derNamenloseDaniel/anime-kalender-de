@@ -185,7 +185,9 @@ export function pruefDateien(wurzel) {
 export function fundeJeDatei(wurzel) {
   const aus = {}
   for (const d of pruefDateien(wurzel)) {
-    const f = findeFesteExits(readFileSync(join(wurzel, d), 'utf8'), d)
+    const text = readFileSync(join(wurzel, d), 'utf8')
+    if (!/setTimeout|setInterval/.test(text)) continue // ohne Zeitgeber kein Fund: den Syntaxbaum sparen (Vorfilter, rund 2000 Dateien)
+    const f = findeFesteExits(text, d)
     if (f.length > 0) aus[d] = f
   }
   return aus

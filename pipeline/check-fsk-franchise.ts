@@ -55,7 +55,7 @@ const bau = mitStreams(t(900040, 'TV', 12), t(900041, 'TV'))
 abschluss(bau)
 const mitTerminFsk = mitStreams(t(900042, 'TV', 12), t(900043, 'TV'))
 abschluss(mitTerminFsk, [{ titleId: 900043, fsk: 16 }] as unknown as Release[])
-pruefe('Franchise-FSK: im Abschluss bleibt ein Titel offen, dessen Termin eine Freigabe trägt (Ansatsu Kyoushitsu 2nd Season, ADN 12)', mitTerminFsk.get(900043)!.fsk === undefined)
+pruefe('Franchise-FSK: im Abschluss gilt bei einem Titel, dessen Termin eine Freigabe trägt, der Termin und nicht die Reihe (Ansatsu Kyoushitsu 2nd Season, ADN 12)', mitTerminFsk.get(900043)!.fsk === 16 && mitTerminFsk.get(900043)!.fskQuelle === 'termin')
 // TMDB-Freigabe (hier verworfen, z. B. geteilte Kennung) lässt den Titel offen für die Handzeile
 const tmdbId = Number(Object.entries(JSON.parse(readFileSync('data/tmdb-titles.json', 'utf8')) as Record<string, { fsk?: number }>).find(([, v]) => v.fsk !== undefined)![0])
 const mitTmdb = new Map([t(900044, 'TV', 12), t(tmdbId, 'TV')].map((x) => [x.id, x]))

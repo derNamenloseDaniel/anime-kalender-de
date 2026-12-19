@@ -1338,7 +1338,8 @@
     ],
     "tests": [
       "node .claude/hooks/watch-test.mjs"
-    ]
+    ],
+    "gleichwertig": "counts.skill wird nie gelesen (die Zahl der Skills kommt aus skillNames.size, Zeile 282); das Feld fehlt ohne Folgen, counts[kind]++ ergibt NaN"
   },
   {
     "name": ".claude/hooks/watch.js:270 Zahl 0 → 1",
@@ -1353,7 +1354,8 @@
     ],
     "tests": [
       "node .claude/hooks/watch-test.mjs"
-    ]
+    ],
+    "gleichwertig": "counts.skill wird nie gelesen (die Zahl der Skills kommt aus skillNames.size, Zeile 282); der Startwert des Feldes ist ohne Wirkung"
   },
   {
     "name": ".claude/hooks/watch.js:270 Objekt-Eigenschaft entfernt command",

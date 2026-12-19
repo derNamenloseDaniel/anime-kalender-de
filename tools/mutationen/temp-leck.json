@@ -14,5 +14,6 @@
   { "name": "tools/temp-lauf.mjs kein Aufräumen bei SIGTERM", "aenderungen": [{ "datei": "tools/temp-lauf.mjs", "suche": "for (const signal of ['SIGINT', 'SIGTERM'])", "ersetze": "for (const signal of [])" }], "tests": ["node tools/temp-lauf.test.mjs"] },
   { "name": "tools/temp-leck-pruefen.mjs neue leckende Datei ist nicht rot", "aenderungen": [{ "datei": "tools/temp-leck-pruefen.mjs", "suche": "n > (grenze[d] ?? 0)", "ersetze": "n > (grenze[d] ?? 1)" }], "tests": ["node tools/temp-lauf.test.mjs"] },
   { "name": "tools/temp-leck-pruefen.mjs Anheben über die Basis bleibt grün", "aenderungen": [{ "datei": "tools/temp-leck-pruefen.mjs", "suche": "return basis ? [...ueber, ...angehobeneListen(eigen, basis)] : ueber", "ersetze": "return ueber" }], "tests": ["node tools/temp-lauf.test.mjs"] },
+  { "name": "tools/bestand-sperre.cjs Attrappen im ursprünglichen Temp gelten nicht mehr als Temp", "aenderungen": [{ "datei": "tools/bestand-sperre.cjs", "suche": "process.env.AK_TEMP_BASIS || '', ", "ersetze": "" }], "tests": ["node tools/check-logic-ohne-bestand.test.mjs"] },
   { "name": "tools/temp-leck-pruefen.mjs Festschreiben darf erhöhen", "aenderungen": [{ "datei": "tools/temp-leck-pruefen.mjs", "suche": "n > 0 && n <= (eigen[d] ?? 0)", "ersetze": "n > 0" }], "tests": ["node tools/temp-lauf.test.mjs"] }
 ]

@@ -16,6 +16,7 @@ import { laufePool, NETZ_EXIT, NETZ_PAUSE_S, nichtGestartetZeilen } from './arbe
 import { ohneCiToken } from './bau-umgebung.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
+import { tempLauf } from './temp-lauf.mjs'
 import { findeTests } from './tests-liste.mjs'
 import { langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
@@ -34,7 +35,9 @@ const dauer = leseDauern(wurzel, 'tests')
 const tests = teil ? waehleTeil(alleTests, teil, LANGSAM, dauer) : alleTests
 if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von ${alleTests.length} Tests.`)
 
-const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: ohneCiToken(sperreUmgebung()) }))
+// Eigener Temp-Ordner je Lauf (N-767): alle Tests legen ihre Wegwerf-Ordner darin an, am Ende (auch bei rotem Lauf) ist er weg.
+const temp = tempLauf()
+const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: temp.umgebung(ohneCiToken(sperreUmgebung())) }))
 const { rote, gelaufen, ungestartet, veraendert } = await laufePool(auftraege, {
   wurzel,
   alle,

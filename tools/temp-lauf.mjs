@@ -10,8 +10,8 @@ import { join } from 'node:path'
 
 export const LAUF_PRAEFIX = 'lauf-temp-'
 
-/** Umgebung mit allen drei Temp-Variablen auf `ordner`. */
-export const umgebungMit = (ordner, env = {}) => ({ ...env, TMPDIR: ordner, TEMP: ordner, TMP: ordner })
+/** Umgebung mit allen drei Temp-Variablen auf `ordner`; `basis` (das ursprüngliche Temp) geht als AK_TEMP_BASIS mit, damit die Bestandssperre Attrappen dort weiter als Temp kennt. */
+export const umgebungMit = (ordner, env = {}, basis = '') => ({ ...env, TMPDIR: ordner, TEMP: ordner, TMP: ordner, ...(basis ? { AK_TEMP_BASIS: basis } : {}) })
 
 /**
  * Legt den Ordner an und löscht ihn beim Ende des Prozesses. `umgebung(env)` ergänzt eine Umgebung um die drei Variablen, `aufraeumen()` löscht sofort (idempotent).
@@ -36,5 +36,5 @@ export function tempLauf(basis = tmpdir()) {
       process.exit(128 + (signal === 'SIGINT' ? 2 : 15))
     })
   }
-  return { ordner, aufraeumen, umgebung: (env = {}) => umgebungMit(ordner, env) }
+  return { ordner, aufraeumen, umgebung: (env = {}) => umgebungMit(ordner, env, basis) }
 }

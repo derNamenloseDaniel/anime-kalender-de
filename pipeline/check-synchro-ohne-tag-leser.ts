@@ -90,6 +90,7 @@ pruefe('OmU-Tag („Start: 9. Januar 2027 (OmU)“) verwirft nicht: Eintrag ohne
 pruefe('OmU-Tag in Zahlenform („Start: 9.1.2027 (OmU)“) verwirft nicht', !grund({ zitat: 'Start: 9.1.2027 (OmU) Sprache: Deutsch, Japanisch (UT)' }).startsWith('Zitat nennt einen Tag'), grund({ zitat: 'Start: 9.1.2027 (OmU) Sprache: Deutsch, Japanisch (UT)' }))
 pruefe('OmU-Monat („Januar 2027 (OmU)“) gibt keinen Zeitraum der Synchro', zeitraumAus('»Lord of Mysteries« – Staffel 2 Start: Januar 2027 (OmU) Sprache: Deutsch, Chinesisch (UT)') === undefined)
 pruefe('Gegenprobe: Tag ohne OmU („Start: 9. Januar 2027 Sprache: Deutsch“) bleibt verworfen', grund({ zitat: 'Start: 9. Januar 2027 Sprache: Deutsch, Japanisch (UT)' }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
+pruefe('Gegenprobe: Tag mit anderer Klammer („9. Januar 2027 (Synchro)“) bleibt verworfen', grund({ zitat: 'Start: 9. Januar 2027 (Synchro) Sprache: Deutsch' }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
 pruefe('Gegenprobe: OmU-Tag und Synchro-Tag im selben Zitat: verworfen', grund({ zitat: 'Start: 9. Januar 2027 (OmU) Sprache: Deutsch, Synchro ab 16. Januar 2027' }) === 'Zitat nennt einen Tag (Termin, kein Fall ohne Tag)')
 pruefe('„1. Halbjahr 2027“ ist kein Tag', grund({ zitat: 'Disc-Release: 1. Halbjahr 2027 Synchronstudio: G&G' }) === '')
 pruefe('Zitat ohne Synchro: verworfen', grund({ zitat: 'Disc-Release: 2027' }) === 'Zitat nennt keine deutsche Synchro')

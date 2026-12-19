@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "web/src/lib/wege-filter.ts:38 wegeVon: Stichtag nicht mehr verglichen", "aenderungen": [{ "datei": "web/src/lib/wege-filter.ts", "zeile": 38, "suche": "if (alt && alt.heute === heute && (", "ersetze": "if (alt && (" }], "tests": ["npx tsx pipeline/check-filter-wege.ts"] },
+  { "name": "web/src/lib/wege-filter.ts:38 wegeVon: Releases nur noch auf Länge null verglichen", "aenderungen": [{ "datei": "web/src/lib/wege-filter.ts", "zeile": 38, "suche": "(alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))", "ersetze": "(alt.releases === releases || alt.releases.length === 0)" }], "tests": ["npx tsx pipeline/check-filter-wege.ts"] },
+  { "name": "web/src/lib/wege-filter.ts:38 wegeVon: jedes Feld gilt als gleich", "aenderungen": [{ "datei": "web/src/lib/wege-filter.ts", "zeile": 38, "suche": "(alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))", "ersetze": "true" }], "tests": ["npx tsx pipeline/check-filter-wege.ts"] },
+  { "name": "web/src/lib/wege-filter.ts:38 wegeVon: leere Felder nie gleich (alter Stand)", "aenderungen": [{ "datei": "web/src/lib/wege-filter.ts", "zeile": 38, "suche": "(alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))", "ersetze": "alt.releases === releases" }], "tests": ["npx tsx pipeline/check-filter-wege.ts"] },
+  { "name": "web/src/lib/wege-filter.ts:38 wegeVon: ein leeres Feld genügt", "aenderungen": [{ "datei": "web/src/lib/wege-filter.ts", "zeile": 38, "suche": "(alt.releases.length === 0 && releases.length === 0)", "ersetze": "(alt.releases.length === 0 || releases.length === 0)" }], "tests": ["npx tsx pipeline/check-filter-wege.ts"] }
+]

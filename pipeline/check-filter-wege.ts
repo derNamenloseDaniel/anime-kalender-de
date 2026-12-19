@@ -110,6 +110,8 @@ const spaeterR = [release(jahrTitel, 'disc', 'disc', 2026)]
 pruefe('Danach mit einem Release: der Release-Weg ersetzt den Platzhalter', statusVon(jahrTitel, spaeterR, HEUTE) === 'release:abgeschlossen:2026')
 pruefe('… und wieder ohne Release: Platzhalter', statusVon(jahrTitel, [], HEUTE) === 'titel:unbekannt:2026')
 pruefe('Zwei Titel ohne Release teilen keinen Zwischenspeicher (anderes Jahr)', statusVon(titel({ jpYear: 2027 }), [], HEUTE) === 'titel:unbekannt:2027' && statusVon(jahrTitel, [], HEUTE) === 'titel:unbekannt:2026')
+pruefe('Ohne Release rechnet ein Titel nicht neu: zwei leere Felder geben dieselbe Antwort', wegeVon(jahrTitel, [], HEUTE) === wegeVon(jahrTitel, [], HEUTE))
+pruefe('Mit Release bleibt der Zwischenspeicher an das Feld gebunden (anderes Feld, neue Antwort)', wegeVon(jahrTitel, [...spaeterR], HEUTE) !== wegeVon(jahrTitel, [...spaeterR], HEUTE))
 
 if (verletzt) {
   console.error(`\ncheck-filter-wege: ${verletzt} Verletzung(en)`)

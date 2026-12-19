@@ -167,7 +167,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   useEffect(() => (voll ? nachladeVorwaermen() : undefined), [voll])
 
   const metaAnsicht = useMemo(() => (metaGueltig && metaTeil ? metaDataset(metaTeil) : undefined), [metaGueltig, metaTeil])
-  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : metaAnsicht)
+  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht
   /* Der Tab heißt schon wie der Titel, wenn der Verlaufseintrag entsteht (`titelNachEintrag`). */
   useEffect(() => {
     setzeTabTitelQuelle(data ? (id) => tabTitelFuerId(data, id) : undefined)

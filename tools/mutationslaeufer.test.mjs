@@ -7,7 +7,8 @@ import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, kontrolleVerdaechtig, leseBaumStand, probiereTests, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, rettePfad, rettePfadFremd, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, kontrolleVerdaechtig, leseBaumStand, probiereTests, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, laufTest, normalisierePfad, planeMutant, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { beurteileRest, raeumeFragmente, rettePfad, rettePfadFremd, stelleRestWieder } from "./mutationslaeufer-rest.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")

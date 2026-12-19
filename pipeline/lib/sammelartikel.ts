@@ -61,8 +61,18 @@ export function artikelZeilen(html: string): string {
 }
 
 const MONATE: Record<string, number> = {
-  januar: 1, februar: 2, märz: 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8,
-  september: 9, oktober: 10, november: 11, dezember: 12,
+  januar: 1,
+  februar: 2,
+  märz: 3,
+  april: 4,
+  mai: 5,
+  juni: 6,
+  juli: 7,
+  august: 8,
+  september: 9,
+  oktober: 10,
+  november: 11,
+  dezember: 12,
 }
 const KOPF =
   /^\s*(?:Ab\s+)?(?:(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|sofort):\s*»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
@@ -188,8 +198,14 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
 }
 
 const ANBIETER: Record<string, string> = {
-  netflix: 'netflix', adn: 'adn', crunchyroll: 'crunchyroll', 'prime video': 'primevideo', aniverse: 'primevideo',
-  'disney+': 'disneyplus', joyn: 'joyn', 'rtl+': 'rtlplus',
+  netflix: 'netflix',
+  adn: 'adn',
+  crunchyroll: 'crunchyroll',
+  'prime video': 'primevideo',
+  aniverse: 'primevideo',
+  'disney+': 'disneyplus',
+  joyn: 'joyn',
+  'rtl+': 'rtlplus',
 }
 
 /**

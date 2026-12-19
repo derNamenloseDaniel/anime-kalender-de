@@ -14,7 +14,7 @@ import type { Release, Title } from '../shared/types.ts'
 import { ignoriereCss } from '../tools/mini-dom.ts'
 
 ignoriereCss()
-const { bilderFreigeben, fruehBilder, kachelBildPlan, kachelCover, KACHEL_BILD_FRIST_MS, KACHEL_BILD_WAHL, KACHEL_SIZES } = await import('../web/src/lib/kachel-bild.ts')
+const { beobachteFruehBilder, bilderFreigeben, fruehBilder, kachelBildPlan, kachelCover, KACHEL_BILD_FRIST_MS, KACHEL_BILD_PRUEFUNG_MS, KACHEL_BILD_WAHL, KACHEL_SIZES } = await import('../web/src/lib/kachel-bild.ts')
 const { DbRaster } = await import('../web/src/components/db-bedienung.tsx')
 
 let verletzt = 0
@@ -72,6 +72,46 @@ console.log('\nfruehBilder: die ersten sechs Cover im Raster, gefunden über das
   pruefe('gesucht wird das Merkmal, das die Kachel setzt', gefragt.join() === KACHEL_BILD_WAHL && KACHEL_BILD_WAHL === 'img[data-kachel-bild]', gefragt)
   pruefe('ohne Raster: keine', fruehBilder(null).length === 0)
   pruefe('weniger als sechs Bilder: alle', fruehBilder({ querySelectorAll: () => bilderImRaster.slice(0, 3) }).length === 3)
+}
+
+console.log('\nbeobachteFruehBilder: prüft im Takt, ruft einmal `frei`, räumt auf:')
+{
+  let jetzt = 1000
+  let takt: (() => void) | undefined
+  const gestellt: number[] = []
+  const gestoppt: unknown[] = []
+  const uhr = {
+    setInterval: (f: () => void, ms: number) => ((takt = f), gestellt.push(ms), 'T1'),
+    clearInterval: (h: unknown) => void gestoppt.push(h),
+    jetzt: () => jetzt,
+  }
+  const bilder = [{ complete: false }, { complete: false }]
+  let frei = 0
+  const ab = beobachteFruehBilder(() => ({ querySelectorAll: () => bilder }), () => void frei++, uhr)
+  pruefe('Takt 200 ms', gestellt.join() === '200' && KACHEL_BILD_PRUEFUNG_MS === 200, gestellt)
+  jetzt += 200
+  takt?.()
+  pruefe('Bilder noch offen, Frist nicht um: nichts', frei === 0 && gestoppt.length === 0, [frei, gestoppt])
+  bilder[0]!.complete = true
+  takt?.()
+  pruefe('nur ein Bild fertig: nichts', frei === 0)
+  bilder[1]!.complete = true
+  takt?.()
+  pruefe('alle fertig: `frei` einmal, Zeitgeber angehalten', frei === 1 && gestoppt.join() === 'T1', [frei, gestoppt])
+  ab()
+  pruefe('Aufräumen hält den Zeitgeber an', gestoppt.length === 2)
+  /* Frist: Bilder bleiben offen, nach 3000 ms seit dem Start kommt `frei`. */
+  frei = 0
+  gestoppt.length = 0
+  jetzt = 5000
+  bilder.forEach((b) => (b.complete = false))
+  beobachteFruehBilder(() => null, () => void frei++, uhr)
+  jetzt += 2999
+  takt?.()
+  pruefe('ohne Raster, 2999 ms: noch nicht', frei === 0)
+  jetzt += 1
+  takt?.()
+  pruefe('ohne Raster, 3000 ms: frei durch die Frist', frei === 1 && gestoppt.length === 1, [frei, gestoppt])
 }
 
 console.log('\nDbRaster: der Plan kommt am <img> der Kachel an:')

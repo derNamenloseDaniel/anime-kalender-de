@@ -47,6 +47,31 @@ export function fruehBilder(wurzel: { querySelectorAll(wahl: string): ArrayLike<
   return wurzel ? (Array.from(wurzel.querySelectorAll(KACHEL_BILD_WAHL)) as { complete: boolean }[]).slice(0, KACHEL_BILD_FRUEH) : []
 }
 
+export const KACHEL_BILD_PRUEFUNG_MS = 200
+
+/** Die Zeitgeber, die `beobachteFruehBilder` braucht (ein Test reicht eigene hinein). */
+export interface BildUhr {
+  setInterval: (f: () => void, ms: number) => unknown
+  clearInterval: (h: unknown) => void
+  jetzt: () => number
+}
+
+const ECHTE_UHR: BildUhr = { setInterval: (f, ms) => setInterval(f, ms), clearInterval: (h) => clearInterval(h as ReturnType<typeof setInterval>), jetzt: () => Date.now() }
+
+/**
+ * Prüft alle `KACHEL_BILD_PRUEFUNG_MS`, ob die frühen Cover im Raster fertig sind (oder die Frist um ist), und ruft dann einmal `frei`; danach läuft kein Zeitgeber mehr.
+ * Gibt die Aufräumfunktion zurück (hält den Zeitgeber an, ruft `frei` nicht mehr).
+ */
+export function beobachteFruehBilder(raster: () => Parameters<typeof fruehBilder>[0], frei: () => void, uhr: BildUhr = ECHTE_UHR): () => void {
+  const begonnen = uhr.jetzt()
+  const takt = uhr.setInterval(() => {
+    if (!bilderFreigeben(fruehBilder(raster()), uhr.jetzt() - begonnen)) return
+    uhr.clearInterval(takt)
+    frei()
+  }, KACHEL_BILD_PRUEFUNG_MS)
+  return () => uhr.clearInterval(takt)
+}
+
 /** Ob die späten Kacheln ihre Quelle bekommen: Die frühen Bilder sind geladen (oder gescheitert), oder die Frist ist um. Ohne frühe Bilder gilt nur die Frist. */
 export function bilderFreigeben(fruehe: readonly { complete: boolean }[], vergangenMs: number, fristMs = KACHEL_BILD_FRIST_MS): boolean {
   if (vergangenMs >= fristMs) return true

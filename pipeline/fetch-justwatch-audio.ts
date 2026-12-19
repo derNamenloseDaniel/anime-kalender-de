@@ -127,6 +127,10 @@ function angeboteVon(offers: JwKnoten['offers']): Angebot[] {
 export interface Welt {
   abruf: typeof fetchJson
   pause: () => Promise<void>
+  /** Uhr in Millisekunden (Vorgabe `Date.now`); nur für die Prüfung der Frist. */
+  jetzt?: () => number
+  /** Ende des Zeitbudgets (ms, Uhr `jetzt`): danach holt die Hauptschleife nichts mehr, der Stand wird trotzdem geschrieben (`--limit auto`). */
+  frist?: number
 }
 
 const ECHTE_WELT: Welt = { abruf: fetchJson, pause: () => sleep(PAUSE_MS) }
@@ -330,6 +334,10 @@ async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, {
   let sperrenInFolge = 0
 
   for (const t of offen.slice(0, limit)) {
+    if (w.frist !== undefined && (w.jetzt ?? Date.now)() >= w.frist) {
+      warn(`JustWatch: Zeitbudget abgelaufen, ${z.getroffen + z.leer + z.fehler + z.verfehlt} Titel geholt; der Rest bleibt fällig, der Stand wird geschrieben.`)
+      break
+    }
     const erwartet = (t as Title & { tmdbId?: number }).tmdbId ?? tmdb[String(t.id)]?.tmdbId
     if (!(t.titleDe || t.titleRomaji || t.titleEn)) continue
     try {
@@ -423,7 +431,10 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
   const hand = handNachTitel(ladeHandzuordnung())
   const offen = warteschlange({ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand })
   /* `--limit auto`: alle fälligen Titel, soweit das Zeitbudget (`--budget` Minuten) reicht; der Takt wächst so mit dem Bestand (`lib/jw-takt.ts`). */
-  const limit = limitAuto ? limitNachBudget(offen.length, zahl('--budget', WOCHEN_BUDGET_MINUTEN)) : limitFest
+  const budgetMinuten = zahl('--budget', WOCHEN_BUDGET_MINUTEN)
+  const limit = limitAuto ? limitNachBudget(offen.length, budgetMinuten) : limitFest
+  /* Mit `auto` gilt das Budget auch als Frist: lief der Abruf langsamer als 1,3 s je Titel, hört die Schleife rechtzeitig auf und der Stand wird geschrieben, statt dass die Schrittgrenze ihn verwirft. */
+  if (limitAuto) welt = { ...welt, frist: (welt.jetzt ?? Date.now)() + budgetMinuten * 60_000 }
 
   if (!offen.length) {
     log('JustWatch: keine offenen Verweise zur Wiedervorlage.')

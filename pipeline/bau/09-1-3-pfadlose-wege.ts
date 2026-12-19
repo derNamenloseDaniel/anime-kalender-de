@@ -2,7 +2,10 @@ import { log } from '../lib/util.ts'
 import { type DubCheck } from '../lib/dub-confirmed.ts'
 import { type Title } from '../../shared/types.ts'
 
-/** Hat die Adresse keinen Pfad, ist sie also nur eine Domain? (Unlesbare Adresse: ohne Pfad.) */
+/** Nur ein Sprach- oder Länderteil als Pfad (`/de/`, `/de-de`): die Startseite des Anbieters in einer Sprache, keine Titelseite. */
+const NUR_SPRACHE = /^\/[a-z]{2}(?:-[a-z]{2})?\/?$/i
+
+/** Hat die Adresse keinen Pfad, ist sie also nur eine Domain oder die Startseite in einer Sprache? (Unlesbare Adresse: ohne Pfad.) */
 export function istPfadlos(url: string): boolean {
   let pfad = ''
   try {
@@ -10,7 +13,7 @@ export function istPfadlos(url: string): boolean {
   } catch {
     pfad = ''
   }
-  return pfad === '' || pfad === '/'
+  return pfad === '' || pfad === '/' || NUR_SPRACHE.test(pfad)
 }
 
 export function reparierePfadloseWege({ alleChecks, titles, crAdresseZu }: {

@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-pfadlose-wege.ts"] },
+  { "name": "istPfadlos: Sprachteil gilt als Titelseite (pipeline/bau/09-1-3-pfadlose-wege.ts:16)", "aenderungen": [{ "datei": "pipeline/bau/09-1-3-pfadlose-wege.ts", "suche": " || NUR_SPRACHE.test(pfad)", "ersetze": "", "zeile": 16 }], "tests": ["npx tsx pipeline/check-pfadlose-wege.ts"] },
+  { "name": "istPfadlos: Länderteil mit Bindestrich gilt als Titelseite (pipeline/bau/09-1-3-pfadlose-wege.ts:6)", "aenderungen": [{ "datei": "pipeline/bau/09-1-3-pfadlose-wege.ts", "suche": "(?:-[a-z]{2})?", "ersetze": "", "zeile": 6 }], "tests": ["npx tsx pipeline/check-pfadlose-wege.ts"] },
+  { "name": "istPfadlos: jeder Pfad mit Sprachteil vorn ist pfadlos (pipeline/bau/09-1-3-pfadlose-wege.ts:6)", "aenderungen": [{ "datei": "pipeline/bau/09-1-3-pfadlose-wege.ts", "suche": "\\/?$/i", "ersetze": "/.*$/i", "zeile": 6 }], "tests": ["npx tsx pipeline/check-pfadlose-wege.ts"] },
+  { "name": "istPfadlos: Domain ohne Pfad gilt als Titelseite (pipeline/bau/09-1-3-pfadlose-wege.ts:16)", "aenderungen": [{ "datei": "pipeline/bau/09-1-3-pfadlose-wege.ts", "suche": "pfad === '' || pfad === '/' ||", "ersetze": "", "zeile": 16 }], "tests": ["npx tsx pipeline/check-pfadlose-wege.ts"] },
+  { "name": "reparierePfadloseWege: nichts wird gefiltert (pipeline/bau/09-1-3-pfadlose-wege.ts:37)", "aenderungen": [{ "datei": "pipeline/bau/09-1-3-pfadlose-wege.ts", "suche": "if (!istPfadlos(stream.url)) return true", "ersetze": "return true", "zeile": 37 }], "tests": ["npx tsx pipeline/check-pfadlose-wege.ts"] }
+]

@@ -37,6 +37,7 @@ assert.deepEqual([...woerter('const a = fooBar($x) + fooBar_zwei; a.b')].sort(),
 assert.equal(woerter('prefooBar fooBarBis').has('fooBar'), false, 'nur ganze Wörter')
 assert.equal(woerter('').size, 0)
 assert.equal(ausgenommen('docs/wissen/a.md'), true)
+assert.equal(ausgenommen('daniel-zum-abarbeiten/00-wache.md'), true, 'Wache-Berichte nennen Namen aus Daten')
 assert.equal(ausgenommen('data/titles.json'), true)
 assert.equal(ausgenommen('public/data/pruefstand.json'), true)
 assert.equal(ausgenommen('tools/wissen-bezeichner.test.mjs'), true, 'der Test nennt Beispielnamen')

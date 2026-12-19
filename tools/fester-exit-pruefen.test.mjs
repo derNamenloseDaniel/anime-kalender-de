@@ -52,6 +52,16 @@ pruefe('Wachhund: Exit mit fester Zahl ≥ 1 = nur Information, nicht stumm (zwe
 pruefe('dynamisch: Wartezeit aus Argument oder Umgebung = nicht fest, nicht stumm (zwei Fälle)', kurz(suche('setTimeout(() => process.exit(0), Number(process.argv[2]))\nsetTimeout(() => process.exit(0), haltMs)')) === '1:dynamisch:null:direkt 2:dynamisch:null:direkt')
 pruefe('gemischt: Exit 1 neben Exit 0 im selben Rückruf bleibt stumm (der stärkere gewinnt)', stumm('setTimeout(() => { if (x) { process.exit(2) } process.exit(0) }, 100)').length === 1)
 
+// Prüfgegenstand (N-716): Marke mit Grund in derselben oder der Vorzeile = kein stummer Fund; ohne Grund oder woanders bleibt er stumm.
+const PG = '// fester-exit: Prüfgegenstand – der Wrapper endet absichtlich'
+pruefe('Prüfgegenstand: Marke mit Grund in derselben Zeile = pruefgegenstand, nicht stumm', kurz(suche(`setTimeout(() => process.exit(0), 3000) ${PG}`)) === '1:pruefgegenstand:3000:direkt')
+pruefe('Prüfgegenstand: Marke mit Grund in der Kommentarzeile davor (Bindestrich statt Gedankenstrich) = nicht stumm', kurz(suche(`${PG.replace('–', '-')}\nsetTimeout(() => process.exit(0), 3000)`)) === '2:pruefgegenstand:3000:direkt')
+pruefe('Prüfgegenstand: Marke ohne Grund = weiter stumm (zwei Fälle)', kurz(suche('setTimeout(() => process.exit(0), 3000) // fester-exit: Prüfgegenstand –\n// fester-exit: Prüfgegenstand – kurz\nsetTimeout(() => process.exit(0), 3000)')) === '1:stumm:3000:direkt 3:stumm:3000:direkt')
+pruefe('Prüfgegenstand: Marke an anderer Zeile (zwei Zeilen davor, dahinter) = weiter stumm', kurz(suche(`${PG}\n\nsetTimeout(() => process.exit(0), 3000)\n${PG}`)) === '3:stumm:3000:direkt')
+pruefe('Prüfgegenstand: Marke in Zeile mit Code davor (Vorzeile ist kein reiner Kommentar) = weiter stumm', kurz(suche(`const a = 1 ${PG}\nsetTimeout(() => process.exit(0), 3000)`)) === '2:stumm:3000:direkt')
+pruefe('Prüfgegenstand: Marke ohne „fester-exit:“-Schlüssel oder mit anderem Wort = weiter stumm', kurz(suche('// Prüfgegenstand – der Wrapper endet absichtlich\nsetTimeout(() => process.exit(0), 3000) // fester-exit: Ausnahme – der Wrapper endet absichtlich')) === '2:stumm:3000:direkt')
+pruefe('Prüfgegenstand: zählt nicht in stummJeDatei, der Nachbar ohne Marke schon', JSON.stringify(stummJeDatei({ 'k.cjs': suche(`setTimeout(() => process.exit(0), 3000) ${PG}\nsetTimeout(() => process.exit(0), 900)`) })) === '{"k.cjs":1}')
+
 // Sprachen: TypeScript und ESM.
 pruefe('TypeScript: Typannotation stört nicht, Fund mit Zeile', kurz(suche('const t: number = 5\nsetTimeout((): void => { process.exit(0) }, 2500)', 'p.ts')) === '2:stumm:2500:direkt')
 pruefe('ESM: import und Top-Level-await stören nicht', kurz(suche("import { a } from './a.mjs'\nawait a()\nsetTimeout(() => process.exit(0), 100)", 'k.mjs')) === '3:stumm:100:direkt')

@@ -62,7 +62,7 @@ Vor dem ersten Bau-PR gemergt (Skill `mockups`).
 - `router.ts`: `parseHash` setzt Vorlieben nur der aktuellen Ansicht ein (`router.ts:182-197`); `schreiber` ruft `vorliebenNachfuehren` nur, wenn `route.view` **und** `merged.view` dieselbe Gruppe (Kalender oder Datenbank) sind, mit dessen Schlüssel (`router.ts:451`); sonst würde ein Ansichtswechsel den Zustand der anderen Ansicht als „Änderung“ schreiben.
 - `kalender-filter.ts`: `useKalenderFilter` hält die Kalender-Schnellfilter (initial aus `vorliebenLesen('kalender')`) im eigenen Zustand; `kalenderBasis(route.filters)` entfällt aus dem Wirkweg; Push (`App.tsx:88`) liest nur diesen Zustand (B7).
 - Gleichzeitig Wächter (Abschnitt 4) und die neuen Zusicherungen. Test und Fix im selben PR; Rot-Beleg: neue Zusicherungen gegen den Stand `36c6d22a` im PR-Text.
-- Dateien: `web/src/lib/wege-filter.ts` (neu), `filters.ts`, `vorlieben.ts`, `router.ts`, `kalender-filter.ts`, `App.tsx`, `pipeline/check-filter-wege.ts` (neu), `check-vorlieben.ts`, `check-kalender-filter.ts`, `check-adressen*.ts`, `check-push-filter*.ts`, `tools/check-logic-liste.txt`, `docs/wissen/datensatz.md` (Abschnitt „Filterebene Titel/Weg“).
+- Dateien: `web/src/lib/wege-filter.ts` (neu), `filters.ts`, `vorlieben.ts`, `router.ts`, `kalender-filter.ts`, `App.tsx`, `pipeline/check-filter-wege.ts` (neu), `check-vorlieben.ts`, `check-kalender-filter.ts`, `check-adressen*.ts`, `check-push-filter*.ts`, `tools/check-logic-liste.txt`, `docs/wissen/datensatz/filterebene-titel-weg-22-11-2026.md` (Abschnitt „Filterebene Titel/Weg“).
 
 ### S2: Karte und Leerzustand (Verhaltensänderung)
 - Karte (`DbKarte`-Umfeld, Plattform-Chips, Disc-Abzeichen) liest die Kandidatenwege (R5).

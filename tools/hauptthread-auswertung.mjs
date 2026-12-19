@@ -204,6 +204,9 @@ export function routeHash(route, titel) {
   return route.startsWith('#') ? route : `#/${route}`
 }
 
+/** Anzahl der Einträge einer Spitzenliste [[„Datei:Zeile Name“, ms]], die unaufgelöst als „(anonym)“ dastehen (native Einträge nicht). */
+export const anonymeZaehlen = (top) => top.filter(([name]) => name.endsWith(' (anonym)') && !name.startsWith('(nativ) ')).length
+
 const ms = (x) => `${Math.round(x)} ms`
 
 /** Ergebnis → Textbericht. */
@@ -220,7 +223,7 @@ export function bericht(erg) {
     `  Long Tasks nach FCP    ${String(z.anzahl.median).padStart(8)}   längster ${ms(z.laengster.median)}`,
     `  Grenze Start/Nachladen = erste Liste (${erg.listeSelektor}), Median ${erg.ersteListeMedian === null ? 'nie erschienen' : ms(erg.ersteListeMedian)}`,
   ]
-  if (erg.top.length) kopf.push(`Eigenzeit je Funktion (Profil, ${erg.profilLaeufe} Lauf/Läufe, ab FCP, ms):`, ...erg.top.map(([n, v]) => `  ${String(Math.round(v)).padStart(6)}  ${n}`))
+  if (erg.top.length) kopf.push(`Eigenzeit je Funktion (Profil, ${erg.profilLaeufe} Lauf/Läufe, ab FCP, ms):`, ...erg.top.map(([n, v]) => `  ${String(Math.round(v)).padStart(6)}  ${n}`), `Unaufgelöst: ${anonymeZaehlen(erg.top)} von ${erg.top.length} Einträgen stehen als „(anonym)“ da (Quellkarte ohne Namen an der Stelle)`)
   if (erg.zaehler.length) kopf.push('Aufrufe (Precise Coverage, 1 Lauf):', ...erg.zaehler.map((x) => `  ${String(x.aufrufe).padStart(8)}  ${x.name}`))
   kopf.push(`Fremde Anfragen blockiert (Bilder durch 1-Pixel-GIF ersetzt, Rest abgebrochen): ${erg.fremdAbgebrochen}; nach außen gegangen: 0`)
   return kopf.join('\n')

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-18T23:13:08.132Z",
+  "stand": "2026-12-19T17:18:56.804Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -5543,7 +5543,7 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-19",
-      "letzterWeg": false
+      "letzterWeg": true
     },
     {
       "titleId": 20755,
@@ -5741,7 +5741,18 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-19",
-      "letzterWeg": false
+      "letzterWeg": true
+    },
+    {
+      "titleId": 21311,
+      "titel": "Bungo Stray Dogs",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0CGQ5H216",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-19",
+      "letzterWeg": true
     },
     {
       "titleId": 21361,
@@ -9001,6 +9012,17 @@
     }
   ],
   "belegWege": [
+    {
+      "titleId": 20719,
+      "titel": "Chaika, die Sargprinzessin: Avenging Battle",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B07MXMCF4V",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Staffel 2 nicht mehr bei Prime Video: Anime2You 14.08.2026 (…/news/1041419/prime-video-chaika-und-mehr/) „ab sofort wied",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-19",
+      "letzterWeg": true
+    },
     {
       "titleId": 603,
       "titel": "Pretty Cure",

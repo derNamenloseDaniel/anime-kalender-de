@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-18T16:03:22.860Z",
+  "scrapedAt": "2026-12-19T04:31:18.613Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 61,
+    "schon in einem Rubrik-Feed gelesen": 26,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -65,7 +65,72 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "datum": "2026-12-18",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "datum": "2026-12-18",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "datum": "2026-12-18",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "datum": "2026-12-18",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Sword Art Online: Alicization",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24,
+          "datum": "2026-12-18",
+          "datumGeschaetzt": true
+        },
+        {
+          "titel": "Sword Art Online: Alicization – War of Underworld",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 23,
+          "datum": "2026-12-18",
+          "datumGeschaetzt": true
+        }
+      ],
+      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
@@ -202,7 +267,28 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Kaiju No. 8",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ]
+        },
+        {
+          "titel": "The Irregular at Magic High School",
+          "zusatz": "Staffel 1",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ],
+          "folgen": 26
+        }
+      ],
+      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
@@ -635,7 +721,7 @@
           "datum": "2027-01-09"
         }
       ],
-      "sammelGelesen": "2026-12-16"
+      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -862,7 +948,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
@@ -1121,7 +1207,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -1206,7 +1292,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-14"
+      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -3059,7 +3145,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-15"
+      "discGelesen": "2026-12-19"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",
@@ -3947,10 +4033,6 @@
         "netflix"
       ],
       "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "a Fish« (10. Dezember 2026), alle vier »Rebuild of Evangelion«-Filme (18. Dezember 2026) […] Der Beitrag Netflix: Alle Anime-Neuzugänge im"
-        },
         {
           "month": "2026-12",
           "context": "Netflix: Alle Anime-Neuzugänge im Dezember 2026 Der Streaming-Dienst Netflix erweitert sein Anime-Pro"

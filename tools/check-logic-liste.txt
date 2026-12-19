@@ -241,6 +241,7 @@ pipeline/check-cr-teildeutsch.ts
 pipeline/check-cr-teilseiten-bestand-kulisse.ts
 pipeline/check-cr-teilseiten.ts
 pipeline/check-cr-termine-neu.ts
+pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
 pipeline/check-cr-zaehlung.ts
 pipeline/check-cr-zeit-katalog.ts
@@ -306,6 +307,7 @@ pipeline/check-eingabe-stand.ts
 pipeline/check-einzahl-folge.ts
 pipeline/check-empfehlung-ablage.ts
 pipeline/check-empfehlung-ablauf.ts
+pipeline/check-empfehlung-aehnlichkeit.ts
 pipeline/check-empfehlung-aktionen.ts
 pipeline/check-empfehlung-ansicht.ts
 pipeline/check-empfehlung-detail.ts
@@ -389,6 +391,7 @@ pipeline/check-fsk-justwatch-bilanz.ts
 pipeline/check-fsk-kopf-hinweis.ts
 pipeline/check-fsk-kopf-render.ts
 pipeline/check-fsk-tmdb-geteilt.ts
+pipeline/check-fsk-termin.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
 pipeline/check-genre-aus-tmdb.ts
@@ -480,6 +483,7 @@ pipeline/check-jw-verfehlt-nachfrage.ts
 pipeline/check-jw-vertrauen.ts
 pipeline/check-jw-wiedervorlage.ts
 pipeline/check-kachel-anbieter.ts
+pipeline/check-kachel-bild.ts
 pipeline/check-kachel-buendel.ts
 pipeline/check-kachel-favorit-render.ts
 pipeline/check-kachel-favorit.ts
@@ -571,6 +575,7 @@ pipeline/check-luecken-gegenprobe.ts
 pipeline/check-luecken-staffel0.ts
 pipeline/check-maengel-ausnahmen.ts
 pipeline/check-maengel-bau-lauf.ts
+pipeline/check-maengel-gesperrt.ts
 pipeline/check-maengel-regeln.ts
 pipeline/check-maengel-register.ts
 pipeline/check-maengel-staffel.ts
@@ -761,6 +766,7 @@ pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
 pipeline/check-rohfolgen-titelwahl.ts
+pipeline/check-routen-daten.ts
 pipeline/check-rtlplus-gattung.ts
 pipeline/check-rtlplus-gezielt.ts
 pipeline/check-rtlplus-gezielt-lauf.ts
@@ -1171,9 +1177,14 @@ pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts
 pipeline/check-doppelte-werke-regel.ts
 pipeline/check-ohne-jeden-beleg-regel.ts
+pipeline/check-einrollen-kern.ts
 pipeline/check-kalender-start-lasten.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
+pipeline/check-shared-kleine-grenzen.ts
+pipeline/check-vorgerendert.ts
+pipeline/check-einrollen-hook.ts
 pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs
+pipeline/check-region-umfang.ts

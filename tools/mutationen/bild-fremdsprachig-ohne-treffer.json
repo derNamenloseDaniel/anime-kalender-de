@@ -103,13 +103,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:61 Titel ohne Treffer fehlen im Banner-Leser",
+    "name": "pipeline/bau/13-12-maengel.ts:62 Titel ohne Treffer fehlen im Banner-Leser",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": ", ...ohneTmdbTreffer(titel, serienDaten().zuordnung, plakatBestand, readJson('data/tmdb-poster-grund.json', {}))",
         "ersetze": "",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [
@@ -117,13 +117,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:61 Gründe fehlen im Banner-Leser (leere Datei)",
+    "name": "pipeline/bau/13-12-maengel.ts:62 Gründe fehlen im Banner-Leser (leere Datei)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "plakatBestand, readJson('data/tmdb-poster-grund.json', {}))",
         "ersetze": "plakatBestand, {})",
-        "zeile": 61
+        "zeile": 62
       }
     ],
     "tests": [

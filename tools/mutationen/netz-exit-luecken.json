@@ -1,0 +1,108 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/ratsche-main.test.mjs", "node tools/ratsche-main-verdrahtung.test.mjs", "node tools/netz-aufrufer-test.test.mjs", "node tools/tests-alle-netz.test.mjs"] },
+  {
+    "name": "tests-alle:47 Test mit Exit 3 wird nie wiederholt",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 47 }],
+    "tests": ["node tools/tests-alle-netz.test.mjs"]
+  },
+  {
+    "name": "tests-alle:53 bleibender Netzfehler ohne Netz-Zeile",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${rote[0].netz ? ", "ersetze": "${false ? ", "zeile": 53 }],
+    "tests": ["node tools/tests-alle-netz.test.mjs"]
+  },
+  {
+    "name": "tests-alle:60 Netz-Marke fehlt in der Liste der roten Tests",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${r.netz ? ", "ersetze": "${false ? ", "zeile": 60 }],
+    "tests": ["node tools/tests-alle-netz.test.mjs"]
+  },
+  {
+    "name": "heute-utc.test:257 Netz-Zweig des echten Wächters entfällt",
+    "aenderungen": [{ "datei": "tools/heute-utc.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 257 }],
+    "tests": ["node tools/netz-aufrufer-test.test.mjs"]
+  },
+  {
+    "name": "uhr-in-tests.test:537 Netz-Zweig des echten Wächters entfällt",
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 537 }],
+    "tests": ["node tools/netz-aufrufer-test.test.mjs"]
+  },
+  {
+    "name": "holeMain:56 Abruffehler ohne Netz-Marke",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "), { netz: true })", "ersetze": "), {})", "zeile": 79 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "ratscheFehlerExit:95 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(e?.netz === true ? NETZ_EXIT : 1)", "ersetze": "1", "zeile": 120 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "ratscheFehlerExit:95 jeder Fehler endet mit Exit 3",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(e?.netz === true ? NETZ_EXIT : 1)", "ersetze": "NETZ_EXIT", "zeile": 120 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "ratscheExit:101 nie Exit 3",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(letzterWarNetz ? NETZ_EXIT : 1)", "ersetze": "1", "zeile": 126 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "wirksamOderNull:105 Netz-Rest bleibt nach einem Erfolg stehen",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "  letzterWarNetz = false\n  try {", "ersetze": "  try {", "zeile": 130 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "wirksamOderNull:109 Netzfehler nie als Netz erkannt",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "letzterWarNetz = e?.netz === true", "ersetze": "letzterWarNetz = false", "zeile": 134 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "wirksamOderNull:110 Netzfehler ohne eigene Netz-Zeile",
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "melde(letzterWarNetz ? netzZeile(e) : `✖", "ersetze": "melde(false ? netzZeile(e) : `✖", "zeile": 135 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "heute-utc:188 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/heute-utc.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 188 }],
+    "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
+  },
+  {
+    "name": "uhr-in-tests:347 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 347 }],
+    "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
+  },
+  {
+    "name": "design-klassen:224 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/design-klassen.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 224 }],
+    "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
+  },
+  {
+    "name": "stumme-pfade:177 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/stumme-pfade.mjs", "suche": "if (!wirksam) return ratscheExit()", "ersetze": "if (!wirksam) return 1", "zeile": 177 }],
+    "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
+  },
+  {
+    "name": "umfang-pruefen:153 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/umfang-pruefen.mjs", "suche": "if (!wirksam) process.exit(ratscheExit())", "ersetze": "if (!wirksam) process.exit(1)", "zeile": 153 }],
+    "tests": ["node tools/umfang-pruefen-lauf.test.mjs"]
+  },
+  {
+    "name": "shared-ungetestet:227 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/shared-ungetestet.mjs", "suche": "return ratscheFehlerExit(e)", "ersetze": "return 1", "zeile": 227 }],
+    "tests": ["node tools/ratsche-main.test.mjs"]
+  },
+  {
+    "name": "detektiv-ungetestet:175 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "tools/detektiv-ungetestet.mjs", "suche": "return ratscheFehlerExit(e)", "ersetze": "return 1", "zeile": 175 }],
+    "tests": ["node tools/detektiv-ungetestet.test.mjs"]
+  },
+  {
+    "name": "check-erstausgabe-ankuendigung-bestand:38 Netzfehler endet mit Exit 1",
+    "aenderungen": [{ "datei": "pipeline/check-erstausgabe-ankuendigung-bestand.ts", "suche": "process.exit(ratscheExit())", "ersetze": "process.exit(1)", "zeile": 38 }],
+    "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
+  },
+  {
+    "name": "check-erstausgabe-ankuendigung-bestand:36 Netzfehler zählt als „VERSTÖSSE: 1“",
+    "aenderungen": [{ "datei": "pipeline/check-erstausgabe-ankuendigung-bestand.ts", "suche": "if (ratscheExit() === NETZ_EXIT) console.error(", "ersetze": "if (false) console.error(", "zeile": 36 }],
+    "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
+  }
+]

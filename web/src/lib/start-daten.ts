@@ -1,12 +1,14 @@
-import { startTransition, useCallback, useEffect, useRef, useState } from 'react'
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { DataMeta } from '@shared/types.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { kopfGiltHeute } from '@shared/datenbank-kopf.ts'
-import { loadDataset, loadDatenbankKopfStart, loadWochenStart, type DatenbankStart, type Dataset, type WochenStart } from './data.ts'
+import { loadDataset, loadDatenbankKopfStart, loadMeta, loadWochenStart, type DatenbankStart, type Dataset, type WochenStart } from './data.ts'
 import { istVorgabe } from './datenbank-kopf-start.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
 import { tabTitelFuerId } from '../components/detail/titelwechsel.ts'
 import { nachladeVorwaermen } from './nachlade-vorwaermen.ts'
+import { brauchtNurMeta, metaDataset } from './routen-daten.ts'
 
 /** Nach dem Wochen-Start längstens so lange, bis das Nachladen der vollen Daten beginnt (Bilder der ersten Karten haben Vorrang). */
 const NACHLADEN_SPAETESTENS_MS = 6000
@@ -104,6 +106,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const [voll, setVoll] = useState<Dataset>()
   const [teil, setTeil] = useState<WochenStart>()
   const [dbTeil, setDbTeil] = useState<DatenbankStart>()
+  const [metaTeil, setMetaTeil] = useState<DataMeta>()
   const [error, setError] = useState<string>()
   const geladen = useRef(false)
   const startRoute = useRef(route)
@@ -130,6 +133,11 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
 
   useEffect(() => {
     const erste = startRoute.current
+    /* Abo, Quellen, Impressum, Datenschutz lesen höchstens `meta`: Sie zeichnen aus `meta.json` (`routen-daten.ts`), die vollen Dateien folgen im Hintergrund. */
+    if (brauchtNurMeta(erste)) {
+      loadMeta().then(setMetaTeil).catch(starteVoll)
+      return
+    }
     /* Die Datenbank in der Vorgabe startet aus der Kopfdatei; sie gilt am Tag ihres Baus und am Tag danach, sonst läuft der Start wie vorher. */
     if (datenbankStartMoeglich(erste, startSchalter.current)) return holeDatenbankKopf(heute, setDbTeil, starteVoll)
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
@@ -144,19 +152,22 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const dbGueltig = dbTeil !== undefined && kopfGiltHeute(dbTeil, heute) && datenbankVorgabe(route, schalter)
   /* Kopf und Leiste der Datenbank stehen mit der Kopfdatei auch dann, wenn die Liste schon etwas anderes verlangt: Sie zeigt dann die Ladeanzeige statt der ganzen Seite als Gerüst. */
   const dbAnsicht = dbTeil !== undefined && kopfGiltHeute(dbTeil, heute) && route.view === 'datenbank'
-  const verlangtVoll = (teil !== undefined && (!teilGueltig || route.title !== undefined)) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined))
+  /* Die Ansicht aus `meta.json` reicht nur, solange die Adresse nicht mehr verlangt (Ansichtswechsel, Panel). */
+  const metaGueltig = metaTeil !== undefined && brauchtNurMeta(route)
+  const verlangtVoll = (teil !== undefined && (!teilGueltig || route.title !== undefined)) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig)
   useEffect(() => {
     if (verlangtVoll) starteVoll()
   }, [verlangtVoll, starteVoll])
   useEffect(() => {
-    if ((!teil && !dbTeil) || voll) return
+    if ((!teil && !dbTeil && !metaTeil) || voll) return
     return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
-  }, [teil, dbTeil, voll, starteVoll])
+  }, [teil, dbTeil, metaTeil, voll, starteVoll])
 
   /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
   useEffect(() => (voll ? nachladeVorwaermen() : undefined), [voll])
 
-  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined)
+  const metaAnsicht = useMemo(() => (metaGueltig && metaTeil ? metaDataset(metaTeil) : undefined), [metaGueltig, metaTeil])
+  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht
   /* Der Tab heißt schon wie der Titel, wenn der Verlaufseintrag entsteht (`titelNachEintrag`). */
   useEffect(() => {
     setzeTabTitelQuelle(data ? (id) => tabTitelFuerId(data, id) : undefined)

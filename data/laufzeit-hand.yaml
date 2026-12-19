@@ -20,3 +20,8 @@
 - id: 178083
   min: 24
   quelle: https://www.themoviedb.org/tv/105009/season/1
+
+# Super Wings: Staffel 6 (2022, 40 Folgen; en.wikipedia Super_Wings: Infobox „12 minutes“, Staffel-6-Tabelle 40 Folgen 28.02.–11.07.2022, abgerufen 19.12.2026)
+- id: 10017352
+  min: 12
+  quelle: https://en.wikipedia.org/wiki/Super_Wings

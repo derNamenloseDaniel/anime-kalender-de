@@ -43,7 +43,7 @@
   {
     "name": "Kopfzeilen: Teilbereich ohne neueste Meldung zuerst",
     "aenderungen": [{ "datei": "pipeline/lib/pruefungen-eintrag-kopf.ts", "suche": "gruppe.map((x) => x).reverse().find", "ersetze": "gruppe.map((x) => x).find" }],
-    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts", "npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {
     "name": "Urteil: Teilbereich nicht ausgeschrieben, wenn ein Bereich die Staffel deckt",

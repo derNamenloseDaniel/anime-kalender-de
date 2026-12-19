@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ALT_TAGE_HAND, alteHandZeilen, jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
+import { ALT_TAGE_HAND, alteHandZeilen, blockiertZeilen, jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
 
 // Typdatei `tools/maengel.d.mts` für den Import aus `pipeline/check-qualitaet.ts`: sie muss die Wache benennen.
 assert.match(readFileSync(new URL('./maengel.d.mts', import.meta.url), 'utf8'), /^export function alteHandZeilen\(/m, 'maengel.d.mts deklariert alteHandZeilen')
@@ -105,6 +105,21 @@ assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 10) }), reg({ a: zaehler(250, 
 assert.ok(!trendZeilen(reg({ a: zaehler(300, 100, 0) }), reg({ a: zaehler(400, 150, 0) })).some((z) => z.includes('WARNUNG')), 'offen gestiegen: nichts versteckt, keine Warnung')
 assert.equal(trendZeilen(reg({}), reg({ neu: zaehler(5, 0, 0) })).length, 1, 'Art, die der Vorstand nicht kennt: nur die Kopfzeile')
 assert.equal(trendZeilen(reg({ a: zaehler(5, 1, 1) }), reg({ a: zaehler(5, 1, 1) })).length, 1, 'Art ohne Änderung: keine Zeile')
+
+/* Blockiert (N-748): Quelle gesperrt. Sichtbar und gezählt, nicht „offen“, von --top nicht vorgeschlagen, kein Umweg um die Trend-Warnung. */
+const mitBlock = (offen, blockiert, behoben = 0) => ({ ...zaehler(offen, 0, behoben), blockiert })
+const sperreZeile = (t, art, quelle) => ({ ...zeile(t, art, 3, 'auto:anbieterkalender', 'blockiert'), quelle, grund: `Seite nur bei ${quelle}`, beleg: '2026-12-19 Abruf gesperrt' })
+const blockReg = { stand: HEUTE, zaehler: {}, zeilen: [zeile(1, 'weg-ohne-adresse', 3, 'auto:anbieterkalender'), sperreZeile(2, 'weg-ohne-adresse', 'plus.rtl.de'), sperreZeile(3, 'termin-geschaetzt-ohne-weg', 'amazon.de'), zeile(4, 'weg-ohne-adresse', 3, 'auto:anbieterkalender', 'behoben')] }
+assert.deepEqual(nextTop(blockReg, titel, events, HEUTE, 10).map((e) => e.t), [1], '--top: nur der offene Mangel (1); blockiert (2, 3) und behoben (4) werden nicht vorgeschlagen')
+assert.deepEqual(nextTop({ zeilen: [sperreZeile(2, 'weg-ohne-adresse', 'plus.rtl.de')] }, titel, events, HEUTE, 10), [], '--top: nur blockierte Zeilen ergeben nichts')
+assert.deepEqual(blockiertZeilen(blockReg), ['Blockiert, Quelle gesperrt (2, nicht in „offen“, nicht lösbar vorgeschlagen):', '  weg-ohne-adresse 2  plus.rtl.de — Seite nur bei plus.rtl.de (2026-12-19 Abruf gesperrt)', '  termin-geschaetzt-ohne-weg 3  amazon.de — Seite nur bei amazon.de (2026-12-19 Abruf gesperrt)'], 'Liste: Zahl, dann je Mangel Art, Kennung, Host, Grund, Beleg')
+assert.deepEqual(blockiertZeilen({ zeilen: [zeile(1, 'weg-ohne-adresse', 3, 'auto:x'), zeile(4, 'weg-ohne-adresse', 3, 'auto:x', 'behoben')] }), [], 'ohne blockierte Zeile keine Ausgabe')
+const umBlock = trendZeilen(reg({ a: mitBlock(5, 0) }), reg({ a: mitBlock(2, 3) }))
+assert.deepEqual(umBlock.filter((z) => z.includes('WARNUNG')), ['⚠ WARNUNG Mängel a: offen −3 durch Sperre (+3 blockiert), behoben ±0'], 'offen −3 nur durch Sperre (+3), behoben 0: Warnung')
+assert.ok(!trendZeilen(reg({ a: mitBlock(5, 0) }), reg({ a: mitBlock(2, 3, 3) })).some((z) => z.includes('WARNUNG')), 'Sperre +3 gleich behoben +3: Grenze, keine Warnung')
+assert.ok(trendZeilen(reg({ a: mitBlock(5, 0) }), reg({ a: mitBlock(2, 4, 3) })).some((z) => z.includes('WARNUNG')), 'Sperre +4 über behoben +3: Warnung')
+assert.ok(!trendZeilen(reg({ a: mitBlock(5, 0) }), reg({ a: mitBlock(6, 3) })).some((z) => z.includes('WARNUNG')), 'offen gestiegen: keine Warnung')
+assert.ok(!trendZeilen(reg({ a: zaehler(5, 0, 0) }), reg({ a: zaehler(2, 0, 3) })).some((z) => z.includes('WARNUNG')), 'Vorfassung ohne Feld blockiert: lesbar, keine Warnung')
 
 /* Alterswache für Hand-Mängel: je Hand-Art eine Zeile, wenn eine offene Zeile älter als 14 Tage ist (Stand minus seit). */
 const altZeile = (t, art, wer, seit, status = 'offen') => ({ t, art, wirkung: 2, wer, status, seit })

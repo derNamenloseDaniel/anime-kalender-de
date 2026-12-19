@@ -6,7 +6,7 @@
  *   npx tsx tools/ohne-weg-gruende.ts --grund nur-disc  Titel (Kennung, Name) eines Grundes; auch `offen/jw-fremd` für eine Ursache
  *   npx tsx tools/ohne-weg-gruende.ts --heute 2026-11-19  Stichtag festlegen
  *
- * Liest nur, schreibt nichts, endet mit Exit 0 (Messlauf). Bedeutung der Gründe: docs/wissen/datensatz.md, Abschnitt „Gründe ohne Weg messen“.
+ * Liest nur, schreibt nichts, endet mit Exit 0 (Messlauf). Bedeutung der Gründe: docs/wissen/datensatz/gruende-ohne-weg-messen-tools-ohne-weg-gruende-ts-19-11-2026.md, Abschnitt „Gründe ohne Weg messen“.
  */
 import { ladeOhneWegEingabe } from '../pipeline/bau/13-13-ohne-weg.ts'
 import { zaehleGruende } from '../pipeline/bau/13-13-ohne-weg.ts'

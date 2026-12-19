@@ -31,7 +31,8 @@ export function DbSchalter({ ohneSynchro, onOhneSynchroChange, laedt, grouped, o
       <span className={`${pille} ${ruhig}`}>
         <Toggle hoch checked={grouped} onChange={onGroupedChange} label={t('db.groupSeasons')} hint={t('db.groupSeasonsHint')} />
       </span>
-      {laedt && <span className="text-[11px] leading-snug text-ak-leise">{t('db.withoutDubLoading')}</span>}
+      {/* Eine Zeile, nie umbrechen: Im schmalen Handy-Streifen stand der Satz sonst Wort für Wort untereinander (121 px) und hob die Reihe samt Raster um 75 px, sobald die Liste da war (CLS 0,065). */}
+      {laedt && <span className="shrink-0 whitespace-nowrap text-[11px] leading-snug text-ak-leise">{t('db.withoutDubLoading')}</span>}
     </div>
   )
 }

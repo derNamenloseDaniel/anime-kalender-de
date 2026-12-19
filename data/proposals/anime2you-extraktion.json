@@ -3722,6 +3722,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1085558": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "Marktanalyse zu Japan-Kinokassen, kein Deutschlandbezug"
+    },
     "1085573": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -3918,6 +3923,10 @@
       "am": "2026-12-18",
       "vorschlaege": 5
     },
+    "1087082": {
+      "am": "2026-12-19",
+      "vorschlaege": 15
+    },
     "1087105": {
       "am": "2026-12-19",
       "vorschlaege": 15
@@ -3985,6 +3994,11 @@
       "am": "2026-12-19",
       "vorschlaege": 0,
       "grund": "nur japanischer Kinostart, kein Deutschlandtermin"
+    },
+    "1087521": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung 2027, kein Deutschlandbezug"
     }
   },
   "vorschlaege": [
@@ -29282,6 +29296,52 @@
       "artikelId": "1087435",
       "artikel": "Start der vierten »Jujutsu Kaisen«-Staffel steht fest + Trailer",
       "quelle": "https://www.anime2you.de/news/1087435/jujutsu-kaisen-staffel-4-start/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Sakamoto Days – Vol. 1 (Limited Edition mit Sammelschuber)",
+      "zitat": "Sakamoto Days – Vol. 1 (Limited Edition mit Sammelschuber) 11.12. 18.12.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "AniMoon Publishing",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „AniMoon Publishing“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087082",
+      "artikel": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
+      "quelle": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "A New Dawn",
+      "zitat": "A New Dawn 11.12. 18.12.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087082",
+      "artikel": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
+      "quelle": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "veroeffentlicht": "2026-12-19",
       "gelesenAm": "2026-12-19"
     }

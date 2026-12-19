@@ -191,6 +191,16 @@ jobs:
             bash tools/schritt.sh --zeit 10m "JustWatch frisch" -- npm run data:justwatch-frisch
           fi
 
+      # Tägliche Nachlese: die 150 ältesten fälligen Befunde (≈ 3,5 min bei 1,3 s je Titel, eine Sekunde Abstand wie sonst). Hält den Umlauf unter der Gültigkeit von 28 Tagen, auch wenn der Bestand wächst (`lib/jw-takt.ts`).
+      # Montags nicht: Der Wochenlauf fragt dann den ganzen fälligen Rest.
+      - name: JustWatch — Nachlese der ältesten Befunde
+        run: |
+          if [ "$(date -u +%u)" = "1" ]; then
+            echo "Montag: der Wochenlauf liest nach."
+          else
+            bash tools/schritt.sh --zeit 10m "JustWatch Nachlese" -- npm run data:justwatch-nachlese
+          fi
+
       - name: Quellen als Pull Request einreichen
         if: always()
         uses: ./.github/actions/einreichen

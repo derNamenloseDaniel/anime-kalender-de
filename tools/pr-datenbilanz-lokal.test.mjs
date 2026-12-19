@@ -69,6 +69,10 @@ try {
   assert.ok(zeilen.includes('- Nicht gemessen: events.json (Basis) — weder in der Bau-Ablage noch im Basis-Commit; als leer gewertet.'))
   assert.ok(!zeilen.some((z) => z.includes('(Kopf)')), 'im Kopf steht events.json in der Ablage')
   assert.equal(lokaleZeilen({ herkunftBasis: kopf.herkunft, herkunftKopf: kopf.herkunft, mitKatalog: true }).length, 4, 'mit Katalog und ohne fehlende Datei nur die vier festen Zeilen')
+  assert.ok(
+    lokaleZeilen({ herkunftBasis: kopf.herkunft, herkunftKopf: leer.herkunft, mitKatalog: true }).includes('- Nicht gemessen: events.json (Kopf) — weder in der Bau-Ablage noch im Basis-Commit; als leer gewertet.'),
+    'fehlt eine Datei nur im Kopf, steht sie mit (Kopf) da',
+  )
 
   // ── Prozess: dasselbe Ergebnis wie die Kette, ohne Cache ───────────────────
   const skript = join(dirname(fileURLToPath(import.meta.url)), 'pr-datenbilanz.mjs')
@@ -76,9 +80,9 @@ try {
     const r = spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
     assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`)
   }
-  const lauf = (text, args) => {
+  const lauf = (text, args, basisRef = 'HEAD') => {
     schreibe('pr-text.md', text)
-    const r = spawnSync(process.execPath, [skript, '--basis-ref', 'HEAD', '--text', join(wurzel, 'pr-text.md'), ...args], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
+    const r = spawnSync(process.execPath, [skript, '--basis-ref', basisRef, '--text', join(wurzel, 'pr-text.md'), ...args], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
     return { status: r.status, aus: r.stdout + r.stderr }
   }
   schreibe('public/data/titles.json', [titel(1), titel(2)])
@@ -113,10 +117,29 @@ try {
   assert.deepEqual(tabelle(rot.aus).map((z) => z.split(' | ')[0]), ['| 1', '| 2', '| 3'])
 
   // Unvollständiges Paar und halbe Ablage brechen ab, kein stilles Grün.
-  assert.notEqual(lauf('x', ['--basis-ordner', join(wurzel, 'leer')]).status, 0, 'nur eine Ablage')
-  assert.notEqual(lauf('x', ['--basis-ordner', join(wurzel, 'leer'), '--kopf-ordner', join(wurzel, 'rot')]).status, 0, 'Bau rot')
-  const ohneText = spawnSync(process.execPath, [skript, '--basis-ref', 'HEAD', '--lokal'], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
-  assert.notEqual(ohneText.status, 0, '--lokal ohne --text')
+  const einzeln = lauf('x', ['--basis-ordner', join(wurzel, 'leer')])
+  assert.ok(einzeln.status !== 0 && einzeln.aus.includes('gehören zusammen'), `nur eine Ablage: ${einzeln.aus}`)
+  const kopfRot = lauf('x', ['--basis-ordner', join(wurzel, 'leer'), '--kopf-ordner', join(wurzel, 'rot')])
+  assert.ok(kopfRot.status !== 0 && kopfRot.aus.includes('gescheitert'), `Bau des Kopfs rot: ${kopfRot.aus}`)
+  const basisRot = lauf('x', ['--basis-ordner', join(wurzel, 'rot'), '--kopf-ordner', join(wurzel, 'kopf')])
+  assert.ok(basisRot.status !== 0 && basisRot.aus.includes('gescheitert'), `Bau der Basis rot: ${basisRot.aus}`)
+  const ohneText = spawnSync(process.execPath, [skript, '--basis-ref', 'HEAD', '--basis-ordner', join(wurzel, 'leer'), '--kopf-ordner', join(wurzel, 'kopf')], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
+  assert.ok(ohneText.status !== 0 && ohneText.stderr.includes('braucht --text'), `ohne --text: ${ohneText.stderr}`)
+  const nurSchalter = spawnSync(process.execPath, [skript, '--basis-ref', 'HEAD', '--lokal'], { cwd: wurzel, encoding: 'utf8', timeout: 20000 })
+  assert.ok(nurSchalter.status !== 0 && nurSchalter.stderr.includes('braucht --text'), `--lokal ohne --text bricht vor dem Bau ab: ${nurSchalter.stderr}`)
+
+  // Handzeilen: gegen die Merge-Basis, nicht gegen die Spitze von zug. zug hat die Zeile „titleId: 1“ seit dem Abzweigen gestrichen; der PR hat sie nie angefasst.
+  schreibe('data/hand.yaml', 'a: 1\ntitleId: 1\n')
+  git('add', 'data')
+  git('commit', '-q', '-m', 'abzweig')
+  git('switch', '-q', '-c', 'zug')
+  schreibe('data/hand.yaml', 'a: 1\n')
+  git('add', 'data')
+  git('commit', '-q', '-m', 'zug streicht die Zeile')
+  git('switch', '-q', '-c', 'pr', 'HEAD~1')
+  const nachZug = lauf('Keine Angaben', lokal, 'zug')
+  assert.equal(nachZug.status, 1, nachZug.aus)
+  assert.ok(nachZug.aus.includes('erklärt 0, **unerklärt 3**'), `Zeile von zug erklärt nichts: ${nachZug.aus}`)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

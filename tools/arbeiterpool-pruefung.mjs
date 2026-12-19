@@ -66,7 +66,7 @@ const acht = (rotNr = 5) =>
 {
   const [e, text] = await fange(acht(), { alle: true, n: 3 })
   assert.equal(e.gelaufen, 8, 'alle acht Aufträge sind gelaufen')
-  assert.deepEqual(e.rote, [{ index: 5, status: 3, ende: ['aus5;'] }], 'Auftrag 5 ist rot, mit seinem Exit-Code')
+  assert.deepEqual(e.rote, [{ index: 5, status: 3, netz: false, ende: ['aus5;'] }], 'Auftrag 5 ist rot, mit seinem Exit-Code')
   const erwartet = Array.from({ length: 8 }, (_, i) => `#${i}|aus${i};`).join('')
   assert.equal(text, erwartet, 'Ausgabe je Auftrag steht in Auftragsreihenfolge, auch die des roten')
   console.log('  ✓ alle laufen, Ausgabe in Reihenfolge, roter Auftrag mit Exit-Code')
@@ -104,7 +104,7 @@ const acht = (rotNr = 5) =>
 {
   const [e] = await fange(acht(1), { alle: false, n: 1 })
   assert.equal(e.gelaufen, 2, 'ohne --alle startet nach dem ersten roten Auftrag keiner mehr')
-  assert.deepEqual(e.rote, [{ index: 1, status: 3, ende: ['aus1;'] }])
+  assert.deepEqual(e.rote, [{ index: 1, status: 3, netz: false, ende: ['aus1;'] }])
   console.log('  ✓ ohne --alle: nach dem ersten roten kein weiterer Start')
 }
 {
@@ -126,7 +126,7 @@ if (process.platform === 'win32') {
   console.log('  übersprungen: Signal-Fall (Windows kennt keine Signale als Beendigungsgrund)')
 } else {
   const [e, text] = await fange([knoten(`${schreibe('vorher\n')}; process.kill(process.pid, 'SIGKILL')`)], { alle: true })
-  assert.deepEqual(e.rote, [{ index: 0, status: 1, ende: ['vorher', 'Prozess durch Signal SIGKILL beendet (kein Exit-Code).'] }])
+  assert.deepEqual(e.rote, [{ index: 0, status: 1, netz: false, ende: ['vorher', 'Prozess durch Signal SIGKILL beendet (kein Exit-Code).'] }])
   assert.match(text, /SIGKILL/)
   console.log('  ✓ Signal-Tod nennt das Signal in der Ausgabe')
 }
@@ -134,7 +134,7 @@ if (process.platform === 'win32') {
   const a = knoten(schreibe('ok'))
   a.nachher = () => 'Nachprüfung rot'
   const [e, text] = await fange([a], { alle: true })
-  assert.deepEqual(e.rote, [{ index: 0, status: 1, ende: ['okNachprüfung rot'] }], 'ein Fehltext von nachher macht den Auftrag rot')
+  assert.deepEqual(e.rote, [{ index: 0, status: 1, netz: false, ende: ['okNachprüfung rot'] }], 'ein Fehltext von nachher macht den Auftrag rot')
   assert.match(text, /Nachprüfung rot/)
   console.log('  ✓ nachher() kann einen grünen Auftrag rot machen')
 }

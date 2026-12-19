@@ -17,13 +17,48 @@ const vm = require('node:vm')
 const ATTRAPPE = { setAttribute() {}, removeAttribute() {} }
 
 const fehler = []
+/** Wie viele Zusicherungen gelaufen sind (grün wie rot): die Zahl, die der Schluss gegen ERWARTET_ZUSICHERUNGEN hält. */
+let gelaufen = 0
+/**
+ * So viele Zusicherungen hat diese Datei. Wer eine ergänzt oder streicht, zieht die Zahl nach.
+ * Läuft am Ende weniger, ist der Lauf rot: ein stilles „Weniger" (Lauf mit 77 statt 84 Haken des Läufers, 19.12.2026) fiel
+ * sonst niemandem auf.
+ */
+const ERWARTET_ZUSICHERUNGEN = 83
 function pruefe(name, bedingung, gefunden) {
+  gelaufen++
   if (bedingung) return console.log(`  ✓ ${name}`)
   fehler.push(name)
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
 console.log('Zusicherungen für die Prime-Übersicht\n')
+
+/**
+ * **Wartende Zusicherungen zählen, statt auf eine feste Uhrzeit zu hoffen.**
+ *
+ * Bisher beendete ein `setTimeout(…, 2600)` den Prozess. Steht der Prozess länger still als dieser Rest
+ * (Last auf dem Rechner, kalter erster Lauf), springt die Zeit weiter: die inneren Wartestufen (40 + 40 ms)
+ * fallen hinter die 2600 ms, `process.exit` kommt vor ihnen, und ihre sieben Zusicherungen laufen nie —
+ * Exit 0, nur 77 statt 84 Haken (19.12.2026, mit einem künstlichen Stillstand von 2,7 s nachgestellt).
+ * `spaeter` zählt jede Wartestufe mit (auch die verschachtelten, denn die innere wird vor dem Ende der
+ * äußeren gezählt); `amEnde` läuft erst, wenn keine mehr aussteht, ganz gleich wie lange es dauert.
+ */
+let wartend = 0
+function spaeter(fn, ms) {
+  wartend++
+  setTimeout(() => {
+    try {
+      fn()
+    } finally {
+      wartend--
+    }
+  }, ms)
+}
+function amEnde(fn) {
+  const sieh = () => (wartend === 0 ? fn() : setTimeout(sieh, 20))
+  setTimeout(sieh, 20)
+}
 
 /**
  * **Eine feste Liste, keine echte — und das ist eine Korrektur.**
@@ -523,6 +558,7 @@ const ersteAsin = Object.keys(ECHTE_LISTE)[0]
  * Meldesperre nicht, dann entscheidet der Briefkasten. Eine andere Seite desselben Titels bleibt meldbar.
  * Kulisse: Titel gemeldet (Abhak-Speicher), der Briefkasten hat noch nicht geantwortet.
  */
+wartend++
 void (async () => {
   const JETZT = 1_756_080_000_000
   const STUNDE = 3600 * 1000
@@ -554,6 +590,8 @@ void (async () => {
 })().catch((fehlerObjekt) => {
   fehler.push('Nach dem Neuladen bleibt der Knopf zu: Absturz')
   console.error(fehlerObjekt)
+}).finally(() => {
+  wartend--
 })
 
 // --- 1. Der Knopf erscheint und trägt die richtige Zahl --------------------
@@ -875,7 +913,7 @@ void (async () => {
   )
 
   knopf?.hoerer?.click?.()
-  setTimeout(() => {
+  spaeter(() => {
     const koerper = gemeldet[0]?.koerper ?? {}
     pruefe(
       /**
@@ -952,7 +990,7 @@ void (async () => {
    * abwarten, sonst prüft er einen Zustand, in dem der Knopf absichtlich
    * schweigt.
    */
-  setTimeout(() => {
+  spaeter(() => {
   takten(takte)
   pruefe(
     'nach dem Wechsel auf Staffel 3 zeigt der Knopf 11 Folgen, nicht 12',
@@ -994,7 +1032,7 @@ void (async () => {
   )
 
   knopf?.hoerer?.click?.()
-  setTimeout(() => {
+  spaeter(() => {
     const gespeichert = gesetzt.find((x) => x.amazonErledigt)?.amazonErledigt ?? {}
     pruefe(
       `abgehakt wird unter der Listen-Kennung (${listenAsin}), nicht unter der aus dem Quelltext`,
@@ -1030,7 +1068,7 @@ void (async () => {
 
   const knopf = angehaengt.find((e) => e.className.includes('ak-amazon-knopf'))
   knopf?.hoerer?.click?.()
-  setTimeout(() => {
+  spaeter(() => {
     const gespeichert = gesetzt.find((x) => x.amazonErledigt)?.amazonErledigt ?? {}
     const e = gespeichert[listenAsin]
     pruefe(
@@ -1092,13 +1130,13 @@ void (async () => {
   takten(takte)
   angehaengt.find((e) => e.className.includes('ak-amazon-knopf'))?.hoerer?.click?.()
 
-  setTimeout(() => {
+  spaeter(() => {
     // Staffel 2 — **gleiche Folgenzahl**, nur die Nummer unterscheidet sie.
     sandkasten.document.documentElement.innerHTML = seite(2)
     takten(takte)
     angehaengt.find((e) => e.className.includes('ak-amazon-knopf'))?.hoerer?.click?.()
 
-    setTimeout(() => {
+    spaeter(() => {
       const letzter = [...gesetzt].reverse().find((x) => x.amazonErledigt)?.amazonErledigt ?? {}
       const e = letzter[listenAsin]
       const nummern = Object.keys(e?.staffeln ?? {}).sort()
@@ -1141,7 +1179,7 @@ void (async () => {
     [b]: { serie: 'Bakugan Schlacht Brawlers', gesamt: 4, staffeln: { 3: '🇩🇪', 4: '🇩🇪' } },
   }
   const { angehaengt } = starte(a, geteilt)
-  setTimeout(() => {
+  spaeter(() => {
     const uebersicht = angehaengt.find((x) => x.className.includes('ak-uebersicht'))
     pruefe(
       'zwei Zeilen derselben Serie sind zusammen fertig — beide fallen aus der Zahl',
@@ -1155,7 +1193,7 @@ void (async () => {
       [b]: { serie: 'Bakugan B', gesamt: 4, staffeln: { 3: '🇩🇪', 4: '🇩🇪' } },
     }
     const zweiter = starte(a, getrennt)
-    setTimeout(() => {
+    spaeter(() => {
       const u2 = zweiter.angehaengt.find((x) => x.className.includes('ak-uebersicht'))
       pruefe(
         'verschiedene Serien bleiben getrennt — beide zählen weiter als offen',
@@ -1212,7 +1250,7 @@ void (async () => {
   )
 
   knopf?.hoerer?.click?.()
-  setTimeout(() => {
+  spaeter(() => {
     pruefe(
       'und ein Klick darauf meldet nichts',
       gemeldet.length === 0,
@@ -1316,7 +1354,7 @@ void (async () => {
   )
 
   knopfKanal?.hoerer?.click?.()
-  setTimeout(() => {
+  spaeter(() => {
     const koerper = kanal.gemeldet[0]?.koerper ?? {}
     pruefe(
       "und die Meldung sagt es mit",
@@ -1347,7 +1385,7 @@ void (async () => {
   )
   const { angehaengt } = starte(ersteAsin, dreiErledigt)
   // Der Speicher wird asynchron gelesen; ein Durchlauf der Warteschlange reicht.
-  setTimeout(() => {
+  amEnde(() => {
     const uebersicht = angehaengt.find((e) => e.className.includes('ak-uebersicht'))
     pruefe(
       `drei gemeldete Titel fehlen in der Zahl (${Object.keys(ECHTE_LISTE).length - 3} statt ${Object.keys(ECHTE_LISTE).length})`,
@@ -1367,6 +1405,10 @@ void (async () => {
     pruefeInhaltUndBefund(quelle)
 
     console.log()
+    if (gelaufen !== ERWARTET_ZUSICHERUNGEN) {
+      fehler.push('Zahl der Zusicherungen')
+      console.error(`  ✗ es liefen ${gelaufen} statt ${ERWARTET_ZUSICHERUNGEN} Zusicherungen — eine wurde übersprungen oder die Zahl ist nicht nachgezogen`)
+    }
     if (fehler.length) {
       console.error(`${fehler.length} Zusicherung(en) verletzt.`)
       process.exit(1)
@@ -1374,19 +1416,13 @@ void (async () => {
     console.log('Alle Zusicherungen erfüllt.')
     process.exit(0)
     /**
-     * 250 ms, nicht 50 — und das ist keine Bequemlichkeit.
-     *
-     * Dieses `process.exit` beendet den Prozess. Jede Zusicherung, deren
-     * `setTimeout` später fällt, läuft **nie** — und weil sie dann auch nichts
-     * meldet, sieht der Lauf aus wie „alles grün". Genau das ist am 24.08.2026
-     * passiert: Eine neu geschriebene Zusicherung mit zwei verschachtelten
-     * Wartezeiten (40 + 40 ms) tauchte in der Ausgabe gar nicht erst auf, und
-     * der Gegentest — Fix zurückdrehen, muss rot werden — blieb grün.
-     *
-     * Wer hier eine Zusicherung mit mehr als einer Wartestufe ergänzt, prüft
-     * zuerst, ob ihr Name in der Ausgabe steht.
+     * Das Ende wartet auf die Wartestufen (`spaeter`), nicht auf eine Uhrzeit. Früher stand hier ein
+     * fester 2600-ms-Zeitgeber, und `process.exit` schnitt Zusicherungen ab, deren Wartezeit später fiel
+     * (24.08.2026: zwei Stufen 40 + 40 ms fehlten still; 19.12.2026: 77 statt 84, Exit 0).
+     * Wer eine Zusicherung mit Wartezeit ergänzt, nimmt `spaeter` (nie `setTimeout`) und zieht
+     * ERWARTET_ZUSICHERUNGEN nach.
      */
-  }, 2600)
+  })
 }
 
 /**

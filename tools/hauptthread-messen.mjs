@@ -7,14 +7,15 @@
  *
  * Bau mit Quellkarte (Platz sparen, danach löschen): `npx vite build --sourcemap --outDir <ordner>`.
  * Aufruf: `node tools/hauptthread-messen.mjs <dist> [--route kalender|datenbank|titel|#/…] [--titel <adresse>] [--laeufe 5]
- *   [--drossel 4] [--dauer 9000] [--profil-laeufe 1] [--top 15] [--liste <selektor>] [--grenze <ms>] [--zaehle f1,f2] [--json]`
+ *   [--drossel 4] [--dauer 9000] [--profil-laeufe 1] [--top 15] [--liste <selektor>] [--grenze <ms>] [--zaehle f1,f2] [--speicher <datei.json>] [--json]`
  * Die Auswertung steht in `hauptthread-auswertung.mjs` (getestet ohne Browser).
  */
 import { chromium } from 'playwright'
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { extname, join, resolve, sep } from 'node:path'
+import { basename, extname, join, resolve, sep } from 'node:path'
 import { browserDa } from './browser-weiche.mjs'
 import { argsLesen, aufrufZaehler, bericht, eigenzeiten, laeufeZusammen, laufKennzahlen, median, nameOffset, offsetZuStelle, profileMedian, routeHash, spitzen } from './hauptthread-auswertung.mjs'
+import { speicherBeschreibung, speicherPruefen, speicherSetzen } from './hauptthread-speicher.mjs'
 
 const HOST = 'anime.test'
 const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' }
@@ -74,6 +75,7 @@ async function lauf(browser, dist, einst, art) {
     const z = { fremd: 0 }
     await routeEinrichten(page, dist, z)
     await page.addInitScript(beobachter, einst.liste)
+    if (einst.paare) await page.addInitScript(speicherSetzen, einst.paare)
     const cdp = await ctx.newCDPSession(page)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: einst.drossel })
     if (art !== 'plain') {
@@ -135,6 +137,7 @@ async function messen(einst) {
       route: routeHash(einst.route, einst.titel),
       drossel: einst.drossel,
       listeSelektor: einst.liste,
+      speicher: speicherBeschreibung(einst.speicher && basename(einst.speicher), einst.paare),
       profilLaeufe: einst.profilLaeufe,
       zusammen: laeufeZusammen(laeufe),
       laeufe,
@@ -149,8 +152,13 @@ async function messen(einst) {
 }
 
 const einst = argsLesen(process.argv.slice(2))
+if (!einst.fehler && einst.speicher) {
+  let text = null
+  try { text = readFileSync(einst.speicher, 'utf8') } catch (e) { einst.fehler = `--speicher: ${basename(einst.speicher)} nicht lesbar (${e.code ?? e.message})` }
+  if (text !== null) { const p = speicherPruefen(text, basename(einst.speicher)); if (p.fehler) einst.fehler = p.fehler; else einst.paare = p.paare }
+}
 if (einst.fehler) {
-  console.error(`hauptthread-messen: ${einst.fehler}\nAufruf: node tools/hauptthread-messen.mjs <dist> [--route kalender|datenbank|titel] [--laeufe 5] [--drossel 4] [--zaehle f1,f2] [--json]`)
+  console.error(`hauptthread-messen: ${einst.fehler}\nAufruf: node tools/hauptthread-messen.mjs <dist> [--route kalender|datenbank|titel] [--laeufe 5] [--drossel 4] [--zaehle f1,f2] [--speicher <datei.json>] [--json]`)
   process.exit(2)
 }
 if (browserDa('hauptthread-messen', chromium)) {

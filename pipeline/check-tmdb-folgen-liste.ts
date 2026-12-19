@@ -73,7 +73,7 @@ pruefe('Aufteilen: Nr. 8 und 9 ohne Kennung entfallen, keine vierte Liste', gete
 const grenzfall = teilen(200, staffelTitel(200, 3, 3), [3, 3], liste3(4, 2), 5)
 pruefe('Aufteilen (Übergang): Staffel 2 nennt Wikipedia-Seite und den Anhang ab Folge 2', nrDtListe(grenzfall['201']) === '1:S1E4,2:S2E1,3:S2E2' && grenzfall['201']?.anhang?.ab === 2 && grenzfall['201'].seite === 'Test (Anime)/Episodenliste', grenzfall['201'])
 const eigeneListe = { seite: 'RTL+', url: 'https://plus.rtl.de/x', folgen: [{ nr: 1, dt: 'Eigen' }] }
-const mitEigener = staffelListenAusAnhang({ ...teilen(100, staffelTitel(100, 3, 2, 2), [3, 2, 2, 5], liste3(3, 2, 2, 2), 6), 101: eigeneListe }, staffelTitel(100, 3, 2, 2), { 100: staffeln([3, 2, 2, 5]) })
+const mitEigener = staffelListenAusAnhang({ 100: { seite: 'Test (Anime)/Episodenliste', folgen: liste3(3, 2, 2, 2), anhang: { ab: 6, url: 'https://www.themoviedb.org/tv/9' } }, 101: eigeneListe }, staffelTitel(100, 3, 2, 2), { 100: staffeln([3, 2, 2, 5]) })
 pruefe('Aufteilen: eine Staffel mit eigener Liste behält sie', mitEigener['101'] === eigeneListe, mitEigener['101'])
 const ohneAnhang = { 100: { seite: 'Test (Anime)/Episodenliste', folgen: liste3(3, 2, 2) } }
 pruefe('Aufteilen: Liste ohne Anhang bleibt unverändert (gleicher Zeiger)', staffelListenAusAnhang(ohneAnhang, staffelTitel(100, 3, 2, 2), { 100: staffeln([3, 2, 2]) }) [100] === ohneAnhang[100])
@@ -126,5 +126,30 @@ const nurKopf = releasesAusTvProgramm([sendung(3, 'Beta zwei', '20'), sendung(3,
 pruefe('Termin: Sendungen nur aus der Wikipedia-Liste nennen keinen TMDB-Anhang als Quelle', !nurKopf[0]?.herkunft?.includes('TMDB') && !nurKopf[0]?.sources?.some((q) => q.includes('themoviedb')), [nurKopf[0]?.herkunft, nurKopf[0]?.sources])
 const grenze = releasesAusTvProgramm([sendung(3, 'Gamma drei', '20'), sendung(3, 'Delta vier', '21')], new Map<number, Title>([[3, { id: 3, episodes: 20 } as Title]]), [], bauAn)
 pruefe('Termin: schon die erste Anhang-Folge (Nr. 4 = anhang.ab) nennt TMDB als Quelle', !!grenze[0]?.herkunft?.includes('ab Folge 4 aus TMDB') && !!grenze[0].sources?.some((q) => q.includes('themoviedb')), [grenze[0]?.herkunft, grenze[0]?.sources])
+
+// Bau und Termin über die Staffel-Kennungen (Super Wings): drei Kennungen 5, 6, 7 einer Reihe (3 + 2 + 2 Folgen), Liste 1 bis 5 aus der Wikipedia, 6 bis 12 aus TMDB.
+const namen = ['Sonnenaufgang im Hafen', 'Der rote Ballon', 'Mondschein Expreß', 'Wolken über Wien', 'Die stille Bucht', 'Gartenfest der Eulen', 'Tauchgang am Riff', 'Zirkus im Schnee', 'Brücke aus Glas', 'Das kleine Orchester', 'Vulkan Picknick', 'Pinguin Parade']
+const reiheTitel = new Map<number, Title>([[5, 3], [6, 2], [7, 2]].map(([id, n], i) => [id!, { id, franchiseId: 5, format: 'TV', episodes: n, jpYear: 2014 + i } as Title]))
+const stDatei = {
+  'data/wikipedia-folgen.json': { titel: { '5': { seite: 'Reihe (Anime)/Episodenliste', folgen: namen.slice(0, 5).map((dt, i) => ({ nr: i + 1, dt })) } } },
+  'data/tmdb-folgen.json': { '5': { tmdbId: 55, folgen: [3, 2, 2, 5].flatMap((n, s) => Array.from({ length: n }, (_, e) => ({ s: s + 1, e: e + 1 }))).map((f, i) => ({ ...f, titel: namen[i] })) } },
+}
+const bauSt = folgenListen(reiheTitel, {
+  lies: ((pfad: string, rueck: unknown) => (pfad in stDatei ? stDatei[pfad as keyof typeof stDatei] : ['data/rtlplus-folgen.json', 'data/anisearch-mal-verworfen.json', 'data/adn-catalog.json', 'data/anisearch-folgen.json'].includes(pfad) ? rueck : dateien[pfad] ?? rueck)) as never,
+  kennungen: () => new Map<number, number>(),
+})
+pruefe('Bau: Staffel 1 (5) führt nur Nr. 1 bis 3, Staffel 2 (6) Nr. 1, 2 der Wikipedia, Staffel 3 (7) Nr. 1, 2 aus TMDB', [5, 6, 7].map((id) => bauSt[String(id)]?.folgen.map((f) => f.nr).join('/')).join(' ') === '1/2/3 1/2 1/2' && bauSt['7']?.seite === 'TMDB', bauSt)
+const stSendung = (folge: string, tag: string) => sendung(5, folge, tag)
+const stTermine = releasesAusTvProgramm(
+  [stSendung('Der rote Ballon', '20'), stSendung('Die stille Bucht', '21'), stSendung('Wolken über Wien', '22'), stSendung('Tauchgang am Riff', '23'), stSendung('Gartenfest der Eulen', '24')],
+  reiheTitel,
+  [],
+  bauSt,
+)
+const jeTitel = (id: number) => stTermine.find((r) => r.titleId === id)
+pruefe('Termin: Sendungen ordnen sich der Staffel ihres Folgentitels zu, Nummern zählen je Staffel (5: 2; 6: 1, 2; 7: 1, 2)', [5, 6, 7].map((id) => Object.keys(jeTitel(id)?.schedule?.observed ?? {}).join('/')).join(' ') === '2 1/2 1/2' && stTermine.length === 3, stTermine.map((r) => [r.titleId, r.schedule?.observed]))
+pruefe('Termin: Staffel 2 nennt die Wikipedia, Staffel 3 TMDB als Quelle der Nummern', !!jeTitel(6)?.herkunft?.includes('Wikipedia') && !!jeTitel(7)?.herkunft?.includes('TMDB') && !!jeTitel(7)?.sources?.some((q) => q.includes('themoviedb')), [jeTitel(6)?.herkunft, jeTitel(7)?.herkunft])
+const ohneKennung = releasesAusTvProgramm([stSendung('Zirkus im Schnee', '20'), stSendung('Der rote Ballon', '21')], reiheTitel, [], bauSt)
+pruefe('Termin: Folgentitel hinter der letzten Kennung (Nr. 8) bekommt keine Staffel und keine Nummer; Staffel 1 behält Nr. 2', ohneKennung.length === 1 && ohneKennung[0]?.titleId === 5 && !Object.keys(ohneKennung[0].schedule.observed ?? {}).includes('8'), ohneKennung.map((r) => [r.titleId, r.schedule?.observed]))
 
 if (verletzt) process.exit(1)

@@ -23,6 +23,7 @@ import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
 import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '../lib/anisearch-folgen-liste.ts'
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
 import { type TmdbFolgenRoh, tmdbFolgenListen, wikiMitTmdbAnhang } from '../lib/tmdb-folgen-liste.ts'
+import { staffelListenAusAnhang } from '../lib/staffel-listen.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { loeseAdnTitelIds } from './adn-show-titel.ts'
 import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
@@ -122,8 +123,9 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
   const kennungenDerTitel = kennungenVon([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
   const anisearchFolgen = lies<AnisearchFolgen>('data/anisearch-folgen.json', {})
   const anisearch = anisearchFolgenListe(kennungenVereint(ladeAnisearchAbruf<{ anisearchId?: number }>(lies), kennungenDerTitel), anisearchFolgen)
-  const tmdbListen = tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {}))
-  const ohneAdn = mitAnisearchErsatz({
+  const tmdbRoh = lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})
+  const tmdbListen = tmdbFolgenListen(tmdbRoh)
+  const grundListen: WikiListen = {
     /*
       **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne
       Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga" (183423)
@@ -148,7 +150,9 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
       ),
       /* Wikipedia ersetzt die Liste darunter; ist sie kürzer als TMDB (Super Wings: 144 von 324), folgen die TMDB-Folgen darüber als Anhang (19.12.2026). */
       ...wikiMitTmdbAnhang(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}, tmdbListen),
-  }, anisearch)
+  }
+  /* Eine franchiseweit durchgezählte Liste mit Anhang gehört den Staffel-Kennungen der Reihe, nicht der ersten allein (Super Wings: 52 Folgen unter Nr. 1 bis 324, 19.12.2026). */
+  const ohneAdn = mitAnisearchErsatz(staffelListenAusAnhang(grundListen, titles, tmdbRoh), anisearch)
   // ADN zuletzt und nur als Nummer für Sendungen, die keine andere Liste findet (Eyeshield 21: „Der Götterbote“ = Folge 85).
   const adnShows = lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] }).shows
   const adnZuordnen = dep.adnZuordnung ?? loeseAdnTitelIds

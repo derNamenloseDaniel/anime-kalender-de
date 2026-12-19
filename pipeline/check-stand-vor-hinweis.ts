@@ -48,6 +48,8 @@ pruefe('anderer Anbieter-Stand (Disney+) gilt nicht für Netflix: bleibt', gef([
 pruefe('Weg mit eigener Sprachangabe (dubRanges): kein Hinweis, bleibt', gef([s1([stand]), s2({ watchLinks: [link({ dubRanges: [{ from: 1, to: 10, dub: true }] })] })]).length === 0)
 pruefe('Stream „laut JustWatch“ (dubQuelle): trägt eine Aussage, bleibt', gef([s1([stand]), s2({ streams: [stream({ dubQuelle: 'justwatch', dubStand: '2026-12-12' })] })]).length === 0)
 pruefe('Stream nur als Hinweis „laut JustWatch“ (dubHintOnly): bleibt', gef([s1([stand]), s2({ streams: [stream({ dubHintOnly: true })] })]).length === 0)
+pruefe('Stream mit Bereichen ohne dub: bleibt', gef([s1([stand]), s2({ streams: [stream({ dubRanges: [{ from: 1, to: 10, dub: true }] })] })]).length === 0)
+pruefe('Stream mit Beleg ohne dub: bleibt', gef([s1([stand]), s2({ streams: [stream({ dubBeleg: 'hand@2026-12-01' })] })]).length === 0)
 pruefe('Stream mit Urteil (dub true): bleibt', gef([s1([stand]), s2({ streams: [stream({ dub: true })] })]).length === 0)
 pruefe('Kaufweg (kind buy) ist kein Streaming-Hinweis: bleibt', gef([s1([stand]), s2({ watchLinks: [link({ kind: 'buy' })] })]).length === 0)
 pruefe('Richtung: der Hinweis an Staffel 1 wird nicht von einem Stand späterer Staffel überholt', gef([titel(1, 2017, 170, { watchLinks: [link()] }), titel(2, 2026, 12, { streams: [stand] })]).length === 0)
@@ -57,15 +59,16 @@ pruefe('Stand ohne Bereiche, aber dub false: überholt', gef([s1([stream({ dub: 
 
 console.log('\nentferneUeberholteHinweise (Bau):')
 const andere = link({ name: 'Pluto TV', url: 'https://pluto.tv/gsa/shows/black-clover/' })
-const T2 = s2({ watchLinks: [link(), andere], streams: [stream({ dub: true })] })
+const T2 = s2({ watchLinks: [link(), andere], streams: [stream({}), stream({ dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] })] })
 const zeilen: string[] = []
 const alt = console.log
 console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
 const n = entferneUeberholteHinweise([s1([stand]), T2])
 console.log = alt
-pruefe('ein Hinweis entfernt, Zahl gemeldet', n === 1, n)
-pruefe('der Netflix-Link ist weg, Pluto TV und der Stream mit Urteil bleiben', T2.watchLinks?.map((w) => w.name).join() === 'Pluto TV' && T2.streams?.length === 1, T2)
-pruefe('Baulog nennt Titel, Anbieter und Stand (kein stiller Verwurf)', zeilen.some((z) => /Stand schlägt Hinweis: 1 Weg\(e\)/.test(z) && /2 Netflix: Stand hand@2026-08-31 an Titel 1/.test(z)), zeilen)
+pruefe('zwei Hinweise entfernt (Link und Stream ohne Urteil), Zahl gemeldet', n === 2, n)
+pruefe('der Netflix-Link ist weg, Pluto TV bleibt', T2.watchLinks?.map((w) => w.name).join() === 'Pluto TV', T2)
+pruefe('vom Stream bleibt nur der mit Urteil an derselben Adresse', T2.streams?.length === 1 && T2.streams[0]?.dub === true, T2)
+pruefe('Baulog nennt Titel, Anbieter und Stand (kein stiller Verwurf)', zeilen.some((z) => /Stand schlägt Hinweis: 2 Weg\(e\)/.test(z) && /2 Netflix: Stand hand@2026-08-31 an Titel 1/.test(z)), zeilen)
 const leer: string[] = []
 console.log = (...a: unknown[]) => void leer.push(a.join(' '))
 const keiner = entferneUeberholteHinweise([s1([stand]), s2({ watchLinks: [andere] })])

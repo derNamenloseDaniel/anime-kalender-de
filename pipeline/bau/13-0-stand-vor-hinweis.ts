@@ -72,8 +72,9 @@ export function entferneUeberholteHinweise(titles: Title[]): number {
   for (const t of titles) {
     const weg = je.get(t.id)
     if (!weg) continue
-    t.streams = (t.streams ?? []).filter((s) => !weg.some((f) => f.art === 'stream' && f.url === s.url))
-    t.watchLinks = (t.watchLinks ?? []).filter((w) => !weg.some((f) => f.art === 'link' && f.url === w.url))
+    /* Nur der Hinweis selbst fällt: ein Weg mit Sprachangabe an derselben Adresse bleibt. */
+    t.streams = (t.streams ?? []).filter((s) => !(istStreamHinweis(s) && weg.some((f) => f.art === 'stream' && f.url === s.url)))
+    t.watchLinks = (t.watchLinks ?? []).filter((w) => !(istLinkHinweis(w) && weg.some((f) => f.art === 'link' && f.url === w.url)))
   }
   log(`Stand schlägt Hinweis: ${funde.length} Weg(e) ohne Sprachangabe bei ${je.size} Titel(n) nicht gezeigt${funde.length ? ` (${funde.map((f) => `${f.titleId} ${f.plattform}: ${f.stand}`).join('; ')})` : ''}`)
   return funde.length

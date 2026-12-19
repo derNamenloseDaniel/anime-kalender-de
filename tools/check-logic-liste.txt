@@ -477,6 +477,7 @@ pipeline/check-jw-verfehlt-nachfrage.ts
 pipeline/check-jw-vertrauen.ts
 pipeline/check-jw-wiedervorlage.ts
 pipeline/check-kachel-anbieter.ts
+pipeline/check-kachel-bild.ts
 pipeline/check-kachel-buendel.ts
 pipeline/check-kachel-favorit-render.ts
 pipeline/check-kachel-favorit.ts

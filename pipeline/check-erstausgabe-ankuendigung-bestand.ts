@@ -54,7 +54,7 @@ const verstoesse = b.rot.length + b.abweichung.length + ratsche.ueber
 for (const a of b.abweichung) console.error(`FEHLER: ${ERSTAUSGABE_VON_HAND}: ${a}`)
 if (b.rot.length) {
   for (const z of b.rot) melde(Number.parseInt(z, 10), 'erstausgabe-ankuendigung', z.slice(z.indexOf(':') + 2))
-  console.error(`FEHLER: ${b.rot.length} Einträge in ${ERSTAUSGABE_VON_HAND} mit „von“ nach dem Abruftag der Quelle — Beleg nach dem Tag suchen oder Datum streichen:\n${b.rot.join('\n')}`)
+  console.error(`FEHLER: ${b.rot.length} Einträge in ${ERSTAUSGABE_VON_HAND} mit „von“ nach dem Abruftag der Quelle oder mit Zeitraum ohne Abruftag — Beleg nach dem Tag suchen, Abruftag ergänzen oder Datum streichen:\n${b.rot.join('\n')}`)
 }
 if (ratsche.fehler) console.error(`FEHLER: ${ratsche.fehler} (${ERSTAUSGABE_VON_HAND}, Grenze tools/erstausgabe-abruf-grenze.json wird nicht angehoben).`)
 console.log(`VERSTÖSSE: ${verstoesse}`)

@@ -12,6 +12,7 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Festes Maß „Workflow-Werkzeuge ohne Mutationsliste“ (13.12.2026, N-354)](festes-mass-workflow-werkzeuge-ohne-mutationsliste-13-12.md)
 - [Nacht-Merger: Ankerprüfung bei 300 oder mehr Dateien im Vergleich (N-366, 13.12.2026)](nacht-merger-ankerpruefung-bei-300-oder-mehr-dateien-im.md)
 - [Hauptthread messen ohne Server: tools/hauptthread-messen.mjs, nicht gleich Lighthouse (19.12.2026, N-610)](hauptthread-messen-ohne-server-19-12-2026.md)
+- [Kachelbilder vor dem LCP-Bild: was Lighthouse der Seite „Titel“ anrechnet (19.12.2026, N-632)](kachelbilder-vor-dem-lcp-bild-19-12-2026.md)
 - [Mutanten über alle Zeilen einer Datei: tools/mutanten-alle-zeilen.mjs (19.12.2026, N-630)](mutanten-alle-zeilen-19-12-2026.md)
 - [Seite „Titel“: Liste hinter dem Panel aus der Kopfdatei, große Dateien nach den Kachelbildern (19.12.2026, N-640)](titel-liste-aus-kopfdatei-19-12-2026.md)
 - [Hauptthread vergleichen im Wechselbetrieb: tools/hauptthread-vergleich.mjs, Vorzeichentest je Kennzahl (19.12.2026, N-649)](hauptthread-vergleich-wechselbetrieb-19-12-2026.md)

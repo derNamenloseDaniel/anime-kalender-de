@@ -226,6 +226,7 @@ const FLAGS = {
   name: 'mutationsanker.mjs',
   nutzung: 'mutationsanker.mjs [<liste.json>…] [--umhaengen] | --alle [--umhaengen] | --diff | --ankern [<datei>] [--mit-neuen] | --schieben <datei> <ab-zeile> <n> [--mit-neuen]',
   bekannt: { '--diff': 0, '--ankern': 0, '--schieben': 3, '--umhaengen': 0, '--alle': 0, [MIT_NEUEN]: 0 },
+  zwischen: [MIT_NEUEN],
 }
 
 function main() {

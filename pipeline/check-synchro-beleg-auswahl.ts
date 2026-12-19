@@ -94,6 +94,13 @@ pruefe('Verneint: „keine deutsche Synchronisation“', ids(lauf([mit(PET, { zi
 pruefe('nenntSynchro: Synchronisation ja, Sprachausgabe ja, Untertitel nein, auf Deutsch nein',
   nenntSynchro(PET_ZITAT) && nenntSynchro(DC_ZITAT) && !nenntSynchro(UT) && !nenntSynchro('jetzt auch auf Deutsch'))
 pruefe('nenntSynchro: Untertitel neben Synchro stören nicht (Devils’ Crest), Untertitel allein schon', nenntSynchro('deutsche Synchronisation und deutsche Untertitel') && !nenntSynchro('mit deutschen Untertiteln'))
+const SAMMELSATZ = 'Darüber hinaus erhalten »Sekiro: No Defeat«, »SSS-Class Revival Hunter«, »The Guy She Was Interested In Wasn’t a Guy at All« sowie die Fortsetzungen von »Lord of Mysteries«, »Marriagetoxin«, »Spice and Wolf«, »The World’s Finest Assassin« und »I Got a Cheat Skill in Another World« eine deutsche Vertonung.'
+pruefe('nenntSynchro: „deutsche Vertonung“ (Sammelsatz 1086051, 15.12.2026) und „deutscher und japanischer Vertonung“ (Death Note) zählen',
+  nenntSynchro(SAMMELSATZ) && nenntSynchro('kann auf Netflix und Crunchyroll mit deutscher und japanischer Vertonung gestreamt werden.') && nenntSynchro('Die Serie läuft mit deutscher Vertonung auf ProSieben MAXX.'))
+pruefe('nenntSynchro: Gegenproben Originalvertonung mit Untertiteln, OmU, untertitelt, Trailer zählen nicht',
+  !nenntSynchro('steht in der japanischen Originalvertonung mit deutschen Untertiteln bei Crunchyroll auf Abruf zur Verfügung.') &&
+  !nenntSynchro('»Pet« läuft ab sofort in der OmU-Fassung bei Prime Video.') && !nenntSynchro('läuft auf Deutsch untertitelt bei Crunchyroll') &&
+  !nenntSynchro('Der deutsche Trailer ist online.') && !nenntSynchro('mit deutschen Untertiteln'))
 pruefe('Art disc / ankuendigung / pause: kein Beleg', ['disc', 'ankuendigung', 'pause'].every((art) => ids(lauf([mit(PET, { art: art as never })])) === ''))
 pruefe('Art start / folgen / sprachfassung: Beleg', ['start', 'folgen', 'sprachfassung'].every((art) => ids(lauf([mit(PET, { art: art as never })])) === '101350'))
 for (const p of [null, 'tv', 'kino', 'disc'] as const) pruefe(`Plattform ${p}: kein Stream-Weg, zurückgestellt`, ids(lauf([mit(PET, { plattform: p as never })])) === '' && grund(lauf([mit(PET, { plattform: p as never })])).includes('Stream'))

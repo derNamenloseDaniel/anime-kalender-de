@@ -27,6 +27,7 @@ type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz
 export function vorladeSkript(opt: VorladeOptionen): string {
   const { base, kennungen, ersatz, woche, datenbank, saison } = opt
   const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
       (function () {
         var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, nimm = voll;

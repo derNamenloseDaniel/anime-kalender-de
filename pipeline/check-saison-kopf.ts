@@ -208,6 +208,11 @@ console.log('\nVorladen: das Skript im Kopf der Seite')
   pruefe('andere Adressen laden die vollen Dateien (Verpasst, Entdecken, News)', ['#/verpasst', '#/entdecken', '#/news'].every((h) => JSON.stringify(lauf(mit, h, '2026-12-18')) === JSON.stringify(VOLL)))
   pruefe('ohne Kopfdatei im Bau (kein Fenster) bleibt es bei den vollen Dateien', JSON.stringify(lauf({}, '#/saison', '2026-12-18')) === JSON.stringify(VOLL))
   pruefe('am Tag vor dem Fenster ebenso', JSON.stringify(lauf(mit, '#/saison', '2026-12-17')) === JSON.stringify(VOLL))
+  /* PR 7442: Die Kopfdatei ist nicht eingecheckt; ohne sie im Bau darf kein Link mit Ersatz-Kennung im HTML stehen (daten-adressen-pruefen meldet ihn). */
+  const ohne = vorladeSkript({ base: '/', kennungen: { ...KENNUNGEN, 'saison-kopf.json': undefined as unknown as string }, ersatz: 'ersatz' })
+  pruefe('ohne Kopfdatei im Bau steht kein Link auf sie im HTML (kein Ersatz-Stempel)', !ohne.includes('"saison-kopf":') && !ohne.includes('saison-kopf.json'), ohne.match(/[^"]*saison-kopf[^"]*/)?.[0])
+  const mitK = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz', saison: FENSTER })
+  pruefe('mit Kopfdatei trägt der Link ihre Kennung, nicht den Ersatz', mitK.includes('/data/saison-kopf.json?v=ssssssss') && !mitK.includes('saison-kopf.json?v=ersatz'))
   pruefe('`var S = {…};` steht als eigene Anweisung neben W und K', /var S = \{[^}]*\};/.test(vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz', saison: FENSTER })))
 }
 

@@ -12,6 +12,7 @@ const { createHash } = require('node:crypto')
 const { readFileSync, writeFileSync } = require('node:fs')
 const path = require('node:path')
 const { lies, klickHandlerText } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const FIXTURE = path.join(__dirname, 'amazon-klick-schnappschuss.fixture.json')
 const FIX = Date.UTC(2026, 10, 30, 12, 0, 0)
@@ -458,7 +459,7 @@ async function alleFaelle(text) {
 
 async function main() {
   console.log('Klick auf „melden" (Prime): 1500 Zustände, Aufzeichnung gegen die Fixture\n')
-  const text = klickHandlerText(lies('amazon.js'))
+  const text = klickHandlerText(amazonQuelltext())
   pruefe('Handler im Quelltext gefunden', text.includes('return async (befundBeimKlick) => {') && text.length > 1000, text.length)
   const { hashes, zaehler, unbekannt, wuerfe } = await alleFaelle(text)
   if (process.argv.includes('--schreiben')) {

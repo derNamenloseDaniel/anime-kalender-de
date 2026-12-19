@@ -8,6 +8,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const lies = (datei) => readFileSync(__dirname + '/' + datei, 'utf8')
 const fehler = []
@@ -123,7 +124,7 @@ console.log('Melde-Knopf: Sperre nach angekommener Meldung\n')
 
 /* --- Prime: die Verdrahtung aus amazon.js ---------------------------------- */
 {
-  const quelle = lies('amazon.js')
+  const quelle = amazonQuelltext()
   const von = quelle.indexOf('  // Sperre nach angekommener Meldung')
   const bis = quelle.indexOf('  function zeichnenRoh() {')
   pruefe('Verdrahtung in amazon.js gefunden', von > 0 && bis > von)

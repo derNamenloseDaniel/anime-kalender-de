@@ -1,0 +1,11 @@
+## Mängel-Abbau kein-weg, 04.12.2026, Lauf 5: die ersten 20 der Liste (Auftrag Q7j, Zweig `korrektur/maengel-kein-weg-0512`)
+
+Zählbasis: `node tools/maengel.mjs --top 20` am Stand `origin/zug` vom 04.12.2026, 22:56 UTC; `kein-weg` offen 186 (≤ 2020: 132, ab 2021: 20, ohne Jahr: 34), `erstausgabe-ohne-weg` 162. **Wege eingetragen: 0**; `kein-weg` bleibt 186 (Zahl nachher gleich, da keine Datendatei geändert ist).
+
+- **Erreichbarkeit (Cloud, 04.12.2026):** per Proxy nur `de.wikipedia.org` und `anime2you.de` (HTTP 200); `zeichentrickserien.de`, `justwatch.com`, `bluray-disc.de`, `ofdb.de`, `wunschliste.de`, `primevideo.com` liefern 403 am Tunnel (nicht erreicht, Nichtauskunft, kein Befund). Gesperrte Quellen (aniSearch-Seiten, amazon.de, fsk.de, aniverse.de, fernsehserien.de) wurden nicht abgerufen.
+- **AFRO SAMURAI Movie (13709):** de.wikipedia „Afro Samurai“: die OVA-Serie erschien bei Universum Anime am 04.08.2008 (Director's Cut 24.11.2008) auf DVD, Doppelpack mit „Resurrection“ am 21.01.2011. 13709 ist der Filmzusammenschnitt von 2007 (`anisearch-ids-hand.yaml` 13709 → 1119), keine dieser Discs ist ihm belegt zugeordnet; Resurrection hat eine eigene Synchronkartei-Spur, ist aber ein anderer Titel. Offen.
+- **Calimero (2827):** de.wikipedia „Calimero“: ZDF-Erstausstrahlung 05.10.1972, später RTL II, ORF 1, SRF 1; Synchronisation MME Studios Berlin. Keine Disc und kein Stream genannt; Zuordnung der UFA-DVDs zu 1974 oder 1992 weiter ungeklärt (siehe 25.11.2026). Offen.
+- **Beyblade Burst Surge (116786), QuadDrive (130253):** de.wikipedia „Beyblade Burst“: Nick Deutschland ab 22.07.2017, alle sechs Staffeln bis 19.11.2022; kein Stream-/Kaufweg genannt. TV-Sendung ist kein Weg (`hatEinenWeg`). Offen.
+- **Buschbabies (2913), Angriff der Dino Monster (4073), Infamomo (10019036), Bakugan: Evolutions (10020252/10020253):** Anime2You-Suche (`tools/anime2you-suche.mjs suche`) ohne Treffer zum Titel; Wikipedia-Suche ohne Seite zum Titel. Offen.
+- **Demon Slayer (10014215, 10016194, 10016195):** unverändert gegenüber 25.11. und 29.11.2026 (Prime-Seite nicht erreichbar). Offen.
+- **Wiedervorlage:** sobald `zeichentrickserien.de`, JustWatch oder `bluray-disc.de` erreichbar sind (Seitenabruf, Gegenprobe), oder eine Entscheidung zur Weg-Art „vergangene TV-Sendung“ vorliegt.

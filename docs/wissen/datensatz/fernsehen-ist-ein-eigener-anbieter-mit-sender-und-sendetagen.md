@@ -36,4 +36,4 @@ Anime2You-Parser das TV-Premierendatum (28.08., TOGGO plus) an RTL+, wo die Seri
   auch wo der Termin sonst nur zählt, weil nicht jede Sendung in der Liste steht (One Piece: 12
   von 14). Rangfolge der Nummernquellen: führende Liste, aniSearch-Ersatz, zuletzt die ADN-Folgentitel
   (`WikiListen[].adn`, Eyeshield 21 „Der Götterbote“ = 85; `pipeline/bau/08-news-tv.ts:150-154`,
-  Rückfall `pipeline/lib/tv-termine.ts:206`; Bedingungen in `maengel.md`, Abschnitt „ADN-Folgentitel als letzter Rückfall“).
+  Rückfall `pipeline/lib/tv-termine.ts:206`; Bedingungen in `docs/wissen/maengel/tv-sichtung-ohne-folge-adn-folgentitel-als-letzter.md`, Abschnitt „ADN-Folgentitel als letzter Rückfall“).

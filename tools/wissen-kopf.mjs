@@ -19,7 +19,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const DATEIEN = ['docs/wissen/maengel.md']
+export const DATEIEN = []
 export const ANFANG = '<!-- inhalt-anfang (erzeugt mit `node tools/wissen-kopf.mjs --schreiben`, nicht von Hand ändern) -->'
 export const ENDE = '<!-- inhalt-ende -->'
 export const KURZLAGE = '**Kurzlage:**'

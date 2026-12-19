@@ -1,5 +1,5 @@
 /**
- * **Vollständige Teilung** (`docs/wissen/datensatz.md`, „Eine MAL-Kennung, mehrere aniSearch-Seiten"): Trägt genau ein AniList-Titel eine MAL-Kennung, und die aniSearch-Seiten
+ * **Vollständige Teilung** (`docs/wissen/datensatz/eine-mal-kennung-mehrere-anisearch-seiten-messung-und-regel.md`, „Eine MAL-Kennung, mehrere aniSearch-Seiten"): Trägt genau ein AniList-Titel eine MAL-Kennung, und die aniSearch-Seiten
  * mit dieser MAL ergeben zusammen genau seine Folgen, fasst AniList zusammen, was aniSearch teilt. Die Regel selbst (welcher Titel weicht) steht in
  * `bau/mal-teilung.ts`; hier nur die Bedingung, die auch das Messwerkzeug `tools/anisearch-mal-mehrfach.mjs` benutzt.
  */

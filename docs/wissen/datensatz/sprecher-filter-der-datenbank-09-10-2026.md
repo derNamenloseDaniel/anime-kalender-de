@@ -1,0 +1,8 @@
+## Sprecher-Filter der Datenbank (09.10.2026)
+
+Ersetzt die Sprecher-Suche (Seite in PR 546 gelöscht); der Index aus dem Bau (`sprecher.json`, `sprecher/<buchstabe>.json`) bleibt. Freigabe und Verknüpfung (Daniel, 09.10.2026): eigener Filter in der Filterliste, **nicht** in der Suche.
+
+- **Verknüpfung** (`lib/sprecher-auswahl.ts`, Zusicherung `check:logic` → `check-sprecher-filter.ts`): „mit"-Sprecher ODER, „ohne"-Sprecher UND, beides UND alle anderen Filter. Gespeichert wie die übrigen Listen (`FilterLists.sprecher`; Adresse `sp=` und `xsp=`, Namen, nur Datenbank — im Kalender weder gelesen noch geschrieben). Der Zähler am Filterknopf und „Sprecher (n)" in der Überschrift zählen mit und ohne.
+- **Laden** (`lib/sprecher.ts`): beim Öffnen des Filterkastens nichts; `sprecher.json` (20 KB gepackt) erst beim Fokus im Feld; je gewähltem Namen und je sichtbarem Vorschlag die Gruppendatei (7–23 KB gepackt, einmal je Buchstabe zwischengespeichert). Steht ein Name in der Adresse, kommt nur seine Gruppe. Nichts davon in `titles.json`. Ein Fehlschlag bleibt nicht im Zwischenspeicher („Erneut versuchen" holt neu). Solange eine Gruppe fehlt, zeigt die Liste „lädt"/leer statt eines Bestands, der den Filter ignoriert.
+- **Eingabe:** ab zwei Zeichen, entprellt (120 ms), höchstens 8 Vorschläge (Wortanfang vor Treffer im Wort), nur Namen aus dem Index; Vorschläge im Fluss der Seite (das Filterfeld scrollt selbst), Tastatur (↑ ↓ Enter Esc), Tippziele ≥ 28 px. Der Pfeil klappt die Titel auf und wählt nichts. Die Eingabe verlässt das Gerät nie.
+- Der Filter erscheint nur, wo `SprecherLeiste` die Titelnamen bereitstellt (Datenbank).

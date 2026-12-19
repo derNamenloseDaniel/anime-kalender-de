@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-17",
+  "stand": "2026-12-19",
   "bestand": {
     "inReihen": 3051,
     "reihen": 825,
@@ -1586,7 +1586,7 @@
     ]
   },
   "katalog": {
-    "inReihen": 12077,
+    "inReihen": 12079,
     "reihen": 3070,
     "pruefliste": [
       {
@@ -1680,7 +1680,7 @@
           {
             "id": 3550,
             "name": "Midori no Makibao",
-            "titel": 2
+            "titel": 3
           },
           {
             "id": 185538,

@@ -633,27 +633,30 @@
   platform: netflix
   dub: false
   checkedAt: '2026-08-21'
-# Netflix teilt die Reihe in vier Staffeln (1–51, 52–102, 104–155, 156–171) und
-# zählt 171 Folgen; AniList und Crunchyroll führen 170. Die 103 fehlt in Netflix'
-# eigener Aufteilung — welche Folge dort anders geschnitten ist, bleibt offen.
+# Netflix teilt die Reihe in vier Staffeln (1–51, 52–102, 104–155, 156–171) mit
+# 51 + 51 + 52 + 16 = 170 Folgen (`data/anbieter-staffeln.json`, Adresse 80238012);
+# AniList und Crunchyroll führen ebenfalls 170. Netflix beziffert nur mit Sprung:
+# die Nummer 103 gibt es dort nicht, die letzte Nummer 171 ist unsere Folge 170.
 #
-# Die Zahlen unten sind deshalb **Netflix' Zählung**, nicht unsere: Wer dem
-# Verweis folgt, liest sie dort genauso, und darum geht es bei dieser Angabe.
-# Gegenüber unseren 170 Folgen kann die Grenze um eins verschoben sein.
+# Die Zahlen unten sind in **unserer Zählung** (Netflix-Nummer ab 104 minus 1):
+# Daniel las am 21.08.2026 „1 bis 155 deutsch, ab 156 nicht“ in Netflix' Nummern,
+# das sind unsere Folgen 1–154 und 155–170.
 - anilistId: 97940
   title: Black Clover – Staffel 1
   platform: netflix
   dub: true
   dubRanges:
     - from: 1
-      to: 155
+      to: 154
       dub: true
-    - from: 156
+    - from: 155
       to: 170
       dub: false
   checkedAt: '2026-08-21'
   note: >-
-    Folgen 1 bis 155 auf Deutsch, ab 156 nicht (Daniel, 21.08.2026).
+    Folgen 1 bis 154 auf Deutsch, ab 155 nicht (Daniel, 21.08.2026, in Netflix'
+    Nummern 1–155 und 156–171). Umrechnung: ab Netflix-Nummer 104 unsere
+    Nummer plus 1, weil Netflix die 103 auslässt (Liste 51 + 51 + 52 + 16 = 170).
     Crunchyroll hat alle Folgen synchronisiert und endet bei 170.
 # Eine Prüfung, fünf Einträge: Alle Demon-Slayer-Arcs teilen sich bei Netflix
 # dieselbe Adresse (81091393), und dort sind alle Arcs vollständig auf Deutsch
@@ -12997,15 +13000,15 @@
   dub: true
   dubRanges:
     - from: 1
-      to: 155
+      to: 154
       dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]
-    - from: 156
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154]
+    - from: 155
       to: 170
       dub: false
-      checked: [156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170]
+      checked: [155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170]
   checkedAt: '2026-08-31'
-  note: "Folgen 1–155 mit deutschem Ton, Folgen 156–170 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — ANGENOMMEN aus Randprobe — gemessen: Folge 156 und 171, dazwischen nicht geprüft — Folge 171: Ferne Zukunft"
+  note: "Folgen 1–154 mit deutschem Ton, Folgen 155–170 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — ANGENOMMEN aus Randprobe — gemessen: Netflix-Folge 155 (deutsch), 156 und 171 (ohne Deutsch), dazwischen nicht geprüft — Netflix-Folge 171: Ferne Zukunft — Umrechnung: Netflix beziffert die Folgen ab Staffel 3 mit Sprung (Staffel 1 = 1–51, Staffel 2 = 52–102, Staffel 3 = 104–155, Staffel 4 = 156–171, Liste 51 + 51 + 52 + 16 = 170 Folgen in `data/anbieter-staffeln.json`, Adresse 80238012); die Nummer 103 gibt es dort nicht, Netflix-Nummer 171 „Ferne Zukunft“ ist unsere Folge 170 (TMDB: 170 „The Faraway Future“, 30.03.2021). Ab Netflix-Nummer 104 gilt daher unsere Nummer minus 1: Netflix-Folge 155 ist unsere 154, Netflix-Folge 156 ist unsere 155"
 # --- Aus dem Browser gemeldet, abgeholt am 2026-09-01 ---
 
 - anilistId: 98314

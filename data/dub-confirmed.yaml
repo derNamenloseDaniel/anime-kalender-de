@@ -3722,12 +3722,10 @@
 # TVSeries-Block. Das einzige inLanguage: "de" auf der Seite gehört zur WebPage,
 # also zur Sprache der Seite selbst. Als Beleg für eine Synchro taugt es nicht.
 
-- anilistId: 112151
-  title: "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train"
-  platform: rtlplus
-  available: false
-  checkedAt: '2026-08-23'
-  note: "Die Seite dort zeigt „Demon Slayer - The Movie: Mugen Train\", nicht diesen Titel."
+# Zurückgenommen am 19.12.2026 (N-737): Der Eintrag zu Mugen Train (112151) stand hier mit der Notiz „Die Seite dort zeigt
+# „Demon Slayer - The Movie: Mugen Train“, nicht diesen Titel.“ Das ist der Name des Films selbst; gemeint war der Fall der
+# Serie „Demon Slayer“, deren Verweis damals auf die Filmseite zeigte (Commit 7df60faede). Der Film hat seine eigene RTL+-Seite;
+# Ja-Eintrag am Ende dieser Datei.
 # --- Aus dem Browser gemeldet, abgeholt am 2026-08-23 ---
 
 # --- Aus dem Browser gemeldet, abgeholt am 2026-08-23 ---
@@ -36223,6 +36221,7 @@
   kanalMessung: ja
   checkedAt: '2026-10-16'
   note: "Tonspuren: Deutsch — Amazon-Seite B0FK2YJHJK: alle 1 Folge geprüft, Abos: kixi, zugang=abo_und_kauf, gti=amzn1.dv.gti.80efc922-b9de-4390-9b60-5588e06eac46 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+  zweiteQuelle: "Wikipedia (de) 19.12.2026, Salli Saffioti, Abschnitt „Als Synchronsprecherin“: „2020: Spycies: Zwei tierisch coole Agenten (Mia)“ (Abruf 19.12.2026) — https://de.wikipedia.org/wiki/Salli_Saffioti"
 - anilistId: -2580
   title: "Stargate: Infinity"
   platform: primevideo
@@ -43092,6 +43091,47 @@
   checkedAt: '2026-12-14'
   note: "Crunchyroll-Schnittstelle, deutscher Katalog (14.12.2026): Video GG1U2EX49 („K-On! The Movie“, Serie GMTE00102661) mit deutscher Version; Staffel „K-ON! The Movie“ (GYJQC1MX3) 2 von 2 Kacheln deutsch; JustWatch nennt Ton de/ja"
 
+# Weg passt nicht zur Staffel oder zum Titel, Lauf N-737 (19.12.2026).
+# Chaika Staffel 2 (20719): B07MXMCF4V ist die Staffel-2-Seite (Avenging Battle, 10 Folgen; `data/belege-entfernt.yaml`, Eintrag zu 20462). Anime2You nennt die
+# zweite Staffel am 14.08. „ab sofort wieder“ bei Prime Video, am 31.08. unter den bevorstehenden Abgängen und am 29.10. als „erst kürzlich entfernt“; die
+# Messung der Seite vom 14.11. (Meldung 27458) zeigt sie gesperrt. Der Verweis gibt es damit nicht mehr (Regel `available: false`, Kopf dieser Datei).
+# Der Eintrag trägt bewusst keine Adresse: Die Seite B07MXMCF4V ist als Paar mit 20719 gesperrt (`data/belege-entfernt.yaml`, Neumessung steht aus), und `data/prime-zugeordnet.json`
+# schreibt sie noch 20462 zu; ein Block mit der Adresse wäre dem Notizseite-Wächter eine fremde Seite. Das Nein gilt ohne Adresse für den ganzen Prime-Weg des Titels.
+- anilistId: 20719
+  title: "Chaika, die Sargprinzessin: Avenging Battle"
+  platform: primevideo
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 2026-10-29: Ab sofort stehen die komplette erste Staffel von »Chaika – Die Sargprinzessin« sowie die zwölfteilige Serie »Waiting in the Summer« mit deutscher Synchronisation auf Abruf zur Verfügung. Die zweite »Chaika«-Staffel wurde erst kürzlich entfernt. — https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/"
+  note: "Staffel 2 nicht mehr bei Prime Video: Anime2You 14.08.2026 (…/news/1041419/prime-video-chaika-und-mehr/) „ab sofort wieder“, 31.08.2026 (…/news/1045389/prime-video-entfernt-ragna-crimson-und-mehr/) unter den bevorstehenden Abgängen, 29.10.2026 „erst kürzlich entfernt“; Seite B07MXMCF4V laut Meldung 27458 vom 14.11.2026 gesperrt (10 Folgen)."
+
+# Ohne den Prime-Weg füllt der Bau Titel ohne Weg mit den JustWatch-Angeboten der ganzen Reihe (11-2-2): Crunchyroll-Wege der Staffel 1 mit japanischem Ton
+# kämen an Staffel 2. Crunchyroll führt die Staffel (Avenging Battle, 10 Folgen) im deutschen Katalog ohne deutsche Folge (`data/crunchyroll-dub.json`,
+# Serie GYZX2XE46, Schnittstelle, geprüft 23.11.2026: deutsch 0 von 10). Dort nur Originalton: Verweis entfällt (`dub: false`, Kopf dieser Datei).
+- anilistId: 20719
+  title: "Chaika, die Sargprinzessin: Avenging Battle"
+  platform: crunchyroll
+  dub: false
+  checkedAt: '2026-12-19'
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (23.11.2026): Staffel „Chaika -The Coffin Princess- Avenging Battle“ (GRGG4GQ2R) 10 Folgen, deutsch 0, fremd 0; JustWatch nennt für Crunchyroll nur Ton ja."
+
+# Demon Slayer: Mugen Train (112151): Der Film hat bei RTL+ eine eigene Seite (aniSearch-Verweis, JustWatch-Angebot „RTL+“, Adressprüfung 04.11.2026 HTTP 200). Der Name
+# auf der Seite ist der deutsche Filmtitel; der Nein-Eintrag vom 23.08.2026 (oben zurückgenommen) hatte ihn für „falscher Titel“ gehalten. RTL+ ist rein deutschsprachig.
+- anilistId: 112151
+  title: "Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train"
+  platform: rtlplus
+  dub: true
+  checkedAt: '2026-12-19'
+  note: "RTL+ ist rein deutschsprachig (Daniel, 23.08.2026); Seite nennt „Demon Slayer - The Movie: Mugen Train“, den deutschen Filmtitel (aniSearch: Deutsch synchronisiert, Kinostart 20.05.2021); Adresse aus aniSearch und JustWatch, Seite des Anbieters nicht abgerufen."
+# Sprachurteile offen, Lauf N-749 (19.12.2026): Crunchyroll-Schnittstelle (deutscher Katalog, gespeicherter Abruf 23.11.2026) als zweite Quelle zum Kanal-Nein.
+- anilistId: 21311
+  title: "Bungo Stray Dogs"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGQ5H216
+  dub: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 23.11.2026): Serie GR5VXQ8PR, Staffel „Bungo Stray Dogs“ 12 Folgen, 0 mit deutscher Version, 12 ohne — https://www.crunchyroll.com/de/bungo-stray-dogs"
+  note: "Zwei Quellen ohne deutschen Ton: Amazon-Seite B0CGQ5H216 (Kanal Crunchyroll, 12 Folgen, Tonspuren English, Español, Français, Português, 日本語, Messung 26.11.2026, für sich kein Beleg) und der deutsche Crunchyroll-Katalog ohne deutsche Fassung. Crunchyroll-Kanal: nur Originalton mit Untertiteln, keine deutsche Synchro."
 # Sprachurteile offen, Lauf N-730 (19.12.2026): Anime2You-Artikel (Abruf 19.12.2026) und die Festlegung zu RTL+ (Daniel, 23.08.2026).
 - anilistId: 103119
   title: "Strike Witches: Road to Berlin"

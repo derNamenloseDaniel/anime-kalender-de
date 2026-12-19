@@ -547,6 +547,7 @@
     ],
     "tests": [
       "node tools/modul-umzug.test.mjs"
-    ]
+    ],
+    "gleichwertig": "nachbearbeiten bearbeitet Quelle und Ziel nacheinander und je Datei nur aus deren eigenem Text (zusammenführen, dann unbenutzte Importe entfernen); die Reihenfolge der beiden Dateien ändert kein Ergebnis"
   }
 ]

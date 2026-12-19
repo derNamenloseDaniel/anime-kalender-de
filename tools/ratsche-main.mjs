@@ -15,7 +15,7 @@ export { NETZ_EXIT }
 const FRIST_MS = 60000
 const MAIN = 'origin/main'
 
-export const gitIn = (cwd) => (args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, timeout: FRIST_MS, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })
+export const gitIn = (cwd) => (args) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28, timeout: FRIST_MS, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
 
 /** Ist der geprüfte PR einer nach `zug`? Nur im PR-Ereignis (GitHub setzt GITHUB_BASE_REF); Bestandsbau und lokale Läufe: nein. */
 export const basisIstZug = (env = process.env) => env.GITHUB_EVENT_NAME === 'pull_request' && env.GITHUB_BASE_REF === 'zug'
@@ -38,8 +38,28 @@ export function minimumGrenzen(eigen, main) {
  */
 export const EIGENER_REF = 'refs/ratsche/main'
 
-/** Ref von main: origin/main, sonst der eigene Ref; fehlen beide, einmal flach in den eigenen Ref holen. Wirft, wenn main danach noch fehlt. */
-export function holeMain(git) {
+const VERSUCHE = 3
+
+/** Zufällige Pause 200–800 ms zwischen zwei Abrufen (Streit um `shallow.lock`: gleiche Pausen ließen alle wieder gleichzeitig starten). */
+export const zufallsPause = () => (process.env.RATSCHE_PAUSE_MS === undefined ? 200 + Math.floor(Math.random() * 600) : Number(process.env.RATSCHE_PAUSE_MS))
+
+const schlafe = (ms) => {
+  if (ms > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+}
+
+/** Erste `fatal:`-Zeile aus der Fehlerausgabe von git, sonst die erste Zeile der Meldung. */
+function fehlerZeile(e) {
+  const text = `${e?.stderr ?? ''}\n${e?.message ?? e}`
+  const fatal = text.split('\n').find((z) => z.startsWith('fatal:'))
+  return (fatal ?? String(e?.message ?? e).split('\n')[0]).trim()
+}
+
+/**
+ * Ref von main: origin/main, sonst der eigene Ref; fehlen beide, flach in den eigenen Ref holen. Wirft, wenn main danach noch fehlt.
+ * Scheitert der Abruf, hat vielleicht ein gleichzeitiger Prozess main schon geholt (Rennen um `shallow.lock` im flachen Checkout): erst nachsehen,
+ * dann bis zu VERSUCHE Abrufe mit zufälliger Pause (`optionen.pauseMs`; `RATSCHE_PAUSE_MS` nur für Tests).
+ */
+export function holeMain(git, { pauseMs = zufallsPause, versuche = VERSUCHE, schlaf = schlafe } = {}) {
   const da = (ref) => {
     try {
       git(['rev-parse', '--verify', '--quiet', `${ref}^{commit}`])
@@ -49,11 +69,16 @@ export function holeMain(git) {
     }
   }
   for (const ref of [`refs/remotes/${MAIN}`, EIGENER_REF]) if (da(ref)) return ref
-  try {
-    // --refmap= (leer): sonst legt git beim Holen eines benannten Zweigs nebenbei refs/remotes/origin/main an.
-    git(['fetch', '--no-tags', '--depth=1', '--refmap=', 'origin', `main:${EIGENER_REF}`])
-  } catch (e) {
-    throw Object.assign(new Error(`${MAIN} fehlt und ließ sich nicht holen (${String(e?.message ?? e).split('\n')[0]})`), { netz: true })
+  for (let versuch = 1; ; versuch++) {
+    try {
+      // --refmap= (leer): sonst legt git beim Holen eines benannten Zweigs nebenbei refs/remotes/origin/main an.
+      git(['fetch', '--no-tags', '--depth=1', '--refmap=', 'origin', `main:${EIGENER_REF}`])
+      break
+    } catch (e) {
+      if (da(EIGENER_REF)) return EIGENER_REF
+      if (versuch >= versuche) throw Object.assign(new Error(`${MAIN} fehlt und ließ sich nicht holen (${fehlerZeile(e)})`), { netz: true })
+      schlaf(pauseMs())
+    }
   }
   if (!da(EIGENER_REF)) throw new Error(`${MAIN} fehlt auch nach dem Holen`)
   return EIGENER_REF

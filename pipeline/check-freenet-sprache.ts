@@ -122,6 +122,10 @@ pruefe('Crawl-delay: zwei Agent-Zeilen, die zweite trifft → die Gruppe gilt', 
 pruefe('Crawl-delay: zwei Agent-Zeilen, nur die erste trifft → die Gruppe gilt', crawlDelaySekunden('User-agent: anime-kalender-de\nUser-agent: BadBot\nCrawl-delay: 900\n', 'anime-kalender-de') === 900)
 pruefe('Crawl-delay: eine neue Gruppe nach einer Regelzeile beginnt neu', crawlDelaySekunden('User-agent: anime-kalender-de\nCrawl-delay: 5\nUser-agent: Other\nCrawl-delay: 900\n', 'anime-kalender-de') === 5)
 pruefe('Crawl-delay ohne Zahl: ignoriert', crawlDelaySekunden('User-agent: *\nCrawl-delay: bald\nCrawl-delay:\n', 'anime-kalender-de') === undefined)
+/* Das größte gilt auch, wenn es zuerst steht (nicht die zuletzt gelesene Zahl), und 0 bleibt 0 (nicht 1 als Anfangswert). */
+pruefe('Crawl-delay: zwei Angaben, die größere zuerst (900, dann 5) → 900', crawlDelaySekunden('User-agent: *\nCrawl-delay: 900\nCrawl-delay: 5\n', 'anime-kalender-de') === 900)
+pruefe('Crawl-delay: zwei Angaben, die kleinere zuerst (5, dann 900) → 900', crawlDelaySekunden('User-agent: *\nCrawl-delay: 5\nCrawl-delay: 900\n', 'anime-kalender-de') === 900)
+pruefe('Crawl-delay: 0 bleibt 0', crawlDelaySekunden('User-agent: *\nCrawl-delay: 0\n', 'anime-kalender-de') === 0)
 
 /* Abrufe: Reihenfolge von Pause und Abruf, Gruppen, Sperre */
 const ROBOTS = 'User-agent: *\nCrawl-delay: 300\nDisallow: /suche/\nDisallow: /admin/\n'
@@ -157,6 +161,14 @@ function kulisse(opt: { status?: (gruppe: string[]) => number; robots?: { status
   const k = kulisse({ robots: { status: 200, text: 'User-agent: *\nCrawl-delay: 10\n' } })
   await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
   pruefe('Crawl-delay unter 300 senkt den Abstand nie', k.pausen.every((ms) => ms === ABSTAND_MS), k.pausen)
+}
+{
+  /* Die Gruppe unseres Namens (nicht nur `*`) wird mit dem Projektnamen gelesen: 600 s und 900 s statt 300 s. */
+  for (const [robots, soll] of [['User-agent: anime-kalender-de\nCrawl-delay: 600\n', 600_000], ['User-agent: *\nCrawl-delay: 300\n\nUser-agent: anime-kalender-de\nCrawl-delay: 900\n', 900_000]] as const) {
+    const k = kulisse({ robots: { status: 200, text: robots } })
+    const lauf = await holeFreenetItems(['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6'], k.abruf, heute, () => {}, () => {})
+    pruefe(`Crawl-delay der eigenen Gruppe (${soll / 1000} s): Pausen und Abstand ${soll / 1000} s`, k.pausen.length === 2 && k.pausen.every((ms) => ms === soll) && lauf.abstandMs === soll, { pausen: k.pausen, abstandMs: lauf.abstandMs })
+  }
 }
 const ids = ['mo1', 'mo2', 'mo3', 'mo4', 'mo5', 'mo6', 'mo7']
 {

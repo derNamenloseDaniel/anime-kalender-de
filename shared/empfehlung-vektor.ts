@@ -60,20 +60,40 @@ function vektorVon(k: Kandidat, d: EmpfehlungsDatei, dim: Map<string, number>, l
   return v.map((a) => a / norm)
 }
 
-export function baueKontext(datei: EmpfehlungsDatei): Kontext {
-  const namen = [...merkmalsNamen(datei), ...GRUPPEN]
-  const dim = new Map(namen.map((n, i) => [n, i]))
-  const vektoren = datei.einstiege.map((k) => vektorVon(k, datei, dim, namen.length))
+/** Die Stellen, an denen ein Vektor nicht 0 ist, aufsteigend (ein Einstieg trägt höchstens ein paar Dutzend von rund 130 Dimensionen). */
+export function nichtNullStellen(v: Float64Array): number[] {
+  const stellen: number[] = []
+  for (let m = 0; m < v.length; m++) if (v[m] !== 0) stellen.push(m)
+  return stellen
+}
+
+/**
+ * Cosinus-Ähnlichkeit aller Paare (die Vektoren sind L2-normiert): Zeile `i` Spalte `j` bei `i * n + j`, symmetrisch.
+ * Summiert nur über die Stellen von `j`, die nicht 0 sind, aufsteigend: Die übrigen Summanden sind exakt 0, das Ergebnis ist Bit für Bit das der Summe über alle Dimensionen.
+ * Im Mittel 13 von 133 Stellen: Die Matrix (828 Einstiege) brauchte in Node 50 statt 17 ms; sie hält den Hauptthread vor dem ersten Zeichnen von „Entdecken“ (`ladeKontext`).
+ */
+export function rechneAehnlichkeit(vektoren: Float64Array[], laenge: number): Float64Array {
   const n = vektoren.length
+  const stellen = vektoren.map(nichtNullStellen)
   const aehnlichkeit = new Float64Array(n * n)
+  const zeile = new Float64Array(laenge)
   for (let i = 0; i < n; i++) {
+    zeile.set(vektoren[i])
     for (let j = i; j < n; j++) {
       let s = 0
-      for (let m = 0; m < namen.length; m++) s += vektoren[i][m] * vektoren[j][m]
+      for (const m of stellen[j]) s += zeile[m] * vektoren[j][m]
       aehnlichkeit[i * n + j] = s
       aehnlichkeit[j * n + i] = s
     }
   }
+  return aehnlichkeit
+}
+
+export function baueKontext(datei: EmpfehlungsDatei): Kontext {
+  const namen = [...merkmalsNamen(datei), ...GRUPPEN]
+  const dim = new Map(namen.map((n, i) => [n, i]))
+  const vektoren = datei.einstiege.map((k) => vektorVon(k, datei, dim, namen.length))
+  const aehnlichkeit = rechneAehnlichkeit(vektoren, namen.length)
   return { datei, index: new Map(datei.einstiege.map((k, i) => [k.id, i])), vektoren, aehnlichkeit }
 }
 

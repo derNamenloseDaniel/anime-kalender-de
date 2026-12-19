@@ -268,7 +268,7 @@ Alles aus `public/data/*.json` mit Datum 16.11.2026; `T` = `titles.json`, `R` = 
 - **Handlung de / gar keine:** `S[id].de` bzw. `de` und `en` leer oder Eintrag fehlt.
 - **Folgentitel:** Serie = Format TV/ONA/OVA/TV_SHORT mit `episodes` ≥ 2 (1.768); „keine Datei" = kein `F[id]`; „unvollständig" = weniger nichtleere `f[i][1]` als `episodes`.
 - **Folgenzahl:** `episodes` fehlt/0.
-- **FSK:** `fsk` fehlt; „nur Anbieter" = `fskQuelle` gesetzt.
+- **FSK:** `fsk` fehlt; „nur Anbieter" = `fskQuelle` gesetzt (auch `termin`).
 - **Sprecher:** `V[id].roles` leer.
 - **Weg:** „weder" = `streams` leer und `watchLinks` leer; „kein Streaming-Weg" = `streams` leer und kein `watchLinks` mit `kind: stream` (`tools/streaming-weg-zaehlen.mjs`).
 - **Termin fehlt trotz laufender Serie:** Format TV/ONA, mindestens ein Stream mit `dub: true`, `jpEnd` leer oder ≥ heute, kein Event ab heute.
@@ -456,8 +456,8 @@ Spalte „gemessen“: offene Titel, für die der Weg heute einen Wert hätte. �
 |---|---|---|---|---|
 | (a) JustWatch `altersangabe` | 13 (alle bei Titeln, deren TMDB-Kennung mehrere Titel teilen → `tmdbMehrdeutig`, zu Recht verworfen); 1.023 offene haben `ohneTreffer` | — | — | ausgeschöpft |
 | (a) TMDB `fsk` | dieselben 13 (geteilte Kennung: Mehrteiler Sailor Moon Eternal, Psycho-Pass SS, Code Geass Akito) | S | niedrig | Handzeilen oder Regel „alle Teile einer TMDB-Sammelkennung tragen denselben Wert → übernehmen“; 13 |
-| (a) ADN `age` | 10 (keine FSK-Stufe, nur Hinweis) | — | — | nein |
-| (c) Ableitung aus dem Franchise, gleiches Format, nur Freigaben (nicht `fskQuelle`), nur wenn alle Geschwister denselben Wert haben | **359** (29 %); Gegenprobe Leave-one-out an 397 Titeln mit Freigabe: 94,0 % richtig, 12 zu niedrig, 12 zu hoch | S–M | mittel (3 % zu niedrig) | **ja, gekennzeichnet** als `fskQuelle: 'franchise'` („≈ ab 12, wie die anderen Teile“), Rang hinter Freigabe und JustWatch. Ohne Formatbedingung 548 Titel, aber nur 88,4 % richtig — verworfen |
+| (a) ADN `age` | 10 (0/6/12/16/18, `fskFromAdnAge`) | — | — | ja, am Termin (`termin`, PR 7407) |
+| (c) Ableitung aus dem Franchise, gleiches Format, nur Freigaben (nicht `fskQuelle`), nur wenn alle Geschwister denselben Wert haben | **359** (29 %); Gegenprobe Leave-one-out an 397 Titeln mit Freigabe: 94,0 % richtig, 12 zu niedrig, 12 zu hoch | S–M | mittel (3 % zu niedrig) | **ja, gekennzeichnet** als `fskQuelle: 'franchise'`. Rang hinter Freigabe und JustWatch. Ohne Formatbedingung 548 Titel, aber nur 88,4 % richtig — verworfen |
 | (b) FSK-Datenbank | Hochrechnung 08.10.: ~800 der damals 1.683 | M | Recht | nur mit schriftlicher Zustimmung der FSK (Impressum); Abruf am 08.10. von Daniel eingestellt. Anfrage an die FSK ist der einzige Weg zum großen Rest |
 | (b) OFDb, schnittberichte.com, bluray-disc.de | nicht messbar (Hosts in der Cloud-Sitzung gesperrt) | ? | ? | Prüfauftrag von einer Sitzung mit Netz (robots, AGB, Disc-FSK je Titel) |
 
@@ -570,7 +570,7 @@ Erwartet: ~301 von 307.
 | 2 | AniList `duration` als Laufzeit-Rückfall | laufzeit | ~146 | S | erledigt (PR 4512) |
 | 3 | Banner aus dem Franchise | banner | 242 | S | erledigt (PR 4566) |
 | 4 | aniSearch-Zeilen: `g` → Genres (Zuordnungstabelle) | genre | 131 | S | erledigt (PR 4515, 4692) |
-| 5 | FSK aus dem Franchise, gleiches Format, gekennzeichnet | fsk | 359 | S–M (umgesetzt 22.11.2026: `pipeline/bau/11-2-1-fsk-franchise.ts`, `fskQuelle: 'franchise'`, Anzeige „≈ FSK n, wie die anderen Teile“; Messung 357 Titel, Leave-one-out 94,0 %) | erledigt (PR 4565) |
+| 5 | FSK aus dem Franchise, gleiches Format, gekennzeichnet | fsk | 359 | S–M (umgesetzt 22.11.2026: `pipeline/bau/11-2-1-fsk-franchise.ts`, `fskQuelle: 'franchise'`; Messung 357 Titel, Leave-one-out 94,0 %; `termin` getrennt: 10 Titel, ungemessen) | erledigt (PR 4565) |
 | 6 | Ausnahmen mit Grund (aniSearch-Zeilen ohne Wertung/Studio, kein Banner) | wertung, studio, banner | 55 + ~93 + 68 | S (Regeln) | erledigt (PR 4692, 4694) |
 | 7 | AniList-Frische + `meanScore`-Rückfall | wertung, studio | ~48 + 9 | S (mit `auto-arten-2111`) | erledigt (PR 4574, 4628) |
 | 8 | Folgentitel: aniSearch-/TMDB-Stufe prüfen, warum volle Listen liegen bleiben | folgentitel | bis 53 | M | erledigt (PR 5242, 5562) |

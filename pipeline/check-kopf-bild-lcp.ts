@@ -69,6 +69,8 @@ pruefe('weder Banner noch Cover: kein <img>', !leer.includes('<img'), leer)
 console.log('\nkopfBildZuerst: nur bei offenem Titel, den der Kern kennt:')
 const voll = { titleById: new Map([[21, {}]]) } as unknown as Dataset
 const route = (title?: number) => ({ view: 'datenbank', title }) as unknown as AppRoute
+/** Die Adresse in der Vorgabe der Kopfdatei (keine Filter, Relevanz). */
+const vorgabe = (title?: number, mehr: object = {}) => ({ view: 'datenbank', title, filters: EMPTY_FILTERS, sort: undefined, ...mehr }) as unknown as AppRoute
 pruefe('Titel im Kern: Kopfbild zuerst', kopfBildZuerst(route(21), voll) === true)
 pruefe('Titel nicht im Kern (Panel braucht die Dateien selbst): sofort', kopfBildZuerst(route(22), voll) === false)
 pruefe('kein Titel offen: sofort', kopfBildZuerst(route(undefined), voll) === false)
@@ -92,6 +94,8 @@ const [echtSetTimeout, echtClearTimeout] = [g.setTimeout, g.clearTimeout]
 g.setTimeout = uhr.setTimeout
 g.clearTimeout = uhr.clearTimeout
 const ruhe = () => new Promise<void>((f) => setImmediate(f))
+/** Ob ein Versprechen sich sofort erfüllt (`frei`) oder noch wartet (`wartet`). */
+const zeigt = (p: Promise<unknown>) => Promise.race([p.then(() => 'frei'), new Promise((f) => setImmediate(() => f('wartet')))])
 const schiebe = async (ms: number) => {
   await act(async () => uhr.schiebe(ms, async (f) => f()))
   await act(ruhe)
@@ -136,14 +140,24 @@ const fremd = await nachladen(route(22))
 pruefe('Panel mit Titel außerhalb des Kerns: sofort, dazu die Kachel-Datei (das Panel braucht die Dateien selbst)', [...new Set(gefragt)].sort().join() === 'cartoons,datenbank-kacheln,synonyme,titles', gefragt)
 await act(async () => fremd.unmount())
 gefragt.length = 0
+/* Die Liste hinter dem Panel aus der Kopfdatei wartet wie die großen Dateien auf das Kopfbild (die Datei fehlt hier: 404, `gemerkt` fragt später neu). */
+const frueh = await nachladen(vorgabe(21), { heute: '2026-12-19', grouped: false })
+pruefe('Panel, Vorgabe, Kopfbild noch nicht da: die Kopfdatei wartet darauf (ein Zeitgeber, nichts angefordert)', gefragt.length === 0 && uhr.offen() === 1, [gefragt, uhr.offen()])
+pruefe('Panel offen: die großen Dateien sind eingeplant, franchises.json wartet mit (nachGrossen)', (await zeigt(nachGrossen())) === 'wartet')
+await schiebe(KOPF_BILD_FRIST_MS)
+pruefe('Panel, Vorgabe, Frist erreicht: die Kopfdatei wird angefordert', [...gefragt].sort().join() === 'datenbank-kopf,meta', gefragt)
+await act(async () => frueh.unmount())
+pruefe('Panel geschlossen: der Plan ist abgebrochen, franchises.json wartet nicht mehr', (await zeigt(nachGrossen())) === 'frei')
+gefragt.length = 0
+const takt1 = takt.length
 antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }] }
 const mitPanel = await nachladen(route(21))
-pruefe('Panel offen: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan, kein Zeitgeber; N-640)', gefragt.length === 0 && uhr.offen() === 0 && takt.length === 1, [gefragt, uhr.offen(), takt.length])
+pruefe('Panel offen: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan, kein Zeitgeber; N-640)', gefragt.length === 0 && uhr.offen() === 0 && takt.length === takt1 + 1, [gefragt, uhr.offen(), takt.length])
 bilder.push(listenBild(false))
-takt[0]!()
+takt[takt1]!()
 pruefe('Panel offen, Bild der Liste noch nicht da: nichts angefordert, kein Leerlauf geplant', gefragt.length === 0 && uhr.offen() === 0, [gefragt, uhr.offen()])
 bilder[0]!.complete = true
-takt[0]!()
+takt[takt1]!()
 pruefe('Panel offen, Bilder da: Leerlauf geplant, noch nichts angefordert', gefragt.length === 0 && uhr.offen() === 1, [gefragt, uhr.offen()])
 await schiebe(100)
 pruefe('Panel offen, Plan ausgelöst: titles.json, synonyme.json, cartoons.json warten auf das Kopfbild', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
@@ -179,7 +193,6 @@ await act(async () => wurzel.unmount())
 
 console.log('\nfranchises.json wartet mit, solange die großen Dateien eingeplant sind (N-640):')
 {
-  const zeigt = (p: Promise<unknown>) => Promise.race([p.then(() => 'frei'), new Promise((f) => setImmediate(() => f('wartet')))])
   pruefe('nichts eingeplant: kein Warten', (await zeigt(nachGrossen())) === 'frei')
   erwarteGrosse()
   pruefe('eingeplant: wartet', (await zeigt(nachGrossen())) === 'wartet')
@@ -202,7 +215,6 @@ console.log('\nfranchises.json wartet mit, solange die großen Dateien eingeplan
 }
 
 console.log('\nListe hinter dem Panel aus der Kopfdatei (N-640):')
-const vorgabe = (title?: number, mehr: object = {}) => ({ view: 'datenbank', title, filters: EMPTY_FILTERS, sort: undefined, ...mehr }) as unknown as AppRoute
 const schalter = { grouped: false, zeigeOhneSynchro: false }
 pruefe('Panel mit Kern-Titel, Vorgabe: ja', kopfListeMoeglich(vorgabe(21), true, schalter) === true)
 pruefe('ohne Panel (kopfZuerst falsch): nein', kopfListeMoeglich(vorgabe(undefined), false, schalter) === false)

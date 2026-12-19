@@ -364,7 +364,8 @@
     ],
     "tests": [
       "node tools/modul-umzug.test.mjs"
-    ]
+    ],
+    "gleichwertig": "b[0] - a[1] weicht von b[0] - a[0] nur bei lückenlos angrenzenden Eingriffen ab (0 statt positiv); V8 lässt sie dann in der richtigen Reihenfolge, 27000 Probefelder bis 400 Einträge ergaben dieselbe Reihenfolge"
   },
   {
     "name": "tools/modul-umzug.mjs:287 Aufruf entfernt",

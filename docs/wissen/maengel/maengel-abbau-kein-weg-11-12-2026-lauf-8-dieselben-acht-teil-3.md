@@ -1,0 +1,2 @@
+<!-- Fortsetzung von „Mängel-Abbau kein-weg, 11.12.2026, Lauf 8: dieselben acht Titel mit Netz (Auftrag n140, PR 6494)“ (Teil 3 von 3), Teil 1: maengel-abbau-kein-weg-11-12-2026-lauf-8-dieselben-acht.md -->
+- **Wiedervorlage:** Calimero zuerst: OFDb-Seite der UFA-DVD (Folgenliste) gegen `anisearch-folgen.json` der Kennungen 872 und 7004, danach `fsk-von-hand.yaml` umhängen. Beyblade Burst Surge/QuadDrive und Bakugan Evolutions: Katalogwechsel bei Toggo/RTL+ beobachten (die Pipeline fragt beide), Wiedervorlage 01.2027.

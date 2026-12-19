@@ -13,9 +13,12 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { NETZ_PAUSE_S } from './arbeiterpool.mjs'
+import { NETZ_EXIT } from './netz-exit.mjs'
+import { mitNetzWiederholung } from './netz-wiederholen.mjs'
 import { warnText } from './quarantaene.mjs'
 import { ausgabeDerPruefungen, probeQuarantaene } from './pr-quarantaene-probe.mjs'
-import { fasseRoteZusammen, mitPraefix, teileListenAusgabe, trenneGeerbtUndNeu, verstoesseText, zaehleOderMelde, zahlText } from './pr-bestand-zaehlen.mjs'
+import { fasseRoteZusammen, mitPraefix, netzOhneZaehlung, teileListenAusgabe, trenneGeerbtUndNeu, verstoesseText, zaehleOderMelde, zahlText } from './pr-bestand-zaehlen.mjs'
 
 const LISTE = 'tools/check-bestand-liste.txt'
 /** Kennung für einen roten Listenlauf ohne einzelne Prüfung (Liste mit Dublette, Prüfung ändert Dateien): zählt immer als neu. */
@@ -30,8 +33,9 @@ export function restSkripte(pkg) {
   return kette
     .split('&&')
     .map((teil) => {
-      const m = /^npm run (\S+)$/.exec(teil.trim())
-      if (!m) throw new Error(`check:bestand: „${teil.trim()}“ ist kein „npm run <skript>“`)
+      // Jedes Glied ist `npm run <skript>` oder, mit einmaliger Wiederholung bei Exit 3 (tools/netz-wiederholen.mjs), `node tools/netz-wiederholen.mjs <skript>`.
+      const m = /^(?:npm run|node tools\/netz-wiederholen\.mjs) (\S+)$/.exec(teil.trim())
+      if (!m) throw new Error(`check:bestand: „${teil.trim()}“ ist kein „npm run <skript>“ (auch „node tools/netz-wiederholen.mjs <skript>“)`)
       return m[1]
     })
     .filter((skript) => skript !== GANZE_LISTE)
@@ -42,16 +46,20 @@ function listeDateien(text) {
   return text.split(/\r?\n/)
 }
 
-/** Rote Prüfungen aus der Ausgabe von `check-logic-alle.mjs --alle`: „N von M Prüfungen rot:“, darunter je Zeile „  - <datei>“, danach endet der Lauf. */
+/** Rote Prüfungen aus der Ausgabe von `check-logic-alle.mjs --alle`: „N von M Prüfungen rot:“, darunter je Zeile „  - <datei>“ (bei Netzfehler mit Zusatz), danach endet der Lauf. */
 function roteAusListe(ausgabe) {
   const zeilen = ausgabe.split(/\r?\n/)
   const kopf = zeilen.findIndex((z) => / Prüfungen rot:$/.test(z))
   if (kopf < 0) return []
   return zeilen
     .slice(kopf + 1)
-    .map((z) => /^ {2}- (.+)$/.exec(z)?.[1])
+    .map((z) => /^ {2}- (.+?)( \(nicht prüfbar \(Netz\)\))?$/.exec(z))
     .filter(Boolean)
+    .map((m) => ({ datei: m[1], netz: m[2] !== undefined }))
 }
+
+/** Pause vor der einen Wiederholung eines Netz-Exits (Sekunden); NETZ_WIEDERHOLEN_PAUSE_S kürzt sie nur in Tests. */
+const netzPause = () => Number(process.env.NETZ_WIEDERHOLEN_PAUSE_S ?? NETZ_PAUSE_S)
 
 /** Prüfungen eines Stands (Arbeitsbaum oder Basis-Worktree). */
 function stand(wurzel) {
@@ -97,7 +105,8 @@ async function roteDerListe(wurzel, dateien, praefix, ausgaben) {
   const teile = teileListenAusgabe(r.aus)
   for (const [d, text] of teile) ausgaben.set(d, text)
   ausgaben.set(GANZE_LISTE, r.aus)
-  const rote = new Map(roteAusListe(r.aus).map((d) => [d, zaehleMit(praefix)(d, teile.get(d) ?? '')]))
+  // Eine Prüfung der Liste, die auch nach der Wiederholung des Pools nicht prüfbar (Netz) blieb, hat keine Zeile „VERSTÖSSE“: nicht zählbar, nie grün.
+  const rote = new Map(roteAusListe(r.aus).map(({ datei, netz }) => [datei, netz ? netzOhneZaehlung(datei, (m) => console.log(mitPraefix(m, praefix))) : zaehleMit(praefix)(datei, teile.get(datei) ?? '')]))
   // Schreibt eine Prüfung ins Repo, meldet der Pool das neben roten Prüfungen nur im Text (tools/arbeiterpool.mjs); das ist nie geerbt.
   const schreibt = r.aus.includes('Der Lauf hat getrackte Dateien verändert')
   if (rote.size === 0 || schreibt) rote.set(GANZE_LISTE, 1)
@@ -109,10 +118,12 @@ async function roteImStand(wurzel, { rest, liste }, praefix = '', ausgaben = new
   const listenLauf = roteDerListe(wurzel, liste, praefix, ausgaben)
   const rote = new Map()
   for (const skript of rest) {
-    const r = await lauf('npm', ['run', skript], wurzel)
+    // Exit 3 (nicht prüfbar, Netz) wird einmal wiederholt (tools/netz-wiederholen.mjs); bleibt er, gibt es keine Zählung, aber auch nie grün.
+    const r = await mitNetzWiederholung(() => lauf('npm', ['run', skript], wurzel), { pauseS: netzPause() })
+    if (r.wiederholt) r.aus = `Exit ${NETZ_EXIT} (Netz): ${skript} einmal wiederholt nach ${netzPause()} s.\n${r.aus}`
     ausgaben.set(skript, r.aus)
     melde(skript, r, praefix)
-    if (r.status !== 0) rote.set(skript, zaehleMit(praefix)(skript, r.aus))
+    if (r.status !== 0) rote.set(skript, r.netz ? netzOhneZaehlung(skript, (m) => console.log(mitPraefix(m, praefix))) : zaehleMit(praefix)(skript, r.aus))
   }
   for (const [k, zahl] of await listenLauf) rote.set(k, zahl)
   return rote

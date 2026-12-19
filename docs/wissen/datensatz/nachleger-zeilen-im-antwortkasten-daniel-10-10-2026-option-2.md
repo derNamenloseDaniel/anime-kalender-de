@@ -1,0 +1,3 @@
+## Nachleger-Zeilen im Antwortkasten (Daniel, 10.10.2026, Option 2)
+
+Der Kasten zählt den weitesten Anbieter; „Nächste Folge“ zeigt nur Folgen, die nirgends erschienen sind (`ohneSchonErschienene`). Was ein anderer Anbieter noch nachlegt, steht darunter: je Anbieter eine Zeile „Netflix: Folge 16 am Sa 17.10.“ (höchstens drei, früheste zuerst; geschätzt „≈“, Uhrzeit nur wo geführt). Logik `detail/nachleger.ts` (`nachlegerJeAnbieter`, Test in `pipeline/check-zaehlung.ts`), Anzeige `detail/nachleger-zeilen.tsx` im `folgen`-Platz des Kastens. TV, Kino und Disc sind ausgenommen: Die TV-Pille nennt Folge, Tag und Uhrzeit schon selbst (Hell’s Paradise, ProSieben FUN 11./12.10.).

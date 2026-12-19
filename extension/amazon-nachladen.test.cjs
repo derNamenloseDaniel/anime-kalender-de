@@ -26,7 +26,15 @@ const { gunzipSync } = require('node:zlib')
 const vm = require('node:vm')
 
 const fehler = []
+/** Wie viele Zusicherungen gelaufen sind (grün wie rot): die Zahl, die der Schluss gegen ERWARTET_ZUSICHERUNGEN hält. */
+let gelaufen = 0
+/**
+ * So viele Zusicherungen hat diese Datei. Wer eine ergänzt oder streicht, zieht die Zahl nach.
+ * Läuft am Ende weniger, ist der Lauf rot: ein stilles „Weniger" fiele sonst niemandem auf (Vorbild: amazon-uebersicht.test.cjs, 19.12.2026).
+ */
+const ERWARTET_ZUSICHERUNGEN = 14
 function pruefe(name, bedingung, gefunden) {
+  gelaufen++
   if (bedingung) return console.log(`  ✓ ${name}`)
   fehler.push(name)
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
@@ -121,10 +129,30 @@ function starte(quelltext) {
   return { nachrichten, angefordert }
 }
 
+/**
+ * Wartende Zusicherungen zählen, statt das Ende an eine feste Uhrzeit zu hängen: `spaeter` zählt jede Wartestufe,
+ * `amEnde` läuft erst, wenn keine mehr aussteht, ganz gleich wie lange ein Stillstand des Rechners dauert.
+ */
+let wartend = 0
+function spaeter(fn, ms) {
+  wartend++
+  setTimeout(() => {
+    try {
+      fn()
+    } finally {
+      wartend--
+    }
+  }, ms)
+}
+function amEnde(fn) {
+  const sieh = () => (wartend === 0 ? fn() : setTimeout(sieh, 20))
+  setTimeout(sieh, 20)
+}
+
 const roh = starte(seitenQuelltext)
 const maskiert = starte(seitenQuelltext.replace(/"/g, '\\"'))
 
-setTimeout(() => {
+spaeter(() => {
   // --- 1. Aus Block und Quelltext werden die übrigen Abschnitte geholt --------
   pruefe('genau zwei Abschnitte werden nachgeholt (der gewählte lag vor)', roh.angefordert.length === 2, roh.angefordert.length)
   pruefe(
@@ -155,8 +183,14 @@ setTimeout(() => {
   const verboten = ['session-token', 'at-acbde', 'sst-acbde', 'ubid-acbde', 'x-amz-access-token']
   const gefunden = verboten.filter((w) => antwort.includes(w))
   pruefe('die Prüfvorlage enthält keine Zugangsdaten', gefunden.length === 0, gefunden)
+}, 2500)
 
+amEnde(() => {
   console.log()
+  if (gelaufen !== ERWARTET_ZUSICHERUNGEN) {
+    fehler.push('Zahl der Zusicherungen')
+    console.error(`  ✗ es liefen ${gelaufen} statt ${ERWARTET_ZUSICHERUNGEN} Zusicherungen — eine wurde übersprungen oder die Zahl ist nicht nachgezogen`)
+  }
   if (fehler.length) {
     console.error(`${fehler.length} Zusicherung(en) verletzt.`)
     process.exit(1)
@@ -164,4 +198,4 @@ setTimeout(() => {
   console.log('Alle Zusicherungen erfüllt.')
   // Der Leser hält einen Takt, um Wechsel zu bemerken — ohne dieses Ende liefe der Prozess weiter.
   process.exit(0)
-}, 2500)
+})

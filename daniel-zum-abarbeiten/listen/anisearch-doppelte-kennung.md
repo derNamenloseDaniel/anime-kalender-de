@@ -25,7 +25,7 @@ Dieselbe Kennung steht in `titles.json` (aniSearch-Zeile mit Deutsch) und in `oh
 
 ## Eine MAL-Kennung, mehrere aniSearch-Seiten (13.10.2026)
 
-Befund und Regel „Teilung“ stehen an einer Stelle: `docs/wissen/datensatz.md`, Abschnitt „Eine MAL-Kennung, mehrere aniSearch-Seiten“. Hier die Messung für den ganzen Datensatz.
+Befund und Regel „Teilung“ stehen an einer Stelle: `docs/wissen/datensatz/eine-mal-kennung-mehrere-anisearch-seiten-messung-und-regel.md`, Abschnitt „Eine MAL-Kennung, mehrere aniSearch-Seiten“. Hier die Messung für den ganzen Datensatz.
 
 <!-- mal-mehrfach:anfang -->
 Stand 2026-10-13, gemessen an `data/anisearch-eintraege.json`, `public/data/titles.json`, `public/data/ohne-synchro.json` (kein Abruf). Erzeugt mit `node tools/anisearch-mal-mehrfach.mjs --schreiben`.

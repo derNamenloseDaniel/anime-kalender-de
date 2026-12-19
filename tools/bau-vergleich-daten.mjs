@@ -159,6 +159,9 @@ export function liesEntfernteVerweise(git, basisSha) {
   return JSON.parse(text).verweise ?? []
 }
 
+/** Die Dateien, die `schreibeErsatzCache` in `data/cache/` legt (der Test vergleicht sie mit dem Geschriebenen); `bau-vergleich-eingaben.mjs` meldet den Rest als „nicht mitgemessen“. */
+export const ersatzCacheDateien = (katalogPfad) => ['anilist-by-id.json', 'anilist-media.json', 'dub-confidence.json', ...(katalogPfad ? ['anilist-katalog.json'] : [])]
+
 /**
  * Schreibt den Ersatz-Cache in `ort`: Bestand (`public/data`) und entfernte Verweise von `basisSha`, bei `katalogPfad`
  * (`--katalog`) ohne aniSearch-Zeilen und mit dem Katalog daneben. `git` ist die Git-Funktion des Aufrufers.

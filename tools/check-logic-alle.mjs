@@ -32,6 +32,7 @@ import { vorladeBasis } from './pr-basis.mjs'
 import { vorladeMain } from './ratsche-main.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
+import { tempLauf } from './temp-lauf.mjs'
 import { dauernZeile, langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
@@ -117,6 +118,8 @@ if (listenProbleme.length) {
 
 const alle = process.argv.includes('--alle') || process.env.CI === 'true'
 const ausnahmen = ladeAusnahmen(alleDateien)
+// Eigener Temp-Ordner je Lauf (N-767): alle Prüfungen legen ihre Wegwerf-Ordner darin an, am Ende (auch bei rotem Lauf) ist er weg.
+const temp = tempLauf()
 const spurOrdner = mkdtempSync(join(tmpdir(), 'bestand-spur-'))
 
 /** Ein Auftrag je Prüfung; die Spur-Datei ist je Prüfung eigen, weil Prüfungen gleichzeitig laufen. */
@@ -126,7 +129,7 @@ const auftraege = dateien.map((datei, i) => {
     befehl: process.execPath,
     args: [tsx, datei],
     cwd: wurzel,
-    env: umgebung(datei, ausnahmen.get(datei), spurDatei),
+    env: temp.umgebung(umgebung(datei, ausnahmen.get(datei), spurDatei)),
     nachher: () => (ausnahmen.has(datei) ? pruefeAusnahmeGenutzt(ausnahmen.get(datei), spurDatei) : null),
   }
 })

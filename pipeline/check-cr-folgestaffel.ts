@@ -8,7 +8,7 @@
  *
  * Aufruf: npx tsx pipeline/check-cr-folgestaffel.ts
  */
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -92,6 +92,7 @@ function prozess(nein: boolean): { url?: string; dub?: boolean; dubRanges?: unkn
     windowsHide: true,
     env: { ...process.env, AK_ROOT: wurzel },
   })
+  rmSync(wurzel, { recursive: true, force: true })
   const zeile = r.stdout.split('\n').filter((z) => z.startsWith('ERGEBNIS ')).pop()?.slice(9)
   pruefe(`Kindprozess lief bis zum Ende (Handbeleg nein: ${nein})`, r.status === 0 && Boolean(zeile), { status: r.status, err: r.stderr.slice(-400) })
   return zeile ? (JSON.parse(zeile) as { url?: string; dub?: boolean; dubRanges?: unknown }[]) : []

@@ -1038,21 +1038,6 @@
   ]
  },
  {
-  "name": "pipeline/lib/folgen-datum.ts:43 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/folgen-datum.ts",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 43
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
-  ],
-  "gleichwertig": "Ohne Klartext-Treffer entscheidet in Zeile 44 schon klartext (null) allein; der Monatswert 0 oder 1 wird dort nie gelesen."
- },
- {
   "name": "pipeline/lib/folgen-datum.ts:44 Anweisung → if (false)",
   "aenderungen": [
    {
@@ -1079,21 +1064,6 @@
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
   ]
- },
- {
-  "name": "pipeline/lib/folgen-datum.ts:44 && → ||",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/folgen-datum.ts",
-    "suche": "klartext && monat",
-    "ersetze": "klartext || monat",
-    "zeile": 44
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
-  ],
-  "gleichwertig": "Monat 0 bei vorhandenem Klartext gibt alsIso(Monat 0) mit Monatsüberlauf zu null; das Ergebnis bleibt null wie im Original."
  },
  {
   "name": "pipeline/lib/folgen-datum.ts:44 Argumente getauscht alsIso",

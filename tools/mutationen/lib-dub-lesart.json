@@ -932,22 +932,6 @@
   ]
  },
  {
-  "name": "pipeline/lib/dub-lesart.ts:77 Anweisung → if (false)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/dub-lesart.ts",
-    "suche": "return undefined",
-    "ersetze": "{ if (false) return undefined }",
-    "zeile": 77
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
-  ],
-  "gleichwertig": "Die Funktion endet ohne Rückgabe mit undefined; ein Fall-through liefert dasselbe undefined."
- },
- {
   "name": "pipeline/lib/dub-lesart.ts:82 Argumente getauscht ts.createSourceFile",
   "aenderungen": [
    {
@@ -1126,22 +1110,6 @@
    "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
    "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
   ]
- },
- {
-  "name": "pipeline/lib/dub-lesart.ts:88 Parameter am Aufrufort entfernt n.getStart (1. von 1)",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/dub-lesart.ts",
-    "suche": "n.getStart(quelle)",
-    "ersetze": "n.getStart()",
-    "zeile": 88
-   }
-  ],
-  "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
-  ],
-  "gleichwertig": "Der Syntaxbaum ist mit Eltern-Verweisen gebaut; getStart() findet die Quelldatei selbst, gleiches Ergebnis wie mit Argument."
  },
  {
   "name": "pipeline/lib/dub-lesart.ts:89 Argumente getauscht deckendeMarke",

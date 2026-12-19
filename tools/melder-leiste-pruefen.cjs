@@ -33,7 +33,7 @@ const vm = require('node:vm')
 
 /* Reihenfolge aus dem Manifest (`melder.js` baut beim Laden `nichtDaTun` aus `netflix-erinnern.js` und `netflix-uebernahme.js`); das Werkzeug wählt nur aus. */
 const { skripteBis } = require('../extension/test-lader.cjs')
-const DATEIEN = skripteBis('melder.js', { nur: ['kontext.js', 'sichtbarer-takt.js', 'box.js', 'titel-bindung.js', 'netflix-uebernahme.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelzaehlung.js', 'melder.js'] })
+const DATEIEN = skripteBis('melder.js', { nur: ['kontext.js', 'sichtbarer-takt.js', 'box.js', 'titel-bindung.js', 'netflix-uebernahme.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'melder.js'] })
 const quelle = DATEIEN.map((d) => readFileSync(`extension/${d}`, 'utf8')).join(String.fromCharCode(10))
 
 const fehler = []

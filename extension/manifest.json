@@ -91,6 +91,7 @@
         "netflix-alle-staffeln.js",
         "netflix-staffelwahl.js",
         "netflix-staffelzaehlung.js",
+        "netflix-dialog.js",
         "melder.js",
         "netflix-bericht.js",
         "netflix-protokoll.js"

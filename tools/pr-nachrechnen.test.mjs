@@ -282,6 +282,14 @@ for (const [alt, ok] of [[3, true], [REF_PRUEFUNGEN + 1, true], [REF_PRUEFUNGEN 
   const k = kulisse(antworten({ mergeShas: [M_NEU], zusatz: { [PUT]: { fehler: 'gh: Merge conflict (HTTP 422)' } } }), { reopenFehler: 3 })
   pruefe('nachziehen: Öffnen scheitert 3× -> Exit 2 „BLEIBT GESCHLOSSEN“, kein vierter Versuch', nachziehenMain(['7'], k.gh, k.melde, k.warte) === 2 && /PR 7 BLEIBT GESCHLOSSEN/.test(k.meldungen.join()) && k.aufrufe.filter((a) => a === 'pr reopen 7').length === 3, k.meldungen)
 }
+// A5 wiederoeffnen: scheitert `pr close`, wird nichts geöffnet. Zeitlimit („FEHLER: …“) kann angekommen sein -> „SCHON ANGESTOSSEN“, anderer Fehler (502) nicht.
+for (const [name, fehlerText, angestossen] of [['Zeitlimit', 'FEHLER: gh pr close nach 30 s abgebrochen', true], ['Zeitlimit (Zweitfall)', 'FEHLER: gh nach 60 s abgebrochen', true], ['502', 'gh: Server Error (HTTP 502)', false], ['403', 'gh: Resource not accessible (HTTP 403)', false]]) {
+  const k = kulisse(antworten({ mergeShas: [M_NEU], zusatz: { [PUT]: { fehler: 'gh: Merge conflict (HTTP 422)' }, 'pr close 7': { fehler: fehlerText } } }))
+  const code = nachziehenMain(['7'], k.gh, k.melde, k.warte)
+  const text = k.meldungen.join()
+  pruefe(`nachziehen: close scheitert (${name}) -> Exit 2, Fehlertext genannt, nie geöffnet`, code === 2 && text.includes(fehlerText) && !k.aufrufe.includes('pr reopen 7'), { code, m: k.meldungen, a: k.aufrufe })
+  pruefe(`nachziehen: close scheitert (${name}) -> „SCHON ANGESTOSSEN“ ${angestossen ? 'ja' : 'nein'}`, /SCHON ANGESTOSSEN/.test(text) === angestossen, k.meldungen)
+}
 {
   const start = performance.now() // uhr-echt: misst, dass schlafe wirklich wartet
   pruefe('schlafe wartet wirklich (Atomics.wait läuft ab, mindestens die Frist)', schlafe(50) === 'timed-out' && performance.now() - start >= 49)

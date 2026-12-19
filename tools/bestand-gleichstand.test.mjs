@@ -1,5 +1,6 @@
 /**
  * Test für `tools/bestand-gleichstand.mjs` (N-710): die Wache gegen gemischten Bestand (Kopfdatei aus einem anderen Bau als `meta.json`).
+ * Die Typdatei `tools/bestand-gleichstand.d.mts` beschreibt nur `bestandGleichstand`, das hier mitgeprüft wird.
  * Soll-Literale, je Rolle zwei Glieder: gleicher Stand, gemischter Stand, fehlender Stempel; dazu das Lesen aus einer Wegwerf-Wurzel.
  */
 import assert from 'node:assert/strict'

@@ -17,37 +17,37 @@
     "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
   },
   {
-    "name": "pipeline/lib/tmdb-eindeutig.ts:84 die Leser merken die volle Sperre statt der Bildsperre",
+    "name": "pipeline/lib/tmdb-eindeutig.ts:86 das Banner bekommt nur die Plakatsperre",
     "aenderungen": [
       {
         "datei": "pipeline/lib/tmdb-eindeutig.ts",
-        "suche": "merkeGeteilteFilme(ids)",
-        "ersetze": "merkeGeteilteFilme(new Set(mehrdeutig))",
-        "zeile": 84
+        "suche": "merkeGeteilteFilme(new Set(mehrdeutig))",
+        "ersetze": "merkeGeteilteFilme(bilderMitSperre(mehrdeutig, nurJustwatch))",
+        "zeile": 86
       }
     ],
     "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
   },
   {
-    "name": "pipeline/lib/tmdb-eindeutig.ts:85 die Bestandsprüfung bekommt die volle Sperre",
+    "name": "pipeline/lib/tmdb-eindeutig.ts:88 die Bestandsprüfung bekommt nur die Plakatsperre",
     "aenderungen": [
       {
         "datei": "pipeline/lib/tmdb-eindeutig.ts",
-        "suche": "schreibeGeteilteFilme(ids)",
-        "ersetze": "schreibeGeteilteFilme(new Set(mehrdeutig))",
-        "zeile": 85
+        "suche": "schreibeGeteilteFilme(new Set(mehrdeutig))",
+        "ersetze": "schreibeGeteilteFilme(bilderMitSperre(mehrdeutig, nurJustwatch))",
+        "zeile": 88
       }
     ],
     "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]
   },
   {
-    "name": "pipeline/lib/tmdb-eindeutig.ts:76 bilderMitSperre kehrt die Auswahl um (nur JustWatch-Titel verlieren)",
+    "name": "pipeline/lib/tmdb-eindeutig.ts:79 bilderMitSperre kehrt die Auswahl um (nur JustWatch-Titel verlieren)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/tmdb-eindeutig.ts",
         "suche": "filter((id) => !nurJustwatch.has(id))",
         "ersetze": "filter((id) => nurJustwatch.has(id))",
-        "zeile": 76
+        "zeile": 79
       }
     ],
     "tests": ["npx tsx pipeline/check-tmdb-geteilt-plakat.ts", "npx tsx pipeline/check-tmdb-geteilt-plakat-bau.ts"]

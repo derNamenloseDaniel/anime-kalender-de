@@ -50,16 +50,18 @@ try {
   ergaenzeCoverGross(syn, [900001, 900002, 900003].map((id) => ({ id }) as Title))
   pruefe('Cover: geteilter Film ohne Plakat, anderer Titel mit', coverFuer(900001, undefined) === undefined && coverFuer(900002, 'bisher') === 'bisher' && coverFuer(900003, undefined)?.endsWith('/k.jpg') === true)
   pruefe('Banner: geteilter Film fällt auf AniList zurück, anderer Titel mit TMDB', bannerNachRegel(900001, 'anilist') === 'anilist' && bannerNachRegel(900003, 'anilist') !== 'anilist')
-  pruefe('Bestandsprüfung bekommt dieselbe Menge aus dem Bau (Datei, nicht neu gerechnet)', [...ladeGeteilteFilme({})].sort().join() === '900001,900002,900021,900022', [...ladeGeteilteFilme({})])
+  pruefe('Bestandsprüfung bekommt dieselbe Menge aus dem Bau (Datei, nicht neu gerechnet)', [...ladeGeteilteFilme({})].sort().join() === '900001,900002,900011,900012,900021,900022', [...ladeGeteilteFilme({})])
   pruefe('Großplakat (cg): nur der Titel mit eigenem Film', !syn[900001]?.cg && !syn[900002]?.cg && Boolean(syn[900003]?.cg), syn)
   /* Nur über JustWatch gesperrt (900011, 900012): Plakat und Banner bleiben. Mit eigenem verworfenem TMDB-Treffer (900021, 900022): sie fallen weg. */
   const synKurz: Record<number, SynopsisEintrag> = {}
   ergaenzeCoverGross(synKurz, [900011, 900012, 900021, 900022].map((id) => ({ id }) as Title))
-  pruefe('Kurzform nur mit JustWatch-Sperre behält Plakat (Cover, Großplakat) und Banner', [900011, 900012].every((id) => coverFuer(id, undefined)?.endsWith('/k.jpg') && Boolean(synKurz[id]?.cg) && bannerNachRegel(id, 'anilist') !== 'anilist'), synKurz)
+  pruefe('Kurzform nur mit JustWatch-Sperre behält Plakat (Cover, Großplakat), das Banner fällt auf AniList', [900011, 900012].every((id) => coverFuer(id, undefined)?.endsWith('/k.jpg') && Boolean(synKurz[id]?.cg) && bannerNachRegel(id, 'anilist') === 'anilist'), synKurz)
   pruefe('Kurzform mit eigenem verworfenem TMDB-Serientreffer verliert Plakat und Banner', [900021, 900022].every((id) => coverFuer(id, undefined) === undefined && !synKurz[id]?.cg && bannerNachRegel(id, 'anilist') === 'anilist'), synKurz)
-  /* setzeBildsperre allein: Merkmenge und Datei tragen dieselbe Bildsperre (ein Film bleibt, ein JustWatch-Titel fällt heraus). */
+  /* setzeBildsperre allein: Datei und Banner tragen die volle Sperre, das Plakat nur die ohne JustWatch-Titel. */
   setzeBildsperre(new Set(['1', '2']), new Set(['2']))
-  pruefe('setzeBildsperre: Datei und Merkmenge tragen nur die Bildsperre', [...ladeGeteilteFilme({})].join() === '1' && Object.keys(ohneGeteilteFilme({ 1: { p: '/a' }, 2: { p: '/b' } }, 'Probe')).join() === '2')
+  const plakate = Object.keys(ohneGeteilteFilme({ 1: { p: '/a' }, 2: { p: '/b' } }, 'Plakate (Probe)')).join()
+  const banner = Object.keys(ohneGeteilteFilme({ 1: { p: '/a' }, 2: { p: '/b' } }, 'Banner (Probe)')).join()
+  pruefe('setzeBildsperre: Datei und Banner voll, Plakat ohne den JustWatch-Titel', [...ladeGeteilteFilme({})].join() === '1,2' && plakate === '2' && banner === '', { plakate, banner })
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

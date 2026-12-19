@@ -54,14 +54,17 @@ function ohneSeitenzwillinge(liste: string[], seiteVon: Map<string, string>): st
 
 /** Die Titel mit geteiltem Film, einmal je Bau in `ladeQuellen()` gesetzt; Plakat- und Banner-Leser filtern damit. */
 let geteilteFilme = new Set<string>()
-export const merkeGeteilteFilme = (ids: Set<string>): void => void (geteilteFilme = ids)
+/** Die Titel, deren Plakat (nicht Banner) verworfen wird: ohne die nur über JustWatch gesperrten (`setzeBildsperre`); sonst gleich `geteilteFilme`. */
+let plakatSperre = geteilteFilme
+export const merkeGeteilteFilme = (ids: Set<string>): void => void ((geteilteFilme = ids), (plakatSperre = ids))
 
 /**
  * **Plakat und Banner eines geteilten Films gehören keinem der Titel.** Gibt `daten` ohne deren Einträge zurück und meldet
  * Zahl und Kennungen im Bau-Log (`was` = Name der Quelle); wer ein anderes Cover hat, behält es über den normalen Rückfall.
  */
 export function ohneGeteilteFilme<T>(daten: Record<string, T>, was: string): Record<string, T> {
-  const weg = Object.keys(daten).filter((id) => geteilteFilme.has(id) && daten[id])
+  const sperre = was.startsWith('Plakate') ? plakatSperre : geteilteFilme
+  const weg = Object.keys(daten).filter((id) => sperre.has(id) && daten[id])
   if (!weg.length) return daten
   const rest = { ...daten }
   for (const id of weg) delete rest[id]
@@ -78,11 +81,11 @@ export const bilderMitSperre = (mehrdeutig: ReadonlySet<string>, nurJustwatch: R
 /** Die Menge am Ende von `ladeQuellen()` (mit den gesperrten Serien-Treffern der Kurzformen), damit Bestandsprüfungen dieselbe Menge sehen. */
 export const GETEILTE_FILME_DATEI = 'data/cache/tmdb-geteilte-filme.json'
 export const schreibeGeteilteFilme = (ids: Set<string>): void => writeJson(GETEILTE_FILME_DATEI, [...ids].sort())
-/** Setzt am Ende von `ladeQuellen()` die Bildsperre (`bilderMitSperre`) für die Leser und die Bestandsprüfungen: Wer nur über JustWatch gesperrt ist, behält Plakat und Banner. */
+/** Setzt am Ende von `ladeQuellen()` die Sperren: das Banner verliert jeder gesperrte Titel (ohne eigene Kennung wird nie eines abgerufen), das Plakat nur, wer einen eigenen verworfenen TMDB-Treffer hatte (`bilderMitSperre`). */
 export function setzeBildsperre(mehrdeutig: ReadonlySet<string>, nurJustwatch: ReadonlySet<string>): void {
-  const ids = bilderMitSperre(mehrdeutig, nurJustwatch)
-  merkeGeteilteFilme(ids)
-  schreibeGeteilteFilme(ids)
+  merkeGeteilteFilme(new Set(mehrdeutig))
+  plakatSperre = bilderMitSperre(mehrdeutig, nurJustwatch)
+  schreibeGeteilteFilme(new Set(mehrdeutig))
 }
 /** Die vom Bau geschriebene Menge; fehlt die Datei (kein Bau in diesem Ordner), nur die reine Film-Regel auf `tmdbTitles`. */
 export function ladeGeteilteFilme(tmdbTitles: Parameters<typeof mehrdeutigeFilmzuordnungen>[0]): Set<string> {

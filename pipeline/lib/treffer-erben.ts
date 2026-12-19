@@ -83,8 +83,8 @@ export function gesperrteSerienTreffer(a: {
 
 /**
  * Für den Bau: sperrt die Serien-Treffer der Kurzformen — sie fallen aus `tmdbTitles` und zählen wie mehrdeutige Filme.
- * Gibt die gesperrten Titel zurück, die **keine eigene TMDB-Kennung** hatten: ihr Serien-Treffer kam nur von JustWatch. Ihr Plakat und Banner
- * stammen nie aus diesem Treffer, sondern aus der Staffelwahl oder der Namenssuche je Titel (`fetch-tmdb-poster.ts`) und bleiben deshalb stehen
+ * Gibt die gesperrten Titel zurück, die **keine eigene TMDB-Kennung** hatten: ihr Serien-Treffer kam nur von JustWatch. Ihr Plakat
+ * stammen nie aus diesem Treffer, sondern aus der Staffelwahl oder der Namenssuche je Titel (`fetch-tmdb-poster.ts`) und bleibt deshalb stehen (das Banner nicht: ohne Kennung wird keines abgerufen)
  * (`bilderMitSperre`; Titel 173172 „Dorohedoro: Staffel 2“ verlor so sein Staffelplakat).
  */
 export function sperreSerienTreffer(medien: Record<string, MedienAngabe>[], tmdbTitles: Record<string, TmdbEintrag>, mehrdeutig: Set<string>): Set<string> {

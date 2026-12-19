@@ -14,7 +14,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { wirksamOderNull } from './ratsche-main.mjs'
+import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 
@@ -221,7 +221,7 @@ function main() {
 
   // Bei Basis zug gilt je Klasse das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
   const wirksam = wirksamOderNull({ vorkommen: erlaubt }, grenzDatei, { cwd: WURZEL })
-  if (!wirksam) return 1
+  if (!wirksam) return ratscheExit()
   const zuhoch = zuViel(zahlen, wirksam.vorkommen)
   if (zuhoch.length) {
     console.error(

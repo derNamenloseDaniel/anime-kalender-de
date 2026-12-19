@@ -1,0 +1,13 @@
+[
+  {"name":"Kontrolle unmutiert","aenderungen":[],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: oben nicht mehr sichtbar (y < hoehe zu y <= hoehe)","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"if (y < hoehe || gesperrt())","ersetze":"if (y <= hoehe || gesperrt())","zeile":20}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Sperre ignoriert","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"if (y < hoehe || gesperrt())","ersetze":"if (y < hoehe)","zeile":20}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Sperre vor Höhe abgefragt","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"if (y < hoehe || gesperrt())","ersetze":"if (gesperrt() || y < hoehe)","zeile":20}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Sprung per Code zählt als Nutzer","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"if (!nutzer) return","ersetze":"if (false) return","zeile":21}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Sprung setzt Summe zurück","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"{ letzte: y, summe: z.summe }","ersetze":"{ letzte: y, summe: 0 }","zeile":21}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Richtungswechsel addiert weiter","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"Math.sign(dy) === Math.sign(z.summe) ? z.summe + dy : dy","ersetze":"z.summe + dy","zeile":22}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Schwelle abwärts 9","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"summe >= SCHWELLE ?","ersetze":"summe > SCHWELLE ?","zeile":23}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: Schwelle aufwärts 9","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"summe <= -SCHWELLE ?","ersetze":"summe < -SCHWELLE ?","zeile":23}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: abwärts zeigt statt versteckt","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"summe >= SCHWELLE ? 'verstecken'","ersetze":"summe >= SCHWELLE ? 'zeigen'","zeile":23}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]},
+  {"name":"einrollSchritt: letzte Höhe nicht mitgeführt","aenderungen":[{"datei":"web/src/lib/einrollen-kern.ts","suche":"return { z: { letzte: y, summe }, kopf }","ersetze":"return { z: { letzte: z.letzte, summe }, kopf }","zeile":24}],"tests":["npx tsx pipeline/check-einrollen-kern.ts"]}
+]

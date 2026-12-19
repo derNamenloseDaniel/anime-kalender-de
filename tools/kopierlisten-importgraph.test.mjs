@@ -142,7 +142,7 @@ for (const [pfad, name, endung] of RUNNER_KULISSEN) assert.deepEqual(fehlende(ru
 // Kulissen von tests-alle.mjs (12.12.2026, PR 6621: neuer Import ergebnis-muster.mjs fehlte in tests-alle-nicht-gestartet.test.mjs, Kette rot).
 const testsAlle = abschluss(['tests-alle.mjs'], WURZEL)
 assert.ok(testsAlle.includes('arbeiterpool.mjs') && testsAlle.includes('ergebnis-muster.mjs'), `tests-alle: Importgraph unvollständig (${testsAlle.join(' ')})`)
-for (const pfad of ['tools/tests-alle-nicht-gestartet.test.mjs', 'tools/tests-alle-ci-token.test.mjs']) assert.deepEqual(fehlende(testsAlle, listeIn(pfad, 'KOPIEN')), [], `KOPIEN in ${pfad}: von tests-alle.mjs erreichte Dateien fehlen`)
+for (const pfad of ['tools/tests-alle-nicht-gestartet.test.mjs', 'tools/tests-alle-ci-token.test.mjs', 'tools/tests-alle-netz.test.mjs']) assert.deepEqual(fehlende(testsAlle, listeIn(pfad, 'KOPIEN')), [], `KOPIEN in ${pfad}: von tests-alle.mjs erreichte Dateien fehlen`)
 // Alle Tests mit Kulisse in der Konvention (KOPIEN, DATEIEN, KOPIE_MUSTER), nicht nur die oben fest eingetragenen (N-578).
 const kulissen = kulissenLuecken(WURZEL, { 'tools/quellen-pr-pruefung.test.mjs': QUELLEN_PR_AUSNAHMEN })
 const kulissenNamen = kulissen.map((k) => k.test)

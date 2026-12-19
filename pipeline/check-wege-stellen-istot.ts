@@ -9,7 +9,9 @@
  *
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-wege-stellen-istot.ts`
  */
-import { readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { alleWegeStellen, findeWegeStellen, TOT_FRAGEN, zusammenfassen } from './lib/wege-stellen.ts'
 
@@ -78,7 +80,25 @@ function eigeneFaelle(liste: Liste): string[] {
   gleich('zwei Stellen einer Funktion', zusammenfassen(findeWegeStellen('x.ts', 'function k(t: { streams: unknown[] }) {\n  t.streams.push(1)\n  t.streams.unshift(2)\n}')).get('x.ts::k'), { anzahl: 2, fragen: [], zeilen: [2, 3] })
   gleich('Variable mit Wert ist keine Funktion', stellen('const a = 5\nlet z: number\nconst t: { streams: unknown[] } = { streams: [] }\nt.streams.push(a)'), ['x.ts::(Modul)@4'])
   gleich('Parameter zählt nicht als Benutzung', zusammenfassen(findeWegeStellen('x.ts', 'function m(t: { streams: unknown[] }, istTot: (u: string) => boolean) { t.streams.push(1) }')).get('x.ts::m')?.fragen, [])
+  gleich('Variable ohne Funktion als Wert benennt die Stelle nicht', stellen('const t: { streams: unknown[] } = { streams: [] }\nconst n = t.streams.push(1)'), ['x.ts::(Modul)@2'])
+  gleich('Variable mit Pfeilfunktion benennt die Stelle', stellen('const t: { streams: unknown[] } = { streams: [] }\nconst n = () => t.streams.push(1)'), ['x.ts::n@2'])
+  gleich('Wurzel: nur Bau und Bibliothek, ohne Prüfungen, Tests, Kulissen', wurzelFunde(), ['pipeline/bau/a.ts::f@1', 'pipeline/lib/b.ts::g@1'])
   return fehler
+}
+
+/** Wegwerf-Wurzel mit je einer Stelle in bau und lib und drei ausgeschlossenen Dateien; liest `alleWegeStellen` aus dieser Wurzel, nicht aus dem Arbeitsordner. */
+function wurzelFunde(): string[] {
+  const wurzel = mkdtempSync(join(tmpdir(), 'wege-stellen-'))
+  try {
+    const stelle = (n: string) => `export function ${n}(t: { streams: unknown[] }) { t.streams.push(1) }\n`
+    for (const o of ['pipeline/bau', 'pipeline/lib']) mkdirSync(join(wurzel, o), { recursive: true })
+    writeFileSync(join(wurzel, 'pipeline/bau/a.ts'), stelle('f'))
+    writeFileSync(join(wurzel, 'pipeline/lib/b.ts'), stelle('g'))
+    for (const n of ['check-c.ts', 'kulisse-d.ts', 'e.test.ts']) writeFileSync(join(wurzel, 'pipeline/lib', n), stelle('x'))
+    return alleWegeStellen(wurzel).map((s) => `${s.schluessel}@${s.zeile}`)
+  } finally {
+    rmSync(wurzel, { recursive: true, force: true })
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

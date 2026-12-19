@@ -23,15 +23,27 @@ const g = globalThis as unknown as Record<string, unknown>
 const TAG = '2026-10-28'
 const KOPF = 56
 
+/** Der Tag wird (volle Daten) durch ein neues Element bei `top` 500 ersetzt; das alte hängt nicht mehr im Dokument. */
+function ersetzeTag(alt: Record<string, unknown>, kopf: () => unknown): void {
+  const neu: Record<string, unknown> = { ...alt, getBoundingClientRect: () => ({ top: 500, bottom: 900, height: 400 }) }
+  neu.closest = () => neu
+  alt.isConnected = false
+  Object.assign(document, { querySelector: (sel: string) => (sel === 'header' ? kopf() : sel === '[data-heute="1"]' ? neu : null) })
+}
+
 /** Eine Seite: Tag liegt bei `top` 300, Kopfleiste 56 hoch; `gespeichert` ist die Lesestelle aus dem letzten Start (oder keine). */
 async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'reload', verworfen = false) {
   const uhr = attrappeUhr()
   const scrolls: ScrollToOptions[] = []
+  let kopfLesungen = 0
+  const kopf = () => ({ getBoundingClientRect: () => (kopfLesungen++, { height: KOPF }) })
   const fenster = {
     ...uhr,
     matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
     scrollTo: (o: ScrollToOptions) => void scrolls.push(o),
     scrollY: 0,
+    // Ein Frame = 16 ms auf der Attrappe-Uhr; `nachlauf()` lässt ihn vergehen.
+    requestAnimationFrame: (f: () => void) => uhr.setTimeout(f, 16),
   }
   const dom = installiereMiniDom(fenster as never, () => ({}))
   const fensterHoerer = new Map<string, () => void>()
@@ -49,7 +61,7 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
     hidden: false,
     wasDiscarded: verworfen,
     querySelector: (sel: string) => {
-      if (sel === 'header') return { getBoundingClientRect: () => ({ height: KOPF }) }
+      if (sel === 'header') return kopf()
       return tagDa && (sel.startsWith('section[data-datum') || sel === '[data-heute="1"]') ? tagEl : null
     },
     querySelectorAll: () => (tagDa ? [tagEl] : []),
@@ -78,6 +90,7 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
   })
   return {
     scrolls,
+    kopfLesungen: () => kopfLesungen,
     speicher,
     verberge: () => {
       const dok = document as unknown as { hidden: boolean; hoerer: Map<string, Array<{ f: () => void }>> }
@@ -85,6 +98,8 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
       dok.hoerer.get('visibilitychange')?.forEach((h) => h.f())
     },
     verlasse: () => fensterHoerer.get('pagehide')?.(),
+    /** Der Tag wird (volle Daten) durch ein neues Element bei `top` 500 ersetzt; das alte hängt nicht mehr im Dokument. */
+    ersetzeTag: () => ersetzeTag(tagEl, kopf),
     erscheint: async () => {
       tagDa = true
       await act(async () => beobachter?.())
@@ -99,7 +114,17 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
 
 {
   const k = await lauf(false, true)
-  pruefe('ohne Lesestelle: ein weicher Sprung zu „heute“ (Kontrolle)', k.scrolls.length === 1 && k.scrolls[0].behavior === 'smooth', k.scrolls)
+  pruefe('ohne Lesestelle: im Effekt noch kein Scroll und keine Höhenmessung (kein erzwungenes Layout vor dem Zeichnen)', k.scrolls.length === 0 && k.kopfLesungen() === 0, [k.scrolls, k.kopfLesungen()])
+  await k.nachlauf()
+  pruefe('ohne Lesestelle: nach dem Frame ein weicher Sprung zu „heute“ (Kontrolle), Ziel wie bisher 300 − 56 − 30', k.scrolls.length === 1 && k.scrolls[0].behavior === 'smooth' && k.scrolls[0].top === 300 - KOPF - 30, k.scrolls)
+  pruefe('…die Kopfhöhe wird einmal je Sprung gelesen', k.kopfLesungen() === 1, k.kopfLesungen())
+  await k.ende()
+}
+{
+  const k = await lauf(false, true)
+  k.ersetzeTag()
+  await k.nachlauf()
+  pruefe('Tag bis zum Frame ersetzt: Sprung zum neuen Element (top 500), nicht zum abgehängten', k.scrolls.length === 1 && k.scrolls[0].top === 500 - KOPF - 30, k.scrolls)
   await k.ende()
 }
 {
@@ -119,6 +144,7 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
 }
 {
   const k = await lauf(true, true, 'navigate')
+  await k.nachlauf()
   pruefe('frische Navigation trotz alter Lesestelle: weicher Sprung zu „heute“, Lesestelle weg', k.scrolls.length === 1 && k.scrolls[0].behavior === 'smooth' && !k.speicher.has(SCHLUESSEL), k.scrolls)
   await k.ende()
 }

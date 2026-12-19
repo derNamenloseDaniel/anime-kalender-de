@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-jetzt-berlin-format.ts"] },
+  { "name": "jetztBerlin:18 Formatierer je Aufruf neu (vorheriger Stand)", "tests": ["npx tsx pipeline/check-jetzt-berlin-format.ts"], "aenderungen": [{ "datei": "web/src/lib/toggo.ts", "zeile": 18, "suche": "berlinFormat ??=", "ersetze": "berlinFormat =" }] },
+  { "name": "jetztBerlin:19 Zeitzone UTC", "tests": ["npx tsx pipeline/check-jetzt-berlin-format.ts"], "aenderungen": [{ "datei": "web/src/lib/toggo.ts", "zeile": 19, "suche": "'Europe/Berlin'", "ersetze": "'UTC'" }] },
+  { "name": "jetztBerlin:25 Stundenzyklus h24 (Mitternacht als 24)", "tests": ["npx tsx pipeline/check-jetzt-berlin-format.ts"], "aenderungen": [{ "datei": "web/src/lib/toggo.ts", "zeile": 25, "suche": "'h23'", "ersetze": "'h24'" }] },
+  { "name": "jetztBerlin:28 Trenner Leerzeichen statt T", "tests": ["npx tsx pipeline/check-jetzt-berlin-format.ts"], "aenderungen": [{ "datei": "web/src/lib/toggo.ts", "zeile": 28, "suche": "-${t.day}T${t.hour}", "ersetze": "-${t.day} ${t.hour}" }] }
+]

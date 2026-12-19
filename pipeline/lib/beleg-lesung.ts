@@ -132,7 +132,19 @@ export function textHash(text: string): string {
 }
 
 const MONATE: Record<string, number> = {
-  jan: 1, feb: 2, 'mär': 3, mar: 3, apr: 4, mai: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, nov: 11, dez: 12,
+  jan: 1,
+  feb: 2,
+  'mär': 3,
+  mar: 3,
+  apr: 4,
+  mai: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  okt: 10,
+  nov: 11,
+  dez: 12,
 }
 
 /** „15. SEPT. 2026, 18:00 MESZ" → „2026-09-15" (Crunchyrolls Kopfzeile); ein Tag, den es im Kalender nicht gibt („30. FEB. 2026"), ergibt `undefined`. */

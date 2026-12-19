@@ -1,0 +1,16 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "ZWEISTELLIG:120 Tage unter 10 ohne Null", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 120, "suche": "(i < 10 ? '0' : '')", "ersetze": "(i < 10 ? '' : '')" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "ziffer:125 Nichtziffer gilt als 0", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 125, "suche": "c <= 9 ? c : -1", "ersetze": "c <= 9 ? c : 0" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "ziffer:125 Obergrenze 99 statt 9", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 125, "suche": "c <= 9 ?", "ersetze": "c <= 99 ?" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "tageImMonat:130 Monatstabelle um eins verschoben", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 130, "suche": "TAGE_IM_MONAT[m - 1]", "ersetze": "TAGE_IM_MONAT[m]" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "tageImMonat:132 Schaltjahr nur jedes vierte", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 132, "suche": "(y % 100 !== 0 || y % 400 === 0)", "ersetze": "(true)" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "tageImMonat:132 Schaltjahr nie", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 132, "suche": "y % 4 === 0 &&", "ersetze": "y % 4 === 1 &&" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:141 Länge ab 10 statt genau 10", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 141, "suche": "iso.length === 10", "ersetze": "iso.length >= 10" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:141 auch gebrochene Schritte im Schnellweg", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 141, "suche": "Number.isInteger(days)", "ersetze": "true" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:148 Jahr unter 1000 im Schnellweg", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 148, "suche": "ziffer(iso, 0) > 0", "ersetze": "ziffer(iso, 0) >= 0" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:151 Schritt abgezogen statt addiert", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 151, "suche": "d + days", "ersetze": "d - days" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:152 Tag über Monatsende zugelassen", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 152, "suche": "neuerTag <= tage)", "ersetze": "neuerTag <= 31)" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:152 Tag vor Monatsanfang zugelassen", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 152, "suche": "neuerTag >= 1", "ersetze": "neuerTag >= 0" }], "tests": ["npx tsx pipeline/check-add-days.ts"] },
+  { "name": "addDays:152 Monatsanfang des Ergebnisses abgeschnitten", "aenderungen": [{ "datei": "shared/time.ts", "zeile": 152, "suche": "iso.slice(0, 8)", "ersetze": "iso.slice(0, 7)" }], "tests": ["npx tsx pipeline/check-add-days.ts"] }
+]

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 
 import type { Title } from '@shared/types.ts'
+import { DB_SEITE, type KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { todayIso } from '@shared/time.ts'
 import type { Dataset } from '../lib/data.ts'
 import { DbKopfbereich } from './filter/DbWerkzeug.tsx'
@@ -16,7 +17,8 @@ import { useSuchhinweis } from '../lib/use-suchhinweis.ts'
 import { useShare } from '../lib/share.ts'
 import type { DbSort } from '../lib/router.ts'
 
-const PAGE_SIZE = 60
+/* Genau so viele Karten trägt die Kopfdatei (`shared/datenbank-kopf.ts`): Die erste Seite aus ihr ist so voll wie die aus der ganzen Liste. */
+const PAGE_SIZE = DB_SEITE
 
 export interface DatabaseViewProps {
   data: Dataset
@@ -28,6 +30,8 @@ export interface DatabaseViewProps {
   onOhneSynchroChange: (next: boolean) => void
   /** Die Zusatzdatei ist unterwegs — der Schalter steht, die Titel noch nicht. */
   ohneSynchroLaedt: boolean
+  /** Die Liste ist erst die erste Seite aus der Kopfdatei: Zahlen der ganzen Liste für Kopfzeile und Gruppenköpfe (kein Sprung, wenn der Rest kommt). */
+  teil?: KopfZahlen
   favorites: Set<number>
   hidden: Set<number>
   onToggleFavorite: (id: number) => void
@@ -55,6 +59,7 @@ export function DatabaseView({
   ohneSynchro,
   onOhneSynchroChange,
   ohneSynchroLaedt,
+  teil,
   favorites,
   hidden,
   onToggleFavorite,
@@ -78,7 +83,7 @@ export function DatabaseView({
     const base: TitleGroup[] = grouped ? groupByFranchise(titles) : titles.map((tt) => ({ main: tt, members: [tt] }))
     return ordneListe(base, sort, suche, data.releasesByTitle, today)
   }, [titles, grouped, sort, suche, data.releasesByTitle, today])
-  const mitSynchro = useMemo(() => zaehleMitSynchro(liste), [liste])
+  const mitSynchro = useMemo(() => teil?.mitSynchro ?? zaehleMitSynchro(liste), [liste, teil])
   const hinweis = useSuchhinweis({ data, suche, filters, ohneSynchro, gruppiert: grouped, ergebnisse: liste.length, sichtbar: titles, favorites })
   const hinweisDa = useHinweisInhalt({ hinweis, filters, ohneSynchro }) !== null
 
@@ -86,7 +91,7 @@ export function DatabaseView({
     <div className="flex flex-col gap-4">
       <DbKopfbereich
         meta={data.meta} filters={filters} onFiltersChange={onFiltersChange} favoriteCount={favorites.size}
-        ergebnisse={liste.length} mitSynchro={mitSynchro} suche={suche}
+        ergebnisse={teil?.ergebnisse ?? liste.length} mitSynchro={mitSynchro} suche={suche}
         sort={sort} onSortChange={onSortChange}
         ohneSynchro={ohneSynchro} onOhneSynchroChange={onOhneSynchroChange} laedt={ohneSynchroLaedt}
         grouped={grouped} onGroupedChange={onGroupedChange}
@@ -97,7 +102,7 @@ export function DatabaseView({
 
       <DbRaster
         liste={liste.slice(0, visible)}
-        zahlen={zahlen}
+        zahlen={teil?.zahlen ?? zahlen}
         data={data}
         ausgeschlossen={filters.excluded}
         today={today}
@@ -110,6 +115,9 @@ export function DatabaseView({
         share={share}
         copiedSlug={copiedSlug}
       />
+
+      {/* Der Rest der Liste ist unterwegs: Platz unter der ersten Seite, damit Mehr-Knopf und Fuß nicht in den Sichtbereich rutschen. */}
+      {teil && <div className="min-h-[40vh]" aria-busy="true" />}
 
       {liste.length === 0 && !ohneSynchroLaedt && <DbLeer ohneSynchro={ohneSynchro || hinweisDa} onOhneSynchro={() => onOhneSynchroChange(true)} />}
       {visible < liste.length && <MehrKnopf schritt={PAGE_SIZE * 2} rest={liste.length - visible} onClick={() => setVisible((v) => v + PAGE_SIZE * 2)} />}

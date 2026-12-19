@@ -11,6 +11,7 @@
  */
 const vm = require('node:vm')
 const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -19,7 +20,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js') + lies('prime-titel-abgleich.js')
+const quelle = amazonQuelltext() + lies('prime-titel-abgleich.js')
 const A = 'B0HKLZZ54Y'
 const B = 'B0GVN98MKW'
 const TITEL_A = "Devils' Crest"
@@ -110,7 +111,7 @@ const serieBekannt = (seitenTitel, mitListe) =>
   }).klick()
 pruefe('serieBekannt: Seite „Dr. Stone", Liste führt „Dr. Stone – Staffel 3": bekannt', serieBekannt('Dr. Stone', { X: { titel: 'Dr. Stone – Staffel 3' } }) === true)
 pruefe('serieBekannt: Seite „Devils\' Crest" steht nicht in der Liste: unbekannt', serieBekannt(TITEL_A, liste) === false)
-const imKastenAusdruck = ausschnitt(quelle, 'imKasten: ', '\n').replace(/^imKasten: /, '').replace(/,\s*$/, '')
+const imKastenAusdruck = ausschnitt(lies('amazon-bericht.js'), 'imKasten: ', '\n').replace(/^imKasten: /, '').replace(/,\s*$/, '')
 const imKasten = (knopf) => handlerKompilieren(imKastenAusdruck, { knopf }).klick
 pruefe('Diagnose: Knopf in der Meldezeile des Kastens zählt als „im Kasten"', imKasten({ closest: (w) => (w === '.ak-amazon-suchhinweis' ? {} : null), parentElement: { className: 'ak-z-melden' } }) === true)
 pruefe('Diagnose: Knopf außerhalb des Kastens zählt nicht', imKasten({ closest: () => null, parentElement: { className: 'x' } }) === false)

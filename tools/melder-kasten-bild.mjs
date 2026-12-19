@@ -29,10 +29,11 @@ import { readFileSync, existsSync } from 'node:fs'
 import { sperreNetz } from './netz-sperre.mjs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const css = readFileSync(join(wurzel, 'extension/melder.css'), 'utf8')
-const quelle = readFileSync(join(wurzel, 'extension/amazon.js'), 'utf8')
+const quelle = createRequire(import.meta.url)('../extension/test-lader.cjs').amazonQuelltext()
 const version = JSON.parse(readFileSync(join(wurzel, 'extension/manifest.json'), 'utf8')).version
 const ziel = process.argv[2] ?? join(wurzel, 'docs/melder-kasten.png')
 

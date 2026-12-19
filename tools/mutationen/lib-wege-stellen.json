@@ -1,0 +1,2760 @@
+[
+ {
+  "name": "pipeline/lib/wege-stellen.ts:11 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "new Set(['streams', 'watchLinks'])",
+    "ersetze": "new Set()",
+    "zeile": 11
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:12 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "new Set(['push', 'unshift', 'splice'])",
+    "ersetze": "new Set()",
+    "zeile": 12
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:24 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return ts.isPropertyAccessExpression(e) ? e.name.text : undefined",
+    "ersetze": "{ if (false) return ts.isPropertyAccessExpression(e) ? e.name.text : undefined }",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:24 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAccessExpression(e) ? e.name.text : undefined",
+    "ersetze": "ts.isPropertyAccessExpression(e) ? undefined : e.name.text",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:24 Parameter am Aufrufort entfernt ts.isPropertyAccessExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAccessExpression(e)",
+    "ersetze": "ts.isPropertyAccessExpression()",
+    "zeile": 24
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:28 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return ts.isArrayLiteralExpression(e) && e.elements.length === 0",
+    "ersetze": "{ if (false) return ts.isArrayLiteralExpression(e) && e.elements.length === 0 }",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:28 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isArrayLiteralExpression(e) && e.elements.length === 0",
+    "ersetze": "ts.isArrayLiteralExpression(e) || e.elements.length === 0",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:28 Parameter am Aufrufort entfernt ts.isArrayLiteralExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isArrayLiteralExpression(e)",
+    "ersetze": "ts.isArrayLiteralExpression()",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:28 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "e.elements.length === 0",
+    "ersetze": "e.elements.length !== 0",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:28 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:33 Parameter am Aufrufort entfernt istLeeresArray (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "istLeeresArray(e)",
+    "ersetze": "istLeeresArray()",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:34 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === 'filter'",
+    "ersetze": "{ if (false) return ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === 'filter' }",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:34 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === 'filter'",
+    "ersetze": "ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) || e.expression.name.text === 'filter'",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:34 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression)",
+    "ersetze": "ts.isCallExpression(e) || ts.isPropertyAccessExpression(e.expression)",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:34 Parameter am Aufrufort entfernt ts.isCallExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isCallExpression(e)",
+    "ersetze": "ts.isCallExpression()",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:34 Parameter am Aufrufort entfernt ts.isPropertyAccessExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAccessExpression(e.expression)",
+    "ersetze": "ts.isPropertyAccessExpression()",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:34 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "e.expression.name.text === 'filter'",
+    "ersetze": "e.expression.name.text !== 'filter'",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:38 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isFunctionDeclaration(n) || ts.isMethodDeclaration(n)",
+    "ersetze": "ts.isFunctionDeclaration(n) && ts.isMethodDeclaration(n)",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:38 Parameter am Aufrufort entfernt ts.isFunctionDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isFunctionDeclaration(n)",
+    "ersetze": "ts.isFunctionDeclaration()",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:38 Parameter am Aufrufort entfernt ts.isMethodDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isMethodDeclaration(n)",
+    "ersetze": "ts.isMethodDeclaration()",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:39 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(n) && n.initializer && (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer))",
+    "ersetze": "ts.isVariableDeclaration(n) && n.initializer || (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:39 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(n) && n.initializer",
+    "ersetze": "ts.isVariableDeclaration(n) || n.initializer",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:39 Parameter am Aufrufort entfernt ts.isVariableDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(n)",
+    "ersetze": "ts.isVariableDeclaration()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:39 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer)",
+    "ersetze": "ts.isArrowFunction(n.initializer) && ts.isFunctionExpression(n.initializer)",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:39 Parameter am Aufrufort entfernt ts.isArrowFunction (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isArrowFunction(n.initializer)",
+    "ersetze": "ts.isArrowFunction()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:39 Parameter am Aufrufort entfernt ts.isFunctionExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isFunctionExpression(n.initializer)",
+    "ersetze": "ts.isFunctionExpression()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:46 Parameter am Aufrufort entfernt benannteFunktion (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benannteFunktion(p)",
+    "ersetze": "benannteFunktion()",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:47 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return aussen",
+    "ersetze": "{ if (false) return aussen }",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:54 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ja || ts.isParameter(k)",
+    "ersetze": "ja && ts.isParameter(k)",
+    "zeile": 54
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:54 Parameter am Aufrufort entfernt ts.isParameter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isParameter(k)",
+    "ersetze": "ts.isParameter()",
+    "zeile": 54
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:55 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isIdentifier(k) && k.text === name",
+    "ersetze": "ts.isIdentifier(k) || k.text === name",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:55 Parameter am Aufrufort entfernt ts.isIdentifier (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isIdentifier(k)",
+    "ersetze": "ts.isIdentifier()",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:55 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "k.text === name",
+    "ersetze": "k.text !== name",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:56 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "void 0",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:56 Argumente getauscht ts.forEachChild",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(geh, k)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:56 Parameter am Aufrufort entfernt ts.forEachChild (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(geh)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:56 Parameter am Aufrufort entfernt ts.forEachChild (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(k)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:56 Argument → Nachbar ts.forEachChild (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(geh, geh)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:56 Argument → Nachbar ts.forEachChild (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(k, k)",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:58 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "geh(n)",
+    "ersetze": "void 0",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:58 Parameter am Aufrufort entfernt geh (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "geh(n)",
+    "ersetze": "geh()",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:59 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return ja",
+    "ersetze": "{ if (false) return ja }",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:69 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(k) && ts.isIdentifier(k.name) && k.initializer && !nurWegnehmen(k.initializer)",
+    "ersetze": "ts.isVariableDeclaration(k) && ts.isIdentifier(k.name) && k.initializer || !nurWegnehmen(k.initializer)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:69 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(k) && ts.isIdentifier(k.name) && k.initializer",
+    "ersetze": "ts.isVariableDeclaration(k) && ts.isIdentifier(k.name) || k.initializer",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:69 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(k) && ts.isIdentifier(k.name)",
+    "ersetze": "ts.isVariableDeclaration(k) || ts.isIdentifier(k.name)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:69 Parameter am Aufrufort entfernt ts.isVariableDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isVariableDeclaration(k)",
+    "ersetze": "ts.isVariableDeclaration()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:69 Parameter am Aufrufort entfernt ts.isIdentifier (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isIdentifier(k.name)",
+    "ersetze": "ts.isIdentifier()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:69 Parameter am Aufrufort entfernt nurWegnehmen (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "nurWegnehmen(k.initializer)",
+    "ersetze": "nurWegnehmen()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:72 Parameter am Aufrufort entfernt WEGE_FELDER.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "WEGE_FELDER.has(feldName(m) ?? '')",
+    "ersetze": "WEGE_FELDER.has()",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:72 Parameter am Aufrufort entfernt feldName (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "feldName(m)",
+    "ersetze": "feldName()",
+    "zeile": 72
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:73 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(m, such)",
+    "ersetze": "void 0",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:73 Argumente getauscht ts.forEachChild",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(m, such)",
+    "ersetze": "ts.forEachChild(such, m)",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:73 Parameter am Aufrufort entfernt ts.forEachChild (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(m, such)",
+    "ersetze": "ts.forEachChild(such)",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:73 Parameter am Aufrufort entfernt ts.forEachChild (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(m, such)",
+    "ersetze": "ts.forEachChild(m)",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:73 Argument → Nachbar ts.forEachChild (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(m, such)",
+    "ersetze": "ts.forEachChild(such, such)",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:73 Argument → Nachbar ts.forEachChild (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(m, such)",
+    "ersetze": "ts.forEachChild(m, m)",
+    "zeile": 73
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:75 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "such(k.initializer)",
+    "ersetze": "void 0",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:75 Parameter am Aufrufort entfernt such (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "such(k.initializer)",
+    "ersetze": "such()",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:76 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.add(k.name.text)",
+    "ersetze": "void 0",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:76 Parameter am Aufrufort entfernt out.add (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.add(k.name.text)",
+    "ersetze": "out.add()",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:78 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "void 0",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:78 Argumente getauscht ts.forEachChild",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(geh, k)",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:78 Parameter am Aufrufort entfernt ts.forEachChild (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(geh)",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:78 Parameter am Aufrufort entfernt ts.forEachChild (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(k)",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:78 Argument → Nachbar ts.forEachChild (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(geh, geh)",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:78 Argument → Nachbar ts.forEachChild (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(k, geh)",
+    "ersetze": "ts.forEachChild(k, k)",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:80 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "geh(fn)",
+    "ersetze": "void 0",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:80 Parameter am Aufrufort entfernt geh (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "geh(fn)",
+    "ersetze": "geh()",
+    "zeile": 80
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:81 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return out",
+    "ersetze": "{ if (false) return out }",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Argumente getauscht ts.createSourceFile",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(text, datei, ts.ScriptTarget.Latest, true)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Parameter am Aufrufort entfernt ts.createSourceFile (1. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(text, ts.ScriptTarget.Latest, true)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Parameter am Aufrufort entfernt ts.createSourceFile (2. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(datei, ts.ScriptTarget.Latest, true)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Parameter am Aufrufort entfernt ts.createSourceFile (3. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(datei, text, true)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Parameter am Aufrufort entfernt ts.createSourceFile (4. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Argument → Nachbar ts.createSourceFile (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(datei, datei, ts.ScriptTarget.Latest, true)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:86 Argument → Nachbar ts.createSourceFile (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.createSourceFile(datei, text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(datei, ts.ScriptTarget.Latest, ts.ScriptTarget.Latest, true)",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:89 Parameter am Aufrufort entfernt aeussereFunktion (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aeussereFunktion(n)",
+    "ersetze": "aeussereFunktion()",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:90 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "funde.push({\n      schluessel: `${datei}::${fn ? benannteFunktion(fn) : '(Modul)'}`,\n      zeile: sf.getLineAndCharacterOfPosition(n.getStart()).line + 1,\n      fragen: TOT_FRAGEN.filter((f) => benutzt(fn ?? sf, f)),\n    })",
+    "ersetze": "void 0",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:90 Parameter am Aufrufort entfernt funde.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "funde.push({\n      schluessel: `${datei}::${fn ? benannteFunktion(fn) : '(Modul)'}`,\n      zeile: sf.getLineAndCharacterOfPosition(n.getStart()).line + 1,\n      fragen: TOT_FRAGEN.filter((f) => benutzt(fn ?? sf, f)),\n    })",
+    "ersetze": "funde.push()",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:91 Objekt-Eigenschaft entfernt schluessel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "schluessel: `${datei}::${fn ? benannteFunktion(fn) : '(Modul)'}`",
+    "ersetze": "...{}",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:91 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "fn ? benannteFunktion(fn) : '(Modul)'",
+    "ersetze": "fn ? '(Modul)' : benannteFunktion(fn)",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:91 Parameter am Aufrufort entfernt benannteFunktion (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benannteFunktion(fn)",
+    "ersetze": "benannteFunktion()",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:92 Objekt-Eigenschaft entfernt zeile",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "zeile: sf.getLineAndCharacterOfPosition(n.getStart()).line + 1",
+    "ersetze": "...{}",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:92 Parameter am Aufrufort entfernt sf.getLineAndCharacterOfPosition (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "sf.getLineAndCharacterOfPosition(n.getStart())",
+    "ersetze": "sf.getLineAndCharacterOfPosition()",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:92 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 92
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Objekt-Eigenschaft entfernt fragen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "fragen: TOT_FRAGEN.filter((f) => benutzt(fn ?? sf, f))",
+    "ersetze": "...{}",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Parameter am Aufrufort entfernt TOT_FRAGEN.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "TOT_FRAGEN.filter((f) => benutzt(fn ?? sf, f))",
+    "ersetze": "TOT_FRAGEN.filter()",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Argumente getauscht benutzt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benutzt(fn ?? sf, f)",
+    "ersetze": "benutzt(f, fn ?? sf)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Parameter am Aufrufort entfernt benutzt (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benutzt(fn ?? sf, f)",
+    "ersetze": "benutzt(f)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Parameter am Aufrufort entfernt benutzt (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benutzt(fn ?? sf, f)",
+    "ersetze": "benutzt(fn ?? sf)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Argument → Nachbar benutzt (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benutzt(fn ?? sf, f)",
+    "ersetze": "benutzt(f, f)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:93 Argument → Nachbar benutzt (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "benutzt(fn ?? sf, f)",
+    "ersetze": "benutzt(fn ?? sf, fn ?? sf)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && WEGE_FELDER.has(feldName(n.left) ?? '') && !nurWegnehmen(n.right)",
+    "ersetze": "ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && WEGE_FELDER.has(feldName(n.left) ?? '') || !nurWegnehmen(n.right)",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && WEGE_FELDER.has(feldName(n.left) ?? '')",
+    "ersetze": "ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken || WEGE_FELDER.has(feldName(n.left) ?? '')",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken",
+    "ersetze": "ts.isBinaryExpression(n) || n.operatorToken.kind === ts.SyntaxKind.EqualsToken",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 Parameter am Aufrufort entfernt ts.isBinaryExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isBinaryExpression(n)",
+    "ersetze": "ts.isBinaryExpression()",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "n.operatorToken.kind === ts.SyntaxKind.EqualsToken",
+    "ersetze": "n.operatorToken.kind !== ts.SyntaxKind.EqualsToken",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 Parameter am Aufrufort entfernt WEGE_FELDER.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "WEGE_FELDER.has(feldName(n.left) ?? '')",
+    "ersetze": "WEGE_FELDER.has()",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 Parameter am Aufrufort entfernt feldName (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "feldName(n.left)",
+    "ersetze": "feldName()",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 Parameter am Aufrufort entfernt nurWegnehmen (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "nurWegnehmen(n.right)",
+    "ersetze": "nurWegnehmen()",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "melde(n)",
+    "ersetze": "void 0",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:98 Parameter am Aufrufort entfernt melde (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "melde(n)",
+    "ersetze": "melde()",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAssignment(n) && WEGE_FELDER.has(n.name.getText()) && !nurWegnehmen(n.initializer)",
+    "ersetze": "ts.isPropertyAssignment(n) && WEGE_FELDER.has(n.name.getText()) || !nurWegnehmen(n.initializer)",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAssignment(n) && WEGE_FELDER.has(n.name.getText())",
+    "ersetze": "ts.isPropertyAssignment(n) || WEGE_FELDER.has(n.name.getText())",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 Parameter am Aufrufort entfernt ts.isPropertyAssignment (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAssignment(n)",
+    "ersetze": "ts.isPropertyAssignment()",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 Parameter am Aufrufort entfernt WEGE_FELDER.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "WEGE_FELDER.has(n.name.getText())",
+    "ersetze": "WEGE_FELDER.has()",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 Parameter am Aufrufort entfernt nurWegnehmen (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "nurWegnehmen(n.initializer)",
+    "ersetze": "nurWegnehmen()",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "melde(n)",
+    "ersetze": "void 0",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:99 Parameter am Aufrufort entfernt melde (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "melde(n)",
+    "ersetze": "melde()",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:100 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && ANLEGEN.has(n.expression.name.text)",
+    "ersetze": "ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) || ANLEGEN.has(n.expression.name.text)",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:100 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression)",
+    "ersetze": "ts.isCallExpression(n) || ts.isPropertyAccessExpression(n.expression)",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:100 Parameter am Aufrufort entfernt ts.isCallExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isCallExpression(n)",
+    "ersetze": "ts.isCallExpression()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:100 Parameter am Aufrufort entfernt ts.isPropertyAccessExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isPropertyAccessExpression(n.expression)",
+    "ersetze": "ts.isPropertyAccessExpression()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:100 Parameter am Aufrufort entfernt ANLEGEN.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ANLEGEN.has(n.expression.name.text)",
+    "ersetze": "ANLEGEN.has()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:102 Parameter am Aufrufort entfernt feldName (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "feldName(ziel)",
+    "ersetze": "feldName()",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:103 Parameter am Aufrufort entfernt aeussereFunktion (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aeussereFunktion(n)",
+    "ersetze": "aeussereFunktion()",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.set(fn, aliasse(fn))",
+    "ersetze": "void 0",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Argumente getauscht aliasJeFunktion.set",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.set(fn, aliasse(fn))",
+    "ersetze": "aliasJeFunktion.set(aliasse(fn), fn)",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Parameter am Aufrufort entfernt aliasJeFunktion.set (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.set(fn, aliasse(fn))",
+    "ersetze": "aliasJeFunktion.set(aliasse(fn))",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Parameter am Aufrufort entfernt aliasJeFunktion.set (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.set(fn, aliasse(fn))",
+    "ersetze": "aliasJeFunktion.set(fn)",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Argument → Nachbar aliasJeFunktion.set (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.set(fn, aliasse(fn))",
+    "ersetze": "aliasJeFunktion.set(aliasse(fn), aliasse(fn))",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Argument → Nachbar aliasJeFunktion.set (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.set(fn, aliasse(fn))",
+    "ersetze": "aliasJeFunktion.set(fn, fn)",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:104 Parameter am Aufrufort entfernt aliasse (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasse(fn)",
+    "ersetze": "aliasse()",
+    "zeile": 104
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:105 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isIdentifier(ziel) && aliasJeFunktion.get(fn)!.has(ziel.text)",
+    "ersetze": "ts.isIdentifier(ziel) || aliasJeFunktion.get(fn)!.has(ziel.text)",
+    "zeile": 105
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:105 Parameter am Aufrufort entfernt ts.isIdentifier (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.isIdentifier(ziel)",
+    "ersetze": "ts.isIdentifier()",
+    "zeile": 105
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:105 Parameter am Aufrufort entfernt aliasJeFunktion.get(fn)!.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.get(fn)!.has(ziel.text)",
+    "ersetze": "aliasJeFunktion.get(fn)!.has()",
+    "zeile": 105
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:105 Parameter am Aufrufort entfernt aliasJeFunktion.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "aliasJeFunktion.get(fn)",
+    "ersetze": "aliasJeFunktion.get()",
+    "zeile": 105
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:107 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "n.expression.name.text === 'splice' && n.arguments.length <= 2",
+    "ersetze": "n.expression.name.text === 'splice' || n.arguments.length <= 2",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:107 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "n.expression.name.text === 'splice'",
+    "ersetze": "n.expression.name.text !== 'splice'",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:107 <= → <",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "n.arguments.length <= 2",
+    "ersetze": "n.arguments.length < 2",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:107 <= → >",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "n.arguments.length <= 2",
+    "ersetze": "n.arguments.length > 2",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:107 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:108 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "(WEGE_FELDER.has(feld ?? '') || alias) && !nurLoeschen",
+    "ersetze": "(WEGE_FELDER.has(feld ?? '') || alias) || !nurLoeschen",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:108 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "WEGE_FELDER.has(feld ?? '') || alias",
+    "ersetze": "WEGE_FELDER.has(feld ?? '') && alias",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:108 Parameter am Aufrufort entfernt WEGE_FELDER.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "WEGE_FELDER.has(feld ?? '')",
+    "ersetze": "WEGE_FELDER.has()",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:108 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "melde(n)",
+    "ersetze": "void 0",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:108 Parameter am Aufrufort entfernt melde (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "melde(n)",
+    "ersetze": "melde()",
+    "zeile": 108
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:110 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(n, geh)",
+    "ersetze": "void 0",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:110 Argumente getauscht ts.forEachChild",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(n, geh)",
+    "ersetze": "ts.forEachChild(geh, n)",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:110 Parameter am Aufrufort entfernt ts.forEachChild (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(n, geh)",
+    "ersetze": "ts.forEachChild(geh)",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:110 Parameter am Aufrufort entfernt ts.forEachChild (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(n, geh)",
+    "ersetze": "ts.forEachChild(n)",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:110 Argument → Nachbar ts.forEachChild (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(n, geh)",
+    "ersetze": "ts.forEachChild(geh, geh)",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:110 Argument → Nachbar ts.forEachChild (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "ts.forEachChild(n, geh)",
+    "ersetze": "ts.forEachChild(n, n)",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:112 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "geh(sf)",
+    "ersetze": "void 0",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:112 Parameter am Aufrufort entfernt geh (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "geh(sf)",
+    "ersetze": "geh()",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:113 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return funde",
+    "ersetze": "{ if (false) return funde }",
+    "zeile": 113
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter((d) => d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name))\n    .map((d) => `${ordner}/${d.name}`)",
+    "ersetze": "{ if (false) return readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter((d) => d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name))\n    .map((d) => `${ordner}/${d.name}`) }",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Parameter am Aufrufort entfernt readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter((d) => d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name))\n    .map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter((d) => d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name))\n    .map((d) => `${ordner}/${d.name}`)",
+    "ersetze": "readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter((d) => d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name))\n    .map()",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Parameter am Aufrufort entfernt readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter((d) => d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name))",
+    "ersetze": "readdirSync(join(wurzel, ordner), { withFileTypes: true })\n    .filter()",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Argumente getauscht readdirSync",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readdirSync(join(wurzel, ordner), { withFileTypes: true })",
+    "ersetze": "readdirSync({ withFileTypes: true }, join(wurzel, ordner))",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Parameter am Aufrufort entfernt readdirSync (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readdirSync(join(wurzel, ordner), { withFileTypes: true })",
+    "ersetze": "readdirSync({ withFileTypes: true })",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Parameter am Aufrufort entfernt readdirSync (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readdirSync(join(wurzel, ordner), { withFileTypes: true })",
+    "ersetze": "readdirSync(join(wurzel, ordner))",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Argumente getauscht join",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, ordner)",
+    "ersetze": "join(ordner, wurzel)",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Parameter am Aufrufort entfernt join (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, ordner)",
+    "ersetze": "join(ordner)",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Parameter am Aufrufort entfernt join (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, ordner)",
+    "ersetze": "join(wurzel)",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Argument → Nachbar join (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, ordner)",
+    "ersetze": "join(ordner, ordner)",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Argument → Nachbar join (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, ordner)",
+    "ersetze": "join(wurzel, wurzel)",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:117 Objekt-Eigenschaft entfernt withFileTypes",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "withFileTypes: true",
+    "ersetze": "...{}",
+    "zeile": 117
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:118 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "d.isFile() && d.name.endsWith('.ts') && !/(^check-|\\.test\\.|^kulisse-)/.test(d.name)",
+    "ersetze": "d.isFile() && d.name.endsWith('.ts') || !/(^check-|\\.test\\.|^kulisse-)/.test(d.name)",
+    "zeile": 118
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:118 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "d.isFile() && d.name.endsWith('.ts')",
+    "ersetze": "d.isFile() || d.name.endsWith('.ts')",
+    "zeile": 118
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:118 Parameter am Aufrufort entfernt d.name.endsWith (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "d.name.endsWith('.ts')",
+    "ersetze": "d.name.endsWith()",
+    "zeile": 118
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:118 Parameter am Aufrufort entfernt /(^check-|\\.test\\.|^kulisse-)/.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "/(^check-|\\.test\\.|^kulisse-)/.test(d.name)",
+    "ersetze": "/(^check-|\\.test\\.|^kulisse-)/.test()",
+    "zeile": 118
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return ['pipeline/bau', 'pipeline/lib'].flatMap((o) => dateienUnter(wurzel, o)).sort().flatMap((d) => findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8')))",
+    "ersetze": "{ if (false) return ['pipeline/bau', 'pipeline/lib'].flatMap((o) => dateienUnter(wurzel, o)).sort().flatMap((d) => findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8'))) }",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt ['pipeline/bau', 'pipeline/lib'].flatMap((o) => dateienUnter(wurzel, o)).sort().flatMap (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "['pipeline/bau', 'pipeline/lib'].flatMap((o) => dateienUnter(wurzel, o)).sort().flatMap((d) => findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8')))",
+    "ersetze": "['pipeline/bau', 'pipeline/lib'].flatMap((o) => dateienUnter(wurzel, o)).sort().flatMap()",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt ['pipeline/bau', 'pipeline/lib'].flatMap (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "['pipeline/bau', 'pipeline/lib'].flatMap((o) => dateienUnter(wurzel, o))",
+    "ersetze": "['pipeline/bau', 'pipeline/lib'].flatMap()",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argumente getauscht dateienUnter",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "dateienUnter(wurzel, o)",
+    "ersetze": "dateienUnter(o, wurzel)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt dateienUnter (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "dateienUnter(wurzel, o)",
+    "ersetze": "dateienUnter(o)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt dateienUnter (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "dateienUnter(wurzel, o)",
+    "ersetze": "dateienUnter(wurzel)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argument → Nachbar dateienUnter (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "dateienUnter(wurzel, o)",
+    "ersetze": "dateienUnter(o, o)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argument → Nachbar dateienUnter (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "dateienUnter(wurzel, o)",
+    "ersetze": "dateienUnter(wurzel, wurzel)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argumente getauscht findeWegeStellen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8'))",
+    "ersetze": "findeWegeStellen(readFileSync(join(wurzel, d), 'utf8'), d)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt findeWegeStellen (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8'))",
+    "ersetze": "findeWegeStellen(readFileSync(join(wurzel, d), 'utf8'))",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt findeWegeStellen (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8'))",
+    "ersetze": "findeWegeStellen(d)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argument → Nachbar findeWegeStellen (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8'))",
+    "ersetze": "findeWegeStellen(readFileSync(join(wurzel, d), 'utf8'), readFileSync(join(wurzel, d), 'utf8'))",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argument → Nachbar findeWegeStellen (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "findeWegeStellen(d, readFileSync(join(wurzel, d), 'utf8'))",
+    "ersetze": "findeWegeStellen(d, d)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argumente getauscht readFileSync",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readFileSync(join(wurzel, d), 'utf8')",
+    "ersetze": "readFileSync('utf8', join(wurzel, d))",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readFileSync(join(wurzel, d), 'utf8')",
+    "ersetze": "readFileSync('utf8')",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "readFileSync(join(wurzel, d), 'utf8')",
+    "ersetze": "readFileSync(join(wurzel, d))",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argumente getauscht join",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, d)",
+    "ersetze": "join(d, wurzel)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt join (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, d)",
+    "ersetze": "join(d)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Parameter am Aufrufort entfernt join (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, d)",
+    "ersetze": "join(wurzel)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argument → Nachbar join (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, d)",
+    "ersetze": "join(d, d)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:124 Argument → Nachbar join (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "join(wurzel, d)",
+    "ersetze": "join(wurzel, wurzel)",
+    "zeile": 124
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:137 Parameter am Aufrufort entfernt out.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.get(s.schluessel)",
+    "ersetze": "out.get()",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:137 Objekt-Eigenschaft entfernt anzahl",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "anzahl: 0",
+    "ersetze": "...{}",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:137 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:137 Objekt-Eigenschaft entfernt fragen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "fragen: s.fragen",
+    "ersetze": "...{}",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:137 Objekt-Eigenschaft entfernt zeilen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "zeilen: []",
+    "ersetze": "...{}",
+    "zeile": 137
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:139 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "e.zeilen.push(s.zeile)",
+    "ersetze": "void 0",
+    "zeile": 139
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:139 Parameter am Aufrufort entfernt e.zeilen.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "e.zeilen.push(s.zeile)",
+    "ersetze": "e.zeilen.push()",
+    "zeile": 139
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:140 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.set(s.schluessel, e)",
+    "ersetze": "void 0",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:140 Argumente getauscht out.set",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.set(s.schluessel, e)",
+    "ersetze": "out.set(e, s.schluessel)",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:140 Parameter am Aufrufort entfernt out.set (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.set(s.schluessel, e)",
+    "ersetze": "out.set(e)",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:140 Parameter am Aufrufort entfernt out.set (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.set(s.schluessel, e)",
+    "ersetze": "out.set(s.schluessel)",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:140 Argument → Nachbar out.set (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.set(s.schluessel, e)",
+    "ersetze": "out.set(e, e)",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:140 Argument → Nachbar out.set (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "out.set(s.schluessel, e)",
+    "ersetze": "out.set(s.schluessel, s.schluessel)",
+    "zeile": 140
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/wege-stellen.ts:142 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/wege-stellen.ts",
+    "suche": "return out",
+    "ersetze": "{ if (false) return out }",
+    "zeile": 142
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-wege-stellen-istot.ts"
+  ]
+ }
+]

@@ -1,0 +1,1156 @@
+[
+ {
+  "name": "Kontrolle (unmutiert)",
+  "aenderungen": []
+ },
+ {
+  "name": "shared/katalog-release.ts:16 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 16
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:33 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!!r && r.dateMeaning !== 'available-from' && !r.widerlegt && !NUR_TEIL.test(r.herkunft ?? '')",
+    "ersetze": "!!r && r.dateMeaning !== 'available-from' && !r.widerlegt || !NUR_TEIL.test(r.herkunft ?? '')",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:33 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!!r && r.dateMeaning !== 'available-from' && !r.widerlegt",
+    "ersetze": "!!r && r.dateMeaning !== 'available-from' || !r.widerlegt",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:33 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!!r && r.dateMeaning !== 'available-from'",
+    "ersetze": "!!r || r.dateMeaning !== 'available-from'",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:33 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "r.dateMeaning !== 'available-from'",
+    "ersetze": "r.dateMeaning === 'available-from'",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:33 Parameter am Aufrufort entfernt NUR_TEIL.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "NUR_TEIL.test(r.herkunft ?? '')",
+    "ersetze": "NUR_TEIL.test()",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:36 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.releaseType !== 'batch' || e.platform === 'tv' || e.sichtung || !mitErscheinungsdatum(r)",
+    "ersetze": "e.releaseType !== 'batch' || e.platform === 'tv' || e.sichtung && !mitErscheinungsdatum(r)",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:36 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.releaseType !== 'batch' || e.platform === 'tv' || e.sichtung",
+    "ersetze": "e.releaseType !== 'batch' || e.platform === 'tv' && e.sichtung",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:36 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.releaseType !== 'batch' || e.platform === 'tv'",
+    "ersetze": "e.releaseType !== 'batch' && e.platform === 'tv'",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:36 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.releaseType !== 'batch'",
+    "ersetze": "e.releaseType === 'batch'",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:36 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.platform === 'tv'",
+    "ersetze": "e.platform !== 'tv'",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:36 Parameter am Aufrufort entfernt mitErscheinungsdatum (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "mitErscheinungsdatum(r)",
+    "ersetze": "mitErscheinungsdatum()",
+    "zeile": 36
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:37 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "return !!e.episodeCount && e.episodeCount >= KATALOG_MIN_FOLGEN",
+    "ersetze": "{ if (false) return !!e.episodeCount && e.episodeCount >= KATALOG_MIN_FOLGEN }",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:37 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!!e.episodeCount && e.episodeCount >= KATALOG_MIN_FOLGEN",
+    "ersetze": "!!e.episodeCount || e.episodeCount >= KATALOG_MIN_FOLGEN",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:37 >= → >",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.episodeCount >= KATALOG_MIN_FOLGEN",
+    "ersetze": "e.episodeCount > KATALOG_MIN_FOLGEN",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:37 >= → <",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "e.episodeCount >= KATALOG_MIN_FOLGEN",
+    "ersetze": "e.episodeCount < KATALOG_MIN_FOLGEN",
+    "zeile": 37
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:43 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!mitErscheinungsdatum(r) || r.releaseType !== 'weekly' || r.schedule.episodeCountAssumed || !zahl",
+    "ersetze": "!mitErscheinungsdatum(r) || r.releaseType !== 'weekly' || r.schedule.episodeCountAssumed && !zahl",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:43 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!mitErscheinungsdatum(r) || r.releaseType !== 'weekly' || r.schedule.episodeCountAssumed",
+    "ersetze": "!mitErscheinungsdatum(r) || r.releaseType !== 'weekly' && r.schedule.episodeCountAssumed",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:43 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!mitErscheinungsdatum(r) || r.releaseType !== 'weekly'",
+    "ersetze": "!mitErscheinungsdatum(r) && r.releaseType !== 'weekly'",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:43 Parameter am Aufrufort entfernt mitErscheinungsdatum (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "mitErscheinungsdatum(r)",
+    "ersetze": "mitErscheinungsdatum()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:43 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "r.releaseType !== 'weekly'",
+    "ersetze": "r.releaseType === 'weekly'",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:44 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "tag[0]!.date !== r.schedule.firstEpisodeDate",
+    "ersetze": "tag[0]!.date === r.schedule.firstEpisodeDate",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:44 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:45 Parameter am Aufrufort entfernt tag.some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "tag.some((e) => !e.episode || e.verpasst || e.sichtung)",
+    "ersetze": "tag.some()",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:45 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!e.episode || e.verpasst || e.sichtung",
+    "ersetze": "!e.episode || e.verpasst && e.sichtung",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:45 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!e.episode || e.verpasst",
+    "ersetze": "!e.episode && e.verpasst",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:46 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "new Set(tag.map((e) => e.episode!))",
+    "ersetze": "new Set()",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:46 Parameter am Aufrufort entfernt tag.map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "tag.map((e) => e.episode!)",
+    "ersetze": "tag.map()",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:47 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:48 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "folgen.size < KATALOG_MIN_FOLGEN || folgen.size !== tag.length",
+    "ersetze": "folgen.size < KATALOG_MIN_FOLGEN && folgen.size !== tag.length",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:48 < → <=",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "folgen.size < KATALOG_MIN_FOLGEN",
+    "ersetze": "folgen.size <= KATALOG_MIN_FOLGEN",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:48 < → >=",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "folgen.size < KATALOG_MIN_FOLGEN",
+    "ersetze": "folgen.size >= KATALOG_MIN_FOLGEN",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:48 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "folgen.size !== tag.length",
+    "ersetze": "folgen.size === tag.length",
+    "zeile": 48
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:49 <= → <",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "n <= zahl",
+    "ersetze": "n < zahl",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:49 <= → >",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "n <= zahl",
+    "ersetze": "n > zahl",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:49 Parameter am Aufrufort entfernt folgen.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "folgen.has(n)",
+    "ersetze": "folgen.has()",
+    "zeile": 49
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:50 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "return folgen.size === zahl - start + 1",
+    "ersetze": "{ if (false) return folgen.size === zahl - start + 1 }",
+    "zeile": 50
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:50 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "folgen.size === zahl - start + 1",
+    "ersetze": "folgen.size !== zahl - start + 1",
+    "zeile": 50
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:50 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 50
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:54 Parameter-Vorgabe → 0 beobachtungen",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "beobachtungen: Beobachtungen = new Map()",
+    "ersetze": "beobachtungen: Beobachtungen = 0",
+    "zeile": 54
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:55 Parameter am Aufrufort entfernt Map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "new Map(releases.map((r) => [r.slug, r]))",
+    "ersetze": "new Map()",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:55 Parameter am Aufrufort entfernt releases.map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "releases.map((r) => [r.slug, r])",
+    "ersetze": "releases.map()",
+    "zeile": 55
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:59 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "jeTag.set(schluessel, [...(jeTag.get(schluessel) ?? []), e])",
+    "ersetze": "void 0",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:59 Argumente getauscht jeTag.set",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "jeTag.set(schluessel, [...(jeTag.get(schluessel) ?? []), e])",
+    "ersetze": "jeTag.set([...(jeTag.get(schluessel) ?? []), e], schluessel)",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:59 Parameter am Aufrufort entfernt jeTag.set (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "jeTag.set(schluessel, [...(jeTag.get(schluessel) ?? []), e])",
+    "ersetze": "jeTag.set([...(jeTag.get(schluessel) ?? []), e])",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:59 Parameter am Aufrufort entfernt jeTag.set (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "jeTag.set(schluessel, [...(jeTag.get(schluessel) ?? []), e])",
+    "ersetze": "jeTag.set(schluessel)",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:59 Parameter am Aufrufort entfernt jeTag.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "jeTag.get(schluessel)",
+    "ersetze": "jeTag.get()",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:61 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:63 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 63
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:64 Parameter am Aufrufort entfernt releaseBySlug.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "releaseBySlug.get(slug)",
+    "ersetze": "releaseBySlug.get()",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:65 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "belege.get(slug) === 'teil'",
+    "ersetze": "belege.get(slug) !== 'teil'",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:65 Parameter am Aufrufort entfernt belege.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "belege.get(slug)",
+    "ersetze": "belege.get()",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 && → ||",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "!tag.every((e) => istBatchAmStueck(e, r)) && !istStaffelAmStueck(tag, r)",
+    "ersetze": "!tag.every((e) => istBatchAmStueck(e, r)) || !istStaffelAmStueck(tag, r)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Parameter am Aufrufort entfernt tag.every (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "tag.every((e) => istBatchAmStueck(e, r))",
+    "ersetze": "tag.every()",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Argumente getauscht istBatchAmStueck",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istBatchAmStueck(e, r)",
+    "ersetze": "istBatchAmStueck(r, e)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Parameter am Aufrufort entfernt istBatchAmStueck (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istBatchAmStueck(e, r)",
+    "ersetze": "istBatchAmStueck(r)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Parameter am Aufrufort entfernt istBatchAmStueck (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istBatchAmStueck(e, r)",
+    "ersetze": "istBatchAmStueck(e)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Argument → Nachbar istBatchAmStueck (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istBatchAmStueck(e, r)",
+    "ersetze": "istBatchAmStueck(r, r)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Argument → Nachbar istBatchAmStueck (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istBatchAmStueck(e, r)",
+    "ersetze": "istBatchAmStueck(e, e)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Argumente getauscht istStaffelAmStueck",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istStaffelAmStueck(tag, r)",
+    "ersetze": "istStaffelAmStueck(r, tag)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Parameter am Aufrufort entfernt istStaffelAmStueck (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istStaffelAmStueck(tag, r)",
+    "ersetze": "istStaffelAmStueck(r)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Parameter am Aufrufort entfernt istStaffelAmStueck (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istStaffelAmStueck(tag, r)",
+    "ersetze": "istStaffelAmStueck(tag)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Argument → Nachbar istStaffelAmStueck (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istStaffelAmStueck(tag, r)",
+    "ersetze": "istStaffelAmStueck(r, r)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:66 Argument → Nachbar istStaffelAmStueck (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "istStaffelAmStueck(tag, r)",
+    "ersetze": "istStaffelAmStueck(tag, tag)",
+    "zeile": 66
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 || → &&",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "belege.get(slug) === 'belegt' || urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug)) === 'belegt'",
+    "ersetze": "belege.get(slug) === 'belegt' && urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug)) === 'belegt'",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "belege.get(slug) === 'belegt'",
+    "ersetze": "belege.get(slug) !== 'belegt'",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Parameter am Aufrufort entfernt belege.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "belege.get(slug)",
+    "ersetze": "belege.get()",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 === → !==",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug)) === 'belegt'",
+    "ersetze": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug)) !== 'belegt'",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Argumente getauscht urteilKatalog",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.episodeCount, tag[0]!.date, beobachtungen.get(slug))",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Parameter am Aufrufort entfernt urteilKatalog (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Parameter am Aufrufort entfernt urteilKatalog (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.date, beobachtungen.get(slug))",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Parameter am Aufrufort entfernt urteilKatalog (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount)",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Argument → Nachbar urteilKatalog (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.episodeCount, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Argument → Nachbar urteilKatalog (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.date, tag[0]!.date, beobachtungen.get(slug))",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Argument → Nachbar urteilKatalog (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.date, beobachtungen.get(slug), beobachtungen.get(slug))",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Argument → Nachbar urteilKatalog (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug))",
+    "ersetze": "urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, tag[0]!.episodeCount)",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 67,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 67,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:67 Parameter am Aufrufort entfernt beobachtungen.get (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "beobachtungen.get(slug)",
+    "ersetze": "beobachtungen.get()",
+    "zeile": 67
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:68 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "belegt ? 'belegt' : 'abgeleitet'",
+    "ersetze": "belegt ? 'abgeleitet' : 'belegt'",
+    "zeile": 68
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:69 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "anzahl += tag.length",
+    "ersetze": "{ if (false) anzahl += tag.length }",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ },
+ {
+  "name": "shared/katalog-release.ts:71 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "shared/katalog-release.ts",
+    "suche": "return anzahl",
+    "ersetze": "{ if (false) return anzahl }",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-katalog-release.ts"
+  ]
+ }
+]

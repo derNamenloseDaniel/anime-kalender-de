@@ -302,9 +302,30 @@ function messeNachAenderung(ausloeser: ('mutation' | 'resize' | 'scroll')[], flu
 gleich('Karten fallen weg (MutationObserver): eine Messung', messeNachAenderung(['mutation']).gemessen, 1)
 gleich('Breite ändert sich (ResizeObserver): eine Messung', messeNachAenderung(['resize']).gemessen, 1)
 gleich('Scrollen: eine Messung', messeNachAenderung(['scroll']).gemessen, 1)
-gleich('Drei Auslöser vor dem Rahmen: eine Messung', messeNachAenderung(['scroll', 'resize', 'mutation']).gemessen, 1)
-gleich('Zweiter Auslöser bricht den offenen Rahmen ab', messeNachAenderung(['scroll', 'resize'], false).abgebrochen.slice(0, 2), [0, 1])
+gleich('Drei Auslöser vor dem Rahmen: erste Größenmessung sofort, Scroll und Mutation teilen sich einen Rahmen', messeNachAenderung(['scroll', 'resize', 'mutation']).gemessen, 2)
+gleich('Zweiter Auslöser bricht den offenen Rahmen ab', messeNachAenderung(['scroll', 'resize', 'resize'], false).abgebrochen.slice(0, 2), [0, 1])
 gleich('Aufräumen mit offenem Rahmen: Rahmen 1 abgebrochen, danach keine Messung', messeNachAenderung(['scroll'], false), { gemessen: 0, abgebrochen: [0, 1] })
+
+/* Erste Messung (N-646): kein erzwungener Layout-Lauf im Commit. Sie kommt mit dem ersten Rückruf des ResizeObservers (nach dem Layout, vor dem Zeichnen); ohne ResizeObserver sofort. */
+function ersteMessung(mitResize: boolean): { vorRueckruf: number; nachErstem: number; rahmenNachErstem: number; nachZweitem: number; rahmenNachZweitem: number } {
+  const el = { addEventListener: () => undefined, removeEventListener: () => undefined } as unknown as HTMLElement
+  const res = spurBeobachter()
+  const offen: (() => void)[] = []
+  let gemessen = 0
+  const rahmen = { an: (f: () => void) => offen.push(f), ab: () => undefined }
+  verfolgeSpur(el, () => gemessen++, mitResize ? { resize: res.Klasse } : {}, rahmen)
+  const vorRueckruf = gemessen
+  res.alle[0]?.rueckruf()
+  const nachErstem = gemessen
+  const rahmenNachErstem = offen.length
+  res.alle[0]?.rueckruf()
+  return { vorRueckruf, nachErstem, rahmenNachErstem, nachZweitem: gemessen, rahmenNachZweitem: offen.length }
+}
+const mitRo = ersteMessung(true)
+gleich('Mit ResizeObserver: vor seinem ersten Rückruf keine Messung', mitRo.vorRueckruf, 0)
+gleich('Erster Rückruf misst sofort, ohne Rahmen', [mitRo.nachErstem, mitRo.rahmenNachErstem], [1, 0])
+gleich('Zweiter Rückruf misst erst im Rahmen', [mitRo.nachZweitem, mitRo.rahmenNachZweitem], [1, 1])
+gleich('Ohne ResizeObserver misst es beim Anhängen sofort (Rückfall)', ersteMessung(false).vorRueckruf, 1)
 
 if (verletzt > 0) {
   console.error(`\n${verletzt} Prüfung(en) verletzt`)

@@ -1,0 +1,1624 @@
+[
+ {
+  "name": "pipeline/lib/staffelsumme.ts:30 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:32 Zahl 0.8 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "0.8",
+    "ersetze": "0",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:34 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 34
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:40 Parameter am Aufrufort entfernt jw.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "jw.filter((s) => s.nr < erste)",
+    "ersetze": "jw.filter()",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:40 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "s.nr < erste",
+    "ersetze": "s.nr <= erste",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:40 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "s.nr < erste",
+    "ersetze": "s.nr >= erste",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:41 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:41 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "nr < erste",
+    "ersetze": "nr <= erste",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:41 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "nr < erste",
+    "ersetze": "nr >= erste",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:42 Parameter am Aufrufort entfernt fruehere.find (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "fruehere.find((x) => x.nr === nr)",
+    "ersetze": "fruehere.find()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:42 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "x.nr === nr",
+    "ersetze": "x.nr !== nr",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "!s || typeof s.folgen !== 'number' || s.folgen < 1",
+    "ersetze": "!s || typeof s.folgen !== 'number' && s.folgen < 1",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "!s || typeof s.folgen !== 'number'",
+    "ersetze": "!s && typeof s.folgen !== 'number'",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "typeof s.folgen !== 'number'",
+    "ersetze": "typeof s.folgen === 'number'",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "s.folgen < 1",
+    "ersetze": "s.folgen <= 1",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "s.folgen < 1",
+    "ersetze": "s.folgen >= 1",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 Objekt-Eigenschaft entfernt ok",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "ok: false",
+    "ersetze": "...{}",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:43 Objekt-Eigenschaft entfernt grund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "grund: `JustWatch nennt für Staffel ${nr} keine Folgenzahl`",
+    "ersetze": "...{}",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:45 Argumente getauscht fruehere.reduce",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "fruehere.reduce((n, s) => n + (s.folgen ?? 0), 0)",
+    "ersetze": "fruehere.reduce(0, (n, s) => n + (s.folgen ?? 0))",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:45 Parameter am Aufrufort entfernt fruehere.reduce (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "fruehere.reduce((n, s) => n + (s.folgen ?? 0), 0)",
+    "ersetze": "fruehere.reduce(0)",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:45 Parameter am Aufrufort entfernt fruehere.reduce (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "fruehere.reduce((n, s) => n + (s.folgen ?? 0), 0)",
+    "ersetze": "fruehere.reduce((n, s) => n + (s.folgen ?? 0))",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:45 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 45,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:45 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 45,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:46 > → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatz + blockFolgen > laenge + SPIELRAUM",
+    "ersetze": "versatz + blockFolgen >= laenge + SPIELRAUM",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:46 > → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatz + blockFolgen > laenge + SPIELRAUM",
+    "ersetze": "versatz + blockFolgen <= laenge + SPIELRAUM",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:46 Objekt-Eigenschaft entfernt ok",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "ok: false",
+    "ersetze": "...{}",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:46 Objekt-Eigenschaft entfernt grund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "grund: `Versatz ${versatz} plus ${blockFolgen} Folgen passt nicht in unsere ${laenge}`",
+    "ersetze": "...{}",
+    "zeile": 46
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:47 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "return { ok: true, versatz }",
+    "ersetze": "{ if (false) return { ok: true, versatz } }",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:47 Objekt-Eigenschaft entfernt ok",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "ok: true",
+    "ersetze": "...{}",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:47 Objekt-Eigenschaft entfernt versatz",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatz",
+    "ersetze": "...{}",
+    "zeile": 47
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:57 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:58 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:60 Argumente getauscht folgenZuTitel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "folgenZuTitel(m.titel, liste)",
+    "ersetze": "folgenZuTitel(liste, m.titel)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:60 Parameter am Aufrufort entfernt folgenZuTitel (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "folgenZuTitel(m.titel, liste)",
+    "ersetze": "folgenZuTitel(liste)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:60 Parameter am Aufrufort entfernt folgenZuTitel (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "folgenZuTitel(m.titel, liste)",
+    "ersetze": "folgenZuTitel(m.titel)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:60 Argument → Nachbar folgenZuTitel (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "folgenZuTitel(m.titel, liste)",
+    "ersetze": "folgenZuTitel(liste, liste)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:60 Argument → Nachbar folgenZuTitel (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "folgenZuTitel(m.titel, liste)",
+    "ersetze": "folgenZuTitel(m.titel, m.titel)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:61 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "nr.length !== 1",
+    "ersetze": "nr.length === 1",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:61 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:62 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "nr[0] === m.pos + versatz",
+    "ersetze": "nr[0] !== m.pos + versatz",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:62 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:65 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "return { treffer, abweichend }",
+    "ersetze": "{ if (false) return { treffer, abweichend } }",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:65 Objekt-Eigenschaft entfernt treffer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "treffer",
+    "ersetze": "...{}",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:65 Objekt-Eigenschaft entfernt abweichend",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "abweichend",
+    "ersetze": "...{}",
+    "zeile": 65
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argumente getauscht versatzAusJustWatch",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.jw, eingabe.erste, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Parameter am Aufrufort entfernt versatzAusJustWatch (1. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Parameter am Aufrufort entfernt versatzAusJustWatch (2. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Parameter am Aufrufort entfernt versatzAusJustWatch (3. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Parameter am Aufrufort entfernt versatzAusJustWatch (4. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argument → Nachbar versatzAusJustWatch (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.jw, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argument → Nachbar versatzAusJustWatch (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.erste, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argument → Nachbar versatzAusJustWatch (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.blockFolgen, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argument → Nachbar versatzAusJustWatch (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.jw, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argument → Nachbar versatzAusJustWatch (3. durch 4.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.laenge ?? eingabe.liste.length, eingabe.laenge ?? eingabe.liste.length)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:74 Argument → Nachbar versatzAusJustWatch (4. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.laenge ?? eingabe.liste.length)",
+    "ersetze": "versatzAusJustWatch(eingabe.erste, eingabe.jw, eingabe.blockFolgen, eingabe.blockFolgen)",
+    "zeile": 74
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Argumente getauscht zaehleTitel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(eingabe.meldungen, summe.versatz, eingabe.liste)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Parameter am Aufrufort entfernt zaehleTitel (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(eingabe.meldungen, eingabe.liste)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Parameter am Aufrufort entfernt zaehleTitel (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(summe.versatz, eingabe.liste)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Parameter am Aufrufort entfernt zaehleTitel (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(summe.versatz, eingabe.meldungen)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Argument → Nachbar zaehleTitel (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(eingabe.meldungen, eingabe.meldungen, eingabe.liste)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Argument → Nachbar zaehleTitel (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(summe.versatz, summe.versatz, eingabe.liste)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Argument → Nachbar zaehleTitel (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(summe.versatz, eingabe.liste, eingabe.liste)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:76 Argument → Nachbar zaehleTitel (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.liste)",
+    "ersetze": "zaehleTitel(summe.versatz, eingabe.meldungen, eingabe.meldungen)",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:77 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "treffer < MIN_TREFFER",
+    "ersetze": "treffer <= MIN_TREFFER",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:77 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "treffer < MIN_TREFFER",
+    "ersetze": "treffer >= MIN_TREFFER",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:77 Objekt-Eigenschaft entfernt ok",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "ok: false",
+    "ersetze": "...{}",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:77 Objekt-Eigenschaft entfernt grund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "grund: `nur ${treffer} Folgentitel bestätigen den Versatz ${summe.versatz}`",
+    "ersetze": "...{}",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:78 < → <=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "treffer / (treffer + abweichend) < MIN_ANTEIL",
+    "ersetze": "treffer / (treffer + abweichend) <= MIN_ANTEIL",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:78 < → >=",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "treffer / (treffer + abweichend) < MIN_ANTEIL",
+    "ersetze": "treffer / (treffer + abweichend) >= MIN_ANTEIL",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:78 Objekt-Eigenschaft entfernt ok",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "ok: false",
+    "ersetze": "...{}",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:78 Objekt-Eigenschaft entfernt grund",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "grund: `nur ${treffer} von ${treffer + abweichend} Folgentiteln liegen am Versatz ${summe.versatz}`",
+    "ersetze": "...{}",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:79 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 79
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:81 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "return { ok: true, versatz: summe.versatz, vermerk }",
+    "ersetze": "{ if (false) return { ok: true, versatz: summe.versatz, vermerk } }",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:81 Objekt-Eigenschaft entfernt ok",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "ok: true",
+    "ersetze": "...{}",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:81 Objekt-Eigenschaft entfernt versatz",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "versatz: summe.versatz",
+    "ersetze": "...{}",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:81 Objekt-Eigenschaft entfernt vermerk",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "vermerk",
+    "ersetze": "...{}",
+    "zeile": 81
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:86 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "return belege\n    .filter((b) => b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note))\n    .map((b) => `${b.title ?? b.anilistId} (${b.anilistId}): Umrechnung über die Staffelsumme ohne \"${BESTAETIGT_VERMERK}\"`)",
+    "ersetze": "{ if (false) return belege\n    .filter((b) => b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note))\n    .map((b) => `${b.title ?? b.anilistId} (${b.anilistId}): Umrechnung über die Staffelsumme ohne \"${BESTAETIGT_VERMERK}\"`) }",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:86 Parameter am Aufrufort entfernt belege\n    .filter((b) => b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note))\n    .map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "belege\n    .filter((b) => b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note))\n    .map((b) => `${b.title ?? b.anilistId} (${b.anilistId}): Umrechnung über die Staffelsumme ohne \"${BESTAETIGT_VERMERK}\"`)",
+    "ersetze": "belege\n    .filter((b) => b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note))\n    .map()",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:86 Parameter am Aufrufort entfernt belege\n    .filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "belege\n    .filter((b) => b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note))",
+    "ersetze": "belege\n    .filter()",
+    "zeile": 86
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:87 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "b.note?.includes(SUMME_VERMERK) && !BESTAETIGUNG.test(b.note)",
+    "ersetze": "b.note?.includes(SUMME_VERMERK) || !BESTAETIGUNG.test(b.note)",
+    "zeile": 87
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:87 Parameter am Aufrufort entfernt b.note?.includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "b.note?.includes(SUMME_VERMERK)",
+    "ersetze": "b.note?.includes()",
+    "zeile": 87
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:87 Parameter am Aufrufort entfernt BESTAETIGUNG.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "BESTAETIGUNG.test(b.note)",
+    "ersetze": "BESTAETIGUNG.test()",
+    "zeile": 87
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:99 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "b.platform !== 'netflix' || !b.note?.includes(UMRECHNUNGS_VERMERK)",
+    "ersetze": "b.platform !== 'netflix' && !b.note?.includes(UMRECHNUNGS_VERMERK)",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:99 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "b.platform !== 'netflix'",
+    "ersetze": "b.platform === 'netflix'",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:99 Parameter am Aufrufort entfernt b.note?.includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "b.note?.includes(UMRECHNUNGS_VERMERK)",
+    "ersetze": "b.note?.includes()",
+    "zeile": 99
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:100 Parameter am Aufrufort entfernt netflixKennung (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "netflixKennung(b.url)",
+    "ersetze": "netflixKennung()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:100 Parameter am Aufrufort entfernt adressenVon (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "adressenVon(b.anilistId)",
+    "ersetze": "adressenVon()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:100 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "bearbeitet.add(k)",
+    "ersetze": "void 0",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:100 Parameter am Aufrufort entfernt bearbeitet.add (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "bearbeitet.add(k)",
+    "ersetze": "bearbeitet.add()",
+    "zeile": 100
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:102 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "return Object.entries(listen)\n    .filter(([kennung, l]) => l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung))\n    .map(([kennung]) => kennung)\n    .sort()",
+    "ersetze": "{ if (false) return Object.entries(listen)\n    .filter(([kennung, l]) => l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung))\n    .map(([kennung]) => kennung)\n    .sort() }",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:102 Parameter am Aufrufort entfernt Object.entries(listen)\n    .filter(([kennung, l]) => l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung))\n    .map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "Object.entries(listen)\n    .filter(([kennung, l]) => l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung))\n    .map(([kennung]) => kennung)",
+    "ersetze": "Object.entries(listen)\n    .filter(([kennung, l]) => l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung))\n    .map()",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:102 Parameter am Aufrufort entfernt Object.entries(listen)\n    .filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "Object.entries(listen)\n    .filter(([kennung, l]) => l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung))",
+    "ersetze": "Object.entries(listen)\n    .filter()",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:102 Parameter am Aufrufort entfernt Object.entries (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "Object.entries(listen)",
+    "ersetze": "Object.entries()",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:103 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) && !bearbeitet.has(kennung)",
+    "ersetze": "l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1) || !bearbeitet.has(kennung)",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:103 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "l?.staffeln?.length && !l.staffeln.some((s) => s.seq === 1)",
+    "ersetze": "l?.staffeln?.length || !l.staffeln.some((s) => s.seq === 1)",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:103 Parameter am Aufrufort entfernt l.staffeln.some (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "l.staffeln.some((s) => s.seq === 1)",
+    "ersetze": "l.staffeln.some()",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:103 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "s.seq === 1",
+    "ersetze": "s.seq !== 1",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:103 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:103 Parameter am Aufrufort entfernt bearbeitet.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "bearbeitet.has(kennung)",
+    "ersetze": "bearbeitet.has()",
+    "zeile": 103
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:110 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "return [\n    ...offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`),\n    ...erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`),\n  ]",
+    "ersetze": "{ if (false) return [\n    ...offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`),\n    ...erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`),\n  ] }",
+    "zeile": 110
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:111 Parameter am Aufrufort entfernt offen.filter((k) => !erlaubt.includes(k)).map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`)",
+    "ersetze": "offen.filter((k) => !erlaubt.includes(k)).map()",
+    "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:111 Parameter am Aufrufort entfernt offen.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "offen.filter((k) => !erlaubt.includes(k))",
+    "ersetze": "offen.filter()",
+    "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:111 Parameter am Aufrufort entfernt erlaubt.includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "erlaubt.includes(k)",
+    "ersetze": "erlaubt.includes()",
+    "zeile": 111
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:112 Parameter am Aufrufort entfernt erlaubt.filter((k) => listen[k] && !offen.includes(k)).map (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`)",
+    "ersetze": "erlaubt.filter((k) => listen[k] && !offen.includes(k)).map()",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:112 Parameter am Aufrufort entfernt erlaubt.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "erlaubt.filter((k) => listen[k] && !offen.includes(k))",
+    "ersetze": "erlaubt.filter()",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:112 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "listen[k] && !offen.includes(k)",
+    "ersetze": "listen[k] || !offen.includes(k)",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:112 Parameter am Aufrufort entfernt offen.includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/staffelsumme.ts",
+    "suche": "offen.includes(k)",
+    "ersetze": "offen.includes()",
+    "zeile": 112
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+  ]
+ }
+]

@@ -84,6 +84,11 @@ export function uebersetzeDatei(name: string, daten: unknown, ak: AkVon): unknow
       const mitTitelId = (r: Record<string, unknown>) => ({ ...r, titleId: num(r.titleId, ak) })
       return { ...w, titles: liste(w.titles, (t) => titel(t, ak)), releases: liste(w.releases, mitTitelId), events: liste(w.events, mitTitelId) }
     }
+    /* Die Kopfdatei der Datenbank: Titel und ihre Releases wie in den vollen Dateien, `gesamt` (Zahlen) und `stand` bleiben. */
+    case 'datenbank-kopf.json': {
+      const k = daten as { titles: unknown; releases: unknown }
+      return { ...k, titles: liste(k.titles, (t) => titel(t, ak)), releases: liste(k.releases, (r) => ({ ...r, titleId: num(r.titleId, ak) })) }
+    }
     /* Ausschnitt von events.json und news.json für den Worker: Termine mit `titleId`, „Jetzt auch bei“ mit `id` (Titel- oder Teilkennung wie in news.json). */
     case 'worker-termine.json': {
       const w = daten as { termine: unknown; weitere: unknown }

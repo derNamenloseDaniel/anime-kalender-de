@@ -77,6 +77,7 @@
 {"datei":"pipeline/check-vorstand-katalog-leser.ts","liest":"data/anisearch-offen.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
 {"datei":"pipeline/check-vorstand-katalog-leser.ts","liest":"data/luecken-titel.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
 {"datei":"pipeline/check-vorstand-verdrahtung.ts","liest":"data/sprecher-quellen.json","grund":"Kulisse (AK_ROOT, Wegwerf-Ordner): liest die Ausgabe, die der geprüfte Leser eben dort geschrieben hat, nie den Bestand"}
+{"datei":"pipeline/check-datenbank-kopf-bestand.ts","liest":"data/kennungen.json","grund":"Bestandsprüfung (Z.35): ladeAkVon liest die Kennungsdatei als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-haendler-weg.ts","liest":"data/anisearch-dubs.json","grund":"setzt Testmarken über setzeMarkenFuerPruefung in einer Kulisse (AK_ROOT), liest die Datei nicht"}
 {"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/anisearch.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
 {"datei":"pipeline/check-tmdb-folgen-liste.ts","liest":"data/anisearch-folgen.json","grund":"Attrappe lies() im Test liefert die Fixture, der Test liest die Datei nie vom Bestand"}
@@ -217,3 +218,6 @@
 {"datei":"pipeline/check-termin-ohne-weg-bestand.ts","liest":"data/anisearch-dub-ids.json","grund":"ganze Marken-Liste als Eingabe der Ausnahme für Aniverse-Kanal-Termine (Marke über die aniSearch-Kennung, wie der Detektiv), kein fester Schlüssel"}
 {"datei":"pipeline/check-disc-ohne-produktseite-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.31): nur der Block der Regel DD-16 (Schlüssel = Slug), um bekannte Funde der Wochenwache von neuen zu trennen; Ratsche"}
 {"datei":"pipeline/check-doppelte-werke-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.30): nur der Block der Regel DD-07 (Schlüssel = Fundschlüssel), um bekannte Funde der Wochenwache von neuen zu trennen"}
+{"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/anisearch-dubs.json","grund":"Bestandsprüfung (Z.26): aniSearch-Dub-Marken je AniList-Kennung als Ganzes, jeder Titel schlägt seine eigene Kennung nach (Beleg `d`/`c`), kein fester Schlüssel"}
+{"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/anisearch-dub-ids.json","grund":"Bestandsprüfung (Z.27): aniSearch-Dub-Marken je aniSearch-Kennung als Ganzes, für reine aniSearch-Titel, kein fester Schlüssel"}
+{"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.38): nur der Block der Regel DD-24 (Schlüssel = Titel-Kennung), um bekannte Funde der Wochenwache von neuen zu trennen; Ratsche"}

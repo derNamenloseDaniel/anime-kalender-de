@@ -15,7 +15,7 @@ import { melde } from './lib/quarantaene.ts'
 import { bestandWarnzeile } from './lib/bestand-warnzeile.ts'
 import { ERSTAUSGABE_VON_HAND } from './lib/erstausgabe-von-hand.ts'
 import { abrufGrenzeNeu, abrufRatsche, bewerteAnkuendigung } from './lib/erstausgabe-ankuendigung.ts'
-import { wirksamOderNull } from '../tools/ratsche-main.mjs'
+import { NETZ_EXIT, ratscheExit, wirksamOderNull } from '../tools/ratsche-main.mjs'
 
 const args = process.argv.slice(2)
 const grenzeAt = args.indexOf('--grenze')
@@ -32,8 +32,10 @@ if (!Number.isInteger(eigen.erlaubt)) {
 // Bei Basis zug gilt das Minimum mit der Datei auf origin/main; main nicht lesbar → rot (fail closed).
 const wirksam = wirksamOderNull({ erlaubt: eigen.erlaubt as number }, grenzDatei, { cwd: ROOT })
 if (!wirksam) {
-  console.log('VERSTÖSSE: 1')
-  process.exit(1)
+  // Netzfehler (origin/main nicht holbar): nicht prüfbar, Exit 3 ohne Zeile „VERSTÖSSE“ (nie „VERSTÖSSE: 0“, tools/tmdb-bilddatum-bestand.mjs).
+  if (ratscheExit() === NETZ_EXIT) console.error('Erstausgabe von Hand: nicht prüfbar (Netz), kein Urteil.')
+  else console.log('VERSTÖSSE: 1')
+  process.exit(ratscheExit())
 }
 const ratsche = abrufRatsche(b.nichtPruefbar.length, wirksam.erlaubt)
 
@@ -54,7 +56,7 @@ const verstoesse = b.rot.length + b.abweichung.length + ratsche.ueber
 for (const a of b.abweichung) console.error(`FEHLER: ${ERSTAUSGABE_VON_HAND}: ${a}`)
 if (b.rot.length) {
   for (const z of b.rot) melde(Number.parseInt(z, 10), 'erstausgabe-ankuendigung', z.slice(z.indexOf(':') + 2))
-  console.error(`FEHLER: ${b.rot.length} Einträge in ${ERSTAUSGABE_VON_HAND} mit „von“ nach dem Abruftag der Quelle — Beleg nach dem Tag suchen oder Datum streichen:\n${b.rot.join('\n')}`)
+  console.error(`FEHLER: ${b.rot.length} Einträge in ${ERSTAUSGABE_VON_HAND} mit „von“ nach dem Abruftag der Quelle oder mit Zeitraum ohne Abruftag — Beleg nach dem Tag suchen, Abruftag ergänzen oder Datum streichen:\n${b.rot.join('\n')}`)
 }
 if (ratsche.fehler) console.error(`FEHLER: ${ratsche.fehler} (${ERSTAUSGABE_VON_HAND}, Grenze tools/erstausgabe-abruf-grenze.json wird nicht angehoben).`)
 console.log(`VERSTÖSSE: ${verstoesse}`)

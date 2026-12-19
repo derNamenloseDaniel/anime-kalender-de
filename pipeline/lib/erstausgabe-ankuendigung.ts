@@ -86,6 +86,7 @@ function vonAlsTag(von: unknown): string | undefined {
 interface DokEintrag {
   anilistId?: unknown
   von?: unknown
+  zeitraum?: unknown
 }
 
 /** Geparste Einträge; bei nicht lesbarer Datei oder falscher Form eine Abweichung statt Absturz. */
@@ -116,7 +117,10 @@ export function bewerteAnkuendigung(text: string): AnkuendigungsBefund {
   for (const [i, e] of roh.entries()) {
     const von = vonAlsTag(dok[i]!.von)
     const tag = abrufTag(e.kommentar)
-    if (!von || !tag) b.nichtPruefbar.push(e.id)
+    /* Ein Zeitraum ohne Tag (Februar 2024) hat nichts gegen den Abruftag zu prüfen, braucht den Abruftag aber als Beleg. */
+    if (!von && typeof dok[i]!.zeitraum === 'string' && dok[i]!.zeitraum) {
+      if (!tag) b.rot.push(`${e.id}: zeitraum ohne Abruftag im Kommentar — „Abruf TT.MM.JJJJ“ über den Eintrag schreiben`)
+    } else if (!von || !tag) b.nichtPruefbar.push(e.id)
     else {
       b.geprueft++
       if (von > tag) b.rot.push(`${e.id}: von ${von} liegt nach dem Abruf ${tag} — eine Quelle von vor dem Tag belegt kein Erscheinen`)

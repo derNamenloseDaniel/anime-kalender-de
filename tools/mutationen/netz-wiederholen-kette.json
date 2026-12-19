@@ -1,0 +1,53 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/netz-wiederholen-cli.test.mjs", "node tools/pr-bestand-vergleich.test.mjs"] },
+  {
+    "name": "mitNetzWiederholung:18 nie wiederholen",
+    "aenderungen": [{ "datei": "tools/netz-wiederholen.mjs", "suche": "if (erst.status !== NETZ_EXIT) return", "ersetze": "if (true) return", "zeile": 18 }],
+    "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
+  },
+  {
+    "name": "mitNetzWiederholung:18 jedes Rot wird wiederholt",
+    "aenderungen": [{ "datei": "tools/netz-wiederholen.mjs", "suche": "if (erst.status !== NETZ_EXIT) return", "ersetze": "if (erst.status === 0) return", "zeile": 18 }],
+    "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
+  },
+  {
+    "name": "mitNetzWiederholung:21 bleibender Netzfehler nie als Netz markiert",
+    "aenderungen": [{ "datei": "tools/netz-wiederholen.mjs", "suche": "netz: zweit.status === NETZ_EXIT", "ersetze": "netz: false", "zeile": 21 }],
+    "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
+  },
+  {
+    "name": "mitNetzWiederholung:21 jedes Ergebnis nach Wiederholung als Netz markiert",
+    "aenderungen": [{ "datei": "tools/netz-wiederholen.mjs", "suche": "netz: zweit.status === NETZ_EXIT", "ersetze": "netz: true", "zeile": 21 }],
+    "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
+  },
+  {
+    "name": "restSkripte:37 Glied mit Wiederholung wird nicht gelesen",
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "/^(?:npm run|node tools\\/netz-wiederholen\\.mjs) (\\S+)$/", "ersetze": "/^npm run (\\S+)$/", "zeile": 37 }],
+    "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
+  },
+  {
+    "name": "roteAusListe:56 Netz-Zusatz im Namen der roten Prüfung bleibt",
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "( \\(nicht prüfbar \\(Netz\\)\\))?$/", "ersetze": "()$/", "zeile": 56 }],
+    "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
+  },
+  {
+    "name": "roteImStand:122 Einzelprüfung ohne Wiederholung bei Exit 3",
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "const r = await mitNetzWiederholung(() => lauf('npm', ['run', skript], wurzel), { pauseS: netzPause() })", "ersetze": "const r = await lauf('npm', ['run', skript], wurzel)", "zeile": 122 }],
+    "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
+  },
+  {
+    "name": "roteImStand:126 bleibender Netzfehler wie Absturz gezählt",
+    "aenderungen": [{ "datei": "tools/pr-bestand-vergleich.mjs", "suche": "rote.set(skript, r.netz ? netzOhneZaehlung(", "ersetze": "rote.set(skript, false ? netzOhneZaehlung(", "zeile": 126 }],
+    "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
+  },
+  {
+    "name": "netzOhneZaehlung:31 Netzfehler zählt als 0 Verstöße",
+    "aenderungen": [{ "datei": "tools/pr-bestand-zaehlen.mjs", "suche": "bleibt rot.`)\n  return NaN", "ersetze": "bleibt rot.`)\n  return 0", "zeile": 31 }],
+    "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
+  },
+  {
+    "name": "package.json:126 Glied von check:bestand ohne Wiederholung",
+    "aenderungen": [{ "datei": "package.json", "suche": "node tools/netz-wiederholen.mjs check:cr-folgen", "ersetze": "npm run check:cr-folgen", "zeile": 126 }],
+    "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
+  }
+]

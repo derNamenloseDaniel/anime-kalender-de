@@ -31,6 +31,7 @@ import { fortschritt, drosselNachVorlauf, passtInsBudget, pauseMitStand, waehleA
 import { istFaellig, istTot, unklarGrenze } from './lib/link-befund.ts'
 import { meldeWechsel, nimmBefund, zweitesNetflix404, type WechselPaar } from './lib/link-rauschen.ts'
 import { AMAZON_VIDEO } from './lib/amazon-adresse.ts'
+import { regionNurInFolgen, seitenKennung } from './lib/region-umfang.ts'
 import { aniSearchAmazon, begrenzeZusatz, ZUSATZ_JE_LAUF } from './lib/anisearch-amazon-adressen.ts'
 import { pruefbare } from './lib/pruefbare-adresse.ts'
 import { todayIso } from '../shared/time.ts'
@@ -86,6 +87,8 @@ interface Befund {
    * nicht aus den Daten ableiten — nur an der Seite ablesen.
    */
   prime?: boolean
+  /** Der Regionssatz stand nur in einzelnen Folgenkacheln, nicht auf der Seite selbst (`region-umfang.ts`); der Status ist der der Seite. */
+  regionFolgen?: true
   /** Netflix: Tag des ersten 404 einer Folge (`link-rauschen.ts`). */
   erstes404?: string
   /** Netflix: das 404 stammt aus einem verrauschten Lauf und bestätigt nichts (`meldeWechsel`). */
@@ -203,7 +206,12 @@ async function pruefeEinmal(url: string): Promise<Befund> {
     })
     if (res.ok && AMAZON_VIDEO.test(url)) {
       const text = await res.text()
-      if (NICHT_IN_REGION.test(text)) return { status: 'region', geprueftAm: heute() }
+      /*
+        Der Satz in einzelnen Folgenkacheln sperrt nicht die Seite (`region-umfang.ts`, N-759): Die Seite
+        läuft dann wie ein 200 weiter durch die Auswertung und trägt zusätzlich `regionFolgen`.
+      */
+      const regionFolgen = NICHT_IN_REGION.test(text) && regionNurInFolgen(text, seitenKennung(url))
+      if (NICHT_IN_REGION.test(text) && !regionFolgen) return { status: 'region', geprueftAm: heute() }
       /* Fehlerseite trotz 200 — dieselbe Aussage wie ein 404, nur anders verpackt. */
       if (NICHT_GEFUNDEN.test(text)) return { status: 404, geprueftAm: heute() }
       /*
@@ -231,6 +239,7 @@ async function pruefeEinmal(url: string): Promise<Befund> {
       const titel = /<title>([^<]{0,160})/.exec(text)?.[1] ?? ''
       const befund: Befund = { status: res.status, geprueftAm: heute() }
       if (/\|\s*Prime Video/i.test(titel)) befund.prime = true
+      if (regionFolgen) befund.regionFolgen = true
       return befund
     }
     return { status: res.status, geprueftAm: heute() }

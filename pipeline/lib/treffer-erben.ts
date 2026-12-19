@@ -81,8 +81,13 @@ export function gesperrteSerienTreffer(a: {
   return gesperrt
 }
 
-/** Für den Bau: sperrt die Serien-Treffer der Kurzformen — sie fallen aus `tmdbTitles` und zählen wie mehrdeutige Filme. */
-export function sperreSerienTreffer(medien: Record<string, MedienAngabe>[], tmdbTitles: Record<string, TmdbEintrag>, mehrdeutig: Set<string>): void {
+/**
+ * Für den Bau: sperrt die Serien-Treffer der Kurzformen — sie fallen aus `tmdbTitles` und zählen wie mehrdeutige Filme.
+ * Gibt die gesperrten Titel zurück, die **keine eigene TMDB-Kennung** hatten: ihr Serien-Treffer kam nur von JustWatch. Ihr Plakat
+ * stammen nie aus diesem Treffer, sondern aus der Staffelwahl oder der Namenssuche je Titel (`fetch-tmdb-poster.ts`) und bleibt deshalb stehen (das Banner nicht: ohne Kennung wird keines abgerufen)
+ * (`bilderMitSperre`; Titel 173172 „Dorohedoro: Staffel 2“ verlor so sein Staffelplakat).
+ */
+export function sperreSerienTreffer(medien: Record<string, MedienAngabe>[], tmdbTitles: Record<string, TmdbEintrag>, mehrdeutig: Set<string>): Set<string> {
   const je = new Map<number, MedienAngabe>()
   for (const quelle of medien) for (const m of Object.values(quelle)) je.set(m.id, m)
   const gesperrt = gesperrteSerienTreffer({
@@ -91,6 +96,12 @@ export function sperreSerienTreffer(medien: Record<string, MedienAngabe>[], tmdb
     justwatch: readJson('data/justwatch-audio.json', {}),
     tmdbFolgen: readJson('data/tmdb-folgen.json', {}),
   })
-  for (const id of gesperrt) { mehrdeutig.add(id); delete tmdbTitles[id] }
+  const nurJustwatch = new Set<string>()
+  for (const id of gesperrt) {
+    if (!tmdbTitles[id]?.tmdbId) nurJustwatch.add(id)
+    mehrdeutig.add(id)
+    delete tmdbTitles[id]
+  }
   if (gesperrt.size) log(`${gesperrt.size} Specials/OVAs/ONAs erben keinen Serien-Treffer (JustWatch/TMDB)`)
+  return nurJustwatch
 }

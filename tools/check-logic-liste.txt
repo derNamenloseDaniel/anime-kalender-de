@@ -1171,3 +1171,4 @@ pipeline/check-einrollen-kern.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
+pipeline/check-einrollen-hook.ts

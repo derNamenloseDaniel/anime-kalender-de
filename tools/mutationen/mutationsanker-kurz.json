@@ -1,0 +1,12 @@
+[
+ { "name": "Kontrolle (keine Änderung)", "aenderungen": [] },
+ { "name": "zeilen.mjs:73 Länge-Grenze auf 1 (kein Anker gilt als kurz)", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "a.suche.length >= KURZ_LAENGE", "ersetze": "a.suche.length >= 1", "zeile": 73, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:75 Anker ohne kontext wird nicht erkannt", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "a.kontext === undefined", "ersetze": "a.kontext === null", "zeile": 75, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:82 kontext muss den Suchtext nicht enthalten", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "a.kontext.includes(a.suche)", "ersetze": "true", "zeile": 82, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:82 kontext muss nicht auf der Zeile stehen", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "zeileText?.includes(a.kontext)", "ersetze": "true", "zeile": 82, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:82 kontext darf so kurz sein wie der Suchtext", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "a.kontext.length >= KURZ_LAENGE", "ersetze": "true", "zeile": 82, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:83 falscher kontext wird nicht gemeldet (Bedingung gedreht)", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "if (!ok)", "ersetze": "if (ok)", "zeile": 83, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:95 gezählt wird das Gegenteil von ohne", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "f.urteil === 'ohne'", "ersetze": "f.urteil !== 'ohne'", "zeile": 95, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:104 Kurz-Ratsche erlaubt neue Listen 99", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "n > (grenze[liste] ?? 0)", "ersetze": "n > (grenze[liste] ?? 99)", "zeile": 104, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
+ { "name": "zeilen.mjs:105 angehobene Grenzdatei wird nicht gemeldet", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "[...ueber, ...angehobeneListen(eigen, basis)]", "ersetze": "ueber", "zeile": 105, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] }
+]

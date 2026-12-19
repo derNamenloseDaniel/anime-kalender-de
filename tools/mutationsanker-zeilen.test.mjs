@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { basisRefWaehlen, basisZeile, git } from './ratsche-basis.mjs'
-import { VERRUTSCHT_PFAD, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
+import { KURZ_PFAD, VERRUTSCHT_PFAD, kurzBestand, kurzeAnker, kurzJeListe, kurzRatscheRot, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -147,6 +147,53 @@ try {
   rmSync(zugOrdner, { recursive: true, force: true })
 }
 
+// Kurze Suchtexte (N-694): `suche` unter 3 Zeichen braucht `kontext` auf genau der Zeile `zeile`.
+const k = (name, suche, zeile, kontext) => ({ ...a(name, suche, zeile), ...(kontext === undefined ? {} : { kontext }) })
+const urteile = (l) => kurzeAnker(text(l), lies).map((f) => `${f.name}:${f.urteil}`).join(',')
+pruefe('kurz ohne kontext (zwei Anker): beide „ohne“', urteile([k('k1', 'ei', 1), k('k2', 'ei', 3)]) === 'k1:ohne,k2:ohne')
+pruefe('kurz mit passendem kontext (zwei Anker): kein Fund', urteile([k('k1', 'ei', 1, 'eins'), k('k2', 'ei', 3, 'drei')]) === '')
+pruefe('kontext auf falscher Zeile (zwei Anker, Nachbarzeile und andere): „falsch“', urteile([k('k1', 'ei', 2, 'eins'), k('k2', 'ei', 1, 'drei')]) === 'k1:falsch,k2:falsch')
+pruefe('kontext ohne den Suchtext, ohne zeile, mit Zeilenumbruch (drei Fälle): „falsch“', urteile([k('k1', 'x', 1, 'eins'), k('k2', 'ei', undefined, 'eins'), k('k3', 'ei', 1, 'eins\nzwei')]) === 'k1:falsch,k2:falsch,k3:falsch')
+pruefe('kontext zu kurz (zwei Zeichen, gleich dem Suchtext): „falsch“', urteile([k('k1', 'ei', 1, 'ei'), k('k2', 'ei', 3, 'e')]) === 'k1:falsch,k2:falsch')
+pruefe('suche ab drei Zeichen und @ENDE brauchen keinen kontext (zwei Fälle)', urteile([k('l1', 'eins', 1), k('l2', 'drei', 3), k('e', '@ENDE', undefined)]) === '')
+pruefe('Quelldatei fehlt bei kontext: kein Fund (ankerFehler meldet die tote Datei)', kurzeAnker(text([{ ...k('w', 'ei', 1, 'eins'), datei: 'c.ts' }]), lies).length === 0)
+pruefe('Paar-Listen und Kontrollmutant: kein Fund (zwei Fälle)', kurzeAnker(text([['a', 'b']]), lies).length === 0 && kurzeAnker(text([{ name: 'Kontrolle', aenderungen: [] }]), lies).length === 0)
+const kl = { 'tools/mutationen/k.json': text([k('k1', 'ei', 1), k('k2', 'ei', 3, 'drei'), k('k3', 'ei', 1, 'drei')]), 'tools/mutationen/g.json': text([k('g1', 'ei', 1, 'eins')]) }
+const kj = kurzJeListe(Object.keys(kl), (p) => kl[p] ?? lies(p))
+pruefe('Zahl je Liste: nur „ohne“ zählt, „falsch“ steht getrennt', JSON.stringify(kj.ist) === '{"k.json":1,"g.json":0}' && kj.falsch.length === 1 && kj.falsch[0].includes('k.json') && kj.falsch[0].includes('a.ts: zeile 1'))
+const kRot = (ist, eigen, basis) => kurzRatscheRot(ist, eigen, basis)
+pruefe('Kurz-Ratsche: gleich und sinkend = grün (zwei Fälle)', kRot({ 'a.json': 3 }, { 'a.json': 3 }, { 'a.json': 3 }).length === 0 && kRot({ 'a.json': 2 }, { 'a.json': 2 }, { 'a.json': 3 }).length === 0)
+pruefe('Kurz-Ratsche: +1 gegen Basis = rot, Datei angehoben = rot (zwei Fälle)', kRot({ 'a.json': 4 }, { 'a.json': 3 }, { 'a.json': 3 }).length === 1 && kRot({ 'a.json': 3 }, { 'a.json': 4 }, { 'a.json': 3 }).length === 1)
+pruefe('Kurz-Ratsche: neue Liste mit kurzem Anker = rot (erlaubt 0), ohne = grün', kRot({ 'neu.json': 1 }, {}, { 'a.json': 3 })[0]?.includes('erlaubt 0') === true && kRot({ 'neu.json': 0 }, {}, { 'a.json': 3 }).length === 0)
+const kurzOrdner = mkdtempSync(join(tmpdir(), 'zeilen-kurz-'))
+const schreibeKurz = (w, anker, grenze) => {
+  mkdirSync(join(w, 'tools', 'mutationen'), { recursive: true })
+  writeFileSync(join(w, 'a.ts'), QUELLE)
+  writeFileSync(join(w, 'tools', 'mutationen', 'l.json'), text(anker))
+  writeFileSync(join(w, KURZ_PFAD), text(grenze))
+}
+try {
+  const quelle = join(kurzOrdner, 'quelle')
+  const klon = join(kurzOrdner, 'klon')
+  mkdirSync(quelle)
+  git(['init', '-q', '-b', 'main'], quelle)
+  schreibeKurz(quelle, [k('k1', 'ei', 1, 'eins')], {})
+  gitT(['add', '.'], quelle)
+  gitT(['commit', '-q', '-m', 'x'], quelle)
+  git(['clone', '-q', pathToFileURL(quelle).href, klon], kurzOrdner)
+  pruefe('Wegwerf-Repo kurz: Anker mit kontext = grün', kurzBestand(klon, {}).rot.length === 0)
+  schreibeKurz(klon, [k('k1', 'ei', 1, 'eins'), k('k2', 'ei', 3)], {})
+  pruefe('Wegwerf-Repo kurz: zweiter kurzer Anker ohne kontext = rot', kurzBestand(klon, {}).rot.length === 1)
+  schreibeKurz(klon, [k('k1', 'ei', 1, 'eins'), k('k2', 'ei', 3)], { 'l.json': 1 })
+  pruefe('Wegwerf-Repo kurz: PR hebt die Grenze selbst an = weiter rot (Basis ist main)', kurzBestand(klon, {}).rot.length === 2)
+  schreibeKurz(klon, [k('k1', 'ei', 1, 'eins'), k('k2', 'ei', 3, 'drei')], {})
+  pruefe('Wegwerf-Repo kurz: kontext nachgetragen = grün', kurzBestand(klon, {}).rot.length === 0)
+  schreibeKurz(klon, [k('k1', 'ei', 2, 'eins')], {})
+  pruefe('Wegwerf-Repo kurz: kontext auf falscher Zeile = rot', kurzBestand(klon, {}).rot.length === 1)
+} finally {
+  rmSync(kurzOrdner, { recursive: true, force: true })
+}
+
 // Bestand: keine echte Liste über dem Stand der Basis (ohne erreichbare Basis: über der eigenen Datei). Optionales Argument: Basis-Ref (`node tools/mutationsanker-zeilen.test.mjs origin/main`).
 const wurzelRepo = fileURLToPath(new URL('../', import.meta.url))
 const bestand = verrutschtBestand(wurzelRepo, process.env, { argument: process.argv[2] })
@@ -155,6 +202,10 @@ console.log(basisZeile(bestand.basis))
 const summe = Object.values(bestand.ist).reduce((x, y) => x + y, 0)
 pruefe(`Bestand: verrutschte Anker nur sinkend (${bestand.rot.join('; ') || 'ok'})`, bestand.rot.length === 0)
 pruefe('Bestand: bekannte Liste enthält nur Listen, die es noch mit Treffern gibt', Object.keys(bestand.eigen).every((n) => n in bestand.ist))
+const kurz = kurzBestand(wurzelRepo, process.env, { argument: process.argv[2] })
+pruefe(`Bestand: kurze Anker ohne kontext nur sinkend, kein falscher kontext (${kurz.rot.join('; ') || 'ok'})`, kurz.rot.length === 0)
+pruefe('Bestand: Kurz-Grenze enthält nur Listen, die es noch mit Treffern gibt', Object.keys(kurz.eigen).every((n) => (kurz.ist[n] ?? 0) > 0))
+console.log(`Kurze Anker ohne kontext: ${Object.values(kurz.ist).reduce((x, y) => x + y, 0)} in ${Object.values(kurz.ist).filter(Boolean).length} Listen (Grenze ${Object.values(kurz.eigen).reduce((x, y) => x + y, 0)})`)
 console.log(`Mutationsanker Zeilen: ${Object.values(bestand.ist).filter(Boolean).length} Listen mit verrutschten Ankern, ${summe} Anker`)
 
 if (fehler.length) {

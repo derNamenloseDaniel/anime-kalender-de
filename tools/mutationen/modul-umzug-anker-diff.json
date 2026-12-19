@@ -1690,13 +1690,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:27 Aufruf entfernt",
+    "name": "tools/mutationsanker-zeilen.mjs:30 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "zeilen.push({ name: m.name, datei: a.datei, soll: stelle.verrutscht.soll, ist: stelle.verrutscht.ist })",
         "ersetze": "void 0",
-        "zeile": 27
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1704,13 +1704,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:27 Parameter am Aufrufort entfernt zeilen.push (1. von 1)",
+    "name": "tools/mutationsanker-zeilen.mjs:30 Parameter am Aufrufort entfernt zeilen.push (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "zeilen.push({ name: m.name, datei: a.datei, soll: stelle.verrutscht.soll, ist: stelle.verrutscht.ist })",
         "ersetze": "zeilen.push()",
-        "zeile": 27
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1718,13 +1718,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:27 Objekt-Eigenschaft entfernt name",
+    "name": "tools/mutationsanker-zeilen.mjs:30 Objekt-Eigenschaft entfernt name",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "name: m.name",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1732,13 +1732,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:27 Objekt-Eigenschaft entfernt datei",
+    "name": "tools/mutationsanker-zeilen.mjs:30 Objekt-Eigenschaft entfernt datei",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "datei: a.datei",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1746,13 +1746,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:27 Objekt-Eigenschaft entfernt soll",
+    "name": "tools/mutationsanker-zeilen.mjs:30 Objekt-Eigenschaft entfernt soll",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "soll: stelle.verrutscht.soll",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1760,13 +1760,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:27 Objekt-Eigenschaft entfernt ist",
+    "name": "tools/mutationsanker-zeilen.mjs:30 Objekt-Eigenschaft entfernt ist",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "ist: stelle.verrutscht.ist",
         "ersetze": "...{}",
-        "zeile": 27
+        "zeile": 30
       }
     ],
     "tests": [
@@ -1774,13 +1774,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:34 Parameter am Aufrufort entfernt verrutschteStellen(listeText, lies).map (1. von 1)",
+    "name": "tools/mutationsanker-zeilen.mjs:37 Parameter am Aufrufort entfernt verrutschteStellen(listeText, lies).map (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "verrutschteStellen(listeText, lies).map((v) => `„${v.name}“: ${v.datei}: zeile ${v.soll}, Anker steht auf ${v.ist}`)",
         "ersetze": "verrutschteStellen(listeText, lies).map()",
-        "zeile": 34
+        "zeile": 37
       }
     ],
     "tests": [
@@ -1788,13 +1788,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:34 Argumente getauscht verrutschteStellen",
+    "name": "tools/mutationsanker-zeilen.mjs:37 Argumente getauscht verrutschteStellen",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "verrutschteStellen(listeText, lies)",
         "ersetze": "verrutschteStellen(lies, listeText)",
-        "zeile": 34
+        "zeile": 37
       }
     ],
     "tests": [
@@ -1802,13 +1802,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:34 Parameter am Aufrufort entfernt verrutschteStellen (1. von 2)",
+    "name": "tools/mutationsanker-zeilen.mjs:37 Parameter am Aufrufort entfernt verrutschteStellen (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "verrutschteStellen(listeText, lies)",
         "ersetze": "verrutschteStellen(lies)",
-        "zeile": 34
+        "zeile": 37
       }
     ],
     "tests": [
@@ -1816,13 +1816,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:34 Parameter am Aufrufort entfernt verrutschteStellen (2. von 2)",
+    "name": "tools/mutationsanker-zeilen.mjs:37 Parameter am Aufrufort entfernt verrutschteStellen (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "verrutschteStellen(listeText, lies)",
         "ersetze": "verrutschteStellen(listeText)",
-        "zeile": 34
+        "zeile": 37
       }
     ],
     "tests": [
@@ -1830,13 +1830,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:34 Argument → Nachbar verrutschteStellen (1. durch 2.)",
+    "name": "tools/mutationsanker-zeilen.mjs:37 Argument → Nachbar verrutschteStellen (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "verrutschteStellen(listeText, lies)",
         "ersetze": "verrutschteStellen(lies, lies)",
-        "zeile": 34
+        "zeile": 37
       }
     ],
     "tests": [
@@ -1844,13 +1844,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-zeilen.mjs:34 Argument → Nachbar verrutschteStellen (2. durch 1.)",
+    "name": "tools/mutationsanker-zeilen.mjs:37 Argument → Nachbar verrutschteStellen (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-zeilen.mjs",
         "suche": "verrutschteStellen(listeText, lies)",
         "ersetze": "verrutschteStellen(listeText, listeText)",
-        "zeile": 34
+        "zeile": 37
       }
     ],
     "tests": [

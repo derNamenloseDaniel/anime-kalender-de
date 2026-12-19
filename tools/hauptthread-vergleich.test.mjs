@@ -4,6 +4,7 @@
  * ist mit TBT und mit zwei Funktionen belegt. Der Browserteil (Läufe von hauptthread-messen) ist mit einem echten Paar im PR belegt.
  */
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { argsLesen, bericht, eigenzeitSumme, kennzahlen, messArgs, paarWerte, reihenfolge, schwelle, urteil, vergleiche } from './hauptthread-vergleich-rechnen.mjs'
 
 // --- Reihenfolge wechselt je Paar
@@ -153,5 +154,15 @@ assert.match(text, /Regel: besser = B kleiner als A in mindestens 6 von 7 Paaren
 const textR = bericht({ route: 'x', drossel: 4, paare: 7, kennzahlen: rauschen })
 assert.match(textR, /TBT\s+0 ms\s+-10 … 10 ms\s+3\/7\s+im Rauschen/)
 assert.match(bericht({ route: 'x', drossel: 4, paare: 3, kennzahlen: [] }), /Regel: mit 3 Paaren ist kein Urteil möglich/)
+
+// --- Aufrufer tools/hauptthread-vergleich.mjs: Fehlerwege ohne Browser (Exit 2, Text auf stderr)
+const aufruf = (...args) => spawnSync(process.execPath, ['tools/hauptthread-vergleich.mjs', ...args], { encoding: 'utf8', timeout: 30_000 })
+const ohneAngabe = aufruf()
+assert.equal(ohneAngabe.status, 2)
+assert.match(ohneAngabe.stderr, /hauptthread-vergleich: zwei dist-Ordner nötig/)
+const keinBau = aufruf('gibt-es-nicht-a', 'gibt-es-nicht-b')
+assert.equal(keinBau.status, 2)
+assert.match(keinBau.stderr, /Bau A .*gibt-es-nicht-a: kein dist-Ordner mit index.html/)
+assert.equal(aufruf('a', 'b', '--paare', '0').status, 2)
 
 console.log('hauptthread-vergleich.test: ok')

@@ -262,7 +262,7 @@ auto-179813-netflix c143f826aa
 auto-179950-disc 62d6dfac81
 auto-180523-disc e1ad0b369f
 auto-180829-primevideo c641c9e338
-auto-181951-crunchyroll 415aec6f00
+auto-181951-crunchyroll 28c255cf96
 auto-183291-disc 434fb60bb9
 auto-183423-tv-prosieben-maxx e29d493b0b
 auto-184591-disc 90f559cc42

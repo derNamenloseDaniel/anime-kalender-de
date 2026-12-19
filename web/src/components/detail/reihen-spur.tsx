@@ -52,7 +52,6 @@ function useSpurMessung(spur: React.RefObject<HTMLDivElement | null>) {
       },
       { an: (f) => requestAnimationFrame(f), ab: (id) => cancelAnimationFrame(id) },
     )
-    messen()
     return aufraeumen
   }, [spur, messen])
   return zustand

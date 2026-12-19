@@ -340,6 +340,24 @@ pruefe('Import mit `type` wird beim Zusammenführen nach dem Namen einsortiert (
   if (!quelle.startsWith("import { type Aa, fb } from '../../shared/sub/x.ts'\n")) return `Quelle:\n${quelle}`
 })
 
+// Zwei Module, deren Importzeilen sich abwechseln: die Eingriffe liegen lückenlos hintereinander (das Ende der einen Löschung ist der Anfang der nächsten)
+// und müssen von hinten nach vorn angewendet werden, sonst verschieben sich die Stellen. Zwei Fälle: Löschung vor einer Löschung, Löschung vor einem Ersatz.
+for (const [name, q, erwartet] of [
+  ['Importe zweier Module abwechselnd: beide werden zusammengeführt, die Löschungen liegen lückenlos',
+    "import { fa } from '../../shared/sub/x.ts'\nimport { ha } from './h.ts'\nimport { fb } from '../../shared/sub/x.ts'\nimport { holeTh } from './h.ts'\nexport const behalten = fa(1) + fb() + ha() + holeTh().m\nexport const mv = 1\n",
+    "import { fa, fb } from '../../shared/sub/x.ts'\nimport { ha, holeTh } from './h.ts'\nexport const behalten = fa(1) + fb() + ha() + holeTh().m\n"],
+  ['Importe zweier Module, erst drei Zeilen des einen, dann zwei des anderen: beide werden zusammengeführt',
+    "import { fa } from '../../shared/sub/x.ts'\nimport { fb } from '../../shared/sub/x.ts'\nimport type { Aa } from '../../shared/sub/x.ts'\nimport { ha } from './h.ts'\nimport { holeTh } from './h.ts'\nexport const behalten = (x: Aa) => fa(1) + fb() + ha() + holeTh().m\nexport const mv = 1\n",
+    "import { type Aa, fa, fb } from '../../shared/sub/x.ts'\nimport { ha, holeTh } from './h.ts'\nexport const behalten = (x: Aa) => fa(1) + fb() + ha() + holeTh().m\n"],
+]) {
+  pruefe(name, (w) => {
+    writeFileSync(join(w, 'web/src/m.ts'), q)
+    NAMEN(w, 'web/src/m.ts', 'web/src/m2.ts', 'mv')
+    const quelle = lies(w, 'web/src/m.ts')
+    if (!quelle.startsWith(erwartet)) return `Quelle:\n${quelle}`
+  })
+}
+
 pruefe('Leerzeile nur davor oder nur dahinter bleibt als eine Leerzeile erhalten', (w) => {
   writeFileSync(join(w, 'web/src/e1.ts'), 'export const p = 1\nexport const q = 2\n\nexport const r = 3\n')
   NAMEN(w, 'web/src/e1.ts', 'web/src/e1b.ts', 'q')

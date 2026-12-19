@@ -30,10 +30,14 @@
  * verhindert (12.10.2026: Bookworm-Dublette, Prime-Häkchen ohne Beleg). Bei verschiedenen JSON-Dateien
  * nennt die Ausgabe die betroffenen Felder (`vergleich-unterschied.mjs`), z. B. `streams[].dubQuelle`. Schreibt nur eine Seite eine
  * Datei, gilt für die andere der Stand der Basis (`bau-vergleich-stand.mjs`), der Feldvergleich läuft also trotzdem.
+ * Kennungen aus den geänderten Handdateien, die `public/data/titles.json` der Basis nicht führt (nur im Katalog), meldet die Ausgabe je Kennung als „nicht mitgemessen (nur Katalog)“ (`bau-vergleich-katalog.mjs`); der echte Bau übernimmt sie, der Ersatz-Cache kennt sie nicht.
  *
  * Aufruf:
  *   node tools/bau-vergleich.mjs [--katalog[=Pfad]] [basis] [kandidat]    Vorgabe: origin/main gegen HEAD
  * `--katalog` legt den echten `anilist-katalog.json` (Hauptordner, oder Pfad) in den Ersatz-Cache; ohne ihn läuft der Katalogpfad nicht mit.
+ * Jede vom Bau gebrauchte Cache-Datei aus `data/cache-register.json`, die der Ersatz nicht schreibt, steht als „nicht mitgemessen: …“ im Ergebnis (`bau-vergleich-eingaben.mjs`).
+ * TV-Termine und ihre Folgennummern entstehen in beiden Bauten aus `data/tv-programm.json` und den Folgenlisten unter `data/`; die Zeile „TV-Zuordnung“ zählt sie je Bau, auch bei „gleich“.
+ * Was sie nicht zeigt: Änderungen an Schreibern (`fetch-*`) und Bedingungen, die im Bau nie greifen (z. B. die Staffel-Spanne in `spaetereStaffel`, `pipeline/lib/tv-termine.ts`).
  * `REIHEN_QUELLE` und `SITE_URL` aus der Umgebung gelten für beide Bauten und stehen im Namen der Ablage (`bau-vergleich-ablage.mjs`).
  * Exit 0 = gleich, 1 = verschieden, 2 = Bau der Basis selbst gescheitert, 3 = läuft schon (Sperre;
  * wartet vorher der Reihe nach bis zu 45 min), 4 = Konflikt bei der Übernahme der eigenen
@@ -48,11 +52,13 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { ablageName, einstellungsZeilen, hauptordnerAus, liesOptionen } from './bau-vergleich-ablage.mjs'
-import { eigeneAenderungen, gleichTrotzDatenHinweis, schreibeErsatzCache, setzeDatenstand } from './bau-vergleich-daten.mjs'
+import { eigeneAenderungen, ersatzCacheDateien, gleichTrotzDatenHinweis, schreibeErsatzCache, setzeDatenstand } from './bau-vergleich-daten.mjs'
+import { liesRegister, nichtMitgemessen, tvZeileFuerAblagen } from './bau-vergleich-eingaben.mjs'
 import { glatt } from './bau-vergleich-glatt.mjs'
 import { logge } from './bau-vergleich-log.mjs'
 import { versorgeModule } from './bau-vergleich-module.mjs'
 import { beschreibeDatei } from './bau-vergleich-stand.mjs'
+import { katalogHinweiseAusgeben } from './bau-vergleich-katalog.mjs'
 import { basisRotMeldung } from './bau-vergleich-protokoll.mjs'
 import { raeumeVerwaisteBaeume } from './bau-vergleich-reste.mjs'
 import { raeumeAlteAblagen } from './bau-vergleich-grenze.mjs'
@@ -160,7 +166,8 @@ const basis = git('rev-parse', basisName ?? 'origin/main')
 const kandidat = git('rev-parse', kandidatName ?? 'HEAD')
 const abstand = messeAbstand(git, basis, kandidat)
 const warnung = abstandsWarnung(abstand, basis, kandidat)
-for (const zeile of [...warnung, ...einstellungsZeilen(KATALOG_CACHE, process.env)]) console.log(zeile)
+const ungemessen = nichtMitgemessen(liesRegister(git, basis), ersatzCacheDateien(KATALOG_CACHE))
+for (const zeile of [...warnung, ...einstellungsZeilen(KATALOG_CACHE, process.env), ...ungemessen]) console.log(zeile)
 logge(`Vergleich ${basis.slice(0, 12)} gegen ${kandidat.slice(0, 12)} gestartet, warte auf die Sperre`)
 await wartAufSperre('bau-vergleich', FRIST_MS, undefined, `bau-vergleich ${basis.slice(0, 12)} gegen ${kandidat.slice(0, 12)} in ${WURZEL}`)
 Object.assign(process.env, await wartAufSchwerenLauf(`bau-vergleich ${basis.slice(0, 12)} gegen ${kandidat.slice(0, 12)} in ${WURZEL}`))
@@ -179,6 +186,7 @@ const b = baueOderBeende(kandidat, basis)
 logge('Bau B (Kandidat) fertig, Vergleich beginnt')
 meldeWiderspruchWarnungen('Basis', a)
 meldeWiderspruchWarnungen('Kandidat', b)
+katalogHinweiseAusgeben(git, basis, kandidat, Boolean(KATALOG_CACHE), console.log)
 /** Alle Dateien unter `ordner`, relativ und mit `/` — ohne `diff`, das es unter Windows nicht gibt. */
 function dateienUnter(ordner) {
   return readdirSync(ordner, { recursive: true, withFileTypes: true })
@@ -195,8 +203,7 @@ logge(`Vergleich fertig: ${verschieden.length} verschiedene Dateien`)
 if (!verschieden.length) {
   console.log(`gleich: ${kandidat.slice(0, 12)} schreibt dasselbe wie ${basis.slice(0, 12)}`)
   for (const zeile of gleichTrotzDatenHinweis(git, basis, kandidat)) console.log(zeile)
-  for (const zeile of einstellungsZeilen(KATALOG_CACHE, process.env)) console.log(zeile)
-  for (const zeile of warnung) console.log(zeile)
+  for (const zeile of [...einstellungsZeilen(KATALOG_CACHE, process.env), tvZeileFuerAblagen(a, b), ...ungemessen, ...warnung]) console.log(zeile)
   process.exit(EXIT.GLEICH)
 }
 const standKontext = { git, basis, glatt, eigene: new Set(eigeneAenderungen(git, basis, kandidat).map((e) => e.pfad)) }
@@ -209,5 +216,6 @@ if (warnung.length) {
   console.log(fremdeUnterschiede(verschieden, vonBasisGeaendert(git, abstand, basis)) ?? 'Keine der verschiedenen Dateien hat die Basis seit der Merge-Basis geändert.')
   for (const zeile of warnung) console.log(zeile)
 }
+for (const zeile of [tvZeileFuerAblagen(a, b), ...ungemessen]) console.log(zeile)
 console.log(`VERSCHIEDEN (${verschieden.length} Dateien) — Einzelheiten: ${a} gegen ${b}`)
 process.exit(EXIT.VERSCHIEDEN)

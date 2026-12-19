@@ -2,7 +2,7 @@
 
 Diesen Absatz in jeden Auftrag an einen Bauer kopieren, dessen Ergebnis auf der Live-Seite sichtbar werden soll
 (Anlass 08.10.2026: PR 444 war grün, die Cover fehlten live, weil der Bau einen Cache brauchte, den nur der Wochenlauf
-schreibt; siehe `docs/wissen/projektregeln-im-detail.md`, „Eine Datenkorrektur gehört ins Repo").
+schreibt; siehe `docs/wissen/projektregeln-im-detail/eine-datenkorrektur-gehoert-ins-repo-nicht-in-data-cache-08.md`, „Eine Datenkorrektur gehört ins Repo").
 
 ```
 Pflichtschritt: Wirkung nach Bau und Deploy live messen (Datei/Seite, erwarteter Wert). Vorher im PR nennen, was

@@ -1,7 +1,7 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { datenAdresse } from './daten-adresse.ts'
 import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
-import { nachKopfBild } from './kopf-bild-signal.ts'
+import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe } from '@shared/types.ts'
@@ -9,6 +9,8 @@ import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
+import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
+import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
@@ -25,6 +27,8 @@ export interface Dataset {
   /** Releases, die nur Untertitel nennen: nie angezeigt, nur zum Ausblenden der zugehörigen Wege (`wege-nur-deutsch.ts`). */
   nurUntertitelByTitle: Map<number, Release[]>
   meta: DataMeta
+  /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
+  teil?: true
 }
 
 /**
@@ -61,7 +65,7 @@ export function loadJson<T>(path: string, opt?: NeuversuchOptionen): Promise<T> 
 }
 
 /** `meta.json` wird vom Wochen-Start und vom vollen Datensatz gebraucht — ein Abruf; ein Fehlschlag wird nicht gemerkt (`gemerkt`), damit „Erneut versuchen“ neu abruft. */
-const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
+export const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
 
 export async function loadDataset(): Promise<Dataset> {
   const [titles, releases, events, meta] = await Promise.all([
@@ -105,18 +109,48 @@ export function loadDatenbankKopfStart(): Promise<DatenbankStart> {
   })))
 }
 
+/** Der Start der Saison: die Serien der laufenden Saison als kleiner Datensatz (`shared/saison-kopf.ts`); `data.teil` markiert ihn als Ausschnitt. */
+export interface SaisonStart {
+  data: Dataset
+  stand: string
+  saison: SaisonTag
+}
+
+/** `saison-kopf.json` + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Saison (Reiter „Jetzt“). */
+export function loadSaisonKopfStart(): Promise<SaisonStart> {
+  return gemerkt('saisonKopfStart', () => Promise.all([loadJson<SaisonKopf>(`${SAISON_KOPF_DATEI}.json`), loadMeta()]).then(([k, meta]) => ({
+    data: { ...baueDataset(k.titles, k.releases, [], meta), teil: true as const },
+    stand: k.stand,
+    saison: k.saison,
+  })))
+}
+
 function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
   /* Nur deutsche Fassungen sind sichtbar (`shared/nur-deutsch.ts`); die Releases mit Untertiteln allein bleiben als `nurUntertitelByTitle` für die Wege. */
   const alleReleases = fuerBesucher(releasesRoh)
   const alleEvents = fuerBesucher(eventsRoh)
   const nurUntertitelByTitle = new Map<number, Release[]>()
-  for (const r of releasesRoh.filter(istNurUntertitel)) nurUntertitelByTitle.set(r.titleId, [...(nurUntertitelByTitle.get(r.titleId) ?? []), r])
+  for (const r of releasesRoh) {
+    if (!istNurUntertitel(r)) continue
+    const liste = nurUntertitelByTitle.get(r.titleId)
+    if (liste) liste.push(r)
+    else nurUntertitelByTitle.set(r.titleId, [r])
+  }
   /* Nachschlagen (Panel, geteilter Link) kennt alle Titel; die Listen der Ansichten nur die nicht ausgeblendeten (`ecchi.ts`). */
   const titleById = new Map(alleTitel.map((t) => [t.id, t]))
   const releaseBySlug = new Map(alleReleases.map((r) => [r.slug, r]))
   const titles = ohneEcchi(alleTitel)
   const ausgeblendet = titles.length !== alleTitel.length
-  const sichtbar = (id: number): boolean => !istEcchi(titleById.get(id) ?? { genres: [] })
+  /* Merker je Titelkennung: Releases und Termine sind viele, ihre Titel wenige (Kalender: ~6800 Prüfungen statt einer je Kennung). */
+  const sichtbarMerker = new Map<number, boolean>()
+  const sichtbar = (id: number): boolean => {
+    let s = sichtbarMerker.get(id)
+    if (s === undefined) {
+      s = !istEcchi(titleById.get(id) ?? { genres: [] })
+      sichtbarMerker.set(id, s)
+    }
+    return s
+  }
   const releases = ausgeblendet ? alleReleases.filter((r) => sichtbar(r.titleId)) : alleReleases
   const events = ausgeblendet ? alleEvents.filter((e) => sichtbar(e.titleId)) : alleEvents
 
@@ -146,11 +180,13 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
  * damit das Detail-Panel sie danach ohne weiteren Abruf findet.
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
+  gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
   return gemerkt('allTitles', () => loadJson<Title[]>('titles.json').then((titles) => {
     for (const t of titles) {
       const existing = data.titleById.get(t.id)
       // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben.
-      data.titleById.set(t.id, existing ? { ...t, ...existing } : t)
+      // `t` kommt frisch aus der Datei und gehört sonst niemandem: ergänzen statt die ~50 Felder in ein neues Objekt zu kopieren.
+      data.titleById.set(t.id, existing ? Object.assign(t, existing) : t)
     }
     return ohneEcchi(titles.map((t) => data.titleById.get(t.id)!))
   }))
@@ -287,9 +323,10 @@ export function loadFranchises(): Promise<Franchises> {
  * Beide teilen sich auf dem Handy dieselbe Leitung; die Reihe (Reiter, Reihenname) braucht das Panel nicht für den ersten Aufbau,
  * die Liste wartet aber auf den vollen Bestand. Hat niemand `titles.json` angefordert (Kalender), lädt die Reihe ohne sie und löst die große Datei nicht aus.
  * In beiden Fällen erst nach dem Kopfbild des Panels (`nachKopfBild`, N-442): Die Datei wiegt 225 KB gzip, das Banner ist das größte Bild.
+ * Ist `titles.json` eingeplant, wartet aber auf die Bilder der Liste, wartet die Reihe mit (`nachGrossen`, N-640): sonst liefe sie allein vor den Kachelbildern.
  */
 export function loadFranchisesNachTiteln(): Promise<Franchises> {
-  return nachKopfBild().then(() => {
+  return nachKopfBild().then(nachGrossen).then(() => {
     const titel = zusageVon('allTitles')
     if (!titel) return loadFranchises()
     return titel.then(() => undefined, () => undefined).then(() => loadFranchises())

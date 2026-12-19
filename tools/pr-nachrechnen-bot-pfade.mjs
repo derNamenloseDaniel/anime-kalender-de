@@ -55,7 +55,6 @@ export const BOT_DATEIEN_OHNE_LESER = [
   'data/sammelartikel-stand.json',
   'data/source-health.json',
   'data/tmdb-kino.json',
-  'data/tmdb-poster-grund.json',
   'data/wiedervorlage.json',
   'data/wikidata-titel.json',
   'public/og/fassung.txt',

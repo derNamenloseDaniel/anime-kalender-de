@@ -75,13 +75,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:61 Staffelteile fehlen im Banner-Leser",
+    "name": "pipeline/bau/13-12-maengel.ts:62 Staffelteile fehlen im Banner-Leser",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
-        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
-        "ersetze": "new Set([...ohneWerk])",
-        "zeile": 61
+        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)",
+        "ersetze": "new Set([...ohneWerk",
+        "zeile": 62
       }
     ],
     "tests": [
@@ -89,13 +89,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:61 Handzeilen fehlen im Banner-Leser",
+    "name": "pipeline/bau/13-12-maengel.ts:62 Handzeilen fehlen im Banner-Leser",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
-        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
-        "ersetze": "new Set([...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)])",
-        "zeile": 61
+        "suche": "new Set([...ohneWerk, ...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)",
+        "ersetze": "new Set([...nurStaffelDerReihe(titel, serienDaten().zuordnung, plakatBestand)",
+        "zeile": 62
       }
     ],
     "tests": [

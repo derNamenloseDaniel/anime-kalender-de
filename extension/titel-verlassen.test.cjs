@@ -8,7 +8,7 @@
  * Aufruf: `node --require ./extension/test-kontext.cjs extension/titel-verlassen.test.cjs`
  */
 const vm = require('node:vm')
-const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
+const { ladeSkripte, skripteBis, amazonQuelltext } = require('./test-lader.cjs')
 const { baueUmgebung } = require('./test-melder-sandkasten.cjs')
 const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
 
@@ -120,7 +120,7 @@ async function netflix() {
   pruefe('Verlassen leert auch die gesammelten Folgen', im('DURCHLAUF.alleFolgen.length') === 0 && im('DURCHLAUF.folgen.length') === 0)
 }
 
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 const A = 'B0LANDEI02'
 const handler = klickHandlerText(quelle)
 

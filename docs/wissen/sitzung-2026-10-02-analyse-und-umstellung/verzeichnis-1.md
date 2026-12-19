@@ -1,0 +1,27 @@
+# Sitzung 02.10.2026 — Gesamtanalyse, Quellenfrage und Umstellung auf aniSearch — Verzeichnis 1 von 1
+
+Teile von `docs/wissen/sitzung-2026-10-02-analyse-und-umstellung.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [sitzung-2026-10-02-analyse-und-umstellung.md](../sitzung-2026-10-02-analyse-und-umstellung.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Einleitung](einleitung.md)
+- [1. Auftrag und Lieferung](1-auftrag-und-lieferung.md)
+- [2. Kernbefund in einem Satz](2-kernbefund-in-einem-satz.md)
+- [3. Was wir im Detail geklärt haben (Beispiele, Belege)](3-was-wir-im-detail-geklaert-haben-beispiele-belege.md)
+- [4. Frage „Mehrwert von AniList gegenüber aniSearch" — Messung](4-frage-mehrwert-von-anilist-gegenueber-anisearch-messung.md)
+- [5. Einheit „Werk" (73) oder „Staffel" (36+37)?](5-einheit-werk-73-oder-staffel-36-37.md)
+- [6. Scraping-Stand (gemessen 02.10.2026) und die Wende durch die API](6-scraping-stand-gemessen-02-10-2026-und-die-wende-durch.md)
+- [7. Entscheidungen und offene Fragen](7-entscheidungen-und-offene-fragen.md)
+- [7b. Klärungsliste — wird mit Daniel der Reihe nach abgehakt (Stand 02.10.2026, 23:30)](7b-klaerungsliste-wird-mit-daniel-der-reihe-nach-abgehakt.md) (weiter: [2](7b-klaerungsliste-wird-mit-daniel-der-reihe-nach-abgehakt-teil-2.md), [3](7b-klaerungsliste-wird-mit-daniel-der-reihe-nach-abgehakt-teil-3.md))
+- [7d. Fall Monsuno (13185) — von Daniel am 02.10.2026, 23:35 Uhr geprüft: bestätigt](7d-fall-monsuno-13185-von-daniel-am-02-10-2026-23-35-uhr.md)
+- [7e. Fall Berserk – Das goldene Zeitalter I–III (10218, 12113, 12115) — von Daniel geprüft,…](7e-fall-berserk-das-goldene-zeitalter-i-iii-10218-12113.md)
+- [7f. Neuer Befund 03.10.2026, 00:20 — Slime Staffel 4: Prime-Kanal „24 Folgen deutsch", Crunchyroll…](7f-neuer-befund-03-10-2026-00-20-slime-staffel-4-prime.md)
+- [7g. Fall Gundam Wing: Endless Waltz — Fassungsbeziehung statt „falsch gelistet" (03.10.2026, 12:30)](7g-fall-gundam-wing-endless-waltz-fassungsbeziehung-statt.md)
+- [7h. Entscheidungen zu §7g (Daniel, 03.10.2026, 12:44)](7h-entscheidungen-zu-7g-daniel-03-10-2026-12-44.md)
+- [7i. Quellen für „es gab nie eine deutsche Lizenz/Synchro" — Recherche zu Hunter×Hunter 1999…](7i-quellen-fuer-es-gab-nie-eine-deutsche-lizenz-synchro.md)
+- [7j. Ergebnis der Handprüfung, erste Runde (Daniel, 03.10.2026, 15:30)](7j-ergebnis-der-handpruefung-erste-runde-daniel-03-10-2026.md)
+- [7k. Code Geass: Akito — Bündel ohne Zuordnung (Daniel, 03.10.2026, 16:00)](7k-code-geass-akito-buendel-ohne-zuordnung-daniel-03-10.md)
+- [7c. Cat's Eye — Prime-Meldung vom 02.10.2026, 23:22 Uhr](7c-cat-s-eye-prime-meldung-vom-02-10-2026-23-22-uhr.md)
+- [8. Vorläufiger Plan (nach Token-Antwort anzupassen)](8-vorlaeufiger-plan-nach-token-antwort-anzupassen.md)
+- [9. Nicht geprüft in dieser Sitzung (ehrliche Lücken)](9-nicht-geprueft-in-dieser-sitzung-ehrliche-luecken.md)
+- [10. Umgebung](10-umgebung.md)
+- [7m. Nachtrag 03.10.2026 (Abend): Specials erben Serien-Treffer, Slime-Pille, Trinity-Seven-OVA](7m-nachtrag-03-10-2026-abend-specials-erben-serien-treffer.md)
+- [7n. AniList-Ablösung: Schritt 2 und 3 begonnen (Daniel, 04.10.2026, 18:10)](7n-anilist-abloesung-schritt-2-und-3-begonnen-daniel-04-10.md)

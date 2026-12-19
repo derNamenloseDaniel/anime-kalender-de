@@ -1,0 +1,6 @@
+## Netflix-Staffelzählung im Handbeleg (01.11.2026)
+
+Beyblade X zeigte bei Netflix "Fg. 2–48": der Handbeleg trug die Nummern der Netflix-Staffel 2 (49 Folgen) als unsere; richtig sind 53–99 (Netflix S2 F1 = unsere Folge 52, Daniel, fernsehserien.de). Ursache: `anbieter-staffeln.json` führt dort nur Staffel 2, und `ordneNachStaffelliste` legte die Liste Position gegen Position auf unseren einzigen Titel. Gemessen am 01.11.2026: zehn von 365 Listen beginnen nicht bei Staffel 1 (Beyblade X und neun Cartoons), 13 Handbeleg-Zeilen daran.
+- **Regel:** `ordneNachStaffelliste` ordnet nichts zu, wenn die Liste nicht bei Staffel 1 beginnt (die Vorstaffeln sind unbekannt). `check:handbelege` ist rot, wenn ein Netflix-Bereich an so einer Liste in der `note` nicht den Vermerk "Umrechnung:" trägt (`lib/handbeleg-anbieter-zaehlung.ts`).
+- **Umrechnen nur mit Beleg:** Netflix-Folgenzahl der Staffel = JustWatch-Staffel gleicher Nummer (`cartoons.json` `staffeln`), Versatz = Summe der Vorstaffeln dort. Sonst fällt der Bereich weg (`dub: true` bleibt als Aussage über die Adresse).
+- **Nicht umgerechnet** (Lücke): Meldungen mit Staffelnummer an Listen ab Staffel 2 landen nirgends; die Zuordnung über die Staffelsumme ist F100.

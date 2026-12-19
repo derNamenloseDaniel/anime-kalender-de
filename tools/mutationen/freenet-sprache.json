@@ -372,7 +372,8 @@
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
-  ]
+  ],
+  "gleichwertig": "nach setzeFreenetSprache trägt kein freenet-Weg ohne dubRanges Marker bei Befund ≠ bleibt; der Rückruf liefert dort immer bleibt, wie sein Standard"
  },
  {
   "name": "pipeline/bau/11-8-schwester-shop.ts:17 Argumente getauscht freenetUrteil",
@@ -387,7 +388,8 @@
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
-  ]
+  ],
+  "gleichwertig": "der Rückruf läuft nur für freenet-Wege mit Marker ohne dubRanges; dort ist das Urteil immer bleibt (setzeFreenetSprache löscht den Marker sonst), vertauschte Argumente ergeben ebenfalls bleibt"
  },
  {
   "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt freenetUrteil (1. von 2)",
@@ -402,7 +404,8 @@
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau.ts",
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-bau-ohne-datei.ts"
-  ]
+  ],
+  "gleichwertig": "der Rückruf läuft nur für freenet-Wege mit Marker ohne dubRanges; dort ist das Urteil immer bleibt, ohne Weg ergibt freenetUrteil ebenfalls bleibt (keine Kennung)"
  },
  {
   "name": "pipeline/bau/11-8-schwester-shop.ts:17 Parameter am Aufrufort entfernt freenetUrteil (2. von 2)",
@@ -1257,7 +1260,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
-  ]
+  ],
+  "gleichwertig": "Array.join ohne Argument trennt mit Komma, also dieselbe Adresse id=a,b,c wie join(',')"
  },
  {
   "name": "pipeline/fetch-freenet-sprache.ts:60 Objekt-Eigenschaft entfernt headers",
@@ -1607,7 +1611,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
-  ]
+  ],
+  "gleichwertig": "ersetzt nur Rückstriche; Linux-Pfade tragen keine, das Ersetzen ist dort ohne Wirkung (nur unter Windows wirksam)"
  },
  {
   "name": "pipeline/fetch-freenet-sprache.ts:76 Parameter am Aufrufort entfernt process.argv[1]?.replace (1. von 2)",
@@ -1621,7 +1626,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
-  ]
+  ],
+  "gleichwertig": "ersetzt nur Rückstriche; Linux-Pfade tragen keine, das Ersetzen ist dort ohne Wirkung (nur unter Windows wirksam)"
  },
  {
   "name": "pipeline/fetch-freenet-sprache.ts:76 Parameter am Aufrufort entfernt process.argv[1]?.replace (2. von 2)",
@@ -1635,7 +1641,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache-main.ts"
-  ]
+  ],
+  "gleichwertig": "ersetzt nur Rückstriche; Linux-Pfade tragen keine, das Ersetzen ist dort ohne Wirkung (nur unter Windows wirksam)"
  },
  {
   "name": "pipeline/fetch-freenet-sprache.ts:76 Zahl 1 → 0",
@@ -3040,7 +3047,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
-  ]
+  ],
+  "gleichwertig": "Math.max ist vertauschbar: max(a, b) = max(b, a)"
  },
  {
   "name": "pipeline/lib/freenet-sprache.ts:100 Parameter am Aufrufort entfernt Math.max (1. von 2)",
@@ -3505,7 +3513,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
-  ]
+  ],
+  "gleichwertig": "Math.max ist vertauschbar: max(a, b) = max(b, a)"
  },
  {
   "name": "pipeline/lib/freenet-sprache.ts:130 Parameter am Aufrufort entfernt Math.max (1. von 2)",
@@ -3590,7 +3599,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
-  ]
+  ],
+  "gleichwertig": "ohne Crawl-delay ergibt 1 * 1000 = 1000 ms, das liegt unter ABSTAND_MS = 300000; Math.max liefert in beiden Fällen 300000"
  },
  {
   "name": "pipeline/lib/freenet-sprache.ts:130 Zahl 1000 → 0",
@@ -4066,7 +4076,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
-  ]
+  ],
+  "gleichwertig": "Array.join ohne Argument trennt mit Komma, also dieselbe Meldung wie join(',')"
  },
  {
   "name": "pipeline/lib/freenet-sprache.ts:144 Argumente getauscht befundeAusAntwort",
@@ -4220,7 +4231,8 @@
   ],
   "tests": [
    "node node_modules/tsx/dist/cli.mjs pipeline/check-freenet-sprache.ts"
-  ]
+  ],
+  "gleichwertig": "Array.join ohne Argument trennt mit Komma, also dieselbe Meldung wie join(',')"
  },
  {
   "name": "pipeline/lib/freenet-sprache.ts:151 && → ||",

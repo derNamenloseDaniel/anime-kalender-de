@@ -20,6 +20,7 @@ import { Footer } from './components/Footer.tsx'
 import { KuerzungsHinweisFlaeche } from './components/hinweis-flaeche.tsx'
 import { StartGeruest } from './components/StartGeruest.tsx'
 import { useErstesErgebnis } from './lib/erstes-ergebnis.ts'
+import { vorgerendertFuer } from './lib/vorgerendert.ts'
 
 /** Eine Wahl, die im Browser bleibt statt in der Adresse — wer einen Link teilt, teilt nicht seine Vorlieben. */
 function useGemerkterSchalter(schluessel: string, lesen: () => boolean): [boolean, (an: boolean) => void] {
@@ -75,7 +76,7 @@ export default function App() {
   const { data, voll, dbStart, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
   useCoverSicherung(data, today)
   useTastenSpruenge(route, navigate)
-  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart)
+  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart, { heute: today, grouped })
 
   const kalenderOffen = route.view === 'woche' || route.view === 'monat'
   const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus, kalenderOffen)
@@ -97,7 +98,7 @@ export default function App() {
 
   const kopf = appKopf({ route, navigate, setSuche, favorites, einstellungen: () => setEinstellungenOffen(true) })
 
-  if (!data) return StartGeruest({ kopf }) // Funktion statt Element: eine Komponentengrenze hängt den Kopf neu ein und nimmt Fokus mit (4072)
+  if (!data) return StartGeruest({ kopf, titel: vorgerendertFuer(route.title) }) // Funktion statt Element: eine Komponentengrenze hängt den Kopf neu ein und nimmt Fokus mit (4072)
 
   const merkliste = { favorites, hidden, onToggleFavorite: toggle, onToggleHidden: toggleHidden }
 

@@ -9,6 +9,7 @@ export const FSK_HINWEIS: Record<FskQuelle, TranslationKey> = {
   justwatch: 'antwort.fskAnbieter',
   franchise: 'antwort.fskFranchise',
   'tmdb-geteilt': 'antwort.fskTmdbGeteilt',
+  termin: 'antwort.fskAnbieter', // die Freigabe steht am Termin des Anbieters (ADN): derselbe Hinweis wie bei JustWatch
 }
 
 /** Das „≈“ vor der Angabe steht bei allem, was aus anderen Titeln geschlossen ist; der Anbieterwert ist eine fremde Einstufung, kein Schluss. */

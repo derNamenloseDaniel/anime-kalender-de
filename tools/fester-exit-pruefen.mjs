@@ -9,6 +9,8 @@
  * Drei Arten: „stumm“ (feste lesbare Wartezeit, Ende mit Exit 0, ohne Zahl oder mit nicht lesbarem Wert; der Fall von PR 7356, Lauf bleibt grün, Zusicherungen fehlen), „Wachhund“ (nur Exit mit
  * fester Zahl ≥ 1: ein Hänger macht den Lauf laut rot, nichts geht still verloren) und „dynamisch“ (Wartezeit aus Argument oder Umgebung, kein fester Zeitgeber, z. B. Kindmodus eines Tests).
  * Gezählt und von der Ratsche gehalten wird nur „stumm“; die beiden anderen nennt `--liste` zur Information.
+ * Vierte Art „Prüfgegenstand“ (N-716): ein stummer Fund, der selbst der Prüfgegenstand eines Tests ist (z. B. ein Kindmodus-Wrapper, der absichtlich endet), zählt nicht, wenn in derselben Zeile oder
+ * in der Kommentarzeile direkt davor `// fester-exit: Prüfgegenstand – <Grund>` steht (Grund mindestens 9 Zeichen). Ohne Grund oder an anderer Zeile bleibt er „stumm“.
  * Grenze: Zahl je Datei in tools/fester-exit-grenze.json (nur Dateien mit Funden), Grundstand 19.12.2026. Neue Funde oder mehr je Datei sind rot, weniger sind grün mit Hinweis zum Nachziehen
  * (`--festschreiben`; senkt, erhöht nie; nur der Bestandsbau, nie ein PR). Basis wie tools/mutantenname-zeile.mjs (erster Elternteil des Merge-Commits, sonst origin/zug bei aktivem Sammelzug).
  * Beheben: die Zusicherungen mitzählen (je Wartestufe `gelaufen++`) und am Ende gegen ein Literal prüfen, statt das Ende an eine Uhrzeit zu hängen (Muster aus PR 7356).
@@ -128,8 +130,22 @@ function huellen(sf, funktionen, konstanten) {
   return ergebnis
 }
 
-/** Ein Fund; „stumm“ nur mit lesbarer fester Wartezeit, sonst „dynamisch“ (Wartezeit aus Argument oder Umgebung: kein fester Zeitgeber, nur zur Information). */
-const fund = (sf, knoten, warte, art, weg) => ({ zeile: zeileVon(sf, knoten), warte, art: art === 'stumm' && warte === null ? 'dynamisch' : art, weg })
+/** Marke „Prüfgegenstand“: `// fester-exit: Prüfgegenstand – <Grund>` mit mindestens 9 Zeichen Grund, in derselben Zeile oder als reine Kommentarzeile direkt davor. Ohne Grund oder woanders: keine Marke. */
+const MARKE_PRUEFGEGENSTAND = /\/\/\s*fester-exit:\s*Prüfgegenstand\s*[–-]\s*\S.{8,}/
+function hatPruefgegenstandMarke(sf, zeile) {
+  const zeilen = sf.text.split('\n')
+  const vorher = zeilen[zeile - 2]?.trim() ?? ''
+  return MARKE_PRUEFGEGENSTAND.test(zeilen[zeile - 1] ?? '') || (vorher.startsWith('//') && MARKE_PRUEFGEGENSTAND.test(vorher))
+}
+
+/** Art nach Wartezeit und Marke: „dynamisch“ ohne lesbare feste Wartezeit (kein fester Zeitgeber, nur Information); „pruefgegenstand“ für einen stummen Fund mit Marke (Wrapper, der absichtlich endet, nur Information). */
+const artMitMarke = (sf, zeile, warte, art) => (art !== 'stumm' ? art : warte === null ? 'dynamisch' : hatPruefgegenstandMarke(sf, zeile) ? 'pruefgegenstand' : 'stumm')
+
+/** Ein Fund; „stumm“ nur mit lesbarer fester Wartezeit und ohne Prüfgegenstand-Marke mit Grund, sonst „dynamisch“ oder „pruefgegenstand“. */
+const fund = (sf, knoten, warte, art, weg) => {
+  const zeile = zeileVon(sf, knoten)
+  return { zeile, warte, art: artMitMarke(sf, zeile, warte, art), weg }
+}
 
 /** Alle Funde einer Datei: `{ zeile, warte (Zahl oder null), art, weg }`; `weg` ist `direkt`, `hilfe` oder `huelle`. */
 export function findeFesteExits(text, datei = 'x.js') {

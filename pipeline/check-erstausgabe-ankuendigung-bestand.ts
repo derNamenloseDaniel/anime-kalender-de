@@ -15,7 +15,7 @@ import { melde } from './lib/quarantaene.ts'
 import { bestandWarnzeile } from './lib/bestand-warnzeile.ts'
 import { ERSTAUSGABE_VON_HAND } from './lib/erstausgabe-von-hand.ts'
 import { abrufGrenzeNeu, abrufRatsche, bewerteAnkuendigung } from './lib/erstausgabe-ankuendigung.ts'
-import { wirksamOderNull } from '../tools/ratsche-main.mjs'
+import { NETZ_EXIT, ratscheExit, wirksamOderNull } from '../tools/ratsche-main.mjs'
 
 const args = process.argv.slice(2)
 const grenzeAt = args.indexOf('--grenze')
@@ -32,8 +32,10 @@ if (!Number.isInteger(eigen.erlaubt)) {
 // Bei Basis zug gilt das Minimum mit der Datei auf origin/main; main nicht lesbar → rot (fail closed).
 const wirksam = wirksamOderNull({ erlaubt: eigen.erlaubt as number }, grenzDatei, { cwd: ROOT })
 if (!wirksam) {
-  console.log('VERSTÖSSE: 1')
-  process.exit(1)
+  // Netzfehler (origin/main nicht holbar): nicht prüfbar, Exit 3 ohne Zeile „VERSTÖSSE“ (nie „VERSTÖSSE: 0“, tools/tmdb-bilddatum-bestand.mjs).
+  if (ratscheExit() === NETZ_EXIT) console.error('Erstausgabe von Hand: nicht prüfbar (Netz), kein Urteil.')
+  else console.log('VERSTÖSSE: 1')
+  process.exit(ratscheExit())
 }
 const ratsche = abrufRatsche(b.nichtPruefbar.length, wirksam.erlaubt)
 

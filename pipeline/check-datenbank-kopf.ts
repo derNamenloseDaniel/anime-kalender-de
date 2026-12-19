@@ -220,6 +220,9 @@ console.log('\nVerdrahtung')
   pruefe('Vorladen: das Skript wählt sie nur für die Datenbank ohne Zusatz in der Adresse, ohne gemerkte Zusammenfassung und ohne Ecchi, am Tag des Baus oder danach', mitKopf.includes("h[0] === 'datenbank' && !h[1] && heute >= K.von && heute <= K.bis") && mitKopf.includes("localStorage.getItem('groupSeasons') !== '1'") && mitKopf.includes("localStorage.getItem('ecchiZeigen') !== '1'"))
   pruefe('Vorladen: die App erfährt es als __akDbKopf', mitKopf.includes('window.__akDbKopf = nimm === db;'))
   pruefe('Vorladen: ohne Kopfdatei im Bau bleibt es bei den vollen Dateien', vorladeSkript({ base: '/', kennungen, ersatz: 'ersatz' }).includes('K = null'))
+  /* `tools/kachel-felder-messen.mjs` setzt die Woche des Laufs mit genau diesem Muster ein; fände es `var W = {…};` nicht mehr, bliebe die Bauwoche stehen und der Wochenpfad würde nie gewählt (N-603). */
+  const mitWoche = vorladeSkript({ base: '/', kennungen, ersatz: 'ersatz', woche: { von: '2026-12-14', bis: '2026-12-20' }, datenbank: { von: '2026-12-18', bis: '2026-12-19' } })
+  pruefe('Vorladen: `var W = {…};` steht als eigene Anweisung (das Muster der Kachel-Felder-Probe trifft es)', /var W = \{[^}]*\};/.test(mitWoche) && /var K = \{[^}]*\};/.test(mitWoche), mitWoche.match(/var W =[^\n]*/)?.[0])
 
   const start = readFileSync(new URL('../web/src/lib/start-daten.ts', import.meta.url), 'utf8')
   pruefe('start-daten: der Start der Datenbank in der Vorgabe geht über holeDatenbankKopf (Kopfdatei mit Frist)', start.includes('return holeDatenbankKopf(heute, setDbTeil, starteVoll)'))

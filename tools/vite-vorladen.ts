@@ -26,7 +26,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
       (function () {
         var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, nimm = voll;
         try {
-          var W = ${JSON.stringify(woche ?? null)}, K = ${JSON.stringify(datenbank ?? null)};
+          var W = ${JSON.stringify(woche ?? null)}; var K = ${JSON.stringify(datenbank ?? null)};
           var h = location.hash.replace(/^#\\/?/, '').split('?'), q = new URLSearchParams(h[1] || '');
           var heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }), d = q.get('d') || heute;
           var eigenerTitel = /\\/t\\/\\d+\\/?$/.test(location.pathname);

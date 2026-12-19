@@ -5,15 +5,17 @@
  * Aufruf: node tools/ratsche-main.test.mjs
  */
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { spawn, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { schuldsuche } from './zug.mjs'
-import { MAIN_HINWEIS, NEU_ZEILE, basisIstZug, minimumGrenzen, mitMainFehlern, netzZeile, ratscheExit, ratscheFehlerExit, vorladeMain, wirksameGrenzen, wirksamOderNull } from './ratsche-main.mjs'
+import { MAIN_HINWEIS, NEU_ZEILE, basisIstZug, holeMain, zufallsPause, minimumGrenzen, mitMainFehlern, netzZeile, ratscheExit, ratscheFehlerExit, vorladeMain, wirksameGrenzen, wirksamOderNull } from './ratsche-main.mjs'
 
 const ZUG = { GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' }
+// Die Wiederholungspause (200–800 ms) fällt in den gespielten Fällen weg; Teil 1b prüft die Standardpause eigens.
+process.env.RATSCHE_PAUSE_MS = '0'
 // Scheinrepo für Teil 1: nur ein `.git`-Ordner, damit gitWurzel ihn findet; git selbst ist gespielt.
 const R = mkdtempSync(join(tmpdir(), 'ratsche-main-schein-'))
 mkdirSync(join(R, '.git'))
@@ -100,6 +102,109 @@ assert.equal(vorladeMain(spielGit({ main: {}, da: false, holbar: false }).git, Z
 assert.equal(vorladeMain(() => assert.fail('kein git'), {}), false)
 console.log('  ✓ Hilfsfunktionen')
 
+// ── Teil 1b: Wiederholen und Nachprüfen (Rennen um shallow.lock, 19.12.2026: fünf rote Ketten mit „origin/main ließ sich nicht holen“) ──
+/** Gespieltes git: der fetch wirft `ausfaelle`-mal (mit stderr wie echtes git); `holtAndererProzess` = ein anderer Prozess legt den Ref beim ersten Scheitern an. */
+function lockGit({ ausfaelle, holtAndererProzess = false }) {
+  const aufrufe = []
+  let ref = false
+  let gescheitert = 0
+  const git = (args) => {
+    aufrufe.push(args[0])
+    if (args[0] === 'rev-parse') {
+      if (!ref) throw new Error('fehlt')
+      return 'abc\n'
+    }
+    if (args[0] !== 'fetch') throw new Error(`unerwartet: ${args.join(' ')}`)
+    if (gescheitert < ausfaelle) {
+      gescheitert++
+      if (holtAndererProzess) ref = true
+      throw Object.assign(new Error('Command failed: git fetch\nfatal: Unable to create shallow.lock'), { stderr: "error: x\nfatal: Unable to create '/r/.git/shallow.lock': File exists.\n" })
+    }
+    ref = true
+    return ''
+  }
+  return { git, aufrufe }
+}
+const ohnePause = { pauseMs: () => 0 }
+{
+  // A: der Abruf scheitert, aber ein anderer Prozess hat main schon geholt: kein Wurf, kein zweiter Abruf.
+  const s = lockGit({ ausfaelle: 1, holtAndererProzess: true })
+  assert.equal(holeMain(s.git, ohnePause), 'refs/ratsche/main')
+  assert.equal(s.aufrufe.filter((a) => a === 'fetch').length, 1, 'nach der Nachprüfung kein weiterer Abruf')
+  // A2: der Abruf scheitert zweimal ohne fremden Ref, der dritte klappt (genau 3 Versuche).
+  const s2 = lockGit({ ausfaelle: 2 })
+  assert.equal(holeMain(s2.git, ohnePause), 'refs/ratsche/main')
+  assert.equal(s2.aufrufe.filter((a) => a === 'fetch').length, 3)
+  // Nach drei Fehlschlägen wird geworfen (netz: true), die Pause liegt zwischen den Versuchen (zwei Pausen).
+  const geschlafen = []
+  assert.throws(() => holeMain(lockGit({ ausfaelle: 3 }).git, { pauseMs: () => 321, schlaf: (ms) => geschlafen.push(ms) }), (e) => e.netz === true)
+  assert.deepEqual(geschlafen, [321, 321], 'zwei Pausen zwischen drei Versuchen, keine nach dem letzten')
+  // C: die erste fatal:-Zeile aus stderr steht in der Meldung.
+  assert.throws(() => holeMain(lockGit({ ausfaelle: 3 }).git, ohnePause), /ließ sich nicht holen \(fatal: Unable to create '\/r\/\.git\/shallow\.lock': File exists\.\)/)
+  // Standardpause 200–800 ms, überschreibbar für Tests (Umgebung).
+  const alt = process.env.RATSCHE_PAUSE_MS
+  delete process.env.RATSCHE_PAUSE_MS
+  const zufall = Math.random
+  try {
+    Math.random = () => 0
+    assert.equal(zufallsPause(), 200)
+    Math.random = () => 0.9999
+    assert.equal(zufallsPause(), 799)
+  } finally {
+    Math.random = zufall
+    process.env.RATSCHE_PAUSE_MS = alt ?? '0'
+  }
+}
+console.log('  ✓ Wiederholen und Nachprüfen')
+
+// tests-alle lädt main vor den parallelen Tests (20 Tests rufen Ratschen-Werkzeuge): ohne Vorladen streiten sie um shallow.lock.
+for (const alle of ['tests-alle.mjs', 'check-logic-alle.mjs']) {
+  const quelle = readFileSync(join(dirname(fileURLToPath(import.meta.url)), alle), 'utf8')
+  const vorlade = quelle.search(/^if \(vorladeMain\(/m)
+  assert.ok(vorlade > 0 && vorlade < quelle.indexOf('await laufePool('), `${alle} ruft vorladeMain vor laufePool`)
+}
+console.log('  ✓ Vorladen vor den parallelen Läufen')
+
+// ── Teil 1c: echter flacher Klon, acht gleichzeitige holeMain (Rennen um shallow.lock) ──
+{
+  const sp = (befehl, args, optionen = {}) => spawnSync(befehl, args, { encoding: 'utf8', timeout: 60000, windowsHide: true, ...optionen })
+  const ort = mkdtempSync(join(tmpdir(), 'ratsche-main-lock-'))
+  const quelle = join(ort, 'quelle')
+  const klon = join(ort, 'klon')
+  const g = (cwd, ...a) => {
+    const r = sp('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd })
+    assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`)
+  }
+  try {
+    mkdirSync(quelle)
+    g(quelle, 'init', '-q', '-b', 'main')
+    for (const n of [1, 2, 3]) {
+      writeFileSync(join(quelle, 'a.txt'), `${n}\n`)
+      g(quelle, 'add', '-A')
+      g(quelle, 'commit', '-q', '-m', `c${n}`)
+    }
+    g(ort, 'clone', '-q', '--depth=1', '--no-tags', `file://${quelle}`, klon)
+    g(klon, 'update-ref', '-d', 'refs/remotes/origin/main')
+    const kind = `import { gitIn, holeMain } from ${JSON.stringify(pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), 'ratsche-main.mjs')).href)}
+try { process.stdout.write(holeMain(gitIn(${JSON.stringify(klon)}))) } catch (e) { process.stderr.write(String(e.message)); process.exit(1) }`
+    const lauf = () =>
+      new Promise((fertig) => {
+        const k = spawn(process.execPath, ['--input-type=module', '-e', kind], { env: { ...process.env, RATSCHE_PAUSE_MS: '300' }, windowsHide: true, timeout: 60000 })
+        let aus = ''
+        let fehl = ''
+        k.stdout.on('data', (d) => (aus += d))
+        k.stderr.on('data', (d) => (fehl += d))
+        k.on('close', (status) => fertig({ status, aus, fehl }))
+      })
+    const ergebnisse = await Promise.all(Array.from({ length: 8 }, lauf))
+    for (const r of ergebnisse) assert.deepEqual([r.status, r.aus], [0, 'refs/ratsche/main'], `acht gleichzeitige holeMain im flachen Klon: ${r.fehl}`)
+    assert.equal(sp('git', ['rev-parse', '--verify', '--quiet', 'refs/remotes/origin/main'], { cwd: klon }).status, 1, 'origin/main bleibt unberührt')
+  } finally {
+    rmSync(ort, { recursive: true, force: true })
+  }
+}
+console.log('  ✓ acht gleichzeitige holeMain im flachen Klon')
+
 // ── Teil 2: Nachbau PR 6283 (Export ohne Test in pipeline/lib, eigene Grenze hoch, main-Grenze niedrig) ──
 const wurzel = mkdtempSync(join(tmpdir(), 'ratsche-main-'))
 const fern = mkdtempSync(join(tmpdir(), 'ratsche-main-fern-'))
@@ -174,6 +279,7 @@ try {
   assert.equal(r.status, 3, `main nicht holbar (Remote weg): Exit 3 = nicht prüfbar (Netz), nie grün: ${r.stdout}${r.stderr}`)
   assert.match(r.stderr, /^Netz: origin\/main fehlt und ließ sich nicht holen/m)
   assert.doesNotMatch(r.stderr, /Basis nicht lesbar/)
+  assert.match(r.stderr, /ließ sich nicht holen \(fatal: /, 'echtes git: die fatal-Zeile aus stderr steht in der Meldung (stderr nicht verworfen)')
   console.log('  ✓ main nicht holbar (Remote weg): Exit 3 mit Netz-Zeile')
   // Gegenstück: Remote wieder da, Verstoß bleibt Exit 1 (Soll-Literal).
   git('remote', 'set-url', 'origin', fern)

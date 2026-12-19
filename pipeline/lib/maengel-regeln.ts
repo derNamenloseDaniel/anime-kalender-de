@@ -19,6 +19,8 @@ import { fremdeBilder, KEINE_LESBARE, type BildLookup, type PlakatWahl } from '.
 export const COVER_BEKANNT_DATEI = 'data/cover-ohne-bekannt.json'
 /** Handliste `Kennung → Beleg` (`folgenFilm`): Die Folgenliste führt einen Film als Folge mehr als AniList zählt; als Objekt `{ mehr, beleg }` bündelt sie `mehr` weitere AniList-Einträge. */
 export const FOLGEN_FILM_DATEI = 'data/folgenzahl-film-in-liste.json'
+/** Handliste `Kennung → Beleg` (`tvFolgeOhneQuelle`): Die Folgentitel der TV-Sichtungen stehen in keiner Folgenliste, die ihrem Titel zugeordnet ist (keine belegte Nummer vergebbar). */
+export const TV_FOLGE_OHNE_QUELLE_DATEI = 'data/tv-folge-ohne-quelle.json'
 
 export type FolgenFilmEintrag = string | { mehr: number; beleg: string }
 
@@ -35,6 +37,8 @@ export interface Kontext {
   coverBekannt: Record<string, string>
   /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt (Text) oder `mehr` weitere AniList-Einträge bündelt (Objekt). */
   folgenFilm: Record<string, FolgenFilmEintrag>
+  /** Kennung → Beleg der Handliste (`TV_FOLGE_OHNE_QUELLE_DATEI`): Titel, deren Sender-Folgentitel keine Quelle nummeriert (Ausnahme der Art `tv-sichtung-ohne-folge`). */
+  tvFolgeOhneQuelle: Record<string, string>
   /** Kennung → Grund der Einträge `ohneStudio` in `data/studio-von-hand.yaml`: Titel, die belegbar kein Animationsstudio haben. */
   studioOhne: Record<string, string>
   synopse: (id: number) => Synopse | undefined
@@ -240,7 +244,7 @@ export const REGELN: Regel[] = [
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'herkunft-fremder-titel', gruppe: 'falsch', wirkung: 3, wer: 'auto:bau', zaehle: (t, k) => herkunftFremderTitel(t, k.releases.get(t.id) ?? []) },
   { art: 'weg-ohne-adresse', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: (t) => Boolean(t.streams?.some((s) => !s.url)), ausnahme: adresseErstZumStart },
-  { art: 'tv-sichtung-ohne-folge', gruppe: 'fehlend', wirkung: 2, wer: 'auto:bau', zaehle: (t, k) => k.tvOhneFolge.has(t.id) },
+  { art: 'tv-sichtung-ohne-folge', gruppe: 'fehlend', wirkung: 2, wer: 'auto:bau', zaehle: (t, k) => k.tvOhneFolge.has(t.id), ausnahme: (t, k) => (k.tvFolgeOhneQuelle[t.id] ? 'folgentitel-in-keiner-quelle' : undefined) },
 ]
 
 /**

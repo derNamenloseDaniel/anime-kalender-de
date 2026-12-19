@@ -1,0 +1,44 @@
+import type { Title } from '../../shared/types.ts'
+import type { TmdbFolgenRoh } from './tmdb-folgen-liste.ts'
+import { staffelReihe, type WikiListen } from './tv-termine.ts'
+
+/** Folgen je TMDB-Staffel (Staffel 0 = Specials zählt nicht), nach Staffelnummer. */
+function tmdbStaffelGroessen(roh: TmdbFolgenRoh[string] | undefined): number[] {
+  const je = new Map<number, number>()
+  for (const f of roh?.folgen ?? []) if (f.s >= 1) je.set(f.s, (je.get(f.s) ?? 0) + 1)
+  return [...je.entries()].sort((a, b) => a[0] - b[0]).map(([, n]) => n)
+}
+
+/**
+ * Teilt eine franchiseweit durchgezählte Liste mit TMDB-Anhang (`wikiMitTmdbAnhang`) auf die Staffel-Kennungen der Reihe auf (Super Wings, 19.12.2026):
+ * Die Liste unter Staffel 1 (52 Folgen) zählt bis 324, also ist Nr. 120 Folge 16 von Staffel 3, nicht von Staffel 1. Jede Staffel bekommt ihren Ausschnitt ab Folge 1,
+ * Staffel 1 behält nur ihre eigenen Folgen; Nummern hinter der letzten Kennung der Reihe (Super Wings Staffel 7 ff. ohne Kennung) entfallen. Nur wenn die Aufteilung belegt ist:
+ * der Titel ist die erste TV-Staffel seiner Reihe, und die Folgenzahlen aller Kennungen der Reihe sind die der ersten TMDB-Staffeln (`titles.episodes` = TMDB-Staffelgröße).
+ * Sonst bleibt die Liste, wie sie ist. Eine Staffel, die schon eine eigene Liste hat, behält sie.
+ */
+export function staffelListenAusAnhang(listen: WikiListen, titles: Map<number, Title>, tmdb: TmdbFolgenRoh): WikiListen {
+  const aus: WikiListen = { ...listen }
+  for (const [id, w] of Object.entries(listen)) {
+    const titel = titles.get(Number(id))
+    if (!w.anhang || !titel?.episodes) continue
+    const reihe = staffelReihe(titel, titles)
+    const groessen = tmdbStaffelGroessen(tmdb[id])
+    if (reihe.length < 2 || reihe[0]!.id !== titel.id || !reihe.every((t, i) => groessen[i] === t.episodes)) continue
+    let versatz = 0
+    for (const t of reihe) {
+      const bis = versatz + t.episodes!
+      const folgen = w.folgen.filter((f) => f.nr > versatz && f.nr <= bis).map((f) => ({ ...f, nr: f.nr - versatz }))
+      const abHier = w.anhang.ab - versatz
+      const tmdbTeil = abHier <= 1
+      const anhang = !tmdbTeil && abHier <= t.episodes! ? { ab: abHier, url: w.anhang.url } : undefined
+      if (t.id === titel.id) aus[id] = { seite: w.seite, ...(w.url ? { url: w.url } : {}), folgen, ...(anhang ? { anhang } : {}) }
+      else if (!listen[String(t.id)] && folgen.length) {
+        aus[String(t.id)] = tmdbTeil
+          ? { seite: 'TMDB', url: w.anhang.url, folgen }
+          : { seite: w.seite, ...(w.url ? { url: w.url } : {}), folgen, ...(anhang ? { anhang } : {}) }
+      }
+      versatz = bis
+    }
+  }
+  return aus
+}

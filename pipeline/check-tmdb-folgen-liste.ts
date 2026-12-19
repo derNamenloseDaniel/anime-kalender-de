@@ -7,6 +7,8 @@
 import { folgenListen } from './bau/08-news-tv.ts'
 import { releasesAusTvProgramm } from './lib/tv-termine.ts'
 import { tmdbFolgenListen, wikiMitTmdbAnhang } from './lib/tmdb-folgen-liste.ts'
+import { staffelListenAusAnhang } from './lib/staffel-listen.ts'
+import type { WikiListen } from './lib/tv-termine.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -52,6 +54,35 @@ pruefe('Anhang: TMDB zählt Halbfolgen (Bereich bis 4 trifft 2 von 4): kein Anha
 pruefe('Anhang: TMDB zählt um zwei versetzt (Bereich bis 3 trifft 2 von 3): kein Anhang', mitAn.versetzt === wikiAn.versetzt, nrDt('versetzt'))
 pruefe('Anhang: Wikipedia zählt franchiseweit (beginnt nicht bei 1): kein Anhang', mitAn.franchise === wikiAn.franchise, nrDt('franchise'))
 pruefe('Anhang: Kennung ohne TMDB-Liste bleibt unverändert', wikiMitTmdbAnhang({ x: wikiAn.kurz }, {}).x === wikiAn.kurz)
+
+// Aufteilen auf die Staffel-Kennungen (Super Wings): Liste unter Staffel 1 zählt franchiseweit, jede Kennung bekommt ihren Ausschnitt ab Folge 1.
+const staffeln = (groessen: number[]) => ({ tmdbId: 9, folgen: groessen.flatMap((n, s) => Array.from({ length: n }, (_, e) => ({ s: s + 1, e: e + 1, titel: `S${s + 1}E${e + 1}` }))) })
+const staffelTitel = (franchise: number, ...folgen: number[]) =>
+  new Map<number, Title>(folgen.map((episodes, i) => [franchise + i, { id: franchise + i, franchiseId: franchise, format: 'TV', episodes, jpYear: 2014 + i } as Title]))
+const liste3 = (...anzahl: number[]) => anzahl.flatMap((n, s) => Array.from({ length: n }, (_, e) => ({ nr: 0, dt: `S${s + 1}E${e + 1}` }))).map((f, i) => ({ ...f, nr: i + 1 }))
+const teilen = (id: number, titelListe: Map<number, Title>, groessen: number[], wiki: ReturnType<typeof liste3>, ab: number) =>
+  staffelListenAusAnhang({ [id]: { seite: 'Test (Anime)/Episodenliste', folgen: wiki, anhang: { ab, url: 'https://www.themoviedb.org/tv/9' } } }, titelListe, { [id]: staffeln(groessen) })
+const nrDtListe = (l: WikiListen[string] | undefined) => l?.folgen.map((f) => `${f.nr}:${f.dt}`).join()
+// Reihe 100: Staffeln 3 + 2 + 2 Folgen, Liste 1 bis 9 (Wikipedia 1 bis 5, TMDB ab 6); Nr. 8 und 9 gehören keiner Kennung.
+const geteilt = teilen(100, staffelTitel(100, 3, 2, 2), [3, 2, 2, 5], liste3(3, 2, 2, 2), 6)
+pruefe('Aufteilen: Staffel 1 behält Nr. 1 bis 3, Wikipedia-Seite, kein Anhang', nrDtListe(geteilt['100']) === '1:S1E1,2:S1E2,3:S1E3' && geteilt['100']?.seite === 'Test (Anime)/Episodenliste' && geteilt['100'].anhang === undefined, geteilt['100'])
+pruefe('Aufteilen: Staffel 2 (Nr. 4, 5 der Liste) zählt ab 1, Wikipedia-Seite', nrDtListe(geteilt['101']) === '1:S2E1,2:S2E2' && geteilt['101']?.seite === 'Test (Anime)/Episodenliste' && geteilt['101'].url === undefined, geteilt['101'])
+pruefe('Aufteilen: Staffel 3 (Nr. 6, 7, nur TMDB) zählt ab 1, Seite TMDB mit Adresse', nrDtListe(geteilt['102']) === '1:S3E1,2:S3E2' && geteilt['102']?.seite === 'TMDB' && geteilt['102'].url === 'https://www.themoviedb.org/tv/9', geteilt['102'])
+pruefe('Aufteilen: Nr. 8 und 9 ohne Kennung entfallen, keine vierte Liste', geteilt['103'] === undefined && Object.keys(geteilt).join() === '100,101,102', Object.keys(geteilt))
+// Zweite Reihe 200: Staffeln 3 + 3, Wikipedia 1 bis 4, TMDB ab 5: Staffel 2 enthält den Übergang (Wikipedia Folge 1, TMDB Folge 2 und 3).
+const grenzfall = teilen(200, staffelTitel(200, 3, 3), [3, 3], liste3(4, 2), 5)
+pruefe('Aufteilen (Übergang): Staffel 2 nennt Wikipedia-Seite und den Anhang ab Folge 2', nrDtListe(grenzfall['201']) === '1:S1E4,2:S2E1,3:S2E2' && grenzfall['201']?.anhang?.ab === 2 && grenzfall['201'].seite === 'Test (Anime)/Episodenliste', grenzfall['201'])
+const eigeneListe = { seite: 'RTL+', url: 'https://plus.rtl.de/x', folgen: [{ nr: 1, dt: 'Eigen' }] }
+const mitEigener = staffelListenAusAnhang({ ...teilen(100, staffelTitel(100, 3, 2, 2), [3, 2, 2, 5], liste3(3, 2, 2, 2), 6), 101: eigeneListe }, staffelTitel(100, 3, 2, 2), { 100: staffeln([3, 2, 2, 5]) })
+pruefe('Aufteilen: eine Staffel mit eigener Liste behält sie', mitEigener['101'] === eigeneListe, mitEigener['101'])
+const ohneAnhang = { 100: { seite: 'Test (Anime)/Episodenliste', folgen: liste3(3, 2, 2) } }
+pruefe('Aufteilen: Liste ohne Anhang bleibt unverändert (gleicher Zeiger)', staffelListenAusAnhang(ohneAnhang, staffelTitel(100, 3, 2, 2), { 100: staffeln([3, 2, 2]) }) [100] === ohneAnhang[100])
+const falscheGroessen = teilen(100, staffelTitel(100, 3, 2, 2), [3, 3, 1, 5], liste3(3, 2, 2, 2), 6)
+pruefe('Aufteilen: TMDB-Staffelgrößen (3, 3, 1) passen nicht zu den Kennungen (3, 2, 2): keine Aufteilung', falscheGroessen['100']?.folgen.length === 9 && falscheGroessen['101'] === undefined, Object.keys(falscheGroessen))
+const zweite = teilen(101, staffelTitel(100, 3, 2, 2), [3, 2, 2, 5], liste3(3, 2, 2, 2), 6)
+pruefe('Aufteilen: Liste unter der zweiten Staffel (nicht der ersten der Reihe): keine Aufteilung', zweite['101']?.folgen.length === 9 && zweite['102'] === undefined, Object.keys(zweite))
+const einzelne = teilen(300, staffelTitel(300, 9), [9, 5], liste3(9, 2), 10)
+pruefe('Aufteilen: Reihe mit nur einer Staffel: keine Aufteilung', einzelne['300']?.folgen.length === 11 && einzelne['301'] === undefined, Object.keys(einzelne))
 
 const folge = (nr: number, de: string) => ({ nr, de })
 const dateien: Record<string, unknown> = {

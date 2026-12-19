@@ -1,0 +1,4 @@
+## Schleier hinter Fenstern: `ak-schleier-*` (02.12.2026)
+
+- Ein schwarzer Schleier (Fenster-Hintergrund, Kino, Installationsfrage, Filterfeld) heißt `bg-ak-schleier-<NN>`, NN = Deckkraft in Prozent: 30 (Filterfeld), 40 (Detail-Panel), 70 (Installationsfrage), 80 (Kino); `ring-ak-schleier-15` ist der feine Rand um die Flagge. Definiert in `web/src/styles.css` (`:root`, ein Wert für beide Themen, `color-mix(in oklab, #000 NN%, transparent)` wie Tailwinds `black/NN`) und im `@theme inline` als `--color-ak-schleier-NN`.
+- Gemessen 02.12.2026: Screenshots der fünf Klassen alt (`bg-black/30…80`, `ring-black/15`) und neu über Streifengrund, hell und dunkel, sind Byte für Byte gleich. `black/` in `web/src` sank von 5 auf 0 (`node tools/design-klassen.mjs --liste`); ein neuer Schleier nimmt eine vorhandene Stufe, nie `black/NN`.

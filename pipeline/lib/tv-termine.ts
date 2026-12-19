@@ -36,8 +36,12 @@ export type WikiListen = Record<string, {
   folgen: WikiFolge[]
   /** aniSearch-Liste für Folgentitel, die `folgen` nicht führt (`mitAnisearchErsatz`). */
   ersatz?: WikiFolge[]
+  /** `folgen` enthält ab Nummer `ab` TMDB-Folgen (`wikiMitTmdbAnhang`); `url` ist die TMDB-Seite dazu. */
+  anhang?: { ab: number; url: string }
   /** ADN-Folgentitel, die weder `folgen` noch `ersatz` führen — nur für die Nummer einer Sendung, nach beiden (`adnFolgenListe`). */
   adn?: WikiFolge[]
+  /** Die Liste ist der Ausschnitt einer franchiseweit durchgezählten Liste (`staffelListenAusAnhang`); Sendungen, die dorthin umgehängt werden, brauchen belegte Folgen davor (`sendungenHalten`). */
+  aufgeteilt?: true
 }>
 
 /**
@@ -78,6 +82,13 @@ const slugTeil = (s: string) =>
 
 const JAHRESZEIT: Record<string, number> = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
 
+/** Die TV-Staffeln (mit Folgenzahl) der Reihe von `title`, nach Ausstrahlung sortiert. */
+export function staffelReihe(title: Title, titles: Map<number, Title>): Title[] {
+  return [...titles.values()]
+    .filter((t) => t.franchiseId === title.franchiseId && t.format === 'TV' && t.episodes)
+    .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0))
+}
+
 /**
  * **Eine Nummer jenseits der Staffel gehört in die nächste** (19.09.2026). ProSieben MAXX
  * zeigt „Solo Leveling" mit „Das war dir wohl nicht bewusst" — bei TMDB Folge 14 einer
@@ -92,9 +103,7 @@ function spaetereStaffel(
   bis: number,
   titles: Map<number, Title>,
 ): { title: Title; versatz: number } | undefined {
-  const reihe = [...titles.values()]
-    .filter((t) => t.franchiseId === title.franchiseId && t.format === 'TV' && t.episodes)
-    .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0))
+  const reihe = staffelReihe(title, titles)
   const start = reihe.findIndex((t) => t.id === title.id)
   if (start < 0) return undefined
   let versatz = 0
@@ -337,6 +346,7 @@ export function sendungNeuZuordnen(
   const werkTafeln = new Map<number, Map<string, number[]>>()
   const werkTafel = (id: number, reiheTitel: Title[]) => werkTafeln.get(id) ?? werkTafeln.set(id, einzelwerkeJeUntertitel(reiheTitel)).get(id)!
   return sendungen.map((s) => {
+    if (s.bleibt) return s
     const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
     const t = titles.get(s.titleId)
@@ -420,6 +430,8 @@ interface Nummerierung {
   mitWiki: boolean
   /** Sendungen, die die Liste keiner Folge zuordnet (nur bei `mitWiki`): ohne Nummer, nicht in `observed`. */
   ohneNummer: number
+  /** Mindestens eine Nummer liegt im TMDB-Anhang der Wikipedia-Liste (`wikiMitTmdbAnhang`). */
+  ausAnhang: boolean
   /** Die Nummern stammen aus den ADN-Folgentiteln, nicht aus der führenden Liste. */
   ausAdn: boolean
   sichtungen: TvSendung[]
@@ -487,7 +499,8 @@ function nummeriereGruppe(
     n = zaehleOhneListe(sichtungen, observed, zeitJeFolge)
   }
   const ohneNummer = mitWiki ? zugeordnet.length - vergeben.length : 0
-  return { title, mitWiki, ohneNummer, ausAdn: mitWiki && ausAdn !== undefined && zugeordnet === ausAdn, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
+  const ausAnhang = mitWiki && ausAdn === undefined && wikiListe?.anhang !== undefined && vergeben.some((v) => v >= wikiListe.anhang!.ab)
+  return { title, mitWiki, ohneNummer, ausAnhang, ausAdn: mitWiki && ausAdn !== undefined && zugeordnet === ausAdn, sichtungen, observed, zeitJeFolge, ersteDeutsch, ab, n }
 }
 
 /** Herkunftstext und Quellen: tv.de für die Sender aus `TVDE_SENDER`, sonst das RTL+-Programm; mit Liste kommt ihre Seite hinzu. */
@@ -497,13 +510,15 @@ function herkunftUndQuellen(
   wikiListe: WikiListen[string] | undefined,
   ohneNummer = 0,
   ausAdn = false,
+  ausAnhang = false,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
   const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
   const quelleName = ausAdn ? 'den Folgentiteln von ADN' : wikiListe?.url ? wikiListe.seite : 'der Episodenliste der Wikipedia'
-  const nr = !mitWiki ? '' : ` Folgennummern aus ${quelleName}.${teil}`
-  const wikiQuelle = !mitWiki ? [] : ausAdn ? ['https://animationdigitalnetwork.com/de'] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`]
+  const anhangName = ausAnhang && wikiListe?.anhang ? `, ab Folge ${wikiListe.anhang.ab} aus TMDB` : ''
+  const nr = !mitWiki ? '' : ` Folgennummern aus ${quelleName}${anhangName}.${teil}`
+  const wikiQuelle = !mitWiki ? [] : ausAdn ? ['https://animationdigitalnetwork.com/de'] : [wikiListe!.url ?? `https://de.wikipedia.org/wiki/${encodeURI(wikiListe!.seite.replace(/ /g, '_'))}`, ...(ausAnhang && wikiListe?.anhang ? [wikiListe.anhang.url] : [])]
   return tvde
     ? {
         herkunft: `Automatisch aus dem TV-Programm von tv.de (${liste.length} Sendungen gesichtet).${nr}`,
@@ -545,7 +560,7 @@ function tvReleaseAusGruppe(
     ...(mitWiki ? { folgenBelegt: true } : {}),
     ...(mitWiki && Object.keys(ersteDeutsch).length ? { ersteDeutsch } : {}),
     year: Number(erste.start.slice(0, 4)),
-    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer, nm.ausAdn),
+    ...herkunftUndQuellen(liste, mitWiki, wikiListe, nm.ohneNummer, nm.ausAdn, nm.ausAnhang),
     automatisch: true,
   }
 }

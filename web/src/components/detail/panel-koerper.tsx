@@ -49,7 +49,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
   const keywords = s.allKeywords ? title.keywords : title.keywords.slice(0, KEYWORD_PREVIEW)
   return (
     <div className="relative flex flex-col gap-3 px-4 pb-8">
-      {/* Antwortzeile: erster Block nach der Bühne; der Kino-Banner trägt die Auskunft, dann schweigt der Kasten (design-regeln.md, „Detail-Panel“). */}
+      {/* Antwortzeile: erster Block nach der Bühne; der Kino-Banner trägt die Auskunft, dann schweigt der Kasten (design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“). */}
       {title && a.kinoRelease && <KinoBanner release={a.kinoRelease} title={title} today={today} t={t as never} />}
       <AntwortBereichOderNichts
         antwort={a.antwort}
@@ -94,7 +94,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
           />
         }
       />
-      {/* Reihenfolge der Abschnitte und ihre Gründe (Bedingungsblöcke sichtbar schließen, Termine nur bei Bevorstehendem): design-regeln.md, „Detail-Panel“. */}
+      {/* Reihenfolge der Abschnitte und ihre Gründe (Bedingungsblöcke sichtbar schließen, Termine nur bei Bevorstehendem): design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“. */}
       <TermineAbschnitt releases={releases} title={title} />
       <EckdatenAbschnitt
         title={title}

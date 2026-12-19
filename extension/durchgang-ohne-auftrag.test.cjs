@@ -12,7 +12,7 @@
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 
-const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8') + readFileSync(resolve(__dirname, 'netflix-dialog.js'), 'utf8') // Dialog seit dem Zerlegen in eigener Datei
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
   if (bedingung) return console.log(`  ✓ ${name}`)

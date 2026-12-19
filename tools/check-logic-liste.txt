@@ -830,6 +830,7 @@ pipeline/check-staffel-anzeige.ts
 pipeline/check-staffel-aufrufer.ts
 pipeline/check-jw-folgenlage-bau.ts
 pipeline/check-jw-folgenlage.ts
+pipeline/check-stand-vor-hinweis.ts
 pipeline/check-staffel-des-titels.ts
 pipeline/check-staffel-folge-tv.ts
 pipeline/check-staffel-gruppe.ts

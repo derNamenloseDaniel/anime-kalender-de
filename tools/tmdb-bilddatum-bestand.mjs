@@ -13,7 +13,7 @@ import { DATEIEN, erstesAuftreten, GitNetzFehler, verlaufAusGit } from './tmdb-b
 
 export const EXIT_NETZ = 3
 
-/** Rechnet alle Dateien nach; `optionen` (`wurzel`, `git`, `holen`) reicht an `verlaufAusGit` weiter. Gibt `{ code, aus, fehler }` zurück (Zeilen, nichts gedruckt). */
+/** Rechnet alle Dateien nach; `optionen` (`wurzel`, `git`, `holen`) reicht an `verlaufAusGit` weiter. Gibt `{ code, verstoesse, aus, fehler }` zurück (Zeilen, nichts gedruckt; `verstoesse` ist bei Netzfehler null: dann gibt es keine Zeile „VERSTÖSSE“). */
 export function pruefeBestand(wurzel, optionen = {}) {
   const aus = []
   const fehler = []
@@ -26,7 +26,7 @@ export function pruefeBestand(wurzel, optionen = {}) {
     } catch (e) {
       if (!(e instanceof GitNetzFehler)) throw e
       fehler.push(`  ? ${datei}: ${e.message}`, '\nTMDB-Bilddatum (Bestand): nicht prüfbar (Netz) — Git-Objekte nicht nachladbar; kein Urteil, bitte den Lauf wiederholen.')
-      return { code: EXIT_NETZ, aus, fehler }
+      return { code: EXIT_NETZ, verstoesse: null, aus, fehler }
     }
     let geprueft = 0
     for (const [id, e] of Object.entries(daten)) {
@@ -43,16 +43,16 @@ export function pruefeBestand(wurzel, optionen = {}) {
   }
   if (verletzt) {
     fehler.push(`\n${verletzt} Abrufdatum liegt nach dem Commit, der den Eintrag zuerst enthält.`)
-    aus.push(`VERSTÖSSE: ${verletzt}`)
-    return { code: 1, aus, fehler }
+    return { code: 1, verstoesse: verletzt, aus, fehler }
   }
-  aus.push('\nTMDB-Bilddatum (Bestand): kein Datum liegt nach seinem Commit.', 'VERSTÖSSE: 0')
-  return { code: 0, aus, fehler }
+  aus.push('\nTMDB-Bilddatum (Bestand): kein Datum liegt nach seinem Commit.')
+  return { code: 0, verstoesse: 0, aus, fehler }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { code, aus, fehler } = pruefeBestand(join(import.meta.dirname, '..'))
+  const { code, verstoesse, aus, fehler } = pruefeBestand(join(import.meta.dirname, '..'))
   for (const z of aus) console.log(z)
   for (const z of fehler) console.error(z)
+  if (verstoesse !== null) console.log(`VERSTÖSSE: ${verstoesse}`)
   process.exit(code)
 }

@@ -113,19 +113,19 @@ try {
   const lesen = () => inhalt(stand)
   const gruen = pruefeBestand(wurzel, { git: kulisse(lesen).git, holen: () => {} })
   assert.equal(gruen.code, 0)
-  assert.ok(gruen.aus.includes('VERSTÖSSE: 0'))
+  assert.equal(gruen.verstoesse, 0)
   assert.equal(gruen.aus.filter((z) => z.includes('1 datierte Einträge')).length, DATEIEN.length)
 
   stand = '2026-10-09'
   for (const { datei } of DATEIEN) writeFileSync(join(wurzel, datei), inhalt(stand))
   const rot = pruefeBestand(wurzel, { git: kulisse(lesen).git, holen: () => {} })
   assert.equal(rot.code, 1, 'Datum 09.10. nach Commit 07.10.: Verstoß')
-  assert.ok(rot.aus.includes(`VERSTÖSSE: ${DATEIEN.length}`))
+  assert.equal(rot.verstoesse, DATEIEN.length)
 
   const netz = pruefeBestand(wurzel, { git: kulisse(() => { throw fehlerMit(PROMISOR, 128) }).git, holen: () => {} })
   assert.equal(netz.code, EXIT_NETZ)
   assert.equal(EXIT_NETZ, 3)
-  assert.ok(!netz.aus.some((z) => z.includes('VERSTÖSSE')), 'kein „VERSTÖSSE: 0“ bei Netzfehler')
+  assert.ok(netz.verstoesse === null && ![...netz.aus, ...netz.fehler].some((z) => z.includes('VERSTÖSSE')), 'kein „VERSTÖSSE: 0“ bei Netzfehler')
   assert.ok(netz.fehler.some((z) => z.includes('nicht prüfbar (Netz)')))
 
   const anders = (...args) => { if (args[0] === 'log') throw fehlerMit('fatal: not a git repository', 128); return '' }

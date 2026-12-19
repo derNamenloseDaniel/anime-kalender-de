@@ -7,7 +7,7 @@ import { tmpdir } from "node:os"
 import { createHash } from "node:crypto"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, kontrolleVerdaechtig, leseBaumStand, probiereTests, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
+import { ausfuehrbareTests, baumZuruecksetzen, datenZuruecksetzen, kontrolleVerdaechtig, leseBaumStand, probiereTests, leseDatenStand, relativZuCwd, normalisiereListe, veraenderteDaten, beiSignal, beurteileRest, laufTest, normalisierePfad, planeMutant, raeumeFragmente, raeumeVerwaisteTmp, registriereSignale, rettePfad, rettePfadFremd, schlusszeile, SIGNALE, spieleOriginaleZurueck, stelleRestWieder, ueberlebendeZeile } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -655,10 +655,12 @@ process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
   writeFileSync(join(repo, "lose.txt"), "vorher unversioniert\n")
   writeFileSync(join(repo, "dirty.mjs"), "export const d = 1 // lokal geändert\n")
   const m = (name, ersetze) => ({ name, datei: "a.mjs", suche: "() => 1", ersetze })
+  const rettung = join(ordner, "rettung-tmp") // N-735: Rettungskopien des Läufers landen hier, nicht im echten /tmp
+  mkdirSync(rettung)
   const fahre = (mutanten) => {
     const liste = join(repo, "..", `${repo.split(/[\\/]/).pop()}-liste.json`)
     writeFileSync(liste, JSON.stringify(mutanten))
-    const r = spawnSync(process.execPath, [laeufer, liste, "--cwd", repo, "--timeout", "30", "--test", `${knoten} test.mjs`], { encoding: "utf8", stdin: "ignore", windowsHide: true, timeout: 120000 })
+    const r = spawnSync(process.execPath, [laeufer, liste, "--cwd", repo, "--timeout", "30", "--test", `${knoten} test.mjs`], { encoding: "utf8", stdin: "ignore", windowsHide: true, timeout: 120000, env: { ...process.env, TMPDIR: rettung, TEMP: rettung, TMP: rettung } })
     rmSync(liste)
     return { exit: r.status, aus: r.stdout + r.stderr }
   }
@@ -714,6 +716,10 @@ process.exit(f() === 4 ? 0 : f() === 1 ? 0 : 1)
   assert.equal(lies("kennz/vorab.json"), "schon vorher geändert\n", "vorher geänderte Datei auf ihren Stand von vorher zurück")
   assert.equal(lies("lose.txt"), "vorher unversioniert\n", "unversionierte Datei von vorher bleibt")
   assert.equal(lies("a.mjs"), "export const f = () => 1\n", "mutierte Datei wieder im Original")
+  // N-735: was die Wache verwirft, liegt vorher als Kopie vor (versionierte, unversionierte und vorher geänderte Datei: je ein Fall).
+  const gerettet = readdirSync(rettung).flatMap((d) => readdirSync(join(rettung, d)).map((f) => readFileSync(join(rettung, d, f), "utf8")))
+  for (const inhalt of ["{\"echt\":0}\n", "geheim\n", "1\n", "vom Mutanten\n"]) assert.ok(gerettet.includes(inhalt), `Rettungskopie fehlt: ${JSON.stringify(inhalt)}`)
+  assert.match(baum.aus, /wurzel\.enc wurde während des Laufs verändert; der Inhalt ist nach .* gerettet/, "die Rettung steht im Ausgabetext")
   const rest = spawnSync("git", ["status", "--porcelain", "-uall", "--", ".", ":!data"], { cwd: repo, encoding: "utf8", windowsHide: true, timeout: 60000 }).stdout.trimEnd()
   assert.equal(rest, " M dirty.mjs\n M kennz/vorab.json\n?? lose.txt", "git status außerhalb von data/ wie vor dem Lauf")
 
@@ -851,6 +857,67 @@ if (readFileSync("a.mjs", "utf8").includes("A = 0")) {
   lauf([mut[9]])
   assert.ok(!existsSync(verwaist), "Start hat den verwaisten Wegwerf-Ordner nicht entfernt")
   assert.deepEqual(readdirSync(tmpWurzel), [])
+}
+
+// N-735 (Befund N-702): Änderungen, die jemand WÄHREND des Laufs an Dateien macht, setzt der Läufer nie ohne Kopie zurück.
+{
+  const kopien = join(ordner, "rettung-unit")
+  const Buf = (t) => Buffer.from(t)
+  const lesen = (p) => readFileSync(p, "utf8")
+  const gleich = rettePfad("t/b.test.mjs", Buf("x"), Buf("x"), kopien)
+  assert.equal(gleich, null, "unveränderte Datei: keine Kopie")
+  assert.equal(rettePfad("t/gone.mjs", null, Buf("x"), kopien), null, "gelöschte Datei: nichts zu retten")
+  assert.equal(existsSync(kopien), false, "ohne Fund wird kein Ordner angelegt")
+  const k1 = rettePfad("t/b.test.mjs", Buf("neu"), Buf("alt"), kopien)
+  const k2 = rettePfad("t/c.test.mjs", Buf("neu2"), undefined, kopien)
+  assert.deepEqual([lesen(k1), lesen(k2)], ["neu", "neu2"], "geänderte und neue Datei: Inhalt gerettet")
+  assert.notEqual(k1, k2)
+  assert.equal(rettePfad("a/x.mjs", Buf("1"), undefined, kopien) === rettePfad("b/x.mjs", Buf("2"), undefined, kopien), false, "gleicher Dateiname in zwei Ordnern: zwei Kopien")
+  // Frühere Fälle dieser Datei (baumZuruecksetzen/datenZuruecksetzen im eigenen Prozess) haben schon Kopien angelegt: erst wegräumen.
+  rmSync(join(tmpdir(), `mutlauf-verworfen-${process.pid}`), { recursive: true, force: true })
+  // Rückspiel des Originals: nur ein Inhalt, der weder Mutant noch Original ist, wird gerettet.
+  const ziel = join(ordner, "rueck.mjs")
+  writeFileSync(ziel, "Mutant")
+  rettePfadFremd(ziel, Buf("Original"), "Mutant")
+  writeFileSync(ziel, "Original")
+  rettePfadFremd(ziel, Buf("Original"), "Mutant")
+  assert.equal(readdirSync(tmpdir()).filter((n) => n === `mutlauf-verworfen-${process.pid}`).length, 0, "Mutant oder Original: keine Kopie")
+  const eigener = join(tmpdir(), `mutlauf-verworfen-${process.pid}`)
+  writeFileSync(ziel, "Mutant plus Edit von Hand")
+  rettePfadFremd(ziel, Buf("Original"), "Mutant")
+  assert.deepEqual(readdirSync(eigener).map((n) => lesen(join(eigener, n))), ["Mutant plus Edit von Hand"], "fremde Änderung an der Zieldatei: Kopie")
+  rmSync(eigener, { recursive: true, force: true })
+
+  // Ende zu Ende: der Test-Befehl ändert mitten im Lauf eine vorab geänderte Testdatei und legt eine neue an (wie ein Bauer von Hand).
+  const repo = mkdtempSync(join(tmpdir(), "mutlaeufer-rettung-"))
+  const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", ...args], { cwd: repo, stdio: "ignore", timeout: 60000, windowsHide: true })
+  writeFileSync(join(repo, "a.mjs"), "export const f = () => 1\n")
+  writeFileSync(join(repo, "b.test.mjs"), "// eingecheckt\n")
+  writeFileSync(join(repo, "test.mjs"), `import { appendFileSync, writeFileSync } from "node:fs"
+import { f } from "./a.mjs"
+if (f() === 2) { appendFileSync("b.test.mjs", "// Edit mitten im Lauf\\n"); writeFileSync("c-neu.mjs", "// neu mitten im Lauf\\n"); appendFileSync("a.mjs", "// Edit an der mutierten Datei\\n") }
+process.exit(f() === 2 ? 1 : 0)
+`)
+  git("init", "-q")
+  git("add", "-A")
+  git("commit", "-q", "-m", "stand")
+  writeFileSync(join(repo, "b.test.mjs"), "// eingecheckt\n// uncommittete Test-Edit vor dem Lauf\n")
+  const rettung2 = join(ordner, "rettung-e2e")
+  mkdirSync(rettung2)
+  const listeDatei = join(ordner, "rettung-liste.json")
+  writeFileSync(listeDatei, JSON.stringify([{ name: "m2", datei: "a.mjs", suche: "() => 1", ersetze: "() => 2" }, { name: "m3", datei: "a.mjs", suche: "() => 1", ersetze: "() => 3" }]))
+  const r = spawnSync(process.execPath, [laeufer, listeDatei, "--cwd", repo, "--timeout", "30", "--test", `${knoten} test.mjs`], { encoding: "utf8", stdin: "ignore", windowsHide: true, timeout: 120000, env: { ...process.env, TMPDIR: rettung2, TEMP: rettung2, TMP: rettung2 } })
+  const aus = r.stdout + r.stderr
+  assert.equal(r.status, 1, `Schreiber im Arbeitsbaum bleibt ein Fehler des Laufs\n${aus}`)
+  assert.equal(readFileSync(join(repo, "b.test.mjs"), "utf8"), "// eingecheckt\n// uncommittete Test-Edit vor dem Lauf\n", "Stand vor dem Lauf bleibt: die uncommittete Änderung ist nicht verloren")
+  assert.equal(existsSync(join(repo, "c-neu.mjs")), false, "neue Datei zurückgesetzt wie bisher")
+  assert.equal(readFileSync(join(repo, "a.mjs"), "utf8"), "export const f = () => 1\n")
+  const dir = readdirSync(rettung2).find((n) => n.startsWith("mutlauf-verworfen-"))
+  assert.ok(dir, `keine Rettungskopie\n${aus}`)
+  const inhalte = readdirSync(join(rettung2, dir)).map((n) => readFileSync(join(rettung2, dir, n), "utf8")).sort()
+  assert.deepEqual(inhalte, ["// eingecheckt\n// uncommittete Test-Edit vor dem Lauf\n// Edit mitten im Lauf\n", "// neu mitten im Lauf\n", "export const f = () => 2\n// Edit an der mutierten Datei\n"].sort(), "die verworfenen Inhalte liegen als Kopie vor")
+  assert.match(aus, /b\.test\.mjs wurde während des Laufs verändert; der Inhalt ist nach .* gerettet/)
+  rmSync(repo, { recursive: true, force: true })
 }
 
 rmSync(ordner, { recursive: true, force: true })

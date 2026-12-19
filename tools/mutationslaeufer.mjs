@@ -414,7 +414,7 @@ function setzeZurueck(cwd, pfade, vorher, nachher, git, erlaubt, grund) {
     try {
       if (!erlaubt(pfad)) throw new Error(grund)
       const abs = join(cwd, pfad)
-      const davor = vorher.get(pfad)
+      const davor = vorherMitRettung(pfad, vorher, nachher) // N-735: nie ohne Kopie verwerfen
       if (davor?.bytes) writeFileSync(abs, davor.bytes)
       else if (davor || nachher.get(pfad).xy === "??") rmSync(abs, { force: true })
       else git(["checkout", "--", pfad])
@@ -538,7 +538,7 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen
       if (kontrolleVerdaechtig(z, Date.now() - start)) {
         z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe, Test prüft vermutlich nichts" }
       }
-      for (const [pfad, bytes] of originale) writeFileSync(pfad, bytes)
+      for (const [pfad, bytes] of originale) spieleDateiZurueck(pfad, bytes, plan.texte.get(pfad))
       const wache = pruefeDatenNach(opt.cwd, datenVorher)
       if (wache.daten.length > 0) {
         const text = befundText("in data/", wache.daten, wache.fehler)
@@ -754,6 +754,37 @@ export async function main(argv) {
     return schlecht > 0 ? 1 : 0
   } finally {
     if (zuruecksetzen().length > 0) throw new Error("Rückspiel kaputt: Dateien prüfen, Sicherungskopien `.mutlauf-orig` sind das Original")
+  }
+}
+
+// Rettungskopie (N-735, Befund N-702): Was jemand WÄHREND des Laufs an Dateien änderte, sah die Wache als Mutanten-Schreiber und setzte es still zurück.
+// Beides lässt sich nicht trennen, also liegt der Inhalt vor dem Überschreiben als Kopie in `<tmp>/mutlauf-verworfen-<pid>/` (Pfad auf stderr).
+export function rettePfad(pfad, jetzt, soll, ordner = join(tmpdir(), `mutlauf-verworfen-${process.pid}`)) {
+  if (!jetzt || (soll && soll.equals(jetzt))) return null
+  mkdirSync(ordner, { recursive: true })
+  const ziel = join(ordner, `${sha(Buffer.from(String(pfad))).slice(0, 8)}-${String(pfad).split(/[\\/]/).pop()}`)
+  writeFileSync(ziel, jetzt)
+  console.error(`mutationslaeufer: ${pfad} wurde während des Laufs verändert; der Inhalt ist nach ${ziel} gerettet, bevor der Läufer die Datei zurücksetzt`)
+  return ziel
+}
+
+function vorherMitRettung(pfad, vorher, nachher) {
+  rettePfad(pfad, nachher.get(pfad)?.bytes, vorher.get(pfad)?.bytes)
+  return vorher.get(pfad)
+}
+
+// Rückspiel einer mutierten Datei; Kopie vorher, wenn ihr Inhalt weder Mutant noch Original ist (jemand hat sie währenddessen geändert).
+function spieleDateiZurueck(pfad, original, mutantText) {
+  rettePfadFremd(pfad, original, mutantText)
+  writeFileSync(pfad, original)
+}
+
+export function rettePfadFremd(pfad, original, mutantText) {
+  try {
+    const jetzt = existsSync(pfad) ? readFileSync(pfad) : null
+    if (jetzt && mutantText !== undefined && !jetzt.equals(Buffer.from(mutantText))) rettePfad(pfad, jetzt, original)
+  } catch (e) {
+    console.error(`mutationslaeufer: Rettungskopie von ${pfad} fehlgeschlagen: ${e.message}`)
   }
 }
 

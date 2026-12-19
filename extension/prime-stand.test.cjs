@@ -6,6 +6,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
@@ -63,7 +64,7 @@ pruefe('vereinige: ohne lokale Folgenzahl gilt die des Workers', vereinige({}, f
 pruefe('vereinige: ohne Worker-Folgenzahl bleibt die lokale', vereinige(lokal, { B0ABCDEFGH: { staffeln: { 1: '✓' } } }).B0ABCDEFGH.folgen[1] === 12)
 pruefe('vereinige: ohne Worker-Stand bleibt der lokale', vereinige(lokal, null) === lokal)
 
-const amazon = readFileSync(__dirname + '/amazon.js', 'utf8')
+const amazon = amazonQuelltext()
 const disney = readFileSync(__dirname + '/disney.js', 'utf8')
 pruefe('amazon.js ruft dieselbe Cache-Adresse wie disney.js', amazon.includes('${WORKER}?zaehlen=1&nummern=1`') && disney.includes('${WORKER}?zaehlen=1&nummern=1`'))
 /*

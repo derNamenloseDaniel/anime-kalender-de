@@ -79,6 +79,7 @@ type BeobachterKlasse = new (rueckruf: () => void) => { observe: (el: Element, o
 
 /**
  * Meldet `messen` (ein Frame später), wenn die Spur scrollt, ihre Breite ändert oder Karten hinzukommen/wegfallen.
+ * Die erste Messung übernimmt der erste Rückruf des ResizeObservers (nach dem Layout, kein erzwungener Layout-Lauf); ohne ResizeObserver misst es sofort.
  * Letzteres braucht den MutationObserver: schrumpft nur der Inhalt (Suchtext), bleibt die Breite der Spur gleich
  * und der ResizeObserver schwiege (Daniel, 24.10.2026). Rückgabe: Aufräumfunktion.
  */
@@ -94,8 +95,17 @@ export function verfolgeSpur(
     id = rahmen.an(messen)
   }
   el.addEventListener('scroll', einmalProFrame, { passive: true })
-  const groesse = klassen.resize ? new klassen.resize(einmalProFrame) : undefined
+  // Erste Messung: Der erste Rückruf des ResizeObservers kommt nach dem Layout, vor dem Zeichnen — ohne erzwungenen Layout-Lauf im Commit.
+  // Ohne ResizeObserver gibt es diesen Rückruf nie, dann misst `verfolgeSpur` sofort.
+  let ersteMessungOffen = true
+  const groesseGeaendert = () => {
+    if (!ersteMessungOffen) return einmalProFrame()
+    ersteMessungOffen = false
+    messen()
+  }
+  const groesse = klassen.resize ? new klassen.resize(groesseGeaendert) : undefined
   groesse?.observe(el)
+  if (!groesse) messen()
   const karten = klassen.mutation ? new klassen.mutation(einmalProFrame) : undefined
   karten?.observe(el, { childList: true })
   return () => {

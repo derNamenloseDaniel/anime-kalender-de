@@ -165,6 +165,7 @@ pipeline/check-belegstaerke-justwatch.ts
 pipeline/check-belegstaerke.ts
 pipeline/check-bereich-auge-lauf.ts
 pipeline/check-bereich-auge.ts
+pipeline/check-berlin-zeit.ts
 pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
@@ -430,6 +431,7 @@ pipeline/check-hoechstens-ratsche.ts
 pipeline/check-horizonte-kachel.ts
 pipeline/check-horizonte-staffeln-bestand-lauf.ts
 pipeline/check-horizonte-staffeln.ts
+pipeline/check-jetzt-berlin-format.ts
 pipeline/check-ics-dtstamp.ts
 pipeline/check-ics-folgen.ts
 pipeline/check-ics-kopf.ts
@@ -1132,6 +1134,7 @@ pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
+pipeline/check-titles-eindeutschen-echt.ts
 pipeline/check-premiere-erstausgabe-regel.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts
@@ -1174,4 +1177,5 @@ pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
 pipeline/check-einrollen-hook.ts
+pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs

@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "berlin-zeit.ts:13 Tag im US-Format", "aenderungen": [{ "datei": "web/src/lib/berlin-zeit.ts", "zeile": 13, "suche": "new Intl.DateTimeFormat('sv-SE'", "ersetze": "new Intl.DateTimeFormat('en-US'" }], "tests": ["npx tsx pipeline/check-berlin-zeit.ts"] },
+  { "name": "berlin-zeit.ts:14 Uhrzeit in UTC", "aenderungen": [{ "datei": "web/src/lib/berlin-zeit.ts", "zeile": 14, "suche": "new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin'", "ersetze": "new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC'" }], "tests": ["npx tsx pipeline/check-berlin-zeit.ts"] },
+  { "name": "berlin-zeit.ts:13 Tagformat je Aufruf neu", "aenderungen": [{ "datei": "web/src/lib/berlin-zeit.ts", "zeile": 13, "suche": "tagFormat ??= new", "ersetze": "tagFormat = new" }], "tests": ["npx tsx pipeline/check-berlin-zeit.ts"] },
+  { "name": "berlin-zeit.ts:14 Zeitformat je Aufruf neu", "aenderungen": [{ "datei": "web/src/lib/berlin-zeit.ts", "zeile": 14, "suche": "zeitFormat ??= new", "ersetze": "zeitFormat = new" }], "tests": ["npx tsx pipeline/check-berlin-zeit.ts"] }
+]

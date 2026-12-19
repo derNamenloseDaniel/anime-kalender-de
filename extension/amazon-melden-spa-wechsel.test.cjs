@@ -11,6 +11,7 @@
  */
 const vm = require('node:vm')
 const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -19,7 +20,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js') + lies('prime-titel-abgleich.js')
+const quelle = amazonQuelltext() + lies('prime-titel-abgleich.js')
 const A = 'B0HKLZZ54Y'
 const B = 'B0GVN98MKW'
 const TITEL_A = "Devils' Crest"

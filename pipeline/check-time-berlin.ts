@@ -5,7 +5,7 @@
  * Die Soll-Werte sind eigene Literale (Kalender 2026–2028), nicht aus dem Prüfling berechnet. Läuft in `check:logic`.
  * Zweck: `shared/` läuft im Browser und im Bau; ein Fehler dort verschöbe Uhrzeiten in ICS/Kalender und Wochenansicht.
  */
-import { addMonths, formatDateLong, monthName, startOfMonth, startOfWeek, utcZeitInBerlin, weekdayIndex } from '../shared/time.ts'
+import { addMonths, berlinToUtc, formatDateLong, monthName, startOfMonth, startOfWeek, toIsoDate, utcZeitInBerlin, weekdayIndex } from '../shared/time.ts'
 
 const fehler: string[] = []
 let pruefungen = 0
@@ -106,6 +106,86 @@ const langdaten: Array<[string, string]> = [
   ['2026-10-10', '10. Oktober 2026'], // zweistellig, Tag gleich Monat
 ]
 for (const [tag, soll] of langdaten) erwarte(`formatDateLong ${tag}`, formatDateLong(tag), soll)
+
+/*
+ * toIsoDate und der Offset (N-666): 1996–2100 rechnet `shared/time.ts` mit der EU-Regel statt über Intl. Soll-Literale an beiden
+ * Sprüngen (Tageswechsel inklusive), dazu der Abgleich mit einem eigenen Intl-Formatierer des Tests an den Sprüngen jedes Jahres
+ * (alle 30 Minuten, ±3 Stunden) und quer durch alle Jahre (alle 7 h 13 min). Außerhalb (1995, 2101) und bei Bruchteilen von Sekunden
+ * bleibt der Intl-Weg: 1995 endete die Sommerzeit schon am letzten Sonntag im September.
+ */
+const isoTage: Array<[string, string]> = [
+  ['2026-03-28T22:59:59Z', '2026-03-28'], // Winter +1: 23:59:59
+  ['2026-03-28T23:00:00Z', '2026-03-29'], // Winter: Mitternacht
+  ['2026-03-29T00:59:59Z', '2026-03-29'], // eine Sekunde vor der Umstellung
+  ['2026-03-29T01:00:00Z', '2026-03-29'], // Umstellung: 03:00
+  ['2026-06-30T21:59:59Z', '2026-06-30'], // Sommer +2: 23:59:59
+  ['2026-06-30T22:00:00Z', '2026-07-01'], // Sommer: Mitternacht
+  ['2026-10-25T00:59:59Z', '2026-10-25'], // eine Sekunde vor der Rückstellung: Sommer 02:59:59
+  ['2026-10-25T22:59:59Z', '2026-10-25'], // Winter +1: 23:59:59
+  ['2026-10-25T23:00:00Z', '2026-10-26'], // Winter: Mitternacht
+  ['2026-12-31T23:00:00Z', '2027-01-01'], // Jahreswechsel
+  ['2027-03-27T23:00:00Z', '2027-03-28'], // 2027 Winter
+  ['2100-12-31T23:00:00Z', '2101-01-01'], // letztes Regeljahr
+  ['1996-10-26T22:00:00Z', '1996-10-27'], // erstes Regeljahr, Sommer vor der Rückstellung
+  ['1995-09-24T01:00:00Z', '1995-09-24'], // 1995: Rückstellung im September (Intl-Weg)
+  ['2101-06-30T22:00:00Z', '2101-07-01'], // nach 2100: Intl-Weg
+]
+for (const [utc, soll] of isoTage) erwarte(`toIsoDate ${utc}`, toIsoDate(new Date(utc)), soll)
+erwarte('toIsoDate Bruchteil von Sekunden vor Mitternacht', toIsoDate(new Date('2026-06-30T21:59:59.999Z')), '2026-06-30')
+erwarte('utcZeitInBerlin 1995 nach dem Septemberende: Winterzeit', utcZeitInBerlin('1995-10-01', '08:00'), '09:00')
+erwarte('utcZeitInBerlin 1995 davor: Sommerzeit', utcZeitInBerlin('1995-09-23', '08:00'), '10:00')
+erwarte('utcZeitInBerlin 1996 im Oktober vor dem Sonntag: Sommerzeit', utcZeitInBerlin('1996-10-26', '08:00'), '10:00')
+erwarte('utcZeitInBerlin 2101: Sommerzeit', utcZeitInBerlin('2101-07-01', '08:00'), '10:00')
+erwarte('berlinToUtc 00:00 im Sommer', berlinToUtc('2026-07-01', '00:00').toISOString(), '2026-06-30T22:00:00.000Z')
+erwarte('berlinToUtc 03:00 nach der Umstellung', berlinToUtc('2026-03-29', '03:00').toISOString(), '2026-03-29T01:00:00.000Z')
+erwarte('berlinToUtc 00:00 im Winter', berlinToUtc('2026-12-01', '00:00').toISOString(), '2026-11-30T23:00:00.000Z')
+
+/* Der Zweck: im Regeljahrbereich kein Intl-Aufruf mehr, außerhalb weiter (Zähler an der Prototyp-Methode). */
+const formatToPartsEcht = Intl.DateTimeFormat.prototype.formatToParts
+let intlAufrufe = 0
+Intl.DateTimeFormat.prototype.formatToParts = function (this: Intl.DateTimeFormat, d?: Date | number) {
+  intlAufrufe++
+  return formatToPartsEcht.call(this, d)
+}
+toIsoDate(new Date('2026-07-01T12:00:00Z'))
+utcZeitInBerlin('2026-07-01', '08:00')
+berlinToUtc('2026-07-01', '08:00')
+erwarte('Regeljahr: kein Intl-Aufruf in toIsoDate, utcZeitInBerlin, berlinToUtc', intlAufrufe, 0)
+toIsoDate(new Date('2101-07-01T12:00:00Z'))
+erwarte('nach 2100: toIsoDate fragt Intl (ein Aufruf)', intlAufrufe, 1)
+toIsoDate(new Date('1995-07-01T12:00:00Z'))
+erwarte('vor 1996: toIsoDate fragt Intl (zweiter Aufruf)', intlAufrufe, 2)
+utcZeitInBerlin('2026-07-01', '08:00')
+erwarte('Regeljahr: der Offset kommt aus der Regel, kein weiterer Intl-Aufruf', intlAufrufe, 2)
+toIsoDate(new Date('2100-07-01T12:00:00Z'))
+toIsoDate(new Date('1996-07-01T12:00:00Z'))
+erwarte('erstes (1996) und letztes (2100) Regeljahr gehören noch zur Regel, kein Intl-Aufruf', intlAufrufe, 2)
+Intl.DateTimeFormat.prototype.formatToParts = formatToPartsEcht
+
+const berlin = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+const bezug = (ms: number) => berlin.format(new Date(ms)) // „JJJJ-MM-TT HH:MM:SS“, unabhängig vom Prüfling
+/** Letzter Sonntag des Monats `m` (1–12) um 01:00 UTC, Millisekunden. */
+const sprung = (y: number, m: number) => {
+  for (let tag = 31; ; tag--) {
+    const t = Date.UTC(y, m - 1, tag, 1)
+    if (new Date(t).getUTCMonth() === m - 1 && new Date(t).getUTCDay() === 0) return t
+  }
+}
+let abweichungen = 0
+let proben = 0
+const probe = (ms: number) => {
+  proben++
+  if (toIsoDate(new Date(ms)) !== bezug(ms).slice(0, 10) && abweichungen++ < 5) fehler.push(`toIsoDate ${new Date(ms).toISOString()}: ${toIsoDate(new Date(ms))} statt ${bezug(ms).slice(0, 10)}`)
+  const tag = new Date(ms).toISOString().slice(0, 10)
+  const soll = bezug(ms).slice(11, 16)
+  const minuten = new Date(ms).getUTCHours() * 60 + new Date(ms).getUTCMinutes()
+  if (new Date(ms).getUTCSeconds() === 0 && utcZeitInBerlin(tag, `${String(Math.floor(minuten / 60)).padStart(2, '0')}:${String(minuten % 60).padStart(2, '0')}`) !== soll && abweichungen++ < 5) fehler.push(`utcZeitInBerlin ${new Date(ms).toISOString()} statt ${soll}`)
+}
+for (let y = 1994; y <= 2102; y++) {
+  for (const m of [3, 10]) for (let min = -180; min <= 180; min += 30) probe(sprung(y, m) + min * 60000)
+  for (let ms = Date.UTC(y, 0, 1); ms < Date.UTC(y + 1, 0, 1); ms += (7 * 60 + 13) * 60000) probe(ms)
+}
+erwarte(`Sprünge und Querschnitt 1994–2102 gegen eigenen Intl-Bezug (${proben} Zeitpunkte): Abweichungen`, abweichungen, 0)
 
 if (fehler.length) {
   console.error(`check-time-berlin: ${fehler.length} von ${pruefungen} Prüfungen fehlgeschlagen`)

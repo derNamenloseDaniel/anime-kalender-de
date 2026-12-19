@@ -17,8 +17,10 @@ import { fremdeBilder, KEINE_LESBARE, type BildLookup, type PlakatWahl } from '.
  */
 /** Handliste (Kennung → Grund), von Hand gepflegt, nicht von einem Lauf geschrieben. */
 export const COVER_BEKANNT_DATEI = 'data/cover-ohne-bekannt.json'
-/** Handliste `Kennung → Beleg` (`folgenFilm`): Die Folgenliste führt genau einen Film als Folge mehr als AniList zählt. */
+/** Handliste `Kennung → Beleg` (`folgenFilm`): Die Folgenliste führt einen Film als Folge mehr als AniList zählt; als Objekt `{ mehr, beleg }` bündelt sie `mehr` weitere AniList-Einträge. */
 export const FOLGEN_FILM_DATEI = 'data/folgenzahl-film-in-liste.json'
+
+export type FolgenFilmEintrag = string | { mehr: number; beleg: string }
 
 export type Gruppe = 'fehlend' | 'schwach' | 'falsch'
 export type Wer = `auto:${string}` | `hand:${string}` | 'daniel'
@@ -31,8 +33,8 @@ export interface Kontext {
   heute: string
   /** Kennung → Grund der Handliste (`COVER_BEKANNT_DATEI`): Titel, für die es nachweislich kein Cover gibt. */
   coverBekannt: Record<string, string>
-  /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt. */
-  folgenFilm: Record<string, string>
+  /** Kennung → Beleg der Handliste (`FOLGEN_FILM_DATEI`): Titel, deren Folgenliste einen Film als Folge mitführt (Text) oder `mehr` weitere AniList-Einträge bündelt (Objekt). */
+  folgenFilm: Record<string, FolgenFilmEintrag>
   /** Kennung → Grund der Einträge `ohneStudio` in `data/studio-von-hand.yaml`: Titel, die belegbar kein Animationsstudio haben. */
   studioOhne: Record<string, string>
   synopse: (id: number) => Synopse | undefined
@@ -120,12 +122,17 @@ function folgenzahlWiderspruch(t: Title, k: Kontext): boolean {
 
 /**
  * Zu Recht länger: Der Titel steht mit Beleg auf der Handliste `FOLGEN_FILM_DATEI`, die Folgenliste ist genau einen Eintrag länger als `episodes`
- * (der Film), und kein Termin nennt mehr Folgen als `episodes`. Weicht die Länge ab oder kommt ein Termin dazu, bleibt der Mangel offen.
+ * (der Film; Grund `film-in-liste`) oder, bei einem Objekt `{ mehr, beleg }`, genau `mehr` Einträge länger (aniSearch bündelt weitere AniList-Einträge in
+ * einem Eintrag; Grund `liste-buendelt`), und kein Termin nennt mehr Folgen als `episodes`. Weicht die Länge ab oder kommt ein Termin dazu, bleibt der Mangel offen.
  */
 function filmInListe(t: Title, k: Kontext): string | undefined {
   const n = t.episodes ?? 0
+  const eintrag = k.folgenFilm[t.id]
   const terminZuViele = (k.releases.get(t.id) ?? []).some((r) => r.releaseType !== 'disc' && (r.schedule?.episodeCount ?? 0) > n)
-  return k.folgenFilm[t.id] && !terminZuViele && listenLaenge(t, k) === n + 1 ? 'film-in-liste' : undefined
+  if (!eintrag || terminZuViele) return undefined
+  const buendel = typeof eintrag === 'object'
+  const mehr = buendel ? eintrag.mehr : 1
+  return listenLaenge(t, k) === n + mehr ? (buendel ? 'liste-buendelt' : 'film-in-liste') : undefined
 }
 
 /** Streaming-Termine mit Quelle, die begonnen haben, ohne dass der Titel einen Weg zu dieser Plattform führt. */

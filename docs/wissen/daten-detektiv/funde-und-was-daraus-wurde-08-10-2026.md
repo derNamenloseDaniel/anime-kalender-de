@@ -1,0 +1,22 @@
+## Funde und was daraus wurde (08.10.2026)
+
+- **DD-06** — drei der sechs (BeyWheelz, Rick and Morty: The Anime, Titipo 2) standen mit ihrem aniSearch-Zwilling (`10 000 000 + aniSearch-Kennung`) längst im Hauptbestand:
+  Fehlalarm, die Regel kennt den Zwilling jetzt. Fullmetal Alchemist 4-koma: JustWatch führt unter der Serie auch ihre Specials, de-Ton gehört der Hauptserie — JustWatch zählt
+  für Specials nicht. Our Last Crusade S2: der Handbeleg trägt `nichtImBestand` und die Notiz „Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"; Crunchyrolls Katalog führt die Staffel
+  ohne de-DE, aniSearch nennt Deutsch ohne „vertont" — nicht geändert. **Echt: Scott Pilgrim hebt ab** — `fetch-anisearch-eintraege.ts` hielt jede von einem AniList-Titel getragene Kennung
+  für bekannt, auch wenn der AniList-Titel nur im Katalog hinter dem Toggle lag; der Eintrag, aus dem der Hauptbestand-Titel entsteht, wurde nie geholt. Behoben (`durchAnilistBekannt`),
+  vier Einträge nachgeholt (18828 `d`; 13018, 19993, 20477 `p`).
+- **DD-02/DD-19, 86** — der Sammelartikel nannte 23 Folgen für ADN-Serie 1423 und hing sie samt Termin an Staffel 1 (11 Folgen); die automatischen Releases tragen immer eine `herkunft`,
+  und damit entging die Zahl der Ergebnisprüfung (Faktor 2). Die ADN-Blöcke (`adn-1423-s1-20261008-…`) stehen in keiner der beiden ADN-Dateien mehr (`adn.json` vom 08.10. 04:10 UTC, `adn-catalog.json` vom 05.10.: Serie 1423 nicht darin; warum sie
+  aus dem Kalender verschwand, ist nicht geklärt — der Katalogendpunkt liefert bekanntlich nur einen Teil der Serien). Jetzt zwei kuratierte Einträge unter den alten Slugs (11 + 12 = 23 laut ADN-Folgenliste, `firstEpisodeNumber: 12`),
+  dazu `zeitplanAusVorschlag`: eine Zahl über `folgenzahlUeberWerk` wird nicht übernommen. Wolf’s Rain (ADN: 30 Folgen mit `vde`, AniList 26) und Sankarea (13 / 12) tragen die Zahl ihrer Quelle, nicht geändert.
+  **Befund (08.10.2026 offen, behoben 03.12.2026, #5768): Clannad bei ADN** — Block „Staffel 1" (24 Folgen, Folge 24 „Tomoyo After") ist Clannad, Block „Staffel 2" (25, „Kyô After") After Story; `ordneBloeckeZuStaffeln`
+  ordnet 24 → After Story (24) und 25 → Clannad (23): vertauscht, einschließlich der Adresse `…/655?s=2` am Titel Clannad. Ein Umbau der Zuordnung verändert alle ADN-Serien und braucht eigenen Commit mit Vorher/Nachher.
+  **Behoben 03.12.2026 (#5768, nach `zug` gemergt):** `ordneNachPosition` (`pipeline/lib/adn.ts`, von `ordneBloeckeZuStaffeln` zuerst gefragt) ordnet die Blöcke 1:1 nach Position zu, wenn ihre Zahl der Staffelzahl gleicht und jede Blockgröße höchstens `max(2, 10 %)` von der Staffelfolgenzahl abweicht; sonst gilt die Summensuche wie zuvor. Zusicherung `pipeline/check-adn-staffeln.ts` (Clannad 24/25 gegen 23/24 ergibt Staffel 1 | 2, beide `unscharf`; Regression SAO). DD-02 führt Clannad am 04.12.2026 nicht mehr (`--nur DD-02`: 9 Treffer, ohne Clannad).
+- **DD-13** — The Last und Boruto: zwei Sendungen am Abend und in der Nacht sind eine Wiederholung desselben Films. `releasesAusTvProgramm` zählt für `MOVIE` mit höchstens einer Folge nur die erste Sendung (die anderen stehen unter `sendungen`).
+- **DD-11** — 13 Katalogaufnahmen (Disney+, ADN, Joyn, Prime) tragen jetzt `dateMeaning: available-from`; `CuratedEntry` kennt das Feld.
+- **DD-17** — alle acht Meldungen sind `zurueckgezogen` (Verlauf, `lib/news-verlauf.ts`): das ist Absicht, keine Lücke. Die Regel zählt nur noch Meldungen, die weder abgelöst noch zurückgezogen sind.
+  Bei 86 war „zurückgezogen" falsch (der Termin blieb), die zwei Meldungen zeigen wieder auf vorhandene Slugs.
+- **DD-01** — Lycoris Recoil: Crunchyrolls Katalog datiert Folge 6 auf 06.08.2022 16:00 UTC, vor Folge 5; Quelle, kein Rechenfehler — als belegtes Anbieterdatum ausgenommen.
+- **DD-19 (Rest)** — Hände weg, Kotesashi-kun und Kamisama Kiss (Prime/Aniverse-Kanal): Termin ohne Weg, ein Weg entsteht nur aus einer Messung; bleibt in `detektiv-bekannt.json`.
+  **Stand 04.12.2026:** `--nur DD-19` meldet 0 von 610 Terminen. Kotesashi-kun (187331), Kamisama Kiss (14713) und Snowball Earth (196144) tragen heute einen Prime-Weg und `platformUrl` am Termin; Trinity Seven Heavens Library (103631) und Yandere Dark Elf (180829) haben weiter keinen Weg, die Regel nimmt Aniverse-Kanal-Termine mit belegter deutscher Fassung seit #5822 (03.12.2026) aus (`terminOhneWeg`, `tools/daten-detektiv/regeln-quellen.ts`). Der Schlüssel `auto-103631-primevideo` steht noch in `detektiv-bekannt.json`; `--wache` meldet ihn als „tot“ (#5825).

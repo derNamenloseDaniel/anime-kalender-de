@@ -1,6 +1,6 @@
 # Wochenwache 19.12.2026 (N-653): 0 neue Funde, 4 tote Schlüssel, `--wache` kennt die offene Disc-Liste
 
-Eigene Datei, weil `daten-detektiv.md` über 5 KB liegt und nicht wachsen darf (`tools/md-groesse.mjs`); Vorgänger: die Abschnitte „Wochenwache 11.12.2026“ und „12.12.2026“ dort, die Tabelle „Regel-Tabelle“ trägt den Stand 18.12.
+Eigene Datei, weil `daten-detektiv/wochenwache-11-12-2026-24-neue-funde-dd-10-dd-02-dd-16-dd-19.md` über 5 KB liegt und nicht wachsen darf (`tools/md-groesse.mjs`); Vorgänger: die Abschnitte „Wochenwache 11.12.2026“ und „12.12.2026“ dort, die Tabelle „Regel-Tabelle“ trägt den Stand 18.12.
 
 `npm run detektiv -- --heute 2026-12-19` und `--wache` am Stand `origin/zug` vom 19.12.2026. Datenstand laut Werkzeug: `public/data` vom 18.12.2026 23:13 UTC, jüngste Handdaten 19.12. 00:21 (ÄLTER: Funde können schon behoben sein); der Bau wurde nicht neu gefahren.
 

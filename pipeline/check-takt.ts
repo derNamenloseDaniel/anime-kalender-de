@@ -61,6 +61,20 @@ pruefe('zwei Pausen für 21 Tage → 7 Tage Takt; ohne passende skipDates bleibt
 const reihenfolge = taktTage({ observed: { '4': addDays(A, 15), '3': addDays(A, 14), '1': A, '2': addDays(A, 7) } })
 pruefe('Reihenfolge der Eingabe ist egal', reihenfolge.map((t) => t.art ?? '-').join() === '-,-,folgetag' && reihenfolge[2]!.vorFolge === 3 && reihenfolge[2]!.abstand === 1, reihenfolge)
 
+/* 1b. N-601: ganze Einträge und Reihenfolgen, die die Sortierungen und Felder in shared/takt.ts festnageln. */
+const eintraege = (paare: [number, number][]) => JSON.stringify(taktTage({ observed: beob(paare) }))
+pruefe(
+  'Eintrag: alle Felder, Folgen 9 und 10 am selben Tag stehen in Zahlenreihenfolge (nicht als Text)',
+  eintraege([[8, 0], [9, 7], [10, 7]]) === '[{"tag":"2026-03-11","von":9,"bis":10,"anzahl":2,"vorFolge":8,"abstand":7,"abweichend":true,"art":"doppelt"}]',
+  eintraege([[8, 0], [9, 7], [10, 7]]),
+)
+pruefe(
+  'Folge 10 am Starttag vor Folge 9 am Starttag: die letzte Folge des Tages ist 10, die nächste Folge 11 schließt an',
+  eintraege([[9, 0], [10, 0], [11, 7]]) === '[{"tag":"2026-03-11","von":11,"bis":11,"anzahl":1,"vorFolge":10,"abstand":7,"abweichend":false}]',
+  eintraege([[9, 0], [10, 0], [11, 7]]),
+)
+pruefe('Sendetag: kam ein anderer Wochentag zuerst, zählt trotzdem die Mehrheit (Donnerstag), der Freitag danach ist „folgetag“', art([[1, 0], [2, 8], [3, 15], [4, 16]]) === '-,-,folgetag', art([[1, 0], [2, 8], [3, 15], [4, 16]]))
+
 /* 2. „Takt unklar“: die letzten drei Folgen-Tage entscheiden; danach trägt der Takt wieder. */
 const nachFolgetag = (regelTage: number): [number, number][] => [[1, 0], [2, 1], ...Array.from({ length: regelTage }, (_, i) => [3 + i, 8 + 7 * i] as [number, number])]
 pruefe('Folgetag als letzter Tag: unklar', taktUnklar({ observed: beob(nachFolgetag(0)) }))

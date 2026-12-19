@@ -1,0 +1,49 @@
+[
+ {
+  "name": "Kontrolle",
+  "aenderungen": []
+ },
+ {
+  "name": "shared/takt.ts:57 Zahl 1 → 0 (b[1] im Sortiervergleich)",
+  "aenderungen": [
+   {
+    "datei": "shared/takt.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 57,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-takt.ts"
+  ]
+ },
+ {
+  "name": "shared/takt.ts:71 Parameter am Aufrufort entfernt nummern.sort (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "shared/takt.ts",
+    "suche": "nummern.sort((a, b) => a - b)",
+    "ersetze": "nummern.sort()",
+    "zeile": 71
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-takt.ts"
+  ]
+ },
+ {
+  "name": "shared/takt.ts:98 Objekt-Eigenschaft entfernt anzahl",
+  "aenderungen": [
+   {
+    "datei": "shared/takt.ts",
+    "suche": "anzahl",
+    "ersetze": "...{}",
+    "zeile": 98
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-takt.ts"
+  ]
+ }
+]

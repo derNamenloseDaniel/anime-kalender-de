@@ -87,5 +87,19 @@ const kaputt3 = roh(packeKachel(d))
 kaputt3.events.pop()
 pruefe('Packform-Prüfung wird rot bei fehlendem Termin', pruefePackform(d, kaputt3).length > 0)
 
+/* N-601: Stellen, die die Mutationsprobe offenließ. Soll-Werte stehen als Literale da; gepackt wird hier ohne JSON-Umweg, damit auch Schlüssel mit Wert `undefined` auffallen. */
+const direkt = (r: Release) => packeKachel(datei([r], [])).releases[0]!.schedule!.observed as unknown
+const zehnBisElf = { 8: '2026-10-05', 9: '2026-10-12', 10: '2026-10-19', 11: '2026-10-26' }
+pruefe('Reihe: Folgen 8 bis 11 (zwei- und einstellig gemischt) werden nach Zahl sortiert ein Lauf, ohne Zusatzschlüssel', isDeepStrictEqual(direkt(reihe(zehnBisElf)), { '8-11': '2026-10-05+7' }), direkt(reihe(zehnBisElf)))
+const keinDatum = (von: string, bis: string) => direkt(reihe({ 1: von, 2: bis }))
+pruefe('Reihe: ein Wert in anderer Schreibweise (zehn Zeichen, aber kein ISO-Datum) macht den Abstand unbekannt, erste Folge', isDeepStrictEqual(keinDatum('10/05/2026', '2026-10-12'), { 1: '10/05/2026', 2: '2026-10-12' }), keinDatum('10/05/2026', '2026-10-12'))
+pruefe('Reihe: ein Wert in anderer Schreibweise macht den Abstand unbekannt, zweite Folge', isDeepStrictEqual(keinDatum('2026-10-05', '10/12/2026'), { 1: '2026-10-05', 2: '10/12/2026' }), keinDatum('2026-10-05', '10/12/2026'))
+const ohneZeitplan = release('a', { schedule: undefined })
+const gepacktOhne = packeKachel(datei([ohneZeitplan], []))
+pruefe('Release ohne Zeitplan: Packen und Auspacken lassen es unverändert', gepacktOhne.releases[0]!.schedule === undefined && isDeepStrictEqual(hin(datei([ohneZeitplan], [])).releases[0], roh(ohneZeitplan)), gepacktOhne.releases[0])
+const eigeneId = datei([a], [termin({ id: 'eigene-kennung-7', date: '2026-10-07', episode: 7, sender: 'Super RTL' })])
+const eigeneIdPackt = roh(packeKachel(eigeneId)).events[0] as unknown as Record<string, unknown>
+pruefe('Termin mit Folge und eigener id: die id bleibt wörtlich, Auspacken gibt den Termin zurück', eigeneIdPackt.id === 'eigene-kennung-7' && isDeepStrictEqual(hin(eigeneId).events, eigeneId.events), eigeneIdPackt)
+
 console.log(verletzt ? `\n${verletzt} von ${faelle} Zusicherung(en) zur Packform verletzt.` : `\nWochen-Packform: ${faelle} Zusicherungen halten.`)
 process.exit(verletzt ? 1 : 0)

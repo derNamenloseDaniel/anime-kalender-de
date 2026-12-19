@@ -23,7 +23,7 @@ Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termi
 - https://news.animationdigitalnetwork.com/de/2026/09/28/line-up-zur-herbst-season-2026-neue-anime-bei-adn/ (gelesen 2026-11-12) — Kill La Kill (18679)
 - https://news.animationdigitalnetwork.com/de/2026/10/26/die-1-euro-aktion-ist-zurueck-streame-anime-fuer-1e-bei-adn/ (gelesen 2026-12-06) — Shingeki no Kyojin (16498)
 - https://news.animationdigitalnetwork.com/de/2026/10/15/reincarnated-as-a-dragon-hatchling-cast-alle-infos-zur-deutschen-synchro/ (gelesen 2026-12-06) — Tensei Shitara Dragon no Tamago Datta: Saikyou Igai Mezasa Nee (187941)
-- https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/ (gelesen 2026-12-12) — Watashi no Shiawase na Kekkon Tokubetsu-hen (190054)
+- https://www.anime2you.de/news/1066144/netflix-held-ohne-klasse-und-mehr/ (gelesen 2026-12-19) — Watashi no Shiawase na Kekkon Tokubetsu-hen (190054)
 - https://news.animationdigitalnetwork.com/de/2026/11/03/adn-bringt-tv-app-heraus-streame-anime-auf-fernseher-und-konsole/ (gelesen 2026-12-13) — Shingeki no Kyojin (16498)
 - https://www.anime2you.de/news/1067193/disney-plus-honey-lemon-soda-und-mehr-verfuegbar/ (gelesen 2026-12-09) — BORUTO-ボルト- NARUTO NEXT GENERATIONS (97938)
 - https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (gelesen 2026-11-07) — ＣＬＡＮＮＡＤ -クラナド- (2167), ＣＬＡＮＮＡＤ ~After Story~ クラナド アフターストーリー (4181)

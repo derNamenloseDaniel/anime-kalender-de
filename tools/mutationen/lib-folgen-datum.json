@@ -1,0 +1,1362 @@
+[
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Argumente getauscht wort.toLowerCase().slice",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "wort.toLowerCase().slice(0, 3)",
+    "ersetze": "wort.toLowerCase().slice(3, 0)",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Parameter am Aufrufort entfernt wort.toLowerCase().slice (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "wort.toLowerCase().slice(0, 3)",
+    "ersetze": "wort.toLowerCase().slice(3)",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Parameter am Aufrufort entfernt wort.toLowerCase().slice (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "wort.toLowerCase().slice(0, 3)",
+    "ersetze": "wort.toLowerCase().slice(0)",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Argument → Nachbar wort.toLowerCase().slice (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "wort.toLowerCase().slice(0, 3)",
+    "ersetze": "wort.toLowerCase().slice(3, 3)",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Argument → Nachbar wort.toLowerCase().slice (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "wort.toLowerCase().slice(0, 3)",
+    "ersetze": "wort.toLowerCase().slice(0, 0)",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:25 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 25
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:26 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "return MONATE.findIndex((m) => m.split('|').includes(kurz)) + 1",
+    "ersetze": "{ if (false) return MONATE.findIndex((m) => m.split('|').includes(kurz)) + 1 }",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:26 Parameter am Aufrufort entfernt MONATE.findIndex (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "MONATE.findIndex((m) => m.split('|').includes(kurz))",
+    "ersetze": "MONATE.findIndex()",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:26 Parameter am Aufrufort entfernt m.split('|').includes (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "m.split('|').includes(kurz)",
+    "ersetze": "m.split('|').includes()",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:26 Parameter am Aufrufort entfernt m.split (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "m.split('|')",
+    "ersetze": "m.split()",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:26 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 26
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Parameter am Aufrufort entfernt Date (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "new Date(Date.UTC(jahr, monat - 1, tag))",
+    "ersetze": "new Date()",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Argumente getauscht Date.UTC",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(monat - 1, jahr, tag)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Parameter am Aufrufort entfernt Date.UTC (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(monat - 1, tag)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Parameter am Aufrufort entfernt Date.UTC (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(jahr, tag)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Parameter am Aufrufort entfernt Date.UTC (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(jahr, monat - 1)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Argument → Nachbar Date.UTC (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(monat - 1, monat - 1, tag)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Argument → Nachbar Date.UTC (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(jahr, jahr, tag)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Argument → Nachbar Date.UTC (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(jahr, tag, tag)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Argument → Nachbar Date.UTC (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Date.UTC(jahr, monat - 1, tag)",
+    "ersetze": "Date.UTC(jahr, monat - 1, monat - 1)",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:30 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 30
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:32 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "d.getUTCMonth() !== monat - 1",
+    "ersetze": "d.getUTCMonth() === monat - 1",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:32 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 32
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "return `${String(jahr).padStart(4, '0')}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`",
+    "ersetze": "{ if (false) return `${String(jahr).padStart(4, '0')}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}` }",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Argumente getauscht String(jahr).padStart",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(jahr).padStart(4, '0')",
+    "ersetze": "String(jahr).padStart('0', 4)",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String(jahr).padStart (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(jahr).padStart(4, '0')",
+    "ersetze": "String(jahr).padStart('0')",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String(jahr).padStart (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(jahr).padStart(4, '0')",
+    "ersetze": "String(jahr).padStart(4)",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(jahr)",
+    "ersetze": "String()",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Zahl 4 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "4",
+    "ersetze": "0",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Argumente getauscht String(monat).padStart",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(monat).padStart(2, '0')",
+    "ersetze": "String(monat).padStart('0', 2)",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String(monat).padStart (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(monat).padStart(2, '0')",
+    "ersetze": "String(monat).padStart('0')",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String(monat).padStart (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(monat).padStart(2, '0')",
+    "ersetze": "String(monat).padStart(2)",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(monat)",
+    "ersetze": "String()",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 33,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Argumente getauscht String(tag).padStart",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(tag).padStart(2, '0')",
+    "ersetze": "String(tag).padStart('0', 2)",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String(tag).padStart (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(tag).padStart(2, '0')",
+    "ersetze": "String(tag).padStart('0')",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String(tag).padStart (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(tag).padStart(2, '0')",
+    "ersetze": "String(tag).padStart(2)",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Parameter am Aufrufort entfernt String (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "String(tag)",
+    "ersetze": "String()",
+    "zeile": 33
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:33 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 33,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:38 Parameter am Aufrufort entfernt /^(\\d{4})-(\\d{2})-(\\d{2})(?:$|[T\\s])/.exec (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "/^(\\d{4})-(\\d{2})-(\\d{2})(?:$|[T\\s])/.exec(t)",
+    "ersetze": "/^(\\d{4})-(\\d{2})-(\\d{2})(?:$|[T\\s])/.exec()",
+    "zeile": 38
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Argumente getauscht alsIso",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[2]), Number(iso[1]), Number(iso[3]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Parameter am Aufrufort entfernt alsIso (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[2]), Number(iso[3]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Parameter am Aufrufort entfernt alsIso (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[1]), Number(iso[3]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Parameter am Aufrufort entfernt alsIso (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[1]), Number(iso[2]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Argument → Nachbar alsIso (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[2]), Number(iso[2]), Number(iso[3]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Argument → Nachbar alsIso (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[1]), Number(iso[1]), Number(iso[3]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Argument → Nachbar alsIso (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[1]), Number(iso[3]), Number(iso[3]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Argument → Nachbar alsIso (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[3]))",
+    "ersetze": "alsIso(Number(iso[1]), Number(iso[2]), Number(iso[2]))",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(iso[1])",
+    "ersetze": "Number()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(iso[2])",
+    "ersetze": "Number()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(iso[3])",
+    "ersetze": "Number()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:39 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:40 Parameter am Aufrufort entfernt /^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/.exec (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/.exec(t)",
+    "ersetze": "/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/.exec()",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Argumente getauscht alsIso",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[2]), Number(punkte[3]), Number(punkte[1]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Parameter am Aufrufort entfernt alsIso (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[2]), Number(punkte[1]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Parameter am Aufrufort entfernt alsIso (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[3]), Number(punkte[1]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Parameter am Aufrufort entfernt alsIso (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[3]), Number(punkte[2]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Argument → Nachbar alsIso (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[2]), Number(punkte[2]), Number(punkte[1]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Argument → Nachbar alsIso (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[3]), Number(punkte[3]), Number(punkte[1]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Argument → Nachbar alsIso (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[3]), Number(punkte[1]), Number(punkte[1]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Argument → Nachbar alsIso (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[1]))",
+    "ersetze": "alsIso(Number(punkte[3]), Number(punkte[2]), Number(punkte[2]))",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(punkte[3])",
+    "ersetze": "Number()",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(punkte[2])",
+    "ersetze": "Number()",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(punkte[1])",
+    "ersetze": "Number()",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:41 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:42 Parameter am Aufrufort entfernt /^(\\d{1,2})\\.\\s*([A-Za-zÄÖÜäöü]{3,9})\\.?\\s+(\\d{4})$/.exec (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "/^(\\d{1,2})\\.\\s*([A-Za-zÄÖÜäöü]{3,9})\\.?\\s+(\\d{4})$/.exec(t)",
+    "ersetze": "/^(\\d{1,2})\\.\\s*([A-Za-zÄÖÜäöü]{3,9})\\.?\\s+(\\d{4})$/.exec()",
+    "zeile": 42
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:43 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "klartext ? monatVon(klartext[2]!) : 0",
+    "ersetze": "klartext ? 0 : monatVon(klartext[2]!)",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:43 Parameter am Aufrufort entfernt monatVon (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "monatVon(klartext[2]!)",
+    "ersetze": "monatVon()",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:43 Zahl 2 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "2",
+    "ersetze": "0",
+    "zeile": 43
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "return klartext && monat ? alsIso(Number(klartext[3]), monat, Number(klartext[1])) : null",
+    "ersetze": "{ if (false) return klartext && monat ? alsIso(Number(klartext[3]), monat, Number(klartext[1])) : null }",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "klartext && monat ? alsIso(Number(klartext[3]), monat, Number(klartext[1])) : null",
+    "ersetze": "klartext && monat ? null : alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Argumente getauscht alsIso",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(monat, Number(klartext[3]), Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Parameter am Aufrufort entfernt alsIso (1. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(monat, Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Parameter am Aufrufort entfernt alsIso (2. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(Number(klartext[3]), Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Parameter am Aufrufort entfernt alsIso (3. von 3)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(Number(klartext[3]), monat)",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Argument → Nachbar alsIso (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(monat, monat, Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Argument → Nachbar alsIso (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(Number(klartext[3]), Number(klartext[3]), Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Argument → Nachbar alsIso (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(Number(klartext[3]), Number(klartext[1]), Number(klartext[1]))",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Argument → Nachbar alsIso (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "alsIso(Number(klartext[3]), monat, Number(klartext[1]))",
+    "ersetze": "alsIso(Number(klartext[3]), monat, monat)",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(klartext[3])",
+    "ersetze": "Number()",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Zahl 3 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "3",
+    "ersetze": "0",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Parameter am Aufrufort entfernt Number (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Number(klartext[1])",
+    "ersetze": "Number()",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:44 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 44
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:56 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "return {\n    nummer: f.nummer,\n    titel: f.titel,\n    datum: folgenDatum(f.erschienen),\n    minuten: f.dauer_sek ? Math.round(f.dauer_sek / 60) : null,\n  }",
+    "ersetze": "{ if (false) return {\n    nummer: f.nummer,\n    titel: f.titel,\n    datum: folgenDatum(f.erschienen),\n    minuten: f.dauer_sek ? Math.round(f.dauer_sek / 60) : null,\n  } }",
+    "zeile": 56
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:57 Objekt-Eigenschaft entfernt nummer",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "nummer: f.nummer",
+    "ersetze": "...{}",
+    "zeile": 57
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:58 Objekt-Eigenschaft entfernt titel",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "titel: f.titel",
+    "ersetze": "...{}",
+    "zeile": 58
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:59 Objekt-Eigenschaft entfernt datum",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "datum: folgenDatum(f.erschienen)",
+    "ersetze": "...{}",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:59 Parameter am Aufrufort entfernt folgenDatum (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "folgenDatum(f.erschienen)",
+    "ersetze": "folgenDatum()",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:60 Objekt-Eigenschaft entfernt minuten",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "minuten: f.dauer_sek ? Math.round(f.dauer_sek / 60) : null",
+    "ersetze": "...{}",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:60 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "f.dauer_sek ? Math.round(f.dauer_sek / 60) : null",
+    "ersetze": "f.dauer_sek ? null : Math.round(f.dauer_sek / 60)",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:60 Parameter am Aufrufort entfernt Math.round (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "Math.round(f.dauer_sek / 60)",
+    "ersetze": "Math.round()",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/folgen-datum.ts:60 Zahl 60 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/folgen-datum.ts",
+    "suche": "60",
+    "ersetze": "0",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-folgen-datum.ts"
+  ]
+ }
+]

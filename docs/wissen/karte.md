@@ -2,8 +2,7 @@
 
 Stand 02.10.2026, aus Code, Datensatz und Live-Seite gelesen (Zahlen gemessen, nicht aus der Doku übernommen).
 **Wann lesen:** vor jeder Änderung, bei der unklar ist, *wo* sie hingehört. Die übrigen Dateien in `docs/wissen/` sind
-Chronik („warum so"); große sind aufgeteilt: Einstieg, Verzeichnis, dann nur der Teil
-(`docs/wissen/<datei>/`). [Befunde](befund-2026-10-02.md), [Bewertung](architektur-bewertung.md).
+Chronik („warum so"); große sind aufgeteilt (`docs/wissen/<datei>/`, nur den Teil lesen). [Befunde](befund-2026-10-02.md), [Bewertung](architektur-bewertung.md).
 
 ## 1. Was das Produkt ist (ein Absatz)
 
@@ -18,7 +17,7 @@ Tonspuren bei Netflix/Prime/Disney+ von Hand meldet. Umfang (02.10.2026): 2.783 
 
 ```
 Quellen ──fetch-*/scrape-* (Actions, Cron)──► data/*.json, data/cache (Rohdaten, Gedächtnis, Belege)
-Handarbeit ─► data/curated/*.yaml · data/dub-confirmed.yaml (Handbelege, 1 MB) · verweise-von-hand.yaml · ankuendigungen.yaml …
+Handarbeit ─► data/curated/*.yaml · data/dub-confirmed.yaml (Handbelege, 2,4 MB) · verweise-von-hand.yaml · ankuendigungen.yaml …
 Erweiterung ─► Worker /pruefung (D1) ─► Wache/Briefkasten ─► Daniel ─► dub-confirmed.yaml
         │
         ▼  pipeline/build.ts  (Phasen pipeline/bau/NN-*.ts, Helfer pipeline/lib/)
@@ -29,7 +28,7 @@ public/data/*.json  (titles-core, titles, releases, events, news, franchises, ca
 
 Reihenfolge im Bau (`pipeline/bau/phasenfolge.ts`, Bilanz je Phase in `phasen-bilanz.ts`: leere Phase bricht ab): 01 Quellen laden → 02 Titel → 03 Reihen → 04 CR-Sendeplätze → 05 Releases →
 06 CR-Simuldubs → 07 ADN → 08 News/TV → 09 Synchro je Plattform (`09-1…09-7`, die größte Phase) → 10 Termine ausrollen →
-11 Wege abschließen (`11-1…11-9`) → 12 Meta → 13 Schreiben (`13-1…13-13`) → 14 ICS. Am Ende prüft
+11 Wege abschließen (`11-1…11-9`) → 12 Meta → 13 Schreiben (`13-1…13-15`) → 14 ICS. Am Ende prüft
 `pipeline/lib/pruefung.ts` den erzeugten Datensatz (siehe Befund B-07: lückenhaft).
 
 ## 3. Verzeichnisse
@@ -41,7 +40,7 @@ Reihenfolge im Bau (`pipeline/bau/phasenfolge.ts`, Bilanz je Phase in `phasen-bi
 | `web/src/` | React-App: `App.tsx`, `components/` (Kalender in `kalender/`, Panel in `detail/`), `lib/` | 436 Dateien, 36,9 k Zeilen |
 | `worker/` | Cloudflare Worker `src/index.ts` (Routen), D1-Migrationen, Mail, Push, Beleg-Ablage (R2) | 106 Dateien, 11,1 k Zeilen |
 | `extension/` | Chrome-Erweiterung (Manifest v3), `amazon.js` 7,8 k, `melder.js` 5,4 k Zeilen | 241 Dateien, 61,4 k Zeilen |
-| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` prüft Backtick-Pfade und relative Links in `docs/wissen/`, `docs/konzept/` und den Wurzel-`.md` gegen das Repo; seit 06.12.2026 Gate in `check:logic` mit Ratsche `tools/wissen-pfade-grenze.json`) | 1.463 Dateien, 177 k Zeilen (getrackte .ts/.mjs/.js) |
+| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` prüft Pfade und Links in `docs/wissen/`, `docs/konzept/` und den Wurzel-`.md` gegen das Repo; Gate in `check:logic`, Ratsche `tools/wissen-pfade-grenze.json`) | 1.463 Dateien, 177 k Zeilen (getrackte .ts/.mjs/.js) |
 | `data/` | Rohdaten, Gedächtnis, Handbelege (18.12.2026: 36.935 getrackte Dateien, 19,9 MB) — nie ausgeliefert | |
 | `public/` | Ausgeliefertes: `data/`, `og/` (Link-Bilder), Icons, `sw.js`, `404.html` | 107 MB getrackt, 6.780 Dateien |
 | `docs/` | `wissen/*` (Chronik je Thema, 39 .md, 20 k Zeilen, 18.12.2026), `recherche-*`, `messung-*`, `archiv/` | |
@@ -84,11 +83,11 @@ Auslieferungsdateien (`public/data/`), gzip auf der Leitung, gemessen 02.10.2026
 ## 5. Oberfläche (Routen und Komponenten)
 
 Hash-Router (`web/src/lib/router.ts`): `#/woche`, `#/monat`, `#/datenbank`, `#/news`, `#/saison`, `#/abo`, `#/newsletter`, `#/quellen`,
-`#/impressum`, `#/datenschutz`; Filter-Pillen als Query (`p`, `anb`, `rt`, `st`, `fsk`, `y`, `g`, `kw`, `x…` = Ausschluss, `q`, `conf`, `d`, `t`, `sort`).
+`#/impressum`, `#/datenschutz`, `#/verpasst`, `#/entdecken`; Filter-Pillen als Query (`p`, `anb`, `rt`, `st`, `fsk`, `y`, `g`, `kw`, `x…` = Ausschluss, `q`, `conf`, `d`, `t`, `sort`).
 **Die fünf Schnellfilter** (Nur Favoriten, Kostenlos, Nur bestätigte, Disc ausblenden, Nur verfügbar) sind seit 02.10.2026 **Vorlieben in
-`localStorage`** (`lib/vorlieben.ts`, Schlüssel `vorlieben.kalender` und `vorlieben.datenbank`, der alte Schlüssel `vorlieben` wird nur noch als Kopie gelesen, siehe weiter unten; TV ausblenden: `tvAus`); `fav=1`, `frei=1`, `sicher=1`, `wo=1` werden nur noch gelesen
-(einmalige Aktivierung, z. B. Push-Link), nie geschrieben. Der offene Titel steht **im Pfad**: `/r/<release-slug>/` (vorgerenderte Teilen-Seite mit
-OG-Tags, `build-share-pages.ts`) bzw. `/t/<titel-slug>/`. Alte Adressen `#/agenda|favoriten|wo|empfehlung` leiten um (`ALTE_ANSICHTEN`, `router.ts:62`).
+`localStorage`** (`lib/vorlieben.ts`, Schlüssel `vorlieben.kalender` und `vorlieben.datenbank`; TV ausblenden: `tvAus`); `fav=1`, `frei=1`, `wo=1` werden nur noch gelesen
+(einmalige Aktivierung, z. B. Push-Link), nie geschrieben; `sicher=1` liest der Router nicht mehr. Der offene Titel steht **im Pfad**: `/r/<release-slug>/` (vorgerenderte Teilen-Seite mit
+OG-Tags, `build-share-pages.ts`) bzw. `/t/<ak>/` (Cartoons: Slug). Alte Adressen `#/agenda|favoriten|wo|empfehlung` leiten um (`ALTE_ANSICHTEN`, `router.ts:62`).
 
 | Soll geändert werden … | … dann hier |
 |---|---|
@@ -102,7 +101,7 @@ OG-Tags, `build-share-pages.ts`) bzw. `/t/<titel-slug>/`. Alte Adressen `#/agend
 | Texte (i18n de/en) | `lib/i18n.tsx`, `i18n-kalender.ts`, `i18n-seiten.ts` |
 | Favoriten, Push, Newsletter-Abgleich | `lib/favorites.ts`, `push.ts`, `push-nachfuehren.ts`, `newsletterSync.ts` |
 | Laden der Daten, Caches | `lib/data.ts`; Service Worker `public/sw.js`; `__DATEI_KENNUNGEN__` (Inhalts-Hash je Datei, `tools/daten-kennungen.ts`) und `__BUILD_ID__` (Ersatz) aus `vite.config.ts` |
-| Farben, Schriften | `web/src/styles.css` (`--ak-*`, Tailwind `bg-ak-grund`); Rollen, Zustände, Kontrast, Aufbau und Bedienung (Tippfläche, Schrift, Länge, Ruhe): [design-regeln.md](design-regeln.md) (13.10.2026, Teil 2 16.11.2026); Schriften selbst gehostet (`@fontsource`); Farbwahl und Kontrast: Skill `farbdesign`, Langform [farblehre.md](farblehre.md) (14.12.2026) |
+| Farben, Schriften | `web/src/styles.css` (`--ak-*`, Tailwind `bg-ak-grund`); Rollen, Zustände, Kontrast, Aufbau und Bedienung (Tippfläche, Schrift, Länge, Ruhe): [design-regeln.md](design-regeln.md) (13.10.2026, Teil 2 16.11.2026); Systemschrift (`@fontsource` nur für die Link-Bilder, `og-schriften.ts`); Farbwahl und Kontrast: Skill `farbdesign`, Langform [farblehre.md](farblehre.md) (14.12.2026) |
 
 Oberflächenregeln, die man kennt, bevor man Text schreibt: keine Information zweimal; `hinweis` (für Besucher; `note` ist intern) vs. `herkunft` (für uns);
 „≈" kennzeichnet Geschätztes; Jede neue arbiträre Tailwind-Klasse im gebauten CSS nachprüfen (verschachtelte `calc` fehlen lautlos).
@@ -112,16 +111,16 @@ Oberflächenregeln, die man kennt, bevor man Text schreibt: keine Information zw
 | Quelle | Skript | Takt (Workflow) | Liefert |
 |---|---|---|---|
 | Crunchyroll Wochenprogramm (Simulcast-Kalender entfiel 27.10.2026) | `scrape-crunchyroll-woche.ts` | stündlich (`refresh-hourly`, Wecker `shared/weckplan.ts:27`, kein GitHub-Cron) | Termine, Uhrzeit, Folge, Sprache; legt neue Serien in `data/crunchyroll.json` an |
-| Crunchyroll Content-API (de-Katalog, braucht 24-h-Zugangspaket aus Deutschland: `tools/cr-zugang-holen.mjs`) | `scrape-crunchyroll-dub.ts`, `fetch-crunchyroll-offene.ts` | täglich/Nachholen | Sprachfassung je Block |
+| Crunchyroll Content-API (de-Katalog, braucht 24-h-Zugangspaket aus Deutschland: `tools/cr-zugang-holen.mjs`) | `scrape-crunchyroll-dub.ts`, `fetch-crunchyroll-offene.ts` | stündlich/wöchentlich/Nachholen | Sprachfassung je Block |
 | ADN | `fetch-adn.ts` (`--laufend` alle 6 h) | `adn-laufende`, täglich | Datum, Uhrzeit, `vde`/`vostde` |
 | AniList | `fetch.ts`, `fetch-anilist-katalog.ts` | täglich | Stammdaten, Reihen |
-| aniSearch | `fetch-anisearch*.ts` | wöchentlich | deutsche Titel/Beschreibung, Ausgaben, Anbieter, Folgen |
+| aniSearch | `fetch-anisearch*.ts` | täglich/wöchentlich | deutsche Titel/Beschreibung, Ausgaben, Anbieter, Folgen |
 | TMDB / JustWatch / MotN | `fetch-tmdb*.ts`, `fetch-justwatch-audio.ts`, `fetch-motn*.ts` | täglich/wöchentlich/monatlich | Anbieter, FSK, Tonspur (Netflix) |
 | Anime2You (RSS) | `scrape-anime2you.ts` | täglich | Vorschläge → `data/proposals` |
 | Offizielle Websites (News-Listen) | `fetch-offizielle-news.ts` (`data/offizielle-seiten.yaml`) | täglich 13 UTC (`offizielle-news.yml`, `shared/weckplan.ts:46`) | Vorschläge → `data/proposals/offizielle-news.json`, nie ohne Freigabe |
 | TV (tv.de, plus.rtl.de), TOGGO, RTL+, Joyn(via JW) | `fetch-tv-programm.ts`, `fetch-toggo.ts`, `check-rtlplus.mjs` | stündlich/täglich | Sendungen, Fenster |
-| Kino | `fetch-cinestar.ts`, `fetch-kinoheld.ts`, `fetch-tmdb-kino.ts` | täglich | Kinostarts |
-| Wikipedia/ANN/RTL+ Folgenlisten | `fetch-wikipedia-folgen.ts`, `fetch-ann-*.ts` | wöchentlich | Folgentitel, Sprecher |
+| Kino | `fetch-cinestar.ts`, `fetch-kinoheld.ts`, `fetch-tmdb-kino.ts` | wöchentlich | Kinostarts |
+| Wikipedia/ANN/RTL+ Folgenlisten | `fetch-wikipedia-folgen.ts`, `fetch-ann-*.ts` | Wikipedia täglich/ANN wöchentlich | Folgentitel, Sprecher |
 | ADN-Katalog als letzte Nummernquelle für TV-Sendungen | `data/adn-catalog.json`, gelesen in `folgenListen` (`pipeline/bau/08-news-tv.ts:118`) | mit dem Bau | nur Folgennummer der Sendung |
 | Erweiterung (Netflix/Prime/Disney+) | `extension/*` → Worker → `fetch-pruefungen.ts` | von Hand | Tonspuren je Folge |
 
@@ -136,7 +135,7 @@ Routen: `/subscribe /confirm /unsubscribe /prefs /favorites /push/*` (öffentlic
 (Header `X-Lauf-Token` = ein gemeinsames Geheimnis `LAUF_TOKEN`, GET teils auch `?token=`), `/status /ereignisse /verlauf /health` (Statusanzeige per
 Durable Object `EREIGNISSE`), `/cr-zugang`, `/land`, `/debug/*` (eigenes `DEBUG_TOKEN`, ebenfalls als Query), `/restore`, `/sync`, `/rhythmus`,
 `/feed/favoriten.ics`, `/feed-token`, `/waechter-alarme` (im Code). Cron stündlich (`0 * * * *`: Monitor, Wecker, Push), eigener Digest-Trigger `0 5,6 * * *` (`DIGEST_CRON`) und alle fünf Minuten `*/5 * * * *` (`PUSH_CRON`, `worker/src/push-takt.ts:14`; `worker/wrangler.toml:12`); ob versendet wird, entscheidet die Berliner Ortszeit (`SEND_HOUR_BERLIN=7`).
-Bindings: D1 `DB`, R2 `BELEGE`, DO `EREIGNISSE`. Migrationen in `worker/migrations`; ausliefern **nur** mit
+Bindings: D1 `DB`, R2 `BELEGE` und `STAND`, DO `EREIGNISSE` und `SCHNELLMESSER`. Migrationen in `worker/migrations`; ausliefern **nur** mit
 `cd worker && npx wrangler deploy --config wrangler.toml`. Der Worker (`newsletter`) ist von der Wurzel-`wrangler.web.jsonc`
 (Website `anime-kalender-web`, nur Assets, seit 17.10.2026; mit `--config` in `npm run preview`/`deploy`) getrennt — zwei Cloudflare-Konfigurationen im selben Repo.
 
@@ -144,12 +143,12 @@ Bindings: D1 `DB`, R2 `BELEGE`, DO `EREIGNISSE`. Migrationen in `worker/migratio
 
 | Aufgabe | Vorgehen |
 |---|---|
-| Neuen Abruf anbinden | Skript in `pipeline/`, Ergebnis nach `data/`, `recordSource()`/`meldeAbbruch()` aufrufen (Pflicht, `check:workflows` prüft), in `tools/quellen-liste.sh` eintragen, Workflow-Schritt mit `concurrency: daten`, Frist in `check-sources.ts`, Eintrag in `docs/wissen/quellen.md` |
+| Neuen Abruf anbinden | Skript in `pipeline/`, Ergebnis nach `data/`, `recordSource()`/`meldeAbbruch()` aufrufen (Pflicht, `check:workflows` prüft), in `tools/quellen-liste.sh` eintragen, Workflow-Schritt in der Gruppe des Takts (`stunde`/`tag`/`woche`/`abruf`), Frist in `check-sources.ts`, Eintrag in `docs/wissen/quellen.md` |
 | Falsche Synchro-Angabe an einem Titel | Beleg prüfen (`data/dub-confirmed.yaml`, `urteile.json`, `verweise-von-hand.yaml`), **nicht** in `public/data` editieren (wird überschrieben). Danach `npm run check:handbelege` |
 | Termin falsch | Quelle in `data/curated/*.yaml` bzw. `ankuendigungen.yaml` korrigieren; bei Beobachtungen `schedule.observed`; Zusicherung in `pipeline/check-logic.ts` ergänzen |
 | Neues Feld am Titel | Typ in `shared/types.ts`; in `13-*` schreiben; **nicht** nach `titles-core.json`, wenn nicht die Mehrheit es braucht (Ladelast) |
 | Neue Prüfung am Datensatz | `pipeline/lib/pruefung.ts` (läuft im Bau); Gegenprobe außerhalb: `tools/daten-befund.mjs`; gegen Zweitquellen mit Hebel-Sortierung: `npm run detektiv` ([daten-detektiv.md](daten-detektiv.md)) |
-| Neue Funktion, die Nutzer merken | **Jeder PR mit sichtbarer Wirkung bringt seine Zeile selbst mit** (sonst steht in der PR-Beschreibung „Patch Notes: keine – <Grund>“, andernfalls ist die PR-Prüfkette rot: `tools/check-patchnotes-pflicht.mjs`, Daniel 10.10.2026). Eine neue Datei `data/patchnotes/<slug>.yaml` je Eintrag (seit 11.10.2026, damit parallele PRs keine gemeinsame Datei ändern; `<slug>` = Stichworte des Textes, klein, mit Bindestrichen; ein Eintrag als Schlüssel-Wert-Paare: `kategorie: feature\|bugfix`, `text` ≤ 8 Wörter und einmalig, optional `highlight` (höchstens 2 je Tag), `untertitel`, `link` als Hash-Adresse; **kein `live`, kein `datum` außer als Nachtrag**): Den Tag setzt der Bau aus dem Commit, der die Datei angelegt hat (`pipeline/lib/patchnotes-datum.ts`, im flachen Deploy-Checkout vertieft er die Historie ohne Blobs, ca. 2 s); `npm run build` schreibt `patchnotes.json` und `meta.patchnotesStand` nach `dist/data/` (`pipeline/patchnotes-ausliefern.ts`), der Eintrag geht also mit dem Deploy live, nicht erst mit dem Bestandsbau. `datum` ist ein Nachtrag fürs Bündeln oder Umbenennen und darf nicht nach dem Anlagetag der Datei liegen (`check:logic` prüft das, 14.10.2026; verlässlich lokal und in der PR-Kette mit voller Historie, im flachen Deploy-Checkout nur, wenn das Vertiefen gelingt). **Der Dateiname ist der Schlüssel fürs Datum:** Einen Text umzuschreiben ändert den Tag nicht; wer die Datei umbenennt oder löscht und neu anlegt, setzt `datum` (in Anführungszeichen) von Hand dazu, sonst gilt der Tag der neuen Datei. Innerhalb von Tag und Art (Highlight, Feature, Bugfix) gilt die Reihenfolge der Dateinamen; der Altbestand trägt dafür eine Nummer (`01-…`) und ein `datum`, er fällt nach 30 Tagen aus der Auslieferung und kann dann gelöscht werden. Scheitert das Vertiefen des flachen Klons, gibt es einen zweiten Versuch; scheitert auch der, bricht der Bau mit „git-Historie nicht lesbar: …“ ab (seit 13.12.2026; vorher bekamen alle Einträge den heutigen Tag und der Bau brach an „63 Highlights“ ab). `public/data/patchnotes.json` (30 Tage) schreibt weiter der Bestandsbau, für `vite dev`. Der Dialog „Neu auf der Webseite“ im News-Bereich lädt sie erst beim Klick (`PatchnotesKnopf.tsx`, `PatchnotesDialog.tsx`); `meta.patchnotesStand` speist den Ungelesen-Punkt. `check:logic` prüft den Ordner (`pipeline/check-patchnotes.ts`). Nicht für Umbauten ohne sichtbare Wirkung (Daniel, 06./09.10.2026). Nur, was ein Besucher sieht und versteht: Debug, Pipeline, Prüfungen, Wachen, Erweiterung, versteckte Einstellungen und Daten-Interna stehen nicht drin; `VERBOTENE_WOERTER` in `shared/patchnotes.ts` macht den Check rot (Daniel, 09.10.2026). Einzelkorrekturen von Daten als Bugfix „… korrigiert“ |
+| Neue Funktion, die Nutzer merken | **Jeder PR mit sichtbarer Wirkung bringt seine Zeile selbst mit** (sonst steht in der PR-Beschreibung „Patch Notes: keine – <Grund>“, andernfalls ist die PR-Prüfkette rot: `tools/check-patchnotes-pflicht.mjs`, Daniel 10.10.2026). Eine neue Datei `data/patchnotes/<slug>.yaml` je Eintrag (seit 11.10.2026, damit parallele PRs keine gemeinsame Datei ändern; `<slug>` = Stichworte des Textes, klein, mit Bindestrichen; ein Eintrag als Schlüssel-Wert-Paare: `kategorie: feature\|bugfix`, `text` ≤ 8 Wörter und einmalig, optional `highlight` (höchstens 2 je Tag), `untertitel`, `symbol`, `link` als Hash-Adresse; **kein `live`, kein `datum` außer als Nachtrag**): Den Tag setzt der Bau aus dem Commit, der die Datei angelegt hat (`pipeline/lib/patchnotes-datum.ts`, im flachen Deploy-Checkout vertieft er die Historie ohne Blobs, ca. 2 s); `npm run build` schreibt `patchnotes.json` und `meta.patchnotesStand` nach `dist/data/` (`pipeline/patchnotes-ausliefern.ts`), der Eintrag geht also mit dem Deploy live, nicht erst mit dem Bestandsbau. `datum` ist ein Nachtrag fürs Bündeln oder Umbenennen und darf nicht nach dem Anlagetag der Datei liegen (`check:logic` prüft das, 14.10.2026; verlässlich lokal und in der PR-Kette mit voller Historie, im flachen Deploy-Checkout nur, wenn das Vertiefen gelingt). **Der Dateiname ist der Schlüssel fürs Datum:** Einen Text umzuschreiben ändert den Tag nicht; wer die Datei umbenennt oder löscht und neu anlegt, setzt `datum` (in Anführungszeichen) von Hand dazu, sonst gilt der Tag der neuen Datei. Innerhalb von Tag und Art (Highlight, Feature, Bugfix) gilt die Reihenfolge der Dateinamen; der Altbestand trägt dafür eine Nummer (`01-…`) und ein `datum`, er fällt nach 30 Tagen aus der Auslieferung und kann dann gelöscht werden. Scheitert das Vertiefen des flachen Klons, gibt es einen zweiten Versuch; scheitert auch der, bricht der Bau mit „git-Historie nicht lesbar: …“ ab (seit 13.12.2026; vorher bekamen alle Einträge den heutigen Tag und der Bau brach an „63 Highlights“ ab). `public/data/patchnotes.json` (30 Tage) schreibt weiter der Bestandsbau, für `vite dev`. Der Dialog „Neu auf der Webseite“ im News-Bereich lädt sie erst beim Klick (`PatchnotesKnopf.tsx`, `PatchnotesDialog.tsx`); `meta.patchnotesStand` speist den Ungelesen-Punkt. `check:logic` prüft den Ordner (`pipeline/check-patchnotes.ts`). Nicht für Umbauten ohne sichtbare Wirkung (Daniel, 06./09.10.2026). Nur, was ein Besucher sieht und versteht: Debug, Pipeline, Prüfungen, Wachen, Erweiterung, versteckte Einstellungen und Daten-Interna stehen nicht drin; `VERBOTENE_WOERTER` in `shared/patchnotes.ts` macht den Check rot (Daniel, 09.10.2026). Einzelkorrekturen von Daten als Bugfix „… korrigiert“ |
 | Patch-Notes-Stift im Dialog | **Stempel, nicht Kalendertag (17.10.2026):** `data/patchnotes/_ueberarbeitet-bis.txt` nennt den letzten überarbeiteten Tag; der Bau setzt `entwurf` an jeden späteren Eintrag, der Dialog zeigt den Stift. **Der Überarbeitungs-PR („Patch Notes TT.MM.: Texte“) setzt den Stempel** (Skill `patchnotes-autor`). Tests `pipeline/check-patchnotes-stempel.ts` (Auslieferung), `check-patchnotes-render.ts` (gerenderter Dialog, Folgetag mit fester Uhr) und `check-patchnotes-stempel-regel.ts` (PR-Kette: wer Texte bestehender Einträge umschreibt, hebt den Stempel auf mindestens deren jüngsten Tag, er sinkt nie und wird nicht gelöscht; die Wache `tools/delta-pruefen.mjs` warnt, wenn ein Entwurf älter als 3 Tage ist). Die Tooltip-Konstante heißt weiter `PT.heuteHinweis` (der Skill sucht sie). **In `check:logic` steht kein `git fetch` (17.10.2026, PR 1433):** Parallele Fetches im flachen PR-Checkout scheitern an `.git/shallow.lock`, dann bekämen alle Einträge „heute“. Die Historie holt einmal `tools/check-logic-historie.mjs` vor dem Pool; die Stempel-Regel bricht bei flachem Checkout oder fehlender Basis laut ab, `check-patchnotes-stempel.ts` braucht kein git (Test im flachen Klon mit Sperre: `check-patchnotes-stempel-flach.ts`). Ein Tag, dessen Texte schon passen, braucht einen PR, der nur den Stempel hebt |
 | Oberflächentext | `lib/i18n*.ts`; Kurztexte nach Skill `kurze-texte-fuer-nutzer` |
 | Große Funktion zerlegen | Skill `zerlegen`, `tools/modul-umzug.mjs`, Gleichheitsbeweis `tools/bau-vergleich.mjs` / `panel-vergleich.mjs` |
@@ -174,7 +173,7 @@ nirgends an einer Stelle — dieser Absatz ist die erste Zusammenfassung (aus `q
 
 ## 11. Install-Angebot (09.10.2026)
 
-Genau eine Stelle oder keine: Kopf-Knopf (Handy, ab 390 px, nur wenn der Browser das Angebot macht), sonst Zeile im
+Genau eine Stelle oder keine: Kopf-Knopf (Handy, 390–767 px und ab 1280 px, nur wenn der Browser das Angebot macht), sonst Zeile im
 Glocken-Menü (direkt, iOS-Anleitung oder Browser-Hinweis); Fuß und Desktop nie. Tabelle: `web/src/lib/install-stellen.ts`,
 Zusicherung `pipeline/check-install-stellen.ts` (in `check:logic`), Browser-Lagen `npm run check:install` (nach `build`, ~15 s,
 auch in „Aussehen prüfen"). Ein Zustand für alle Stellen (`useInstall` in `pwa.ts`) — mit je eigenem State bot das Menü nach
@@ -190,4 +189,4 @@ Kalender und Datenbank haben je einen Vorlieben-Speicher (`vorlieben.kalender`, 
 
 ## Patch Notes: Fenster von 30 Tagen (12.12.2026)
 
-`auslieferbarePatchnotes` liefert die neuesten `MAX_TAGE` (30) Tage vollständig und neueste zuerst aus, ältere Tage ausdrücklich nicht; der Ordner `data/patchnotes/` darf mehr Tage enthalten (Stand zug 12.12.2026: 64 Tage nach Anlagetag, 651 Dateien) und braucht kein Archiv, bis eine Löschregel beschlossen ist. Bis dahin sind alte Einträge nur „löschbar“, nicht gelöscht. Die Zusicherung in `pipeline/check-patchnotes.ts` prüft genau das (Untergrenze = Tag an Stelle 30 der absteigenden Tageliste) und zusätzlich Fixtures mit 30, 31 und 45 Tagen; Mutanten: `tools/mutationen/patchnotes-fenster.json`. Vorher stand dort „alle Einträge des Ordners werden ausgeliefert“, gemessen an einer Sicht, in der jeder Eintrag ohne `datum` auf einen festen Tag fiel; der erste Eintrag mit neuem `datum` machte die Prüfung rot (Probe: `datum: '2026-12-12'` → 1 Zusicherung verletzt). Neue Einträge tragen kein `datum` (der Anlagetag zählt).
+`auslieferbarePatchnotes` liefert die neuesten `MAX_TAGE` (30) Tage vollständig und neueste zuerst aus, ältere Tage ausdrücklich nicht; der Ordner `data/patchnotes/` darf mehr Tage enthalten (Stand 12.12.2026: 64 Tage nach Anlagetag, 651 Dateien) und braucht kein Archiv, bis eine Löschregel beschlossen ist; alte Einträge sind nur „löschbar“. Die Zusicherung in `pipeline/check-patchnotes.ts` prüft genau das (Untergrenze = Tag an Stelle 30 der absteigenden Tageliste) und Fixtures mit 30, 31 und 45 Tagen; Mutanten: `tools/mutationen/patchnotes-fenster.json`. Vorher stand dort „alle Einträge des Ordners werden ausgeliefert“, gemessen an einer Sicht, in der jeder Eintrag ohne `datum` auf einen festen Tag fiel; der erste Eintrag mit neuem `datum` machte die Prüfung rot (Probe: `datum: '2026-12-12'` → 1 Zusicherung verletzt).

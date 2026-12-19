@@ -3,7 +3,7 @@
  * (AniList 14719, live /t/6041/) trug das Hintergrundbild von Steel Ball Run (27.11.2026). Erst die reine Regel, dann der Bau-Leser und die Bauschleife
  * an einer Kulisse (`AK_ROOT`) statt an den Bestandsdaten. Aufruf: `npx tsx pipeline/check-banner-serienbild.ts` (`check:logic`).
  */
-import { geteilteSerien, nurStaffelDerReihe, serienbildFremd, type SerienFolgen, type SerienZuordnung } from './bau/banner-serienbild.ts'
+import { geteilteSerien, nurStaffelDerReihe, ohneTmdbTreffer, serienbildFremd, type SerienFolgen, type SerienZuordnung } from './bau/banner-serienbild.ts'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -42,6 +42,19 @@ pruefe('nur Staffel der Reihe: Teil ohne Plakat bleibt draußen (kein Beleg eine
 pruefe('nur Staffel der Reihe: Film als Reihenwerk zählt nicht (Filme haben keine Staffeln)', !nurStaffel.has(41))
 pruefe('nur Staffel der Reihe: eigene Kennung und Titel ohne Reihenserie bleiben draußen', !nurStaffel.has(1) && !nurStaffel.has(13))
 
+/* Ohne Treffer: 1 und 2 `miss` ohne Vermerk, Plakatsuche leer (2 mit Grund „kein Treffer“) → Beleg · Gegenfälle: 3 `suchfehler`, 4 und 5 Grund „unsicher“ bzw. „kein Plakat“, 6 Plakat nie gesucht,
+   7 eigene Kennung, 8 TMDB-Cover (Kennung verworfen), 9 ohne Eintrag, 10 Eintrag ohne Kennung und ohne `miss` */
+const anilistCover = 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx.jpg'
+const ohneTitel = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((id) => ({ id, coverImage: id === 8 ? 'https://image.tmdb.org/t/p/w500/x.jpg' : anilistCover }))
+const ohneZuordnung: SerienZuordnung = { 1: { miss: true }, 2: { miss: true }, 3: { miss: true, suchfehler: true }, 4: { miss: true }, 5: { miss: true }, 6: { miss: true }, 7: { miss: true, tmdbId: 7 }, 8: { miss: true }, 10: {} }
+const ohneGrund = { 2: { grund: 'kein Treffer' }, 4: { grund: 'unsicher' }, 5: { grund: 'kein Plakat' } }
+const ohnePlakat = (id: number) => (id === 6 ? undefined : null)
+const ohneTreffer = ohneTmdbTreffer(ohneTitel, ohneZuordnung, ohnePlakat, ohneGrund)
+pruefe('ohne Treffer: `miss` ohne Vermerk und leere Plakatsuche zählen, mit und ohne Grund „kein Treffer“', ohneTreffer.has(1) && ohneTreffer.has(2), [...ohneTreffer])
+pruefe('ohne Treffer: gescheiterter Abruf (`suchfehler`) ist kein Beleg', !ohneTreffer.has(3))
+pruefe('ohne Treffer: Grund „unsicher“ und „kein Plakat“ (TMDB kennt ein Werk) bleiben draußen', !ohneTreffer.has(4) && !ohneTreffer.has(5))
+pruefe('ohne Treffer: Plakat nie gesucht, eigene Kennung, TMDB-Cover, fehlender und leerer Eintrag bleiben draußen', !ohneTreffer.has(6) && !ohneTreffer.has(7) && !ohneTreffer.has(8) && !ohneTreffer.has(9) && !ohneTreffer.has(10))
+pruefe('ohne Treffer: genau die Titel 1 und 2', [...ohneTreffer].join() === '1,2', [...ohneTreffer])
 
 console.log('Bau-Leser und Bauschleife an einer Kulisse (AK_ROOT, keine Bestandsdaten)')
 const AL = 'https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg'

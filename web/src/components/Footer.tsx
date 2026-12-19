@@ -2,6 +2,10 @@ import type { DataMeta } from '@shared/types.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { SLOGAN } from '@shared/marke.ts'
 
+/* Einmal angelegt statt bei jedem Aufruf von `toLocaleString`: jedes legt sonst ein neues Intl-Format an (Messung N-626: Footer 32 ms im Kalender). */
+const ZAHL = new Intl.NumberFormat('de-DE')
+const STAND = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' })
+
 export function Footer({ meta }: { meta: DataMeta }) {
   const { t } = useLang()
   const generated = new Date(meta.generatedAt)
@@ -18,16 +22,17 @@ export function Footer({ meta }: { meta: DataMeta }) {
           {' · '}
           {/* Ein Datensatz vor dem ersten Bau mit `belegtCount` (Übergang 09.10.2026) kennt die Aufteilung nicht — dann ohne „belegt“. */}
           {t(meta.belegtCount === undefined ? 'footer.statsGesamt' : 'footer.stats', {
-            titles: meta.titleCount.toLocaleString('de-DE'),
-            belegt: (meta.belegtCount ?? 0).toLocaleString('de-DE'),
-            rest: (meta.titleCount - (meta.belegtCount ?? 0)).toLocaleString('de-DE'),
+            titles: ZAHL.format(meta.titleCount),
+            belegt: ZAHL.format(meta.belegtCount ?? 0),
+            rest: ZAHL.format(meta.titleCount - (meta.belegtCount ?? 0)),
             releases: meta.releaseCount,
             events: meta.eventCount,
           })}
           {' · '}
           {t('footer.updated')}{' '}
           <time dateTime={meta.generatedAt}>
-            {generated.toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}
+            {/* Ein unlesbares Datum zeigte bisher „Invalid Date“; `format` würde stattdessen werfen. */}
+            {Number.isNaN(generated.getTime()) ? generated.toLocaleString('de-DE') : STAND.format(generated)}
           </time>
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">

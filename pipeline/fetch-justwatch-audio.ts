@@ -53,6 +53,7 @@ import { warteschlange } from './lib/jw-schlange.ts'
 import { darfNachfragen, knotenZuPfad, nachfrageUeberPfad, zaehltAlsLeer } from './lib/jw-nachfrage.ts'
 import { handNachTitel, ladeHandzuordnung, type HandZuordnung } from './lib/jw-handzuordnung.ts'
 import { abrufAlterTage } from './lib/jw-vertrauen.ts'
+import { limitNachBudget, WOCHEN_BUDGET_MINUTEN } from './lib/jw-takt.ts'
 import { ladeFrische } from './lib/jw-frische.ts'
 import { ANBIETERLISTEN, listenVorrangAbrufen, seiteVonJustWatch } from './lib/jw-anbieterliste.ts'
 import { bekannteTmdbKennungen, geschwisterKennungen, namensSchlange, suchNamen, waehleKnoten } from './lib/jw-namenssuche.ts'
@@ -392,7 +393,8 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
     const i = args.indexOf(name)
     return i >= 0 && args[i + 1] ? Number(args[i + 1]) : vorgabe
   }
-  const limit = zahl('--limit', 40)
+  const limitAuto = args.includes('--limit') && args[args.indexOf('--limit') + 1] === 'auto'
+  const limitFest = limitAuto ? 0 : zahl('--limit', 40)
   const alterTage = abrufAlterTage(args)
 
   const nurCartoons = args.includes('--nur-cartoons')
@@ -427,6 +429,8 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
     return
   }
 
+  /* `--limit auto`: alle fälligen Titel, soweit das Zeitbudget (`--budget` Minuten) reicht; der Takt wächst so mit dem Bestand (`lib/jw-takt.ts`). */
+  const limit = limitAuto ? limitNachBudget(offen.length, zahl('--budget', WOCHEN_BUDGET_MINUTEN)) : limitFest
   log(`JustWatch: ${offen.length} Titel mit offenem Verweis, davon werden ${Math.min(limit, offen.length)} geholt.`)
 
   const { getroffen, mitDeutsch, fehler, leer, verfehlt, ohneTrefferNeu, abgewiesen, jahrAbgewiesen } = await frageOffene(offen, limit, tmdb, bestand, welt, hand)

@@ -1,0 +1,6 @@
+{
+  "extension/amazon-nachladen.test.cjs": 1,
+  "extension/amazon-staffelwechsel-neulesen.test.cjs": 1,
+  "extension/amazon-uebersicht.test.cjs": 1,
+  "tools/schwer.test.mjs": 1
+}

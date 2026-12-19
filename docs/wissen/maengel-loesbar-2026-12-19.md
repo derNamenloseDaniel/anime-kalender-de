@@ -10,6 +10,7 @@ Teil von [maengel.md](maengel.md). Anlass: `node tools/maengel.mjs --top` zeigte
 - nur an Titeln, die erschienen sind (mindestens ein Termin vor `register.stand`, aus `events.json`), außer die Art ist `vorab` lösbar;
 - Wirkung und Artenliste zählen nur die lösbaren Zeilen (ein Cover W3 hebt einen Titel mit lösbarer Handlung nicht auf W3);
 - unter jeder Zeile steht `Weg <art>: <Werkzeug oder Ablage>`.
+- Auslassliste: `AUSLASSLISTEN` in `tools/maengel.mjs` nennt je Art eine Datei, in der Menschen Titel schon als nicht lösbar geführt haben; `--loesbar` blendet sie aus und druckt am Ende `verdeckt durch Auslassliste (<Datei>): N Zeilen an M Titeln` (nichts verschwindet still). Eingebunden ist nur `handlung-de` (Kommentarzeilen `# --- Runde … ausgelassen …` in `data/handlung-eigen.yaml`, Kennungen mit 5 bis 8 Stellen). Gesucht in `data/` (ausgelassen, ohne lesbare Quelle, kein Beleg): `data/studio-von-hand.yaml` und die Handdateien der übrigen lösbaren Arten tragen keine Kennungsliste dieser Art; `dub-confirmed.yaml` betrifft Prime-Arten (gesperrt). Neue Liste: Eintrag dort ergänzen.
 
 ## Tabelle LOESBAR (eine Stelle)
 
@@ -30,5 +31,5 @@ Nicht lösbar (Sperre in der Tabelle genannt): alle TMDB-Arten (cover, banner, b
 - „Erschienen“ heißt hier: ein Termin vor heute in `events.json` (Folgen einzeln werden nicht gezählt); ein Termin aus einer Ankündigung ist kein Beleg (6630).
 - Die Tabelle ist eine Einstufung nach Weg und Sperre, kein Beleg, dass ein Wert zu finden ist; die Stichprobe im PR zeigt, ob der Weg trägt.
 - „Erschienen“ gilt auch für eine deutsche Erstausgabe vor heute (`deErstausgabe.von`; ein bloßes Jahr erst im Folgejahr), sonst fehlten Märchen- und Disc-Titel ohne Termin.
-- Stichprobe 19.12.2026: 11 von 17 Titeln der Ausgabe tragen `handlung-de`; sieben davon (5000002, 10015166, 10019845, 10019909, 10020137, 10020560, 10021154) führt der Kommentar in `data/handlung-eigen.yaml` schon als „ausgelassen ohne lesbare Quelle“. Der Weg ist dort geprüft und leer; die Tabelle weiß das nicht.
+- Stichprobe 19.12.2026: 11 von 17 Titeln der Ausgabe trugen `handlung-de` und standen schon in der Auslassliste; mit der Ausblendung bleiben 7 Titel (5 folgenzahl-widerspruch, 2 studio), 11 verdeckt.
 - Neue Mängelart: Eintrag in `LOESBAR` ergänzen, sonst fehlt sie in `--loesbar`. Test `tools/maengel.test.mjs`, Mutationen `tools/mutationen/maengel-loesbar.json`.

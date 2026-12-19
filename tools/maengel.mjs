@@ -55,6 +55,15 @@ export const LOESBAR = {
   'tv-sichtung-ohne-folge': { sperre: 'Zuordnung der TMDB-Staffeln nicht belegt, Beleg nötig (maengel.md 06.12.2026; wer auto:bau)' },
 }
 
+/**
+ * Auslasslisten: Titel, die ein Mensch je Art schon als nicht lösbar geführt hat; `--loesbar` blendet sie aus und zählt sie am Ende. Nur eindeutige Listen: die Kommentarzeilen „# --- Runde … ausgelassen …“
+ * in `data/handlung-eigen.yaml` (Kennungen mit 5 bis 8 Stellen). Für die übrigen Arten der Tabelle gibt es keine solche Liste (geprüft 19.12.2026, docs/wissen/maengel-loesbar-2026-12-19.md).
+ */
+export const AUSLASSLISTEN = { 'handlung-de': 'data/handlung-eigen.yaml' }
+
+/** Kennungen aus den Kommentarzeilen „# --- Runde … ausgelassen …“ einer Handdatei (Text → Menge von Zahlen). */
+export const ausgelasseneKennungen = (text) => new Set(text.split('\n').filter((z) => /^# --- .*ausgelassen/.test(z)).flatMap((z) => z.match(/\b\d{5,8}\b/g) ?? []).map(Number))
+
 /** Weg einer offenen Zeile für `--loesbar`: Text des Weges, wenn die Art ohne gesperrte Quelle lösbar ist und der Titel erschienen ist (oder die Art `vorab` lösbar ist); sonst `null`. */
 export const loesbarerWeg = (art, erschienen) => {
   const e = LOESBAR[art]
@@ -96,14 +105,16 @@ export function terminStufe(kennung, events, heute) {
 export const laeuft = (t, heute) => t.format !== 'MOVIE' && (t.jpEnd ?? (t.jpYear ? `${t.jpYear}-12-31` : '9')) >= heute
 
 /** Die nächsten Titel: je Titel die höchste Wirkung seiner offenen Mängel, geordnet nach Wirkung, dann Erstausgabe ab 2021 vor ≤ 2020, Termin in 30 Tagen vor laufend vor Titelrang `tr`. */
-export function nextTop(register, titel, events, heute, n, wer, loesbar = false) {
+export function nextTop(register, titel, events, heute, n, wer, loesbar = false, ausgelassen = new Map()) {
   const nachKennung = new Map(titel.map((t) => [t.id, t]))
   const erschienen = loesbar ? erschieneneKennungen(titel, events, heute) : null
   const je = new Map()
+  const verdeckt = new Set()
   for (const z of register.zeilen) {
     if (z.status !== 'offen' || (wer && klasse(z.wer) !== wer)) continue
     const weg = loesbar ? loesbarerWeg(z.art, erschienen.has(z.t)) : null
     if (loesbar && !weg) continue
+    if (loesbar && ausgelassen.get(z.art)?.has(z.t)) { verdeckt.add(`${z.art}:${z.t}`); continue }
     const e = je.get(z.t) ?? { t: z.t, wirkung: 0, arten: [], wege: [] }
     e.wirkung = Math.max(e.wirkung, z.wirkung)
     e.arten.push(z.art)
@@ -116,7 +127,9 @@ export function nextTop(register, titel, events, heute, n, wer, loesbar = false)
   })
   const reihe = (e) => [-e.wirkung, e.alt ? 1 : 0, e.stufe, e.laeuft ? 0 : 1, e.rang]
   zeilen.sort((a, b) => { const x = reihe(a), y = reihe(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return a.t - b.t })
-  return zeilen.slice(0, n)
+  const ergebnis = zeilen.slice(0, n)
+  if (loesbar) ergebnis.verdeckt = { zeilen: verdeckt.size, titel: new Set([...verdeckt].map((k) => k.split(':')[1])).size }
+  return ergebnis
 }
 
 function main() {
@@ -127,12 +140,15 @@ function main() {
     const n = Number(wert('--top') ?? 10)
     const wer = wert('--wer')
     const loesbar = args.includes('--loesbar')
+    const ausgelassen = new Map(loesbar ? Object.entries(AUSLASSLISTEN).map(([art, datei]) => [art, ausgelasseneKennungen(readFileSync(join(wurzel, datei), 'utf8'))]) : [])
     const titel = lies('public/data/titles.json')
     const events = lies('public/data/events.json')
-    for (const e of nextTop(register, titel, events, register.stand, n, wer, loesbar)) {
+    const top = nextTop(register, titel, events, register.stand, n, wer, loesbar, ausgelassen)
+    for (const e of top) {
       console.log(`${String(e.t).padStart(9)}  W${e.wirkung}  ${['Termin ≤ 30 T', 'Termin später', 'kein Termin'][e.stufe].padEnd(13)}  ${e.laeuft ? 'laufend' : '       '}  ${e.name} — ${e.arten.join(', ')}`)
       for (const w of e.wege) console.log(`${' '.repeat(11)}Weg ${w}`)
     }
+    if (loesbar) console.log(`verdeckt durch Auslassliste (${Object.values(AUSLASSLISTEN).join(', ')}): ${top.verdeckt.zeilen} Zeilen an ${top.verdeckt.titel} Titeln`)
     return
   }
   const titel = lies('public/data/titles.json')

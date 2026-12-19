@@ -22,7 +22,8 @@ function pfadVon(p) {
 
 const normal = (p) => p.replace(/\\/g, '/').toLowerCase()
 const WURZEL = normal(path.resolve(__dirname, '..'))
-const TEMP_ORDNER = [os.tmpdir(), fs.existsSync(os.tmpdir()) ? fs.realpathSync(os.tmpdir()) : ''].filter(Boolean).map(normal)
+// AK_TEMP_BASIS: das Temp, in dem der Läufer seinen Lauf-Ordner anlegte (tools/temp-lauf.mjs); dort liegen die Attrappen der Tests, die den Läufer selbst starten.
+const TEMP_ORDNER = [os.tmpdir(), process.env.AK_TEMP_BASIS || '', fs.existsSync(os.tmpdir()) ? fs.realpathSync(os.tmpdir()) : ''].filter(Boolean).map(normal)
 
 /** Unter dem Temp-Ordner liegen Attrappen der Tests (`…/public/data` einer Kopie), nie der echte Bestand; was unter der Repo-Wurzel liegt, zählt nie als Temp. */
 function imTemp(pfad) {

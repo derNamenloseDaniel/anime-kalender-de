@@ -2,17 +2,17 @@
   { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/ratsche-main.test.mjs", "node tools/ratsche-main-verdrahtung.test.mjs", "node tools/netz-aufrufer-test.test.mjs", "node tools/tests-alle-netz.test.mjs"] },
   {
     "name": "tests-alle:47 Test mit Exit 3 wird nie wiederholt",
-    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 47 }],
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 50 }],
     "tests": ["node tools/tests-alle-netz.test.mjs"]
   },
   {
     "name": "tests-alle:53 bleibender Netzfehler ohne Netz-Zeile",
-    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${rote[0].netz ? ", "ersetze": "${false ? ", "zeile": 53 }],
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${rote[0].netz ? ", "ersetze": "${false ? ", "zeile": 56 }],
     "tests": ["node tools/tests-alle-netz.test.mjs"]
   },
   {
     "name": "tests-alle:60 Netz-Marke fehlt in der Liste der roten Tests",
-    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${r.netz ? ", "ersetze": "${false ? ", "zeile": 60 }],
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${r.netz ? ", "ersetze": "${false ? ", "zeile": 63 }],
     "tests": ["node tools/tests-alle-netz.test.mjs"]
   },
   {

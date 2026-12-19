@@ -60,20 +60,26 @@ function vektorVon(k: Kandidat, d: EmpfehlungsDatei, dim: Map<string, number>, l
   return v.map((a) => a / norm)
 }
 
-export function baueKontext(datei: EmpfehlungsDatei): Kontext {
-  const namen = [...merkmalsNamen(datei), ...GRUPPEN]
-  const dim = new Map(namen.map((n, i) => [n, i]))
-  const vektoren = datei.einstiege.map((k) => vektorVon(k, datei, dim, namen.length))
+/** Cosinus-Ähnlichkeit aller Paare (die Vektoren sind L2-normiert): Zeile `i` Spalte `j` bei `i * n + j`, symmetrisch. */
+export function rechneAehnlichkeit(vektoren: Float64Array[], laenge: number): Float64Array {
   const n = vektoren.length
   const aehnlichkeit = new Float64Array(n * n)
   for (let i = 0; i < n; i++) {
     for (let j = i; j < n; j++) {
       let s = 0
-      for (let m = 0; m < namen.length; m++) s += vektoren[i][m] * vektoren[j][m]
+      for (let m = 0; m < laenge; m++) s += vektoren[i][m] * vektoren[j][m]
       aehnlichkeit[i * n + j] = s
       aehnlichkeit[j * n + i] = s
     }
   }
+  return aehnlichkeit
+}
+
+export function baueKontext(datei: EmpfehlungsDatei): Kontext {
+  const namen = [...merkmalsNamen(datei), ...GRUPPEN]
+  const dim = new Map(namen.map((n, i) => [n, i]))
+  const vektoren = datei.einstiege.map((k) => vektorVon(k, datei, dim, namen.length))
+  const aehnlichkeit = rechneAehnlichkeit(vektoren, namen.length)
   return { datei, index: new Map(datei.einstiege.map((k, i) => [k.id, i])), vektoren, aehnlichkeit }
 }
 

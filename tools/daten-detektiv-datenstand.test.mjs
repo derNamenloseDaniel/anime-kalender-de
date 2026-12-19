@@ -87,6 +87,14 @@ try {
   const wache = JSON.parse(lauf('2026-12-17T00:00:00Z', '--wache').at(-1))
   assert.equal(wache.datenstand.urteil, 'aelter', '--wache: Feld datenstand, älter')
   assert.equal(JSON.parse(lauf('2026-12-18T09:00:00Z', '--wache').at(-1)).datenstand.urteil, 'aktuell', '--wache: aktuell')
+
+  // Verdrahtung der offenen Disc-Liste: eine Disc ohne Kaufweg ist DD-16-Fund; steht sie in `tools/disc-ohne-produktseite-offen.json`, ist sie nicht neu
+  writeFileSync(join(wurzel, 'public', 'data', 'releases.json'), JSON.stringify([{ slug: 'disc-ohne-kaufweg', titleId: 1, name: 'Testdisc', platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: '2026-11-01' } }]))
+  const neueSlugs = () => JSON.parse(lauf('2026-12-18T09:00:00Z', '--wache').at(-1)).neu.filter((f) => f.id === 'DD-16').map((f) => f.schluessel)
+  assert.deepEqual(neueSlugs(), ['disc-ohne-kaufweg'], 'ohne offene Liste meldet die Wache die Disc als neu')
+  mkdirSync(join(wurzel, 'tools'), { recursive: true })
+  writeFileSync(join(wurzel, 'tools', 'disc-ohne-produktseite-offen.json'), JSON.stringify({ 'disc-ohne-kaufweg': 'offen bis zur ASIN' }))
+  assert.deepEqual(neueSlugs(), [], 'mit der offenen Liste ist sie nicht neu')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

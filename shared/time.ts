@@ -115,7 +115,7 @@ export function addDays(iso: string, days: number): string {
     if (jahrOk && m1 >= 0 && m2 >= 0 && d1 >= 0 && d2 >= 0 && m >= 1 && m <= 12) {
       const tage = tageImMonat(iso, m)
       const neuerTag = d + days
-      if (d >= 1 && d <= tage && neuerTag >= 1 && neuerTag <= tage) return iso.slice(0, 8) + ZWEISTELLIG[neuerTag]
+      if (neuerTag >= 1 && neuerTag <= tage) return iso.slice(0, 8) + ZWEISTELLIG[neuerTag]
     }
   }
   const [y, m, d] = iso.split('-').map(Number)

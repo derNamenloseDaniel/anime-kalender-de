@@ -4,7 +4,8 @@
  */
 import { ladeSperrliste, QUELLE_GESPERRT_DATEI, sperreFehler, sperreZu, type Sperre } from './lib/maengel-gesperrt.ts'
 import { REGELN, zaehleMaengel, type Kontext, type Regel } from './lib/maengel-regeln.ts'
-import { schreibeFort, serialisiere, type ArtInfo, type Register } from './lib/maengel-register.ts'
+import { offeneJeArt, schreibeFort, serialisiere, type ArtInfo, type Register } from './lib/maengel-register.ts'
+import { stillstandMessenHand } from './lib/maengel-stillstand.ts'
 import { readJson } from './lib/util.ts'
 import type { Title } from '../shared/types.ts'
 
@@ -80,6 +81,22 @@ const rueck = fort(behoben, [T(1), T(2, S), T(3, S)], '2026-12-09')
 pruefe('behoben und wieder blockiert (2): Rückfall, `seit` neu', zeile(rueck, 2).status === 'blockiert' && zeile(rueck, 2).ereignis === 'rueckfall' && zeile(rueck, 2).seit === '2026-12-09', zeile(rueck, 2))
 pruefe('Serialisierung gibt blockierte Zeilen und Zähler unverändert zurück', JSON.stringify(JSON.parse(serialisiere(erst))) === JSON.stringify(erst))
 pruefe('älteres Register ohne Zähler `blockiert` (Vorfassung): lesbar, Zähler beginnt bei 0', fort({ stand: '2026-11-01', zaehler: { a: { wirkung: 3, wer: 'daniel', offen: 1, neu: 0, behoben: 0, rueckfall: 0, ausnahme: 0 } }, zeilen: [{ t: 1, art: 'a', wirkung: 3, wer: 'daniel', status: 'offen', seit: '2026-11-01' }] }, [T(1, S)], '2026-12-01').zaehler.a!.blockiert === 1)
+
+/*
+ * Verlauf und Stillstandwache (Prüfer-Auflage PR 7433, Befund 2): Eine Sperre behebt nichts, die Umbuchung offen → blockiert darf die Zahl im Verlauf nicht senken
+ * und die Wache für Hand-Arten nicht verstummen lassen. Leser von `offeneJeArt`: `check-qualitaet.ts` (Tageszeile) und `gruppeMessen` in `maengel-stillstand.ts`.
+ */
+const HAND: ArtInfo[] = [{ art: 'a', wirkung: 3, wer: 'hand:test' }]
+const handFort = (alt: Register | null, tr: ReturnType<typeof T>[], heute: string) => schreibeFort(alt, tr, HAND, heute, DA)
+const vorSperre = handFort(null, [T(1), T(2), T(3)], '2026-12-01')
+const nachSperre = handFort(vorSperre, [T(1, S), T(2, S), T(3, S)], '2026-12-08')
+const nachBehoben = handFort(vorSperre, [], '2026-12-08')
+const tag = (gemessenAm: string, maengel: Record<string, number>) => ({ gemessenAm, titel: 4, maengel })
+pruefe('Verlauf: Umbuchung offen → blockiert ändert die Zahl je Art nicht (3 → 3)', offeneJeArt(vorSperre).a === 3 && offeneJeArt(nachSperre).a === 3 && nachSperre.zaehler.a!.offen === 0, [offeneJeArt(vorSperre), offeneJeArt(nachSperre)])
+pruefe('Verlauf: Zähler ohne Feld `blockiert` (Vorfassung) zählt nur offen', offeneJeArt({ stand: 'x', zeilen: [], zaehler: { a: { wirkung: 1, wer: 'daniel', offen: 2, neu: 0, behoben: 0, rueckfall: 0, ausnahme: 0 } } }).a === 2)
+const stand = stillstandMessenHand([tag('2026-12-01', offeneJeArt(vorSperre))], tag('2026-12-08', offeneJeArt(nachSperre)), nachSperre)
+pruefe('Stillstandwache: Umbuchung offen → blockiert zählt nicht als Abbau, die Hand-Art steht weiter', stand?.stehen.join() === 'a 3→3 (hand:test)', stand)
+pruefe('Stillstandwache (Gegenprobe): wirklich behobene Mängel bauen ab, keine Meldung', stillstandMessenHand([tag('2026-12-01', offeneJeArt(vorSperre))], tag('2026-12-08', { a: 1 }), nachBehoben) === undefined)
 
 /* Die echte Handliste: gültig, nur bekannte Arten, und jeder Eintrag trifft die Art (Kennung ist eine Zahl). */
 const echt = ladeSperrliste(readJson<unknown>(QUELLE_GESPERRT_DATEI, null), new Set(REGELN.map((r) => r.art)))

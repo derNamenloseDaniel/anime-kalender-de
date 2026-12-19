@@ -98,9 +98,12 @@ export function schreibeFort(alt: Register | null, treffer: Treffer[], arten: Ar
   return { stand: heute, zaehler, zeilen }
 }
 
-/** Offene Mängel je Art, kompakt für die Tageszeile des Qualitätsverlaufs. */
+/**
+ * Unerledigte Mängel je Art, kompakt für die Tageszeile des Qualitätsverlaufs: `offen` plus `blockiert` (Quelle gesperrt). Eine Sperre behebt nichts; zählte
+ * sie nicht mit, sähe die Umbuchung offen → blockiert für Verlauf und Stillstandwache wie Abbau aus (Prüfer-Auflage PR 7433).
+ */
 export function offeneJeArt(r: Register): Record<string, number> {
-  return Object.fromEntries(Object.entries(r.zaehler).map(([art, z]) => [art, z.offen]))
+  return Object.fromEntries(Object.entries(r.zaehler).map(([art, z]) => [art, z.offen + (z.blockiert ?? 0)]))
 }
 
 /** Arten, bei denen die Wache nichts meldet (Cover: eigener PR, steht nur im Register). */

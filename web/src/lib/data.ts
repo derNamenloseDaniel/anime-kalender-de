@@ -1,7 +1,7 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { datenAdresse } from './daten-adresse.ts'
 import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
-import { nachKopfBild } from './kopf-bild-signal.ts'
+import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe } from '@shared/types.ts'
@@ -61,7 +61,7 @@ export function loadJson<T>(path: string, opt?: NeuversuchOptionen): Promise<T> 
 }
 
 /** `meta.json` wird vom Wochen-Start und vom vollen Datensatz gebraucht — ein Abruf; ein Fehlschlag wird nicht gemerkt (`gemerkt`), damit „Erneut versuchen“ neu abruft. */
-const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
+export const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
 
 export async function loadDataset(): Promise<Dataset> {
   const [titles, releases, events, meta] = await Promise.all([
@@ -160,6 +160,7 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
  * damit das Detail-Panel sie danach ohne weiteren Abruf findet.
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
+  gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
   return gemerkt('allTitles', () => loadJson<Title[]>('titles.json').then((titles) => {
     for (const t of titles) {
       const existing = data.titleById.get(t.id)
@@ -302,9 +303,10 @@ export function loadFranchises(): Promise<Franchises> {
  * Beide teilen sich auf dem Handy dieselbe Leitung; die Reihe (Reiter, Reihenname) braucht das Panel nicht für den ersten Aufbau,
  * die Liste wartet aber auf den vollen Bestand. Hat niemand `titles.json` angefordert (Kalender), lädt die Reihe ohne sie und löst die große Datei nicht aus.
  * In beiden Fällen erst nach dem Kopfbild des Panels (`nachKopfBild`, N-442): Die Datei wiegt 225 KB gzip, das Banner ist das größte Bild.
+ * Ist `titles.json` eingeplant, wartet aber auf die Bilder der Liste, wartet die Reihe mit (`nachGrossen`, N-640): sonst liefe sie allein vor den Kachelbildern.
  */
 export function loadFranchisesNachTiteln(): Promise<Franchises> {
-  return nachKopfBild().then(() => {
+  return nachKopfBild().then(nachGrossen).then(() => {
     const titel = zusageVon('allTitles')
     if (!titel) return loadFranchises()
     return titel.then(() => undefined, () => undefined).then(() => loadFranchises())

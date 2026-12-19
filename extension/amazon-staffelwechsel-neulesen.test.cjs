@@ -15,13 +15,42 @@ const { amazonQuelltext } = require('./test-lader.cjs')
 const vm = require('node:vm')
 
 const fehler = []
+/** Wie viele Zusicherungen gelaufen sind (grün wie rot): die Zahl, die der Schluss gegen ERWARTET_ZUSICHERUNGEN hält. */
+let gelaufen = 0
+/**
+ * So viele Zusicherungen hat diese Datei. Wer eine ergänzt oder streicht, zieht die Zahl nach.
+ * Läuft am Ende weniger, ist der Lauf rot: ein stilles „Weniger" fiele sonst niemandem auf (Vorbild: amazon-uebersicht.test.cjs, 19.12.2026).
+ */
+const ERWARTET_ZUSICHERUNGEN = 8
 function pruefe(name, bedingung, gefunden) {
+  gelaufen++
   if (bedingung) return console.log(`  ✓ ${name}`)
   fehler.push(name)
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
 console.log('Zusicherungen für den Staffelwechsel (Neulesen der Seite)\n')
+
+/**
+ * Wartende Zusicherungen zählen, statt das Ende an eine feste Uhrzeit zu hängen: `spaeter` zählt jede Wartestufe
+ * (auch die verschachtelte: die innere wird vor dem Ende der äußeren gezählt), `amEnde` läuft erst, wenn keine
+ * mehr aussteht, ganz gleich wie lange ein Stillstand des Rechners dauert.
+ */
+let wartend = 0
+function spaeter(fn, ms) {
+  wartend++
+  setTimeout(() => {
+    try {
+      fn()
+    } finally {
+      wartend--
+    }
+  }, ms)
+}
+function amEnde(fn) {
+  const sieh = () => (wartend === 0 ? fn() : setTimeout(sieh, 20))
+  setTimeout(sieh, 20)
+}
 
 const PFAD_1 = '/gp/video/detail/B0BZGQZCFT/'
 const PFAD_2 = '/gp/video/detail/B0CHL21CT2/'
@@ -89,30 +118,37 @@ vm.runInContext(amazonQuelltext('amazon-leser.js'), sandkasten)
 const staffelDerNachrichten = (pfad) =>
   nachrichten.filter((n) => n.fuerAdresse === pfad && n.seite).map((n) => n.seite.staffel)
 
-setTimeout(() => {
+spaeter(() => {
   pruefe('vor dem Wechsel: Staffel 1 aus dem DOM-Block', staffelDerNachrichten(PFAD_1).includes(1), staffelDerNachrichten(PFAD_1))
   pruefe('vor dem Wechsel wird keine Seite nachgeholt', abgerufen.length === 0, abgerufen)
   sandkasten.location.pathname = PFAD_2
   sandkasten.location.href = `https://www.amazon.de${PFAD_2}`
+
+  // 2200 ms nach dem Wechsel (bisher 3200 ms ab Start): der Leser hat die neue Seite geholt und gesendet
+  spaeter(() => {
+    const nach = nachrichten.filter((n) => n.fuerAdresse === PFAD_2)
+    const mitSeite = nach.filter((n) => n.seite)
+    pruefe('nach dem Wechsel wird die Seite der neuen Adresse abgerufen', abgerufen.length === 1 && abgerufen[0] === PFAD_2, abgerufen)
+    pruefe('Nachricht der neuen Adresse trägt die Seite von Staffel 2', mitSeite.length > 0 && mitSeite.every((n) => n.seite.staffel === 2 && n.seite.kennung === 'B0CHL21CT2'), mitSeite.map((n) => n.seite.kennung))
+    pruefe('die neue Seite trägt „Deutsch" aus Staffel 2, nicht „Japanisch" aus Staffel 1', mitSeite.every((n) => n.seite.sprachen.includes('Deutsch') && !n.seite.sprachen.includes('Japanisch')), mitSeite.map((n) => n.seite.sprachen))
+    const mitText = nach.find((n) => typeof n.quelltext === 'string')
+    pruefe('der nachgeholte Quelltext geht für die neue Adresse an amazon.js', mitText?.quelltextFuer === PFAD_2 && mitText.quelltext === seite2, mitText?.quelltextFuer)
+    pruefe('keine Nachricht trägt Staffel-1-Daten unter der Adresse von Staffel 2', !nach.some((n) => n.seite?.staffel === 1))
+    const spaeterAlt = nachrichten.filter((n) => n.pfadBeimSenden === PFAD_2 && n.fuerAdresse === PFAD_1 && n.seite)
+    pruefe('nach dem Wechsel sendet der Leser Staffel 1 nicht erneut', spaeterAlt.length === 0, spaeterAlt.length)
+  }, 2200)
 }, 1000)
 
-setTimeout(() => {
-  const nach = nachrichten.filter((n) => n.fuerAdresse === PFAD_2)
-  const mitSeite = nach.filter((n) => n.seite)
-  pruefe('nach dem Wechsel wird die Seite der neuen Adresse abgerufen', abgerufen.length === 1 && abgerufen[0] === PFAD_2, abgerufen)
-  pruefe('Nachricht der neuen Adresse trägt die Seite von Staffel 2', mitSeite.length > 0 && mitSeite.every((n) => n.seite.staffel === 2 && n.seite.kennung === 'B0CHL21CT2'), mitSeite.map((n) => n.seite.kennung))
-  pruefe('die neue Seite trägt „Deutsch" aus Staffel 2, nicht „Japanisch" aus Staffel 1', mitSeite.every((n) => n.seite.sprachen.includes('Deutsch') && !n.seite.sprachen.includes('Japanisch')), mitSeite.map((n) => n.seite.sprachen))
-  const mitText = nach.find((n) => typeof n.quelltext === 'string')
-  pruefe('der nachgeholte Quelltext geht für die neue Adresse an amazon.js', mitText?.quelltextFuer === PFAD_2 && mitText.quelltext === seite2, mitText?.quelltextFuer)
-  pruefe('keine Nachricht trägt Staffel-1-Daten unter der Adresse von Staffel 2', !nach.some((n) => n.seite?.staffel === 1))
-  const spaeterAlt = nachrichten.filter((n) => n.pfadBeimSenden === PFAD_2 && n.fuerAdresse === PFAD_1 && n.seite)
-  pruefe('nach dem Wechsel sendet der Leser Staffel 1 nicht erneut', spaeterAlt.length === 0, spaeterAlt.length)
-
+amEnde(() => {
   console.log()
+  if (gelaufen !== ERWARTET_ZUSICHERUNGEN) {
+    fehler.push('Zahl der Zusicherungen')
+    console.error(`  ✗ es liefen ${gelaufen} statt ${ERWARTET_ZUSICHERUNGEN} Zusicherungen — eine wurde übersprungen oder die Zahl ist nicht nachgezogen`)
+  }
   if (fehler.length) {
     console.error(`${fehler.length} Zusicherung(en) verletzt.`)
     process.exit(1)
   }
   console.log('Alle Zusicherungen erfüllt.')
   process.exit(0)
-}, 3200)
+})

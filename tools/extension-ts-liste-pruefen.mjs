@@ -15,7 +15,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 export const AUSNAHMEN = [
   'adn-leser.js',
   'adn.js',
-  'amazon-bericht.js',
   'amazon-knopf-ungeladen.js',
   'amazon-knopf-zeichnen.js',
   'amazon-leser.js',

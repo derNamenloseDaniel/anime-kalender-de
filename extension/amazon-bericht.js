@@ -9,6 +9,7 @@
  * „before initialization“-Meldung wie vorher (`berichtSicher`).
  */
 globalThis.AK_BERICHT_WELT = { __proto__: null }
+// @ts-expect-error TS2410: `with` ist hier Absicht (siehe Kopf); die Namen darin gelten als any
 with (globalThis.AK_BERICHT_WELT) {
   /** Ein Abschnitt des Berichts darf scheitern, ohne den Rest zu verlieren; der Fehler steht dann im Bericht. */
   const berichtSicher = (f) => {

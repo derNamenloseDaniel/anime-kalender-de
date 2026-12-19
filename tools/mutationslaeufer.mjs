@@ -500,6 +500,18 @@ export function abbruchBericht(mutanten, zeilen, signal) {
   }
 }
 
+// Teilbericht (Text und, mit --json, die Liste) ausgeben.
+// N-623: ein nicht beschreibbarer --json-Pfad darf den Exit nicht durch eine Ausnahme ersetzen (Hinweis des Prüfers zu PR 7331).
+function gibTeilberichtAus(b, jsonPfad) {
+  console.log(`\n${b.zeilen.join("\n")}`)
+  if (!jsonPfad) return
+  try {
+    writeFileSync(jsonPfad, `${JSON.stringify(b.json, null, 2)}\n`)
+  } catch (fehler) {
+    console.error(`mutationslaeufer: --json-Datei nicht geschrieben (${jsonPfad}): ${fehler instanceof Error ? fehler.message : fehler}`)
+  }
+}
+
 async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen = []) {
   const grund = new Set(mutanten.flatMap((m) => laufbareTests(testsVon(m, opt), hatClaude)))
   for (const t of grund) {
@@ -727,18 +739,7 @@ export async function main(argv) {
     return fehler
   }
   const zeilen = []
-  const zusammenfassung = (signal) => {
-    const b = abbruchBericht(mutanten, zeilen, signal)
-    console.log(`\n${b.zeilen.join("\n")}`)
-    // N-623: ein nicht beschreibbarer --json-Pfad darf den Exit 130 nicht durch eine Ausnahme ersetzen (Hinweis des Prüfers zu PR 7331).
-    if (opt.json) {
-      try {
-        writeFileSync(opt.json, `${JSON.stringify(b.json, null, 2)}\n`)
-      } catch (fehler) {
-        console.error(`mutationslaeufer: --json-Datei nicht geschrieben (${opt.json}): ${fehler instanceof Error ? fehler.message : fehler}`)
-      }
-    }
-  }
+  const zusammenfassung = (signal) => gibTeilberichtAus(abbruchBericht(mutanten, zeilen, signal), opt.json)
   registriereSignale(process, { kinder: laufendeKinder, beendeBaum, zuruecksetzen, zusammenfassung, exit: (code) => process.exit(code) })
   try {
     if (!(await lauf(opt, mutanten, originale, undefined, zeilen))) return 2

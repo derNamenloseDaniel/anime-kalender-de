@@ -55,3 +55,12 @@ export function istSammelKern(kern: string): boolean {
 export function ohneStaffelMarke(u: string): string {
   return /^https?:\/\/(?:www\.)?netflix\.com\/title\//.test(u) ? u.replace(/#s?\d+$/, '') : u
 }
+
+/**
+ * Die Seite hinter einer Adresse: `adressKern` (Bau und Panel vergleichen Adressen gleich — Amazon-Kennung, gti, YouTube-Video)
+ * ohne das Sprachsegment vor dem Pfad. Crunchyroll führt `/de/series/X` und `/series/X`, Disney+ `/de-de/browse/…` auf dieselbe Seite.
+ * Das Segment fällt nur weg, wenn es eine Sprache ist und ein bekannter Pfadanfang folgt.
+ */
+export function seitenKern(url: string): string {
+  return adressKern(url).replace(/^([^/]+)\/(?:de|en|fr|es|it|pt|ru|ar|pl|tr|ja|ko|hi|nl)(?:-[a-z0-9]{2,3})?(?=\/(?:series|watch|browse|title|video|movies?)\/)/, '$1')
+}

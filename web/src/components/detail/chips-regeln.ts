@@ -1,18 +1,12 @@
 import type { PlatformId, Release, StreamLink, Title } from '@shared/types.ts'
-import { adressKern } from '@shared/adresse-kern.ts'
+import { seitenKern } from '@shared/adresse-kern.ts'
 import { verlagIstAnbieter } from '@shared/verlag-anbieter.ts'
 import { anbieterWegMitJa } from '@shared/kanal-anbieter.ts'
 
-type OhneDe = NonNullable<Title['ausgabenOhneDe']>[number]
+/* `seitenKern` wohnt seit dem 19.12.2026 in `shared/adresse-kern.ts` (Bau und Panel vergleichen gleich); die Importe der Oberfläche bleiben. */
+export { seitenKern }
 
-/**
- * Die Seite hinter einer Adresse: `adressKern` (Bau und Panel vergleichen Adressen gleich — Amazon-Kennung, gti, YouTube-Video)
- * ohne das Sprachsegment vor dem Pfad. Crunchyroll führt `/de/series/X` und `/series/X`, Disney+ `/de-de/browse/…` auf dieselbe Seite.
- * Das Segment fällt nur weg, wenn es eine Sprache ist und ein bekannter Pfadanfang folgt.
- */
-export function seitenKern(url: string): string {
-  return adressKern(url).replace(/^([^/]+)\/(?:de|en|fr|es|it|pt|ru|ar|pl|tr|ja|ko|hi|nl)(?:-[a-z0-9]{2,3})?(?=\/(?:series|watch|browse|title|video|movies?)\/)/, '$1')
-}
+type OhneDe = NonNullable<Title['ausgabenOhneDe']>[number]
 
 /**
  * **Die Ausgabe ohne Deutsch, die ein anderer Chip schon trägt, steht nicht noch einmal da** (Daniel, 14.10.2026, Snowball Earth:

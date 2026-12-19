@@ -1131,6 +1131,7 @@ pipeline/check-termin-jsonld.ts
 pipeline/check-digest-betreff.ts
 pipeline/check-wikipedia-folgen-grenzen.ts
 pipeline/check-titles-eindeutschen.ts
+pipeline/check-titles-eindeutschen-echt.ts
 pipeline/check-premiere-erstausgabe-regel.ts
 pipeline/check-ics-folgen-zusammen.ts
 pipeline/check-sammel-staffel-unklar.ts

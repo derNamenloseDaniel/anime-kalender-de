@@ -96,7 +96,7 @@ export function messeOffene(titel: Title[], releases: Release[]): { zeilen: Offe
           ...(fremd ? { grund: fremd } : !prime && geschwister.some((g) => g.adressen.has(seitenKern(e.url))) ? { grund: 'beide-offen' } : {}),
           anbieter: w.shop,
           url: e.url,
-          herkunft: herkunft(t.id, e.url, Boolean(e.ueberTmdb)),
+          herkunft: herkunft(t.id, e.url, 'ueberTmdb' in e && Boolean(e.ueberTmdb)),
           zugang: g.art,
         })
       }

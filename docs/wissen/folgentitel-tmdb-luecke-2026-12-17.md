@@ -7,7 +7,7 @@ Messung des Cloud-Laufs vom 17.12.2026: `node tools/maengel.mjs` (269 offen, 7 A
 | Gruppe | Fälle | Ursache |
 |---|---|---|
 | ohne TMDB-Kennung | 88 | der Weg `auto:tmdb` hat keinen Zugriff |
-| Film | 1 | Format ohne Folgen (`FORMATE`, `pipeline/bau/folgentitel-tmdb.ts:135`) |
+| Film | 1 | Format ohne Folgen (`FORMATE`, `pipeline/bau/folgentitel-tmdb.ts:141`) |
 | Eintrag da, TMDB führt keinen deutschen Titel | 120 | nur „Folge N“ oder gleich dem englischen Titel; `echterTitel` (`pipeline/bau/folgentitel-tmdb.ts:31-35`) lehnt beides ab |
 | Eintrag da, deutsche Titel nur teilweise, Sperre im Bau | 51 | Zählung, Fassung oder Jahr weichen ab (unten) |
 | ohne Eintrag | 9 | 8 OVA oder Special, die der Sammler nicht holt (`tmdbFolgenNutzbar`, `pipeline/bau/folgentitel-tmdb-gegenprobe.ts:32`; der Lauf wählte 0), 1 mit 404-Vermerk (Bleach Kashin-tan, 185874) |

@@ -1,0 +1,5 @@
+## Fremde Originalschrift bei einem aniSearch-Titel: 1 Fall, Feld geleert (14.10.2026)
+
+- **Befund:** Titel 10013612 (aniSearch 13612, „SAO Alternative: GGO – Refrain“) trug als `titleNative` den Namen der Toji-no-Miko-Zusammenfassung (aniSearch 13554) plus „ルフラン“. Ursache ist aniSearch selbst: Die API (`title_native`, Archiv `data/anisearch-eintraege.json`, Feld `n`) und die Titelliste (`ja-kanji`) liefern denselben falschen Wert. Ein richtiger Wert steht nirgends im Repo (AniList führt den Titel nicht), also wurde `n` entfernt statt geraten.
+- **Haltbarkeit:** `fetch-anisearch-eintraege.ts` fasst vorhandene Einträge nur für `syn`/`rel` an; die Korrektur bleibt beim Nachabruf stehen.
+- **Systematik (14.10.2026, 8.275 Einträge, 7.854 mit `n`):** 9 Gruppen mit gleichem `n` (je gemeinsames Romaji-Wort, also Fortsetzungen/Teile); 740 Einträge, deren `n` mit dem `n` eines anderen beginnt, davon 4 ohne gemeinsames Romaji-Wort, 3 davon stimmig (Short Peace Opening, 十万个冷笑话2, IDOLiSH7 4期). Bleibt 1 Fall: dieser.

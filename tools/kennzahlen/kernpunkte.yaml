@@ -328,3 +328,66 @@
     - '1 Revert, 1 Sammler-Rückstand: Commit e346213e7 „chore(data): Sammler-Stand zurückgenommen“ (8 Commits), 07.12. 06:59Z.'
     - 'Stau 14 offene PRs, ältester 23,5 h (Vortag 4, 1,7 h): Höchster Stand der vier Tage; keiner über 24 h. Der Median offen bis Merge (Hand) st…'
     - 'Rote Läufe 26: pr-pruefung.yml 7 von 145 (Fehlschritt „Alle Teiljobs grün?“ 7, Logik 1 und 2 je 2), mutationsprobe.yml 6, bestand-bauen.yml…'
+'2026-12-08':
+  geschafft:
+    - 'Reiter „Verpasst?“: goldener Rand für frisch Verpasstes (6279).'
+    - 'Daten: gleiche Lesung mit neuem Datum bleibt stabil (6281); OVA-Blockname-Regex ohne Prototyp-Treffer (6282); ADN: verworfener Abzug behält…'
+    - 'Zug-Halt und Kette: Ratschen messen bei PRs nach zug auch gegen main (6314); Nacht-Merger startet per workflow_run, Konflikt-Alarm bei DIRT…'
+    - 'Tests stabiler: Wächter lesen eingefrorene Auszüge statt Sammler-Dateien (6286, 6310), ADN-Ausreißer aus Fixture (6280), Hover-Cover-Messun…'
+    - 'Test-Ratsche: weitere direkte Tests in pipeline/lib (6216, 6219, 6220, 6309).'
+    - 'Doku: Mängel kein-weg Lauf 6, 16 Titel ohne Beleg (6322); Kommentar geteilteAdressen (6285).'
+  probleme:
+    - 'Stau: ein PR über 24 h, ältester 41,4 h (Vortag keiner, 23,5 h): Der Median offen bis Merge (Hand) stieg auf 2,53 h (Vortag 1,48 h). Welche…'
+    - 'Rote Läufe 9 (Vortag 26): pr-pruefung.yml 6 von 69 (Fehlschritte „Alle Teiljobs grün?“ 5, Logik 1 3, Workflows/check:tests-1 3), nachlauf.y…'
+    - 'Weniger Durchsatz: 51 Merges (Vortag 78), Fahrten 2 (Vortag 8). Ein Zusammenhang mit dem Zug-Halt ist naheliegend, aber nicht gemessen.'
+'2026-12-09':
+  geschafft:
+    - '67 PRs gemergt (Vortag 51): 3 von Hand, 33 vom Nacht-Merger, 31 von der App. Story-Punkte (nur Hand) 16 (Vortag 28).'
+  probleme:
+    - 'Rote Läufe 35 (Vortag 9): mutationsprobe.yml 20 von 141 (Fehlschritt „Mutant überlebt oder Liste unbrauchbar“ 15), pr-pruefung.yml 5 von 16…'
+    - 'Prüfer: Freigabe in Runde 1 nur 80,6 % (Vortag 92,0 %), Nachbesserungen 0,28 je PR (Vortag 0,08).'
+    - 'Wartezeit: Median offen bis Merge (Hand) 2,94 h (Vortag 2,53 h).'
+'2026-12-10':
+  geschafft:
+    - '77 PRs gemergt (Vortag 67): 2 von Hand, 48 vom Nacht-Merger, 27 von der App. Story-Punkte (nur Hand) 12 (Vortag 16).'
+  probleme:
+    - 'Rote Läufe 59 (Vortag 35): nacht-merger.yml 33 von 545 (Fehlschritt „Freigegebene PRs mergen“ 15, Flakes 18), pr-pruefung.yml 12 von 183, m…'
+    - Bestandsbau rot 1,53 h (Vortag 0 h).
+    - 'Stau: 10 offene PRs, ältester 13,5 h, keiner über 24 h (Vortag 3).'
+    - 'Wartezeit: Median offen bis Merge (Hand) 3,58 h (Vortag 2,94 h).'
+'2026-12-11':
+  geschafft:
+    - '73 PRs gemergt (Vortag 77): 6 von Hand, 32 vom Nacht-Merger, 35 von der App. Story-Punkte (nur Hand) 20 (Vortag 12).'
+  probleme:
+    - 'Bestandsbau rot 12,91 h (Vortag 1,53 h): bestand-bauen.yml 20 von 35 Läufen rot, Fehlschritt „Änderungen committen“ 15 mal.'
+    - 'Stau: 21 offene PRs (Vortag 10), ältester 24,7 h, 2 über 24 h.'
+    - 'Wartezeit: Median offen bis Merge (Hand) 6,39 h (Vortag 3,58 h); grüne Kette bis Merge 0,38 h (Vortag 0,12 h).'
+    - 'Prüfer: Freigabe in Runde 1 71,1 % (Vortag 82,0 %), Nachbesserungen 0,37 je PR (Vortag 0,18).'
+    - 'Rote Läufe 58 (Vortag 59): nacht-merger.yml 14 von 362, pr-pruefung.yml 9 von 150, mutationsprobe.yml 5, nachlauf.yml 4, delta-wache.yml 3…'
+    - 'Kette langsamer: Median 11,79 min (Vortag 7,68 min).'
+'2026-12-12':
+  geschafft:
+    - '112 PRs gemergt (Vortag 73): 6 von Hand, 74 vom Nacht-Merger, 32 von der App. Story-Punkte (nur Hand) 24 (Vortag 20). Höchster Durchsatz de…'
+  probleme:
+    - 'Rote Läufe 135 (Vortag 58): pr-pruefung.yml 73 von 248 (Fehlschritte „Alle Teiljobs grün?“ 15, check:tests-2 11, check:tests-1 4), mutation…'
+    - Revert 1, Sammler-Rückstand 1 (Vortag 0 / 0).
+    - 'Prüfer: Freigabe in Runde 1 nur 60,0 % bei 80 PRs (Vortag 71,1 %), Nachbesserungen 0,47 je PR.'
+    - 'Wartezeit: Median offen bis Merge (Hand) 7,61 h, grüne Kette bis Merge 0,59 h (beide höchster Wert der Zeilen 08.–14.12.).'
+    - 'Bestandsbau rot 12,07 h (Vortag 12,91 h). Kette: Median 15,55 min (Vortag 11,79 min).'
+    - 'Stau: 1 offener PR, 48,2 h alt.'
+'2026-12-13':
+  geschafft:
+    - '115 PRs gemergt (Vortag 112): 8 von Hand, 70 vom Nacht-Merger, 37 von der App. Story-Punkte (nur Hand) 30 (Vortag 24), höchster Wert der Ze…'
+  probleme:
+    - Reverts 3, Sammler-Rückstand 3 (Vortag 1 / 1).
+    - 'Stau: 4 offene PRs, ältester 72,2 h, 1 über 24 h (Vortag: 1 offener, 48,2 h).'
+    - 'Rote Läufe 36 (Vortag 135): pr-pruefung.yml 13 von 191 (Fehlschritte „Alle Teiljobs grün?“ 13, check:tests-1 6, check:tests-2 5), mutations…'
+    - Bestandsbau rot 4,61 h (Vortag 12,07 h).
+'2026-12-14':
+  geschafft:
+    - '87 PRs gemergt (Vortag 115): 8 von Hand, 31 vom Nacht-Merger, 48 von der App. Story-Punkte (nur Hand) 24 (Vortag 30).'
+  probleme:
+    - 'Prüfer: Freigabe in Runde 1 69,2 % (Vortag 82,1 %), Nachbesserungen 0,38 je PR (Vortag 0,21).'
+    - 'Rote Läufe 16 (Vortag 36): mutationsprobe.yml 6 von 70 (Befund „Mutant überlebt“ 4, „Grundlauf rot“ 2), nachlauf.yml 5 von 82 (check:lighth…'
+    - Bestandsbau rot 1,13 h (Vortag 4,61 h).
+    - 'Wochen-Kacheln (gzip): 9,2 KB (Vortag 12,5 KB), also deutlich kleiner; Ursache nicht untersucht.'

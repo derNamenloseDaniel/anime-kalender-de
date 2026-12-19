@@ -1,13 +1,17 @@
 /**
  * Test für `tools/bestand-gleichstand.mjs` (N-710): die Wache gegen gemischten Bestand (Kopfdatei aus einem anderen Bau als `meta.json`).
  * Die Typdatei `tools/bestand-gleichstand.d.mts` beschreibt nur `bestandGleichstand`, das hier mitgeprüft wird.
- * Soll-Literale, je Rolle zwei Glieder: gleicher Stand, gemischter Stand, fehlender Stempel; dazu das Lesen aus einer Wegwerf-Wurzel.
+ * Soll-Literale, je Rolle zwei Glieder: gleicher Stand, gemischter Stand, fehlender Stempel; dazu das Lesen aus einer Wegwerf-Wurzel und die Aufrufer (Bestandsprüfung als Kind-Prozess, Hinweis in `cls-erstladen`) gegen Wegwerf-Kulissen.
  */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { bestandGleichstand, gleichstand, tagVon } from './bestand-gleichstand.mjs'
+import { bestandHinweis } from './cls-erstladen.mjs'
+
+const wurzelRepo = resolve(import.meta.dirname, '..')
 
 const meta = (stempel) => ({ datei: 'meta.json', stempel })
 const kopf = (stempel) => ({ datei: 'datenbank-kopf.json', stempel })
@@ -51,9 +55,38 @@ try {
   rmSync(wurzel, { recursive: true, force: true })
 }
 
-// Verdrahtung ohne Workflow-Änderung: die Bestandsprüfung der Kopfdatei nennt die Ursache zuerst, `cls-erstladen` hängt sie bei Rot als Hinweis an.
-const quelle = (pfad) => readFileSync(new URL(`../${pfad}`, import.meta.url), 'utf8')
-assert.match(quelle('pipeline/check-datenbank-kopf-bestand.ts'), /const urteil = bestandGleichstand\('\.'\)\n {2}pruefe\(urteil \? urteil\.text : [^\n]*, urteil === null\)/)
-assert.match(quelle('tools/cls-erstladen.mjs'), /const gemischt = process\.exitCode \? bestandGleichstand\(wurzel\) : null\n {2}if \(gemischt\) console\.log\(`HINWEIS: \$\{gemischt\.text\}`\)/)
+// Verdrahtung: die Aufrufer laufen wirklich. Kulisse mit Daten, die es im echten Repo nicht gibt (Stempel 2031), damit Grün beweist, dass die Kulisse gelesen wird.
+const kulisse = (kopfStand) => {
+  const k = mkdtempSync(join(tmpdir(), 'bestand-kulisse-'))
+  mkdirSync(join(k, 'public', 'data'), { recursive: true })
+  writeFileSync(join(k, 'public', 'data', 'meta.json'), JSON.stringify({ generatedAt: '2031-03-05T05:45:31.752Z' }))
+  writeFileSync(join(k, 'public', 'data', 'datenbank-kopf.json'), JSON.stringify({ stand: kopfStand, titles: [] }))
+  return k
+}
+const URSACHE = 'Bestandsdateien aus verschiedenen Bauten: datenbank-kopf.json 2031-03-04 vs meta.json 2031-03-05T05:45:31.752Z – Ursache Datenstand von zug, nicht der PR; behebt sich mit dem nächsten Nachzug main→zug'
+const GLEICH = 'Bestand: Kopfdatei und meta.json stammen aus demselben Bau'
+const bestandsPruefung = (k) => {
+  const lauf = spawnSync(join(wurzelRepo, 'node_modules', '.bin', 'tsx'), ['--tsconfig', join(wurzelRepo, 'tsconfig.json'), join(wurzelRepo, 'pipeline', 'check-datenbank-kopf-bestand.ts')], { cwd: k, encoding: 'utf8', timeout: 90_000 })
+  return { aus: lauf.stdout.split('\n').filter(Boolean), fehler: lauf.stderr.split('\n').filter(Boolean) }
+}
+const gemischtK = kulisse('2031-03-04')
+const gleichK = kulisse('2031-03-05')
+try {
+  // Bestandsprüfung (Kind-Prozess, Arbeitsordner = Kulisse): gemischt → die Ursache ist die erste Meldung; gleich → ✓-Zeile zuerst, keine Ursache.
+  const gem = bestandsPruefung(gemischtK)
+  assert.equal(gem.fehler[0], `  ✖ ${URSACHE}`)
+  assert.equal(gem.aus.some((z) => z.includes(GLEICH)), false, 'gemischt: keine Gleichstand-Zeile')
+  const gl = bestandsPruefung(gleichK)
+  assert.equal(gl.aus[0], `  ✓ ${GLEICH}`)
+  assert.equal(gl.fehler.some((z) => z.includes('verschiedenen Bauten')), false, 'gleich: keine Ursachenzeile')
+
+  // Hinweis in cls-erstladen: nur bei rotem Lauf, mit dem Stand der übergebenen Wurzel.
+  assert.equal(bestandHinweis(gemischtK, true), `HINWEIS: ${URSACHE}`)
+  assert.equal(bestandHinweis(gemischtK, 0), null, 'grüner Lauf: kein Hinweis')
+  assert.equal(bestandHinweis(gleichK, true), null, 'gleicher Stand: kein Hinweis')
+} finally {
+  rmSync(gemischtK, { recursive: true, force: true })
+  rmSync(gleichK, { recursive: true, force: true })
+}
 
 console.log('bestand-gleichstand: alle Zusicherungen halten.')

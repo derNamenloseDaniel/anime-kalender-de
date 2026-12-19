@@ -14,7 +14,7 @@
  *
  * Gemeldet wird je Datei `fehlend N` mit Datei:Zeile und Pfad. Nicht verschwiegen, sondern je in
  * einer eigenen Zählzeile ausgewiesen: `ausgenommen (ignoriert)` (gitignoriert), `ausgenommen (lokal)`
- * (`.git/info/exclude`, fest `daniel-zum-abarbeiten/`, siehe docs/wissen/projektregeln-im-detail.md
+ * (`.git/info/exclude`, fest `daniel-zum-abarbeiten/`, siehe docs/wissen/projektregeln-im-detail/vor-dem-commit.md
  * „Vor dem Commit“), `Platzhalter` (`<…>`, `*`, `…`, `{`) und `überholt vermerkt` (fehlender Pfad in einer Zeile,
  * die das Wort „überholt“, „entfernt“, „gelöscht“ oder „noch nicht angelegt“ (geplante, nie angelegte Datei, gleiche Rolle) trägt, klein oder mit großem Anfang, ganzes Wort; nur dieselbe Zeile,
  * ein Absatzvermerk zählt nicht, weil Aufzählungspunkte hier je eine Zeile sind).

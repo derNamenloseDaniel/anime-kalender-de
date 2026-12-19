@@ -2,7 +2,9 @@ import { startTransition, useCallback, useEffect, useMemo, useRef, useState } fr
 import type { DataMeta } from '@shared/types.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { kopfGiltHeute } from '@shared/datenbank-kopf.ts'
-import { loadDataset, loadDatenbankKopfStart, loadMeta, loadWochenStart, type DatenbankStart, type Dataset, type WochenStart } from './data.ts'
+import { saisonKopfGiltHeute } from '@shared/saison-kopf.ts'
+import { loadDataset, loadDatenbankKopfStart, loadMeta, loadSaisonKopfStart, loadWochenStart, type DatenbankStart, type Dataset, type SaisonStart, type WochenStart } from './data.ts'
+import { saisonLage, saisonStartMoeglich } from './saison-start.ts'
 import { istVorgabe } from './datenbank-kopf-start.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
@@ -40,15 +42,15 @@ export const datenbankStartMoeglich = (route: AppRoute, s: DbSchalterLage): bool
 export const DB_KOPF_FRIST_MS = 4000
 
 /**
- * Holt die Kopfdatei der Datenbank: Gilt sie heute (Tag des Baus oder danach), ist sie der Datensatz der Ansicht (`setze`); sonst, bei einem Fehler und
+ * Holt eine Kopfdatei (`lade`): Gilt sie heute (`gilt`, Vorgabe: Tag des Baus oder danach), ist sie der Datensatz der Ansicht (`setze`); sonst, bei einem Fehler und
  * nach der Frist startet der volle Weg. Gibt die Aufräumfunktion zurück.
  */
-export function holeDatenbankKopf(heute: string, setze: (k: DatenbankStart) => void, starteVoll: () => void, lade: () => Promise<DatenbankStart> = loadDatenbankKopfStart): () => void {
+export function holeKopf<T extends { stand: string }>(heute: string, setze: (k: T) => void, starteVoll: () => void, lade: () => Promise<T>, gilt: (k: T, heute: string) => boolean = kopfGiltHeute): () => void {
   const frist = window.setTimeout(starteVoll, DB_KOPF_FRIST_MS)
   lade()
     .then((k) => {
       window.clearTimeout(frist)
-      if (kopfGiltHeute(k, heute)) setze(k)
+      if (gilt(k, heute)) setze(k)
       else starteVoll()
     })
     .catch(() => {
@@ -56,6 +58,11 @@ export function holeDatenbankKopf(heute: string, setze: (k: DatenbankStart) => v
       starteVoll()
     })
   return () => window.clearTimeout(frist)
+}
+
+/** Holt die Kopfdatei der Datenbank (`holeKopf`). */
+export function holeDatenbankKopf(heute: string, setze: (k: DatenbankStart) => void, starteVoll: () => void, lade: () => Promise<DatenbankStart> = loadDatenbankKopfStart): () => void {
+  return holeKopf(heute, setze, starteVoll, lade)
 }
 
 /** Ob die Karten im Sichtfeld ihr Bild haben: Dann hat die Leitung Platz für die vollen Daten. */
@@ -107,6 +114,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const [teil, setTeil] = useState<WochenStart>()
   const [dbTeil, setDbTeil] = useState<DatenbankStart>()
   const [metaTeil, setMetaTeil] = useState<DataMeta>()
+  const [saisonTeil, setSaisonTeil] = useState<SaisonStart>()
   const [error, setError] = useState<string>()
   const geladen = useRef(false)
   const startRoute = useRef(route)
@@ -140,6 +148,8 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     }
     /* Die Datenbank in der Vorgabe startet aus der Kopfdatei; sie gilt am Tag ihres Baus und am Tag danach, sonst läuft der Start wie vorher. */
     if (datenbankStartMoeglich(erste, startSchalter.current)) return holeDatenbankKopf(heute, setDbTeil, starteVoll)
+    /* Der Reiter „Jetzt“ der Saison startet aus ihrer Kopfdatei (`saison-start.ts`). */
+    if (saisonStartMoeglich(erste)) return holeKopf(heute, setSaisonTeil, starteVoll, loadSaisonKopfStart, saisonKopfGiltHeute)
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
     if (!wochenStartMoeglich(erste) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
     loadWochenStart()
@@ -154,7 +164,8 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
   const dbAnsicht = dbTeil !== undefined && kopfGiltHeute(dbTeil, heute) && route.view === 'datenbank'
   /* Die Ansicht aus `meta.json` reicht nur, solange die Adresse nicht mehr verlangt (Ansichtswechsel, Panel). */
   const metaGueltig = metaTeil !== undefined && brauchtNurMeta(route)
-  const verlangtVoll = (teil !== undefined && (!teilGueltig || route.title !== undefined)) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig)
+  const saison = saisonLage(saisonTeil, route, heute)
+  const verlangtVoll = (teil !== undefined && (!teilGueltig || route.title !== undefined)) || (dbTeil !== undefined && (!dbGueltig || route.title !== undefined)) || (metaTeil !== undefined && !metaGueltig) || (saisonTeil !== undefined && !saison.gueltig)
   useEffect(() => {
     if (verlangtVoll) starteVoll()
   }, [verlangtVoll, starteVoll])
@@ -162,12 +173,13 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     if ((!teil && !dbTeil && !metaTeil) || voll) return
     return planeNachladen(starteVoll, dbTeil ? 'main img' : undefined)
   }, [teil, dbTeil, metaTeil, voll, starteVoll])
+  useEffect(() => (saisonTeil && !voll ? planeNachladen(starteVoll, 'main img') : undefined), [saisonTeil, voll, starteVoll])
 
   /* Erst wenn der volle Datensatz da ist, liegen die Nachlade-Pakete im Leerlauf bereit. */
   useEffect(() => (voll ? nachladeVorwaermen() : undefined), [voll])
 
   const metaAnsicht = useMemo(() => (metaGueltig && metaTeil ? metaDataset(metaTeil) : undefined), [metaGueltig, metaTeil])
-  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht
+  const data = voll ?? (teilGueltig ? teil.data : dbAnsicht ? dbTeil.data : undefined) ?? metaAnsicht ?? saison.data
   /* Der Tab heißt schon wie der Titel, wenn der Verlaufseintrag entsteht (`titelNachEintrag`). */
   useEffect(() => {
     setzeTabTitelQuelle(data ? (id) => tabTitelFuerId(data, id) : undefined)

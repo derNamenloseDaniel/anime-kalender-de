@@ -4,7 +4,7 @@
  * auf `alleStaffelQuellen()`, `staffelStaende()` und die Detaildateien. Ohne die Datei zählte dieselbe Reihe 12 Staffeln
  * (AniList-Sammeltitel). Läuft in `check:logic`.
  */
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { hauptstaffeln, staffelBeschriftungen, staffelSpanne, staffelStaende } from '../shared/titles.ts'
@@ -126,5 +126,6 @@ for (const [id, soll] of Object.entries(erwartetGeteilt)) pruefe(`Geteilte Staff
 pruefe('Geteilte Staffeln: ein Titel allein in seiner Staffel fehlt', !geteilt.has(527) && !geteilt.has(19291))
 pruefe('Geteilte Staffeln: Horizonte (eigene Zählung) teilt nichts mit der Hauptserie', geteilteStaffeln().get(158871) === undefined)
 
+rmSync(ordner, { recursive: true, force: true })
 if (fehler) process.exit(1)
 console.log('check-pokemon-staffeln: ok')

@@ -30,15 +30,32 @@ const bestand = kennungen.map((k) => ({ watchLinks: [{ name: 'freenet meinVOD', 
 const befundVom = (am: string) => ({ sprache: 'de', am, sprachen: ['Deutsch'] })
 const lies = () => JSON.parse(readFileSync(ZIEL, 'utf8')) as { geholtAm: string; items: Record<string, { sprache: string; am: string }> }
 
-function kulisse(robots: string) {
-  const aufrufe: { url: string; ua: string | null; accept: string | null; signal: boolean }[] = []
+/** Führt `f` aus und gibt zurück, was dabei über `console.log` ging (die Protokollzeilen des Sammlers). */
+async function mitLog<T>(f: () => Promise<T>): Promise<{ ergebnis: T; zeilen: string[] }> {
+  const zeilen: string[] = []
+  const echt = console.log
+  console.log = (...a: unknown[]) => { zeilen.push(a.join(' ')) }
+  try {
+    return { ergebnis: await f(), zeilen }
+  } finally {
+    console.log = echt
+  }
+}
+
+/** `itemsStatus` und `sprachen` steuern die Antwort der GetItem-Abrufe (Standard: 200, Deutsch). `abgebrochen`: war die Zeitgrenze des Abrufs nach 25 ms schon abgelaufen; `stand`: Zahl der Befunde in der Datei beim Abruf. */
+function kulisse(robots: string, itemsStatus = 200, sprachen = ['Deutsch']) {
+  const aufrufe: { url: string; ua: string | null; accept: string | null; signal: boolean; abgebrochen: boolean; stand: number }[] = []
   const pausen: number[] = []
   const fetchKulisse = (async (url: string, init?: RequestInit) => {
     const h = new Headers(init?.headers)
-    aufrufe.push({ url, ua: h.get('user-agent'), accept: h.get('accept'), signal: init?.signal instanceof AbortSignal })
+    const stand = existsSync(ZIEL) ? Object.keys(lies().items).length : 0
+    const a = { url, ua: h.get('user-agent'), accept: h.get('accept'), signal: init?.signal instanceof AbortSignal, abgebrochen: false, stand }
+    aufrufe.push(a)
+    await new Promise((r) => setTimeout(r, 25))
+    a.abgebrochen = !!init?.signal?.aborted
     if (url.endsWith('/robots.txt')) return new Response(robots, { status: 200 })
     const ids = new URL(url).searchParams.get('id')!.split(',')
-    return new Response(JSON.stringify({ items: ids.map((id) => ({ id, languages: ['Deutsch'] })), Status: { Code: 0 } }), { status: 200 })
+    return new Response(JSON.stringify({ items: ids.map((id) => ({ id, languages: sprachen })), Status: { Code: 0 } }), { status: itemsStatus })
   }) as unknown as typeof fetch
   return { aufrufe, pausen, umgebung: { fetch: fetchKulisse, sleep: async (ms: number) => { pausen.push(ms) }, inActions: true } }
 }
@@ -68,14 +85,53 @@ const ROBOTS = 'User-agent: *\nCrawl-delay: 300\n'
   writeFileSync(TITEL, JSON.stringify({ titles: bestand }))
   rmSync(ZIEL)
   const k = kulisse(ROBOTS)
-  const exit = await main(k.umgebung)
+  const { ergebnis: exit, zeilen } = await mitLog(() => main(k.umgebung))
   const datei = lies()
+  pruefe('Lauf: Protokollzeile mit Zahlen (7 Kennungen, 7 dran, 2 Abrufe, 7 gelesen, de 7, offen 0), ohne Hinweis auf Pause', zeilen.some((z) => z.endsWith('freenet-Sprache: 7 Filmkennungen, 7 dran, 2 Abrufe, 7 gelesen; de 7, offen 0')), zeilen)
+  pruefe('Lauf: Zeitgrenze von 30 s ist nach 25 ms bei keinem Abruf (robots.txt, GetItem) abgelaufen', k.aufrufe.length === 3 && k.aufrufe.every((a) => a.abgebrochen === false), k.aufrufe)
+  pruefe('Lauf: der Stand wird nach jedem Abruf geschrieben (beim ersten Abruf und bei robots.txt 0 Befunde, beim zweiten GetItem die 5 des ersten)', k.aufrufe.map((a) => a.stand).join() === '0,0,5', k.aufrufe.map((a) => a.stand))
   pruefe('Lauf ohne vorhandene Befund-Datei: Exit 0, alle sieben gelesen und mit dem Tag gestempelt', exit === 0 && Object.keys(datei.items).length === 7 && Object.values(datei.items).every((e) => e.sprache === 'de' && e.am === todayIso()) && datei.geholtAm === todayIso(), datei)
   pruefe('Lauf: robots.txt zuerst, dann zwei GetItem-Abrufe (5 + 2 Kennungen)', k.aufrufe.length === 3 && k.aufrufe[0].url.endsWith('/robots.txt') && k.aufrufe[1].url.endsWith('id=mo1001,mo1002,mo1003,mo1004,mo1005') && k.aufrufe[2].url.endsWith('id=mo1006,mo1007'), k.aufrufe)
   pruefe('Lauf: jeder Abruf mit dem Projekt-User-Agent', k.aufrufe.every((a) => a.ua === 'anime-kalender-de (+https://anime-kalender.de)') && UA === 'anime-kalender-de (+https://anime-kalender.de)', k.aufrufe)
   pruefe('Lauf: jeder Abruf an freenet-video.meinvod.de, mit Zeitgrenze, GetItem als JSON', k.aufrufe.every((a) => new URL(a.url).host === 'freenet-video.meinvod.de' && a.signal) && k.aufrufe.slice(1).every((a) => a.accept === 'application/json'), k.aufrufe)
   pruefe('Lauf: Pause nach robots.txt und zwischen den Abrufen, je 302 s (300 s Abstand plus Zuschlag)', k.pausen.length === 2 && k.pausen.every((ms) => ms === 302_000) && ABSTAND_MS + ZUSCHLAG_MS === 302_000, k.pausen)
   pruefe('Datei in lesbarer Form (eingerückt)', readFileSync(ZIEL, 'utf8').includes('\n  '))
+}
+{
+  /* 429 beendet den Lauf mit Hinweis (nichts gelesen); ohne Deutsch zählt „offen“, nicht „de“. */
+  rmSync(ZIEL)
+  const gedrosselt = kulisse(ROBOTS, 429)
+  const a = await mitLog(() => main(gedrosselt.umgebung))
+  pruefe('HTTP 429: Protokollzeile nennt die Pause, 1 Abruf und nichts gelesen', a.zeilen.some((z) => z.endsWith('freenet-Sprache: 7 Filmkennungen, 7 dran, 1 Abrufe, 0 gelesen (pausiert wegen 403/429); de 0, offen 0')), a.zeilen)
+  rmSync(ZIEL, { force: true })
+  const japanisch = kulisse(ROBOTS, 200, ['Japanisch'])
+  const b = await mitLog(() => main(japanisch.umgebung))
+  pruefe('Nur Japanisch: Protokollzeile zählt 7 offen, 0 de', b.zeilen.some((z) => z.endsWith('7 gelesen; de 0, offen 7')), b.zeilen)
+}
+{
+  /* Einstieg mit allem Nötigen im Kindprozess (Bestand da, fetch und Wartezeit per Vorlauf ersetzt): `fetch` und `sleep` kommen aus dem Einstieg, 2 Abrufe, 7 Befunde. */
+  const kind = mkdtempSync(join(tmpdir(), 'freenet-sprache-kind2-'))
+  mkdirSync(join(kind, 'public', 'data'), { recursive: true })
+  writeFileSync(join(kind, 'public', 'data', 'titles.json'), JSON.stringify({ titles: bestand }))
+  const vorlauf = join(kind, 'vorlauf.cjs')
+  writeFileSync(vorlauf, [
+    "const echt = globalThis.setTimeout",
+    "globalThis.setTimeout = (f, ms, ...a) => echt(f, 0, ...a)",
+    "globalThis.fetch = async (url) => {",
+    "  if (String(url).endsWith('/robots.txt')) return new Response('User-agent: *\\nCrawl-delay: 300\\n', { status: 200 })",
+    "  const ids = new URL(String(url)).searchParams.get('id').split(',')",
+    "  return new Response(JSON.stringify({ items: ids.map((id) => ({ id, languages: ['Deutsch'] })), Status: { Code: 0 } }), { status: 200 })",
+    "}",
+  ].join('\n'))
+  const lauf = spawnSync(process.execPath, ['node_modules/tsx/dist/cli.mjs', 'pipeline/fetch-freenet-sprache.ts'], {
+    env: { ...process.env, AK_ROOT: kind, GITHUB_ACTIONS: 'true', NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --require ${vorlauf}` },
+    encoding: 'utf8',
+    timeout: 120_000,
+  })
+  const ziel = join(kind, 'data', 'freenet-sprache.json')
+  pruefe('Einstieg mit Bestand: Exit 0, 2 Abrufe, 7 gelesen', lauf.status === 0 && lauf.stdout.includes('7 dran, 2 Abrufe, 7 gelesen; de 7, offen 0'), { s: lauf.status, o: lauf.stdout.slice(0, 300), e: lauf.stderr.slice(0, 300) })
+  pruefe('Einstieg mit Bestand: sieben Befunde geschrieben', existsSync(ziel) && Object.keys(JSON.parse(readFileSync(ziel, 'utf8')).items).length === 7)
+  rmSync(kind, { recursive: true, force: true })
 }
 {
   writeFileSync(ZIEL, JSON.stringify({ items: {} }))

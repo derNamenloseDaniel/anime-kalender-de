@@ -144,7 +144,8 @@ try {
   spawnSync('git', ['-C', ohneMain, 'init', '-q', '-b', 'zug'], { timeout: 30000 })
   writeFileSync(join(ohneMain, 'g.json'), JSON.stringify({ erlaubt: 81 }))
   const keinMain = spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-erstausgabe-ankuendigung-bestand.ts', yaml, '--grenze', join(ohneMain, 'g.json')], { encoding: 'utf8', timeout: 60000, cwd: join(import.meta.dirname, '..'), env: { ...process.env, GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' } })
-  pruefe('Prozess Basis zug ohne lesbares origin/main: rot statt still grün (fail closed)', keinMain.status === 1 && /VERSTÖSSE: 1\s*$/.test(keinMain.stdout) && /kein Urteil möglich/.test(keinMain.stderr), [keinMain.status, keinMain.stdout.slice(-100), keinMain.stderr.slice(-200)])
+  // Ohne Remote `origin` scheitert der Abruf von main wie ohne Netz: nicht prüfbar (Exit 3, tools/ratsche-main.mjs), weder grün (0) noch Verstoß (1), nie „VERSTÖSSE: 0“.
+  pruefe('Prozess Basis zug ohne lesbares origin/main: nicht prüfbar (Exit 3), nie still grün (fail closed)', keinMain.status === 3 && !/VERSTÖSSE/.test(keinMain.stdout) && /nicht prüfbar, kein Urteil möglich \(Exit 3/.test(keinMain.stderr), [keinMain.status, keinMain.stdout.slice(-100), keinMain.stderr.slice(-200)])
   const fluss = lauf(`${eintrag(900003, '2026-12-10', ['Abruf 10.12.2026'])}- {anilistId: 900026, von: '2026-12-20'}\n`, 5)
   pruefe('Prozess Flow-Syntax: Exit 1, „VERSTÖSSE: 1“, Fehlerzeile nennt die Zählung', fluss.status === 1 && /VERSTÖSSE: 1\s*$/.test(fluss.stdout) && /Rohtext zählt 1 .*Dokument 2/.test(fluss.stderr), [fluss.status, fluss.stdout.slice(-80), fluss.stderr.slice(-200)])
   const doppel = lauf(mitVon(900021, '"2026-12-10"', 'Abruf 09.12.2026'), 5)

@@ -1,0 +1,19 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:116 Hinweisfall wartet wieder nur feste Zeit (Flackern bei Last)", "datei": "tools/cls-erstladen.mjs", "zeile": 116,
+    "suche": "hinweisBis: hinweisErwartet ? fall.hinweis : null, festMs: hinweisErwartet ? 0 : fall.warteMs", "ersetze": "hinweisBis: null, festMs: fall.warteMs", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:124 Aufbau nicht mehr abgewartet (feste Zeit ab Laden-Ereignis)", "datei": "tools/cls-erstladen.mjs", "zeile": 124,
+    "suche": "if (plan.aufbau) await", "ersetze": "if (!plan.aufbau) await", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:124 Fuß wird nur sichtbar statt im Dokument abgewartet (Fuß ist verborgen)", "datei": "tools/cls-erstladen.mjs", "zeile": 124,
+    "suche": "state: 'attached'", "ersetze": "state: 'visible'", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:127 Hinweiszahl nicht mehr übergeben (Bedingung nie erfüllt)", "datei": "tools/cls-erstladen.mjs", "zeile": 127,
+    "suche": "waitForFunction(zaehlen, plan.hinweisBis,", "ersetze": "waitForFunction(zaehlen, 0,", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:126 Hinweis wird nicht als „Lädt …“ gezählt", "datei": "tools/cls-erstladen.mjs", "zeile": 126,
+    "suche": "k.textContent === 'Lädt …'", "ersetze": "k.textContent !== 'Lädt …'", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:129 feste Zeit nach dem Aufbau fällt weg (Frist-Fälle prüfen zu früh)", "datei": "tools/cls-erstladen.mjs", "zeile": 129,
+    "suche": "if (plan.festMs > 0) await seite.waitForTimeout(plan.festMs)", "ersetze": "void plan.festMs", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:108 Hinweisfrist länger als die Aufgabefrist des Platzhalters", "datei": "tools/cls-erstladen.mjs", "zeile": 108,
+    "suche": "export const HINWEIS_FRIST_MS = 6000", "ersetze": "export const HINWEIS_FRIST_MS = 9000", "tests": ["node tools/cls-wechsel.test.mjs"] },
+  { "name": "cls-erstladen.mjs:127 abgelaufener Hinweis-Wartepunkt bricht den Lauf ab", "datei": "tools/cls-erstladen.mjs", "zeile": 127,
+    "suche": "{ timeout: HINWEIS_FRIST_MS }).catch(verfehlt)", "ersetze": "{ timeout: HINWEIS_FRIST_MS })", "tests": ["node tools/cls-wechsel.test.mjs"] }
+]

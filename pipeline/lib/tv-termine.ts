@@ -36,6 +36,8 @@ export type WikiListen = Record<string, {
   folgen: WikiFolge[]
   /** aniSearch-Liste für Folgentitel, die `folgen` nicht führt (`mitAnisearchErsatz`). */
   ersatz?: WikiFolge[]
+  /** `folgen` enthält ab Nummer `ab` TMDB-Folgen (`wikiMitTmdbAnhang`); `url` ist die TMDB-Seite dazu. */
+  anhang?: { ab: number; url: string }
   /** ADN-Folgentitel, die weder `folgen` noch `ersatz` führen — nur für die Nummer einer Sendung, nach beiden (`adnFolgenListe`). */
   adn?: WikiFolge[]
 }>

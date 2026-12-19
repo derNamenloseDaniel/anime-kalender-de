@@ -1,8 +1,8 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { staffelFuehrt, waehleStaffeln, type Staffel } from '../lib/jw-staffel-des-titels.ts'
-import { staffelDesTitels } from './widerlegung-staffel.ts'
+import { staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
+import { reihenVon, waehleStaffelnImBau } from './11-2-9-folgenlage.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 
@@ -34,6 +34,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set() }
   const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
   log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
+  log(kaufVerworfenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
   ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot })
@@ -50,31 +51,38 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
  */
 export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen): Record<string, JwEintrag> {
   const out: Record<string, JwEintrag> = {}
+  const reihen = reihenVon(titles)
   for (const [id, e] of Object.entries(jw)) {
     if ((e.staffeln ?? []).length < 2) {
       out[id] = e
       continue
     }
-    const titel = titles.get(Number(id))
-    const nummer = titel && staffelDesTitels(titel, titles.values())
-    const { alle, moegliche, bestimmt } = waehleStaffeln(e, titel?.episodes, nummer)
-    const ohneAuskunft = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
-    const fuehrt = (ss: Staffel[], a: JwAngebot) => ohneAuskunft(a) || ss.some((s) => staffelFuehrt(s, a))
+    const { alle, moegliche, bestimmt, folgestaffel } = waehleStaffelnImBau(e, titles.get(Number(id)), reihen)
+    /* Kauf und Leihe bleiben, außer bei einer Folgestaffel: dort gelten sie der ganzen Serie, nicht dieser Staffel. */
+    const istKauf = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
+    const fuehrt = (ss: Staffel[], a: JwAngebot) => (istKauf(a) ? !folgestaffel : ss.some((s) => staffelFuehrt(s, a)))
     const angebote = e.angebote ?? []
     out[id] = { ...e, angebote: angebote.filter((a) => fuehrt(moegliche, a)) }
-    const weg = bestimmt ? angebote.filter((a) => fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
-    if (verworfen && weg) {
+    const weg = bestimmt ? angebote.filter((a) => !istKauf(a) && fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
+    const kauf = folgestaffel ? angebote.filter(istKauf).length : 0
+    if (verworfen && (weg || kauf)) {
       verworfen.angebote += weg
+      verworfen.kauf = (verworfen.kauf ?? 0) + kauf
       verworfen.titel.add(id)
     }
   }
   return out
 }
 
-/** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote und Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
-export type StaffelVerworfen = { angebote: number; titel: Set<string> }
+/** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote, Kauf und Leihe einer Folgestaffel, Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
+export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number }
 
 /** Die Baulog-Zeile dazu. */
 export function staffelVerworfenZeile(phase: string, v: StaffelVerworfen): string {
   return `JustWatch-Angebote einer anderen Staffel (${phase}): ${v.angebote} bei ${v.titel.size} Titeln nicht übernommen`
+}
+
+/** Die Baulog-Zeile zu Kauf und Leihe, die bei einer Folgestaffel nicht übernommen wurden (sie gelten der ganzen Serie). */
+export function kaufVerworfenZeile(phase: string, v: StaffelVerworfen): string {
+  return `JustWatch-Kauf-/Leihangebote der ganzen Serie bei Folgestaffeln (${phase}): ${v.kauf ?? 0} nicht übernommen`
 }

@@ -3909,6 +3909,10 @@
       "am": "2026-12-18",
       "vorschlaege": 6
     },
+    "1087061": {
+      "am": "2026-12-19",
+      "vorschlaege": 2
+    },
     "1087062": {
       "am": "2026-12-18",
       "vorschlaege": 0,
@@ -3981,6 +3985,10 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin, keine deutsche Fassung"
     },
+    "1087423": {
+      "am": "2026-12-19",
+      "vorschlaege": 1
+    },
     "1087429": {
       "am": "2026-12-19",
       "vorschlaege": 0,
@@ -3995,10 +4003,19 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Kinostart, kein Deutschlandtermin"
     },
+    "1087475": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanische Anime-/Manga-Ankündigungen ohne Deutschlandbezug"
+    },
     "1087521": {
       "am": "2026-12-19",
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung 2027, kein Deutschlandbezug"
+    },
+    "1087682": {
+      "am": "2026-12-19",
+      "vorschlaege": 3
     }
   },
   "vorschlaege": [
@@ -29342,6 +29359,113 @@
       "artikelId": "1087082",
       "artikel": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
       "quelle": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Call of the Night",
+      "zitat": "Die zweite Staffel von »Call of the Night« läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr mit jeweils drei Episoden am Stück auf Deutsch.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2027-01-15",
+      "uhrzeit": "22:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "jeden Freitag",
+      "folgen": null,
+      "unsicher": "Uhrzeit laut Artikel nur „circa 22:15 Uhr“, nicht exakt angegeben.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087061",
+      "artikel": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Call of the Night",
+      "zitat": "Die zweite Staffel von »Call of the Night« läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr mit jeweils drei Episoden am Stück auf Deutsch. Im Anschluss können die Folgen wie gewohnt kostenlos in der Joyn-Mediathek gestreamt werden.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087061",
+      "artikel": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Sakamoto Days",
+      "zitat": "Die Fortsetzung startet am 18. Januar 2027 bei Netflix im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-01-18",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1087423",
+      "artikel": "Neuer Trailer zur zweiten Staffel von »Sakamoto Days« + Ending",
+      "quelle": "https://www.anime2you.de/news/1087423/sakamoto-days-staffel-2-neuer-trailer/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Chainsaw Man",
+      "zitat": "»Chainsaw Man« Episoden: 1 von 12 Sprache: Deutsch Hinweis: Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (freitags um 23:50 Uhr)",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "23:50",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "freitags",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087682",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort kostenlos bei Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "My Hero Academia: Heroes Rising",
+      "zitat": "»My Hero Academia: Heroes Rising« Laufzeit: 100 Minuten Sprache: Deutsch Stream: Joyn (kostenlos)",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087682",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort kostenlos bei Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
       "veroeffentlicht": "2026-12-19",
       "gelesenAm": "2026-12-19"
     }

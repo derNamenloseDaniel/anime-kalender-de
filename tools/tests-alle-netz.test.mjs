@@ -43,15 +43,19 @@ try {
   writeFileSync(join(ordner, '.gitignore'), 'node_modules\nmarker\n')
   const git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: ordner, stdio: 'ignore', timeout: 30_000 })
   git('init', '-q')
+  const fakes = [] // Dateinamen der Fake-Tests im Wegwerf-Repo
   const fahre = (faelle) => {
     rmSync(join(ordner, 'marker'), { recursive: true, force: true })
-    for (const f of readdirTests()) unlinkSync(join(ordner, 'tools', f))
-    for (const [name, codes] of Object.entries(faelle)) writeFileSync(join(ordner, 'tools', `${name}.test.mjs`), testText(name, codes))
+    for (const f of fakes) unlinkSync(join(ordner, 'tools', f))
+    fakes.length = 0
+    for (const [name, codes] of Object.entries(faelle)) {
+      writeFileSync(join(ordner, 'tools', `${name}.test.mjs`), testText(name, codes))
+      fakes.push(`${name}.test.mjs`)
+    }
     git('add', '.')
     git('commit', '-q', '-m', 'a', '--allow-empty')
     return spawnSync(process.execPath, [join(ordner, 'tools', 'tests-alle.mjs'), '--alle'], { cwd: ordner, encoding: 'utf8', timeout: 120_000, env: { ...process.env, NETZ_WIEDERHOLEN_PAUSE_S: '0.05' } })
   }
-  const readdirTests = () => execFileSync('git', ['ls-files', 'tools'], { cwd: ordner, encoding: 'utf8' }).split('\n').filter((f) => f.endsWith('.test.mjs')).map((f) => f.replace(/^tools\//, ''))
 
   // Netz kurz weg: zwei Fälle, beide grün nach genau einer Wiederholung.
   let r = fahre({ 'kurz-1': [3, 0], 'kurz-2': [3, 0] })

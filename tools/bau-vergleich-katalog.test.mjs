@@ -3,7 +3,8 @@
  * stehen als „nicht mitgemessen (nur Katalog)“ in der Ausgabe; Kennungen im Bestand nicht. Je Rolle zwei Glieder.
  */
 import assert from 'node:assert/strict'
-import { geaenderteKennungen, katalogHinweise, katalogZeilen, kennungenAusDiff, nurKatalog } from './bau-vergleich-katalog.mjs'
+import { readFileSync } from 'node:fs'
+import { geaenderteKennungen, katalogHinweise, katalogHinweiseAusgeben, katalogZeilen, kennungenAusDiff, nurKatalog } from './bau-vergleich-katalog.mjs'
 
 const DIFF = [
   'diff --git a/data/ankuendigungen.yaml b/data/ankuendigungen.yaml',
@@ -61,5 +62,45 @@ assert.deepEqual(katalogHinweise((...a) => (a[0] === 'show' ? JSON.stringify([{ 
 const lesen = []
 assert.deepEqual(katalogHinweise((...a) => (lesen.push(a[0]), '+ nichts'), 'B', 'K', false), [])
 assert.deepEqual(lesen, ['-c'])
+
+// Fehler fangen: werfende Git-Attrappe (diff, show) und kaputtes JSON melden eine Zeile, werfen nie
+const wirft = (was) => (...a) => {
+  if (a.includes(was)) throw new Error(`git ${was} fehlgeschlagen\nzweite Zeile`)
+  return a[0] === 'show' ? JSON.stringify([{ id: 1 }]) : '+ anilistId: 9'
+}
+assert.deepEqual(katalogHinweise(wirft('diff'), 'B', 'K', false), ['Katalog-Hinweis nicht prüfbar: git diff fehlgeschlagen'])
+assert.deepEqual(katalogHinweise(wirft('show'), 'B', 'K', true), ['Katalog-Hinweis nicht prüfbar: git show fehlgeschlagen'])
+const kaputt = katalogHinweise((...a) => (a[0] === 'show' ? '{kein json' : '+ anilistId: 9'), 'B', 'K', false)
+assert.equal(kaputt.length, 1)
+assert.match(kaputt[0], /^Katalog-Hinweis nicht prüfbar: .+JSON/)
+assert.deepEqual(katalogHinweise(() => { throw 'Text statt Error' }, 'B', 'K', false), ['Katalog-Hinweis nicht prüfbar: Text statt Error'])
+
+// Ausgabe zeilenweise über die übergebene Funktion
+const gesammelt = []
+katalogHinweiseAusgeben(git, 'B', 'K', true, (z) => gesammelt.push(z))
+assert.deepEqual(gesammelt, katalogHinweise(git, 'B', 'K', true))
+assert.equal(gesammelt.length, 2)
+const nichts = []
+katalogHinweiseAusgeben(wirft('diff'), 'B', 'K', false, (z) => nichts.push(z))
+assert.deepEqual(nichts, ['Katalog-Hinweis nicht prüfbar: git diff fehlgeschlagen'])
+
+// Aufrufseite: die Zeile aus bau-vergleich.mjs läuft wörtlich, mit Attrappen für git, Argumente und console
+const quelle = readFileSync(new URL('./bau-vergleich.mjs', import.meta.url), 'utf8')
+const aufrufZeilen = quelle.split('\n').filter((z) => z.includes('katalogHinweiseAusgeben(') && !z.startsWith('import '))
+assert.equal(aufrufZeilen.length, 1, 'bau-vergleich.mjs ruft katalogHinweiseAusgeben genau einmal auf')
+function ruftAuf(katalogCache, gitFn) {
+  const aus = []
+  const konsole = { log: (z) => aus.push(z) }
+  new Function('katalogHinweiseAusgeben', 'git', 'basis', 'kandidat', 'KATALOG_CACHE', 'console', aufrufZeilen[0])(katalogHinweiseAusgeben, gitFn, 'BASIS', 'KAND', katalogCache, konsole)
+  return aus
+}
+const protokoll = []
+const gitProtokoll = (...a) => (protokoll.push(a.join(' ')), a[0] === 'show' ? JSON.stringify([{ id: 130003 }]) : '+ anilistId: 204747')
+assert.deepEqual(ruftAuf('/pfad/anilist-katalog.json', gitProtokoll), [
+  'nicht mitgemessen (nur Katalog): 204747 — nur Katalog, gemessen nur wenn anilist-katalog.json sie enthält',
+])
+assert.deepEqual(protokoll, ['-c core.quotepath=off diff -U0 --no-renames BASIS...KAND -- data :(exclude)data/cache', 'show BASIS:public/data/titles.json'])
+assert.deepEqual(ruftAuf(null, gitProtokoll), ['nicht mitgemessen (nur Katalog): 204747 — nur Katalog, ohne --katalog nicht im Ersatz-Cache'])
+assert.deepEqual(ruftAuf('', wirft('show')), ['Katalog-Hinweis nicht prüfbar: git show fehlgeschlagen'])
 
 console.log('bau-vergleich-katalog.test: ok')

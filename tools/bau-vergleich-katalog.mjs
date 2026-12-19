@@ -44,10 +44,16 @@ export function katalogZeilen(fehlende, mitKatalog) {
 
 /** Alles zusammen: Zeilen für die Ausgabe des Vergleichs. `git` ist die Git-Funktion des Aufrufers. */
 export function katalogHinweise(git, basis, kandidat, mitKatalog) {
-  const kennungen = geaenderteKennungen(git, basis, kandidat)
-  if (!kennungen.length) return []
-  const titel = JSON.parse(git('show', `${basis}:public/data/titles.json`))
-  return katalogZeilen(nurKatalog(kennungen, titel.map((t) => t.id)), mitKatalog)
+  try {
+    const kennungen = geaenderteKennungen(git, basis, kandidat)
+    if (!kennungen.length) return []
+    const titel = JSON.parse(git('show', `${basis}:public/data/titles.json`))
+    return katalogZeilen(nurKatalog(kennungen, titel.map((t) => t.id)), mitKatalog)
+  } catch (fehler) {
+    // Nur Hinweis: ein Fehler hier bricht den Vergleich nicht ab (Exit-Codes unverändert).
+    const grund = String(fehler?.message ?? fehler).split('\n')[0].slice(0, 200)
+    return [`Katalog-Hinweis nicht prüfbar: ${grund}`]
+  }
 }
 
 /** Gibt die Hinweise zeilenweise über `ausgabe` aus; so ruft `bau-vergleich.mjs` sie auf. */

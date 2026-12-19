@@ -1,0 +1,78 @@
+{
+  "tools/fund-paket.test.mjs": [
+    "daten-pr-mergen.sh",
+    "kind-mit-limit.mjs",
+    "rote-sammler-prs.mjs",
+    "stempel-nur.mjs"
+  ],
+  "tools/leerzeichen-gestagt.test.mjs": [
+    "claude-global-privat.test.mjs",
+    "leerzeichen-gestagt-pruefen.mjs",
+    "liste-pruefen.mjs",
+    "listen-gestagt-pruefen.mjs",
+    "netz-exit.mjs",
+    "patchnotes-gestagt-pruefen.mjs",
+    "quellen-liste.sh",
+    "ratsche-main.mjs",
+    "umfang-basis.mjs",
+    "umfang-ketten.mjs",
+    "umfang-pruefen.mjs"
+  ],
+  "tools/listen-gestagt-pruefen.test.mjs": [
+    "claude-global-privat.test.mjs",
+    "leerzeichen-gestagt-pruefen.mjs",
+    "netz-exit.mjs",
+    "patchnotes-gestagt-pruefen.mjs",
+    "quellen-liste.sh",
+    "ratsche-main.mjs",
+    "umfang-basis.mjs",
+    "umfang-ketten.mjs",
+    "umfang-pruefen.mjs"
+  ],
+  "tools/patchnotes-gestagt.test.mjs": [
+    "claude-global-privat.test.mjs",
+    "leerzeichen-gestagt-pruefen.mjs",
+    "liste-pruefen.mjs",
+    "listen-gestagt-pruefen.mjs",
+    "netz-exit.mjs",
+    "patchnotes-gestagt-pruefen.mjs",
+    "quellen-liste.sh",
+    "ratsche-main.mjs",
+    "umfang-basis.mjs",
+    "umfang-ketten.mjs",
+    "umfang-pruefen.mjs"
+  ],
+  "tools/pr-einreichen.test.mjs": [
+    "abnahme-freigabe.mjs",
+    "kind-mit-limit.mjs",
+    "liegegut-nachpruefung.mjs",
+    "liegegut-vorrat.mjs",
+    "liegegut-warteschlange.mjs",
+    "liegegut-wellen.mjs",
+    "liegegut.mjs",
+    "nachrechnen-schleife.mjs",
+    "nacht-merger-wahl.mjs",
+    "netz-exit.mjs",
+    "pr-datenbilanz-erklaeren.mjs",
+    "pr-eigener-diff.mjs",
+    "pr-ersetzt.mjs",
+    "pr-kettenlog-rot.mjs",
+    "pr-nachrechnen-bot-pfade.mjs",
+    "pr-nachrechnen-pruefer.mjs",
+    "pr-nachrechnen-zug.mjs",
+    "pr-nachrechnen-zweig.mjs",
+    "pr-nachrechnen.mjs",
+    "pruefer-urteil.cjs",
+    "ratsche-main.mjs",
+    "union-pfade.mjs",
+    "zug-tor.mjs",
+    "zug.mjs"
+  ],
+  "tools/quellen-pr.test.mjs": [
+    "daten-pr-mergen.sh",
+    "fund-paket.mjs",
+    "kind-mit-limit.mjs",
+    "rote-sammler-prs.mjs",
+    "stempel-nur.mjs"
+  ]
+}

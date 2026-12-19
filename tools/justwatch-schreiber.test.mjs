@@ -14,7 +14,7 @@ import { parse } from 'yaml'
 
 export const GRUPPE = 'justwatch-datei'
 export const SKRIPT = 'tsx pipeline/fetch-justwatch-audio.ts --alter 100000 --limit 60 --namen 80'
-const RUFT_AN = /npm run data:justwatch(?:-frisch)?(?![\w-])/
+const RUFT_AN = /npm run data:justwatch(?:-frisch|-nachlese)?(?![\w-])/
 const EINREICHEN = './.github/actions/einreichen'
 
 const schritte = (job) => job.steps ?? []

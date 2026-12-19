@@ -406,6 +406,7 @@ pruefe('herkunft-fremder-titel: Termin von Hand oder ohne Artikelnamen zählt ni
 const TV_OHNE_QUELLE = { 10012621: 'Beleg', 900020: 'Beleg' }
 const tvOhne = (id: number, ueber: Partial<Kontext> = {}) => arten(gut(id), kontext({ tvOhneFolge: new Set([10012621, 900020, 900021, 900022]), tvFolgeOhneQuelle: TV_OHNE_QUELLE, ...ueber })).join()
 pruefe('tv-sichtung-ohne-folge: gelistet und Sichtung ohne Nummer ist Ausnahme — 10012621 und 900020', tvOhne(10012621) === 'tv-sichtung-ohne-folge:folgentitel-in-keiner-quelle' && tvOhne(900020) === 'tv-sichtung-ohne-folge:folgentitel-in-keiner-quelle')
+pruefe('tv-sichtung-ohne-folge: Tabelle — Gruppe fehlend, Wirkung 2, wer auto:bau', ((r) => r?.gruppe === 'fehlend' && r.wirkung === 2 && r.wer === 'auto:bau')(REGELN.find((x) => x.art === 'tv-sichtung-ohne-folge')))
 pruefe('tv-sichtung-ohne-folge: nicht gelistet bleibt offen — 900021 und 900022', tvOhne(900021) === 'tv-sichtung-ohne-folge' && tvOhne(900022) === 'tv-sichtung-ohne-folge')
 pruefe('tv-sichtung-ohne-folge: gelistet, aber ohne Sichtung ohne Nummer zählt gar nicht — 10012621 und 900020', tvOhne(10012621, { tvOhneFolge: new Set() }) === '' && tvOhne(900020, { tvOhneFolge: new Set() }) === '')
 

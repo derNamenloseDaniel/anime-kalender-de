@@ -422,6 +422,8 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
   log(`JustWatch: ${listen.vorrang.size} Titel aus Anbieter-Listen vorgezogen (${listen.abrufe} Listenabrufe).`)
   const hand = handNachTitel(ladeHandzuordnung())
   const offen = warteschlange({ titles, bestand, tmdb, grenze, heute: todayIso(), frisch: frischeAusTermine(), listenVorrang: listen.vorrang, cartoonIds: new Set(cartoons.map((t) => t.id)), hand })
+  /* `--limit auto`: alle fälligen Titel, soweit das Zeitbudget (`--budget` Minuten) reicht; der Takt wächst so mit dem Bestand (`lib/jw-takt.ts`). */
+  const limit = limitAuto ? limitNachBudget(offen.length, zahl('--budget', WOCHEN_BUDGET_MINUTEN)) : limitFest
 
   if (!offen.length) {
     log('JustWatch: keine offenen Verweise zur Wiedervorlage.')
@@ -429,8 +431,6 @@ export async function main(args: string[] = process.argv.slice(2), welt: Welt = 
     return
   }
 
-  /* `--limit auto`: alle fälligen Titel, soweit das Zeitbudget (`--budget` Minuten) reicht; der Takt wächst so mit dem Bestand (`lib/jw-takt.ts`). */
-  const limit = limitAuto ? limitNachBudget(offen.length, zahl('--budget', WOCHEN_BUDGET_MINUTEN)) : limitFest
   log(`JustWatch: ${offen.length} Titel mit offenem Verweis, davon werden ${Math.min(limit, offen.length)} geholt.`)
 
   const { getroffen, mitDeutsch, fehler, leer, verfehlt, ohneTrefferNeu, abgewiesen, jahrAbgewiesen } = await frageOffene(offen, limit, tmdb, bestand, welt, hand)

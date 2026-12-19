@@ -343,4 +343,4 @@ export function teilweiseNeben(
  * Annahme (`pipeline/lib/telekom-annahme.ts`), und die ist kein Beleg — sonst zeigt der Kasten bei Devil May Cry „12 von 12“.
  */
 export const belegteBereiche = (w: WatchLink): NonNullable<WatchLink['dubRanges']> =>
-  w.dubAbgeleitet === 'telekom-annahme' ? [] : (w.dubRanges ?? [])
+  w.dubAbgeleitet === 'telekom-annahme' || w.dubAbgeleitet === 'kanal-erbt' ? [] : (w.dubRanges ?? [])

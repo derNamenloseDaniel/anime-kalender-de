@@ -1,6 +1,6 @@
 import type { Zugangsart } from './zugangsart.ts'
 
-/** Woher ein angenommenes Ja stammt: Schwester-Shop und Telekom bei Kaufwegen, Joyn pauschal und Prime-Kanal bei Streams (Streams: `bau/joyn-pauschal.ts`, `bau/kanal-erbt-anbieter.ts`). */
+/** Woher ein angenommenes Ja stammt: Schwester-Shop und Telekom bei Kaufwegen, Joyn pauschal und Prime-Kanal bei Streams und Kanal-Bezugswegen (`bau/joyn-pauschal.ts`, `bau/kanal-erbt-anbieter.ts`; am Bezugsweg mit Kopie der Anbieter-Bereiche, die der Kasten nicht als Beleg zählt). */
 export type DubAbgeleitet = 'schwester-shop' | 'telekom-annahme' | 'joyn-pauschal' | 'kanal-erbt'
 
 /**

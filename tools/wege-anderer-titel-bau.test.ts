@@ -35,7 +35,7 @@ const bau = () =>
   ])
 
 const t = bau()
-const zaehler = entferneWegeAndererTitel(t)
+const zaehler = entferneWegeAndererTitel(t, undefined, {})
 const namen = (id: number) => (t.get(id)!.watchLinks ?? []).map((w) => w.name)
 pruefe('Staffel 2: Netflix (Seite trägt nur Staffel 1) und Pluto (Pfad Staffel 1) entfernt, Amazon Video bleibt', JSON.stringify(namen(2)) === '["Amazon Video"]', namen(2))
 pruefe('gezählt: 1 Adresse, 2 Staffel (Pluto an Black Clover Staffel 2 und an der anderen Reihe)', zaehler.adresse === 1 && zaehler.staffel === 2, zaehler)
@@ -43,27 +43,61 @@ pruefe('Staffel 1 behält sein Netflix (Verweis) und bekommt keine Wege dazu', (
 pruefe('Reihe ohne Geschwister: Pluto Staffel 1 an „Staffel 2“ entfällt trotzdem über den Pfad', namen(3).length === 0, namen(3))
 
 const ohneReihe = new Map<number, Title>([[5, titel(5, 'Ohne Reihe Staffel 2', { franchiseId: undefined, watchLinks: [{ name: 'Pluto TV', url: PLUTO, kind: 'stream' }] })]])
-entferneWegeAndererTitel(ohneReihe)
+entferneWegeAndererTitel(ohneReihe, undefined, {})
 pruefe('Titel ohne Reihe: der Pfad Staffel 1 an „Staffel 2“ entfällt trotzdem', ohneReihe.get(5)!.watchLinks!.length === 0)
 
 const eigenerVerweis = bau()
 eigenerVerweis.get(2)!.streams = [{ platform: 'netflix', url: NETFLIX, dub: true } as never]
-entferneWegeAndererTitel(eigenerVerweis)
+entferneWegeAndererTitel(eigenerVerweis, undefined, {})
 pruefe('Titel mit eigenem Verweis auf dieselbe Seite behält den Weg', eigenerVerweis.get(2)!.watchLinks!.some((w) => w.name === 'Netflix'))
 
 const ohneBereiche = bau()
 ohneBereiche.get(1)!.streams = [{ platform: 'netflix', url: NETFLIX, dub: true, dubBeleg: 'hand@2026-08-31' } as never]
-entferneWegeAndererTitel(ohneBereiche)
+entferneWegeAndererTitel(ohneBereiche, undefined, {})
 pruefe('Geschwister-Verweis ohne Folgenbereiche: Netflix bleibt (keine Quelle sagt, was die Seite trägt)', ohneBereiche.get(2)!.watchLinks!.some((w) => w.name === 'Netflix'))
 
 const prime = bau()
 prime.get(2)!.watchLinks!.push({ name: 'Amazon Prime (Aniverse)', url: PLUTO.replace('pluto.tv', 'prime.example'), kind: 'stream' } as never)
-entferneWegeAndererTitel(prime)
+entferneWegeAndererTitel(prime, undefined, {})
 pruefe('Prime-Kanal-Weg bleibt unberührt (eigener Auftrag), auch wenn der Pfad Staffel 1 nennt', prime.get(2)!.watchLinks!.some((w) => w.name === 'Amazon Prime (Aniverse)'))
 
 const hand = bau()
-const handZaehler = entferneWegeAndererTitel(hand, new Set(['pluto.tv/on-demand/series/black-clover/season/1/episode/x-2017-1-1']))
+const handZaehler = entferneWegeAndererTitel(hand, new Set(['pluto.tv/on-demand/series/black-clover/season/1/episode/x-2017-1-1']), {})
 pruefe('von Hand eingetragener Weg (watch-links.yaml) bleibt, Netflix fällt', JSON.stringify(hand.get(2)!.watchLinks!.map((w) => w.name)) === '["Pluto TV","Amazon Video"]' && handZaehler.adresse === 1, hand.get(2)!.watchLinks)
+
+/* JustWatch führt die Seite in der Staffel dieses Titels (My Hero Academia Staffel 2, Pluto TV, T・P Bon Staffel 2, Netflix): der Weg bleibt. */
+const jwStaffel = (nr: number, folgen: number, url: string) => ({ '2': { staffeln: [{ nr, folgen, angebote: [{ url }] }] } })
+const mitJw = (episodes: number | undefined, jw: ReturnType<typeof jwStaffel>) => {
+  const m = bau()
+  m.get(2)!.episodes = episodes
+  entferneWegeAndererTitel(m, undefined, jw)
+  return (m.get(2)!.watchLinks ?? []).map((w) => w.name)
+}
+pruefe('JustWatch führt Pluto in Staffel 2 mit gleicher Folgenzahl: Pluto bleibt, Netflix fällt', JSON.stringify(mitJw(25, jwStaffel(2, 25, PLUTO))) === '["Pluto TV","Amazon Video"]', mitJw(25, jwStaffel(2, 25, PLUTO)))
+pruefe('Pluto führt je Staffel eine eigene Folgenadresse (season/2): dieselbe Serie, der Weg bleibt', mitJw(25, jwStaffel(2, 25, PLUTO.replace('season/1', 'season/2'))).includes('Pluto TV'))
+pruefe('JustWatch-Staffel 2 mit anderer Folgenzahl (alte Staffel 2): Pluto fällt', !mitJw(25, jwStaffel(2, 51, PLUTO)).includes('Pluto TV'))
+pruefe('JustWatch führt Pluto nur in Staffel 1: Pluto fällt', !mitJw(25, jwStaffel(1, 25, PLUTO)).includes('Pluto TV'))
+pruefe('Titel ohne bekannte Folgenzahl (Black Clover Staffel 2): die JustWatch-Nummer allein belegt nichts, Pluto fällt', !mitJw(undefined, jwStaffel(2, 51, PLUTO)).includes('Pluto TV'))
+pruefe('JustWatch-Staffel führt eine andere Seite: Pluto fällt', !mitJw(25, jwStaffel(2, 25, NETFLIX)).includes('Pluto TV'))
+
+const jwRoh = (staffeln: { nr?: number; folgen?: number; angebote: { url?: string }[] }[]) => ({ '2': { staffeln } })
+const ohneNummer = (jw: ReturnType<typeof jwRoh>, episodes: number | undefined) => {
+  const m = bau()
+  m.get(2)!.titleDe = 'Black Clover: Finale'
+  m.get(2)!.episodes = episodes
+  entferneWegeAndererTitel(m, undefined, jw)
+  return (m.get(2)!.watchLinks ?? []).map((w) => w.name)
+}
+pruefe('Titel ohne Staffelnummer im Namen: eine JustWatch-Staffel ohne Nummer belegt nichts, Netflix fällt', !ohneNummer(jwRoh([{ folgen: 25, angebote: [{ url: NETFLIX }] }]), 25).includes('Netflix'))
+pruefe('Titel ohne Folgenzahl: eine JustWatch-Staffel ohne Folgenzahl belegt nichts, Pluto fällt', !mitJw(undefined, jwRoh([{ nr: 2, angebote: [{ url: PLUTO }] }]) as never).includes('Pluto TV'))
+pruefe('JustWatch-Angebot ohne Adresse belegt keine Seite, Pluto fällt', !mitJw(25, jwRoh([{ nr: 2, folgen: 25, angebote: [{}] }]) as never).includes('Pluto TV'))
+
+const ohneReihen = new Map<number, Title>([
+  [7, titel(7, 'Eigene Serie', { franchiseId: undefined, streams: [{ platform: 'netflix', url: NETFLIX, dub: true, dubRanges: [{ from: 1, to: 12, dub: true }] }] as never })],
+  [8, titel(8, 'Andere Serie', { franchiseId: undefined, watchLinks: [{ name: 'Netflix', url: NETFLIX, kind: 'stream' }] })],
+])
+entferneWegeAndererTitel(ohneReihen, undefined, {})
+pruefe('Titel ohne Reihe sind keine gemeinsame Reihe: der Weg bleibt', ohneReihen.get(8)!.watchLinks!.length === 1)
 
 if (process.argv.includes('--bestand')) {
   const daten = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as Title[] | { titles: Title[] }

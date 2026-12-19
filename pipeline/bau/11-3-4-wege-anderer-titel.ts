@@ -2,21 +2,40 @@ import { type Title } from '../../shared/types.ts'
 import { seitenKern } from '../../shared/adresse-kern.ts'
 import { belegteVerweisKerne, seitenKerne, staffelAusName, wegVonAnderemTitel, type FremderWeg, type Geschwister } from '../../shared/weg-anderer-titel.ts'
 import { loadWatchLinks } from '../lib/curated.ts'
-import { log } from '../lib/util.ts'
+import { log, readJson } from '../lib/util.ts'
 
 /** „Amazon Prime (Aniverse)“: Prime-Kanal-Wege hat ein eigener Auftrag, dieser Schritt fasst sie nicht an. */
 const PRIME_KANAL_WEG = /^(?:Amazon Prime|Prime Video) \(.+\)$/i
+
+/** Was dieser Schritt von JustWatch liest: je Titelkennung die Staffeln mit Folgenzahl und Angeboten (`data/justwatch-audio.json`). */
+export type JwStaffelnBestand = Record<string, { staffeln?: { nr?: number; folgen?: number; angebote?: { url?: string }[] }[] }>
+
+/**
+ * Führt JustWatch diese Seite **in der Staffel dieses Titels**? Nur wenn die Staffelnummer des Titelnamens bei JustWatch dieselbe Folgenzahl trägt
+ * wie der Titel (My Hero Academia Staffel 2: 25 gegen 25, Pluto TV steht dort) und deren Angebote die Seite nennen. Eine Serienseite trägt oft
+ * mehrere Staffeln; dann gehört der Weg dazu, auch wenn der Pfad (`/season/1/episode/…`) nur die erste Folge nennt. Ohne bekannte Folgenzahl
+ * (Black Clover Staffel 2: JustWatch-Nummer 2 ist dort die alte Staffel 2) bleibt es beim Entfernen: die Nummer allein belegt nichts.
+ */
+function jwFuehrtSeiteInStaffel(jw: JwStaffelnBestand, t: Title, staffel: number | undefined, kern: string): boolean {
+  if (staffel === undefined || !t.episodes) return false
+  const serie = serieKern(kern)
+  return (jw[String(t.id)]?.staffeln ?? []).some((s) => s.nr === staffel && s.folgen === t.episodes && (s.angebote ?? []).some((a) => a.url && serieKern(seitenKern(a.url)) === serie))
+}
+
+/** Die Serie hinter einer Folgenadresse: Pluto TV führt je Staffel `…/series/x/season/2/episode/…`, dieselbe Serie trägt alle Staffeln. */
+const serieKern = (kern: string): string => kern.replace(/\/season\/\d{1,2}(?:\/.*)?$/, '')
 
 /**
  * **Ein Weg, der zu einem anderen Titel der Reihe gehört, steht an diesem nicht als „Sprache offen“** (Daniel, 19.12.2026, Black Clover
  * Staffel 2: Netflix, Pluto TV und Amazon Video zeigten Staffel-1-Inhalt). JustWatch führt eine Serie als einen Eintrag; jede Staffel der Reihe
  * bekam dessen Angebote. Entfernt wird nur, was eine Quelle widerlegt (`wegVonAnderemTitel`): der Pfad nennt eine andere Staffel, oder die Seite
  * trägt laut Folgenbereichen eines Geschwisters nur dessen Folgen und dieser Titel hat dort keinen Verweis. Nie der Haken des Geschwisters.
- * Von Hand eingetragene Wege (`data/watch-links.yaml`) bleiben. Gibt die Zahl der entfernten Wege je Grund zurück (und meldet sie).
+ * Von Hand eingetragene Wege (`data/watch-links.yaml`) bleiben, ebenso eine Seite, die JustWatch in der Staffel dieses Titels führt. Gibt die Zahl der entfernten Wege je Grund zurück (und meldet sie).
  */
 export function entferneWegeAndererTitel(
   titles: Map<number, Title>,
   handAdressen: ReadonlySet<string> = seitenKerne(loadWatchLinks().flatMap((e) => (e.links ?? []).map((l) => l.url))),
+  jw: JwStaffelnBestand = readJson<JwStaffelnBestand>('data/justwatch-audio.json', {}),
 ): Record<FremderWeg, number> {
   const jeReihe = new Map<number, Title[]>()
   for (const t of titles.values()) if (t.franchiseId !== undefined) jeReihe.set(t.franchiseId, [...(jeReihe.get(t.franchiseId) ?? []), t])
@@ -34,6 +53,7 @@ export function entferneWegeAndererTitel(
     const staffel = staffelAusName(t)
     t.watchLinks = t.watchLinks.filter((w) => {
       if (handAdressen.has(seitenKern(w.url)) || PRIME_KANAL_WEG.test(w.name)) return true
+      if (jwFuehrtSeiteInStaffel(jw, t, staffel, seitenKern(w.url))) return true
       const grund = wegVonAnderemTitel(w.url, eigene, staffel, geschwister)
       if (grund) zaehler[grund]++
       return !grund

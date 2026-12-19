@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-18T19:21:37.947Z",
+ "erzeugtAm": "2026-12-19T05:46:41.012Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -26,10 +26,6 @@
      "titel": "King Julien (All Hail King Julien)",
      "hinweis": "Staffeln unklar: TMDB zählt 65 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
-     "titel": "Tougen Anki: Nikko Kegon Falls Arc"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0D84DKFSH",
@@ -60,6 +56,10 @@
      "url": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …ACDL6P",
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
+     "titel": "Tougen Anki: Nikko Kegon Falls Arc"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJRZY5ND",
@@ -338,10 +338,6 @@
      "titel": "Numberblocks"
     },
     {
-     "url": "https://www.netflix.com/title/81969861",
-     "titel": "Tougen Anki"
-    },
-    {
      "url": "https://www.netflix.com/title/80107103",
      "titel": "One Piece"
     },
@@ -355,6 +351,10 @@
     {
      "url": "https://www.netflix.com/title/81684733",
      "titel": "Oshi no Ko: Mein Star"
+    },
+    {
+     "url": "https://www.netflix.com/title/81969861",
+     "titel": "Tougen Anki"
     },
     {
      "url": "https://www.netflix.com/title/82036361",
@@ -1037,19 +1037,15 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 3,
-   "offen": 3,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 3,
+   "ohneSeite": 2,
    "ziel": "https://crunchyroll.com",
    "ziele": [
     {
      "url": "https://crunchyroll.com",
      "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
-    },
-    {
-     "url": "https://crunchyroll.com",
-     "titel": "The Guy She Was Interested in Wasn’t a Guy at All"
     },
     {
      "url": "https://www.amazon.de/s?k=There's%20No%20Freaking%20Way%20I'll%20Be%20Your%20Lover!%20Unless%E2%80%A6%20~Next%20Shine~&i=instant-video",

@@ -45,7 +45,7 @@ try {
     's2-stumm': '',
     'l1-laut': 'console.log("5 von 5 Fällen")\n',
     'l2-laut': 'console.error("Wächter: ok")\n',
-    'r1-rot': 'console.log("  ✓ Haken")\nprocess.exit(3)\n',
+    'r1-rot': 'console.log("  ✓ Haken")\nprocess.exit(2)\n',
     'r2-rot': 'console.error("kaputt")\nprocess.exit(1)\n',
   }
   const pfade = Object.keys(rolle).map((n) => posix(join(ordner, `${n}.mjs`)))

@@ -4,7 +4,7 @@ import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { FskBadge, Tooltip, FavoriteStar, HideEye, ShareIcon, StatusBadge, PlatformBadge } from './ui.tsx'
-import { coverBild } from '../lib/cover.ts'
+import { kachelCover } from '../lib/kachel-bild.ts'
 import { titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
 import { erscheintErst } from '@shared/logic.ts'
 import { TrefferName, FundstellenZeichen } from './Suchtreffer.tsx'
@@ -100,7 +100,7 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
     <>
       {main.coverImage && (
         <img
-          {...coverBild(main.coverImage, 262, '(min-width: 1280px) min(17vw, 262px), (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw')}
+          {...kachelCover(main.coverImage)}
           alt=""
           loading="lazy"
           className={[

@@ -52,7 +52,7 @@ for (const datei of quellen) {
   alten rohen Vergleich: Rechenanteil 83 % → 10 %, `leerlauf: true` (PR-Text). Das Verhalten (30 s → 4 s, Adresswechsel → 500 ms)
   prüft `amazon-leerlauf-bremse.test.cjs` mit gedrehter Uhr; hier nur, dass der Diagnosebericht den Zustand nennt.
 */
-pruefe('Leerlauf steht im Diagnosebericht', /leerlauf: sicher\(\(\) => leerlauf\)/.test(lies('amazon.js')))
+pruefe('Leerlauf steht im Diagnosebericht', /leerlauf: sicher\(\(\) => leerlauf\)/.test(lies('amazon-bericht.js')))
 
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)

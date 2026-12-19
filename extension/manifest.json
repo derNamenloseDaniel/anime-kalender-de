@@ -159,6 +159,7 @@
         "prime-seiten-lage.js",
         "amazon-knopf-zeichnen.js",
         "amazon-knopf-ungeladen.js",
+        "amazon-bericht.js",
         "amazon.js"
       ],
       "css": [

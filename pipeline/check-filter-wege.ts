@@ -100,6 +100,17 @@ pruefe('Erstausgabe ohne Verlag: kein Weg', wegeVon(ohneVerlag, [], HEUTE)[0]!.q
 const mitDisc = titel({ deErstausgabe: erst('KSM Anime') })
 pruefe('Erstausgabe neben einem Disc-Release: nur ein Disc-Weg', wegeVon(mitDisc, [release(mitDisc, 'disc', 'disc')], HEUTE).filter(istDiscWeg).length === 1)
 
+console.log('\nWege ohne Release hängen am Stichtag und an den Releases (Zwischenspeicher je Titel, N-626):')
+const jahrTitel = titel({ jpYear: 2026 })
+const statusVon = (t: Title, rs: Release[], heute: string) => wegeVon(t, rs, heute).map((w) => `${w.quelle}:${w.status}:${w.jahr}`).join()
+pruefe('Ohne Release, Stichtag 2026-11-22: Platzhalter-Weg „unbekannt", Jahr 2026', statusVon(jahrTitel, [], HEUTE) === 'titel:unbekannt:2026')
+pruefe('Derselbe Titel, späterer Stichtag 2029-01-01: „erschienen" (kein veralteter Stand)', statusVon(jahrTitel, [], '2029-01-01') === 'titel:erschienen:2026')
+pruefe('… und zurück auf den frühen Stichtag: wieder „unbekannt"', statusVon(jahrTitel, [], HEUTE) === 'titel:unbekannt:2026')
+const spaeterR = [release(jahrTitel, 'disc', 'disc', 2026)]
+pruefe('Danach mit einem Release: der Release-Weg ersetzt den Platzhalter', statusVon(jahrTitel, spaeterR, HEUTE) === 'release:abgeschlossen:2026')
+pruefe('… und wieder ohne Release: Platzhalter', statusVon(jahrTitel, [], HEUTE) === 'titel:unbekannt:2026')
+pruefe('Zwei Titel ohne Release teilen keinen Zwischenspeicher (anderes Jahr)', statusVon(titel({ jpYear: 2027 }), [], HEUTE) === 'titel:unbekannt:2027' && statusVon(jahrTitel, [], HEUTE) === 'titel:unbekannt:2026')
+
 if (verletzt) {
   console.error(`\ncheck-filter-wege: ${verletzt} Verletzung(en)`)
   process.exit(1)

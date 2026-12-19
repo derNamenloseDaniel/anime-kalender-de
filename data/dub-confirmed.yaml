@@ -43091,10 +43091,11 @@
 # Chaika Staffel 2 (20719): B07MXMCF4V ist die Staffel-2-Seite (Avenging Battle, 10 Folgen; `data/belege-entfernt.yaml`, Eintrag zu 20462). Anime2You nennt die
 # zweite Staffel am 14.08. „ab sofort wieder“ bei Prime Video, am 31.08. unter den bevorstehenden Abgängen und am 29.10. als „erst kürzlich entfernt“; die
 # Messung der Seite vom 14.11. (Meldung 27458) zeigt sie gesperrt. Der Verweis gibt es damit nicht mehr (Regel `available: false`, Kopf dieser Datei).
+# Der Eintrag trägt bewusst keine Adresse: Die Seite B07MXMCF4V ist als Paar mit 20719 gesperrt (`data/belege-entfernt.yaml`, Neumessung steht aus), und `data/prime-zugeordnet.json`
+# schreibt sie noch 20462 zu; ein Block mit der Adresse wäre dem Notizseite-Wächter eine fremde Seite. Das Nein gilt ohne Adresse für den ganzen Prime-Weg des Titels.
 - anilistId: 20719
   title: "Chaika, die Sargprinzessin: Avenging Battle"
   platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B07MXMCF4V
   available: false
   checkedAt: '2026-12-19'
   zweiteQuelle: "Anime2You 2026-10-29: Ab sofort stehen die komplette erste Staffel von »Chaika – Die Sargprinzessin« sowie die zwölfteilige Serie »Waiting in the Summer« mit deutscher Synchronisation auf Abruf zur Verfügung. Die zweite »Chaika«-Staffel wurde erst kürzlich entfernt. — https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/"

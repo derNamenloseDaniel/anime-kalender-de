@@ -2070,7 +2070,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "sortiert.flatMap((x) => x.streamWege.map((g) => wegOhneVorschauStatus(g, title)))",
         "ersetze": "sortiert.flatMap()",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2088,7 +2088,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "x.streamWege.map((g) => wegOhneVorschauStatus(g, title))",
         "ersetze": "x.streamWege.map()",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2106,7 +2106,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(title, g)",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2124,7 +2124,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(title)",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2142,7 +2142,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(g)",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2160,7 +2160,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(title, title)",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2178,7 +2178,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(g, g)",
-        "zeile": 74
+        "zeile": 75
       }
     ],
     "tests": [
@@ -2197,7 +2197,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "g.eintraege.find((e) => !istVorschauFolge(e))",
         "ersetze": "g.eintraege.find()",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2215,7 +2215,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "istVorschauFolge(e)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2233,7 +2233,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'",
         "ersetze": "{ if (false) return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen' }",
-        "zeile": 81
+        "zeile": 82
       }
     ],
     "tests": [
@@ -2251,7 +2251,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'",
         "ersetze": "ganz ? 'offen' : streamWegStatus({ ...g, eintraege: [ganz] }, title)",
-        "zeile": 81
+        "zeile": 82
       }
     ],
     "tests": [
@@ -2269,7 +2269,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus(title, { ...g, eintraege: [ganz] })",
-        "zeile": 81
+        "zeile": 82
       }
     ],
     "tests": [
@@ -2287,7 +2287,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus(title)",
-        "zeile": 81
+        "zeile": 82
       }
     ],
     "tests": [
@@ -2305,7 +2305,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus({ ...g, eintraege: [ganz] })",
-        "zeile": 81
+        "zeile": 82
       }
     ],
     "tests": [
@@ -2323,7 +2323,7 @@
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "eintraege: [ganz]",
         "ersetze": "...{}",
-        "zeile": 81
+        "zeile": 82
       }
     ],
     "tests": [
@@ -5757,7 +5757,7 @@
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abVorlesen': 'ab {d}'",
         "ersetze": "...{}",
-        "zeile": 19
+        "zeile": 21
       }
     ],
     "tests": [
@@ -5775,7 +5775,7 @@
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abEtwaVorlesen': 'ab etwa {d}'",
         "ersetze": "...{}",
-        "zeile": 20
+        "zeile": 22
       }
     ],
     "tests": [

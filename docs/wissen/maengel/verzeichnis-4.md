@@ -1,0 +1,5 @@
+# Mängel-Inventur (16.11.2026) — Verzeichnis 4 von 4
+
+Teile von `docs/wissen/maengel.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [maengel.md](../maengel.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [`synchro-schwach`, 17.12.2026 (N-448): 15 älteste offene geprüft, keiner belegt](synchro-schwach-17-12-2026-n-448-15-aelteste-offene.md)

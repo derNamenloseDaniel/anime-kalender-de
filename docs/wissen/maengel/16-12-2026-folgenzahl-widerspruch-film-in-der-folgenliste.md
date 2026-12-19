@@ -1,0 +1,3 @@
+## 16.12.2026: folgenzahl-widerspruch, Film in der Folgenliste (Handliste)
+
+`data/folgenzahl-film-in-liste.json` (Kennung → Beleg, von Hand gepflegt, Regel `filmInListe` in `pipeline/lib/maengel-regeln.ts`) erklärt den Widerspruch, wenn kein Termin mehr Folgen nennt als `episodes` und die Folgenliste genau so lang ist wie der Eintrag sagt: Text = einen Eintrag länger, Grund `film-in-liste` (132340, 99470, 132232, 148149); Objekt `{ mehr, beleg }` = `mehr` länger, Grund `liste-buendelt` (508, 109002, 135255). Der Beleg nennt die weiteren AniList-Einträge mit Datum. Offen bleibt 154147 (aniSearch 4, AniList 2, keine Quelle für die Teilung).

@@ -13,6 +13,7 @@
 const vm = require('node:vm')
 const { lies } = require('./test-kulisse-amazon.cjs')
 const { element, sandkasten, durchlaufen, laufen } = require('./test-kulisse-amazon.cjs')
+const { amazonQuellen } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -183,7 +184,7 @@ async function checklisteNachNeuladen({ gesichert = {}, gemeldeteSeiten = [], pf
     window: fenster,
   })
   fenster.document = dokument
-  const alle = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-titel-abgleich.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'amazon-knopf-zeichnen.js', 'amazon-knopf-ungeladen.js', 'amazon-bericht.js', 'amazon.js'].map(lies)
+  const alle = ['box.js', 'titel-bindung.js', 'melde-sperre.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-region.js', 'prime-seitentitel.js', 'prime-fassungen.js', 'prime-titel-abgleich.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', ...amazonQuellen()].map(lies)
   const { absturz } = laufen([alle.join('\n')], k)
   await durchlaufen()
   k.takt()

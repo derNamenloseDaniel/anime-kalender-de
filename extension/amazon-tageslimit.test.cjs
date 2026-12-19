@@ -7,6 +7,7 @@
  * Daniel hielt den Lauf für hängend.
  */
 const { lies, element, sandkasten, durchlaufen, laufen } = require('./test-kulisse-amazon.cjs')
+const { amazonQuellen } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
@@ -66,7 +67,7 @@ async function lade({ limit, ende }) {
   })
   /* Die Pause gilt schon beim ersten Zeichnen: `merken` läuft zwischen `tageslimit.js` und `amazon.js`. */
   const pause = limit ? `globalThis.AK_TAGESLIMIT.merken(${limit.map((x) => JSON.stringify(x)).join(',')})` : ''
-  const { absturz } = laufen([lies('tageslimit.js'), pause, ...['box.js', 'durchgang-ende.js', 'melde-sperre.js', 'prime-titelseite.js', 'prime-durchgang-suche.js', 'prime-stand-ziele.js', 'prime-stand.js', 'prime-region.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', 'amazon-knopf-zeichnen.js', 'amazon-bericht.js', 'amazon.js'].map(lies)], k)
+  const { absturz } = laufen([lies('tageslimit.js'), pause, ...['box.js', 'durchgang-ende.js', 'melde-sperre.js', 'prime-titelseite.js', 'prime-durchgang-suche.js', 'prime-stand-ziele.js', 'prime-stand.js', 'prime-region.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titel-abgleich.js', ...amazonQuellen()].map(lies)], k)
   if (absturz) throw absturz
   await durchlaufen(1)
   return { alle, k, takt: k.takt }

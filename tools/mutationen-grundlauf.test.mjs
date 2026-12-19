@@ -1,12 +1,11 @@
 /**
- * Tests für tools/mutationen-grundlauf.mjs (N-741, 19.12.2026): Grundlauf aller Mutantenlisten ohne Mutation, Ratsche gegen tools/mutationen-grundlauf-grenze.json.
- * Je Rolle (grün, rot, hängend, bekannt, neu) mindestens zwei Glieder; der Prozesstest fährt echte Befehle mit kurzer Frist über main().
+ * Tests für tools/mutationen-grundlauf.mjs (N-741, 19.12.2026): Grundlauf aller Mutantenlisten ohne Mutation; reiner Bericht ohne Ratsche (Exit 0, außer Aufruffehler Exit 2).
+ * Je Rolle (grün, rot, hängend) mindestens zwei Glieder; der Prozesstest fährt echte Befehle mit kurzer Frist über main().
  */
-import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { bewerte, befehleDerListe, fahreBefehle, grenzeAusUrteil, main, parseArgs, status, steigendeEintraege, urteilJeListe, vergleicheMitGrenze } from './mutationen-grundlauf.mjs'
+import { befehleDerListe, fahreBefehle, main, parseArgs, status, urteilJeListe } from './mutationen-grundlauf.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -61,7 +60,7 @@ await fahreBefehle(['a', 'b', 'c', 'd', 'e', 'f'], async () => {
 }, 2)
 pruefe('Parallelität: nie mehr als --parallel gleichzeitig, aber mehr als einer', spitze === 2)
 
-// Urteil je Liste, Grenze, Ratsche.
+// Urteil je Liste.
 const listen = {
   'gut.json': { befehle: ['gruen1', 'gruen2'], ausgelassen: 0, ohneTests: false },
   'rot.json': { befehle: ['gruen1', 'rot1', 'rot2'], ausgelassen: 0, ohneTests: false },
@@ -71,18 +70,9 @@ const listen = {
 const u = urteilJeListe(listen, erg)
 pruefe('Urteil: gut 2 grün; rot 1 grün 2 rot; zeit 1 grün 2 Zeit', u['gut.json'].gruen === 2 && u['gut.json'].rot === 0 && u['rot.json'].rot === 2 && u['rot.json'].gruen === 1 && u['zeit.json'].zeit === 2 && u['zeit.json'].gruen === 1)
 pruefe('Urteil nennt die roten Befehle und die ausgelassenen', gleich(u['rot.json'].rote, ['rot1', 'rot2']) && gleich(u['zeit.json'].zeitlimit, ['haengt1', 'haengt2']) && u['zeit.json'].ausgelassen === 1 && u['leer.json'].ohneTests)
-const g = grenzeAusUrteil(u)
-pruefe('Grenze aus dem Urteil: nur Listen mit Befund, Zahl je Klasse', gleich(g, { rot: { 'rot.json': 2 }, zeit: { 'zeit.json': 2 } }))
-pruefe('Ratsche: Ist gleich Grenze, kein Verstoß', vergleicheMitGrenze(u, g).zuviel.length === 0 && vergleicheMitGrenze(u, g).streichen.length === 0)
-const mehr = vergleicheMitGrenze(u, { rot: { 'rot.json': 1 }, zeit: {} })
-pruefe('Ratsche: mehr rot als erlaubt und neue Zeitüberschreitung sind zuviel (zwei Fälle)', mehr.zuviel.length === 2 && mehr.zuviel.some((z) => z.liste === 'rot.json' && z.erlaubt === 1) && mehr.zuviel.some((z) => z.liste === 'zeit.json' && z.klasse === 'zeit' && z.erlaubt === 0))
-const weniger = vergleicheMitGrenze(u, { rot: { 'rot.json': 5, 'gut.json': 1, 'weg.json': 2 }, zeit: { 'zeit.json': 2 } })
-pruefe('Ratsche: kleineres Ist, grüne und verschwundene Liste stehen zum Streichen', weniger.zuviel.length === 0 && weniger.streichen.length === 3 && weniger.streichen.some((s) => s.liste === 'gut.json' && s.grund === 'Befund weg') && weniger.streichen.some((s) => s.liste === 'weg.json' && s.grund === 'Liste fehlt') && weniger.streichen.some((s) => s.liste === 'rot.json' && s.grund === 'Befund kleiner'))
-pruefe('Steigende Einträge: neu und höher werden genannt, gleich und niedriger nicht', gleich(steigendeEintraege({ rot: { a: 2, b: 1, c: 3 }, zeit: { z: 1 } }, { rot: { a: 2, b: 2 }, zeit: {} }), ['rot c: neu -> 3', 'zeit z: neu -> 1']) && steigendeEintraege({ rot: { a: 1 }, zeit: {} }, { rot: { a: 2 }, zeit: {} }).length === 0)
-
 // Argumente.
-pruefe('Argumente: Schalter und Werte', gleich(parseArgs(['--pruefen', '--basis', 'origin/zug', '--frist', '30', '--parallel', '2', '--liste', 'x.json']).listen, ['x.json']) && parseArgs(['--pruefen', '--basis', 'origin/zug']).basis === 'origin/zug' && parseArgs(['--frist', '30']).frist === 30)
-pruefe('Argumente: unbekannt, --basis ohne --pruefen, Frist 0 sind Fehler (drei Fälle)', parseArgs(['--quatsch']).fehler !== null && parseArgs(['--basis', 'x']).fehler !== null && parseArgs(['--frist', '0']).fehler !== null)
+pruefe('Argumente: Schalter und Werte', gleich(parseArgs(['--frist', '30', '--parallel', '2', '--liste', 'x.json', '--json', 'u.json']).listen, ['x.json']) && parseArgs(['--frist', '30']).frist === 30 && parseArgs(['--parallel', '2']).parallel === 2 && parseArgs(['--json', 'u.json']).json === 'u.json')
+pruefe('Argumente: unbekannt, entfernte Schalter (--pruefen, --schreiben, --basis), Frist 0 sind Fehler (fünf Fälle)', ['--quatsch', '--pruefen', '--schreiben', '--basis'].every((a) => parseArgs([a]).fehler !== null) && parseArgs(['--frist', '0']).fehler !== null)
 
 // Prozesstest: echte Befehle über main() in einer Wegwerf-Wurzel.
 const wurzel = mkdtempSync(join(tmpdir(), 'grundlauf-test-'))
@@ -112,42 +102,17 @@ try {
   const jsonPfad = join(wurzel, 'urteil.json')
   const exitOhne = await still(() => main(['--frist', '1', '--parallel', '3', '--json', jsonPfad], wurzel))
   const ist = JSON.parse(readFileSync(jsonPfad, 'utf8'))
-  pruefe('Prozess: Exit 1 bei roter und hängender Liste', exitOhne === 1)
+  pruefe('Prozess: Exit 0 auch bei roter und hängender Liste (Bericht ohne Ratsche)', exitOhne === 0 && ist['c-rot.json'].rot > 0 && ist['d-haengt.json'].zeit > 0)
   pruefe('Prozess: grüne Listen (zwei Glieder) ohne Befund', ist['a-gruen.json'].rot + ist['a-gruen.json'].zeit === 0 && ist['b-gruen-geteilt.json'].rot + ist['b-gruen-geteilt.json'].zeit === 0 && ist['b-gruen-geteilt.json'].gruen === 2)
   pruefe('Prozess: rote Liste zählt zwei rote Befehle und einen grünen', ist['c-rot.json'].rot === 2 && ist['c-rot.json'].gruen === 1 && ist['c-rot.json'].zeit === 0)
   pruefe('Prozess: hängende Liste zählt zwei Zeitüberschreitungen statt rot', ist['d-haengt.json'].zeit === 2 && ist['d-haengt.json'].rot === 0 && ist['d-haengt.json'].gruen === 1)
   const nur = await still(() => main(['--frist', '1', '--liste', 'a-gruen.json', '--liste', 'b-gruen-geteilt.json'], wurzel))
   pruefe('Prozess: --liste fährt nur die genannten grünen Listen, Exit 0', nur === 0)
 
-  // Schreiben und Prüfen gegen die Grenzdatei der Wegwerf-Wurzel.
-  mkdirSync(join(wurzel, 'tools'), { recursive: true })
-  const geschrieben = await still(() => main(['--frist', '1', '--schreiben'], wurzel))
-  const grenze = JSON.parse(readFileSync(join(wurzel, 'tools', 'mutationen-grundlauf-grenze.json'), 'utf8'))
-  pruefe('Schreiben: Grenzdatei hat die rote und die hängende Liste mit Zahl', geschrieben === 0 && gleich(grenze, { rot: { 'c-rot.json': 2 }, zeit: { 'd-haengt.json': 2 } }))
-  pruefe('Prüfen gegen die frische Grenze: Exit 0', (await still(() => main(['--frist', '1', '--pruefen'], wurzel))) === 0)
-  schreibe('e-neu-rot.json', [mut('m1', [rot]), mut('m2', [rot2])])
-  pruefe('Prüfen: neue rote Liste ist über der Grenze, Exit 1', (await still(() => main(['--frist', '1', '--pruefen'], wurzel))) === 1)
-  pruefe('Schreiben verweigert die steigende Grenze, Exit 1', (await still(() => main(['--frist', '1', '--schreiben'], wurzel))) === 1)
-  rmSync(join(wurzel, 'tools', 'mutationen', 'e-neu-rot.json'))
-  schreibe('f-neu-haengt.json', [mut('m1', [haengt]), mut('m2', [haengt2])])
-  const zeitHinweise = []
-  const zeitUrteil = urteilJeListe({ 'f-neu-haengt.json': { befehle: [haengt, haengt2], ausgelassen: 0, ohneTests: false } }, new Map([[haengt, { status: 'zeit', code: null, ausgabe: '' }], [haengt2, { status: 'zeit', code: null, ausgabe: '' }]]))
-  pruefe('Prüfen: neue Liste mit Zeitüberschreitung ist nur ein Hinweis, Exit 0 (Ratsche und Prozess, zwei Fälle)', bewerte(zeitUrteil, { pruefen: true, listen: ['f-neu-haengt.json'] }, wurzel, (z) => zeitHinweise.push(z)) === 0 && zeitHinweise.some((z) => (z.startsWith('Hinweis ZEIT') && z.includes('f-neu-haengt.json'))) && (await still(() => main(['--frist', '1', '--pruefen', '--liste', 'f-neu-haengt.json'], wurzel))) === 0)
-  rmSync(join(wurzel, 'tools', 'mutationen', 'f-neu-haengt.json'))
-  schreibe('c-rot.json', [mut('m1', [gruen]), mut('m2', [gruen2])])
-  const meldungen = []
-  const nachFix = bewerte(urteilJeListe({ 'c-rot.json': { befehle: [gruen], ausgelassen: 0, ohneTests: false } }, new Map([[gruen, { status: 'gruen', code: 0, ausgabe: '' }]])), { pruefen: true, listen: ['c-rot.json'] }, wurzel, (z) => meldungen.push(z))
-  pruefe('Grün gewordene Liste: Hinweis STREICHEN, aber Exit 0', nachFix === 0 && meldungen.some((z) => z.includes('STREICHEN c-rot.json')))
-
-  // Basisvergleich: die Grenzdatei der Wegwerf-Wurzel als Stand eines Git-Commits, dann ein höherer Eintrag.
-  const git = (...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false', ...a], { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true })
-  const gitOk = git('init', '-q').status === 0 && git('add', 'tools/mutationen-grundlauf-grenze.json').status === 0 && git('commit', '-q', '-m', 'basis').status === 0
-  pruefe('Basisvergleich: Wegwerf-Repo mit Basis-Grenze angelegt', gitOk)
-  const grenzPfad = join(wurzel, 'tools', 'mutationen-grundlauf-grenze.json')
-  writeFileSync(grenzPfad, text({ rot: { 'c-rot.json': 2, 'a-gruen.json': 1 }, zeit: { 'd-haengt.json': 2 } }))
-  const mitBasis = await still(() => main(['--frist', '1', '--pruefen', '--basis', 'HEAD', '--liste', 'a-gruen.json'], wurzel))
-  const ohneBasis = await still(() => main(['--frist', '1', '--pruefen', '--liste', 'a-gruen.json'], wurzel))
-  pruefe('Basisvergleich: neuer Grenzeintrag gegenüber der Basis ist Exit 1, ohne --basis Exit 0 (zwei Fälle)', mitBasis === 1 && ohneBasis === 0)
+  // Aufruffehler: Exit 2 (unbekannter Schalter, entfernter Schalter, fehlender Listenordner).
+  pruefe('Aufruffehler: unbekannter und entfernter Schalter geben Exit 2 (zwei Fälle)', (await still(() => main(['--quatsch'], wurzel))) === 2 && (await still(() => main(['--pruefen'], wurzel))) === 2)
+  pruefe('Aufruffehler: Wurzel ohne Listenordner gibt Exit 2', (await still(() => main(['--frist', '1'], join(wurzel, 'nirgends')))) === 2)
+  pruefe('Es wird keine Grenzdatei geschrieben', !existsSync(join(wurzel, 'tools', 'mutationen-grundlauf-grenze.json')))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

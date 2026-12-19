@@ -4,23 +4,21 @@
  * Anlass: sechs Listen der Erweiterung hatten einen roten Grundlauf (der Test war schon ohne Mutation rot) und prüften damit nichts;
  * tools/mutationsprobe-pr.mjs fährt nur Listen, die ein PR ändert, und mutationsanker-alle prüft nur Anker.
  *
- * Aufruf: node tools/mutationen-grundlauf.mjs [--pruefen] [--schreiben] [--basis <ref>] [--frist <sek>] [--parallel <n>] [--liste <datei>]… [--json <datei>]
- *   ohne Schalter   fährt alle Listen, druckt je rote Liste eine Zeile und die Summe; Exit 1 bei einer roten Liste oder Zeitüberschreitung.
- *   --pruefen       Ratsche: Exit 1 nur, wenn eine Liste MEHR rote Befehle (oder Zeitüberschreitungen) hat als tools/mutationen-grundlauf-grenze.json
- *                   erlaubt. Eine Grenze ohne Befund (grün gewordene Liste) wird nur als Hinweis „STREICHEN“ gemeldet, kein Fehler. Die Grenze darf nur sinken.
- *   --schreiben     schreibt die Grenzdatei aus dem Ist-Stand, verweigert aber jeden Eintrag, der gegenüber der bisherigen Grenze steigt.
- *   --basis <ref>   (mit --pruefen) vergleicht die Grenzdatei mit der auf <ref>; jeder höhere oder neue Eintrag ist ein Fehler.
+ * Handwerkzeug ohne Wächterwirkung; eine Ratsche kommt erst mit einem Aufrufer (Nachtlauf, Workflow-Änderung beim Dirigenten).
+ * Das Werkzeug berichtet nur: Es endet mit Exit 0, auch bei roten Listen oder Zeitüberschreitungen; Exit 2 nur bei Aufruf- oder Lesefehlern.
+ *
+ * Aufruf: node tools/mutationen-grundlauf.mjs [--frist <sek>] [--parallel <n>] [--liste <datei>]… [--json <datei>]
+ *   fährt alle Listen, druckt je rote Liste eine Zeile und die Summe (grün, rot, Zeitüberschreitung, ohne tests).
  *   --liste <datei> nur diese Liste(n) (Pfad oder Dateiname); sonst alle.
+ *   --json <datei>  schreibt das Urteil je Liste als JSON.
  * Ein Befehl, der in mehreren Listen steht, läuft nur einmal. Befehle mit `claude` werden wie im Läufer ausgelassen, wenn `claude` im PATH fehlt.
- * Eine Zeitüberschreitung wird einmal allein (ohne Parallellast) wiederholt, bevor sie zählt. Exit 2: Aufruf- oder Lesefehler.
+ * Eine Zeitüberschreitung wird einmal allein (ohne Parallellast) wiederholt, bevor sie zählt.
  */
-import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { ausfuehrbareTests, brauchtClaude, claudeImPfad, laufTest } from './mutationslaeufer.mjs'
 
-export const GRENZE_PFAD = 'tools/mutationen-grundlauf-grenze.json'
 export const LISTEN_ORDNER = 'tools/mutationen'
 export const FRIST_SEK = 60
 export const PARALLEL = 4
@@ -70,71 +68,18 @@ export function urteilJeListe(listen, ergebnis) {
   return aus
 }
 
-/** Grenze aus dem Urteil: je Klasse nur Listen mit Befund, Wert = Zahl der Befehle. */
-export function grenzeAusUrteil(urteil) {
-  const klasse = (feld) => Object.fromEntries(Object.entries(urteil).filter(([, u]) => u[feld] > 0).sort(([a], [b]) => (a < b ? -1 : 1)).map(([n, u]) => [n, u[feld]]))
-  return { rot: klasse('rot'), zeit: klasse('zeit') }
-}
-
-/** Ratsche: { zuviel: Listen über ihrer Grenze (oder neu), streichen: Grenzen ohne Befund oder über dem Ist }. */
-export function vergleicheMitGrenze(urteil, grenze) {
-  const zuviel = []
-  const streichen = []
-  for (const feld of ['rot', 'zeit']) {
-    const erlaubt = grenze[feld] ?? {}
-    for (const [name, u] of Object.entries(urteil)) {
-      if (u[feld] > (erlaubt[name] ?? 0)) zuviel.push({ liste: name, klasse: feld, ist: u[feld], erlaubt: erlaubt[name] ?? 0 })
-    }
-    for (const [name, n] of Object.entries(erlaubt)) {
-      const ist = urteil[name]?.[feld]
-      if (ist === undefined) streichen.push({ liste: name, klasse: feld, ist: 0, erlaubt: n, grund: 'Liste fehlt' })
-      else if (ist < n) streichen.push({ liste: name, klasse: feld, ist, erlaubt: n, grund: ist === 0 ? 'Befund weg' : 'Befund kleiner' })
-    }
-  }
-  return { zuviel, streichen }
-}
-
-/** Steigt ein Eintrag der neuen Grenze gegenüber der alten (oder ist neu)? Liefert die Verstöße als Zeilen. */
-export function steigendeEintraege(neu, alt, felder = ['rot', 'zeit']) {
-  const aus = []
-  for (const feld of felder) {
-    for (const [name, n] of Object.entries(neu[feld] ?? {})) {
-      const vorher = (alt?.[feld] ?? {})[name]
-      if (vorher === undefined || n > vorher) aus.push(`${feld} ${name}: ${vorher ?? 'neu'} -> ${n}`)
-    }
-  }
-  return aus
-}
-
-const alsGrenze = (text) => {
-  const g = JSON.parse(text)
-  return { rot: g.rot ?? {}, zeit: g.zeit ?? {} }
-}
-
-// Fehlende Datei = leere Grenze; kaputtes JSON wirft (kein stilles Leer).
-const leseGrenze = (pfad) => (existsSync(pfad) ? alsGrenze(readFileSync(pfad, 'utf8')) : { rot: {}, zeit: {} })
-
-const basisGrenze = (ref, wurzel) => {
-  const r = spawnSync('git', ['show', `${ref}:${GRENZE_PFAD}`], { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true })
-  return r.status === 0 ? alsGrenze(r.stdout) : null
-}
-
 export function parseArgs(argv) {
-  const opt = { pruefen: false, schreiben: false, basis: null, frist: FRIST_SEK, parallel: PARALLEL, listen: [], json: null, fehler: null }
+  const opt = { frist: FRIST_SEK, parallel: PARALLEL, listen: [], json: null, fehler: null }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     const wert = () => argv[++i]
-    if (a === '--pruefen') opt.pruefen = true
-    else if (a === '--schreiben') opt.schreiben = true
-    else if (a === '--basis') opt.basis = wert()
-    else if (a === '--frist') opt.frist = Number(wert())
+    if (a === '--frist') opt.frist = Number(wert())
     else if (a === '--parallel') opt.parallel = Number(wert())
     else if (a === '--liste') opt.listen.push(wert())
     else if (a === '--json') opt.json = wert()
     else opt.fehler = `unbekanntes Argument: ${a}`
   }
   if (!(opt.frist > 0) || !(opt.parallel >= 1)) opt.fehler = 'frist und parallel müssen positive Zahlen sein'
-  if (opt.basis && !opt.pruefen) opt.fehler = '--basis gilt nur mit --pruefen'
   return opt
 }
 
@@ -164,40 +109,11 @@ function summe(urteil, befehle, dauerSek) {
   return `${w.length} Listen, ${befehle} verschiedene Befehle in ${dauerSek} s: ${zahl((u) => u.rot + u.zeit === 0 && !u.ohneTests)} grün, ${zahl((u) => u.rot > 0)} rot, ${zahl((u) => u.zeit > 0)} mit Zeitüberschreitung, ${zahl((u) => u.ohneTests)} ohne tests (nicht gefahren)`
 }
 
-/** Ratsche und Schreiben nach dem Lauf; Exit-Code. */
-export function bewerte(urteil, opt, wurzel, ausgabe = console.log) {
-  const pfad = join(wurzel, GRENZE_PFAD)
-  const alt = leseGrenze(pfad)
-  if (opt.schreiben) {
-    const neu = grenzeAusUrteil(urteil)
-    const steigt = steigendeEintraege(neu, alt, ['rot'])
-    if (steigt.length > 0 && Object.keys(alt.rot).length + Object.keys(alt.zeit).length > 0) {
-      ausgabe(`Grenze steigt, nicht geschrieben (nur sinkend erlaubt):\n${steigt.map((s) => `  ${s}`).join('\n')}`)
-      return 1
-    }
-    writeFileSync(pfad, `${JSON.stringify(neu, null, 2)}\n`)
-    ausgabe(`Grenze geschrieben: ${Object.keys(neu.rot).length} rote Listen, ${Object.keys(neu.zeit).length} mit Zeitüberschreitung`)
-    return 0
-  }
-  if (!opt.pruefen) return Object.values(urteil).some((u) => u.rot + u.zeit > 0) ? 1 : 0
-  const { zuviel, streichen } = vergleicheMitGrenze(urteil, alt)
-  const teilLauf = opt.listen.length > 0
-  const offen = teilLauf ? streichen.filter((s) => s.grund !== 'Liste fehlt') : streichen
-  for (const z of zuviel) ausgabe(`${z.klasse === 'rot' ? 'ZUVIEL' : 'Hinweis ZEIT (kein Fehler, Last kann schuld sein)'} ${z.liste}: ${z.ist} ${z.klasse === 'rot' ? 'rote Befehle' : 'Zeitüberschreitungen'}, erlaubt ${z.erlaubt} (Grundlauf rot: die Liste prüft nichts)`)
-  for (const s of offen) ausgabe(`Hinweis STREICHEN ${s.liste}: ${s.klasse} ${s.erlaubt} -> ${s.ist} (${s.grund}); Grenze bei nächster Gelegenheit mit --schreiben senken (kein Fehler: die Umgebung kann abweichen, z. B. ohne Chromium)`)
-  let basisFehler = 0
-  if (opt.basis) {
-    const basis = basisGrenze(opt.basis, wurzel)
-    if (basis) for (const s of steigendeEintraege(alt, basis, ['rot'])) (basisFehler++, ausgabe(`GRENZE GEWACHSEN gegenüber ${opt.basis}: ${s}`))
-    else ausgabe(`Hinweis: keine Grenzdatei auf ${opt.basis}, kein Basisvergleich`)
-  }
-  return zuviel.filter((z) => z.klasse === 'rot').length + basisFehler > 0 ? 1 : 0
-}
-
+/** Exit 0 nach dem Bericht (auch bei roten Listen); Exit 2 nur bei Aufruf- oder Lesefehlern. */
 export async function main(argv, wurzel = fileURLToPath(new URL('../', import.meta.url)), lauf = (b, frist) => laufTest(b, wurzel, frist)) {
   const opt = parseArgs(argv)
   if (opt.fehler) {
-    console.error(`${opt.fehler}\nAufruf: mutationen-grundlauf.mjs [--pruefen] [--schreiben] [--basis <ref>] [--frist <sek>] [--parallel <n>] [--liste <datei>]… [--json <datei>]`)
+    console.error(`${opt.fehler}\nAufruf: mutationen-grundlauf.mjs [--frist <sek>] [--parallel <n>] [--liste <datei>]… [--json <datei>]`)
     return 2
   }
   let listen
@@ -214,7 +130,7 @@ export async function main(argv, wurzel = fileURLToPath(new URL('../', import.me
   druckeBefunde(urteil, ergebnis)
   console.log(summe(urteil, befehle.length, Math.round((Date.now() - beginn) / 1000)))
   if (opt.json) writeFileSync(opt.json, `${JSON.stringify(urteil, null, 2)}\n`)
-  return bewerte(urteil, opt, wurzel)
+  return 0
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(await main(process.argv.slice(2)))

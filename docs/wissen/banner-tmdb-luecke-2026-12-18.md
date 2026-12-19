@@ -4,7 +4,7 @@ Anlass: Nacht-Orchester, Mängelart `banner` (Weg `auto:tmdb-banner`). Kein Code
 
 ## Befund (`node tools/maengel.mjs`, Stand 18.12.2026)
 
-Vorher: 5 offen, 43 Ausnahmen (Regel `keinBannerBekannt`, `pipeline/lib/maengel-regeln.ts:191`: TMDB führt `null`, kein Teil der Reihe hat ein Bild). In `data/tmdb-banner.json` stehen 85 von 2.422 Einträgen auf `null`.
+Vorher: 5 offen, 43 Ausnahmen (Regel `keinBannerBekannt`, `pipeline/lib/maengel-regeln.ts:205`: TMDB führt `null`, kein Teil der Reihe hat ein Bild). In `data/tmdb-banner.json` stehen 85 von 2.422 Einträgen auf `null`.
 
 | Gruppe der 5 offenen | Titel | Ursache |
 |---|---|---|

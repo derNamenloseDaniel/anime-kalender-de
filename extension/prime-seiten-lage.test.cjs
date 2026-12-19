@@ -7,6 +7,7 @@
  */
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -44,7 +45,7 @@ pruefe('regionFolgen und folgenLautSeite werden durchgereicht', l.regionFolgen =
 pruefe('Schlüsselreihenfolge unverändert', Object.keys(l).join(',') === 'keineErgebnisse,fehlerseite,regionWeg,nichtAbrufbar,stoerung,hatFolgenReiter,staffelZahl,regionFolgen,folgenLautSeite,hatLaufzeit', Object.keys(l))
 
 /* Naht: seitenLage() aus amazon.js */
-const q = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+const q = amazonQuelltext()
 const von = q.indexOf('  let lage = null')
 const bis = q.indexOf('\n  }\n', q.indexOf('function seitenLage()')) + 5
 pruefe('seitenLage() ist im Quelltext auffindbar', von > 0 && bis > von)

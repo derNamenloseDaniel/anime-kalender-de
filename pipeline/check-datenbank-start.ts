@@ -137,23 +137,31 @@ console.log('\nAblauf: erst die Kacheln, dann die vollen Titel')
   pruefe('ohne Kachel-Datei: sofort die volle Datei, ohne Plan und ohne Kacheln', ereignis.join() === 'frei,voll,zeigeVoll 48', ereignis)
 }
 {
-  /* Offenes Panel: kein Kachel-Start, die volle Datei wartet selbst auf das Kopfbild (check-kopf-bild-lcp.ts). */
+  /* Offenes Panel: kein Kachel-Start; die volle Datei wartet (nach dem Kopfbild, check-kopf-bild-lcp.ts) auf den Plan, also auf die Bilder der Liste (N-640). */
   const ereignis: string[] = []
-  starteDatenbankLaden({
+  let plan: (() => void) | undefined
+  let abgebaut = 0
+  const abbau = starteDatenbankLaden({
     voll: async () => {
       ereignis.push('voll')
       return TITEL
     },
-    planen: () => {
+    planen: (los) => {
       ereignis.push('geplant')
-      return () => {}
+      plan = los
+      return () => void abgebaut++
     },
     zeigeStart: () => void ereignis.push('start'),
     zeigeVoll: (t) => void ereignis.push(`zeigeVoll ${t.length}`),
     nachladenFrei: () => void ereignis.push('frei'),
   })
   await new Promise((f) => setTimeout(f, 5))
-  pruefe('ohne `start` (Panel offen): sofort die volle Datei, ohne Plan und ohne Kacheln', ereignis.join() === 'frei,voll,zeigeVoll 48', ereignis)
+  pruefe('ohne `start` (Panel offen): nur geplant, die volle Datei wartet auf die Bilder', ereignis.join() === 'geplant', ereignis)
+  plan!()
+  await new Promise((f) => setTimeout(f, 5))
+  pruefe('ohne `start`: nach dem Plan Nachlader frei, volle Titel geladen und gezeigt, ohne Kacheln', ereignis.join() === 'geplant,frei,voll,zeigeVoll 48', ereignis)
+  abbau()
+  pruefe('ohne `start`: der Abbruch baut den Plan ab', abgebaut === 1, abgebaut)
 }
 {
   const ereignis: string[] = []

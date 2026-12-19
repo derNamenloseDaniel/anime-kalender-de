@@ -330,6 +330,49 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
   }
 }
 
+// Titel einzeilig und höchstens 120 Zeichen (N-667, PR 7390: der ganze PR-Text ging als Titel durch): sonst gilt der Rückfall (erste Textzeile, Commit-Betreff, Abbruch)
+{
+  const titelAn = (s) => anlegen(s.aufrufe)[0]?.find((x) => x.startsWith('title='))
+  const lang = (n) => 'a'.repeat(n)
+  for (const titel of ['Zeile eins\nZeile zwei', 'Kopf des Textes\n\nAbsatz', 'Titel mit Ende\n']) {
+    const m = szenario({ titel, text: 'Gute Textzeile\nRest' })
+    assert.equal(m.exit, 0, m.aus)
+    assert.equal(titelAn(m), 'title=Gute Textzeile', `mehrzeiliger Titel (${JSON.stringify(titel)}): erste Textzeile gilt`)
+    assert.match(m.aus, /Titel „.*“ ist der Zweigname; übernommen aus der ersten Zeile des PR-Texts: Gute Textzeile/s, 'Ersetzung wird gesagt')
+  }
+  for (const n of [121, 300]) {
+    const z = szenario({ titel: lang(n), text: 'Kurzer Text' })
+    assert.equal(z.exit, 0, z.aus)
+    assert.equal(titelAn(z), 'title=Kurzer Text', `Titel mit ${n} Zeichen: erste Textzeile gilt`)
+  }
+  for (const n of [1, 119, 120]) {
+    const g = szenario({ titel: lang(n), text: 'Anderer Text' })
+    assert.equal(g.exit, 0, g.aus)
+    assert.equal(titelAn(g), `title=${lang(n)}`, `Titel mit ${n} Zeichen bleibt`)
+    assert.doesNotMatch(g.aus, /ist der Zweigname/, 'gültiger Titel: keine Ersetzung')
+  }
+  // vertauscht: der PR-Text steht als Titel, der Titel als Text
+  const vollerText = 'Ergebnis in einer Zeile\n\n- Datei a.txt geändert\n- Test ergänzt'
+  const v = szenario({ titel: vollerText, text: 'fix: Titel einzeilig' })
+  assert.equal(v.exit, 0, v.aus)
+  assert.equal(titelAn(v), 'title=fix: Titel einzeilig', 'vertauscht (Text als Titel): erste Textzeile gilt')
+  assert.equal(v.prText, 'fix: Titel einzeilig', 'Vorprüfung bekommt den Text unverändert')
+  const v2 = szenario({ titel: lang(150) + '\n' + lang(30), text: 'fix: anderer Titel' })
+  assert.equal(titelAn(v2), 'title=fix: anderer Titel', 'vertauscht, zweites Glied')
+  // erste Textzeile selbst zu lang oder Text leer: Commit-Betreff, sonst Abbruch
+  const b = szenario({ titel: 'Zeile eins\nZeile zwei', text: lang(121) + '\nRest', betreff: ['Erster Betreff des Zweigs'], zug: 'an' })
+  assert.equal(b.exit, 0, b.aus)
+  assert.equal(titelAn(b), 'title=Erster Betreff des Zweigs', 'erste Textzeile über 120 Zeichen: Commit-Betreff gilt')
+  const b2 = szenario({ titel: lang(125), text: '', betreff: ['Betreff bei leerem Text'], zug: 'an' })
+  assert.equal(titelAn(b2), 'title=Betreff bei leerem Text', 'Titel zu lang, Text leer: Commit-Betreff gilt')
+  for (const [titel, text] of [['Zeile eins\nZeile zwei', lang(121)], [lang(121), '']]) {
+    const a = szenario({ titel, text })
+    assert.equal(a.exit, 1, a.aus)
+    assert.equal(a.zweige, '', 'nichts gepusht')
+    assert.equal(anlegen(a.aufrufe).length, 0, 'nichts angelegt')
+  }
+}
+
 // --- Ziel-Tag (Daniel, 13.12.2026): Label ziel-<name> aus der Kategorie, PR_ZIEL überschreibt, unbekanntes PR_ZIEL bricht vor dem Push ab ---
 {
   assert.equal(szenario({ zweig: 'fix/test' }).ziel, 'ziel-fehlerfrei', 'fix → fehlerfrei')

@@ -21,11 +21,21 @@ export function ladeBekannt(pfad = BEKANNT_PFAD): Bekannt {
   return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as Bekannt) : {}
 }
 
-/** Treffer der weichen Regeln, deren Schlüssel nicht bekannt ist. */
-export function neueFunde(regeln: Regel[], bekannt: Bekannt): { id: string; schluessel: string; text: string }[] {
+/** Schlüssel, die eine andere Ratsche als offen führt (Regel → Schlüssel); `--wache` meldet sie nicht als neu. */
+export type Offen = Record<string, ReadonlySet<string>>
+
+export const OFFEN_DISC_PFAD = resolve(WURZEL, 'tools/disc-ohne-produktseite-offen.json')
+
+/** DD-16: die offene Liste der Bestandsprüfung `pipeline/check-disc-ohne-produktseite-bestand.ts` (Slug → Grund); fehlt die Datei, ist nichts offen. */
+export function ladeOffen(pfad = OFFEN_DISC_PFAD): Offen {
+  return existsSync(pfad) ? { 'DD-16': new Set(Object.keys(JSON.parse(readFileSync(pfad, 'utf8')) as Record<string, string>)) } : {}
+}
+
+/** Treffer der weichen Regeln, deren Schlüssel weder bekannt noch in `offen` geführt ist. */
+export function neueFunde(regeln: Regel[], bekannt: Bekannt, offen: Offen = {}): { id: string; schluessel: string; text: string }[] {
   return regeln
     .filter((r) => WEICHE_REGELN.includes(r.id))
-    .flatMap((r) => r.treffer.filter((t) => !(t.schluessel in (bekannt[r.id] ?? {}))).map((t) => ({ id: r.id, schluessel: t.schluessel, text: t.text })))
+    .flatMap((r) => r.treffer.filter((t) => !(t.schluessel in (bekannt[r.id] ?? {})) && !offen[r.id]?.has(t.schluessel)).map((t) => ({ id: r.id, schluessel: t.schluessel, text: t.text })))
 }
 
 export type BekanntBefund = { art: 'tot' | 'abgelaufen' | 'unvollstaendig'; id: string; schluessel: string }
@@ -53,8 +63,8 @@ export function bekanntBefunde(regeln: Regel[], bekannt: Bekannt, heute: string)
 }
 
 /** Die JSON-Zeile von `--wache`, die `tools/wache-woechentlich.mjs` liest: `neu` (neue Schlüssel) und `liste` (Mängel der Bekannt-Liste). */
-export function wacheAusgabe(regeln: Regel[], bekannt: Bekannt, heute: string): { neu: ReturnType<typeof neueFunde>; liste: BekanntBefund[] } {
-  return { neu: neueFunde(regeln, bekannt), liste: bekanntBefunde(regeln, bekannt, heute) }
+export function wacheAusgabe(regeln: Regel[], bekannt: Bekannt, heute: string, offen: Offen = {}): { neu: ReturnType<typeof neueFunde>; liste: BekanntBefund[] } {
+  return { neu: neueFunde(regeln, bekannt, offen), liste: bekanntBefunde(regeln, bekannt, heute) }
 }
 
 /**

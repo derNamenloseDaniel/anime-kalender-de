@@ -3722,6 +3722,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1085558": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "Marktanalyse zu Japan-Kinokassen, kein Deutschlandbezug"
+    },
     "1085573": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -3904,6 +3909,10 @@
       "am": "2026-12-18",
       "vorschlaege": 6
     },
+    "1087061": {
+      "am": "2026-12-19",
+      "vorschlaege": 2
+    },
     "1087062": {
       "am": "2026-12-18",
       "vorschlaege": 0,
@@ -3917,6 +3926,10 @@
     "1087072": {
       "am": "2026-12-18",
       "vorschlaege": 5
+    },
+    "1087082": {
+      "am": "2026-12-19",
+      "vorschlaege": 15
     },
     "1087105": {
       "am": "2026-12-19",
@@ -3959,9 +3972,50 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin, kein Deutschlandbezug"
     },
+    "1087356": {
+      "am": "2026-12-19",
+      "vorschlaege": 1
+    },
     "1087365": {
       "am": "2026-12-19",
       "vorschlaege": 1
+    },
+    "1087418": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin, keine deutsche Fassung"
+    },
+    "1087423": {
+      "am": "2026-12-19",
+      "vorschlaege": 1
+    },
+    "1087429": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1087435": {
+      "am": "2026-12-19",
+      "vorschlaege": 1
+    },
+    "1087456": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Kinostart, kein Deutschlandtermin"
+    },
+    "1087475": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanische Anime-/Manga-Ankündigungen ohne Deutschlandbezug"
+    },
+    "1087521": {
+      "am": "2026-12-19",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung 2027, kein Deutschlandbezug"
+    },
+    "1087682": {
+      "am": "2026-12-19",
+      "vorschlaege": 3
     }
   },
   "vorschlaege": [
@@ -29217,6 +29271,201 @@
       "artikelId": "1087365",
       "artikel": "Simulcast-Termin von »Kagurabachi« auf Crunchyroll steht fest + Trailer",
       "quelle": "https://www.anime2you.de/news/1087365/kagurabachi-simulcast-termin/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Akari The Final Boss Girl",
+      "zitat": "Die Serie startet zu einem noch nicht gennanten Zeitpunkt bei Crunchyroll im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087356",
+      "artikel": "Isekai-Manga »Akari The Final Boss Girl« erhält Anime + Simulcast",
+      "quelle": "https://www.anime2you.de/news/1087356/akari-the-final-boss-girl-erhaelt-anime/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Jujutsu Kaisen: Der versteckte Schatz / Der verdorbene Schatz",
+      "zitat": "Der Film »Jujutsu Kaisen: Der versteckte Schatz / Der verdorbene Schatz« zur zweiten Staffel kommt am 15. Januar 2027 auf Blu-ray in den Handel.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-15",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1087435",
+      "artikel": "Start der vierten »Jujutsu Kaisen«-Staffel steht fest + Trailer",
+      "quelle": "https://www.anime2you.de/news/1087435/jujutsu-kaisen-staffel-4-start/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Sakamoto Days – Vol. 1 (Limited Edition mit Sammelschuber)",
+      "zitat": "Sakamoto Days – Vol. 1 (Limited Edition mit Sammelschuber) 11.12. 18.12.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "AniMoon Publishing",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „AniMoon Publishing“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087082",
+      "artikel": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
+      "quelle": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "A New Dawn",
+      "zitat": "A New Dawn 11.12. 18.12.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-12-18",
+      "uhrzeit": null,
+      "anbieter": "polyband anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „polyband anime“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087082",
+      "artikel": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
+      "quelle": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Call of the Night",
+      "zitat": "Die zweite Staffel von »Call of the Night« läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr mit jeweils drei Episoden am Stück auf Deutsch.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2027-01-15",
+      "uhrzeit": "22:15",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "jeden Freitag",
+      "folgen": null,
+      "unsicher": "Uhrzeit laut Artikel nur „circa 22:15 Uhr“, nicht exakt angegeben.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087061",
+      "artikel": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Call of the Night",
+      "zitat": "Die zweite Staffel von »Call of the Night« läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr mit jeweils drei Episoden am Stück auf Deutsch. Im Anschluss können die Folgen wie gewohnt kostenlos in der Joyn-Mediathek gestreamt werden.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087061",
+      "artikel": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",
+      "quelle": "https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Sakamoto Days",
+      "zitat": "Die Fortsetzung startet am 18. Januar 2027 bei Netflix im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": "2027-01-18",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1087423",
+      "artikel": "Neuer Trailer zur zweiten Staffel von »Sakamoto Days« + Ending",
+      "quelle": "https://www.anime2you.de/news/1087423/sakamoto-days-staffel-2-neuer-trailer/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Chainsaw Man",
+      "zitat": "»Chainsaw Man« Episoden: 1 von 12 Sprache: Deutsch Hinweis: Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (freitags um 23:50 Uhr)",
+      "art": "folgen",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "23:50",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": "freitags",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087682",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort kostenlos bei Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
+      "veroeffentlicht": "2026-12-19",
+      "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "My Hero Academia: Heroes Rising",
+      "zitat": "»My Hero Academia: Heroes Rising« Laufzeit: 100 Minuten Sprache: Deutsch Stream: Joyn (kostenlos)",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087682",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort kostenlos bei Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
       "veroeffentlicht": "2026-12-19",
       "gelesenAm": "2026-12-19"
     }

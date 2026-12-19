@@ -1,0 +1,25 @@
+# News: jede Meldung ist eine Aussage zu ihrem Tag, mit eigenem Beleg (Plan vom 02.10.2026) — Verzeichnis 1 von 1
+
+Teile von `docs/wissen/news-plan.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [news-plan.md](../news-plan.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Grundsätze](grundsaetze.md)
+- [Ursachen und Schritte](ursachen-und-schritte.md)
+- [Stand (02.10.2026)](stand-02-10-2026.md)
+- [Fälle, die das abdecken muss](faelle-die-das-abdecken-muss.md)
+- [Entscheidungen vom 03.10.2026 (Daniel)](entscheidungen-vom-03-10-2026-daniel.md)
+- [Rückwirkend eingetragen (Daniel, 04.10.2026, Tokyo Revengers Staffel 3)](rueckwirkend-eingetragen-daniel-04-10-2026-tokyo-revengers.md)
+- [Angekündigte Simulcasts ohne Starttag (Daniel, 10.10.2026, PSYREN)](angekuendigte-simulcasts-ohne-starttag-daniel-10-10-2026.md)
+- [Folgenrhythmus als eigene Meldung (Daniel, 12.10.2026, Avatar: Die sieben Häfen)](folgenrhythmus-als-eigene-meldung-daniel-12-10-2026-avatar.md)
+- [Meldungen offizieller Websites: Art `offiziell` (Daniel, 12.10.2026; gebaut 13.10.2026)](meldungen-offizieller-websites-art-offiziell-daniel-12-10.md)
+- [Falsche „Neu“-Meldungen: Weg und Altfälle (13.10.2026)](falsche-neu-meldungen-weg-und-altfaelle-13-10-2026.md) (weiter: [2](falsche-neu-meldungen-weg-und-altfaelle-13-10-2026-teil-2.md))
+- [Beleg „angekündigt“ bei „nicht erschienen“ (Daniel, 15.10.2026, Tomb Raider King F12)](beleg-angekuendigt-bei-nicht-erschienen-daniel-15-10-2026.md)
+- [Re:ZERO Staffel 4: drei Lücken in den Meldungen (16.10.2026)](re-zero-staffel-4-drei-luecken-in-den-meldungen-16-10-2026.md)
+- [Takt: Meldung und „Takt unklar“ (Phase 2 zu Re:ZERO, 16.10.2026)](takt-meldung-und-takt-unklar-phase-2-zu-re-zero-16-10-2026.md)
+- [Der Satz einer bestehenden Meldung kippt nicht (20.10.2026)](der-satz-einer-bestehenden-meldung-kippt-nicht-20-10-2026.md)
+- [Felder einer Meldung: Aussage oder Darstellung (20.10.2026)](felder-einer-meldung-aussage-oder-darstellung-20-10-2026.md)
+- [Start im Prime-Kanal bei schon kaufbarem Titel (Daniel, 03.11.2026, Angel's Egg)](start-im-prime-kanal-bei-schon-kaufbarem-titel-daniel-03-11.md)
+- [Staffelzählung über die Franchise nur bei einzelnen Staffeln (16.11.2026)](staffelzaehlung-ueber-die-franchise-nur-bei-einzelnen.md)
+- [Synchro angekündigt ohne Tag (Daniel, 02.12.2026, Petals of Reincarnation)](synchro-angekuendigt-ohne-tag-daniel-02-12-2026-petals-of.md)
+- [Netflix-Start ohne belegte Synchro, Titel nur im Katalog (Daniel, 06.12.2026, JoJo Steel Ball Run…](netflix-start-ohne-belegte-synchro-titel-nur-im-katalog.md)
+- [Ausnahme zur Regel „offen gibt keine Meldung“, Panel-Zeile für Katalogtitel (Daniel, 06.12.2026,…](ausnahme-zur-regel-offen-gibt-keine-meldung-panel-zeile.md)
+- [Synchro erwartet: Fortschreibung beim selben Anbieter (Daniel, 06.12.2026 17:34, JoJo Steel Ball…](synchro-erwartet-fortschreibung-beim-selben-anbieter-daniel.md)

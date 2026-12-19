@@ -328,7 +328,7 @@ export function schreibeOhneSynchro(
      * Folge: Ohne Katalog ist `ohne-synchro.json` für `anisearch-kennung.ts`,
      * `pruefliste-bereinigen.ts` und `luecken-titel.ts` der Vorstand (Stand des
      * Vorlaufs), sonst der Nachstand. Der Fall ist möglich (der `bau-vergleich`
-     * baut so); `datensatz.md`, „Ohne Katalog ist ohne-synchro.json der Vorstand“.
+     * baut so); `datensatz/ohne-katalog-ist-ohne-synchro-json-der-vorstand-29-11-2026.md`, „Ohne Katalog ist ohne-synchro.json der Vorstand“.
      */
     warn(
       'Kein AniList-Katalog im Cache — ohne-synchro.json bleibt auf dem letzten Stand. ' +

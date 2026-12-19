@@ -8,6 +8,7 @@
  */
 const { lies, knopfNeu, handlerKompilieren, stummNeu, klickHandlerText } = require('./melde-geruest.cjs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 /** Die echte Widerspruchsregel; der Rest von `globalThis` bleibt hier stumm wie bisher. */
 const regeln = { globalThis: null }
@@ -22,7 +23,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 const handler = klickHandlerText(quelle)
 pruefe('Handler im Quelltext gefunden', handler.includes('return async (befundBeimKlick) => {') && handler.length > 1000, handler.length)
 

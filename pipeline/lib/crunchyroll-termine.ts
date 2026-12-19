@@ -319,7 +319,7 @@ function zahlOffenUndLaufend(folgen: Datierte, titel: Title, block: CrStaffel, e
 }
 
 /** Nur die datierten Folgen eines Blocks als Termin; die Länge einer laufenden Staffel ohne Zahl setzt der Bau (`zahlOffen`). */
-function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel): CrTermin | null {
+function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel, offenErlaubt = true): CrTermin | null {
   const folgen = datierte(block)
   const punkte = folgen
     .map((f) => nachBerlin(f.verfuegbarAb!))
@@ -334,7 +334,7 @@ function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel): CrT
   const ab = lueckenlosAb(folgen)
   const laufend = zahlOffenUndLaufend(folgen, titel, block, daten[0]!)
   const rhythmus = messeRhythmus(daten, laufend)
-  const offen = laufend && rhythmus === 'weekly'
+  const offen = offenErlaubt && laufend && rhythmus === 'weekly'
   return {
     titleId: titel.id,
     firstEpisodeDate: daten[0]!,
@@ -347,6 +347,20 @@ function terminAusDatierten(serie: CrSerie, titel: Title, block: CrStaffel): CrT
     blockName: block.name,
     datiert: folgen.length,
   }
+}
+
+/**
+ * Läuft der Block gerade, auch wenn seine erste Folge älter als 21 Tage ist? Nicht vollständig deutsch (`deutsch < folgen`), lückenlos
+ * nummeriert, mindestens zwei Folgen, jede Lücke zwischen zwei Folgentagen fünf bis zehn Tage (Wochentakt wie `messeRhythmus`), und die
+ * jüngste Folge höchstens 21 Tage her (sonst abgesetzt oder Katalog-Altbestand). Aoashi Staffel 2, 19.12.2026.
+ */
+function laeuftWoechentlich(block: CrStaffel, jetzt: number): boolean {
+  const folgen = datierte(block)
+  const tage = [...new Set(folgen.map((f) => nachBerlin(f.verfuegbarAb!)?.datum ?? ''))].sort()
+  if (tage.length < 2 || tage.length !== folgen.length || tage.includes('')) return false
+  const wochentakt = tage.slice(1).every((tag, i) => tageDazwischen(tage[i]!, tag) >= 5 && tageDazwischen(tage[i]!, tag) <= 10)
+  const juengste = folgen.map((f) => String(f.verfuegbarAb).slice(0, 10)).sort().pop()!
+  return wochentakt && lueckenlosAb(folgen) !== null && block.deutsch < block.folgen && jetzt - Date.parse(juengste + 'T00:00:00Z') < 21 * TAG_MS
 }
 
 /**
@@ -364,14 +378,16 @@ function termineAusJuengstem(serie: CrSerie, unsere: Title[], bloecke: CrStaffel
     .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || a.id - b.id)
   const block = [...bloecke].sort((a, b) => (erstesDatum(a) < erstesDatum(b) ? -1 : 1)).pop()
   if (!titel.length || !block) return null
-  if (jetzt - Date.parse(erstesDatum(block).slice(0, 10) + 'T00:00:00Z') > 21 * TAG_MS) return null
+  /* Älter als 21 Tage nur, wenn der Block erkennbar noch läuft (Wochentakt, nicht vollständig): dann bis zur letzten belegten Folge, ohne geratene Länge. */
+  const altLaufend = jetzt - Date.parse(erstesDatum(block).slice(0, 10) + 'T00:00:00Z') > 21 * TAG_MS
+  if (altLaufend && !laeuftWoechentlich(block, jetzt)) return null
   const blockNr = zerlege(block.name).nr
   const nummern = titel.map((t, i) => titelStaffelNr(t) ?? i + 1)
   if (blockNr === null || nummern[nummern.length - 1] !== blockNr || nummern.filter((n) => n === blockNr).length !== 1) return null
   const juengster = titel[titel.length - 1]!
   const termin = juengster.episodes && istLaufend(datierte(block), juengster, jetzt)
     ? terminAusPaar(serie, juengster, block, jetzt)
-    : terminAusDatierten(serie, juengster, block)
+    : terminAusDatierten(serie, juengster, block, !altLaufend)
   return termin ? [termin] : []
 }
 
@@ -456,9 +472,39 @@ export function alleTermine(serien: CrSerie[], nachUrl: Map<string, Title[]>, je
     const gemeinsam = titelAllerAdressen(serie, serien, nachUrl)
     if (gemeinsam && vereinigt.has(serie.seriesId!)) continue
     if (gemeinsam) vereinigt.add(serie.seriesId!)
-    for (const t of termineAusSerie(serie, gemeinsam ?? nachUrl.get(serie.url) ?? [], jetzt)) raus.push(zeitAusBeleg(t, serie.seriesId, belege))
+    const unsere = gemeinsam ?? nachUrl.get(serie.url) ?? []
+    for (const t of termineAusSerie(serie, unsere, jetzt)) {
+      const titel = unsere.find((x) => x.id === t.titleId)
+      if (titel && istJapanischesSubDatum(t, titel)) {
+        verwirf('Katalogdatum ist das japanische Sendedatum', serie, t.titleId, `${t.firstEpisodeDate} bis ${t.lastEpisodeDate ?? '?'} gegen Ende ${titel.jpEnd}`)
+        continue
+      }
+      raus.push(zeitAusBeleg(t, serie.seriesId, belege))
+    }
   }
   return raus
+}
+
+/**
+ * Der Tag, vor dem es bei Crunchyroll keine deutsche Synchro im Wochentakt gab: der Start des Express-Dubs (netzwelt.de, Tokyo Revengers,
+ * 29.05.2021). Davor führt der Katalog Synchros nur nachträglich, und ihr `premium_available_date` trägt dann das Datum des Sub-Simulcasts.
+ */
+const ERSTE_WOCHEN_SYNCHRO = '2021-05-29'
+
+/**
+ * **Ist der „deutsche“ Wochentermin in Wahrheit das japanische Sendedatum?** (N-696, 19.12.2026) Ja, wenn ein Wochenblock vor
+ * `ERSTE_WOCHEN_SYNCHRO` beginnt **und** seine letzte Folge höchstens einen Tag neben dem japanischen Ende (`jpEnd`) liegt: Plastic Memories
+ * (05.04. bis 28.06.2015, Japan bis 28.06.2015), Akashic Records, Darling in the Franxx. Gemessen: 33 von 34 Wochenblöcken vor dem Stichtag
+ * liegen so. Eine deutsche Fassung im Takt des japanischen Senders gab es bei Crunchyroll vor 2021 nicht. Solche Termine werden nicht
+ * ausgegeben (lieber kein Datum als ein falsches); die Synchro selbst bleibt belegt.
+ */
+export function istJapanischesSubDatum(
+  t: Pick<CrTermin, 'rhythmus' | 'firstEpisodeDate' | 'lastEpisodeDate' | 'beobachtet'>,
+  titel: Pick<Title, 'jpEnd'>,
+): boolean {
+  if (t.rhythmus !== 'weekly' || !titel.jpEnd || t.firstEpisodeDate >= ERSTE_WOCHEN_SYNCHRO) return false
+  const letzte = t.lastEpisodeDate ?? Object.values(t.beobachtet).sort().pop()
+  return letzte !== undefined && Math.abs(tageDazwischen(letzte, titel.jpEnd)) <= 1
 }
 
 const kandidatenZahl = (titel: Title[], url: string): number =>

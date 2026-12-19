@@ -1,0 +1,1 @@
+**Kurzlage:** Inventur vom 16.11.2026: Die Zahlen in den Abschnitten 1 bis 4 sind Geschichte, der laufende Stand steht im Register `data/maengel.json`; danach folgen jüngere Anlässe, die letzten (Dezember 2026) am Ende. Nicht ganz lesen: erst den Einstieg [maengel.md](../maengel.md), dann das Verzeichnis, dann nur den Teil; Suche mit `grep -rn "<Stichwort>" docs/wissen/maengel/`.

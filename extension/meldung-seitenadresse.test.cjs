@@ -9,7 +9,7 @@
  */
 const vm = require('node:vm')
 const { readFileSync } = require('node:fs')
-const { ladeSkripte, skripteBis } = require('./test-lader.cjs')
+const { ladeSkripte, skripteBis, amazonQuelltext } = require('./test-lader.cjs')
 const { baueUmgebung } = require('./test-melder-sandkasten.cjs')
 const { kontextNeu, lies, ausschnitt } = require('./melde-geruest.cjs')
 
@@ -84,7 +84,7 @@ function kontextRegel() {
 /** Prime „führt diesen Titel nicht“ (`nichtBeiPrimeMelden`): die einzige Prime-Meldung, die nicht im Klick-Handler steht. */
 async function primeNichtDa() {
   console.log('Prime: „nicht bei Prime“ von der Suchseite')
-  const text = lies('amazon.js')
+  const text = amazonQuelltext()
   const kopf = 'async function nichtBeiPrimeMelden(auftrag, befund, knopf, nachher) {'
   const funktion = ausschnitt(text, kopf, '\n  }\n')
   pruefe('Funktion im Quelltext gefunden', funktion !== '', kopf)

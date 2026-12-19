@@ -67,6 +67,7 @@
 {"datei":"tools/zugangs-secret-wache.test.mjs","liest":"data/zugangs-register.json","grund":"--secrets-Prozess: Gleichstand-Fall braucht die Namen der github-secret-Einträge des echten Registers als Attrappen-Antwort"}
 {"datei":"pipeline/check-cartoon-umzug-bau.ts","liest":"data/cartoon-umzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-fsk-franchise.ts","liest":"data/tmdb-titles.json","grund":"Verdrahtungsfall: sucht im echten Bestand einen Titel mit TMDB-Freigabe, um zu prüfen, dass er offen für die Handzeile bleibt"}
+{"datei":"pipeline/check-fsk-termin.ts","liest":"data/tmdb-titles.json","grund":"Verdrahtungsfall: sucht im echten Bestand einen Titel mit TMDB-Freigabe, um zu prüfen, dass der Termin ihn nicht überschreibt"}
 {"datei":"pipeline/check-tmdb-angebote-kopie.ts","liest":"data/justwatch-audio.json","grund":"Wächter: prüft am echten Bestand, dass keine TMDB-Anbieterliste die Kopie der Liste eines Namensvetters ist (Stargazer 120892)"}
 {"datei":"pipeline/check-tmdb-angebote-kopie.ts","liest":"data/tmdb-titles.json","grund":"Wächter: prüft am echten Bestand, dass keine TMDB-Anbieterliste die Kopie der Liste eines Namensvetters ist (Stargazer 120892)"}
 {"datei":"pipeline/check-tmdb-von-hand-abgeleitet.ts","liest":"data/tmdb-titles.json","grund":"Eigenschaft über den ganzen Bestand: jede Handzeile mit tmdbId steht mit dieser Kennung im Cache nach dem Handvorrang, kein fester Schlüssel"}
@@ -221,3 +222,4 @@
 {"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/anisearch-dubs.json","grund":"Bestandsprüfung (Z.26): aniSearch-Dub-Marken je AniList-Kennung als Ganzes, jeder Titel schlägt seine eigene Kennung nach (Beleg `d`/`c`), kein fester Schlüssel"}
 {"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/anisearch-dub-ids.json","grund":"Bestandsprüfung (Z.27): aniSearch-Dub-Marken je aniSearch-Kennung als Ganzes, für reine aniSearch-Titel, kein fester Schlüssel"}
 {"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.38): nur der Block der Regel DD-24 (Schlüssel = Titel-Kennung), um bekannte Funde der Wochenwache von neuen zu trennen; Ratsche"}
+{"datei":"pipeline/check-jw-takt.ts","liest":"data/justwatch-audio.json","grund":"nur die Zahl der Einträge (Bestand) für die Umlauf-Rechnung; kein fester Schlüssel (19.12.2026)"}

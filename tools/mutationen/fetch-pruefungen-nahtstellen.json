@@ -58,7 +58,7 @@
   {
     "name": "Nicht geführt: Überzähligen Platz nicht gegengerechnet (immer behalten)",
     "aenderungen": [{ "datei": "pipeline/lib/pruefungen-nicht-gefuehrt.ts", "suche": "if (fehlend > 0 && platz >= fehlend) nichtGefuehrt.clear()", "ersetze": "if (fehlend > 0) nichtGefuehrt.clear()" }],
-    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-laufzeit.ts"]
+    "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts"]
   },
   {
     "name": "Abholer: Kopfzeilen des Eintrags nicht geschrieben",

@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Kontrolle: unmutiert",
+  "aenderungen": [],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts", "npx tsx pipeline/check-fsk-franchise.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-wege-abschluss.ts:79 Aufruf im Abschluss entfernt",
+  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "  uebernehmeFskAusTermin(titles, releases)\n", "ersetze": "", "zeile": 79 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-wege-abschluss.ts:79 releases nicht weitergereicht",
+  "aenderungen": [{ "datei": "pipeline/bau/11-wege-abschluss.ts", "suche": "uebernehmeFskAusTermin(titles, releases)", "ersetze": "uebernehmeFskAusTermin(titles, [])", "zeile": 79 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:13 Termine ohne Freigabe zählen als Wert",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "r.titleId === titelId && r.fsk !== undefined", "ersetze": "r.titleId === titelId", "zeile": 13 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:13 Termine anderer Titel zählen mit",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "r.titleId === titelId && r.fsk !== undefined", "ersetze": "r.fsk !== undefined", "zeile": 13 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:14 Widerspruch gilt (erster Wert gewinnt)",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "werte.size === 1 ?", "ersetze": "werte.size >= 1 ?", "zeile": 14 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:25 vorhandene Freigabe wird überschrieben",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "if (t.fsk !== undefined || tmdbFsk(t.id) !== undefined) continue", "ersetze": "if (tmdbFsk(t.id) !== undefined) continue", "zeile": 25 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:25 TMDB-Freigabe wird nicht geachtet",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "if (t.fsk !== undefined || tmdbFsk(t.id) !== undefined) continue", "ersetze": "if (t.fsk !== undefined) continue", "zeile": 25 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ },
+ {
+  "name": "pipeline/bau/11-2-1-fsk-termin.ts:29 Kennzeichnung fehlt",
+  "aenderungen": [{ "datei": "pipeline/bau/11-2-1-fsk-termin.ts", "suche": "    t.fskQuelle = 'termin'\n", "ersetze": "", "zeile": 29 }],
+  "tests": ["npx tsx pipeline/check-fsk-termin.ts"]
+ }
+]

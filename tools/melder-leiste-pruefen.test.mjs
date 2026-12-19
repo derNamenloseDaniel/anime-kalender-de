@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { REPO, kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
-const DATEIEN = ['kontext', 'sichtbarer-takt', 'box', 'titel-bindung', 'netflix-uebernahme', 'netflix-erinnern', 'netflix-durchgang-steuerung', 'netflix-zurueckgestellt', 'netflix-staffelzaehlung', 'melder', 'amazon', 'disney', 'pruefstand-zeit']
+const DATEIEN = ['kontext', 'sichtbarer-takt', 'box', 'titel-bindung', 'netflix-uebernahme', 'netflix-erinnern', 'netflix-durchgang-steuerung', 'netflix-zurueckgestellt', 'netflix-staffelzaehlung', 'netflix-dialog', 'melder', 'amazon', 'disney', 'pruefstand-zeit']
 
 const rot = (aus) => aus.split('\n').filter((z) => z.startsWith('  ✗ ')).map((z) => z.slice(4).replace(/ — .*$/, ''))
 const haken = (aus) => aus.split('\n').filter((z) => z.startsWith('  ✓ ')).length
@@ -18,6 +18,7 @@ try {
   const skript = kopiere(wurzel, 'tools/melder-leiste-pruefen.cjs')
   for (const d of DATEIEN) kopiere(wurzel, `extension/${d}.js`)
   kopiere(wurzel, 'extension/manifest.json')
+  kopiere(wurzel, 'extension/test-lader.cjs')
 
   /** Ändert genau eine Stelle (`alt` einmal vorhanden), fährt das Werkzeug, stellt die Datei danach wieder her. */
   const mit = (datei, alt, neu, alle = false) => {

@@ -137,11 +137,27 @@ export function aufrufZaehler(abdeckung, gesucht, nachschlagen, stelle) {
 
 /**
  * Coverage-Offset einer Funktionsdeklaration zeigt auf „function“, die Quellkarte kennt den Namen aber erst an der Kennung dahinter:
- * springt über „[async] function[*] “, sonst bleibt der Offset.
+ * springt über „[async] function[*] “, sonst bleibt der Offset. Bei einer Pfeilfunktion zeigt er auf Parameter oder Klammer
+ * (die Quellkarte hat dort keinen Namen): zurück zur Kennung vor „=“ oder „:“ (`const f = (x) =>`, `f: x =>`), sonst bleibt der Offset.
  */
 export function nameOffset(text, offset) {
   const m = /^(?:async\s+)?function\*?\s*/.exec(text.slice(offset, offset + 24))
-  return m ? offset + m[0].length : offset
+  return m ? offset + m[0].length : pfeilKennung(text, offset) ?? offset
+}
+
+/** Beginn der Kennung vor einer Pfeilfunktion, die bei `offset` beginnt (Zuweisung oder Eigenschaft); sonst null (anonym, keine Pfeilfunktion). */
+function pfeilKennung(text, offset) {
+  let i = offset + (/^async(?![\w$])\s*/.exec(text.slice(offset, offset + 12))?.[0].length ?? 0)
+  if (text[i] === '(') {
+    for (let tiefe = 0; i < text.length; i++) {
+      if (text[i] === '(') tiefe++
+      else if (text[i] === ')' && --tiefe === 0) { i++; break }
+    }
+  } else i += /^[\w$]*/.exec(text.slice(i, i + 64))[0].length
+  if (!/^\s*=>/.test(text.slice(i, i + 12))) return null
+  const von = Math.max(0, offset - 80)
+  const davor = /([\w$]+)\s*[=:]\s*$/.exec(text.slice(von, offset))
+  return davor ? von + davor.index : null
 }
 
 /** Zeichenabstand im Quelltext → { line (ab 0), column } wie im V8-callFrame. */
@@ -188,6 +204,9 @@ export function routeHash(route, titel) {
   return route.startsWith('#') ? route : `#/${route}`
 }
 
+/** Anzahl der Einträge einer Spitzenliste [[„Datei:Zeile Name“, ms]], die unaufgelöst als „(anonym)“ dastehen (native Einträge nicht). */
+export const anonymeZaehlen = (top) => top.filter(([name]) => name.endsWith(' (anonym)') && !name.startsWith('(nativ) ')).length
+
 const ms = (x) => `${Math.round(x)} ms`
 
 /** Ergebnis → Textbericht. */
@@ -204,7 +223,7 @@ export function bericht(erg) {
     `  Long Tasks nach FCP    ${String(z.anzahl.median).padStart(8)}   längster ${ms(z.laengster.median)}`,
     `  Grenze Start/Nachladen = erste Liste (${erg.listeSelektor}), Median ${erg.ersteListeMedian === null ? 'nie erschienen' : ms(erg.ersteListeMedian)}`,
   ]
-  if (erg.top.length) kopf.push(`Eigenzeit je Funktion (Profil, ${erg.profilLaeufe} Lauf/Läufe, ab FCP, ms):`, ...erg.top.map(([n, v]) => `  ${String(Math.round(v)).padStart(6)}  ${n}`))
+  if (erg.top.length) kopf.push(`Eigenzeit je Funktion (Profil, ${erg.profilLaeufe} Lauf/Läufe, ab FCP, ms):`, ...erg.top.map(([n, v]) => `  ${String(Math.round(v)).padStart(6)}  ${n}`), `Unaufgelöst: ${anonymeZaehlen(erg.top)} von ${erg.top.length} Einträgen stehen als „(anonym)“ da (Quellkarte ohne Namen an der Stelle)`)
   if (erg.zaehler.length) kopf.push('Aufrufe (Precise Coverage, 1 Lauf):', ...erg.zaehler.map((x) => `  ${String(x.aufrufe).padStart(8)}  ${x.name}`))
   kopf.push(`Fremde Anfragen blockiert (Bilder durch 1-Pixel-GIF ersetzt, Rest abgebrochen): ${erg.fremdAbgebrochen}; nach außen gegangen: 0`)
   return kopf.join('\n')

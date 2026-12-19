@@ -22,8 +22,10 @@ Teil von [daten-detektiv.md](daten-detektiv.md). Wer eine Regel anfasst oder ein
 | DD-18 | Bestand (nur Bereiche über der Folgenzahl; `sharedWith` und `entferntAm` nicht) | `check-bereich-folgenzahl-bestand.ts` |
 | DD-24 | Wache; Bestand nur die Verdrahtung der Handbelege | `check-detektiv-handbeleg-bestand.ts` |
 | DD-05 | Warnung für Titel ohne Cover, nicht für „Zweitquelle kennt eines“ | `check-cover-luecken-bestand.ts` |
-| DD-04, DD-09, DD-22, DD-25 | keine (Kennzahlen, `daten-detektiv.md` „Nicht laufen lassen“) | — |
+| DD-04, DD-09, DD-22, DD-25 | keine (Kennzahlen, `daten-detektiv/betrieb-umgesetzt-08-10-2026-pr-funde-des-daten-detektivs.md` „Nicht laufen lassen“) | — |
 
 Alle Prüfdateien liegen unter `pipeline/`.
 
 **Text-Aufbau (N-594).** Kopf (Kennung, Name, Folge, Nenner am leeren Bestand, Reihenfolge der drei Sammlungen) und Meldungstext je Regel prüfen `tools/daten-detektiv-regel-kopf.test.mjs` und `tools/daten-detektiv-regel-texte.test.mjs` mit je zwei Treffern und zwei Nicht-Treffern; die Mutationsliste `tools/mutationen/dd-regeltexte.json` hält die Mutanten fest, die vorher überlebten. DD-24 ist ausgenommen (eigener Auftrag, Wache von DD-24). Sechs Mutanten sind äquivalent (toter Rückfallwert oder Sortierung, die die Reihenfolge ganzzahliger Objektschlüssel nicht ändert) und stehen nicht in der Liste: Zeilen 53, 65 und 102 in `regeln-termine.ts`, Zeilen 56, 72 und 73 in `regeln-titel.ts`.
+
+Wochenwache 19.12.2026 (Zahlen je Regel, Verbleib, offene Disc-Liste in `--wache`): [daten-detektiv-wache-2026-12-19.md](daten-detektiv-wache-2026-12-19.md).

@@ -21,7 +21,7 @@ if (modus === 'arbeit') {
   // bei „aussen“ über einen verschachtelten Wrapper („innen“) hinweg
   const ziel = modus === 'abbruch' ? ['arbeit', 'ABBR', '60000'] : ['innen']
   const lauf = fuehreAus([process.execPath, import.meta.filename, ...ziel], { ...process.env, [MARKE]: String(process.pid) })
-  setTimeout(() => process.exit(0), 3_000)
+  setTimeout(() => process.exit(0), 3_000) // fester-exit: Prüfgegenstand – der Wrapper endet absichtlich mitten im Lauf, das Kind muss mit ihm sterben
   await lauf
 } else if (modus === 'innen') {
   await fuehreAus([process.execPath, import.meta.filename, 'arbeit', 'ABBR', '60000'], process.env)

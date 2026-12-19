@@ -1,0 +1,4 @@
+## `seit` ist für ältere Mängel kein echtes Alter (05.12.2026)
+
+Das Register beginnt am 16.11.2026 (`seit` = erster Bau, der den Mangel sah, siehe „Datenform“). Gemessen an `data/maengel.json` (`zeilen`, `zug` `f190eedb2d`, 05.12.2026, 4.800 Zeilen): von 1.957 offenen Zeilen tragen 1.734 `seit` 2026-11-16, darunter 148 von 169 offenen Hand-Zeilen (`wer` `hand:…`), 328 von 348 offenen Zeilen von Daniel und 1.258 von 1.440 automatischen. Ein Mangel mit diesem Datum ist also höchstens 19 Tage alt gemessen, in Wahrheit unbekannt alt. Der Auftrag nannte „alle 150“ offenen Hand-Zeilen; die Zählung an `zug` ergibt 148 von 169, die Abweichung ist ungeklärt (anderer Datenstand oder andere Abgrenzung).
+- **Regel:** Aus `seit` kein „so lange offen“ ableiten und keine Alterswarnung darauf bauen, solange `seit` = 2026-11-16 ist; erst Zeilen mit späterem `seit` messen wirklich. Auswertungen nach Alter trennen „seit Registerbeginn“ von „seit dem Datum“.

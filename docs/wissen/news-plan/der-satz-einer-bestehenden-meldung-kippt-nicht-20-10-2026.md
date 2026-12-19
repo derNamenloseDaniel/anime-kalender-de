@@ -1,0 +1,6 @@
+## Der Satz einer bestehenden Meldung kippt nicht (20.10.2026)
+
+- **Befund:** `weiterer` wurde bei jedem Bau aus den heutigen Wegen eines Titels neu abgeleitet (`terminMeldungen`). In 126 Ständen von `news.json` (04.–20.10.) wechselte es an 20 Meldungen 77-mal, 12 Meldungen gingen hin und her.
+- **Regel:** Der Wert vom ersten Bau, der die Meldung erzeugte, gilt (`news-historie.json`, Feld `weiterer`, Schlüssel `angekuendigt:<release>:<datum>`; `lib/news-einfrieren.ts`). Trägt der Beleg die Aussage nicht mehr, wird die Meldung nicht mehr erzeugt, aber nie umgeschrieben. Bestehende Meldungen wurden einmalig aus ihrem ersten Stand in der git-Historie gesät (einmaliges Werkzeug aus #1660, am 20.10.2026 ausgeführt und entfernt: nichts ruft es mehr auf, ein späterer Bedarf nimmt wie bei `felder` den ausgelieferten `news.json`-Stand).
+- **Wächter:** `check-news-einfrieren.ts` (check:logic, Fixture mit drei Titeln und getauschten Wegen über drei Bauten) und `check-news-einfrieren-bestand.ts` (check:bestand, `news.json` gegen das Festgehaltene).
+- **Weitere Felder:** siehe nächster Abschnitt; `omu` ist seit 25.10.2026 eingefroren (siehe `felder`); offen bleiben `ausgabe` (abgeleitet aus der Edition) sowie `quelle` und `belege` (wachsen durch Beleg-Lesung, bleiben lebendig).

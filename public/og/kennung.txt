@@ -175,6 +175,7 @@ anisearch-206914-primevideo 6f42310838
 anisearch-207141-netflix d734a602c1
 anisearch-210032-netflix 36e12d7ac8
 anne-shirley-vol2 54ea16d564
+aoashi-staffel-2-crunchyroll-de-2026-10-25 d03b6197bf
 apothecary-diaries-s1-steelbook 92647fae7b
 apothecary-diaries-s2-vol1 3007af0d1b
 apothecary-diaries-s2-vol2 d0be293bb8
@@ -262,7 +263,7 @@ auto-179813-netflix c143f826aa
 auto-179950-disc 62d6dfac81
 auto-180523-disc e1ad0b369f
 auto-180829-primevideo c641c9e338
-auto-181951-crunchyroll 415aec6f00
+auto-181951-crunchyroll 28c255cf96
 auto-183291-disc 434fb60bb9
 auto-183423-tv-prosieben-maxx e29d493b0b
 auto-184591-disc 90f559cc42
@@ -351,7 +352,7 @@ auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-176276-disc-2027-05-21 6b96655540
 auto-a2y-176298-disc-2027-03-05 9bfb70db87
 auto-a2y-176301-disc-2027-03-05 b5b2f04608
-auto-a2y-177709-disc-2026-12-11 9861ea0c6f
+auto-a2y-177132-disc-2026-12-18 2eac88733c
 auto-a2y-178869-disc-2027-02-05 455425a86c
 auto-a2y-179054-disc-2026-12-04 117d8a0810
 auto-a2y-180746-disc-2027-01-29 17bef0a786

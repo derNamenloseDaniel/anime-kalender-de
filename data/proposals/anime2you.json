@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-19T05:28:29.648Z",
+  "scrapedAt": "2026-12-19T18:03:41.993Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "schon in einem Rubrik-Feed gelesen": 5,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
@@ -29,6 +29,102 @@
         }
       ],
       "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der vierten »Jujutsu Kaisen«-Staffel steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1087435/jujutsu-kaisen-staffel-4-start/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "t von »Jujutsu Kaisen« wurde heute verkündet, dass die vierte Staffel ab Oktober 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start des Anime-Reboots von »World Trigger« steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087418/start-des-world-trigger-reboots/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "nt von »World Trigger« wurde heute verkündet, dass das Reboot-Projekt im Oktober 2027 im japanischen Fernsehen startet. Einen neuen Teaser f"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
+      "articleUrl": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "publishedAt": "2026-12-19",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "pause": "verschoben",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Neuzugänge ab sofort kostenlos bei Joyn verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
+      "publishedAt": "2026-12-19",
+      "category": "streaming",
+      "platforms": [
+        "joyn"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "zeiten": [
+        {
+          "tag": "freitag",
+          "zeit": "23:50",
+          "satz": "ntlich) »My Hero Academia: Heroes Rising« »Chainsaw Man« Episoden: 1 von 12 Sprache: Deutsch Hinweis: Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (freitags um 23:50 Uhr) Stream: Joyn (kostenlos) Handlung: Der"
+        }
+      ],
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",
+      "articleUrl": "https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-15",
+          "context": "m Januar 2027 Die zweite Staffel von »Call of the Night« läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr mit jeweils […] Der"
+        },
+        {
+          "month": "2027-01",
+          "context": "utsche TV-Premiere ausstrahlen wird. Wir fassen zusammen. TV-Premiere im Januar 2027 Die zweite Staffel von »Call of the Night« läuft ab dem"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Naruto« bringt das ursprüngliche Team 7 im nächsten Jahr zurück",
+      "articleUrl": "https://www.anime2you.de/news/1087475/naruto-team-7-kehrt-zurueck/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "Ninja-Franchise im nächsten Jahr erwartet. Anime feiert 25. Jubiläum Im Oktober 2027 jährt sich die Erstausstrahlung der ursprünglichen »Na"
+        }
+      ],
+      "dub": "unklar",
       "alreadyCurated": false
     },
     {
@@ -5734,7 +5830,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Chaika – Die Sargprinzessin",
@@ -6157,7 +6253,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Aoashi",

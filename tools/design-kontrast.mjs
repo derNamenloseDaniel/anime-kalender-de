@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Rechnet den Kontrast (WCAG 2.x) der Farbrollen aus `web/src/styles.css` nach und hält die Tabelle in
- * `docs/wissen/design-regeln.md` aktuell — die Belege dort sind erzeugt, nicht geschrieben (13.10.2026).
+ * `docs/wissen/design-regeln/` (Kontrast, erzeugt) aktuell — die Belege dort sind erzeugt, nicht geschrieben (13.10.2026).
  *
  * Aufruf:
  *   node tools/design-kontrast.mjs             prüfen: jedes Paar über seiner Schwelle, Tabelle im Dokument aktuell (Exit 1 sonst)
@@ -15,7 +15,11 @@ import path from 'node:path'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const CSS = path.join(WURZEL, 'web/src/styles.css')
-const DOKU = path.join(WURZEL, 'docs/wissen/design-regeln.md')
+/** Die erzeugte Tabelle steht in zwei Teilen des aufgeteilten Wissens: Anfang-Marke im ersten, Ende-Marke im zweiten (je ≤ 5 KB). */
+const DOKU_A = path.join(WURZEL, 'docs/wissen/design-regeln/3-kontrast-erzeugt-teil-2.md')
+const DOKU_B = path.join(WURZEL, 'docs/wissen/design-regeln/3-kontrast-erzeugt-teil-3.md')
+const DOKU = 'docs/wissen/design-regeln/3-kontrast-erzeugt-teil-2.md und -teil-3.md'
+const TEIL_GRENZE = 5000
 const ANFANG = '<!-- kontrast-tabelle:anfang -->'
 const ENDE = '<!-- kontrast-tabelle:ende -->'
 
@@ -212,18 +216,27 @@ function pilleStufeRot(css) {
 export const immerDunkelRot = (css) => [...immerDunkelKontrast(css), ...immerDunkelGleich(css), ...pilleStufeRot(css)]
 
 
+/** Zeilen der Tabelle auf beide Teile verteilen: Teil 1 so voll wie erlaubt (TEIL_GRENZE Bytes), der Rest in Teil 2. */
+export function verteile(text, kopfA, kopfB, nachB) {
+  const zeilen = text.split('\n')
+  let k = 0
+  while (k < zeilen.length && Buffer.byteLength(`${kopfA}\n${zeilen.slice(0, k + 1).join('\n')}\n`) <= TEIL_GRENZE) k++
+  return [`${kopfA}\n${zeilen.slice(0, k).join('\n')}\n`, `${kopfB}${zeilen.slice(k).join('\n')}\n${ENDE}${nachB}`]
+}
+
 function main() {
   const { text, rot } = tabelle()
   rot.push(...immerDunkelRot(readFileSync(CSS, 'utf8')))
-  const doku = readFileSync(DOKU, 'utf8')
-  const [a, e] = [doku.indexOf(ANFANG), doku.indexOf(ENDE)]
-  if (a < 0 || e < 0) throw new Error(`Marken ${ANFANG} / ${ENDE} fehlen in ${DOKU}`)
-  const neu = `${doku.slice(0, a + ANFANG.length)}\n${text}\n${doku.slice(e)}`
+  const [a, b] = [readFileSync(DOKU_A, 'utf8'), readFileSync(DOKU_B, 'utf8')]
+  const [ai, ei] = [a.indexOf(ANFANG), b.indexOf(ENDE)]
+  if (ai < 0 || ei < 0) throw new Error(`Marken ${ANFANG} / ${ENDE} fehlen in ${DOKU}`)
+  const [neuA, neuB] = verteile(text, a.slice(0, ai + ANFANG.length), b.slice(0, b.indexOf('\n') + 1), b.slice(ei + ENDE.length))
   if (process.argv.includes('--schreiben')) {
-    writeFileSync(DOKU, neu)
+    writeFileSync(DOKU_A, neuA)
+    writeFileSync(DOKU_B, neuB)
     console.log(`Tabelle geschrieben: ${PAARE.length} Paare`)
-  } else if (neu !== doku) {
-    console.log('✕ Kontrasttabelle in docs/wissen/design-regeln.md ist veraltet — node tools/design-kontrast.mjs --schreiben')
+  } else if (neuA !== a || neuB !== b) {
+    console.log(`✕ Kontrasttabelle in ${DOKU} ist veraltet — node tools/design-kontrast.mjs --schreiben`)
     process.exitCode = 1
   }
   for (const z of rot) console.log(`✕ ${z}`)

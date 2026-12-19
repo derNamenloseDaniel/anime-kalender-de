@@ -13231,29 +13231,28 @@
       checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
   checkedAt: '2026-09-06'
   note: "Netflix' zweite Staffel unter 70302573, 24 Folgen — Daniel hat sie im Durchlauf vollständig gemessen, alle mit deutschem Ton"
+# Aufgehoben am 19.12.2026: Die Netflix-Reihe 70302573 zeigt seit dem 18.12.2026 „4 Staffeln“ (Abruf 19.12.2026, https://www.netflix.com/de/title/70302573: Sword Art Online,
+# Sword Art Online II, Sword Art Online: Alicization, Alicization – War of Underworld). Anime2You 1087056 (18.12.2026): Alicization (24 Episoden) und War of Underworld
+# (23 Episoden) sind „zurückgekehrt“. Die 23 Episoden sind War of Underworld (12) plus Part 2 (11) in einer Netflix-Staffel (Regel „Der Anbieter zählt kumulativ“).
+# Der Verweis steht hier ohne Tonangabe; den deutschen Ton nennt die Meldung („Deutsch, Japanisch (UT)“), gemessen ist er je Folge nicht.
 - anilistId: 100182
   title: "Sword Art Online: Alicization"
   platform: netflix
-  available: false
-  checkedAt: '2026-09-06'
-  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffeln — Sword Art Online und Sword Art Online II; Alicization ist nicht darunter"
-# Wiederhergestellt am 11.09.2026. Am 10.09. zurückgenommen mit der Begründung,
-# Netflix rechne War of Underworld in seine Staffeln ein. Bei SAO geht die Summe
-# aber mit SAO (25) und SAO II (24) exakt auf — Daniels Dropdown vom 06.09.
+  url: https://www.netflix.com/title/70302573
+  checkedAt: '2026-12-19'
+  note: "Netflix-Reihe 70302573 führt seit 18.12.2026 vier Staffeln, darunter Alicization (Abruf 19.12.2026); frühere Angabe „nur 2 Staffeln“ vom 06.09.2026 überholt"
 - anilistId: 108759
   title: "Sword Art Online: Alicization - War of Underworld"
   platform: netflix
   url: https://www.netflix.com/title/70302573
-  available: false
-  checkedAt: '2026-09-06'
-  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffeln — Sword Art Online (25) und Sword Art Online II (24); War of Underworld ist nicht darunter"
+  checkedAt: '2026-12-19'
+  note: "Netflix-Staffel „Alicization – War of Underworld“ (23 Episoden laut Anime2You 1087056, 12 dieses Teils plus 11 Part 2) unter 70302573, Abruf 19.12.2026; frühere Angabe vom 06.09.2026 überholt"
 - anilistId: 114308
   title: "Sword Art Online: Alicization - War of Underworld Part 2"
   platform: netflix
   url: https://www.netflix.com/title/70302573
-  available: false
-  checkedAt: '2026-09-06'
-  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffeln — Sword Art Online (25) und Sword Art Online II (24); War of Underworld Part 2 ist nicht darunter"
+  checkedAt: '2026-12-19'
+  note: "Teil der Netflix-Staffel „Alicization – War of Underworld“ (23 Episoden = 12 plus 11) unter 70302573, Abruf 19.12.2026; frühere Angabe vom 06.09.2026 überholt"
 # --- Kill Blue bei ADN, nachgemessen am 07.09.2026 --------------------------
 #
 # Daniel: "ich hab adn manuell gerade geprueft, 1-8 de, 9-12 nicht de" - mit

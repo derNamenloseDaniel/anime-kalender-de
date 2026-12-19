@@ -43100,6 +43100,16 @@
   zweiteQuelle: "Anime2You 2026-10-29: Ab sofort stehen die komplette erste Staffel von »Chaika – Die Sargprinzessin« sowie die zwölfteilige Serie »Waiting in the Summer« mit deutscher Synchronisation auf Abruf zur Verfügung. Die zweite »Chaika«-Staffel wurde erst kürzlich entfernt. — https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/"
   note: "Staffel 2 nicht mehr bei Prime Video: Anime2You 14.08.2026 (…/news/1041419/prime-video-chaika-und-mehr/) „ab sofort wieder“, 31.08.2026 (…/news/1045389/prime-video-entfernt-ragna-crimson-und-mehr/) unter den bevorstehenden Abgängen, 29.10.2026 „erst kürzlich entfernt“; Seite B07MXMCF4V laut Meldung 27458 vom 14.11.2026 gesperrt (10 Folgen)."
 
+# Ohne den Prime-Weg füllt der Bau Titel ohne Weg mit den JustWatch-Angeboten der ganzen Reihe (11-2-2): Crunchyroll-Wege der Staffel 1 mit japanischem Ton
+# kämen an Staffel 2. Crunchyroll führt die Staffel (Avenging Battle, 10 Folgen) im deutschen Katalog ohne deutsche Folge (`data/crunchyroll-dub.json`,
+# Serie GYZX2XE46, Schnittstelle, geprüft 23.11.2026: deutsch 0 von 10). Dort nur Originalton: Verweis entfällt (`dub: false`, Kopf dieser Datei).
+- anilistId: 20719
+  title: "Chaika, die Sargprinzessin: Avenging Battle"
+  platform: crunchyroll
+  dub: false
+  checkedAt: '2026-12-19'
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (23.11.2026): Staffel „Chaika -The Coffin Princess- Avenging Battle“ (GRGG4GQ2R) 10 Folgen, deutsch 0, fremd 0; JustWatch nennt für Crunchyroll nur Ton ja."
+
 # Demon Slayer: Mugen Train (112151): Der Film hat bei RTL+ eine eigene Seite (aniSearch-Verweis, JustWatch-Angebot „RTL+“, Adressprüfung 04.11.2026 HTTP 200). Der Name
 # auf der Seite ist der deutsche Filmtitel; der Nein-Eintrag vom 23.08.2026 (oben zurückgenommen) hatte ihn für „falscher Titel“ gehalten. RTL+ ist rein deutschsprachig.
 - anilistId: 112151

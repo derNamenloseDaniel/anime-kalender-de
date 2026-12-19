@@ -11,7 +11,7 @@ import { planeNachladen } from './start-daten.ts'
 import { eventsFuerAnsichtGen, titelFuerAnsichtGen, type FilterState } from './filters.ts'
 import { wertungNurMitVollenDaten } from './filter-wertung.ts'
 import { useSprecherAuswahl } from './sprecher.ts'
-import { titelQuelle } from './titel-quelle.ts'
+import { stabileQuelle, titelQuelle } from './titel-quelle.ts'
 import { leeresErgebnis, useZeitscheibe } from './use-zeitscheibe.ts'
 import { cacheCoversForOffline } from './pwa.ts'
 import { coverBild, KACHEL_DICHTE } from './cover.ts'
@@ -125,7 +125,11 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   const startTitel = kopfPasst ? e.nachgeladen.startTitel : undefined
   const teil = kopfPasst ? e.nachgeladen.teil : undefined
   const sprecher = useSprecherAuswahl(filters)
-  const quelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles ?? startTitel, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, startTitel, ohneSynchro, zeigeOhneSynchro, cartoons])
+  const neueQuelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles ?? startTitel, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, startTitel, ohneSynchro, zeigeOhneSynchro, cartoons])
+  /* Kommen die vollen Titel mit derselben Kennungsfolge wie die Kacheln, bleibt die Liste dieselbe (kein zweites Rechnen und Zeichnen; `stabileQuelle`). */
+  const letzteQuelle = useRef<Title[] | undefined>(undefined)
+  const quelle = stabileQuelle(letzteQuelle.current, neueQuelle, filters.search.trim() !== '')
+  letzteQuelle.current = quelle
   const { wert: titles, laeuft: titelRechnet } = useZeitscheibe(
     () => (data ? titelFuerAnsichtGen(quelle, data, filters, today, favorites, grouped, sprecher.auswahl) : leeresErgebnis(LEERE_ANSICHT)),
     [data, quelle, filters, today, favorites, grouped, sprecher.auswahl],

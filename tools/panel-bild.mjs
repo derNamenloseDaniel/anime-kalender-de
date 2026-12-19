@@ -217,6 +217,24 @@ async function oeffnePanel(seite, id, thema) {
   return panel
 }
 
+/**
+  Die Box des Kastens, sobald sie da ist und über zwei Frames gleich hoch bleibt. CI 19.12.2026 (PR 7457, Versuch 1): `195539: 0 px` —
+  `boundingBox()` gab `null` zurück, obwohl `waitFor` „sichtbar" gemeldet hatte (Kasten zwischen Warten und Messung neu gezeichnet);
+  derselbe Titel maß im zweiten Versuch 193 px, lokal je dreimal auf PR-Kopf und zug grün. Gewartet wird auf das Ereignis (Box da,
+  Höhe stabil), nicht auf ein Zeitfenster; bleibt sie 15 s weg, bleibt es rot (0 px).
+*/
+async function stabileBox(kasten) {
+  const frist = Date.now() + 15_000
+  let letzte = null
+  while (Date.now() < frist) {
+    const box = await kasten.boundingBox()
+    if (box && box.height > 0 && letzte && Math.round(box.height) === Math.round(letzte.height)) return box
+    letzte = box
+    await kasten.page().evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+  }
+  return letzte
+}
+
 /** Misst und bildet einen Titel in einer Farbgebung ab; `erg` sammelt Höhen (nur dunkel) und Titel ohne Kasten. */
 async function messeTitelInThema(panel, id, thema, erg) {
   /* Der Kasten — die Antwort auf „wann, wie weit, wo" — trägt die Marke `data-kasten`; ohne Inhalt entfällt er (kasten-leer.tsx). */
@@ -227,7 +245,7 @@ async function messeTitelInThema(panel, id, thema, erg) {
     return
   }
   await kasten.waitFor({ state: 'visible', timeout: 15_000 }).then(() => pruefeNichtVorgescrollt(panel, id))
-  const box = await kasten.boundingBox()
+  const box = await stabileBox(kasten)
   const ueberlauf = await messeUeberlauf(kasten)
   if (thema === 'dunkel') {
     erg.hoehen.push({

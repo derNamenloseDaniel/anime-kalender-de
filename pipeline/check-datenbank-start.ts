@@ -80,7 +80,7 @@ g.fetch = async (url: string) => {
 const { starteDatenbankLaden } = await import('../web/src/lib/datenbank-laden.ts')
 const { loadDataset, loadDatenbankStart } = await import('../web/src/lib/data.ts')
 const { baueDatenbankKacheln } = await import('../shared/datenbank-kacheln.ts')
-const { titelQuelle } = await import('../web/src/lib/titel-quelle.ts')
+const { titelQuelle, stabileQuelle } = await import('../web/src/lib/titel-quelle.ts')
 const { titelFuerAnsichtGen, EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
 const { groupByFranchise } = await import('../web/src/lib/db-gruppen.ts')
 const { ordneListe } = await import('../web/src/lib/db-liste.ts')
@@ -293,10 +293,32 @@ const vorgabe = JSON.parse(ansicht(start, EMPTY_FILTERS, 'relevanz', true)) as [
 pruefe('die Fixture deckt laufend, demnächst und erschienen ab', (vorgabe[1].laeuft ?? 0) > 0 && (vorgabe[1].bald ?? 0) > 0 && (vorgabe[1].erschienen ?? 0) > 0, vorgabe[1])
 pruefe('die Suche der Fixture findet etwas', (JSON.parse(ansicht(start, F({ search: 'Titel B' }), 'relevanz', true)) as unknown[][])[0]!.length > 0)
 
+console.log('\nStabile Quelle: dieselbe Kennungsfolge, dieselbe Liste (N-614)')
+{
+  const kachelQuelle = titelQuelle(data.titles, start, undefined, false, undefined)
+  const vollQuelle = titelQuelle(data.titles, vollListe, undefined, false, undefined)
+  pruefe('Fixture: Kachel- und Volllisten sind verschiedene Listen mit gleicher Kennungsfolge', kachelQuelle !== vollQuelle && kachelQuelle.map((t) => t.id).join() === vollQuelle.map((t) => t.id).join())
+  pruefe('ohne Suche bleibt die Kachel-Liste stehen, wenn die vollen Titel kommen', stabileQuelle(kachelQuelle, vollQuelle, false) === kachelQuelle)
+  pruefe('mit Suche gilt die volle Liste (die Synonyme kommen mit ihr)', stabileQuelle(kachelQuelle, vollQuelle, true) === vollQuelle)
+  pruefe('der erste Aufruf (noch keine Liste) nimmt die neue', stabileQuelle(undefined, vollQuelle, false) === vollQuelle)
+  pruefe('dieselbe Liste bleibt dieselbe', stabileQuelle(vollQuelle, vollQuelle, false) === vollQuelle)
+  pruefe('eine Liste mit anderer Länge (Cartoons oder Titel ohne Synchro kommen) gilt neu', stabileQuelle(kachelQuelle, vollQuelle.slice(1), false) !== kachelQuelle)
+  const kuerzer = vollQuelle.slice(0, -1)
+  pruefe('eine kürzere Liste mit gleichem Anfang gilt neu (Länge zählt)', stabileQuelle(kachelQuelle, kuerzer, false) === kuerzer)
+  const laenger = [...vollQuelle, { ...vollQuelle[0]!, id: 987654 }]
+  pruefe('eine längere Liste mit gleichem Anfang gilt neu (Länge zählt)', stabileQuelle(kachelQuelle, laenger, false) === laenger)
+  const vertauscht = [vollQuelle[1]!, vollQuelle[0]!, ...vollQuelle.slice(2)]
+  pruefe('gleich lang, aber eine andere Reihenfolge gilt neu', stabileQuelle(kachelQuelle, vertauscht, false) === vertauscht)
+  const andere = vollQuelle.map((t, i) => (i === vollQuelle.length - 1 ? { ...t, id: t.id + 9000 } : t))
+  pruefe('gleich lang, aber eine andere Kennung am Ende gilt neu', stabileQuelle(kachelQuelle, andere, false) === andere)
+}
+
 console.log('\nVerdrahtung: app-ansicht.ts')
 {
   const quelltext = readFileSync(new URL('../web/src/lib/app-ansicht.ts', import.meta.url), 'utf8')
   pruefe('die Liste steht mit den Kacheln (geladen und Quelle fallen auf startTitel zurück)', quelltext.includes('geladen: !!(allTitles ?? startTitel)') && quelltext.includes('allTitles ?? startTitel, ohneSynchro'))
+  pruefe('die Liste der Datenbank läuft durch stabileQuelle (kein zweites Rechnen, wenn die vollen Titel dieselbe Kennungsfolge haben; Suche: neu)', quelltext.includes('stabileQuelle(letzteQuelle.current, neueQuelle, filters.search.trim() !== \'\')') && quelltext.includes('letzteQuelle.current = quelle'))
+  pruefe('die Kalendertermine rechnen nur in Woche und Monat (aktiv; sonst stehen die Eingaben des letzten Besuchs still)', quelltext.includes('if (aktiv) letzte.current = [') && quelltext.includes('tvAus: boolean, aktiv: boolean)') && readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8').includes('tvAus, kalenderOffen)'))
   pruefe('der Ablauf startet aus loadDatenbankStart und plant das Nachladen nach den Bildern der Karten', quelltext.includes('start: kopfZuerst ? undefined : () => Promise.all([loadDatenbankStart(data), ladeDatenbankCartoons(data, false)])') && quelltext.includes("planen: (los) => planeNachladen(los, 'main img')"))
   pruefe('die Cartoons stehen im selben Zug wie die Kacheln in der Liste (ein Sprung der Karten, nicht zwei; CLS der Seite „Titel“, PR 7166)', quelltext.includes('setCartoons(cartoonsZumStart)') && quelltext.indexOf('setCartoons(cartoonsZumStart)') < quelltext.indexOf('setStartTitel(kacheln)'))
   pruefe('die vollen Titel kommen mit den Synonymen und ersetzen die Kacheln', readFileSync(new URL('../web/src/lib/datenbank-nach-kopf.ts', import.meta.url), 'utf8').includes('Promise.all([loadAllTitles(data), loadSynonyme()])') && quelltext.includes('voll: () => ladeDatenbankTitel(data, kopfZuerst)') && quelltext.includes('zeigeVoll: setAllTitles'))

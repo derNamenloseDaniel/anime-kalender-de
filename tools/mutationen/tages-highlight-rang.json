@@ -1405,5 +1405,110 @@
   "tests": [
    "npx tsx pipeline/check-tages-highlight.ts"
   ]
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Objekt-Eigenschaft entfernt low",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "low: 0",
+    "ersetze": "...{}",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "DUB_RANG.low wird nie gelesen: Titel mit Stufe low sind in waehleTageshighlight vorher ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Zahl 0 → 1",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "DUB_RANG.low wird nie gelesen: Titel mit Stufe low sind in waehleTageshighlight vorher ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:29 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 29
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "nur die Reihenfolge der Stufen zählt (normal bleibt unter high und very-high), der Wert ist nirgends sichtbar, dub wird vor der Rückgabe abgetrennt (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Parameter am Aufrufort entfernt anbieterName (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.platform)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "sender wirkt nur bei Plattform tv, und tv ist in der Auswahl ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:69 Argument → Nachbar anbieterName (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "anbieterName(release.platform, release.sender)",
+    "ersetze": "anbieterName(release.platform, release.platform)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "sender wirkt nur bei Plattform tv, und tv ist in der Auswahl ausgeschlossen (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:78 > → >=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.rang > b.rang",
+    "ersetze": "a.rang >= b.rang",
+    "zeile": 78
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "steht hinter der Prüfung mit !==, im Zweig sind die Werte ungleich, > und >= liefern dasselbe (PR 7323)"
+ },
+ {
+  "name": "shared/tages-highlight.ts:79 > → >=",
+  "aenderungen": [
+   {
+    "datei": "shared/tages-highlight.ts",
+    "suche": "a.dub > b.dub",
+    "ersetze": "a.dub >= b.dub",
+    "zeile": 79
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tages-highlight.ts"
+  ],
+  "gleichwertig": "steht hinter der Prüfung mit !==, im Zweig sind die Werte ungleich, > und >= liefern dasselbe (PR 7323)"
  }
 ]

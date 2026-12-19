@@ -730,7 +730,14 @@ export async function main(argv) {
   const zusammenfassung = (signal) => {
     const b = abbruchBericht(mutanten, zeilen, signal)
     console.log(`\n${b.zeilen.join("\n")}`)
-    if (opt.json) writeFileSync(opt.json, `${JSON.stringify(b.json, null, 2)}\n`)
+    // N-623: ein nicht beschreibbarer --json-Pfad darf den Exit 130 nicht durch eine Ausnahme ersetzen (Hinweis des Prüfers zu PR 7331).
+    if (opt.json) {
+      try {
+        writeFileSync(opt.json, `${JSON.stringify(b.json, null, 2)}\n`)
+      } catch (fehler) {
+        console.error(`mutationslaeufer: --json-Datei nicht geschrieben (${opt.json}): ${fehler instanceof Error ? fehler.message : fehler}`)
+      }
+    }
   }
   registriereSignale(process, { kinder: laufendeKinder, beendeBaum, zuruecksetzen, zusammenfassung, exit: (code) => process.exit(code) })
   try {

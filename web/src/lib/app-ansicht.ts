@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReleaseEvent, Title } from '@shared/types.ts'
 import { addDays, startOfWeek } from '@shared/time.ts'
 import type { KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -11,7 +11,7 @@ import { planeNachladen } from './start-daten.ts'
 import { eventsFuerAnsichtGen, titelFuerAnsichtGen, type FilterState } from './filters.ts'
 import { wertungNurMitVollenDaten } from './filter-wertung.ts'
 import { useSprecherAuswahl } from './sprecher.ts'
-import { titelQuelle } from './titel-quelle.ts'
+import { stabileQuelle, titelQuelle } from './titel-quelle.ts'
 import { leeresErgebnis, useZeitscheibe } from './use-zeitscheibe.ts'
 import { cacheCoversForOffline } from './pwa.ts'
 import { coverBild, KACHEL_DICHTE } from './cover.ts'
@@ -125,7 +125,11 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   const startTitel = kopfPasst ? e.nachgeladen.startTitel : undefined
   const teil = kopfPasst ? e.nachgeladen.teil : undefined
   const sprecher = useSprecherAuswahl(filters)
-  const quelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles ?? startTitel, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, startTitel, ohneSynchro, zeigeOhneSynchro, cartoons])
+  const neueQuelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles ?? startTitel, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, startTitel, ohneSynchro, zeigeOhneSynchro, cartoons])
+  /* Kommen die vollen Titel mit derselben Kennungsfolge wie die Kacheln, bleibt die Liste dieselbe (kein zweites Rechnen und Zeichnen; `stabileQuelle`). */
+  const letzteQuelle = useRef<Title[] | undefined>(undefined)
+  const quelle = stabileQuelle(letzteQuelle.current, neueQuelle, filters.search.trim() !== '')
+  letzteQuelle.current = quelle
   const { wert: titles, laeuft: titelRechnet } = useZeitscheibe(
     () => (data ? titelFuerAnsichtGen(quelle, data, filters, today, favorites, grouped, sprecher.auswahl) : leeresErgebnis(LEERE_ANSICHT)),
     [data, quelle, filters, today, favorites, grouped, sprecher.auswahl],
@@ -144,18 +148,30 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   }
 }
 
-/** Die Termine von Woche und Monat, gefiltert, samt der Tage für die Datumsauswahl. */
-export function useKalenderTermine(data: Dataset | undefined, voll: Dataset | undefined, kalenderFilters: FilterState, today: string, favorites: Set<number>, tvAus: boolean) {
+/** Die Eingaben der Terminrechnung in der Reihenfolge ihrer Abhängigkeiten (`useKalenderTermine`). */
+type TerminEingabe = [Dataset | undefined, FilterState | undefined, Dataset | undefined, string | undefined, Set<number> | undefined, boolean | undefined]
+const KEINE_TERMIN_EINGABE: TerminEingabe = [undefined, undefined, undefined, undefined, undefined, undefined]
+
+/**
+ * Die Termine von Woche und Monat, gefiltert, samt der Tage für die Datumsauswahl. Gerechnet wird nur, solange eine Kalenderansicht offen ist (`aktiv`):
+ * Die Datenbank braucht sie nicht und rechnete sie vorher im selben Zug mit (N-614). Außerhalb bleiben die Eingaben die des letzten Kalenderbesuchs,
+ * die Rechnung steht still; beim Zurückkehren rechnet nur neu, was sich seither geändert hat.
+ */
+export function useKalenderTermine(data: Dataset | undefined, voll: Dataset | undefined, kalenderFilters: FilterState, today: string, favorites: Set<number>, tvAus: boolean, aktiv: boolean) {
+  const letzte = useRef<TerminEingabe>(KEINE_TERMIN_EINGABE)
+  if (aktiv) letzte.current = [data, kalenderFilters, voll, today, favorites, tvAus]
+  const eingabe = letzte.current
   const { wert: events, veraltet: eventsVeraltet } = useZeitscheibe(
-    () => (data ? eventsFuerAnsichtGen(data, wertungNurMitVollenDaten(kalenderFilters, !!voll), today, favorites, tvAus) : leeresErgebnis(LEERE_TERMINE)),
-    [data, kalenderFilters, voll, today, favorites, tvAus],
+    () => (eingabe[0] ? eventsFuerAnsichtGen(eingabe[0], wertungNurMitVollenDaten(eingabe[1]!, !!eingabe[2]), eingabe[3]!, eingabe[4]!, eingabe[5]!) : leeresErgebnis(LEERE_TERMINE)),
+    eingabe,
     LEERE_TERMINE,
   )
   const eventListe = events.liste
+  const datenFuerTage = eingabe[0]
   /* Für die Datumsauswahl: der Bereich aus allen Terminen, die Zählung aus der gefilterten Ansicht. */
   const termintage = useMemo(
-    () => ({ alle: data ? data.events.map((e) => e.date) : [], sichtbar: eventListe.map((e) => e.date) }),
-    [data, eventListe],
+    () => ({ alle: datenFuerTage ? datenFuerTage.events.map((e) => e.date) : [], sichtbar: eventListe.map((e) => e.date) }),
+    [datenFuerTage, eventListe],
   )
   return { eventListe, eventsVeraltet, termintage }
 }

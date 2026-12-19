@@ -92,8 +92,24 @@ function schonErschienen(t: Title, alle: Release[], today: string): boolean {
   return alle.some((r) => r.platform !== 'tv' && startVon(r) <= today && releaseStatus(r, today) !== 'unbekannt')
 }
 
-/** Ein einzelner Titel. „Demnächst" gilt nur, solange er nirgends erschienen ist (`schonErschienen`). */
+/** Das letzte Ergebnis je Titel samt den Eingaben, aus denen es stammt: `alle` (die Termine des Titels) und `today`. */
+const stufeMerker = new WeakMap<Title, { alle: Release[]; today: string; stufe: Einstufung }>()
+
+/**
+ * Ein einzelner Titel, einmal je Titel, Termin-Liste und Stichtag gerechnet (die Liste der Datenbank und die Zählung der Filter fragen dieselben Titel
+ * nacheinander). Zwei leere Listen gelten als dieselbe Eingabe, denn `releasesByTitle.get(id) ?? []` legt bei jedem Aufruf eine neue an.
+ * Das Ergebnis wird nur gelesen, nie verändert.
+ */
 export function stufeTitelEin(t: Title, alle: Release[], today: string): Einstufung {
+  const alt = stufeMerker.get(t)
+  if (alt && alt.today === today && (alt.alle === alle || (alt.alle.length === 0 && alle.length === 0))) return alt.stufe
+  const stufe = stufeTitelRechnen(t, alle, today)
+  stufeMerker.set(t, { alle, today, stufe })
+  return stufe
+}
+
+/** Ein einzelner Titel. „Demnächst" gilt nur, solange er nirgends erschienen ist (`schonErschienen`). */
+function stufeTitelRechnen(t: Title, alle: Release[], today: string): Einstufung {
   const roh = stufeRoh(t, alle, today)
   if (roh.art === 'bald' && schonErschienen(t, alle, today)) return { art: 'erschienen', titelId: t.id }
   return { ...roh, titelId: t.id }

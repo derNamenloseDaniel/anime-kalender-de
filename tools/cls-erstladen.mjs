@@ -12,6 +12,7 @@ import { BASIS, ausDistLiefern } from './tempo-kern.mjs'
 import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
+import { bestandGleichstand } from './bestand-gleichstand.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
@@ -134,6 +135,9 @@ async function main() {
       if (zu) process.exitCode = 1
     }
   }
+  /* Rot ohne eigene Schuld (N-706, N-710): gemischter Bestand auf `zug` meldet sich hier mit seiner Ursache, bevor der PR verdächtigt wird. */
+  const gemischt = process.exitCode ? bestandGleichstand(wurzel) : null
+  if (gemischt) console.log(`HINWEIS: ${gemischt.text}`)
   const fehlerfaelle = await ladefehlerMessen({ dist: path.join(wurzel, 'dist'), profil: 'desktop' })
   console.log(`cls-erstladen Ladezustände: ${fehlerfaelle.length} Fälle`)
   for (const f of fehlerfaelle) {

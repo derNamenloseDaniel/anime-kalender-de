@@ -13,6 +13,7 @@ import {
   argsLesen, aufrufZaehler, bericht, blockZeit, eigenzeiten, funktionsName, laeufeZusammen, laufKennzahlen, median, nameOffset, offsetZuStelle,
   phasen, profileMedian, quelleKurz, routeHash, spanne, spitzen, tbt,
 } from './hauptthread-auswertung.mjs'
+import { speicherBeschreibung, speicherPruefen, speicherSetzen } from './hauptthread-speicher.mjs'
 
 // --- TBT und Blockierzeit
 assert.equal(blockZeit(49), 0)
@@ -147,11 +148,49 @@ for (const teil of ['3 Läufe', '4× gedrosselt', 'TBT nach FCP', '111 ms', '40�
 }
 assert.ok(bericht({ route: 'r', drossel: 1, listeSelektor: 's', profilLaeufe: 0, zusammen: z, ersteListeMedian: null, top: [], zaehler: [], fremdAbgebrochen: 0 }).includes('nie erschienen'))
 
+// --- Speicher eines wiederkehrenden Besuchers (--speicher)
+assert.equal(argsLesen(['d']).speicher, null, 'ohne Schalter: leerer Speicher')
+assert.equal(argsLesen(['d', '--speicher', 'x.json']).speicher, 'x.json')
+assert.match(argsLesen(['d', '--speicher']).fehler, /braucht einen Wert/)
+assert.deepEqual(speicherPruefen('{"a":"1","_n":"Anmerkung","b":"[1,2]"}').paare, [['a', '1'], ['b', '[1,2]']], '_-Schlüssel sind Anmerkungen')
+assert.match(speicherPruefen('{kaputt', 'k.json').fehler, /^k\.json: kein gültiges JSON/)
+assert.match(speicherPruefen('[]').fehler, /erwartet ein Objekt/)
+assert.match(speicherPruefen('null').fehler, /erwartet ein Objekt/)
+assert.match(speicherPruefen('{"a":[1]}').fehler, /Wert von „a“ muss ein Text sein .*bekam object/)
+assert.match(speicherPruefen('{"a":null}').fehler, /bekam null/)
+assert.match(speicherPruefen('{"":"x"}').fehler, /leerer Schlüssel/)
+assert.match(speicherPruefen('{"_n":"x"}').fehler, /kein Schlüssel zu setzen/)
+assert.match(speicherPruefen(JSON.stringify({ a: 'x'.repeat(200_001) })).fehler, /zu groß/)
+assert.match(speicherPruefen(JSON.stringify(Object.fromEntries(Array.from({ length: 201 }, (_, i) => [`k${i}`, 'x'])))).fehler, /201 Schlüssel/)
+assert.equal(speicherPruefen(JSON.stringify(Object.fromEntries(Array.from({ length: 200 }, (_, i) => [`k${i}`, 'x'])))).paare.length, 200, 'genau 200 Schlüssel gehen noch')
+assert.equal(speicherPruefen(JSON.stringify({ a: 'x'.repeat(200_000) })).paare.length, 1, 'genau 200000 Zeichen gehen noch')
+assert.equal(speicherBeschreibung('x.json', null), null)
+assert.deepEqual(speicherBeschreibung('x.json', [['a', '1'], ['b', '2']]), { datei: 'x.json', schluessel: ['a', 'b'] })
+{
+  const ablage = new Map([['vorhanden', 'alt']])
+  globalThis.localStorage = { getItem: (k) => ablage.get(k) ?? null, setItem: (k, v) => void ablage.set(k, v) }
+  speicherSetzen([['vorhanden', 'neu'], ['frisch', 'x']])
+  assert.deepEqual([...ablage], [['vorhanden', 'alt'], ['frisch', 'x']], 'setzt nur fehlende Schlüssel, überschreibt nichts')
+  globalThis.localStorage = { getItem: () => { throw new Error('gesperrt') }, setItem: () => undefined }
+  speicherSetzen([['a', '1']]) // wirft nicht
+  delete globalThis.localStorage
+}
+const vorlage = speicherPruefen(readFileSync(new URL('./hauptthread-speicher-wiederkehrer.json', import.meta.url), 'utf8'), 'Vorlage')
+assert.ok(!vorlage.fehler, `Vorlage gültig: ${vorlage.fehler}`)
+const vp = Object.fromEntries(vorlage.paare.filter(([k]) => k !== 'theme').map(([k, v]) => [k, JSON.parse(v)]))
+assert.ok(Object.keys(vp.gesehenBis).length >= 30, 'Vorlage: mindestens 30 „gesehen“-Einträge')
+assert.ok(vp.favorites.length >= 10 && vp.favorites.every((id) => id in vp.gesehenBis), 'Vorlage: 10 Favoriten, alle auch gesehen')
+assert.ok(vp.hidden.every((id) => !vp.favorites.includes(id)), 'Vorlage: keine Kennung zugleich ausgeblendet und Favorit')
+assert.ok(Object.keys(vp['favorites:seit']).every((id) => vp.favorites.includes(Number(id))), 'Datum nur zu Favoriten')
+assert.ok(bericht({ route: 'r', drossel: 1, listeSelektor: 's', profilLaeufe: 0, zusammen: z, ersteListeMedian: 1, top: [], zaehler: [], fremdAbgebrochen: 0, speicher: { datei: 'v.json', schluessel: ['a', 'b'] } }).includes('Speicher: v.json (2 Schlüssel: a, b)'))
+assert.ok(bericht({ route: 'r', drossel: 1, listeSelektor: 's', profilLaeufe: 0, zusammen: z, ersteListeMedian: 1, top: [], zaehler: [], fremdAbgebrochen: 0, speicher: null }).includes('Speicher: leer'))
+
 console.log('hauptthread-messen.test: ok')
 
 // --- Verdrahtung des Browserteils (Quelltext): nutzt die getestete Auswertung, kein Server, kein Fenster, kein Netz nach außen
 const quelle = readFileSync(new URL('./hauptthread-messen.mjs', import.meta.url), 'utf8').replace(/^\/\*\*[\s\S]*?\*\/\n/, '').replace(/^\s*\/\/.*$/gm, '')
 assert.match(quelle, /from '\.\/hauptthread-auswertung\.mjs'/, 'hauptthread-messen.mjs rechnet nur über die Auswertung')
+assert.match(quelle, /addInitScript\(speicherSetzen, einst\.paare\)/, 'der geprüfte Speicher wird vor dem ersten Laden gesetzt')
 assert.match(quelle, /page\.route\('\*\*\/\*'/)
 assert.match(quelle, /headless: true/)
 assert.match(quelle, /route\.abort\(\)/, 'fremde Adressen werden abgebrochen')

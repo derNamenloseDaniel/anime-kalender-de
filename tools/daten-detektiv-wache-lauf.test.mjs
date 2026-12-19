@@ -38,6 +38,9 @@ try {
   })
   assert.deepEqual(JSON.parse(lauf(['--wache'], '2026-12-05')[0]).liste.map((b) => `${b.art} ${b.schluessel}`), ['abgelaufen a', 'abgelaufen x', 'tot weg'], 'ein späteres heute lässt auch a ablaufen')
   assert.deepEqual(datei(), start, '--wache schreibt nichts')
+  const mitOffen = []
+  wacheLauf(regeln, heute, ['--wache'], pfad, (z) => mitOffen.push(z), undefined, { 'DD-02': new Set(['b']) })
+  assert.deepEqual(JSON.parse(mitOffen[0]).neu, [], 'die offene Liste erreicht die Wache-Zeile: b ist nicht mehr neu')
 
   // ohne --neue-aufnehmen: Datei wird nur kleiner (weg fällt), Bekanntes behält seinen Eintrag
   assert.deepEqual(lauf(['--bekannt-schreiben']), ['Bekannt: 3 Schlüssel in 2 Regeln geschrieben'])

@@ -14,8 +14,9 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
-const quelle = readFileSync(__dirname + '/kontext.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/box.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/titel-bindung.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/melde-sperre.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-stand.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-seitentitel.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-stand-ziele.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-region.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-meldung-koerper.js', 'utf8') + String.fromCharCode(10) +readFileSync(__dirname + '/prime-fassungen.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-treffer-kopf.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-listen-zeilen.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-briefkasten.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-seiten-lage.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon-knopf-ungeladen.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/amazon-bericht.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/amazon.js', 'utf8')
+const quelle = readFileSync(__dirname + '/kontext.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/box.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/titel-bindung.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/melde-sperre.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-stand.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-seitentitel.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-stand-ziele.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-durchgang-suche.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-region.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-meldung-koerper.js', 'utf8') + String.fromCharCode(10) +readFileSync(__dirname + '/prime-fassungen.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-treffer-kopf.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-listen-zeilen.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-briefkasten.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/prime-seiten-lage.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/amazon-knopf-zeichnen.js', 'utf8') + readFileSync(__dirname + '/amazon-knopf-ungeladen.js', 'utf8') + String.fromCharCode(10) + readFileSync(__dirname + '/amazon-bericht.js', 'utf8') + String.fromCharCode(10) + amazonQuelltext()
 
 const SUCHLISTE = {
   'https://www.amazon.de/s?k=Cowboy%20Bebop&i=instant-video': {
@@ -374,7 +375,7 @@ function suchDom(gruppen) {
   ausgeschnitten und in einem eigenen Kontext ausgewertet. Der Ausschnitt ist
   wörtlich derselbe Quelltext; ändert er sich, ändert sich der Test mit.
 */
-const quelltext = require('node:fs').readFileSync(__dirname + '/amazon.js', 'utf8') + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
+const quelltext = amazonQuelltext() + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
 /* `beurteileTreffer` ruft die Kopf-Regel aus der eigenen Datei — der Ausschnitt sieht nur den echten globalThis. */
 vm.runInThisContext(require('node:fs').readFileSync(__dirname + '/prime-treffer-kopf.js', 'utf8'))
 function schneide(name) {
@@ -577,7 +578,7 @@ pruefe('ohne jede Karte bleibt der Befund unklar', nichtsGelesen.befund.art === 
   27.08.2026, an „Angels of Death" gemessen und gegengeprüft).
 */
 {
-  const quelle = require('node:fs').readFileSync(__dirname + '/amazon.js', 'utf8')
+  const quelle = amazonQuelltext()
   const zeile = /const ohneParameter = (.+)/.exec(quelle)?.[1]
   pruefe('ohneParameter ist gebaut', Boolean(zeile), zeile)
   const ohneParameter = new Function('return ' + zeile)()
@@ -687,7 +688,7 @@ pruefe('eine andere Jahresfassung zaehlt nicht als genauer Treffer', fremdesJahr
   erste Staffel für Auftraege, die eine spaetere meinten.
 */
 {
-  const q = readFileSync(__dirname + '/amazon.js', 'utf8') + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
+  const q = amazonQuelltext() + readFileSync(__dirname + '/prime-titel-abgleich.js', 'utf8')
   const a = q.indexOf('  const staffelImTitel = (t) => {')
   const b = q.indexOf('\n  }', a)
   const staffelImTitel = new Function(q.slice(a, b + 4) + '; return staffelImTitel')()

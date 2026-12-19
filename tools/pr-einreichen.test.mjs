@@ -89,7 +89,7 @@ const git = (ordner, ...args) => {
  * Ein Szenario im frischen Wegwerf-Ordner; Rückgabe: Ausgang des Skripts, gh-Aufrufe, übergebener PR_TEXT und PR_BASIS, Zweige des Remotes, Label.
  * `zug`: 'an'/'aus' legt tools/zug-aktiv.mjs samt Schalterdatei ab (ohne: Werkzeug fehlt, gilt aus); `zweigeOrigin`, `prBasis`, `label` steuern die Attrappe.
  */
-function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '', ziel = '', titel = 'Titel', text = 'Text', betreff = [] } = {}) {
+function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, basis, tools = true, repo, konto = '', prs = '0', zug, vorn = [], zweigeOrigin = 'zug', prBasis = '', label = '', ziel = '', titel = 'Titel', text = 'Text', betreff = [], flach = '' } = {}) {
   const wurzel = mkdtempSync(join(tmpdir(), 'pr-einreichen-'))
   try {
     const remote = join(wurzel, 'remote.git')
@@ -127,6 +127,13 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     writeFileSync(join(bin, 'gh-attrappe.mjs'), ATTRAPPE)
     writeFileSync(join(bin, 'gh'), `#!/bin/sh\nexec "${process.execPath}" "${join(bin, 'gh-attrappe.mjs')}" "$@"\n`)
     chmodSync(join(bin, 'gh'), 0o755)
+    // Flacher Klon (19.12.2026): git-Ersatz im PATH meldet „flach“, protokolliert fetch-Aufrufe und lässt --unshallow gelingen ('ja') oder scheitern ('scheitert'); alles andere geht ans echte git.
+    if (flach) {
+      const echtes = spawnSync('sh', ['-c', 'command -v git'], { encoding: 'utf8', timeout: 20000 }).stdout.trim()
+      const fehl = flach === 'scheitert' ? 1 : 0
+      writeFileSync(join(bin, 'git'), `#!/bin/sh\ncase "$*" in\n  "rev-parse --is-shallow-repository") echo true; exit 0 ;;\n  fetch*) echo "$*" >> "${ablage}/fetch.log"; case "$*" in *--unshallow*) exit ${fehl} ;; *) exit 0 ;; esac ;;\nesac\nexec "${echtes}" "$@"\n`)
+      chmodSync(join(bin, 'git'), 0o755)
+    }
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, ATTRAPPE_ORDNER: ablage, ATTRAPPE_PR_VORHANDEN: vorhanden ? '1' : '0', ATTRAPPE_ZWEIG: zweig, ATTRAPPE_KONTO: konto, ATTRAPPE_PRS: prs, ATTRAPPE_REPO_PFAD: repo === undefined ? 'repos/{owner}/{repo}' : `repos/${repo.wert}` }
     Object.assign(env, { ATTRAPPE_ZWEIGE: zweigeOrigin, ATTRAPPE_PR_BASIS: prBasis, ATTRAPPE_LABEL: label })
     delete env.PR_BASIS
@@ -140,7 +147,7 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     const aufrufe = existsSync(join(ablage, 'aufrufe.jsonl')) ? readFileSync(join(ablage, 'aufrufe.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((z) => JSON.parse(z)) : []
     const ablageText = (name) => (existsSync(join(ablage, name)) ? readFileSync(join(ablage, name), 'utf8') : null)
     const zweige = spawnSync('git', ['branch', '--list'], { cwd: remote, encoding: 'utf8', timeout: 20000 }).stdout.trim()
-    return { exit: r.status, aus: r.stdout + r.stderr, aufrufe, prText: ablageText('pr_text'), prBasis: ablageText('pr_basis'), label: ablageText('label'), ziel: ablageText('ziel'), zweige }
+    return { exit: r.status, aus: r.stdout + r.stderr, aufrufe, prText: ablageText('pr_text'), prBasis: ablageText('pr_basis'), label: ablageText('label'), fetches: ablageText('fetch.log'), ziel: ablageText('ziel'), zweige }
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }
@@ -323,6 +330,49 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
   }
 }
 
+// Titel einzeilig und höchstens 120 Zeichen (N-667, PR 7390: der ganze PR-Text ging als Titel durch): sonst gilt der Rückfall (erste Textzeile, Commit-Betreff, Abbruch)
+{
+  const titelAn = (s) => anlegen(s.aufrufe)[0]?.find((x) => x.startsWith('title='))
+  const lang = (n) => 'a'.repeat(n)
+  for (const titel of ['Zeile eins\nZeile zwei', 'Kopf des Textes\n\nAbsatz', 'Titel mit Ende\n']) {
+    const m = szenario({ titel, text: 'Gute Textzeile\nRest' })
+    assert.equal(m.exit, 0, m.aus)
+    assert.equal(titelAn(m), 'title=Gute Textzeile', `mehrzeiliger Titel (${JSON.stringify(titel)}): erste Textzeile gilt`)
+    assert.match(m.aus, /Titel „.*“ ist der Zweigname; übernommen aus der ersten Zeile des PR-Texts: Gute Textzeile/s, 'Ersetzung wird gesagt')
+  }
+  for (const n of [121, 300]) {
+    const z = szenario({ titel: lang(n), text: 'Kurzer Text' })
+    assert.equal(z.exit, 0, z.aus)
+    assert.equal(titelAn(z), 'title=Kurzer Text', `Titel mit ${n} Zeichen: erste Textzeile gilt`)
+  }
+  for (const n of [1, 119, 120]) {
+    const g = szenario({ titel: lang(n), text: 'Anderer Text' })
+    assert.equal(g.exit, 0, g.aus)
+    assert.equal(titelAn(g), `title=${lang(n)}`, `Titel mit ${n} Zeichen bleibt`)
+    assert.doesNotMatch(g.aus, /ist der Zweigname/, 'gültiger Titel: keine Ersetzung')
+  }
+  // vertauscht: der PR-Text steht als Titel, der Titel als Text
+  const vollerText = 'Ergebnis in einer Zeile\n\n- Datei a.txt geändert\n- Test ergänzt'
+  const v = szenario({ titel: vollerText, text: 'fix: Titel einzeilig' })
+  assert.equal(v.exit, 0, v.aus)
+  assert.equal(titelAn(v), 'title=fix: Titel einzeilig', 'vertauscht (Text als Titel): erste Textzeile gilt')
+  assert.equal(v.prText, 'fix: Titel einzeilig', 'Vorprüfung bekommt den Text unverändert')
+  const v2 = szenario({ titel: lang(150) + '\n' + lang(30), text: 'fix: anderer Titel' })
+  assert.equal(titelAn(v2), 'title=fix: anderer Titel', 'vertauscht, zweites Glied')
+  // erste Textzeile selbst zu lang oder Text leer: Commit-Betreff, sonst Abbruch
+  const b = szenario({ titel: 'Zeile eins\nZeile zwei', text: lang(121) + '\nRest', betreff: ['Erster Betreff des Zweigs'], zug: 'an' })
+  assert.equal(b.exit, 0, b.aus)
+  assert.equal(titelAn(b), 'title=Erster Betreff des Zweigs', 'erste Textzeile über 120 Zeichen: Commit-Betreff gilt')
+  const b2 = szenario({ titel: lang(125), text: '', betreff: ['Betreff bei leerem Text'], zug: 'an' })
+  assert.equal(titelAn(b2), 'title=Betreff bei leerem Text', 'Titel zu lang, Text leer: Commit-Betreff gilt')
+  for (const [titel, text] of [['Zeile eins\nZeile zwei', lang(121)], [lang(121), '']]) {
+    const a = szenario({ titel, text })
+    assert.equal(a.exit, 1, a.aus)
+    assert.equal(a.zweige, '', 'nichts gepusht')
+    assert.equal(anlegen(a.aufrufe).length, 0, 'nichts angelegt')
+  }
+}
+
 // --- Ziel-Tag (Daniel, 13.12.2026): Label ziel-<name> aus der Kategorie, PR_ZIEL überschreibt, unbekanntes PR_ZIEL bricht vor dem Push ab ---
 {
   assert.equal(szenario({ zweig: 'fix/test' }).ziel, 'ziel-fehlerfrei', 'fix → fehlerfrei')
@@ -335,5 +385,19 @@ const suche = (aufrufe) => aufrufe.filter((a) => a.includes('search/issues'))
   const ohne = szenario({ zweig: 'fix/test', label: 'fehler' })
   assert.equal(ohne.exit, 0, 'Label scheitert: nur Warnung, PR steht')
   assert.match(ohne.aus, /⚠ Label ziel-fehlerfrei an PR 4711 nicht gesetzt/)
+}
+// --- Flacher Klon (19.12.2026): vor der Vorprüfung einmal --unshallow, danach main und zug; scheitert das, Meldung statt stillem Abbruch ---
+{
+  const voll = szenario({ zweig: 'fix/test' })
+  assert.equal(voll.exit, 0, voll.aus)
+  assert.doesNotMatch(voll.fetches ?? '', /unshallow/, 'voller Klon: kein --unshallow')
+  const ja = szenario({ zweig: 'fix/test', flach: 'ja' })
+  assert.equal(ja.exit, 0, ja.aus)
+  assert.deepEqual((ja.fetches ?? '').trim().split('\n'), ['fetch -q --unshallow origin', 'fetch -q origin main zug'], 'flach: erst unshallow, dann main und zug (je einmal)')
+  assert.doesNotMatch(ja.aus, /scheiterte/, 'Erfolg: keine Warnung')
+  const nein = szenario({ zweig: 'fix/test', flach: 'scheitert' })
+  assert.equal(nein.exit, 0, 'Vorprüfung entscheidet weiter')
+  assert.match(nein.aus, /flach und 'git fetch --unshallow origin' scheiterte/, 'gescheitertes unshallow wird gemeldet')
+  assert.match(nein.fetches ?? '', /fetch -q origin main zug/, 'nach gescheitertem unshallow wird trotzdem aufgefrischt')
 }
 console.log('pr-einreichen.test: Szenarien grün (nur REST, Vorprüfung vor Push, Basis, bestehender PR, main, Repo aus der Umgebung, Notbremse 404, Tagesgrenze, Sammelzug an/aus, --ausnahme, strenge Attrappe)')

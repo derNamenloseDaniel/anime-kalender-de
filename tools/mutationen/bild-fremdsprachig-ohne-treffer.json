@@ -1,0 +1,133 @@
+[
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:72 miss nicht mehr verlangt (jeder Titel ohne Kennung)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (!z || z.tmdbId || z.miss !== true || z.suchfehler) continue",
+        "ersetze": "if (!z || z.tmdbId || z.suchfehler) continue",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:72 suchfehler zählt als Beleg",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (!z || z.tmdbId || z.miss !== true || z.suchfehler) continue",
+        "ersetze": "if (!z || z.tmdbId || z.miss !== true) continue",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:72 eigene Kennung zählt als ohne Treffer",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (!z || z.tmdbId || z.miss !== true || z.suchfehler) continue",
+        "ersetze": "if (!z || z.miss !== true || z.suchfehler) continue",
+        "zeile": 72
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:73 nie gesuchtes Plakat zählt als leer",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (plakat(t.id) !== null || (t.coverImage ?? '').includes('image.tmdb.org')) continue",
+        "ersetze": "if (plakat(t.id) === undefined && false || (t.coverImage ?? '').includes('image.tmdb.org')) continue",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:73 TMDB-Cover (verworfene Kennung) zählt als ohne Treffer",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (plakat(t.id) !== null || (t.coverImage ?? '').includes('image.tmdb.org')) continue",
+        "ersetze": "if (plakat(t.id) !== null) continue",
+        "zeile": 73
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:74 Grund unsicher fällt nicht aus dem Beleg",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "if (GRUND_MIT_WERK.has(grund[String(t.id)]?.grund ?? '')) continue",
+        "ersetze": "if (false) continue",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts",
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/banner-serienbild.ts:55 Grund kein Plakat fehlt in der Ausnahmeliste",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/banner-serienbild.ts",
+        "suche": "new Set(['unsicher', 'mehrere Kandidaten', 'kein Plakat'])",
+        "ersetze": "new Set(['unsicher', 'mehrere Kandidaten'])",
+        "zeile": 55
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-banner-serienbild.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts:61 Titel ohne Treffer fehlen im Banner-Leser",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": ", ...ohneTmdbTreffer(titel, serienDaten().zuordnung, plakatBestand, readJson('data/tmdb-poster-grund.json', {}))",
+        "ersetze": "",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  },
+  {
+    "name": "pipeline/bau/13-12-maengel.ts:61 Gründe fehlen im Banner-Leser (leere Datei)",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/13-12-maengel.ts",
+        "suche": "plakatBestand, readJson('data/tmdb-poster-grund.json', {}))",
+        "ersetze": "plakatBestand, {})",
+        "zeile": 61
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-maengel-bau-lauf.ts"
+    ]
+  }
+]

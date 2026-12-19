@@ -1,0 +1,1746 @@
+[
+ {
+  "name": "pipeline/lib/dub-lesart.ts:28 Parameter am Aufrufort entfernt Set (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "new Set(['dubAbgeleitet', 'istLautAnbieter'])",
+    "ersetze": "new Set()",
+    "zeile": 28
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:35 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return ts.isParenthesizedExpression(e) ? ohneKlammern(e.expression) : e",
+    "ersetze": "{ if (false) return ts.isParenthesizedExpression(e) ? ohneKlammern(e.expression) : e }",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:35 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isParenthesizedExpression(e) ? ohneKlammern(e.expression) : e",
+    "ersetze": "ts.isParenthesizedExpression(e) ? e : ohneKlammern(e.expression)",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:35 Parameter am Aufrufort entfernt ts.isParenthesizedExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isParenthesizedExpression(e)",
+    "ersetze": "ts.isParenthesizedExpression()",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:35 Parameter am Aufrufort entfernt ohneKlammern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ohneKlammern(e.expression)",
+    "ersetze": "ohneKlammern()",
+    "zeile": 35
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:39 Parameter am Aufrufort entfernt ohneKlammern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ohneKlammern(e)",
+    "ersetze": "ohneKlammern()",
+    "zeile": 39
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:40 Parameter am Aufrufort entfernt ts.isPropertyAccessExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isPropertyAccessExpression(n)",
+    "ersetze": "ts.isPropertyAccessExpression()",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:40 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "n.name.text === 'dub'",
+    "ersetze": "n.name.text !== 'dub'",
+    "zeile": 40
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:41 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) && n.argumentExpression.text === 'dub'",
+    "ersetze": "{ if (false) return ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) && n.argumentExpression.text === 'dub' }",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:41 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) && n.argumentExpression.text === 'dub'",
+    "ersetze": "ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression) || n.argumentExpression.text === 'dub'",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:41 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isElementAccessExpression(n) && ts.isStringLiteralLike(n.argumentExpression)",
+    "ersetze": "ts.isElementAccessExpression(n) || ts.isStringLiteralLike(n.argumentExpression)",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:41 Parameter am Aufrufort entfernt ts.isElementAccessExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isElementAccessExpression(n)",
+    "ersetze": "ts.isElementAccessExpression()",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:41 Parameter am Aufrufort entfernt ts.isStringLiteralLike (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isStringLiteralLike(n.argumentExpression)",
+    "ersetze": "ts.isStringLiteralLike()",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:41 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "n.argumentExpression.text === 'dub'",
+    "ersetze": "n.argumentExpression.text !== 'dub'",
+    "zeile": 41
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:45 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return ohneKlammern(e).kind === art",
+    "ersetze": "{ if (false) return ohneKlammern(e).kind === art }",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:45 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ohneKlammern(e).kind === art",
+    "ersetze": "ohneKlammern(e).kind !== art",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:45 Parameter am Aufrufort entfernt ohneKlammern (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ohneKlammern(e)",
+    "ersetze": "ohneKlammern()",
+    "zeile": 45
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:51 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "k !== ts.SyntaxKind.EqualsEqualsEqualsToken && k !== ts.SyntaxKind.EqualsEqualsToken",
+    "ersetze": "k !== ts.SyntaxKind.EqualsEqualsEqualsToken || k !== ts.SyntaxKind.EqualsEqualsToken",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:51 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "k !== ts.SyntaxKind.EqualsEqualsEqualsToken",
+    "ersetze": "k === ts.SyntaxKind.EqualsEqualsEqualsToken",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:51 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "k !== ts.SyntaxKind.EqualsEqualsToken",
+    "ersetze": "k === ts.SyntaxKind.EqualsEqualsToken",
+    "zeile": 51
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return (istDubZugriff(n.left) && istLiteral(n.right, wahr)) || (istLiteral(n.left, wahr) && istDubZugriff(n.right))",
+    "ersetze": "{ if (false) return (istDubZugriff(n.left) && istLiteral(n.right, wahr)) || (istLiteral(n.left, wahr) && istDubZugriff(n.right)) }",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "(istDubZugriff(n.left) && istLiteral(n.right, wahr)) || (istLiteral(n.left, wahr) && istDubZugriff(n.right))",
+    "ersetze": "(istDubZugriff(n.left) && istLiteral(n.right, wahr)) && (istLiteral(n.left, wahr) && istDubZugriff(n.right))",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istDubZugriff(n.left) && istLiteral(n.right, wahr)",
+    "ersetze": "istDubZugriff(n.left) || istLiteral(n.right, wahr)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Parameter am Aufrufort entfernt istDubZugriff (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istDubZugriff(n.left)",
+    "ersetze": "istDubZugriff()",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Argumente getauscht istLiteral",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.right, wahr)",
+    "ersetze": "istLiteral(wahr, n.right)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Parameter am Aufrufort entfernt istLiteral (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.right, wahr)",
+    "ersetze": "istLiteral(wahr)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Parameter am Aufrufort entfernt istLiteral (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.right, wahr)",
+    "ersetze": "istLiteral(n.right)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Argument → Nachbar istLiteral (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.right, wahr)",
+    "ersetze": "istLiteral(wahr, wahr)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Argument → Nachbar istLiteral (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.right, wahr)",
+    "ersetze": "istLiteral(n.right, n.right)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.left, wahr) && istDubZugriff(n.right)",
+    "ersetze": "istLiteral(n.left, wahr) || istDubZugriff(n.right)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Argumente getauscht istLiteral",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.left, wahr)",
+    "ersetze": "istLiteral(wahr, n.left)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Parameter am Aufrufort entfernt istLiteral (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.left, wahr)",
+    "ersetze": "istLiteral(wahr)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Parameter am Aufrufort entfernt istLiteral (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.left, wahr)",
+    "ersetze": "istLiteral(n.left)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Argument → Nachbar istLiteral (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.left, wahr)",
+    "ersetze": "istLiteral(wahr, wahr)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Argument → Nachbar istLiteral (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istLiteral(n.left, wahr)",
+    "ersetze": "istLiteral(n.left, n.left)",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:53 Parameter am Aufrufort entfernt istDubZugriff (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "istDubZugriff(n.right)",
+    "ersetze": "istDubZugriff()",
+    "zeile": 53
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:59 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "p.parent && !ts.isSourceFile(p.parent)",
+    "ersetze": "p.parent || !ts.isSourceFile(p.parent)",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:59 Parameter am Aufrufort entfernt ts.isSourceFile (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isSourceFile(p.parent)",
+    "ersetze": "ts.isSourceFile()",
+    "zeile": 59
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:60 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "p = p.parent",
+    "ersetze": "{ if (false) p = p.parent }",
+    "zeile": 60
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:61 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isFunctionDeclaration(p) || ts.isMethodDeclaration(p)",
+    "ersetze": "ts.isFunctionDeclaration(p) && ts.isMethodDeclaration(p)",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:61 Parameter am Aufrufort entfernt ts.isFunctionDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isFunctionDeclaration(p)",
+    "ersetze": "ts.isFunctionDeclaration()",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:61 Parameter am Aufrufort entfernt ts.isMethodDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isMethodDeclaration(p)",
+    "ersetze": "ts.isMethodDeclaration()",
+    "zeile": 61
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:62 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "(ts.isArrowFunction(p) || ts.isFunctionExpression(p)) && ts.isVariableDeclaration(p.parent)",
+    "ersetze": "(ts.isArrowFunction(p) || ts.isFunctionExpression(p)) || ts.isVariableDeclaration(p.parent)",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:62 || → &&",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isArrowFunction(p) || ts.isFunctionExpression(p)",
+    "ersetze": "ts.isArrowFunction(p) && ts.isFunctionExpression(p)",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:62 Parameter am Aufrufort entfernt ts.isArrowFunction (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isArrowFunction(p)",
+    "ersetze": "ts.isArrowFunction()",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:62 Parameter am Aufrufort entfernt ts.isFunctionExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isFunctionExpression(p)",
+    "ersetze": "ts.isFunctionExpression()",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:62 Parameter am Aufrufort entfernt ts.isVariableDeclaration (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isVariableDeclaration(p.parent)",
+    "ersetze": "ts.isVariableDeclaration()",
+    "zeile": 62
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:64 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return p",
+    "ersetze": "{ if (false) return p }",
+    "zeile": 64
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:69 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isIdentifier(wurzel) && BEZEICHNER.has(wurzel.text)",
+    "ersetze": "ts.isIdentifier(wurzel) || BEZEICHNER.has(wurzel.text)",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:69 Parameter am Aufrufort entfernt ts.isIdentifier (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isIdentifier(wurzel)",
+    "ersetze": "ts.isIdentifier()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:69 Parameter am Aufrufort entfernt BEZEICHNER.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "BEZEICHNER.has(wurzel.text)",
+    "ersetze": "BEZEICHNER.has()",
+    "zeile": 69
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined)) === true",
+    "ersetze": "{ if (false) return ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined)) === true }",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 === → !==",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined)) === true",
+    "ersetze": "ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined)) !== true",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 Argumente getauscht ts.forEachChild",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined))",
+    "ersetze": "ts.forEachChild((k) => (hatBezeichner(k) ? true : undefined), wurzel)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 Parameter am Aufrufort entfernt ts.forEachChild (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined))",
+    "ersetze": "ts.forEachChild((k) => (hatBezeichner(k) ? true : undefined))",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 Parameter am Aufrufort entfernt ts.forEachChild (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(wurzel, (k) => (hatBezeichner(k) ? true : undefined))",
+    "ersetze": "ts.forEachChild(wurzel)",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "hatBezeichner(k) ? true : undefined",
+    "ersetze": "hatBezeichner(k) ? undefined : true",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:70 Parameter am Aufrufort entfernt hatBezeichner (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "hatBezeichner(k)",
+    "ersetze": "hatBezeichner()",
+    "zeile": 70
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:75 Parameter am Aufrufort entfernt MARKE_MIT_GRUND.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "MARKE_MIT_GRUND.test(zeilen[zeile0] ?? '')",
+    "ersetze": "MARKE_MIT_GRUND.test()",
+    "zeile": 75
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:76 Parameter am Aufrufort entfernt REINE_MARKE.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "REINE_MARKE.test(zeilen[zeile0 - 1] ?? '')",
+    "ersetze": "REINE_MARKE.test()",
+    "zeile": 76
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:76 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 76,
+    "nr": 1
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:76 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 76,
+    "nr": 2
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:77 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return undefined",
+    "ersetze": "{ if (false) return undefined }",
+    "zeile": 77
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ],
+  "gleichwertig": "Die Funktion endet ohne Rückgabe mit undefined; ein Fall-through liefert dasselbe undefined."
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Argumente getauscht ts.createSourceFile",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(text, 'x.ts', ts.ScriptTarget.Latest, true)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Parameter am Aufrufort entfernt ts.createSourceFile (1. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile(text, ts.ScriptTarget.Latest, true)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Parameter am Aufrufort entfernt ts.createSourceFile (2. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile('x.ts', ts.ScriptTarget.Latest, true)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Parameter am Aufrufort entfernt ts.createSourceFile (3. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile('x.ts', text, true)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Parameter am Aufrufort entfernt ts.createSourceFile (4. von 4)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Argument → Nachbar ts.createSourceFile (2. durch 3.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile('x.ts', ts.ScriptTarget.Latest, ts.ScriptTarget.Latest, true)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:82 Argument → Nachbar ts.createSourceFile (3. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true)",
+    "ersetze": "ts.createSourceFile('x.ts', text, text, true)",
+    "zeile": 82
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:83 Parameter am Aufrufort entfernt text.split (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "text.split('\\n')",
+    "ersetze": "text.split()",
+    "zeile": 83
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:87 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isBinaryExpression(n) && liestAlsJa(n)",
+    "ersetze": "ts.isBinaryExpression(n) || liestAlsJa(n)",
+    "zeile": 87
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:87 Parameter am Aufrufort entfernt ts.isBinaryExpression (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.isBinaryExpression(n)",
+    "ersetze": "ts.isBinaryExpression()",
+    "zeile": 87
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:87 Parameter am Aufrufort entfernt liestAlsJa (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "liestAlsJa(n)",
+    "ersetze": "liestAlsJa()",
+    "zeile": 87
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:88 Parameter am Aufrufort entfernt quelle.getLineAndCharacterOfPosition (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "quelle.getLineAndCharacterOfPosition(n.getStart(quelle))",
+    "ersetze": "quelle.getLineAndCharacterOfPosition()",
+    "zeile": 88
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:88 Parameter am Aufrufort entfernt n.getStart (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "n.getStart(quelle)",
+    "ersetze": "n.getStart()",
+    "zeile": 88
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ],
+  "gleichwertig": "Der Syntaxbaum ist mit Eltern-Verweisen gebaut; getStart() findet die Quelldatei selbst, gleiches Ergebnis wie mit Argument."
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:89 Argumente getauscht deckendeMarke",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "deckendeMarke(zeilen, zeile)",
+    "ersetze": "deckendeMarke(zeile, zeilen)",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:89 Parameter am Aufrufort entfernt deckendeMarke (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "deckendeMarke(zeilen, zeile)",
+    "ersetze": "deckendeMarke(zeile)",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:89 Parameter am Aufrufort entfernt deckendeMarke (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "deckendeMarke(zeilen, zeile)",
+    "ersetze": "deckendeMarke(zeilen)",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:89 Argument → Nachbar deckendeMarke (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "deckendeMarke(zeilen, zeile)",
+    "ersetze": "deckendeMarke(zeile, zeile)",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:89 Argument → Nachbar deckendeMarke (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "deckendeMarke(zeilen, zeile)",
+    "ersetze": "deckendeMarke(zeilen, zeilen)",
+    "zeile": 89
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:90 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "marke !== undefined",
+    "ersetze": "marke === undefined",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:90 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "genutzt.add(marke)",
+    "ersetze": "void 0",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:90 Parameter am Aufrufort entfernt genutzt.add (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "genutzt.add(marke)",
+    "ersetze": "genutzt.add()",
+    "zeile": 90
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "lesungen.push({ zeile: zeile + 1, beachtet: hatBezeichner(umfeld(n)), marke: marke !== undefined })",
+    "ersetze": "void 0",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Parameter am Aufrufort entfernt lesungen.push (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "lesungen.push({ zeile: zeile + 1, beachtet: hatBezeichner(umfeld(n)), marke: marke !== undefined })",
+    "ersetze": "lesungen.push()",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Objekt-Eigenschaft entfernt zeile",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "zeile: zeile + 1",
+    "ersetze": "...{}",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Zahl 1 → 0",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "1",
+    "ersetze": "0",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Objekt-Eigenschaft entfernt beachtet",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "beachtet: hatBezeichner(umfeld(n))",
+    "ersetze": "...{}",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Parameter am Aufrufort entfernt hatBezeichner (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "hatBezeichner(umfeld(n))",
+    "ersetze": "hatBezeichner()",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Parameter am Aufrufort entfernt umfeld (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "umfeld(n)",
+    "ersetze": "umfeld()",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 Objekt-Eigenschaft entfernt marke",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "marke: marke !== undefined",
+    "ersetze": "...{}",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:91 !== → ===",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "marke !== undefined",
+    "ersetze": "marke === undefined",
+    "zeile": 91
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:93 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(n, besuche)",
+    "ersetze": "void 0",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:93 Argumente getauscht ts.forEachChild",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(n, besuche)",
+    "ersetze": "ts.forEachChild(besuche, n)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:93 Parameter am Aufrufort entfernt ts.forEachChild (1. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(n, besuche)",
+    "ersetze": "ts.forEachChild(besuche)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:93 Parameter am Aufrufort entfernt ts.forEachChild (2. von 2)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(n, besuche)",
+    "ersetze": "ts.forEachChild(n)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:93 Argument → Nachbar ts.forEachChild (1. durch 2.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(n, besuche)",
+    "ersetze": "ts.forEachChild(besuche, besuche)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:93 Argument → Nachbar ts.forEachChild (2. durch 1.)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "ts.forEachChild(n, besuche)",
+    "ersetze": "ts.forEachChild(n, n)",
+    "zeile": 93
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:95 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "besuche(quelle)",
+    "ersetze": "void 0",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:95 Parameter am Aufrufort entfernt besuche (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "besuche(quelle)",
+    "ersetze": "besuche()",
+    "zeile": 95
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:96 Parameter am Aufrufort entfernt zeilen.flatMap (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "zeilen.flatMap((z, i) => (MARKE_ZEILE.test(z) ? [i] : []))",
+    "ersetze": "zeilen.flatMap()",
+    "zeile": 96
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:96 ?: Zweige vertauscht",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "MARKE_ZEILE.test(z) ? [i] : []",
+    "ersetze": "MARKE_ZEILE.test(z) ? [] : [i]",
+    "zeile": 96
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:96 Parameter am Aufrufort entfernt MARKE_ZEILE.test (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "MARKE_ZEILE.test(z)",
+    "ersetze": "MARKE_ZEILE.test()",
+    "zeile": 96
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:97 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return { lesungen, marken: markenZeilen.length, tote: markenZeilen.filter((i) => !genutzt.has(i)).length }",
+    "ersetze": "{ if (false) return { lesungen, marken: markenZeilen.length, tote: markenZeilen.filter((i) => !genutzt.has(i)).length } }",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:97 Objekt-Eigenschaft entfernt lesungen",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "lesungen",
+    "ersetze": "...{}",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:97 Objekt-Eigenschaft entfernt marken",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "marken: markenZeilen.length",
+    "ersetze": "...{}",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:97 Objekt-Eigenschaft entfernt tote",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "tote: markenZeilen.filter((i) => !genutzt.has(i)).length",
+    "ersetze": "...{}",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:97 Parameter am Aufrufort entfernt markenZeilen.filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "markenZeilen.filter((i) => !genutzt.has(i))",
+    "ersetze": "markenZeilen.filter()",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:97 Parameter am Aufrufort entfernt genutzt.has (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "genutzt.has(i)",
+    "ersetze": "genutzt.has()",
+    "zeile": 97
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:102 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return dubLesart(text).lesungen",
+    "ersetze": "{ if (false) return dubLesart(text).lesungen }",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:102 Parameter am Aufrufort entfernt dubLesart (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "dubLesart(text)",
+    "ersetze": "dubLesart()",
+    "zeile": 102
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:107 Anweisung → if (false)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "return dubLesungen(text).filter((l) => !l.beachtet && !l.marke)",
+    "ersetze": "{ if (false) return dubLesungen(text).filter((l) => !l.beachtet && !l.marke) }",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:107 Parameter am Aufrufort entfernt dubLesungen(text).filter (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "dubLesungen(text).filter((l) => !l.beachtet && !l.marke)",
+    "ersetze": "dubLesungen(text).filter()",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:107 Parameter am Aufrufort entfernt dubLesungen (1. von 1)",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "dubLesungen(text)",
+    "ersetze": "dubLesungen()",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/dub-lesart.ts:107 && → ||",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/dub-lesart.ts",
+    "suche": "!l.beachtet && !l.marke",
+    "ersetze": "!l.beachtet || !l.marke",
+    "zeile": 107
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart-faelle.ts",
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-dub-lesart.ts"
+  ]
+ }
+]

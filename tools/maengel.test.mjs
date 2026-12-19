@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ALT_TAGE_HAND, alteHandZeilen, jahresGruppe, jahresZeilen, laeuft, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
+import { ALT_TAGE_HAND, LOESBAR, alteHandZeilen, erschieneneKennungen, jahresGruppe, jahresZeilen, laeuft, loesbarerWeg, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
 
 // Typdatei `tools/maengel.d.mts` für den Import aus `pipeline/check-qualitaet.ts`: sie muss die Wache benennen.
 assert.match(readFileSync(new URL('./maengel.d.mts', import.meta.url), 'utf8'), /^export function alteHandZeilen\(/m, 'maengel.d.mts deklariert alteHandZeilen')
@@ -88,6 +88,36 @@ assert.deepEqual(['1998-05-01', '2020-12-31', '2021-01-01', '2024-04-04', undefi
 assert.deepEqual([{ zeitraum: '02.2003 - 03.2003' }, { zeitraum: '1998 - 1999' }, { zeitraum: '01.2002' }, { zeitraum: '2021' }, { zeitraum: '?' }, { von: '2022-01-01', zeitraum: '1990' }, { zeitraum: '12.2020 - 01.2021' }, { zeitraum: '? - 1987' }].map((deErstausgabe) => jahresGruppe({ deErstausgabe })), ['alt', 'alt', 'alt', 'neu', 'ohneJahr', 'neu', 'alt', 'alt'], 'ohne von zählt das erste Jahr aus zeitraum; von geht vor')
 assert.deepEqual(nextTop({ zeilen: [zeile(1, 'kein-weg', 3, 'daniel'), zeile(3, 'fsk', 1, 'auto:x')] }, jahrTitel, [], HEUTE, 10).map((e) => e.t), [1, 3], 'Wirkung bleibt vor dem Jahr: alt mit Wirkung 3 vor neu mit Wirkung 1')
 assert.deepEqual(jahresZeilen(jahrRegister, jahrTitel), ['kein-weg: ≤ 2020 2 · ab 2021 2 · ohne Jahr 2', 'erstausgabe-ohne-weg: ≤ 2020 1 · ab 2021 0 · ohne Jahr 0'], 'getrennte Zählung offener Weg-Mängel; behobene zählen nicht')
+
+/* --loesbar (19.12.2026): nur Arten ohne gesperrte Quelle (Tabelle LOESBAR), nur an erschienenen Titeln, außer die Art ist auch vorab lösbar. Je Rolle zwei Glieder. */
+const lbRegister = {
+  zeilen: [
+    zeile(1, 'folgenzahl-widerspruch', 2, 'hand:synchro-belegen'), // lösbar, erschienen
+    zeile(2, 'folgenzahl-widerspruch', 2, 'hand:synchro-belegen'), // lösbar, unveröffentlicht: nicht vorab
+    zeile(3, 'fsk', 2, 'auto:justwatch'), // nicht lösbar, erschienen
+    zeile(4, 'fsk', 2, 'auto:justwatch'), // nicht lösbar, unveröffentlicht
+    zeile(5, 'studio', 2, 'hand:studio-von-hand'), // lösbar auch vorab (Studio steht vor dem Start fest), unveröffentlicht
+    zeile(6, 'cover', 3, 'auto:tmdb-poster'), // erschienen: Cover gesperrt, Handlung lösbar
+    zeile(6, 'handlung-de', 2, 'hand:handlung-eigen'), // lösbar, nicht vorab,
+    zeile(7, 'neue-art', 3, 'auto:x'), // Art ohne Einstufung gilt als nicht lösbar
+    zeile(8, 'adresse-mehrfach', 3, 'hand:synchro-belegen', 'behoben'),
+    zeile(9, 'handlung-de', 2, 'hand:handlung-eigen'), // erschienen nur durch deutsche Erstausgabe 2001
+    zeile(10, 'handlung-de', 2, 'hand:handlung-eigen'), // Erstausgabe erst 2027
+    zeile(11, 'handlung-de', 2, 'hand:handlung-eigen'), // Erstausgabe nur Jahr 2026: noch nicht vor dem Jahr heute
+  ],
+}
+const lbTitel = [1, 2, 3, 4, 5, 6, 7, 8].map((id) => ({ id, titleDe: `T${id}`, tr: id })).concat([{ id: 9, titleDe: 'T9', tr: 9, deErstausgabe: { von: '2001-05-01' } }, { id: 10, titleDe: 'T10', tr: 10, deErstausgabe: { von: '2027-01-01' } }, { id: 11, titleDe: 'T11', tr: 11, deErstausgabe: { zeitraum: '2026' } }])
+const lbEvents = [1, 3, 6, 7, 8].map((titleId) => ({ titleId, date: '2026-10-01' })).concat([{ titleId: 2, date: '2026-12-01' }, { titleId: 4, date: HEUTE }])
+const lb = nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10, undefined, true)
+assert.deepEqual(lb.map((e) => e.t), [1, 5, 6, 9], 'lösbar und erschienen (1), vorab lösbar (5), erschienen mit lösbarer Art (6), nur Erstausgabe davor (9); nicht lösbar, unveröffentlicht, unbekannt, behoben fehlen')
+assert.deepEqual(lb.find((e) => e.t === 6).arten, ['handlung-de'], 'gesperrte Art (cover) steht nicht in den Arten')
+assert.equal(lb.find((e) => e.t === 6).wirkung, 2, 'Wirkung zählt nur die lösbaren Zeilen (cover W3 nicht)')
+assert.deepEqual(lb.find((e) => e.t === 1).wege, ['folgenzahl-widerspruch: ' + LOESBAR['folgenzahl-widerspruch'].weg], 'Weg je Zeile')
+assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10).map((e) => e.t), [6, 7, 2, 4, 1, 3, 5, 10, 11, 9], 'ohne --loesbar unverändert (alle offenen Titel, ohne Wege)')
+assert.deepEqual(nextTop(lbRegister, lbTitel, lbEvents, HEUTE, 10).find((e) => e.t === 1).wege, [], 'ohne --loesbar keine Wege')
+assert.deepEqual([loesbarerWeg('folgenzahl-widerspruch', true) !== null, loesbarerWeg('folgenzahl-widerspruch', false), loesbarerWeg('fsk', true), loesbarerWeg('studio', false) !== null, loesbarerWeg('gibt-es-nicht', true)], [true, null, null, true, null], 'Tabelle: lösbar/erschienen, lösbar/unveröffentlicht, gesperrt, vorab, unbekannt')
+assert.deepEqual([...erschieneneKennungen(lbTitel, lbEvents, HEUTE)].sort((a, b) => a - b), [1, 3, 6, 7, 8, 9], 'erschienen = Termin oder Erstausgabe vor heute (heute und später zählt nicht, ein bloßes Jahr erst im Folgejahr)')
+for (const [art, e] of Object.entries(LOESBAR)) assert.ok(Boolean(e.weg) !== Boolean(e.sperre), `${art}: entweder Weg (lösbar) oder Sperre, nie beides oder keins`)
 
 /* Trend (05.12.2026): „offen“ fiel 337 → 156 nur durch Umbuchung in Ausnahmen (512 → 693), behoben blieb 0. */
 const zaehler = (offen, ausnahme, behoben) => ({ wirkung: 2, wer: 'auto:x', offen, neu: 0, behoben, rueckfall: 0, ausnahme })
@@ -189,6 +219,22 @@ try {
     assert.match(altLauf.stdout, /⚠ WARNUNG Mängel alt: folgenzahl-widerspruch \(hand:synchro-belegen\) 2 offen seit mehr als 14 Tagen, älteste seit 2026-11-16, Titel 508, 2043/, 'main gibt die Alterszeile aus')
   } finally {
     rmSync(altWurzel, { recursive: true, force: true })
+  }
+  /* Verdrahtung --loesbar: main reicht die Option an nextTop durch und druckt den Weg unter der Zeile. */
+  const lbWurzel = mkdtempSync(join(tmpdir(), 'maengel-lb-'))
+  try {
+    mkdirSync(join(lbWurzel, 'data'), { recursive: true })
+    mkdirSync(join(lbWurzel, 'public/data'), { recursive: true })
+    writeFileSync(join(lbWurzel, 'public/data/titles.json'), JSON.stringify(lbTitel))
+    writeFileSync(join(lbWurzel, 'public/data/events.json'), JSON.stringify(lbEvents))
+    writeFileSync(join(lbWurzel, 'data/maengel.json'), JSON.stringify({ ...lbRegister, stand: HEUTE }))
+    const lbLauf = lauf({ AK_ROOT: lbWurzel }, '--top', '10', '--loesbar')
+    assert.equal(lbLauf.status, 0, lbLauf.stderr)
+    assert.equal(lbLauf.stdout.split('\n').filter((z) => /^ *\d+ {2}W/.test(z)).length, 4, '--loesbar: vier Titel')
+    assert.match(lbLauf.stdout, /^ +Weg handlung-de: Eigentext in data\/handlung-eigen\.yaml/m, 'Weg unter der Zeile')
+    assert.equal(lauf({ AK_ROOT: lbWurzel }, '--top', '10').stdout.split('\n').filter((z) => /^ *\d+ {2}W/.test(z)).length, 10, 'ohne --loesbar alle zehn offenen Titel')
+  } finally {
+    rmSync(lbWurzel, { recursive: true, force: true })
   }
   /* Standardwurzel: eine Kopie des Werkzeugs im Wegwerf-Repo (tools/), ohne AK_ROOT liest sie dessen data/ (der echte Bestand ist in Tests gesperrt). */
   mkdirSync(join(wurzel, 'tools'), { recursive: true })

@@ -3,6 +3,7 @@
  *   node tools/maengel.mjs                          Übersicht je Art: offen, neu, behoben, Rückfall, Ausnahme, Wirkung, wer
  *                                                   dazu Trend je Art (Δ offen, Δ Ausnahme, Δ behoben) gegen den Vorstand: `--gegen <ref>`, Standard der letzte Commit, der data/maengel.json vor dem aktuellen Stand änderte; ⚠ WARNUNG, wenn „offen“ nur durch Umbuchung in Ausnahmen fiel
  *   node tools/maengel.mjs --top 20 [--wer auto|hand|daniel]   die nächsten Titel nach Wirkung; gleiche Wirkung: Erstausgabe ab 2021 vor 2020 und früher, Termin in 30 Tagen vor laufend vor Rang (`tr`)
+ *   node tools/maengel.mjs --top 20 --loesbar       nur Mängel, die ohne gesperrte Quelle lösbar sind (Tabelle `LOESBAR`), an schon erschienenen Titeln; je Titel der Weg
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -16,6 +17,56 @@ const lies = (p) => JSON.parse(readFileSync(join(wurzel, p), 'utf8'))
 const klasse = (wer) => wer.split(':')[0]
 
 const WEG_ARTEN = ['kein-weg', 'erstausgabe-ohne-weg']
+
+/**
+ * Einstufung je Mängelart für `--top --loesbar` (eine Stelle, keine Sonderfälle im Code). Gesperrt aus dieser Umgebung: aniSearch, amazon.de/Prime, fsk.de, aniverse.de,
+ * Joyn, Synchronkartei, themoviedb.org-Webseite (TMDB nur über den Workflow), netflix.com, JustWatch (nie Beleg für die deutsche Tonspur).
+ * `weg`: das Werkzeug oder der Ablageort, wenn lösbar; `sperre`: die gesperrte Quelle, an der es hängt; `vorab`: auch vor dem ersten Termin lösbar (sonst nur an erschienenen Titeln).
+ * Grundlage der Einstufung: das Weg-Feld `wer` des Registers (`data/maengel.json`, Zähler je Art) und die Wege der Lösungskarte in docs/wissen/maengel.md; fehlt eine Art hier, gilt sie als nicht lösbar.
+ */
+export const LOESBAR = {
+  'cover': { sperre: 'TMDB-Poster (wer auto:tmdb-poster)' },
+  'banner': { sperre: 'TMDB-Banner (wer auto:tmdb-banner)' },
+  'bild-fremdsprachig': { sperre: 'TMDB-Poster (wer auto:tmdb-poster)' },
+  'titel-de': { sperre: 'zweite Quelle meist aniSearch oder TMDB (Handwert braucht zwei)' },
+  'handlung-de': { weg: 'Eigentext in data/handlung-eigen.yaml (wer hand:handlung-eigen)', vorab: false },
+  'folgentitel': { sperre: 'TMDB-Folgen und aniSearch (wer auto:tmdb)' },
+  'folgenzahl': { sperre: 'AniList-Sammler (wer auto:anilist), kein Handgriff' },
+  'fsk': { sperre: 'JustWatch und FSK-Datenbank (wer auto:justwatch)' },
+  'wertung': { sperre: 'AniList-Sammler (wer auto:anilist), kein Handgriff' },
+  'studio': { weg: 'Handwert in data/studio-von-hand.yaml, Beleg AniList oder Herstellerseite (wer hand:studio-von-hand)', vorab: true },
+  'genre': { sperre: 'AniList-Sammler (wer auto:anilist), kein Handgriff' },
+  'laufzeit': { sperre: 'aniSearch (wer auto:anisearch)' },
+  'jahr': { sperre: 'AniList-Sammler (wer auto:anilist), kein Handgriff' },
+  'sprecher': { sperre: 'aniSearch (wer auto:anisearch)' },
+  'kein-weg': { sperre: 'Entscheidung Daniel (wer daniel), Anbieter meist Prime, Netflix, Joyn' },
+  'erstausgabe-ohne-weg': { sperre: 'Entscheidung Daniel (wer daniel)' },
+  'termin-fehlt-laufend': { sperre: 'Wochentakt nur von Anbieterseiten (wer auto:anbieterkalender)' },
+  'sprachurteil-offen': { sperre: 'Prime-Tonspur (amazon.de) oder JustWatch (wer hand:synchro-belegen)' },
+  'synchro-schwach': { sperre: 'Prime-Tonspur (amazon.de) (wer hand:synchro-belegen)' },
+  'erschienen-ohne-weg': { sperre: 'Anbieterseiten Prime, Netflix, Joyn (wer hand:synchro-belegen)' },
+  'termin-trotz-nein': { sperre: 'Prime-Tonspur (amazon.de) (wer hand:synchro-belegen)' },
+  'termin-geschaetzt-ohne-weg': { sperre: 'Joyn, Prime (wer hand:synchro-belegen)' },
+  'folgenzahl-widerspruch': { weg: 'Handbeleg aus de.wikipedia, ANN oder MAL, Ausnahme in pipeline/lib/folgenzahl-erklaerung.ts (wer hand:synchro-belegen)', vorab: false },
+  'adresse-mehrfach': { weg: 'Titelseite je Titel bei Crunchyroll, Ablage data/verweise-von-hand.yaml (wer hand:synchro-belegen)', vorab: false },
+  'staffel-zuordnung': { weg: 'Staffelzuordnung in den Handdateien, nur gespeicherte Daten (wer hand:synchro-belegen)', vorab: false },
+  'herkunft-fremder-titel': { weg: 'Bau-Regel prüfen, nur gespeicherte Daten (wer auto:bau)', vorab: false },
+  'weg-ohne-adresse': { sperre: 'Prime-Adresse bei amazon.de oder aniverse (wer auto:anbieterkalender)' },
+  'tv-sichtung-ohne-folge': { sperre: 'Zuordnung der TMDB-Staffeln nicht belegt, Beleg nötig (maengel.md 06.12.2026; wer auto:bau)' },
+}
+
+/** Weg einer offenen Zeile für `--loesbar`: Text des Weges, wenn die Art ohne gesperrte Quelle lösbar ist und der Titel erschienen ist (oder die Art `vorab` lösbar ist); sonst `null`. */
+export const loesbarerWeg = (art, erschienen) => {
+  const e = LOESBAR[art]
+  return e?.weg && (erschienen || e.vorab) ? e.weg : null
+}
+
+/** Kennungen der erschienenen Titel: mindestens ein Termin vor `heute` (Disc, Stream, TV) oder eine deutsche Erstausgabe davor (`deErstausgabe.von`; nur ein Jahr zählt erst ab dem Folgejahr). */
+export const erschieneneKennungen = (titel, events, heute) => {
+  const jahr = Number(heute.slice(0, 4))
+  const disc = (t) => (t.deErstausgabe?.von ? t.deErstausgabe.von < heute : (erstausgabeJahr(t) ?? jahr) < jahr)
+  return new Set([...events.filter((e) => e.date < heute).map((e) => e.titleId), ...titel.filter(disc).map((t) => t.id)])
+}
 
 /** Erstausgabe 2020 oder früher: Mangel bleibt, wird aber nachrangig befüllt (Daniel, 21.11.2026, F152). */
 export const ALT_BIS_JAHR = 2020
@@ -45,14 +96,18 @@ export function terminStufe(kennung, events, heute) {
 export const laeuft = (t, heute) => t.format !== 'MOVIE' && (t.jpEnd ?? (t.jpYear ? `${t.jpYear}-12-31` : '9')) >= heute
 
 /** Die nächsten Titel: je Titel die höchste Wirkung seiner offenen Mängel, geordnet nach Wirkung, dann Erstausgabe ab 2021 vor ≤ 2020, Termin in 30 Tagen vor laufend vor Titelrang `tr`. */
-export function nextTop(register, titel, events, heute, n, wer) {
+export function nextTop(register, titel, events, heute, n, wer, loesbar = false) {
   const nachKennung = new Map(titel.map((t) => [t.id, t]))
+  const erschienen = loesbar ? erschieneneKennungen(titel, events, heute) : null
   const je = new Map()
   for (const z of register.zeilen) {
     if (z.status !== 'offen' || (wer && klasse(z.wer) !== wer)) continue
-    const e = je.get(z.t) ?? { t: z.t, wirkung: 0, arten: [] }
+    const weg = loesbar ? loesbarerWeg(z.art, erschienen.has(z.t)) : null
+    if (loesbar && !weg) continue
+    const e = je.get(z.t) ?? { t: z.t, wirkung: 0, arten: [], wege: [] }
     e.wirkung = Math.max(e.wirkung, z.wirkung)
     e.arten.push(z.art)
+    if (weg) e.wege.push(`${z.art}: ${weg}`)
     je.set(z.t, e)
   }
   const zeilen = [...je.values()].map((e) => {
@@ -71,10 +126,12 @@ function main() {
   if (args.includes('--top')) {
     const n = Number(wert('--top') ?? 10)
     const wer = wert('--wer')
+    const loesbar = args.includes('--loesbar')
     const titel = lies('public/data/titles.json')
     const events = lies('public/data/events.json')
-    for (const e of nextTop(register, titel, events, register.stand, n, wer)) {
+    for (const e of nextTop(register, titel, events, register.stand, n, wer, loesbar)) {
       console.log(`${String(e.t).padStart(9)}  W${e.wirkung}  ${['Termin ≤ 30 T', 'Termin später', 'kein Termin'][e.stufe].padEnd(13)}  ${e.laeuft ? 'laufend' : '       '}  ${e.name} — ${e.arten.join(', ')}`)
+      for (const w of e.wege) console.log(`${' '.repeat(11)}Weg ${w}`)
     }
     return
   }

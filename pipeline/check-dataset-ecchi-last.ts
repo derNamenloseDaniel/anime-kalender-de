@@ -4,6 +4,8 @@
  * Hält fest, dass die Hauptthread-Last (Merker je Kennung, ein Durchlauf statt drei) das Ergebnis nicht ändert (N-636).
  * Die Daten kommen über eine Attrappe von `fetch` (Schlüssel = Dateiname) durch die echten Ladefunktionen.
  */
+export {}
+
 const g = globalThis as Record<string, unknown>
 const speicher = new Map<string, string>()
 g.localStorage = {

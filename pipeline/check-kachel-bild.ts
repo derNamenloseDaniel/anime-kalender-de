@@ -6,12 +6,13 @@
  * 2. `kachelBildPlan`: nur die ersten `KACHEL_BILD_HOCH` Kacheln mit hohem Vorrang und sofort, bis `KACHEL_BILD_FRUEH` mit Quelle, dahinter erst nach der Freigabe; ohne Index das alte Verhalten.
  * 3. `bilderFreigeben`: erst wenn alle frühen Bilder fertig sind oder die Frist (3000 ms) um ist; ohne Bilder nur die Frist.
  * 4. `DbRaster` als Markup: der Plan kommt am `<img>` der Kachel an (hoher Vorrang genau bei den ersten zwei, späte ohne Quelle).
+ * 5. `DbRaster` im Mini-DOM (Prüfer-Auflage 7364): Effekt und Ref laufen wirklich; Kachel 7 und folgende bekommen ihre Quelle erst, wenn die frühen Bilder fertig sind, und behalten sie bei neuer Liste.
  * Aufruf: `npx tsx pipeline/check-kachel-bild.ts`; Tor: `tools/check-logic-liste.txt`.
  */
-import { createElement as h } from 'react'
+import { act, createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Release, Title } from '../shared/types.ts'
-import { ignoriereCss } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, MiniKnoten } from '../tools/mini-dom.ts'
 
 ignoriereCss()
 const { beobachteFruehBilder, bilderFreigeben, fruehBilder, kachelBildPlan, kachelCover, KACHEL_BILD_FRIST_MS, KACHEL_BILD_PRUEFUNG_MS, KACHEL_BILD_WAHL, KACHEL_SIZES } = await import('../web/src/lib/kachel-bild.ts')
@@ -135,6 +136,53 @@ pruefe('acht Kacheln, acht Cover-Bilder', bilder.length === 8, bilder.length)
 pruefe('hoher Vorrang und sofort: genau die ersten zwei', bilder.map(hoch).join() === 'true,true,false,false,false,false,false,false' && bilder.slice(0, 2).every((b) => !b.includes('loading="lazy"')), bilder.map(hoch))
 pruefe('Kachel 2 bis 5: lazy, mit kleiner Quelle (w342)', bilder.slice(2, 6).every((b) => b.includes('loading="lazy"') && b.includes('/w342/')), bilder.slice(2, 6))
 pruefe('Kachel 6 und 7: noch keine Quelle (warten auf die ersten Bilder)', bilder.slice(6).every((b) => !/ src=| srcSet=| srcset=/.test(b)), bilder.slice(6))
+
+console.log('\nDbRaster im Mini-DOM: Freigabe erreicht die späten Kacheln (Effekt, Ref, setFrei):')
+{
+  /* Das Mini-DOM kennt kein querySelectorAll; die Attrappe sucht wie der Browser nach dem Merkmal der Kachel. */
+  const proto = MiniKnoten.prototype as unknown as { querySelectorAll?: (wahl: string) => MiniKnoten[] }
+  proto.querySelectorAll = function (this: MiniKnoten, wahl: string) {
+    return this.finde((k) => `${k.localName}[data-kachel-bild]` === wahl && k.hasAttribute('data-kachel-bild'))
+  }
+  const uhr = attrappeUhr()
+  const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+  /* Takt des Beobachters: `setInterval` des Laufs wird festgehalten und von Hand ausgelöst (es zählt nur `complete`, nicht die Zeit). */
+  const g = globalThis as { setInterval: unknown; clearInterval: unknown }
+  const echt = { setInterval: g.setInterval, clearInterval: g.clearInterval }
+  const takte = new Map<number, () => void>()
+  let nr = 0
+  g.setInterval = (f: () => void) => (takte.set(++nr, f), nr)
+  g.clearInterval = (n: number) => void takte.delete(n)
+  const { createRoot } = await import('react-dom/client')
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  const zeige = (n: number) => act(async () => wurzel.render(h(DbRaster, { liste: [...liste, { main: titel(200), members: [titel(200)] }].slice(0, n), zahlen: {}, ...rest })))
+  const tick = () => act(async () => takte.forEach((f) => f()))
+  const coverKnoten = () => (dom.wurzel as unknown as MiniKnoten).finde((k) => k.localName === 'img' && k.hasAttribute('data-kachel-bild'))
+  const quellen = () => coverKnoten().map((k) => k.hasAttribute('src'))
+  try {
+    await zeige(8)
+    pruefe('Mini-DOM: acht Cover, die ersten sechs mit Quelle, Kachel 7 und 8 ohne', quellen().join() === 'true,true,true,true,true,true,false,false', quellen())
+    pruefe('Beobachter läuft (ein Takt gestellt)', takte.size === 1, takte.size)
+    await tick()
+    pruefe('Bilder noch nicht fertig: Kachel 7 und 8 bleiben ohne Quelle', quellen().slice(6).join() === 'false,false' && takte.size === 1, quellen())
+    coverKnoten().slice(0, 6).forEach((k) => Object.assign(k, { complete: true }))
+    await tick()
+    pruefe('frühe Bilder fertig: Kachel 7 und 8 haben nach dem Takt eine Quelle', quellen().join() === 'true,true,true,true,true,true,true,true', quellen())
+    pruefe('nach der Freigabe läuft kein Takt mehr', takte.size === 0, takte.size)
+    await zeige(9)
+    pruefe('neue Liste (mehr Titel): Kachel 9 hat sofort eine Quelle (frei bleibt)', quellen().length === 9 && quellen().every(Boolean) && takte.size === 0, quellen())
+    await act(async () => wurzel.unmount())
+    /* Neuer Aufstieg der Seite: `frei` startet wieder mit false, und Verlassen vor der Freigabe hält den Takt an. */
+    const wurzel2 = createRoot(dom.wurzel as unknown as Element)
+    await act(async () => wurzel2.render(h(DbRaster, { liste, zahlen: {}, ...rest })))
+    pruefe('zweiter Aufbau: Takt gestellt, Quelle wieder nur für die ersten sechs', takte.size === 1 && quellen().filter(Boolean).length === 6, [takte.size, quellen()])
+    await act(async () => wurzel2.unmount())
+    pruefe('Verlassen der Seite hält den Takt an', takte.size === 0, takte.size)
+  } finally {
+    Object.assign(g, echt)
+    dom.entferne()
+  }
+}
 
 console.log(`\n${gesamt - verletzt} von ${gesamt} Prüfungen bestanden`)
 process.exit(verletzt === 0 ? 0 : 1)

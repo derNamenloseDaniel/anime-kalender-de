@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-19T17:22:15.197Z",
+ "erzeugtAm": "2026-12-19T18:21:05.696Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1037,
+   "gemeldet": 1038,
    "gesamt": 1065,
-   "offen": 28,
+   "offen": 27,
    "ohneSeite": 3,
    "suchAdressen": [
     "https://www.amazon.de/s?k=There's%20No%20Freaking%20Way%20I'll%20Be%20Your%20Lover!%20Unless%E2%80%A6%20~Next%20Shine~&i=instant-video",
@@ -85,10 +85,6 @@
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
      "titel": "Kuroko’s Basketball: 3rd Season (Kuroko's Basketball 3)",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CN3Q9DH8",
-     "titel": "The Irregular at Magic High School"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",

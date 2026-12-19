@@ -1,0 +1,7 @@
+[
+ {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-premiere-grenzen.ts"]},
+ {"name":"shared/premiere.ts:38 Anweisung → if (false)","aenderungen":[{"datei":"shared/premiere.ts","suche":"return r?.platform === 'tv' && r.premiere?.weg === 'tv'","ersetze":"{ if (false) return r?.platform === 'tv' && r.premiere?.weg === 'tv' }","zeile":38}],"tests":["npx tsx pipeline/check-premiere-grenzen.ts"]},
+ {"name":"shared/premiere.ts:38 && → ||","aenderungen":[{"datei":"shared/premiere.ts","suche":"r?.platform === 'tv' && r.premiere?.weg === 'tv'","ersetze":"r?.platform === 'tv' || r.premiere?.weg === 'tv'","zeile":38}],"tests":["npx tsx pipeline/check-premiere-grenzen.ts"]},
+ {"name":"shared/premiere.ts:38 === → !==","aenderungen":[{"datei":"shared/premiere.ts","suche":"r?.platform === 'tv'","ersetze":"r?.platform !== 'tv'","zeile":38}],"tests":["npx tsx pipeline/check-premiere-grenzen.ts"]},
+ {"name":"shared/premiere.ts:38 === → !==","aenderungen":[{"datei":"shared/premiere.ts","suche":"r.premiere?.weg === 'tv'","ersetze":"r.premiere?.weg !== 'tv'","zeile":38}],"tests":["npx tsx pipeline/check-premiere-grenzen.ts"]}
+]

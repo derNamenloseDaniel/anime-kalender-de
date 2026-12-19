@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
+  { "name": "sprung: sofort im Effekt statt nach dem Zeichnen", "aenderungen": [{ "datei": "web/src/lib/woche-sprung.ts", "suche": "window.requestAnimationFrame(() => window.setTimeout(jump, 0))", "ersetze": "jump()" }], "tests": ["npx tsx pipeline/check-sprung-lesestelle.ts"] },
+  { "name": "sprung: abgehängtes Ziel wird nicht ersetzt", "aenderungen": [{ "datei": "web/src/lib/woche-sprung.ts", "suche": "el.isConnected === false ?", "ersetze": "false ?" }], "tests": ["npx tsx pipeline/check-sprung-lesestelle.ts"] },
+  { "name": "sprung: abgehängtes Ziel ohne Ersatz springt nicht", "aenderungen": [{ "datei": "web/src/lib/woche-sprung.ts", "suche": "document.querySelector<HTMLElement>('[data-heute=\"1\"]')) : el", "ersetze": "null) : el" }], "tests": ["npx tsx pipeline/check-sprung-lesestelle.ts"] },
+  { "name": "sprung: Kopfhöhe je Aufruf doppelt gelesen", "aenderungen": [{ "datei": "web/src/lib/woche-sprung.ts", "suche": "const offset = klebendeUnterkante() + LEAD_PX", "ersetze": "const offset = klebendeUnterkante() + klebendeUnterkante() - klebendeUnterkante() + LEAD_PX" }], "tests": ["npx tsx pipeline/check-sprung-lesestelle.ts"] }
+]

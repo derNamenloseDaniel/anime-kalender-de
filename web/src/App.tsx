@@ -77,9 +77,10 @@ export default function App() {
   useTastenSpruenge(route, navigate)
   const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart)
 
-  const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus)
+  const kalenderOffen = route.view === 'woche' || route.view === 'monat'
+  const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus, kalenderOffen)
   const datenbank = useTitelAnsicht({ data, filters: route.filters, today, favorites, grouped, setGrouped, zeigeOhneSynchro, setZeigeOhneSynchro, nachgeladen, sort: route.sort })
-  const kalenderBereit = useErstesErgebnis(!!data, eventsVeraltet)
+  const kalenderBereit = useErstesErgebnis(kalenderOffen && !!data, eventsVeraltet)
 
   const setFilters = (filters: FilterState) => navigate({ filters: { ...filters, search: route.filters.search } })
   /* Gesucht wird nur in der Datenbank; von anderen Seiten aus führt die Suche dorthin. */

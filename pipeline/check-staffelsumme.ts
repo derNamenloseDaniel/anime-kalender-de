@@ -103,5 +103,20 @@ const shaunMeldungen: TitelMeldung[] = [
 const shaun = urteileStaffelsumme({ erste: 4, jw: [{ nr: 1, folgen: 40 }, { nr: 2, folgen: 40 }, { nr: 3, folgen: 20 }], blockFolgen: 25, meldungen: shaunMeldungen, liste: shaunListe, quelle: 'Test', laenge: 150 })
 pruefe('Doppelfolgen (Shaun): die Summe 100 allein ordnet nichts zu', !shaun.ok && /nur 0 Folgentitel/.test(shaun.grund), shaun)
 
+/* Soll-Werte wörtlich (N-609, Mutationsprobe: ohne „ok“/„grund“ im Ergebnis, mit Grenzfall 1 Folge, Staffel 0 ohne Zahl und Block/Länge im Urteil blieben Mutanten grün). */
+const json = (x: unknown) => JSON.stringify(x)
+pruefe('Summe: Staffel davor mit genau 1 Folge zählt (Grenze 1)', json(versatzAusJustWatch(2, jw(1), 8, 100)) === '{"ok":true,"versatz":1}')
+pruefe('Summe: Staffel davor mit 0 Folgen nennt Staffel 1 im Grund', json(versatzAusJustWatch(2, jw(0), 8, 100)) === '{"ok":false,"grund":"JustWatch nennt für Staffel 1 keine Folgenzahl"}')
+pruefe('Summe: fehlende Zahl bei Staffel 2 nennt Staffel 2 im Grund', json(versatzAusJustWatch(3, jw(10, undefined), 8, 100)) === '{"ok":false,"grund":"JustWatch nennt für Staffel 2 keine Folgenzahl"}')
+pruefe('Summe: Staffel 0 ohne Folgenzahl zählt 0 und stört den Versatz nicht', json(versatzAusJustWatch(2, [{ nr: 0 }, { nr: 1, folgen: 10 }], 8, 100)) === '{"ok":true,"versatz":10}')
+pruefe('Summe: zu langer Block nennt Versatz, Block und Länge im Grund', json(versatzAusJustWatch(2, jw(50), 54, 100)) === '{"ok":false,"grund":"Versatz 50 plus 54 Folgen passt nicht in unsere 100"}')
+const block = (blockFolgen: number, laenge?: number) =>
+  urteileStaffelsumme({ erste: 2, jw: jw(20), blockFolgen, meldungen: meldungen([1, 2], 20), liste: liste(100), quelle: 'Test', laenge })
+pruefe('Urteil: zu langer Block (20 plus 90 gegen Liste 100) wird mit Grund abgewiesen', json(block(90)) === '{"ok":false,"grund":"Versatz 20 plus 90 Folgen passt nicht in unsere 100"}')
+pruefe('Urteil: ausdrückliche Länge 50 gilt statt der Listenlänge 100', json(block(40, 50)) === '{"ok":false,"grund":"Versatz 20 plus 40 Folgen passt nicht in unsere 50"}')
+pruefe('Urteil: derselbe Block 40 passt in die Listenlänge 100', block(40).ok)
+pruefe('Urteil: ein Treffer nennt Zahl und Versatz im Grund', json(urteil([1], 20)) === '{"ok":false,"grund":"nur 1 Folgentitel bestätigen den Versatz 20"}')
+pruefe('Urteil: drei von vier nennt Zahlen und Versatz im Grund', json(mitGemisch(3, 1)) === '{"ok":false,"grund":"nur 3 von 4 Folgentiteln liegen am Versatz 20"}')
+
 console.log(`Staffelsumme: ${faelle - fehler} von ${faelle} Fällen grün (Beyblade X echt, Summe, Bestätigung, Wächter)`)
 process.exit(fehler ? 1 : 0)

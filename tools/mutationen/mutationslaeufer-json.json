@@ -31,7 +31,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "if (opt.json) writeFileSync",
     "ersetze": "if (false) writeFileSync",
-    "zeile": 733,
+    "zeile": 747,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -41,7 +41,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "if (opt.json) writeFileSync(opt.json",
     "ersetze": "if (true) writeFileSync(opt.json || join(opt.cwd, 'json-immer.json')",
-    "zeile": 733,
+    "zeile": 747,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]
@@ -201,7 +201,7 @@
     "datei": "tools/mutationslaeufer.mjs",
     "suche": "return schlecht > 0 ? 1 : 0",
     "ersetze": "return 0",
-    "zeile": 747,
+    "zeile": 754,
     "tests": [
       "node tools/mutationslaeufer-json.test.mjs"
     ]

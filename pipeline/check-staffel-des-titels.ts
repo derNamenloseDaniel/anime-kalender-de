@@ -7,9 +7,10 @@
  *
  * Aufruf: `npx tsx pipeline/check-staffel-des-titels.ts`
  */
-import { mitStaffelTreffer } from './bau/11-2-5-wege-nach-begrenzung.ts'
-import { moeglicheStaffeln, staffelFuehrt } from './lib/jw-staffel-des-titels.ts'
+import { mitStaffelTreffer, staffelVerworfenZeile } from './bau/11-2-5-wege-nach-begrenzung.ts'
+import { moeglicheStaffeln, staffelFuehrt, staffelNachNummer } from './lib/jw-staffel-des-titels.ts'
 import type { Title } from '../shared/types.ts'
+import { ergaenzeWegeOhneWeg } from './bau/11-2-2-wege-ohne-weg.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -94,6 +95,50 @@ const ausGundam = mitStaffelTreffer({ 1: { angebote: [cr, kanal], staffeln: staf
 pruefe('Crunchyroll unter je eigener Adresse in beiden Staffeln (Gundam 00): bleibt, der Kanal ohne Staffel fällt', (ausGundam['1'].angebote ?? []).map((a) => a.anbieter).join(',') === 'Crunchyroll', ausGundam['1'].angebote)
 const ohneTitel = mitStaffelTreffer({ 7: { angebote: [cr], staffeln: staffeln([12, []], [24, [cr]]) } } as never, new Map())
 pruefe('Titel nicht im Bestand: jede Staffel genügt', (ohneTitel['7'].angebote ?? []).length === 1)
+
+console.log('\nstaffelNachNummer (reine Funktion, feste Werte):')
+const chaikaForm = { staffeln: staffeln([12, [cr]], [11, [kanal]]) }
+pruefe('Nummer 2, JW zählt 11 für 10 Folgen: Staffel 2', staffelNachNummer(chaikaForm, 10, 2)?.nr === 2)
+pruefe('Nummer 1, JW zählt 12 für 10 Folgen (Abstand 2): Staffel 1', staffelNachNummer(chaikaForm, 10, 1)?.nr === 1)
+pruefe('Abstand 3: keine (Staffel unbestimmt)', staffelNachNummer(chaikaForm, 9, 1) === undefined)
+pruefe('gleiche Folgenzahl: keine (das ist der Treffer von moeglicheStaffeln)', staffelNachNummer(chaikaForm, 11, 2) === undefined)
+pruefe('Staffel mit der Nummer ohne Angebote: keine (leer widerlegt nichts)', staffelNachNummer({ staffeln: staffeln([12, [cr]], [11, []]) }, 10, 2) === undefined)
+pruefe('Titel ohne Nummer oder ohne Folgenzahl: keine', staffelNachNummer(chaikaForm, 10, undefined) === undefined && staffelNachNummer(chaikaForm, undefined, 2) === undefined)
+pruefe('keine Staffel dieser Nummer: keine', staffelNachNummer(chaikaForm, 10, 3) === undefined)
+
+console.log('\nmitStaffelTreffer (nahe Staffel, Chaika 20719 und Clannad nachgebaut):')
+const kanal2 = { anbieter: 'Crunchyroll Amazon Channel', art: 'FLATRATE', url: 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.chaika2' }
+const jwNah = {
+  /* Staffel 1 (12 Folgen, exakt) und Staffel 2 (JW zählt 11 für 10): beide Einträge tragen dieselbe Staffelliste. */
+  701: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [11, [kanal2]]) },
+  702: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [11, [kanal2]]) },
+  /* Abstand 3: weder Staffel bestimmt, beide Angebote bleiben. */
+  703: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [14, [kanal2]]) },
+  704: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [14, [kanal2]]) },
+  /* Titel ohne Reihe: keine Staffelnummer, alles bleibt. */
+  705: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [11, [kanal2]]) },
+}
+const nahTitel = tabelle(titel(701, 12, 11, 2014), titel(702, 10, 11, 2015), titel(703, 12, 12, 2014), titel(704, 11, 12, 2015), titel(705, 10, undefined))
+const verworfen = { angebote: 0, titel: new Set<string>() }
+const nah = mitStaffelTreffer(jwNah as never, nahTitel, verworfen)
+const nahNamen = (id: number) => (nah[String(id)].angebote ?? []).map((a) => a.anbieter).join(',')
+pruefe('Chaika Staffel 1 (12 Folgen exakt): Crunchyroll bleibt, der Kanal der Staffel 2 fällt', nahNamen(701) === 'Crunchyroll', nahNamen(701))
+pruefe('Chaika Staffel 2 (10 Folgen, JW 11): nur der Kanal, das Crunchyroll der Staffel 1 fällt', nahNamen(702) === 'Crunchyroll Amazon Channel', nahNamen(702))
+pruefe('Abstand 3 (JW zählt 14 für 11 Folgen, Staffel 2): Staffel unbestimmt, beide bleiben; Staffel 1 mit gleicher Zahl bleibt genau', nahNamen(703) === 'Crunchyroll' && nahNamen(704) === 'Crunchyroll,Crunchyroll Amazon Channel', [nahNamen(703), nahNamen(704)])
+pruefe('Titel ohne Reihe (keine Staffelnummer): beide bleiben', nahNamen(705) === 'Crunchyroll,Crunchyroll Amazon Channel', nahNamen(705))
+pruefe('verworfen: genau das Crunchyroll von 702 wird gezählt', verworfen.angebote === 1 && [...verworfen.titel].join() === '702', { angebote: verworfen.angebote, titel: [...verworfen.titel] })
+pruefe('Baulog-Zeile nennt Zahl und Titel', staffelVerworfenZeile('erste Runde', verworfen) === 'JustWatch-Angebote einer anderen Staffel (erste Runde): 1 bei 1 Titeln nicht übernommen', staffelVerworfenZeile('erste Runde', verworfen))
+
+console.log('\nGanze Kette: Titel ohne jeden Weg (Chaika Staffel 2 ohne Prime-Stream):')
+const leerChaika = (id: number) => ({ ...titel(id, id === 701 ? 12 : 10, 11, id === 701 ? 2014 : 2015), streams: [], watchLinks: [] }) as unknown as Title
+const wegeNamen = (t: Title) => (t.watchLinks ?? []).map((w) => w.url).join(',')
+const kette = (id: number) => {
+  const t = leerChaika(id)
+  ergaenzeWegeOhneWeg({ titles: new Map([[id, t]]), jw: mitStaffelTreffer(jwNah as never, nahTitel) as never, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false })
+  return wegeNamen(t)
+}
+pruefe('Staffel 2 (10 Folgen, JW 11): nur der Kanal der Staffel 2, kein Crunchyroll der Staffel 1', kette(702) === kanal2.url, kette(702))
+pruefe('Staffel 1 (12 Folgen exakt): Crunchyroll der Staffel 1, nicht der Kanal der Staffel 2', kette(701) === cr.url, kette(701))
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(verletzt ? 1 : 0)

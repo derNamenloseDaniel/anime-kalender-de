@@ -734,3 +734,13 @@
   von: '2005-11-06'
   sources:
     - https://de.wikipedia.org/wiki/Sonic_X
+
+# Golden Kamuy 3 (Abruf 19.12.2026, N-720): Anime2You 30.01.2024: Crunchyroll biete die dritte Staffel „ab Mitte Februar 2024“ mit deutscher Synchronisation an, „ein konkreter Termin“ stehe noch aus.
+# Kein Tag in einer gelesenen Quelle (Suche 19.12.2026: keine spätere Meldung mit Tag), deshalb nur der Zeitraum statt des japanischen Starttags 05.10.2020 (der ist der Untertitel-Start).
+# Der Zeitraum stammt aus der Vorankündigung; dass die deutsche Fassung jetzt bei Crunchyroll liegt, belegen die Handbelege in data/dub-confirmed.yaml (Crunchyroll, geprüft 2026).
+- anilistId: 110355
+  title: 'Golden Kamuy 3rd Season'
+  zeitraum: 'Februar 2024'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/761983/crunchyroll-vier-neue-synchros/

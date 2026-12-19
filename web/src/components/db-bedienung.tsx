@@ -1,10 +1,12 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
 import type { RelevanzArt } from '../lib/db-relevanz.ts'
 import type { DbSort } from '../lib/router.ts'
 import { DbKopfzeile } from './db-kopfzeile.tsx'
 import { DbKarte, type DbKarteProps } from './db-karte.tsx'
 import type { ListenEintrag } from '../lib/db-liste.ts'
+import { kachelBildPlan } from '../lib/kachel-bild.ts'
+import { useKachelBilderFrei } from '../lib/use-kachel-bilder.ts'
 
 /** Zählzeile links, Sortierung rechts. */
 export function DbZaehlzeile({ ergebnisse, mitSynchro, suche, sort, onSortChange, hinweis }: {
@@ -108,13 +110,15 @@ export function MehrKnopf({ schritt, rest, onClick }: { schritt: number; rest: n
 }
 
 /** Das Kachelraster der Datenbank, in der Relevanz-Ansicht mit Gruppenüberschriften. */
-export function DbRaster({ liste, zahlen, ...rest }: Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'ab' | 'titelId' | 'staffel'> & { liste: ListenEintrag[]; zahlen: Partial<Record<RelevanzArt, number>> }) {
+export function DbRaster({ liste, zahlen, ...rest }: Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'ab' | 'titelId' | 'staffel' | 'bildPlan'> & { liste: ListenEintrag[]; zahlen: Partial<Record<RelevanzArt, number>> }) {
+  const wurzel = useRef<HTMLDivElement>(null)
+  const bilderFrei = useKachelBilderFrei(wurzel)
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+    <div ref={wurzel} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
       {liste.map(({ main, members, art, ab, titelId, staffel }, i) => (
         <Fragment key={main.id}>
           {art && art !== liste[i - 1]?.art && <DbGruppenKopf art={art} zahl={zahlen[art] ?? 0} />}
-          <DbKarte main={main} members={members} gruppe={art} ab={ab} titelId={titelId} staffel={staffel} {...rest} />
+          <DbKarte main={main} members={members} gruppe={art} ab={ab} titelId={titelId} staffel={staffel} bildPlan={kachelBildPlan(i, bilderFrei)} {...rest} />
         </Fragment>
       ))}
     </div>

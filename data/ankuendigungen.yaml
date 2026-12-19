@@ -46,6 +46,7 @@ eintraege:
   - { anilistId: 205909, titel: "Firefly Wedding", platform: crunchyroll, omuAb: "2026-10-09", synchro: angekuendigt, stand: "2026-09-15", quellen: [lineup, synchros] }
   - { anilistId: 178868, titel: "Magic Knight Rayearth (2026)", platform: crunchyroll, omuAb: "2026-10-07", synchro: angekuendigt, stand: "2026-09-15", quellen: [lineup, synchros] }
   - { anilistId: 204389, titel: "A Wild Last Boss Appeared! Staffel 2", platform: crunchyroll, omuAb: "2026-09-26", synchro: angekuendigt, stand: "2026-09-15", quellen: [lineup, synchros] }
+  # Aoashi Staffel 2: Synchro seit 25.10.2026 bei Crunchyroll erschienen (Katalog, Termin in data/curated/streaming-herbst-2026.yaml); die Ankündigung vom 15.09. ist bestätigt.
   - { anilistId: 191788, titel: "Aoashi Staffel 2", platform: crunchyroll, omuAb: "2026-10-04", synchro: angekuendigt, stand: "2026-09-15", quellen: [lineup, synchros] }
   - { anilistId: 185756, titel: "As a Reincarnated Aristocrat … Staffel 3", platform: crunchyroll, omuAb: "2026-09-27", synchro: angekuendigt, stand: "2026-09-15", quellen: [lineup, synchros] }
   - { anilistId: 204011, titel: "PSYREN", platform: crunchyroll, omuAb: "2026-10", synchro: angekuendigt, stand: "2026-09-15", quellen: [lineup, synchros] }

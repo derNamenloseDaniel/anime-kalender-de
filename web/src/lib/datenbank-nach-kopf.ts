@@ -1,5 +1,8 @@
 import type { Title } from '@shared/types.ts'
-import { loadAllTitles, loadCartoons, loadSynonyme, type Dataset } from './data.ts'
+import { kopfGiltHeute } from '@shared/datenbank-kopf.ts'
+import { loadAllTitles, loadCartoons, loadDatenbankKopfStart, loadSynonyme, type DatenbankStart, type Dataset } from './data.ts'
+import { istVorgabe } from './datenbank-kopf-start.ts'
+import { ecchiZeigen } from './ecchi.ts'
 import { nachKopfBild } from './kopf-bild-signal.ts'
 import type { AppRoute } from './router.ts'
 
@@ -20,4 +23,29 @@ export function ladeDatenbankTitel(data: Dataset, kopfZuerst: boolean): Promise<
 /** `cartoons.json`; mit `kopfZuerst` erst nach dem Kopfbild. */
 export function ladeDatenbankCartoons(data: Dataset, kopfZuerst: boolean): Promise<Title[]> {
   return (kopfZuerst ? nachKopfBild() : Promise.resolve()).then(() => loadCartoons(data))
+}
+
+/** Die beiden Schalter der Datenbank, die ihre Vorgabe mitbestimmen (wie `DbSchalterLage` in `start-daten.ts`). */
+interface KopfListeSchalter {
+  grouped: boolean
+  zeigeOhneSynchro: boolean
+}
+
+/**
+ * Ob hinter dem offenen Panel die erste Seite der Liste aus der Kopfdatei stehen darf (N-640): Das Panel kennt seinen Titel (`kopfZuerst`), und die Liste
+ * ist die Vorgabe, die `datenbank-kopf.json` trägt. Sonst steht die Liste erst mit `titles.json`. Die Liste hinter dem Panel ist es, die vorher am Bild
+ * der Seite hing: Ihre Kachelbilder gibt es erst, wenn `titles.json`, Synonyme und Cartoons (zusammen rund 1,3 MB gzip) da sind.
+ */
+export function kopfListeMoeglich(route: AppRoute, kopfZuerst: boolean, s: KopfListeSchalter): boolean {
+  return kopfZuerst && istVorgabe({ view: route.view, filters: route.filters, sort: route.sort, grouped: s.grouped, zeigeOhneSynchro: s.zeigeOhneSynchro, ecchiZeigen: ecchiZeigen() })
+}
+
+/**
+ * Die Kopfdatei (rund 30 KB gzip) nach dem Kopfbild des Panels. Gilt sie heute nicht (`kopfGiltHeute`) oder scheitert der Abruf, kommt nichts:
+ * Die Liste wartet dann auf `titles.json` wie vorher.
+ */
+export function ladeKopfListe(heute: string, lade: () => Promise<DatenbankStart> = loadDatenbankKopfStart): Promise<DatenbankStart | undefined> {
+  return nachKopfBild()
+    .then(lade)
+    .then((k) => (kopfGiltHeute(k, heute) ? k : undefined), () => undefined)
 }

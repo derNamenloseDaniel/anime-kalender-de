@@ -21,7 +21,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ladeBasis } from './pr-basis.mjs'
-import { mitMainFehlern, wirksameGrenzen } from './ratsche-main.mjs'
+import { mitMainFehlern, netzZeile, ratscheFehlerExit, wirksameGrenzen } from './ratsche-main.mjs'
 import { istTestdatei, liesDateien, woherFilter } from './shared-ungetestet.mjs'
 import { ohneKommentar } from './skript-aufrufer-wache.mjs'
 
@@ -171,8 +171,8 @@ function main(wurzel) {
     basis = festschreiben ? null : basisGrenze(wurzel)
     wirksam = festschreiben ? erlaubt : wirksameGrenzen(erlaubt, GRENZE, { cwd: wurzel })
   } catch (e) {
-    console.error(`check:logic: Basis nicht lesbar (${e.message.split('\n')[0]}): kein Urteil möglich.`)
-    return 1
+    console.error(e.netz ? netzZeile(e) : `check:logic: Basis nicht lesbar (${e.message.split('\n')[0]}): kein Urteil möglich.`)
+    return ratscheFehlerExit(e)
   }
   const { fehler: eigene, neu } = gegenGrenze(stand, erlaubt, basis)
   // Der Stand zusätzlich gegen die wirksame Grenze (bei Basis zug das Minimum mit main, tools/ratsche-main.mjs).

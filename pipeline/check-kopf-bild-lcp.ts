@@ -119,7 +119,6 @@ const listenBild = (complete: boolean) => ({ complete, getBoundingClientRect: ()
 const { createRoot } = await import('react-dom/client')
 /* `app-ansicht.ts` zieht `pwa.ts` nach, das beim Laden `window` liest: erst nach dem Mini-DOM. */
 const { useNachladeTitel } = await import('../web/src/lib/app-ansicht.ts')
-const { NACHLADEN_FRUEHESTENS_MS } = await import('../web/src/lib/start-daten.ts')
 let geladen: ReturnType<typeof useNachladeTitel> | undefined
 function Nachladen({ r, lage }: { r: AppRoute; lage?: { heute: string; grouped: boolean } }) {
   geladen = useNachladeTitel(voll, voll, r, false, undefined, lage)
@@ -143,7 +142,7 @@ await act(async () => fremd.unmount())
 gefragt.length = 0
 /* Die Liste hinter dem Panel aus der Kopfdatei wartet wie die großen Dateien auf das Kopfbild (die Datei fehlt hier: 404, `gemerkt` fragt später neu). */
 const frueh = await nachladen(vorgabe(21), { heute: '2026-12-19', grouped: false })
-pruefe('Panel, Vorgabe, Kopfbild noch nicht da: die Kopfdatei wartet darauf (Frist des Kopfbilds und Wartezeit des Nachladens, nichts angefordert)', gefragt.length === 0 && uhr.offen() === 2, [gefragt, uhr.offen()])
+pruefe('Panel, Vorgabe, Kopfbild noch nicht da: die Kopfdatei wartet darauf (ein Zeitgeber, nichts angefordert)', gefragt.length === 0 && uhr.offen() === 1, [gefragt, uhr.offen()])
 pruefe('Panel offen: die großen Dateien sind eingeplant, franchises.json wartet mit (nachGrossen)', (await zeigt(nachGrossen())) === 'wartet')
 await schiebe(KOPF_BILD_FRIST_MS)
 pruefe('Panel, Vorgabe, Frist erreicht: die Kopfdatei wird angefordert', [...gefragt].sort().join() === 'datenbank-kopf,meta', gefragt)
@@ -153,11 +152,7 @@ gefragt.length = 0
 const takt1 = takt.length
 antworten = { titles: [{ id: 900001, genres: [] }], synonyme: {}, cartoons: [{ id: 900002, genres: [] }] }
 const mitPanel = await nachladen(route(21))
-pruefe('Panel offen: nichts angefordert, bis `NACHLADEN_FRUEHESTENS_MS` ein einziger Zeitgeber, noch kein Takt der Bilderprüfung', gefragt.length === 0 && uhr.offen() === 1 && takt.length === takt1, [gefragt, uhr.offen(), takt.length])
-await schiebe(NACHLADEN_FRUEHESTENS_MS - 1)
-pruefe('Panel offen, 1 ms vor der frühesten Zeit: der Takt der Bilderprüfung läuft noch nicht', takt.length === takt1 && uhr.offen() === 1, [uhr.offen(), takt.length])
-await schiebe(1)
-pruefe('Panel offen, früheste Zeit erreicht: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan, kein Zeitgeber; N-640)', gefragt.length === 0 && uhr.offen() === 0 && takt.length === takt1 + 1, [gefragt, uhr.offen(), takt.length])
+pruefe('Panel offen: nichts angefordert, die großen Dateien warten auf die Bilder der Liste (Plan, kein Zeitgeber; N-640)', gefragt.length === 0 && uhr.offen() === 0 && takt.length === takt1 + 1, [gefragt, uhr.offen(), takt.length])
 bilder.push(listenBild(false))
 takt[takt1]!()
 pruefe('Panel offen, Bild der Liste noch nicht da: nichts angefordert, kein Leerlauf geplant', gefragt.length === 0 && uhr.offen() === 0, [gefragt, uhr.offen()])
@@ -247,7 +242,6 @@ pruefe('Abruf scheitert: nichts, kein Fehler', (await ladeKopfListe('2026-12-19'
   const mitKopf = await nachladen(vorgabe(21), { heute: '2026-12-19', grouped: false })
   pruefe('Panel, Vorgabe: Kopfdatei angefordert, titles.json noch nicht', gefragt.includes('datenbank-kopf') && !gefragt.includes('titles') && !gefragt.includes('cartoons') && !gefragt.includes('synonyme'), gefragt)
   pruefe('Panel, Vorgabe: die Liste steht aus der Kopfdatei (31, 32) mit den Zahlen der ganzen Liste', geladen?.startTitel?.map((t) => t.id).join() === '31,32' && geladen.teil?.ergebnisse === 120, [geladen?.startTitel, geladen?.teil])
-  await schiebe(NACHLADEN_FRUEHESTENS_MS)
   pruefe('Panel, Vorgabe: der Plan wartet auf die Bilder der Liste', takt.length === takt0 + 1 && geladen?.allTitles === undefined, [takt0, takt.length])
   bilder.push(listenBild(true))
   takt[takt0]!()

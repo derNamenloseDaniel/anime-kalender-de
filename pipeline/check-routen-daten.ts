@@ -9,7 +9,7 @@ import { createRoot } from 'react-dom/client'
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom } from '../tools/mini-dom.ts'
 ignoriereCss()
-const { useStartdaten, NACHLADEN_FRUEHESTENS_MS } = await import('../web/src/lib/start-daten.ts')
+const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
 const { datenBedarf, brauchtNurMeta, metaDataset } = await import('../web/src/lib/routen-daten.ts')
 
 let verletzt = 0
@@ -80,8 +80,7 @@ async function starte(r: never, danach?: never) {
   await act(async () => wurzel.render(h(Probe)))
   await act(async () => { await new Promise((x) => setTimeout(x, 20)) })
   const aufgerufen = [...abgerufen]
-  /* Der Takt von `planeNachladen` (BILD_PRUEFUNG_MS = 300) beginnt erst nach `NACHLADEN_FRUEHESTENS_MS`: Zeit der Kulisse vorstellen, dann zeigt er, dass der Hook das Nachladen der vollen Dateien geplant hat. */
-  await uhr.schiebe(NACHLADEN_FRUEHESTENS_MS, (f) => act(async () => f()))
+  /* Der Takt von `planeNachladen` (BILD_PRUEFUNG_MS = 300): Der Hook hat das Nachladen der vollen Dateien geplant. */
   const nachladenGeplant = takte.includes(300)
   const start = ergebnis!
   if (danach) {

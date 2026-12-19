@@ -66,7 +66,7 @@
       "grund": "Bestand 16.12.2026 (auf 8059 angehoben: zwischen Liste und Einbindung in die Kette in zug gewachsen, 7879 → 8059); wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ARCHITEKTUR.md": {
-      "bytes": 12867,
+      "bytes": 12868,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "docs/wissen/agenten-modelle-2026-10-04.md": {
@@ -95,10 +95,6 @@
     },
     "docs/wissen/farblehre.md": {
       "bytes": 8875,
-      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
-    "docs/wissen/folgentitel-quellen.md": {
-      "bytes": 35577,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/gegenentwurf-horizonte-staffel-eintraege.md": {
@@ -133,10 +129,6 @@
       "bytes": 12601,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
-    "docs/wissen/plan-horizonte-staffel-eintraege.md": {
-      "bytes": 35576,
-      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
     "docs/wissen/poc-anisearch-felder.md": {
       "bytes": 8003,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
@@ -151,10 +143,6 @@
     },
     "docs/wissen/reihen-karussell-entwurf.md": {
       "bytes": 12653,
-      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
-    "docs/wissen/sammelartikel-poc.md": {
-      "bytes": 35972,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/schattenlauf-anisearch.md": {
@@ -190,7 +178,7 @@
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ZIELE.md": {
-      "bytes": 10603,
+      "bytes": 10632,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     }
   }

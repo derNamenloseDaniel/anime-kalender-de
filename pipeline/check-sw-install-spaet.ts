@@ -3,12 +3,12 @@
  *  1. Der echte `public/sw.js` legt beim Einrichten keine Datei unter `/data/` ab und kein `icon-512` (Kulisse mit aufgezeichneten `add`/`addAll`),
  *     Shell, Bündel und `icon-192` bleiben (Offline-Kaltstart der Bündel).
  *  2. `dataFirst` legt eine Daten-Antwort mit Kennung zur Laufzeit ab und bedient offline die letzte Fassung (`ignoreSearch`).
- *  3. `registrierungWartezeit` (`web/src/lib/sw-anmeldung.ts`, von `pwa.ts` genutzt): bis 6 s nach dem Start warten, danach sofort.
+ *  3. `planeAnmeldung` (`web/src/lib/sw-anmeldung.ts`, von `pwa.ts` genutzt): nach `load` im Leerlauf, ohne feste Wartezeit.
  * Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
-import { registrierungWartezeit, REGISTRIERUNG_FRUEHESTENS_MS } from '../web/src/lib/sw-anmeldung.ts'
+import { planeAnmeldung, REGISTRIERUNG_LEERLAUF_FRIST_MS } from '../web/src/lib/sw-anmeldung.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -98,50 +98,29 @@ async function updateFall(offline: boolean) {
 pruefe('Update online: alte Daten ohne Kennung werden nicht für neue Kennung bedient', (await updateFall(false)) === 'x', await updateFall(false))
 pruefe('Update offline: alte Daten ohne Kennung sind besser als nichts', (await updateFall(true)) === 'alt', await updateFall(true))
 
-pruefe('Wartezeit: beim Start 6 s', registrierungWartezeit(0) === REGISTRIERUNG_FRUEHESTENS_MS && REGISTRIERUNG_FRUEHESTENS_MS === 6000, registrierungWartezeit(0))
-pruefe('Wartezeit: nach 2,5 s noch 3,5 s', registrierungWartezeit(2500) === 3500, registrierungWartezeit(2500))
-pruefe('Wartezeit: nach 6 s sofort', registrierungWartezeit(6000) === 0, registrierungWartezeit(6000))
-pruefe('Wartezeit: nach 20 s nie negativ', registrierungWartezeit(20000) === 0, registrierungWartezeit(20000))
-
 /**
- * 4. `planeNachladen` (`web/src/lib/start-daten.ts`): Die vollen Dateien beginnen ohne Bedienung frühestens nach `NACHLADEN_FRUEHESTENS_MS` (kein Takt davor),
- *    Bedienung löst sofort aus, nach Ablauf und fertigen Bildern folgt der Leerlauf, der Abbau räumt alles ab. Kulisse: eigene Uhr, kein echtes Warten.
+ * 3. Anmeldung (`planeAnmeldung`): nichts vor `load`, danach im Leerlauf mit der Frist, ohne feste Wartezeit; ohne `requestIdleCallback` sofort im nächsten Takt.
  */
-async function nachladenKulisse(bilderFertig: boolean) {
-  type Uhr = { f: () => void; t: number; id: number; takt: boolean }
-  let uhr: Uhr[] = []
-  let nr = 0
+function anmeldeKulisse(mitLeerlauf: boolean) {
   const ereignisse: Record<string, () => void> = {}
-  const plane = (takt: boolean) => (f: () => void, t: number) => (uhr.push({ f, t, id: ++nr, takt }), nr)
-  const weg = (i: number) => void (uhr = uhr.filter((z) => z.id !== i))
-  const g = globalThis as unknown as Record<string, unknown>
-  g.window = { innerHeight: 800, setTimeout: plane(false), setInterval: plane(true), clearTimeout: weg, clearInterval: weg, addEventListener: (n: string, f: () => void) => (ereignisse[n] = f), removeEventListener: (n: string) => delete ereignisse[n] }
-  g.document = { querySelectorAll: () => (bilderFertig ? [{ complete: true, getBoundingClientRect: () => ({ top: 10, bottom: 100 }) }] : []) }
-  const { planeNachladen, NACHLADEN_FRUEHESTENS_MS } = await import('../web/src/lib/start-daten.ts')
-  let gestartet = 0
-  const abbau = planeNachladen(() => gestartet++, undefined, () => 0)
-  const feuere = () => {
-    const z = uhr.shift()
-    z?.f()
-    return z
+  const leerlauf: { optionen: { timeout: number } }[] = []
+  const takte: { ms: number }[] = []
+  let angemeldet = 0
+  const fenster = {
+    addEventListener: (n: string, f: () => void) => void (ereignisse[n] = f),
+    ...(mitLeerlauf ? { requestIdleCallback: (_f: () => void, optionen: { timeout: number }) => void leerlauf.push({ optionen }) } : {}),
   }
-  return { uhr: () => uhr, ereignisse, gestartet: () => gestartet, abbau, feuere, FRUEHESTENS: NACHLADEN_FRUEHESTENS_MS }
+  planeAnmeldung(fenster, () => angemeldet++, (_f, ms) => void takte.push({ ms }))
+  return { ereignisse, leerlauf, takte, angemeldet: () => angemeldet }
 }
-const k1 = await nachladenKulisse(true)
-pruefe('Nachladen: frühestens nach 10 s, davor kein Takt', k1.FRUEHESTENS === 10000 && k1.uhr().length === 1 && k1.uhr()[0].t === 10000 && !k1.uhr()[0].takt, k1.uhr())
-pruefe('Nachladen: vor Ablauf nichts gestartet', k1.gestartet() === 0, k1.gestartet())
-k1.feuere()
-pruefe('Nachladen: nach Ablauf läuft der Bildtakt (300 ms)', k1.uhr().length === 1 && k1.uhr()[0].takt && k1.uhr()[0].t === 300, k1.uhr())
-k1.feuere()
-k1.feuere()
-pruefe('Nachladen: fertige Bilder nach Ablauf starten das Laden', k1.gestartet() === 1, k1.gestartet())
-const k2 = await nachladenKulisse(false)
-k2.ereignisse.pointerdown?.()
-pruefe('Nachladen: Bedienung startet sofort, vor den 10 s', k2.gestartet() === 1, k2.gestartet())
-pruefe('Nachladen: nach Bedienung ist die Uhr abgeräumt', k2.uhr().length === 0, k2.uhr())
-const k3 = await nachladenKulisse(false)
-k3.abbau()
-pruefe('Nachladen: Abbau räumt Uhr und Ereignisse ab', k3.uhr().length === 0 && Object.keys(k3.ereignisse).length === 0, [k3.uhr(), Object.keys(k3.ereignisse)])
+const mit = anmeldeKulisse(true)
+pruefe('Anmeldung: vor `load` nichts geplant', mit.leerlauf.length === 0 && mit.takte.length === 0 && mit.angemeldet() === 0, [mit.leerlauf, mit.takte])
+mit.ereignisse.load?.()
+pruefe('Anmeldung: nach `load` im Leerlauf mit der Frist, ohne feste Wartezeit', mit.leerlauf.length === 1 && mit.leerlauf[0].optionen.timeout === REGISTRIERUNG_LEERLAUF_FRIST_MS && mit.takte.length === 0, [mit.leerlauf, mit.takte])
+pruefe('Anmeldung: Frist 2 s', REGISTRIERUNG_LEERLAUF_FRIST_MS === 2000, REGISTRIERUNG_LEERLAUF_FRIST_MS)
+const ohne = anmeldeKulisse(false)
+ohne.ereignisse.load?.()
+pruefe('Anmeldung ohne requestIdleCallback: sofort im nächsten Takt (0 ms)', ohne.takte.length === 1 && ohne.takte[0].ms === 0 && ohne.leerlauf.length === 0, ohne.takte)
 
 if (verletzt) {
   console.error(`${verletzt} Zusicherung(en) verletzt`)

@@ -139,14 +139,6 @@
   quelle: https://www.anime2you.de/news/1081781/undead-unluck-staffel-2-startet-2028/
   stand: "2026-12-06"
   verworfen: Titel 154116 hat schon eine deutsche Fassung
-- titel: Dengeki Daisy
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)
-- titel: I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too – Staffel 2
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)
 - titel: Lord of Mysteries – Staffel 2
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
@@ -154,22 +146,6 @@
   zitat: "»Lord of Mysteries« – Staffel 2 Start: Januar 2027 (OmU) Sprache: Deutsch, Chinesisch (UT)"
   anbieter: Crunchyroll
   plattform: crunchyroll
-- titel: "Magical Buffs: The Support Caster is Stronger Than He Realized!"
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)
-- titel: Marriagetoxin – Staffel 2
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)
-- titel: "Mashle: Magic and Muscles – Staffel 3"
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)
-- titel: One Punch Man – Staffel 3, Part 2
-  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
-  stand: "2026-12-15"
-  verworfen: Zitat nennt einen Tag (Termin, kein Fall ohne Tag)
 - titel: "Sekiro: No Defeat"
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
@@ -190,3 +166,38 @@
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
   verworfen: Zitat nennt keine deutsche Synchro
+- titel: Dengeki Daisy
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  anilistId: 213052
+  anbieter: Crunchyroll
+  zitat: "»Dengeki Daisy« Start: 9. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT)"
+- titel: I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too – Staffel 2
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  anilistId: 209980
+  anbieter: Crunchyroll
+  zitat: "»I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too« – Staffel 2 Start: 12. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT)"
+- titel: Marriagetoxin – Staffel 2
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  anilistId: 213752
+  anbieter: Crunchyroll
+  zitat: "»Marriagetoxin« – Staffel 2 Start: 5. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT)"
+- titel: One Punch Man – Staffel 3, Part 2
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  anilistId: 204747
+  anbieter: Crunchyroll
+  zitat: "»One Punch Man« – Staffel 3, Part 2 Start: 9. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT)"
+- titel: "Magical Buffs: The Support Caster is Stronger Than He Realized!"
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  verworfen: Titel 209661 hat schon eine Ankündigung (data/ankuendigungen.yaml)
+- titel: "Mashle: Magic and Muscles – Staffel 3"
+  quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
+  stand: "2026-12-15"
+  verworfen: Titel nicht im Katalog
+  zitat: "»Mashle: Magic and Muscles« – Staffel 3 Start: 9. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT)"
+  anbieter: Crunchyroll
+  plattform: crunchyroll

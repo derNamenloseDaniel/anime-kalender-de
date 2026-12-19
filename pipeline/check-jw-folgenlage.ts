@@ -36,7 +36,8 @@ pruefe('170 Folgen davor und 10 eigene: die fünfte', nrn(staffelnImFolgenbereic
 pruefe('Titel reicht über JustWatchs Ende hinaus: bis zum Ende', nrn(staffelnImFolgenbereich(bc, 170, 60)) === '5')
 pruefe('Anfang auf keiner Grenze (120 Folgen davor): keine Auswahl', staffelnImFolgenbereich(bc, 120, undefined) === undefined)
 pruefe('Ende auf keiner Grenze (Staffel 1 mit 120 Folgen): keine Auswahl', staffelnImFolgenbereich(bc, 0, 120) === undefined)
-pruefe('Abstand 3 zur Grenze: keine Auswahl', staffelnImFolgenbereich(bc, 167, undefined) === undefined)
+pruefe('Abstand 3 zur Grenze (168 gegen 171): keine Auswahl', staffelnImFolgenbereich(bc, 168, undefined) === undefined)
+pruefe('Ende 6 Folgen neben der Grenze 171 und 10 neben 155 (Staffel 1 mit 165 Folgen): keine Auswahl', staffelnImFolgenbereich(bc, 0, 165) === undefined)
 pruefe('Abstand 2 zur Grenze zählt noch', nrn(staffelnImFolgenbereich(bc, 169, undefined)) === '5')
 pruefe('eine Staffel ohne Folgenzahl: keine Auswahl', staffelnImFolgenbereich({ staffeln: [{ nr: 1, folgen: 12 }, { nr: 2 }] }, 12, undefined) === undefined)
 pruefe('nur eine Staffel: keine Auswahl', staffelnImFolgenbereich({ staffeln: nrOhne(12) }, 0, 12) === undefined)
@@ -62,10 +63,21 @@ pruefe('Baulog-Zeile nennt die Kaufzahl', kaufVerworfenZeile('erste Runde', verw
 console.log('\nmitStaffelTreffer (Riegel):')
 const leereLage = (): never => ({ angebote: [netflix, cr], staffeln: staffeln([51, [netflix, cr]], [51, []], [53, []], [16, []], [10, []]) }) as never
 pruefe('Folgenbereich ohne ein einziges Angebot (leere Staffeln widerlegen nichts): alle bleiben', (mitStaffelTreffer({ 195604: leereLage() }, titles)['195604'].angebote ?? []).length === 2)
-const ohneZahl = new Map([titel(97940, undefined, 2017, 'Black Clover'), titel(195604, undefined, 2026, 'Black Clover: Staffel 2')].map((t) => [t.id, t] as const))
+const ohneZahl = new Map([titel(97940, undefined, 2017, 'Black Clover'), titel(195604, 102, 2026, 'Black Clover: Staffel 2')].map((t) => [t.id, t] as const))
 pruefe('Staffel davor ohne Folgenzahl: Anfang unbekannt, alle bleiben', (mitStaffelTreffer({ 195604: jwBc() }, ohneZahl)['195604'].angebote ?? []).length === 5)
 const alleine = new Map([titel(195604, undefined, 2026, 'Black Clover: Staffel 2')].map((t) => [t.id, t] as const))
 pruefe('Titel allein in seiner Reihe (keine Folgestaffel): nichts verengt', (mitStaffelTreffer({ 195604: jwBc() }, alleine)['195604'].angebote ?? []).length === 5)
+
+/* Nummer und Folgenzahl gehen vor: Staffel 1 mit 20 Folgen, Staffel 2 mit 10; JustWatch 10/10/10. Die Nummer trifft JW 2 (nr 2, 10 Folgen), der Folgenbereich (20 davor) träfe JW 3. */
+const vorrang = new Map([titel(1, 20, 2017, 'Fixture Vorrang'), titel(2, 10, 2026, 'Fixture Vorrang 2')].map((t) => [t.id, t] as const))
+const dreimalZehn = { 2: { angebote: [cr, kanal], staffeln: staffeln([10, []], [10, [cr]], [10, [kanal]]) } } as never
+pruefe('Nummer und Folgenzahl vor Folgenbereich: Staffel 2 mit 10 Folgen ist JW 2, nicht JW 3', (mitStaffelTreffer(dreimalZehn, vorrang)['2'].angebote ?? []).map((a) => a.anbieter).join() === 'Crunchyroll', mitStaffelTreffer(dreimalZehn, vorrang)['2'].angebote)
+
+/* Nur der Kauf einer Folgestaffel fällt: der Titel steht trotzdem in der Zählung. */
+const nurKauf = { 195604: { angebote: [cr, kauf], staffeln: staffeln([51, [netflix]], [51, [netflix]], [53, [netflix]], [16, [netflix]], [10, [cr]]) } } as never
+const vKauf = { angebote: 0, titel: new Set<string>(), kauf: 0 }
+const kaufAus = mitStaffelTreffer(nurKauf, titles, vKauf)
+pruefe('Folgestaffel: nur der Kauf fällt, Crunchyroll bleibt; Titel und Kaufzahl stehen in der Zählung', (kaufAus['195604'].angebote ?? []).map((a) => a.anbieter).join() === 'Crunchyroll' && vKauf.kauf === 1 && vKauf.angebote === 0 && vKauf.titel.has('195604'), { vKauf: { ...vKauf, titel: [...vKauf.titel] }, aus: kaufAus['195604'].angebote })
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt`)

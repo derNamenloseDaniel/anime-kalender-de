@@ -18,7 +18,7 @@ export function staffelnImFolgenbereich(e: MitStaffeln, vor: number, episodes: n
   const anfang = naechsteGrenze(grenzen, vor)
   if (anfang === undefined || anfang >= liste.length) return undefined
   const ende = episodes ? endeIndex(grenzen, vor + episodes, anfang) : liste.length
-  if (ende === undefined || ende <= anfang) return undefined
+  if (ende === undefined) return undefined
   return liste.slice(anfang, ende)
 }
 

@@ -110,13 +110,27 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
   const alleReleases = fuerBesucher(releasesRoh)
   const alleEvents = fuerBesucher(eventsRoh)
   const nurUntertitelByTitle = new Map<number, Release[]>()
-  for (const r of releasesRoh.filter(istNurUntertitel)) nurUntertitelByTitle.set(r.titleId, [...(nurUntertitelByTitle.get(r.titleId) ?? []), r])
+  for (const r of releasesRoh) {
+    if (!istNurUntertitel(r)) continue
+    const liste = nurUntertitelByTitle.get(r.titleId)
+    if (liste) liste.push(r)
+    else nurUntertitelByTitle.set(r.titleId, [r])
+  }
   /* Nachschlagen (Panel, geteilter Link) kennt alle Titel; die Listen der Ansichten nur die nicht ausgeblendeten (`ecchi.ts`). */
   const titleById = new Map(alleTitel.map((t) => [t.id, t]))
   const releaseBySlug = new Map(alleReleases.map((r) => [r.slug, r]))
   const titles = ohneEcchi(alleTitel)
   const ausgeblendet = titles.length !== alleTitel.length
-  const sichtbar = (id: number): boolean => !istEcchi(titleById.get(id) ?? { genres: [] })
+  /* Merker je Titelkennung: Releases und Termine sind viele, ihre Titel wenige (Kalender: ~6800 Prüfungen statt einer je Kennung). */
+  const sichtbarMerker = new Map<number, boolean>()
+  const sichtbar = (id: number): boolean => {
+    let s = sichtbarMerker.get(id)
+    if (s === undefined) {
+      s = !istEcchi(titleById.get(id) ?? { genres: [] })
+      sichtbarMerker.set(id, s)
+    }
+    return s
+  }
   const releases = ausgeblendet ? alleReleases.filter((r) => sichtbar(r.titleId)) : alleReleases
   const events = ausgeblendet ? alleEvents.filter((e) => sichtbar(e.titleId)) : alleEvents
 

@@ -1170,3 +1170,4 @@ pipeline/check-ohne-jeden-beleg-regel.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
+pipeline/check-vorgerendert.ts

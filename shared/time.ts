@@ -82,8 +82,42 @@ export function nowHhMm(): string {
   return `${get('hour') === '24' ? '00' : get('hour')}:${get('minute')}`
 }
 
-/** Rechnet mit reinen Datumsstrings, ohne Zeitzonen-Drift. */
+const TAGE_IM_MONAT = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+const ZWEISTELLIG = Array.from({ length: 32 }, (_, i) => (i < 10 ? '0' : '') + i)
+
+/** Ziffer an Stelle `i` oder -1, wenn dort keine steht. */
+function ziffer(s: string, i: number): number {
+  const c = s.charCodeAt(i) - 48
+  return c >= 0 && c <= 9 ? c : -1
+}
+
+/** Tage des Monats `m` (1–12) im Jahr, dessen vier Ziffern vorn in `iso` stehen. */
+function tageImMonat(iso: string, m: number): number {
+  if (m !== 2) return TAGE_IM_MONAT[m - 1]
+  const y = Number(iso.slice(0, 4))
+  return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 29 : 28
+}
+
+/**
+ * Rechnet mit reinen Datumsstrings, ohne Zeitzonen-Drift. Läuft beim Start der Kalender-Seite rund 15.800-mal (N-610):
+ * Der häufige Fall (`JJJJ-MM-TT` ab Jahr 1000, ganzer Schritt, Ergebnis im selben Monat) kommt ohne Date-Objekt aus;
+ * alles andere (Monats-/Jahreswechsel, Überlauf wie `2026-02-31`, Kurzformen, Ungültiges) rechnet wie bisher über Date.UTC.
+ */
 export function addDays(iso: string, days: number): string {
+  if (iso.length === 10 && iso.charCodeAt(4) === 45 && iso.charCodeAt(7) === 45 && Number.isInteger(days)) {
+    const m1 = ziffer(iso, 5)
+    const m2 = ziffer(iso, 6)
+    const d1 = ziffer(iso, 8)
+    const d2 = ziffer(iso, 9)
+    const m = m1 * 10 + m2
+    const d = d1 * 10 + d2
+    const jahrOk = ziffer(iso, 0) > 0 && ziffer(iso, 1) >= 0 && ziffer(iso, 2) >= 0 && ziffer(iso, 3) >= 0
+    if (jahrOk && m1 >= 0 && m2 >= 0 && d1 >= 0 && d2 >= 0 && m >= 1 && m <= 12) {
+      const tage = tageImMonat(iso, m)
+      const neuerTag = d + days
+      if (d >= 1 && d <= tage && neuerTag >= 1 && neuerTag <= tage) return iso.slice(0, 8) + ZWEISTELLIG[neuerTag]
+    }
+  }
   const [y, m, d] = iso.split('-').map(Number)
   const t = Date.UTC(y, m - 1, d) + days * 86400000
   const dt = new Date(t)

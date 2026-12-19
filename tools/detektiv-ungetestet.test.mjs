@@ -270,6 +270,11 @@ try {
       assert.equal(zug.status, 1, `Basis zug, main erlaubt 0: rot: ${zug.stdout}${zug.stderr}`)
       assert.match(zug.stderr, /Detektiv-Regeln ohne Test: \d+ statt höchstens 0/)
       assert.equal(prLauf(w, 'pull_request').status, 0, 'PR nach main (ohne GITHUB_BASE_REF zug): nur eigene Datei und Basis')
+      // Netz: origin/main fehlt und der Remote ist nicht erreichbar (kein origin) → Exit 3 mit Zeile „Netz: …“, kein Verstoß (Exit 1).
+      g('update-ref', '-d', 'refs/remotes/origin/main')
+      const netz = spawnSync(process.execPath, [WERKZEUG, w], { encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' } })
+      assert.equal(netz.status, 3, `Basis zug, main nicht holbar: Exit 3: ${netz.stdout}${netz.stderr}`)
+      assert.match(netz.stderr, /^Netz: origin\/main fehlt und ließ sich nicht holen/m)
     } finally {
       rmSync(w, { recursive: true, force: true })
     }

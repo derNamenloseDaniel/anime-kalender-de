@@ -784256,7 +784256,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-19T04:12:38.166Z"
+    "fetchedAt": "2026-12-19T06:16:15.730Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -810936,7 +810936,52 @@
           "title": "Ookami to Koushinryou: Merchant Meets the Wise Wolf 2 Ki",
           "titleNative": "Ōkami to Kōshinryō: Merchant Meets the Wise Wolf 2 Ki",
           "status": "Zukünftig",
-          "released": "2027 - ?"
+          "released": "14.01.2027 - ?"
+        },
+        {
+          "language": "Englisch",
+          "title": "Spice and Wolf: Merchant Meets the Wise Wolf - Season 2",
+          "status": "Zukünftig",
+          "released": "13.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Spice and Wolf: Merchant Meets the Wise Wolf - Staffel 2",
+          "status": "Zukünftig",
+          "released": "13.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Spice and Wolf: Merchant Meets the Wise Wolf - Temporada 2",
+          "status": "Zukünftig",
+          "released": "13.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Spice and Wolf : Merchant Meets the Wise Wolf - Saison 2",
+          "status": "Zukünftig",
+          "released": "13.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Spice and Wolf: Merchant Meets the Wise Wolf - Stagione 2",
+          "status": "Zukünftig",
+          "released": "13.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
         }
       ],
       "issues": [
@@ -810945,6 +810990,7 @@
       "format": "TV-Serie",
       "episodes": 12,
       "episodesEstimated": true,
+      "season": "Winter 2026/27",
       "studios": [
         "Passione Co., Ltd."
       ],
@@ -810975,23 +811021,16 @@
       "adaptedFrom": "Light Novel",
       "websites": [
         {
-          "name": "Twitter",
-          "url": "https://twitter.com/Spicy_Wolf_Prj"
-        },
-        {
-          "name": "Hasekuraisuna",
-          "url": "https://hasekuraisuna.jp/"
+          "name": "X",
+          "url": "https://x.com/Spicy_Wolf_Prj"
         },
         {
           "name": "Spice And Wolf",
           "url": "https://spice-and-wolf.com/"
         }
-      ],
-      "synonyms": [
-        "Spice and Wolf: Merchant Meets the Wise Wolf - Season 2"
       ]
     },
-    "fetchedAt": "2026-10-06T07:50:17.657Z"
+    "fetchedAt": "2026-12-19T06:16:49.667Z"
   },
   "181970": {
     "anisearchId": 18683,
@@ -851800,7 +851839,7 @@
         "There’s No Freaking Way I’ll Be Your Lover! Unless… (Folge 13-17)"
       ]
     },
-    "fetchedAt": "2026-12-19T04:12:44.944Z"
+    "fetchedAt": "2026-12-19T06:16:22.506Z"
   },
   "199150": {
     "anisearchId": 20902,
@@ -864724,28 +864763,96 @@
           "title": "Mairimashita! Iruma-kun: If Episode of Mafia",
           "titleNative": "魔入りました！ 入間くん if Episode of 魔フィア",
           "status": "Zukünftig",
-          "released": "01.2027 - ?"
+          "released": "04.01.2027 - ?"
+        },
+        {
+          "language": "Englisch",
+          "title": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "status": "Zukünftig",
+          "released": "04.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll",
+            "Muse Communication Co.,Ltd."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "status": "Zukünftig",
+          "released": "04.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "status": "Zukünftig",
+          "released": "04.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Welcome to Demon School ! Iruma-kun : IruMafia Edition",
+          "status": "Zukünftig",
+          "released": "04.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+          "status": "Zukünftig",
+          "released": "04.01.2027 - ?",
+          "publisher": [
+            "Crunchyroll"
+          ]
         }
-      ],
-      "issues": [
-        "Episodenanzahl: vorläufige Schätzung"
       ],
       "format": "TV-Serie",
       "episodes": 12,
-      "episodesEstimated": true,
       "season": "Winter 2026/27",
+      "studios": [
+        "Tatsunoko Production Co., Ltd."
+      ],
+      "staff": [
+        {
+          "name": "hiroja"
+        },
+        {
+          "name": "Osamu NISHI",
+          "role": "Original Work"
+        },
+        {
+          "name": "Keiichirou KAWAGUCHI",
+          "role": "Direction"
+        },
+        {
+          "name": "Kenji FUJISAKI",
+          "role": "Character Design"
+        },
+        {
+          "name": "Yayoi SEKIMUKAI",
+          "role": "Music"
+        }
+      ],
       "adaptedFrom": "Manga",
       "websites": [
         {
           "name": "X",
           "url": "https://x.com/nep_irumafia/"
+        },
+        {
+          "name": "Nhk Character",
+          "url": "https://www.nhk-character.com/chara/irumafia/"
         }
       ],
-      "synonyms": [
-        "Welcome to Demon School! Iruma-kun: IruMafia Edition"
-      ]
+      "broadcast": "Montag 23:00 (JST)"
     },
-    "fetchedAt": "2026-10-06T08:03:48.793Z"
+    "fetchedAt": "2026-12-19T06:16:56.539Z"
   },
   "207254": {
     "anisearchId": 21226,
@@ -882913,5 +883020,198 @@
       ]
     },
     "fetchedAt": "2026-12-15T06:01:43.629Z"
+  },
+  "221169": {
+    "anisearchId": 22169,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ochikobore Eishi Minarai no Shounen. (Jitsu wa) Saikyou Saiaku no Ansatsusha.",
+          "titleNative": "Ochikobore Eishi Minarai no Shōnen. (Jitsu wa) Saikyō Saiaku no Ansatsusha.",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "adaptedFrom": "Web Novel",
+      "synonyms": [
+        "OchiAsa: Slacker / Assassin",
+        "The Lazy Boy Is",
+        "in Fact",
+        "the Strongest and Most Brutal Assassin."
+      ]
+    },
+    "fetchedAt": "2026-12-19T06:17:10.096Z"
+  },
+  "221222": {
+    "anisearchId": 22167,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Mado (2027)",
+          "titleNative": "窓 (2027)",
+          "status": "Zukünftig",
+          "released": "2027"
+        },
+        {
+          "language": "Englisch",
+          "title": "Window Between Us",
+          "status": "Zukünftig",
+          "released": "?",
+          "publisher": [
+            "Crunchyroll",
+            "Sony Pictures Entertainment Inc."
+          ]
+        },
+        {
+          "language": "Deutsch",
+          "title": "Window Between Us",
+          "status": "Zukünftig",
+          "released": "?",
+          "publisher": [
+            "Sony Pictures Entertainment Deutschland GmbH",
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Spanisch",
+          "title": "Window Between Us",
+          "status": "Zukünftig",
+          "released": "?",
+          "publisher": [
+            "Crunchyroll",
+            "Sony Pictures Entertainment Iberia, S.L.U.",
+            "Sony Pictures Mexico"
+          ]
+        },
+        {
+          "language": "Französisch",
+          "title": "Window Between Us",
+          "status": "Zukünftig",
+          "released": "?",
+          "publisher": [
+            "Sony Pictures Releasing France",
+            "Crunchyroll"
+          ]
+        },
+        {
+          "language": "Italienisch",
+          "title": "Window Between Us",
+          "status": "Zukünftig",
+          "released": "?",
+          "publisher": [
+            "Sony Pictures Entertainment Italia SRL",
+            "Crunchyroll"
+          ]
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "studios": [
+        "CoMix Wave Films Inc."
+      ],
+      "adaptedFrom": "Originalwerk",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/mado___movie"
+        },
+        {
+          "name": "Mado Movie",
+          "url": "https://mado-movie.com/"
+        }
+      ]
+    },
+    "fetchedAt": "2026-12-19T06:17:16.865Z"
+  },
+  "221229": {
+    "anisearchId": 22168,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Hoshitabi Shounen",
+          "titleNative": "Hoshitabi Shōnen",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "studios": [
+        "AJIADO CO.,LTD."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/hoshitabi_pr"
+        },
+        {
+          "name": "Hoshitabi Pr",
+          "url": "https://hoshitabi-pr.com/"
+        }
+      ],
+      "synonyms": [
+        "Star Tripper"
+      ]
+    },
+    "fetchedAt": "2026-12-19T06:17:23.699Z"
+  },
+  "221292": {
+    "anisearchId": 21972,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tougen Anki: Nikko Kegon no Taki-hen - Dai 2 Cour",
+          "titleNative": "Tōgen Anki: Nikko Kegon no Taki-hen - Dai 2 Cour",
+          "status": "Zukünftig",
+          "released": "04.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Frühling 2027",
+      "staff": [
+        {
+          "name": "Yura URUSHIBARA",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/tougenanki_anm"
+        },
+        {
+          "name": "Tougenanki Anime",
+          "url": "https://tougenanki-anime.com/"
+        },
+        {
+          "name": "Tougenanki Anime Global",
+          "url": "https://tougenanki-anime-global.com/"
+        }
+      ],
+      "synonyms": [
+        "Tougen Anki: Nikko Kegon Falls Arc - Part 2"
+      ]
+    },
+    "fetchedAt": "2026-12-19T06:17:03.320Z"
   }
 }

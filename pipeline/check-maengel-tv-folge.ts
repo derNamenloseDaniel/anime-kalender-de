@@ -110,7 +110,7 @@ pruefe('Einzelsendung: unbekanntes Format bleibt zugeordnet', einzelsendungenBei
 // Verhalten der Regel (A2):zählt die Regel, mit welcher Wirkung, und fließt die Messung hinein?
 const regel = REGELN.filter((r) => r.art === 'tv-sichtung-ohne-folge')
 const titel = [{ id: ID }, { id: 1 }] as unknown as Title[]
-const kontext = (tvOhneFolge: Set<number>) => ({ heute: '2026-11-22', tvOhneFolge, releases: new Map() }) as unknown as Kontext
+const kontext = (tvOhneFolge: Set<number>) => ({ heute: '2026-11-22', tvOhneFolge, tvFolgeOhneQuelle: {}, releases: new Map() }) as unknown as Kontext
 const mit = zaehleMaengel(titel, kontext(messe([tvTermin('Super RTL')], [UNBEKANNT])), regel)
 pruefe('Regel zählt genau den Titel mit Sichtung ohne Nummer', mit.length === 1 && mit[0].t === ID)
 pruefe('Regel: Art, Wirkung 2 und Hersteller auto:bau', mit[0]?.art === 'tv-sichtung-ohne-folge' && mit[0]?.wirkung === 2 && mit[0]?.wer === 'auto:bau')

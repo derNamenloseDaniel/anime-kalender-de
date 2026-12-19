@@ -21,7 +21,7 @@ type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz
 
 export function vorladeSkript(opt: VorladeOptionen): string {
   const { base, kennungen, ersatz, woche, datenbank } = opt
-  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   return `<script>
       (function () {
         var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, nimm = voll;
@@ -35,7 +35,9 @@ export function vorladeSkript(opt: VorladeOptionen): string {
         } catch (e) {}
         window.__akWoche = nimm === teil;
         window.__akDbKopf = nimm === db;
-        nimm.forEach(function (n) {
+        var uk = /\\/t\\/\\d+\\/?$/.test(location.pathname) || /[?&]t=-?\\d+/.test(location.hash);
+        try { uk = uk || ${JSON.stringify(UMLEITUNG_SPEICHER)}.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
+        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(function (n) {
           var l = document.createElement('link');
           l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = A[n];
           document.head.appendChild(l);
@@ -43,3 +45,11 @@ export function vorladeSkript(opt: VorladeOptionen): string {
       })();
     </script>`
 }
+
+/**
+ * `ak-umleitung.json` (`web/src/lib/ak-umleitung.ts`) hält das erste Rendern an, wenn die Adresse einen Titel trägt oder gemerkte Listen im Speicher liegen (N-645).
+ * Ohne Vorladen startet der Abruf erst, wenn das Bündel läuft, und teilt sich dann die Leitung mit den großen Dateien; er steht deshalb als erster in der Reihe.
+ * Der Speicher-Test entspricht `LISTEN` und `KARTEN` dort, die Adress-Muster `adresseHatTitel` in `ak-umleiten.ts`.
+ */
+const UMLEITUNG = 'ak-umleitung'
+const UMLEITUNG_SPEICHER = ['favorites', 'hidden', 'favorites:seit', 'gesehenBis']

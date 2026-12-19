@@ -110,7 +110,7 @@ const serieBekannt = (seitenTitel, mitListe) =>
   }).klick()
 pruefe('serieBekannt: Seite „Dr. Stone", Liste führt „Dr. Stone – Staffel 3": bekannt', serieBekannt('Dr. Stone', { X: { titel: 'Dr. Stone – Staffel 3' } }) === true)
 pruefe('serieBekannt: Seite „Devils\' Crest" steht nicht in der Liste: unbekannt', serieBekannt(TITEL_A, liste) === false)
-const imKastenAusdruck = ausschnitt(quelle, 'imKasten: ', '\n').replace(/^imKasten: /, '').replace(/,\s*$/, '')
+const imKastenAusdruck = ausschnitt(lies('amazon-bericht.js'), 'imKasten: ', '\n').replace(/^imKasten: /, '').replace(/,\s*$/, '')
 const imKasten = (knopf) => handlerKompilieren(imKastenAusdruck, { knopf }).klick
 pruefe('Diagnose: Knopf in der Meldezeile des Kastens zählt als „im Kasten"', imKasten({ closest: (w) => (w === '.ak-amazon-suchhinweis' ? {} : null), parentElement: { className: 'ak-z-melden' } }) === true)
 pruefe('Diagnose: Knopf außerhalb des Kastens zählt nicht', imKasten({ closest: () => null, parentElement: { className: 'x' } }) === false)

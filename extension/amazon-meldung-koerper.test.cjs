@@ -22,7 +22,7 @@ const QUELLEN = [
   'prime-seitentitel.js',
   'prime-titel-abgleich.js',
   'prime-briefkasten.js', 'prime-seiten-lage.js',
-  'amazon-knopf-zeichnen.js', 'amazon-knopf-ungeladen.js',
+  'amazon-knopf-zeichnen.js', 'amazon-knopf-ungeladen.js', 'amazon-bericht.js',
   'amazon.js',
 ]
 const ASIN = 'B0GTN94C9M'

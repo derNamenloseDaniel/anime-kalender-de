@@ -51,7 +51,13 @@ try {
   alt('probe-zulang123') // Rest nicht sechs Zeichen: bleibt
   alt('probe') // kein Rest: bleibt
   writeFileSync(join(temp, 'probe-Datei1'), 'x') // Datei statt Ordner: bleibt
-  symlinkSync(join(temp, 'fremd-AbC123'), join(temp, 'probe-Link12')) // Link: bleibt
+  let linkAngelegt = false
+  try {
+    symlinkSync(join(temp, 'fremd-AbC123'), join(temp, 'probe-Link12')) // Link: bleibt (unter Windows ohne Rechte entfällt der Fall)
+    linkAngelegt = true
+  } catch {
+    // kein Link möglich: der Satz unten lässt ihn dann aus
+  }
   alt('lauf-temp-Q1w2e3') // Ordner des Läufers: geht
 
   const plan = plane(temp, [...repoPraefixe(wurzel), 'lauf-temp-'], JETZT)
@@ -64,7 +70,7 @@ try {
 
   const scharf = main(['--loeschen', '--temp', temp], { wurzel, jetzt: JETZT, ausgabe: (z) => zeilen.push(z) })
   pruefe('--loeschen: die drei alten Ordner sind weg', scharf === 0 && !existsSync(join(temp, 'probe-AbC123')) && !existsSync(join(temp, 'sauber-ZzZ999')) && !existsSync(join(temp, 'lauf-temp-Q1w2e3')))
-  pruefe('--loeschen: Fremdes, Junges, Datei, Link und Falschlanges bleiben', ['fremd-AbC123', 'probe-neu111', 'probe-zulang123', 'probe', 'probe-Datei1', 'probe-Link12'].every((n) => existsSync(join(temp, n))) || existsSync(join(temp, 'probe-Link12')))
+  pruefe('--loeschen: Fremdes, Junges, Datei, Link und Falschlanges bleiben', ['fremd-AbC123', 'probe-neu111', 'probe-zulang123', 'probe', 'probe-Datei1', ...(linkAngelegt ? ['probe-Link12'] : [])].every((n) => existsSync(join(temp, n))))
   pruefe('--loeschen: Meldung zählt 3 von 3', zeilen.at(-1).includes('3 von 3'))
   pruefe('--stunden mit Unsinn: Exit 1', main(['--temp', temp, '--stunden', 'x'], { wurzel, ausgabe: () => {} }) === 1)
 } finally {

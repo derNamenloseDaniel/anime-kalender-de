@@ -6,7 +6,8 @@
  * Grenze: tools/temp-leck-grenze.json, `{ "<datei>": 1 }` je leckender Datei. Neue leckende Dateien sind rot, behobene sind grün mit Hinweis zum Nachziehen
  * (`--festschreiben`; senkt, erhöht nie; nur der Bestandsbau, nie ein PR). Basis wie tools/fester-exit-pruefen.mjs (Merge-Commit-Elternteil, sonst origin/zug bei aktivem Sammelzug, sonst origin/main).
  * Beheben: in der Datei `rmSync(ordner, { recursive: true, force: true })` in `finally` (auch bei rotem Lauf).
- * Aufruf: node tools/temp-leck-pruefen.mjs [--liste] [--festschreiben] [<basis-ref>]. Test: tools/temp-leck-pruefen.test.mjs.
+ * Aufruf: node tools/temp-leck-pruefen.mjs [--liste] [--festschreiben] [<basis-ref>]. Test: tools/temp-lauf.test.mjs (Ratsche), tools/temp-laeufer-verdrahtung.test.mjs (Läufer).
+ * Grob: gezählt wird je Datei, nicht je mkdtemp-Aufruf; eine Datei mit zwei mkdtemp und einem Aufräumen gilt als sauber (tools/temp-muster.mjs, `raeumtAuf`).
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

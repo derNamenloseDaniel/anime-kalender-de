@@ -8,6 +8,8 @@ import { join } from 'node:path'
 import { main, plane, praefixZu } from './temp-aufraeumen.mjs'
 import { istLeck, lecks, praefixeAus, repoPraefixe } from './temp-muster.mjs'
 
+// Feste Uhr (N-767): alle Alter im Test rechnen von diesem Zeitpunkt aus.
+const JETZT = Date.UTC(2026, 11, 19, 12)
 const fehler = []
 const pruefe = (name, ok) => {
   if (ok) return console.log(`  ✓ ${name}`)
@@ -39,7 +41,7 @@ try {
 
   const alt = (name, tage = 3) => {
     mkdirSync(join(temp, name))
-    const t = new Date(Date.now() - tage * 86400_000)
+    const t = new Date(JETZT - tage * 86400_000)
     utimesSync(join(temp, name), t, t)
   }
   alt('probe-AbC123') // alt, Repo-Präfix: geht
@@ -52,15 +54,15 @@ try {
   symlinkSync(join(temp, 'fremd-AbC123'), join(temp, 'probe-Link12')) // Link: bleibt
   alt('lauf-temp-Q1w2e3') // Ordner des Läufers: geht
 
-  const plan = plane(temp, [...repoPraefixe(wurzel), 'lauf-temp-'])
+  const plan = plane(temp, [...repoPraefixe(wurzel), 'lauf-temp-'], JETZT)
   pruefe('Plan: genau drei Ordner zum Löschen', plan.loeschen.sort().join() === 'lauf-temp-Q1w2e3,probe-AbC123,sauber-ZzZ999')
   pruefe('Plan: Zählung je Präfix (probe-: 2 Treffer, 1 alt)', plan.je.get('probe-')?.treffer === 2 && plan.je.get('probe-')?.alt === 1)
 
   const zeilen = []
-  const trocken = main(['--temp', temp], { wurzel, ausgabe: (z) => zeilen.push(z) })
+  const trocken = main(['--temp', temp], { wurzel, jetzt: JETZT, ausgabe: (z) => zeilen.push(z) })
   pruefe('Trockenlauf: Exit 0, nichts gelöscht, Meldung nennt Trockenlauf', trocken === 0 && existsSync(join(temp, 'probe-AbC123')) && zeilen.at(-1).includes('Trockenlauf') && zeilen.some((z) => z.startsWith('probe-')))
 
-  const scharf = main(['--loeschen', '--temp', temp], { wurzel, ausgabe: (z) => zeilen.push(z) })
+  const scharf = main(['--loeschen', '--temp', temp], { wurzel, jetzt: JETZT, ausgabe: (z) => zeilen.push(z) })
   pruefe('--loeschen: die drei alten Ordner sind weg', scharf === 0 && !existsSync(join(temp, 'probe-AbC123')) && !existsSync(join(temp, 'sauber-ZzZ999')) && !existsSync(join(temp, 'lauf-temp-Q1w2e3')))
   pruefe('--loeschen: Fremdes, Junges, Datei, Link und Falschlanges bleiben', ['fremd-AbC123', 'probe-neu111', 'probe-zulang123', 'probe', 'probe-Datei1', 'probe-Link12'].every((n) => existsSync(join(temp, n))) || existsSync(join(temp, 'probe-Link12')))
   pruefe('--loeschen: Meldung zählt 3 von 3', zeilen.at(-1).includes('3 von 3'))

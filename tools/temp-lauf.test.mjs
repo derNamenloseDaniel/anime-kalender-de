@@ -37,9 +37,9 @@ try {
   // Kindprozess: Test-Leck im Lauf-Ordner, Ende rot und per Signal.
   const kind = join(basis, 'kind.mjs')
   const kopf = `import { mkdtempSync, writeFileSync } from 'node:fs'\nimport { tmpdir } from 'node:os'\nimport { join } from 'node:path'\nimport { spawnSync } from 'node:child_process'\nimport { tempLauf } from ${JSON.stringify(new URL(`file://${hier}`).href)}\n`
-  const rumpf = `const l = tempLauf(${JSON.stringify(basis)})\nspawnSync(process.execPath, ['-e', "const {mkdtempSync}=require('node:fs');const {tmpdir}=require('node:os');const {join}=require('node:path');mkdtempSync(join(tmpdir(),'leck-'))"], { env: l.umgebung(process.env) })\n`
+  const rumpf = `const l = tempLauf(${JSON.stringify(basis)})\nspawnSync(process.execPath, ['-e', "const {mkdtempSync}=require('node:fs');const {tmpdir}=require('node:os');const {join}=require('node:path');mkdtempSync(join(tmpdir(),'leck-'))"], { env: l.umgebung(process.env), timeout: 30000 })\n`
   writeFileSync(kind, `${kopf}${rumpf}process.exit(1)\n`)
-  const r = spawnSync(process.execPath, [kind], { encoding: 'utf8' })
+  const r = spawnSync(process.execPath, [kind], { encoding: 'utf8', timeout: 30000 })
   const uebrig = readdirSync(basis).filter((n) => n !== 'kind.mjs')
   pruefe('Roter Lauf (Exit 1): der Lauf-Ordner samt Leck des Kindes ist weg', r.status === 1 && uebrig.length === 0)
 

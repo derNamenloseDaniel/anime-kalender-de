@@ -723,3 +723,57 @@
   von: '2005-11-06'
   sources:
     - https://de.wikipedia.org/wiki/Sonic_X
+
+# Crunchyroll-Dubs, deren deutsches Datum später liegt als der Start mit Untertiteln (Abruf 19.12.2026, N-715; je Quelle selbst abgerufen, Zitat im Wortlaut):
+# Death March (12 Folgen): Anime2You 11.09.2019: „stehen ab sofort alle synchronisierten Episoden auf Abruf bereit.“ Der Simulcast Winter 2018 lief mit Untertiteln.
+- anilistId: 97907
+  title: 'Death March to the Parallel World Rhapsody'
+  von: '2019-09-11'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/321667
+# Meine Wiedergeburt als Schleim, OVA-Reihe „Der Traum von Coleus“ (3 Teile; Abruf 19.12.2026): Anime2You 05.12.2023: „kann ab sofort mit deutscher Synchronisation bei Crunchyroll gestreamt werden.“
+- anilistId: 106509
+  title: 'Meine Wiedergeburt als Schleim in einer anderen Welt OAD'
+  von: '2023-12-05'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/744817
+# Iruma-kun Staffel 1 (Abruf 19.12.2026): Anime2You 16.07.2025: „kann ab sofort auch mit deutscher Sprachfassung bei Crunchyroll gestreamt werden.“ Ob ein anderer Anbieter (Disney+) früher eine deutsche Tonspur hatte, nennt keine gelesene Quelle.
+- anilistId: 107693
+  title: 'Welcome to Demon School! Iruma-kun'
+  von: '2025-07-16'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/918357
+# Mob Psycho 100 II OVA (Abruf 19.12.2026): Anime2You 16.10.2019 02:50: „Mittlerweile sind alle 13 Episoden sowie die dazugehörige OVA mit deutscher Sprachausgabe auf Abruf verfügbar.“
+# Die Ankündigung vom 23.09.2019 nennt für die deutsche Tonspur denselben 16. Oktober; die OVA lief seit dem 25.09.2019 mit Untertiteln.
+- anilistId: 109819
+  title: 'Mob Psycho 100 II OVA: Der erste superbillige Ausflug des PS-Büros'
+  von: '2019-10-16'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/329238/crunchyroll-mob-psycho-100-ii-ab-sofort-auf-deutsch/
+    - https://www.anime2you.de/news/323425
+# Iruma-kun Staffel 2 (Abruf 19.12.2026): Anime2You 23.10.2025: „wurde heute die deutsche Synchronisation der kompletten zweiten Staffel“ veröffentlicht; „kann ab sofort mit deutscher Sprachfassung“ gestreamt werden.
+- anilistId: 116338
+  title: 'Welcome to Demon-School! Iruma-kun: Staffel 2'
+  von: '2025-10-23'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.anime2you.de/news/947343
+# Akashic Records (Abruf 19.12.2026): de.wikipedia: „Crunchyroll gab für die Serie eine deutsche Synchronisation in Auftrag, die am 7. August 2019 auf der Plattform erschienen ist.“
+- anilistId: 21700
+  title: 'Akashic Records of Bastard Magical Instructor'
+  von: '2019-08-07'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://de.wikipedia.org/wiki/Akashic_Records_of_Bastard_Magic_Instructor
+# JoJo: Golden Wind (39 Folgen; Abruf 19.12.2026): Anime2You 25.02.2025: „Netflix hat heute bei der vierten »JoJo's Bizarre Adventure«-Staffel eine komplett neue deutsche Synchronfassung hinzugefügt.“
+# Laut Artikel wurden nur die ersten drei Staffeln für Crunchyroll synchronisiert; eine ältere deutsche Fassung von Golden Wind nennt keine gelesene Quelle.
+- anilistId: 102883
+  title: 'JoJo’s Bizarre Adventure: Golden Wind'
+  von: '2025-02-25'
+  publisher: 'Netflix'
+  sources:
+    - https://www.anime2you.de/news/876249

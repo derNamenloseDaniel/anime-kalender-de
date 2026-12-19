@@ -1174,10 +1174,11 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:292 Zahl 0 → 1",
+    "name": "tools/nacht-merger.mjs:643 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
+        "zeile": 643,
         "suche": "kandidaten: 0",
         "ersetze": "kandidaten: 1"
       }
@@ -1188,10 +1189,11 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:293 Zahl 0 → 1",
+    "name": "tools/nacht-merger.mjs:643 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
+        "zeile": 643,
         "suche": "ungeprueft: 0",
         "ersetze": "ungeprueft: 1"
       }
@@ -1352,10 +1354,11 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:298 Zahl 1 → 0",
+    "name": "tools/nacht-merger.mjs:589 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
+        "zeile": 589,
         "suche": "z.ungeprueft += 1",
         "ersetze": "z.ungeprueft += 0"
       }
@@ -1471,10 +1474,11 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:303 Zahl 1 → 0",
+    "name": "tools/nacht-merger.mjs:603 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
+        "zeile": 603,
         "suche": "z.kandidaten += 1",
         "ersetze": "z.kandidaten += 0"
       }
@@ -1575,10 +1579,11 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:309 Zahl 0 → 1",
+    "name": "tools/nacht-merger.mjs:664 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
+        "zeile": 664,
         "suche": "ungeprueft > 0",
         "ersetze": "ungeprueft > 1"
       }

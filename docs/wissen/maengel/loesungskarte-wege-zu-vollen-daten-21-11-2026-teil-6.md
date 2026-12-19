@@ -16,6 +16,6 @@
 | 11 | Handarbeit (Sprachurteil, Handlung, Titel, Folgenzahl, Synchro-schwach) | 5 Arten | 59 + 16 + 32 + 19 + 66 | M je Block | Handarbeit |
 | 12 | Anfrage an die FSK (schriftliche Zustimmung) | fsk | ~800 (Hochrechnung 08.10.) | Mail, Ausgang offen | Handarbeit |
 
-Stand 02.12.2026: Was noch offen ist, steht in `node tools/maengel.mjs --top` (fsk 784, bild-fremdsprachig 337, folgentitel 271, sprecher 247). Die PR-Verweise der Spalte „Stand“ sind gemergt (Suche über `gh api search/issues`); Rang 5 schließt nur den Teil der fsk-Mängel, den die Franchise-Regel trifft, die Art selbst bleibt offen.
+Stand 02.12.2026: offen steht in `node tools/maengel.mjs --top`, ohne gesperrte Quelle lösbar in `--top --loesbar` ([maengel-loesbar-2026-12-19.md](../maengel-loesbar-2026-12-19.md)). PR-Verweise der Spalte „Stand“ gemergt; Rang 5 schließt nur den Franchise-Teil der fsk-Mängel.
 
 Ziel 25.11. „volle Daten“: Mit Rang 1–7 sinken die Wirkung-1-Arten (banner, laufzeit, genre, wertung, studio) fast auf null; FSK bleibt mit ~850 der große Rest und ist ohne Rang 12 nicht schließbar. Sprecher bleibt ohne Rang 10 bei ~330.

@@ -6,7 +6,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -68,9 +68,7 @@ try {
   console.log('temp-laeufer-verdrahtung.test: ok')
 } finally {
   for (const o of alle) {
-    try {
-      unlinkSync(join(o, 'node_modules')) // Link zuerst lösen, damit rmSync nicht ins echte node_modules greift
-    } catch {}
+    rmSync(join(o, 'node_modules'), { force: true }) // nur der Link (ohne recursive), damit der folgende rmSync nicht ins echte node_modules greift; fehlt er, ist das kein Fehler
     rmSync(o, { recursive: true, force: true })
   }
 }

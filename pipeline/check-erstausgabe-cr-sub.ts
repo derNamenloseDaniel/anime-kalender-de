@@ -20,7 +20,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-type Fall = { id: number; jp: string; de: string; verlage: string[]; dienst: string }
+type Fall = { id: number; jp: string; de: string; verlage: string[]; dienst: string; ohneDub?: boolean }
 const FAELLE: Fall[] = [
   { id: 900901, jp: '05.10.2019', de: '05.10.2019', verlage: ['Crunchyroll'], dienst: 'crunchyroll' },
   { id: 900902, jp: '04.04.2017', de: '04.04.2017', verlage: ['Crunchyroll', 'Hardball Films'], dienst: 'crunchyroll' },
@@ -32,6 +32,8 @@ const FAELLE: Fall[] = [
   { id: 900908, jp: '07.01.2019', de: '07.01.2019', verlage: ['Netflix, Inc.'], dienst: 'netflix' },
   { id: 900909, jp: '28.05.2021', de: '28.05.2021', verlage: ['Crunchyroll'], dienst: 'crunchyroll' },
   { id: 900910, jp: '10.07.2020', de: '10.07.2020', verlage: ['Netflix, Inc.', 'Kazé Deutschland'], dienst: 'netflix' },
+  { id: 900911, jp: '05.10.2019', de: '05.10.2019', verlage: ['Crunchyroll'], dienst: 'crunchyroll', ohneDub: true },
+  { id: 900912, jp: '08.01.2020', de: '08.01.2020', verlage: ['Crunchyroll'], dienst: 'crunchyroll', ohneDub: true },
 ]
 const block = (f: Fall) => ({ info: { languages: [{ language: 'Deutsch', released: f.de, publisher: f.verlage, dubbed: true }, { language: 'Japanisch', released: f.jp }] } })
 
@@ -47,19 +49,22 @@ try {
     episodes: 12,
     keywords: [],
     genres: [],
-    streams: [{ platform: f.dienst, url: `https://example.invalid/${f.id}`, dub: true }],
+    streams: [{ platform: f.dienst, url: `https://example.invalid/${f.id}`, dub: f.ohneDub !== true }],
   })
   const titles = new Map(FAELLE.map((f) => [f.id, titel(f)]))
   uebernehmeAnisearchErstausgabe({ releases: [], titles: titles as never })
   const erst = (id: number) => (titles.get(id) as unknown as { deErstausgabe?: { von?: string; publisher?: string; synchro?: boolean } }).deErstausgabe
 
-  pruefe('Crunchyroll allein, Datum = Japan (05.10.2019), Dub im Katalog: keine Erstausgabe', erst(900901) === undefined, erst(900901))
+  const nurMarke = (id: number) => erst(id)?.von === undefined && erst(id)?.publisher === 'Crunchyroll' && erst(id)?.synchro === true
+  pruefe('Crunchyroll allein, Datum = Japan (05.10.2019), Dub im Katalog: ohne Datum, die Synchro-Marke bleibt', nurMarke(900901), erst(900901))
+  pruefe('Crunchyroll allein, Datum = Japan (05.10.2019), kein Dub belegt: keine Erstausgabe', erst(900911) === undefined, erst(900911))
+  pruefe('Crunchyroll allein, Datum = Japan (08.01.2020), kein Dub belegt: keine Erstausgabe', erst(900912) === undefined, erst(900912))
   pruefe('Crunchyroll und Hardball Films (04.04.2017): nur der Disc-Verlag, ohne Datum', erst(900902)?.publisher === 'Hardball Films' && erst(900902)?.von === undefined && erst(900902)?.synchro === true, erst(900902))
   pruefe('Crunchyroll am 12.06.2021 (nach dem Express-Dub): Datum bleibt', erst(900903)?.von === '2021-06-12' && erst(900903)?.publisher === 'Crunchyroll', erst(900903))
   pruefe('Crunchyroll am Stichtag 29.05.2021: Datum bleibt', erst(900904)?.von === '2021-05-29', erst(900904))
-  pruefe('Crunchyroll am Vortag 28.05.2021 (Stichtag minus 1): keine Erstausgabe', erst(900909) === undefined, erst(900909))
+  pruefe('Crunchyroll am Vortag 28.05.2021 (Stichtag minus 1): ohne Datum', nurMarke(900909), erst(900909))
   pruefe('Crunchyroll, Datum 5 Monate nach Japan (20.03.2020): Datum bleibt', erst(900905)?.von === '2020-03-20', erst(900905))
-  pruefe('Crunchyroll 7 Tage nach Japan (12.01.2018): keine Erstausgabe', erst(900906) === undefined, erst(900906))
+  pruefe('Crunchyroll 7 Tage nach Japan (12.01.2018): ohne Datum', nurMarke(900906), erst(900906))
   pruefe('Crunchyroll 8 Tage nach Japan (13.01.2018): Datum bleibt', erst(900907)?.von === '2018-01-13', erst(900907))
   pruefe('Netflix am japanischen Start 2019, Netflix-Dub belegt: Datum bleibt', erst(900908)?.von === '2019-01-07', erst(900908))
   pruefe('Netflix vor Kazé am japanischen Start 2020, Netflix-Dub belegt: Datum bleibt', erst(900910)?.von === '2020-07-10' && erst(900910)?.publisher === 'Netflix, Inc.', erst(900910))

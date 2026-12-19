@@ -123,8 +123,11 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
     const disc = verlage.find((v) => verlagAlsDienst(v) === undefined)
     z.simulcast++
     if (crSub) z.crSub++
-    if (!disc) return
-    title.deErstausgabe = { publisher: disc, ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
+    /* Ein Crunchyroll-Sub-Tag nimmt Datum und Dienst, nicht die Marke: belegt der Katalog den Dub dort, bleibt sie (Belegstärke, N-709). */
+    const crDub = crSub && (title.streams ?? []).some((s) => s.dub === true && s.platform === 'crunchyroll')
+    const verlag = disc ?? (crDub ? verlage[0] : undefined)
+    if (!verlag) return
+    title.deErstausgabe = { publisher: verlag, ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
     z.neu++
     return
   }

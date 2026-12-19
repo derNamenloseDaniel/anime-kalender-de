@@ -35,3 +35,13 @@ export function staffelFuehrt(staffel: Staffel, angebot: Angebot): boolean {
   const name = providerName(angebot.anbieter)
   return (staffel.angebote ?? []).some((a) => a.url === angebot.url || (!!name && providerName(a.anbieter) === name))
 }
+
+/**
+ * Die Staffelwahl eines Titels: `alle` sind die nach Nummer und Folgenzahl möglichen (`moeglicheStaffeln`), `moegliche` die nach der nahen Nummer
+ * (`staffelNachNummer`) auf eine verengten; `bestimmt` sagt, dass die nahe Nummer verengt hat (Chaika Staffel 2: sonst zählte das Crunchyroll-Angebot der Staffel 1).
+ */
+export function waehleStaffeln(e: MitStaffeln, episodes: number | null | undefined, nummer: number | undefined): { alle: Staffel[]; moegliche: Staffel[]; bestimmt: boolean } {
+  const alle = moeglicheStaffeln(e, episodes, nummer)
+  const nah = alle.length === 1 ? undefined : staffelNachNummer(e, episodes, nummer)
+  return { alle, moegliche: nah ? [nah] : alle, bestimmt: !!nah }
+}

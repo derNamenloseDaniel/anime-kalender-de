@@ -1,7 +1,7 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { moeglicheStaffeln, staffelFuehrt, staffelNachNummer, type Staffel } from '../lib/jw-staffel-des-titels.ts'
+import { staffelFuehrt, waehleStaffeln, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { staffelDesTitels } from './widerlegung-staffel.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
@@ -57,15 +57,12 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
     }
     const titel = titles.get(Number(id))
     const nummer = titel && staffelDesTitels(titel, titles.values())
-    const alle = moeglicheStaffeln(e, titel?.episodes, nummer)
-    /* Gleiche Nummer, eine Sonderfolge Unterschied: diese Staffel und keine andere (Chaika Staffel 2: sonst zählte das Crunchyroll-Angebot der Staffel 1). */
-    const nah = alle.length === 1 ? undefined : staffelNachNummer(e, titel?.episodes, nummer)
-    const moegliche = nah ? [nah] : alle
+    const { alle, moegliche, bestimmt } = waehleStaffeln(e, titel?.episodes, nummer)
     const ohneAuskunft = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
     const fuehrt = (ss: Staffel[], a: JwAngebot) => ohneAuskunft(a) || ss.some((s) => staffelFuehrt(s, a))
     const angebote = e.angebote ?? []
     out[id] = { ...e, angebote: angebote.filter((a) => fuehrt(moegliche, a)) }
-    const weg = nah ? angebote.filter((a) => fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
+    const weg = bestimmt ? angebote.filter((a) => fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
     if (verworfen && weg) {
       verworfen.angebote += weg
       verworfen.titel.add(id)

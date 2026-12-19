@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-19T22:36:58.456Z",
+ "erzeugtAm": "2026-12-19T23:18:51.556Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -315,9 +315,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 783,
+   "gemeldet": 787,
    "gesamt": 924,
-   "offen": 141,
+   "offen": 137,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -386,10 +386,6 @@
      "titel": "The Quintessential Quintuplets Movie"
     },
     {
-     "url": "https://www.netflix.com/title/83163001",
-     "titel": "Evangelion: 3.0+1.01 Thrice upon a Time"
-    },
-    {
      "url": "https://www.netflix.com/title/80175351",
      "titel": "Kakegurui: Das Leben ist ein Spiel",
      "staffeln": [
@@ -401,20 +397,8 @@
      "titel": "Pokémon: Die TV-Serie - Sonne & Mond"
     },
     {
-     "url": "https://www.netflix.com/title/70297628",
-     "titel": "Evangelion: 3.33 - You Can (Not) Redo."
-    },
-    {
      "url": "https://www.netflix.com/title/80075178",
      "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen"
-    },
-    {
-     "url": "https://www.netflix.com/title/70129020",
-     "titel": "Evangelion: 2.22 - You Can (Not) Advance."
-    },
-    {
-     "url": "https://www.netflix.com/title/83162991",
-     "titel": "Evangelion: 1.11 - You Are (Not) Alone."
     },
     {
      "url": "https://www.netflix.com/title/70205010",

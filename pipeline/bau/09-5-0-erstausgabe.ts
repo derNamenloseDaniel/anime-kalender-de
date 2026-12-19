@@ -7,6 +7,7 @@ import {
   terminAusEintrag,
   eigenerTerminVerdraengt,
   verlagAlsDienst,
+  istCrunchyrollSubDatum,
   type AnisearchTermin,
 } from '../lib/anisearch-termine.ts'
 import { japanStartTag, istNahAmJapanStart } from '../lib/nah-am-japan-start.ts'
@@ -53,6 +54,7 @@ interface ErstausgabeZaehler {
   neu: number
   vorJp: number
   simulcast: number
+  crSub: number
   disc: number
 }
 
@@ -92,7 +94,8 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
   const deTag = tagAus(asDe.find((l) => l.language === 'Deutsch')?.released)
   const jpTag = japanStartTag(asDe)
   const verlage = asDe.find((l) => l.language === 'Deutsch')?.publisher ?? []
-  const simulcast =
+  const crSub = istCrunchyrollSubDatum(deTag, jpTag, verlage[0])
+  const simulcast = crSub ||
     deTag !== undefined && jpTag !== undefined && Math.abs(deTag - jpTag) <= 7 * 864e5 &&
     verlage.length > 0 && verlagAlsDienst(verlage[0]!) !== undefined &&
     !(title.streams ?? []).some((s) => s.dub === true && s.platform === verlagAlsDienst(verlage[0]!))
@@ -119,6 +122,7 @@ function setzeErstausgabe(title: Title, termin: AnisearchTermin, asDe: Anisearch
   if (simulcast) {
     const disc = verlage.find((v) => verlagAlsDienst(v) === undefined)
     z.simulcast++
+    if (crSub) z.crSub++
     if (!disc) return
     title.deErstausgabe = { publisher: disc, ...(termin.synchro ? { synchro: true } : {}), ...(termin.teil ? { teil: true } : {}) }
     z.neu++
@@ -139,7 +143,7 @@ function meldeErstausgaben(z: ErstausgabeZaehler): void {
   log(
     `${z.neu} deutsche Erstausgaben aus aniSearch übernommen ` +
       `(${z.vorJp} vor der japanischen Ausstrahlung verworfen, ` +
-      `${z.simulcast} Simulcast-Daten ohne Dub-Stream nicht als Synchro-Datum, ` +
+      `${z.simulcast} Simulcast-Daten nicht als Synchro-Datum (davon ${z.crSub} Crunchyroll-Sub-Tage vor dem Express-Dub), ` +
       `${z.disc} durch das früheste Disc-Datum ersetzt)`,
   )
 }
@@ -168,7 +172,7 @@ export function uebernehmeAnisearchErstausgabe({ releases, titles }: {
 }) {
   const asRoh = ladeAnisearchAbruf<{ info?: { languages?: unknown[] } }>()
   const eigenerStart = eigeneStartTage(releases)
-  const z: ErstausgabeZaehler = { neu: 0, vorJp: 0, simulcast: 0, disc: 0 }
+  const z: ErstausgabeZaehler = { neu: 0, vorJp: 0, simulcast: 0, crSub: 0, disc: 0 }
   const discFuerErstausgabe = readJson<Record<string, { datum: string }[]>>('data/disc-ausgaben.json', {})
   const sammeleintrag = sammeleintragTitel(anisearchBruecke(), titles.keys(), ladeJustwatchDeutsch())
   for (const title of titles.values()) {

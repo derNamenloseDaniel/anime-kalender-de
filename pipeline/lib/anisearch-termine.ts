@@ -173,6 +173,22 @@ export function verlagAlsDienst(verlag: string): string | undefined {
 }
 
 /**
+ * Der Tag, vor dem es bei Crunchyroll keine deutsche Synchro im Takt der Ausstrahlung gab: Start des Express-Dubs (netzwelt.de, Tokyo Revengers,
+ * 29.05.2021; Quelle wie `ERSTE_WOCHEN_SYNCHRO` in `crunchyroll-termine.ts`). Als UTC-Millisekunden, wie `tagAus` sie liefert.
+ */
+const CR_ERSTE_SYNCHRO_MS = Date.UTC(2021, 4, 29)
+
+/**
+ * **Ist aniSearchs deutsches Datum bei Crunchyroll in Wahrheit der Sub-Tag?** (N-709, 19.12.2026) Ja, wenn der erste deutsche Verlag Crunchyroll ist, das Datum vor
+ * dem Express-Dub liegt und höchstens 7 Tage neben dem japanischen Start (wie der allgemeine Simulcast-Fall). Auch ein heute belegter Crunchyroll-Dub ändert das
+ * nicht: Der Katalog führt ihn nachträglich, mit dem Datum der Untertitel-Folgen („Akashic Records“: 04.04.2017, dem japanischen Start; die Disc kam von Hardball Films).
+ */
+export function istCrunchyrollSubDatum(deTag: number | undefined, jpTag: number | undefined, ersterVerlag: string | undefined): boolean {
+  return deTag !== undefined && jpTag !== undefined && ersterVerlag !== undefined && deTag < CR_ERSTE_SYNCHRO_MS &&
+    Math.abs(deTag - jpTag) <= 7 * 864e5 && verlagAlsDienst(ersterVerlag) === 'crunchyroll'
+}
+
+/**
  * **Ein eigener Termin verdrängt aniSearchs Erstausgabe — außer sie ist vorher schon vorbei.**
  *
  * Ein eigener Termin ist gemessen und schlägt aniSearch, wo beide dieselbe Veröffentlichung meinen

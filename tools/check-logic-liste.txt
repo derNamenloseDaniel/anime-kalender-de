@@ -1176,3 +1176,4 @@ pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
 pipeline/check-dataset-ecchi-last.ts
 tools/fester-exit-pruefen.mjs
+pipeline/check-erstausgabe-cr-sub.ts

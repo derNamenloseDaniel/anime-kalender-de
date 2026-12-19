@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReleaseEvent, Title } from '@shared/types.ts'
 import { addDays, startOfWeek } from '@shared/time.ts'
-import { loadDatenbankStart, loadOhneSynchro, type Dataset } from './data.ts'
+import type { KopfZahlen } from '@shared/datenbank-kopf.ts'
+import { loadDatenbankStart, loadOhneSynchro, type DatenbankStart, type Dataset } from './data.ts'
 import { starteDatenbankLaden } from './datenbank-laden.ts'
+import { istVorgabe } from './datenbank-kopf-start.ts'
+import { ecchiZeigen } from './ecchi.ts'
 import { kopfBildZuerst, ladeDatenbankCartoons, ladeDatenbankTitel } from './datenbank-nach-kopf.ts'
 import { planeNachladen } from './start-daten.ts'
 import { eventsFuerAnsichtGen, titelFuerAnsichtGen, type FilterState } from './filters.ts'
@@ -12,7 +15,7 @@ import { titelQuelle } from './titel-quelle.ts'
 import { leeresErgebnis, useZeitscheibe } from './use-zeitscheibe.ts'
 import { cacheCoversForOffline } from './pwa.ts'
 import { coverBild, KACHEL_DICHTE } from './cover.ts'
-import type { AppRoute } from './router.ts'
+import type { AppRoute, DbSort } from './router.ts'
 import type { Fundstelle } from './search.ts'
 
 /** Die Titel- und die Terminansicht, bevor etwas gerechnet ist. */
@@ -34,17 +37,22 @@ export function useCoverSicherung(data: Dataset | undefined, today: string): voi
 }
 
 /** Nachgeladene Titellisten: alle (Datenbank), ohne Synchro (auf Wunsch) und Cartoons (Datenbank, direkt geöffneter Cartoon). */
-export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | undefined, route: AppRoute, zeigeOhneSynchro: boolean) {
+export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | undefined, route: AppRoute, zeigeOhneSynchro: boolean, dbStart?: DatenbankStart) {
   const [allTitles, setAllTitles] = useState<Title[]>()
   const [ohneSynchro, setOhneSynchro] = useState<Title[]>()
   const [cartoons, setCartoons] = useState<Title[]>()
   const [startTitel, setStartTitel] = useState<Title[]>()
   const [nachladenFrei, setNachladenFrei] = useState(false)
+  const [kopfMerk, setKopfMerk] = useState<DatenbankStart>()
   const kopfZuerst = kopfBildZuerst(route, voll)
+  /* Steht die Datenbank erst aus der Kopfdatei (`data` ist ihr kleiner Datensatz), zeigt die Liste deren Karten, bis die Kachel-Datei da ist; nachgeladen wird erst,
+     wenn der volle Datensatz steht (`start-daten.ts` plant das nach den Bildern der ersten Karten). */
+  const nurKopf = !!dbStart && !voll && data === dbStart.data
+  if (nurKopf && kopfMerk !== dbStart) setKopfMerk(dbStart)
   /* Die Datenbank startet aus der Kachel-Datei (`datenbank-laden.ts`); `titles.json`, Synonyme und Cartoons folgen, sobald die ersten Bilder da sind. Der Kalender führt nur die Titel mit Termin.
      Liegt ein Panel über der Liste (`kopfZuerst`), warten die großen Dateien zusätzlich auf dessen Kopfbild (N-442). */
   useEffect(() => {
-    if (!data || allTitles || route.view !== 'datenbank') return
+    if (!data || allTitles || route.view !== 'datenbank' || nurKopf) return
     /* Die Cartoons kommen mit der Kachel-Datei und stehen im selben Zug in der Liste: kämen sie erst nach der ersten Liste, mischten sie sich in die Reihenfolge und
        verschöben die sichtbaren Karten ein zweites Mal (PR 7166: CLS der Seite „Titel“ 0,111 statt 0,056). Mit offenem Panel (`kopfZuerst`) gibt es keinen Kachel-Start:
        die Kachel-Datei stritte mit dem Kopfbild um die Leitung; `titles.json`, Synonyme und Cartoons warten wie vorher auf das Kopfbild (`brauchtCartoons`). */
@@ -61,7 +69,7 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
       zeigeVoll: setAllTitles,
       nachladenFrei: () => setNachladenFrei(true),
     })
-  }, [data, allTitles, route.view, kopfZuerst])
+  }, [data, allTitles, route.view, kopfZuerst, nurKopf])
 
   // Die Titel ohne Synchro kommen erst, wenn jemand sie sehen will — und dann genau einmal.
   useEffect(() => {
@@ -75,7 +83,9 @@ export function useNachladeTitel(data: Dataset | undefined, voll: Dataset | unde
     if (!data || cartoons || !brauchtCartoons) return
     ladeDatenbankCartoons(data, kopfZuerst).then(setCartoons)
   }, [data, cartoons, brauchtCartoons, kopfZuerst])
-  return { allTitles, startTitel, ohneSynchro, cartoons }
+  /* Bis die Kachel-Datei da ist, stehen die Karten der Kopfdatei und deren Zahlen (`teil`) für die ganze Liste. */
+  const ausKopf = !allTitles && !startTitel && kopfMerk !== undefined
+  return { allTitles, startTitel: startTitel ?? (ausKopf ? kopfMerk.data.titles : undefined), ohneSynchro, cartoons, teil: ausKopf ? kopfMerk.gesamt : undefined }
 }
 
 interface TitelAnsichtEingabe {
@@ -88,6 +98,8 @@ interface TitelAnsichtEingabe {
   zeigeOhneSynchro: boolean
   setZeigeOhneSynchro: (an: boolean) => void
   nachgeladen: ReturnType<typeof useNachladeTitel>
+  /** Die Sortierung aus der Adresse: Die Kopfdatei trägt nur die Relevanz. */
+  sort?: DbSort
 }
 
 /** Was nur die Datenbank braucht. */
@@ -100,12 +112,18 @@ export interface DatenbankEingabe {
   ohneSynchro: boolean
   onOhneSynchroChange: (an: boolean) => void
   laedt: boolean
+  /** Solange die Liste nur aus der Kopfdatei steht: die Zahlen der ganzen Liste (Kopfzeile, Gruppenköpfe); die Liste selbst ist noch kurz. */
+  teil?: KopfZahlen
 }
 
 /** Die Titelliste der Datenbank samt Quelle und Sprecher-Auswahl. */
 export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   const { data, filters, today, favorites, grouped, zeigeOhneSynchro } = e
-  const { allTitles, startTitel, ohneSynchro, cartoons } = e.nachgeladen
+  const { allTitles, ohneSynchro, cartoons } = e.nachgeladen
+  /* Die Kopfdatei gilt nur für die Vorgabe: schon ein anderer Filter, eine andere Sortierung oder ein Schalter, und die Liste wartet auf die Kachel-Datei. */
+  const kopfPasst = !e.nachgeladen.teil || istVorgabe({ view: 'datenbank', filters, sort: e.sort, grouped, zeigeOhneSynchro, ecchiZeigen: ecchiZeigen() })
+  const startTitel = kopfPasst ? e.nachgeladen.startTitel : undefined
+  const teil = kopfPasst ? e.nachgeladen.teil : undefined
   const sprecher = useSprecherAuswahl(filters)
   const quelle = useMemo(() => titelQuelle(data?.titles ?? [], allTitles ?? startTitel, ohneSynchro, zeigeOhneSynchro, cartoons), [data, allTitles, startTitel, ohneSynchro, zeigeOhneSynchro, cartoons])
   const { wert: titles, laeuft: titelRechnet } = useZeitscheibe(
@@ -122,6 +140,7 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
     ohneSynchro: zeigeOhneSynchro,
     onOhneSynchroChange: e.setZeigeOhneSynchro,
     laedt: (zeigeOhneSynchro && !ohneSynchro) || titelRechnet || sprecher.laedt,
+    teil,
   }
 }
 

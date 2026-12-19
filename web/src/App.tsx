@@ -72,13 +72,13 @@ export default function App() {
   useEffect(speicherSichern, [])
   const today = todayIso()
   /* Die Wochenansicht startet aus der kleinen Wochen-Datei; `data` ist bis zum vollen Datensatz (`voll`) nur diese Woche. */
-  const { data, voll, error, neuLaden } = useStartdaten(route, today)
+  const { data, voll, dbStart, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
   useCoverSicherung(data, today)
   useTastenSpruenge(route, navigate)
-  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro)
+  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart)
 
   const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus)
-  const datenbank = useTitelAnsicht({ data, filters: route.filters, today, favorites, grouped, setGrouped, zeigeOhneSynchro, setZeigeOhneSynchro, nachgeladen })
+  const datenbank = useTitelAnsicht({ data, filters: route.filters, today, favorites, grouped, setGrouped, zeigeOhneSynchro, setZeigeOhneSynchro, nachgeladen, sort: route.sort })
   const kalenderBereit = useErstesErgebnis(!!data, eventsVeraltet)
 
   const setFilters = (filters: FilterState) => navigate({ filters: { ...filters, search: route.filters.search } })

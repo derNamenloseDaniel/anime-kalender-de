@@ -107,6 +107,7 @@ export function AppInhalt(p: InhaltProps) {
           ohneSynchro={p.datenbank.ohneSynchro}
           onOhneSynchroChange={p.datenbank.onOhneSynchroChange}
           laedt={p.datenbank.laedt}
+          teil={p.datenbank.teil}
           favorites={p.favorites}
           hidden={p.hidden}
           onToggleFavorite={p.onToggleFavorite}

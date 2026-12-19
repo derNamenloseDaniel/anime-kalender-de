@@ -8,6 +8,7 @@ import type { DiscAusgabe } from '@shared/types.ts'
 import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
+import { DB_KOPF_DATEI, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
@@ -86,6 +87,22 @@ export function loadWochenStart(): Promise<WochenStart> {
     const w = entpackeKachel(gepackt)
     return { data: baueDataset(w.titles, w.releases, w.events, meta), von: w.von, bis: w.bis }
   }))
+}
+
+/** Der Start der Datenbank: die ersten Karten der Vorgabe als kleiner Datensatz (`shared/datenbank-kopf.ts`) samt den Zahlen der ganzen Liste. */
+export interface DatenbankStart {
+  data: Dataset
+  stand: string
+  gesamt: KopfZahlen
+}
+
+/** `datenbank-kopf.json` + `meta.json` statt der drei vollen Dateien, der Kachel-Datei und der Cartoons — für den Erstaufruf der Datenbank in der Vorgabe. */
+export function loadDatenbankKopfStart(): Promise<DatenbankStart> {
+  return gemerkt('dbKopfStart', () => Promise.all([loadJson<DatenbankKopf>(`${DB_KOPF_DATEI}.json`), loadMeta()]).then(([k, meta]) => ({
+    data: baueDataset(k.titles, k.releases, [], meta),
+    stand: k.stand,
+    gesamt: k.gesamt,
+  })))
 }
 
 function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {

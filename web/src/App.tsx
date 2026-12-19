@@ -75,7 +75,7 @@ export default function App() {
   const { data, voll, dbStart, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
   useCoverSicherung(data, today)
   useTastenSpruenge(route, navigate)
-  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart)
+  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart, { heute: today, grouped })
 
   const kalenderOffen = route.view === 'woche' || route.view === 'monat'
   const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus, kalenderOffen)

@@ -1,5 +1,25 @@
 [
-  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/ratsche-main.test.mjs", "node tools/ratsche-main-verdrahtung.test.mjs"] },
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/ratsche-main.test.mjs", "node tools/ratsche-main-verdrahtung.test.mjs", "node tools/netz-aufrufer-test.test.mjs", "node tools/tests-alle-netz.test.mjs"] },
+  {
+    "name": "tests-alle:42 Test mit Exit 3 wird nie wiederholt",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 42 }],
+    "tests": ["node tools/tests-alle-netz.test.mjs"]
+  },
+  {
+    "name": "tests-alle:48 bleibender Netzfehler ohne Netz-Zeile",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${rote[0].netz ? ", "ersetze": "${false ? ", "zeile": 48 }],
+    "tests": ["node tools/tests-alle-netz.test.mjs"]
+  },
+  {
+    "name": "tests-alle:55 Netz-Marke fehlt in der Liste der roten Tests",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${r.netz ? ", "ersetze": "${false ? ", "zeile": 55 }],
+    "tests": ["node tools/tests-alle-netz.test.mjs"]
+  },
+  {
+    "name": "heute-utc.test:257 Netz-Zweig des echten Wächters entfällt",
+    "aenderungen": [{ "datei": "tools/heute-utc.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 257 }],
+    "tests": ["node tools/netz-aufrufer-test.test.mjs"]
+  },
   {
     "name": "holeMain:56 Abruffehler ohne Netz-Marke",
     "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "), { netz: true })", "ersetze": "), {})", "zeile": 56 }],

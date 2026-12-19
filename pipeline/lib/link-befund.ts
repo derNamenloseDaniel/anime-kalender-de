@@ -33,6 +33,8 @@ export interface LinkBefund {
   status: number | string
   prime?: boolean
   geprueftAm?: string
+  /** Amazon: Der Regionssatz stand nur in einzelnen Folgenkacheln; die Seite selbst läuft (Status wie bei 200). */
+  regionFolgen?: true
   /** Netflix: Tag des ersten 404 einer Folge; solange nur dieses eine gemessen ist, steht der Befund auf `unklar`. */
   erstes404?: string
   /** Netflix: das 404 stammt aus einem verrauschten Lauf und bestätigt nichts (`meldeWechsel`, `netflix-404-gate.ts`). */

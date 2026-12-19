@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-19T09:01:34.549Z",
+  "scrapedAt": "2026-12-19T13:03:13.905Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -6187,7 +6187,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Aoashi",

@@ -25,6 +25,6 @@
   { "name": "claudeImPfad: jeder PATH-Ordner statt einer (every)", "datei": "tools/mutationslaeufer.mjs", "suche": ".filter(Boolean).some((d)", "ersetze": ".filter(Boolean).every((d)", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] },
   { "name": "claudeImPfad: Standard-PATH leer", "datei": "tools/mutationslaeufer.mjs", "suche": "pfad = process.env.PATH ?? \"\"", "ersetze": "pfad = \"\"", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] },
   { "name": "claudeImPfad: Ordner statt Datei gilt", "datei": "tools/mutationslaeufer.mjs", "suche": "return statSync(p).isFile()", "ersetze": "return statSync(p).isDirectory() || true", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] },
-  { "name": "lauf: claude immer da", "datei": "tools/mutationslaeufer.mjs", "suche": "originale, hatClaude = claudeImPfad())", "ersetze": "originale, hatClaude = true)", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] },
-  { "name": "lauf: claude nie da", "datei": "tools/mutationslaeufer.mjs", "suche": "originale, hatClaude = claudeImPfad())", "ersetze": "originale, hatClaude = false)", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] }
+  { "name": "lauf: claude immer da", "datei": "tools/mutationslaeufer.mjs", "suche": "originale, hatClaude = claudeImPfad(),", "ersetze": "originale, hatClaude = true,", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] },
+  { "name": "lauf: claude nie da", "datei": "tools/mutationslaeufer.mjs", "suche": "originale, hatClaude = claudeImPfad(),", "ersetze": "originale, hatClaude = false,", "tests": ["node tools/mutationslaeufer-claude.test.mjs"] }
 ]

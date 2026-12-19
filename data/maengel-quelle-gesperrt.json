@@ -24,8 +24,8 @@
   "termin-geschaetzt-ohne-weg": {
     "112300": {
       "quelle": "amazon.de",
-      "grund": "Die Adresse am Termin gehört nach data/anisearch.json zu Staffel 1; die Staffel-2-Seite lässt sich nur an der Amazon-Seite messen, amazon.de ist für Abrufe gesperrt.",
-      "beleg": "2026-12-19 N-743: amazon.de gesperrt; Befund 14.12.2026 (N-382) in docs/wissen/maengel.md: Adresse unbelegt, Messung an der Amazon-Seite nötig"
+      "grund": "Der Weg fehlt, weil data/link-check.json für die Staffel-2-Adresse B0CH5BXKFX „region“ trägt (20. und 21.09.2026) und das jünger ist als die Handprüfung vom 25.08.2026; den Weg nimmt der Bau dann zurück (handStichtGegenLink, pipeline/bau/09-2-linkpruefung.ts). Eine Neuprüfung ginge nur auf amazon.de, das für Abrufe gesperrt ist. Die Adresse am Termin gehört nach data/anisearch.json zu Staffel 1.",
+      "beleg": "2026-12-19 N-743: amazon.de gesperrt; Befund 14.12.2026 (N-382) in docs/wissen/maengel.md; N-755: link-check „region“ für B0CH5BXKFX jünger als die Handprüfung in data/dub-confirmed.yaml"
     }
   }
 }

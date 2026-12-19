@@ -160,6 +160,7 @@
         "amazon-knopf-zeichnen.js",
         "amazon-knopf-ungeladen.js",
         "amazon-bericht.js",
+        "amazon-debugleiste.js",
         "amazon.js"
       ],
       "css": [

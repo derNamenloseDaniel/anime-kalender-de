@@ -173,8 +173,8 @@ export function verlagAlsDienst(verlag: string): string | undefined {
 }
 
 /**
- * Der Tag, vor dem es bei Crunchyroll keine deutsche Synchro im Takt der Ausstrahlung gab: Start des Express-Dubs (netzwelt.de, Tokyo Revengers,
- * 29.05.2021; Quelle wie `ERSTE_WOCHEN_SYNCHRO` in `crunchyroll-termine.ts`). Als UTC-Millisekunden, wie `tagAus` sie liefert.
+ * Der Tag, vor dem es bei Crunchyroll keine deutsche Synchro am japanischen Starttag gab: Start der Frühjahrs-2021-Express-Dubs (Tokyo Revengers, 29.05.2021; anime2you.de/news/482234, abgerufen 19.12.2026;
+ * Quelle wie `ERSTE_WOCHEN_SYNCHRO` in `crunchyroll-termine.ts`). Express-Dubs kamen 6 bis 7 Wochen nach Japan (anime2you.de/news/460016: Spider 19.02. nach 08.01.2021), davor nur Katalog-Dubs (de.wikipedia.org/wiki/Crunchyroll, Nachweis 23: ab 16.11.2017). UTC-ms wie `tagAus`.
  */
 const CR_ERSTE_SYNCHRO_MS = Date.UTC(2021, 4, 29)
 

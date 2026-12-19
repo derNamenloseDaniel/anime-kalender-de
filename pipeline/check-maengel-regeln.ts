@@ -373,6 +373,10 @@ pruefe('adresse-mehrfach: Termin begonnen, ohne Quelle, Disc, ohne passende Star
   [mehrfachGrund(startseite(1), [startseitenTermin(1, HEUTE)]), mehrfachGrund(startseite(2), [startseitenTermin(2, '2026-11-01')]), mehrfachGrund(startseite(3), [startseitenTermin(3, '2027-01-06', { sources: [] })]), mehrfachGrund(startseite(4), [startseitenTermin(4, '2027-01-06', { sources: undefined })]),
     mehrfachGrund(startseite(5), [startseitenTermin(5, '2027-01-06', { releaseType: 'disc' })]), mehrfachGrund(startseite(6), [startseitenTermin(6, '2027-01-06', { platform: 'netflix' })]), mehrfachGrund(startseite(7), [startseitenTermin(7, '2027-01-06', { platformUrl: 'https://cr/de/series/X' })]), mehrfachGrund(startseite(8, 'https://cr/de/series/X'), [startseitenTermin(8, '2027-01-06')]),
     mehrfachGrund(startseite(9), []), mehrfachGrund(gut(10, { streams: [] }), [startseitenTermin(10, '2027-01-06')])].every((g) => g === undefined))
+const zweiAdressen = (id: number) => gut(id, { streams: [{ platform: 'crunchyroll', url: 'https://cr/de/', dub: true }, { platform: 'netflix', url: 'https://nf/titel', dub: true }] as Title['streams'] })
+pruefe('adresse-mehrfach: nur eine von zwei Adressen hat einen späteren Start → bleibt offen (zwei Titel); beide erklärt → Ausnahme',
+  mehrfachGrund(zweiAdressen(1), [startseitenTermin(1, '2027-01-06')]) === undefined && mehrfachGrund(zweiAdressen(2), [startseitenTermin(2, '2027-01-08')]) === undefined
+  && mehrfachGrund(zweiAdressen(3), [startseitenTermin(3, '2027-01-06'), startseitenTermin(3, '2027-01-06', { platform: 'netflix', platformUrl: 'https://nf/titel' })]) === 'adresse-erst-zum-start')
 pruefe('genre und weg-ohne-adresse bleiben Gruppe fehlend', ['genre', 'weg-ohne-adresse'].every((a) => REGELN.find((r) => r.art === a)?.gruppe === 'fehlend'))
 pruefe('adresse-mehrfach: Regel nutzt die Menge', arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'fremd']]) })).join() === 'adresse-mehrfach' && arten(gut(1), kontext({ adresseMehrfach: new Map([[1, 'franchise']]) })).join() === 'adresse-mehrfach:gleiches-franchise')
 

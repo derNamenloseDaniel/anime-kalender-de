@@ -22,7 +22,8 @@ import { type WikiListen, sendungNeuZuordnen, einzelsendungenMelden, releasesAus
 import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
 import { type AnisearchFolgen, anisearchFolgenListe, kennungenVereint } from '../lib/anisearch-folgen-liste.ts'
 import { mitAnisearchErsatz } from '../lib/tv-folgen-ersatz.ts'
-import { type TmdbFolgenRoh, tmdbFolgenListen } from '../lib/tmdb-folgen-liste.ts'
+import { type TmdbFolgenRoh, tmdbFolgenListen, wikiMitTmdbAnhang } from '../lib/tmdb-folgen-liste.ts'
+import { staffelListenAusAnhang, sendungenHalten } from '../lib/staffel-listen.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
 import { loeseAdnTitelIds } from './adn-show-titel.ts'
 import { adnFolgenListe, mitAdnFolgen } from '../lib/adn-folgen-liste.ts'
@@ -94,7 +95,11 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
     dieselben Sendungen hängen danach an den Terminen. Mit den Rohdaten bekam „One Piece Log:
     Fish-Man Island Saga" am 23.09.2026 zwar ein Release, aber keine einzige Sendung.
   */
-  const tvZugeordnet = sendungNeuZuordnen(tvProgramm, titles, tvFolgenListen)
+  /* Umhängen nur dorthin, wo die Folgen vor der ersten Sendung belegt sind (sonst bliebe `check-folgen-vor-start-bestand` rot): `sendungenHalten` markiert die übrigen. */
+  const tvGehalten = sendungenHalten(tvProgramm, titles, releases, todayIso(), tvFolgenListen)
+  const gehalten = tvGehalten.filter((s) => s.bleibt).length
+  if (gehalten) log(`${gehalten} TV-Sendungen bleiben bei ihrer Kennung, weil die Folgen vor der ersten Sendung der Zielstaffel unbelegt sind`)
+  const tvZugeordnet = sendungNeuZuordnen(tvGehalten, titles, tvFolgenListen)
   einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)
   const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen)
   releases.push(...ausTv)
@@ -122,7 +127,9 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
   const kennungenDerTitel = kennungenVon([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
   const anisearchFolgen = lies<AnisearchFolgen>('data/anisearch-folgen.json', {})
   const anisearch = anisearchFolgenListe(kennungenVereint(ladeAnisearchAbruf<{ anisearchId?: number }>(lies), kennungenDerTitel), anisearchFolgen)
-  const ohneAdn = mitAnisearchErsatz({
+  const tmdbRoh = lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})
+  const tmdbListen = tmdbFolgenListen(tmdbRoh)
+  const grundListen: WikiListen = {
     /*
       **aniSearch-Folgentitel als Grundstock** (23.09.2026). Ohne sie hat ein Titel ohne
       Wikipedia-Liste gar keine Folgennamen — „One Piece Log: Fish-Man Island Saga" (183423)
@@ -135,7 +142,7 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
         zählt nicht). Bei Solo Leveling die einzige Liste; bei Eyeshield 21 passten 0 von 5
         TV-Titeln — dann bleibt es beim Zählen (19.09.2026).
       */
-      ...tmdbFolgenListen(lies<TmdbFolgenRoh>('data/tmdb-folgen.json', {})),
+      ...tmdbListen,
       /* RTL+ nur, wo die Wikipedia keine Liste hat (Beyblade X, 19.09.2026). */
       ...Object.fromEntries(
         Object.entries(
@@ -145,8 +152,11 @@ export function folgenListen(titles: Map<number, Title>, dep: Partial<FolgenQuel
           ).titel ?? {},
         ).map(([id, x]) => [id, { seite: 'den Folgenseiten von RTL+', url: `https://plus.rtl.de/${x.programm}`, folgen: x.folgen }]),
       ),
-      ...(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}),
-  }, anisearch)
+      /* Wikipedia ersetzt die Liste darunter; ist sie kürzer als TMDB (Super Wings: 144 von 324), folgen die TMDB-Folgen darüber als Anhang (19.12.2026). */
+      ...wikiMitTmdbAnhang(lies<{ titel?: WikiListen }>('data/wikipedia-folgen.json', {}).titel ?? {}, tmdbListen),
+  }
+  /* Eine franchiseweit durchgezählte Liste mit Anhang gehört den Staffel-Kennungen der Reihe, nicht der ersten allein (Super Wings: 52 Folgen unter Nr. 1 bis 324, 19.12.2026). */
+  const ohneAdn = mitAnisearchErsatz(staffelListenAusAnhang(grundListen, titles, tmdbRoh), anisearch)
   // ADN zuletzt und nur als Nummer für Sendungen, die keine andere Liste findet (Eyeshield 21: „Der Götterbote“ = Folge 85).
   const adnShows = lies<Pick<AdnData, 'shows'>>('data/adn-catalog.json', { shows: [] }).shows
   const adnZuordnen = dep.adnZuordnung ?? loeseAdnTitelIds

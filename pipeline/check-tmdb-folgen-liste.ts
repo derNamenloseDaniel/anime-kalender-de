@@ -171,6 +171,9 @@ pruefe('Halten: die Eingabe bleibt unverändert', spaet[0]!.bleibt === undefined
 const belegt = new Map(reiheTitel).set(6, { ...reiheTitel.get(6)!, deErstausgabe: { von: '2020-01-01', bis: '2020-03-01', synchro: true } })
 pruefe('Halten: abgeschlossene deutsche Ausstrahlung belegt Folge 1: nicht gehalten', haltenFuer(spaet, belegt)[0]?.bleibt === undefined)
 pruefe('Halten: Staffel 3 (7) beginnt bei Folge 1: nicht gehalten', haltenFuer([stSendung('Gartenfest der Eulen', '20')], reiheTitel)[0]?.bleibt === undefined)
+const ohneMarke = Object.fromEntries(Object.entries(bauSt).map(([id, l]) => [id, { ...l, aufgeteilt: undefined }])) as WikiListen
+pruefe('Halten: Liste ohne Aufteilung (schon vor der Aufteilung umgehängt, Beleg entsteht später im Bau): nicht gehalten', sendungenHalten(spaet, reiheTitel, [], heute, ohneMarke)[0]?.bleibt === undefined)
+pruefe('Bau: nur die umgehängten Staffeln (6, 7) tragen die Marke der Aufteilung, Staffel 1 (5) nicht', ['5', '6', '7'].map((id) => bauSt[id]?.aufgeteilt === true).join() === 'false,true,true', bauSt)
 const gemischtHalten = haltenFuer([stSendung('Die stille Bucht', '20'), sendung(6, 'Die stille Bucht', '21')], reiheTitel)
 pruefe('Halten: nur die umzuhängende Sendung wird markiert, die schon bei Staffel 2 liegende nicht', gemischtHalten.map((s) => s.bleibt === true).join() === 'true,false', gemischtHalten)
 pruefe('Halten: Sendung ohne Umhängen (Staffel 1, Nr. 2) bleibt unmarkiert', haltenFuer([stSendung('Der rote Ballon', '20')], reiheTitel)[0]?.bleibt === undefined)

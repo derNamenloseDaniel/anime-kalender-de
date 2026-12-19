@@ -36,8 +36,8 @@ export function staffelListenAusAnhang(listen: WikiListen, titles: Map<number, T
       if (t.id === titel.id) aus[id] = { seite: w.seite, ...(w.url ? { url: w.url } : {}), folgen, ...(anhang ? { anhang } : {}) }
       else if (!listen[String(t.id)] && folgen.length) {
         aus[String(t.id)] = tmdbTeil
-          ? { seite: 'TMDB', url: w.anhang.url, folgen }
-          : { seite: w.seite, ...(w.url ? { url: w.url } : {}), folgen, ...(anhang ? { anhang } : {}) }
+          ? { seite: 'TMDB', url: w.anhang.url, folgen, aufgeteilt: true }
+          : { seite: w.seite, ...(w.url ? { url: w.url } : {}), folgen, ...(anhang ? { anhang } : {}), aufgeteilt: true }
       }
       versatz = bis
     }
@@ -48,10 +48,11 @@ export function staffelListenAusAnhang(listen: WikiListen, titles: Map<number, T
 /**
  * Die Kennungen, an die umgehängte Sendungen keinen belegten Termin ergäben (Super Wings Staffel 3, 19.12.2026): Beginnen die Sendungen der Kennung hinter Folge 1 und fehlt für die Folgen
  * davor jeder Beleg (`davorOhneBeleg`: Handbeleg `dubRanges` oder abgeschlossene deutsche Ausstrahlung), meldete `check-folgen-vor-start-bestand` den Titel. Die Sendungen bleiben dann bei
- * ihrer Kennung, ohne Nummer (`bleibt`, `sendungenHalten`). Geprüft werden nur Kennungen, die durch das Umhängen Sendungen bekommen haben.
+ * ihrer Kennung, ohne Nummer (`bleibt`, `sendungenHalten`). Geprüft werden nur Kennungen mit aufgeteilter Liste (`aufgeteilt`), die durch das Umhängen Sendungen bekommen haben: bei den übrigen
+ * entstehen Belege (`deErstausgabe` aus aniSearch) erst nach diesem Bauschritt, die Probe hielte sonst belegte Termine zurück (Yuna & Stitch 8964, gemessen 19.12.2026).
  */
-export function staffelZieleOhneBeleg(vorher: TvSendung[], zugeordnet: TvSendung[], titles: Map<number, Title>, releases: Release[], heute: string): Set<number> {
-  const ziele = new Set(zugeordnet.filter((s, i) => s.titleId !== vorher[i]?.titleId).map((s) => s.titleId))
+export function staffelZieleOhneBeleg(vorher: TvSendung[], zugeordnet: TvSendung[], titles: Map<number, Title>, releases: Release[], heute: string, wiki: WikiListen): Set<number> {
+  const ziele = new Set(zugeordnet.filter((s, i) => s.titleId !== vorher[i]?.titleId && wiki[String(s.titleId)]?.aufgeteilt).map((s) => s.titleId))
   const kandidaten = [...ziele].flatMap((id) => titles.get(id) ?? [])
   return new Set(davorOhneBeleg(kandidaten, releases, heute).map((f) => f.titleId))
 }
@@ -63,6 +64,6 @@ export function staffelZieleOhneBeleg(vorher: TvSendung[], zugeordnet: TvSendung
 export function sendungenHalten(sendungen: TvSendung[], titles: Map<number, Title>, releases: Release[], heute: string, wiki: WikiListen): TvSendung[] {
   const zugeordnet = sendungNeuZuordnen(sendungen, titles, wiki)
   const probe = releasesAusTvProgramm(zugeordnet, titles, releases, wiki)
-  const gesperrt = staffelZieleOhneBeleg(sendungen, zugeordnet, titles, [...releases, ...probe], heute)
+  const gesperrt = staffelZieleOhneBeleg(sendungen, zugeordnet, titles, [...releases, ...probe], heute, wiki)
   return sendungen.map((s, i) => (zugeordnet[i]!.titleId !== s.titleId && gesperrt.has(zugeordnet[i]!.titleId) ? { ...s, bleibt: true } : s))
 }

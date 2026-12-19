@@ -40,6 +40,8 @@ export type WikiListen = Record<string, {
   anhang?: { ab: number; url: string }
   /** ADN-Folgentitel, die weder `folgen` noch `ersatz` führen — nur für die Nummer einer Sendung, nach beiden (`adnFolgenListe`). */
   adn?: WikiFolge[]
+  /** Die Liste ist der Ausschnitt einer franchiseweit durchgezählten Liste (`staffelListenAusAnhang`); Sendungen, die dorthin umgehängt werden, brauchen belegte Folgen davor (`sendungenHalten`). */
+  aufgeteilt?: true
 }>
 
 /**

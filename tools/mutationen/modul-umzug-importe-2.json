@@ -314,7 +314,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 282,
+        "zeile": 282, "kontext": "aenderungen.push([saetze[0].getStart(), saetze[0].end, importSatz(modul, standards[0]?",
         "nr": 2
       }
     ],
@@ -329,7 +329,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 283,
+        "zeile": 283, "kontext": "for (const s of saetze.slice(1)) aenderungen.push([s.getStart(), text[s.end] === '\\n' ? s",
         "nr": 1
       }
     ],
@@ -358,7 +358,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 286,
+        "zeile": 286, "kontext": "aenderungen.sort((a, b) => b[0] - a[0])) neu = neu.slice(0, von) + ersatz + neu.slice(bis",
         "nr": 2
       }
     ],

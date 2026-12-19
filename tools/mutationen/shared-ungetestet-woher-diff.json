@@ -525,7 +525,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 89,
+        "zeile": 89, "kontext": "const stand = { unberuehrt: 0, modulGetestet: 0, funktionen: zeilen.length, ungetestet: [] }",
         "nr": 1
       }
     ],
@@ -554,7 +554,7 @@
         "datei": "tools/shared-ungetestet.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 89,
+        "zeile": 89, "kontext": "const stand = { unberuehrt: 0, modulGetestet: 0, funktionen: zeilen.length, ungetestet: [] }",
         "nr": 2
       }
     ],

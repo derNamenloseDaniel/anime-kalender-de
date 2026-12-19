@@ -2710,7 +2710,7 @@
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 78,
+    "zeile": 78, "kontext": "w.dubRanges = [{ from: 1, to: 1, dub: true }]",
     "nr": 1
    }
   ],
@@ -2739,7 +2739,7 @@
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 78,
+    "zeile": 78, "kontext": "w.dubRanges = [{ from: 1, to: 1, dub: true }]",
     "nr": 2
    }
   ],
@@ -3176,7 +3176,7 @@
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 123,
+    "zeile": 123, "kontext": "const lauf: Lauf = { abrufe: 0, gelesen: 0, pausiert: false, abstandMs: ABSTAND_MS }",
     "nr": 1
    }
   ],
@@ -3205,7 +3205,7 @@
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 123,
+    "zeile": 123, "kontext": "const lauf: Lauf = { abrufe: 0, gelesen: 0, pausiert: false, abstandMs: ABSTAND_MS }",
     "nr": 2
    }
   ],
@@ -3584,7 +3584,7 @@
     "datei": "pipeline/lib/freenet-sprache.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 130,
+    "zeile": 130, "kontext": "lauf.abstandMs = Math.max(ABSTAND_MS, (crawlDelaySekunden(text, 'anime-kalender-de') ?? 0) * 1000)",
     "nr": 1
    }
   ],

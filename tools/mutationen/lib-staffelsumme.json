@@ -336,7 +336,7 @@
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 45,
+    "zeile": 45, "kontext": "const versatz = fruehere.reduce((n, s) => n + (s.folgen ?? 0), 0)",
     "nr": 1
    }
   ],
@@ -352,7 +352,7 @@
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 45,
+    "zeile": 45, "kontext": "const versatz = fruehere.reduce((n, s) => n + (s.folgen ?? 0), 0)",
     "nr": 2
    }
   ],

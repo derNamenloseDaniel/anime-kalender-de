@@ -1198,7 +1198,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 244,
+        "zeile": 244, "kontext": "if (si !== -1) return schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))",
         "nr": 1
       }
     ],
@@ -1244,7 +1244,7 @@
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 244,
+        "zeile": 244, "kontext": "if (si !== -1) return schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))",
         "nr": 2
       }
     ],

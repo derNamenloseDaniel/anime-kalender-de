@@ -948,7 +948,7 @@
     "datei": "pipeline/lib/adn-folgen-liste.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 44,
+    "zeile": 44, "kontext": "if (n?.length !== 1 || eigene.get(k) !== 1) continue",
     "nr": 1
    }
   ],
@@ -991,7 +991,7 @@
     "datei": "pipeline/lib/adn-folgen-liste.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 44,
+    "zeile": 44, "kontext": "if (n?.length !== 1 || eigene.get(k) !== 1) continue",
     "nr": 2
    }
   ],

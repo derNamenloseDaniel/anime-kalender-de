@@ -5010,7 +5010,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s",
         "ersetze": "...{}",
-        "zeile": 139,
+        "zeile": 139, "kontext": "const ablauf = joynAblaufZeile(s, t, jetzt ?? jetztBerlin())",
         "nr": 2
       }
     ],
@@ -5085,7 +5085,7 @@
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "t",
         "ersetze": "...{}",
-        "zeile": 139,
+        "zeile": 139, "kontext": "const ablauf = joynAblaufZeile(s, t, jetzt ?? jetztBerlin())",
         "nr": 6
       }
     ],

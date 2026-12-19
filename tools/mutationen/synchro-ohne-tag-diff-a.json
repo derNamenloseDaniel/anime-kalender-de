@@ -606,7 +606,7 @@
         "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 59,
+        "zeile": 59, "kontext": "const stand = v.veroeffentlicht.slice(0, 10)",
         "nr": 1
       }
     ],
@@ -1598,7 +1598,7 @@
         "datei": "pipeline/lib/synchro-ankuendigung-abgabe.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 110,
+        "zeile": 110, "kontext": "const kopf = { titel: v.titel, quelle: v.quelle, stand: v.veroeffentlicht.slice(0, 10) }",
         "nr": 1
       }
     ],

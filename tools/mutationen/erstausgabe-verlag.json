@@ -560,7 +560,7 @@
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 38,
+        "zeile": 38, "kontext": "Date ? d.toISOString().slice(0, 10) : String(d ?? ''))",
         "nr": 1
       }
     ],
@@ -1009,7 +1009,7 @@
         "datei": "pipeline/bau/erstausgabe-markieren.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 59,
+        "zeile": 59, "kontext": "* 864e5).toISOString().slice(0, 10)",
         "nr": 1
       }
     ],
@@ -1900,7 +1900,7 @@
         "datei": "pipeline/lib/erstausgabe-bilanz.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 11,
+        "zeile": 11, "kontext": "Date ? d.toISOString().slice(0, 10) : String(d ?? ''))",
         "nr": 1
       }
     ],
@@ -2027,7 +2027,7 @@
         "datei": "pipeline/lib/erstausgabe-bilanz.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 12,
+        "zeile": 12, "kontext": "> new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)",
         "nr": 12
       }
     ],
@@ -2070,7 +2070,7 @@
         "datei": "pipeline/lib/erstausgabe-bilanz.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 15,
+        "zeile": 15, "kontext": "const bilanz: ErstausgabeBilanz = { gesamt: 0, jaAmTag: 0, ohnePruefungAmTag: 0, neinAbTag: [] }",
         "nr": 1
       }
     ],
@@ -2099,7 +2099,7 @@
         "datei": "pipeline/lib/erstausgabe-bilanz.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 15,
+        "zeile": 15, "kontext": "const bilanz: ErstausgabeBilanz = { gesamt: 0, jaAmTag: 0, ohnePruefungAmTag: 0, neinAbTag: [] }",
         "nr": 2
       }
     ],
@@ -2128,7 +2128,7 @@
         "datei": "pipeline/lib/erstausgabe-bilanz.ts",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 15,
+        "zeile": 15, "kontext": "const bilanz: ErstausgabeBilanz = { gesamt: 0, jaAmTag: 0, ohnePruefungAmTag: 0, neinAbTag: [] }",
         "nr": 3
       }
     ],

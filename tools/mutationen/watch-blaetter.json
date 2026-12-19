@@ -741,7 +741,7 @@
         "datei": ".claude/hooks/watch.js",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 219,
+        "zeile": 219, "kontext": "const regelOderBlatt = teile[0] === 'rules' || teile[0] === 'baum';",
         "nr": 1
       }
     ],
@@ -770,7 +770,7 @@
         "datei": ".claude/hooks/watch.js",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 219,
+        "zeile": 219, "kontext": "const regelOderBlatt = teile[0] === 'rules' || teile[0] === 'baum';",
         "nr": 2
       }
     ],
@@ -1289,7 +1289,7 @@
         "datei": ".claude/hooks/watch.js",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 270,
+        "zeile": 270, "kontext": "const counts = { regel: 0, blatt: 0, skill: 0, command: 0 };",
         "nr": 1
       }
     ],
@@ -1318,7 +1318,7 @@
         "datei": ".claude/hooks/watch.js",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 270,
+        "zeile": 270, "kontext": "const counts = { regel: 0, blatt: 0, skill: 0, command: 0 };",
         "nr": 2
       }
     ],
@@ -1347,7 +1347,7 @@
         "datei": ".claude/hooks/watch.js",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 270,
+        "zeile": 270, "kontext": "const counts = { regel: 0, blatt: 0, skill: 0, command: 0 };",
         "nr": 3
       }
     ],
@@ -1376,7 +1376,7 @@
         "datei": ".claude/hooks/watch.js",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 270,
+        "zeile": 270, "kontext": "const counts = { regel: 0, blatt: 0, skill: 0, command: 0 };",
         "nr": 4
       }
     ],

@@ -1074,7 +1074,7 @@
     "datei": "shared/katalog-release.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 67,
+    "zeile": 67, "kontext": "'belegt' || urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug)) ===",
     "nr": 1
    }
   ],
@@ -1089,7 +1089,7 @@
     "datei": "shared/katalog-release.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 67,
+    "zeile": 67, "kontext": "'belegt' || urteilKatalog(tag[0]!.date, tag[0]!.episodeCount, beobachtungen.get(slug)) ===",
     "nr": 2
    }
   ],

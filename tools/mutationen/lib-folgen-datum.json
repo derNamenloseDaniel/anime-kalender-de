@@ -482,7 +482,7 @@
     "datei": "pipeline/lib/folgen-datum.ts",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 33,
+    "zeile": 33, "kontext": "0')}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`",
     "nr": 1
    }
   ],
@@ -553,7 +553,7 @@
     "datei": "pipeline/lib/folgen-datum.ts",
     "suche": "2",
     "ersetze": "0",
-    "zeile": 33,
+    "zeile": 33, "kontext": "0')}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`",
     "nr": 2
    }
   ],

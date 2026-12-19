@@ -1,6 +1,6 @@
 [
  {"name":"Kontrolle","aenderungen":[],"tests":["node tools/laeuft-jetzt.test.mjs"]},
- {"name":"N-587 shared/laeuft-jetzt.ts:44 Zahl 0 → 1","aenderungen":[{"datei":"shared/laeuft-jetzt.ts","suche":"0","ersetze":"1","zeile":44,"nr":1}],"tests":["node tools/laeuft-jetzt.test.mjs"]},
+ {"name":"N-587 shared/laeuft-jetzt.ts:44 Zahl 0 → 1","aenderungen":[{"datei":"shared/laeuft-jetzt.ts","suche":"0","ersetze":"1","zeile":44, "kontext": "const minuten = (uhr: string): number => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice(3, 5))","nr":1}],"tests":["node tools/laeuft-jetzt.test.mjs"]},
  {"name":"N-587 shared/laeuft-jetzt.ts:80 Parameter am Aufrufort entfernt folgeDesTermins (2. von 2)","aenderungen":[{"datei":"shared/laeuft-jetzt.ts","suche":"folgeDesTermins(t, sendung)","ersetze":"folgeDesTermins(t)","zeile":80}],"tests":["node tools/laeuft-jetzt.test.mjs"]},
  {"name":"N-587 shared/laeuft-jetzt.ts:80 Argument → Nachbar folgeDesTermins (2. durch 1.)","aenderungen":[{"datei":"shared/laeuft-jetzt.ts","suche":"folgeDesTermins(t, sendung)","ersetze":"folgeDesTermins(t, t)","zeile":80}],"tests":["node tools/laeuft-jetzt.test.mjs"]},
  {"name":"N-587 shared/laeuft-jetzt.ts:89 <= → <","aenderungen":[{"datei":"shared/laeuft-jetzt.ts","suche":"(t.time ?? '99') <= jetzt","ersetze":"(t.time ?? '99') < jetzt","zeile":89}],"tests":["node tools/laeuft-jetzt.test.mjs"]},

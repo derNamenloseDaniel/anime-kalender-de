@@ -290,7 +290,7 @@
     "datei": "shared/tages-highlight.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39,
+    "zeile": 39, "kontext": "return e.episode === 1 ? 2 : 1",
     "nr": 1
    }
   ],
@@ -319,7 +319,7 @@
     "datei": "shared/tages-highlight.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 39,
+    "zeile": 39, "kontext": "return e.episode === 1 ? 2 : 1",
     "nr": 2
    }
   ],

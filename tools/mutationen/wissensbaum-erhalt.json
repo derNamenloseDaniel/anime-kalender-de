@@ -308,7 +308,7 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "3",
         "ersetze": "0",
-        "zeile": 28,
+        "zeile": 28, "kontext": "const bis = m[3] ? Number(m[3]) : Number(m[1])",
         "nr": 1
       }
     ],
@@ -337,7 +337,7 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "3",
         "ersetze": "0",
-        "zeile": 28,
+        "zeile": 28, "kontext": "const bis = m[3] ? Number(m[3]) : Number(m[1])",
         "nr": 2
       }
     ],
@@ -395,7 +395,7 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 29,
+        "zeile": 29, "kontext": "for (let n = Number(m[1]); n <= bis; n++) k.add(`K${n}${n === Number(m[1]) ? m[2] : ''}`)",
         "nr": 1
       }
     ],
@@ -509,7 +509,7 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 29,
+        "zeile": 29, "kontext": "for (let n = Number(m[1]); n <= bis; n++) k.add(`K${n}${n === Number(m[1]) ? m[2] : ''}`)",
         "nr": 2
       }
     ],
@@ -1770,7 +1770,7 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 121,
+        "zeile": 121, "kontext": "if (!kuerzel.has(m[1])) fehler.push(`Verweis mit unbekanntem Kürzel: ${m[1]} ${m[2]}`)",
         "nr": 1
       }
     ],
@@ -1813,7 +1813,7 @@
         "datei": "tools/wissensbaum-erhalt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 121,
+        "zeile": 121, "kontext": "if (!kuerzel.has(m[1])) fehler.push(`Verweis mit unbekanntem Kürzel: ${m[1]} ${m[2]}`)",
         "nr": 2
       }
     ],

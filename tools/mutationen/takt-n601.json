@@ -10,7 +10,7 @@
     "datei": "shared/takt.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 57,
+    "zeile": 57, "kontext": "const [erster, zweiter] = [...jeTag.entries()].sort((a, b) => b[1] - a[1])",
     "nr": 1
    }
   ],
@@ -68,7 +68,7 @@
     "datei": "shared/takt.ts",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 58,
+    "zeile": 58, "kontext": "return erster && erster[1] > (zweiter?.[1] ?? 0) ? erster[0] : undefined",
     "nr": 1
    }
   ],

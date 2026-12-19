@@ -906,7 +906,7 @@
     "datei": "pipeline/lib/dub-lesart.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 76,
+    "zeile": 76, "kontext": "if (REINE_MARKE.test(zeilen[zeile0 - 1] ?? '')) return zeile0 - 1",
     "nr": 1
    }
   ],
@@ -922,7 +922,7 @@
     "datei": "pipeline/lib/dub-lesart.ts",
     "suche": "1",
     "ersetze": "0",
-    "zeile": 76,
+    "zeile": 76, "kontext": "if (REINE_MARKE.test(zeilen[zeile0 - 1] ?? '')) return zeile0 - 1",
     "nr": 2
    }
   ],

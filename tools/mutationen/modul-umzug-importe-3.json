@@ -342,7 +342,7 @@
         "datei": "tools/modul-umzug.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 283,
+        "zeile": 283, "kontext": "for (const s of saetze.slice(1)) aenderungen.push([s.getStart(), text[s.end] === '\\n' ? s",
         "nr": 2
       }
     ],

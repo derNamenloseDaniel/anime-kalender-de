@@ -21,7 +21,7 @@
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "10",
     "ersetze": "0",
-    "zeile": 24,
+    "zeile": 24, "kontext": "const ZURUECK_ABSTAND_MS = 10 * 60 * 1000",
     "nr": 1
    }
   ],

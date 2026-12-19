@@ -28,6 +28,7 @@ try {
   // Direkt: Ordner entsteht, aufraeumen löscht ihn, zweimal ist harmlos.
   const l = tempLauf(basis)
   pruefe('tempLauf legt den Ordner mit Präfix im Basis-Ordner an', existsSync(l.ordner) && l.ordner.startsWith(join(basis, LAUF_PRAEFIX)))
+  pruefe('Ordnername ist klein geschrieben mit sechs Zeichen Rest (Hook hauptordner-sperre.js schreibt Pfade klein)', /^lauf-temp-[0-9a-f]{6}$/.test(l.ordner.slice(basis.length + 1)))
   pruefe('tempLauf.umgebung nennt das ursprüngliche Temp als AK_TEMP_BASIS', l.umgebung().AK_TEMP_BASIS === basis)
   pruefe('tempLauf.umgebung nennt den Ordner dreimal', l.umgebung().TMPDIR === l.ordner && l.umgebung().TEMP === l.ordner && l.umgebung().TMP === l.ordner)
   l.aufraeumen()

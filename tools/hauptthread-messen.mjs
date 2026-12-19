@@ -15,23 +15,38 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, extname, join, resolve, sep } from 'node:path'
 import { browserDa } from './browser-weiche.mjs'
 import { argsLesen, aufrufZaehler, bericht, eigenzeiten, laeufeZusammen, laufKennzahlen, median, nameOffset, offsetZuStelle, profileMedian, routeHash, spitzen } from './hauptthread-auswertung.mjs'
+import { quellName } from './hauptthread-quellname.mjs'
 import { speicherBeschreibung, speicherPruefen, speicherSetzen } from './hauptthread-speicher.mjs'
 
 const HOST = 'anime.test'
 const MIME = { '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' }
 const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64')
 
-/** Quellkarten-Nachschlager für ein dist (lädt jede .map einmal; ohne Karte → null). */
+/**
+ * Quellkarten-Nachschlager für ein dist (lädt jede .map und das Bündel einmal; ohne Karte → null). Der Name kommt zuerst aus
+ * `quellName` (Kennung hinter „function“, vor Pfeilfunktion oder useCallback-Aufruf), sonst aus der Karte an der Stelle; Treffer
+ * werden gemerkt, weil jede Profil-Probe nachschlägt.
+ */
 async function kartenLeser(dist) {
   const { TraceMap, originalPositionFor } = await import('@jridgewell/trace-mapping')
   const karten = new Map()
+  const treffer = new Map()
   return (datei, line, column) => {
     if (!karten.has(datei)) {
       const f = join(dist, datei + '.map')
-      karten.set(datei, existsSync(f) ? new TraceMap(readFileSync(f, 'utf8')) : null)
+      const b = resolve(dist, '.' + datei)
+      const text = b.startsWith(dist + sep) && existsSync(b) ? readFileSync(b, 'utf8') : null
+      karten.set(datei, existsSync(f) ? { karte: new TraceMap(readFileSync(f, 'utf8')), text } : null)
     }
-    const karte = karten.get(datei)
-    return karte ? originalPositionFor(karte, { line, column }) : null
+    const k = karten.get(datei)
+    if (!k) return null
+    const schluessel = `${datei}:${line}:${column}`
+    if (!treffer.has(schluessel)) {
+      const o = originalPositionFor(k.karte, { line, column })
+      const name = k.text ? quellName(k.karte, k.text, line, column) : undefined
+      treffer.set(schluessel, name ? { ...o, name } : o)
+    }
+    return treffer.get(schluessel)
   }
 }
 

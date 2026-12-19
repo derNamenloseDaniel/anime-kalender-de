@@ -40,6 +40,8 @@ const SENDEPLATZ: [string, Plan, string, number, Set<string> | undefined, string
   ['leere Pausenmenge', MO_FR, '2026-11-12', 1, new Set(), '2026-11-13'],
   ['vierzig Schritte', MO_FR, '2026-11-05', 40, undefined, '2026-12-31'],
   ['vierzig zurück mit Pausen', MO_FR, '2026-11-05', -40, PAUSEN, '2026-09-10'],
+  ['vor 1970 (negative Tageszahl)', MO_FR, '1969-12-26', 1, undefined, '1969-12-29'],
+  ['null Schritte, Datum unverändert', MO_FR, '2026-11-5', 0, PAUSEN, '2026-11-5'],
   ['Wochenende vier Schritte', WOCHENENDE, '2026-11-05', 4, undefined, '2026-11-15'],
   ['Wochenende drei zurück', WOCHENENDE, '2026-11-07', -3, undefined, '2026-10-25'],
   ['Mittwoch mit Pause', MITTWOCH, '2026-11-04', 2, new Set(['2026-11-11']), '2026-11-25'],

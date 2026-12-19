@@ -5,7 +5,7 @@
  * was der Bau braucht, liegt im Repo (`data/`, auch `data/tv-programm.json`) und ist in beiden Bauten gleich da. Eine Cache-Datei, die der
  * Bau braucht (`data/cache-register.json`, `bauBraucht`) und die der Ersatz nicht schreibt, lief bisher still leer: ein „gleich“ sagte dazu nichts.
  * Jetzt steht dafür eine Zeile „nicht mitgemessen: …“ im Ergebnis. Die TV-Zeile zählt aus beiden Bauten, damit ein „gleich“ an TV-Terminen
- * sichtbar bleibt (Termine, Folgennummern aus der Liste statt aus dem Zählen).
+ * sichtbar bleibt (Termine, Folgennummern aus der Liste statt aus dem Zählen: Releases mit `folgenBelegt`).
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -29,10 +29,14 @@ export function nichtMitgemessen(register, geschrieben) {
     })
 }
 
-/** Zählt die Fernsehtermine einer Ausgabe: alle, und die mit Folgennummer aus einer Liste (nicht nur durchgezählt, `episodeCountAssumed`). */
-export function tvStand(events) {
+/**
+ * Zählt die Fernsehtermine einer Ausgabe: alle, und die mit Folgennummer aus einer Liste. „Aus einer Liste“ sagt das Release (`folgenBelegt`, `tvReleaseAusGruppe`).
+ * Am Termin steht dazu nichts: `episodeCountAssumed` setzt `sichtungsZahl` bei jedem TV-Release, auch bei Listennummern (es meint den Nenner, nicht die Nummer).
+ */
+export function tvStand(events, releases) {
+  const belegt = new Set((releases ?? []).filter((r) => r.platform === 'tv' && r.folgenBelegt === true).map((r) => r.slug))
   const tv = (events ?? []).filter((e) => e.platform === 'tv')
-  return { termine: tv.length, mitNummer: tv.filter((e) => e.episode !== undefined && !e.episodeCountAssumed).length }
+  return { termine: tv.length, mitNummer: tv.filter((e) => e.episode !== undefined && belegt.has(e.releaseSlug)).length }
 }
 
 /** Die Zeile zur TV-Zuordnung: immer da, auch bei „gleich“; ändert sich etwas, steht es mit Pfeil. */
@@ -52,17 +56,20 @@ export function liesRegister(git, sha) {
   }
 }
 
-/** Liest `public/data/events.json` einer Ablage; fehlt sie (der Bau hat sie nicht geändert), ist die Zählung nicht möglich (`undefined`). */
+/** Liest `public/data/events.json` und `releases.json` einer Ablage; fehlt eine (der Bau hat sie nicht geändert), ist die Zählung nicht möglich (`undefined`). */
 export function liesTvStand(ablage) {
-  const datei = join(ablage, 'public/data/events.json')
-  if (!existsSync(datei)) return undefined
-  const roh = JSON.parse(readFileSync(datei, 'utf8'))
-  return tvStand(Array.isArray(roh) ? roh : roh.events)
+  const datei = (name) => join(ablage, 'public/data', name)
+  if (!existsSync(datei('events.json')) || !existsSync(datei('releases.json'))) return undefined
+  const liste = (name, feld) => {
+    const roh = JSON.parse(readFileSync(datei(name), 'utf8'))
+    return Array.isArray(roh) ? roh : roh[feld]
+  }
+  return tvStand(liste('events.json', 'events'), liste('releases.json', 'releases'))
 }
 
 /** `tvZeile` für zwei Ablagen oder der Hinweis, dass eine Seite die Datei nicht geschrieben hat. */
 export function tvZeileFuerAblagen(a, b) {
   const [x, y] = [liesTvStand(a), liesTvStand(b)]
-  if (!x || !y) return 'TV-Zuordnung: nicht gezählt — eine Seite hat public/data/events.json nicht geschrieben.'
+  if (!x || !y) return 'TV-Zuordnung: nicht gezählt — eine Seite hat public/data/events.json oder releases.json nicht geschrieben.'
   return tvZeile(x, y)
 }

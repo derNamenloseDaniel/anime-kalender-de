@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Super Wings: mehr TV-Sendungen mit Folgennummer"
+untertitel: Ab Folge 145 aus der TMDB-Liste statt ohne Nummer
+wartetAuf: "Bestandsbau nach diesem PR. Probe: public/data/releases.json, Termin auto-10012621-tv-super-rtl, trägt bei der Sendung „Kunterbunte Alpakas“ (20.10.2026 09:50) die Folge 145 unter sendungen. Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-19'

@@ -93,5 +93,7 @@ pruefe('Termin: Sendungen aus Wikipedia (Gamma drei) und Anhang (Delta vier, Zet
 pruefe('Termin: Herkunft und Quellen nennen Wikipedia und den TMDB-Anhang', !!termine[0]?.herkunft?.includes('ab Folge 4 aus TMDB') && !!termine[0].sources?.includes('https://www.themoviedb.org/tv/7'), [termine[0]?.herkunft, termine[0]?.sources])
 const nurKopf = releasesAusTvProgramm([sendung(3, 'Beta zwei', '20'), sendung(3, 'Gamma drei', '21')], new Map<number, Title>([[3, { id: 3, episodes: 20 } as Title]]), [], bauAn)
 pruefe('Termin: Sendungen nur aus der Wikipedia-Liste nennen keinen TMDB-Anhang als Quelle', !nurKopf[0]?.herkunft?.includes('TMDB') && !nurKopf[0]?.sources?.some((q) => q.includes('themoviedb')), [nurKopf[0]?.herkunft, nurKopf[0]?.sources])
+const grenze = releasesAusTvProgramm([sendung(3, 'Gamma drei', '20'), sendung(3, 'Delta vier', '21')], new Map<number, Title>([[3, { id: 3, episodes: 20 } as Title]]), [], bauAn)
+pruefe('Termin: schon die erste Anhang-Folge (Nr. 4 = anhang.ab) nennt TMDB als Quelle', !!grenze[0]?.herkunft?.includes('ab Folge 4 aus TMDB') && !!grenze[0].sources?.some((q) => q.includes('themoviedb')), [grenze[0]?.herkunft, grenze[0]?.sources])
 
 if (verletzt) process.exit(1)

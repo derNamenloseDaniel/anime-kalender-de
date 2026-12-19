@@ -1,18 +1,18 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/ratsche-main.test.mjs", "node tools/ratsche-main-verdrahtung.test.mjs", "node tools/netz-aufrufer-test.test.mjs", "node tools/tests-alle-netz.test.mjs"] },
   {
-    "name": "tests-alle:42 Test mit Exit 3 wird nie wiederholt",
-    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 45 }],
+    "name": "tests-alle:47 Test mit Exit 3 wird nie wiederholt",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 50 }],
     "tests": ["node tools/tests-alle-netz.test.mjs"]
   },
   {
-    "name": "tests-alle:48 bleibender Netzfehler ohne Netz-Zeile",
-    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${rote[0].netz ? ", "ersetze": "${false ? ", "zeile": 51 }],
+    "name": "tests-alle:53 bleibender Netzfehler ohne Netz-Zeile",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${rote[0].netz ? ", "ersetze": "${false ? ", "zeile": 56 }],
     "tests": ["node tools/tests-alle-netz.test.mjs"]
   },
   {
-    "name": "tests-alle:55 Netz-Marke fehlt in der Liste der roten Tests",
-    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${r.netz ? ", "ersetze": "${false ? ", "zeile": 58 }],
+    "name": "tests-alle:60 Netz-Marke fehlt in der Liste der roten Tests",
+    "aenderungen": [{ "datei": "tools/tests-alle.mjs", "suche": "${r.netz ? ", "ersetze": "${false ? ", "zeile": 63 }],
     "tests": ["node tools/tests-alle-netz.test.mjs"]
   },
   {
@@ -27,37 +27,37 @@
   },
   {
     "name": "holeMain:56 Abruffehler ohne Netz-Marke",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "), { netz: true })", "ersetze": "), {})", "zeile": 56 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "), { netz: true })", "ersetze": "), {})", "zeile": 79 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {
     "name": "ratscheFehlerExit:95 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(e?.netz === true ? NETZ_EXIT : 1)", "ersetze": "1", "zeile": 95 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(e?.netz === true ? NETZ_EXIT : 1)", "ersetze": "1", "zeile": 120 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {
     "name": "ratscheFehlerExit:95 jeder Fehler endet mit Exit 3",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(e?.netz === true ? NETZ_EXIT : 1)", "ersetze": "NETZ_EXIT", "zeile": 95 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(e?.netz === true ? NETZ_EXIT : 1)", "ersetze": "NETZ_EXIT", "zeile": 120 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {
     "name": "ratscheExit:101 nie Exit 3",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(letzterWarNetz ? NETZ_EXIT : 1)", "ersetze": "1", "zeile": 101 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "(letzterWarNetz ? NETZ_EXIT : 1)", "ersetze": "1", "zeile": 126 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {
     "name": "wirksamOderNull:105 Netz-Rest bleibt nach einem Erfolg stehen",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "  letzterWarNetz = false\n  try {", "ersetze": "  try {", "zeile": 105 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "  letzterWarNetz = false\n  try {", "ersetze": "  try {", "zeile": 130 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {
     "name": "wirksamOderNull:109 Netzfehler nie als Netz erkannt",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "letzterWarNetz = e?.netz === true", "ersetze": "letzterWarNetz = false", "zeile": 109 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "letzterWarNetz = e?.netz === true", "ersetze": "letzterWarNetz = false", "zeile": 134 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {
     "name": "wirksamOderNull:110 Netzfehler ohne eigene Netz-Zeile",
-    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "melde(letzterWarNetz ? netzZeile(e) : `✖", "ersetze": "melde(false ? netzZeile(e) : `✖", "zeile": 110 }],
+    "aenderungen": [{ "datei": "tools/ratsche-main.mjs", "suche": "melde(letzterWarNetz ? netzZeile(e) : `✖", "ersetze": "melde(false ? netzZeile(e) : `✖", "zeile": 135 }],
     "tests": ["node tools/ratsche-main.test.mjs"]
   },
   {

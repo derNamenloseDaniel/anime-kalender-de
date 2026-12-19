@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { laufePool, NETZ_EXIT, NETZ_PAUSE_S, nichtGestartetZeilen } from './arbeiterpool.mjs'
 import { ohneCiToken } from './bau-umgebung.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
+import { gitIn, vorladeMain } from './ratsche-main.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
 import { tempLauf } from './temp-lauf.mjs'
 import { findeTests } from './tests-liste.mjs'
@@ -34,6 +35,10 @@ const teil = leseTeil(process.argv)
 const dauer = leseDauern(wurzel, 'tests')
 const tests = teil ? waehleTeil(alleTests, teil, LANGSAM, dauer) : alleTests
 if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von ${alleTests.length} Tests.`)
+
+// PR nach zug: 20 Tests rufen Ratschen-Werkzeuge, die je `git fetch --depth=1 … main:refs/ratsche/main` fahren; gleichzeitig streiten sie im flachen Checkout um `shallow.lock`
+// (19.12.2026: fünf rote Ketten „origin/main ließ sich nicht holen“). Einmal vorab laden, dann finden alle den Ref (tools/ratsche-main.mjs, wie check-logic-alle).
+if (vorladeMain((args) => gitIn(wurzel)(args), process.env)) console.log('tests-alle: main für die Ratschen-Grenzen geladen (origin/main oder refs/ratsche/main).')
 
 // Eigener Temp-Ordner je Lauf (N-767): alle Tests legen ihre Wegwerf-Ordner darin an, am Ende (auch bei rotem Lauf) ist er weg.
 const temp = tempLauf()

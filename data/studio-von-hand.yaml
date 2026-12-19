@@ -190,8 +190,4 @@
   ohneStudio: Musikvideo aus Illustrationen von Utomaru, kein Animationsstudio genannt
   quellen:
     - https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%AA%E3%82%AB%E3%83%9F%E3%83%8F%E3%83%BC%E3%83%88
-# Abruf 19.12.2026 (Auftrag N-743): Fengshen Bang (Feng Shen Bang, 封神榜, Taiwan 1975, aniSearch 10129) nennt en.wikipedia (Taiwanese animation) als Film „Creation of the Gods (封神榜)“ der Chinese Cartoon Production (gegründet 1971 von Teng You-li); die Seite führt kein Erscheinungsjahr des Films, Titel und Land passen zu aniSearch.
-- id: 102473
-  studios: [Chinese Cartoon Production]
-  quellen:
-    - https://en.wikipedia.org/wiki/Taiwanese_animation
+# Prüfung 19.12.2026 (Auftrag N-753): 102473 Fengshen Bang bleibt offen. Kandidat Chinese Cartoon Production (en.wikipedia „Taiwanese animation“ nennt „Creation of the Gods (封神榜)“ ohne Jahr), aber kein Beleg bindet das Werk an 1975: Suchtreffer nennen für den Film 1974 bzw. 1975 (Hongkonger Produktion Chan Ying, Allcinema), die Seiten waren nicht abrufbar.

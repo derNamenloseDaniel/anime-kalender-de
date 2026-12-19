@@ -54,9 +54,8 @@ export function einstellungsZeilen(katalogPfad, env) {
   const gesetzt = BAU_UMGEBUNG.filter((name) => env[name]).map((name) => `${name}=${env[name]}`)
   return [
     ...(gesetzt.length ? [`Umgebung des Baus: ${gesetzt.join(' ')}`] : []),
-    katalogPfad
-      ? `Katalog-Cache: ${katalogPfad}`
-      : 'HINWEIS: ohne anilist-katalog.json im Ersatz-Cache — der Katalogpfad (ohne-synchro.json, Katalog-Reihen) läuft nicht mit; ein „gleich“ sagt dazu nichts. Mit --katalog bauen.',
+    // Fehlt der Katalog, sagt es `nichtMitgemessen` (bau-vergleich-eingaben.mjs) aus dem Cache-Register.
+    ...(katalogPfad ? [`Katalog-Cache: ${katalogPfad}`] : []),
   ]
 }
 

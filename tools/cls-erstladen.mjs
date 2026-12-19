@@ -70,7 +70,10 @@ export const LADEFAELLE = [
   { name: 'Datenbank hängt', route: '#/datenbank?sort=titel', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Datenbank-Vollbestand hängt', route: '#/datenbank', datei: /titles\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   /* Die Vorgabe startet aus der Kopfdatei (N-591); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Liste steht und der Fuß ist da. */
-  { name: 'Datenbank-Kopf hängt', route: '#/datenbank', datei: /datenbank-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
+  /* Hier steht nie ein Platzhalter (bis 4 s ist die Seite gar nicht aufgebaut, der Fuß fehlt): kein eindeutiges Ereignis, `ohnePlatz` hält die feste Zeit (N-781). */
+  { name: 'Datenbank-Kopf hängt', route: '#/datenbank', datei: /datenbank-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei', ohnePlatz: true },
+  /* Der Reiter „Jetzt“ startet aus der Kopfdatei der Saison (N-750); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Karten stehen und der Fuß ist da. Wie bei der Datenbank-Kopfdatei: bis dahin kein Platzhalter, `ohnePlatz` (N-781). */
+  { name: 'Saison-Kopf hängt', route: '#/saison', datei: /saison-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei', ohnePlatz: true },
   { name: 'News hängt', route: '#/news', datei: /news\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Saison hängt', route: '#/saison', datei: /saison\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
 ]
@@ -105,25 +108,45 @@ export const AUFBAU_FRIST_MS = 20000
 /** Frist, in der ein erwarteter „Lädt …“-Hinweis nach dem Aufbau erscheinen muss (er kommt 300 ms nach dem Platzhalter und bleibt bis zur Frist von 8 s). */
 export const HINWEIS_FRIST_MS = 6000
 
+/** Läuft im Browser: steht mindestens ein Platzhalter? (Der Platzhalter muss einmal gestanden haben, bevor „frei“ etwas aussagt.) */
+export function platzSteht() {
+  return document.querySelectorAll('[data-ladeplatz]').length >= 1
+}
+
+/** Läuft im Browser: der Endzustand „frei“ (kein Platzhalter, kein „Lädt …“, Fuß sichtbar) ist erreicht. */
+export function freiErreicht() {
+  const fuss = document.querySelector('footer')
+  const hinweise = [...document.querySelectorAll('main [role="status"]')].filter((k) => k.textContent === 'Lädt …').length
+  return document.querySelectorAll('[data-ladeplatz]').length === 0 && hinweise === 0 && !!fuss && getComputedStyle(fuss).visibility === 'visible'
+}
+
 /**
- * Wartepunkte eines Falls statt fester Zeit ab dem Laden-Ereignis (der Aufbau der Seite hängt an der Last des Rechners, N-756):
- * erst bis der Fuß im Dokument steht (`aufbau`), dann bei erwartetem Hinweis bis er so oft da ist (`hinweisBis`), sonst die feste Zeit `warteMs` ab dem Aufbau.
+ * Wartepunkte eines Falls statt fester Zeit ab dem Laden-Ereignis (der Aufbau der Seite hängt an der Last des Rechners, N-756, N-781):
+ * erst bis der Fuß im Dokument steht (`aufbau`). Dann je Art:
+ * - `ladend` mit Hinweis: bis der Hinweis so oft da ist (`hinweisBis`);
+ * - `frei`: bis der Platzhalter einmal stand (`platzErst`) und danach weg ist, der Fuß sichtbar (`freiBis` = Frist in ms ab dem Platzhalter, die alte feste Wartezeit);
+ * - `ladend` ohne Hinweis (Datenbank): kein Ereignis, denn „es erscheint kein Hinweis“ ist eine Verneinung, die nur Zeit beweist; bleibt bei der festen Zeit `warteMs` ab dem Aufbau.
+ * - `frei` ohne Platzhalter (`ohnePlatz`, Kopfdatei hängt): kein Ereignis, der Endzustand gälte schon beim Aufbau; bleibt bei der festen Zeit.
  */
 export function wartePlan(fall) {
   const hinweisErwartet = fall.erwartet === 'ladend' && fall.hinweis >= 1
-  return { aufbau: true, hinweisBis: hinweisErwartet ? fall.hinweis : null, festMs: hinweisErwartet ? 0 : fall.warteMs }
+  const frei = fall.erwartet === 'frei' && !fall.ohnePlatz
+  return { aufbau: true, platzErst: frei, hinweisBis: hinweisErwartet ? fall.hinweis : null, freiBis: frei ? fall.warteMs : null, festMs: hinweisErwartet || frei ? 0 : fall.warteMs }
 }
 
-const verfehlt = (e) => console.log(`  Wartepunkt verfehlt: ${String(e.message).split('\n')[0]}`)
+const verfehlt = (name) => (e) => console.log(`  Wartepunkt verfehlt (${name}): ${String(e.message).split('\n')[0]}`)
 
-/** Wartet, bis der Fall seinen Zustand erreicht haben muss; ein verfehlter Wartepunkt fällt nicht aus, das Urteil über den Zustand folgt danach. */
+/** Wartet, bis der Fall seinen Zustand erreicht haben muss; ein verfehlter Wartepunkt wird gemeldet und fällt nicht aus, das Urteil über den Zustand folgt danach. */
 export async function auswarten(seite, fall) {
   const plan = wartePlan(fall)
-  if (plan.aufbau) await seite.waitForSelector('footer', { state: 'attached', timeout: AUFBAU_FRIST_MS }).catch(verfehlt)
+  const meldung = verfehlt(fall.name)
+  if (plan.aufbau) await seite.waitForSelector('footer', { state: 'attached', timeout: AUFBAU_FRIST_MS }).catch(meldung)
+  if (plan.platzErst) await seite.waitForFunction(platzSteht, null, { timeout: AUFBAU_FRIST_MS }).catch(meldung)
   if (plan.hinweisBis !== null) {
     const zaehlen = (n) => [...document.querySelectorAll('main [role="status"]')].filter((k) => k.textContent === 'Lädt …').length === n
-    await seite.waitForFunction(zaehlen, plan.hinweisBis, { timeout: HINWEIS_FRIST_MS }).catch(verfehlt)
+    await seite.waitForFunction(zaehlen, plan.hinweisBis, { timeout: HINWEIS_FRIST_MS }).catch(meldung)
   }
+  if (plan.freiBis !== null) await seite.waitForFunction(freiErreicht, null, { timeout: plan.freiBis }).catch(meldung)
   if (plan.festMs > 0) await seite.waitForTimeout(plan.festMs)
 }
 

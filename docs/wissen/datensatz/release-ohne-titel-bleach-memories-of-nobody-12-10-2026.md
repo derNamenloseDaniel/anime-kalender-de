@@ -1,0 +1,7 @@
+## Release ohne Titel: Bleach „Memories of Nobody" (12.10.2026)
+
+- **Befund:** `#/woche?t=-1` öffnete „Zu diesem Eintrag liegen keine Metadaten vor". Zwei Releases hatten `titleId -1`: `adn-197` (ADN „Bleach: Memories of Nobody - Movie 1", daneben der Film mit Bild) und `cr-GR3K50PZR` (Anime Awards, kein Anime).
+- **Ursache ADN:** `07-adn.ts` fand den AniList-Film nicht — ADN: „Gekijōban Bleach: Memories of Nobody" / „… - Movie 1", AniList: „BLEACH: MEMORIES OF NOBODY MOVIE" (die Filme 2 bis 4 trugen den japanischen Untertitel und trafen). Der Kalenderweg behielt Einträge ohne Treffer ausdrücklich.
+- **Fix:** `bau/adn-show-titel.ts` (`titelZurShow`): als letzter Rückfall Namensabgleich ohne „Gekijōban"/„Movie N", nur für Shows, deren Folgen alle ADN-Typ `MOV` sind, nur gegen Format `MOVIE`, nur bei genau einem Treffer.
+- **Netz:** `bau/ohne-titel.ts` nimmt Releases und Termine mit `titleId -1` aus dem Kalender (über `entferneVomKalender` in `bau/sperre.ts`, gleich nach `rolleTermineAus`) und meldet sie mit Namen im Bau-Protokoll. `lib/invarianten.ts` (`verweiseAufgeloest`): `-1` ist jetzt ein Fehler (vorher Warnung), ebenso ein Termin ohne vorhandenen Titel. `npx tsx pipeline/check-invarianten.ts --bestand` misst dasselbe an `public/data`.
+- **Prüfung:** `pipeline/check-adn-film.ts` (in `check:logic`), Fehlerfälle in `check-invarianten.ts`. Gegenprobe 12.10.2026: `--bestand` meldete 3 Fehler (beide Releases, 2 Termine); mit Fix findet `filmZurShow` für Show 197 den Titel 1686 und `entferneOhneTitel` räumt das Crunchyroll-Event ab.

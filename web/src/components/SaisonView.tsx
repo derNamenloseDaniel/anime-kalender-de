@@ -35,9 +35,11 @@ export function SaisonView({ data, favorites, oeffne, reiter, setReiter }: {
       aktiv = false
     }
   }, [])
+  /* Mit der Kopfdatei steht nur die laufende Saison (`data.teil`): „Zuletzt“ und „Ausblick“ warten auf die vollen Dateien, die der Reiterwechsel anfordert (`start-daten.ts`). */
+  const wartetAufVoll = data.teil === true && reiter !== 'jetzt'
   const zeilen = useMemo(
-    () => (reiter === 'ausblick' ? [] : zeilenDerSaison(data.titles, data.releasesByTitle, saisons[reiter], datei)),
-    [data, datei, reiter, heute.jahr, heute.saison], // eslint-disable-line react-hooks/exhaustive-deps
+    () => (reiter === 'ausblick' || wartetAufVoll ? [] : zeilenDerSaison(data.titles, data.releasesByTitle, saisons[reiter], datei)),
+    [data, datei, reiter, wartetAufVoll, heute.jahr, heute.saison], // eslint-disable-line react-hooks/exhaustive-deps
   )
   const deutsch = zeilen.filter((z) => z.deutsch).length
   const erschienen = zeilen.filter((z) => z.erschienen)
@@ -71,7 +73,7 @@ export function SaisonView({ data, favorites, oeffne, reiter, setReiter }: {
           </button>
         ))}
       </div>
-      {geladen === undefined ? (
+      {geladen === undefined || wartetAufVoll ? (
         <Ladeplatz />
       ) : reiter === 'ausblick' ? (
         <SaisonAusblick data={data} datei={datei} favorites={favorites} oeffne={oeffne} />

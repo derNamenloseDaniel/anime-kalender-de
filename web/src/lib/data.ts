@@ -1,7 +1,7 @@
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { datenAdresse } from './daten-adresse.ts'
 import { gemerkt, holeMitNeuversuch, zusageVon, type NeuversuchOptionen } from './lade-neuversuch.ts'
-import { nachKopfBild } from './kopf-bild-signal.ts'
+import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { DiscAusgabe } from '@shared/types.ts'
@@ -9,6 +9,8 @@ import { gruppeVon } from '@shared/synopsis-gruppe.ts'
 import type { WochenDatei } from '@shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
+import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
+import type { SaisonTag } from '@shared/saison.ts'
 import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
@@ -25,6 +27,8 @@ export interface Dataset {
   /** Releases, die nur Untertitel nennen: nie angezeigt, nur zum Ausblenden der zugehörigen Wege (`wege-nur-deutsch.ts`). */
   nurUntertitelByTitle: Map<number, Release[]>
   meta: DataMeta
+  /** Nur die Serien der laufenden Saison (Kopfdatei, `shared/saison-kopf.ts`): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
+  teil?: true
 }
 
 /**
@@ -105,6 +109,22 @@ export function loadDatenbankKopfStart(): Promise<DatenbankStart> {
   })))
 }
 
+/** Der Start der Saison: die Serien der laufenden Saison als kleiner Datensatz (`shared/saison-kopf.ts`); `data.teil` markiert ihn als Ausschnitt. */
+export interface SaisonStart {
+  data: Dataset
+  stand: string
+  saison: SaisonTag
+}
+
+/** `saison-kopf.json` + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Saison (Reiter „Jetzt“). */
+export function loadSaisonKopfStart(): Promise<SaisonStart> {
+  return gemerkt('saisonKopfStart', () => Promise.all([loadJson<SaisonKopf>(`${SAISON_KOPF_DATEI}.json`), loadMeta()]).then(([k, meta]) => ({
+    data: { ...baueDataset(k.titles, k.releases, [], meta), teil: true as const },
+    stand: k.stand,
+    saison: k.saison,
+  })))
+}
+
 function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: ReleaseEvent[], meta: DataMeta): Dataset {
   /* Nur deutsche Fassungen sind sichtbar (`shared/nur-deutsch.ts`); die Releases mit Untertiteln allein bleiben als `nurUntertitelByTitle` für die Wege. */
   const alleReleases = fuerBesucher(releasesRoh)
@@ -160,6 +180,7 @@ function baueDataset(alleTitel: Title[], releasesRoh: Release[], eventsRoh: Rele
  * damit das Detail-Panel sie danach ohne weiteren Abruf findet.
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
+  gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
   return gemerkt('allTitles', () => loadJson<Title[]>('titles.json').then((titles) => {
     for (const t of titles) {
       const existing = data.titleById.get(t.id)
@@ -302,9 +323,10 @@ export function loadFranchises(): Promise<Franchises> {
  * Beide teilen sich auf dem Handy dieselbe Leitung; die Reihe (Reiter, Reihenname) braucht das Panel nicht für den ersten Aufbau,
  * die Liste wartet aber auf den vollen Bestand. Hat niemand `titles.json` angefordert (Kalender), lädt die Reihe ohne sie und löst die große Datei nicht aus.
  * In beiden Fällen erst nach dem Kopfbild des Panels (`nachKopfBild`, N-442): Die Datei wiegt 225 KB gzip, das Banner ist das größte Bild.
+ * Ist `titles.json` eingeplant, wartet aber auf die Bilder der Liste, wartet die Reihe mit (`nachGrossen`, N-640): sonst liefe sie allein vor den Kachelbildern.
  */
 export function loadFranchisesNachTiteln(): Promise<Franchises> {
-  return nachKopfBild().then(() => {
+  return nachKopfBild().then(nachGrossen).then(() => {
     const titel = zusageVon('allTitles')
     if (!titel) return loadFranchises()
     return titel.then(() => undefined, () => undefined).then(() => loadFranchises())

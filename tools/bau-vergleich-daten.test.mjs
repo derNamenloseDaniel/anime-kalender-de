@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { DatenKonflikt, gleichTrotzDatenHinweis, ersatzCacheInhalt, liesEntfernteVerweise, schreibeErsatzCache, setzeDatenstand, titelFuerErsatzCache, verweiseFuerErsatzCache } from './bau-vergleich-daten.mjs'
+import { DatenKonflikt, ersatzCacheDateien, gleichTrotzDatenHinweis, ersatzCacheInhalt, liesEntfernteVerweise, schreibeErsatzCache, setzeDatenstand, titelFuerErsatzCache, verweiseFuerErsatzCache } from './bau-vergleich-daten.mjs'
 import { EXIT, exitFuerFehler } from './bau-vergleich-urteil.mjs'
 
 const wurzel = mkdtempSync(path.join(tmpdir(), 'bau-vergleich-daten-'))
@@ -175,6 +175,9 @@ try {
   assert.deepEqual(Object.keys(cacheLesen(ortB, 'anilist-by-id.json')), ['7', '12'], 'mit Katalog ohne aniSearch-Zeile, Titel der Basis B')
   assert.deepEqual(cacheLesen(ortB, 'anilist-by-id.json')[7].externalLinks.map((l) => l.url), ['https://netflix.example/b'], 'Wege der Basis B')
   assert.deepEqual(cacheLesen(ortB, 'anilist-katalog.json'), { katalog: 1 }, 'Katalog daneben gelegt')
+  // Die Liste für „nicht mitgemessen“ ist genau das Geschriebene (sonst meldete das Werkzeug eine Datei, die es schreibt, oder verschwiege eine, die fehlt).
+  assert.deepEqual(readdirSync(ortA).sort(), ersatzCacheDateien(undefined).sort(), 'Dateien ohne Katalog')
+  assert.deepEqual(readdirSync(ortB).sort(), ersatzCacheDateien(katalogDatei).sort(), 'Dateien mit Katalog')
   // Aufrufstelle im Werkzeug: genau diese Argumente (Textprüfung für die eine Zeile, das Verhalten dahinter ist oben gelaufen).
   assert.match(readFileSync(path.join(import.meta.dirname, 'bau-vergleich.mjs'), 'utf8'), /schreibeErsatzCache\(ort, git, basisSha, KATALOG_CACHE\)/, 'Aufrufstelle in ersatzCache()')
 

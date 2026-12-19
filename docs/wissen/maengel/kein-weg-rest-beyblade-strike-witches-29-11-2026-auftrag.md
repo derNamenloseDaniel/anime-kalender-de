@@ -1,0 +1,6 @@
+## kein-weg-Rest: Beyblade, Strike Witches (29.11.2026, Auftrag kein-weg-rest)
+
+- **Strike Witches: Road to Berlin (103119):** schon erledigt, trägt den Weg „Amazon Prime (Crunchyroll)“ (`watchLinks`, `B0CJMM9NBH`); stand nie in `kein-weg` (nur `sprecher`).
+- **Offen, kein Beleg für einen Stream- oder Kauf-Weg:** Beyblade V Force (1669), G Revolution (1668), Burst (21236, auch `erstausgabe-ohne-weg`). TV-Ausstrahlung ist belegt (Wikipedia „Beyblade“: RTL II, Synchro FFA München; Wikipedia „Beyblade Burst“: Nick Deutschland ab 22.07.2017), aber `hatEinenWeg` zählt nur `streams`/`watchLinks`; eine vergangene TV-Sendung ist kein Weg, ein erfundener Link wäre es auch nicht.
+- **Gemessen 29.11.2026:** TMDB `watch/providers` DE für 67667 (Burst) und 54728 (V Force) leer; JustWatch-Stand 11.11. (`justwatch-audio.json`) für Burst alle sieben Staffeln `angebote: []`; fernsehserien.de/beyblade-burst nennt Streaming nur für QuadStrike (TOGGO, RTL+, YouTube; 166062 hat das); aniSearch antwortet der Cloud mit HTTP 423, Amazon 503, Videobuster-Suche per robots gesperrt.
+- **Wiedervorlage:** Burst-Staffeln bei Nick/Paramount+ oder einer Disc (m4e) mit Fundstelle; V Force nur, wenn eine deutsche Disc auftaucht (bisher nur VideoNow 2004, siehe oben). Zusätzlich offen: ob ein vergangener TV-Sendetermin als Weg-Art gelten soll (Regeländerung, eigene Entscheidung).

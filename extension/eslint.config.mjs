@@ -341,4 +341,10 @@ export default [
       },
     },
   },
+  {
+    // Der Name aus `amazon.js`, den die Debug-Leiste über `with (welt)` erreicht (`AK_DEBUGLEISTE_WELT`, in amazon.js gefüllt).
+    files: ['**/amazon-debugleiste.js'],
+    languageOptions: { globals: { berichtHerunterladen: 'readonly' } },
+    rules: { 'no-undef': 'error' },
+  },
 ]

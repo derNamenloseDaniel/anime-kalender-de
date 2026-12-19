@@ -1,0 +1,25 @@
+# Projektregeln im Detail (Volltext bis 26.09.2026) — Verzeichnis 1 von 1
+
+Teile von `docs/wissen/projektregeln-im-detail.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [projektregeln-im-detail.md](../projektregeln-im-detail.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Projektziel](projektziel.md)
+- [Grundsatz: nichts behaupten, was nicht belegt ist](grundsatz-nichts-behaupten-was-nicht-belegt-ist.md) (weiter: [2](grundsatz-nichts-behaupten-was-nicht-belegt-ist-teil-2.md), [3](grundsatz-nichts-behaupten-was-nicht-belegt-ist-teil-3.md), [4](grundsatz-nichts-behaupten-was-nicht-belegt-ist-teil-4.md))
+- [Was erzeugt wird, wird auch geprüft](was-erzeugt-wird-wird-auch-geprueft.md)
+- [Ein laufender Datenlauf committet den Stand von seinem Start](ein-laufender-datenlauf-committet-den-stand-von-seinem-start.md) (weiter: [2](ein-laufender-datenlauf-committet-den-stand-von-seinem-start-teil-2.md))
+- [Architektur](architektur.md)
+- [Datenfluss](datenfluss.md)
+- [Codegestalt: Neues bekommt eine eigene Funktion (26.09.2026)](codegestalt-neues-bekommt-eine-eigene-funktion-26-09-2026.md) (weiter: [2](codegestalt-neues-bekommt-eine-eigene-funktion-26-09-2026-teil-2.md), [3](codegestalt-neues-bekommt-eine-eigene-funktion-26-09-2026-teil-3.md), [4](codegestalt-neues-bekommt-eine-eigene-funktion-26-09-2026-teil-4.md))
+- [Keine Information zweimal](keine-information-zweimal.md)
+- [Sprache](sprache.md)
+- [Wo was liegt](wo-was-liegt.md)
+- [Newsletter](newsletter.md)
+- [Ein roter Lauf wird bemerkt, nicht gemeldet — und die Anzeige danach geleert](ein-roter-lauf-wird-bemerkt-nicht-gemeldet-und-die-anzeige.md)
+- [Datenläufe laufen remote, nicht hier](datenlaeufe-laufen-remote-nicht-hier.md)
+- [Prüfung nach Risiko: Stufen 0, 1, 2 (Daniel, 10.10.2026)](pruefung-nach-risiko-stufen-0-1-2-daniel-10-10-2026.md)
+- [Bilder für PR-Beschreibungen ohne Hook-Umgehung (14.10.2026)](bilder-fuer-pr-beschreibungen-ohne-hook-umgehung-14-10-2026.md)
+- [Vor dem Commit](vor-dem-commit.md) (weiter: [2](vor-dem-commit-teil-2.md), [3](vor-dem-commit-teil-3.md))
+- [Eine Datenkorrektur gehört ins Repo, nicht in `data/cache/` (08.10.2026)](eine-datenkorrektur-gehoert-ins-repo-nicht-in-data-cache-08.md)
+- [Wortlaut der `CLAUDE.md` vor der Kürzung vom 10.10.2026](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026.md) (weiter: [2](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026-teil-2.md), [3](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026-teil-3.md), [4](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026-teil-4.md), [5](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026-teil-5.md), [6](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026-teil-6.md), [7](wortlaut-der-claude-md-vor-der-kuerzung-vom-10-10-2026-teil-7.md))
+- [Ordnung unter C:/code: Worktrees und Wegwerfdateien (25.10.2026)](ordnung-unter-c-code-worktrees-und-wegwerfdateien-25-10-2026.md)
+- [Mutationsläufer `tools/mutationslaeufer.mjs` (19.10.2026)](mutationslaeufer-tools-mutationslaeufer-mjs-19-10-2026.md)
+- [Wächter prüft die Regel, nicht einen Datenstand (22.11.2026)](waechter-prueft-die-regel-nicht-einen-datenstand-22-11-2026.md)

@@ -82,35 +82,36 @@ assert.deepEqual(kopfBefund([...kopf, ANFANG, '- 1 X', ...rumpf].join('\n')), { 
 // 8. Die echten Dateien tragen Kurzlage und ein aktuelles Verzeichnis (ohne jeden Fehler).
 for (const pfad of DATEIEN) assert.deepEqual(kopfFehler(readFileSync(pfad, 'utf8')), [], pfad)
 
-// 9. `--schreiben --nur <datei>` (N-483): nur diese Datei wird neu geschrieben; Prozess im Wegwerf-Ordner (cwd), zwei Dateien aus DATEIEN.
+// 9. `--schreiben --nur <datei>` (N-483): nur diese Datei wird neu geschrieben; Prozess im Wegwerf-Ordner (cwd), zwei Dateien a und b: das Werkzeug läuft als Kopie im Wegwerf-Ordner, deren DATEIEN-Liste nur diese zwei nennt (die echte Liste schrumpft mit jeder aufgeteilten Datei).
 const werkzeug = join(dirname(fileURLToPath(import.meta.url)), 'wissen-kopf.mjs')
-const lauf = (wurzel, ...args) => spawnSync('node', [werkzeug, ...args], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
+const lauf = (wurzel, ...args) => spawnSync('node', [join(wurzel, 'wissen-kopf.mjs'), ...args], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })
 const wegwerf = mkdtempSync(join(tmpdir(), 'wissen-kopf-'))
 try {
   mkdirSync(join(wegwerf, 'docs/wissen'), { recursive: true })
+  writeFileSync(join(wegwerf, 'wissen-kopf.mjs'), readFileSync(werkzeug, 'utf8').replace(/^export const DATEIEN = .*$/m, "export const DATEIEN = ['docs/wissen/a.md', 'docs/wissen/b.md']"))
   const roh = [...kopf, ...rumpf].join('\n')
-  for (const n of ['maengel', 'datensatz']) writeFileSync(join(wegwerf, `docs/wissen/${n}.md`), roh)
+  for (const n of ['b', 'a']) writeFileSync(join(wegwerf, `docs/wissen/${n}.md`), roh)
   const gelesen = (n) => readFileSync(join(wegwerf, `docs/wissen/${n}.md`), 'utf8')
-  const nurEine = lauf(wegwerf, '--schreiben', '--nur', 'docs/wissen/datensatz.md')
+  const nurEine = lauf(wegwerf, '--schreiben', '--nur', 'docs/wissen/a.md')
   assert.equal(nurEine.status, 0, nurEine.stdout + nurEine.stderr)
-  assert.equal(gelesen('datensatz'), verzeichnisNeu(roh), 'die genannte Datei bekommt ihr Verzeichnis')
-  assert.equal(gelesen('maengel'), roh, 'die andere Datei bleibt unberührt')
-  assert.equal(lauf(wegwerf, '--nur', 'docs/wissen/datensatz.md').status, 0, 'Prüfung nur dieser Datei: in Ordnung, obwohl die anderen fehlen')
-  assert.equal(lauf(wegwerf, '--nur', 'maengel.md').status, 1, 'Prüfung nur der anderen Datei (Kurzname): ohne Verzeichnis rot')
-  const nurMaengel = lauf(wegwerf, '--nur', 'maengel.md', '--schreiben')
+  assert.equal(gelesen('a'), verzeichnisNeu(roh), 'die genannte Datei bekommt ihr Verzeichnis')
+  assert.equal(gelesen('b'), roh, 'die andere Datei bleibt unberührt')
+  assert.equal(lauf(wegwerf, '--nur', 'docs/wissen/a.md').status, 0, 'Prüfung nur dieser Datei: in Ordnung, obwohl die anderen fehlen')
+  assert.equal(lauf(wegwerf, '--nur', 'b.md').status, 1, 'Prüfung nur der anderen Datei (Kurzname): ohne Verzeichnis rot')
+  const nurMaengel = lauf(wegwerf, '--nur', 'b.md', '--schreiben')
   assert.equal(nurMaengel.status, 0, 'Reihenfolge der Schalter egal')
-  assert.equal(gelesen('maengel'), verzeichnisNeu(roh), 'jetzt auch die zweite Datei')
+  assert.equal(gelesen('b'), verzeichnisNeu(roh), 'jetzt auch die zweite Datei')
   const fremd = lauf(wegwerf, '--schreiben', '--nur', 'docs/wissen/gibtsnicht.md')
   assert.equal(fremd.status, 1, 'Datei, die nicht zu DATEIEN gehört: rot')
   assert.match(fremd.stdout, /nicht in der Liste/, 'Meldung nennt den Grund')
   assert.equal(lauf(wegwerf, '--schreiben', '--nur').status, 1, '--nur ohne Datei: rot, nicht „alle schreiben“')
-  assert.equal(gelesen('datensatz'), verzeichnisNeu(roh), 'nach den roten Läufen nichts verändert')
-  // ohne --nur: alle Dateien aus DATEIEN; die fehlende (maengel) ist rot, die vorhandene wird geschrieben
-  rmSync(join(wegwerf, 'docs/wissen/maengel.md'))
-  writeFileSync(join(wegwerf, 'docs/wissen/datensatz.md'), roh)
+  assert.equal(gelesen('a'), verzeichnisNeu(roh), 'nach den roten Läufen nichts verändert')
+  // ohne --nur: alle Dateien aus DATEIEN; die fehlende (b) ist rot, die vorhandene wird geschrieben
+  rmSync(join(wegwerf, 'docs/wissen/b.md'))
+  writeFileSync(join(wegwerf, 'docs/wissen/a.md'), roh)
   const alle = lauf(wegwerf, '--schreiben')
   assert.equal(alle.status, 1, 'ohne --nur: fehlende Dateien rot')
-  assert.equal(gelesen('datensatz'), verzeichnisNeu(roh), 'ohne --nur schreibt es alle vorhandenen')
+  assert.equal(gelesen('a'), verzeichnisNeu(roh), 'ohne --nur schreibt es alle vorhandenen')
 } finally {
   rmSync(wegwerf, { recursive: true, force: true })
 }

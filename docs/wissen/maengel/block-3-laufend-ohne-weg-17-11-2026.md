@@ -1,0 +1,5 @@
+## Block 3: „laufend“ ohne Weg (17.11.2026)
+
+- **Befund:** `laufend` im Register heißt nur „kein Ende (`jpEnd`) bekannt“ (`maengel.mjs`), nicht „läuft“; von 33 solchen Titeln der obersten Wirkung trugen 6 `kein-weg`. Zwei davon waren zu Unrecht offen: Witch on the Holy Night (Kinostart 26.01.2027 mit Synchro laut Anime2You, der Kino-Termin ist der Weg) und Princess Principal: Crown Handler Chapter 5/6 (kein Erscheinungsdatum, kein Termin, nichts, worauf ein Weg zeigen könnte).
+- **Regel:** `kein-weg` kennt die Ausnahmen `kinostart` (belegter Kino-Termin ab heute) und `unveroeffentlicht` (weder `jpYear`/`jpStart`/`jpEnd` noch irgendein Termin); danach zählt der Mangel wieder, sobald der Kinostart vorbei ist oder ein Datum auftaucht.
+- **Z wie Zorro – Der Film:** Der Prime-Handbeleg vom 12.11. (`B0GZ8BBZD8`, Tonspur Deutsch) trägt `kanalOhneBeleg`: `loadDubChecks` verwirft dort das `dub` (Kanal-Titel, Amazons Sprachangabe ist kein Beleg), `belegFuer` liefert nichts. Ein Weg aus dem geschätzten Termin („ab sofort“, `geschaetzt: true`) entsteht deshalb nicht; ein `dub`-Handbeleg hätte ihn nicht erzeugt (Probe 17.11.). Zorros Geheimnis hat gar keine Messung.

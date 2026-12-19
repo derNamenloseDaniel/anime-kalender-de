@@ -80,8 +80,8 @@
   "tests": ["npx tsx pipeline/check-fsk-franchise.ts"]
  },
  {
-  "name": "web/src/lib/fsk-hinweis.ts:15 kein ≈ bei tmdb-geteilt",
-  "aenderungen": [{ "datei": "web/src/lib/fsk-hinweis.ts", "suche": "['franchise', 'tmdb-geteilt']", "ersetze": "['franchise']", "zeile": 15 }],
+  "name": "web/src/lib/fsk-hinweis.ts:16 kein ≈ bei tmdb-geteilt",
+  "aenderungen": [{ "datei": "web/src/lib/fsk-hinweis.ts", "suche": "['franchise', 'tmdb-geteilt']", "ersetze": "['franchise']", "zeile": 16 }],
   "tests": ["npx tsx pipeline/check-fsk-kopf-hinweis.ts", "npx tsx pipeline/check-fsk-kopf-render.ts"]
  },
  {

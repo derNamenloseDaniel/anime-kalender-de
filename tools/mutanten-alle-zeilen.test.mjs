@@ -161,6 +161,11 @@ const zwei = [gA(1), gB, gA(2)]
 }
 {
   let n = 0
+  alleFahren(zwei, 0.5, () => 0, () => ((n += 1), { eintraege: [], exit: 0, ausgabe: '' }))
+  pruefe('alleFahren: Rest von 0,5 s reicht noch für beide Läufe', n === 2)
+}
+{
+  let n = 0
   const lang = `${'a'.repeat(2000)}ENDE`
   const r = alleFahren(zwei, 100, () => 0, () => ((n += 1), { eintraege: [{ name: 'x' }], exit: 130, ausgabe: lang }))
   pruefe('alleFahren: Exit über 1 → Fehler mit Ausgabeende, Einträge bleiben, kein zweiter Lauf', n === 1 && r.fehler.startsWith('Läufer ohne Ergebnis (Exit 130)') && r.fehler.includes('ENDE') && r.fehler.length < 1700 && r.eintraege.length === 1)

@@ -1,3 +1,18 @@
 {
-  "132340": "Little Twins / Tiffel & Taffel (OVA, 12 Folgen laut AniList): Folge 7 der aniSearch-Liste 4168 (data/anisearch-folgen.json) trägt den japanischen Titel „ぼくらの夏が飛んでいく“, den Namenszusatz des Films „Little Twins: Bokura no Natsu ga Tondeiku“ (aniSearch 4169, Typ Film, 1992; data/anisearch-eintraege.json). Die Liste hat 13 Einträge, 12 Folgen plus dieser Film."
+  "132340": "Little Twins / Tiffel & Taffel (OVA, 12 Folgen laut AniList): Folge 7 der aniSearch-Liste 4168 (data/anisearch-folgen.json) trägt den japanischen Titel „ぼくらの夏が飛んでいく“, den Namenszusatz des Films „Little Twins: Bokura no Natsu ga Tondeiku“ (aniSearch 4169, Typ Film, 1992; data/anisearch-eintraege.json). Die Liste hat 13 Einträge, 12 Folgen plus dieser Film.",
+  "99470": "Grisaia: Phantom Trigger THE ANIMATION (AniList MOVIE, 2 Folgen, 15.03.2019): Nr. 3 der aniSearch-Liste 12629 (data/anisearch-folgen.json) ist „Stargazer“ vom 27.11.2020, der Film 120892 (AniList MOVIE, 1 Folge, 27.11.2020, SEQUEL; im Bestand mit derselben aniSearch-Kennung 12629 in data/anisearch-ids-hand.yaml). Die Liste hat 3 Einträge, 2 Folgen plus dieser Film.",
+  "132232": "RE:cycle of the PENGUINDRUM Part 1 (AniList MOVIE, 1 Folge, 29.04.2022): Nr. 2 der aniSearch-Liste 16120 (data/anisearch-folgen.json) ist „Boku wa Kimi o Aishiteru“ vom 22.07.2022 (133 Minuten), der Titel des zweiten Films 148179 (AniList „RE:cycle of the PENGUINDRUM Part 2 I Love You“, MOVIE, 1 Folge, 22.07.2022; nicht im Bestand). Die Liste hat 2 Einträge, 1 Folge plus der zweite Film.",
+  "148149": "Pretty Guardian Sailor Moon Cosmos The Movie Part 1 (AniList MOVIE, 1 Folge, 09.06.2023): Der Film kam in zwei Teilen heraus, Teil 2 ist 160850 (AniList MOVIE, 1 Folge, 30.06.2023, SEQUEL; nicht im Bestand; en.wikipedia Sailor Moon Cosmos nennt „June 9, 2023 (Part 1)“ und „June 30, 2023 (Part 2)“). Die aniSearch-Liste 17336 (data/anisearch-folgen.json) hat 2 Einträge ohne Datum und Titel; der zweite gilt als Teil 2, belegt über die Zweiteilung, nicht über einen Listentitel.",
+  "109002": {
+    "mehr": 3,
+    "beleg": "Code Geass: Boukoku no Akito 2 Picture Drama (AniList SPECIAL, 1 Folge, 25.12.2013): Die aniSearch-Liste 17070 (data/anisearch-folgen.json) führt vier Picture Dramas, Nr. 1 vom 25.12.2013 ist dieser Titel. Nr. 2 bis 4 haben je einen eigenen AniList-Eintrag (SPECIAL, 1 Folge): 109003 (26.06.2015), 109004 (28.10.2015), 109005 (22.04.2016), mit denselben Daten wie die Listeneinträge; keiner steht im Bestand. Die Liste hat 4 Einträge, 1 Folge plus drei weitere AniList-Einträge."
+  },
+  "135255": {
+    "mehr": 2,
+    "beleg": "Princess Principal: Crown Handler OVA Chapter 1 (AniList OVA, 1 Folge, 28.09.2021): Die aniSearch-Liste 17318 (data/anisearch-folgen.json) führt Kapitel 1 bis 3 mit Datum (28.09.2021, 29.03.2022, 22.11.2023) und drei leere Platzhalter (Nr. 4 bis 6, ohne Titel und Datum, im Bau verworfen). Kapitel 2 und 3 haben je einen eigenen AniList-Eintrag (OVA, 1 Folge): 143202 (29.03.2022) und 166977 (22.11.2023), mit denselben Daten wie die Listeneinträge; beide stehen nicht im Bestand. Die Liste hat 3 Einträge, 1 Folge plus zwei weitere AniList-Einträge."
+  },
+  "508": {
+    "mehr": 103,
+    "beleg": "Hamtaro (AniList TV, 193 Folgen, bis 26.03.2004): Die aniSearch-Liste 764 (data/anisearch-folgen.json) führt die ganze Fernsehserie mit 296 Folgen (de.wikipedia: Tottoko Hamutarō, 296 Episoden, 2000 bis 2006). Nr. 193 „Goodbye Clubhouse!“ (26.03.2004) schließt den AniList-Eintrag ab; Nr. 194 (02.04.2004) bis Nr. 296 (31.03.2006) sind der eigene AniList-Eintrag 145406 (TV, 103 Folgen, 02.04.2004 bis 31.03.2006; data/stammdaten/anilist-eingefroren.json), der nicht im Bestand steht. 193 + 103 = 296. Die Zahl sagt nichts darüber, wie viele Folgen deutsch synchronisiert sind (nur 102 Listeneinträge tragen einen deutschen Titel)."
+  }
 }

@@ -1,12 +1,12 @@
 [
   {
-    "name": "pipeline/bau/13-12-maengel.ts:123 Argumente getauscht staffelZuordnung",
+    "name": "pipeline/bau/13-12-maengel.ts:132 Argumente getauscht staffelZuordnung",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "staffelZuordnung(titel, readJson(ANBIETER_STAFFELN_DATEI, {}), (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
         "ersetze": "staffelZuordnung(readJson(ANBIETER_STAFFELN_DATEI, {}), titel, (id) => letzterNetflixStart(releases.get(id) ?? []), laeuftBeiMeldung)",
-        "zeile": 123
+        "zeile": 132
       }
     ],
     "tests": [
@@ -16,13 +16,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-12-maengel.ts:123 Argumente getauscht readJson",
+    "name": "pipeline/bau/13-12-maengel.ts:132 Argumente getauscht readJson",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-12-maengel.ts",
         "suche": "readJson(ANBIETER_STAFFELN_DATEI, {})",
         "ersetze": "readJson({}, ANBIETER_STAFFELN_DATEI)",
-        "zeile": 123
+        "zeile": 132
       }
     ],
     "tests": [
@@ -48,13 +48,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:244 ?: Zweige vertauscht",
+    "name": "pipeline/lib/maengel-regeln.ts:247 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k) ? 'laeuft' : undefined",
         "ersetze": "laeuftNoch(t, k) ? undefined : 'laeuft'",
-        "zeile": 244
+        "zeile": 247
       }
     ],
     "tests": [
@@ -64,13 +64,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/maengel-regeln.ts:244 Argumente getauscht laeuftNoch",
+    "name": "pipeline/lib/maengel-regeln.ts:247 Argumente getauscht laeuftNoch",
     "aenderungen": [
       {
         "datei": "pipeline/lib/maengel-regeln.ts",
         "suche": "laeuftNoch(t, k)",
         "ersetze": "laeuftNoch(k, t)",
-        "zeile": 244
+        "zeile": 247
       }
     ],
     "tests": [

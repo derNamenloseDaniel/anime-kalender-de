@@ -325,15 +325,10 @@ function einzelwerkeJeUntertitel(reihe: Title[]): Map<string, number[]> {
   return aus
 }
 
-/**
- * `gesperrt`: Kennungen, an die keine Sendung umgehängt wird (die Sendung bleibt bei ihrer Kennung, ohne Nummer aus der Zielliste). Anlass Super Wings Staffel 3 (19.12.2026):
- * Die Sendungen beginnen bei Folge 12, für Folge 1 bis 11 liegt kein Beleg vor; ein Termin dort ließe `check-folgen-vor-start-bestand` rot (`staffelZieleOhneBeleg`, `staffel-listen.ts`).
- */
 export function sendungNeuZuordnen(
   sendungen: TvSendung[],
   titles: Map<number, Title>,
   wiki: WikiListen = {},
-  gesperrt: ReadonlySet<number> = new Set(),
 ): TvSendung[] {
   const kerne = new Map<number, Set<string>>()
   const kern = (id: number) => {
@@ -348,7 +343,8 @@ export function sendungNeuZuordnen(
   }
   const werkTafeln = new Map<number, Map<string, number[]>>()
   const werkTafel = (id: number, reiheTitel: Title[]) => werkTafeln.get(id) ?? werkTafeln.set(id, einzelwerkeJeUntertitel(reiheTitel)).get(id)!
-  const zuordnen = (s: TvSendung): TvSendung => {
+  return sendungen.map((s) => {
+    if (s.bleibt) return s
     const folge = s.folge ? folgenKern(s.folge.replace(VORSPANN, '')) : ''
     if (!folge || folge.length < 6) return s
     const t = titles.get(s.titleId)
@@ -364,10 +360,6 @@ export function sendungNeuZuordnen(
     if (!eigene.size || kennt) return s
     const geschwister = (reihe.get(t?.franchiseId ?? s.titleId) ?? []).filter((id) => id !== s.titleId && kern(id).has(folge))
     return geschwister.length === 1 ? { ...s, titleId: geschwister[0]! } : s
-  }
-  return sendungen.map((s) => {
-    const neu = zuordnen(s)
-    return neu.titleId !== s.titleId && gesperrt.has(neu.titleId) ? s : neu
   })
 }
 
@@ -577,9 +569,8 @@ export function releasesAusTvProgramm(
   vorhanden: Release[],
   wiki: WikiListen = {},
   nurVollstaendig = false,
-  gesperrt: ReadonlySet<number> = new Set(),
 ): Release[] {
-  sendungen = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki, gesperrt), titles, wiki).behalten
+  sendungen = einzelsendungenBeiSerien(sendungNeuZuordnen(sendungen, titles, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)
   const gruppen = gruppiereSendungen(sendungen, titles, belegt)
   const aus: Release[] = []

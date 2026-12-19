@@ -7,13 +7,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:625 Weiche !eigene umgekehrt",
+  "name": "pipeline/lib/tv-termine.ts:626 Weiche !eigene umgekehrt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "if (!eigene) return sendungen",
     "ersetze": "if (eigene) return sendungen",
-    "zeile": 625
+    "zeile": 626
    }
   ],
   "tests": [
@@ -21,82 +21,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:629 Abstand 2 → < 2",
+  "name": "pipeline/lib/tv-termine.ts:630 Abstand 2 → < 2",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "nach !== vor + 2",
     "ersetze": "nach < vor + 2",
-    "zeile": 629
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:629 Abstand 2 → 3",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "nach !== vor + 2",
-    "ersetze": "nach !== vor + 3",
-    "zeile": 629
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:629 Vorgänger-Prüfung umgekehrt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "vor === undefined",
-    "ersetze": "vor !== undefined",
-    "zeile": 629
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:629 Sendung mit Nummer umgekehrt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "s.nr !== undefined",
-    "ersetze": "s.nr === undefined",
-    "zeile": 629
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:629 Folgentitel-Prüfung umgekehrt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "!s.folge",
-    "ersetze": "s.folge",
-    "zeile": 629
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:630 Lücke n = vor + 2",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "vor + 1",
-    "ersetze": "vor + 2",
     "zeile": 630
    }
   ],
@@ -105,13 +35,83 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:605 Anteil 0.2 → 0.25",
+  "name": "pipeline/lib/tv-termine.ts:630 Abstand 2 → 3",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "nach !== vor + 2",
+    "ersetze": "nach !== vor + 3",
+    "zeile": 630
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:630 Vorgänger-Prüfung umgekehrt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "vor === undefined",
+    "ersetze": "vor !== undefined",
+    "zeile": 630
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:630 Sendung mit Nummer umgekehrt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "s.nr !== undefined",
+    "ersetze": "s.nr === undefined",
+    "zeile": 630
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:630 Folgentitel-Prüfung umgekehrt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "!s.folge",
+    "ersetze": "s.folge",
+    "zeile": 630
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:631 Lücke n = vor + 2",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "vor + 1",
+    "ersetze": "vor + 2",
+    "zeile": 631
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:606 Anteil 0.2 → 0.25",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "0.2",
     "ersetze": "0.25",
-    "zeile": 605
+    "zeile": 606
    }
   ],
   "tests": [
@@ -119,13 +119,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:605 Anteil 0.2 → 0.15",
+  "name": "pipeline/lib/tv-termine.ts:606 Anteil 0.2 → 0.15",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "0.2",
     "ersetze": "0.15",
-    "zeile": 605
+    "zeile": 606
    }
   ],
   "tests": [
@@ -133,13 +133,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:606 Mindestkern 10 → 9",
+  "name": "pipeline/lib/tv-termine.ts:607 Mindestkern 10 → 9",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "10",
     "ersetze": "9",
-    "zeile": 606
+    "zeile": 607
    }
   ],
   "tests": [
@@ -147,13 +147,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:606 Mindestkern 10 → 11",
+  "name": "pipeline/lib/tv-termine.ts:607 Mindestkern 10 → 11",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "10",
     "ersetze": "11",
-    "zeile": 606
+    "zeile": 607
    }
   ],
   "tests": [
@@ -161,13 +161,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:636 Mindestkern >= → >",
+  "name": "pipeline/lib/tv-termine.ts:637 Mindestkern >= → >",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": ">= LUECKE_MIN_KERN",
     "ersetze": "> LUECKE_MIN_KERN",
-    "zeile": 636
+    "zeile": 637
    }
   ],
   "tests": [
@@ -175,13 +175,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:636 Grenze <= → <",
+  "name": "pipeline/lib/tv-termine.ts:637 Grenze <= → <",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "<= grenze",
     "ersetze": "< grenze",
-    "zeile": 636
+    "zeile": 637
    }
   ],
   "tests": [
@@ -189,13 +189,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:636 Zählwort-Prüfung entfernt",
+  "name": "pipeline/lib/tv-termine.ts:637 Zählwort-Prüfung entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": " && ersatzNummerGilt([{ nr: n, dt: t }], n, s.folge!)",
     "ersetze": "",
-    "zeile": 636
+    "zeile": 637
    }
   ],
   "tests": [
@@ -203,12 +203,26 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:636 Mindestkern-Prüfung entfernt",
+  "name": "pipeline/lib/tv-termine.ts:637 Mindestkern-Prüfung entfernt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "Math.min(k.length, kern.length) >= LUECKE_MIN_KERN && ",
     "ersetze": "",
+    "zeile": 637
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:636 Grenze am kürzeren Kern",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "Math.max(k.length, kern.length)",
+    "ersetze": "Math.min(k.length, kern.length)",
     "zeile": 636
    }
   ],
@@ -217,27 +231,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:635 Grenze am kürzeren Kern",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "Math.max(k.length, kern.length)",
-    "ersetze": "Math.min(k.length, kern.length)",
-    "zeile": 635
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:632 Ersatzliste durch ADN ersetzt",
+  "name": "pipeline/lib/tv-termine.ts:633 Ersatzliste durch ADN ersetzt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "titelBeiNummer(eigene.ersatz, false, n)",
     "ersetze": "titelBeiNummer(eigene.adn, false, n)",
-    "zeile": 632
+    "zeile": 633
    }
   ],
   "tests": [
@@ -245,13 +245,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:632 ADN durch Ersatzliste ersetzt",
+  "name": "pipeline/lib/tv-termine.ts:633 ADN durch Ersatzliste ersetzt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "titelBeiNummer(eigene.adn, false, n)",
     "ersetze": "titelBeiNummer(eigene.ersatz, false, n)",
-    "zeile": 632
+    "zeile": 633
    }
   ],
   "tests": [
@@ -259,13 +259,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:632 führende Liste nie relativ",
+  "name": "pipeline/lib/tv-termine.ts:633 führende Liste nie relativ",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "!eigene.url",
     "ersetze": "false",
-    "zeile": 632
+    "zeile": 633
    }
   ],
   "tests": [
@@ -273,40 +273,12 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:613 Nummer ohne Versatz",
+  "name": "pipeline/lib/tv-termine.ts:614 Nummer ohne Versatz",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "f.nr - erste + 1 === n",
     "ersetze": "f.nr === n",
-    "zeile": 613
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:612 relativ umgekehrt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "relativ && liste?.length",
-    "ersetze": "!relativ && liste?.length",
-    "zeile": 612
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-tv-luecke.ts"
-  ]
- },
- {
-  "name": "pipeline/lib/tv-termine.ts:614 Eindeutigkeit entfernt",
-  "aenderungen": [
-   {
-    "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "treffer.length === 1",
-    "ersetze": "treffer.length >= 1",
     "zeile": 614
    }
   ],
@@ -315,13 +287,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:638 Doppelvergabe-Prüfung entfernt",
+  "name": "pipeline/lib/tv-termine.ts:613 relativ umgekehrt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
-    "suche": "sendungen.some((x) => x.nr === n)",
-    "ersetze": "false",
-    "zeile": 638
+    "suche": "relativ && liste?.length",
+    "ersetze": "!relativ && liste?.length",
+    "zeile": 613
    }
   ],
   "tests": [
@@ -329,13 +301,41 @@
   ]
  },
  {
-  "name": "pipeline/lib/tv-termine.ts:638 Treffer umgekehrt",
+  "name": "pipeline/lib/tv-termine.ts:615 Eindeutigkeit entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "treffer.length === 1",
+    "ersetze": "treffer.length >= 1",
+    "zeile": 615
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:639 Doppelvergabe-Prüfung entfernt",
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/tv-termine.ts",
+    "suche": "sendungen.some((x) => x.nr === n)",
+    "ersetze": "false",
+    "zeile": 639
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-tv-luecke.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/tv-termine.ts:639 Treffer umgekehrt",
   "aenderungen": [
    {
     "datei": "pipeline/lib/tv-termine.ts",
     "suche": "dt === undefined ||",
     "ersetze": "dt !== undefined ||",
-    "zeile": 638
+    "zeile": 639
    }
   ],
   "tests": [

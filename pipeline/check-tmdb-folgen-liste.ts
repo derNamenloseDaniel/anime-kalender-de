@@ -5,10 +5,11 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-tmdb-folgen-liste.ts`
  */
 import { folgenListen } from './bau/08-news-tv.ts'
-import { releasesAusTvProgramm, sendungNeuZuordnen, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
+import { releasesAusTvProgramm, staffelReihe, type WikiListen } from './lib/tv-termine.ts'
 import { tmdbFolgenListen, wikiMitTmdbAnhang } from './lib/tmdb-folgen-liste.ts'
-import { staffelListenAusAnhang, staffelZieleOhneBeleg } from './lib/staffel-listen.ts'
+import { staffelListenAusAnhang, sendungenHalten } from './lib/staffel-listen.ts'
 import type { Title } from '../shared/types.ts'
+import type { TvSendung } from './fetch-tv-programm.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -159,19 +160,19 @@ pruefe('Termin: Folgentitel hinter der letzten Kennung (Nr. 8) bekommt keine Sta
 
 // Folgen vor der ersten Sendung (Super Wings Staffel 3: Sendungen ab Nr. 12, für 1 bis 11 kein Beleg): ohne Beleg bleibt die Sendung bei Staffel 1, mit Beleg wird umgehängt.
 const heute = '2026-12-19'
-const sperrenFuer = (sendungen: ReturnType<typeof stSendung>[], titelMap: Map<number, Title>) => {
-  const zug = sendungNeuZuordnen(sendungen, titelMap, bauSt)
-  return staffelZieleOhneBeleg(sendungen, zug, titelMap, releasesAusTvProgramm(zug, titelMap, [], bauSt), heute)
-}
-const spaet = [stSendung('Die stille Bucht', '20')]
-const gesperrt = sperrenFuer(spaet, reiheTitel)
-pruefe('Sperre: Staffel 2 (6) beginnt bei Folge 2, Folge 1 ohne Beleg: gesperrt', [...gesperrt].join() === '6', [...gesperrt])
-const gehalten = releasesAusTvProgramm(spaet, reiheTitel, [], bauSt, false, gesperrt)
-pruefe('Termin: gesperrte Staffel bekommt keinen Termin, die Sendung bleibt bei Staffel 1 ohne Nummer 2', gehalten.length === 1 && gehalten[0]?.titleId === 5 && !gehalten[0].schedule.firstEpisodeNumber && !Object.keys(gehalten[0].schedule.observed ?? {}).includes('2'), gehalten.map((r) => [r.titleId, r.schedule]))
-pruefe('Sperre: ohne Sperre hängt dieselbe Sendung an Staffel 2 (Nr. 2) um', releasesAusTvProgramm(spaet, reiheTitel, [], bauSt).map((r) => `${r.titleId}:${r.schedule.firstEpisodeNumber}`).join() === '6:2')
+const haltenFuer = (sendungen: TvSendung[], titelMap: Map<number, Title>) => sendungenHalten(sendungen, titelMap, [], heute, bauSt)
+const spaet: TvSendung[] = [stSendung('Die stille Bucht', '20')]
+const gehalten = haltenFuer(spaet, reiheTitel)
+pruefe('Halten: Staffel 2 (6) beginnt bei Folge 2, Folge 1 ohne Beleg: die Sendung bleibt', gehalten[0]?.bleibt === true && gehalten[0].titleId === 5, gehalten)
+const ohneUmhaengen = releasesAusTvProgramm(gehalten, reiheTitel, [], bauSt)
+pruefe('Termin: gehaltene Sendung bekommt keinen Staffel-2-Termin, sie bleibt bei Staffel 1 ohne Nummer 2', ohneUmhaengen.length === 1 && ohneUmhaengen[0]?.titleId === 5 && !ohneUmhaengen[0].schedule.firstEpisodeNumber && !Object.keys(ohneUmhaengen[0].schedule.observed ?? {}).includes('2'), ohneUmhaengen.map((r) => [r.titleId, r.schedule]))
+pruefe('Halten: ohne Markierung hängt dieselbe Sendung an Staffel 2 (Nr. 2) um', releasesAusTvProgramm(spaet, reiheTitel, [], bauSt).map((r) => `${r.titleId}:${r.schedule.firstEpisodeNumber}`).join() === '6:2')
+pruefe('Halten: die Eingabe bleibt unverändert', spaet[0]!.bleibt === undefined)
 const belegt = new Map(reiheTitel).set(6, { ...reiheTitel.get(6)!, deErstausgabe: { von: '2020-01-01', bis: '2020-03-01', synchro: true } })
-pruefe('Sperre: abgeschlossene deutsche Ausstrahlung belegt Folge 1: nicht gesperrt', sperrenFuer(spaet, belegt).size === 0)
-pruefe('Sperre: Staffel 3 (7) beginnt bei Folge 1: nicht gesperrt', sperrenFuer([stSendung('Gartenfest der Eulen', '20')], reiheTitel).size === 0)
-pruefe('Sperre: Sendung ohne Umhängen (Staffel 1, Nr. 2) sperrt nichts', sperrenFuer([stSendung('Der rote Ballon', '20')], reiheTitel).size === 0)
+pruefe('Halten: abgeschlossene deutsche Ausstrahlung belegt Folge 1: nicht gehalten', haltenFuer(spaet, belegt)[0]?.bleibt === undefined)
+pruefe('Halten: Staffel 3 (7) beginnt bei Folge 1: nicht gehalten', haltenFuer([stSendung('Gartenfest der Eulen', '20')], reiheTitel)[0]?.bleibt === undefined)
+const gemischtHalten = haltenFuer([stSendung('Die stille Bucht', '20'), sendung(6, 'Die stille Bucht', '21')], reiheTitel)
+pruefe('Halten: nur die umzuhängende Sendung wird markiert, die schon bei Staffel 2 liegende nicht', gemischtHalten.map((s) => s.bleibt === true).join() === 'true,false', gemischtHalten)
+pruefe('Halten: Sendung ohne Umhängen (Staffel 1, Nr. 2) bleibt unmarkiert', haltenFuer([stSendung('Der rote Ballon', '20')], reiheTitel)[0]?.bleibt === undefined)
 
 if (verletzt) process.exit(1)

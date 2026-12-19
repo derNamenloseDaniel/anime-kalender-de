@@ -43158,3 +43158,19 @@
   dub: true
   checkedAt: '2026-12-19'
   note: "RTL+ ist rein deutschsprachig (Daniel, 23.08.2026, Festlegung, keine Messung); die Seite plus.rtl.de/bakugan-armored-alliance-p_10406 war am 16.11.2026 abrufbar (TVSeries „Bakugan: Armored Alliance“, „Deutschsprachige Erstausstrahlung 20. August 2020“, siehe data/verweise-von-hand.yaml); Folgenliste nicht gelesen."
+
+# --- Anime2You-Automatik, 2026-12-19: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 20458
+  title: "The Irregular at Magic High School"
+  platform: primevideo
+  dub: true
+  checkedAt: '2026-12-19'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/ (2026-12-16): „»The Irregular at Magic High School« – Staffel 1 Episoden: 26 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 108553
+  title: "My Hero Academia: The Movie - Heroes Rising"
+  platform: joyn
+  dub: true
+  checkedAt: '2026-12-19'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/ (2026-12-19): „»My Hero Academia: Heroes Rising« Laufzeit: 100 Minuten Sprache: Deutsch Stream: Joyn (kostenlos)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

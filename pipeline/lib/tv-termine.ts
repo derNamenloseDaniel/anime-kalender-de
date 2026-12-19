@@ -80,6 +80,13 @@ const slugTeil = (s: string) =>
 
 const JAHRESZEIT: Record<string, number> = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
 
+/** Die TV-Staffeln (mit Folgenzahl) der Reihe von `title`, nach Ausstrahlung sortiert. */
+export function staffelReihe(title: Title, titles: Map<number, Title>): Title[] {
+  return [...titles.values()]
+    .filter((t) => t.franchiseId === title.franchiseId && t.format === 'TV' && t.episodes)
+    .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0))
+}
+
 /**
  * **Eine Nummer jenseits der Staffel gehört in die nächste** (19.09.2026). ProSieben MAXX
  * zeigt „Solo Leveling" mit „Das war dir wohl nicht bewusst" — bei TMDB Folge 14 einer
@@ -94,9 +101,7 @@ function spaetereStaffel(
   bis: number,
   titles: Map<number, Title>,
 ): { title: Title; versatz: number } | undefined {
-  const reihe = [...titles.values()]
-    .filter((t) => t.franchiseId === title.franchiseId && t.format === 'TV' && t.episodes)
-    .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0))
+  const reihe = staffelReihe(title, titles)
   const start = reihe.findIndex((t) => t.id === title.id)
   if (start < 0) return undefined
   let versatz = 0

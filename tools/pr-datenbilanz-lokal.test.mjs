@@ -140,6 +140,16 @@ try {
   const nachZug = lauf('Keine Angaben', lokal, 'zug')
   assert.equal(nachZug.status, 1, nachZug.aus)
   assert.ok(nachZug.aus.includes('erklärt 0, **unerklärt 3**'), `Zeile von zug erklärt nichts: ${nachZug.aus}`)
+
+  // --kopf-ref: der Kopf muss nicht der ausgecheckte Stand sein (Nachspielen eines PR); seine Handzeile „titleId: 3“ erklärt Titel 3, auch wenn zug ausgecheckt ist.
+  schreibe('data/hand.yaml', 'a: 1\ntitleId: 1\ntitleId: 3\n')
+  git('add', 'data')
+  git('commit', '-q', '-m', 'pr erklärt Titel 3')
+  git('switch', '-q', 'zug')
+  const mitKopf = lauf('Keine Angaben', ['--kopf-ref', 'pr', ...lokal], 'zug')
+  assert.ok(mitKopf.aus.includes('erklärt 1, **unerklärt 2**'), `Handzeile des Kopfs zählt: ${mitKopf.aus}`)
+  const ohneKopf = lauf('Keine Angaben', lokal, 'zug')
+  assert.ok(ohneKopf.aus.includes('erklärt 0, **unerklärt 3**'), `ohne --kopf-ref gilt der ausgecheckte Stand: ${ohneKopf.aus}`)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

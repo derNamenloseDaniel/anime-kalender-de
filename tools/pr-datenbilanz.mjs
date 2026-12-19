@@ -9,7 +9,7 @@
  *
  * Aufruf: node tools/pr-datenbilanz.mjs --basis-ref HEAD^1 [--pr-dir public/data] [--ereignis <event.json>] [--text <datei>]
  *         [--bericht <md-datei>] [--summary] [--kommentar] [--basis-bau]
- * Lokal ohne `data/cache` (N-736): node tools/pr-datenbilanz.mjs --basis-ref origin/zug --lokal --text <pr-text-datei> [--bericht <md-datei>]
+ * Lokal ohne `data/cache` (N-736): node tools/pr-datenbilanz.mjs --basis-ref origin/zug --lokal [--kopf-ref <ref>] --text <pr-text-datei> [--bericht <md-datei>]
  *         (baut über tools/bau-vergleich.mjs, Katalog über BAU_VERGLEICH_KATALOG) oder mit fertigen Ablagen `--basis-ordner <A> --kopf-ordner <B>`.
  */
 import { spawnSync } from 'node:child_process'
@@ -136,10 +136,10 @@ function lokaleAblagen(o) {
     if (!o['basis-ordner'] || !o['kopf-ordner']) throw new Error('--basis-ordner und --kopf-ordner gehören zusammen')
     return { basis: o['basis-ordner'], kopf: o['kopf-ordner'], mitKatalog: Boolean(process.env.BAU_VERGLEICH_KATALOG) }
   }
-  const lauf = spawnSync(process.execPath, [join(import.meta.dirname, 'bau-vergleich.mjs'), o['basis-ref'], 'HEAD'], { stdio: ['ignore', 2, 2], timeout: 50 * 60 * 1000 })
+  const lauf = spawnSync(process.execPath, [join(import.meta.dirname, 'bau-vergleich.mjs'), o['basis-ref'], o['kopf-ref'] ?? 'HEAD'], { stdio: ['ignore', 2, 2], timeout: 50 * 60 * 1000 })
   if (lauf.status !== 0 && lauf.status !== 1) throw new Error(`bau-vergleich Exit ${lauf.status ?? lauf.signal}: kein Bau, keine Bilanz`)
   const basisSha = gitText(['rev-parse', o['basis-ref']]).trim()
-  const kopfSha = gitText(['rev-parse', 'HEAD']).trim()
+  const kopfSha = gitText(['rev-parse', o['kopf-ref'] ?? 'HEAD']).trim()
   const katalog = liesOptionen([], process.env, hauptordnerAus(gitText(['rev-parse', '--git-common-dir']).trim(), process.cwd())).katalog
   const ort = (sha) => join(BAU_ABLAGE(), ablageName(sha, basisSha, katalog, process.env))
   return { basis: ort(basisSha), kopf: ort(kopfSha), mitKatalog: Boolean(katalog) }
@@ -166,7 +166,7 @@ async function main() {
   const text = o.text ? readFileSync(o.text, 'utf8') : sammleText(ereignis.body, kommentare, ereignis.user?.login)
   const lokal = o.flags.has('lokal') || o['basis-ordner'] ? ladeLokal(o) : null
   // Lokal gegen die Merge-Basis (Drei-Punkt), damit Änderungen, die zug seit dem Abzweigen bekam, nicht als Handzeilen des PR zählen.
-  const handRef = lokal ? [`${o['basis-ref']}...${o['hand-bis'] ?? 'HEAD'}`] : [o['basis-ref'], o['hand-bis'] ?? 'HEAD']
+  const handRef = lokal ? [`${o['basis-ref']}...${o['hand-bis'] ?? o['kopf-ref'] ?? 'HEAD'}`] : [o['basis-ref'], o['hand-bis'] ?? 'HEAD']
   const handzeilen = hinzugefuegteHandzeilen(gitText(['diff', '-U0', ...handRef, '--', 'data', ':(exclude)data/cache']))
   // Nachspielen eines früheren PR: --pr-ref (Bau-Commit nach dem Merge) und --hand-bis (Merge-Commit) statt Arbeitsbaum und HEAD.
   const pr = lokal ? lokal.pr : o['pr-ref'] ? ladeAusGit(o['pr-ref']) : ladeAusOrdner(o['pr-dir'] ?? 'public/data')

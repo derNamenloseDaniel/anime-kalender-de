@@ -4,7 +4,7 @@
  * Aufruf: `npm run check:logic`.
  */
 import type { Title } from '../shared/types.ts'
-import { tmdbFolgentitel, type TmdbFolge } from './bau/folgentitel-tmdb.ts'
+import { serieHeisstGleich, tmdbFolgentitel, type TmdbFolge } from './bau/folgentitel-tmdb.ts'
 import { mitFremdTiteln, type TitelQuellen } from './bau/folgentitel-stufen.ts'
 
 let verletzt = 0
@@ -114,8 +114,33 @@ pruefe('im Bau: passende aniSearch-Titel (Nr. 1, 2) bestätigen die Reihenfolge,
 const vertauscht = mitFremdTiteln(serie(), bis(6).map((nr) => ({ nr, ...(nr === 1 ? { de: 'Der Babysitter' } : nr === 2 ? { de: 'Die Ursprünge' } : {}) })), quellen(anthologie))
 pruefe('im Bau: vertauschte aniSearch-Titel lassen alle anderen Nummern leer', vertauscht?.[0].de === 'Der Babysitter' && vertauscht.slice(2).every((f) => !f.de), vertauscht)
 
+console.log('\nSerienname: zwei Teile um einen Trenner, auch vertauscht')
+const gleich = (unser: string, tmdb: string) => serieHeisstGleich({ titleDe: unser, titleRomaji: unser } as unknown as Title, tmdb)
+for (const [unser, tmdb] of [
+  ['Cat’s Eye – Ein Supertrio', "Ein Supertrio - Cat's Eye"],
+  ["Ein Supertrio - Cat's Eye", 'Cat’s Eye – Ein Supertrio'],
+  ['Beispielwerk: Die Mondfahrt', 'Die Mondfahrt – Beispielwerk'],
+  ['Die Mondfahrt — Beispielwerk', 'Beispielwerk: Die Mondfahrt'],
+]) pruefe(`vertauscht gleich: „${unser}“ ↔ „${tmdb}“`, gleich(unser, tmdb))
+for (const [unser, tmdb] of [
+  ['Beispielwerk – Der Film', 'Beispielwerk – Die Serie'],
+  ['Beispielwerk: Der Film', 'Die Serie - Beispielwerk'],
+  ['Alpha – Beta', 'Beta - Gamma'],
+  ['Beispielwerk – Der Film', 'Beispielwerk'],
+  ["Cat's Eye", "Ein Supertrio - Cat's Eye"],
+  ['Alpha – Beta – Gamma', 'Beta - Alpha'],
+  ['Alpha – Beta – Gamma', 'Gamma Beta Alpha'],
+  ['Spider-Man', 'Man Spider'],
+]) pruefe(`bleibt verschieden: „${unser}“ gegen „${tmdb}“`, !gleich(unser, tmdb))
+for (const a of ["Cat's Eye", 'Cat’s Eye', 'Cat‘s Eye', 'Cat´s Eye']) pruefe(`Apostroph-Variante „${a}“ im Teil vor dem Trenner gilt`, gleich(`${a} – Ein Supertrio`, "Ein Supertrio - Cat's Eye"))
+const supertrio = serie({ titleDe: 'Cat’s Eye – Ein Supertrio', titleRomaji: "Cat's Eye", episodes: 6 })
+const aus37 = tmdbFolgentitel(supertrio, "Ein Supertrio - Cat's Eye", { folgen: staffel(1, 6, '1992-04-13') }, bis(6))
+pruefe('Bau: vertauschter TMDB-Name liefert die Titel der Staffel mit gleichem Jahr und gleicher Folgenzahl', aus37?.size === 6 && aus37.get(1) === 'S1E1' && aus37.get(6) === 'S1E6', aus37)
+pruefe('Bau: vertauscht, aber Folgenzahl falsch: nichts (Prüfungen bleiben)', tmdbFolgentitel({ ...supertrio, episodes: 7 } as Title, "Ein Supertrio - Cat's Eye", { folgen: staffel(1, 6, '1992-04-13') }, bis(7)) === undefined)
+pruefe('Bau: vertauscht, aber Jahr falsch: nichts', tmdbFolgentitel(supertrio, "Ein Supertrio - Cat's Eye", { folgen: staffel(1, 6, '1980-04-13') }, bis(6)) === undefined)
+
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
   process.exit(1)
 }
-console.log('\nTMDB-Folgentitel ohne Folgenzahl: alle Zusicherungen erfüllt (59 Fälle).')
+console.log('\nTMDB-Folgentitel ohne Folgenzahl: alle Zusicherungen erfüllt.')

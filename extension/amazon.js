@@ -819,99 +819,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * ist nach dem Neuladen weg — er ändert nichts an der Seite, er blendet aus.
    */
   /**
-   * **Die Schalter für Diagnose-Läufe — am linken Rand des Kastens.**
-   *
-   * Der Ruhemodus lässt sich per Konsolenbefehl schalten, und für ein einmaliges
-   * Messen genügt das. Für etwas, das man während einer Aufnahme mehrfach
-   * braucht, nicht.
-   *
-   * Sie hängen **am Kasten**, nicht frei am Bildschirmrand: Alles, was die
-   * Erweiterung zeigt, gehört zusammen — dieselbe Vorgabe wie beim Melde- und
-   * Prüflisten-Knopf. Außen liegen sie trotzdem, denn sie sind Werkzeug, nicht
-   * Bedienung.
-   *
-   * Die Liste ist der Grund für die Bauweise: Ein zweiter Schalter kostet eine
-   * Zeile hier, keine neue Oberfläche.
-   */
-  const DEBUG_SCHALTER = [
-    {
-      an: '⏸',
-      aus: '▶',
-      text: 'Ruhemodus für Aufnahmen',
-      titel: 'Ruhemodus: Hintergrundvideo und Animationen anhalten (für Aufnahmen)',
-      aktiv: () => document.documentElement?.classList?.contains('ak-ruhig') ?? false,
-      schalten: () => document.dispatchEvent(new CustomEvent('ak-ruhig')),
-    },
-    /*
-      **Der Bericht als Knopf — nicht als Konsolenbefehl.**
-
-      Er hing an `AK.report()` bzw. an einem Ereignis am `document`, und beides
-      setzt eine offene Konsole voraus. Genau die will Daniel nicht bedienen
-      (09.09.2026: „pack in die debug leiste der extension ein report button für
-      das ak-report rein"), und wer gerade einen Fehler vor sich hat, soll ihn
-      mit einem Klick festhalten können statt mit einer Anleitung.
-    */
-    {
-      an: '⭳',
-      aus: '⭳',
-      text: 'Bericht laden',
-      titel: 'Diagnosebericht als JSON herunterladen (Tagebuch, Zählstand, Auftrag)',
-      schalten: () => berichtHerunterladen(),
-    },
-  ]
-
-  function debugLeisteZeichnen() {
-    try {
-      const platz = document.querySelector('.ak-amazon-suchhinweis .ak-z-debug')
-      if (!platz) return
-      if (platz.querySelector('.ak-debugleiste')) return
-      const leiste = document.createElement('div')
-      leiste.className = 'ak-debugleiste'
-      /*
-        **Ein Schalter ohne Beschriftung ist ein Rätsel.**
-
-        Als schwebende Leiste am Kastenrand war ⏸ noch selbsterklärend genug —
-        in einer Zeile mit den übrigen steht er neben Knöpfen, die etwas ganz
-        anderes tun. Daniel am 02.09.2026: „neben dem button steht ein kurztext
-        was der button macht."
-      */
-      for (const sch of DEBUG_SCHALTER) {
-        const k = document.createElement('button')
-        k.type = 'button'
-        k.className = 'ak-debugknopf'
-        k.title = sch.titel
-        const zeigen = () => {
-          const an = sch.aktiv?.() ?? false
-          k.textContent = an ? sch.an : sch.aus
-          k.classList.toggle('ak-debug-an', an)
-        }
-        k.addEventListener('click', () => {
-          sch.schalten()
-          zeigen()
-        })
-        zeigen()
-        /*
-          **Jeder Schalter trägt seine eigene Beschriftung.**
-
-          Bis 4.16.5 stand eine einzige am Ende der Leiste — sie gehörte dem
-          Ruhemodus und wäre neben einem zweiten Knopf eine Falschauskunft
-          gewesen. Der Schalter zuerst, sein Text dahinter (Daniel, 02.09.2026:
-          „ruhemodus button muss links sein, text rechts").
-        */
-        const paar = document.createElement('span')
-        paar.className = 'ak-debugpaar'
-        const beschriftung = document.createElement('span')
-        beschriftung.textContent = sch.text
-        paar.append(k, beschriftung)
-        leiste.appendChild(paar)
-      }
-      platz.appendChild(leiste)
-    } catch {
-      /* Eine Diagnosehilfe darf den Ablauf nie aufhalten. */
-    }
-  }
-
-  /**
    * **Der Ruhemodus überlebt das Neuladen.**
    *
    * Er ist für Aufnahmen da, und eine Aufnahme führt über mehrere Seiten: Suche,
@@ -1000,163 +907,60 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     console.log('[Anime-Kalender] Ruhemodus ' + (an ? 'an' : 'aus') + ' — Hintergrund steht still.')
   })
 
-  /** Ein Abschnitt des Berichts darf scheitern, ohne den Rest zu verlieren; der Fehler steht dann im Bericht. */
-  function berichtSicher(f) {
-    try {
-      return f()
-    } catch (e) {
-      return /before initialization/.test(e?.message) ? 'noch nicht angelegt: die Seite wartet auf eine Titel-Kennung' : `FEHLER: ${e?.message ?? e}`
-    }
-  }
+  /* Der Diagnosebericht steht in `amazon-bericht.js`; er liest den Zustand über `AK_BERICHT_WELT` (gleich darunter gefüllt). */
+  const { bericht, herunterladen: berichtHerunterladen } = globalThis.AK_BERICHT
+  /* Die Debug-Leiste steht in `amazon-debugleiste.js`; sie liest `berichtHerunterladen` über `AK_DEBUGLEISTE_WELT` (gleich darunter gefüllt). */
+  const { zeichnen: debugLeisteZeichnen } = globalThis.AK_DEBUGLEISTE
 
-  /* Warum der Kasten fehlt: Player oder fremde Seite? Auf der Prime-Startseite war er am 26.09.2026 unsichtbar. */
-  function berichtSichtbarkeit() {
-    return {
-      imPlayer: imPlayer(),
-      seiteGehtUnsAn: seiteGehtUnsAn(),
-      fensterHoehe: window.innerHeight,
-      container: [...document.querySelectorAll('.webPlayerSDKContainer, [data-testid="player-container"]')].map((e) => ({
-        klasse: String(e.className).slice(0, 80),
-        hoehe: e.offsetHeight,
-      })),
-      videos: [...document.querySelectorAll('video')].map((v) => ({
-        stumm: v.muted,
-        lautstaerke: v.volume,
-        bereit: v.readyState,
-        hoehe: v.offsetHeight,
-        imContainer: Boolean(v.closest('.webPlayerSDKContainer, [data-testid="player-container"]')),
-      })),
-    }
-  }
+  // Die Namen, die der Diagnosebericht in amazon-bericht.js liest — live, nie als Kopie (ein noch nicht angelegtes `let` wirft wie vorher). Steht hier oben: der Bericht muss auch vor `id = await` gehen.
+  Object.defineProperties(globalThis.AK_BERICHT_WELT, Object.getOwnPropertyDescriptors({
+    __proto__: null,
+    get imPlayer() { return imPlayer },
+    get seiteGehtUnsAn() { return seiteGehtUnsAn },
+    get id() { return id },
+    get listenId() { return listenId },
+    get eintrag() { return eintrag },
+    get letzteKennung() { return letzteKennung },
+    get staffelKennung() { return staffelKennung },
+    get staffelNummer() { return staffelNummer },
+    get staffelAusAdresse() { return staffelAusAdresse },
+    get staffelAusSeite() { return staffelAusSeite },
+    get gemeldeteStaffelNummer() { return gemeldeteStaffelNummer },
+    get gabStaffelwechsel() { return gabStaffelwechsel },
+    get letzteZahl() { return letzteZahl },
+    get letzterStand() { return letzterStand },
+    get letzterFortschritt() { return letzterFortschritt },
+    get langsam() { return langsam },
+    get leerlauf() { return leerlauf },
+    get taktMs() { return taktMs },
+    get taktMax() { return taktMax },
+    get takte() { return takte },
+    get gesehen() { return gesehen },
+    get erwartungsLage() { return erwartungsLage },
+    get knopf() { return knopf },
+    get seiteOffen() { return seiteOffen },
+    get erledigt() { return erledigt },
+    get fertig() { return fertig },
+    get seitenHtml() { return seitenHtml },
+    get primeLaufLesen() { return primeLaufLesen },
+    get primeLaufEndeLesen() { return primeLaufEndeLesen },
+    get seitenLage() { return seitenLage },
+    get istFilmSeite() { return istFilmSeite },
+    get quelltextVeraltet() { return quelltextVeraltet },
+    get liste() { return liste },
+    get suchliste() { return suchliste },
+    get suchauftrag() { return suchauftrag },
+    get zugangsart() { return zugangsart },
+    get abos() { return abos },
+    get ueberKanal() { return ueberKanal },
+    get tagebuch() { return tagebuch },
+  }))
 
-  function berichtZustand() {
-    const sicher = berichtSicher
-    return {
-      id: sicher(() => id),
-      listenId: sicher(() => listenId),
-      eintrag: sicher(() => (eintrag ? { titel: eintrag.titel, ausSuche: Boolean(eintrag.ausSuche) } : null)),
-      letzteKennung: sicher(() => letzteKennung),
-      staffelKennung: sicher(() => staffelKennung()),
-      staffelNummer: sicher(() => staffelNummer()),
-      /* Damit der nächste Bericht zeigt, welche der drei Quellen geantwortet hat. */
-      staffelAusAdresse: sicher(() => staffelAusAdresse()),
-      staffelAusSeite: sicher(() => staffelAusSeite()),
-      gemeldeteStaffelNummer: sicher(() => gemeldeteStaffelNummer ?? null),
-      gabStaffelwechsel: sicher(() => gabStaffelwechsel),
-      letzteZahl: sicher(() => letzteZahl),
-      letzterStand: sicher(() => letzterStand),
-      letzterFortschritt: sicher(() => new Date(letzterFortschritt).toISOString()),
-      wartetSeitMs: sicher(() => Date.now() - letzterFortschritt),
-      langsam: sicher(() => langsam),
-      leerlauf: sicher(() => leerlauf),
-      taktMs: sicher(() => taktMs),
-      taktMax: sicher(() => taktMax),
-      takte: sicher(() => takte),
-    }
-  }
-
-  function berichtZaehlstand() {
-    return {
-      gesamt: gesehen?.gesamt ?? null,
-      fuerAdresse: gesehen?.fuerAdresse ?? null,
-      nummern: [...(gesehen?.nummern ?? [])].sort((a, b) => a - b),
-      jeFolge: [...(gesehen?.jeFolge ?? new Map())].map(([nr, sp]) => [nr, sp]),
-      /* Ohne `abschnitte` war der Bericht vom 30.08.2026 nicht auswertbar: `istVollstaendig()` zählt dort allein `offen`. */
-      abschnitte: gesehen?.abschnitte ?? null,
-    }
-  }
-
-  function bericht() {
-    const sicher = berichtSicher
-    return {
-      erwartungsLage: erwartungsLage(),
-      sichtbarkeit: sicher(berichtSichtbarkeit),
-      /*
-        Was der Knopf sagt — und was die Sperren dazu beitragen. Am 02.09.2026 stand dort „✓ alles gemeldet",
-        während die Checkliste „offen" zeigte; von außen war nicht zu sehen, welche Bedingung greift.
-      */
-      knopfLage: sicher(() => ({
-        text: knopf?.textContent ?? null,
-        gesperrt: Boolean(knopf?.disabled),
-        sichtbar: knopf?.style?.display !== 'none',
-        imKasten: Boolean(knopf?.closest?.('.ak-amazon-suchhinweis')),
-        /* Die drei Bedingungen, die ihn sperren — einzeln, damit erkennbar ist, welche. */
-        seiteOffen: seiteOffen(),
-        gemeldeteStaffel: gemeldeteStaffelNummer,
-        lokalAbgehakt: Object.keys(erledigt[listenId]?.staffeln ?? {}),
-        fertigLaut: fertig(listenId),
-      })),
-      /* Alle gtis im Quelltext der Seite: steht JustWatchs gti irgendwo, auch wenn der Kopf eine andere trägt (19.09.2026, Air Gear)? */
-      gtisImQuelltext: sicher(() => [
-        ...new Set(String(seitenHtml() ?? '').match(/amzn1\.dv\.gti\.[0-9a-f-]{36}/g) ?? []),
-      ].slice(0, 80)),
-      erzeugtAm: new Date().toISOString(),
-      version: globalThis.akKontext.version() ?? 'unbekannt',
-      /* Der Durchgang und wie der letzte endete — die Spur überlebt den Seitenwechsel. */
-      durchgang: sicher(() => ({ lauf: primeLaufLesen(), ende: primeLaufEndeLesen() })),
-      adresse: location.href,
-      zustand: berichtZustand(),
-      zaehlstand: sicher(berichtZaehlstand),
-      /* Die Seitenlage entscheidet, ob ein Film oder eine Staffel vor uns liegt (Halo: Legends, 27.08.2026). */
-      lage: sicher(() => seitenLage()),
-      istFilmSeite: sicher(() => istFilmSeite()),
-      quelltextVeraltet: sicher(() => quelltextVeraltet()),
-      seite: sicher(() => ({
-        titel: document.title,
-        folgenImDom: document.querySelectorAll('[data-testid="episode-list-item"], li[data-automation-id^="ep-"]').length,
-        knopfText: document.querySelector('.ak-amazon-knopf')?.textContent ?? null,
-      })),
-      /* Was sonst das Verhalten erklärt: Größe der Listen, laufender Suchauftrag, Zugangsart — knapp, der Bericht soll gelesen werden. */
-      umfeld: sicher(() => ({
-        eintraegeInListe: Object.keys(liste ?? {}).length,
-        erledigteEintraege: Object.keys(erledigt ?? {}).length,
-        offeneSuchen: Object.keys(suchliste ?? {}).length,
-        suchauftrag: suchauftrag(),
-        zugangsart: zugangsart(),
-        abos: abos(),
-        ueberKanal: ueberKanal(),
-      })),
-      tagebuch,
-    }
-  }
-
-  /**
-   * **Der Auslöser ist ein DOM-Ereignis, keine Variable.**
-   *
-   * `window.AK = …` war der falsche Weg: Ein Content-Script läuft in einer
-   * eigenen Welt mit eigenem `window`. In der Konsole der Seite kam nur
-   * „AK is not defined" an (Daniel, 27.08.2026, mit Bild).
-   *
-   * Das `document` teilen beide Welten, und DOM-Ereignisse gehen hindurch.
-   * Der Befehl für die Konsole lautet deshalb:
-   *
-   *     document.dispatchEvent(new CustomEvent('ak-report'))
-   */
-  /**
-   * **Der Bericht landet als Datei — zwei Wege dorthin.**
-   *
-   * Das Ereignis geht aus jedem Scope, auch aus `top`: Beide Welten teilen
-   * sich das `document`.
-   *
-   *     document.dispatchEvent(new CustomEvent('ak-report'))
-   *
-   * `AK.report()` bleibt daneben stehen. Es funktioniert nur, wenn die Konsole
-   * auf den Scope der Erweiterung umgeschaltet ist — dafür war es gedacht, und
-   * genau so hat Daniel es benutzt. In 3.61 habe ich es ersatzlos gestrichen,
-   * statt beide Wege zu lassen; die Folge war „AK is not defined" an einer
-   * Stelle, an der es vorher ging (27.08.2026).
-   */
-  function berichtHerunterladen() {
-    const daten = JSON.stringify(bericht(), null, 2)
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([daten], { type: 'application/json' }))
-    a.download = `anime-kalender-diagnose-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    console.log('[Anime-Kalender] Diagnosebericht heruntergeladen.')
-    return 'Bericht heruntergeladen.'
-  }
+  // Der Name, den die Debug-Leiste in amazon-debugleiste.js liest — live, nie als Kopie. Steht hier oben: die Leiste muss auch vor `id = await` zeichnen.
+  Object.defineProperties(globalThis.AK_DEBUGLEISTE_WELT, Object.getOwnPropertyDescriptors({
+    __proto__: null,
+    get berichtHerunterladen() { return berichtHerunterladen },
+  }))
 
   try {
     window.AK = { bericht, report: berichtHerunterladen }

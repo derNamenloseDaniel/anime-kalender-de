@@ -16,9 +16,13 @@ const vm = require('node:vm')
 const DATEIEN = [
   'kontext', 'tageslimit', 'sichtbarer-takt', 'box', 'titel-bindung', 'melde-sperre', 'pruefstand-zeit', 'prime-titelseite', 'prime-durchgang-suche',
   'prime-stand-ziele', 'prime-fassungen', 'prime-stand', 'prime-such-bruecke', 'prime-region', 'prime-treffer-kopf',
-  'prime-meldung-koerper', 'prime-seitentitel', 'prime-titel-abgleich', 'prime-staffel-treffer', 'prime-listen-zeilen', 'prime-briefkasten', 'prime-seiten-lage', 'amazon-knopf-zeichnen', 'amazon-knopf-ungeladen', 'amazon',
+  'prime-meldung-koerper', 'prime-seitentitel', 'prime-titel-abgleich', 'prime-staffel-treffer', 'prime-listen-zeilen', 'prime-briefkasten', 'prime-seiten-lage',
 ]
-const quelle = DATEIEN.map((d) => readFileSync(`extension/${d}.js`, 'utf8')).join(String.fromCharCode(10))
+/* Die Amazon-Quellen (Zeichnen, Bericht, `amazon.js` …) kommen aus dem Manifest der Kopie, die dieses Werkzeug prüft (cwd), nicht aus einer eigenen Liste. */
+const { amazonQuellen } = require('../extension/test-lader.cjs')
+const manifest = JSON.parse(readFileSync('extension/manifest.json', 'utf8'))
+const AMAZON = amazonQuellen('amazon.js', { inhalt: manifest }).map((d) => d.replace(/\.js$/, ''))
+const quelle = [...DATEIEN, ...AMAZON].map((d) => readFileSync(`extension/${d}.js`, 'utf8')).join(String.fromCharCode(10))
 const liste = JSON.parse(
   readFileSync('extension/offene-amazon.js', 'utf8')
     .replace(/^globalThis\.AK_OFFENE_AMAZON\s*=\s*/, '')

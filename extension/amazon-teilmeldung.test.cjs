@@ -9,6 +9,7 @@
  */
 const vm = require('node:vm')
 const { lies, knopfNeu, speicherNeu, uhrNeu, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -20,7 +21,7 @@ function pruefe(name, ok, gefunden) {
 const FEST = Date.parse('2026-10-31T18:00:00Z')
 const ID = 'B06HHFR44A'
 const TITEL = `https://www.amazon.de/gp/video/detail/${ID}`
-const handler = klickHandlerText(lies('amazon.js'))
+const handler = klickHandlerText(amazonQuelltext())
 const kern = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, '')
 
 /** Ein Klick auf „melden"; liefert, ob abgehakt und der Auftrag vergessen wurde. */

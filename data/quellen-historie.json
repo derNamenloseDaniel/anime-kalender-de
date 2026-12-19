@@ -11112,5 +11112,58 @@
       "gesehenAm": "2026-12-18",
       "stand": "aktuell"
     }
+  ],
+  "auto-181951-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-19",
+      "sagt": "2027-01-13",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-207251-crunchyroll": [
+    {
+      "url": "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-19",
+      "sagt": "2027-01-04",
+      "stand": "aktuell"
+    }
+  ],
+  "aoashi-staffel-2-crunchyroll-de-2026-10-25": [
+    {
+      "url": "https://www.crunchyroll.com/de/aoashi",
+      "name": "crunchyroll.com",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/9/15/crunchyroll-anime-lineup-herbst-2026",
+      "name": "Crunchyroll News",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.crunchyroll.com/de/news/seasonal-lineup/2026/9/15/crunchyroll-deutsche-synchros-herbst-2026",
+      "name": "Crunchyroll News",
+      "gesehenAm": "2026-12-19",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-177132-disc-2026-12-18": [
+    {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-19",
+      "sagt": "2026-12-18",
+      "stand": "aktuell"
+    }
   ]
 }

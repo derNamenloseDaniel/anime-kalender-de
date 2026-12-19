@@ -20,6 +20,7 @@ import { Footer } from './components/Footer.tsx'
 import { KuerzungsHinweisFlaeche } from './components/hinweis-flaeche.tsx'
 import { StartGeruest } from './components/StartGeruest.tsx'
 import { useErstesErgebnis } from './lib/erstes-ergebnis.ts'
+import { vorgerendertFuer } from './lib/vorgerendert.ts'
 
 /** Eine Wahl, die im Browser bleibt statt in der Adresse — wer einen Link teilt, teilt nicht seine Vorlieben. */
 function useGemerkterSchalter(schluessel: string, lesen: () => boolean): [boolean, (an: boolean) => void] {
@@ -72,14 +73,15 @@ export default function App() {
   useEffect(speicherSichern, [])
   const today = todayIso()
   /* Die Wochenansicht startet aus der kleinen Wochen-Datei; `data` ist bis zum vollen Datensatz (`voll`) nur diese Woche. */
-  const { data, voll, error, neuLaden } = useStartdaten(route, today)
+  const { data, voll, dbStart, error, neuLaden } = useStartdaten(route, today, { grouped, zeigeOhneSynchro })
   useCoverSicherung(data, today)
   useTastenSpruenge(route, navigate)
-  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro)
+  const nachgeladen = useNachladeTitel(data, voll, route, zeigeOhneSynchro, dbStart, { heute: today, grouped })
 
-  const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus)
-  const datenbank = useTitelAnsicht({ data, filters: route.filters, today, favorites, grouped, setGrouped, zeigeOhneSynchro, setZeigeOhneSynchro, nachgeladen })
-  const kalenderBereit = useErstesErgebnis(!!data, eventsVeraltet)
+  const kalenderOffen = route.view === 'woche' || route.view === 'monat'
+  const { eventListe, eventsVeraltet, termintage } = useKalenderTermine(data, voll, kalenderFilters, today, favorites, tvAus, kalenderOffen)
+  const datenbank = useTitelAnsicht({ data, filters: route.filters, today, favorites, grouped, setGrouped, zeigeOhneSynchro, setZeigeOhneSynchro, nachgeladen, sort: route.sort })
+  const kalenderBereit = useErstesErgebnis(kalenderOffen && !!data, eventsVeraltet)
 
   const setFilters = (filters: FilterState) => navigate({ filters: { ...filters, search: route.filters.search } })
   /* Gesucht wird nur in der Datenbank; von anderen Seiten aus führt die Suche dorthin. */
@@ -96,7 +98,7 @@ export default function App() {
 
   const kopf = appKopf({ route, navigate, setSuche, favorites, einstellungen: () => setEinstellungenOffen(true) })
 
-  if (!data) return StartGeruest({ kopf }) // Funktion statt Element: eine Komponentengrenze hängt den Kopf neu ein und nimmt Fokus mit (4072)
+  if (!data) return StartGeruest({ kopf, titel: vorgerendertFuer(route.title) }) // Funktion statt Element: eine Komponentengrenze hängt den Kopf neu ein und nimmt Fokus mit (4072)
 
   const merkliste = { favorites, hidden, onToggleFavorite: toggle, onToggleHidden: toggleHidden }
 

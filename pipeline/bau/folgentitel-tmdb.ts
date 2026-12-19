@@ -36,8 +36,14 @@ export function echterTitel(f: TmdbFolge): string | undefined {
 
 /** Unser Name (auch ohne angehängte Staffelzahl „… II", „… 3": TMDB führt die Staffeln unter dem Namen der ersten, Landei II, 06.10.2026) gleich dem TMDB-Namen. */
 export function serieHeisstGleich(titel: Title, tmdbSerie: string | undefined): boolean {
-  const unser = [titel.titleDe, titel.titleEn, titel.titleRomaji].map(tmdbName).flatMap((n) => [n, n.replace(/(?:iii|ii|iv|[2-5])$/, '')])
+  const unser = [titel.titleDe, titel.titleEn, titel.titleRomaji].flatMap((n) => [n, vertauschtBeiTrenner(n)]).map(tmdbName).flatMap((n) => [n, n.replace(/(?:iii|ii|iv|[2-5])$/, '')])
   return Boolean(tmdbSerie) && unser.includes(tmdbName(tmdbSerie))
+}
+
+/** Besteht der Name aus genau zwei Teilen um einen Trenner (– — - :), die Teile in umgekehrter Reihenfolge („Cat's Eye – Ein Supertrio" ↔ „Ein Supertrio - Cat's Eye" bei TMDB). Sonst `undefined`; kein Teilstring-Vergleich. */
+export function vertauschtBeiTrenner(name: string | undefined): string | undefined {
+  const teile = (name ?? '').split(/\s+[–—-]\s+|\s*[:：]\s+/)
+  return teile.length === 2 ? `${teile[1]} ${teile[0]}` : undefined
 }
 
 /** Die TMDB-Staffeln ab 1 (Staffel 0 = Specials fällt weg), Folgen nach Nummer; `undefined` bei Lücke in Staffel- oder Folgennummern. */

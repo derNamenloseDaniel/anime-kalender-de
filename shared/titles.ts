@@ -8,6 +8,9 @@
 import type { Title } from './types.ts'
 import { partNummer, teilEinerFrueherenStaffel, teilMerkmal, zaehltPartAlsStaffel } from './staffel-part.ts'
 
+/** Jede Regel von `eindeutschenStaffel` braucht eines dieser Wörter; dazu kommt das Glätten von Leerraum (zwei Zeichen hintereinander, Rand). */
+const BRAUCHT_ERSATZ = /season|part|cour|staffel|\s\s|^\s|\s$/i
+
 /**
  * „Season" kommt nicht auf die Seite.
  *
@@ -22,6 +25,8 @@ import { partNummer, teilEinerFrueherenStaffel, teilMerkmal, zaehltPartAlsStaffe
  * the Movie: Scarlet Bond" heißt so und wird nicht übersetzt.
  */
 export function eindeutschenStaffel(name: string): string {
+  /* Die meisten Namen tragen keine Staffelmarkierung und keinen überzähligen Leerraum: dann ändert keine Regel unten etwas. */
+  if (!BRAUCHT_ERSATZ.test(name)) return name
   return name
     .replace(/\bThe Final Season\b/gi, 'Die finale Staffel')
     .replace(/\bFinal Season\b/gi, 'Finale Staffel')

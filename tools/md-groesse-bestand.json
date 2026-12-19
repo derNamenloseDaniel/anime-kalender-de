@@ -74,7 +74,7 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/architektur-bewertung.md": {
-      "bytes": 13029,
+      "bytes": 13023,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/befund-2026-10-02.md": {
@@ -90,15 +90,11 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/daten-detektiv.md": {
-      "bytes": 41189,
+      "bytes": 41181,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/datenbank-plan.md": {
-      "bytes": 7564,
-      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
-    "docs/wissen/datensatz.md": {
-      "bytes": 344929,
+      "bytes": 7560,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/design-regeln.md": {
@@ -126,7 +122,7 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/karte.md": {
-      "bytes": 26771,
+      "bytes": 26767,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/konzept-dev-prod-und-agenten.md": {
@@ -134,16 +130,12 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/konzept-eigene-ids.md": {
-      "bytes": 16154,
+      "bytes": 16152,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/konzept-einordnung-sonderfaelle.md": {
       "bytes": 5368,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
-    "docs/wissen/maengel.md": {
-      "bytes": 288987,
-      "grund": "Bestand 16.12.2026 (auf 291291 angehoben: zwischen Liste und Einbindung in die Kette in zug gewachsen, 291268 → 291291); wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/meine-woche.md": {
       "bytes": 12601,
@@ -154,7 +146,7 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/plan-horizonte-staffel-eintraege.md": {
-      "bytes": 35588,
+      "bytes": 35576,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/poc-anisearch-felder.md": {
@@ -165,12 +157,8 @@
       "bytes": 11353,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
-    "docs/wissen/projektregeln-im-detail.md": {
-      "bytes": 87725,
-      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
     "docs/wissen/pruefungen-laufzeiten-2026-11-21.md": {
-      "bytes": 8136,
+      "bytes": 8114,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/reihen-karussell-entwurf.md": {
@@ -195,10 +183,6 @@
     },
     "docs/wissen/server-anbieter-recherche.md": {
       "bytes": 12296,
-      "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
-    },
-    "docs/wissen/sitzung-2026-10-02-analyse-und-umstellung.md": {
-      "bytes": 57799,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/synchro-recherche-2026-10-06.md": {

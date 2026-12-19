@@ -32,7 +32,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
-import { wirksamOderNull } from './ratsche-main.mjs'
+import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
@@ -344,7 +344,7 @@ export function main() {
   if (!['erlaubt', 'erlaubtIndirekt', 'erlaubtVorgabe', 'erlaubtLaufzeit', 'erlaubtPipeline', 'erlaubtIntern'].every((feld) => zahlDa(grenzen, feld))) return 1
   // Bei Basis zug gilt je Zahl das Minimum mit der Datei auf origin/main (tools/ratsche-main.mjs); main nicht lesbar → rot.
   grenzen = wirksamOderNull(grenzen, grenzDatei, { cwd: WURZEL })
-  if (!grenzen) return 1
+  if (!grenzen) return ratscheExit()
   if (funde.length > grenzen.erlaubt) return zuViel(funde, grenzen.erlaubt)
   if (indirekt.length > grenzen.erlaubtIndirekt) return zuVielIndirekt(indirekt, grenzen.erlaubtIndirekt)
   if (vorgabe.length > grenzen.erlaubtVorgabe) return zuVielVorgabe(vorgabe, grenzen.erlaubtVorgabe)

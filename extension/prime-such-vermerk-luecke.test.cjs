@@ -12,6 +12,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 const pruefe = (name, ok, gefunden) => {
@@ -84,7 +85,7 @@ function seite({ vermerk, zaehlungOhneSuche = true, standMitSuche = true }) {
   vm.runInContext(lies('prime-such-bruecke.js'), k)
   vm.runInContext(lies('prime-stand-ziele.js'), k)
   vm.runInContext(lies('prime-briefkasten.js'), k)
-  const q = lies('amazon.js')
+  const q = amazonQuelltext()
   const code = [
     schneide(q, 'async function briefkastenHolen('),
     schneide(q, 'function suchErledigtFrisch('),

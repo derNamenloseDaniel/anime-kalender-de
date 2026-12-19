@@ -12,6 +12,8 @@ import { dirname, resolve } from 'node:path'
 import { quellBaum } from './tools/quell-baum.ts'
 import { lesePatchnotesDateien } from './pipeline/lib/patchnotes.ts'
 import { patchKennung } from './shared/patchnotes.ts'
+import { addDays } from './shared/time.ts'
+import { saisonKopfFenster } from './shared/saison-kopf.ts'
 
 // Basis-Pfad: die Seite liegt an der Wurzel ihrer Domain (anime-kalender.de); CI baut mit PAGES_BASE=/
 const base = process.env.PAGES_BASE ?? '/'
@@ -87,7 +89,23 @@ function datenVorladen() {
       } catch {
         // Ohne Wochen-Datei starten alle Adressen aus den vollen Dateien.
       }
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche })}\n  </head>`)
+      /* Die Kopfdatei der Datenbank gilt am Tag ihres Baus und am Tag danach (`kopfGiltHeute`). */
+      let datenbank: { von: string; bis: string } | undefined
+      try {
+        const k = JSON.parse(readFileSync(new URL('./public/data/datenbank-kopf.json', import.meta.url), 'utf8'))
+        if (typeof k?.stand === 'string') datenbank = { von: k.stand, bis: addDays(k.stand, 1) }
+      } catch {
+        // Ohne Kopfdatei startet die Datenbank aus den vollen Dateien.
+      }
+      /* Die Kopfdatei der Saison gilt am Tag ihres Baus und am Tag danach, solange es dieselbe Saison ist (`saisonKopfFenster`). */
+      let saison: { von: string; bis: string } | undefined
+      try {
+        const k = JSON.parse(readFileSync(new URL('./public/data/saison-kopf.json', import.meta.url), 'utf8'))
+        if (typeof k?.stand === 'string') saison = saisonKopfFenster(k.stand)
+      } catch {
+        // Ohne Kopfdatei startet die Saison aus den vollen Dateien.
+      }
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison })}\n  </head>`)
     },
   }
 }

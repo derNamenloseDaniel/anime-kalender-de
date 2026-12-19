@@ -10,6 +10,7 @@
  */
 const vm = require('node:vm')
 const { lies, ausschnitt, handlerKompilieren } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -21,7 +22,7 @@ function pruefe(name, ok, gefunden) {
 const k = vm.createContext({ Date, String, Number, Boolean, Object, JSON, Math, Set })
 k.globalThis = k
 vm.runInContext(lies('prime-region.js'), k)
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 
 console.log('Unbekannte Seite: Knopf weg?')
 /* Grundfall: nichts spricht für den Knopf, aber Liste geladen und Prime-Video-Merkmal da → bleibt (unbekannte Seite). */
@@ -90,7 +91,7 @@ const kennungsWarten = quelle.includes('if (!id) {\n    id = await new Promise((
 pruefe('Ohne Kennung wartet amazon.js auf eine, statt zu zeichnen (Startseite bekommt keinen Meldeknopf)', kennungsWarten)
 
 /* A3: die Diagnose behält ihren Wahrheitswert (Belegfeld der Air-Gear-Messung), nicht die Funktion selbst. */
-pruefe('Diagnose: seiteGehtUnsAn wird als Wahrheitswert berichtet', quelle.includes('seiteGehtUnsAn: seiteGehtUnsAn(),'))
+pruefe('Diagnose: seiteGehtUnsAn wird als Wahrheitswert berichtet', lies('amazon-bericht.js').includes('seiteGehtUnsAn: seiteGehtUnsAn(),'))
 
 if (fehler.length) {
   console.error(`\n${fehler.length} Zusicherung(en) verletzt.`)

@@ -12,10 +12,12 @@
  */
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { laufePool, nichtGestartetZeilen } from './arbeiterpool.mjs'
+import { laufePool, NETZ_EXIT, NETZ_PAUSE_S, nichtGestartetZeilen } from './arbeiterpool.mjs'
 import { ohneCiToken } from './bau-umgebung.mjs'
 import { beruehrteDateien, leseModus, leseOrt, nachOrt } from './pruefung-ort.mjs'
+import { gitIn, vorladeMain } from './ratsche-main.mjs'
 import { sperreUmgebung } from './sperre-umgebung.mjs'
+import { tempLauf } from './temp-lauf.mjs'
 import { findeTests } from './tests-liste.mjs'
 import { langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
@@ -34,22 +36,31 @@ const dauer = leseDauern(wurzel, 'tests')
 const tests = teil ? waehleTeil(alleTests, teil, LANGSAM, dauer) : alleTests
 if (teil) console.log(`tests-alle: Teil ${teil.k}/${teil.n}, ${tests.length} von ${alleTests.length} Tests.`)
 
-const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: ohneCiToken(sperreUmgebung()) }))
+// PR nach zug: 20 Tests rufen Ratschen-Werkzeuge, die je `git fetch --depth=1 … main:refs/ratsche/main` fahren; gleichzeitig streiten sie im flachen Checkout um `shallow.lock`
+// (19.12.2026: fünf rote Ketten „origin/main ließ sich nicht holen“). Einmal vorab laden, dann finden alle den Ref (tools/ratsche-main.mjs, wie check-logic-alle).
+if (vorladeMain((args) => gitIn(wurzel)(args), process.env)) console.log('tests-alle: main für die Ratschen-Grenzen geladen (origin/main oder refs/ratsche/main).')
+
+// Eigener Temp-Ordner je Lauf (N-767): alle Tests legen ihre Wegwerf-Ordner darin an, am Ende (auch bei rotem Lauf) ist er weg.
+const temp = tempLauf()
+const auftraege = tests.map((test) => ({ befehl: process.execPath, args: [join(tools, test)], cwd: wurzel, env: temp.umgebung(ohneCiToken(sperreUmgebung())) }))
 const { rote, gelaufen, ungestartet, veraendert } = await laufePool(auftraege, {
   wurzel,
   alle,
+  // Exit 3 = „nicht prüfbar (Netz)“ (tools/netz-exit.mjs): ein Test, der das Netz braucht, läuft einmal erneut (NETZ_WIEDERHOLEN_PAUSE_S nur für Tests).
+  wiederholeExit: NETZ_EXIT,
+  pauseS: Number(process.env.NETZ_WIEDERHOLEN_PAUSE_S ?? NETZ_PAUSE_S),
   anfang: dauer ? langsteZuerst(tests, dauer) : LANGSAM.map((t) => tests.indexOf(t)).filter((i) => i >= 0),
   meldung: (i, sekunden) => console.log(`[tests-alle] tools/${tests[i]} (${sekunden.toFixed(1)} s)`),
 })
 if (rote.length > 0 && !alle) {
-  console.error(`tests-alle: tools/${tests[rote[0].index]} ist rot.`)
+  console.error(`tests-alle: tools/${tests[rote[0].index]} ist ${rote[0].netz ? 'nicht prüfbar (Netz), auch nach einer Wiederholung (Exit 3), und damit rot' : 'rot'}.`)
   console.error('Weitere Fehler dahinter bleiben verdeckt. Alle roten Tests auf einmal: `node tools/tests-alle.mjs --alle`.')
   for (const z of nichtGestartetZeilen(ungestartet.map((i) => `tools/${tests[i]}`))) console.error(z)
   process.exit(rote[0].status)
 }
 if (rote.length > 0) {
   console.error(`tests-alle: ${rote.length} von ${tests.length} Tests rot:`)
-  for (const r of rote) console.error(`  - tools/${tests[r.index]}`)
+  for (const r of rote) console.error(`  - tools/${tests[r.index]}${r.netz ? ' (nicht prüfbar (Netz))' : ''}`)
   process.exit(1)
 }
 if (veraendert.length > 0) process.exit(1)

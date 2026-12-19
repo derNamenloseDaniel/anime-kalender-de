@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url'
 import { ALLE, beruehrteDateien, leseModus, leseOrt, liestBeruehrtes, nachOrt } from './pruefung-ort.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
-const KOPIEN = ['check-logic-alle.mjs', 'tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'check-logic-vollstaendig.mjs', 'check-logic-historie.mjs', 'liste-pruefen.mjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
+const KOPIEN = ['check-logic-alle.mjs', 'tests-alle.mjs', 'tests-teil.mjs', 'arbeiterpool.mjs', 'netz-exit.mjs', 'ergebnis-muster.mjs', 'git-stand-wache.mjs', 'sperre-umgebung.mjs', 'temp-lauf.mjs', 'bau-umgebung.mjs', 'bestand-sperre.cjs', 'check-logic-vollstaendig.mjs', 'check-logic-historie.mjs', 'liste-pruefen.mjs', 'pr-basis.mjs', 'ratsche-main.mjs', 'tests-liste.mjs', 'pruefung-ort.mjs']
 
 // Reine Funktionen: Modus aus den Argumenten, Lesedateien, Aufteilung nach Ort.
 assert.equal(leseModus([]), 'pr')
@@ -65,8 +65,8 @@ function baueRepo({ rotB = false, ohnePr = false, aendere = null, doppelt = fals
   symlinkSync(join(WURZEL, 'node_modules'), join(ordner, 'node_modules'), 'junction')
   const pruefungen = ['pipeline/check-a-pr.ts', 'pipeline/check-b-nachts.ts', 'pipeline/check-c-liest.ts', ...(zweitePr ? ['pipeline/check-d-pr.ts'] : [])].filter((p) => !(ohnePr && p.includes('check-a')))
   const tests = ['a-pr.test.mjs', 'b-nachts.test.mjs', 'c-liest.test.mjs']
-  for (const p of pruefungen) writeFileSync(join(ordner, p), p.includes('check-b') && rotB ? 'process.exit(3)\n' : "console.log('still')\n")
-  for (const t of tests) writeFileSync(join(ordner, 'tools', t), t.startsWith('b-') && rotB ? 'process.exit(3)\n' : "console.log('still')\n")
+  for (const p of pruefungen) writeFileSync(join(ordner, p), p.includes('check-b') && rotB ? 'process.exit(2)\n' : "console.log('still')\n")
+  for (const t of tests) writeFileSync(join(ordner, 'tools', t), t.startsWith('b-') && rotB ? 'process.exit(2)\n' : "console.log('still')\n")
   const liste = doppelt ? [...pruefungen, pruefungen.at(-1)] : pruefungen
   writeFileSync(join(ordner, 'tools/check-logic-liste.txt'), `${liste.join('\n')}\n`)
   writeFileSync(join(ordner, 'ausnahmen.json'), JSON.stringify({ hoechstens: 1, ausnahmen: [{ datei: 'pipeline/check-b-nachts.ts', erlaubt: ['public/data/x.json'], bis: '2999-12-31' }] }))

@@ -12,6 +12,7 @@
  */
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const faelle = []
 const pruefe = (name, ok, gefunden) => {
@@ -56,7 +57,7 @@ function seite({ suchVermerk, titelVermerk, imStand = [SUCHE, TITEL], mitDatei =
   })
   k.globalThis = k
   if (mitDatei) vm.runInContext(lies('prime-such-bruecke.js'), k)
-  const q = lies('amazon.js')
+  const q = amazonQuelltext()
   const teile = ['gemeldetNachWorkerStand', 'gemeldetNachErwartung', 'gemeldetNachBriefkastenSuchen', 'istGemeldet', 'fertig']
   vm.runInContext(teile.map((n) => schneide(q, n)).join('\n'), k)
   return {
@@ -89,7 +90,7 @@ pruefe('Suche: der Vermerk der Titelseite überbrückt sie nicht', seite({ titel
 
 /* Schreibseite: suchAbhaken() legt den Vermerk so ab, dass die nächste Seite ihn als Überbrückung liest. */
 async function schreibseite() {
-  const q = lies('amazon.js')
+  const q = amazonQuelltext()
   const abhaken = /\n  async function suchAbhaken\([^)]*\) \{[\s\S]*?\n  \}/.exec(q)?.[0]
   const geschrieben = []
   const k = vm.createContext({

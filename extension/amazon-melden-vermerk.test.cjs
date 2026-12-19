@@ -10,6 +10,7 @@
  */
 const vm = require('node:vm')
 const { lies, knopfNeu, speicherNeu, uhrNeu, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
+const { amazonQuelltext } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, ok, gefunden) {
@@ -22,7 +23,7 @@ const FEST = Date.parse('2026-10-21T01:10:00Z')
 const MIN = 60 * 1000
 const LISTEN_ID = 'B0GXC6GGH6'
 const TITEL = 'https://www.amazon.de/gp/video/detail/B0GXC6GGH6'
-const quelle = lies('amazon.js')
+const quelle = amazonQuelltext()
 
 const handler = klickHandlerText(quelle)
 

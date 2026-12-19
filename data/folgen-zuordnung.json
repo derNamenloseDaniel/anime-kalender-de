@@ -107804,11 +107804,6 @@
     "grund": "einziger-kandidat",
     "gesehen": "2026-12-05T14:44:57Z"
   },
-  "primevideo:B0HNQVXHF6": {
-    "titel": 177132,
-    "grund": "einziger-kandidat",
-    "gesehen": "2026-12-13T16:48:36Z"
-  },
   "primevideo:B0HL3TNX74": {
     "grund": "offen",
     "kandidaten": [
@@ -167099,6 +167094,10 @@
   "primevideo:B0HB5X4R1X": {
     "grund": "ohne-kandidat",
     "gesehen": "2026-11-26T18:59:51Z"
+  },
+  "primevideo:B0HNQVXHF6": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-13T16:48:36Z"
   },
   "primevideo:B0CZTFW2XR": {
     "grund": "ohne-kandidat",

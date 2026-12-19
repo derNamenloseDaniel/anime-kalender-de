@@ -9,6 +9,7 @@
 const { readFileSync, writeFileSync } = require('node:fs')
 const vm = require('node:vm')
 const path = require('node:path')
+const { amazonQuellen } = require('./test-lader.cjs')
 
 const FIXTURE = path.join(__dirname, 'amazon-meldung-koerper.fixture.json')
 const QUELLEN = [
@@ -22,8 +23,7 @@ const QUELLEN = [
   'prime-seitentitel.js',
   'prime-titel-abgleich.js',
   'prime-briefkasten.js', 'prime-seiten-lage.js',
-  'amazon-knopf-zeichnen.js', 'amazon-knopf-ungeladen.js',
-  'amazon.js',
+  ...amazonQuellen(),
 ]
 const ASIN = 'B0GTN94C9M'
 const JETZT = 1_756_080_000_000

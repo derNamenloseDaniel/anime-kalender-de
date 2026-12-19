@@ -28,7 +28,7 @@ const commit = (m) => {
 try {
   mkdirSync(join(R, 'tools'))
   mkdirSync(join(R, 'extension'))
-  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs', 'ratsche-main.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
+  for (const f of ['umfang-pruefen.mjs', 'umfang-basis.mjs', 'umfang-ketten.mjs', 'ratsche-main.mjs', 'netz-exit.mjs']) copyFileSync(join(tools, f), join(R, 'tools', f))
   symlinkSync(join(tools, '..', 'node_modules'), join(R, 'node_modules'), 'dir')
   const grenzen = { ueberlaenge: { extension: { funktionen: 0, dateien: 100, ketten: 0 }, tools: { funktionen: 9999, dateien: 9999, ketten: 9999 } } }
   writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
@@ -81,6 +81,12 @@ try {
   const zug = laufMit({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' })
   assert.equal(zug.exit, 1, `Basis zug: main erlaubt 100, rot: ${zug.text}`)
   assert.match(zug.text, /200 statt höchstens 100/)
+  // Gegenstück Netz: origin/main fehlt und der Remote ist nicht erreichbar (kein origin): Exit 3 = nicht prüfbar mit Zeile „Netz: …“, kein Verstoß.
+  git('update-ref', '-d', 'refs/remotes/origin/main')
+  const netz = laufMit({ GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'zug' })
+  assert.equal(netz.exit, 3, `Basis zug, main nicht holbar: Exit 3: ${netz.text}`)
+  assert.match(netz.text, /^Netz: origin\/main fehlt und ließ sich nicht holen/m)
+  git('update-ref', 'refs/remotes/origin/main', 'main')
   writeFileSync(join(R, 'tools/umfang-grenzen.json'), JSON.stringify(grenzen))
 
   // Konvexität: a.js 790 Zeilen (ohne Überlänge), b.js 900 (Überlänge 100 = Grenze); zwei PR je +10 in a.js

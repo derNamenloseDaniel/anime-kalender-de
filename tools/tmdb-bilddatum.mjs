@@ -45,15 +45,90 @@ export function erstesAuftreten(verlauf, id, eintrag, mitStand = false) {
   return verlauf.find((s) => s.daten[id] && kanonisch(s.daten[id], mitStand) === soll)?.tag
 }
 
-/** Alle Fassungen einer Datei aus dem Git, älteste zuerst; eine unlesbare Fassung wird übersprungen. */
-export function verlaufAusGit(datei) {
-  const git = (...args) => execFileSync('git', args, { cwd: wurzel, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
-  const zeilen = git('log', '--reverse', '--format=%H %cs', '--', datei).split('\n').filter(Boolean)
-  const verlauf = []
-  for (const zeile of zeilen) {
-    const [hash, tag] = zeile.split(' ')
+/** Netz beim Nachladen von Git-Objekten gescheitert (teilweiser Checkout): die Fassung ist nicht lesbar, das Urteil also nicht möglich. */
+export class GitNetzFehler extends Error {}
+
+// Frist je Git-Aufruf: ein Blob-Nachladen dauert Sekunden; ohne Frist wartete git 300 s je Objekt (PR 7322, 7331: Job-Frist 600 s gerissen).
+const FRIST_LESEN_MS = 60_000
+const FRIST_HOLEN_MS = 120_000
+const NETZ_MUSTER = /promisor|unable to access|Connection (timed out|refused|reset)|Could not (resolve|connect)|early EOF|RPC failed|unexpected disconnect|Operation timed out/i
+
+function istNetz(fehler) {
+  return fehler?.code === 'ETIMEDOUT' || NETZ_MUSTER.test(`${fehler?.stderr ?? ''} ${fehler?.message ?? ''}`)
+}
+
+/** Die Git-Aufrufe der Prüfung: feste Frist, die Meldung auf stderr bleibt am Fehler hängen (`fehler.stderr`). */
+export function gitAufruf(wurzelPfad = wurzel, fristMs = FRIST_LESEN_MS) {
+  return (...args) => execFileSync('git', args, { cwd: wurzelPfad, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: fristMs, stdio: ['ignore', 'pipe', 'pipe'] })
+}
+
+/** `git log --raw`: Tag und Blob-Kennung je Commit, älteste zuerst; liest nur Commits und Bäume, kein Blob. */
+export function commitsMitBlob(git, datei) {
+  const aus = git('log', '--reverse', '--no-abbrev', '--raw', '--format=@%H %cs', '--', datei).split('\n').filter(Boolean)
+  const liste = []
+  for (const zeile of aus) {
+    if (zeile.startsWith('@')) {
+      const [hash, tag] = zeile.slice(1).split(' ')
+      liste.push({ hash, tag, blob: null })
+    } else if (liste.length) {
+      const m = /^:\d+ \d+ [0-9a-f]+ ([0-9a-f]{40}) [A-Z]\d*\t/.exec(zeile)
+      if (m && !/^0+$/.test(m[1])) liste.at(-1).blob = m[1]
+    }
+  }
+  return liste
+}
+
+/** Fehlende Blobs in EINEM Abruf holen statt einzeln beim Lesen (je Objekt eine neue Verbindung, 300 s Verbindungsfrist). Ein Fehlschlag ist hier folgenlos: gelesen wird danach mit Frist. */
+function blobsVorladen(git, wurzelPfad, kennungen, holen) {
+  if (!kennungen.length) return
+  let teilklon = false
+  try {
+    teilklon = git('config', '--get', 'remote.origin.promisor').trim() === 'true'
+  } catch {
+    teilklon = false // kein Eintrag: vollständiger Klon, nichts nachzuladen
+  }
+  if (!teilklon) return
+  const abruf = holen ?? ((ids) => execFileSync('git', ['fetch', '--no-tags', '--no-write-fetch-head', '--filter=blob:none', 'origin', ...ids], { cwd: wurzelPfad, stdio: 'ignore', timeout: FRIST_HOLEN_MS }))
+  try {
+    abruf(kennungen)
+  } catch {
+    /* Netz: die Leseschleife entscheidet mit ihrer eigenen Frist */
+  }
+}
+
+/** Eine Fassung lesen: bei Netzfehler einmal wiederholen, dann `GitNetzFehler`; sonst Text oder `undefined` (nicht lesbar). */
+function fassungLesen(git, hash, datei) {
+  for (let versuch = 1; ; versuch++) {
     try {
-      verlauf.push({ tag, daten: JSON.parse(git('show', `${hash}:${datei}`)) })
+      return git('show', `${hash}:${datei}`)
+    } catch (fehler) {
+      if (!istNetz(fehler)) return undefined
+      if (versuch >= 2) throw new GitNetzFehler(`${hash.slice(0, 9)}:${datei} nicht ladbar: ${String(fehler.stderr || fehler.message).trim().split('\n')[0]}`)
+    }
+  }
+}
+
+/**
+ * Alle Fassungen einer Datei aus dem Git, älteste zuerst; eine unlesbare Fassung wird übersprungen.
+ * Fehlt ein Objekt und das Netz versagt (Frist oder Fehlermeldung), wirft sie `GitNetzFehler` — nie eine stille Lücke, sonst prüfte die Prüfung zu mild.
+ * `optionen.git`, `optionen.holen` sind einspeisbar (Test ohne Netz).
+ */
+export function verlaufAusGit(datei, optionen = {}) {
+  const git = optionen.git ?? gitAufruf(optionen.wurzel ?? wurzel)
+  let commits
+  try {
+    commits = commitsMitBlob(git, datei)
+  } catch (fehler) {
+    if (istNetz(fehler)) throw new GitNetzFehler(`Commits von ${datei} nicht lesbar: ${String(fehler.stderr || fehler.message).trim().split('\n')[0]}`)
+    throw fehler
+  }
+  blobsVorladen(git, optionen.wurzel ?? wurzel, [...new Set(commits.map((c) => c.blob).filter(Boolean))], optionen.holen)
+  const verlauf = []
+  for (const { hash, tag } of commits) {
+    const text = fassungLesen(git, hash, datei)
+    if (text === undefined) continue
+    try {
+      verlauf.push({ tag, daten: JSON.parse(text) })
     } catch {
       /* Fassung nicht lesbar: weiter */
     }

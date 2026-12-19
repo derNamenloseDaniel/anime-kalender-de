@@ -1,0 +1,63 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/netz-wiederholen.test.mjs"] },
+  {
+    "name": "starteMitWiederholung:104 nie wiederholen",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "wiederholeExit === undefined || erst.status !== wiederholeExit", "ersetze": "true", "zeile": 104 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "starteMitWiederholung:104 jeder Fehler wird wiederholt",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "erst.status !== wiederholeExit", "ersetze": "erst.status === 0", "zeile": 104 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "starteMitWiederholung:106 Wiederholung ruft sich selbst (Schleife)",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "const zweit = await starte(auftrag, fristS)", "ersetze": "const zweit = await starteMitWiederholung(auftrag, fristS, { wiederholeExit, pauseS })", "zeile": 106 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "starteMitWiederholung:107 Wiederholung steht nicht im Log",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "zweit.teile.unshift(", "ersetze": "void (", "zeile": 107 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "starteMitWiederholung:108 bleibender Netzfehler nie als Netz markiert",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "zweit.netz = zweit.status === wiederholeExit", "ersetze": "zweit.netz = false", "zeile": 108 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "starteMitWiederholung:108 jedes Rot nach Wiederholung als Netz markiert",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "zweit.netz = zweit.status === wiederholeExit", "ersetze": "zweit.netz = zweit.status !== 0", "zeile": 108 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "laufePool:141 Wiederholung nicht durchgereicht",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "{ wiederholeExit, pauseS })\n      e.sekunden", "ersetze": "{ pauseS })\n      e.sekunden", "zeile": 141 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "laufePool:156 netz-Marke fehlt in rote",
+    "aenderungen": [{ "datei": "tools/arbeiterpool.mjs", "suche": "netz: Boolean(ergebnisse[i].netz)", "ersetze": "netz: false", "zeile": 156 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "check-logic-alle:144 Läufer wiederholt nicht",
+    "aenderungen": [{ "datei": "tools/check-logic-alle.mjs", "suche": "wiederholeExit: NETZ_EXIT,", "ersetze": "wiederholeExit: undefined,", "zeile": 147 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "check-logic-alle:160 eigene Netz-Zeile fehlt",
+    "aenderungen": [{ "datei": "tools/check-logic-alle.mjs", "suche": "if (r.netz) console.error(", "ersetze": "if (false) console.error(", "zeile": 163 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "check-logic-alle:168 erste-Rot-Meldung ohne Netz-Wort",
+    "aenderungen": [{ "datei": "tools/check-logic-alle.mjs", "suche": "rote[0].netz ? 'nicht prüfbar (Netz) und damit rot' : 'rot'", "ersetze": "'rot'", "zeile": 171 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  },
+  {
+    "name": "check-logic-alle:174 Rotliste ohne Netz-Hinweis",
+    "aenderungen": [{ "datei": "tools/check-logic-alle.mjs", "suche": "${r.netz ? ' (nicht prüfbar (Netz))' : ''}", "ersetze": "", "zeile": 177 }],
+    "tests": ["node tools/netz-wiederholen.test.mjs"]
+  }
+]

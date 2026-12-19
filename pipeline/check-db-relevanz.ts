@@ -2,7 +2,7 @@
  * Zusicherungen zur Gruppierung der Datenbank ohne Suche (Daniel, 09.10.2026): Maßgeblich ist die deutsche Erstausgabe,
  * ein späteres Neuerscheinen bei einem weiteren Anbieter zählt nicht. Aufruf: `npm run check:logic`.
  */
-import { gruppiereNachRelevanz, istGruppiert, stufeReiheEin, ueberschriftSagtStatus } from '../web/src/lib/db-relevanz.ts'
+import { gruppiereNachRelevanz, istGruppiert, stufeReiheEin, stufeTitelEin, ueberschriftSagtStatus } from '../web/src/lib/db-relevanz.ts'
 import { staffelMarken } from '../web/src/lib/db-staffel-marke.ts'
 import type { Release, Title } from '../shared/types.ts'
 
@@ -272,6 +272,21 @@ const nurFilm = staffelMarken([titel(940063, { format: 'MOVIE', titleDe: 'Bar: D
 pruefe('nur ein Film, keine Hauptstaffel: keine Marke, kein Absturz', nurFilm.size === 0, [...nurFilm])
 const gunslinger = staffelMarken([titel(134, { ...naruto, franchiseId: 134, titleDe: 'Gunslinger Girl', jpYear: 2003 }), titel(3231, { ...naruto, franchiseId: 134, titleDe: 'Gunslinger Girl il teatrino', jpYear: 2008 })])
 pruefe('Gunslinger Girl / il teatrino: Staffel 1 und 2', JSON.stringify([...gunslinger]) === '[[134,"Staffel 1"],[3231,"Staffel 2"]]', [...gunslinger])
+
+console.log('\nDatenbank-Relevanz: Merker von stufeTitelEin (N-614)')
+const merkTitel = titel(940071, { deErstausgabe: { von: '2026-10-01', bis: '2026-11-30' } })
+const merkListe = [termin(940071, '2026-10-01', 13)] as unknown as Release[]
+const m1 = stufeTitelEin(merkTitel, merkListe, HEUTE)
+pruefe('dieselben Eingaben: dasselbe Ergebnisobjekt (Merker trifft)', stufeTitelEin(merkTitel, merkListe, HEUTE) === m1)
+pruefe('Ergebnis stimmt: läuft ab dem Start der Erstausgabe', m1.art === 'laeuft' && m1.ab === '2026-10-01' && m1.titelId === 940071, m1)
+const m2 = stufeTitelEin(merkTitel, merkListe, '2026-12-01')
+pruefe('anderer Stichtag: neue Berechnung (Erstausgabe vorbei → erschienen)', m2 !== m1 && m2.art === 'erschienen', m2)
+pruefe('zurück zum ersten Stichtag: wieder „läuft", nicht der Stand des letzten Aufrufs', stufeTitelEin(merkTitel, merkListe, HEUTE).art === 'laeuft')
+const ohneEnde2 = titel(940072)
+const laufListe = [termin(940072, '2026-09-01', 13)] as unknown as Release[]
+pruefe('andere Termin-Liste (gleicher Titel, gleicher Stichtag): neue Berechnung', stufeTitelEin(ohneEnde2, laufListe, HEUTE).art === 'laeuft' && stufeTitelEin(ohneEnde2, [], HEUTE).art === 'erschienen' && stufeTitelEin(ohneEnde2, laufListe, HEUTE).art === 'laeuft')
+pruefe('zwei leere Listen (neue Liste je Aufruf): derselbe Treffer', stufeTitelEin(ohneEnde2, [], HEUTE) === stufeTitelEin(ohneEnde2, [], HEUTE))
+pruefe('gleiche Termine in einer neuen, gleich langen Liste: kein Treffer, aber gleiches Ergebnis', stufeTitelEin(ohneEnde2, [...laufListe], HEUTE).art === 'laeuft')
 
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

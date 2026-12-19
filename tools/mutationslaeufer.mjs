@@ -32,6 +32,11 @@
  * gefahren: Grundlauf und Mutanten lassen sie aus, ein Mutant ohne übrigen Test heißt „übersprungen“ (auch ein grüner Rest mit ausgelassenem Test).
  * „übersprungen“ ist weder rot noch überlebt noch bestanden: Zeile `::warning::` mit Anzahl und Grund, `Übersprungen: N`, Schlusszeile und Tabelle nennen es,
  * der Exit bleibt davon unberührt. Mit claude im PATH (lokal) läuft alles wie bisher.
+ * gleichwertig (N-608): ein Mutant darf `"gleichwertig": "<Begründung, mindestens 15 Zeichen>"` tragen (auch in der Kurzform). Er läuft mit; überlebt er, ist das kein Fehler,
+ *   wird aber getrennt gezählt („gleichwertig überlebt: n“, nicht in „Überlebende“); wird er rot, steht ein Hinweis „Markierung überholt“. Ohne Begründung oder an einer Kontrolle: Exit 2.
+ *   --json trägt das Feld je Eintrag (Begründung oder null), ergebnis bleibt das Urteil („GRÜN“).
+ * Abbruch (N-608): bei SIGINT/SIGTERM/SIGBREAK/SIGHUP (auch das Zeitlimit des Aufrufers) spielt der Läufer die Dateien zurück, gibt eine Teil-Zusammenfassung aus
+ *   (gelaufen, rot, überlebt, ungeprüft, Liste der ungeprüften Namen) und schreibt mit --json die Liste mit ergebnis „ungeprüft“ für die nicht gelaufenen; Exit 130 (kein Grün).
  * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/ oder im Arbeitsbaum, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process"
@@ -40,6 +45,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSy
 import { tmpdir } from "node:os"
 import { join, relative, resolve, sep, win32 } from "node:path"
 import { pathToFileURL } from "node:url"
+
+// Reste und Rettungskopien liegen in einem Nachbarmodul. Die Mutationsprobe kopiert nur diese Datei (mutationsprobe.yml): fehlt das
+// Modul (nur dann, ERR_MODULE_NOT_FOUND), läuft der Läufer ohne – auf einem frischen Runner gibt es weder Reste noch fremde Änderungen.
+const rest = await import("./mutationslaeufer-rest.mjs").catch((e) => {
+  if (e.code !== "ERR_MODULE_NOT_FOUND") throw e
+  return {}
+})
+const { stelleRestWieder = () => [], rettePfad = () => null, rettePfadFremd = () => {} } = rest
 
 export function normalisierePfad(pfad, cwd, plattform = process.platform) {
   const bash = /^\/([a-zA-Z])(\/.*)?$/.exec(pfad)
@@ -106,7 +119,10 @@ export function normalisiereListe(liste) {
       if (!ok) throw new Error(`Mutant ${i + 1}: datei/suche/ersetze fehlen oder sind leer: ${JSON.stringify(a)}`)
     }
     if (m.tests !== undefined && !Array.isArray(m.tests)) throw new Error(`Mutant ${i + 1}: "tests" muss eine Liste von Befehlen sein, kein ${typeof m.tests}: ${JSON.stringify(m.tests)}`)
-    return { name: m.name ?? `m${i + 1}`, aenderungen, tests: m.tests }
+    // N-608: gleichwertig = Begründung (≥ 15 Zeichen), warum der Mutant das Verhalten nicht ändert; sein Überleben ist dann kein Fehler.
+    if (m.gleichwertig !== undefined && (typeof m.gleichwertig !== "string" || m.gleichwertig.trim().length < 15)) throw new Error(`Mutant ${i + 1}: "gleichwertig" braucht eine Begründung von mindestens 15 Zeichen: ${JSON.stringify(m.gleichwertig)}`)
+    if (m.gleichwertig !== undefined && aenderungen.length === 0) throw new Error(`Mutant ${i + 1}: eine Kontrolle kann nicht "gleichwertig" sein`)
+    return { name: m.name ?? `m${i + 1}`, aenderungen, tests: m.tests, ...(m.gleichwertig === undefined ? {} : { gleichwertig: m.gleichwertig.trim() }) }
   })
 }
 
@@ -274,17 +290,23 @@ const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test 
 const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--log": 1, "--json": 1 }
 export function flagWache(argv) {
   let unbekannt = null
+  let wertFehler = null
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === "--help" || a === "-h") {
       console.log(`Aufruf: node tools/${NUTZUNG}`)
       return 0
     }
-    if (Object.hasOwn(FLAG_WERTE, a)) i += FLAG_WERTE[a]
-    else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
+    if (Object.hasOwn(FLAG_WERTE, a)) {
+      // N-722: fehlender Wert, Schalter als Wert oder bei --timeout eine Nicht-Zahl enden vor jedem Dateizugriff mit Exit 2 (Befund N-716: --json ohne Datei).
+      const w = argv[i + 1]
+      if (wertFehler === null && (w === undefined || /^--[A-Za-z]/.test(w))) wertFehler = `${a} braucht einen Wert, ${w === undefined ? "es kommt keiner" : `bekam den Schalter ${w}`}`
+      else if (wertFehler === null && a === "--timeout" && !/^-?\d+(\.\d+)?$/.test(w)) wertFehler = `--timeout braucht eine Zahl, bekam „${w}“`
+      i += FLAG_WERTE[a]
+    } else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
   }
-  if (unbekannt === null) return null
-  console.error(`mutationslaeufer.mjs: unbekanntes Flag ${unbekannt}, nichts getan.\nAufruf: node tools/${NUTZUNG}`)
+  if (unbekannt === null && wertFehler === null) return null
+  console.error(`mutationslaeufer.mjs: ${unbekannt === null ? wertFehler : `unbekanntes Flag ${unbekannt}`}, nichts getan.\nAufruf: node tools/${NUTZUNG}`)
   return 2
 }
 
@@ -321,13 +343,23 @@ function schreibeLog(ordner, nr, z) {
 }
 
 // Urteil des Gesamtlaufs: Anzahl der Mutanten, die nicht wie erwartet ausgehen.
+// Gleichwertig markiert und überlebt (N-608): erwartet, zählt nicht als Fehler, wird aber getrennt gezählt.
+const gleichLebt = (z) => !z.kontrolle && Boolean(z.m?.gleichwertig) && z.urteil === "GRÜN"
+const erwartet = (z) => (z.kontrolle ? z.urteil === "GRÜN" : z.urteil === "rot" || gleichLebt(z))
 function bewerte(zeilen) {
-  return zeilen.filter((z) => z.urteil !== "übersprungen").filter((z) => (z.kontrolle ? z.urteil !== "GRÜN" : z.urteil !== "rot") || z.daten?.length > 0 || z.baum?.length > 0).length
+  return zeilen.filter((z) => z.urteil !== "übersprungen").filter((z) => !erwartet(z) || z.daten?.length > 0 || z.baum?.length > 0).length
+}
+
+// Zeilen zu gleichwertig markierten Mutanten (leer ohne Markierung): Zahl der überlebenden, je roter Markierung ein Hinweis (Markierung überholt).
+export function gleichwertigZeilen(zeilen) {
+  const markiert = zeilen.filter((z) => !z.kontrolle && z.m?.gleichwertig)
+  if (markiert.length === 0) return []
+  return [`gleichwertig überlebt: ${markiert.filter(gleichLebt).length}`, ...markiert.filter((z) => z.urteil === "rot").map((z) => `Hinweis: gleichwertig markiert, aber rot (Markierung überholt): ${z.m.name}`)]
 }
 
 // Schlusszeile: Anker-Fehler (nicht gefunden, mehrdeutig, wirkungslos) getrennt von echten Überlebenden.
 export function schlusszeile(zeilen) {
-  const zahl = (urteil) => zeilen.filter((z) => z.urteil === urteil && !z.kontrolle).length
+  const zahl = (urteil) => zeilen.filter((z) => z.urteil === urteil && !z.kontrolle && !gleichLebt(z)).length
   const teile = [
     `${zeilen.filter((z) => z.urteil === "rot").length} rot`,
     `${zahl("GRÜN")} überlebt`,
@@ -346,7 +378,7 @@ export function schlusszeile(zeilen) {
 // Maschinenlesbare Zeile (19.11.2026): N überlebende von M echten Mutanten (Kontrollen zählen nicht); Workflow und Prüfer lesen sie.
 export function ueberlebendeZeile(zeilen) {
   const echt = zeilen.filter((z) => !z.kontrolle && z.urteil !== "übersprungen")
-  return `Überlebende: ${echt.filter((z) => z.urteil === "GRÜN").length} von ${echt.length}`
+  return `Überlebende: ${echt.filter((z) => z.urteil === "GRÜN" && !gleichLebt(z)).length} von ${echt.length}`
 }
 
 // Sichtbar, nie still: `Übersprungen: N` und eine `::warning::`-Anmerkung für GitHub Actions; leer ohne übersprungene Mutanten.
@@ -396,7 +428,7 @@ function setzeZurueck(cwd, pfade, vorher, nachher, git, erlaubt, grund) {
     try {
       if (!erlaubt(pfad)) throw new Error(grund)
       const abs = join(cwd, pfad)
-      const davor = vorher.get(pfad)
+      const davor = vorherMitRettung(pfad, vorher, nachher) // N-735: nie ohne Kopie verwerfen
       if (davor?.bytes) writeFileSync(abs, davor.bytes)
       else if (davor || nachher.get(pfad).xy === "??") rmSync(abs, { force: true })
       else git(["checkout", "--", pfad])
@@ -465,11 +497,24 @@ export function jsonEintraege(zeilen) {
       faengt: z.fangend ? [z.fangend] : [],
       detail: z.detail ?? "",
       dauerMs: z.dauerMs ?? 0,
+      gleichwertig: z.m.gleichwertig ?? null,
     }
   })
 }
 
-async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad()) {
+// Teilstand bei Abbruch durch Signal (N-608): { zeilen: Textzeilen, json: Einträge wie --json }; die nicht gelaufenen Mutanten (in Listenreihenfolge
+// hinter den gelaufenen) stehen als „ungeprüft“, das ist kein Grün (der Läufer endet mit Exit 130).
+export function abbruchBericht(mutanten, zeilen, signal) {
+  const offen = mutanten.slice(zeilen.length)
+  const kopf = `mutationslaeufer: ABGEBROCHEN durch ${signal ?? "Signal"}: ${zeilen.length} von ${mutanten.length} gelaufen, ${offen.length} ungeprüft (ungeprüft ist kein Grün)`
+  const rest = offen.map((m) => ({ name: m.name, datei: m.aenderungen[0]?.datei ?? null, zeile: m.aenderungen[0]?.zeile ?? null, ergebnis: "ungeprüft", kontrolle: m.aenderungen.length === 0, faengt: [], detail: `Abbruch durch ${signal ?? "Signal"}`, dauerMs: 0, gleichwertig: m.gleichwertig ?? null }))
+  return {
+    zeilen: [kopf, ...(zeilen.length > 0 ? [schlusszeile(zeilen), ueberlebendeZeile(zeilen)] : []), ...gleichwertigZeilen(zeilen), ...(offen.length > 0 ? [`Ungeprüft: ${offen.map((m) => m.name).join("; ")}`] : [])],
+    json: [...jsonEintraege(zeilen), ...rest],
+  }
+}
+
+async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen = []) {
   const grund = new Set(mutanten.flatMap((m) => laufbareTests(testsVon(m, opt), hatClaude)))
   for (const t of grund) {
     const r = await laufTest(t, opt.cwd, opt.timeout)
@@ -478,7 +523,6 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad()) {
       return null
     }
   }
-  const zeilen = []
   for (const m of mutanten) {
     const beginn = Date.now()
     const alle = testsVon(m, opt)
@@ -508,7 +552,7 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad()) {
       if (kontrolleVerdaechtig(z, Date.now() - start)) {
         z = { ...z, detail: "Warnung: Kontrolle verdächtig schnell und ohne jede Ausgabe, Test prüft vermutlich nichts" }
       }
-      for (const [pfad, bytes] of originale) writeFileSync(pfad, bytes)
+      for (const [pfad, bytes] of originale) spieleDateiZurueck(pfad, bytes, plan.texte.get(pfad))
       const wache = pruefeDatenNach(opt.cwd, datenVorher)
       if (wache.daten.length > 0) {
         const text = befundText("in data/", wache.daten, wache.fehler)
@@ -521,6 +565,7 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad()) {
       }
     }
     z = { ...z, dauerMs: Date.now() - beginn }
+    if (gleichLebt(z)) z = { ...z, detail: `gleichwertig: ${m.gleichwertig}` }
     zeilen.push(z)
     if (opt.log) schreibeLog(opt.log, zeilen.length, z)
     console.log(`${z.urteil.padEnd(14)} ${m.name} ${z.detail ? `(${z.detail})` : ""}`)
@@ -531,14 +576,16 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad()) {
 export const SIGNALE = ["SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"]
 
 // Signal: erst Testprozesse beenden, dann Dateien zurückspielen, dann Exit 130.
-export function beiSignal({ kinder, beendeBaum: beende, zuruecksetzen, exit }) {
+// N-608: danach (Dateien sind zurück) die Teil-Zusammenfassung, dann Exit 130 (ungeprüft ist kein Grün).
+export function beiSignal({ kinder, beendeBaum: beende, zuruecksetzen, zusammenfassung, exit }, signal) {
   for (const kind of kinder) beende(kind)
   zuruecksetzen()
+  zusammenfassung?.(signal)
   exit(130)
 }
 
 export function registriereSignale(proc, abhaengigkeiten) {
-  for (const sig of SIGNALE) proc.on(sig, () => beiSignal(abhaengigkeiten))
+  for (const sig of SIGNALE) proc.on(sig, () => beiSignal(abhaengigkeiten, sig))
 }
 
 // Spielt jede Datei einzeln zurück (ein Fehler bei einer stoppt die übrigen nicht); die Sicherungskopie
@@ -586,75 +633,6 @@ export function legeSicherungAn(pfad, bytes) {
   schreibeAtomar(`${pfad}.mutlauf-orig`, bytes)
 }
 
-// Entscheidung über eine liegengebliebene Sicherung (rein): "lebt" (Schreiber läuft noch), "ohne-marke", "gleich" (Datei ist das
-// Original), "mutant" (Datei ist nachweislich der zuletzt eingespielte Mutant), "fremd" (weder noch: neue Arbeit, nie überschreiben).
-export function beurteileRest({ marke, aktuell, original, lebt, eigenePid = process.pid }) {
-  if (!marke || typeof marke.pid !== "number") return "ohne-marke"
-  if (marke.pid !== eigenePid && lebt(marke.pid)) return "lebt"
-  if (aktuell.equals(original)) return "gleich"
-  if (marke.mutant && sha(aktuell) === marke.mutant) return "mutant"
-  return "fremd"
-}
-
-const RESTGRUND = {
-  lebt: "ein anderer Läufer (PID in der Marke) arbeitet noch an der Datei",
-  "ohne-marke": "keine lesbare Marke `.mutlauf-marke` (Sicherung stammt nicht von diesem Läufer)",
-  fremd: "die Datei ist weder das Original noch der zuletzt eingespielte Mutant (veraltete Sicherung, neue Arbeit?)",
-}
-
-// Ein SIGKILL zwischen Schreiben und Umbenennen in `schreibeAtomar` lässt `<datei>.mutlauf-marke.mutlauf-tmp` neben der Datei liegen
-// (N-13, 09.12.2026: Fragment mit JSON-Namen im Worktree-Wurzelverzeichnis). Entfernt wird nur, wenn kein anderer Schreiber lebt.
-export const FRAGMENT_ENDEN = [".mutlauf-marke.mutlauf-tmp", ".mutlauf-orig.mutlauf-tmp", ".mutlauf-tmp"]
-
-export function raeumeFragmente(pfad, lebt) {
-  const fragmente = FRAGMENT_ENDEN.map((ende) => `${pfad}${ende}`).filter((f) => existsSync(f))
-  if (fragmente.length === 0) return []
-  let marke = null
-  try {
-    marke = JSON.parse(readFileSync(`${pfad}.mutlauf-marke`, "utf8"))
-  } catch {
-    // keine oder kaputte Marke: kein lebender Schreiber nachweisbar
-  }
-  if (marke && typeof marke.pid === "number" && marke.pid !== process.pid && lebt(marke.pid)) return []
-  for (const f of fragmente) unlinkSync(f)
-  return fragmente
-}
-
-// Start nach hartem Abbruch (SIGKILL): liegt `<datei>.mutlauf-orig` da, entscheidet `beurteileRest`. Zurückgespielt wird nur bei
-// „gleich“ und „mutant“; sonst Fehler mit Grund, nichts wird überschrieben (Exit 2). Rückgabe: bereinigte Pfade.
-export function stelleRestWieder(pfade, lebt = prozessLebt) {
-  const wieder = []
-  for (const pfad of pfade) {
-    raeumeFragmente(pfad, lebt)
-    const sicherung = `${pfad}.mutlauf-orig`
-    if (!existsSync(sicherung)) continue
-    let marke = null
-    try {
-      marke = JSON.parse(readFileSync(`${pfad}.mutlauf-marke`, "utf8"))
-    } catch {
-      // keine oder kaputte Marke: „ohne-marke“
-    }
-    let original
-    let art
-    try {
-      original = readFileSync(sicherung)
-      art = beurteileRest({ marke, aktuell: readFileSync(pfad), original, lebt })
-    } catch (e) {
-      throw new Error(`Rest eines abgebrochenen Laufs: Lesen von ${pfad} fehlgeschlagen: ${e.message}`)
-    }
-    if (RESTGRUND[art]) throw new Error(`Rest eines abgebrochenen Laufs: ${sicherung} bleibt liegen, ${RESTGRUND[art]} (Inhalt der Sicherung ist das Original, von Hand prüfen)`)
-    try {
-      if (art === "mutant") writeFileSync(pfad, original)
-      unlinkSync(sicherung)
-      if (existsSync(`${pfad}.mutlauf-marke`)) unlinkSync(`${pfad}.mutlauf-marke`)
-    } catch (e) {
-      throw new Error(`Rest eines abgebrochenen Laufs: Zurückspielen von ${pfad} fehlgeschlagen: ${e.message}`)
-    }
-    wieder.push(pfad)
-  }
-  return wieder
-}
-
 // Kontrolle ohne eigenes tests und ohne --test fährt die tests aller echten Mutanten (wie der Grundlauf).
 export function kontrollenMitTests(mutanten, global) {
   const alle = [...new Set(mutanten.filter((m) => m.aenderungen.length > 0).flatMap((m) => m.tests ?? global))]
@@ -680,7 +658,7 @@ export async function main(argv) {
     for (const a of m.aenderungen) {
       const pfad = normalisierePfad(a.datei, opt.cwd)
       if (!existsSync(pfad)) throw new Error(`Datei fehlt: ${pfad}`)
-      for (const rest of stelleRestWieder([pfad])) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${rest} aus der Sicherung bereinigt`)
+      for (const rest of stelleRestWieder([pfad], prozessLebt)) console.log(`mutationslaeufer: Rest eines abgebrochenen Laufs, ${rest} aus der Sicherung bereinigt`)
       originale.set(pfad, readFileSync(pfad))
     }
   }
@@ -693,10 +671,22 @@ export async function main(argv) {
     if (fehler.length > 0) console.error(`Rückspiel fehlgeschlagen:\n${fehler.join("\n")}`)
     return fehler
   }
-  registriereSignale(process, { kinder: laufendeKinder, beendeBaum, zuruecksetzen, exit: (code) => process.exit(code) })
+  const zeilen = []
+  const zusammenfassung = (signal) => {
+    const b = abbruchBericht(mutanten, zeilen, signal)
+    console.log(`\n${b.zeilen.join("\n")}`)
+    // N-623: ein nicht beschreibbarer --json-Pfad darf den Exit 130 nicht durch eine Ausnahme ersetzen (Hinweis des Prüfers zu PR 7331).
+    if (opt.json) {
+      try {
+        writeFileSync(opt.json, `${JSON.stringify(b.json, null, 2)}\n`)
+      } catch (fehler) {
+        console.error(`mutationslaeufer: --json-Datei nicht geschrieben (${opt.json}): ${fehler instanceof Error ? fehler.message : fehler}`)
+      }
+    }
+  }
+  registriereSignale(process, { kinder: laufendeKinder, beendeBaum, zuruecksetzen, zusammenfassung, exit: (code) => process.exit(code) })
   try {
-    const zeilen = await lauf(opt, mutanten, originale)
-    if (!zeilen) return 2
+    if (!(await lauf(opt, mutanten, originale, undefined, zeilen))) return 2
     const md = tabelle(zeilen)
     if (opt.log) writeFileSync(join(opt.log, "tabelle.md"), `${md}\n`)
     if (opt.json) writeFileSync(opt.json, `${JSON.stringify(jsonEintraege(zeilen), null, 2)}\n`)
@@ -704,11 +694,24 @@ export async function main(argv) {
     const schlecht = bewerte(zeilen)
     console.log(`\n${schlusszeile(zeilen)}`)
     console.log(ueberlebendeZeile(zeilen))
+    for (const z of gleichwertigZeilen(zeilen)) console.log(z)
     for (const z of uebersprungenZeilen(zeilen)) console.log(z)
     return schlecht > 0 ? 1 : 0
   } finally {
     if (zuruecksetzen().length > 0) throw new Error("Rückspiel kaputt: Dateien prüfen, Sicherungskopien `.mutlauf-orig` sind das Original")
   }
+}
+
+// Rettungskopie vor dem Verwerfen (N-735): Logik in tools/mutationslaeufer-rest.mjs.
+function vorherMitRettung(pfad, vorher, nachher) {
+  rettePfad(pfad, nachher.get(pfad)?.bytes, vorher.get(pfad)?.bytes)
+  return vorher.get(pfad)
+}
+
+// Rückspiel einer mutierten Datei; Kopie vorher, wenn ihr Inhalt weder Mutant noch Original ist (jemand hat sie währenddessen geändert).
+function spieleDateiZurueck(pfad, original, mutantText) {
+  rettePfadFremd(pfad, original, mutantText)
+  writeFileSync(pfad, original)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

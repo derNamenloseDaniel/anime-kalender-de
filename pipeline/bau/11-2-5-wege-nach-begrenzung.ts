@@ -1,7 +1,7 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { moeglicheStaffeln, staffelFuehrt } from '../lib/jw-staffel-des-titels.ts'
+import { moeglicheStaffeln, staffelFuehrt, staffelNachNummer, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { staffelDesTitels } from './widerlegung-staffel.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
@@ -31,7 +31,9 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   istTot: IstTot
 }) {
   const verloren = new Map([...titles].filter(([id, t]) => hatteStream.has(id) && !(t.streams ?? []).length))
-  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles)
+  const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set() }
+  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
+  log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
   ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot })
@@ -46,7 +48,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
  * Disc-Händler, stehen bei JustWatch nie unter einer Staffel (Stand 11.11.2026: `staffeln[].angebote` kennt nur FLATRATE, ADS und FREE, 0 von 6.530
  * Einträgen BUY oder RENT): Ihr Fehlen dort ist keine Auskunft.
  */
-export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>): Record<string, JwEintrag> {
+export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen): Record<string, JwEintrag> {
   const out: Record<string, JwEintrag> = {}
   for (const [id, e] of Object.entries(jw)) {
     if ((e.staffeln ?? []).length < 2) {
@@ -54,9 +56,28 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
       continue
     }
     const titel = titles.get(Number(id))
-    const moegliche = moeglicheStaffeln(e, titel?.episodes, titel && staffelDesTitels(titel, titles.values()))
+    const nummer = titel && staffelDesTitels(titel, titles.values())
+    const alle = moeglicheStaffeln(e, titel?.episodes, nummer)
+    /* Gleiche Nummer, eine Sonderfolge Unterschied: diese Staffel und keine andere (Chaika Staffel 2: sonst zählte das Crunchyroll-Angebot der Staffel 1). */
+    const nah = alle.length === 1 ? undefined : staffelNachNummer(e, titel?.episodes, nummer)
+    const moegliche = nah ? [nah] : alle
     const ohneAuskunft = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
-    out[id] = { ...e, angebote: (e.angebote ?? []).filter((a) => ohneAuskunft(a) || moegliche.some((s) => staffelFuehrt(s, a))) }
+    const fuehrt = (ss: Staffel[], a: JwAngebot) => ohneAuskunft(a) || ss.some((s) => staffelFuehrt(s, a))
+    const angebote = e.angebote ?? []
+    out[id] = { ...e, angebote: angebote.filter((a) => fuehrt(moegliche, a)) }
+    const weg = nah ? angebote.filter((a) => fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
+    if (verworfen && weg) {
+      verworfen.angebote += weg
+      verworfen.titel.add(id)
+    }
   }
   return out
+}
+
+/** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote und Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
+export type StaffelVerworfen = { angebote: number; titel: Set<string> }
+
+/** Die Baulog-Zeile dazu. */
+export function staffelVerworfenZeile(phase: string, v: StaffelVerworfen): string {
+  return `JustWatch-Angebote einer anderen Staffel (${phase}): ${v.angebote} bei ${v.titel.size} Titeln nicht übernommen`
 }

@@ -1,15 +1,113 @@
 {
-  "scrapedAt": "2026-12-19T04:31:18.613Z",
+  "scrapedAt": "2026-12-19T19:01:55.172Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 5,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 61,
-    "schon in einem Rubrik-Feed gelesen": 26,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "schon in einem Rubrik-Feed gelesen": 5,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Simulcast-Termin von »Kagurabachi« auf Crunchyroll steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1087365/kagurabachi-simulcast-termin/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [
+        {
+          "iso": "2027-04-03",
+          "context": "et ihr unten. Start im April 2027 »Kagurabachi« startet demzufolge am 3. April 2027 im japanischen Fernsehen sowie hierzulande bei Crunchyro"
+        },
+        {
+          "month": "2027-04",
+          "context": "kündet. Einen ersten Trailer sowie ein Visual findet ihr unten. Start im April 2027 »Kagurabachi« startet demzufolge am 3. April 2027 im jap"
+        }
+      ],
+      "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der vierten »Jujutsu Kaisen«-Staffel steht fest + Trailer",
+      "articleUrl": "https://www.anime2you.de/news/1087435/jujutsu-kaisen-staffel-4-start/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "t von »Jujutsu Kaisen« wurde heute verkündet, dass die vierte Staffel ab Oktober 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neue"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start des Anime-Reboots von »World Trigger« steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087418/start-des-world-trigger-reboots/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "nt von »World Trigger« wurde heute verkündet, dass das Reboot-Projekt im Oktober 2027 im japanischen Fernsehen startet. Einen neuen Teaser f"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "22 Blu-ray-Termine von AniMoon, KSM Anime und polyband verschoben",
+      "articleUrl": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "publishedAt": "2026-12-19",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "pause": "verschoben",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",
+      "articleUrl": "https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-15",
+          "context": "m Januar 2027 Die zweite Staffel von »Call of the Night« läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr mit jeweils […] Der"
+        },
+        {
+          "month": "2027-01",
+          "context": "utsche TV-Premiere ausstrahlen wird. Wir fassen zusammen. TV-Premiere im Januar 2027 Die zweite Staffel von »Call of the Night« läuft ab dem"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Naruto« bringt das ursprüngliche Team 7 im nächsten Jahr zurück",
+      "articleUrl": "https://www.anime2you.de/news/1087475/naruto-team-7-kehrt-zurueck/",
+      "publishedAt": "2026-12-19",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "Ninja-Franchise im nächsten Jahr erwartet. Anime feiert 25. Jubiläum Im Oktober 2027 jährt sich die Erstausstrahlung der ursprünglichen »Na"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "ARTE kündigt fünf Anime-Filme mit zwei TV-Premieren an",
       "articleUrl": "https://www.anime2you.de/news/1087014/arte-fuenf-anime-filme-und-zwei-tv-premieren/",
@@ -65,72 +163,7 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Evangelion: 1.11 – You Are (Not) Alone.",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ],
-          "datum": "2026-12-18",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ],
-          "datum": "2026-12-18",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ],
-          "datum": "2026-12-18",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ],
-          "datum": "2026-12-18",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "Sword Art Online: Alicization",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ],
-          "folgen": 24,
-          "datum": "2026-12-18",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "Sword Art Online: Alicization – War of Underworld",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Netflix"
-          ],
-          "folgen": 23,
-          "datum": "2026-12-18",
-          "datumGeschaetzt": true
-        }
-      ],
-      "sammelGelesen": "2026-12-19"
+      "alreadyCurated": false
     },
     {
       "articleTitle": "ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen",
@@ -256,39 +289,6 @@
       ],
       "dub": "unklar",
       "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
-      "publishedAt": "2026-12-16",
-      "category": "streaming",
-      "platforms": [
-        "primevideo"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Kaiju No. 8",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Prime Video"
-          ]
-        },
-        {
-          "titel": "The Irregular at Magic High School",
-          "zusatz": "Staffel 1",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Prime Video"
-          ],
-          "folgen": 26
-        }
-      ],
-      "sammelGelesen": "2026-12-19"
     },
     {
       "articleTitle": "Nur heute: Zahlreiche »Haikyu!!«-Produkte zu Sonderpreisen",
@@ -721,7 +721,7 @@
           "datum": "2027-01-09"
         }
       ],
-      "sammelGelesen": "2026-12-19"
+      "sammelGelesen": "2026-12-16"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -948,7 +948,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-19"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",
@@ -1207,7 +1207,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-19"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -1292,7 +1292,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-19"
+      "sammelGelesen": "2026-12-14"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -3145,7 +3145,7 @@
           "edition": "limited-edition"
         }
       ],
-      "discGelesen": "2026-12-19"
+      "discGelesen": "2026-12-15"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",
@@ -4033,6 +4033,10 @@
         "netflix"
       ],
       "dates": [
+        {
+          "iso": "2026-12-18",
+          "context": "a Fish« (10. Dezember 2026), alle vier »Rebuild of Evangelion«-Filme (18. Dezember 2026) […] Der Beitrag Netflix: Alle Anime-Neuzugänge im"
+        },
         {
           "month": "2026-12",
           "context": "Netflix: Alle Anime-Neuzugänge im Dezember 2026 Der Streaming-Dienst Netflix erweitert sein Anime-Pro"
@@ -5795,7 +5799,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Chaika – Die Sargprinzessin",
@@ -6218,7 +6222,7 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Aoashi",

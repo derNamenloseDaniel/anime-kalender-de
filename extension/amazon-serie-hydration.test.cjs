@@ -245,7 +245,7 @@ pruefe('Beschreibung gelesen', (erste?.beschreibung ?? '').length > 40, (erste?.
   )
 
   /* Die Entscheidung selbst — geschnitten aus `amazon.js`, nicht nachgebaut. */
-  const amazon = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+  const amazon = amazonQuelltext()
   const von = amazon.indexOf('function istVollstaendig(')
   pruefe('istVollstaendig() ist auffindbar', von > 0, von)
 
@@ -347,7 +347,7 @@ pruefe('Beschreibung gelesen', (erste?.beschreibung ?? '').length > 40, (erste?.
   )
 
   /* Die Vorrangkette in `amazon.js`: erst das JSON, dann die Adresse. */
-  const amazon = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8')
+  const amazon = amazonQuelltext()
   const von = amazon.indexOf('function staffelNummer() {')
   pruefe('staffelNummer() ist auffindbar', von > 0, von)
 

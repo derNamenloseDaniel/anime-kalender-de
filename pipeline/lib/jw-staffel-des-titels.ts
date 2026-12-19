@@ -15,6 +15,21 @@ export function moeglicheStaffeln(e: MitStaffeln, episodes: number | null | unde
   return eigene ? [eigene] : alle
 }
 
+/** So viele Folgen darf JustWatchs Zählung von der des Titels abweichen, ohne dass die Staffel eine andere ist (Sonderfolge, Recap: Chaika 11 gegen 10). */
+export const FOLGEN_ABWEICHUNG = 2
+
+/**
+ * Die Staffel, die bei JustWatch **dieselbe Nummer** trägt wie der Titel und nur eine Sonderfolge mehr oder weniger zählt (Chaika Staffel 2: 11 gegen 10,
+ * Clannad After Story 25 gegen 24). Sie bestimmt die Staffel des Titels, wo `moeglicheStaffeln` mangels gleicher Folgenzahl alle nennt: Sonst reichte
+ * das Angebot einer anderen Staffel (Crunchyroll Staffel 1 mit japanischem Ton) für Staffel 2. Gilt nur mit Angeboten und ungleicher Zahl
+ * (gleiche Zahl ist der Treffer von `moeglicheStaffeln`); Staffeln ohne Angebote, ohne Folgenzahl oder weiter weg (Cardcaptor Sakura 70, JW-Zählung
+ * Slime 24 für 12) widerlegen nichts und bleiben bei „alle“.
+ */
+export function staffelNachNummer(e: MitStaffeln, episodes: number | null | undefined, nummer: number | undefined): Staffel | undefined {
+  if (!nummer || !episodes) return undefined
+  return (e.staffeln ?? []).find((s) => s.nr === nummer && !!s.folgen && s.folgen !== episodes && Math.abs(s.folgen - episodes) <= FOLGEN_ABWEICHUNG && !!s.angebote?.length)
+}
+
 /** Führt die Staffel das Angebot: dieselbe Adresse oder derselbe Anbieter (die Adresse ist bei Crunchyroll je Staffel eine andere)? */
 export function staffelFuehrt(staffel: Staffel, angebot: Angebot): boolean {
   const name = providerName(angebot.anbieter)

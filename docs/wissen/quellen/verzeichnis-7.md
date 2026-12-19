@@ -22,3 +22,5 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [ALARM Quelle adn: Kalender nennt jetzt seine Sprachkürzel (N-317, 13.12.2026)](alarm-quelle-adn-kalender-nennt-jetzt-seine-sprachkuerzel-n.md)
 - [RTL+: Katalogeintrag 2836 ist die CGI-Serie, nicht die Zeichentrickserie von 1974 (N-403,…](rtl-katalogeintrag-2836-ist-die-cgi-serie-nicht-die.md)
 - [de.wikipedia-Sprechertabellen: drei weitere Tabellenformen (16.12.2026, N-426)](de-wikipedia-sprechertabellen-drei-weitere-tabellenformen.md)
+- [RTL+: gezielte Suche findet für Die Biene Maja keinen Kandidaten, die Prüfregel verwirft nicht zu streng (N-660, 19.12.2026)](rtl-gezielte-suche-biene-maja-kein-kandidat-n-660.md)
+- [JustWatch-Takt wächst mit dem Bestand: Umlauf 23,2 → 10,1 Tage (19.12.2026)](justwatch-takt-waechst-mit-dem-bestand-19-12-2026.md)

@@ -26,7 +26,7 @@ function streng(name: string, f: (...a: never[]) => unknown) {
   }
 }
 
-function lauf(): { beobachter: Fake[]; offen: Map<number, () => void>; zustand: () => { versteckt: boolean }; spur: { scrollWidth: number }; aufraeumen: () => void; abgebrochen: number[] } {
+function lauf(mitResize = true): { beobachter: Fake[]; offen: Map<number, () => void>; zustand: () => { versteckt: boolean }; spur: { scrollWidth: number }; aufraeumen: () => void; abgebrochen: number[] } {
   const beobachter: Fake[] = []
   const offen = new Map<number, () => void>()
   const abgebrochen: number[] = []
@@ -46,7 +46,8 @@ function lauf(): { beobachter: Fake[]; offen: Map<number, () => void>; zustand: 
   }
   const g = globalThis as Record<string, unknown>
   g.MutationObserver = Beobachter
-  g.ResizeObserver = Beobachter
+  if (mitResize) g.ResizeObserver = Beobachter
+  else delete g.ResizeObserver
   g.requestAnimationFrame = streng('requestAnimationFrame', ((f: () => void) => {
     offen.set(naechste, f)
     return naechste++
@@ -85,7 +86,10 @@ function lauf(): { beobachter: Fake[]; offen: Map<number, () => void>; zustand: 
 }
 
 const l = lauf()
-gleich('Start: Inhalt läuft über, Pfeile sichtbar', l.zustand().versteckt, false)
+gleich('Start: der Effekt misst nicht selbst (kein erzwungener Layout-Lauf), Pfeile noch versteckt', l.zustand().versteckt, true)
+l.beobachter[0]?.rueckruf()
+gleich('Erster Rückruf des ResizeObservers misst: Inhalt läuft über, Pfeile sichtbar', l.zustand().versteckt, false)
+gleich('Die erste Messung braucht keinen Rahmen', l.offen.size, 0)
 l.spur.scrollWidth = 300
 l.beobachter[0]?.rueckruf()
 for (const f of l.offen.values()) f()
@@ -96,6 +100,8 @@ const offenVorher = [...l.offen.keys()]
 l.aufraeumen()
 gleich('Unmount trennt beide Beobachter', l.beobachter.map((b) => b.getrennt), [true, true])
 gleich('Unmount bricht den offenen Rahmen ab', [offenVorher.length, l.abgebrochen.includes(offenVorher[0] ?? -1), l.offen.size], [1, true, 0])
+const ohneRo = lauf(false)
+gleich('Ohne ResizeObserver misst der Effekt direkt: Pfeile sichtbar', [ohneRo.beobachter.length, ohneRo.zustand().versteckt], [1, false])
 
 if (verletzt > 0) {
   console.error(`\n${verletzt} Prüfung(en) verletzt`)

@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 18.12.2026 um 14:54 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 19.12.2026 um 14:16 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -19,22 +19,32 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ## Was aufgefallen ist
 
-- Patch Notes: super-wings-laufnummer liegt seit 2026-12-10 im Vorrat (wartet auf: Nächster Lauf von data:wikipedia-folgen nach PR zu fix/wikipedia-tabelle-laufnummer. Probe: data/wikipedia-folgen.json, Titel 10012621, hat 144 verschiedene nr (bisher 52) und die Sendung „Jett, der Surfer“ trägt im nächsten Bau Folge 116 statt 12. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
+- Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
+- 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Chaika, die Sargprinzessin: Avenging Battle (20719): https://www.amazon.de/gp/video/detail/B07MXMCF4V (link-check: {"status":503,"geprueftAm":"2026-11-16"})
+- 27 Termine weniger
 
 ## Bestand — die letzten 24 Stunden
 
 ```
-⚠  Patch Notes: super-wings-laufnummer liegt seit 2026-12-10 im Vorrat (wartet auf: Nächster Lauf von data:wikipedia-folgen nach PR zu fix/wikipedia-tabelle-laufnummer. Probe: data/wikipedia-folgen.json, Titel 10012621, hat 144 verschiedene nr (bisher 52) und die Sendung „Jett, der Surfer“ trägt im nächsten Bau Folge 116 statt 12. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
+⚠  Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-31 Läufe in den letzten 1 Tagen (3342 insgesamt)
+32 Läufe in den letzten 1 Tagen (3373 insgesamt)
 
-17.12., 19:33  Bestand — zusammenführ   mitUrteil +2, ohneUrteil -2, titelMitSynchro +1, releases -1, termine -1
-18.12., 00:56  Bestand — zusammenführ   releases +1, termine +1
-18.12., 04:49  Bestand — zusammenführ   releases +1, termine +12
-18.12., 10:20  Bestand — zusammenführ   verweise +1, mitUrteil +3, ohneUrteil -2, titelMitSynchro +3
+18.12., 14:39  Bestand — zusammenführ   mitUrteil -1, ohneUrteil +1, titelMitSynchro -1, releases -1, termine -1
+            ⚠  1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Chaika, die Sargprinzessin: Avenging Battle (20719): https://www.amazon.de/gp/video/detail/B07MXMCF4V (link-check: {"status":503,"geprueftAm":"2026-11-16"})
+               • Chaika, die Sargprinzessin: Avenging Battle (20719) · primevideo · Synchro-Urteil jetzt offen (link-check: 503 am 2026-11-16)
+18.12., 16:31  Bestand — zusammenführ   mitUrteil +1, ohneUrteil -1, titelMitSynchro +1
+18.12., 19:36  Bestand — zusammenführ   mitUrteil -1, ohneUrteil +1, titelMitSynchro -1
+            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, weil ihr Weg an einen anderen Titel ging; crunchyroll: Weg verschoben – MARRIAGETOXIN Staffel 2 (213752): https://www.crunchyroll.com/de/series/GT00371857/marriagetoxin → Marriagetoxin (199547)
+18.12., 22:41  Bestand — zusammenführ   termine -2
+18.12., 23:13  Bestand — zusammenführ   releases -1, termine -27
+            ⚠  27 Termine weniger
+19.12., 05:46  Bestand — zusammenführ   titel +2, verweise +2, ohneUrteil +2, releases +1, termine -19
 
-Stand jetzt: 2941 Titel, 2414 Urteile, 153 offen
-Über den Zeitraum: Titel 0, Urteile +5, offen -4
+Stand jetzt: 2943 Titel, 2413 Urteile, 156 offen
+Über den Zeitraum: Titel +2, Urteile -1, offen +3
+
+⚠  2 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
@@ -45,20 +55,20 @@ Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 466 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
 Übernahme: zuletzt 2026-12-13T22:01:40.599Z (data/meldungen-uebernahme.json)
-✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 10 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 105 h (Frist 336 h)
+✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 9 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 128 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 8 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 130 h (Frist 1008 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 7 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 153 h (Frist 1008 h)
 ✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
 ✓ d1-verbrauch.yml: letzter Erfolg vor 23 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 5 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 3 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 136 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 4 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 2 h (Frist 36 h)
+✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 159 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -70,7 +80,7 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 224  Blöcke und Titel verschieden viele
+ 226  Blöcke und Titel verschieden viele
   45  Folgenzahl geht nicht auf
    4  deutscher Termin vor der japanischen Ausstrahlung
 (kein Vortagsstand (erster Lauf oder Cache verloren) — keine Veränderung berechnet)
@@ -82,6 +92,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 19.12.2026 14:16 | 2943 / 2413 / 156 | Titel +2, Urteile -1, offen +3 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Chaika, die Sargprinzessin: Avenging Battle (20719): https://www.amazon.de/gp/video/detail/B07MXMCF4V (link-check: {"status":503,"geprueftAm":"2026-11-16"}) |
 | 18.12.2026 14:54 | 2941 / 2414 / 153 | Titel 0, Urteile +5, offen -4 | Patch Notes: super-wings-laufnummer liegt seit 2026-12-10 im Vorrat (wartet auf: Nächster Lauf von data:wikipedia-folgen nach PR zu fix/wikipedia-tabelle-laufnummer. Probe: data/wikipedia-folgen.json, Titel 10012621, hat 144 verschiedene nr (bisher 52) und die Sendung „Jett, der Surfer“ trägt im nächsten Bau Folge 116 statt 12. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 16.12.2026 03:58 | 2932 / 2403 / 152 | Titel 0, Urteile +1, offen 0 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 15.12.2026 04:39 | 2932 / 2402 / 152 | Titel +2, Urteile +4, offen -1 | Patch Notes: tv-folgennummern-aus-adn liegt seit 2026-12-04 im Vorrat (wartet auf: Bestandsbau nach PR zu feat/adn-folgenliste-tv-0412. Probe: Eyeshield 21 (Titel 15) trägt bei den ProSieben-MAXX-Sendungen „Der Götterbote“ (Folge 85) und „Halbzeit für die Bats“ (Folge 88) eine Folgennummer in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 1 Synchro-Belege weniger (1 weitere sind begründet entfernt); joyn: fehlt My Hero Academia (21459): https://www.joyn.de/serien/my-hero-academia (link-check: {"status":200,"geprueftAm":"2026-11-09"}); joyn: fehlt K: Seven Stories Movie 1 - R:B - Blaze (21798): https://www.joyn.de/filme/k-seven-stories-movie-3 (link-check: {"status":200,"geprueftAm":"2026-11-23"}); joyn: fehlt Dr. Stone (105333): https://www.joyn.de/serien/dr-stone (link-check: {"status":200,"geprueftAm":"2026-11-09"}) |
@@ -141,4 +152,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 11.09.2026 14:12 | 2768 / 1968 / 20 | Titel 0, Urteile +26, offen -5 | unauffällig |
 | 10.09.2026 14:14 | 2768 / 1941 / 26 | Titel 0, Urteile +25, offen -45 | unauffällig |
 | 09.09.2026 14:20 | 2768 / 1913 / 74 | Titel 0, Urteile 0, offen 0 | unauffällig |
-| 08.09.2026 14:08 | 2768 / 1913 / 74 | Titel 0, Urteile -13, offen -12 | unauffällig |

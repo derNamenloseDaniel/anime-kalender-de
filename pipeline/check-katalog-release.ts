@@ -8,6 +8,7 @@
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { KATALOG_MIN_FOLGEN, schreibeKatalogRelease, type KatalogBelege } from '../shared/katalog-release.ts'
 import { expandEvents } from '../shared/logic.ts'
+import type { Beobachtungen } from '../shared/vermutung-beleg.ts'
 import { zeitplanAusVorschlag } from './lib/meldungen.ts'
 import { katalogBelegBestandFehler, katalogBelegFehler, katalogBelege, ladeKatalogBelegEintraege } from './lib/katalog-belege.ts'
 
@@ -100,6 +101,63 @@ function komplettstart(): void {
   pruefe('gegenprobe: Art movie setzt keine Zahl', plan(fool, 'netflix', {}, 'movie').schedule.episodeCount === undefined)
 }
 
+/** Mutationsprobe N-600: Grenzen, Zählung und Beobachtungen von `schreibeKatalogRelease`; die Soll-Werte stehen als Literale da. */
+function grenzenUndBeobachtungen(): void {
+  console.log('\nGrenzen, Zählung und Beobachtungen:')
+  const start = '2026-10-18'
+  const plan = (zahl: number, o: Partial<Release['schedule']> = {}) => ({ firstEpisodeDate: start, episodeCount: zahl, ...o }) as Release['schedule']
+  const folgen = (nummern: number[], zahl: number, o: Partial<ReleaseEvent> = {}) => nummern.map((n) => ev('w', n, { episodeCount: zahl, ...o }))
+  const lauf = (events: ReleaseEvent[], releases: Release[], belege: KatalogBelege = OHNE, beob?: Beobachtungen) => {
+    const anzahl = schreibeKatalogRelease(events, releases, belege, beob)
+    return { anzahl, katalog: events.map((e) => e.katalog) }
+  }
+  const alle = (k: (string | undefined)[], wert: string | undefined) => k.length > 0 && k.every((x) => x === wert)
+  const batchEv = (o: Partial<ReleaseEvent> = {}) => ev('b', undefined, { releaseType: 'batch', episodeCount: 13, ...o })
+  const batchRel = (o: Partial<Release> = {}) => rel('b', { releaseType: 'batch', ...o })
+
+  pruefe('Die Schwelle ist 3 Folgen', KATALOG_MIN_FOLGEN === 3)
+  pruefe('Batch mit genau 3 Folgen ist ein Katalog-Release (Grenze zählt mit)', batch(3) === 'abgeleitet', batch(3))
+  pruefe('gegenprobe: Batch-Termin einer TV-Sichtung ist keiner', lauf([batchEv({ sichtung: true })], [batchRel()]).katalog[0] === undefined)
+  pruefe('gegenprobe: Batch-Termin auf Fernsehen ist keiner', lauf([batchEv({ platform: 'tv' })], [batchRel()]).katalog[0] === undefined)
+  pruefe('gegenprobe: Batch-Termin mit „im Angebot seit“ am Release ist keiner', lauf([batchEv()], [batchRel({ dateMeaning: 'available-from' })]).katalog[0] === undefined)
+
+  const drei = lauf(folgen([1, 2, 3], 3), [rel('w', { schedule: plan(3) })])
+  pruefe('Wochen-Release mit genau 3 Folgen am Starttag: abgeleitet, 3 Termine gezählt', alle(drei.katalog, 'abgeleitet') && drei.anzahl === 3, drei)
+  const ab5 = lauf(folgen([5, 6, 7], 7), [rel('w', { schedule: plan(7, { firstEpisodeNumber: 5 }) })])
+  pruefe('Wochen-Release ab Folge 5 (Staffel 2 zählt fort): Folgen 5 bis 7 am Starttag sind einer', alle(ab5.katalog, 'abgeleitet') && ab5.anzahl === 3, ab5)
+  const angebot = lauf(folgen([1, 2, 3], 3), [rel('w', { dateMeaning: 'available-from', schedule: plan(3) })])
+  pruefe('gegenprobe: Wochen-Release mit „im Angebot seit“ ist keiner', alle(angebot.katalog, undefined) && angebot.anzahl === 0, angebot)
+  const alsBatch = lauf(folgen([1, 2, 3], 3), [rel('w', { releaseType: 'batch', schedule: plan(3) })])
+  pruefe('gegenprobe: Release vom Typ Batch mit Wochen-Terminen geht den Wochen-Weg nicht', alle(alsBatch.katalog, undefined) && alsBatch.anzahl === 0, alsBatch)
+  const einzeln = lauf(folgen([1], 14), [rel('w', { schedule: plan(14) })])
+  pruefe('gegenprobe: eine einzelne Wochenfolge am Starttag ist keiner (und wirft nicht)', alle(einzeln.katalog, undefined) && einzeln.anzahl === 0, einzeln)
+  const doppelt = lauf(folgen([1, 2], 2), [rel('w', { schedule: plan(2) })])
+  pruefe('gegenprobe: ein Wochen-Release mit nur 2 Folgen ist eine Doppelfolge', alle(doppelt.katalog, undefined) && doppelt.anzahl === 0, doppelt)
+  const zweimal = lauf(folgen([1, 2, 3, 3], 3), [rel('w', { schedule: plan(3) })])
+  pruefe('gegenprobe: dieselbe Folge zweimal am Starttag (4 Termine, 3 Folgen) ist keiner', alle(zweimal.katalog, undefined) && zweimal.anzahl === 0, zweimal)
+  const luecke = lauf(folgen([1, 2, 3, 5], 4), [rel('w', { schedule: plan(4) })])
+  pruefe('gegenprobe: Folge 4 fehlt, Folge 5 liegt über der Zahl: kein Katalog-Release', alle(luecke.katalog, undefined) && luecke.anzahl === 0, luecke)
+
+  const keiner = lauf([batchEv()], [batchRel()], TEIL)
+  pruefe('Rückgabe: 0, wenn nichts gesetzt wird (Handdatei „teil“)', keiner.anzahl === 0 && alle(keiner.katalog, undefined), keiner)
+  const eins = lauf([batchEv()], [batchRel()])
+  pruefe('Rückgabe: ein Batch-Termin zählt 1', eins.anzahl === 1 && alle(eins.katalog, 'abgeleitet'), eins)
+  const zwei = lauf([batchEv(), batchEv({ releaseSlug: 'c', id: 'c@alle' })], [batchRel(), rel('c', { releaseType: 'batch' })])
+  pruefe('Rückgabe: zwei Release-Tage zählen zusammen 2', zwei.anzahl === 2, zwei)
+
+  const beobachtet = (am: string, folge: number, slug = 'b'): Beobachtungen => new Map([[slug, [{ am, folge }]]])
+  const urteil = (beob: Beobachtungen) => lauf([batchEv()], [batchRel()], OHNE, beob).katalog[0]
+  pruefe('Beobachtung: letzte Folge (13) am Starttag gesehen — belegt', urteil(beobachtet(start, 13)) === 'belegt', urteil(beobachtet(start, 13)))
+  pruefe('Beobachtung: Folge über der Zahl am Vortag — belegt', urteil(beobachtet('2026-10-17', 14)) === 'belegt')
+  pruefe('gegenprobe: erst am Tag nach dem Start gesehen — bleibt abgeleitet', urteil(beobachtet('2026-10-19', 13)) === 'abgeleitet')
+  pruefe('gegenprobe: am Starttag nur 12 von 13 Folgen gesehen — bleibt abgeleitet', urteil(beobachtet(start, 12)) === 'abgeleitet')
+  pruefe('gegenprobe: Beobachtung eines anderen Releases zählt nicht', urteil(beobachtet(start, 13, 'andere')) === 'abgeleitet')
+  const woche3 = lauf(folgen([1, 2, 3], 3), [rel('w', { schedule: plan(3) })], OHNE, beobachtet(start, 3, 'w'))
+  pruefe('Beobachtung am Wochen-Release mit allen 3 Folgen am Starttag — belegt', alle(woche3.katalog, 'belegt'), woche3)
+  const handBelegt = lauf([batchEv()], [batchRel()], BELEGT, beobachtet('2026-10-19', 1))
+  pruefe('Handdatei „belegt“ gilt auch ohne passende Beobachtung', alle(handBelegt.katalog, 'belegt'), handBelegt)
+}
+
 /** Die Handdatei selbst: gültig, und jede Kennung steht einmal da. */
 function handdatei(): void {
   console.log('\nHanddatei data/katalog-release-von-hand.yaml:')
@@ -123,6 +181,7 @@ function handdatei(): void {
 katalogRelease()
 befundeDesPruefers()
 komplettstart()
+grenzenUndBeobachtungen()
 handdatei()
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(verletzt ? 1 : 0)

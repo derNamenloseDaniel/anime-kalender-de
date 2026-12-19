@@ -7,6 +7,7 @@
  * Aufruf: `node extension/amazon-erwartung-briefkasten.test.cjs`
  */
 const { lies, element, sandkasten, durchlaufen, laufen } = require('./test-kulisse-amazon.cjs')
+const { amazonQuellen } = require('./test-lader.cjs')
 
 const fehler = []
 function pruefe(name, bedingung, gefunden) {
@@ -17,7 +18,7 @@ function pruefe(name, bedingung, gefunden) {
 
 const SUCHE = 'https://www.amazon.de/s?k=Fischen+Impossible&i=instant-video'
 const PFAD = '/gp/video/detail/B01MSMV5MA'
-const QUELLEN = ['box.js', 'melde-sperre.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-stand.js', 'prime-region.js', 'prime-titel-abgleich.js', 'prime-briefkasten.js', 'amazon-knopf-zeichnen.js', 'amazon.js'].map(lies)
+const QUELLEN = ['box.js', 'melde-sperre.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-stand.js', 'prime-region.js', 'prime-titel-abgleich.js', 'prime-briefkasten.js', ...amazonQuellen()].map(lies)
 
 /** Lädt amazon.js; `antwort` ist, was der Briefkasten auf jeden Abruf zurückgibt. Liefert `lage()` vor/nach dem Durchlauf. */
 function lade(antwort, stand = {}) {

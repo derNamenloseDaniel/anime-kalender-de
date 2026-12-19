@@ -55,6 +55,8 @@ interface Kulisse {
   antwort: 'fremd' | 'treffer-mit-angebot' | 'treffer-leer' | 'nichts'
   /** Je Titelabruf (in Reihenfolge) `true` = Fehler „429 …“; darüber hinaus Erfolg. */
   sperren?: boolean[]
+  /** Falsche Uhr: je Pause vergehen so viele Sekunden (sonst läuft die echte Uhr). */
+  sekundenJePause?: number
 }
 
 interface Ergebnis {
@@ -97,7 +99,8 @@ async function lauf(k: Kulisse, args: string[]): Promise<Ergebnis> {
   console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
   console.warn = (...a: unknown[]) => void zeilen.push(a.join(' '))
   try {
-    await main(args, { abruf, pause: async () => void pausen++ })
+    const uhr = k.sekundenJePause === undefined ? undefined : () => 1_800_000_000_000 + pausen * k.sekundenJePause! * 1000
+    await main(args, { abruf, pause: async () => void pausen++, ...(uhr ? { jetzt: uhr } : {}) })
   } finally {
     console.log = log
     console.warn = warnung
@@ -167,6 +170,18 @@ const zwei = await lauf({ titles: sechs, antwort: 'treffer-mit-angebot', sperren
 pruefe('429: zwei Sperren in Folge beenden den Lauf nicht (N-1)', !zwei.zeilen.some((z) => /Sperren in Folge/.test(z)) && zwei.titelAbrufe === 6 && Object.keys(zwei.bestand).length === 4, [zwei.titelAbrufe, Object.keys(zwei.bestand)])
 const reset = await lauf({ titles: sechs, antwort: 'treffer-mit-angebot', sperren: [true, true, false, true, true] }, ['--limit', '6', '--alter', '0'])
 pruefe('429: ein Erfolg dazwischen setzt den Zähler zurück, alle sechs Titel werden gefragt', !reset.zeilen.some((z) => /Sperren in Folge/.test(z)) && reset.titelAbrufe === 6 && Object.keys(reset.bestand).length === 2, [reset.titelAbrufe, Object.keys(reset.bestand)])
+
+/* `--limit auto --budget M`: alle fälligen Titel, soweit M Minuten bei 1,3 s je Titel reichen (1 Minute = 46); Frist stoppt die Schleife und der Stand wird geschrieben. */
+const wenige = await lauf({ titles: [film(900101, 101), film(900102, 102), film(900103, 103)], antwort: 'treffer-mit-angebot' }, ['--limit', 'auto', '--budget', '1', '--alter', '0'])
+pruefe('auto: weniger fällige als Budget → alle drei geholt', Object.keys(wenige.bestand).length === 3, Object.keys(wenige.bestand))
+const viele = await lauf({ titles: Array.from({ length: 60 }, (_, i) => film(900200 + i, 200 + i)), antwort: 'treffer-mit-angebot' }, ['--limit', 'auto', '--budget', '1', '--alter', '0'])
+pruefe('auto: mehr fällige als Budget → genau 46 (60 s / 1,3 s)', Object.keys(viele.bestand).length === 46, Object.keys(viele.bestand).length)
+const langsam = await lauf({ titles: Array.from({ length: 10 }, (_, i) => film(900300 + i, 300 + i)), antwort: 'treffer-mit-angebot', sekundenJePause: 30 }, ['--limit', 'auto', '--budget', '1', '--alter', '0'])
+const langsamN = Object.keys(langsam.bestand).length
+pruefe('auto: Frist stoppt die Schleife (1 bis 4 von 10), Stand ist geschrieben', langsamN >= 1 && langsamN <= 4, langsamN)
+pruefe('auto: Frist meldet „Zeitbudget abgelaufen“', langsam.zeilen.some((z) => /Zeitbudget abgelaufen/.test(z)), langsam.zeilen)
+const fest = await lauf({ titles: Array.from({ length: 10 }, (_, i) => film(900400 + i, 400 + i)), antwort: 'treffer-mit-angebot', sekundenJePause: 30 }, ['--limit', '10', '--budget', '1', '--alter', '0'])
+pruefe('fester Wert: keine Frist, alle zehn geholt', Object.keys(fest.bestand).length === 10, Object.keys(fest.bestand).length)
 
 process.chdir(tmpdir())
 rmSync(wurzel, { recursive: true, force: true, maxRetries: 3 })

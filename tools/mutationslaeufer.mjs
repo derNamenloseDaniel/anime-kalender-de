@@ -4,7 +4,10 @@
  * Testbefehl(e) laufen lassen, Dateien aus der Kopie zurücksetzen. Rot = entdeckt, GRÜN = überlebt.
  *
  * Aufruf: node tools/mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test "<befehl>" …]
- *           [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]
+ *           [--cwd <ordner>] [--timeout <sek>] [--frist <sek>] [--log <ordner>] [--json <datei>]
+ * --frist <sek> (N-686): Gesamtfrist ab Start des Läufers (Grundlauf eingerechnet); vor jedem nächsten Mutanten wird sie geprüft, ist sie abgelaufen, stoppt der Läufer,
+ *   spielt die Dateien zurück und gibt die Teil-Zusammenfassung aus (gelaufen n von m, rot, überlebt, ungeprüft, Namen der ungeprüften; mit --json die Liste mit
+ *   ergebnis „ungeprüft“), Exit 3. Ein gerade laufender Mutant läuft bis zu seinem --timeout zu Ende (keine Unterbrechung mittendrin). Ohne --frist unbegrenzt.
  * --json <datei>: schreibt nach dem Lauf eine JSON-Liste, je Mutant in Listenreihenfolge { name, datei, zeile, ergebnis, kontrolle, faengt, detail, dauerMs }
  *   (nur dort, wo der Aufrufer sie hinlegt). ergebnis ist das Urteil des Läufers unverändert („rot“, „GRÜN“ = überlebt, „nicht gefunden“, „mehrdeutig“,
  *   „wirkungslos“, „unbrauchbar“); ein Zeitlimit steht als detail „Zeitlimit“ bei „rot“. datei/zeile: erste Änderung, null bei der Kontrolle.
@@ -37,7 +40,7 @@
  *   --json trägt das Feld je Eintrag (Begründung oder null), ergebnis bleibt das Urteil („GRÜN“).
  * Abbruch (N-608): bei SIGINT/SIGTERM/SIGBREAK/SIGHUP (auch das Zeitlimit des Aufrufers) spielt der Läufer die Dateien zurück, gibt eine Teil-Zusammenfassung aus
  *   (gelaufen, rot, überlebt, ungeprüft, Liste der ungeprüften Namen) und schreibt mit --json die Liste mit ergebnis „ungeprüft“ für die nicht gelaufenen; Exit 130 (kein Grün).
- * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/ oder im Arbeitsbaum, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
+ * Exit 0 alle rot (Kontrollen grün), 3 Frist (--frist) abgelaufen, nicht alle Mutanten gelaufen (ungeprüft ist kein Grün; ein Exit 3 sagt nichts über die gelaufenen aus, die stehen im Teilbericht), 1 Überlebende/unbrauchbare/Schreiber in data/ oder im Arbeitsbaum, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -278,8 +281,8 @@ export async function probiereTests(tests, cwd, timeout) {
  * (sparse-checkout), ein Import des Nachbarn bräuchte eine Workflow-Änderung. Gleiche Regel wie flags-pruefen.mjs (Test: tools/werkzeug-flags.test.mjs).
  * `--help`/`-h` zeigt die Nutzung (Exit 0), ein unbekanntes Flag (`-` plus Buchstabe oder Strich) endet mit Exit 2, bevor eine Datei gelesen oder mutiert wird.
  */
-const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]'
-const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--log": 1, "--json": 1 }
+const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--frist <sek>] [--log <ordner>] [--json <datei>]'
+const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--frist": 1, "--log": 1, "--json": 1 }
 export function flagWache(argv) {
   let unbekannt = null
   for (let i = 0; i < argv.length; i++) {
@@ -297,12 +300,13 @@ export function flagWache(argv) {
 }
 
 function parseArgs(argv) {
-  const opt = { tests: [], timeout: 300, cwd: process.cwd(), log: "", json: "", liste: "" }
+  const opt = { tests: [], timeout: 300, frist: null, start: Date.now(), cwd: process.cwd(), log: "", json: "", liste: "" }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === "--test") opt.tests.push(argv[++i] ?? "")
     else if (a === "--cwd") opt.cwd = resolve(argv[++i] ?? ".")
     else if (a === "--timeout") opt.timeout = Number(argv[++i])
+    else if (a === "--frist") opt.frist = Number(argv[++i])
     else if (a === "--log") opt.log = resolve(argv[++i] ?? ".")
     else if (a === "--json") opt.json = resolve(argv[++i] ?? ".")
     else opt.liste = a
@@ -500,6 +504,9 @@ export function abbruchBericht(mutanten, zeilen, signal) {
   }
 }
 
+// Gesamtfrist (N-686): abgelaufen, sobald seit dem Start `fristSek` Sekunden vergangen sind; ohne Frist (null) nie.
+export const fristAbgelaufen = (startMs, jetztMs, fristSek) => fristSek !== null && jetztMs - startMs >= fristSek * 1000
+
 // Teilbericht (Text und, mit --json, die Liste) ausgeben.
 // N-623: ein nicht beschreibbarer --json-Pfad darf den Exit nicht durch eine Ausnahme ersetzen (Hinweis des Prüfers zu PR 7331).
 function gibTeilberichtAus(b, jsonPfad) {
@@ -522,6 +529,7 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen
     }
   }
   for (const m of mutanten) {
+    if (fristAbgelaufen(opt.start, Date.now(), opt.frist)) break
     const beginn = Date.now()
     const alle = testsVon(m, opt)
     const tests = laufbareTests(alle, hatClaude)
@@ -710,8 +718,8 @@ export async function main(argv) {
   const ende = flagWache(argv)
   if (ende !== null) return ende
   const opt = parseArgs(argv)
-  if (!opt.liste || !(opt.timeout > 0)) {
-    console.error('Aufruf: mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]')
+  if (!opt.liste || !(opt.timeout > 0) || (opt.frist !== null && !(opt.frist > 0))) {
+    console.error(`Aufruf: ${NUTZUNG}`)
     return 2
   }
   const mutanten = kontrollenMitTests(normalisiereListe(parseListeText(readFileSync(normalisierePfad(opt.liste, process.cwd(), process.platform), "utf8"))), opt.tests)
@@ -743,6 +751,10 @@ export async function main(argv) {
   registriereSignale(process, { kinder: laufendeKinder, beendeBaum, zuruecksetzen, zusammenfassung, exit: (code) => process.exit(code) })
   try {
     if (!(await lauf(opt, mutanten, originale, undefined, zeilen))) return 2
+    if (zeilen.length < mutanten.length) {
+      gibTeilberichtAus(abbruchBericht(mutanten, zeilen, `Frist (${opt.frist} s)`), opt.json)
+      return 3
+    }
     const md = tabelle(zeilen)
     if (opt.log) writeFileSync(join(opt.log, "tabelle.md"), `${md}\n`)
     if (opt.json) writeFileSync(opt.json, `${JSON.stringify(jsonEintraege(zeilen), null, 2)}\n`)

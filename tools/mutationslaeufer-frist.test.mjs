@@ -1,4 +1,5 @@
 // Test für N-608: tools/mutationslaeufer.mjs gibt bei Abbruch (Signal) eine Teil-Zusammenfassung aus und kennt Mutanten mit `gleichwertig`.
+// N-686: dazu die Gesamtfrist `--frist` (Exit 3, Teilbericht; greift / greift nicht / ungültig).
 // Aufruf: node tools/mutationslaeufer-frist.test.mjs [läufer.mjs]
 // Kulisse unter os.tmpdir(); der Läufer läuft als eigener Prozess (echter Aufrufer, echtes Signal), nie ein Baustein allein.
 // Glieder je Rolle (mindestens zwei): gleichwertig überlebt, gleichwertig rot, normal überlebt, normal rot, Abbruch mit und ohne --json.
@@ -8,7 +9,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { abbruchBericht, beiSignal, normalisiereListe } from "./mutationslaeufer.mjs"
+import { abbruchBericht, beiSignal, fristAbgelaufen, normalisiereListe } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -24,6 +25,7 @@ const QUELLE = [
   "export const SPAET = 9",
   "export const SPAET2 = 10",
   "export const HANG = 0",
+  "export const LANGSAM = 0",
   "export function f() {",
   "  return 1",
   "}",
@@ -36,7 +38,7 @@ writeFileSync(join(ordner, "a.mjs"), QUELLE)
 // Der Test ist rot, wenn f/g geändert sind; bei `HANG = 1` hängt er (Abbruch-Fall) und legt vorher seine PID ab.
 writeFileSync(
   join(ordner, "test.mjs"),
-  'import { readFileSync, writeFileSync } from "node:fs"\nimport { f, g } from "./a.mjs"\nif (f() !== 1 || g() !== 2) process.exit(1)\nif (readFileSync("a.mjs", "utf8").includes("HANG = 1")) {\n  writeFileSync("hang.pid", String(process.pid))\n  setInterval(() => {}, 1000)\n}\n',
+  'import { readFileSync, writeFileSync } from "node:fs"\nimport { f, g } from "./a.mjs"\nif (f() !== 1 || g() !== 2) process.exit(1)\nif (readFileSync("a.mjs", "utf8").includes("LANGSAM = 1")) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2500)\nif (readFileSync("a.mjs", "utf8").includes("HANG = 1")) {\n  writeFileSync("hang.pid", String(process.pid))\n  setInterval(() => {}, 1000)\n}\n',
 )
 const TESTS = [`${knoten} test.mjs`]
 const m = (name, suche, ersetze, extra = {}) => ({ name, datei: "a.mjs", suche, ersetze, tests: TESTS, ...extra })
@@ -195,6 +197,53 @@ try {
     }
     assert.ok(!existsSync(join(ordner, "gibt-es-nicht")), "Ordner wurde nicht angelegt")
   }
+  // 10. fristAbgelaufen (rein, Soll-Literale): greift ab genau der Frist, nie ohne Frist (zwei Glieder je Rolle).
+  assert.equal(fristAbgelaufen(1000, 1999, 1), false)
+  assert.equal(fristAbgelaufen(1000, 2000, 1), true)
+  assert.equal(fristAbgelaufen(0, 499, 0.5), false)
+  assert.equal(fristAbgelaufen(0, 500, 0.5), true)
+  assert.equal(fristAbgelaufen(0, 9999999, null), false)
+  assert.equal(fristAbgelaufen(5, 5, null), false)
+
+  // 11. --frist im Prozess, Frist greift: der langsame Mutant (2,5 s) läuft über die Frist von 1 s hinaus, danach stoppt der Läufer mit Exit 3,
+  // die drei letzten Mutanten stehen als ungeprüft im Teilbericht (Text und --json), die Datei ist bytegleich zurückgespielt.
+  const langsam = m("langsam: LANGSAM", "LANGSAM = 0", "LANGSAM = 1", { gleichwertig: BEGRUENDUNG })
+  const frist1 = join(ordner, "frist1.json")
+  const greift = fahre([kontrolle, rotA, langsam, lebtA, lebtB, rotB], ["--frist", "1", "--json", frist1])
+  assert.equal(greift.exit, 3, greift.aus)
+  assert.match(greift.aus, /ABGEBROCHEN durch Frist \(1 s\): [1-5] von 6 gelaufen, [1-5] ungeprüft \(ungeprüft ist kein Grün\)/, greift.aus)
+  assert.match(greift.aus, /^Ungeprüft: (.*; )?überlebt A: NEBEN; überlebt B: NEBEN2; rot B: g gibt 3$/m, greift.aus)
+  assert.match(greift.aus, /^Überlebende: 0 von [1-3]$/m, "ungeprüfte Mutanten zählen nicht als überlebt")
+  const fj = JSON.parse(readFileSync(frist1, "utf8"))
+  assert.equal(fj.length, 6)
+  assert.deepEqual(fj.slice(3).map((x) => [x.name, x.ergebnis]), [["überlebt A: NEBEN", "ungeprüft"], ["überlebt B: NEBEN2", "ungeprüft"], ["rot B: g gibt 3", "ungeprüft"]])
+  assert.match(fj[3].detail, /Frist \(1 s\)/)
+  unversehrt()
+  // Zweites Glied: ein schon überlebender Mutant vor dem langsamen ändert nichts am Exit 3 (ungeprüft ist kein Grün und kein Überlebenden-Urteil).
+  const greift2 = fahre([kontrolle, lebtA, langsam, lebtB, rotB], ["--frist", "1"])
+  assert.equal(greift2.exit, 3, greift2.aus)
+  assert.match(greift2.aus, /^Ungeprüft: (.*; )?überlebt B: NEBEN2; rot B: g gibt 3$/m, greift2.aus)
+  unversehrt()
+
+  // 12. Frist greift nicht: alle laufen, Exit wie ohne Frist (0 bei lauter roten, 1 bei einem Überlebenden), kein Teilbericht.
+  const reicht = fahre([kontrolle, rotA, rotB], ["--frist", "600"])
+  assert.equal(reicht.exit, 0, reicht.aus)
+  assert.match(reicht.aus, /^Überlebende: 0 von 2$/m, reicht.aus)
+  assert.doesNotMatch(reicht.aus, /ABGEBROCHEN|Ungeprüft/)
+  const reicht2 = fahre([kontrolle, rotA, lebtA], ["--frist", "600"])
+  assert.equal(reicht2.exit, 1, reicht2.aus)
+  assert.match(reicht2.aus, /^Überlebende: 1 von 2$/m, reicht2.aus)
+  assert.doesNotMatch(reicht2.aus, /ABGEBROCHEN/)
+  unversehrt()
+
+  // 13. Ungültige Frist (0, kein Zahlenwert, negativ): Exit 2 mit Aufruftext (der Wert gilt nicht als Liste oder als unbekanntes Flag), nichts mutiert.
+  for (const wert of ["0", "abc", "-5"]) {
+    const kaputt = fahre([kontrolle, rotA], ["--frist", wert])
+    assert.equal(kaputt.exit, 2, kaputt.aus)
+    assert.match(kaputt.aus, /Aufruf: mutationslaeufer\.mjs .*\[--frist <sek>\]/, kaputt.aus)
+    assert.doesNotMatch(kaputt.aus, /unbekanntes Flag/)
+  }
+  unversehrt()
   console.log("mutationslaeufer-frist.test: ok")
 } finally {
   rmSync(ordner, { recursive: true, force: true })

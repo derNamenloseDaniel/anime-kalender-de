@@ -18,6 +18,7 @@ try {
   const skript = kopiere(wurzel, 'tools/melder-leiste-pruefen.cjs')
   for (const d of DATEIEN) kopiere(wurzel, `extension/${d}.js`)
   kopiere(wurzel, 'extension/manifest.json')
+  kopiere(wurzel, 'extension/test-lader.cjs')
 
   /** Ändert genau eine Stelle (`alt` einmal vorhanden), fährt das Werkzeug, stellt die Datei danach wieder her. */
   const mit = (datei, alt, neu, alle = false) => {

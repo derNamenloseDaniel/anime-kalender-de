@@ -49,3 +49,8 @@ export function katalogHinweise(git, basis, kandidat, mitKatalog) {
   const titel = JSON.parse(git('show', `${basis}:public/data/titles.json`))
   return katalogZeilen(nurKatalog(kennungen, titel.map((t) => t.id)), mitKatalog)
 }
+
+/** Gibt die Hinweise zeilenweise über `ausgabe` aus; so ruft `bau-vergleich.mjs` sie auf. */
+export function katalogHinweiseAusgeben(git, basis, kandidat, mitKatalog, ausgabe) {
+  for (const zeile of katalogHinweise(git, basis, kandidat, mitKatalog)) ausgabe(zeile)
+}

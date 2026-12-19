@@ -54,7 +54,7 @@ import { glatt } from './bau-vergleich-glatt.mjs'
 import { logge } from './bau-vergleich-log.mjs'
 import { versorgeModule } from './bau-vergleich-module.mjs'
 import { beschreibeDatei } from './bau-vergleich-stand.mjs'
-import { katalogHinweise } from './bau-vergleich-katalog.mjs'
+import { katalogHinweiseAusgeben } from './bau-vergleich-katalog.mjs'
 import { basisRotMeldung } from './bau-vergleich-protokoll.mjs'
 import { raeumeVerwaisteBaeume } from './bau-vergleich-reste.mjs'
 import { raeumeAlteAblagen } from './bau-vergleich-grenze.mjs'
@@ -181,7 +181,7 @@ const b = baueOderBeende(kandidat, basis)
 logge('Bau B (Kandidat) fertig, Vergleich beginnt')
 meldeWiderspruchWarnungen('Basis', a)
 meldeWiderspruchWarnungen('Kandidat', b)
-for (const zeile of katalogHinweise(git, basis, kandidat, Boolean(KATALOG_CACHE))) console.log(zeile)
+katalogHinweiseAusgeben(git, basis, kandidat, Boolean(KATALOG_CACHE), console.log)
 /** Alle Dateien unter `ordner`, relativ und mit `/` — ohne `diff`, das es unter Windows nicht gibt. */
 function dateienUnter(ordner) {
   return readdirSync(ordner, { recursive: true, withFileTypes: true })

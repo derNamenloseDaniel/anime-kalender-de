@@ -48,9 +48,9 @@ const ZEITRAUM = new RegExp(`(?:(?:Anfang|Mitte|Ende|Frühjahr|Frühling|Sommer|
  * Der Zeitraum aus dem Termin-Kontext: hinter „Release:“, sonst das ganze Zitat, Titel in »…« nie („»Gundam 2020« Disc-Release: 2027“).
  * Nennt der Kontext zwei verschiedene Jahre, ist der Zeitraum nicht belegt: kein Feld, die Ankündigung gilt dann ein Jahr ab Quelle.
  */
-export function zeitraumAus(zitat: string): string | undefined {
-  const rein = ohneOmuTag(zitat)
-  const kontext = (rein.split(/Release:/i)[1] ?? rein).replace(/»[^«]*«/g, '')
+export function zeitraumAus(roh: string): string | undefined {
+  const zitat = ohneOmuTag(roh)
+  const kontext = (zitat.split(/Release:/i)[1] ?? zitat).replace(/»[^«]*«/g, '')
   if (new Set(kontext.match(/20\d\d/g)).size > 1) return undefined
   return kontext.match(ZEITRAUM)?.[0]
 }

@@ -480,6 +480,7 @@ pipeline/check-jw-verfehlt-nachfrage.ts
 pipeline/check-jw-vertrauen.ts
 pipeline/check-jw-wiedervorlage.ts
 pipeline/check-kachel-anbieter.ts
+pipeline/check-kachel-bild.ts
 pipeline/check-kachel-buendel.ts
 pipeline/check-kachel-favorit-render.ts
 pipeline/check-kachel-favorit.ts
@@ -761,6 +762,7 @@ pipeline/check-rohfolgen-cartoons.ts
 pipeline/check-rohfolgen-doppelte.ts
 pipeline/check-rohfolgen-staffelmisch.ts
 pipeline/check-rohfolgen-titelwahl.ts
+pipeline/check-routen-daten.ts
 pipeline/check-rtlplus-gattung.ts
 pipeline/check-rtlplus-gezielt.ts
 pipeline/check-rtlplus-gezielt-lauf.ts

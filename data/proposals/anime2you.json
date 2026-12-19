@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-19T18:03:41.993Z",
+  "scrapedAt": "2026-12-19T19:01:55.172Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -72,25 +72,6 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei Anime-Neuzugänge ab sofort kostenlos bei Joyn verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
-      "publishedAt": "2026-12-19",
-      "category": "streaming",
-      "platforms": [
-        "joyn"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "zeiten": [
-        {
-          "tag": "freitag",
-          "zeit": "23:50",
-          "satz": "ntlich) »My Hero Academia: Heroes Rising« »Chainsaw Man« Episoden: 1 von 12 Sprache: Deutsch Hinweis: Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (freitags um 23:50 Uhr) Stream: Joyn (kostenlos) Handlung: Der"
-        }
-      ],
       "alreadyCurated": false
     },
     {
@@ -307,18 +288,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/",
-      "publishedAt": "2026-12-16",
-      "category": "streaming",
-      "platforms": [
-        "primevideo"
-      ],
-      "dates": [],
-      "dub": "ja",
       "alreadyCurated": false
     },
     {

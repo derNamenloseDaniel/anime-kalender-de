@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 30
     env:
       LAUF_ZWECK: "Liest die Befunde der Wachen und beurteilt sie (vier Fragen)"
-      LAUF_ZIEL: "Eintrag in daniel-zum-abarbeiten/00-wache-auswertung.md"
+      LAUF_ZIEL: "Eintrag in daniel-zum-abarbeiten/archiv/wache-auswertung/ (Monatsdatei)"
     steps:
       - uses: actions/checkout@v4
         with:

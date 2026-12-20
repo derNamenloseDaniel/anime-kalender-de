@@ -424,7 +424,7 @@ for (const p of ['web/src/x.ts', 'tools/zug.mjs', 'pipeline/build.ts', '.github/
   pruefe(`istDatenAppPfad: ${p} → nein`, istDatenAppPfad(p) === false)
 }
 pruefe('DATEN_APP_DATEIEN: 108 Dateien unter data/ und 3 Wache-Dateien, keine außerhalb', DATEN_APP_DATEIEN.size === 111 && [...DATEN_APP_DATEIEN].filter((d) => d.startsWith('data/')).length === 108 && [...DATEN_APP_DATEIEN].every((d) => /^(data\/[a-z0-9-]+\.jsonl?|daniel-zum-abarbeiten\/00-[A-Za-z-]+\.md)$/.test(d)), DATEN_APP_DATEIEN.size)
-pruefe('DATEN_APP_ORDNER: genau die vier Ordner', gleich(DATEN_APP_ORDNER, ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', 'data/proposals/']))
+pruefe('DATEN_APP_ORDNER: genau die fünf Ordner', gleich(DATEN_APP_ORDNER, ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', ['daniel-zum-abarbeiten', 'archiv', 'wache-auswertung/'].join('/'), 'data/proposals/']))
 
 const KOPF = 'k'.repeat(40)
 const PR = { number: 101, head: { sha: KOPF } }

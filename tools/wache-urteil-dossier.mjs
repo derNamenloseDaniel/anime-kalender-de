@@ -5,6 +5,7 @@
 import { LIMIT_SKRIPT_MS, LIMIT_STAPEL_MS, mitLimit } from './kind-mit-limit.mjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { rotAlarmText } from './bestand-rot-alarm.mjs'
+import { juengsteEintraege } from './wache-auswertung-dateien.mjs'
 import { mitWiederkehr, warteSynchron } from './wache-dossier-wiederkehr.mjs'
 
 const REPO = process.env.GITHUB_REPOSITORY || 'derNamenloseDaniel/anime-kalender-de'
@@ -102,8 +103,8 @@ function meldungen() {
 }
 
 /** Die jüngsten drei Einträge der Auswertung: damit nichts doppelt gemeldet wird, was schon beurteilt ist. */
-function frueher() {
-  const teile = lies('daniel-zum-abarbeiten/00-wache-auswertung.md').split(/^(?=## )/m).slice(1, 4)
+export function frueher(wurzel = '.') {
+  const teile = juengsteEintraege(3, wurzel)
   return teile.join('\n')
 }
 

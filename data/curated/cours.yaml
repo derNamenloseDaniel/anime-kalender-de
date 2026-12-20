@@ -1,0 +1,19 @@
+# Cours-Tatsachen (Auftrag cours-teile-anzeige-2012, 20.12.2026). Adapter, bis das Feld aus cours-schaetzung-2012 im Zweig zug liegt.
+# art: fortlaufend (am Stück) | geteilt (Split-Cour, Pause). je: Folgen je Cour — immer eine Schätzung (≈), nie belegt.
+# Nur eintragen, was eine Quelle sagt; Zahl je Cour begründet der Eintrag (24 = 12+12 ist bei 2-Cours-Serien die Regel: 32 von 47 TV/ONA ab 2018 mit 22–28 Folgen im Bestand).
+titel:
+- anilistId: 203275
+  titel: "Devils' Crest"
+  art: fortlaufend
+  teile: 2
+  je: 12
+  tv: "Japan: TV ab 08.01.2027 (Tokyo MX, MBS)"
+  belege:
+  - name: Anime News Network
+    datum: '10.11.2026'
+    url: https://www.animenewsnetwork.com/news/2026-11-10/devils-crest-anime-confirms-half-year-run/.243678
+    was: "„two consecutive cours“ angekündigt"
+  - name: Comic Natalie
+    datum: '01.12.2026'
+    url: https://natalie.mu/comic/news/700567
+    was: "TV in Japan ab 08.01.2027"

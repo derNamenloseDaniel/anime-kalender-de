@@ -35,6 +35,7 @@ import { ohneWikiVersatz } from './folgen-wiki-versatz.ts'
 import { staffelnAusReleases } from './folgen-staffeln-aus-releases.ts'
 import { sammelSicht, schreibeFolgenEintrag } from './staffel-folgen-schreiben.ts'
 import type { StaffelSammel } from './staffel-titel.ts'
+import { coursTatsachen } from '../lib/cours.ts'
 import { ladeStaffelGrenzen, letzteFolgen, mitStapelFolgen, offeneStaffeln, staffelFeld, staffelListen, staffelNamen, staffelNamenFeld, zaehleFolgen } from '../lib/pokemon-staffeln.ts'
 import { ladeToggoSeiten, toggoStaffelFeld } from './13-1-toggo-seiten.ts'
 
@@ -173,6 +174,7 @@ export function schreibeFolgenDateien(nachSchnitt: Title[], releasesNachSchnitt:
       de,
       ...(einheitlich ? { min: einheitlich } : {}),
       ...staffelFeld(staffeln, t.id),
+      ...(coursTatsachen().has(t.id) && !staffeln.has(t.id) ? { c: coursTatsachen().get(t.id) } : {}),
       ...staffelNamenFeld(namen, t.id),
       ...toggoStaffelFeld(toggoSeiten, t.id),
       ...(hinweise.some((h) => h.anilistId === t.id) ? { h: hinweise.filter((h) => h.anilistId === t.id).map((h): [number, string] => [h.folge, h.text]) } : {}),

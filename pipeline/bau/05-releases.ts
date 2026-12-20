@@ -1,6 +1,8 @@
 import { schreibeCartoons } from './nebendateien.ts'
 import { type Release, type Schedule, type Title } from '../../shared/types.ts'
 import { warn, ROOT } from '../lib/util.ts'
+import { coursTatsachen } from '../lib/cours.ts'
+import { coursGesamt } from '../../shared/cours.ts'
 import { ankuendigungenLaden, type Ankuendigung } from '../lib/ankuendigungen.ts'
 import { angekuendigterTermin } from './ankuendigungs-termin.ts'
 import { quellenUndTermin } from '../lib/quellen-bindung.ts'
@@ -53,6 +55,14 @@ function ergaenzeFolgenzahl(
     warn(
       `"${entry.slug}": Folgenzahl von AniList verworfen (Titel von ${jpYear}, Release ${releaseYear})`,
     )
+  }
+  /* Cours-Tatsache (`data/curated/cours.yaml`): „zwei Cours am Stück“ ist belegt, die Zahl je Cour eine Schätzung — sie schlägt die Pauschale 12
+     und aniSearchs vorläufige Schätzung (Devils' Crest, 20.12.2026: Panel „8 von ≈ 12“, Finale 15.01.2027, obwohl die Serie zwei Cours läuft). */
+  const cours = title ? coursGesamt(coursTatsachen().get(title.id)) : 0
+  if (!schedule.episodeCount && cours) {
+    schedule.episodeCount = cours
+    schedule.episodeCountSource = 'cours'
+    schedule.episodeCountAssumed = true
   }
   // Zweiter Versuch bei aniSearch, bevor geraten wird.
   const ausAnisearch = schedule.episodeCount ? undefined : anisearchEpisodes(title?.id)

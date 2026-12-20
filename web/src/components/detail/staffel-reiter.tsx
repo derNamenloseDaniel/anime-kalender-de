@@ -66,10 +66,10 @@ export function lageZeile(m: LageMitGrund, t: Translate): string {
 }
 
 /** Tooltip eines Reiters: der Titel, darunter die Zeile zur Marke und bei gestricheltem Rand „gestrichelt = …“. */
-export function reiterTitel(titel: string, lage: LageMitGrund, t: Translate, ohneSynchro = false, nochNichtErschienen = false): string {
+export function reiterTitel(titel: string, lage: LageMitGrund, t: Translate, ohneSynchro = false, nochNichtErschienen = false, hinweis = ''): string {
   /* Ein noch nicht erschienener Teil trägt nur den Künftig-Zusatz, nie „ohne deutsche Synchro“. */
   const zusatz = nochNichtErschienen ? t('detail.reiterNochNichtErschienen') : ohneSynchro ? t('detail.reiterOhneSynchro') : ''
-  return [titel, lageZeile(lage, t), zusatz].filter(Boolean).join('\n')
+  return [titel, lageZeile(lage, t), zusatz, hinweis].filter(Boolean).join('\n')
 }
 
 /** Pfeiltasten, Pos1 und Ende wählen den Nachbarn bzw. ersten/letzten Reiter (Muster „Tabs“ mit sofortiger Wahl). */
@@ -91,7 +91,7 @@ export function ReiterZeile({ reiter, aktiv, kennung, beiWahl }: { reiter: Reite
   const gewaehlterReiter = useRef<HTMLButtonElement>(null)
   useEffect(() => zeigeGewaehlten(zeile.current, gewaehlterReiter.current), [aktiv])
   const lage = usePfeilLage(zeile, reiter.length)
-  const blase = useReiterBlase((i) => (reiter[i] ? reiterTitel(reiter[i].voll ?? `Staffel ${reiter[i].label}`, reiter[i], t) : ''))
+  const blase = useReiterBlase((i) => (reiter[i] ? reiterTitel(reiter[i].voll ?? `Staffel ${reiter[i].label}`, reiter[i], t, false, false, reiter[i].hinweis) : ''))
   const taste = (e: KeyboardEvent<HTMLDivElement>) => {
     const ziel = naechsterReiter(e.key, aktiv, reiter.length)
     if (ziel === undefined) return
@@ -114,10 +114,10 @@ export function ReiterZeile({ reiter, aktiv, kennung, beiWahl }: { reiter: Reite
               aria-selected={gewaehlt}
               aria-controls={`${kennung}-abschnitt`}
               tabIndex={gewaehlt ? 0 : -1}
-              aria-label={`Staffel ${r.label}${r.name ? `: ${r.name}` : ''}${LAGE_WORT[r.lage]}`}
+              aria-label={`${r.geplant ? 'Teil' : 'Staffel'} ${r.label}${r.name ? `: ${r.name}` : ''}${LAGE_WORT[r.lage]}${r.geplant ? ', geschätzt' : ''}`}
               {...blase.an(i)}
               onClick={() => beiWahl(i)}
-              className={reiterKlassen(gewaehlt)}
+              className={teilKlassen(r.geplant, gewaehlt)}
             >
               {gewaehlt && <Akzentstrich />}
               {r.label}
@@ -131,4 +131,9 @@ export function ReiterZeile({ reiter, aktiv, kennung, beiWahl }: { reiter: Reite
       {blase.blase}
     </div>
   )
+}
+
+/** Klassen eines Staffel-Reiters: ein geplanter Cours-Teil (1.2) trägt den gestrichelten Rand wie ein künftiger Reihenteil. */
+export function teilKlassen(geplant: boolean | undefined, gewaehlt: boolean): string {
+  return geplant ? gestrichelt(reiterKlassen(gewaehlt)) : reiterKlassen(gewaehlt)
 }

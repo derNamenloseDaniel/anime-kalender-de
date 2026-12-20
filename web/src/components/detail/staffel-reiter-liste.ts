@@ -15,6 +15,10 @@ export interface Reiter {
   name?: string
   /** Ungekürzter Name aus `sn` für den Tooltip; die Kurzform `name` steht in der Box. */
   voll?: string
+  /** Cours-Teil, der noch nicht läuft (1.2): gestrichelter Reiter, Zahl geschätzt. */
+  geplant?: boolean
+  /** Begründung der Schätzung für den Tooltip (nur geplante Teile). */
+  hinweis?: string
 }
 
 /**
@@ -38,7 +42,14 @@ export function kurzeStaffelNamen(sn: Record<string, string> | undefined): Map<n
 export function reiterVon(abschnitte: StaffelAbschnitt[], releases: Release[], today: string, sn?: Record<string, string>): Reiter[] {
   if (abschnitte.length < 2) return []
   const namen = kurzeStaffelNamen(sn)
-  return abschnitte.map((a) => ({ nr: a.nr, label: String(a.nr), ...staffelLageMitGrund(a.von, a.offen ? undefined : a.bis, a.deutsch > 0, releases, today), name: namen.get(a.nr), voll: sn?.[String(a.nr)] }))
+  return abschnitte.map((a) => ({
+    nr: a.nr,
+    label: a.label ?? String(a.nr),
+    ...staffelLageMitGrund(a.von, a.offen ? undefined : a.bis, a.deutsch > 0, releases, today),
+    name: namen.get(a.nr),
+    voll: sn?.[String(a.nr)] ?? (a.label ? `Teil ${a.label}` : undefined),
+    ...(a.geplant ? { geplant: true, hinweis: a.hinweis } : {}),
+  }))
 }
 
 /** Ohne Wahl des Besuchers: die laufende Staffel, sonst die letzte mit deutscher Folge, sonst die erste. */
@@ -73,6 +84,7 @@ const LAGE_TEXT: Record<StaffelLage, string | undefined> = { laeuft: 'läuft', k
 
 /** Kopfzeile des Abschnitts: „Folge 46–89 · 44 Folgen · alle auf Deutsch“, die offene Staffel „ab Folge 137 · läuft · Deutsch: Fg. 1“. */
 export function abschnittZeile(a: StaffelAbschnitt, lage: StaffelLage, istDeutsch: (nr: number) => boolean): string {
-  const umfang = a.offen ? `ab Folge ${a.von}` : `Folge ${a.von}–${a.bis} · ${translate('kal.folgen', { n: a.folgen.length })}`
+  const ungefaehr = a.label ? '≈ ' : '' // Cours-Teile (1.1, 1.2): die Zahl je Cour ist geschätzt
+  const umfang = a.offen ? `ab Folge ${a.von}` : `Folge ${a.von}–${ungefaehr}${a.bis} · ${ungefaehr}${translate('kal.folgen', { n: a.folgen.length })}`
   return [umfang, LAGE_TEXT[lage], synchroText(a, istDeutsch)].filter(Boolean).join(' · ')
 }

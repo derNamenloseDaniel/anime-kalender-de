@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Windows-Lage nicht gesucht", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": "[join(ordner, 'node_modules', 'npm', 'bin', 'npx-cli.js'), ", "ersetze": "[" }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Linux-Lage nicht gesucht", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": ", join(ordner, '..', 'lib', 'node_modules', 'npm', 'bin', 'npx-cli.js')]", "ersetze": "]" }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Linux-Lage mit falschem Ordner", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": "join(ordner, '..', 'lib',", "ersetze": "join(ordner, 'lib'," }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Rückfall ohne Shell", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": "{ ...optionen, shell: true }", "ersetze": "optionen" }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Rückfall verliert die Optionen", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": "{ ...optionen, shell: true }", "ersetze": "{ shell: true }" }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Umgebungsvariable ignoriert", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": "process.env.AK_NPX_EINSTIEG || ", "ersetze": "" }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Einstieg ohne die Argumente", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": "[einstieg, ...args]", "ersetze": "[einstieg]" }], "tests": ["node tools/npx-start.test.mjs"] },
+  { "name": "npx-start: Befehl im Rückfall nicht npx", "aenderungen": [{ "datei": "tools/npx-start.mjs", "suche": ": ['npx', args,", "ersetze": ": ['npm', args," }], "tests": ["node tools/npx-start.test.mjs"] }
+]

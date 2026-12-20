@@ -42,6 +42,23 @@ export function staffelNachFolgenzahl(e: MitStaffeln, episodes: number | null | 
   return gleich.length === 1 ? gleich[0] : undefined
 }
 
+/**
+ * Warum ein offener Rückfall (alle JustWatch-Staffeln, keine bestimmt) einen Handbeleg verdient, als kurzer Text für die Prüfliste im Baulog; `undefined`, wo
+ * nichts Auffälliges vorliegt. Zwei Gründe: Genau eine JustWatch-Staffel liegt innerhalb von `FOLGEN_ABWEICHUNG` der Folgenzahl, trägt aber eine andere Nummer
+ * (ohne gleiche Nummer ist ein Abstand von zwei Folgen auch Zufall, Yuna & Stitch), oder ein Abo-/Gratis-Angebot steht nur unter einer Staffel anderer Nummer
+ * (Pluto TV bei Zexal, Aniverse Amazon Channel bei Tales of Zestiria the X 2). Keine Datenänderung: Der Weg bleibt, die Zeile nennt ihn zur Entscheidung.
+ */
+export function rueckfallGrund(e: MitStaffeln & { angebote?: (Angebot & { art?: string })[] }, episodes: number | null | undefined, nummer: number | undefined): string | undefined {
+  const gruende: string[] = []
+  const staffeln = e.staffeln ?? []
+  const nah = episodes ? staffeln.filter((s) => !!s.folgen && Math.abs(s.folgen - episodes) <= FOLGEN_ABWEICHUNG) : []
+  if (nah.length === 1 && nah[0].nr !== nummer) gruende.push(`eine Staffel nahe der Folgenzahl, aber Nummer ${nah[0].nr}`)
+  const eigene = staffeln.filter((s) => s.nr === nummer)
+  const fremd = (e.angebote ?? []).filter((a) => !['BUY', 'RENT'].includes(a.art ?? '') && !eigene.some((s) => staffelFuehrt(s, a)) && staffeln.some((s) => s.nr !== nummer && staffelFuehrt(s, a)))
+  if (fremd.length) gruende.push(`Abo/Gratis nur an anderer Staffel: ${[...new Set(fremd.map((a) => a.anbieter))].join(', ')}`)
+  return gruende.length ? gruende.join('; ') : undefined
+}
+
 /** Führt die Staffel das Angebot: dieselbe Adresse oder derselbe Anbieter (die Adresse ist bei Crunchyroll je Staffel eine andere)? */
 export function staffelFuehrt(staffel: Staffel, angebot: Angebot): boolean {
   const name = providerName(angebot.anbieter)

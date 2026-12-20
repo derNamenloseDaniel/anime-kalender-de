@@ -6,10 +6,10 @@
  *
  * Aufruf: `npx tsx pipeline/check-jw-folgenlage.ts`
  */
-import { mitStaffelTreffer, kaufVerworfenZeile, staffelOffenZeile, type StaffelVerworfen } from './bau/11-2-5-wege-nach-begrenzung.ts'
+import { mitStaffelTreffer, kaufVerworfenZeile, staffelOffenZeile, staffelPruefZeile, type StaffelVerworfen } from './bau/11-2-5-wege-nach-begrenzung.ts'
 import { folgenVorDemTitel, reihenVon } from './bau/11-2-9-folgenlage.ts'
 import { staffelnImFolgenbereich } from './lib/jw-folgenlage.ts'
-import { staffelNachFolgenzahl } from './lib/jw-staffel-des-titels.ts'
+import { rueckfallGrund, staffelNachFolgenzahl } from './lib/jw-staffel-des-titels.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -131,6 +131,21 @@ pruefe('Staffel mit gleicher Zahl ohne Angebote: keine Auswahl', nf({ staffeln: 
 pruefe('Folgenzahl nur nah (Chaika 11 gegen 10): keine Auswahl', nf({ staffeln: staffeln([11, [kanal]], [30, [cr]]) }, 10, []) === undefined)
 pruefe('Titel ohne Folgenzahl: keine Auswahl', nf(ygo, undefined, []) === undefined && nf(ygo, 0, []) === undefined)
 pruefe('keine Staffelliste: keine Auswahl', nf({}, 12, []) === undefined)
+
+/* Prüfliste im Baulog (Zexal und Tales of Zestiria nachgebaut): Der Grund steht je Kennung, die Daten bleiben unberührt. */
+console.log('\nPrüfliste der offenen Folgestaffeln:')
+const zexal = new Map([titel(41, 70, 2009, 'Fixture Zexal'), titel(42, 73, 2011, 'Fixture Zexal II'), titel(43, 13, 2013, 'Fixture Zexal III')].map((t) => [t.id, t] as const))
+const jwZ = { 43: { angebote: [pluto, netflix], staffeln: staffeln([146, [pluto]], [12, [netflix]]) } } as never
+const vZ: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+const zAus = mitStaffelTreffer(jwZ, zexal, vZ)
+pruefe('eine Staffel nahe der Folgenzahl unter anderer Nummer (12 gegen 13) und keine Staffel der Nummer 3: beide Gründe, alle Angebote bleiben', vZ.pruefen?.get('43') === 'eine Staffel nahe der Folgenzahl, aber Nummer 2; Abo/Gratis nur an anderer Staffel: Pluto TV, Netflix' && anb(zAus, 43) === 'Pluto TV,Netflix', [...(vZ.pruefen ?? [])])
+pruefe('Prüfzeile nennt Kennung und Grund', staffelPruefZeile('erste Runde', vZ) === 'JustWatch-Staffel offen, zu prüfen (erste Runde): 1 Titel: 43 (eine Staffel nahe der Folgenzahl, aber Nummer 2; Abo/Gratis nur an anderer Staffel: Pluto TV, Netflix)', staffelPruefZeile('erste Runde', vZ))
+pruefe('Prüfzeile ohne Fund nennt 0 Titel', staffelPruefZeile('erste Runde', { angebote: 0, titel: new Set<string>() }) === 'JustWatch-Staffel offen, zu prüfen (erste Runde): 0 Titel')
+const rg = (e: object, n: number | undefined, nr: number | undefined) => rueckfallGrund(e as never, n, nr)
+pruefe('zwei nahe Staffeln: kein Grund der Nähe', rg({ staffeln: staffeln([12, [netflix]], [14, [netflix]]) }, 13, 2) === undefined)
+pruefe('Abo-Angebot an der Staffel der eigenen Nummer: kein Grund', rg({ angebote: [pluto], staffeln: staffeln([30, [pluto]], [20, [pluto]]) }, 25, 2) === undefined)
+pruefe('Kauf ohne Staffel ist keine Auskunft: kein Grund', rg({ angebote: [kauf], staffeln: staffeln([30, [kauf]], [20, []]) }, 25, 2) === undefined)
+pruefe('Staffel nahe mit der Nummer des Titels: kein Grund der Nähe', rg({ staffeln: staffeln([30, []], [12, []]) }, 13, 2) === undefined)
 
 /* Nur der Kauf einer Folgestaffel fällt: der Titel steht trotzdem in der Zählung. */
 const nurKauf = { 195604: { angebote: [cr, kauf], staffeln: staffeln([51, [netflix]], [51, [netflix]], [53, [netflix]], [16, [netflix]], [10, [cr]]) } } as never

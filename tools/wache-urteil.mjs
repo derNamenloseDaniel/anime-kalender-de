@@ -12,9 +12,8 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { sammle } from './wache-urteil-dossier.mjs'
-import { pruefeUrteil, setzeEin } from './wache-urteil-eintrag.mjs'
-
-const AUSWERTUNG = 'daniel-zum-abarbeiten/00-wache-auswertung.md'
+import { pruefeUrteil } from './wache-urteil-eintrag.mjs'
+import { schreibeEintrag } from './wache-auswertung-dateien.mjs'
 
 function sammeln(ordner) {
   mkdirSync(resolve(ordner, 'dossier'), { recursive: true })
@@ -36,8 +35,8 @@ function uebernehmen(ordner) {
     console.log('Lage ruhig: nichts einzutragen.')
     return
   }
-  writeFileSync(AUSWERTUNG, setzeEin(readFileSync(AUSWERTUNG, 'utf8'), ergebnis, new Date()), 'utf8')
-  console.log(`Eintrag oben in ${AUSWERTUNG} gesetzt.`)
+  const pfade = schreibeEintrag(ergebnis, new Date())
+  console.log(`Eintrag oben in ${pfade[0]} gesetzt.`)
 }
 
 const args = process.argv.slice(2)

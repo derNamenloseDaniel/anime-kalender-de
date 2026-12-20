@@ -367,4 +367,28 @@ export default [
     },
     rules: { 'no-undef': 'error' },
   },
+  {
+    // Die Namen aus `disney.js`, die die Prüfliste über `with (welt)` erreicht (`AK_DISNEY_DIALOG_WELT`, in disney.js gefüllt).
+    files: ['**/disney-dialog.js'],
+    languageOptions: {
+      globals: {
+        briefkasten: 'readonly',
+        briefkastenHolen: 'readonly',
+        dialog: 'writable',
+        disneyKasten: 'readonly',
+        istErledigt: 'readonly',
+        meldeWeg: 'readonly',
+        merkeZiel: 'readonly',
+        nachStaffeln: 'readonly',
+        naechsteUebernahme: 'readonly',
+        offeneEintraege: 'readonly',
+        uhrzeit: 'readonly',
+        zeigeErledigte: 'writable',
+        zeigeUebersicht: 'readonly',
+        zeigeZurueck: 'writable',
+        zurueckBis: 'readonly',
+      },
+    },
+    rules: { 'no-undef': 'error' },
+  },
 ]

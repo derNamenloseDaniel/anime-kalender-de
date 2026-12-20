@@ -1,6 +1,6 @@
 /** Test für pipeline/lib/folgenzahl-anilist.ts: AniList löst eine angenommene Folgenzahl nur ab, wo Jahr und Zahl passen. Erfundene Releases, kein Netz. */
 import assert from 'node:assert/strict'
-import { hebeAnnahmeDurchAnilist } from '../pipeline/lib/folgenzahl-anilist.ts'
+import { hebeAnnahmeDurchAnilist, hebeFolgenzahlDurchAnilistAuf } from '../pipeline/lib/folgenzahl-anilist.ts'
 
 const release = (slug, titleId, schedule) => ({
   slug,
@@ -50,5 +50,10 @@ assert.equal(je('ohne-start').episodeCountAssumed, true)
 
 const nochmal = hebeAnnahmeDurchAnilist(releases, titles)
 assert.deepEqual(nochmal, [], 'zweiter Lauf findet nichts mehr')
+
+/* Bau-Schritt hebeFolgenzahlDurchAnilistAuf: dieselbe Ablösung, mit Protokollzeile. */
+const schritt = [release('schritt', 1, {})]
+hebeFolgenzahlDurchAnilistAuf(schritt, titles)
+assert.equal(schritt[0].schedule.episodeCountAssumed, undefined, 'der Bau-Schritt löst ab')
 
 console.log('folgenzahl-anilist.test: ok')

@@ -27,7 +27,7 @@ import { eingearbeiteteAdressen } from './lib/eingearbeitet.ts'
 import type { PlatformId } from '../shared/types.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { ANBIETER_SAMMELARTIKEL, artikelZeilen, leseSammelartikel, zaehleSammelVerwurf, sammelFaellig, type SammelEintrag } from './lib/sammelartikel.ts'
-import { SAMMELARTIKEL, leseVerschiebungstabelle, type Verschiebung } from './lib/disc-verschiebungen.ts'
+import { SAMMELARTIKEL, leseVerschiebungstabelle, verschiebungenFaellig, type Verschiebung } from './lib/disc-verschiebungen.ts'
 import { DISC_UEBERSICHT, leseDiscUebersicht, type DiscZeile } from './lib/disc-uebersicht.ts'
 import { deutschlandBezug, dubBefund, type Sprachbefund } from './lib/sprachbefund.ts'
 import { vorschlaegeMitBestand } from './lib/proposals-bestand.ts'
@@ -135,6 +135,9 @@ export interface Proposal {
   zeiten?: Sendezeit[]
   /** Zeilen eines Sammelartikels „… Blu-ray-Termine verschoben" (`lib/disc-verschiebungen.ts`). */
   verschiebungen?: Verschiebung[]
+  /** Abrufe ohne Tabellenzeile und Tag des letzten (`verschiebungenFaellig`): begrenzt das erneute Holen einer leeren Liste. */
+  verschiebungenVersuche?: number
+  verschiebungenGelesen?: string
   /** Einträge eines Anbieter-Sammelartikels („Netflix: Alle Anime-Neuzugänge …", `lib/sammelartikel.ts`). */
   sammel?: SammelEintrag[]
   /** Wann der Sammelartikel zuletzt gelesen wurde — Anime2You trägt Titel nach. */
@@ -178,11 +181,11 @@ async function artikelText(url: string): Promise<string | undefined> {
  * Sammelartikel „… Blu-ray-Termine verschoben" tragen ihre Termine nur in einer Tabelle, die im
  * Feed-Auszug fehlt. Einmal je Artikel holen — auch für ältere, schon gespeicherte.
  */
-async function verschiebungenNachholen(alle: Proposal[]): Promise<Proposal[]> {
+async function verschiebungenNachholen(alle: Proposal[], heute: string): Promise<Proposal[]> {
   const aus: Proposal[] = []
   let geholt = 0
   for (const p of alle) {
-    if (p.category !== 'disc' || !SAMMELARTIKEL.test(p.articleTitle) || p.verschiebungen || geholt >= 6) {
+    if (p.category !== 'disc' || !SAMMELARTIKEL.test(p.articleTitle) || !verschiebungenFaellig(p, heute) || geholt >= 6) {
       aus.push(p)
       continue
     }
@@ -195,7 +198,8 @@ async function verschiebungenNachholen(alle: Proposal[]): Promise<Proposal[]> {
     }
     const zeilen = leseVerschiebungstabelle(html.slice(html.indexOf('<article'), html.indexOf('</article>')), p.publishedAt)
     log(`Verschiebungen in „${p.articleTitle}": ${zeilen.length} Zeilen`)
-    aus.push({ ...p, verschiebungen: zeilen })
+    /* Eine leere Liste ist „Seite noch ohne Tabelle“, kein Endstand: Der Versuch wird gezählt (`verschiebungenFaellig`). */
+    aus.push({ ...p, verschiebungen: zeilen, ...(zeilen.length ? {} : { verschiebungenVersuche: (p.verschiebungenVersuche ?? 0) + 1, verschiebungenGelesen: heute }) })
   }
   return aus
 }
@@ -340,7 +344,7 @@ const VORSCHLAEGE = 'data/proposals/anime2you.json'
 /** Schreibt die Vorschlagsdatei; der leichte Lauf holt nichts nach und schreibt nur bei neuem Inhalt. */
 async function schreibeVorschlaege(all: Proposal[], verworfen: Map<string, number>, heute: string): Promise<void> {
   /* Die Verschiebungstabelle holt auch der Stundenlauf: Ein Sammelartikel vom Nachmittag (19.12.2026, Artikel 1087082) blieb sonst bis zum Tageslauf um 04:00 UTC ohne Tabelle, und die Claude-Lesung legte am neuen Tag einen zweiten Disc-Eintrag neben den nicht verschobenen Handeintrag. Je Lauf höchstens sechs Abrufe, nur für Sammelartikel ohne Tabelle. */
-  const mitTabelle = await verschiebungenNachholen(all)
+  const mitTabelle = await verschiebungenNachholen(all, heute)
   const fertig = LEICHT ? mitTabelle : await shopTabellenNachholen(await discUebersichtNachholen(await sammelartikelNachholen(mitTabelle, heute), heute), heute)
   if (LEICHT && !vorschlaegeGeaendert(readJson<{ proposals: Proposal[] }>(VORSCHLAEGE, { proposals: [] }).proposals, fertig)) {
     log('Anime2You (leicht): nichts Neues, Datei bleibt unverändert.')

@@ -23,11 +23,11 @@ try {
   assert.deepEqual(leer.lesestapel, { zeilen: 10, lage: 0, protokoll: 0, stand: 0, summe: 0 })
   assert.deepEqual(leer.grosseMd, { grenze: GRENZE, anzahl: 0, bytes: 0 })
 
-  // (a) immer geladen: CLAUDE.md + rules/*.md, nicht die Blätter unter baum/
+  // (a) immer geladen: CLAUDE.md + rules/*.md, nicht andere Dateien unter .claude/
   schreibe('CLAUDE.md', 'a'.repeat(100))
   schreibe('.claude/rules/00-wurzel.md', 'b'.repeat(40))
   schreibe('.claude/rules/notiz.txt', 'zählt nicht')
-  schreibe('.claude/baum/x/blatt.md', 'c'.repeat(999))
+  schreibe('.claude/sonst/blatt.md', 'c'.repeat(999))
   const a = immerGeladen(wurzel)
   assert.equal(a.bytes, 140)
   assert.deepEqual(a.dateien.map((d) => d.pfad), ['CLAUDE.md', '.claude/rules/00-wurzel.md'])

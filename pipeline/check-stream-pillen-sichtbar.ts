@@ -119,6 +119,23 @@ pruefe('Panel: belegter Bezugsweg bleibt (Verweis ohne Beleg entfällt)', JSON.s
 pruefe('Panel: der Kopf eines Titels mit belegtem Weg sagt nicht „Sprache offen“', pBeleg.ohneSprachbeleg !== true, pBeleg.ohneSprachbeleg)
 pruefe('Panel: ein Titel ohne Wege bleibt ohne Kopf-Aussage', (await panel(titel([], []), [])).ohneSprachbeleg === false)
 
+/* Anbieter ohne eigene Webseite (Aniverse) als Kanal der Prime-Pille (Daniel, 20.12.2026, Gunslinger Girl Il Teatrino 3231). */
+console.log('\nKanäle der Prime-Pille:')
+const { kanalTitel, kanalUnten } = await import('../web/src/components/detail/kanal-zeile.ts')
+const T = translate as (k: string, v?: Record<string, string | number>) => string
+const primeMitKanal = verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true, kanaele: ['Aniverse', 'ADN'] })
+pruefe('Unterzeile nennt alle Kanäle in einer Zeile', kanalUnten(primeMitKanal, T) === 'auch per Kanal: Aniverse · ADN', kanalUnten(primeMitKanal, T))
+pruefe('ohne Kanäle keine Zeile', kanalUnten(verweis({ platform: 'primevideo' }), T) === undefined)
+pruefe('nur die Prime-Pille trägt die Zeile', kanalUnten({ ...primeMitKanal, platform: 'adn' }, T) === undefined && kanalTitel({ ...primeMitKanal, platform: 'adn' }, T).length === 0)
+pruefe(
+  'Tooltip: Aniverse (keine eigene Seite) eigenes Abo über Amazon; ADN (eigene Seite) nicht das ADN-Abo',
+  JSON.stringify(kanalTitel(primeMitKanal, T)) === JSON.stringify(['Kanal Aniverse: eigenes Abo über Amazon.', 'Kanal ADN: eigenes Abo über Amazon, nicht das ADN-Abo.']),
+  kanalTitel(primeMitKanal, T),
+)
+const aniverseTermin = termin({ kanal: 'Aniverse', sprache: 'offen' })
+pruefe('Aniverse-Termin entfällt, wo die Prime-Pille den Kanal führt', sichtbareTermine([aniverseTermin], wege(titel([primeMitKanal], []))).length === 0)
+pruefe('Aniverse-Termin bleibt, wo kein Weg den Kanal führt', sichtbareTermine([aniverseTermin], wege(titel([verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true })], []))).length === 1)
+
 if (verletzt) {
   console.error(`\n${verletzt} Prüfung(en) verletzt`)
   process.exit(1)

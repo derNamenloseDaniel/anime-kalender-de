@@ -205,6 +205,12 @@ export interface StreamLink {
    */
   kanal?: string
   /**
+   * Weitere Kanäle (Anzeigenamen), über die dieselbe Prime-Seite zusätzlich läuft, neben „in Prime enthalten“ oder Kauf („Aniverse“).
+   * Der Bau macht den Weg eines Anbieters ohne eigene Webseite hierzu (`bau/aniverse-wird-kanal.ts`); `kanal` bleibt, wo die
+   * Seite *nur* über einen Kanal läuft. Fehlt es, kennt der Bestand keinen weiteren Kanal.
+   */
+  kanaele?: string[]
+  /**
    * **Nur Joyn: wann welche Folge abrufbar ist, gerechnet aus den ProSieben-MAXX-Terminen**
    * (22.09.2026). Joyn stellt jede Folge mit dem Sendeende online und hält die letzten 20, höchstens
    * bis zum 29. Tag danach (docs/wissen/quellen.md). Ob eine Folge *jetzt* abrufbar ist, rechnet

@@ -6,13 +6,23 @@ import type { PlatformId, StreamLink } from './types.ts'
  * Beleg je Eintrag: der Kanalname in Amazons Meldung und die Anbieter-Domain des eigenen Weges
  * (crunchyroll.com, animationdigitalnetwork.com); `PLATFORM_LABEL['primevideo-channel-…']` in
  * `shared/mappings-anbieter.ts` führt dieselben Kanäle. Aniverse und RTL+ fehlen hier, weil im Bestand (11.10.2026) kein eigener
- * Weg da war, aus dem ein Ja käme — nicht, weil ihnen eine Webseite fehlt: RTL+ hat eine (plus.rtl.de); Aniverse hat keine.
- * Neuer Kanal erst mit eigenem Weg des Anbieters und Domain-Beleg.
+ * Weg da war, aus dem ein Ja käme — nicht, weil ihnen eine Webseite fehlt: RTL+ hat eine (plus.rtl.de); Aniverse hat keine
+ * (`OHNE_EIGENE_SEITE`). Neuer Kanal erst mit eigenem Weg des Anbieters und Domain-Beleg.
  */
 const KANAL_ANBIETER: Record<string, PlatformId> = {
   crunchyroll: 'crunchyroll',
   adn: 'adn',
 }
+
+/**
+ * **Anbieter, die es nur als Prime-Kanal gibt, ohne eigene Webseite** (Daniel, 20.12.2026: „mir ist nur aniverse bekannt was bei prime ohne
+ * webseite existiert“). Ihr Weg bekommt keine eigene Pille; der Bau macht ihn zum Kanal der Prime-Pille (`bau/aniverse-wird-kanal.ts`).
+ * Feste Liste, nur mit Beleg erweitern; Anbieter mit eigener Seite (Crunchyroll, ADN, RTL+, Joyn …) gehören nie hierher.
+ */
+const OHNE_EIGENE_SEITE: ReadonlySet<PlatformId> = new Set<PlatformId>(['aniverse'])
+
+/** Gibt es den Anbieter nur als Prime-Kanal, ohne eigene Webseite? */
+export const hatKeineEigeneSeite = (plattform: PlatformId): boolean => OHNE_EIGENE_SEITE.has(plattform)
 
 /** Die Plattform, deren Bestand der Prime-Kanal führt; ohne Eintrag (Aniverse, RTL+ …) `undefined`. */
 export const anbieterDesKanals = (kanal: string | undefined): PlatformId | undefined => {

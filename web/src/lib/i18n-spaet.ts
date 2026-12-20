@@ -157,6 +157,9 @@ export const TEXTE_SPAET = {
   'detail.sharedUrlNote':
     'Führt zu {count} unserer Einträge. Der Anbieter teilt die Reihe womöglich anders in Staffeln.',
   'detail.dubNurEine': 'nur Fg. 1',
+  'detail.kanalAuch': 'auch per Kanal: {namen}',
+  'detail.kanalEigenesAbo': 'Kanal {name}: eigenes Abo über Amazon.',
+  'detail.kanalEigenesAboAnbieter': 'Kanal {name}: eigenes Abo über Amazon, nicht das {name}-Abo.',
   'detail.dubUntilTitel': 'Deutscher Ton bis Folge {n}',
   'detail.dubDe': 'Fg. {bereiche}',
   'detail.dubDeMehr': 'Fg. {bereiche} +{n} Bereiche',

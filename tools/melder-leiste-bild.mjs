@@ -38,7 +38,8 @@ import { fileURLToPath } from 'node:url'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const css = readFileSync(join(wurzel, 'extension/melder.css'), 'utf8')
-const quelle = readFileSync(join(wurzel, 'extension/melder.js'), 'utf8')
+/* Die Leiste des Durchlaufs (Grenzfeld, Melde-Knopf) steht seit dem Umbau in `netflix-leiste-zeigen.js`. */
+const quelle = readFileSync(join(wurzel, 'extension/melder.js'), 'utf8') + readFileSync(join(wurzel, 'extension/netflix-leiste-zeigen.js'), 'utf8')
 const ziel = process.argv[2] ?? join(wurzel, 'docs/melder-leiste.png')
 
 const fehler = []

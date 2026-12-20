@@ -5,6 +5,7 @@ import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
+import { STATUS_KLASSE, STATUS_TEXT } from './pille-schild.ts'
 
 /*
   Fläche mit 1-px-Ring und 3-px-Markenstreifen links; die Markenfarbe steht nur im Zeichen und im Streifen (`--marke`),
@@ -116,19 +117,6 @@ export function statusArt(dub: boolean | undefined, stand?: string): DubStatusAr
   if (dub) return 'belegt'
   return stand ? 'justwatch' : 'offen'
 }
-
-/* Kontrast (14.10.2026, dunkel / hell): belegt 10,0 / 5,5 und offen 6,2 / 5,6 aus `tools/design-kontrast.mjs`; Weiß auf dem Fremdangabe-Grau 7,6 von Hand gerechnet. */
-const FREMDANGABE = 'bg-ak-fremd text-ak-auf-fremd'
-const STATUS_KLASSE: Record<Exclude<DubStatusArt, 'omu'>, string> = {
-  belegt: 'bg-ak-gut text-ak-auf-gut',
-  jwDeutsch: 'bg-ak-gut text-ak-auf-gut',
-  justwatch: FREMDANGABE,
-  schwester: FREMDANGABE,
-  annahme: FREMDANGABE,
-  anbieter: FREMDANGABE,
-  offen: 'bg-ak-flaeche-2 text-ak-leise',
-}
-const STATUS_TEXT = { belegt: 'detail.statusDeutsch', jwDeutsch: 'detail.statusDeutsch', justwatch: 'detail.statusJustwatch', schwester: 'detail.statusSchwester', annahme: 'detail.statusAnnahme', anbieter: 'detail.statusAnbieter', offen: 'detail.statusOffen' } as const
 
 /** Form der Blase oben rechts an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
 const BLASE = 'absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)]'

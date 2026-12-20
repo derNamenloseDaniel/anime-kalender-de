@@ -61,13 +61,15 @@ function seite() {
   const zurueckBisZeile = quelle.split('\n').find((z) => z.startsWith('  const zurueckBis = '))
   const uVon = quelle.indexOf('  function zeigeUebersicht() {')
   const uBis = quelle.indexOf('\n  }\n', uVon) + 5
-  const dVon = quelle.indexOf('  function dialogOeffnen() {')
+  /* `dialogOeffnen` steht in `disney-dialog.js`. */
+  const dQuelle = lies('disney-dialog.js')
+  const dVon = dQuelle.indexOf('  function dialogOeffnen() {')
   const dEnde = 'durchgangKnopf(kopf, zaehlung.offen)'
-  const dBis = quelle.indexOf(dEnde, dVon) + dEnde.length
+  const dBis = dQuelle.indexOf(dEnde, dVon) + dEnde.length
   const signalZeile = quelle.split('\n').find((z) => z.startsWith('  const signal = '))
   pruefe('Seite: disney.js zeichnet nach jedem Seitenergebnis (signal) den Knopf neu', Boolean(signalZeile) && /zeigeUebersicht\(\)/.test(signalZeile))
   vm.runInContext(
-    `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\n${zurueckBisZeile}\n${quelle.slice(uVon, uBis)}\n${quelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n${signalZeile ?? ''}`,
+    `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\n${zurueckBisZeile}\n${quelle.slice(uVon, uBis)}\n${dQuelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n${signalZeile ?? ''}`,
     ctx,
   )
   return {

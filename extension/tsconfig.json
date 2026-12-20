@@ -68,6 +68,7 @@
     "amazon-debugleiste.js",
     "amazon-dialog.js",
     "amazon-kasten.js",
+    "disney-dialog.js",
     "leser-hilfen.js"
   ]
 }

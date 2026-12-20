@@ -34,6 +34,19 @@ async function chromePfad() {
   return existsSync(chromium.executablePath()) ? chromium.executablePath() : undefined
 }
 
+/**
+ * Seiten mit Pfadadresse (`t/21/`, keine Raute), deren Datei im Build fehlt (N-836): der Seitenbau (`pipeline/build-share-pages.ts`) hat sie nicht geschrieben,
+ * die Auslieferung antwortete 404 und Lighthouse brach mit „Chrome prevented page load with an interstitial“ mitten in der Messung ab.
+ * Liefert je fehlende Seite eine Zeile; leer, wenn alles da ist.
+ */
+function fehlendeSeiten(dist, seiten) {
+  return Object.entries(seiten)
+    .filter(([, adresse]) => !adresse.startsWith('#')) // Raute-Seiten sind die index.html selbst; die leere Adresse (Kalender) trifft dist, das da sein muss
+    .map(([name, adresse]) => [name, path.join(dist, adresse.endsWith('/') ? `${adresse}index.html` : adresse)])
+    .filter(([, datei]) => !existsSync(datei))
+    .map(([name, datei]) => `${name}: ${path.relative(WURZEL, datei)} fehlt`)
+}
+
 /** Ein Lighthouse-Lauf; liefert die Kennzahlen oder wirft mit dem Ende der Ausgabe. Asynchron: `--dist` liefert im selben Prozess aus. */
 async function einLauf(adresse, chrome) {
   const kind = spawn('npx', ['-y', LIGHTHOUSE, adresse, '--output=json', '--output-path=stdout', '--quiet', '--only-categories=performance,accessibility,best-practices,seo', '--chrome-flags=--headless=new --no-sandbox'], {
@@ -93,6 +106,11 @@ async function messeAlle(basis, seiten, n, chrome) {
 async function main() {
   const profil = arg('profil', 'pr')
   const n = Number(arg('n', 3))
+  const fehlt = hat('dist') ? fehlendeSeiten(path.resolve(arg('dist')), SEITEN) : []
+  if (fehlt.length) {
+    console.error(`Seitenbau fehlt: ${fehlt.join('; ')}. Zuerst \`npx tsx pipeline/build-share-pages.ts\` (oder \`npm run build:schlank\`) auf dist ausführen; die Messung wurde nicht gestartet.`)
+    process.exit(1)
+  }
   const auslieferung = hat('dist') ? await distAusliefern(arg('dist')) : undefined
   const basis = auslieferung?.basis ?? arg('basis', 'https://anime-kalender.de/')
   let gemessen

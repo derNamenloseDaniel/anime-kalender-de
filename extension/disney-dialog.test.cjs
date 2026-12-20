@@ -1,7 +1,7 @@
 /**
  * Disney+-Prüfliste (`dialogOeffnen` und Helfer): Ausgabe gleich vor und nach dem Umbau.
  *
- * Der Treiber öffnet den Dialog der echten `disney.js` (Abschnitt dialogSchliessen bis zeigeUebersicht) in einer Kulisse mit
+ * Der Treiber öffnet den Dialog der echten `disney-dialog.js` (Abschnitt dialogSchliessen bis dialogOeffnen) in einer Kulisse mit
  * festem DOM, fester Uhr und festem Speicher, klickt danach jedes Klickziel einzeln an und hasht DOM, Aufrufe und Zustand.
  * Der Hash stammt aus `origin/main` vor der Zerlegung (nicht aus dem Umbau selbst); jede Änderung der sichtbaren Liste ändert ihn.
  */
@@ -10,9 +10,11 @@ const GOLDEN = 'fe050c1c466c1b16e3d7c1de6b9fcfdb0209c696cf6fe49696e37c8064f842c9
 const { readFileSync } = require('node:fs')
 const vm = require('node:vm')
 const quelle = readFileSync(`${__dirname}/disney.js`, 'utf8')
-const von = quelle.indexOf('  function dialogSchliessen() {')
-const bis = quelle.indexOf('  function zeigeUebersicht() {')
-const region = quelle.slice(von, bis)
+/* Die Prüfliste steht seit dem Umbau in `disney-dialog.js` (Rümpfe unverändert, `with`-Welt statt Namen der Seite). */
+const dialogQuelle = readFileSync(`${__dirname}/disney-dialog.js`, 'utf8')
+const von = dialogQuelle.indexOf('  function dialogSchliessen() {')
+const bis = dialogQuelle.indexOf('  globalThis.AK_DISNEY_DIALOG = ')
+const region = dialogQuelle.slice(von, bis)
 const zurueckBisZeile = quelle.split('\n').find((z) => z.startsWith('  const zurueckBis = '))
 const durchgang = readFileSync(`${__dirname}/disney-durchgang.js`, 'utf8')
 const JETZT = Date.parse('2026-11-30T10:00:00Z')

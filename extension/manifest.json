@@ -209,6 +209,7 @@
         "disney-offene-staffel.js",
         "disney-durchgang.js",
         "disney-zurueck-melden.js",
+        "disney-dialog.js",
         "disney.js"
       ],
       "css": [

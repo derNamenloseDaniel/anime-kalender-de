@@ -48,7 +48,7 @@ const bericht = (lcp, cache = false, daten = false, element) => ({
 })
 
 /** Ein Lauf des Skripts; `wurzel` ist ein Wegwerf-Repo mit Kopie der Werkzeuge (Ratsche liest `HEAD^1` dort), `pr` setzt das PR-Ereignis. */
-function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element } = {}) {
+function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element, dist } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
   writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten, element)))
   const env = { ...process.env, PATH: `${ordner}${path.delimiter}${process.env.PATH}`, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
@@ -56,7 +56,7 @@ function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dir
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
   if (scheitern) env.LH_SCHEITERN = '1'
   const ausgabe = path.join(ordner, `${fall}-ergebnis.json`)
-  const r = spawnSync(process.execPath, [path.join(wurzel, 'tools', 'lighthouse-messen.mjs'), '--basis', 'http://127.0.0.1:9/', '--profil', 'pr', '--n', '2', '--ausgabe', ausgabe], { env, encoding: 'utf8', timeout: 60000 })
+  const r = spawnSync(process.execPath, [path.join(wurzel, 'tools', 'lighthouse-messen.mjs'), ...(dist ? ['--dist', dist] : ['--basis', 'http://127.0.0.1:9/']), '--profil', 'pr', '--n', '2', '--ausgabe', ausgabe], { env, encoding: 'utf8', timeout: 60000 })
   return { ...r, ausgabe, aufrufe: existsSync(env.LH_AUFRUFE) ? readFileSync(env.LH_AUFRUFE, 'utf8').trim().split('\n') : [], md: existsSync(env.GITHUB_STEP_SUMMARY) ? readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8') : '' }
 }
 
@@ -158,7 +158,22 @@ try {
   assert.match(erst.stdout, /fehlt auf main \(erster PR\)/, 'und sagt es')
   const ohneEltern = lauf('ohne-eltern', 900, { wurzel: ratschenRepo('ohne-eltern', GRENZEN_TEXT), pr: true })
   assert.equal(ohneEltern.status, 1, 'kein Elternteil lesbar: Exit 1 statt stiller Ausfall der Ratsche')
+
+  // Seitenbau fehlt (N-836): dist ohne die Datei der Pfadseite (`t/21/index.html`) → vor der Messung Exit 1 mit klarer Meldung, kein Lighthouse-Aufruf; mit der Datei läuft sie.
+  const distOhne = path.join(ordner, 'dist-ohne')
+  mkdirSync(distOhne, { recursive: true })
+  writeFileSync(path.join(distOhne, 'index.html'), '<!doctype html>')
+  const ohneBau = lauf('ohne-bau', 900, { dist: distOhne })
+  assert.equal(ohneBau.status, 1, `Seitenbau fehlt: Exit 1\n${ohneBau.stdout}${ohneBau.stderr}`)
+  assert.match(ohneBau.stderr, /Seitenbau fehlt: Titelseite: .*t[\\/]21[\\/]index\.html fehlt\. Zuerst `npx tsx pipeline\/build-share-pages\.ts`/, 'Meldung nennt Seite, Datei und den Bau-Befehl')
+  assert.deepEqual(ohneBau.aufrufe, [], 'kein Lighthouse-Lauf gestartet')
+  assert.equal(existsSync(ohneBau.ausgabe), false, 'kein Ausgabe-JSON einer halben Messung')
+  mkdirSync(path.join(distOhne, 't', '21'), { recursive: true })
+  writeFileSync(path.join(distOhne, 't', '21', 'index.html'), '<!doctype html>')
+  const mitBau = lauf('mit-bau', 900, { dist: distOhne })
+  assert.equal(mitBau.status, 0, `Seitenbau da: Messung läuft\n${mitBau.stdout}${mitBau.stderr}`)
+  assert.equal(mitBau.aufrufe.length, 2 * Object.keys(SEITEN).length, 'alle Seiten gemessen')
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }
-console.log('lighthouse-messen: 38 Zusicherungen ✓')
+console.log('lighthouse-messen: 44 Zusicherungen ✓')

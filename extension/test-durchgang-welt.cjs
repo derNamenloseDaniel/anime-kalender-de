@@ -8,7 +8,7 @@ const { resolve } = require('node:path')
 const vm = require('node:vm')
 
 const lies = (datei) => readFileSync(resolve(__dirname, datei), 'utf8')
-const melder = lies('melder.js') + lies('netflix-dialog.js') // der Dialog steht seit dem Zerlegen in eigener Datei
+const melder = lies('netflix-leiste-zeigen.js') + lies('melder.js') + lies('netflix-dialog.js') // Dialog und Leiste stehen seit dem Zerlegen in eigenen Dateien (die Leiste lädt vor `melder.js`)
 
 /** Der Text der Funktion `name` aus `melder.js` (bis zur schließenden Klammer in Spalte 0). */
 const funktion = (name) => {

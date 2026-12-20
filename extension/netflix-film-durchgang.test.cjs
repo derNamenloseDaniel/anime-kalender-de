@@ -18,7 +18,9 @@
 const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 
-const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+/* Die Leiste des Durchlaufs steht seit dem Umbau in `netflix-leiste-zeigen.js` (Rumpf im `with`-Block eingerückt, hier wieder auf Spalte 0). */
+const leisteModul = readFileSync(resolve(__dirname, 'netflix-leiste-zeigen.js'), 'utf8').replace(/^ {2}/gm, '')
+const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8') + '\n' + leisteModul
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
   if (bedingung) return console.log(`  ✓ ${name}`)

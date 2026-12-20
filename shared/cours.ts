@@ -27,6 +27,6 @@ export function coursGesamt(c: CoursFakt | undefined): number {
 /** Der Tooltip des geplanten Teils: Ergebnis zuerst, dann Beleg mit Datum; nichts, was keine Quelle sagt. */
 export function coursBegruendung(c: CoursFakt): string {
   const belege = c.belege.map((b) => `${b.was} (${b.name}, ${b.datum})`).join('; ')
-  const kopf = c.art === 'geteilt' ? `Geschätzt: ${c.teile} Teile à ca. ${c.je} Folgen, dazwischen Pause.` : `Geschätzt: ${c.teile} Teile à ca. ${c.je} Folgen, ohne Pause.`
+  const kopf = c.art === 'geteilt' ? `Geschätzt: ${c.teile} Teile, Folgen je Teil ca. ${c.je}, dazwischen Pause.` : `Geschätzt: ${c.teile} Teile, Folgen je Teil ca. ${c.je}, ohne Pause.`
   return [kopf, belege ? `${belege}.` : '', `Üblich sind ${c.je} je Cour.`].filter(Boolean).join(' ')
 }

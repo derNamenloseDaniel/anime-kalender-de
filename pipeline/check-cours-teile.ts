@@ -60,7 +60,7 @@ pruefe('Folge 13 (Beginn 1.2) liegt am 22.01.2027, geschätzt', reiter[1]?.grund
 pruefe('Kopfzeile 1.2: ≈ Folge 13–≈ 24 · ≈ 12 Folgen', abschnittZeile(ab[1]!, 'kommt', imDe).includes('Folge 13–≈ 24') && abschnittZeile(ab[1]!, 'kommt', imDe).includes('≈'), abschnittZeile(ab[1]!, 'kommt', imDe))
 const t = (k: string, v?: Record<string, string | number>) => `${k}:${JSON.stringify(v)}`
 const tip = reiterTitel(reiter[1]!.voll ?? '', reiter[1]!, t)
-pruefe('Tooltip: Ergebnis zuerst, Quelle mit Datum, ≈-Zahl', tip.includes('Geschätzt: 2 Teile à ca. 12 Folgen') && tip.includes('Anime News Network, 10.11.2026') && tip.split('\n').pop()!.startsWith('Geschätzt'), tip)
+pruefe('Tooltip: Ergebnis zuerst, Quelle mit Datum, ≈-Zahl', tip.includes('Geschätzt: 2 Teile, Folgen je Teil ca. 12') && tip.includes('Anime News Network, 10.11.2026') && tip.split('\n').pop()!.startsWith('Geschätzt'), tip)
 pruefe('gestrichelter Reiter nur beim geplanten Teil', teilKlassen(true, false).includes('border-dashed') && teilKlassen(true, true).includes('border-dashed') && !teilKlassen(false, false).includes('border-dashed') && !teilKlassen(undefined, true).includes('border-dashed'))
 
 /* Split-Cour: Pause, kein erfundenes Datum. */

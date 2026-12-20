@@ -48,6 +48,7 @@ const jw = {
   904: befund([cr(['en', 'ja'], 4), disney(4)]),
   905: befund([cr(['en', 'ja'], 5)]),
   906: befund([cr([], 6)]),
+  909: befund([kanal(['de', 'ja'], 9)]),
 }
 writeFileSync(join(wurzel, 'data', 'justwatch-audio.json'), JSON.stringify(jw))
 writeFileSync(join(wurzel, 'data', 'cr-katalog-de.json'), JSON.stringify({ eintraege: katalog }))
@@ -62,6 +63,7 @@ const neueTitel = () =>
       titel(904, 'Kulisse Nein'),
       titel(905, 'Kulisse Nein', { streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' } as never] }),
       titel(906, 'Kulisse Nein', { streams: [], watchLinks: [] }),
+      titel(909, 'Kulisse Nein', { streams: [], watchLinks: [] }),
     ].map((t) => [t.id, t]),
   )
 const namenAus = (titles: Map<number, Title>) => (id: number) => (titles.get(id)?.watchLinks ?? []).map((w) => w.name)
@@ -94,10 +96,22 @@ try {
   ergaenzeWegeOhneWeg({ titles: ohne, jw: jw as never, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false })
   pruefe('ohne `crNein` (Aufrufer ohne Katalog) bleibt es beim bisherigen Verhalten', (ohne.get(901)?.watchLinks ?? []).some((w) => w.name === 'Crunchyroll'))
 
+  /* Abo-Runde `11-2-3`: der Crunchyroll-Kanal mit JustWatch-Ton `de` kommt bei Katalog-Nein nicht, ohne Auskunft schon. */
+  const { ergaenzeAboWege } = await import('./bau/11-2-3-abo-wege.ts')
+  const kanalDe = befund([kanal(['de', 'ja'], 7)])
+  const abo = new Map<number, Title>([[907, titel(907, 'Kulisse Nein', { watchLinks: [] })], [908, titel(908, 'Kulisse Unbekannt', { watchLinks: [] })]])
+  ergaenzeAboWege({ titles: abo, jw: { 907: kanalDe, 908: kanalDe } as never, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false, crNein })
+  pruefe('Abo-Runde: Katalog Nein, kein Crunchyroll-Kanal als Prime-Stream (907)', (abo.get(907)?.streams ?? []).length === 0, abo.get(907)?.streams)
+  pruefe('Abo-Runde: Katalog fehlt, der Kanal kommt wie bisher (908)', (abo.get(908)?.streams ?? []).some((s) => s.platform === 'primevideo' && s.kanal === 'Crunchyroll'), abo.get(908)?.streams)
+  const abo2 = new Map<number, Title>([[907, titel(907, 'Kulisse Nein', { watchLinks: [] })]])
+  ergaenzeAboWege({ titles: abo2, jw: { 907: kanalDe } as never, handNein: new Set(), tmdbMehrdeutig: new Set(), istTot: () => false })
+  pruefe('Abo-Runde ohne `crNein`: Verhalten wie bisher (907)', (abo2.get(907)?.streams ?? []).length === 1, abo2.get(907)?.streams)
+
   const erste = neueTitel()
   ergaenzeWegeAusJustwatch({ titles: erste, tmdbMehrdeutig: new Set(), istTot: () => false })
   const ersteNamen = namenAus(erste)
   pruefe('erste Runde liest den Katalog: kein Crunchyroll bei Nein (901)', !ersteNamen(901).some(istCr), ersteNamen(901))
+  pruefe('erste Runde: Kanal mit JustWatch-Ton de bei Katalog Nein wird weder Weg noch Prime-Stream (909)', ersteNamen(909).length === 0 && (erste.get(909)?.streams ?? []).length === 0, erste.get(909))
   pruefe('erste Runde: Katalog fehlt, Crunchyroll bleibt (902)', ersteNamen(902).includes('Crunchyroll'), ersteNamen(902))
 
   const zweite = new Map<number, Title>([[901, titel(901, 'Kulisse Nein Season 2')], [902, titel(902, 'Kulisse Unbekannt')]])

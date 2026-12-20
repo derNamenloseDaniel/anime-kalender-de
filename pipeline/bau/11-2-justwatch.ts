@@ -26,10 +26,11 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
   const handNein = neinHandbelege(handChecks)
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw), titles)
+  const crNein = crKatalogNeinAusDateien()
   ergaenzeWegeOhneWeg({
     titles,
     jw,
-    crNein: crKatalogNeinAusDateien(),
+    crNein,
     handNein,
     tmdbMehrdeutig,
     istTot,
@@ -42,6 +43,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
     jw: spaeter as Record<string, JwAbo>,
     handNein,
     handJa: handJaOhneAdresse(handChecks),
+    crNein,
     tmdbMehrdeutig,
     istTot,
   })

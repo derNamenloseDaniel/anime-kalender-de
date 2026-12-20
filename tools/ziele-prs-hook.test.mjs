@@ -14,7 +14,7 @@ const ANTWORT = JSON.stringify([
 ])
 
 // Je Ziel eine Abfrage (nie „keins“), JSON-Felder fest; mehrfach gelieferte PRs einmal
-assert.deepEqual(h.LABELS, ['ziel-daten', 'ziel-autonomie', 'ziel-fehlerfrei', 'ziel-schnell-live'])
+assert.deepEqual(h.LABELS, ['ziel-token', 'ziel-daten', 'ziel-autonomie', 'ziel-fehlerfrei', 'ziel-schnell-live'])
 assert.deepEqual(h.argsFuer('ziel-daten').slice(4, 10), ['--state', 'all', '--label', 'ziel-daten', '--limit', '20'])
 assert.ok(h.argsFuer('ziel-daten').at(-1).includes('createdAt'))
 assert.deepEqual(h.verdichte(ANTWORT, ANTWORT).length, 2)
@@ -34,7 +34,7 @@ try {
   // Drossel 5 min: Eingabe 1 min später läuft nicht, ein ändernder gh-pr-Befehl sofort
   assert.equal(h.lauf({ hook_event_name: 'UserPromptSubmit' }, { env, gh, jetzt: T + 60_000 }), 'übersprungen')
   assert.equal(h.lauf({ hook_event_name: 'PostToolUse', tool_input: { command: 'gh pr merge 6767 --squash' } }, { env, gh, jetzt: T + 61_000 }), '2 PRs')
-  assert.equal(aufrufe, 8) // zwei Läufe × vier Ziele
+  assert.equal(aufrufe, 10) // zwei Läufe × fünf Ziele
   // pr-einreichen.sh und pr-mergen.mjs rufen gh pr create/merge selbst: ebenfalls sofort
   assert.equal(h.lauf({ hook_event_name: 'PostToolUse', tool_input: { command: 'PR_ZIEL=daten bash tools/pr-einreichen.sh "t" "b"' } }, { env, gh, jetzt: T + 62_000 }), '2 PRs')
   assert.equal(h.lauf({ hook_event_name: 'PostToolUse', tool_input: { command: 'node tools/pr-mergen.mjs 6767' } }, { env, gh, jetzt: T + 63_000 }), '2 PRs')

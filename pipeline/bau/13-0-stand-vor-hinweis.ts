@@ -35,7 +35,7 @@ export function findeUeberholteHinweise(titles: readonly Title[], reihen: Reihen
     if (!hinweise.length || reihen.reihe(t).length < 2 || !reihen.nummer(t)) continue
     for (const h of hinweise) {
       const stand = standZu(t, h.url, reihen)
-      if (stand) gefunden.push({ titleId: t.id, ...h, stand })
+      if (stand) gefunden.push({ titleId: t.id, ...h, stand: stand.text })
     }
   }
   return gefunden
@@ -44,15 +44,20 @@ export function findeUeberholteHinweise(titles: readonly Title[], reihen: Reihen
 const istStreamHinweis = (s: StreamLink): boolean => s.dub === undefined && !s.dubRanges?.length && !s.dubBeleg && !s.dubQuelle && !s.dubHintOnly
 const istLinkHinweis = (w: WatchLink): boolean => w.kind === 'stream' && !w.dubRanges?.length
 
-/** Der Stand, der den Hinweis an dieser Seite für Titel `t` überholt, oder `undefined`. */
-function standZu(t: Title, url: string, reihen: Reihen): string | undefined {
+/** Das Datum eines datierten Stands (`hand@JJJJ-MM-TT`, `katalog@JJJJ-MM-TT`); `meldung`, `tonspur` und ein fehlender Beleg tragen keins. */
+export function standDatum(dubBeleg: string | undefined): string | undefined {
+  return /^(?:hand|katalog)@(\d{4}-\d\d-\d\d)$/.exec(dubBeleg ?? '')?.[1]
+}
+
+/** Der Stand, der den Hinweis an dieser Seite für Titel `t` überholt (Text für das Baulog, Datum des Belegs), oder `undefined`. */
+function standZu(t: Title, url: string, reihen: Reihen): { text: string; datum: string | undefined } | undefined {
   const nummer = reihen.nummer(t)!
   const kern = sperrKern(url)
   for (const s of reihen.reihe(t)) {
     const nummerS = reihen.nummer(s)
     if (s.id === t.id || !nummerS || nummerS >= nummer) continue
     const eigen = (s.streams ?? []).find((x) => x.dubBeleg && sperrKern(x.url) === kern && endetOhneDeutsch(x))
-    if (eigen) return `Stand ${eigen.dubBeleg} an Titel ${s.id}: am Ende kein Deutsch`
+    if (eigen) return { text: `Stand ${eigen.dubBeleg} an Titel ${s.id}: am Ende kein Deutsch`, datum: standDatum(eigen.dubBeleg) }
   }
   return undefined
 }

@@ -11,7 +11,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GRENZE, lesehinweisNeu, norm, zeilenEntfernen, plane, relativeLinks, slug, teileLangeZeile, zerlege } from './wissen-aufteilen.mjs'
+import { GRENZE, inhaltsVerlust, lesehinweisNeu, norm, plane, praefixMuster, relativeLinks, slug, teileLangeZeile, zeilenEntfernen, zerlege, ziel as zielVon } from './wissen-aufteilen.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const werkzeug = path.join(hier, 'wissen-aufteilen.mjs')
@@ -153,6 +153,37 @@ assert.ok(p.offen.some((o) => o.grund === 'ohne Abschnitt') && p.offen.some((o) 
 const kommentar = p.dateien.get('worker/kommentar.ts').split('\n')
 assert.match(kommentar[0], /probe\/klein-a-01-01-2026\.md/, 'Titel mit Datum im Folgezeilen-/Zitat-Verweis')
 assert.equal(hole(`docs/wissen/probe/${kommentar[1].match(/probe\/([\w-]+\.md)/)[1]}`, Number(kommentar[1].match(/:(\d+)/)[1])), alt[zA2 - 1], 'Beleg im Kommentar')
+
+// ---- Dateien außerhalb von docs/wissen/ (token-grosse-dateien-2012)
+assert.deepEqual([zielVon('probe', wurzel).pfad, zielVon('docs/wissen/probe.md', wurzel).ordner, zielVon('probe.md', wurzel).legacy], ['docs/wissen/probe.md', 'docs/wissen/probe', true], 'ziel: alte Form')
+schreibe('ablage.md', '# Ablage\n')
+assert.deepEqual([zielVon('ablage.md', wurzel).ordner, zielVon('ablage.md', wurzel).legacy], ['ablage', false], 'ziel: .md in der Wurzel')
+const sk = zielVon('.claude/skills/x/SKILL.md', wurzel)
+assert.deepEqual([sk.ordner, sk.teilPraefix, sk.pflichtDir], ['.claude/skills/x', '', true], 'ziel: SKILL.md liegt neben seinen Teilen')
+assert.match('`.claude/skills/x/SKILL.md` und skills/x/SKILL.md', new RegExp(`(${praefixMuster('.claude/skills/x', true)})SKILL\\.md`), 'Pfadmuster: Endstück des Ordners')
+assert.doesNotMatch('nur SKILL.md', new RegExp(`(?<![\\w/-])(${praefixMuster('.claude/skills/x', true)})SKILL\\.md`), 'bloßes SKILL.md meint viele Dateien')
+// Inhaltsprüfung: verlorener und verdoppelter Absatz werden gefunden, Umbrüche und Pfade nicht
+assert.deepEqual(inhaltsVerlust('A b\nc\n\nSiehe x/y.md:3.\n\nD', ['A b c\n\nSiehe z.md.', 'D']), [])
+assert.equal(inhaltsVerlust('A\n\nB', ['A']).length, 1, 'verlorener Absatz')
+assert.equal(inhaltsVerlust('A\n\nB', ['A', 'B', 'B']).length, 1, 'verdoppelter Absatz')
+// --fett und --packen: Datei ohne Überschriften, Frontmatter bleibt im Einstieg, Teile neben SKILL.md
+const fettZeilen = Array.from({ length: 12 }, (_, i) => `**Regel ${i + 1}:** ${'Text der Regel mit Fülltext. '.repeat(12)}`).flatMap((z) => [z, ''])
+schreibe('.claude/skills/x/SKILL.md', ['---', 'name: x', 'description: "Probe"', '---', '', '# Skill X', '', '**Erste Regel:** Der Anfang.', '', ...fettZeilen, 'Siehe `.claude/skills/x/SKILL.md` „Regel 3“ und SKILL.md bleibt.', ''].join('\n'))
+schreibe('docs/skillbezug.md', 'Lies `.claude/skills/x/SKILL.md`, „Regel 3“ dort. Bloß SKILL.md bleibt.\n')
+git('add', '-A')
+git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'fixture 2')
+const q = plane(wurzel, '.claude/skills/x/SKILL.md', { fett: true, packen: true, grenze: 1500 })
+assert.equal(q.warnungen.length, 0, q.warnungen.join(';'))
+const einstiegX = q.dateien.get('.claude/skills/x/SKILL.md')
+assert.ok(einstiegX.startsWith('---\nname: x\ndescription: "Probe"\n---\n'), 'Frontmatter bleibt oben')
+assert.ok(q.zerlegt.teile.length >= 3 && q.zerlegt.teile.length < 14, `Teile gepackt: ${q.zerlegt.teile.length}`)
+assert.ok(q.zerlegt.teile.some((t) => (t.anzeige ?? '').includes(' … ')), 'gepackter Teil zeigt Von … Bis im Verzeichnis')
+assert.ok([...q.dateien.keys()].every((k) => k === 'docs/skillbezug.md' || k.startsWith('.claude/skills/x/')), 'Teile liegen im Skill-Ordner')
+const bezug = q.dateien.get('docs/skillbezug.md')
+const bezugsteil = bezug.match(/`\.claude\/skills\/x\/([\w-]+\.md)`/)
+assert.ok(bezugsteil && q.dateien.get(`.claude/skills/x/${bezugsteil[1]}`).includes('**Regel 3:**'), 'Verweis mit Titel auf den Teil (gepackt), ohne Ordner dazwischen')
+assert.ok(bezug.includes('Bloß SKILL.md bleibt'), 'bloßes SKILL.md bleibt')
+assert.equal(q.verlust.length, 0)
 
 // ---- Kommandozeile: Trockenlauf schreibt nichts, --schreiben schreibt, zweiter Lauf gesperrt
 const lauf = (...a) => spawnSync('node', [werkzeug, ...a], { cwd: wurzel, encoding: 'utf8', timeout: 120000 })

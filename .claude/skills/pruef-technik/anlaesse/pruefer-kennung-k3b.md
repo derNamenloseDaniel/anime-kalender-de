@@ -1,0 +1,18 @@
+### pruefer: Kennung K3b
+
+- [P39] **K3b Kette vor Freigabe (3045, 06.11.2026):** Ein „freigeben“ setzt die fertige Kette auf dem Kopf voraus; stehen Checks noch auf pending, `gh pr checks <PR> --watch` im Hintergrund abwarten (Frist 20 min) oder als Urteil „freigeben unter Vorbehalt Kette“ schreiben. 3045 bekam „freigeben“, während `check:logic` rot wurde (Eintrag in `tools/sammler-lesezugriffe.jsonl` fehlte); erst der CI-Prüfer sah es.
+
+### pruefer: Kennung K4
+
+- [P40.1] **K4 Bilanz:** Mutanten und Befunde mit Funktionsname als Anker nennen, Zeilennummer nur dazu (CI-Prüfer 1613 R5 nannte Zeile 1427 einer 26-Zeilen-Datei, 20.10.2026).
+- [P40.2] Eine Ausnahme oder Zählung über eine geteilte Adresse (Serienadresse mit mehreren Staffeln, Kanal) braucht einen Mehrstaffel-Datenfall im Test (Prüfer 1654 R1, 20.10.2026).
+- [P40.3] Jede Aussage der PR-Beschreibung zur Wirkung („kein sichtbarer Unterschied“, „Patch Notes: keine“, „Vergleich blind, Wirkung zeigt der Schnellweg“) gegen die Bilanz halten — 0 im `bau-vergleich` bei behaupteter Wirkung ist ein Befund, bis die Leser des Pfads es erklären (3853, 14.11.2026); jeder Titel, den die Beschreibung als behoben oder ausgenommen nennt, steht in der Bilanz einzeln mit genau dieser Änderung, Summen reichen nicht (Lehre 138, 17.11.2026: 4117 nannte Beyblade X ausgenommen, die Bilanz zeigte „offen 3 → 2, behoben 1“ und damit nur Ramparts; der Test bildete Beyblade ohne seinen echten Disney+-Block nach); verliert ein Titel ein Häkchen oder fällt eine Meldung weg, ist das Auflage (1613 R3 sah 3 Verluste, ließ „kein sichtbarer Unterschied“ stehen, 20.10.2026).
+- [P40.4] Anzeigestellen sind alle, auch Teilseiten, OG-Bilder, Text- und HTML-Mail, ICS; das Pages-Artefakt eines PR belegt keine Bau-Daten.
+- [P40.5] Workflows, die nur nach dem Merge laufen (z.
+- [P40.6] B.
+- [P40.7] „Aussehen prüfen“ bei `web/src`), fährt der Prüfer selbst lokal — sie schützen den PR sonst nicht (18.10.2026).
+- [P40.8] Gesamtwirkung alt gegen neu am echten Bestand (Vorher-Bild aus Merge-Basis; `bau-vergleich.mjs` mit eigenem `TEMP` und Zeitgrenze ≥ 25 min — 590 s brachen ab, Prüfer 1643), beide Richtungen und Anime/Cartoon getrennt, je Plattform und Rohwert-Form, jede Anzeigestelle derselben Aussage aus mehreren Quellen (Pille, Folgenflagge, Kachel, Panel gegeneinander; verlangt eine Prüfung, die sie gegeneinander hält); Abkürzungen (Cache) an der Trefferquote der echten Historie schätzen; Hash-/Budget-Wächter am ausgelieferten Artefakt, nicht an der Quelle; gelöschter „ohne ihn …“-Kommentar → Fehlerfall nachstellen; Fix aus Fehlermeldung von Daniel: alle fünf Stufen prüfen, sonst „ändern“.
+- [P40.9] Reine Datenübernahme (Lauf-Ergebnis): den Bau-Code bis zum gesetzten Feld lesen und die Wirkung je neuem Eintrag nennen; „Wirkung unbelegt“ ist ein Befund, kein Hinweis (Prüfer 1691 gab frei, zwei Einzelwerke wären über Serien-Treffer als Synchro geführt worden, 20.10.2026).
+- [P40.10] Prüft ein Test eine Grenze (Unteraufrufe, Zeilen, CPU), wird seine Zählweise mit Attrappe und Doku verglichen; eine im Test nachgebaute Zählregel ist ein Befund (23.10.2026, 1844: Stapel als 1 statt je Anweisung).
+- [P40.11] Verspricht ein PR, dass etwas früher/öfter drankommt, rechnet der Prüfer es am Bestand gegen Limit und Sortierung des echten Laufs nach (Prüfer 2024, 25.10.2026: Weiche richtig, Wirkung null, weil 3197 ältere Links vorn stehen).
+- [P40.12] Hat ein Termin zwei Quellen (Meldung, aniSearch, Händler), hält der Prüfer sie gegeneinander; ein Wächter, der einen Termin nur gegen die eigene Quelle prüft, ist ein Befund (2379, 29.10.2026).

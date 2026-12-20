@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-20T09:02:14.344Z",
+  "scrapedAt": "2026-12-20T10:02:10.905Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 4,
+    "schon in einem Rubrik-Feed gelesen": 3,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -60,7 +60,7 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Start des zweiten Teils der zweiten »Aoashi«-Staffel + Teaser",
+      "articleTitle": "Zweite »Aoashi«-Staffel legt dreimonatige Pause ein + Teaser",
       "articleUrl": "https://www.anime2you.de/news/1087952/aoashi-staffel-2-teil-2-start/",
       "publishedAt": "2026-12-20",
       "category": "allgemein",
@@ -68,7 +68,37 @@
       "dates": [
         {
           "month": "2027-04",
-          "context": "ashi« wurde heute verkündet, dass der zweite Part der zweiten Staffel im April 2027 im japanischen Fernsehen startet. Einen neuen Trailer fi"
+          "context": "ss der zweite Part der zweiten Staffel nach einer dreimonatigen Pause im April 2027 im japanischen Fernsehen startet. Einen neuen Trailer fi"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der zweiten »Dark Gathering«-Staffel steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087927/dark-gathering-staffel-2-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-07",
+          "context": "n von »Dark Gathering« wurde heute verkündet, dass die zweite Staffel ab Juli 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen T"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der zweiten »Witch Watch«-Staffel steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087860/witch-watch-staffel-2-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "rkündet, dass die zweite Staffel der Anime-Adaption von »Witch Watch« ab Oktober 2027 im japanischen Fernsehen ausgestrahlt wird. Einen erst"
         }
       ],
       "dub": "unklar",

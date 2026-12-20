@@ -1196,3 +1196,4 @@ tools/weg-anderer-titel.test.ts
 tools/sprache-offen-inventur.test.ts
 tools/wege-anderer-titel-bau.test.ts
 pipeline/check-wege-anderer-titel-abschluss.ts
+pipeline/check-cr-katalog-nein.ts

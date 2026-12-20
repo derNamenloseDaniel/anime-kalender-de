@@ -1,6 +1,9 @@
 import { log } from '../lib/util.ts'
 import type { Title } from '../../shared/types.ts'
 
+/** Die Reihe eines Titels: seine `franchiseId`, beim Reihenkopf die eigene Kennung. */
+export const reiheVon = (t: Pick<Title, 'id' | 'franchiseId'>): number => t.franchiseId ?? t.id
+
 /** Abstand in Jahren; ohne Jahr bei einem der beiden Titel gilt er als weit entfernt, der Titel bleibt aber Spender. */
 const abstandJahre = (a: Title, b: Title): number => (a.jpYear && b.jpYear ? Math.abs(a.jpYear - b.jpYear) : Infinity)
 
@@ -26,7 +29,7 @@ export function uebernehmeFranchiseBanner(titles: Map<number, Title>): number[] 
   const eigene = new Map<number, Title[]>()
   for (const t of titles.values()) {
     if (!t.bannerImage) continue
-    const reihe = t.franchiseId ?? t.id
+    const reihe = reiheVon(t)
     const teile = eigene.get(reihe) ?? []
     teile.push(t)
     eigene.set(reihe, teile)
@@ -34,7 +37,7 @@ export function uebernehmeFranchiseBanner(titles: Map<number, Title>): number[] 
   const empfaenger: number[] = []
   for (const t of titles.values()) {
     if (t.bannerImage) continue
-    const spender = waehleBannerSpender(t, (eigene.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id))
+    const spender = waehleBannerSpender(t, (eigene.get(reiheVon(t)) ?? []).filter((x) => x.id !== t.id))
     if (!spender) continue
     t.bannerImage = spender.bannerImage
     t.bannerVon = spender.id
@@ -56,13 +59,13 @@ export function ersetzeAnilistBanner(titles: Map<number, Title>): number[] {
   const spender = new Map<number, Title[]>()
   for (const t of titles.values()) {
     if (!t.bannerImage?.includes('tmdb.org') || t.bannerVon !== undefined) continue
-    const reihe = t.franchiseId ?? t.id
+    const reihe = reiheVon(t)
     spender.set(reihe, [...(spender.get(reihe) ?? []), t])
   }
   const ersetzt: number[] = []
   for (const t of titles.values()) {
     if (!istAnilistBild(t.bannerImage)) continue
-    const wahl = waehleBannerSpender(t, (spender.get(t.franchiseId ?? t.id) ?? []).filter((x) => x.id !== t.id))
+    const wahl = waehleBannerSpender(t, (spender.get(reiheVon(t)) ?? []).filter((x) => x.id !== t.id))
     if (!wahl) continue
     t.bannerImage = wahl.bannerImage
     t.bannerVon = wahl.id

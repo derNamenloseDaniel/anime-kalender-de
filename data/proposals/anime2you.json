@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-20T00:01:39.871Z",
+  "scrapedAt": "2026-12-20T04:01:55.357Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -72,7 +72,119 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "verschiebungen": [
+        {
+          "titel": "Bitte zieh dich an, Takamine! – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2026-12-18",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Bitte zieh dich an, Takamine! – Vol. 2 (Limited Edition)",
+          "alt": "2027-01-15",
+          "neu": "2027-02-19"
+        },
+        {
+          "titel": "Bitte zieh dich an, Takamine! – Vol. 3 (Limited Edition)",
+          "alt": "2027-02-19",
+          "neu": "2027-03-19"
+        },
+        {
+          "titel": "Inazuma Eleven – Staffel 1 (Komplettbox)",
+          "alt": "2026-12-18",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Inazuma Eleven: Team Oger greift an!",
+          "alt": "2027-01-29",
+          "neu": "2027-03-26"
+        },
+        {
+          "titel": "My Love Story with Yamada-kun at Lv999 – Vol. 3 (Limited Edition)",
+          "alt": "2027-02-05",
+          "neu": "2027-04-02"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2026-12-11",
+          "neu": "2026-12-18"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 2 (Limited Edition)",
+          "alt": "2026-12-25",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 3 (Limited Edition)",
+          "alt": "2027-01-29",
+          "neu": "2027-02-12"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 4 (Limited Edition)",
+          "alt": "2027-03-05",
+          "neu": "2027-03-12"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 2 (Limited Edition)",
+          "alt": "2026-12-18",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 3 (Limited Edition)",
+          "alt": "2027-01-15",
+          "neu": "2027-02-19"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 4 (Limited Edition)",
+          "alt": "2027-02-19",
+          "neu": "2027-03-19"
+        },
+        {
+          "titel": "Virgin Road – Vol. 2 (Limited Edition)",
+          "alt": "2026-12-17",
+          "neu": "2027-01-08"
+        },
+        {
+          "titel": "A New Dawn",
+          "alt": "2026-12-11",
+          "neu": "2026-12-18"
+        },
+        {
+          "titel": "Kill Blue – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2027-01-29",
+          "neu": "2027-02-26"
+        },
+        {
+          "titel": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2027-01-29",
+          "neu": "2027-02-26"
+        },
+        {
+          "titel": "Die letzte Blüte",
+          "alt": "2027-01-28",
+          "neu": "2027-02-25"
+        },
+        {
+          "titel": "Digimon Adventure 02 (Komplettbox)",
+          "alt": "2026-12-10",
+          "neu": "2027-01-28"
+        },
+        {
+          "titel": "Eureka Seven (Komplettbox)",
+          "alt": "2027-01-28",
+          "neu": "2027-02-25"
+        },
+        {
+          "titel": "Kamisama Kiss – Staffel 2 (Limited Edition)",
+          "alt": "2026-11-15",
+          "neu": "2027-03-31"
+        },
+        {
+          "titel": "Kamisama Kiss – Staffel 2 (Premium Collection)",
+          "alt": "2026-11-15",
+          "neu": "2027-03-31"
+        }
+      ]
     },
     {
       "articleTitle": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",

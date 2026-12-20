@@ -55,11 +55,15 @@ const detail = (kennung: string, nummer: number | undefined, titel: string) => (
   self: { compactGTI: `gti-${kennung}` },
   detail: { episodeNumber: nummer, title: titel, audioTracks: ['Deutsch'], subtitles: ['Deutsch'] },
 })
-const zustand = { folgen: new Map<number, { kennung: string }>(), rohAlle: new Map<string, { kennung: string }>() }
+const zustand = {
+  folgen: new Map<number, { kennung: string }>(),
+  rohAlle: new Map<string, { kennung: string }>(),
+}
 leser.__auswerten(zustand, 't1', { episodes: [detail('A', 1, 'Eins'), detail('B', 2, 'Zwei'), detail('C', undefined, 'Das Special')] })
 
-const meldung = vm.createContext({}) as vm.Context & { akPrimeRohfolgen: (a: unknown) => Record<string, unknown>[] }
-;(meldung as unknown as { globalThis: unknown }).globalThis = meldung
+type MeldungKontext = vm.Context & { akPrimeRohfolgen: (a: unknown) => Record<string, unknown>[] }
+const meldung = vm.createContext({}) as MeldungKontext
+Object.assign(meldung, { globalThis: meldung })
 vm.runInContext(lies('extension/roh-folge.js') + '\n' + lies('extension/prime-meldung-koerper.js'), meldung)
 const gemeldet = meldung.akPrimeRohfolgen({
   gesehen: { metaJeFolge: zustand.folgen, gesperrt: new Map(), rohFolgen: [...zustand.rohAlle.values()] },
@@ -92,9 +96,22 @@ pruefe('Abgleich: neue Folge ohne Nummer wird eingefügt (Position 0)', neuAbgle
 const alsRohfolge = (f: Record<string, unknown>, id: number): Rohfolge => {
   const w = zeilen[gemeldet.indexOf(f)]!.werte
   return {
-    id, url, asin: w[1] as string | null, gti: w[2] as string | null, nummer: w[3] as number | null, titel: w[4] as string | null,
-    erschienen: null, dauer_sek: null, sprachen: w[7] as string | null, untertitel: w[8] as string | null, staffel_text: w[9] as string | null,
-    staffel_nr: w[10] as number | null, gemeldet_am: '2026-12-20', titel_id: w[11] as number | null, plattform: 'primevideo', seiten_kennung: 's1',
+    id,
+    url,
+    asin: w[1] as string | null,
+    gti: w[2] as string | null,
+    nummer: w[3] as number | null,
+    titel: w[4] as string | null,
+    erschienen: null,
+    dauer_sek: null,
+    sprachen: w[7] as string | null,
+    untertitel: w[8] as string | null,
+    staffel_text: w[9] as string | null,
+    staffel_nr: w[10] as number | null,
+    gemeldet_am: '2026-12-20',
+    titel_id: w[11] as number | null,
+    plattform: 'primevideo',
+    seiten_kennung: 's1',
   }
 }
 const aus = gemeldet.map((f, i) => alsRohfolge(f, i + 1))

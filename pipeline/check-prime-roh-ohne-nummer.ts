@@ -11,8 +11,11 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
-import { rohZeile } from '../worker/src/pruefung-rohfolgen-speichern.ts'
-import { rohfolgenAbgleich } from '../worker/src/rohfolgen-abgleich.ts'
+import { pathToFileURL } from 'node:url'
+/* Worker-Quellen dynamisch laden: ein statischer Import zöge die Cloudflare-Typen in den Typecheck der Pipeline. */
+const workerModul = async (rel: string) => (await import(pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '..', rel)).href)) as Record<string, (...a: never[]) => unknown>
+const { rohZeile } = (await workerModul('worker/src/pruefung-rohfolgen-speichern.ts')) as unknown as { rohZeile: (d: never, u: string, s: string | null, f: Record<string, unknown>) => Promise<{ werte: unknown[]; hash: string }> }
+const { rohfolgenAbgleich } = (await workerModul('worker/src/rohfolgen-abgleich.ts')) as unknown as { rohfolgenAbgleich: (v: never[], h: string[]) => { loeschen: number[]; einfuegen: number[] } }
 import { gruppiereNachAusgabe } from '../shared/folgen-zuordnung.ts'
 import { bearbeiteGruppe, type ZuordnerKontext } from './lib/rohfolgen-ordnen.ts'
 import type { Rohfolge } from './lib/rohfolgen-zeile.ts'

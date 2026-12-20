@@ -47,7 +47,6 @@ assert.match(funde.find((f) => f.schluessel === 'anisearch#zahl').ursache, /aniS
 assert.match(funde.find((f) => f.schluessel === 'hand#zahl').ursache, /von Hand angenommen/)
 assert.match(funde.find((f) => f.schluessel === 'nur-tag#tag').ursache, /Wochentag fortgeschrieben; keine Folge je gesichtet/)
 assert.match(funde.find((f) => f.schluessel === 'batch-tag#tag').ursache, /Starttag abgeleitet/)
-assert.equal(ursacheZahl(releases[0]), ursacheZahl(releases[0]))
 assert.ok(ursacheTag(releases[3]).includes('Nachsehen'))
 
 const rand = caTermine([release('r'), release('s')], [ev('r', '2027-01-03', { episodeCountAssumed: true }), ev('s', '2027-01-04', { episodeCountAssumed: true })], heute)

@@ -154,7 +154,7 @@ function analysiereKopf({ zeilen, zaun }, ordnerName, { ebene3 = false, fett = f
 }
 
 /** Erste Fettschrift `**…**` einer Zeile als Titel (ohne Satzzeichen am Ende); sonst der Zeilenanfang. */
-const fettTitel = (z) => (z.match(/^\*\*(.+?)\*\*/)?.[1] ?? z.slice(0, 60)).replace(/[:.]+$/, '').trim()
+const fettTitel = (z) => (z.match(/^\*\*(.+?)\*\*/)?.[1] ?? z.replace(/^\*+/, '').slice(0, 60)).replace(/[:.]+$/, '').trim()
 const istFettAnfang = (zeilen, i) => zeilen[i].startsWith('**') && (i === 0 || zeilen[i - 1].trim() === '')
 
 /**

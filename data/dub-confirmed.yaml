@@ -43339,3 +43339,13 @@
   dub: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 3.0+1.01 – Thrice Upon a Time« Laufzeit: 155 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-20 ---
+
+- anilistId: 158927
+  title: "Spy × Family: Staffel 2"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-1ad522c4-bd79-464f-b483-c2fa01aaca2e
+  dub: true
+  checkedAt: '2026-12-13'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de, ja"

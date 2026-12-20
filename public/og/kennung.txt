@@ -255,7 +255,7 @@ auto-173693-disc 4b34a62ac4
 auto-175914-primevideo 1afcc406df
 auto-176276-disc b53cb7fc13
 auto-176496-tv-prosieben-maxx 8e9d103f48
-auto-177132-disc 8bb3c90c26
+auto-177132-disc 2eac88733c
 auto-177686-disc d76a2756e0
 auto-177704-crunchyroll f3addb1581
 auto-178025-tv-prosieben-maxx 8911ce11a7
@@ -353,7 +353,6 @@ auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-176276-disc-2027-05-21 6b96655540
 auto-a2y-176298-disc-2027-03-05 9bfb70db87
 auto-a2y-176301-disc-2027-03-05 b5b2f04608
-auto-a2y-177132-disc-2026-12-18 2eac88733c
 auto-a2y-178869-disc-2027-02-05 455425a86c
 auto-a2y-179054-disc-2026-12-04 117d8a0810
 auto-a2y-180746-disc-2027-01-29 17bef0a786

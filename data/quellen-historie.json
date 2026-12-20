@@ -6453,18 +6453,27 @@
   ],
   "auto-177132-disc": [
     {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-20",
+      "sagt": "2026-12-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-13",
-      "stand": "aktuell"
+      "sagt": "2026-12-11",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2026-12-18"
     },
     {
       "url": "https://www.anime2you.de/news/1056972/a-new-dawn-erscheint-auf-blu-ray/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-04",
+      "sagt": "2026-12-11",
       "stand": "ueberholt",
-      "sagt": "2026-12-04",
-      "grund": "Termin: 2026-12-11"
+      "grund": "Termin verschoben auf: 2026-12-18"
     }
   ],
   "cr-GT00384006": [
@@ -8002,6 +8011,12 @@
   ],
   "adn-887": [
     {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/18/dreamland-neues-visual-zum-finale/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-20",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://gw.api.animationdigitalnetwork.com/video/show/887",
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
@@ -8013,7 +8028,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/09/18/dreamland-enthuellt-in-neuem-trailer-die-titelsongs/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-16",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://gw.api.animationdigitalnetwork.com/video/calendar",

@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Mugen Train: Film auf Deutsch bei RTL+"
+untertitel: Der Film hat jetzt seinen eigenen RTL+-Weg
+wartetAuf: "Bestandsbau nach diesem PR. Probe: public/data/titles.json, Titel 112151 trägt unter streams einen Weg rtlplus mit dub=true. Bleibt er leer, wird der Eintrag gelöscht."
+seit: '2026-12-19'

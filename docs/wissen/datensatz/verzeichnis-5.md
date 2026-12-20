@@ -7,3 +7,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Befund des Sammlers kommt auch an spät entstandenen Crunchyroll-Wegen an (16.12.2026, Auftrag N-414)](befund-des-sammlers-kommt-auch-an-spaet-entstandenen.md)
 - [Unterreihen: eigene Staffelfolge für Baki und Ghost in the Shell (18.12.2026, Auftrag…](unterreihen-eigene-staffelfolge-fuer-baki-und-ghost-in-the.md)
 - [Black Clover Staffel 2: unser Stand schlägt einen Hinweis ohne neueren Anlass (19.12.2026)](black-clover-staffel-2-unser-stand-schlaegt-einen-hinweis-19-12-2026.md)
+- [Anbieterdaten roh 1:1 speichern, danach umwandeln (Black Clover, Netflix, 20.12.2026)](anbieterdaten-roh-1-zu-1-black-clover-netflix-20-12-2026.md)

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-19",
+  "stand": "2026-12-20",
   "eintraege": [
     {
       "titel": "Nukitashi: Welcome to Love Island!",
@@ -553,6 +553,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-15",
       "seit": "2026-12-16"
+    },
+    {
+      "titel": "Sakamoto Days: Staffel 2",
+      "id": 204363,
+      "anbieter": "unbekannt",
+      "start": "2027-01-19",
+      "seit": "2026-12-20"
     }
   ],
   "abgeloest": [

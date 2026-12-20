@@ -4,7 +4,7 @@
  * Quelle mit Datum, Titel ohne Tatsache bekommt nichts, und `data/curated/cours.yaml` ist belegt. Läuft in `check:logic`.
  */
 import { coursBegruendung, coursGesamt, coursTeile, type CoursFakt } from '../shared/cours.ts'
-import { ladeCours } from './lib/cours.ts'
+import { ladeCours, coursTatsachen } from './lib/cours.ts'
 import { coursAbschnitte } from '../web/src/components/detail/folgen-staffeln.ts'
 import { abschnittZeile, reiterVon } from '../web/src/components/detail/staffel-reiter-liste.ts'
 import { reiterTitel, teilKlassen } from '../web/src/components/detail/staffel-reiter.tsx'
@@ -72,6 +72,7 @@ pruefe('fortlaufend: „ohne Pause“', coursBegruendung(fortlaufend).includes('
 
 /* Die Tatsachendatei. */
 const dc = ladeCours().get(203275)
+pruefe('Standarddatei: coursTatsachen() liefert dasselbe wie ladeCours()', JSON.stringify(coursTatsachen().get(203275)) === JSON.stringify(dc) && coursTatsachen() === coursTatsachen())
 pruefe('cours.yaml: Devils\' Crest, zwei Cours am Stück, je ≈ 12', dc?.art === 'fortlaufend' && dc.teile === 2 && dc.je === 12, dc)
 pruefe('cours.yaml: jeder Beleg hat Name, Datum und https-Adresse', [...ladeCours().values()].every((c) => c.belege.every((b) => b.name && /^\d\d\.\d\d\.\d{4}$/.test(b.datum) && b.url.startsWith('https://'))))
 

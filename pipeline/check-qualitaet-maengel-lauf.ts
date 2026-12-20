@@ -93,5 +93,17 @@ const jung = lauf({ ...altReg, zeilen: [handZeile(31, 'folgenzahl', '2026-11-21'
 pruefe('ALT: nur junge Hand-Zeilen und alte auto-Zeilen: keine Logzeile', !jung.ausgabe.includes('Mängel alt'), jung.ausgabe)
 pruefe('ALT: ohne Register keine Logzeile', !d.ausgabe.includes('Mängel alt'), d.ausgabe)
 
+/* Wegwache: ein Weg ohne Adresse, älter als 1 Tag, auch `blockiert`, kommt als Logzeile mit Titel, ohne `MAENGEL_`-Marke; ein junger nicht. */
+const wegReg: Register = {
+  stand: '2026-12-20',
+  zaehler: { 'weg-ohne-adresse': { ...zaehler(0), wer: 'auto:anbieterkalender' } },
+  zeilen: [{ ...zeile(900001, 'weg-ohne-adresse'), status: 'blockiert', wer: 'auto:anbieterkalender', seit: '2026-12-17' }],
+}
+const g = lauf(wegReg)
+pruefe('WEG: blockierter Weg ohne Adresse, 3 Tage alt: Logzeile mit Titel und Kennung', g.ausgabe.includes('⚠ WARNUNG Weg ohne Adresse seit 3 Tagen: Anbieter unbekannt — A (900001, blockiert)'), g.ausgabe)
+pruefe('WEG: keine MAENGEL_-Marke', !g.ausgabe.includes('MAENGEL_'), g.ausgabe)
+const wegJung = lauf({ ...wegReg, zeilen: [{ ...wegReg.zeilen[0]!, seit: '2026-12-19' }] })
+pruefe('WEG: genau 1 Tag alt: keine Logzeile', !wegJung.ausgabe.includes('Weg ohne Adresse seit'), wegJung.ausgabe)
+
 if (verletzt) process.exit(1)
-console.log('check-qualitaet-maengel-lauf: 13 Fälle grün')
+console.log('check-qualitaet-maengel-lauf: 16 Fälle grün')

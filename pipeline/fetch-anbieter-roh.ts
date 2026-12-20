@@ -9,7 +9,7 @@
  * Aufruf: LAUF_TOKEN=… npx tsx pipeline/fetch-anbieter-roh.ts   (`--trocken`: nur zählen)
  */
 import { ladeRoh, schreibeRoh } from './lib/anbieter-roh-datei.ts'
-import { uebernimmRoh, type RohMeldung } from './lib/anbieter-roh.ts'
+import { seitenKennung, uebernimmRoh, type RohMeldung } from './lib/anbieter-roh.ts'
 import { log, warn } from './lib/util.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
@@ -24,6 +24,8 @@ const bestand = ladeRoh()
 let nach = 0
 let gelesen = 0
 let neu = 0
+let andereAnbieter = 0
+let ohneKennung = 0
 for (let seite = 0; seite < 200; seite++) {
   const r = await fetch(`${WORKER}/pruefung?alle=1&nach=${nach}`, { headers: { Authorization: `Bearer ${TOKEN}` } })
   if (!r.ok) {
@@ -33,10 +35,20 @@ for (let seite = 0; seite < 200; seite++) {
   const { pruefungen, weiter } = (await r.json()) as { pruefungen: (RohMeldung & { id: number })[]; weiter?: number | null }
   for (const m of pruefungen) {
     gelesen++
-    if (['netflix', 'disneyplus', 'adn', 'crunchyroll'].includes(m.plattform) && uebernimmRoh(bestand, m)) neu++
+    /* `?alle=1` führt weder `seiten_kennung` noch `sprachen`, `folge` oder `ext_version`: Nur Netflix hat seine Kennung in der Adresse; die übrigen bleiben dem Anschluss in `fetch-pruefungen.ts`. */
+    if (m.plattform !== 'netflix') {
+      andereAnbieter++
+      continue
+    }
+    if (seitenKennung(m) === null) {
+      ohneKennung++
+      continue
+    }
+    if (uebernimmRoh(bestand, m)) neu++
   }
   if (!weiter || !pruefungen.length) break
   nach = weiter
 }
-log(`Rohbestand nachgeholt: ${gelesen} Meldungen gelesen, ${neu} Änderungen`)
+log(`Rohbestand nachgeholt: ${gelesen} Meldungen gelesen, ${neu} Änderungen, ${andereAnbieter} anderer Anbieter übergangen (kein Weg über ?alle=1), ${ohneKennung} Netflix-Meldungen ohne Titelkennung verworfen`)
+if (ohneKennung) warn(`${ohneKennung} Netflix-Meldungen ohne Titelkennung in der Adresse — nicht im Rohbestand`)
 if (!process.argv.includes('--trocken')) schreibeRoh(bestand)

@@ -57,7 +57,8 @@ export interface RohMeldung {
   plattform: string
   url: string
   befund: string
-  sprachen: string | null
+  /** Fehlt das Feld ganz (`?alle=1` führt es nicht), bleibt der Wert der früheren Meldung stehen; `null` ist eine Aussage („keine Tonspur“). */
+  sprachen?: string | null
   folge_nr: number | null
   staffel: number | null
   staffeln: string | null
@@ -131,11 +132,16 @@ export function uebernimmRoh(bestand: RohBestand, m: RohMeldung): boolean {
     s: m.staffel ?? null,
     ton: tonStand(m.notiz),
     b: m.befund,
-    sp: m.sprachen,
+    sp: m.sprachen === undefined ? null : m.sprachen,
     am,
     ...(m.ext_version ? { v: m.ext_version } : {}),
   }
   const alt = seite.folgen[String(m.folge_nr)]
+  /* Eine Meldung ohne diese Felder (`?alle=1`) verschlechtert den Eintrag nicht: Tonspuren, Version und Titel bleiben, wo sie schon standen. */
+  if (alt && m.sprachen === undefined) neu.sp = alt.sp
+  if (alt?.v && !neu.v) neu.v = alt.v
+  if (alt?.t && neu.t === null) neu.t = alt.t
+  if (alt?.sl && !neu.sl) neu.sl = alt.sl
   if (alt && alt.am > am) return geaendert
   /* Eine Annahme verdrängt keine Messung derselben Nummer am selben Tag. */
   if (alt && alt.am === am && alt.ton === 'gemessen' && neu.ton === 'angenommen') return geaendert

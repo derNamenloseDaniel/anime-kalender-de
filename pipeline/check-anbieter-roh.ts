@@ -89,6 +89,27 @@ pruefe(
     }
   })(),
 )
+pruefe(
+  '?alle=1-Zeile ohne sprachen, folge und ext_version verschlechtert den Eintrag nicht',
+  (() => {
+    const x: RohBestand = {}
+    uebernimmRoh(x, meldung(7, { notiz: 'Gemessen im vollen Lauf — Folge 7: Sieben — Netflix: St. 1', sprachen: 'de|Deutsch,ja|Japanisch', ext_version: '4.32.282' }))
+    const ohne = meldung(7, { notiz: 'Gemessen im vollen Lauf', gemeldet_am: '2026-08-31T12:00:00Z' })
+    delete ohne.sprachen
+    uebernimmRoh(x, ohne)
+    const f = x.netflix!['80238012']!.folgen['7']
+    return f?.sp === 'de|Deutsch,ja|Japanisch' && f.v === '4.32.282' && f.t === 'Sieben' && f.sl === 'St. 1'
+  })(),
+)
+pruefe(
+  'sprachen null ist eine Aussage und ersetzt',
+  (() => {
+    const x: RohBestand = {}
+    uebernimmRoh(x, meldung(7, { sprachen: 'de|Deutsch' }))
+    uebernimmRoh(x, meldung(7, { sprachen: null, gemeldet_am: '2026-09-01T00:00:00Z' }))
+    return x.netflix!['80238012']!.folgen['7']?.sp === null
+  })(),
+)
 const text = schreibeRohText(b)
 pruefe('Ausgabe ist gültiges JSON und stabil', text === schreibeRohText(JSON.parse(text) as RohBestand))
 

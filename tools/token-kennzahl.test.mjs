@@ -15,13 +15,14 @@ const schreibe = (pfad, text) => {
 }
 const git = (...a) => execFileSync('git', ['-C', wurzel, ...a], { stdio: 'pipe', timeout: 20000 })
 
+assert.equal(GRENZE, 5120, 'Grenze der Beschreibung: 5120 Byte')
 try {
   // Leerer Baum: alles 0, kein Absturz (private Dateien fehlen in der Cloud)
   git('init', '-q')
   const leer = kennzahl(wurzel)
   assert.equal(leer.immerGeladen.bytes, 0)
   assert.deepEqual(leer.lesestapel, { zeilen: 10, lage: 0, protokoll: 0, stand: 0, summe: 0 })
-  assert.deepEqual(leer.grosseMd, { grenze: GRENZE, anzahl: 0, bytes: 0 })
+  assert.deepEqual(leer.grosseMd, { grenze: 5120, anzahl: 0, bytes: 0 })
 
   // (a) immer geladen: CLAUDE.md + rules/*.md, nicht andere Dateien unter .claude/
   schreibe('CLAUDE.md', 'a'.repeat(100))
@@ -47,24 +48,24 @@ try {
   assert.equal(lesestapel(wurzel, 0).protokoll, 0)
 
   // (c) große .md unter Git: Grenze exklusiv, Ausnahmen archiv / berichte/JJJJ-MM/ / listen/, ungetrackte zählen nicht
-  schreibe('docs/gross.md', 'g'.repeat(GRENZE + 1))
-  schreibe('docs/genau.md', 'g'.repeat(GRENZE))
-  schreibe('docs/groesser.md', 'g'.repeat(GRENZE + 1000))
-  schreibe('docs/archiv/alt.md', 'g'.repeat(GRENZE + 1))
-  schreibe('docs/wissen-archiv.md', 'g'.repeat(GRENZE + 1))
-  schreibe('daniel-zum-abarbeiten/berichte/2026-12/b.md', 'g'.repeat(GRENZE + 1))
-  schreibe('docs/berichte/anders.md', 'g'.repeat(GRENZE + 1))
-  schreibe('docs/listen/l.md', 'g'.repeat(GRENZE + 1))
-  schreibe('docs/ungetrackt.md', 'g'.repeat(GRENZE + 1))
+  schreibe('docs/gross.md', 'g'.repeat(5121))
+  schreibe('docs/genau.md', 'g'.repeat(5120))
+  schreibe('docs/groesser.md', 'g'.repeat(6120))
+  schreibe('docs/archiv/alt.md', 'g'.repeat(5121))
+  schreibe('docs/wissen-archiv.md', 'g'.repeat(5121))
+  schreibe('daniel-zum-abarbeiten/berichte/2026-12/b.md', 'g'.repeat(5121))
+  schreibe('docs/berichte/anders.md', 'g'.repeat(5121))
+  schreibe('docs/listen/l.md', 'g'.repeat(5121))
+  schreibe('docs/ungetrackt.md', 'g'.repeat(5121))
   git('add', '--', 'CLAUDE.md', '.claude', 'daniel-zum-abarbeiten', 'docs/gross.md', 'docs/genau.md', 'docs/groesser.md', 'docs/archiv', 'docs/wissen-archiv.md', 'docs/berichte', 'docs/listen')
   const k = kennzahl(wurzel, { liste: true })
   assert.deepEqual(k.grosseMd.groesste.map((d) => d.pfad), ['docs/groesser.md', 'docs/berichte/anders.md', 'docs/gross.md'], 'größte zuerst, Gleichstand nach Pfad')
   assert.equal(k.grosseMd.anzahl, 3)
-  assert.equal(k.grosseMd.bytes, GRENZE + 1000 + 2 * (GRENZE + 1))
+  assert.equal(k.grosseMd.bytes, 6120 + 2 * 5121)
   assert.equal(kennzahl(wurzel).grosseMd.groesste, undefined, 'ohne --liste keine Pfade')
 
   // --liste kappt bei 25
-  for (let i = 0; i < 30; i++) schreibe(`viel/v${String(i).padStart(2, '0')}.md`, 'g'.repeat(GRENZE + 1))
+  for (let i = 0; i < 30; i++) schreibe(`viel/v${String(i).padStart(2, '0')}.md`, 'g'.repeat(5121))
   git('add', 'viel')
   assert.equal(kennzahl(wurzel, { liste: true }).grosseMd.groesste.length, 25)
 

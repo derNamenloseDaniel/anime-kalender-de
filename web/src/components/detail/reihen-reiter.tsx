@@ -68,7 +68,7 @@ export function ReihenReiterZeile(p: { reiter: ReihenReiter[]; aktiv: number; la
   }
   return (
     <div className={LEISTE_HUELLE}>
-      <div ref={zeile} role="tablist" aria-label="Titel der Reihe" data-reihen-reiter onKeyDown={taste} className={LEISTE}>
+      <div ref={zeile} role="tablist" aria-label={reiter[0]?.art === 'film' ? 'Filme der Reihe' : 'Titel der Reihe'} data-reihen-reiter onKeyDown={taste} className={LEISTE}>
         {reiter.map((r) => {
           const gewaehlt = r.id === aktiv
           const l = lageVon(r.id).lage
@@ -82,7 +82,7 @@ export function ReihenReiterZeile(p: { reiter: ReihenReiter[]; aktiv: number; la
               aria-selected={gewaehlt}
               aria-controls={`${kennung}-kasten`}
               tabIndex={gewaehlt ? 0 : -1}
-              aria-label={`Staffel ${r.label}: ${r.name}${LAGE_WORT[l]}${r.nochNichtErschienen ? NOCH_NICHT_ERSCHIENEN_WORT : r.ohneSynchro ? OHNE_SYNCHRO_WORT : ''}`}
+              aria-label={`${r.art === 'film' ? 'Film' : 'Staffel'} ${r.label}: ${r.name}${LAGE_WORT[l]}${r.nochNichtErschienen ? NOCH_NICHT_ERSCHIENEN_WORT : r.ohneSynchro ? OHNE_SYNCHRO_WORT : ''}`}
               {...blase.an(r.id)}
               onClick={() => beiWahl(r.id)}
               className={r.ohneSynchro || r.nochNichtErschienen ? gestrichelt(reiterKlassen(gewaehlt, farbe)) : reiterKlassen(gewaehlt, farbe)}
@@ -112,7 +112,8 @@ export function ReihenReiterAmKasten({ eigenschaften, kasten }: { eigenschaften:
   if (reiter.length === 0) return kasten
   const { gedaempft } = kastenKopfVon({ antwort, title, today, T: z.T, releases, ohneSprachbeleg, folgenZahl: z.folgenZahl, staffeln: z.staffeln })
   /* Ein Reiter-Titel, den die Seite nicht kennt (nicht in `titleById`), trägt keine Marke. */
-  const lagen = new Map<number, LageMitGrund>(reiter.map((r) => [r.id, data.titleById.has(r.id) ? reihenLageMitGrund(data.titleById.get(r.id)!, data.releasesByTitle.get(r.id) ?? [], today) : { lage: 'ruht' }]))
+  /* Filme tragen keine Lage-Marke: ein Film „läuft“ nicht, und eine kommende Disc ließe jeden alten Film „kommen“. */
+  const lagen = new Map<number, LageMitGrund>(reiter.map((r) => [r.id, r.art !== 'film' && data.titleById.has(r.id) ? reihenLageMitGrund(data.titleById.get(r.id)!, data.releasesByTitle.get(r.id) ?? [], today) : { lage: 'ruht' }]))
   const farbe = kastenFarbe(kastenKlassen({ antwort, title, neben: '', gedaempft }))
   const kennung = `reihe-${title.id}`
   /* Eine Hülle um Reiter und Kasten: der Abstand der Seite zwischen ihren Geschwistern trennt sie nicht.

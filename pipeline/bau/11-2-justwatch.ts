@@ -32,11 +32,11 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
   ergaenzeWegeOhneWeg({
     titles,
     jw,
+    crNein: crKatalogNeinAusDateien(),
     handNein,
     tmdbMehrdeutig,
     istTot,
     entfernt: entfernteVerweise(),
-    crNein: crKatalogNeinAusDateien(),
   })
   log(folgestaffelZeile('erste Runde', folgestaffelBilanz(vorher, titles)))
 

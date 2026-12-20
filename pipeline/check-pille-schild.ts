@@ -9,6 +9,11 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { DubStatus, KopfSagtOffen, Pille } from '../web/src/components/detail/pille.tsx'
 import { pilleIstVollDeutsch, schildSichtbar, teilweiseBereich, type SchildArt } from '../web/src/components/detail/pille-schild.ts'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
+import { pillenName, shopName } from '../web/src/components/detail/pille-name.ts'
+import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
+import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
+import { translate } from '../web/src/lib/i18n.tsx'
+import type { StreamLink, Title } from '../shared/types.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -58,6 +63,33 @@ pruefe('eine einzige Pille: „mit deutscher Synchro“ ohne „alle“', /data-
 pruefe('eine weicht ab: kein Satz', !kasten([pille('A', true), pille('B', false)]).includes('deutscher Synchro'))
 pruefe('Pille ohne Angabe zählt nicht als deutsch', !kasten([pille('A', true), pille('B', undefined)]).includes('deutscher Synchro'))
 pruefe('Terminzeile mit deutscher Fassung zählt als deutsch', pilleIstVollDeutsch({ props: { deutsch: { folgen: '1 Fg.' } } }) && !pilleIstVollDeutsch({ props: {} }) && !pilleIstVollDeutsch(null))
+
+console.log('\nVerdrahtung (echte Zeilen und echter Kasten):')
+const tr = translate as never
+const netflix = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/1', zugang: 'abo', dub: true, ...extra }) as StreamLink
+const kastenVon = (streams: StreamLink[], extra: Partial<Title> = {}): string => {
+  const titel = { id: 900004, slug: 'z', format: 'TV', episodes: 12, jpYear: 2025, streams, watchLinks: [], ...extra } as unknown as Title
+  const sortiert = sortiereNachZugang({ title: titel })
+  const pillen = streamZeilen({ sortiertNachZugang: sortiert, title: titel, t: tr, today: '2026-12-20', folgenAngabeFuer: () => '', dubZeilen: () => [], releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [] })
+  const T = (k: string, v?: Record<string, string | number>) => (translate as (k: string, v?: Record<string, string | number>) => string)(k, v)
+  return renderToStaticMarkup(createElement(KastenPillen, { pillen, mitBereichen: true, gruppeVon: () => 'abo' as const, kostenlosKopf: undefined, T }))
+}
+const voll = kastenVon([netflix({ dubRanges: [r(1, 12, true)] })])
+pruefe('voll deutsch am echten Weg: kein Schild, Kasten sagt „mit deutscher Synchro“', !voll.includes('data-schild') && voll.includes('data-voll-deutsch') && voll.includes('mit deutscher Synchro'), voll.replace(/<[^>]+>/g, ' ').slice(0, 200))
+const teils = kastenVon([netflix({ dubRanges: [r(1, 5, true), r(6, 12, false)] })])
+pruefe('teilweise am echten Weg: Schild „Deutsch Fg. 1–5“, kein Satz im Kopf', teils.replace(/<[^>]+>/g, ' ').includes('Deutsch Fg. 1–5') && !teils.includes('deutscher Synchro') && !teils.includes('data-voll-deutsch'), teils.replace(/<[^>]+>/g, ' ').slice(0, 200))
+const zwei = kastenVon([netflix({ dubRanges: [r(1, 12, true)] }), { ...netflix({ dubRanges: [r(1, 5, true), r(6, 12, false)] }), platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/X' } as StreamLink])
+pruefe('eine weicht ab: der Kopf sagt nichts über „alle“', !zwei.includes('alle mit deutscher Synchro'), zwei.replace(/<[^>]+>/g, ' ').slice(0, 200))
+const nurOmu = kastenVon([netflix({ dubRanges: [r(1, 12, true)] })], { ausgabenOhneDe: [{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0OMU', kanal: 'Crunchyroll' }] } as Partial<Title>)
+pruefe('Ausgabe ohne Deutsch: Schild „Nur OmU“, durchgestrichen, ohne „ohne DE“ in der Zeile', nurOmu.includes('Nur OmU') && nurOmu.includes('line-through') && !nurOmu.includes('ohne DE'), nurOmu.replace(/<[^>]+>/g, ' ').slice(0, 250))
+const kanal = kastenVon([{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0KANAL', kanal: 'Crunchyroll', zugang: 'abo' } as StreamLink])
+pruefe('Prime-Kanal: sichtbar „Crunchyroll-Kanal“, voller Name im Hinweis und für Screenreader', kanal.includes('Crunchyroll-Kanal') && kanal.includes('sr-only') && kanal.includes('Prime Video (Crunchyroll)'), kanal.replace(/<[^>]+>/g, ' ').slice(0, 250))
+
+console.log('\nName der Kanal-Pille:')
+pruefe('Kanal: „<Kanal>-Kanal“, voll mit Klammer', pillenName('Prime Video', 'ADN').kurz === 'ADN-Kanal' && pillenName('Prime Video', 'ADN').voll === 'Prime Video (ADN)')
+pruefe('ohne Kanal: Name unverändert', pillenName('Netflix').kurz === 'Netflix' && pillenName('Netflix').voll === 'Netflix')
+pruefe('Bezugsweg „Amazon Prime (Crunchyroll)“ wird gekürzt', shopName('Amazon Prime (Crunchyroll)').kurz === 'Crunchyroll-Kanal' && shopName('Amazon Prime (Crunchyroll)').voll === 'Amazon Prime (Crunchyroll)')
+pruefe('anderer Shop bleibt', shopName('maxdome').kurz === 'maxdome' && shopName('Videobuster (Test)').kurz === 'Videobuster (Test)')
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

@@ -56,10 +56,20 @@ const MINUS = /verlier|entfall|fallen\s+weg|verschwind|verlieren|verloren|wegfal
 const PLUS = /gewinn|erhalten|bekommen|kommen\s+(?:neu\s+)?hinzu|neu\b|hinzu/i
 const BEIDES = /änder|aender|wechsel|verschieb/i
 
+/**
+ * Eine Sammelzeile beginnt mit „Bilanz:“ als eigenem Wort, nicht in einem Zitat. Zug-Halt 20.12.2026: Die Beschreibung von Fix-PR 7627 zitierte
+ * „Datenbilanz: 290 Titel unerklärt (sprache)“ und („Bilanz: 295 Titel ändern Sprache“); die Fahrt zählte das als 290 Titel Sprache (Summe 585).
+ * Ausgeschlossen: „Bilanz“ direkt nach Buchstabe, Ziffer oder Unterstrich (Datenbilanz), direkt nach öffnendem Anführungszeichen oder Klammer,
+ * und Markdown-Zitatzeilen („> …“).
+ */
+const SAMMELZEILE = /(?<![\p{L}\p{N}_„“"'`(«»‚‘])Bilanz:\s*(\d+)\s+Titel\s+([^\n]*)/giu
+const imZitat = (text, i) => /^[ \t]*>/.test(text.slice(text.lastIndexOf('\n', i - 1) + 1, i))
+
 /** Sammelzeilen des Textes: { n, art, richtung|null, zeile }; Zeilen ohne erkennbare Art bleiben unbeachtet (nie raten). */
 export function sammelzeilen(text) {
   const aus = []
-  for (const m of text.matchAll(/Bilanz:\s*(\d+)\s+Titel\s+([^\n]*)/gi)) {
+  for (const m of text.matchAll(SAMMELZEILE)) {
+    if (imZitat(text, m.index)) continue
     const rest = m[2]
     const art = ART_WOERTER.find(([, muster]) => muster.test(`Titel ${rest}`))?.[0]
     if (!art) continue

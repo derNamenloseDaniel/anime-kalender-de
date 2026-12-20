@@ -71,7 +71,10 @@ try {
   const { ergaenzeWegeOhneWeg } = await import('./bau/11-2-2-wege-ohne-weg.ts')
   const { ergaenzeWegeAusJustwatch } = await import('./bau/11-2-justwatch.ts')
   const { ergaenzeWegeNachBegrenzung } = await import('./bau/11-2-5-wege-nach-begrenzung.ts')
-  const { crKatalogNein } = await import('./lib/cr-katalog-nein.ts')
+  const { crKatalogNein, crKatalogNeinAusDateien } = await import('./lib/cr-katalog-nein.ts')
+
+  const ausDatei = crKatalogNeinAusDateien()
+  pruefe('aus den gespeicherten Dateien: Nein bei verneinter Serie, nicht bei Ja', ausDatei(titel(1, 'Kulisse Nein Season 2')) && !ausDatei(titel(2, 'Kulisse Ja')))
 
   const titles = neueTitel()
   const crNein = crKatalogNein({ katalog, dub })

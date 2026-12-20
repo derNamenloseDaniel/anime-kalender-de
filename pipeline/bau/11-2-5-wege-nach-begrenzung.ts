@@ -37,7 +37,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
-  ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot, crNein: crKatalogNeinAusDateien() })
+  ergaenzeWegeOhneWeg({ titles: verloren, jw, crNein: crKatalogNeinAusDateien(), handNein: new Set<string>(), tmdbMehrdeutig, istTot })
   log(folgestaffelZeile('nach der Begrenzung', folgestaffelBilanz(vorher, titles)))
 }
 

@@ -88,6 +88,18 @@ const seite = (ab, n, mehr) => ({
     pruefe('HTTP 429 nach Wiederholungen: nicht vollständig', letzte?.vollstaendig === false, letzte)
   }
 
+  {
+    /* Randlücke (20.12.2026): `totalCount` steht bei 48, Disney+ hat eine 49. Folge — `hasMore` sagt es. */
+    const { gemeldet } = await lauf((i) => (i === 0 ? seite(0, 24, true) : i === 1 ? seite(24, 24, true) : seite(48, 1, false)))
+    const letzte = gemeldet.at(-1)
+    pruefe('Zähler unterschätzt die Staffel: die 49. Folge kommt trotzdem (hasMore zählt)', letzte?.vollstaendig === true && letzte.folgen === 49, letzte)
+  }
+  {
+    /* Gegenprobe: ein Zähler, der nie endet, bleibt gedeckelt (40 Runden) und hängt nicht. */
+    const { aufrufe } = await lauf((i) => seite(i * 24, 24, true))
+    pruefe('Gegenprobe: Schleife ohne Ende bricht nach 40 Abrufen ab', aufrufe() === 40, aufrufe())
+  }
+
   console.log('')
   if (fehler.length) {
     console.error(`${fehler.length} Zusicherung(en) gerissen.`)

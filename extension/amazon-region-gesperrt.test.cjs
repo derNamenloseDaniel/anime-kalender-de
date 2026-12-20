@@ -18,7 +18,7 @@ function pruefe(name, ok, gefunden) {
   console.error(`  ✗ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-const quelle = readFileSync(resolve(__dirname, 'prime-meldung-koerper.js'), 'utf8') + readFileSync(resolve(__dirname, 'prime-seitentitel.js'), 'utf8') + amazonQuelltext()
+const quelle = readFileSync(resolve(__dirname, 'roh-folge.js'), 'utf8') + readFileSync(resolve(__dirname, 'prime-meldung-koerper.js'), 'utf8') + readFileSync(resolve(__dirname, 'prime-seitentitel.js'), 'utf8') + amazonQuelltext()
 const kasten = {}
 kasten.globalThis = kasten
 vm.runInNewContext(readFileSync(resolve(__dirname, 'prime-region.js'), 'utf8'), kasten)

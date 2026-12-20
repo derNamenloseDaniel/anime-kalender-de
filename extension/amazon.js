@@ -4507,6 +4507,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       abschnitte: null,
       /* Was der Hydration-Block über die Seite selbst sagt. */
       seite: null,
+      /* Alle Folgen roh, wie Amazon sie führt (auch ohne Nummer, auch Nummernkollisionen) — nur für die Rohfolgen der Meldung. */
+      rohFolgen: [],
     }
   }
   gesehen = leererStand()
@@ -4718,6 +4720,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (typeof daten.startAdresse === 'string') startAdresse = daten.startAdresse
     quelltextNachgeholt(daten)
     if (daten.seite) seiteUebernehmen(daten.seite)
+    if (Array.isArray(daten.rohFolgen)) gesehen.rohFolgen = daten.rohFolgen
     // Ein Fund ohne Nummer zählt weder als Folge (der 27-von-24-Fehler) noch mit
     // seinen Sprachen (Hell Mode, 30.08.2026): Sprachen kommen nur aus den Folgen.
     for (const f of daten.funde ?? []) fundUebernehmen(f)

@@ -245,34 +245,58 @@
     „nicht gezeigt", nicht „kein Deutsch" (Captain Tsubasa, 15.09.2026).
   */
   function rohfolgen({ gesehen, gemeldeterBand, staffelNummer }) {
-    return [
+    const staffelNr = (() => {
+      try {
+        return staffelNummer()
+      } catch {
+        return null
+      }
+    })()
+    const baue = (f, vorhanden) => {
+      const sprachen = f.sprachen ?? []
+      return globalThis.AK_ROH_FOLGE.rohFolge({
+        vorhanden,
+        ton_de:
+          vorhanden === 'nein' || !sprachen.length
+            ? 'unbekannt'
+            : sprachen.some((x) => /deutsch|german/i.test(x))
+              ? 'ja'
+              : 'nein',
+        asin: f.kennung ?? null,
+        gti: f.gti ?? null,
+        nummer: f.nummer ?? null,
+        titel: f.titel ?? null,
+        erschienen: f.erschienen ?? null,
+        dauerSek: f.dauerSek ?? null,
+        sprachen,
+        /* `null` = Amazon nannte kein Untertitelfeld; `[]` = gelesen, keine. */
+        untertitel: f.untertitel ?? null,
+        staffelText: gemeldeterBand ?? null,
+        staffelNr,
+        /* Gelesen aus Amazons Antwort je Folge; leere Tonspuren heißen „nichts gesagt", nicht „gemessen: keine". */
+        gemessen: {
+          staffel: gemeldeterBand != null || staffelNr != null,
+          nummer: f.nummer != null,
+          titel: f.titel != null,
+          ton: sprachen.length > 0,
+          untertitel: Array.isArray(f.untertitel),
+        },
+      })
+    }
+    const aufgenommen = [
       ...[...(gesehen.metaJeFolge ?? new Map()).values()].map((f) => ({ f, vorhanden: 'ja' })),
       ...[...(gesehen.gesperrt ?? new Map()).values()].map((f) => ({ f, vorhanden: 'nein' })),
-    ].map(({ f, vorhanden }) => ({
-      vorhanden,
-      ton_de:
-        vorhanden === 'nein' || !(f.sprachen ?? []).length
-          ? 'unbekannt'
-          : f.sprachen.some((x) => /deutsch|german/i.test(x))
-            ? 'ja'
-            : 'nein',
-      asin: f.kennung ?? null,
-      gti: f.gti ?? null,
-      nummer: f.nummer ?? null,
-      titel: f.titel ?? null,
-      erschienen: f.erschienen ?? null,
-      dauerSek: f.dauerSek ?? null,
-      sprachen: f.sprachen ?? [],
-      untertitel: f.untertitel ?? [],
-      staffelText: gemeldeterBand ?? null,
-      staffelNr: (() => {
-        try {
-          return staffelNummer()
-        } catch {
-          return null
-        }
-      })(),
-    }))
+    ]
+    /*
+      **Keine Folge fällt heraus, weil ihre Nummer fehlt oder doppelt ist** (20.12.2026). `metaJeFolge` führt je Nummer
+      eine Folge; Folgen ohne Nummer (Specials) und Nummernkollisionen blieben bis hier draußen. Der Leser schickt
+      deshalb zusätzlich die Rohliste (`gesehen.rohFolgen`), und was darin noch nicht aufgenommen ist, geht mit.
+    */
+    const bekannt = new Set(aufgenommen.map(({ f }) => f.kennung).filter(Boolean))
+    const zusaetzlich = (gesehen.rohFolgen ?? [])
+      .filter((f) => !(f.kennung && bekannt.has(f.kennung)))
+      .map((f) => ({ f, vorhanden: f.verfuegbar === false ? 'nein' : 'ja' }))
+    return [...aufgenommen, ...zusaetzlich].map(({ f, vorhanden }) => baue(f, vorhanden))
   }
 
   /**
@@ -348,6 +372,9 @@
         : '')
     )
   }
+
+  /** Nur die Rohfolgen — für die Zusicherungen (`prime-roh-folgen.test.cjs`). */
+  globalThis.akPrimeRohfolgen = rohfolgen
 
   globalThis.akPrimeMeldungKoerper = function akPrimeMeldungKoerper(teil, welt) {
     return {

@@ -9,6 +9,7 @@
 import { mitStaffelTreffer, kaufVerworfenZeile, staffelOffenZeile, type StaffelVerworfen } from './bau/11-2-5-wege-nach-begrenzung.ts'
 import { folgenVorDemTitel, reihenVon } from './bau/11-2-9-folgenlage.ts'
 import { staffelnImFolgenbereich } from './lib/jw-folgenlage.ts'
+import { staffelNachFolgenzahl } from './lib/jw-staffel-des-titels.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -88,6 +89,39 @@ pruefe('spätere Runden verengen, wo der Folgenbereich bestimmt (Black Clover St
 const vOffen: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
 mitStaffelTreffer({ 195604: leereLage() }, titles, vOffen)
 pruefe('Folgestaffel ohne eindeutige Staffel steht in der Offen-Zählung und im Baulog', vOffen.offen?.has('195604') === true && staffelOffenZeile('erste Runde', vOffen) === 'JustWatch-Staffel einer Folgestaffel nicht eindeutig (erste Runde): 1 Titel behalten alle Staffeln', vOffen)
+
+/* Folgenzahl statt Nummer (20.12.2026): JustWatch führt die eigene Serie des Titels als Staffel 1, die Reihe zählt sie als 2 (Yu-Gi-Oh! GX: 180 Folgen, JW 180/104/104/48). */
+console.log('\nmitStaffelTreffer (Folgenzahl, Yu-Gi-Oh! GX und Tokyo Ghoul:re nachgebaut):')
+const pluto = angebot('Pluto TV', 'ADS')
+const gx = new Map([titel(21, 224, 2000, 'Fixture YGO'), titel(22, 180, 2004, 'Fixture YGO GX')].map((t) => [t.id, t] as const))
+const jwGx = (a1: object[]): never => ({ angebote: [pluto, netflix, kauf], staffeln: staffeln([180, a1], [104, [netflix]], [104, [netflix]], [48, [netflix]]) }) as never
+const vGx: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+const gxAus = mitStaffelTreffer({ 22: jwGx([pluto]) }, gx, vGx)
+const anb = (aus: Record<string, { angebote?: { anbieter: string }[] }>, id: number) => (aus[String(id)].angebote ?? []).map((a) => a.anbieter).join()
+pruefe('Gleichzahl ohne Geschwister: nur die Staffel mit 180 Folgen (Pluto TV und der Kauf; Netflix der anderen Staffeln fällt)', anb(gxAus, 22) === 'Pluto TV,Amazon Video', anb(gxAus, 22))
+pruefe('Gleichzahl ohne Geschwister: nicht mehr in der Offen-Zählung', !vGx.offen?.has('22'), [...(vGx.offen ?? [])])
+pruefe('Gleichzahl ohne Geschwister: Titel zählt als verworfen (Netflix)', vGx.angebote === 1 && vGx.titel.has('22'), { ...vGx, titel: [...vGx.titel] })
+const tg = new Map([titel(31, 30, 2014, 'Fixture Ghoul'), titel(32, 12, 2018, 'Fixture Ghoul re'), titel(33, 12, 2019, 'Fixture Ghoul re 2')].map((t) => [t.id, t] as const))
+const jwTg = { 33: { angebote: [pluto, netflix], staffeln: staffeln([30, [netflix]], [12, [pluto]]) } } as never
+const vTg: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+pruefe('Gleichzahl, Geschwister mit gleicher Zahl (12 und 12 gegen JW 30/12): alle bleiben, Offen-Zählung', anb(mitStaffelTreffer(jwTg, tg, vTg), 33) === 'Pluto TV,Netflix' && vTg.offen?.has('33') === true, { v: [...(vTg.offen ?? [])] })
+const jwOhne = { 22: { angebote: [pluto, netflix], staffeln: staffeln([180, []], [104, [pluto, netflix]], [104, [netflix]], [48, [netflix]]) } } as never
+const vOhne: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+pruefe('Gleichzahl, die Staffel ohne Angebote: alle bleiben', anb(mitStaffelTreffer(jwOhne, gx, vOhne), 22) === 'Pluto TV,Netflix' && vOhne.offen?.has('22') === true)
+const gx1 = new Map([titel(22, 180, 2004, 'Fixture YGO GX')].map((t) => [t.id, t] as const))
+pruefe('Titel allein in der Reihe (Nummer 1, keine Folgestaffel): die Folgenzahl verengt nichts', anb(mitStaffelTreffer({ 22: jwGx([pluto]) }, gx1), 22) === 'Pluto TV,Netflix,Amazon Video')
+const nf = (e: object, n: number | undefined, g: (number | undefined)[]) => staffelNachFolgenzahl(e as never, n, g)?.nr
+const ygo = { staffeln: staffeln([180, [pluto]], [104, [netflix]], [104, []], [48, [netflix]]) }
+console.log('\nstaffelNachFolgenzahl (reine Funktion):')
+pruefe('genau eine Staffel mit gleicher Zahl und Angeboten: diese, die Nummer zählt nicht', nf(ygo, 180, [224]) === 1 && nf(ygo, 48, [224]) === 4, [nf(ygo, 180, [224]), nf(ygo, 48, [224])])
+pruefe('Geschwister mit gleicher Zahl: keine Auswahl', nf(ygo, 180, [224, 180]) === undefined)
+pruefe('Geschwister ohne Zahl oder mit anderer Zahl: keine Sperre', nf(ygo, 180, [undefined, 12]) === 1)
+pruefe('zwei Staffeln mit gleicher Zahl und Angeboten (104 und 104 mit Angeboten): keine Auswahl', nf({ staffeln: staffeln([104, [netflix]], [104, [pluto]]) }, 104, []) === undefined)
+pruefe('zweite Staffel gleicher Zahl ohne Angebote widerlegt nichts: die mit Angeboten', nf(ygo, 104, []) === 2)
+pruefe('Staffel mit gleicher Zahl ohne Angebote: keine Auswahl', nf({ staffeln: staffeln([12, []], [30, [netflix]]) }, 12, []) === undefined)
+pruefe('Folgenzahl nur nah (Chaika 11 gegen 10): keine Auswahl', nf({ staffeln: staffeln([12, [cr]], [11, [kanal]]) }, 10, []) === undefined)
+pruefe('Titel ohne Folgenzahl: keine Auswahl', nf(ygo, undefined, []) === undefined && nf(ygo, 0, []) === undefined)
+pruefe('keine Staffelliste: keine Auswahl', nf({}, 12, []) === undefined)
 
 /* Nur der Kauf einer Folgestaffel fällt: der Titel steht trotzdem in der Zählung. */
 const nurKauf = { 195604: { angebote: [cr, kauf], staffeln: staffeln([51, [netflix]], [51, [netflix]], [53, [netflix]], [16, [netflix]], [10, [cr]]) } } as never

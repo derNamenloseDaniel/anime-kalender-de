@@ -30,6 +30,18 @@ export function staffelNachNummer(e: MitStaffeln, episodes: number | null | unde
   return (e.staffeln ?? []).find((s) => s.nr === nummer && !!s.folgen && s.folgen !== episodes && Math.abs(s.folgen - episodes) <= FOLGEN_ABWEICHUNG && !!s.angebote?.length)
 }
 
+/**
+ * Die Staffel, die bei JustWatch **dieselbe Folgenzahl** trägt wie der Titel, auch unter anderer Nummer (Yu-Gi-Oh! GX: 180 Folgen, JustWatch führt die
+ * eigene Serie als Staffel 1, die Reihe zählt sie als 2; Naruto Shippuden 500 als JW 1). Gilt nur, wenn genau eine JustWatch-Staffel diese Zahl trägt und
+ * Angebote führt (eine zweite mit gleicher Zahl ohne Angebote widerlegt nichts) und kein Geschwister des Titels in der Reihe (`geschwisterZahlen`) dieselbe Folgenzahl hat (Tokyo Ghoul:re 12 und 12 gegen JW 30/12:
+ * die Zahl trennt die beiden nicht). Staffeln ohne Angebote widerlegen nichts und bleiben bei „alle“.
+ */
+export function staffelNachFolgenzahl(e: MitStaffeln, episodes: number | null | undefined, geschwisterZahlen: ReadonlyArray<number | null | undefined>): Staffel | undefined {
+  if (!episodes || geschwisterZahlen.includes(episodes)) return undefined
+  const gleich = (e.staffeln ?? []).filter((s) => s.folgen === episodes && !!s.angebote?.length)
+  return gleich.length === 1 ? gleich[0] : undefined
+}
+
 /** Führt die Staffel das Angebot: dieselbe Adresse oder derselbe Anbieter (die Adresse ist bei Crunchyroll je Staffel eine andere)? */
 export function staffelFuehrt(staffel: Staffel, angebot: Angebot): boolean {
   const name = providerName(angebot.anbieter)

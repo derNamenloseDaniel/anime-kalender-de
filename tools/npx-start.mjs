@@ -14,6 +14,6 @@ function kandidaten(nodePfad) {
 
 /** `[befehl, args, optionen]` zum Ausbreiten in `spawn`/`spawnSync`/`execFileSync`; `optionen` bekommt bei Bedarf `shell: true`. */
 export function npxStart(args, optionen = {}, nodePfad = process.execPath, gibtEs = existsSync) {
-  const einstieg = kandidaten(nodePfad).find((p) => gibtEs(p))
+  const einstieg = process.env.AK_NPX_EINSTIEG || kandidaten(nodePfad).find((p) => gibtEs(p)) // AK_NPX_EINSTIEG: Attrappe in Tests
   return einstieg ? [nodePfad, [einstieg, ...args], optionen] : ['npx', args, { ...optionen, shell: true }]
 }

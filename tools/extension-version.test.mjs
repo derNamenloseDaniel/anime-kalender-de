@@ -134,6 +134,26 @@ try {
     assert.equal(v.status, erwartet, `${name}: ${v.stdout}${v.stderr}`)
     if (hebt) assert.match(v.stderr, /Version 4\.32\.2 -> 4\.32\.3 im PR angehoben/)
   }
+  // Nachzug-Ausgleich (E152, Auflage A1): Basis origin/zug steht auf 4.33.0, origin/main auf 4.32.284; der Wert von main wird auch bei Basis zug gelesen
+  for (const [name, wert, erwartet] of [['ausgleich-main', '4.32.284', 0], ['ausgleich-anderer', '4.32.200', 1]]) {
+    const w = repo(name)
+    git(w, 'checkout', '-q', '-b', 'zug')
+    writeFileSync(join(w, 'extension/manifest.json'), man('4.33.0'))
+    git(w, 'commit', '-qam', 'zug hob an')
+    git(w, 'update-ref', 'refs/remotes/origin/zug', 'HEAD')
+    git(w, 'checkout', '-q', 'main')
+    writeFileSync(join(w, 'extension/manifest.json'), man('4.32.284'))
+    git(w, 'commit', '-qam', ZAEHLER_BETREFF)
+    git(w, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+    git(w, 'remote', 'add', 'origin', w)
+    git(w, 'checkout', '-q', '-b', 'fix/x', 'zug')
+    writeFileSync(join(w, 'extension/a.js'), '2\n')
+    writeFileSync(join(w, 'extension/manifest.json'), man(wert))
+    git(w, 'commit', '-qam', 'pr')
+    const v = spawnSync(process.execPath, [join(tools, 'pr-vorpruefung.mjs'), '--titel', 't', '--text', 'extension/a.js extension/manifest.json geändert. Patch Notes: keine – Technik'], { cwd: w, encoding: 'utf8', timeout: 120000, env: { ...process.env, ZUG_SCHALTER_DATEI: schalterAus, PR_BASIS: 'zug' } })
+    assert.equal(v.status, erwartet, `${name}: ${v.stdout}${v.stderr}`)
+    if (erwartet === 1) assert.match(v.stderr, /Version 4\.33\.0 -> 4\.32\.200 im PR angehoben/)
+  }
   // main hat nach der Abzweigung gezählt, der PR rührt das Manifest nicht an: grün (Vergleich an der Merge-Basis)
   const m = repo('pr-main-weiter')
   git(m, 'checkout', '-q', '-b', 'fix/x')

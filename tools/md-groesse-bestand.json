@@ -29,24 +29,12 @@
       "bytes": 6599,
       "grund": "Neu in zug (PR performance-zuerst) vor der Einbindung dieser Prüfung in die Kette; Stand 16.12.2026, wird aufgeteilt (Folgeauftrag)"
     },
-    ".claude/skills/pruef-technik/anlaesse.md": {
-      "bytes": 213054,
-      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
     ".claude/skills/pruef-technik/bauer-daten.md": {
       "bytes": 6063,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
-    ".claude/skills/prueftisch/SKILL.md": {
-      "bytes": 18187,
-      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
     ".claude/skills/regeln-im-detail/10-sprache-und-ausgabe.md": {
       "bytes": 12901,
-      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
-    ".claude/skills/regeln-im-detail/20-arbeitsweise.md": {
-      "bytes": 27464,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     ".claude/skills/regeln-im-detail/40-wissen-und-werkzeuge.md": {
@@ -66,7 +54,7 @@
       "grund": "Bestand 16.12.2026 (auf 8059 angehoben: zwischen Liste und Einbindung in die Kette in zug gewachsen, 7879 → 8059); wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "ARCHITEKTUR.md": {
-      "bytes": 12868,
+      "bytes": 12854,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
     "docs/wissen/agenten-modelle-2026-10-04.md": {
@@ -122,7 +110,7 @@
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/konzept-einordnung-sonderfaelle.md": {
-      "bytes": 5368,
+      "bytes": 5359,
       "grund": "Bestand 16.12.2026; wird in einem eigenen Auftrag zu Einstieg plus Teilen ≤ 5 KB aufgeteilt (läuft parallel)"
     },
     "docs/wissen/meine-woche.md": {
@@ -173,12 +161,8 @@
       "bytes": 6095,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     },
-    "status.md": {
-      "bytes": 108259,
-      "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
-    },
     "ZIELE.md": {
-      "bytes": 10632,
+      "bytes": 10625,
       "grund": "Bestand 16.12.2026; wird aufgeteilt zu Einstiegsdatei plus Teilen ≤ 5 KB (Folgeauftrag, ein PR je Datei, häufig geladene zuerst)"
     }
   }

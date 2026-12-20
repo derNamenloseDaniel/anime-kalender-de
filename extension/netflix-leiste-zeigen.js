@@ -151,8 +151,10 @@ with (globalThis.AK_LEISTE_WELT) {
       markiert?" Genau das: zwei geprüft, der Rest mit demselben Befund
       gemeldet. Der Knopf sagt es jetzt so.
     */
-    DURCHLAUF.knopf.textContent = staffelVorn + (ang?.rest.length
-      ? `✓ E${ang.gemessen.join(' + E')} geprüft: ${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · ` +
+    DURCHLAUF.knopf.textContent = staffelVorn + (ang?.grenze
+      ? `✓ Grenze gemessen: ${ang.grenze} · ${ang.gemessen.length} geprüft, ${ang.rest.length} angenommen`
+      : ang?.rest.length
+      ? `✓ E${ang.gemessen.join(' + E')} geprüft:${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · ` +
         `E${alsBereiche(ang.rest).join(', ')} ebenfalls ${ang.deutsch ? 'als deutsch' : 'ohne Deutsch'} gemeldet`
       : `✓ ${DURCHLAUF.folgen.length} Folgen geprüft`)
     DURCHLAUF.knopf.title =

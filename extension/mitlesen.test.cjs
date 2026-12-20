@@ -83,9 +83,10 @@ const window = {
   alle kleinen Felder je Folge). Die echte Funktion, nicht eine Attrappe — sonst
   prüft der Test einen Leser, der keine Felder mitschickt.
 */
-const flachQuelle = /  function flach\([\s\S]*?\n  \}\n/.exec(quelle)?.[0]
-if (!flachQuelle) { console.error('flach() nicht gefunden'); process.exit(1) }
-eval(flachQuelle)
+/* Seit der Zerlegung stehen `flach()` und `sammleFolgen()` in `leser-hilfen.js`; `leser.js` nimmt sie aus `AK_LESER_HILFEN`. */
+eval(readFileSync(__dirname + '/leser-hilfen.js', 'utf8'))
+const { flach, pfadeMitZahlen, sammleFolgen } = globalThis.AK_LESER_HILFEN
+if (typeof flach !== 'function') { console.error('flach() nicht gefunden'); process.exit(1) }
 eval(quelle.slice(von, bis))
 
 const ergebnis = {}
@@ -356,7 +357,8 @@ console.log(ok ? '\n✓ Gesehen, unverändert durchgereicht, kein Stapelüberlau
   leer: Eine geratene Staffel ist schlimmer als keine.
 */
 {
-  const leserQuelle = readFileSync(__dirname + '/leser.js', 'utf8')
+  /* Das Sammeln der Folgen steht seit der Zerlegung in `leser-hilfen.js`. */
+  const leserQuelle = readFileSync(__dirname + '/leser-hilfen.js', 'utf8')
   const melderQuelle = readFileSync(__dirname + '/melder.js', 'utf8')
   pruefe(
     'der Leser reicht die Staffel nach unten durch',

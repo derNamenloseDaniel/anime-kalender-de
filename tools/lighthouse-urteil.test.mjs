@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { teilenPfad } from '../shared/teilen.ts'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
-import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpElement, lcpUrsache, fruehAnfragen, mediane, tabelle, ursacheZeilen, verstoesse } from './lighthouse-urteil.mjs'
+import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, kritischeKette, kurzeUrl, lcpElement, lcpPhasen, lcpUrsache, fruehAnfragen, mediane, tabelle, ursacheZeilen, verstoesse, zeitleiste, zeitleisteZeilen } from './lighthouse-urteil.mjs'
 
 const bericht = {
   audits: { 'largest-contentful-paint': { numericValue: 923.4 }, 'cumulative-layout-shift': { numericValue: 0.00123 }, 'total-blocking-time': { numericValue: 93.2 }, 'total-byte-weight': { numericValue: 198145 } },
@@ -238,4 +238,65 @@ assert.equal(ursacheZeilen('Titel', 1, lcpUrsache(bildA)), 'Titel Lauf 1 LCP-Ele
 assert.equal(ursacheZeilen('Datenbank', 2, lcpUrsache(textB)), 'Datenbank Lauf 2 LCP-Element: Überschrift\nDatenbank Lauf 2 größte Abrufe bis LCP: keine', 'Zeilen Text ohne Abrufe')
 assert.equal(ursacheZeilen('Kalender', 3, lcpUrsache(ohneB)), 'Kalender Lauf 3 LCP-Element: nicht im Bericht\nKalender Lauf 3 größte Abrufe bis LCP: keine', 'Zeilen ohne Element')
 assert.match(ursacheZeilen('Kalender', 3, { element: 'x', abrufe: [{ url: 'u', bytes: 1, endeMs: undefined }] }), /u: 1 B, Ende –$/, 'fehlendes Ende als Strich')
+
+// Zeitleiste (N-844): Form von Lighthouse 13.6.0 aus der Quelle des Pakets. Teilzeiten: core/audits/insights/lcp-breakdown-insight.js, makeSubpartsTable() (Schlüssel `subpart`, `duration` in ms;
+// resourceLoadDelay/-Duration fehlen bei Text-LCP). Kette: core/audits/insights/network-dependency-tree-insight.js, traceEngineNodesToDetailsNodes() (Schlüssel = requestId, Felder url,
+// navStartToEndTime, transferSize, isLongest, children) als `list-section` mit `value.type` 'network-tree'. Start, Ende, Vorrang: core/audits/network-requests.js (networkRequestTime, networkEndTime, priority).
+const knotenBaum = (url, ende, bytes, isLongest, children = {}) => ({ url, navStartToEndTime: ende, transferSize: bytes, isLongest, children })
+const zeitBericht = (teile, chains, abrufe) => ({
+  audits: {
+    ...(teile ? { 'lcp-breakdown-insight': { details: { type: 'list', items: [{ type: 'table', items: teile.map(([subpart, duration]) => ({ subpart, label: subpart, duration })) }] } } } : {}),
+    ...(chains ? { 'network-dependency-tree-insight': { details: { type: 'list', items: [{ type: 'list-section', value: { type: 'network-tree', chains, longestChain: { duration: 1 } } }, { type: 'list-section', value: { type: 'text', value: 'keine' } }] } } } : {}),
+    'network-requests': { details: { items: abrufe.map(([url, networkRequestTime, networkEndTime, priority]) => ({ url, networkRequestTime, networkEndTime, priority, transferSize: 1 })) } },
+  },
+})
+// Seite A: Bild-LCP mit drei Gliedern (Dokument → CSS → Banner), zwei Geschwisterketten, die kürzere zählt nicht; Seite B: Text-LCP, nur Dokument und Daten.
+const seiteA = zeitBericht(
+  [['timeToFirstByte', 12.4], ['resourceLoadDelay', 300.6], ['resourceLoadDuration', 450], ['elementRenderDelay', 5]],
+  { r1: knotenBaum('https://h/index.html?x=1', 100, 5000, true, { r2: knotenBaum('https://h/app.css', 180, 9000, false), r3: knotenBaum('https://h/img/w1280/banner.jpg#a', 900, 205000, true) }) },
+  [['https://h/index.html?x=1', 0.4, 99.6, 'VeryHigh'], ['https://h/app.css', 101, 180, 'VeryHigh'], ['https://h/img/w1280/banner.jpg#a', 410.5, 899.5, 'High']],
+)
+const seiteB = zeitBericht([['timeToFirstByte', 20], ['elementRenderDelay', 33.3]], { q1: knotenBaum('https://h/t/21/', 60, 3000, true, { q2: knotenBaum('https://h/data/titles.json', 700, 765000, true) }) }, [['https://h/t/21/', 0, 60, 'VeryHigh'], ['https://h/data/titles.json', 80, 700, 'Medium']])
+assert.deepEqual(lcpPhasen(seiteA), { timeToFirstByte: 12, resourceLoadDelay: 301, resourceLoadDuration: 450, elementRenderDelay: 5 }, 'Seite A: vier Teilzeiten gerundet')
+assert.deepEqual(lcpPhasen(seiteB), { timeToFirstByte: 20, elementRenderDelay: 33 }, 'Seite B: Text-LCP ohne Ladeverzug und Ladedauer, Schlüssel fehlen (nie 0)')
+assert.equal(lcpPhasen(zeitBericht(undefined, undefined, [])), undefined, 'ohne Audit: nichts erfunden')
+assert.equal(lcpPhasen(zeitBericht([], undefined, [])), undefined, 'leere Tabelle: nichts erfunden')
+assert.equal(lcpPhasen(zeitBericht([['unbekannt', 5]], undefined, [])), undefined, 'nur fremde Teilzeiten: nichts erfunden')
+assert.equal(lcpPhasen(zeitBericht([['timeToFirstByte', 'x']], undefined, [])), undefined, 'Dauer keine Zahl: nichts erfunden')
+assert.deepEqual(kritischeKette(seiteA), [
+  { url: '/index.html', bytes: 5000, startMs: 0, endeMs: 100, vorrang: 'VeryHigh', navEndeMs: 100 },
+  { url: '/img/w1280/banner.jpg', bytes: 205000, startMs: 411, endeMs: 900, vorrang: 'High', navEndeMs: 900 },
+], 'Seite A: längste Kette (isLongest), Abfrage und Fragment weg, Start/Ende/Vorrang aus network-requests')
+assert.deepEqual(kritischeKette(seiteB), [
+  { url: '/t/21/', bytes: 3000, startMs: 0, endeMs: 60, vorrang: 'VeryHigh', navEndeMs: 60 },
+  { url: '/data/titles.json', bytes: 765000, startMs: 80, endeMs: 700, vorrang: 'Medium', navEndeMs: 700 },
+], 'Seite B: Dokument und Datenabruf')
+assert.deepEqual(kritischeKette(zeitBericht(undefined, { r: knotenBaum('https://h/a.js', 50, 7, false) }, [])), [{ url: '/a.js', bytes: 7, startMs: undefined, endeMs: undefined, vorrang: undefined, navEndeMs: 50 }], 'ohne passenden Abruf: Lücken, nie 0')
+assert.deepEqual(kritischeKette(zeitBericht(undefined, { a: knotenBaum('https://h/a', 10, 1, false), b: knotenBaum('https://h/b', 90, 1, false) }, [])).map((g) => g.url), ['/b'], 'ohne isLongest gewinnt das späteste Ende')
+assert.equal(kritischeKette(zeitBericht(undefined, undefined, [])), undefined, 'ohne Baum: nichts erfunden')
+assert.equal(kritischeKette(zeitBericht(undefined, {}, [])).length, 0, 'leerer Baum: leere Kette')
+const tief = knotenBaum('https://h/0', 1, 1, true, { x: knotenBaum('https://h/1', 2, 1, true, { x: knotenBaum('https://h/2', 3, 1, true, { x: knotenBaum('https://h/3', 4, 1, true) }) }) })
+assert.deepEqual(kritischeKette(zeitBericht(undefined, { r: tief }, []), 2).map((g) => g.url), ['/0', '/1'], 'Anzahl begrenzt die Kette')
+assert.deepEqual(kritischeKette(zeitBericht(undefined, { a: knotenBaum('https://h/a', 10, 1, true), b: knotenBaum('https://h/b', 90, 1, false) }, [])).map((g) => g.url), ['/a'], 'isLongest geht vor dem spätesten Ende')
+const zehn = Array.from({ length: 10 }).reduceRight((kinder, _, n) => ({ k: knotenBaum(`https://h/${n}`, n, 1, true, kinder) }), {})
+assert.equal(kritischeKette(zeitBericht(undefined, zehn, [])).length, 8, 'ohne Angabe höchstens acht Glieder (KETTE_ZEILEN)')
+assert.equal(kritischeKette(zeitBericht(undefined, zehn, []), 20).length, 10, 'Anzahl einstellbar über acht hinaus')
+assert.equal(kritischeKette(zeitBericht(undefined, { r: knotenBaum('https://h/a', 10.5, 1, true) }, [['https://h/a', 2.5, 7.5, 'Low']]))[0].navEndeMs, 11, 'Ende laut Baum gerundet')
+assert.equal(kurzeUrl('https://h/' +'a'.repeat(100)).length, 80, 'lange Adresse auf 80 Zeichen gekürzt')
+assert.equal(kurzeUrl('https://h'), '/', 'nur Ursprung: Wurzelpfad')
+assert.equal(lcpPhasen({ audits: { 'lcp-breakdown-insight': { details: { items: [{ type: 'node', items: [{ subpart: 'timeToFirstByte', duration: 99 }] }, { type: 'table', items: [{ subpart: 'timeToFirstByte', duration: 12 }] }] } } } }).timeToFirstByte, 12, 'Teilzeiten nur aus der Tabelle, nicht aus einem anderen Listeneintrag')
+const mitText = zeitBericht(undefined, { r: knotenBaum('https://h/a', 10, 1, true) }, [])
+mitText.audits['network-dependency-tree-insight'].details.items.unshift({ type: 'list-section', value: { type: 'text', value: 'kein Baum' } })
+assert.deepEqual(kritischeKette(mitText).map((g) => g.url), ['/a'], 'der Baum wird am Typ erkannt, auch hinter einem Textabschnitt')
+assert.equal(kurzeUrl('https://h/' + 'a'.repeat(79)), '/' + 'a'.repeat(79), 'genau 80 Zeichen bleiben unverändert')
+assert.equal(kurzeUrl('https://h/' + 'a'.repeat(80)).length, 80, '81 Zeichen werden auf 80 gekürzt')
+assert.equal(zeitleisteZeilen('Titel', 2, zeitleiste(seiteA)), [
+  'Titel Lauf 2 Zeitleiste (beobachtet; die simulierte Lantern-Zeitleiste steht nicht im JSON-Bericht)',
+  'Titel Lauf 2 Zeitleiste LCP-Phasen: TTFB 12 ms, Ladeverzug 301 ms, Ladedauer 450 ms, Renderverzug 5 ms',
+  'Titel Lauf 2 Zeitleiste kritische Kette: 2 Glieder',
+  '  /index.html: Start 0 ms, Ende 100 ms, Vorrang VeryHigh, 5000 B, Kettenende 100 ms',
+  '  /img/w1280/banner.jpg: Start 411 ms, Ende 900 ms, Vorrang High, 205000 B, Kettenende 900 ms',
+].join('\n'), 'Zeilen Seite A')
+assert.match(zeitleisteZeilen('Datenbank', 1, zeitleiste(seiteB)), /LCP-Phasen: TTFB 20 ms, Ladeverzug –, Ladedauer –, Renderverzug 33 ms\n/, 'Seite B: fehlende Teile als Strich')
+assert.equal(zeitleisteZeilen('Kalender', 3, zeitleiste(zeitBericht(undefined, undefined, []))).split('\n').slice(1).join('\n'), 'Kalender Lauf 3 Zeitleiste LCP-Phasen: Zeitleiste nicht im Bericht\nKalender Lauf 3 Zeitleiste kritische Kette: Zeitleiste nicht im Bericht', 'fehlt alles: klare Zeilen, nichts übersprungen')
 console.log('lighthouse-urteil ✓')

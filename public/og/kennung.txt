@@ -199,7 +199,7 @@ auto-10490-primevideo cf5d1634da
 auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
 auto-110547-disc 76670cb4ee
-auto-112153-tv-toggo-plus da89aedc01
+auto-112153-tv-toggo-plus f3d484baad
 auto-112300-primevideo 12ef6bfb8b
 auto-112609-disc 7e081be463
 auto-1132-disc efde7112fc

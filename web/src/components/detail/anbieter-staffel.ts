@@ -63,7 +63,8 @@ export function fasseAnbieterStaffeln(liste: ReihenReiter[], reihe: FranchiseMem
 
 /** Die Titel, die schon als Reiter am Kasten stehen und deshalb nicht noch einmal in der Reihenliste: bei einer Anbieter-Staffel alle ihre Teile. */
 export function titelAlsReiter(reiter: ReihenReiter[]): Set<number> {
-  return new Set(reiter.flatMap((r) => r.teile?.map((t) => t.id) ?? [r.id]))
+  /* Filme bleiben in der Reihenliste: ihre Reiter sind nur der kurze Weg, die Liste nennt Jahr und Synchro-Stand. */
+  return new Set(reiter.filter((r) => r.art !== 'film').flatMap((r) => r.teile?.map((t) => t.id) ?? [r.id]))
 }
 
 /** Folgenbereich des Titels in der Zählung des Anbieters, nur wenn er nicht bei Folge 1 beginnt (Stone Ocean Teil 2: 13–38); sonst nichts. */

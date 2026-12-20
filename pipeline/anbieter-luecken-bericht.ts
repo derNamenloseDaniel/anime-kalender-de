@@ -41,7 +41,8 @@ for (const [plattform, jeKennung] of Object.entries(roh)) {
     const luecken = findeLuecken(seite, unsereFolgen(plattform, kennung))
     seiten++
     if (!luecken.length) continue
-    ;(ergebnis[plattform] ??= {})[kennung] = luecken
+    ergebnis[plattform] ??= {}
+    ergebnis[plattform][kennung] = luecken
     for (const l of luecken) zaehler[l.art] += l.nummern.length
     if (process.argv.includes('--zeigen')) for (const l of luecken) console.log(`${plattform} ${kennung}: ${l.text}`)
   }

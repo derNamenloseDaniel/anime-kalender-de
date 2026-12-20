@@ -1500,3 +1500,15 @@ Urteil: kein Bestandsverlust · Hinweis auf Vorrat · Probe halb erfüllt (Daten
 **Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Zu prüfen: nach dem nächsten Bestandsbau enthält `public/data/events.json` Termine für `aoashi-staffel-2-crunchyroll-de-2026-10-25` (erwartet 8 Folgen statt der alten 24 abgeleiteten — der Handeintrag führt nur Folgen 1–8; die Zahl sinkt also dauerhaft um 16 und ist damit kein Fehler). Bleibt der Slug aus, liegt es am Handeintrag selbst, dann in `bereiteEintragVor`/`verwirftOhneCrEintrag` (`pipeline/bau/05-releases.ts:151`, greift nur bei `plan.estimated`, hier nicht gesetzt) weitersuchen.
 
 Urteil: kein Bestandsverlust durch Quelle · 27 Termine = Alterungsregel RTL+ (beabsichtigt) · 24 Termine = Aoashi-Handeintrag noch nicht im gebauten Stand
+
+## 20.12.2026, Nachmittag — Wache: „438 Termine weniger“ und „1 Titel weniger“, gewollte Regel, kein Verlust durch Quelle (Lauf 50630435862, Issue #7583)
+
+**Was läuft korrekt.** Die Wache hat den Sprung im Bestandsbau `65d45c534` (19.12., 20:37 UTC) gefunden (releases −22, termine −438). Gemessen per Vergleich von `public/data/releases.json` vor und nach dem Bau: 33 Crunchyroll-Reihen mit abgeleiteten Wochenterminen (2013–2021, je 12–24 Folgen, zusammen 447 Folgen) fehlen, darunter Darling in the FranXX, Tokyo Revengers, Zombie Land Saga. `data/termine-ausgelassen.json` führt sie neu unter „Katalogdatum ist das japanische Sendedatum“ (33). Die Regel kam mit PR 7450 (N-696, `69b860478`, in `headSha` `d02c0725` enthalten): Das Katalogdatum dieser Serien ist das Sub-Datum, kein deutscher Termin (`pipeline/lib/crunchyroll-termine.ts:479`). „A New Dawn“ (177132) und das offene Urteil bei „The Irregular at Magic High School“ stammen aus dem Lauf 19.12. 17:29, nicht aus diesem Bau.
+
+**Wo ist Verbesserungspotenzial?** Die Wache nennt die 33 Serien nur als Summe „438 Termine weniger“ in Rot. Steht der Grund bereits in `termine-ausgelassen.json` und ist der Lauf einer fachlichen Regel zuzuordnen, sollte sie den Grund nennen (wie bei „Weg verschoben“), statt rot zu werden. Das gleiche Muster wie bei Beyblade X (19.12.) und den Vorrats-Hinweisen: gewollte Änderung, rote Meldung.
+
+**Wo sind echte Risiken und Lücken?** Ob jede der 33 Serien wirklich nur ein Sub-Datum trug, ist nicht einzeln belegt; der Nachweis liegt in den Tests von PR 7450 (zwei Fälle) und in der Rückrechnung gegen `jpEnd`. Fehlurteile würden still Termine löschen, die es gibt; sie tauchten nur in `termine-ausgelassen.json` auf, nicht in der Wache. Eine Stichprobe von drei Serien gegen eine deutsche Quelle steht aus.
+
+**Was läuft komplett falsch?** Nichts am Code belegt; kein Pull Request. Zu prüfen: Stichprobe der 33 Fälle (ob eine eine echte deutsche Synchro im Wochentakt hatte, etwa nach dem Express-Dub-Start 29.05.2021, z. B. Tokyo Revengers `2021-04-10`, Higehiro `2021-04-06`).
+
+Urteil: kein Bestandsverlust durch Quelle · 438 Termine = Regel N-696 (beabsichtigt) · Stichprobe offen

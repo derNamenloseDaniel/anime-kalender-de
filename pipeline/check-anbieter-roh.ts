@@ -2,7 +2,11 @@
  * `pipeline/lib/anbieter-roh.ts`: Rohbestand je Anbieter 1:1 (Black-Clover-Fall, 20.12.2026).
  * Nichts wird umgerechnet: Netflix' Nummer 104 bleibt 104, die fehlende 103 bleibt fehlend, die Staffelliste bleibt wie gemeldet.
  */
-import { ausNotiz, schreibeRohText, seitenKennung, tonStand, uebernimmRoh, type RohBestand, type RohMeldung } from './lib/anbieter-roh.ts'
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { ausNotiz, ordneRoh, schreibeRohText, seitenKennung, tonStand, uebernimmRoh, type RohBestand, type RohMeldung } from './lib/anbieter-roh.ts'
+import { ladeRoh, schreibeRoh } from './lib/anbieter-roh-datei.ts'
 
 const fehler: string[] = []
 const pruefe = (name: string, ok: boolean | undefined, gefunden?: unknown) => {
@@ -61,6 +65,28 @@ pruefe(
     uebernimmRoh(x, meldung(3, { plattform: 'disneyplus', url: 'x', seiten_kennung: 'D1', notiz: null, folge: 'Der Anfang' }))
     uebernimmRoh(x, meldung(3, { notiz: null, folge: '81234567' }))
     return x.disneyplus?.['D1']?.folgen['3']?.t === 'Der Anfang' && x.netflix?.['80238012']?.folgen['3']?.t === null
+  })(),
+)
+pruefe(
+  'ordneRoh sortiert Folgen nach Nummer, nicht nach Text',
+  (() => {
+    const x: RohBestand = {}
+    for (const n of [10, 9, 100]) uebernimmRoh(x, meldung(n))
+    return Object.keys(ordneRoh(x).netflix!['80238012']!.folgen).join() === '9,10,100'
+  })(),
+)
+pruefe(
+  'schreibeRoh und ladeRoh: Rundlauf, zweites Schreiben ändert nichts',
+  (() => {
+    const wurzel = mkdtempSync(join(tmpdir(), 'roh-'))
+    try {
+      mkdirSync(join(wurzel, 'data'))
+      const erst = schreibeRoh(b, wurzel)
+      const zurueck = ladeRoh(wurzel)
+      return erst && !schreibeRoh(zurueck, wurzel) && zurueck.netflix?.['80238012']?.folgen['104']?.t === 'Neu' && Object.keys(ladeRoh(join(wurzel, 'leer'))).length === 0
+    } finally {
+      rmSync(wurzel, { recursive: true, force: true })
+    }
   })(),
 )
 const text = schreibeRohText(b)

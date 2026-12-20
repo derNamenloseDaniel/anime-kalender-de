@@ -411,6 +411,7 @@ pipeline/check-handbeleg-note-asin-lauf.ts
 pipeline/check-handbeleg-note-asin.ts
 pipeline/check-handbeleg-notizseite-lauf.ts
 pipeline/check-handbeleg-notizseite.ts
+pipeline/check-handbeleg-nummernsprung.ts
 pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-weg.ts
@@ -876,6 +877,7 @@ pipeline/check-suchhinweis-bereich.ts
 pipeline/check-suchhinweis-lauf.ts
 pipeline/check-suchhinweis-namen.ts
 pipeline/check-sw-cache-regeln.ts
+pipeline/check-sw-install-spaet.ts
 pipeline/check-synchro-beleg-auswahl.ts
 pipeline/check-synchro-beleg-folgen.ts
 pipeline/check-synchro-beleg-lauf.ts
@@ -1196,3 +1198,5 @@ tools/temp-leck-pruefen.mjs
 pipeline/check-jw-takt.ts
 tools/weg-anderer-titel.test.ts
 tools/sprache-offen-inventur.test.ts
+tools/wege-anderer-titel-bau.test.ts
+pipeline/check-wege-anderer-titel-abschluss.ts

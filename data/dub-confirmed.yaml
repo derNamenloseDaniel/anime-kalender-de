@@ -633,27 +633,30 @@
   platform: netflix
   dub: false
   checkedAt: '2026-08-21'
-# Netflix teilt die Reihe in vier Staffeln (1–51, 52–102, 104–155, 156–171) und
-# zählt 171 Folgen; AniList und Crunchyroll führen 170. Die 103 fehlt in Netflix'
-# eigener Aufteilung — welche Folge dort anders geschnitten ist, bleibt offen.
+# Netflix teilt die Reihe in vier Staffeln (1–51, 52–102, 104–155, 156–171) mit
+# 51 + 51 + 52 + 16 = 170 Folgen (`data/anbieter-staffeln.json`, Adresse 80238012);
+# AniList und Crunchyroll führen ebenfalls 170. Netflix beziffert nur mit Sprung:
+# die Nummer 103 gibt es dort nicht, die letzte Nummer 171 ist unsere Folge 170.
 #
-# Die Zahlen unten sind deshalb **Netflix' Zählung**, nicht unsere: Wer dem
-# Verweis folgt, liest sie dort genauso, und darum geht es bei dieser Angabe.
-# Gegenüber unseren 170 Folgen kann die Grenze um eins verschoben sein.
+# Die Zahlen unten sind in **unserer Zählung** (Netflix-Nummer ab 104 minus 1):
+# Daniel las am 21.08.2026 „1 bis 155 deutsch, ab 156 nicht“ in Netflix' Nummern,
+# das sind unsere Folgen 1–154 und 155–170.
 - anilistId: 97940
   title: Black Clover – Staffel 1
   platform: netflix
   dub: true
   dubRanges:
     - from: 1
-      to: 155
+      to: 154
       dub: true
-    - from: 156
+    - from: 155
       to: 170
       dub: false
   checkedAt: '2026-08-21'
   note: >-
-    Folgen 1 bis 155 auf Deutsch, ab 156 nicht (Daniel, 21.08.2026).
+    Folgen 1 bis 154 auf Deutsch, ab 155 nicht (Daniel, 21.08.2026, in Netflix'
+    Nummern 1–155 und 156–171). Umrechnung: ab Netflix-Nummer 104 gilt
+    unsere Nummer = Netflix-Nummer minus 1, weil Netflix die 103 auslässt (Liste 51 + 51 + 52 + 16 = 170).
     Crunchyroll hat alle Folgen synchronisiert und endet bei 170.
 # Eine Prüfung, fünf Einträge: Alle Demon-Slayer-Arcs teilen sich bei Netflix
 # dieselbe Adresse (81091393), und dort sind alle Arcs vollständig auf Deutsch
@@ -12997,15 +13000,15 @@
   dub: true
   dubRanges:
     - from: 1
-      to: 155
+      to: 154
       dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]
-    - from: 156
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154]
+    - from: 155
       to: 170
       dub: false
-      checked: [156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170]
+      checked: [155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170]
   checkedAt: '2026-08-31'
-  note: "Folgen 1–155 mit deutschem Ton, Folgen 156–170 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — ANGENOMMEN aus Randprobe — gemessen: Folge 156 und 171, dazwischen nicht geprüft — Folge 171: Ferne Zukunft"
+  note: "Folgen 1–154 mit deutschem Ton, Folgen 155–170 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — ANGENOMMEN aus Randprobe — gemessen (Erweiterung, 31.08.): Netflix-Folge 156 und 171 (ohne Deutsch), dazwischen nicht geprüft; Netflix-Folge 155 deutsch laut Daniel 21.08. — Netflix-Folge 171: Ferne Zukunft — Umrechnung: Netflix beziffert die Folgen ab Staffel 3 mit Sprung (Staffel 1 = 1–51, Staffel 2 = 52–102, Staffel 3 = 104–155, Staffel 4 = 156–171, Liste 51 + 51 + 52 + 16 = 170 Folgen in `data/anbieter-staffeln.json`, Adresse 80238012); die Nummer 103 gibt es dort nicht, Netflix-Nummer 171 „Ferne Zukunft“ ist unsere Folge 170 (TMDB: 170 „The Faraway Future“, 30.03.2021). Ab Netflix-Nummer 104 gilt: unsere Nummer = Netflix-Nummer minus 1: Netflix-Folge 155 ist unsere 154, Netflix-Folge 156 ist unsere 155"
 # --- Aus dem Browser gemeldet, abgeholt am 2026-09-01 ---
 
 - anilistId: 98314
@@ -13231,29 +13234,28 @@
       checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
   checkedAt: '2026-09-06'
   note: "Netflix' zweite Staffel unter 70302573, 24 Folgen — Daniel hat sie im Durchlauf vollständig gemessen, alle mit deutschem Ton"
+# Aufgehoben am 19.12.2026: Die Netflix-Reihe 70302573 zeigt seit dem 18.12.2026 „4 Staffeln“ (Abruf 19.12.2026, https://www.netflix.com/de/title/70302573: Sword Art Online,
+# Sword Art Online II, Sword Art Online: Alicization, Alicization – War of Underworld). Anime2You 1087056 (18.12.2026): Alicization (24 Episoden) und War of Underworld
+# (23 Episoden) sind „zurückgekehrt“. Die 23 Episoden sind War of Underworld (12) plus Part 2 (11) in einer Netflix-Staffel (Regel „Der Anbieter zählt kumulativ“).
+# Der Verweis steht hier ohne Tonangabe; den deutschen Ton nennt die Meldung („Deutsch, Japanisch (UT)“), gemessen ist er je Folge nicht.
 - anilistId: 100182
   title: "Sword Art Online: Alicization"
   platform: netflix
-  available: false
-  checkedAt: '2026-09-06'
-  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffeln — Sword Art Online und Sword Art Online II; Alicization ist nicht darunter"
-# Wiederhergestellt am 11.09.2026. Am 10.09. zurückgenommen mit der Begründung,
-# Netflix rechne War of Underworld in seine Staffeln ein. Bei SAO geht die Summe
-# aber mit SAO (25) und SAO II (24) exakt auf — Daniels Dropdown vom 06.09.
+  url: https://www.netflix.com/title/70302573
+  checkedAt: '2026-12-19'
+  note: "Netflix-Reihe 70302573 führt seit 18.12.2026 vier Staffeln, darunter Alicization (Abruf 19.12.2026); frühere Angabe „nur 2 Staffeln“ vom 06.09.2026 überholt"
 - anilistId: 108759
   title: "Sword Art Online: Alicization - War of Underworld"
   platform: netflix
   url: https://www.netflix.com/title/70302573
-  available: false
-  checkedAt: '2026-09-06'
-  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffeln — Sword Art Online (25) und Sword Art Online II (24); War of Underworld ist nicht darunter"
+  checkedAt: '2026-12-19'
+  note: "Netflix-Staffel „Alicization – War of Underworld“ (23 Episoden laut Anime2You 1087056, 12 dieses Teils plus 11 Part 2) unter 70302573, Abruf 19.12.2026; frühere Angabe vom 06.09.2026 überholt"
 - anilistId: 114308
   title: "Sword Art Online: Alicization - War of Underworld Part 2"
   platform: netflix
   url: https://www.netflix.com/title/70302573
-  available: false
-  checkedAt: '2026-09-06'
-  note: "Der Anbieter führt unter dieser Adresse nur 2 Staffeln — Sword Art Online (25) und Sword Art Online II (24); War of Underworld Part 2 ist nicht darunter"
+  checkedAt: '2026-12-19'
+  note: "Teil der Netflix-Staffel „Alicization – War of Underworld“ (23 Episoden = 12 plus 11) unter 70302573, Abruf 19.12.2026; frühere Angabe vom 06.09.2026 überholt"
 # --- Kill Blue bei ADN, nachgemessen am 07.09.2026 --------------------------
 #
 # Daniel: "ich hab adn manuell gerade geprueft, 1-8 de, 9-12 nicht de" - mit
@@ -43174,3 +43176,137 @@
   dub: true
   checkedAt: '2026-12-19'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/ (2026-12-19): „»My Hero Academia: Heroes Rising« Laufzeit: 100 Minuten Sprache: Deutsch Stream: Joyn (kostenlos)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+# --- Sprachurteile offen, Lauf 19.12.2026 (Crunchyroll und Disney+): Wege ohne Sprachbeleg an der Quelle geklärt ---
+# Crunchyroll: deutscher Katalog der Schnittstelle (data/crunchyroll-dub.json, vom Bau gespeicherter Abruf) und JustWatch (data/justwatch-audio.json), je Staffel.
+- anilistId: 20474
+  title: "JoJo’s Bizarre Adventure: Stardust Crusaders"
+  platform: crunchyroll
+  dub: true
+  checkedAt: '2026-12-19'
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GYP8DP1MY): Staffel „Season 2: Stardust Crusaders“ (G6Q4K93ZR) mit 48 Folgen, 48 davon mit deutscher Version, 0 ohne. Die 48 Folgen sind dieser Eintrag (24) und „Battle in Egypt“ (20799, 24) zusammen; Zuordnung über die Folgenzahl 24 + 24 = 48, Staffel 1 und 3 bis 4 der Serie zählen nicht mit."
+- anilistId: 20799
+  title: "JoJo’s Bizarre Adventure: Stardust Crusaders - Battle in Egypt"
+  platform: crunchyroll
+  dub: true
+  checkedAt: '2026-12-19'
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GYP8DP1MY): Staffel „Season 2: Stardust Crusaders“ (G6Q4K93ZR) mit 48 Folgen, 48 davon mit deutscher Version, 0 ohne. Die Folgen 25–48 dieser Staffel sind dieser Eintrag (24), die Folgen 1–24 gehören zu Stardust Crusaders (20474); Zuordnung über die Folgenzahl 24 + 24 = 48."
+- anilistId: 114308
+  title: "Sword Art Online: Alicization - War of Underworld Part 2"
+  platform: crunchyroll
+  dub: true
+  checkedAt: '2026-12-19'
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GR49G9VP6): Staffel „Sword Art Online Alicization War of Underworld“ (GY1X12GKY) mit 24 Folgen, 23 davon mit deutscher Version (Folgennummern 1–23), eine ohne. Die Staffel trägt beide Teile: Teil 1 (108759, 12 Folgen, Katalog-Beleg) und dieser Teil 2 (11 Folgen) ergeben 23 = alle deutschen Folgen; Zuordnung über die Folgenzahl 12 + 11."
+- anilistId: 142853
+  title: "Tokyo Revengers: Christmas Showdown"
+  platform: crunchyroll
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 10.12.2026, data/justwatch-audio.json): Tokyo Revengers Staffel 2 (13 Folgen) nur bei Disney Plus, Crunchyroll nur bei Staffel 1 (24 Folgen) — https://www.justwatch.com/de/Serie/Tokyo-Revengers"
+  note: "Die Adresse crunchyroll.com/watch/GWDU8DXE9 gehört zu Staffel 1 (24 Folgen, JustWatch). Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 02.11.2026, Serie G3KHEVMN1): nur eine Staffel mit 24 Folgen, alle deutsch; eine Staffel mit 13 Folgen („Christmas Showdown“) fehlt. Staffel 2 läuft bei Disney+ (Handbeleg 142853)."
+- anilistId: 102427
+  title: "Saint Seiya: Die Krieger des Zodiac"
+  platform: crunchyroll
+  dub: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 28.11.2026, data/justwatch-audio.json): Crunchyroll Staffel 2 und 3 mit Tonspuren en, es, ja, pt, ohne Deutsch — https://www.justwatch.com/de/Serie/Saint-Seiya-Knights-of-the-Zodiac-2019"
+  note: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 30.11.2026, Serie GVDHX8JKG): beide Staffeln „Saint Seiya: Knights of the Zodiac - Battle for Sanctuary“ mit je 12 Folgen, deutsch 0, nur Fremdsprache 12; deutschImAngebot false. Crunchyroll: nur Originalton mit Untertiteln, keine deutsche Synchro (die deutsche Fassung der Netflix-Serie liegt bei Netflix)."
+# Disney+: die Disney+-Seite (de-de, Abruf 19.12.2026) führt je Reihe nur die ersten Staffeln; spätere Staffeln sind dort nicht im Angebot. Zweite Quelle JustWatch (je Staffel) und Anime2You (Zugangsmeldungen).
+- anilistId: 100166
+  title: "My Hero Academia 3"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 09.12.2026, data/justwatch-audio.json): Disney Plus nur bei Staffel 1 (13 Folgen) und Staffel 2 (25 Folgen), nicht bei den Staffeln 3 bis 8 — https://www.justwatch.com/de/Serie/My-Hero-Academia"
+  note: "Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 3 (25 Folgen) ist nicht im Angebot."
+- anilistId: 104276
+  title: "My Hero Academia 4"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 13.12.2026, data/justwatch-audio.json): Disney Plus nur bei Staffel 1 (13 Folgen) und Staffel 2 (25 Folgen), nicht bei den Staffeln 3 bis 8 — https://www.justwatch.com/de/Serie/My-Hero-Academia"
+  note: "Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 4 (25 Folgen) ist nicht im Angebot."
+- anilistId: 117193
+  title: "My Hero Academia 5"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 10.12.2026, data/justwatch-audio.json): Disney Plus nur bei Staffel 1 (13 Folgen) und Staffel 2 (25 Folgen), nicht bei den Staffeln 3 bis 8 — https://www.justwatch.com/de/Serie/My-Hero-Academia"
+  note: "Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 5 (25 Folgen) ist nicht im Angebot."
+- anilistId: 139630
+  title: "My Hero Academia Staffel 6"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 10.12.2026, data/justwatch-audio.json): Disney Plus nur bei Staffel 1 (13 Folgen) und Staffel 2 (25 Folgen), nicht bei den Staffeln 3 bis 8 — https://www.justwatch.com/de/Serie/My-Hero-Academia"
+  note: "Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 6 (25 Folgen) ist nicht im Angebot."
+- anilistId: 163139
+  title: "My Hero Academia: Season 7"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "JustWatch (Abruf 11.12.2026, data/justwatch-audio.json): Disney Plus nur bei Staffel 1 (13 Folgen) und Staffel 2 (25 Folgen), nicht bei den Staffeln 3 bis 8 — https://www.justwatch.com/de/Serie/My-Hero-Academia"
+  note: "Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 7 (21 Folgen) ist nicht im Angebot."
+- anilistId: 111322
+  title: "The Rising of the Shield Hero: Staffel 3"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 20.09.2026: Disney+ habe „die 25-teilige erste Staffel“ aufgenommen; JustWatch (Abruf 09.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1052288/"
+  note: "Disney+-Seite entity-1b84d641… (de-de, Abruf 19.12.2026): „1 Staffel“ mit 24 Folgen (= Staffel 1); Staffel 3 (12 Folgen) ist nicht im Angebot."
+- anilistId: 173780
+  title: "The Rising of the Shield Hero: Staffel 4"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 20.09.2026: Disney+ habe „die 25-teilige erste Staffel“ aufgenommen; JustWatch (Abruf 11.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1052288/"
+  note: "Disney+-Seite entity-1b84d641… (de-de, Abruf 19.12.2026): „1 Staffel“ mit 24 Folgen (= Staffel 1); Staffel 4 (12 Folgen) ist nicht im Angebot."
+- anilistId: 116338
+  title: "Welcome to Demon-School! Iruma-kun: Staffel 2"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 10.07.2026: Disney+ habe „die erste Staffel von »Welcome to Demon School! Iruma-kun«“ aufgenommen; JustWatch (Abruf 10.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1029580/"
+  note: "Disney+-Seite entity-b042544d… (de-de, Abruf 19.12.2026): eine Staffel mit 23 Folgen (= Staffel 1); Staffel 2 (21 Folgen) ist nicht im Angebot."
+- anilistId: 139092
+  title: "Welcome to Demon School! Iruma-kun: Staffel 3"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 10.07.2026: Disney+ habe „die erste Staffel von »Welcome to Demon School! Iruma-kun«“ aufgenommen; JustWatch (Abruf 10.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1029580/"
+  note: "Disney+-Seite entity-b042544d… (de-de, Abruf 19.12.2026): eine Staffel mit 23 Folgen (= Staffel 1); Staffel 3 (21 Folgen) ist nicht im Angebot."
+- anilistId: 184492
+  title: "Welcome to Demon School! Iruma-kun: Staffel 4"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 10.07.2026: Disney+ habe „die erste Staffel von »Welcome to Demon School! Iruma-kun«“ aufgenommen; JustWatch (Abruf 14.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1029580/"
+  note: "Disney+-Seite entity-b042544d… (de-de, Abruf 19.12.2026): eine Staffel mit 23 Folgen (= Staffel 1); Staffel 4 (24 Folgen) ist nicht im Angebot."
+- anilistId: 145545
+  title: "Classroom of the Elite: Staffel 2"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 06.09.2026: Disney+ habe „die zwölfteilige erste Staffel von »Classroom of the Elite«“ aufgenommen; JustWatch (Abruf 10.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1047034/"
+  note: "Disney+-Seite entity-99a9d6e4… (de-de, Abruf 19.12.2026): „2017 • 1 Staffel“ mit 12 Folgen (= Staffel 1); Staffel 2 (13 Folgen) ist nicht im Angebot."
+- anilistId: 146066
+  title: "Classroom of the Elite: Staffel 3"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 06.09.2026: Disney+ habe „die zwölfteilige erste Staffel von »Classroom of the Elite«“ aufgenommen; JustWatch (Abruf 10.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1047034/"
+  note: "Disney+-Seite entity-99a9d6e4… (de-de, Abruf 19.12.2026): „2017 • 1 Staffel“ mit 12 Folgen (= Staffel 1); Staffel 3 (13 Folgen) ist nicht im Angebot."
+- anilistId: 170577
+  title: "Campfire Cooking in Another World with My Absurd Skill: Staffel 2"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 17.09.2026: Disney+ habe „die zwölfteilige erste Staffel“ aufgenommen; JustWatch (Abruf 11.12.2026): Disney Plus nur bei Staffel 1 — https://www.anime2you.de/news/1051128/"
+  note: "Disney+-Seite entity-fc20b0bc… (de-de, Abruf 19.12.2026): nur eine Staffel mit 12 Folgen (= Staffel 1); Staffel 2 (12 Folgen) ist nicht im Angebot."
+- anilistId: 177937
+  title: "Spy × Family: Staffel 3"
+  platform: disneyplus
+  available: false
+  checkedAt: '2026-12-19'
+  zweiteQuelle: "Anime2You 05.10.2026: die ersten beiden Staffeln seien im Katalog, „die dritte Staffel wird bislang nicht angeboten“; JustWatch (Abruf 11.12.2026): Disney Plus nur bei Staffel 1 und 2 — https://www.anime2you.de/news/1057649/"
+  note: "Disney+-Seite entity-1ad522c4… (de-de, Abruf 19.12.2026): nur Staffel 1 (24 Folgen) und Staffel 2 (12 Folgen); Staffel 3 (13 Folgen) ist nicht im Angebot."

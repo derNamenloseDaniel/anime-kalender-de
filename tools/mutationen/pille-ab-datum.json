@@ -5785,5 +5785,61 @@
       "npx tsx pipeline/check-termin-pille.ts",
       "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
     ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:122 Filmausnahme entfernt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "if (title.format === 'MOVIE' || title.episodes === 1) return false",
+        "ersetze": "if (false) return false",
+        "zeile": 122
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:124 && → ||",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "!folgenAngabeFuer(s) && !seitDatumVon(s.platform, releases, s.kanal)",
+        "ersetze": "!folgenAngabeFuer(s) || !seitDatumVon(s.platform, releases, s.kanal)",
+        "zeile": 124
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:125 Bezugsweg !== → ===",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "streamWegStatus(g, title) !== 'belegt'",
+        "ersetze": "streamWegStatus(g, title) === 'belegt'",
+        "zeile": 125
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/pille.tsx:186 Legendensatz entfernt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "ohneAngabe ? t('detail.legendeOhneAngabe') : ''",
+        "ersetze": "''",
+        "zeile": 186
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
   }
 ]

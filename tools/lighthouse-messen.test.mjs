@@ -83,7 +83,7 @@ const GRENZEN_TEXT = readFileSync(path.join(import.meta.dirname, 'lighthouse-gre
 function ratschenRepo(name, alt, neu) {
   const repo = path.join(ordner, name)
   mkdirSync(path.join(repo, 'tools'), { recursive: true })
-  for (const d of ['lighthouse-messen.mjs', 'lighthouse-urteil.mjs', 'dist-http.mjs']) copyFileSync(path.join(import.meta.dirname, d), path.join(repo, 'tools', d))
+  for (const d of ['lighthouse-messen.mjs', 'lighthouse-urteil.mjs', 'dist-http.mjs', 'npx-start.mjs']) copyFileSync(path.join(import.meta.dirname, d), path.join(repo, 'tools', d))
   const git = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: repo, encoding: 'utf8', timeout: 20000 }).status, 0, `git ${a[0]}`)
   const grenzen = path.join(repo, 'tools', 'lighthouse-grenzen.mjs')
   git('init', '-q')

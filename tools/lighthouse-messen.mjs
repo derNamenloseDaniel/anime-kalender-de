@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { distAusliefern } from './dist-http.mjs'
+import { npxStart } from './npx-start.mjs'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
 import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpUrsache, mediane, tabelle, ursacheZeilen, verstoesse, zeitleiste, zeitleisteZeilen } from './lighthouse-urteil.mjs'
 
@@ -50,10 +51,10 @@ function fehlendeSeiten(dist, seiten) {
 
 /** Ein Lighthouse-Lauf; liefert die Kennzahlen oder wirft mit dem Ende der Ausgabe. Asynchron: `--dist` liefert im selben Prozess aus. */
 async function einLauf(adresse, chrome) {
-  const kind = spawn('npx', ['-y', LIGHTHOUSE, adresse, '--output=json', '--output-path=stdout', '--quiet', '--only-categories=performance,accessibility,best-practices,seo', '--chrome-flags=--headless=new --no-sandbox'], {
+  const kind = spawn(...npxStart(['-y', LIGHTHOUSE, adresse, '--output=json', '--output-path=stdout', '--quiet', '--only-categories=performance,accessibility,best-practices,seo', '--chrome-flags=--headless=new --no-sandbox'], {
     timeout: FRIST_LAUF_MS,
     env: { ...process.env, ...(chrome ? { CHROME_PATH: chrome } : {}) },
-  })
+  }))
   const aus = []
   const fehler = []
   kind.stdout.on('data', (d) => aus.push(d))

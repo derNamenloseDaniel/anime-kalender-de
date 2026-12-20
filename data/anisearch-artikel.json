@@ -37229,7 +37229,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:35.279Z",
+    "fetchedAt": "2026-12-20T03:54:18.189Z",
     "stand": 1
   },
   "14321": {
@@ -37620,7 +37620,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:15.436Z",
+    "fetchedAt": "2026-12-20T03:53:58.998Z",
     "stand": 1
   },
   "14390": {
@@ -184248,6 +184248,20 @@
     "fetchedAt": "2026-10-12T06:16:47.594Z",
     "stand": 1
   },
+  "169548": {
+    "ean": "9798855414172",
+    "publisher": "Yen Press, LLC",
+    "medium": "Buch",
+    "enthalten": [
+      {
+        "anisearchId": 20190,
+        "typ": "TV-Serie",
+        "folgen": 12
+      }
+    ],
+    "fetchedAt": "2026-12-20T03:53:46.142Z",
+    "stand": 1
+  },
   "169719": {
     "ean": "9309002066009",
     "publisher": "Sugoi Co Pty Ltd",
@@ -205847,6 +205861,14 @@
     "stand": 1
   },
   "214971": {
+    "ean": "7630017548863",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
     "publisher": "peppermint anime GmbH",
     "umfang": "Einzelnes Vol.",
     "medium": "Blu-ray",
@@ -205857,7 +205879,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-10-13T06:38:28.326Z",
+    "fetchedAt": "2026-12-20T03:54:43.494Z",
     "stand": 1
   },
   "214972": {
@@ -205871,7 +205893,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-10-13T06:38:21.847Z",
+    "fetchedAt": "2026-12-20T03:54:37.169Z",
     "stand": 1
   },
   "214973": {
@@ -207011,7 +207033,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-07T06:45:21.735Z",
+    "fetchedAt": "2026-12-20T03:54:24.515Z",
     "stand": 1
   },
   "220003": {
@@ -208290,10 +208312,18 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:46:48.967Z",
+    "fetchedAt": "2026-12-20T03:53:27.079Z",
     "stand": 1
   },
   "223177": {
+    "ean": "7630017548832",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
     "publisher": "peppermint anime GmbH",
     "umfang": "Einzelnes Vol.",
     "medium": "Blu-ray",
@@ -208304,10 +208334,18 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:46:55.596Z",
+    "fetchedAt": "2026-12-20T03:53:33.478Z",
     "stand": 1
   },
   "223178": {
+    "ean": "7630017548849",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
     "publisher": "peppermint anime GmbH",
     "umfang": "Einzelnes Vol.",
     "medium": "Blu-ray",
@@ -208318,7 +208356,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:46:42.461Z",
+    "fetchedAt": "2026-12-20T03:53:20.751Z",
     "stand": 1
   },
   "223179": {
@@ -208332,7 +208370,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:46:35.956Z",
+    "fetchedAt": "2026-12-20T03:53:14.419Z",
     "stand": 1
   },
   "223181": {
@@ -208431,7 +208469,7 @@
         "folgen": 13
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:02.102Z",
+    "fetchedAt": "2026-12-20T03:53:39.815Z",
     "stand": 1
   },
   "223311": {
@@ -208512,7 +208550,7 @@
         "folgen": 24
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:21.937Z",
+    "fetchedAt": "2026-12-20T03:54:05.327Z",
     "stand": 1
   },
   "223314": {
@@ -208578,7 +208616,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:41.783Z",
+    "fetchedAt": "2026-12-20T03:54:30.840Z",
     "stand": 1
   },
   "223317": {
@@ -208600,7 +208638,7 @@
         "folgen": 12
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:28.607Z",
+    "fetchedAt": "2026-12-20T03:54:11.760Z",
     "stand": 1
   },
   "223318": {
@@ -208676,7 +208714,7 @@
         "folgen": 11
       }
     ],
-    "fetchedAt": "2026-12-14T12:47:08.770Z",
+    "fetchedAt": "2026-12-20T03:53:52.569Z",
     "stand": 1
   },
   "223344": {

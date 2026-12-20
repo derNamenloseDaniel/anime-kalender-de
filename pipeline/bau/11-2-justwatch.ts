@@ -6,6 +6,7 @@ import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeTelekomAnnahme, type JwAngebot } from '../lib/telekom-annahme.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
+import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
 import { kaufVerworfenZeile, mitStaffelTreffer, staffelOffenZeile, staffelPruefZeile, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-wege.ts'
@@ -25,9 +26,11 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
   const handNein = neinHandbelege(handChecks)
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw), titles)
+  const crNein = crKatalogNeinAusDateien()
   ergaenzeWegeOhneWeg({
     titles,
     jw,
+    crNein,
     handNein,
     tmdbMehrdeutig,
     istTot,
@@ -38,6 +41,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
   ergaenzeAboWege({
     titles,
     jw: spaeter as Record<string, JwAbo>,
+    crNein,
     handNein,
     handJa: handJaOhneAdresse(handChecks),
     tmdbMehrdeutig,

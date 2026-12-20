@@ -6,7 +6,9 @@
  * infrage, und alle drei stehen hier als Fall.
  */
 const { readFileSync } = require('node:fs')
-const quelle = readFileSync(__dirname + '/melder.js', 'utf8')
+/* Die Leiste des Durchlaufs steht seit dem Umbau in `netflix-leiste-zeigen.js` (Rumpf im `with`-Block eingerückt, hier wieder auf Spalte 0). */
+const leisteModul = readFileSync(__dirname + '/netflix-leiste-zeigen.js', 'utf8').replace(/^ {2}/gm, '')
+const quelle = readFileSync(__dirname + '/melder.js', 'utf8') + '\n' + leisteModul
 const randModul = readFileSync(__dirname + '/netflix-rand-meldung.js', 'utf8')
 
 // Die beiden Prüffunktionen aus der Quelle holen statt sie nachzubauen.
@@ -350,7 +352,7 @@ for (const name of ['durchlaufMelden', 'randMelden']) {
   „ich schliesse mal den tab" war.
 */
 {
-  const quelle = readFileSync(__dirname + '/melder.js', 'utf8')
+  const quelle = readFileSync(__dirname + '/melder.js', 'utf8') + '\n' + leisteModul
   const von = quelle.indexOf('  videoAbdrehen(false)\n  DURCHLAUF.laeuft = false')
   const block = von < 0 ? '' : quelle.slice(von, von + 2400)
 

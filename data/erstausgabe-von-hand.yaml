@@ -744,3 +744,13 @@
   publisher: 'Crunchyroll'
   sources:
     - https://www.anime2you.de/news/761983/crunchyroll-vier-neue-synchros/
+
+# Black Clover Staffel 2 (Abruf 19.12.2026, N-826): Crunchyrolls Katalog (`data/crunchyroll-dub.json`, geprueftAm 19.12.2026, Serie GRE50KV36, Staffel „Staffel 2“)
+# führt Folge 171 (Folge 1 der Staffel) mit deutscher Tonspur, `verfuegbarAb` 07.11.2026 16:00 UTC; zwölf Folgen, davon sieben deutsch. aniSearch führt den Deutschblock
+# mit dem Start der Untertitel (03.10.2026), deshalb setzt die allgemeine Regel kein Datum. Der Eintrag ersetzt zugleich die Ankündigung (Synchro „angekündigt“).
+- anilistId: 195604
+  title: 'Black Clover Staffel 2'
+  von: '2026-11-07'
+  publisher: 'Crunchyroll'
+  sources:
+    - https://www.crunchyroll.com/de/series/GRE50KV36

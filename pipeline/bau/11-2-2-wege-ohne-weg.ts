@@ -55,7 +55,7 @@ const istAnisearchDisc = (w: WatchLink): boolean => w.kind === 'buy' && w.name =
  * | „JustWatch TV" fliegt raus | die Eigenwerbung des Dienstes, führt zurück auf justwatch.com |
  * | höchstens vier je Titel | eine Liste von zwölf Amazon-Varianten beantwortet keine Frage |
  */
-export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set() }: {
+export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set(), crNein = () => false }: {
   titles: Map<number, Title>
   jw: Record<string, JwEintrag>
   /** Nein-Handbelege (`neinHandbelege`): Ein Weg zu einem Anbieter, den eine Handprüfung verneint hat, wird nicht angelegt. */
@@ -64,6 +64,8 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
   istTot: IstTot
   /** `entfernteVerweise()`: Titel und Plattform, deren Verweis ein früherer Lauf entfernt hat; bei Titeln mit Wegen kommt dort nichts zurück. */
   entfernt?: ReadonlySet<string>
+  /** `crKatalogNein`: Der deutsche Crunchyroll-Katalog verneint Deutsch für den Titel; dann kommt bei Titeln ohne Weg kein Crunchyroll-Weg (N-813). */
+  crNein?: (title: Title, kanalUrl?: string) => boolean
 }) {
   let jwWege = 0
   for (const title of titles.values()) {
@@ -106,6 +108,8 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
       /* Disc ist eine eigene Runde: ein Händler kommt nur zu Titeln ohne jeden Weg (wie bisher). */
       if (physisch && !leer) continue
       if (!leer && ohneBelegDeutsch(a)) continue
+      /* Ohne Weg zählt der JustWatch-Ton nicht (weder Beleg noch Gegenbeleg): den Crunchyroll-Weg streicht nur ein Nein des Katalogs selbst, fehlt es, bleibt er. */
+      if (leer && CR_DIENST.test(a.anbieter) && crNein(title, a.url)) continue
       wege.push({
         name,
         /* JustWatch hängt an Amazon-Links seine Partnerkennung (`tag=movie0c6-21`). */
@@ -125,6 +129,7 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
 }
 
 /** Sub-Dienste mit eigener Sprachquelle (Crunchyroll, ADN, Aniverse): fehlt dort der Weg, ist das ein Befund, kein Loch. */
+const CR_DIENST = /crunchyroll/i
 const EIGENE_SPRACHQUELLE = /crunchyroll|animation digital network|anime digital network|aniverse/i
 
 /**

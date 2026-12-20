@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { REPO, kopiere, laufe, raeumeAuf, schreibe, wegwerfWurzel } from './werkzeug-lauf-hilfe.mjs'
 
-const DATEIEN = ['kontext', 'sichtbarer-takt', 'box', 'titel-bindung', 'netflix-uebernahme', 'netflix-erinnern', 'netflix-durchgang-steuerung', 'netflix-zurueckgestellt', 'netflix-staffelzaehlung', 'netflix-dialog', 'melder', 'amazon', 'disney', 'pruefstand-zeit']
+const DATEIEN = ['kontext', 'sichtbarer-takt', 'box', 'titel-bindung', 'netflix-uebernahme', 'netflix-erinnern', 'netflix-durchgang-steuerung', 'netflix-zurueckgestellt', 'netflix-staffelzaehlung', 'netflix-dialog', 'netflix-leiste-zeigen', 'melder', 'amazon', 'disney', 'pruefstand-zeit']
 
 const rot = (aus) => aus.split('\n').filter((z) => z.startsWith('  ✗ ')).map((z) => z.slice(4).replace(/ — .*$/, ''))
 const haken = (aus) => aus.split('\n').filter((z) => z.startsWith('  ✓ ')).length
@@ -37,15 +37,15 @@ try {
   assert.ok(gut.aus.includes('Leisten-Logik: alle Zusicherungen erfüllt.'))
 
   const FAELLE = [
-    ['der Zweig der Randprobe fehlt', 'extension/melder.js', 'if (DURCHLAUF.randOffen && !DURCHLAUF.laeuft) {', 'if (DURCHLAUF.randOffen && DURCHLAUF.laeuft) {', ['es gibt einen Zweig für die uneinheitliche Randprobe', 'er legt das Grenzfeld an', 'er legt den Melde-Knopf an', 'beide werden sichtbar geschaltet', 'der Knopf hängt am Feld, nicht an der Leiste']],
-    ['das Grenzfeld wird nicht angelegt', 'extension/melder.js', "DURCHLAUF.grenzFeld = document.createElement('input')", "DURCHLAUF.grenzFeld = document.getElementById('input')", ['er legt das Grenzfeld an']],
-    ['der Melde-Knopf wird nicht angelegt', 'extension/melder.js', "DURCHLAUF.grenzeMeldenKnopf = document.createElement('button')", "DURCHLAUF.grenzeMeldenKnopf = document.getElementById('button')", ['er legt den Melde-Knopf an']],
-    ['das Feld bleibt versteckt', 'extension/melder.js', 'DURCHLAUF.grenzFeld.hidden = false', 'DURCHLAUF.grenzFeld.hidden = true', ['beide werden sichtbar geschaltet']],
-    ['der Knopf bleibt versteckt', 'extension/melder.js', 'DURCHLAUF.grenzeMeldenKnopf.hidden = false', 'DURCHLAUF.grenzeMeldenKnopf.hidden = true', ['beide werden sichtbar geschaltet']],
-    ['der Knopf hängt nicht am Feld', 'extension/melder.js', 'DURCHLAUF.grenzFeld.after(DURCHLAUF.grenzeMeldenKnopf)', 'DURCHLAUF.grenzFeld.append(DURCHLAUF.grenzeMeldenKnopf)', ['der Knopf hängt am Feld, nicht an der Leiste']],
-    ['das Feld wird beim Abräumen nicht genullt', 'extension/melder.js', 'DURCHLAUF.grenzFeld = null', 'DURCHLAUF.grenzFeld = undefined', ['beim Abräumen der Leiste werden Feld und Knopf genullt']],
-    ['der Knopf wird beim Abräumen nicht genullt', 'extension/melder.js', 'DURCHLAUF.grenzKnopf = null', 'DURCHLAUF.grenzKnopf = undefined', ['beim Abräumen der Leiste werden Feld und Knopf genullt']],
-    ['ein Feld trägt zwei Elemente', 'extension/melder.js', "DURCHLAUF.grenzeMeldenKnopf = document.createElement('button')", "DURCHLAUF.grenzFeld = document.createElement('button')", ['er legt den Melde-Knopf an', 'kein Feld von DURCHLAUF trägt zwei verschiedene Elemente']],
+    ['der Zweig der Randprobe fehlt', 'extension/netflix-leiste-zeigen.js', 'if (DURCHLAUF.randOffen && !DURCHLAUF.laeuft) {', 'if (DURCHLAUF.randOffen && DURCHLAUF.laeuft) {', ['es gibt einen Zweig für die uneinheitliche Randprobe', 'er legt das Grenzfeld an', 'er legt den Melde-Knopf an', 'beide werden sichtbar geschaltet', 'der Knopf hängt am Feld, nicht an der Leiste']],
+    ['das Grenzfeld wird nicht angelegt', 'extension/netflix-leiste-zeigen.js', "DURCHLAUF.grenzFeld = document.createElement('input')", "DURCHLAUF.grenzFeld = document.getElementById('input')", ['er legt das Grenzfeld an']],
+    ['der Melde-Knopf wird nicht angelegt', 'extension/netflix-leiste-zeigen.js', "DURCHLAUF.grenzeMeldenKnopf = document.createElement('button')", "DURCHLAUF.grenzeMeldenKnopf = document.getElementById('button')", ['er legt den Melde-Knopf an']],
+    ['das Feld bleibt versteckt', 'extension/netflix-leiste-zeigen.js', 'DURCHLAUF.grenzFeld.hidden = false', 'DURCHLAUF.grenzFeld.hidden = true', ['beide werden sichtbar geschaltet']],
+    ['der Knopf bleibt versteckt', 'extension/netflix-leiste-zeigen.js', 'DURCHLAUF.grenzeMeldenKnopf.hidden = false', 'DURCHLAUF.grenzeMeldenKnopf.hidden = true', ['beide werden sichtbar geschaltet']],
+    ['der Knopf hängt nicht am Feld', 'extension/netflix-leiste-zeigen.js', 'DURCHLAUF.grenzFeld.after(DURCHLAUF.grenzeMeldenKnopf)', 'DURCHLAUF.grenzFeld.append(DURCHLAUF.grenzeMeldenKnopf)', ['der Knopf hängt am Feld, nicht an der Leiste']],
+    ['das Feld wird beim Abräumen nicht genullt', 'extension/netflix-leiste-zeigen.js', 'DURCHLAUF.grenzFeld = null', 'DURCHLAUF.grenzFeld = undefined', ['beim Abräumen der Leiste werden Feld und Knopf genullt']],
+    ['der Knopf wird beim Abräumen nicht genullt', 'extension/netflix-leiste-zeigen.js', 'DURCHLAUF.grenzKnopf = null', 'DURCHLAUF.grenzKnopf = undefined', ['beim Abräumen der Leiste werden Feld und Knopf genullt']],
+    ['ein Feld trägt zwei Elemente', 'extension/netflix-leiste-zeigen.js', "DURCHLAUF.grenzeMeldenKnopf = document.createElement('button')", "DURCHLAUF.grenzFeld = document.createElement('button')", ['er legt den Melde-Knopf an', 'kein Feld von DURCHLAUF trägt zwei verschiedene Elemente']],
     ['der Serientitel schlägt document.title nicht', 'extension/melder.js', "titel: (stand.serientitel || stand.titel || '')", "titel: (stand.titel || stand.serientitel || '')", ['der Serientitel der Seite schlägt document.title']],
     ['melder.js meldet keine Vorfälle', 'extension/melder.js', 'async function vorfallMelden(', 'async function vorfallSenden(', ['melder.js kennt vorfallMelden()']],
     ['amazon.js kennt den Endpunkt nicht', 'extension/amazon.js', "'/vorfall'", "'/meldung'", ['amazon.js kennt den Endpunkt /vorfall']],

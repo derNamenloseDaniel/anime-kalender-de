@@ -144,6 +144,7 @@ const BASIS = [
   'netflix-staffelwahl.js',
   'netflix-staffelzaehlung.js',
   'netflix-dialog.js',
+  'netflix-leiste-zeigen.js',
 ]
 const MANIFEST = JSON.parse(readFileSync(join(__dirname, 'manifest.json'), 'utf8'))
 const imManifest = MANIFEST.content_scripts.some(

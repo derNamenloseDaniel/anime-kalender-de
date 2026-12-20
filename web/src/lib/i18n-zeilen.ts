@@ -16,6 +16,8 @@ export const TEXTE_ZEILEN = {
   'detail.statusAnbieter': 'Deutsch laut Anbieter',
   'detail.statusOffen': 'Sprache offen',
   'detail.stand': 'Stand {datum}',
+  'detail.standJw': 'JustWatch-Stand {datum}',
+  'detail.legendeOhneAngabe': 'Wo an einer Pille Folgen und Start fehlen, nennt keine Quelle sie.',
   'detail.abVorlesen': 'ab {d}',
   'detail.abEtwaVorlesen': 'ab etwa {d}',
   'detail.folgeAb': 'Fg. {n} ab {d}',

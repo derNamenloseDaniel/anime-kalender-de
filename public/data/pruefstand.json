@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-19T18:21:05.696Z",
+ "erzeugtAm": "2026-12-19T23:18:51.556Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -315,9 +315,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 782,
-   "gesamt": 921,
-   "offen": 139,
+   "gemeldet": 787,
+   "gesamt": 924,
+   "offen": 137,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -384,10 +384,6 @@
     {
      "url": "https://www.netflix.com/title/81717895",
      "titel": "The Quintessential Quintuplets Movie"
-    },
-    {
-     "url": "https://www.netflix.com/title/70302573",
-     "titel": "Sword Art Online"
     },
     {
      "url": "https://www.netflix.com/title/80175351",

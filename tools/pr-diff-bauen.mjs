@@ -31,7 +31,7 @@
  * Ordner `fixtures/` werden gestubbt, sobald ihr Diff über GRENZE_STUB liegt; fehlt der API-Patch, entscheidet die Größe des Git-Diffs, und ohne
  * lesbaren Git-Diff bleibt es „nicht lieferbar“ (fail closed). Kleine Vorlagen bleiben voll sichtbar. Bedrohungsmodell: eine Vorlage steuert nur
  * Eingaben eines Tests und läuft nie selbst; der Test, der sie liest (Code, nie gestubbt), steht vollständig im Diff, und die Datei hinter dem Stub
- * prüft der Kettenlauf (alle Tests laufen mit ihr). Code, Workflows, Doku, NIE_STUB und andere Endungen unter fixtures/ (z. B. .js) bleiben ungestubbt.
+ * prüft der Kettenlauf (alle Tests laufen mit ihr). Nie gestubbt: alles unter public/, web/ und anderen ausgelieferten Pfaden (eine Vorlage dort liefe im Browser der Besucher; Vorlagen nur unter extension/ (nur .json), pipeline/, tools/). Code, Workflows, Doku, NIE_STUB und andere Endungen unter fixtures/ (z. B. .js) bleiben ungestubbt.
  * Ist der Rest über GRENZE_GESAMT Byte, fehlt der Diff einer nicht stubbaren Datei oder die Liste ist leer, ist der Zustand `unvollstaendig`.
  */
 import { spawnSync } from 'node:child_process'
@@ -57,8 +57,11 @@ const BUEHNE_FAELLE = 'web/buehne/faelle.json'
 // [\s\S] statt ., damit kein Zeichen entkommt.
 const NIE_STUB = /^(data\/dub-confirmed\.yaml|data\/curated\/[\s\S]*|data\/cache\/[\s\S]*)$/
 // Test-Vorlagen: `*.fixture.json|html` oder Daten-Datei unter einem Ordner `fixtures/` (nie .js/.mjs/.ts: das wäre Code).
-const VORLAGE_ENDUNG = /\.fixture\.(?:json|html)$/
-const VORLAGE_ORDNER_ENDUNG = /\.(?:json|html|txt|ndjson)$/
+// Nur Wurzeln, die nie ausgeliefert werden (Prüfer-Befund PR 7592: public/ und web/ landen im Besucher-Browser, dort darf nichts ungelesen bleiben).
+// `.fixture.json` auch unter extension/ (tools/extension-version.mjs:27 zählt sie nicht als Auslieferung); `.fixture.html` dort nicht (zählt dort als Auslieferung).
+const VORLAGE_JSON = /^(?:extension|pipeline|tools)\/.+\.fixture\.json$/
+const VORLAGE_HTML = /^(?:pipeline|tools)\/.+\.fixture\.html$/
+const VORLAGE_ORDNER = /^(?:pipeline|tools)\/(?:.+\/)?fixtures\/.+\.(?:json|html|txt|ndjson)$/
 const STEUERZEICHEN = /[\x00-\x1f\x7f]/
 const SHA = /^[0-9a-f]{40}$/
 // Daten-JS der Erweiterung: genau ein Ordner, Dateiname ohne Sonderzeichen, und als Eintrag (nie als Ordner) in der Quellen-Liste.
@@ -84,10 +87,10 @@ export function stubbar(pfad, quellen) {
   return pfad.startsWith('data/') && DATEI_ENDUNG.test(pfad) && aufListe(pfad, quellen)
 }
 
-/** Test-Vorlage nach Pfad; `..`, Steuerzeichen und NIE_STUB treffen nie. */
+/** Test-Vorlage nach Pfad (nur Wurzeln extension/, pipeline/, tools/: NIE_STUB liegt unter data/ und trifft nie); `..` und Steuerzeichen treffen nie. */
 export function vorlage(pfad) {
-  if (typeof pfad !== 'string' || STEUERZEICHEN.test(pfad) || NIE_STUB.test(pfad) || pfad.split('/').includes('..')) return false
-  return VORLAGE_ENDUNG.test(pfad) || (VORLAGE_ORDNER_ENDUNG.test(pfad) && pfad.split('/').includes('fixtures'))
+  if (typeof pfad !== 'string' || STEUERZEICHEN.test(pfad) || pfad.split('/').includes('..')) return false
+  return VORLAGE_JSON.test(pfad) || VORLAGE_HTML.test(pfad) || VORLAGE_ORDNER.test(pfad)
 }
 
 /** Pfade sind Fremddaten: Steuerzeichen (Zeilenumbruch!) werden als \xNN ausgegeben, damit kein Pfad Zeilen in den Prüfer-Text einschleust. */

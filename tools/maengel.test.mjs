@@ -251,6 +251,18 @@ try {
   } finally {
     rmSync(altWurzel, { recursive: true, force: true })
   }
+  /* Verdrahtung: main gibt die Wegwache aus (blockierter Weg ohne Adresse, 3 Tage alt, Titel aus titles.json). */
+  const wegWurzel = mkdtempSync(join(tmpdir(), 'maengel-weg-'))
+  try {
+    mkdirSync(join(wegWurzel, 'data'), { recursive: true })
+    mkdirSync(join(wegWurzel, 'public/data'), { recursive: true })
+    writeFileSync(join(wegWurzel, 'public/data/titles.json'), JSON.stringify([{ id: 108553, titleDe: 'MHA Heroes Rising', streams: [{ platform: 'joyn', url: '' }] }]))
+    writeFileSync(join(wegWurzel, 'data/maengel.json'), JSON.stringify({ stand: '2026-12-20', zaehler: {}, zeilen: [{ t: 108553, art: 'weg-ohne-adresse', wirkung: 3, wer: 'auto:anbieterkalender', status: 'blockiert', seit: '2026-12-17' }] }))
+    const wegLauf = lauf({ AK_ROOT: wegWurzel })
+    assert.match(wegLauf.stdout, /⚠ WARNUNG Weg ohne Adresse seit 3 Tagen: joyn — MHA Heroes Rising \(108553, blockiert\)/, 'main gibt die Wegzeile aus')
+  } finally {
+    rmSync(wegWurzel, { recursive: true, force: true })
+  }
   /* Verdrahtung --loesbar: main reicht die Option an nextTop durch und druckt den Weg unter der Zeile. */
   const lbWurzel = mkdtempSync(join(tmpdir(), 'maengel-lb-'))
   try {

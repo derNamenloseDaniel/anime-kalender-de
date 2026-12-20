@@ -9,6 +9,7 @@ import type { DubCheck } from './lib/dub-confirmed.ts'
 import { streamWegStatus } from '../web/src/components/detail/legende-zeilen.ts'
 import { gruppiereKaufwege } from '../web/src/components/detail/pillen.tsx'
 import { belegteBereiche } from '../web/src/components/detail/antwort-regeln.ts'
+import { lueckeOhneAnbieter } from '../web/src/components/detail/folgen-ohne-anbieter.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { kanalErbtVomAnbieter } from './bau/kanal-erbt-anbieter.ts'
 import { belegteDeutscheSynchro, ersterTerminMitGrund } from './bau/nebendateien.ts'
@@ -283,6 +284,20 @@ const zwei = gruppiereKaufwege([erbtBezug({ dubRanges: undefined }), bezug('Amaz
 pruefe('Anzeige: zwei Kanäle teilen eine Pille: der Kanal kommt aus dem Zusatz des ersten Eintrags', streamWegStatus(zwei, mitAnbieter([cr({ dub: true })])) === 'belegt', zwei.eintraege)
 pruefe('Anzeige: ohne Erbe bleibt der Bezugsweg offen', streamWegStatus(gruppiereKaufwege([bezug('Amazon Prime (Crunchyroll)')])[0]!, mitAnbieter([cr({ dub: true })])) === 'offen')
 pruefe('Kasten: geerbte Bereiche zählen nicht als Beleg des Bezugswegs', belegteBereiche(erbtBezug({ dubRanges: bereiche })).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubAbgeleitet: 'telekom-annahme', dubRanges: bereiche })).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubRanges: bereiche })).length === 1)
+
+/*
+  Kasten „Für Folgen N kennen wir keinen deutschen Anbieter“ (Black Torch, `folgen-ohne-anbieter.ts` liest `watchLinks[].dubRanges` direkt): Ein erbender Bezugsweg
+  ändert ihn nicht. Anbieter-Stream mit Ja und Bereichen 1–10 von 12; laufende Serie (Folge 11 im Wochenplan) und nicht laufende, je mit und ohne Erbe gleich.
+*/
+const heute = '2026-12-20'
+const laufend = new Map([['crunchyroll', { releaseType: 'weekly', tvLetzteSichtung: heute, schedule: { firstEpisodeDate: '2026-10-01' } } as unknown as Release]])
+const luecke = (t: Title, plattform: Map<string, Release>): string | null => lueckeOhneAnbieter({ title: t, antwort: undefined, releaseJePlattform: plattform, today: heute })
+const serie = (watchLinks: WatchLink[]): Title => ({ id: 1, format: 'TV', episodes: 12, streams: [cr({ dub: true, dubRanges: [{ from: 1, to: 10, dub: true }] })], watchLinks }) as unknown as Title
+const erbend = (): Title => { const t = serie([bezug('Amazon Prime (Crunchyroll)')]); kanalErbtVomAnbieter([t]); return t }
+pruefe('Kasten: der Bezugsweg erbt (Voraussetzung)', erbend().watchLinks![0]!.dubAbgeleitet === 'kanal-erbt')
+pruefe('Kasten: laufende Serie, erbender Bezugsweg: wie ohne Erbe (keine Lücke)', luecke(erbend(), laufend) === null && luecke(serie([bezug('Amazon Prime (Crunchyroll)')]), laufend) === null, luecke(erbend(), laufend))
+pruefe('Kasten: nicht laufender Anbieter, erbender Bezugsweg: wie ohne Erbe (der Weg ohne eigene Bereiche gilt als vollständig)', luecke(erbend(), new Map()) === luecke(serie([bezug('Amazon Prime (Crunchyroll)')]), new Map()) && luecke(erbend(), new Map()) === null, luecke(erbend(), new Map()))
+pruefe('Kasten: ein eigener Bezugsweg mit Bereichen (kein Erbe) zählt weiter', luecke(serie([bezug('Amazon Prime (Crunchyroll)', { dubRanges: [{ from: 11, to: 12, dub: true }] })]), new Map()) === null)
 
 if (fehler) {
   console.error(`${fehler} Prüfung(en) fehlgeschlagen`)

@@ -19,8 +19,8 @@ Teil von [daten-detektiv.md](daten-detektiv.md). Wer eine Regel anfasst oder ein
 | DD-17 | Wache, Bestand | `check-news-verweise-bestand.ts` |
 | DD-19 | Wache, Bestand | `check-termin-ohne-weg-bestand.ts` |
 | DD-20 | Wache, Bestand | `check-ankuendigung-frische-bestand.ts` |
-| DD-18 | Bestand (nur Bereiche über der Folgenzahl; `sharedWith` und `entferntAm` nicht) | `check-bereich-folgenzahl-bestand.ts` |
-| DD-24 | Wache; Bestand nur die Verdrahtung der Handbelege | `check-detektiv-handbeleg-bestand.ts` |
+| DD-18 | Bestand: Bereiche über der Folgenzahl, `sharedWith` (seit 20.12.2026, N-845); `entferntAm` ist Vermerk, kein Fehler | `check-bereich-folgenzahl-bestand.ts`, `check-geteilt-vermerk-bestand.ts` |
+| DD-24 | Wache, Bestand (Ratsche, Handbelege) | `check-ohne-jeden-beleg-bestand.ts`, `check-detektiv-handbeleg-bestand.ts` |
 | DD-05 | Warnung für Titel ohne Cover, nicht für „Zweitquelle kennt eines“ | `check-cover-luecken-bestand.ts` |
 | DD-04, DD-09, DD-22, DD-25 | keine (Kennzahlen, `daten-detektiv/betrieb-umgesetzt-08-10-2026-pr-funde-des-daten-detektivs.md` „Nicht laufen lassen“) | — |
 

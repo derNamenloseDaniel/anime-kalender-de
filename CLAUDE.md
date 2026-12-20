@@ -6,7 +6,7 @@ Alle Regeln: Wurzel `.claude/rules/00-wurzel.md` (immer geladen), Volltext in de
 
 ## Projektziel
 
-Gesamtüberblick aller **Animation mit deutscher Synchronfassung** (nicht nur japanisch), erschienen und angekündigt: filterbar, durchsuchbar, als Kalendereintrag übernehmbar. Synchro ist nicht Untertitel; nichts behaupten, was nicht belegt ist; Unsicheres kennzeichnen statt weglassen (gestrichen wird nur, was eine Quelle widerlegt); nicht nur wann, auch wo; rechtzeitig Bescheid geben (Kalender-Abo, ICS, Newsletter). Kein Ziel: Community, Bewertungen.
+Gesamtüberblick aller **Animation mit deutscher Synchronfassung** (nicht nur japanisch), erschienen und angekündigt: filterbar, durchsuchbar, als Kalendereintrag übernehmbar. Synchro ist nicht Untertitel; nichts behaupten, was nicht belegt ist; Unsicheres kennzeichnen statt weglassen (gestrichen wird nur, was eine Quelle widerlegt); nicht nur wann, auch wo; Nutzertexte aufs Wesentliche, kein Geschwafel (Skill `kurze-texte-fuer-nutzer`); rechtzeitig Bescheid geben (Kalender-Abo, ICS, Newsletter). Kein Ziel: Community, Bewertungen.
 
 **Leitziel Mobile Performance** (Skill `web-best-practice`, [ZIELE.md](ZIELE.md)). **Nichtkommerziell, für immer:** keine Werbung, kein Tracking zu Werbezwecken.
 

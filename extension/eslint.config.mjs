@@ -83,6 +83,7 @@ export default [
         akDisneyGemeldet: 'readonly',
         akNetflixEnde: 'readonly',
         akNetflixRandUneinheitlich: 'readonly',
+        akNetflixGrenzeVersuchen: 'readonly',
         akNetflixListeWarten: 'readonly',
         akNetflixGrundOffen: 'readonly',
         akNetflixStoerung: 'readonly',

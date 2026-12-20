@@ -249,7 +249,7 @@ function schluss() {
   pruefe(
     'beide Melder hängen den Staffelnamen an die Notiz',
     (melden.match(/` — Netflix: \$\{durchlauf\.staffelLabel\}`/g) ?? []).length === 1 &&
-      melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer)))') &&
+      melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer)), grenze)') &&
       notizHelfer.includes('` — Netflix: ${staffelLabel}`'),
   )
   pruefe('die Einzelmeldung schreibt „Folge N: Titel", die Form, die der Anker liest', /`Durchlauf: Folge \$\{folge\.nummer\}\$\{folge\.titel \? `: \$\{folge\.titel\}`/.test(melden))

@@ -21,6 +21,14 @@ export function reiterKlassen(gewaehlt: boolean, farbe = ABSCHNITT_FARBE): strin
   return `${basis} min-h-11 min-w-11 border-ak-rand bg-ak-flaeche-2 font-semibold text-ak-leise`
 }
 
+/**
+ * Reiter eines Teils ohne deutsche Synchro oder noch nicht erschienen: gestrichelter Rand in `ak-sehr-leise` statt der Randfarbe (gewählt auch statt der des
+ * Kastens). Der Rand `ak-rand` hielt auf der Reiterfläche 1,27:1 (dunkel) bzw. 1,23:1 (hell), die Striche waren kaum zu sehen; so 4,6:1.
+ */
+export function gestrichelt(klassen: string): string {
+  return [...klassen.split(' ').filter((k) => !/^border-ak-/.test(k)), 'border-dashed', 'border-ak-sehr-leise'].join(' ')
+}
+
 /** Strich oben am gewählten Reiter. */
 export function Akzentstrich() {
   return <span aria-hidden="true" className="absolute inset-x-3 top-0 h-[3px] rounded-b-full bg-ak-akzent" />

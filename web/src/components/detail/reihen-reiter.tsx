@@ -7,7 +7,7 @@ import { reihenLageMitGrund, type ReihenReiter } from './reihen-reiter-liste.ts'
 import { ReiterPfeil, rolleUm, usePfeilLage } from './staffel-pfeile.tsx'
 import { useReiterBlase } from './reiter-blase.tsx'
 import { TeilUmschalter } from './reihen-teil-umschalter.tsx'
-import { Akzentstrich, LAGE_WORT, LageMarke, LEISTE, LEISTE_HUELLE, naechsterReiter, reiterKlassen, reiterTitel, zeigeGewaehlten } from './staffel-reiter.tsx'
+import { Akzentstrich, gestrichelt, LAGE_WORT, LageMarke, LEISTE, LEISTE_HUELLE, naechsterReiter, reiterKlassen, reiterTitel, zeigeGewaehlten } from './staffel-reiter.tsx'
 import { useLang } from '../../lib/i18n.tsx'
 
 /** Was die Reiter am Antwortkasten aus dem Panel brauchen; ohne Anbieter (Kasten allein gerendert) stehen keine Reiter. */
@@ -33,13 +33,7 @@ export function kastenFarbe(huelle: string): string {
   return huelle.split(' ').filter((k) => /^(border|bg)-/.test(k.slice(k.lastIndexOf(':') + 1))).join(' ')
 }
 
-/**
- * Reiter eines Teils ohne deutsche Synchro oder noch nicht erschienen: gestrichelter Rand in `ak-sehr-leise` statt der Randfarbe (gewählt auch statt der des
- * Kastens). Der Rand `ak-rand` hielt auf der Reiterfläche 1,27:1 (dunkel) bzw. 1,23:1 (hell), die Striche waren kaum zu sehen; so 4,6:1.
- */
-export function gestrichelt(klassen: string): string {
-  return [...klassen.split(' ').filter((k) => !/^border-ak-/.test(k)), 'border-dashed', 'border-ak-sehr-leise'].join(' ')
-}
+export { gestrichelt }
 
 /**
  * Je Titel der Kategorie ein Reiter mit nur der Kurzform (Nummer, Bereich) über dem Antwortkasten, der volle Titel steht im Tooltip;

@@ -34,6 +34,12 @@ export function staffelAbschnitte(s: StaffelZeile[] | undefined, f: Folge[], de:
   })
 }
 
+/** Staffelgrenzen der Detaildatei (`s`) gehen vor; ohne sie teilt die Cours-Tatsache (`c`) in 1.1 und 1.2. */
+export function staffelnVon(liste: { s?: StaffelZeile[]; de: [number, number][]; c?: CoursFakt } | undefined, f: Folge[], istDeutsch: (nr: number) => boolean): StaffelAbschnitt[] {
+  const ausS = staffelAbschnitte(liste?.s, f, liste?.de ?? [], istDeutsch)
+  return ausS.length ? ausS : coursAbschnitte(liste?.c, f, liste?.de ?? [], istDeutsch)
+}
+
 /** „Folge 1–45 · 45 von 45 auf Deutsch“; die offene Staffel ohne „von N“, weil ihr Ende nicht belegt ist. */
 export function staffelZeile(a: StaffelAbschnitt): string {
   if (a.offen) return `ab Folge ${a.von} · läuft · ${a.deutsch} auf Deutsch`

@@ -36,10 +36,21 @@ pruefe('8 deutsche Folgen liegen in 1.1', ab[0]!.deutsch === 8 && ab[1]!.deutsch
 pruefe('Kein Tooltip an 1.1, Begründung nur an 1.2', ab[0]!.hinweis === undefined && Boolean(ab[1]!.hinweis))
 pruefe('ohne Tatsache keine Abschnitte', coursAbschnitte(undefined, [], [], imDe).length === 0)
 
-/* Wochenplan wie Devils' Crest: Folge 1 und 2 am 06.11., danach freitags; Folge 9 am 25.12. */
 const woche: Release = {
-  slug: 'devils-crest-primevideo', titleId: 203275, name: "Devils' Crest", platform: 'primevideo', platformUrl: 'https://example.org', releaseType: 'weekly', year: 2026,
-  schedule: { firstEpisodeDate: '2026-11-06', observed: { 1: '2026-11-06', 2: '2026-11-06', 3: '2026-11-13' }, episodeCount: 24, episodeCountAssumed: true, episodeCountSource: 'cours' },
+  slug: 'devils-crest-primevideo',
+  titleId: 203275,
+  name: "Devils' Crest",
+  platform: 'primevideo',
+  platformUrl: 'https://example.org',
+  releaseType: 'weekly',
+  year: 2026,
+  schedule: {
+    firstEpisodeDate: '2026-11-06',
+    observed: { 1: '2026-11-06', 2: '2026-11-06', 3: '2026-11-13' },
+    episodeCount: 24,
+    episodeCountAssumed: true,
+    episodeCountSource: 'cours',
+  },
   sources: ['https://example.org'],
 } as Release
 const reiter = reiterVon(ab, [woche], '2026-12-20')
@@ -48,7 +59,7 @@ pruefe('Reiter 1.2 ist geplant, 1.1 nicht', reiter[1]?.geplant === true && !reit
 pruefe('Folge 13 (Beginn 1.2) liegt am 22.01.2027, geschätzt', reiter[1]?.grund?.date === '2027-01-22' && reiter[1]?.grund?.estimated === true, reiter[1]?.grund)
 pruefe('Kopfzeile 1.2: ≈ Folge 13–≈ 24 · ≈ 12 Folgen', abschnittZeile(ab[1]!, 'kommt', imDe).includes('Folge 13–≈ 24') && abschnittZeile(ab[1]!, 'kommt', imDe).includes('≈'), abschnittZeile(ab[1]!, 'kommt', imDe))
 const t = (k: string, v?: Record<string, string | number>) => `${k}:${JSON.stringify(v)}`
-const tip = reiterTitel(reiter[1]!.voll ?? '', reiter[1]!, t, false, false, reiter[1]!.hinweis)
+const tip = reiterTitel(reiter[1]!.voll ?? '', reiter[1]!, t)
 pruefe('Tooltip: Ergebnis zuerst, Quelle mit Datum, ≈-Zahl', tip.includes('Geschätzt: 2 Teile à ca. 12 Folgen') && tip.includes('Anime News Network, 10.11.2026') && tip.split('\n').pop()!.startsWith('Geschätzt'), tip)
 pruefe('gestrichelter Reiter nur beim geplanten Teil', teilKlassen(true, false).includes('border-dashed') && teilKlassen(true, true).includes('border-dashed') && !teilKlassen(false, false).includes('border-dashed') && !teilKlassen(undefined, true).includes('border-dashed'))
 

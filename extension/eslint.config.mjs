@@ -347,4 +347,24 @@ export default [
     languageOptions: { globals: { berichtHerunterladen: 'readonly' } },
     rules: { 'no-undef': 'error' },
   },
+  {
+    // Die Namen aus `amazon.js`, die das Füllen des Listen-Dialogs über `with (welt)` erreicht (`AK_DIALOG_WELT`, in amazon.js gefüllt).
+    files: ['**/amazon-dialog.js'],
+    languageOptions: {
+      globals: {
+        auswahlAbschnitt: 'readonly',
+        dialog: 'readonly',
+        dialogZustandMerken: 'readonly',
+        letzteSignatur: 'writable',
+        listenEintraegeSortiert: 'readonly',
+        listenId: 'readonly',
+        listenKopfBauen: 'readonly',
+        listenSignatur: 'readonly',
+        listenZeilen: 'readonly',
+        suchAbschnittBauen: 'readonly',
+        umschalterZeigen: 'readonly',
+      },
+    },
+    rules: { 'no-undef': 'error' },
+  },
 ]

@@ -41,9 +41,9 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<str
   ergaenzeAboWege({
     titles,
     jw: spaeter as Record<string, JwAbo>,
+    crNein,
     handNein,
     handJa: handJaOhneAdresse(handChecks),
-    crNein,
     tmdbMehrdeutig,
     istTot,
   })

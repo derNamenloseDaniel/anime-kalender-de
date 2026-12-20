@@ -3473,15 +3473,7 @@ async function durchlaufStarten() {
 
   for (const f of reihenfolge) {
     if (DURCHLAUF.abbruch) break
-    videoAbdrehen(false)
-    gehe(`/watch/${f.videoId}`)
-    const spuren = await spurenAbwarten(f)
-    await folgeAuswerten(f, spuren, reihe)
-    durchlaufKnopfZeigen()
-
-    gehe(titelseite)
-    /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
-    await new Promise((r) => setTimeout(r, 1000))
+    await folgeMessen(f, reihe, titelseite)
   }
 
   await ohneStaffelNachreichen()
@@ -3491,6 +3483,19 @@ async function durchlaufStarten() {
   DURCHLAUF.randErgebnis = null
   protokollAusgeben()
   durchlaufAbschliessen()
+}
+
+/** Eine Folge öffnen, Tonspuren lesen, auswerten und zur Titelseite zurück; danach eine Sekunde Ruhe. */
+async function folgeMessen(f, reihe, titelseite) {
+  videoAbdrehen(false)
+  gehe(`/watch/${f.videoId}`)
+  const spuren = await spurenAbwarten(f)
+  await folgeAuswerten(f, spuren, reihe)
+  durchlaufKnopfZeigen()
+
+  gehe(titelseite)
+  /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
+  await new Promise((r) => setTimeout(r, 1000))
 }
 
 /** Wählt die Folgen dieses Laufs: der Auftrag entscheidet, sonst die Ränder (erste und letzte offene Folge). */

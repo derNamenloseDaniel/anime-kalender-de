@@ -55,7 +55,7 @@ try {
   // Bloßer Kopf ohne Archiv: weiter der Fehler „Aufbau geändert“, nichts angelegt
   {
     const w = neueWurzel('kopf', { [EINSTIEG]: '# Nur Kopf\n' })
-    assert.throws(() => schreibeEintrag(urteil, new Date(), w), /hat keinen Abschnitt/)
+    assert.throws(() => schreibeEintrag(urteil, new Date('2026-12-21T09:10:00Z'), w), /hat keinen Abschnitt/)
     assert.equal(lies(w, EINSTIEG), '# Nur Kopf\n')
   }
 

@@ -65,7 +65,8 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
       out[id] = e
       continue
     }
-    if (verworfen && istOffenerRueckfall(bestimmt, alle, titel && reihen.nummer(titel))) (verworfen.offen ??= new Set()).add(id)
+    /* Ohne ein JustWatch-Angebot ist der Rückfall folgenlos (nichts, was eine Staffel bestimmen könnte): Die Zeile zählt nur, was Wirkung hat. */
+    if (verworfen && !!e.angebote?.length && istOffenerRueckfall(bestimmt, alle, titel && reihen.nummer(titel))) (verworfen.offen ??= new Set()).add(id)
     /* Kauf und Leihe bleiben, außer bei einer Folgestaffel: dort gelten sie der ganzen Serie, nicht dieser Staffel. */
     const istKauf = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
     const fuehrt = (ss: Staffel[], a: JwAngebot) => (istKauf(a) ? !folgestaffel : ss.some((s) => staffelFuehrt(s, a)))

@@ -108,6 +108,10 @@ pruefe('Gleichzahl, Geschwister mit gleicher Zahl (12 und 12 gegen JW 30/12): al
 const jwOhne = { 22: { angebote: [pluto, netflix], staffeln: staffeln([180, []], [104, [pluto, netflix]], [104, [netflix]], [48, [netflix]]) } } as never
 const vOhne: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
 pruefe('Gleichzahl, die Staffel ohne Angebote: alle bleiben', anb(mitStaffelTreffer(jwOhne, gx, vOhne), 22) === 'Pluto TV,Netflix' && vOhne.offen?.has('22') === true)
+const jwOhneAngebot = { 22: { angebote: [], staffeln: staffeln([180, []], [104, []]) } } as never
+const vKein: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+mitStaffelTreffer(jwOhneAngebot, gx, vKein)
+pruefe('Titel ganz ohne JustWatch-Angebot steht nicht in der Offen-Zählung', !vKein.offen?.has('22'), [...(vKein.offen ?? [])])
 const gx1 = new Map([titel(22, 180, 2004, 'Fixture YGO GX')].map((t) => [t.id, t] as const))
 pruefe('Titel allein in der Reihe (Nummer 1, keine Folgestaffel): die Folgenzahl verengt nichts', anb(mitStaffelTreffer({ 22: jwGx([pluto]) }, gx1), 22) === 'Pluto TV,Netflix,Amazon Video')
 const nf = (e: object, n: number | undefined, g: (number | undefined)[]) => staffelNachFolgenzahl(e as never, n, g)?.nr

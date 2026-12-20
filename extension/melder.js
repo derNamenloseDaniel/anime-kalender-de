@@ -3471,10 +3471,7 @@ async function durchlaufStarten() {
   /* Die erste Folge kommt zuletzt, damit die Staffel bekannt ist: der Player liefert die Metadaten erst beim ersten Öffnen. */
   const reihenfolge = offen.length > 1 ? [...offen.slice(1), offen[0]] : offen
 
-  for (const f of reihenfolge) {
-    if (DURCHLAUF.abbruch) break
-    await folgeMessen(f, reihe, titelseite)
-  }
+  for (const f of reihenfolge) if (!DURCHLAUF.abbruch) await folgeMessen(f, reihe, titelseite)
 
   await ohneStaffelNachreichen()
   if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
@@ -3489,10 +3486,8 @@ async function durchlaufStarten() {
 async function folgeMessen(f, reihe, titelseite) {
   videoAbdrehen(false)
   gehe(`/watch/${f.videoId}`)
-  const spuren = await spurenAbwarten(f)
-  await folgeAuswerten(f, spuren, reihe)
+  await folgeAuswerten(f, await spurenAbwarten(f), reihe)
   durchlaufKnopfZeigen()
-
   gehe(titelseite)
   /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
   await new Promise((r) => setTimeout(r, 1000))

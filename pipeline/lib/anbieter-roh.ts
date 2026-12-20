@@ -10,6 +10,7 @@
  * Eine Folge je Nummer; die jüngere Meldung ersetzt die ältere. Die Datei wird nur ergänzt, nie verkleinert.
  */
 import { netflixTitelAdresse } from './netflix-adresse.ts'
+import { warn } from './util.ts'
 
 export const ROH_DATEI = 'data/anbieter-roh.json'
 
@@ -98,7 +99,8 @@ function leseStaffeln(text: string | null): RohStaffel[] | null {
       folgen: Number(s.folgen ?? 0),
       erste: s.erste == null ? null : Number(s.erste),
     }))
-  } catch {
+  } catch (e) {
+    warn(`Anbieter-Roh: Staffelliste nicht lesbar (${(e as Error).message}) — die Folgen der Meldung werden trotzdem übernommen`)
     return null
   }
 }

@@ -60,6 +60,16 @@ assert.equal(rest.text, man('4.32.4').replace('"x"', '"anderer-name"'), 'der Res
 assert.equal(anhebungRot(man('4.0.1'), man('4.0.1')), null)
 assert.equal(anhebungRot(man('4.0.1'), man('4.0.2')) !== null, true)
 assert.equal(anhebungRot(null, man('4.0.2')), null, 'Manifest neu im PR')
+// Nachzug-Ausgleich (E152): Senkung auf den Wert von origin/main ist die einzige erlaubte Änderung.
+assert.equal(anhebungRot(man('4.33.0'), man('4.32.284'), man('4.32.284')), null, 'Senkung auf main-Wert grün')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.200'), man('4.32.284')), null, 'Senkung auf anderen Wert rot')
+assert.notEqual(anhebungRot(man('4.32.284'), man('4.33.0'), man('4.33.0')), null, 'Anhebung rot, auch auf main-Wert')
+assert.notEqual(anhebungRot(man('4.32.284'), man('4.32.285'), man('4.32.285')), null, 'Anhebung auf main-Wert rot')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.284'), null), null, 'main nicht lesbar rot')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.284')), null, 'ohne main-Angabe rot')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.284'), '{}'), null, 'main ohne Version rot')
+assert.equal(anhebungRot(man('4.10.0'), man('4.9.5'), man('4.9.5')), null, 'Vergleich zählt Zahlen, nicht Text')
+assert.equal(anhebungRot(man('4.9.5'), man('4.10.0'), man('4.10.0')) !== null, true, 'Zahlenvergleich: 4.10.0 ist höher als 4.9.5')
 
 // Prozess im Wegwerf-Repo
 const wurzel = mkdtempSync(join(tmpdir(), 'extension-version-'))

@@ -33,11 +33,22 @@ export function versionVon(text) {
   return m ? `${m[2]}.${m[3]}.${m[4]}` : null
 }
 
-/** Rot-Text, wenn ein PR die Version selbst anhebt (Zähler gehört dem Workflow); sonst null. */
-export function anhebungRot(vorherText, nachherText) {
+/** a <= b für Versionen `x.y.z` (Zahlen, nicht Text). */
+function versionKleinerGleich(a, b) {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number))
+  const i = x.findIndex((n, k) => n !== y[k])
+  return i < 0 || x[i] < y[i]
+}
+
+/**
+ * Rot-Text, wenn ein PR die Version selbst ändert (Zähler gehört dem Workflow); sonst null. Einzige Ausnahme (Nachzug-Ausgleich):
+ * der PR setzt die Zeile auf den Wert von origin/main (`mainText`, nicht lesbar = rot), und der ist nicht höher als die Basis.
+ */
+export function anhebungRot(vorherText, nachherText, mainText = null) {
   const vorher = versionVon(vorherText)
   const nachher = versionVon(nachherText)
   if (vorher === null || nachher === null || vorher === nachher) return null
+  if (nachher === versionVon(mainText) && versionKleinerGleich(nachher, vorher)) return null
   return `extension/manifest.json: Version ${vorher} -> ${nachher} im PR angehoben; das zählt nach dem Merge der Workflow (tools/extension-version.mjs). Zeile zurücksetzen.`
 }
 

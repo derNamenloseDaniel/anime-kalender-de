@@ -44,7 +44,6 @@ export function DetailPanel({
   const releases = useMemo(() => data.releasesByTitle.get(titleId) ?? [], [data, titleId])
   const discAusgaben = useDiscAusgaben(titleId)
   const s = usePanelSynopse(titleId, title)
-
   useEscape(true, () => onClose())
   /* Das Panel liegt über der Seite: sie bleibt dahinter stehen (Daniel, 11.10.2026). */
   useSeiteGesperrt(true)

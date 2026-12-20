@@ -47,9 +47,9 @@ function erwarte(was: string, r: Lauf, zeile: string): void {
   console.error(`[check-remake-zaehlung-bestand-lauf] ${was}: Zeile „${zeile}“ fehlt (Exit ${r.status})\n${r.stdout.slice(-1500)}\n${r.stderr.slice(-1500)}`)
 }
 
-/* Fall 1: genau eine Reihe weniger als die Grenze — die Kulisse folgt der Ratsche (Bakemonogatari, 18.12.2026: Grenze 3 → 1, bei Grenze 1 bleibt sie leer). */
+/* Fall 1: genau eine Reihe weniger als die Grenze — die Kulisse folgt der Ratsche (Bakemonogatari, 18.12.2026: Grenze 3 → 1, bei Grenze 1 bleibt sie leer, bei Grenze 0 (20.12.2026) entfällt der Fall: unter 0 gibt es nichts). */
 const unter = ['Alpha', 'Beta', 'Gamma', 'Delta'].slice(0, Math.max(0, BEKANNT_HOECHSTENS - 1))
-erwarte('Ratsche', lauf(unter), `Zählung: Bestand ${unter.length} liegt unter der Grenze ${BEKANNT_HOECHSTENS}, Grenze auf ${unter.length} nachziehen`)
+if (BEKANNT_HOECHSTENS > 0) erwarte('Ratsche', lauf(unter), `Zählung: Bestand ${unter.length} liegt unter der Grenze ${BEKANNT_HOECHSTENS}, Grenze auf ${unter.length} nachziehen`)
 
 /* Fall 2: eine echte doppelte Nummer in einer Reihe, die nicht in der bekannten Liste steht — die Kulisse trägt den Reihen-Fall auch bei Grenze 1. */
 erwarte('Neuer Fall', lauf(['Alpha']), 'Zählung: 1 neue doppelte Staffelnummern in Reihen ohne Neuverfilmung: Alpha|2/-')

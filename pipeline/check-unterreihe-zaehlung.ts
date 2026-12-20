@@ -168,10 +168,36 @@ function restfaelle(): void {
   pruefe('teilt nur einer die Staffel, bleibt die Kollision', doppelteNummern({ 1: pokemon }, nurEiner).length === 1)
 }
 
+/** Fate (vierter Zug 20.12.2026): jede Fernsehserie zählt für sich; strange Fake und Zoku-hen sind Staffel 1 und 2, Prisma Illya (eigene Serie) bleibt draußen. */
+function fate(): void {
+  console.log('\nFate:')
+  const reihe = (): FranchiseMember[] => [
+    tv(356, 'Fate/Stay Night', '2006-01-07', { episodes: 24 }),
+    tv(20467, 'Fate/Kaleid Liner Prisma Illya 2wei!', '2014-07-10', { episodes: 10 }),
+    tv(19603, 'Fate/Stay Night: Unlimited Blade Works', '2014-10-05'),
+    tv(20792, 'Fate/Stay Night: Unlimited Blade Works 2', '2015-04-05'),
+    tv(98035, 'Fate/Apocrypha', '2017-07-02', { episodes: 25 }),
+    tv(166617, 'Fate/Strange Fake', '2026-01-03'),
+    tv(138511, 'Fate/kaleid liner Prisma☆Illya: FINALE', '2027', { episodes: undefined }),
+    { id: 209984, name: 'Fate/strange Fake (Zoku-hen)', format: 'TV', staffelQuelle: 2 } as FranchiseMember,
+  ]
+  const ohne = doppelteNummern({ 1: reihe() }, new Map())
+  pruefe('Fate ohne Eintrag: gleiche Nummern in einer Gruppe', ohne.length > 0, ohne)
+  const illya = new Set([20467, 138511])
+  const beginne = unterreihenBeginne()
+  const mit = reihe().filter((m) => !illya.has(m.id)).map((m) => (beginne.has(m.id) ? { ...m, neueZaehlung: true } : m))
+  pruefe('Fate mit den echten Handeinträgen: keine doppelte Nummer', doppelteNummern({ 1: mit }, new Map()).length === 0, doppelteNummern({ 1: mit }, new Map()))
+  const stand = staffelStaende(hauptstaffeln(zaehlgruppeVon(mit, 166617)), 'Fate/Stay Night')
+  pruefe('strange Fake ist Staffel 1 von 2, Zoku-hen Staffel 2 von 2', nr(stand, 166617) === '1/2' && nr(stand, 209984) === '2/2', [...stand])
+  const ubw = staffelStaende(hauptstaffeln(zaehlgruppeVon(mit, 19603)), 'Fate/Stay Night')
+  pruefe('UBW zählt 1 und 2, Apocrypha steht nicht dabei', nr(ubw, 19603) === '1/2' && nr(ubw, 20792) === '2/2' && !ubw.has(98035), [...ubw])
+}
+
 zaehlung()
 gruppen()
 pipelineZaehler()
 handDatei()
 restfaelle()
+fate()
 console.log(`\ncheck-unterreihe-zaehlung: ${faelle} Zusicherungen, ${verletzt} verletzt`)
 if (verletzt) process.exit(1)

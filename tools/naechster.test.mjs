@@ -60,6 +60,9 @@ assert.deepEqual(a.fehler, [], 'anderer Abschnitt zählt nicht')
 // Rang seit 18.11.2026 (F145): Daten vor Autonomie vor Code vor Live5, je obwohl jünger
 const c = K.auswerten(stand([], [z('live5', 'eigen', 'normal', 'Live5', '01.11.'), z('code', 'eigen', 'normal', 'Code', '02.11.'), z('auto', 'eigen', 'normal', 'Autonomie', '03.11.'), z('daten', 'eigen', 'normal', 'Daten', '04.11.')]), JETZT)
 assert.deepEqual(titel(c.rangliste), ['daten', 'auto', 'code', 'live5'], 'Daten vor Autonomie vor Code vor Live5')
+// Token-Effizienz (20.12.2026): höchster Rang, vor Daten, obwohl jünger
+const tk = K.auswerten(stand([], [z('daten', 'eigen', 'normal', 'Daten', '01.11.'), z('token', 'eigen', 'normal', 'Token', '04.11.')]), JETZT)
+assert.deepEqual(titel(tk.rangliste), ['token', 'daten'], 'Token vor Daten')
 // Gleichstand in allem: Dateireihenfolge; Jahreswechsel: 30.12. am 05.01. ist älter als 02.01.
 const g = K.auswerten(stand([], [z('zwei', 'eigen', 'normal', '-', '02.01.'), z('eins', 'eigen', 'normal', '-', '30.12.'), z('drei', 'eigen', 'normal', '-', '02.01.')]), Date.parse('2027-01-05T12:00:00Z'))
 assert.deepEqual(titel(g.rangliste), ['eins', 'zwei', 'drei'], 'Eingang über den Jahreswechsel, Gleichstand nach Reihenfolge')

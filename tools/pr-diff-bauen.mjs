@@ -26,6 +26,12 @@
  * Verschobene Doku (18.12.2026, PR 7072: 297 Teile aus docs/wissen/betrieb.md, 711 KB „neu“, alles entfernte Zeilen): Ist der Diff nach den
  * Schritten oben noch über GRENZE_GESAMT, ersetzt `tools/pr-diff-verschiebung.mjs` Abschnitte reiner Verschiebungen zwischen Doku-Dateien durch
  * eine Stub-Zeile (Regel, Positivliste und Bedrohungsmodell dort); nicht verschobene Zeilen bleiben sichtbar, Code und Daten nie betroffen.
+ * Test-Vorlagen (20.12.2026, PR 7560: `extension/amazon-meldung-koerper.fixture.json`, 218 KB in 33 Zeilen, hatte bei GitHub keinen `patch`, der
+ * Git-Rückfall lieferte 362 KB und riss die Gesamtgrenze): `*.fixture.json`, `*.fixture.html` und Daten-Dateien (.json/.html/.txt/.ndjson) unter einem
+ * Ordner `fixtures/` werden gestubbt, sobald ihr Diff über GRENZE_STUB liegt; fehlt der API-Patch, entscheidet die Größe des Git-Diffs, und ohne
+ * lesbaren Git-Diff bleibt es „nicht lieferbar“ (fail closed). Kleine Vorlagen bleiben voll sichtbar. Bedrohungsmodell: eine Vorlage steuert nur
+ * Eingaben eines Tests und läuft nie selbst; der Test, der sie liest (Code, nie gestubbt), steht vollständig im Diff, und die Datei hinter dem Stub
+ * prüft der Kettenlauf (alle Tests laufen mit ihr). Nie gestubbt: alles unter public/, web/ und anderen ausgelieferten Pfaden (eine Vorlage dort liefe im Browser der Besucher; Vorlagen nur unter extension/ (nur .json), pipeline/, tools/). Code, Workflows, Doku, NIE_STUB und andere Endungen unter fixtures/ (z. B. .js) bleiben ungestubbt.
  * Ist der Rest über GRENZE_GESAMT Byte, fehlt der Diff einer nicht stubbaren Datei oder die Liste ist leer, ist der Zustand `unvollstaendig`.
  */
 import { spawnSync } from 'node:child_process'
@@ -50,6 +56,12 @@ const BUEHNE_FAELLE = 'web/buehne/faelle.json'
 // Auch auf der Liste nie gestubbt: Handbelege lesen, data/cache/ gehört nie in einen PR (der Verstoß soll sichtbar sein).
 // [\s\S] statt ., damit kein Zeichen entkommt.
 const NIE_STUB = /^(data\/dub-confirmed\.yaml|data\/curated\/[\s\S]*|data\/cache\/[\s\S]*)$/
+// Test-Vorlagen: `*.fixture.json|html` oder Daten-Datei unter einem Ordner `fixtures/` (nie .js/.mjs/.ts: das wäre Code).
+// Nur Wurzeln, die nie ausgeliefert werden (Prüfer-Befund PR 7592: public/ und web/ landen im Besucher-Browser, dort darf nichts ungelesen bleiben).
+// `.fixture.json` auch unter extension/ (tools/extension-version.mjs:27 zählt sie nicht als Auslieferung); `.fixture.html` dort nicht (zählt dort als Auslieferung).
+const VORLAGE_JSON = /^(?:extension|pipeline|tools)\/.+\.fixture\.json$/
+const VORLAGE_HTML = /^(?:pipeline|tools)\/.+\.fixture\.html$/
+const VORLAGE_ORDNER = /^(?:pipeline|tools)\/(?:.+\/)?fixtures\/.+\.(?:json|html|txt|ndjson)$/
 const STEUERZEICHEN = /[\x00-\x1f\x7f]/
 const SHA = /^[0-9a-f]{40}$/
 // Daten-JS der Erweiterung: genau ein Ordner, Dateiname ohne Sonderzeichen, und als Eintrag (nie als Ordner) in der Quellen-Liste.
@@ -75,6 +87,12 @@ export function stubbar(pfad, quellen) {
   return pfad.startsWith('data/') && DATEI_ENDUNG.test(pfad) && aufListe(pfad, quellen)
 }
 
+/** Test-Vorlage nach Pfad (nur Wurzeln extension/, pipeline/, tools/: NIE_STUB liegt unter data/ und trifft nie); `..` und Steuerzeichen treffen nie. */
+export function vorlage(pfad) {
+  if (typeof pfad !== 'string' || STEUERZEICHEN.test(pfad) || pfad.split('/').includes('..')) return false
+  return VORLAGE_JSON.test(pfad) || VORLAGE_HTML.test(pfad) || VORLAGE_ORDNER.test(pfad)
+}
+
 /** Pfade sind Fremddaten: Steuerzeichen (Zeilenumbruch!) werden als \xNN ausgegeben, damit kein Pfad Zeilen in den Prüfer-Text einschleust. */
 const maskiere = (pfad) => pfad?.replace(/[\x00-\x1f\x7f]/g, (c) => '\\x' + c.charCodeAt(0).toString(16).padStart(2, '0'))
 
@@ -91,6 +109,14 @@ function stubZeile(d, bytes) {
   const grund = bytes === null ? 'Diff von GitHub nicht geliefert' : `${bytes} Byte Diff`
   return `Datendatei ${d.filename}: ${grund}, +${d.additions ?? 0}/−${d.deletions ?? 0} Zeilen — nicht gelesen; Inhalt prüfen die CI-Checks (check:quellen, check:logic).`
 }
+
+function vorlagenStub(d, bytes) {
+  const text = `${kopf(d)}\nTest-Vorlage ${d.filename}: ${bytes} Byte Diff, +${d.additions ?? 0}/−${d.deletions ?? 0} Zeilen — nicht gelesen; steuert nur Testeingaben, der lesende Test bleibt sichtbar, der Kettenlauf prüft sie.`
+  return { text, gestubbt: true, fehlt: false }
+}
+
+/** Test-Vorlage (bei Umbenennung beide Pfade) mit Diff über GRENZE_STUB Byte. */
+const grosseVorlage = (d, bytes) => !d.steuer && bytes > GRENZE_STUB && vorlage(d.filename) && (!d.previous_filename || vorlage(d.previous_filename))
 
 /** Diff einer Datei aus Git-Objekten (Pfade als eigene Argumente, nie über eine Shell); null bei Fehler oder leerer Ausgabe. */
 export function gitDiffRunner(basis, kopf, lauf = spawnSync) {
@@ -151,8 +177,10 @@ function abschnitt(d, quellen, gitDiff, inhalt) {
   if (!d.steuer && gross && stubbareDatei(d, quellen, inhalt)) {
     return { text: `${kopf(d)}\n${stubZeile(d, bytes)}`, gestubbt: true, fehlt: false }
   }
+  if (hatPatch && grosseVorlage(d, bytes)) return vorlagenStub(d, bytes)
   if (hatPatch) return { text: `${kopf(d)}\n--- a/${d.previous_filename ?? d.filename}\n+++ b/${d.filename}\n${d.patch}`, gestubbt: false, fehlt: false }
   const ausGit = aenderungen > 0 && !d.steuer ? gitDiff(d) : null
+  if (ausGit && grosseVorlage(d, Buffer.byteLength(ausGit))) return vorlagenStub(d, Buffer.byteLength(ausGit))
   if (ausGit) return { text: ausGit, gestubbt: false, fehlt: false }
   // Ohne Patch und ohne Änderungen (reine Umbenennung, Moduswechsel, Binärdatei) gibt es nichts zu lesen.
   // Mit Änderungen, aber ohne Patch und nicht auf der Positivliste: nicht lieferbar → unvollstaendig (nie ok).

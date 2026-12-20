@@ -9,7 +9,7 @@ const path = require('node:path')
 const { ghAufruf, sollLaufen } = require('./stand-prs.js')
 
 const REPO = 'derNamenloseDaniel/anime-kalender-de'
-const LABELS = ['ziel-daten', 'ziel-autonomie', 'ziel-fehlerfrei', 'ziel-schnell-live']
+const LABELS = ['ziel-token', 'ziel-daten', 'ziel-autonomie', 'ziel-fehlerfrei', 'ziel-schnell-live']
 // Je Ziel eine Abfrage: eine gemeinsame mit Grenze verdrängte die stillen Ziele (Fehlerfrei hatte 160 PRs in einer Woche, Autonomie 9).
 // Je Ziel zählen nur der letzte gemergte und die offenen PRs; die 20 jüngsten (nach Anlage) enthalten sie.
 const JE_ZIEL = 20

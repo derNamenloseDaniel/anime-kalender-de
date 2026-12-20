@@ -152,3 +152,8 @@
 - ids: [162720, 162722]
   grund: 'Power of Hope: PreCure Full Bloom (2023) und Witchy PreCure!! Mirai Days (Season 13 Sequel, 2025) führt en.wikipedia unter „Spin-offs“ der Reihe (je 12 Folgen, direkte Fortsetzungen früherer Serien), keine eigene Staffel; sie verschoben „Season 22“ und „Star Detective“ um zwei Plätze'
   quelle: https://en.wikipedia.org/wiki/Pretty_Cure
+# Fate: Prisma Illya (Spin-off von Fate/stay night) führt fernsehserien.de als eigene Serie (Staffel 2: 2wei!, 3: 2wei Herz!, 4: 3rei!!; Staffel 1 ist die ONA von 2013, gelesen 20.12.2026);
+# FINALE (2027) setzt sie fort. In der Fate-Reihe schoben sie UBW, Apocrypha und strange Fake auf die Plätze 3 bis 11.
+- ids: [20467, 20845, 21379, 138511]
+  grund: 'Fate/kaleid liner Prisma Illya ist bei fernsehserien.de eine eigene Serie mit eigener Staffelfolge (2wei! = Staffel 2, 2wei Herz! = 3, 3rei!! = 4), FINALE setzt sie fort; keine Staffel der Fate-Hauptreihe'
+  quelle: https://www.fernsehserien.de/fate-kaleid-liner-prisma-illya/episodenguide

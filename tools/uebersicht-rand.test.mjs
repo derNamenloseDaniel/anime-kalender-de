@@ -177,9 +177,10 @@ assert.ok(markdownVon(m, kennzahlen(m, { ...gh, offene: { ...gh.offene, abgeschn
 assert.ok(!markdownVon(m, kennzahlen(m, { ...gh, merges: { ...gh.merges, vollstaendig: true } }, JETZT)).includes('unvollständig'))
 const html = htmlVon(m, k)
 assert.ok(html.includes('≥ 3</b><small>offene PRs, ältester 48 h') && html.includes('unvollständig: Seitengrenze erreicht'))
-assert.equal((html.match(/<button /g) ?? []).length, 5 + 6)
+assert.equal((html.match(/<button /g) ?? []).length, 5 + 7)
 assert.equal((html.match(/<button [^>]*aria-pressed="true"/g) ?? []).length, 2)
 assert.ok(html.includes('data-wert="Live5"') && html.includes('>Schnell live<'))
+assert.ok(html.includes('data-wert="Token"') && html.includes('>Token-Effizienz<'))
 
 // Ausgabeformen: Alterstext, Labeltext, Eintragszeile, Escape
 assert.equal(alterText(null), '')

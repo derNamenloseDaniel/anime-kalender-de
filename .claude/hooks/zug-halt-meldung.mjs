@@ -27,7 +27,7 @@ export function text(z) {
   if (!z?.halt) return ''
   const loesen = z.ohneSpitze
     ? 'dieser Halt trägt keine Zug-Spitze (vor der Selbstheilung gesetzt) und löst sich nicht selbst: nach grünem Fix zug-halt von Hand löschen, dann zug-fahrt.yml -f modus=start'
-    : 'der Halt löst sich bei grüner Probe selbst (nächste Fahrt probt die neue zug-Spitze, früher mit zug-fahrt.yml -f modus=start); zug-halt von Hand löschen nur, wenn die Probe trotz Fix rot bleibt'
+    : 'der Halt löst sich bei grüner Probe selbst (nächste Fahrt probt die neue zug-Spitze, früher mit zug-fahrt.yml -f modus=start, aber erst wenn kein Fahrt-PR mehr offen ist: sonst meldet start nur „Fahrt läuft, keine neue“ und die Probe wartet auf dessen Kette); zug-halt von Hand löschen nur, wenn die Probe trotz Fix rot bleibt'
   return `[ALARM Zug steht seit ${z.zeit} (origin/zug-halt ${z.sha}): ${z.grund} — nichts kommt auf main; selbst lösen, ohne Frage an Daniel (E152, Daniel 17.12.): Ursache im Log, Fix-PR auf zug mergen; ${loesen} (docs/wissen/betrieb.md „Rote Fahrt“)]`
 }
 

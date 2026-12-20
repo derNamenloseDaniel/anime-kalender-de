@@ -70,3 +70,33 @@
   grund: 'Die Memorial Edition ist eine überarbeitete Fassung der Filme und führt bei de.wikipedia als dritte Serie, keine Staffel 3 von Berserk (2016)'
   quelle: 'https://de.wikipedia.org/wiki/Berserk'
   belegtAm: '2026-12-18'
+
+# Fate: fernsehserien.de (je /episodenguide, gelesen 20.12.2026) führt jede Fernsehserie der Reihe als eigene Serie mit eigener Staffelfolge:
+# „Fate/Stay Night [Unlimited Blade Works]“ Staffel 1 und 2 (2014, 2015), „Fate/Apocrypha“ Staffel 1, „Fate/Extra Last Encore“ Staffel 1 (Staffel 2 „Illustrias Geocentric Theory“ ist bei uns ein Special),
+# „Fate/Grand Order Absolute Demonic Front: Babylonia“ und „Fate/strange Fake“ je Staffel 1. Die Fortsetzung von strange Fake (Zoku-hen, angekündigt, ohne Datum) ist deshalb Staffel 2 dieser Serie.
+# Die Prisma-Illya-Serien liegen in `data/spinoff-von-hand.yaml` (eigene Serie), sonst schnitten sie UBW auseinander.
+- beginn: 19603
+  titel: 'Fate/Stay Night: Unlimited Blade Works'
+  grund: 'UBW ist bei fernsehserien.de eine eigene Serie mit Staffel 1 (2014) und 2 (2015), nicht Staffel 3 und 4 von Fate/Stay Night (2006)'
+  quelle: 'https://www.fernsehserien.de/fate-stay-night-unlimited-blade-works/episodenguide'
+  belegtAm: '2026-12-20'
+- beginn: 98035
+  titel: 'Fate/Apocrypha'
+  grund: 'Apocrypha ist bei fernsehserien.de eine eigene Serie (25 Folgen), keine Fortsetzungsstaffel von Unlimited Blade Works'
+  quelle: 'https://www.fernsehserien.de/fate-apocrypha/episodenguide'
+  belegtAm: '2026-12-20'
+- beginn: 21717
+  titel: 'Fate/Extra: Last Encore'
+  grund: 'Last Encore ist bei fernsehserien.de eine eigene Serie, keine Staffel der Fate-Hauptreihe'
+  quelle: 'https://www.fernsehserien.de/fate-extra-last-encore/episodenguide'
+  belegtAm: '2026-12-20'
+- beginn: 103275
+  titel: 'Fate/Grand Order Absolute Demonic Front: Babylonia'
+  grund: 'Babylonia ist bei fernsehserien.de eine eigene Serie, keine Staffel der Fate-Hauptreihe'
+  quelle: 'https://www.fernsehserien.de/fate-grand-order-absolute-demonic-front-babylonia/episodenguide'
+  belegtAm: '2026-12-20'
+- beginn: 166617
+  titel: 'Fate/strange Fake'
+  grund: 'strange Fake ist bei fernsehserien.de eine eigene Serie mit Staffel 1 (2026); Zoku-hen (angekündigt, ohne Datum) setzt sie als Staffel 2 fort und gehört nicht hinter Prisma Illya: FINALE'
+  quelle: 'https://www.fernsehserien.de/fate-strange-fake/episodenguide'
+  belegtAm: '2026-12-20'

@@ -65,8 +65,8 @@ const schreibe = (datei: string, inhalt: unknown): void => {
 }
 const bild = (p: string) => ({ p, w: 1280, h: 720 })
 /* 14719: eine TMDB-Serie mit 2 Staffeln (26 + 48), Titel nur die erste · 384/395: teilen eine Serie · 1: Serie = Titel · 8: fremd, AniList ohne Banner · 9: TMDB ohne Banner */
-schreibe('tmdb-banner.json', { 14719: bild('/jojo.jpg'), 384: bild('/gantz.jpg'), 395: bild('/gantz.jpg'), 1: bild('/bebop.jpg'), 8: bild('/acht.jpg') })
-schreibe('tmdb-titles.json', { 14719: { tmdbId: 10, kind: 'tv' }, 384: { tmdbId: 20, kind: 'tv' }, 395: { tmdbId: 20, kind: 'tv' }, 1: { tmdbId: 50, kind: 'tv' }, 8: { tmdbId: 30, kind: 'tv' } })
+schreibe('tmdb-banner.json', { 14719: bild('/jojo.jpg'), 384: bild('/gantz.jpg'), 395: bild('/gantz.jpg'), 1: bild('/bebop.jpg'), 8: bild('/acht.jpg'), 501: bild('/gleich.jpg'), 502: bild('/gleich.jpg') })
+schreibe('tmdb-titles.json', { 14719: { tmdbId: 10, kind: 'tv' }, 384: { tmdbId: 20, kind: 'tv' }, 395: { tmdbId: 20, kind: 'tv' }, 1: { tmdbId: 50, kind: 'tv' }, 8: { tmdbId: 30, kind: 'tv' }, 501: { tmdbId: 61, kind: 'tv' }, 502: { tmdbId: 62, kind: 'tv' } })
 schreibe('tmdb-folgen.json', { 14719: { tmdbId: 10, folgen: staffeln(26, 48) }, 1: { tmdbId: 50, folgen: staffeln(26) }, 8: { tmdbId: 30, folgen: staffeln(12, 12) } })
 writeFileSync(join(kulisse, 'data', 'kino-ankuendigungen.yaml'), '[]\n') // Der Import des Bauschritts liest sie beim Laden
 process.env.AK_ROOT = kulisse
@@ -86,6 +86,22 @@ pruefe('Bauschleife: gleicher Titel ohne Folgenzahl behält das Serienbild (kein
 const titel = new Map<number, Title>([14719, 8, 1, 9].map((id) => [id, { id, episodes: id === 14719 ? 26 : 12, bannerImage: id === 8 ? undefined : AL } as Title]))
 setzeProduktFelder(titel)
 pruefe('setzeProduktFelder: JoJo AniList, Titel 8 Serienbild, Bebop TMDB, Titel 9 AniList', titel.get(14719)?.bannerImage === AL && titel.get(8)?.bannerImage === tmdb('/acht.jpg') && titel.get(1)?.bannerImage === tmdb('/bebop.jpg') && titel.get(9)?.bannerImage === AL)
+/* Ein Serienbild, das zwei Staffeln derselben Reihe teilen (384/395 auf einer TMDB-Serie, kein AniList-Banner), gehört keiner: kein Banner (Daniel, 20.12.2026). Unterteile derselben Staffel behalten es. */
+const gantz = (staffelB: number) => new Map<number, Title>([[384, 1], [395, staffelB]].map(([id, s]) => [id!, { id, format: 'TV', franchiseId: 384, titleEn: `Gantz ${id}`, jpYear: 2004 + id!, episodes: 13, staffelQuelle: s } as unknown as Title]))
+const zweiStaffeln = gantz(2)
+setzeProduktFelder(zweiStaffeln)
+pruefe('setzeProduktFelder: Serienbild über zwei Staffeln fällt weg', zweiStaffeln.get(384)?.bannerImage === undefined && zweiStaffeln.get(395)?.bannerImage === undefined, [...zweiStaffeln.values()].map((t) => t.bannerImage))
+const zweiTeile = gantz(1)
+setzeProduktFelder(zweiTeile)
+pruefe('setzeProduktFelder: Serienbild über zwei Teile derselben Staffel bleibt', zweiTeile.get(384)?.bannerImage === tmdb('/gantz.jpg') && zweiTeile.get(395)?.bannerImage === tmdb('/gantz.jpg'), [...zweiTeile.values()].map((t) => t.bannerImage))
+/* Zwei Staffeln mit verschiedenen TMDB-Serien, aber demselben Bilddatei-Namen (nicht „fremd“): AniList-Banner je Staffel, ohne AniList keins. */
+const gleichBild = (anilist501: string | undefined, anilist502: string | undefined) => new Map<number, Title>([[501, 1, anilist501], [502, 2, anilist502]].map(([id, s, al]) => [id as number, { id, format: 'TV', franchiseId: 501, titleEn: `Gleich ${id}`, jpYear: 2000 + (id as number), episodes: 12, staffelQuelle: s, bannerImage: al } as unknown as Title]))
+const mitAnilist = gleichBild('https://s4.anilist.co/a.jpg', 'https://s4.anilist.co/b.jpg')
+setzeProduktFelder(mitAnilist)
+pruefe('setzeProduktFelder: Bild zweier Staffeln gleich: jede Staffel ihr AniList-Banner', mitAnilist.get(501)?.bannerImage === 'https://s4.anilist.co/a.jpg' && mitAnilist.get(502)?.bannerImage === 'https://s4.anilist.co/b.jpg', [...mitAnilist.values()].map((t) => t.bannerImage))
+const ohneAnilist = gleichBild(undefined, undefined)
+setzeProduktFelder(ohneAnilist)
+pruefe('setzeProduktFelder: Bild zweier Staffeln gleich, kein AniList: keins', ohneAnilist.get(501)?.bannerImage === undefined && ohneAnilist.get(502)?.bannerImage === undefined, [...ohneAnilist.values()].map((t) => t.bannerImage))
 rmSync(kulisse, { recursive: true, force: true })
 
 if (fehler) {

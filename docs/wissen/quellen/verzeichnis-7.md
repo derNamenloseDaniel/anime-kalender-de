@@ -26,3 +26,4 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [JustWatch-Takt wächst mit dem Bestand: Umlauf 23,2 → 10,1 Tage (19.12.2026)](justwatch-takt-waechst-mit-dem-bestand-19-12-2026.md)
 - [Prime-Sprache offen: Kanal-Bezugswege erben vom Anbieter, amazon.de aus der Cloud nicht lesbar (19.12.2026)](prime-kanal-bezugswege-erben-vom-anbieter-19-12-2026.md)
 - [JustWatch-Angebote nennen Folgenzahl und Beginn des Angebots, nicht der deutschen Fassung; Inventur der Pillen ohne Angabe (19.12.2026)](justwatch-angebot-zaehlt-folgen-und-datum-des-angebots-nicht-der-synchro.md)
+- [Sendeschema ohne tv.de gemessen: kein Schema trägt eine Schätzung, alle Schemata enden (20.12.2026)](sendeschema-ohne-tv-de-gemessen-nichts-zu-schaetzen-20-12-2026.md)

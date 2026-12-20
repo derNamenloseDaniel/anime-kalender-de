@@ -1206,3 +1206,4 @@ pipeline/check-wege-anderer-titel-abschluss.ts
 pipeline/check-cr-katalog-nein.ts
 pipeline/check-cr-weg-ohne-de.ts
 pipeline/check-anbieter-roh.ts
+pipeline/check-anbieter-umwandeln-luecken.ts

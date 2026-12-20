@@ -71,6 +71,8 @@ pruefe('leser.js trägt die verschobenen Helfer nicht mehr selbst', !/function (
   pruefe('flach: Zahlen, Wahrheitswerte, kurze Texte; keine Adressen, Listen, zu lange Texte', JSON.stringify(f) === JSON.stringify({ a: 1, b: 'x', c: true, 'tief.n': 2, 'tief.tiefer.m': 3 }), f)
   const viele = {}
   for (let i = 0; i < 100; i++) viele['k' + i] = i
+  pruefe('flach: ein Text von genau 400 Zeichen bleibt, ab 401 fällt er weg', 'z'.repeat(400) === h.flach({ t: 'z'.repeat(400) }).t && !('t' in h.flach({ t: 'z'.repeat(401) })))
+  pruefe('flach: null, Einzelwerte und zu tiefe Ebenen liefern nur das, was schon gesammelt war', JSON.stringify([h.flach(null), h.flach('x'), h.flach(5), h.flach({ a: 1 }, 3)]) === '[{},{},{},{}]' && JSON.stringify(h.flach({ a: 1 }, 2)) === '{"a":1}')
   pruefe('flach: höchstens 80 Felder', Object.keys(h.flach(viele)).length === 80)
   pruefe('pfadeMitZahlen: Feldpfade mit [] für Listen', h.pfadeMitZahlen({ a: { b: 1, c: [{ d: 2 }] } }).join() === 'a.b,a.c[].d', h.pfadeMitZahlen({ a: { b: 1, c: [{ d: 2 }] } }))
 }
@@ -90,7 +92,40 @@ pruefe('leser.js trägt die verschobenen Helfer nicht mehr selbst', !/function (
   const nochmal = h.sammleFolgen([{ __typename: 'Season', videoId: 100, episodes: [folge(1, 1)] }], [], 0)
   pruefe('sammleFolgen: die Staffelnummer einer Kennung bleibt über Aufrufe gleich', nochmal[0].staffel === 1, nochmal[0])
   const tief = (n) => (n === 0 ? folge(31, 1) : { kind: tief(n - 1) })
-  pruefe('sammleFolgen: tiefer als zehn Ebenen wird nicht gesucht', h.sammleFolgen(tief(5), [], 0).length === 1 && h.sammleFolgen(tief(12), [], 0).length === 0)
+  pruefe('sammleFolgen: bis zur zehnten Ebene wird gesucht, tiefer nicht', h.sammleFolgen(tief(10), [], 0).length === 1 && h.sammleFolgen(tief(11), [], 0).length === 0)
+  pruefe('sammleFolgen: Null und Einzelwerte liefern die Sammelliste unverändert zurück', [null, undefined, 'x', 5].every((x) => { const r = []; return h.sammleFolgen(x, r, 0) === r && r.length === 0 }))
+}
+{
+  /* Der ganze Eintrag einer Folge, Feld für Feld: Nummer, Kennung, Titel, kleine Felder, Staffel, Pfad, Namen des Elternknotens. */
+  const h = laden(leer)
+  const antwort = [{ __typename: 'Season', videoId: 7, episodes: [{ node: { __typename: 'Episode', videoId: 70, number: 3, title: 'Drei', runtime: 1400, bild: 'https://x.de/a.jpg', liste: [1] } }] }]
+  const [eintrag] = h.sammleFolgen(antwort, [], 0)
+  const soll = { nummer: 3, videoId: 70, titel: 'Drei', felder: { __typename: 'Episode', videoId: 70, number: 3, title: 'Drei', runtime: 1400 }, seasonId: '7', staffel: 1, pfad: '[0].episodes[0].node', elternFelder: 'node' }
+  pruefe('sammleFolgen: der Eintrag trägt Nummer, Kennung, Titel, kleine Felder, Staffel, Pfad und Elternfelder', JSON.stringify(eintrag) === JSON.stringify(soll), eintrag)
+  const aus = (knoten) => h.sammleFolgen(knoten, [], 0)[0]
+  const folgeKnoten = { __typename: 'Episode', id: 9, seq: 4 }
+  pruefe('sammleFolgen: auch in Listen kennt die Folge ihren Elternknoten', aus({ liste: [folgeKnoten] }).elternFelder === 'liste' && aus({ liste: [folgeKnoten] }).pfad === '.liste[0]', aus({ liste: [folgeKnoten] }))
+  const inListen = (n) => (n === 0 ? folgeKnoten : [inListen(n - 1)])
+  pruefe('sammleFolgen: auch jede Listenebene zählt zur Suchtiefe', h.sammleFolgen(inListen(10), [], 0).length === 1 && h.sammleFolgen(inListen(11), [], 0).length === 0)
+  const staffelKennung = (id) => h.sammleFolgen({ __typename: 'Season', videoId: id, kind: folgeKnoten }, [], 0)[0]
+  pruefe('sammleFolgen: ein Season-Knoten mit Kennung 0 gibt keine Staffel, mit Kennung 1 schon', staffelKennung(0).seasonId === null && staffelKennung(1).seasonId === '1', [staffelKennung(0).seasonId, staffelKennung(1).seasonId])
+  pruefe('sammleFolgen: „seq“ und „episodeNumber“ gelten als Nummer, „id“ als Kennung', aus({ __typename: 'Episode', id: 9, seq: 4 })?.nummer === 4 && aus({ __typename: 'Episode', videoId: 9, episodeNumber: 6 })?.nummer === 6 && aus({ __typename: 'Episode', id: 9, seq: 4 })?.videoId === 9)
+  pruefe('sammleFolgen: ohne Eltern bleiben die Elternfelder leer, ohne Titel auch der Titel', aus({ __typename: 'Episode', id: 9, seq: 4 }).elternFelder === null && aus({ __typename: 'Episode', id: 9, seq: 4 }).titel === null)
+  const viele = {}
+  for (let i = 0; i < 30; i++) viele['feld' + String(i).padStart(2, '0')] = i
+  viele.kind = { __typename: 'Episode', id: 9, seq: 4 }
+  pruefe('sammleFolgen: höchstens 24 Namen der Elternfelder', aus(viele).elternFelder.split(',').length === 24)
+}
+{
+  const h = laden(leer)
+  const kennungen = (p) => h.pfadeMitZahlen(p)
+  pruefe('pfadeMitZahlen: derselbe Pfad steht nur einmal', kennungen({ a: [{ b: 1 }, { b: 2 }] }).join() === 'a[].b')
+  const tiefe = (n) => (n === 0 ? { wert: 1 } : { k: tiefe(n - 1) })
+  pruefe('pfadeMitZahlen: bis zur achten Ebene, tiefer nicht', kennungen(tiefe(8)).length === 1 && kennungen(tiefe(9)).length === 0)
+  const breit = {}
+  for (let i = 0; i < 100; i++) breit['k' + i] = { w: i }
+  pruefe('pfadeMitZahlen: nach 81 Pfaden wird nicht mehr in neue Äste gestiegen', kennungen(breit).length === 81, kennungen(breit).length)
+  pruefe('pfadeMitZahlen: Einzelwerte und null liefern nichts', kennungen(null).length === 0 && kennungen(5).length === 0)
 }
 {
   const h = laden({ ...leer, location: { pathname: '/title/81', search: '' } })
@@ -104,6 +139,17 @@ pruefe('leser.js trägt die verschobenen Helfer nicht mehr selbst', !/function (
   pruefe('reihenNummer: ?jbv= nennt die Reihe', h3.reihenNummer() === '55')
   const h4 = laden({ ...leer, location: { pathname: '/watch/9', search: '' }, document: { ...leer.document, querySelectorAll: () => [{ getAttribute: () => '/title/77' }] } })
   pruefe('reihenNummer: sonst ein Verweis im Seiteninhalt', h4.reihenNummer() === '77')
+  {
+    /* Aus dem Inhalt gelesen wird nur an Verweisen auf /title/, die Reihe bleibt danach für die Sitzung gemerkt. */
+    const verweis = (wert) => ({ getAttribute: (name) => (name === 'href' ? wert : 'falsch') })
+    let links = [verweis(null), verweis('/browse'), verweis('/title/5?x=1'), verweis('/title/6')]
+    let selektor = null
+    const seite = { pathname: '/watch/9', search: '' }
+    const h5 = laden({ ...leer, location: seite, document: { ...leer.document, querySelectorAll: (s) => { selektor = s; return links } } })
+    pruefe('reihenNummer: der erste Verweis auf /title/ im Inhalt gilt, Verweise ohne Adresse stören nicht', h5.reihenNummer() === '5' && selektor === 'a[href*="/title/"]', selektor)
+    links = []
+    pruefe('reihenNummer: die aus dem Inhalt gelesene Reihe bleibt gemerkt', h5.reihenNummer() === '5')
+  }
   pruefe('reihenNummer: ohne jede Quelle nichts', laden({ ...leer, location: { pathname: '/watch/9', search: '' } }).reihenNummer() === null)
   pruefe('folgenNummer: die Nummer aus /watch/', laden({ ...leer, location: { pathname: '/watch/123', search: '' } }).folgenNummer() === '123' && laden(leer).folgenNummer() === null)
 }
@@ -113,6 +159,15 @@ pruefe('leser.js trägt die verschobenen Helfer nicht mehr selbst', !/function (
   pruefe('folgeUndStaffel: das Kürzel „Flg.“ hat Vorrang vor dem Wort im Episodentitel', a.folge_nr === 1 && a.staffel === null, a)
   const b = zeile('Serie St. 2: Flg. 5 Titel')
   pruefe('folgeUndStaffel: Staffel und Folge aus der Titelzeile', b.folge_nr === 5 && b.staffel === 2 && b.zeile === 'Serie St. 2: Flg. 5 Titel', b)
+  const c = zeile('Serie Folge 7')
+  pruefe('folgeUndStaffel: ohne Kürzel zählt das ausgeschriebene Wort', c.folge_nr === 7 && c.staffel === null, c)
+  pruefe('folgeUndStaffel: die Titelzeile wird auf 120 Zeichen gekürzt und Leerraum zusammengezogen', zeile('x \n  y'.padEnd(200, 'z')).zeile.length === 120 && zeile('a \n\n  b').zeile === 'a b')
+  {
+    /* Die Titelzeile kommt aus dem ersten Knoten, der da ist: erst data-uia, dann .video-title, dann die Klasse. */
+    const alle = ['[data-uia*="video-title"]', '.video-title', '.ltr-1472ymd']
+    const nach = (da) => laden({ ...leer, document: { ...leer.document, querySelector: (s) => (da.includes(s) ? { innerText: `Flg. ${alle.indexOf(s) + 1}` } : null) } }).folgeUndStaffel().folge_nr
+    pruefe('folgeUndStaffel: Reihenfolge der Knoten data-uia, .video-title, .ltr-1472ymd', nach(alle) === 1 && nach(alle.slice(1)) === 2 && nach(alle.slice(2)) === 3 && nach([]) === undefined)
+  }
   pruefe('folgeUndStaffel: ohne Titelzeile alles leer', JSON.stringify(zeile(null)) === JSON.stringify({ folge: null, staffel: null, zeile: null }), zeile(null))
 }
 {
@@ -120,6 +175,16 @@ pruefe('leser.js trägt die verschobenen Helfer nicht mehr selbst', !/function (
   const spuren = [{ bcp47: 'de', displayName: 'Deutsch' }, { language: 'ja', displayName: 'Japanisch' }]
   const lauf = (pfad, ids, liste) => laden({ ...leer, window: api(ids, liste), location: { pathname: pfad, search: '' } }).netflixSpuren()
   pruefe('netflixSpuren: Code und Name je Tonspur', JSON.stringify(lauf('/watch/1', ['s1'], spuren)) === JSON.stringify([{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }]), lauf('/watch/1', ['s1'], spuren))
+  {
+    /* Gelesen wird die erste Sitzung, die keine Vorschau ist. */
+    let frage = null
+    const fenster = api(['motion-billboard-1', 's1', 's2'], spuren)
+    const rein = fenster.netflix.appContext.state.playerApp.getAPI()
+    rein.videoPlayer.getVideoPlayerBySessionId = (id) => { frage = id; return { getAudioTrackList: () => spuren } }
+    fenster.netflix.appContext.state.playerApp.getAPI = () => rein
+    laden({ ...leer, window: fenster, location: { pathname: '/watch/1', search: '' } }).netflixSpuren()
+    pruefe('netflixSpuren: gelesen wird die erste Sitzung ohne Vorschau', frage === 's1', frage)
+  }
   pruefe('netflixSpuren: Vorschau-Sitzungen zählen nicht', lauf('/watch/1', ['motion-billboard-1', 'trailer-2'], spuren) === null)
   pruefe('netflixSpuren: außerhalb des Abspielers nichts', lauf('/title/1', ['s1'], spuren) === null)
   pruefe('netflixSpuren: ohne Tonspuren nichts', lauf('/watch/1', ['s1'], []) === null)

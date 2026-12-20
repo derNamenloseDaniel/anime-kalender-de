@@ -37,6 +37,19 @@ console.log('\nIm Angebot seit (Termin):')
   const [normal] = expandEvents(katalog({ dateMeaning: undefined }))
   pruefe('ohne dateMeaning (Premiere): keine Marke', normal?.imAngebot === undefined, normal)
 }
+console.log('\nFilm bei einem Streaming-Anbieter (20.12.2026, MHA „Heroes Rising“ bei Joyn):')
+{
+  const film = (o: Partial<Release> = {}) =>
+    katalog({ slug: 'auto-108553-joyn', platform: 'joyn', releaseType: 'movie', dateMeaning: undefined, schedule: { firstEpisodeDate: '2026-12-18' }, ...o })
+  const marke = (o: Partial<Release> = {}) => expandEvents(film(o))[0]?.imAngebot
+  pruefe('Film bei Joyn ohne dateMeaning: „Neu bei …“', marke() === true, marke())
+  pruefe('Film bei Netflix ohne dateMeaning: „Neu bei …“', marke({ platform: 'netflix' }) === true)
+  pruefe('Film im Kino: keine Marke', marke({ platform: 'kino' }) === undefined)
+  pruefe('Film im TV: keine Marke', marke({ platform: 'tv' }) === undefined)
+  pruefe('Disc: keine Marke', marke({ platform: 'disc', releaseType: 'disc' }) === undefined)
+  pruefe('Serie (batch) ohne dateMeaning: keine Marke', marke({ releaseType: 'batch' }) === undefined)
+  pruefe('Film mit Erstausgabe: bleibt Erstausgabe, nicht „Neu bei …“', (() => { const e = expandEvents(film({ dateMeaning: 'available-from', erstausgabe: true }))[0]; return e?.erstausgabe === true && e.imAngebot === undefined })())
+}
 {
   const [ev] = expandEvents(katalog())
   const titel = eventSummary(ev!)

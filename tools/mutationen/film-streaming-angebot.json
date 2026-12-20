@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-angebot-termine.ts"] },
+  { "name": "expandEvents:295 Streaming-Film bekommt keine Marke", "aenderungen": [{ "datei": "shared/logic.ts", "zeile": 295, "suche": "release.releaseType === 'movie' &&", "ersetze": "false &&" }], "tests": ["npx tsx pipeline/check-angebot-termine.ts"] },
+  { "name": "expandEvents:295 auch Serien bekommen die Marke", "aenderungen": [{ "datei": "shared/logic.ts", "zeile": 295, "suche": "release.releaseType === 'movie' &&", "ersetze": "true &&" }], "tests": ["npx tsx pipeline/check-angebot-termine.ts"] },
+  { "name": "expandEvents:295 Kino-Film bekommt die Marke", "aenderungen": [{ "datei": "shared/logic.ts", "zeile": 295, "suche": " !KEIN_STREAMING_FILM.has(release.platform)", "ersetze": " true" }], "tests": ["npx tsx pipeline/check-angebot-termine.ts"] },
+  { "name": "KEIN_STREAMING_FILM:288 TV-Film bekommt die Marke", "aenderungen": [{ "datei": "shared/logic.ts", "zeile": 288, "suche": "['tv', 'disc', 'kino', 'unbekannt']", "ersetze": "['disc', 'kino', 'unbekannt']" }], "tests": ["npx tsx pipeline/check-angebot-termine.ts"] },
+  { "name": "KEIN_STREAMING_FILM:288 Kino-Film bekommt die Marke", "aenderungen": [{ "datei": "shared/logic.ts", "zeile": 288, "suche": "['tv', 'disc', 'kino', 'unbekannt']", "ersetze": "['tv', 'disc', 'unbekannt']" }], "tests": ["npx tsx pipeline/check-angebot-termine.ts"] }
+]

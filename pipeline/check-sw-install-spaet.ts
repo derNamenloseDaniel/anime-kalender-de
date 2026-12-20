@@ -99,6 +99,36 @@ pruefe('Update online: alte Daten ohne Kennung werden nicht für neue Kennung be
 pruefe('Update offline: alte Daten ohne Kennung sind besser als nichts', (await updateFall(true)) === 'alt', await updateFall(true))
 
 /**
+ * Offline nach einem Besuch (N-830b): Der Worker legt beim Einrichten keine Daten mehr vor, die Offline-Fassung entsteht erst durch den Besuch.
+ *    Besuch online (Startseite, Daten mit Kennung), dann ohne Netz: die Startseite kommt als Antwort aus dem Cache (nicht der Rückfall-Stummel),
+ *    Daten kommen auch unter einer neuen Kennung in der zuletzt geladenen Fassung.
+ */
+async function besuchDannOffline() {
+  const k = kulisse()
+  k.welt.fetch = async (r: Request) => (k.welt.offline ? Promise.reject(new Error('offline')) : new Response(`antwort:${r.url}`, { status: 200 }))
+  const lade = async (anfrage: { url: string; method: string; mode?: string }) => {
+    let gewaehlt: Promise<Response> | undefined
+    k.handler.fetch({ request: anfrage, respondWith: (p: Promise<Response>) => (gewaehlt = p), waitUntil() {} })
+    return gewaehlt
+  }
+  const seite = { url: 'https://anime-kalender.de/', method: 'GET', mode: 'navigate' }
+  await lade(seite)
+  await lade({ url: 'https://anime-kalender.de/data/events.json?v=alt', method: 'GET' })
+  k.welt.offline = true
+  return {
+    seite: await lade(seite),
+    daten: await lade({ url: 'https://anime-kalender.de/data/events.json?v=neu', method: 'GET' }),
+  }
+}
+const offline = await besuchDannOffline()
+pruefe('Offline nach Besuch: Startseite kommt aus dem Cache', offline.seite instanceof Response && (await offline.seite.text()) === 'antwort:https://anime-kalender.de/', offline.seite)
+pruefe(
+  'Offline nach Besuch: zuletzt geladene Daten kommen aus dem Cache',
+  offline.daten instanceof Response && offline.daten.ok && (await offline.daten.text()) === 'antwort:https://anime-kalender.de/data/events.json?v=alt',
+  offline.daten,
+)
+
+/**
  * 3. Anmeldung (`planeAnmeldung`): nichts vor `load`, danach im Leerlauf mit der Frist, ohne feste Wartezeit; ohne `requestIdleCallback` sofort im nächsten Takt.
  */
 function anmeldeKulisse(mitLeerlauf: boolean) {

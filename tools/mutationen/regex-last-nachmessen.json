@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle: unmutiert", "aenderungen": [], "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: Nachmessen entfällt (null Nachmessungen)", "datei": "tools/regex-last.mjs", "suche": "export const NACHMESSUNGEN = 2", "ersetze": "export const NACHMESSUNGEN = 0", "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: nur eine Nachmessung (zwei Überschreitungen gelten schon als bestätigt)", "datei": "tools/regex-last.mjs", "suche": "export const NACHMESSUNGEN = 2", "ersetze": "export const NACHMESSUNGEN = 1", "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: Ausreißer wird nicht gezählt", "datei": "tools/regex-last.mjs", "suche": "{ zaehler.ausreisser++; return nochmal }", "ersetze": "{ return nochmal }", "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: Nachmessen schon bei Gleichstand mit der Grenze (< statt <=)", "datei": "tools/regex-last.mjs", "suche": "if (erst <= grenzeMs) return erst", "ersetze": "if (erst < grenzeMs) return erst", "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: jede Nachmessung unter der Grenze gilt nicht, erst alle (Schleife läuft ohne Abbruch bei Entlastung)", "datei": "tools/regex-last.mjs", "suche": "if (nochmal <= grenzeMs) { zaehler.ausreisser++; return nochmal }", "ersetze": "if (nochmal > grenzeMs) { zaehler.ausreisser++; return nochmal }", "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: Messfunktion wird in pruefeDateien nicht durchgereicht", "datei": "tools/regex-last.mjs", "suche": "stufen, { messfunktion, zaehler }", "ersetze": "stufen, { zaehler }", "tests": ["node tools/regex-last.test.mjs"] },
+  { "name": "regex-last: Zähler fehlt im Ergebnis von pruefeDateien", "datei": "tools/regex-last.mjs", "suche": "veraltet, ausreisser: zaehler.ausreisser }", "ersetze": "veraltet, ausreisser: 0 }", "tests": ["node tools/regex-last.test.mjs"] }
+]

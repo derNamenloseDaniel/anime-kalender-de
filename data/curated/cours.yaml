@@ -1,6 +1,11 @@
 # Cours-Tatsachen (Auftrag cours-teile-anzeige-2012, 20.12.2026). Adapter, bis das Feld aus cours-schaetzung-2012 im Zweig zug liegt.
 # art: fortlaufend (am Stück) | geteilt (Split-Cour, Pause). je: Folgen je Cour — immer eine Schätzung (≈), nie belegt.
 # Nur eintragen, was eine Quelle sagt; Zahl je Cour begründet der Eintrag (24 = 12+12 ist bei 2-Cours-Serien die Regel: 32 von 47 TV/ONA ab 2018 mit 22–28 Folgen im Bestand).
+#
+# Herkunft der Belege (Prüfer-Befund 20.12.2026): Die Adressen von ANN und Comic Natalie stammen aus dem Auftrag des Dirigenten, der beide Artikel
+# gelesen hat; der Bauer erreichte beide Hosts nicht (Cloud-Netz) und hat die Seiten NICHT selbst abgerufen. Den Inhalt beider Aussagen bestätigt
+# en-Wikipedia „Demons' Crest“ (vom Bauer am 20.12.2026 gelesen): „will run for two consecutive cours“ und Japan-TV am 8. Januar 2027 im
+# Ani-Palette-Block auf Tokyo MX und MBS. Die Zahl je Cour (12) ist keine Quellenaussage, sondern die Schätzung aus dem Bestandsvergleich.
 titel:
 - anilistId: 203275
   titel: "Devils' Crest"

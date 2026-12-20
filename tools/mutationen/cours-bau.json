@@ -1,0 +1,42 @@
+[
+  {
+    "name": "pipeline/bau/05-releases.ts: Aufruf mitCoursZahl weg (Cours zählt nicht mehr)",
+    "aenderungen": [{ "datei": "pipeline/bau/05-releases.ts", "suche": "  mitCoursZahl(schedule, title?.id)", "ersetze": "  void [schedule, title?.id]" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/bau/05-releases.ts: Aufruf mit falscher Titelnummer",
+    "aenderungen": [{ "datei": "pipeline/bau/05-releases.ts", "suche": "mitCoursZahl(schedule, title?.id)", "ersetze": "mitCoursZahl(schedule, undefined)" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/cours.ts: Cours überschreibt eine belegte Zahl",
+    "aenderungen": [{ "datei": "pipeline/lib/cours.ts", "suche": "if (schedule.episodeCount || !gesamt) return", "ersetze": "if (!gesamt) return" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/cours.ts: Cours-Zahl ohne Kennzeichen „geschätzt“",
+    "aenderungen": [{ "datei": "pipeline/lib/cours.ts", "suche": "  schedule.episodeCountAssumed = true", "ersetze": "  schedule.episodeCountAssumed = false" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/cours.ts: Cours-Zahl ohne Herkunft",
+    "aenderungen": [{ "datei": "pipeline/lib/cours.ts", "suche": "  schedule.episodeCountSource = 'cours'", "ersetze": "  schedule.episodeCountSource = 'anisearch'" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/lib/cours.ts: Feld c trotz eigener Staffelgrenzen",
+    "aenderungen": [{ "datei": "pipeline/lib/cours.ts", "suche": "return fakt && !staffeln.has(id) ? { c: fakt } : {}", "ersetze": "return fakt ? { c: fakt } : {}" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/bau/folgen-dateien.ts: Feld c wird nicht geschrieben",
+    "aenderungen": [{ "datei": "pipeline/bau/folgen-dateien.ts", "suche": "      ...coursFeld(coursTatsachen(), staffeln, t.id),\n", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  },
+  {
+    "name": "pipeline/bau/folgen-dateien.ts: Feld c mit falscher Titelnummer",
+    "aenderungen": [{ "datei": "pipeline/bau/folgen-dateien.ts", "suche": "coursFeld(coursTatsachen(), staffeln, t.id)", "ersetze": "coursFeld(coursTatsachen(), staffeln, -1)" }],
+    "tests": ["npx tsx pipeline/check-cours-bau.ts"]
+  }
+]

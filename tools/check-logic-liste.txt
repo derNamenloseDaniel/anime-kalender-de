@@ -1214,3 +1214,4 @@ pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-cours-teile.ts
 pipeline/check-film-reiter.ts
+pipeline/check-cours-bau.ts

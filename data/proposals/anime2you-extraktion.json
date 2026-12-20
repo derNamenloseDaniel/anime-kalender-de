@@ -3935,6 +3935,10 @@
       "am": "2026-12-19",
       "vorschlaege": 15
     },
+    "1087117": {
+      "am": "2026-12-20",
+      "vorschlaege": 1
+    },
     "1087143": {
       "am": "2026-12-18",
       "vorschlaege": 1
@@ -4016,6 +4020,37 @@
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
+    },
+    "1087794": {
+      "am": "2026-12-20",
+      "vorschlaege": 1
+    },
+    "1087800": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "Kinostart nur in Japan, Deutschlandstart offen"
+    },
+    "1087806": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, kein Deutschlandbezug"
+    },
+    "1087817": {
+      "am": "2026-12-20",
+      "vorschlaege": 2
+    },
+    "1087821": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "Deutschland-Start von Staffel 3 und Kinofilm offen"
+    },
+    "1087834": {
+      "am": "2026-12-20",
+      "vorschlaege": 1
+    },
+    "1087842": {
+      "am": "2026-12-20",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -29468,6 +29503,132 @@
       "quelle": "https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/",
       "veroeffentlicht": "2026-12-19",
       "gelesenAm": "2026-12-19"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Die vierte Staffel von »Spy x Family« wird demzufolge ab Oktober 2027 im japanischen Fernsehen ausgestrahlt. Der Streaming-Dienst Crunchyroll zeigt die neuen Episoden im Simulcast.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087842",
+      "artikel": "Start der vierten »Spy x Family«-Staffel steht fest + Kinostart",
+      "quelle": "https://www.anime2you.de/news/1087842/spy-x-family-staffel-4-start/",
+      "veroeffentlicht": "2026-12-20",
+      "gelesenAm": "2026-12-20"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Eine Steelbook-Edition der ersten Staffel erscheint im März 2027 als Blu-ray.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087842",
+      "artikel": "Start der vierten »Spy x Family«-Staffel steht fest + Kinostart",
+      "quelle": "https://www.anime2you.de/news/1087842/spy-x-family-staffel-4-start/",
+      "veroeffentlicht": "2026-12-20",
+      "gelesenAm": "2026-12-20"
+    },
+    {
+      "titel": "Black Clover Second Season",
+      "zitat": "»Black Clover Second Season« umfasst demnach insgesamt 13 Episoden, die seit dem 3. Oktober 2026 bei Crunchyroll im Simulcast zu sehen sind.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2026-10-03",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1087817",
+      "artikel": "Episodenanzahl von »Black Clover Second Season« + Finaltrailer",
+      "quelle": "https://www.anime2you.de/news/1087817/black-clover-second-season-episodenanzahl/",
+      "veroeffentlicht": "2026-12-20",
+      "gelesenAm": "2026-12-20"
+    },
+    {
+      "titel": "Black Clover",
+      "zitat": "Der deutsche Disc-Release wurde im Juli 2026 abgeschlossen.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1087817",
+      "artikel": "Episodenanzahl von »Black Clover Second Season« + Finaltrailer",
+      "quelle": "https://www.anime2you.de/news/1087817/black-clover-second-season-episodenanzahl/",
+      "veroeffentlicht": "2026-12-20",
+      "gelesenAm": "2026-12-20"
+    },
+    {
+      "titel": "Mashle: Magic and Muscles",
+      "zitat": "Die Fortsetzung startet am 9. Januar 2027 im japanischen Fernsehen sowie bei Crunchyroll im Simulcast.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1087834",
+      "artikel": "Neuer Trailer zur dritten »Mashle: Magic and Muscles«-Staffel + Opening",
+      "quelle": "https://www.anime2you.de/news/1087834/mashle-staffel-3-opening-trailer/",
+      "veroeffentlicht": "2026-12-20",
+      "gelesenAm": "2026-12-20"
+    },
+    {
+      "titel": "Reborn!",
+      "zitat": "Die ersten 153 Episoden stehen bei ADN im Originalton mit deutschen Untertiteln zur Verfügung. Der Rest folgt am 28. Dezember 2026.",
+      "art": "folgen",
+      "sprache": "omu",
+      "plattform": "adn",
+      "datum": "2026-12-28",
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1087794",
+      "artikel": "Nach über 16 Jahren: »Reborn!« erhält neuen Anime + Teaser",
+      "quelle": "https://www.anime2you.de/news/1087794/reborn-erhaelt-neuen-anime/",
+      "veroeffentlicht": "2026-12-20",
+      "gelesenAm": "2026-12-20"
     }
   ]
 }

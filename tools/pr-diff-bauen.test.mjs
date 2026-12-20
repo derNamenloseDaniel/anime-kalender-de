@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { MAX_REST_BYTE, verschiebbar, zeilenAusDiff } from './pr-diff-verschiebung.mjs'
-import { baueDiff, gitDiffRunner, gitInhaltRunner, istDatenJs, ladeQuellen, stubbar, GRENZE_STUB, GRENZE_GESAMT } from './pr-diff-bauen.mjs'
+import { baueDiff, gitDiffRunner, gitInhaltRunner, istDatenJs, ladeQuellen, stubbar, vorlage, GRENZE_STUB, GRENZE_GESAMT } from './pr-diff-bauen.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -302,6 +302,31 @@ pruefe('zeilenAusDiff: „\\ No newline“ mitten im Hunk zählt nicht', JSON.st
 pruefe('zeilenAusDiff: fremde Zeile mitten im Hunk → null', zeilenAusDiff('@@ -1,2 +1,2 @@\n-a\nfremd\n+b\n c\n') === null)
 pruefe('zeilenAusDiff: Hunk ohne Zahl bedeutet eine Zeile', JSON.stringify(zeilenAusDiff('@@ -1 +1 @@\n-a\n+b\n')) === JSON.stringify({ plus: ['b'], minus: ['a'] }))
 pruefe('Code-Block-Zeilen: ein dritter, nie entfernter Zaun bleibt sichtbar', sichtbar(bauV([quelleMd(mitZaun), ...teileVon(mitZaun, (k, z) => (k === 0 ? [...z, '```'] : z))]), '+```') === 1)
+
+// Test-Vorlagen (20.12.2026, PR 7560): große .fixture.json ohne API-Patch sprengte die Gesamtgrenze, weil sie nicht stubbar war.
+const vorlagenCode = datei('pipeline/lib/roh-folge.js', '@@ -1 +1 @@\n-a\n+b')
+const gitGross = 'diff --git a/x b/x\n+' + 'v'.repeat(GRENZE_STUB + 10)
+const vorlagePfad = 'extension/amazon-meldung-koerper.fixture.json'
+const vorlageGross = bau([datei(vorlagePfad, groß), vorlagenCode])
+pruefe('Vorlage .fixture.json mit großem Patch → Stub, Code vollständig, ok', vorlageGross.zustand === 'ok' && vorlageGross.gestubbt.join() === vorlagePfad && vorlageGross.diff.includes('+b') && !vorlageGross.diff.includes('xxxxx'))
+pruefe('Vorlagen-Stub nennt Pfad, Byte und Zeilen', vorlageGross.diff.includes(`Test-Vorlage ${vorlagePfad}: ${GRENZE_STUB + 11} Byte Diff, +3/−1 Zeilen — nicht gelesen;`))
+pruefe('kleine Vorlage bleibt vollständig sichtbar', bau([datei(vorlagePfad, '+klein')]).gestubbt.length === 0 && bau([datei(vorlagePfad, '+klein')]).diff.includes('+klein'))
+pruefe('Vorlage genau auf der Grenze bleibt sichtbar', bau([datei(vorlagePfad, 'x'.repeat(GRENZE_STUB))]).gestubbt.length === 0)
+pruefe('Vorlage .fixture.html und fixtures/-Daten gestubbt', ['web/x.fixture.html', 'tools/fixtures/a/b.json', 'tools/fixtures/a.txt', 'fixtures/x.ndjson', 'tools/fixtures/s.html'].every((p) => bau([datei(p, groß)]).gestubbt.length === 1))
+const gitVorlage = baueDiff([datei(vorlagePfad, undefined, { additions: 33, deletions: 0 }), vorlagenCode], quellen, (d) => (d.filename === vorlagePfad ? gitGross : null))
+pruefe('Vorlage ohne API-Patch, Git-Diff groß → Stub mit Git-Bytes, ok', gitVorlage.zustand === 'ok' && gitVorlage.gestubbt.length === 1 && gitVorlage.diff.includes(`${Buffer.byteLength(gitGross)} Byte Diff, +33/−0 Zeilen`))
+const gitKlein = baueDiff([datei(vorlagePfad, undefined, { additions: 1, deletions: 0 })], quellen, () => 'diff --git a/x b/x\n+klein')
+pruefe('Vorlage ohne API-Patch, Git-Diff klein → sichtbar', gitKlein.zustand === 'ok' && gitKlein.gestubbt.length === 0 && gitKlein.diff.includes('+klein'))
+pruefe('Vorlage ohne API-Patch, Git leer → unvollstaendig (fail closed)', baueDiff([datei(vorlagePfad, undefined)], quellen, () => null).zustand === 'unvollstaendig')
+for (const pfad of ['tools/fixtures/x.js', 'tools/fixtures/x.mjs', 'tools/fixtures/x.ts', 'tools/fixtures.json', 'tools/fixtures-alt/x.json', 'tools/x.fixture.js', 'tools/x.fixture.json.ts', '.github/workflows/fixtures/x.yaml', 'docs/wissen/fixtures/x.md', 'data/' + 'cache/fixtures/x.json', 'data/curated/fixtures/x.json', 'tools/fixtures/../x.json', 'tools/fixtures/a\nb.json', 'tools/x\n.fixture.json']) {
+  pruefe(`Pfad ${JSON.stringify(pfad)} keine Vorlage und nie gestubbt`, !vorlage(pfad) && bau([datei(pfad, groß)]).gestubbt.length === 0)
+}
+pruefe('Umbenennung Code → Vorlage nicht gestubbt', bau([datei(vorlagePfad, groß, { status: 'renamed', previous_filename: 'tools/x.ts' })]).gestubbt.length === 0)
+pruefe('Umbenennung Vorlage → Vorlage gestubbt', bau([datei(vorlagePfad, groß, { status: 'renamed', previous_filename: 'tools/fixtures/a.json' })]).gestubbt.length === 1)
+pruefe('Vorlage mit Steuerzeichen im Pfad: Git nie gefragt, unvollstaendig', baueDiff([datei('tools/x\n.fixture.json', undefined)], quellen, () => { throw new Error('nicht fragen') }).zustand === 'unvollstaendig')
+// Nachstellung PR 7560: 362 KB Git-Diff einer Vorlage plus Code, kein Patch bei der Vorlage.
+const pr7560 = baueDiff([datei(vorlagePfad, undefined, { additions: 33, deletions: 0 }), datei('extension/roh-folge.js', 'x'.repeat(60000))], quellen, (d) => (d.filename === vorlagePfad ? 'diff --git a/x b/x\n+' + 'v'.repeat(362255) : null))
+pruefe('PR-7560-Muster: ok, unter 400000 Byte, Code vollständig', pr7560.zustand === 'ok' && Buffer.byteLength(pr7560.diff) < GRENZE_GESAMT && pr7560.diff.includes('x'.repeat(60000)))
 
 // Aufruf wie im Workflow: geloescht.diff liegt neben pr.diff, ein alter Stand verschwindet, wenn nichts verschoben wird.
 const ordner = mkdtempSync(join(tmpdir(), 'pr-diff-'))

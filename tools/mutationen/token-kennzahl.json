@@ -1,0 +1,12 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: Grenze zählt ab 5120 statt über 5120", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "if (bytes > GRENZE)", "ersetze": "if (bytes >= GRENZE)", "zeile": 54 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: Grenze 6000 statt 5120", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "export const GRENZE = 5120", "ersetze": "export const GRENZE = 6000", "zeile": 12 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: Standard 30 statt 10 Protokollzeilen", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "export const PROTOKOLL_ZEILEN = 10", "ersetze": "export const PROTOKOLL_ZEILEN = 30", "zeile": 13 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: Pfade mit archiv zählen mit", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "[/archiv/, ", "ersetze": "[", "zeile": 14 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: berichte/JJJJ-MM/ zählt mit", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "/(^|\\/)berichte\\/\\d{4}-\\d{2}\\//, ", "ersetze": "", "zeile": 14 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: listen/ zählt mit", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": ", /(^|\\/)listen\\//]", "ersetze": "]", "zeile": 14 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: fehlende Datei wirft statt 0", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "existsSync(pfad) ? readFileSync(pfad, 'utf8') : ''", "ersetze": "readFileSync(pfad, 'utf8')", "zeile": 17 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: stand.md ganz statt bis vor Als Nächstes", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": "return m ? text.slice(0, m.index) : text", "ersetze": "return text", "zeile": 34 }], "tests": ["node tools/token-kennzahl.test.mjs"] },
+  { "name": "token-kennzahl: eine Protokollzeile zu viel", "aenderungen": [{ "datei": "tools/token-kennzahl.mjs", "suche": ".slice(0, zeilen)", "ersetze": ".slice(0, zeilen + 1)", "zeile": 40 }], "tests": ["node tools/token-kennzahl.test.mjs"] }
+]

@@ -154,6 +154,19 @@ fs.writeFileSync('public/data/releases.json', '[]')
   assert.ok(bauFehler.aus.includes('data:build auf der Basis HEAD^1 ist gescheitert'), bauFehler.aus)
   assert.equal(git('worktree', 'list').split('\n').length, 1, 'Worktree nach gescheitertem Bau entfernt')
 
+  // 4e. Fahrt-Probe (Zug-Halt 20.12.2026): PR-Sicht grün (2 = gemessen 2), Fahrt-Sicht Summe 3 ≠ 2 → rot mit Fehlerzeile und Bericht; Beschreibung mit Zeile → grün
+  const nachtraege = [{ id: 2, body: 'Bilanz: 2 Titel verlieren Händler-Weg', user: { login: 'autor' } }, { id: 3, body: 'Bilanz: 1 Titel verlieren Händler-Weg', user: { login: 'autor' } }]
+  const probeRot = lauf(['--basis-ref', 'HEAD^1', '--ereignis', ereignis({ body: 'nichts' })], { vorhandene: nachtraege })
+  assert.equal(probeRot.status, 1, probeRot.aus)
+  assert.ok(probeRot.aus.includes('Fahrt-Probe: 2 Titel würde die Fahrt nicht erklären (Art weg: Sammelzeilen zusammen 3, gemessen 2)') && probeRot.aus.includes('::error::Fahrt-Probe: 2 Titel'), probeRot.aus)
+  assert.ok(probeRot.aus.includes('unerklärt 0'), 'die PR-Sicht allein wäre grün')
+  const probeGruen = lauf(['--basis-ref', 'HEAD^1', '--ereignis', ereignis({ body: 'Bilanz: 2 Titel verlieren Händler-Weg' })], { vorhandene: nachtraege })
+  assert.equal(probeGruen.status, 0, probeGruen.aus)
+  assert.ok(probeGruen.aus.includes('Fahrt-Probe: bestanden') && !probeGruen.aus.includes('::error::'), probeGruen.aus)
+  assert.ok(ohne.aus.includes('Fahrt-Probe: nicht gelaufen (kein PR-Ereignis)'), 'ohne Ereignis eine Zeile, nie still')
+  const vonHand = lauf(['--basis-ref', 'HEAD^1', '--ereignis', ereignis({ body: 'nichts' }), '--text', join(wurzel, 'pr-text.md')], { vorhandene: nachtraege })
+  assert.ok(vonHand.aus.includes('Fahrt-Probe: nicht gelaufen (PR-Text von Hand übergeben'), vonHand.aus)
+
   // 5. Ohne GITHUB_STEP_SUMMARY schreibt --summary nichts (und stürzt nicht ab)
   const ohneSummary = lauf(['--basis-ref', 'HEAD^1', '--text', join(wurzel, 'pr-text.md'), '--summary', '--basis-bau'], { umgebung: { GITHUB_STEP_SUMMARY: '' } })
   assert.equal(ohneSummary.status, 0, ohneSummary.aus)

@@ -141,3 +141,34 @@ export function erklaere(recs, { text = '', handzeilen = [], fracht = [] }) {
   })
   return { zeilen, sammel, frachtSammel, rest: zeilen.filter((z) => z.offen.length > 0).length }
 }
+
+/**
+ * Fahrt-Probe (Zug-Halt 20.12.2026): dieselbe Messung, so erklärt, wie die Fahrt sie sähe: der PR als einzige Fracht, ohne eigenen PR-Text.
+ * Die Fahrt zählt Sammelzeilen je Art und Richtung SUMMIERT (Beschreibung vor Kommentaren); der PR allein prüft jede Zeile einzeln. Eine
+ * Beschreibung ohne Zeile plus zwei Nachtrag-Kommentare „295“ und „294“ bei 295 Titeln ist für den PR grün, für die Fahrt 589 ≠ 295.
+ * `urteilZeilen` sind die Zeilen aus `erklaere` (mit `offen`). Kennung, Slug oder Name im PR-Text und Handzeilen sieht die Fahrt genauso
+ * (`frachtNennt` liest `f.text`), dort ist sie also nicht strenger.
+ * Ergebnis: { titel: Zahl der Titel, die nur die PR-Sicht erklärt, luecken: [{ art, summe, gemessen, titel }], zeilen: Berichtszeilen }.
+ */
+export function fahrtProbe(urteilZeilen, { nr, text = '', beschreibung = '', handzeilen = [] }) {
+  const fahrt = erklaere(urteilZeilen, { text: '', handzeilen, fracht: [{ nr, text, beschreibung }] })
+  const prOffen = new Map(urteilZeilen.map((z) => [z.id, z.offen ?? []]))
+  const luecken = new Map()
+  let titel = 0
+  for (const z of fahrt.zeilen) {
+    const neu = z.offen.filter((a) => !(prOffen.get(z.id) ?? []).includes(a))
+    if (neu.length === 0) continue
+    titel++
+    for (const art of neu) luecken.set(art, (luecken.get(art) ?? 0) + 1)
+  }
+  const liste = [...luecken].map(([art, n]) => ({
+    art,
+    titel: n,
+    summe: fahrt.frachtSammel.filter((g) => g.art === art).reduce((a, g) => a + g.summe, 0),
+    gemessen: fahrt.zeilen.filter((z) => z.arten[art]).length,
+  }))
+  const zeilen = titel === 0
+    ? ['Fahrt-Probe: bestanden (die Fahrt erklärt alles ebenso).']
+    : [`Fahrt-Probe: ${titel} Titel würde die Fahrt nicht erklären (${liste.map((l) => `Art ${l.art}: Sammelzeilen zusammen ${l.summe}, gemessen ${l.gemessen}`).join('; ')}).`]
+  return { titel, luecken: liste, zeilen }
+}

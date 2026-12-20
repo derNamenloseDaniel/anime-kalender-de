@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-20T08:01:58.355Z",
+  "scrapedAt": "2026-12-20T09:02:14.344Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "schon in einem Rubrik-Feed gelesen": 4,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -54,6 +54,21 @@
         {
           "month": "2027-07",
           "context": "zudem einen Kinofilm an. Zwei Visuals findet ihr weiter unten. Start im Juli 2027 Die neuen Episoden werden demzufolge ab Juli 2027 im japa"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start des zweiten Teils der zweiten »Aoashi«-Staffel + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087952/aoashi-staffel-2-teil-2-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "ashi« wurde heute verkündet, dass der zweite Part der zweiten Staffel im April 2027 im japanischen Fernsehen startet. Einen neuen Trailer fi"
         }
       ],
       "dub": "unklar",

@@ -7,8 +7,8 @@ import { auswerten, rangliste } from '../.claude/mods/arbeitsliste/hooks/stand-k
 import { alterVon, blockiertGrund, istStreichkandidat, labelsVon, markenVon, prBelege, prGenannt, themaVon } from './uebersicht-regeln.mjs'
 import { bereinigt, leseStand, linksVon } from './uebersicht-stand.mjs'
 
-export const ZIELE = ['Daten', 'Autonomie', 'Code', 'Live5', '-']
-export const ZIEL_NAMEN = { Daten: 'Volle Daten', Autonomie: 'Autonomie', Code: 'Fehlerfrei (Code)', Live5: 'Schnell live', '-': 'Ohne Ziel' }
+export const ZIELE = ['Token', 'Daten', 'Autonomie', 'Code', 'Live5', '-']
+export const ZIEL_NAMEN = { Token: 'Token-Effizienz', Daten: 'Volle Daten', Autonomie: 'Autonomie', Code: 'Fehlerfrei (Code)', Live5: 'Schnell live', '-': 'Ohne Ziel' }
 export const ABSCHNITT_TITEL = [
   ['jetzt', 'Jetzt für Daniel'],
   ['inArbeit', 'In Arbeit'],

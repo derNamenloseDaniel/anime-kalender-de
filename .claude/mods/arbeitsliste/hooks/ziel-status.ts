@@ -19,6 +19,7 @@ const ZEILE_FRISCH = 2 * TAG
 
 // Zielordner-Präfix → Ziel im stand.md-Kennzeichen und PR-Label (Rangfolge F145).
 export const ZIEL_JE_ORDNER: Record<string, { kennzeichen: string; label: string }> = {
+  '0': { kennzeichen: 'Token', label: 'ziel-token' },
   '1': { kennzeichen: 'Daten', label: 'ziel-daten' },
   '2': { kennzeichen: 'Autonomie', label: 'ziel-autonomie' },
   '3': { kennzeichen: 'Code', label: 'ziel-fehlerfrei' },

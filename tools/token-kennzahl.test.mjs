@@ -13,7 +13,7 @@ const schreibe = (pfad, text) => {
   mkdirSync(dirname(join(wurzel, pfad)), { recursive: true })
   writeFileSync(join(wurzel, pfad), text)
 }
-const git = (...a) => execFileSync('git', ['-C', wurzel, ...a], { stdio: 'pipe' })
+const git = (...a) => execFileSync('git', ['-C', wurzel, ...a], { stdio: 'pipe', timeout: 20000 })
 
 try {
   // Leerer Baum: alles 0, kein Absturz (private Dateien fehlen in der Cloud)

@@ -28,6 +28,7 @@ import yaml from 'js-yaml'
 import { regeln } from './pruef-bestand.mjs'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
 import { hoechsteEchteFolge } from '../pipeline/lib/dub-confirmed.ts'
+import { endetOhneDeutsch } from '../pipeline/bau/13-0-stand-vor-hinweis.ts'
 import { todayIso } from '../shared/time.ts'
 
 /**
@@ -211,7 +212,8 @@ export function justwatchWiderspruch(wurzel, plattform) {
     }
     for (const [id, liste] of jeTitel) {
       const juengster = liste.reduce((a, b) => (String(b.checkedAt ?? '') >= String(a.checkedAt ?? '') ? b : a))
-      if (juengster.dub !== false && juengster.available !== false) continue
+      /* Ein Stand mit Bereichsende Nein („Folgen 1-154 ja, 155-170 nein“) ist ein Nein wie `dub: false`: Black Clover hat `dub: true` und endet ohne Deutsch (N-828). */
+      if (!endetOhneDeutsch(juengster) && juengster.available !== false) continue
       const befund = jw[String(id)]
       const deutsch = (befund?.angebote ?? []).some(
         (a) => JW_PLATTFORM[a.anbieter] === plattform && a.art === 'FLATRATE' && (a.audio ?? []).includes('de'),

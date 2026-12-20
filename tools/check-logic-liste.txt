@@ -1213,4 +1213,6 @@ pipeline/check-anbieter-roh.ts
 pipeline/check-prime-roh-ohne-nummer.ts
 pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
+pipeline/check-aniverse-wird-kanal.ts
+pipeline/check-aniverse-wird-kanal-abschluss.ts
 pipeline/check-film-reiter.ts

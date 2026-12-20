@@ -31,6 +31,7 @@ import { veralteteSynchroHinweise } from './veraltete-hinweise.ts'
 import { fuerBesucher, istNurUntertitel } from '../../shared/nur-deutsch.ts'
 import { joynHinterTv, belegvermerkImHinweis } from './joyn-folgen-aus-tv.ts'
 import { crAbsoluteZaehlungFehler } from './cr-zaehlung.ts'
+import { bannerStaffelFehler } from '../bau/banner-staffel.ts'
 
 export interface Pruefergebnis {
   fehler: string[]
@@ -286,6 +287,7 @@ export function schlussFehler(releases: Release[], events: ReleaseEvent[], title
     ...deutschBelegtTrotzOffen(releases, titles),
     ...joynHinterTv(releases, events, heute),
     ...belegvermerkImHinweis(releases),
+    ...bannerStaffelFehler(titles),
   ]
 }
 

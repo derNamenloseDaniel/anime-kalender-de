@@ -28,6 +28,7 @@ import { baueEanHaendlerWege } from '../lib/disc-haendler-weg.ts'
 import { setzeCoverNachRegel } from './cover-regel.ts'
 import { setzeProduktFelder } from './produkt-regel.ts'
 import { ersetzeAnilistBanner, uebernehmeFranchiseBanner } from './banner-franchise.ts'
+import { entferneGeteilteStaffelBanner } from './banner-staffel.ts'
 import { log, readJson } from '../lib/util.ts'
 import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
 import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
@@ -113,6 +114,7 @@ export function schliesseWegeAb({
   setzeProduktFelder(titles)
   uebernehmeFranchiseBanner(titles)
   ersetzeAnilistBanner(titles)
+  entferneGeteilteStaffelBanner(titles) /* zuletzt: kein Bild über Staffeln hinweg gleich (`banner-staffel.ts`) */
 }
 
 /** Wege ohne Beleg und Crunchyroll-Wege ohne Staffel der Serie fliegen hier endgültig raus. */

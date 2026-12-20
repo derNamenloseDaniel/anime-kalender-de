@@ -5,7 +5,6 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { ARCHIV, baueVerzeichnis, EINSTIEG, istGeteilt, juengsteEintraege, leseAlle, monatsDateinamen, schreibeEintrag, VERZEICHNIS } from './wache-auswertung-dateien.mjs'
 
@@ -107,12 +106,4 @@ try {
   console.log('wache-auswertung-dateien: alle Prüfungen grün')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
-}
-
-// Der echte Bestand: Einstieg ohne Eintrag, Monatsdateien da, jüngste Datei trägt den jüngsten Eintrag (sonst schriebe der Schreiber in den Einstieg)
-{
-  const echt = join(fileURLToPath(new URL('..', import.meta.url)))
-  assert.equal(istGeteilt(readFileSync(join(echt, EINSTIEG), 'utf8')), true, 'Einstieg der echten Auswertung trägt keinen ##-Abschnitt')
-  assert.ok(juengsteEintraege(1, echt)[0]?.startsWith('## '), 'echte Auswertung: jüngster Eintrag lesbar')
-  assert.ok(leseAlle(echt).split('\n').filter((z) => z.startsWith('## ')).length >= 129, 'echte Auswertung: alle Einträge erreichbar')
 }

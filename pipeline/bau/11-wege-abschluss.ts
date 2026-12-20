@@ -32,8 +32,8 @@ import { log, readJson } from '../lib/util.ts'
 import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
 import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
 import { joynAdressenVonJw } from '../lib/handbeleg-weg.ts'
-import { haengeWegeOhneEigeneSeiteAnPrime } from './aniverse-wird-kanal.ts'
-import { fuehrePrimeGleicheGtiZusammen, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
+import { fuehrePrimeSeitenZusammen } from './aniverse-wird-kanal.ts'
+import { type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 
 export function schliesseWegeAb({
   titles,
@@ -106,8 +106,7 @@ export function schliesseWegeAb({
   kennzeichneFreenetLautSchwester(titles)
   entferneBezugswegeTrotzNein(titles, alleChecks)
   entferneWegeAndererTitel(titles) /* nach allen Verweisen und Wegen: Geschwister-Verweise sind hier endgültig */
-  fuehrePrimeGleicheGtiZusammen(titles.values(), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
-  haengeWegeOhneEigeneSeiteAnPrime(titles.values(), releases) /* nach dem Zusammenführen gleicher Prime-Seiten: Nur dann ist „die eine Prime-Seite“ eindeutig */
+  fuehrePrimeSeitenZusammen(titles.values(), releases, readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
   baueEanHaendlerWege(titles)
   vermerkeGeteilteAdressen(titles.values())
   // Das Cover steht nach allen Wege-Änderungen fest und vor `baueMeta`, damit Hauptbestand, Verschobene, Reihen und Meldungen dasselbe Bild sehen.

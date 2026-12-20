@@ -165,10 +165,9 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}
           titel={
             [
-              ...dubZeilen(s),
+              ...dubZeilen(s), ...kanalTitel(s, t),
               s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
               ablauf?.titel ?? '',
-              ...kanalTitel(s, t),
               s.kanal ? '' : pillenHinweis(releases, s.platform),
               (s.sharedWith ?? 0) > 1
                 ? t('detail.sharedUrlNote', { count: s.sharedWith! })

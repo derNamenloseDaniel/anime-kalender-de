@@ -204,11 +204,7 @@ export interface StreamLink {
    * ihn in Klammern hinter den Anbieter, denn ohne ihn liest sich der Weg wie Prime selbst.
    */
   kanal?: string
-  /**
-   * Weitere Kanäle (Anzeigenamen), über die dieselbe Prime-Seite zusätzlich läuft, neben „in Prime enthalten“ oder Kauf („Aniverse“).
-   * Der Bau macht den Weg eines Anbieters ohne eigene Webseite hierzu (`bau/aniverse-wird-kanal.ts`); `kanal` bleibt, wo die
-   * Seite *nur* über einen Kanal läuft. Fehlt es, kennt der Bestand keinen weiteren Kanal.
-   */
+  /** Weitere Kanäle derselben Prime-Seite („Aniverse“); der Bau hängt Anbieter ohne eigene Webseite hier an (`bau/aniverse-wird-kanal.ts`), `kanal` bleibt für Seiten nur über einen Kanal. */
   kanaele?: string[]
   /**
    * **Nur Joyn: wann welche Folge abrufbar ist, gerechnet aus den ProSieben-MAXX-Terminen**

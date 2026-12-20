@@ -14,16 +14,6 @@ const KANAL_ANBIETER: Record<string, PlatformId> = {
   adn: 'adn',
 }
 
-/**
- * **Anbieter, die es nur als Prime-Kanal gibt, ohne eigene Webseite** (Daniel, 20.12.2026: „mir ist nur aniverse bekannt was bei prime ohne
- * webseite existiert“). Ihr Weg bekommt keine eigene Pille; der Bau macht ihn zum Kanal der Prime-Pille (`bau/aniverse-wird-kanal.ts`).
- * Feste Liste, nur mit Beleg erweitern; Anbieter mit eigener Seite (Crunchyroll, ADN, RTL+, Joyn …) gehören nie hierher.
- */
-const OHNE_EIGENE_SEITE: ReadonlySet<PlatformId> = new Set<PlatformId>(['aniverse'])
-
-/** Gibt es den Anbieter nur als Prime-Kanal, ohne eigene Webseite? */
-export const hatKeineEigeneSeite = (plattform: PlatformId): boolean => OHNE_EIGENE_SEITE.has(plattform)
-
 /** Die Plattform, deren Bestand der Prime-Kanal führt; ohne Eintrag (Aniverse, RTL+ …) `undefined`. */
 export const anbieterDesKanals = (kanal: string | undefined): PlatformId | undefined => {
   const schluessel = (kanal ?? '').toLowerCase()
@@ -51,3 +41,13 @@ export function anbieterBelegtKanal(s: Partial<Pick<StreamLink, 'platform' | 'ka
  * kennen so ein geerbtes Ja und melden es nicht als weiteren Anbieter (der Titel läuft dort seit Langem), ohne dass ein Feld in `titles.json` steht.
  */
 export const geerbteWege = new WeakSet<StreamLink>()
+
+/**
+ * **Anbieter, die es nur als Prime-Kanal gibt, ohne eigene Webseite** (Daniel, 20.12.2026: „mir ist nur aniverse bekannt was bei prime ohne
+ * webseite existiert“). Ihr Weg bekommt keine eigene Pille; der Bau macht ihn zum Kanal der Prime-Pille (`bau/aniverse-wird-kanal.ts`).
+ * Feste Liste, nur mit Beleg erweitern; Anbieter mit eigener Seite (Crunchyroll, ADN, RTL+, Joyn …) gehören nie hierher.
+ */
+const OHNE_EIGENE_SEITE: ReadonlySet<PlatformId> = new Set<PlatformId>(['aniverse'])
+
+/** Gibt es den Anbieter nur als Prime-Kanal, ohne eigene Webseite? */
+export const hatKeineEigeneSeite = (plattform: PlatformId): boolean => OHNE_EIGENE_SEITE.has(plattform)

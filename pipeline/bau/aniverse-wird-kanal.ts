@@ -2,6 +2,7 @@ import type { Release, StreamLink, Title } from '../../shared/types.ts'
 import { PLATFORMS } from '../../shared/types.ts'
 import { hatKeineEigeneSeite } from '../../shared/kanal-anbieter.ts'
 import { log } from '../lib/util.ts'
+import { fuehrePrimeGleicheGtiZusammen, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 
 /** Was der Schritt mit den Wegen der Anbieter ohne eigene Webseite getan hat; jeder Weg landet in genau einem Zähler. */
@@ -67,6 +68,16 @@ export function kanalUmhaengungZeile(z: KanalUmhaengung): string {
   const bleiben = z.ohneZiel + z.mehrdeutig + z.abweichend + z.mitAdresse
   if (!z.umgehaengt && !bleiben) return ''
   return `${z.umgehaengt} Wege ohne eigene Webseite (Aniverse) als Kanal an die Prime-Seite gehängt (${z.termine} Termine dazu); ${bleiben} bleiben (${z.ohneZiel} ohne Prime-Seite, ${z.mehrdeutig} bei mehreren Prime-Seiten, ${z.abweichend} mit eigenem Nein, ${z.mitAdresse} mit eigener Adresse)`
+}
+
+/**
+ * Die Prime-Seiten eines Titels im Abschluss: erst gleiche gti zusammenführen, dann die Kanäle anhängen — erst danach ist „die eine
+ * Prime-Seite“ eindeutig. Ein Aufruf für beide, damit `schliesseWegeAb` (Funktionsgrenze) nicht wächst.
+ */
+export function fuehrePrimeSeitenZusammen(titles: Iterable<Title>, releases: Release[], gtiBelegt: GtiBelegt): void {
+  const liste = [...titles]
+  fuehrePrimeGleicheGtiZusammen(liste, gtiBelegt)
+  haengeWegeOhneEigeneSeiteAnPrime(liste, releases)
 }
 
 /** Bau-Schritt: hängt um und schreibt die Zeile ins Protokoll. */

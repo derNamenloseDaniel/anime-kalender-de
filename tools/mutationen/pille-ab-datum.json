@@ -4968,13 +4968,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt pillenAngaben (1. von 1)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Parameter am Aufrufort entfernt pillenAngaben (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })",
         "ersetze": "pillenAngabenMitFolge()",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -4986,13 +4986,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt title",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Objekt-Eigenschaft entfernt title",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "title",
         "ersetze": "...{}",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5023,13 +5023,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt releases",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Objekt-Eigenschaft entfernt releases",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "releases",
         "ersetze": "...{}",
-        "zeile": 140,
+        "zeile": 141,
         "nr": 1
       }
     ],
@@ -5042,13 +5042,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt folgenAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Objekt-Eigenschaft entfernt folgenAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe",
         "ersetze": "...{}",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5060,13 +5060,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt today",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Objekt-Eigenschaft entfernt today",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "today",
         "ersetze": "...{}",
-        "zeile": 140,
+        "zeile": 141,
         "nr": 1
       }
     ],
@@ -5079,13 +5079,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt t",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Objekt-Eigenschaft entfernt t",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "t",
         "ersetze": "...{}",
-        "zeile": 139,
+        "zeile": 141,
         "nr": 6
       }
     ],
@@ -5098,13 +5098,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt staffelAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Objekt-Eigenschaft entfernt staffelAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe: staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "...{}",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5118,13 +5118,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argumente getauscht staffelAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argumente getauscht staffelAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, staffeln, releases, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5138,13 +5138,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (1. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Parameter am Aufrufort entfernt staffelAngabe (1. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, releases, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5158,13 +5158,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (2. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Parameter am Aufrufort entfernt staffelAngabe (2. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, releases, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5178,13 +5178,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (3. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Parameter am Aufrufort entfernt staffelAngabe (3. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5198,13 +5198,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (4. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Parameter am Aufrufort entfernt staffelAngabe (4. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5218,13 +5218,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt staffelAngabe (5. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Parameter am Aufrufort entfernt staffelAngabe (5. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, today)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5238,13 +5238,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(s, s, releases, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5258,13 +5258,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, staffeln, releases, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5278,13 +5278,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, releases, releases, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5298,13 +5298,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, s, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5318,13 +5318,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (3. durch 4.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, today, today, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5338,13 +5338,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (4. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, releases, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5357,13 +5357,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (4. durch 5.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (4. durch 5.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, t, t)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5377,13 +5377,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Argument → Nachbar staffelAngabe (5. durch 4.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:141 Argument → Nachbar staffelAngabe (5. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "staffelAngabe(staffeln, s, releases, today, t)",
         "ersetze": "staffelAngabe(staffeln, s, releases, today, today)",
-        "zeile": 140
+        "zeile": 141
       }
     ],
     "tests": [
@@ -5397,13 +5397,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />",
         "ersetze": "ab ? <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} /> : <AbBlase ab={ab} />",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5417,13 +5417,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argumente getauscht streamStatus",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Argumente getauscht streamStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, title, releases)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5435,13 +5435,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, releases)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5453,13 +5453,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5471,13 +5471,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5490,13 +5490,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Argument → Nachbar streamStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, s, releases)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5509,13 +5509,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Argument → Nachbar streamStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, title, releases)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5527,13 +5527,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Argument → Nachbar streamStatus (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases, releases)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5545,13 +5545,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Argument → Nachbar streamStatus (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s, s)",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5565,13 +5565,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Objekt-Eigenschaft entfernt herkunft",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Objekt-Eigenschaft entfernt herkunft",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "herkunft: s.herkunft",
         "ersetze": "...{}",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5585,13 +5585,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Objekt-Eigenschaft entfernt stand",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Objekt-Eigenschaft entfernt stand",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "...{}",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5604,13 +5604,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "s.dubQuelle === 'justwatch' ? undefined : s.dubStand",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5623,13 +5623,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 === → !==",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch'",
         "ersetze": "s.dubQuelle !== 'justwatch'",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [
@@ -5642,13 +5642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 Objekt-Eigenschaft entfernt beleg",
+    "name": "web/src/components/detail/wege-zeilen.tsx:179 Objekt-Eigenschaft entfernt beleg",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "beleg: s.dubBeleg",
         "ersetze": "...{}",
-        "zeile": 178
+        "zeile": 179
       }
     ],
     "tests": [

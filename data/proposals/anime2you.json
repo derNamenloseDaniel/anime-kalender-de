@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-19T19:01:55.172Z",
+  "scrapedAt": "2026-12-20T00:01:39.871Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -150,18 +150,6 @@
           "context": "(jap.: »Youchien WARS«) wurde heute verkündet, dass die Serie ab dem 10. April 2027 im japanischen Fernsehen ausgestrahlt wird. Wir fassen"
         }
       ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Sechs Anime-Neuzugänge ab sofort bei Netflix verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/",
-      "publishedAt": "2026-12-18",
-      "category": "streaming",
-      "platforms": [
-        "netflix"
-      ],
-      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false
     },

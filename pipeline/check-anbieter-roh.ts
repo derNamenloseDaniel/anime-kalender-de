@@ -54,6 +54,15 @@ pruefe('Notiz: Titel mit Gedankenstrich', ausNotiz('x — Folge 3: A — B — N
 pruefe('Abspieladresse wird Titelkennung', seitenKennung({ plattform: 'netflix', url: 'https://www.netflix.com/watch/80238012?x=1', seiten_kennung: null }) === '80238012')
 pruefe('Prime: Seitenkennung', seitenKennung({ plattform: 'prime', url: 'https://amazon.de/s?k=x', seiten_kennung: 'B0X' }) === 'B0X')
 pruefe('Prime ohne Kennung: nichts', seitenKennung({ plattform: 'prime', url: 'https://amazon.de/s?k=x', seiten_kennung: null }) === null)
+pruefe(
+  'Disney+: Titel aus `folge`, Netflix: `folge` ist die videoId und kein Titel',
+  (() => {
+    const x: RohBestand = {}
+    uebernimmRoh(x, meldung(3, { plattform: 'disneyplus', url: 'x', seiten_kennung: 'D1', notiz: null, folge: 'Der Anfang' }))
+    uebernimmRoh(x, meldung(3, { notiz: null, folge: '81234567' }))
+    return x.disneyplus?.['D1']?.folgen['3']?.t === 'Der Anfang' && x.netflix?.['80238012']?.folgen['3']?.t === null
+  })(),
+)
 const text = schreibeRohText(b)
 pruefe('Ausgabe ist gültiges JSON und stabil', text === schreibeRohText(JSON.parse(text) as RohBestand))
 

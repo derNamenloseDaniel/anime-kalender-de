@@ -64,6 +64,8 @@ export interface RohMeldung {
   gemeldet_am: string
   seiten_kennung?: string | null
   ext_version?: string | null
+  /** Disney+ und ADN melden hier den Folgentitel, Netflix die `videoId` (nur im Abruf der offenen Meldungen, nicht in `?alle=1`). */
+  folge?: string | null
 }
 
 /** Die Seitenkennung des Anbieters: bei Netflix die Titelkennung aus der Adresse, sonst die gemeldete Seitenkennung. */
@@ -122,7 +124,7 @@ export function uebernimmRoh(bestand: RohBestand, m: RohMeldung): boolean {
   if (m.folge_nr == null) return geaendert
   const { titel, staffelLabel } = ausNotiz(m.notiz)
   const neu: RohFolge = {
-    t: titel,
+    t: titel ?? (m.plattform !== 'netflix' && typeof m.folge === 'string' && m.folge ? m.folge : null),
     ...(staffelLabel ? { sl: staffelLabel } : {}),
     s: m.staffel ?? null,
     ton: tonStand(m.notiz),

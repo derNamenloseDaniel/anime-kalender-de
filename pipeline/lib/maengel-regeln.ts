@@ -219,6 +219,18 @@ function adresseErstZumStart(t: Title, k: Kontext): string | undefined {
   return (t.streams ?? []).filter((s) => !s.url).every((s) => spaeter(s.platform)) ? 'adresse-erst-zum-start' : undefined
 }
 
+/**
+ * Zu Recht mit geteilter Adresse (19.12.2026): Jede Stream-Adresse des Titels ist die Startseite des Anbieters (`platformUrl` eines belegten Termins), und dieser Termin beginnt erst nach heute
+ * (SSS-Class Revival Hunter, The Guy She Was Interested In: Crunchyroll `/de/`, Start Januar 2027). Die Serienadresse gibt es erst zum Start; mit ihm fällt die Ausnahme, der Mangel steht dann wieder offen.
+ */
+function adresseMehrfachErstZumStart(t: Title, k: Kontext): string | undefined {
+  const termine = k.releases.get(t.id) ?? []
+  const streams = (t.streams ?? []).filter((s) => s.url)
+  const spaeter = (s: { platform: string; url?: string }): boolean =>
+    termine.some((r) => r.platform === s.platform && r.platformUrl === s.url && r.releaseType !== 'disc' && (r.sources?.length ?? 0) > 0 && (r.schedule?.firstEpisodeDate ?? '') > k.heute)
+  return streams.length > 0 && streams.every(spaeter) ? 'adresse-erst-zum-start' : undefined
+}
+
 export const REGELN: Regel[] = [
   { art: 'cover', gruppe: 'fehlend', wirkung: 3, wer: 'auto:tmdb-poster', zaehle: luecke('c'), ausnahme: (t, k) => (k.coverBekannt[t.id] ? 'ohne-bekanntes-cover' : undefined) },
   { art: 'banner', gruppe: 'fehlend', wirkung: 1, wer: 'auto:tmdb-banner', zaehle: (t) => !t.bannerImage, ausnahme: keinBannerBekannt },
@@ -243,7 +255,7 @@ export const REGELN: Regel[] = [
   { art: 'termin-trotz-nein', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: terminTrotzNein },
   { art: 'termin-geschaetzt-ohne-weg', gruppe: 'schwach', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: geschaetztOhneWeg },
   { art: 'folgenzahl-widerspruch', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: folgenzahlWiderspruch, ausnahme: (t, k) => folgenzahlAusnahme(t, k.releases.get(t.id) ?? [], listenLaenge(t, k), k.franchiseTeile(t), (k.folgen(t.id)?.f ?? []).map((x) => x[1] ?? '')) ?? filmInListe(t, k) },
-  { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : undefined) },
+  { art: 'adresse-mehrfach', gruppe: 'falsch', wirkung: 3, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.adresseMehrfach.has(t.id), ausnahme: (t, k) => (k.adresseMehrfach.get(t.id) === 'franchise' ? 'gleiches-franchise' : adresseMehrfachErstZumStart(t, k)) },
   { art: 'staffel-zuordnung', gruppe: 'falsch', wirkung: 2, wer: 'hand:synchro-belegen', zaehle: (t, k) => k.staffelZuordnung.has(t.id), ausnahme: (t, k) => STAFFEL_AUSNAHME[k.staffelZuordnung.get(t.id)!] ?? (laeuftNoch(t, k) ? 'laeuft' : undefined) },
   { art: 'herkunft-fremder-titel', gruppe: 'falsch', wirkung: 3, wer: 'auto:bau', zaehle: (t, k) => herkunftFremderTitel(t, k.releases.get(t.id) ?? []) },
   { art: 'weg-ohne-adresse', gruppe: 'fehlend', wirkung: 3, wer: 'auto:anbieterkalender', zaehle: (t) => Boolean(t.streams?.some((s) => !s.url)), ausnahme: adresseErstZumStart },

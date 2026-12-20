@@ -137,6 +137,18 @@ pruefe('Geschwister ohne Bereiche (nur dub): der Stream bleibt, keine Quelle sag
 pruefe('Folgenzahl der Staffel davor unbekannt: nichts wird geschätzt, der Stream bleibt', streamsVon(mitStreams(disney([NUR_JW], 0)), 2).join() === 'disneyplus')
 pruefe('andere Seite (nicht die des Geschwisters): der Stream bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, url: 'https://www.disneyplus.com/browse/entity-andere' }])), 2).join() === 'disneyplus')
 pruefe('eigener Verweis mit Bereichen an derselben Seite: der Stream bleibt', streamsVon(mitStreams(disney([NUR_JW, { ...staffel1Disney, dubRanges: [{ from: 1, to: 12, dub: true }] }])), 2).length === 2)
+const SUCHE = 'https://www.disneyplus.com/de-de'
+pruefe('Länderseite (Sammelkern) des Geschwisters: der Stream bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, url: SUCHE }], 170, { ...staffel1Disney, url: SUCHE })), 2).join() === 'disneyplus')
+pruefe('Bereiche enden genau bei der letzten Folge davor (170): der Stream fällt', streamsVon(mitStreams(disney([NUR_JW], 170, { ...staffel1Disney, dubRanges: [{ from: 1, to: 170, dub: true }] })), 2).length === 0)
+pruefe('Ein Bereich reicht über die letzte Folge davor hinaus: der Stream bleibt', streamsVon(mitStreams(disney([NUR_JW], 170, { ...staffel1Disney, dubRanges: [{ from: 1, to: 51, dub: true }, { from: 100, to: 175, dub: true }] })), 2).join() === 'disneyplus')
+const spaeter = disney([NUR_JW])
+spaeter.get(1)!.streams = []
+spaeter.get(4)!.streams = [staffel1Disney as never]
+pruefe('Die Seite hängt nur an einer späteren Staffel (3): der Stream an Staffel 2 bleibt', streamsVon(mitStreams(spaeter), 2).join() === 'disneyplus')
+const film = disney([NUR_JW])
+film.get(1)!.streams = []
+film.set(5, titel(5, 'Black Clover: Sword of the Wizard King', { franchiseId: 1, streams: [staffel1Disney as never] }))
+pruefe('Die Seite hängt nur an einem Titel ohne Staffelnummer (Film): der Stream bleibt', streamsVon(mitStreams(film), 2).join() === 'disneyplus')
 const jwDisney = (nr: number, folgen: number) => ({ '2': { staffeln: [{ nr, folgen, angebote: [{ url: DISNEY }] }] } })
 const mitFolgen = (jw: ReturnType<typeof jwDisney>) => {
   const m = disney([NUR_JW])

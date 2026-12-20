@@ -105,14 +105,14 @@ export function entferneStreamsAndererTitel(titles: Map<number, Title>, jw: JwSt
     const vor = nummer ? folgenVorDemTitel(t, reihen) : undefined
     if (!nummer || vor === undefined) continue
     const eigene = belegteVerweisKerne(t.streams)
-    const eintrag = jw[String(t.id)]
-    const jwStaffeln = (eintrag?.jwId ? neueste.get(eintrag.jwId) : undefined) ?? eintrag?.staffeln ?? []
+    const befund = jw[String(t.id)]
+    const jwStaffeln = neueste.get(befund?.jwId ?? '') ?? befund?.staffeln ?? []
     t.streams = t.streams.filter((s) => {
       if (!istStreamNurJustwatch(s)) return true
       const kern = seitenKern(s.url)
       if (istSammelKern(kern) || eigene.has(kern) || jwFuehrtSeiteInStaffel(jwStaffeln, t, staffelAusName(t), kern)) return true
       const frueher = reihen.reihe(t).find((g) => g.id !== t.id && (reihen.nummer(g) ?? Infinity) < nummer && endetVorFolge(g.streams ?? [], kern, vor))
-      if (frueher) funde.push(`${t.id} ${s.platform} (Seite trägt nur Folgen bis ${vor} an Titel ${frueher.id})`)
+      if (frueher) funde.push(`${t.id} ${s.platform} (Bereiche der Seite enden vor Folge ${vor + 1}, belegt an Titel ${frueher.id})`)
       return !frueher
     })
   }

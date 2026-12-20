@@ -33,6 +33,7 @@ git(wurzel, 'clone', '-q', ursprung, haupt)
 mkdirSync(join(haupt, 'tools'))
 copyFileSync(join(tools, 'erneut-melden.mjs'), join(haupt, 'tools', 'erneut-melden.mjs'))
 copyFileSync(join(tools, 'erneut-melden-worktree.mjs'), join(haupt, 'tools', 'erneut-melden-worktree.mjs'))
+copyFileSync(join(tools, 'erneut-melden-vollauf.mjs'), join(haupt, 'tools', 'erneut-melden-vollauf.mjs'))
 datei('tools/verdacht.mjs', 'export const verdachtsfaelle = () => []\n')
 /* Der Netflix-Erzeuger übernimmt die YAML in die Liste; `AK_LEER` lässt ihn nichts eintragen (Weg „FEHL“). */
 datei('tools/extension-offene-liste.mjs', `import { readFileSync, writeFileSync } from 'node:fs'\nwriteFileSync('extension/offene-netflix.js', process.env.AK_LEER ? '' : 'liste ' + readFileSync('data/erneut-melden.yaml', 'utf8'))\n`)
@@ -112,6 +113,21 @@ try {
   assert.match(fremd.stderr, /keine Kennung im Bestand/, 'unbekannte Kennung: abgelehnt')
   assert.ok(!existsSync(join(sonde, 'pr.txt')), 'unbekannte Kennung: kein PR')
   aufgeraeumt('unbekannte Kennung')
+
+  /* 1c. Vollauf Rohdaten: ohne `--scharf` Trockenlauf (kein Arbeitsbaum, kein PR), mit `--scharf` ein PR mit Zahlen im Titel. */
+  const trocken = lauf(['--vollauf'])
+  assert.equal(trocken.status, 0, `Vollauf Trockenlauf: ${trocken.stdout}${trocken.stderr}`)
+  assert.match(trocken.stdout, /netflix: 2 Titel/, 'Vollauf Trockenlauf: zählt beide Netflix-Titel (Titel und Cartoon)')
+  assert.ok(!existsSync(join(sonde, 'pr.txt')), 'Vollauf Trockenlauf: kein PR')
+  hauptUnberuehrt('Vollauf Trockenlauf')
+  aufgeraeumt('Vollauf Trockenlauf')
+  const scharf = lauf(['--vollauf=netflix', '--scharf'])
+  assert.equal(scharf.status, 0, `Vollauf scharf: ${scharf.stdout}${scharf.stderr}`)
+  const prV = readFileSync(join(sonde, 'pr.txt'), 'utf8').split('\n')
+  assert.match(prV[2], /^Prüfliste: Vollauf \(2 Einträge: netflix 2\) erneut melden$/, 'Vollauf scharf: PR-Titel nennt Zahlen statt Titel')
+  imArbeitsbaum(prV[0], 'Vollauf scharf (PR)')
+  hauptUnberuehrt('Vollauf scharf')
+  aufgeraeumt('Vollauf scharf')
 
   /* 2. Wurf im Skript (kein Verweis bei Prime): Arbeitsbaum existiert schon, Exit-Handler räumt auf. */
   const wurf = lauf(['900001:primevideo'])

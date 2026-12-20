@@ -1,7 +1,7 @@
 import { test, expect } from 'claude-code/testing'
 
 import { PANE, ZIELE_ORDNER, dateiWelt, zeilen, hat, starte } from './testhilfe'
-import { kennzahlText, kugelFarbe, ladeZiele, leseZielPlan, naechsteAufgabe } from './ziele-ordner'
+import { kugelFarbe, ladeZiele, leseZielPlan, meilensteinText, naechsteAufgabe } from './ziele-ordner'
 
 // Echter Inhalt von 3-fehlerfrei/plan.md (20.11.2026 21:50).
 const FEHLERFREI = `# Fehlerfrei — Gesamtplan
@@ -31,7 +31,7 @@ const AUTONOMIE = `# Autonomie — Gesamtplan
 - [bald] **Prüfer in der Cloud** — [Aufgabe](aufgaben/pruefer-cloud.md)
 
 ## Meilensteine
-${['erreicht', 'erreicht', 'erreicht', 'erreicht', 'erreicht', 'in Arbeit', 'offen', 'offen'].map((s, i) => `- [${s}] M${i}`).join('\n')}
+${['erreicht', 'erreicht', 'erreicht', 'erreicht', 'erreicht', 'in Arbeit', 'offen', 'offen'].map((s, i) => `- [${s}] M${i + 1}`).join('\n')}
 `
 const NUR_GEPLANT = `# Volle Daten — Gesamtplan\n\n**Kennzahl:** 61 %\n\n## Aufgaben\n- [geplant] Cartoons erfassen — [Aufgabe](aufgaben/cartoons.md)\n\n## Meilensteine\n- [offen] x\n\n## Notizen\n- [offen] zählt nicht\n- [bald] zählt auch nicht\n`
 const ZWEI_AKTIV = `# Schnell live — Gesamtplan\n\n## Aufgaben\n- [geplant] Später\n- [aktiv] Erste aktive — [Aufgabe](aufgaben/eins.md)\n- [aktiv] Zweite aktive — [Aufgabe](aufgaben/zwei.md)\n`
@@ -49,13 +49,19 @@ test('leseZielPlan: Name, Kennzahl bis „ — “, Aufgaben mit absolutem Pfad,
   ])
   expect(kugelFarbe(z)).toBe(null)
   expect(naechsteAufgabe(z)?.titel).toBe('bauer.md und pruefer.md auf den Kern kürzen')
-  expect(kennzahlText(z)).toBe('43 % → 80 %')
+  // die Kennzahl bleibt gesammelt, angezeigt wird nur der zuletzt erreichte Meilenstein (Daniel 20.12.2026)
+  expect([z.meilenstein, meilensteinText(z)]).toEqual([1, 'M1'])
 })
 
-test('ohne Kennzahl „x von y Meilensteinen“, nie Prozent; bald vor geplant, gelb', () => {
+test('Meilenstein-Nr.: höchste erreichte Nummer, nie Prozent; ohne Nummer zählt die Position; ohne Meilensteine leer; bald vor geplant, gelb', () => {
   const z = leseZielPlan(AUTONOMIE, 'C:/z/2-autonomie')
-  expect(kennzahlText(z)).toBe('5 von 8 Meilensteinen')
-  expect(kennzahlText(z)).not.toContain('%')
+  expect(meilensteinText(z)).toBe('M5')
+  expect(meilensteinText(z)).not.toContain('%')
+  expect(meilensteinText(leseZielPlan(NUR_GEPLANT, 'C:/z/1'))).toBe('M0')
+  expect(meilensteinText(leseZielPlan(ZWEI_AKTIV, 'C:/z/4'))).toBe('')
+  // ohne Nummer: Position der Zeile; ein erreichter M7 nach offenem M6 zählt mit seiner Nummer
+  expect(leseZielPlan('# X — Gesamtplan\n\n## Meilensteine\n- [erreicht] a\n- [erreicht] b\n- [offen] c\n', 'C:/z/9').meilenstein).toBe(2)
+  expect(leseZielPlan('# X — Gesamtplan\n\n## Meilensteine\n- [erreicht] M1 a\n- [offen] M6 b\n- [erreicht] M7 c\n', 'C:/z/9').meilenstein).toBe(7)
   expect(kugelFarbe(z)).toBe(null)
   expect(naechsteAufgabe(z)).toEqual({ status: 'bald', titel: 'Prüfer in der Cloud', datei: 'C:/z/2-autonomie/aufgaben/pruefer-cloud.md' })
 })
@@ -100,24 +106,24 @@ function kugeln(k: any, aus: string[] = []): string[] {
 
 const VIER = { '1-volle-daten': NUR_GEPLANT, '2-autonomie': AUTONOMIE, '3-fehlerfrei': FEHLERFREI, '4-schnell-live': NICHTS_OFFEN, '5-ohne-plan': undefined as unknown as string }
 
-test('Pane: Kasten „Ziele“ mit Kugel, Name, Kennzahl und darunter die nächste Aufgabe; keine Status-Labels', async ($, on) => {
+test('Pane: Kasten „Ziele“ mit Kugel, Name, Meilenstein-Nr. und darunter die nächste Aufgabe; keine Status-Labels', async ($, on) => {
   const p = await pane($, on, VIER)
   const baum = await p.drawn()
   const z = zeilen(baum)
   expect(hat(baum, 'borderStyle', 'round')).toBe(true)
   expect(z.slice(0, 13)).toEqual([
     'Ziele',
-    '● Volle Daten  61 %',
-    '  zuletzt: —',
+    '● Volle Daten  M0',
+    '  —',
     '↳ Cartoons erfassen',
-    '● Autonomie  5 von 8 Meilensteinen',
-    '  zuletzt: —',
+    '● Autonomie  M5',
+    '  —',
     '↳ Prüfer in der Cloud',
-    '● Fehlerfrei  43 % → 80 %',
-    '  zuletzt: —',
+    '● Fehlerfrei  M1',
+    '  —',
     '↳ bauer.md und pruefer.md auf den Kern kürzen',
-    '● Fertig  1 von 1 Meilensteinen',
-    '  zuletzt: —',
+    '● Fertig  M1',
+    '  —',
   ].concat(z.slice(12, 13)))
   expect(z[12] ?? '').not.toContain('↳')
   // ohne PR-Daten und ohne Ziel-Zeilen in stand.md: alles grau; plan.md [aktiv]/[bald] färben nicht (ohne Datum)
@@ -143,8 +149,8 @@ test('Pane: Ziel-Tags aus stand.md und ziele-prs.json: zuletzt, aktiv (grün), r
   const baum = await p.drawn()
   const z = zeilen(baum)
   const nach = (name: string) => z.slice(z.findIndex(x => x.includes(name)) + 1, z.findIndex(x => x.includes(name)) + 3)
-  expect(nach('Autonomie')[0]).toMatch(/^ {2}zuletzt: \d\d\.\d\d\. #6770 Halt erst nach Wiederholung$/)
-  expect(nach('Fehlerfrei')).toEqual([expect.stringMatching(/^ {2}zuletzt: \d\d\.\d\d\. #6767 Folge von heute$/), `  aktiv: ${heute} Pille Fg. trotz Folge`])
+  expect(nach('Autonomie')[0]).toMatch(/^ {2}\d\d\.\d\d\. \d\d:\d\d Halt erst$/)
+  expect(nach('Fehlerfrei')).toEqual([expect.stringMatching(/^ {2}\d\d\.\d\d\. \d\d:\d\d Folge von heute$/), `  aktiv: ${heute} Pille Fg.`])
   expect(kugeln(baum)).toEqual(['error', 'success'])
   await p.unmount()
 })

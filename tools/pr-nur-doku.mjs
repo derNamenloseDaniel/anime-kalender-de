@@ -88,8 +88,7 @@ export const DOKU_AUSNAHMEN = [
   ...aus('Patch-Notes-Pflicht greift nur bei sichtbaren Pfaden (SICHTBAR in der Datei: web/src, shared, data/curated, Handdateien in data/); Markdown unter docs/ und .claude/ gehört nie dazu, und die Prüfung braucht im PR-Ereignis GH_TOKEN (Kommentare des PR)', 'tools/check-patchnotes-pflicht.mjs'),
   ...aus('nennt docs/wissen/design-regeln.md nur im Hinweistext der Meldung; geprüft wird web/src', 'tools/design-klassen.mjs'),
   ...aus('baut Diffs aus erfundenen Dateiobjekten (Pfade wie docs/wissen/gross.md sind Prüfwerte); liest keine Doku des Repos', 'tools/pr-diff-bauen.test.mjs'),
-  ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'),
-  ...aus('schreibt .md-Dateien in einen Temp-Baum (git init im Systemtemp) und misst deren Größe; liest keine Doku des Repos', 'tools/token-kennzahl.test.mjs'),
+  ...aus('vergleicht Größe und Zeit aller Dateien vor und nach einem Lauf; kein Urteil über Inhalte', 'tools/akroot-schreibziel.test.mjs'), ...aus('schreibt .md-Dateien in einen Temp-Baum (git init im Systemtemp) und misst deren Größe; liest keine Doku des Repos', 'tools/token-kennzahl.test.mjs'),
   ...aus(
     KULISSE,
     'pipeline/check-lib-direkt-o.ts', 'pipeline/check-patchnotes-historie.ts', 'pipeline/check-patchnotes-render.ts', 'pipeline/check-patchnotes-stempel-flach.ts', 'pipeline/check-patchnotes-tag-grenze.ts', 'pipeline/check-patchnotes-titel-ablauf.ts', 'pipeline/check-patchnotes-vorrat.ts',

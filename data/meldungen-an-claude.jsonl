@@ -184,3 +184,4 @@
 {"am":"2026-12-19T05:56:51.709Z","quelle":"bestand-bauen","schwere":"warnung","text":"[vorher rot] Meldung mit Termin und deutschem Ton ohne Release, nicht auf der Liste: 1 neu — Ursache suchen, nicht auf die Liste setzen: https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/ | One Punch Man"}
 {"am":"2026-12-19T20:26:18.461Z","quelle":"bestand-bauen","schwere":"warnung","text":"Terminableitung verwirft mehr: Katalogdatum ist das japanische Sendedatum 0 → 33","datei2":"data/termine-ausgelassen.json"}
 {"am":"2026-12-20T02:36:46.837Z","quelle":"bestand-bauen","schwere":"warnung","text":"Terminableitung verwirft mehr: Blöcke und Titel verschieden viele 222 → 225","datei2":"data/termine-ausgelassen.json"}
+{"am":"2026-12-20T04:10:25.764Z","quelle":"beleg-lesen","schwere":"hinweis","text":"44 Belege ohne Fundstelle — von Hand prüfen","datei2":"daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md"}

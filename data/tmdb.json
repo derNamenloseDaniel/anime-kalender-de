@@ -5011,5 +5011,301 @@
       "primevideo"
     ],
     "inhaltAm": "2026-12-14"
+  },
+  "auto-4224-disc": {
+    "tmdbId": 42916,
+    "fsk": 12,
+    "inhaltAm": "2026-12-20"
+  },
+  "auto-171018-disc": {
+    "tmdbId": 240411,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Prime Video",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Prime Video with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Aniverse Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Animation Digital Network",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Anime Digital Network Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "buy"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "primevideo",
+      "crunchyroll",
+      "adn"
+    ],
+    "inhaltAm": "2026-12-20"
+  },
+  "aoashi-staffel-2-crunchyroll-de-2026-10-25": {},
+  "die-biene-maja-staffel-1-rtlplus": {
+    "tmdbId": 10620,
+    "fsk": 0,
+    "justwatchUrl": "https://www.themoviedb.org/tv/10620-mitsubachimayano-mao-xian/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Amazon Prime Video",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Prime Video with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "RTL+ Max Amazon Channel",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "buy"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "buy"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "buy"
+      },
+      {
+        "name": "Videoload",
+        "kind": "buy"
+      }
+    ],
+    "providers": [
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-20"
+  },
+  "evangelion-1-11-netflix": {
+    "tmdbId": 15137,
+    "fsk": 12,
+    "justwatchUrl": "https://www.themoviedb.org/movie/15137-evuangerion-xin-ju-chang-ban-xu/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-20"
+  },
+  "evangelion-2-22-netflix": {
+    "tmdbId": 22843,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/movie/22843-evuangerion-xin-ju-chang-ban-po/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-20"
+  },
+  "evangelion-3-33-netflix": {
+    "tmdbId": 75629,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/movie/75629-q/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-20"
+  },
+  "evangelion-3-0-1-01-netflix": {
+    "tmdbId": 283566,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/movie/283566-shin-evuangerion-ju-chang-ban/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Apple TV Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      },
+      {
+        "name": "MagentaTV",
+        "kind": "rent"
+      },
+      {
+        "name": "maxdome Store",
+        "kind": "rent"
+      },
+      {
+        "name": "Videoload",
+        "kind": "rent"
+      },
+      {
+        "name": "Freenet meinVOD",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "netflix",
+      "primevideo"
+    ],
+    "inhaltAm": "2026-12-20"
+  },
+  "sword-art-online-alicization-netflix": {},
+  "sword-art-online-war-of-underworld-netflix": {},
+  "sword-art-online-war-of-underworld-part-2-netflix": {},
+  "kishibe-rohan-netflix-2021": {
+    "tmdbId": 118443,
+    "justwatchUrl": "https://www.themoviedb.org/tv/118443-an-bian-lu-ban-ha-dong-kanai/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Netflix",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Netflix Standard with Ads",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "netflix"
+    ],
+    "inhaltAm": "2026-12-20"
   }
 }

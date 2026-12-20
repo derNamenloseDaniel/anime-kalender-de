@@ -1,10 +1,10 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2026-12-18. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2026-12-20. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-107 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+114 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
@@ -26,8 +26,6 @@ Stand: 2026-12-18. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-04, 2026-12 (Monat) | ? | – unklar | [ProSieben MAXX zeigt »Wandering Witch: Elainas Reise« als TV-Premiere](https://www.anime2you.de/news/1066039/prosieben-maxx-zeigt-wandering-witch-elainas-reise/) |
 | 2026-12-23, 2026-12 (Monat) | disneyplus | – unklar | [Starttermin der zweiten »Disney Twisted-Wonderland«-Staffel + Visual](https://www.anime2you.de/news/1065177/disney-twisted-wonderland-staffel-2-starttermin/) |
 | 2026-12 (Monat) | kino | – unklar | [»Umamusume: Pretty Derby – Beginning of a New Era« kommt ins Kino](https://www.anime2you.de/news/1064556/umamusume-pretty-derby-film-im-kino/) |
-| 2026-12-19 | ? | – unklar | [ProSieben MAXX streicht bald fünf Anime-Sendeplätze](https://www.anime2you.de/news/1083452/prosieben-maxx-streicht-fuenf-anime-sendeplaetze/) |
-| 2026-12-19 | netflix | ✅ zugesagt | [Netflix entfernt zwei Anime-Serien aus seinem Katalog](https://www.anime2you.de/news/1079929/netflix-entfernt-reincarnated-as-a-sword-und-mehr/) |
 | 2026-12-20 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 51/2026](https://www.anime2you.de/news/1084925/tv-guide-51-2026/) |
 | 2026-12-24 | netflix | – unklar | [Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer](https://www.anime2you.de/news/1083496/grotesqqque-erscheint-auf-netflix/) |
 | 2026-12-24 | ? | – unklar | [RTL ZWEI zeigt »Das letzte Einhorn« auch an Weihnachten 2026](https://www.anime2you.de/news/1080346/das-letzte-einhorn-weihnachten-2026-termine/) |
@@ -38,6 +36,7 @@ Stand: 2026-12-18. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2026-12-31 | ? | – unklar | [ProSieben MAXX zeigt sieben Anime-Filme an Silvester 2026](https://www.anime2you.de/news/1079536/prosieben-maxx-silvester-2026-filme/) |
 | 2026-12-31 | rtlplus | ✅ zugesagt | [RTL+ entfernt drei Anime-Serien aus seinem Programm](https://www.anime2you.de/news/1078716/rtl-plus-entfernt-naruto-und-mehr/) |
 | 2026-12-31 | ? | – unklar | [Termin von »Wazamonogatari: Karen Ogre« steht fest + Trailer](https://www.anime2you.de/news/1077302/termin-von-wazamonogatari-karen-ogre/) |
+| 2027-01-15, 2027-01 (Monat) | ? | – unklar | [ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere](https://www.anime2you.de/news/1087061/call-of-the-night-staffel-2-auf-prosieben-maxx/) |
 | 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Deutscher Synchro-Trailer zu »Witch on the Holy Night« + Kinoplakat](https://www.anime2you.de/news/1084050/witch-on-the-holy-night-synchro-trailer/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Episodenanzahl der zweiten »World’s Finest Assassin«-Staffel](https://www.anime2you.de/news/1084002/worlds-finest-assassin-staffel-2-episodenanzahl/) |
 | 2027-01-10, 2027-01 (Monat) | netflix, aniverse | ❌ nur Originalton | [Netflix zeigt zweite »Akane-banashi«-Staffel im Simulcast + Teaser](https://www.anime2you.de/news/1080596/netflix-zeigt-akane-banashi-staffel-2-im-simulcast/) |
@@ -48,8 +47,9 @@ Stand: 2026-12-18. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt zweite »Medaka Kuroiwa«-Staffel im Simulcast](https://www.anime2you.de/news/1070341/medaka-kuroiwa-staffel-2-crunchyroll/) |
 | 2027-01 (Monat) | netflix | ❌ nur Originalton | [Netflix zeigt Slice-of-Life-Anime »Hirayasumi« im Simulcast + Teaser](https://www.anime2you.de/news/1069203/netflix-zeigt-hirayasumi-im-simulcast/) |
 | 2027-01 (Monat) | crunchyroll | – unklar | [Crunchyroll zeigt dritte »Mashle«-Staffel im Simulcast](https://www.anime2you.de/news/1064990/crunchyroll-dritte-mashle-staffel/) |
+| 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Neuer Teaser zum deutschen Kinostart von »Witch on the Holy Night«](https://www.anime2you.de/news/1064788/witch-on-the-holy-night-kinostart-neuer-teaser/) |
 
-… und 67 weitere.
+… und 74 weitere.
 
 Dazu 64 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
@@ -57,52 +57,52 @@ Dazu 64 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
-| adn | 16.0 Tage her | 0 |
-| adn-catalog | 3.9 Tage her | 123 |
-| adn-news | 0.1 Tage her | 58 |
-| anilist-voices | 4.0 Tage her | 0 |
-| anime-offline-database | 4.0 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 84 |
-| anisearch | 0.9 Tage her | 13 |
-| anisearch-cover-eigen | 43.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 11991 |
-| anisearch-eintraege | 4.0 Tage her | 400 |
-| anisearch-folgen | 4.0 Tage her | 1799 |
-| anisearch-slugs | 4.0 Tage her | 14955 |
-| anisearch-zuordnung | 1.0 Tage her | 18563 |
-| ann-voices | 4.0 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 27 |
-| cartoon-folgen | 4.0 Tage her | 368 |
-| cartoon-reihen | 1.0 Tage her | 0 |
-| cartoons | 1.0 Tage her | 896 |
-| cinestar | 4.0 Tage her | 0 |
-| cr-einzelwerke | 34.5 Tage her | 1 |
-| cr-filmbloecke | 34.5 Tage her | 1 |
-| crunchyroll-dub | 0.5 Tage her | 1165 |
-| crunchyroll-neu | 0.0 Tage her | 249 |
-| crunchyroll-offene | 3.9 Tage her | 13 |
+| adn | 18.0 Tage her | 0 |
+| adn-catalog | 5.9 Tage her | 123 |
+| adn-news | 0.1 Tage her | 59 |
+| anilist-voices | 6.0 Tage her | 0 |
+| anime-offline-database | 6.0 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 91 |
+| anisearch | 0.9 Tage her | 11 |
+| anisearch-cover-eigen | 45.6 Tage her | 138 |
+| anisearch-dubs | 1.0 Tage her | 11992 |
+| anisearch-eintraege | 6.0 Tage her | 400 |
+| anisearch-folgen | 6.0 Tage her | 1799 |
+| anisearch-slugs | 6.0 Tage her | 14955 |
+| anisearch-zuordnung | 1.0 Tage her | 18567 |
+| ann-voices | 6.0 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 60 |
+| cartoon-folgen | 6.0 Tage her | 368 |
+| cartoon-reihen | 2.0 Tage her | 3 |
+| cartoons | 2.0 Tage her | 895 |
+| cinestar | 6.0 Tage her | 0 |
+| cr-einzelwerke | 36.5 Tage her | 1 |
+| cr-filmbloecke | 36.5 Tage her | 1 |
+| crunchyroll-dub | 0.6 Tage her | 1165 |
+| crunchyroll-neu | 0.0 Tage her | 254 |
+| crunchyroll-offene | 5.9 Tage her | 13 |
 | crunchyroll-woche | 0.1 Tage her | 61 |
-| justwatch-audio | 1.0 Tage her | 4 |
-| kinoheld | 4.0 Tage her | 0 |
-| kitsu-folgen | 4.0 Tage her | 2 |
-| link-check | 4.0 Tage her | 34 |
+| justwatch-audio | 2.0 Tage her | 45 |
+| kinoheld | 6.0 Tage her | 0 |
+| kitsu-folgen | 6.0 Tage her | 2 |
+| link-check | 6.0 Tage her | 34 |
 | messbelege | 0.1 Tage her | 0 |
-| motn | 5.0 Tage her | 2218 |
-| motn-changes | 0.0 Tage her | 61 |
-| rohfolgen | 3.9 Tage her | 0 |
-| rtlplus-folgen | 4.0 Tage her | 3 |
-| tmdb-banner | 4.0 Tage her | 3 |
-| tmdb-folgen | 4.0 Tage her | 1068 |
-| tmdb-kino | 4.0 Tage her | 2 |
-| tmdb-poster | 4.0 Tage her | 235 |
-| tmdb-titles | 4.0 Tage her | 400 |
+| motn | 7.0 Tage her | 2218 |
+| motn-changes | 0.0 Tage her | 56 |
+| rohfolgen | 0.1 Tage her | 0 |
+| rtlplus-folgen | 6.0 Tage her | 3 |
+| tmdb-banner | 6.0 Tage her | 3 |
+| tmdb-folgen | 6.0 Tage her | 1068 |
+| tmdb-kino | 6.0 Tage her | 2 |
+| tmdb-poster | 6.0 Tage her | 235 |
+| tmdb-titles | 6.0 Tage her | 400 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 2 |
-| tv-de | 42.2 Tage her | 0 |
-| tv-programm | 0.1 Tage her | 293 |
+| trailer | 2.0 Tage her | 2 |
+| tv-de | 44.2 Tage her | 0 |
+| tv-programm | 0.1 Tage her | 242 |
 | vorfaelle | 0.0 Tage her | 0 |
-| wikidata-imdb | 4.0 Tage her | 5399 |
-| wikidata-titel | 4.0 Tage her | 2 |
+| wikidata-imdb | 6.0 Tage her | 5399 |
+| wikidata-titel | 6.0 Tage her | 2 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
-| wikipedia-sprecher | 0.0 Tage her | 72 |
-| youtube-check | 4.0 Tage her | 2 |
+| wikipedia-sprecher | 0.0 Tage her | 74 |
+| youtube-check | 6.0 Tage her | 2 |

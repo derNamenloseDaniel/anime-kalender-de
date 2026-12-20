@@ -1,3 +1,24 @@
 {
-  "unsicher": []
+  "unsicher": [
+    {
+      "titleId": 20646,
+      "titel": "Inou Battle Within Everyday Life",
+      "plattform": "primevideo",
+      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c9667593-ba0f-4e6a-a5f0-a1de3d9b4338",
+      "anbieter": "Crunchyroll Amazon Channel",
+      "urteil": "unsicher",
+      "grund": "JustWatch-Befund veraltet",
+      "geprueftAm": "2026-11-19"
+    },
+    {
+      "titleId": 105190,
+      "titel": "Darwin’s Game",
+      "plattform": "primevideo",
+      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ff7803bf-9b4c-46aa-beee-abb5e2ccd76c",
+      "anbieter": "Crunchyroll Amazon Channel",
+      "urteil": "unsicher",
+      "grund": "JustWatch-Befund veraltet",
+      "geprueftAm": "2026-11-19"
+    }
+  ]
 }

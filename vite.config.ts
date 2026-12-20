@@ -6,6 +6,7 @@ import { eigeneKennungen, uebersetzteKopie } from './tools/vite-kennungen.ts'
 import { datenKennung } from './tools/daten-kennung.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen, schreibeDateienInMeta } from './tools/daten-kennungen.ts'
 import { vorladeSkript } from './tools/vite-vorladen.ts'
+import { kopfBilder } from './tools/vite-vorladen-bilder.ts'
 import { iconKennungen } from './tools/icon-kennung.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -91,9 +92,11 @@ function datenVorladen() {
       }
       /* Die Kopfdatei der Datenbank gilt am Tag ihres Baus und am Tag danach (`kopfGiltHeute`). */
       let datenbank: { von: string; bis: string } | undefined
+      let bilder: ReturnType<typeof kopfBilder> = []
       try {
         const k = JSON.parse(readFileSync(new URL('./public/data/datenbank-kopf.json', import.meta.url), 'utf8'))
         if (typeof k?.stand === 'string') datenbank = { von: k.stand, bis: addDays(k.stand, 1) }
+        if (Array.isArray(k?.titles)) bilder = kopfBilder(k.titles)
       } catch {
         // Ohne Kopfdatei startet die Datenbank aus den vollen Dateien.
       }
@@ -105,7 +108,7 @@ function datenVorladen() {
       } catch {
         // Ohne Kopfdatei startet die Saison aus den vollen Dateien.
       }
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison })}\n  </head>`)
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder })}\n  </head>`)
     },
   }
 }

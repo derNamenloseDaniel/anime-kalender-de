@@ -75,6 +75,7 @@
         "netflix-uebernahme.js",
         "netflix-stand.js",
         "netflix-randvoll.js",
+        "netflix-grenzsuche.js",
         "netflix-seitentreue.js",
         "netflix-erledigt-ziel.js",
         "netflix-nachricht.js",

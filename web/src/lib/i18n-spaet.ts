@@ -162,6 +162,11 @@ export const TEXTE_SPAET = {
   'detail.dubDeMehr': 'Fg. {bereiche} +{n} Bereiche',
   'detail.dubOhneTonZeile': 'Anbieter führt auch die Episoden {bereiche}, allerdings ohne deutsche Synchro.',
   'detail.dubOhneTonEine': 'Anbieter führt auch die Episode {bereiche}, allerdings ohne deutsche Synchro.',
+  /* `*…*` markiert das tragende Wort (Akzentfarbe); Nummernsprung des Anbieters, keine Folge fehlt (20.12.2026). */
+  'detail.nummernLueckeKeine': 'Keine Folge fehlt.',
+  'detail.nummernLueckeEine': '{anbieter} lässt die Nummer *{nummern}* aus: {anbieter}-Folge *{anbieterFolge}* ist Folge *{unsereFolge}*.',
+  'detail.nummernLueckeBereich': '{anbieter} lässt die Nummern *{nummern}* aus: {anbieter}-Folge *{anbieterFolge}* ist Folge *{unsereFolge}*.',
+  'detail.nummernLueckeMehrere': '{anbieter} lässt die Nummern *{nummern}* aus, seine Zählung springt dort.',
   'detail.dubNichtImAngebot': 'Nicht im Angebot: {bereiche}',
   'detail.dubFromTitel': 'Deutscher Ton ab Folge {n}',
   'detail.gruppeSpecials': 'Specials & OVAs',

@@ -1,6 +1,6 @@
 import { test, expect } from 'claude-code/testing'
 
-import { aenderung, lesePrs, zielZustand } from './ziel-status'
+import { aenderung, kurzThema, lesePrs, zielZustand } from './ziel-status'
 import type { ZielPr } from './ziel-status'
 
 // Fester Zeitpunkt: 13.12.2026 16:45 Berlin.
@@ -39,15 +39,15 @@ test('Fehlerfrei (Code): offener PR in 24 h bewegt ist aktiv, Datum = Anlage; gr
   const z = zielZustand('3-fehlerfrei', k)
   expect(z.status).toBe('aktiv')
   // angelegt vor 50 h (11.12. 14:45 Berlin), zuletzt bewegt vor 1 h
-  expect(z.aktiv).toEqual({ datum: '11.12.', thema: '#6767 Folge von heute, Zähler einig' })
+  expect(z.aktiv).toEqual({ datum: '11.12. 14:45', thema: 'Folge von heute' })
   expect(z.zuletzt).toBeNull()
-  // ohne den PR: die stand.md-Zeile, ungekürzt
-  expect(zielZustand('3-fehlerfrei', { ...k, prs: [] }).aktiv).toEqual({ datum: '13.12.', thema: 'Pille „Fg. 1–11“ trotz Folge 12 seit 15:30' })
+  // ohne den PR: die stand.md-Zeile, nur Datum (sie trägt keine Uhrzeit), Kurzthema
+  expect(zielZustand('3-fehlerfrei', { ...k, prs: [] }).aktiv).toEqual({ datum: '13.12.', thema: 'Pille' })
 })
 
-test('Autonomie: frische In-Arbeit-Zeile, letzter Merge 30 h her = gelb (keine Code-Bewegung); zuletzt = jüngster Merge, ungekürzt', () => {
+test('Autonomie: frische In-Arbeit-Zeile, letzter Merge 30 h her = gelb (keine Code-Bewegung); zuletzt = jüngster Merge mit Uhrzeit und Kurzthema', () => {
   const z = zielZustand('2-autonomie', k)
-  expect([z.status, z.aktiv?.datum, z.zuletzt]).toEqual(['geplant', '12.12.', '12.12. #6770 Halt erst nach Wiederholung'])
+  expect([z.status, z.aktiv?.datum, z.zuletzt]).toEqual(['geplant', '12.12.', '12.12. 10:45 Halt erst'])
   // Merge 26 h her, frische Zeile → gelb; Merge 23 h her → grün
   const merge = (h: number) => zielZustand('2-autonomie', { ...k, prs: [pr(1, 'x', 'ziel-autonomie', 'MERGED', h)] }).status
   expect([merge(26), merge(23)]).toEqual(['geplant', 'aktiv'])
@@ -58,7 +58,7 @@ test('Autonomie: frische In-Arbeit-Zeile, letzter Merge 30 h her = gelb (keine C
 
 test('Volle Daten: Merge < 24 h = grün; ohne PR: Als-Nächstes von heute = gelb; ohne frische Zeile = rot', () => {
   const z = zielZustand('1-volle-daten', k)
-  expect([z.status, z.aktiv, z.zuletzt]).toEqual(['aktiv', null, '13.12. #6701 Belege Herbst'])
+  expect([z.status, z.aktiv, z.zuletzt]).toEqual(['aktiv', null, '13.12. 13:45 Belege Herbst'])
   expect(zielZustand('1-volle-daten', { ...k, prs: [] }).status).toBe('geplant')
   const ohne = zielZustand('1-volle-daten', { ...k, prs: [], stand: STAND.replace(/^- .*Neues Daten-Thema.*$/m, '') })
   expect(ohne.status).toBe('rot')
@@ -110,4 +110,14 @@ test('lesePrs: frisch (letzter Erfolg ≤ 1 h) gilt; zu alt, ohne stand, kaputt 
   expect(lesePrs(JSON.stringify({ t: JETZT, prs: [] }), JETZT)).toBeNull()
   expect(lesePrs('kaputt', JETZT)).toBeNull()
   expect(lesePrs(JSON.stringify({ t: JETZT, stand: JETZT }), JETZT)).toBeNull()
+})
+
+test('kurzThema: höchstens drei Wörter bis zum ersten Satzzeichen, ohne PR-Nummer und ohne Füllwort am Ende', () => {
+  expect(kurzThema('feat(extension): Netflix-Grenzsuche statt Volllauf (Black Clover 4 statt 170 Messungen)')).toBe('Netflix-Grenzsuche')
+  expect(kurzThema('docs(orchester): Bauer-Worktrees ohne eigenen Commit sofort räumen')).toBe('Bauer-Worktrees')
+  expect(kurzThema('fix(zug): Nachzug main, Manifest-Konflikt aufgelöst')).toBe('Nachzug main')
+  expect(kurzThema('#7555 Umwandlung Rohbestand Lückenliste je Anbieter')).toBe('Umwandlung Rohbestand Lückenliste')
+  expect(kurzThema('Wächter: Folge — von heute')).toBe('Folge')
+  expect(kurzThema('Liste von 12')).toBe('Liste')
+  expect(kurzThema('Kurz')).toBe('Kurz')
 })

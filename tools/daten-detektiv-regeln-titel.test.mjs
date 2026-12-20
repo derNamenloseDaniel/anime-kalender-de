@@ -74,26 +74,41 @@ const wege = (b) => wegFelder({ ...leer, ...b })
   assert.match(r.treffer[0].text, /bis Folge 13 bei 11 Folgen/)
 }
 {
-  // sharedWith gegen Zahl der Adressnutzer (ohneSynchro zählt mit, wird selbst nicht geprüft)
+  // sharedWith gegen Zahl der Adressnutzer im Hauptbestand (wie `geteiltVermerkAbweichungen`): Titel hinter dem Toggle und Wege ohne Adresse zählen nicht mit
   const r = wege({
     titles: [
-      titel(1, { streams: [weg('gemeinsam', { sharedWith: 3 })] }),
-      titel(2, { streams: [weg('gemeinsam', { sharedWith: 3 })] }),
+      titel(1, { streams: [weg('gemeinsam', { sharedWith: 2 })] }),
+      titel(2, { streams: [weg('gemeinsam', { sharedWith: 2 })] }),
       titel(3, { streams: [weg('falsch', { sharedWith: 3 })] }),
       titel(4, { streams: [weg('falsch', { sharedWith: 3 })] }),
       titel(5, { streams: [weg('ohne-angabe')] }),
       titel(6, { streams: [weg('ohne-angabe')] }),
       titel(7, { streams: [weg('einzeln', { sharedWith: 5 })] }),
       titel(8, { streams: [weg('einzeln2')] }),
+      titel(9, { streams: [weg('')] }),
+      titel(10, { streams: [weg('')] }),
+      titel(11, { streams: [weg('toggle', { sharedWith: 2 })] }),
+      titel(12, { streams: [weg('toggle', { sharedWith: 2 })] }),
     ],
-    ohneSynchro: [titel(90, { streams: [weg('gemeinsam', { sharedWith: 9 })] })],
+    ohneSynchro: [titel(90, { streams: [weg('gemeinsam'), weg('toggle')] }), titel(91, { streams: [weg('toggle')] })],
   })
-  assert.deepEqual(keys(r), ['3|falsch|shared', '4|falsch|shared', '5|ohne-angabe|shared', '6|ohne-angabe|shared'], 'gemeinsam: 2 + 1 hinter dem Toggle = 3 stimmt; falsch: 2 Nutzer, sharedWith 3 weicht ab; fehlende Angabe bei 2 Nutzern weicht ab')
+  assert.deepEqual(keys(r), ['3|falsch|shared', '4|falsch|shared', '5|ohne-angabe|shared', '6|ohne-angabe|shared', '7|einzeln|shared'], 'gemeinsam und toggle: 2 im Hauptbestand, sharedWith 2 stimmt (Titel hinter dem Toggle zählen nicht); falsch: 2 Nutzer, sharedWith 3 weicht ab; fehlende Angabe bei 2 Nutzern weicht ab; Vermerk an Einzelnutzer weicht ab')
   assert.match(r.treffer[0].text, /Prime-Adresse bedient 2 Titel, sharedWith sagt 3/)
   assert.match(r.treffer[2].text, /sharedWith sagt nichts/)
-  assert.equal(r.treffer.some((t) => t.schluessel.startsWith('90|')), false, 'Einträge hinter dem Toggle werden nicht selbst geprüft')
-  assert.equal(r.treffer.some((t) => t.schluessel.startsWith('7|')), false, 'Einzelnutzer mit sharedWith ≠ 1 ist kein Treffer')
-  assert.equal(r.geprueft, 8, 'Nenner nur Hauptbestand')
+  assert.equal(r.treffer.some((t) => t.schluessel.startsWith('90|') || t.schluessel.startsWith('91|')), false, 'Einträge hinter dem Toggle werden nicht selbst geprüft')
+  assert.equal(r.treffer.some((t) => t.schluessel.startsWith('8|')), false, 'Einzelnutzer ohne Vermerk ist kein Treffer')
+  assert.match(r.treffer[4].text, /bedient 1 Titel, sharedWith sagt 5/, 'ein übrig gebliebener Vermerk an einem Einzelnutzer ist ein Fund (wie die harte Prüfung)')
+  assert.equal(r.treffer.some((t) => /^(9|10)\|/.test(t.schluessel)), false, 'Wege ohne Adresse teilen nichts, auch wenn zwei Titel eine leere Adresse tragen')
+  assert.equal(r.geprueft, 12, 'Nenner nur Hauptbestand')
+}
+{
+  // Negativfall: ein Titel hinter dem Toggle macht den falschen Vermerk nicht richtig (2 im Hauptbestand, sharedWith 3 = 2 + 1 dahinter bleibt ein Fund)
+  const r = wege({
+    titles: [titel(1, { streams: [weg('g', { sharedWith: 3 })] }), titel(2, { streams: [weg('g', { sharedWith: 3 })] })],
+    ohneSynchro: [titel(90, { streams: [weg('g')] }), titel(91, { streams: [weg('g')] })],
+  })
+  assert.deepEqual(keys(r), ['1|g|shared', '2|g|shared'], 'sharedWith zählt nur den Hauptbestand')
+  assert.match(r.treffer[0].text, /bedient 2 Titel, sharedWith sagt 3/)
 }
 {
   // gleiche Adresse, zwei Nutzer, sharedWith passt: kein Treffer

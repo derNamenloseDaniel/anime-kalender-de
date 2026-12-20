@@ -204,3 +204,72 @@ export function ursacheZeilen(seite, lauf, ursache) {
   const abrufe = ursache.abrufe.length ? `${seite} Lauf ${lauf} größte Abrufe bis LCP: ${ursache.abrufe.length}` : `${seite} Lauf ${lauf} größte Abrufe bis LCP: keine`
   return [kopf, abrufe, ...ursache.abrufe.map((a) => `  ${a.url}: ${a.bytes} B, Ende ${a.endeMs === undefined ? '–' : `${a.endeMs} ms`}`)].join('\n')
 }
+
+/** Höchstzahl der Glieder der kritischen Kette je Seite und Lauf in der Zeitleiste. */
+export const KETTE_ZEILEN = 8
+
+/** Teilzeiten des LCP in Berichtsreihenfolge: Schlüssel im Audit, Beschriftung im Protokoll. */
+const LCP_PHASEN = [['timeToFirstByte', 'TTFB'], ['resourceLoadDelay', 'Ladeverzug'], ['resourceLoadDuration', 'Ladedauer'], ['elementRenderDelay', 'Renderverzug']]
+
+/**
+ * Teilzeiten des LCP (ms, gerundet) aus der Tabelle des Audits `lcp-breakdown-insight`; `undefined`, wenn der Bericht die Tabelle nicht trägt (nie 0).
+ * Ein Teil, den Lighthouse weglässt (Text-LCP ohne Abruf: kein Ladeverzug, keine Ladedauer), fehlt auch hier als Schlüssel.
+ */
+export function lcpPhasen(bericht) {
+  const tab = (bericht.audits?.['lcp-breakdown-insight']?.details?.items ?? []).find((e) => e?.type === 'table')
+  if (!tab?.items?.length) return undefined
+  const phasen = {}
+  for (const [id] of LCP_PHASEN) {
+    const zeile = tab.items.find((i) => i.subpart === id)
+    if (typeof zeile?.duration === 'number') phasen[id] = Math.round(zeile.duration)
+  }
+  return Object.keys(phasen).length ? phasen : undefined
+}
+
+/** Adresse für das Protokoll: ohne Abfrage- und Fragmentteil, ohne Ursprung (Pfad), über 80 Zeichen in der Mitte gekürzt. */
+export function kurzeUrl(url) {
+  const pfad = String(url ?? '').replace(/[?#].*$/, '').replace(/^[a-z]+:\/\/[^/]+/i, '') || '/'
+  return pfad.length > 80 ? `${pfad.slice(0, 40)}…${pfad.slice(-39)}` : pfad
+}
+
+/** Die längste Kette des Abhängigkeitsbaums: je Ebene das Kind mit `isLongest`, sonst das mit dem spätesten Ende. */
+function laengsteKette(knoten) {
+  const aus = []
+  let ebene = Object.values(knoten ?? {})
+  while (ebene.length) {
+    const naechster = ebene.find((k) => k.isLongest) ?? [...ebene].sort((x, y) => (y.navStartToEndTime ?? 0) - (x.navStartToEndTime ?? 0))[0]
+    aus.push(naechster)
+    ebene = Object.values(naechster.children ?? {})
+  }
+  return aus
+}
+
+/**
+ * Die längste kritische Kette (Audit `network-dependency-tree-insight`, beobachtet) mit Start, Ende und Vorrang je Glied aus `network-requests`
+ * (Zuordnung über die volle Adresse; ohne Treffer bleiben die drei leer, nie 0). `navEndeMs` ist das Ende laut Baum (ab Navigationsbeginn).
+ * Höchstens `anzahl` Glieder; `undefined`, wenn der Bericht keinen Baum trägt. Die simulierten Lantern-Zeiten stehen nicht im JSON-Bericht.
+ */
+export function kritischeKette(bericht, anzahl = KETTE_ZEILEN) {
+  const baum = (bericht.audits?.['network-dependency-tree-insight']?.details?.items ?? []).map((e) => e?.value).find((v) => v?.type === 'network-tree')
+  if (!baum) return undefined
+  const abrufe = new Map((bericht.audits?.['network-requests']?.details?.items ?? []).map((i) => [i.url, i]))
+  const zahl = (w) => (typeof w === 'number' ? Math.round(w) : undefined)
+  return laengsteKette(baum.chains).slice(0, anzahl).map((k) => {
+    const a = abrufe.get(k.url)
+    return { url: kurzeUrl(k.url), bytes: k.transferSize, startMs: zahl(a?.networkRequestTime), endeMs: zahl(a?.networkEndTime), vorrang: a?.priority, navEndeMs: zahl(k.navStartToEndTime) }
+  })
+}
+
+/** Zeitleiste eines Berichts (nur mit `--zeitleiste`): LCP-Teilzeiten und längste kritische Kette; fehlende Angaben bleiben `undefined`. */
+export const zeitleiste = (bericht) => ({ phasen: lcpPhasen(bericht), kette: kritischeKette(bericht) })
+
+/** Protokollzeilen eines Laufs: Kopf (beobachtet, nicht simuliert), Teilzeiten, Kette; fehlt eine Angabe, steht dort „Zeitleiste nicht im Bericht“. */
+export function zeitleisteZeilen(seite, lauf, z) {
+  const praefix = `${seite} Lauf ${lauf} Zeitleiste`
+  const ms = (w) => (w === undefined ? '–' : `${w} ms`)
+  const phasen = z.phasen ? LCP_PHASEN.map(([id, name]) => `${name} ${ms(z.phasen[id])}`).join(', ') : 'Zeitleiste nicht im Bericht'
+  const kette = z.kette
+    ? [`${praefix} kritische Kette: ${z.kette.length} Glieder`, ...z.kette.map((k) => `  ${k.url}: Start ${ms(k.startMs)}, Ende ${ms(k.endeMs)}, Vorrang ${k.vorrang ?? '–'}, ${k.bytes ?? '–'} B, Kettenende ${ms(k.navEndeMs)}`)]
+    : [`${praefix} kritische Kette: Zeitleiste nicht im Bericht`]
+  return [`${praefix} (beobachtet; die simulierte Lantern-Zeitleiste steht nicht im JSON-Bericht)`, `${praefix} LCP-Phasen: ${phasen}`, ...kette].join('\n')
+}

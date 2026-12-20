@@ -17,6 +17,8 @@ export const ERZEUGTE_DATEIEN = [
   'adn.json',
   'akibapass-sprache.json',
   'amazon-gti-belegt.json',
+  'anbieter-luecken.json',
+  'anbieter-roh.json',
   'anbieter-staffeln.json',
   'anbieter-vorschlaege.json',
   'anilist-cover-masse.json',

@@ -60,6 +60,16 @@ assert.equal(rest.text, man('4.32.4').replace('"x"', '"anderer-name"'), 'der Res
 assert.equal(anhebungRot(man('4.0.1'), man('4.0.1')), null)
 assert.equal(anhebungRot(man('4.0.1'), man('4.0.2')) !== null, true)
 assert.equal(anhebungRot(null, man('4.0.2')), null, 'Manifest neu im PR')
+// Nachzug-Ausgleich (E152): Senkung auf den Wert von origin/main ist die einzige erlaubte Änderung.
+assert.equal(anhebungRot(man('4.33.0'), man('4.32.284'), man('4.32.284')), null, 'Senkung auf main-Wert grün')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.200'), man('4.32.284')), null, 'Senkung auf anderen Wert rot')
+assert.notEqual(anhebungRot(man('4.32.284'), man('4.33.0'), man('4.33.0')), null, 'Anhebung rot, auch auf main-Wert')
+assert.notEqual(anhebungRot(man('4.32.284'), man('4.32.285'), man('4.32.285')), null, 'Anhebung auf main-Wert rot')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.284'), null), null, 'main nicht lesbar rot')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.284')), null, 'ohne main-Angabe rot')
+assert.notEqual(anhebungRot(man('4.33.0'), man('4.32.284'), '{}'), null, 'main ohne Version rot')
+assert.equal(anhebungRot(man('4.10.0'), man('4.9.5'), man('4.9.5')), null, 'Vergleich zählt Zahlen, nicht Text')
+assert.equal(anhebungRot(man('4.9.5'), man('4.10.0'), man('4.10.0')) !== null, true, 'Zahlenvergleich: 4.10.0 ist höher als 4.9.5')
 
 // Prozess im Wegwerf-Repo
 const wurzel = mkdtempSync(join(tmpdir(), 'extension-version-'))
@@ -123,6 +133,26 @@ try {
     const v = ruf(w, 'pr-vorpruefung.mjs', '--titel', 't', '--text', 'extension/a.js geändert. Patch Notes: keine – Technik')
     assert.equal(v.status, erwartet, `${name}: ${v.stdout}${v.stderr}`)
     if (hebt) assert.match(v.stderr, /Version 4\.32\.2 -> 4\.32\.3 im PR angehoben/)
+  }
+  // Nachzug-Ausgleich (E152, Auflage A1): Basis origin/zug steht auf 4.33.0, origin/main auf 4.32.284; der Wert von main wird auch bei Basis zug gelesen
+  for (const [name, wert, erwartet] of [['ausgleich-main', '4.32.284', 0], ['ausgleich-anderer', '4.32.200', 1]]) {
+    const w = repo(name)
+    git(w, 'checkout', '-q', '-b', 'zug')
+    writeFileSync(join(w, 'extension/manifest.json'), man('4.33.0'))
+    git(w, 'commit', '-qam', 'zug hob an')
+    git(w, 'update-ref', 'refs/remotes/origin/zug', 'HEAD')
+    git(w, 'checkout', '-q', 'main')
+    writeFileSync(join(w, 'extension/manifest.json'), man('4.32.284'))
+    git(w, 'commit', '-qam', ZAEHLER_BETREFF)
+    git(w, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
+    git(w, 'remote', 'add', 'origin', w)
+    git(w, 'checkout', '-q', '-b', 'fix/x', 'zug')
+    writeFileSync(join(w, 'extension/a.js'), '2\n')
+    writeFileSync(join(w, 'extension/manifest.json'), man(wert))
+    git(w, 'commit', '-qam', 'pr')
+    const v = spawnSync(process.execPath, [join(tools, 'pr-vorpruefung.mjs'), '--titel', 't', '--text', 'extension/a.js extension/manifest.json geändert. Patch Notes: keine – Technik'], { cwd: w, encoding: 'utf8', timeout: 120000, env: { ...process.env, ZUG_SCHALTER_DATEI: schalterAus, PR_BASIS: 'zug' } })
+    assert.equal(v.status, erwartet, `${name}: ${v.stdout}${v.stderr}`)
+    if (erwartet === 1) assert.match(v.stderr, /Version 4\.33\.0 -> 4\.32\.200 im PR angehoben/)
   }
   // main hat nach der Abzweigung gezählt, der PR rührt das Manifest nicht an: grün (Vergleich an der Merge-Basis)
   const m = repo('pr-main-weiter')

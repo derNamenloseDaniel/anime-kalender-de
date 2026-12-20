@@ -33,30 +33,47 @@ const LCP_AUDITS = {
   },
 }
 
-const bericht = (lcp, cache = false, daten = false, element) => ({
+// Zeitleiste (N-844): Form von Lighthouse 13.6.0 wie in tools/lighthouse-urteil.test.mjs (Kommentar dort, Quelle: Audits lcp-breakdown-insight und network-dependency-tree-insight im Paket).
+// Fall A: Kette Dokument → Banner, `network-requests` trägt Start, Ende, Vorrang. Fall B: Text-LCP ohne Ladeverzug und Ladedauer, Baum fehlt (Negativfall).
+const ZEIT_AUDITS = {
+  A: {
+    'lcp-breakdown-insight': { details: { type: 'list', items: [{ type: 'table', items: [{ subpart: 'timeToFirstByte', duration: 12.4 }, { subpart: 'resourceLoadDelay', duration: 300.6 }, { subpart: 'resourceLoadDuration', duration: 450 }, { subpart: 'elementRenderDelay', duration: 5 }] }] } },
+    'network-dependency-tree-insight': { details: { type: 'list', items: [{ type: 'list-section', value: { type: 'network-tree', chains: { r1: { url: 'http://x/index.html?v=1', navStartToEndTime: 100, transferSize: 5000, isLongest: true, children: { r2: { url: 'http://x/img/banner.jpg', navStartToEndTime: 900, transferSize: 205000, isLongest: true, children: {} } } } }, longestChain: { duration: 900 } } }] } },
+  },
+  B: {
+    'lcp-breakdown-insight': { details: { type: 'list', items: [{ type: 'table', items: [{ subpart: 'timeToFirstByte', duration: 20 }, { subpart: 'elementRenderDelay', duration: 33.3 }] }] } },
+  },
+}
+const ZEIT_ABRUFE = {
+  A: [{ url: 'http://x/index.html?v=1', transferSize: 5000, networkRequestTime: 0.4, networkEndTime: 99.6, priority: 'VeryHigh', resourceSize: 5000 }, { url: 'http://x/img/banner.jpg', transferSize: 205000, networkRequestTime: 410.5, networkEndTime: 899.5, priority: 'High', resourceSize: 205000 }],
+  B: [],
+}
+
+const bericht = (lcp, cache = false, daten = false, element, zeit) => ({
   audits: {
+    ...(zeit ? ZEIT_AUDITS[zeit] : {}),
     ...(element ? { 'lcp-breakdown-insight': LCP_AUDITS[element]['lcp-breakdown-insight'] } : {}),
     'largest-contentful-paint': { numericValue: lcp },
     'cumulative-layout-shift': { numericValue: 0.001 },
     'total-blocking-time': { numericValue: 50 },
     'total-byte-weight': { numericValue: 600000 },
     metrics: { details: { items: [{ observedLargestContentfulPaint: 400 }] } },
-    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }, ...(daten ? [{ url: 'http://x/data/titles.json?v=abc', transferSize: 800000, networkRequestTime: 30, resourceSize: 4000000 }, { url: 'http://x/data/meta.json?v=abc', transferSize: 700, networkRequestTime: 30, resourceSize: 900 }] : []), ...(element ? LCP_AUDITS[element].extra : [])] } },
+    'network-requests': { details: { items: [{ url: 'http://x/klein.js', transferSize: 5, networkRequestTime: 10, resourceSize: 20 }, { url: 'http://x/gross.json', transferSize: cache ? 0 : 500000, networkRequestTime: 20, resourceSize: 2000000 }, ...(daten ? [{ url: 'http://x/data/titles.json?v=abc', transferSize: 800000, networkRequestTime: 30, resourceSize: 4000000 }, { url: 'http://x/data/meta.json?v=abc', transferSize: 700, networkRequestTime: 30, resourceSize: 900 }] : []), ...(element ? LCP_AUDITS[element].extra : []), ...(zeit ? ZEIT_ABRUFE[zeit] : [])] } },
   },
   categories: { performance: { score: 0.99 }, accessibility: { score: 1 }, 'best-practices': { score: 1 }, seo: { score: 1 } },
   environment: { benchmarkIndex: 2000 },
 })
 
 /** Ein Lauf des Skripts; `wurzel` ist ein Wegwerf-Repo mit Kopie der Werkzeuge (Ratsche liest `HEAD^1` dort), `pr` setzt das PR-Ereignis. */
-function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element, dist } = {}) {
+function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element, dist, zeit, zeitleiste = false } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
-  writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten, element)))
+  writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten, element, zeit)))
   const env = { ...process.env, PATH: `${ordner}${path.delimiter}${process.env.PATH}`, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
   delete env.GITHUB_EVENT_NAME
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
   if (scheitern) env.LH_SCHEITERN = '1'
   const ausgabe = path.join(ordner, `${fall}-ergebnis.json`)
-  const r = spawnSync(process.execPath, [path.join(wurzel, 'tools', 'lighthouse-messen.mjs'), ...(dist ? ['--dist', dist] : ['--basis', 'http://127.0.0.1:9/']), '--profil', 'pr', '--n', '2', '--ausgabe', ausgabe], { env, encoding: 'utf8', timeout: 60000 })
+  const r = spawnSync(process.execPath, [path.join(wurzel, 'tools', 'lighthouse-messen.mjs'), ...(dist ? ['--dist', dist] : ['--basis', 'http://127.0.0.1:9/']), '--profil', 'pr', '--n', '2', ...(zeitleiste ? ['--zeitleiste'] : []), '--ausgabe', ausgabe], { env, encoding: 'utf8', timeout: 60000 })
   return { ...r, ausgabe, aufrufe: existsSync(env.LH_AUFRUFE) ? readFileSync(env.LH_AUFRUFE, 'utf8').trim().split('\n') : [], md: existsSync(env.GITHUB_STEP_SUMMARY) ? readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8') : '' }
 }
 
@@ -173,7 +190,27 @@ try {
   const mitBau = lauf('mit-bau', 900, { dist: distOhne })
   assert.equal(mitBau.status, 0, `Seitenbau da: Messung läuft\n${mitBau.stdout}${mitBau.stderr}`)
   assert.equal(mitBau.aufrufe.length, 2 * Object.keys(SEITEN).length, 'alle Seiten gemessen')
+
+  // Zeitleiste (N-844): nur mit `--zeitleiste`; Fall A mit Kette, Fall B nur Teilzeiten (Baum fehlt), Fall ohne Audits (Negativfall); das Urteil bleibt (Exit 0).
+  const zA = lauf('zeit-a', 900, { zeit: 'A', zeitleiste: true })
+  assert.equal(zA.status, 0, `Zeitleiste ändert das Urteil nicht\n${zA.stdout}${zA.stderr}`)
+  assert.match(zA.stdout, /Titel Lauf 2 Zeitleiste \(beobachtet; die simulierte Lantern-Zeitleiste steht nicht im JSON-Bericht\)\nTitel Lauf 2 Zeitleiste LCP-Phasen: TTFB 12 ms, Ladeverzug 301 ms, Ladedauer 450 ms, Renderverzug 5 ms\nTitel Lauf 2 Zeitleiste kritische Kette: 2 Glieder\n  \/index\.html: Start 0 ms, Ende 100 ms, Vorrang VeryHigh, 5000 B, Kettenende 100 ms\n  \/img\/banner\.jpg: Start 411 ms, Ende 900 ms, Vorrang High, 205000 B, Kettenende 900 ms\n/, 'Fall A: Kopf, Teilzeiten, Kette mit Start, Ende, Vorrang')
+  const zeitJson = JSON.parse(readFileSync(zA.ausgabe, 'utf8'))
+  assert.deepEqual(Object.keys(zeitJson.zeitleiste), Object.keys(SEITEN), 'Ausgabe-JSON: jede Seite hat ihre Zeitleiste')
+  assert.deepEqual(zeitJson.zeitleiste.Datenbank[1].phasen, { timeToFirstByte: 12, resourceLoadDelay: 301, resourceLoadDuration: 450, elementRenderDelay: 5 }, 'Teilzeiten im Ausgabe-JSON')
+  assert.equal(zeitJson.zeitleiste.Kalender[0].kette[1].url, '/img/banner.jpg', 'Kette im Ausgabe-JSON')
+  const zB = lauf('zeit-b', 900, { zeit: 'B', zeitleiste: true })
+  assert.match(zB.stdout, /Kalender Lauf 1 Zeitleiste LCP-Phasen: TTFB 20 ms, Ladeverzug –, Ladedauer –, Renderverzug 33 ms\nKalender Lauf 1 Zeitleiste kritische Kette: Zeitleiste nicht im Bericht\n/, 'Fall B: Text-LCP ohne Ladeschritte, Kette fehlt: klare Zeile')
+  const zOhne = lauf('zeit-ohne', 900, { zeitleiste: true })
+  assert.match(zOhne.stdout, /Titel Lauf 1 Zeitleiste LCP-Phasen: Zeitleiste nicht im Bericht\nTitel Lauf 1 Zeitleiste kritische Kette: Zeitleiste nicht im Bericht\n/, 'Negativfall: Angabe fehlt, nichts still übersprungen')
+  assert.equal(zOhne.stdout.split('\n').filter((z) => z.includes('Zeitleiste nicht im Bericht')).length, 2 * 2 * Object.keys(SEITEN).length, 'je Seite und Lauf zwei Meldungen')
+  // Gegenprobe ohne Schalter: keine Zeitleiste in Ausgabe und JSON; mit Schalter gleiche Ausgabe außer den Zeitleistenzeilen.
+  const ohneSchalter = lauf('zeit-aus', 900, { zeit: 'A' })
+  assert.doesNotMatch(ohneSchalter.stdout, /Zeitleiste/, 'ohne Schalter keine Zeitleistenzeile')
+  assert.equal('zeitleiste' in JSON.parse(readFileSync(ohneSchalter.ausgabe, 'utf8')), false, 'ohne Schalter kein Schlüssel im Ausgabe-JSON')
+  const ohneZeilen = (t) => t.split('\n').filter((z) => !/Zeitleiste|^  \/(index\.html|img\/banner\.jpg): Start/.test(z)).join('\n')
+  assert.equal(ohneZeilen(zA.stdout), ohneSchalter.stdout, 'mit Schalter: Ausgabe sonst byte-gleich zu ohne Schalter')
 } finally {
   rmSync(ordner, { recursive: true, force: true })
 }
-console.log('lighthouse-messen: 44 Zusicherungen ✓')
+console.log('lighthouse-messen: 55 Zusicherungen ✓')

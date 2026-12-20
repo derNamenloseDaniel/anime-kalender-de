@@ -5,7 +5,7 @@
   darf nichts dazukommen). Lädt laut Manifest vor `melder.js`.
 */
 /* Die Meldung einer Folge samt der Staffel, unter der sie lokal abgehakt wird. */
-globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, welt }) => {
+globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, grenze = null, welt }) => {
   const { reihe, stand, letztesMenue, durchlauf } = welt
   /*
     **Eine Randprobe kann ueber Staffelgrenzen laufen — die Folge weiss, wohin.**
@@ -45,7 +45,7 @@ globalThis.akNetflixRandMeldung = (f, { folgen, befund, bisNummer, gemessen, wel
           zwei Folgen gemessen und der Rest angenommen wurde. Sonst sieht
           eine Annahme später aus wie eine Messung.
         */
-        globalThis.akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer))),
+        globalThis.akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer)), grenze),
       /* Auch eine abgeleitete Folge bringt ihren Titel und ihre Felder mit — für die Zuordnung. */
       rohfolgen: [
         {

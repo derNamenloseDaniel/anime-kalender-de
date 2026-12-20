@@ -367,4 +367,23 @@ export default [
     },
     rules: { 'no-undef': 'error' },
   },
+  {
+    // Die Namen aus `amazon.js`, die die Kasten-Helfer über `with (welt)` erreichen (`AK_KASTEN_WELT`, in amazon.js gefüllt).
+    files: ['**/amazon-kasten.js'],
+    languageOptions: {
+      globals: {
+        debugLeisteZeichnen: 'readonly',
+        erwartungsMarke: 'readonly',
+        gesehen: 'readonly',
+        id: 'readonly',
+        istWeggelegt: 'readonly',
+        kastenZeile: 'readonly',
+        liste: 'readonly',
+        listenId: 'readonly',
+        suchauftrag: 'readonly',
+        weglegen: 'readonly',
+      },
+    },
+    rules: { 'no-undef': 'error' },
+  },
 ]

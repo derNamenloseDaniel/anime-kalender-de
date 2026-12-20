@@ -21,7 +21,7 @@ assert.deepEqual(
   'Block trägt genau die erwarteten Rollen',
 )
 // Rollen mit Text-auf-Fläche-Paar fängt die Kontrastrechnung, die übrigen die Gleichheit mit html.dark.
-const MIT_PAAR = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link']
+const MIT_PAAR = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link', 'gut-text']
 for (const z of zeilen) {
   const name = z.match(/--ak-([a-z0-9-]+):/)[1]
   const ohne = css.replace(block, block.replace(`${z}\n`, ''))

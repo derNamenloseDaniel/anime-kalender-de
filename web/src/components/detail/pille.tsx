@@ -3,6 +3,7 @@ import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
+import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 
 /*
@@ -81,7 +82,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
       {inhalt}
     </span>
   )
-  const hinweis = titelKopf ? <>{titelKopf}{titel}</> : titel
+  const hinweis = hinweisMitKopf(titelKopf, titel)
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className="min-w-0 max-w-full">
       {haupt}

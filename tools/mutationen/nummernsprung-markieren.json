@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Kontrolle",
+    "aenderungen": [],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "pipeline/bau/13-schreiben.ts: Aufruf der Markierung entfällt",
+    "aenderungen": [{ "datei": "pipeline/bau/13-schreiben.ts", "suche": "  markiereNummernspruengeImBau(allTitles)\n", "ersetze": "", "zeile": 105 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "pipeline/bau/13-schreiben.ts: Markierung mit leerer Titelliste",
+    "aenderungen": [{ "datei": "pipeline/bau/13-schreiben.ts", "suche": "markiereNummernspruengeImBau(allTitles)", "ersetze": "markiereNummernspruengeImBau([])", "zeile": 105 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "pipeline/bau/nummernsprung-markieren.ts: Liste leer statt Staffelliste",
+    "aenderungen": [{ "datei": "pipeline/bau/nummernsprung-markieren.ts", "suche": "readJson<NummernListen>('data/anbieter-staffeln.json', {})", "ersetze": "{}", "zeile": 32 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "pipeline/bau/nummernsprung-markieren.ts: Summenbedingung entfällt (Boruto bekäme den Hinweis)",
+    "aenderungen": [{ "datei": "pipeline/bau/nummernsprung-markieren.ts", "suche": "if (t.episodes !== summeUndHoechste(staffeln).summe) continue", "ersetze": "if (t.episodes === undefined) continue", "zeile": 21 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "pipeline/bau/nummernsprung-markieren.ts: auch Wege anderer Anbieter",
+    "aenderungen": [{ "datei": "pipeline/bau/nummernsprung-markieren.ts", "suche": "s.platform === 'netflix' ? netflixKennung(s.url) : undefined", "ersetze": "netflixKennung(s.url)", "zeile": 17 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "web/src/components/detail/wege-zeilen.tsx: Kopf der Pille entfällt",
+    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}", "ersetze": "titelKopf={undefined}", "zeile": 164 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "web/src/components/detail/wege-zeilen.tsx: Kopf mit der Lücke eines anderen Weges",
+    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "nummernlueckeHinweis(s.nummernLuecke,", "ersetze": "nummernlueckeHinweis(sortiertNachZugang[0]?.plattformen[0]?.nummernLuecke,", "zeile": 164 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "web/src/components/detail/pille.tsx: Kopf wird nicht an den Hinweis gegeben",
+    "aenderungen": [{ "datei": "web/src/components/detail/pille.tsx", "suche": "hinweisMitKopf(titelKopf, titel)", "ersetze": "titel", "zeile": 85 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "web/src/components/detail/nummernluecke-hinweis.tsx: Kopf und Text vertauscht",
+    "aenderungen": [{ "datei": "web/src/components/detail/nummernluecke-hinweis.tsx", "suche": "<>{kopf}{titel}</>", "ersetze": "<>{titel}{kopf}</>", "zeile": 31 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "web/src/components/detail/nummernluecke-hinweis.tsx: Hervorhebung ohne Fettdruck",
+    "aenderungen": [{ "datei": "web/src/components/detail/nummernluecke-hinweis.tsx", "suche": "<b key={i} className=\"font-bold text-ak-akzent-text\">", "ersetze": "<b key={i} className=\"text-ak-akzent-text\">", "zeile": 10 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  },
+  {
+    "name": "shared/nummernluecke.ts: Folge nach der Lücke um eins daneben",
+    "aenderungen": [{ "datei": "shared/nummernluecke.ts", "suche": "anbieterFolge: bis + 1", "ersetze": "anbieterFolge: bis", "zeile": 17 }],
+    "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
+  }
+]

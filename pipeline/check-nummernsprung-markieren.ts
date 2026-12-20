@@ -3,10 +3,14 @@
  * (Black Clover 97940: Staffelliste 1, 52, 104, 156, Nummer 103 fehlt) steht am Weg, ein Titel ohne Sprung bekommt nichts, ein Titel je Staffel ebenfalls nicht.
  * Der Hinweis nennt zuerst „Keine Folge fehlt.“ und rechnet die Nummern (Netflix 104 = Folge 103); Hervorhebung ist fett, nicht nur farbig.
  */
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
+import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
+import { translate as translateEcht } from '../web/src/lib/i18n.tsx'
 import { markiereNummernspruenge } from './bau/nummernsprung-markieren.ts'
 import { lueckenSatz } from '../shared/nummernluecke.ts'
-import { nummernlueckeHinweis } from '../web/src/components/detail/nummernluecke-hinweis.tsx'
+import { hinweisMitKopf, nummernlueckeHinweis } from '../web/src/components/detail/nummernluecke-hinweis.tsx'
 import { TEXTE_SPAET } from '../web/src/lib/i18n-spaet.ts'
 import type { Title } from '../shared/types.ts'
 import type { NummernListen } from './lib/handbeleg-nummernsprung.ts'
@@ -61,6 +65,39 @@ pruefe('Nummer 103 in Akzentfarbe und fett', html.includes('<b class="font-bold 
 pruefe('Netflix-Folge 104 ist Folge 103', html.includes('>104</b> ist Folge <b class="font-bold text-ak-akzent-text">103</b>.'), html)
 pruefe('höchstens drei Hervorhebungen', (html.match(/<b /g) ?? []).length === 4, html) // „Keine Folge fehlt“ + drei Nummern
 pruefe('ohne Sprung kein Hinweis', nummernlueckeHinweis(undefined, 'Netflix', t) === undefined)
+
+console.log('\nVerdrahtung in der Oberfläche (streamZeilen → Pille)')
+{
+  const ak = { platform: 'netflix', url: 'https://www.netflix.com/title/80238012', kind: 'stream', zugang: 'abo', nummernLuecke: [[103, 103]] }
+  const prime = { platform: 'disneyplus', url: 'https://www.disneyplus.com/de-de/series/probe/1', kind: 'stream', zugang: 'abo' }
+  const pillen = (streams: object[], dubZeile = '') => {
+    const title = { id: 900601, slug: 'probe', format: 'TV', streams, watchLinks: [] } as unknown as Title
+    const el = streamZeilen({ sortiertNachZugang: sortiereNachZugang({ title }), title, t: translateEcht as never, today: '2026-12-20', folgenAngabeFuer: () => '', dubZeilen: () => (dubZeile ? [dubZeile] : []), releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [] })
+    return (Array.isArray(el) ? el : [el]).map((p) => (p as { props: { name: string; titelKopf?: unknown; titel?: string } }).props)
+  }
+  const [netflixPille, primePille] = pillen([ak, prime], 'Anbieter führt auch die Episoden 156–170, allerdings ohne deutsche Synchro.')
+  const kopf = renderToStaticMarkup(netflixPille!.titelKopf as never)
+  pruefe('Pille des Weges mit Sprung trägt den Kopf', netflixPille!.name === 'Netflix' && kopf.includes('Keine Folge fehlt.') && kopf.includes('>104</b> ist Folge'), netflixPille)
+  pruefe('Pille ohne Sprung (anderer Anbieter) bleibt ohne Kopf', primePille!.titelKopf === undefined, primePille)
+  pruefe('der bisherige Satz bleibt als titel', netflixPille!.titel?.startsWith('Anbieter führt auch die Episoden 156–170') === true, netflixPille)
+  const hinweis = renderToStaticMarkup(hinweisMitKopf(netflixPille!.titelKopf as never, netflixPille!.titel) as never)
+  pruefe('Hinweis: Kopf steht vor dem bisherigen Satz', hinweis.indexOf('Keine Folge fehlt.') >= 0 && hinweis.indexOf('Keine Folge fehlt.') < hinweis.indexOf('Anbieter führt auch'), hinweis)
+  pruefe('Hinweis ohne Kopf: unverändert der Text', hinweisMitKopf(undefined, 'Nur Text') === 'Nur Text')
+  pruefe('Hinweis ohne Kopf und ohne Text: nichts', hinweisMitKopf(undefined, undefined) === undefined)
+  /* Die Pille braucht einen Sprachkontext und zeigt die Blase erst beim Zeigen: ihre Verdrahtung hält der Quelltext fest (wie unten im Bau). */
+  const pilleQuelle = readFileSync(new URL('../web/src/components/detail/pille.tsx', import.meta.url), 'utf8')
+  pruefe('Pille: Kopf und Text gehen durch hinweisMitKopf in die Blase', pilleQuelle.includes('const hinweis = hinweisMitKopf(titelKopf, titel)') && /<Tooltip text=\{hinweis\}/.test(pilleQuelle))
+}
+
+console.log('\nVerdrahtung im Bau (schreibeDatensatz)')
+{
+  const quelle = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')
+  const aufruf = quelle.indexOf('markiereNummernspruengeImBau(allTitles)')
+  pruefe('der Bau ruft die Markierung auf', aufruf > 0 && /import \{ markiereNummernspruengeImBau \} from '\.\/nummernsprung-markieren\.ts'/.test(quelle))
+  pruefe('mit der Liste der Titel, vor der Auslieferung (sonst fehlt das Feld in den Titeldaten)', aufruf > 0 && aufruf < quelle.indexOf('baueAuslieferung({') && quelle.slice(aufruf - 80, aufruf).includes('entferneUeberholteHinweise(allTitles)'))
+  const bau = readFileSync(new URL('./bau/nummernsprung-markieren.ts', import.meta.url), 'utf8')
+  pruefe('der Bau-Schritt liest data/anbieter-staffeln.json und gibt die Listen weiter', /markiereNummernspruenge\(titles, readJson<NummernListen>\('data\/anbieter-staffeln\.json', \{\}\)\)/.test(bau))
+}
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

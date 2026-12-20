@@ -25,3 +25,8 @@ export function nummernlueckeHinweis(luecke: Nummernluecke | undefined, anbieter
     </span>
   )
 }
+
+/** Der Hinweis der Pille: die Kopfzeile (Nummernsprung) steht über dem bisherigen Text; ohne Kopf bleibt der Text unverändert. */
+export function hinweisMitKopf(kopf: ReactNode, titel: string | undefined): ReactNode {
+  return kopf ? <>{kopf}{titel}</> : titel
+}

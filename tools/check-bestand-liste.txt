@@ -144,3 +144,4 @@ pipeline/check-ankuendigung-frische-bestand.ts
 pipeline/check-disc-ohne-produktseite-bestand.ts
 pipeline/check-doppelte-werke-bestand.ts
 pipeline/check-ohne-jeden-beleg-bestand.ts
+pipeline/check-geteilt-vermerk-bestand.ts

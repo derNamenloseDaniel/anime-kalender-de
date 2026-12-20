@@ -411,6 +411,7 @@ QUELLEN=(
   # Warum die Wache verlorene Urteile gemeldet hat — die Wache selbst kann das
   # nicht wissen (07.09.2026).
   daniel-zum-abarbeiten/00-wache-auswertung.md
+  daniel-zum-abarbeiten/archiv/wache-auswertung
   daniel-zum-abarbeiten/listen/15-news-vorschau.md
   daniel-zum-abarbeiten/listen/16-justwatch-tonspuren.md
   # Verweise, die auf eine Suche zeigten statt auf eine Titelseite — der Bau

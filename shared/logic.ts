@@ -5,6 +5,7 @@ import { istAusgeblieben, istKatalogstartOhneUhrzeit, markiereOhneSichtung, term
 import { erstesFreiesDatum, folgeNachOriginal } from './synchro-original.ts'
 import { istNurUntertitel } from './nur-deutsch.ts'
 import { staffelVersatz } from './staffel-versatz.ts'
+import { zahlHinweisFeld } from './folgenzahl-cours.ts'
 
 /** Berliner Kalendertag eines Vermerk-Zeitpunkts (`erwartetAm`, `neuErwartet` sind UTC). */
 const vermerkTag = (zeitpunkt: string): string => toIsoDate(new Date(zeitpunkt))
@@ -376,7 +377,9 @@ function terminBasis(release: Release, s: Plan) {
     releaseType: release.releaseType,
     platform: release.platform,
     ...(release.sender ? { sender: release.sender } : {}), ...(release.sprache === 'offen' || release.sprache === 'erwartet' ? { sprache: release.sprache } : {}),
-    ...(release.tvLetzteSichtung && !release.folgenBelegt ? { sichtung: true } : {}), ...(s.episodeCountAssumed ? { episodeCountAssumed: true } : {}),
+    ...(release.tvLetzteSichtung && !release.folgenBelegt ? { sichtung: true } : {}),
+    ...(s.episodeCountAssumed ? { episodeCountAssumed: true } : {}),
+    ...zahlHinweisFeld(s),
     name: release.name,
     estimated: s.estimated,
   }

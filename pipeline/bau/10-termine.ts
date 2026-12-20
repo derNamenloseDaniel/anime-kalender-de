@@ -5,6 +5,7 @@ import { primeKanalAnbieter, schreibeZweitanbieter } from '../../shared/zweitanb
 import { schreibeStreamingVorher } from '../../shared/streaming-vorher.ts'
 import { ladeKatalogBelegEintraege, katalogBeobachtungen, schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { loeseFolgenzahlAnnahmen, loeseStarttagVermutungen, vermutungenMitBeleg } from '../../shared/vermutung-beleg.ts'
+import { raeumeCoursAuf } from '../../shared/folgenzahl-cours.ts'
 import { log, warn } from '../lib/util.ts'
 import { pruefeErgebnis } from '../lib/pruefung.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
@@ -106,6 +107,8 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)
   if (folgenzahlBelegt.length) log(`${folgenzahlBelegt.length} Folgenzahl(en) nicht mehr angenommen (letzte Folge beobachtet): ${folgenzahlBelegt.join(', ')}`)
+  const coursWeg = raeumeCoursAuf(releases)
+  if (coursWeg.length) log(`${coursWeg.length} Cours-Aussage(n) nicht mehr am Termin (Zahl belegt oder abgelöst): ${coursWeg.join(', ')}`)
   const starttagBelegt = loeseStarttagVermutungen(releases, katalogBeobachtungen(ladeKatalogBelegEintraege()))
   if (starttagBelegt.length) log(`${starttagBelegt.length} Starttag(e) nicht mehr abgeleitet (Beobachtung am Starttag oder davor): ${starttagBelegt.join(', ')}`)
   const events: ReleaseEvent[] = releases

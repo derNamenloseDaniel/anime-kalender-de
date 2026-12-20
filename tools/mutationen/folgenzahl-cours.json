@@ -1,0 +1,597 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:21 ein Cour nicht zwölf",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 21,
+        "suche": "{ 1: 12,",
+        "ersetze": "{ 1: 13,"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:21 zwei Cours nicht 24",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 21,
+        "suche": "2: 24,",
+        "ersetze": "2: 25,"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:21 drei Cours nicht 36",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 21,
+        "suche": "3: 36,",
+        "ersetze": "3: 35,"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:21 vier Cours nicht 50",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 21,
+        "suche": "4: 50 }",
+        "ersetze": "4: 51 }"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:25 geteilt wird ignoriert",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 25,
+        "suche": "return geteilt ? COURS_FOLGEN[1]",
+        "ersetze": "return false ? COURS_FOLGEN[1]"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:25 geteilt plant zwei Cours",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 25,
+        "suche": "geteilt ? COURS_FOLGEN[1] :",
+        "ersetze": "geteilt ? COURS_FOLGEN[2] :"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:33 Hinweis auch ohne Annahme",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 33,
+        "suche": "!s.episodeCountAssumed || ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:33 Hinweis auch bei anderer Herkunft",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 33,
+        "suche": "s.episodeCountSource !== 'cours' || ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:34 ein Cour im Plural",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 34,
+        "suche": "c.anzahl === 1 ? 'Cour' : 'Cours'",
+        "ersetze": "'Cours'"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:35 geteilt ohne Vermerk Cour 2",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 35,
+        "suche": " – Cour 2 ohne Termin",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:35 Tag ohne Umstellung auf deutsche Schreibweise",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 35,
+        "suche": "datumDe(c.datum)",
+        "ersetze": "c.datum"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:49 ausdrückliche Zahl wird überschrieben",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 49,
+        "suche": "if (s.episodeCount && !s.episodeCountAssumed) return false",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:49 Annahme wird nicht ersetzt",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 49,
+        "suche": "if (s.episodeCount && !s.episodeCountAssumed)",
+        "ersetze": "if (s.episodeCount)"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:50 Untergrenze der gesichteten Folgen entfällt",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 50,
+        "suche": ", mindestens)",
+        "ersetze": ", 0)"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:50 Min statt Max",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 50,
+        "suche": "Math.max(coursFolgenzahl",
+        "ersetze": "Math.min(coursFolgenzahl"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:51 abgeleitete Zahl ohne ≈",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 51,
+        "suche": "s.episodeCountAssumed = true",
+        "ersetze": "s.episodeCountAssumed = false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:52 Herkunft Cours fehlt",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 52,
+        "suche": "s.episodeCountSource = 'cours'",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:53 Tatsache wird nicht gespeichert",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 53,
+        "suche": "s.cours = aussage",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:61 cours bleibt nach Ablösung",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 61,
+        "suche": "(r.schedule.episodeCountAssumed && r.schedule.episodeCountSource === 'cours')",
+        "ersetze": "true"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:61 cours bleibt bei anderer Herkunft",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 61,
+        "suche": "r.schedule.episodeCountSource === 'cours'",
+        "ersetze": "r.schedule.episodeCountSource !== 'xx'"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:62 cours wird nie geräumt",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 62,
+        "suche": "delete r.schedule.cours",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:74 laufende Serie wird nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 74,
+        "suche": "!laufend || ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:74 Bestätigung zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 74,
+        "suche": " || unabhaengigBestaetigt",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:75 gesendet + 1 gilt als Gesamtzahl",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 75,
+        "suche": "zahl > gesendet + 1",
+        "ersetze": "zahl > gesendet"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:75 gesendet + 2 gilt nicht",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 75,
+        "suche": "zahl > gesendet + 1",
+        "ersetze": "zahl > gesendet + 2"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:folgenzahl-cours:75 Gleichheit zählt",
+    "aenderungen": [
+      {
+        "datei": "shared/folgenzahl-cours.ts",
+        "zeile": 75,
+        "suche": "zahl > gesendet + 1",
+        "ersetze": "zahl >= gesendet + 1"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:26 AniList-Kennung nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 26,
+        "suche": "!Number.isInteger(e?.anilistId)",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:27 cours 5 erlaubt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 27,
+        "suche": "[1, 2, 3, 4].includes",
+        "ersetze": "[1, 2, 3, 4, 5].includes"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:27 cours nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 27,
+        "suche": "![1, 2, 3, 4].includes(e.cours as number)",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:28 Quelle nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 28,
+        "suche": "!e.quelle?.trim()",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:29 Adresse nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 29,
+        "suche": "!/^https:\\/\\//.test(e.url ?? '')",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:29 http erlaubt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 29,
+        "suche": "/^https:\\/\\//",
+        "ersetze": "/^https?:\\/\\//"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:30 Zitat nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 30,
+        "suche": "!e.zitat?.trim()",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:31 Tag nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 31,
+        "suche": "!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(e.datum ?? ''))",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:32 Doppelte erlaubt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 32,
+        "suche": "raus.has(e.anilistId!)",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:laufzeit-aussagen:35 geteilt wird nie übernommen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/laufzeit-aussagen.ts",
+        "zeile": 35,
+        "suche": "...(e.geteilt ?",
+        "ersetze": "...(false ?"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:05-releases:68 Stufe 2 fehlt im Bau",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/05-releases.ts",
+        "zeile": 68,
+        "suche": "if (aussage && wendeCoursAn(",
+        "ersetze": "if (false && wendeCoursAn("
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:05-releases:69 Quelle der Aussage nicht in sources",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/05-releases.ts",
+        "zeile": 69,
+        "suche": ") sources.push(aussage.url)",
+        "ersetze": ") {}"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:05-releases:69 gesichtete Folgen als Untergrenze entfallen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/05-releases.ts",
+        "zeile": 69,
+        "suche": "Math.max(0, ...Object.keys(schedule.observed ?? {}).map(Number))",
+        "ersetze": "0"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:06-cr-simuldubs:217 Stufe 2 fehlt im Crunchyroll-Kalender",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/06-cr-simuldubs.ts",
+        "zeile": 217,
+        "suche": "if (!aussage) return",
+        "ersetze": "return"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:06-cr-simuldubs:218 gesichtete Folgen als Untergrenze entfallen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/06-cr-simuldubs.ts",
+        "zeile": 218,
+        "suche": "Math.max(0, ...Object.keys(release.schedule.observed ?? {}).map(Number))",
+        "ersetze": "0"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  },
+  {
+    "name": "folgenzahl-cours:06-cr-simuldubs:219 Quelle der Aussage nicht in sources",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/06-cr-simuldubs.ts",
+        "zeile": 219,
+        "suche": ") release.sources.push(aussage.url)",
+        "ersetze": ") {}"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/folgenzahl-cours.test.mjs"
+    ]
+  }
+]

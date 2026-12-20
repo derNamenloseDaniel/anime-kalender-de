@@ -21,6 +21,8 @@ import { todayIso } from '../../shared/time.ts'
 import { discIndexLaden, discKaufUrl, type DiscIndex } from '../lib/disc-ean.ts'
 import { type TmdbInfo } from '../lib/tmdb.ts'
 import { kuratierteZusaetze, type CuratedEntry } from '../lib/curated.ts'
+import { wendeCoursAn } from '../../shared/folgenzahl-cours.ts'
+import { alsCoursAussage, laufzeitAussage } from '../lib/laufzeit-aussagen.ts'
 
 /** Eingaben von `baueReleases`; Funktionen und Kataloge kommen vom Aufrufer, die Phase liest nichts selbst nach. */
 export interface ReleaseEingaben {
@@ -37,12 +39,13 @@ export interface ReleaseEingaben {
 type KuratierterPlan = NonNullable<CuratedEntry['schedule']>
 
 /** Folgenzahl eines Wochentakt-Eintrags ergänzen: AniList (nur zeitlich passend), dann aniSearch, zuletzt Standardstaffel. */
-function ergaenzeFolgenzahl(
+export function ergaenzeFolgenzahl(
   entry: CuratedEntry,
   schedule: Schedule,
   title: Title | undefined,
   releaseYear: number,
   anisearchEpisodes: ReleaseEingaben['anisearchEpisodes'],
+  sources: string[],
 ): void {
   // Folgenzahl nur übernehmen, wenn der verknüpfte AniList-Eintrag zeitlich
   // zum deutschen Termin passt — sonst stammt sie aus der falschen Staffel.
@@ -61,6 +64,9 @@ function ergaenzeFolgenzahl(
     schedule.episodeCountSource = 'anisearch'
     if (ausAnisearch.estimated) schedule.episodeCountAssumed = true
   }
+  // Stufe 2 der Belegleiter: Nennt eine Quelle die Cours, ersetzt die abgeleitete Zahl die Pauschale und das vorläufige aniSearch.
+  const aussage = laufzeitAussage(title?.id)
+  if (aussage && wendeCoursAn(schedule, alsCoursAussage(aussage), Math.max(0, ...Object.keys(schedule.observed ?? {}).map(Number)))) sources.push(aussage.url)
   // Ohne belegte Folgenzahl wird eine Standardstaffel angenommen — das steht
   // als Flag im Datensatz, damit die Oberfläche es nicht als Fakt ausgibt.
   if (!schedule.episodeCount) {
@@ -244,7 +250,7 @@ function bereiteEintragVor(
   if (verpasst) schedule.verpasst = verpasst
   const releaseYear = Number(plan.firstEpisodeDate.slice(0, 4))
   if (!schedule.episodeCount && entry.releaseType === 'weekly') {
-    ergaenzeFolgenzahl(entry, schedule, title, releaseYear, anisearchEpisodes)
+    ergaenzeFolgenzahl(entry, schedule, title, releaseYear, anisearchEpisodes, sources)
   }
   return { titleId, title, angekuendigt, sources, schedule, verpasst }
 }

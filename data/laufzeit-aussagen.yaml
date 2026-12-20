@@ -1,0 +1,27 @@
+# Laufzeit-Aussagen: eine Quelle nennt die Länge einer Reihe in Cours, nicht in Folgen.
+#
+# **Wofür das gut ist** (Daniel, 20.12.2026, Devils' Crest): Ohne belegte Folgenzahl stand überall „≈12“. Die Quelle sagte aber „zwei
+# aufeinanderfolgende Cours“ — das sind etwa 24. Der Bau leitet die Zahl aus der Tatsache ab (`shared/folgenzahl-cours.ts`, Zahlen je Cours
+# gemessen) und kennzeichnet sie als „≈“ mit der Quelle im Tooltip. **Hier steht nie eine Folgenzahl**; eine ausdrückliche Gesamtzahl
+# (Anbieter, AniList, aniSearch ohne „vorläufig“) geht vor.
+#
+# **Nicht hierher gehört:** eine Zahl, die eine Tabelle der gesendeten Folgen liefert (en-Wikipedia, TMDB, Crunchyroll-Staffel bei laufender
+# Serie). Sie ist höchstens „gesendet + 1“ und keine Gesamtzahl (`istGesamtzahlGlaubwuerdig`).
+#
+# Felder:
+#   anilistId   unser Titel
+#   titel       nur zur Lesbarkeit
+#   cours       1 bis 4: so viele Cours nennt die Quelle (halbes Jahr = 2, ganzes Jahr = 4; japanisch 2クール, deutsch „zwei Cours“)
+#   geteilt     true bei geteilter Reihe (Split-Cour, 分割クール): nur Cour 1 bekommt Termine, Cour 2 steht noch ohne Datum aus
+#   quelle      Kurzname für den Hinweis („ANN“)
+#   url         Adresse der Quelle; kommt in `sources` des Termins
+#   zitat       Wortlaut der Aussage
+#   datum       Tag der Aussage (JJJJ-MM-TT)
+eintraege:
+  - anilistId: 203275
+    titel: "Devils' Crest"
+    cours: 2
+    quelle: ANN
+    url: https://www.animenewsnetwork.com/news/2026-11-10/devils-crest-anime-confirms-half-year-run/.243678
+    zitat: "the anime will run for two consecutive cours"
+    datum: "2026-11-10"

@@ -6,6 +6,7 @@ import type { DubAbgeleitet, WatchLink } from './watchlink-typ.ts'
 import type { VermerkAusgeblieben } from './vermerk-typ.ts'
 import type { Quelle } from './quelle-typ.ts'
 import type { SynchroAnkuendigung, TitelAnkuendigung } from './ankuendigung-typ.ts'
+import type { CoursAussage } from './cours-typ.ts'
 /** Gemeinsame Typen für Pipeline, Web-App und Newsletter-Worker. */
 
 export type PlatformId =
@@ -150,14 +151,12 @@ export interface Schedule {
   /** true, wenn `episodeCount` nur die höchste gesichtete Folge ist: Die Termine tragen keine Gesamtzahl. */
   episodeCountNurGesichtet?: boolean
   /**
-   * Woher eine vorläufige Folgenzahl stammt.
-   *
-   * Der Unterschied zählt: „zwölf, weil das die übliche Länge ist" ist unsere
-   * eigene Annahme, „zwölf laut aniSearch, dort als vorläufig gekennzeichnet"
-   * ist eine gepflegte Angabe mit Vorbehalt. Beides trägt das ≈, aber der
-   * Hinweis daneben soll nicht dasselbe behaupten.
+   * Woher eine vorläufige Folgenzahl stammt. Der Unterschied zählt: „zwölf, weil das die übliche Länge ist" ist unsere
+   * eigene Annahme, „zwölf laut aniSearch, dort als vorläufig gekennzeichnet" eine gepflegte Angabe mit Vorbehalt,
+   * `cours` eine aus einer Cours-Aussage abgeleitete Zahl. Alle tragen das ≈, der Hinweis daneben behauptet nicht dasselbe.
    */
-  episodeCountSource?: 'anisearch'
+  episodeCountSource?: 'anisearch' | 'cours'
+  cours?: CoursAussage // die Tatsache hinter `episodeCountSource: 'cours'`; die Zahl ist daraus abgeleitet und bleibt „≈“
 }
 
 export interface StreamLink {
@@ -678,6 +677,7 @@ export interface ReleaseEvent {
   episodeCount?: number
   /** Die Folgenzahl ist aus dem Wochentakt fortgeschrieben, nicht belegt — angezeigt mit „≈". */
   episodeCountAssumed?: boolean
+  zahlHinweis?: string // „2 Cours laut ANN, 10.11.2026“, wo die Folgenzahl aus einer Cours-Aussage abgeleitet ist
   releaseType: ReleaseType
   platform: PlatformId
   /** Bei `platform: 'tv'` der Sender — siehe `anbieterName()`. */

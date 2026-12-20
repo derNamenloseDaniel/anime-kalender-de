@@ -10,6 +10,8 @@ import {
 import { crQuelleUrl } from './cr-quelle.ts'
 import { ohneWocheUeberAnzahl } from '../lib/woche-ueber-anzahl.ts'
 import { type Title, type Release } from '../../shared/types.ts'
+import { wendeCoursAn } from '../../shared/folgenzahl-cours.ts'
+import { alsCoursAussage, laufzeitAussage } from '../lib/laufzeit-aussagen.ts'
 
 export interface CrSimuldubEingabe {
   crunchyroll: CrunchyrollData
@@ -176,7 +178,7 @@ function wochenRelease(slot: CrSlot, title: Title | undefined, name: string, slu
     note = durchgezaehlt.note
   }
 
-  return {
+  const release: Release = {
     slug,
     titleId: title?.id ?? -1,
     name,
@@ -205,6 +207,16 @@ function wochenRelease(slot: CrSlot, title: Title | undefined, name: string, slu
     year: releaseYear,
     sources: [crQuelleUrl(slot)],
   }
+  stuetzeAufCours(release, title?.id)
+  return release
+}
+
+/** Stufe 2 der Belegleiter: Nennt eine Quelle die Cours, ersetzt die abgeleitete Zahl die Pauschale und das vorläufige aniSearch (`shared/folgenzahl-cours.ts`). */
+export function stuetzeAufCours(release: Release, titleId: number | undefined): void {
+  const aussage = laufzeitAussage(titleId)
+  if (!aussage) return
+  const hoechste = Math.max(0, ...Object.keys(release.schedule.observed ?? {}).map(Number))
+  if (wendeCoursAn(release.schedule, alsCoursAussage(aussage), hoechste)) release.sources.push(aussage.url)
 }
 
 /** Nimmt einen Kalender-Slot auf; liefert das Release oder `undefined`, wenn nichts entsteht. */

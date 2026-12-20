@@ -4,7 +4,7 @@
  * Anlass: Iruma-kun 107693/184492 (Disney+, 16.11.2026) und Café Terrace (zwei Staffeln auf einer Crunchyroll-Seite) standen live mit falschem oder
  * fehlendem Vermerk, ohne dass ein Wächter am Bestand anschlug; schon geprüft war nur der Bau (`check-geteilte-adressen.ts`, Fixtures) und der
  * Bereichs-Teil von DD-18 (`check-bereich-folgenzahl-bestand.ts`). Stand 20.12.2026: 0 Abweichungen bei allen Wegen mit Adresse, daher harte
- * Regel ohne Bekannt-Liste. Der Detektiv zählt zusätzlich Titel hinter dem Toggle und meldet deshalb 51 weiche Funde: sie bleiben bei ihm.
+ * Regel ohne Bekannt-Liste. Der Detektiv (DD-18) liest seit N-847 dieselbe Messung (`geteiltVermerkAbweichungen`); vorher zählte er Titel hinter dem Toggle und leere Adressen mit und meldete 51 Fehlfunde.
  * Keine Titelmarke: der Vermerk ist eine Zusatzangabe, der Titel bleibt im Bestand; die Prüfung hält nur den Bau an.
  * Test mit Fixture und Wegwerf-Wurzel: `check-geteilt-vermerk-regel.ts`.
  *

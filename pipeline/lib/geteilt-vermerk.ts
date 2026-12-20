@@ -20,8 +20,8 @@ export interface GeteiltMessung {
 
 /**
  * DD-18, Teil `sharedWith`, als harte Regel am gebauten Bestand: `sharedWith` ist die Zahl der Titel im Bestand, die dieselbe Plattform und
- * Adresse tragen (`vermerkeGeteilteAdressen`, `bau/geteilte-adressen.ts`), und fehlt, wenn niemand sie teilt. Zählt anders als die weiche
- * Regel des Detektivs bewusst nur den Hauptbestand und richtet Prime-Adressen wie der Bau (Café Terrace 16.11.2026, Iruma-kun 107693/184492:
+ * Adresse tragen (`vermerkeGeteilteAdressen`, `bau/geteilte-adressen.ts`), und fehlt, wenn niemand sie teilt. Zählt (auch für die weiche
+ * Regel des Detektivs, `wegFelder`) bewusst nur den Hauptbestand und richtet Prime-Adressen wie der Bau (Café Terrace 16.11.2026, Iruma-kun 107693/184492:
  * Wege ohne Vermerk zeigten „eine Seite, ein Titel“, wo zwei Staffeln auf derselben Seite standen).
  */
 export function geteiltVermerkAbweichungen(titles: readonly Title[]): GeteiltMessung {

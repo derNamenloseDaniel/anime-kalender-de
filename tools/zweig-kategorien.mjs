@@ -25,7 +25,7 @@ export const BAUER_KATEGORIEN = {
 /** Automatik: nur von Werkzeugen und Bots angelegt, nie von Hand; kein Vorsatz für Bauer. Wert = wer den Zweig anlegt (Fundstelle). */
 export const AUTOMATIK_KATEGORIEN = {
   prtext: 'Cloud-Übergabe (pr.md, bericht.md); angelegt von der Cloud-Routine, gelesen von tools/cloud-abgabe.mjs',
-  patchnotes: 'tägliche Patch-Notes-Routine (Skill patchnotes-autor); die Routine nennt ihren Zweig heute text/patchnotes-<Datum>',
+  patchnotes: 'tägliche Patch-Notes-Routine (Skill patchnotes-autor); die Routine nennt ihren Zweig seit 10.12.2026 data/patchnotes-<Datum>; Ziel immer keins (zielLabel)',
   daten: 'Sammler-Läufe der Daten-App: tools/quellen-pr.sh (daten/<Lauf>-<Job>-<Zeit>), Annahme in .github/workflows/claude-daten-merge.yml',
   bilder: 'PR-Bilder über tools/pr-bilder.mjs (bilder/<name>)',
   notbetrieb: 'Sicherung der Notbetrieb-VM: tools/notbetrieb-vm/sync-main.sh (notbetrieb/<Zeit>)',

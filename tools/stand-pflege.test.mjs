@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, utimesSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { archivErweitern, berlinZuMs, EINSTIEG_MAX, KOPF_NEU, KOPF_TITEL, liveZeit, neuZeit, pflege, pflegeDatei, stempel, TEIL_MAX, verzeichnisErweitern } from './stand-pflege.mjs'
 
 const B = (j, m, t, h, mi) => berlinZuMs(j, m, t, h, mi)
+const aufraeumen = []
 const JETZT = B(2026, 12, 20, 16, 30) // Winterzeit
 
 // Berliner Zeit: Winter +1 h, Sommer +2 h
@@ -129,6 +130,7 @@ const ARCHIV = '# Archiv\n\nKopf.\n\n## Archiv\n\n- [erledigt: x, 01.12.2026 10:
 // Dateiweg
 {
   const ordner = mkdtempSync(join(tmpdir(), 'stand-pflege-'))
+  aufraeumen.push(ordner)
   const sp = join(ordner, 'stand.md')
   const ap = join(ordner, 'stand-archiv.md')
   writeFileSync(sp, stand('- [2026-12-01 10:00] alt\n', ''))
@@ -168,6 +170,7 @@ const ARCHIV = '# Archiv\n\nKopf.\n\n## Archiv\n\n- [erledigt: x, 01.12.2026 10:
 {
   const hook = createRequire(import.meta.url)('../.claude/hooks/stand-prs.js')
   const ordner = mkdtempSync(join(tmpdir(), 'stand-pflege-hook-'))
+  aufraeumen.push(ordner)
   const p = { stand: join(ordner, 'stand.md'), archiv: join(ordner, 'stand-archiv.md'), zustand: join(ordner, 'state', 'stand-prs.json') }
   mkdirSync(join(ordner, 'state'))
   writeFileSync(p.stand, '# Stand\n')
@@ -192,4 +195,5 @@ const ARCHIV = '# Archiv\n\nKopf.\n\n## Archiv\n\n- [erledigt: x, 01.12.2026 10:
   hook.pflegeLauf({ p: { ...p, stand: join(ordner, 'fehlt.md') }, env, jetzt: T + 9 * hook.PFLEGE_TAKT, ausfuehren: ok })
   assert.equal(aufrufe.length, 2, 'ohne stand.md kein Aufruf, kein Wurf')
 }
+for (const o of aufraeumen) rmSync(o, { recursive: true, force: true })
 console.log('stand-pflege.test.mjs: ok')

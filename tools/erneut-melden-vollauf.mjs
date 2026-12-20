@@ -61,3 +61,27 @@ export function vollaufBericht({ ziele, jeAnbieter, ohnePruefliste }) {
     `  ohne Prüfliste in der Erweiterung: ${Object.entries(ohnePruefliste).map(([p, n]) => `${p} ${n}`).join(', ')}`,
   ]
 }
+
+/**
+ * **Ein Titel mit Beleg von heute lässt sich erst morgen erneut vorlegen** (Belege tragen nur das Datum, eine Wiedervorlage
+ * gilt mit `checkedAt >= seit` als erfüllt). Im Vollauf bricht so ein Titel nicht den ganzen Lauf ab: er wird zurückgestellt,
+ * gezählt und benannt, alle anderen kommen auf die Prüfliste; der nächste Vollauf (ab morgen) nimmt ihn mit (Prüfer-Auflage A5, PR 7560).
+ * @param {{id: number, plattform: string}[]} ziele
+ * @param {{anilistId?: number, platform?: string, checkedAt?: unknown}[]} belege
+ * @param {string} heute Datum `JJJJ-MM-TT` (Berlin)
+ */
+export function vollaufTrennen(ziele, belege, heute) {
+  const belegtHeute = new Set(belege.filter((b) => String(b.checkedAt ?? '') >= heute).map((b) => `${b.anilistId}:${b.platform}`))
+  const aufnehmen = []
+  const zurueckgestellt = []
+  for (const z of ziele) (belegtHeute.has(`${z.id}:${z.plattform}`) ? zurueckgestellt : aufnehmen).push(z)
+  return { aufnehmen, zurueckgestellt }
+}
+
+/** Die Zeile für die Zurückgestellten: Zahl und Namen (höchstens 10, der Rest als Zahl); leer, wenn keiner. */
+export function zurueckgestelltZeile(zurueckgestellt, name) {
+  if (!zurueckgestellt.length) return null
+  const gezeigt = zurueckgestellt.slice(0, 10).map((z) => `${name(z.id)} (${z.id}, ${z.plattform})`)
+  const rest = zurueckgestellt.length - gezeigt.length
+  return `  zurückgestellt (Beleg von heute, erst ab morgen vorlegbar): ${zurueckgestellt.length} — ${gezeigt.join(', ')}${rest ? ` und ${rest} weitere` : ''}`
+}

@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { verdachtsfaelle } from './verdacht.mjs'
 import { legeWorktreeAn, restzweigHinweis } from './erneut-melden-worktree.mjs'
-import { VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufZiele } from './erneut-melden-vollauf.mjs'
+import { VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufTrennen, vollaufZiele, zurueckgestelltZeile } from './erneut-melden-vollauf.mjs'
 
 const haupt = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -72,11 +72,18 @@ const titel = new Map([...(Array.isArray(roh) ? roh : roh.titles), ...cartoons].
 const name = (id) => titel.get(id)?.titleDe ?? titel.get(id)?.titleEn ?? `#${id}`
 
 /* Vollauf ohne `--scharf`: nur zählen und sagen, was passieren würde — nichts schreiben, kein Arbeitsbaum. */
+const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
+const belege = existsSync(resolve(wurzel, 'data/dub-confirmed.yaml')) ? (yaml.load(lies('data/dub-confirmed.yaml')) ?? []) : []
 const vollaufZielListe = vollauf ? vollaufZiele(titel.values(), vollauf) : null
+/* Zurückgestellt: Titel mit Beleg von heute. Sie brechen den Vollauf nicht ab, werden gezählt und benannt (Auflage A5, PR 7560). */
+const vollaufGetrennt = vollaufZielListe ? vollaufTrennen(vollaufZielListe.ziele, belege, heute) : null
+const zurueckgestelltText = vollaufGetrennt ? zurueckgestelltZeile(vollaufGetrennt.zurueckgestellt, name) : null
 if (vollauf && !scharf) {
   for (const zeile of vollaufBericht(vollaufZielListe)) console.log(zeile)
+  if (zurueckgestelltText) console.log(zurueckgestelltText)
   process.exit(0)
 }
+if (zurueckgestelltText) console.log(zurueckgestelltText)
 
 /* Der Prüfstand wird je Aufruf von `luecken` gebraucht — einmal lesen (ein Vollauf prüft Tausende Einträge). */
 let pruefstandMerk = null
@@ -138,7 +145,7 @@ function erzeugen() {
 }
 
 const neu = []
-if (vollaufZielListe) neu.push(...vollaufZielListe.ziele)
+if (vollaufGetrennt) neu.push(...vollaufGetrennt.aufnehmen)
 for (const k of nurNeu ? [] : kennungen) {
   const [idText, plattform] = k.split(':')
   const id = Number(idText)
@@ -151,12 +158,15 @@ for (const k of nurNeu ? [] : kennungen) {
     neu.push({ id, plattform: p })
   }
 }
+if (vollauf && !neu.length && !nurNeu && !kennungen.length) {
+  console.log('Vollauf: nichts aufzunehmen (alle Titel zurückgestellt oder ohne Verweis) — nichts geschrieben.')
+  process.exit(0)
+}
 if (!neu.length && !nurNeu) {
   console.log('Aufruf: node tools/erneut-melden.mjs <anilistId>[:netflix|primevideo|disneyplus] … [--grund "…"] [--ohne-push]')
   process.exit(1)
 }
 
-const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 const vorhanden = yaml.load(lies(YAML)) ?? []
 const zeilen = neu
   .filter((n) => !vorhanden.some((v) => v.anilistId === n.id && v.platform === n.plattform && v.seit === heute))
@@ -171,7 +181,6 @@ erzeugen()
   sobald ein Beleg mit `checkedAt >= seit` da ist — der von heute zählt also schon. Gemessen am
   22.09.2026 an Dr. Stone: Stone Wars (113936). Das Skript sagt es, statt still zu scheitern.
 */
-const belege = yaml.load(lies('data/dub-confirmed.yaml')) ?? []
 let fehlt = 0
 for (const n of neu) {
   const l = luecken(n.id, n.plattform)
@@ -204,7 +213,7 @@ if (nurNeu) {
 lauf(`git add ${DATEIEN.join(' ')}`)
 /* Ein Vollauf nennt Zahlen statt tausend Titel (die Commit-Nachricht bliebe sonst ungelesen). */
 const titelListe = vollauf
-  ? `Vollauf (${neu.length} Einträge: ${Object.entries(vollaufZielListe.jeAnbieter).map(([p, n]) => `${p} ${n}`).join(', ')})`
+  ? `Vollauf (${neu.length} Einträge: ${Object.entries(Object.groupBy(neu, (n) => n.plattform)).map(([p, l]) => `${p} ${l.length}`).join(', ')}${vollaufGetrennt.zurueckgestellt.length ? `; ${vollaufGetrennt.zurueckgestellt.length} zurückgestellt` : ''})`
   : neu.map((n) => `${name(n.id)} (${n.plattform})`).join(', ')
 const nachricht = `Prüfliste: ${titelListe} erneut melden\n\nGrund: ${grund}. Erzeugt von tools/erneut-melden.mjs.`
 execSync('git commit -q -F -', { cwd: wurzel, input: nachricht, stdio: ['pipe', 'inherit', 'inherit'] })

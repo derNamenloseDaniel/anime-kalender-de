@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { MIT_PRUEFLISTE, VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufZiele } from './erneut-melden-vollauf.mjs'
+import { MIT_PRUEFLISTE, VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufTrennen, vollaufZiele, zurueckgestelltZeile } from './erneut-melden-vollauf.mjs'
 
 const tools = import.meta.dirname
 
@@ -31,6 +31,24 @@ assert.deepEqual(r.ohnePruefliste, { adn: 1, crunchyroll: 1 }, 'ADN und Crunchyr
 assert.equal(vollaufZiele(titel, ['disneyplus']).ziele.length, 0, 'Gegenprobe: kein Verweis, kein Eintrag')
 assert.match(vollaufBericht(r).join('\n'), /netflix: 2 Titel[\s\S]*zusammen: 3 Einträge[\s\S]*adn 1, crunchyroll 1/)
 assert.equal(VOLLAUF_GRUND, 'Vollauf Rohdaten')
+
+/* Zurückgestellt (Auflage A5): Beleg von heute → nicht aufnehmen, aber zählen und benennen; Beleg von gestern oder fremder Anbieter zählt nicht. */
+const ziele = [{ id: 1, plattform: 'netflix' }, { id: 2, plattform: 'netflix' }, { id: 3, plattform: 'primevideo' }, { id: 1, plattform: 'primevideo' }]
+const belege = [
+  { anilistId: 1, platform: 'netflix', checkedAt: '2026-12-20' },
+  { anilistId: 2, platform: 'netflix', checkedAt: '2026-12-19' },
+  { anilistId: 3, platform: 'netflix', checkedAt: '2026-12-20' },
+  { anilistId: 4, platform: 'primevideo' },
+  { anilistId: 3, platform: 'primevideo', checkedAt: '2026-12-20T08:00' },
+]
+const t = vollaufTrennen(ziele, belege, '2026-12-20')
+assert.deepEqual(t.zurueckgestellt, [ziele[0], ziele[2]], 'nur Titel mit Beleg von heute bei genau diesem Anbieter (3 nur bei Prime, nicht bei Netflix)')
+assert.deepEqual(t.aufnehmen, [ziele[1], ziele[3]], 'alle anderen kommen auf die Prüfliste (gestern, anderer Anbieter)')
+assert.deepEqual(vollaufTrennen(ziele, [], '2026-12-20').aufnehmen, ziele, 'Gegenprobe: ohne Belege wird nichts zurückgestellt')
+assert.equal(zurueckgestelltZeile([], String), null, 'keiner zurückgestellt: keine Zeile')
+assert.match(zurueckgestelltZeile(t.zurueckgestellt, (id) => `T${id}`), /: 2 — T1 \(1, netflix\), T3 \(3, primevideo\)$/, 'Zahl und Namen')
+const viele = Array.from({ length: 12 }, (_, i) => ({ id: i, plattform: 'netflix' }))
+assert.match(zurueckgestelltZeile(viele, String), /: 12 — .* und 2 weitere$/, 'ab zehn nur die ersten, der Rest als Zahl')
 
 /* Prozess: Trockenlauf ändert nichts, auch nicht mit Option --grund */
 const wurzel = mkdtempSync(join(tmpdir(), 'vollauf-'))

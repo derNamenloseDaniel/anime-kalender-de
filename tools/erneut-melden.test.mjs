@@ -132,22 +132,38 @@ try {
 
   /*
     1d. **Zwei Läufe hintereinander: Tag 1 stellt zurück, Tag 2 nimmt auf** (Prüfer-Auflage A5, PR 7560).
-    Ein Titel mit Beleg von heute lässt sich erst morgen erneut vorlegen. Tag 1: `--vollauf=netflix --scharf`, die Erzeuger tragen
-    nichts ein (`AK_LEER`), Beleg 900001 stammt von heute → „erst ab morgen erneut vorlegbar“, Exit 1, nichts geschrieben, kein PR.
-    Tag 2: dieselbe Uhr plus ein Tag (Vorlader `tag-plus-1.mjs` verschiebt `Date`) → Exit 0, PR, und die YAML im Commit trägt `seit` von Tag 2.
+    Ein Titel mit Beleg von heute lässt sich erst morgen erneut vorlegen. Entscheidung: Er bricht den Vollauf nicht ab, er wird
+    zurückgestellt, gezählt und benannt (stille-ausfaelle-verhindern), alle anderen kommen auf die Prüfliste.
+    Tag 1: `--vollauf=netflix --scharf`, Beleg 900001 stammt von heute → Exit 0, PR nur mit dem Cartoon, Zeile „zurückgestellt … 1 — Testtitel“.
+    Sonderfall: sind alle zurückgestellt, Exit 0 mit „nichts aufzunehmen“, kein PR, nichts geschrieben.
+    Tag 2: dieselbe Uhr plus ein Tag (Vorlader `tag-plus-1.mjs` verschiebt `Date`) → Exit 0, PR mit beiden, YAML trägt `seit` von Tag 2.
   */
   const heuteBerlin = (plusTage = 0) => new Date(Date.now() + plusTage * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) // uhr-echt: das Skript im Kindprozess liest dieselbe echte Uhr; der Test rechnet nur „heute“ und „morgen“ wie das Skript
-  datei('data/dub-confirmed.yaml', `- { anilistId: 900001, platform: netflix, checkedAt: '${heuteBerlin()}' }\n`)
-  git(haupt, 'add', '-A')
-  git(haupt, ...persoenlich, 'commit', '-q', '-m', 'Beleg von heute')
-  git(haupt, 'push', '-q', 'origin', 'HEAD:main')
-  kopf = git(haupt, 'rev-parse', 'HEAD')
-  const tag1 = lauf(['--vollauf=netflix', '--scharf'], { AK_LEER: '1' })
-  console.log(`  A5 Tag 1: Exit ${tag1.status}; ${tag1.stdout.split('\n').filter((z) => /FEHL|Zurückgenommen/.test(z)).join(' | ')}`)
-  assert.equal(tag1.status, 1, 'Vollauf Tag 1: Exit 1 (zurückgestellt)')
-  assert.match(tag1.stdout, /FEHL Testtitel \(900001, netflix\) hat schon einen Beleg von heute — erst ab morgen erneut vorlegbar/, 'Vollauf Tag 1: der Titel mit Beleg von heute ist zurückgestellt')
-  assert.match(tag1.stdout, /Zurückgenommen — nichts geändert/, 'Vollauf Tag 1: nichts halb geschrieben')
-  assert.ok(!existsSync(join(sonde, 'pr.txt')), 'Vollauf Tag 1: kein PR')
+  const belegeSetzen = (kennungen, text) => {
+    datei('data/dub-confirmed.yaml', kennungen.map((k) => `- { anilistId: ${k}, platform: netflix, checkedAt: '${heuteBerlin()}' }\n`).join('') || '[]\n')
+    git(haupt, 'add', '-A')
+    git(haupt, ...persoenlich, 'commit', '-q', '-m', text)
+    git(haupt, 'push', '-q', 'origin', 'HEAD:main')
+    kopf = git(haupt, 'rev-parse', 'HEAD')
+  }
+  belegeSetzen([900001, -900002], 'Belege von heute für beide')
+  const alle = lauf(['--vollauf=netflix', '--scharf'])
+  assert.equal(alle.status, 0, `Vollauf alle zurückgestellt: Exit 0 (${alle.stdout}${alle.stderr})`)
+  assert.match(alle.stdout, /zurückgestellt \(Beleg von heute, erst ab morgen vorlegbar\): 2 — /, 'Vollauf alle zurückgestellt: Zahl genannt')
+  assert.match(alle.stdout, /Vollauf: nichts aufzunehmen/, 'Vollauf alle zurückgestellt: Grund genannt')
+  assert.ok(!existsSync(join(sonde, 'pr.txt')), 'Vollauf alle zurückgestellt: kein PR')
+  hauptUnberuehrt('Vollauf alle zurückgestellt')
+  aufgeraeumt('Vollauf alle zurückgestellt')
+  belegeSetzen([900001], 'Beleg von heute')
+  const tag1 = lauf(['--vollauf=netflix', '--scharf'])
+  console.log(`  A5 Tag 1: Exit ${tag1.status}; ${tag1.stdout.split('\n').filter((z) => /zurückgestellt/.test(z)).join(' | ')}`)
+  assert.equal(tag1.status, 0, `Vollauf Tag 1: der zurückgestellte Titel bricht den Lauf nicht ab (${tag1.stdout}${tag1.stderr})`)
+  assert.match(tag1.stdout, /zurückgestellt \(Beleg von heute, erst ab morgen vorlegbar\): 1 — Testtitel \(900001, netflix\)/, 'Vollauf Tag 1: der Titel mit Beleg von heute ist benannt')
+  const prT1 = readFileSync(join(sonde, 'pr.txt'), 'utf8').split('\n')
+  assert.match(prT1[2], /^Prüfliste: Vollauf \(1 Einträge: netflix 1; 1 zurückgestellt\) erneut melden$/, 'Vollauf Tag 1: PR nennt aufgenommen und zurückgestellt')
+  const yamlTag1 = readFileSync(join(sonde, 'yaml.txt'), 'utf8')
+  assert.ok(yamlTag1.includes('anilistId: -900002'), 'Vollauf Tag 1: der andere Titel (Cartoon) ist aufgenommen')
+  assert.ok(!yamlTag1.includes('anilistId: 900001'), 'Gegenprobe: der zurückgestellte Titel steht nicht in der YAML')
   hauptUnberuehrt('Vollauf Tag 1')
   aufgeraeumt('Vollauf Tag 1')
   writeFileSync(join(sonde, 'tag-plus-1.mjs'), "const Echt = Date\nglobalThis.Date = class extends Echt {\n  constructor(...a) { super(...(a.length ? a : [Echt.now() + 86400000])) }\n  static now() { return Echt.now() + 86400000 }\n}\n")

@@ -29,6 +29,7 @@ const REPO = ['derNamenloseDaniel', 'anime-kalender-de']
 const GH_WINDOWS = 'C:/Program Files/GitHub CLI/gh.exe'
 const MIN = 60000
 const DROSSEL = 5 * MIN
+const PFLEGE_TAKT = 60 * MIN
 const VERALTET = 30 * MIN
 const GEMERGT_FENSTER = 24 * 60 * MIN
 const MAX_SEITEN = 20
@@ -74,6 +75,7 @@ function pfade(env = process.env) {
   return {
     stand: env.STAND_PRS_DATEI || 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/stand.md',
     zustand: env.STAND_PRS_ZUSTAND || path.join(os.homedir(), '.claude', 'hooks', 'state', 'stand-prs.json'),
+    archiv: env.STAND_PRS_ARCHIV || path.join(path.dirname(env.STAND_PRS_DATEI || 'C:/code/ai/anime-kalender-de/daniel-zum-abarbeiten/stand.md'), 'stand-archiv.md'),
   }
 }
 
@@ -352,7 +354,37 @@ function lauf(input, { env = process.env, gh = ghAufruf, jetzt = Date.now(), lab
     r = { ergebnis: `Fehler: ${String(e.message).split('\n')[0]}`, laut: true }
   }
   merke(r.ergebnis, r.erfolg ? jetzt : erfolg)
+  pflegeLauf({ p, env, jetzt })
   return r
+}
+
+/**
+ * Archiviert fällige Zeilen aus stand.md (tools/stand-pflege.mjs), höchstens einmal je PFLEGE_TAKT; der Zeitstempel liegt in
+ * `stand-pflege.json` neben der Zustandsdatei. Ein Fehler wird dort protokolliert und blockiert nie den Prompt.
+ */
+function pflegeLauf({ p, env, jetzt, ausfuehren = execFileSync }) {
+  const merk = path.join(path.dirname(p.zustand), 'stand-pflege.json')
+  try {
+    const letzte = Number(leseZustand(merk).t) || 0
+    if (jetzt - letzte < PFLEGE_TAKT) return
+    const skript = env.STAND_PFLEGE_SKRIPT || path.join(__dirname, '..', '..', 'tools', 'stand-pflege.mjs')
+    if (!fs.existsSync(skript) || !fs.existsSync(p.stand)) return
+    const sperrdatei = `${p.stand}.pr-sperre`
+    if (!sperre(sperrdatei, jetzt)) return
+    let ergebnis
+    try {
+      ergebnis = String(ausfuehren(process.execPath, [skript, p.stand, p.archiv, '--schreiben'], { encoding: 'utf8', timeout: 20000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })).trim()
+    } finally {
+      fs.rmSync(sperrdatei, { force: true })
+    }
+    fs.writeFileSync(merk, JSON.stringify({ t: jetzt, ergebnis }))
+  } catch (e) {
+    try {
+      fs.writeFileSync(merk, JSON.stringify({ t: jetzt, fehler: String(e.stderr || e.message).split('\n')[0] }))
+    } catch {
+      // Protokoll nicht schreibbar: der Prompt läuft trotzdem weiter.
+    }
+  }
 }
 
 /** Hook-Ausgabe: still, außer die Sitzung soll es erfahren (async-Hook: systemMessage erreicht sie beim nächsten Zug). */
@@ -361,7 +393,7 @@ function ausgabe(r) {
   return meldungen.length ? `${JSON.stringify({ systemMessage: meldungen.join('\n') })}\n` : ''
 }
 
-module.exports = { ...B, GH_WINDOWS, ABFRAGE, SEITE, ghAufruf, holePrs, kurztitel, ciUrteil, agentUrteil, zustand, bereit, offeneZeile, berlin, sammelZeile, reihen, hinweisZeile, sperre, labelAbfrage, orchesterHaelt, aktualisiere, sollLaufen, lauf, ausgabe }
+module.exports = { ...B, GH_WINDOWS, ABFRAGE, SEITE, ghAufruf, holePrs, kurztitel, ciUrteil, agentUrteil, zustand, bereit, offeneZeile, berlin, sammelZeile, reihen, hinweisZeile, sperre, labelAbfrage, orchesterHaelt, aktualisiere, sollLaufen, lauf, pflegeLauf, PFLEGE_TAKT, ausgabe }
 
 if (require.main === module) {
   if (process.argv.includes('--jetzt')) {

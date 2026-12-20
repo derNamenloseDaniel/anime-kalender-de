@@ -72,13 +72,25 @@ export function sammelzeilen(text) {
 /** Geänderte Titel, die zu Art (und Richtung) einer Sammelzeile gehören. */
 const betrifft = (recs, art, r) => recs.filter((rec) => rec.arten[art] && (!r || rec.arten[art].richtung === r))
 
+const schluessel = (s) => `${s.art}|${s.richtung ?? ''}`
+
+/**
+ * Sammelzeilen eines Fracht-PR: Die Beschreibung ist sein gültiger Stand. Nennt sie Art und Richtung, zählen Kommentare dafür nicht
+ * (Nachträge mit alter Zahl, Zitate des Bot-Berichts). Zug-Halt 20.12.2026: PR 7503 trug 295 im Text und 294/295 in drei Kommentaren, Summe 1178.
+ */
+function frachtZeilenEinesPr(f) {
+  const eigene = sammelzeilen(f.beschreibung ?? '')
+  const belegt = new Set(eigene.map(schluessel))
+  return [...eigene, ...sammelzeilen(f.text).filter((s) => !belegt.has(schluessel(s)))]
+}
+
 /** Summe der Sammelzeilen aller Fracht-PRs je Art und Richtung: [{ art, richtung, summe, prs: [Nr], zeilen }] (nur Zahlen > 0). */
 export function frachtSammelSummen(fracht) {
   const gruppen = new Map()
   for (const f of fracht) {
-    for (const s of sammelzeilen(f.text)) {
+    for (const s of frachtZeilenEinesPr(f)) {
       if (s.n <= 0) continue
-      const k = `${s.art}|${s.richtung ?? ''}`
+      const k = schluessel(s)
       const g = gruppen.get(k) ?? { art: s.art, richtung: s.richtung, summe: 0, prs: [], zeilen: 0 }
       g.summe += s.n
       g.zeilen++

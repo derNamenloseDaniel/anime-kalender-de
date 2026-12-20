@@ -74,7 +74,7 @@ function ladeAusBasisbau(ref) {
       symlinkSync(resolve(p), join(ort, p), 'junction')
       links.push(join(ort, p))
     }
-    const bau = spawnSync('npm', ['run', 'data:build'], { cwd: ort, encoding: 'utf8', stdio: ['ignore', 'inherit', 'inherit'] })
+    const bau = spawnSync('npm', ['run', 'data:build'], { cwd: ort, encoding: 'utf8', stdio: ['ignore', 'inherit', 'inherit'], shell: process.platform === 'win32' })
     if (bau.status !== 0) throw new Error(`data:build auf der Basis ${ref} ist gescheitert`)
     return ladeAusOrdner(join(ort, 'public/data'))
   } finally {

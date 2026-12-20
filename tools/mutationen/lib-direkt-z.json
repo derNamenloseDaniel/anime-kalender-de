@@ -1122,7 +1122,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": "?? true",
     "ersetze": "?? false",
-    "zeile": 323
+    "zeile": 325
    }
   ]
  },
@@ -1136,7 +1136,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": ") && Boolean(r.sprache)",
     "ersetze": ") || Boolean(r.sprache)",
-    "zeile": 323
+    "zeile": 325
    }
   ]
  },
@@ -1150,7 +1150,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": "Boolean(r.sprache)",
     "ersetze": "!r.sprache",
-    "zeile": 323
+    "zeile": 325
    }
   ]
  },
@@ -1164,7 +1164,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": "Boolean(r.sprache)",
     "ersetze": "true",
-    "zeile": 323
+    "zeile": 325
    }
   ]
  },
@@ -1178,7 +1178,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": "`${r.titleId}|${r.platform}`",
     "ersetze": "`${r.titleId}`",
-    "zeile": 322
+    "zeile": 324
    }
   ]
  },
@@ -1192,7 +1192,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": "`${r.titleId}|${r.platform}`",
     "ersetze": "`${r.platform}`",
-    "zeile": 322
+    "zeile": 324
    }
   ]
  },
@@ -1206,7 +1206,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": "=> gekennzeichnet)",
     "ersetze": "=> !gekennzeichnet)",
-    "zeile": 325
+    "zeile": 327
    }
   ]
  },
@@ -1220,7 +1220,7 @@
     "datei": "pipeline/lib/pruefung.ts",
     "suche": ".map(([k]) => k)",
     "ersetze": ".map(([, g]) => String(g))",
-    "zeile": 325
+    "zeile": 327
    }
   ]
  },

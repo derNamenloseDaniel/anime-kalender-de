@@ -17,7 +17,7 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
 
 const AL = 'https://s4.anilist.co/file/anilistcdn/media/anime/banner/x.jpg'
 const TM = 'https://image.tmdb.org/t/p/w1280/serie.jpg'
-const titel = (id: number, o: Partial<Title> = {}): Title => ({ id, format: 'TV', jpYear: 2010, franchiseId: 1, streams: [], watchLinks: [], keywords: [], genres: [], ...o }) as unknown as Title
+const titel = (id: number, o: Partial<Title> & { staffelQuelle?: number } = {}): Title => ({ id, format: 'TV', jpYear: 2010, franchiseId: 1, staffelQuelle: 1, streams: [], watchLinks: [], keywords: [], genres: [], ...o }) as unknown as Title
 const karte = (...t: Title[]): Map<number, Title> => new Map(t.map((x) => [x.id, x]))
 
 const kopf = titel(1, { franchiseId: undefined, bannerImage: TM, jpYear: 2000 })
@@ -30,12 +30,12 @@ const ohneBanner = titel(7)
 const m = karte(kopf, staffel, film, geliehen, allein, eigenTmdb, ohneBanner)
 const ids = franchise.ersetzeAnilistBanner(m)
 pruefe('AniList-Banner wird durch das TMDB-Banner der Reihe ersetzt, Spender gekennzeichnet', staffel.bannerImage === TM && staffel.bannerVon === 1, staffel)
-pruefe('Film mit AniList-Banner nimmt das Serienbanner (kein Teil mit gleichem Format)', film.bannerImage === TM && film.bannerVon === 1, film)
+pruefe('Film behält sein AniList-Banner: ein Film nimmt nie das Banner einer Staffel (Daniel, 20.12.2026)', film.bannerImage === AL && film.bannerVon === undefined, film)
 pruefe('bei einem übernommenen AniList-Banner gilt dasselbe', geliehen.bannerImage === TM && geliehen.bannerVon === 1, geliehen)
 pruefe('allein in der Reihe: AniList-Banner bleibt', allein.bannerImage === AL && allein.bannerVon === undefined, allein)
 pruefe('eigenes TMDB-Banner bleibt, Titel ohne Banner bleibt ohne', eigenTmdb.bannerVon === undefined && ohneBanner.bannerImage === undefined)
 pruefe('Spender behält sein Banner ohne Kennzeichnung', kopf.bannerImage === TM && kopf.bannerVon === undefined)
-pruefe('Rückgabe: genau die Ersetzten', ids.join() === '2,3,4', ids)
+pruefe('Rückgabe: genau die Ersetzten', ids.join() === '2,4', ids)
 pruefe('Mangel bild-fremdsprachig: ersetztes Banner zählt nicht mehr', fremdeBilder(staffel, () => undefined, () => undefined, () => false).length === 0)
 
 // Mehrere Spender in der Reihe: der nächstliegende nach Jahr gilt, auch wenn er vor dem letzten steht.

@@ -31,13 +31,21 @@ const doppelte: string[] = []
    hat welche (Tokyo Revengers: Staffeln mit eigenem Namen hatten keine). */
 const ohneHaupt: string[] = []
 const hauptOhne: string[] = []
+const filmFehler: string[] = []
+let filmListen = 0
 let listen = 0
 for (const t of titel) {
   const reihe = reihen[t.franchiseId ?? t.id] ?? []
   const [teile, name] = [reihenTeileVon(t, reihe, daten), reihenNameVon(t, reihe, daten)]
-  const marken = reihenReiterVon(t, teile, name, titel, heute).map((r) => r.label)
+  const liste = reihenReiterVon(t, teile, name, titel, heute, teile, daten.titleById)
+  const marken = liste.map((r) => r.label)
   const istHaupt = hauptstaffeln(teile).some((m) => m.id === t.id)
-  if (marken.length && !istHaupt && !t.staffelTitel) ohneHaupt.push(`${t.id} ${name}`)
+  /* Filmreiter (20.12.2026): nur an einem Film, nur Film-Reiter, 1…n ohne Lücke, nie doppelt; ein Film trägt nie Staffelreiter. */
+  if (t.format === 'MOVIE') {
+    if (liste.length) filmListen++
+    if (liste.length && (!liste.every((r) => r.art === 'film') || liste.some((r, i) => r.label !== String(i + 1)) || new Set(liste.map((r) => r.id)).size !== liste.length || !liste.some((r) => r.id === t.id))) filmFehler.push(`${t.id} ${name}`)
+  } else if (liste.some((r) => r.art === 'film')) filmFehler.push(`${t.id} ${name}: Serie mit Film-Reitern`)
+  else if (marken.length && !istHaupt && !t.staffelTitel) ohneHaupt.push(`${t.id} ${name}`)
   const stand = staffelStaende(hauptstaffeln(teile), name)
   if (!marken.length && stand.size >= 2 && stand.has(t.id)) hauptOhne.push(`${t.id} ${name}`)
   if (marken.length) listen++
@@ -46,7 +54,8 @@ for (const t of titel) {
   melde(t.id, 'reihen-reiter-bestand', 'Reiterliste trägt dieselbe Beschriftung zweimal')
 }
 pruefe(`Bestand (${listen} Reiterlisten): keine doppelte Beschriftung`, listen > 100 && doppelte.length === 0, doppelte.slice(0, 3))
-pruefe('Bestand: kein Film, Special oder eigenes Werk mit Reitern', ohneHaupt.length === 0, ohneHaupt.slice(0, 3))
+pruefe('Bestand: kein Special oder eigenes Werk mit Reitern (Filme haben Film-Reiter)', ohneHaupt.length === 0, ohneHaupt.slice(0, 3))
+pruefe(`Bestand (${filmListen} Filme mit Film-Reitern): 1…n ohne Lücke, nur Film-Reiter, der Film ist dabei, keine Serie mit Film-Reitern`, filmListen > 100 && filmFehler.length === 0, filmFehler.slice(0, 3))
 pruefe('Bestand: jede nummerierte Hauptstaffel hat Reiter', hauptOhne.length === 0, hauptOhne.slice(0, 3))
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

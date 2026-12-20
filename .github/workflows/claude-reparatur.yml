@@ -285,7 +285,7 @@ jobs:
             Deine Aufgabe, in dieser Reihenfolge:
 
             0a. **Bei einem Wache-Befund: schreibe deine Auswertung als Datei**
-                nach `daniel-zum-abarbeiten/00-wache-auswertung.md` und committe
+                in die Monatsdatei `daniel-zum-abarbeiten/archiv/wache-auswertung/JJJJ-MM.md` (laufender Monat, neuester Eintrag oben) und committe
                 sie auf `main`. Nicht nur ein Issue — die Datei ist der Ort, an
                 dem am nächsten Tag jemand nachliest.
 

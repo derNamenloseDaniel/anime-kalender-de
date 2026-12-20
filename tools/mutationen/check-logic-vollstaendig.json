@@ -1,0 +1,11 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: Wächter nicht eingehängt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "return [...verdrahtung, ...pruefeSpawnOhneShell(wurzel)]", "ersetze": "return verdrahtung" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: Befehl npm nicht erkannt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "(npx|npm)", "ersetze": "(npx)" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: spawn nicht erkannt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "execFileSync|spawn|execFile", "ersetze": "execFileSync|execFile" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: shell: false gilt als Shell", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "(?!false\\b)\\S", "ersetze": "\\S" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: jedes shell im Rest der Datei zählt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "aufrufText(text, m.index + m[0].indexOf('('))", "ersetze": "text.slice(m.index)" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: Kommentarbeispiel zählt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "if (/^\\s*(\\*|\\/\\/|\\/\\*)/.test(text.slice(zeilenStart, m.index))) continue", "ersetze": "" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: Aufruf über mehrere Zeilen nicht erkannt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "\\(\\s*(['\"`])", "ersetze": "\\((['\"`])" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] },
+  { "name": "spawn-ohne-shell: Bereich tools/ nicht gescannt", "aenderungen": [{ "datei": "tools/check-logic-vollstaendig.mjs", "suche": "['pipeline', 'tools', 'shared']", "ersetze": "['pipeline', 'shared']" }], "tests": ["node tools/check-logic-vollstaendig.test.mjs"] }
+]

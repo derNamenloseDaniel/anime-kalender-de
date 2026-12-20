@@ -133,6 +133,11 @@ fs.writeFileSync('public/data/releases.json', '[]')
   assert.equal(lfehler.status, 1, lfehler.aus)
   assert.ok(lfehler.aus.includes('::warning::Fracht der Fahrt nicht vollständig gelesen: Linie origin/main..'), lfehler.aus)
 
+  // 5b. Nachtrag mit alter Zahl im Kommentar (Zug-Halt 20.12.2026): die Beschreibung gilt, der Kommentar zählt für dieselbe Art nicht mit
+  const alt = { id: 4, body: 'Nachtrag, alte Zeile:\nBilanz: 2 Titel verlieren Händler-Weg', user: { login: 'autor' } }
+  const sammelNeu = lauf({ prs: { [a]: pr(7001, 'Bilanz: 2 Titel verlieren Händler-Weg'), [b]: pr(7002, 'nichts') }, kommentare: { 7001: [alt] } }, opt)
+  assert.equal(sammelNeu.status, 0, sammelNeu.aus)
+
   // 6. Fehlt die Fracht ganz (kein Commit gehört zu einem Zug-PR): nur der eigene Text, im Bericht „ohne PR 2“
   const keine = lauf({ prs: {}, kommentare: {} }, opt)
   assert.equal(keine.status, 1, keine.aus)

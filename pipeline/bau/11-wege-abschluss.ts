@@ -27,7 +27,7 @@ import { begrenzeWegeAufBelege } from './wege-begrenzen.ts'
 import { baueEanHaendlerWege } from '../lib/disc-haendler-weg.ts'
 import { setzeCoverNachRegel } from './cover-regel.ts'
 import { setzeProduktFelder } from './produkt-regel.ts'
-import { ersetzeAnilistBanner, uebernehmeFranchiseBanner } from './banner-franchise.ts'
+import { setzeBannerJeStaffel } from './banner-franchise.ts'
 import { log, readJson } from '../lib/util.ts'
 import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
 import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
@@ -112,8 +112,7 @@ export function schliesseWegeAb({
   // Das Cover steht nach allen Wege-Änderungen fest und vor `baueMeta`, damit Hauptbestand, Verschobene, Reihen und Meldungen dasselbe Bild sehen.
   setzeCoverNachRegel(titles)
   setzeProduktFelder(titles)
-  uebernehmeFranchiseBanner(titles)
-  ersetzeAnilistBanner(titles)
+  setzeBannerJeStaffel(titles)
 }
 
 /** Wege ohne Beleg und Crunchyroll-Wege ohne Staffel der Serie fliegen hier endgültig raus. */

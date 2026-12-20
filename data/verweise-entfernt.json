@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-19T23:12:01.116Z",
+  "stand": "2026-12-20T02:37:04.224Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -9034,6 +9034,171 @@
     }
   ],
   "belegWege": [
+    {
+      "titleId": 100166,
+      "titel": "My Hero Academia 3",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 3",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 104276,
+      "titel": "My Hero Academia 4",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 4",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 111322,
+      "titel": "The Rising of the Shield Hero: Staffel 3",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-1b84d641… (de-de, Abruf 19.12.2026): „1 Staffel“ mit 24 Folgen (= Staffel 1); Staffel 3 (12 Folgen)",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 116338,
+      "titel": "Welcome to Demon-School! Iruma-kun: Staffel 2",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-b042544d… (de-de, Abruf 19.12.2026): eine Staffel mit 23 Folgen (= Staffel 1); Staffel 2 (21 Folgen",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 117193,
+      "titel": "My Hero Academia 5",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 5",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 139092,
+      "titel": "Welcome to Demon School! Iruma-kun: Staffel 3",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-b042544d… (de-de, Abruf 19.12.2026): eine Staffel mit 23 Folgen (= Staffel 1); Staffel 3 (21 Folgen",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 139630,
+      "titel": "My Hero Academia Staffel 6",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 6",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 142853,
+      "titel": "Tokyo Revengers: Christmas Showdown",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/watch/GWDU8DXE9",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Die Adresse crunchyroll.com/watch/GWDU8DXE9 gehört zu Staffel 1 (24 Folgen, JustWatch). Crunchyroll-Schnittstelle, deuts",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 145545,
+      "titel": "Classroom of the Elite: Staffel 2",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-99a9d6e4… (de-de, Abruf 19.12.2026): „2017 • 1 Staffel“ mit 12 Folgen (= Staffel 1); Staffel 2 (13 ",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 146066,
+      "titel": "Classroom of the Elite: Staffel 3",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-99a9d6e4… (de-de, Abruf 19.12.2026): „2017 • 1 Staffel“ mit 12 Folgen (= Staffel 1); Staffel 3 (13 ",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 163139,
+      "titel": "My Hero Academia: Staffel 7",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-6c1cfdcd… (de-de, Abruf 19.12.2026): nur Staffel 1 (13 Folgen) und Staffel 2 (24 Folgen); Staffel 7",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 170577,
+      "titel": "Campfire Cooking in Another World with My Absurd Skill: Staffel 2",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-fc20b0bc-90b6-45b3-b56a-ad3a5cb2b855",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-fc20b0bc… (de-de, Abruf 19.12.2026): nur eine Staffel mit 12 Folgen (= Staffel 1); Staffel 2 (12 Fo",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 173780,
+      "titel": "The Rising of the Shield Hero: Staffel 4",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-1b84d641… (de-de, Abruf 19.12.2026): „1 Staffel“ mit 24 Folgen (= Staffel 1); Staffel 4 (12 Folgen)",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 177937,
+      "titel": "Spy × Family: Staffel 3",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-1ad522c4-bd79-464f-b483-c2fa01aaca2e",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-1ad522c4… (de-de, Abruf 19.12.2026): nur Staffel 1 (24 Folgen) und Staffel 2 (12 Folgen); Staffel 3",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 184492,
+      "titel": "Welcome to Demon School! Iruma-kun: Staffel 4",
+      "plattform": "disneyplus",
+      "url": "https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Disney+-Seite entity-b042544d… (de-de, Abruf 19.12.2026): eine Staffel mit 23 Folgen (= Staffel 1); Staffel 4 (24 Folgen",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
     {
       "titleId": 20719,
       "titel": "Chaika, die Sargprinzessin: Avenging Battle",

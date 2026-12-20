@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T01:16:52.521Z",
-  "titleCount": 2942,
-  "belegtCount": 2658,
-  "releaseCount": 1012,
-  "eventCount": 4379,
+  "generatedAt": "2026-12-20T02:37:01.169Z",
+  "titleCount": 2943,
+  "belegtCount": 2659,
+  "releaseCount": 1014,
+  "eventCount": 4381,
   "genres": [
     "Action",
     "Adventure",
@@ -205,8 +205,8 @@
     "YouTube",
     "Crunchyroll",
     "Crunchyroll Amazon Channel",
-    "Pluto TV",
     "Netflix",
+    "Pluto TV",
     "Prosieben Fun Amazon Channel",
     "Seven Entertainment Amazon Channel",
     "Wow",
@@ -219,11 +219,11 @@
     "Anime Digital Network Amazon Channel",
     "Kixi Select Amazon Channel",
     "Kixi",
-    "Plex",
     "Shahid VIP",
     "Amazon Prime (ADN)",
     "Amazon Prime (Pokémon TV)",
     "Netzkino",
+    "Plex",
     "Aniverse Amazon Channel",
     "Cinemix+ Amazon Channel",
     "Midnight Factory Amazon Channel",
@@ -306,7 +306,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-19",
+  "patchnotesStand": "2026-12-20",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -316,17 +316,5 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
-  ],
-  "quarantaene": [
-    {
-      "titleId": 177132,
-      "pruefung": "disc-ohne-produktseite",
-      "grund": "Disc auto-a2y-177132-disc-2026-12-18: kein Kaufweg statt Produktseite",
-      "releases": [
-        "auto-177132-disc",
-        "a-new-dawn-kino",
-        "auto-a2y-177132-disc-2026-12-18"
-      ]
-    }
   ]
 }

@@ -121,7 +121,7 @@ pruefe('Panel: ein Titel ohne Wege bleibt ohne Kopf-Aussage', (await panel(titel
 
 /* Anbieter ohne eigene Webseite (Aniverse) als Kanal der Prime-Pille (Daniel, 20.12.2026, Gunslinger Girl Il Teatrino 3231). */
 console.log('\nKanäle der Prime-Pille:')
-const { kanalTitel, kanalUnten, kanalZeileAnhaengen } =await import('../web/src/components/detail/kanal-zeile.ts')
+const { kanalTitel, kanalUnten, kanalZeileAnhaengen } = await import('../web/src/components/detail/kanal-zeile.ts')
 const T = translate as (k: string, v?: Record<string, string | number>) => string
 const primeMitKanal = verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true, kanaele: ['Aniverse', 'ADN'] })
 pruefe('Unterzeile nennt alle Kanäle in einer Zeile', kanalUnten(primeMitKanal, T) === 'auch per Kanal: Aniverse · ADN', kanalUnten(primeMitKanal, T))

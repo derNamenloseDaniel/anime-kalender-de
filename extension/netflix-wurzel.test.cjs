@@ -139,7 +139,7 @@ function welt() {
 
 /* melder.js: Schutzfläche und Prüfliste gehen über dieselbe Funktion; am body bleibt nur der Download-Link. */
 {
-  const melder = lies('melder.js') + lies('netflix-dialog.js')
+  const melder = lies('netflix-leiste-zeigen.js') + lies('melder.js') + lies('netflix-dialog.js')
   const box = lies('box.js')
   const roh = (t) => (t.match(/document\.body\.appendChild\(/g) ?? []).length
   pruefe('box.js hängt nichts mehr am body', roh(box) === 0, roh(box))

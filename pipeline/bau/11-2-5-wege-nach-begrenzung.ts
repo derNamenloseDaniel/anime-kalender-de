@@ -1,7 +1,7 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
+import { rueckfallGrund, staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { reihenVon, waehleStaffelnImBau } from './11-2-9-folgenlage.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
@@ -65,7 +65,12 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
       out[id] = e
       continue
     }
-    if (verworfen && !bestimmt && alle.length > 1 && titel && (reihen.nummer(titel) ?? 0) > 1) (verworfen.offen ??= new Set()).add(id)
+    /* Ohne ein JustWatch-Angebot ist der Rückfall folgenlos (nichts, was eine Staffel bestimmen könnte): Die Zeile zählt nur, was Wirkung hat. */
+    if (verworfen && titel && !!e.angebote?.length && istOffenerRueckfall(bestimmt, alle, reihen.nummer(titel))) {
+      (verworfen.offen ??= new Set()).add(id)
+      const grund = rueckfallGrund(e, titel.episodes, reihen.nummer(titel))
+      if (grund) (verworfen.pruefen ??= new Map()).set(id, grund)
+    }
     /* Kauf und Leihe bleiben, außer bei einer Folgestaffel: dort gelten sie der ganzen Serie, nicht dieser Staffel. */
     const istKauf = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
     const fuehrt = (ss: Staffel[], a: JwAngebot) => (istKauf(a) ? !folgestaffel : ss.some((s) => staffelFuehrt(s, a)))
@@ -82,8 +87,19 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
   return out
 }
 
+/** Eine Folgestaffel (Nummer über 1) ohne bestimmte JustWatch-Staffel bei mehreren möglichen: Sie behält alle Staffeln, und der Bau meldet sie als „nicht eindeutig“. */
+export function istOffenerRueckfall(bestimmt: boolean, alle: Staffel[], nummer: number | undefined): boolean {
+  return !bestimmt && alle.length > 1 && (nummer ?? 0) > 1
+}
+
 /** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote, Kauf und Leihe einer Folgestaffel, Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
-export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number; offen?: Set<string> }
+export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number; offen?: Set<string>; pruefen?: Map<string, string> }
+
+/** Die Prüfliste zu den offenen Folgestaffeln (Kennung und Grund, `rueckfallGrund`), damit ein Handbeleg sie entscheiden kann; keine Datenänderung. */
+export function staffelPruefZeile(phase: string, v: StaffelVerworfen): string {
+  const liste = [...(v.pruefen ?? [])].sort(([a], [b]) => Number(a) - Number(b)).map(([id, grund]) => `${id} (${grund})`)
+  return `JustWatch-Staffel offen, zu prüfen (${phase}): ${liste.length} Titel${liste.length ? `: ${liste.join('; ')}` : ''}`
+}
 
 /** Die Baulog-Zeile zu den Folgestaffeln, deren JustWatch-Staffel offen blieb (sie behalten alle Staffeln). */
 export function staffelOffenZeile(phase: string, v: StaffelVerworfen): string {

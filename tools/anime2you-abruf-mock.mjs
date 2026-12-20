@@ -1,4 +1,5 @@
 // Attrappe für globalThis.fetch im Prozesstest pipeline/check-anime2you-abruf.ts (Modus in AK_A2Y_MODUS).
+import { appendFileSync } from 'node:fs'
 const modus = process.env.AK_A2Y_MODUS
 const leer = '<rss><channel></channel></rss>'
 const eintrag = '<rss><channel><item><title>Netflix: Neue Serie</title><link>https://www.anime2you.de/a1/</link><description>Die Serie ist ab sofort bei Netflix zu sehen.</description></item></channel></rss>'
@@ -22,9 +23,19 @@ const sammelSeiten = {
   9100004: sammelArtikel(''),
 }
 
+// Modus `sammel-spaet` (N-822): ein Sammelartikel von heute (Kennung 9100005), dessen Seite erst im Lauf mit AK_A2Y_TABELLE=1 ihre Tabelle trägt; jeder Artikelabruf steht in AK_A2Y_LOG.
+const spaetFeed = () =>
+  `<rss><channel><item><title>Zwei Blu-ray-Termine von Probe Epsilon verschoben</title><link>https://www.anime2you.de/news/9100005/probe/</link><pubDate>${new Date().toUTCString()}</pubDate><description>Händler haben die Blu-ray-Termine verschoben. Wir fassen zusammen.</description></item></channel></rss>`
+
 globalThis.fetch = async (url) => {
   const adresse = String(url)
   const antwort = (status, text) => new Response(text, { status })
+  if (modus === 'sammel-spaet') {
+    if (adresse.includes('/disc-news/feed/')) return antwort(200, spaetFeed())
+    if (!adresse.includes('/news/9100005/')) return adresse.includes('/feed/') ? antwort(200, leer) : antwort(403, 'Artikel gesperrt')
+    appendFileSync(process.env.AK_A2Y_LOG, `${adresse}\n`)
+    return antwort(200, sammelArtikel(process.env.AK_A2Y_TABELLE === '1' ? zeile('Probe Epsilon – Vol. 1 (Limited Edition)', '11.12.', '18.12.') : ''))
+  }
   if (modus === 'sammel-tabelle') {
     if (adresse.includes('/disc-news/feed/')) return antwort(200, sammelFeed)
     const seite = sammelSeiten[/\/news\/(\d+)\//.exec(adresse)?.[1]]

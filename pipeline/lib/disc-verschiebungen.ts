@@ -183,3 +183,31 @@ export function verschiebungenAnwenden(
   })
   return geaendert
 }
+
+/** Ein Sammelartikel, dessen Abruf keine Tabelle lieferte, wird höchstens so viele Tage ab Veröffentlichung erneut geholt … */
+export const NACHHOL_TAGE = 7
+/** … höchstens so oft insgesamt (der erste Abruf zählt mit) … */
+export const NACHHOL_VERSUCHE = 8
+/** … die ersten Versuche in jedem Lauf (die Seite bekommt ihre Tabelle oft binnen Stunden), danach höchstens einer je Tag. */
+export const NACHHOL_SOFORT = 3
+
+/** Nachholzustand eines Sammelartikels im Vorschlag (`data/proposals/anime2you.json`). */
+export interface VerschiebungsStand {
+  publishedAt: string
+  verschiebungen?: unknown[]
+  /** Abrufe, die keine Zeile lieferten; fehlt bei einer alten leeren Liste (= ein Versuch). */
+  verschiebungenVersuche?: number
+  verschiebungenGelesen?: string
+}
+
+/**
+ * Muss die Tabelle (wieder) geholt werden? Ohne gespeicherte Liste immer; mit Zeilen nie; mit **leerer** Liste (Seite noch ohne
+ * Tabelle) nur innerhalb von `NACHHOL_TAGE`, unter `NACHHOL_VERSUCHE` und nach `NACHHOL_SOFORT` Versuchen höchstens einmal je Tag.
+ */
+export function verschiebungenFaellig(p: VerschiebungsStand, heute: string): boolean {
+  if (!p.verschiebungen) return true
+  if (p.verschiebungen.length) return false
+  const versuche = p.verschiebungenVersuche ?? 1
+  if (p.publishedAt < addDays(heute, -NACHHOL_TAGE) || versuche >= NACHHOL_VERSUCHE) return false
+  return versuche < NACHHOL_SOFORT || (p.verschiebungenGelesen ?? '') < heute
+}

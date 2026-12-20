@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ALT_TAGE_HAND, AUSLASSLISTEN, LOESBAR, alteHandZeilen, ausgelasseneKennungen, blockiertZeilen, erschieneneKennungen, jahresGruppe, jahresZeilen, laeuft, loesbarerWeg, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
+import { ALT_TAGE_HAND, AUSLASSLISTEN, LOESBAR, alteHandZeilen, alteWegZeilen, ALT_TAGE_WEG, ausgelasseneKennungen, blockiertZeilen, erschieneneKennungen, jahresGruppe, jahresZeilen, laeuft, loesbarerWeg, nextTop, terminStufe, trendZeilen, uebersicht, vorstandLesen } from './maengel.mjs'
 
 // Typdatei `tools/maengel.d.mts` für den Import aus `pipeline/check-qualitaet.ts`: sie muss die Wache benennen.
 assert.match(readFileSync(new URL('./maengel.d.mts', import.meta.url), 'utf8'), /^export function alteHandZeilen\(/m, 'maengel.d.mts deklariert alteHandZeilen')
@@ -281,5 +281,22 @@ try {
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
   rmSync(einzel, { recursive: true, force: true })
+}
+/* Alterswache für Wege ohne Adresse: älter als 1 Tag, `offen` und `blockiert` zählen, mit Anbieter und Titel. */
+{
+  const wegZeile = (t, seit, status = 'offen', art = 'weg-ohne-adresse') => ({ t, art, wirkung: 3, wer: 'auto:anbieterkalender', status, seit })
+  const titel = [
+    { id: 108553, titleDe: 'My Hero Academia: Heroes Rising', streams: [{ platform: 'crunchyroll', url: 'https://x/y' }, { platform: 'joyn', url: '' }] },
+    { id: 2571, titleDe: 'Die Biene Maja', streams: [{ platform: 'rtlplus', url: '' }, { platform: 'rtlplus', url: '' }] },
+    { id: 5, titleEn: 'Neu', streams: [{ platform: 'netflix', url: '' }] },
+  ]
+  const reg = { stand: '2026-12-20', zaehler: {}, zeilen: [wegZeile(108553, '2026-12-18', 'blockiert'), wegZeile(2571, '2026-12-15'), wegZeile(5, '2026-12-19'), wegZeile(6, '2026-12-10', 'behoben'), wegZeile(7, '2026-12-10', 'offen', 'cover'), wegZeile(8, '2026-12-10', 'abwesend')] }
+  assert.equal(ALT_TAGE_WEG, 1, 'Schwelle 1 Tag')
+  assert.deepEqual(alteWegZeilen(reg, titel), [
+    '⚠ WARNUNG Weg ohne Adresse seit 5 Tagen: rtlplus — Die Biene Maja (2571, offen)',
+    '⚠ WARNUNG Weg ohne Adresse seit 2 Tagen: joyn — My Hero Academia: Heroes Rising (108553, blockiert)',
+  ], 'ältester zuerst, blockiert zählt, genau 1 Tag alt nicht, behoben/abwesend/andere Art nicht, Anbieter nur ohne Adresse und einmal')
+  assert.equal(alteWegZeilen(reg, titel, 0).length, 3, 'Schwelle als Parameter: 0 Tage lässt den 1 Tag alten zu')
+  assert.match(alteWegZeilen({ stand: '2026-12-20', zeilen: [wegZeile(99, '2026-12-01')] }, [])[0], /Anbieter unbekannt — \? \(99, offen\)/, 'Titel fehlt: kein Absturz')
 }
 console.log('maengel: ok')

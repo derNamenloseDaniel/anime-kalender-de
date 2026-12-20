@@ -158,6 +158,7 @@ function main() {
   const trend = vorstand.fehler ? [`Trend: ${vorstand.fehler}`] : [`Trend gegen ${vorstand.ref} (Stand ${vorstand.register.stand})`, ...trendZeilen(vorstand.register, register)]
   for (const zeile of trend) console.log(zeile)
   for (const zeile of alteHandZeilen(register)) console.log(zeile)
+  for (const zeile of alteWegZeilen(register, titel)) console.log(zeile)
 }
 
 /** Eine offene Hand-Zeile (`wer: hand:…`), die länger als so viele Tage offen ist, gilt als liegengeblieben: Hand-Arbeit hat keinen täglichen Sammler, der sie abbaut (Befund 05.12.2026: 14 Folgenzahl-Widersprüche seit 16.11., in keiner Liste). */
@@ -183,6 +184,27 @@ export function alteHandZeilen(register, tage = ALT_TAGE_HAND) {
     const rest = ids.length > ALT_IDS_MAX ? ` … +${ids.length - ALT_IDS_MAX}` : ''
     return `⚠ WARNUNG Mängel alt: ${art} (${e.wer}) ${ids.length} offen seit mehr als ${tage} Tagen, älteste seit ${e.seit}, Titel ${ids.slice(0, ALT_IDS_MAX).join(', ')}${rest}`
   })
+}
+
+/** Ein Weg ohne Adresse, der länger als so viele Tage besteht, ist ein Befund mit Anbieter und Titel, auch wenn die Quelle gesperrt ist (20.12.2026: MHA Heroes Rising bei Joyn stand seit 18.12. als `blockiert`, in keiner Warnliste). */
+export const ALT_TAGE_WEG = 1
+
+/**
+ * Reine Logik (Register, Titelliste → Zeilen): je Zeile `weg-ohne-adresse` mit Status `offen` oder `blockiert`, die länger als `tage` Tage besteht (Alter = `register.stand` minus
+ * `seit`, genau `tage` Tage zählt noch nicht), eine ⚠-Zeile mit Titel, Kennung, den Anbietern der Wege ohne Adresse und Alter. `blockiert` zählt mit: Die Sperre erklärt den Mangel, behebt ihn nicht.
+ */
+export function alteWegZeilen(register, titel, tage = ALT_TAGE_WEG) {
+  const nachKennung = new Map(titel.map((t) => [t.id, t]))
+  return register.zeilen
+    .filter((z) => z.art === 'weg-ohne-adresse' && (z.status === 'offen' || z.status === 'blockiert'))
+    .map((z) => ({ z, alter: (Date.parse(register.stand) - Date.parse(z.seit)) / 86_400_000 }))
+    .filter((e) => e.alter > tage)
+    .sort((a, b) => b.alter - a.alter || a.z.t - b.z.t)
+    .map(({ z, alter }) => {
+      const t = nachKennung.get(z.t)
+      const anbieter = [...new Set((t?.streams ?? []).filter((s) => !s.url).map((s) => s.platform))].join(', ') || 'Anbieter unbekannt'
+      return `⚠ WARNUNG Weg ohne Adresse seit ${alter} Tagen: ${anbieter} — ${t?.titleDe ?? t?.titleEn ?? t?.titleRomaji ?? '?'} (${z.t}, ${z.status})`
+    })
 }
 
 const git = (wurzel, ...argumente) => execFileSync('git', ['-C', wurzel, ...argumente], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] })

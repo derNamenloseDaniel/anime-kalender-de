@@ -15,7 +15,7 @@ const pruefe = (name, bedingung, gefunden) => {
 const k = vm.createContext({})
 k.globalThis = k
 vm.runInContext(readFileSync(__dirname + '/roh-folge.js', 'utf8'), k)
-const { rohFolge, FELDER } = k.AK_ROH_FOLGE
+const { rohFolge, disneyRohfolge, FELDER } = k.AK_ROH_FOLGE
 
 console.log('Rohfolge')
 const voll = rohFolge({
@@ -42,6 +42,12 @@ const angenommen = rohFolge({ nummer: 5, sprachen: ['Deutsch'], gemessen: { numm
 pruefe('Ton nicht gemessen → angenommen', angenommen.roh.gemessen === false && angenommen.roh.angenommen === true)
 pruefe('Staffel weder Kennung noch Name → ungemessen, auch wenn behauptet', rohFolge({ gemessen: { staffel: true } }).roh.felder.staffel === false)
 pruefe('Das Eingabefeld `gemessen` wandert nicht in die Rohfolge', !('gemessen' in voll))
+
+console.log('Disney+-Rohfolge')
+const mitDe = disneyRohfolge({ playbackId: 'p1', nummer: 2, titel: 'Zwei', sprachen: ['de', 'en'], untertitel: ['de'], staffel: 1, block: 'Winter Arc' })
+const ohneDe = disneyRohfolge({ playbackId: 'p2', nummer: 3, titel: 'Drei', sprachen: ['en'], untertitel: [] })
+pruefe('Disney: Ton de in den Sprachen → ton_de ja, ohne de → nein (nie vertauscht)', mitDe.ton_de === 'ja' && ohneDe.ton_de === 'nein', [mitDe.ton_de, ohneDe.ton_de])
+pruefe('Disney: Ton, Nummer und Untertitel gemessen, Staffel nur mit Nummer', mitDe.roh.felder.ton && mitDe.roh.felder.nummer && mitDe.roh.felder.untertitel && mitDe.roh.felder.staffel && !ohneDe.roh.felder.staffel, [mitDe.roh.felder, ohneDe.roh.felder])
 
 if (fehler.length) {
   console.log(`\n${fehler.length} Zusicherung(en) rot`)

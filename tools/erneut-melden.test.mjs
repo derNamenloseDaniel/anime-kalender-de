@@ -9,6 +9,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, sep } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 const tools = import.meta.dirname
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
@@ -41,7 +42,7 @@ datei('tools/extension-offene-amazon.mjs', '')
 datei('tools/extension-offene-disney.mjs', '')
 datei('tools/pruefstand.mjs', `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.AK_SONDE + '/pruefstand.txt', process.cwd() + '\\n')\n`)
 datei('tools/vor-commit-attrappe.mjs', `import { appendFileSync } from 'node:fs'\nappendFileSync(process.env.AK_SONDE + '/vorcommit.txt', process.cwd() + '\\n')\nprocess.exit(process.env.AK_VC_ROT ? 1 : 0)\n`)
-datei('tools/pr-attrappe.mjs', `import { execFileSync } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.AK_SONDE + '/pr-text.txt', process.argv[3] ?? '')\nconst g = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim()\nwriteFileSync(process.env.AK_SONDE + '/pr.txt', [process.cwd(), g('rev-parse', '--abbrev-ref', 'HEAD'), process.argv[2], g('show', '--name-only', '--format=', 'HEAD')].join('\\n'))\nif (process.env.AK_PR_FEHL) {\n  g('push', '-q', 'origin', 'HEAD:refs/heads/' + g('rev-parse', '--abbrev-ref', 'HEAD'))\n  process.exit(3)\n}\n`)
+datei('tools/pr-attrappe.mjs', `import { execFileSync } from 'node:child_process'\nimport { writeFileSync } from 'node:fs'\nwriteFileSync(process.env.AK_SONDE + '/pr-text.txt', process.argv[3] ?? '')\nconst g = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim()\nwriteFileSync(process.env.AK_SONDE + '/yaml.txt', g('show', 'HEAD:data/erneut-melden.yaml'))\nwriteFileSync(process.env.AK_SONDE + '/pr.txt', [process.cwd(), g('rev-parse', '--abbrev-ref', 'HEAD'), process.argv[2], g('show', '--name-only', '--format=', 'HEAD')].join('\\n'))\nif (process.env.AK_PR_FEHL) {\n  g('push', '-q', 'origin', 'HEAD:refs/heads/' + g('rev-parse', '--abbrev-ref', 'HEAD'))\n  process.exit(3)\n}\n`)
 datei('tools/pr-einreichen.sh', '#!/usr/bin/env bash\nexec node tools/pr-attrappe.mjs "$@"\n')
 datei('package.json', JSON.stringify({ name: 'kulisse', private: true, scripts: { 'check:vor-commit': 'node tools/vor-commit-attrappe.mjs' } }))
 datei('public/data/titles.json', JSON.stringify([{ id: 900001, titleDe: 'Testtitel', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/900001' }] }]))
@@ -58,7 +59,7 @@ git(haupt, 'push', '-q', 'origin', 'HEAD:main')
 git(haupt, 'branch', '-q', '-u', 'origin/main')
 symlinkSync(join(tools, '..', 'node_modules'), join(haupt, 'node_modules'), 'junction')
 
-const kopf = git(haupt, 'rev-parse', 'HEAD')
+let kopf = git(haupt, 'rev-parse', 'HEAD')
 const yamlVorher = readFileSync(join(haupt, 'data', 'erneut-melden.yaml'), 'utf8')
 const lauf = (args, umgebung = {}) => {
   rmSync(join(sonde, 'pr.txt'), { force: true })
@@ -128,6 +129,43 @@ try {
   imArbeitsbaum(prV[0], 'Vollauf scharf (PR)')
   hauptUnberuehrt('Vollauf scharf')
   aufgeraeumt('Vollauf scharf')
+
+  /*
+    1d. **Zwei Läufe hintereinander: Tag 1 stellt zurück, Tag 2 nimmt auf** (Prüfer-Auflage A5, PR 7560).
+    Ein Titel mit Beleg von heute lässt sich erst morgen erneut vorlegen. Tag 1: `--vollauf=netflix --scharf`, die Erzeuger tragen
+    nichts ein (`AK_LEER`), Beleg 900001 stammt von heute → „erst ab morgen erneut vorlegbar“, Exit 1, nichts geschrieben, kein PR.
+    Tag 2: dieselbe Uhr plus ein Tag (Vorlader `tag-plus-1.mjs` verschiebt `Date`) → Exit 0, PR, und die YAML im Commit trägt `seit` von Tag 2.
+  */
+  const heuteBerlin = (plusTage = 0) => new Date(Date.now() + plusTage * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) // uhr-echt: das Skript im Kindprozess liest dieselbe echte Uhr; der Test rechnet nur „heute“ und „morgen“ wie das Skript
+  datei('data/dub-confirmed.yaml', `- { anilistId: 900001, platform: netflix, checkedAt: '${heuteBerlin()}' }\n`)
+  git(haupt, 'add', '-A')
+  git(haupt, ...persoenlich, 'commit', '-q', '-m', 'Beleg von heute')
+  git(haupt, 'push', '-q', 'origin', 'HEAD:main')
+  kopf = git(haupt, 'rev-parse', 'HEAD')
+  const tag1 = lauf(['--vollauf=netflix', '--scharf'], { AK_LEER: '1' })
+  console.log(`  A5 Tag 1: Exit ${tag1.status}; ${tag1.stdout.split('\n').filter((z) => /FEHL|Zurückgenommen/.test(z)).join(' | ')}`)
+  assert.equal(tag1.status, 1, 'Vollauf Tag 1: Exit 1 (zurückgestellt)')
+  assert.match(tag1.stdout, /FEHL Testtitel \(900001, netflix\) hat schon einen Beleg von heute — erst ab morgen erneut vorlegbar/, 'Vollauf Tag 1: der Titel mit Beleg von heute ist zurückgestellt')
+  assert.match(tag1.stdout, /Zurückgenommen — nichts geändert/, 'Vollauf Tag 1: nichts halb geschrieben')
+  assert.ok(!existsSync(join(sonde, 'pr.txt')), 'Vollauf Tag 1: kein PR')
+  hauptUnberuehrt('Vollauf Tag 1')
+  aufgeraeumt('Vollauf Tag 1')
+  writeFileSync(join(sonde, 'tag-plus-1.mjs'), "const Echt = Date\nglobalThis.Date = class extends Echt {\n  constructor(...a) { super(...(a.length ? a : [Echt.now() + 86400000])) }\n  static now() { return Echt.now() + 86400000 }\n}\n")
+  const tag2 = lauf(['--vollauf=netflix', '--scharf'], { NODE_OPTIONS: `--import=${pathToFileURL(join(sonde, 'tag-plus-1.mjs')).href}` })
+  const yamlTag2 = readFileSync(join(sonde, 'yaml.txt'), 'utf8')
+  console.log(`  A5 Tag 2: Exit ${tag2.status}; ${yamlTag2.split('\n').filter((z) => z.includes('anilistId')).join(' | ')}`)
+  assert.equal(tag2.status, 0, `Vollauf Tag 2: Exit 0 (${tag2.stdout}${tag2.stderr})`)
+  const prT2 = readFileSync(join(sonde, 'pr.txt'), 'utf8').split('\n')
+  assert.match(prT2[2], /^Prüfliste: Vollauf \(2 Einträge: netflix 2\) erneut melden$/, 'Vollauf Tag 2: PR trägt beide Titel, auch den zurückgestellten')
+  assert.ok(yamlTag2.includes(`{ anilistId: 900001, platform: netflix, seit: '${heuteBerlin(1)}'`), 'Vollauf Tag 2: 900001 mit seit von Tag 2 in der YAML des Commits')
+  assert.ok(!yamlTag2.includes(`seit: '${heuteBerlin()}'`), 'Gegenprobe: kein Eintrag mit seit von Tag 1')
+  hauptUnberuehrt('Vollauf Tag 2')
+  aufgeraeumt('Vollauf Tag 2')
+  datei('data/dub-confirmed.yaml', '[]\n')
+  git(haupt, 'add', '-A')
+  git(haupt, ...persoenlich, 'commit', '-q', '-m', 'Beleg zurück')
+  git(haupt, 'push', '-q', 'origin', 'HEAD:main')
+  kopf = git(haupt, 'rev-parse', 'HEAD')
 
   /* 2. Wurf im Skript (kein Verweis bei Prime): Arbeitsbaum existiert schon, Exit-Handler räumt auf. */
   const wurf = lauf(['900001:primevideo'])

@@ -83,6 +83,22 @@ const a = r.find((x) => x.asin === 'A')
 pruefe('Ton und Untertitel gemessen, Anbieter-Staffel mit Name', a.roh.gemessen === true && a.roh.felder.untertitel === true && a.sprachen[0] === 'Deutsch' && a.untertitel[0] === 'Deutsch', a)
 const s = r.find((x) => x.asin === 'S')
 pruefe('Gesperrte Folge: vorhanden nein, Ton nicht gemessen → angenommen', s.vorhanden === 'nein' && s.ton_de === 'unbekannt' && s.roh.gemessen === false && s.roh.angenommen === true, s)
+pruefe('Nummer gemessen, wo Amazon sie nennt (A), ungemessen, wo nicht (C)', a.roh.felder.nummer === true && c.roh.felder.nummer === false, [a.roh.felder.nummer, c.roh.felder.nummer])
+const nurRoh = rohfolgen({
+  gesehen: {
+    metaJeFolge: new Map(),
+    gesperrt: new Map(),
+    rohFolgen: [
+      { kennung: 'V', nummer: null, titel: 'Nur roh, gesperrt', sprachen: [], verfuegbar: false },
+      { kennung: 'W', nummer: null, titel: 'Nur roh, lesbar', sprachen: ['Deutsch'] },
+    ],
+  },
+  gemeldeterBand: null,
+  staffelNummer: () => null,
+})
+const nurV = nurRoh.find((x) => x.asin === 'V')
+const nurW = nurRoh.find((x) => x.asin === 'W')
+pruefe('Folge nur in der Rohliste: verfuegbar false → vorhanden nein, sonst ja', nurV?.vorhanden === 'nein' && nurV.ton_de === 'unbekannt' && nurW?.vorhanden === 'ja' && nurW.ton_de === 'ja', [nurV, nurW])
 pruefe('Gegenprobe: ohne Rohliste bleibt es bei den bisherigen Folgen', rohfolgen({ gesehen: { metaJeFolge: meta, gesperrt: new Map() }, gemeldeterBand: null, staffelNummer: () => null }).length === 2)
 
 if (fehler.length) {

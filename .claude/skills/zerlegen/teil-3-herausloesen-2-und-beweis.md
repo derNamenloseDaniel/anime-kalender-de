@@ -20,6 +20,7 @@ Teil 3 von 3 des Skills `zerlegen`; Einstieg: [SKILL.md](SKILL.md).
 - Kommentare wandern mit; Chronik dabei auf ein bis drei Zeilen kürzen.
 - **Mutationslisten ziehen im selben PR mit** (13.11.2026: 5 von 8 Nacht-Zerlegungen rot): vor dem Schieben `grep -rln "<Datei oder Zeilentext>" tools/mutationen/`, danach `datei` und `suche` (Einrückung!) in jeder Liste auf die neue Stelle setzen.
   Vor dem Push läuft `node tools/mutationsanker-alle.test.mjs`; dort muss „0 tote Anker“ stehen.
+- **Module aus `extension/*.js` (N-834, 20.12.2026):** `modul-umzug.mjs` kennt die Leser nicht (Manifest, tsconfig, eslint, Tests mit `nur`-Liste oder `readFileSync`, Mutationslisten; PR 7527/7535 zogen je über 12 Dateien erst nach roten Tests nach). VOR dem Umzug `node tools/erweiterung-leser.mjs extension/<quelle>.js` fahren: es nennt alle Stellen mit Datei:Zeile, je Art (`--json` für Skripte).
 - **Neue Nahtstelle = neue Prüfung** (14.11.2026, PR 3672): Jede Stelle, an der der Rest jetzt ein ausgelagertes Modul aufruft, bekommt im selben PR eine Prüfung mit Mutationsliste. Danach wird die Länge jeder Funktion gemessen, auch die des Rests: Keine darf über 80 Zeilen liegen.
 
 ## 4. Beweisen

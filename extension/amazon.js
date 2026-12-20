@@ -911,6 +911,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   const { bericht, herunterladen: berichtHerunterladen } = globalThis.AK_BERICHT
   /* Die Debug-Leiste steht in `amazon-debugleiste.js`; sie liest `berichtHerunterladen` über `AK_DEBUGLEISTE_WELT` (gleich darunter gefüllt). */
   const { zeichnen: debugLeisteZeichnen } = globalThis.AK_DEBUGLEISTE
+  /* Das Füllen des Listen-Dialogs steht in `amazon-dialog.js`; es liest den Zustand über `AK_DIALOG_WELT` (gleich darunter gefüllt). */
+  const { fuellen: dialogFuellen } = globalThis.AK_DIALOG
 
   // Die Namen, die der Diagnosebericht in amazon-bericht.js liest — live, nie als Kopie (ein noch nicht angelegtes `let` wirft wie vorher). Steht hier oben: der Bericht muss auch vor `id = await` gehen.
   Object.defineProperties(globalThis.AK_BERICHT_WELT, Object.getOwnPropertyDescriptors({
@@ -960,6 +962,23 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
   Object.defineProperties(globalThis.AK_DEBUGLEISTE_WELT, Object.getOwnPropertyDescriptors({
     __proto__: null,
     get berichtHerunterladen() { return berichtHerunterladen },
+  }))
+
+  // Die Namen, die das Füllen des Listen-Dialogs in amazon-dialog.js liest und setzt — live, nie als Kopie (ein noch nicht angelegtes `let` wirft wie vorher).
+  Object.defineProperties(globalThis.AK_DIALOG_WELT, Object.getOwnPropertyDescriptors({
+    __proto__: null,
+    get dialog() { return dialog },
+    get listenId() { return listenId },
+    get letzteSignatur() { return letzteSignatur },
+    set letzteSignatur(wert) { letzteSignatur = wert },
+    get listenSignatur() { return listenSignatur },
+    get dialogZustandMerken() { return dialogZustandMerken },
+    get listenKopfBauen() { return listenKopfBauen },
+    get listenZeilen() { return listenZeilen },
+    get listenEintraegeSortiert() { return listenEintraegeSortiert },
+    get auswahlAbschnitt() { return auswahlAbschnitt },
+    get suchAbschnittBauen() { return suchAbschnittBauen },
+    get umschalterZeigen() { return umschalterZeigen },
   }))
 
   try {
@@ -4746,50 +4765,6 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     inhalt.appendChild(trenner)
 
     for (const [url, e] of listenZeilen().suchZeilenSortiert(suchZeilen)) inhalt.appendChild(listenZeilen().suchZeileBauen(url, e))
-  }
-
-  function dialogFuellen() {
-    if (!dialog) return
-
-    // Nur neu bauen, wenn sich etwas geändert hat (sonst blinkt das Suchfeld und ein Klick trifft ein verschwundenes Element, 24.08.2026);
-    // ein frisch geöffneter Dialog ist leer und wird immer gefüllt.
-    const signatur = listenSignatur()
-    if (signatur === letzteSignatur && dialog.querySelector('.ak-kasten')) return
-    letzteSignatur = signatur
-
-    const gemerkt = dialogZustandMerken()
-    dialog.textContent = ''
-
-    const kasten = document.createElement('div')
-    kasten.className = 'ak-kasten'
-    dialog.appendChild(kasten)
-
-    const { suche, umschalter } = listenKopfBauen(kasten)
-
-    const inhalt = document.createElement('div')
-    inhalt.className = 'ak-liste'
-    kasten.appendChild(inhalt)
-
-    listenZeilen().listenAbschnitte(inhalt, listenEintraegeSortiert(), listenId)
-    auswahlAbschnitt(inhalt)
-    suchAbschnittBauen(inhalt)
-
-    const filtern = listenZeilen().listenFilter(suche, inhalt)
-    suche.addEventListener('input', filtern)
-
-    // Der gemerkte Zustand zurück: ein Neuaufbau soll für den Benutzer unsichtbar sein.
-    if (gemerkt.suche) {
-      suche.value = gemerkt.suche
-      filtern()
-    }
-    if (gemerkt.erledigte) {
-      kasten.classList.add('ak-mit-erledigten')
-      umschalterZeigen(umschalter, true)
-    }
-    inhalt.scrollTop = gemerkt.scroll
-
-    // Der Fokus kommt nur beim Öffnen ins Suchfeld — oder zurück, wenn er vorher schon dort war.
-    if (!gemerkt.altesFeld || gemerkt.hatteFokus) suche.focus()
   }
 
   /**

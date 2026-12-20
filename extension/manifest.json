@@ -162,6 +162,7 @@
         "amazon-knopf-ungeladen.js",
         "amazon-bericht.js",
         "amazon-debugleiste.js",
+        "amazon-dialog.js",
         "amazon.js"
       ],
       "css": [

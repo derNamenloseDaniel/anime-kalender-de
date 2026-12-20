@@ -179,7 +179,8 @@
           vorhanden: 'ja',
           ton_de: z.tonDe,
           /* Alles kommt aus der Antwort je Video, nichts ist abgeleitet. */
-          gemessen: { staffel: z.staffelText !== null, nummer: true, titel: true, ton: true, untertitel: true },
+          /* Untertitel nur dort gemessen, wo ADN sie ausdrücklich nennt (`vostde`); aus „kein vostde“ folgt nicht „keine Untertitel“ (andere `vost…`-Sprachen sind nicht abgebildet). */
+          gemessen: { staffel: z.staffelText !== null, nummer: true, titel: true, ton: true, untertitel: z.untertitel.length > 0 },
           /* ADN zählt Folgen über Staffeln durch (Dorohedoro S2 beginnt bei 13); `reference` zählt je Staffel. */
           roh: { referenz: z.referenz, art: z.kennung, languages: z.languagesRoh, number: z.numberRoh, shortNumber: z.shortNumberRoh, type: z.typ },
         }),

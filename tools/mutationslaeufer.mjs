@@ -4,7 +4,7 @@
  * Testbefehl(e) laufen lassen, Dateien aus der Kopie zurücksetzen. Rot = entdeckt, GRÜN = überlebt.
  *
  * Aufruf: node tools/mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test "<befehl>" …]
- *           [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]
+ *           [--cwd <ordner>] [--timeout <sek>] [--frist <sek>] [--log <ordner>] [--json <datei>]
  * --json <datei>: schreibt nach dem Lauf eine JSON-Liste, je Mutant in Listenreihenfolge { name, datei, zeile, ergebnis, kontrolle, faengt, detail, dauerMs }
  *   (nur dort, wo der Aufrufer sie hinlegt). ergebnis ist das Urteil des Läufers unverändert („rot“, „GRÜN“ = überlebt, „nicht gefunden“, „mehrdeutig“,
  *   „wirkungslos“, „unbrauchbar“); ein Zeitlimit steht als detail „Zeitlimit“ bei „rot“. datei/zeile: erste Änderung, null bei der Kontrolle.
@@ -37,6 +37,8 @@
  *   --json trägt das Feld je Eintrag (Begründung oder null), ergebnis bleibt das Urteil („GRÜN“).
  * Abbruch (N-608): bei SIGINT/SIGTERM/SIGBREAK/SIGHUP (auch das Zeitlimit des Aufrufers) spielt der Läufer die Dateien zurück, gibt eine Teil-Zusammenfassung aus
  *   (gelaufen, rot, überlebt, ungeprüft, Liste der ungeprüften Namen) und schreibt mit --json die Liste mit ergebnis „ungeprüft“ für die nicht gelaufenen; Exit 130 (kein Grün).
+ * Gesamtfrist (N-815): `--frist <sek>` (Zahl > 0) gilt für den ganzen Lauf ab Start; ist sie vor einem Mutanten abgelaufen, startet der Läufer keinen weiteren, gibt dieselbe Teil-Zusammenfassung
+ *   wie beim Abbruch aus (Kopf „ABGEBROCHEN durch Gesamtfrist“, Liste der ungeprüften Namen, mit --json ergebnis „ungeprüft“) und endet mit Exit 124 (1, wenn schon ein Überlebender dabei ist). Ein laufender Mutant läuft zu Ende (Grenze dafür: --timeout je Test).
  * Exit 0 alle rot (Kontrollen grün), 1 Überlebende/unbrauchbare/Schreiber in data/ oder im Arbeitsbaum, 2 Aufruf/Grundlauf rot/Rückspiel kaputt.
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process"
@@ -286,8 +288,8 @@ export async function probiereTests(tests, cwd, timeout) {
  * (sparse-checkout), ein Import des Nachbarn bräuchte eine Workflow-Änderung. Gleiche Regel wie flags-pruefen.mjs (Test: tools/werkzeug-flags.test.mjs).
  * `--help`/`-h` zeigt die Nutzung (Exit 0), ein unbekanntes Flag (`-` plus Buchstabe oder Strich) endet mit Exit 2, bevor eine Datei gelesen oder mutiert wird.
  */
-const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]'
-const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--log": 1, "--json": 1 }
+const NUTZUNG = 'mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--frist <sek>] [--log <ordner>] [--json <datei>]'
+const FLAG_WERTE = { "--test": 1, "--cwd": 1, "--timeout": 1, "--frist": 1, "--log": 1, "--json": 1 }
 export function flagWache(argv) {
   let unbekannt = null
   let wertFehler = null
@@ -301,7 +303,7 @@ export function flagWache(argv) {
       // N-722: fehlender Wert, Schalter als Wert oder bei --timeout eine Nicht-Zahl enden vor jedem Dateizugriff mit Exit 2 (Befund N-716: --json ohne Datei).
       const w = argv[i + 1]
       if (wertFehler === null && (w === undefined || /^--[A-Za-z]/.test(w))) wertFehler = `${a} braucht einen Wert, ${w === undefined ? "es kommt keiner" : `bekam den Schalter ${w}`}`
-      else if (wertFehler === null && a === "--timeout" && !/^-?\d+(\.\d+)?$/.test(w)) wertFehler = `--timeout braucht eine Zahl, bekam „${w}“`
+      else if (wertFehler === null && (a === "--timeout" || a === "--frist") && !/^-?\d+(\.\d+)?$/.test(w)) wertFehler = `${a} braucht eine Zahl, bekam „${w}“`
       i += FLAG_WERTE[a]
     } else if (/^-[A-Za-z-]/.test(a) && unbekannt === null) unbekannt = a
   }
@@ -311,12 +313,13 @@ export function flagWache(argv) {
 }
 
 function parseArgs(argv) {
-  const opt = { tests: [], timeout: 300, cwd: process.cwd(), log: "", json: "", liste: "" }
+  const opt = { tests: [], timeout: 300, frist: 0, cwd: process.cwd(), log: "", json: "", liste: "" }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === "--test") opt.tests.push(argv[++i] ?? "")
     else if (a === "--cwd") opt.cwd = resolve(argv[++i] ?? ".")
     else if (a === "--timeout") opt.timeout = Number(argv[++i])
+    else if (a === "--frist") opt.frist = Number(argv[++i])
     else if (a === "--log") opt.log = resolve(argv[++i] ?? ".")
     else if (a === "--json") opt.json = resolve(argv[++i] ?? ".")
     else opt.liste = a
@@ -524,6 +527,7 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen
     }
   }
   for (const m of mutanten) {
+    if (fristAbgelaufen(opt.ende)) break
     const beginn = Date.now()
     const alle = testsVon(m, opt)
     const tests = laufbareTests(alle, hatClaude)
@@ -572,6 +576,9 @@ async function lauf(opt, mutanten, originale, hatClaude = claudeImPfad(), zeilen
   }
   return zeilen
 }
+
+// Gesamtfrist (N-815): `ende` ist der Zeitpunkt in ms (Infinity ohne --frist); ab dort startet kein weiterer Mutant.
+export const fristAbgelaufen = (ende, jetzt = Date.now()) => jetzt >= ende
 
 export const SIGNALE = ["SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"]
 
@@ -643,8 +650,8 @@ export async function main(argv) {
   const ende = flagWache(argv)
   if (ende !== null) return ende
   const opt = parseArgs(argv)
-  if (!opt.liste || !(opt.timeout > 0)) {
-    console.error('Aufruf: mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--log <ordner>] [--json <datei>]')
+  if (!opt.liste || !(opt.timeout > 0) || !(opt.frist >= 0)) {
+    console.error('Aufruf: mutationslaeufer.mjs <mutanten.json> --test "<befehl>" [--test …] [--cwd <ordner>] [--timeout <sek>] [--frist <sek>] [--log <ordner>] [--json <datei>]')
     return 2
   }
   const mutanten = kontrollenMitTests(normalisiereListe(parseListeText(readFileSync(normalisierePfad(opt.liste, process.cwd(), process.platform), "utf8"))), opt.tests)
@@ -685,8 +692,15 @@ export async function main(argv) {
     }
   }
   registriereSignale(process, { kinder: laufendeKinder, beendeBaum, zuruecksetzen, zusammenfassung, exit: (code) => process.exit(code) })
+  opt.ende = opt.frist > 0 ? Date.now() + opt.frist * 1000 : Infinity
   try {
     if (!(await lauf(opt, mutanten, originale, undefined, zeilen))) return 2
+    if (zeilen.length < mutanten.length) {
+      // Gesamtfrist abgelaufen (N-815): erst Dateien zurück, dann Teil-Zusammenfassung wie beim Abbruch; ungeprüft ist kein Grün.
+      zuruecksetzen()
+      zusammenfassung(`Gesamtfrist (--frist ${opt.frist} s)`)
+      return bewerte(zeilen) > 0 ? 1 : 124
+    }
     const md = tabelle(zeilen)
     if (opt.log) writeFileSync(join(opt.log, "tabelle.md"), `${md}\n`)
     if (opt.json) writeFileSync(opt.json, `${JSON.stringify(jsonEintraege(zeilen), null, 2)}\n`)

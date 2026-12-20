@@ -163,10 +163,7 @@ export interface Schedule {
 export interface StreamLink {
   platform: PlatformId
   url: string
-  /**
-   * Die Amazon-Seite (`/dp/<ASIN>`), wenn `url` auf JustWatchs gti-Adresse
-   * umgestellt ist (17.09.2026). An ihr hängen Handbelege und Prüfliste.
-   */
+  /** Die Amazon-Seite (`/dp/<ASIN>`), wenn `url` auf JustWatchs gti-Adresse umgestellt ist (17.09.2026). An ihr hängen Handbelege und Prüfliste. */
   seite?: string
   /** true — deutsche Synchro dort belegt; false — dort ausdrücklich nur Originalton mit Untertiteln; fehlt — nicht geprüft */
   dub?: boolean
@@ -198,6 +195,7 @@ export interface StreamLink {
    * Umgerechnet wird beim Einlesen der Prüfungen, nicht hier.
    */
   dubRanges?: Array<{ from: number; to: number; dub: boolean }>
+  nummernLuecke?: Array<[number, number]> // Nummern `[fehlt, bis]`, die der Anbieter nicht vergibt (Black Clover [[103, 103]]), keine Folge fehlt (`shared/nummernluecke.ts`)
   /** Was es kostet — siehe `shared/zugangsart.ts`. */
   zugang?: Zugangsart
   /**

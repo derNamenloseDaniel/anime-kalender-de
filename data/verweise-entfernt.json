@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-19T23:12:01.116Z",
+  "stand": "2026-12-20T03:02:20.159Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -9034,6 +9034,17 @@
     }
   ],
   "belegWege": [
+    {
+      "titleId": 142853,
+      "titel": "Tokyo Revengers: Christmas Showdown",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/watch/GWDU8DXE9",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-19): Die Adresse crunchyroll.com/watch/GWDU8DXE9 gehört zu Staffel 1 (24 Folgen, JustWatch). Crunchyroll-Schnittstelle, deuts",
+      "geprueftAm": "2026-12-19",
+      "entferntAm": "2026-12-20",
+      "letzterWeg": false
+    },
     {
       "titleId": 20719,
       "titel": "Chaika, die Sargprinzessin: Avenging Battle",

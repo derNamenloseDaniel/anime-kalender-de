@@ -1,15 +1,109 @@
 {
-  "scrapedAt": "2026-12-20T00:01:39.871Z",
+  "scrapedAt": "2026-12-20T10:02:10.905Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 3,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Zahlreiche »Dangers in My Heart«-Produkte zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1087117/akiba-pass-shop-dangers-in-my-heart-aktion/",
+      "publishedAt": "2026-12-20",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "in My Heart«. Die darin enthaltenen Angebote gelten ausschließlich am 20. Dezember 2026 bis 23:59 Uhr. 14 Produkte zu Sonderpreisen Reduzier"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der vierten »Spy x Family«-Staffel steht fest + Kinostart",
+      "articleUrl": "https://www.anime2you.de/news/1087842/spy-x-family-staffel-4-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [
+        "crunchyroll",
+        "kino"
+      ],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "t. Zwei neue Visuals findet ihr weiter unten in diesem Artikel. Start im Oktober 2027 Die vierte Staffel von »Spy x Family« wird demzufolge"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der dritten »DAN DA DAN«-Staffel + Kinofilm angekündigt",
+      "articleUrl": "https://www.anime2you.de/news/1087821/dan-da-dan-staffel-3-start-kinofilm/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-07",
+          "context": "zudem einen Kinofilm an. Zwei Visuals findet ihr weiter unten. Start im Juli 2027 Die neuen Episoden werden demzufolge ab Juli 2027 im japa"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zweite »Aoashi«-Staffel legt dreimonatige Pause ein + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087952/aoashi-staffel-2-teil-2-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "ss der zweite Part der zweiten Staffel nach einer dreimonatigen Pause im April 2027 im japanischen Fernsehen startet. Einen neuen Trailer fi"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der zweiten »Dark Gathering«-Staffel steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087927/dark-gathering-staffel-2-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-07",
+          "context": "n von »Dark Gathering« wurde heute verkündet, dass die zweite Staffel ab Juli 2027 im japanischen Fernsehen ausgestrahlt wird. Einen neuen T"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der zweiten »Witch Watch«-Staffel steht fest + Teaser",
+      "articleUrl": "https://www.anime2you.de/news/1087860/witch-watch-staffel-2-start/",
+      "publishedAt": "2026-12-20",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-10",
+          "context": "rkündet, dass die zweite Staffel der Anime-Adaption von »Witch Watch« ab Oktober 2027 im japanischen Fernsehen ausgestrahlt wird. Einen erst"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Simulcast-Termin von »Kagurabachi« auf Crunchyroll steht fest + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1087365/kagurabachi-simulcast-termin/",
@@ -72,7 +166,119 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "verschiebungen": [
+        {
+          "titel": "Bitte zieh dich an, Takamine! – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2026-12-18",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Bitte zieh dich an, Takamine! – Vol. 2 (Limited Edition)",
+          "alt": "2027-01-15",
+          "neu": "2027-02-19"
+        },
+        {
+          "titel": "Bitte zieh dich an, Takamine! – Vol. 3 (Limited Edition)",
+          "alt": "2027-02-19",
+          "neu": "2027-03-19"
+        },
+        {
+          "titel": "Inazuma Eleven – Staffel 1 (Komplettbox)",
+          "alt": "2026-12-18",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Inazuma Eleven: Team Oger greift an!",
+          "alt": "2027-01-29",
+          "neu": "2027-03-26"
+        },
+        {
+          "titel": "My Love Story with Yamada-kun at Lv999 – Vol. 3 (Limited Edition)",
+          "alt": "2027-02-05",
+          "neu": "2027-04-02"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2026-12-11",
+          "neu": "2026-12-18"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 2 (Limited Edition)",
+          "alt": "2026-12-25",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 3 (Limited Edition)",
+          "alt": "2027-01-29",
+          "neu": "2027-02-12"
+        },
+        {
+          "titel": "Sakamoto Days – Vol. 4 (Limited Edition)",
+          "alt": "2027-03-05",
+          "neu": "2027-03-12"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 2 (Limited Edition)",
+          "alt": "2026-12-18",
+          "neu": "2027-01-15"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 3 (Limited Edition)",
+          "alt": "2027-01-15",
+          "neu": "2027-02-19"
+        },
+        {
+          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 4 (Limited Edition)",
+          "alt": "2027-02-19",
+          "neu": "2027-03-19"
+        },
+        {
+          "titel": "Virgin Road – Vol. 2 (Limited Edition)",
+          "alt": "2026-12-17",
+          "neu": "2027-01-08"
+        },
+        {
+          "titel": "A New Dawn",
+          "alt": "2026-12-11",
+          "neu": "2026-12-18"
+        },
+        {
+          "titel": "Kill Blue – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2027-01-29",
+          "neu": "2027-02-26"
+        },
+        {
+          "titel": "SHIBOYUGI: Das Phantom-Mädchen im Spiel des Todes – Vol. 1 (Limited Edition mit Sammelschuber)",
+          "alt": "2027-01-29",
+          "neu": "2027-02-26"
+        },
+        {
+          "titel": "Die letzte Blüte",
+          "alt": "2027-01-28",
+          "neu": "2027-02-25"
+        },
+        {
+          "titel": "Digimon Adventure 02 (Komplettbox)",
+          "alt": "2026-12-10",
+          "neu": "2027-01-28"
+        },
+        {
+          "titel": "Eureka Seven (Komplettbox)",
+          "alt": "2027-01-28",
+          "neu": "2027-02-25"
+        },
+        {
+          "titel": "Kamisama Kiss – Staffel 2 (Limited Edition)",
+          "alt": "2026-11-15",
+          "neu": "2027-03-31"
+        },
+        {
+          "titel": "Kamisama Kiss – Staffel 2 (Premium Collection)",
+          "alt": "2026-11-15",
+          "neu": "2027-03-31"
+        }
+      ]
     },
     {
       "articleTitle": "ProSieben MAXX zeigt zweite »Call of the Night«-Staffel als TV-Premiere",

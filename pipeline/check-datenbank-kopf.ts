@@ -242,6 +242,43 @@ console.log('\nVerdrahtung')
   pruefe('Bereich: ohne alle Titel keine Herkunftszahlen und keine Zähler am Filter (sie wären falsch)', bereich.includes('teilweise ? undefined : zaehleHerkunft(p.quelle)') && bereich.includes('teilweise ? undefined : { titel: p.quelle'))
 }
 
+/* N-843: Kachelbilder der Datenbank im Kopf der Seite (`kopfBilder`, `bilderSkript`). Das Skript läuft hier wirklich, gegen Attrappen für Adresse, Speicher und Kopf. */
+{
+  const { kopfBilder } = await import('../tools/vite-vorladen-bilder.ts')
+  const { kachelCover, KACHEL_BILD_HOCH } = await import('../web/src/lib/kachel-bild.ts')
+  const tmdb = (n: string) => `https://image.tmdb.org/t/p/w500/${n}.jpg`
+  const anilist = 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-a.jpg'
+  const titel = [{ coverImage: tmdb('a') }, { coverImage: anilist }, { coverImage: tmdb('c') }]
+  const bilder = kopfBilder(titel)
+  pruefe('Bilder: die ersten KACHEL_BILD_HOCH Titel, in der Reihenfolge der Liste', bilder.length === KACHEL_BILD_HOCH && bilder[0]!.src.includes('/a.jpg') && bilder[1]!.src.includes('/bx1-a.jpg'), bilder)
+  pruefe('Bilder: src, srcset und sizes sind die der Kachel (sonst lädt der Browser das Bild doppelt)', JSON.stringify(bilder) === JSON.stringify(titel.slice(0, KACHEL_BILD_HOCH).map((t) => kachelCover(t.coverImage))))
+  pruefe('Bilder: TMDB w500 wird zu w342 mit vier Stufen, AniList large zu medium', bilder[0]!.src.includes('/w342/a.jpg') && bilder[0]!.srcSet?.split(', ').length === 4 && bilder[1]!.src.includes('/cover/medium/'), bilder)
+  pruefe('Bilder: ein Titel ohne Cover zählt nicht mit, ohne Titel keine Bilder', kopfBilder([{}, { coverImage: tmdb('b') }]).length === 1 && kopfBilder([]).length === 0)
+
+  const lauf = (bilderOpt: typeof bilder | undefined, hash: string, ls: Record<string, string> = {}): string[] => {
+    const skript = vorladeSkript({ base: '/', kennungen: { 'meta.json': 'bbbbbbbb', [`${DB_KOPF_DATEI}.json`]: 'kkkkkkkk' }, ersatz: 'ersatz', datenbank: { von: '0000-01-01', bis: '9999-12-31' }, ...(bilderOpt ? { bilder: bilderOpt } : {}) })
+    const links: string[] = []
+    const knoten = () => { const a: Record<string, string> = {}; return { setAttribute: (k: string, v: string) => { a[k] = v }, a, set rel(v: string) { a.rel = v }, set as(v: string) { a.as = v }, set href(v: string) { a.href = v }, set crossOrigin(v: string) { a.crossOrigin = v } } }
+    const el: ReturnType<typeof knoten>[] = []
+    const doc = { createElement: () => { const k = knoten(); el.push(k); return k }, head: { appendChild: (k: ReturnType<typeof knoten>) => links.push(`${k.a.as}|${k.a.href}|${k.a.imagesrcset ?? ''}|${k.a.imagesizes ?? ''}|${k.a.fetchpriority ?? ''}`) } }
+    const speicherLauf = { getItem: (k: string) => ls[k] ?? null }
+    new Function('document', 'location', 'localStorage', 'window', skript.replace(/^<script>|<\/script>$/g, ''))(doc, { hash, pathname: '/' }, speicherLauf, {})
+    return links
+  }
+  const bildLinks = (l: string[]) => l.filter((x) => x.startsWith('image|'))
+  const mit = bildLinks(lauf(bilder, '#/datenbank'))
+  pruefe('Vorladen: die Datenbank in der Vorgabe holt die Bilder mit hohem Vorrang, mit srcset und sizes der Kachel', mit.length === KACHEL_BILD_HOCH && mit[0] === `image|${bilder[0]!.src}|${bilder[0]!.srcSet}|${bilder[0]!.sizes}|high`, mit)
+  pruefe('Vorladen: dazu weiter die Kopfdatei und meta.json (die Bilder ersetzen nichts)', lauf(bilder, '#/datenbank').filter((x) => x.startsWith('fetch|')).length === 2)
+  pruefe('Vorladen: ohne Bilder im Bau kein Bild-Link und das Skript bleibt gültig', bildLinks(lauf(undefined, '#/datenbank')).length === 0 && lauf(undefined, '#/datenbank').length === 2)
+  pruefe('Vorladen: der Kalender holt keine Datenbank-Bilder', bildLinks(lauf(bilder, '')).length === 0 && bildLinks(lauf(bilder, '#/woche')).length === 0)
+  pruefe('Vorladen: Datenbank mit Zusatz in der Adresse (Suche, Titel) holt keine Bilder', bildLinks(lauf(bilder, '#/datenbank?q=x')).length === 0 && bildLinks(lauf(bilder, '#/datenbank?t=21')).length === 0)
+  pruefe('Vorladen: gemerkte versteckte Titel oder Favoriten (andere erste Karte) holen keine Bilder', bildLinks(lauf(bilder, '#/datenbank', { hidden: '[1]' })).length === 0 && bildLinks(lauf(bilder, '#/datenbank', { favorites: '[1]' })).length === 0)
+  pruefe('Vorladen: Staffeln zusammengefasst oder Ecchi an (nicht die Vorgabe) holen keine Bilder', bildLinks(lauf(bilder, '#/datenbank', { groupSeasons: '1' })).length === 0 && bildLinks(lauf(bilder, '#/datenbank', { ecchiZeigen: '1' })).length === 0)
+  pruefe('Vorladen: ein `<` in einer Bildadresse bricht das Skript nicht aus (als \\u003c)', !vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder: [{ src: 'https://x/</script>.jpg' }] }).slice(8, -9).includes('</script>'))
+  const bau = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
+  pruefe('Verdrahtung: der Bau gibt die ersten Titel der Kopfdatei als Bilder ins Skript', bau.includes('bilder = kopfBilder(k.titles)') && bau.includes('woche, datenbank, saison, bilder })'))
+}
+
 if (verletzt) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)
   process.exit(1)

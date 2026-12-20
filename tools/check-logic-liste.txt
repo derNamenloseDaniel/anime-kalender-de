@@ -413,6 +413,7 @@ pipeline/check-handbeleg-note-asin.ts
 pipeline/check-handbeleg-notizseite-lauf.ts
 pipeline/check-handbeleg-notizseite.ts
 pipeline/check-handbeleg-nummernsprung.ts
+pipeline/check-nummernsprung-markieren.ts
 pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-weg.ts
@@ -1185,6 +1186,7 @@ pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts
 pipeline/check-doppelte-werke-regel.ts
 pipeline/check-ohne-jeden-beleg-regel.ts
+pipeline/check-geteilt-vermerk-regel.ts
 pipeline/check-einrollen-kern.ts
 pipeline/check-kalender-start-lasten.ts
 pipeline/check-premiere-grenzen.ts

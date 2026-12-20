@@ -68,7 +68,7 @@ function KastenHinweis({ folgenLuecke, title, antwort, verbindung, favorites, t 
   return <KinoZuletzt titleId={title.id} antwort={antwort} t={t} />
 }
 
-export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, streamReleases, terminReleases, title, t, today, wegeHinweis, tvVorbei, kastenNotiz, folgenLuecke, verbindung, favorites, onToggleFavorite, folgenAngabeFuer, dubZeilen, releaseJePlattform, releases, discAusgaben, discReleases, discZuerst }: {
+export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, streamReleases, terminReleases, title, t, today, wegeHinweis, tvVorbei, kastenNotiz, folgenLuecke, verbindung, favorites, onToggleFavorite, folgenAngabeFuer, dubZeilen, releaseJePlattform, releases, discAusgaben, discReleases, discZuerst, jetzt }: {
   antwort: ReturnType<typeof berechneAntwort>
   sortiertNachZugang: ReturnType<typeof sortiereNachZugang>
   /** Die Sprachaussage des Kopfs, nach allen Wegen des Titels (auch den ausgeblendeten) bestimmt. */
@@ -79,6 +79,8 @@ export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, s
   title: Title
   t: Translate
   today: string
+  /** Die Uhr des Panels (minütlich erneuert): Karte und Reiter-Tooltip springen mit ihr zugleich um. */
+  jetzt: Date
   wegeHinweis: string | undefined
   tvVorbei: TvZuletzt[]
   kastenNotiz: Release | undefined
@@ -111,7 +113,7 @@ export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, s
           today={today}
           wegeHinweis={wegeHinweis}
           notiz={kastenNotizText(kastenNotiz, new Set(sortiertNachZugang.flatMap((g) => g.plattformen.filter((s) => !s.kanal).map((s) => s.platform))))}
-          folgen={<FolgenMitNachlegern titleId={title.id} wege={deutscheBereicheDerWege(title)} antwort={antwort} releases={releases} today={today} laufzeitImKopf={Boolean(title.runtimeMin)} serieBelegt={synchroBelegt(title)} />}
+          folgen={<FolgenMitNachlegern titleId={title.id} wege={deutscheBereicheDerWege(title)} antwort={antwort} releases={releases} jetzt={jetzt} laufzeitImKopf={Boolean(title.runtimeMin)} serieBelegt={synchroBelegt(title)} />}
           schnitt={kastenNotiz?.schnitt}
           angebotSeit={angebotSeitZeileVon(title, t)}
           hinweis={<KastenHinweis folgenLuecke={folgenLuecke} title={title} antwort={antwort} verbindung={verbindung} favorites={favorites} t={t} />}

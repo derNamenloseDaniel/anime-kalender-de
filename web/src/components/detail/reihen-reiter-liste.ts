@@ -109,20 +109,20 @@ function gesichtetBis(release: Release): number {
  * sie zählt für eine Staffel nur, solange ihre Sichtungen deren letzte Folge noch nicht erreicht haben. Eine Staffel ohne
  * bekannte Folgenzahl, deren erste Folge erschien, läuft noch (der Status des Titels kennt kein offenes Ende).
  */
-export function reihenLageVon(titel: Title, releases: Release[], today: string): StaffelLage {
-  return reihenLageMitGrund(titel, releases, today).lage
+export function reihenLageVon(titel: Title, releases: Release[], today: string, jetzt: Date): StaffelLage {
+  return reihenLageMitGrund(titel, releases, today, jetzt).lage
 }
 
 /**
  * Wie `reihenLageVon`, dazu der früheste künftige Termin der Releases, die die Marke auslösen: nur die mit dem Status des Titels
  * (läuft → laufende, kommt → angekündigte). Eine kommende Disc nennt „läuft“ also nicht (Detektiv Conan zeigte die Box statt der TV-Reihe).
  */
-export function reihenLageMitGrund(titel: Title, releases: Release[], today: string): LageMitGrund {
+export function reihenLageMitGrund(titel: Title, releases: Release[], today: string, jetzt: Date): LageMitGrund {
   const ende = titel.staffelTitel ? staffelEnde(titel) : 0
   const offen = ende > 0 ? releases.filter((r) => gesichtetBis(r) < ende) : releases
   const status = titleStatus(offen, today, titel)
   const lage: StaffelLage = status === 'airing' ? 'laeuft' : status === 'tba' ? 'kommt' : status === 'abgeschlossen' && titel.episodes === undefined ? 'laeuft' : 'ruht'
   if (lage === 'ruht') return { lage }
   const ausloeser = offen.filter((r) => releaseStatus(r, today) === status)
-  return { lage, grund: fruehesterTermin(ausloeser.flatMap((r) => expandEvents(r).map((e) => ({ r, e }))), today) }
+  return { lage, grund: fruehesterTermin(ausloeser.flatMap((r) => expandEvents(r).map((e) => ({ r, e }))), jetzt) }
 }

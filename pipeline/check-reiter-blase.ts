@@ -19,10 +19,11 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const HEUTE = '2026-11-26'
+const JETZT = new Date(`${HEUTE}T12:00:00+01:00`)
 const abschnitt = (nr: number, von: number, bis: number, deutsch: number) => ({ nr, von, bis, offen: false, deutsch, folgen: [] })
 const neu = { slug: 'reihe-s2', titleId: 900801, name: 'Reihe: Staffel 2', platform: 'crunchyroll', platformUrl: 'https://x.invalid', releaseType: 'weekly', sources: ['https://x.invalid'], schedule: { firstEpisodeDate: '2027-01-03', firstEpisodeNumber: 13, episodeCount: 12 } } as unknown as Release
 const sn = { 1: 'Reihe: Der Anfang', 2: 'Reihe: Staffel 2 – Die Rückkehr', 3: 'Reihe: Das Ende' }
-const reiter = reiterVon([abschnitt(1, 1, 12, 12), abschnitt(2, 13, 24, 0), abschnitt(3, 25, 36, 0)], [neu], HEUTE, sn)
+const reiter = reiterVon([abschnitt(1, 1, 12, 12), abschnitt(2, 13, 24, 0), abschnitt(3, 25, 36, 0)], [neu], JETZT, sn)
 
 /* Mini-DOM: Rechtecke je Reiter-Nummer (50 px Abstand), damit die Blase am gezeigten Reiter steht; `:focus-visible` nach `tastatur`. */
 let tastatur = false

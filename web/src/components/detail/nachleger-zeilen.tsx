@@ -8,14 +8,14 @@ import type { berechneAntwort } from './antwort-berechnen.ts'
  * im folgen kasten“) noch im Kopf des Kastens (09.12.2026: „oben in der roten box darf nur allgemeine info stehen“), sondern als
  * Abzeichen „Fg. 24 ab 12.12.“ an der Pille des Anbieters (`pille-naechste-folge.tsx`).
  */
-export function FolgenMitNachlegern({ titleId, wege, antwort, releases, today, laufzeitImKopf, serieBelegt }: {
+export function FolgenMitNachlegern({ titleId, wege, antwort, releases, jetzt, laufzeitImKopf, serieBelegt }: {
   titleId: number
   serieBelegt?: boolean
   wege: { from: number; to: number }[]
   laufzeitImKopf?: boolean
   antwort: ReturnType<typeof berechneAntwort>
   releases: Release[]
-  today: string
+  jetzt: Date
 }) {
-  return <FolgenBereich titleId={titleId} wege={wege} erschienen={erschieneneFuerFolgenliste(antwort)} laufzeitImKopf={laufzeitImKopf} serieBelegt={serieBelegt} releases={releases} today={today} />
+  return <FolgenBereich titleId={titleId} wege={wege} erschienen={erschieneneFuerFolgenliste(antwort)} laufzeitImKopf={laufzeitImKopf} serieBelegt={serieBelegt} releases={releases} jetzt={jetzt} />
 }

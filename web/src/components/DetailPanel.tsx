@@ -32,6 +32,7 @@ export function DetailPanel({
   const { t } = useLang()
   const verbindung = useNewsletterVerbindung()
   const today = todayIso()
+  const jetzt = new Date()
   const { title, mitTermin } = usePanelTitel(data, titleId)
   useTitelwechsel(titleId, title, mitTermin)
   /**
@@ -96,9 +97,9 @@ export function DetailPanel({
           weitereVerweise={weitereAnisearchVerweise(andereTeile(franchise, title.id).map((x) => ({ titel: data.titleById.get(x.id), teil: x.teil })))}
         />
         {/* Reiter der Kategorie am Antwortkasten (F157): ein Reiter öffnet den Titel auf demselben Weg wie die Reihenliste, die ihn dafür nicht mehr zeigt. */}
-        <ReihenReiterKontext.Provider value={{ data, reiter: platzhalter.merke(reihenReiterVon(title, reihenTeile, reihenName, data.titles, today, franchise, data.titleById)), wechsleZu: wechsel.wechsleZu, anbieterSpanne: anbieterSpanne(franchise, title.id) }}>
+        <ReihenReiterKontext.Provider value={{ data, reiter: platzhalter.merke(reihenReiterVon(title, reihenTeile, reihenName, data.titles, today, franchise, data.titleById)), wechsleZu: wechsel.wechsleZu, anbieterSpanne: anbieterSpanne(franchise, title.id), jetzt }}>
           <PanelKoerper
-            {...{ data, title, today, releases, verbindung, favorites, onToggleFavorite, onFilterBy, onOpenTitle }}
+            {...{ data, title, today, jetzt, releases, verbindung, favorites, onToggleFavorite, onFilterBy, onOpenTitle }}
             {...{ a, s, discAusgaben, discZuerst, plot, asZiel, reihenTeile, reihenName, reihe, wechsel }}
           />
         </ReihenReiterKontext.Provider>

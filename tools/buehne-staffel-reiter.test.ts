@@ -24,48 +24,49 @@ const datei = fileURLToPath(new URL('../web/buehne/faelle.json', import.meta.url
 const faelle = JSON.parse(readFileSync(datei, 'utf8')).faelle as Record<string, Record<string, unknown>>
 const folgen = faelle['pokemon-horizonte']!['folgen'] as Record<string, { f: [number, string][]; de: [number, number][]; s?: StaffelZeile[]; sn?: Record<string, string> }>
 const HEUTE = '2026-11-24'
+const JETZT = new Date(`${HEUTE}T12:00:00+01:00`)
 const abschnitte = (id: number, istDeutsch?: (nr: number) => boolean) => {
   const l = folgen[String(id)]!
   return staffelAbschnitte(l.s, l.f, l.de, istDeutsch ?? ((nr) => l.de.some(([a, b]) => nr >= a && nr <= b)))
 }
 
 // Reiter: je Staffel der Detaildatei, nur die Nummer; Hauptserie 1–5, Reisen 23–25, Staffel 25 allein (eine Zeile) keiner.
-assert.deepEqual(reiterVon(abschnitte(483), [], HEUTE).map((r) => r.label), ['1', '2', '3', '4', '5'], 'Hauptserie')
-assert.deepEqual(reiterVon(abschnitte(10852), [], HEUTE).map((r) => r.nr), [23, 24, 25], 'Reisen')
-assert.equal(reiterVon(abschnitte(14838), [], HEUTE).length, 0, 'eine Staffel: keine Reiter')
-assert.equal(reiterVon([], [], HEUTE).length, 0, 'ohne s: keine Reiter')
+assert.deepEqual(reiterVon(abschnitte(483), [], JETZT).map((r) => r.label), ['1', '2', '3', '4', '5'], 'Hauptserie')
+assert.deepEqual(reiterVon(abschnitte(10852), [], JETZT).map((r) => r.nr), [23, 24, 25], 'Reisen')
+assert.equal(reiterVon(abschnitte(14838), [], JETZT).length, 0, 'eine Staffel: keine Reiter')
+assert.equal(reiterVon([], [], JETZT).length, 0, 'ohne s: keine Reiter')
 // Zwei Staffeln sind schon Reiter (Grenze).
-assert.equal(reiterVon(abschnitte(4745), [], HEUTE).length, 2, 'zwei Staffeln')
+assert.equal(reiterVon(abschnitte(4745), [], JETZT).length, 2, 'zwei Staffeln')
 
 // Lage je Staffel: geschlossen, ganz deutsch, ohne Termin ruht; offen mit deutscher Folge läuft; Termin ab heute mit Folgennummer darin läuft bzw. kommt.
 const termin = (von: number, datum: string, extra: Partial<Release['schedule']> = {}): Release =>
   ({ slug: 'x', titleId: 900001, platform: 'netflix', releaseType: 'batch', schedule: { firstEpisodeDate: datum, firstEpisodeNumber: von, episodeCount: 1, ...extra } }) as unknown as Release
-assert.equal(staffelLage(1, 82, true, [], HEUTE), 'ruht', 'geschlossen ohne Termin')
-assert.equal(staffelLage(137, undefined, true, [], HEUTE), 'laeuft', 'offen mit deutscher Folge')
-assert.equal(staffelLage(137, undefined, false, [], HEUTE), 'ruht', 'offen ohne deutsche Folge und ohne Termin')
-assert.equal(staffelLage(1, 82, true, [termin(40, '2026-11-30')], HEUTE), 'laeuft', 'Termin in der Staffel')
-assert.equal(staffelLage(1, 82, true, [termin(40, HEUTE)], HEUTE), 'laeuft', 'Termin heute zählt')
-assert.equal(staffelLage(1, 82, true, [termin(40, '2026-11-23')], HEUTE), 'ruht', 'Termin gestern zählt nicht')
-assert.equal(staffelLage(1, 82, true, [termin(83, '2026-11-30')], HEUTE), 'ruht', 'Termin hinter der Staffel')
-assert.equal(staffelLage(83, 118, true, [termin(82, '2026-11-30')], HEUTE), 'ruht', 'Termin vor der Staffel')
-assert.equal(staffelLage(83, 118, false, [termin(118, '2026-11-30')], HEUTE), 'kommt', 'letzte Folge der Staffel, noch keine deutsch')
-assert.equal(staffelLage(83, 118, false, [termin(83, '2026-11-30')], HEUTE), 'kommt', 'erste Folge der Staffel, noch keine deutsch')
-assert.equal(staffelLage(83, undefined, false, [termin(500, '2026-11-30')], HEUTE), 'kommt', 'offene Staffel ohne Ende')
-assert.equal(staffelLage(1, 82, false, [termin(40, '2026-11-30', { firstEpisodeNumber: undefined })], HEUTE), 'ruht', 'Termin ohne Folgennummer')
+assert.equal(staffelLage(1, 82, true, [], JETZT), 'ruht', 'geschlossen ohne Termin')
+assert.equal(staffelLage(137, undefined, true, [], JETZT), 'laeuft', 'offen mit deutscher Folge')
+assert.equal(staffelLage(137, undefined, false, [], JETZT), 'ruht', 'offen ohne deutsche Folge und ohne Termin')
+assert.equal(staffelLage(1, 82, true, [termin(40, '2026-11-30')], JETZT), 'laeuft', 'Termin in der Staffel')
+assert.equal(staffelLage(1, 82, true, [termin(40, HEUTE)], JETZT), 'laeuft', 'Termin heute zählt')
+assert.equal(staffelLage(1, 82, true, [termin(40, '2026-11-23')], JETZT), 'ruht', 'Termin gestern zählt nicht')
+assert.equal(staffelLage(1, 82, true, [termin(83, '2026-11-30')], JETZT), 'ruht', 'Termin hinter der Staffel')
+assert.equal(staffelLage(83, 118, true, [termin(82, '2026-11-30')], JETZT), 'ruht', 'Termin vor der Staffel')
+assert.equal(staffelLage(83, 118, false, [termin(118, '2026-11-30')], JETZT), 'kommt', 'letzte Folge der Staffel, noch keine deutsch')
+assert.equal(staffelLage(83, 118, false, [termin(83, '2026-11-30')], JETZT), 'kommt', 'erste Folge der Staffel, noch keine deutsch')
+assert.equal(staffelLage(83, undefined, false, [termin(500, '2026-11-30')], JETZT), 'kommt', 'offene Staffel ohne Ende')
+assert.equal(staffelLage(1, 82, false, [termin(40, '2026-11-30', { firstEpisodeNumber: undefined })], JETZT), 'ruht', 'Termin ohne Folgennummer')
 const gezaehlt = { ...termin(40, '2026-11-30'), platform: 'tv', tvLetzteSichtung: '2026-11-20' } as unknown as Release
-assert.equal(staffelLage(1, 82, false, [gezaehlt], HEUTE), 'ruht', 'TV-Sichtung ohne Folgenliste: Nummer nur gezählt')
-assert.equal(staffelLage(1, 82, false, [{ ...gezaehlt, folgenBelegt: true } as Release], HEUTE), 'kommt', 'TV mit Folgenliste zählt')
+assert.equal(staffelLage(1, 82, false, [gezaehlt], JETZT), 'ruht', 'TV-Sichtung ohne Folgenliste: Nummer nur gezählt')
+assert.equal(staffelLage(1, 82, false, [{ ...gezaehlt, folgenBelegt: true } as Release], JETZT), 'kommt', 'TV mit Folgenliste zählt')
 
 // Startreiter: die laufende Staffel, sonst die letzte mit deutscher Folge, sonst die erste.
 const hs = abschnitte(483)
-const hsReiter = reiterVon(hs, [], HEUTE)
+const hsReiter = reiterVon(hs, [], JETZT)
 assert.equal(startReiter(hsReiter, hs), 4, 'Hauptserie: Staffel 5 (letzte deutsche)')
-assert.equal(startReiter(reiterVon(hs, [termin(100, '2026-11-30')], HEUTE), hs), 1, 'Hauptserie mit Termin in Staffel 2: Staffel 2')
-assert.equal(startReiter(reiterVon(hs, [termin(10, '2026-11-30')], HEUTE), hs), 0, 'Hauptserie mit Termin in Staffel 1: Staffel 1')
+assert.equal(startReiter(reiterVon(hs, [termin(100, '2026-11-30')], JETZT), hs), 1, 'Hauptserie mit Termin in Staffel 2: Staffel 2')
+assert.equal(startReiter(reiterVon(hs, [termin(10, '2026-11-30')], JETZT), hs), 0, 'Hauptserie mit Termin in Staffel 1: Staffel 1')
 const halb = abschnitte(483, (nr) => nr <= 150)
-assert.equal(startReiter(reiterVon(halb, [], HEUTE), halb), 2, 'deutsch bis 150: Staffel 3')
+assert.equal(startReiter(reiterVon(halb, [], JETZT), halb), 2, 'deutsch bis 150: Staffel 3')
 const keine = abschnitte(483, () => false)
-assert.equal(startReiter(reiterVon(keine, [], HEUTE), keine), 0, 'ohne deutsche Folge: Staffel 1')
+assert.equal(startReiter(reiterVon(keine, [], JETZT), keine), 0, 'ohne deutsche Folge: Staffel 1')
 // Zwei laufende Staffeln (Nachholtermin in einer alten, neue offen): die erste gewinnt, wie in startReiter festgelegt.
 const zweiLaufend = [{ ...hsReiter[0]! }, { ...hsReiter[1]!, lage: 'laeuft' as const }, { ...hsReiter[2]!, lage: 'laeuft' as const }]
 assert.equal(startReiter(zweiLaufend, hs.slice(0, 3)), 1, 'zwei laufende: die erste')
@@ -166,12 +167,12 @@ rolleUm(null, 'links')
 
 // Staffelnamen (`sn`, wörtlich aus horizonte-staffeln.yaml): ohne den Serienteil, den alle Namen teilen, und ohne „Staffel N – “ der eigenen Nummer.
 const hz = folgen['14839']!
-const hzReiter = reiterVon(abschnitte(14839), [], HEUTE, hz.sn)
+const hzReiter = reiterVon(abschnitte(14839), [], JETZT, hz.sn)
 assert.deepEqual(hzReiter.map((r) => r.name), ['Die Serie', 'Die Suche nach Laqua', 'Gute Aussichten', 'Wunder in Sicht'], 'Horizonte: Namen')
 assert.deepEqual(hzReiter.map((r) => r.label), ['1', '2', '3', '4'], 'Reiter bleibt die Ziffer')
 assert.ok(hzReiter.every((r) => hz.sn![String(r.nr)]!.endsWith(r.name!)), 'jeder Name ist ein wörtliches Stück des Yaml-Namens')
-assert.deepEqual(reiterVon(abschnitte(14839), [], HEUTE).map((r) => r.name), [undefined, undefined, undefined, undefined], 'ohne sn: kein Name')
-assert.deepEqual(reiterVon(hs, [], HEUTE, { 2: 'Orange-Liga' }).map((r) => r.name), [undefined, 'Orange-Liga', undefined, undefined, undefined], 'nur Staffeln mit Eintrag')
+assert.deepEqual(reiterVon(abschnitte(14839), [], JETZT).map((r) => r.name), [undefined, undefined, undefined, undefined], 'ohne sn: kein Name')
+assert.deepEqual(reiterVon(hs, [], JETZT, { 2: 'Orange-Liga' }).map((r) => r.name), [undefined, 'Orange-Liga', undefined, undefined, undefined], 'nur Staffeln mit Eintrag')
 // Tooltip (Daniel 24.11. 20:25): die Blase zeigt den ungekürzten Yaml-Namen (`voll`), ohne Namen „Staffel N“.
 assert.deepEqual(hzReiter.map((r) => r.voll), ['1', '2', '3', '4'].map((nr) => hz.sn![nr]), 'Horizonte: voller Name')
 const hzZeile = renderToStaticMarkup(createElement(ReiterZeile, { reiter: hzReiter, aktiv: 0, kennung: 'hz', beiWahl: () => {} }))

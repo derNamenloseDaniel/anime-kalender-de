@@ -10,6 +10,7 @@ import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { DATUM_VOM_ANBIETER, anbieterDatumSchluessel } from '../../pipeline/lib/invarianten.ts'
 import { ankuendigungOhneFrischeQuelle as ankuendigungOhneFrischeQuelleMessung } from '../../pipeline/lib/ankuendigung-frische.ts'
+import { caTermine } from '../../pipeline/lib/ca-termine.ts'
 
 const TAGE_OHNE_LEBENSZEICHEN = 60
 
@@ -150,9 +151,20 @@ export function termineWiderlegter(b: Bestand): Regel {
   return regel('DD-23', 'Widerlegter Termin mit Kalendereinträgen', 'Ein widerlegter Termin steht im Kalender', b.releases.length, treffer)
 }
 
+/** DD-26: Termin der nächsten 14 Tage mit „≈“ (Folgenzahl oder Tag), je Release und Art ein Fund mit Ursache (Daniel, 20.12.2026). */
+export function terminMitCa(b: Bestand): Regel {
+  const { geprueft, funde } = caTermine(b.releases, b.events, b.heute)
+  const treffer: Treffer[] = funde.map((f) => ({
+    schluessel: f.schluessel,
+    text: `${f.name} (${f.platform}): ${f.termine} Termin(e) ab ${f.erster} mit „≈“ auf ${f.art === 'zahl' ? 'der Folgenzahl' : 'dem Tag'} — ${f.ursache}`,
+    ort: `/r/${f.slug}/`,
+  }))
+  return regel('DD-26', 'Termin der nächsten 14 Tage mit „≈“', 'Karte zeigt „Folge 9/≈12“ oder „≈ Folge 9“, obwohl die Angabe an einer Quelle stehen könnte', geprueft, treffer)
+}
+
 export const regelnTermine = (b: Bestand): Regel[] => [
   datumMonoton(b), vergangenOhneBeobachtung(b), wochentaktAbweichung(b), laeuftOhneLebenszeichen(b),
-  filmMitFolgen(b), deutschVorJapan(b), ankuendigungOhneFrischeQuelle(b), eventIdsEindeutig(b), termineWiderlegter(b),
+  filmMitFolgen(b), deutschVorJapan(b), ankuendigungOhneFrischeQuelle(b), eventIdsEindeutig(b), termineWiderlegter(b), terminMitCa(b),
 ]
 
 export type { Release }

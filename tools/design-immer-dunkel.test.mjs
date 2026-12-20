@@ -13,7 +13,7 @@ assert.deepEqual(tabelle(css).rot, [], 'alle Paare über der Schwelle')
 
 const block = css.match(/\.ak-immer-dunkel \{[^}]*\}/)[0]
 const zeilen = block.split('\n').filter((z) => z.includes('--ak-'))
-const ROLLEN = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'rand', 'linie', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link', 'fokus', 'fehler', 'fehler-text']
+const ROLLEN = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'rand', 'linie', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link', 'fokus', 'fehler', 'fehler-text', 'gut-text']
 assert.deepEqual(IMMER_ROLLEN, ROLLEN, 'Rollenliste der Prüfung')
 assert.deepEqual(
   zeilen.map((z) => z.match(/--ak-([a-z0-9-]+):/)[1]),
@@ -21,7 +21,7 @@ assert.deepEqual(
   'Block trägt genau die erwarteten Rollen',
 )
 // Rollen mit Text-auf-Fläche-Paar fängt die Kontrastrechnung, die übrigen die Gleichheit mit html.dark.
-const MIT_PAAR = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link']
+const MIT_PAAR = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link', 'gut-text']
 for (const z of zeilen) {
   const name = z.match(/--ak-([a-z0-9-]+):/)[1]
   const ohne = css.replace(block, block.replace(`${z}\n`, ''))
@@ -33,7 +33,7 @@ for (const z of zeilen) {
 }
 // Auf den Wert des hellen Themas gesetzt (Rückmutation des Fehlstands, bei dem der Block den Wert nicht setzte).
 const hell = { grund: '#f5f4f0', flaeche: '#ffffff', 'flaeche-2': '#ebe9e3', 'flaeche-3': '#e4e1da', rand: '#d6d3cb', linie: '#e2dfd8' }
-Object.assign(hell, { text: '#15171c', leise: '#555b66', 'sehr-leise': '#636974', 'akzent-text': '#b8321a', fokus: '#b8321a', fehler: '#e11d48', 'fehler-text': '#a8002c' })
+Object.assign(hell, { text: '#15171c', leise: '#555b66', 'sehr-leise': '#636974', 'akzent-text': '#b8321a', fokus: '#b8321a', fehler: '#e11d48', 'fehler-text': '#a8002c', 'gut-text': '#04664a' })
 for (const [name, wert] of Object.entries(hell)) {
   const z = zeilen.find((l) => l.includes(`--ak-${name}:`))
   const mut = css.replace(block, block.replace(z, z.replace(/#[0-9a-f]{6}/i, wert)))

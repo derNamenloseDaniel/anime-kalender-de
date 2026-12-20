@@ -7,6 +7,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { istToggo } from './pillen.tsx'
 import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
 import { pillenSchluessel } from './wege-sortieren.ts'
+import { seitDatumVon } from './chips-regeln.ts'
 import type { Gruppe } from './stream-pillen.ts'
 import type { sortiereNachZugang } from './wege-sortieren.ts'
 
@@ -109,5 +110,18 @@ export function legendeDerZeilen({ sortiert, title, releases, folgenAngabeFuer, 
 }): string | undefined {
   const links = sortiert.flatMap((x) => x.plattformen)
   const arten = [...links.map((s) => streamStatus(title, s, releases)), ...sortiert.flatMap((x) => x.streamWege.map((g) => streamWegStatus(g, title)))]
-  return legendeFuer(arten, links.some((s) => folgenAngabeFuer(s).startsWith('≈')), t)
+  return legendeFuer(arten, links.some((s) => folgenAngabeFuer(s).startsWith('≈')), t, ohneFolgenUndStart({ sortiert, links, title, releases, folgenAngabeFuer }))
+}
+
+/**
+ * Trägt eine Stream-Pille weder Folgen noch Start? Dann sagt die Legende einmal, dass keine Quelle sie nennt (Daniel, 19.12.2026,
+ * Black Clover Staffel 2: „kein datum und folgenanzahl an der pille“). Filme und einfolgige Werke haben keine Folgenzahl; die Pille
+ * eines Bezugswegs („Weitere Anbieter“) trägt nie ein Datum (`streamWegPillen`), eine Folgenzahl nur mit Beleg.
+ */
+function ohneFolgenUndStart({ sortiert, links, title, releases, folgenAngabeFuer }: { sortiert: Wege; links: StreamLink[]; title: Title; releases: Release[]; folgenAngabeFuer: (s: StreamLink) => string }): boolean {
+  if (title.format === 'MOVIE' || title.episodes === 1) return false
+  return (
+    links.some((s) => !folgenAngabeFuer(s) && !seitDatumVon(s.platform, releases, s.kanal)) ||
+    sortiert.some((x) => x.streamWege.some((g) => streamWegStatus(g, title) !== 'belegt'))
+  )
 }

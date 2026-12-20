@@ -1198,6 +1198,7 @@ tools/fester-exit-pruefen.mjs
 pipeline/check-region-umfang.ts
 tools/temp-leck-pruefen.mjs
 pipeline/check-jw-takt.ts
+pipeline/check-pille-ohne-angabe.ts
 tools/weg-anderer-titel.test.ts
 tools/sprache-offen-inventur.test.ts
 tools/wege-anderer-titel-bau.test.ts

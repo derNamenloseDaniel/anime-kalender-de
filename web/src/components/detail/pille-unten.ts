@@ -45,7 +45,7 @@ export function pilleUnten(e: PilleEingabe): string | undefined {
   return (
     [
       staffelAngabe ?? folgenAngabe,
-      streamStatus(title, s, releases) === 'justwatch' ? t('detail.stand', { datum: formatDate(s.dubStand!) }) : '',
+      streamStatus(title, s, releases) === 'justwatch' ? t('detail.standJw', { datum: formatDate(s.dubStand!) }) : '',
       s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).unten : '',
       pilleAb(e) ? '' : seitAbText(seitDerPille(e), today, t),
     ]

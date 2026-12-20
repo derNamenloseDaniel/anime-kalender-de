@@ -24,3 +24,4 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [de.wikipedia-Sprechertabellen: drei weitere Tabellenformen (16.12.2026, N-426)](de-wikipedia-sprechertabellen-drei-weitere-tabellenformen.md)
 - [RTL+: gezielte Suche findet für Die Biene Maja keinen Kandidaten, die Prüfregel verwirft nicht zu streng (N-660, 19.12.2026)](rtl-gezielte-suche-biene-maja-kein-kandidat-n-660.md)
 - [JustWatch-Takt wächst mit dem Bestand: Umlauf 23,2 → 10,1 Tage (19.12.2026)](justwatch-takt-waechst-mit-dem-bestand-19-12-2026.md)
+- [JustWatch-Angebote nennen Folgenzahl und Beginn des Angebots, nicht der deutschen Fassung; Inventur der Pillen ohne Angabe (19.12.2026)](justwatch-angebot-zaehlt-folgen-und-datum-des-angebots-nicht-der-synchro.md)

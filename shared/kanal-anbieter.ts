@@ -5,9 +5,9 @@ import type { PlatformId, StreamLink } from './types.ts'
  * Daniel: „die echte Webseite führt den Prime-Kanal“). Schlüssel ist `kanal` klein geschrieben.
  * Beleg je Eintrag: der Kanalname in Amazons Meldung und die Anbieter-Domain des eigenen Weges
  * (crunchyroll.com, animationdigitalnetwork.com); `PLATFORM_LABEL['primevideo-channel-…']` in
- * `shared/mappings-anbieter.ts` führt dieselben Kanäle. Aniverse und RTL+ fehlen mit Absicht: Dort gibt es
- * im Bestand (11.10.2026) keinen eigenen Weg, aus dem eine Zahl käme. Neuer Kanal erst mit
- * eigenem Weg des Anbieters und Domain-Beleg.
+ * `shared/mappings-anbieter.ts` führt dieselben Kanäle. Aniverse und RTL+ fehlen hier, weil im Bestand (11.10.2026) kein eigener
+ * Weg da war, aus dem ein Ja käme — nicht, weil ihnen eine Webseite fehlt: RTL+ hat eine (plus.rtl.de); Aniverse hat keine.
+ * Neuer Kanal erst mit eigenem Weg des Anbieters und Domain-Beleg.
  */
 const KANAL_ANBIETER: Record<string, PlatformId> = {
   crunchyroll: 'crunchyroll',

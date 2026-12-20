@@ -6,7 +6,8 @@
  * Beide Listenformate (Anker mit `datei`/`zeile` oben im Mutanten oder in `aenderungen`) liest dieselbe Objektsuche; auch neue Listen des Zweigs
  * werden nachgezogen (N-485: die Ist-Zeile ist immer die der Suche, ein Anker im Endstand bleibt unberührt).
  * Mehrdeutiger Suchtext (mehrere Fundstellen), dessen `zeile` keine mehr trifft: gilt nur der einzige Treffer im Nachbarbereich (NACHBARBEREICH Zeilen) der alten `zeile` (N-766;
- * vorher der nächste, N-344, was bei kurzem oder doppeltem Text still auf die falsche Zeile rutschte); sonst keine Wahl: Meldung „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“, der Anker bleibt, Exit 1.
+ * vorher der nächste, N-344, was bei kurzem oder doppeltem Text still auf die falsche Zeile rutschte); sonst (mehrere Treffer im Nachbarbereich) gilt der Treffer, bei dem der alte Abstand zu den eindeutig
+ * verankerten Nachbarankern derselben Datei am besten erhalten bleibt (N-837, waehleNachAbstand); bei Gleichstand oder ohne Nachbarn keine Wahl: Meldung „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“, der Anker bleibt, Exit 1.
  * Aufruf: node tools/mutationsanker.mjs --ankern [<datei>]   (ohne <datei> alle Anker aller Listen; Exit 1, wenn ein Anker nicht verankert werden kann)
  */
 import { findeStelle, normalisierePfad, trefferZeilen } from './mutationslaeufer.mjs'
@@ -39,6 +40,36 @@ function stelleDesAnkers(quelle, a) {
 }
 
 /**
+ * Wahl unter mehreren Kandidaten (N-837): der Anker behält den Abstand zu seinen Nachbarankern derselben Datei. `nachbarn` = { alt, neu } der eindeutig verankerten Anker; gewählt wird der Kandidat, dessen
+ * Abstand zum vorigen (alt <= `alt`) und zum nächsten Nachbarn (alt > `alt`) die kleinste Gesamtabweichung vom alten Abstand hat. Rückgabe { zeile } bei genau einem Besten,
+ * { gleich: [Zeilen] } bei Gleichstand (keine Wahl), null ohne Nachbarn oder ohne zwei Kandidaten.
+ */
+export function waehleNachAbstand(kandidaten, alt, nachbarn) {
+  if (kandidaten.length < 2) return null
+  const vor = nachbarn.filter((n) => n.alt <= alt).sort((x, y) => y.alt - x.alt)[0]
+  const nach = nachbarn.filter((n) => n.alt > alt).sort((x, y) => x.alt - y.alt)[0]
+  if (!vor && !nach) return null
+  const abweichung = (c) => (vor ? Math.abs(c - vor.neu - (alt - vor.alt)) : 0) + (nach ? Math.abs(nach.neu - c - (nach.alt - alt)) : 0)
+  const werte = kandidaten.map((c) => ({ c, w: abweichung(c) }))
+  const best = Math.min(...werte.map((x) => x.w))
+  const beste = werte.filter((x) => x.w === best).map((x) => x.c)
+  return beste.length === 1 ? { zeile: beste[0] } : { gleich: beste }
+}
+
+/** Stelle eines mehrdeutigen Ankers über die Nachbaranker (waehleNachAbstand; Anker mit demselben Suchtext zählen nicht, sie konkurrieren um dieselben Treffer): nur Kandidaten im Nachbarbereich zählen; null = keine Wahl, mit `gleichwertig` = Gleichstand (Meldung nennt die Zeilen, Anker bleibt). */
+function waehleNachNachbarn(e, eintraege, cwd, quelle) {
+  const nah = e.stelle.kandidaten.filter((z) => Math.abs(z - e.a.zeile) <= NACHBARBEREICH)
+  const pfad = normalisierePfad(e.a.datei, cwd)
+  const nachbarn = eintraege
+    .filter((x) => x !== e && !x.stelle.kandidaten && !x.stelle.fehler && x.a.zeile !== undefined && x.a.suche !== e.a.suche && normalisierePfad(x.a.datei, cwd) === pfad)
+    .map((x) => ({ alt: x.a.zeile, neu: x.stelle.verrutscht?.ist ?? x.a.zeile }))
+  const w = waehleNachAbstand(nah, e.a.zeile, nachbarn)
+  if (w === null) return null
+  if (w.gleich) return { ...e.stelle, gleichwertig: w.gleich }
+  return { ...findeStelle(quelle, { ...e.a, zeile: w.zeile }), verrutscht: { ist: w.zeile } }
+}
+
+/**
  * Verankert die Anker eines Listentexts neu. `lies(pfad)` liefert den Text der Quelldatei oder null; `nurDatei` (optional) beschränkt auf eine Zieldatei.
  * Rückgabe: { text, geaendert, fehler } mit geaendert = Zahl der Anker mit neuer `zeile` und fehler = eine Zeile je Anker, der nicht verankert werden konnte.
  */
@@ -49,17 +80,23 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
   let ergebnis = ''
   let ende = 0
   const spannen = objektSpannen(listeText)
+  const eintraege = []
   for (const [i, [von, bis]] of spannen.entries()) {
     const stueck = listeText.slice(von, bis)
     const a = JSON.parse(stueck)
     if (typeof a.datei !== 'string' || typeof a.suche !== 'string' || typeof a.ersetze !== 'string' || (a.zeile !== undefined && !Number.isInteger(a.zeile))) continue
     if (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad) continue
     const quelle = lies(a.datei)
-    const stelle = quelle === null ? { fehler: 'Datei fehlt' } : stelleDesAnkers(quelle, a)
+    eintraege.push({ i, von, bis, stueck, a, stelle: quelle === null ? { fehler: 'Datei fehlt' } : stelleDesAnkers(quelle, a) })
+  }
+  for (const e of eintraege) {
+    const { i, von, bis, stueck, a } = e
+    let stelle = e.stelle
+    if (stelle.kandidaten) stelle = waehleNachNachbarn(e, eintraege, cwd, lies(a.datei)) ?? stelle
     if (stelle.kandidaten) {
       const objekte = spannen.map(([v, b]) => JSON.parse(listeText.slice(v, b)))
       const traeger = namensTraeger(spannen, objekte, i)
-      fehler.push(`${MEHRDEUTIG}#${traeger < 0 ? '?' : objekte[traeger].name} Kandidaten Zeile ${stelle.kandidaten.join(', ')} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile})`)
+      fehler.push(`${MEHRDEUTIG}#${traeger < 0 ? '?' : objekte[traeger].name} Kandidaten Zeile ${stelle.kandidaten.join(', ')} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile})${stelle.gleichwertig ? `; Abstand zu den Nachbarankern gleich für Zeile ${stelle.gleichwertig.join(', ')}` : ''}`)
       continue
     }
     if (stelle.fehler) {

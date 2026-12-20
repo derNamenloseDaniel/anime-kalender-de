@@ -1,8 +1,9 @@
-import { type Title } from '../../shared/types.ts'
-import { seitenKern } from '../../shared/adresse-kern.ts'
+import { type StreamLink, type Title } from '../../shared/types.ts'
+import { istSammelKern, seitenKern } from '../../shared/adresse-kern.ts'
 import { belegteVerweisKerne, seitenKerne, staffelAusName, wegVonAnderemTitel, type FremderWeg, type Geschwister } from '../../shared/weg-anderer-titel.ts'
 import { loadWatchLinks } from '../lib/curated.ts'
 import { log, readJson } from '../lib/util.ts'
+import { folgenVorDemTitel, reihenVon } from './11-2-9-folgenlage.ts'
 
 /** „Amazon Prime (Aniverse)“: Prime-Kanal-Wege hat ein eigener Auftrag, dieser Schritt fasst sie nicht an. */
 const PRIME_KANAL_WEG = /^(?:Amazon Prime|Prime Video) \(.+\)$/i
@@ -57,6 +58,7 @@ export function entferneWegeAndererTitel(
   for (const t of titles.values()) if (t.franchiseId !== undefined) jeReihe.set(t.franchiseId, [...(jeReihe.get(t.franchiseId) ?? []), t])
   const zaehler: Record<FremderWeg, number> = { adresse: 0, staffel: 0 }
   const neueste = neuesteStaffeln(jw)
+  entferneStreamsAndererTitel(titles, jw, neueste) /* vor den Wegen: danach zählt der entfernte Stream nicht mehr als eigener Verweis */
   for (const t of titles.values()) {
     if (!t.watchLinks?.length) continue
     const geschwister: Geschwister[] = (jeReihe.get(t.franchiseId ?? -1) ?? [])
@@ -81,4 +83,45 @@ export function entferneWegeAndererTitel(
   const summe = zaehler.adresse + zaehler.staffel
   if (summe) log(`${summe} Bezugswege entfernt, die zu einem anderen Titel der Reihe gehören (${zaehler.staffel} Pfad nennt andere Staffel, ${zaehler.adresse} Seite trägt laut Folgenbereich nur das Geschwister)`)
   return zaehler
+}
+
+/** Ein Stream ohne eigenes Urteil: weder `dub`, `dubRanges` noch `dubBeleg`, nur die Kennzeichnung „laut JustWatch“ (auch als `dubHintOnly`). */
+const istStreamNurJustwatch = (s: StreamLink): boolean => s.dub === undefined && !s.dubRanges?.length && !s.dubBeleg && s.dubQuelle === 'justwatch' && !s.entferntAm
+
+/**
+ * **Ein Stream, den nur JustWatch nennt, fällt weg, wenn die Seite laut Folgenbereichen nur frühere Staffeln trägt** (Daniel, 20.12.2026, Black Clover
+ * Staffel 2: Disney+ zeigte die Seite von Staffel 1, deren Beleg Folge 1-51 trägt, als „laut JustWatch“, obwohl JustWatch Disney+ bei Staffel 2 nicht führt).
+ * Bedingung: Ein Titel der Reihe mit niedrigerer Staffelnummer trägt dieselbe Seite als Verweis mit Folgenbereichen, die vor der ersten Folge dieses Titels enden
+ * (`folgenVorDemTitel`), dieser Titel hat dort keinen Verweis mit Bereichen, und JustWatch führt die Seite nicht in der Staffel dieses Titels (`jwFuehrtSeiteInStaffel`).
+ * Streams mit eigenem Urteil bleiben. Der Hinweis ohne jede Quelle (`13-0-stand-vor-hinweis.ts`) ist ein anderer Fall: dort fehlt `dubQuelle`.
+ * Gibt die Zahl der entfernten Streams zurück (und meldet jeden).
+ */
+export function entferneStreamsAndererTitel(titles: Map<number, Title>, jw: JwStaffelnBestand, neueste: Map<string, JwStaffel[]> = neuesteStaffeln(jw)): number {
+  const reihen = reihenVon(titles)
+  const funde: string[] = []
+  for (const t of titles.values()) {
+    if (!t.streams?.some(istStreamNurJustwatch) || reihen.reihe(t).length < 2) continue
+    const nummer = reihen.nummer(t)
+    const vor = nummer ? folgenVorDemTitel(t, reihen) : undefined
+    if (!nummer || vor === undefined) continue
+    const eigene = belegteVerweisKerne(t.streams)
+    const befund = jw[String(t.id)]
+    const jwStaffeln = neueste.get(befund?.jwId ?? '') ?? befund?.staffeln ?? []
+    t.streams = t.streams.filter((s) => {
+      if (!istStreamNurJustwatch(s)) return true
+      const kern = seitenKern(s.url)
+      if (istSammelKern(kern) || eigene.has(kern) || jwFuehrtSeiteInStaffel(jwStaffeln, t, staffelAusName(t), kern)) return true
+      const frueher = reihen.reihe(t).find((g) => g.id !== t.id && (reihen.nummer(g) ?? Infinity) < nummer && endetVorFolge(g.streams ?? [], kern, vor))
+      if (frueher) funde.push(`${t.id} ${s.platform} (Bereiche der Seite enden vor Folge ${vor + 1}, belegt an Titel ${frueher.id})`)
+      return !frueher
+    })
+  }
+  if (funde.length) log(`${funde.length} Stream(s) nur laut JustWatch entfernt, die Seite trägt nur frühere Staffeln: ${funde.join('; ')}`)
+  return funde.length
+}
+
+/** Trägt ein Verweis dieser Seite Folgenbereiche, die alle spätestens bei Folge `vor` enden? */
+function endetVorFolge(streams: readonly StreamLink[], kern: string, vor: number): boolean {
+  const bereiche = streams.filter((x) => seitenKern(x.url) === kern).flatMap((x) => x.dubRanges ?? [])
+  return bereiche.length > 0 && Math.max(...bereiche.map((r) => r.to)) <= vor
 }

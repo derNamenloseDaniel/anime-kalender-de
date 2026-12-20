@@ -83,6 +83,7 @@ pipeline/check-anime2you-leser.ts
 pipeline/check-anime2you-namensfaelle.ts
 pipeline/check-anime2you-produktzusatz.ts
 pipeline/check-anime2you-rubriken.ts
+pipeline/check-anime2you-sammel-tabelle.ts
 pipeline/check-anime2you-uebernahme-bau.ts
 pipeline/check-anime2you-uebernahme.ts
 pipeline/check-anime2you-rhythmus-grenzen.ts
@@ -831,6 +832,7 @@ pipeline/check-staffel-anzeige.ts
 pipeline/check-staffel-aufrufer.ts
 pipeline/check-jw-folgenlage-bau.ts
 pipeline/check-jw-folgenlage.ts
+pipeline/check-stand-vor-hinweis.ts
 pipeline/check-staffel-des-titels.ts
 pipeline/check-staffel-folge-tv.ts
 pipeline/check-staffel-gruppe.ts

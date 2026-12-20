@@ -61,7 +61,7 @@ const ALLE_FEEDS: { category: string; url: string }[] = [
   })),
 ]
 
-/** `--leicht` (stündlich, siehe `lib/anime2you-leicht.ts`) holt nur die erste Seite je Feed und nichts nach. */
+/** `--leicht` (stündlich, siehe `lib/anime2you-leicht.ts`) holt nur die erste Seite je Feed und nichts nach (außer der Verschiebungstabelle neuer Sammelartikel). */
 const LEICHT = process.argv.includes('--leicht')
 const FEEDS = LEICHT ? leichteFeeds(ALLE_FEEDS) : ALLE_FEEDS
 /** Gescheiterte Feed-Abrufe dieses Laufs (Adresse und Grund), damit ein Ausfall nicht als ruhiger Tag gemeldet wird. */
@@ -339,7 +339,9 @@ const VORSCHLAEGE = 'data/proposals/anime2you.json'
 
 /** Schreibt die Vorschlagsdatei; der leichte Lauf holt nichts nach und schreibt nur bei neuem Inhalt. */
 async function schreibeVorschlaege(all: Proposal[], verworfen: Map<string, number>, heute: string): Promise<void> {
-  const fertig = LEICHT ? all : await shopTabellenNachholen(await discUebersichtNachholen(await sammelartikelNachholen(await verschiebungenNachholen(all), heute), heute), heute)
+  /* Die Verschiebungstabelle holt auch der Stundenlauf: Ein Sammelartikel vom Nachmittag (19.12.2026, Artikel 1087082) blieb sonst bis zum Tageslauf um 04:00 UTC ohne Tabelle, und die Claude-Lesung legte am neuen Tag einen zweiten Disc-Eintrag neben den nicht verschobenen Handeintrag. Je Lauf höchstens sechs Abrufe, nur für Sammelartikel ohne Tabelle. */
+  const mitTabelle = await verschiebungenNachholen(all)
+  const fertig = LEICHT ? mitTabelle : await shopTabellenNachholen(await discUebersichtNachholen(await sammelartikelNachholen(mitTabelle, heute), heute), heute)
   if (LEICHT && !vorschlaegeGeaendert(readJson<{ proposals: Proposal[] }>(VORSCHLAEGE, { proposals: [] }).proposals, fertig)) {
     log('Anime2You (leicht): nichts Neues, Datei bleibt unverändert.')
     return

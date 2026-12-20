@@ -223,4 +223,4 @@
 {"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/anisearch-dub-ids.json","grund":"Bestandsprüfung (Z.27): aniSearch-Dub-Marken je aniSearch-Kennung als Ganzes, für reine aniSearch-Titel, kein fester Schlüssel"}
 {"datei":"pipeline/check-ohne-jeden-beleg-bestand.ts","liest":"data/detektiv-bekannt.json","grund":"Bestandsprüfung (Z.38): nur der Block der Regel DD-24 (Schlüssel = Titel-Kennung), um bekannte Funde der Wochenwache von neuen zu trennen; Ratsche"}
 {"datei":"pipeline/check-jw-takt.ts","liest":"data/justwatch-audio.json","grund":"nur die Zahl der Einträge (Bestand) für die Umlauf-Rechnung; kein fester Schlüssel (19.12.2026)"}
-{"datei":"pipeline/check-handbeleg-nummernsprung-bestand.ts","liest":"data/anbieter-staffeln.json","grund":"Bestandsprüfung (Z.31): die Staffellisten der Anbieter als Ganzes auf Nummernsprünge, kein fester Schlüssel"}
+{"datei":"pipeline/check-handbeleg-nummernsprung-bestand.ts","liest":"data/anbieter-staffeln.json","grund":"Bestandsprüfung (Z.21): die Staffellisten der Anbieter als Ganzes auf Nummernsprünge, kein fester Schlüssel"}

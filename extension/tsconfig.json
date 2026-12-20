@@ -64,6 +64,7 @@
     "prime-treffer-kopf.js",
     "pruefstand-zeit.js",
     "amazon-bericht.js",
-    "amazon-debugleiste.js"
+    "amazon-debugleiste.js",
+    "amazon-dialog.js"
   ]
 }

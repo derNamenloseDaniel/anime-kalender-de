@@ -38,8 +38,11 @@ try {
 
   // Drosselung: dieselbe feste Rechenarbeit braucht mit sechsfacher Drosselung deutlich länger bis zum sichtbaren Termin.
   schreibe(wurzel, 'dist/index.html', kalenderSeite({ arbeit: 6e7 }))
-  const frei = (await messlauf({ dist, drossel: 1, ladungen: 1, wiederholungen: 0 })).get('Kalender sichtbar')[0]
-  const gedrosselt = (await messlauf({ dist, drossel: 6, ladungen: 1, wiederholungen: 0 })).get('Kalender sichtbar')[0]
+  // Je Seite drei Ladungen, der kleinste Wert zählt: ein Ausreißer durch einen ausgelasteten Runner (N-825: ungedrosselt 2005 ms statt unter 500)
+  // stört den Vergleich nicht mehr; eine wirkungslose Drosselung bleibt beim Verhältnis um 1 und damit rot.
+  const kleinster = async (drossel) => Math.min(...(await messlauf({ dist, drossel, ladungen: 3, wiederholungen: 0 })).get('Kalender sichtbar'))
+  const frei = await kleinster(1)
+  const gedrosselt = await kleinster(6)
   assert.ok(gedrosselt > 2 * frei, `gedrosselt ${gedrosselt} ms gegen ungedrosselt ${frei} ms`)
 } finally {
   raeumeAuf(wurzel)

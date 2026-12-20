@@ -113,9 +113,12 @@
   platform: netflix
   releaseType: batch
   dateMeaning: available-from
-  schedule: { firstEpisodeDate: "2026-12-10", episodeCount: 24, episodeCountAssumed: true, estimated: true }
+  # Netflix-Titelseite (Abruf 20.12.2026): „24 Folgen“, Verfügbarkeit ab 09.12.2026 23:00 UTC = 10.12.2026 Berlin. Folgenzahl und Starttag sind damit vom Anbieter selbst belegt.
+  platformUrl: https://www.netflix.com/title/81218604
+  schedule: { firstEpisodeDate: "2026-12-10", episodeCount: 24 }
   sprache: offen
   sources:
+    - https://www.netflix.com/de/title/81218604
     - https://www.nudlaug.eu/2026/11/banana-fish-voraussichtlich-ab-10-dezember-bei-netflix-in-oesterreich-und-deutschland/
     - https://www.nudlaug.eu/2026/11/banana-fish-deutsche-tonspur-liegt-bei-netflix-schon-bereit-in-at-und-de-noch-nicht-offiziell/
 

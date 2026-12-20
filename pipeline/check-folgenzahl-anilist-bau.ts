@@ -21,8 +21,8 @@ const release = (slug: string, titleId: number): Release =>
   }) as unknown as Release
 
 const titles = new Map<number, Title>([
-  [1, { id: 1, episodes: 12, jpYear: 2026, streams: [] } as Title],
-  [2, { id: 2, episodes: 13, jpYear: 2026, streams: [] } as Title],
+  [1, { id: 1, episodes: 12, jpYear: 2026, streams: [] } as unknown as Title],
+  [2, { id: 2, episodes: 13, jpYear: 2026, streams: [] } as unknown as Title],
 ])
 const passt = release('passt', 1)
 const weicht = release('weicht-ab', 2)

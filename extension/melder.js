@@ -2102,8 +2102,7 @@ async function standHolen() {
  * versehentlichen Seitenaufruf.
  */
 const DURCHLAUF = {
-  /** Die Reihe, für die „↻ alle“ jede Staffel für einen Lauf freigibt (`gruppeOffen`); sonst `null`. */
-  alleFrei: null,
+  alleFrei: null /* Reihe, für die „↻ alle“ jede Staffel für einen Lauf freigibt (`gruppeOffen`), sonst null */,
   /** Die Folgen der **angezeigten** Staffel — damit arbeiten Knopf und Durchlauf. */
   folgen: [],
   /** Alles, was der Leser gesammelt hat, über alle angeklickten Staffeln. */
@@ -2338,7 +2337,6 @@ function alleStaffelnAnsicht() {
  * Meldung gehört, entscheidet danach der Zuordner über den Folgentitel.
  */
 function gruppeOffen(reihe, gruppe) {
-  /* „↻ alle“ in „Alle Folgen anzeigen“: jede Staffel gilt für einen Lauf als offen, auch ohne Prüflisten-Eintrag (20.12.2026). */
   if (DURCHLAUF.alleFrei === String(reihe) && gruppe.length) return true
   /*
     **Filme zählen nur, wo der Titel nichts anderes hat.** Neben einer Serie ist ein Film Beiwerk
@@ -2379,20 +2377,15 @@ function gruppenLabel(gruppe) {
   return passend[0].text.trimEnd().replace(/(?:\(\s*)?(?<!\d)\d+\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\s*\)?$/i, '').trim() || null
 }
 
-/**
- * **Alle offenen Staffeln nacheinander — der Knopf in „Alle Folgen anzeigen"** (24.09.2026).
- * Dieselbe Schleife wie beim Durchgang, nur von Hand: je Staffel erste und letzte Folge. Gezählt
- * wird über alle Staffeln (`DURCHLAUF.mehrfach`), zwei je Staffel; prüft eine Staffel mehr, wächst
- * die Gesamtzahl mit.
- */
-/*
-  **Eine Staffel mit einer Folge ist eine Prüfung, nicht zwei** (Daniel, 25.09.2026, Steel Ball
-  Run: zwei Phasen zu je einer Folge, der Zähler lief 0/4 → 1/4 → 2/4 und endete).
-*/
+/** Eine Staffel mit einer Folge ist eine Prüfung, nicht zwei (Daniel, 25.09.2026, Steel Ball Run: Zähler 0/4 → 2/4 und Ende). */
 function randPruefungen(gruppe) {
   return Math.min(2, gruppe.length)
 }
 
+/**
+ * **Alle offenen Staffeln nacheinander — der Knopf in „Alle Folgen anzeigen"** (24.09.2026): je Staffel erste und letzte Folge,
+ * gezählt über alle Staffeln (`DURCHLAUF.mehrfach`), zwei je Staffel; prüft eine mehr, wächst die Gesamtzahl mit.
+ */
 async function alleStaffelnPruefen() {
   const offen = offeneGruppen()
   if (!offen.length || DURCHLAUF.laeuft) return

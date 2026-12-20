@@ -16,6 +16,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ladeAkVon, uebersetzeDatei } from '../pipeline/lib/ausgabe-kennung.ts'
 import { namensIndex } from '../pipeline/bau/ohne-synchro-namen.ts'
+import { markiereUnterreihen } from '../pipeline/bau/unterreihe.ts'
 import yaml from 'js-yaml'
 import { leseOptionen, uebernimmFall } from './buehne-faelle-nur.mjs'
 
@@ -56,6 +57,8 @@ export const FAELLE = [
   { slug: 'yaiba-joyn', name: 'YAIBA (ProSieben MAXX, danach auf Joyn)', titel: 177476 },
   /* Große Reihen (20.11.2026, für die echte Übersicht): Pokémon (66 gezeigte Teile; die Fälle pokemon-film, -concierge, -sammeltitel und detektiv-conan-film sind abgeleitet, `fall-optionen.ts`) und Gundam (52 Teile, nur 4 gezeigt: bleibt Spur). */
   { slug: 'pokemon-horizonte', name: 'Pokémon Horizonte (große Reihe)', titel: 158871 },
+  /* Filmreihe mit Unterreihe (20.12.2026, Film-Reiter): Evangelion, die Rebuild-Filme zählen 1–4 für sich. */
+  { slug: 'evangelion-filme', name: 'Evangelion (Filmreihe, Rebuild 1–4)', titel: 3785 },
   { slug: 'gundam-hathaway', name: 'Mobile Suit Gundam Hathaway (52 Teile, 4 gezeigt)', titel: 105595 },
   /* Prime nur zum Kauf/zur Leihe neben Abo-Weg (Mockup `kalender-wuensche-bereiche`, 23.11.2026): Akira mit Joyn-Abo, Prime und YouTube zum Kauf. */
   { slug: 'akira', name: 'Akira (Film: Joyn im Abo, Prime und YouTube zum Kauf)', titel: 47 },
@@ -124,7 +127,8 @@ function schneide(fall, ak) {
     'releases.json': lies('releases.json').filter((r) => ids.has(r.titleId)),
     'events.json': lies('events.json').filter((e) => ids.has(e.titleId)),
     'meldungen.json': liesWennDa('meldungen.json', []).filter((m) => ids.has(m.titleId)),
-    'franchises.json': { [wurzel]: ohneBilder(lies('franchises.json')[wurzel] ?? []) },
+    /* Die Handliste der Unterreihen gilt auch vor dem nächsten Bau (Evangelion Rebuild = Film 1–4): derselbe Schritt wie im Bau. */
+    'franchises.json': markiereUnterreihen({ [wurzel]: ohneBilder(lies('franchises.json')[wurzel] ?? []) }),
     'news.json': ohneBilder(lies('news.json').filter((n) => ids.has(n.titelId))),
     'synonyme.json': Object.fromEntries(Object.entries(lies('synonyme.json')).filter(([id]) => ids.has(Number(id)))),
     // Die App fragt cartoons.json ab; der Katalog hat noch keinen Cartoon-Fall.

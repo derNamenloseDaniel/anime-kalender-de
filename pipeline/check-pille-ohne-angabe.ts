@@ -35,6 +35,15 @@ pruefe('Bezugsweg ohne Beleg („Weitere Anbieter“) → Legende nennt es', leg
 pruefe('Pille mit Folgen → keine Zeile', !legende(titel({}, [crunchy]), [termin], () => 'Fg. 1–7')?.includes(satz))
 pruefe('Pille ohne Folgen, aber mit belegtem Start → keine Zeile', !legende(titel({}, [{ ...crunchy, dubRanges: undefined }]), [termin])?.includes(satz))
 pruefe('Film → keine Zeile (hat keine Folgenzahl)', !legende(titel({ format: 'MOVIE', episodes: 1 }, [disney]))?.includes(satz))
+pruefe('Einfolgiges Werk (kein Film) → keine Zeile', !legende(titel({ format: 'TV', episodes: 1 }, [disney]))?.includes(satz))
+pruefe('Film mit Folgenzahl 12 → keine Zeile', !legende(titel({ format: 'MOVIE', episodes: 12 }, [disney]))?.includes(satz))
+const folgenNurCr = (s: StreamLink): string => (s.platform === 'crunchyroll' ? 'Fg. 1–7' : '')
+pruefe('Zwei Pillen, nur eine ohne Folgen → Legende nennt es', legende(titel({}, [crunchy, disney]), [termin], folgenNurCr)?.includes(satz) === true)
+const prime = { platform: 'primevideo', kanal: 'Aniverse', url: 'https://www.amazon.de/gp/video/detail/B0TEST', zugang: 'abo', dub: true } as StreamLink
+const terminKanal = { slug: 'pk', titleId: 1, platform: 'primevideo', kanal: 'Aniverse', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-11-07', episodeCount: 12 } } as unknown as Release
+pruefe('Pille eines Prime-Kanals mit belegtem Start des Kanals → keine Zeile', !legende(titel({}, [prime]), [terminKanal])?.includes(satz))
+const netflixBelegt = { ...netflix, dubRanges: [{ from: 1, to: 12, dub: true }] } as WatchLink
+pruefe('Bezugsweg mit Sprachbeleg → keine Zeile', !legende(titel({}, [], [netflixBelegt]))?.includes(satz), legende(titel({}, [], [netflixBelegt])))
 pruefe('Legende nennt keine Zahl und kein Datum', !/\d/.test(satz))
 
 console.log('\nJustWatch-Stand an der Pille:')

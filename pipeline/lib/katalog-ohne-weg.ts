@@ -81,7 +81,7 @@ const deutschBei = (angebote: unknown[], plattform: PlatformId): boolean =>
 const staffelUnklar = (befund: JwBefund, plattform: PlatformId): boolean => (befund.staffeln ?? []).some((s) => !deutschBei(s.angebote, plattform))
 
 /** Warum ein Angebot mit deutschem oder unbekanntem Ton trotzdem kein sicherer Weg wäre; `undefined` = eindeutig. */
-function zweifelAn(befund: JwBefund & { jwId: string }, a: Angebot, plattform: PlatformId, mehrfach: (jwId: string) => boolean, heute: string): string | undefined {
+export function zweifelAn(befund: JwBefund & { jwId: string }, a: Angebot, plattform: PlatformId, mehrfach: (jwId: string) => boolean, heute: string): string | undefined {
   if (!befundGilt(befund, heute)) return 'JustWatch-Befund veraltet'
   if (mehrfach(befund.jwId)) return 'JustWatch-Kennung an mehreren Titeln'
   if (!(a.audio ?? []).length) return 'Angebot ohne Tonspurangabe'

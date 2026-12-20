@@ -216,7 +216,7 @@ function ladeSeite(pfad, liste, suchteil, speicher) {
   umgebung.__kontext = kontext
   /* `netflix-profilwahl.js` (Manifest vor `melder.js`) startet einen Takt; die Probe braucht nur die Antwort „keine Profilauswahl“. */
   umgebung.akProfilwahlSeite = () => false
-  ladeSkripte(kontext, skripteBis('melder.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'offene-netflix.js', 'pruefstand-zeit.js', 'disney-netz.js', 'netflix-gemeldet.js', 'netflix-durchgang-schutz.js', 'netflix-uebernahme.js', 'netflix-randvoll.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffel.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'melder.js'] }))
+  ladeSkripte(kontext, skripteBis('melder.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'offene-netflix.js', 'pruefstand-zeit.js', 'disney-netz.js', 'netflix-gemeldet.js', 'netflix-durchgang-schutz.js', 'netflix-uebernahme.js', 'netflix-randvoll.js', 'netflix-grenzsuche.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffel.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js', 'melder.js'] }))
   return { umgebung, body, takte }
 }
 
@@ -373,7 +373,7 @@ async function fehlerFaelle() {
  * Titels misst deshalb alle 15 Folgen einzeln; von Hand gestartet bleibt es beim Hinweis. Die Player-Seite
  * wird nachgestellt: `gehe('/watch/<id>')` setzt die Tonspuren der Folge.
  */
-function gemischtStellen(s) {
+function gemischtStellen(s, ohneNr = []) {
   s.posts = []
   s.vorfaelle = []
   const echt = s.env.fetch
@@ -387,8 +387,9 @@ function gemischtStellen(s) {
       const id = /\/watch\/(\d+)/.exec(String(pfad))?.[1]
       if (!id) return
       const deutsch = Number(id) - 82719208 < 9
+      const ohne = ohneNr.includes(Number(id) - 82719208)
       const spuren = deutsch ? [{ code: 'de', name: 'Deutsch' }, { code: 'ja', name: 'Japanisch' }] : [{ code: 'ja', name: 'Japanisch' }]
-      s.run(`stand.spuren = ${JSON.stringify(spuren)}`)
+      s.run(`stand.spuren = ${JSON.stringify(ohne ? [] : spuren)}`)
     },
   }
 }
@@ -408,7 +409,7 @@ const gemeldeteSprachen = (s) =>
   )
 
 async function randvollFaelle() {
-  /* 10. Sammeldurchgang: gemischte Randprobe → kein Warten auf das Feld, der nächste Anlauf misst alle 15. */
+  /* 10. Sammeldurchgang: gemischte Randprobe (Folge 1–8 deutsch) → Grenzsuche statt 15 Messungen: 15, 1, Mitte 8, dann 9. */
   const a = await seite()
   gemischtStellen(a)
   sammelnStellen(a)
@@ -420,21 +421,44 @@ async function randvollFaelle() {
   const zahlen = zaehlungen[0] ? JSON.parse(zaehlungen[0].text) : null
   pruefe('Durchgang-Ende: genau ein /vorfall durchgang-zaehlung, Text = JSON der Zahlen', zaehlungen.length === 1 && zahlen && ['besucht', 'gemessen', 'wartend', 'uebersprungen'].every((k) => Number.isFinite(zahlen[k])), a.vorfaelle)
   const groessen = a.posts.map((b) => b.stapel?.length ?? 0)
-  pruefe('… in zwei Stapel-POSTs gesendet (8 mit Deutsch, 7 ohne), nicht 15 einzeln', groessen.length === 2 && groessen.includes(8) && groessen.includes(7), groessen)
-  const notizen = a.posts.flatMap((b) => b.stapel ?? []).map((d) => d.notiz)
-  pruefe('… alle als gemessen, keine Annahme in der Notiz', notizen.length === 15 && notizen.every((n) => /^Gemessen im vollen Lauf/.test(n) && !/ANGENOMMEN/.test(n)), notizen.slice(0, 2))
+  pruefe('… in vier Stapel-POSTs gesendet (je Befund gemessen 2 + 2, angenommen 6 + 5), nicht 15 einzeln', groessen.slice().sort((x, y) => x - y).join() === '2,2,5,6', groessen)
+  const meldungen = a.posts.flatMap((b) => b.stapel ?? [])
+  const gemessenNr = meldungen.filter((d) => d.art === 'gemessen').map((d) => d.folge_nr).sort((x, y) => x - y)
+  pruefe('… gemessen sind vier Folgen: 1, 8, 9, 15 (statt alle 15)', gemessenNr.join() === '1,8,9,15', gemessenNr)
+  const notizen = meldungen.map((d) => d.notiz)
+  pruefe('… die Notiz nennt die Grenze: „F8 Deutsch, F9 ohne“', notizen.length === 15 && notizen.every((n) => /Grenze gemessen: F8 Deutsch, F9 ohne/.test(n)), notizen.slice(0, 2))
+  pruefe('… Gemessenes ohne ANGENOMMEN, der Rest als Annahme aus der Grenzsuche', meldungen.every((d) => (d.art === 'gemessen' ? !/ANGENOMMEN/.test(d.notiz) : /^ANGENOMMEN aus Grenzsuche/.test(d.notiz))), notizen)
   pruefe('… Folge 1–8 mit Deutsch, Folge 9–15 ohne', [...gemeldet].every(([nr, de]) => de === nr <= 8) && gemeldet.size === 15, [...gemeldet])
-  pruefe('… kein Grenzfeld offen', a.run('DURCHLAUF.randOffen') === null, a.run('DURCHLAUF.randOffen'))
-  pruefe('… der Merker ist verbraucht', a.run('DURCHLAUF.vollLauf') === null, a.run('DURCHLAUF.vollLauf'))
+  pruefe('… kein Grenzfeld offen, kein Volllauf vorgemerkt', a.run('DURCHLAUF.randOffen') === null && a.run('DURCHLAUF.vollLauf') === null, [a.run('DURCHLAUF.randOffen'), a.run('DURCHLAUF.vollLauf')])
 
-  /* 11. Von Hand gestartet: es bleibt beim Hinweis, nichts wird gemeldet, nichts läuft von allein weiter. */
+  /* 10b. Rückfall: Folge 8 (die Mitte) liefert keine Tonspur → die Suche bricht ab, der nächste Anlauf misst alle (nur nicht Folge 8). */
+  const r = await seite()
+  gemischtStellen(r, [8])
+  sammelnStellen(r)
+  await r.run('selbstStartenSchritt()')
+  await r.warte()
+  /* Neben den Folgen geht noch der Vermerk „nach 2 Versuchen noch offen“ raus (Folge 8 bleibt offen): ohne Folgennummer. */
+  const rg = new Map([...gemeldeteSprachen(r)].filter(([nr]) => Number.isFinite(nr)))
+  pruefe('Rückfall (Folge 8 ohne Tonspur): der volle Lauf meldet die 14 messbaren Folgen einzeln', rg.size === 14 && !rg.has(8) && [...rg].every(([nr, de]) => de === nr <= 8), [...rg.keys()])
+  const rm = r.posts.flatMap((b) => b.stapel ?? []).filter((d) => d.folge_nr)
+  const rn = rm.map((d) => d.notiz)
+  pruefe('… alle als gemessen im vollen Lauf (Folge 8 bleibt offen, der Titel bekommt einen zweiten Anlauf), nichts angenommen', new Set(rm.map((d) => d.folge_nr)).size === 14 && rn.every((n) => /^Gemessen im vollen Lauf/.test(n)), rn.length + ' ' + rn.filter((n) => !/^Gemessen im vollen Lauf/.test(n)).join('|'))
+
+  /* 11. Von Hand gestartet: dieselbe Suche, gemeldet wird ohne Grenzfeld. */
   const b = await seite()
   gemischtStellen(b)
   await b.run('durchlaufStarten()')
   await b.warte()
-  pruefe('Einzeltitel: nichts gemeldet', b.briefkasten.length === 0 && b.posts.length === 0, b.posts.length)
-  pruefe('… das Grenzfeld wartet auf Daniel (`randOffen`)', Boolean(b.run('DURCHLAUF.randOffen')), b.run('DURCHLAUF.randOffen'))
-  pruefe('… kein Merker für einen vollen Lauf', !b.run('DURCHLAUF.vollLauf'), b.run('DURCHLAUF.vollLauf'))
+  pruefe('Einzeltitel: Grenze 8 gefunden, alle 15 gemeldet', b.briefkasten.length === 15, b.briefkasten.length)
+  pruefe('… kein Grenzfeld, kein Merker für einen vollen Lauf', !b.run('DURCHLAUF.randOffen') && !b.run('DURCHLAUF.vollLauf'), [b.run('DURCHLAUF.randOffen'), b.run('DURCHLAUF.vollLauf')])
+  /* 11b. Von Hand und Rückfall: es bleibt beim Hinweis, nichts wird gemeldet, nichts läuft von allein weiter. */
+  const h = await seite()
+  gemischtStellen(h, [8])
+  await h.run('durchlaufStarten()')
+  await h.warte()
+  pruefe('Einzeltitel, Messung schlägt fehl: nichts gemeldet', h.briefkasten.length === 0 && h.posts.length === 0, h.posts.length)
+  pruefe('… das Grenzfeld wartet auf Daniel (`randOffen`)', Boolean(h.run('DURCHLAUF.randOffen')), h.run('DURCHLAUF.randOffen'))
+  pruefe('… kein Merker für einen vollen Lauf', !h.run('DURCHLAUF.vollLauf'), h.run('DURCHLAUF.vollLauf'))
 
   /* 12. Der echte Limit-Pfad: `tageslimit.js` liest die 429 des Workers, `AK_TAGESLIMIT.fehlgeschlagen` setzt `abbruch`. */
   const c = await seite()
@@ -456,7 +480,7 @@ async function randvollFaelle() {
 
   /* 13. Stoppt Daniel zwischen Lauf 1 und Lauf 2, bleibt kein Merker für einen vollen Lauf stehen. */
   const d = await seite()
-  gemischtStellen(d)
+  gemischtStellen(d, [8])
   d.run('selbstAn = true; DURCHLAUF.selbst = true; DURCHLAUF.erzwungen = true')
   await d.run('durchlaufStarten()')
   pruefe('(Vorbereitung) nach Lauf 1 wartet der Merker auf Lauf 2', d.run('DURCHLAUF.vollLauf') === REIHE, d.run('DURCHLAUF.vollLauf'))

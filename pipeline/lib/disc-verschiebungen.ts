@@ -45,8 +45,8 @@ function klartext(html: string): string {
 }
 
 /**
- * „dd.mm." zum ISO-Tag. Die Tabellen nennen kein Jahr: Ein neuer Termin liegt nie vor dem Artikel
- * (sonst im Folgejahr), ein alter höchstens ein halbes Jahr davor.
+ * „dd.mm." zum ISO-Tag. Die Tabellen nennen kein Jahr: Ein alter Tag liegt höchstens ein halbes Jahr
+ * (`spielraum` Tage) vor dem Artikel, sonst im Folgejahr; den neuen Tag bestimmt `neuerTag` vom alten aus.
  */
 function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefined {
   const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
@@ -57,6 +57,20 @@ function tagZuIso(ddmm: string, am: string, spielraum: number): string | undefin
   return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
 }
 
+/**
+ * Der neue Tag einer Zeile: der erste „dd.mm." am oder nach dem alten Tag. Er darf vor dem Artikel liegen — ein Händler
+ * meldet oft erst, wenn der verschobene Tag schon da ist („11.12." → „18.12." im Artikel vom 19.12.2026); ihn dann ins
+ * Folgejahr zu rücken, hätte A New Dawn auf den 18.12.2027 gesetzt.
+ */
+function neuerTag(ddmm: string, alt: string): string | undefined {
+  const m = /^(\d\d)\.(\d\d)\.$/.exec(ddmm)
+  if (!m) return undefined
+  const jahr = Number(alt.slice(0, 4))
+  const imJahr = `${jahr}-${m[2]}-${m[1]}`
+  const tag = imJahr < alt ? `${jahr + 1}-${m[2]}-${m[1]}` : imJahr
+  return istKalenderTag(Number(tag.slice(0, 4)), Number(m[2]), Number(m[1])) ? tag : undefined
+}
+
 /** Liest alle Tabellenzeilen „Titel | Alt | Neu" eines Sammelartikels. */
 export function leseVerschiebungstabelle(html: string, am: string): Verschiebung[] {
   const zeilen: Verschiebung[] = []
@@ -64,7 +78,7 @@ export function leseVerschiebungstabelle(html: string, am: string): Verschiebung
     const zellen = [...tr.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map((m) => klartext(m[1]!))
     if (zellen.length < 3) continue
     const alt = tagZuIso(zellen[1]!, am, 183)
-    const neu = tagZuIso(zellen[2]!, am, 0)
+    const neu = alt ? neuerTag(zellen[2]!, alt) : undefined
     if (alt && neu && zellen[0]) zeilen.push({ titel: zellen[0], alt, neu })
   }
   return zeilen
@@ -168,4 +182,32 @@ export function verschiebungenAnwenden(
     geaendert.push({ name: r.name, von, nach })
   })
   return geaendert
+}
+
+/** Ein Sammelartikel, dessen Abruf keine Tabelle lieferte, wird höchstens so viele Tage ab Veröffentlichung erneut geholt … */
+export const NACHHOL_TAGE = 7
+/** … höchstens so oft insgesamt (der erste Abruf zählt mit) … */
+export const NACHHOL_VERSUCHE = 8
+/** … die ersten Versuche in jedem Lauf (die Seite bekommt ihre Tabelle oft binnen Stunden), danach höchstens einer je Tag. */
+export const NACHHOL_SOFORT = 3
+
+/** Nachholzustand eines Sammelartikels im Vorschlag (`data/proposals/anime2you.json`). */
+export interface VerschiebungsStand {
+  publishedAt: string
+  verschiebungen?: unknown[]
+  /** Abrufe, die keine Zeile lieferten; fehlt bei einer alten leeren Liste (= ein Versuch). */
+  verschiebungenVersuche?: number
+  verschiebungenGelesen?: string
+}
+
+/**
+ * Muss die Tabelle (wieder) geholt werden? Ohne gespeicherte Liste immer; mit Zeilen nie; mit **leerer** Liste (Seite noch ohne
+ * Tabelle) nur innerhalb von `NACHHOL_TAGE`, unter `NACHHOL_VERSUCHE` und nach `NACHHOL_SOFORT` Versuchen höchstens einmal je Tag.
+ */
+export function verschiebungenFaellig(p: VerschiebungsStand, heute: string): boolean {
+  if (!p.verschiebungen) return true
+  if (p.verschiebungen.length) return false
+  const versuche = p.verschiebungenVersuche ?? 1
+  if (p.publishedAt < addDays(heute, -NACHHOL_TAGE) || versuche >= NACHHOL_VERSUCHE) return false
+  return versuche < NACHHOL_SOFORT || (p.verschiebungenGelesen ?? '') < heute
 }

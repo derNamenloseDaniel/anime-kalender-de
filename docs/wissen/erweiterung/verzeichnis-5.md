@@ -14,3 +14,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Prüfstand zählt wie die Erweiterung: Zwillinge, Disney+-Zurückstellung, wartende Antwort…](pruefstand-zaehlt-wie-die-erweiterung-zwillinge-disney.md)
 - [Disney+ „nicht in deinem Gebiet“ ohne deutsche Quelle: keine Wiedervorlage (13.12.2026)](disney-nicht-in-deinem-gebiet-ohne-deutsche-quelle-keine.md)
 - [Disney+: Endkasten nur bei Störung rot, Zurückgestellte nicht als Listenzeilen (13.12.2026)](disney-endkasten-nur-bei-stoerung-rot-zurueckgestellte.md)
+- [Netflix: Grenzsuche statt Volllauf (20.12.2026)](netflix-grenzsuche-statt-volllauf-20-12-2026.md)

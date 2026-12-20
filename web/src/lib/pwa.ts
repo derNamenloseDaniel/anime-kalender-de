@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { planeAnmeldung } from './sw-anmeldung.ts'
 import { installStellen, KOPF_KNOPF_AB_BREIT_PX, KOPF_KNOPF_AB_PX, KOPF_KNOPF_BIS_PX, type MenueInstall } from './install-stellen.ts'
 
 /**
@@ -153,12 +154,14 @@ export function rememberInstallDialog(): void {
 /**
  * Meldet den Service Worker an.
  *
- * Bewusst erst nach `load`: Vorher konkurriert die Registrierung mit dem
- * Laden der Seite selbst, und der erste Besuch würde spürbar langsamer.
+ * Bewusst erst nach `load` und im Leerlauf (`planeAnmeldung`): Vorher konkurriert die Registrierung mit dem
+ * Laden der Seite selbst, und der erste Besuch würde spürbar langsamer. Der Worker lädt keine Daten vor (19.12.2026),
+ * das Einrichten ist klein; das Nachladen der vollen Dateien (`planeNachladen`) hält sich nicht an eine feste Wartezeit,
+ * eine feste Wartezeit ließ Monat, Saison und die Vorschau der Datenbank in den ersten Sekunden leer.
  */
 export function registerServiceWorker(): void {
   if (!('serviceWorker' in navigator)) return
-  window.addEventListener('load', () => {
+  planeAnmeldung(window, () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // Ohne Service Worker läuft alles weiter, nur eben nicht offline.
     })

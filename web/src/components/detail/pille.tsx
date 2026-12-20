@@ -3,6 +3,7 @@ import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
+import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 
 /*
@@ -26,7 +27,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
+export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
   /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); ohne Ziel zeigt sie „Link folgt“ und ist kein Link. */
@@ -35,6 +36,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
   url?: string
   unten?: ReactNode
   titel?: string
+  titelKopf?: ReactNode // erste Zeile des Hinweises mit Hervorhebung (Nummernsprung), `titel` folgt darunter
   icon?: ReactNode
   /** Eine Ausgabe ohne deutschen Ton — sichtbar und anklickbar, aber durchgestrichen. */
   durchgestrichen?: boolean
@@ -80,7 +82,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
       {inhalt}
     </span>
   )
-  const hinweis = titel
+  const hinweis = hinweisMitKopf(titelKopf, titel)
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className="min-w-0 max-w-full">
       {haupt}
@@ -176,13 +178,14 @@ export function AbBlase({ ab }: { ab: AbAngabe }) {
 export type AbAngabe = { text: string; vorlesen: string }
 
 /** Die Legende unter den Pillen: nur, was dort wirklich vorkommt — ein belegtes „✓ Deutsch“ braucht keine. */
-export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, t: Translate): string | undefined {
+export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, t: Translate, ohneAngabe = false): string | undefined {
   const da = new Set(arten)
   const saetze = [
     da.has('justwatch') ? t('detail.legendeJustwatch') : '',
     da.has('schwester') ? t('detail.legendeSchwester') : '',
     da.has('annahme') ? t('detail.legendeAnnahme') : '',
     da.has('anbieter') ? t('detail.legendeAnbieter') : '',
+    ohneAngabe ? t('detail.legendeOhneAngabe') : '',
     geschaetzt ? t('detail.legendeGeschaetzt') : '',
   ].filter(Boolean)
   return saetze.length ? saetze.join(' ') : undefined

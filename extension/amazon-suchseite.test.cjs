@@ -969,8 +969,7 @@ pruefe(
   nicht der Einzelfall: Liegt er in hinweisKasten, hat ihn jeder Kasten.
 */
 {
-  const fs = require('node:fs')
-  const quelle = fs.readFileSync(require('node:path').resolve(__dirname, 'amazon.js'), 'utf8')
+  const quelle = amazonQuelltext()
   const von = quelle.indexOf('function kastenStandMarken')
   const bis = quelle.indexOf('\n  }', quelle.indexOf('function hinweisKasten'))
   const rumpf = quelle.slice(von, bis)

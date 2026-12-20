@@ -40,6 +40,8 @@ import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 import { streicheGesperrteBelegeImBau } from './gesperrte-belege-streichen.ts'
 import { uebernehmeSpaeteBefunde } from './offene-befunde-spaet.ts'
 import { log } from '../lib/util.ts'
+import { entferneUeberholteHinweise } from './13-0-stand-vor-hinweis.ts'
+import { markiereNummernspruengeImBau } from './nummernsprung-markieren.ts'
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { type StaffelSammel } from './staffel-titel.ts'
 
@@ -99,6 +101,8 @@ export function schreibeDatensatz({
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
   kennzeichneBelegeAusDateien(allTitles, motnTon)
   streicheGesperrteBelegeImBau(allTitles)
+  entferneUeberholteHinweise(allTitles)
+  markiereNummernspruengeImBau(allTitles)
 
   const { slim } = baueAuslieferung({
     allTitles: mitBelegstaerke(allTitles, releases, motnTon),

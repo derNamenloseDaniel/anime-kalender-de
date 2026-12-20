@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ankereAlle, ankereListeText, eindeutigeZeile, NACHBARBEREICH } from './mutationsanker-ankern.mjs'
+import { ankereAlle, ankereListeText, eindeutigeZeile, NACHBARBEREICH, waehleNachAbstand } from './mutationsanker-ankern.mjs'
 import { findeStelle, normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
 
 const fehler = []
@@ -50,13 +50,15 @@ const soll2 = `[\n ${anker('alpha2', 'a.ts', 'alpha', 2)},\n ${anker('delta2', '
 // Reine Funktion: verschiedene Abstände je Anker, nur `zeile` ändert sich.
 const r = ankereListeText(alt1, lies)
 pruefe('fünf Anker mit verschiedenem Abstand bekommen ihre Ist-Zeile; Text gleich Soll (nur die Zahlen)', r.text === soll1 && r.geaendert === 5)
-pruefe('sechs Meldungen in Listenreihenfolge: vier mehrdeutige (mit #Name und Kandidaten im Nachbarbereich), zwei Anker ohne Treffer, je eine Zeile', r.fehler.length === 6 && r.fehler[0] === 'mehrdeutig: #foo Kandidaten Zeile 3, 6, 9 (a.ts, Anker „foo“, alte zeile 20)' && r.fehler[1] === 'mehrdeutig: #foo2 Kandidaten Zeile 3, 6, 9 (a.ts, Anker „foo“, alte zeile 4)' && r.fehler[2] === 'mehrdeutig: #gleich1 Kandidaten Zeile 2, 4 (c.ts, Anker „foo“, alte zeile 3)' && r.fehler[3] === 'mehrdeutig: #gleich2 Kandidaten Zeile 3, 5, 6 (c.ts, Anker „bar“, alte zeile 4)' && r.fehler[4] === 'a.ts: Anker „nirgends“ (zeile 9) bleibt: nicht gefunden' && r.fehler[5] === 'a.ts: Anker „zzz“ (zeile 3) bleibt: nicht gefunden')
+pruefe('sechs Meldungen in Listenreihenfolge: vier mehrdeutige (mit #Name und Kandidaten im Nachbarbereich), zwei Anker ohne Treffer, je eine Zeile', r.fehler.length === 6 && r.fehler[0] === 'mehrdeutig: #foo Kandidaten Zeile 3, 6, 9 (a.ts, Anker „foo“, alte zeile 20); Abstand zu den Nachbarankern gleich für Zeile 3, 6, 9' && r.fehler[1] === 'mehrdeutig: #foo2 Kandidaten Zeile 3, 6, 9 (a.ts, Anker „foo“, alte zeile 4); Abstand zu den Nachbarankern gleich für Zeile 6, 9' && r.fehler[2] === 'mehrdeutig: #gleich1 Kandidaten Zeile 2, 4 (c.ts, Anker „foo“, alte zeile 3)' && r.fehler[3] === 'mehrdeutig: #gleich2 Kandidaten Zeile 3, 5, 6 (c.ts, Anker „bar“, alte zeile 4)' && r.fehler[4] === 'a.ts: Anker „nirgends“ (zeile 9) bleibt: nicht gefunden' && r.fehler[5] === 'a.ts: Anker „zzz“ (zeile 3) bleibt: nicht gefunden')
 pruefe('mehrdeutige Anker und Anker ohne Treffer bleiben unverändert (zeile 20, 4, 3, 4, 3, 9)', r.text.includes(anker('foo', 'a.ts', 'foo', 20)) && r.text.includes(anker('foo2', 'a.ts', 'foo', 4)) && r.text.includes(anker('gleich1', 'c.ts', 'foo', 3)) && r.text.includes(anker('gleich2', 'c.ts', 'bar', 4)) && r.text.includes(anker('tot', 'a.ts', 'zzz', 3)) && r.text.includes(anker('tot2', 'a.ts', 'nirgends', 9)))
 pruefe('mehrdeutiger Anker wandert nicht auf den „nächsten“ Treffer (foo 3-mal auf 3, 6, 9: zeile 20 und 4 sehen alle drei, kein Treffer 9 oder 3)', !r.text.includes(anker('foo', 'a.ts', 'foo', 9)) && !r.text.includes(anker('foo2', 'a.ts', 'foo', 3)))
 pruefe('Anker auf der richtigen Zeile und Anker ohne zeile bleiben', r.text.includes(anker('gamma', 'a.ts', 'gamma', 5)) && r.text.includes(anker('ohne', 'a.ts', 'alpha', null)))
 const nachher = normalisiereListe(parseListeText(r.text)).flatMap((m) => m.aenderungen).filter((a) => a.zeile !== undefined && lies(a.datei) !== null && !findeStelle(lies(a.datei), a).fehler)
 pruefe('danach meldet findeStelle keinen verrutschten Anker mehr (dieselbe Suche wie die Messung)', nachher.every((a) => !findeStelle(lies(a.datei), a).verrutscht) && nachher.length === 6)
-pruefe('zweiter Lauf: nichts mehr zu ändern (Text gleich), die sechs Meldungen bleiben', ankereListeText(r.text, lies).text === r.text && ankereListeText(r.text, lies).geaendert === 0 && ankereListeText(r.text, lies).fehler.length === 6)
+// Zweiter Lauf (N-837): die Nachbarn stehen jetzt auf ihrer Ist-Zeile (alpha 2, beta 4, gamma 5, delta 7, epsilon 8); foo (alt 20, vor gamma 5 mit Abstand 15) und foo2 (alt 4, vor beta 4 mit Abstand 0) haben nun einen Nachbarn und wandern auf 9 bzw. 3.
+const r2 = ankereListeText(r.text, lies)
+pruefe('zweiter Lauf: foo 20 -> 9 und foo2 4 -> 3 über die Nachbarn, 2 geändert, vier Meldungen bleiben (gleich1, gleich2, tot, tot2); dritter Lauf ändert nichts mehr', r2.geaendert === 2 && r2.text === r.text.replace(anker('foo', 'a.ts', 'foo', 20), anker('foo', 'a.ts', 'foo', 9)).replace(anker('foo2', 'a.ts', 'foo', 4), anker('foo2', 'a.ts', 'foo', 3)) && r2.fehler.length === 4 && ankereListeText(r2.text, lies).geaendert === 0)
 
 // Grenzfälle der Suche.
 const crlf = ankereListeText(alt2, (p) => (p === 'a.ts' ? A.replace(/\n/g, '\r\n') : null))
@@ -207,6 +209,31 @@ try {
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }
+
+// N-837: mehrere Treffer im Nachbarbereich -> der Treffer, der den alten Abstand zu den Nachbarankern erhält; bei Gleichstand keine Wahl.
+const wa = waehleNachAbstand
+const nb = [{ alt: 10, neu: 2 }, { alt: 12, neu: 4 }]
+pruefe('waehleNachAbstand: foo alt 11 zwischen uno (10 -> 2) und dos (12 -> 4), Treffer 3 und 8: Abweichung 0 gegen 10, Zeile 3 gewinnt', JSON.stringify(wa([3, 8], 11, nb)) === '{"zeile":3}' && JSON.stringify(wa([8, 3], 11, nb)) === '{"zeile":3}')
+pruefe('waehleNachAbstand: ein Nachbar genügt (nur uno), nur der nächste zählt; Gleichstand (Nachbarn verschieden verschoben, Treffer 3 und 5) -> { gleich }, keine Nachbarn oder ein Kandidat -> null', JSON.stringify(wa([3, 8], 11, [{ alt: 10, neu: 2 }])) === '{"zeile":3}' && JSON.stringify(wa([3, 5], 11, [{ alt: 10, neu: 2 }, { alt: 12, neu: 6 }])) === '{"gleich":[3,5]}' && wa([3, 8], 11, []) === null && wa([3], 11, nb) === null && JSON.stringify(wa([8, 30], 11, [{ alt: 1, neu: 1 }, { alt: 10, neu: 2 }, { alt: 12, neu: 4 }])) === '{"zeile":8}')
+// Kulisse d.ts (neuer Stand): 1 k, 2 uno, 3 foo, 4 dos, 5 bis 7 x, 8 foo. Alt: uno 10, foo 11, dos 12 (alle um 8 nach oben verrutscht); „foo“ steht zweimal im Nachbarbereich von 11.
+const D = 'k\nuno\nfoo\ndos\nx\nx\nx\nfoo\n'
+const dAnker = (name, suche, zeile) => `{"name": "${name}", "datei": "d.ts", "suche": "${suche}", "ersetze": "X", "zeile": ${zeile}}`
+const dListe = (foo) => `[\n ${dAnker('uno', 'uno', 10)},\n ${dAnker('foo', 'foo', foo)},\n ${dAnker('dos', 'dos', 12)}\n]\n`
+const dR = ankereListeText(dListe(11), (p) => (p === 'd.ts' ? D : null))
+pruefe('Mehrdeutigkeit mit klarer Abstands-Lösung (Treffer 3 und 8, Nachbarn uno 10 -> 2, dos 12 -> 4): foo 11 -> 3, uno 10 -> 2, dos 12 -> 4, keine Meldung', dR.fehler.length === 0 && dR.geaendert === 3 && dR.text === `[\n ${dAnker('uno', 'uno', 2)},\n ${dAnker('foo', 'foo', 3)},\n ${dAnker('dos', 'dos', 4)}\n]\n`)
+// Unentschieden: dos steht zwei Zeilen weiter (Kulisse e.ts: 1 k, 2 uno, 3 foo, 4 x, 5 foo, 6 dos): uno um 8, dos um 6 verschoben, Treffer 3 und 5 gleich weit -> Meldung, Anker bleibt.
+const E = 'k\nuno\nfoo\nx\nfoo\ndos\n'
+const eListe = dListe(11).replaceAll('d.ts', 'e.ts')
+const eR = ankereListeText(eListe, (p) => (p === 'e.ts' ? E : null))
+pruefe('Unentschieden (Treffer 3 und 5 gleich weit): foo bleibt auf 11, genau eine Meldung mit Mutant, Datei, beiden Kandidatenzeilen und dem Hinweis „gleich“', eR.text.includes(dAnker('foo', 'foo', 11).replace('d.ts', 'e.ts')) && eR.fehler.length === 1 && eR.fehler[0] === 'mehrdeutig: #foo Kandidaten Zeile 3, 5 (e.ts, Anker „foo“, alte zeile 11); Abstand zu den Nachbarankern gleich für Zeile 3, 5' && eR.geaendert === 2)
+// Gleicher Suchtext zählt nicht als Nachbar: zwei Anker „foo“ (alt 11 und 13) in d.ts ohne weitere Nachbarn bleiben mehrdeutig.
+const gleichText = ankereListeText(`[\n ${dAnker('foo-a', 'foo', 11)},\n ${dAnker('foo-b', 'foo', 13)}\n]\n`, (p) => (p === 'd.ts' ? D : null))
+pruefe('Anker mit demselben Suchtext sind keine Nachbarn: foo 11 und foo 13 bleiben beide, zwei Meldungen, nichts geändert', gleichText.geaendert === 0 && gleichText.fehler.length === 2 && gleichText.fehler.every((f) => f.startsWith('mehrdeutig: #foo-') && f.includes('Kandidaten Zeile 3, 8') && !f.includes('Abstand')))
+pruefe('waehleNachAbstand: ein Nachbar auf derselben alten Zeile (Abstand 0) zählt als vorheriger: alt 11, Nachbar 11 -> 7, Treffer 7 und 20 -> 7', JSON.stringify(wa([20, 7], 11, [{ alt: 11, neu: 7 }])) === '{"zeile":7}')
+// Alle Treffer fern der alten Zeile (je > 30): keine Wahl über die Nachbarn, die Meldung nennt die Treffer ohne Abstandshinweis. Kulisse f.ts: 1 uno, 2 foo, 3 x, 4 foo.
+const F = 'uno\nfoo\nx\nfoo\n'
+const fR = ankereListeText(`[\n ${dAnker('uno', 'uno', 99).replace('d.ts', 'f.ts')},\n ${dAnker('foo', 'foo', 100).replace('d.ts', 'f.ts')}\n]\n`, (p) => (p === 'f.ts' ? F : null))
+pruefe('Treffer 2 und 4 weit weg von zeile 100: foo bleibt auf 100, Meldung mit beiden Zeilen ohne Abstandshinweis, uno (99 -> 1) wird verankert', fR.geaendert === 1 && fR.text.includes('"zeile": 100}') && fR.fehler.length === 1 && fR.fehler[0] === 'mehrdeutig: #foo Kandidaten Zeile 2, 4 (f.ts, Anker „foo“, alte zeile 100)')
 
 if (fehler.length) {
   console.error(`✗ mutationsanker-ankern: ${fehler.length} Fälle rot`)

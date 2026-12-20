@@ -30,6 +30,7 @@ import { setzeProduktFelder } from './produkt-regel.ts'
 import { ersetzeAnilistBanner, uebernehmeFranchiseBanner } from './banner-franchise.ts'
 import { log, readJson } from '../lib/util.ts'
 import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
+import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
 import { joynAdressenVonJw } from '../lib/handbeleg-weg.ts'
 import { fuehrePrimeGleicheGtiZusammen, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 
@@ -103,7 +104,7 @@ export function schliesseWegeAb({
   ergaenzeWegAdressenAusAudio({ titles, tmdbMehrdeutig, istTot }) /* nach den Wegen aus Terminen: Deren leere Adressen füllt JustWatch (N-385) */
   kennzeichneFreenetLautSchwester(titles)
   entferneBezugswegeTrotzNein(titles, alleChecks)
-
+  entferneWegeAndererTitel(titles) /* nach allen Verweisen und Wegen: Geschwister-Verweise sind hier endgültig */
   fuehrePrimeGleicheGtiZusammen(titles.values(), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
   baueEanHaendlerWege(titles)
   vermerkeGeteilteAdressen(titles.values())

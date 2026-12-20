@@ -1,9 +1,10 @@
 import { type IstTot } from '../lib/adresse-tot.ts'
 import { log, readJson } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
-import { moeglicheStaffeln, staffelFuehrt, staffelNachNummer, type Staffel } from '../lib/jw-staffel-des-titels.ts'
-import { staffelDesTitels } from './widerlegung-staffel.ts'
+import { rueckfallGrund, staffelFuehrt, type Staffel } from '../lib/jw-staffel-des-titels.ts'
+import { reihenVon, waehleStaffelnImBau } from './11-2-9-folgenlage.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
+import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 
 /** Kennungen der Titel, die gerade mindestens einen Stream tragen. */
@@ -34,9 +35,11 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set() }
   const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
   log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
+  log(kaufVerworfenZeile('nach der Begrenzung', verworfen))
+  log(staffelOffenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
-  ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot })
+  ergaenzeWegeOhneWeg({ titles: verloren, jw, crNein: crKatalogNeinAusDateien(), handNein: new Set<string>(), tmdbMehrdeutig, istTot })
   log(folgestaffelZeile('nach der Begrenzung', folgestaffelBilanz(vorher, titles)))
 }
 
@@ -48,36 +51,68 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
  * Disc-Händler, stehen bei JustWatch nie unter einer Staffel (Stand 11.11.2026: `staffeln[].angebote` kennt nur FLATRATE, ADS und FREE, 0 von 6.530
  * Einträgen BUY oder RENT): Ihr Fehlen dort ist keine Auskunft.
  */
-export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen): Record<string, JwEintrag> {
+export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: ReadonlyMap<number, Title>, verworfen?: StaffelVerworfen, nurFolgenbereich = false): Record<string, JwEintrag> {
   const out: Record<string, JwEintrag> = {}
+  const reihen = reihenVon(titles)
   for (const [id, e] of Object.entries(jw)) {
     if ((e.staffeln ?? []).length < 2) {
       out[id] = e
       continue
     }
     const titel = titles.get(Number(id))
-    const nummer = titel && staffelDesTitels(titel, titles.values())
-    const alle = moeglicheStaffeln(e, titel?.episodes, nummer)
-    /* Gleiche Nummer, eine Sonderfolge Unterschied: diese Staffel und keine andere (Chaika Staffel 2: sonst zählte das Crunchyroll-Angebot der Staffel 1). */
-    const nah = alle.length === 1 ? undefined : staffelNachNummer(e, titel?.episodes, nummer)
-    const moegliche = nah ? [nah] : alle
-    const ohneAuskunft = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
-    const fuehrt = (ss: Staffel[], a: JwAngebot) => ohneAuskunft(a) || ss.some((s) => staffelFuehrt(s, a))
+    const { alle, moegliche, bestimmt, folgestaffel, lage } = waehleStaffelnImBau(e, titel, reihen)
+    /* Die späteren Runden (Abo, Kauf, Verlinkung) ändern nur, wo der Folgenbereich die Staffel bestimmt: Eine Serienseite trägt oft alle Staffeln, ein Weg, den die erste Runde nach Nummer verwirft, bleibt dort, was er war. */
+    if (nurFolgenbereich && !lage) {
+      out[id] = e
+      continue
+    }
+    /* Ohne ein JustWatch-Angebot ist der Rückfall folgenlos (nichts, was eine Staffel bestimmen könnte): Die Zeile zählt nur, was Wirkung hat. */
+    if (verworfen && titel && !!e.angebote?.length && istOffenerRueckfall(bestimmt, alle, reihen.nummer(titel))) {
+      (verworfen.offen ??= new Set()).add(id)
+      const grund = rueckfallGrund(e, titel.episodes, reihen.nummer(titel))
+      if (grund) (verworfen.pruefen ??= new Map()).set(id, grund)
+    }
+    /* Kauf und Leihe bleiben, außer bei einer Folgestaffel: dort gelten sie der ganzen Serie, nicht dieser Staffel. */
+    const istKauf = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
+    const fuehrt = (ss: Staffel[], a: JwAngebot) => (istKauf(a) ? !folgestaffel : ss.some((s) => staffelFuehrt(s, a)))
     const angebote = e.angebote ?? []
     out[id] = { ...e, angebote: angebote.filter((a) => fuehrt(moegliche, a)) }
-    const weg = nah ? angebote.filter((a) => fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
-    if (verworfen && weg) {
+    const weg = bestimmt ? angebote.filter((a) => !istKauf(a) && fuehrt(alle, a) && !fuehrt(moegliche, a)).length : 0
+    const kauf = folgestaffel ? angebote.filter(istKauf).length : 0
+    if (verworfen && (weg || kauf)) {
       verworfen.angebote += weg
+      verworfen.kauf = (verworfen.kauf ?? 0) + kauf
       verworfen.titel.add(id)
     }
   }
   return out
 }
 
-/** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote und Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
-export type StaffelVerworfen = { angebote: number; titel: Set<string> }
+/** Eine Folgestaffel (Nummer über 1) ohne bestimmte JustWatch-Staffel bei mehreren möglichen: Sie behält alle Staffeln, und der Bau meldet sie als „nicht eindeutig“. */
+export function istOffenerRueckfall(bestimmt: boolean, alle: Staffel[], nummer: number | undefined): boolean {
+  return !bestimmt && alle.length > 1 && (nummer ?? 0) > 1
+}
+
+/** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote, Kauf und Leihe einer Folgestaffel, Titel dazu), damit der Bau es meldet statt still zu verwerfen. */
+export type StaffelVerworfen = { angebote: number; titel: Set<string>; kauf?: number; offen?: Set<string>; pruefen?: Map<string, string> }
+
+/** Die Prüfliste zu den offenen Folgestaffeln (Kennung und Grund, `rueckfallGrund`), damit ein Handbeleg sie entscheiden kann; keine Datenänderung. */
+export function staffelPruefZeile(phase: string, v: StaffelVerworfen): string {
+  const liste = [...(v.pruefen ?? [])].sort(([a], [b]) => Number(a) - Number(b)).map(([id, grund]) => `${id} (${grund})`)
+  return `JustWatch-Staffel offen, zu prüfen (${phase}): ${liste.length} Titel${liste.length ? `: ${liste.join('; ')}` : ''}`
+}
+
+/** Die Baulog-Zeile zu den Folgestaffeln, deren JustWatch-Staffel offen blieb (sie behalten alle Staffeln). */
+export function staffelOffenZeile(phase: string, v: StaffelVerworfen): string {
+  return `JustWatch-Staffel einer Folgestaffel nicht eindeutig (${phase}): ${v.offen?.size ?? 0} Titel behalten alle Staffeln`
+}
 
 /** Die Baulog-Zeile dazu. */
 export function staffelVerworfenZeile(phase: string, v: StaffelVerworfen): string {
   return `JustWatch-Angebote einer anderen Staffel (${phase}): ${v.angebote} bei ${v.titel.size} Titeln nicht übernommen`
+}
+
+/** Die Baulog-Zeile zu Kauf und Leihe, die bei einer Folgestaffel nicht übernommen wurden (sie gelten der ganzen Serie). */
+export function kaufVerworfenZeile(phase: string, v: StaffelVerworfen): string {
+  return `JustWatch-Kauf-/Leihangebote der ganzen Serie bei Folgestaffeln (${phase}): ${v.kauf ?? 0} nicht übernommen`
 }

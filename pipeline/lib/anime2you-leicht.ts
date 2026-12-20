@@ -1,6 +1,6 @@
 /**
  * Leichter Anime2You-Abruf (`--leicht`, stündlich): nur die jeweils erste Feed-Seite, Volltexte nur für Adressen, die der Bestand noch nicht kennt,
- * keine Nachhol-Abrufe, und die Datei wird nur bei neuem Inhalt geschrieben (sonst entstünde stündlich ein Pull Request nur wegen `scrapedAt`).
+ * keine Nachhol-Abrufe (außer der Verschiebungstabelle eines neuen Sammelartikels „… Termine verschoben“), und die Datei wird nur bei neuem Inhalt geschrieben (sonst entstünde stündlich ein Pull Request nur wegen `scrapedAt`).
  */
 
 /** Feeds des leichten Abrufs: ohne Blätterseiten (`?paged=2` und weiter). */

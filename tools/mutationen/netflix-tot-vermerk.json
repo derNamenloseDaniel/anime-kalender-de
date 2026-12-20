@@ -135,8 +135,8 @@
   "aenderungen": [
    {
     "datei": "extension/manifest.json",
-    "suche": "\"netflix-staffelzaehlung.js\",\n        \"netflix-dialog.js\",\n        \"melder.js\",",
-    "ersetze": "\"netflix-dialog.js\",\n        \"melder.js\",\n        \"netflix-staffelzaehlung.js\","
+    "suche": "\"netflix-staffelzaehlung.js\",\n        \"netflix-dialog.js\",\n        \"netflix-leiste-zeigen.js\",\n        \"melder.js\",",
+    "ersetze": "\"netflix-dialog.js\",\n        \"netflix-leiste-zeigen.js\",\n        \"melder.js\",\n        \"netflix-staffelzaehlung.js\","
    }
   ],
   "tests": [

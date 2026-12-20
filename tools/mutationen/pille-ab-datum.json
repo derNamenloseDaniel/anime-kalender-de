@@ -2064,13 +2064,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt sortiert.flatMap (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt sortiert.flatMap (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "sortiert.flatMap((x) => x.streamWege.map((g) => wegOhneVorschauStatus(g, title)))",
         "ersetze": "sortiert.flatMap()",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2082,13 +2082,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt x.streamWege.map (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt x.streamWege.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "x.streamWege.map((g) => wegOhneVorschauStatus(g, title))",
         "ersetze": "x.streamWege.map()",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2100,13 +2100,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Argumente getauscht wegOhneVorschauStatus",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Argumente getauscht wegOhneVorschauStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(title, g)",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2118,13 +2118,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt wegOhneVorschauStatus (1. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt wegOhneVorschauStatus (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(title)",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2136,13 +2136,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Parameter am Aufrufort entfernt wegOhneVorschauStatus (2. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Parameter am Aufrufort entfernt wegOhneVorschauStatus (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(g)",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2154,13 +2154,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Argument → Nachbar wegOhneVorschauStatus (1. durch 2.)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Argument → Nachbar wegOhneVorschauStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(title, title)",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2172,13 +2172,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:80 Argument → Nachbar wegOhneVorschauStatus (2. durch 1.)",
+    "name": "web/src/components/detail/legende-zeilen.ts:81 Argument → Nachbar wegOhneVorschauStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "wegOhneVorschauStatus(g, title)",
         "ersetze": "wegOhneVorschauStatus(g, g)",
-        "zeile": 80
+        "zeile": 81
       }
     ],
     "tests": [
@@ -2191,13 +2191,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:86 Parameter am Aufrufort entfernt g.eintraege.find (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Parameter am Aufrufort entfernt g.eintraege.find (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "g.eintraege.find((e) => !istVorschauFolge(e))",
         "ersetze": "g.eintraege.find()",
-        "zeile": 86
+        "zeile": 87
       }
     ],
     "tests": [
@@ -2209,13 +2209,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:86 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/components/detail/legende-zeilen.ts:87 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "istVorschauFolge(e)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 86
+        "zeile": 87
       }
     ],
     "tests": [
@@ -2227,13 +2227,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:87 Anweisung → if (false)",
+    "name": "web/src/components/detail/legende-zeilen.ts:88 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'",
         "ersetze": "{ if (false) return ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen' }",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -2245,13 +2245,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:87 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/legende-zeilen.ts:88 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "ganz ? streamWegStatus({ ...g, eintraege: [ganz] }, title) : 'offen'",
         "ersetze": "ganz ? 'offen' : streamWegStatus({ ...g, eintraege: [ganz] }, title)",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -2263,13 +2263,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:87 Argumente getauscht streamWegStatus",
+    "name": "web/src/components/detail/legende-zeilen.ts:88 Argumente getauscht streamWegStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus(title, { ...g, eintraege: [ganz] })",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -2281,13 +2281,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:87 Parameter am Aufrufort entfernt streamWegStatus (1. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:88 Parameter am Aufrufort entfernt streamWegStatus (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus(title)",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -2299,13 +2299,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:87 Parameter am Aufrufort entfernt streamWegStatus (2. von 2)",
+    "name": "web/src/components/detail/legende-zeilen.ts:88 Parameter am Aufrufort entfernt streamWegStatus (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "streamWegStatus({ ...g, eintraege: [ganz] }, title)",
         "ersetze": "streamWegStatus({ ...g, eintraege: [ganz] })",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -2317,13 +2317,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/legende-zeilen.ts:87 Objekt-Eigenschaft entfernt eintraege",
+    "name": "web/src/components/detail/legende-zeilen.ts:88 Objekt-Eigenschaft entfernt eintraege",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/legende-zeilen.ts",
         "suche": "eintraege: [ganz]",
         "ersetze": "...{}",
-        "zeile": 87
+        "zeile": 88
       }
     ],
     "tests": [
@@ -3326,13 +3326,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:136 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille.tsx:138 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" />",
         "ersetze": "{ if (false) return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" /> }",
-        "zeile": 136
+        "zeile": 138
       }
     ],
     "tests": [
@@ -3344,13 +3344,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:152 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/pille.tsx:154 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined",
         "ersetze": "art === 'belegt' || art === 'jwDeutsch' ? undefined : belegArt(art, beleg)",
-        "zeile": 152
+        "zeile": 154
       }
     ],
     "tests": [
@@ -3364,13 +3364,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:149 || → &&",
+    "name": "web/src/components/detail/pille.tsx:151 || → &&",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt' || art === 'jwDeutsch'",
         "ersetze": "art === 'belegt' && art === 'jwDeutsch'",
-        "zeile": 149
+        "zeile": 151
       }
     ],
     "tests": [
@@ -3384,13 +3384,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:149 === → !==",
+    "name": "web/src/components/detail/pille.tsx:151 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'belegt'",
         "ersetze": "art !== 'belegt'",
-        "zeile": 149
+        "zeile": 151
       }
     ],
     "tests": [
@@ -3404,13 +3404,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:149 === → !==",
+    "name": "web/src/components/detail/pille.tsx:151 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "art === 'jwDeutsch'",
         "ersetze": "art !== 'jwDeutsch'",
-        "zeile": 149
+        "zeile": 151
       }
     ],
     "tests": [
@@ -3424,13 +3424,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:152 Argumente getauscht belegArt",
+    "name": "web/src/components/detail/pille.tsx:154 Argumente getauscht belegArt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, art)",
-        "zeile": 152
+        "zeile": 154
       }
     ],
     "tests": [
@@ -3444,13 +3444,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:152 Parameter am Aufrufort entfernt belegArt (1. von 2)",
+    "name": "web/src/components/detail/pille.tsx:154 Parameter am Aufrufort entfernt belegArt (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg)",
-        "zeile": 152
+        "zeile": 154
       }
     ],
     "tests": [
@@ -3464,13 +3464,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:152 Parameter am Aufrufort entfernt belegArt (2. von 2)",
+    "name": "web/src/components/detail/pille.tsx:154 Parameter am Aufrufort entfernt belegArt (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art)",
-        "zeile": 152
+        "zeile": 154
       }
     ],
     "tests": [
@@ -3484,13 +3484,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:152 Argument → Nachbar belegArt (1. durch 2.)",
+    "name": "web/src/components/detail/pille.tsx:154 Argument → Nachbar belegArt (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(beleg, beleg)",
-        "zeile": 152
+        "zeile": 154
       }
     ],
     "tests": [
@@ -3504,13 +3504,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:152 Argument → Nachbar belegArt (2. durch 1.)",
+    "name": "web/src/components/detail/pille.tsx:154 Argument → Nachbar belegArt (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "belegArt(art, beleg)",
         "ersetze": "belegArt(art, art)",
-        "zeile": 152
+        "zeile": 154
       }
     ],
     "tests": [
@@ -3524,13 +3524,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille.tsx:165 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille.tsx:167 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  )",
         "ersetze": "{ if (false) return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  ) }",
-        "zeile": 165
+        "zeile": 167
       }
     ],
     "tests": [
@@ -5397,13 +5397,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />",
         "ersetze": "ab ? <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} /> : <AbBlase ab={ab} />",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5417,13 +5417,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argumente getauscht streamStatus",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argumente getauscht streamStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, title, releases)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5435,13 +5435,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, releases)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5453,13 +5453,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5471,13 +5471,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5490,13 +5490,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(s, s, releases)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5509,13 +5509,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, title, releases)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5527,13 +5527,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, releases, releases)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5545,13 +5545,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Argument → Nachbar streamStatus (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Argument → Nachbar streamStatus (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "streamStatus(title, s, releases)",
         "ersetze": "streamStatus(title, s, s)",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5565,13 +5565,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Objekt-Eigenschaft entfernt herkunft",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Objekt-Eigenschaft entfernt herkunft",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "herkunft: s.herkunft",
         "ersetze": "...{}",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5585,13 +5585,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Objekt-Eigenschaft entfernt stand",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Objekt-Eigenschaft entfernt stand",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "...{}",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5604,13 +5604,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch' ? s.dubStand : undefined",
         "ersetze": "s.dubQuelle === 'justwatch' ? undefined : s.dubStand",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5623,13 +5623,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 === → !==",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "s.dubQuelle === 'justwatch'",
         "ersetze": "s.dubQuelle !== 'justwatch'",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5642,13 +5642,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:177 Objekt-Eigenschaft entfernt beleg",
+    "name": "web/src/components/detail/wege-zeilen.tsx:178 Objekt-Eigenschaft entfernt beleg",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "beleg: s.dubBeleg",
         "ersetze": "...{}",
-        "zeile": 177
+        "zeile": 178
       }
     ],
     "tests": [
@@ -5751,13 +5751,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:19 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:21 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abVorlesen': 'ab {d}'",
         "ersetze": "...{}",
-        "zeile": 19
+        "zeile": 21
       }
     ],
     "tests": [
@@ -5769,13 +5769,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:20 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:22 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abEtwaVorlesen': 'ab etwa {d}'",
         "ersetze": "...{}",
-        "zeile": 20
+        "zeile": 22
       }
     ],
     "tests": [
@@ -5784,6 +5784,62 @@
       "npx tsx pipeline/check-panel-chips.ts",
       "npx tsx pipeline/check-termin-pille.ts",
       "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:128 Filmausnahme entfernt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "if (title.format === 'MOVIE' || title.episodes === 1) return false",
+        "ersetze": "if (false) return false",
+        "zeile": 128
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:130 && → ||",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "!folgenAngabeFuer(s) && !seitDatumVon(s.platform, releases, s.kanal)",
+        "ersetze": "!folgenAngabeFuer(s) || !seitDatumVon(s.platform, releases, s.kanal)",
+        "zeile": 130
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/legende-zeilen.ts:131 Bezugsweg !== → ===",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/legende-zeilen.ts",
+        "suche": "streamWegStatus(g, title) !== 'belegt'",
+        "ersetze": "streamWegStatus(g, title) === 'belegt'",
+        "zeile": 131
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/detail/pille.tsx:188 Legendensatz entfernt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pille.tsx",
+        "suche": "ohneAngabe ? t('detail.legendeOhneAngabe') : ''",
+        "ersetze": "''",
+        "zeile": 188
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-ohne-angabe.ts"
     ]
   }
 ]

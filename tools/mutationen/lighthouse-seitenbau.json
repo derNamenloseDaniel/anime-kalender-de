@@ -1,0 +1,10 @@
+[
+ { "name": "lighthouse-messen.mjs:113 Vorabprüfung nie ausgeführt", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": "hat('dist') ? fehlendeSeiten(", "ersetze": "false ? fehlendeSeiten(", "zeile": 113 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "lighthouse-messen.mjs:114 fehlende Seite nie gemeldet", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": "if (fehlt.length) {", "ersetze": "if (false) {", "zeile": 114 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "lighthouse-messen.mjs:115 Abbruch mit Exit 0 statt 1", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": "die Messung wurde nicht gestartet.`)\n    process.exit(1)", "ersetze": "die Messung wurde nicht gestartet.`)\n    process.exit(0)", "zeile": 115 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "lighthouse-messen.mjs:115 Meldung ohne Bau-Befehl", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": "Zuerst \\`npx tsx pipeline/build-share-pages.ts\\`", "ersetze": "Zuerst bauen", "zeile": 115 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "lighthouse-messen.mjs:45 Raute-Seiten als Pfad geprüft", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": "!adresse.startsWith('#'))", "ersetze": "true)", "zeile": 45 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "lighthouse-messen.mjs:46 Ordneradresse ohne index.html geprüft", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": "adresse.endsWith('/') ? `${adresse}index.html` : adresse", "ersetze": "adresse", "zeile": 46 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "lighthouse-messen.mjs:47 vorhandene Datei als fehlend gemeldet", "aenderungen": [{ "datei": "tools/lighthouse-messen.mjs", "suche": ".filter(([, datei]) => !existsSync(datei))", "ersetze": ".filter(([, datei]) => existsSync(datei))", "zeile": 47 }], "tests": ["node tools/lighthouse-messen.test.mjs"] },
+ { "name": "Kontrolle", "aenderungen": [], "tests": ["node tools/lighthouse-messen.test.mjs"] }
+]

@@ -186,7 +186,7 @@ function versionRot(basisRef) {
     }
   }
   const basis = git('merge-base', basisRef, 'HEAD').trim()
-  const rot = anhebungRot(lies(`${basis}:${pfad}`), lies(`HEAD:${pfad}`))
+  const rot = anhebungRot(lies(`${basis}:${pfad}`), lies(`HEAD:${pfad}`), lies(`origin/main:${pfad}`))
   return rot === null ? [] : [rot]
 }
 

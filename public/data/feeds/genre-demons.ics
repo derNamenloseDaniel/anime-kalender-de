@@ -11,29 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:black-clover-s2-crunchyroll-synchro@2026-12-12@anime-kalender-de
-DTSTAMP:20261219T191918Z
-DTSTART:20261212T160000Z
-DTEND:20261212T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 6/≈12
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
- etails: https://anime-kalender.de/t/16920/
-CATEGORIES:Crunchyroll
-END:VEVENT
-BEGIN:VEVENT
-UID:das-band-der-unterwelt-netflix@2026-12-12@anime-kalender-de
-DTSTAMP:20261219T191918Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Das Band der Unterwelt – Folge 24/24 (neu bei Netflix)
-DESCRIPTION:Plattform: Netflix\nRelease-Art: Wöchentlich (Simuldub)\nAuf D
- eutsch zuerst bei Crunchyroll erschienen (10.10.2026).\nUhrzeit noch nicht
-  bestätigt.\nDetails: https://anime-kalender.de/t/16919/
-CATEGORIES:Netflix
-END:VEVENT
-BEGIN:VEVENT
 UID:sailor-moon-s-2026-11-06@2026-12-18@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Sailor Moon S (Disc)
@@ -47,7 +26,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe@2026-12-18@
  anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Fate/stay night [Heaven's Feel] – Gesamtausgabe (I. presage flowe
@@ -60,17 +39,17 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2026-12-19@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20261219T160000Z
 DTEND:20261219T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 7/≈12
+SUMMARY:Black Clover – Staffel 2 – Folge 7/13
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
  etails: https://anime-kalender.de/t/16920/
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-164-tv-prosieben-maxx@2026-12-24@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20261224T185500Z
 DTEND:20261224T192500Z
 SUMMARY:Prinzessin Mononoke
@@ -80,7 +59,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:berserk-1997-part2-primevideo@2026-12-24@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Berserk – Teil 2 (neu bei Prime Video)
@@ -91,10 +70,10 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2026-12-26@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20261226T160000Z
 DTEND:20261226T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 8/≈12
+SUMMARY:Black Clover – Staffel 2 – Folge 8/13
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
  eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
   oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
@@ -103,10 +82,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-02@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20270102T160000Z
 DTEND:20270102T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 9/≈12
+SUMMARY:Black Clover – Staffel 2 – Folge 9/13
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
  eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
   oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
@@ -115,10 +94,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-09@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20270109T160000Z
 DTEND:20270109T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 10/≈12
+SUMMARY:Black Clover – Staffel 2 – Folge 10/13
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
  eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
   oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
@@ -127,7 +106,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:sailor-moon-super-s-2026-12-04@2027-01-15@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Sailor Moon Super S (Disc)
@@ -140,10 +119,10 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-16@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20270116T160000Z
 DTEND:20270116T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 11/≈12
+SUMMARY:Black Clover – Staffel 2 – Folge 11/13
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
  eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
   oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
@@ -152,10 +131,22 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-23@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART:20270123T160000Z
 DTEND:20270123T163000Z
-SUMMARY:Black Clover – Staffel 2 – Folge 12/≈12
+SUMMARY:Black Clover – Staffel 2 – Folge 12/13
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
+ eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
+  oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
+ 6920/
+CATEGORIES:Crunchyroll
+END:VEVENT
+BEGIN:VEVENT
+UID:black-clover-s2-crunchyroll-synchro@2027-01-30@anime-kalender-de
+DTSTAMP:20261220T113906Z
+DTSTART:20270130T160000Z
+DTEND:20270130T163000Z
+SUMMARY:Black Clover – Staffel 2 – Folge 13/13
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
  eschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus
   oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/1
@@ -164,7 +155,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-butler-emerald-witch-vol1@2027-01-31@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Black Butler: Emerald Witch Arc – Vol. 1 (Disc)
@@ -175,7 +166,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-178869-disc-2027-02-05@2027-02-05@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Clevatess (Disc)
@@ -186,7 +177,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:yaiba-samurai-legend-vol-2-2027-02-19@2027-02-19@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Yaiba: Samurai Legend – Vol. 2 (Disc)
@@ -197,7 +188,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-164-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Prinzessin Mononoke (Disc)
@@ -207,7 +198,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-128715-disc-2027-02-19@2027-02-19@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Sacrificial Princess and the King of Beasts (Disc)
@@ -218,7 +209,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-33-disc@2027-02-25@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Berserk (Disc)
@@ -229,7 +220,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-186794-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:My Status as an Assassin Obviously Exceeds the Hero’s (Disc)
@@ -240,7 +231,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-176298-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Tales of Wedding Rings: Staffel 2 (Disc)
@@ -251,7 +242,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:jujutsu-kaisen-2027-05-07@2027-05-07@anime-kalender-de
-DTSTAMP:20261219T191918Z
+DTSTAMP:20261220T113906Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Jujutsu Kaisen (Disc)

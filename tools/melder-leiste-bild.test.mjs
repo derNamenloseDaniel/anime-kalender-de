@@ -21,6 +21,7 @@ try {
   const skript = kopiere(wurzel, 'tools/melder-leiste-bild.mjs')
   kopiere(wurzel, 'tools/netz-sperre.mjs')
   kopiere(wurzel, 'extension/melder.js')
+  kopiere(wurzel, 'extension/netflix-leiste-zeigen.js')
   const css = kopiere(wurzel, 'extension/melder.css')
   const bild = join(wurzel, 'docs/melder-leiste.png')
 

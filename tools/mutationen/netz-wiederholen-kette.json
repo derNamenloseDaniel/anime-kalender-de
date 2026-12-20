@@ -46,8 +46,8 @@
     "tests": ["node tools/pr-bestand-vergleich.test.mjs"]
   },
   {
-    "name": "package.json:126 Glied von check:bestand ohne Wiederholung",
-    "aenderungen": [{ "datei": "package.json", "suche": "node tools/netz-wiederholen.mjs check:cr-folgen", "ersetze": "npm run check:cr-folgen", "zeile": 126 }],
+    "name": "package.json:128 Glied von check:bestand ohne Wiederholung",
+    "aenderungen": [{ "datei": "package.json", "suche": "node tools/netz-wiederholen.mjs check:cr-folgen", "ersetze": "npm run check:cr-folgen", "zeile": 128 }],
     "tests": ["node tools/netz-wiederholen-cli.test.mjs"]
   }
 ]

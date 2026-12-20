@@ -6,7 +6,8 @@ import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { setzeTelekomAnnahme, type JwAngebot } from '../lib/telekom-annahme.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
-import { mitStaffelTreffer, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
+import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
+import { kaufVerworfenZeile, mitStaffelTreffer, staffelOffenZeile, staffelPruefZeile, staffelVerworfenZeile, type StaffelVerworfen } from './11-2-5-wege-nach-begrenzung.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 import { ergaenzeAboWege, handJaOhneAdresse, type JwAbo } from './11-2-3-abo-wege.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
@@ -20,17 +21,16 @@ type Runde = {
 }
 
 /* Ein Nein-Handbeleg gilt für alle Runden, die Wege anlegen (Titel ohne Weg, Abo-Weg mit deutschem Ton, Prime-Kauf). */
-function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
+function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde, basis: Record<string, JwEintrag>, spaeter: Record<string, JwEintrag>) {
   const handChecks = loadDubChecks()
   const handNein = neinHandbelege(handChecks)
-  const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set() }
-  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
-  log(staffelVerworfenZeile('erste Runde', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw), titles)
+  const crNein = crKatalogNeinAusDateien()
   ergaenzeWegeOhneWeg({
     titles,
     jw,
+    crNein,
     handNein,
     tmdbMehrdeutig,
     istTot,
@@ -40,7 +40,8 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
 
   ergaenzeAboWege({
     titles,
-    jw: readJson<Record<string, JwAbo>>('data/justwatch-audio.json', {}),
+    jw: spaeter as Record<string, JwAbo>,
+    crNein,
     handNein,
     handJa: handJaOhneAdresse(handChecks),
     tmdbMehrdeutig,
@@ -49,7 +50,7 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
 
   ergaenzeKaufWege({
     titles,
-    jw: readJson<Record<string, JwKauf>>('data/justwatch-audio.json', {}),
+    jw: spaeter as Record<string, JwKauf>,
     handNein,
     primeNein: primeNeinTitel(),
     tmdbMehrdeutig,
@@ -60,17 +61,27 @@ function legeWegeAn({ titles, tmdbMehrdeutig, istTot }: Runde) {
 
 type JwAnbieterAngebot = JwDateiTeil<JwDateiAngebot, 'anbieter', 'art' | 'url' | 'audio'>
 type JwAngebote = Record<string, { angebote?: JwAnbieterAngebot[] }>
+type JwAlle = Record<string, { angebote?: (JwAngebot & Partial<Pick<JwDateiAngebot, 'url'>>)[] }>
 type DatenbankZaehler = { videoloadDirekt: number; youtubeDirekt: number; videoloadDeutsch: number; datenbankWege: number }
 
 const kern = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 export function ergaenzeWegeAusJustwatch({ titles, tmdbMehrdeutig, istTot }: Runde) {
-  legeWegeAn({ titles, tmdbMehrdeutig, istTot })
-  verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot })
-  richteDatenbankWege(titles)
+  /* Die Staffelwahl gilt für jede Runde, die Angebote liest: sonst legten die Abo- und die Kaufrunde die serienweiten Angebote an, die die erste Runde verwirft (Black Clover Staffel 2). */
+  const verworfen: StaffelVerworfen = { angebote: 0, titel: new Set(), kauf: 0 }
+  const basis = mitStaffelTreffer(readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {}), titles, verworfen)
+  log(staffelVerworfenZeile('erste Runde', verworfen))
+  log(kaufVerworfenZeile('erste Runde', verworfen))
+  log(staffelOffenZeile('erste Runde', verworfen))
+  log(staffelPruefZeile('erste Runde', verworfen))
+  const roh = readJson<Record<string, JwEintrag>>('data/justwatch-audio.json', {})
+  const spaeter = mitStaffelTreffer(roh, titles, undefined, true)
+  legeWegeAn({ titles, tmdbMehrdeutig, istTot }, basis, spaeter)
+  verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }, spaeter as JwAngebote)
+  richteDatenbankWege(titles, spaeter as JwAlle)
 }
 
-function verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }: Runde) {
+function verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }: Runde, jw: JwAngebote) {
   /*
     **Ein Bezugsweg führt zum Anbieter, nicht zu einer Datenbank.**
 
@@ -92,7 +103,6 @@ function verlinkeBezugswege({ titles, tmdbMehrdeutig, istTot }: Runde) {
     sie weg (Videoload über die MagentaTV-Kennung ausgenommen) — siehe den Block
     „Kein Weg auf eine Datenbank" weiter unten.
   */
-  const jw = readJson<JwAngebote>('data/justwatch-audio.json', {})
   const jwDirekt = ersetzeTmdbAdressen({ titles, tmdbMehrdeutig, istTot }, jw)
   const jwNeu = ergaenzeJwWeitereWege({ titles: titles.values(), jw, tmdbMehrdeutig, istTot })
   const jwFilmDe = belegeFilmDeutsch(titles, tmdbMehrdeutig, jw)
@@ -186,9 +196,8 @@ function belegeFilmDeutsch(titles: Runde['titles'], tmdbMehrdeutig: Runde['tmdbM
  * also das als ersten weg umsetzen … youtube im label lassen, aber in klammern (über tmdb)".
  * Zuerst die direkte Adresse, erst dann der gekennzeichnete Umweg.
  */
-function richteDatenbankWege(titles: Runde['titles']) {
+function richteDatenbankWege(titles: Runde['titles'], jwAlle: JwAlle) {
   const z: DatenbankZaehler = { videoloadDirekt: 0, youtubeDirekt: 0, videoloadDeutsch: 0, datenbankWege: 0 }
-  const jwAlle = readJson<Record<string, { angebote?: (JwAngebot & Partial<Pick<JwDateiAngebot, 'url'>>)[] }>>('data/justwatch-audio.json', {})
   /* YouTube-Kaufangebote aus `fetch-youtube-kauf.ts` — nur genaue Treffer („YouTube Movies", gleicher Titel). */
   const ytKaufListe = readJson<Record<string, { video?: string }>>('data/youtube-kauf.json', {})
   for (const title of titles.values()) {

@@ -31,10 +31,27 @@ const glatt = (text: string): string => text.trim().split(/\s+/).filter(Boolean)
 // Konventions-Präfix weg („fix(bau): “, „Wächter: “), Rest ungekürzt.
 export const aenderung = (titel: string): string => glatt(titel.replace(/^[\p{L}-]+(\([^)]*\))?!?:\s+/u, ''))
 
+// Kurzthema für den Kasten (Daniel 20.12.2026: „nur datum+uhrzeit und 1-3 wörter“, keine PR-Nummer): bis zum ersten
+// Satzzeichen oder zum ersten Bindewort nach dem ersten Wort („Bauer-Worktrees ohne eigenen …“ → „Bauer-Worktrees“),
+// höchstens drei Wörter, ohne Nummern. Den vollen Titel behält ziele-prs.json.
+const BINDEWORT = /^(und|oder|statt|trotz|für|mit|ohne|nach|bis|nur|nicht|als|wenn|weil|damit)$/i
+// am Ende weggelassen („Liste von“ → „Liste“), mitten im Kurzthema erlaubt („Folge von heute“)
+const FUELLWORT = /^(von|vom|zum|zur|im|in|an|am|auf|aus|bei|der|die|das|den|dem|des|ein|eine)$/i
+export function kurzThema(titel: string): string {
+  const teil = aenderung(titel).split(/\s[—–-]\s|[:(,;„"]/)[0]!
+  const woerter = teil.split(/\s+/).filter(w => w && !/^#?\d+$/.test(w))
+  const schnitt = woerter.findIndex((w, i) => i > 0 && BINDEWORT.test(w))
+  const kurz = woerter.slice(0, Math.min(3, schnitt < 0 ? 3 : schnitt))
+  while (kurz.length > 1 && FUELLWORT.test(kurz[kurz.length - 1]!)) kurz.pop()
+  return kurz.join(' ')
+}
+
 const tagMonat = (tag: number, monat: number): string => `${String(tag).padStart(2, '0')}.${String(monat).padStart(2, '0')}.`
-const berlinDatum = (ms: number): string => {
-  const t = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }).formatToParts(new Date(ms))
-  return `${t.find(p => p.type === 'day')!.value}.${t.find(p => p.type === 'month')!.value}.`
+// „TT.MM. HH:MM“ in Berliner Zeit (Daniel 20.12.2026: Datum und Uhrzeit statt „zuletzt“).
+const berlinDatumZeit = (ms: number): string => {
+  const t = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms))
+  const teil = (typ: string) => t.find(p => p.type === typ)!.value
+  return `${teil('day')}.${teil('month')}. ${teil('hour')}:${teil('minute')}`
 }
 
 type Kontext = { stand: string; prs: ZielPr[] | null; jetzt: number }
@@ -48,17 +65,18 @@ export function zielZustand(ordner: string, { stand, prs, jetzt }: Kontext): Erg
   const eigene = (prs ?? []).filter(p => p.ziele.includes(ziel.label))
 
   const kandidaten: (ZielAktiv & { zeit: number })[] = [
-    ...zeilen.filter(e => e.abschnitt === 'In Arbeit').map(e => ({ datum: tagMonat(e.k.tag, e.k.monat), thema: glatt(e.titel), zeit: e.eingang })),
+    // stand.md-Zeilen tragen nur ein Datum, keine Uhrzeit
+    ...zeilen.filter(e => e.abschnitt === 'In Arbeit').map(e => ({ datum: tagMonat(e.k.tag, e.k.monat), thema: kurzThema(e.titel), zeit: e.eingang })),
     ...eigene
       .filter(p => p.zustand === 'OPEN' && p.geaendert && jetzt - Date.parse(p.geaendert) < TAG)
       // Datum = Anlage des PRs (Daniel: „date task started“), Reihenfolge nach letzter Bewegung
-      .map(p => ({ datum: berlinDatum(Date.parse(p.erstellt ?? p.geaendert!)), thema: `#${p.nr} ${aenderung(p.titel)}`, zeit: Date.parse(p.geaendert!) })),
+      .map(p => ({ datum: berlinDatumZeit(Date.parse(p.erstellt ?? p.geaendert!)), thema: kurzThema(p.titel), zeit: Date.parse(p.geaendert!) })),
   ]
   const neuester = kandidaten.sort((a, b) => b.zeit - a.zeit)[0]
   const aktiv = neuester ? { datum: neuester.datum, thema: neuester.thema } : null
 
   const gemergt = eigene.filter(p => p.gemergt).sort((a, b) => Date.parse(b.gemergt!) - Date.parse(a.gemergt!))[0]
-  const zuletzt = gemergt ? `${berlinDatum(Date.parse(gemergt.gemergt!))} #${gemergt.nr} ${aenderung(gemergt.titel)}` : null
+  const zuletzt = gemergt ? `${berlinDatumZeit(Date.parse(gemergt.gemergt!))} ${kurzThema(gemergt.titel)}` : null
   const jung = (z: string | null) => !!z && jetzt - Date.parse(z) < TAG
   const codeBewegt = eigene.some(p => (p.zustand === 'OPEN' && jung(p.geaendert)) || jung(p.gemergt))
   // Ohne frische PR-Daten ist „keine Bewegung“ nicht belegt: grau statt rot/gelb.

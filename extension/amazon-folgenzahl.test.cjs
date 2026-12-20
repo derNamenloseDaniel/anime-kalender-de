@@ -35,7 +35,7 @@ function pruefe(name, bedingung, gefunden) {
 console.log('Zusicherungen zur Folgenzahl (Tsubasa, Chibi Maruko-chan, Blood-C)\n')
 
 /* Absichtlich nicht aus dem Lader: die Deklarationsreihenfolge-Prüfung unten liest zeilenweise und braucht `amazon.js` zuerst (nach Manifest-Reihenfolge stünden Zeichnen-Teile davor). */
-const quelle = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon-knopf-ungeladen.js'), 'utf8')
+const quelle = readFileSync(resolve(__dirname, 'amazon.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon-knopf-zeichnen.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon-knopf-ungeladen.js'), 'utf8') + readFileSync(resolve(__dirname, 'amazon-kasten.js'), 'utf8')
 
 /*
   `istFilmSeite()` wird aus dem Quelltext geschnitten und mit einem eigenen

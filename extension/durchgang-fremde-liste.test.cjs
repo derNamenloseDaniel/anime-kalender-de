@@ -15,7 +15,9 @@ const { readFileSync } = require('node:fs')
 const { resolve } = require('node:path')
 const vm = require('node:vm')
 
-const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8')
+/* Die Leiste des Durchlaufs steht seit dem Umbau in `netflix-leiste-zeigen.js` (Rumpf im `with`-Block eingerückt, hier wieder auf Spalte 0). */
+const leisteModul = readFileSync(resolve(__dirname, 'netflix-leiste-zeigen.js'), 'utf8').replace(/^ {2}/gm, '')
+const quelle = readFileSync(resolve(__dirname, 'melder.js'), 'utf8') + '\n' + leisteModul
 const fehler = []
 const pruefe = (name, bedingung, gefunden) => {
   if (bedingung) return console.log(`  ✓ ${name}`)
@@ -247,7 +249,7 @@ function schluss() {
   pruefe(
     'beide Melder hängen den Staffelnamen an die Notiz',
     (melden.match(/` — Netflix: \$\{durchlauf\.staffelLabel\}`/g) ?? []).length === 1 &&
-      melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer)))') &&
+      melden.includes('akNetflixRandNotiz(folgen, bisNummer, f, durchlauf.staffelLabel, gemessen.has(Number(f.nummer)), grenze)') &&
       notizHelfer.includes('` — Netflix: ${staffelLabel}`'),
   )
   pruefe('die Einzelmeldung schreibt „Folge N: Titel", die Form, die der Anker liest', /`Durchlauf: Folge \$\{folge\.nummer\}\$\{folge\.titel \? `: \$\{folge\.titel\}`/.test(melden))

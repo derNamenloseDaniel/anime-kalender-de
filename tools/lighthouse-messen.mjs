@@ -6,7 +6,8 @@
  * (LCP, CLS, TBT, Byte-Gewicht als Minimum, vier Kategorien) und vergleicht ihn mit den Grenzen des Profils. Lighthouse kommt per `npx` in fester
  * Fassung (keine Abhängigkeit im Lockfile), Chrome ist Playwrights Chromium (`CHROME_PATH` geht vor).
  *
- * Aufruf: `node tools/lighthouse-messen.mjs (--dist dist | --basis https://anime-kalender.de/) --profil pr|live [--n 3] [--nur-messen] [--ausgabe datei.json]`
+ * Aufruf: `node tools/lighthouse-messen.mjs (--dist dist | --basis https://anime-kalender.de/) --profil pr|live [--n 3] [--nur-messen] [--zeitleiste] [--ausgabe datei.json]`
+ * `--zeitleiste` (nur Ausgabe, kein Urteil): je Seite und Lauf die LCP-Teilzeiten und die längste kritische Kette (Start, Ende, Vorrang) aus dem Bericht; ohne den Schalter bleibt alles unverändert.
  * `--dist` liefert den Ordner für die Dauer der Messung selbst aus (`dist-http.mjs`, Port frei auf 127.0.0.1, danach geschlossen).
  * Exit 1, wenn ein Median eine Grenze reißt oder eine Grenze gegenüber main gelockert wurde, ohne dass der Schritt in `LOCKERUNGEN` steht (Ratsche, nur im PR-Ereignis).
  */
@@ -17,7 +18,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { distAusliefern } from './dist-http.mjs'
 import { GRENZEN, LOCKERUNGEN, SEITEN } from './lighthouse-grenzen.mjs'
-import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpUrsache, mediane, tabelle, ursacheZeilen, verstoesse } from './lighthouse-urteil.mjs'
+import { datenAnfragen, datenZeilen, gelockert, gemessenZeile, gemessenerLcp, groessteAnfragen, kennzahlen, lcpUrsache, mediane, tabelle, ursacheZeilen, verstoesse, zeitleiste, zeitleisteZeilen } from './lighthouse-urteil.mjs'
 
 export const LIGHTHOUSE = 'lighthouse@13.6.0'
 const GRENZEN_PFAD = 'tools/lighthouse-grenzen.mjs'
@@ -34,6 +35,19 @@ async function chromePfad() {
   return existsSync(chromium.executablePath()) ? chromium.executablePath() : undefined
 }
 
+/**
+ * Seiten mit Pfadadresse (`t/21/`, keine Raute), deren Datei im Build fehlt (N-836): der Seitenbau (`pipeline/build-share-pages.ts`) hat sie nicht geschrieben,
+ * die Auslieferung antwortete 404 und Lighthouse brach mit „Chrome prevented page load with an interstitial“ mitten in der Messung ab.
+ * Liefert je fehlende Seite eine Zeile; leer, wenn alles da ist.
+ */
+function fehlendeSeiten(dist, seiten) {
+  return Object.entries(seiten)
+    .filter(([, adresse]) => !adresse.startsWith('#')) // Raute-Seiten sind die index.html selbst; die leere Adresse (Kalender) trifft dist, das da sein muss
+    .map(([name, adresse]) => [name, path.join(dist, adresse.endsWith('/') ? `${adresse}index.html` : adresse)])
+    .filter(([, datei]) => !existsSync(datei))
+    .map(([name, datei]) => `${name}: ${path.relative(WURZEL, datei)} fehlt`)
+}
+
 /** Ein Lighthouse-Lauf; liefert die Kennzahlen oder wirft mit dem Ende der Ausgabe. Asynchron: `--dist` liefert im selben Prozess aus. */
 async function einLauf(adresse, chrome) {
   const kind = spawn('npx', ['-y', LIGHTHOUSE, adresse, '--output=json', '--output-path=stdout', '--quiet', '--only-categories=performance,accessibility,best-practices,seo', '--chrome-flags=--headless=new --no-sandbox'], {
@@ -48,7 +62,7 @@ async function einLauf(adresse, chrome) {
   if (code !== 0) throw new Error(`Lighthouse ${adresse}: Exit ${code ?? signal}\n${Buffer.concat(fehler).toString().slice(-2000)}`)
   const bericht = JSON.parse(Buffer.concat(aus).toString())
   if (bericht.runtimeError) throw new Error(`Lighthouse ${adresse}: ${bericht.runtimeError.message}`)
-  return { kennzahlen: kennzahlen(bericht), anfragen: groessteAnfragen(bericht), daten: datenAnfragen(bericht), gemessen: gemessenerLcp(bericht), ursache: lcpUrsache(bericht) }
+  return { kennzahlen: kennzahlen(bericht), anfragen: groessteAnfragen(bericht), daten: datenAnfragen(bericht), gemessen: gemessenerLcp(bericht), ursache: lcpUrsache(bericht), ...(hat('zeitleiste') ? { zeitleiste: zeitleiste(bericht) } : {}) }
 }
 
 /**
@@ -74,6 +88,7 @@ async function messeAlle(basis, seiten, n, chrome) {
   const gemessen = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
   const daten = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
   const ursache = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
+  const zeitleisten = Object.fromEntries(Object.keys(seiten).map((s) => [s, []]))
   for (let i = 0; i < n; i++) {
     for (const [seite, hash] of Object.entries(seiten)) {
       const lauf = await einLauf(basis + hash, chrome)
@@ -82,17 +97,24 @@ async function messeAlle(basis, seiten, n, chrome) {
       gemessen[seite].push(lauf.gemessen)
       daten[seite].push(lauf.daten)
       ursache[seite].push(lauf.ursache)
+      zeitleisten[seite].push(lauf.zeitleiste)
       console.log(`${seite} Lauf ${i + 1}: ${JSON.stringify(lauf.kennzahlen)}; ${gemessenZeile(lauf.gemessen)}`)
       console.log(datenZeilen(seite, i + 1, lauf.daten))
       console.log(ursacheZeilen(seite, i + 1, lauf.ursache))
+      if (lauf.zeitleiste) console.log(zeitleisteZeilen(seite, i + 1, lauf.zeitleiste))
     }
   }
-  return { laeufe, anfragen, gemessen, daten, ursache }
+  return { laeufe, anfragen, gemessen, daten, ursache, zeitleisten }
 }
 
 async function main() {
   const profil = arg('profil', 'pr')
   const n = Number(arg('n', 3))
+  const fehlt = hat('dist') ? fehlendeSeiten(path.resolve(arg('dist')), SEITEN) : []
+  if (fehlt.length) {
+    console.error(`Seitenbau fehlt: ${fehlt.join('; ')}. Zuerst \`npx tsx pipeline/build-share-pages.ts\` (oder \`npm run build:schlank\`) auf dist ausführen; die Messung wurde nicht gestartet.`)
+    process.exit(1)
+  }
   const auslieferung = hat('dist') ? await distAusliefern(arg('dist')) : undefined
   const basis = auslieferung?.basis ?? arg('basis', 'https://anime-kalender.de/')
   let gemessen
@@ -101,14 +123,14 @@ async function main() {
   } finally {
     await auslieferung?.schliessen()
   }
-  const { laeufe, anfragen, gemessen: gemessenJeLauf, daten, ursache } = gemessen
+  const { laeufe, anfragen, gemessen: gemessenJeLauf, daten, ursache, zeitleisten } = gemessen
   const ergebnis = Object.fromEntries(Object.entries(laeufe).map(([s, l]) => [s, mediane(l)]))
   const fehler = hat('nur-messen') ? [] : [...Object.entries(ergebnis).flatMap(([s, w]) => verstoesse(s, w, GRENZEN[profil]?.[s])), ...gelockert(GRENZEN, await grenzenAufMain(), LOCKERUNGEN).map((z) => `Ratsche gelockert: ${z}`)]
   const md = `### Lighthouse mobil (${profil}, Median aus ${n} Läufen, ${LIGHTHOUSE})\n\n${tabelle(ergebnis, GRENZEN[profil])}\n\n${fehler.length ? fehler.map((f) => `- ✖ ${f}`).join('\n') : '✓ alle Grenzen gehalten'}\n`
   console.log(md)
   if (hat('ausgabe')) {
     mkdirSync(path.dirname(arg('ausgabe')), { recursive: true })
-    writeFileSync(arg('ausgabe'), JSON.stringify({ profil, n, lighthouse: LIGHTHOUSE, ergebnis, laeufe, anfragen, gemessen: gemessenJeLauf, daten, ursache, fehler }, null, 2))
+    writeFileSync(arg('ausgabe'), JSON.stringify({ profil, n, lighthouse: LIGHTHOUSE, ergebnis, laeufe, anfragen, gemessen: gemessenJeLauf, daten, ursache, ...(hat('zeitleiste') ? { zeitleiste: zeitleisten } : {}), fehler }, null, 2))
   }
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md)
   process.exit(fehler.length ? 1 : 0)

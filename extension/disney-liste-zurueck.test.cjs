@@ -34,8 +34,8 @@ pruefe('Standard: offene Titel, weder zurückgestellt noch gemeldet', urls(liste
 pruefe('„gemeldet zeigen“: Gemeldete dazu, Zurückgestellte weiter nicht', urls(liste({ erledigte: true })) === 'u2,u3,u4', urls(liste({ erledigte: true })))
 pruefe('„zurückgestellt“ angeklickt: nur die Zurückgestellten', urls(liste({ zurueck: true })) === 'u1', urls(liste({ zurueck: true })))
 
-/* Die echte dialogOeffnen aus disney.js. */
-const quelle = lies('disney.js')
+/* Die echte dialogOeffnen aus disney-dialog.js. */
+const quelle = lies('disney-dialog.js')
 const von = quelle.indexOf('  function dialogOeffnen() {')
 const bis = quelle.indexOf('\n  }\n', von)
 const el = () => ({ style: {}, children: [], appendChild(k) { this.children.push(k); return k }, getBoundingClientRect: () => ({ top: 500 }) })
@@ -68,7 +68,7 @@ pruefe('Dialog: der Umschalter bekommt die zurückgestellten Titel', urls(normal
 const ansicht = dialogLauf(true)
 pruefe('Ansicht „zurückgestellt“: nur der zurückgestellte Titel als Zeile', ansicht.zeilen.join() === 'u1', ansicht.zeilen)
 
-/* Der echte Umschalter (`dialogUmschalter` aus disney.js, `akDisneyUmschalter` aus disney-durchgang.js): Beschriftung, Klick, Neuzeichnen. */
+/* Der echte Umschalter (`dialogUmschalter` aus disney-dialog.js, `akDisneyUmschalter` aus disney-durchgang.js): Beschriftung, Klick, Neuzeichnen. */
 const uVon = quelle.indexOf('  function dialogUmschalter(')
 const uBis = quelle.indexOf('\n  }\n', uVon)
 function umschalterLauf(zurueckAn, ruhende, gemeldete = []) {

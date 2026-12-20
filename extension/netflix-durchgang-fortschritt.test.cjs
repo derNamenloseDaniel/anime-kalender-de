@@ -119,7 +119,8 @@ const raeumen = (uia, pfad, { sprung = EIGEN, alter = 600000, tab = 'a' } = {}) 
 }
 
 /* --- Verdrahtung: das echte `taktTun` aus melder.js und `laufBeenden` --- */
-const melder = lies('melder.js')
+/* Die Leiste des Durchlaufs steht seit dem Umbau in `netflix-leiste-zeigen.js` (Rumpf im `with`-Block eingerückt, hier wieder auf Spalte 0). */
+const melder = lies('melder.js') + '\n' + lies('netflix-leiste-zeigen.js').replace(/^ {2}/gm, '')
 /** Der Text einer Funktion aus melder.js (bis zur schließenden Klammer in Spalte 0). */
 const funktionAus = (kopf) => {
   const von = melder.indexOf(kopf)

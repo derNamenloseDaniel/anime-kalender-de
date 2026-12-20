@@ -58,6 +58,7 @@ pipeline/check-handbeleg-fast-doppel-bestand.ts
 pipeline/check-handbeleg-fremde-adresse-bestand.ts
 pipeline/check-handbeleg-note-asin-bestand.ts
 pipeline/check-handbeleg-notizseite-bestand.ts
+pipeline/check-handbeleg-nummernsprung-bestand.ts
 pipeline/check-handbeleg-staffelzaehlung-bestand.ts
 pipeline/check-handlung-eigen-bestand.ts
 pipeline/check-handlung-quelle-bestand.ts
@@ -143,3 +144,4 @@ pipeline/check-ankuendigung-frische-bestand.ts
 pipeline/check-disc-ohne-produktseite-bestand.ts
 pipeline/check-doppelte-werke-bestand.ts
 pipeline/check-ohne-jeden-beleg-bestand.ts
+pipeline/check-geteilt-vermerk-bestand.ts

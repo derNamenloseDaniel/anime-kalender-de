@@ -83,6 +83,7 @@ pipeline/check-anime2you-leser.ts
 pipeline/check-anime2you-namensfaelle.ts
 pipeline/check-anime2you-produktzusatz.ts
 pipeline/check-anime2you-rubriken.ts
+pipeline/check-anime2you-sammel-tabelle.ts
 pipeline/check-anime2you-uebernahme-bau.ts
 pipeline/check-anime2you-uebernahme.ts
 pipeline/check-anime2you-rhythmus-grenzen.ts
@@ -411,6 +412,8 @@ pipeline/check-handbeleg-note-asin-lauf.ts
 pipeline/check-handbeleg-note-asin.ts
 pipeline/check-handbeleg-notizseite-lauf.ts
 pipeline/check-handbeleg-notizseite.ts
+pipeline/check-handbeleg-nummernsprung.ts
+pipeline/check-nummernsprung-markieren.ts
 pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-weg.ts
@@ -828,6 +831,10 @@ pipeline/check-staffel-anzeige-bau.ts
 pipeline/check-staffel-anzeige-panel.ts
 pipeline/check-staffel-anzeige.ts
 pipeline/check-staffel-aufrufer.ts
+pipeline/check-jw-folgenlage-bau.ts
+pipeline/check-jw-folgenlage.ts
+pipeline/check-stand-vor-hinweis-datum.ts
+pipeline/check-stand-vor-hinweis.ts
 pipeline/check-staffel-des-titels.ts
 pipeline/check-staffel-folge-tv.ts
 pipeline/check-staffel-gruppe.ts
@@ -873,6 +880,7 @@ pipeline/check-suchhinweis-bereich.ts
 pipeline/check-suchhinweis-lauf.ts
 pipeline/check-suchhinweis-namen.ts
 pipeline/check-sw-cache-regeln.ts
+pipeline/check-sw-install-spaet.ts
 pipeline/check-synchro-beleg-auswahl.ts
 pipeline/check-synchro-beleg-folgen.ts
 pipeline/check-synchro-beleg-lauf.ts
@@ -1178,6 +1186,7 @@ pipeline/check-ankuendigung-frische-regel.ts
 pipeline/check-disc-ohne-produktseite-regel.ts
 pipeline/check-doppelte-werke-regel.ts
 pipeline/check-ohne-jeden-beleg-regel.ts
+pipeline/check-geteilt-vermerk-regel.ts
 pipeline/check-einrollen-kern.ts
 pipeline/check-kalender-start-lasten.ts
 pipeline/check-premiere-grenzen.ts
@@ -1191,5 +1200,13 @@ tools/fester-exit-pruefen.mjs
 pipeline/check-region-umfang.ts
 tools/temp-leck-pruefen.mjs
 pipeline/check-jw-takt.ts
+pipeline/check-pille-ohne-angabe.ts
 tools/weg-anderer-titel.test.ts
 tools/sprache-offen-inventur.test.ts
+tools/wege-anderer-titel-bau.test.ts
+pipeline/check-wege-anderer-titel-abschluss.ts
+pipeline/check-cr-katalog-nein.ts
+pipeline/check-cr-weg-ohne-de.ts
+pipeline/check-anbieter-roh.ts
+pipeline/check-anbieter-umwandeln-luecken.ts
+pipeline/check-anbieter-luecken-bericht.ts

@@ -9,7 +9,7 @@ Der Vorschlag stammt aus einem Namensvergleich und ist **kein Beleg**:
 gehört die gemeldete Adresse als zusätzlicher Verweis an den Titel; stimmt er
 nicht, gehört die Zeile gestrichen.
 
-Stand: 2026-12-19
+Stand: 2026-12-20
 
 ## Was hier zu tun ist
 
@@ -438,7 +438,6 @@ nicht. Vier Fälle, vier Handgriffe:
 | disneyplus | https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3 | Classroom of the Elite — keine Folge der Meldung fällt in die Zielstaffeln | weg | [Classroom of the Elite: Staffel 3](https://anilist.co/anime/146066) | Staffelaufteilung der Seite prüfen |
 | disneyplus | https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3 | Classroom of the Elite — keine Folge der Meldung fällt in die Zielstaffeln | weg | [Classroom of the Elite: Staffel 2](https://anilist.co/anime/145545) | Staffelaufteilung der Seite prüfen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0B8TQ6TVJ | Arifureta: From Commonplace to World’s Strongest 2nd Season (Arifureta: From Commonplace to World's Strongest Season 2) | weg | — | nichts — diese Adresse steht bei uns nirgends |
-| disneyplus | https://www.disneyplus.com/browse/entity-1ad522c4-bd79-464f-b483-c2fa01aaca2e | Spy × Family: Staffel 2 — Staffel 1: Anbieter 25 Folgen, wir 12 (Spy × Family: Staffel 2) | St.1/Flg.2 dub, St.1/Flg.1 dub, St.1/Flg.3 dub, St.1/Flg.4 dub, St.1/Flg.5 dub, St.1/Flg.6 dub, St.1/Flg.7 dub, St.1/Flg.8 dub, St.1/Flg.9 dub, St.1/Flg.10 dub, St.1/Flg.11 dub, St.1/Flg.12 dub, St.1/Flg.13 dub, St.1/Flg.14 dub, St.1/Flg.15 dub, St.1/Flg.16 dub, St.1/Flg.17 dub, St.1/Flg.18 dub, St.1/Flg.19 dub, St.1/Flg.20 dub, St.1/Flg.21 dub, St.1/Flg.22 dub, St.1/Flg.23 dub, St.1/Flg.24 dub, St.1/Flg.25 dub, St.2/Flg.1 dub, St.2/Flg.2 dub, St.2/Flg.3 dub, St.2/Flg.4 dub, St.2/Flg.5 dub, St.2/Flg.6 dub, St.2/Flg.7 dub, St.2/Flg.8 dub, St.2/Flg.9 dub, St.2/Flg.10 dub, St.2/Flg.11 dub, St.2/Flg.12 dub | [Spy × Family: Staffel 2](https://anilist.co/anime/158927)<br>[Spy × Family: Staffel 3](https://anilist.co/anime/177937) | Vorschlag bestätigen, dann Adresse eintragen |
 | disneyplus | https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc | The Rising of the Shield Hero — keine Folge der Meldung fällt in die Zielstaffeln | weg | [The Rising of the Shield Hero: Staffel 2](https://anilist.co/anime/111321) | Staffelaufteilung der Seite prüfen |
 | disneyplus | https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc | The Rising of the Shield Hero — keine Folge der Meldung fällt in die Zielstaffeln | weg | [The Rising of the Shield Hero: Staffel 3](https://anilist.co/anime/111322) | Staffelaufteilung der Seite prüfen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0B1N7L61W | Blaze und die Monster-Maschinen (Blaze and the Monster Machines) | dub | — | Titel von Hand suchen |

@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { abbruchBericht, beiSignal, normalisiereListe } from "./mutationslaeufer.mjs"
+import { abbruchBericht, beiSignal, fristAbgelaufen, normalisiereListe } from "./mutationslaeufer.mjs"
 
 const hier = dirname(fileURLToPath(import.meta.url))
 const laeufer = process.argv[2] ?? join(hier, "mutationslaeufer.mjs")
@@ -24,6 +24,7 @@ const QUELLE = [
   "export const SPAET = 9",
   "export const SPAET2 = 10",
   "export const HANG = 0",
+  "export const LANGSAM = 0",
   "export function f() {",
   "  return 1",
   "}",
@@ -36,7 +37,7 @@ writeFileSync(join(ordner, "a.mjs"), QUELLE)
 // Der Test ist rot, wenn f/g geändert sind; bei `HANG = 1` hängt er (Abbruch-Fall) und legt vorher seine PID ab.
 writeFileSync(
   join(ordner, "test.mjs"),
-  'import { readFileSync, writeFileSync } from "node:fs"\nimport { f, g } from "./a.mjs"\nif (f() !== 1 || g() !== 2) process.exit(1)\nif (readFileSync("a.mjs", "utf8").includes("HANG = 1")) {\n  writeFileSync("hang.pid", String(process.pid))\n  setInterval(() => {}, 1000)\n}\n',
+  'import { readFileSync, writeFileSync } from "node:fs"\nimport { f, g } from "./a.mjs"\nif (f() !== 1 || g() !== 2) process.exit(1)\nif (readFileSync("a.mjs", "utf8").includes("HANG = 1")) {\n  writeFileSync("hang.pid", String(process.pid))\n  setInterval(() => {}, 1000)\n}\nif (readFileSync("a.mjs", "utf8").includes("LANGSAM = 1")) setTimeout(() => process.exit(1), 4000)\n',
 )
 const TESTS = [`${knoten} test.mjs`]
 const m = (name, suche, ersetze, extra = {}) => ({ name, datei: "a.mjs", suche, ersetze, tests: TESTS, ...extra })
@@ -50,6 +51,7 @@ const gleichLebtB = m("gleichwertig überlebt B: EGAL2", "EGAL2 = 8", "EGAL2 = 8
 const gleichRotA = m("gleichwertig rot A: f gibt 8", "return 1", "return 8", { gleichwertig: BEGRUENDUNG })
 const gleichRotB = m("gleichwertig rot B: g gibt 4", "return 2", "return 4", { gleichwertig: BEGRUENDUNG })
 const haengt = m("hängt: HANG", "HANG = 0", "HANG = 1")
+const langsam = m("langsam: LANGSAM (4 s, dann rot)", "LANGSAM = 0", "LANGSAM = 1")
 const spaetA = m("später A: SPAET", "SPAET = 9", "SPAET = 90")
 const spaetB = m("später B: SPAET2", "SPAET2 = 10", "SPAET2 = 100")
 const kontrolle = { name: "Kontrolle", aenderungen: [], tests: TESTS }
@@ -195,6 +197,34 @@ try {
     }
     assert.ok(!existsSync(join(ordner, "gibt-es-nicht")), "Ordner wurde nicht angelegt")
   }
+  // 10. Gesamtfrist (N-815): fristAbgelaufen rein; im Prozess startet nach Ablauf kein weiterer Mutant, der laufende wird zu Ende gefahren.
+  assert.equal(fristAbgelaufen(1000, 999), false)
+  assert.equal(fristAbgelaufen(1000, 1000), true)
+  assert.equal(fristAbgelaufen(Infinity, Number.MAX_SAFE_INTEGER), false)
+  const fristJson = join(ordner, "frist.json")
+  const fr = fahre([kontrolle, rotA, langsam, spaetA, spaetB], ["--frist", "3", "--json", fristJson])
+  assert.equal(fr.exit, 124, fr.aus)
+  assert.match(fr.aus, /ABGEBROCHEN durch Gesamtfrist \(--frist 3 s\): 3 von 5 gelaufen, 2 ungeprüft/, fr.aus)
+  assert.match(fr.aus, /^Ungeprüft: später A: SPAET; später B: SPAET2$/m, fr.aus)
+  assert.match(fr.aus, /^rot\s+langsam: LANGSAM/m, fr.aus)
+  assert.doesNotMatch(fr.aus, /später A: SPAET \(|^GRÜN\s+später/m, "ungeprüfter Mutant darf nicht laufen")
+  assert.deepEqual(JSON.parse(readFileSync(fristJson, "utf8")).map((x) => x.ergebnis), ["GRÜN", "rot", "rot", "ungeprüft", "ungeprüft"])
+  unversehrt()
+  // Mit einem Überlebenden vor der Frist bleibt es Exit 1; ohne --frist und mit weiter Frist läuft alles durch wie bisher (kein Frist-Text).
+  const frLebt = fahre([kontrolle, lebtA, langsam, spaetA], ["--frist", "3"])
+  assert.equal(frLebt.exit, 1, frLebt.aus)
+  assert.match(frLebt.aus, /3 von 4 gelaufen, 1 ungeprüft/, frLebt.aus)
+  const weit = fahre([kontrolle, rotA, spaetA], ["--frist", "600"])
+  assert.equal(weit.exit, 1, weit.aus)
+  assert.doesNotMatch(weit.aus, /Gesamtfrist|ungeprüft/, weit.aus)
+  assert.match(weit.aus, /Überlebende: 1 von 2$/m, weit.aus)
+  // Schalterwerte: keine Zahl, kein Wert, negativ → Exit 2 vor jedem Dateizugriff.
+  for (const wert of [["--frist", "abc"], ["--frist"], ["--frist", "-5"]]) {
+    const r = fahre([kontrolle, rotA], wert)
+    assert.equal(r.exit, 2, `${wert.join(" ")}: ${r.aus}`)
+    assert.doesNotMatch(r.aus, /^rot /m, "kein Mutant gefahren")
+  }
+  unversehrt()
   console.log("mutationslaeufer-frist.test: ok")
 } finally {
   rmSync(ordner, { recursive: true, force: true })

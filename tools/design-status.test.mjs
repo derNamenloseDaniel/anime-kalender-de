@@ -55,7 +55,7 @@ assert.doesNotMatch(patch, /--pn-(feature|bugfix)(-grund)?: (#|rgba?\()/, 'Patch
 const kino = lies('components/detail/kino.tsx')
 assert.match(kino, /'border-ak-rand bg-ak-flaeche text-ak-text hover:border-ak-leise hover:bg-ak-flaeche-2'/, 'Kino-Knopf ist ein Sekundärknopf')
 
-const pilleDub = lies('components/detail/pille.tsx')
+const pilleDub = lies('components/detail/pille-schild.ts')
 assert.match(pilleDub, /belegt: 'bg-ak-gut text-ak-auf-gut'/, '✓ Deutsch in Grün')
 assert.match(pilleDub, /offen: 'bg-ak-flaeche-2 text-ak-leise'/, 'Sprache offen ist Unsicherheit (leise), keine Warnung')
 

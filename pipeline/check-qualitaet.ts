@@ -24,7 +24,7 @@ import { log, readJson, warn, writeJson } from './lib/util.ts'
 import type { Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { hatStreamingWeg } from '../tools/streaming-weg-zaehlen.mjs'
-import { alteHandZeilen } from '../tools/maengel.mjs'
+import { alteHandZeilen, alteWegZeilen } from '../tools/maengel.mjs'
 import { ohneSprachurteil as keinSprachurteil } from './lib/ohne-sprachurteil.ts'
 import { zaehleVerwaisteTermine } from './lib/verwaiste-termine.ts'
 import { MAENGEL_DATEI, offeneJeArt, type Register } from './lib/maengel-register.ts'
@@ -139,6 +139,8 @@ function main(): void {
   for (const zeile of stillstandZeilen(readJson<Kennzahlen[]>(VERLAUF_DATEI, []), zahlen, register)) console.log(zeile)
   /* Alte Hand-Mängel (> 14 Tage offen): nur Logzeilen je Art, ohne `MAENGEL_`-Marke — der Schritt „Datenqualität messen“ macht daraus keine Lauf-Meldung. */
   if (register) for (const zeile of alteHandZeilen(register)) console.log(zeile)
+  /* Wege ohne Adresse, älter als 1 Tag (auch `blockiert`): eine Logzeile je Weg mit Anbieter und Titel, ebenfalls ohne `MAENGEL_`-Marke. */
+  if (register) for (const zeile of alteWegZeilen(register, titles)) console.log(zeile)
 
   let kaputt = 0
   for (const k of HART) {

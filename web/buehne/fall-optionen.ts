@@ -57,6 +57,8 @@ export const OPTIONS_FAELLE: Record<string, { von: string; name: string; optione
   /* Reiter eines noch nicht erschienenen Teils (Mockup `probe-reiter-kuenftig`): das Panel öffnet Steel Ball Run Phase 1, Reiter 8 ist Teil 4–6 (erscheint 2027). */
   'jojo-reiter': { von: 'fernsehtag-jojo', name: 'JoJo – Steel Ball Run Phase 1 (Reiter 8 noch nicht erschienen)', optionen: { titel: 17588 } },
   'detektiv-conan-film': { von: 'fernsehtag-detektiv-conan', name: 'Detektiv Conan: Der Magier des letzten Jahrhunderts', optionen: { titel: 690 } },
+  /* Film-Reiter (Mockup `film-reiter`, 20.12.2026): eine Reihe mit genau zwei Filmen. */
+  'slime-zwei-filme': { von: 'fernsehtag-slime', name: 'Slime: Der Film – Feuerrote Bande (Reihe mit zwei Filmen)', optionen: { titel: 13439 } },
 }
 
 type Weg = Record<string, unknown>

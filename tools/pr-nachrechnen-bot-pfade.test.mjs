@@ -21,6 +21,7 @@ const pruefe = (name, ok, info) => {
 const ERWARTET = [
   'daniel-zum-abarbeiten/00-START-HIER.md',
   'daniel-zum-abarbeiten/00-wache-auswertung.md',
+  'daniel-zum-abarbeiten/archiv/wache-auswertung',
   'daniel-zum-abarbeiten/listen/06-netflix-rest.md',
   'daniel-zum-abarbeiten/listen/07-adn.md',
   'daniel-zum-abarbeiten/listen/07-alle-anbieter.md',

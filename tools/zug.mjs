@@ -378,7 +378,7 @@ export const KETTE_NAME = 'PR-Prüfkette'
  * YAML und Markdown unter data/ (Belege, Handpflege) und die Handlisten data/kanal-seiten.json, data/curated-ids.json, data/justwatch-handpruefung.json.
  * Nie Code. Eine neue Sammlerdatei fehlt hier und führt auf den Kettenweg (fail closed), bis sie nachgetragen ist.
  */
-export const DATEN_APP_ORDNER = ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', 'data/proposals/']
+export const DATEN_APP_ORDNER = ['public/data/', 'public/og/', 'daniel-zum-abarbeiten/listen/', 'daniel-zum-abarbeiten/archiv/wache-auswertung/', 'data/proposals/']
 const ROH_ORDNER = /^data\/[a-z0-9-]+-raw\//
 export const DATEN_APP_DATEIEN = new Set([
   'daniel-zum-abarbeiten/00-START-HIER.md', 'daniel-zum-abarbeiten/00-wache-auswertung.md', 'daniel-zum-abarbeiten/00-wache.md',

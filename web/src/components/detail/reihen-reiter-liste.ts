@@ -2,6 +2,7 @@ import { expandEvents, fruehesterTermin, releaseStatus, titleStatus, type LageMi
 import { anzeigeName, hauptstaffeln, staffelBeschriftungen, staffelStaende } from '@shared/titles.ts'
 import type { FranchiseMember, Release, Title } from '@shared/types.ts'
 import { fasseAnbieterStaffeln, type AnbieterTeil } from './anbieter-staffel.ts'
+import { filmReiterVon } from './film-reiter-liste.ts'
 import { nochNichtErschienen, ohneDeutscheSynchro } from './reihen-teil.ts'
 import { kopfNameVon, kopfTextVon, reihenNameVon } from './reihen-namen.ts'
 import { staffelKurz } from './reihen-regeln.ts'
@@ -16,6 +17,8 @@ export interface ReihenReiter {
   id: number
   label: string
   name: string
+  /** `film`: der Reiter zählt Filme der Reihe („Film 2“), nicht Staffeln; die Reihenliste behält sie (`titelAlsReiter`). */
+  art?: 'film'
   ohneSynchro: boolean
   nochNichtErschienen: boolean
   /** Nur bei einer Staffel, die der Anbieter als eine führt: ihre Teile für den Umschalter (`anbieter-staffel.ts`). */
@@ -78,12 +81,14 @@ export function eindeutigeBeschriftung(liste: ReihenReiter[]): ReihenReiter[] {
 }
 
 /**
- * Die Reiter für den geöffneten Titel: Sammeltitel-Staffeln, sonst die Hauptstaffeln. Filme, Specials, OVAs und eigene Serien haben
- * keine Reiter, sie stehen in der Reihenliste (Daniel 27.11.2026: Reiter nur bei der Hauptserie). Eine Liste nur ab zwei Reitern, die
+ * Die Reiter für den geöffneten Titel: bei einem Film die Filme der Reihe (`film-reiter-liste.ts`), sonst Sammeltitel-Staffeln oder die
+ * Hauptstaffeln. Specials, OVAs und eigene Serien haben keine Reiter (Daniel 27.11.2026: Reiter nur bei der Hauptserie; Filme seit 20.12.2026). Eine Liste nur ab zwei Reitern, die
  * den Titel enthalten. Alles kommt aus den Daten der Seite. `today` (ISO-Tag) entscheidet, ob ein Teil ohne Synchro schon erschienen ist.
  * `reihe` ist die Reihe aus `franchises.json`, wie der Kopf sie liest; ohne sie zählen die Teile.
  */
-export function reihenReiterVon(title: Title, teile: FranchiseMember[], reihenName: string, titel: Title[], today: string, reihe: FranchiseMember[] = teile): ReihenReiter[] {
+export function reihenReiterVon(title: Title, teile: FranchiseMember[], reihenName: string, titel: Title[], today: string, reihe: FranchiseMember[] = teile, titleById?: Map<number, Title>): ReihenReiter[] {
+  /* Ein Film bekommt Film-Reiter (Daniel 20.12.2026), nie Staffelreiter; eine Serie nie Film-Reiter. */
+  if (title.format === 'MOVIE') return filmReiterVon(title, teile, titleById ?? new Map(titel.map((t) => [t.id, t])), today)
   const istHaupt = hauptstaffeln(teile).some((m) => m.id === title.id)
   const liste = title.staffelTitel ? ausSammeltitel(title.staffelTitel.sammel, titel, today) : istHaupt ? ausHauptstaffeln(teile, reihe, reihenName, titel, today, title.id) : []
   return liste.length >= 2 && liste.some((r) => r.id === title.id) ? eindeutigeBeschriftung(liste) : []

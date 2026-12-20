@@ -96,7 +96,7 @@ export function DetailPanel({
           weitereVerweise={weitereAnisearchVerweise(andereTeile(franchise, title.id).map((x) => ({ titel: data.titleById.get(x.id), teil: x.teil })))}
         />
         {/* Reiter der Kategorie am Antwortkasten (F157): ein Reiter öffnet den Titel auf demselben Weg wie die Reihenliste, die ihn dafür nicht mehr zeigt. */}
-        <ReihenReiterKontext.Provider value={{ data, reiter: platzhalter.merke(reihenReiterVon(title, reihenTeile, reihenName, data.titles, today, franchise)), wechsleZu: wechsel.wechsleZu, anbieterSpanne: anbieterSpanne(franchise, title.id) }}>
+        <ReihenReiterKontext.Provider value={{ data, reiter: platzhalter.merke(reihenReiterVon(title, reihenTeile, reihenName, data.titles, today, franchise, data.titleById)), wechsleZu: wechsel.wechsleZu, anbieterSpanne: anbieterSpanne(franchise, title.id) }}>
           <PanelKoerper
             {...{ data, title, today, releases, verbindung, favorites, onToggleFavorite, onFilterBy, onOpenTitle }}
             {...{ a, s, discAusgaben, discZuerst, plot, asZiel, reihenTeile, reihenName, reihe, wechsel }}

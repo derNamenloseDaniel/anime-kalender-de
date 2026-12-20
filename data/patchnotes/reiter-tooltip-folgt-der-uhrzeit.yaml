@@ -1,4 +1,4 @@
 datum: '2026-12-20'
 kategorie: bugfix
 text: Staffel-Reiter nennen die nächste Folge zur richtigen Uhrzeit
-untertitel: Im Detail-Panel wechselt der Tooltip um 17:00 auf Folge 11, wie die Karte darunter.
+untertitel: Der Tooltip wechselt um 17:00 auf Folge 11.

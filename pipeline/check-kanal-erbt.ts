@@ -282,7 +282,7 @@ pruefe('Anzeige: Kanal ohne Anbieter-Weg (Aniverse) mit Erbe: nur „laut Anbiet
 const zwei = gruppiereKaufwege([erbtBezug({ dubRanges: undefined }), bezug('Amazon Prime (Aniverse)', { url: 'https://www.amazon.de/gp/video/detail/B0ANDERS' })])[0]!
 pruefe('Anzeige: zwei Kanäle teilen eine Pille: der Kanal kommt aus dem Zusatz des ersten Eintrags', streamWegStatus(zwei, mitAnbieter([cr({ dub: true })])) === 'belegt', zwei.eintraege)
 pruefe('Anzeige: ohne Erbe bleibt der Bezugsweg offen', streamWegStatus(gruppiereKaufwege([bezug('Amazon Prime (Crunchyroll)')])[0]!, mitAnbieter([cr({ dub: true })])) === 'offen')
-pruefe('Kasten: geerbte Bereiche zählen nicht als Beleg des Bezugswegs', belegteBereiche(erbtBezug()).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubRanges: bereiche })).length === 1)
+pruefe('Kasten: geerbte Bereiche zählen nicht als Beleg des Bezugswegs', belegteBereiche(erbtBezug({ dubRanges: bereiche })).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubAbgeleitet: 'telekom-annahme', dubRanges: bereiche })).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubRanges: bereiche })).length === 1)
 
 if (fehler) {
   console.error(`${fehler} Prüfung(en) fehlgeschlagen`)

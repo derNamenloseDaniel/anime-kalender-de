@@ -1,0 +1,11 @@
+[
+  {"name":"Kontrolle: unmutiert","aenderungen":[]},
+  {"name":"Disney-Dialog-Welt: Name uhrzeit fehlt in der Welt","aenderungen":[{"datei":"extension/disney.js","suche":"    get uhrzeit() { return uhrzeit },","ersetze":""}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: Setter von dialog fehlt","aenderungen":[{"datei":"extension/disney.js","suche":"    set dialog(wert) { dialog = wert },","ersetze":""}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: Setter von zeigeZurueck fehlt","aenderungen":[{"datei":"extension/disney.js","suche":"    set zeigeZurueck(wert) { zeigeZurueck = wert },","ersetze":""}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: Eintrag ohne Nutzer","aenderungen":[{"datei":"extension/disney.js","suche":"    get briefkastenHolen() { return briefkastenHolen },","ersetze":"    get briefkastenHolen() { return briefkastenHolen },\n    get ueberfluessig() { return 1 },"}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: Aufnahme ohne Dialog-Modul tolerant","aenderungen":[{"datei":"extension/disney.js","suche":"} = globalThis.AK_DISNEY_DIALOG\n","ersetze":"} = globalThis.AK_DISNEY_DIALOG ?? {}\n"}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: Dialog-Datei fehlt im Manifest","aenderungen":[{"datei":"extension/manifest.json","suche":"        \"disney-dialog.js\",\n","ersetze":""}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: schliessen entfernt den Dialog nicht","aenderungen":[{"datei":"extension/disney-dialog.js","suche":"    dialog?.remove()","ersetze":"    dialog?.remove"}],"tests":["node extension/disney-dialog-welt.test.cjs"]},
+  {"name":"Disney-Dialog-Welt: schliessen setzt den Dialog nicht zurück","aenderungen":[{"datei":"extension/disney-dialog.js","suche":"    dialog = null\n  }","ersetze":"    dialog = dialog\n  }"}],"tests":["node extension/disney-dialog-welt.test.cjs"]}
+]

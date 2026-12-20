@@ -82,9 +82,11 @@ pruefe('Seite: die Pille zeigt 2 offen und 6 zurückgestellt', knopf.textContent
 
 /* Die Kopfzeile von dialogOeffnen: der Anfang der echten Funktion bis zum Durchgangsknopf, Kulisse ohne Rest der Seite. */
 {
-  const dVon = quelle.indexOf('  function dialogOeffnen() {')
+  /* `dialogOeffnen` steht in `disney-dialog.js`. */
+  const dQuelle = lies('disney-dialog.js')
+  const dVon = dQuelle.indexOf('  function dialogOeffnen() {')
   const ende = 'durchgangKnopf(kopf, zaehlung.offen)'
-  const dBis = quelle.indexOf(ende, dVon) + ende.length
+  const dBis = dQuelle.indexOf(ende, dVon) + ende.length
   const element = () => ({ style: {}, appendChild() {}, getBoundingClientRect: () => ({ top: 500 }) })
   const gemacht = []
   const dialogSeite = vm.createContext({
@@ -100,7 +102,7 @@ pruefe('Seite: die Pille zeigt 2 offen und 6 zurückgestellt', knopf.textContent
     durchgangKnopf: (_, offen) => (dialogSeite.knopfOffen = offen),
   })
   vm.runInContext(
-    `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\n${zurueckBisZeile}\n${quelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n` +
+    `let dialog = null\nlet zeigeErledigte = false\nlet zeigeZurueck = false\n${zurueckBisZeile}\n${dQuelle.slice(dVon, dBis)}\n return titelzeile.textContent }\n` +
       'globalThis.kopfzeile = dialogOeffnen()',
     dialogSeite,
   )

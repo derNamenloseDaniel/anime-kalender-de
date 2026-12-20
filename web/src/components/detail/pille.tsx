@@ -5,7 +5,7 @@ import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
-import { STATUS_KLASSE, STATUS_TEXT } from './pille-schild.ts'
+import { SCHILD_KLASSE, STATUS_KLASSE, STATUS_TEXT, istVollDeutsch, schildSichtbar, type SchildArt } from './pille-schild.ts'
 
 /*
   Fläche mit 1-px-Ring und 3-px-Markenstreifen links; die Markenfarbe steht nur im Zeichen und im Streifen (`--marke`),
@@ -28,7 +28,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
+export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, vollDeutsch }: {
   name: ReactNode
   farbe?: string
   /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); ohne Ziel zeigt sie „Link folgt“ und ist kein Link. */
@@ -49,6 +49,8 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
   fuss?: ReactNode
   /** In einer Liste untereinander (Disc-Varianten): die Pille füllt die Zeile, damit alle gleich breit sind. */
   breit?: boolean
+  /** Deutsch ohne Abweichung (kein sichtbares Schild); der Kasten sagt es im Kopf einmal für alle (`pilleIstVollDeutsch`). */
+  vollDeutsch?: boolean
 }) {
   const { t } = useLang()
   const href = primeUebersicht(ziel?.url ?? url) || undefined
@@ -75,11 +77,11 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
     </>
   )
   const haupt = href ? (
-    <a href={href} target="_blank" rel="noreferrer noopener" style={fuss ? undefined : marke} className={klasse}>
+    <a href={href} target="_blank" rel="noreferrer noopener" style={fuss ? undefined : marke} className={klasse} data-voll-deutsch={vollDeutsch || undefined}>
       {inhalt}
     </a>
   ) : (
-    <span style={fuss ? undefined : marke} className={klasse}>
+    <span style={fuss ? undefined : marke} className={klasse} data-voll-deutsch={vollDeutsch || undefined}>
       {inhalt}
     </span>
   )
@@ -129,17 +131,26 @@ function BlasenZwilling({ text }: { text: string }) {
 /** Wahr, wenn der Kopf des Kastens „Sprache offen“ schon sagt (`kasten-marke.tsx`). */
 export const KopfSagtOffen = createContext(false)
 
-/** Die Blase an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
-export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAngabe }) {
+/**
+ * Das Schild an der Pille — nur bei Abweichung (`schildSichtbar`). Voll deutsch trägt kein sichtbares Schild; ein unsichtbarer Text
+ * („Deutsche Synchro“, Vorlesen) und `data-beleg` bleiben, der Beleg-Hinweis steht im Tooltip der Pille (`wege-zeilen.tsx`).
+ * `teilweise` ist der Bereich der deutschen Folgen („1–155“) einer nur zum Teil deutschen Pille.
+ */
+export function DubStatus({ art, beleg, teilweise }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string }) {
   const { t } = useLang()
   const kopfOffen = useContext(KopfSagtOffen)
-  if (art === 'omu' || (art === 'offen' && kopfOffen)) return null // Untertitel-Wege zeigt die Seite nie (`wegeOhneNurUntertitel`)
-  const text = t(STATUS_TEXT[art])
-  /* „✓ Deutsch“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Blasen erklärt die Legende darunter. */
-  const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
+  const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art
+  const belegAttr = art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined
+  if (!schildSichtbar(schild, kopfOffen)) {
+    return istVollDeutsch(art) ? <span data-beleg={belegAttr} className="sr-only">{t('detail.statusDeutschLeise')}</span> : null
+  }
+  const text = schild === 'teilweise' ? t('detail.statusTeilweise', { bereiche: teilweise! }) : schild === 'nurOmu' ? t('detail.statusNurOmu') : t(STATUS_TEXT[schild as Exclude<DubStatusArt, 'omu'>])
+  const klasse = schild === 'teilweise' || schild === 'nurOmu' ? SCHILD_KLASSE[schild] : STATUS_KLASSE[schild as Exclude<DubStatusArt, 'omu'>]
+  /* Das Schild „Deutsch Fg. …“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Schilder erklärt die Legende darunter. */
+  const sichtbar = schild === 'teilweise' && belegAttr ? <Tooltip text={belegText(art as 'belegt' | 'jwDeutsch', beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
   return (
     <>
-      <span data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined} className={`${BLASE} ${STATUS_KLASSE[art]}`}>
+      <span data-beleg={belegAttr} className={`${BLASE} ${klasse}`}>
         {sichtbar}
       </span>
       <BlasenZwilling text={text} />

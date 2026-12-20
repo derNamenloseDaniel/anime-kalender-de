@@ -5,6 +5,9 @@ import { DiscBereich } from './disc-bereich.tsx'
 import { TerminZeile } from './termin-zeile.tsx'
 import { wegZiel } from './pillen-ziel.ts'
 import { Pille, DubStatus, AbBlase } from './pille.tsx'
+import { istVollDeutsch, teilweiseBereich } from './pille-schild.ts'
+import { belegText } from './beleg-text.ts'
+import { deutschAbgeschlossen } from './antwort-regeln.ts'
 import { nummernlueckeHinweis } from './nummernluecke-hinweis.tsx'
 import { istAnnahme, streamStatus, streamWegStatus } from './legende-zeilen.ts'
 import { DiscZeichen } from '../ui.tsx'
@@ -137,7 +140,12 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
       /* Regeln an `folgenAngabeFuer()` — Film, Bereiche, laufend, abgeschlossen. */
       const folgenAngabe = folgenAngabeFuer(s)
       const ablauf = joynAblaufZeile(s, t, jetzt ?? jetztBerlin())
-      const { unten, ab } = pillenAngabenMitFolge({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })
+      const art = streamStatus(title, s, releases)
+      /* Nur zum Teil deutsch: das Schild nennt den Bereich, die zweite Zeile wiederholt ihn nicht (Daniel, 20.12.2026). */
+      const teil = istVollDeutsch(art) ? teilweiseBereich(s.dubRanges, title.episodes, deutschAbgeschlossen(title, releases, today)) : undefined
+      const staffelText = staffelAngabe(staffeln, s, releases, today, t)
+      const { unten, ab } = pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil && !staffelText ? '' : folgenAngabe, today, t, staffelAngabe: staffelText })
+      const beleg = { herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }
       return (
         <Pille
           /*
@@ -164,6 +172,8 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}
           titel={
             [
+              /* Voll deutsch trägt kein Schild mehr: der Beleg steht im Hinweis der Pille. */
+              !teil && istVollDeutsch(art) ? `${t('detail.statusDeutschLeise')}. ${belegText(art as 'belegt' | 'jwDeutsch', beleg, t)}` : '',
               ...dubZeilen(s),
               s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
               ablauf?.titel ?? '',
@@ -175,7 +185,8 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
               .filter(Boolean)
               .join('\n') || undefined
           }
-          status={ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />}
+          vollDeutsch={istVollDeutsch(art) && !ab && !teil}
+          status={ab ? <AbBlase ab={ab} /> : <DubStatus art={art} beleg={beleg} teilweise={teil} />}
           eckKnopf={<MerkenKnopf release={releaseJePlattform.get(s.platform)} today={today} farbe={PLATFORMS[s.platform].color} anbieter={PLATFORMS[s.platform].name} />}
         />
       )
@@ -192,11 +203,9 @@ function ausgabePillen(title: Title, t: Translate) {
       farbe={PLATFORMS[a.platform]?.color}
       ziel={wegZiel(a.platform, a.url)}
       durchgestrichen
-      unten={[
-        a.kanal ? t('detail.ausgabeKanal', { kanal: a.kanal }) : t('detail.ausgabeAndere'),
-        t('detail.ausgabeOhneDe'),
-      ].join(' · ')}
+      unten={a.kanal ? t('detail.ausgabeKanal', { kanal: a.kanal }) : t('detail.ausgabeAndere')}
       titel={t('detail.ausgabeTitel', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform })}
+      status={<DubStatus art="nurOmu" />}
     />
   ))
 }
@@ -260,6 +269,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
           gehört, nicht zum Titel.
         */
         unten={wegUnten(g, title, t, folgenAngabeFuer)}
+        vollDeutsch={istVollDeutsch(streamWegStatus(g, title))}
         status={<DubStatus art={streamWegStatus(g, title)} />}
       />
     )),
@@ -311,6 +321,7 @@ function kaufwegPillen({ sortiertNachZugang, t, folgenAngabeFuer, discAusgaben }
                 ? folgenAngabeFuer({ dubRanges: g.eintraege[0].dubRanges }) || undefined
                 : undefined
           }
+          vollDeutsch={Boolean(g.eintraege[0].dubRanges?.some((r) => r.dub))}
           status={g.eintraege[0].dubRanges?.some((r) => r.dub) ? <DubStatus art="belegt" /> : undefined}
           /* Der Weg trägt die Farbe seines Anbieters; aniSearch bekommt die Silberscheibe. */
           farbe={farbeZuAnbieter(g.shop)}

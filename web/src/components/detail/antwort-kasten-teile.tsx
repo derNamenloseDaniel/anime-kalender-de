@@ -5,6 +5,7 @@ import { isValidElement, type ReactNode } from 'react'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
+import { pilleIstVollDeutsch } from './pille-schild.ts'
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
   pillen: ReactNode[]
@@ -31,7 +32,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
                   if (!teil.length) return null
                   if (g === 'sonst') return <div key={g} className={`${pillenReihe(teil.length)} pt-2`}>{uebereinander(teil)}</div>
                   return (
-                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)}>
+                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={teil.every(pilleIstVollDeutsch) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
                       <div className={pillenReihe(teil.length)}>{uebereinander(teil)}</div>
                     </BereichKasten>
                   )

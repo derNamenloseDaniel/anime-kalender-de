@@ -60,16 +60,19 @@ const ZEICHEN: Record<Gruppe, ReactNode> = {
 }
 
 /** Ein Bereich unter „Auf Deutsch verfügbar“: getönter Kasten, das Wort als gefüllter Reiter bündig oben links, darunter die Pillen. */
-export function BereichKasten({ gruppe, text, children }: { gruppe: Gruppe; text: string; children: ReactNode }) {
+export function BereichKasten({ gruppe, text, hinweis, children }: { gruppe: Gruppe; text: string; /** Kleiner Satz neben dem Reiter („alle mit deutscher Synchro“). */ hinweis?: string; children: ReactNode }) {
   const stil = STIL[gruppe]
   return (
     <div className={`flex flex-col rounded-lg ring-1 ring-inset ${stil.kasten}`}>
+      <div className="flex items-start justify-between gap-2">
       <span className={`inline-flex items-center gap-1 self-start rounded-br-lg rounded-tl-lg py-0.5 pl-1.5 pr-2.5 text-t5 font-bold uppercase tracking-[.06em] ${stil.reiter}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-3 shrink-0" aria-hidden="true">
           {ZEICHEN[gruppe]}
         </svg>
         {text}
       </span>
+      {hinweis && <span data-kasten-hinweis className="pr-2 pt-0.5 text-right text-t5 text-ak-leise">{hinweis}</span>}
+      </div>
       <div className="px-1.5 pb-1.5 pt-3">{children}</div>
     </div>
   )

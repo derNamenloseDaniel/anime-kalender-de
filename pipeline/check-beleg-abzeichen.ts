@@ -37,11 +37,13 @@ pruefe('unbekannte Art oder kaputtes Datum erfindet nichts', mit('ahnung@2026-01
 pruefe('Beleg schlägt die Herkunft handbeleg nicht ohne Eintrag: Herkunft allein bleibt', belegText('belegt', { herkunft: 'handbeleg', beleg: '' }, t).includes('Handbeleg'))
 
 console.log('\nAbzeichen im Markup:')
-const blase = (art: Parameters<typeof DubStatus>[0]['art']) => renderToStaticMarkup(createElement(DubStatus, { art }))
-pruefe('✓ Deutsch ist fokussierbar (Tooltip-Anker, tabindex 0)', /tabindex="0"[^>]*>✓ Deutsch/.test(blase('belegt')), blase('belegt'))
-pruefe('jwDeutsch ebenso', /tabindex="0"[^>]*>✓ Deutsch/.test(blase('jwDeutsch')))
+const blase = (art: Parameters<typeof DubStatus>[0]['art'], teilweise?: string) => renderToStaticMarkup(createElement(DubStatus, { art, teilweise }))
+/* Daniel, 20.12.2026: voll deutsch trägt kein sichtbares Schild; nur der Bereich einer teilweise deutschen Pille trägt den Hinweis. */
+pruefe('voll deutsch: kein sichtbares Schild, nur Vorlesetext', !blase('belegt').includes('ring-2') && /sr-only">Deutsche Synchro</.test(blase('belegt')), blase('belegt'))
+pruefe('teilweise deutsch: „Deutsch Fg. 1–5“ ist fokussierbar (Tooltip-Anker, tabindex 0)', /tabindex="0"[^>]*>Deutsch Fg\. 1–5/.test(blase('belegt', '1–5')), blase('belegt', '1–5'))
+pruefe('jwDeutsch ebenso', /tabindex="0"[^>]*>Deutsch Fg\. 1–5/.test(blase('jwDeutsch', '1–5')))
 pruefe('„laut JustWatch“ bleibt ohne Hinweis (Legende erklärt es)', !blase('justwatch').includes('tabindex'))
-pruefe('Text im Abzeichen unverändert', blase('belegt').replace(/<[^>]+>/g, '').startsWith('✓ Deutsch'))
+pruefe('Text im Schild: „Deutsch Fg. 1–5“ ohne Haken', blase('belegt', '1–5').replace(/<[^>]+>/g, '') === 'Deutsch Fg. 1–5')
 
 console.log('\nVerdrahtung (echte Zeilen und echter Kasten):')
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/1', zugang: 'abo', ...extra }) as StreamLink

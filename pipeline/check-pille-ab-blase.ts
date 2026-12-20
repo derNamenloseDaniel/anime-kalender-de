@@ -79,7 +79,7 @@ console.log('\nTermin-Pille: Banana Fish auf Netflix, Sprache offen, Start gesch
 console.log('\nTermin-Pille: wo das Abzeichen nicht steht')
 {
   const html = zeile(netflix(), { folgen: '24 Fg.' })
-  pruefe('mit deutscher Fassung: „✓ Deutsch“, kein „ab“-Abzeichen', html.includes('✓ Deutsch') && !html.includes('data-ab-blase'), html)
+  pruefe('mit deutscher Fassung: kein sichtbares Schild, kein „ab“-Abzeichen', html.includes('data-beleg') && !html.includes('✓ Deutsch') && !html.includes('data-ab-blase'), html)
   pruefe('mit deutscher Fassung: das Datum bleibt in der Zeile', ohneTags(html).includes('ab ≈ 10.12.2026'), ohneTags(html))
 }
 {

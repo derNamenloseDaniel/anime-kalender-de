@@ -65,7 +65,7 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
   /** `entfernteVerweise()`: Titel und Plattform, deren Verweis ein früherer Lauf entfernt hat; bei Titeln mit Wegen kommt dort nichts zurück. */
   entfernt?: ReadonlySet<string>
   /** `crKatalogNein`: Der deutsche Crunchyroll-Katalog verneint Deutsch für den Titel; dann kommt bei Titeln ohne Weg kein Crunchyroll-Weg (N-813). */
-  crNein?: (title: Title) => boolean
+  crNein?: (title: Title, kanalUrl?: string) => boolean
 }) {
   let jwWege = 0
   for (const title of titles.values()) {
@@ -109,7 +109,7 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
       if (physisch && !leer) continue
       if (!leer && ohneBelegDeutsch(a)) continue
       /* Ohne Weg zählt der JustWatch-Ton nicht (weder Beleg noch Gegenbeleg): den Crunchyroll-Weg streicht nur ein Nein des Katalogs selbst, fehlt es, bleibt er. */
-      if (leer && CR_DIENST.test(a.anbieter) && crNein(title)) continue
+      if (leer && CR_DIENST.test(a.anbieter) && crNein(title, a.url)) continue
       wege.push({
         name,
         /* JustWatch hängt an Amazon-Links seine Partnerkennung (`tag=movie0c6-21`). */

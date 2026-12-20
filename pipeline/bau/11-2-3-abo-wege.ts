@@ -63,7 +63,7 @@ export function ergaenzeAboWege({ titles, jw, handNein, tmdbMehrdeutig, istTot, 
   /** Ja-Handbelege ohne Adresse (`handJaOhneAdresse`); ein neuer Weg trägt ihr Ja, JustWatch bleibt kein Beleg. */
   handJa?: ReadonlyMap<string, DubCheck>
   /** `crKatalogNein`: Verneint der deutsche Crunchyroll-Katalog Deutsch, kommt auch der Crunchyroll-Kanal bei Amazon nicht dazu (N-813). */
-  crNein?: (title: Title) => boolean
+  crNein?: (title: Title, kanalUrl?: string) => boolean
 }) {
   /**
    * **Eine Handprüfung hat das letzte Wort** (Lauf 35900967510, 23.09.2026).
@@ -102,7 +102,7 @@ export function ergaenzeAboWege({ titles, jw, handNein, tmdbMehrdeutig, istTot, 
       const kanal = amazonKanal(a.anbieter)
       if (kanal && (!ohneWeg || !/^https?:\/\/watch\.amazon\.de\//.test(a.url))) continue
       /* Der Kanal „Crunchyroll“ gehört zum Crunchyroll-Katalog: verneint er Deutsch, bleibt auch dieser Weg weg (JustWatch-Ton allein entscheidet nichts). */
-      if (kanal === 'Crunchyroll' && crNein(title)) continue
+      if (kanal === 'Crunchyroll' && crNein(title, a.url)) continue
       const plattform = kanal ? 'primevideo' : plattformVon(a.anbieter)
       if (!plattform || vorhanden.has(plattform)) continue
       if (wegVerneint(handNein, title.id, plattform, a.url)) continue

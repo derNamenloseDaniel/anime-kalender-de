@@ -11,9 +11,15 @@
  */
 import { readJson } from './util.ts'
 import { crAdresseZu, crNamensindex } from './cr-katalog-adresse.ts'
+import { geteilteJwKennungen } from './jw-kennung-fremd.ts'
+import { zweifelAn } from './katalog-ohne-weg.ts'
+import { titelJeJustwatchKennung, type JwBefund } from './jw-vertrauen.ts'
+import { todayIso } from '../../shared/time.ts'
 import type { Title } from '../../shared/types.ts'
 
 export interface CrNeinQuellen {
+  /** `data/justwatch-audio.json` samt Stichtag: Nur für den Amazon-Kanal (siehe `kanalDeutschBelegt`); ohne sie streicht das Nein den Kanal wie bisher. */
+  justwatch?: { befunde: Record<string, JwBefund>; heute: string }
   /** `data/cr-katalog-de.json`, Feld `eintraege`. */
   katalog: { id?: string; titel?: string; slug?: string; audio?: string[]; folgen?: number }[]
   /** `data/crunchyroll-dub.json`, Feld `serien`. */
@@ -23,8 +29,31 @@ export interface CrNeinQuellen {
 /** Die Serienkennung aus einer Katalogadresse `…/series/<ID>/<slug>`. */
 const kennungAusAdresse = (url: string | undefined): string | undefined => /\/series\/([A-Z0-9]+)\//.exec(url ?? '')?.[1]
 
-export function crKatalogNein(q: CrNeinQuellen): (title: Title) => boolean {
+/**
+ * Der Amazon-Kanal „Crunchyroll“ ist Prime Video, nicht die Crunchyroll-Seite: Der Crunchyroll-Katalog kennt seine Tonspuren nicht. Weist
+ * JustWatch für genau diesen Titel am Kanal `de` aus und gilt der Befund so sicher wie beim Bestandswächter (`zweifelAn`: frisch, Kennung nur an
+ * diesem Titel, Tonspur genannt, jede Staffel deutsch), steht Beleg gegen Beleg: Der Weg bleibt, das Nein streicht ihn nicht (N-824).
+ */
+function kanalDeutschBelegt(justwatch: Record<string, JwBefund>, heute: string): (title: Title, url: string) => boolean {
+  let mehrfach: ((jwId: string) => boolean) | undefined
+  return (title, url) => {
+    if (!/^https?:\/\/watch\.amazon\.de\//.test(url)) return false
+    const befund = justwatch[String(title.id)]
+    if (!befund?.jwId || befund.ohneTreffer) return false
+    const a = befund.angebote?.find((x) => x.url === url)
+    if (!a || !(a.audio ?? []).includes('de')) return false
+    if (!mehrfach) {
+      const geteilt = new Set(geteilteJwKennungen(justwatch).keys())
+      const jeKennung = titelJeJustwatchKennung(justwatch)
+      mehrfach = (jwId) => geteilt.has(jwId) || (jeKennung.get(jwId) ?? 0) > 1
+    }
+    return zweifelAn(befund as JwBefund & { jwId: string }, a as Parameters<typeof zweifelAn>[1], 'primevideo', mehrfach, heute) === undefined
+  }
+}
+
+export function crKatalogNein(q: CrNeinQuellen): (title: Title, kanalUrl?: string) => boolean {
   const index = crNamensindex(q.katalog)
+  const kanalBelegt = q.justwatch ? kanalDeutschBelegt(q.justwatch.befunde, q.justwatch.heute) : () => false
   const jeKennung = new Map<string, { nein: boolean; ja: boolean }>()
   const stand = (id: string) => {
     let s = jeKennung.get(id)
@@ -39,7 +68,8 @@ export function crKatalogNein(q: CrNeinQuellen): (title: Title) => boolean {
     if (!s.seriesId || s.katalog !== 'de' || typeof s.deutschImAngebot !== 'boolean') continue
     stand(s.seriesId)[s.deutschImAngebot ? 'ja' : 'nein'] = true
   }
-  return (title) => {
+  return (title, kanalUrl) => {
+    if (kanalUrl && kanalBelegt(title, kanalUrl)) return false
     const kennungen = new Set(
       [title.titleEn, title.titleDe, title.titleRomaji]
         .map((n) => (n ? kennungAusAdresse(crAdresseZu(index, n)) : undefined))
@@ -52,8 +82,9 @@ export function crKatalogNein(q: CrNeinQuellen): (title: Title) => boolean {
 }
 
 /** Die Prüfung aus den gespeicherten Dateien; einmal gebaut je Lauf. */
-export function crKatalogNeinAusDateien(): (title: Title) => boolean {
+export function crKatalogNeinAusDateien(): (title: Title, kanalUrl?: string) => boolean {
   return crKatalogNein({
+    justwatch: { befunde: readJson<Record<string, JwBefund>>('data/justwatch-audio.json', {}), heute: todayIso() },
     katalog: readJson<{ eintraege?: CrNeinQuellen['katalog'] }>('data/cr-katalog-de.json', {}).eintraege ?? [],
     dub: readJson<{ serien?: CrNeinQuellen['dub'] }>('data/crunchyroll-dub.json', {}).serien ?? [],
   })

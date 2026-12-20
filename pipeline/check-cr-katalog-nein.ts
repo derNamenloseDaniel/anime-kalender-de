@@ -4,6 +4,7 @@
  * Läuft in `check:logic`.
  */
 import { crKatalogNein } from './lib/cr-katalog-nein.ts'
+import { zweifelAn } from './lib/katalog-ohne-weg.ts'
 import type { Title } from '../shared/types.ts'
 
 let fehler = 0
@@ -48,6 +49,38 @@ pruefe('nur ein US-Abruf verneint: keine Auskunft (Show H)', nein(titel('Show H'
 pruefe('Serie fehlt im Katalog: keine Auskunft', nein(titel('Show Z')) === false)
 pruefe('Titel ohne Namen: keine Auskunft', nein(titel(undefined)) === false)
 pruefe('zwei Namen führen zu verschiedenen Serien: keine Auskunft', nein(titel('Show A', { titleDe: 'Show B' } as never)) === false)
+
+/* Amazon-Kanal (N-824): JustWatch weist am Kanal `de` aus, so sicher wie beim Bestandswächter → das Nein der Crunchyroll-Seite streicht ihn nicht. */
+const kanalUrl = (n: number) => `https://watch.amazon.de/detail?gti=amzn1.dv.gti.${n}`
+const kanalAngebot = (n: number, audio: string[]) => ({ anbieter: 'Crunchyroll Amazon Channel', art: 'FLATRATE', audio, url: kanalUrl(n) })
+const befund = (jwId: string, tmdbId: number, angebote: unknown[], geprueftAm = '2026-12-10') =>
+  ({ jwId, tmdbId, geprueftAm, angebote, staffeln: [{ nr: 1, folgen: 12, angebote }] }) as never
+const befunde = {
+  '11': befund('ts11', 1, [kanalAngebot(11, ['de', 'ja'])]),
+  '12': befund('ts12', 2, [kanalAngebot(12, ['de', 'ja'])], '2026-10-01'),
+  '13': befund('ts13', 3, [kanalAngebot(13, ['ja'])]),
+  '14': befund('ts14', 4, [kanalAngebot(14, ['de', 'ja'])]),
+  '15': befund('ts14', 5, [kanalAngebot(15, ['de', 'ja'])]),
+  '16': { jwId: 'ts16', tmdbId: 6, geprueftAm: '2026-12-10', angebote: [kanalAngebot(16, ['de'])], staffeln: [{ nr: 1, folgen: 6, angebote: [kanalAngebot(16, ['de'])] }, { nr: 2, folgen: 6, angebote: [] }] } as never,
+}
+const mitKanal = crKatalogNein({ katalog, dub, justwatch: { befunde, heute: '2026-12-20' } })
+const nTitel = (id: number) => ({ id, titleEn: 'Show A' }) as unknown as Title
+pruefe('Kanal: frischer Befund mit de an jeder Staffel, Katalog Nein streicht den Kanal nicht (11)', mitKanal(nTitel(11), kanalUrl(11)) === false)
+pruefe('Kanal: derselbe Titel ohne Kanalangabe bleibt Nein (die Crunchyroll-Seite)', mitKanal(nTitel(11)) === true)
+pruefe('Kanal: Befund älter als 28 Tage, Nein gilt (12)', mitKanal(nTitel(12), kanalUrl(12)) === true)
+pruefe('Kanal: Ton ohne de, Nein gilt (13)', mitKanal(nTitel(13), kanalUrl(13)) === true)
+pruefe('Kanal: JustWatch-Kennung an zwei Titeln, Nein gilt (14)', mitKanal(nTitel(14), kanalUrl(14)) === true)
+pruefe('Kanal: nicht jede Staffel deutsch, Nein gilt (16)', mitKanal(nTitel(16), kanalUrl(16)) === true)
+pruefe('Kanal: Adresse nicht bei Amazon (Crunchyroll-Seite), Nein gilt', mitKanal(nTitel(11), 'https://www.crunchyroll.com/watch/G11') === true)
+pruefe('Kanal: ohne JustWatch-Quelle gilt das Nein wie bisher', nein(nTitel(11), kanalUrl(11)) === true)
+
+/* `zweifelAn` (Regeln des Bestandswächters): frisch, eindeutig und überall deutsch → kein Zweifel; sonst der Grund. */
+const frisch = (befunde['11'] as never) as Parameters<typeof zweifelAn>[0]
+const angebot = (befunde['11'] as { angebote: Parameters<typeof zweifelAn>[1][] }).angebote[0]
+const nie = () => false
+pruefe('zweifelAn: frischer eindeutiger Befund, kein Zweifel', zweifelAn(frisch, angebot, 'primevideo', nie, '2026-12-20') === undefined)
+pruefe('zweifelAn: Befund älter als 28 Tage', zweifelAn(frisch, angebot, 'primevideo', nie, '2027-03-01') === 'JustWatch-Befund veraltet')
+pruefe('zweifelAn: Kennung an mehreren Titeln', zweifelAn(frisch, angebot, 'primevideo', () => true, '2026-12-20') === 'JustWatch-Kennung an mehreren Titeln')
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

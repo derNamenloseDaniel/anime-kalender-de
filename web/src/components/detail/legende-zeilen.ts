@@ -1,6 +1,7 @@
 import type { Release, StreamLink, Title } from '@shared/types.ts'
 import { streamNurOmu } from '@shared/ankuendigung.ts'
 import { istLautAnbieter } from '@shared/saison.ts'
+import { anbieterBelegtKanal } from '@shared/kanal-anbieter.ts'
 import { adresseIstOmu } from '@shared/omu-adresse.ts'
 import { istVorschauFolge } from '@shared/vorschau-folge.ts'
 import type { Translate } from '../../lib/i18n.tsx'
@@ -43,11 +44,16 @@ const ohneBeleg = (art: DubStatusArt): boolean => art === 'offen' || art === 'om
 /** Deutsch nur aus der Annahme über den Telekom-Katalog (`pipeline/lib/telekom-annahme.ts`), ohne Angabe des Wegs selbst. */
 export const istAnnahme = (e: { dubAbgeleitet?: string }): boolean => e.dubAbgeleitet === 'telekom-annahme'
 
+/** Der Kanal eines Prime-Bezugswegs: aus dem Namen („Amazon Prime (Crunchyroll)“) oder, wo mehrere Wege eines Hosts eine Pille teilen, aus dem Zusatz des ersten Eintrags. */
+const kanalDesWegs = (g: Kaufweg): string | undefined => /^(?:Amazon Prime|Prime Video) \((.+)\)$/i.exec(g.shop)?.[1] ?? g.eintraege[0].label
+
 /** Der Sprachzustand eines Wegs über einen Dritten („Crunchyroll über Prime Video“): TOGGO ist rein deutsch, sonst zählen Bereiche und der Verweis mit derselben Adresse. */
 export function streamWegStatus(g: Kaufweg, title: Title): DubStatusArt {
   const e = g.eintraege[0]
   /* Die Annahme trägt `dubRanges`, ist aber kein Beleg: Sie geht jedem Haken voran. */
   if (istAnnahme(e)) return 'annahme'
+  /* Der Kanal-Bezugsweg erbt das Ja seines Anbieters (`bau/kanal-erbt-anbieter.ts`): mit eigenem Ja des Anbieters „Deutsch“ wie beim Verweis, sonst nur „laut Anbieter“. */
+  if (e.dubAbgeleitet === 'kanal-erbt') return anbieterBelegtKanal({ platform: 'primevideo', kanal: kanalDesWegs(g) }, title.streams ?? []) ? 'belegt' : 'anbieter'
   const art = statusArt(istToggo(e.url) || e.dubRanges?.some((r) => r.dub) || (title.streams ?? []).find((x) => x.url === e.url)?.dub)
   /* Abgeleitet, nie belegt: Ein Beleg am Weg geht vor, und „schwester“ zählt nirgends als Haken. */
   if (art === 'offen' && e.dubAbgeleitet) return 'schwester'

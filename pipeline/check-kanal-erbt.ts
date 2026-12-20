@@ -3,7 +3,13 @@
  * Crunchyroll Ja, Prime (Crunchyroll) „Sprache offen“). Läuft in `check:logic`. Erfundene Titel, kein Netz.
  */
 import { readFileSync } from 'node:fs'
-import type { NewsMeldung, Release, StreamLink, Title } from '../shared/types.ts'
+import type { NewsMeldung, Release, StreamLink, Title, WatchLink } from '../shared/types.ts'
+import { nimmKanalJaGegenSprachTermin } from './bau/deutsch-nicht-gegen-sprach-termin.ts'
+import type { DubCheck } from './lib/dub-confirmed.ts'
+import { streamWegStatus } from '../web/src/components/detail/legende-zeilen.ts'
+import { gruppiereKaufwege } from '../web/src/components/detail/pillen.tsx'
+import { belegteBereiche } from '../web/src/components/detail/antwort-regeln.ts'
+import { lueckeOhneAnbieter } from '../web/src/components/detail/folgen-ohne-anbieter.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { kanalErbtVomAnbieter } from './bau/kanal-erbt-anbieter.ts'
 import { belegteDeutscheSynchro, ersterTerminMitGrund } from './bau/nebendateien.ts'
@@ -210,6 +216,88 @@ pruefe(
   erbt !== undefined && erbt.stelle < (tonAufrufe.find((x) => x.name === 'nimmKanalJaGegenSprachTermin')?.stelle ?? -1),
   tonAufrufe.map((x) => `${x.stelle}:${x.name}`),
 )
+
+/* Der Kanal-Bezugsweg („Amazon Prime (Crunchyroll)“, `watchLinks`, kein Stream) erbt wie der Verweis (19.12.2026, „Sprache offen“: 244 Wege). */
+const bezug = (name: string, extra: Partial<WatchLink> = {}): WatchLink => ({ name, url: 'https://www.amazon.de/gp/video/detail/B0TEST', kind: 'stream', zugang: 'abo', ...extra })
+function erbeBezug(streams: StreamLink[], w: WatchLink, jwNein?: (t: Title, s: StreamLink) => boolean): { w: WatchLink; n: number } {
+  const n = kanalErbtVomAnbieter([{ id: 1, streams, watchLinks: [w] } as unknown as Title], jwNein)
+  return { w, n }
+}
+const bz = erbeBezug([cr({ dub: true, dubRanges: bereiche })], bezug('Amazon Prime (Crunchyroll)'))
+pruefe('Bezugsweg: Crunchyroll mit eigenem Ja, Kanal-Bezugsweg ohne Urteil: kennzeichnet kanal-erbt', bz.w.dubAbgeleitet === 'kanal-erbt' && bz.n === 1, bz)
+pruefe('Bezugsweg: die Bereiche des Anbieters werden nicht kopiert (Leser wie folgen-ohne-anbieter.ts läsen sie als eigenen Beleg)', bz.w.dubRanges === undefined, bz.w)
+const bzOhne = erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)'))
+pruefe('Bezugsweg: Anbieter-Ja ohne Bereiche: Kennzeichen, keine erfundenen Bereiche', bzOhne.w.dubAbgeleitet === 'kanal-erbt' && bzOhne.w.dubRanges === undefined, bzOhne.w)
+pruefe('Bezugsweg: ADN erbt von ADN', erbeBezug([adn({ dub: true })], bezug('Amazon Prime (ADN)')).w.dubAbgeleitet === 'kanal-erbt')
+pruefe('Bezugsweg: Zweiter Lauf erbt nichts mehr', kanalErbtVomAnbieter([{ id: 1, streams: [cr({ dub: true })], watchLinks: [bz.w] } as unknown as Title]) === 0)
+pruefe('Bezugsweg: Anbieter Nein erbt nicht', erbeBezug([cr({ dub: false })], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: Anbieter offen erbt nicht', erbeBezug([cr()], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: kein Anbieter-Weg im Titel erbt nicht', erbeBezug([], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: nur abgeleitetes Anbieter-Ja erbt nicht (kein Beleg)', erbeBezug([cr({ dub: true, dubAbgeleitet: 'kanal-erbt' })], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: nur JustWatch-Hinweis beim Anbieter erbt nicht', erbeBezug([cr({ dub: true, dubHintOnly: true })], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: entfernter Anbieter-Weg erbt nicht', erbeBezug([cr({ dub: true, entferntAm: '2026-12-01' })], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: JustWatch-Nein an der Seite schlägt das Erbe', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)'), () => true).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: Kanal ohne Anbieter-Weg im Bestand (Aniverse) erbt nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Aniverse)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: anderer Kanal erbt nicht vom falschen Anbieter (ADN-Bezugsweg, nur Crunchyroll Ja)', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (ADN)')).w.dubAbgeleitet === undefined)
+/* `jwNein` bekommt Titel und einen Weg mit Plattform, Adresse und Kanal des Bezugswegs; nur genau dieser Weg schlägt das Erbe. */
+const gesehen: Array<{ id: number; platform?: string; url?: string; kanal?: string }> = []
+const genau = (t: Title, s: StreamLink): boolean => {
+  gesehen.push({ id: t.id, platform: s.platform, url: s.url, kanal: s.kanal })
+  return t.id === 1 && s.platform === 'primevideo' && s.url === 'https://www.amazon.de/gp/video/detail/B0TEST' && s.kanal === 'Crunchyroll'
+}
+pruefe('Bezugsweg: JustWatch-Nein bekommt Titel, Plattform, Adresse und Kanal des Bezugswegs', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)'), genau).w.dubAbgeleitet === undefined, gesehen)
+pruefe('Bezugsweg: JustWatch-Nein an einer anderen Seite schlägt das Erbe nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)', { url: 'https://www.amazon.de/gp/video/detail/B0ANDERS' }), genau).w.dubAbgeleitet === 'kanal-erbt')
+pruefe('Bezugsweg: JustWatch-Nein wird nur befragt, wo ein eigenes Ja des Anbieters da ist', (() => { gesehen.length = 0; erbeBezug([cr()], bezug('Amazon Prime (Crunchyroll)'), genau); return gesehen.length === 0 })(), gesehen)
+pruefe('Bezugsweg: ein Ja bei einem fremden Anbieter (Netflix) zählt nicht', erbeBezug([{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true } as StreamLink], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: Ja bei Netflix, Nein bei Crunchyroll: kein Erbe', erbeBezug([{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true } as StreamLink, cr({ dub: false })], bezug('Amazon Prime (Crunchyroll)')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: Anbieter nur mit „ohne Ton“-Bereich: Kennzeichen, keine Bereiche', (() => { const x = erbeBezug([cr({ dub: true, dubRanges: [{ from: 1, to: 2, dub: false }] })], bezug('Amazon Prime (Crunchyroll)')); return x.w.dubAbgeleitet === 'kanal-erbt' && x.w.dubRanges === undefined })())
+pruefe('Bezugsweg: Kaufweg „Amazon Video“ erbt nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Video')).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: kind buy erbt nicht', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)', { kind: 'buy' })).w.dubAbgeleitet === undefined)
+pruefe('Bezugsweg: eigene Bereiche am Bezugsweg bleiben unberührt', JSON.stringify(erbeBezug([cr({ dub: true, dubRanges: bereiche })], bezug('Amazon Prime (Crunchyroll)', { dubRanges: [{ from: 3, to: 4, dub: true }] })).w.dubRanges) === JSON.stringify([{ from: 3, to: 4, dub: true }]))
+pruefe('Bezugsweg: schon abgeleiteter Weg (Schwester-Shop) bleibt unberührt', erbeBezug([cr({ dub: true })], bezug('Amazon Prime (Crunchyroll)', { dubAbgeleitet: 'schwester-shop' })).w.dubAbgeleitet === 'schwester-shop')
+pruefe('Bezugsweg: Anbieter mit zwei Wegen, einer mit Bereichen: Kennzeichen, keine Bereiche', (() => { const x = erbeBezug([cr({ dub: true }), cr({ dub: true, dubRanges: bereiche, url: 'https://www.crunchyroll.com/de/series/U' })], bezug('Amazon Prime (Crunchyroll)')); return x.w.dubAbgeleitet === 'kanal-erbt' && x.w.dubRanges === undefined })())
+
+/* Fällt ein Termin des Anbieters mit Sprachkennzeichnung gegen das Kanal-Ja, fällt auch das Erbe am Bezugsweg (nur das Erbe, kein Handurteil). */
+const bzTermin = (extra: Partial<WatchLink> = {}): Title => ({ id: 1, streams: [kanal()], watchLinks: [bezug('Amazon Prime (Crunchyroll)', { dubAbgeleitet: 'kanal-erbt', ...extra })] }) as unknown as Title
+const omuTermin = [{ titleId: 1, platform: 'primevideo', sprache: 'omu' }] as unknown as Release[]
+const tErbe = bzTermin()
+pruefe('Bezugsweg: Termine mit Sprachkennzeichnung nehmen das Erbe', nimmKanalJaGegenSprachTermin([tErbe], omuTermin, []) === 1 && tErbe.watchLinks![0]!.dubAbgeleitet === undefined, tErbe.watchLinks)
+const tOhneTermin = bzTermin()
+pruefe('Bezugsweg: ohne Sprach-Termin bleibt das Erbe', nimmKanalJaGegenSprachTermin([tOhneTermin], [], []) === 0 && tOhneTermin.watchLinks![0]!.dubAbgeleitet === 'kanal-erbt')
+const tHand = bzTermin()
+pruefe('Bezugsweg: Handbeleg Deutsch am Prime-Weg schützt das Erbe', nimmKanalJaGegenSprachTermin([tHand], omuTermin, [{ anilistId: 1, platform: 'primevideo', dub: true } as unknown as DubCheck]) === 0 && tHand.watchLinks![0]!.dubAbgeleitet === 'kanal-erbt')
+const tHandAdresse = bzTermin()
+pruefe('Bezugsweg: Handbeleg Deutsch mit der Adresse des Bezugswegs schützt das Erbe', nimmKanalJaGegenSprachTermin([tHandAdresse], omuTermin, [{ anilistId: 1, platform: 'primevideo', dub: true, url: 'https://www.amazon.de/gp/video/detail/B0TEST' } as unknown as DubCheck]) === 0 && tHandAdresse.watchLinks![0]!.dubAbgeleitet === 'kanal-erbt')
+const tHandFremd = bzTermin()
+pruefe('Bezugsweg: Handbeleg mit anderer Adresse schützt das Erbe nicht', nimmKanalJaGegenSprachTermin([tHandFremd], omuTermin, [{ anilistId: 1, platform: 'primevideo', dub: true, url: 'https://www.amazon.de/gp/video/detail/B0ANDERS' } as unknown as DubCheck]) === 1 && tHandFremd.watchLinks![0]!.dubAbgeleitet === undefined)
+const tAndere = bzTermin({ dubAbgeleitet: 'schwester-shop' })
+pruefe('Bezugsweg: ein anderes Kennzeichen (Schwester-Shop) nimmt der Termin nicht', nimmKanalJaGegenSprachTermin([tAndere], omuTermin, []) === 0 && tAndere.watchLinks![0]!.dubAbgeleitet === 'schwester-shop')
+
+/* Anzeige: der geerbte Bezugsweg ist „Deutsch“, wo der Anbieter selbst belegt, sonst nur „laut Anbieter“; nie „offen“, nie ein Haken im Kasten. */
+const erbtBezug = (extra: Partial<WatchLink> = {}): WatchLink => bezug('Amazon Prime (Crunchyroll)', { dubAbgeleitet: 'kanal-erbt', ...extra })
+const mitAnbieter = (streams: StreamLink[]): Title => ({ id: 1, streams }) as unknown as Title
+pruefe('Anzeige: Bezugsweg mit eigenem Ja des Anbieters: Deutsch', streamWegStatus(gruppiereKaufwege([erbtBezug()])[0]!, mitAnbieter([cr({ dub: true, dubRanges: bereiche })])) === 'belegt')
+pruefe('Anzeige: Erbe ohne Bereiche, Anbieter belegt: Deutsch', streamWegStatus(gruppiereKaufwege([erbtBezug({ dubRanges: undefined })])[0]!, mitAnbieter([cr({ dub: true })])) === 'belegt')
+pruefe('Anzeige: Anbieter-Ja nicht mehr eigen (entfernt): nur „laut Anbieter“, auch mit Bereichen', streamWegStatus(gruppiereKaufwege([erbtBezug()])[0]!, mitAnbieter([cr({ dub: true, entferntAm: '2026-12-01' })])) === 'anbieter')
+pruefe('Anzeige: Kanal ohne Anbieter-Weg (Aniverse) mit Erbe: nur „laut Anbieter“', streamWegStatus(gruppiereKaufwege([erbtBezug({ name: 'Amazon Prime (Aniverse)', dubRanges: undefined })])[0]!, mitAnbieter([cr({ dub: true })])) === 'anbieter')
+const zwei = gruppiereKaufwege([erbtBezug({ dubRanges: undefined }), bezug('Amazon Prime (Aniverse)', { url: 'https://www.amazon.de/gp/video/detail/B0ANDERS' })])[0]!
+pruefe('Anzeige: zwei Kanäle teilen eine Pille: der Kanal kommt aus dem Zusatz des ersten Eintrags', streamWegStatus(zwei, mitAnbieter([cr({ dub: true })])) === 'belegt', zwei.eintraege)
+pruefe('Anzeige: ohne Erbe bleibt der Bezugsweg offen', streamWegStatus(gruppiereKaufwege([bezug('Amazon Prime (Crunchyroll)')])[0]!, mitAnbieter([cr({ dub: true })])) === 'offen')
+pruefe('Kasten: geerbte Bereiche zählen nicht als Beleg des Bezugswegs', belegteBereiche(erbtBezug({ dubRanges: bereiche })).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubAbgeleitet: 'telekom-annahme', dubRanges: bereiche })).length === 0 && belegteBereiche(bezug('Amazon Prime (Crunchyroll)', { dubRanges: bereiche })).length === 1)
+
+/*
+  Kasten „Für Folgen N kennen wir keinen deutschen Anbieter“ (Black Torch, `folgen-ohne-anbieter.ts` liest `watchLinks[].dubRanges` direkt): Ein erbender Bezugsweg
+  ändert ihn nicht. Anbieter-Stream mit Ja und Bereichen 1–10 von 12; laufende Serie (Folge 11 im Wochenplan) und nicht laufende, je mit und ohne Erbe gleich.
+*/
+const heute = '2026-12-20'
+const laufend = new Map([['crunchyroll', { releaseType: 'weekly', tvLetzteSichtung: heute, schedule: { firstEpisodeDate: '2026-10-01' } } as unknown as Release]])
+const luecke = (t: Title, plattform: Map<string, Release>): string | null => lueckeOhneAnbieter({ title: t, antwort: undefined, releaseJePlattform: plattform, today: heute })
+const serie = (watchLinks: WatchLink[]): Title => ({ id: 1, format: 'TV', episodes: 12, streams: [cr({ dub: true, dubRanges: [{ from: 1, to: 10, dub: true }] })], watchLinks }) as unknown as Title
+const erbend = (): Title => { const t = serie([bezug('Amazon Prime (Crunchyroll)')]); kanalErbtVomAnbieter([t]); return t }
+pruefe('Kasten: der Bezugsweg erbt (Voraussetzung)', erbend().watchLinks![0]!.dubAbgeleitet === 'kanal-erbt')
+pruefe('Kasten: laufende Serie, erbender Bezugsweg: wie ohne Erbe (keine Lücke)', luecke(erbend(), laufend) === null && luecke(serie([bezug('Amazon Prime (Crunchyroll)')]), laufend) === null, luecke(erbend(), laufend))
+pruefe('Kasten: nicht laufender Anbieter, erbender Bezugsweg: wie ohne Erbe (der Weg ohne eigene Bereiche gilt als vollständig)', luecke(erbend(), new Map()) === luecke(serie([bezug('Amazon Prime (Crunchyroll)')]), new Map()) && luecke(erbend(), new Map()) === null, luecke(erbend(), new Map()))
+pruefe('Kasten: ein eigener Bezugsweg mit Bereichen (kein Erbe) zählt weiter', luecke(serie([bezug('Amazon Prime (Crunchyroll)', { dubRanges: [{ from: 11, to: 12, dub: true }] })]), new Map()) === null)
 
 if (fehler) {
   console.error(`${fehler} Prüfung(en) fehlgeschlagen`)

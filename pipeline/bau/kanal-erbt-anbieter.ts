@@ -1,5 +1,6 @@
 import type { StreamLink, Title } from '../../shared/types.ts'
-import { anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
+import { anbieterDesKanals, anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
+import { kanalImNamen } from './13-1-weg-adresse-bezugsweg.ts'
 import { todayIso } from '../../shared/time.ts'
 import { readJson } from '../lib/util.ts'
 import { jwTonAnSeite } from '../lib/jw-seite.ts'
@@ -45,6 +46,31 @@ export function kanalErbtVomAnbieter(titles: Iterable<Title>, jwNein: (t: Title,
       if (!s.dubRanges?.length && quelle.dubRanges?.length) s.dubRanges = quelle.dubRanges.map((r) => ({ ...r }))
       geerbt++
     }
+    geerbt += kanalBezugswegeErben(t, jwNein)
+  }
+  return geerbt
+}
+
+/**
+ * **Auch der Kanal-Bezugsweg („Amazon Prime (Crunchyroll)“, aus aniSearch oder JustWatch) ist so deutsch wie sein Anbieter** (Daniel, 13.10.2026;
+ * ausgedehnt am 19.12.2026, Anlass „Sprache offen“: 244 solcher Wege standen offen, obwohl der Anbieter-Weg desselben Titels ein eigenes Ja trug).
+ * Der Bezugsweg ist kein Stream und hat kein `dub`; er trägt nur `dubAbgeleitet: 'kanal-erbt'`, **keine kopierten `dubRanges`**: Mehrere Leser nehmen
+ * `watchLinks[].dubRanges` als eigenen Beleg (`folgen-ohne-anbieter.ts` für laufende Serien, `kostenlos.ts`, `staffel-titel.ts` …); die Anzeige entscheidet über `anbieterBelegtKanal`.
+ * Ohne eigenes Ja des Anbieters (nur abgeleitet, nur JustWatch-Hinweis, entfernt), bei eigenem Urteil des Bezugswegs (Bereiche) und bei JustWatchs
+ * „ohne de“ an genau seiner Seite erbt er nichts. Gibt die Zahl der Wege zurück.
+ */
+function kanalBezugswegeErben(t: Title, jwNein: (t: Title, s: StreamLink) => boolean): number {
+  let geerbt = 0
+  for (const w of t.watchLinks ?? []) {
+    if (w.kind !== 'stream' || w.dubAbgeleitet || w.dubRanges?.length) continue
+    const kanal = kanalImNamen(w.name)
+    const plattform = anbieterDesKanals(kanal)
+    if (!plattform) continue
+    /* Eigenes Ja des Anbieters wie `anbieterBelegtKanal`: weder abgeleitet noch nur JustWatch-Hinweis noch entfernt. */
+    const eigene = (t.streams ?? []).filter((q) => q.platform === plattform && q.dub === true && !q.dubAbgeleitet && !q.dubHintOnly && !q.entferntAm)
+    if (!eigene.length || jwNein(t, { platform: 'primevideo', url: w.url, kanal } as StreamLink)) continue
+    w.dubAbgeleitet = 'kanal-erbt'
+    geerbt++
   }
   return geerbt
 }

@@ -222,7 +222,7 @@ jobs:
           fi
           git checkout -- data/dub-confirmed.yaml
           git checkout -- data/anbieter-staffeln.json 2>/dev/null || true
-          git checkout -- data/anbieter-roh.json 2>/dev/null || true
+          if git ls-files --error-unmatch data/anbieter-roh.json >/dev/null 2>&1; then git checkout -- data/anbieter-roh.json; else rm -f data/anbieter-roh.json; fi
           git checkout -- data/meldungen-uebernahme.json
           rm -f data/cache/quittung-offen/pruefungen-abhaken.json
           echo "DATEN_WARNUNG=${DATEN_WARNUNG:+$DATEN_WARNUNG · }Neue Meldungen zurückgestellt: $grund" >> "$GITHUB_ENV"
@@ -256,7 +256,10 @@ jobs:
         continue-on-error: true
         env:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
-        run: npm run data:anbieter-roh
+        run: |
+          if ! npm run data:anbieter-roh; then
+            echo "DATEN_WARNUNG=${DATEN_WARNUNG:+$DATEN_WARNUNG · }Anbieter-Rohbestand nicht nachgeholt" >> "$GITHUB_ENV"
+          fi
 
       # Stufe 2 (22.09.2026): jede Beobachtung je Plattform-Folge zuordnen und festhalten.
       # Der Bau liest die Datei noch nicht — sie ist bis Stufe 3 ein Messwert.

@@ -130,7 +130,7 @@ with (globalThis.AK_LEISTE_WELT) {
       : fertig.text
     DURCHLAUF.knopf.title = offen
       ? 'Prüft je offene Staffel die erste und die letzte Folge und meldet den Rest mit demselben Befund.'
-      : fertig.title
+      : `${fertig.title}\n↻ alle gibt ihn frei.`
     DURCHLAUF.knopf.disabled = !offen
     DURCHLAUF.knopf.classList.toggle('ak-fertig', !offen)
   }

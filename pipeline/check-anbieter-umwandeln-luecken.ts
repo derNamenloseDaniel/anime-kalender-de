@@ -2,7 +2,7 @@
  * `lib/anbieter-umwandeln.ts` und `lib/anbieter-luecken.ts`: der Black-Clover-Fall (80238012, 20.12.2026).
  * Netflix zählt 1–171 ohne 103, wir 1–170. Gemeldet sind alle Folgen außer 51 und 102 (die letzte Folge von Staffel 1 und 2).
  */
-import { findeLuecken } from './lib/anbieter-luecken.ts'
+import { erwarteteNummern, findeLuecken } from './lib/anbieter-luecken.ts'
 import type { RohFolge, RohSeite } from './lib/anbieter-roh.ts'
 import { wandleUm, type UnsereFolge } from './lib/anbieter-umwandeln.ts'
 
@@ -45,6 +45,10 @@ pruefe('Reihenfolge zwischen Ankern', zo.get(3)?.unsere === 3 && zo.get(3)?.grun
 const ungleich = new Map(wandleUm({ '1': roh(1), '2': roh(2, { t: null }), '5': roh(5) }, unsere.slice(0, 5)).map((x) => [x.anbieter, x]))
 pruefe('ungleiche Zahl zwischen Ankern: offen, nicht geraten', ungleich.get(2)?.unsere === null && ungleich.get(2)?.grund === 'offen', ungleich.get(2))
 pruefe('Titel doppelt: kein Anker', wandleUm({ '1': roh(1, { t: 'X' }), '2': roh(2, { t: 'X' }) }, [[1, 'X'], [2, 'X']]).every((x) => x.grund !== 'titel'))
+
+const erwartet = erwarteteNummern(seite.staffeln)
+pruefe('erwarteteNummern: 170 Nummern, 103 fehlt, 104 und 171 da', erwartet.length === 170 && !erwartet.includes(103) && erwartet.includes(104) && erwartet.at(-1) === 171, erwartet.length)
+pruefe('erwarteteNummern: Staffel ohne erste Nummer zählt nicht', erwarteteNummern([{ seq: 1, name: null, folgen: 5, erste: null }]).length === 0)
 
 const l = findeLuecken(seite, unsere)
 const art = (a: string) => l.find((x) => x.art === a)

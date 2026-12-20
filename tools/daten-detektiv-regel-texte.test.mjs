@@ -418,8 +418,7 @@ const rel = (slug, titleId, extra = {}) => ({ slug, name: `Name ${slug}`, titleI
     { schluessel: '2|u2|bereich', text: `${name(2)}: Prime-Bereich bis Folge 15 bei 12 Folgen` },
     { schluessel: '3|u3|shared', text: `${name(3)}: Prime-Adresse bedient 2 Titel, sharedWith sagt 1` },
     { schluessel: '4|u3|shared', text: `${name(4)}: Prime-Adresse bedient 2 Titel, sharedWith sagt nichts` },
-    { schluessel: '7|u7|shared', text: `${name(7)}: Prime-Adresse bedient 2 Titel, sharedWith sagt nichts` },
-  ])
+  ], 'Titel 7 teilt u7 nur mit einem Eintrag hinter dem Toggle (8): kein Fund, sharedWith zählt den Hauptbestand')
   assert.equal(r.geprueft, 8, 'Nenner = Wege der Titel im Hauptbestand')
 }
 

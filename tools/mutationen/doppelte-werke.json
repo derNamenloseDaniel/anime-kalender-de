@@ -609,13 +609,13 @@
     ]
   },
   {
-    "name": "regeln-titel.ts:36 Detektiv reicht den Toggle nicht weiter",
+    "name": "regeln-titel.ts:37 Detektiv reicht den Toggle nicht weiter",
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
         "suche": "doppelteWerke(b.titles, b.ohneSynchro)",
         "ersetze": "doppelteWerke(b.titles, [])",
-        "zeile": 36
+        "zeile": 37
       }
     ],
     "tests": [

@@ -3325,25 +3325,7 @@
       "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
     ]
   },
-  {
-    "name": "web/src/components/detail/pille.tsx:138 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille.tsx",
-        "suche": "return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" />",
-        "ersetze": "{ if (false) return <span aria-hidden data-blase-zwilling={text} className=\"invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]\" /> }",
-        "zeile": 138
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
+    {
     "name": "web/src/components/detail/pille.tsx:154 ?: Zweige vertauscht",
     "aenderungen": [
       {
@@ -3523,25 +3505,7 @@
       "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
-  {
-    "name": "web/src/components/detail/pille.tsx:167 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/pille.tsx",
-        "suche": "return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  )",
-        "ersetze": "{ if (false) return (\n    <>\n      <span data-ab-blase role=\"img\" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>\n        <span aria-hidden>{ab.text}</span>\n      </span>\n      <BlasenZwilling text={ab.text} />\n    </>\n  ) }",
-        "zeile": 167
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
+    {
     "name": "web/src/components/detail/seit-datum.ts:9 || → &&",
     "aenderungen": [
       {
@@ -4967,43 +4931,7 @@
       "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
     ]
   },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Parameter am Aufrufort entfernt pillenAngaben (1. von 1)",
-    "aenderungen": [
       {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })",
-        "ersetze": "pillenAngabenMitFolge()",
-        "zeile": 140
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt title",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "title",
-        "ersetze": "...{}",
-        "zeile": 140
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
     "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt s",
     "aenderungen": [
       {
@@ -5022,102 +4950,7 @@
       "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
     ]
   },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt releases",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "releases",
-        "ersetze": "...{}",
-        "zeile": 140,
-        "nr": 1
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt folgenAngabe",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "folgenAngabe",
-        "ersetze": "...{}",
-        "zeile": 140
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt today",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "today",
-        "ersetze": "...{}",
-        "zeile": 140,
-        "nr": 1
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt t",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "t",
-        "ersetze": "...{}",
-        "zeile": 139,
-        "nr": 6
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts"
-    ]
-  },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:140 Objekt-Eigenschaft entfernt staffelAngabe",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "staffelAngabe: staffelAngabe(staffeln, s, releases, today, t)",
-        "ersetze": "...{}",
-        "zeile": 140
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
-      "npx tsx pipeline/check-staffel-anzeige.ts",
-      "npx tsx pipeline/check-pille-ab-luecken.ts"
-    ]
-  },
-  {
+            {
     "name": "web/src/components/detail/wege-zeilen.tsx:140 Argumente getauscht staffelAngabe",
     "aenderungen": [
       {
@@ -5396,27 +5229,7 @@
       "npx tsx pipeline/check-pille-ab-luecken.ts"
     ]
   },
-  {
-    "name": "web/src/components/detail/wege-zeilen.tsx:178 ?: Zweige vertauscht",
-    "aenderungen": [
-      {
-        "datei": "web/src/components/detail/wege-zeilen.tsx",
-        "suche": "ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />",
-        "ersetze": "ab ? <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} /> : <AbBlase ab={ab} />",
-        "zeile": 178
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-pille-ab-blase.ts",
-      "npx tsx pipeline/check-stream-ab-disc-kopf.ts",
-      "npx tsx pipeline/check-panel-chips.ts",
-      "npx tsx pipeline/check-termin-pille.ts",
-      "npx tsx pipeline/check-geschaetzt-ungefaehr.ts",
-      "npx tsx pipeline/check-anbieter-anzeige.ts",
-      "npx tsx pipeline/check-pille-ab-luecken.ts"
-    ]
-  },
-  {
+    {
     "name": "web/src/components/detail/wege-zeilen.tsx:178 Argumente getauscht streamStatus",
     "aenderungen": [
       {

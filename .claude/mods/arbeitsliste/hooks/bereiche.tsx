@@ -1,6 +1,6 @@
 // Bereichskopf mit Klapp-Schalter und Kasten „Ziele“ (Daniel, 16.10.2026; Farbkugeln seit 20.11.2026).
 // Klappzustand: Kennungen `bereich:<id>` in der Liste `aufgeklappt`, gelesen als Abweichung vom Standard.
-import { kennzahlText, kugelFarbe, naechsteAufgabe } from './ziele-ordner'
+import { kugelFarbe, meilensteinText, naechsteAufgabe } from './ziele-ordner'
 import type { ZielPlan } from './ziele-ordner'
 
 // Standard: alles zu, nur „Jetzt“, „Beobachten“, „Berichte“ und „Kalender heute“ offen; ein Eintrag in der Liste kehrt den Standard um.
@@ -20,7 +20,8 @@ export function bereichsKopf(ui: any, id: string, offen: boolean, onPress: () =>
   return <Button key={bereichsKennung(id)} plain dimColor={gedimmt} onPress={onPress} label={label} />
 }
 
-// Je Ziel: „● Name  Kennzahl“ (Name öffnet plan.md), darunter immer „zuletzt: …“, „aktiv: …“ nur bei aktiver Arbeit
+// Je Ziel: „● Name  M<n>“ (zuletzt erreichter Meilenstein; Name öffnet plan.md), darunter immer „TT.MM. HH:MM Kurzthema“
+// des letzten Merges (Daniel 20.12.2026), „aktiv: …“ nur bei aktiver Arbeit
 // (Daniel, 13.12.2026), dann „↳ Aufgabe“ (öffnet ihre .md).
 // Langer Text nie als Button-`label`: die Desktop-App zeichnet ein Label einzeilig und kürzt mit „…“
 // (Daniel, 14.12.2026). Deshalb Button nur mit Text-Kindern (eine Box im Button verweigert die Test-Engine,
@@ -42,12 +43,12 @@ function zielZeilen(ui: any, z: ZielPlan, oeffne: (pfad: string) => void) {
           <Button key={`ziel:${z.name}`} plain label={z.name} onPress={() => oeffne(z.plan)}>
             <Text wrap="wrap">
               {` ${z.name}`}
-              <Text dimColor>{`  ${kennzahlText(z)}`}</Text>
+              <Text dimColor>{`  ${meilensteinText(z)}`}</Text>
             </Text>
           </Button>
         </Box>
       </Box>
-      <Text dimColor wrap="wrap">{`  zuletzt: ${z.zuletzt ?? '—'}`}</Text>
+      <Text dimColor wrap="wrap">{`  ${z.zuletzt ?? '—'}`}</Text>
       {z.aktiv ? <Text color="success" wrap="wrap">{`  aktiv: ${z.aktiv.datum} ${z.aktiv.thema}`}</Text> : null}
       {a ? (
         <Button key={`aufgabe:${z.name}`} plain dimColor={!datei} label={`↳ ${a.titel}`} onPress={() => datei && oeffne(datei)}>

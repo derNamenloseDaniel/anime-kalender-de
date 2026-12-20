@@ -8,7 +8,8 @@ import type { ZielPr } from './ziel-status'
 export type { ZielPlan, ZielAufgabe, ZielAktiv }
 
 const AUFGABE = /^- \[(aktiv|bald|geplant|erledigt)\]\s+(.+?)(?:\s+—\s+(.*))?$/
-const MEILENSTEIN = /^- \[(erreicht|in Arbeit|offen)\]/
+// Meilensteine nummeriert (Daniel 20.12.2026): `- [erreicht] M3 …`; ohne Nummer zählt die Position.
+const MEILENSTEIN = /^- \[(erreicht|in Arbeit|offen)\]\s*(?:M(\d+)\b)?/
 const LINK = /\[[^\]]*\]\(([^)\s]+)\)/
 
 // Aufgaben-Link relativ zum Planordner wird absolut, damit der Knopf die Datei öffnen kann.
@@ -19,7 +20,7 @@ function aufgabe(m: RegExpExecArray, ordner: string): ZielAufgabe {
 }
 
 export function leseZielPlan(text: string, ordner: string): ZielPlan {
-  const z: ZielPlan = { name: '', kennzahl: null, erreicht: 0, gesamt: 0, aufgaben: [], plan: `${ordner}/plan.md`, zuletzt: null, aktiv: null, status: 'grau' }
+  const z: ZielPlan = { name: '', kennzahl: null, erreicht: 0, gesamt: 0, meilenstein: 0, aufgaben: [], plan: `${ordner}/plan.md`, zuletzt: null, aktiv: null, status: 'grau' }
   let abschnitt = ''
   for (const zeile of text.split(/\r?\n/)) {
     if (zeile.startsWith('# ') && !z.name) z.name = zeile.slice(2).split(' — ')[0]!.trim()
@@ -32,7 +33,9 @@ export function leseZielPlan(text: string, ordner: string): ZielPlan {
       const m = MEILENSTEIN.exec(zeile)
       if (!m) continue
       z.gesamt++
-      if (m[1] === 'erreicht') z.erreicht++
+      if (m[1] !== 'erreicht') continue
+      z.erreicht++
+      z.meilenstein = Math.max(z.meilenstein, m[2] ? Number(m[2]) : z.gesamt)
     }
   }
   return z
@@ -47,8 +50,9 @@ export const naechsteAufgabe = (z: ZielPlan): ZielAufgabe | null => erste(z, 'ak
 const FARBE = { aktiv: 'success', geplant: 'warning', rot: 'error', grau: null } as const
 export const kugelFarbe = (z: ZielPlan): 'success' | 'warning' | 'error' | null => FARBE[z.status]
 
-// Nie ein Prozentwert aus Meilensteinen: Daniel las 33 % als Datenabdeckung (20.11.2026).
-export const kennzahlText = (z: ZielPlan): string => z.kennzahl ?? `${z.erreicht} von ${z.gesamt} Meilensteinen`
+// Neben dem Namen nur die Nummer des zuletzt erreichten Meilensteins (Daniel 20.12.2026: „die prozente hinter zielen
+// entfernen“). Die Kennzahl bleibt in plan.md und in `kennzahl` gesammelt, angezeigt wird sie nicht.
+export const meilensteinText = (z: ZielPlan): string => (z.gesamt ? `M${z.meilenstein}` : '')
 
 type Dateien = { list: (p: string) => Promise<{ name: string; kind: string }[]>; read: (p: string) => Promise<string> }
 

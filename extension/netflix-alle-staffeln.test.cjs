@@ -58,15 +58,16 @@ pruefe(
 const code = ['durchlaufKnopfZeigen', 'durchlaufLeisteUmhaengen', 'alleStaffelnKnopfZeigen', 'offeneGruppen', 'gruppeOffen', 'folgenJeStaffel'].map(schneide)
 pruefe('Funktionen des Knopfes auffindbar', code.every(Boolean))
 
-function knopfText({ offeneStaffeln, gemeldet, imLauf = [] }) {
+function knopfText({ offeneStaffeln, gemeldet, imLauf = [], vier = false, alleFrei = null }) {
   const knopf = { textContent: '', title: '', disabled: false, classList: { remove() {}, toggle() {}, add() {} } }
   const folgen = [
     { videoId: 1, seasonId: 'a', nummer: 1 },
     { videoId: 2, seasonId: 'a', nummer: 2 },
     { videoId: 3, seasonId: 'b', nummer: 1 },
+    ...(vier ? [{ videoId: 4, seasonId: 'b', nummer: 2 }, { videoId: 5, seasonId: 'c', nummer: 1 }, { videoId: 6, seasonId: 'c', nummer: 2 }, { videoId: 7, seasonId: 'd', nummer: 1 }, { videoId: 8, seasonId: 'd', nummer: 2 }] : []),
   ]
   const kontext = {
-    DURCHLAUF: { folgen, alleFolgen: folgen, knopf, laeuft: false, mehrfach: null, gemeldet: new Set(imLauf) },
+    DURCHLAUF: { folgen, alleFolgen: folgen, knopf, alleFrei, laeuft: false, mehrfach: null, gemeldet: new Set(imLauf) },
     MELDUNGEN: new Map([['1', { jeFolge: new Map(gemeldet.map((id) => [String(id), { am: '2026-10-20' }])) }]]),
     offeneTitel: offeneStaffeln ? { 1: { titel: 'T', staffeln: [{ nr: 1, offen: true, folgen: 2 }] } } : {},
     folgenFuerFilmErgaenzen: () => {},
@@ -96,13 +97,36 @@ if (k) {
   pruefe('nicht auf der Prüfliste, nichts gemeldet → „nichts offen“', k.textContent === 'Alle Staffeln · ✓ nichts offen', k.textContent)
   k = knopfText({ offeneStaffeln: false, gemeldet: [1, 2, 3] })
   pruefe('alles gemeldet → „2 Staffeln gemeldet“', k.textContent === 'Alle Staffeln · ✓ 2 Staffeln gemeldet', k.textContent)
-  pruefe('… mit dem Hinweis „Alles gemeldet.“', k.title === 'Alles gemeldet.', k.title)
+  pruefe('… mit dem Hinweis „Alles gemeldet.“', k.title.startsWith('Alles gemeldet.'), k.title)
   k = knopfText({ offeneStaffeln: false, gemeldet: [1, 2], imLauf: [3] })
   pruefe('im Durchgang gemeldet (nicht in MELDUNGEN) zählt', k.textContent === 'Alle Staffeln · ✓ 2 Staffeln gemeldet', k.textContent)
   k = knopfText({ offeneStaffeln: false, gemeldet: [1, 2] })
   pruefe('Teilmeldung: Hinweis nennt die Prüfliste', /Prüfliste/.test(k.title), k.title)
   k = knopfText({ offeneStaffeln: true, gemeldet: [] })
   pruefe('offene Staffel → Prüf-Beschriftung unverändert', k.textContent === 'Alle Staffeln · ▶ 4 Folgen prüfen (2 von 2 Staffeln offen)', k.textContent)
+}
+
+/* Black Clover: 4 Staffeln, 2 gemeldet, nichts auf der Prüfliste. */
+if (k) {
+  const vier = { offeneStaffeln: false, vier: true, gemeldet: [1, 2, 3, 4] }
+  k = knopfText(vier)
+  pruefe('4 Staffeln, 2 gemeldet, nicht auf der Prüfliste → gesperrt', k.disabled === true && /2 von 4 Staffeln gemeldet/.test(k.textContent), k.textContent)
+  pruefe('… der Hinweis nennt „↻ alle“', /↻ alle/.test(k.title), k.title)
+  k = knopfText({ ...vier, alleFrei: '1' })
+  pruefe('nach „↻ alle“ → 8 Folgen offen', k.textContent === 'Alle Staffeln · ▶ 8 Folgen prüfen (4 von 4 Staffeln offen)', k.textContent)
+  pruefe('… und der Knopf ist klickbar', k.disabled === false)
+  k = knopfText({ ...vier, alleFrei: '2' })
+  pruefe('„↻ alle“ einer anderen Reihe gibt nichts frei', k.disabled === true, k.textContent)
+  /* Der Knopf „↻ alle“ selbst setzt den Merker — nur in der Alle-Staffeln-Ansicht. */
+  const vergessen = (ansicht) => {
+    const D = { alleFrei: null, nochmalKnopf: null }
+    const kt = { DURCHLAUF: D, gemeinteReihe: () => 7, alleStaffelnAnsicht: () => ansicht, durchlaufKnopfZeigen() {}, console: { log() {} } }
+    vm.createContext(kt)
+    vm.runInContext(`${schneide('durchlaufStandVergessen')}\ndurchlaufStandVergessen()`, kt)
+    return D
+  }
+  pruefe('„↻ alle“ in Alle Folgen anzeigen → Merker für die Reihe', vergessen(true).alleFrei === '7')
+  pruefe('„↻ alle“ in einer einzelnen Staffel → kein Merker', vergessen(false).alleFrei === null)
 }
 
 if (fehler.length) {

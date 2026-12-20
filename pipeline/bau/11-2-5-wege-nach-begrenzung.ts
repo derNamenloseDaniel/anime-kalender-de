@@ -65,7 +65,7 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
       out[id] = e
       continue
     }
-    if (verworfen && !bestimmt && alle.length > 1 && titel && (reihen.nummer(titel) ?? 0) > 1) (verworfen.offen ??= new Set()).add(id)
+    if (verworfen && istOffenerRueckfall(bestimmt, alle, titel && reihen.nummer(titel))) (verworfen.offen ??= new Set()).add(id)
     /* Kauf und Leihe bleiben, außer bei einer Folgestaffel: dort gelten sie der ganzen Serie, nicht dieser Staffel. */
     const istKauf = (a: JwAngebot) => a.art === 'BUY' || a.art === 'RENT'
     const fuehrt = (ss: Staffel[], a: JwAngebot) => (istKauf(a) ? !folgestaffel : ss.some((s) => staffelFuehrt(s, a)))
@@ -80,6 +80,11 @@ export function mitStaffelTreffer(jw: Record<string, JwEintrag>, titles: Readonl
     }
   }
   return out
+}
+
+/** Eine Folgestaffel (Nummer über 1) ohne bestimmte JustWatch-Staffel bei mehreren möglichen: Sie behält alle Staffeln, und der Bau meldet sie als „nicht eindeutig“. */
+export function istOffenerRueckfall(bestimmt: boolean, alle: Staffel[], nummer: number | undefined): boolean {
+  return !bestimmt && alle.length > 1 && (nummer ?? 0) > 1
 }
 
 /** Zählt, was `mitStaffelTreffer` wegen der Staffel nicht übernimmt (Angebote, Kauf und Leihe einer Folgestaffel, Titel dazu), damit der Bau es meldet statt still zu verwerfen. */

@@ -157,6 +157,13 @@ async function rueckfallFaelle() {
   pruefe('Widerspruch (Platz 41 deutsch hinter Platz 31 ohne): kein Schritt, Widerspruch gemeldet', w.messen === undefined && Boolean(w.widerspruch), w)
 }
 
+/** Knopf-Texte beider Zweige (die Leiste liegt in einem Sandkasten-Objekt, darum Quelltext): Grenze und bisherige Annahme, Leerzeichen nach „geprüft:“. */
+function knopfFaelle() {
+  const quelle = readFileSync(`${__dirname}/netflix-leiste-zeigen.js`, 'utf8')
+  pruefe('Knopf mit Grenze: „✓ Grenze gemessen: … · n geprüft, m angenommen“', quelle.includes('`✓ Grenze gemessen: ${ang.grenze} · ${ang.gemessen.length} geprüft, ${ang.rest.length} angenommen`'))
+  pruefe('Knopf der bisherigen Annahme unverändert: „geprüft: deutsch · …“ mit Leerzeichen', quelle.includes("geprüft: ${ang.deutsch ? 'deutsch' : 'ohne Deutsch'} · `"))
+}
+
 function ergebnis() {
 
   console.log('')
@@ -173,6 +180,7 @@ async function haupt() {
   await staffelFaelle()
   await obergrenzeFaelle()
   await rueckfallFaelle()
+  knopfFaelle()
   ergebnis()
 }
 

@@ -157,7 +157,7 @@ export interface Schedule {
    * ist eine gepflegte Angabe mit Vorbehalt. Beides trägt das ≈, aber der
    * Hinweis daneben soll nicht dasselbe behaupten.
    */
-  episodeCountSource?: 'anisearch'
+  episodeCountSource?: 'anisearch' | 'cours'
 }
 
 export interface StreamLink {

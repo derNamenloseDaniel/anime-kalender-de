@@ -5,7 +5,8 @@ import { Tooltip } from '../ui.tsx'
 import { DeFlaggeZeichen } from '../de-flagge.tsx'
 import { folgeIstDeutsch } from './stream-bereiche.ts'
 import { SERIENBELEG_HINWEIS, serienbelegOhneFolgenbeleg } from '@shared/folgen-flagge.ts'
-import { staffelAbschnitte, staffelZeile, type StaffelZeile } from './folgen-staffeln.ts'
+import { staffelnVon, staffelZeile, type StaffelZeile } from './folgen-staffeln.ts'
+import type { CoursFakt } from '@shared/cours.ts'
 import type { FolgenZaehlung } from './antwort-regeln.ts'
 import { staffelZiele, type StaffelZiel } from '../../lib/staffel-ziele.ts'
 import { todayIso } from '@shared/time.ts'
@@ -33,6 +34,8 @@ interface Liste {
   s?: StaffelZeile[]
   /** Staffelnamen wörtlich aus `data/curated/*-staffeln.yaml`: `{ "1": "…" }`, nur für Staffeln mit Namen. */
   sn?: Record<string, string>
+  /** Cours-Tatsache (`data/curated/cours.yaml`): Reiter 1.1/1.2 statt einer Liste. */
+  c?: CoursFakt
   /** TOGGO-Seite je Staffel: `[Staffelnummer, Adresse]`. */
   tg?: [number, string][]
 }
@@ -149,7 +152,7 @@ export function FolgenBereich({ titleId, wege, erschienen, laufzeitImKopf, serie
   const folgen = liste?.f
   const ohneTitel = folgen !== undefined && folgen.length > 0 && folgen.every(([, titel]) => !titel)
   const deutsch = (nr: number) => folgeIstDeutsch(nr, liste?.de ?? [], wege)
-  const staffeln = staffelAbschnitte(liste?.s, folgen ?? [], liste?.de ?? [], deutsch)
+  const staffeln = staffelnVon(liste, folgen ?? [], deutsch)
   const gewaehlt = staffeln[paket]
   const anzahl = staffeln.length ? staffeln[staffeln.length - 1]!.bis : folgen?.length
   const pakete = staffeln.length || (folgen ? Math.ceil(folgen.length / PAKET) : 0)

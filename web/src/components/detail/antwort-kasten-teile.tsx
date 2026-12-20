@@ -6,6 +6,7 @@ import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
 import { pilleIstVollDeutsch } from './pille-schild.ts'
+import { PillenRaster } from './pille.tsx'
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
   pillen: ReactNode[]
@@ -15,7 +16,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
   T: (k: string, v?: Record<string, string | number>) => string
 }) {
   return (
-    <>
+    <PillenRaster.Provider value>
       {pillen.length > 0 && (
         <div className="mt-auto shrink-0 border-t border-ak-linie pt-2.5">
           {/*
@@ -23,28 +24,28 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
             verdeckte Pille sieht aus wie ein Fehler. Die Mindesthöhe verhindert Sprünge im Regelfall (`check:panel` misst sie).
           */}
           {/* `items-stretch`: Eine Pille ohne zweite Zeile wird so hoch wie ihre Nachbarn (Daniel, 19.09.2026, TOGGO neben RTL+). */}
-          <div className="flex flex-col pt-2">
+          <div className="flex flex-col">
             {mitBereichen ? (
               <div className="flex w-full flex-col gap-1.5">
                 {/* Jeder Bereich ein Kasten mit Reiter; „Kostenlos“ nur, wo es wirklich etwas umsonst gibt — sonst wäre er eine leere Behauptung. */}
                 {(['frei', 'abo', 'kauf', 'tv', 'unbekannt', 'sonst', 'offen'] as const).map((g) => {
                   const teil = pillen.filter((p) => gruppeVon(p) === g)
                   if (!teil.length) return null
-                  if (g === 'sonst') return <div key={g} className={`${pillenReihe(teil.length)} pt-2`}>{uebereinander(teil)}</div>
+                  if (g === 'sonst') return <div key={g} className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                   return (
                     <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={teil.every(pilleIstVollDeutsch) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
-                      <div className={pillenReihe(teil.length)}>{uebereinander(teil)}</div>
+                      <div className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                     </BereichKasten>
                   )
                 })}
               </div>
             ) : (
-              <div className={`${pillenReihe(pillen.length)} pt-2`}>{uebereinander(pillen)}</div>
+              <div className={PILLEN_RASTER}>{uebereinander(pillen)}</div>
             )}
           </div>
         </div>
       )}
-    </>
+    </PillenRaster.Provider>
   )
 }
 
@@ -151,21 +152,16 @@ export function KastenFakten({ fakten, anteil }: {
 }
 
 /**
- * Pillenreihe: 8 px zwischen den Pillen, 24 px zwischen den Zeilen. Die Blase ragt 14 px über die Pille, der Eckknopf 6 px darunter; zusammen 20 px,
- * 14 px reichten nicht (15.12.2026: Eckknopf der oberen Pille lag auf der „✓ Deutsch“-Blase der unteren). Über der ersten legt der Aufrufer Platz.
+ * **Kompaktes Raster** (Daniel, 20.12.2026: „pills verbrauchen viel platz und nutzen nicht kompletten verfügbaren platz“): gleich breite Pillen
+ * füllen die Zeile (`repeat(auto-fill, minmax(140px, 1fr))`): im Panel (456 px Innenbreite) drei Spalten, am Handy (316 bis 349 px) zwei.
+ * 10 px zwischen den Zeilen lassen dem Eckknopf (ragt 6 px unter die Pille) Platz; das Schild sitzt in der Pille, nicht mehr darüber.
  */
-const PILLEN_REIHE = 'flex flex-wrap items-start gap-x-2 gap-y-6'
-/**
- * Genau zwei Pillen (der häufigste Fall: zwei Anbieter) stehen ab 360 px nebeneinander und schrumpfen dabei gemeinsam (der Text bricht um),
- * statt untereinander zu stehen, obwohl rechts noch Platz ist (Daniel, 15.12.2026); schmaler stehen sie untereinander.
- */
-const ZWEI_NEBENEINANDER = 'flex flex-col items-start gap-x-2 gap-y-6 min-[360px]:flex-row min-[360px]:items-stretch min-[360px]:[&>*]:min-w-0 min-[360px]:[&>*]:shrink'
-const pillenReihe = (anzahl: number) => (anzahl === 2 ? ZWEI_NEBENEINANDER : PILLEN_REIHE)
+const PILLEN_RASTER = 'grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] items-stretch gap-x-1.5 gap-y-2.5'
 
 /** Frühere Pille über späterer (z-index absteigend): wo sich doch etwas berührt, deckt die vordere ab, nicht umgekehrt. Die Hülle ändert die Pillenbreite nicht (`min-w-0 max-w-full`); `flex` und `self-stretch` machen zwei Pillen einer Reihe gleich hoch (auch mit Tooltip-Hülle um den Link). */
 const uebereinander = (pillen: ReactNode[]): ReactNode[] =>
   pillen.map((p, i) => (
-    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className="relative flex min-w-0 max-w-full [&>div>:first-child]:self-stretch [&_span:has(>a)]:flex [&_span:has(>a)]:self-stretch [&_a]:self-stretch">
+    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className="relative flex min-w-0 max-w-full [&>div>:first-child]:self-stretch [&_span:has(>a)]:flex [&_span:has(>a)]:min-w-0 [&_span:has(>a)]:flex-1 [&_span:has(>a)]:self-stretch [&_a]:self-stretch">
       {p}
     </div>
   ))

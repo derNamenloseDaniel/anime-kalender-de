@@ -73,7 +73,7 @@ export function BereichKasten({ gruppe, text, hinweis, children }: { gruppe: Gru
       </span>
       {hinweis && <span data-kasten-hinweis className="pr-2 pt-0.5 text-right text-t5 text-ak-leise">{hinweis}</span>}
       </div>
-      <div className="px-1.5 pb-1.5 pt-3">{children}</div>
+      <div className="px-1.5 pb-1.5 pt-1.5">{children}</div>
     </div>
   )
 }

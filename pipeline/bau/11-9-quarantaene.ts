@@ -1,5 +1,6 @@
 import { warn } from '../lib/util.ts'
 import { ladeQuarantaene } from '../lib/quarantaene.ts'
+import { vermerkeGeteilteAdressen } from './geteilte-adressen.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import type { DataMeta, ZurueckgestellterTitel } from '../../shared/meta-typ.ts'
 
@@ -15,6 +16,8 @@ function entferne<T extends { titleId: number }>(liste: T[], ids: Set<number>): 
  * samt Releases und Terminen; der Rest des Datensatzes geht aus. Die Phase steht nach `schliesseWegeAb` und nicht nach `02-titel`:
  * Kuratierte Releases entstehen auch ohne Titel (`05-releases`), und erst ab `baueMeta` legt keine Phase mehr etwas an.
  * Zurück kommt nur, was wirklich entfernt wurde — ein Eintrag, den es nicht gab, landet nicht in `meta.json`.
+ * Danach zählt `sharedWith` neu: Der zurückgestellte Titel teilte Adressen mit anderen, deren Vermerk sonst „2“ sagte, wo nur noch einer teilt
+ * (Lauf 50648604635: Spy × Family 142838 gegen 140960, `check-geteilt-vermerk-bestand.ts` rot).
  */
 export function stelleZurueck(
   { titles, releases, events }: { titles: Map<number, Title>; releases: Release[]; events: ReleaseEvent[] },
@@ -29,6 +32,7 @@ export function stelleZurueck(
   const ids = new Set(ergebnis.map((e) => e.titleId))
   entferne(releases, ids)
   entferne(events, ids)
+  if (ids.size) vermerkeGeteilteAdressen(titles.values())
   if (ergebnis.length) warn(`${ergebnis.length} Titel zurückgestellt: ${[...ids].join(', ')}`)
   return ergebnis
 }

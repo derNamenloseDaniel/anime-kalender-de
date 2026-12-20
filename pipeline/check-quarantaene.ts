@@ -14,7 +14,7 @@ import { meldeNeueTreffer, neueTreffer, type Grenzen, type TrefferJeRegel } from
 import { REGELN } from './lib/kalender-plausibilitaet.ts'
 import { unbedingteAufrufe, type Aufruf } from './lib/unbedingte-aufrufe.ts'
 import type { TerminGedaechtnis, TerminVerlauf } from './lib/news-verlauf.ts'
-import type { DataMeta, Release, ReleaseEvent, Title } from '../shared/types.ts'
+import type { DataMeta, Release, ReleaseEvent, StreamLink, Title } from '../shared/types.ts'
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, ist?: unknown): void {
@@ -42,7 +42,7 @@ function mitProtokoll(f: () => void): string {
 
 // Phase: Titel 3 und 4 (Mitte) gehen samt Releases und Terminen, eine Kennung ohne Titel (99) kommt nicht in die Liste, ihre Releases und Termine bleiben.
 {
-  const titles = new Map([1, 2, 3, 4, 5].map((id) => [id, { id } as Title]))
+  const titles = new Map([1, 2, 3, 4, 5].map((id) => [id, { id, streams: [] } as unknown as Title]))
   const releases = [1, 3, 2, 99, 3, 4, 5].map((titleId, i) => ({ titleId, slug: `r${titleId}-${i}` }) as Release)
   const events = [3, 1, 99, 4, 2, 3].map((titleId, i) => ({ titleId, slug: `e${i}` }) as unknown as ReleaseEvent)
   const liste = [3, 99, 4].map((titleId) => ({ titleId, pruefung: 'p', grund: `g${titleId}` }))
@@ -57,6 +57,14 @@ function mitProtokoll(f: () => void): string {
   pruefe('stelleZurueck: Termine entfernt', gleich(events.map((e) => e.titleId), [1, 99, 2]), events)
   const leer = stelleZurueck({ titles, releases, events }, [])
   pruefe('stelleZurueck: leere Liste ändert nichts', !leer.length && titles.size === 3 && releases.length === 4 && events.length === 3)
+}
+
+// sharedWith zählt nach der Quarantäne neu: Titel 2 teilte eine Adresse mit dem zurückgestellten Titel 3 und trägt danach keinen Vermerk mehr.
+{
+  const weg = (): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/1', sharedWith: 2 }) as StreamLink
+  const titles = new Map([2, 3].map((id) => [id, { id, streams: [weg()] } as unknown as Title]))
+  stelleZurueck({ titles, releases: [], events: [] }, [{ titleId: 3, pruefung: 'p', grund: 'g' }])
+  pruefe('stelleZurueck: sharedWith des Übriggebliebenen neu gezählt', titles.get(2)!.streams[0]!.sharedWith === undefined, titles.get(2)!.streams)
 }
 
 // Meta: das Feld fehlt ohne Quarantäne (Leser unterscheiden „nichts zurückgestellt“ nicht von „alter Bestand“).
@@ -93,7 +101,7 @@ function mitProtokoll(f: () => void): string {
   process.env.BAU_QUARANTAENE = datei
   pruefe('ladeQuarantaene: liest die Datei aus der Variable', gleich(ladeQuarantaene().map((e) => e.titleId), [2, 4]))
   pruefe('ohneZurueckgestellte: ohne die zurückgestellten', gleich(ohneZurueckgestellte(titel).map((t) => t.id), [1, 3, 5]))
-  const phase = new Map(titel.map((t) => [t.id, t as Title]))
+  const phase = new Map(titel.map((t) => [t.id, { ...t, streams: [] } as unknown as Title]))
   stelleZurueck({ titles: phase, releases: [], events: [] })
   pruefe('stelleZurueck: ohne Liste die aus der Variable', gleich([...phase.keys()], [1, 3, 5]), [...phase.keys()])
   if (vorher === undefined) delete process.env.BAU_QUARANTAENE

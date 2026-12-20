@@ -26,7 +26,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
+export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
   name: ReactNode
   farbe?: string
   /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); ohne Ziel zeigt sie „Link folgt“ und ist kein Link. */
@@ -35,6 +35,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
   url?: string
   unten?: ReactNode
   titel?: string
+  titelKopf?: ReactNode // erste Zeile des Hinweises mit Hervorhebung (Nummernsprung), `titel` folgt darunter
   icon?: ReactNode
   /** Eine Ausgabe ohne deutschen Ton — sichtbar und anklickbar, aber durchgestrichen. */
   durchgestrichen?: boolean
@@ -80,7 +81,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, icon, durchgestric
       {inhalt}
     </span>
   )
-  const hinweis = titel
+  const hinweis = titelKopf ? <>{titelKopf}{titel}</> : titel
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className="min-w-0 max-w-full">
       {haupt}

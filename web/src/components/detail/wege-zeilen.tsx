@@ -5,6 +5,7 @@ import { DiscBereich } from './disc-bereich.tsx'
 import { TerminZeile } from './termin-zeile.tsx'
 import { wegZiel } from './pillen-ziel.ts'
 import { Pille, DubStatus, AbBlase } from './pille.tsx'
+import { nummernlueckeHinweis } from './nummernluecke-hinweis.tsx'
 import { istAnnahme, streamStatus, streamWegStatus } from './legende-zeilen.ts'
 import { DiscZeichen } from '../ui.tsx'
 import { AnbieterIcon, anbieterDatei } from '../../lib/anbieter-icon.tsx'
@@ -160,6 +161,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
             schlechter als eine kurze. Der Tooltip nennt beides:
             was fehlt, und wozu die Adresse sonst noch führt.
           */
+          titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}
           titel={
             [
               ...dubZeilen(s),

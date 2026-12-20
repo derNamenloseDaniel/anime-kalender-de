@@ -158,7 +158,7 @@ export function tabelle(css = readFileSync(CSS, 'utf8')) {
 const IMMER_TEXT = ['text', 'leise', 'sehr-leise', 'akzent-text', 'link']
 const IMMER_GRUND = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3']
 /** Jede Rolle, die `.ak-immer-dunkel` selbst setzen muss, mit dem Wert von `html.dark` (auch Rollen ohne Text-auf-Fläche-Paar). */
-export const IMMER_ROLLEN = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'rand', 'linie', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link', 'fokus', 'fehler', 'fehler-text']
+export const IMMER_ROLLEN = ['grund', 'flaeche', 'flaeche-2', 'flaeche-3', 'rand', 'linie', 'text', 'leise', 'sehr-leise', 'akzent-text', 'link', 'fokus', 'fehler', 'fehler-text', 'gut-text']
 const THEMEN = [['dunkel', 'html.dark'], ['hell', 'html:not(.dark)']]
 
 /**

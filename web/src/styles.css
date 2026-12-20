@@ -178,6 +178,7 @@ html.dark {
   --ak-fokus: #ff9e85;
   --ak-fehler: #fb7185;
   --ak-fehler-text: #fda4af;
+  --ak-gut-text: #4ade9f;
 }
 
 html:not(.dark) {

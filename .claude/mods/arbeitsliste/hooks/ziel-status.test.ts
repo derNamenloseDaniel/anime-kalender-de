@@ -1,6 +1,6 @@
 import { test, expect } from 'claude-code/testing'
 
-import { aenderung, kurzThema, lesePrs, zielZustand } from './ziel-status'
+import { ZIEL_JE_ORDNER, aenderung, kurzThema, lesePrs, zielZustand } from './ziel-status'
 import type { ZielPr } from './ziel-status'
 
 // Fester Zeitpunkt: 13.12.2026 16:45 Berlin.
@@ -54,6 +54,13 @@ test('Autonomie: frische In-Arbeit-Zeile, letzter Merge 30 h her = gelb (keine C
   // zwei Tage später: Zeile veraltet, keine Bewegung → rot
   const spaeter = zielZustand('2-autonomie', { ...k, jetzt: JETZT + 48 * STUNDE })
   expect([spaeter.status, spaeter.aktiv]).toEqual(['rot', null])
+})
+
+test('Token-Effizienz: Ordner 0 kennt Kennzeichen Token und Label ziel-token', () => {
+  expect(ZIEL_JE_ORDNER['0']).toEqual({ kennzeichen: 'Token', label: 'ziel-token' })
+  expect(zielZustand('0-token-effizienz', { ...k, prs: [] }).status).not.toBe('grau')
+  const z = zielZustand('0-token-effizienz', { ...k, prs: [pr(7, 'config: Lesestapel', 'ziel-token', 'MERGED', 2)] })
+  expect(z.status).toBe('aktiv')
 })
 
 test('Volle Daten: Merge < 24 h = grün; ohne PR: Als-Nächstes von heute = gelb; ohne frische Zeile = rot', () => {

@@ -52,7 +52,7 @@ export function bauerZweigAbweisung(zweig) {
  * Label `ziel-<name>`; gelesen vom Ziele-Kasten des Mods arbeitsliste (zuletzt, aktiv, Kugelfarbe). Die Kategorie gibt den Standard,
  * `PR_ZIEL` (daten, autonomie, fehlerfrei, schnell-live, keins) überschreibt ihn. Automatik-Zweige (Sammler, Bilder …) bekommen keins.
  */
-export const ZIELE = ['daten', 'autonomie', 'fehlerfrei', 'schnell-live', 'keins']
+export const ZIELE = ['token', 'daten', 'autonomie', 'fehlerfrei', 'schnell-live', 'keins']
 export const ZIEL_JE_KATEGORIE = {
   feat: 'keins',
   fix: 'fehlerfrei',

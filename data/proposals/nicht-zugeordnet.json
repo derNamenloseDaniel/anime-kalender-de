@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-19",
+  "stand": "2026-12-20",
   "eintraege": [
     {
       "titel": "Danganronpa 3 – Future & Despair",
@@ -9,6 +9,16 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Berserk – Part 2",
+      "artikel": "https://www.anime2you.de/news/1088208/streaming-guide-52-2026/",
+      "tag": "2026-12-24",
+      "anbieter": [
+        "aniverse"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Jujutsu Kaisen: Der versteckte Schatz / Der verdorbene Schatz",

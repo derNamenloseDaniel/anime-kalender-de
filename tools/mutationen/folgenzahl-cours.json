@@ -11,7 +11,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 21,
+        "zeile": 22,
         "suche": "{ 1: 12,",
         "ersetze": "{ 1: 13,"
       }
@@ -25,7 +25,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 21,
+        "zeile": 22,
         "suche": "2: 24,",
         "ersetze": "2: 25,"
       }
@@ -39,7 +39,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 21,
+        "zeile": 22,
         "suche": "3: 36,",
         "ersetze": "3: 35,"
       }
@@ -53,7 +53,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 21,
+        "zeile": 22,
         "suche": "4: 50 }",
         "ersetze": "4: 51 }"
       }
@@ -67,7 +67,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 25,
+        "zeile": 26,
         "suche": "return geteilt ? COURS_FOLGEN[1]",
         "ersetze": "return false ? COURS_FOLGEN[1]"
       }
@@ -81,7 +81,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 25,
+        "zeile": 26,
         "suche": "geteilt ? COURS_FOLGEN[1] :",
         "ersetze": "geteilt ? COURS_FOLGEN[2] :"
       }
@@ -95,7 +95,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 33,
+        "zeile": 34,
         "suche": "!s.episodeCountAssumed || ",
         "ersetze": ""
       }
@@ -109,7 +109,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 33,
+        "zeile": 34,
         "suche": "s.episodeCountSource !== 'cours' || ",
         "ersetze": ""
       }
@@ -123,7 +123,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 34,
+        "zeile": 35,
         "suche": "c.anzahl === 1 ? 'Cour' : 'Cours'",
         "ersetze": "'Cours'"
       }
@@ -137,7 +137,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 35,
+        "zeile": 36,
         "suche": " – Cour 2 ohne Termin",
         "ersetze": ""
       }
@@ -151,7 +151,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 35,
+        "zeile": 36,
         "suche": "datumDe(c.datum)",
         "ersetze": "c.datum"
       }
@@ -165,7 +165,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 49,
+        "zeile": 50,
         "suche": "if (s.episodeCount && !s.episodeCountAssumed) return false",
         "ersetze": ""
       }
@@ -179,7 +179,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 49,
+        "zeile": 50,
         "suche": "if (s.episodeCount && !s.episodeCountAssumed)",
         "ersetze": "if (s.episodeCount)"
       }
@@ -193,7 +193,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 50,
+        "zeile": 51,
         "suche": ", mindestens)",
         "ersetze": ", 0)"
       }
@@ -207,7 +207,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 50,
+        "zeile": 51,
         "suche": "Math.max(coursFolgenzahl",
         "ersetze": "Math.min(coursFolgenzahl"
       }
@@ -221,7 +221,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 51,
+        "zeile": 52,
         "suche": "s.episodeCountAssumed = true",
         "ersetze": "s.episodeCountAssumed = false"
       }
@@ -235,7 +235,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 52,
+        "zeile": 53,
         "suche": "s.episodeCountSource = 'cours'",
         "ersetze": ""
       }
@@ -249,7 +249,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 53,
+        "zeile": 54,
         "suche": "s.cours = aussage",
         "ersetze": ""
       }
@@ -263,7 +263,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 61,
+        "zeile": 62,
         "suche": "(r.schedule.episodeCountAssumed && r.schedule.episodeCountSource === 'cours')",
         "ersetze": "true"
       }
@@ -277,7 +277,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 61,
+        "zeile": 62,
         "suche": "r.schedule.episodeCountSource === 'cours'",
         "ersetze": "r.schedule.episodeCountSource !== 'xx'"
       }
@@ -291,7 +291,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 62,
+        "zeile": 63,
         "suche": "delete r.schedule.cours",
         "ersetze": ""
       }
@@ -305,7 +305,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 74,
+        "zeile": 75,
         "suche": "!laufend || ",
         "ersetze": ""
       }
@@ -319,7 +319,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 74,
+        "zeile": 75,
         "suche": " || unabhaengigBestaetigt",
         "ersetze": ""
       }
@@ -333,7 +333,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 75,
+        "zeile": 76,
         "suche": "zahl > gesendet + 1",
         "ersetze": "zahl > gesendet"
       }
@@ -347,7 +347,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 75,
+        "zeile": 76,
         "suche": "zahl > gesendet + 1",
         "ersetze": "zahl > gesendet + 2"
       }
@@ -361,7 +361,7 @@
     "aenderungen": [
       {
         "datei": "shared/folgenzahl-cours.ts",
-        "zeile": 75,
+        "zeile": 76,
         "suche": "zahl > gesendet + 1",
         "ersetze": "zahl >= gesendet + 1"
       }
@@ -515,7 +515,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/05-releases.ts",
-        "zeile": 68,
+        "zeile": 69,
         "suche": "if (aussage && wendeCoursAn(",
         "ersetze": "if (false && wendeCoursAn("
       }

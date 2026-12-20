@@ -158,10 +158,13 @@ export function KastenFakten({ fakten, anteil }: {
  */
 const PILLEN_RASTER = 'grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] items-stretch gap-x-1.5 gap-y-2.5'
 
+/** Eine Pille oder Terminzeile gehört in eine Rasterzelle; alles andere (der Disc-Bereich) füllt die ganze Zeile. */
+const istRasterzelle = (p: ReactNode): boolean => isValidElement(p) && ('name' in (p.props as object) || 'release' in (p.props as object))
+
 /** Frühere Pille über späterer (z-index absteigend): wo sich doch etwas berührt, deckt die vordere ab, nicht umgekehrt. Die Hülle ändert die Pillenbreite nicht (`min-w-0 max-w-full`); `flex` und `self-stretch` machen zwei Pillen einer Reihe gleich hoch (auch mit Tooltip-Hülle um den Link). */
 const uebereinander = (pillen: ReactNode[]): ReactNode[] =>
   pillen.map((p, i) => (
-    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className="relative flex min-w-0 max-w-full [&>div>:first-child]:self-stretch [&_span:has(>a)]:flex [&_span:has(>a)]:min-w-0 [&_span:has(>a)]:flex-1 [&_span:has(>a)]:self-stretch [&_a]:self-stretch">
+    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className={`relative flex min-w-0 max-w-full ${istRasterzelle(p) ? '' : 'col-span-full'} [&>div>:first-child]:self-stretch [&_span:has(>a)]:flex [&_span:has(>a)]:min-w-0 [&_span:has(>a)]:flex-1 [&_span:has(>a)]:self-stretch [&_a]:self-stretch`}>
       {p}
     </div>
   ))

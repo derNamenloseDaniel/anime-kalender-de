@@ -62,6 +62,7 @@ pruefe('alle voll deutsch: „alle mit deutscher Synchro“ einmal', kasten([pil
 pruefe('eine einzige Pille: „mit deutscher Synchro“ ohne „alle“', /data-kasten-hinweis[^>]*>mit deutscher Synchro</.test(kasten([pille('A', true)])))
 pruefe('eine weicht ab: kein Satz', !kasten([pille('A', true), pille('B', false)]).includes('deutscher Synchro'))
 pruefe('Pille ohne Angabe zählt nicht als deutsch', !kasten([pille('A', true), pille('B', undefined)]).includes('deutscher Synchro'))
+pruefe('ein Element, das keine Pille ist (Disc-Bereich), füllt die ganze Rasterzeile', kasten([createElement('div', { key: 'disc' }) as never]).includes('col-span-full') && !kasten([pille('A', true)]).includes('col-span-full'))
 pruefe('Terminzeile mit deutscher Fassung zählt als deutsch', pilleIstVollDeutsch({ props: { deutsch: { folgen: '1 Fg.' } } }) && !pilleIstVollDeutsch({ props: {} }) && !pilleIstVollDeutsch(null))
 
 console.log('\nVerdrahtung (echte Zeilen und echter Kasten):')

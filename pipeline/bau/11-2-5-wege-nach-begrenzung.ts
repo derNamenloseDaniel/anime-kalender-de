@@ -4,6 +4,7 @@ import { type Title } from '../../shared/types.ts'
 import { moeglicheStaffeln, staffelFuehrt, staffelNachNummer, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { staffelDesTitels } from './widerlegung-staffel.ts'
 import { ergaenzeWegeOhneWeg, type JwAngebot, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
+import { crKatalogNeinAusDateien } from '../lib/cr-katalog-nein.ts'
 import { folgestaffelBilanz, folgestaffelZeile, mitFolgestaffelEintraegen, neueFolgestaffelIds, wegeZahlen } from './11-2-6-folgestaffel-eintraege.ts'
 
 /** Kennungen der Titel, die gerade mindestens einen Stream tragen. */
@@ -36,7 +37,7 @@ export function ergaenzeWegeNachBegrenzung({ titles, hatteStream, tmdbMehrdeutig
   log(staffelVerworfenZeile('nach der Begrenzung', verworfen))
   const jw = mitFolgestaffelEintraegen(basis, titles)
   const vorher = wegeZahlen(neueFolgestaffelIds(basis, jw).filter((id) => verloren.has(Number(id))), titles)
-  ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot })
+  ergaenzeWegeOhneWeg({ titles: verloren, jw, handNein: new Set<string>(), tmdbMehrdeutig, istTot, crNein: crKatalogNeinAusDateien() })
   log(folgestaffelZeile('nach der Begrenzung', folgestaffelBilanz(vorher, titles)))
 }
 

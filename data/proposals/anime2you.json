@@ -1,15 +1,32 @@
 {
-  "scrapedAt": "2026-12-20T04:01:55.357Z",
+  "scrapedAt": "2026-12-20T05:03:26.457Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "schon in einem Rubrik-Feed gelesen": 5,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Nur heute: Zahlreiche »Dangers in My Heart«-Produkte zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1087117/akiba-pass-shop-dangers-in-my-heart-aktion/",
+      "publishedAt": "2026-12-20",
+      "category": "disc",
+      "platforms": [
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-20",
+          "context": "in My Heart«. Die darin enthaltenen Angebote gelten ausschließlich am 20. Dezember 2026 bis 23:59 Uhr. 14 Produkte zu Sonderpreisen Reduzier"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Simulcast-Termin von »Kagurabachi« auf Crunchyroll steht fest + Trailer",
       "articleUrl": "https://www.anime2you.de/news/1087365/kagurabachi-simulcast-termin/",

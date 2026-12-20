@@ -73,6 +73,9 @@ export function zielLabel(zweig, ausdruecklich = '') {
     if (!ZIELE.includes(w)) throw new Error(`PR_ZIEL „${w}“ unbekannt; erlaubt: ${ZIELE.join(', ')}`)
     return `ziel-${w}`
   }
+  // Patch Notes beschreiben Änderungen an der Webseite, nicht den Titelbestand (Daniel 20.12.2026): nie ein Ziel, gleich welcher Vorsatz
+  // (die Routine nennt ihren Zweig seit 10.12. data/patchnotes-<Datum>; zehn PRs landeten so bei „Volle Daten“).
+  if (/(^|\/)patchnotes[-/]/.test(zweig)) return 'ziel-keins'
   return `ziel-${ZIEL_JE_KATEGORIE[vorsatz(zweig) ?? ''] ?? 'keins'}`
 }
 

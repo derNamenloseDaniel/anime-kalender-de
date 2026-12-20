@@ -1,0 +1,18 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:36 aniSearch-Herkunft nicht mehr erkannt", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 36, "suche": "s.episodeCountSource === 'anisearch'", "ersetze": "false" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:38 Pauschale 12 nicht mehr erkannt", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 38, "suche": "s.episodeCount === 12", "ersetze": "s.episodeCount === 13" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:46 Batch-Art nicht mehr erkannt", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 46, "suche": "r.releaseType === 'batch' ||", "ersetze": "false ||" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:57 Termine vor heute zählen mit", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 57, "suche": "e.date < heute ||", "ersetze": "false ||" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:57 heute selbst zählt nicht", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 57, "suche": "e.date < heute", "ersetze": "e.date <= heute" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:57 Termine nach dem Fenster zählen mit", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 57, "suche": "|| e.date > bis", "ersetze": "|| false" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:57 letzter Fenstertag zählt nicht", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 57, "suche": "e.date > bis", "ersetze": "e.date >= bis" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:66 Fernsehen zählt die Gesamtzahl mit", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 66, "suche": "r.platform === 'tv' ? [] :", "ersetze": "" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:66 Zahl-Fund ohne Annahme-Marke", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 66, "suche": "im.filter((e) => e.episodeCountAssumed)", "ersetze": "im" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:67 Tag-Fund auch mit Uhrzeit", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 67, "suche": "e.estimated && !e.time", "ersetze": "e.estimated" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:67 Tag-Fund ohne geschätzten Tag", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 67, "suche": "e.estimated && !e.time", "ersetze": "!e.time" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:69 leerer Fund wird gemeldet", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 69, "suche": "if (!liste.length) return", "ersetze": "" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:70 erster Tag ist der späteste", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 70, "suche": ".sort()[0]!", "ersetze": ".sort().at(-1)!" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:70 Terminzahl immer eins", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 70, "suche": "termine: liste.length,", "ersetze": "termine: 1," }], "tests": ["npx tsx tools/ca-termine.test.mjs"] },
+  { "name": "ca-termine:75 Nenner zählt alle Releases", "aenderungen": [{ "datei": "pipeline/lib/ca-termine.ts", "zeile": 75, "suche": "geprueft: nachSlug.size", "ersetze": "geprueft: releases.length" }], "tests": ["npx tsx tools/ca-termine.test.mjs"] }
+]

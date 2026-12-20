@@ -30,7 +30,7 @@ function lauf(namen: string[]): Lauf {
   const wurzel = mkdtempSync(join(tmpdir(), 'remake-zaehlung-bestand-'))
   try {
     mkdirSync(join(wurzel, 'public/data'), { recursive: true })
-    symlinkSync(join(REPO, 'data'), join(wurzel, 'data'))
+    symlinkSync(join(REPO, 'data'), join(wurzel, 'data'), 'junction')
     writeFileSync(join(wurzel, 'public/data/franchises.json'), JSON.stringify(Object.fromEntries(namen.map((name, i) => [i * 10 + 1, reihe(i * 10 + 1, name)]))))
     writeFileSync(join(wurzel, 'public/data/titles.json'), '[]')
     writeFileSync(join(wurzel, 'public/data/ohne-synchro.json'), '[]')

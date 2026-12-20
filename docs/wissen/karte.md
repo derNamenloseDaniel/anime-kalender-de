@@ -40,7 +40,7 @@ Reihenfolge im Bau (`pipeline/bau/phasenfolge.ts`, Bilanz je Phase in `phasen-bi
 | `web/src/` | React-App: `App.tsx`, `components/` (Kalender in `kalender/`, Panel in `detail/`), `lib/` | 436 Dateien, 36,9 k Zeilen |
 | `worker/` | Cloudflare Worker `src/index.ts` (Routen), D1-Migrationen, Mail, Push, Beleg-Ablage (R2) | 106 Dateien, 11,1 k Zeilen |
 | `extension/` | Chrome-Erweiterung (Manifest v3), `amazon.js` 7,8 k, `melder.js` 5,4 k Zeilen | 241 Dateien, 61,4 k Zeilen |
-| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`; `node tools/wissen-pfade.mjs` prüft Pfade und Links in `docs/wissen/`, `docs/konzept/` und den Wurzel-`.md` gegen das Repo; Gate in `check:logic`, Ratsche `tools/wissen-pfade-grenze.json`) | 1.463 Dateien, 177 k Zeilen (getrackte .ts/.mjs/.js) |
+| `tools/` | Prüf-/Messskripte, Umbauhelfer (`bau-vergleich.mjs`, `reihen-vergleich.mjs`, `modul-umzug.mjs`, `erweiterung-leser.mjs`; `wissen-pfade.mjs` prüft Pfade/Links in `docs/wissen/`, `docs/konzept/` und Wurzel-`.md`; Gate in `check:logic`, Ratsche `tools/wissen-pfade-grenze.json`) | 1.463 Dateien, 177 k Zeilen (getrackte .ts/.mjs/.js) |
 | `data/` | Rohdaten, Gedächtnis, Handbelege (18.12.2026: 36.935 getrackte Dateien, 19,9 MB) — nie ausgeliefert | |
 | `public/` | Ausgeliefertes: `data/`, `og/` (Link-Bilder), Icons, `sw.js`, `404.html` | 107 MB getrackt, 6.780 Dateien |
 | `docs/` | `wissen/*` (Chronik je Thema, 39 .md, 20 k Zeilen, 18.12.2026), `recherche-*`, `messung-*`, `archiv/` | |

@@ -342,6 +342,32 @@ export default [
     },
   },
   {
+    // Die Namen aus `melder.js`, die die Leiste des Durchlaufs über `with (welt)` erreicht (`AK_LEISTE_WELT`, in melder.js gefüllt).
+    files: ['**/netflix-leiste-zeigen.js'],
+    languageOptions: {
+      globals: {
+        DURCHLAUF: 'readonly',
+        MELDUNGEN: 'readonly',
+        alsBereiche: 'readonly',
+        durchlaufAuftrag: 'readonly',
+        durchlaufOffen: 'readonly',
+        folgenJeStaffel: 'readonly',
+        geladeneZustaende: 'readonly',
+        gemeinteReihe: 'readonly',
+        grenzeUebernehmen: 'readonly',
+        netflixDebugZeile: 'readonly',
+        netflixKasten: 'readonly',
+        offeneGruppen: 'readonly',
+        schutzflaecheZeigen: 'readonly',
+        selbstAn: 'readonly',
+        staffelnDerGruppe: 'readonly',
+        taktTun: 'readonly',
+        zustandZeilen: 'readonly',
+      },
+    },
+    rules: { 'no-undef': 'error' },
+  },
+  {
     // Der Name aus `amazon.js`, den die Debug-Leiste über `with (welt)` erreicht (`AK_DEBUGLEISTE_WELT`, in amazon.js gefüllt).
     files: ['**/amazon-debugleiste.js'],
     languageOptions: { globals: { berichtHerunterladen: 'readonly' } },

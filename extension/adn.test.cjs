@@ -22,6 +22,7 @@ const pruefe = (name, bedingung, gefunden) => {
 /** Der Leser allein, ohne Seite. */
 const kontext = vm.createContext({ globalThis: null, setTimeout })
 kontext.globalThis = kontext
+vm.runInContext(lies('roh-folge.js'), kontext)
 vm.runInContext(lies('adn-leser.js'), kontext)
 const L = kontext.AK_ADN_LESER
 const ordne = (fall) => L.ordne(F[fall].videos)
@@ -104,6 +105,12 @@ const m = L.meldung(serie, 'https://animationdigitalnetwork.com/de/video/1375-do
 pruefe('Anbieter adn, gemessen, Verfügbarkeit und Sprache getrennt', m.plattform === 'adn' && m.art === 'gemessen' && m.vorhanden === 'ja' && m.ton_de === 'ja')
 pruefe('Genau eine Rohfolge (liegt in der Meldungszeile, nicht in prime_folge)', m.rohfolgen.length === 1 && m.rohfolgen[0].gti === '31276')
 pruefe('Rohfolge trägt die Staffelzählung von ADN (reference)', m.rohfolgen[0].roh.referenz === 'dorohedoro_tv2_0001')
+const rf = m.rohfolgen[0]
+pruefe('Rohfolge: Anbieter-Staffel als Kennung und Name, Nummer, Titel, Ton, Untertitel in eigenen Feldern', rf.staffelNr === 2 && rf.staffelText === '2' && rf.nummer === 13 && typeof rf.titel === 'string' && rf.titel.length > 0 && Array.isArray(rf.sprachen) && Array.isArray(rf.untertitel), rf)
+pruefe('Rohfolge: Ton, Titel, Nummer, Staffel gemessen (ADN antwortet je Video) → nicht angenommen; Untertitel nur gemessen, wenn ADN sie nennt', rf.roh.gemessen === true && rf.roh.angenommen === false && ['staffel', 'nummer', 'titel', 'ton'].every((f) => rf.roh.felder[f]) && rf.roh.felder.untertitel === (rf.untertitel.length > 0), rf.roh)
+const mitUt = Object.keys(F).flatMap((k) => L.ordne(F[k].videos).zeilen).find((z) => z.untertitel.length > 0)
+pruefe('Gegenprobe: Folge mit vostde → Untertitel de, gemessen', mitUt && L.meldung(serie, 'u', mitUt).rohfolgen[0].roh.felder.untertitel === true && L.meldung(serie, 'u', mitUt).rohfolgen[0].untertitel[0] === 'de')
+pruefe('Rohfolge: die Sprachangabe von ADN steht unverändert dabei', Array.isArray(rf.roh.languages) && rf.roh.languages.length > 0, rf.roh)
 pruefe('Folge und Nummer', m.folge === 'Dorohedoro - Folge 13' && m.folge_nr === 13 && m.staffel === 2)
 pruefe('Keine Kontodaten in der Meldung', !/@|token|e-?mail|account|profil/i.test(JSON.stringify(m)))
 pruefe('„nicht im Angebot" ist vorhanden: nein ohne ton_de', (() => {
@@ -128,6 +135,15 @@ async function schnittstelleUndSeite() {
   pruefe('99 Videos: ein Aufruf', eine.aufrufe.length === 1 && eine.r.videos.length === 99)
   const zwei = await seiten([100, 20])
   pruefe('Gegenprobe: 100 Videos → zweite Seite mit offset=100', zwei.aufrufe.length === 2 && zwei.aufrufe[1].url.endsWith('limit=100&offset=100') && zwei.r.videos.length === 120)
+  /* Randlücke: genau ein Vielfaches der Seitengröße — die letzte Folge darf nicht an der Grenze hängen bleiben. */
+  const genau = await seiten([100, 100, 0])
+  pruefe('Genau 200 Videos: dritter Aufruf bestätigt das Ende, alle 200 da', genau.aufrufe.length === 3 && genau.r.videos.length === 200 && !genau.r.fehler)
+  const rand = await seiten([100, 1])
+  pruefe('101 Videos: das hundertundeinte (letzte) ist dabei', rand.r.videos.length === 101 && rand.r.videos.at(-1).id === 2000)
+  const ohneEnde = await seiten(Array(30).fill(100))
+  pruefe('Gegenprobe: nie ein Ende → Fehler statt „alle", keine stille Kappung', typeof ohneEnde.r.fehler === 'string' && !ohneEnde.r.videos, ohneEnde.r)
+  const zweitausend = await seiten(Array(20).fill(100))
+  pruefe("Genau 2000 Videos (20 volle Seiten, kein Ende gemeldet): Fehler, bekannte konservative Grenze, nie eine stille Teilliste", typeof zweitausend.r.fehler === "string" && zweitausend.aufrufe.length === 20, zweitausend.aufrufe.length)
   pruefe('Kopfzeilen wie die Seite: deutscher Katalog', eine.aufrufe[0].init.headers['x-target-distribution'] === 'de' && eine.aufrufe[0].init.headers['x-source'] === 'Web')
   const nichts = await seiten([], 404)
   pruefe('404 → nicht im Angebot', nichts.r.nichtImAngebot === true)
@@ -201,7 +217,7 @@ async function kastenLauf(fall, apiStatus = 200, gemeldet = [], postAntwort = al
     akBerichtSchalter: () => ({}),
   })
   k.globalThis = k
-  for (const datei of ['titel-bindung.js', 'disney-netz.js', 'melde-sperre.js', 'adn-leser.js', 'adn-senden.js', 'adn.js']) vm.runInContext(lies(datei), k, { filename: datei })
+  for (const datei of ['titel-bindung.js', 'disney-netz.js', 'melde-sperre.js', 'roh-folge.js', 'adn-leser.js', 'adn-senden.js', 'adn.js']) vm.runInContext(lies(datei), k, { filename: datei })
   await new Promise((fertig) => setTimeout(fertig, 50))
   return { gesendet, knopf: knoepfe[0], alle: knoepfe, k }
 }

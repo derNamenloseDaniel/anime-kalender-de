@@ -154,6 +154,7 @@
         "prime-such-bruecke.js",
         "prime-region.js",
         "prime-treffer-kopf.js",
+        "roh-folge.js",
         "prime-meldung-koerper.js",
         "prime-seitentitel.js",
         "prime-titel-abgleich.js",
@@ -202,6 +203,7 @@
         "disney-stand-ziele.js",
         "disney-netz.js",
         "netflix-uebernahme.js",
+        "roh-folge.js",
         "disney-sammel.js",
         "disney-staffeln.js",
         "disney-beantwortet.js",
@@ -230,6 +232,7 @@
         "titel-bindung.js",
         "melde-sperre.js",
         "disney-netz.js",
+        "roh-folge.js",
         "adn-leser.js",
         "adn-senden.js",
         "adn.js"

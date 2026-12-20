@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "for t in roh-folge disney-roh-meldung; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/roh-folge.js:35 Bedingung umgedreht (Nummer ohne Wert zählt als gemessen)",
+    "aenderungen": [
+      {
+        "datei": "extension/roh-folge.js",
+        "zeile": 35,
+        "suche": "if (!gelesen(f.nummer)) felder.nummer = false",
+        "ersetze": "if (gelesen(f.nummer)) felder.nummer = false"
+      }
+    ],
+    "tests": [
+      "for t in roh-folge disney-roh-meldung; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/roh-folge.js:38 Bedingung umgedreht (Ton ohne Sprachen zählt als gemessen)",
+    "aenderungen": [
+      {
+        "datei": "extension/roh-folge.js",
+        "zeile": 38,
+        "suche": "if (!gelesen(f.sprachen)) felder.ton = false",
+        "ersetze": "if (gelesen(f.sprachen)) felder.ton = false"
+      }
+    ],
+    "tests": [
+      "for t in roh-folge disney-roh-meldung; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/roh-folge.js:40 Ton gemessen ↔ angenommen vertauscht",
+    "aenderungen": [
+      {
+        "datei": "extension/roh-folge.js",
+        "zeile": 40,
+        "suche": "const gemessen = felder.ton",
+        "ersetze": "const gemessen = !felder.ton"
+      }
+    ],
+    "tests": [
+      "for t in roh-folge disney-roh-meldung; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/roh-folge.js:17 undefined zählt als gelesen",
+    "aenderungen": [
+      {
+        "datei": "extension/roh-folge.js",
+        "zeile": 17,
+        "suche": "wert !== null && wert !== undefined",
+        "ersetze": "wert !== null"
+      }
+    ],
+    "tests": [
+      "for t in roh-folge disney-roh-meldung; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/roh-folge.js:71 Disney-Ton de ja ↔ nein vertauscht",
+    "aenderungen": [
+      {
+        "datei": "extension/roh-folge.js",
+        "zeile": 71,
+        "suche": "r.sprachen.includes('de') ? 'ja' : 'nein'",
+        "ersetze": "r.sprachen.includes('de') ? 'nein' : 'ja'"
+      }
+    ],
+    "tests": [
+      "for t in roh-folge disney-roh-meldung; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  }
+]

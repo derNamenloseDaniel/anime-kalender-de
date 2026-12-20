@@ -19,6 +19,7 @@ const QUELLEN = [
   'prime-stand-ziele.js',
   'prime-durchgang-suche.js',
   'prime-region.js',
+  'roh-folge.js',
   'prime-meldung-koerper.js',
   'prime-seitentitel.js',
   'prime-titel-abgleich.js',

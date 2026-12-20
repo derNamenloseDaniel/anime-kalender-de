@@ -108,17 +108,19 @@
    * **Eine Folge, vollständig** — Daniel am 25.08.2026: „wir sammeln ab jetzt
    * infos pro episode." Jedes Feld kommt unverändert aus der Antwort.
    */
-  function folgeAusDetail(folge) {
+  function folgeAusDetail(folge, roh = false) {
     const d = folge?.detail
-    if (!d || !Number.isFinite(d.episodeNumber)) return null
+    /* Die Rohliste behält auch Folgen ohne Nummer (Specials, Zugaben): sie gehören 1:1 in den Bestand. */
+    if (!d || (!roh && !Number.isFinite(d.episodeNumber))) return null
     return {
-      nummer: d.episodeNumber,
+      nummer: Number.isFinite(d.episodeNumber) ? d.episodeNumber : null,
       kennung: folge.titleID ?? null,
       gti: folge.self?.compactGTI ?? null,
       titel: d.title ?? null,
       beschreibung: d.synopsis ?? null,
       sprachen: namenAus(d.audioTracks ?? []),
-      untertitel: Array.isArray(d.subtitles) ? d.subtitles : [],
+      /* `null` = Amazon nennt kein Untertitelfeld (nicht gelesen), `[]` = gelesen, keine. */
+      untertitel: Array.isArray(d.subtitles) ? d.subtitles : null,
       dauerSek: Number.isFinite(d.duration) ? d.duration : null,
       laufzeit: d.runtime ?? null,
       erschienen: d.releaseDate ?? null,
@@ -161,7 +163,8 @@
     const koepfe = { ...(oben.detail?.detail ?? {}), ...(oben.detail?.headerDetail ?? {}) }
     const kopf = koepfe[kennung] ?? Object.values(oben.detail?.headerDetail ?? {})[0] ?? Object.values(koepfe).find((x) => x?.audioTracks?.length)
     if (!kopf) return null
-    return { ...seiteAusKopf(kennung, koepfe, kopf, oben), folgen: folgenAusHydration(unten) }
+    const rohAlle = folgenAusHydration(unten, true)
+    return { ...seiteAusKopf(kennung, koepfe, kopf, oben), folgen: rohAlle.filter((f) => Number.isFinite(f.nummer)), rohAlle }
   }
 
   /**
@@ -225,11 +228,11 @@
   }
 
   /** Die Folgen aus dem unteren Teil des Blocks. */
-  function folgenAusHydration(unten) {
+  function folgenAusHydration(unten, roh = false) {
     const folgen = []
     for (const [asin, e] of Object.entries(unten?.detail?.detail ?? {})) {
       /* Der Eintrag der Staffel selbst steht mit drin — er ist keine Folge. */
-      if (e?.titleType !== 'episode' || !Number.isFinite(e.episodeNumber)) continue
+      if (e?.titleType !== 'episode' || (!roh && !Number.isFinite(e.episodeNumber))) continue
       folgen.push(folgeAusEintrag(asin, e, unten))
     }
     return folgen
@@ -248,12 +251,12 @@
     const meldung = (aktion?.primaryActions ?? []).map((a) => a?.payload?.message?.message?.string ?? '').find(Boolean)
     const gesperrt = arten.length > 0 && arten.every((a) => a === 'MESSAGE')
     return {
-      nummer: e.episodeNumber,
+      nummer: Number.isFinite(e.episodeNumber) ? e.episodeNumber : null,
       kennung: asin,
       titel: e.title ?? null,
       beschreibung: e.synopsis ?? null,
       sprachen: namenAus(e.audioTracks ?? []),
-      untertitel: Array.isArray(e.subtitles) ? e.subtitles : [],
+      untertitel: Array.isArray(e.subtitles) ? e.subtitles : null,
       dauerSek: Number.isFinite(e.duration) ? e.duration : null,
       laufzeit: e.runtime || null,
       erschienen: e.releaseDate ?? null,
@@ -326,6 +329,8 @@
       adresse: location.pathname + location.search,
       seite: null,
       folgen: new Map(),
+      /* Alle Folgen, wie Amazon sie führt — auch ohne Nummer oder mit einer Nummer, die schon eine andere Folge trägt. Schlüssel: Kennung, sonst gti. */
+      rohAlle: new Map(),
       gesamt: null,
       titleID: null,
       tokens: new Set(),
@@ -368,11 +373,24 @@
     }
   }
 
+  /** Die Rohliste: je Kennung eine Folge; eine leere Tonspurliste überschreibt keine gefüllte (wie `uebernehmen`). */
+  function rohMerken(z, liste) {
+    for (const f of liste ?? []) {
+      const schluessel = f?.kennung ?? f?.gti
+      if (!schluessel) continue
+      const alt = z.rohAlle.get(schluessel)
+      if (alt?.sprachen?.length && !f.sprachen?.length) continue
+      z.rohAlle.set(schluessel, f)
+    }
+  }
+
   /** Den Block und die Tokens einer Seite in den Zustand legen. */
   function ausSeite(z, blockText, html, quelle) {
     const seite = ausHydration(blockText)
     if (!seite) return false
-    z.seite = seite
+    const { rohAlle, ...seiteOhneRoh } = seite
+    z.seite = seiteOhneRoh
+    rohMerken(z, rohAlle)
     uebernehmen(z, seite.folgen)
     const { titleID, tokens } = tokensAus(html)
     if (titleID) z.titleID = titleID
@@ -404,6 +422,8 @@
         marke: MARKE,
         schnappschuss: true,
         funde,
+        /* Die Rohliste: jede Folge, die Amazon führt (`funde` kennt nur die mit eindeutiger Nummer). */
+        rohFolgen: [...z.rohAlle.values()],
         gesamt: z.gesamt ?? (funde.length || null),
         ...(seite ? { seite } : {}),
         startAdresse,
@@ -436,8 +456,10 @@
    */
   function abschnittAuswerten(z, token, liste) {
     const roh = Array.isArray(liste.episodes) ? liste.episodes : []
-    const folgen = roh.map(folgeAusDetail)
-    const mitNummer = folgen.filter(Boolean)
+    /* Einmal lesen (je Folge ein `JSON.stringify` für die Zugänge): die Rohliste behält alle, die mit Nummer sind ihre Teilmenge. */
+    const folgen = roh.map((f) => folgeAusDetail(f, true)).filter(Boolean)
+    rohMerken(z, folgen)
+    const mitNummer = folgen.filter((f) => Number.isFinite(f.nummer))
     const kollisionen = mitNummer.filter((f) => {
       const alt = z.folgen.get(f.nummer)
       return alt && alt.kennung && f.kennung && alt.kennung !== f.kennung

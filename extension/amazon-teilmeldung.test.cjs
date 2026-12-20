@@ -31,6 +31,7 @@ async function melden({ folgenDa, erwartet, start = {}, deutsch = false, ausSuch
   vm.runInContext(lies('prime-stand.js'), k)
   vm.runInContext(lies('prime-such-bruecke.js'), k)
   vm.runInContext(lies('prime-region.js'), k)
+  vm.runInContext(lies('roh-folge.js'), k)
   vm.runInContext(lies('prime-meldung-koerper.js'), k)
   vm.runInContext(lies('prime-seitentitel.js'), k)
   const speicher = speicherNeu()

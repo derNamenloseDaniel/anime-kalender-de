@@ -25,6 +25,8 @@
   const KOEPFE = { 'x-target-distribution': 'de', 'Accept-Language': 'de', 'x-source': 'Web', 'x-i18n-platform': '1' }
 
   const SEITE = 100
+  /** Sicherung gegen eine Schleife ohne Ende: 2.000 Videos je Serie. */
+  const MAX_OFFSET = 1900
   const schlaf = (ms) => new Promise((fertig) => setTimeout(fertig, ms))
 
   /**
@@ -34,7 +36,7 @@
    */
   async function ladeVideos(id, { holen = (...a) => fetch(...a), pause = 300 } = {}) {
     const videos = []
-    for (let offset = 0; offset < 2000; offset += SEITE) {
+    for (let offset = 0; offset <= MAX_OFFSET; offset += SEITE) {
       let antwort
       try {
         antwort = await holen(`https://gw.api.animationdigitalnetwork.com/video/show/${id}?limit=${SEITE}&offset=${offset}`, {
@@ -48,10 +50,11 @@
       if (!antwort.ok) return { fehler: `HTTP ${antwort.status}` }
       const seite = (await antwort.json())?.videos ?? []
       videos.push(...seite)
-      if (seite.length < SEITE) break
+      if (seite.length < SEITE) return { videos, nichtImAngebot: videos.length === 0 }
       await schlaf(pause)
     }
-    return { videos, nichtImAngebot: videos.length === 0 }
+    /* Die Obergrenze erreicht, ohne dass ADN ein Ende gemeldet hat: ein Ausschnitt, nie „alle Videos" (Randlücke, 20.12.2026). */
+    return { fehler: `mehr als ${MAX_OFFSET + SEITE} Videos — Liste nicht vollständig gelesen` }
   }
 
   /** Ton laut `languages`: `ja` = deutsche Synchro da, `nein` = nur Untertitel, `null` = ADN sagt nichts (34 von 7.332 Videos). */
@@ -91,6 +94,11 @@
       staffel,
       staffelText: v.season ? String(v.season) : null,
       referenz: v.reference ?? null,
+      /* Unverändert aus dem Video, für die Rohfolge (1:1). */
+      languagesRoh: v.languages ?? null,
+      numberRoh: v.number ?? null,
+      shortNumberRoh: v.shortNumber ?? null,
+      typ: v.type ?? null,
       kennung,
       sprachen: (v.languages ?? []).map((s) => (s === 'vde' ? 'de' : s === 'vostde' ? 'ja' : s)),
       untertitel: (v.languages ?? []).includes('vostde') ? ['de'] : [],
@@ -157,7 +165,7 @@
       staffel: z.staffel,
       seiten_kennung: z.kennung,
       rohfolgen: [
-        {
+        globalThis.AK_ROH_FOLGE.rohFolge({
           gti: String(z.videoId),
           nummer: z.nummer,
           titel: z.name ?? z.titel,
@@ -165,13 +173,17 @@
           dauerSek: z.dauerSek,
           sprachen: z.sprachen,
           untertitel: z.untertitel,
+          /* ADNs Staffel roh: `season` als Text (eine Zahl oder ein Name wie „Saga 14 : Wano Kuni"), die Kennung nur, wenn es eine Zahl ist. */
           staffelText: z.staffelText,
           staffelNr: z.staffel,
           vorhanden: 'ja',
           ton_de: z.tonDe,
+          /* Alles kommt aus der Antwort je Video, nichts ist abgeleitet. */
+          /* Untertitel nur dort gemessen, wo ADN sie ausdrücklich nennt (`vostde`); aus „kein vostde“ folgt nicht „keine Untertitel“ (andere `vost…`-Sprachen sind nicht abgebildet). */
+          gemessen: { staffel: z.staffelText !== null, nummer: true, titel: true, ton: true, untertitel: z.untertitel.length > 0 },
           /* ADN zählt Folgen über Staffeln durch (Dorohedoro S2 beginnt bei 13); `reference` zählt je Staffel. */
-          roh: { referenz: z.referenz, art: z.kennung },
-        },
+          roh: { referenz: z.referenz, art: z.kennung, languages: z.languagesRoh, number: z.numberRoh, shortNumber: z.shortNumberRoh, type: z.typ },
+        }),
       ],
     }
   }

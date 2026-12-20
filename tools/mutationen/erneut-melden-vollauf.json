@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": ["node tools/erneut-melden-vollauf.test.mjs && node tools/erneut-melden.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden-vollauf.mjs:74 Beleg von heute zählt nicht (>= → >)",
+    "aenderungen": [{ "datei": "tools/erneut-melden-vollauf.mjs", "zeile": 74, "suche": ">= heute", "ersetze": "> heute" }],
+    "tests": ["node tools/erneut-melden-vollauf.test.mjs && node tools/erneut-melden.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden-vollauf.mjs:74 Beleg bei anderem Anbieter stellt zurück (Schlüssel nur Kennung)",
+    "aenderungen": [{ "datei": "tools/erneut-melden-vollauf.mjs", "zeile": 74, "suche": ".map((b) => `${b.anilistId}:${b.platform}`)", "ersetze": ".map((b) => `${b.anilistId}:${'netflix'}`)" }],
+    "tests": ["node tools/erneut-melden-vollauf.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden-vollauf.mjs:77 aufnehmen und zurückgestellt vertauscht",
+    "aenderungen": [{ "datei": "tools/erneut-melden-vollauf.mjs", "zeile": 77, "suche": "? zurueckgestellt : aufnehmen", "ersetze": "? aufnehmen : zurueckgestellt" }],
+    "tests": ["node tools/erneut-melden-vollauf.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden-vollauf.mjs:83 leere Zurückgestelltenliste liefert eine Zeile",
+    "aenderungen": [{ "datei": "tools/erneut-melden-vollauf.mjs", "zeile": 83, "suche": "if (!zurueckgestellt.length) return null", "ersetze": "if (false) return null" }],
+    "tests": ["node tools/erneut-melden-vollauf.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden-vollauf.mjs:84 Namen nicht mehr gekürzt (10 → 100)",
+    "aenderungen": [{ "datei": "tools/erneut-melden-vollauf.mjs", "zeile": 84, "suche": "slice(0, 10)", "ersetze": "slice(0, 100)" }],
+    "tests": ["node tools/erneut-melden-vollauf.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden.mjs:148 Vollauf nimmt auch die Zurückgestellten auf",
+    "aenderungen": [{ "datei": "tools/erneut-melden.mjs", "zeile": 148, "suche": "...vollaufGetrennt.aufnehmen", "ersetze": "...vollaufZielListe.ziele" }],
+    "tests": ["node tools/erneut-melden.test.mjs"]
+  },
+  {
+    "name": "tools/erneut-melden.mjs:161 alles zurückgestellt: Lauf endet nicht mit Exit 0",
+    "aenderungen": [{ "datei": "tools/erneut-melden.mjs", "zeile": 161, "suche": "if (vollauf && !neu.length && !nurNeu && !kennungen.length) {", "ersetze": "if (false) {" }],
+    "tests": ["node tools/erneut-melden.test.mjs"]
+  }
+]

@@ -293,15 +293,18 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
     */
     /* Die Netflix-Meldungen stehen seit dem Zerlegen in zwei Modulen, `melder.js` bleibt als Rest mit. */
     const netflixTeile = ['melder.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js']
+    /* Die Disney-Rohfolge steht seit PR 7560 als `disneyRohfolge` in `roh-folge.js`, dort ist der Block zu lesen. */
+    const disneyTeile = ['disney.js', 'roh-folge.js']
     for (const datei of ['netflix', 'disney.js']) {
-      const q = (datei === 'netflix' ? netflixTeile : [datei]).map((d) => readFileSync(`${__dirname}/${d}`, 'utf8')).join('\n')
+      const q = (datei === 'netflix' ? netflixTeile : disneyTeile).map((d) => readFileSync(`${__dirname}/${d}`, 'utf8')).join('\n')
       /* Die Rohfolge der Durchlauf-Meldung steht in `akNetflixRohfolge`, dort ist der Block zu lesen. */
       const bloecke = q
         .split('rohfolgen: [')
         .slice(1)
-        .filter((b) => !b.startsWith('akNetflixRohfolge('))
+        .filter((b) => !b.startsWith('akNetflixRohfolge(') && !/^\s*globalThis\.AK_ROH_FOLGE\.disneyRohfolge\(/.test(b))
         .map((b) => b.slice(0, b.search(/\n\s*\],/)))
         .concat(q.split('const akNetflixRohfolge = ').slice(1).map((b) => b.slice(0, b.indexOf('\n}\n'))))
+        .concat(q.split('function disneyRohfolge(').slice(1).map((b) => b.slice(0, b.indexOf('\n  }\n'))))
       pruefe(
         `${datei}: jede Rohfolge trägt vorhanden/ton_de (${bloecke.length} Stellen)`,
         bloecke.length > 0 && bloecke.every((b) => /\.\.\.(?:welt\.)?beobachtung\(|vorhanden:/.test(b)),

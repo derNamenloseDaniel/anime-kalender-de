@@ -312,7 +312,7 @@ function takten(takte, durchlaeufe = 5) {
 
 /* Wie im Manifest: `prime-stand.js` und `prime-such-bruecke.js` vor `amazon.js`, das beim Melden `akPrimeMeldungEintragen` und `akPrimeVermerk` aufruft. */
 function ladeSkripte(sandkasten) {
-  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titelseite.js', 'prime-titel-abgleich.js', ...amazonQuellen()]) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
+  for (const datei of ['titel-bindung.js', 'melde-sperre.js', 'pruefstand-zeit.js', 'prime-stand.js', 'prime-stand-ziele.js', 'prime-durchgang-suche.js', 'prime-such-bruecke.js', 'prime-region.js', 'roh-folge.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js', 'prime-listen-zeilen.js', 'prime-briefkasten.js', 'prime-seiten-lage.js', 'prime-titelseite.js', 'prime-titel-abgleich.js', ...amazonQuellen()]) vm.runInContext(readFileSync(`${__dirname}/${datei}`, 'utf8'), sandkasten)
 }
 
 /*

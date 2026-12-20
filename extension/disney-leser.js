@@ -287,7 +287,12 @@
       sie sonst endlos — und nebenan steht für immer „sammle Folgen".
     */
     let runden = 0
-    while (weiter && gesehen < staffel.gesamt && runden < 40) {
+    /*
+      **Es endet, wenn Disney+ „kein Weiteres" sagt, nicht bei der Zahl aus dem Seitenaufruf** (Randlücke, 20.12.2026).
+      Bis dahin hörte die Schleife bei `gesehen >= gesamt` auf: Steht `totalCount` einen unter der echten Zahl,
+      fehlte die letzte Folge der Staffel, obwohl `hasMore` noch `true` sagte.
+    */
+    while (weiter && runden < 40) {
       runden++
       const nach = gesehen
         ? `after=${encodeURIComponent(btoa(JSON.stringify({ offset: gesehen })))}&`
@@ -403,7 +408,14 @@
     const daten = await antwort.json()
     const spuren = (daten?.stream?.renditions?.audio ?? []).map((x) => x.language)
     if (!spuren.length) return { fehler: 'keine Tonspur in der Antwort' }
-    return { sprachen: [...new Set(spuren)].sort() }
+    /*
+      Untertitel: nur, was die Antwort unter `renditions.subtitles` (oder `subtitle`) als Liste führt. Der Schlüssel ist
+      nicht gemessen; fehlt er, bleibt `untertitel` null = „nicht gelesen", nie `[]` = „keine".
+    */
+    const rend = daten?.stream?.renditions
+    const untertitelListe = Array.isArray(rend?.subtitles) ? rend.subtitles : Array.isArray(rend?.subtitle) ? rend.subtitle : null
+    const untertitel = untertitelListe ? [...new Set(untertitelListe.map((x) => x?.language).filter(Boolean))].sort() : null
+    return { sprachen: [...new Set(spuren)].sort(), untertitel }
   }
 
   window.addEventListener('message', async (e) => {

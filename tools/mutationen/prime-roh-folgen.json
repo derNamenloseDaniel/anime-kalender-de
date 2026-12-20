@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/prime-meldung-koerper.js:297 Rohliste: schon Aufgenommene statt der fehlenden übernehmen",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-meldung-koerper.js",
+        "zeile": 297,
+        "suche": ".filter((f) => !(f.kennung && bekannt.has(f.kennung)))",
+        "ersetze": ".filter((f) => (f.kennung && bekannt.has(f.kennung)))"
+      }
+    ],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/prime-meldung-koerper.js:298 Rohliste: verfuegbar false ja ↔ nein vertauscht",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-meldung-koerper.js",
+        "zeile": 298,
+        "suche": "f.verfuegbar === false ? 'nein' : 'ja'",
+        "ersetze": "f.verfuegbar === false ? 'ja' : 'nein'"
+      }
+    ],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/prime-meldung-koerper.js:279 Nummer gilt nie als gemessen",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-meldung-koerper.js",
+        "zeile": 279,
+        "suche": "nummer: f.nummer != null,",
+        "ersetze": "nummer: false,"
+      }
+    ],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/prime-meldung-koerper.js:279 Nummer gilt immer als gemessen",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-meldung-koerper.js",
+        "zeile": 279,
+        "suche": "nummer: f.nummer != null,",
+        "ersetze": "nummer: true,"
+      }
+    ],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ],
+    "gleichwertig": "rohFolge() setzt felder.nummer ohnehin auf false, wenn die Nummer nicht gelesen ist (roh-folge.js:35)"
+  },
+  {
+    "name": "extension/amazon-leser.js:382 leere Tonspuren überschreiben gefüllte",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-leser.js",
+        "zeile": 382,
+        "suche": "if (alt?.sprachen?.length && !f.sprachen?.length) continue",
+        "ersetze": "if (false) continue"
+      }
+    ],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  },
+  {
+    "name": "extension/amazon-leser.js:461 Rohliste wird nicht gemerkt (Folgen ohne Nummer fallen heraus)",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-leser.js",
+        "zeile": 461,
+        "suche": "rohMerken(z, folgen)\n    const mitNummer",
+        "ersetze": "void 0\n    const mitNummer"
+      }
+    ],
+    "tests": [
+      "for t in prime-roh-folgen roh-folge; do node --require ./extension/test-kontext.cjs extension/$t.test.cjs || exit 1; done"
+    ]
+  }
+]

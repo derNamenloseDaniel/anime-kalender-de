@@ -11,6 +11,13 @@ const vm = require('node:vm')
 const { ladeSkripte, skripteBis, amazonQuelltext } = require('./test-lader.cjs')
 const { baueUmgebung } = require('./test-melder-sandkasten.cjs')
 const { lies, knopfNeu, ausschnitt, handlerKompilieren, klickHandlerText } = require('./melde-geruest.cjs')
+/** Die echte gemeinsame Rohfolge (`roh-folge.js`) für die Sandkästen, die `meldungKoerper` ausführen. */
+const rohFolgeLaden = () => {
+  const k = vm.createContext({})
+  k.globalThis = k
+  vm.runInContext(lies('roh-folge.js'), k)
+  return k.AK_ROH_FOLGE
+}
 
 const faelle = []
 const pruefe = (name, ok, gefunden) => {
@@ -177,7 +184,7 @@ async function primeKlick({ vorKlick, mittendrin, mischung }) {
   /* Die echten Prime-Hilfen (Widerspruch, Erlaubnis) wie im Browser. */
   const welt = vm.createContext({ Date, String, Number, Boolean, Object, JSON, Math, Set, setTimeout: () => 0 })
   welt.globalThis = welt
-  for (const d of ['prime-stand.js', 'prime-region.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js']) vm.runInContext(lies(d), welt)
+  for (const d of ['prime-stand.js', 'prime-region.js', 'roh-folge.js', 'prime-meldung-koerper.js', 'prime-seitentitel.js']) vm.runInContext(lies(d), welt)
   echt.globalThis = welt
   if (vorKlick) adresse.kennung = null
   const lauf = handlerKompilieren(handler, echt).klick(null)
@@ -303,6 +310,7 @@ async function disney() {
         },
       },
       AK_DISNEY_STAFFELN: { staffelnDerMeldung: () => [], titelIdFuer: () => null },
+      AK_ROH_FOLGE: rohFolgeLaden(),
       akDisneyStaffelnMerken: () => {},
     }
     /* Die echte Zeile aus disney.js bindet die Regel an `kennung(location.href)`; die Kulisse nennt die Kennung der Adresse. */

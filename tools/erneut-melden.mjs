@@ -29,16 +29,20 @@ import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { verdachtsfaelle } from './verdacht.mjs'
 import { legeWorktreeAn, restzweigHinweis } from './erneut-melden-worktree.mjs'
+import { VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufTrennen, vollaufZiele, zurueckgestelltZeile } from './erneut-melden-vollauf.mjs'
 
 const haupt = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const grundIdx = args.indexOf('--grund')
-const grund = grundIdx >= 0 ? args[grundIdx + 1] : 'erneut melden'
+/* `--vollauf[=anbieter,…]`: alle Titel der Anbieter (Trockenlauf; `--scharf` schreibt wirklich), siehe erneut-melden-vollauf.mjs. */
+const vollauf = vollaufAnbieter(args)
+const scharf = args.includes('--scharf')
+const grund = grundIdx >= 0 ? args[grundIdx + 1] : vollauf ? VOLLAUF_GRUND : 'erneut melden'
 const ohnePush = args.includes('--ohne-push')
 const nurNeu = args.includes('--neu-erzeugen')
 const kennungen = args.filter((a, i) => !a.startsWith('--') && !(grundIdx >= 0 && i === grundIdx + 1))
 /* Wer einreicht, arbeitet in einem eigenen Arbeitsbaum auf origin/main; der Hauptordner bleibt unberührt (Anlass 20.10.2026). */
-const einreichen = !args.includes('--pruefen') && !ohnePush && !nurNeu && kennungen.length > 0
+const einreichen = !args.includes('--pruefen') && !ohnePush && !nurNeu && (kennungen.length > 0 || (Boolean(vollauf) && scharf))
 const arbeitsbaum = einreichen ? legeWorktreeAn(haupt, new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14)) : null
 if (arbeitsbaum) process.on('exit', arbeitsbaum.aufraeumen)
 const wurzel = arbeitsbaum ? arbeitsbaum.pfad : haupt
@@ -67,6 +71,23 @@ const cartoons = existsSync(resolve(wurzel, 'public/data/cartoons.json')) ? JSON
 const titel = new Map([...(Array.isArray(roh) ? roh : roh.titles), ...cartoons].map((t) => [t.id, t]))
 const name = (id) => titel.get(id)?.titleDe ?? titel.get(id)?.titleEn ?? `#${id}`
 
+/* Vollauf ohne `--scharf`: nur zählen und sagen, was passieren würde — nichts schreiben, kein Arbeitsbaum. */
+const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
+const belege = existsSync(resolve(wurzel, 'data/dub-confirmed.yaml')) ? (yaml.load(lies('data/dub-confirmed.yaml')) ?? []) : []
+const vollaufZielListe = vollauf ? vollaufZiele(titel.values(), vollauf) : null
+/* Zurückgestellt: Titel mit Beleg von heute. Sie brechen den Vollauf nicht ab, werden gezählt und benannt (Auflage A5, PR 7560). */
+const vollaufGetrennt = vollaufZielListe ? vollaufTrennen(vollaufZielListe.ziele, belege, heute) : null
+const zurueckgestelltText = vollaufGetrennt ? zurueckgestelltZeile(vollaufGetrennt.zurueckgestellt, name) : null
+if (vollauf && !scharf) {
+  for (const zeile of vollaufBericht(vollaufZielListe)) console.log(zeile)
+  if (zurueckgestelltText) console.log(zurueckgestelltText)
+  process.exit(0)
+}
+if (zurueckgestelltText) console.log(zurueckgestelltText)
+
+/* Der Prüfstand wird je Aufruf von `luecken` gebraucht — einmal lesen (ein Vollauf prüft Tausende Einträge). */
+let pruefstandMerk = null
+
 /** Steht der Titel in der Prüfliste und im Prüfstand seines Anbieters? Leer heißt: ja. */
 function luecken(id, plattform) {
   const fehlt = []
@@ -87,7 +108,8 @@ function luecken(id, plattform) {
     !anbieterKennungen.some((k) => liste.includes(`"${k}"`))
   )
     fehlt.push(ANBIETER[plattform].liste)
-  const stand = JSON.parse(lies('public/data/pruefstand.json')).anbieter.find((a) => a.plattform === plattform)
+  pruefstandMerk ??= JSON.parse(lies('public/data/pruefstand.json'))
+  const stand = pruefstandMerk.anbieter.find((a) => a.plattform === plattform)
   if (!(stand?.ziele ?? []).some((z) => urls.includes(z.url))) fehlt.push('public/data/pruefstand.json')
   return fehlt
 }
@@ -123,6 +145,7 @@ function erzeugen() {
 }
 
 const neu = []
+if (vollaufGetrennt) neu.push(...vollaufGetrennt.aufnehmen)
 for (const k of nurNeu ? [] : kennungen) {
   const [idText, plattform] = k.split(':')
   const id = Number(idText)
@@ -135,12 +158,15 @@ for (const k of nurNeu ? [] : kennungen) {
     neu.push({ id, plattform: p })
   }
 }
+if (vollauf && !neu.length && !nurNeu && !kennungen.length) {
+  console.log('Vollauf: nichts aufzunehmen (alle Titel zurückgestellt oder ohne Verweis) — nichts geschrieben.')
+  process.exit(0)
+}
 if (!neu.length && !nurNeu) {
   console.log('Aufruf: node tools/erneut-melden.mjs <anilistId>[:netflix|primevideo|disneyplus] … [--grund "…"] [--ohne-push]')
   process.exit(1)
 }
 
-const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 const vorhanden = yaml.load(lies(YAML)) ?? []
 const zeilen = neu
   .filter((n) => !vorhanden.some((v) => v.anilistId === n.id && v.platform === n.plattform && v.seit === heute))
@@ -155,7 +181,6 @@ erzeugen()
   sobald ein Beleg mit `checkedAt >= seit` da ist — der von heute zählt also schon. Gemessen am
   22.09.2026 an Dr. Stone: Stone Wars (113936). Das Skript sagt es, statt still zu scheitern.
 */
-const belege = yaml.load(lies('data/dub-confirmed.yaml')) ?? []
 let fehlt = 0
 for (const n of neu) {
   const l = luecken(n.id, n.plattform)
@@ -186,7 +211,11 @@ if (nurNeu) {
 }
 /* Direkt nach main geht seit dem 11.10.2026 nichts mehr (Ruleset `main-pruefweg`): eigener Zweig (im Arbeitsbaum angelegt), Pull Request (ohne Auto-Merge). */
 lauf(`git add ${DATEIEN.join(' ')}`)
-const nachricht = `Prüfliste: ${neu.map((n) => `${name(n.id)} (${n.plattform})`).join(', ')} erneut melden\n\nGrund: ${grund}. Erzeugt von tools/erneut-melden.mjs.`
+/* Ein Vollauf nennt Zahlen statt tausend Titel (die Commit-Nachricht bliebe sonst ungelesen). */
+const titelListe = vollauf
+  ? `Vollauf (${neu.length} Einträge: ${Object.entries(Object.groupBy(neu, (n) => n.plattform)).map(([p, l]) => `${p} ${l.length}`).join(', ')}${vollaufGetrennt.zurueckgestellt.length ? `; ${vollaufGetrennt.zurueckgestellt.length} zurückgestellt` : ''})`
+  : neu.map((n) => `${name(n.id)} (${n.plattform})`).join(', ')
+const nachricht = `Prüfliste: ${titelListe} erneut melden\n\nGrund: ${grund}. Erzeugt von tools/erneut-melden.mjs.`
 execSync('git commit -q -F -', { cwd: wurzel, input: nachricht, stdio: ['pipe', 'inherit', 'inherit'] })
 /*
   **Ein Bestandslauf dazwischen ist kein Abbruchgrund** (24.09.2026). Zwischen Erzeugen und Push

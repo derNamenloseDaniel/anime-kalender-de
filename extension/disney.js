@@ -673,16 +673,7 @@
       serientitel: eintrag.titel,
       /* Die Rohfolge, unverändert: Sammeln und Zuordnen sind getrennt (docs/wissen/erweiterung.md, 01.09.2026). */
       rohfolgen: [
-        {
-          gti: r.playbackId ?? null,
-          nummer: r.nummer ?? null,
-          titel: r.titel || null,
-          sprachen: r.sprachen ?? [],
-          staffelNr: Number.isFinite(r.staffel) ? r.staffel : null,
-          /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-          vorhanden: 'ja',
-          ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
-        },
+        globalThis.AK_ROH_FOLGE.disneyRohfolge(r),
       ],
     })
   }

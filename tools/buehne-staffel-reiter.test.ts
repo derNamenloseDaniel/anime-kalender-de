@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { staffelLage } from '../shared/logic.ts'
+import { staffelLage, staffelLageMitGrund } from '../shared/logic.ts'
 import type { Release } from '../shared/types.ts'
 import type { StaffelZeile } from '../shared/staffel-folge.ts'
 import { staffelAbschnitte } from '../web/src/components/detail/folgen-staffeln.ts'
@@ -45,7 +45,22 @@ assert.equal(staffelLage(1, 82, true, [], JETZT), 'ruht', 'geschlossen ohne Term
 assert.equal(staffelLage(137, undefined, true, [], JETZT), 'laeuft', 'offen mit deutscher Folge')
 assert.equal(staffelLage(137, undefined, false, [], JETZT), 'ruht', 'offen ohne deutsche Folge und ohne Termin')
 assert.equal(staffelLage(1, 82, true, [termin(40, '2026-11-30')], JETZT), 'laeuft', 'Termin in der Staffel')
-assert.equal(staffelLage(1, 82, true, [termin(40, HEUTE)], JETZT), 'laeuft', 'Termin heute zählt')
+
+// Uhrzeit der Marke (20.12.2026: Tooltip nannte Folge 10, als die Karte schon Folge 11 zeigte): Termine zählen nach `istErschienen`, Datum und Uhrzeit.
+const berlin = (datum: string, uhr: string) => new Date(`${datum}T${uhr}:00+01:00`)
+const woechentlich = (von: number, anzahl: number, datum: string, time?: string): Release =>
+  ({ ...termin(von, datum, { episodeCount: anzahl, ...(time ? { time } : {}) }), platform: 'crunchyroll', releaseType: 'weekly' }) as unknown as Release
+const aristokrat = woechentlich(10, 3, '2026-12-20', '17:00')
+assert.equal(staffelLage(1, 82, true, [woechentlich(40, 1, HEUTE)], JETZT), 'laeuft', 'wöchentlicher Termin ohne Uhrzeit heute zählt bis 23:59')
+const grundFolge = (r: Release, jetzt: Date) => staffelLageMitGrund(1, 12, true, [r], jetzt).grund?.episode
+assert.equal(grundFolge(aristokrat, berlin('2026-12-20', '16:59')), 10, 'vor 17:00 nennt der Grund Folge 10')
+assert.equal(grundFolge(aristokrat, berlin('2026-12-20', '17:00')), 11, 'ab 17:00 nennt der Grund Folge 11')
+assert.equal(grundFolge(woechentlich(10, 3, '2026-12-20'), berlin('2026-12-20', '23:58')), 10, 'ohne Uhrzeit bleibt der Tag bis 23:58 der Grund')
+assert.equal(grundFolge(woechentlich(10, 3, '2026-12-20'), berlin('2026-12-20', '23:59')), 11, 'ohne Uhrzeit ist der Tag ab 23:59 vorbei')
+const letzte = woechentlich(12, 1, '2026-12-20', '17:00')
+assert.equal(staffelLage(1, 12, true, [letzte], berlin('2026-12-20', '16:59')), 'laeuft', 'geschlossene Staffel, letzte Folge heute noch offen: läuft')
+assert.equal(staffelLage(1, 12, true, [letzte], berlin('2026-12-20', '17:00')), 'ruht', 'geschlossene Staffel, letzte Folge erschienen: ruht')
+assert.equal(staffelLage(1, 82, true, [termin(40, HEUTE)], berlin(HEUTE, '00:00')), 'ruht', 'Katalogstart ohne Uhrzeit gilt ab 00:00 als erschienen (wie die Karte)')
 assert.equal(staffelLage(1, 82, true, [termin(40, '2026-11-23')], JETZT), 'ruht', 'Termin gestern zählt nicht')
 assert.equal(staffelLage(1, 82, true, [termin(83, '2026-11-30')], JETZT), 'ruht', 'Termin hinter der Staffel')
 assert.equal(staffelLage(83, 118, true, [termin(82, '2026-11-30')], JETZT), 'ruht', 'Termin vor der Staffel')

@@ -91,13 +91,13 @@ const wundersame = { id: 10003453, format: 'TV', episodes: 41, jpYear: 1988, jpE
 const ohneTeil = { ...wundersame, deErstausgabe: { von: '1993-12-24', synchro: true } } as unknown as Title
 const folgen = synopsen[10003453]!.deFolgen!
 const releases: Release[] = []
-const mit = berechneAntwortMitDeFolgen({ title: wundersame, releases, today: HEUTE, deFolgen: folgen })
+const mit = berechneAntwortMitDeFolgen({ title: wundersame, releases, today: HEUTE, jetzt: new Date(), deFolgen: folgen })
 pruefe('Panel: mit Zahl „26 von 41“', mit?.art === 'teilweise' && mit.raus === 26 && mit.gesamt === 41, JSON.stringify(mit))
-const ohne = berechneAntwortMitDeFolgen({ title: wundersame, releases, today: HEUTE, deFolgen: undefined })
+const ohne = berechneAntwortMitDeFolgen({ title: wundersame, releases, today: HEUTE, jetzt: new Date(), deFolgen: undefined })
 pruefe('Panel: ohne Zahl bleibt es „teilweise“ ohne Zahl', ohne?.art === 'teilweise' && ohne.raus === undefined, JSON.stringify(ohne))
-const alle = berechneAntwortMitDeFolgen({ title: ohneTeil, releases, today: HEUTE, deFolgen: undefined })
+const alle = berechneAntwortMitDeFolgen({ title: ohneTeil, releases, today: HEUTE, jetzt: new Date(), deFolgen: undefined })
 pruefe('Panel: ohne „teil“ und ohne Zahl bleibt es „fertig“ wie bisher', alle?.art === 'fertig', JSON.stringify(alle))
-const mitUeberOriginal = berechneAntwortMitDeFolgen({ title: ohneTeil, releases, today: HEUTE, deFolgen: { ...folgen, n: 41 } })
+const mitUeberOriginal = berechneAntwortMitDeFolgen({ title: ohneTeil, releases, today: HEUTE, jetzt: new Date(), deFolgen: { ...folgen, n: 41 } })
 pruefe('Panel: eine Zahl nicht unter dem Werk ändert nichts', mitUeberOriginal?.art === 'fertig', JSON.stringify(mitUeberOriginal))
 const T = (k: string, v?: Record<string, string | number>): string => (v ? `${k}${JSON.stringify(v)}` : k)
 pruefe(

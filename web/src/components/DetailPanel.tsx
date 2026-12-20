@@ -17,6 +17,7 @@ import { useDiscAusgaben, useReihenWechsel, useTitelNachladen } from './detail/p
 import { usePanelPlatzhalter } from './detail/panel-platzhalter.tsx'
 import { usePanelReihe } from './detail/panel-reihe-namen.ts'
 import { usePanelAntwort } from './detail/panel-antwort.ts'
+import { usePanelJetzt } from './detail/panel-jetzt.ts'
 import { usePanelSynopse } from './detail/panel-synopse.ts'
 import { useReiheZustand } from './detail/panel-reihe-zustand.ts'
 import { PanelKoerper } from './detail/panel-koerper.tsx'
@@ -32,7 +33,7 @@ export function DetailPanel({
   const { t } = useLang()
   const verbindung = useNewsletterVerbindung()
   const today = todayIso()
-  const jetzt = new Date()
+  const jetzt = usePanelJetzt()
   const { title, mitTermin } = usePanelTitel(data, titleId)
   useTitelwechsel(titleId, title, mitTermin)
   /**
@@ -52,7 +53,7 @@ export function DetailPanel({
   const reihe = useReiheZustand(reihenTeile)
   const holt = useTitelNachladen(data, titleId)
   const nurUntertitel = useMemo(() => data.nurUntertitelByTitle.get(titleId) ?? [], [data, titleId])
-  const a = usePanelAntwort({ title, releases, nurUntertitel, today, synopsis: s.synopsis, favorites, verbindung, t })
+  const a = usePanelAntwort({ title, releases, nurUntertitel, today, jetzt, synopsis: s.synopsis, favorites, verbindung, t })
   const wechsel = useReihenWechsel(titleId, onOpenTitle)
   const platzhalter = usePanelPlatzhalter(titleId, t, wechsel.wechsleZu, !title)
   const ersatz = useErsatzHandlung({ titleId, title, synopsis: s.synopsis, reihenTeile })

@@ -19,8 +19,8 @@ export interface ReihenReiterDaten {
   wechsleZu: (id: number) => void
   /** Folgenbereich des geöffneten Titels in der Zählung des Anbieters, wenn er nicht bei Folge 1 beginnt (`anbieterSpanne`). */
   anbieterSpanne?: { von: number; bis: number }
-  /** Die Uhr des Panels für die Marke („erschienen“ nach Datum und Uhrzeit); ohne sie (Prüfwerkzeuge) die echte. */
-  jetzt?: Date
+  /** Die Uhr des Panels (`usePanelJetzt`) für die Marke („erschienen“ nach Datum und Uhrzeit); Pflicht, damit der Reiter keine eigene, ungetaktete Uhr bekommt. */
+  jetzt: Date
 }
 
 /** Hinter dem Namen im `aria-label`: Der gestrichelte Rand sagt es nur dem Auge. */
@@ -109,8 +109,7 @@ export function ReihenReiterAmKasten({ eigenschaften, kasten }: { eigenschaften:
   const { title, antwort, t, today, releases = [], ohneSprachbeleg, stream = [], disc = [], pillenGruppen = new Map(), terminPillen = [], discZuerst = false } = eigenschaften
   const z = useKastenZustand({ antwort, title, t, stream, disc, pillenGruppen, terminPillen, discZuerst })
   if (!quelle) return kasten
-  const { data } = quelle
-  const jetzt = quelle.jetzt ?? new Date()
+  const { data, jetzt } = quelle
   const { reiter } = quelle
   if (reiter.length === 0) return kasten
   const { gedaempft } = kastenKopfVon({ antwort, title, today, T: z.T, releases, ohneSprachbeleg, folgenZahl: z.folgenZahl, staffeln: z.staffeln })

@@ -1,6 +1,6 @@
 import { log } from '../lib/util.ts'
 import type { Title } from '../../shared/types.ts'
-import { darfSpenden, hauptstaffelNummern, reiheVon } from './banner-staffel.ts'
+import { darfSpenden, entferneGeteilteStaffelBanner, hauptstaffelNummern, reiheVon } from './banner-staffel.ts'
 
 /** Abstand in Jahren; ohne Jahr bei einem der beiden Titel gilt er als weit entfernt, der Titel bleibt aber Spender. */
 const abstandJahre = (a: Title, b: Title): number => (a.jpYear && b.jpYear ? Math.abs(a.jpYear - b.jpYear) : Infinity)
@@ -74,4 +74,11 @@ export function ersetzeAnilistBanner(titles: Map<number, Title>): number[] {
   }
   log(`AniList-Banner durch das TMDB-Banner der Reihe ersetzt: ${ersetzt.length} Titel`)
   return ersetzt
+}
+
+/** Die Banner aus der Reihe in der Reihenfolge des Baus: Übernahme, TMDB-Ersatz, zuletzt die Sicherung gegen ein Bild über Staffeln hinweg (`banner-staffel.ts`). */
+export function setzeBannerJeStaffel(titles: Map<number, Title>): void {
+  uebernehmeFranchiseBanner(titles)
+  ersetzeAnilistBanner(titles)
+  entferneGeteilteStaffelBanner(titles)
 }

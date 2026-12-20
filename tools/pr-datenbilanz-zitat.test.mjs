@@ -15,6 +15,9 @@ assert.deepEqual(zahlen('Datenbilanz: 290 Titel unerklärt (sprache)'), [], '„
 assert.deepEqual(zahlen('::error::Datenbilanz: 306 Titel ändern Sprache'), [], 'Fehlermeldung der Bilanz zählt nicht')
 assert.deepEqual(zahlen('> Bilanz: 294 Titel ändern Sprache'), [], 'Markdown-Zitatzeile zählt nicht')
 assert.deepEqual(zahlen('Der Bot schrieb "Bilanz: 294 Titel ändern Sprache"'), [], 'Zitat in Anführungszeichen zählt nicht')
+for (const davor of ['x', 'ä', '7', '_', '„', '“', '"', "'", '`', '(', '«', '»', '‚', '‘']) {
+  assert.deepEqual(zahlen(`Text ${davor}Bilanz: 5 Titel ändern Sprache`), [], `„${davor}“ direkt vor Bilanz macht ein Zitat`)
+}
 
 assert.deepEqual(zahlen(BESCHREIBUNG_7503), ['295 sprache'], 'Sammelzeile am Zeilenanfang zählt')
 assert.deepEqual(zahlen('- Bilanz: 12 Titel verlieren Weg'), ['12 weg'], 'Sammelzeile als Listenpunkt zählt')

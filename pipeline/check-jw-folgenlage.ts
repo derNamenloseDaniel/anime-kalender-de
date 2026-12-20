@@ -113,7 +113,12 @@ const vKein: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
 mitStaffelTreffer(jwOhneAngebot, gx, vKein)
 pruefe('Titel ganz ohne JustWatch-Angebot steht nicht in der Offen-Zählung', !vKein.offen?.has('22'), [...(vKein.offen ?? [])])
 const gx1 = new Map([titel(22, 180, 2004, 'Fixture YGO GX')].map((t) => [t.id, t] as const))
-pruefe('Titel allein in der Reihe (Nummer 1, keine Folgestaffel): die Folgenzahl verengt nichts', anb(mitStaffelTreffer({ 22: jwGx([pluto]) }, gx1), 22) === 'Pluto TV,Netflix,Amazon Video')
+const vGx1: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+const vErste: StaffelVerworfen = { angebote: 0, titel: new Set<string>() }
+mitStaffelTreffer({ 21: jwGx([pluto]) }, gx, vErste)
+pruefe('Staffel 1 der Reihe (224 Folgen, JW ohne diese Zahl): keine Folgestaffel, keine Offen-Zählung', !vErste.offen?.has('21'), [...(vErste.offen ?? [])])
+pruefe('spätere Runden lassen die Staffelwahl nach Folgenzahl unverändert (keine Folgenbereich-Lage)', anb(mitStaffelTreffer({ 22: jwGx([pluto]) }, gx, undefined, true), 22) === 'Pluto TV,Netflix,Amazon Video')
+pruefe('Titel allein in der Reihe (Nummer 1, keine Folgestaffel): die Folgenzahl verengt nichts, keine Offen-Zählung', anb(mitStaffelTreffer({ 22: jwGx([pluto]) }, gx1, vGx1), 22) === 'Pluto TV,Netflix,Amazon Video' && !vGx1.offen?.has('22'), [...(vGx1.offen ?? [])])
 const nf = (e: object, n: number | undefined, g: (number | undefined)[]) => staffelNachFolgenzahl(e as never, n, g)?.nr
 const ygo = { staffeln: staffeln([180, [pluto]], [104, [netflix]], [104, []], [48, [netflix]]) }
 console.log('\nstaffelNachFolgenzahl (reine Funktion):')
@@ -123,7 +128,7 @@ pruefe('Geschwister ohne Zahl oder mit anderer Zahl: keine Sperre', nf(ygo, 180,
 pruefe('zwei Staffeln mit gleicher Zahl und Angeboten (104 und 104 mit Angeboten): keine Auswahl', nf({ staffeln: staffeln([104, [netflix]], [104, [pluto]]) }, 104, []) === undefined)
 pruefe('zweite Staffel gleicher Zahl ohne Angebote widerlegt nichts: die mit Angeboten', nf(ygo, 104, []) === 2)
 pruefe('Staffel mit gleicher Zahl ohne Angebote: keine Auswahl', nf({ staffeln: staffeln([12, []], [30, [netflix]]) }, 12, []) === undefined)
-pruefe('Folgenzahl nur nah (Chaika 11 gegen 10): keine Auswahl', nf({ staffeln: staffeln([12, [cr]], [11, [kanal]]) }, 10, []) === undefined)
+pruefe('Folgenzahl nur nah (Chaika 11 gegen 10): keine Auswahl', nf({ staffeln: staffeln([11, [kanal]], [30, [cr]]) }, 10, []) === undefined)
 pruefe('Titel ohne Folgenzahl: keine Auswahl', nf(ygo, undefined, []) === undefined && nf(ygo, 0, []) === undefined)
 pruefe('keine Staffelliste: keine Auswahl', nf({}, 12, []) === undefined)
 

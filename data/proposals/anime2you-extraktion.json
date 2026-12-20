@@ -4051,6 +4051,31 @@
     "1087842": {
       "am": "2026-12-20",
       "vorschlaege": 2
+    },
+    "1087860": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin für Staffel 2"
+    },
+    "1087927": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Starttermin, kein Simulcast bestätigt"
+    },
+    "1087952": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "Pause betrifft nur japanisches TV, kein Crunchyroll-Termin"
+    },
+    "1087953": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "Manga-Spekulation ohne Deutschland-Bezug"
+    },
+    "1087979": {
+      "am": "2026-12-20",
+      "vorschlaege": 0,
+      "grund": "japanischer Kinostart, Deutschlandstart offen"
     }
   },
   "vorschlaege": [

@@ -57,4 +57,16 @@ assert.deepEqual(frachtSammelSummen([{ nr: 1, text: 'Bilanz: 0 Titel verlieren H
 assert.equal(frachtSammelSummen([{ nr: 1, text: 'Bilanz: 3 Titel verlieren Händler-Weg\nBilanz: 4 Titel verlieren Händler-Weg' }])[0].summe, 7, 'zwei Zeilen eines PR')
 assert.deepEqual(frachtSammelSummen([{ nr: 1, text: 'Bilanz: 3 Titel verlieren Händler-Weg\nBilanz: 4 Titel verlieren Händler-Weg' }])[0].prs, [1], 'ein PR nur einmal genannt')
 
+// Nachträge (Zug-Halt 20.12.2026, PR 7503): Die Beschreibung gilt für ihre Art; alte Zahlen und Zitate in Kommentaren zählen nicht mit
+const b7503 = 'Bilanz: 295 Titel ändern Sprache'
+const k7503 = [b7503, 'Bilanz: 294 Titel ändern die Sprache', '- „Bilanz: 294 Titel ändern die Sprache“: passt NICHT', b7503].join('\n\n')
+const nachtrag = frachtSammelSummen([{ nr: 7503, beschreibung: b7503, text: k7503 }])
+assert.deepEqual(nachtrag.map((g) => [g.art, g.summe, g.zeilen]), [['sprache', 295, 1]], 'Beschreibung 295 gilt, Kommentare mit 294/295 zählen nicht')
+// Seit 20.12.2026 (pr-datenbilanz-zitat.test.mjs) zählt das Zitat „Bilanz: 294 …“ aus dem Bot-Bericht nicht mehr: 295 + 294 + 295 statt 1178.
+assert.equal(frachtSammelSummen([{ nr: 7503, text: k7503 }])[0].summe, 884, 'ohne Beschreibung (alte Form) bleibt die Summe aller eigenen Zeilen, ohne Zitat')
+assert.deepEqual(frachtSammelSummen([{ nr: 1, beschreibung: 'Bilanz: 5 Titel ändern Sprache', text: 'Bilanz: 5 Titel ändern Sprache\n\nBilanz: 3 Titel verlieren Händler-Weg' }]).map((g) => [g.art, g.summe]), [['sprache', 5], ['weg', 3]], 'Kommentar mit anderer Art zählt weiter')
+assert.equal(frachtSammelSummen([{ nr: 1, beschreibung: 'Nur Code.', text: 'Nur Code.\n\nBilanz: 4 Titel verlieren Händler-Weg' }])[0].summe, 4, 'Beschreibung ohne Sammelzeile: der Kommentar zählt')
+assert.equal(frachtSammelSummen([{ nr: 1, beschreibung: 'Bilanz: 3 Titel verlieren Händler-Weg\nBilanz: 4 Titel verlieren Händler-Weg', text: 'x' }])[0].summe, 7, 'zwei Zeilen der Beschreibung zählen zusammen')
+assert.equal(frachtSammelSummen([{ nr: 1, beschreibung: 'Bilanz: 3 Titel verlieren Händler-Weg', text: 'Bilanz: 3 Titel gewinnen Händler-Weg' }]).length, 2, 'andere Richtung im Kommentar zählt weiter')
+
 console.log('pr-datenbilanz-sammelsumme.test.mjs: ok')

@@ -6,6 +6,8 @@
  * Findet jedes Regex-Literal und jedes `new RegExp("fest")` in `extension/*.js`, `web/src` und `shared` (ohne Tests) und wirft es gegen feindliche Eingaben:
  * lange Blöcke aus Leerraum, Wiederholungen des ersten/letzten Musterzeichens und gängiger Zeichen, jeweils rein, mit Schwanz und mit Kopf (Varianten ohne Treffer).
  * Stufe 1: 50 000 Zeichen, Grenze 200 ms je Aufruf. Stufe 2 (nur wenn Stufe 1 über 2 ms brauchte, also nicht eindeutig linear war): 1 000 000 Zeichen, Grenze 1 s.
+ * Eine Überschreitung zählt erst, wenn sie sich bestätigt (20.12.2026, PR 7627: `/tv|show|serie|season/i`, eine einfache Alternation, riss im CI einmal 200 ms durch eine Pause): dieselbe Eingabe wird bis zu zweimal nachgemessen,
+ * gemeldet wird nur, wenn alle drei Messungen über der Grenze liegen; die nicht bestätigten zählt und druckt der Lauf („Ausreißer nachgemessen“). Nachgemessen wird nur bei Überschreitung.
  * Überschreiter melden Datei:Zeile. Bestand mit Begründung: `tools/regex-last-bekannt.json` (Schlüssel Datei + Musterquelle); ein Eintrag, der nicht mehr überschreitet, ist rot.
  *
  * Aufruf: `node tools/regex-last.mjs [--dateien a.js b.ts …] [--json]` (ohne `--dateien`: alle). Exit 1 bei neuem Überschreiter oder veraltetem Bestandseintrag.
@@ -21,6 +23,7 @@ const ts = createRequire(join(wurzel, 'package.json'))('typescript')
 
 export const STUFE1 = { laenge: 50_000, grenzeMs: 200 }
 export const STUFE2 = { laenge: 1_000_000, grenzeMs: 1000, ab: 2 }
+export const NACHMESSUNGEN = 2
 export const BEKANNT_DATEI = 'tools/regex-last-bekannt.json'
 
 const ENDUNGEN = /\.(?:js|mjs|cjs|ts|tsx)$/
@@ -102,8 +105,25 @@ function messe(re, text, grenzeMs) {
   return Number(process.hrtime.bigint() - t0) / 1e6
 }
 
-/** Prüft ein Muster in beiden Stufen; liefert `{ ueber, ms, laenge }` bei Überschreitung, sonst `null`. */
-export function pruefeMuster(muster, flags, stufen = [STUFE1, STUFE2]) {
+/**
+ * Misst eine Eingabe; liegt sie über der Grenze, bis zu `NACHMESSUNGEN`-mal nach. Bestätigt (alle Messungen über der Grenze): liefert den ersten Wert;
+ * sonst den ersten Wert unter der Grenze und zählt einen Ausreißer in `zaehler.ausreisser`.
+ */
+function messeBestaetigt(messfunktion, re, text, grenzeMs, zaehler) {
+  const erst = messfunktion(re, text, grenzeMs)
+  if (erst <= grenzeMs) return erst
+  for (let i = 0; i < NACHMESSUNGEN; i++) {
+    const nochmal = messfunktion(re, text, grenzeMs)
+    if (nochmal <= grenzeMs) { zaehler.ausreisser++; return nochmal }
+  }
+  return erst
+}
+
+/**
+ * Prüft ein Muster in beiden Stufen; liefert `{ laenge, ms, eingabe }` bei bestätigter Überschreitung, sonst `null`.
+ * Optional: `messfunktion` (Test ohne echte Zeit) und `zaehler` (`{ ausreisser }`, wird hochgezählt).
+ */
+export function pruefeMuster(muster, flags, stufen = [STUFE1, STUFE2], { messfunktion = messe, zaehler = { ausreisser: 0 } } = {}) {
   let re
   try { re = new RegExp(muster, flags) } catch (fehler) { console.warn(`regex-last: Ausdruck nicht prüfbar (/${muster}/${flags}): ${fehler.message}`); return null }
   let spitze = 0
@@ -111,7 +131,7 @@ export function pruefeMuster(muster, flags, stufen = [STUFE1, STUFE2]) {
     if (i > 0 && spitze <= s.ab) return null
     spitze = 0
     for (const text of feindlicheEingaben(muster, s.laenge)) {
-      const ms = messe(re, text, s.grenzeMs)
+      const ms = messeBestaetigt(messfunktion, re, text, s.grenzeMs, zaehler)
       if (ms > s.grenzeMs) return { laenge: s.laenge, ms: ms === Infinity ? `> ${s.grenzeMs}` : Math.round(ms), eingabe: text.slice(0, 3) === text.slice(0, 1).repeat(3) ? `${JSON.stringify(text[0])} × ${s.laenge}` : 'gemischt' }
       spitze = Math.max(spitze, ms)
     }
@@ -123,8 +143,9 @@ export function pruefeMuster(muster, flags, stufen = [STUFE1, STUFE2]) {
 const schluessel = (datei, muster) => `${datei}\u0000${muster}`
 
 /** Prüft die Dateien; `texte` (datei → Inhalt) für Tests, sonst von der Platte. Liefert Überschreiter, neue Überschreiter und veraltete Bestandseinträge. */
-export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wurzel, stufen } = {}) {
+export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wurzel, stufen, messfunktion } = {}) {
   const funde = []
+  const zaehler = { ausreisser: 0 }
   let gesehen = 0
   const mustergeprueft = new Map()
   for (const d of dateien) {
@@ -132,7 +153,7 @@ export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wur
     for (const f of regexFunde(text, d)) {
       gesehen++
       const k = `${f.muster}\u0000${f.flags}`
-      if (!mustergeprueft.has(k)) mustergeprueft.set(k, pruefeMuster(f.muster, f.flags, stufen))
+      if (!mustergeprueft.has(k)) mustergeprueft.set(k, pruefeMuster(f.muster, f.flags, stufen, { messfunktion, zaehler }))
       const u = mustergeprueft.get(k)
       if (u) funde.push({ ...f, ...u })
     }
@@ -142,7 +163,7 @@ export function pruefeDateien(dateien, { bekannt = [], texte = null, basis = wur
   const genutzt = new Set(funde.map((f) => schluessel(f.datei, f.muster)))
   const geprueftDateien = new Set(dateien)
   const veraltet = bekannt.filter((b) => geprueftDateien.has(b.datei) && !genutzt.has(schluessel(b.datei, b.muster)))
-  return { gesehen, funde, neu, veraltet }
+  return { gesehen, funde, neu, veraltet, ausreisser: zaehler.ausreisser }
 }
 
 export function leseBekannt(basis = wurzel) {
@@ -154,8 +175,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const i = process.argv.indexOf('--dateien')
   const dateien = i > 0 ? process.argv.slice(i + 1).filter((a) => !a.startsWith('--')).map((p) => relative(wurzel, join(process.cwd(), p))).filter(zuPruefen) : quellDateien()
   const t0 = Date.now()
-  const { gesehen, funde, neu, veraltet } = pruefeDateien(dateien, { bekannt: leseBekannt() })
+  const { gesehen, funde, neu, veraltet, ausreisser } = pruefeDateien(dateien, { bekannt: leseBekannt() })
   console.log(`regex-last: ${gesehen} Ausdrücke in ${dateien.length} Dateien, ${funde.length} über der Grenze (${neu.length} neu, ${funde.length - neu.length} im Bestand), ${Date.now() - t0} ms`)
+  if (ausreisser) console.log(`regex-last: ${ausreisser} Ausreißer nachgemessen, nicht bestätigt`)
   for (const f of neu) console.error(`✖ ${f.datei}:${f.zeile}  /${f.muster}/${f.flags}  ${f.eingabe}: ${f.ms} ms bei ${f.laenge} Zeichen. Möglichst ohne Rückverfolgung bauen (Anker, kein \\s+ vor optionalem Rest, einmal teilen statt backtracken) oder mit Begründung in ${BEKANNT_DATEI}.`)
   for (const b of veraltet) console.error(`✖ Bestandseintrag veraltet (Ausdruck überschreitet nicht mehr oder ist weg): ${b.datei}  /${b.muster}/ in ${BEKANNT_DATEI} streichen.`)
   process.exit(neu.length || veraltet.length ? 1 : 0)

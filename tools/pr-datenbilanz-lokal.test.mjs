@@ -98,6 +98,7 @@ try {
   assert.ok(rot.aus.includes('**Summe:** 3 geänderte Titel (termin 1, weg 1, sprache 0, titel 1); erklärt 0, **unerklärt 3**.'), rot.aus)
   assert.ok(rot.aus.includes('- Nicht gemessen: Katalogpfad') && rot.aus.includes('- Nicht gemessen: events.json (Basis)'), rot.aus)
   assert.ok(rot.aus.includes('::error::Datenbilanz: 3 Titel'), rot.aus)
+  assert.ok(rot.aus.includes('Fahrt-Probe: nicht gelaufen (kein PR-Ereignis).'), 'lokal: Probe nie still')
 
   const gruen = lauf('Kennungen: 1, 2, 3', lokal)
   assert.equal(gruen.status, 0, gruen.aus)

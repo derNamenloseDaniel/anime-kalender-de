@@ -51,7 +51,11 @@ export function sichtbareWege(gruppen: Wege, title: Title, releases: Release[]):
 
 /** Die Kanäle, die nach `sichtbareWege` noch als Pille stehen (Verweis oder Bezugsweg). */
 const sichtbareKanaele = (wege: Wege): Set<string> =>
-  new Set(wege.flatMap((g) => [...g.plattformen.map((s) => s.kanal?.toLowerCase()), ...g.streamWege.map((w) => kanalVon(w.shop))]).filter((k): k is string => Boolean(k)))
+  new Set(
+    wege
+      .flatMap((g) => [...g.plattformen.flatMap((s) => [s.kanal, ...(s.kanaele ?? [])].map((k) => k?.toLowerCase())), ...g.streamWege.map((w) => kanalVon(w.shop))])
+      .filter((k): k is string => Boolean(k)),
+  )
 
 /**
  * **Ein Termin ist keine Verfügbarkeit.** Nur Untertitel steht nie da; ein Kanal-Termin entfällt, wo der Kanal schon als Weg dasteht.

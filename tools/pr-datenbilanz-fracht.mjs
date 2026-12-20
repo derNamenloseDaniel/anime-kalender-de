@@ -15,7 +15,7 @@ const ersteZeile = (e) => String(e?.stderr || e?.message || e).trim().split('\n'
 /**
  * Liest Beschreibung und vertraute Kommentare jedes Fracht-PR.
  * `werkzeuge`: { git, gh, sammleText, holeKommentare(nr) → Kommentarliste, wirft bei Fehler }.
- * Rückgabe { prs: [{ nr, text }], ohnePr, mainMerges, unlesbar: [Grund] }
+ * Rückgabe { prs: [{ nr, text, beschreibung }], ohnePr, mainMerges, unlesbar: [Grund] }
  *   ohnePr    Commits der Linie ohne gemergten Zug-PR (z. B. Revert, Marke)
  *   unlesbar  Commits oder PRs, die nicht lesbar waren (Linie, Zuordnung, Kommentare — dann zählt dort nur die Beschreibung): Grund je Eintrag
  */
@@ -48,7 +48,7 @@ export function leseFracht({ git, gh, sammleText, holeKommentare }, kopf) {
       } catch (e) {
         aus.unlesbar.push(`PR ${pr.number}: Kommentare nicht lesbar (${ersteZeile(e)})`)
       }
-      aus.prs.push({ nr: pr.number, text: sammleText(pr.body, kommentare, pr.user?.login) })
+      aus.prs.push({ nr: pr.number, text: sammleText(pr.body, kommentare, pr.user?.login), beschreibung: pr.body ?? '' })
     } catch (e) {
       aus.unlesbar.push(`Commit ${c.sha.slice(0, 9)}: ${ersteZeile(e)}`)
     }

@@ -56,10 +56,20 @@ const MINUS = /verlier|entfall|fallen\s+weg|verschwind|verlieren|verloren|wegfal
 const PLUS = /gewinn|erhalten|bekommen|kommen\s+(?:neu\s+)?hinzu|neu\b|hinzu/i
 const BEIDES = /änder|aender|wechsel|verschieb/i
 
+/**
+ * Eine Sammelzeile beginnt mit „Bilanz:“ als eigenem Wort, nicht in einem Zitat. Zug-Halt 20.12.2026: Die Beschreibung von Fix-PR 7627 zitierte
+ * „Datenbilanz: 290 Titel unerklärt (sprache)“ und („Bilanz: 295 Titel ändern Sprache“); die Fahrt zählte das als 290 Titel Sprache (Summe 585).
+ * Ausgeschlossen: „Bilanz“ direkt nach Buchstabe, Ziffer oder Unterstrich (Datenbilanz), direkt nach öffnendem Anführungszeichen oder Klammer,
+ * und Markdown-Zitatzeilen („> …“).
+ */
+const SAMMELZEILE = /(?<![\p{L}\p{N}_„“"'`(«»‚‘])Bilanz:\s*(\d+)\s+Titel\s+([^\n]*)/giu
+const imZitat = (text, i) => /^[ \t]*>/.test(text.slice(text.lastIndexOf('\n', i - 1) + 1, i))
+
 /** Sammelzeilen des Textes: { n, art, richtung|null, zeile }; Zeilen ohne erkennbare Art bleiben unbeachtet (nie raten). */
 export function sammelzeilen(text) {
   const aus = []
-  for (const m of text.matchAll(/Bilanz:\s*(\d+)\s+Titel\s+([^\n]*)/gi)) {
+  for (const m of text.matchAll(SAMMELZEILE)) {
+    if (imZitat(text, m.index)) continue
     const rest = m[2]
     const art = ART_WOERTER.find(([, muster]) => muster.test(`Titel ${rest}`))?.[0]
     if (!art) continue
@@ -72,13 +82,25 @@ export function sammelzeilen(text) {
 /** Geänderte Titel, die zu Art (und Richtung) einer Sammelzeile gehören. */
 const betrifft = (recs, art, r) => recs.filter((rec) => rec.arten[art] && (!r || rec.arten[art].richtung === r))
 
+const schluessel = (s) => `${s.art}|${s.richtung ?? ''}`
+
+/**
+ * Sammelzeilen eines Fracht-PR: Die Beschreibung ist sein gültiger Stand. Nennt sie Art und Richtung, zählen Kommentare dafür nicht
+ * (Nachträge mit alter Zahl, Zitate des Bot-Berichts). Zug-Halt 20.12.2026: PR 7503 trug 295 im Text und 294/295 in drei Kommentaren, Summe 1178.
+ */
+function frachtZeilenEinesPr(f) {
+  const eigene = sammelzeilen(f.beschreibung ?? '')
+  const belegt = new Set(eigene.map(schluessel))
+  return [...eigene, ...sammelzeilen(f.text).filter((s) => !belegt.has(schluessel(s)))]
+}
+
 /** Summe der Sammelzeilen aller Fracht-PRs je Art und Richtung: [{ art, richtung, summe, prs: [Nr], zeilen }] (nur Zahlen > 0). */
 export function frachtSammelSummen(fracht) {
   const gruppen = new Map()
   for (const f of fracht) {
-    for (const s of sammelzeilen(f.text)) {
+    for (const s of frachtZeilenEinesPr(f)) {
       if (s.n <= 0) continue
-      const k = `${s.art}|${s.richtung ?? ''}`
+      const k = schluessel(s)
       const g = gruppen.get(k) ?? { art: s.art, richtung: s.richtung, summe: 0, prs: [], zeilen: 0 }
       g.summe += s.n
       g.zeilen++
@@ -128,4 +150,35 @@ export function erklaere(recs, { text = '', handzeilen = [], fracht = [] }) {
     return { ...rec, grund: grund.get(rec.id), offen }
   })
   return { zeilen, sammel, frachtSammel, rest: zeilen.filter((z) => z.offen.length > 0).length }
+}
+
+/**
+ * Fahrt-Probe (Zug-Halt 20.12.2026): dieselbe Messung, so erklärt, wie die Fahrt sie sähe: der PR als einzige Fracht, ohne eigenen PR-Text.
+ * Die Fahrt zählt Sammelzeilen je Art und Richtung SUMMIERT (Beschreibung vor Kommentaren); der PR allein prüft jede Zeile einzeln. Eine
+ * Beschreibung ohne Zeile plus zwei Nachtrag-Kommentare „295“ und „294“ bei 295 Titeln ist für den PR grün, für die Fahrt 589 ≠ 295.
+ * `urteilZeilen` sind die Zeilen aus `erklaere` (mit `offen`). Kennung, Slug oder Name im PR-Text und Handzeilen sieht die Fahrt genauso
+ * (`frachtNennt` liest `f.text`), dort ist sie also nicht strenger.
+ * Ergebnis: { titel: Zahl der Titel, die nur die PR-Sicht erklärt, luecken: [{ art, summe, gemessen, titel }], zeilen: Berichtszeilen }.
+ */
+export function fahrtProbe(urteilZeilen, { nr, text = '', beschreibung = '', handzeilen = [] }) {
+  const fahrt = erklaere(urteilZeilen, { text: '', handzeilen, fracht: [{ nr, text, beschreibung }] })
+  const prOffen = new Map(urteilZeilen.map((z) => [z.id, z.offen ?? []]))
+  const luecken = new Map()
+  let titel = 0
+  for (const z of fahrt.zeilen) {
+    const neu = z.offen.filter((a) => !(prOffen.get(z.id) ?? []).includes(a))
+    if (neu.length === 0) continue
+    titel++
+    for (const art of neu) luecken.set(art, (luecken.get(art) ?? 0) + 1)
+  }
+  const liste = [...luecken].map(([art, n]) => ({
+    art,
+    titel: n,
+    summe: fahrt.frachtSammel.filter((g) => g.art === art).reduce((a, g) => a + g.summe, 0),
+    gemessen: fahrt.zeilen.filter((z) => z.arten[art]).length,
+  }))
+  const zeilen = titel === 0
+    ? ['Fahrt-Probe: bestanden (die Fahrt erklärt alles ebenso).']
+    : [`Fahrt-Probe: ${titel} Titel würde die Fahrt nicht erklären (${liste.map((l) => `Art ${l.art}: Sammelzeilen zusammen ${l.summe}, gemessen ${l.gemessen}`).join('; ')}).`]
+  return { titel, luecken: liste, zeilen }
 }

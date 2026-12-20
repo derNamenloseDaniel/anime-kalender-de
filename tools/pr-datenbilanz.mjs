@@ -17,7 +17,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symli
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { erklaere } from './pr-datenbilanz-erklaeren.mjs'
+import { erklaere, fahrtProbe } from './pr-datenbilanz-erklaeren.mjs'
 import { MESS_DATEIEN, messeBilanz, momentaufnahme } from './pr-datenbilanz-messen.mjs'
 import { berichtText, KOMMENTAR_MARKE } from './pr-datenbilanz-bericht.mjs'
 import { frachtZeilen, istFahrt, leseFracht } from './pr-datenbilanz-fracht.mjs'
@@ -118,6 +118,19 @@ export function urteil(basis, pr, text, handzeilen, fracht = []) {
   return erklaere(messeBilanz(basis, pr), { text, handzeilen, fracht })
 }
 
+/**
+ * Fahrt-Probe für einen PR: wie `fahrtProbe` (pr-datenbilanz-erklaeren.mjs), dazu die Fälle, in denen sie nicht läuft; jeder trägt eine Zeile im Bericht (nie still).
+ * Ergebnis: { zeilen, befund: Zahl der Titel, die die Fahrt nicht erklären würde }.
+ */
+export function probeFuerPr({ ereignis, kommentare, u, handzeilen, ohnePrText }) {
+  if (!ereignis.number) return { zeilen: ['Fahrt-Probe: nicht gelaufen (kein PR-Ereignis).'], befund: 0 }
+  if (ohnePrText) return { zeilen: ['Fahrt-Probe: nicht gelaufen (PR-Text von Hand übergeben, die Fahrt läse Beschreibung und Kommentare).'], befund: 0 }
+  if (istFahrt(ereignis.head?.ref)) return { zeilen: ['Fahrt-Probe: entfällt (Fahrt-PR, die Sammelzeilen der Unter-PRs zählen dort).'], befund: 0 }
+  const text = sammleText(ereignis.body, kommentare, ereignis.user?.login)
+  const p = fahrtProbe(u.zeilen, { nr: ereignis.number, text, beschreibung: ereignis.body ?? '', handzeilen })
+  return { zeilen: p.zeilen, befund: p.titel }
+}
+
 /** Fahrt-PR: Texte der Fracht-PRs lesen (gh, git im Arbeitsordner); sonst null. Pfade, die nicht lesbar sind, stehen im Ergebnis und als Warnung. */
 function ladeFracht(ereignis, repo) {
   if (!istFahrt(ereignis.head?.ref) || !ereignis.head?.sha || !repo) return null
@@ -179,13 +192,17 @@ async function main() {
     basisArt = 'frischer Bau der Basis'
     u = urteil(ladeAusBasisbau(o['basis-ref']), pr, text, handzeilen, frachtTexte)
   }
-  const bericht = berichtText(u, { basisArt, frachtZeilen: lokal ? lokal.zeilen : frachtZeilen(fracht) })
+  const probe = lokal
+    ? { zeilen: ['Fahrt-Probe: nicht gelaufen (kein PR-Ereignis).'], befund: 0 }
+    : probeFuerPr({ ereignis, kommentare, u, handzeilen, ohnePrText: Boolean(o.text) })
+  const bericht = berichtText(u, { basisArt, frachtZeilen: [...(lokal ? lokal.zeilen : frachtZeilen(fracht)), ...probe.zeilen] })
   console.log(bericht)
   if (o.bericht) writeFileSync(o.bericht, bericht)
   if (o.flags.has('summary') && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${bericht}\n`)
   if (o.flags.has('kommentar') && ereignis.number && repo) postKommentar(repo, ereignis.number, bericht, kommentare)
   if (u.rest > 0) console.log(`::error::Datenbilanz: ${u.rest} Titel mit unerklärter Änderung — jede Bilanzzeile gehört mit Begründung in den PR-Text (Kennung, Slug, Titel oder „Bilanz: N Titel …“)`)
-  process.exit(u.rest > 0 ? 1 : 0)
+  if (probe.befund > 0) console.log(`::error::Fahrt-Probe: ${probe.befund} Titel würde die Fahrt nicht erklären — sie zählt die Sammelzeilen aller PRs zusammen. Gültige Zeile „Bilanz: N Titel <verlieren|gewinnen|ändern> <Art>“ (N wie gemessen) in die PR-Beschreibung; veraltete Kommentarzeilen ersetzt sie dann`)
+  process.exit(u.rest > 0 || probe.befund > 0 ? 1 : 0)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main()

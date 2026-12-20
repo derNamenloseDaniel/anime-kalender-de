@@ -1,0 +1,5 @@
+kategorie: bugfix
+text: "Super Wings: Staffel 4 mit Folgennummern"
+untertitel: TV-Sendungen landen bei ihrer Staffel statt bei Staffel 1
+wartetAuf: "Bestandsbau nach diesem PR. Probe: public/data/releases.json, Termin auto-10016008-tv-super-rtl (Staffel 4), trägt unter schedule.observed die Folgen 1 bis 18 (Folge 1 am 20.10.2026). Ändert sich nichts, wird der Eintrag gelöscht."
+seit: '2026-12-19'

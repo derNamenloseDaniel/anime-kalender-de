@@ -48,6 +48,7 @@ const koepfe = [
   [termine.ankuendigungOhneFrischeQuelle, 'DD-20', 'Künftiger Termin ohne Quelle der letzten 90 Tage', 'Eine verschobene Ankündigung bleibt als Termin stehen', 0],
   [termine.eventIdsEindeutig, 'DD-21', 'Event-Kennung doppelt', 'Im Kalender-Abo verschmelzen zwei Termine zu einem', 0],
   [termine.termineWiderlegter, 'DD-23', 'Widerlegter Termin mit Kalendereinträgen', 'Ein widerlegter Termin steht im Kalender', 0],
+  [termine.terminMitCa, 'DD-26', 'Termin der nächsten 14 Tage mit „≈“', 'Karte zeigt „Folge 9/≈12“ oder „≈ Folge 9“, obwohl die Angabe an einer Quelle stehen könnte', 0],
   [quellen.toteWege, 'DD-03', 'Weg laut Link-Prüfung tot (404) — 0 Wege nie geprüft', 'Besucher klickt auf eine Seite, die es nicht gibt', 0],
   [quellen.toggleTrotzSynchroQuelle, 'DD-06', 'Hinter dem Toggle, aber Quelle führt Synchro', 'Ein Titel mit deutscher Fassung fehlt im Hauptbestand', 0],
   [quellen.premiereGegenErstausgabe, 'DD-11', '„Premiere" Jahre nach der aniSearch-Erstausgabe', '„Start der deutschen Fassung" für eine Fassung, die es seit Jahren gibt', 0],
@@ -70,7 +71,7 @@ for (const [f, id, name, folge, nenner] of koepfe) {
 
 /** Die Sammlungen liefern ihre Regeln in dieser Reihenfolge (Bericht und Wache lesen sie so). */
 const ids = (liste) => liste.map((r) => r.id)
-assert.deepEqual(ids(termine.regelnTermine(leer)), ['DD-01', 'DD-04', 'DD-09', 'DD-10', 'DD-13', 'DD-14', 'DD-20', 'DD-21', 'DD-23'])
+assert.deepEqual(ids(termine.regelnTermine(leer)), ['DD-01', 'DD-04', 'DD-09', 'DD-10', 'DD-13', 'DD-14', 'DD-20', 'DD-21', 'DD-23', 'DD-26'])
 assert.deepEqual(ids(quellen.regelnQuellen(leer)), ['DD-03', 'DD-06', 'DD-11', 'DD-12', 'DD-16', 'DD-17', 'DD-19'])
 assert.deepEqual(ids(titel.regelnTitel(leer)), ['DD-02', 'DD-05', 'DD-07', 'DD-08', 'DD-15', 'DD-18', 'DD-22', 'DD-24', 'DD-25'])
 

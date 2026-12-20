@@ -30,6 +30,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-09': { wirkung: 1, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 49/151 — Bündel und Pausen sind Normalfall, Stützpunkte fangen sie; nur Kennzahl' },
   'DD-04': { wirkung: 2, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 1 Treffer (Thunder 3: Beobachtung beginnt bei Folge 6) — die Termine tragen ohnehin „≈"' },
   'DD-05': { wirkung: 2, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 0 von 148 ohne Cover haben eine Zweitquelle (anisearch-cover, tmdb-poster, anisearch.json)' },
+  'DD-26': { wirkung: 3, sicherheit: 0.5, empfehlung: 'nein', stichprobe: 'Nur Bericht, nicht Wache (Prüfer 20.12.2026: das Fenster wandert täglich, der Wochentag-Fund ist bei fortgeschriebenen Wochenserien der Normalfall, die Wache bliebe dauerhaft rot). 20.12.2026: 68 von 194 Terminen im Fenster ±14 Tage tragen „≈“; fünf Titel am selben Tag an AniList, Crunchyroll-Katalog und Netflix-Titelseite belegt (PR 7613), bei vier laufenden Serien nennt keine Quelle die Zahl; Sicherheit ohne Handstichprobe 0,5' },
   'DD-25': { wirkung: 1, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '08.10.2026: 0 von 158 ohne Handlung haben eine aniSearch-Beschreibung' },
   'DD-14': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer' },
   'DD-15': { wirkung: 2, sicherheit: 0.5, empfehlung: 'hart', stichprobe: '08.10.2026: 0 Treffer (franchises.json führt nur Reihen ab zwei Gliedern)' },

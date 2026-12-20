@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { PFLICHT_WORKFLOW } from './browser-weiche.mjs'
+import { npxStart } from './npx-start.mjs'
 
 const CLI = '@anthropic-ai/claude-code@2.1.347'
 const FRIST_MS = 240_000
@@ -21,12 +22,13 @@ export function urteil(status, ausgabe) {
 }
 
 function fahre(ordner) {
-  const r = spawnSync('npx', ['--yes', CLI, 'plugin', 'test', '.'], {
+  const [befehl, args, start] = npxStart(['--yes', CLI, 'plugin', 'test', '.'])
+  const r = spawnSync(befehl, args, {
     cwd: ordner,
     encoding: 'utf8',
     timeout: FRIST_MS,
     windowsHide: true,
-    shell: process.platform === 'win32',
+    ...start,
     env: { ...process.env, CLAUDE_CODE_ENABLE_FUNCTION_HOOKS: '1' },
   })
   const ausgabe = `${r.stdout ?? ''}\n${r.stderr ?? ''}`

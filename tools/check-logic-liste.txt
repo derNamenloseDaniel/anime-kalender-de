@@ -137,6 +137,7 @@ pipeline/check-ausloeser-zeilen.ts
 pipeline/check-auto-disc-handeintrag.ts
 pipeline/check-banner-ersatz.ts
 pipeline/check-banner-franchise.ts
+pipeline/check-banner-staffel.ts
 pipeline/check-banner-serienbild.ts
 pipeline/check-banner-vorladen.ts
 pipeline/check-beleg-abzeichen.ts

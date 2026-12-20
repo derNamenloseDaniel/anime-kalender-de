@@ -495,7 +495,8 @@
 # Folge 2 ff. von Ranma 1/2 Staffel 3 bei Netflix, deutsche Fassung samstags (Anime2You 1062641 vom 21.10. und
 # 1073600 vom 19.11.2026: „Samstag: Ranma 1/2 – Staffel 3 (Simulcast)“, Sprache „Deutsch, Japanisch (UT)“).
 # Der Tag der einzelnen Folge ist aus dem Samstag fortgeschrieben (estimated); Netflix-Messung am 24.10.2026: Folge 1–4 mit
-# deutschem Ton. Folgenzahl: AniList-Sendeplan nennt 12 Folgen, Netflix und Anime2You nennen keine Zahl (episodeCountAssumed).
+# deutschem Ton. Folgenzahl 12 belegt (20.12.2026): AniList führt die Staffel als beendet mit `episodes` 12 (Folge 12 am 19.12.2026, Abruf 20.12.2026);
+# Folge 1 steht im Eintrag davor, hier Folge 2 bis 12 = 11.
 # FSK 12: TMDB-DE-Freigabe der Serie Ranma1/2 (2024), Netflix-Titel 81171925, derselbe wie Staffel 1 (data/tmdb-titles.json, 178533).
 - slug: ranma-s3-netflix
   anilistId: 209872
@@ -508,9 +509,9 @@
     firstEpisodeDate: "2026-10-10"
     firstEpisodeNumber: 2
     episodeCount: 11
-    episodeCountAssumed: true
     estimated: true
     wochentage: [6]
   sources:
     - https://www.anime2you.de/news/1062641/netflix-anime-neu-im-november-2026/
     - https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/
+    - https://anilist.co/anime/209872

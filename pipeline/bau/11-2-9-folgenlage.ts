@@ -1,6 +1,6 @@
 import { type Title } from '../../shared/types.ts'
 import { staffelDesTitels } from './widerlegung-staffel.ts'
-import { FOLGEN_ABWEICHUNG, waehleStaffeln, type MitStaffeln, type Staffel } from '../lib/jw-staffel-des-titels.ts'
+import { FOLGEN_ABWEICHUNG, staffelNachFolgenzahl, waehleStaffeln, type MitStaffeln, type Staffel } from '../lib/jw-staffel-des-titels.ts'
 import { staffelnImFolgenbereich } from '../lib/jw-folgenlage.ts'
 
 /** Die Titel je Reihe (`franchiseId`) und die Staffelnummer jedes Titels darin; je Reihe erst bei Bedarf und einmal gerechnet statt je Titel über den ganzen Bestand. */
@@ -30,8 +30,19 @@ export function waehleStaffelnImBau(e: MitStaffeln, titel: Title | undefined, re
   if (w.bestimmt || w.alle.length === 1 || !titel) return { ...w, folgestaffel: false, lage: false }
   const vor = folgenVorDemTitel(titel, reihen)
   const lage = vor === undefined ? undefined : staffelnImFolgenbereich(e, vor, titel.episodes)
-  if (!lage?.some((s) => s.angebote?.length)) return { ...w, folgestaffel: false, lage: false }
+  if (!lage?.some((s) => s.angebote?.length)) return zahlWahl(e, titel, reihen, w)
   return { alle: w.alle, moegliche: lage, bestimmt: true, folgestaffel: (vor ?? 0) > FOLGEN_ABWEICHUNG, lage: true }
+}
+
+/**
+ * Dritter Schritt, wo weder Nummer noch Folgenbereich eine Staffel bestimmen: die Folgenzahl (`staffelNachFolgenzahl`), nur für eine Folgestaffel (Nummer über 1)
+ * und nur, wenn kein Geschwister in der Reihe dieselbe Zahl trägt. Sie ist keine `lage` (spätere Runden lassen den Eintrag unverändert) und keine `folgestaffel`
+ * (Kauf und Leihe bleiben): JustWatch führt die eigene Serie des Titels als Staffel 1 (Yu-Gi-Oh! GX 180 Folgen, Naruto Shippuden 500).
+ */
+function zahlWahl(e: MitStaffeln, titel: Title, reihen: Reihen, w: ReturnType<typeof waehleStaffeln>): { alle: Staffel[]; moegliche: Staffel[]; bestimmt: boolean; folgestaffel: boolean; lage: boolean } {
+  const folge = (reihen.nummer(titel) ?? 0) > 1
+  const zahl = folge ? staffelNachFolgenzahl(e, titel.episodes, reihen.reihe(titel).filter((x) => x.id !== titel.id).map((x) => x.episodes)) : undefined
+  return { ...w, moegliche: zahl ? [zahl] : w.moegliche, bestimmt: !!zahl, folgestaffel: false, lage: false }
 }
 
 /**

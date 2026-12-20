@@ -229,5 +229,94 @@ pruefe('Debug-Leiste-Fall: nach amazon.js geladen -> rot', !leisteVorAmazon(vert
   pruefe('Debug-Leiste-Fall: Aufnahme in amazon.js ohne vorher geladene Leiste wirft', Boolean(zeile) && wirft)
 }
 
+/*
+  Die Welt des Listen-Dialogs (`AK_DIALOG_WELT`, `amazon-dialog.js`): dieselbe Namensprüfung (hier mit Zuweisung: `letzteSignatur`
+  braucht einen Setter), dann die Funktion selbst über die Welt, dann die Ladereihenfolge aus dem Manifest.
+*/
+const dialogText = fs.readFileSync(path.resolve(__dirname, 'amazon-dialog.js'), 'utf8')
+function dialogProbleme(text, amazonText) {
+  weltName = 'AK_DIALOG_WELT'
+  const welt = lint(amazonText, { 'lokal/welt': 'error' }).map((m) => m.message.split(':')).filter((t) => t[0] === 'welt')
+  weltName = 'AK_ZEICHNEN_WELT'
+  const hat = new Set(welt.map((t) => t[2]))
+  const setter = new Set(welt.filter((t) => t[1] === 'set').map((t) => t[2]))
+  const meldungen = lint(text, { 'no-undef': 'error', 'lokal/zu': 'error' })
+  const frei = new Set(meldungen.filter((m) => m.ruleId === 'no-undef').map((m) => /^'(.+)' is not defined/.exec(m.message)[1]))
+  const zugewiesen = new Set(meldungen.filter((m) => m.ruleId === 'lokal/zu').map((m) => m.message.slice(3)))
+  for (const n of ['AK_DIALOG_WELT', 'AK_DIALOG', 'document']) frei.delete(n)
+  const probleme = []
+  if (!hat.size) probleme.push('keine Dialog-Welt in amazon.js gefunden')
+  for (const n of frei) if (!hat.has(n)) probleme.push(`fehlt in der Welt: ${n}`)
+  for (const n of hat) if (!frei.has(n)) probleme.push(`Welt-Eintrag ohne Nutzer: ${n}`)
+  for (const n of zugewiesen) if (!setter.has(n)) probleme.push(`Zuweisung ohne Setter: ${n}`)
+  return probleme
+}
+const dialogEcht = dialogProbleme(dialogText, amazon)
+pruefe('Dialog: freie Namen von amazon-dialog.js passen zur Welt, kein Überschuss, Zuweisung mit Setter', dialogEcht.length === 0, dialogEcht)
+const dialogOhne = amazon.replace('    get listenKopfBauen() { return listenKopfBauen },\n', '')
+pruefe('Dialog-Fall: Name aus der Welt entfernt -> rot', dialogOhne !== amazon && dialogProbleme(dialogText, dialogOhne).includes('fehlt in der Welt: listenKopfBauen'))
+const dialogUeber = amazon.replace('    get listenKopfBauen() { return listenKopfBauen },\n', '    get listenKopfBauen() { return listenKopfBauen },\n    get ueberfluessig() { return 1 },\n')
+pruefe('Dialog-Fall: Welt-Eintrag ohne Nutzer -> rot', dialogUeber !== amazon && dialogProbleme(dialogText, dialogUeber).includes('Welt-Eintrag ohne Nutzer: ueberfluessig'))
+const dialogOhneSetter = amazon.replace('    set letzteSignatur(wert) { letzteSignatur = wert },\n', '')
+pruefe('Dialog-Fall: Setter fehlt (Zuweisung ginge still verloren) -> rot', dialogOhneSetter !== amazon && dialogProbleme(dialogText, dialogOhneSetter).includes('Zuweisung ohne Setter: letzteSignatur'))
+
+/** Lädt `amazon-dialog.js` mit einer Welt aus `zustand` (Getter wie in `amazon.js`, `letzteSignatur` mit Setter) und liefert `AK_DIALOG`. */
+function dialogLaufen(zustand, document) {
+  const kontext = vm.createContext({ document })
+  kontext.globalThis = kontext
+  vm.runInContext(dialogText, kontext, { filename: 'amazon-dialog.js' })
+  Object.defineProperties(kontext.AK_DIALOG_WELT, Object.getOwnPropertyDescriptors(zustand))
+  return kontext.AK_DIALOG
+}
+{
+  const ruf = []
+  const zustand = {
+    dialog: null,
+    listenId: 'B000TEST',
+    letzteSignatur: null,
+    listenSignatur: () => { ruf.push('signatur'); return 'sig-1' },
+    dialogZustandMerken: () => { ruf.push('merken'); return { suche: '', scroll: 0, erledigte: false, altesFeld: null, hatteFokus: false } },
+    listenKopfBauen: () => { ruf.push('kopf'); return { suche: { addEventListener() {}, focus: () => ruf.push('fokus') }, umschalter: {} } },
+    listenZeilen: () => ({ listenAbschnitte: (_i, _e, id) => ruf.push('abschnitte:' + id), listenFilter: () => () => {} }),
+    listenEintraegeSortiert: () => [],
+    auswahlAbschnitt: () => ruf.push('auswahl'),
+    suchAbschnittBauen: () => ruf.push('suche'),
+    umschalterZeigen: () => {},
+  }
+  const knoten = () => ({ className: '', textContent: 'alt', appendChild() {}, classList: { add() {} } })
+  const dialog = { ...knoten(), querySelector: () => (ruf.includes('gefuellt') ? {} : null) }
+  const beschreibung = {
+    dialog: { get: () => zustand.dialog },
+    letzteSignatur: { get: () => zustand.letzteSignatur, set: (w) => { zustand.letzteSignatur = w } },
+  }
+  for (const n of Object.keys(zustand)) if (!beschreibung[n]) beschreibung[n] = { get: () => zustand[n] }
+  const zustandMitGetter = Object.defineProperties({}, beschreibung)
+  const dialogModul = dialogLaufen(zustandMitGetter, { createElement: knoten })
+  dialogModul.fuellen()
+  pruefe('Dialog-Funktion: ohne Dialog geschieht nichts', ruf.length === 0)
+  zustand.dialog = dialog
+  dialogModul.fuellen()
+  pruefe('Dialog-Funktion: baut Kopf, Abschnitte, Auswahl und Suche in dieser Reihenfolge, Fokus am Ende', ruf.join() === 'signatur,merken,kopf,abschnitte:B000TEST,auswahl,suche,fokus', ruf)
+  pruefe('Dialog-Funktion: setzt letzteSignatur über den Setter der Welt und leert den Dialog', zustand.letzteSignatur === 'sig-1' && dialog.textContent === '')
+  ruf.length = 0
+  ruf.push('gefuellt')
+  dialogModul.fuellen()
+  pruefe('Dialog-Funktion: gleiche Signatur und vorhandener Kasten -> kein Neuaufbau', ruf.join() === 'gefuellt,signatur')
+}
+
+const dialogQuellen = amazonQuellen()
+const dialogVorAmazon = (liste) => liste.indexOf('amazon-dialog.js') !== -1 && liste.indexOf('amazon-dialog.js') < liste.indexOf('amazon.js')
+pruefe('Dialog: im Manifest vor amazon.js', dialogVorAmazon(dialogQuellen))
+const dialogVertauscht = [...dialogQuellen]
+dialogVertauscht.splice(dialogVertauscht.indexOf('amazon-dialog.js'), 1)
+dialogVertauscht.splice(dialogVertauscht.indexOf('amazon.js') + 1, 0, 'amazon-dialog.js')
+pruefe('Dialog-Fall: nach amazon.js geladen -> rot', !dialogVorAmazon(dialogVertauscht))
+{
+  const zeile = /^ *const \{ fuellen: dialogFuellen \} = globalThis\.AK_DIALOG$/m.exec(amazon)
+  let wirft = false
+  try { vm.runInNewContext(`const o = globalThis; ${zeile?.[0] ?? 'throw 1'}`, { globalThis: {} }) } catch { wirft = true }
+  pruefe('Dialog-Fall: Aufnahme in amazon.js ohne vorher geladenen Dialog wirft', Boolean(zeile) && wirft)
+}
+
 console.log(`\nAmazon-Welt: ${fehler.length ? fehler.length + ' Fehler' : 'ok'} (${echt.length} Probleme am echten Stand)`)
 if (fehler.length) process.exit(1)

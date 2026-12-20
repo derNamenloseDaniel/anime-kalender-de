@@ -4,6 +4,7 @@ import { istLautAnbieter } from '@shared/saison.ts'
 import { anbieterBelegtKanal } from '@shared/kanal-anbieter.ts'
 import { adresseIstOmu } from '@shared/omu-adresse.ts'
 import { istVorschauFolge } from '@shared/vorschau-folge.ts'
+import { coursHinweis } from '@shared/folgenzahl-cours.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { istToggo } from './pillen.tsx'
 import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
@@ -116,7 +117,8 @@ export function legendeDerZeilen({ sortiert, title, releases, folgenAngabeFuer, 
 }): string | undefined {
   const links = sortiert.flatMap((x) => x.plattformen)
   const arten = [...links.map((s) => streamStatus(title, s, releases)), ...sortiert.flatMap((x) => x.streamWege.map((g) => streamWegStatus(g, title)))]
-  return legendeFuer(arten, links.some((s) => folgenAngabeFuer(s).startsWith('≈')), t, ohneFolgenUndStart({ sortiert, links, title, releases, folgenAngabeFuer }))
+  const zahlHinweis = releases.map((r) => coursHinweis(r.schedule)).find(Boolean)
+  return legendeFuer(arten, links.some((s) => folgenAngabeFuer(s).startsWith('≈')), t, ohneFolgenUndStart({ sortiert, links, title, releases, folgenAngabeFuer }), zahlHinweis)
 }
 
 /**

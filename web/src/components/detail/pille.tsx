@@ -178,7 +178,7 @@ export function AbBlase({ ab }: { ab: AbAngabe }) {
 export type AbAngabe = { text: string; vorlesen: string }
 
 /** Die Legende unter den Pillen: nur, was dort wirklich vorkommt — ein belegtes „✓ Deutsch“ braucht keine. */
-export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, t: Translate, ohneAngabe = false): string | undefined {
+export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, t: Translate, ohneAngabe = false, zahlHinweis?: string): string | undefined {
   const da = new Set(arten)
   const saetze = [
     da.has('justwatch') ? t('detail.legendeJustwatch') : '',
@@ -186,7 +186,7 @@ export function legendeFuer(arten: Iterable<DubStatusArt>, geschaetzt: boolean, 
     da.has('annahme') ? t('detail.legendeAnnahme') : '',
     da.has('anbieter') ? t('detail.legendeAnbieter') : '',
     ohneAngabe ? t('detail.legendeOhneAngabe') : '',
-    geschaetzt ? t('detail.legendeGeschaetzt') : '',
+    geschaetzt ? (zahlHinweis ? t('detail.legendeGeschaetztCours', { hinweis: zahlHinweis }) : t('detail.legendeGeschaetzt')) : '',
   ].filter(Boolean)
   return saetze.length ? saetze.join(' ') : undefined
 }

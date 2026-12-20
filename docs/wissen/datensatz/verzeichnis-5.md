@@ -9,3 +9,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Black Clover Staffel 2: unser Stand schlägt einen Hinweis ohne neueren Anlass (19.12.2026)](black-clover-staffel-2-unser-stand-schlaegt-einen-hinweis-19-12-2026.md)
 - [Anbieterdaten roh 1:1 speichern, danach umwandeln (Black Clover, Netflix, 20.12.2026)](anbieterdaten-roh-1-zu-1-black-clover-netflix-20-12-2026.md)
 - [Folgenzahl: Quellen-Inventur und AniList-Ablösung (20.12.2026)](folgenzahl-quellen-inventur-und-anilist-abloesung-20-12-2026.md)
+- [Belegleiter der Folgenzahl: Cours-Aussagen statt Pauschale (20.12.2026)](belegleiter-der-folgenzahl-cours-20-12-2026.md)

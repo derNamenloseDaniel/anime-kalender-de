@@ -33,6 +33,7 @@ export const TEXTE_ZEILEN = {
   'detail.legendeAnnahme': '„Deutsch angenommen“: Der Telekom-Katalog (Videoload, MagentaTV) gilt als deutsch; belegt ist die Tonspur dort nicht.',
   'detail.legendeAnbieter': '„Deutsch laut Anbieter“: Deutsch ergibt sich aus dem Angebot des Anbieters (Joyn) oder seines Kanals; die Tonspur dieses Titels ist nicht einzeln belegt.',
   'detail.legendeGeschaetzt': '„≈“: Zahl des Werks, beim Anbieter nicht einzeln belegt.',
+  'detail.legendeGeschaetztCours': '„≈“: abgeleitet aus {hinweis}, keine belegte Zahl.',
   'antwort.filmSynchronisiert': 'Deutsch synchronisiert',
   'bereich.offen': 'Weitere Anbieter',
   'antwort.sprachOffen': 'Anbieter, Sprache offen',

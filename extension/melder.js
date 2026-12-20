@@ -2102,6 +2102,8 @@ async function standHolen() {
  * versehentlichen Seitenaufruf.
  */
 const DURCHLAUF = {
+  /** Die Reihe, für die „↻ alle“ jede Staffel für einen Lauf freigibt (`gruppeOffen`); sonst `null`. */
+  alleFrei: null,
   /** Die Folgen der **angezeigten** Staffel — damit arbeiten Knopf und Durchlauf. */
   folgen: [],
   /** Alles, was der Leser gesammelt hat, über alle angeklickten Staffeln. */
@@ -2336,6 +2338,8 @@ function alleStaffelnAnsicht() {
  * Meldung gehört, entscheidet danach der Zuordner über den Folgentitel.
  */
 function gruppeOffen(reihe, gruppe) {
+  /* „↻ alle“ in „Alle Folgen anzeigen“: jede Staffel gilt für einen Lauf als offen, auch ohne Prüflisten-Eintrag (20.12.2026). */
+  if (DURCHLAUF.alleFrei === String(reihe) && gruppe.length) return true
   /*
     **Filme zählen nur, wo der Titel nichts anderes hat.** Neben einer Serie ist ein Film Beiwerk
     an derselben Adresse. Steht er allein, ist er die Sache selbst: Steel Ball Run (ONA, bei uns
@@ -2413,6 +2417,7 @@ async function alleStaffelnPruefen() {
     }
   } finally {
     DURCHLAUF.mehrfach = null
+    DURCHLAUF.alleFrei = null
     durchlaufKnopfZeigen()
   }
 }
@@ -3012,6 +3017,7 @@ async function durchlaufStandVergessen() {
   DURCHLAUF.staffel = null
   DURCHLAUF.ohneStaffel = []
   DURCHLAUF.uebergangen = true
+  DURCHLAUF.alleFrei = alleStaffelnAnsicht() ? String(reihe) : null
   durchlaufKnopfZeigen()
   console.log(
     `[Anime-Kalender] Stand für Reihe ${reihe} übergangen — alle Folgen werden noch einmal geprüft. ` +
@@ -3503,6 +3509,7 @@ async function durchlaufAuswaehlen(reihe) {
   if (!imPlayer()) await netflixStaffelnImMenue()
   if (!DURCHLAUF.uebergangen) await durchlaufStandLaden(reihe)
   DURCHLAUF.uebergangen = false
+  if (!DURCHLAUF.mehrfach) DURCHLAUF.alleFrei = null
   /* Erzwungen: die ganze Gruppe, erste und letzte Folge (24.09.2026); `durchlaufAuftrag()` sähe über die Folgenzahl womöglich eine andere, belegte Staffel (Meine ganz besondere Hochzeit). */
   const erzwungen = DURCHLAUF.erzwungen || Boolean(globalThis.AK_GEMELDET?.neu(reihe, DURCHLAUF.folgen, DURCHLAUF.alleFolgen ?? [], DURCHLAUF.gemeldet))
   DURCHLAUF.erzwungen = false

@@ -4737,8 +4737,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
      * Eine gezielt geholte Staffel **ersetzt** den Zählstand.
      *
      * Sonst mischen sich die Folgen zweier Staffeln: Der Quelltext trägt nach
-     * einem Dropdown-Wechsel weiter die alten, und die neuen kämen obendrauf.
-     */
+     * einem Dropdown-Wechsel weiter die alten, und die neuen kämen obendrauf. */
     /**
      * Die Marke steht hier als Literal — `MARKE` gehört dem Leser.
      *
@@ -4766,8 +4765,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * `amazon-leser.js` holt die übrigen Abschnitte selbst nach — solange das
    * läuft, wäre „weitere Abschnitte öffnen" eine falsche Aufforderung. Bleibt
    * die Zahl aber stehen, ist das Nachholen fehlgeschlagen, und dann muss der
-   * Knopf den Weg zeigen: Daniel kann die Abschnitte von Hand durchklicken.
-   */
+   * Knopf den Weg zeigen: Daniel kann die Abschnitte von Hand durchklicken. */
   /** Welche Staffel gerade gemeldet wurde — hält den Knopf auf „gemeldet". */
   let gemeldeteStaffel = null
   const GEDULD_MS = 8000
@@ -4780,8 +4778,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
    * dann klickt, meldet den falschen Stand.
    *
    * Zwei Sekunden sind großzügig für einen Austausch, der im Bruchteil davon
-   * passiert — und kurz genug, dass niemand darauf wartet.
-   */
+   * passiert — und kurz genug, dass niemand darauf wartet. */
   const RUHE_MS = 2000
   /**
    * Wann Warten keine Auskunft mehr ist.

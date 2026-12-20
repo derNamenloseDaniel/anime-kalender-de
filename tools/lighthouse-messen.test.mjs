@@ -1,11 +1,11 @@
 /**
- * Gesamtlauf von `lighthouse-messen.mjs` über `main` mit einer Attrappe für `npx` im PATH (liefert einen festen Lighthouse-Bericht):
+ * Gesamtlauf von `lighthouse-messen.mjs` über `main` mit einer Attrappe für den JS-Einstieg von `npx` (liefert einen festen Lighthouse-Bericht):
  * grün in den Grenzen, rot bei gerissener Grenze, rot bei scheiterndem Lighthouse (nie still grün), Ausgabe-JSON und Zusammenfassung geschrieben;
  * Ratsche gegen HEAD^1 in Wegwerf-Repos: gelockert rot, in `LOCKERUNGEN` eingetragen grün, anderer Schritt eingetragen rot, gleich grün, erster PR grün, kein Elternteil rot.
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { SEITEN } from './lighthouse-grenzen.mjs'
@@ -16,9 +16,9 @@ if (process.platform === 'win32') {
 }
 
 const ordner = mkdtempSync(path.join(tmpdir(), 'lh-messen-'))
-const npx = path.join(ordner, 'npx')
-writeFileSync(npx, '#!/bin/sh\necho "$*" >> "$LH_AUFRUFE"\nif [ -n "$LH_SCHEITERN" ]; then echo "kaputt" >&2; exit 3; fi\ncat "$LH_BERICHT"\n')
-chmodSync(npx, 0o755)
+/* Attrappe für den JS-Einstieg von npx (`AK_NPX_EINSTIEG`, tools/npx-start.mjs): Node startet sie statt des echten npx. */
+const npx = path.join(ordner, 'npx-attrappe.mjs')
+writeFileSync(npx, "import { appendFileSync, readFileSync } from 'node:fs'\nappendFileSync(process.env.LH_AUFRUFE, `${process.argv.slice(2).join(' ')}\\n`)\nif (process.env.LH_SCHEITERN) { console.error('kaputt'); process.exit(3) }\nprocess.stdout.write(readFileSync(process.env.LH_BERICHT))\n")
 
 // LCP-Element und frühe Abrufe (N-236): `bild` = Banner als CSS-Hintergrund mit großem Abruf, `text` = Absatz ohne eigenen Abruf, sonst fehlt das Audit ganz.
 // Form wie in Lighthouse 13.6.0 (N-247): Audit `lcp-breakdown-insight`, Liste aus Teilzeiten-Tabelle und Knoten vom Typ `node` (Herkunft: Kommentar in tools/lighthouse-urteil.test.mjs).
@@ -68,7 +68,7 @@ const bericht = (lcp, cache = false, daten = false, element, zeit) => ({
 function lauf(fall, lcp, { scheitern = false, wurzel = path.join(import.meta.dirname, '..'), pr = false, cache = false, daten = false, element, dist, zeit, zeitleiste = false } = {}) {
   const datei = path.join(ordner, `${fall}.json`)
   writeFileSync(datei, JSON.stringify(bericht(lcp, cache, daten, element, zeit)))
-  const env = { ...process.env, PATH: `${ordner}${path.delimiter}${process.env.PATH}`, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
+  const env = { ...process.env, AK_NPX_EINSTIEG: npx, LH_BERICHT: datei, LH_AUFRUFE: path.join(ordner, `${fall}.aufrufe`), CHROME_PATH: '/bin/true', GITHUB_STEP_SUMMARY: path.join(ordner, `${fall}.md`) }
   delete env.GITHUB_EVENT_NAME
   if (pr) env.GITHUB_EVENT_NAME = 'pull_request'
   if (scheitern) env.LH_SCHEITERN = '1'
@@ -83,7 +83,7 @@ const GRENZEN_TEXT = readFileSync(path.join(import.meta.dirname, 'lighthouse-gre
 function ratschenRepo(name, alt, neu) {
   const repo = path.join(ordner, name)
   mkdirSync(path.join(repo, 'tools'), { recursive: true })
-  for (const d of ['lighthouse-messen.mjs', 'lighthouse-urteil.mjs', 'dist-http.mjs']) copyFileSync(path.join(import.meta.dirname, d), path.join(repo, 'tools', d))
+  for (const d of ['lighthouse-messen.mjs', 'lighthouse-urteil.mjs', 'dist-http.mjs', 'npx-start.mjs']) copyFileSync(path.join(import.meta.dirname, d), path.join(repo, 'tools', d))
   const git = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: repo, encoding: 'utf8', timeout: 20000 }).status, 0, `git ${a[0]}`)
   const grenzen = path.join(repo, 'tools', 'lighthouse-grenzen.mjs')
   git('init', '-q')

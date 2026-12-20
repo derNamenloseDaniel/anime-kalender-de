@@ -6,6 +6,7 @@ import { BANNER_DATEI, bannerAdresse, type TmdbBanner } from '../lib/tmdb-banner
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import type { Title } from '../../shared/types.ts'
 import { anisearchKennungen } from './anisearch-kennung.ts'
+import { hauptstaffelNummern, ueberStaffelnGeteilt } from './banner-staffel.ts'
 import { geteilteSerien, serienbildFremd, type SerienFolgen, type SerienZuordnung } from './banner-serienbild.ts'
 
 /**
@@ -79,11 +80,16 @@ export function setzeProduktFelder(titles: Map<number, Title>): void {
   const kennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
   let ohneKennung = 0
   const bannerArten: Record<BannerArt, number> = { tmdb: 0, 'anilist-luecke': 0, wechsel: 0, 'fremd-bleibt': 0 }
+  /* Ein TMDB-Bild, das über Staffeln der Reihe hinweg gleich wäre (Serienbild mehrerer Staffeln), gehört keiner belegt: dort gilt das eigene AniList-Banner, sonst keins (Daniel, 20.12.2026). */
+  const bildDerRegel = new Map([...titles.values()].map((t) => [t.id, bannerEntscheidung(t.id, t.bannerImage, t.episodes).bild]))
+  const ueberStaffeln = ueberStaffelnGeteilt(titles.values(), (t) => bildDerRegel.get(t.id), hauptstaffelNummern(titles.values()))
   for (const t of titles.values()) {
     const asId = kennungen.get(t.id)
     if (asId === undefined) ohneKennung++
     bannerArten[bannerEntscheidung(t.id, t.bannerImage, t.episodes).art]++
+    const eigenesAnilist = t.bannerImage
     Object.assign(t, mitProduktFeldern(t, asId))
+    if (ueberStaffeln.has(t.id)) t.bannerImage = eigenesAnilist !== bildDerRegel.get(t.id) ? eigenesAnilist : undefined
   }
   const mitBewertung = [...titles.values()].filter((t) => t.score !== undefined).length
   const ausAnilist = [...titles.values()].filter((t) => t.scoreQuelle === 'anilist').length

@@ -48,6 +48,9 @@ console.log('\nFilm bei einem Streaming-Anbieter (20.12.2026, MHA „Heroes Risi
   pruefe('Film im TV: keine Marke', marke({ platform: 'tv' }) === undefined)
   pruefe('Disc: keine Marke', marke({ platform: 'disc', releaseType: 'disc' }) === undefined)
   pruefe('Serie (batch) ohne dateMeaning: keine Marke', marke({ releaseType: 'batch' }) === undefined)
+  pruefe('Film mit Erstausgabe, aber ohne dateMeaning: keine Marke „Neu bei …“', marke({ erstausgabe: true }) === undefined, marke({ erstausgabe: true }))
+  const filmEv = expandEvents(film())[0]!
+  pruefe('Kalenderdatei: Titel des Films nennt „neu bei Joyn“', eventSummary(filmEv).includes('(neu bei Joyn)'), eventSummary(filmEv))
   pruefe('Film mit Erstausgabe: bleibt Erstausgabe, nicht „Neu bei …“', (() => { const e = expandEvents(film({ dateMeaning: 'available-from', erstausgabe: true }))[0]; return e?.erstausgabe === true && e.imAngebot === undefined })())
 }
 {

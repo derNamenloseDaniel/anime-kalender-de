@@ -130,6 +130,8 @@ QUELLEN=(
   # ist der Schlüssel, um eine Meldung später einer unserer Staffeln
   # zuzuordnen, auch wenn der Anbieter anders einteilt.
   data/anbieter-staffeln.json
+  # Rohbestand je Anbieter (20.12.2026): was der Anbieter zeigt, 1:1 (Staffeln, Nummern, Titel, Ton).
+  data/anbieter-roh.json
   # Stempel der jüngsten Übernahme (18.10.2026), liest tools/briefkasten-wache.mjs.
   data/meldungen-uebernahme.json
   # Beim Eingrenzen zurückgestellte Meldungen mit Grund (18.10.2026), liest tools/briefkasten-wache.mjs.

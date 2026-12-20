@@ -1,3 +1,4 @@
+import { createElement, Fragment, type ReactNode } from 'react'
 import type { StreamLink } from '@shared/types.ts'
 import { PLATFORMS } from '@shared/types.ts'
 import { hatKeineEigeneSeite } from '@shared/kanal-anbieter.ts'
@@ -25,4 +26,11 @@ export function kanalTitel(s: Pick<StreamLink, 'platform' | 'kanaele'>, t: Trans
     const plattform = plattformVon(name)
     return t(plattform && !hatKeineEigeneSeite(plattform) ? 'detail.kanalEigenesAboAnbieter' : 'detail.kanalEigenesAbo', { name })
   })
+}
+
+/** Hängt die Kanalzeile an die zweite Zeile der Pille; ohne Kanalzeile bleibt `unten` unverändert (es kann mehr als Text sein, etwa ein Abzeichen). */
+export function kanalZeileAnhaengen(unten: ReactNode, kanal: string | undefined): ReactNode {
+  if (!kanal) return unten
+  if (!unten) return kanal
+  return typeof unten === 'string' ? `${unten} · ${kanal}` : createElement(Fragment, null, unten, ' · ', kanal)
 }

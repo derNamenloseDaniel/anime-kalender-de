@@ -56,6 +56,8 @@ import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
 import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
 import { sammleAmazonGti } from './lib/amazon-gti-sammeln.ts'
+import { ladeRoh, schreibeRoh } from './lib/anbieter-roh-datei.ts'
+import { uebernimmRoh, type RohMeldung } from './lib/anbieter-roh.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
 const TOKEN = process.env.LAUF_TOKEN
@@ -207,6 +209,8 @@ const anbieterStruktur: Record<string, unknown> = existsSync(resolve(ROOT, 'data
   ? JSON.parse(readFileSync(resolve(ROOT, 'data/anbieter-staffeln.json'), 'utf8'))
   : {}
 
+/** Was der Anbieter zeigt, unverändert (`data/anbieter-roh.json`, `lib/anbieter-roh.ts`). */
+const anbieterRoh = ladeRoh()
 const ohneZuordnung: OhneZuordnung[] = []
 const besitz = ladeBesitz(ROOT, liste)
 /** Kennungen der Meldungen, die wirklich eingetragen wurden. */
@@ -587,6 +591,8 @@ for (const gruppe of jeAdresse.values()) {
    * kein Rückschluss, und wird wie die Tonspuren behandelt.
    */
   merkeAnbieterStruktur({ p, anbieterStaffeln, anbieterStruktur, heute, gruppe })
+  /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
+  for (const x of gruppe) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   const { zuordnung, nichtGefuehrt } = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
 
@@ -712,6 +718,8 @@ if (Object.keys(anbieterStruktur).length && !TROCKEN) {
   )
   log(`Staffelaufteilung von ${Object.keys(anbieterStruktur).length} Adressen gesichert`)
 }
+
+if (!TROCKEN) schreibeRoh(anbieterRoh)
 
 berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })
 if (TROCKEN) {

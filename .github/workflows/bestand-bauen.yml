@@ -222,6 +222,7 @@ jobs:
           fi
           git checkout -- data/dub-confirmed.yaml
           git checkout -- data/anbieter-staffeln.json 2>/dev/null || true
+          if git ls-files --error-unmatch data/anbieter-roh.json >/dev/null 2>&1; then git checkout -- data/anbieter-roh.json; else rm -f data/anbieter-roh.json; fi
           git checkout -- data/meldungen-uebernahme.json
           rm -f data/cache/quittung-offen/pruefungen-abhaken.json
           echo "DATEN_WARNUNG=${DATEN_WARNUNG:+$DATEN_WARNUNG · }Neue Meldungen zurückgestellt: $grund" >> "$GITHUB_ENV"
@@ -249,6 +250,16 @@ jobs:
         env:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
         run: npm run data:rohfolgen
+
+      # Rohbestand je Anbieter (20.12.2026): jede Meldung, auch die längst übernommene, 1:1 nach data/anbieter-roh.json.
+      - name: Anbieter-Rohbestand nachholen
+        continue-on-error: true
+        env:
+          LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
+        run: |
+          if ! npm run data:anbieter-roh; then
+            echo "DATEN_WARNUNG=${DATEN_WARNUNG:+$DATEN_WARNUNG · }Anbieter-Rohbestand nicht nachgeholt" >> "$GITHUB_ENV"
+          fi
 
       # Stufe 2 (22.09.2026): jede Beobachtung je Plattform-Folge zuordnen und festhalten.
       # Der Bau liest die Datei noch nicht — sie ist bis Stufe 3 ein Messwert.
@@ -457,6 +468,7 @@ jobs:
             data/dub-confirmed.yaml
             data/amazon-gti-belegt.json
             data/anbieter-staffeln.json
+            data/anbieter-roh.json
             data/meldungs-auffaelligkeiten.json
             data/meldungen-uebernahme.json
             !data/cache/quittung-offen

@@ -14,7 +14,7 @@ import { anbieterZeile, SpracheMarke, VerpasstMarke, weitereFolgen, ZeitMarke } 
 import { AnbieterAngaben } from './AnbieterAngaben.tsx'
 import { anbieterVerlauf, zeitGemeinsam, type AnbieterKachel } from '../../lib/anbieter-kachel.ts'
 import { PremiereMarke } from './PremiereMarke.tsx'
-import { ART_STIL, artName, istBreit, randKlassen, type KartenArt } from '../../lib/kachel-folgen.ts'
+import { ART_STIL, artHinweis, artName, istBreit, randKlassen, type KartenArt } from '../../lib/kachel-folgen.ts'
 import type { Dataset } from '../../lib/data.ts'
 import { istKinoSaal, KinoBuehne, SAAL_FENSTER, SAAL_KNOEPFE, SAAL_MARKEN, SAAL_STERN } from './KinoBuehne.tsx'
 import { FundstellenZeichen, TrefferName } from '../Suchtreffer.tsx'
@@ -229,7 +229,7 @@ const FAHNE_SCHRIFT: Partial<Record<KartenArt, string>> = { imAngebot: 'normal-c
 function ArtFahne({ art, termine, data }: { art: KartenArt; termine: ReleaseEvent[]; data?: Dataset }) {
   const { t } = useLang()
   return (
-    <Tooltip text={t(ART_STIL[art].hinweis)} seite="oben">
+    <Tooltip text={t(artHinweis(art, termine))} seite="oben">
       <span
         className={['rounded-2xl px-2 py-0.5 text-[11px] font-extrabold', FAHNE_SCHRIFT[art] ?? 'uppercase', 'leading-tight tracking-[0.04em] text-ak-auf-akzent', ART_STIL[art].fahne].join(' ')}
       >

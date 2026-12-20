@@ -8,7 +8,8 @@ import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { expandEvents } from '../shared/logic.ts'
 import { fuegeTermineEin, kernMitTerminTiteln } from './bau/13-7-angebot-termine.ts'
 import { digestMail } from '../worker/src/templates.ts'
-import { IM_ANGEBOT_HINWEIS, buildIcs, eventDescription, eventSummary } from '../shared/ics.ts'
+import { artHinweis } from '../web/src/lib/kachel-folgen.ts'
+import { IM_ANGEBOT_FILM_HINWEIS, IM_ANGEBOT_HINWEIS, buildIcs, eventDescription, eventSummary } from '../shared/ics.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -51,6 +52,15 @@ console.log('\nFilm bei einem Streaming-Anbieter (20.12.2026, MHA „Heroes Risi
   pruefe('Film mit Erstausgabe, aber ohne dateMeaning: keine Marke „Neu bei …“', marke({ erstausgabe: true }) === undefined, marke({ erstausgabe: true }))
   const filmEv = expandEvents(film())[0]!
   pruefe('Kalenderdatei: Titel des Films nennt „neu bei Joyn“', eventSummary(filmEv).includes('(neu bei Joyn)'), eventSummary(filmEv))
+  const beschreibung = eventDescription(filmEv)
+  pruefe('Kalenderdatei: der Hinweis sagt beim Film nicht „nicht der Erscheinungstag“', beschreibung.includes(IM_ANGEBOT_FILM_HINWEIS) && !beschreibung.includes('nicht der Erscheinungstag'), beschreibung)
+  const serieEv = expandEvents(katalog())[0]!
+  pruefe('Kalenderdatei: bei der Katalog-Serie bleibt der alte Hinweis', eventDescription(serieEv).includes(IM_ANGEBOT_HINWEIS))
+  const mail = mailHtml(filmEv)
+  pruefe('Newsletter: der Film trägt „Neu bei Joyn“', /Neu bei/.test(mail) && mail.includes('Joyn'), mail.slice(0, 200))
+  pruefe('Kachel-Tooltip: Film bekommt den Filmtext', artHinweis('imAngebot', [filmEv]) === 'kal.imAngebotFilmHinweis', artHinweis('imAngebot', [filmEv]))
+  pruefe('Kachel-Tooltip: Serie behält den Katalogtext', artHinweis('imAngebot', [serieEv]) === 'kal.imAngebotHinweis')
+  pruefe('Kachel-Tooltip: Film und Serie am Tag: der Katalogtext (nicht jede Marke ist ein Film)', artHinweis('imAngebot', [filmEv, serieEv]) === 'kal.imAngebotHinweis')
   pruefe('Film mit Erstausgabe: bleibt Erstausgabe, nicht „Neu bei …“', (() => { const e = expandEvents(film({ dateMeaning: 'available-from', erstausgabe: true }))[0]; return e?.erstausgabe === true && e.imAngebot === undefined })())
 }
 {

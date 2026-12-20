@@ -115,8 +115,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
 }) {
   /*
     **Stream ist, wo man es ansehen kann.** Die Zugangsart
-    (kostenlos, Abo, Kauf) stand bis zum 03.09.2026 als eigene
-    Zwischenüberschrift darüber; sie steht jetzt an der Pille
+    (kostenlos, Abo, Kauf) stand bis zum 03.09.2026 als eigene Zwischenüberschrift darüber; sie steht jetzt an der Pille
     selbst, wo sie hingehört — drei Überschriften über je einer
     Pille waren mehr Gliederung als Inhalt.
   */

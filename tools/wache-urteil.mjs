@@ -4,7 +4,7 @@
  * beurteilen kann sie nicht. Dieses Werkzeug legt für `claude-wache-urteil.yml` die Befunde in einen Ordner und übernimmt das Urteil zurück.
  *
  *   node tools/wache-urteil.mjs --sammeln --verzeichnis <ordner>     # schreibt <ordner>/dossier/*.txt|md (und legt ergebnis/ an)
- *   node tools/wache-urteil.mjs --uebernehmen --verzeichnis <ordner> # prüft ergebnis/urteil.md, setzt den Eintrag oben in 00-wache-auswertung.md
+ *   node tools/wache-urteil.mjs --uebernehmen --verzeichnis <ordner> # prüft ergebnis/urteil.md, setzt den Eintrag oben in die Monatsdatei unter daniel-zum-abarbeiten/archiv/wache-auswertung/ (alte Form: in 00-wache-auswertung.md)
  *
  * Claude liest nur das Dossier und schreibt nur `ergebnis/urteil.md`; Datum und Überschrift setzt dieses Werkzeug. Bei „Lage: ruhig" bleibt
  * die Datei unverändert (Daniel, 26.09.2026: still bei Ruhe) – dass die Wache lief, zeigt der grüne Lauf.

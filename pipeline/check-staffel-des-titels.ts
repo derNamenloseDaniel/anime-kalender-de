@@ -129,6 +129,23 @@ pruefe('Titel ohne Reihe (keine Staffelnummer): beide bleiben', nahNamen(705) ==
 pruefe('verworfen: genau das Crunchyroll von 702 wird gezählt', verworfen.angebote === 1 && [...verworfen.titel].join() === '702', { angebote: verworfen.angebote, titel: [...verworfen.titel] })
 pruefe('Baulog-Zeile nennt Zahl und Titel', staffelVerworfenZeile('erste Runde', verworfen) === 'JustWatch-Angebote einer anderen Staffel (erste Runde): 1 bei 1 Titeln nicht übernommen', staffelVerworfenZeile('erste Runde', verworfen))
 
+console.log('\nmitStaffelTreffer (nur die nahe Nummer bestimmt, der Folgenbereich nichts):')
+/* Der Folgenbereich (`staffelnImFolgenbereich`) braucht eine Folgenzahl je JW-Staffel und eine Grenze innerhalb von ±2 am Anfang des Titels: beides fehlt hier. */
+const nurNah = {
+  /* Reihe 21: eine JW-Staffel ohne Folgenzahl (Sonderstaffel), also kein Folgenbereich. */
+  801: { angebote: [cr, kanal2], staffeln: [{ nr: 1, folgen: 12, angebote: [cr] }, { nr: 2, folgen: 11, angebote: [kanal2] }, { nr: 3, angebote: [] }] },
+  802: { angebote: [cr, kanal2], staffeln: [{ nr: 1, folgen: 12, angebote: [cr] }, { nr: 2, folgen: 11, angebote: [kanal2] }, { nr: 3, angebote: [] }] },
+  /* Reihe 22: Staffel 1 des Titels zählt 9 Folgen, JW 12 (Abstand 3): keine Grenze bei 9, kein Folgenbereich. */
+  811: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [11, [kanal2]]) },
+  812: { angebote: [cr, kanal2], staffeln: staffeln([12, [cr]], [11, [kanal2]]) },
+}
+const nurNahTitel = tabelle(titel(801, 12, 21, 2014), titel(802, 10, 21, 2015), titel(811, 9, 22, 2014), titel(812, 10, 22, 2015))
+const nurNahAus = mitStaffelTreffer(nurNah as never, nurNahTitel)
+const nurNahNamen = (id: number) => (nurNahAus[String(id)].angebote ?? []).map((a) => a.anbieter).join(',')
+pruefe('Folgenbereich ohne Ergebnis (Staffel ohne Folgenzahl): nur die nahe Nummer wählt die Staffel 2', nurNahNamen(802) === 'Crunchyroll Amazon Channel', nurNahNamen(802))
+pruefe('Folgenbereich ohne Ergebnis (keine Grenze bei 9 Folgen): nur die nahe Nummer wählt die Staffel 2', nurNahNamen(812) === 'Crunchyroll Amazon Channel', nurNahNamen(812))
+pruefe('Staffel 1 mit gleicher Zahl bleibt genau (Gegenprobe, Reihe 21)', nurNahNamen(801) === 'Crunchyroll', nurNahNamen(801))
+
 console.log('\nGanze Kette: Titel ohne jeden Weg (Chaika Staffel 2 ohne Prime-Stream):')
 const leerChaika = (id: number) => ({ ...titel(id, id === 701 ? 12 : 10, 11, id === 701 ? 2014 : 2015), streams: [], watchLinks: [] }) as unknown as Title
 const wegeNamen = (t: Title) => (t.watchLinks ?? []).map((w) => w.url).join(',')

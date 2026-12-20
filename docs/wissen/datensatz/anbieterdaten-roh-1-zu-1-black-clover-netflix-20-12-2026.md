@@ -10,3 +10,13 @@
 3. **Lücken** (`lib/anbieter-luecken.ts`, `npm run data:anbieter-luecken` → `data/anbieter-luecken.json`): **a** Nummernsprung beim Anbieter ohne fehlende Folge (Black Clover: „Nummernsprung bei 103 (Art a)"), **b** beim Anbieter fehlt eine Folge gegenüber unserer Liste (Eyeshield 21: 36 von 145), **c** beim Anbieter da, aber nicht gemeldet oder nur angenommen (Black Clover: „51, 102 nicht gemeldet (Art c)").
 
 **Offen:** (1) Warum die Erweiterung die letzte Folge je Netflix-Staffel nicht meldete (Version von 31.08.2026; neu messen mit einem Lauf, dann zeigt Art c, ob es weg ist). (2) Der Worker gibt `ext_version` und die Titelspalte bei `?alle=1` nicht heraus; die Version fehlt im Rohbestand, der Titel kommt aus der Notiz. (3) Prime (`prime_folge`), Disney+, ADN, Crunchyroll: Rohfolgen liegen in D1 vor, der Rohbestand nimmt sie über `seiten_kennung` auf, sobald ihre Meldungen `folge_nr` tragen; Prime meldet über `prime_folge`, nicht über `pruefung`, und kommt noch nicht an. (4) Die Anzeige („Fg. 1–154" bei Netflix) ist nicht Teil davon, F175.
+
+**Inventur der Leser (20.12.2026, aus dem Code der Erweiterung gelesen, nicht an den Seiten gemessen):**
+
+| Anbieter | Rohfolge der Erweiterung | Titel | Anbieter-Staffel | Im Rohbestand |
+|---|---|---|---|---|
+| Netflix | gti, nummer, titel, sprachen, staffelNr, staffelText, Beobachtung, roh | eigenes Feld `titel`; `folge` trägt die videoId | Liste {seq, name, folgen, erste} je Seite | ja |
+| Disney+ | gti, nummer, titel, sprachen, staffelNr | `folge` und `titel` | nur Nummer, kein Name, keine Folgenzahl | ja (Titel aus `folge`) |
+| ADN | wie Disney+, dazu erschienen, dauerSek, untertitel, staffelText | `folge` und `titel` | Nummer und Text; zählt über Staffeln durch | ja |
+| Prime | Meldung in `prime_folge` (nummer, titel, erschienen, dauer_sek, sprachen, untertitel, staffel_text, staffel_nr, roh) | `titel` | Text und Nummer | nein: keine `folge_nr` in `pruefung`; offen |
+| Crunchyroll | kein Leser in `extension/` (Sammler, nicht Erweiterung) | – | – | nein |

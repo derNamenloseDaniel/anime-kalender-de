@@ -318,5 +318,5 @@ pruefe('Dialog-Fall: nach amazon.js geladen -> rot', !dialogVorAmazon(dialogVert
   pruefe('Dialog-Fall: Aufnahme in amazon.js ohne vorher geladenen Dialog wirft', Boolean(zeile) && wirft)
 }
 
-console.log(`\nAmazon-Welt:${fehler.length ? fehler.length + ' Fehler' : 'ok'} (${echt.length} Probleme am echten Stand)`)
+console.log(`\nAmazon-Welt: ${fehler.length ? fehler.length + ' Fehler' : 'ok'} (${echt.length} Probleme am echten Stand)`)
 if (fehler.length) process.exit(1)

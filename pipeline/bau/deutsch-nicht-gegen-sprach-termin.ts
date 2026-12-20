@@ -41,9 +41,8 @@ export function nimmKanalJaGegenSprachTermin(titles: Iterable<Title>, releases: 
     /* Ein geerbtes Ja am Kanal-Bezugsweg fällt aus demselben Grund (nur das Erbe, nie ein Hand- oder Seitenurteil; Handbeleg am Prime-Weg des Titels schützt). */
     if (!gekennzeichnet.has(`${t.id}|primevideo`) || handJa.has(handSchluessel(t.id, 'primevideo'))) continue
     for (const w of t.watchLinks ?? []) {
-      if (w.dubAbgeleitet !== 'kanal-erbt') continue
+      if (w.dubAbgeleitet !== 'kanal-erbt' || handJa.has(handSchluessel(t.id, 'primevideo', w.url))) continue
       delete w.dubAbgeleitet
-      delete w.dubRanges
       genommen++
     }
   }

@@ -66,6 +66,7 @@
     "pruefstand-zeit.js",
     "amazon-bericht.js",
     "amazon-debugleiste.js",
-    "amazon-dialog.js"
+    "amazon-dialog.js",
+    "amazon-kasten.js"
   ]
 }

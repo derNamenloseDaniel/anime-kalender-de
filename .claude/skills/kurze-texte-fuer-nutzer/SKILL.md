@@ -1,6 +1,6 @@
 ---
 name: kurze-texte-fuer-nutzer
-description: "Bei Text, den Produktnutzer sehen (Knöpfe, Hinweise, Fehlermeldungen, Mails, Spieltexte): kürzeste Fassung, die ihren Zweck erfüllt."
+description: "Bei Text, den Produktnutzer sehen (Knöpfe, Hinweise, Fehlermeldungen, Mails, Spieltexte): kürzeste Fassung, die ihren Zweck erfüllt; Leitprinzip der Seite: aufs Wesentliche, Ergebnis zuerst, tragende Wörter hervorgehoben."
 ---
 
 # Texte für Nutzer: so kurz wie möglich
@@ -22,6 +22,8 @@ mit einer anderen Antwort.
 Wenn die Antwort „nichts" lautet, wird der Satz gestrichen — nicht gekürzt,
 gestrichen. Wenn sie „er versteht es besser" lautet, ist die nächste Frage, ob
 er es überhaupt verstehen muss, um weiterzukommen.
+
+**Leitprinzip der Seite (Daniel, 20.12.2026):** „immer bei user facing text darauf achten das es aufs wesentliche reduziert ist und kein geschwafel ist“. Deshalb gibt es eigene Handlungstexte statt der langen Anbieterbeschreibungen. Erklärt ein Text einen Fehler oder eine Abweichung, kommt das Ergebnis zuerst, dann die Ursache in einem Satz; die 1–3 tragenden Wörter werden farblich hervorgehoben (Skill `farbdesign`), nie ein ganzer Satz. Beispiel: „**Keine Folge fehlt.** Netflix überspringt die Nummer **103**, Netflix-Folge 104 ist Folge 103.“
 
 ---
 
@@ -74,19 +76,9 @@ je folgenreicher die Entscheidung, desto ausführlicher.
 
 ---
 
-## Der reale Anlass (14.08.2026)
+## Der reale Anlass
 
-Daniels Ansage kam nach einem Tag, an dem in einem Projekt reihenweise Texte
-entstanden, die zwei bis drei Sätze hatten, wo einer gereicht hätte — Tooltips,
-Hinweiskästen, Erklärzeilen. Jeder einzelne war für sich verteidigbar; zusammen
-ergaben sie eine Oberfläche, die mehr erklärt als zeigt.
-
-Das Muster dahinter ist wiedererkennbar: Wer die Sache gerade gebaut hat, kennt
-alle Feinheiten und will keine verschweigen. Der Nutzer will sie nicht alle
-wissen — er will weiterkommen.
-
-**Gegenmittel:** Den Text schreiben, dann die Hälfte streichen, dann prüfen, ob
-etwas fehlt. Fast immer fehlt nichts.
+Das Muster hinter langen Nutzertexten (Daniel, 14.08.2026) und das Gegenmittel „schreiben, Hälfte streichen“: [anlass-2026-08-14.md](anlass-2026-08-14.md).
 
 ---
 

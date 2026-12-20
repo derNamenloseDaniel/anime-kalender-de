@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-19T23:18:51.556Z",
+ "erzeugtAm": "2026-12-20T04:25:43.880Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1038,
-   "gesamt": 1065,
-   "offen": 27,
+   "gemeldet": 1030,
+   "gesamt": 1067,
+   "offen": 37,
    "ohneSeite": 3,
    "suchAdressen": [
     "https://www.amazon.de/s?k=There's%20No%20Freaking%20Way%20I'll%20Be%20Your%20Lover!%20Unless%E2%80%A6%20~Next%20Shine~&i=instant-video",
@@ -60,6 +60,11 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HKGYPFYP",
      "titel": "Tougen Anki: Nikko Kegon Falls Arc"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CY9PY3VC",
+     "titel": "Mobile Suit Gundam GQuuuuuuX",
+     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-11-23 deutschen Ton — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJRZY5ND",
@@ -126,6 +131,12 @@
      "titel": "Bobby und Bill (Boule & Bill)",
      "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-11-29 deutschen Ton — bitte erneut melden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.94a9f6d9-5665-d8c6-5364-5222c3b2847e",
+     "titel": "My Little Pony - Freundschaft ist Magie (My Little Pony: Friendship Is Magic)",
+     "hinweis": "Staffeln unklar: TMDB zählt 221 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "erneut": "Wiedervorlage: Unser Beleg sagt „nicht da\", JustWatch nennt hier seit 2026-12-14 deutschen Ton — bitte erneut melden"
     }
    ],
    "naechster": "Blaze und die Monster-Maschinen (Blaze and the Monster Machines)",
@@ -748,9 +759,9 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 190,
-   "gesamt": 362,
-   "offen": 172,
+   "gemeldet": 187,
+   "gesamt": 347,
+   "offen": 160,
    "ohneSeite": 12,
    "ziel": "https://www.disneyplus.com/browse/entity-faa35b37-3287-4a7c-9d42-a3a5f9ad9185",
    "ziele": [
@@ -783,34 +794,6 @@
      "url": "https://www.disneyplus.com/browse/entity-f1bf2db1-d201-4c1f-8b4b-3e8cc79a85f6",
      "titel": "The Cleveland Show",
      "hinweis": "Staffeln unklar: TMDB zählt 88 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-484054dc-6486-477a-a31a-87163fbbb65a",
-     "titel": "Black Clover"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-b042544d-cd7d-40c6-9be4-db79666a1b51",
-     "titel": "Welcome to Demon School! Iruma-kun"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-1b84d641-1bb3-422d-be4c-8e24c7b547cc",
-     "titel": "The Rising of the Shield Hero"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-fc20b0bc-90b6-45b3-b56a-ad3a5cb2b855",
-     "titel": "Campfire Cooking in Another World with My Absurd Skill"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-1ad522c4-bd79-464f-b483-c2fa01aaca2e",
-     "titel": "Spy × Family: Staffel 2"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-6c1cfdcd-a3b1-428a-8fe9-aa917d5b6371",
-     "titel": "My Hero Academia"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-99a9d6e4-9ca8-4cfd-ba86-1f7dd9ea19d3",
-     "titel": "Classroom of the Elite"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",
@@ -851,6 +834,12 @@
      "url": "https://www.disneyplus.com/browse/entity-72e27eeb-100d-47eb-b1dd-82f4b7ebfeaf",
      "titel": "Me & Mickey",
      "hinweis": "Staffeln unklar: TMDB zählt 120 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-939e4a8f-e1f7-48e5-9426-1f34e0bab1e1",
+     "titel": "Hit-Monkey",
+     "hinweis": "Staffeln unklar: TMDB zählt 20 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "seit": "2026-12-14"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
@@ -921,6 +910,12 @@
      "url": "https://www.disneyplus.com/browse/entity-5a9fbaf9-15a7-4266-94e4-5693883842ab",
      "titel": "Schlimmer geht’s immer mit Milo Murphy",
      "hinweis": "Staffeln unklar: TMDB zählt 73 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://www.disneyplus.com/browse/entity-12ef8ca2-20c5-476d-ad14-de5034382f97",
+     "titel": "Descendants Verhexte Welt",
+     "hinweis": "Staffeln unklar: TMDB zählt 36 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "seit": "2026-12-14"
     },
     {
      "url": "https://www.disneyplus.com/browse/entity-d772d3ad-b8d8-4f85-a6a7-ede8452db70b",
@@ -1000,6 +995,8 @@
     "870b9187-690d-4a9e-8704-b48564b31322": 49,
     "ef04e263-4751-486c-9001-616f2adf09ba": 59,
     "ceb1fd76-acbe-4269-a1f3-532614807772": 131,
+    "484054dc-6486-477a-a31a-87163fbbb65a": 51,
+    "1b84d641-1bb3-422d-be4c-8e24c7b547cc": 25,
     "be391742-6617-42ad-b53a-be368ee73335": 24,
     "3AHbeFV7Lqvn": 25,
     "5AiiTRJ7OaKg": 9,

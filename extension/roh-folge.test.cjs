@@ -19,8 +19,15 @@ const { rohFolge, FELDER } = k.AK_ROH_FOLGE
 
 console.log('Rohfolge')
 const voll = rohFolge({
-  gti: 'g1', nummer: 3, titel: 'Titel', staffelNr: 2, staffelText: 'Saga 2', sprachen: ['Deutsch'], untertitel: ['Deutsch'],
-  gemessen: { staffel: true, nummer: true, titel: true, ton: true, untertitel: true }, roh: { x: 1 },
+  gti: 'g1',
+  nummer: 3,
+  titel: 'Titel',
+  staffelNr: 2,
+  staffelText: 'Saga 2',
+  sprachen: ['Deutsch'],
+  untertitel: ['Deutsch'],
+  gemessen: Object.fromEntries(FELDER.map((f) => [f, true])),
+  roh: { x: 1 },
 })
 pruefe('alle Felder gemessen → Ton gemessen, nicht angenommen', voll.roh.gemessen === true && voll.roh.angenommen === false && FELDER.every((f) => voll.roh.felder[f]), voll.roh)
 pruefe('Staffel als Kennung und Name getrennt', voll.staffelNr === 2 && voll.staffelText === 'Saga 2')

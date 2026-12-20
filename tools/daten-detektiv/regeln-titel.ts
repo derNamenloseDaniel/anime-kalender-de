@@ -5,6 +5,7 @@ import type { Bestand } from './laden.ts'
 import { titelName } from './laden.ts'
 import { ohneJedenBeleg as ohneJedenBelegMessen } from '../../pipeline/lib/ohne-jeden-beleg.ts'
 import { bereicheUeberFolgenzahl } from '../../pipeline/lib/bereich-folgenzahl.ts'
+import { geteiltVermerkAbweichungen } from '../../pipeline/lib/geteilt-vermerk.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { doppelteWerke } from '../../pipeline/lib/doppelte-werke.ts'
 import { jwTonOhneWeg } from '../../pipeline/lib/jw-ton-ohne-weg.ts'
@@ -59,19 +60,19 @@ export function reihenVerweise(b: Bestand): Regel {
   return regel('DD-15', 'Reihen-Verweis ins Leere', 'Karussell der Reihe zeigt ein Glied ohne Seite', b.titles.length, treffer)
 }
 
-/** DD-18: Felder am Weg widersprechen sich: entferntAm im Weg-Feld, dubRanges jenseits der Folgenzahl, sharedWith ≠ Zahl der Adressnutzer. */
+/** DD-18: Felder am Weg widersprechen sich: entferntAm im Weg-Feld, dubRanges jenseits der Folgenzahl, sharedWith ≠ Zahl der Adressnutzer im Hauptbestand. */
 export function wegFelder(b: Bestand): Regel {
-  /* `sharedWith` zählt auch Einträge hinter dem Toggle (Dr. Stone: 7 = 6 im Bestand + 1 dahinter). */
-  const nutzer = new Map<string, number>()
-  for (const t of [...b.titles, ...b.ohneSynchro]) for (const s of t.streams ?? []) nutzer.set(s.url, (nutzer.get(s.url) ?? 0) + 1)
+  /* `sharedWith` zählt wie der Bau nur den Hauptbestand und nur Wege mit Adresse (`lib/geteilt-vermerk.ts`, dieselbe Messung wie die harte Bestandsprüfung);
+     Titel hinter dem Toggle und Wege ohne Adresse zählen nicht (20.12.2026: 51 weiche Funde = 43 Toggle + 8 leere Adressen, 0 echte Abweichungen). */
+  const abweichend = new Map(geteiltVermerkAbweichungen(b.titles).abweichungen.map((a) => [`${a.titleId}|${a.platform}|${a.url}`, a]))
   const treffer: Treffer[] = []
   for (const t of b.titles) for (const s of t.streams) {
     if (s.entferntAm) treffer.push({ schluessel: `${t.id}|${s.url}|entfernt`, text: `${titelName(t)}: Weg ${s.platform} trägt entferntAm ${s.entferntAm}, steht aber unter streams` })
     /* Bereiche über der Folgenzahl: gleiche Lesart wie `check-bereich-folgenzahl-bestand.ts`, belegte `sonderfolgen` (Oshi no Ko Folge 12) zählen nicht. */
     const ueber = bereicheUeberFolgenzahl([{ ...t, streams: [s] }], b.belegeSonder ?? []).treffer[0]
     if (ueber) treffer.push({ schluessel: `${t.id}|${s.url}|bereich`, text: `${titelName(t)}: ${s.platform}-Bereich bis Folge ${ueber.bis} bei ${t.episodes} Folgen` })
-    const ist = nutzer.get(s.url) ?? 1
-    if ((s.sharedWith ?? 1) !== ist && ist > 1) treffer.push({ schluessel: `${t.id}|${s.url}|shared`, text: `${titelName(t)}: ${s.platform}-Adresse bedient ${ist} Titel, sharedWith sagt ${s.sharedWith ?? 'nichts'}` })
+    const ab = abweichend.get(`${t.id}|${s.platform}|${s.url}`)
+    if (ab) treffer.push({ schluessel: `${t.id}|${s.url}|shared`, text: `${titelName(t)}: ${s.platform}-Adresse bedient ${ab.ist} Titel, sharedWith sagt ${ab.steht ?? 'nichts'}` })
   }
   return regel('DD-18', 'Weg-Felder widersprechen sich', 'Folgenbereiche oder „geteilte Seite" werden falsch angezeigt', b.titles.reduce((n, t) => n + t.streams.length, 0), treffer)
 }

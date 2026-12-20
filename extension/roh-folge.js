@@ -51,5 +51,33 @@
     }
   }
 
-  globalThis.AK_ROH_FOLGE = { rohFolge, FELDER }
+  /**
+   * Disney+-Folge (aus dem Abruf je Staffel) als Rohfolge. Jede Folge ist einzeln abgefragt: Ton gemessen;
+   * Staffelname nur, wenn der Staffelabruf ihn mitbrachte („Undead Unluck: Winter Arc").
+   * @param {{ playbackId?: string|null, nummer?: number|null, titel?: string|null, sprachen: string[],
+   *   untertitel?: string[]|null, staffel?: number|null, block?: string|null }} r
+   */
+  function disneyRohfolge(r) {
+    return rohFolge({
+      gti: r.playbackId ?? null,
+      nummer: r.nummer ?? null,
+      titel: r.titel || null,
+      sprachen: r.sprachen ?? [],
+      untertitel: r.untertitel ?? null,
+      staffelNr: Number.isFinite(r.staffel) ? r.staffel : null,
+      staffelText: r.block || null,
+      /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
+      vorhanden: 'ja',
+      ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
+      gemessen: {
+        staffel: Number.isFinite(r.staffel),
+        nummer: true,
+        titel: Boolean(r.titel),
+        ton: true,
+        untertitel: Array.isArray(r.untertitel),
+      },
+    })
+  }
+
+  globalThis.AK_ROH_FOLGE = { rohFolge, disneyRohfolge, FELDER }
 })()

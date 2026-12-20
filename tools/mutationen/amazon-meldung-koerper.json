@@ -440,7 +440,7 @@
   "aenderungen": [
    {
     "datei": "extension/prime-meldung-koerper.js",
-    "suche": "f.sprachen.some((x) => /deutsch|german/i.test(x))",
+    "suche": "sprachen.some((x) => /deutsch|german/i.test(x))",
     "ersetze": "true"
    }
   ],

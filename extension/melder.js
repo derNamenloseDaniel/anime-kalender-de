@@ -3471,26 +3471,26 @@ async function durchlaufStarten() {
   /* Die erste Folge kommt zuletzt, damit die Staffel bekannt ist: der Player liefert die Metadaten erst beim ersten Öffnen. */
   const reihenfolge = offen.length > 1 ? [...offen.slice(1), offen[0]] : offen
 
-  for (const f of reihenfolge) {
-    if (DURCHLAUF.abbruch) break
-    videoAbdrehen(false)
-    gehe(`/watch/${f.videoId}`)
-    const spuren = await spurenAbwarten(f)
-    await folgeAuswerten(f, spuren, reihe)
-    durchlaufKnopfZeigen()
-
-    gehe(titelseite)
-    /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
-    await new Promise((r) => setTimeout(r, 1000))
-  }
+  for (const f of reihenfolge) if (!DURCHLAUF.abbruch) await folgeMessen(f, reihe, titelseite)
 
   await ohneStaffelNachreichen()
   if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
-  await randprobeAuswerten(reihe)
+  await randprobeAuswerten(reihe, titelseite)
   DURCHLAUF.randprobe = null
   DURCHLAUF.randErgebnis = null
   protokollAusgeben()
   durchlaufAbschliessen()
+}
+
+/** Eine Folge öffnen, Tonspuren lesen, auswerten und zur Titelseite zurück; danach eine Sekunde Ruhe. */
+async function folgeMessen(f, reihe, titelseite) {
+  videoAbdrehen(false)
+  gehe(`/watch/${f.videoId}`)
+  await folgeAuswerten(f, await spurenAbwarten(f), reihe)
+  durchlaufKnopfZeigen()
+  gehe(titelseite)
+  /* Eine Sekunde Ruhe zwischen zwei Folgen — ein Mensch klickt auch nicht schneller. */
+  await new Promise((r) => setTimeout(r, 1000))
 }
 
 /** Wählt die Folgen dieses Laufs: der Auftrag entscheidet, sonst die Ränder (erste und letzte offene Folge). */
@@ -3689,7 +3689,7 @@ async function ohneStaffelNachreichen() {
 }
 
 /** Randprobe auswerten: stimmen erste und letzte Folge überein, gilt der Befund als Annahme für die Staffel; sonst geht nichts raus. */
-async function randprobeAuswerten(reihe) {
+async function randprobeAuswerten(reihe, titelseite) {
   if (DURCHLAUF.randprobe && !DURCHLAUF.voll && DURCHLAUF.randErgebnis?.length === 2) {
     /* Nach Folgennummer ordnen, nicht nach Prüfreihenfolge: die erste Folge läuft zuletzt (die Notiz sagte „Folge 1 und 1“ statt „1 und 61“, 26.08.2026). */
     const [ersteFolge, letzteFolge] = [...DURCHLAUF.randErgebnis].sort(
@@ -3711,8 +3711,8 @@ async function randprobeAuswerten(reihe) {
         seasonId: String(ersteFolge.folge.seasonId ?? ''),
       }
       DURCHLAUF.randOffen = null
-    } else {
-      /* Uneinheitlich — von Hand entscheidet ein Mensch, im Sammeldurchgang misst der nächste Anlauf alle Folgen. */
+    } else if (!(await akNetflixGrenzeVersuchen(DURCHLAUF, { reihe, ersteFolge, letzteFolge, messen: (f) => folgeMessen(f, reihe, titelseite) }))) {
+      /* Uneinheitlich und keine Grenzsuche zu Ende gebracht — von Hand entscheidet ein Mensch, im Sammeldurchgang misst der nächste Anlauf alle Folgen. */
       akNetflixRandUneinheitlich(DURCHLAUF, reihe, DURCHLAUF.selbst && selbstAn, ersteFolge, letzteFolge)
     }
   }
@@ -3813,7 +3813,7 @@ function beobachtung(vorhanden, deutsch, angenommen = false) {
  * letzte test ausreicht." Seine Entscheidung — aber sie muss im Datensatz
  * ablesbar bleiben, sonst sieht eine Annahme später aus wie eine Messung.
  */
-async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?.nummer]) {
+async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?.nummer], grenze = null) {
   /* `bisNummer` steht nur noch in der Notiz — gefiltert wird von den Aufrufern. */
   /* Welche Folgen wirklich abgespielt wurden; nur die gehen als `gemessen` raus. */
   const gemessen = new Set(gemessenNr.map(Number))
@@ -3843,7 +3843,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
     ohneKennungen,
     meldungenMerken,
   }
-  const meldungen = folgen.map((f) => akNetflixRandMeldung(f, { folgen, befund, bisNummer, gemessen, welt }))
+  const meldungen = folgen.map((f) => akNetflixRandMeldung(f, { folgen, befund, bisNummer, gemessen, grenze, welt }))
   const stapel = []
   for (let i = 0; i < meldungen.length; i += MELDE_STAPEL) stapel.push(meldungen.slice(i, i + MELDE_STAPEL))
   for (const teil of stapel) {

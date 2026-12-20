@@ -673,21 +673,7 @@
       serientitel: eintrag.titel,
       /* Die Rohfolge, unverändert: Sammeln und Zuordnen sind getrennt (docs/wissen/erweiterung.md, 01.09.2026). */
       rohfolgen: [
-        globalThis.AK_ROH_FOLGE.rohFolge({
-          gti: r.playbackId ?? null,
-          nummer: r.nummer ?? null,
-          titel: r.titel || null,
-          sprachen: r.sprachen ?? [],
-          untertitel: r.untertitel ?? null,
-          staffelNr: Number.isFinite(r.staffel) ? r.staffel : null,
-          /* Disney+ führt die Staffel mit Namen („Undead Unluck: Winter Arc"); der Block kommt aus dem Abruf der Staffel. */
-          staffelText: r.block || null,
-          /* Stufe 1 je Folge (Migration 035) — dieselbe Beobachtung wie die Meldung. */
-          vorhanden: 'ja',
-          ton_de: r.sprachen.includes('de') ? 'ja' : 'nein',
-          /* Jede Folge ist einzeln abgefragt: Ton gemessen. Staffelname nur, wenn der Staffelabruf ihn mitbrachte. */
-          gemessen: { staffel: Number.isFinite(r.staffel), nummer: true, titel: Boolean(r.titel), ton: true, untertitel: Array.isArray(r.untertitel) },
-        }),
+        globalThis.AK_ROH_FOLGE.disneyRohfolge(r),
       ],
     })
   }

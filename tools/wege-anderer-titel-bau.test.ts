@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
-import { entferneWegeAndererTitel } from '../pipeline/bau/11-3-4-wege-anderer-titel.ts'
+import { entferneStreamsAndererTitel, entferneWegeAndererTitel } from '../pipeline/bau/11-3-4-wege-anderer-titel.ts'
 import { messeOffene } from './sprache-offen-inventur.ts'
 
 let fehler = 0
@@ -112,6 +112,47 @@ const ohneReihen = new Map<number, Title>([
 ])
 entferneWegeAndererTitel(ohneReihen, undefined, {})
 pruefe('Titel ohne Reihe sind keine gemeinsame Reihe: der Weg bleibt', ohneReihen.get(8)!.watchLinks!.length === 1)
+
+/* Streams nur laut JustWatch (Black Clover Staffel 2, Disney+, 20.12.2026): die Seite trägt laut Katalogbeleg nur Staffel 1 (Folge 1-51 von 170). */
+const DISNEY = 'https://www.disneyplus.com/browse/entity-484054dc-6486-477a-a31a-87163fbbb65a'
+const NUR_JW = { platform: 'disneyplus', url: DISNEY, zugang: 'abo', dubQuelle: 'justwatch', dubStand: '2026-12-12', dubHintOnly: true }
+const staffel1Disney = { platform: 'disneyplus', url: DISNEY, dub: true, dubBeleg: 'hand@2026-11-18', dubRanges: [{ from: 1, to: 51, dub: true }] }
+const disney = (staffel2Streams: unknown[], folgenS1 = 170, bereich = staffel1Disney) =>
+  new Map<number, Title>([
+    [1, titel(1, 'Black Clover', { episodes: folgenS1, streams: [bereich] })],
+    [2, titel(2, 'Black Clover: Staffel 2', { streams: staffel2Streams })],
+    [4, titel(4, 'Black Clover: Staffel 3', { franchiseId: 1, streams: [] })],
+  ])
+const streamsVon = (m: Map<number, Title>, id: number) => (m.get(id)!.streams ?? []).map((s) => s.platform)
+const mitStreams = (m: Map<number, Title>, jw: Parameters<typeof entferneStreamsAndererTitel>[1] = {}) => (entferneStreamsAndererTitel(m, jw), m)
+pruefe('Staffel 2: der Disney-Stream nur laut JustWatch fällt, die Seite trägt nur Folge 1-51 von Staffel 1', streamsVon(mitStreams(disney([NUR_JW])), 2).length === 0)
+pruefe('Staffel 1 behält ihren Disney-Verweis mit Urteil', streamsVon(mitStreams(disney([NUR_JW])), 1).join() === 'disneyplus')
+pruefe('Stream mit eigenem Urteil (dub) bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, dub: true }])), 2).join() === 'disneyplus')
+pruefe('Stream mit eigenen Bereichen bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, dubRanges: [{ from: 1, to: 12, dub: true }] }])), 2).join() === 'disneyplus')
+pruefe('Stream mit Beleg bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, dubBeleg: 'hand@2026-12-01' }])), 2).join() === 'disneyplus')
+pruefe('Stream ohne JustWatch-Quelle (Hinweis ohne Quelle, andere Regel) bleibt', streamsVon(mitStreams(disney([{ platform: 'disneyplus', url: DISNEY, zugang: 'abo' }])), 2).join() === 'disneyplus')
+pruefe('Stream mit anderer Quelle bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, dubQuelle: 'katalog' }])), 2).join() === 'disneyplus')
+pruefe('Bereiche des Geschwisters reichen bis in Staffel 2 (bis Folge 171): der Stream bleibt', streamsVon(mitStreams(disney([NUR_JW], 170, { ...staffel1Disney, dubRanges: [{ from: 1, to: 175, dub: true }] })), 2).join() === 'disneyplus')
+pruefe('Geschwister ohne Bereiche (nur dub): der Stream bleibt, keine Quelle sagt, was die Seite trägt', streamsVon(mitStreams(disney([NUR_JW], 170, { platform: 'disneyplus', url: DISNEY, dub: true, dubBeleg: 'hand@2026-11-18' } as never)), 2).join() === 'disneyplus')
+pruefe('Folgenzahl der Staffel davor unbekannt: nichts wird geschätzt, der Stream bleibt', streamsVon(mitStreams(disney([NUR_JW], 0)), 2).join() === 'disneyplus')
+pruefe('andere Seite (nicht die des Geschwisters): der Stream bleibt', streamsVon(mitStreams(disney([{ ...NUR_JW, url: 'https://www.disneyplus.com/browse/entity-andere' }])), 2).join() === 'disneyplus')
+pruefe('eigener Verweis mit Bereichen an derselben Seite: der Stream bleibt', streamsVon(mitStreams(disney([NUR_JW, { ...staffel1Disney, dubRanges: [{ from: 1, to: 12, dub: true }] }])), 2).length === 2)
+const jwDisney = (nr: number, folgen: number) => ({ '2': { staffeln: [{ nr, folgen, angebote: [{ url: DISNEY }] }] } })
+const mitFolgen = (jw: ReturnType<typeof jwDisney>) => {
+  const m = disney([NUR_JW])
+  m.get(2)!.episodes = 12
+  return streamsVon(mitStreams(m, jw), 2)
+}
+pruefe('JustWatch führt die Seite in Staffel 2 mit gleicher Folgenzahl: der Stream bleibt', mitFolgen(jwDisney(2, 12)).join() === 'disneyplus')
+pruefe('JustWatch führt die Seite nur in Staffel 1: der Stream fällt', mitFolgen(jwDisney(1, 12)).length === 0)
+pruefe('Staffel 3 ohne Streams bleibt unberührt', streamsVon(mitStreams(disney([NUR_JW])), 4).length === 0)
+const ohneReihe2 = new Map<number, Title>([[9, titel(9, 'Ohne Reihe', { franchiseId: undefined, streams: [NUR_JW] })]])
+pruefe('Titel ohne Reihe: der Stream bleibt', streamsVon(mitStreams(ohneReihe2), 9).length === 1)
+const gesamt = disney([NUR_JW])
+gesamt.get(2)!.watchLinks = [{ name: 'Disney+', url: DISNEY, kind: 'stream' } as never]
+entferneWegeAndererTitel(gesamt, new Set(), {})
+pruefe('Durchlauf entferneWegeAndererTitel: auch der Disney-Weg (watchLinks) derselben Seite fällt danach', streamsVon(gesamt, 2).length === 0 && gesamt.get(2)!.watchLinks!.length === 0, gesamt.get(2))
+pruefe('Zähler: genau ein Stream entfernt', entferneStreamsAndererTitel(disney([NUR_JW]), {}) === 1)
 
 if (process.argv.includes('--bestand')) {
   const daten = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as Title[] | { titles: Title[] }

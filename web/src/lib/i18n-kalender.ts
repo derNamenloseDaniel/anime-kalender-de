@@ -71,6 +71,7 @@ export const TEXTE_KALENDER = {
   'kal.katalog': 'Katalog-Release',
   'kal.imAngebot': 'Neu bei {anbieter}',
   'kal.imAngebotHinweis': 'Im Angebot seit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.',
+  'kal.imAngebotFilmHinweis': 'Der Film ist ab diesem Tag im Angebot.',
   /* Mit Trennstelle (U+00AD): das lange Wort passt sonst nicht in die schmale Kachel und würde abgeschnitten. */
   'kal.erstausgabe': 'Erstver­öffentlichung',
   'kal.erstausgabeHinweis': 'Erster Tag der deutschen Fassung, laut aniSearch.',

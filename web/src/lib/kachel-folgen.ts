@@ -1,5 +1,5 @@
 import { anbieterName, type ReleaseEvent } from '@shared/types.ts'
-import type { Translate } from './i18n.tsx'
+import type { Translate, TranslationKey } from './i18n.tsx'
 import { istStaffelfinale, istStaffelstart } from '@shared/tv-signale.ts'
 
 /** Was eine Kachel an Auszeichnung trägt: Katalog-Release schlägt Staffelstart, der schlägt das Finale. */
@@ -47,6 +47,12 @@ export function markenTraeger(art: KartenArt, termine: ReleaseEvent[], data?: Mi
     case 'finale': return data ? termine.find((e) => istStaffelfinale(e, data)) : undefined
     default: return undefined // katalogVermutlich trägt sein „≈“ schon im Text
   }
+}
+
+/** Der Hinweis zur Fahne. Ein Film bei einem Streaming-Anbieter erscheint an diesem Tag: „nicht der Erscheinungstag“ gilt dort nicht (Prüfer-Auflage A1, 20.12.2026). */
+export function artHinweis(art: KartenArt, termine: ReleaseEvent[]): TranslationKey {
+  const marken = termine.filter((e) => e.imAngebot)
+  return art === 'imAngebot' && marken.length > 0 && marken.every((e) => e.releaseType === 'movie') ? 'kal.imAngebotFilmHinweis' : ART_STIL[art].hinweis
 }
 
 /** Text der Fahne; „Neu bei {anbieter}“ nennt den Anbieter des Termins, der die Marke trägt. Trägt ein geschätzter Tag ohne Uhrzeit die Marke, steht „≈“ davor (die Kachel nennt sonst keinen Tag). */

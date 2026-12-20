@@ -100,3 +100,12 @@
   grund: 'strange Fake ist bei fernsehserien.de eine eigene Serie mit Staffel 1 (2026); Zoku-hen (angekündigt, ohne Datum) setzt sie als Staffel 2 fort und gehört nicht hinter Prisma Illya: FINALE'
   quelle: 'https://www.fernsehserien.de/fate-strange-fake/episodenguide'
   belegtAm: '2026-12-20'
+
+# Die Filmreihe „Rebuild of Evangelion“ (2007–2021) erzählt die Serie von 1995 neu und zählt als Filmfolge 1 bis 4 für sich; die Filme von 1997
+# (Death & Rebirth, The End of Evangelion) stehen davor. Wikipedia: „a reboot of the original Neon Genesis Evangelion anime television series“
+# (Abruf 20.12.2026). Wirkt in den Film-Reitern des Panels (`web/src/components/detail/film-reiter-liste.ts`); die Staffelzählung bleibt gleich (ein TV-Eintrag).
+- beginn: 2759
+  titel: 'Evangelion: 1.11 - You Are (Not) Alone.'
+  grund: 'Rebuild of Evangelion ist eine eigene Filmfolge (1.0 bis 3.0+1.0, 2007–2021), die die Serie von 1995 neu erzählt; Nutzer zählen die vier Filme für sich als Film 1 bis 4'
+  quelle: 'https://en.wikipedia.org/wiki/Rebuild_of_Evangelion'
+  belegtAm: '2026-12-20'

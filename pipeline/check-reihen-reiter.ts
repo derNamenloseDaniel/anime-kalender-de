@@ -42,8 +42,10 @@ const reiter = (id: number) => reihenReiterVon(offen(id), teile, 'Pokémon', tit
 
 /* Liste: Reiter nur bei der Hauptserie (Daniel 27.11.2026, „Reiter obwohl keine Hauptserie“ an Kishibe Rohan): Horizonte ist eine eigene
    Serie, Filme und Specials stehen in der Reihenliste. Hauptserie 12 Einträge mit Bereichen. */
-const ohneHaupt = [14839, 5726, 1315].map((id) => reiter(id).length)
-pruefe('keine Reiter ohne Hauptserie: eigene Serie (Horizonte), Film (Mewtu gegen Mew), Special', ohneHaupt.join() === '0,0,0', ohneHaupt)
+const ohneHaupt = [14839, 1315].map((id) => reiter(id).length)
+pruefe('keine Staffelreiter ohne Hauptserie: eigene Serie (Horizonte), Special', ohneHaupt.join() === '0,0', ohneHaupt)
+/* Filme haben seit 20.12.2026 eigene Film-Reiter (`film-reiter-liste.ts`, geprüft in check-film-reiter.ts); hier nur: nie Staffelreiter. */
+pruefe('Film (Mewtu gegen Mew): nur Film-Reiter, keine Staffelreiter', reiter(5726).length >= 2 && reiter(5726).every((r) => r.art === 'film' && teile.find((m) => m.id === r.id)?.format === 'MOVIE'), reiter(5726).length)
 const haupt = reiter(483).map((r) => r.label).join()
 const HAUPT_REITER = '1–5,6–9,10–13,14–15,15–16,16a,16b,17–18,19,20–22,23–25,25'
 pruefe('Hauptserie: 12 Reiter ohne „Staffel“, nach Nummer', haupt === HAUPT_REITER, haupt)
@@ -171,7 +173,7 @@ const meldungFehler: string[] = []
 function klasseMeldung(wo: string, t: Title, liste: ReturnType<typeof reihenReiterVon>, rTeile: FranchiseMember[], rName: string): void {
   const haupt = hauptstaffeln(rTeile)
   const stand = staffelStaende(haupt, rName)
-  if (liste.length && !t.staffelTitel && !haupt.some((m) => m.id === t.id)) meldungFehler.push(`${wo}: Reiter ohne Hauptserie`)
+  if (liste.length && !t.staffelTitel && liste[0]!.art !== 'film' && !haupt.some((m) => m.id === t.id)) meldungFehler.push(`${wo}: Reiter ohne Hauptserie`)
   if (!liste.length && stand.size >= 2 && stand.has(t.id)) meldungFehler.push(`${wo}: Hauptstaffel ohne Reiter`)
 }
 /* Klasse zu Daniels Meldung 27.11.2026 (Yaiba 2: Tooltip „Shin Samurai-den YAIBA 2“, Kopf „Yaiba: Samurai Legend · Staffel 2“): der Name eines Hauptserien-Reiters ist der Name, den der Kopf seines Titels zeigt. */
@@ -179,7 +181,7 @@ const kopfnamenFehler: string[] = []
 function klasseKopfname(wo: string, liste: ReturnType<typeof reihenReiterVon>, reihe: FranchiseMember[], rTeile: FranchiseMember[], daten: Dataset): void {
   for (const r of liste) {
     const t = daten.titleById.get(r.id)
-    if (t && !t.staffelTitel && r.name !== kopfTextVon(t, reihe, rTeile, daten)) kopfnamenFehler.push(`${wo}: ${r.id} ${r.name}`)
+    if (t && !t.staffelTitel && r.art !== 'film' && r.name !== kopfTextVon(t, reihe, rTeile, daten)) kopfnamenFehler.push(`${wo}: ${r.id} ${r.name}`)
   }
 }
 /* Klasse: jeder Titel jedes Bühnenfalls mit Reihe und Reihenname wie im Panel (`reihenTeileVon`, `reihenNameVon`), Liste und Lage ohne Absturz. */
@@ -371,10 +373,16 @@ const gruppenZahl = () => dom.wurzel.finde((k) => k.getAttribute('data-reihe-gru
 pruefe('Hauptserie ganz als Reiter, fehlt in der Liste; eigene Serien, Filme, Specials ganz', gruppenZahl() === 'Eigene Serien=8,Filme=26,Specials & OVAs=86', gruppenZahl())
 /* Keine Hauptserie, keine Leiste (Daniel 27.11.2026): Horizonte (eigene Serie) und ein Film zeigen alle Gruppen der Reihenliste (die eigene aufgeklappt). */
 const gruppenNamen = () => dom.wurzel.finde((k) => k.getAttribute('data-reihe-gruppe') !== null).map((k) => k.getAttribute('data-reihe-gruppe')).join()
-for (const [wer, id] of [['Horizonte', 14839], ['Film Mewtu gegen Mew', 5726]] as const) {
+for (const [wer, id] of [['Horizonte', 14839]] as const) {
   const p = await zeige(id)
   pruefe(`Panel ${wer}: keine Reiter, kein tabpanel, die Reihenliste zeigt alle Gruppen`, p.leiste === undefined && p.panel === undefined && gruppenNamen() === 'Hauptserie,Eigene Serien,Filme,Specials & OVAs', [p.tabs.length, gruppenNamen()])
 }
+/* Ein Film (20.12.2026): Film-Reiter „1 … 26“, Aria „Film N: …“, die Reihenliste behält die Filme (26) und die Hauptserie. */
+const filmPanel = await zeige(5726)
+pruefe('Panel Film Mewtu gegen Mew: Film-Reiter mit tabpanel, aria „Film N“, Liste zeigt alle Gruppen samt 26 Filmen', filmPanel.tabs.length === 26 && filmPanel.panel !== undefined && filmPanel.tabs[0]?.getAttribute('aria-label')?.startsWith('Film 1: ') === true && gruppenNamen() === 'Hauptserie,Eigene Serien,Filme,Specials & OVAs' && gruppenZahl().startsWith('Hauptserie=12,Eigene Serien=8,Filme=26') && gruppenZahl().endsWith('Specials & OVAs=86'), [filmPanel.tabs.length, gruppenNamen(), gruppenZahl()])
+/* Film mit kommendem Release (die DVD-Termine der Hauptserie, dem Film zugeschrieben): trotzdem keine Lage-Marke am Film-Reiter. */
+const filmMitTermin = await zeige(5726, { ...data, releasesByTitle: new Map([...data.releasesByTitle, [5726, von(483).map((r) => ({ ...r, titleId: 5726 }))]]) })
+pruefe('Film-Reiter tragen nie eine Lage-Marke, auch mit kommendem Release', filmMitTermin.tabs.length === 26 && filmMitTermin.leiste?.finde((k) => k.getAttribute('data-lage') !== null).length === 0, filmMitTermin.leiste?.finde((k) => k.getAttribute('data-lage') !== null).length)
 const hauptPanel = await zeige(10852)
 const hauptAria = hauptPanel.tabs[0]?.getAttribute('aria-label') ?? ''
 const hauptBlase = await blasenText(hauptPanel.tabs[0])

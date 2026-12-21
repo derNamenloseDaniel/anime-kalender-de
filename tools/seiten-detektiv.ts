@@ -1,0 +1,30 @@
+/**
+ * Seiten-Detektiv (21.12.2026): rechnet jede abgeleitete Anzeige der Seite mit den Funktionen der Oberfläche und hält zwei Anzeigen derselben Tatsache
+ * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-32). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
+ * Endet mit Exit 0, auch bei Funden: Funde sind Meldungen (`tools/seiten-detektiv-melden.mjs`), kein Rot; nur ein Absturz macht den Lauf rot.
+ *
+ *   npx tsx tools/seiten-detektiv.ts [--aus seiten-detektiv.json] [--heute 2026-12-21]
+ *
+ * Wirkung, Fundzahlen und neue Invarianten: docs/wissen/daten-detektiv/seiten-detektiv.md.
+ */
+import { writeFileSync } from 'node:fs'
+import { todayIso } from '../shared/time.ts'
+import { ladeBestand } from './daten-detektiv/laden.ts'
+import { MESSUNG, regelnSeite } from './daten-detektiv/seiten-liste.ts'
+
+function argument(name: string): string | undefined {
+  const i = process.argv.indexOf(name)
+  return i >= 0 ? process.argv[i + 1] : undefined
+}
+
+const heute = argument('--heute') ?? todayIso()
+const b = ladeBestand(heute)
+const regeln = regelnSeite(b)
+const ergebnis = {
+  stand: new Date().toISOString(),
+  heute,
+  datensatz: b.meta.generatedAt,
+  regeln: regeln.map((r) => ({ id: r.id, name: r.name, folge: r.folge, geprueft: r.geprueft, messung: MESSUNG.has(r.id), anzahl: r.treffer.length, treffer: r.treffer })),
+}
+writeFileSync(argument('--aus') ?? 'seiten-detektiv.json', JSON.stringify(ergebnis, null, 1))
+for (const r of ergebnis.regeln) console.log(`${r.id} ${r.name}: ${r.anzahl} / ${r.geprueft}${r.messung ? ' (Messung)' : ''}`)

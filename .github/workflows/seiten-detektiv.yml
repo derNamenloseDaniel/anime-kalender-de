@@ -1,0 +1,73 @@
+name: Seiten-Detektiv
+
+# **Täglich: widersprechen sich zwei Anzeigen der Seite?** (Daniel, 21.12.2026: „alle fehler der webseite müssen in zukunft selbst gefunden werden, ich will nicht allein
+# dafür verantwortlich sein sowas zu finden und zu melden“.) `tools/seiten-detektiv.ts` rechnet jede abgeleitete Anzeige über alle Titel des gebauten Datensatzes mit den
+# Funktionen der Oberfläche (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-32) und hält zwei Anzeigen derselben Tatsache gegeneinander.
+# **Funde machen den Lauf nicht rot** (der Bestandsbau ist empfindlich, Issue 7671): Sie gehen als Meldung in den Posteingang (`data/meldungen-an-claude.jsonl`, einmal je
+# Fundstand) und in das eine Sammel-Issue „Seiten-Detektiv: offene Funde“. Rot wird der Lauf nur, wenn die Rechnung selbst abstürzt.
+# 08:50 UTC liegt nach dem Tageslauf (04 UTC, höchstens 75 min) und dem aniSearch-Katalog (06 UTC). Wie eine Regel arbeitet und eine neue entsteht:
+# docs/wissen/daten-detektiv/seiten-detektiv.md. **Neuer Workflow: PR von Hand mergen.**
+
+on:
+  schedule:
+    - cron: '50 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  TZ: Europe/Berlin
+
+concurrency:
+  group: seiten-detektiv
+  cancel-in-progress: false
+
+jobs:
+  detektiv:
+    name: Seiten-Detektiv
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Die Meldung geht direkt auf `main`; das Ruleset `main-pruefweg` lässt dafür nur die App durch (wie `delta-wache.yml`).
+      - name: App-Token holen
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.DATEN_APP_ID }}
+          private-key: ${{ secrets.DATEN_APP_KEY }}
+          permission-contents: write
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: ./.github/actions/kette-einrichten
+
+      - name: Rechnen
+        run: npx tsx tools/seiten-detektiv.ts --aus "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Sammel-Issue abgleichen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node tools/seiten-detektiv-melden.mjs issue "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Die Zeilen werden auf den frischen Stand von `main` gelegt (angehängt, nie umgeschrieben); ein Datenlauf kann dieselbe Datei gleichzeitig verändert haben.
+      - name: Meldungen ablegen
+        run: |
+          git config user.name "anime-kalender-bot"
+          git config user.email "bot@anime-kalender.de"
+          for versuch in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node tools/seiten-detektiv-melden.mjs melden "$RUNNER_TEMP/seiten-detektiv.json" data/meldungen-an-claude.jsonl
+            if git diff --quiet -- data/meldungen-an-claude.jsonl; then echo "Keine neue Meldung."; exit 0; fi
+            git add data/meldungen-an-claude.jsonl
+            git commit -q -m "chore(wache): Seiten-Detektiv meldet neue Funde"
+            if git push -q origin HEAD:main; then echo "Abgelegt (Versuch $versuch)."; exit 0; fi
+            sleep $((versuch * 5))
+          done
+          echo "::warning title=Seiten-Detektiv::Meldung konnte nicht abgelegt werden; die Funde stehen im Sammel-Issue."

@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Funde des Seiten-Detektivs (`tools/seiten-detektiv.ts`, Ergebnisdatei als JSON) in den Posteingang und ins Sammel-Issue (21.12.2026).
+ *
+ *   node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl>   je Regel mit Funden eine Zeile anhängen (einmal je Fundstand)
+ *   node tools/seiten-detektiv-melden.mjs issue <ergebnis.json>                      das eine Sammel-Issue anlegen oder aktualisieren (Aufruf `gh api`, Repo aus GITHUB_REPOSITORY)
+ *
+ * Eine Meldung nennt Regel, Zahl und den ersten Fund; ihr Wortlaut trägt einen Stempel der Fundschlüssel. Derselbe Fundstand ergibt denselben Wortlaut und wird
+ * nicht noch einmal gemeldet (`bekannteTexte`, die letzten 500 Zeilen); ändert sich die Menge der Funde, kommt eine neue Zeile. Reine Messungen (`messung`) stehen nur im Issue.
+ * Es wird nur angehängt, nie etwas umgeschrieben. Der Lauf bleibt grün: Funde sind Meldungen, kein Rot.
+ */
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { appendFileSync, existsSync, readFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { bekannteTexte } from './bestand-warnung-melden.mjs'
+
+/** Mehr neue Wortlaute je Lauf als Regeln gibt es nicht; die Grenze schützt den Posteingang vor einem Fehler in der Rechnung. */
+export const HOECHSTENS = 6
+export const ISSUE_TITEL = 'Seiten-Detektiv: offene Funde'
+/** So viele Funde je Regel stehen im Issue; der Rest steht in der Ergebnisdatei des Laufs. */
+export const ISSUE_JE_REGEL = 25
+
+/** Kurzer Stempel der Fundmenge: gleiche Schlüssel, gleicher Stempel, unabhängig von der Reihenfolge. */
+export const stempel = (treffer) => createHash('sha1').update([...treffer.map((t) => t.schluessel)].sort().join('\n')).digest('hex').slice(0, 8)
+
+/** Der Wortlaut der Meldung einer Regel (stabil für denselben Fundstand). */
+export const meldungsText = (r) => `Seiten-Detektiv ${r.id} (${r.name}): ${r.anzahl} Fund(e) von ${r.geprueft} geprüft, z. B. ${r.treffer[0]?.text ?? '–'} [Stand ${stempel(r.treffer)}]`
+
+/** Die anzuhängenden Zeilen (mit Zeilenende): je Regel mit Funden, ohne Messungen, ohne schon gemeldeten Fundstand. */
+export function neueZeilen(ergebnis, jsonl, jetzt) {
+  const bekannt = bekannteTexte(jsonl)
+  return ergebnis.regeln
+    .filter((r) => r.anzahl > 0 && !r.messung)
+    .map(meldungsText)
+    .filter((text) => !bekannt.has(text))
+    .slice(0, HOECHSTENS)
+    .map((text) => JSON.stringify({ am: jetzt.toISOString(), quelle: 'seiten-detektiv', schwere: 'warnung', text }) + '\n')
+}
+
+/** Der Text des Sammel-Issues: Zahlen je Regel, darunter die ersten Funde. */
+export function issueKoerper(ergebnis, lauf = '') {
+  const offen = ergebnis.regeln.filter((r) => r.anzahl > 0 && !r.messung)
+  const kopf = [`Stand ${ergebnis.stand.slice(0, 16).replace('T', ' ')} UTC, Datensatz vom ${String(ergebnis.datensatz).slice(0, 16).replace('T', ' ')} UTC.${lauf ? ` Lauf: ${lauf}` : ''}`, '', '| Regel | Funde | geprüft |', '|---|---|---|']
+  const zeilen = ergebnis.regeln.map((r) => `| ${r.id} ${r.name}${r.messung ? ' (Messung)' : ''} | ${r.anzahl} | ${r.geprueft} |`)
+  const teile = ergebnis.regeln.filter((r) => r.anzahl > 0).map((r) => [`### ${r.id} ${r.name}`, `Folge für Besucher: ${r.folge}.`, '', ...r.treffer.slice(0, ISSUE_JE_REGEL).map((t) => `- ${t.text}${t.ort ? ` (${t.ort})` : ''}`), ...(r.anzahl > ISSUE_JE_REGEL ? [`- … und ${r.anzahl - ISSUE_JE_REGEL} weitere`] : []), ''].join('\n'))
+  const fuss = ['Dieses Issue schreibt der tägliche Lauf `seiten-detektiv.yml` immer wieder neu; es schließt sich, wenn kein Fund (außer Messungen) offen ist.', 'Wie eine Regel arbeitet und eine neue entsteht: `docs/wissen/daten-detektiv/seiten-detektiv.md`.']
+  return [offen.length ? `**${offen.length} Regel(n) mit Funden.**` : '**Keine offenen Funde.**', '', ...kopf, ...zeilen, '', ...teile, ...fuss].join('\n')
+}
+
+/** Führt `gh api` aus; Antwort als JSON. `eingabe`: Körper als JSON auf stdin. */
+function ghApi(args, eingabe) {
+  const aus = execFileSync('gh', ['api', ...args, ...(eingabe ? ['--input', '-'] : [])], { encoding: 'utf8', input: eingabe ? JSON.stringify(eingabe) : undefined, maxBuffer: 16 << 20 })
+  return aus ? JSON.parse(aus) : undefined
+}
+
+/** Legt das Sammel-Issue an, aktualisiert es oder schließt es (Titel als Schlüssel); `gh` und Repo sind einsetzbar. */
+export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHUB_REPOSITORY, lauf = '' } = {}) {
+  const offen = ergebnis.regeln.some((r) => r.anzahl > 0 && !r.messung)
+  const body = issueKoerper(ergebnis, lauf)
+  const vorhanden = gh(['-X', 'GET', `repos/${repo}/issues`, '-f', 'state=all', '-f', 'per_page=100', '-f', 'sort=updated']).find((i) => !i.pull_request && i.title === ISSUE_TITEL)
+  if (!vorhanden) {
+    if (!offen) return 'kein Issue nötig'
+    gh(['-X', 'POST', `repos/${repo}/issues`], { title: ISSUE_TITEL, body })
+    return 'Issue angelegt'
+  }
+  gh(['-X', 'PATCH', `repos/${repo}/issues/${vorhanden.number}`], { body, state: offen ? 'open' : 'closed' })
+  return offen ? `Issue ${vorhanden.number} aktualisiert` : `Issue ${vorhanden.number} geschlossen`
+}
+
+export function main(args, jetzt = new Date()) {
+  const [art, ergebnisPfad, ziel] = args
+  if (!['melden', 'issue'].includes(art) || !ergebnisPfad || (art === 'melden' && !ziel)) {
+    console.log('Aufruf: node tools/seiten-detektiv-melden.mjs melden <ergebnis.json> <meldungen.jsonl> | issue <ergebnis.json>')
+    return 2
+  }
+  const ergebnis = JSON.parse(readFileSync(ergebnisPfad, 'utf8'))
+  if (art === 'issue') {
+    console.log(issueAbgleichen(ergebnis, { lauf: process.env.LAUF_ADRESSE ?? '' }))
+    return 0
+  }
+  const bisher = existsSync(ziel) ? readFileSync(ziel, 'utf8') : ''
+  const zeilen = neueZeilen(ergebnis, bisher, jetzt)
+  if (!zeilen.length) return 0
+  appendFileSync(ziel, (bisher === '' || bisher.endsWith('\n') ? '' : '\n') + zeilen.join(''))
+  console.log(`Posteingang: ${zeilen.length} Meldung(en) des Seiten-Detektivs.`)
+  return 0
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)))

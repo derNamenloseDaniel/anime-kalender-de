@@ -314,6 +314,7 @@
         "refresh-data.yml",
         "refresh-hourly.yml",
         "refresh-weekly.yml",
+        "seiten-detektiv.yml",
         "tonspuren-monatlich.yml",
         "wochen-pruefer.yml",
         "zug-fahrt.yml"
@@ -352,6 +353,7 @@
         "refresh-data.yml",
         "refresh-hourly.yml",
         "refresh-weekly.yml",
+        "seiten-detektiv.yml",
         "tonspuren-monatlich.yml",
         "wochen-pruefer.yml",
         "zug-fahrt.yml"
@@ -437,6 +439,7 @@
         "pr-pruefer-nachtrag.yml",
         "pr-pruefer.yml",
         "sammler-rot-erneut.yml",
+        "seiten-detektiv.yml",
         "wecker-wache.yml"
       ],
       "gueltig": {

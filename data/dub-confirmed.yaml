@@ -40341,6 +40341,14 @@
   available: false
   checkedAt: '2026-11-18'
   note: "Vom Durchgang als nicht bei Netflix gemeldet — Umleitung auf Startseite"
+- anilistId: 129610
+  title: "Sonic X: The Metarex Saga"
+  platform: netflix
+  url: https://www.netflix.com/title/81172267
+  available: false
+  checkedAt: '2026-12-21'
+  note: "Netflix zeigt nur „Erinnern“ ohne Datum (Durchgang 21.12.2026); Sonic X lief bei Netflix bis 30.11.2024. Link stammte aus der AniList-Linkliste, nie deutsch belegt"
+  zweiteQuelle: "Anime2You: »Sonic X« steht nur noch bis zum 30. November 2024 mit deutscher Sprachausgabe auf Netflix zur Verfügung (beide Staffeln) — https://www.anime2you.de/news/845777/netflix-bald-zwei-anime-abgaenge/"
 - anilistId: 323
   title: "Paranoia Agent"
   platform: netflix

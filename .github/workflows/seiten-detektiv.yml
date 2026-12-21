@@ -1,0 +1,47 @@
+name: Seiten-Detektiv
+
+# **Täglich: widersprechen sich zwei Anzeigen der Seite?** (Daniel, 21.12.2026: „alle fehler der webseite müssen in zukunft selbst gefunden werden, ich will nicht allein
+# dafür verantwortlich sein sowas zu finden und zu melden“.) `tools/seiten-detektiv.ts` rechnet jede abgeleitete Anzeige über alle Titel des gebauten Datensatzes mit den
+# Funktionen der Oberfläche (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-32) und hält zwei Anzeigen derselben Tatsache gegeneinander.
+# **Funde machen den Lauf nicht rot** (der Bestandsbau ist empfindlich, Issue 7671): Sie stehen im einen Sammel-Issue „Seiten-Detektiv: offene Funde“. Rot wird der Lauf nur,
+# wenn die Rechnung selbst abstürzt. **Offen:** Die Meldung in den Posteingang (`data/meldungen-an-claude.jsonl`, `tools/seiten-detektiv-melden.mjs melden`) braucht einen
+# Push auf `main` und damit das App-Token; dafür muss `tools/app-token-sperre.mjs` (TOKEN_JOBS) den Job erlauben, was ein Mensch entscheidet. Bis dahin hier ohne Token.
+# 08:50 UTC liegt nach dem Tageslauf (04 UTC, höchstens 75 min) und dem aniSearch-Katalog (06 UTC). Wie eine Regel arbeitet und eine neue entsteht:
+# docs/wissen/daten-detektiv/seiten-detektiv.md. **Neuer Workflow: PR von Hand mergen.**
+
+on:
+  schedule:
+    - cron: '50 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: seiten-detektiv
+  cancel-in-progress: false
+
+jobs:
+  detektiv:
+    name: Seiten-Detektiv
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: ./.github/actions/kette-einrichten
+
+      # `shell: bash` (mit pipefail): ohne sie verschluckt `tee` den Exit-Code, ein Absturz bliebe grün (wie bei `delta-wache.yml`, 18.10.2026).
+      - name: Rechnen
+        shell: bash
+        run: npx tsx tools/seiten-detektiv.ts --aus "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Sammel-Issue abgleichen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node tools/seiten-detektiv-melden.mjs issue "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"

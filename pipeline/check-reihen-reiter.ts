@@ -198,7 +198,7 @@ for (const [name, f] of Object.entries(faelle)) {
         const [rTeile, rName] = [reihenTeileVon(t, reihe, daten), reihenNameVon(t, reihe, daten)]
         const liste = reihenReiterVon(t, rTeile, rName, alle, HEUTE, reihe)
         klasseKopfname(`${name}/${t.id}`, liste, reihe, rTeile, daten)
-        for (const r of liste) reihenLageVon(daten.titleById.get(r.id) ?? t, [], '2026-11-24')
+        for (const r of liste) reihenLageVon(daten.titleById.get(r.id) ?? t, [], '2026-11-24', new Date('2026-11-24T12:00:00+01:00'))
         klasseNachtrag(`${name}/${t.id}`, liste, rTeile, rName)
         klasseMeldung(`${name}/${t.id}`, t, liste, rTeile, rName)
         gerechnet++
@@ -218,19 +218,20 @@ pruefe('Staffel in zwei Teilen ohne Staffelstand: Teil 1, Teil 2 nach Kennung', 
 
 /* Lage am Stichtag des Mockups (24.11.2026): Horizonte läuft; Hauptserie 1–5 kommt, 23–25 läuft. */
 const STICHTAG = '2026-11-24'
+const JETZT = new Date(`${STICHTAG}T12:00:00+01:00`)
 const releases = fall['releases.json'] as Release[]
 const von = (id: number) => releases.filter((r) => r.titleId === id)
-const lage = (id: number) => reihenLageVon(offen(id), von(id), STICHTAG)
+const lage = (id: number) => reihenLageVon(offen(id), von(id), STICHTAG, JETZT)
 pruefe('Horizonte läuft', lage(14839) === 'laeuft', lage(14839))
-pruefe('Horizonte vor dem Start (2022) kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01') === 'kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01'))
+pruefe('Horizonte vor dem Start (2022) kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01', new Date('2022-01-01T12:00:00+01:00')) === 'kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01', new Date('2022-01-01T12:00:00+01:00')))
 pruefe('Hauptserie: 1–5 kommt, 23–25 läuft', [483, 1349, 10852, 14838].map(lage).join() === 'kommt,ruht,laeuft,ruht', [483, 1349, 10852, 14838].map(lage))
 const gesichtet = (bis: number) => von(14839).map((r) => ({ ...r, schedule: { ...r.schedule, observed: { [bis - 1]: '2026-11-20', [bis]: '2026-11-21' } } }))
-pruefe('Sichtung vor dem Staffelende: Staffel 1 und 2 laufen', reihenLageVon(st1, gesichtet(20), STICHTAG) === 'laeuft' && reihenLageVon(st2, gesichtet(20), STICHTAG) === 'laeuft')
-pruefe('Sichtung über das Ende von Staffel 1 hinaus: Staffel 1 läuft nicht mehr, Staffel 2 schon', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG)).join() !== 'laeuft,laeuft' && reihenLageVon(st2, gesichtet(60), STICHTAG) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG)))
-pruefe('Sichtung genau bis zur letzten Folge von Staffel 1: Staffel 1 läuft nicht mehr', reihenLageVon(st1, gesichtet(45), STICHTAG) !== 'laeuft' && reihenLageVon(st2, gesichtet(45), STICHTAG) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(45), STICHTAG)))
+pruefe('Sichtung vor dem Staffelende: Staffel 1 und 2 laufen', reihenLageVon(st1, gesichtet(20), STICHTAG, JETZT) === 'laeuft' && reihenLageVon(st2, gesichtet(20), STICHTAG, JETZT) === 'laeuft')
+pruefe('Sichtung über das Ende von Staffel 1 hinaus: Staffel 1 läuft nicht mehr, Staffel 2 schon', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG, JETZT)).join() !== 'laeuft,laeuft' && reihenLageVon(st2, gesichtet(60), STICHTAG, JETZT) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG, JETZT)))
+pruefe('Sichtung genau bis zur letzten Folge von Staffel 1: Staffel 1 läuft nicht mehr', reihenLageVon(st1, gesichtet(45), STICHTAG, JETZT) !== 'laeuft' && reihenLageVon(st2, gesichtet(45), STICHTAG, JETZT) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(45), STICHTAG, JETZT)))
 const kurz = { ...offen(10852), streams: [{ platform: 'netflix', url: 'https://x.invalid', dub: true, teilBereich: { von: 1, bis: 2 } }] } as Title
-pruefe('ohne Sammeltitel filtert keine Sichtung', reihenLageVon(kurz, von(10852), STICHTAG) === 'laeuft')
-pruefe('Plan vorbei: mit bekannter Folgenzahl ruht, ohne läuft', reihenLageVon({ ...offen(8464), episodes: 12 }, von(8464), STICHTAG) === 'ruht' && reihenLageVon({ ...offen(8464), episodes: undefined }, von(8464), STICHTAG) === 'laeuft')
+pruefe('ohne Sammeltitel filtert keine Sichtung', reihenLageVon(kurz, von(10852), STICHTAG, JETZT) === 'laeuft')
+pruefe('Plan vorbei: mit bekannter Folgenzahl ruht, ohne läuft', reihenLageVon({ ...offen(8464), episodes: 12 }, von(8464), STICHTAG, JETZT) === 'ruht' && reihenLageVon({ ...offen(8464), episodes: undefined }, von(8464), STICHTAG, JETZT) === 'laeuft')
 
 /* Reihenliste mit Reitern am Kasten (statisch): Reiter-Titel zählen nicht am Schalter „ohne Synchro“, ohne übrige Teile keine Karte. */
 const glied = (id: number, mehr: Partial<FranchiseMember> = {}) => ({ id, name: `Reihe ${id}`, format: 'TV', jpYear: 2000 + (id % 100), episodes: 12, ...mehr }) as FranchiseMember
@@ -242,7 +243,7 @@ function listeMitReitern(teileListe: FranchiseMember[], reiterIds: number[]): st
     const zustand = { reihenSchluessel: 1, reiheSuche: { reihe: 1, text: '' }, setReiheSuche() {} }
     return h(ReihenListe, { ...eigenschaften, ...zustand })
   }
-  return renderToStaticMarkup(h(ReihenReiterKontext.Provider, { value: { data: {} as Dataset, reiter: reiterListe, wechsleZu() {} } }, h(liste)))
+  return renderToStaticMarkup(h(ReihenReiterKontext.Provider, { value: { data: {} as Dataset, reiter: reiterListe, wechsleZu() {}, jetzt: JETZT } }, h(liste)))
 }
 const kleineReihe = [glied(900001), glied(900002, { ohneSynchro: true }), glied(900003, { format: 'MOVIE', episodes: 1 }), glied(900004, { format: 'MOVIE', episodes: 1 })]
 pruefe('Spur: kein Schalter mehr, der Teil ohne Synchro steht immer in der Liste (nicht, wenn er Reiter ist)', !listeMitReitern(kleineReihe, [900001]).includes('type="checkbox"') && listeMitReitern(kleineReihe, [900001]).includes('data-reihe-teil="900002"') && !listeMitReitern(kleineReihe, [900001, 900002]).includes('data-reihe-teil="900002"'))

@@ -39,10 +39,10 @@ export function kurzeStaffelNamen(sn: Record<string, string> | undefined): Map<n
 }
 
 /** Je Staffel der Detaildatei (`s`) ein Reiter; unter zwei Staffeln keiner, dann bleibt der Folgenbereich wie er war. */
-export function reiterVon(abschnitte: StaffelAbschnitt[], releases: Release[], today: string, sn?: Record<string, string>): Reiter[] {
+export function reiterVon(abschnitte: StaffelAbschnitt[], releases: Release[], jetzt: Date, sn?: Record<string, string>): Reiter[] {
   if (abschnitte.length < 2) return []
   const namen = kurzeStaffelNamen(sn)
-  return abschnitte.map((a) => ({ nr: a.nr, label: String(a.nr), ...staffelLageMitGrund(a.von, a.offen ? undefined : a.bis, a.deutsch > 0, releases, today), name: namen.get(a.nr), voll: sn?.[String(a.nr)] })).map(mitCoursTeil(abschnitte))
+  return abschnitte.map((a) => ({ nr: a.nr, label: String(a.nr), ...staffelLageMitGrund(a.von, a.offen ? undefined : a.bis, a.deutsch > 0, releases, jetzt), name: namen.get(a.nr), voll: sn?.[String(a.nr)] })).map(mitCoursTeil(abschnitte))
 }
 
 /** Die Cours-Teile (1.1, 1.2) tragen ihr Label, ein geplanter dazu Flagge und Begründung; jeder andere Reiter bleibt wie er ist. */

@@ -77,7 +77,7 @@ const wurzel = createRoot(dom.wurzel as unknown as Element)
 async function panel(title: Title, releases: Release[]) {
   let a: ReturnType<typeof usePanelAntwort> | undefined
   function Probe() {
-    a = usePanelAntwort({ title, releases, nurUntertitel: [], today: HEUTE, synopsis: undefined, favorites: new Set(), verbindung: { verbunden: false } as never, t: translate })
+    a = usePanelAntwort({ title, releases, nurUntertitel: [], today: HEUTE, jetzt: new Date('2026-11-26T12:00:00+01:00'), synopsis: undefined, favorites: new Set(), verbindung: { verbunden: false } as never, t: translate })
     return null
   }
   await act(async () => wurzel.render(h(Probe)))

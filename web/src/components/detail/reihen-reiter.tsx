@@ -19,6 +19,8 @@ export interface ReihenReiterDaten {
   wechsleZu: (id: number) => void
   /** Folgenbereich des geöffneten Titels in der Zählung des Anbieters, wenn er nicht bei Folge 1 beginnt (`anbieterSpanne`). */
   anbieterSpanne?: { von: number; bis: number }
+  /** Die Uhr des Panels (`usePanelJetzt`) für die Marke („erschienen“ nach Datum und Uhrzeit); Pflicht, damit der Reiter keine eigene, ungetaktete Uhr bekommt. */
+  jetzt: Date
 }
 
 /** Hinter dem Namen im `aria-label`: Der gestrichelte Rand sagt es nur dem Auge. */
@@ -101,13 +103,13 @@ export function ReihenReiterAmKasten({ eigenschaften, kasten }: { eigenschaften:
   const { title, antwort, t, today, releases = [], ohneSprachbeleg, stream = [], disc = [], pillenGruppen = new Map(), terminPillen = [], discZuerst = false } = eigenschaften
   const z = useKastenZustand({ antwort, title, t, stream, disc, pillenGruppen, terminPillen, discZuerst })
   if (!quelle) return kasten
-  const { data } = quelle
+  const { data, jetzt } = quelle
   const { reiter } = quelle
   if (reiter.length === 0) return kasten
   const { gedaempft } = kastenKopfVon({ antwort, title, today, T: z.T, releases, ohneSprachbeleg, folgenZahl: z.folgenZahl, staffeln: z.staffeln })
   /* Ein Reiter-Titel, den die Seite nicht kennt (nicht in `titleById`), trägt keine Marke. */
   /* Filme tragen keine Lage-Marke: ein Film „läuft“ nicht, und eine kommende Disc ließe jeden alten Film „kommen“. */
-  const lagen = new Map<number, LageMitGrund>(reiter.map((r) => [r.id, r.art !== 'film' && data.titleById.has(r.id) ? reihenLageMitGrund(data.titleById.get(r.id)!, data.releasesByTitle.get(r.id) ?? [], today) : { lage: 'ruht' }]))
+  const lagen = new Map<number, LageMitGrund>(reiter.map((r) => [r.id, r.art !== 'film' && data.titleById.has(r.id) ? reihenLageMitGrund(data.titleById.get(r.id)!, data.releasesByTitle.get(r.id) ?? [], today, jetzt) : { lage: 'ruht' }]))
   const farbe = kastenFarbe(kastenKlassen({ antwort, title, neben: '', gedaempft }))
   const kennung = `reihe-${title.id}`
   /* Eine Hülle um Reiter und Kasten: der Abstand der Seite zwischen ihren Geschwistern trennt sie nicht.

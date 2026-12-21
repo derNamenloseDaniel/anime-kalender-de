@@ -53,7 +53,7 @@ const woche: Release = {
   },
   sources: ['https://example.org'],
 } as Release
-const reiter = reiterVon(ab, [woche], '2026-12-20')
+const reiter = reiterVon(ab, [woche], new Date('2026-12-20T12:00:00+01:00'))
 pruefe('Reiter 1.1 läuft, 1.2 kommt', reiter[0]?.lage === 'laeuft' && reiter[1]?.lage === 'kommt', reiter.map((r) => r.lage))
 pruefe('Reiter 1.2 ist geplant, 1.1 nicht', reiter[1]?.geplant === true && !reiter[0]?.geplant)
 pruefe('Folge 13 (Beginn 1.2) liegt am 22.01.2027, geschätzt', reiter[1]?.grund?.date === '2027-01-22' && reiter[1]?.grund?.estimated === true, reiter[1]?.grund)
@@ -65,7 +65,7 @@ pruefe('gestrichelter Reiter nur beim geplanten Teil', teilKlassen(true, false).
 
 /* Split-Cour: Pause, kein erfundenes Datum. */
 const abGeteilt = coursAbschnitte(geteilt, [], [[1, 12]], (n) => n <= 12)
-const rGeteilt = reiterVon(abGeteilt, [{ ...woche, schedule: { ...woche.schedule!, episodeCount: 12 } } as Release], '2027-04-01')
+const rGeteilt = reiterVon(abGeteilt, [{ ...woche, schedule: { ...woche.schedule!, episodeCount: 12 } } as Release], new Date('2027-04-01T12:00:00+02:00'))
 pruefe('geteilt: 1.2 ohne Termin ruht, ohne erfundenes Datum', rGeteilt[1]?.lage === 'ruht' && rGeteilt[1]?.grund === undefined, rGeteilt[1])
 pruefe('geteilt: Begründung nennt die Pause', coursBegruendung(geteilt).includes('dazwischen Pause'))
 pruefe('fortlaufend: „ohne Pause“', coursBegruendung(fortlaufend).includes('ohne Pause'))

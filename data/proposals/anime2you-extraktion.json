@@ -1906,11 +1906,6 @@
       "am": "2026-11-20",
       "vorschlaege": 0
     },
-    "1072623": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Modekollektion (Merchandise), kein Anime-Termin"
-    },
     "1072695": {
       "am": "2026-11-20",
       "vorschlaege": 0
@@ -3531,11 +3526,6 @@
       "vorschlaege": 0,
       "grund": "nur japanische Starttermine, Simulcast offen"
     },
-    "1084130": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Merchandise-Figur, kein Anime-Termin"
-    },
     "1084150": {
       "am": "2026-12-12",
       "vorschlaege": 3
@@ -4039,11 +4029,6 @@
       "am": "2026-12-19",
       "vorschlaege": 3
     },
-    "1087782": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Live-Action-Realserie, kein Anime"
-    },
     "1087794": {
       "am": "2026-12-20",
       "vorschlaege": 1
@@ -4115,11 +4100,6 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
-    "1088132": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1088168": {
       "am": "2026-12-20",
       "vorschlaege": 3
@@ -4131,30 +4111,6 @@
     "1088255": {
       "am": "2026-12-20",
       "vorschlaege": 15
-    },
-    "1088321": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1088323": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Kartenspiel-Turnier (Red Bull/Bandai), kein Anime-Termin"
-    },
-    "1088329": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Nur japanischer Starttermin, kein dt. Simulcast"
-    },
-    "1088361": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Fortsetzungstermin nur japanisches TV"
-    },
-    "1088372": {
-      "am": "2026-12-21",
-      "vorschlaege": 4
     }
   },
   "vorschlaege": [
@@ -30582,102 +30538,6 @@
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
       "veroeffentlicht": "2026-12-20",
       "gelesenAm": "2026-12-20"
-    },
-    {
-      "titel": "DRAMAtical Murder",
-      "zitat": "»DRAMAtical Murder« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "aniverse",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "aniverse",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1088372",
-      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
-      "veroeffentlicht": "2026-12-21",
-      "gelesenAm": "2026-12-21"
-    },
-    {
-      "titel": "Gunslinger Girl: Il Teatrino",
-      "zitat": "»Gunslinger Girl: Il Teatrino« Episoden: 13 + 2 OVAs (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "aniverse",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "aniverse",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1088372",
-      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
-      "veroeffentlicht": "2026-12-21",
-      "gelesenAm": "2026-12-21"
-    },
-    {
-      "titel": "Motto To Love-Ru: Trouble",
-      "zitat": "»Motto To Love-Ru: Trouble« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "aniverse",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "aniverse",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1088372",
-      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
-      "veroeffentlicht": "2026-12-21",
-      "gelesenAm": "2026-12-21"
-    },
-    {
-      "titel": "The Irregular at Magic High School – Staffel 2",
-      "zitat": "»The Irregular at Magic High School« – Staffel 2 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "aniverse",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "aniverse",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1088372",
-      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
-      "veroeffentlicht": "2026-12-21",
-      "gelesenAm": "2026-12-21"
     }
   ]
 }

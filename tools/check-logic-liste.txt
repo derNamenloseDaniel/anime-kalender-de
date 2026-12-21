@@ -1216,3 +1216,4 @@ pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts
 pipeline/check-film-reiter.ts
+pipeline/check-panel-jetzt.ts

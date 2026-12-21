@@ -13,7 +13,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
-| crunchyroll | 4 | 0 | 0.0 % | Flagge |
+| crunchyroll | 3 | 0 | 0.0 % | Flagge |
 | disneyplus | 6 | 0 | 0.0 % | Flagge |
 | primevideo | 113 | 0 | 0.0 % | Flagge |
 

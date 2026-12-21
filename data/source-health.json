@@ -6,8 +6,8 @@
     "lastError": "Kalender leer, Archiv kennt 126 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 735, vostf 51"
   },
   "anime2you": {
-    "lastOk": "2026-12-21T11:01:56.147Z",
-    "lastRun": "2026-12-21T11:01:56.147Z",
+    "lastOk": "2026-12-21T12:04:23.284Z",
+    "lastRun": "2026-12-21T12:04:23.284Z",
     "lastCount": 45
   },
   "anisearch": {
@@ -121,8 +121,8 @@
     "leerSeit": "2026-12-18T04:48:12.251Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-21T11:01:26.334Z",
-    "lastRun": "2026-12-21T11:01:26.334Z",
+    "lastOk": "2026-12-21T12:03:52.140Z",
+    "lastRun": "2026-12-21T12:03:52.140Z",
     "lastCount": 257
   },
   "cartoons": {
@@ -141,8 +141,8 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-21T11:02:00.294Z",
-    "lastRun": "2026-12-21T11:02:00.294Z",
+    "lastOk": "2026-12-21T12:04:27.532Z",
+    "lastRun": "2026-12-21T12:04:27.532Z",
     "lastCount": 261
   },
   "tv-de": {
@@ -178,8 +178,9 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-21T11:01:24.573Z",
-    "lastRun": "2026-12-21T11:01:24.573Z",
-    "lastCount": 61
+    "lastRun": "2026-12-21T12:03:49.945Z",
+    "lastCount": 0,
+    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
   },
   "adn-news": {
     "lastOk": "2026-12-21T02:01:10.902Z",
@@ -187,8 +188,8 @@
     "lastCount": 59
   },
   "messbelege": {
-    "lastOk": "2026-12-21T11:01:59.124Z",
-    "lastRun": "2026-12-21T11:01:59.124Z",
+    "lastOk": "2026-12-21T12:04:26.318Z",
+    "lastRun": "2026-12-21T12:04:26.318Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

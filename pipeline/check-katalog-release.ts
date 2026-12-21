@@ -175,6 +175,10 @@ function handdatei(): void {
   pruefe('gegenprobe: eine erfundene Kennung ist tot', tot.length === 1 && tot[0]!.includes('erfunden'), tot)
   pruefe('gegenprobe: eine Quelle außerhalb der sources ist ein Fehler', ohneQuelle.length === 1, ohneQuelle)
   pruefe('Art „beobachtet“ braucht keine Quelle in den sources', abruf.length === 0, abruf)
+  const imAngebot = katalogBelegBestandFehler([eins, { ...eins, art: 'beobachtet', slug: 'b' }], [{ slug: 'a', sources: ['https://x/1'], dateMeaning: 'available-from' }, { slug: 'b', sources: [], dateMeaning: 'available-from' }])
+  const erschienen = katalogBelegBestandFehler([eins], [{ slug: 'a', sources: ['https://x/1'], dateMeaning: 'premiere' }])
+  pruefe('gegenprobe: ein Beleg an einem „im Angebot seit“-Release ist tot (jede Art, auch „beobachtet“)', imAngebot.length === 2 && imAngebot.every((f) => f.includes('available-from')), imAngebot)
+  pruefe('Release mit Erscheinungsdatum (premiere) trägt den Beleg', erschienen.length === 0, erschienen)
   pruefe('Art „teil“ führt zu „teil“, die übrigen zu „belegt“', [...katalogBelege(eintraege).values()].every((v) => v === 'belegt' || v === 'teil'))
 }
 

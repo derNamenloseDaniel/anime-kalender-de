@@ -50,7 +50,7 @@ export function issueKoerper(ergebnis, lauf = '') {
 
 /** Führt `gh api` aus; Antwort als JSON. `eingabe`: Körper als JSON auf stdin. */
 function ghApi(args, eingabe) {
-  const aus = execFileSync('gh', ['api', ...args, ...(eingabe ? ['--input', '-'] : [])], { encoding: 'utf8', input: eingabe ? JSON.stringify(eingabe) : undefined, maxBuffer: 16 << 20 })
+  const aus = execFileSync('gh', ['api', ...args, ...(eingabe ? ['--input', '-'] : [])], { encoding: 'utf8', input: eingabe ? JSON.stringify(eingabe) : undefined, maxBuffer: 16 << 20, timeout: 60000 })
   return aus ? JSON.parse(aus) : undefined
 }
 

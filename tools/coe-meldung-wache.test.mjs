@@ -113,5 +113,5 @@ try {
 const echt = pruefeMeldung(process.cwd())
 assert.deepEqual(echt.meldungen, [])
 assert.equal(echt.geduldet, 111)
-assert.equal(echt.treffer, 49)
+assert.equal(echt.treffer, 51)
 console.log('coe-meldung-wache.test: grün (Meldungswege, Funde, Ausnahmen, echte Workflows)')

@@ -43,8 +43,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | # | Datum | Reihe | Noch zu bestätigen |
 |---|---|---|---|
 | 1 | 2026-12-21 | Durarara!! | [Hauptserie](https://animationdigitalnetwork.com/de/video/1327-durarara) |
-| 2 | 2026-12-11 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
-| 3 | 2026-12-11 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.amazon.de/gp/video/detail/B0HKGYPFYP) |
+| 2 | 2026-12-18 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.netflix.com/title/81969861) |
+| 3 | 2026-12-18 | Tougen Anki | [Nikko Kegon Falls Arc](https://www.amazon.de/gp/video/detail/B0HKGYPFYP) |
 | 4 | 2026-10-06 | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
 | 5 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
 | 6 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |

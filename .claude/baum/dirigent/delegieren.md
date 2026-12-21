@@ -7,3 +7,5 @@
 **Prüfung nach Risiko (Daniel, 10.10.2026):** Jeder Task bekommt Risiko 0/1/2 und Umfang S/M/L; die Stufe eines PR ergibt sich mechanisch aus `node tools/pr-stufe.mjs <PR>` — Stufe 0 (Kleinigkeit) ohne Prüfer-Agent, Stufe 1 schlanker Prüfer, Stufe 2 voll (Skill `selbst-entscheiden-und-mergen`). **Jede Prüfung läuft nur dort, wo die Änderung nachweislich wirkt (Daniel, 20.11.2026):** Kette, Prüfer und Bauer-Tests testen, was der Pfad berührt; was er ausschließt, wird nicht getestet.
 
 **Keine vorgeschlagenen Aufgaben als Chip** — Nebenfunde in `stand.md` und `status.md`.
+
+**Daniels Fehlermeldung deckt den Fix (F183, 21.12.2026: „F183 ja - permanent lösen“):** Meldet Daniel einen Fehler, ist der Fix-Auftrag beauftragt, auch im Sparmodus. Der Auftragstext zitiert seine Meldung wörtlich, damit der Auto-Modus den Start als gewollt erkennt. Sperrt er trotzdem, wird nicht wiederholt: sofort F-Zeile mit Startlink (`https://claude.ai/code/routines/<trig_id>`).

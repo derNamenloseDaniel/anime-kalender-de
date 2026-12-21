@@ -62,7 +62,7 @@ console.log('\nTermin-Pille: Banana Fish auf Netflix, Sprache offen, Start gesch
   pruefe('die graue Zeile nennt das Datum nicht mehr', !ohneTags(html).includes('10.12.2026'), ohneTags(html))
   pruefe('Abzeichen in der Akzentfarbe, nicht grau', /data-ab-blase[^>]*bg-ak-akzent text-ak-auf-akzent/.test(html), html)
   pruefe('kein „✓ Deutsch“ daneben', !html.includes('✓ Deutsch'))
-  pruefe('unsichtbarer Zwilling gibt der Pille die Breite des Abzeichens', html.includes('data-blase-zwilling="ab ≈ 10.12."'), html)
+  pruefe('Abzeichen sitzt in der zweiten Zeile der Pille, nicht mehr absolut darüber (Daniel, 20.12.2026)', !/data-ab-blase[^>]*absolute/.test(html), html)
 }
 {
   const html = zeile(netflix({ tvLetzteSichtung: '2026-12-01' }))
@@ -79,7 +79,7 @@ console.log('\nTermin-Pille: Banana Fish auf Netflix, Sprache offen, Start gesch
 console.log('\nTermin-Pille: wo das Abzeichen nicht steht')
 {
   const html = zeile(netflix(), { folgen: '24 Fg.' })
-  pruefe('mit deutscher Fassung: „✓ Deutsch“, kein „ab“-Abzeichen', html.includes('✓ Deutsch') && !html.includes('data-ab-blase'), html)
+  pruefe('mit deutscher Fassung: kein sichtbares Schild, kein „ab“-Abzeichen', html.includes('data-beleg') && !html.includes('✓ Deutsch') && !html.includes('data-ab-blase'), html)
   pruefe('mit deutscher Fassung: das Datum bleibt in der Zeile', ohneTags(html).includes('ab ≈ 10.12.2026'), ohneTags(html))
 }
 {

@@ -1,7 +1,7 @@
 [
   { "name": "Kontrolle", "aenderungen": [] },
-  { "name": "A1 STATUS_TEXT anbieter -> statusDeutsch", "datei": "web/src/components/detail/pille.tsx", "suche": "anbieter: 'detail.statusAnbieter'", "ersetze": "anbieter: 'detail.statusDeutsch'" },
-  { "name": "A1 STATUS_KLASSE anbieter gruen", "datei": "web/src/components/detail/pille.tsx", "suche": "  anbieter: FREMDANGABE,", "ersetze": "  anbieter: 'bg-ak-gut text-ak-auf-gut'," },
+  { "name": "A1 STATUS_TEXT anbieter -> statusDeutsch", "datei": "web/src/components/detail/pille-schild.ts", "suche": "anbieter: 'detail.statusAnbieter'", "ersetze": "anbieter: 'detail.statusDeutsch'" },
+  { "name": "A1 STATUS_KLASSE anbieter gruen", "datei": "web/src/components/detail/pille-schild.ts", "suche": "  anbieter: FREMDANGABE,", "ersetze": "  anbieter: 'bg-ak-gut text-ak-auf-gut'," },
   { "name": "A1 Panel zeigt belegt statt anbieter", "datei": "web/src/components/detail/legende-zeilen.ts", "suche": "istLautAnbieter(s, title.streams ?? [])) return 'anbieter'", "ersetze": "istLautAnbieter(s, title.streams ?? [])) return 'belegt'" },
   { "name": "A1 Legende ohne anbieter", "datei": "web/src/components/detail/legende-zeilen.ts", "suche": "return legendeFuer(arten, ", "ersetze": "return legendeFuer(arten.filter((a) => a !== 'anbieter'), " },
   { "name": "A1 ohneBeleg anbieter", "datei": "web/src/components/detail/legende-zeilen.ts", "suche": "art === 'offen' || art === 'omu'", "ersetze": "art === 'offen' || art === 'omu' || art === 'anbieter'" },

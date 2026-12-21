@@ -5,6 +5,7 @@
  * `check-cartoon-wege-falten.ts` nicht sieht. Läuft in `check:bestand`.
  */
 import type { ReactElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
 import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
@@ -45,8 +46,8 @@ function zeilenTexte(title: Title): { name: string; unten: string; titel: string
     streamReleases: [],
     releases,
     tvVorbei: [],
-  }) as ReactElement<{ name: string; unten?: string; titel?: string }>[]
-  return zeilen.filter((z) => z.props.name !== undefined).map((z) => ({ name: z.props.name, unten: z.props.unten ?? '', titel: z.props.titel ?? '' }))
+  }) as ReactElement<{ name: unknown; unten?: string; titel?: string }>[]
+  return zeilen.filter((z) => z.props.name !== undefined).map((z) => ({ name: renderToStaticMarkup(z.props.name as never).replace(/<[^>]+>/g, ''), unten: z.props.unten ?? '', titel: z.props.titel ?? '' }))
 }
 /** Die Folgen, die die Teilwege eines Titels je Anbieter und Zugang abdecken (Adressen zusammen: `sortiereNachZugang` legt gleiche Wege zusammen). */
 function abgedeckt(wege: StreamLink[]): Map<string, Set<number>> {

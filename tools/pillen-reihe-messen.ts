@@ -5,7 +5,7 @@
  * also 480 px Inhalt; darunter Seitenbreite minus Ränder), hell und dunkel:
  * - Blase und Eckknopf überdecken keine andere Pille (Bounding-Boxen gegen alle anderen Pillen samt deren Blase und Knopf),
  * - frühere Pille liegt über späterer (`elementFromPoint` an der Eckknopfmitte trifft den eigenen Knopf),
- * - Pille-Link und Eckknopf haben mindestens 44 px Trefferfläche (Pille: Höhe; Knopf: sein `::after` ist 44 px),
+ * - Pille-Link mindestens 44 px hoch, Eckknopf 44 px Trefferfläche (sein `::after`); das Schild sitzt seit 20.12.2026 in der Pille und ragt nicht mehr darüber,
  * - ausgegeben werden Zeilenzahl, Pillenmaße und die Zahl der Überlappungen.
  * Aufruf (nach `npx vite build`): npx tsx tools/pillen-reihe-messen.ts   (Exit 1 bei Verletzung; PILLE_BILD=<Präfix> schreibt Screenshots)
  * Messwerkzeug ohne Anteil an der Auslieferung; es braucht `dist/` und Chromium und läuft in keinem Test der Kette.
@@ -54,7 +54,7 @@ const pillen: ReactNode[] = FAELLE.map(({ name, unten, farbe }, i) =>
     farbe,
     url: 'https://x',
     unten,
-    status: createElement(DubStatus, { art: 'belegt' }),
+    status: createElement(DubStatus, { art: 'belegt', teilweise: '1–11' }),
     eckKnopf: createElement(MerkenKnopf, { release: kuenftig, today: '2026-12-15', farbe, anbieter: name }),
   }))
 /** Der Fall aus der Meldung (zwei Pillen) und der mit drei Pillen. */
@@ -71,7 +71,6 @@ function messen(anzahl: number): { fehler: string[]; zeilen: number; maße: stri
       name: link.innerText.trim().split('\n')[0]!,
       link,
       pille: link.getBoundingClientRect(),
-      blase: (h.querySelector('a span.absolute') as HTMLElement).getBoundingClientRect(),
       knopf: h.querySelector('button') as HTMLElement,
     }
   })
@@ -81,12 +80,8 @@ function messen(anzahl: number): { fehler: string[]; zeilen: number; maße: stri
     for (const [j, o] of teile.entries()) {
       if (i === j) continue
       const ok = o.knopf.getBoundingClientRect()
-      if (schneidet(t.blase, o.pille)) fehler.push(`Blase von „${t.name}“ überdeckt Pille „${o.name}“`)
       if (schneidet(k, o.pille)) fehler.push(`Eckknopf von „${t.name}“ überdeckt Pille „${o.name}“`)
-      if (schneidet(t.blase, o.blase)) fehler.push(`Blase von „${t.name}“ überdeckt Blase von „${o.name}“`)
-      if (schneidet(k, o.blase)) fehler.push(`Eckknopf von „${t.name}“ überdeckt Blase von „${o.name}“`)
       if (schneidet(k, ok)) fehler.push(`Eckknopf von „${t.name}“ überdeckt Eckknopf von „${o.name}“`)
-      if (schneidet(t.blase, ok)) fehler.push(`Blase von „${t.name}“ überdeckt Eckknopf von „${o.name}“`)
     }
     /* Trefferfläche: Pille mindestens 44 px hoch, Knopf mit `::after` 44 px. */
     if (t.pille.height < 44) fehler.push(`„${t.name}“: Pille nur ${Math.round(t.pille.height)} px hoch`)

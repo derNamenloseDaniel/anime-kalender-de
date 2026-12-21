@@ -73,11 +73,11 @@ console.log('\nVerdrahtung in der Oberfläche (streamZeilen → Pille)')
   const pillen = (streams: object[], dubZeile = '') => {
     const title = { id: 900601, slug: 'probe', format: 'TV', streams, watchLinks: [] } as unknown as Title
     const el = streamZeilen({ sortiertNachZugang: sortiereNachZugang({ title }), title, t: translateEcht as never, today: '2026-12-20', folgenAngabeFuer: () => '', dubZeilen: () => (dubZeile ? [dubZeile] : []), releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [] })
-    return (Array.isArray(el) ? el : [el]).map((p) => (p as { props: { name: string; titelKopf?: unknown; titel?: string } }).props)
+    return (Array.isArray(el) ? el : [el]).map((p) => (p as { props: { name: unknown; titelKopf?: unknown; titel?: string } }).props)
   }
   const [netflixPille, primePille] = pillen([ak, prime], 'Anbieter führt auch die Episoden 156–170, allerdings ohne deutsche Synchro.')
   const kopf = renderToStaticMarkup(netflixPille!.titelKopf as never)
-  pruefe('Pille des Weges mit Sprung trägt den Kopf', netflixPille!.name === 'Netflix' && kopf.includes('Keine Folge fehlt.') && kopf.includes('>104</b> ist Folge'), netflixPille)
+  pruefe('Pille des Weges mit Sprung trägt den Kopf', renderToStaticMarkup(netflixPille!.name as never) === 'Netflix' && kopf.includes('Keine Folge fehlt.') && kopf.includes('>104</b> ist Folge'), netflixPille)
   pruefe('Pille ohne Sprung (anderer Anbieter) bleibt ohne Kopf', primePille!.titelKopf === undefined, primePille)
   pruefe('der bisherige Satz bleibt als titel', netflixPille!.titel?.startsWith('Anbieter führt auch die Episoden 156–170') === true, netflixPille)
   const hinweis = renderToStaticMarkup(hinweisMitKopf(netflixPille!.titelKopf as never, netflixPille!.titel) as never)

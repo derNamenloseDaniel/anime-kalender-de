@@ -206,7 +206,7 @@ const zeilen = streamZeilen({
   tvVorbei: [],
 })
 const html = renderToStaticMarkup(createElement(Fragment, null, ...zeilen))
-const pilleVon = (name: string) => html.split('<div class="relative flex max-w-full').find((s) => s.includes(`>${name}<`)) ?? ''
+const pilleVon = (name: string) => html.split('<div class="relative flex min-w-0 max-w-full').find((s) => s.includes(`>${name}<`)) ?? ''
 const netflix = pilleVon('Netflix')
 pruefe('Netflix-Pille trägt das Abzeichen „Fg. 24 ab 12.12.“', /data-folge-ab[^>]*aria-label="Folge 24 ab 12\.12\.2026"/.test(netflix) && netflix.includes('>Fg. 24 ab 12.12.<'), netflix.slice(0, 600))
 pruefe('Netflix-Pille: Spanne 1–23 bleibt lesbar', netflix.includes('Fg. 1–23'), netflix.slice(0, 600))
@@ -217,7 +217,7 @@ pruefe('Kanal-Weg desselben Anbieters trägt kein Abzeichen', !renderToStaticMar
 /* Der Tooltip rendert erst beim Öffnen; geprüft werden die Auswahl und ihr Aufruf an der Pille. */
 pruefe('Netflix-Hinweis für den Tooltip der Netflix-Pille', pillenHinweis(releases, 'netflix') === NETFLIX_HINWEIS && pillenHinweis(releases, 'crunchyroll') === '')
 /* Die Pille bekommt den Hinweis als `titel` (Tooltip): an den Props der gerenderten Elemente nachgesehen, nicht am Quelltext. */
-const titelVon = (name: string) => (zeilen as { props: { name?: string; titel?: string } }[]).find((z) => z.props.name === name)?.props.titel ?? ''
+const titelVon = (name: string) => (zeilen as { props: { name?: unknown; titel?: string } }[]).find((z) => renderToStaticMarkup(z.props.name as never) === name)?.props.titel ?? ''
 pruefe('… die Netflix-Pille trägt ihn im Tooltip', titelVon('Netflix').includes(NETFLIX_HINWEIS), titelVon('Netflix'))
 pruefe('… die Crunchyroll-Pille nicht', !titelVon('Crunchyroll').includes('Gesamtzahl'), titelVon('Crunchyroll'))
 
@@ -227,7 +227,7 @@ pruefe('Eckplatz unten rechts', netflix.includes('absolute -bottom-1.5 -right-1.
 pruefe('Knopf: Rand und Tönung in Netflix-Rot', netflix.includes(`box-shadow:0 0 0 1.5px ${PLATFORMS.netflix.color};background-color:${PLATFORMS.netflix.color}26`), netflix.slice(-900))
 pruefe('sichtbar 24 px (size-6), Trefferfläche über TIPPFLAECHE', /<button[^>]*class="grid size-6 /.test(netflix), netflix.slice(-900))
 pruefe("kein Kalenderknopf neben der Pille (`size-11`)", !netflix.includes("grid size-11"))
-pruefe('die Pille lässt dem Eckknopf Platz (pr-7)', netflix.includes('pr-7'))
+pruefe('die Pille lässt dem Eckknopf Platz (pr-6)', netflix.includes('pr-6'))
 
 console.log('\nKasten oben: keine Zeile nennt einen Anbieter')
 const notiz = kastenNotizText(kastenNotizVon(releases, HEUTE), new Set(daemonsWege.map((s) => s.platform)))

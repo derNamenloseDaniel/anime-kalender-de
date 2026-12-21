@@ -5,6 +5,10 @@ import { DiscBereich } from './disc-bereich.tsx'
 import { TerminZeile } from './termin-zeile.tsx'
 import { wegZiel } from './pillen-ziel.ts'
 import { Pille, DubStatus, AbBlase } from './pille.tsx'
+import { istVollDeutsch, teilweiseBereich } from './pille-schild.ts'
+import { belegText } from './beleg-text.ts'
+import { pillenName, shopName } from './pille-name.ts'
+import { deutschAbgeschlossen } from './antwort-regeln.ts'
 import { nummernlueckeHinweis } from './nummernluecke-hinweis.tsx'
 import { istAnnahme, streamStatus, streamWegStatus } from './legende-zeilen.ts'
 import { DiscZeichen } from '../ui.tsx'
@@ -138,7 +142,12 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
       /* Regeln an `folgenAngabeFuer()` — Film, Bereiche, laufend, abgeschlossen. */
       const folgenAngabe = folgenAngabeFuer(s)
       const ablauf = joynAblaufZeile(s, t, jetzt ?? jetztBerlin())
-      const { unten, ab } = pillenAngabenMitFolge({ title, s, releases, folgenAngabe, today, t, staffelAngabe: staffelAngabe(staffeln, s, releases, today, t) })
+      const art = streamStatus(title, s, releases)
+      /* Nur zum Teil deutsch: das Schild nennt den Bereich, die zweite Zeile wiederholt ihn nicht (Daniel, 20.12.2026). */
+      const teil = istVollDeutsch(art) ? teilweiseBereich(s.dubRanges, title.episodes, deutschAbgeschlossen(title, releases, today)) : undefined
+      const staffelText = staffelAngabe(staffeln, s, releases, today, t)
+      const { unten, ab } = pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil ? '' : folgenAngabe, today, t, staffelAngabe: staffelText })
+      const beleg = { herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }
       return (
         <Pille
           /*
@@ -148,7 +157,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
             unter „Disc".
           */
           key={pillenSchluessel(s)}
-          name={s.kanal ? `${PLATFORMS[s.platform].name} (${s.kanal})` : PLATFORMS[s.platform].name}
+          name={<PillenNameText n={pillenName(PLATFORMS[s.platform].name, s.kanal)} />}
           farbe={PLATFORMS[s.platform].color}
           icon={<AnbieterIcon was={s.platform} />}
           ziel={wegZiel(s.platform, s.url)}
@@ -163,20 +172,9 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
             was fehlt, und wozu die Adresse sonst noch führt.
           */
           titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}
-          titel={
-            [
-              ...dubZeilen(s), ...kanalTitel(s, t),
-              s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
-              ablauf?.titel ?? '',
-              s.kanal ? '' : pillenHinweis(releases, s.platform),
-              (s.sharedWith ?? 0) > 1
-                ? t('detail.sharedUrlNote', { count: s.sharedWith! })
-                : '',
-            ]
-              .filter(Boolean)
-              .join('\n') || undefined
-          }
-          status={ab ? <AbBlase ab={ab} /> : <DubStatus art={streamStatus(title, s, releases)} beleg={{ herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }} />}
+          titel={anbieterHinweis({ title, s, t, releases, dubZeilen, folgenAngabe, ablaufTitel: ablauf?.titel, art, teil, beleg })}
+          vollDeutsch={istVollDeutsch(art) && !ab && !teil}
+          status={ab ? <AbBlase ab={ab} /> : <DubStatus art={art} beleg={beleg} teilweise={teil} />}
           eckKnopf={<MerkenKnopf release={releaseJePlattform.get(s.platform)} today={today} farbe={PLATFORMS[s.platform].color} anbieter={PLATFORMS[s.platform].name} />}
         />
       )
@@ -193,11 +191,9 @@ function ausgabePillen(title: Title, t: Translate) {
       farbe={PLATFORMS[a.platform]?.color}
       ziel={wegZiel(a.platform, a.url)}
       durchgestrichen
-      unten={[
-        a.kanal ? t('detail.ausgabeKanal', { kanal: a.kanal }) : t('detail.ausgabeAndere'),
-        t('detail.ausgabeOhneDe'),
-      ].join(' · ')}
+      unten={a.kanal ? t('detail.ausgabeKanal', { kanal: a.kanal }) : t('detail.ausgabeAndere')}
       titel={t('detail.ausgabeTitel', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform })}
+      status={<DubStatus art="nurOmu" />}
     />
   ))
 }
@@ -213,7 +209,8 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
     streamWege.map((g) => (
       <Pille
         key={`sw-${g.shop}-${g.eintraege[0].url}`}
-        name={g.shop}
+        name={<PillenNameText n={shopName(g.shop)} />}
+        titel={shopName(g.shop).kurz !== g.shop ? g.shop : undefined}
         ziel={wegZiel('unbekannt', g.eintraege[0].url)}
         /*
           **Dasselbe Zeichen wie am Verweis mit derselben Adresse.**
@@ -261,6 +258,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
           gehört, nicht zum Titel.
         */
         unten={wegUnten(g, title, t, folgenAngabeFuer)}
+        vollDeutsch={istVollDeutsch(streamWegStatus(g, title))}
         status={<DubStatus art={streamWegStatus(g, title)} />}
       />
     )),
@@ -300,7 +298,12 @@ function kaufwegPillen({ sortiertNachZugang, t, folgenAngabeFuer, discAusgaben }
   return sortiertNachZugang.flatMap(({ shops }) =>
     shops
       .filter((g) => !(g.shop === 'aniSearch' && discAusgaben.length))
-      .map((g) => (
+      .map((g) => {
+        const ranges = g.eintraege[0].dubRanges
+        const deutsch = Boolean(ranges?.some((r) => r.dub))
+        /* Wie an den Anbieter-Pillen: nur zum Teil deutsch (Folgen ohne Ton am Weg) trägt das Schild mit Bereich; die zweite Zeile wiederholt ihn nicht. Die Folgenzahl des Titels ist hier unbekannt, ein laufender Titel zählt nicht als „teilweise“. */
+        const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined
+        return (
         <Pille
           key={g.shop + g.eintraege[0].url}
           name={g.shop}
@@ -308,16 +311,18 @@ function kaufwegPillen({ sortiertNachZugang, t, folgenAngabeFuer, discAusgaben }
           unten={
             g.eintraege.length > 1
               ? t('where.angebote', { count: g.eintraege.length })
-              : g.eintraege[0].dubRanges?.length
-                ? folgenAngabeFuer({ dubRanges: g.eintraege[0].dubRanges }) || undefined
+              : ranges?.length && !teil
+                ? folgenAngabeFuer({ dubRanges: ranges }) || undefined
                 : undefined
           }
-          status={g.eintraege[0].dubRanges?.some((r) => r.dub) ? <DubStatus art="belegt" /> : undefined}
+          vollDeutsch={deutsch && !teil}
+          status={deutsch ? <DubStatus art="belegt" teilweise={teil} /> : undefined}
           /* Der Weg trägt die Farbe seines Anbieters; aniSearch bekommt die Silberscheibe. */
           farbe={farbeZuAnbieter(g.shop)}
           icon={anbieterDatei(g.shop) ? <AnbieterIcon was={g.shop} /> : <DiscZeichen />}
         />
-      )),
+        )
+      }),
   )
 }
 
@@ -339,4 +344,37 @@ export function discZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFu
   /* Die Varianten stehen als Matrix (Mockup B3, F96); ohne Ausgabe und Termin bleiben nur die Kaufwege. */
   if (!discAusgaben.length && !discReleases.length) return kaufwege
   return [<DiscBereich key="disc-bereich" title={title} today={today} discAusgaben={discAusgaben} discReleases={discReleases} kaufwege={kaufwege} />]
+}
+
+/** Der Name einer Pille: gekürzte Form sichtbar, der volle Name für Screenreader (und im Hinweis der Pille). */
+function PillenNameText({ n }: { n: ReturnType<typeof pillenName> }) {
+  return n.kurz === n.voll ? <>{n.kurz}</> : <>{n.kurz}<span className="sr-only"> ({n.voll})</span></>
+}
+
+/** Der Hinweis einer Anbieter-Pille: voller Kanalname, Beleg (voll deutsch trägt kein Schild mehr), Folgen ohne Ton, Teilbereich, Ablauf, geteilte Adresse. */
+function anbieterHinweis({ title, s, t, releases, dubZeilen, folgenAngabe, ablaufTitel, art, teil, beleg }: {
+  title: Title
+  s: StreamLink
+  t: Translate
+  releases: Release[]
+  dubZeilen: (s: { dubRanges?: StreamLink['dubRanges'] }) => string[]
+  folgenAngabe: string
+  ablaufTitel: string | undefined
+  art: ReturnType<typeof streamStatus>
+  teil: string | undefined
+  beleg: Parameters<typeof belegText>[1]
+}): string | undefined {
+  return (
+    [
+      s.kanal ? pillenName(PLATFORMS[s.platform].name, s.kanal).voll : '',
+      !teil && istVollDeutsch(art) ? `${t('detail.statusDeutschLeise')}. ${belegText(art as 'belegt' | 'jwDeutsch', beleg, t)}` : '',
+      ...dubZeilen(s), ...kanalTitel(s, t),
+      s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
+      ablaufTitel ?? '',
+      s.kanal ? '' : pillenHinweis(releases, s.platform),
+      (s.sharedWith ?? 0) > 1 ? t('detail.sharedUrlNote', { count: s.sharedWith! }) : '',
+    ]
+      .filter(Boolean)
+      .join('\n') || undefined
+  )
 }

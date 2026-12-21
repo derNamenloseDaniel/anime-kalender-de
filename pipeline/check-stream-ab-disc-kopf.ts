@@ -167,7 +167,7 @@ console.log('\nAnbieter-Pille im Panel: Netflix-Verweis ohne Urteil, belegter St
   pruefe('die Anbieter-Pille trägt „ab 10.12.“ als Abzeichen', blase.length === 1 && blase[0]!.textContent === 'ab 10.12.', blase.map((b) => b.textContent))
   const titelDe = bananaFish({ streams: [{ platform: 'netflix', url: NF, kind: 'stream', zugang: 'abo', dub: true }] } as unknown as Partial<Title>)
   const de = await kopfVon(titelDe, [netflix({ estimated: false })])
-  pruefe('mit belegtem Deutsch: kein Abzeichen, „✓ Deutsch“', !de.w.finde((k) => k.getAttribute?.('data-ab-blase') != null).length && de.text.includes('✓ Deutsch'), de.text.slice(0, 300))
+  pruefe('mit belegtem Deutsch: kein Abzeichen, kein Schild, der Kasten sagt „mit deutscher Synchro“', !de.w.finde((k) => k.getAttribute?.('data-ab-blase') != null).length && !de.text.includes('✓ Deutsch') && de.text.includes('mit deutscher Synchro'), de.text.slice(0, 300))
 }
 
 console.log('\nGanzer Stream-Weg mit Beleg zählt weiter (nur die Vorschau fällt heraus)')

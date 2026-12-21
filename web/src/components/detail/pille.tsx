@@ -5,6 +5,7 @@ import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
+import { SCHILD_KLASSE, STATUS_KLASSE, STATUS_TEXT, istVollDeutsch, schildSichtbar, type SchildArt } from './pille-schild.ts'
 
 /*
   Fläche mit 1-px-Ring und 3-px-Markenstreifen links; die Markenfarbe steht nur im Zeichen und im Streifen (`--marke`),
@@ -27,7 +28,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit }: {
+export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, vollDeutsch }: {
   name: ReactNode
   farbe?: string
   /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); ohne Ziel zeigt sie „Link folgt“ und ist kein Link. */
@@ -48,43 +49,33 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
   fuss?: ReactNode
   /** In einer Liste untereinander (Disc-Varianten): die Pille füllt die Zeile, damit alle gleich breit sind. */
   breit?: boolean
+  /** Deutsch ohne Abweichung (kein sichtbares Schild); der Kasten sagt es im Kopf einmal für alle (`pilleIstVollDeutsch`). */
+  vollDeutsch?: boolean
 }) {
   const { t } = useLang()
+  const raster = useContext(PillenRaster)
+  const fuell = breit || raster
   const href = primeUebersicht(ziel?.url ?? url) || undefined
   /* Ohne Titelseite kein Link und keine Suche (Daniel, 17.12.2026): die Pille sagt „Link folgt“ und reagiert nicht wie ein Link.
      Mit Fußzeile tragen deren Knöpfe die Links (TOGGO-Staffeln, TV-Programm), dort steht der Hinweis nicht. */
   const folgt = href || fuss ? undefined : t('detail.linkFolgt')
   const flaeche = farbe ? PILLE_MARKE : PILLE_OHNE_MARKE
-  const form = fuss ? 'flex w-full rounded-b-none' : breit ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
+  const form = fuss ? 'flex w-full rounded-b-none' : fuell ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined
-  const klasse = `relative min-h-[52px] min-w-0 items-center gap-2.5 rounded-xl py-1.5 pl-3.5 ${eckKnopf ? 'pr-7' : 'pr-4'} ${href ? PILLE_HOVER : ''} ${form}`
-  const inhalt = (
-    <>
-      {icon && (
-        <span className="flex shrink-0 items-center" style={farbe ? { color: farbe } : undefined}>
-          {icon}
-        </span>
-      )}
-      <span className={`flex min-w-0 flex-col ${breit ? 'flex-1' : ''}`}>
-        <span className={`text-t3 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>{name}</span>
-        {unten && <span className="text-t4 text-ak-leise">{unten}</span>}
-        {folgt && <span data-link-folgt className="text-t5 text-ak-leise">{folgt}</span>}
-        {status}
-      </span>
-    </>
-  )
+  const klasse = `relative min-h-[44px] min-w-0 items-center gap-1.5 rounded-xl py-1 pl-2.5 ${eckKnopf ? 'pr-6' : 'pr-2.5'} ${href ? PILLE_HOVER : ''} ${form}`
+  const inhalt = <PilleInhalt icon={icon} farbe={farbe} name={name} durchgestrichen={durchgestrichen} unten={unten} folgt={folgt} status={status} fuell={fuell} />
   const haupt = href ? (
-    <a href={href} target="_blank" rel="noreferrer noopener" style={fuss ? undefined : marke} className={klasse}>
+    <a href={href} target="_blank" rel="noreferrer noopener" style={fuss ? undefined : marke} className={klasse} data-voll-deutsch={vollDeutsch || undefined}>
       {inhalt}
     </a>
   ) : (
-    <span style={fuss ? undefined : marke} className={klasse}>
+    <span style={fuss ? undefined : marke} className={klasse} data-voll-deutsch={vollDeutsch || undefined}>
       {inhalt}
     </span>
   )
   const hinweis = hinweisMitKopf(titelKopf, titel)
   const kopf = hinweis ? (
-    <Tooltip text={hinweis} seite="oben" className="min-w-0 max-w-full">
+    <Tooltip text={hinweis} seite="oben" className={fuell ? 'flex min-w-0 max-w-full flex-1' : 'min-w-0 max-w-full'}>
       {haupt}
     </Tooltip>
   ) : (
@@ -100,11 +91,46 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
   }
   return (
     /* Mit Eckknopf so breit wie die Pille (`w-fit`): in einem Block-Elternteil säße der Knopf sonst am Rand des Bereichs (`tools/pille-eckknopf-messen.ts`). */
-    <div className={`relative flex max-w-full items-center gap-1 ${eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
+    <div className={`relative flex min-w-0 max-w-full items-center gap-1 ${raster ? 'w-full' : eckKnopf ? 'w-fit' : ''} ${durchgestrichen ? 'opacity-70' : ''}`}>
       {kopf}
       {eckKnopf}
       {aktion}
     </div>
+  )
+}
+
+/**
+ * Der Inhalt einer Pille: Zeichen und Name in der ersten Zeile, die zweite läuft unter dem Zeichen über die volle Breite (Daniel, 20.12.2026: kompakt);
+ * sie steht nur bei Inhalt (Folgen, „seit“, „Link folgt“, Schild der Abweichung). Ein sehr langer Name bricht um, statt etwas abzuschneiden.
+ */
+function PilleInhalt({ icon, farbe, name, durchgestrichen, unten, folgt, status, fuell }: {
+  icon: ReactNode
+  farbe: string | undefined
+  name: ReactNode
+  durchgestrichen: boolean | undefined
+  unten: ReactNode
+  folgt: string | undefined
+  status: ReactNode
+  fuell: boolean | undefined
+}) {
+  return (
+    <span className={`flex min-w-0 flex-col justify-center ${fuell ? 'flex-1' : ''}`}>
+      <span className="flex min-w-0 items-center gap-1.5">
+        {icon && (
+          <span className="flex shrink-0 items-center" style={farbe ? { color: farbe } : undefined}>
+            {icon}
+          </span>
+        )}
+        <span className={`min-w-0 break-words text-t4 font-semibold ${durchgestrichen ? 'line-through' : ''}`}>{name}</span>
+      </span>
+      {(unten || folgt || status) && (
+        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-t5 text-ak-leise">
+          {unten}
+          {folgt && <span data-link-folgt className="text-t5">{folgt}</span>}
+          {status}
+        </span>
+      )}
+    </span>
   )
 }
 
@@ -117,45 +143,36 @@ export function statusArt(dub: boolean | undefined, stand?: string): DubStatusAr
   return stand ? 'justwatch' : 'offen'
 }
 
-/* Kontrast (14.10.2026, dunkel / hell): belegt 10,0 / 5,5 und offen 6,2 / 5,6 aus `tools/design-kontrast.mjs`; Weiß auf dem Fremdangabe-Grau 7,6 von Hand gerechnet. */
-const FREMDANGABE = 'bg-ak-fremd text-ak-auf-fremd'
-const STATUS_KLASSE: Record<Exclude<DubStatusArt, 'omu'>, string> = {
-  belegt: 'bg-ak-gut text-ak-auf-gut',
-  jwDeutsch: 'bg-ak-gut text-ak-auf-gut',
-  justwatch: FREMDANGABE,
-  schwester: FREMDANGABE,
-  annahme: FREMDANGABE,
-  anbieter: FREMDANGABE,
-  offen: 'bg-ak-flaeche-2 text-ak-leise',
-}
-const STATUS_TEXT = { belegt: 'detail.statusDeutsch', jwDeutsch: 'detail.statusDeutsch', justwatch: 'detail.statusJustwatch', schwester: 'detail.statusSchwester', annahme: 'detail.statusAnnahme', anbieter: 'detail.statusAnbieter', offen: 'detail.statusOffen' } as const
+/** Form des Schilds in der zweiten Zeile der Pille (im Fluss, nimmt keine Höhe über der Pille mehr). */
+const BLASE = 'inline-flex min-h-4 max-w-full items-center rounded-full px-1.5 py-px text-t5 font-bold leading-[14px]'
 
-/** Form der Blase oben rechts an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
-const BLASE = 'absolute -right-0.5 -top-3.5 inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-t5 font-bold ring-2 ring-[color:var(--kasten,transparent)]'
-
-/* Der unsichtbare Zwilling ohne Höhe (Text nur per ::before, damit textContent ihn nicht doppelt zählt) gibt der Pille mindestens die Breite ihrer Blase; sonst ragt die rechtsbündige Blase an schmalen Pillen (Joyn) links heraus. */
-function BlasenZwilling({ text }: { text: string }) {
-  return <span aria-hidden data-blase-zwilling={text} className="invisible block h-0 overflow-hidden whitespace-nowrap px-2 text-t5 font-bold before:content-[attr(data-blase-zwilling)]" />
-}
+/** Wahr in der Pillenreihe des Kastens (`KastenPillen`): jede Pille füllt ihre Rasterzelle, gleich breit wie die Nachbarn. */
+export const PillenRaster = createContext(false)
 
 /** Wahr, wenn der Kopf des Kastens „Sprache offen“ schon sagt (`kasten-marke.tsx`). */
 export const KopfSagtOffen = createContext(false)
 
-/** Die Blase an der Pille; ihr Ring hat die Farbe des Kastens (`--kasten`), damit sie wie ausgeschnitten wirkt. */
-export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAngabe }) {
+/**
+ * Das Schild an der Pille — nur bei Abweichung (`schildSichtbar`). Voll deutsch trägt kein sichtbares Schild; ein unsichtbarer Text
+ * („Deutsche Synchro“, Vorlesen) und `data-beleg` bleiben, der Beleg-Hinweis steht im Tooltip der Pille (`wege-zeilen.tsx`).
+ * `teilweise` ist der Bereich der deutschen Folgen („1–155“) einer nur zum Teil deutschen Pille.
+ */
+export function DubStatus({ art, beleg, teilweise }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string }) {
   const { t } = useLang()
   const kopfOffen = useContext(KopfSagtOffen)
-  if (art === 'omu' || (art === 'offen' && kopfOffen)) return null // Untertitel-Wege zeigt die Seite nie (`wegeOhneNurUntertitel`)
-  const text = t(STATUS_TEXT[art])
-  /* „✓ Deutsch“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Blasen erklärt die Legende darunter. */
-  const sichtbar = art === 'belegt' || art === 'jwDeutsch' ? <Tooltip text={belegText(art, beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
+  const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art
+  const belegAttr = art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined
+  if (!schildSichtbar(schild, kopfOffen)) {
+    return istVollDeutsch(art) ? <span data-beleg={belegAttr} className="sr-only">{t('detail.statusDeutschLeise')}</span> : null
+  }
+  const text = schild === 'teilweise' ? t('detail.statusTeilweise', { bereiche: teilweise! }) : schild === 'nurOmu' ? t('detail.statusNurOmu') : t(STATUS_TEXT[schild as Exclude<DubStatusArt, 'omu'>])
+  const klasse = schild === 'teilweise' || schild === 'nurOmu' ? SCHILD_KLASSE[schild] : STATUS_KLASSE[schild as Exclude<DubStatusArt, 'omu'>]
+  /* Das Schild „Deutsch Fg. …“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Schilder erklärt die Legende darunter. */
+  const sichtbar = schild === 'teilweise' && belegAttr ? <Tooltip text={belegText(art as 'belegt' | 'jwDeutsch', beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
   return (
-    <>
-      <span data-beleg={art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined} className={`${BLASE} ${STATUS_KLASSE[art]}`}>
-        {sichtbar}
-      </span>
-      <BlasenZwilling text={text} />
-    </>
+    <span data-schild={schild} data-beleg={belegAttr} className={`${BLASE} ${klasse}`}>
+      {sichtbar}
+    </span>
   )
 }
 
@@ -165,12 +182,9 @@ export function DubStatus({ art, beleg }: { art: DubStatusArt; beleg?: BelegAnga
  */
 export function AbBlase({ ab }: { ab: AbAngabe }) {
   return (
-    <>
-      <span data-ab-blase role="img" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>
-        <span aria-hidden>{ab.text}</span>
-      </span>
-      <BlasenZwilling text={ab.text} />
-    </>
+    <span data-schild="ab" data-ab-blase role="img" aria-label={ab.vorlesen} className={`${BLASE} bg-ak-akzent text-ak-auf-akzent`}>
+      <span aria-hidden>{ab.text}</span>
+    </span>
   )
 }
 

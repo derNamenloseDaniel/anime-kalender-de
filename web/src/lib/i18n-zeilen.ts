@@ -1,6 +1,11 @@
 /** Texte der Anbieterzeilen, ihrer Legende und des Panel-Kopfs (`components/detail/pille.tsx`, `aktionen.tsx`); `TEXTE` in `i18n.tsx` nimmt sie über `i18n-kalender.ts` auf. */
 export const TEXTE_ZEILEN = {
   'detail.statusDeutsch': '✓ Deutsch',
+  'detail.statusDeutschLeise': 'Deutsche Synchro',
+  'detail.statusTeilweise': 'Deutsch Fg. {bereiche}',
+  'detail.statusNurOmu': 'Nur OmU',
+  'detail.alleDeutsch': 'alle mit deutscher Synchro',
+  'detail.einerDeutsch': 'mit deutscher Synchro',
   'detail.belegDeutsch': 'Deutsche Synchro an diesem Anbieter belegt.',
   'detail.belegHand': 'Von Hand geprüft, Stand {datum}.',
   'detail.belegHandOhne': 'Von Hand geprüft.',

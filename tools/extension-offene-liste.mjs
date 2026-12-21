@@ -25,6 +25,7 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { blockStand } from './extension-block.mjs'
+import { ergaenzeKommtAm } from './netflix-kommt-am.mjs'
 import { ergaenzeZweiteKennungen, ladeZusatz } from './netflix-zweite-kennung.mjs'
 import { verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
 import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, wartet } from './pruef-bestand.mjs'
@@ -446,6 +447,15 @@ for (const [id, eintraege] of nachRang(jeAdresse, 'netflix')) {
     })),
   }
 }
+
+/* Bei uns angekündigt oder abrufbar (21.12.2026): die Erweiterung braucht es für „Erinnern“ ohne Datum; nicht lesbare Releases lassen das Merkmal weg. */
+ergaenzeKommtAm(offen, (() => {
+  try {
+    return JSON.parse(readFileSync(resolve(wurzel, 'public/data/releases.json'), 'utf8'))
+  } catch {
+    return null
+  }
+})())
 
 const ziel = resolve(wurzel, 'extension/offene-netflix.js')
 /**

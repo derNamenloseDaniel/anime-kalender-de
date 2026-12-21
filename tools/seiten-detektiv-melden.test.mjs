@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { HOECHSTENS, ISSUE_JE_REGEL, ISSUE_TITEL, issueAbgleichen, issueKoerper, main, meldungsText, neueZeilen, stempel } from './seiten-detektiv-melden.mjs'
+import { HOECHSTENS, ISSUE_JE_REGEL, ISSUE_TITEL, SEITEN, findeIssue, issueAbgleichen, issueKoerper, main, meldungsText, neueZeilen, stempel } from './seiten-detektiv-melden.mjs'
 
 const JETZT = new Date('2026-12-21T20:00:00Z')
 const treffer = (...ids) => ids.map((id) => ({ schluessel: id, text: `Fund ${id}`, ort: `/t/${id}/` }))
@@ -82,6 +82,22 @@ assert.match(meldungsText(regel('DD-27', ['1', '2'])), /^Seiten-Detektiv DD-27 \
   assert.equal(aufrufe.at(-1).eingabe.state, 'open')
   assert.equal(issueAbgleichen(ohne, opt(alt)), 'Issue 9 geschlossen', 'nur Messungen: das Issue schließt sich')
   assert.equal(aufrufe.at(-1).eingabe.state, 'closed')
+}
+
+// ---- Suche über Seiten ----
+{
+  const fuell = Array.from({ length: 100 }, (_, i) => ({ number: i + 1, title: `anderes ${i}` }))
+  const seiten = []
+  const gh = (args) => {
+    const seite = Number(args.find((a) => a.startsWith("page=")).split("=")[1])
+    seiten.push(seite)
+    return seite === 1 ? fuell : [{ number: 500, title: ISSUE_TITEL }]
+  }
+  assert.equal(findeIssue(gh, 'o/r').number, 500, 'das Issue auf der zweiten Seite wird gefunden (kein Duplikat)')
+  assert.deepEqual(seiten, [1, 2])
+  const immerVoll = []
+  assert.equal(findeIssue((a) => { immerVoll.push(1); return fuell }, 'o/r'), undefined)
+  assert.equal(immerVoll.length, SEITEN, 'höchstens SEITEN Abfragen')
 }
 
 // ---- Aufruf mit Dateien ----

@@ -54,11 +54,22 @@ function ghApi(args, eingabe) {
   return aus ? JSON.parse(aus) : undefined
 }
 
+/** Das Sammel-Issue (Titel als Schlüssel, offen oder geschlossen) über bis zu `SEITEN` Seiten zu 100; ein Pull Request gleichen Titels zählt nicht. */
+export const SEITEN = 10
+export function findeIssue(gh, repo) {
+  for (let seite = 1; seite <= SEITEN; seite++) {
+    const liste = gh(['-X', 'GET', `repos/${repo}/issues`, '-f', 'state=all', '-f', 'per_page=100', '-f', `page=${seite}`, '-f', 'sort=created', '-f', 'direction=asc'])
+    const treffer = liste.find((i) => !i.pull_request && i.title === ISSUE_TITEL)
+    if (treffer || liste.length < 100) return treffer
+  }
+  return undefined
+}
+
 /** Legt das Sammel-Issue an, aktualisiert es oder schließt es (Titel als Schlüssel); `gh` und Repo sind einsetzbar. */
 export function issueAbgleichen(ergebnis, { gh = ghApi, repo = process.env.GITHUB_REPOSITORY, lauf = '' } = {}) {
   const offen = ergebnis.regeln.some((r) => r.anzahl > 0 && !r.messung)
   const body = issueKoerper(ergebnis, lauf)
-  const vorhanden = gh(['-X', 'GET', `repos/${repo}/issues`, '-f', 'state=all', '-f', 'per_page=100', '-f', 'sort=updated']).find((i) => !i.pull_request && i.title === ISSUE_TITEL)
+  const vorhanden = findeIssue(gh, repo)
   if (!vorhanden) {
     if (!offen) return 'kein Issue nötig'
     gh(['-X', 'POST', `repos/${repo}/issues`], { title: ISSUE_TITEL, body })

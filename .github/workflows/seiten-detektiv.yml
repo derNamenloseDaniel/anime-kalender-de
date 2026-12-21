@@ -34,10 +34,13 @@ jobs:
 
       - uses: ./.github/actions/kette-einrichten
 
+      # `shell: bash` (mit pipefail): ohne sie verschluckt `tee` den Exit-Code, ein Absturz bliebe grün (wie bei `delta-wache.yml`, 18.10.2026).
       - name: Rechnen
+        shell: bash
         run: npx tsx tools/seiten-detektiv.ts --aus "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Sammel-Issue abgleichen
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LAUF_ADRESSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

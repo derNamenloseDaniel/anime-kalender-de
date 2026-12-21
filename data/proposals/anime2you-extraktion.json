@@ -1906,6 +1906,11 @@
       "am": "2026-11-20",
       "vorschlaege": 0
     },
+    "1072623": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Modekollektion, kein Kalender-Anlass"
+    },
     "1072695": {
       "am": "2026-11-20",
       "vorschlaege": 0
@@ -3526,6 +3531,11 @@
       "vorschlaege": 0,
       "grund": "nur japanische Starttermine, Simulcast offen"
     },
+    "1084130": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Figur, kein Kalender-Anlass"
+    },
     "1084150": {
       "am": "2026-12-12",
       "vorschlaege": 3
@@ -4100,6 +4110,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1088132": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088168": {
       "am": "2026-12-20",
       "vorschlaege": 3
@@ -4111,6 +4126,16 @@
     "1088255": {
       "am": "2026-12-20",
       "vorschlaege": 15
+    },
+    "1088329": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, Simulcast unbestätigt"
+    },
+    "1088361": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Fortsetzungstermin"
     }
   },
   "vorschlaege": [

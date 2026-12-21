@@ -41,7 +41,7 @@
 # führt acht deutsche Folgen mit `verfuegbarAb` 25.10., 01.11., 08.11., 15.11., 22.11., 29.11., 06.12. und 13.12.2026 (jeweils Sonntag).
 # Anime2You (26.10.2026): „Simulcast: Jeden Sonntag um 11:00 Uhr“; der Katalog stempelt ab 29.11. 09:00 UTC, deshalb keine Uhrzeit hier.
 # Der Eintrag ersetzt den abgeleiteten Termin, der am 19.12.2026 entfiel, weil AniList die Folgenzahl nicht mehr führt
-# (Block älter als 21 Tage, `termineAusJuengstem`). Keine Folgenzahl und kein `lastEpisodeDate`: nicht belegt.
+# (Block älter als 21 Tage, `termineAusJuengstem`). Folgenzahl 12 seit 20.12.2026 belegt (Katalog, siehe unten); kein `lastEpisodeDate`: das Ende steht noch aus.
 - slug: aoashi-staffel-2-crunchyroll-de-2026-10-25
   anilistId: 191788
   titleDe: "Aoashi Staffel 2"
@@ -50,6 +50,10 @@
   releaseType: weekly
   schedule:
     firstEpisodeDate: "2026-10-25"
+    # Folgenzahl 12 und Folge 9 belegt (Katalog-Abruf 20.12.2026, `data/crunchyroll-dub.json`, Serie G4PH0WX5J, „Staffel 2“): `folgen` 12, `deutsch` 9,
+    # Folge 9 `verfuegbarAb` 20.12.2026 09:00 UTC; AniList: `episodes` 12, beendet. Der Handeintrag stand bei acht Beobachtungen vom 13.12. und wird vom
+    # Katalog nicht fortgeschrieben (Hand-Slug, keine `cr-<Serie>`-Kennung): darum stand Folge 9 ohne Sichtung als „≈“ da.
+    episodeCount: 12
     observed:
       1: "2026-10-25"
       2: "2026-11-01"
@@ -59,9 +63,11 @@
       6: "2026-11-29"
       7: "2026-12-06"
       8: "2026-12-13"
-  note: "Die deutsche Synchro läuft bei Crunchyroll seit dem 25.10.2026, sonntags eine neue Folge (Katalog: acht Folgen bis 13.12.2026)."
+      9: "2026-12-20"
+  note: "Die deutsche Synchro läuft bei Crunchyroll seit dem 25.10.2026, sonntags eine neue Folge (Katalog: neun Folgen bis 20.12.2026)."
   sources:
     - https://www.crunchyroll.com/de/aoashi
+    - https://anilist.co/anime/191788
     - https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/
 
 - slug: dragon-ball-daima-rtlplus
@@ -224,16 +230,15 @@
       date: "2026-10-18"
       source: eigene Sichtung
     # Anime2You (04.10.2026): ab sofort, „Jeden Sonntag eine neue Episode", Deutsch und Japanisch (UT). Die Folgenzahl nennt die Meldung nicht.
-    # Folgenzahl 12 (18.12.2026) bleibt eine Annahme: Anime2You 21.11.2026 „umfasst demnach insgesamt zwölf Episoden" (aus dem Sendeplan, keine offizielle Angabe);
-    # die Episodenliste der englischen Wikipedia führt Folge 12 am 20.12.2026, ihre Infobox und die japanische Wikipedia nennen 11. AniList hat keine feste Zahl (episodes leer, Zeitplan reicht bis Folge 25).
-    # Daher kein Staffelfinale und „≈“, bis eine Quelle die Gesamtzahl sicher nennt.
+    # Folgenzahl 12 belegt (20.12.2026): AniList führt die Serie als beendet (Status FINISHED, `episodes` 12, Ende 20.12.2026; Abruf 20.12.2026), und die
+    # TMDB-Folgenliste endet mit Folge 12 am 20.12.2026. Damit ist die frühere Annahme (Anime2You 21.11.: „insgesamt zwölf Episoden“; Wikipedia-Infobox: 11) erledigt.
     episodeCount: 12
-    episodeCountAssumed: true
     observed:
       1: "2026-10-04"
   sources:
     - https://www.anime2you.de/news/1057464/prime-video-marronniers-und-mehr/
     - https://www.anime2you.de/news/1074274/tank-chair-episodenanzahl/
+    - https://anilist.co/anime/209499
 
 # Nachtrag 06.10.2026: Katalogstarts mit deutscher Synchro aus den Anime2You-Meldungen zu Disney+, Joyn+ und Prime Video (Abgleich mit den Oktober-Übersichten).
 - slug: spy-x-family-s1-teil1-disneyplus
@@ -496,13 +501,15 @@
   releaseType: weekly
   schedule:
     firstEpisodeDate: "2026-10-04"
+    # Folgenzahl 12 belegt (20.12.2026): AniList führt Staffel 2 mit `episodes` 12 (Zeitplan Folge 1 bis 12, die letzte am 27.12.2026; Abruf 20.12.2026).
+    # Die Netflix-Titelseite (Abruf 20.12.2026) nennt die Gesamtzahl einer laufenden Staffel nicht (sie listet je Staffel höchstens zehn Folgen).
     episodeCount: 12
-    episodeCountAssumed: true
     observed:
       3: "2026-10-18"
       4: "2026-10-25"
   sources:
     - https://www.anime2you.de/news/1057429/netflix-blue-box-staffel-2-und-mehr/
+    - https://anilist.co/anime/189123
 
 # The Ramparts of Ice Staffel 2: Anime2You 1056287 (Abruf 17.11.2026) nennt für Netflix „Episoden: 1 verfügbar, Simulcast: Jeden Donnerstag
 # eine neue Episode, Sprache: Deutsch, Japanisch (UT)“; Folge 1 gibt es seit Do 01.10.2026. Der automatische Termin kannte nur den Starttag

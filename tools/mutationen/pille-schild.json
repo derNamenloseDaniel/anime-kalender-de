@@ -238,13 +238,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:175 Teilweise zählt für den Kopf als voll",
+    "name": "wege-zeilen.tsx:176 Teilweise zählt für den Kopf als voll",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={istVollDeutsch(art) && !ab && !teil}",
         "ersetze": "vollDeutsch={istVollDeutsch(art) && !ab}",
-        "zeile": 175
+        "zeile": 176
       }
     ],
     "tests": [
@@ -252,13 +252,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:146 Teilbereich nur an Nicht-Deutsch",
+    "name": "wege-zeilen.tsx:147 Teilbereich nur an Nicht-Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = istVollDeutsch(art) ? teilweiseBereich(",
         "ersetze": "const teil = !istVollDeutsch(art) ? teilweiseBereich(",
-        "zeile": 146
+        "zeile": 147
       }
     ],
     "tests": [
@@ -266,13 +266,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:195 Ausgabe ohne Deutsch ohne Schild",
+    "name": "wege-zeilen.tsx:196 Ausgabe ohne Deutsch ohne Schild",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "status={<DubStatus art=\"nurOmu\" />}",
         "ersetze": "status={undefined}",
-        "zeile": 195
+        "zeile": 196
       }
     ],
     "tests": [
@@ -280,13 +280,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:159 Kanal-Pille ohne Kanalnamen",
+    "name": "wege-zeilen.tsx:160 Kanal-Pille ohne Kanalnamen",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "name={<PillenNameText n={pillenName(PLATFORMS[s.platform].name, s.kanal)} />}",
         "ersetze": "name={PLATFORMS[s.platform].name}",
-        "zeile": 159
+        "zeile": 160
       }
     ],
     "tests": [

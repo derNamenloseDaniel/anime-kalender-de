@@ -15,7 +15,7 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — ${JSON.stringify(gefunden)}`}`)
 }
 
-const titel = (id: number, o: Partial<Title> = {}): Title => ({ id, format: 'TV', jpYear: 2010, franchiseId: 1, streams: [], watchLinks: [], keywords: [], genres: [], ...o }) as unknown as Title
+const titel = (id: number, o: Partial<Title> & { staffelQuelle?: number; staffelTeil?: number } = {}): Title => ({ id, format: 'TV', jpYear: 2010, franchiseId: 1, staffelQuelle: 1, streams: [], watchLinks: [], keywords: [], genres: [], ...o }) as unknown as Title
 const karte = (...t: Title[]): Map<number, Title> => new Map(t.map((x) => [x.id, x]))
 
 const tv = titel(1, { bannerImage: 'tv.jpg', jpYear: 2000 })
@@ -56,8 +56,8 @@ pruefe('bannerVon wird an der Ausgabegrenze auf ak übersetzt', aus[0]!.bannerVo
 // Verdrahtung: der Wege-Abschluss ruft die Übernahme auf (Vorbild `check-geteilte-adressen.ts`).
 {
   suchadressenInTemp()
-  const spender = titel(9000060, { franchiseId: 9000060, bannerImage: 'https://s4.anilist.co/x.jpg' })
-  const empfaenger = titel(9000061, { franchiseId: 9000060 })
+  const spender = titel(9000060, { franchiseId: 9000060, staffelQuelle: 1, bannerImage: 'https://s4.anilist.co/x.jpg' })
+  const empfaenger = titel(9000061, { franchiseId: 9000060, staffelQuelle: 1 })
   schliesseWegeAb({
     titles: new Map([[spender.id, spender], [empfaenger.id, empfaenger]]),
     anisearch: {},

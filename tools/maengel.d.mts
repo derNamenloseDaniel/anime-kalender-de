@@ -1,1 +1,2 @@
 export function alteHandZeilen(register: { stand: string; zeilen: { t: number; art: string; wer: string; status: string; seit: string }[] }, tage?: number): string[]
+export function alteWegZeilen(register: { stand: string; zeilen: { t: number; art: string; status: string; seit: string }[] }, titel: { id: number; titleDe?: string; titleEn?: string; titleRomaji?: string; streams?: { platform: string; url?: string }[] }[], tage?: number): string[]

@@ -225,7 +225,7 @@ function deployQuelle(abruf = gh) {
 }
 
 function holeDaten() {
-  const roh = JSON.parse(execFileSync('npx', ['tsx', 'tools/ohne-weg-gruende.ts', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))
+  const roh = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', 'tools/ohne-weg-gruende.ts', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))
   const titel = JSON.parse(readFileSync(new URL('../public/data/titles.json', import.meta.url), 'utf8'))
   return volleDaten({ gesamt: Array.isArray(titel) ? titel.length : Object.keys(titel).length, ohneWeg: roh.gesamt, offen: roh.gruende.offen })
 }

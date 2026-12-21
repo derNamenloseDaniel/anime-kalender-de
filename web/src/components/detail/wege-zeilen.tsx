@@ -27,6 +27,7 @@ import { pillenAngabenMitFolge } from './pille-naechste-folge.tsx'
 import { pillenHinweis } from './kasten-hinweise.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
 import { ausgabenOhneDeSichtbar, kanalTerminQuelle } from './chips-regeln.ts'
+import { kanalTitel, kanalUnten, kanalZeileAnhaengen } from './kanal-zeile.ts'
 
 /** Eine Zeile je Termin: Sender oder Anbieter, Datum, Folge; ein Prime-Kanal-Termin mit deutschem Anbieter-Weg trägt dessen Folgen und „Deutsch“. */
 export function terminPillen(rs: Release[], title: Title, releases: Release[], today: string, folgenAngabeFuer: FolgenAngabeFuer) {
@@ -160,7 +161,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           farbe={PLATFORMS[s.platform].color}
           icon={<AnbieterIcon was={s.platform} />}
           ziel={wegZiel(s.platform, s.url)}
-          unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : unten}
+          unten={ablauf ? <>{unten}<span data-joyn-ablauf className="block text-ak-warnung-text">{ablauf.text}</span></> : kanalZeileAnhaengen(unten, kanalUnten(s, t))}
           /*
             **Was in der Pille kürzt, steht hier ausgeschrieben.**
 
@@ -361,7 +362,7 @@ function anbieterHinweis({ title, s, t, releases, dubZeilen, folgenAngabe, ablau
     [
       s.kanal ? pillenName(PLATFORMS[s.platform].name, s.kanal).voll : '',
       !teil && istVollDeutsch(art) ? `${t('detail.statusDeutschLeise')}. ${belegText(art as 'belegt' | 'jwDeutsch', beleg, t)}` : '',
-      ...dubZeilen(s),
+      ...dubZeilen(s), ...kanalTitel(s, t),
       s.teilBereich ? teilAngaben(title, s.teilBereich, t, folgenAngabe).titel : '',
       ablaufTitel ?? '',
       s.kanal ? '' : pillenHinweis(releases, s.platform),

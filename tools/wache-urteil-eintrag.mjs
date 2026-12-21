@@ -48,9 +48,18 @@ export function berlinZeit(jetzt) {
   return `${teile.day}.${teile.month}.${teile.year}, ${teile.hour}:${teile.minute}`
 }
 
+/** Berliner Monat als `JJJJ-MM` (Name der Monatsdatei unter `daniel-zum-abarbeiten/archiv/wache-auswertung/`). */
+export function berlinMonat(jetzt) {
+  const m = /^(\d\d)\.(\d\d)\.(\d{4})/.exec(berlinZeit(jetzt))
+  return `${m[3]}-${m[2]}`
+}
+
+/** Der Eintrag als Text (Überschrift, vier Absätze, zwei Leerzeilen danach). */
+export const eintragText = (urteil, jetzt) => `## ${berlinZeit(jetzt)} — Claude-Lauf, Befund\n\n${urteil.absaetze.join('\n\n')}\n\n\n`
+
 /** Setzt den Eintrag vor den ersten `## `-Abschnitt (neu oben, ältere bleiben stehen). */
 export function setzeEin(datei, urteil, jetzt) {
-  const eintrag = `## ${berlinZeit(jetzt)} — Claude-Lauf, Befund\n\n${urteil.absaetze.join('\n\n')}\n\n\n`
+  const eintrag = eintragText(urteil, jetzt)
   const stelle = datei.search(/^## /m)
   if (stelle < 0) throw new Error('00-wache-auswertung.md hat keinen Abschnitt – Aufbau geändert')
   return datei.slice(0, stelle) + eintrag + datei.slice(stelle)

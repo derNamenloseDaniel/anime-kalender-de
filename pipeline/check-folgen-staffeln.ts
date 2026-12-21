@@ -88,7 +88,7 @@ type Stand = { text: string; reiter: string[]; gewaehlt: string[]; marken: strin
 async function bereich(id: number, reiterText?: string, releases: Release[] = [], mehr: { zu?: boolean; laufzeitImKopf?: boolean; danach?: number; tasten?: string[] } = {}): Promise<Stand> {
   const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({ src: '', srcset: '', sizes: '', decode: () => Promise.resolve() }))
   const wurzel = createRoot(dom.wurzel as unknown as Element)
-  const zeige = (titleId: number) => act(async () => wurzel.render(h(FolgenMitNachlegern, { titleId, wege: [], antwort: null as never, releases, today: '2026-11-24', laufzeitImKopf: mehr.laufzeitImKopf })))
+  const zeige = (titleId: number) => act(async () => wurzel.render(h(FolgenMitNachlegern, { titleId, wege: [], antwort: null as never, releases, jetzt: new Date('2026-11-24T12:00:00+01:00'), laufzeitImKopf: mehr.laufzeitImKopf })))
   await zeige(id)
   await act(async () => Promise.resolve())
   const reiterKnoepfe = () => dom.wurzel.finde((k) => k.getAttribute('role') === 'tab')
@@ -161,7 +161,7 @@ pruefe('Titelwechsel: Wahl „1“ des vorigen Titels verfällt, Startreiter 2',
 async function zweiBereiche(a: number, b: number): Promise<{ ids: string[]; bezuege: string[]; knopfKlassen: string[] }> {
   const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({ src: '', srcset: '', sizes: '', decode: () => Promise.resolve() }))
   const wurzel = createRoot(dom.wurzel as unknown as Element)
-  const teil = (titleId: number) => h(FolgenMitNachlegern, { key: titleId, titleId, wege: [], antwort: null as never, releases: [], today: '2026-11-24' })
+  const teil = (titleId: number) => h(FolgenMitNachlegern, { key: titleId, titleId, wege: [], antwort: null as never, releases: [], jetzt: new Date('2026-11-24T12:00:00+01:00') })
   await act(async () => wurzel.render(h('div', null, teil(a), teil(b))))
   await act(async () => Promise.resolve())
   const ids = dom.wurzel.finde((k) => k.getAttribute('id') !== null).map((k) => k.getAttribute('id')!)

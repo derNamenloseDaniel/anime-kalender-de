@@ -5,10 +5,10 @@ import { Tooltip } from '../ui.tsx'
 import { DeFlaggeZeichen } from '../de-flagge.tsx'
 import { folgeIstDeutsch } from './stream-bereiche.ts'
 import { SERIENBELEG_HINWEIS, serienbelegOhneFolgenbeleg } from '@shared/folgen-flagge.ts'
-import { staffelAbschnitte, staffelZeile, type StaffelZeile } from './folgen-staffeln.ts'
+import { staffelnVon, staffelZeile, type StaffelZeile } from './folgen-staffeln.ts'
+import type { CoursFakt } from '@shared/cours.ts'
 import type { FolgenZaehlung } from './antwort-regeln.ts'
 import { staffelZiele, type StaffelZiel } from '../../lib/staffel-ziele.ts'
-import { todayIso } from '@shared/time.ts'
 import type { Release } from '@shared/types.ts'
 import { abschnittZeile, reiterVon, startReiter } from './staffel-reiter-liste.ts'
 import { StaffelAbschnitt } from './staffel-abschnitt.tsx'
@@ -33,6 +33,8 @@ interface Liste {
   s?: StaffelZeile[]
   /** Staffelnamen wörtlich aus `data/curated/*-staffeln.yaml`: `{ "1": "…" }`, nur für Staffeln mit Namen. */
   sn?: Record<string, string>
+  /** Cours-Tatsache (`data/curated/cours.yaml`): Reiter 1.1/1.2 statt einer Liste. */
+  c?: CoursFakt
   /** TOGGO-Seite je Staffel: `[Staffelnummer, Adresse]`. */
   tg?: [number, string][]
 }
@@ -117,9 +119,9 @@ const HUELLE = 'mt-2 border-t border-ak-rand pt-1.5 text-t4 text-ak-text'
 
 /**
  * `laufzeitImKopf`: Die Laufzeit steht schon im Kopf des Panels — dann nicht noch einmal (mit anderem Wert) im Kasten.
- * Ab zwei Staffeln in `s` stehen Reiter an einer Abschnittsbox (F157, `staffel-abschnitt.tsx`); `releases` und `today` geben ihre Lage.
+ * Ab zwei Staffeln in `s` stehen Reiter an einer Abschnittsbox (F157, `staffel-abschnitt.tsx`); `releases` und `jetzt` geben ihre Lage.
  */
-export function FolgenBereich({ titleId, wege, erschienen, laufzeitImKopf, serieBelegt, releases = [], today = todayIso() }: { titleId: number; wege: { from: number; to: number }[]; erschienen?: number; laufzeitImKopf?: boolean; serieBelegt?: boolean; releases?: Release[]; today?: string }) {
+export function FolgenBereich({ titleId, wege, erschienen, laufzeitImKopf, serieBelegt, releases = [], jetzt }: { titleId: number; wege: { from: number; to: number }[]; erschienen?: number; laufzeitImKopf?: boolean; serieBelegt?: boolean; releases?: Release[]; jetzt: Date }) {
   const [gibtEs, setGibtEs] = useState(false)
   const [offen, setOffen] = useState(false)
   const [liste, setListe] = useState<Liste>()
@@ -149,14 +151,14 @@ export function FolgenBereich({ titleId, wege, erschienen, laufzeitImKopf, serie
   const folgen = liste?.f
   const ohneTitel = folgen !== undefined && folgen.length > 0 && folgen.every(([, titel]) => !titel)
   const deutsch = (nr: number) => folgeIstDeutsch(nr, liste?.de ?? [], wege)
-  const staffeln = staffelAbschnitte(liste?.s, folgen ?? [], liste?.de ?? [], deutsch)
+  const staffeln = staffelnVon(liste, folgen ?? [], deutsch)
   const gewaehlt = staffeln[paket]
   const anzahl = staffeln.length ? staffeln[staffeln.length - 1]!.bis : folgen?.length
   const pakete = staffeln.length || (folgen ? Math.ceil(folgen.length / PAKET) : 0)
   const sichtbar = gewaehlt?.folgen ?? folgen?.slice(paket * PAKET, paket * PAKET + PAKET) ?? []
   const reiter = (i: number) => `${i * PAKET + 1}–${Math.min((i + 1) * PAKET, folgen!.length)}`
   const nurSerienbeleg = serienbelegOhneFolgenbeleg(Boolean(serieBelegt), folgen?.map(([nr]) => nr) ?? [], deutsch)
-  const staffelReiter = reiterVon(staffeln, releases, today, liste?.sn)
+  const staffelReiter = reiterVon(staffeln, releases, jetzt, liste?.sn)
   if (staffelReiter.length) {
     const aktiv = wahl ?? startReiter(staffelReiter, staffeln)
     const zeilen = <FolgenListe liste={liste} sichtbar={staffeln[aktiv]!.folgen} ohneTitel={ohneTitel} nurSerienbeleg={nurSerienbeleg} deutsch={deutsch} erschienen={erschienen} />

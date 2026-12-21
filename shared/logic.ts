@@ -285,10 +285,14 @@ export { istKatalogstartOhneUhrzeit, istAusgeblieben, zaehltAlsDa }
  */
 export const NETFLIX_UHRZEIT_UTC = '08:00'
 
+const KEIN_STREAMING_FILM = new Set<string>(['tv', 'disc', 'kino', 'unbekannt'])
+
 export function expandEvents(release: Release): ReleaseEvent[] {
   if (istNurUntertitel(release)) return [] // nur deutsche Termine (`shared/nur-deutsch.ts`)
   const termine = markiereOhneSichtung(release, termineAusPlan(release))
   if (release.dateMeaning === 'available-from') for (const e of termine) e[release.erstausgabe ? 'erstausgabe' : 'imAngebot'] = true
+  /* Ein Film, der an einem Tag bei einem Streaming-Anbieter erscheint, ist dort „Neu bei <Anbieter>“ (20.12.2026, MHA „Heroes Rising“ bei Joyn: nur „Joyn“ ohne Fahne). Kino, Disc, TV unberührt. */
+  else if (release.releaseType === 'movie' && !release.erstausgabe && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e.imAngebot = true
   if (release.platform !== 'netflix' || !release.netflixOriginal) return termine
   return termine.map((e) => (e.time ? e : { ...e, time: utcZeitInBerlin(e.date, NETFLIX_UHRZEIT_UTC), timeEstimated: true }))
 }

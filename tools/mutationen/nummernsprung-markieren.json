@@ -31,12 +31,12 @@
   },
   {
     "name": "web/src/components/detail/wege-zeilen.tsx: Kopf der Pille entfällt",
-    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}", "ersetze": "titelKopf={undefined}", "zeile": 173 }],
+    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "titelKopf={nummernlueckeHinweis(s.nummernLuecke, PLATFORMS[s.platform].name, t)}", "ersetze": "titelKopf={undefined}", "zeile": 174 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {
     "name": "web/src/components/detail/wege-zeilen.tsx: Kopf mit der Lücke eines anderen Weges",
-    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "nummernlueckeHinweis(s.nummernLuecke,", "ersetze": "nummernlueckeHinweis(sortiertNachZugang[0]?.plattformen[0]?.nummernLuecke,", "zeile": 173 }],
+    "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "nummernlueckeHinweis(s.nummernLuecke,", "ersetze": "nummernlueckeHinweis(sortiertNachZugang[0]?.plattformen[0]?.nummernLuecke,", "zeile": 174 }],
     "tests": ["npx tsx pipeline/check-nummernsprung-markieren.ts"]
   },
   {

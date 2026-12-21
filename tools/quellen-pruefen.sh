@@ -19,7 +19,8 @@
 # Fristen (03.11.2026): check:logic braucht in der CI rund 6,5 bis 7 Minuten (am 17.10.2026 unter einer; gemessen 6 min 43 s Wandzeit im Lauf 41595064044);
 # die Dauer je Prüfung steht seitdem im CI-Log (Job „Kette – Logik“) als Zeilen „check:logic Dauer:“. 600 s lassen rund 3 Minuten Luft; ab 9 Minuten Wandzeit neu rechnen. Fund und Vergleich auf `main` zusammen samt dem
 # übrigen Job passen in den kleinsten Job-Timeout eines Einreichers; das rechnet der Wächter aus den Workflows nach (`pruefeFristen` in `tools/sammler-pruefschritt-waechter.mjs`).
-QUELLEN_PRUEFFRIST_STANDARD=600
+# 21.12.2026: 600 → 840 s. Von 8 Stundenläufen der Sendezeiten (02–09 Uhr) brachen 4 bei 600 s ab, die grünen brauchten 411–487 s im Schritt (Summe der Prüfungen 1550–1660 s). 840 s ist die Grenze, die der Wächter bei fund-nachliefern (25 min) noch zulässt (1500 − 240 − 420); wer mehr braucht, hebt dort den Timeout samt Fristentest.
+QUELLEN_PRUEFFRIST_STANDARD=840
 QUELLEN_BASISFRIST_STANDARD=240
 
 quellen_pruefen() {

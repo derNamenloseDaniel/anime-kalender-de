@@ -27,12 +27,13 @@ import { begrenzeWegeAufBelege } from './wege-begrenzen.ts'
 import { baueEanHaendlerWege } from '../lib/disc-haendler-weg.ts'
 import { setzeCoverNachRegel } from './cover-regel.ts'
 import { setzeProduktFelder } from './produkt-regel.ts'
-import { ersetzeAnilistBanner, uebernehmeFranchiseBanner } from './banner-franchise.ts'
+import { setzeBannerJeStaffel } from './banner-franchise.ts'
 import { log, readJson } from '../lib/util.ts'
 import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
 import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
 import { joynAdressenVonJw } from '../lib/handbeleg-weg.ts'
-import { fuehrePrimeGleicheGtiZusammen, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
+import { fuehrePrimeSeitenZusammen } from './aniverse-wird-kanal.ts'
+import { type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 
 export function schliesseWegeAb({
   titles,
@@ -105,14 +106,13 @@ export function schliesseWegeAb({
   kennzeichneFreenetLautSchwester(titles)
   entferneBezugswegeTrotzNein(titles, alleChecks)
   entferneWegeAndererTitel(titles) /* nach allen Verweisen und Wegen: Geschwister-Verweise sind hier endgültig */
-  fuehrePrimeGleicheGtiZusammen(titles.values(), readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
+  fuehrePrimeSeitenZusammen(titles.values(), releases, readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}))
   baueEanHaendlerWege(titles)
   vermerkeGeteilteAdressen(titles.values())
   // Das Cover steht nach allen Wege-Änderungen fest und vor `baueMeta`, damit Hauptbestand, Verschobene, Reihen und Meldungen dasselbe Bild sehen.
   setzeCoverNachRegel(titles)
   setzeProduktFelder(titles)
-  uebernehmeFranchiseBanner(titles)
-  ersetzeAnilistBanner(titles)
+  setzeBannerJeStaffel(titles)
 }
 
 /** Wege ohne Beleg und Crunchyroll-Wege ohne Staffel der Serie fliegen hier endgültig raus. */

@@ -506,3 +506,33 @@
   belegtAm: '2026-12-17'
   zugang: abo
   beleg: 'plus.rtl.de (Abruf 17.12.2026, HTTP 200): TVSeries „Wickie und die starken Männer“, Kopfzeile „Serie • Kinder • 1972 • 23 Min.“; 10 von 12 Folgentiteln der Seite (u. a. „Der hohle Zahn“, „Die Befreiung“, „Auf der Möweninsel“) stehen in der deutschen 78er-Folgenliste von TMDB (data/tmdb-folgen.json, Eintrag 2836); die gleichnamige Seite p_5062 (CGI-Neuauflage 2013) trifft 0 von 12. Der Eintrag urteilt nicht über den Ton.'
+
+# Wege ohne Adresse nachgetragen (20.12.2026, Daniel: „joyn link bei mha film fehlt … hätte schon lange gefixed werden müssen“). Offen bleiben mit Grund:
+# Trinity Blood (27, Aniverse-Kanal bei Prime, Start 31.12.2026) und Gunslinger Girl Il Teatrino (3231, Aniverse, Start Dezember): Titelseite entsteht zum Start, aniverse.de ist aus der Cloud gesperrt;
+# Die Biene Maja Neue Abenteuer (8373): RTL+ führt nur die Serie von 1975 (Folgen 1–12 gelistet), keine eigene Seite zu 1982; Magical Buffs (209661): Crunchyroll-Seite noch nicht im Katalog (Start 04.01.2027).
+- anilistId: 108553
+  title: "My Hero Academia: The Movie - Heroes Rising"
+  platform: joyn
+  url: https://www.joyn.de/filme/my-hero-academia-heroes-rising
+  belegtAm: '2026-12-20'
+  zugang: kostenlos
+  beleg: 'joyn.de (Abruf 20.12.2026, HTTP 200, 81 KB): Seite nennt „Heroes Rising“ zehnmal; eine erfundene Adresse unter /filme/ liefert nur eine Fehlerseite ohne Titel (63 KB, 0 Treffer). Anime2You-Streaming-Guide (19.12.2026): „Joyn (kostenlos)“, 100 Minuten. Der Eintrag urteilt nicht über den Ton.'
+- anilistId: 2571
+  title: "Die Biene Maja"
+  platform: rtlplus
+  url: https://plus.rtl.de/biene-maja-p_269132
+  belegtAm: '2026-12-20'
+  zugang: abo
+  beleg: 'plus.rtl.de (Abruf 20.12.2026, HTTP 200): Seitentitel „Maya The Bee (Classics)“, Kopfzeile „Serie • Kinder • 1977 • 24 Min.“; 12 Folgentitel der Seite („Maja wird geboren“, „Maja lernt fliegen“, „Maja und die Libelle Schnuck“ …) stehen als Folgen 1–12 in der deutschen Liste von TMDB (data/tmdb-folgen.json, Eintrag 2571, Staffel 1, 1975). Einzige Biene-Maja-Seite der Programm-Sitemap programs.210.sitemap.xml. Der Eintrag urteilt nicht über den Ton.'
+- anilistId: 169579
+  title: "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat 2nd Season"
+  platform: crunchyroll
+  url: https://crunchyroll.com/de/series/GMEHME55K
+  belegtAm: '2026-12-20'
+  beleg: 'Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Serie GMEHME55K, Abruf 16.11.2026): Serie „The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat“, 7 Staffeln im Eintrag. Die Staffel 2 beginnt am 13.01.2027; die Serienseite ist die Titelseite (crunchyroll.com ist aus der Cloud per HTTP 403 gesperrt, nicht selbst geöffnet). Der Eintrag urteilt nicht über den Ton.'
+- anilistId: 181951
+  title: "Spice and Wolf: MERCHANT MEETS THE WISE WOLF 2nd Season"
+  platform: crunchyroll
+  url: https://www.crunchyroll.com/de/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf
+  belegtAm: '2026-12-20'
+  beleg: 'Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-raw/G1XHJV08M.de.json.gz, Abruf 14.12.2026): Serie „Spice and Wolf: MERCHANT MEETS THE WISE WOLF“, 6 Staffeln im Eintrag; die zweite Staffel der Neuverfilmung läuft unter derselben Serie. Seite selbst nicht geöffnet (HTTP 403 aus der Cloud). Der Eintrag urteilt nicht über den Ton.'

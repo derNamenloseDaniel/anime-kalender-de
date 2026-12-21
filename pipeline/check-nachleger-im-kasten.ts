@@ -33,7 +33,7 @@ const releases = [
   ev('netflix', { firstEpisodeDate: '2026-10-25', firstEpisodeNumber: 1, episodeCount: 8 }),
   ev('crunchyroll', { firstEpisodeDate: '2026-11-28', firstEpisodeNumber: 4, episodeCount: 3, time: '17:00' }),
 ]
-const liste = renderToStaticMarkup(h(FolgenMitNachlegern, { titleId: 1, wege: [], antwort: antwort as never, releases, today: '2026-11-27' }))
+const liste = renderToStaticMarkup(h(FolgenMitNachlegern, { titleId: 1, wege: [], antwort: antwort as never, releases, jetzt: new Date('2026-11-27T12:00:00+01:00') }))
 pruefe('Folgenliste enthält keine Nachleger-Zeile', !liste.includes('Uhr') && !liste.includes(' am Sa '), liste.slice(0, 200))
 
 console.log(verletzt ? `✖ ${verletzt} Verstöße` : '✔ Nachleger stehen an der Pille, nicht im Kasten')

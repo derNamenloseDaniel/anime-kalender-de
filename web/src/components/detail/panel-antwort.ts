@@ -21,6 +21,8 @@ interface PanelAntwortEingabe {
   /** Releases mit Untertiteln allein: nur zum Ausblenden ihrer Wege (`wegeOhneNurUntertitel`), nie angezeigt. */
   nurUntertitel: Release[]
   today: string
+  /** Die Uhr des Panels (`usePanelJetzt`), dieselbe für Karte und Reiter. */
+  jetzt: Date
   synopsis: Synopsis | undefined
   favorites: Set<number>
   verbindung: NewsletterVerbindung
@@ -86,13 +88,13 @@ function useWegeSichten({ title, releases, nurUntertitel, today }: Pick<PanelAnt
  * seiner stehen drei Angaben, die es bei einem Film wirklich gibt.
  */
 function useAntwortKasten(
-  { title, releases, today, synopsis, favorites, verbindung, t }: PanelAntwortEingabe,
+  { title, releases, today, jetzt, synopsis, favorites, verbindung, t }: PanelAntwortEingabe,
   { releaseJePlattform, streamReleases }: Pick<ReturnType<typeof useWegeSichten>, 'releaseJePlattform' | 'streamReleases'>,
 ) {
   const antwort = useMemo(() => {
-    return berechneAntwortMitDeFolgen({ title, releases, today, deFolgen: synopsis?.deFolgen })
+    return berechneAntwortMitDeFolgen({ title, releases, today, jetzt, deFolgen: synopsis?.deFolgen })
     // `today` steht in der Abhängigkeitsliste, weil `titleStatus` es benutzt.
-  }, [title, releases, today, synopsis?.deFolgen])
+  }, [title, releases, today, jetzt, synopsis?.deFolgen])
 
   const wegeHinweis = wegeHinweisVon({ title, antwort, favorites, verbindung, releases, today, t })
 
@@ -113,7 +115,7 @@ function useAntwortKasten(
 
 /** Alles, was der Antwortkasten und die Wege des Panels aus Titel und Terminen ableiten. */
 export function usePanelAntwort(eingabe: PanelAntwortEingabe) {
-  const { title, releases, today, t } = eingabe
+  const { title, releases, today, jetzt, t } = eingabe
   const sichten = useWegeSichten(eingabe)
 
   /*
@@ -150,7 +152,7 @@ export function usePanelAntwort(eingabe: PanelAntwortEingabe) {
    */
   const dubZeilen = dubZeilenVon({ title, t, releases, today })
   /* Die Folgenangabe kommt aus `detail/folgen-angabe.ts` (Zerlegung, 29.09.2026) — einmal gebunden. */
-  const folgenAngabeFuer = folgenAuskunft({ releases, title, t, releaseJePlattform: sichten.releaseJePlattform, today, jetzt: new Date() })
+  const folgenAngabeFuer = folgenAuskunft({ releases, title, t, releaseJePlattform: sichten.releaseJePlattform, today, jetzt })
 
   return { ...sichten, dubZeilen, folgenAngabeFuer, ...useAntwortKasten(eingabe, sichten) }
 }

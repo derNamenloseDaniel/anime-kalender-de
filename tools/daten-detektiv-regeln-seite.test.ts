@@ -1,7 +1,7 @@
 /**
  * Seiten-Detektiv (DD-27 bis DD-32, `tools/daten-detektiv/regeln-seite*.ts`): Fixture-Bestand, kein Zugriff auf `public/data`. Die Termine entstehen wie im Bau
  * (`expandEvents`, `schreibeKatalogRelease`); die Antworten rechnen die echten Oberflächenfunktionen. Je Regel ein Fall mit Fund und Gegenfälle ohne.
- * Mutantenlauf und Stand: `docs/wissen/daten-detektiv/seiten-detektiv.md`.
+ * Der Lauf `tools/seiten-detektiv.ts` und die Liste `tools/daten-detektiv/seiten-liste.ts` hängen an diesem Test (Quelltext-Wächter). Mutantenlauf und Stand: `docs/wissen/daten-detektiv/seiten-detektiv.md`.
  */
 import assert from 'node:assert/strict'
 import { expandEvents } from '../shared/logic.ts'

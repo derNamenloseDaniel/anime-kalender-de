@@ -1,5 +1,5 @@
 {
-  "anzahl": 27,
+  "anzahl": 26,
   "serien": [
     {
       "showId": 444,
@@ -201,13 +201,6 @@
       "showId": 1314,
       "title": "Eromanga Sensei",
       "originalTitle": "エロマンガ先生",
-      "grund": "titelliste-fehlt",
-      "kandidaten": []
-    },
-    {
-      "showId": 1327,
-      "title": "DURARARA!!",
-      "originalTitle": "Durarara!!",
       "grund": "titelliste-fehlt",
       "kandidaten": []
     }

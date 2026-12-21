@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 20.12.2026 um 14:21 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 21.12.2026 um 17:53 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -21,9 +21,8 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 - Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 - Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- 1 Titel weniger
-- 438 Termine weniger
-- Terminableitung: 33 Serien mehr wegen „Katalogdatum ist das japanische Sendedatum" (jetzt 33)
+- 3 Urteile verloren (2 weitere sind begründet entfernt); 2 Titel ohne Synchro-Beleg (1 weitere durch verschobenen Weg); crunchyroll: 3 Synchro-Belege weniger (2 weitere sind begründet entfernt); crunchyroll: fehlt K-On! (5680): https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! Extrafolge: Livemusik-Klub! (6862): https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401 (kein link-check-Eintrag); crunchyroll: fehlt K-On!! (7791): https://www.crunchyroll.com/k-on (kein link-check-Eintrag); crunchyroll: fehlt Demon Slayer: Kimetsu no Yaiba (101922): https://www.crunchyroll.com/de/demon-slayer-kimetsu-no-yaiba (kein link-check-Eintrag)
+- Terminableitung: 2 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 226)
 
 ## Bestand — die letzten 24 Stunden
 
@@ -32,49 +31,47 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 
 ⚠  Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-30 Läufe in den letzten 1 Tagen (3403 insgesamt)
+19 Läufe in den letzten 1 Tagen (3427 insgesamt)
 
-19.12., 17:29  --ersetzen               titel -1, verweise -3, mitUrteil +6, ohneUrteil -9, titelMitSynchro +7, releases -2, termine +9
-            ⚠  1 Titel weniger
-               • The Irregular at Magic High School (20458) · primevideo · Synchro-Urteil jetzt offen (link-check: 200 am 2026-09-21)
-               • A New Dawn (177132) · Titel entfernt
-19.12., 18:29  --ersetzen               mitUrteil +2, ohneUrteil -2, titelMitSynchro +1
-19.12., 20:36  --ersetzen               releases -22, termine -438
-            ⚠  438 Termine weniger
-19.12., 22:45  --ersetzen               verweise +5, mitUrteil +1, ohneUrteil +4, releases +8, termine +8
-19.12., 23:27  --ersetzen               mitUrteil +4, ohneUrteil -4
-20.12., 03:02  Bestand — zusammenführ   titel +1, verweise -15, mitUrteil +5, ohneUrteil -20, titelMitSynchro +1, releases +2, termine +2
-20.12., 05:05  Bestand — zusammenführ   termine +1
-20.12., 06:13  Bestand — zusammenführ   termine +1
+21.12., 00:44  Bestand — zusammenführ   verweise -1, ohneUrteil -1, termine +12
+21.12., 06:12  Bestand — zusammenführ   verweise -2, mitUrteil -5, ohneUrteil +3, titelMitSynchro -3, releases -2, termine -1
+            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, weil ihr Weg an einen anderen Titel ging; crunchyroll: Weg verschoben – Haikyu!! An Land vs. In der Luft / Der ”Weg” des Balls (111790): https://www.crunchyroll.com/de/haikyu → Haikyu!! (20464)
+            ⚠  3 Urteile verloren (2 weitere sind begründet entfernt); 2 Titel ohne Synchro-Beleg (1 weitere durch verschobenen Weg); crunchyroll: 3 Synchro-Belege weniger (2 weitere sind begründet entfernt); crunchyroll: fehlt K-On! (5680): https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on (kein link-check-Eintrag); crunchyroll: fehlt K-On! Extrafolge: Livemusik-Klub! (6862): https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401 (kein link-check-Eintrag); crunchyroll: fehlt K-On!! (7791): https://www.crunchyroll.com/k-on (kein link-check-Eintrag); crunchyroll: fehlt Demon Slayer: Kimetsu no Yaiba (101922): https://www.crunchyroll.com/de/demon-slayer-kimetsu-no-yaiba (kein link-check-Eintrag)
+               • K-On! (5680) · crunchyroll · Synchro-Beleg weg
+               • K-On! Extrafolge: Livemusik-Klub! (6862) · crunchyroll · Synchro-Beleg weg
+               • K-On!! (7791) · crunchyroll · Synchro-Beleg weg
+               • Demon Slayer: Kimetsu no Yaiba (101922) · crunchyroll · Synchro-Urteil jetzt offen
+               • Haikyu!! An Land vs. In der Luft / Der ”Weg” des Balls (111790) · crunchyroll · Synchro-Urteil jetzt offen
+21.12., 07:13  Bestand — zusammenführ   releases +1, termine +28
 
-Stand jetzt: 2943 Titel, 2431 Urteile, 125 offen
-Über den Zeitraum: Titel +1, Urteile +12, offen -22
+Stand jetzt: 2943 Titel, 2426 Urteile, 127 offen
+Über den Zeitraum: Titel 0, Urteile -5, offen +2
 
-⚠  2 Lauf/Läufe mit Auffälligkeiten — siehe oben.
+⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 4198 Meldungen auf 249 Adressen (primevideo 624, adn 133, disneyplus 2225, netflix 1216)
+Briefkasten: 4330 Meldungen auf 258 Adressen (primevideo 690, adn 133, disneyplus 2291, netflix 1216)
 Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 463 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
-Alle Adressen sind gelistet.
+9 Adresse(n) noch nicht gelistet — Nachzügler, jünger als 24 Stunden.
 Übernahme: zuletzt 2026-12-20T02:54:17.767Z (data/meldungen-uebernahme.json)
-✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 9 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 152 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 177 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 3 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 4 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 2 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 15 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
+✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 13 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 12 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 9 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 11 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 205 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 9 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 27 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 3 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 8 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 6 h (Frist 36 h)
+✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 43 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -86,11 +83,11 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 224  Blöcke und Titel verschieden viele (-2)
-  44  Folgenzahl geht nicht auf (-1)
-  33  Katalogdatum ist das japanische Sendedatum (+33)
+ 226  Blöcke und Titel verschieden viele (+2)
+  44  Folgenzahl geht nicht auf (±0)
+  33  Katalogdatum ist das japanische Sendedatum (±0)
    4  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-12-19)
+(Vergleich mit dem Stand vom 2026-12-20)
 ```
 
 ## Tagebuch
@@ -99,6 +96,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 21.12.2026 17:53 | 2943 / 2426 / 127 | Titel 0, Urteile -5, offen +2 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 20.12.2026 14:21 | 2943 / 2431 / 125 | Titel +1, Urteile +12, offen -22 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; Patch Notes: tv-folgennummer-luecke liegt seit 2026-12-12 im Vorrat (wartet auf: Bestandsbau nach dem PR zu data/maengel-sichtung-wertung. Probe: Eyeshield 21 (Titel 15) trägt bei der ProSieben-MAXX-Sendung „Mit Kampf zum Höllenaufstieg“ (26.09.2026 07:00) die Folge 91 in public/data/releases.json. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
 | 19.12.2026 14:16 | 2943 / 2413 / 156 | Titel +2, Urteile -1, offen +3 | Patch Notes: infamomo-auf-deutsch-bei-youtube liegt seit 2026-12-11 im Vorrat (wartet auf: Bestandsbau, der den YouTube-Weg aus data/watch-links.yaml (PR 6493) übernimmt. Probe: public/data/titles.json, Titel 10019036, trägt unter streams oder watchLinks die Adresse https://www.youtube.com/watch?v=_WOgvEIjskc (am 11.12.2026 nach mehreren Bestandsbauten beide leer, auch live). Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Urteile verloren; 1 Titel ohne Synchro-Beleg; primevideo: 1 Synchro-Belege weniger; primevideo: fehlt Chaika, die Sargprinzessin: Avenging Battle (20719): https://www.amazon.de/gp/video/detail/B07MXMCF4V (link-check: {"status":503,"geprueftAm":"2026-11-16"}) |
 | 18.12.2026 14:54 | 2941 / 2414 / 153 | Titel 0, Urteile +5, offen -4 | Patch Notes: super-wings-laufnummer liegt seit 2026-12-10 im Vorrat (wartet auf: Nächster Lauf von data:wikipedia-folgen nach PR zu fix/wikipedia-tabelle-laufnummer. Probe: data/wikipedia-folgen.json, Titel 10012621, hat 144 verschiedene nr (bisher 52) und die Sendung „Jett, der Surfer“ trägt im nächsten Bau Folge 116 statt 12. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben |
@@ -158,4 +156,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 13.09.2026 14:43 | 2771 / 1972 / 19 | Titel 0, Urteile +3, offen -1 | unauffällig |
 | 12.09.2026 13:36 | 2771 / 1969 / 20 | Titel +3, Urteile +1, offen 0 | unauffällig |
 | 11.09.2026 14:12 | 2768 / 1968 / 20 | Titel 0, Urteile +26, offen -5 | unauffällig |
-| 10.09.2026 14:14 | 2768 / 1941 / 26 | Titel 0, Urteile +25, offen -45 | unauffällig |

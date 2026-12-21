@@ -1061,7 +1061,7 @@ function beschriftung(spuren) {
       return { text: 'Als nicht abrufbar gemeldet ✓', klasse: 'ak-nein', aktiv: false }
     }
     /* Mit Termin „ab <Termin> melden“, ohne Termin „Zurückstellen“ bzw. der Stand der Zurückstellung (`netflix-erinnern.js`). */
-    if (keineFolgeVorhanden()) return akNetflixErinnernKnopf(erscheinungsdatum(), selbstUebersprungen.zurueckInfo(gemeinteReihe()))
+    if (keineFolgeVorhanden()) return akNetflixErinnernKnopf(erscheinungsdatum(), selbstUebersprungen.zurueckInfo(gemeinteReihe()), akNetflixAbrufbar(offeneTitel, gemeinteReihe(), Date.now()))
     /*
       **Kein Hinweis mehr auf die alte Automatik.**
 
@@ -1152,7 +1152,7 @@ function meldungKoerper({ spuren, ohneFolge, deutsch, echte }) {
      */
     erscheint: ohneFolge ? erscheinungsdatum() : undefined,
     notiz: ohneFolge
-      ? `Noch nicht abrufbar — Netflix nennt „${erscheinungsdatum()}"`
+      ? akNetflixErinnernNotiz(erscheinungsdatum(), akNetflixAbrufbar(offeneTitel, gemeinteReihe(), Date.now()))
       : `${echte.length} Tonspuren, ${spuren.length - echte.length} Audiodeskriptionen`,
   }
 }
@@ -1221,8 +1221,8 @@ async function melden({ automatisch = false } = {}) {
   const seitenKarte = titelBindung.karte()
   if (!stand.reihe || !seitenKarte) return zeigeErgebnis('Kein Titel erkannt — Titelseite öffnen', false)
   if (!spuren && !ohneFolge) return zeigeErgebnis('Erst auf Abspielen klicken', false)
-  /* „Erinnern“ ohne Termin ist eine Ankündigung, kein Befund: nichts melden, nur zurückstellen (18.11.2026). */
-  if (ohneFolge && !erscheinungsdatum()) return zeigeErgebnis(akNetflixErinnernZurueckstellen(selbstUebersprungen, gemeinteReihe()), true)
+  /* „Erinnern“ ohne Termin ist eine Ankündigung, kein Befund: nichts melden, nur zurückstellen (18.11.2026); bei uns abrufbar ist es der Abgang (21.12.2026). */
+  if (ohneFolge && !erscheinungsdatum() && !akNetflixAbrufbar(offeneTitel, reihe, Date.now())) return zeigeErgebnis(akNetflixErinnernZurueckstellen(selbstUebersprungen, gemeinteReihe()), true)
 
   const { deutsch, echte } = spuren ? urteil(spuren) : { deutsch: false, echte: [] }
   const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
@@ -2682,8 +2682,8 @@ async function selbstStartenSchritt() {
   const filmHier = DURCHLAUF.folgen.length === 1 && DURCHLAUF.folgen[0]?.film && String(DURCHLAUF.folgen[0].videoId) === seiteHier
   if (!DURCHLAUF.folgen.length || (!filmHier && String(DURCHLAUF.listeFuer ?? '') !== seiteHier) || (filmHier && !selbstWartet?.filmFrei)) {
     /* Kommt die Liste nicht, hängt der Durchgang nicht still auf dieser Seite; bei „Erinnern" geht er früh weiter (`netflix-erinnern.js`). */
-    const ort = { seite: seiteHier, reihe: String(reihe), erinnern: keineFolgeVorhanden(), film: filmHier, erledigt: filmHier && fertig(reihe, offeneTitel[String(reihe)]), frist: SELBST_LISTE_WARTEN, jetzt: Date.now(), durchlauf: DURCHLAUF, merkmale: () => akNetflixBericht.seitenmerkmale(document, location, history) }
-    selbstWartet = akNetflixListeWarten(selbstWartet, ort, { spur, uebersprungen: selbstUebersprungen, weiter: selbstWeiter, bremse, vollLaden })
+    const ort = { seite: seiteHier, reihe: String(reihe), erinnern: keineFolgeVorhanden(), abrufbar: akNetflixAbrufbar(offeneTitel, reihe, Date.now()), film: filmHier, erledigt: filmHier && fertig(reihe, offeneTitel[String(reihe)]), frist: SELBST_LISTE_WARTEN, jetzt: Date.now(), durchlauf: DURCHLAUF, merkmale: () => akNetflixBericht.seitenmerkmale(document, location, history) }
+    selbstWartet = akNetflixListeWarten(selbstWartet, ort, { spur, uebersprungen: selbstUebersprungen, weiter: selbstWeiter, bremse, vollLaden, nichtDa: nichtDaTun })
     return
   }
   bremse.ok()

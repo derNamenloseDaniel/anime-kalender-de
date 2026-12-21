@@ -17,6 +17,7 @@ import { useDiscAusgaben, useReihenWechsel, useTitelNachladen } from './detail/p
 import { usePanelPlatzhalter } from './detail/panel-platzhalter.tsx'
 import { usePanelReihe } from './detail/panel-reihe-namen.ts'
 import { usePanelAntwort } from './detail/panel-antwort.ts'
+import { usePanelJetzt } from './detail/panel-jetzt.ts'
 import { usePanelSynopse } from './detail/panel-synopse.ts'
 import { useReiheZustand } from './detail/panel-reihe-zustand.ts'
 import { PanelKoerper } from './detail/panel-koerper.tsx'
@@ -32,6 +33,7 @@ export function DetailPanel({
   const { t } = useLang()
   const verbindung = useNewsletterVerbindung()
   const today = todayIso()
+  const jetzt = usePanelJetzt()
   const { title, mitTermin } = usePanelTitel(data, titleId)
   useTitelwechsel(titleId, title, mitTermin)
   /**
@@ -42,7 +44,6 @@ export function DetailPanel({
   const releases = useMemo(() => data.releasesByTitle.get(titleId) ?? [], [data, titleId])
   const discAusgaben = useDiscAusgaben(titleId)
   const s = usePanelSynopse(titleId, title)
-
   useEscape(true, () => onClose())
   /* Das Panel liegt über der Seite: sie bleibt dahinter stehen (Daniel, 11.10.2026). */
   useSeiteGesperrt(true)
@@ -51,7 +52,7 @@ export function DetailPanel({
   const reihe = useReiheZustand(reihenTeile)
   const holt = useTitelNachladen(data, titleId)
   const nurUntertitel = useMemo(() => data.nurUntertitelByTitle.get(titleId) ?? [], [data, titleId])
-  const a = usePanelAntwort({ title, releases, nurUntertitel, today, synopsis: s.synopsis, favorites, verbindung, t })
+  const a = usePanelAntwort({ title, releases, nurUntertitel, today, jetzt, synopsis: s.synopsis, favorites, verbindung, t })
   const wechsel = useReihenWechsel(titleId, onOpenTitle)
   const platzhalter = usePanelPlatzhalter(titleId, t, wechsel.wechsleZu, !title)
   const ersatz = useErsatzHandlung({ titleId, title, synopsis: s.synopsis, reihenTeile })
@@ -96,9 +97,9 @@ export function DetailPanel({
           weitereVerweise={weitereAnisearchVerweise(andereTeile(franchise, title.id).map((x) => ({ titel: data.titleById.get(x.id), teil: x.teil })))}
         />
         {/* Reiter der Kategorie am Antwortkasten (F157): ein Reiter öffnet den Titel auf demselben Weg wie die Reihenliste, die ihn dafür nicht mehr zeigt. */}
-        <ReihenReiterKontext.Provider value={{ data, reiter: platzhalter.merke(reihenReiterVon(title, reihenTeile, reihenName, data.titles, today, franchise)), wechsleZu: wechsel.wechsleZu, anbieterSpanne: anbieterSpanne(franchise, title.id) }}>
+        <ReihenReiterKontext.Provider value={{ data, reiter: platzhalter.merke(reihenReiterVon(title, reihenTeile, reihenName, data.titles, today, franchise, data.titleById)), wechsleZu: wechsel.wechsleZu, anbieterSpanne: anbieterSpanne(franchise, title.id), jetzt }}>
           <PanelKoerper
-            {...{ data, title, today, releases, verbindung, favorites, onToggleFavorite, onFilterBy, onOpenTitle }}
+            {...{ data, title, today, jetzt, releases, verbindung, favorites, onToggleFavorite, onFilterBy, onOpenTitle }}
             {...{ a, s, discAusgaben, discZuerst, plot, asZiel, reihenTeile, reihenName, reihe, wechsel }}
           />
         </ReihenReiterKontext.Provider>

@@ -98,6 +98,8 @@ function filmTakte() {
     vollLaden: {},
     SELBST_LISTE_WARTEN: 20000,
     akNetflixBericht: { seitenmerkmale: () => ABSPIELEN },
+    akNetflixAbrufbar: () => false,
+    nichtDaTun: {},
     akNetflixListeWarten: (wartet, ort) => {
       lage.ort.push(ort)
       return { seite: ort.seite, seit: 0 }

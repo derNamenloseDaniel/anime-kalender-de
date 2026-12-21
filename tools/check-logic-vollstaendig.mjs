@@ -7,6 +7,7 @@
  *  - einen Pfad in einem Skript von `package.json` oder
  *  - `tools/check-logic-liste-ausnahmen.txt` (eine Datei je Zeile, `#` beginnt einen Kommentar; Grund dahinter).
  * Eine Ausnahme, die nicht mehr nötig ist (Datei fehlt oder läuft anderswo), ist selbst ein Fehler.
+ * Dazu (unten): npx/npm ohne `shell`-Option gestartet ist rot (Windows findet die `.cmd`-Dateien sonst nicht).
  * Aufruf: `node tools/check-logic-vollstaendig.mjs`; `check-logic-alle.mjs` ruft es vor `check:logic` auf.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -51,6 +52,62 @@ export function unverdrahtet({ dateien, listen, skripte, ausnahmen }) {
   return fehler
 }
 
+/*
+ * Zweiter Wächter: `spawnSync`, `execFileSync`, `spawn` und `execFile` mit npx oder npm als erstem Argument brauchen eine `shell`-Option.
+ * Unter Windows sind beide `.cmd`-Dateien; ohne Shell findet Node sie nicht (Status null, der Lauf bleibt aus). Der Weg ohne Shell ist
+ * `process.execPath` mit dem JS-Einstieg (`tools/npx-start.mjs`, `node --import tsx`). Als Option gilt jedes `shell:` außer `shell: false`.
+ * Geprüft werden pipeline/, tools/ und shared/ (rekursiv, ohne node_modules). Hier statt in einer eigenen Datei, damit die Runner-Kopien
+ * der Verdrahtungstests (`KOPIEN`) unverändert bleiben.
+ */
+const SPAWN_AUFRUF = /\b(?:spawnSync|execFileSync|spawn|execFile)\(\s*(['"`])(npx|npm)\1/g
+const SPAWN_BEREICHE = ['pipeline', 'tools', 'shared']
+const SPAWN_QUELLE = /\.(?:ts|mts|mjs|cjs|js)$/
+
+/** Text des Aufrufs ab der öffnenden Klammer bis zur schließenden (Zeichenketten werden übersprungen). */
+function aufrufText(text, von) {
+  let tiefe = 0
+  for (let i = von; i < text.length; i++) {
+    const c = text[i]
+    if (c === "'" || c === '"' || c === '`') {
+      i = text.indexOf(c, i + 1)
+      if (i < 0) break
+    } else if (c === '(') tiefe++
+    else if (c === ')' && --tiefe === 0) return text.slice(von, i + 1)
+  }
+  return text.slice(von)
+}
+
+/** Fundstellen `{ zeile, befehl }` aller Aufrufe von npx/npm ohne `shell`-Option in einem Quelltext. */
+export function npxOhneShell(text) {
+  const funde = []
+  for (const m of text.matchAll(SPAWN_AUFRUF)) {
+    const zeilenStart = text.lastIndexOf('\n', m.index) + 1
+    if (/^\s*(\*|\/\/|\/\*)/.test(text.slice(zeilenStart, m.index))) continue // Beispiel in einem Kommentar
+    const aufruf = aufrufText(text, m.index + m[0].indexOf('('))
+    if (/\bshell\s*:\s*(?!false\b)\S/.test(aufruf)) continue
+    funde.push({ zeile: text.slice(0, m.index).split('\n').length, befehl: m[2] })
+  }
+  return funde
+}
+
+function quellenIn(wurzel, ordner) {
+  if (!existsSync(join(wurzel, ordner))) return []
+  return readdirSync(join(wurzel, ordner), { withFileTypes: true }).flatMap((e) => {
+    if (e.name === 'node_modules') return []
+    if (e.isDirectory()) return quellenIn(wurzel, `${ordner}/${e.name}`)
+    return SPAWN_QUELLE.test(e.name) ? [`${ordner}/${e.name}`] : []
+  })
+}
+
+/** Fehlertexte für alle Dateien unter `wurzel`; leer = in Ordnung. */
+export function pruefeSpawnOhneShell(wurzel) {
+  return SPAWN_BEREICHE.flatMap((b) => quellenIn(wurzel, b)).flatMap((pfad) =>
+    npxOhneShell(readFileSync(join(wurzel, pfad), 'utf8')).map(
+      (f) => `${pfad}:${f.zeile}: ${f.befehl} ohne Shell gestartet (Windows findet ${f.befehl}.cmd nicht): process.execPath mit JS-Einstieg nutzen (tools/npx-start.mjs, node --import tsx) oder shell setzen.`,
+    ),
+  )
+}
+
 /** Liest Listen, Ordner und package.json unter `wurzel` und ruft `unverdrahtet` auf. */
 export function pruefeVollstaendig(wurzel) {
   const lies = (datei) => (existsSync(join(wurzel, datei)) ? readFileSync(join(wurzel, datei), 'utf8') : '')
@@ -59,7 +116,8 @@ export function pruefeVollstaendig(wurzel) {
   const ordner = [...new Set(logik.map((p) => dirname(p)))]
   const dateien = ordner.flatMap((o) => readdirSync(join(wurzel, o)).filter((f) => PRUEFDATEI.test(f)).map((f) => `${o}/${f}`)).sort()
   const skripte = Object.values(JSON.parse(lies('package.json')).scripts).join('\n')
-  return unverdrahtet({ dateien, listen, skripte, ausnahmen: zeilen(lies('tools/check-logic-liste-ausnahmen.txt')) })
+  const verdrahtung = unverdrahtet({ dateien, listen, skripte, ausnahmen: zeilen(lies('tools/check-logic-liste-ausnahmen.txt')) })
+  return [...verdrahtung, ...pruefeSpawnOhneShell(wurzel)]
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

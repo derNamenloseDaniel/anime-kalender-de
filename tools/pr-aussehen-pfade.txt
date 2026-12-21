@@ -72,6 +72,7 @@ tools/lighthouse-urteil.mjs
 tools/linux-schrift.mjs
 tools/melder-kasten-bild.mjs
 tools/netz-sperre.mjs
+tools/npx-start.mjs
 tools/panel-abschnitt.mjs
 tools/panel-bild.mjs
 tools/panel-messen-browser.mjs

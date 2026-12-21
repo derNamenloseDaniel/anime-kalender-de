@@ -9,13 +9,14 @@ export type DeFolgen = NonNullable<Synopsis['deFolgen']>
  * Gilt nur, wo die deutsche Zahl unter der Folgenzahl des Werks liegt; ohne `deFolgen` bleibt die Antwort, wie sie ist.
  * Die übrigen Folgen sind damit belegt nicht deutsch (`restBelegt`), es fehlt keine Angabe.
  */
-export function berechneAntwortMitDeFolgen({ title, releases, today, deFolgen }: {
+export function berechneAntwortMitDeFolgen({ title, releases, today, jetzt, deFolgen }: {
   title: Parameters<typeof berechneAntwort>[0]['title']
   releases: Parameters<typeof berechneAntwort>[0]['releases']
   today: string
+  jetzt: Date
   deFolgen: DeFolgen | undefined
 }): Berechnet {
-  const antwort = berechneAntwort({ title, releases, today, jetzt: new Date() })
+  const antwort = berechneAntwort({ title, releases, today, jetzt })
   if (!deFolgen || (antwort?.art !== 'fertig' && antwort?.art !== 'teilweise')) return antwort
   if (!antwort.gesamt || deFolgen.n >= antwort.gesamt) return antwort
   const teilweise = { art: 'teilweise' as const, raus: deFolgen.n, gesamt: antwort.gesamt, gesamtBelegt: antwort.art === 'teilweise' ? antwort.gesamtBelegt : !antwort.gesamtAbgeleitet, restBelegt: true, deFolgen }

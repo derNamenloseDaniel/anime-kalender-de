@@ -8,6 +8,7 @@
   weiter und **meldet nichts** (wie Disney+: ein Nein hat mehrere Gründe, und das Merkmal ist unbelegt).
   Gemeldet wird nur der Klick auf „Noch nicht da — ab <Termin> melden" (`melden()`, nur mit Termin; ohne Termin heißt es
   „Angekündigt", 18.11.2026); die Automatik dafür wurde am 26.08.2026 bewusst entfernt. Der Titel steht als übersprungen in der Endliste.
+  Ausnahme seit 21.12.2026 (Daniel, F181): „Erinnern" ohne Datum bei einem Titel, den unsere Liste als abrufbar führt, meldet „nicht abrufbar" (`akNetflixAbrufbar`).
 
   Das Merkmal ist das des Knopfes (`keineFolgeVorhanden()`, Text „Erinnern" / „Remind me"); ein
   sprachfreies Merkmal im DOM oder Netzwerk ist ohne Mitschnitt einer solchen Seite nicht belegt.
@@ -22,12 +23,29 @@ const LEER_NACH_MS = 8000
 globalThis.akNetflixLeerNach = LEER_NACH_MS
 
 /**
+ * Führt unsere Liste den Titel als abrufbar? (21.12.2026) `kommtAm` (`tools/netflix-kommt-am.mjs`): `null` oder ein Termin bis heute (Berlin) = abrufbar,
+ * ein Termin in der Zukunft = angekündigt. Fehlt das Merkmal oder der Titel in der Liste, ist die Antwort `false`: nie raten, dann wird zurückgestellt.
+ */
+globalThis.akNetflixAbrufbar = (liste, reihe, jetzt) => {
+  const kommtAm = liste?.[String(reihe)]?.kommtAm
+  if (kommtAm === undefined) return false
+  return kommtAm === null || kommtAm <= new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(jetzt)
+}
+
+/** Notiz der Meldung „nicht abrufbar“ auf einer „Erinnern“-Seite: mit Datum der Termin, den Netflix nennt, ohne Datum der Abgang eines bei uns abrufbaren Titels. */
+globalThis.akNetflixErinnernNotiz = (datum, abrufbar) => (datum || !abrufbar ? `Noch nicht abrufbar — Netflix nennt „${datum}"` : globalThis.akNetflixAbgangGrund)
+globalThis.akNetflixAbgangGrund = 'Erinnern ohne Datum, bei uns abrufbar: Abgang'
+
+/**
  * Der Melde-Knopf auf einer Titelseite mit „Erinnern“ (18.11.2026): Nennt Netflix einen Termin, meldet der Klick „ab <Termin>“.
- * Ohne Termin ist der Titel angekündigt, nicht abwesend — kein Knopf, nie „nicht abrufbar“ (das streicht den Weg).
+ * Ohne Termin ist der Titel angekündigt, nicht abwesend — nie „nicht abrufbar“ (das streicht den Weg), es sei denn (21.12.2026, Daniel, F181;
+ * kehrt den Satz vom 18.11. für diesen Fall um, Anlass Sonic X: The Metarex Saga, seit 30.11.2024 nicht mehr bei Netflix) unsere Liste führt den
+ * Titel als abrufbar (`abrufbar`): dann ist „Erinnern“ ohne Datum sein Abgang, und der Klick meldet „nicht abrufbar“.
  * Anzeige (`beschriftung`) und Handlung (`melden`) lesen diese eine Funktion.
  */
-globalThis.akNetflixErinnernKnopf = (termin, zurueck = null) => {
+globalThis.akNetflixErinnernKnopf = (termin, zurueck = null, abrufbar = false) => {
   if (termin) return { text: `Noch nicht da — „ab ${termin}" melden`, klasse: 'ak-nein', aktiv: true }
+  if (abrufbar) return { text: 'Nicht abrufbar — melden', klasse: 'ak-nein', aktiv: true }
   /* Ohne Termin gibt es nichts zu melden (Daniel, 18.11.2026: „es sollte auf zurückgestellt gesetzt werden"): der Klick stellt den Titel zurück. */
   if (zurueck) {
     const frist = globalThis.akNetflixStandardFrist(zurueck.grund) ? ` ${globalThis.akNetflixStandardFristText}` : ''
@@ -202,7 +220,15 @@ const listeWartenSchritt = (wartet, o, tun) => {
       tun.vollLaden.laden(o.reihe)
       return { ...wartet, entschieden: true }
     }
-    const grund = globalThis.akNetflixErinnernGrund((o.datum ?? globalThis.erscheinungsdatum)?.())
+    const datum = (o.datum ?? globalThis.erscheinungsdatum)?.()
+    /* Ohne Datum und bei uns abrufbar (21.12.2026): Abgang, derselbe Urteilsweg wie die Umleitung (`akNetflixUmgeleitet`); misslingt die Meldung, stellt `akNetflixNichtDaUrteil` zurück. */
+    if (tun.nichtDa && o.abrufbar && !globalThis.akNetflixDatumKurz(datum)) {
+      tun.spur(globalThis.akNetflixAbgangGrund, { ...dazu, seite: merkmale })
+      void tun.nichtDa.urteil(o.reihe, globalThis.akNetflixAbgangGrund)
+      tun.weiter()
+      return { ...wartet, entschieden: true }
+    }
+    const grund = globalThis.akNetflixErinnernGrund(datum)
     tun.spur(grund, { ...dazu, seite: merkmale })
     tun.uebersprungen.set(o.reihe, grund)
     tun.weiter()

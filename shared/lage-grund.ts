@@ -1,5 +1,5 @@
 import type { Release, ReleaseEvent } from './types.ts'
-import { anzeigeFolge, expandEvents, type StaffelLage } from './logic.ts'
+import { anzeigeFolge, expandEvents, istErschienen, type StaffelLage } from './logic.ts'
 import { istAusgeblieben } from './termin-zustand.ts'
 import { mediumAus } from './disc-medium.ts'
 
@@ -16,9 +16,12 @@ export interface LageGrund {
 
 export type LageMitGrund = { lage: StaffelLage; grund?: LageGrund }
 
-/** Der früheste Termin ab `today` unter `ereignisse` (Release, Ereignis) als Grund; ein ausgebliebener zählt nicht. Ohne Termin `undefined`. */
-export function fruehesterTermin(ereignisse: { r: Release; e: ReleaseEvent }[], today: string): LageGrund | undefined {
-  const [erster] = ereignisse.filter(({ e }) => e.date >= today && !istAusgeblieben(e)).sort((a, b) => a.e.date.localeCompare(b.e.date))
+/**
+ * Der früheste noch nicht erschienene Termin unter `ereignisse` (Release, Ereignis) als Grund; gezählt wird wie in der Karte (`istErschienen`:
+ * Datum und Uhrzeit, ohne Uhrzeit gilt der Tag bis 23:59), ein ausgebliebener zählt nicht. Ohne Termin `undefined`.
+ */
+export function fruehesterTermin(ereignisse: { r: Release; e: ReleaseEvent }[], jetzt: Date): LageGrund | undefined {
+  const [erster] = ereignisse.filter(({ e }) => !istErschienen(e, jetzt) && !istAusgeblieben(e)).sort((a, b) => a.e.date.localeCompare(b.e.date))
   if (!erster) return undefined
   const { r, e } = erster
   const disc = e.platform === 'disc' ? discKurz(r) : undefined
@@ -42,17 +45,17 @@ export function discKurz(r: Pick<Release, 'name' | 'edition' | 'herkunft'>): str
 
 /**
  * Läuft eine Staffel `[von, bis]` (offen: ohne `bis`), kommt sie noch oder ruht sie? Es läuft, was schon eine deutsche Folge hat und
- * offen ist oder noch einen Termin ab heute mit belegter Folgennummer darin hat; es kommt, was keine hat, aber einen solchen Termin.
+ * offen ist oder noch einen nicht erschienenen Termin mit belegter Folgennummer darin hat; es kommt, was keine hat, aber einen solchen Termin.
  * Dazu der Termin, der die Marke auslöst (Marke und Grund kommen aus derselben Rechnung).
  */
-export function staffelLageMitGrund(von: number, bis: number | undefined, mitDeutscher: boolean, releases: Release[], today: string): LageMitGrund {
+export function staffelLageMitGrund(von: number, bis: number | undefined, mitDeutscher: boolean, releases: Release[], jetzt: Date): LageMitGrund {
   const drin = (e: ReleaseEvent) => anzeigeFolge(e) && e.episode! >= von && (bis === undefined || e.episode! <= bis)
-  const grund = fruehesterTermin(releases.flatMap((r) => expandEvents(r).filter(drin).map((e) => ({ r, e }))), today)
+  const grund = fruehesterTermin(releases.flatMap((r) => expandEvents(r).filter(drin).map((e) => ({ r, e }))), jetzt)
   if (mitDeutscher) return { lage: bis === undefined || grund ? 'laeuft' : 'ruht', grund }
   return grund ? { lage: 'kommt', grund } : { lage: 'ruht' }
 }
 
 /** Nur die Marke von `staffelLageMitGrund`. */
-export function staffelLage(von: number, bis: number | undefined, mitDeutscher: boolean, releases: Release[], today: string): StaffelLage {
-  return staffelLageMitGrund(von, bis, mitDeutscher, releases, today).lage
+export function staffelLage(von: number, bis: number | undefined, mitDeutscher: boolean, releases: Release[], jetzt: Date): StaffelLage {
+  return staffelLageMitGrund(von, bis, mitDeutscher, releases, jetzt).lage
 }

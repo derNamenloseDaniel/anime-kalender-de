@@ -77,7 +77,7 @@ const wurzel = createRoot(dom.wurzel as unknown as Element)
 async function panel(title: Title, releases: Release[]) {
   let a: ReturnType<typeof usePanelAntwort> | undefined
   function Probe() {
-    a = usePanelAntwort({ title, releases, nurUntertitel: [], today: HEUTE, synopsis: undefined, favorites: new Set(), verbindung: { verbunden: false } as never, t: translate })
+    a = usePanelAntwort({ title, releases, nurUntertitel: [], today: HEUTE, jetzt: new Date('2026-11-26T12:00:00+01:00'), synopsis: undefined, favorites: new Set(), verbindung: { verbunden: false } as never, t: translate })
     return null
   }
   await act(async () => wurzel.render(h(Probe)))
@@ -118,6 +118,29 @@ const pBeleg = await panel(titel([verweisAniverse({})], [belegterBezug]), [])
 pruefe('Panel: belegter Bezugsweg bleibt (Verweis ohne Beleg entfällt)', JSON.stringify(pBeleg.sortiertNachZugang.flatMap((g) => g.streamWege.map((w) => w.shop))) === '["Amazon Prime (Aniverse)"]')
 pruefe('Panel: der Kopf eines Titels mit belegtem Weg sagt nicht „Sprache offen“', pBeleg.ohneSprachbeleg !== true, pBeleg.ohneSprachbeleg)
 pruefe('Panel: ein Titel ohne Wege bleibt ohne Kopf-Aussage', (await panel(titel([], []), [])).ohneSprachbeleg === false)
+
+/* Anbieter ohne eigene Webseite (Aniverse) als Kanal der Prime-Pille (Daniel, 20.12.2026, Gunslinger Girl Il Teatrino 3231). */
+console.log('\nKanäle der Prime-Pille:')
+const { kanalTitel, kanalUnten, kanalZeileAnhaengen } = await import('../web/src/components/detail/kanal-zeile.ts')
+const T = translate as (k: string, v?: Record<string, string | number>) => string
+const primeMitKanal = verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true, kanaele: ['Aniverse', 'ADN'] })
+pruefe('Unterzeile nennt alle Kanäle in einer Zeile', kanalUnten(primeMitKanal, T) === 'auch per Kanal: Aniverse · ADN', kanalUnten(primeMitKanal, T))
+pruefe('ohne Kanäle keine Zeile', kanalUnten(verweis({ platform: 'primevideo' }), T) === undefined)
+pruefe('nur die Prime-Pille trägt die Zeile', kanalUnten({ ...primeMitKanal, platform: 'adn' }, T) === undefined && kanalTitel({ ...primeMitKanal, platform: 'adn' }, T).length === 0)
+pruefe(
+  'Tooltip: Aniverse (keine eigene Seite) eigenes Abo über Amazon; ADN (eigene Seite) nicht das ADN-Abo',
+  JSON.stringify(kanalTitel(primeMitKanal, T)) === JSON.stringify(['Kanal Aniverse: eigenes Abo über Amazon.', 'Kanal ADN: eigenes Abo über Amazon, nicht das ADN-Abo.']),
+  kanalTitel(primeMitKanal, T),
+)
+const abzeichen = h('span', null, 'Fg. 24 ab 12.12.')
+pruefe('Zweite Zeile: Text bekommt die Kanalzeile angehängt', kanalZeileAnhaengen('Fg. 1–12', 'auch per Kanal: Aniverse') === 'Fg. 1–12 · auch per Kanal: Aniverse')
+pruefe('Zweite Zeile: ohne Kanalzeile bleibt sie unverändert, auch ein Element (Abzeichen)', kanalZeileAnhaengen(abzeichen, undefined) === abzeichen && kanalZeileAnhaengen(undefined, undefined) === undefined)
+pruefe('Zweite Zeile: leer + Kanalzeile ergibt die Kanalzeile', kanalZeileAnhaengen(undefined, 'auch per Kanal: Aniverse') === 'auch per Kanal: Aniverse')
+const gemischt = kanalZeileAnhaengen(abzeichen, 'auch per Kanal: Aniverse') as { props: { children: unknown[] } }
+pruefe('Zweite Zeile: Element bleibt erhalten, Kanalzeile kommt dazu (nichts fällt still weg)', gemischt.props.children[0] === abzeichen && gemischt.props.children[2] === 'auch per Kanal: Aniverse')
+const aniverseTermin = termin({ kanal: 'Aniverse', sprache: 'offen' })
+pruefe('Aniverse-Termin entfällt, wo die Prime-Pille den Kanal führt', sichtbareTermine([aniverseTermin], wege(titel([primeMitKanal], []))).length === 0)
+pruefe('Aniverse-Termin bleibt, wo kein Weg den Kanal führt', sichtbareTermine([aniverseTermin], wege(titel([verweis({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0C8WS43WW', dub: true })], []))).length === 1)
 
 if (verletzt) {
   console.error(`\n${verletzt} Prüfung(en) verletzt`)

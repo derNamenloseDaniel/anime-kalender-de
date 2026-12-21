@@ -42,8 +42,10 @@ const reiter = (id: number) => reihenReiterVon(offen(id), teile, 'Pokémon', tit
 
 /* Liste: Reiter nur bei der Hauptserie (Daniel 27.11.2026, „Reiter obwohl keine Hauptserie“ an Kishibe Rohan): Horizonte ist eine eigene
    Serie, Filme und Specials stehen in der Reihenliste. Hauptserie 12 Einträge mit Bereichen. */
-const ohneHaupt = [14839, 5726, 1315].map((id) => reiter(id).length)
-pruefe('keine Reiter ohne Hauptserie: eigene Serie (Horizonte), Film (Mewtu gegen Mew), Special', ohneHaupt.join() === '0,0,0', ohneHaupt)
+const ohneHaupt = [14839, 1315].map((id) => reiter(id).length)
+pruefe('keine Staffelreiter ohne Hauptserie: eigene Serie (Horizonte), Special', ohneHaupt.join() === '0,0', ohneHaupt)
+/* Filme haben seit 20.12.2026 eigene Film-Reiter (`film-reiter-liste.ts`, geprüft in check-film-reiter.ts); hier nur: nie Staffelreiter. */
+pruefe('Film (Mewtu gegen Mew): nur Film-Reiter, keine Staffelreiter', reiter(5726).length >= 2 && reiter(5726).every((r) => r.art === 'film' && teile.find((m) => m.id === r.id)?.format === 'MOVIE'), reiter(5726).length)
 const haupt = reiter(483).map((r) => r.label).join()
 const HAUPT_REITER = '1–5,6–9,10–13,14–15,15–16,16a,16b,17–18,19,20–22,23–25,25'
 pruefe('Hauptserie: 12 Reiter ohne „Staffel“, nach Nummer', haupt === HAUPT_REITER, haupt)
@@ -171,7 +173,7 @@ const meldungFehler: string[] = []
 function klasseMeldung(wo: string, t: Title, liste: ReturnType<typeof reihenReiterVon>, rTeile: FranchiseMember[], rName: string): void {
   const haupt = hauptstaffeln(rTeile)
   const stand = staffelStaende(haupt, rName)
-  if (liste.length && !t.staffelTitel && !haupt.some((m) => m.id === t.id)) meldungFehler.push(`${wo}: Reiter ohne Hauptserie`)
+  if (liste.length && !t.staffelTitel && liste[0]!.art !== 'film' && !haupt.some((m) => m.id === t.id)) meldungFehler.push(`${wo}: Reiter ohne Hauptserie`)
   if (!liste.length && stand.size >= 2 && stand.has(t.id)) meldungFehler.push(`${wo}: Hauptstaffel ohne Reiter`)
 }
 /* Klasse zu Daniels Meldung 27.11.2026 (Yaiba 2: Tooltip „Shin Samurai-den YAIBA 2“, Kopf „Yaiba: Samurai Legend · Staffel 2“): der Name eines Hauptserien-Reiters ist der Name, den der Kopf seines Titels zeigt. */
@@ -179,7 +181,7 @@ const kopfnamenFehler: string[] = []
 function klasseKopfname(wo: string, liste: ReturnType<typeof reihenReiterVon>, reihe: FranchiseMember[], rTeile: FranchiseMember[], daten: Dataset): void {
   for (const r of liste) {
     const t = daten.titleById.get(r.id)
-    if (t && !t.staffelTitel && r.name !== kopfTextVon(t, reihe, rTeile, daten)) kopfnamenFehler.push(`${wo}: ${r.id} ${r.name}`)
+    if (t && !t.staffelTitel && r.art !== 'film' && r.name !== kopfTextVon(t, reihe, rTeile, daten)) kopfnamenFehler.push(`${wo}: ${r.id} ${r.name}`)
   }
 }
 /* Klasse: jeder Titel jedes Bühnenfalls mit Reihe und Reihenname wie im Panel (`reihenTeileVon`, `reihenNameVon`), Liste und Lage ohne Absturz. */
@@ -196,7 +198,7 @@ for (const [name, f] of Object.entries(faelle)) {
         const [rTeile, rName] = [reihenTeileVon(t, reihe, daten), reihenNameVon(t, reihe, daten)]
         const liste = reihenReiterVon(t, rTeile, rName, alle, HEUTE, reihe)
         klasseKopfname(`${name}/${t.id}`, liste, reihe, rTeile, daten)
-        for (const r of liste) reihenLageVon(daten.titleById.get(r.id) ?? t, [], '2026-11-24')
+        for (const r of liste) reihenLageVon(daten.titleById.get(r.id) ?? t, [], '2026-11-24', new Date('2026-11-24T12:00:00+01:00'))
         klasseNachtrag(`${name}/${t.id}`, liste, rTeile, rName)
         klasseMeldung(`${name}/${t.id}`, t, liste, rTeile, rName)
         gerechnet++
@@ -216,19 +218,20 @@ pruefe('Staffel in zwei Teilen ohne Staffelstand: Teil 1, Teil 2 nach Kennung', 
 
 /* Lage am Stichtag des Mockups (24.11.2026): Horizonte läuft; Hauptserie 1–5 kommt, 23–25 läuft. */
 const STICHTAG = '2026-11-24'
+const JETZT = new Date(`${STICHTAG}T12:00:00+01:00`)
 const releases = fall['releases.json'] as Release[]
 const von = (id: number) => releases.filter((r) => r.titleId === id)
-const lage = (id: number) => reihenLageVon(offen(id), von(id), STICHTAG)
+const lage = (id: number) => reihenLageVon(offen(id), von(id), STICHTAG, JETZT)
 pruefe('Horizonte läuft', lage(14839) === 'laeuft', lage(14839))
-pruefe('Horizonte vor dem Start (2022) kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01') === 'kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01'))
+pruefe('Horizonte vor dem Start (2022) kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01', new Date('2022-01-01T12:00:00+01:00')) === 'kommt', reihenLageVon(offen(14839), von(14839), '2022-01-01', new Date('2022-01-01T12:00:00+01:00')))
 pruefe('Hauptserie: 1–5 kommt, 23–25 läuft', [483, 1349, 10852, 14838].map(lage).join() === 'kommt,ruht,laeuft,ruht', [483, 1349, 10852, 14838].map(lage))
 const gesichtet = (bis: number) => von(14839).map((r) => ({ ...r, schedule: { ...r.schedule, observed: { [bis - 1]: '2026-11-20', [bis]: '2026-11-21' } } }))
-pruefe('Sichtung vor dem Staffelende: Staffel 1 und 2 laufen', reihenLageVon(st1, gesichtet(20), STICHTAG) === 'laeuft' && reihenLageVon(st2, gesichtet(20), STICHTAG) === 'laeuft')
-pruefe('Sichtung über das Ende von Staffel 1 hinaus: Staffel 1 läuft nicht mehr, Staffel 2 schon', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG)).join() !== 'laeuft,laeuft' && reihenLageVon(st2, gesichtet(60), STICHTAG) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG)))
-pruefe('Sichtung genau bis zur letzten Folge von Staffel 1: Staffel 1 läuft nicht mehr', reihenLageVon(st1, gesichtet(45), STICHTAG) !== 'laeuft' && reihenLageVon(st2, gesichtet(45), STICHTAG) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(45), STICHTAG)))
+pruefe('Sichtung vor dem Staffelende: Staffel 1 und 2 laufen', reihenLageVon(st1, gesichtet(20), STICHTAG, JETZT) === 'laeuft' && reihenLageVon(st2, gesichtet(20), STICHTAG, JETZT) === 'laeuft')
+pruefe('Sichtung über das Ende von Staffel 1 hinaus: Staffel 1 läuft nicht mehr, Staffel 2 schon', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG, JETZT)).join() !== 'laeuft,laeuft' && reihenLageVon(st2, gesichtet(60), STICHTAG, JETZT) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(60), STICHTAG, JETZT)))
+pruefe('Sichtung genau bis zur letzten Folge von Staffel 1: Staffel 1 läuft nicht mehr', reihenLageVon(st1, gesichtet(45), STICHTAG, JETZT) !== 'laeuft' && reihenLageVon(st2, gesichtet(45), STICHTAG, JETZT) === 'laeuft', [st1, st2].map((s) => reihenLageVon(s, gesichtet(45), STICHTAG, JETZT)))
 const kurz = { ...offen(10852), streams: [{ platform: 'netflix', url: 'https://x.invalid', dub: true, teilBereich: { von: 1, bis: 2 } }] } as Title
-pruefe('ohne Sammeltitel filtert keine Sichtung', reihenLageVon(kurz, von(10852), STICHTAG) === 'laeuft')
-pruefe('Plan vorbei: mit bekannter Folgenzahl ruht, ohne läuft', reihenLageVon({ ...offen(8464), episodes: 12 }, von(8464), STICHTAG) === 'ruht' && reihenLageVon({ ...offen(8464), episodes: undefined }, von(8464), STICHTAG) === 'laeuft')
+pruefe('ohne Sammeltitel filtert keine Sichtung', reihenLageVon(kurz, von(10852), STICHTAG, JETZT) === 'laeuft')
+pruefe('Plan vorbei: mit bekannter Folgenzahl ruht, ohne läuft', reihenLageVon({ ...offen(8464), episodes: 12 }, von(8464), STICHTAG, JETZT) === 'ruht' && reihenLageVon({ ...offen(8464), episodes: undefined }, von(8464), STICHTAG, JETZT) === 'laeuft')
 
 /* Reihenliste mit Reitern am Kasten (statisch): Reiter-Titel zählen nicht am Schalter „ohne Synchro“, ohne übrige Teile keine Karte. */
 const glied = (id: number, mehr: Partial<FranchiseMember> = {}) => ({ id, name: `Reihe ${id}`, format: 'TV', jpYear: 2000 + (id % 100), episodes: 12, ...mehr }) as FranchiseMember
@@ -240,7 +243,7 @@ function listeMitReitern(teileListe: FranchiseMember[], reiterIds: number[]): st
     const zustand = { reihenSchluessel: 1, reiheSuche: { reihe: 1, text: '' }, setReiheSuche() {} }
     return h(ReihenListe, { ...eigenschaften, ...zustand })
   }
-  return renderToStaticMarkup(h(ReihenReiterKontext.Provider, { value: { data: {} as Dataset, reiter: reiterListe, wechsleZu() {} } }, h(liste)))
+  return renderToStaticMarkup(h(ReihenReiterKontext.Provider, { value: { data: {} as Dataset, reiter: reiterListe, wechsleZu() {}, jetzt: JETZT } }, h(liste)))
 }
 const kleineReihe = [glied(900001), glied(900002, { ohneSynchro: true }), glied(900003, { format: 'MOVIE', episodes: 1 }), glied(900004, { format: 'MOVIE', episodes: 1 })]
 pruefe('Spur: kein Schalter mehr, der Teil ohne Synchro steht immer in der Liste (nicht, wenn er Reiter ist)', !listeMitReitern(kleineReihe, [900001]).includes('type="checkbox"') && listeMitReitern(kleineReihe, [900001]).includes('data-reihe-teil="900002"') && !listeMitReitern(kleineReihe, [900001, 900002]).includes('data-reihe-teil="900002"'))
@@ -371,10 +374,16 @@ const gruppenZahl = () => dom.wurzel.finde((k) => k.getAttribute('data-reihe-gru
 pruefe('Hauptserie ganz als Reiter, fehlt in der Liste; eigene Serien, Filme, Specials ganz', gruppenZahl() === 'Eigene Serien=8,Filme=26,Specials & OVAs=86', gruppenZahl())
 /* Keine Hauptserie, keine Leiste (Daniel 27.11.2026): Horizonte (eigene Serie) und ein Film zeigen alle Gruppen der Reihenliste (die eigene aufgeklappt). */
 const gruppenNamen = () => dom.wurzel.finde((k) => k.getAttribute('data-reihe-gruppe') !== null).map((k) => k.getAttribute('data-reihe-gruppe')).join()
-for (const [wer, id] of [['Horizonte', 14839], ['Film Mewtu gegen Mew', 5726]] as const) {
+for (const [wer, id] of [['Horizonte', 14839]] as const) {
   const p = await zeige(id)
   pruefe(`Panel ${wer}: keine Reiter, kein tabpanel, die Reihenliste zeigt alle Gruppen`, p.leiste === undefined && p.panel === undefined && gruppenNamen() === 'Hauptserie,Eigene Serien,Filme,Specials & OVAs', [p.tabs.length, gruppenNamen()])
 }
+/* Ein Film (20.12.2026): Film-Reiter „1 … 26“, Aria „Film N: …“, die Reihenliste behält die Filme (26) und die Hauptserie. */
+const filmPanel = await zeige(5726)
+pruefe('Panel Film Mewtu gegen Mew: Film-Reiter mit tabpanel, aria „Film N“, Liste zeigt alle Gruppen samt 26 Filmen', filmPanel.tabs.length === 26 && filmPanel.panel !== undefined && filmPanel.tabs[0]?.getAttribute('aria-label')?.startsWith('Film 1: ') === true && gruppenNamen() === 'Hauptserie,Eigene Serien,Filme,Specials & OVAs' && gruppenZahl().startsWith('Hauptserie=12,Eigene Serien=8,Filme=26') && gruppenZahl().endsWith('Specials & OVAs=86'), [filmPanel.tabs.length, gruppenNamen(), gruppenZahl()])
+/* Film mit kommendem Release (die DVD-Termine der Hauptserie, dem Film zugeschrieben): trotzdem keine Lage-Marke am Film-Reiter. */
+const filmMitTermin = await zeige(5726, { ...data, releasesByTitle: new Map([...data.releasesByTitle, [5726, von(483).map((r) => ({ ...r, titleId: 5726 }))]]) })
+pruefe('Film-Reiter tragen nie eine Lage-Marke, auch mit kommendem Release', filmMitTermin.tabs.length === 26 && filmMitTermin.leiste?.finde((k) => k.getAttribute('data-lage') !== null).length === 0, filmMitTermin.leiste?.finde((k) => k.getAttribute('data-lage') !== null).length)
 const hauptPanel = await zeige(10852)
 const hauptAria = hauptPanel.tabs[0]?.getAttribute('aria-label') ?? ''
 const hauptBlase = await blasenText(hauptPanel.tabs[0])

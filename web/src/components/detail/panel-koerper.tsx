@@ -21,6 +21,7 @@ import type { DetailPanelProps } from './panel-props.ts'
 interface PanelKoerperProps extends Pick<DetailPanelProps, 'data' | 'favorites' | 'onToggleFavorite' | 'onFilterBy' | 'onOpenTitle'> {
   title: Title
   today: string
+  jetzt: Date
   releases: Release[]
   verbindung: NewsletterVerbindung
   /** Alles, was `usePanelAntwort` aus Titel und Terminen ableitet. */
@@ -45,7 +46,7 @@ function legendeVon(p: PanelKoerperProps, t: Translate): string | undefined {
 /** Alles unter der Bühne des Detail-Panels: Antwortkasten, Handlung, Reihe, Termine, Eckdaten, Quellen. */
 export function PanelKoerper(p: PanelKoerperProps) {
   const { t, tGenre, tKeyword } = useLang()
-  const { title, today, releases, favorites, verbindung, onToggleFavorite, onFilterBy, a, s } = p
+  const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, onFilterBy, a, s } = p
   const keywords = s.allKeywords ? title.keywords : title.keywords.slice(0, KEYWORD_PREVIEW)
   return (
     <div className="relative flex flex-col gap-3 px-4 pb-8">
@@ -60,6 +61,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
         title={title}
         t={t}
         today={today}
+        jetzt={jetzt}
         wegeHinweis={a.wegeHinweis}
         tvVorbei={a.tvVorbei}
         kastenNotiz={a.kastenNotiz}

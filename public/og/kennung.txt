@@ -174,12 +174,12 @@ anisearch-206914-primevideo 6f42310838
 anisearch-207141-netflix d734a602c1
 anisearch-210032-netflix 36e12d7ac8
 anne-shirley-vol2 54ea16d564
-aoashi-staffel-2-crunchyroll-de-2026-10-25 4b68ec2350
+aoashi-staffel-2-crunchyroll-de-2026-10-25 c5ba3ee332
 apothecary-diaries-s1-steelbook 92647fae7b
 apothecary-diaries-s2-vol1 3007af0d1b
 apothecary-diaries-s2-vol2 d0be293bb8
 apothecary-diaries-s3-cour1 eee3e6be75
-appraisal-aristocrat-s3-crunchyroll d285e14a03
+appraisal-aristocrat-s3-crunchyroll a9aa0b1530
 as-a-reincarnated-aristocrat-i-ll-use-my-appraisal-skill-to-rise-in-t-2024-04-28 a0010bd5bd
 as-a-reincarnated-aristocrat-i-ll-use-my-appraisal-skill-to-rise-in-t-2024-10-20 6337379bbb
 as-a-reincarnated-aristocrat-s1-vol1 bba7c4719b
@@ -199,7 +199,7 @@ auto-10490-primevideo cf5d1634da
 auto-108553-joyn ec24c69722
 auto-109-disc 23f228b197
 auto-110547-disc 76670cb4ee
-auto-112153-tv-toggo-plus f3d484baad
+auto-112153-tv-toggo-plus da89aedc01
 auto-112300-primevideo 12ef6bfb8b
 auto-112609-disc 7e081be463
 auto-1132-disc efde7112fc
@@ -240,6 +240,7 @@ auto-158927-disc 91d069ceee
 auto-1638-primevideo 3490c9968a
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
+auto-165159-rtlplus-staffel-3 0104334ca5
 auto-165159-tv-toggo-plus 635f812453
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 012a9b0bfe
@@ -269,11 +270,11 @@ auto-183291-disc 434fb60bb9
 auto-183423-tv-prosieben-maxx e29d493b0b
 auto-184591-disc 90f559cc42
 auto-185756-primevideo a437c1ff61
-auto-186541-primevideo 4d5dc693dd
+auto-186541-primevideo 22df6c8b37
 auto-186822-crunchyroll 0d6bd73830
 auto-187331-primevideo 1dc014ec09
 auto-187663-disc 1a4bd65437
-auto-189123-netflix 32d5063f06
+auto-189123-netflix d54917fb46
 auto-189323-crunchyroll 5e634c25e5
 auto-196144-disc 9f2aa64255
 auto-196144-disneyplus 42d6d9597b
@@ -323,7 +324,7 @@ auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa
 auto-6547-adn 8f89750e23
 auto-66-primevideo a23f09825c
-auto-6746-adn 7da4b0d44b
+auto-6746-adn 7e8fa14fb3
 auto-813-disc c6fc95abaf
 auto-8277-primevideo f7d1d13bc2
 auto-885-disc 6cf223a9f3
@@ -364,7 +365,7 @@ auto-a2y-21500-tv-prosieben-maxx 6b42fbb2da
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
-auto-a2y-3231-aniverse e32f1f80f7
+auto-a2y-3231-aniverse 8fc476531a
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-759-tv-zdfneo 1d77613a7d
 auto-a2y-8373-primevideo 017b7a0ff1
@@ -459,7 +460,7 @@ cr-GT00378078 910b291c17
 cr-GT00383994 7364d537fd
 cr-GT00383999 84b8087dea
 cr-GT00384004 80ea4b2bcd
-cr-GT00384006 ab7c48c182
+cr-GT00384006 7680df266a
 cr-GT00384015 6b7146c94b
 cr-GVDHX8504 7f76bf06e9
 cr-GW4HM7WK9 3364b6e356
@@ -483,7 +484,7 @@ date-a-bullet-dead-or-bullet-blu-ray-2022-02-07 f8bfdc9ff8
 date-a-bullet-nightmare-or-queen-blu-ray-2022-02-07 f8bfdc9ff8
 dealing-with-mikadono-sisters-is-a-breeze-crunchyroll-de-2025-08-06 ec466e8f1e
 death-march-to-the-parallel-world-rhapsody-crunchyroll-de-2019-09-11 3719462a71
-death-note-crunchyroll-de-2025-05-15 3c650d0ddf
+death-note-crunchyroll-de-2025-05-16 9a5b42d082
 deca-dence-crunchyroll-de-2022-05-25 d27398c644
 deep-insanity-the-lost-child-crunchyroll-de-2022-12-20 f7d1c55eef
 demon-slayer-entertainment-district-arc-primevideo 7bbd82f991
@@ -509,7 +510,7 @@ detektiv-conan-folge-151-235-crunchyroll d69aa57a54
 detektiv-conan-folge-484-486-crunchyroll cf77281fc5
 detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
-devils-crest-primevideo 45fa9a90e5
+devils-crest-primevideo bc997a299c
 die-biene-maja-staffel-1-rtlplus 6285508d09
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-03 0d0e504800
 die-tagebuecher-der-apothekerin-crunchyroll-de-2023-11-18 c29f0620c7
@@ -574,7 +575,6 @@ hells-paradise-s1-joyn 496df1b1fe
 hensuki-are-you-willing-to-fall-in-love-with-a-pervert-as-long-as-she-2021-10-22 17a4fb3f26
 honey-lemon-soda-crunchyroll-de-2025-01-29 d57eb62262
 honey-lemon-soda-disneyplus 5040b6c6dc
-how-heavy-are-the-dumbbells-you-lift-crunchyroll-de-2021-12-16 56420d223f
 hybrid-heart-magias-academy-ataraxia-crunchyroll-de-2022-12-01 824a4f154d
 i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-2023-05-01 728747a6c5
 i-ll-become-a-villainess-who-goes-down-in-history-crunchyroll-de-2024-10-22 b0895d9450
@@ -603,7 +603,6 @@ jujutsu-kaisen-2026-12-04 1ee68ae286
 jujutsu-kaisen-2027-05-07 bc5ada9a97
 jujutsu-kaisen-hidden-inventory-premature-death-blu-ray 0d66149da8
 junge-und-das-biest-ultimate-edition 5f2e04c0cb
-k-on-extrafolge-livemusik-klub-crunchyroll-de-2021-03-17 ec8aec0d25
 k-on-plaene-crunchyroll-de-2021-03-17 7d3319901e
 kabaneri-of-the-iron-fortress-crunchyroll-de-2019-11-01 64323c7677
 kaiju-no8-mission-recon-steelbook bd2792a701
@@ -915,7 +914,7 @@ sword-of-the-demon-hunter-vol1 733b006f05
 sword-of-the-demon-hunter-vol2 2b23d858e7
 tales-of-wedding-rings-crunchyroll-de-2024-01-28 a48fcb6163
 tales-of-wedding-rings-staffel-2-crunchyroll-de-2025-10-25 61145dc3d4
-tank-chair-primevideo da3212cb9a
+tank-chair-primevideo 9ba34f6731
 techno-police-das-gesetz-der-zukunft-dvd-2017-08-31 ad98587e7e
 the-100-girlfriends-s2-vol1 63bf628a3a
 the-100-girlfriends-who-really-really-really-really-really-love-you-c-2023-10-29 8364cddd7f

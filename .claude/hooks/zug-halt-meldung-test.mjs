@@ -21,6 +21,7 @@ for (const h of [HALT, MIT_SPITZE]) {
   assert.ok(!/E<n> ja|Freigabe nur mit/.test(t), `keine Wartepflicht auf Daniel: ${t}`)
   assert.match(t, /selbst lösen, ohne Frage an Daniel \(E152, Daniel 17\.12\.\)/, t)
   assert.match(t, /zug-fahrt\.yml -f modus=start/, 'nennt den Neustart')
+  if (h === MIT_SPITZE) assert.match(t, /kein Fahrt-PR mehr offen/, 'warnt vor dem Start bei offenem Fahrt-PR (20.12.2026: start meldete nur „Fahrt läuft, keine neue“)')
 }
 // Selbstheilung (18.12.2026, Prüfer A1 PR 7246): mit Marke Zug-Spitze löst grüne Probe den Halt, ohne Marke (alter Halt) nur von Hand
 {

@@ -42,7 +42,7 @@ async function bereichText(id: number, wege: { from: number; to: number }[], ser
   const uhr = attrappeUhr()
   const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({ src: '', srcset: '', sizes: '', decode: () => Promise.resolve() }))
   const wurzel = createRoot(dom.wurzel as unknown as Element)
-  await act(async () => wurzel.render(h(FolgenBereich, { titleId: id, wege, serieBelegt })))
+  await act(async () => wurzel.render(h(FolgenBereich, { titleId: id, wege, serieBelegt, jetzt: new Date('2026-11-24T12:00:00+01:00') })))
   await act(async () => Promise.resolve())
   const knopf: MiniKnoten | undefined = dom.wurzel.finde((k) => k.tagName === 'BUTTON')[0]
   if (knopf) await act(async () => klicke(dom.wurzel, knopf))

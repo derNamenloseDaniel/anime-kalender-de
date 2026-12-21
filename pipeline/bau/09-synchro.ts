@@ -4,6 +4,7 @@ import { type CrDubData } from '../lib/crunchyroll-dub.ts'
 import { type AdnData } from '../lib/adn.ts'
 import { type KatalogEintrag } from '../lib/anilist.ts'
 import { hebeFolgenzahlAnnahmeAuf } from '../lib/folgenzahl-belegt.ts'
+import { hebeFolgenzahlDurchAnilistAuf } from '../lib/folgenzahl-anilist.ts'
 import { hebeFolgenzahlAufBeobachtung } from '../lib/folge-ueber-anzahl.ts'
 import { readJson } from '../lib/util.ts'
 import { todayIso } from '../../shared/time.ts'
@@ -105,6 +106,7 @@ export function pruefeSynchroJePlattform({
   /* Erst hier sind alle Crunchyroll-Termine da; vor Phase 10 übernehmen die Ereignisse das Flag. */
   hebeFolgenzahlAufBeobachtung(releases)
   hebeFolgenzahlAnnahmeAuf(releases)
+  hebeFolgenzahlDurchAnilistAuf(releases, titles)
   return synchroErgebnis(belege, pruefung, motnBelege, motnTon)
 }
 

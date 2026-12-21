@@ -76,6 +76,7 @@ export const SPRACHE_HINWEIS = {
 } as const
 
 /** Ein Katalogdatum sagt, seit wann der Anbieter den Titel führt, nicht wann die deutsche Fassung erschien. */
+export const IM_ANGEBOT_FILM_HINWEIS = 'Der Film ist ab diesem Tag im Angebot.'
 export const IM_ANGEBOT_HINWEIS = 'Im Angebot seit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.'
 
 /** Der erste Tag der deutschen Fassung (aniSearch), anders als ein Katalogdatum. */
@@ -127,7 +128,7 @@ export function eventDescription(ev: ReleaseEvent, opts: IcsOptions = {}): strin
     // „Simuldub“ im Namen der Art behauptet eine Synchro; bei gesetzter Sprache (offen) gilt die Kurzform.
     `Release-Art: ${ev.sprache ? RELEASE_TYPES[ev.releaseType].short : RELEASE_TYPES[ev.releaseType].name}`,
   ]
-  if (ev.imAngebot) lines.push(IM_ANGEBOT_HINWEIS)
+  if (ev.imAngebot) lines.push(ev.releaseType === 'movie' ? IM_ANGEBOT_FILM_HINWEIS : IM_ANGEBOT_HINWEIS)
   if (ev.erstausgabe) lines.push(ERSTAUSGABE_HINWEIS)
   if (ev.sprache) lines.push(SPRACHE_HINWEIS[ev.sprache])
   if (ev.zweitanbieter) lines.push(zweitanbieterHinweis(ev.zweitanbieter))

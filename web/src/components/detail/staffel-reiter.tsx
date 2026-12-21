@@ -21,6 +21,14 @@ export function reiterKlassen(gewaehlt: boolean, farbe = ABSCHNITT_FARBE): strin
   return `${basis} min-h-11 min-w-11 border-ak-rand bg-ak-flaeche-2 font-semibold text-ak-leise`
 }
 
+/**
+ * Reiter eines Teils ohne deutsche Synchro oder noch nicht erschienen: gestrichelter Rand in `ak-sehr-leise` statt der Randfarbe (gewählt auch statt der des
+ * Kastens). Der Rand `ak-rand` hielt auf der Reiterfläche 1,27:1 (dunkel) bzw. 1,23:1 (hell), die Striche waren kaum zu sehen; so 4,6:1.
+ */
+export function gestrichelt(klassen: string): string {
+  return [...klassen.split(' ').filter((k) => !/^border-ak-/.test(k)), 'border-dashed', 'border-ak-sehr-leise'].join(' ')
+}
+
 /** Strich oben am gewählten Reiter. */
 export function Akzentstrich() {
   return <span aria-hidden="true" className="absolute inset-x-3 top-0 h-[3px] rounded-b-full bg-ak-akzent" />
@@ -58,10 +66,10 @@ export function lageZeile(m: LageMitGrund, t: Translate): string {
 }
 
 /** Tooltip eines Reiters: der Titel, darunter die Zeile zur Marke und bei gestricheltem Rand „gestrichelt = …“. */
-export function reiterTitel(titel: string, lage: LageMitGrund, t: Translate, ohneSynchro = false, nochNichtErschienen = false): string {
+export function reiterTitel(titel: string, lage: LageMitGrund & { hinweis?: string }, t: Translate, ohneSynchro = false, nochNichtErschienen = false): string {
   /* Ein noch nicht erschienener Teil trägt nur den Künftig-Zusatz, nie „ohne deutsche Synchro“. */
   const zusatz = nochNichtErschienen ? t('detail.reiterNochNichtErschienen') : ohneSynchro ? t('detail.reiterOhneSynchro') : ''
-  return [titel, lageZeile(lage, t), zusatz].filter(Boolean).join('\n')
+  return [titel, lageZeile(lage, t), zusatz, lage.hinweis].filter(Boolean).join('\n')
 }
 
 /** Pfeiltasten, Pos1 und Ende wählen den Nachbarn bzw. ersten/letzten Reiter (Muster „Tabs“ mit sofortiger Wahl). */
@@ -106,10 +114,10 @@ export function ReiterZeile({ reiter, aktiv, kennung, beiWahl }: { reiter: Reite
               aria-selected={gewaehlt}
               aria-controls={`${kennung}-abschnitt`}
               tabIndex={gewaehlt ? 0 : -1}
-              aria-label={`Staffel ${r.label}${r.name ? `: ${r.name}` : ''}${LAGE_WORT[r.lage]}`}
+              aria-label={`${r.geplant ? 'Teil' : 'Staffel'} ${r.label}${r.name ? `: ${r.name}` : ''}${LAGE_WORT[r.lage]}${r.geplant ? ', geschätzt' : ''}`}
               {...blase.an(i)}
               onClick={() => beiWahl(i)}
-              className={reiterKlassen(gewaehlt)}
+              className={teilKlassen(r.geplant, gewaehlt)}
             >
               {gewaehlt && <Akzentstrich />}
               {r.label}
@@ -123,4 +131,9 @@ export function ReiterZeile({ reiter, aktiv, kennung, beiWahl }: { reiter: Reite
       {blase.blase}
     </div>
   )
+}
+
+/** Klassen eines Staffel-Reiters: ein geplanter Cours-Teil (1.2) trägt den gestrichelten Rand wie ein künftiger Reihenteil. */
+export function teilKlassen(geplant: boolean | undefined, gewaehlt: boolean): string {
+  return geplant ? gestrichelt(reiterKlassen(gewaehlt)) : reiterKlassen(gewaehlt)
 }

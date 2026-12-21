@@ -1,0 +1,37 @@
+[
+  {
+    "name": "shared/cours.ts:19 jeder Teil gilt als geplant (1.1 auch gestrichelt)",
+    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "geplant: i > 0 }", "ersetze": "geplant: i >= 0 }", "zeile": 19 }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  },
+  {
+    "name": "shared/cours.ts:19 Teil 2 beginnt eine Folge zu früh",
+    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "von: i * c.je + 1", "ersetze": "von: i * c.je", "zeile": 19 }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  },
+  {
+    "name": "shared/cours.ts:18 ein einzelner Cours bekommt Teilreiter",
+    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "c.teile < 2 || c.je < 1", "ersetze": "c.teile < 1 || c.je < 1", "zeile": 18 }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  },
+  {
+    "name": "shared/cours.ts:24 Gesamtzahl addiert statt zu multiplizieren",
+    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "c.teile * c.je : 0", "ersetze": "c.teile + c.je : 0", "zeile": 24 }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  },
+  {
+    "name": "shared/cours.ts:30 geteilter Cours sagt „ohne Pause“",
+    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "c.art === 'geteilt' ?", "ersetze": "c.art !== 'geteilt' ?", "zeile": 30 }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  },
+  {
+    "name": "web/src/components/detail/folgen-staffeln.ts Begründung auch an Teil 1",
+    "aenderungen": [{ "datei": "web/src/components/detail/folgen-staffeln.ts", "suche": "...(teile[i]!.geplant ? { hinweis } : {})", "ersetze": "...{ hinweis }" }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  },
+  {
+    "name": "web/src/components/detail/staffel-reiter.tsx 1.2 ohne gestrichelten Rand",
+    "aenderungen": [{ "datei": "web/src/components/detail/staffel-reiter.tsx", "suche": "return geplant ? gestrichelt(reiterKlassen(gewaehlt)) : reiterKlassen(gewaehlt)", "ersetze": "return reiterKlassen(gewaehlt)" }],
+    "tests": ["npx tsx pipeline/check-cours-teile.ts"]
+  }
+]

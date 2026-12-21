@@ -192,5 +192,7 @@
   {"name":"news-verspaetung.ts:26 Kalender des Messtags","tests":["npx tsx pipeline/check-lib-direkt-aa.ts"],"aenderungen":[{"datei":"pipeline/lib/news-verspaetung.ts","zeile":26,"suche":"kalenderTag(tag)","ersetze":"kalenderTag(gemessenAm)"}]},
   {"name":"news-verspaetung.ts:26 Messtag vertauscht","tests":["npx tsx pipeline/check-lib-direkt-aa.ts"],"aenderungen":[{"datei":"pipeline/lib/news-verspaetung.ts","zeile":26,"suche":"gemessenAm, ...","ersetze":"gemessenAm: tag, ..."}]},
   {"name":"news-verspaetung.ts:26 Bild verworfen","tests":["npx tsx pipeline/check-lib-direkt-aa.ts"],"aenderungen":[{"datei":"pipeline/lib/news-verspaetung.ts","zeile":26,"suche":"...(bild ? { bild } : {})","ersetze":"...{}"}]},
-  {"name":"news-verspaetung.ts:26 Bild umgedreht","tests":["npx tsx pipeline/check-lib-direkt-aa.ts"],"aenderungen":[{"datei":"pipeline/lib/news-verspaetung.ts","zeile":26,"suche":"(bild ? { bild }","ersetze":"(!bild ? { bild }"}]}
+  {"name":"news-verspaetung.ts:26 Bild umgedreht","tests":["npx tsx pipeline/check-lib-direkt-aa.ts"],"aenderungen":[{"datei":"pipeline/lib/news-verspaetung.ts","zeile":26,"suche":"(bild ? { bild }","ersetze":"(!bild ? { bild }"}]},
+  {"name":"katalog-belege.ts:71 Im-Angebot-Release nie tot","tests":["npx tsx pipeline/check-katalog-release.ts"],"aenderungen":[{"datei":"pipeline/lib/katalog-belege.ts","zeile":71,"suche":"r.dateMeaning === 'available-from'","ersetze":"false"}]},
+  {"name":"katalog-belege.ts:71 Release mit Erscheinungsdatum tot","tests":["npx tsx pipeline/check-katalog-release.ts"],"aenderungen":[{"datei":"pipeline/lib/katalog-belege.ts","zeile":71,"suche":"r.dateMeaning === 'available-from'","ersetze":"r.dateMeaning !== 'available-from'"}]}
 ]

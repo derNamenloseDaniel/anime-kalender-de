@@ -536,3 +536,10 @@
   url: https://www.crunchyroll.com/de/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf
   belegtAm: '2026-12-20'
   beleg: 'Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-raw/G1XHJV08M.de.json.gz, Abruf 14.12.2026): Serie „Spice and Wolf: MERCHANT MEETS THE WISE WOLF“, 6 Staffeln im Eintrag; die zweite Staffel der Neuverfilmung läuft unter derselben Serie. Seite selbst nicht geöffnet (HTTP 403 aus der Cloud). Der Eintrag urteilt nicht über den Ton.'
+- anilistId: 199112
+  title: "There’s No Freaking Way I’ll Be Your Lover! Unless… (Episoden 13-17)"
+  platform: primevideo
+  kanal: Aniverse
+  url: https://www.amazon.de/gp/video/detail/B0F5HDQBTM
+  belegtAm: '2026-12-21'
+  beleg: 'Ersetzt die Amazon-Suche der Suchadressen-Liste (Laufstatus „Amazon 1 Suchen“). Messung der Erweiterung vom 13.10.2026 (data/dub-confirmed.yaml, Seite B0F5HDQBTM): alle 17 Folgen der Serie, Abos „aniversede, FVOD“, zugang=abo, also Aniverse-Kanal; aniSearch nennt dieselbe Kennung (18-suchadressen.md). Anime2You 02.08.2026 führt den Titel im aniverse-Katalog. Amazon-Seite aus der Cloud nicht abrufbar (HTTP 503), nicht selbst geöffnet. Das Sprachurteil steht im Handbeleg (Amazons Tonangabe ist bei Kanal-Titeln kein Beleg, Messung: nur Japanisch); dieser Eintrag urteilt nicht über den Ton.'

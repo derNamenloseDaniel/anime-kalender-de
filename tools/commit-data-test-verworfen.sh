@@ -58,6 +58,28 @@ for bewegung in bewegt unbewegt; do
   pruefe "Fehlerzeile nennt den Bau-Lauf" ja "$(grep -q '^::error::.*Aus dem Bau-Lauf wird nichts committet außer den Abrufen von data:fetch' "$ARBEIT/verworfen-$bewegung/log.txt" && echo ja || echo nein)"
 done
 
+echo "Roter Stand gesichert (#7671): vor der Rücknahme gehen die Dateien des Laufs und der gebaute Bestand nach RUNNER_TEMP/bau-rot"
+rot_inhalt() { if [ -f "$ARBEIT/rot-temp/bau-rot/$1" ]; then tr -d '\n' < "$ARBEIT/rot-temp/bau-rot/$1"; else echo fehlt; fi; }
+mkdir -p "$ARBEIT/rot-gesichert" "$ARBEIT/rot-temp"
+UMBENENNEN=ja START_EXTRA=verworfen_start LAUF_EXTRA=verworfen_lauf \
+  szenario rot-gesichert FAKE_BESTAND=fail BAU_LAUF=1 RUNNER_TEMP="$ARBEIT/rot-temp" GITHUB_ENV="$ARBEIT/rot-gesichert/env.txt"
+pruefe "Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || echo nein)"
+pruefe "Stand im Fernstand weiter zurückgenommen" "$ZURUECK" "$(verworfen_stand)"
+pruefe "Kopie: Quelle des Laufs (neuer Stand)" '{"neu":1}' "$(rot_inhalt data/anbieter-staffeln.json)"
+pruefe "Kopie: neue Datei des Laufs" '{"neu":1}' "$(rot_inhalt data/anisearch-raw/neu.json)"
+pruefe "Kopie: Erzeugnis aus dem Lauf" '{"neu":1}' "$(rot_inhalt public/data/pruefstand.json)"
+pruefe "Kopie: gebauter Bestand (public/data)" '{"neu":true}' "$(rot_inhalt public/data/titles.json)"
+pruefe "Kopie: Prüfprotokoll" ja "$([ -s "$ARBEIT/rot-temp/bau-rot/bestand-pruefung.txt" ] && echo ja || echo nein)"
+pruefe "Abrufe von data:fetch (BAU_LAUF_BEHALTEN) nicht doppelt kopiert" fehlt "$(rot_inhalt data/tmdb.json)"
+pruefe "Meldung nennt die Größe" ja "$(grep -q '^bau-rot gesichert: [0-9]* KB, [0-9]* Dateien' "$ARBEIT/rot-gesichert/log.txt" && echo ja || echo nein)"
+echo "Ohne RUNNER_TEMP geschieht nichts (lokaler Lauf), der Lauf endet wie sonst"
+mkdir -p "$ARBEIT/rot-ohne"
+UMBENENNEN=ja START_EXTRA=verworfen_start LAUF_EXTRA=verworfen_lauf \
+  szenario rot-ohne FAKE_BESTAND=fail BAU_LAUF=1 RUNNER_TEMP= GITHUB_ENV="$ARBEIT/rot-ohne/env.txt"
+pruefe "Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || echo nein)"
+pruefe "keine Sicherungsmeldung" nein "$(grep -q 'bau-rot gesichert' "$ARBEIT/rot-ohne/log.txt" && echo ja || echo nein)"
+pruefe "Stand im Fernstand zurückgenommen" "$ZURUECK" "$(verworfen_stand)"
+
 echo "Gegenprobe: derselbe Bau-Lauf mit grünem Bestand übernimmt alles"
 mkdir -p "$ARBEIT/uebernommen"
 START_EXTRA=verworfen_start LAUF_EXTRA=verworfen_lauf szenario uebernommen BAU_LAUF=1 GITHUB_ENV="$ARBEIT/uebernommen/env.txt"

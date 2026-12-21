@@ -263,6 +263,24 @@ for versuch in $(seq 1 "$VERSUCHE"); do
   # die Listen daraus kamen trotzdem ins Repo (Lauf 39161629649: 95 Wiedervorlagen fehlten in Prüfliste und Prüfstand).
   # Vollständig gegen die Schreibziele von fetch.ts: tools/fetch-schreibziele.mjs, Probe in tools/commit-data-test-verworfen.sh.
   BAU_LAUF_BEHALTEN=(data/tmdb.json data/curated-ids.json data/anisearch-cover.json)
+  # Roter Stand sichern (#7671, 21.12.2026): `bau_lauf_zuruecknehmen` setzt alles auf HEAD, das spätere Artefakt `bau-eingaben-` zeigt
+  # deshalb den Stand VOR dem Lauf. Hier, vor der Rücknahme, geht eine Kopie der Dateien, die sie zurücknimmt, und des gebauten
+  # Bestands (public/data) samt Prüfprotokoll nach ${RUNNER_TEMP}/bau-rot/ (Pfade bleiben erhalten); bestand-bauen.yml lädt sie als `bau-rot-<run_id>`.
+  # Ohne RUNNER_TEMP (lokal, Tests ohne Variable) geschieht nichts; ein Fehler beim Kopieren wird gemeldet und bricht den Lauf nie ab (Rückgabe immer 0).
+  bau_rot_sichern() {
+    [ -n "${RUNNER_TEMP:-}" ] || return 0
+    local ziel="$RUNNER_TEMP/bau-rot" zeile datei
+    mkdir -p "$ziel" || return 0
+    while IFS= read -r zeile; do
+      datei="${zeile:3}"
+      case " ${BAU_LAUF_BEHALTEN[*]} " in *" $datei "*) continue ;; esac
+      if [ -f "$datei" ] && ! cp --parents -- "$datei" "$ziel/"; then echo "::warning::bau-rot: $datei nicht kopiert"; fi
+    done < <(git -c status.renames=false status --porcelain -uall -- "${QUELLEN[@]}")
+    if [ -d public/data ] && ! cp -r --parents public/data "$ziel/"; then echo "::warning::bau-rot: public/data nicht kopiert"; fi
+    if ! cp "$TEMP_LAUF/bestand-pruefung.txt" "$ziel/bestand-pruefung.txt"; then echo "::warning::bau-rot: Prüfprotokoll nicht kopiert"; fi
+    echo "bau-rot gesichert: $(du -sk "$ziel" 2> /dev/null | cut -f1) KB, $(find "$ziel" -type f | wc -l) Dateien in $ziel"
+    return 0
+  }
   bau_lauf_zuruecknehmen() {
     local zeile datei
     while IFS= read -r zeile; do
@@ -310,6 +328,7 @@ for versuch in $(seq 1 "$VERSUCHE"); do
         echo "::error::Der gebaute Bestand verletzt eine Zusicherung. Die Erzeugnisse werden nicht committet; die Quellen schon."
       else
         echo "::error::Der gebaute Bestand verletzt eine Zusicherung. Aus dem Bau-Lauf wird nichts committet außer den Abrufen von data:fetch."
+        bau_rot_sichern
         bau_lauf_zuruecknehmen
         # Die schuldigen Titel für den Schritt „Sammler-Stand … zurücknehmen“ (tools/sammler-herkunft.mjs): er nimmt dann nur deren Quell-Dateien zurück.
         node tools/quarantaene.mjs schuldige "$TEMP_LAUF/bestand-pruefung.txt" "$TEMP_LAUF/quarantaene.json" || echo "::warning::Die schuldigen Titel des Abbruchs ließen sich nicht ablegen; die Sammler-Zurücknahme nimmt alle Dateien."

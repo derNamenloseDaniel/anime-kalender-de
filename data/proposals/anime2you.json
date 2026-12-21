@@ -1,11 +1,12 @@
 {
-  "scrapedAt": "2026-12-21T01:02:23.011Z",
+  "scrapedAt": "2026-12-21T13:02:11.139Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 3,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -19,6 +20,25 @@
         {
           "iso": "2026-12-21",
           "context": "rz & Feelgood«. Zahlreiche Anime- und Merchandise-Artikel sind nur am 21. Dezember 2026 bis 23:59 Uhr besonders günstig erhältlich. 76 Produ"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Isekai-Anime »From Far Away« erhält eine Fortsetzung",
+      "articleUrl": "https://www.anime2you.de/news/1088361/from-far-away-erhaelt-fortsetzung/",
+      "publishedAt": "2026-12-21",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-03",
+          "context": "027 Nach einer kurzen Pause zum Jahreswechsel wird »From Far Away« am 3. Januar 2027 mit der 13. Episode im japanischen Fernsehen fortgesetz"
+        },
+        {
+          "month": "2027-01",
+          "context": "in Form eines zweiten Cours erhält. Wir fassen zusammen. Fortsetzung im Januar 2027 Nach einer kurzen Pause zum Jahreswechsel wird »From Fa"
         }
       ],
       "dub": "unklar",

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21T06:12:20.236Z",
+  "stand": "2026-12-21T10:32:36.160Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -9045,6 +9045,17 @@
     }
   ],
   "belegWege": [
+    {
+      "titleId": 129610,
+      "titel": "Sonic X: The Metarex Saga",
+      "plattform": "netflix",
+      "url": "https://www.netflix.com/title/81172267",
+      "seriesId": null,
+      "grund": "Handbeleg available: false (2026-12-21): Netflix zeigt nur „Erinnern“ ohne Datum (Durchgang 21.12.2026); Sonic X lief bei Netflix bis 30.11.2024. Link stammte au",
+      "geprueftAm": "2026-12-21",
+      "entferntAm": "2026-12-21",
+      "letzterWeg": false
+    },
     {
       "titleId": 142853,
       "titel": "Tokyo Revengers: Christmas Showdown",

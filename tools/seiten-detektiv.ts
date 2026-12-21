@@ -9,7 +9,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { todayIso } from '../shared/time.ts'
-import { ladeBestand } from './daten-detektiv/laden.ts'
+import { ladeSeitenBestand } from './daten-detektiv/seite-hilfen.ts'
 import { MESSUNG, regelnSeite } from './daten-detektiv/seiten-liste.ts'
 
 function argument(name: string): string | undefined {
@@ -18,7 +18,7 @@ function argument(name: string): string | undefined {
 }
 
 const heute = argument('--heute') ?? todayIso()
-const b = ladeBestand(heute)
+const b = ladeSeitenBestand(heute)
 const regeln = regelnSeite(b)
 const ergebnis = {
   stand: new Date().toISOString(),

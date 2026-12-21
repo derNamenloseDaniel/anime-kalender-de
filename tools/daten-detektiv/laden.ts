@@ -15,7 +15,6 @@ import type { AnisearchFolgen } from '../../pipeline/lib/anisearch-folgen-liste.
 import type { CrSerie } from '../../pipeline/lib/crunchyroll-dub.ts'
 import type { TmdbPlakate } from '../../pipeline/lib/cover-quelle.ts'
 import type { LinkBefund } from '../../pipeline/lib/link-befund.ts'
-import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 
 export const WURZEL = process.env.AK_ROOT ?? resolve(fileURLToPath(new URL('../../', import.meta.url)))
 
@@ -28,17 +27,8 @@ function lies<T>(pfad: string, leer: T): T {
 export interface JustwatchAngebot { anbieter: string; art: string; audio: string[]; untertitel: string[]; url: string }
 export interface MotnTonspur { titleId: number; platform: string; deutsch: boolean; von: number; bis: number; stand: string }
 
-/** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
-export interface FolgenListeKurz { f: [nr: number, titel: string, minuten?: number][]; de: [number, number][]; s?: [number, number, number?][]; sn?: Record<string, string>; c?: unknown }
-
 export interface Bestand {
   heute: string
-  /** Der Zeitpunkt der Rechnung (Seiten-Detektiv); ohne Angabe Mittag des Stichtags in Berlin. */
-  jetzt?: Date
-  /** Handbelege für den Katalog-Release (`data/katalog-release-von-hand.yaml`). */
-  katalogBelege?: KatalogBelegEintrag[]
-  /** Folgenliste eines Titels, `undefined` ohne Datei (Seiten-Detektiv, Staffel-Reiter). */
-  folgenListe?: (titelId: number) => FolgenListeKurz | undefined
   titles: Title[]
   ohneSynchro: Title[]
   cartoons: Title[]
@@ -169,12 +159,6 @@ export function ladeBestand(heute = todayIso()): Bestand {
     synchroVonHand: synchroVonHand(),
     urteile: urteile(),
     anisearchBeschreibung: anisearchBeschreibungen(),
-    jetzt: heute === todayIso() ? new Date() : undefined,
-    katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
-    folgenListe: (id) => {
-      const pfad = resolve(WURZEL, `public/data/folgen/${id}.json`)
-      return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as FolgenListeKurz) : undefined
-    },
   }
 }
 

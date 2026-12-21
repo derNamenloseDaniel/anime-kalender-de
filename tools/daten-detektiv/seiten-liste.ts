@@ -1,5 +1,5 @@
-/** Die Regeln des Seiten-Detektivs in einer Liste (`tools/seiten-detektiv.ts`, der volle Daten-Detektiv `tools/daten-detektiv.ts`). Neue Invariante: hier eintragen. */
-import type { Bestand } from './laden.ts'
+/** Die Regeln des Seiten-Detektivs in einer Liste (`tools/seiten-detektiv.ts`). Neue Invariante: hier eintragen. */
+import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
 import type { Regel } from './regel.ts'
 import { aboWegOhneBeleg, alleFolgenOhneGesehenBis, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './regeln-seite.ts'
 import { reiterGegenKasten } from './regeln-seite-reiter.ts'

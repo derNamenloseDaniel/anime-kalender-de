@@ -10,7 +10,7 @@ import { reiterVon } from '../../web/src/components/detail/staffel-reiter-liste.
 import { deutscheBereicheDerWege, folgeIstDeutsch } from '../../shared/folgen-flagge.ts'
 import { berlinToUtc, toIsoDate } from '../../shared/time.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
-import type { Bestand, FolgenListeKurz } from './laden.ts'
+import type { SeitenBestand as Bestand, FolgenListeKurz } from './seite-hilfen.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { jeTitel, jetztVon, tagUndUhr } from './seite-hilfen.ts'

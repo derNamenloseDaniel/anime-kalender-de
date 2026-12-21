@@ -89,6 +89,14 @@ try {
   gleich('Anbieter 27 Folgen gegen 25+2+12: die zwei übrigen Titel führt er nicht', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: staffelVon(27), staffeln: unsere(25, 2, 12) }).nichtGefuehrt].sort(), [11, 12])
   gleich('ohne Anbieterstaffeln', [...ordneNachAnbieterStaffeln({ anbieterStaffeln: undefined, staffeln: unsere(13, 2, 12) }).nichtGefuehrt], [])
 
+  /* hatGemessenesJa: Disney+ -138503, Ja Folgen 1–10; ein Staffel-Nein ohne Adresse darf den Weg nicht löschen (Issue 7671). */
+  const { hatGemessenesJa } = await import('./lib/beleg-nicht-gefuehrt.ts')
+  const jaBelege = [{ anilistId: -138503, platform: 'disneyplus', dub: true, dubRanges: [{ dub: true }] }]
+  gleich('Ja bei Disney+: gemessenes Ja gefunden', hatGemessenesJa(jaBelege, -138503, 'disneyplus'), true)
+  gleich('Ja nur bei Disney+: anderer Anbieter zählt nicht', hatGemessenesJa(jaBelege, -138503, 'netflix'), false)
+  gleich('Ja nur für diesen Titel', hatGemessenesJa(jaBelege, 5, 'disneyplus'), false)
+  gleich('Nein oder Messung ohne Ja zählt nicht', hatGemessenesJa([{ anilistId: 5, platform: 'disneyplus', available: false }, { anilistId: 5, platform: 'disneyplus', dub: false }, { anilistId: 5, platform: 'disneyplus', dubRanges: [{ dub: false }] }], 5, 'disneyplus'), false)
+
   /* sammleAmazonGti */
   const GTI = 'amzn1.dv.gti.aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
   const prime = meldung({ plattform: 'primevideo', seiten_kennung: 'B0TESTSTAFF', notiz: `Amazon-Seite B0TESTSTAFF gti=${GTI}` })

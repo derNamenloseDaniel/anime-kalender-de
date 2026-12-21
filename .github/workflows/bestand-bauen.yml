@@ -465,6 +465,9 @@ jobs:
       # Eingaben: `data/cache/` (nicht im Repo) und die Dateien, die „Meldungen einarbeiten“ (`data:pruefungen`) nur im
       # Arbeitsbaum schreibt; ein roter Bau committet sie nicht, ohne D1 ließe er sich sonst nicht nachstellen (31.10.2026).
       # Gemessen 27.10.2026: 131 MB roh, ~54 MB gepackt (Grenze 200 MB). Der Untersucher (`claude-reparatur.yml`) lädt es nach `data/`.
+      # 21.12.2026 (#7671, F182): alle Dateien direkt unter `data/` statt einer Liste. Die Liste ließ die Ausgaben der Schritte vor
+      # dem Bau weg (Zuordnung, Urteile aus D1); der rote Bau blieb zehnmal nicht nachstellbar. Dazu 106 MB roh, ~20 MB gepackt.
+      # `tools/artefakt-kette.mjs` verlangt beide Muster.
       - name: Eingaben des roten Baus als Artefakt sichern
         if: failure()
         continue-on-error: true
@@ -473,12 +476,8 @@ jobs:
           name: bau-eingaben-${{ github.run_id }}
           path: |
             data/cache
-            data/dub-confirmed.yaml
-            data/amazon-gti-belegt.json
-            data/anbieter-staffeln.json
-            data/anbieter-roh.json
-            data/meldungs-auffaelligkeiten.json
-            data/meldungen-uebernahme.json
+            data/*.json
+            data/*.yaml
             !data/cache/quittung-offen
             !data/cache/quittung-frei
           retention-days: 7

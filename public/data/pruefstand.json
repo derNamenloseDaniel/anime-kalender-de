@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-21T07:13:57.011Z",
+ "erzeugtAm": "2026-12-21T13:15:25.240Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -327,8 +327,8 @@
    "name": "Netflix",
    "plattform": "netflix",
    "gemeldet": 786,
-   "gesamt": 924,
-   "offen": 138,
+   "gesamt": 923,
+   "offen": 137,
    "ohneSeite": 13,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -421,10 +421,6 @@
      "staffeln": [
       1
      ]
-    },
-    {
-     "url": "https://www.netflix.com/title/81172267",
-     "titel": "Sonic X: The Metarex Saga"
     },
     {
      "url": "https://www.netflix.com/title/80193421",

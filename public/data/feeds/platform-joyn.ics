@@ -12,12 +12,13 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-108553-joyn@2026-12-18@anime-kalender-de
-DTSTAMP:20261220T231432Z
+DTSTAMP:20261221T094018Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
-SUMMARY:My Hero Academia: The Movie - Heroes Rising
-DESCRIPTION:Plattform: Joyn\nRelease-Art: Film\nUhrzeit noch nicht bestäti
- gt.\nDetails: https://anime-kalender.de/t/10432/
+SUMMARY:My Hero Academia: The Movie - Heroes Rising (neu bei Joyn)
+DESCRIPTION:Plattform: Joyn\nRelease-Art: Film\nDer Film ist ab diesem Tag 
+ im Angebot.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kalend
+ er.de/t/10432/
 CATEGORIES:Joyn
 END:VEVENT
 END:VCALENDAR

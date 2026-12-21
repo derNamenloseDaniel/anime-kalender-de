@@ -18,5 +18,9 @@
   {
     "satz": "Neue Erkenntnisse als `##`-Abschnitt mit Datum in die passende Datei.",
     "grund": "Aufbau der Wissensdateien geändert (Auftrag wissen-aufteilen-1612, Daniel 16.12.2026: Einstiegsdatei plus Teile ≤ 5 KB); CLAUDE.md, Abschnitt „Wissen nach Thema“, sagt es neu"
+  },
+  {
+    "satz": "ist er gerade da, frage ich zusätzlich direkt im Chat (14.10.2026);",
+    "grund": "Bewusst gestrichen: Daniel 21.12.2026 „warum fragst du? user questions sind nicht erlaubt, nur async per jetzt todo“ (PR 7695); fragen.md sagt jetzt „auch wenn er gerade da ist“"
   }
 ]

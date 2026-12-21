@@ -61,13 +61,14 @@ export function katalogBelegFehler(eintraege: KatalogBelegEintrag[]): string[] {
  * Gegen `releases.json`: eine Kennung ohne Release wirkt nirgends (tot); eine Quelle, die nicht in den `sources` ihres Releases steht,
  * belegt dort nichts. `beobachtet` hat als Quelle den Abruf, keine Terminaussage, und braucht keinen Eintrag in `sources`.
  */
-export function katalogBelegBestandFehler(eintraege: KatalogBelegEintrag[], releases: Pick<Release, 'slug' | 'sources'>[]): string[] {
+export function katalogBelegBestandFehler(eintraege: KatalogBelegEintrag[], releases: Pick<Release, 'slug' | 'sources' | 'dateMeaning'>[]): string[] {
   const nachKennung = new Map(releases.map((r) => [r.slug, r]))
   const fehler: string[] = []
   for (const e of eintraege) {
     const at = `Katalog-Release von Hand ${e.slug}`
     const r = nachKennung.get(e.slug)
     if (!r) fehler.push(`${at}: kein Release dieser Kennung in releases.json`)
+    else if (r.dateMeaning === 'available-from') fehler.push(`${at}: der Release trägt „im Angebot seit“ (dateMeaning: available-from) und ist nie ein Katalog-Release, der Beleg wirkt nicht. Sagt die Quelle einen Starttermin, die Zeile dateMeaning im Release streichen (Datenfix); sagt sie nur „ab sofort im Angebot“, den Handbeleg-Eintrag streichen`)
     else if (e.art !== 'beobachtet' && !r.sources.includes(e.url)) fehler.push(`${at}: Quelle fehlt in den sources des Releases (${e.url}); der Artikel kann aus dem Abruf gefallen sein, dann ist ein kuratierter Termin (data/curated) der Weg`)
   }
   return fehler

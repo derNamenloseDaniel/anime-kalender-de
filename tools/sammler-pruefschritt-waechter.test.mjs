@@ -159,13 +159,13 @@ erwarte('Aktion: Eingabe bauprobe fehlt', (s) => { delete s.aktionen.einreichen.
 erwarte('Aktion: Aufruf setzt QUELLEN_BAUPROBE im env des Schritts pr', (s) => { aufrufSchritt(s).env.QUELLEN_BAUPROBE = '1' }, /2 Schritte nennen QUELLEN_BAUPROBE/)
 erwarte('daten-auf-abruf.yml verlangt bauprobe nicht', (s) => { delete s.workflows['daten-auf-abruf.yml'].jobs.lauf.steps.find((x) => String(x.uses).includes('actions/einreichen')).with.bauprobe }, /verlangt nicht `bauprobe/)
 erwarte('daten-auf-abruf.yml: bauprobe false', (s) => { s.workflows['daten-auf-abruf.yml'].jobs.lauf.steps.find((x) => String(x.uses).includes('actions/einreichen')).with.bauprobe = 'false' }, /verlangt nicht `bauprobe/)
-// Ein Job mit Probebau braucht die Baufristen zusätzlich (840 s Prüfung + 900 s Fund-Bau + 600 s Basis-Bau + 420 s Rest = 46 min); ohne `bauprobe` genügen 30 min.
+// Ein Job mit Probebau braucht die Baufristen zusätzlich (840 s Prüfung + 240 s Vergleich + 900 s Fund-Bau + 600 s Basis-Bau + 420 s Rest = 50 min); ohne `bauprobe` genügen 30 min.
 const bauJob = (minuten, bauprobe) => ({ 'x.yml': { jobs: { a: { 'timeout-minutes': minuten, steps: [{ uses: './.github/actions/einreichen', with: bauprobe === undefined ? {} : { bauprobe } }] } } } })
 assert.deepEqual(pruefeFristen(bauJob(30), original.skripte[PRUEFEN], original.skripte[BAU]), [], '30 min ohne Probebau genügen')
-assert.match(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]).join(), /x\.yml: Job a \(timeout 1800 s\) lässt nach Prüfung und Vergleich samt Probebau \((2340 s)\)/, '30 min mit Probebau sind zu knapp')
-assert.deepEqual(pruefeFristen(bauJob(46, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]), [], '46 min mit Probebau: genau auf der Grenze')
-assert.match(pruefeFristen(bauJob(45, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]).join(), /samt Probebau/, '45 min: eine Minute unter der Grenze')
-assert.match(pruefeFristen(bauJob(46, 'true'), original.skripte[PRUEFEN], original.skripte[BAU].replace(/^QUELLEN_BAUBASISFRIST_STANDARD=\d+$/m, 'QUELLEN_BAUBASISFRIST_STANDARD=601')).join(), /samt Probebau/, 'Basisfrist zählt mit: 601 s sprengen 46 min')
+assert.match(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]).join(), /x\.yml: Job a \(timeout 1800 s\) lässt nach Prüfung und Vergleich samt Probebau \((2580 s)\)/, '30 min mit Probebau sind zu knapp')
+assert.deepEqual(pruefeFristen(bauJob(50, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]), [], '50 min mit Probebau: genau auf der Grenze')
+assert.match(pruefeFristen(bauJob(49, 'true'), original.skripte[PRUEFEN], original.skripte[BAU]).join(), /samt Probebau/, '49 min: eine Minute unter der Grenze')
+assert.match(pruefeFristen(bauJob(50, 'true'), original.skripte[PRUEFEN], original.skripte[BAU].replace(/^QUELLEN_BAUBASISFRIST_STANDARD=\d+$/m, 'QUELLEN_BAUBASISFRIST_STANDARD=601')).join(), /samt Probebau/, 'Basisfrist zählt mit: 601 s sprengen 50 min')
 assert.deepEqual(pruefeFristen(bauJob(30, 'false'), original.skripte[PRUEFEN], original.skripte[BAU]), [], 'bauprobe: false zählt nicht')
 assert.deepEqual(pruefeFristen(bauJob(30, 'true'), original.skripte[PRUEFEN], 'QUELLEN_BAUFRIST_STANDARD=x\n'), ['quellen-bauprobe.sh: QUELLEN_BAUFRIST_STANDARD als Zahl erwartet'], 'Baufrist nicht lesbar')
 assert.equal(original.workflows['daten-auf-abruf.yml'].jobs.lauf.steps.find((x) => String(x.uses).includes('actions/einreichen')).with.bauprobe, 'true', 'daten-auf-abruf.yml verlangt den Probebau')

@@ -784256,7 +784256,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2026-12-21T05:01:47.709Z"
+    "fetchedAt": "2026-12-21T06:15:35.446Z"
   },
   "174390": {
     "anisearchId": 19453,
@@ -883351,5 +883351,213 @@
       ]
     },
     "fetchedAt": "2026-12-20T06:02:00.188Z"
+  },
+  "221343": {
+    "anisearchId": 22172,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Katekyo Hitman Reborn! (Shin Project)",
+          "titleNative": "家庭教師ヒットマンREBORN! (新プロジェクト)",
+          "status": "Zukünftig",
+          "released": "?"
+        }
+      ],
+      "format": "Unbekannt",
+      "staff": [
+        {
+          "name": "Akira AMANO",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/khreborn_anime"
+        },
+        {
+          "name": "Khreborn Anime",
+          "url": "https://khreborn-anime.jp/"
+        }
+      ],
+      "synonyms": [
+        "Katekyo Hitman Reborn! (New Project)"
+      ]
+    },
+    "fetchedAt": "2026-12-21T06:16:02.484Z"
+  },
+  "221347": {
+    "anisearchId": 22171,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Gekijouban Dandadan",
+          "titleNative": "Gekijōban Dandadan",
+          "status": "Zukünftig",
+          "released": "2028 - ?"
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "studios": [
+        "Science SARU Inc."
+      ],
+      "staff": [
+        {
+          "name": "Yukinobu TATSU",
+          "role": "Original Work"
+        },
+        {
+          "name": "Fuuga YAMASHIRO",
+          "role": "Direction"
+        },
+        {
+          "name": "Masamichi ISHIYAMA",
+          "role": "Character Design"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/anime_dandadan"
+        },
+        {
+          "name": "Dandadan Toho Movie",
+          "url": "https://dandadan.toho-movie.jp/"
+        }
+      ],
+      "synonyms": [
+        "Dan Da Dan: The Movie",
+        "Dan Da Dan: Der Film"
+      ]
+    },
+    "fetchedAt": "2026-12-21T06:16:09.236Z"
+  },
+  "221348": {
+    "anisearchId": 22096,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Gekijouban Spy × Family Dai 2-dan",
+          "titleNative": "Gekijōban Spy × Family Dai 2-dan",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "format": "Film",
+      "episodes": 1,
+      "season": "Winter 2026/27",
+      "staff": [
+        {
+          "name": "Tatsuya ENDOU",
+          "role": "Original Work"
+        }
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/spyfamily_anime"
+        },
+        {
+          "name": "X",
+          "url": "https://x.com/spyfamily_en"
+        }
+      ],
+      "synonyms": [
+        "Spy × Family Film 2",
+        "Spy x Family Film 2",
+        "Spy × Family: Movie 2",
+        "Spy x Family: Movie 2",
+        "Gekijouban Spy x Family Dai 2-dan"
+      ]
+    },
+    "fetchedAt": "2026-12-21T06:16:15.994Z"
+  },
+  "221350": {
+    "anisearchId": 22175,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Ao Ashi Dai 2 Ki (Dai 2 Cour)",
+          "titleNative": "アオアシ 第2期（第2クール）",
+          "status": "Zukünftig",
+          "released": "04.2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "season": "Frühling 2027",
+      "studios": [
+        "TMS Entertainment Co., Ltd."
+      ],
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/aoashi_pr"
+        },
+        {
+          "name": "Aoashi Pr",
+          "url": "https://aoashi-pr.com/"
+        }
+      ],
+      "synonyms": [
+        "Aoashi Season 2 (2027)",
+        "Aoashi Season 2 (Cour 2)"
+      ]
+    },
+    "fetchedAt": "2026-12-21T06:16:22.736Z"
+  },
+  "221356": {
+    "anisearchId": 22177,
+    "streams": [],
+    "info": {
+      "languages": [
+        {
+          "language": "Japanisch",
+          "title": "Tank Chair: Sensha Isu Season 2",
+          "titleNative": "TANK CHAIRー戦車椅子ー Season 2",
+          "status": "Zukünftig",
+          "released": "2027 - ?"
+        }
+      ],
+      "issues": [
+        "Episodenanzahl: vorläufige Schätzung"
+      ],
+      "format": "TV-Serie",
+      "episodes": 12,
+      "episodesEstimated": true,
+      "adaptedFrom": "Manga",
+      "websites": [
+        {
+          "name": "X",
+          "url": "https://x.com/anime_tankchair"
+        },
+        {
+          "name": "Tankchair Anime",
+          "url": "https://www.tankchair-anime.com/"
+        }
+      ],
+      "synonyms": [
+        "Tank Chair: Season 2",
+        "Tank Chair: Staffel 2"
+      ]
+    },
+    "fetchedAt": "2026-12-21T06:16:29.493Z"
   }
 }

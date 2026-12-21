@@ -232,6 +232,19 @@ jobs:
           run-id: ${{ github.event.workflow_run.id || inputs.lauf_id }}
           github-token: ${{ github.token }}
 
+      # Der rote Stand selbst (#7671): `data/` oben ist der Stand VOR dem Lauf (der Bau-Lauf nimmt seine Ausgabe vor dem Hochladen zurück);
+      # was der Lauf geschrieben hat und der gebaute Bestand liegen in `bau-rot/`, mit denselben Pfaden. Nicht über `data` laden.
+      - name: Roten Stand des Baus laden
+        id: bau_rot
+        if: steps.noch_da.outputs.weiter == 'ja' && steps.dedupe.outputs.claude != 'nein'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: bau-rot-${{ github.event.workflow_run.id || inputs.lauf_id }}
+          path: bau-rot
+          run-id: ${{ github.event.workflow_run.id || inputs.lauf_id }}
+          github-token: ${{ github.token }}
+
       - uses: anthropics/claude-code-action@v1
         if: steps.noch_da.outputs.weiter == 'ja' && steps.dedupe.outputs.claude != 'nein'
         with:
@@ -260,6 +273,11 @@ jobs:
             Lauf-Nummer: ${{ github.event.workflow_run.id || inputs.lauf_id }}
             Protokoll: gh run view ${{ github.event.workflow_run.id || inputs.lauf_id }} --repo ${{ github.repository }} --log-failed
             ${{ steps.dedupe.outputs.hinweis }}
+
+            **Roter Stand des Baus:** Liegt der Ordner `bau-rot/` im Arbeitsverzeichnis, steht dort der Stand des roten Laufs: die Dateien,
+            die der Bau-Lauf geschrieben und danach zurückgenommen hat (Pfade wie im Repo), `bau-rot/public/data/` (der gebaute Bestand,
+            der die Prüfung rot machte) und `bau-rot/bestand-pruefung.txt`. `data/` ist dagegen der Stand VOR dem Lauf. Stelle den Fehler
+            mit `bau-rot/` über `data/` nach (Kopie, nie ins Repo übernehmen); fehlt der Ordner, gilt das Übliche.
 
             **Zwei Arten von Läufen kommen hier an, und sie verlangen
             Verschiedenes.**

@@ -483,6 +483,19 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      # Der ROTE Stand (#7671, 21.12.2026): „Änderungen committen“ (`tools/commit-data.sh`) setzt im Bau-Lauf alles auf HEAD zurück, bevor
+      # das Artefakt oben entsteht; `bau-eingaben-` zeigt darum den Stand vor dem Lauf. Vor der Rücknahme kopiert `bau_rot_sichern`
+      # die zurückgenommenen Dateien, `public/data` und das Prüfprotokoll nach `${RUNNER_TEMP}/bau-rot`. Der Untersucher lädt beide Artefakte.
+      - name: Roten Stand des Baus als Artefakt sichern
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: bau-rot-${{ github.run_id }}
+          path: ${{ runner.temp }}/bau-rot
+          retention-days: 7
+          if-no-files-found: ignore
+
       # Rot durch einen schon gepushten Sammler-Commit (31.10.2026: 12 h): `bau_lauf_zuruecknehmen` nimmt nur die Ausgabe dieses Laufs
       # zurück, nie einen Commit auf main. Hier gehen die Dateien der Sammler-Commits seit dem letzten grünen Bau auf deren Stand
       # zurück; wird der Bau damit grün, kommt das als eigener Commit nach main, sonst bleibt alles wie es war. Der Lauf bleibt rot.

@@ -181,6 +181,8 @@ const verdrahtung = async () => {
       selbstGesammelt: new Set(),
       SELBST_LISTE_WARTEN: 20000,
       akNetflixListeWarten: k.akNetflixListeWarten,
+      akNetflixAbrufbar: () => false,
+      nichtDaTun: {},
       akNetflixBericht: { seitenmerkmale: () => merkmale },
       spur: () => {},
       selbstUebersprungen: new Map(),

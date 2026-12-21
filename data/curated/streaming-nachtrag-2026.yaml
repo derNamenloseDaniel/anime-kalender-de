@@ -129,7 +129,6 @@
   platform: netflix
   platformUrl: https://www.netflix.com/title/81991076
   releaseType: batch
-  dateMeaning: available-from
   schedule: { firstEpisodeDate: "2026-11-26", episodeCount: 12 }
   sources:
     - https://www.anime2you.de/news/1043399/fool-night-netflix-termin/

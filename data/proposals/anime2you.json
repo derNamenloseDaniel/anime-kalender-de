@@ -1,14 +1,29 @@
 {
-  "scrapedAt": "2026-12-20T23:01:52.292Z",
+  "scrapedAt": "2026-12-21T01:02:23.011Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 4,
+    "schon in einem Rubrik-Feed gelesen": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Bis zu 89 % Rabatt: Große Feelgood-Anime-Aktion im AKIBA PASS SHOP",
+      "articleUrl": "https://www.anime2you.de/news/1087126/akiba-pass-feelgood-anime-rabattaktion/",
+      "publishedAt": "2026-12-21",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-21",
+          "context": "rz & Feelgood«. Zahlreiche Anime- und Merchandise-Artikel sind nur am 21. Dezember 2026 bis 23:59 Uhr besonders günstig erhältlich. 76 Produ"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Nur heute: Zahlreiche »Dangers in My Heart«-Produkte zu Sonderpreisen",
       "articleUrl": "https://www.anime2you.de/news/1087117/akiba-pass-shop-dangers-in-my-heart-aktion/",

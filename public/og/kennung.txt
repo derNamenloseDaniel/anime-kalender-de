@@ -240,6 +240,7 @@ auto-158927-disc 91d069ceee
 auto-1638-primevideo 3490c9968a
 auto-164-disc 462705ef6b
 auto-16498-primevideo 9c0d32090f
+auto-165159-rtlplus-staffel-3 0104334ca5
 auto-165159-tv-toggo-plus 635f812453
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 012a9b0bfe
@@ -364,7 +365,7 @@ auto-a2y-21500-tv-prosieben-maxx 6b42fbb2da
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
-auto-a2y-3231-aniverse e32f1f80f7
+auto-a2y-3231-aniverse 8fc476531a
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-759-tv-zdfneo 1d77613a7d
 auto-a2y-8373-primevideo 017b7a0ff1
@@ -483,7 +484,7 @@ date-a-bullet-dead-or-bullet-blu-ray-2022-02-07 f8bfdc9ff8
 date-a-bullet-nightmare-or-queen-blu-ray-2022-02-07 f8bfdc9ff8
 dealing-with-mikadono-sisters-is-a-breeze-crunchyroll-de-2025-08-06 ec466e8f1e
 death-march-to-the-parallel-world-rhapsody-crunchyroll-de-2019-09-11 3719462a71
-death-note-crunchyroll-de-2025-05-15 3c650d0ddf
+death-note-crunchyroll-de-2025-05-16 9a5b42d082
 deca-dence-crunchyroll-de-2022-05-25 d27398c644
 deep-insanity-the-lost-child-crunchyroll-de-2022-12-20 f7d1c55eef
 demon-slayer-entertainment-district-arc-primevideo 7bbd82f991
@@ -509,7 +510,7 @@ detektiv-conan-folge-151-235-crunchyroll d69aa57a54
 detektiv-conan-folge-484-486-crunchyroll cf77281fc5
 detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
-devils-crest-primevideo 45fa9a90e5
+devils-crest-primevideo bc997a299c
 die-biene-maja-staffel-1-rtlplus 6285508d09
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-03 0d0e504800
 die-tagebuecher-der-apothekerin-crunchyroll-de-2023-11-18 c29f0620c7
@@ -574,7 +575,6 @@ hells-paradise-s1-joyn 496df1b1fe
 hensuki-are-you-willing-to-fall-in-love-with-a-pervert-as-long-as-she-2021-10-22 17a4fb3f26
 honey-lemon-soda-crunchyroll-de-2025-01-29 d57eb62262
 honey-lemon-soda-disneyplus 5040b6c6dc
-how-heavy-are-the-dumbbells-you-lift-crunchyroll-de-2021-12-16 56420d223f
 hybrid-heart-magias-academy-ataraxia-crunchyroll-de-2022-12-01 824a4f154d
 i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-2023-05-01 728747a6c5
 i-ll-become-a-villainess-who-goes-down-in-history-crunchyroll-de-2024-10-22 b0895d9450
@@ -603,7 +603,6 @@ jujutsu-kaisen-2026-12-04 1ee68ae286
 jujutsu-kaisen-2027-05-07 bc5ada9a97
 jujutsu-kaisen-hidden-inventory-premature-death-blu-ray 0d66149da8
 junge-und-das-biest-ultimate-edition 5f2e04c0cb
-k-on-extrafolge-livemusik-klub-crunchyroll-de-2021-03-17 ec8aec0d25
 k-on-plaene-crunchyroll-de-2021-03-17 7d3319901e
 kabaneri-of-the-iron-fortress-crunchyroll-de-2019-11-01 64323c7677
 kaiju-no8-mission-recon-steelbook bd2792a701

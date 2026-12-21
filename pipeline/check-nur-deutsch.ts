@@ -2,6 +2,9 @@
  * Wächter (Daniel, 26.11.2026): „OmU is not allowed to be displayed anywhere, omu is only allowed in our data.“
  * Jede Ableitung für die Oberfläche bekommt eine OmU-Fixture und darf sie nicht zeigen: Kalendertermine, ICS, Wege-Pillen im Panel,
  * News, Hinweise und die Texte der Oberfläche. Zweiter Teil: ein veralteter Ankündigungs-Hinweis (Black Clover Staffel 2) bricht die Prüfung.
+ * **Eine Ausnahme, von Daniel am 20.12.2026 ausdrücklich verlangt** (Auftrag Pillen-Umbau, Teil 1, Punkt 4: „Kein Deutsch: eigenes deutliches Schild ‚Nur OmU‘“):
+ * der Text `detail.statusNurOmu` an der durchgestrichenen Ausgabe ohne Deutsch (`ausgabePillen`, Prime-Kanal ohne deutschen Ton). Er ist die einzige Stelle;
+ * der Wächter unten sichert, dass der Schlüssel nirgends sonst steht. Wege, die nur Untertitel tragen, zeigt die Seite weiter nie (`wegeOhneNurUntertitel`).
  * Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'
@@ -78,6 +81,14 @@ for (const datei of ['../web/src/lib/i18n.tsx', '../web/src/lib/i18n-spaet.ts', 
 }
 for (const m of text('../worker/src/mail-abschnitte.ts').split('\n').filter((z) => /return `/.test(z) && WORT.test(z))) treffer.push(`mail: ${m.trim().slice(0, 90)}`)
 pruefe('Kein Übersetzungstext und kein Mailsatz nennt OmU, Untertitel oder Originalton', treffer.length === 0, treffer)
+{
+  /* Die Ausnahme „Nur OmU“ (20.12.2026) steht nur an der Ausgabe-Pille ohne Deutsch: jede andere Fundstelle des Schlüssels oder des Schild-Werts `nurOmu` bricht. */
+  const stellen = ['../web/src/components/detail/wege-zeilen.tsx', '../web/src/components/detail/pille.tsx', '../web/src/components/detail/antwort-kasten-teile.tsx', '../web/src/components/detail/termin-zeile.tsx'].flatMap((d) =>
+    text(d).split('\n').filter((z) => /statusNurOmu|["']nurOmu["']/.test(z) && !/^\s*(\/\*|\*|\/\/)/.test(z)).map((z) => `${d.split('/').pop()}: ${z.trim().slice(0, 80)}`))
+  const ausserhalb = stellen.filter((s) => !s.startsWith('pille.tsx'))
+  const erlaubt = ausserhalb.filter((s) => s.startsWith('wege-zeilen.tsx') && s.includes('art="nurOmu"'))
+  pruefe('„Nur OmU“: der Wert steht in den Pillen nur einmal, an der Ausgabe ohne Deutsch (ausgabePillen)', erlaubt.length === 1 && ausserhalb.length === 1, stellen)
+}
 
 console.log('Veraltete Hinweise (Black Clover Staffel 2):')
 const bc = release('black-clover-s2-crunchyroll', { sprache: 'omu', hinweis: 'Crunchyroll zeigt die Staffel ab dem 03.10.2026 mit Untertiteln. Die deutsche Synchro ist angekündigt, ihr Termin noch offen.' })

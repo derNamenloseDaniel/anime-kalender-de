@@ -10,7 +10,7 @@ import { DubStatus, KopfSagtOffen, Pille } from '../web/src/components/detail/pi
 import { pilleIstVollDeutsch, schildSichtbar, teilweiseBereich, type SchildArt } from '../web/src/components/detail/pille-schild.ts'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { pillenName, shopName } from '../web/src/components/detail/pille-name.ts'
-import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
+import { discZeilen, streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
 import type { StreamLink, Title } from '../shared/types.ts'
@@ -68,10 +68,10 @@ pruefe('Terminzeile mit deutscher Fassung zählt als deutsch', pilleIstVollDeuts
 console.log('\nVerdrahtung (echte Zeilen und echter Kasten):')
 const tr = translate as never
 const netflix = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/1', zugang: 'abo', dub: true, ...extra }) as StreamLink
-const kastenVon = (streams: StreamLink[], extra: Partial<Title> = {}): string => {
+const kastenVon = (streams: StreamLink[], extra: Partial<Title> = {}, folgen = '', staffeln?: [number, number][]): string => {
   const titel = { id: 900004, slug: 'z', format: 'TV', episodes: 12, jpYear: 2025, streams, watchLinks: [], ...extra } as unknown as Title
   const sortiert = sortiereNachZugang({ title: titel })
-  const pillen = streamZeilen({ sortiertNachZugang: sortiert, title: titel, t: tr, today: '2026-12-20', folgenAngabeFuer: () => '', dubZeilen: () => [], releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [] })
+  const pillen = streamZeilen({ sortiertNachZugang: sortiert, title: titel, t: tr, today: '2026-12-20', folgenAngabeFuer: () => folgen, dubZeilen: () => [], releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [], staffeln })
   const T = (k: string, v?: Record<string, string | number>) => (translate as (k: string, v?: Record<string, string | number>) => string)(k, v)
   return renderToStaticMarkup(createElement(KastenPillen, { pillen, mitBereichen: true, gruppeVon: () => 'abo' as const, kostenlosKopf: undefined, T }))
 }
@@ -85,6 +85,26 @@ const nurOmu = kastenVon([netflix({ dubRanges: [r(1, 12, true)] })], { ausgabenO
 pruefe('Ausgabe ohne Deutsch: Schild „Nur OmU“, durchgestrichen, ohne „ohne DE“ in der Zeile', nurOmu.includes('Nur OmU') && nurOmu.includes('line-through') && !nurOmu.includes('ohne DE'), nurOmu.replace(/<[^>]+>/g, ' ').slice(0, 250))
 const kanal = kastenVon([{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0KANAL', kanal: 'Crunchyroll', zugang: 'abo' } as StreamLink])
 pruefe('Prime-Kanal: sichtbar „Crunchyroll-Kanal“, voller Name im Hinweis und für Screenreader', kanal.includes('Crunchyroll-Kanal') && kanal.includes('sr-only') && kanal.includes('Prime Video (Crunchyroll)'), kanal.replace(/<[^>]+>/g, ' ').slice(0, 250))
+
+/* Auflage 3 des Prüfers: die zweite Zeile wiederholt den Bereich des Schilds nicht; mit Staffelzählung bleibt sie. */
+const zaehle = (m: string, was: string): number => m.replace(/<[^>]+>/g, ' ').split(was).length - 1
+const ohneStaffel = kastenVon([netflix({ dubRanges: [r(1, 5, true), r(6, 12, false)] })], {}, 'Fg. 1–5')
+pruefe('teilweise: „Fg. 1–5“ steht einmal (im Schild), die zweite Zeile wiederholt es nicht', zaehle(ohneStaffel, 'Fg. 1–5') === 1 && ohneStaffel.includes('Deutsch Fg. 1–5'), ohneStaffel.replace(/<[^>]+>/g, ' ').slice(0, 200))
+const vollMitFolgen = kastenVon([netflix({ dubRanges: [r(1, 12, true)] })], {}, 'Fg. 1–12')
+pruefe('voll deutsch: die Folgenangabe bleibt in der zweiten Zeile', zaehle(vollMitFolgen, 'Fg. 1–12') === 1 && !vollMitFolgen.includes('data-schild'), vollMitFolgen.replace(/<[^>]+>/g, ' ').slice(0, 200))
+const mitStaffel = kastenVon([netflix({ dubRanges: [r(1, 5, true), r(6, 12, false)] })], { episodes: 12 }, 'Fg. 1–5', [[1, 1, 12]] as never)
+pruefe('teilweise mit Staffelzählung: die Zeile mit der Staffel bleibt neben dem Schild', mitStaffel.replace(/<[^>]+>/g, ' ').includes('Staffel') && mitStaffel.includes('Deutsch Fg. 1–5'), mitStaffel.replace(/<[^>]+>/g, ' ').slice(0, 250))
+
+/* Auflage 4: Kaufwege (Disc-Spalte) behandeln ein nur zum Teil deutsches Angebot wie die Anbieter-Pillen. */
+const kaufwege = (dubRanges: { from: number; to: number; dub: boolean }[]): string => {
+  const titel = { id: 900005, slug: 'k', format: 'TV', episodes: 12, jpYear: 2025, streams: [], watchLinks: [{ name: 'Amazon', url: 'https://www.amazon.de/dp/B0KAUF', kind: 'buy', dubRanges }] } as unknown as Title
+  const zeilen = discZeilen({ sortiertNachZugang: sortiereNachZugang({ title: titel }), title: titel, t: tr, today: '2026-12-20', folgenAngabeFuer: () => 'Fg. 1–5', discAusgaben: [], discReleases: [] })
+  return renderToStaticMarkup(createElement(KastenPillen, { pillen: zeilen, mitBereichen: true, gruppeVon: () => 'kauf' as const, kostenlosKopf: undefined, T: (k: string) => (translate as (k: string) => string)(k) }))
+}
+const kaufTeil = kaufwege([r(1, 5, true), r(6, 12, false)])
+pruefe('Kaufweg nur zum Teil deutsch: Schild „Deutsch Fg. 1–5“, kein Satz „alle mit deutscher Synchro“, Bereich nicht doppelt', kaufTeil.replace(/<[^>]+>/g, ' ').includes('Deutsch Fg. 1–5') && !kaufTeil.includes('deutscher Synchro') && zaehle(kaufTeil, 'Fg. 1–5') === 1, kaufTeil.replace(/<[^>]+>/g, ' ').slice(0, 250))
+const kaufVoll = kaufwege([r(1, 12, true)])
+pruefe('Kaufweg ganz deutsch: kein Schild, der Kasten sagt „mit deutscher Synchro“', !kaufVoll.includes('data-schild') && kaufVoll.includes('mit deutscher Synchro'), kaufVoll.replace(/<[^>]+>/g, ' ').slice(0, 250))
 
 console.log('\nName der Kanal-Pille:')
 pruefe('Kanal: „<Kanal>-Kanal“, voll mit Klammer', pillenName('Prime Video', 'ADN').kurz === 'ADN-Kanal' && pillenName('Prime Video', 'ADN').voll === 'Prime Video (ADN)')

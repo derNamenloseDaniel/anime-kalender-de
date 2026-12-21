@@ -146,7 +146,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
       /* Nur zum Teil deutsch: das Schild nennt den Bereich, die zweite Zeile wiederholt ihn nicht (Daniel, 20.12.2026). */
       const teil = istVollDeutsch(art) ? teilweiseBereich(s.dubRanges, title.episodes, deutschAbgeschlossen(title, releases, today)) : undefined
       const staffelText = staffelAngabe(staffeln, s, releases, today, t)
-      const { unten, ab } = pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil && !staffelText ? '' : folgenAngabe, today, t, staffelAngabe: staffelText })
+      const { unten, ab } = pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil ? '' : folgenAngabe, today, t, staffelAngabe: staffelText })
       const beleg = { herkunft: s.herkunft, stand: s.dubQuelle === 'justwatch' ? s.dubStand : undefined, beleg: s.dubBeleg }
       return (
         <Pille
@@ -298,7 +298,12 @@ function kaufwegPillen({ sortiertNachZugang, t, folgenAngabeFuer, discAusgaben }
   return sortiertNachZugang.flatMap(({ shops }) =>
     shops
       .filter((g) => !(g.shop === 'aniSearch' && discAusgaben.length))
-      .map((g) => (
+      .map((g) => {
+        const ranges = g.eintraege[0].dubRanges
+        const deutsch = Boolean(ranges?.some((r) => r.dub))
+        /* Wie an den Anbieter-Pillen: nur zum Teil deutsch (Folgen ohne Ton am Weg) trägt das Schild mit Bereich; die zweite Zeile wiederholt ihn nicht. Die Folgenzahl des Titels ist hier unbekannt, ein laufender Titel zählt nicht als „teilweise“. */
+        const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined
+        return (
         <Pille
           key={g.shop + g.eintraege[0].url}
           name={g.shop}
@@ -306,17 +311,18 @@ function kaufwegPillen({ sortiertNachZugang, t, folgenAngabeFuer, discAusgaben }
           unten={
             g.eintraege.length > 1
               ? t('where.angebote', { count: g.eintraege.length })
-              : g.eintraege[0].dubRanges?.length
-                ? folgenAngabeFuer({ dubRanges: g.eintraege[0].dubRanges }) || undefined
+              : ranges?.length && !teil
+                ? folgenAngabeFuer({ dubRanges: ranges }) || undefined
                 : undefined
           }
-          vollDeutsch={Boolean(g.eintraege[0].dubRanges?.some((r) => r.dub))}
-          status={g.eintraege[0].dubRanges?.some((r) => r.dub) ? <DubStatus art="belegt" /> : undefined}
+          vollDeutsch={deutsch && !teil}
+          status={deutsch ? <DubStatus art="belegt" teilweise={teil} /> : undefined}
           /* Der Weg trägt die Farbe seines Anbieters; aniSearch bekommt die Silberscheibe. */
           farbe={farbeZuAnbieter(g.shop)}
           icon={anbieterDatei(g.shop) ? <AnbieterIcon was={g.shop} /> : <DiscZeichen />}
         />
-      )),
+        )
+      }),
   )
 }
 

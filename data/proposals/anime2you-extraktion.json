@@ -1906,6 +1906,11 @@
       "am": "2026-11-20",
       "vorschlaege": 0
     },
+    "1072623": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Neuheit in Japan, kein Preisaktion"
+    },
     "1072695": {
       "am": "2026-11-20",
       "vorschlaege": 0
@@ -3526,6 +3531,11 @@
       "vorschlaege": 0,
       "grund": "nur japanische Starttermine, Simulcast offen"
     },
+    "1084130": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Figur-Release in Japan, kein Preisaktion"
+    },
     "1084150": {
       "am": "2026-12-12",
       "vorschlaege": 3
@@ -4025,9 +4035,19 @@
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung 2027, kein Deutschlandbezug"
     },
+    "1087553": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
+    },
+    "1087782": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Realverfilmung, kein Anime/Animation"
     },
     "1087794": {
       "am": "2026-12-20",
@@ -4090,6 +4110,20 @@
       "vorschlaege": 0,
       "grund": "japanischer Kinostart, Deutschlandstart offen"
     },
+    "1088023": {
+      "am": "2026-12-21",
+      "vorschlaege": 1
+    },
+    "1088054": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Crowdfunding-Event in Japan, kein Deutschland-Bezug"
+    },
+    "1088095": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088120": {
       "am": "2026-12-20",
       "vorschlaege": 0,
@@ -4097,6 +4131,11 @@
     },
     "1088126": {
       "am": "2026-12-20",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1088132": {
+      "am": "2026-12-21",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
@@ -4111,6 +4150,30 @@
     "1088255": {
       "am": "2026-12-20",
       "vorschlaege": 15
+    },
+    "1088321": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1088323": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Kartenturnier, kein Streaming-/Kino-/Synchro-Termin"
+    },
+    "1088329": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "Staffel 2 nur japanisch, Simulcast unbestätigt"
+    },
+    "1088361": {
+      "am": "2026-12-21",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Sendetermin, kein deutscher Termin"
+    },
+    "1088372": {
+      "am": "2026-12-21",
+      "vorschlaege": 4
     }
   },
   "vorschlaege": [
@@ -30538,6 +30601,123 @@
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
       "veroeffentlicht": "2026-12-20",
       "gelesenAm": "2026-12-20"
+    },
+    {
+      "titel": "Wie Verhext",
+      "zitat": "Der rund 103-minütige Film »Wie Verhext« entstand in den Walt Disney Animation Studios und ist seit dem 26. November 2026 in den deutschen Kinos zu sehen.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-26",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1088023",
+      "artikel": "»Sailor Moon« inspirierte Disneys neuesten Kinofilm »Wie Verhext«",
+      "quelle": "https://www.anime2you.de/news/1088023/sailor-moon-inspirierte-disneys-neuesten-kinofilm/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-21"
+    },
+    {
+      "titel": "DRAMAtical Murder",
+      "zitat": "»DRAMAtical Murder« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-21"
+    },
+    {
+      "titel": "Gunslinger Girl: Il Teatrino",
+      "zitat": "»Gunslinger Girl: Il Teatrino« Episoden: 13 + 2 OVAs (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-21"
+    },
+    {
+      "titel": "Motto To Love-Ru: Trouble",
+      "zitat": "»Motto To Love-Ru: Trouble« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-21"
+    },
+    {
+      "titel": "The Irregular at Magic High School – Staffel 2",
+      "zitat": "»The Irregular at Magic High School« – Staffel 2 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-21"
     }
   ]
 }

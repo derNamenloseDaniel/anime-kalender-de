@@ -364,7 +364,7 @@ auto-a2y-21500-tv-prosieben-maxx 6b42fbb2da
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-2571-primevideo 017b7a0ff1
 auto-a2y-2836-primevideo 4a0a19b4c5
-auto-a2y-3231-aniverse e32f1f80f7
+auto-a2y-3231-aniverse 8fc476531a
 auto-a2y-60-aniverse 875a1b2096
 auto-a2y-759-tv-zdfneo 1d77613a7d
 auto-a2y-8373-primevideo 017b7a0ff1
@@ -509,7 +509,7 @@ detektiv-conan-folge-151-235-crunchyroll d69aa57a54
 detektiv-conan-folge-484-486-crunchyroll cf77281fc5
 detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
-devils-crest-primevideo 45fa9a90e5
+devils-crest-primevideo bc997a299c
 die-biene-maja-staffel-1-rtlplus 6285508d09
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-03 0d0e504800
 die-tagebuecher-der-apothekerin-crunchyroll-de-2023-11-18 c29f0620c7

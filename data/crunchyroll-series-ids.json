@@ -1,5 +1,5 @@
 {
-  "aufgeloestAm": "2026-12-20T15:02:11.501Z",
+  "aufgeloestAm": "2026-12-21T05:21:33.491Z",
   "adressen": {
     "http://www.crunchyroll.com/de/a-place-further-than-the-universe": {
       "seriesId": "GYK541EPR",
@@ -2880,8 +2880,8 @@
       "ziel": "aus der Suche im deutschen Katalog"
     },
     "https://www.crunchyroll.com/de/street-fighter-ii-the-animated-movie": {
-      "ziel": "https://www.crunchyroll.com/de/street-fighter-ii-the-animated-movie?__cf_chl_rt_tk=uYqKevhLuVqJS6gDgr.vejpoQZpEUyFTWIDyCixgPm8-1795411067-1.0.1.1-Qs3pdJF2rmNcUbJ8CwMQpN7TbDQIzn.kqT9Akca3bjk",
-      "geprueftAm": "2026-11-23",
+      "ziel": "https://www.crunchyroll.com/de/street-fighter-ii-the-animated-movie?__cf_chl_rt_tk=Cpc-K0SqEmNKoRwmvfL2-xBZKxC5Ln6E71o0CwaqroPyT87gjxdMLXqN49MfLvy_ujGClYQ5Vuv5Fw5ccvfvINqyoyk0E6UQ389QWkD7k8xC2GQIyhRvI96xzTBSvSiGSm5CZ8Zsq4uRreWNOAP2eFolR1gY1S8",
+      "geprueftAm": "2026-12-21",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-1-der-tickende-wolkenkratzer-unbekannt-810163": {
@@ -4049,8 +4049,8 @@
       "geprueftAm": "2026-11-04"
     },
     "https://www.crunchyroll.com/de/strike-witches": {
-      "ziel": "https://www.crunchyroll.com/de/strike-witches?__cf_chl_rt_tk=cZLQevBqKwM5p8y2J.IV96NAvFzY_kxySSUG0hB4rfM-1795411073-1.0.1.1-OgkcDRUITLeNY6dhdfQ6qqaCI1iXRSQmKwvLGgc8Sys",
-      "geprueftAm": "2026-11-23",
+      "ziel": "https://www.crunchyroll.com/de/strike-witches?__cf_chl_rt_tk=CiBJi4CWKKPJy76Hj3d-7YpXuFkB0qqkghO-MR91gwb8ifcbFHF3_vO6c1mLxcpiGCZwY2RbUoLv_brWnjQ0tdHKEf3do04jCyUKfhz9pfyzVKfRJq_vzK9wzS1NjTJ9r3VMIUxo1WdEiLBNIM9yC7JoyombwBU",
+      "geprueftAm": "2026-12-21",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "http://www.crunchyroll.com/strike-witches": {
@@ -4072,6 +4072,11 @@
       "seriesId": "GNVHKNGVD",
       "ziel": "https://www.crunchyroll.com/de/watch/GG1UX29JX",
       "geprueftAm": "2026-11-30"
+    },
+    "https://www.crunchyroll.com/de/": {
+      "ziel": "https://www.crunchyroll.com/de/?__cf_chl_rt_tk=CqkGWITk8Wh8mwsE-iKTgQsZ_n2nrCBjVfnzaedOijJAhHMw3v_wuBejkynxlyqXVMzn5fplMBPsbo-mTLhCk8N6AabvGI8onyKcr7svcQ9rgfTAri_OWyOWaVKrNfe888LJSfEyZijOiGfXLAj1tnWdvj0USUU",
+      "geprueftAm": "2026-12-21",
+      "fehler": "keine Serienkennung hinter dieser Adresse"
     }
   }
 }

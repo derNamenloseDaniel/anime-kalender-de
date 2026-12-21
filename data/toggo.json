@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2026-12-21T00:19:29.151Z",
+  "geholtAm": "2026-12-21T04:11:30.006Z",
   "katalog": [
     {
       "id": "VSE179",
@@ -1946,24 +1946,6 @@
       "frei": true
     },
     {
-      "id": "VSE320",
-      "uname": "grizzy--die-lemminge-vse320",
-      "titel": "Grizzy & die Lemminge",
-      "figuren": [
-        "grizzy--die-lemminge"
-      ],
-      "frei": true
-    },
-    {
-      "id": "VSE231",
-      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
-      "titel": "Grizzy & die Lemminge - Kurze Clips",
-      "figuren": [
-        "grizzy--die-lemminge"
-      ],
-      "frei": true
-    },
-    {
       "id": "VSE362",
       "uname": "die-patrick-star-show-vse362",
       "titel": "Die Patrick Star Show",
@@ -2295,6 +2277,24 @@
         "toggo-liga-pty632"
       ],
       "frei": false
+    },
+    {
+      "id": "VSE320",
+      "uname": "grizzy--die-lemminge-vse320",
+      "titel": "Grizzy & die Lemminge",
+      "figuren": [
+        "grizzy--die-lemminge"
+      ],
+      "frei": true
+    },
+    {
+      "id": "VSE231",
+      "uname": "grizzy--die-lemminge--kurze-clips-vse231",
+      "titel": "Grizzy & die Lemminge - Kurze Clips",
+      "figuren": [
+        "grizzy--die-lemminge"
+      ],
+      "frei": true
     }
   ],
   "masse": {

@@ -75,21 +75,21 @@ function aufrufZeilen(text, name) {
  */
 export function rotVerstoesse(bauen, reparatur, commitData) {
   const fehler = []
-  const hoch = schritteMit(bauen, UPLOAD, ROT_VORSATZ)
-  const runter = schritteMit(reparatur, DOWNLOAD, ROT_VORSATZ)
-  if (hoch.length !== 1) fehler.push(`bestand-bauen: ${hoch.length} Upload-Schritte mit Namen ${ROT_VORSATZ}…, erwartet 1`)
-  if (runter.length !== 1) fehler.push(`claude-reparatur: ${runter.length} Download-Schritte mit Namen ${ROT_VORSATZ}…, erwartet 1`)
-  if (hoch.length === 1) {
-    const [auf] = hoch
-    if (auf.with.name !== `${ROT_VORSATZ}\${{ github.run_id }}`) fehler.push(`Upload-Name ${auf.with.name} ist nicht ${ROT_VORSATZ}\${{ github.run_id }}`)
-    if (String(auf.with.path ?? '').trim() !== ROT_QUELLE) fehler.push(`Upload-path ${auf.with.path} ist nicht ${ROT_QUELLE} (dorthin kopiert commit-data.sh)`)
+  const rotHoch = schritteMit(bauen, UPLOAD, ROT_VORSATZ)
+  const rotRunter = schritteMit(reparatur, DOWNLOAD, ROT_VORSATZ)
+  if (rotHoch.length !== 1) fehler.push(`bestand-bauen: ${rotHoch.length} Upload-Schritte mit Namen ${ROT_VORSATZ}…, erwartet 1`)
+  if (rotRunter.length !== 1) fehler.push(`claude-reparatur: ${rotRunter.length} Download-Schritte mit Namen ${ROT_VORSATZ}…, erwartet 1`)
+  if (rotHoch.length === 1) {
+    const [rotAuf] = rotHoch
+    if (rotAuf.with.name !== `${ROT_VORSATZ}\${{ github.run_id }}`) fehler.push(`Upload-Name ${rotAuf.with.name} ist nicht ${ROT_VORSATZ}\${{ github.run_id }}`)
+    if (String(rotAuf.with.path ?? '').trim() !== ROT_QUELLE) fehler.push(`Upload-path ${rotAuf.with.path} ist nicht ${ROT_QUELLE} (dorthin kopiert commit-data.sh)`)
   }
-  if (runter.length === 1) {
-    const [ab] = runter
+  if (rotRunter.length === 1) {
+    const [rotAb] = rotRunter
     const lauf = '${{ github.event.workflow_run.id || inputs.lauf_id }}'
-    if (ab.with.name !== `${ROT_VORSATZ}${lauf}`) fehler.push(`Download-Name ${ab.with.name} nennt nicht den Bau-Lauf (${lauf})`)
-    if (ab.with['run-id'] !== lauf) fehler.push(`Download-run-id ${ab.with['run-id']} ist nicht ${lauf}`)
-    const ziel = String(ab.with.path ?? '').replace(/\/+$/, '')
+    if (rotAb.with.name !== `${ROT_VORSATZ}${lauf}`) fehler.push(`Download-Name ${rotAb.with.name} nennt nicht den Bau-Lauf (${lauf})`)
+    if (rotAb.with['run-id'] !== lauf) fehler.push(`Download-run-id ${rotAb.with['run-id']} ist nicht ${lauf}`)
+    const ziel = String(rotAb.with.path ?? '').replace(/\/+$/, '')
     if (ziel === '' || ziel === '.' || ziel === 'data' || ziel.startsWith('data/')) fehler.push(`Download-path ${ziel || '(leer)'} läge über dem Stand vor dem Lauf (data/); eigener Ordner nötig`)
   }
   if (commitData !== undefined) {

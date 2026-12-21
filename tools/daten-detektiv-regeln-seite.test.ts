@@ -4,6 +4,7 @@
  * Der Lauf `tools/seiten-detektiv.ts` und die Liste `tools/daten-detektiv/seiten-liste.ts` hängen an diesem Test (Quelltext-Wächter). Mutantenlauf und Stand: `docs/wissen/daten-detektiv/seiten-detektiv.md`.
  */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { expandEvents } from '../shared/logic.ts'
 import { schreibeKatalogRelease } from '../shared/katalog-release.ts'
 import { berlinToUtc, toIsoDate } from '../shared/time.ts'
@@ -13,6 +14,7 @@ import type { SeitenBestand as Bestand, FolgenListeKurz } from './daten-detektiv
 import { alleFolgenOhneGesehenBis, aboWegOhneBeleg, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './daten-detektiv/regeln-seite.ts'
 import { gleicherTermin, probeZeitpunkte, reiterGegenKasten } from './daten-detektiv/regeln-seite-reiter.ts'
 import { tagUndUhr } from './daten-detektiv/seite-hilfen.ts'
+import { MESSUNG, regelnSeite } from './daten-detektiv/seiten-liste.ts'
 
 const HEUTE = '2026-12-21'
 const JETZT = berlinToUtc(HEUTE, '20:30')
@@ -159,6 +161,16 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   assert.deepEqual(keys(r), ['a'], 'nur batch + available-from mit gleichem Tag; anderer Tag, ohne Erstausgabe, mit Erscheinungsdatum und weekly nicht')
   assert.equal(r.geprueft, 3, 'Nenner: batch-Releases mit available-from')
   assert.match(r.treffer[0]!.text, /Netflix, Inc\./)
+}
+
+// ---- Liste und Lauf: sechs Regeln in fester Reihenfolge, Funde machen den Lauf nicht rot ----
+{
+  const ids = regelnSeite(bestand({})).map((r) => r.id)
+  assert.deepEqual(ids, ['DD-27', 'DD-28', 'DD-29', 'DD-30', 'DD-31', 'DD-32'], 'tools/daten-detektiv/seiten-liste.ts: alle sechs Regeln, in dieser Reihenfolge')
+  assert.deepEqual([...MESSUNG], ['DD-30'], 'nur DD-30 ist eine reine Messung')
+  const lauf = readFileSync(new URL('./seiten-detektiv.ts', import.meta.url), 'utf8')
+  assert.match(lauf, /regelnSeite\(b\)/, 'tools/seiten-detektiv.ts rechnet die Liste')
+  assert.doesNotMatch(lauf.replace(/\/\*[\s\S]*?\*\//g, ''), /process\.exit|exitCode/, 'der Lauf setzt nie einen Exit-Code: Funde sind Meldungen, kein Rot')
 }
 
 console.log('ok daten-detektiv-regeln-seite')

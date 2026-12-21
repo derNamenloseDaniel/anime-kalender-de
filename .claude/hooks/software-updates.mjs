@@ -32,7 +32,7 @@ const claudeNeueste = async () => {
 }
 
 const WEG_SCHTASKS = 'selbst anstoßen: schtasks //run //tn Claude-Updates (Dauerfreigabe E166), dann C:/ProgramData/claude-updates/letzter-lauf.log lesen; liefert winget die Version noch nicht, später erneut'
-const WEG_NPM = 'selbst einspielen: npm install -g @anthropic-ai/claude-code@latest (Dauerfreigabe E167), danach claude --version'
+const WEG_NPM = 'selbst einspielen: npm install -g @anthropic-ai/claude-code@latest (Dauerfreigabe E167): genau so und allein aufrufen, nichts anhängen; Version danach in eigenem Aufruf (claude --version)'
 
 export const QUELLEN = [
   { name: 'Git', lokal: () => execFileSync('git', ['--version'], { encoding: 'utf8' }).trim().replace(/^git version /, ''), neueste: githubRelease('git-for-windows/git'), weg: WEG_SCHTASKS },

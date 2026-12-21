@@ -452,7 +452,8 @@ for (const [id, eintraege] of nachRang(jeAdresse, 'netflix')) {
 ergaenzeKommtAm(offen, (() => {
   try {
     return JSON.parse(readFileSync(resolve(wurzel, 'public/data/releases.json'), 'utf8'))
-  } catch {
+  } catch (e) {
+    console.warn(`releases.json nicht lesbar (${e.message}): kommtAm fehlt, „Erinnern“ ohne Datum wird zurückgestellt`)
     return null
   }
 })())

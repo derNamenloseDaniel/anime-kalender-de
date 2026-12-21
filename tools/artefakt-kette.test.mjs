@@ -34,7 +34,7 @@ const lauf = '${{ github.event.workflow_run.id || inputs.lauf_id }}'
 const bauen = (mit = {}) => ({
   jobs: { bau: { steps: [
     { uses: 'actions/upload-artifact@v4', with: { name: 'dist-${{ github.run_id }}', path: 'dist' } },
-    { uses: 'actions/upload-artifact@v4', with: { name: 'bau-eingaben-${{ github.run_id }}', path: 'data/roh\ndata/a.yaml\n!data/roh/frei', ...mit } },
+    { uses: 'actions/upload-artifact@v4', with: { name: 'bau-eingaben-${{ github.run_id }}', path: 'data/roh\ndata/*.json\ndata/*.yaml\n!data/roh/frei', ...mit } },
     { uses: 'actions/download-artifact@v4', with: { name: 'bau-eingaben-fremd', path: 'x' } },
   ] } },
 })
@@ -55,6 +55,9 @@ assert.ok(mitText(artefaktVerstoesse(bauen(), rep({ name: 'bau-eingaben-${{ gith
 assert.ok(mitText(artefaktVerstoesse(bauen({ name: 'bau-eingaben-${{ github.run_number }}' }), rep()), 'Upload-Name'), 'Upload-Name ohne run_id')
 assert.ok(mitText(artefaktVerstoesse(bauen({ path: 'data/cache\ndata/a.yaml\n!extension/x' }), rep()), 'Ausschluss !extension/x'), 'Ausschluss ohne Upload-Pfad')
 assert.ok(mitText(artefaktVerstoesse(bauen({ path: '' }), rep()), 'Upload ohne Pfade'), 'leerer Upload-Pfad')
+// #7671: einzelne Dateien statt der Muster — die Ausgaben der Schritte vor dem Bau fehlen.
+assert.ok(mitText(artefaktVerstoesse(bauen({ path: 'data/cache\ndata/dub-confirmed.yaml\ndata/anbieter-roh.json' }), rep()), 'Upload ohne data/*.json'), 'Liste statt Muster (json)')
+assert.ok(mitText(artefaktVerstoesse(bauen({ path: 'data/cache\ndata/*.json' }), rep()), 'Upload ohne data/*.yaml'), 'Muster yaml fehlt')
 // Fehlende Enden: kein Upload bzw. kein Download (Name mit fremdem Vorsatz zählt nicht).
 assert.ok(mitText(artefaktVerstoesse(bauen({ name: 'anderes-${{ github.run_id }}' }), rep()), '0 Upload-Schritte'), 'Upload fehlt')
 assert.ok(mitText(artefaktVerstoesse(bauen(), rep({ name: `anderes-${lauf}` })), '0 Download-Schritte'), 'Download fehlt')

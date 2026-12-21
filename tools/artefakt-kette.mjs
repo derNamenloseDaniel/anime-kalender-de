@@ -5,6 +5,8 @@
  * actions/upload-artifact@v4 legt die Dateien relativ zum gemeinsamen Elternordner aller Pfade ab; die Download-`path` muss genau er sein.
  */
 export const ARTEFAKT_VORSATZ = 'bau-eingaben-'
+/** Alle Dateien direkt unter `data/`: dort schreiben die Schritte vor dem Bau (Zuordnung, Urteile, Meldungen). */
+export const PFLICHT_MUSTER = ['data/*.json', 'data/*.yaml']
 const UPLOAD = 'actions/upload-artifact'
 const DOWNLOAD = 'actions/download-artifact'
 
@@ -52,5 +54,7 @@ export function artefaktVerstoesse(bauen, reparatur) {
   const wurzel = gemeinsamerOrdner(ein)
   if (ab.with.path !== wurzel) fehler.push(`Download-path ${ab.with.path} ist nicht der gemeinsame Ordner der Upload-Pfade (${wurzel || 'Repo-Wurzel'})`)
   for (const a of aus) if (ein.every((p) => !a.startsWith(p))) fehler.push(`Ausschluss !${a} liegt unter keinem Upload-Pfad`)
+  /* #7671 (21.12.2026): Eine Liste einzelner Dateien vergaß die Ausgaben der Schritte vor dem Bau; der rote Bau blieb unnachstellbar. */
+  for (const muster of PFLICHT_MUSTER) if (!ein.includes(muster)) fehler.push(`Upload ohne ${muster}: Ausgaben der Schritte vor dem Bau fehlen dem Untersucher`)
   return fehler
 }

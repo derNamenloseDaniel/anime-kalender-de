@@ -126,6 +126,8 @@ export default [
         akNetflixLaufVergessen: 'readonly',
         akNetflixLeerNach: 'readonly',
         akNetflixErinnernKnopf: 'readonly',
+        akNetflixAbrufbar: 'readonly',
+        akNetflixErinnernNotiz: 'readonly',
         akNetflixTerminLesen: 'readonly',
         akNetflixErinnernZurueckstellen: 'readonly',
         akNetflixKnopfSchreiben: 'readonly',

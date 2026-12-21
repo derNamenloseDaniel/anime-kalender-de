@@ -13,13 +13,6 @@
     "gefundenAm": "2026-08-30",
     "gattung": "video"
   },
-  "161": {
-    "url": "https://plus.rtl.de/peacemaker-p_8046",
-    "slug": "peacemaker-p_8046",
-    "titel": "Peace Maker Kurogane",
-    "gefundenAm": "2026-08-30",
-    "gattung": "video"
-  },
   "249": {
     "url": "https://plus.rtl.de/inu-yasha-p_69846",
     "slug": "inu-yasha-p_69846",
@@ -53,7 +46,8 @@
     "slug": "detektiv-conan-der-tickende-wolkenkratzer-p_182048",
     "titel": "Detektiv Conan: Der tickende Wolkenkratzer",
     "gefundenAm": "2026-08-30",
-    "gattung": "video"
+    "gattung": "video",
+    "jahr": 1997
   },
   "780": {
     "url": "https://plus.rtl.de/detektiv-conan-das-14-ziel-p_204116",
@@ -214,7 +208,8 @@
     "slug": "the-last-naruto-the-movie-p_226250",
     "titel": "The Last: Naruto the Movie",
     "gefundenAm": "2026-08-30",
-    "gattung": "video"
+    "gattung": "video",
+    "jahr": 2014
   },
   "20464": {
     "url": "https://plus.rtl.de/haikyu-p_68947",
@@ -235,7 +230,8 @@
     "slug": "boruto-naruto-the-movie-p_226249",
     "titel": "Boruto: Naruto the Movie",
     "gefundenAm": "2026-08-30",
-    "gattung": "video"
+    "gattung": "video",
+    "jahr": 2015
   },
   "21265": {
     "url": "https://plus.rtl.de/yu-gi-oh-the-dark-side-of-dimensions-p_220182",
@@ -256,7 +252,8 @@
     "slug": "boruto-naruto-next-generations-p_5739",
     "titel": "Boruto: Naruto Next Generations",
     "gefundenAm": "2026-08-30",
-    "gattung": "video"
+    "gattung": "video",
+    "jahr": 2017
   },
   "100723": {
     "url": "https://plus.rtl.de/my-hero-academia-two-heroes-p_182054",
@@ -403,7 +400,8 @@
     "slug": "super-wings-p_9120",
     "titel": "Super Wings",
     "gefundenAm": "2026-10-12",
-    "gattung": "video"
+    "gattung": "video",
+    "jahr": 2017
   },
   "_verworfen": {
     "https://plus.rtl.de/schwanensee-p_21679": "2026-11-15",
@@ -678,5 +676,52 @@
     "https://plus.rtl.de/alice-in-wonderland-p_286526": "2026-11-23",
     "https://plus.rtl.de/lazarus-p_184990": "2026-12-14",
     "https://plus.rtl.de/lazarus-p_192434": "2026-12-14"
+  },
+  "_ohneJahr": {
+    "https://plus.rtl.de/pokemon-2-die-macht-des-einzelnen-p_2309": "2026-12-21",
+    "https://plus.rtl.de/naruto-p_3570": "2026-12-21",
+    "https://plus.rtl.de/wickie-und-die-starken-manner-p_5062": "2026-12-21",
+    "https://plus.rtl.de/wickie-und-die-starken-manner-p_269136": "2026-12-21",
+    "https://plus.rtl.de/yu-gi-oh-gx-p_6368": "2026-12-21",
+    "https://plus.rtl.de/sylvanian-families-p_8508": "2026-12-21",
+    "https://plus.rtl.de/beyblade-burst-quadstrike-p_8714": "2026-12-21",
+    "https://plus.rtl.de/yu-gi-oh-p_8989": "2026-12-21",
+    "https://plus.rtl.de/yu-gi-oh-5ds-p_9295": "2026-12-21",
+    "https://plus.rtl.de/beyblade-x-p_9519": "2026-12-21",
+    "https://plus.rtl.de/fullmetal-alchemist-brotherhood-p_9865": "2026-12-21",
+    "https://plus.rtl.de/naruto-shippuden-p_10234": "2026-12-21",
+    "https://plus.rtl.de/pokemon-die-tv-serie-xyz-p_10932": "2026-12-21",
+    "https://plus.rtl.de/haikyu-p_68947": "2026-12-21",
+    "https://plus.rtl.de/pokemon-4-die-zeitlose-begegnung-p_69017": "2026-12-21",
+    "https://plus.rtl.de/shingeki-no-kyojin-p_69843": "2026-12-21",
+    "https://plus.rtl.de/jujutsu-kaisen-p_69845": "2026-12-21",
+    "https://plus.rtl.de/jujutsu-kaisen-p_182053": "2026-12-21",
+    "https://plus.rtl.de/inu-yasha-p_69846": "2026-12-21",
+    "https://plus.rtl.de/ame-yuki-die-wolfskinder-p_70202": "2026-12-21",
+    "https://plus.rtl.de/das-madchen-das-durch-die-zeit-sprang-p_70203": "2026-12-21",
+    "https://plus.rtl.de/der-junge-und-das-biest-p_70204": "2026-12-21",
+    "https://plus.rtl.de/summer-wars-p_70205": "2026-12-21",
+    "https://plus.rtl.de/spy-x-family-code-white-p_182049": "2026-12-21",
+    "https://plus.rtl.de/my-hero-academia-heroes-rising-p_182050": "2026-12-21",
+    "https://plus.rtl.de/my-hero-academia-youre-next-p_182052": "2026-12-21",
+    "https://plus.rtl.de/my-hero-academia-two-heroes-p_182054": "2026-12-21",
+    "https://plus.rtl.de/dragon-ball-super-super-hero-p_182055": "2026-12-21",
+    "https://plus.rtl.de/dragon-ball-super-broly-p_182056": "2026-12-21",
+    "https://plus.rtl.de/suzume-p_182057": "2026-12-21",
+    "https://plus.rtl.de/one-piece-film-red-p_182058": "2026-12-21",
+    "https://plus.rtl.de/detektiv-conan-der-magier-des-letzten-jahrhunderts-p_204111": "2026-12-21",
+    "https://plus.rtl.de/detektiv-conan-der-killer-in-ihren-augen-p_204112": "2026-12-21",
+    "https://plus.rtl.de/detektiv-conan-countdown-zum-himmel-p_204113": "2026-12-21",
+    "https://plus.rtl.de/detektiv-conan-das-phantom-der-baker-street-p_204114": "2026-12-21",
+    "https://plus.rtl.de/detektiv-conan-das-schwarze-u-boot-p_204115": "2026-12-21",
+    "https://plus.rtl.de/detektiv-conan-das-14-ziel-p_204116": "2026-12-21",
+    "https://plus.rtl.de/naruto-shippuden-the-movie-bonds-p_220180": "2026-12-21",
+    "https://plus.rtl.de/yu-gi-oh-the-dark-side-of-dimensions-p_220182": "2026-12-21",
+    "https://plus.rtl.de/naruto-shippuden-the-movie-blood-prison-p_220183": "2026-12-21",
+    "https://plus.rtl.de/naruto-shippuden-the-movie-p_220184": "2026-12-21",
+    "https://plus.rtl.de/naruto-shippuden-the-movie-die-erben-des-willens-des-feuers-p_220185": "2026-12-21",
+    "https://plus.rtl.de/yu-gi-oh-bonds-beyond-time-p_220187": "2026-12-21",
+    "https://plus.rtl.de/naruto-the-movie-geheimmission-im-land-des-ewigen-schnees-p_225011": "2026-12-21",
+    "https://plus.rtl.de/road-to-ninja-naruto-the-movie-p_225012": "2026-12-21"
   }
 }

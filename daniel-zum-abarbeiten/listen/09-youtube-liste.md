@@ -1,6 +1,6 @@
 # YouTube: was die Prüfung gefunden hat
 
-Stand: 2026-12-14 · geprüft über YouTubes oEmbed-Schnittstelle
+Stand: 2026-12-21 · geprüft über YouTubes oEmbed-Schnittstelle
 (Titel und Kanal je Video, ohne Schlüssel und ohne Kontingent).
 
 Eingetragen wurde nur, wo der **Videotitel die Sprache benennt**. Was hier steht,
@@ -48,7 +48,7 @@ verschwindet, ist eine Entscheidung, keine Messung.
 
 ## Ohne Hinweis auf die Sprache
 
-31 Verweise, deren Videotitel nichts verrät. Für die hilft nur Hinsehen —
+32 Verweise, deren Videotitel nichts verrät. Für die hilft nur Hinsehen —
 oder die Data API mit Schlüssel, die auch die Tonspuren nennt.
 
 | Unser Titel | Videotitel | Kanal | Verweis |
@@ -84,3 +84,4 @@ oder die Data API mit Schlüssel, die auch die Tonspuren nennt.
 | Super Cube | 【👑PLATIN MEMBERS ONLY 】Super Cube \| English Ver. \| FULL #fantasy #shounen #adventure | 爱奇艺国漫 iQIYI Animation - Get the iQIYI APP | [öffnen](https://www.youtube.com/playlist?list=PLTndXYWs2JgG2PxW3hisgJze2P5iKnO2s) |
 | Pokémon: Dragoran – Besondere Lieferung | 【公式】ポケモンアニメ「カイリューとゆうびんやさん」Pokémon Day2025 記念作品 | ポケモン公式YouTubeチャンネル | [öffnen](https://www.youtube.com/watch?v=oHgcVr_CRQs) |
 | Kill Blue | [Spring 2026 Anime] KILL BLUE | It's Anime powered by REMOW | [öffnen](https://www.youtube.com/playlist?list=PLhGamQZtJ7K-rS4G9zn-Bsb93kgFIphCM) |
+| Die unerzählte Geschichte von Infamomo | Die unerzählte Geschichte von Infamomo | Offizieller Pokémon Youtube Kanal | [öffnen](https://www.youtube.com/watch?v=_WOgvEIjskc) |

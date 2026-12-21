@@ -6,9 +6,9 @@
     "lastError": "Kalender leer, Archiv kennt 72 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 307, vostf 30"
   },
   "anime2you": {
-    "lastOk": "2026-12-21T04:01:52.415Z",
-    "lastRun": "2026-12-21T04:01:52.415Z",
-    "lastCount": 46
+    "lastOk": "2026-12-21T05:03:17.755Z",
+    "lastRun": "2026-12-21T05:03:17.755Z",
+    "lastCount": 95
   },
   "anisearch": {
     "lastOk": "2026-12-21T04:01:56.732Z",
@@ -36,9 +36,9 @@
     "lastCount": 8876
   },
   "youtube-check": {
-    "lastOk": "2026-12-14T05:02:43.416Z",
-    "lastRun": "2026-12-14T05:02:43.416Z",
-    "lastCount": 2
+    "lastOk": "2026-12-21T05:02:33.443Z",
+    "lastRun": "2026-12-21T05:02:33.443Z",
+    "lastCount": 1
   },
   "anilist-voices": {
     "lastOk": "2026-12-14T05:09:11.258Z",
@@ -73,10 +73,9 @@
     "lastCount": 2
   },
   "cinestar": {
-    "lastOk": "2026-12-14T05:02:21.039Z",
-    "lastRun": "2026-12-14T05:02:21.039Z",
-    "lastCount": 0,
-    "leerSeit": "2026-12-14T05:02:21.039Z"
+    "lastOk": "2026-12-21T05:02:15.851Z",
+    "lastRun": "2026-12-21T05:02:15.851Z",
+    "lastCount": 1
   },
   "tmdb-folgen": {
     "lastOk": "2026-12-14T05:08:25.700Z",
@@ -135,8 +134,8 @@
     "lastCount": 2
   },
   "wikidata-titel": {
-    "lastOk": "2026-12-14T05:02:22.370Z",
-    "lastRun": "2026-12-14T05:02:22.370Z",
+    "lastOk": "2026-12-21T05:02:22.976Z",
+    "lastRun": "2026-12-21T05:02:22.976Z",
     "lastCount": 2
   },
   "tv-programm": {
@@ -161,14 +160,14 @@
     "lastCount": 10
   },
   "kinoheld": {
-    "lastOk": "2026-12-14T05:02:24.506Z",
-    "lastRun": "2026-12-14T05:02:24.506Z",
+    "lastOk": "2026-12-21T05:02:28.548Z",
+    "lastRun": "2026-12-21T05:02:28.548Z",
     "lastCount": 0
   },
   "wikidata-imdb": {
-    "lastOk": "2026-12-14T05:02:23.690Z",
-    "lastRun": "2026-12-14T05:02:23.690Z",
-    "lastCount": 5399
+    "lastOk": "2026-12-21T05:02:27.847Z",
+    "lastRun": "2026-12-21T05:02:27.847Z",
+    "lastCount": 5406
   },
   "rtlplus-folgen": {
     "lastOk": "2026-12-14T05:08:09.529Z",

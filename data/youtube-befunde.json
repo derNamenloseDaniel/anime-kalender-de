@@ -929,5 +929,45 @@
   "andereFassung": false,
   "anilistId": 198113,
   "geprueftAm": "2026-08-31"
+ },
+ "https://www.youtube.com/watch?v=RiuV5W30Xvc": {
+  "status": 200,
+  "lebt": true,
+  "videoTitel": "Date A Live Season 1 Episode 1│ganze Anime-Folge (deutsch)",
+  "kanal": "ninotakutv",
+  "deutscherTitel": true,
+  "andereFassung": false,
+  "anilistId": 15583,
+  "geprueftAm": "2026-12-21"
+ },
+ "https://www.youtube.com/watch?v=_WOgvEIjskc": {
+  "status": 200,
+  "lebt": true,
+  "videoTitel": "Die unerzählte Geschichte von Infamomo",
+  "kanal": "Offizieller Pokémon Youtube Kanal",
+  "deutscherTitel": false,
+  "andereFassung": false,
+  "anilistId": 10019036,
+  "geprueftAm": "2026-12-21"
+ },
+ "https://www.youtube.com/watch?v=Ck7fc3OiRak": {
+  "status": 200,
+  "lebt": true,
+  "videoTitel": "Dragon Ball DAIMA Deutsch | Verschwörung | Folge 1 | TOGGO",
+  "kanal": "TOGGO",
+  "deutscherTitel": true,
+  "andereFassung": false,
+  "anilistId": 170083,
+  "geprueftAm": "2026-12-21"
+ },
+ "https://www.youtube.com/playlist?list=PLGFlb1G8-ThNpiqdBrJZdVMG4V6MlTT74": {
+  "status": 200,
+  "lebt": true,
+  "videoTitel": "Monsuno Staffel 1 | Deutsch/German",
+  "kanal": "Monsuno Deutsch",
+  "deutscherTitel": true,
+  "andereFassung": false,
+  "anilistId": 13185,
+  "geprueftAm": "2026-12-21"
  }
 }

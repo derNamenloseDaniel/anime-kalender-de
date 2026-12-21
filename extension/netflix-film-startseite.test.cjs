@@ -151,6 +151,9 @@ pruefe('b: Takt-Ergebnis trägt die Frist des Wartens (Film 8 s, Serie 20 s)', f
 }
 
 /* --- Verdrahtung: der echte selbstStartenSchritt aus melder.js mit Attrappen (kein Abruf, kein Netflix) --- */
+/* Die Kulisse der Verdrahtung nimmt freie Namen aus den Globals: „Erinnern“-Abgang (21.12.2026) liest `akNetflixAbrufbar` und `nichtDaTun` aus `melder.js`. */
+globalThis.akNetflixAbrufbar = () => false
+globalThis.nichtDaTun = {}
 const verdrahtung = async () => {
   const melder = lies('melder.js')
   const von = melder.indexOf('async function selbstStartenSchritt')
@@ -181,8 +184,6 @@ const verdrahtung = async () => {
       selbstGesammelt: new Set(),
       SELBST_LISTE_WARTEN: 20000,
       akNetflixListeWarten: k.akNetflixListeWarten,
-      akNetflixAbrufbar: () => false,
-      nichtDaTun: {},
       akNetflixBericht: { seitenmerkmale: () => merkmale },
       spur: () => {},
       selbstUebersprungen: new Map(),

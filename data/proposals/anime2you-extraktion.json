@@ -1906,11 +1906,6 @@
       "am": "2026-11-20",
       "vorschlaege": 0
     },
-    "1072623": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "japanische Modekollektion, keine Preisaktion"
-    },
     "1072695": {
       "am": "2026-11-20",
       "vorschlaege": 0
@@ -3531,11 +3526,6 @@
       "vorschlaege": 0,
       "grund": "nur japanische Starttermine, Simulcast offen"
     },
-    "1084130": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Figur-Release nur für Japan, keine Preisaktion"
-    },
     "1084150": {
       "am": "2026-12-12",
       "vorschlaege": 3
@@ -4110,11 +4100,6 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
-    "1088132": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1088168": {
       "am": "2026-12-20",
       "vorschlaege": 3
@@ -4126,16 +4111,6 @@
     "1088255": {
       "am": "2026-12-20",
       "vorschlaege": 15
-    },
-    "1088329": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Staffel-2-Start nur für Japan angekündigt"
-    },
-    "1088361": {
-      "am": "2026-12-21",
-      "vorschlaege": 0,
-      "grund": "Fortsetzung nur im japanischen Fernsehen angekündigt"
     }
   },
   "vorschlaege": [

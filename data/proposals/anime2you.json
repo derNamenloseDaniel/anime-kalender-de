@@ -1,8 +1,8 @@
 {
-  "scrapedAt": "2026-12-20T18:03:16.430Z",
+  "scrapedAt": "2026-12-20T23:01:52.292Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "schon in einem Rubrik-Feed gelesen": 4,
@@ -1063,12 +1063,7 @@
       "platforms": [
         "netflix"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-20",
-          "context": "Elf Neuzugänge bei Netflix und Co. in KW 51/2026 Zwischen dem 13. und 20. Dezember 2026 erweitern gleich sechs Streaming-Anbieter ihr Progra"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": true,
       "sammel": [

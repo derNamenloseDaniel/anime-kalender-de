@@ -1229,5 +1229,6 @@ pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-seite-laden.test.ts
+tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-cours-hinweis.ts

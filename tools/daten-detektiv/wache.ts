@@ -17,6 +17,24 @@ export type Bekannt = Record<string, Record<string, BekannterEintrag>>
 
 export const BEKANNT_PFAD = resolve(WURZEL, 'data/detektiv-bekannt.json')
 
+/** Regeln des Seiten-Detektivs, deren Funde sich je Schlüssel in der Bekannt-Liste entscheiden lassen. Die Wochenwache lässt ihre Einträge stehen. */
+export const SEITEN_MIT_ENTSCHEID = ['DD-35']
+
+/**
+ * Nimmt entschiedene Funde aus den Regeln des Seiten-Detektivs: Eintrag mit Grund, der bis `ablauf` (einschließlich) gilt. Ohne Grund oder
+ * ISO-Ablauf zählt er nicht; nach dem Ablauf meldet sich der Fund wieder. `entschieden` nennt je Regel, wie viele Funde fehlen.
+ */
+export function ohneEntschiedene(regeln: Regel[], bekannt: Bekannt, heute: string): (Regel & { entschieden: number })[] {
+  return regeln.map((r) => {
+    const liste = SEITEN_MIT_ENTSCHEID.includes(r.id) ? (bekannt[r.id] ?? {}) : {}
+    const offen = r.treffer.filter((t) => {
+      const e = liste[t.schluessel]
+      return !(e?.grund?.trim() && ISO.test(e.ablauf ?? '') && e.ablauf >= heute)
+    })
+    return { ...r, treffer: offen, entschieden: r.treffer.length - offen.length }
+  })
+}
+
 export function ladeBekannt(pfad = BEKANNT_PFAD): Bekannt {
   return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as Bekannt) : {}
 }
@@ -51,6 +69,7 @@ export function bekanntBefunde(regeln: Regel[], bekannt: Bekannt, heute: string)
   const lauf = new Map(regeln.map((r) => [r.id, new Set(r.treffer.map((t) => t.schluessel))]))
   const aus: BekanntBefund[] = []
   for (const [id, liste] of Object.entries(bekannt)) {
+    if (SEITEN_MIT_ENTSCHEID.includes(id)) continue
     const weich = WEICHE_REGELN.includes(id)
     if (weich && !lauf.has(id)) continue
     for (const [schluessel, e] of Object.entries(liste)) {
@@ -80,6 +99,7 @@ export function festzuschreiben(regeln: Regel[], bekannt: Bekannt, neue: NeueAuf
   const gelaufen = new Set(regeln.map((r) => r.id))
   const gefiltert = !!(neue && (neue.regeln || neue.schluessel))
   const angefasst = (r: Regel): boolean => !gefiltert || ((!neue!.regeln || neue!.regeln.includes(r.id)) && (!neue!.schluessel || r.treffer.some((t) => neue!.schluessel!.includes(t.schluessel))))
+  for (const id of SEITEN_MIT_ENTSCHEID) if (bekannt[id]) aus[id] = bekannt[id] // entscheidet der Seiten-Detektiv, hier nur erhalten
   for (const id of WEICHE_REGELN) if (!gelaufen.has(id) && bekannt[id]) aus[id] = bekannt[id] // nicht gelaufen (--nur): nicht beurteilbar, bleibt unverändert
   for (const r of regeln.filter((x) => WEICHE_REGELN.includes(x.id))) {
     if (!angefasst(r)) { if (bekannt[r.id]) aus[r.id] = bekannt[r.id]; continue } // Filter gesetzt, Regel nicht gewählt: auch tote Einträge bleiben

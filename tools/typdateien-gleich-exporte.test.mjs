@@ -1,7 +1,7 @@
 /**
- * Test für 12 Typdateien (`tools/*.d.mts`) gegen ihre Schwester `tools/*.mjs` (Paket H, N-95):
+ * Test für 13 Typdateien (`tools/*.d.mts`) gegen ihre Schwester `tools/*.mjs` (Paket H, N-95):
  * netflix-zweite-kennung.d.mts, netz-sperre.d.mts, patchnotes-stempel-alter.d.mts, patchnotes-vorrat-alter.d.mts, pr-basis.d.mts,
- * pruef-bestand.d.mts, pruef-schaltung.d.mts, quarantaene.d.mts, quellen-fristen.d.mts, quellen-leer.d.mts, streaming-weg-zaehlen.d.mts, synchro-wartezeit.d.mts.
+ * pruef-bestand.d.mts, pruef-schaltung.d.mts, quarantaene.d.mts, quarantaene-kennzeichen.d.mts, quellen-fristen.d.mts, quellen-leer.d.mts, streaming-weg-zaehlen.d.mts, synchro-wartezeit.d.mts.
  * Beide Dateien werden mit dem TypeScript-Parser gelesen (nichts wird importiert, also läuft kein Werkzeug-Code):
  * - jede `export`-Deklaration der Typdatei (Funktion, Konstante) hat einen gleichnamigen Export in der `.mjs`, bei Funktionen mit gleicher Parameterzahl
  *   (mit Vorgabewert zählt der Parameter mit, wie in der Typdatei mit `?`), bei Konstanten ohne Funktionswert; reine Typen (`interface`, `type`) haben keinen Gegenwert;
@@ -106,5 +106,5 @@ for (const p of PAARE) {
   paare++
   namen += exporte(typ, p.typdatei).size
 }
-assert.equal(paare, 12)
+assert.equal(paare, 13)
 console.log(`typdateien-gleich-exporte.test: ${paare} Typdateien, ${namen} deklarierte Exporte stimmen mit der .mjs überein`)

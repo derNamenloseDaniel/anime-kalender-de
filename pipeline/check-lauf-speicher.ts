@@ -1,6 +1,7 @@
 /**
  * Zusicherungen zu `lib/lauf-speicher.ts` (`ausArchiv`, `ladeYaml`): Der Speicher spart Arbeit, ändert aber nie ein Ergebnis. Ohne `AK_LAUF_SPEICHER` wird immer
- * gelesen; mit ihm genau einmal, bis sich eine Datei, der Ordner oder ein Parser ändert. Eine verwaiste Sperre hält niemanden auf. Wegwerf-Ordner, Läuft in `check:logic`.
+ * gelesen; mit ihm genau einmal, bis sich eine Datei, der Ordner oder ein Parser ändert. Eine verwaiste Sperre hält niemanden auf. Dazu `sleep`: Die Pause
+ * zwischen Abrufen bleibt im Betrieb ganz und wird nur mit `AK_PAUSE_HOECHSTENS_MS` gekürzt, nie verlängert. Wegwerf-Ordner, läuft in `check:logic`.
  */
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -8,6 +9,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import yaml from 'js-yaml'
 import { ausArchiv, ladeYaml } from './lib/lauf-speicher.ts'
+import { sleep } from './lib/util.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -16,6 +18,20 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 const gleich = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
+
+const echterTimeout = globalThis.setTimeout
+const pausen: number[] = []
+globalThis.setTimeout = ((f: () => void, ms?: number) => {
+  pausen.push(Number(ms))
+  return echterTimeout(f, 0)
+}) as typeof setTimeout
+delete process.env.AK_PAUSE_HOECHSTENS_MS
+await sleep(1500)
+process.env.AK_PAUSE_HOECHSTENS_MS = '5'
+await sleep(1500)
+await sleep(2)
+globalThis.setTimeout = echterTimeout
+pruefe('sleep: im Betrieb die volle Pause, mit AK_PAUSE_HOECHSTENS_MS höchstens so viel', gleich(pausen, [1500, 5, 2]), pausen)
 
 const ordner = mkdtempSync(join(tmpdir(), 'lauf-speicher-'))
 try {

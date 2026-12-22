@@ -11,6 +11,9 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import ts from 'typescript'
+import { kannAnschlagen, VORFILTER_AB } from './stumme-pfade.mjs'
+
 const tools = dirname(fileURLToPath(import.meta.url))
 const werkzeug = join(tools, 'stumme-pfade.mjs')
 const ordner = mkdtempSync(join(tmpdir(), 'stumme-pfade-'))
@@ -100,6 +103,30 @@ try {
 
   // Parsefehler ist Fehler des Laufs, nicht „0 Funde“.
   assert.notEqual(lauf(baum('kaputt', { 'tools/k.ts': 'const = ;' }), grenzen).status, 0, 'Parsefehler nicht grün')
+
+  // Vorfilter: Was eine Regel treffen kann, geht an ESLint; Funktionsrumpf und Objekt sind kein leerer Block.
+  for (const [code, soll] of [
+    ['try { g() } catch (e) { throw e }', true],
+    ["g()['c\\u0061tch'](() => null)", true],
+    ['if (a) {}', true],
+    ['if (a) { b() } else {}', true],
+    ['for (const x of y) {}', true],
+    ['function f() { { } }', true],
+    ['switch (a) {}', true],
+    ['const = ;', true],
+    ['const a = {}; f({}); const g = () => {}; function h() {} class K { m() {} }', false],
+    ['if (a) { b() }', false],
+    ['switch (a) { default: }', false],
+  ]) assert.equal(kannAnschlagen(ts, 'tools/a.ts', code), soll, `Vorfilter: ${code}`)
+  // Ab der Schwelle greift er im echten Lauf: gleiche Funde, und ein Parsefehler bricht weiter ab.
+  const viele = Object.fromEntries(Array.from({ length: VORFILTER_AB }, (_, i) => [`tools/v${i}.ts`, `export const v = ${i}\n`]))
+  writeFileSync(grenzen, JSON.stringify({ code: {}, workflows: {} }))
+  assert.equal(lauf(baum('viele', viele), grenzen).status, 0, 'viele saubere Dateien grün')
+  const vieleRot = lauf(baum('viele-rot', { ...viele, 'tools/v7.ts': 'if (a) {}\n', 'shared/n/s.ts': 'try { g() } catch {}\n' }), grenzen)
+  assert.equal(vieleRot.status, 1)
+  assert.match(vieleRot.stderr, /tools\/v7\.ts: 1 statt höchstens 0/)
+  assert.match(vieleRot.stderr, /shared\/n\/s\.ts: 1 statt höchstens 0/)
+  assert.notEqual(lauf(baum('viele-kaputt', { ...viele, 'tools/v7.ts': 'const = ;' }), grenzen).status, 0, 'Parsefehler nicht grün, auch mit Vorfilter')
 
   // Workflows: Begründung in derselben oder der Vorzeile.
   writeFileSync(grenzen, JSON.stringify({ code: {}, workflows: {} }))

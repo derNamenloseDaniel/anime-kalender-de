@@ -1733,12 +1733,12 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:222 Parameter am Aufrufort entfernt yaml.load (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:223 Parameter am Aufrufort entfernt ladeYaml (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
-        "suche": "yaml.load(readFileSync(DATEI, 'utf8'))",
-        "ersetze": "yaml.load()",
+        "suche": "ladeYaml(readFileSync(DATEI, 'utf8'))",
+        "ersetze": "ladeYaml()",
         "zeile": 222
       }
     ],

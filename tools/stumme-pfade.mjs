@@ -35,7 +35,7 @@ function existiert(wurzel, ordner) {
 }
 
 const CODE = /\.(ts|tsx|mts|cts|mjs|cjs|js)$/
-const VORFILTER_AB = 200
+export const VORFILTER_AB = 200
 
 /**
  * Kann eine der Regeln anschlagen? Jede braucht das Wort `catch` (auch als Escape geschrieben) oder, für `no-empty`, einen leeren Block außerhalb eines

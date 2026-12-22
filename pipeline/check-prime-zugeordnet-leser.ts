@@ -34,8 +34,8 @@ function scriptArt(pfad: string): ts.ScriptKind {
 
 /** Die Zeichenketten-Texte einer Quelle, in denen der Dateiname vorkommt. */
 export function nenntDatei(pfad: string, text: string): string[] {
-  // Ohne den Namen im Rohtext nennt ihn keine Zeichenkette; Dateien mit Escape-Schreibweisen oder Zeilenfortsetzung werden immer geparst.
-  if (!NENNT_DATEI.test(text) && !/\\[ux\r\n]/.test(text)) return []
+  // Ohne „zugeordnet“ im Rohtext nennt ihn keine Zeichenkette; Dateien mit Escape-Schreibweisen oder Zeilenfortsetzung werden immer geparst.
+  if (!/zugeordnet|\\[ux0-7\r\n]/.test(text)) return []
   const art = scriptArt(pfad)
   const baum = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true, art)
   const funde: string[] = []

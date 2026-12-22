@@ -1906,6 +1906,11 @@
       "am": "2026-11-20",
       "vorschlaege": 0
     },
+    "1072623": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Release, keine Preisaktion"
+    },
     "1072695": {
       "am": "2026-11-20",
       "vorschlaege": 0
@@ -3526,6 +3531,11 @@
       "vorschlaege": 0,
       "grund": "nur japanische Starttermine, Simulcast offen"
     },
+    "1084130": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Japan-exklusive Figur, kein Deutschland-Bezug"
+    },
     "1084150": {
       "am": "2026-12-12",
       "vorschlaege": 3
@@ -4020,14 +4030,29 @@
       "vorschlaege": 0,
       "grund": "nur japanische Anime-/Manga-Ankündigungen ohne Deutschlandbezug"
     },
+    "1087479": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Markt-/Umsatzanalyse ohne Starttermin"
+    },
     "1087521": {
       "am": "2026-12-19",
       "vorschlaege": 0,
       "grund": "nur japanische Ankündigung 2027, kein Deutschlandbezug"
     },
+    "1087553": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
+    },
+    "1087782": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Realserie, keine Animation"
     },
     "1087794": {
       "am": "2026-12-20",
@@ -4090,6 +4115,19 @@
       "vorschlaege": 0,
       "grund": "japanischer Kinostart, Deutschlandstart offen"
     },
+    "1088023": {
+      "am": "2026-12-22",
+      "vorschlaege": 1
+    },
+    "1088054": {
+      "am": "2026-12-22",
+      "vorschlaege": 1
+    },
+    "1088095": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088120": {
       "am": "2026-12-20",
       "vorschlaege": 0,
@@ -4097,6 +4135,11 @@
     },
     "1088126": {
       "am": "2026-12-20",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1088132": {
+      "am": "2026-12-22",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
@@ -4111,6 +4154,37 @@
     "1088255": {
       "am": "2026-12-20",
       "vorschlaege": 15
+    },
+    "1088321": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1088323": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Turnierankündigung ohne Streaming-/Serientermin"
+    },
+    "1088329": {
+      "am": "2026-12-22",
+      "vorschlaege": 1
+    },
+    "1088335": {
+      "am": "2026-12-22",
+      "vorschlaege": 1
+    },
+    "1088361": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "nur japanischer TV-Termin, Crunchyroll-Termin ungenannt"
+    },
+    "1088372": {
+      "am": "2026-12-22",
+      "vorschlaege": 4
+    },
+    "1088383": {
+      "am": "2026-12-22",
+      "vorschlaege": 7
     }
   },
   "vorschlaege": [
@@ -30538,6 +30612,345 @@
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
       "veroeffentlicht": "2026-12-20",
       "gelesenAm": "2026-12-20"
+    },
+    {
+      "beginn": null,
+      "produkte": [
+        "DVD-/Blu-ray-Volumes Staffel 1 und 2",
+        "Limited Edition",
+        "Staffelbox",
+        "Koro-sensei Quest! (DVD/Blu-ray)",
+        "Acrylaufsteller",
+        "Plüschfigur Koro-sensei",
+        "Regenschirm",
+        "Handtuch",
+        "Bambusfächer",
+        "Wallscrolls",
+        "Frühstücksbrettchen",
+        "Untersetzer-Sets"
+      ],
+      "titel": "Assassination Classroom",
+      "zitat": "Der AKIBA PASS SHOP widmet das 22. Türchen seines diesjährigen Adventskalenders der Anime-Serie »Assassination Classroom«. Die Angebote gelten nur am 22. Dezember 2026 bis 23:59 Uhr.",
+      "art": "aktion",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": "2026-12-22",
+      "uhrzeit": "23:59",
+      "anbieter": "AKIBA PASS SHOP",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1088335",
+      "artikel": "Über 90 % Rabatt: »Assassination Classroom« gibt es nur heute fast geschenkt",
+      "quelle": "https://www.anime2you.de/news/1088335/assassination-classroom-ueber-90-prozent-rabatt/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "1. Januar: »YAIBA: Samurai Legend« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-01",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Bride of the Barrier Master",
+      "zitat": "6. Januar: »Bride of the Barrier Master« (Simulcast) Simulcast: Jeden Mittwoch Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-06",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Mittwoch",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Hirayasumi",
+      "zitat": "9. Januar: »Hirayasumi« (Simulcast) Simulcast: Jeden Samstag um 17:15 Uhr Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": null,
+      "datum": "2027-01-09",
+      "uhrzeit": "17:15",
+      "anbieter": null,
+      "sender": null,
+      "wochentage": "Jeden Samstag",
+      "folgen": null,
+      "unsicher": "Streaming-Anbieter laut Artikel noch nicht bestätigt (Stream: Noch nicht verfügbar).",
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Akane-banashi",
+      "zitat": "10. Januar: »Akane-banashi« – Staffel 2 (Simulcast) Simulcast: Jeden Sonntag Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Sonntag",
+      "folgen": null,
+      "unsicher": "Deutsche Synchronisation laut Artikel noch nicht bestätigt.",
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Sakamoto Days",
+      "zitat": "18. Januar: »Sakamoto Days« – Staffel 2 (Simulcast) Simulcast: Jeden Montag Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-18",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Montag",
+      "folgen": null,
+      "unsicher": "Deutsche Synchronisation laut Artikel noch nicht bestätigt.",
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Blue Eye Samurai",
+      "zitat": "19. Januar: »Blue Eye Samurai« – Staffel 2 Episoden: 6 (komplett) Sprache: Deutsch, Englisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-19",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "6",
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Dragon Ball Super: Beerus",
+      "zitat": "Sonntag: »Dragon Ball Super: Beerus« (Simulcast) Simulcast: Jeden Sonntag Sprache: Japanisch (UT)",
+      "art": "folgen",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Sonntag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088383",
+      "artikel": "Netflix: Alle Anime-Neuzugänge im Januar 2027",
+      "quelle": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Wie Verhext",
+      "zitat": "Der rund 103-minütige Film »Wie Verhext« entstand in den Walt Disney Animation Studios und ist seit dem 26. November 2026 in den deutschen Kinos zu sehen.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-26",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1088023",
+      "artikel": "Disneys neuester Kinofilm wurde von »Sailor Moon« inspiriert",
+      "quelle": "https://www.anime2you.de/news/1088023/sailor-moon-inspirierte-disneys-neuesten-kinofilm/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "DRAMAtical Murder",
+      "zitat": "»DRAMAtical Murder« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Gunslinger Girl: Il Teatrino",
+      "zitat": "»Gunslinger Girl: Il Teatrino« Episoden: 13 + 2 OVAs (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13 + 2 OVAs",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Motto To Love-Ru: Trouble",
+      "zitat": "»Motto To Love-Ru: Trouble« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "The Irregular at Magic High School",
+      "zitat": "»The Irregular at Magic High School« – Staffel 2 Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088372",
+      "artikel": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088372/aniverse-motto-to-love-ru-und-mehr/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Tank Chair",
+      "zitat": "Die zweite Staffel von »Tank Chair« startet voraussichtlich im Laufe des Jahres 2027 im japanischen Fernsehen.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Simulcast für Deutschland laut Artikel noch nicht bestätigt.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1088329",
+      "artikel": "Prime-Video-Anime »Tank Chair« erhält zweite Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1088329/tank-chair-erhaelt-zweite-staffel/",
+      "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
     }
   ]
 }

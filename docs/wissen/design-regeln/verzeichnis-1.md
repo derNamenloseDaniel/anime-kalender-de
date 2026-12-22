@@ -22,3 +22,4 @@ Teile von `docs/wissen/design-regeln.md` in der Reihenfolge der Quelle (ungefäh
 - [Ungelayerte Regeln schlagen jede Utility (24.11.2026)](ungelayerte-regeln-schlagen-jede-utility-24-11-2026.md)
 - [Hinweise: eigener Tooltip statt `title` (26.11.2026, Daniel)](hinweise-eigener-tooltip-statt-title-26-11-2026-daniel.md)
 - [Schleier hinter Fenstern: `ak-schleier-*` (02.12.2026)](schleier-hinter-fenstern-ak-schleier-02-12-2026.md)
+- [Eine Pille je Anbieter und Bereich (22.12.2026)](eine-pille-je-anbieter-und-bereich-22-12-2026.md)

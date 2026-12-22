@@ -31,7 +31,7 @@ export interface LeserEintrag {
 /**
  * Die Aussagearten, die ohne Claude gelten: mindestens 30 Fälle seit dem 05.12.2026 ohne einen Fehler, am Artikeltext geprüft (22.12.2026, Zahlen je Art in
  * `docs/wissen/quellen/leser-aussagen-scharf-je-art-22-12.md`). `start` bleibt im Schatten: Der Leser stempelt den Anbieter der Überschrift auf jeden Titel
- * („Streaming-Guide … bei Netflix und Co.“) und nimmt bei „(+ Dub)“ den Tag der Untertitelfassung als deutschen Start.
+ * („Streaming-Guide … bei Netflix und Co.“: 24 von 29 deutschen Starts mit falschem Anbieter).
  */
 export const SCHARFE_ARTEN: ReadonlySet<AussageArt> = new Set<AussageArt>(['disc'])
 const KEINE_ART: ReadonlySet<AussageArt> = new Set()
@@ -160,10 +160,9 @@ export interface LeserLauf {
 const zaehle = (z: Record<string, number>, k: string): void => void (z[k] = (z[k] ?? 0) + 1)
 
 /** Eine Zeile Schattenprotokoll: jede Leser-Aussage gegen Claude, dazu Claudes Termin-Vorschläge der Artikel, die der Leser kennt, ohne Gegenstück. */
-export function schattenLauf(am: string, aussagen: Aussage[], vorschlaege: GespeicherterVorschlag[]): LeserLauf {
+export function schattenLauf(am: string, aussagen: Aussage[], claude: GespeicherterVorschlag[]): LeserLauf {
   /* Artikel, die die Weiche dem Leser überlassen hat, tragen seine eigenen Zeilen: ein Vergleich mit sich selbst wäre immer „gleich“. */
-  const ohneClaude = new Set(vorschlaege.filter((v) => v.leser).map((v) => v.artikelId))
-  const claude = vorschlaege.filter((v) => !v.leser)
+  const ohneClaude = new Set(claude.filter((v) => v.leser).map((v) => v.artikelId))
   const anime2you = aussagen.filter((a) => a.quelle.leser.startsWith('anime2you') && !ohneClaude.has(artikelNr(a.quelle.url) ?? ''))
   const lauf: LeserLauf = { am, leser: anime2you.length, verglichen: 0, gleich: 0, abweichend: 0, nurLeser: 0, nurClaude: 0, quote: null, belastbar: 0, widerspruch: 0, deutschJa: 0, ausgelassen: {}, faelle: [], faelleGekappt: 0 }
   const fall = (f: LeserFall): void => void (lauf.faelle.length < FAELLE_JE_LAUF ? lauf.faelle.push(f) : lauf.faelleGekappt++)

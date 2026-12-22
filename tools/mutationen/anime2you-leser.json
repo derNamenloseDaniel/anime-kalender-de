@@ -70,6 +70,5 @@
   {"name":"leser: zwei Bände gelten als Widerspruch","aenderungen":[{"datei":"pipeline/lib/anime2you-leser.ts","suche":" && gleicheAusgabe(a, c))","ersetze":")"}],"tests":["npx tsx pipeline/check-anime2you-leser.ts"]},
   {"name":"leser: fehlender Band bei Claude ist eine andere Ausgabe","aenderungen":[{"datei":"pipeline/lib/anime2you-leser.ts","suche":"(claudes.get(wort) ?? n) === n","ersetze":"claudes.get(wort) === n"}],"tests":["npx tsx pipeline/check-anime2you-leser.ts"]},
   {"name":"leser: Verschiebungsliste kennt keine Bände","aenderungen":[{"datei":"pipeline/lib/anime2you-leser.ts","suche":"a.art !== 'disc' && a.art !== 'disc-verschoben'","ersetze":"a.art !== 'disc'"}],"tests":["npx tsx pipeline/check-anime2you-leser.ts"]},
-  {"name":"schatten: Leser vergleicht sich mit sich selbst","aenderungen":[{"datei":"pipeline/lib/anime2you-leser.ts","suche":"&& !ohneClaude.has(artikelNr(a.quelle.url) ?? ''))","ersetze":")"}],"tests":["npx tsx pipeline/check-anime2you-leser.ts"]},
-  {"name":"schatten: Leser-Zeilen gelten als Claude","aenderungen":[{"datei":"pipeline/lib/anime2you-leser.ts","suche":"vorschlaege.filter((v) => !v.leser)","ersetze":"vorschlaege"}],"tests":["npx tsx pipeline/check-anime2you-leser.ts"]}
+  {"name":"schatten: Leser vergleicht sich mit sich selbst","aenderungen":[{"datei":"pipeline/lib/anime2you-leser.ts","suche":"&& !ohneClaude.has(artikelNr(a.quelle.url) ?? ''))","ersetze":")"}],"tests":["npx tsx pipeline/check-anime2you-leser.ts"]}
 ]

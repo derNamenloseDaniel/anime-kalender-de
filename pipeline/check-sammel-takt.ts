@@ -48,6 +48,9 @@ pruefe('Bau-Prüfung schlägt bei „alle Folgen“ weiter an', autoReleaseWider
 // --- Vermerk in der Kopfzeile, Kurzliste mit »« und Tag in derselben Zeile --------------------------------------------------
 pruefe('Klammer am Titel selbst', lies(...block('19. Dezember: »Chainsaw Man« (wöchentlich)', '1 von 12'))[0]?.woechentlich === true)
 pruefe('Kurzliste mit »« ohne Tag', lies('»Chainsaw Man« (wöchentlich)', 'Text', ...block('»Chainsaw Man«', '1 von 12', NACH_TV))[0]?.woechentlich === true)
+/* Kurzliste mit Tag, danach der Eintrag ohne Tag, danach noch eine Nennung: der Eintrag gewinnt und behält den Tag der ersten Nennung. */
+const kurzliste = lies('Ab 19.12.: »X« (wöchentlich)', 'Ab 20.12.: »X« (wöchentlich)', ...block('»X«', '1 von 12', NACH_TV), 'Ab 21.12.: »X« (Dub)')
+pruefe('Kurzliste mit Tag und Eintrag: ein Titel, wöchentlich ab dem 19.12. bei Joyn', kurzliste.length === 1 && kurzliste[0]!.datum === '2026-12-19' && kurzliste[0]!.woechentlich === true && kurzliste[0]!.stream.length === 1, kurzliste)
 const formen = ['26.12. Titel A (wöchentlich)', '26. Dezember: »Titel B« – Staffel 2 (wöchentlich)', 'Samstag: »Titel C« (Wöchentlich)', '»Titel D« - Staffel 3 (wöchentlich)', '»Titel E« (Simulcast)', 'Titel F (wöchentlich) bei Joyn']
 pruefe('Schreibweisen der Übersicht', [...wochentaktVermerke(formen)].join('|') === 'titel a|titel b – staffel 2|titel c|titel d – staffel 3', [...wochentaktVermerke(formen)])
 
@@ -56,6 +59,7 @@ const hinweis = (text: string, soll: boolean): void => pruefe(`Hinweis „${text
 hinweis('Neue Episoden erscheinen wöchentlich; eine deutsche Sprachfassung ist noch nicht bestätigt', true)
 hinweis('Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (freitags um 23:50 Uhr)', true)
 hinweis('Weitere Folgen jeden Samstag', true)
+hinweis('Neue Folgen jeden Freitag (freitags um 20 Uhr)', true)
 hinweis('Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX', false)
 hinweis('Neue Episoden erscheinen jeweils nach der TV-Ausstrahlung auf ProSieben MAXX (Montag bis Freitag um 18:30 Uhr)', false)
 hinweis('Neue Folgen montags bis freitags', false)

@@ -31468,6 +31468,11 @@
   platform: netflix
   url: https://www.netflix.com/title/81144203
   dub: true
+  dubRanges:
+    - from: 1
+      to: 8
+      dub: true
+      checked: [1, 8]
   checkedAt: '2026-10-13'
   note: "Folgen 1–8 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), hi|Hindi, id|Indonesisch, ja|Japanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Das Große Feuer von 1657"
 - anilistId: -126817

@@ -10,6 +10,6 @@
   { "name": "Meldung nennt nur erste Datei", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "pfade.join(', ')", "ersetze": "pfade[0]" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
   { "name": "frühe Rückgabe gedreht", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "if (!pfade.length) return []", "ersetze": "if (pfade.length) return []" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
   { "name": "Meldung ohne Zweig-Hinweis", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": "in den Zweig ${PRTEXT}<auftrag>", "ersetze": "woanders hin" }], "tests": ["node tools/pr-vorpruefung.test.mjs"] },
-  { "name": "main: Aufruf aus rot entfernt", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": ", ...prtextRot(nameStatus)]", "ersetze": "]" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
-  { "name": "main: nameStatus leer übergeben", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": ", ...prtextRot(nameStatus)]", "ersetze": ", ...prtextRot('')]" }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] }
+  { "name": "main: Aufruf aus rot entfernt", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": ", ...prtextRot(nameStatus),", "ersetze": "," }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] },
+  { "name": "main: nameStatus leer übergeben", "aenderungen": [{ "datei": "tools/pr-vorpruefung.mjs", "suche": ", ...prtextRot(nameStatus),", "ersetze": ", ...prtextRot('')," }], "tests": ["node tools/pr-vorpruefung-lauf.test.mjs"] }
 ]

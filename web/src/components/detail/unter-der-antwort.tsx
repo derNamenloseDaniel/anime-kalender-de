@@ -14,7 +14,7 @@ export function UnterDerAntwort({ data, title, antwort, favorites, handlung, rei
   return (
     <>
       <OhneWegHinweis title={title} />
-      {favorites.has(title.id) && <Fortschritt data={data} title={title} antwort={antwort} />}
+      {favorites.has(title.id) && <Fortschritt key={title.id} data={data} title={title} antwort={antwort} />}
       {handlung}
       <Neuigkeiten data={data} titelId={title.id} />
       {reihe}

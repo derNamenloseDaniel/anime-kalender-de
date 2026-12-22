@@ -15,8 +15,9 @@ import { verfuegbareFolgen } from './verfuegbare-folgen.ts'
 export function Fortschritt({ data, title, antwort }: { data: Dataset; title: Title; antwort: Antwort | undefined }) {
   const { t } = useLang()
   const [bis, setzen] = useGesehen(title.id)
-  const imKalender = neuesteErschienen(data.events, title.id, todayIso(), nowHhMm())
-  const neueste = Math.max(imKalender, verfuegbareFolgen(antwort))
+  const heute = todayIso()
+  const imKalender = neuesteErschienen(data.events, title.id, heute, nowHhMm())
+  const neueste = Math.max(imKalender, verfuegbareFolgen(antwort, { title, releases: data.releasesByTitle.get(title.id), heute }))
   if (!neueste) return null
   if (neueste === 1 && (title.format === 'MOVIE' || title.episodes === 1)) return <GesehenHaken gesehen={(bis ?? 0) >= 1} setzen={(an) => setzen(an ? 1 : undefined)} />
   const neu = neuSeitGesehen(bis, imKalender)

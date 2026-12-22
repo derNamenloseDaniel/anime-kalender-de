@@ -36,7 +36,7 @@ const AUTORZEILE = /^\d{1,2}\. \p{L}+ \d{4} um \d{1,2}:\d{2} Uhr/u
 const KEIN_VERLAG = /^(?:jetzt|neu|alle|ab|weitere)\b/i
 
 /** Die Zeilen neben den Tabellen (Einleitung, Nachsatz): ohne Tabellenkopf, gelesene Reihen, Verlagsköpfe und Urheberhinweis. */
-export function textNebenTabelle(zeilen: string[], aussagen: Aussage[]): string[] {
+function textNebenTabelle(zeilen: string[], aussagen: Aussage[]): string[] {
   const reihen = new Set(aussagen.flatMap((a) => a.zitat.split('\n')))
   const rest: string[] = []
   for (let i = 0; i < zeilen.length; i++) {
@@ -48,7 +48,7 @@ export function textNebenTabelle(zeilen: string[], aussagen: Aussage[]): string[
 }
 
 /** Was der Text neben den Tabellen sonst noch sagt, oder `undefined`, wenn nichts offen ist. */
-export function offenNebenTabelle(text: string, aussagen: Aussage[]): string | undefined {
+function offenNebenTabelle(text: string, aussagen: Aussage[]): string | undefined {
   const wort = OFFENES_WORT.exec(text)?.[0] ?? aktionsSignal(text)[0]
   if (wort) return `Text nennt „${wort.trim()}“`
   const namen = aussagen.map((a) => glatt(`${a.titel} ${a.zusatz ?? ''}`))

@@ -8,7 +8,7 @@ import type { Title } from '../shared/types.ts'
 import type { Aussage, AussageArt } from './lib/aussagen.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { termineAusClaude, schreibeLeserSchatten } from './bau/claude-termine.ts'
-import { ABNAHME_TAGE, abweichungen, ergaenzeProtokoll, FAELLE_JE_LAUF, gegenstueck, GRENZE_QUOTE, leserBelegAussagen, leserFuerAbgabe, leserFuerBau, leserScharf, leserVorschlag, MIN_PAARE, schattenLauf, SCHALTER } from './lib/anime2you-leser.ts'
+import { ABNAHME_TAGE, abweichungen, ergaenzeProtokoll, FAELLE_JE_LAUF, gegenstueck, GRENZE_QUOTE, istScharf, leserBelegAussagen, leserFuerAbgabe, leserFuerBau, leserScharf, leserVorschlag, MIN_PAARE, schattenLauf, SCHALTER } from './lib/anime2you-leser.ts'
 import { gibSynchroBelegeAb } from './lib/synchro-beleg-abgabe.ts'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -89,6 +89,7 @@ console.log('\nScharfe Arten')
 pruefe('Vorgabe: genau „disc“ ist scharf, auch bei „1“ oder „ja“; „0“, „nein“, „false“, „aus“ schalten alles ab', [undefined, '', '1', 'ja'].every((w) => [...leserScharf({ [SCHALTER]: w })].join() === 'disc') && ['0', 'nein', 'false', 'aus', 'AUS'].every((w) => leserScharf({ [SCHALTER]: w }).size === 0))
 const DISC_QUELLE = { url: QUELLE, veroeffentlicht: '2026-11-06', leser: 'anime2you-tabelle' as const }
 const scheibe = (extra: Partial<Aussage> = {}): Aussage => aussage({ quelle: DISC_QUELLE, titel: 'Pet', zusatz: 'Komplettbox', art: 'disc', plattformen: ['disc'], datum: '2027-03-25', deutsch: 'unklar', zitat: 'Pet (Komplettbox) 25.03. Blu-ray', ...extra })
+pruefe('istScharf: die Art entscheidet, nicht der Leser oder der Tag', istScharf(scheibe(), leserScharf({})) && istScharf(scheibe({ datum: undefined }), leserScharf({})) && !istScharf(aussage(), leserScharf({})) && !istScharf(scheibe({ art: 'disc-verschoben' }), leserScharf({})) && !istScharf(scheibe(), KEINE))
 const vorgabe = termineAusClaude(titles, [], welt([], [scheibe(), aussage({ datum: '2026-11-20' })]))
 pruefe('ohne Angabe des Aufrufers: die Disc wird ein Termin, der Start bleibt im Schatten', vorgabe.releases.length === 1 && vorgabe.releases[0]!.platform === 'disc' && vorgabe.releases[0]!.schedule.firstEpisodeDate === '2027-03-25', vorgabe.releases)
 pruefe('… und der Start ist als `leserSchatten: start` gezählt', (() => { const z = leserFuerBau([scheibe(), aussage()], []).gezaehlt; return z['leserSchatten: start'] === 1 && z.leserNeu === 1 })())

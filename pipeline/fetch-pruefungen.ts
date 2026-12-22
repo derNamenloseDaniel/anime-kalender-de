@@ -15,7 +15,7 @@
  * Aufruf: npm run data:pruefungen
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
+import { hatGemessenesJa, nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
 import { wegGiltGanzerAdresse, wegWiderspruchtSich } from './lib/weg-entwerten.ts'
 import { amazonTitelAdresse, echteAmazonAdresse } from './lib/amazon-adresse.js'
 import { resolve } from 'node:path'
@@ -170,7 +170,8 @@ for (const t of liste) {
 }
 
 const heute = berlinDatum(new Date().toISOString())
-const kanalJa = ladeKanalJa(loadDubChecks(), ROOT)
+const handbelege = loadDubChecks()
+const kanalJa = ladeKanalJa(handbelege, ROOT)
 const zeilen: string[] = []
 /** Kanal-Meldungen ohne Urteil und ohne neue Adresse — sie würden nur verdecken. */
 let ausgelassenKanal = 0
@@ -631,6 +632,12 @@ for (const gruppe of jeAdresse.values()) {
     if (nichtGefuehrt.has(id)) {
       // Der Anbieter führt diese Staffel nicht — dann ist der Verweis falsch,
       // und über den deutschen Ton ist damit nichts gesagt.
+      if (hatGemessenesJa(handbelege, id, p.plattform)) {
+        // Ein gemessenes Ja trägt den Weg; ein Nein ohne Adresse löschte ihn ganz (Issue 7671).
+        log(`  ${id} (${p.plattform}): Staffel nicht beim Anbieter, gemessenes Ja bleibt — nur Rohmeldung, kein available: false`)
+        uebernommen++
+        continue
+      }
       const name = t?.titleDe || t?.titleEn ? (t.titleDe ?? t.titleEn) : undefined
       zeilen.push(...nichtGefuehrtZeilen(id, name, p.plattform, berlinDatum(p.gemeldet_am), anbieterStaffeln!.length))
       uebernommen++

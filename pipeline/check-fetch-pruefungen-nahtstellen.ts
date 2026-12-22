@@ -5,6 +5,7 @@
  *  2. Eine Meldung ohne Staffelangabe des Anbieters merkt dessen Folgenzahl in `data/anbieter-staffeln.json` (`merkeAnbieterStruktur`); im Trockenlauf nicht.
  *  3. Nennt der Folgentitel die OVA, geht der Beleg an die OVA statt an den Auftragstitel (`ordneNachFolgentitel`).
  *  4. Führt der Anbieter nur eine Staffel, schreiben die übrigen Titel `available: false` (`ordneNachAnbieterStaffeln`, `nichtGefuehrtZeilen`).
+ *  4b. Trägt der Titel beim Anbieter schon ein gemessenes Ja, schreibt das Staffel-Nein kein `available: false` (`hatGemessenesJa`, Issue 7671).
  *  5. Die Suchadresse eines Vorschlags aus `data/anbieter-vorschlaege.json` findet ihren Titel (`ergaenzeVorschlagsAdressen`).
  *  6. Die Schlusszeile nennt Zahl der Prüfungen und Einträge (`berichteLauf`); die Eintragszeilen tragen Kopf und Urteil (`kopfZeilenDerGruppe`, `urteilsZeilenDerGruppe`).
  */
@@ -85,6 +86,17 @@ if (!`${ova.stdout}${ova.stderr}`.includes('nennt OVA — Meldung geht an 900002
 const ohneEntsprechung = inWurzel(() => {}, (w) => lauf('ohneentsprechung', ['--trocken'], w).stdout)
 const aufgehoben = (ohneEntsprechung.match(/^  available: false$/gm) ?? []).length
 if (belegTitel(ohneEntsprechung).sort().join() !== '900001,900002,900003' || aufgehoben !== 2) fehler.push(`Ohne Entsprechung: Belege für 900001–900003, davon zwei mit available false erwartet: ${ohneEntsprechung.slice(0, 600)}`)
+
+/* 4b. Gemessenes Ja trägt den Weg: das Staffel-Nein schreibt dann kein `available: false` (Issue 7671, Disney+ -138503) */
+const handJa = (plattform: string, url: string) => (w: string) =>
+  writeFileSync(join(w, 'data/dub-confirmed.yaml'), `- anilistId: 900003\n  title: "Staffelreihe 2"\n  platform: ${plattform}\n  url: ${url}\n  dub: true\n  checkedAt: '2026-10-01'\n`)
+const mitJa = inWurzel(handJa('netflix', 'https://www.netflix.com/title/81152346'), (w) => lauf('ohneentsprechung', ['--trocken'], w))
+const mitJaText = `${mitJa.stdout}${mitJa.stderr}`
+if (belegTitel(mitJa.stdout).sort().join() !== '900001,900002') fehler.push(`Gemessenes Ja: nur Belege für 900001 und 900002 erwartet (900003 trägt ein Ja): ${mitJa.stdout.slice(0, 600)}`)
+if ((mitJa.stdout.match(/^ {2}available: false$/gm) ?? []).length !== 1) fehler.push(`Gemessenes Ja: genau ein available false (900002, ohne Ja) erwartet: ${mitJa.stdout.slice(0, 600)}`)
+if (!mitJaText.includes('900003 (netflix): Staffel nicht beim Anbieter, gemessenes Ja bleibt')) fehler.push(`Gemessenes Ja: Protokollzeile fehlt: ${mitJaText.slice(0, 600)}`)
+const jaAndererAnbieter = inWurzel(handJa('disneyplus', 'https://www.disneyplus.com/browse/entity-x'), (w) => lauf('ohneentsprechung', ['--trocken'], w).stdout)
+if (belegTitel(jaAndererAnbieter).sort().join() !== '900001,900002,900003') fehler.push(`Gemessenes Ja bei anderem Anbieter schützt Netflix nicht: drei Belege erwartet: ${jaAndererAnbieter.slice(0, 600)}`)
 
 /* 5. Vorschlagsadresse */
 const vorschlag = (mitDatei: boolean) =>

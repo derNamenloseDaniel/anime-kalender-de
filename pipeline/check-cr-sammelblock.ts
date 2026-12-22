@@ -5,7 +5,8 @@
  *
  * Aufruf: npx tsx pipeline/check-cr-sammelblock.ts
  */
-import type { Title } from '../shared/types.ts'
+import type { Release, Title } from '../shared/types.ts'
+import { legeTermineAn } from './bau/09-4-4-termine.ts'
 import type { CrSerie } from './lib/crunchyroll-dub.ts'
 import type { WocheBelege } from './lib/cr-zeit-woche.ts'
 import { alleTermine, ausgelassen } from './lib/crunchyroll-termine.ts'
@@ -46,7 +47,7 @@ const dm2 = titel(900002, DM, 12, '2023-12-26')
 const DM_SOLL = ['900001 2023-05-02 2023-07-18 12 weekly', '900002 2023-10-31 2024-01-16 12 weekly']
 const dm = lauf([serie(DM, 'G3KHEV04J', [dmBlock])], [dm2, dm1])
 pruefe('jeder Cour bekommt seine Folgen, der frühere die ersten', dm.kurz.join() === DM_SOLL.join(), dm.kurz)
-pruefe('nichts verworfen', dm.gruende.length === 0, dm.gruende)
+pruefe('nichts verworfen, der Blockname steht am Termin', dm.gruende.length === 0 && dm.termine.every((t) => t.blockName === 'Dead Mount Death Play'), dm)
 pruefe('der zweite Cour zählt ab 1 (beobachtete Tage)', dm.termine[1]?.beobachtet[1] === '2023-10-31' && dm.termine[1]?.beobachtet[12] === '2024-01-16', dm.termine[1]?.beobachtet)
 const zweiAdressen = lauf([serie(DM, 'G3KHEV04J', [dmBlock]), serie(DM2, 'G3KHEV04J', [dmBlock])], [dm1, titel(900002, DM2, 12, '2023-12-26')])
 pruefe('Titel an zwei Adressen derselben Serie: beide Termine, je einmal, nichts verworfen', zweiAdressen.kurz.join() === DM_SOLL.join() && zweiAdressen.gruende.length === 0, zweiAdressen)
@@ -65,6 +66,9 @@ const sf = [block('Season 2', folgen('2023-11-04', 12, 7, 26)), block('OVA', [])
 const sfTitel = [titel(900024, SF, 12, '2022-06-25'), titel(900023, SF2, 13, '2022-12-24'), titel(900022, SF2, 12, '2023-12-23'), titel(900021, SF2, 13, '2025-12-27')]
 const spy = lauf([serie(SF, 'G4PH0WXVJ', sf), serie(SF2, 'G4PH0WXVJ', sf)], sfTitel)
 pruefe('geteilt wird nur Staffel 1, die anderen bleiben ganz; Reihenfolge nach Tagen, nicht nach Liste oder Kennung', spy.kurz.join() === '900024 2022-04-16 2022-07-02 12 weekly,900023 2022-10-22 2023-01-14 13 weekly,900022 2023-11-04 2024-01-20 12 weekly,900021 2025-10-25 2026-01-17 13 weekly' && spy.gruende.length === 0, spy.kurz)
+const film = block('Film', folgen('2024-03-01', 1))
+const mitFilm = lauf([serie(DM, 'G3KHEV04J', [dmBlock, film])], [dm1, dm2, titel(900003, DM, 1, '2024-01-10', { format: 'MOVIE' })])
+pruefe('ein eigener Block mit einer Folge (Film) zählt mit', mitFilm.kurz.join() === [...DM_SOLL, '900003 2024-03-01 2024-03-01 1 batch'].join(), mitFilm)
 
 console.log('\nNichts wird geraten')
 const nichts = (name: string, serien: CrSerie[], alle: Title[]) => {
@@ -92,10 +96,23 @@ const uhrzeiten = folgen('2026-08-01', 14, 0).map((f, i) => ({ ...f, verfuegbarA
 pruefe('ein Tag, zwei Uhrzeiten (Armed Girl’s Machiavellism): auch das ist ein Tag', lauf(eine(block('Season 1', uhrzeiten)), [tv, ova]).termine.length === 2)
 nichts('über Wochen verteilt: welche Folge die OVA ist, ist offen', eine(block('Season 1', folgen('2021-07-03', 14))), [tv, ova])
 
+console.log('\nThe Garden of Sinners: zwei Filme heißen gleich und kommen am selben Tag')
+const filme = [titel(900031, DM, 1, '2007-12-29', { format: 'MOVIE', titleDe: 'Mordverdacht' }), titel(900032, DM, 1, '2008-02-09', { format: 'MOVIE', titleDe: 'Leerer Tempel' }), titel(900033, DM, 1, '2009-08-08', { format: 'MOVIE', titleDe: 'Mordverdacht' })]
+const filmTermine = lauf(eine(block('the Garden of sinners', folgen('2021-12-08', 3, 0))), filme).termine
+const slugsNach = (vorhanden: Release[]) => {
+  const releases = [...vorhanden]
+  legeTermineAn(filmTermine, { titles: new Map(filme.map((t) => [t.id, t])), anisearch: {}, releases })
+  return releases.map((r) => r.slug).join()
+}
+pruefe('jeder Film hat seine eigene Adresse', slugsNach([]) === 'mordverdacht-crunchyroll-de-2021-12-08,leerer-tempel-crunchyroll-de-2021-12-08,mordverdacht-crunchyroll-de-2021-12-08-900033', slugsNach([]))
+pruefe('auch gegen einen schon vorhandenen Termin eines anderen Titels', slugsNach([{ slug: 'leerer-tempel-crunchyroll-de-2021-12-08', titleId: 900040, platform: 'crunchyroll' } as Release]).endsWith(',leerer-tempel-crunchyroll-de-2021-12-08-900032,mordverdacht-crunchyroll-de-2021-12-08-900033'))
+
 console.log('\nTage, die kein deutscher Verlauf sind')
 const orient = lauf(eine(block('ORIENT', [...folgen('2022-01-05', 12), ...folgen('2022-07-11', 12, 7, 13)])), [titel(900001, DM, 12, '2022-03-24'), titel(900002, DM, 12, '2022-09-27')])
 pruefe('Orient: Takt endet einen Tag neben dem japanischen Ende, beide verworfen und gezählt', orient.termine.length === 0 && orient.gruende.join() === '900001 Katalogdatum ist das japanische Sendedatum,900002 Katalogdatum ist das japanische Sendedatum', orient)
 pruefe('der Eintrag nennt Serie und Tage', orient.eintraege[0]?.serie === DM && orient.eintraege[0].zahl === '2022-01-05 bis 2022-03-23 gegen Ende 2022-03-24', orient.eintraege[0])
+const zuFrueh = lauf(eine(dmBlock), [dm1, titel(900002, DM, 12, '2024-03-26')])
+pruefe('ein Teil vor der japanischen Ausstrahlung verwirft die ganze Serie, mit Adresse', zuFrueh.termine.length === 0 && zuFrueh.gruende.join() === '900002 deutscher Termin vor der japanischen Ausstrahlung' && zuFrueh.eintraege[0]?.serie === DM, zuFrueh)
 const zweiTage = lauf(eine(dmBlock), [titel(900001, DM, 12, '2023-07-16'), dm2])
 pruefe('zwei Tage neben dem japanischen Ende: bleibt', zweiTage.termine.length === 2, zweiTage)
 const amSelbenTag = lauf(eine(block('Filme', folgen('2023-06-27', 24, 0))), [dm1, dm2])
@@ -116,6 +133,8 @@ const psLauf = lauf([psAlt, psNeu], [psyren])
 pruefe('nichts verworfen, der Termin läuft weiter mit 10 Folgen', psLauf.gruende.length === 0 && psLauf.termine.every((t) => t.episodeCount === 10 && t.lastEpisodeDate === undefined && t.datiert === 6) && psLauf.termine.length > 0, psLauf)
 const nurAlt = lauf([psAlt, psNeu], [titel(900010, PS_ALT, 10, '2026-12-28')])
 pruefe('hängt der Titel nur an der alten Adresse, bekommt er den Stand der jüngeren', nurAlt.kurz.join() === '900010 2026-10-26 undefined 10 weekly' && nurAlt.termine[0]?.datiert === 6 && nurAlt.gruende.length === 0, nurAlt)
+const fertig = lauf([psAlt, serie(PS_NEU, 'GT00371866', [block('Staffel 1', [...ps, ...folgen('2026-12-14', 4, 1, 7)])])], [titel(900010, PS_ALT, 10, '2026-12-28')])
+pruefe('auch wenn die Staffel im jüngeren Abruf schon vollständig ist', fertig.kurz.join() === '900010 2026-10-26 2026-12-17 10 weekly' && fertig.gruende.length === 0, fertig)
 pruefe('gleicher Abruftag: keiner ist der jüngere', lauf([psAlt, { ...psNeu, geprueftAm: '2026-11-02' }], [titel(900010, PS_ALT, 10, '2026-12-28')]).gruende.length === 1)
 const andereFolgen = serie(PS_NEU, 'GT00371866', [block('Staffel 1', ps.map((f) => ({ ...f, guid: `x${f.guid}` })), { folgen: 8 })])
 pruefe('kennt der jüngere Abruf die alten Folgen nicht, bleibt der alte Stand maßgeblich', lauf([psAlt, andereFolgen], [psyren]).gruende.length === 1)

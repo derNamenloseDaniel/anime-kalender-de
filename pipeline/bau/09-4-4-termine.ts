@@ -69,13 +69,17 @@ export function legeCrVerweiseUndTermineAn({ titles, anisearch, belegt, crDub, v
     if (zeitenKorrigiert) log(`${zeitenKorrigiert} Crunchyroll-Wochentermine mit der Uhrzeit aus dem Katalog statt aus dem Wochenprogramm`)
 }
 
-/** Legt je abgeleitetem Termin ein Release an (oder ersetzt das Sammeldatum eines vorhandenen); zählt neue und schon vorhandene. */
-function legeTermineAn(
+/**
+ * Legt je abgeleitetem Termin ein Release an (oder ersetzt das Sammeldatum eines vorhandenen); zählt neue und schon vorhandene. Heißen zwei
+ * Titel gleich und kommen am selben Tag („The Garden of Sinners: Mordverdacht“ sind zwei Filme), trägt der zweite seine Kennung im Slug.
+ */
+export function legeTermineAn(
   crTermine: CrTermin[],
   { titles, anisearch, releases }: Pick<CrVerweiseEingaben, 'titles' | 'anisearch' | 'releases'>,
 ): { termineNeu: number; termineSchonDa: number } {
   let termineNeu = 0
   let termineSchonDa = 0
+  const slugs = new Set(releases.map((r) => r.slug))
   for (const t of crTermine) {
     const title = titles.get(t.titleId)
     if (!title) continue
@@ -91,7 +95,10 @@ function legeTermineAn(
       else termineSchonDa++
       continue
     }
-    releases.push(neuesCrRelease(t, title, anisearch))
+    const neu = neuesCrRelease(t, title, anisearch)
+    if (slugs.has(neu.slug)) neu.slug = `${neu.slug}-${t.titleId}`
+    slugs.add(neu.slug)
+    releases.push(neu)
     termineNeu++
   }
   return { termineNeu, termineSchonDa }

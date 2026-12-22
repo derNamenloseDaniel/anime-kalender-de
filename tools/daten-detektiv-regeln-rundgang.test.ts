@@ -168,7 +168,12 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const erst = { deErstausgabe: { von: '2026-11-06', synchro: true } }
   const titles = [titel(1, erst), titel(2, erst), titel(3, erst), titel(4, { ...erst, streams: [weg({ dub: undefined })] }), titel(5), titel(6, erst)]
   const releases = [release('ff', 1, '2025-02-04', { dateMeaning: 'available-from' }), release('gleich', 2, '2026-11-06'), release('spaeter', 3, '2026-12-01'), release('ohne-ton', 4, '2025-02-04'), release('ohne-erst', 5, '2025-02-04')]
-  const r = erstausgabeNachPille(bestand({ titles, releases }))
+  const b = bestand({ titles, releases })
+  assert.deepEqual(keys(erstausgabeNachPille(b)), [], 'lief die Synchro vorher schon bei einem Anbieter, meldet das Panel keine Erstausgabe')
+  /* Rückfall nachgestellt: Das Panel meldet die Disc trotzdem als „erstmals auf Deutsch“. */
+  const echt = sichtVon(b).neuigkeitVon
+  sichtVon(b).neuigkeitVon = (t) => t.id === 1 || echt(t)
+  const r = erstausgabeNachPille(b)
   assert.equal(r.id, 'DD-38')
   assert.deepEqual(keys(r), ['1'], 'nur der frühere Start mit deutschem Ton; gleicher Tag, späterer Start, Weg ohne Ton und Titel ohne Erstausgabe nicht')
   assert.match(r.treffer[0]!.text, /am 2026-11-06, Pille Crunchyroll „seit 2025-02-04“/)

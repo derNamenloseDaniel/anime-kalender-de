@@ -14,24 +14,24 @@ import { FORMEN, dateiZurueck, schreibweise, setzeZurueck } from './sammel-eintr
 import { bericht, main, neuerZustand, titelAusProtokoll, zurueckgehaltenZeilen, zustandsPfad } from './sammel-zurueckhalten.mjs'
 
 const form = (datei, nach) => FORMEN.find((f) => f.datei === datei && (!nach || f.nach === nach))
-const URL = 'https://a.example/serie'
+const ADRESSE = 'https://a.example/serie'
 
 // Kennzeichen: Adressen aus Wegen und Terminen, je mit der Zahl der anderen Titel; Namen nur vom eigenen Titel, je einmal.
 const titles = [
-  { id: 900001, titleRomaji: 'Eins', streams: [{ url: URL }] },
-  { id: 900002, titleRomaji: 'Zwei', titleDe: 'Zwei', titleEn: 'Two', streams: [{ url: URL }], watchLinks: [{ url: 'https://disc.example/2' }] },
-  { id: 900003, titleRomaji: 'Drei', streams: [{ url: URL }] },
+  { id: 900001, titleRomaji: 'Eins', streams: [{ url: ADRESSE }] },
+  { id: 900002, titleRomaji: 'Zwei', titleDe: 'Zwei', titleEn: 'Two', streams: [{ url: ADRESSE }], watchLinks: [{ url: 'https://disc.example/2' }] },
+  { id: 900003, titleRomaji: 'Drei', streams: [{ url: ADRESSE }] },
 ]
 const releases = [
   { titleId: 900001, sources: ['https://news.example/1'] },
   { titleId: 900002, sources: ['https://news.example/2'], platformUrl: 'https://p.example/2' },
 ]
 assert.deepEqual(kennzeichenDesTitels(900002, titles, releases), {
-  adressen: { [URL]: 2, 'https://disc.example/2': 0, 'https://p.example/2': 0, 'https://news.example/2': 0 },
+  adressen: { [ADRESSE]: 2, 'https://disc.example/2': 0, 'https://p.example/2': 0, 'https://news.example/2': 0 },
   namen: ['Zwei', 'Two'],
 })
 // Die Marke trägt sie hin und zurück; ohne sie bleibt die Marke, wie sie war.
-assert.deepEqual(liesMarken(markenZeile(900002, 'p', 'g', { adressen: { [URL]: 2 }, namen: ['Zwei'] })), [{ titleId: 900002, pruefung: 'p', grund: 'g', adressen: { [URL]: 2 }, namen: ['Zwei'] }])
+assert.deepEqual(liesMarken(markenZeile(900002, 'p', 'g', { adressen: { [ADRESSE]: 2 }, namen: ['Zwei'] })), [{ titleId: 900002, pruefung: 'p', grund: 'g', adressen: { [ADRESSE]: 2 }, namen: ['Zwei'] }])
 
 // Titel aus dem Protokoll. Rot: nur Marken des Bauabbruchs, und nur wenn jeder Fehler eine hat.
 const bau = (id) => `  ✖ Titel ${id}\n${markenZeile(id, 'bau-widerspruch', 'g')}`
@@ -45,19 +45,19 @@ assert.deepEqual(ids(titelAusProtokoll('alles grün', true)), [])
 
 // Objekt nach Titelkennung: geändert → alt, neu → weg, gelöscht → wieder da; fremde bleiben, auch 90000 als Teil der Kennung.
 const jw = form('data/justwatch-audio.json')
-const t2 = { titleId: 900002, adressen: { [URL]: 2 }, namen: ['Zwei: Der Film'] }
+const t2 = { titleId: 900002, adressen: { [ADRESSE]: 2 }, namen: ['Zwei: Der Film'] }
 assert.deepEqual(dateiZurueck({ 90000: 1, 900002: 1 }, { 90000: 2, 900002: 2, 900003: 2 }, jw, t2), { inhalt: { 90000: 2, 900002: 1, 900003: 2 }, eintraege: [{ eintrag: '900002', weitere: 0 }] })
 assert.deepEqual(dateiZurueck({}, { 900001: 2, 900002: 2 }, jw, t2).inhalt, { 900001: 2 })
 assert.deepEqual(dateiZurueck({ 900002: 1 }, { 900001: 2 }, jw, t2).inhalt, { 900001: 2, 900002: 1 })
 assert.equal(dateiZurueck({ 900001: 1, 900002: 1 }, { 900001: 2, 900002: 1 }, jw, t2), null, 'unverändert: kein Beleg')
 // Nach ganzer Adresse; die Zahl der anderen Titel geht mit.
 const cr = form('data/crunchyroll-offene.json')
-assert.deepEqual(dateiZurueck({}, { [`${URL}/x`]: 1, [URL]: 1 }, cr, t2), { inhalt: { [`${URL}/x`]: 1 }, eintraege: [{ eintrag: URL, weitere: 2 }] })
+assert.deepEqual(dateiZurueck({}, { [`${ADRESSE}/x`]: 1, [ADRESSE]: 1 }, cr, t2), { inhalt: { [`${ADRESSE}/x`]: 1 }, eintraege: [{ eintrag: ADRESSE, weitere: 2 }] })
 // Liste: der alte Eintrag steht an der Stelle des neuen, der Rest der Datei bleibt.
 const dub = form('data/crunchyroll-dub.json')
-const dubNeu = { stand: 2, serien: [{ url: 'a', n: 2 }, { url: URL, n: 2 }, { url: 'c', n: 2 }] }
-assert.deepEqual(dateiZurueck({ stand: 1, serien: [{ url: URL, n: 1 }] }, dubNeu, dub, t2).inhalt, { stand: 2, serien: [{ url: 'a', n: 2 }, { url: URL, n: 1 }, { url: 'c', n: 2 }] })
-assert.deepEqual(dateiZurueck({ serien: [{ url: URL, n: 1 }] }, { serien: [{ url: 'a' }] }, dub, t2).inhalt.serien, [{ url: 'a' }, { url: URL, n: 1 }])
+const dubNeu = { stand: 2, serien: [{ url: 'a', n: 2 }, { url: ADRESSE, n: 2 }, { url: 'c', n: 2 }] }
+assert.deepEqual(dateiZurueck({ stand: 1, serien: [{ url: ADRESSE, n: 1 }] }, dubNeu, dub, t2).inhalt, { stand: 2, serien: [{ url: 'a', n: 2 }, { url: ADRESSE, n: 1 }, { url: 'c', n: 2 }] })
+assert.deepEqual(dateiZurueck({ serien: [{ url: ADRESSE, n: 1 }] }, { serien: [{ url: 'a' }] }, dub, t2).inhalt.serien, [{ url: 'a' }, { url: ADRESSE, n: 1 }])
 // Verschachteltes Feld: Aussagen hängen an der zugeordneten Titelkennung.
 const aussage = (id, n) => ({ n, ergebnis: { zuordnung: { anilistId: id } } })
 assert.deepEqual(dateiZurueck({ aussagen: [] }, { aussagen: [aussage(900001, 1), aussage(900002, 1), { n: 1, ergebnis: {} }] }, form('data/proposals/aussagen.json'), t2).inhalt.aussagen, [aussage(900001, 1), { n: 1, ergebnis: {} }])
@@ -65,17 +65,17 @@ assert.deepEqual(dateiZurueck({ aussagen: [] }, { aussagen: [aussage(900001, 1),
 // Sammelartikel: nur die Teile mit dem Namen des Titels (ohne Rücksicht auf Satzzeichen) bleiben draußen.
 const meldungen = form('data/proposals/anime2you.json')
 const teil = (titel, datum = 1) => ({ titel, datum })
-const artikel = (sammel, n = 1) => ({ articleUrl: URL, n, sammel })
+const artikel = (sammel, n = 1) => ({ articleUrl: ADRESSE, n, sammel })
 const zurueck = (a, n) => dateiZurueck({ proposals: a }, { proposals: n }, meldungen, t2)
 assert.deepEqual(zurueck([], [{ articleUrl: 'x' }, artikel([teil('Eins'), teil('Zwei – der Film!'), teil('Zwei')])]), {
   inhalt: { proposals: [{ articleUrl: 'x' }, artikel([teil('Eins'), teil('Zwei')])] },
-  eintraege: [{ eintrag: URL, weitere: 0 }],
+  eintraege: [{ eintrag: ADRESSE, weitere: 0 }],
 })
 assert.deepEqual(zurueck([artikel([teil('Zwei: Der Film', 0)])], [artikel([teil('Zwei: Der Film', 9), teil('Eins')], 2)]).inhalt.proposals, [artikel([teil('Eins'), teil('Zwei: Der Film', 0)], 2)])
 assert.equal(zurueck([artikel([teil('Zwei: Der Film')])], [artikel([teil('Zwei: Der Film'), teil('Eins')], 2)]), null, 'nur fremde Teile neu: kein Beleg an diesem Titel')
 // Kein Teil trägt den Namen: der ganze Artikel, mit der Zahl seiner anderen Teile. Einzelartikel: der ganze Artikel.
-assert.deepEqual(zurueck([], [artikel([teil('Eins'), teil('Drei'), teil('Vier')]), { articleUrl: 'y' }]), { inhalt: { proposals: [{ articleUrl: 'y' }] }, eintraege: [{ eintrag: URL, weitere: 2 }] })
-assert.deepEqual(zurueck([{ articleUrl: URL, n: 1 }], [{ articleUrl: URL, n: 2 }]), { inhalt: { proposals: [{ articleUrl: URL, n: 1 }] }, eintraege: [{ eintrag: URL, weitere: 2 }] })
+assert.deepEqual(zurueck([], [artikel([teil('Eins'), teil('Drei'), teil('Vier')]), { articleUrl: 'y' }]), { inhalt: { proposals: [{ articleUrl: 'y' }] }, eintraege: [{ eintrag: ADRESSE, weitere: 2 }] })
+assert.deepEqual(zurueck([{ articleUrl: ADRESSE, n: 1 }], [{ articleUrl: ADRESSE, n: 2 }]), { inhalt: { proposals: [{ articleUrl: ADRESSE, n: 1 }] }, eintraege: [{ eintrag: ADRESSE, weitere: 2 }] })
 assert.equal(zurueck([artikel([teil('Eins')])], [artikel([teil('Eins')])]), null)
 
 // Schreibweise: Zeichen für Zeichen wie die Datei; eine eigene Form (eine Zeile je Eintrag) wird nicht angefasst.
@@ -85,7 +85,7 @@ assert.equal(schreibweise('[\n{"a":1},\n{"a":2}\n]'), undefined)
 // Alle Dateien zusammen: nur geänderte, bekannte Dateien; Titel ohne geänderten Eintrag und untreue Dateien stehen benannt in der Antwort.
 const stand = {
   'data/justwatch-audio.json': { alt: '{"900001":1}', neu: '{"900001":2,"900002":2,"900003":2}' },
-  'data/crunchyroll-offene.json': { alt: null, neu: `{ "${URL}":1}` },
+  'data/crunchyroll-offene.json': { alt: null, neu: `{ "${ADRESSE}":1}` },
   'data/fremd.json': { alt: '{}', neu: '{"900002":1}' },
 }
 const alle = setzeZurueck({ titel: [t2, { titleId: 900009 }, { titleId: 900003 }], geaendert: Object.keys(stand), lies: (d) => stand[d] })
@@ -95,12 +95,12 @@ assert.deepEqual(alle.unberuehrt, ['data/crunchyroll-offene.json'])
 assert.deepEqual(setzeZurueck({ titel: [t2], geaendert: ['data/tmdb-poster.json'], lies: () => ({ alt: '{}', neu: null }) }).unberuehrt, ['data/tmdb-poster.json'])
 
 // Zustand: Läufe in Folge zählen je Titel, wer fehlt, fällt heraus; der Alarm beginnt beim zweiten.
-const belegt = new Map([[900001, []], [900002, [{ datei: 'd.json', eintrag: URL, weitere: 2 }]]])
+const belegt = new Map([[900001, []], [900002, [{ datei: 'd.json', eintrag: ADRESSE, weitere: 2 }]]])
 const vorher = { titel: [{ titleId: 900002, seit: '2026-12-20', laeufe: 1 }, { titleId: 900008, seit: '2026-12-01', laeufe: 9 }] }
 const z = neuerZustand({ schluessel: 'W/j/n', titel: [{ titleId: 900001, pruefung: 'p', grund: 'g1' }, { titleId: 900002, pruefung: 'p', grund: 'g2' }], belegt, vorher, heute: '2026-12-22' })
 assert.deepEqual(z.titel.map((t) => [t.titleId, t.seit, t.laeufe]), [[900001, '2026-12-22', 1], [900002, '2026-12-20', 2]])
 assert.match(bericht(z), /900001 \(p\), erster Lauf: g1/)
-assert.match(bericht(z), new RegExp(`900002 \\(p\\), \\*\\*ALARM: 2\\. Lauf in Folge, seit 2026-12-20\\*\\*: g2 — alter Stand in d\\.json \\(${URL}, gilt auch für 2 weitere Titel\\)`))
+assert.match(bericht(z), new RegExp(`900002 \\(p\\), \\*\\*ALARM: 2\\. Lauf in Folge, seit 2026-12-20\\*\\*: g2 — alter Stand in d\\.json \\(${ADRESSE}, gilt auch für 2 weitere Titel\\)`))
 assert.equal(zustandsPfad('Täglich — alle Quellen/sammeln/chore(data): X'), 'data/sammel-zurueckgehalten/t-glich-alle-quellen-sammeln-chore-data-x.json')
 
 // Wache: je Titel eine Zeile, ALARM ab dem zweiten Lauf; eine kaputte Datei ist selbst eine Meldung, kein Ordner keine.

@@ -1,5 +1,6 @@
 import type { Title } from '../../shared/types.ts'
 import { beurteile, deutscheFolgenNachDemEnde, type CrSerie, type Urteil } from './crunchyroll-dub.ts'
+import { vorDemStart } from './crunchyroll-vollstaendig.ts'
 
 /** Ein Urteil, das bei teils deutschem Block die belegten Folgen mitbringt (`dubRanges` am Verweis). */
 export type UrteilMitBereichen = Urteil & { dubRanges?: { from: number; to: number; dub: boolean }[] }
@@ -42,9 +43,15 @@ function beurteileTeilDeutsch(serie: CrSerie, unsere: Title[]): UrteilMitBereich
   return urteile
 }
 
-/** `beurteile` plus die Teil-Deutsch-Urteile für alles, was die Reihenrechnung offen ließ. */
+/**
+ * `beurteile` plus die Teil-Deutsch-Urteile für alles, was die Reihenrechnung offen ließ. Kein Ja für einen Titel, der erst nach der Prüfung
+ * der Serie beginnt (`vorDemStart`, Issue 7764): Eine gleiche Folgenzahl oder die Tonspurliste der Serie meint dann eine ältere Staffel.
+ * Die Rechnung selbst läuft mit allen Titeln (Reihenfolge und Summen bleiben dieselben), nur das Ja fällt weg.
+ */
 export function beurteileMitTeilDeutsch(serie: CrSerie, unsere: Title[]): UrteilMitBereichen[] {
   const basis: UrteilMitBereichen[] = beurteile(serie, unsere)
   const bekannt = new Set(basis.map((u) => u.titleId))
-  return [...basis, ...beurteileTeilDeutsch(serie, unsere).filter((u) => !bekannt.has(u.titleId))]
+  const alle = [...basis, ...beurteileTeilDeutsch(serie, unsere).filter((u) => !bekannt.has(u.titleId))]
+  const nichtBegonnen = new Set(unsere.filter((t) => vorDemStart(t, serie.geprueftAm)).map((t) => t.id))
+  return alle.filter((u) => !u.dub || !nichtBegonnen.has(u.titleId))
 }

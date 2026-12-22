@@ -16,4 +16,5 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Stitch (8964): abgeschlossene deutsche Ausstrahlung belegt die Folgen vor dem Termin (N-297,…](stitch-8964-abgeschlossene-deutsche-ausstrahlung-belegt-die.md)
 - [Wochenwache 12.12.2026 (Nachtrag zu 11.12.): Rest nach #6576 (N-299, 13.12.2026)](wochenwache-12-12-2026-nachtrag-zu-11-12-rest-nach-6576-n.md)
 - [DD-26: Termine der nächsten 14 Tage mit „≈“ (20.12.2026)](dd-26-termine-mit-ca-zeichen-20-12-2026.md)
+- [Seiten-Detektiv: Rundgang durch die Seite, DD-33 bis DD-43 (22.12.2026)](seiten-detektiv-rundgang.md)
 - [Seiten-Detektiv: zwei Anzeigen derselben Tatsache widersprechen sich (21.12.2026)](seiten-detektiv.md)

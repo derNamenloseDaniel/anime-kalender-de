@@ -38,9 +38,10 @@ export function wegeVon(t: Title, releases: Release[], heute: string): Weg[] {
   if (alt && alt.heute === heute && (alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))) return alt.wege
   const ohneRelease = releases.length === 0
   const art: ReleaseType | undefined = t.format === 'MOVIE' ? 'movie' : undefined
-  /* Ohne Release trägt der Titel Jahr und Status selbst; die Streams erben sie. */
+  /* Ohne Release trägt der Titel Jahr und Status selbst; die Streams erben sie. „Erschienen“ erben sie auch neben einem künftigen Termin (Neuausgabe), sonst fände der Filter die Pille nicht. */
   const jahr = ohneRelease ? t.jpYear || undefined : undefined
-  const status = ohneRelease ? titleStatus([], heute, t) : undefined
+  const titelStatus = titleStatus(releases, heute, t)
+  const status = ohneRelease || titelStatus === 'erschienen' ? titelStatus : undefined
   const wege: Weg[] = releases.map((r) => ({
     plattform: r.platform,
     art: r.releaseType,
@@ -53,7 +54,7 @@ export function wegeVon(t: Title, releases: Release[], heute: string): Weg[] {
     if (w.kind === 'stream') wege.push({ plattform: w.name, art, status, jahr, frei: w.zugang === 'kostenlos', quelle: 'link' })
   }
   /* Die aniSearch-Erstausgabe ist ein Disc-Weg, wenn ihr Verlag Discs herausgibt (F156, 23.11.2026); `istDiscWeg` ist weiter unten definiert, läuft aber erst beim Aufruf. */
-  if (erstausgabeIstDiscWeg(t.deErstausgabe) && !wege.some(istDiscWeg)) wege.push({ plattform: 'disc', art: 'disc', status, jahr, quelle: 'erstausgabe' })
+  if (erstausgabeIstDiscWeg(t.deErstausgabe) && (!wege.some(istDiscWeg) || (!ohneRelease && status))) wege.push({ plattform: 'disc', art: 'disc', status, jahr, quelle: 'erstausgabe' })
   const ergebnis = wege.length || !ohneRelease ? wege : [{ plattform: '', status, jahr, quelle: 'titel' as const }]
   wegeMerker.set(t, { releases, heute, wege: ergebnis })
   return ergebnis

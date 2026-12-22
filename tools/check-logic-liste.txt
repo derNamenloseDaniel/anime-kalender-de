@@ -260,6 +260,7 @@ pipeline/check-db-staffel-kachel.ts
 pipeline/check-detektiv-funde.ts
 pipeline/check-durchsicht-ersetzen.ts
 pipeline/check-deutsch-belegt-klaeren.ts
+pipeline/check-deutsch-erschienen.ts
 pipeline/check-deutsche-folgenzahl-hinweis.ts
 pipeline/check-deutsche-folgenzahl.ts
 pipeline/check-disc-anisearch-bau.ts

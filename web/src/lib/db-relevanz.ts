@@ -39,11 +39,24 @@ const fruehesterTermin = (releases: Release[], today: string): Release | undefin
     .filter((r) => startVon(r) && releaseStatus(r, today) !== 'unbekannt')
     .sort((a, b) => startVon(a).localeCompare(startVon(b)))[0]
 
+/**
+ * Der Termin, mit dem die deutsche Fassung beginnt: der früheste. Nennt er keine Folgen und läuft kurz darauf ein Wochenplan, ist dieser der Beginn:
+ * Ein Anbieter führt die Serie dann schon mit Untertiteln, die deutschen Folgen kommen beim anderen (The Detective Is Already Dead Staffel 2: Prime Video
+ * 07.10., Crunchyroll wöchentlich ab 28.10.2026; DD-34).
+ */
+function ersterLauf(nichtDisc: Release[], today: string): Release | undefined {
+  const erste = fruehesterTermin(nichtDisc, today)
+  if (!erste || erste.releaseType !== 'batch' || erste.schedule.episodeCount) return erste
+  const grenze = addDays(startVon(erste), TOLERANZ_TAGE)
+  const wochenplan = nichtDisc.filter((r) => r.releaseType === 'weekly' && r.platform !== 'tv' && startVon(r) <= grenze && releaseStatus(r, today) === 'airing')
+  return fruehesterTermin(wochenplan, today) ?? erste
+}
+
 /** Mit Erstausgabe von aniSearch: sie sagt, wann die deutsche Fassung begann; die Termine zeigen, ob dieser Lauf noch geht. */
 function stufeMitErstausgabe(e: NonNullable<Title['deErstausgabe']>, nichtDisc: Release[], today: string): Roh {
   if (e.von && e.von > today) return { art: 'bald', ab: e.von }
   if (e.bis) return e.bis >= today ? { art: 'laeuft', ab: e.von } : { art: 'erschienen' }
-  const erste = fruehesterTermin(nichtDisc, today)
+  const erste = ersterLauf(nichtDisc, today)
   // Begann die deutsche Fassung längst vor dem frühesten Termin, ist die Erstausgabe vorbei (Yashahime: seit 2023, TV ab 07.10.2026).
   const vorbei = e.von ? !erste || addDays(e.von, TOLERANZ_TAGE) < startVon(erste) : false
   return !vorbei && erste && releaseStatus(erste, today) === 'airing' && !istEinzelTv(erste) ? { art: 'laeuft', ab: startVon(erste) } : { art: 'erschienen' }
@@ -52,7 +65,7 @@ function stufeMitErstausgabe(e: NonNullable<Title['deErstausgabe']>, nichtDisc: 
 /** Ohne Erstausgabe: der früheste Nicht-Disc-Termin ist die erste Fassung; nur Disc-Termine in der Zukunft sind dann die erste Fassung. */
 function stufeOhneErstausgabe(t: Title, alle: Release[], nichtDisc: Release[], today: string): Roh {
   const hinweisAufSynchro = (t.streams ?? []).some((s) => s.dub === true)
-  const erste = fruehesterTermin(nichtDisc, today)
+  const erste = ersterLauf(nichtDisc, today)
   if (erste) {
     const status = releaseStatus(erste, today)
     if (status === 'airing') return istEinzelTv(erste) ? { art: 'erschienen' } : { art: 'laeuft', ab: startVon(erste) }
@@ -119,6 +132,17 @@ export function stufeReiheEin(members: Title[], releasesByTitle: Map<number, Rel
   }
   /* Läuft und bald nennen die Staffel, die das Datum liefert; „erschienen"/„unbekannt" nennen das erste Mitglied. */
   return laeuft ?? bald ?? { art: hatErschienen ? 'erschienen' : 'unbekannt', titelId: members[0]!.id }
+}
+
+const STATUS_RANG: readonly ReleaseStatus[] = ['airing', 'tba', 'abgeschlossen', 'erschienen']
+
+/**
+ * Die Status-Pille einer Kachel. Jeder Teil einer Reihe wird für sich gefragt: Eine neue Staffel macht die Reihe zu „TBA“, eine Neuausgabe der
+ * erschienenen Staffel nicht.
+ */
+export function statusDerKachel(members: Title[], releasesByTitle: Map<number, Release[]>, today: string): ReleaseStatus {
+  const alle = new Set(members.map((m) => titleStatus(releasesByTitle.get(m.id) ?? [], today, m)))
+  return STATUS_RANG.find((s) => alle.has(s)) ?? 'unbekannt'
 }
 
 export interface RelevanzEintrag<T> {

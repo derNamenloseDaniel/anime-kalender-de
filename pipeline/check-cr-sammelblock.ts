@@ -10,6 +10,7 @@ import { legeTermineAn } from './bau/09-4-4-termine.ts'
 import type { CrSerie } from './lib/crunchyroll-dub.ts'
 import type { WocheBelege } from './lib/cr-zeit-woche.ts'
 import { alleTermine, ausgelassen } from './lib/crunchyroll-termine.ts'
+import { belegteTitel, juengsterAbruf, juengsterStand, teileSammelbloecke } from './lib/cr-sammelblock.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -142,6 +143,18 @@ pruefe('kennt der jüngere Abruf die alten Folgen nicht, bleibt der alte Stand m
 const jungLeer = serie(PS_NEU, 'GT00371866', [block('Staffel 1', ps.slice(0, 2), { folgen: 4 })])
 pruefe('ein jüngerer Abruf ohne neue Folge ändert nichts', lauf([psAlt, jungLeer], [psyren]).gruende.length === 1)
 pruefe('ein älterer Abruf mit mehr Folgen verdrängt den jüngeren nicht', lauf([{ ...psAlt, geprueftAm: '2026-12-22' }, psNeu], [psyren]).gruende.length === 1)
+
+console.log('\nDie Bausteine einzeln')
+const geteilt = teileSammelbloecke([dmBlock as never], [dm2, dm1])
+pruefe('teileSammelbloecke: 24 Folgen auf zwei Titel, jeder Teil zählt 12 und ab 1', geteilt?.map((g) => `${g.titel.id} ${g.block.deutsch} ${g.block.deutscheFolgen?.[0]?.nummer} ${g.block.deutscheFolgen?.[0]?.guid}`).join() === '900001 12 1 g1,900002 12 1 g13', geteilt)
+pruefe('teileSammelbloecke: ein Titel je Block, nichts zu teilen', teileSammelbloecke([nurErste as never], [dm1]) === null)
+pruefe('juengsterAbruf: der jüngste Tag gewinnt, ohne Einträge undefined', juengsterAbruf([psNeu, psAlt])?.url === PS_NEU && juengsterAbruf([]) === undefined)
+const stand = juengsterStand(psAlt, [psAlt, psNeu])
+pruefe('juengsterStand: eigene Adresse, Staffeln und Tag des jüngeren Abrufs', stand.url === PS_ALT && stand.geprueftAm === '2026-12-21' && stand.staffeln?.[0]?.deutsch === 6, stand)
+pruefe('juengsterStand: ohne jüngeren Abruf derselbe Eintrag', juengsterStand(psNeu, [psAlt, psNeu]) === psNeu)
+const ohneDub = titel(900003, DM, 12, '2025-01-01', { streams: [{ platform: 'crunchyroll', url: DM }] })
+const belegt = belegteTitel([serie(DM, 'G3KHEV04J', []), serie(DM2, 'G3KHEV04J', [])], new Map([[DM, [dm1, ohneDub, titel(900004, DM, 0, '2025-01-01')]], [DM2, [titel(900002, DM2, 12, '2023-12-26')]]]))
+pruefe('belegteTitel: beide Adressen, nur mit belegtem Deutsch und Folgenzahl', belegt.map((t) => t.id).join() === '900001,900002', belegt.map((t) => t.id))
 
 if (fehler) {
   console.error(`\n✖ ${fehler} Zusicherung(en) verletzt`)

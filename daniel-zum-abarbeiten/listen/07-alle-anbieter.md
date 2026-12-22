@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-21 · **9 offene Verweise** in **9 Zeilen**.
+Stand 2026-12-22 · **8 offene Verweise** in **8 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,7 +33,7 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Netflix](07-netflix.md) | 4 |
+| [Netflix](07-netflix.md) | 3 |
 | [Prime Video](07-primevideo.md) | 3 |
 | [ADN](07-adn.md) | 1 |
 | [Pluto TV](07-plutotv.md) | 1 |
@@ -50,7 +50,6 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 6 | 2020-06-26 | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
 | 7 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
 | 8 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
-| 9 | 2006-05-06 | Sonic X | [The Metarex Saga](https://www.netflix.com/title/81172267) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

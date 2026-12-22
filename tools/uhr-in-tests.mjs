@@ -168,7 +168,7 @@ function ausnahmeZeilen(sf, text, grund) {
 
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
 export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const sf = quellbaum(pfad, text)
   const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
   const besuche = (n) => {
@@ -218,7 +218,7 @@ function funktionsName(fn) {
  * Destrukturierte Optionen (`{ jetzt = Date.now() } = {}`) bleiben außen vor: dort gibt es keine feste Argumentposition.
  */
 export function funktionen(pfad, text) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const sf = quellbaum(pfad, text)
   const funde = []
   const besuche = (n) => {
     const name = FUNKTION(n) && n.body ? funktionsName(n) : undefined
@@ -384,7 +384,7 @@ function istExportiert(anweisung) {
 
 /** Namen der Funktionen auf oberster Ebene mit `export` und einem Parameter mit Uhr-Vorgabe (`function f(x, jetzt = new Date())`, `export const f = (jetzt = Date.now()) => …`). */
 export function exportierteUhrVorgaben(pfad, text) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const sf = quellbaum(pfad, text)
   const mitUhr = (fn) => fn.parameters.some((p) => p.initializer !== undefined && istUhrWert(p.initializer))
   const namen = []
   for (const a of sf.statements) {
@@ -458,7 +458,7 @@ function hatUhrVorgabe(fn) {
 
 /** Alle benannten Funktionen mit Rumpf: Name, ob die Uhr im Rumpf gelesen wird (ohne Vorgabe-Parameter), ob oberste Ebene mit `export`. */
 export function uhrImRumpf(pfad, text) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const sf = quellbaum(pfad, text)
   const funde = []
   const oben = new Set()
   for (const a of sf.statements) {
@@ -511,4 +511,17 @@ function zuVielIntern(funde, erlaubt) {
       'bewusst steht „uhr-echt: Grund“ als Kommentar in der Zeile. Fundstellen: node tools/uhr-in-tests.mjs --liste. Die Grenze wird nicht angehoben.',
   )
   return 1
+}
+
+/**
+ * Syntaxbaum einer Quelle, je Pfad und Text einmal geparst (22.12.2026): `main()` braucht denselben Baum bis zu siebenmal, das Parsen war fast die ganze Laufzeit.
+ * Der Speicher hängt an der Funktion statt an einer Konstanten: `main()` läuft vor dem Ende dieser Datei, eine Konstante hier wäre noch nicht belegt.
+ */
+function quellbaum(pfad, text) {
+  quellbaum.speicher ??= new Map()
+  const da = quellbaum.speicher.get(pfad)
+  if (da?.text === text) return da
+  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  quellbaum.speicher.set(pfad, sf)
+  return sf
 }

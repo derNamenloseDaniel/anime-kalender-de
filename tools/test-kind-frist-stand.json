@@ -1,6 +1,5 @@
 {
   "tools/abnahme-freigabe.test.mjs": 1,
-  "tools/akroot-schreibziel-2.test.mjs": 0,
   "tools/akroot-schreibziel.test.mjs": 5,
   "tools/apt-fremdquelle.test.mjs": 1,
   "tools/bash-an-angehaengtes-log.test.mjs": 1,
@@ -90,7 +89,7 @@
   "tools/start-budget.test.mjs": 1,
   "tools/start-pruefung-wacht.test.mjs": 3,
   "tools/suchadressen-temp.test.mjs": 1,
-  "tools/uhr-in-tests.test.mjs": 3,
+  "tools/uhr-in-tests.test.mjs": 2,
   "tools/untersucher-frist.test.mjs": 5,
   "tools/urteile-aus-kopie.test.mjs": 1,
   "tools/voraussichtlich-pruefung.test.mjs": 1,

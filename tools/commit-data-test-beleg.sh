@@ -86,3 +86,13 @@ pruefe "Exit 0" 0 "$CODE"
 pruefe "kein Beleg im Commit" "" "$(beleg_im_fernstand)"
 pruefe "der Deploy erkennt keinen Beleg" nein "$(deploy_erkennt beleg-ungestagt)"
 pruefe "Log nennt den Pfad" ja "$(grep -q '^::warning::Logik-Beleg entfällt, der Commit nähme nicht mit: tools/bau-ausgabe.mjs$' "$ARBEIT/beleg-ungestagt/log.txt" && echo ja || echo nein)"
+
+# Anlass 22.12.2026: `07-plutotv.md` stand nicht in QUELLEN; jeder Bestandsbau verlor den Beleg, jeder Daten-Deploy fuhr check:logic erneut.
+anbieter_lauf() { mkdir -p "$1/daniel-zum-abarbeiten/listen" && echo "Pluto TV: 3 offen" > "$1/daniel-zum-abarbeiten/listen/07-plutotv.md"; }
+
+echo "Logik-Beleg: der Bau schreibt eine neue Anbieterliste (Pluto TV): sie geht in den Commit, der Beleg bleibt"
+LAUF_EXTRA=anbieter_lauf bau_szenario beleg-anbieterliste
+pruefe "Exit 0" 0 "$CODE"
+pruefe "Liste liegt im Fernstand" ja "$(im_fernstand daniel-zum-abarbeiten/listen/07-plutotv.md)"
+pruefe "Commit trägt die Beleg-Zeile" ja "$([ -n "$(beleg_im_fernstand)" ] && echo ja || echo nein)"
+pruefe "der Deploy erkennt den Beleg im Klon" ja "$(deploy_erkennt beleg-anbieterliste)"

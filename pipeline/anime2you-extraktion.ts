@@ -4,7 +4,8 @@
  * Drei Aufrufe, alle aus `claude-anime2you-extraktion.yml`:
  *
  * - `--auswahl --verzeichnis <ordner>`: holt die Gesamt-Feeds, wählt die noch nicht gelesenen Artikel mit Deutschland-Bezug, legt je Artikel
- *   `artikel/<id>.txt` an (`ergebnis/` bleibt leer, Claude legt `ergebnis/<id>.json` neu an) und meldet `anzahl=<n>`. Bei null startet kein Claude.
+ *   `artikel/<id>.txt` an (Claude legt `ergebnis/<id>.json` neu an) und meldet `anzahl=<n>`. Bei null startet kein Claude. Artikel nur aus Disc-Tabellen
+ *   beantwortet der Leser selbst (`lib/anime2you-weiche.ts`) und meldet sie als `regel=<n>`.
  * - `--uebernehmen --verzeichnis <ordner>`: prüft jede Antwort gegen den Artikeltext (`lib/anime2you-vorschlag.ts`), hängt die bestandenen
  *   Vorschläge an `data/proposals/anime2you-extraktion.json` und schreibt `zusammenfassung.md` für den Pull Request.
  *
@@ -26,7 +27,8 @@ import { aktionsSignal } from './lib/anime2you-aktion.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { zusammenfassung, type OhneVorschlag, type Verworfen } from './lib/anime2you-bericht.ts'
 import { belegBericht, gibSynchroBelegeAb, ladeKatalog, type AbgabeErgebnis } from './lib/synchro-beleg-abgabe.ts'
-import { leserFuerAbgabe, type LeserEintrag } from './lib/anime2you-leser.ts'
+import { leserFuerAbgabe, leserScharf, type LeserEintrag } from './lib/anime2you-leser.ts'
+import { leserAntwort } from './lib/anime2you-weiche.ts'
 import { gibSynchroAnkuendigungenAb, ohneTagBericht } from './lib/synchro-ankuendigung-abgabe.ts'
 import { belegFlaute } from './lib/synchro-beleg-flaute.ts'
 
@@ -43,7 +45,7 @@ const BELEG_FENSTER_TAGE = 7
 
 interface Auswahl {
   kandidaten: Kandidat[]
-  /** Der Regel überlassen: ihre Antwortdatei liegt schon in `ergebnis/`, Claude liest sie nicht. Zurzeit setzt niemand das Feld (Router abgebaut 05.12.2026, F173); die Weiche aus Scheibe 4 soll es wieder füllen. */
+  /** Der Regel überlassen (`leserAntwort`): ihre Antwortdatei liegt schon in `ergebnis/`, Claude liest sie nicht. */
   regel?: Kandidat[]
   uebersprungen: { id: string; titel: string; grund: string }[]
 }
@@ -74,7 +76,8 @@ async function auswahl(ordner: string): Promise<void> {
   const feed = await feedArtikel()
   if (!feed.length) throw new Error('Kein Artikel im Feed – Aufbau geändert oder Seite nicht erreichbar')
   const kandidaten = neueKandidaten(feed, new Set(Object.keys(bestand.gelesen)), HOECHSTENS_ABRUFE)
-  const aus: Auswahl = { kandidaten: [], uebersprungen: [] }
+  const regel: Kandidat[] = []
+  const aus: Auswahl = { kandidaten: [], regel, uebersprungen: [] }
   mkdirSync(resolve(ordner, 'artikel'), { recursive: true })
   mkdirSync(resolve(ordner, 'ergebnis'), { recursive: true })
   for (const k of kandidaten) {
@@ -91,12 +94,19 @@ async function auswahl(ordner: string): Promise<void> {
       continue
     }
     writeFileSync(resolve(ordner, 'artikel', `${k.id}.txt`), `${k.titel}\nVeröffentlicht: ${k.veroeffentlicht}\n\n${text}\n`, 'utf8')
-    aus.kandidaten.push({ ...k, rubriken: rubrikenAusHtml(html ?? '') })
+    const antwort = leserAntwort({ ...k, html: html! }, leserScharf())
+    if ('grund' in antwort) {
+      aus.kandidaten.push({ ...k, rubriken: rubrikenAusHtml(html!) })
+      continue
+    }
+    writeFileSync(resolve(ordner, 'ergebnis', `${k.id}.json`), JSON.stringify({ gelesen: true, vorschlaege: antwort.vorschlaege }, null, 2), 'utf8')
+    regel.push(k)
   }
   writeFileSync(resolve(ordner, 'auswahl.json'), JSON.stringify(aus, null, 2), 'utf8')
-  log(`${aus.kandidaten.length} Artikel für Claude, ${aus.uebersprungen.length} übersprungen (von ${kandidaten.length} neuen)`)
+  log(`${aus.kandidaten.length} Artikel für Claude, ${regel.length} liest der Leser selbst, ${aus.uebersprungen.length} übersprungen (von ${kandidaten.length} neuen)`)
   for (const k of aus.kandidaten) log(`  · ${k.id} ${k.veroeffentlicht} ${k.titel}`)
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${aus.kandidaten.length}\n`)
+  for (const k of regel) log(`  · Leser: ${k.id} ${k.veroeffentlicht} ${k.titel}`)
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `anzahl=${aus.kandidaten.length}\nregel=${regel.length}\n`)
 }
 
 interface Antwort {
@@ -106,13 +116,13 @@ interface Antwort {
 }
 
 /** Eine Antwortdatei lesen; undefined, wenn sie fehlt, kaputt ist oder Claude den Artikel nicht als gelesen gemeldet hat. `grund` nur bei 0 Vorschlägen. */
-function leseAntwort(pfad: string): { vorschlaege: unknown[]; grund?: string } | undefined {
+function leseAntwort(pfad: string, hoechstens = HOECHSTENS_JE_ARTIKEL): { vorschlaege: unknown[]; grund?: string } | undefined {
   if (!existsSync(pfad)) return undefined
   try {
     const a = JSON.parse(readFileSync(pfad, 'utf8')) as Antwort
     if (a.gelesen !== true || !Array.isArray(a.vorschlaege)) return undefined
     const grund = a.vorschlaege.length ? undefined : (sauber(a.grund, 80) ?? undefined)
-    return { vorschlaege: a.vorschlaege.slice(0, HOECHSTENS_JE_ARTIKEL), ...(grund ? { grund } : {}) }
+    return { vorschlaege: a.vorschlaege.slice(0, hoechstens), ...(grund ? { grund } : {}) }
   } catch {
     return undefined
   }
@@ -130,7 +140,9 @@ function uebernehmen(ordner: string): void {
   for (const u of plan.uebersprungen) gelesen[u.id] = { am: heute, vorschlaege: 0, uebersprungen: u.grund }
   const regelIds = new Set((plan.regel ?? []).map((k) => k.id))
   for (const k of [...plan.kandidaten, ...(plan.regel ?? [])]) {
-    const gelesenAntwort = leseAntwort(resolve(ordner, 'ergebnis', `${k.id}.json`))
+    const vomLeser = regelIds.has(k.id)
+    /* Die Grenze je Artikel schützt vor einem entgleisten Modell; eine Tabelle darf länger sein. */
+    const gelesenAntwort = leseAntwort(resolve(ordner, 'ergebnis', `${k.id}.json`), vomLeser ? Infinity : undefined)
     if (!gelesenAntwort) {
       ungelesen.push(k.id)
       continue
@@ -141,9 +153,9 @@ function uebernehmen(ordner: string): void {
     for (const roh of antwort) {
       const geprueft = pruefeVorschlag(roh, { text, titel: k.titel, veroeffentlicht: k.veroeffentlicht })
       if ('grund' in geprueft) verworfen.push({ artikelId: k.id, titel: k.titel, vorschlag: beschreibe(roh), grund: geprueft.grund })
-      else neu.push({ ...geprueft.ok, artikelId: k.id, artikel: k.titel, quelle: k.url, veroeffentlicht: k.veroeffentlicht, gelesenAm: heute })
+      else neu.push({ ...geprueft.ok, artikelId: k.id, artikel: k.titel, quelle: k.url, veroeffentlicht: k.veroeffentlicht, gelesenAm: heute, ...(vomLeser ? { leser: true as const } : {}) })
     }
-    gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(regelIds.has(k.id) ? { durch: 'regel' as const } : {}), ...(grund ? { grund } : {}) }
+    gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(vomLeser ? { durch: 'regel' as const } : {}), ...(grund ? { grund } : {}) }
   }
   const neuer = ergaenzeBestand(bestand, neu, gelesen, heute)
   writeJson(DATEI, { ...neuer, vorschlaege: mitWiderspruechen(neuer.vorschlaege) }, true)

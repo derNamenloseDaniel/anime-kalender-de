@@ -17,12 +17,12 @@
   },
   {
     "name": "heute-utc.test:257 Netz-Zweig des echten Wächters entfällt",
-    "aenderungen": [{ "datei": "tools/heute-utc.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 257 }],
+    "aenderungen": [{ "datei": "tools/heute-utc.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 258 }],
     "tests": ["node tools/netz-aufrufer-test.test.mjs"]
   },
   {
     "name": "uhr-in-tests.test:537 Netz-Zweig des echten Wächters entfällt",
-    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 537 }],
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 540 }],
     "tests": ["node tools/netz-aufrufer-test.test.mjs"]
   },
   {

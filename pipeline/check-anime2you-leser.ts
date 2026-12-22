@@ -5,7 +5,7 @@
  */
 import type { readJson } from './lib/util.ts'
 import type { Title } from '../shared/types.ts'
-import type { Aussage } from './lib/aussagen.ts'
+import type { Aussage, AussageArt } from './lib/aussagen.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
 import { termineAusClaude, schreibeLeserSchatten } from './bau/claude-termine.ts'
 import { ABNAHME_TAGE, abweichungen, ergaenzeProtokoll, FAELLE_JE_LAUF, gegenstueck, GRENZE_QUOTE, leserBelegAussagen, leserFuerAbgabe, leserFuerBau, leserScharf, leserVorschlag, MIN_PAARE, schattenLauf, SCHALTER } from './lib/anime2you-leser.ts'
@@ -61,27 +61,49 @@ const claude = (extra: Partial<GespeicherterVorschlag> = {}): GespeicherterVorsc
 })
 const titles = new Map<number, Title>([[101350, { id: 101350, titleDe: 'Pet', format: 'TV', jpYear: 2020 } as Title]])
 const lies = (daten: Record<string, unknown>): typeof readJson => ((pfad: string, leer: unknown) => Object.entries(daten).find(([k]) => pfad.includes(k))?.[1] ?? leer) as typeof readJson
+/** Die Mechanik wird mit allen Arten geprüft; welche davon scharf sind, prüft der Abschnitt „Scharfe Arten“. */
+const ALLE: ReadonlySet<AussageArt> = new Set<AussageArt>(['start', 'disc', 'tv', 'omu-start', 'disc-verschoben', 'synchro-angekuendigt'])
+const KEINE: ReadonlySet<AussageArt> = new Set()
 const EXTRAKTION = 'anime2you-extraktion.json'
 const AUSSAGEN = 'proposals/aussagen.json'
 const welt = (c: GespeicherterVorschlag[], l: Aussage[]) => lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: c }, [AUSSAGEN]: { aussagen: l.map((ergebnis) => ({ ergebnis })) } })
 
 console.log('\nBau: doppelte Quelle, Widerspruch, Schalter')
-const doppelt = termineAusClaude(titles, [], welt([claude()], [aussage()]), true)
+const doppelt = termineAusClaude(titles, [], welt([claude()], [aussage()]), ALLE)
 pruefe('Leser und Claude sagen dasselbe: genau ein Termin', doppelt.releases.length === 1 && doppelt.releases[0]!.titleId === 101350, doppelt.releases.length)
 pruefe('… und er ist Claudes (Herkunft nennt die Claude-Lesung), sources mit Artikeladresse', doppelt.releases[0]!.herkunft!.includes('Claude-Lesung') && doppelt.releases[0]!.sources![0] === QUELLE, doppelt.releases[0])
-const widerspruch = termineAusClaude(titles, [], welt([claude()], [aussage({ datum: '2026-11-13' })]), true)
+const widerspruch = termineAusClaude(titles, [], welt([claude()], [aussage({ datum: '2026-11-13' })]), ALLE)
 pruefe('Leser und Claude widersprechen sich im Tag: kein Termin', widerspruch.releases.length === 0, widerspruch.releases)
 pruefe('… eine gezählte Zeile „widerspruch“ mit Feld, Quelle „Leser gegen Claude“', widerspruch.nichtZugeordnet.length === 1 && widerspruch.nichtZugeordnet[0]!.grund!.startsWith('widerspruch:') && widerspruch.nichtZugeordnet[0]!.grund!.includes('datum') && widerspruch.nichtZugeordnet[0]!.quelle === 'Leser gegen Claude', widerspruch.nichtZugeordnet)
-const nurLeser = termineAusClaude(titles, [], welt([], [aussage()]), true)
+const nurLeser = termineAusClaude(titles, [], welt([], [aussage()]), ALLE)
 pruefe('Nur der Leser sagt es, scharf: ein Termin, automatisch, sources = Artikel, Herkunft nennt den Leser', nurLeser.releases.length === 1 && nurLeser.releases[0]!.automatisch === true && nurLeser.releases[0]!.sources![0] === QUELLE && nurLeser.releases[0]!.herkunft!.includes('Leser'), nurLeser.releases)
-const aus = termineAusClaude(titles, [], welt([], [aussage()]), false)
+const aus = termineAusClaude(titles, [], welt([], [aussage()]), KEINE)
 pruefe('Nur der Leser sagt es, Schalter aus: kein Termin', aus.releases.length === 0, aus.releases)
 const mitC = [claude(), claude({ titel: 'Pet', datum: '2026-11-20', artikelId: '999', quelle: 'https://www.anime2you.de/news/999/x/' })]
-const ohneLeser = termineAusClaude(titles, [], welt(mitC, []), false)
-const mitLeserAus = termineAusClaude(titles, [], welt(mitC, [aussage(), aussage({ datum: '2026-11-13' }), aussage({ titel: 'Unbekannt', zitat: '»Unbekannt« 1.1.' })]), false)
+const ohneLeser = termineAusClaude(titles, [], welt(mitC, []), KEINE)
+const mitLeserAus = termineAusClaude(titles, [], welt(mitC, [aussage(), aussage({ datum: '2026-11-13' }), aussage({ titel: 'Unbekannt', zitat: '»Unbekannt« 1.1.' })]), KEINE)
 pruefe('Schalter aus: Termine und Verluste gleich wie ohne Leser', JSON.stringify([mitLeserAus.releases, mitLeserAus.nichtZugeordnet]) === JSON.stringify([ohneLeser.releases, ohneLeser.nichtZugeordnet]) && ohneLeser.releases.length === 1)
 pruefe('… die Schattenzeile zählt trotzdem (3 Leser-Aussagen)', mitLeserAus.leser.leser === 3 && ohneLeser.leser.leser === 0, mitLeserAus.leser)
-pruefe('Der Schalter ist aus, wenn die Umgebungsvariable fehlt oder „0“/„nein“ ist; an bei „1“, „ja“, „true“', !leserScharf({}) && !leserScharf({ [SCHALTER]: '0' }) && !leserScharf({ [SCHALTER]: 'nein' }) && leserScharf({ [SCHALTER]: '1' }) && leserScharf({ [SCHALTER]: 'ja' }) && leserScharf({ [SCHALTER]: 'true' }))
+
+console.log('\nScharfe Arten')
+pruefe('Vorgabe: genau „disc“ ist scharf, auch bei „1“ oder „ja“; „0“, „nein“, „false“, „aus“ schalten alles ab', [undefined, '', '1', 'ja'].every((w) => [...leserScharf({ [SCHALTER]: w })].join() === 'disc') && ['0', 'nein', 'false', 'aus', 'AUS'].every((w) => leserScharf({ [SCHALTER]: w }).size === 0))
+const DISC_QUELLE = { url: QUELLE, veroeffentlicht: '2026-11-06', leser: 'anime2you-tabelle' as const }
+const scheibe = (extra: Partial<Aussage> = {}): Aussage => aussage({ quelle: DISC_QUELLE, titel: 'Pet', zusatz: 'Komplettbox', art: 'disc', plattformen: ['disc'], datum: '2027-03-25', deutsch: 'unklar', zitat: 'Pet (Komplettbox) 25.03. Blu-ray', ...extra })
+const vorgabe = termineAusClaude(titles, [], welt([], [scheibe(), aussage({ datum: '2026-11-20' })]))
+pruefe('ohne Angabe des Aufrufers: die Disc wird ein Termin, der Start bleibt im Schatten', vorgabe.releases.length === 1 && vorgabe.releases[0]!.platform === 'disc' && vorgabe.releases[0]!.schedule.firstEpisodeDate === '2027-03-25', vorgabe.releases)
+pruefe('… und der Start ist als `leserSchatten: start` gezählt', (() => { const z = leserFuerBau([scheibe(), aussage()], []).gezaehlt; return z['leserSchatten: start'] === 1 && z.leserNeu === 1 })())
+pruefe('ein Start im Schatten sperrt keinen Vorschlag von Claude, auch wenn er widerspricht', termineAusClaude(titles, [], welt([claude()], [aussage({ datum: '2026-11-13' })])).releases.length === 1)
+const name = leserVorschlag(scheibe({ titel: 'Infinite Stratos', zusatz: 'Staffel 2 (Komplettbox)', zitat: 'Infinite Stratos – Staffel 2 (Komplettbox) 29.01. Blu-ray' }))
+pruefe('eine Ausgabe heißt wie in der Tabelle, mit Staffel (sonst hinge Staffel 2 an Staffel 1)', 'v' in name && name.v.titel === 'Infinite Stratos – Staffel 2 (Komplettbox)', name)
+pruefe('ein Start behält seinen Titel, auch wenn ein Tag im Zitat steht', (() => { const o = leserVorschlag(aussage({ zitat: 'Ab 12.10.: »Pet« (Dub)' })); return 'v' in o && o.v.titel === 'Pet' })())
+const band = (n: number, tag: string) => scheibe({ titel: 'Sakamoto Days', zusatz: `Vol. ${n} (Limited Edition)`, datum: tag, zitat: `Sakamoto Days – Vol. ${n} (Limited Edition) x` })
+const band1 = claude({ titel: 'Sakamoto Days – Vol. 1 (Limited Edition)', art: 'disc', plattform: 'disc', datum: '2026-12-18' })
+pruefe('Band 2 widerspricht Claudes Band 1 nicht: zwei Ausgaben, Claudes Zeile bleibt', (() => { const e = leserFuerBau([band(2, '2027-01-15')], [band1]); return e.gesperrt.size === 0 && e.neu.length === 1 && !e.gezaehlt.widerspruch })())
+pruefe('derselbe Band an einem anderen Tag ist ein Widerspruch', leserFuerBau([band(1, '2027-01-15')], [band1]).gesperrt.size === 1)
+pruefe('nennt Claude keinen Band, bleibt es ein Gegenstück', gegenstueck(band(2, '2026-12-18'), [claude({ titel: 'Sakamoto Days', art: 'disc', plattform: 'disc', datum: '2026-12-18' })]) !== undefined)
+pruefe('auch in der Verschiebungsliste sind zwei Bände zwei Ausgaben', gegenstueck({ ...band(2, '2027-01-15'), art: 'disc-verschoben' }, [band1]) === undefined)
+const selbst = schattenLauf('2026-12-22', [scheibe()], [claude({ titel: 'Pet (Komplettbox)', art: 'disc', plattform: 'disc', datum: '2027-03-25', leser: true })])
+pruefe('ein Artikel, den der Leser statt Claude gelesen hat, zählt im Schattenvergleich nicht (sonst vergliche er sich mit sich selbst)', selbst.leser === 0 && selbst.verglichen === 0 && selbst.nurClaude === 0, selbst)
 
 console.log('\nBelastbar: nur genannte Tage')
 const grund = (a: Aussage) => ('grund' in leserVorschlag(a) ? (leserVorschlag(a) as { grund: string }).grund : undefined)
@@ -92,20 +114,20 @@ pruefe('omu-start, Disc-Verschiebung und angekündigte Synchro sind kein Termin'
 pruefe('zwei Anbieter: kein Termin (nie geraten)', grund(aussage({ plattformen: ['primevideo', 'crunchyroll'] })) === 'Anbieter nicht eindeutig')
 pruefe('Fernsehen ohne Sender: kein Termin', grund(aussage({ art: 'tv', plattformen: [] })) === 'Fernsehen ohne Sender')
 pruefe('Crunchyroll-Leser zählt nicht', grund(aussage({ quelle: { url: QUELLE, veroeffentlicht: '2026-11-06', leser: 'crunchyroll-lineup' } })) === 'Leser nicht Anime2You')
-pruefe('abgeleiteter Tag bleibt auch scharf ohne Termin', termineAusClaude(titles, [], welt([], [aussage({ datumBedeutung: 'abgeleitet-kw' })]), true).releases.length === 0)
-const vorb = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: [{ ergebnis: { ...aussage(), zuordnung: { vorbehalt: 'Zusatz nicht aufgelöst' } } }] } }), true)
+pruefe('abgeleiteter Tag bleibt auch scharf ohne Termin', termineAusClaude(titles, [], welt([], [aussage({ datumBedeutung: 'abgeleitet-kw' })]), ALLE).releases.length === 0)
+const vorb = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: [{ ergebnis: { ...aussage(), zuordnung: { vorbehalt: 'Zusatz nicht aufgelöst' } } }] } }), ALLE)
 pruefe('Vorbehalt der Zuordnung: kein Termin (Riegel „unbelastbar“ gezählt)', vorb.releases.length === 0)
 const uhr = leserVorschlag(aussage({ zeit: '17:00' }))
 pruefe('Uhrzeit nur, wo das Zitat sie nennt', 'v' in uhr && uhr.v.uhrzeit === null && (() => { const o = leserVorschlag(aussage({ zeit: '17:00', zitat: 'Start 17:00 Uhr Sprache: Deutsch' })); return 'v' in o && o.v.uhrzeit === '17:00' })())
 pruefe('Disc bekommt nie eine Uhrzeit, auch wenn das Zitat eine nennt', (() => { const o = leserVorschlag(aussage({ art: 'disc', plattformen: [], zeit: '17:00', zitat: 'Pet 06.11. 17:00 Blu-ray' })); return 'v' in o && o.v.uhrzeit === null && o.v.plattform === 'disc' })())
 pruefe('Für den Beleg ohne Tag bleibt der Tag leer (Monat, „ab sofort“), nie geraten', (['2026-11', '2026-11-06'] as const).every((d) => { const o = leserVorschlag(aussage({ datum: d, datumBedeutung: d === '2026-11' ? 'genannt' : 'tag-der-meldung' }), true); return 'v' in o && o.v.datum === null }))
-const kaputt = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: 'kaputt' } }), true)
-const luecke = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: [null, {}, { ergebnis: aussage() }] } }), true)
+const kaputt = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: 'kaputt' } }), ALLE)
+const luecke = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: [null, {}, { ergebnis: aussage() }] } }), ALLE)
 pruefe('Kaputte Aussagen-Datei (kein Array) oder Einträge ohne Ergebnis stoppen den Bau nicht', kaputt.leser.leser === 0 && luecke.leser.leser === 1 && luecke.releases.length === 1)
 pruefe('Riegel gilt auch für Leser: Termine über dem Höchstwert werden gelistet, nicht still gekappt', (() => {
   const viele = Array.from({ length: 62 }, (_, i) => aussage({ titel: `Serie ${i} Alpha`, zitat: `»Serie ${i} Alpha« Sprache: Deutsch` }))
   const t = new Map(viele.map((a, i) => [i + 1, { id: i + 1, titleDe: a.titel, format: 'TV', jpYear: 2020 } as Title]))
-  const e = termineAusClaude(t, [], welt([], viele), true)
+  const e = termineAusClaude(t, [], welt([], viele), ALLE)
   return e.releases.length === 60 && e.nichtZugeordnet.length === 2 && e.nichtZugeordnet.every((z) => z.grund!.startsWith('riegel') && z.quelle === 'Leser')
 })())
 
@@ -162,10 +184,10 @@ pruefe('Die Abgabe der Synchro-Belege in `belegeAbgeben` bekommt Leser-Aussagen 
 const roh = { aussagen: [{ ergebnis: aussage({ quelle: { url: QUELLE, veroeffentlicht: '2026-11-01', leser: 'anime2you-sammel' } }) }, { ergebnis: aussage({ quelle: { url: QUELLE, veroeffentlicht: '2026-10-31', leser: 'anime2you-sammel' } }) }, {}, null] } as never
 const abgabe = leserFuerAbgabe(roh, '2026-11-01', false)
 pruefe('leserFuerAbgabe: genau die Aussagen ab dem Stichtag (Grenze eingeschlossen), Einträge ohne Ergebnis fallen weg, Schalter wird durchgereicht', abgabe.aussagen.length === 1 && abgabe.aussagen[0]!.quelle.veroeffentlicht === '2026-11-01' && abgabe.scharf === false && leserFuerAbgabe(roh, '2026-11-01', true).scharf === true && leserFuerAbgabe(roh, '2026-11-02', false).aussagen.length === 0)
-pruefe('leserFuerAbgabe: fehlende oder kaputte Datei ergibt keine Aussagen, Schalter aus der Umgebung ohne Angabe aus', leserFuerAbgabe(undefined, '2026-11-01').aussagen.length === 0 && leserFuerAbgabe({ aussagen: 'x' as never }, '2026-11-01').aussagen.length === 0 && leserFuerAbgabe(roh, '2026-11-01').scharf === leserScharf())
+pruefe('leserFuerAbgabe: fehlende oder kaputte Datei ergibt keine Aussagen, Schalter aus der Umgebung ohne Angabe aus', leserFuerAbgabe(undefined, '2026-11-01').aussagen.length === 0 && leserFuerAbgabe({ aussagen: 'x' as never }, '2026-11-01').aussagen.length === 0 && leserFuerAbgabe(roh, '2026-11-01').scharf === false)
 
 console.log('\nSynchro-Beleg: nur scharf')
-const bau = leserFuerBau([aussage(), aussage({ titel: 'Pet', datum: '2026-11-13' })], [claude()])
+const bau = leserFuerBau([aussage(), aussage({ titel: 'Pet', datum: '2026-11-13' })], [claude()], ALLE)
 pruefe('leserFuerBau: erste Zeile doppelt, zweite Widerspruch (Claudes Zeile gesperrt)', bau.gezaehlt.leserDoppelt === 1 && bau.gezaehlt.widerspruch === 1 && bau.gesperrt.size === 1 && bau.neu.length === 0, bau.gezaehlt)
 const ohneTagA = aussage({ titel: 'Aoashi', datum: undefined, datumBedeutung: undefined, zitat: '»Aoashi« Sprache: Deutsch Stream: Prime Video' })
 pruefe('Beleg-Kandidat ohne Tag: nur deutsch ja, nur start, nur ohne Claude-Gegenstück', leserBelegAussagen([ohneTagA, { ...ohneTagA, titel: 'Nein', deutsch: 'nein' }, { ...ohneTagA, titel: 'Scheibe', art: 'disc', plattformen: [] }, { ...ohneTagA, titel: 'Pet' }], [claude()], true).anzahl === 1)

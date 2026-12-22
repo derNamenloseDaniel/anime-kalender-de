@@ -67,6 +67,7 @@ import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
 import { titelStaffelNr, zerlege } from './cr-staffel-nummer.ts'
 import { startetImTerminjahr } from './cr-auftakt-wache.ts'
 import { zeitAusWochenprogramm, type WocheBelege } from './cr-zeit-woche.ts'
+import { belegteTitel, eintraegeJeKennung, juengsterStand, teileSammelbloecke } from './cr-sammelblock.ts'
 
 /** Ein abgeleiteter deutscher Streaming-Termin für genau einen Titel. */
 export interface CrTermin {
@@ -468,7 +469,17 @@ function datierte(st: CrStaffel): { nummer?: number; laufend?: number; guid: str
 export function alleTermine(serien: CrSerie[], nachUrl: Map<string, Title[]>, jetzt = Date.now(), belege: WocheBelege = {}): CrTermin[] {
   const raus: CrTermin[] = []
   const vereinigt = new Set<string>()
-  for (const serie of serien) {
+  const jeKennung = eintraegeJeKennung(serien)
+  const geteilt = new Set<string>()
+  for (const [kennung, eintraege] of jeKennung) {
+    const termine = termineAusSammelbloecken(eintraege, nachUrl, jetzt)
+    if (!termine) continue
+    geteilt.add(kennung)
+    raus.push(...termine.map((t) => zeitAusBeleg(t, kennung, belege)))
+  }
+  for (const eintrag of serien) {
+    if (geteilt.has(eintrag.seriesId ?? '')) continue
+    const serie = juengsterStand(eintrag, jeKennung.get(eintrag.seriesId ?? ''))
     const gemeinsam = titelAllerAdressen(serie, serien, nachUrl)
     if (gemeinsam && vereinigt.has(serie.seriesId!)) continue
     if (gemeinsam) vereinigt.add(serie.seriesId!)
@@ -483,6 +494,40 @@ export function alleTermine(serien: CrSerie[], nachUrl: Map<string, Title[]>, je
     }
   }
   return raus
+}
+
+/**
+ * Trägt ein Block mehrere unserer Titel (zwei Cours in einer Staffel), wird er an ihren Folgenzahlen geteilt (`cr-sammelblock.ts`).
+ * `null`: nichts zu teilen oder es geht nicht restlos auf, dann gilt der Weg je Adresse. Gerechnet wird je Serienkennung einmal, mit dem
+ * jüngsten Abruf und den Titeln aller Adressen. Ein Teil, dessen Tage kein deutscher Verlauf sind, wird verworfen und gezählt (`keinVerlauf`).
+ */
+function termineAusSammelbloecken(eintraege: CrSerie[], nachUrl: Map<string, Title[]>, jetzt: number): CrTermin[] | null {
+  const serie = [...eintraege].sort((a, b) => a.geprueftAm.localeCompare(b.geprueftAm)).pop()!
+  const bloecke = (serie.staffeln ?? []).filter((st) => datierte(st).length > 0)
+  const paare = teileSammelbloecke(bloecke, belegteTitel(eintraege, nachUrl))
+  if (!paare) return null
+  const raus: CrTermin[] = []
+  for (const { titel, block } of paare) {
+    const t = terminAusPaar(serie, titel, block, jetzt)
+    if (!t) return []
+    const grund = keinVerlauf(t, titel)
+    if (grund) verwirf(grund, serie, titel.id, `${t.firstEpisodeDate} bis ${t.lastEpisodeDate ?? '?'} gegen Ende ${titel.jpEnd}`)
+    else raus.push(t)
+  }
+  return raus
+}
+
+/**
+ * Warum die Tage eines Teils kein deutscher Verlauf sind — oder `undefined`. Zwei Fälle, hier strenger als `istJapanischesSubDatum`:
+ * Folgen über mehrere Tage enden höchstens einen Tag neben dem japanischen Ende (Orient 2022, auch nach `ERSTE_WOCHEN_SYNCHRO` und bei OVAs):
+ * das Datum der Untertitelfassung. Oder eine spätere Folge trägt einen früheren Tag (Yashahime: Folge 13 am 26.12.2020, Folge 1 am 24.02.2023):
+ * Dann ist der früheste Tag nicht der Start.
+ */
+function keinVerlauf(t: CrTermin, titel: Title): string | undefined {
+  const tage = Object.entries(t.beobachtet).sort(([a], [b]) => Number(a) - Number(b)).map(([, tag]) => tag)
+  if (tage.some((tag, i) => i > 0 && tag < tage[i - 1]!)) return 'Folgentage laufen rückwärts'
+  const letzte = t.lastEpisodeDate
+  return letzte && letzte !== t.firstEpisodeDate && titel.jpEnd && Math.abs(tageDazwischen(letzte, titel.jpEnd)) <= 1 ? 'Katalogdatum ist das japanische Sendedatum' : undefined
 }
 
 /**

@@ -61,13 +61,14 @@ try {
   writeFileSync(join(wegwerf, 'kaputt.json'), '{')
   assert.match(eskalationsText(join(wegwerf, 'kaputt.json'), JETZT)[0], /^ALARM\? /)
 
+  // Ohne Titel- und Ausgabedateien in der Wurzel gilt bei den Handläufen die Frist allein (`cr-handlaeufe.test.mjs` prüft die Auskunft).
   // Verdrahtung: der echte Aufrufer mit `gh` und Worker als Kulisse (Datum 2026-01-01 weit zurück, 2999 in der Zukunft).
   const stub = 'data:text/javascript,import cp from "node:child_process";import{syncBuiltinESMExports}from "node:module";cp.execFileSync=()=>{throw new Error("gh?")};syncBuiltinESMExports();globalThis.fetch=async()=>new Response("{}",{status:500})'
   const aufraeumen = fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url))
   const fahre = (inhalt) => {
     const datei = join(wegwerf, 'gesundheit.json')
     writeFileSync(datei, JSON.stringify(inhalt))
-    return spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', datei, '--schreiblast-speicher', `${datei}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
+    return spawnSync(process.execPath, ['--import', stub, aufraeumen, '--trocken', '--gesundheit', datei, '--wurzel', wegwerf, '--schreiblast-speicher', `${datei}.schreiblast`], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN } })
   }
   const alt = fahre({ 'cr-einzelwerke': { lastOk: '2026-01-01T00:00:00Z' }, 'cr-filmbloecke': { lastOk: '2026-01-01T00:00:00Z' }, frisch: { lastOk: '2999-12-31T00:00:00Z' } })
   assert.equal(alt.status, 0, alt.stderr)

@@ -22,8 +22,8 @@ import { gunzipSync } from 'node:zlib'
 import { addDays, diffDays, todayIso } from '../shared/time.ts'
 import { log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import { archivDeutschImFenster, kalenderUrteil, kalenderVideos, sprachenText, sprachenZaehlen } from './lib/adn-kalender.ts'
-import { episodeAus, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
+import { archivDeutschImFenster, kalenderUrteil, kalenderVideos, nichtImKatalog, sprachenText, sprachenZaehlen } from './lib/adn-kalender.ts'
+import { episodeAus, katalogNachfuehren, mitFrischenFolgen, sortiereFolgen, toBerlin, type AdnListenEintrag, type AdnVideo } from './lib/adn-folgen.ts'
 import { adnWeg, herkunftZeile, wegZeile } from './lib/adn-weg.ts'
 import { holeAdnNews } from './lib/adn-news.ts'
 import { istFranzoesischeSeite, istFranzoesischeSicht, type KatalogAuskunft, katalogBilanzZeile, mitWiederholung, gefragt, riegelBilanz, schreibeArchiv, verworfen, WIEDERHOLUNG_WARTE_MS } from './lib/adn-sprachriegel.ts'
@@ -35,7 +35,6 @@ import { katalogMitNeuenZugeordnet, ordneKatalogZuAnisearch } from './lib/adn-zu
 import {
   bestimmeRhythmus,
   type AdnData,
-  type AdnEpisode,
   type AdnShow,
 } from './lib/adn.ts'
 
@@ -406,24 +405,15 @@ async function refreshCatalog(): Promise<AdnShow[]> {
         continue
       }
       archiviereSerie(alt.showId, videos)
-      const episodes: AdnEpisode[] = []
-      for (const v of videos.filter((v) => v.languages?.includes('vde'))) {
-        const when = toBerlin(v.releaseDate)
-        if (when) episodes.push(episodeAus(v, when))
-      }
-      if (!episodes.length) {
+      const neu = mitFrischenFolgen(alt, videos)
+      if (!neu) {
         warn(`ADN ${alt.showId} (${alt.title}): keine Folge mehr mit vde — alter Stand bleibt stehen.`)
         out.push(alt)
         continue
       }
-      sortiereFolgen(episodes)
-      out.push({
-        ...alt,
-        episodes,
-        batch: bestimmeRhythmus(episodes) !== 'weekly' && episodes.length > 1,
-      })
-      if (episodes.length !== alt.episodes.length) {
-        log(`  · ${alt.title}: ${alt.episodes.length} → ${episodes.length} Folgen`)
+      out.push(neu)
+      if (neu.episodes.length !== alt.episodes.length) {
+        log(`  · ${alt.title}: ${alt.episodes.length} → ${neu.episodes.length} Folgen`)
       }
     } catch (err) {
       warn(`ADN ${alt.showId}: ${(err as Error).message}`)
@@ -547,6 +537,7 @@ async function laufendLauf(): Promise<void> {
   if (!ids.length) warn('Keine laufende Serie gefunden — bitte zuerst mit --catalog laufen lassen.')
   log(`ADN: ${ids.length} laufende Serien werden aufgefrischt…`)
   let geaendert = 0
+  const frisch = new Map<number, AdnVideo[]>()
   for (const showId of ids) {
     const { videos, abbruch } = await ladeSerie(showId)
     if (abbruch || !videos.length) {
@@ -554,9 +545,14 @@ async function laufendLauf(): Promise<void> {
       continue
     }
     if (archiviereSerie(showId, videos)) geaendert++
+    frisch.set(showId, videos)
     await sleep(700)
   }
   log(`ADN: ${geaendert} von ${ids.length} laufenden Serien aufgefrischt`)
+  const katalog = readJson<AdnData>(KATALOG_DATEI, { scrapedAt: '', window: { from: '', to: '' }, shows: [] })
+  const { shows, zeilen } = katalogNachfuehren(katalog.shows, frisch)
+  if (zeilen.length) writeJson(KATALOG_DATEI, { ...katalog, shows } satisfies AdnData, true)
+  for (const zeile of zeilen) log(`  · Katalog: ${zeile}`)
   await holeNeueSerien(liste)
 }
 
@@ -596,8 +592,8 @@ async function auffrischLauf(): Promise<void> {
 }
 
 /** Deutsche Folgen im Archiv `data/adn-raw` im Fenster (Gegenprobe für einen leeren Kalender). */
-function archivDeutschZaehlen(von: string, bis: string): number {
-  if (!existsSync(ARCHIV_DIR)) return 0
+function archivDeutsch(von: string, bis: string): AdnVideo[] {
+  if (!existsSync(ARCHIV_DIR)) return []
   const archive: { videos?: AdnVideo[] }[] = []
   for (const datei of readdirSync(ARCHIV_DIR)) {
     if (!datei.endsWith('.json.gz')) continue
@@ -608,6 +604,18 @@ function archivDeutschZaehlen(von: string, bis: string): number {
     }
   }
   return archivDeutschImFenster(archive, von, bis)
+}
+
+/** Urteil über den Durchgang in die Gesundheitsdatei. Eine leere Kalenderantwort ist nur in Ordnung, wenn im Fenster keine deutsche Folge fehlt (`lib/adn-kalender.ts`). */
+function meldeKalender(e: { tageOk: number; tageFormfehler: number; serien: number; sprachen: Map<string, number>; from: string; to: string }): void {
+  const imArchiv = e.serien ? [] : archivDeutsch(e.from, e.to)
+  const katalog = readJson<AdnData>(KATALOG_DATEI, { scrapedAt: '', window: { from: '', to: '' }, shows: [] })
+  const ohneKatalog = nichtImKatalog(imArchiv, katalog.shows)
+  const urteil = kalenderUrteil({ ...e, archivDeutsch: imArchiv.length, sprachen: sprachenText(e.sprachen), deutscheSicht: e.sprachen.has('vostde'), ohneKatalog })
+  /* `ohneVde`: nichts offen, die Leere zählt nicht als „grün, aber leer“. */
+  recordSource('adn', e.serien, urteil.fehler, undefined, urteil.erfolg, undefined, urteil.ohneVde ? 0 : undefined)
+  if (urteil.ohneVde) log(`ADN: Kalender nennt kein vde, alle ${imArchiv.length} deutschen Folgen des Fensters stehen im Katalog`)
+  if (!urteil.erfolg) warn(`ADN: ${urteil.fehler}`)
 }
 
 /** Standarddurchgang: Kalender von `FROM` bis `TO` Tag für Tag abrufen, `data/adn.json` schreiben. */
@@ -667,10 +675,7 @@ async function kalenderLauf(): Promise<void> {
     warn('ADN nicht erreichbar — Bestand bleibt unangetastet.')
     return
   }
-  /* Leere Kalenderantwort ist nur in Ordnung, wenn auch das Archiv im Fenster keine deutsche Folge kennt (lib/adn-kalender.ts). */
-  const urteil = kalenderUrteil({ tageOk: days, tageFormfehler: formfehler, serien: byShow.size, archivDeutsch: byShow.size ? 0 : archivDeutschZaehlen(from, to), sprachen: sprachenText(sprachen) })
-  recordSource('adn', byShow.size, urteil.fehler, undefined, urteil.erfolg)
-  if (!urteil.erfolg) warn(`ADN: ${urteil.fehler}`)
+  meldeKalender({ tageOk: days, tageFormfehler: formfehler, serien: byShow.size, sprachen, from, to })
 
   const shows = [...byShow.values()].map((show) => {
     sortiereFolgen(show.episodes)

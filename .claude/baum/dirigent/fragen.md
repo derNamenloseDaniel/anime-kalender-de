@@ -18,3 +18,5 @@ sonst an anderem. Fragen nur, wenn die Antwort sinnvoll „nein“ lauten könnt
 - `## Archiv`, wenn nötig.
 
 `stand-waechter.js` prüft erst beim nächsten Prompt, also vorher selbst prüfen. Nie eine ältere Jetzt-Datei als Vorlage kopieren: F174 übernahm den Aufbau von F170 (03.12.), also von vor der Pflicht.
+
+**Beantworteter F-Punkt zuerst weg (Daniel, 22.12.2026):** Antwortet Daniel auf einen F-Punkt, räumt der erste Werkzeugaufruf ihn weg: Jetzt-Datei nach `jetzt/archiv/`, Zeile aus „Jetzt“ in `stand.md`, `sync.mjs hoch`. Danach erst die Aktion, auch mitten in anderer Arbeit; scheitert sie, kommt der Punkt mit neuem Text zurück. Anlass: F188 stand neun Minuten nach „ja“ und Merge noch im Jetzt-Todo.

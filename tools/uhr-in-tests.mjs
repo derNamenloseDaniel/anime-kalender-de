@@ -175,18 +175,11 @@ const VORFILTER = new Map([
   [misstLaufzeit, ['performance', 'hrtime']],
 ])
 
-let zuletzt = { pfad: '', text: '', sf: undefined }
-/** Syntaxbaum einer Quelle; der letzte bleibt liegen, weil mehrere Regeln nacheinander dieselbe Datei lesen. */
-function syntaxbaum(pfad, text) {
-  if (zuletzt.pfad !== pfad || zuletzt.text !== text) zuletzt = { pfad, text, sf: ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true) }
-  return zuletzt.sf
-}
-
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
 export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
   const namen = VORFILTER.get(liest)
   if (namen && !kannEnthalten(text, namen)) return []
-  const sf = syntaxbaum(pfad, text)
+  const sf = quellbaum(pfad, text)
   const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
   const besuche = (n) => {
@@ -231,19 +224,13 @@ function funktionsName(fn) {
   return undefined
 }
 
-// Je Datei einmal gelesen: Vorgaben, Pipeline und Rumpf fragen dieselben Quellen ab.
-const FUNKTIONEN = new Map()
-
 /**
  * Funktionen mit Rumpf und Name samt Position des ersten Parameters mit Uhr-Vorgabe (`jetzt = new Date()`), sonst -1.
  * Destrukturierte Optionen (`{ jetzt = Date.now() } = {}`) bleiben außen vor: dort gibt es keine feste Argumentposition.
  */
 export function funktionen(pfad, text) {
-  const bekannt = FUNKTIONEN.get(pfad)
-  if (bekannt?.text === text) return bekannt.funde
-  const sf = syntaxbaum(pfad, text)
+  const sf = quellbaum(pfad, text)
   const funde = []
-  FUNKTIONEN.set(pfad, { text, funde })
   const besuche = (n) => {
     const name = FUNKTION(n) && n.body ? funktionsName(n) : undefined
     if (name) funde.push({ name, pos: n.parameters.findIndex((p) => p.initializer !== undefined && istUhrWert(p.initializer)) })
@@ -410,7 +397,7 @@ function istExportiert(anweisung) {
 /** Namen der Funktionen auf oberster Ebene mit `export` und einem Parameter mit Uhr-Vorgabe (`function f(x, jetzt = new Date())`, `export const f = (jetzt = Date.now()) => …`). */
 export function exportierteUhrVorgaben(pfad, text) {
   if (!kannEnthalten(text, ['Date', ...ZEIT_HELFER])) return []
-  const sf = syntaxbaum(pfad, text)
+  const sf = quellbaum(pfad, text)
   const mitUhr = (fn) => fn.parameters.some((p) => p.initializer !== undefined && istUhrWert(p.initializer))
   const namen = []
   for (const a of sf.statements) {
@@ -484,7 +471,7 @@ function hatUhrVorgabe(fn) {
 
 /** Alle benannten Funktionen mit Rumpf: Name, ob die Uhr im Rumpf gelesen wird (ohne Vorgabe-Parameter), ob oberste Ebene mit `export`. */
 export function uhrImRumpf(pfad, text) {
-  const sf = syntaxbaum(pfad, text)
+  const sf = quellbaum(pfad, text)
   const funde = []
   const oben = new Set()
   for (const a of sf.statements) {
@@ -542,4 +529,17 @@ function zuVielIntern(funde, erlaubt) {
       'bewusst steht „uhr-echt: Grund“ als Kommentar in der Zeile. Fundstellen: node tools/uhr-in-tests.mjs --liste. Die Grenze wird nicht angehoben.',
   )
   return 1
+}
+
+/**
+ * Syntaxbaum einer Quelle, je Pfad und Text einmal geparst (22.12.2026): `main()` braucht denselben Baum bis zu siebenmal, das Parsen war fast die ganze Laufzeit.
+ * Der Speicher hängt an der Funktion statt an einer Konstanten: `main()` läuft vor dem Ende dieser Datei, eine Konstante hier wäre noch nicht belegt.
+ */
+function quellbaum(pfad, text) {
+  quellbaum.speicher ??= new Map()
+  const da = quellbaum.speicher.get(pfad)
+  if (da?.text === text) return da
+  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  quellbaum.speicher.set(pfad, sf)
+  return sf
 }

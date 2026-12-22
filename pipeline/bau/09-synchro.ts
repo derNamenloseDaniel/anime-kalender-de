@@ -20,6 +20,7 @@ import { schliesseSynchroAb } from './09-7-abschluss.ts'
 import { haltePunkt } from './phasen-zustand.ts'
 import { kennzeichneAdnNeuzugaengeOhneSprache } from './adn-sprache-offen.ts'
 import { kennzeichneNeinTermineAlsOffen } from './nein-sprache-offen.ts'
+import { kennzeichneKanalVorSynchro } from './kanal-vor-synchro.ts'
 import { widerlegeNeinNachStart } from './nein-nach-start-widerlegt.ts'
 import { adressenMitSynchroZusage, klaereDeutschBelegteTermine } from './deutsch-belegt-klaeren.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
@@ -115,6 +116,7 @@ function ordneSpracheDerTermine(releases: Release[], titles: Map<number, Title>,
   kennzeichneNeinTermineAlsOffen(releases, titles, baueNeinGilt(belegeHand))
   widerlegeNeinNachStart(releases, belegeHand, todayIso())
   klaereDeutschBelegteTermine(releases, titles, adressenMitSynchroZusage(), belegeHand, todayIso())
+  kennzeichneKanalVorSynchro(releases)
 }
 
 /** Was die Phasen nach der Synchro-Prüfung brauchen (`build.ts` reicht es als `synchro` weiter). */

@@ -105,6 +105,17 @@ pruefe('Neuigkeiten: Yamada-kun (Netflix-Dub, Vol. 1 künftig) mit Zeile', neu(y
 pruefe('Neuigkeiten: Virgin Road mit erschienenem TV-Termin mit Zeile', neu(virgin, [virginVol1, tvVergangen]))
 const tvOhneDatum = { ...tvVergangen, schedule: {} } as unknown as Release
 pruefe('Neuigkeiten: Virgin Road mit TV-Termin ohne Datum ohne Zeile', !neu(virgin, [virginVol1, tvOhneDatum]))
+/* DD-38 (22.12.2026): Lief die Synchro vorher schon im Stream, ist der Disc-Tag nicht „erstmals auf Deutsch“ (dieselbe Funktion wie „Auf Deutsch seit“ im Kasten). */
+const crWeg = { platform: 'crunchyroll', url: 'https://www.crunchyroll.com/de/series/G3KHEVD3E/x', dub: true, zugang: 'abo' }
+const failure = { id: 173694, format: 'TV', episodes: 12, jpYear: 2024, streams: [crWeg], titleDe: 'Failure Frame', deErstausgabe: { von: '2026-10-06', synchro: true } }
+const crStart = (tag: string, extra: object = {}): Release =>
+  ({ slug: 'failure-frame-cr', titleId: 173694, name: 'Failure Frame', platform: 'crunchyroll', releaseType: 'batch', schedule: { firstEpisodeDate: tag, episodeCount: 12 }, sources: [], ...extra }) as unknown as Release
+pruefe('Neuigkeiten: Failure Frame (Crunchyroll seit 04.02.2025, Blu-ray später) ohne Zeile', !neu(failure, [crStart('2025-02-04')]))
+pruefe('Neuigkeiten: Stream einen Tag vor der Disc ohne Zeile', !neu(failure, [crStart('2026-10-05')]))
+pruefe('Neuigkeiten: Stream am selben Tag mit Zeile (kein Widerspruch)', neu(failure, [crStart('2026-10-06')]))
+pruefe('Neuigkeiten: Stream nach der Disc mit Zeile', neu(failure, [crStart('2026-10-07')]))
+pruefe('Neuigkeiten: früherer Stream ohne deutschen Ton mit Zeile', neu({ ...failure, streams: [{ ...crWeg, dub: false }] }, [crStart('2025-02-04')]))
+pruefe('Neuigkeiten: früherer Termin bei einem anderen Anbieter ohne Ton-Beleg mit Zeile', neu(failure, [crStart('2025-02-04', { platform: 'netflix' })]))
 const virginStufe = stufe(virgin, [virginVol1])
 pruefe('Entdecken: Virgin Road ist „bald“ ab Vol. 1', virginStufe.art === 'bald' && virginStufe.ab === '2026-10-30', JSON.stringify(virginStufe))
 const tvHeute = { ...tvVergangen, schedule: { firstEpisodeDate: HEUTE } } as unknown as Release
@@ -123,4 +134,4 @@ if (fehler) {
   console.error(`${fehler} Zusicherung(en) zu „Auf Deutsch“ vor dem ersten deutschen Termin verletzt`)
   process.exit(1)
 }
-console.log('Auf Deutsch vor dem ersten deutschen Termin: Zusicherungen erfüllt (8 Anlassfälle, 8 Gegenfälle, 12 Regelfälle, 16 Folgestellen)')
+console.log('Auf Deutsch vor dem ersten deutschen Termin: Zusicherungen erfüllt (8 Anlassfälle, 8 Gegenfälle, 12 Regelfälle, 22 Folgestellen)')

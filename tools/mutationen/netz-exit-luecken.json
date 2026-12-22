@@ -22,7 +22,7 @@
   },
   {
     "name": "uhr-in-tests.test:537 Netz-Zweig des echten Wächters entfällt",
-    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 540 }],
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.test.mjs", "suche": "if (echt.status === 3) {", "ersetze": "if (false) {", "zeile": 566 }],
     "tests": ["node tools/netz-aufrufer-test.test.mjs"]
   },
   {
@@ -67,7 +67,7 @@
   },
   {
     "name": "uhr-in-tests:347 Netzfehler endet mit Exit 1",
-    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 372 }],
+    "aenderungen": [{ "datei": "tools/uhr-in-tests.mjs", "suche": "if (!grenzen) return ratscheExit()", "ersetze": "if (!grenzen) return 1", "zeile": 359 }],
     "tests": ["node tools/ratsche-main-verdrahtung.test.mjs"]
   },
   {

@@ -18,6 +18,7 @@ import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { motnTonSchluessel } from '../lib/belegstaerke.ts'
+import { amazonTitelAdresse } from '../lib/amazon-adresse.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 
 export interface BelegQuellen {
@@ -127,7 +128,7 @@ export function meldungQuelle(meldungen: Readonly<Record<string, SeitenMeldung>>
     const vorsatz = `${m.titleId}|${m.plattform ?? 'primevideo'}`
     da.add(`${vorsatz}|${adressKern(url)}`)
     if (m.asin) da.add(`${vorsatz}|amazon:${m.asin.toLowerCase()}`)
-    const seite = m.seite ? adressKern(`https://www.amazon.de/dp/${m.seite}`) : ''
+    const seite = m.seite ? adressKern(amazonTitelAdresse(m.seite)) : ''
     if (seite && !istKanalSeite(m.titleId, seite)) da.add(`${vorsatz}|${seite}`)
   }
   return da

@@ -1,0 +1,14 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: Datei selbst nicht gesperrt", "datei": "tools/bestand-sperre.cjs", "suche": "abs === `${WURZEL}/${z.toLowerCase()}` || ", "ersetze": "", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: Ordnerinhalt nicht gesperrt", "datei": "tools/bestand-sperre.cjs", "suche": " || abs.startsWith(`${WURZEL}/${z.toLowerCase()}/`)", "ersetze": "", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: ähnlicher Name gesperrt (ohne Schrägstrich)", "datei": "tools/bestand-sperre.cjs", "suche": "abs.startsWith(`${WURZEL}/${z.toLowerCase()}/`)", "ersetze": "abs.startsWith(`${WURZEL}/${z.toLowerCase()}`)", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: Attrappe im Temp-Ordner gesperrt (Pfadende genügt)", "datei": "tools/bestand-sperre.cjs", "suche": "abs.startsWith(`${WURZEL}/${z.toLowerCase()}/`)", "ersetze": "abs.includes(`/${z.toLowerCase()}/`)", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: relativer Pfad nicht aufgelöst", "datei": "tools/bestand-sperre.cjs", "suche": "const abs = normal(path.resolve(voll))", "ersetze": "const abs = normal(voll)", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: Fund wird nicht gemeldet", "datei": "tools/bestand-sperre.cjs", "suche": "if (gesperrt) throw", "ersetze": "if (false) throw", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Sperre: Variable wird nicht gelesen", "datei": "tools/bestand-sperre.cjs", "suche": "process.env.SPERRE_ZUSATZ ?? ''", "ersetze": "''", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Umgebung reicht die Pfade nicht weiter", "datei": "tools/sperre-umgebung.mjs", "suche": "SPERRE_ZUSATZ: zusatz.join(',')", "ersetze": "SPERRE_ZUSATZ: ''", "tests": ["node tools/sperre-zusatz.test.mjs"] },
+  { "name": "Anbieterlisten: vorhandene Liste fehlt in QUELLEN", "datei": "tools/quellen-liste.sh", "suche": "for anbieter in aniverse paramountplus plutotv wow; do", "ersetze": "for anbieter in aniverse paramountplus wow; do", "tests": ["node tools/quellen-liste-anbieter.test.mjs"] },
+  { "name": "Anbieterlisten: auch fehlende Listen in QUELLEN", "datei": "tools/quellen-liste.sh", "suche": "if [ -e \"daniel-zum-abarbeiten/listen/07-$anbieter.md\" ]; then", "ersetze": "if true; then", "tests": ["node tools/quellen-liste-anbieter.test.mjs"] },
+  { "name": "Anbieterlisten: Pluto TV zählt im Abdruck", "datei": "tools/pr-nachrechnen-bot-pfade.mjs", "suche": "  'daniel-zum-abarbeiten/listen/07-plutotv.md',\n", "ersetze": "", "tests": ["node tools/quellen-liste-anbieter.test.mjs"] }
+]

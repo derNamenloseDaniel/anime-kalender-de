@@ -7,6 +7,7 @@ import { formatDate, todayIso, weekdayName } from '@shared/time.ts'
 import type { Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
 import { erstausgabeVorDisc } from '../../lib/erste-disc.ts'
 import type { Antwort } from './antwort-typ.ts'
+import { fruehesterStreamStart } from './de-seit.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
 
 /**
@@ -242,6 +243,9 @@ export function erstausgabeAlsNeuigkeit(title: Pick<Title, 'deErstausgabe'> & Pa
   if (!title.deErstausgabe?.synchro || !von || !/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(von) || von > heute) return false
   /* Steht Vol. 1 noch aus, war die Erstausgabe noch nicht (Virgin Road): keine Zeile, der Kasten nennt den Termin. */
   if (erstausgabeVorDisc(title, releases, heute)) return false
+  /* Lief die Synchro vorher schon bei einem Anbieter, meint der Tag die Disc (Failure Frame: Crunchyroll 04.02.2025, Blu-ray 06.11.2026). Derselbe Tag ist kein Widerspruch. */
+  const stream = fruehesterStreamStart({ streams: title.streams ?? [] }, releases)
+  if (stream && stream < von) return false
   /* Liegt das Angebot eines Anbieters mit deutscher Tonspur davor, ist die Ausgabe nicht die erste Gelegenheit (wie in `deSeitZeile`). */
   const angebot = title.angebotSeit
   return !(angebot?.date && angebot.date < von && (title.streams ?? []).some((x) => x.platform === angebot.platform && x.dub === true))

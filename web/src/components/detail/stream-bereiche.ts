@@ -2,6 +2,7 @@ import { bereicheMitFolgen, ergaenzteFolgen } from '@shared/logic.ts'
 import type { Release, StreamLink, Title } from '@shared/types.ts'
 import type { WegMitHerkunft } from './folgen-spanne.ts'
 import { streamsMitKanalBestand } from './prime-kanal.ts'
+import { bereicheAusTeilen } from './weg-termine.ts'
 
 /** Ergänzt die belegten Bereiche eines Wegs um den Wochenplan und merkt sich, welche Folgen ergänzt (nicht belegt) sind. */
 function wegMitTermin(s: StreamLink, releases: Release[], titelFolgen: number | undefined, jetzt: Date): WegMitHerkunft {
@@ -20,9 +21,13 @@ function wegMitTermin(s: StreamLink, releases: Release[], titelFolgen: number | 
  */
 export function titelMitTerminBereichen(titel: Title | undefined, releases: Release[], jetzt: Date = new Date()): Title | undefined {
   if (!titel?.streams?.length) return titel
+  const streams = titel.streams.map((s) => {
+    const dubRanges = bereicheAusTeilen(s, releases, jetzt)
+    return dubRanges === s.dubRanges ? s : { ...s, dubRanges }
+  })
   const mitTermin = releases.some((r) => r.releaseType === 'weekly')
-    ? titel.streams.map((s) => wegMitTermin(s, releases, titel.episodes, jetzt))
-    : titel.streams
+    ? streams.map((s) => wegMitTermin(s, releases, titel.episodes, jetzt))
+    : streams
   return { ...titel, streams: streamsMitKanalBestand(mitTermin, releases, jetzt) }
 }
 

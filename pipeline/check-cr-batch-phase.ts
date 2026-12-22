@@ -31,7 +31,7 @@ const folge = (nummer: number, verfuegbarAb: string) => ({ nummer, guid: `g${num
 /** Die Phase mit einem Block („Staffel 2“, vier Folgen) und diesen deutschen Folgen; zurück kommen die angelegten Releases. */
 function lauf(folgen: ReturnType<typeof folge>[], t: { id: number; streams: { url: string }[] } = titel, anisearch = {}, jetzt = Date.parse('2026-10-27T05:00:00Z'), block = 'Staffel 2', vorher: unknown[] = []) {
   const url = t.streams[0]!.url
-  const serie = { url, katalog: 'de', staffeln: [{ name: block, deutsch: folgen.length, folgen: 4, deutscheFolgen: folgen }] }
+  const serie = { url, seriesId: /series\/([A-Z0-9]+)/.exec(url)?.[1], katalog: 'de', staffeln: [{ name: block, deutsch: folgen.length, folgen: 4, deutscheFolgen: folgen }] }
   const releases = vorher as never[]
   const log = console.log
   console.log = () => undefined
@@ -57,6 +57,13 @@ try {
   const eine = lauf([folge(1, '2026-10-25T09:00:00Z')])
   pruefe('Aoashi S2 mit einer Folge: ein Termin, Wochenstart statt Abwurf', eine.length === 1 && eine[0]?.releaseType === 'weekly' && eine[0]?.dateMeaning === undefined, eine)
   pruefe('Aoashi S2 mit einer Folge: die Herkunft nennt 1 belegte Folge, die Werkszahl bleibt Erwartung', belegteFolgen(eine[0]?.herkunft) === 1 && eine[0]?.schedule?.episodeCount === 24, eine[0])
+
+  /* Einzelkachel (Issue 7759): Phase 06 schrieb „1 Folge“, der Katalog nennt vier am selben Tag. */
+  const EK = 'https://www.crunchyroll.com/de/series/GEINZEL1/kachel'
+  const ekTitel = { ...titel, id: 5, episodes: 4, streams: [{ platform: 'crunchyroll', url: EK, dub: true }] }
+  const ekKachel = { slug: 'cr-GEINZEL1', titleId: 5, name: 'Kachel', platform: 'crunchyroll', platformUrl: EK, releaseType: 'batch', schedule: { firstEpisodeDate: '2026-10-25', time: '10:00', episodeCount: 1 }, year: 2026, sources: [EK] }
+  const ek = lauf([1, 2, 3, 4].map((n) => folge(n, '2026-10-25T09:00:00Z')), ekTitel, {}, undefined, 'Staffel 2', [ekKachel])
+  pruefe('Einzelkachel: die Phase schreibt die vier Folgen des Tages an den vorhandenen Termin', ek.length === 1 && ek[0]?.slug === 'cr-GEINZEL1' && ek[0]?.schedule?.episodeCount === 4 && ek[0]?.dateMeaning === undefined, ek)
 
   const zwei = lauf([folge(1, '2026-10-25T09:00:00Z'), folge(2, '2026-10-25T09:00:00Z')])
   const z = zwei[0]

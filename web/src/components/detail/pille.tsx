@@ -167,9 +167,9 @@ export const KopfSagtOffen = createContext(false)
 export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string; /** Die übrigen Folgen fehlen dort nur, keine liegt ohne deutschen Ton. */ nurLuecke?: boolean }) {
   const { t } = useLang()
   const alsOption = useContext(AlsOption)
+  const kopfOffen = useContext(KopfSagtOffen)
   /* Neben den anderen Optionen desselben Anbieters ist der Teilbereich keine Abweichung: die Folgen stehen schlicht da. */
   if (alsOption && teilweise && nurLuecke && istVollDeutsch(art)) return <b className="font-semibold text-ak-text">{t('detail.folgenBereich', { bereich: teilweise })}</b>
-  const kopfOffen = useContext(KopfSagtOffen)
   const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art
   const belegAttr = art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined
   if (!schildSichtbar(schild, kopfOffen)) {

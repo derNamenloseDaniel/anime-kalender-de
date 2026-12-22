@@ -489,7 +489,7 @@
     "neuErwartet": null,
     "recherche": "Anime News Network beschreibt PSYREN als die bislang größte Produktionskrise der Season: Vor Folge 7 fielen zwei Wochen mit Nachholfolgen und Sondersendungen statt neuer Episoden aus.",
     "rechercheQuelle": "https://www.animenewsnetwork.com/review/psyren/episode-7/.244577",
-    "geprueftAm": "2026-12-22T07:02:13.575Z",
+    "geprueftAm": "2026-12-22T14:01:39.538Z",
     "newsGeprueftAm": "2026-12-21T01:02:23.011Z",
     "rechercheAm": "2026-12-22T11:04:05.356Z"
   },
@@ -509,7 +509,24 @@
     "neuErwartet": null,
     "recherche": "Anime News Network beschreibt PSYREN als die bislang größte Produktionskrise der Season: Vor Folge 7 fielen zwei Wochen mit Nachholfolgen und Sondersendungen statt neuer Episoden aus.",
     "rechercheQuelle": "https://www.animenewsnetwork.com/review/psyren/episode-7/.244577",
-    "geprueftAm": "2026-12-22T07:02:13.575Z",
+    "geprueftAm": "2026-12-22T14:01:39.538Z",
     "rechercheAm": "2026-12-22T11:04:05.356Z"
+  },
+  {
+    "id": "cr-GT00371866@2026-12-21#8",
+    "slug": "cr-GT00371866",
+    "titleId": 204011,
+    "name": "PSYREN",
+    "platform": "crunchyroll",
+    "episode": 8,
+    "erwartetAm": "2026-12-21T14:30:00.000Z",
+    "bemerktAm": "2026-12-22T14:01:47.055Z",
+    "erschienenAm": null,
+    "verzugStunden": null,
+    "folgenVerfuegbar": 6,
+    "tagGeschaetzt": true,
+    "neuErwartet": null,
+    "recherche": null,
+    "geprueftAm": "2026-12-22T14:01:39.538Z"
   }
 ]

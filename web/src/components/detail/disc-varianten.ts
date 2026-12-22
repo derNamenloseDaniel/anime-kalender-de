@@ -111,14 +111,28 @@ function ausAusgabe(a: Ausgabe, titel: string): Variante {
   }
 }
 
-/** Gleiche Art, Nummer und Edition sind dieselbe Ausgabe: Formate und Daten werden zusammengelegt, der Bestandstermin bleibt dran. */
+const JAHR = 365 * 86_400_000
+/** „2009-00-00“, „2006-06-00“: ohne Monat oder Tag zählt der erste; ohne Datum NaN. */
+const zeit = (iso = ''): number => Date.parse(iso.replace(/-00/g, '-01'))
+
+/**
+ * Dasselbe Format mindestens ein Jahr auseinander ist eine Neuauflage. Darunter ist es ein verschobener Tag oder Shop gegen Handel
+ * (Bestand 22.12.2026: höchstens 315 Tage, die nächste Lücke erst bei 567). Verschiedene Formate sagen nichts: DVD 2014, Blu-ray 2019.
+ */
+const andereAuflage = (a: Variante, b: Variante): boolean => b.formate.some((f) => Math.abs(zeit(a.datumJe[f]) - zeit(b.datumJe[f])) >= JAHR)
+
+/**
+ * Gleiche Art, Nummer und Edition sind dieselbe Ausgabe: Formate und Daten werden zusammengelegt, der Bestandstermin bleibt dran.
+ * Eine Neuauflage bekommt ihre eigene Zeile; was danach kommt, gehört zur jüngsten Zeile, zu der es passt.
+ */
 export function fuegeZusammen(liste: Variante[]): Variante[] {
-  const nachKey = new Map<string, Variante>()
+  const nachKey = new Map<string, Variante[]>()
   for (const v of liste) {
     const key = `${v.art}|${v.nummer ?? v.name}|${v.edition.toLowerCase()}`
-    const da = nachKey.get(key)
+    const auflagen = nachKey.get(key) ?? []
+    const da = auflagen.findLast((a) => !andereAuflage(a, v))
     if (!da) {
-      nachKey.set(key, { ...v, datumJe: { ...v.datumJe } })
+      nachKey.set(key, [...auflagen, { ...v, datumJe: { ...v.datumJe } }])
       continue
     }
     da.release ??= v.release
@@ -128,7 +142,7 @@ export function fuegeZusammen(liste: Variante[]): Variante[] {
     for (const f of v.formate) da.datumJe[f] ??= v.datumJe[f]
     da.formate = FORMATE.filter((f) => da.formate.includes(f) || v.formate.includes(f))
   }
-  return [...nachKey.values()]
+  return [...nachKey.values()].flat()
 }
 
 /** Das späteste Datum der Variante — nach ihm wird sortiert (jüngste oben), ohne Datum zuletzt. */

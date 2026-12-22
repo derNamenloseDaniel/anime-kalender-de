@@ -5,6 +5,7 @@ import { kapitelImBlock, type CrDubData, type CrSerie } from '../lib/crunchyroll
 import { type Title, type PlatformId } from '../../shared/types.ts'
 import { neinUeberholtMitLog, type OffenerBefund } from '../lib/cr-nein-ueberholt.ts'
 import { beurteileMitTeilDeutsch } from '../lib/cr-teil-deutsch.ts'
+import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { beurteileAdnVerweis, type AdnArchiv } from '../lib/adn-sprachen.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 
@@ -51,9 +52,12 @@ function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: 
    * Der Block, der diese Datei anwendet, läuft rund 800 Zeilen weiter
    * oben — also bevor es diese Verweise gibt. Dieselbe Lehre wie im
    * Absatz darüber, nur eine Quelle weiter.
+   *
+   * **Ein Befund von vor dem Start gilt nicht** (`vorDemStart`, wie in 09-4-3-3 und im späten Befund; Issue 7764): „alle 2 Staffeln führen
+   * Deutsch“ vom 21.12.2026 gab der angekündigten Staffel 3 von Mashle das Deutsch von Staffel 1 und 2, der Bau brach ab.
    */
   const ausOffenen = crOffeneBefunde[stream.url]
-  if (typeof ausOffenen?.dub === 'boolean' && !neinUeberholtMitLog(ausOffenen, crSerienJeKennung, title)) {
+  if (typeof ausOffenen?.dub === 'boolean' && !vorDemStart(title, ausOffenen.geprueftAm) && !neinUeberholtMitLog(ausOffenen, crSerienJeKennung, title)) {
     stream.dub = ausOffenen.dub
     return
   }

@@ -20,8 +20,12 @@ export function vollstaendigDeutsch(serie: CrSerie, staffeln: CrStaffel[], unser
     .map((t) => ({ titleId: t.id, dub: true, grund: `alle ${staffeln.length} Blöcke vollständig deutsch` }))
 }
 
-/** Beginnt der Titel in Japan in einem Jahr nach der Messung? Nur aus dem Titel, ohne Datei. */
+/**
+ * Beginnt der Titel in Japan nach der Messung? Auf den Tag genau, wo der Bau ihn kennt (`jpStartTag`), sonst nach dem Jahr. Nur aus dem Titel, ohne Datei.
+ * Das Jahr allein ließ ab Januar jeden Start desselben Jahres durch (Issue 7764: Mashle Staffel 3, Start 09.01.2027, Messung vom 02.01.2027).
+ */
 export function startetNachDerMessung(t: Title, stand: string | undefined): boolean {
+  if (stand && t.jpStartTag) return t.jpStartTag > stand.slice(0, 10)
   return Boolean(stand && t.jpYear && t.jpYear > Number(stand.slice(0, 4)))
 }
 
@@ -31,11 +35,11 @@ export function startetNachDerMessung(t: Title, stand: string | undefined): bool
  * 27.09.2026: vier Titel mit angekündigter Synchro standen so auf Deutsch (Last Boss S2, Black
  * Clover S2, Apothekerin S3, Reincarnated Aristocrat S3), sonst keiner.
  *
- * Auch ohne Ankündigung: Beginnt der Titel in Japan erst in einem Jahr nach der Messung, kann er darin nicht stehen — eine Synchro
+ * Auch ohne Ankündigung: Beginnt der Titel in Japan erst nach der Messung, kann er darin nicht stehen — eine Synchro
  * läuft nie vor dem Japan-Start. Anlass 18.12.2026 (Issue 7221): MARRIAGETOXIN Staffel 2 (Japan 2027) bekam das Urteil von
  * Staffel 1 (13 von 13 deutsch, geprüft 23.11.2026); der neue Crunchyroll-Termin vom 05.01.2027 brach dann den Bau.
  *
- * `startetNachDerMessung` ist der Jahresteil allein: ohne `ankuendigungen.yaml`, für Stellen, die nur den Titel haben.
+ * `startetNachDerMessung` ist der Japan-Teil allein: ohne `ankuendigungen.yaml`, für Stellen, die nur den Titel haben.
  */
 export function vorDemStart(t: Title, stand: string | undefined): boolean {
   return startetNachDerMessung(t, stand) || vorOmuStart(t, stand)

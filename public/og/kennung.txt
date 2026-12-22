@@ -324,7 +324,7 @@ auto-5681-primevideo 26f70e84f4
 auto-60-primevideo 7baaa7d4aa
 auto-6547-adn 8f89750e23
 auto-66-primevideo a23f09825c
-auto-6746-adn 7e8fa14fb3
+auto-6746-adn 5d6c8a8c82
 auto-813-disc c6fc95abaf
 auto-8277-primevideo f7d1d13bc2
 auto-885-disc 6cf223a9f3
@@ -354,10 +354,12 @@ auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-176276-disc-2027-05-21 6b96655540
 auto-a2y-176298-disc-2027-03-05 9bfb70db87
 auto-a2y-176301-disc-2027-03-05 b5b2f04608
+auto-a2y-177476-netflix f3b48ebe5d
 auto-a2y-178869-disc-2027-02-05 455425a86c
 auto-a2y-179054-disc-2026-12-04 117d8a0810
 auto-a2y-180746-disc-2027-01-29 17bef0a786
 auto-a2y-186794-disc-2027-03-05 8402f2a334
+auto-a2y-197619-netflix 342e1f75dd
 auto-a2y-198113-disc-2027-01-29 e4c9f82094
 auto-a2y-20701-aniverse b024a8df6e
 auto-a2y-20802-tv-prosieben-maxx 5431f361f5
@@ -453,7 +455,7 @@ cr-GT00362253 2a850606bf
 cr-GT00365598 ab95eb027b
 cr-GT00371857 5067f65464
 cr-GT00371860 829dad1ca9
-cr-GT00371866 867d27d13f
+cr-GT00371866 edb2d01d94
 cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
@@ -548,7 +550,7 @@ fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
 fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe 52a7652026
 fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5eb7e2783c
 fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe 7daae317ff
-fool-night-netflix d66189167d
+fool-night-netflix e17bb3d5b5
 fragtime-crunchyroll-de-2021-06-09 f043ba4c76
 free-the-final-stroke-the-first-volume-blu-ray-2022-09-01 4975b448ab
 frieren-nach-dem-ende-der-reise-crunchyroll-de-2023-10-27 cc2de8c9f9
@@ -795,7 +797,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx 19376ebe40
+one-piece-whole-cake-island-prosieben-maxx fc20b5f7f4
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 oshi-no-ko-s3-vol1 d34ec20ab5

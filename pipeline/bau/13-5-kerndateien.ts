@@ -13,6 +13,7 @@ import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
 import { deutschNurAusSpracheTermin, releasesAusNurOriginalton } from '../lib/pruefung.ts'
 import { handJaSchluessel, ladeHandbelege } from '../lib/dub-confirmed.ts'
 import { autoReleaseWidersprueche } from '../lib/auto-release-pruefung.ts'
+import { termineTrotzOffen } from '../lib/deutsch-termin-offen.ts'
 import { suchadressenFehler, termineOhneTitelseite } from '../lib/pillen-ziel-fehler.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { alsMeldung } from '../lib/anime2you-uebernahme.ts'
@@ -146,9 +147,9 @@ function nurOriginaltonAdressen(): Set<string> {
   return new Set(nurOriginaltonMeldungen(vorschlaege).map((v) => v.articleUrl))
 }
 
-/** Automatische Termine gegen ihre Meldungen (Einzel- und Sammelartikel): Sprachzusage oder Kennzeichnung, kein Wochentakt als „alle Folgen". */
+/** Automatische Termine gegen ihre Meldungen (Einzel- und Sammelartikel): Sprachzusage oder Kennzeichnung, kein Wochentakt als „alle Folgen", kein Tag bei „Deutsch (Termin offen)“. */
 export function autoReleaseFehler(releases: Release[], lies: typeof readJson = readJson): string[] {
   const roh = lies<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {}).proposals ?? []
   const claude = lies<{ vorschlaege?: GespeicherterVorschlag[] }>('data/proposals/anime2you-extraktion.json', {}).vorschlaege ?? []
-  return autoReleaseWidersprueche(releases, [...roh, ...vorschlaegeAusAllenSammelartikeln(roh), ...claude.map(alsMeldung)])
+  return [...autoReleaseWidersprueche(releases, [...roh, ...vorschlaegeAusAllenSammelartikeln(roh), ...claude.map(alsMeldung)]), ...termineTrotzOffen(releases, lies)]
 }

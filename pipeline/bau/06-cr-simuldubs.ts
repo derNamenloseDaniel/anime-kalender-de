@@ -9,7 +9,8 @@ import {
 } from '../lib/crunchyroll.ts'
 import { crQuelleUrl } from './cr-quelle.ts'
 import { ohneWocheUeberAnzahl } from '../lib/woche-ueber-anzahl.ts'
-import { type Title, type Release } from '../../shared/types.ts'
+import { mitCoursZahl } from '../lib/cours.ts'
+import { type Title, type Release, type Schedule } from '../../shared/types.ts'
 
 export interface CrSimuldubEingabe {
   crunchyroll: CrunchyrollData
@@ -30,7 +31,7 @@ type CrSlot = CrunchyrollEntry & { earliest: { date: string; episode?: number } 
 interface Folgenzahl {
   episodeCount: number | undefined
   episodeCountAssumed: boolean
-  episodeCountSource: 'anisearch' | undefined
+  episodeCountSource: Schedule['episodeCountSource']
 }
 
 function hatFruehestenTermin(slot: CrunchyrollEntry): slot is CrSlot {
@@ -123,15 +124,19 @@ function einzelterminRelease(slot: CrSlot, title: Title | undefined, name: strin
 function bestimmeFolgenzahl(slot: CrSlot, title: Title | undefined, releaseYear: number, seenDates: string[], e: CrSimuldubEingabe): Folgenzahl {
   let episodeCount = title?.episodes
   let episodeCountAssumed = false
-  let episodeCountSource: 'anisearch' | undefined
+  let episodeCountSource: Schedule['episodeCountSource']
   if (!episodeCount || !title?.jpYear || Math.abs(title.jpYear - releaseYear) > 1) {
     // Die Reihe läuft, aber wie lang sie wird, sagt der Kalender nicht.
-    // aniSearch pflegt die Zahl — sonst bleibt zwölf als übliche Cour-Länge.
-    // Die Untergrenze ist in beiden Fällen das, was tatsächlich gesehen
+    // aniSearch pflegt die Zahl; ist sie dort nur vorläufig, geht eine belegte
+    // Cours-Aussage vor. Sonst bleibt zwölf als übliche Cour-Länge.
+    // Die Untergrenze ist in allen Fällen das, was tatsächlich gesehen
     // wurde: sonst fielen belegte Termine hinten heraus.
     const mindestens = (slot.earliest.episode ?? 1) + seenDates.length - 1
     const ausAnisearch = e.anisearchEpisodes(title?.id)
-    episodeCount = Math.max(ausAnisearch?.count ?? 12, mindestens)
+    const ausCours: Partial<Schedule> = {}
+    if (ausAnisearch?.estimated !== false) mitCoursZahl(ausCours, title?.id, undefined, mindestens)
+    episodeCount = Math.max(ausCours.episodeCount ?? ausAnisearch?.count ?? 12, mindestens)
+    if (ausCours.episodeCount) return { episodeCount, episodeCountAssumed: true, episodeCountSource: episodeCount === ausCours.episodeCount ? 'cours' : undefined }
     // Nicht mehr geraten, sobald aniSearch die Zahl bestätigt — und sie
     // durch die Untergrenze nicht nach oben korrigiert werden musste.
     episodeCountAssumed =

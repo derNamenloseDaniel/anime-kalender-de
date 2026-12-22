@@ -1,13 +1,12 @@
 {
-  "scrapedAt": "2026-12-22T19:10:12.565Z",
+  "scrapedAt": "2026-12-22T23:02:00.947Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 56,
-    "schon in einem Rubrik-Feed gelesen": 23,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 3,
-    "Sprachhinweis älter als 45 Tage": 5
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 9,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -5853,19 +5852,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Deutscher Synchronsprecher will Netflix wegen KI-Trainings verklagen",
-      "articleUrl": "https://www.anime2you.de/news/1067729/deutscher-synchronsprecher-will-netflix-verklagen/",
-      "publishedAt": "2026-11-07",
-      "category": "streaming",
-      "platforms": [
-        "netflix"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {

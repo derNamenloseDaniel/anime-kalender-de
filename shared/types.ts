@@ -175,7 +175,7 @@ export interface StreamLink {
   dubAbgeleitet?: DubAbgeleitet
   /**
    * Neben `dub: true` (ohne `dubAbgeleitet`): der stärkste Beleg, den die Quelldateien für den Weg nennen — `hand@JJJJ-MM-TT`
-   * (Handbeleg, Prüfdatum), `katalog@JJJJ-MM-TT` (Crunchyroll-Katalog, Abrufdatum), `meldung` (Sprachangabe der Prime-Seite), `tonspur`
+   * (Handbeleg, Prüfdatum), `katalog@JJJJ-MM-TT` (Crunchyroll-Katalog, Abrufdatum), `adn` (ADN-Sprachcode je Folge), `meldung` (Sprachangabe der Anbieterseite), `tonspur`
    * (Streaming-Availability-API), in dieser Reihenfolge der Stärke. Fehlt es, kennt der Bau keinen dieser Belege (`pipeline/bau/beleg-art.ts`).
    */
   dubBeleg?: string

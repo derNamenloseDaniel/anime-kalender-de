@@ -5076,6 +5076,7 @@
   url: https://www.amazon.de/gp/video/detail/B0CVF68ZPN
   dub: true
   checkedAt: '2026-08-24'
+  zweiteQuelle: "JustWatch (Abruf 06.12.2026, data/justwatch-audio.json): FlimmerkisteTV Amazon Channel — Ton de"
   note: "Tonspuren: Deutsch — Amazon-Seite B0CVF68ZPN: alle 26 Folgen geprüft, Abos: flimmerkistetvde, Seitenadresse: B0CV7C4LF1, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 111015
   title: "Mein Freund Tyrano: Für immer zusammen"
@@ -5917,6 +5918,7 @@
   url: https://www.amazon.de/gp/video/detail/B0GQD2VQVG
   dub: true
   checkedAt: '2026-08-24'
+  zweiteQuelle: "JustWatch (Abruf 15.12.2026, data/justwatch-audio.json): Aniverse Amazon Channel — Ton de, ja"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GQD2VQVG: alle 12 Folgen geprüft, Abos: FVOD, aniversede, Seitenadresse: B0GQCTM6N6, zugang=abo — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 8425
   title: "Gosick"
@@ -6208,6 +6210,7 @@
   url: https://www.amazon.de/gp/video/detail/B09PQ86SHH
   dub: true
   checkedAt: '2026-08-25'
+  zweiteQuelle: "JustWatch (data/justwatch-audio.json): Anime Digital Network Amazon Channel — Ton de, ja; ADN-Schnittstelle, Serie 1026: alle Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B09PQ86SHH: alle 12 Folgen geprüft, Abos: animedigitalde, Seitenadresse: B09PQH5G1G, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 617
   title: "Ninja Scroll"
@@ -6237,6 +6240,7 @@
   url: https://www.amazon.de/gp/video/detail/B0DNGDGWJG
   dub: true
   checkedAt: '2026-08-25'
+  zweiteQuelle: "JustWatch (data/justwatch-audio.json): Anime Digital Network Amazon Channel — Ton de, ja; ADN-Schnittstelle, Serie 336: alle Folgen mit vde"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0DNGDGWJG: alle 24 Folgen geprüft, Abos: animedigitalde, crunchyrollde, Seitenadresse: B0DNGD99Q3, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 104253
   title: "The Magnificent Kotobuki"
@@ -7260,6 +7264,7 @@
   url: https://www.amazon.de/gp/video/detail/B088TJTM33
   dub: true
   checkedAt: '2026-08-25'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 17.09.2026, Serie GQWH0M1EX): einzige Staffel mit 57 Folgen, Tonspur de-DE"
   note: "Tonspuren: Deutsch — Amazon-Seite B088TJTM33: alle 57 Folgen geprüft, Abos: crunchyrollde, Seitenadresse: B088TL37GH, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 130586
   title: "The Greatest Demon Lord Is Reborn as a Typical Nobody"
@@ -15080,6 +15085,7 @@
   title: "Yu-Gi-Oh! 5D's"
   platform: primevideo
   url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.a3fa85b3-9fd1-4c50-89ce-13e8d5953f92
+  kanalMessung: nein
   checkedAt: '2026-09-19'
   note: "Tonspuren: Japanisch, Englisch — Amazon-Seite 0OV3F3UGXALW1REIMXVUP0SY36, Crunchyroll-Kanal, Staffel 1 mit 64 und Staffel 2 mit 90 Folgen (Meldungen 4749/4750) — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg. Deutsch läuft über die Prime-Ausgabe (gti 1dbc472c…)."
 # JoJo bei Prime (Durchgang 19.09.2026, Sammelseite B0CG7S59KL): Prime-Staffel 2 ist Stardust
@@ -15091,6 +15097,7 @@
   url: https://www.amazon.de/dp/B0GX7VDJK3
   dub: true
   checkedAt: '2026-09-19'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GYP8DP1MY): Staffel 2 „Stardust Crusaders“ mit 48 Folgen, alle 48 mit deutscher Fassung"
   note: "Tonspuren: Deutsch, Français, 日本語 — Amazon-Seite B0GX7VDJK3: alle 48 Folgen geprüft, Folgen 1–24 gehören zu diesem Eintrag, 25–48 zu Battle in Egypt (20799). Abos: crunchyrollde (Meldung 4785)."
 - anilistId: 20799
   title: "JoJo’s Bizarre Adventure: Stardust Crusaders - Battle in Egypt"
@@ -15098,6 +15105,7 @@
   url: https://www.amazon.de/dp/B0GX7VDJK3
   dub: true
   checkedAt: '2026-09-19'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GYP8DP1MY): Staffel 2 „Stardust Crusaders“ mit 48 Folgen, alle 48 mit deutscher Fassung"
   note: "Tonspuren: Deutsch, Français, 日本語 — Amazon-Seite B0GX7VDJK3: alle 48 Folgen geprüft, Folgen 25–48 gehören zu diesem Eintrag, 1–24 zu Stardust Crusaders (20474). Abos: crunchyrollde (Meldung 4785)."
 # JoJo-Sammelseite: Der Einleser schrieb am 19.09.2026 alle Staffeln der Seite B0CG7S59KL dem
 # Auftrag „Stardust Crusaders“ zu. Teil 1 (B0CH1GVRKK), Diamond is Unbreakable (B0GXK7RJFW) und

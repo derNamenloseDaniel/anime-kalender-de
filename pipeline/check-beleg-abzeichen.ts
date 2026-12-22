@@ -29,7 +29,8 @@ pruefe('JustWatch: Quelle und Stand (deutsches Datum) genannt', jw.includes('Jus
 const mit = (beleg: string) => belegText('belegt', { beleg }, t)
 pruefe('Beleg hand@Datum: „Von Hand geprüft“ mit deutschem Datum', mit('hand@2026-11-12') === 'Von Hand geprüft, Stand 12.11.2026.', mit('hand@2026-11-12'))
 pruefe('Beleg katalog@Datum: Crunchyroll-Katalog mit Datum', mit('katalog@2026-11-23') === 'Deutscher Ton im Katalog von Crunchyroll, Stand 23.11.2026.', mit('katalog@2026-11-23'))
-pruefe('Beleg meldung: Sprachangabe der Prime-Seite', mit('meldung').includes('Prime-Seite'), mit('meldung'))
+pruefe('Beleg meldung: Sprachangabe der Anbieterseite', mit('meldung') === 'Die Seite des Anbieters nennt Deutsch als Sprache.', mit('meldung'))
+pruefe('Beleg adn: ADN mit deutschem Ton', mit('adn') === 'ADN führt diese Folgen mit deutschem Ton.', mit('adn'))
 pruefe('Beleg tonspur: Streaming-Datenbank', mit('tonspur').includes('Streaming-Datenbank'), mit('tonspur'))
 pruefe('JustWatch-Stand steht nicht im Satz eines anderen Belegs', belegText('belegt', { stand: '2026-11-20', beleg: 'hand@2026-11-12' }, t) === 'Von Hand geprüft, Stand 12.11.2026.')
 pruefe('hand ohne Datum: Kurzfassung ohne „Stand“', mit('hand') === 'Von Hand geprüft.' && mit('katalog') === 'Deutscher Ton im Katalog von Crunchyroll.')
@@ -67,7 +68,7 @@ const mitBeleg = (s: StreamLink, art: string): boolean => zeilen(s).includes(`da
 pruefe('Stream mit Handbeleg-Herkunft: Abzeichen trägt data-beleg=handbeleg', mitBeleg(weg({ dub: true, herkunft: 'handbeleg' }), 'handbeleg'))
 pruefe('gemessener Stream ohne Herkunft: data-beleg=allgemein', mitBeleg(weg({ dub: true }), 'allgemein'))
 pruefe('Ton nur laut JustWatch: data-beleg=justwatch', mitBeleg(weg({ dubQuelle: 'justwatch', dubStand: '2026-11-20' }), 'justwatch'))
-for (const art of ['hand@2026-11-12', 'katalog@2026-11-23', 'meldung', 'tonspur']) {
+for (const art of ['hand@2026-11-12', 'katalog@2026-11-23', 'adn', 'meldung', 'tonspur']) {
   pruefe(`Stream mit dubBeleg ${art}: Abzeichen trägt data-beleg=${art.split('@')[0]}`, mitBeleg(weg({ dub: true, dubBeleg: art }), art.split('@')[0]!))
 }
 const GRUPPEN = ['frei', 'abo', 'kauf', 'tv', 'unbekannt'] as const

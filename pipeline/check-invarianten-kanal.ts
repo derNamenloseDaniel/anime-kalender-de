@@ -2,7 +2,7 @@
 import type { StreamLink, Title } from '../shared/types.ts'
 import { adressKern, type DubCheck } from './lib/dub-confirmed.ts'
 import { kanalTitelOhneBeleg, kanalWegEntfernt } from './lib/invarianten-kanal.ts'
-import { kanalAdressenOhneAussage, kanalAdressenOhneBeleg, kanalJaAdressKerne, kanalOhneAussage, offeneKanalNachmessungen, ohneKanalSprache, belegOhneGenaueAdresse, rohDeutsch } from './lib/kanal-titel.ts'
+import { kanalAdressenOhneAussage, kanalAdressenOhneBeleg, kanalAdressenOhneUrteil, kanalJaAdressKerne, kanalOhneAussage, offeneKanalNachmessungen, ohneKanalSprache, belegOhneGenaueAdresse, rohDeutsch } from './lib/kanal-titel.ts'
 import { ersetztSucheUndMeldetWeg } from './lib/weg-aus-beleg.ts'
 
 type Pruefe = (name: string, ok: boolean, gefunden?: unknown) => void
@@ -13,6 +13,12 @@ export function kanalProben(pruefe: Pruefe): void {
   const hellKanal = kanalAdressenOhneBeleg([ohneKanalSprache(hellBeleg)])
   const hell = (dub?: boolean, extra: Record<string, unknown> = {}) =>
     [{ id: 185262, titleRomaji: 'Hell Mode', streams: [{ platform: 'primevideo', url: hellUrl.replace('/gp/video/detail/', '/dp/'), dub }], ...extra } as unknown as Title]
+  /* Selbst gelesen und kein Deutsch: Das Urteil je Titel und Anbieter darf hier kein Ja setzen (Yu-Gi-Oh! 5D’s, Crunchyroll-Kanal). */
+  const gelesen = (extra: Partial<DubCheck>) => ({ anilistId: 3972, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0AAAAAAAA', checkedAt: '2026-09-19', ...extra }) as DubCheck
+  const ohneUrteil = (extra: Partial<DubCheck>) => [...kanalAdressenOhneUrteil([gelesen(extra)])].join()
+  pruefe('Urteil gesperrt: Kanal-Messung „nein“', ohneUrteil({ kanalMessung: 'nein' }) === '3972|amazon:b0aaaaaaaa')
+  pruefe('Urteil frei: Messung „ja“, keine Messung, belegtes Ja, ohne Adresse', !ohneUrteil({ kanalMessung: 'ja' }) && !ohneUrteil({}) && !ohneUrteil({ kanalMessung: 'nein', dub: true }) && !ohneUrteil({ kanalMessung: 'nein', url: undefined }))
+  pruefe('Urteil gesperrt: Kanal-Seiten ohne Beleg wie bisher', [...kanalAdressenOhneUrteil([ohneKanalSprache(hellBeleg)])].join() === [...hellKanal].join())
   const keine = () => false
   pruefe('D-25: Kanal-Titel verliert Amazons Sprachangabe beim Lesen', ohneKanalSprache(hellBeleg).dub === undefined && hellKanal.size === 1)
   pruefe('D-25: Kanal-Titel mit zweiter Quelle behält das Ja', ohneKanalSprache({ ...hellBeleg, zweiteQuelle: 'JustWatch: audio de' }).dub === true)

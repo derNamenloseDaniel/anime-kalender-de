@@ -1,7 +1,7 @@
 import type { Release, Title } from '../../shared/types.ts'
 import { readJson, log } from '../lib/util.ts'
 import { ladeKanalWissen } from '../lib/kanal-wissen.ts'
-import { kanalAdressenOhneBeleg, kanalSchluessel } from '../lib/kanal-titel.ts'
+import { kanalAdressenOhneUrteil, kanalSchluessel } from '../lib/kanal-titel.ts'
 import { alleTermineGekennzeichnet } from '../lib/pruefung.ts'
 import { urteilDarfBelegen } from '../lib/urteil-weg.ts'
 
@@ -22,7 +22,7 @@ import { urteilDarfBelegen } from '../lib/urteil-weg.ts'
 export function urteilSchliesstLuecken(titles: Map<number, Title>, releases: Release[]): void {
   const jaJeWeg = urteilJaJeWeg()
   /* Auch das Urteil beruht auf Amazons Sprachangabe; auf einem Kanal-Titel ist sie kein Beleg (`lib/kanal-titel.ts`). */
-  const kanal = kanalAdressenOhneBeleg(ladeKanalWissen())
+  const kanal = kanalAdressenOhneUrteil(ladeKanalWissen())
   /* Tragen alle Termine des Anbieters eine Sprachkennzeichnung, bricht `deutschNurAusSpracheTermin` jedes Ja ab (Demon Slayer Mugen Train, Prime, 24.11.2026). */
   const gekennzeichnet = alleTermineGekennzeichnet(releases)
   let ausUrteil = 0
@@ -84,5 +84,5 @@ export function urteilJaJeWeg(): Set<string> {
 
 /** Schritt 13: das Urteil an den spät entstandenen Wegen, mit dem Kanal-Wissen des Baus (Handbelege samt Merkliste). */
 export function schliesseSpaeteLuecken(titles: Iterable<Title>, releases: Release[]): number {
-  return urteilSchliesstSpaeteLuecken(titles, releases, urteilJaJeWeg(), kanalAdressenOhneBeleg(ladeKanalWissen()))
+  return urteilSchliesstSpaeteLuecken(titles, releases, urteilJaJeWeg(), kanalAdressenOhneUrteil(ladeKanalWissen()))
 }

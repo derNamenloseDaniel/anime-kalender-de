@@ -1,15 +1,45 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import type { Title } from '../../shared/types.ts'
+import { ausreisserAusArchiv, videoIdAusAdresse } from '../lib/adn-ausreisser.ts'
+import { beurteileAdnVerweis, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
-import { log, readJson } from '../lib/util.ts'
+import { kanalAdressenOhneBeleg } from '../lib/kanal-titel.ts'
+import { kanalWissen } from '../lib/kanal-wissen.ts'
+import { log, readJson, ROOT, warn } from '../lib/util.ts'
 import { leseZugeordnet } from '../lib/prime-meldung-riegel.ts'
-import { handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle } from './beleg-art.ts'
+import { handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, rohStaffelDeutschAm, videoQuelle, type CrRohserie } from './beleg-art.ts'
+
+/** Der Abruftag, an dem die gespeicherte Rohantwort zur Crunchyroll-Serie eine deutsche Staffel führt; ohne lesbare Datei keiner. */
+function rohSerieDeutschAm(seriesId: string): string | undefined {
+  const datei = resolve(ROOT, 'data/crunchyroll-raw', `${seriesId}.de.json.gz`)
+  if (!existsSync(datei)) return undefined
+  try {
+    return rohStaffelDeutschAm(JSON.parse(gunzipSync(readFileSync(datei)).toString()) as CrRohserie)
+  } catch {
+    warn(`Belegart am Weg: ${seriesId}.de.json.gz ist nicht lesbar — kein Beleg daraus.`)
+    return undefined
+  }
+}
+
+/** Führt ADN jede Folge hinter der Adresse mit `vde`? Eine einzelne Fehlangabe unter lauter Untertitel-Folgen (`adn-ausreisser.ts`) zählt nicht. */
+function adnFuehrtDeutsch(): (url: string) => boolean {
+  const archiv = ladeAdnArchiv()
+  const ausreisser = ausreisserAusArchiv(ROOT)
+  return (url) => !ausreisser.has(videoIdAusAdresse(url) ?? -1) && beurteileAdnVerweis(url, archiv).dub === true
+}
 
 /** Liest die Quelldateien und schreibt `dubBeleg` an die Wege (`beleg-art.ts`); läuft im Bau vor der Auslieferung, wenn `dub` feststeht. */
 export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet<string>): number {
+  const checks = loadDubChecks()
+  const kanal = kanalAdressenOhneBeleg(kanalWissen(checks))
   const n = kennzeichneBelege(titel, {
-    hand: handQuelle(loadDubChecks()),
-    katalog: katalogQuelle(readJson<{ serien?: never[] }>('data/crunchyroll-dub.json', {}).serien ?? []),
-    meldung: meldungQuelle(leseZugeordnet()),
+    hand: handQuelle(checks),
+    katalog: katalogQuelle(readJson<{ serien?: never[] }>('data/crunchyroll-dub.json', {}).serien ?? [], rohSerieDeutschAm),
+    video: videoQuelle(titel, readJson('data/crunchyroll-offene.json', {})),
+    adn: adnFuehrtDeutsch(),
+    meldung: meldungQuelle(leseZugeordnet(), (titleId, kern) => kanal.has(`${titleId}|${kern}`)),
     motnTon,
   })
   const belegt = titel.reduce((z, t) => z + (t.streams ?? []).filter((s) => s.dub === true && !s.dubAbgeleitet).length, 0)

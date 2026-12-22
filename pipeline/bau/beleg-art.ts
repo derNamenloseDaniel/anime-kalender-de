@@ -5,14 +5,16 @@
  * sondern die Belege, die für den Weg in den Quelldateien stehen — jeder davon ist für sich eine überprüfbare Aussage:
  *
  * - `hand@JJJJ-MM-TT`   Handbeleg (`data/dub-confirmed.yaml`) oder Zitat am kuratierten Termin, mit Prüfdatum; gilt je Adresse, sonst je Anbieter des Titels
- * - `katalog@JJJJ-MM-TT` Crunchyroll-Katalog nennt Deutsch für die Serie (`data/crunchyroll-dub.json`), mit Abrufdatum
- * - `meldung`           Sprachangabe der Prime-Seite, von einer angemeldeten Sitzung gelesen (`data/prime-zugeordnet.json`)
+ * - `katalog@JJJJ-MM-TT` Crunchyroll-Katalog nennt Deutsch für die Serie (`data/crunchyroll-dub.json`) oder für das eine Video des Titels (`data/crunchyroll-offene.json`), mit Abrufdatum
+ * - `adn`               ADN nennt an jeder Folge des Wegs den Sprachcode `vde` (`data/adn-raw`, `beurteileAdnVerweis`); ohne Datum, das Archiv führt keines je Folge
+ * - `meldung`           Sprachangabe der Anbieterseite, von einer angemeldeten Sitzung gelesen (`data/prime-zugeordnet.json`, auch Disney+ und Netflix)
  * - `tonspur`           Tonspur laut Streaming-Availability-API (`motnTon`)
  *
- * Nicht erfasst (Kernsatz bleibt): ADN-Sprachcode, Termin des Anbieters, Messurteile der Linkprüfung. Wege mit `dubAbgeleitet` bekommen nichts:
+ * Nicht erfasst (Kernsatz bleibt): Termin des Anbieters, Messurteile der Linkprüfung. Wege mit `dubAbgeleitet` bekommen nichts:
  * sie zeigen „Deutsch laut Anbieter“, kein „✓ Deutsch“. Reihenfolge = Stärke; die Oberfläche zeigt den ersten Eintrag (`web/.../beleg-text.ts`).
  */
 import { adressKern } from '../../shared/adresse-kern.ts'
+import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { motnTonSchluessel } from '../lib/belegstaerke.ts'
@@ -23,7 +25,11 @@ export interface BelegQuellen {
   hand: ReadonlyMap<string, string>
   /** Adresskern und Serienkennung der Crunchyroll-Serien mit Deutsch im Katalog → Abrufdatum. */
   katalog: ReadonlyMap<string, string>
-  /** `titel|adressKern` der Prime-Seiten, deren gelesene Sprachangabe Deutsch nennt. */
+  /** `titel|adressKern` → Prüfdatum: das Video hinter der Adresse ist der ganze Titel und führt Deutsch (`videoQuelle`). */
+  video: ReadonlyMap<string, string>
+  /** Führt ADN an dieser Adresse jede Folge mit deutschem Ton? */
+  adn: (url: string) => boolean
+  /** `titel|anbieter|adressKern` der Anbieterseiten, deren gelesene Sprachangabe Deutsch nennt. */
   meldung: ReadonlySet<string>
   /** Streams, deren Ton nur die Streaming-Availability-API belegt (`motnTonSchluessel`). */
   motnTon: ReadonlySet<string>
@@ -31,11 +37,17 @@ export interface BelegQuellen {
 
 const juenger = (a: string | undefined, b: string): string => (a && a > b ? a : b)
 
-/** Die Handbelege mit Deutsch als Nachschlagetabelle; `kanalOhneBeleg` zählt nicht (wie `handJaSchluessel`). */
+/**
+ * Zählt ein Beleg mit Deutsch? Eine Kanal-Zeile (`kanalOhneBeleg`) nur, wenn eine Zeile derselben Adresse eine zweite Quelle nennt:
+ * `verschmelze` legt beide zusammen, die Marke der jüngeren Zeile löschte sonst den Beleg der älteren (Touken Ranbu Hanamaru, 22.12.2026).
+ */
+const handZaehlt = (c: DubCheck): boolean => c.dub === true && (!c.kanalOhneBeleg || (Boolean(c.zweiteQuelle) && c.kanalMessung !== 'nein'))
+
+/** Die Handbelege mit Deutsch als Nachschlagetabelle. */
 export function handQuelle(checks: readonly DubCheck[]): Map<string, string> {
   const hand = new Map<string, string>()
   for (const c of checks) {
-    if (c.dub !== true || c.kanalOhneBeleg) continue
+    if (!handZaehlt(c)) continue
     const schluessel = c.url ? `${c.anilistId}|${adressKern(c.url)}` : `${c.anilistId}|${c.platform}`
     hand.set(schluessel, juenger(hand.get(schluessel), c.checkedAt))
   }
@@ -44,44 +56,95 @@ export function handQuelle(checks: readonly DubCheck[]): Map<string, string> {
 
 type KatalogSerie = { url: string; seriesId?: string; geprueftAm?: string; deutschImAngebot?: boolean }
 
-/** Crunchyroll-Serien mit Deutsch im Katalog, unter Adresskern und Serienkennung abrufbar. */
-export function katalogQuelle(serien: readonly KatalogSerie[]): Map<string, string> {
+/** Crunchyroll führt dieselbe Seite mit und ohne `/de/` im Pfad (15 Film-Wege im Bau-Vergleich vom 22.12.2026 verloren daran ihren Beleg). */
+const crKern = (url: string | undefined): string => adressKern(url).replace(/^crunchyroll\.com\/de\//, 'crunchyroll.com/')
+
+/** Die Rohantwort des deutschen Crunchyroll-Katalogs zu einer Serie (`data/crunchyroll-raw/<Kennung>.de.json.gz`), soweit hier gebraucht. */
+export interface CrRohserie {
+  holtAm?: string
+  seasons?: { items?: { audio_locale?: string; audio_locales?: string[] }[] }
+}
+
+/**
+ * Der Abruftag, wenn eine Staffel der Rohantwort selbst `de-DE` als Tonspur trägt. Die Auswertung zählt Deutsch über `versions`; eine Fassung,
+ * die nur auf Deutsch vorliegt, hat dort `null` und galt als „kein Deutsch“ (Saber Rider: 57 Folgen de-DE, `deutschImAngebot: false`, 22.12.2026).
+ */
+export function rohStaffelDeutschAm(roh: CrRohserie | undefined): string | undefined {
+  const staffeln = roh?.seasons?.items
+  if (!Array.isArray(staffeln)) return undefined
+  const deutsch = staffeln.some((s) => s.audio_locale === 'de-DE' || s.audio_locales?.includes('de-DE'))
+  return deutsch ? roh?.holtAm?.slice(0, 10) : undefined
+}
+
+/**
+ * Crunchyroll-Serien mit Deutsch im Katalog, unter Adresskern und Serienkennung abrufbar. `rohDeutschAm` wird nur gefragt,
+ * wo das jüngste Urteil „nein“ lautet (`rohStaffelDeutschAm`).
+ */
+export function katalogQuelle(serien: readonly KatalogSerie[], rohDeutschAm: (seriesId: string) => string | undefined = () => undefined): Map<string, string> {
   const katalog = new Map<string, string>()
   /* Eine Serienkennung steht oft unter zwei Adressen mit verschieden frischem Abruf: der jüngste Abruf entscheidet, nie der zuletzt gelesene Eintrag. */
   for (const [kennung, liste] of gruppiereJeKennung(serien, (s) => s.seriesId?.toLowerCase())) {
     const neuester = liste.reduce((a, b) => ((b.geprueftAm ?? '') > (a.geprueftAm ?? '') ? b : a))
-    if (!neuester.deutschImAngebot || !neuester.geprueftAm) continue
-    katalog.set(`serie:${kennung}`, neuester.geprueftAm)
-    for (const s of liste) katalog.set(adressKern(s.url), neuester.geprueftAm)
+    const urteilAm = neuester.deutschImAngebot ? neuester.geprueftAm : undefined
+    const tag = neuester.deutschImAngebot === false ? rohDeutschAm(neuester.seriesId!) : urteilAm
+    if (!tag) continue
+    katalog.set(`serie:${kennung}`, tag)
+    for (const s of liste) katalog.set(crKern(s.url), tag)
   }
-  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(adressKern(s.url), s.geprueftAm!)
+  for (const s of serien.filter((e) => !e.seriesId && e.deutschImAngebot && e.geprueftAm)) katalog.set(crKern(s.url), s.geprueftAm!)
   return katalog
 }
 
-type PrimeMeldung = { titleId: number; asin?: string; folgen?: { sprachen?: string[] }[] }
+type OffenesVideo = { herkunft?: string; dub?: boolean; geprueftAm?: string }
 
-/** Prime-Seiten, deren Meldung bei mindestens einer Folge „Deutsch“ nennt, als `titel|adressKern` (Seitenadresse und ASIN). */
-export function meldungQuelle(meldungen: Readonly<Record<string, PrimeMeldung>>): Set<string> {
+/**
+ * Crunchyroll-Videos mit Deutsch (`data/crunchyroll-offene.json`, Herkunft `video`) als `titel|adressKern` → Prüfdatum. Nur bei Titeln mit genau
+ * einer Folge: Bei einer Serie zeigt die Adresse auf eine einzelne Folge, oft der ersten Staffel (Takagi-san Staffel 2, GEVUZE9V9).
+ */
+export function videoQuelle(titel: Iterable<Title>, offene: Readonly<Record<string, OffenesVideo>>): Map<string, string> {
+  const video = new Map<string, string>()
+  for (const t of titel) {
+    if (t.episodes !== 1) continue
+    for (const s of t.streams ?? []) {
+      const b = s.platform === 'crunchyroll' ? offene[s.url] : undefined
+      if (b?.herkunft === 'video' && b.dub === true && b.geprueftAm) video.set(`${t.id}|${adressKern(s.url)}`, b.geprueftAm)
+    }
+  }
+  return video
+}
+
+type SeitenMeldung = { titleId: number; plattform?: string; seite?: string | null; asin?: string | null; folgen?: { sprachen?: string[] }[] }
+
+/**
+ * Anbieterseiten, deren Meldung bei mindestens einer Folge Deutsch nennt, als `titel|anbieter|adressKern`: gemeldete Adresse, ASIN und die
+ * tatsächlich gelesene Amazon-Seite (`seite`; eine Sammelseite führt je Staffel eine eigene, My Hero Academia 2: B0HC53WXQQ → B0CH986TFL).
+ * `seite` zählt nicht auf einer Kanal-Seite (`istKanalSeite`): dort ist Amazons Sprachangabe kein Beleg.
+ */
+export function meldungQuelle(meldungen: Readonly<Record<string, SeitenMeldung>>, istKanalSeite: (titleId: number, kern: string) => boolean = () => false): Set<string> {
   const da = new Set<string>()
   for (const [url, m] of Object.entries(meldungen)) {
-    if (!m.folgen?.some((f) => f.sprachen?.includes('Deutsch'))) continue
-    da.add(`${m.titleId}|${adressKern(url)}`)
-    if (m.asin) da.add(`${m.titleId}|amazon:${m.asin.toLowerCase()}`)
+    if (!m.folgen?.some((f) => hatDeutschenTon(f.sprachen ?? []))) continue
+    const vorsatz = `${m.titleId}|${m.plattform ?? 'primevideo'}`
+    da.add(`${vorsatz}|${adressKern(url)}`)
+    if (m.asin) da.add(`${vorsatz}|amazon:${m.asin.toLowerCase()}`)
+    const seite = m.seite ? adressKern(`https://www.amazon.de/dp/${m.seite}`) : ''
+    if (seite && !istKanalSeite(m.titleId, seite)) da.add(`${vorsatz}|${seite}`)
   }
   return da
 }
 
-/** Die Belege eines Wegs in fester Reihenfolge (Stärke); leer, wo keine der vier Quellen ihn nennt. */
+/** Die Belege eines Wegs in fester Reihenfolge (Stärke); leer, wo keine der Quellen ihn nennt. */
 export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): string[] {
   if (s.dub !== true || s.dubAbgeleitet) return []
   const kerne = [adressKern(s.url), adressKern(s.seite)].filter(Boolean)
   const handDatum = [...kerne.map((k) => q.hand.get(`${titleId}|${k}`)), q.hand.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
-  const katalogDatum = s.platform === 'crunchyroll' ? [...kerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined].filter(Boolean).sort().pop() : undefined
+  const katalogDatum = s.platform === 'crunchyroll' ? [q.katalog.get(crKern(s.url)), q.katalog.get(crKern(s.seite)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
   return [
     handDatum ? `hand@${handDatum}` : '',
     katalogDatum ? `katalog@${katalogDatum}` : '',
-    s.platform === 'primevideo' && kerne.some((k) => q.meldung.has(`${titleId}|${k}`)) ? 'meldung' : '',
+    s.platform === 'adn' && q.adn(s.url) ? 'adn' : '',
+    kerne.some((k) => q.meldung.has(`${titleId}|${s.platform}|${k}`)) ? 'meldung' : '',
     q.motnTon.has(motnTonSchluessel(titleId, s.url)) ? 'tonspur' : '',
   ].filter(Boolean)
 }

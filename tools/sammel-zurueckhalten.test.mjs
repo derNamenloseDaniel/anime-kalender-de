@@ -122,7 +122,7 @@ try {
   // Verdrahtung: die Wache (`laeufe-aufraeumen --trocken`) druckt sie; ohne gh und ohne Netz.
   const ohneNetz = 'import cp from "node:child_process";import{syncBuiltinESMExports}from "node:module";cp.execFileSync=()=>{throw new Error("gh weg")};syncBuiltinESMExports();globalThis.fetch=async()=>new Response("{}",{status:500})'
   const speicher = ['weich', 'schreiblast', 'haenger'].flatMap((n) => [`--${n}-speicher`, join(wo, `${n}.json`)])
-  const wache = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(ohneNetz)}`, fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url)), '--trocken', '--wurzel', wo, ...speicher], { encoding: 'utf8', windowsHide: true, timeout: 60_000, env: { ...process.env, LAUF_TOKEN: '' } })
+  const wache = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(ohneNetz)}`, fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url)), '--trocken', '--wurzel', wo, ...speicher], { encoding: 'utf8', windowsHide: true, timeout: 60_000, env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: fileURLToPath(new URL('./testdaten/bekannte-warnungen-leer.json', import.meta.url)) } })
   for (const z of zeilen) assert.ok(wache.stdout.split('\n').includes(z), `${z}\n---\n${wache.stdout}${wache.stderr}`)
 } finally {
   rmSync(wo, { recursive: true, force: true })

@@ -271,8 +271,12 @@ function laesstUhrWeg(n, vorgaben, eigene) {
   return pos !== undefined && n.arguments.length <= pos && !n.arguments.some(ts.isSpreadElement)
 }
 
+/** Steht einer der Namen im Text (oder eine Escape-Schreibweise)? Sonst ruft die Datei keinen, der Syntaxbaum entfällt. */
+const nenntEinen = (text, namen) => namen.some((n) => text.includes(n)) || /\\[ux]/.test(text)
+
 /** Aufrufe in einer Testdatei, die das Uhr-Argument weglassen; ein lokal neu definierter Name zählt nicht. */
 export function stellenOhneUhrArgument(pfad, text, vorgaben) {
+  if (!nenntEinen(text, [...vorgaben].filter(([, pos]) => pos >= 0).map(([name]) => name))) return []
   const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
   return stellenInQuelle(pfad, text, (n) => laesstUhrWeg(n, vorgaben, eigene))
 }
@@ -513,6 +517,7 @@ export function internVorgaben(definitionen) {
 
 /** Aufrufe `f(…)`/`x.f(…)` der Namen in einer Quelle (unabhängig von der Argumentzahl); ein lokal definierter Name zählt nicht. */
 export function stellenInternAufruf(pfad, text, namen) {
+  if (!nenntEinen(text, [...namen])) return []
   const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
   const gesucht = new Set([...namen].filter((n) => !eigene.has(n)))
   return stellenInQuelle(pfad, text, (n) => ruftAuf(n, gesucht))

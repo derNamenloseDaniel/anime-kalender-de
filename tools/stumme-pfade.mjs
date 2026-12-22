@@ -36,21 +36,20 @@ function existiert(wurzel, ordner) {
 
 const CODE = /\.(ts|tsx|mts|cts|mjs|cjs|js)$/
 const VORFILTER_AB = 200
-const LEERER_BLOCK = /\{\s*\}/g
-// Hinter diesen Zeichen und Wörtern steht ein Objekt (`= {}`, `({})`, `?? {}`, `return {}`) oder ein Funktionsrumpf (`=> {}`), kein leerer Block.
-const KEIN_BLOCK_DAVOR = /[=(,?|&[>]$|\breturn$/
 
 /**
- * Kann eine der Regeln in `text` anschlagen? Jede braucht das Wort `catch` oder einen leeren Block. Im Zweifel ja (auch bei einem Zeilenkommentar davor,
- * dessen letztes Zeichen täuschen könnte); entscheiden muss immer ESLint. Gemessen 22.12.2026: 1512 von 4268 Dateien bleiben übrig.
+ * Kann eine der Regeln anschlagen? Jede braucht das Wort `catch` (auch als Escape geschrieben) oder, für `no-empty`, einen leeren Block außerhalb eines
+ * Funktionsrumpfs bzw. ein leeres `switch`. Liest TypeScript die Datei nicht fehlerfrei, urteilt ESLint: Ein Parsefehler zählt nie als 0.
  */
-export function kannAnschlagen(text) {
-  if (/\bcatch\b/.test(text)) return true
-  for (const m of text.matchAll(LEERER_BLOCK)) {
-    const davor = text.slice(Math.max(0, m.index - 300), m.index).trimEnd()
-    if (!KEIN_BLOCK_DAVOR.test(davor) || davor.slice(davor.lastIndexOf('\n') + 1).includes('//')) return true
-  }
-  return false
+export function kannAnschlagen(ts, pfad, text) {
+  if (/catch|\\[ux]/.test(text)) return true
+  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, false)
+  if (sf.parseDiagnostics.length > 0) return true
+  const leer = (n, eltern) =>
+    (ts.isBlock(n) && n.statements.length === 0 && !ts.isFunctionLike(eltern)) ||
+    (ts.isCaseBlock(n) && n.clauses.length === 0) ||
+    ts.forEachChild(n, (kind) => leer(kind, n)) === true
+  return leer(sf, undefined)
 }
 
 /** Codedateien unter `ordner` (relativ zur Wurzel), ohne `node_modules` wie bei ESLint. */
@@ -63,14 +62,13 @@ function codeDateien(wurzel, ordner) {
 }
 
 /**
- * Die Dateien, die ESLint sehen muss: Regel möglich, oder TypeScript liest sie nicht fehlerfrei (dann urteilt ESLint; ein Parsefehler zählt nie als 0).
+ * Die Dateien, die ESLint sehen muss (gemessen 22.12.2026: gut 700 von 4268).
  * Unter `VORFILTER_AB` Dateien gehen alle an ESLint: Der Vorfilter spart erst im ganzen Repo mehr, als das Laden von TypeScript kostet.
  */
 async function fuerEslint(texte) {
   if (texte.length < VORFILTER_AB) return texte.map(([pfad]) => pfad)
   const { default: ts } = await import('typescript')
-  const lesbar = (pfad, text) => ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, false).parseDiagnostics.length === 0
-  return texte.filter(([pfad, text]) => kannAnschlagen(text) || !lesbar(pfad, text)).map(([pfad]) => pfad)
+  return texte.filter(([pfad, text]) => kannAnschlagen(ts, pfad, text)).map(([pfad]) => pfad)
 }
 
 /** Dateilisten, die auf eine Befehlszeile passen (Windows: 32.767 Zeichen). */

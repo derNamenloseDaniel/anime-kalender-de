@@ -6,14 +6,13 @@
     "lastError": "Kalender leer, Archiv kennt 126 deutsche Folgen im Fenster (Kalender kaputt oder Format geändert?); Kalender nannte: vostde 735, vostf 51"
   },
   "anime2you": {
-    "lastOk": "2026-12-22T05:02:23.574Z",
-    "lastRun": "2026-12-22T06:02:33.351Z",
-    "lastCount": 0,
-    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
+    "lastOk": "2026-12-22T15:02:58.973Z",
+    "lastRun": "2026-12-22T15:02:58.973Z",
+    "lastCount": 38
   },
   "anisearch": {
-    "lastOk": "2026-12-22T04:14:01.375Z",
-    "lastRun": "2026-12-22T04:14:01.375Z",
+    "lastOk": "2026-12-22T06:13:24.297Z",
+    "lastRun": "2026-12-22T06:13:24.297Z",
     "lastCount": 105
   },
   "adn-catalog": {
@@ -86,8 +85,8 @@
     "lastCount": 1068
   },
   "rohfolgen": {
-    "lastOk": "2026-12-20T03:01:45.870Z",
-    "lastRun": "2026-12-21T08:11:35.496Z",
+    "lastOk": "2026-12-22T07:35:17.728Z",
+    "lastRun": "2026-12-22T15:21:59.517Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -116,14 +115,14 @@
     "lastCount": 13
   },
   "vorfaelle": {
-    "lastOk": "2026-12-21T08:11:31.890Z",
-    "lastRun": "2026-12-21T08:11:31.890Z",
+    "lastOk": "2026-12-22T15:21:54.682Z",
+    "lastRun": "2026-12-22T15:21:54.682Z",
     "lastCount": 0,
-    "leerSeit": "2026-12-18T04:48:12.251Z"
+    "leerSeit": "2026-12-22T08:19:29.497Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-22T06:02:23.547Z",
-    "lastRun": "2026-12-22T06:02:23.547Z",
+    "lastOk": "2026-12-22T15:02:26.739Z",
+    "lastRun": "2026-12-22T15:02:26.739Z",
     "lastCount": 257
   },
   "cartoons": {
@@ -142,13 +141,13 @@
     "lastCount": 2
   },
   "tv-programm": {
-    "lastOk": "2026-12-22T06:02:38.175Z",
-    "lastRun": "2026-12-22T06:02:38.175Z",
-    "lastCount": 272
+    "lastOk": "2026-12-22T15:03:02.645Z",
+    "lastRun": "2026-12-22T15:03:02.645Z",
+    "lastCount": 273
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
-    "lastRun": "2026-12-22T06:02:38.175Z",
+    "lastRun": "2026-12-22T07:02:28.159Z",
     "lastCount": 0,
     "lastError": "gesperrt (HTTP 403)"
   },
@@ -178,18 +177,18 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-22T06:02:08.781Z",
-    "lastRun": "2026-12-22T06:02:08.781Z",
+    "lastOk": "2026-12-22T15:02:25.253Z",
+    "lastRun": "2026-12-22T15:02:25.253Z",
     "lastCount": 46
   },
   "adn-news": {
-    "lastOk": "2026-12-22T02:01:03.605Z",
-    "lastRun": "2026-12-22T02:01:03.605Z",
+    "lastOk": "2026-12-22T08:01:04.986Z",
+    "lastRun": "2026-12-22T08:01:04.986Z",
     "lastCount": 59
   },
   "messbelege": {
-    "lastOk": "2026-12-22T06:02:35.681Z",
-    "lastRun": "2026-12-22T06:02:35.681Z",
+    "lastOk": "2026-12-22T15:03:01.566Z",
+    "lastRun": "2026-12-22T15:03:01.566Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },

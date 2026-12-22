@@ -29,6 +29,10 @@ neu()
 await main(abruf(zwei, (p) => (p.includes('/1/') ? programm() : null)), 0)
 assert.ok(lies().lastOk, 'ein Standort fehlt, 0 Filme: weiter Erfolg')
 
+neu()
+await main(abruf(zwei, (p) => (p.includes('/1/') ? programm() : [])), 0)
+assert.ok(lies().lastOk, 'erster Standort lesbar, letzter ohne Programm: Erfolg')
+
 /* Format geändert: alle Standorte antworten, aber keine Vorstellung hat Tag und Fassung (leer, anderes Datumsfeld, andere Kürzel). */
 for (const [name, antwort] of [['leeres Programm', []], ['Datum anders', programm('01.01.2999')], ['Fassung anders', programm(undefined, ['SPRACHE_DEUTSCH'])]] as const) {
   neu()

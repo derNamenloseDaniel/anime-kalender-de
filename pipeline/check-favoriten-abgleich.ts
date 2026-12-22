@@ -31,7 +31,7 @@ function geraet(o: { lokal: number[]; basis: string | null; server: number[]; pu
   const anschluss = {
     hole: async () => {
       if (o.pullFehler) throw new Error('offline')
-      return z.server
+      return { favoriten: z.server }
     },
     sende: async (ids: number[]) => {
       if (o.pushFehler) throw new Error('offline')
@@ -48,6 +48,8 @@ function geraet(o: { lokal: number[]; basis: string | null; server: number[]; pu
     merkeBasis: (t: string) => {
       z.basis = t
     },
+    /* „Gesehen bis“ prüft check-gesehen-abgleich.ts; hier kennt der Dienst es nicht, also darf es niemand anfassen. */
+    gesehen: { lokal: () => ({}), setzeLokal: () => undefined, basis: () => null, merkeBasis: () => undefined },
   }
   return { z, anschluss }
 }
@@ -130,7 +132,7 @@ pruefe('scheiternder Abgleich bleibt stumm (keine unbehandelte Ablehnung)', t4.z
 const app = readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
 pruefe('App importiert und ruft useFavoritenAbgleich(favorites) auf (sonst veraltet das zweite Gerät)', /import\s*\{[^}]*useFavoritenAbgleich[^}]*\}\s*from/.test(app) && /^\s*useFavoritenAbgleich\(favorites\)\s*$/m.test(app))
 const hook = readFileSync(new URL('../web/src/lib/favoriten-abgleich.ts', import.meta.url), 'utf8')
-pruefe('Hook nutzt starteTakt und gleicheAb mit der echten Abholung und Sendung', /starteTakt\(/.test(hook) && /gleicheAb\(/.test(hook) && /pullFavorites\(token\)/.test(hook) && /pushFavorites\(token/.test(hook))
+pruefe('Hook nutzt starteTakt und gleicheAb mit der echten Abholung und Sendung', /starteTakt\(/.test(hook) && /gleicheAb\(/.test(hook) && /pullStand\(token\)/.test(hook) && /pushFavorites\(token/.test(hook))
 const sync = readFileSync(new URL('../web/src/lib/newsletterSync.ts', import.meta.url), 'utf8')
 pruefe('Basis liegt nicht im alten Sendestand-Schlüssel (dort stand der letzte Upload, nicht der gemeinsame Stand)', /gesendeterStand = \(\)[^\n]*speicherLesen\(BASIS_KEY\)/.test(sync) && !/BASIS_KEY = 'newsletterSyncSent'/.test(sync))
 /* Ein Hochladen ohne vorheriges Abholen überschreibt, was ein anderes Gerät gemerkt hat. Erlaubt: der Abgleich und der Mail-Link (vereinigt vorher). */

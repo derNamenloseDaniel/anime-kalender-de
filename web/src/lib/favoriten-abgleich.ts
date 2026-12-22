@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react'
 import { starteTakt } from './favoriten-takt.ts'
 import { ergaenzungBeimErstabgleich, gleicheAb, standText, type AbgleichAnschluss } from './favoriten-vereinigen.ts'
 import { favoritDatumPflegen, favoritenErgaenzen, favoritenMitDatum, favoritenSetzen, lesFavoriten } from './favorites.ts'
-import { getSyncToken, gesendeterStand, merkeGesendet, pullFavorites, pushFavorites, vergissAltenSendestand } from './newsletterSync.ts'
+import { gesehenText } from './gesehen-vereinigen.ts'
+import { beiGesehenEingabe, gesehenErsetzen, gesehenLesen } from './gesehen.ts'
+import { gesehenBasis, getSyncToken, gesendeterStand, merkeGesehenBasis, merkeGesendet, pullStand, pushFavorites, vergissAltenSendestand } from './newsletterSync.ts'
 
 const ENTPRELLUNG_MS = 2500
 
@@ -13,12 +15,13 @@ function setzeLokal(ids: Set<number>): void {
 }
 
 const anschluss = (token: string): AbgleichAnschluss => ({
-  hole: () => pullFavorites(token),
-  sende: (ids) => pushFavorites(token, ids, true),
+  hole: () => pullStand(token),
+  sende: (ids, gesehen) => pushFavorites(token, ids, true, gesehen),
   lokal: lesFavoriten,
   setzeLokal,
   basis: gesendeterStand,
   merkeBasis: merkeGesendet,
+  gesehen: { lokal: gesehenLesen, setzeLokal: gesehenErsetzen, basis: gesehenBasis, merkeBasis: merkeGesehenBasis },
 })
 
 /*
@@ -44,8 +47,8 @@ export function abgleichen(token: string): Promise<void> {
 }
 
 /**
- * Hält die Favoriten mit dem Server gleich: beim Öffnen, bei Rückkehr in den Tab und nach jeder
- * Sternänderung — immer als Vereinigung mit dem Serverstand, nie als blindes Überschreiben,
+ * Hält Favoriten und „gesehen bis“ mit dem Server gleich: beim Öffnen, bei Rückkehr in den Tab und nach jeder
+ * Änderung — immer als Vereinigung mit dem Serverstand, nie als blindes Überschreiben,
  * sonst löscht ein Gerät, was das andere gerade gemerkt hat.
  */
 export function useFavoritenAbgleich(favorites: Set<number>): void {
@@ -63,6 +66,16 @@ export function useFavoritenAbgleich(favorites: Set<number>): void {
   )
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => sternGeaendert(favorites, timer), [favorites])
+  useEffect(() => beiGesehenEingabe(gesehenGeaendert), [])
+}
+
+let gesehenTimer: ReturnType<typeof setTimeout> | undefined
+/** Nach einer Eingabe bei „gesehen bis“ entprellt abgleichen (beim Tippen von „12“ erst nach der 2). */
+export function gesehenGeaendert(): void {
+  const token = getSyncToken()
+  clearTimeout(gesehenTimer)
+  if (!token || gesehenText(gesehenLesen()) === gesehenBasis()) return
+  gesehenTimer = setTimeout(() => void abgleichen(token), ENTPRELLUNG_MS)
 }
 
 /** Nach einer Sternänderung entprellt abgleichen; gibt das Aufräumen für den Effekt zurück. */

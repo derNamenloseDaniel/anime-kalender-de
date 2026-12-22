@@ -46,7 +46,8 @@ Alles Neue liegt im Browser, in zwei Schlüsseln neben den vorhandenen:
 | Schlüssel | Inhalt | Neu? |
 |---|---|---|
 | `favorites` | `number[]` (ak-Kennungen) | nein |
-| `favorites:seit`, `gesehenBis`, `hidden` | wie bisher | nein |
+| `favorites:seit`, `hidden` | wie bisher | nein |
+| `gesehenBis` | wie bisher; mit Newsletter-Abo seit 22.12.2026 auch beim Dienst (`gesehen`, Migration 068) | nein |
 | `meinePlattformen` (Entwurfsname, entfallen mit 2e62863fe) | `PlatformId[]`, leer = alle | **ja** |
 | `meineWoche` (Entwurfsname, entfallen mit 2e62863fe) | `boolean`, ob die Woche persönlich gezeigt wird | **ja** |
 

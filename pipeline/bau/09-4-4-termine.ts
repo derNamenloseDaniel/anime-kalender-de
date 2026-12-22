@@ -13,6 +13,7 @@ import { legeCrWegeAusKatalogAn } from './09-4-4-1-katalog-wege.ts'
 import { quellenMitZeit, zeitHinweis } from '../lib/cr-zeit-woche.ts'
 import { ladeZeitBelege, merkeZeitKorrekturen } from '../lib/cr-zeit-merkliste.ts'
 import { setzeKatalogZeit } from '../lib/cr-zeit-katalog.ts'
+import { berichtigeEinzelkacheln } from '../lib/cr-einzelkachel.ts'
 
 interface CrVerweiseEingaben {
   titles: Map<number, Title>
@@ -58,6 +59,8 @@ export function legeCrVerweiseUndTermineAn({ titles, anisearch, belegt, crDub, v
     merkeZeitKorrekturen(crTermine)
     const { termineNeu, termineSchonDa } = legeTermineAn(crTermine, { titles, anisearch, releases })
     meldeAusgelasseneTermine()
+    const kacheln = berichtigeEinzelkacheln(releases, titles, reichsteSerieJeKennung(crDub.serien))
+    if (kacheln.length) log(`${kacheln.length} Crunchyroll-Einzelkacheln mit den Folgen ihres Tages aus dem Katalog: ${kacheln.join(', ')}`)
     if (termineNeu || termineSchonDa)
       log(
         `${termineNeu} deutsche Streaming-Termine aus den Crunchyroll-Folgendaten abgeleitet` +

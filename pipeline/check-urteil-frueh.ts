@@ -21,13 +21,16 @@ function pruefe(name: string, ok: boolean, ist?: unknown): void {
 }
 
 try {
-  const { urteilSchliesstLuecken } = await import('./bau/urteil-schliesst-luecken.ts')
+  const { schliesseSpaeteLuecken, urteilSchliesstLuecken } = await import('./bau/urteil-schliesst-luecken.ts')
   const { deutschNurAusSpracheTermin } = await import('./lib/pruefung.ts')
 
   const urteile = Object.fromEntries(
-    [1, 2, 3, 4].flatMap((id) => [`${id}|primevideo|1`, `${id}|netflix|1`].map((k) => [k, { urteil: 'deutsch' }])),
+    [1, 2, 3, 4, 5].flatMap((id) => [`${id}|primevideo|1`, `${id}|netflix|1`].map((k) => [k, { urteil: 'deutsch' }])),
   )
   writeFileSync(join(wurzel, 'data', 'urteile.json'), JSON.stringify(urteile))
+
+  const GELESEN = 'https://www.amazon.de/dp/B0AAAAAAAA'
+  writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), JSON.stringify([{ anilistId: 5, platform: 'primevideo', url: GELESEN, kanalMessung: 'nein', checkedAt: '2026-09-19', note: 'ACHTUNG: Kanal-Titel' }]))
 
   const weg = (platform: string, extra: Partial<StreamLink> = {}) => ({ platform, url: `https://${platform}.example/x`, ...extra }) as StreamLink
   const titel = (id: number, streams: StreamLink[]) => ({ id, streams }) as unknown as Title
@@ -55,6 +58,16 @@ try {
   pruefe('Gegenprobe: Handbeleg deutsch bleibt true', dub(3).dub === true, dub(3))
   pruefe('Kennzeichnung auf anderer Plattform blockiert Prime nicht', dub(4, 0).dub === true, dub(4, 0))
   pruefe('… und blockiert Netflix selbst (alle Termine gekennzeichnet)', dub(4, 1).dub !== true, dub(4, 1))
+  /* 5: Yu-Gi-Oh! 5D’s — an der ersten Seite haben wir kein Deutsch gelesen, das Urteil stammt von der zweiten. In beiden Schleifen. */
+  const zweiSeiten = () => titel(5, [weg('primevideo', { url: GELESEN }), weg('primevideo', { url: 'https://www.amazon.de/dp/B0BBBBBBBB' })])
+  const frueh = zweiSeiten()
+  urteilSchliesstLuecken(new Map([[5, frueh]]), [])
+  const spaet = zweiSeiten()
+  const uebernommen = schliesseSpaeteLuecken([spaet], [])
+  for (const [name, t] of [['früh', frueh], ['spät', spaet]] as const) {
+    pruefe(`${name}: Seite mit eigener Messung „kein Deutsch“ bekommt kein Ja, die andere Seite schon`, t.streams[0]!.dub === undefined && t.streams[1]!.dub === true, t.streams)
+  }
+  pruefe('spät: genau ein Weg übernommen', uebernommen === 1, uebernommen)
   const widerspruch = deutschNurAusSpracheTermin(releases, new Map(titles.map((t) => [t.id, t])), new Set(['3|primevideo']))
   pruefe('Kein Widerspruch zur Prüfung deutschNurAusSpracheTermin', widerspruch.length === 0, widerspruch)
 

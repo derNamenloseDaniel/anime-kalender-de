@@ -48,6 +48,7 @@ formulierung('Eine deutsche Synchronisation startet zu einem späterem Zeitpunkt
 formulierung('Die deutsche Vertonung erscheint erst später', true)
 formulierung('japanisch (UT), DEUTSCH (TERMIN OFFEN)', true)
 formulierung('termin der DEUTSCHEN synchronfassung noch offen', true)
+formulierung('termin für die DEUTSCHE synchronisation steht noch aus', true)
 formulierung('SYNCHRO FOLGT', true)
 formulierung('Deutsch, Japanisch (UT)', false)
 formulierung('Deutsch, Japanisch (UT, Termin offen)', false)
@@ -80,7 +81,9 @@ pruefe('Klammer der Kurzliste „(Dub + Sub)“ bleibt ein Termin', leseSammelar
 const aussagen = aussagenAusAnime2You(ZEILEN, { url: URL, veroeffentlicht: TAG, ueberschrift: 'Crunchyroll kündigt 44 neue Anime-Simulcasts an' })
 const aussage = (titel: string): Aussage => aussagen.find((x) => x.titel === titel)!
 pruefe('Aussage „Termin offen“: angekündigt am OmU-Start, trotz Kurzliste „(+ Dub)“', aussage('Dengeki Daisy').deutsch === 'angekuendigt' && aussage('Dengeki Daisy').art === 'omu-start' && aussage('Dengeki Daisy').datumBedeutung === 'omu-start' && aussage('Dengeki Daisy').datum === '2027-01-09', aussage('Dengeki Daisy'))
-pruefe('Aussage mit Hinweis: angekündigt', aussage('Titel B').deutsch === 'angekuendigt', aussage('Titel B'))
+pruefe('Aussage mit Hinweis: angekündigt, mit Grund', aussage('Titel B').deutsch === 'angekuendigt' && aussage('Titel B').gruende[0] === 'Hinweis: Termin der deutschen Synchronfassung noch offen', aussage('Titel B'))
+const allein = aussagenAusAnime2You(block('»Titel E«', '9. Januar 2027', 'Japanisch (UT), Deutsch (Termin offen)'), { url: URL, veroeffentlicht: TAG, ueberschrift: 'X' })[0]
+pruefe('Aussage aus der Sprache-Zeile nennt sie als Grund', allein?.gruende[0] === 'Sprache: Japanisch (UT), Deutsch (Termin offen)', allein)
 pruefe('Aussage mit deutschem Tag bleibt ein Start', aussage('Titel A').deutsch === 'ja' && aussage('Titel A').art === 'start' && aussage('Titel A').datumBedeutung === 'genannt', aussage('Titel A'))
 const widerspruch = aussagenAusAnime2You(['»Titel E« (+ Dub)', '»Titel E«', 'Start: 9. Januar 2027', 'Sprache: Japanisch (UT)'], { url: URL, veroeffentlicht: TAG, ueberschrift: 'X' })
 pruefe('Echter Widerspruch „(+ Dub)“ gegen nur Untertitel bleibt unklar', widerspruch[0]?.deutsch === 'unklar', widerspruch)

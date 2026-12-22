@@ -18,7 +18,6 @@ const vorlader = join(tools, 'tsx-tempo.cjs').replace(/\\/g, '/')
 const cli = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
 const lader = pathToFileURL(createRequire(join(wurzel, 'package.json')).resolve('tsx')).href
 const ordner = mkdtempSync(join(tmpdir(), 'tsx-tempo-'))
-const FRIST = { encoding: 'utf8', timeout: 60_000, windowsHide: true }
 
 try {
   // --- Cache: Eintrag sofort da und ganz, nie gelöscht; andere Pfade unverändert.
@@ -35,7 +34,7 @@ await fs.promises.unlink(eintrag)
 await fs.promises.writeFile(fremd, 'weg')
 await fs.promises.unlink(fremd)
 `)
-  const probiere = (art) => spawnSync(process.execPath, ['--require', vorlader, probe, eintrag, fremd, art], FRIST)
+  const probiere = (art) => spawnSync(process.execPath, ['--require', vorlader, probe, eintrag, fremd, art], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
   assert.equal(probiere('abbruch').status, 0)
   assert.equal(readFileSync(eintrag, 'utf8'), 'ganz', 'process.exit direkt nach dem Schreiben verliert den Eintrag nicht')
   assert.equal(probiere('').status, 0)
@@ -58,7 +57,7 @@ if (process.env.PPID_AUS) console.log(process.ppid)
 if (art === 'wirft') throw new Error('Absicht')
 if (art === 'sieben') process.exit(7)
 `)
-  const ruf = (args, mit) => spawnSync(process.execPath, [cli, ...args], { ...FRIST, cwd: ordner, env: { ...process.env, NODE_OPTIONS: mit ? `--require ${vorlader}` : '' } })
+  const ruf = (args, mit) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', timeout: 60_000, windowsHide: true, cwd: ordner, env: { ...process.env, NODE_OPTIONS: mit ? `--require ${vorlader}` : '' } })
   for (const args of [['skript.ts', 'eins', '--zwei'], [skript], ['skript.ts', 'wirft'], ['skript.ts', 'sieben'], ['fehlt.ts'], ['cjs/haupt.ts'], ['--no-warnings', 'skript.ts', 'x']]) {
     const [ohne, mit] = [ruf(args, false), ruf(args, true)]
     assert.equal(mit.status, ohne.status, `Exit-Code gleich: ${args}`)
@@ -68,7 +67,7 @@ if (art === 'sieben') process.exit(7)
   assert.equal(ruf(['skript.ts', 'wirft'], true).status, 1)
   assert.match(ruf(['skript.ts', 'wirft'], true).stderr, /Error: Absicht/)
   // Derselbe Prozess: der Elternprozess des Skripts ist dieser Test, nicht das CLI. Beginnt das Argument mit „-“, bleibt es beim CLI.
-  const eltern = (args) => Number(spawnSync(process.execPath, [cli, ...args], { ...FRIST, cwd: ordner, env: { ...process.env, NODE_OPTIONS: `--require ${vorlader}`, PPID_AUS: '1' } }).stdout.trim().split('\n')[1])
+  const eltern = (args) => Number(spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', timeout: 60_000, windowsHide: true, cwd: ordner, env: { ...process.env, NODE_OPTIONS: `--require ${vorlader}`, PPID_AUS: '1' } }).stdout.trim().split('\n')[1])
   assert.equal(eltern(['skript.ts']), process.pid, 'mit Vorlader läuft das Skript ohne zweiten Prozess')
   assert.notEqual(eltern(['--no-warnings', 'skript.ts']), process.pid, 'mit einem Schalter übernimmt das echte CLI')
 
@@ -80,7 +79,7 @@ const cjs = createRequire(import.meta.url)('typescript')
 console.log(ts.version, ts === cjs, Object.keys(ts).length, ts.createSourceFile('a.ts', 'const a = 1', 99).statements.length)
 `)
   try {
-    const [ohne, mit] = ['', `--require ${vorlader}`].map((NODE_OPTIONS) => spawnSync(process.execPath, ['--import', lader, tsProbe], { ...FRIST, env: { ...process.env, NODE_OPTIONS } }))
+    const [ohne, mit] = ['', `--require ${vorlader}`].map((NODE_OPTIONS) => spawnSync(process.execPath, ['--import', lader, tsProbe], { encoding: 'utf8', timeout: 60_000, windowsHide: true, env: { ...process.env, NODE_OPTIONS } }))
     assert.equal(mit.status, 0, mit.stderr)
     assert.equal(mit.stdout, ohne.stdout, 'typescript: gleiche Fassung, gleiches Objekt wie require, gleiche Namen')
     assert.match(mit.stdout, / true \d+ 1\n$/)
@@ -95,7 +94,7 @@ console.log(ts.version, ts === cjs, Object.keys(ts).length, ts.createSourceFile(
 register('data:text/javascript,' + encodeURIComponent("export async function resolve(s, k, n) { return n(s === 'alias' ? './ziel.mjs' : s, k) }"))
 console.log((await import('alias')).wert)
 `)
-  const mitRegister = spawnSync(process.execPath, ['--require', vorlader, register], FRIST)
+  const mitRegister = spawnSync(process.execPath, ['--require', vorlader, register], { encoding: 'utf8', timeout: 60_000, windowsHide: true })
   assert.equal(mitRegister.stdout, '5\n', mitRegister.stderr)
 
   // --- Vorwärmen: alles übersetzt, nichts ausgeführt, unter der Schwelle gar nichts.

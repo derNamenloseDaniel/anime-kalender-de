@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-22T15:02:58.983Z",
+  "scrapedAt": "2026-12-22T17:03:47.208Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 10,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
     "schon in einem Rubrik-Feed gelesen": 9,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -87,6 +87,38 @@
       "alreadyCurated": false
     },
     {
+      "articleTitle": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "articleUrl": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "publishedAt": "2026-12-22",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-04",
+          "context": "rfügbar. Wir stellen euch die Titel vor. Bis Januar 2027 Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender"
+        }
+      ],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Letzte Chance vor Weihnachten: Amazon lockt mit XXL-Anime-Schnäppchen",
+      "articleUrl": "https://www.anime2you.de/news/1088679/amazon-aktion-letzte-chance-vor-weihnachten/",
+      "publishedAt": "2026-12-22",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-07",
+          "context": "ute-Geschenke«-Rabattaktion vor. Nur noch für kurze Zeit Noch bis zum 7. Januar 2027 lassen sich unter anderem […] Der Beitrag Letzte Chan"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
       "articleTitle": "Bis zu 89 % Rabatt: Große Feelgood-Anime-Aktion im AKIBA PASS SHOP",
       "articleUrl": "https://www.anime2you.de/news/1087126/akiba-pass-feelgood-anime-rabattaktion/",
       "publishedAt": "2026-12-21",
@@ -124,7 +156,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",

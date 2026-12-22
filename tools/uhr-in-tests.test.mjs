@@ -273,7 +273,8 @@ try {
       'export function ueberladen(a: number): number',
       'export function ueberladen(a: number, jetzt = new Date()) { return a + +jetzt }',
     ].join('\n') + '\n',
-    'lib/anderes.ts': 'export function zweideutig(a: number) { return a }\n',
+    // Sortiert nach lib/zeit.ts: Stünde die Definition ohne Uhr zuerst, fiele ein Wächter nicht auf, der nur die erste Position nimmt.
+    'lib/zz-anderes.ts': 'export function zweideutig(a: number) { return a }\n',
   }
   const treffer = [
     'istErschienen(5)',

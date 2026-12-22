@@ -6,7 +6,7 @@
 
 **Verworfen und gezählt** wird ein Teil, dessen Tage kein deutscher Verlauf sind:
 
-- Der Takt endet höchstens einen Tag neben dem japanischen Ende (Orient 2022, Fire Force): das Datum der Untertitelfassung.
+- Die letzte Folge liegt höchstens einen Tag neben dem japanischen Ende (Orient 2022, Fire Force, auch einzelne Specials wie Persona 5 „Dunkle Sonne“): das Datum der Untertitelfassung.
 - Eine spätere Folge trägt einen früheren Tag („Folgentage laufen rückwärts“: Yashahime Staffel 1, Vanitas Teil 1, No Guns Life Teil 2): Der früheste Tag ist nicht der Start.
 
 **Überholter Abruf.** Psyren stand unter `…/GT00371866/psyren` auf dem 02.11. (2 Folgen) und unter `…/GT00371866` auf dem 21.12. (6 Folgen). Als die Folgenzahl 10 dazukam, fiel der alte Eintrag als „2 datiert, 10 laut Bestand“ durch: Das war der 45. Fall. Kennt ein jüngerer Abruf derselben Kennung alle Folgen des alten und mehr, gilt der jüngere (`juengsterStand`).

@@ -118,7 +118,9 @@ pruefe('ein Teil vor der japanischen Ausstrahlung verwirft die ganze Serie, mit 
 const zweiTage = lauf(eine(dmBlock), [titel(900001, DM, 12, '2023-07-16'), dm2])
 pruefe('zwei Tage neben dem japanischen Ende: bleibt', zweiTage.termine.length === 2, zweiTage)
 const amSelbenTag = lauf(eine(block('Filme', folgen('2023-06-27', 24, 0))), [dm1, dm2])
-pruefe('alle Folgen an einem Tag, zufällig am japanischen Ende: bleibt', amSelbenTag.termine.length === 2, amSelbenTag)
+pruefe('alle Folgen am Tag des japanischen Endes: der Teil fällt weg, der andere bleibt', amSelbenTag.kurz.join() === '900002 2023-06-27 2023-06-27 12 batch' && amSelbenTag.gruende.join() === '900001 Katalogdatum ist das japanische Sendedatum', amSelbenTag)
+const persona = lauf(eine(block('PERSONA5 the Animation -THE DAY BREAKERS-', [{ ...folgen('2018-12-30', 1)[0]! }, { ...folgen('2019-03-23', 1, 7, 2)[0]! }])), [titel(900041, DM, 1, '2018-12-31', { format: 'SPECIAL' }), titel(900042, DM, 1, '2019-03-23', { format: 'SPECIAL' })])
+pruefe('Persona 5: zwei Specials am japanischen Sendetag sind kein deutscher Termin', persona.termine.length === 0 && persona.gruende.length === 2, persona)
 const rueck = [...folgen('2023-02-24', 12, 0), { ...folgen('2020-12-26', 1, 7, 13)[0]! }, ...folgen('2023-11-01', 11, 0, 14)]
 const yashahime = lauf(eine(block('Yashahime', [...folgen('2019-01-01', 12), ...rueck.map((f) => ({ ...f, nummer: f.nummer! + 12 }))])), [titel(900001, DM, 12, '2018-03-20'), titel(900002, DM, 24, '2020-06-20')])
 pruefe('Yashahime: Folge 13 trägt einen früheren Tag als Folge 1, dieser Teil fällt weg, der andere bleibt', yashahime.kurz.join() === '900001 2019-01-01 2019-03-19 12 weekly' && yashahime.gruende.join() === '900002 Folgentage laufen rückwärts', yashahime)

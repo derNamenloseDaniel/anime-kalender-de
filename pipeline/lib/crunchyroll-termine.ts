@@ -520,8 +520,8 @@ function termineAusSammelbloecken(eintraege: CrSerie[], nachUrl: Map<string, Tit
 
 /**
  * Warum die Tage eines Teils kein deutscher Verlauf sind — oder `undefined`. Zwei Fälle, hier strenger als `istJapanischesSubDatum`:
- * Folgen über mehrere Tage enden höchstens einen Tag neben dem japanischen Ende (Orient 2022, auch nach `ERSTE_WOCHEN_SYNCHRO` und bei OVAs):
- * das Datum der Untertitelfassung. Oder eine spätere Folge trägt einen früheren Tag (Yashahime: Folge 13 am 26.12.2020, Folge 1 am 24.02.2023):
+ * Die letzte Folge liegt höchstens einen Tag neben dem japanischen Ende (Orient 2022, auch nach `ERSTE_WOCHEN_SYNCHRO` und bei einzelnen
+ * Specials: Persona 5 „Dunkle Sonne“, 30.12.2018 gegen 31.12.2018): das Datum der Untertitelfassung. Oder eine spätere Folge trägt einen früheren Tag (Yashahime: Folge 13 am 26.12.2020, Folge 1 am 24.02.2023):
  * Dann ist der früheste Tag nicht der Start.
  */
 function keinVerlauf(t: CrTermin, titel: Title): string | undefined {
@@ -529,7 +529,7 @@ function keinVerlauf(t: CrTermin, titel: Title): string | undefined {
   const tage = Object.values(t.beobachtet)
   if (tage.slice(1).some((tag, i) => tag < tage[i]!)) return 'Folgentage laufen rückwärts'
   const letzte = t.lastEpisodeDate
-  return letzte && letzte !== t.firstEpisodeDate && titel.jpEnd && Math.abs(tageDazwischen(letzte, titel.jpEnd)) <= 1 ? 'Katalogdatum ist das japanische Sendedatum' : undefined
+  return letzte && titel.jpEnd && Math.abs(tageDazwischen(letzte, titel.jpEnd)) <= 1 ? 'Katalogdatum ist das japanische Sendedatum' : undefined
 }
 
 /**

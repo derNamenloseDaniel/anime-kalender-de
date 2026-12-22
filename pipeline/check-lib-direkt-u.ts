@@ -87,16 +87,16 @@ const lauf = (aenderung: Partial<LeserLauf>): LeserLauf => ({
 function pruefeLeserZeile(): void {
   gleich(
     'leserZeile: im Schatten, Quote 25,0 %',
-    leserZeile(lauf({}), false),
+    leserZeile(lauf({}), new Set()),
     'Leser im Schatten: 12 Aussagen, 8 gegen Claude verglichen (gleich 6, abweichend 2, Quote 25.0 %), nur Leser 4, nur Claude 3, als Termin belastbar 5 (Widerspruch 1), deutsch ja 7',
   )
   gleich(
     'leserZeile: scharf und Quote offen (null), andere Zahlen',
-    leserZeile(lauf({ leser: 30, verglichen: 3, gleich: 1, abweichend: 2, nurLeser: 9, nurClaude: 8, quote: null, belastbar: 6, widerspruch: 4, deutschJa: 11 }), true),
-    'Leser SCHARF: 30 Aussagen, 3 gegen Claude verglichen (gleich 1, abweichend 2, Quote offen), nur Leser 9, nur Claude 8, als Termin belastbar 6 (Widerspruch 4), deutsch ja 11',
+    leserZeile(lauf({ leser: 30, verglichen: 3, gleich: 1, abweichend: 2, nurLeser: 9, nurClaude: 8, quote: null, belastbar: 6, widerspruch: 4, deutschJa: 11 }), new Set(['disc', 'tv'] as const)),
+    'Leser SCHARF für disc, tv: 30 Aussagen, 3 gegen Claude verglichen (gleich 1, abweichend 2, Quote offen), nur Leser 9, nur Claude 8, als Termin belastbar 6 (Widerspruch 4), deutsch ja 11',
   )
-  gleich('leserZeile: Quote 0 ist eine Zahl, nicht „offen“', leserZeile(lauf({ quote: 0 }), false).includes('Quote 0.0 %)'), true)
-  gleich('leserZeile: Quote auf eine Nachkommastelle gerundet (1/15 → 6.7 %)', leserZeile(lauf({ quote: 1 / 15 }), false).includes('Quote 6.7 %)'), true)
+  gleich('leserZeile: Quote 0 ist eine Zahl, nicht „offen“', leserZeile(lauf({ quote: 0 }), new Set()).includes('Quote 0.0 %)'), true)
+  gleich('leserZeile: Quote auf eine Nachkommastelle gerundet (1/15 → 6.7 %)', leserZeile(lauf({ quote: 1 / 15 }), new Set()).includes('Quote 6.7 %)'), true)
 }
 
 // ---------- anisearch-folgen-seite: alsIso ----------

@@ -1,14 +1,14 @@
 /**
  * **Leser-Aussagen (`data/proposals/aussagen.json`) neben den Claude-Vorschlägen** (Scheibe 3 des Auftrags „Anime2You automatisch lesen“, 05.12.2026,
  * `daniel-zum-abarbeiten/berichte/2026-12/anime2you-automatisch-2026-12-05.md`). Der Leser (`aussagen-anime2you.ts`, `aussagen-tabellen.ts`) liest Sammelartikel
- * ohne Claude. Bevor er Claude ersetzen darf, läuft er im Schatten: Jede Aussage wird gegen Claudes Vorschläge desselben Artikels, Titels und Tags
- * gestellt (`schattenLauf`), nichts geht in den Bau. Erst `ANIME2YOU_LESER_SCHARF=1` lässt belastbare Leser-Aussagen wie Claude-Vorschläge
- * in die Übernahme (`leserFuerBau`): gleiche Riegel, gleiche Kennzeichnung, `sources` mit der Artikeladresse.
+ * ohne Claude. Jede Aussage wird gegen Claudes Vorschläge desselben Artikels, Titels und Tags gestellt (`schattenLauf`). In den Bau gehen nur die
+ * Aussagearten in `SCHARFE_ARTEN` (`leserFuerBau`): gleiche Riegel wie Claude-Vorschläge, gleiche Kennzeichnung, `sources` mit der Artikeladresse.
+ * `ANIME2YOU_LESER_SCHARF=0` schaltet auch sie ab. Artikel nur aus scharfen Arten liest Claude nicht mehr (`anime2you-weiche.ts`).
  *
  * Belastbar ist nur ein **genannter** Tag. „Ab sofort“ (`tag-der-meldung`), Monatsangaben, OmU-Starts und der aus der Kalenderwoche abgeleitete
  * Tag des TV-Guides (`abgeleitet-kw`) sind nie ein Termin; jede solche Aussage wird mit Grund gezählt.
  */
-import type { Aussage } from './aussagen.ts'
+import type { Aussage, AussageArt } from './aussagen.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 
@@ -28,12 +28,27 @@ export interface LeserEintrag {
   ergebnis: Aussage & { zuordnung?: { vorbehalt?: string } }
 }
 
-export const leserScharf = (env: Record<string, string | undefined> = process.env): boolean => /^(1|ja|true|an)$/i.test(env[SCHALTER] ?? '')
+/**
+ * Die Aussagearten, die ohne Claude gelten: mindestens 30 Fälle seit dem 05.12.2026 ohne einen Fehler, am Artikeltext geprüft (22.12.2026, Zahlen je Art in
+ * `docs/wissen/quellen/leser-aussagen-scharf-je-art-22-12.md`). `start` bleibt im Schatten: Der Leser stempelt den Anbieter der Überschrift auf jeden Titel
+ * („Streaming-Guide … bei Netflix und Co.“: 24 von 29 deutschen Starts mit falschem Anbieter).
+ */
+export const SCHARFE_ARTEN: ReadonlySet<AussageArt> = new Set<AussageArt>(['disc'])
+const KEINE_ART: ReadonlySet<AussageArt> = new Set()
+
+/** Die scharfen Arten dieses Laufs: `SCHARFE_ARTEN`, mit `ANIME2YOU_LESER_SCHARF=0` (auch „nein“, „false“, „aus“) keine. */
+export const leserScharf = (env: Record<string, string | undefined> = process.env): ReadonlySet<AussageArt> => (/^(0|nein|false|aus)$/i.test(env[SCHALTER] ?? '') ? KEINE_ART : SCHARFE_ARTEN)
+
+/** Zählt die Aussage in diesem Lauf wie eine Claude-Lesung? */
+export const istScharf = (a: Aussage, arten: ReadonlySet<AussageArt>): boolean => arten.has(a.art)
 
 const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
 const artikelNr = (url: string): string | undefined => /\/news\/(\d+)/.exec(url)?.[1]
 const istTag = (s: string | undefined): s is string => /^\d{4}-\d\d-\d\d$/.test(s ?? '')
 const ARTEN: Record<string, GespeicherterVorschlag['art'] | undefined> = { start: 'start', disc: 'disc', tv: 'start' }
+
+/** „Arte (Komplettbox) 29.01. Blu-ray“ → „Arte (Komplettbox)“. */
+const NAME_VOR_TAG = /^([^\n]+?)\s+\d{1,2}\.\d{1,2}\./
 
 /** Der Vorschlag hinter einer Leser-Aussage, oder warum es keinen geben darf (gezählt). */
 export function leserVorschlag(a: Aussage & { zuordnung?: { vorbehalt?: string } }, ohneTag = false): { v: GespeicherterVorschlag } | { grund: string } {
@@ -48,10 +63,12 @@ export function leserVorschlag(a: Aussage & { zuordnung?: { vorbehalt?: string }
   const plattform = a.art === 'disc' ? 'disc' : a.art === 'tv' ? 'tv' : a.plattformen.length === 1 ? a.plattformen[0] : undefined
   if (!plattform) return { grund: 'Anbieter nicht eindeutig' }
   if (a.art === 'tv' && !a.sender) return { grund: 'Fernsehen ohne Sender' }
+  /* Eine Ausgabe heißt wie in der Tabelle („Infinite Stratos – Staffel 2 (Komplettbox)“): Staffel und Band entscheiden, an welchem Titel der Termin hängt. */
+  const titel = (a.art === 'disc' ? NAME_VOR_TAG.exec(a.zitat)?.[1] : undefined) ?? a.titel
   const zeit = a.zeit && a.zitat.includes(a.zeit) && a.art !== 'disc' ? a.zeit : null
   return {
     v: {
-      titel: a.titel,
+      titel,
       zitat: a.zitat,
       art,
       sprache: a.deutsch === 'ja' ? 'deutsch' : a.deutsch === 'nein' ? 'omu' : 'unklar',
@@ -81,12 +98,22 @@ function titelGleich(a: string, b: string): boolean {
   return x.length > 0 && y.length > 0 && (x === y || x.startsWith(y) || y.startsWith(x))
 }
 
+/** „Vol. 2“, „Staffel 2“, „Box 1“ → Zähler je Wort. */
+const ausgabeNummern = (s: string): Map<string, string> => new Map([...s.matchAll(/\b(vol|staffel|box)\.?\s*(\d{1,2})\b/gi)].map((m) => [m[1]!.toLowerCase(), String(Number(m[2]))]))
+
+/** Zwei Disc-Zeilen mit verschiedener Band- oder Staffelnummer sind zwei Ausgaben, kein Widerspruch (Sakamoto Days Vol. 1 gegen Vol. 2, Artikel 1087082). */
+function gleicheAusgabe(a: Aussage, c: GespeicherterVorschlag): boolean {
+  if (a.art !== 'disc' && a.art !== 'disc-verschoben') return true
+  const claudes = ausgabeNummern(c.titel)
+  return [...ausgabeNummern(`${a.titel} ${a.zusatz ?? ''}`)].every(([wort, n]) => (claudes.get(wort) ?? n) === n)
+}
+
 const plattformPasst = (a: Aussage, c: GespeicherterVorschlag): boolean => !c.plattform || !a.plattformen.length || a.plattformen.includes(c.plattform) || (a.art === 'disc' && c.plattform === 'disc') || (a.art === 'tv' && c.plattform === 'tv')
 
 /** Claudes Gegenstück: derselbe Tag, sonst derselbe Weg an einem anderen Tag; ohne Tag der Aussage der erste vom selben Weg. */
 export function gegenstueck(a: Aussage, claude: GespeicherterVorschlag[]): GespeicherterVorschlag | undefined {
   const id = artikelNr(a.quelle.url)
-  const alle = claude.filter((c) => c.artikelId === id && titelGleich(c.titel, a.titel))
+  const alle = claude.filter((c) => c.artikelId === id && titelGleich(c.titel, a.titel) && gleicheAusgabe(a, c))
   return (istTag(a.datum) ? alle.find((c) => c.datum === a.datum && plattformPasst(a, c)) : undefined) ?? alle.find((c) => plattformPasst(a, c))
 }
 
@@ -134,7 +161,9 @@ const zaehle = (z: Record<string, number>, k: string): void => void (z[k] = (z[k
 
 /** Eine Zeile Schattenprotokoll: jede Leser-Aussage gegen Claude, dazu Claudes Termin-Vorschläge der Artikel, die der Leser kennt, ohne Gegenstück. */
 export function schattenLauf(am: string, aussagen: Aussage[], claude: GespeicherterVorschlag[]): LeserLauf {
-  const anime2you = aussagen.filter((a) => a.quelle.leser.startsWith('anime2you'))
+  /* Artikel, die die Weiche dem Leser überlassen hat, tragen seine eigenen Zeilen: ein Vergleich mit sich selbst wäre immer „gleich“. */
+  const ohneClaude = new Set(claude.filter((v) => v.leser).map((v) => v.artikelId))
+  const anime2you = aussagen.filter((a) => a.quelle.leser.startsWith('anime2you') && !ohneClaude.has(artikelNr(a.quelle.url) ?? ''))
   const lauf: LeserLauf = { am, leser: anime2you.length, verglichen: 0, gleich: 0, abweichend: 0, nurLeser: 0, nurClaude: 0, quote: null, belastbar: 0, widerspruch: 0, deutschJa: 0, ausgelassen: {}, faelle: [], faelleGekappt: 0 }
   const fall = (f: LeserFall): void => void (lauf.faelle.length < FAELLE_JE_LAUF ? lauf.faelle.push(f) : lauf.faelleGekappt++)
   const benutzt = new Set<GespeicherterVorschlag>()
@@ -181,12 +210,16 @@ export interface LeserBau {
 }
 
 /**
- * Was die Leser-Aussagen scharf zum Bau beitragen: Sagt Claude dasselbe, zählt nur Claudes Vorschlag (`leserDoppelt`, genau ein Termin); sagt Claude
+ * Was die Leser-Aussagen der scharfen Arten zum Bau beitragen (die übrigen zählt `leserSchatten`): Sagt Claude dasselbe, zählt nur Claudes Vorschlag (`leserDoppelt`, genau ein Termin); sagt Claude
  * Abweichendes, entsteht kein Termin und beide Vorschläge bleiben draußen (`widerspruch`); sagt Claude nichts, geht der Leser-Vorschlag in die Übernahme (`leserNeu`).
  */
-export function leserFuerBau(aussagen: Aussage[], claude: GespeicherterVorschlag[]): LeserBau {
+export function leserFuerBau(aussagen: Aussage[], claude: GespeicherterVorschlag[], arten: ReadonlySet<AussageArt> = SCHARFE_ARTEN): LeserBau {
   const erg: LeserBau = { neu: [], gesperrt: new Set(), widersprueche: [], gezaehlt: {} }
   for (const a of aussagen.filter((x) => x.quelle.leser.startsWith('anime2you'))) {
+    if (!istScharf(a, arten)) {
+      zaehle(erg.gezaehlt, `leserSchatten: ${a.art}`)
+      continue
+    }
     const ok = leserVorschlag(a)
     if ('grund' in ok) {
       zaehle(erg.gezaehlt, `leserAusgelassen: ${ok.grund}`)
@@ -225,7 +258,7 @@ export function leserBelegAussagen(aussagen: Aussage[], claude: GespeicherterVor
 }
 
 /** Die Eingabe der Beleg-Abgabe (`gibSynchroBelegeAb`, Option `leser`): die Aussagen seit `frisch` (einschließlich) und der Schalter; Einträge ohne Ergebnis fallen weg. */
-export function leserFuerAbgabe(roh: { aussagen?: LeserEintrag[] } | undefined, frisch: string, scharf: boolean = leserScharf()): { aussagen: Aussage[]; scharf: boolean } {
+export function leserFuerAbgabe(roh: { aussagen?: LeserEintrag[] } | undefined, frisch: string, scharf: boolean = leserScharf().has('start')): { aussagen: Aussage[]; scharf: boolean } {
   const liste = Array.isArray(roh?.aussagen) ? roh!.aussagen : []
   return { aussagen: liste.flatMap((e) => (e?.ergebnis?.quelle && e.ergebnis.quelle.veroeffentlicht >= frisch ? [e.ergebnis] : [])), scharf }
 }
@@ -239,7 +272,7 @@ export interface LeserProtokoll {
   laeufe: LeserLauf[]
 }
 
-const HINWEIS = `Schattenprotokoll der Leser-Aussagen gegen Claude (Schalter ${SCHALTER}, Vorgabe aus). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < ${GRENZE_QUOTE * 100} % an ${ABNAHME_TAGE} Tagen in Folge bei mindestens ${MIN_PAARE} Paaren. Ein Lauf je Tag, der letzte des Tages gilt.`
+const HINWEIS = `Schattenprotokoll der Leser-Aussagen gegen Claude (scharf: ${[...SCHARFE_ARTEN].join(', ')}; ${SCHALTER}=0 schaltet ab). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < ${GRENZE_QUOTE * 100} % an ${ABNAHME_TAGE} Tagen in Folge bei mindestens ${MIN_PAARE} Paaren. Ein Lauf je Tag, der letzte des Tages gilt.`
 
 /** Die Zeile des Tages ins Protokoll (ersetzt eine frühere desselben Tages), ältere als `TAGE_IM_PROTOKOLL` Tage entfallen. */
 export function ergaenzeProtokoll(alt: Partial<LeserProtokoll> | null, lauf: LeserLauf): LeserProtokoll {
@@ -253,5 +286,5 @@ export function ergaenzeProtokoll(alt: Partial<LeserProtokoll> | null, lauf: Les
 }
 
 /** Eine Zeile für das Bauprotokoll. */
-export const leserZeile = (l: LeserLauf, scharf: boolean): string =>
-  `Leser ${scharf ? 'SCHARF' : 'im Schatten'}: ${l.leser} Aussagen, ${l.verglichen} gegen Claude verglichen (gleich ${l.gleich}, abweichend ${l.abweichend}, Quote ${l.quote === null ? 'offen' : `${(l.quote * 100).toFixed(1)} %`}), nur Leser ${l.nurLeser}, nur Claude ${l.nurClaude}, als Termin belastbar ${l.belastbar} (Widerspruch ${l.widerspruch}), deutsch ja ${l.deutschJa}`
+export const leserZeile = (l: LeserLauf, arten: ReadonlySet<AussageArt>): string =>
+  `Leser ${arten.size ? `SCHARF für ${[...arten].join(', ')}` : 'im Schatten'}: ${l.leser} Aussagen, ${l.verglichen} gegen Claude verglichen (gleich ${l.gleich}, abweichend ${l.abweichend}, Quote ${l.quote === null ? 'offen' : `${(l.quote * 100).toFixed(1)} %`}), nur Leser ${l.nurLeser}, nur Claude ${l.nurClaude}, als Termin belastbar ${l.belastbar} (Widerspruch ${l.widerspruch}), deutsch ja ${l.deutschJa}`

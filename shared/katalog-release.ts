@@ -7,9 +7,11 @@
  *    ist es ein Wochentakt: Crunchyrolls Katalog stempelt bei laufenden Serien das Finale-Datum auf alle Folgen (The Beginning After the End).
  * `katalog: 'belegt'` steht nur mit ausdrücklichem Beleg (`data/katalog-release-von-hand.yaml`) oder einer Beobachtung am Starttag
  * mit der letzten Folge (`urteilKatalog`); sonst `'abgeleitet'` („Vermutlich …“).
- * „Im Angebot seit“ ist nie ein Katalog-Release: Ob die Folgen dort neu erschienen, sagt das Datum nicht.
+ * „Im Angebot seit“ ist kein Katalog-Release: Ob die Folgen dort neu erschienen, sagt das Datum nicht. Ausnahme: Der Bau hat den Tag als
+ * deutsche Erstausgabe erkannt (`Release.erstausgabe`), und kein späteres Ende steht am Release (ein Zeitraum ist ein Wochentakt).
  */
 import type { Release, ReleaseEvent } from './types.ts'
+import './im-angebot.ts'
 import { urteilKatalog, type Beobachtungen } from './vermutung-beleg.ts'
 
 /** Ab so vielen Folgen heißt „alles auf einmal“ Katalog-Release; zwei Folgen sind eine Doppelfolge. */
@@ -23,14 +25,24 @@ declare module './types.ts' {
   interface ReleaseEvent {
     /** Die ganze Staffel erscheint an diesem Tag auf einmal: ausdrücklich belegt oder nur abgeleitet (siehe `schreibeKatalogRelease`). */
     katalog?: 'belegt' | 'abgeleitet'
+    /** Erste Folge eines Stapels, der einen Folgenbereich nennt (`firstEpisodeNumber`, mehr als eine Folge): Aoashi 13–24. */
+    ersteFolge?: number
   }
 }
 
 /** Eine eigene Herkunft, die von einem Teil spricht („24 der 60 Folgen“, „die restlichen“), beschreibt keine ganze Staffel. */
 const NUR_TEIL = /restlichen|\bTeil\b|\d der \d/i
 
+/** Sagt das Datum nur „im Angebot seit“, nicht „erschienen am“? Eine erkannte Erstausgabe an einem einzigen Tag ist ein Erscheinungstag. */
+export function istNurImAngebot(r: Pick<Release, 'dateMeaning' | 'erstausgabe'> & { schedule?: Release['schedule'] }): boolean {
+  if (r.dateMeaning !== 'available-from') return false
+  const von = r.schedule?.firstEpisodeDate
+  const bis = r.schedule?.lastEpisodeDate
+  return !r.erstausgabe || !!(von && bis && bis > von)
+}
+
 const mitErscheinungsdatum = (r: Release | undefined): r is Release =>
-  !!r && r.dateMeaning !== 'available-from' && !r.widerlegt && !NUR_TEIL.test(r.herkunft ?? '')
+  !!r && !istNurImAngebot(r) && !r.widerlegt && !NUR_TEIL.test(r.herkunft ?? '')
 
 function istBatchAmStueck(e: ReleaseEvent, r: Release | undefined): boolean {
   if (e.releaseType !== 'batch' || e.platform === 'tv' || e.sichtung || !mitErscheinungsdatum(r)) return false

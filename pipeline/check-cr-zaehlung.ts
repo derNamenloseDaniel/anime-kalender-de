@@ -13,7 +13,7 @@ import type { Release, Title } from '../shared/types.ts'
 // `AK_ROOT` vor dem ersten Laden der Bau-Module setzen (`util.ts` liest es beim Import), sonst schriebe der Bau ins echte `public/data`.
 const wurzel = mkdtempSync(join(tmpdir(), 'cr-zaehlung-'))
 process.env.AK_ROOT = wurzel
-const { crAbsoluteZaehlungFehler, slotAufStaffelzaehlung } = await import('./lib/cr-zaehlung.ts')
+const { crAbsoluteZaehlungFehler, slotAufStaffelzaehlung, slotImStapelBereich } = await import('./lib/cr-zaehlung.ts')
 const { derivedStart, observedEpisodes } = await import('./bau/titel-hilfen.ts')
 
 let verletzt = 0
@@ -34,6 +34,15 @@ const staffel = slotAufStaffelzaehlung(roh, 171)
 pruefe('Folge 174 wird Folge 4', JSON.stringify(observedEpisodes(staffel)) === '{"4":"2026-11-28"}', observedEpisodes(staffel))
 pruefe('Start rechnet auf den 07.11. zurück', derivedStart(staffel)?.date === '2026-11-07', derivedStart(staffel))
 pruefe('Folgen aus der Vorgängerstaffel entfallen', observedEpisodes(slotAufStaffelzaehlung(slot([{ date: '2026-10-31', episode: 170 }, { date: '2026-11-07', episode: 171 }]), 171)) && Object.keys(observedEpisodes(slotAufStaffelzaehlung(slot([{ date: '2026-10-31', episode: 170 }, { date: '2026-11-07', episode: 171 }]), 171))).join() === '1')
+
+/* Quintuplets-Specials (22.12.2026): ein Block mit vier Folgen, der Handtermin meint 1–2; die Kachel zeigt Folge 4. */
+const nummern = (von: number | undefined, anzahl: number | undefined, art: Release['releaseType'], ...folgen: number[]) =>
+  Object.keys(observedEpisodes(slotImStapelBereich(slot(folgen.map((episode) => ({ date: '2026-07-21', episode }))), art, { firstEpisodeNumber: von, episodeCount: anzahl }))).join()
+pruefe('Stapel 1–2: Folge 4 gehört zum anderen Titel', nummern(1, 2, 'batch', 4) === '', nummern(1, 2, 'batch', 4))
+pruefe('Stapel 2–3: nur die Grenzen und was dazwischen liegt', nummern(2, 2, 'batch', 1, 2, 3, 4) === '2,3', nummern(2, 2, 'batch', 1, 2, 3, 4))
+pruefe('Wochentakt bleibt unberührt', nummern(1, 2, 'weekly', 4) === '4')
+pruefe('Stapel ohne Startnummer bleibt unberührt', nummern(undefined, 2, 'batch', 4) === '4')
+pruefe('Stapel ohne Folgenzahl bleibt unberührt', nummern(1, undefined, 'batch', 4) === '4')
 
 const titel = (episodes?: number) => new Map<number, Title>([[195604, { id: 195604, episodes } as unknown as Title]])
 const release = (observed: Record<number, string>, extra: object = {}): Release =>
@@ -71,6 +80,9 @@ console.log('\nBau (baueReleases mit den echten Black-Clover-Einträgen aus data
   pruefe('Bau ohne crZaehlungAb: 174 im Datensatz (der Test ist ohne den Fix rot)', von(ohne, synchro)?.schedule.observed?.[174] !== undefined, von(ohne, synchro)?.schedule.observed)
   pruefe('Bau ohne crZaehlungAb: der Wächter schlägt an', crAbsoluteZaehlungFehler(ohne, new Map()).length === 1, crAbsoluteZaehlungFehler(ohne, new Map()))
   pruefe('Bau mit crZaehlungAb: der Wächter schweigt', crAbsoluteZaehlungFehler(mit, new Map()).length === 0, crAbsoluteZaehlungFehler(mit, new Map()))
+  const nachtrag = parse(readFileSync(join(import.meta.dirname, '..', 'data', 'curated', 'streaming-nachtrag-2026.yaml'), 'utf8')) as Kuratiert[]
+  const special = von(bau(nachtrag.filter((e) => e.slug === 'cr-GY4PD7Z06')), 'cr-GY4PD7Z06')
+  pruefe('Bau: Quintuplets-Specials ohne fremde Folge, zwei Folgen am 21.07. um 23:30', !!special && special.schedule.observed === undefined && special.schedule.episodeCount === 2 && special.schedule.time === '23:30', special?.schedule)
   pruefe('Kein kuratierter Eintrag ist OmU mit Crunchyroll-Slot (Stand 27.11.2026)', alle.filter((e) => e.sprache === 'omu' && e.platform === 'crunchyroll').length === 0)
 }
 

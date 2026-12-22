@@ -1,5 +1,8 @@
 import type { Release, Title } from './types.ts'
 
+/** Führt ein Stream den Titel auf Deutsch? Auch ein angenommenes Ja zählt (`dubAbgeleitet`: Joyn, Prime-Kanäle), wie im Status seit dem 24.08.2026. */
+export const hatDeutschenStream = (title: Partial<Pick<Title, 'streams'>> | undefined): boolean => (title?.streams ?? []).some((s) => s.dub === true)
+
 /**
  * **Der aniSearch-Tag der deutschen Fassung ist veraltet, wenn Band 1 noch aussteht.** Virgin Road: aniSearch 11.04.2026,
  * die Blu-ray Vol. 1 wurde auf 30.10.2026 verschoben (anime2you), der Kasten sagte „Auf Deutsch“. Ohne erschienene Disc und mit
@@ -17,7 +20,7 @@ export function ersteDiscNochOffen(releases: Release[], heute: string): boolean 
  * belegt den früheren Beginn (Yamada-kun: Netflix-Dub, Vol. 1 erst im November).
  */
 export function erstausgabeVorDisc(title: Partial<Pick<Title, 'streams'>>, releases: Release[], heute: string): boolean {
-  if ((title.streams ?? []).some((s) => s.dub === true)) return false
+  if (hatDeutschenStream(title)) return false
   const frueherNichtDisc = releases.some((r) => r.platform !== 'disc' && (r.schedule?.firstEpisodeDate ?? '9') <= heute)
   return !frueherNichtDisc && ersteDiscNochOffen(releases, heute)
 }

@@ -1,5 +1,6 @@
 import type { Release, ReleaseEvent, ReleaseStatus, Title } from './types.ts'
 import { deutschErschienen, erstausgabeVorbei } from './deutsch-erschienen.ts'
+import { hatDeutschenStream } from './erste-disc.ts'
 import { addDays, todayIso, utcZeitInBerlin, toIsoDate } from './time.ts'
 import { markiereNachLuecke, verpasstAnVorhandenes } from './luecken.ts'
 import { istAusgeblieben, istKatalogstartOhneUhrzeit, markiereOhneSichtung, terminZustand, zaehltAlsDa, type TerminFelder } from './termin-zustand.ts'
@@ -221,7 +222,7 @@ export function titleStatus(
    */
   /* Ein widerlegter deutscher Termin belegt kein verfügbares Deutsch (02.10.2026). */
   const nurWiderlegt = releases.length > 0 && releases.every((r) => r.widerlegt)
-  if (!nurWiderlegt && (title?.streams ?? []).some((s) => s.dub === true)) return 'erschienen'
+  if (!nurWiderlegt && hatDeutschenStream(title)) return 'erschienen'
   if (title && erstausgabeVorbei(title, releases, today)) return 'erschienen'
 
   const ended = title?.jpEnd ?? (title?.jpYear ? `${title.jpYear}-12-31` : undefined)

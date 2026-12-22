@@ -58,6 +58,7 @@ paar('Erstausgabe erst morgen', titel(900012, { deErstausgabe: seit('2026-12-23'
 paar('Erstausgabe heute, Termin folgt', titel(900013, { deErstausgabe: seit(HEUTE) }), [termin(900013, 'primevideo', '2027-01-22')], 'erschienen', 'erschienen')
 paar('Fernsehen vorbei, deutsche Erstausgabe laut aniSearch erst 2027', titel(900014, { deErstausgabe: seit('2027-02-05') }), [wochen(900014, 'tv', '2026-01-10', 3), termin(900014, 'disc', '2027-02-05')], 'bald', 'tba')
 paar('Stream ohne deutsche Folgen (Ankündigung), Erstausgabe 2027', titel(900015, { deErstausgabe: seit('2027-02-05'), streams: strom() }), [termin(900015, 'disc', '2027-02-05')], 'bald', 'tba')
+paar('angenommene deutsche Folgen (Prime-Kanal), Erstausgabe 2027', titel(900023, { deErstausgabe: seit('2027-02-05'), streams: strom({ dubAbgeleitet: 'kanal-erbt', dubRanges: [{ from: 1, to: 12, dub: true }] }) }), [termin(900023, 'disc', '2027-02-05')], 'bald', 'tba')
 paar('Virgin Road: Tag der Erstausgabe vorbei, Vol. 1 steht aus', titel(900016, { deErstausgabe: seit('2026-04-11') }), [termin(900016, 'disc', '2027-02-05', { name: 'Virgin Road – Vol. 1' })], 'bald', 'tba')
 paar('widerlegter früherer Termin', titel(900017), [termin(900017, 'crunchyroll', '2026-01-10', { widerlegt: { am: '2026-02-01' } }), termin(900017, 'disc', '2027-02-05')], 'bald', 'tba')
 paar('kein Termin, keine Erstausgabe', titel(900018), [], 'unbekannt', 'unbekannt')

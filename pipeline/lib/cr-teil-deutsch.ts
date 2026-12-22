@@ -52,6 +52,6 @@ export function beurteileMitTeilDeutsch(serie: CrSerie, unsere: Title[]): Urteil
   const basis: UrteilMitBereichen[] = beurteile(serie, unsere)
   const bekannt = new Set(basis.map((u) => u.titleId))
   const alle = [...basis, ...beurteileTeilDeutsch(serie, unsere).filter((u) => !bekannt.has(u.titleId))]
-  const nichtBegonnen = new Set(unsere.filter((t) => vorDemStart(t, serie.geprueftAm)).map((t) => t.id))
-  return alle.filter((u) => !u.dub || !nichtBegonnen.has(u.titleId))
+  const jeId = new Map(unsere.map((t) => [t.id, t]))
+  return alle.filter((u) => !u.dub || !vorDemStart(jeId.get(u.titleId)!, serie.geprueftAm))
 }

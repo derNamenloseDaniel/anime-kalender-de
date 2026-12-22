@@ -39,7 +39,7 @@ const events = [
   t(900107, '2025-11-28', 'crunchyroll', { episode: 2 }),
   t(900108, '2026-12-06', 'crunchyroll', { episode: 1, time: '23:30' }),
 ]
-const titles = [titel(900101, 'Ein Neuer', 12), titel(900102, 'Zwei Termine'), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr'), titel(900108, 'Von Gestern')]
+const titles = [titel(900101, 'Ein Neuer', 12), titel(900102, 'Zwei Termine', 8), titel(900103, 'Ein Kinofilm'), titel(900104, 'Im Fernsehen'), titel(900105, 'Heute Abend'), titel(900106, 'Ein Streamfilm'), titel(900107, 'Vom Vorjahr'), titel(900108, 'Von Gestern')]
 const data = { events, titles, titleById: new Map(titles.map((x) => [x.id, x])) }
 
 function zeige(favoriten: number[]): string {
@@ -60,8 +60,8 @@ function zeige(favoriten: number[]): string {
   assert.ok(html.includes('Kinostart 20.11.'), 'Kino')
   /* Marke (15.12.2026): Anzahl groß, „verpasst“ im Wort, Bezug mit Vorlesetext; Film, Kino und Fernsehen ohne Zahl. */
   const marke = (name: string) => html.split('<li').slice(1).find((k) => k.includes(name)) ?? ''
-  assert.ok(marke('Ein Neuer').includes('>Folge verpasst<') && marke('Ein Neuer').includes('1 von 12 Folgen verpasst') && marke('Ein Neuer').includes('>von 12<') && marke('Ein Neuer').includes('data-stufe="1"'), 'Einzelfolge: Singular, Bezug = Gesamtzahl des Titels, Stufe 1')
-  assert.ok(marke('Zwei Termine').includes('>2<') && marke('Zwei Termine').includes('>Folgen verpasst<') && marke('Zwei Termine').includes('2 von 8 bisher erschienenen'), 'zwei Folgen, Bezug = erschienene')
+  assert.ok(marke('Ein Neuer').includes('>Folge verpasst<') && marke('Ein Neuer').includes('1 von 1 bisher erschienenen Folgen verpasst') && marke('Ein Neuer').includes('>von 1 erschienenen<') && !marke('Ein Neuer').includes('von 12') && marke('Ein Neuer').includes('data-stufe="4"'), 'laufende Staffel, 12 geplant, 1 erschienen: Bezug = erschienene, nie die geplante Zahl')
+  assert.ok(marke('Zwei Termine').includes('>2<') && marke('Zwei Termine').includes('>Folgen verpasst<') && marke('Zwei Termine').includes('2 von 8 Folgen verpasst') && marke('Zwei Termine').includes('>von 8<'), 'komplett erschienen (8 von 8): Bezug = Gesamtzahl des Titels')
   assert.ok(marke('Zwei Termine').includes('data-stufe="2"') && marke('Zwei Termine').includes('bg-ak-anteil-2'), '2 von 8 = 25 %: Stufe 2')
   for (const name of ['Ein Kinofilm', 'Ein Streamfilm', 'Im Fernsehen']) assert.ok(!marke(name).includes('data-stufe'), `${name}: keine Marke`)
   assert.ok(html.includes('Film · am 01.12.') && !html.includes('Folge 1 · am 01.12.'), 'Film im Stream heißt Film, nicht Folge 1')
@@ -119,7 +119,8 @@ function zeige(favoriten: number[]): string {
     assert.ok(html.includes(`data-stufe="${stufe}"`) && html.includes(klasse) && html.includes(`text-ak-anteil-${stufe}`), `${name}: Stufe und Farbklassen: ${html}`)
     assert.ok(html.includes(`data-anteil="${prozent}"`) && html.includes(`width:${prozent}%`), `${name}: Balkenbreite ${prozent} %: ${html}`)
   }
-  assert.ok(marke(11, 24, 11).includes('11 von 24 Folgen verpasst') && marke(11, 24, 11).includes('von 24<'), 'Bezug mit Gesamtzahl im Vorlesetext und sichtbar')
+  assert.ok(marke(11, 24, 24).includes('11 von 24 Folgen verpasst') && marke(11, 24, 24).includes('von 24<'), 'komplett erschienen: Gesamtzahl im Vorlesetext und sichtbar')
+  assert.ok(marke(1, 13, 7).includes('1 von 7 bisher erschienenen Folgen verpasst') && marke(1, 13, 7).includes('von 7 erschienenen<') && marke(1, 13, 7).includes('data-anteil="14"'), 'laufend, 13 geplant: 7 erschienene, Balken 1/7')
   assert.ok(marke(3, undefined, 5).includes('3 von 5 bisher erschienenen Folgen verpasst') && marke(3, undefined, 5).includes('von 5 erschienenen<'), 'Bezug erschienene Folgen')
   const ohne = marke(3, undefined, 0)
   assert.ok(!ohne.includes('data-stufe') && !ohne.includes('data-anteil') && !ohne.includes('bg-ak-anteil') && ohne.includes('text-ak-text') && ohne.includes('3 Folgen verpasst'), `ohne Bezug: Zahl, keine Stufe, kein Balken: ${ohne}`)

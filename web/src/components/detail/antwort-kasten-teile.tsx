@@ -5,7 +5,7 @@ import { isValidElement, type ReactNode } from 'react'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
-import { pilleIstVollDeutsch } from './pille-schild.ts'
+import { alleDeutsch, jeAnbieterEine } from './sammel-pille.tsx'
 import { PillenRaster } from './pille.tsx'
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
@@ -29,18 +29,18 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
               <div className="flex w-full flex-col gap-1.5">
                 {/* Jeder Bereich ein Kasten mit Reiter; „Kostenlos“ nur, wo es wirklich etwas umsonst gibt — sonst wäre er eine leere Behauptung. */}
                 {(['frei', 'abo', 'kauf', 'tv', 'unbekannt', 'sonst', 'offen'] as const).map((g) => {
-                  const teil = pillen.filter((p) => gruppeVon(p) === g)
+                  const teil = jeAnbieterEine(pillen.filter((p) => gruppeVon(p) === g), g)
                   if (!teil.length) return null
                   if (g === 'sonst') return <div key={g} className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                   return (
-                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={teil.every(pilleIstVollDeutsch) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
+                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={alleDeutsch(teil) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
                       <div className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                     </BereichKasten>
                   )
                 })}
               </div>
             ) : (
-              <div className={PILLEN_RASTER}>{uebereinander(pillen)}</div>
+              <div className={PILLEN_RASTER}>{uebereinander(jeAnbieterEine(pillen, 'sonst'))}</div>
             )}
           </div>
         </div>

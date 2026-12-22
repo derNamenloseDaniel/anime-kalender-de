@@ -3,6 +3,7 @@ import { type Release, type ReleaseEvent, type Title } from '../../shared/types.
 import { log, readJson, writeJson } from '../lib/util.ts'
 import { OUT, mitAnkuendigung } from './grundlagen.ts'
 import { nachTagUndZeit } from './10-termine.ts'
+import { schreibeKatalogReleaseVonHand } from '../lib/katalog-belege.ts'
 import { markiereErstausgabe, synchroPruefungen, type SynchroPruefungen } from './erstausgabe-markieren.ts'
 import { loadDubChecks, neinHandbelege, roheHandbelege } from '../lib/dub-confirmed.ts'
 
@@ -14,7 +15,7 @@ export function fuegeTermineEin(events: ReleaseEvent[], neue: Release[]): Releas
   return termine
 }
 
-/** Markiert die Erstveröffentlichungen unter den neuen Releases, dann erst werden ihre Termine gerechnet (die Marke hängt an `expandEvents`). */
+/** Markiert die Erstveröffentlichungen unter den neuen Releases, dann erst werden ihre Termine gerechnet (die Marke hängt an `expandEvents`), zuletzt der Katalog-Release (Phase 10 sah diese Termine nicht). */
 export function terminiereNeueReleases({ events, neue, alle, titles, handNein, pruefungen }: {
   events: ReleaseEvent[]
   neue: Release[]
@@ -24,7 +25,9 @@ export function terminiereNeueReleases({ events, neue, alle, titles, handNein, p
   pruefungen?: SynchroPruefungen
 }): ReleaseEvent[] {
   markiereErstausgabe({ alle, pruefen: neue, titles, handNein, pruefungen })
-  return fuegeTermineEin(events, neue)
+  const termine = fuegeTermineEin(events, neue)
+  schreibeKatalogReleaseVonHand(termine, neue)
+  return termine
 }
 
 /** Der Kern plus die Titel mit neuem Termin, die ihm fehlen; was schon drinsteht, bleibt unberührt. */

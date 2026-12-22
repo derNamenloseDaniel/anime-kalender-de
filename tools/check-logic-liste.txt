@@ -509,6 +509,7 @@ pipeline/check-kanal-aussortieren.ts
 pipeline/check-kanal-erbt.ts
 pipeline/check-kanal-gegenprobe-lauf.ts
 pipeline/check-kanal-ja-sprach-termin.ts
+pipeline/check-kanal-vor-synchro.ts
 pipeline/check-kanal-je-seite.ts
 pipeline/check-kanal-kauf-tot.ts
 pipeline/check-kanal-leser.ts
@@ -1226,6 +1227,8 @@ pipeline/check-film-reiter.ts
 pipeline/check-panel-jetzt.ts
 pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
+tools/daten-detektiv-regeln-rundgang.test.ts
+tools/daten-detektiv-seite-laden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts

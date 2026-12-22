@@ -39,6 +39,16 @@ export function kanalAdressenOhneBeleg(checks: DubCheck[]): Set<string> {
   return new Set(kanal.flatMap((c) => [kanalSchluessel(c.anilistId, c.url), `${c.anilistId}|${belegSeitenKern(c)}`]))
 }
 
+/**
+ * Die Adressen, an denen das Urteil aus Stufe 3 (je Titel und Anbieter, ohne Adresse) kein Ja setzen darf: Kanal-Seiten ohne Beleg und Seiten,
+ * an denen wir selbst **kein** Deutsch gelesen haben (`kanalMessung: nein`). Das Ja stammt dann von einer anderen Seite desselben Anbieters
+ * (Yu-Gi-Oh! 5D’s: Prime-Ausgabe deutsch, Crunchyroll-Kanal Japanisch und Englisch, 22.12.2026). Der Weg bleibt und sagt „🇩🇪 ?“.
+ */
+export function kanalAdressenOhneUrteil(checks: DubCheck[]): Set<string> {
+  const nein = checks.filter((c) => c.kanalMessung === 'nein' && c.dub !== true && c.url)
+  return new Set([...kanalAdressenOhneBeleg(checks), ...nein.map((c) => kanalSchluessel(c.anilistId, c.url))])
+}
+
 /** Wie `kanalAdressenOhneBeleg`, aber nur Seiten ohne jede eigene Aussage zu genau dieser Adresse (weder Ja noch Nein noch „nicht verfügbar“). */
 export function kanalAdressenOhneAussage(checks: DubCheck[]): Set<string> {
   const stumm = checks.filter((c) => c.kanalOhneBeleg && c.dub === undefined && c.available === undefined && c.url)

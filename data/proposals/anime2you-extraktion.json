@@ -4232,6 +4232,10 @@
       "am": "2026-12-22",
       "vorschlaege": 3
     },
+    "1088690": {
+      "am": "2026-12-22",
+      "vorschlaege": 4
+    },
     "1088709": {
       "am": "2026-12-22",
       "vorschlaege": 6
@@ -31351,6 +31355,99 @@
       "artikelId": "1088779",
       "artikel": "»Nia Liston« legt kurze Pause vor Episode 13 ein + Visual",
       "quelle": "https://www.anime2you.de/news/1088779/nia-liston-pause-vor-episode-13/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "zitat": "»Naruto Shippuden« Verfügbar bis: 31. Dezember 2026 Episoden: 500 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "500 (komplett)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "»Oshi no Ko« Verfügbar bis: 14. Januar 2027 Episoden: 24 (Staffel 1 und 2) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2027-01-14",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (Staffel 1 und 2)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Sonic the Hedgehog 3",
+      "zitat": "»Sonic the Hedgehog 3« Verfügbar bis: 31. Dezember 2026 Laufzeit: 110 Minuten Sprache: Deutsch, Englisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Starship Troopers: Invasion",
+      "zitat": "Nur noch bis zum 25. Dezember 2026 steht der ungefähr 89-minütige Sci-Fi-Film »Starship Troopers: Invasion« aus dem Jahr 2012 mit deutscher und englischer Sprachausgabe bei Netflix auf Abruf bereit.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2026-12-25",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
       "veroeffentlicht": "2026-12-22",
       "gelesenAm": "2026-12-22"
     }

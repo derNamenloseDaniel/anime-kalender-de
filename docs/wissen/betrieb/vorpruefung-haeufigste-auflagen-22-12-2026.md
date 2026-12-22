@@ -30,11 +30,11 @@ Schon vorher geprüft und deshalb nicht neu gebaut: ungültiger Grund bei „Pat
 
 | Regel | verhindert | gute PRs der Runde 1 angehalten |
 |---|---|---|
-| Rot-Beleg | 4 | 1 von 316 (6994) |
+| Rot-Beleg | 5 | 2 von 316 (6852, 6994) |
 | Ankerziel | 4 | 9 von 316; bei 7142, 7151 und 7397 war der Anker wirklich falsch, spätere Urteile (7289, 7155, 7370) beanstandeten dieselben Mutanten |
 | Diff-Größe | 6 (4 PRs mit Urteil in Runde 1) | 0 von 316 |
 | Betroffene Prüfungen | 10 von 17 nachgefahrenen roten Ketten | 0 von 24 guten PRs (Stichprobe: jeder 13.) |
 
-Zusammen 24 von 211 rekonstruierbaren Urteilen, in Runde 1 22 von 168. Die Freigabequote der Runde 1 stiege damit von 65 % auf höchstens 70 %: das Ziel von 80 % erreicht die Vorprüfung allein nicht, weil Logikfehler und Verdrahtung beim Lesen auffallen, nicht im Muster.
+Zusammen 25 von 211 rekonstruierbaren Urteilen, in Runde 1 23 von 168. Die Freigabequote der Runde 1 stiege damit von 65 % auf höchstens 70 %: das Ziel von 80 % erreicht die Vorprüfung allein nicht, weil Logikfehler und Verdrahtung beim Lesen auffallen, nicht im Muster.
 
 **Verworfen, weil zu viele gute PRs träfen:** fehlende Startgröße bei `web/src`/`shared/` (21 gute PRs gegen 6 Auflagen), geänderte Datei ohne Mutant (37 gute PRs), Zahl der Überlebenden im Text (22 gute PRs).

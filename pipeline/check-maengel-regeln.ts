@@ -45,6 +45,7 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
   kuenftig: new Set(),
+  letzterTermin: new Map(),
   releases: new Map(),
   discTitel: new Set(),
   adresseMehrfach: new Map(),
@@ -218,6 +219,14 @@ pruefe('erstausgabe-ohne-weg: Disc-Termin ist ein Weg (#4034)', !arten(gut(1, { 
 pruefe('erstausgabe-ohne-weg: mit Weg kein Treffer', !arten(gut(1, { deErstausgabe: erst })).includes('erstausgabe-ohne-weg'))
 pruefe('termin-fehlt-laufend: Treffer', arten(gut(1, { jpEnd: undefined })).join() === 'termin-fehlt-laufend')
 pruefe('termin-fehlt-laufend: Termin da oder Serie beendet: kein Treffer', arten(gut(1, { jpEnd: undefined }), kontext({ kuenftig: new Set([1]) })).length === 0 && arten(gut(1)).length === 0)
+/* Endtag (HEUTE = 2026-11-16): letzte Folge am Vortag → fertig; älter oder gar keine → Treffer; gestern beendet bleibt still, morgen endend zählt weiter. */
+const amEnde = (jpEnd: string, letzter?: string) => arten(gut(1, { jpEnd }), kontext(letzter ? { letzterTermin: new Map([[1, letzter]]) } : {})).join()
+pruefe('termin-fehlt-laufend: am Endtag mit Termin vom Vortag kein Treffer', amEnde('2026-11-16', '2026-11-15') === '', amEnde('2026-11-16', '2026-11-15'))
+pruefe('termin-fehlt-laufend: am Endtag mit zwei Tage oder eine Woche altem letzten Termin oder ganz ohne: Treffer',
+  ['2026-11-14', '2026-11-09', undefined].every((d) => amEnde('2026-11-16', d) === 'termin-fehlt-laufend'), ['2026-11-14', '2026-11-09', undefined].map((d) => amEnde('2026-11-16', d)))
+pruefe('termin-fehlt-laufend: Ende morgen bleibt Treffer trotz Termin von gestern, Ende gestern ohne jeden Termin bleibt still',
+  amEnde('2026-11-17', '2026-11-15') === 'termin-fehlt-laufend' && amEnde('2026-11-15') === '', [amEnde('2026-11-17', '2026-11-15'), amEnde('2026-11-15')])
+pruefe('termin-fehlt-laufend: ohne Ende hilft ein Termin vom Vortag nicht', arten(gut(1, { jpEnd: undefined }), kontext({ letzterTermin: new Map([[1, '2026-11-15']]) })).join() === 'termin-fehlt-laufend')
 const sichtung = (ueber: Partial<Release> = {}) => rel({ releaseType: 'weekly', tvLetzteSichtung: '2026-11-14', ...ueber })
 pruefe('termin-fehlt-laufend: nur Sichtungen (Beyblade X) schreiben nichts fort: Ausnahme nur-sichtung',
   arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), sichtung({ releaseType: 'batch' }))).join() === 'termin-fehlt-laufend:nur-sichtung')

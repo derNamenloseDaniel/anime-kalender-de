@@ -151,13 +151,12 @@ export interface Schedule {
   episodeCountNurGesichtet?: boolean
   /**
    * Woher eine vorläufige Folgenzahl stammt.
-   *
    * Der Unterschied zählt: „zwölf, weil das die übliche Länge ist" ist unsere
    * eigene Annahme, „zwölf laut aniSearch, dort als vorläufig gekennzeichnet"
-   * ist eine gepflegte Angabe mit Vorbehalt. Beides trägt das ≈, aber der
-   * Hinweis daneben soll nicht dasselbe behaupten.
+   * ist eine gepflegte Angabe mit Vorbehalt. Alle tragen das ≈, der Hinweis daneben soll nicht dasselbe behaupten.
    */
   episodeCountSource?: 'anisearch' | 'cours'
+  zahlHinweis?: string // „2 Cours laut …, 10.11.2026“, nur bei `episodeCountSource: 'cours'`; steht ebenso an jedem Termin
 }
 
 export interface StreamLink {
@@ -680,6 +679,7 @@ export interface ReleaseEvent {
   episodeCount?: number
   /** Die Folgenzahl ist aus dem Wochentakt fortgeschrieben, nicht belegt — angezeigt mit „≈". */
   episodeCountAssumed?: boolean
+  zahlHinweis?: string // siehe `Schedule.zahlHinweis`
   releaseType: ReleaseType
   platform: PlatformId
   /** Bei `platform: 'tv'` der Sender — siehe `anbieterName()`. */

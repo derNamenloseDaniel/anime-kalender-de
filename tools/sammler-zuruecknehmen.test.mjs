@@ -143,13 +143,13 @@ const committen = (ok = true) => (text) => {
 // 2e. Gemergter PR mit dem Autor der App (Squash, Anlass 20.12. #7514 und 22.12.2026 #7722) ist kein Sammler-Commit: seine Dateien bleiben, die Nachricht nennt ihn nicht.
 {
   const { cwd, basis, sammler } = szenario()
-  const pr = commit(cwd, SAMMLER, 'Patch Notes 19.12.: Texte (#7514)', { 'data/patchnotes/a.yaml': 'neu', 'data/zweite-datei.json': '{"stand":"pr"}' })
+  const pr = commit(cwd, SAMMLER, 'Patch Notes 19.12.: Texte (#7514)', { 'data/pr-text.yaml': 'neu', 'data/zweite-datei.json': '{"stand":"pr"}' })
   aufrufe.length = 0
   const e = zuruecknehmen({ cwd, basis, bauen: bauAttrappe(cwd), committen: committen() })
   assert.equal(e.art, 'zurueckgenommen')
   assert.deepEqual(e.dateien, ['data/neu-vom-sammler.json', 'data/proposals/anime2you.json'])
   assert.deepEqual(e.ausgelassen.fremd, ['data/zweite-datei.json'])
-  assert.equal(lies(cwd, 'data/patchnotes/a.yaml'), 'neu')
+  assert.equal(lies(cwd, 'data/pr-text.yaml'), 'neu')
   assert.ok(aufrufe[0].includes(sammler.slice(0, 8)) && !aufrufe[0].includes(pr.slice(0, 8)), aufrufe[0])
 }
 

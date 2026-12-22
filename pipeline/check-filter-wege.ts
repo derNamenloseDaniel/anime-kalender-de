@@ -55,6 +55,20 @@ const filmWerk = titel({ format: 'MOVIE', streams: [stream('crunchyroll')] })
 pruefe('Film-Werk fällt bei „Film aus" weg, auch ohne Movie-Release', !bleibt(filmWerk, [], aus('releaseTypes', ['movie'])))
 pruefe('Die bestehenden Wege der Karte: Yaiba ohne Disc', bestehendeWege(wegeVon(yaiba, yaibaR, HEUTE), aus('releaseTypes', ['disc']).excluded).map((w) => w.plattform).sort().join() === 'joyn,joyn,tv')
 pruefe('Kachel: Yaiba zeigt bei „Disc aus" Joyn, sonst die erste Plattform (Disc)', kartenPlattform(yaiba, yaibaR, aus('releaseTypes', ['disc']).excluded) === 'joyn' && kartenPlattform(yaiba, yaibaR, emptyLists()) === 'disc')
+const deutsch = (platform: string) => ({ platform, dub: true }) as never
+const untertitel = (platform: string) => ({ platform, dub: false }) as never
+const kachel = (streams: never[], arten: [string, string][], x = emptyLists()) => {
+  const t = titel({ streams })
+  return kartenPlattform(t, arten.map(([p, a]) => release(t, p, a)), x)
+}
+const discTermin: [string, string][] = [['disc', 'disc']]
+pruefe('Kachel: Disc-Termin und deutscher Stream → der Stream (DD-40), nicht der mit Untertiteln davor', kachel([untertitel('crunchyroll'), deutsch('netflix'), deutsch('adn')], discTermin) === 'netflix')
+pruefe('… ebenso bei TV- und Kino-Termin', kachel([deutsch('joyn')], [['tv', 'weekly']]) === 'joyn' && kachel([deutsch('netflix')], [['kino', 'movie']]) === 'netflix')
+pruefe('… ebenso bei einer Disc, die ein Streaming-Anbieter herausgibt', kachel([deutsch('netflix')], [['crunchyroll', 'disc']]) === 'netflix')
+pruefe('Kachel: Stream nur mit Untertiteln oder ungeprüft → die Disc bleibt', kachel([untertitel('crunchyroll'), stream('adn')], discTermin) === 'disc')
+pruefe('Kachel: Streaming-Termin zuerst → er gilt, auch neben einem anderen deutschen Stream', kachel([deutsch('netflix')], [['crunchyroll', 'weekly'], ['disc', 'disc']]) === 'crunchyroll')
+pruefe('Kachel: deutscher Stream ausgeschlossen → der nächste deutsche, sonst die Disc', kachel([deutsch('netflix'), deutsch('adn')], discTermin, aus('platforms', ['netflix']).excluded) === 'adn' && kachel([deutsch('netflix')], discTermin, aus('platforms', ['netflix']).excluded) === 'disc')
+pruefe('Kachel ohne Termin: deutscher Stream vor dem mit Untertiteln, sonst der erste, sonst nichts', kachel([untertitel('crunchyroll'), deutsch('rtlplus')], []) === 'rtlplus' && kachel([untertitel('crunchyroll'), untertitel('adn')], []) === 'crunchyroll' && kachel([], []) === undefined)
 const anbieter = titel({ streams: [stream('joyn')], watchLinks: [link('maxdome')] })
 pruefe('Anbieter „maxdome" aus: Titel mit Joyn-Stream bleibt', bleibt(anbieter, [], aus('providers', ['maxdome'])))
 

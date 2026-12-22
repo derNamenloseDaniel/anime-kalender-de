@@ -1,6 +1,7 @@
 import type { Title } from '@shared/types.ts'
 import { groupByFranchise } from './db-gruppen.ts'
 import { normalize } from './search.ts'
+import { eigeneNamen } from './titel-namen.ts'
 
 /** Treffer, die nur der Schalter „Anime ohne deutsche Synchro“ dazuholt: alle, und davon die mit gleichem Namen. */
 export interface ZusatzTreffer {
@@ -12,8 +13,7 @@ export interface ZusatzTreffer {
 export function passtGenau(titel: Title, suche: string, synonyme: string[]): boolean {
   const gesucht = normalize(suche.trim())
   if (!gesucht) return false
-  const namen = [titel.titleDe, titel.titleEn, titel.titleRomaji, titel.titleNative, ...synonyme]
-  return namen.some((name) => Boolean(name) && normalize(name!.trim()) === gesucht)
+  return [...eigeneNamen(titel), ...synonyme].some((name) => normalize(name.trim()) === gesucht)
 }
 
 /** Titel der Liste mit Schalter, die in der Liste ohne Schalter fehlen. */

@@ -15,6 +15,7 @@ import { tvPremiere } from './tv-angabe.ts'
 import { anzeigeName, nachAusstrahlung, reihenVertreter } from '@shared/titles.ts'
 import { kostenloseFolgen } from '@shared/kostenlos.ts'
 import { synonymeFuer } from './data.ts'
+import { eigeneNamen } from './titel-namen.ts'
 import { passtSprecher, type SprecherAuswahl } from './sprecher-auswahl.ts'
 import { herkunftVon, type Herkunft } from './herkunft.ts'
 import { passtWertung, wertungGesetzt } from './filter-wertung.ts'
@@ -262,21 +263,16 @@ export function activeFilterCount(f: FilterState): number {
 }
 
 /**
- * Die Namen eines Anime in allen drei Sprachen.
+ * Die Namen eines Anime: der angezeigte und die in allen drei Sprachen (`eigeneNamen`), dazu die Synonyme.
  *
  * Deutsch, Englisch, Japanisch — letzteres doppelt, in Umschrift und in
  * Originalschrift. Wer „Tensei Shitara Slime" tippt, sucht dasselbe wie jemand,
  * der „転生したらスライム" einfügt oder „Meine Wiedergeburt als Schleim" schreibt.
  */
 function namen(title: Title | undefined): string[] {
-  return [
-    title?.titleDe,
-    title?.titleEn,
-    title?.titleRomaji,
-    title?.titleNative,
-    /* Weitere Namen aus aniSearch — geladen mit der Datenbank-Ansicht, siehe `loadSynonyme()`. */
-    ...(title ? synonymeFuer(title.id) : []),
-  ].filter((v): v is string => !!v)
+  if (!title) return []
+  /* Weitere Namen aus aniSearch — geladen mit der Datenbank-Ansicht, siehe `loadSynonyme()`. */
+  return [...eigeneNamen(title), ...synonymeFuer(title.id)]
 }
 
 /**
@@ -295,7 +291,7 @@ function suchfelder(release: Release | undefined, title: Title | undefined): Suc
   dazu('release', release?.name)
   dazu('verlag', release?.publisher)
   dazu('ausgabe', release?.edition)
-  for (const n of [title?.titleDe, title?.titleEn, title?.titleRomaji, title?.titleNative]) dazu('titel', n)
+  for (const n of title ? eigeneNamen(title) : []) dazu('titel', n)
   for (const s of title ? synonymeFuer(title.id) : []) dazu('synonym', s)
   for (const s of title?.studios ?? []) dazu('studio', s)
   for (const g of title?.genres ?? []) dazu('genre', g)

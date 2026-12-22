@@ -139,7 +139,8 @@ export function belegArtenVon(titleId: number, s: StreamLink, q: BelegQuellen): 
   const kerne = [adressKern(s.url), adressKern(s.seite)].filter(Boolean)
   const handDatum = [...kerne.map((k) => q.hand.get(`${titleId}|${k}`)), q.hand.get(`${titleId}|${s.platform}`)].filter(Boolean).sort().pop()
   const serie = /\/series\/([a-z0-9]+)/i.exec(s.url)?.[1]?.toLowerCase()
-  const katalogDatum = s.platform === 'crunchyroll' ? [q.katalog.get(crKern(s.url)), q.katalog.get(crKern(s.seite)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
+  const crKerne = [crKern(s.url), crKern(s.seite)].filter(Boolean)
+  const katalogDatum = s.platform === 'crunchyroll' ? [...crKerne.map((k) => q.katalog.get(k)), serie ? q.katalog.get(`serie:${serie}`) : undefined, ...kerne.map((k) => q.video.get(`${titleId}|${k}`))].filter(Boolean).sort().pop() : undefined
   return [
     handDatum ? `hand@${handDatum}` : '',
     katalogDatum ? `katalog@${katalogDatum}` : '',

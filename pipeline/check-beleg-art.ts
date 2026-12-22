@@ -79,6 +79,10 @@ for (const [imKatalog, amWeg] of mitUndOhneDe) {
     pruefe(`Katalog ${imKatalog.includes('/de/') ? 'mit' : 'ohne'} „/de/“, Weg umgekehrt, ${seriesId ? 'mit' : 'ohne'} Serienkennung: derselbe Beleg`, belegArtenVon(1, weg({ platform: 'crunchyroll', url: amWeg }), mit({ katalog: katalogQuelle([{ url: imKatalog, seriesId, geprueftAm: '2026-09-06', deutschImAngebot: true }]) })).join() === 'katalog@2026-09-06')
   }
 }
+pruefe('Katalog-Beleg auch über `seite`, wenn die Adresse eine andere ist', belegArtenVon(1, weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/watch/X', seite: `https://www.${FILM}` }), mit({ katalog: katalogQuelle([{ url: `https://www.${FILM}`, geprueftAm: '2026-09-06', deutschImAngebot: true }]) })).join() === 'katalog@2026-09-06')
+pruefe('ein Weg ohne `seite` trifft keinen Katalog-Eintrag ohne Adresse', belegArtenVon(1, weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/watch/X' }), mit({ katalog: katalogQuelle([{ url: '', geprueftAm: '2026-09-06', deutschImAngebot: true }]) })).length === 0)
+pruefe('ohne Serienkennung: Nein und Ja ohne Abrufdatum belegen nichts', katalogQuelle([{ url: `https://www.${FILM}`, geprueftAm: '2026-09-06', deutschImAngebot: false }, { url: `https://www.${FILM}`, deutschImAngebot: true }]).size === 0)
+pruefe('älteres Ja einer Serie mit jüngerem Nein bleibt auch unter seiner Adresse ohne Eintrag', katalogQuelle([alt, neuNein]).size === 0)
 /* Eine Fassung, die nur auf Deutsch vorliegt, hat keine `versions`: das Urteil sagt „nein“, die Rohstaffel nennt de-DE (Saber Rider, GQWH0M1EX). */
 const roh = (audio: string[]) => ({ holtAm: '2026-09-17T13:13:33.025Z', seasons: { items: [{ audio_locale: 'ja-JP', audio_locales: ['ja-JP'] }, { audio_locale: audio[0], audio_locales: audio }] } })
 pruefe('Rohstaffel mit de-DE: Abruftag, ohne de-DE oder ohne Staffeln keiner', rohStaffelDeutschAm(roh(['de-DE'])) === '2026-09-17' && rohStaffelDeutschAm(roh(['en-US'])) === undefined && rohStaffelDeutschAm({ holtAm: '2026-12-21', seasons: {} }) === undefined && rohStaffelDeutschAm(undefined) === undefined)

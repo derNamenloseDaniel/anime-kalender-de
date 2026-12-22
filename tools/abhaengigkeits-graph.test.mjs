@@ -16,10 +16,11 @@ gleich('mehrzeiliger Import; ein Glob in einem String verschluckt ihn nicht', vo
 gleich('reine Typ-Importe zählen nicht, der Import dahinter schon', von('tools/n.ts', "import type { T } from '../shared/typ.ts'\nexport type { U } from '../shared/typ.ts'\nimport { a } from '../shared/a.ts'\n"), ['shared/a.ts'])
 gleich('gemischter Import mit type-Glied zählt', von('tools/n.ts', "import { type T, x } from '../shared/typ.ts'\n"), ['shared/typ.ts'])
 gleich('Pakete, unbekannte Ziele und die Datei selbst zählen nicht', von('tools/h.mjs', "import fs from 'node:fs'\nimport ts from 'typescript'\nimport './weg.mjs'\nimport './h.mjs'\n"), [])
-const PFADTEXT = "// siehe tools/c.cjs\n * auch pipeline/lib/p.ts\nconst k = ['h.mjs', 'tools/start.sh'] // und tools/lib.sh\n"
-gleich('Prüfdatei: Repo-Pfad und Nachbarname zählen, Kommentare nicht', von('tools/x.test.mjs', PFADTEXT), ['tools/h.mjs', 'tools/start.sh'])
+const PFADTEXT = "// siehe tools/c.cjs\n * auch pipeline/lib/p.ts\nconst k = ['h.mjs', 'tools/start.sh', 'pipeline/check-p.ts'] // und tools/lib.sh\n"
+gleich('Prüfdatei: Repo-Pfad und Nachbarname zählen, Kommentare nicht', von('tools/x.test.mjs', PFADTEXT), ['pipeline/check-p.ts', 'tools/h.mjs', 'tools/start.sh'])
 gleich('Modul: Pfade im Text zählen nicht', von('tools/n.mjs', PFADTEXT), [])
 gleich('Shell: Aufruf und BASH_SOURCE', von('tools/start.sh', '# tools/c.cjs\nnode tools/h.mjs x\nsource $(dirname "${BASH_SOURCE[0]}")/lib.sh\n'), ['tools/h.mjs', 'tools/lib.sh'])
+gleich('Shell außerhalb von tools/: der Nachbar liegt nicht in tools/', von('.claude/start.sh', 'source $(dirname "${BASH_SOURCE[0]}")/lib.sh\n'), [])
 gleich('Prüfdateien dem Namen nach', ['tools/a.test.ts', '.claude/hooks/a-test.mjs', 'pipeline/check-a.ts', 'tools/attest.mjs', 'pipeline/lib/a.ts'].map(istPruefung), [true, true, true, false, false])
 gleich('Quellen', ['a.ts', 'a.tsx', 'a.mjs', 'a.cjs', 'a.sh', 'a.json', 'a.md'].map(istQuelle), [true, true, true, true, true, false, false])
 

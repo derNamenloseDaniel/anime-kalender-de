@@ -27,16 +27,19 @@ function gleich(name, ist, soll) {
   const grenze = JOB_MS - HOECHSTENS_MS
   gleich('Merger: reicht die Zeit gerade noch, wird gefragt', fall({ art: 'frei', zeilen: [] }, { zeit: grenze }).gefragt, [7])
   const spaet = fall({ art: 'frei', zeilen: [] }, { zeit: grenze + 1 })
-  gleich('Merger: eine Millisekunde später: unentschieden, nächster Lauf', [spaet.tor.unentschieden, spaet.gefragt], [true, []])
+  gleich('Merger: eine Millisekunde später: unentschieden, nächster Lauf', [spaet.tor, spaet.gefragt], [{ grund: 'Zeit bis zum Job-Ende reicht nicht für die Prüfungen auf zug + PR, kommt im nächsten Lauf dran', unentschieden: true }, []])
   gleich('Zeiten: Job 19 min, Tor höchstens 340 s, darin beide Gegenproben und 120 s Pakete', [JOB_MS, HOECHSTENS_MS, HOECHSTENS_MS >= TESTS_FRIST_MS + 2 * GEGENPROBE_MS + 120_000], [1_140_000, 340_000, true])
 }
 const KOPF = 'a'.repeat(40)
 const BASIS = 'e'.repeat(40)
 {
   // Ohne eingespeistes Tor nimmt die echte Welt das echte: git scheitert hier, das Urteil ist darum „nachziehen“ statt eines stillen „frei“
-  const gh = (args) => (args[1].includes('/compare/zug...') ? `2\n${BASIS}\n1\na.ts` : '1\nb.ts')
-  const welt = echteWelt({ gh, git: () => { throw new Error('kein git') }, repo: 'o/r', zeileAus: () => {} })
+  const pfade = []
+  const gitAufrufe = []
+  const gh = (args) => (pfade.push(args[1]), args[1].includes('/compare/zug...') ? `2\n${BASIS}\n1\na.ts` : '1\nb.ts')
+  const welt = echteWelt({ gh, git: (args) => { gitAufrufe.push(args[0]); throw new Error('kein git') }, repo: 'o/r', zeileAus: () => {} })
   gleich('echteWelt: das Tor ist verdrahtet', welt.zugTests({ kopf: KOPF, fremd: false }), { art: 'nachziehen', grund: 'Prüfungen auf zug + PR nicht messbar (geänderte Dateien unlesbar)', zeilen: [] })
+  gleich('echteWelt: das Tor nutzt das git und das Repo der Welt', [pfade[0], gitAufrufe.length > 0], [`repos/o/r/compare/zug...${KOPF}`, true])
   gleich('echteWelt: ein Fork wird als solcher gemeldet', welt.zugTests({ kopf: KOPF, fremd: true }).grund, 'Zweig aus einem Fork: sein Code läuft hier nicht')
 }
 

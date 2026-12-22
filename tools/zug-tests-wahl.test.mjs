@@ -26,6 +26,8 @@ gleich('Prüfungen: ohne Listen keine', pruefungen(new Map()), [])
 const P = (pfad, dauer = 1) => ({ pfad, tsx: true, dauer })
 const GRAPH = new Map([['pr.ts', ['nah', 'fern1', 'nurpr']], ['zug.ts', ['nah', 'fern1', 'nurzug']], ['fern1', ['fern', 'fern-kurz']]])
 gleich('betroffen ist nur, was an beiden Seiten hängt; nahe zuerst, dann kurze', betroffene([P('fern', 3), P('nurpr'), P('fern-kurz'), P('nurzug'), P('nah', 9)], GRAPH, ['pr.ts'], ['zug.ts']).map((p) => [p.pfad, p.abstand]), [['nah', 2], ['fern-kurz', 4], ['fern', 4]])
+const SCHIEF = new Map([['pr.ts', ['schief', 'm1']], ['m1', ['gerade']], ['zug.ts', ['w1', 'gerade']], ['w1', ['w2']], ['w2', ['w3']], ['w3', ['schief']]])
+gleich('der Abstand zählt beide Seiten: 2 + 1 vor 1 + 4', betroffene([P('schief'), P('gerade')], SCHIEF, ['pr.ts'], ['zug.ts']).map((p) => [p.pfad, p.abstand]), [['gerade', 3], ['schief', 5]])
 const namen = ({ plan, rest }) => [plan.map((p) => p.pfad), rest.map((p) => p.pfad)]
 gleich('planen: 100 s mal 2 Plätze, 85 % davon; zu lange fällt heraus, kürzere rücken nach', namen(planen([P('a', 85), P('b', 86), P('c', 84), P('d', 2), P('e', 1)], 100, 2)), [['a', 'c', 'e'], ['b', 'd']])
 gleich('planen: länger als die Frist eines Platzes passt nie, auch wenn die Summe reicht', namen(planen([P('a', 86)], 100, 2)), [[], ['a']])

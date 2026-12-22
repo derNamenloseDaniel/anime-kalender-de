@@ -14,7 +14,7 @@ const NPM_FRIST_MS = 120_000
 const AUTOR = { GIT_AUTHOR_NAME: 'zug-tests', GIT_AUTHOR_EMAIL: 'zug-tests@localhost', GIT_COMMITTER_NAME: 'zug-tests', GIT_COMMITTER_EMAIL: 'zug-tests@localhost' }
 /** Dateien außer den Quelltexten, die die Auswahl liest (`zug-tests-wahl.mjs`). */
 const LISTEN = new Set(['.gitattributes', 'package.json', 'tools/check-logic-liste.txt', 'tools/pruefung-ort.json', 'tools/pruef-dauern.json'])
-const GEHEIM = /TOKEN|SECRET|PASSW|API_KEY|^(?:ACTIONS|EREIGNIS|GH|GITHUB|GIT_CONFIG|INPUT|MERGER|RUNNER)_|^CI$/i
+const GEHEIM = /TOKEN|SECRET|PASSW|API_KEY|^(?:ACTIONS|EREIGNIS|GH|GITHUB|GIT_CONFIG_(?:COUNT|KEY|VALUE)|INPUT|MERGER|RUNNER)(?:_|$)|^CI$/i
 
 /** Umgebung für Code aus dem PR: ohne Token und ohne alles, was eine Prüfung glauben ließe, sie liefe in einem Workflow. */
 export const testUmgebung = (env = process.env) => Object.fromEntries(Object.entries(ohneGeheimnisse(ohneBauVariablen(env))).filter(([name]) => !GEHEIM.test(name)))

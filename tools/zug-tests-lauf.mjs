@@ -42,7 +42,7 @@ export async function fahre({ baum, fristMs, pruefungen }, { env = process.env, 
       ergebnis.set(p.pfad, { pfad: p.pfad, stand, ende: stand === 'gruen' ? [] : auszug(e.teile) })
     }
   }
-  await Promise.all(Array.from({ length: Math.min(plaetze, reihe.length) }, arbeiter))
+  await Promise.all(Array.from({ length: plaetze }, arbeiter))
   return pruefungen.map((p) => ergebnis.get(p.pfad))
 }
 

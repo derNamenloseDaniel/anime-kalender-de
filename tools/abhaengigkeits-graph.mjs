@@ -19,7 +19,7 @@ export const istPruefung = (pfad) => /(?:[.-]test\.\w+|\/check-[^/]+)$/.test(pfa
 
 const IMPORT = /(\bimport\s+type\b[^;'"`]*?)?(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire(?:\.resolve)?\s*\(\s*|\bnew\s+URL\s*\(\s*)['"`]((?:\.\.?|@shared|@)\/[^'"`\s]+)['"`]/g
 const TYP_EXPORT = /\bexport\s+type\s*(?:\{[^}]*\}|\*)\s*from\s*['"][^'"]+['"]/g
-const REPO_PFAD = /(?<![\w./@-])((?:tools|pipeline|shared|web|worker|extension|\.claude|\.github|weiche-vercel)\/[\w.@/-]*\w\.\w+)/g
+const REPO_PFAD = /(?<![\w./@-])(?:tools|pipeline|shared|web|worker|extension|\.claude|\.github|weiche-vercel)\/[\w.@/-]*\w\.\w+/g
 const NAME = /['"`/]([\w-][\w.-]*\.(?:[mc]?[jt]s|[jt]sx|sh))['"`]/g
 const ENDUNGEN = ['', '.ts', '.tsx', '.mts', '.mjs', '.js', '.cjs', '/index.ts', '/index.tsx']
 
@@ -47,7 +47,7 @@ export function verweise(pfad, text, gibtEs) {
   for (const m of text.replace(TYP_EXPORT, '').matchAll(IMPORT)) if (m[1] === undefined) nimm(aufloesen(importZiel(pfad, m[2]), gibtEs))
   if (!istPruefung(pfad) && !pfad.endsWith('.sh')) return ziele
   const code = ohneKommentarzeilen(text)
-  for (const m of code.matchAll(REPO_PFAD)) if (gibtEs(m[1])) nimm(m[1])
+  for (const [ziel] of code.matchAll(REPO_PFAD)) if (gibtEs(ziel)) nimm(ziel)
   for (const m of code.matchAll(NAME)) if (gibtEs(posix.join(ordner, m[1]))) nimm(posix.join(ordner, m[1]))
   if (pfad.endsWith('.sh') && ordner === 'tools') for (const n of direkteNachbarn(posix.basename(pfad), text)) if (gibtEs(`tools/${n}`)) nimm(`tools/${n}`)
   return ziele

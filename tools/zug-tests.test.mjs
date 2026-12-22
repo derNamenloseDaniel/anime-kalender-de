@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { neueBuehne, testUmgebung } from './zug-tests-buehne.mjs'
-import { FRISCH_MS, fahreImKind, istFrisch, zugTestsTor } from './zug-tests.mjs'
+import { FRISCH_MS, GEGENPROBE_MS, TESTS_FRIST_MS, fahreImKind, istFrisch, zugTestsTor } from './zug-tests.mjs'
 
 let fehler = 0
 let anzahl = 0
@@ -46,7 +46,7 @@ const BASIS = {
   'package.json': JSON.stringify({ type: 'module', scripts: {} }),
   'package-lock.json': '{"fassung":1}',
   '.gitattributes': `${LISTE} merge=union\n`,
-  [LISTE]: 'tools/alt.test.ts\n',
+  [LISTE]: 'tools/alt.test.ts\ntools/leser.test.ts\n',
   'shared/pille.ts': "export const startTag = (): string => 'stream'\n",
   'shared/zweit.ts': "export const zweiter = (): string => 'a'\n",
   'tools/sicht.ts': "import { startTag } from '../shared/pille.ts'\nexport const sicht = () => startTag()\n",
@@ -54,6 +54,9 @@ const BASIS = {
   'tools/ohne-bezug.test.mjs': "console.log('ok')\n",
   // Hängt nur an der Union-Liste, die beide PRs ergänzen: darf nie gewählt werden
   'tools/liste.test.mjs': `console.log('${LISTE}')\n`,
+  // Liest eine Datei, die selbst keine Quelle ist
+  'tools/daten.json': '{}',
+  'tools/leser.test.ts': "import './sicht.ts'\nconsole.log('tools/daten.json')\n",
 }
 /** Wie PR 7788: neue Prüfungen, die die Sicht lesen. */
 const WIE_7788 = {
@@ -93,26 +96,29 @@ function aufbau(zug, kopf, { flach = false, fahre = fahreImKind, jetzt = SPAET, 
   const git = gitErsatz ?? ((args) => `${execFileSync('git', ['--no-pager', ...args], { cwd: klon, encoding: 'utf8', timeout: 60_000, env: UMGEBUNG, stdio: ['ignore', 'pipe', 'pipe'] })}`)
   const imKlon = (args) => (args[1] === '--git-path' ? join(klon, git(args).trim()) : git(args))
   const vorfahr = sh(quelle, 'merge-base', zug, kopf)
-  const gh = () => [hinter, vorfahr, 1, 'x'].join('\n')
+  const gefragt = []
+  const gh = (args) => (gefragt.push(args[1]), [hinter, vorfahr, 1, 'x'].join('\n'))
   const ordner = join(wurzel, `buehne-${nummer}`)
   mkdirSync(ordner)
   const buehne = neueBuehne({ git: imKlon, ordner, wurzel: paketeAus, ...(installieren ? { installieren } : {}) })
   const laeufe = []
   const mitSpur = (baum, liste, frist) => {
-    laeufe.push({ stand: sh(baum, 'rev-parse', 'HEAD'), pfade: liste.map((p) => p.pfad).sort() })
+    laeufe.push({ frist, stand: sh(baum, 'rev-parse', 'HEAD'), pfade: liste.map((p) => p.pfad).sort() })
     return fahre(baum, liste, frist, laeufe.length)
   }
-  return { tor: zugTestsTor({ gh, git: imKlon, buehne, fahre: mitSpur, plaetze, jetzt: () => jetzt }), laeufe, buehne, klon }
+  const ohneBuehne = zugTestsTor({ gh, git: imKlon, fahre: mitSpur, jetzt: () => jetzt })
+  return { tor: zugTestsTor({ gh, git: imKlon, buehne, fahre: mitSpur, plaetze, jetzt: () => jetzt }), laeufe, buehne, klon, gefragt, ohneBuehne }
 }
 const text = (u) => u.zeilen.join('\n')
 
 // --- Der Fall 7788/7795 in beiden Reihenfolgen, einmal davon mit flachem Checkout (Nacht-Merger) ----------------------------------------------
 {
-  const { tor, laeufe, klon, buehne } = aufbau(pr7788, pr7795, { flach: true })
+  const { tor, laeufe, klon, buehne, gefragt } = aufbau(pr7788, pr7795, { flach: true })
   const u = tor(pr7795)
   pruefe('7795 nach 7788: rot, der Grund nennt genau die gebrochene Prüfung', u.art === 'rot' && u.grund === 'auf zug + PR rot, auf zug allein grün: tools/rundgang.test.ts', u)
   pruefe('7795 nach 7788: gelaufen sind nur die zwei Prüfungen, die an beiden PRs hängen, nicht tools/alt.test.ts', laeufe[0]?.pfade.join() === 'tools/rundgang.test.ts,tools/zweite.test.ts', laeufe)
-  pruefe('7795 nach 7788: Zählzeile und Fehltext der Prüfung im Protokoll', u.zeilen[0] === '1 von 2 Prüfungen auf zug + PR grün' && text(u).includes('Seite und Kalender nennen verschiedene Tage'), u.zeilen)
+  pruefe('7795 nach 7788: Zählzeile und Fehltext der Prüfung im Protokoll', u.zeilen[0] === '1 von 2 Prüfungen auf zug + PR grün' && u.zeilen[1] === '--- tools/rundgang.test.ts, letzte Zeilen:' && u.zeilen[2].includes('Seite und Kalender nennen verschiedene Tage') && !text(u).includes('⚠'), u.zeilen)
+  pruefe('7795 nach 7788: Fristen 120 s, dann je 45 s; ein compare', laeufe.map((l) => l.frist).join() === '120000,45000,45000' && TESTS_FRIST_MS === 120_000 && GEGENPROBE_MS === 45_000 && gefragt.join() === `repos/{owner}/{repo}/compare/zug...${pr7795}`, { laeufe, gefragt })
   pruefe('7795 nach 7788: erst wiederholt, dann auf zug allein', laeufe.length === 3 && laeufe[1].pfade.join() === 'tools/rundgang.test.ts' && laeufe[0].stand === laeufe[1].stand && laeufe[1].stand !== pr7788 && laeufe[2].stand === pr7788, laeufe)
   pruefe('flacher Klon: die Bühne kennt seine Grenze (git-Verlauf lesbar)', sh(buehne.ordner, 'rev-list', '--count', 'HEAD') === '1')
   pruefe('der Klon des Aufrufers bleibt unberührt', sh(klon, 'status', '--porcelain') === '' && sh(klon, 'rev-parse', 'HEAD') === pr7788)
@@ -143,6 +149,13 @@ const text = (u) => u.zeilen.join('\n')
   pruefe('Kopf enthält die zug-Spitze: frei, git wird nicht gefragt', JSON.stringify(tor(pr7795)) === '{"art":"frei","zeilen":[]}' && gelesen.length === 0, gelesen)
 }
 
+{
+  const daten = commit(quelle, basis, 'daten', { 'tools/daten.json': '{"a":1}' })
+  const sicht = commit(quelle, basis, 'nur-sicht', { 'tools/sicht.ts': `${BASIS['tools/sicht.ts']}export const mehr = 2\n` })
+  const { tor, laeufe } = aufbau(daten, sicht)
+  pruefe('auch eine genannte Datei ohne Quelltext verbindet', tor(sicht).art === 'frei' && laeufe[0]?.pfade.join() === 'tools/leser.test.ts', laeufe)
+}
+
 // --- Rot, das nicht am PR liegt --------------------------------------------------------------------------------------------------------------
 {
   const kaputt = commit(quelle, pr7788, 'kaputt', { 'tools/sicht.ts': "import { startTag } from '../shared/pille.ts'\nexport const sicht = () => startTag() + 'x'\n" })
@@ -162,6 +175,13 @@ const rundgangRot = (_, liste) => alle(liste, 'rot', (p) => p.includes('rundgang
   pruefe('Gegenprobe auf zug ohne Urteil (Frist): bleibt rot', tor(pr7795).art === 'rot')
 }
 
+for (const zahl of [5, 6]) {
+  const neue = Array.from({ length: zahl }, (_, i) => `tools/viele-${i}.test.ts`)
+  const viele = commit(quelle, basis, `viele-${zahl}`, { [LISTE]: `tools/alt.test.ts\n${neue.join('\n')}\n`, ...Object.fromEntries(neue.map((p) => [p, "import './sicht.ts'\n"])) })
+  const u = aufbau(viele, pr7795, { fahre: (b, liste, f, n) => alle(liste, n < 3 ? 'rot' : 'gruen') }).tor(pr7795)
+  pruefe(`${zahl} rote Prüfungen: höchstens fünf stehen im Grund und im Protokoll`, u.grund === `auf zug + PR rot, auf zug allein grün: ${neue.slice(0, 5).join(', ')}${zahl > 5 ? ' und 1 weitere' : ''}` && u.zeilen.filter((z) => z.startsWith('--- ')).length === 5, u)
+}
+
 // --- Frisch nachgezogen oder nicht ----------------------------------------------------------------------------------------------------------
 sh(quelle, 'checkout', '-q', '-B', 'nachgezogen', pr7795)
 const zwischen = commit(quelle, basis, 'zwischen', { 'docs/x.md': 'x\n' })
@@ -171,7 +191,7 @@ const frischerKopf = sh(quelle, 'rev-parse', 'HEAD')
 const zugWeiter = commit(quelle, zwischen, 'zug-weiter', WIE_7788)
 for (const [name, fahre] of [['die Frist läuft ab', (_, liste) => alle(liste, 'zeit', (p) => p.includes('zweite'))], ['der Lauf scheitert', () => { throw new Error('npm weg\nzweite Zeile') }]]) {
   const alt = aufbau(pr7788, pr7795, { fahre }).tor(pr7795)
-  pruefe(`${name}, Kopf nicht nachgezogen: nachziehen, mit Grund`, alt.art === 'nachziehen' && /tools\/zweite\.test\.ts|nicht messbar \(npm weg\)$/.test(alt.grund), alt)
+  pruefe(`${name}, Kopf nicht nachgezogen: nachziehen, mit Grund`, alt.art === 'nachziehen' && /tools\/zweite\.test\.ts|nicht messbar \(npm weg\)$/.test(alt.grund) && Array.isArray(alt.zeilen), alt)
   const neu = aufbau(zugWeiter, frischerKopf, { fahre }).tor(frischerKopf)
   pruefe(`${name}, Kopf frisch nachgezogen: frei mit lauter Warnzeile`, neu.art === 'frei' && /⚠ WARNUNG (UNVOLLSTÄNDIG|AUSGEFALLEN): .*(tools\/zweite\.test\.ts|npm weg).*frisch nachgezogen/.test(text(neu)), neu)
 }
@@ -191,7 +211,7 @@ for (const [name, fahre] of [['die Frist läuft ab', (_, liste) => alle(liste, '
   // Platz nur für eine Prüfung: 0,8 s je Prüfung, geplant werden 85 % der Frist je Platz
   const { tor, laeufe } = aufbau(pr7788, pr7795, { plaetze: 0.01 })
   const u = tor(pr7795)
-  pruefe('mehr Prüfungen als in die Frist passen: nachziehen, ohne etwas zu fahren', u.art === 'nachziehen' && laeufe.length === 0 && u.grund.startsWith('Frist 120 s reicht nicht für 1 von 2 Prüfungen (tools/zweite.test.ts)'), u)
+  pruefe('mehr Prüfungen als in die Frist passen: nachziehen, ohne etwas zu fahren', u.art === 'nachziehen' && laeufe.length === 0 && u.grund === 'Frist 120 s reicht nicht für 1 von 2 Prüfungen (tools/zweite.test.ts)' && u.zeilen.length === 0, u)
 }
 const BASIS_SHA = 'b'.repeat(40)
 const kopfVon = (eltern, zeitMs) => istFrisch({ eltern, zeitMs }, BASIS_SHA, 10 * FRISCH_MS)
@@ -207,12 +227,12 @@ pruefe('Altersgrenze ist 6 h', FRISCH_MS === 21_600_000)
   const gegen = commit(quelle, basis, 'gegen', { 'tools/sicht.ts': 'eins\n' })
   const wider = commit(quelle, basis, 'wider', { 'tools/sicht.ts': 'zwei\n' })
   const u = aufbau(gegen, wider).tor(wider)
-  pruefe('Konflikt: nachziehen, Datei genannt', u.art === 'nachziehen' && u.grund === 'Konflikt mit zug in tools/sicht.ts', u)
+  pruefe('Konflikt: nachziehen, Datei genannt', JSON.stringify(u) === '{"art":"nachziehen","grund":"Konflikt mit zug in tools/sicht.ts","zeilen":[]}', u)
 }
 {
   const { tor, laeufe } = aufbau(pr7788, pr7795)
   const u = tor(pr7795, { fremd: true })
-  pruefe('Fork: nachziehen, sein Code läuft nicht', u.art === 'nachziehen' && laeufe.length === 0 && u.grund.includes('Fork'), u)
+  pruefe('Fork: nachziehen, sein Code läuft nicht', u.art === 'nachziehen' && laeufe.length === 0 && u.grund.includes('Fork') && u.zeilen.length === 0, u)
 }
 {
   const tor = zugTestsTor({ gh: () => '3\nkein-sha\n1\nx', git: () => '', buehne: {} })
@@ -250,6 +270,11 @@ pruefe('Altersgrenze ist 6 h', FRISCH_MS === 21_600_000)
   const u = tor(pr7795)
   tor(pr7795)
   pruefe('ohne passende Pakete wird installiert, je Fassung einmal', u.art === 'rot' && aufrufe.length === 1 && aufrufe[0] === buehne.ordner, aufrufe)
+  const vorgabe = aufbau(pr7788, pr7795).ohneBuehne(pr7795)
+  pruefe('ohne eingespeiste Bühne: eigene im Temp-Ordner, die Pakete dieses Repos passen nicht, also npm ci (leere Liste, danach fehlt tsx)', vorgabe.art === 'nachziehen' && /nicht messbar \(Testlauf Exit 1: node:internal/.test(vorgabe.grund), vorgabe)
+  let wurf = ''
+  try { fahreImKind(join(wurzel, 'gibt-es-nicht'), [{ pfad: 'a.ts', tsx: true, dauer: 1 }], 1000) } catch (e) { wurf = e.message }
+  pruefe('gescheiterter Kindprozess wirft mit Exit', /^Testlauf Exit 1: ./.test(wurf), wurf)
   const s = aufbau(pr7788, pr7795, { installieren: () => ({ status: 1, stderr: 'E404 paket\nmehr' }), paketeAus: join(wurzel, 'gibt-es-nicht') }).tor(pr7795)
   pruefe('Installation scheitert: nachziehen mit Grund', s.art === 'nachziehen' && s.grund.endsWith('(npm ci Exit 1: E404 paket)'), s)
 }

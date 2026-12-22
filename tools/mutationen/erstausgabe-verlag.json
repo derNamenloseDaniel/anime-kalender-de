@@ -19,7 +19,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts"
-    ]
+    ],
+    "gleichwertig": "quelle wird nur mit quelle.<feld> ?? Standard gelesen; (0).feld ist wie ({}).feld undefined"
   },
   {
     "name": "pipeline/bau/10-komplettabwurf.ts:60 Parameter am Aufrufort entfernt neinHandbelege (1. von 1)",
@@ -257,7 +258,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts"
-    ]
+    ],
+    "gleichwertig": "quelle wird nur mit quelle.<feld> ?? Standard gelesen; (0).feld ist wie ({}).feld undefined"
   },
   {
     "name": "pipeline/bau/13-7-angebot-termine.ts:65 Parameter am Aufrufort entfernt synchroPruefungen (1. von 1)",
@@ -958,7 +960,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts"
-    ]
+    ],
+    "gleichwertig": "Verglichen wird ein zehnstelliger Tag mit <=; der volle Zeitstempel desselben Tages beginnt mit ihm, das Ergebnis ist gleich"
   },
   {
     "name": "pipeline/bau/erstausgabe-markieren.ts:59 Parameter am Aufrufort entfernt Date (1. von 1)",
@@ -1790,7 +1793,8 @@
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts",
       "npx tsx pipeline/check-handbelege-erstausgabe-lauf.ts"
-    ]
+    ],
+    "gleichwertig": "js-yaml wandelt die Eingabe mit String() um; ein Buffer ergibt denselben UTF-8-Text"
   },
   {
     "name": "pipeline/lib/dub-confirmed.ts:223 Anweisung → if (false)",
@@ -1976,7 +1980,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts"
-    ]
+    ],
+    "gleichwertig": "Verglichen wird ein zehnstelliger Tag mit <=; der volle Zeitstempel desselben Tages beginnt mit ihm, das Ergebnis ist gleich"
   },
   {
     "name": "pipeline/lib/erstausgabe-bilanz.ts:12 Parameter am Aufrufort entfernt Date (1. von 1)",
@@ -2528,7 +2533,8 @@
     ],
     "tests": [
       "npx tsx pipeline/check-erstausgabe.ts"
-    ]
+    ],
+    "gleichwertig": "Die Prüfung liest die Kennung aus derselben Konstante; ihr Wert ist beliebig"
   },
   {
     "name": "check-handbelege: Bilanz ohne Prüfungszeilen (Argument → leer)",

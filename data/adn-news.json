@@ -1,6 +1,40 @@
 {
-  "geholtAm": "2026-12-21T02:01:10.903Z",
+  "geholtAm": "2026-12-22T04:10:59.548Z",
   "artikel": [
+    {
+      "titel": "My Hero Academia: Neuer Film angekündigt!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/my-hero-academia-neuer-film/",
+      "datum": "2026-12-21",
+      "showIds": [
+        405
+      ]
+    },
+    {
+      "titel": "One Piece Film God Valley: Starttermin und neuer Teaser",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/one-piece-film-god-valley-starttermin-teaser/",
+      "datum": "2026-12-21",
+      "showIds": [
+        561,
+        882,
+        948
+      ]
+    },
+    {
+      "titel": "Reborn! bekommt einen neuen Anime",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/reborn-neuer-anime-angekuendigt/",
+      "datum": "2026-12-21",
+      "showIds": [
+        108
+      ]
+    },
+    {
+      "titel": "DAN DA DAN: Staffel 3 startet im Juli 2027, der Film kommt 2028!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/21/dan-da-dan-staffel-3-juli-2027-film-2028/",
+      "datum": "2026-12-21",
+      "showIds": [
+        1160
+      ]
+    },
     {
       "titel": "Dreamland zeigt neues Visual zum Finale!",
       "url": "https://news.animationdigitalnetwork.com/de/2026/12/18/dreamland-neues-visual-zum-finale/",
@@ -542,74 +576,6 @@
         1362,
         1411,
         1381
-      ]
-    },
-    {
-      "titel": "HELL MODE Staffel 2: Der Isekai-Hit geht in die nächste Runde",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/01/hell-mode-staffel-2-der-isekai-hit-geht-in-die-naechste-runde/",
-      "datum": "2026-07-01",
-      "showIds": [
-        1350
-      ]
-    },
-    {
-      "titel": "Line-up zur Sommer-Season 2026: Neue Anime bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/06/30/line-up-zur-sommer-season-2026-neue-anime-bei-adn/",
-      "datum": "2026-06-30",
-      "showIds": [
-        1350,
-        1412,
-        1399,
-        561,
-        1409,
-        1411,
-        1362,
-        1381,
-        707,
-        1408,
-        1337,
-        1402,
-        1351,
-        1354,
-        971,
-        1392,
-        617,
-        1415,
-        1373,
-        1403,
-        1331,
-        587,
-        1383,
-        634,
-        1366,
-        398,
-        1419,
-        1372,
-        108
-      ]
-    },
-    {
-      "titel": "The World is Dancing: Neuer Historien-Anime bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/06/29/the-world-is-dancing-neuer-historien-anime-bei-adn/",
-      "datum": "2026-06-29",
-      "showIds": [
-        1409
-      ]
-    },
-    {
-      "titel": "Mädchen mit tödlichen Waffen: Gunslinger Girl jetzt bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/06/29/maedchen-mit-toedlichen-waffen-gunslinger-girl-jetzt-bei-adn/",
-      "datum": "2026-06-29",
-      "showIds": [
-        190
-      ]
-    },
-    {
-      "titel": "Kill Blue: Staffel 2 offiziell angekündigt!",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/06/27/kill-blue-staffel-2-offiziell-angekuendigt/",
-      "datum": "2026-06-27",
-      "showIds": [
-        1383
       ]
     }
   ]

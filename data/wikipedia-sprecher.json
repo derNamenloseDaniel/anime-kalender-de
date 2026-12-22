@@ -1,6 +1,6 @@
 {
   "seiten": {
-    "Yū Yū Hakusho": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Yū Yū Hakusho": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Hiei Jaganshi","deutsch":[{"sprecher":"Hannes Maurer","zusatz":null}]},
       {"rolle":"Kazuma Kuwabara","deutsch":[{"sprecher":"Hans Hohlbein","zusatz":null}]},
       {"rolle":"Yōko Kurama","deutsch":[{"sprecher":"Marcel Collé","zusatz":null}]},
@@ -9,7 +9,7 @@
       {"rolle":"Botan","deutsch":[{"sprecher":"Cathlen Gawlich","zusatz":null}]},
       {"rolle":"Keiko Yukimura","deutsch":[{"sprecher":"Diana Borgwardt","zusatz":null}]}
     ] },
-    "Grappler Baki": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Grappler Baki": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Baki Hanma","deutsch":[{"sprecher":"Linus Kraus","zusatz":"1. Serie (2001)"},{"sprecher":"Karim El Kammouchi","zusatz":"2. Serie (2018)"}]},
       {"rolle":"Yūjirō Hanma","deutsch":[{"sprecher":"Rolf Buschpeter","zusatz":"1. Serie (2001)"},{"sprecher":"Christian Reimer","zusatz":"2. Serie (2018)"}]},
       {"rolle":"Doppo Orochi","deutsch":[{"sprecher":"Gordon Piedesack","zusatz":"1. Serie (2001)"},{"sprecher":"Marc Rosenberg","zusatz":"2. Serie (2018)"}]},
@@ -20,8 +20,8 @@
       {"rolle":"Kaoru Hanayama","deutsch":[{"sprecher":"Djamil Deininger","zusatz":"1. Serie (2001)"},{"sprecher":"Gerd Meyer","zusatz":"2. Serie (2018)"}]},
       {"rolle":"Biscuit Oliva","deutsch":[{"sprecher":"Jo Vossenkuhl","zusatz":"2. Serie (2018)"}]}
     ] },
-    "Meisterdetektiv Ron Kamonohashi": { "abgerufen": "2026-12-13", "abschnitt": null, "zeilen": [] },
-    "Ranma ½": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Meisterdetektiv Ron Kamonohashi": { "abgerufen": "2026-12-22", "abschnitt": null, "zeilen": [] },
+    "Ranma ½": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Ranma Saotome (♂)","deutsch":[{"sprecher":"Clemens Ostermann","zusatz":"alte Serie u. Filme"},{"sprecher":"Florian Knorn","zusatz":"neue Serie"}]},
       {"rolle":"Ranma Saotome (♀)","deutsch":[{"sprecher":"Angela Wiederhut","zusatz":null}]},
       {"rolle":"Genma Saotome","deutsch":[{"sprecher":"Thomas Rauscher","zusatz":null},{"sprecher":"Torsten Münchow","zusatz":"ab Staffel 3"}]},
@@ -41,7 +41,7 @@
       {"rolle":"Sasuke Sarugakure","deutsch":[{"sprecher":"Cyril Geffcken","zusatz":null}]},
       {"rolle":"Hikaru Gosunkugi","deutsch":[{"sprecher":"Oliver Scheffel","zusatz":null}]}
     ] },
-    "Attack on Titan": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Attack on Titan": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Eren Jäger","deutsch":[{"sprecher":"Max Felder","zusatz":null}]},
       {"rolle":"Mikasa Ackermann","deutsch":[{"sprecher":"Nicole Hannak","zusatz":null}]},
       {"rolle":"Armin Arlert / ''Erzähler''","deutsch":[{"sprecher":"Christian Zeiger","zusatz":null}]},
@@ -81,7 +81,7 @@
       {"rolle":"Carla Jäger","deutsch":[{"sprecher":"Melanie Hinze","zusatz":null}]},
       {"rolle":"Rod Reiss","deutsch":[{"sprecher":"Wolfgang Wagner","zusatz":null}]}
     ] },
-    "Cells at Work!": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Cells at Work!": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"AE3803 (Rotes Blutkörperchen)","deutsch":[{"sprecher":"Angelina Markiefka","zusatz":null}]},
       {"rolle":"U-1146 (Neutrophil, Weißes Blutkörperchen)","deutsch":[{"sprecher":"Julian Bayer","zusatz":null}]},
       {"rolle":"Frau Makrophage/Monozyt","deutsch":[{"sprecher":"Angela Wiederhut","zusatz":null}]},
@@ -99,7 +99,7 @@
       {"rolle":"Basophil","deutsch":[{"sprecher":"Karim El Kammouchi","zusatz":null}]},
       {"rolle":"Erzählerin","deutsch":[{"sprecher":"Janina Dietz","zusatz":null}]}
     ] },
-    "Digimon Adventure tri.": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Digimon Adventure tri.": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Taichi Yagami / Tai Yagami","deutsch":[{"sprecher":"Florian Knorn","zusatz":null}]},
       {"rolle":"Yamato Ishida / Matt Ishida","deutsch":[{"sprecher":"Robin Kahnmeyer","zusatz":null}]},
       {"rolle":"Sora Takenouchi","deutsch":[{"sprecher":"Sonja Spuhl","zusatz":null}]},
@@ -120,7 +120,7 @@
       {"rolle":"Meikuumon","deutsch":[{"sprecher":"Sarah Alles","zusatz":null}]},
       {"rolle":"Erzähler","deutsch":[{"sprecher":"Kim Hasper","zusatz":null}]}
     ] },
-    "Free!": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Free!": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Haruka Nanase","deutsch":[{"sprecher":"Ricardo Richter","zusatz":null}]},
       {"rolle":"Makoto Tachibana","deutsch":[{"sprecher":"Asad Schwarz","zusatz":null}]},
       {"rolle":"Nagisa Hazuki","deutsch":[{"sprecher":"Christian Zeiger","zusatz":null}]},
@@ -136,7 +136,7 @@
       {"rolle":"Chigusa Hanamura","deutsch":[{"sprecher":"Rieke Werner","zusatz":null}]},
       {"rolle":"Kisumi Shigino","deutsch":[{"sprecher":"Konrad Bösherz","zusatz":null}]}
     ] },
-    "Fullmetal Alchemist": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Fullmetal Alchemist": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Edward „Ed“ Elric","deutsch":[{"sprecher":"David Turba","zusatz":null}]},
       {"rolle":"Alphonse „Al“ Elric","deutsch":[{"sprecher":"Wanja Gerick","zusatz":null}]},
       {"rolle":"Winry Rockbell","deutsch":[{"sprecher":"Demet Fey","zusatz":null}]},
@@ -149,6 +149,8 @@
       {"rolle":"Lan Fan","deutsch":[{"sprecher":"Winnie Brandes","zusatz":null}]},
       {"rolle":"Envy","deutsch":[{"sprecher":"Julien Haggége","zusatz":null}]},
       {"rolle":"Gluttony","deutsch":[{"sprecher":"Renier Baaken","zusatz":null}]},
+      {"rolle":"Erzähler","deutsch":[{"sprecher":"Renier Baaken","zusatz":null}]},
+      {"rolle":"Vater","deutsch":[{"sprecher":"Jochen Langner","zusatz":null}]},
       {"rolle":"Lust","deutsch":[{"sprecher":"Ilya Welter","zusatz":null}]},
       {"rolle":"Greed","deutsch":[{"sprecher":"Gregor Höppner","zusatz":null}]},
       {"rolle":"Zolf J. Kimblee","deutsch":[{"sprecher":"Fritz Rott","zusatz":null}]},
@@ -157,7 +159,7 @@
       {"rolle":"Sloth","deutsch":[{"sprecher":"Hans Bayer","zusatz":null}]},
       {"rolle":"Scar","deutsch":[{"sprecher":"Stefan Schleberger","zusatz":null}]}
     ] },
-    "Girls und Panzer": { "abgerufen": "2026-12-13", "abschnitt": "Synchronsprecher", "zeilen": [
+    "Girls und Panzer": { "abgerufen": "2026-12-22", "abschnitt": "Synchronsprecher", "zeilen": [
       {"rolle":"Miho Nishizumi","deutsch":[{"sprecher":"Samira Jakobs","zusatz":null}]},
       {"rolle":"Saori Takebe","deutsch":[{"sprecher":"Patricia Strasburger","zusatz":null}]},
       {"rolle":"Hana Isuzu","deutsch":[{"sprecher":"Demet Fey","zusatz":null}]},
@@ -170,10 +172,12 @@
       {"rolle":"Anzu Kadotani","deutsch":[{"sprecher":"Charlotte Uhlig","zusatz":null}]},
       {"rolle":"Momo Kawashima","deutsch":[{"sprecher":"Jülide Gülgec","zusatz":null}]},
       {"rolle":"Riko Matsumoto","deutsch":[{"sprecher":"Iris Reinhard Hassenzahl","zusatz":null}]},
+      {"rolle":"Erwin","deutsch":[{"sprecher":"Iris Reinhard Hassenzahl","zusatz":null}]},
       {"rolle":"Yuzuko Koyama","deutsch":[{"sprecher":"Ela Paul","zusatz":null}]},
       {"rolle":"Caesar","deutsch":[{"sprecher":"Christiane Werk","zusatz":null}]},
       {"rolle":"Saemonza","deutsch":[{"sprecher":"Katharina Gast","zusatz":null}]},
       {"rolle":"Takeko Nogami","deutsch":[{"sprecher":"Tabea Hilbert","zusatz":null}]},
+      {"rolle":"Oryou","deutsch":[{"sprecher":"Tabea Hilbert","zusatz":null}]},
       {"rolle":"Darjeeling","deutsch":[{"sprecher":"Julia von Tettenborn","zusatz":null}]},
       {"rolle":"Orange Pekoe","deutsch":[{"sprecher":"Lilian Zahn","zusatz":null}]},
       {"rolle":"Kay","deutsch":[{"sprecher":"Corinna Dorenkamp","zusatz":null}]},
@@ -181,6 +185,8 @@
       {"rolle":"Katjuscha","deutsch":[{"sprecher":"Rieke Werner","zusatz":null}]},
       {"rolle":"Nonna","deutsch":[{"sprecher":"Silke Linderhaus","zusatz":null}]},
       {"rolle":"Gomoyo","deutsch":[{"sprecher":"Celine Vogt","zusatz":null}]},
+      {"rolle":"Pazomi","deutsch":[{"sprecher":"Celine Vogt","zusatz":null}]},
+      {"rolle":"Sodoko","deutsch":[{"sprecher":"Celine Vogt","zusatz":null}]},
       {"rolle":"Shinzaburou","deutsch":[{"sprecher":"Markus Haase","zusatz":null}]},
       {"rolle":"Noriko Isobe","deutsch":[{"sprecher":"Nadja Godzina","zusatz":null}]},
       {"rolle":"Akebi Sasaki","deutsch":[{"sprecher":"Fabienne Hesse","zusatz":null}]},
@@ -205,7 +211,7 @@
       {"rolle":"Ruka Oshida","deutsch":[{"sprecher":"Julia Koep","zusatz":null}]},
       {"rolle":"Shiho Nishizumi","deutsch":[{"sprecher":"Katja Liebing","zusatz":null}]}
     ] },
-    "Gurren Lagann": { "abgerufen": "2026-12-13", "abschnitt": "Synchronsprecher", "zeilen": [
+    "Gurren Lagann": { "abgerufen": "2026-12-22", "abschnitt": "Synchronsprecher", "zeilen": [
       {"rolle":"Kamina","deutsch":[{"sprecher":"Jaron Löwenberg","zusatz":null}]},
       {"rolle":"Simon","deutsch":[{"sprecher":"Fabian Hollwitz","zusatz":null}]},
       {"rolle":"Yoko Littner","deutsch":[{"sprecher":"Josephine Schmidt","zusatz":null}]},
@@ -214,7 +220,7 @@
       {"rolle":"Rossiu Adai","deutsch":[{"sprecher":"Dirk Petrick","zusatz":null}]},
       {"rolle":"Leeron Littner","deutsch":[{"sprecher":"Jan Kurbjuweit","zusatz":null}]}
     ] },
-    "Haikyu!!": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Haikyu!!": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Shōyō Hinata","deutsch":[{"sprecher":"Christian Zeiger","zusatz":null}]},
       {"rolle":"Tobio Kageyama","deutsch":[{"sprecher":"Roman Wolko","zusatz":null}]},
       {"rolle":"Daichi Sawamura","deutsch":[{"sprecher":"Arne Stephan","zusatz":null}]},
@@ -240,7 +246,7 @@
       {"rolle":"Wakatoshi Ushijima","deutsch":[{"sprecher":"Gerrit Hamann","zusatz":null}]},
       {"rolle":"Takahiro Hanamaki","deutsch":[{"sprecher":"Nico Wiek","zusatz":null}]}
     ] },
-    "Jujutsu Kaisen": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Jujutsu Kaisen": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Yūji Itadori","deutsch":[{"sprecher":"Jan Rohrbach","zusatz":null}]},
       {"rolle":"Satoru Gojō","deutsch":[{"sprecher":"René Dawn-Claude","zusatz":null}]},
       {"rolle":"Megumi Fushiguro","deutsch":[{"sprecher":"Jannik Endemann","zusatz":null}]},
@@ -269,7 +275,7 @@
       {"rolle":"Kasumi Miwa","deutsch":[{"sprecher":"Nicole Hannak","zusatz":null}]},
       {"rolle":"Rika Orimoto","deutsch":[{"sprecher":"Shanti Chakraborty","zusatz":null}]}
     ] },
-    "Kabaneri of the Iron Fortress": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Kabaneri of the Iron Fortress": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Ikoma","deutsch":[{"sprecher":"Leonhard Mahlich","zusatz":null}]},
       {"rolle":"Mumei","deutsch":[{"sprecher":"Friedel Morgenstern","zusatz":null}]},
       {"rolle":"Yukina","deutsch":[{"sprecher":"Birte Baumgardt","zusatz":null}]},
@@ -281,7 +287,7 @@
       {"rolle":"Kajika","deutsch":[{"sprecher":"Samira Jakobs","zusatz":null}]},
       {"rolle":"Sukari","deutsch":[{"sprecher":"Wanja Gerick","zusatz":null}]}
     ] },
-    "Kaiju No. 8": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Kaiju No. 8": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Aoi Kaguragi","deutsch":[{"sprecher":"Rêzan Cheikhmous","zusatz":"Staffel 1"}]},
       {"rolle":"Haruichi Izumo","deutsch":[{"sprecher":"Julian Tennstedt","zusatz":"Staffel 1"}]},
       {"rolle":"Iharu Furuhashi","deutsch":[{"sprecher":"René Dawn-Claude","zusatz":"Staffel 1"},{"sprecher":"René Dawn-Claude","zusatz":"Staffel 2"}]},
@@ -311,7 +317,7 @@
       {"rolle":"Tachibana (Kouta Tachibana)","deutsch":[{"sprecher":"Imme Aldag","zusatz":"Staffel 2"}]},
       {"rolle":"Miyake (Kurato Miyake)","deutsch":[{"sprecher":"Christoph Banken","zusatz":"Staffel 2"}]}
     ] },
-    "Kuroko’s Basketball": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Kuroko’s Basketball": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Tetsuya Kuroko","deutsch":[{"sprecher":"Patrick Keller","zusatz":null}]},
       {"rolle":"Taiga Kagami","deutsch":[{"sprecher":"Adam Nümm","zusatz":null}]},
       {"rolle":"Riko Aida","deutsch":[{"sprecher":"Ronja Peters","zusatz":null}]},
@@ -333,7 +339,7 @@
       {"rolle":"Tatsuya Himuro","deutsch":[{"sprecher":"Tom Raczko","zusatz":null}]},
       {"rolle":"Makoto Hanamiya","deutsch":[{"sprecher":"Oliver Bender","zusatz":null}]}
     ] },
-    "Mushoku Tensei": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Mushoku Tensei": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Rudeus Greyrat","deutsch":[{"sprecher":"Martin May","zusatz":"Erwachsen"},{"sprecher":"Elise Eikermann","zusatz":"Kind"}]},
       {"rolle":"Roxy Migurdia","deutsch":[{"sprecher":"Leoni Kristin Oeffinger","zusatz":null}]},
       {"rolle":"Sylphiette","deutsch":[{"sprecher":"Arlette Stanschus","zusatz":null}]},
@@ -354,7 +360,7 @@
       {"rolle":"Hitogami","deutsch":[{"sprecher":"Konstantin Graudus","zusatz":null}]},
       {"rolle":"Nanahoshi Shizuka","deutsch":[{"sprecher":"Samina König","zusatz":null}]}
     ] },
-    "My Hero Academia": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "My Hero Academia": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Izuku Midoriya","deutsch":[{"sprecher":"Sebastian Fitzner","zusatz":null}]},
       {"rolle":"Toshinori Yagi/All Might","deutsch":[{"sprecher":"Matti Klemm","zusatz":null}]},
       {"rolle":"Hanta Sero","deutsch":[{"sprecher":"Patrick Mölleken","zusatz":null}]},
@@ -385,7 +391,7 @@
       {"rolle":"Chizome Akaguro","deutsch":[{"sprecher":"Sven Brieger","zusatz":null}]},
       {"rolle":"Danjuro Tobita","deutsch":[{"sprecher":"Andreas Meese","zusatz":null}]}
     ] },
-    "Re:Zero – Starting Life in Another World": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Re:Zero – Starting Life in Another World": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Subaru Natsuki","deutsch":[{"sprecher":"Tim Schwarzmaier","zusatz":null}]},
       {"rolle":"Emilia","deutsch":[{"sprecher":"Gabrielle Pietermann","zusatz":null}]},
       {"rolle":"Puck","deutsch":[{"sprecher":"Rubina Nath","zusatz":null}]},
@@ -402,7 +408,7 @@
       {"rolle":"Regulus Corneas","deutsch":[{"sprecher":"Julien Haggège","zusatz":null}]},
       {"rolle":"Typhon","deutsch":[{"sprecher":"Jodie Blank","zusatz":null}]}
     ] },
-    "Tensei Shitara Slime Datta Ken": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Tensei Shitara Slime Datta Ken": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Rimuru Tempest","deutsch":[{"sprecher":"Peggy Pollow","zusatz":null}]},
       {"rolle":"Großer Weiser / Raphael","deutsch":[{"sprecher":"Heike Schroetter","zusatz":null}]},
       {"rolle":"Veldora Tempest","deutsch":[{"sprecher":"Klaus-Dieter Klebsch","zusatz":null}]},
@@ -450,7 +456,7 @@
       {"rolle":"Tear","deutsch":[{"sprecher":"Magdalena Höfner","zusatz":null}]},
       {"rolle":"Satoru Mikami","deutsch":[{"sprecher":"Florian Clyde","zusatz":null}]}
     ] },
-    "Urusei Yatsura": { "abgerufen": "2026-12-13", "abschnitt": "Synchronsprecher", "zeilen": [
+    "Urusei Yatsura": { "abgerufen": "2026-12-22", "abschnitt": "Synchronsprecher", "zeilen": [
       {"rolle":"Ataru Moroboshi","deutsch":[{"sprecher":"Benjamin Mereis","zusatz":null}]},
       {"rolle":"Lum Invader","deutsch":[{"sprecher":"Angelina Markiefka","zusatz":null}]},
       {"rolle":"Shinobu Miyake","deutsch":[{"sprecher":"Paulina Rümmelein","zusatz":null}]},
@@ -464,69 +470,70 @@
       {"rolle":"Onsen-Mark","deutsch":[{"sprecher":"Alexander Wohnhaas","zusatz":null}]},
       {"rolle":"Rei","deutsch":[{"sprecher":"Christopher Kussin","zusatz":null}]}
     ] },
-    "Detektiv Conan": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Detektiv Conan": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Conan Edogawa","deutsch":[{"sprecher":"Tobias Müller","zusatz":null}]},
+      {"rolle":"Shinichi Kudo","deutsch":[{"sprecher":"Tobias Müller","zusatz":null}]},
       {"rolle":"Ran Mori","deutsch":[{"sprecher":"Giuliana Jakobeit","zusatz":null}]},
-      {"rolle":"Kogoro Mori","deutsch":[{"sprecher":"Jörg Hengstler","zusatz":"Staffel 1–6"},{"sprecher":"Dirk Bublies","zusatz":"Staffel 7"},{"sprecher":"Jörg Hengstler","zusatz":"Film 1–26"},{"sprecher":"Dirk Bublies","zusatz":"ab Film 27"}]},
+      {"rolle":"Kogoro Mori","deutsch":[{"sprecher":"Jörg Hengstler","zusatz":"Serie, Staffel 1–6"},{"sprecher":"Dirk Bublies","zusatz":"Serie, Staffel 7"},{"sprecher":"Jörg Hengstler","zusatz":"Filme / TV-Specials, Film 1–26"},{"sprecher":"Dirk Bublies","zusatz":"Filme / TV-Specials, ab Film 27"}]},
       {"rolle":"Juzo Megure","deutsch":[{"sprecher":"Klaus-Dieter Klebsch","zusatz":null}]},
-      {"rolle":"Wataru Takagi","deutsch":[{"sprecher":"Karlo Hackenberger","zusatz":null},{"sprecher":"Stephan Ernst","zusatz":"Folge 126"}]},
-      {"rolle":"Miwako Sato","deutsch":[{"sprecher":"Heike Beeck","zusatz":"Folge 140–141"},{"sprecher":"Gundi Eberhard","zusatz":"Folge 156–167 & ab Staffel 5"},{"sprecher":"Schaukje Könning","zusatz":"Staffel 3–4"},{"sprecher":"Gundi Eberhard","zusatz":null}]},
-      {"rolle":"Ninzaburo Shiratori","deutsch":[{"sprecher":"Thomas Nero Wolff","zusatz":"Staffel 2–4"},{"sprecher":"Alexander Doering","zusatz":"ab Staffel 5"},{"sprecher":"Thomas Nero Wolff","zusatz":"Film 1–2"},{"sprecher":"Alexander Doering","zusatz":"ab Film 3"}]},
-      {"rolle":"Kazunobu Chiba","deutsch":[{"sprecher":"Stephan Ernst","zusatz":"Staffel 2 & Folge 202–230"},{"sprecher":"Michael Baral","zusatz":"Folge 184–192"},{"sprecher":"Michael Bauer","zusatz":"ab Folge 251"},{"sprecher":"Michael Bauer","zusatz":null}]},
-      {"rolle":"Yumi Miyamoto","deutsch":[{"sprecher":"Bea Tober","zusatz":"Staffel 2"},{"sprecher":"Diana Borgwardt","zusatz":"ab Staffel 4"},{"sprecher":"Diana Borgwardt","zusatz":null}]},
-      {"rolle":"Kiyonaga Matsumoto","deutsch":[{"sprecher":"Tilo Schmitz","zusatz":"Staffel 1 & 5"},{"sprecher":"Karl-Heinz Grewe","zusatz":"Staffel 2"},{"sprecher":"Hans-Werner Bussinger","zusatz":"Staffel 3"},{"sprecher":"Walter Alich","zusatz":"Staffel 4"},{"sprecher":"Tilo Schmitz","zusatz":null}]},
-      {"rolle":"Sango Yokomizo","deutsch":[{"sprecher":"Uwe Büschken","zusatz":"Folge 9–201 & ab Staffel 5"},{"sprecher":"Wolfgang Ziffer","zusatz":"Folge 213–324"},{"sprecher":"Uwe Büschken","zusatz":null}]},
-      {"rolle":"Misao Yamamura","deutsch":[{"sprecher":"Stefan Krause","zusatz":"Staffel 1"},{"sprecher":"Bernhard Völger","zusatz":"ab Staffel 3"},{"sprecher":"Johannes Berenz","zusatz":"Folge 311–312"},{"sprecher":"Bernhard Völger","zusatz":null}]},
-      {"rolle":"Heizo Hattori","deutsch":[{"sprecher":"Raimund Krone","zusatz":"Staffel 1"},{"sprecher":"Joachim Siebenschuh","zusatz":"Staffel 2 & 4"},{"sprecher":"Werner Ziebig","zusatz":"Film 10"},{"sprecher":"Thomas Schmuckert","zusatz":"Film 14 & 21"},{"sprecher":"Joachim Siebenschuh","zusatz":"Film 17"}]},
-      {"rolle":"Ginshiro Toyama","deutsch":[{"sprecher":"Reinhard Scheunemann","zusatz":"Staffel 2"},{"sprecher":"Bodo Wolf","zusatz":"Staffel 4"},{"sprecher":"Klaus Lochthove","zusatz":"Film 10"},{"sprecher":"Santiago Ziesmer","zusatz":"Film 14"},{"sprecher":"Bodo Wolf","zusatz":"Film 17"},{"sprecher":"Erich Räuker","zusatz":"Film 21"}]},
-      {"rolle":"Goro Otaki","deutsch":[{"sprecher":"Helmut Gauß","zusatz":"Staffel 2 & 4"},{"sprecher":"Thomas Hailer","zusatz":"Folge 311"},{"sprecher":"Michael Pan","zusatz":"Staffel 5"},{"sprecher":"Helmut Gauß","zusatz":"Film 7 & 10"},{"sprecher":"Michael Pan","zusatz":"Film 17 & 21"}]},
-      {"rolle":"Jugo Yokomizo","deutsch":[{"sprecher":"Lutz Schnell","zusatz":"Staffel 4–5"},{"sprecher":"Stefan Krause","zusatz":"Staffel 6"},{"sprecher":"Lutz Schnell","zusatz":null}]},
+      {"rolle":"Wataru Takagi","deutsch":[{"sprecher":"Karlo Hackenberger","zusatz":"Serie"},{"sprecher":"Stephan Ernst","zusatz":"Serie, Folge 126"},{"sprecher":"Karlo Hackenberger","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Miwako Sato","deutsch":[{"sprecher":"Heike Beeck","zusatz":"Serie, Folge 140–141"},{"sprecher":"Gundi Eberhard","zusatz":"Serie, Folge 156–167 & ab Staffel 5"},{"sprecher":"Schaukje Könning","zusatz":"Serie, Staffel 3–4"},{"sprecher":"Gundi Eberhard","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Ninzaburo Shiratori","deutsch":[{"sprecher":"Thomas Nero Wolff","zusatz":"Serie, Staffel 2–4"},{"sprecher":"Alexander Doering","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Thomas Nero Wolff","zusatz":"Filme / TV-Specials, Film 1–2"},{"sprecher":"Alexander Doering","zusatz":"Filme / TV-Specials, ab Film 3"}]},
+      {"rolle":"Kazunobu Chiba","deutsch":[{"sprecher":"Stephan Ernst","zusatz":"Serie, Staffel 2 & Folge 202–230"},{"sprecher":"Michael Baral","zusatz":"Serie, Folge 184–192"},{"sprecher":"Michael Bauer","zusatz":"Serie, ab Folge 251"},{"sprecher":"Michael Bauer","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Yumi Miyamoto","deutsch":[{"sprecher":"Bea Tober","zusatz":"Serie, Staffel 2"},{"sprecher":"Diana Borgwardt","zusatz":"Serie, ab Staffel 4"},{"sprecher":"Diana Borgwardt","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Kiyonaga Matsumoto","deutsch":[{"sprecher":"Tilo Schmitz","zusatz":"Serie, Staffel 1 & 5"},{"sprecher":"Karl-Heinz Grewe","zusatz":"Serie, Staffel 2"},{"sprecher":"Hans-Werner Bussinger","zusatz":"Serie, Staffel 3"},{"sprecher":"Walter Alich","zusatz":"Serie, Staffel 4"},{"sprecher":"Tilo Schmitz","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Sango Yokomizo","deutsch":[{"sprecher":"Uwe Büschken","zusatz":"Serie, Folge 9–201 & ab Staffel 5"},{"sprecher":"Wolfgang Ziffer","zusatz":"Serie, Folge 213–324"},{"sprecher":"Uwe Büschken","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Misao Yamamura","deutsch":[{"sprecher":"Stefan Krause","zusatz":"Serie, Staffel 1"},{"sprecher":"Bernhard Völger","zusatz":"Serie, ab Staffel 3"},{"sprecher":"Johannes Berenz","zusatz":"Serie, Folge 311–312"},{"sprecher":"Bernhard Völger","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Heizo Hattori","deutsch":[{"sprecher":"Raimund Krone","zusatz":"Serie, Staffel 1"},{"sprecher":"Joachim Siebenschuh","zusatz":"Serie, Staffel 2 & 4"},{"sprecher":"Werner Ziebig","zusatz":"Filme / TV-Specials, Film 10"},{"sprecher":"Thomas Schmuckert","zusatz":"Filme / TV-Specials, Film 14 & 21"},{"sprecher":"Joachim Siebenschuh","zusatz":"Filme / TV-Specials, Film 17"}]},
+      {"rolle":"Ginshiro Toyama","deutsch":[{"sprecher":"Reinhard Scheunemann","zusatz":"Serie, Staffel 2"},{"sprecher":"Bodo Wolf","zusatz":"Serie, Staffel 4"},{"sprecher":"Klaus Lochthove","zusatz":"Filme / TV-Specials, Film 10"},{"sprecher":"Santiago Ziesmer","zusatz":"Filme / TV-Specials, Film 14"},{"sprecher":"Bodo Wolf","zusatz":"Filme / TV-Specials, Film 17"},{"sprecher":"Erich Räuker","zusatz":"Filme / TV-Specials, Film 21"}]},
+      {"rolle":"Goro Otaki","deutsch":[{"sprecher":"Helmut Gauß","zusatz":"Serie, Staffel 2 & 4"},{"sprecher":"Thomas Hailer","zusatz":"Serie, Folge 311"},{"sprecher":"Michael Pan","zusatz":"Serie, Staffel 5"},{"sprecher":"Helmut Gauß","zusatz":"Filme / TV-Specials, Film 7 & 10"},{"sprecher":"Michael Pan","zusatz":"Filme / TV-Specials, Film 17 & 21"}]},
+      {"rolle":"Jugo Yokomizo","deutsch":[{"sprecher":"Lutz Schnell","zusatz":"Serie, Staffel 4–5"},{"sprecher":"Stefan Krause","zusatz":"Serie, Staffel 6"},{"sprecher":"Lutz Schnell","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"Jinpei Matsuda","deutsch":[{"sprecher":"Matti Klemm","zusatz":null}]},
       {"rolle":"Kenji Hagiwara","deutsch":[{"sprecher":"Dennis Schmidt-Foß","zusatz":null}]},
-      {"rolle":"Yui Uehara","deutsch":[{"sprecher":"Nicole Hannak","zusatz":null}]},
-      {"rolle":"Kansuke Yamato","deutsch":[{"sprecher":"Sascha Rotermund","zusatz":"Film 13"},{"sprecher":"Torben Liebrecht","zusatz":"Film 28"}]},
-      {"rolle":"Hyoe Kuroda","deutsch":[{"sprecher":"Axel Lutter","zusatz":null}]},
-      {"rolle":"Takaaki Morofushi","deutsch":[{"sprecher":"Bastian Sierich","zusatz":null}]},
-      {"rolle":"Hiroshi Agasa","deutsch":[{"sprecher":"Gerhard Paul","zusatz":"Staffel 1"},{"sprecher":"Wolfgang Thal","zusatz":"Staffel 2–3"},{"sprecher":"Rüdiger Evers","zusatz":"Staffel 4"},{"sprecher":"Frank Ciazynski","zusatz":"Staffel 5–6"},{"sprecher":"Peter Reinhardt","zusatz":"Staffel 7"},{"sprecher":"Rüdiger Evers","zusatz":"Film 1–19"},{"sprecher":"Frank Ciazynski","zusatz":"Film 20–26 & Specials"},{"sprecher":"Peter Reinhardt","zusatz":"ab Film 27"}]},
-      {"rolle":"Sonoko Suzuki","deutsch":[{"sprecher":"Katja Strobel","zusatz":"Staffel 1–2"},{"sprecher":"Julia Ziffer","zusatz":"Staffel 3–4"},{"sprecher":"Jill Böttcher","zusatz":"ab Staffel 5"},{"sprecher":"Julia Ziffer","zusatz":"Film 1–2"},{"sprecher":"Jill Böttcher","zusatz":"ab Film 3"}]},
-      {"rolle":"Ayumi Yoshida","deutsch":[{"sprecher":"Julia Meynen","zusatz":"Staffel 1 & ab 6"},{"sprecher":"Susanne Kaps","zusatz":"Staffel 2–4"},{"sprecher":"Tanja Schmitz","zusatz":"Staffel 5"},{"sprecher":"Julia Meynen","zusatz":null}]},
+      {"rolle":"Yui Uehara","deutsch":[{"sprecher":"Nicole Hannak","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Kansuke Yamato","deutsch":[{"sprecher":"Sascha Rotermund","zusatz":"Filme / TV-Specials, Film 13"},{"sprecher":"Torben Liebrecht","zusatz":"Filme / TV-Specials, Film 28"}]},
+      {"rolle":"Hyoe Kuroda","deutsch":[{"sprecher":"Axel Lutter","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Takaaki Morofushi","deutsch":[{"sprecher":"Bastian Sierich","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Hiroshi Agasa","deutsch":[{"sprecher":"Gerhard Paul","zusatz":"Serie, Staffel 1"},{"sprecher":"Wolfgang Thal","zusatz":"Serie, Staffel 2–3"},{"sprecher":"Rüdiger Evers","zusatz":"Serie, Staffel 4"},{"sprecher":"Frank Ciazynski","zusatz":"Serie, Staffel 5–6"},{"sprecher":"Peter Reinhardt","zusatz":"Serie, Staffel 7"},{"sprecher":"Rüdiger Evers","zusatz":"Filme / TV-Specials, Film 1–19"},{"sprecher":"Frank Ciazynski","zusatz":"Filme / TV-Specials, Film 20–26 & Specials"},{"sprecher":"Peter Reinhardt","zusatz":"Filme / TV-Specials, ab Film 27"}]},
+      {"rolle":"Sonoko Suzuki","deutsch":[{"sprecher":"Katja Strobel","zusatz":"Serie, Staffel 1–2"},{"sprecher":"Julia Ziffer","zusatz":"Serie, Staffel 3–4"},{"sprecher":"Jill Böttcher","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Julia Ziffer","zusatz":"Filme / TV-Specials, Film 1–2"},{"sprecher":"Jill Böttcher","zusatz":"Filme / TV-Specials, ab Film 3"}]},
+      {"rolle":"Ayumi Yoshida","deutsch":[{"sprecher":"Julia Meynen","zusatz":"Serie, Staffel 1 & ab 6"},{"sprecher":"Susanne Kaps","zusatz":"Serie, Staffel 2–4"},{"sprecher":"Tanja Schmitz","zusatz":"Serie, Staffel 5"},{"sprecher":"Julia Meynen","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"Mitsuhiko Tsuburaya","deutsch":[{"sprecher":"Fabian Hollwitz","zusatz":null}]},
-      {"rolle":"Genta Kojima","deutsch":[{"sprecher":"Charles Rettinghaus","zusatz":"Staffel 1–3"},{"sprecher":"Michael Iwannek","zusatz":"ab Staffel 4"},{"sprecher":"Michael Iwannek","zusatz":null}]},
+      {"rolle":"Genta Kojima","deutsch":[{"sprecher":"Charles Rettinghaus","zusatz":"Serie, Staffel 1–3"},{"sprecher":"Michael Iwannek","zusatz":"Serie, ab Staffel 4"},{"sprecher":"Michael Iwannek","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"Shiho Miyano / Ai Haibara / „Sherry“","deutsch":[{"sprecher":"Andrea Kathrin Loewig","zusatz":null}]},
-      {"rolle":"Heiji Hattori","deutsch":[{"sprecher":"Oliver Feld","zusatz":null},{"sprecher":"Robin Kahnmeyer","zusatz":"Film 3, 7, 10, 13–14 & 17"},{"sprecher":"Oliver Bender","zusatz":"Film 21"},{"sprecher":"Oliver Feld","zusatz":"Film 27 & ''Episode ONE''"}]},
-      {"rolle":"Kazuha Toyama","deutsch":[{"sprecher":"Anja Stadlober","zusatz":"Staffel 2"},{"sprecher":"Manja Doering","zusatz":"ab Staffel 3"},{"sprecher":"Anja Stadlober","zusatz":"Film 3, 7, 10, 13–14 & 17"},{"sprecher":"Tanja Schmitz","zusatz":"Film 7; als Kind"},{"sprecher":"Manja Doering","zusatz":"Film 21 & 27"}]},
+      {"rolle":"Heiji Hattori","deutsch":[{"sprecher":"Oliver Feld","zusatz":"Serie"},{"sprecher":"Robin Kahnmeyer","zusatz":"Filme / TV-Specials, Film 3, 7, 10, 13–14 & 17"},{"sprecher":"Oliver Bender","zusatz":"Filme / TV-Specials, Film 21"},{"sprecher":"Oliver Feld","zusatz":"Filme / TV-Specials, Film 27 & ''Episode ONE''"}]},
+      {"rolle":"Kazuha Toyama","deutsch":[{"sprecher":"Anja Stadlober","zusatz":"Serie, Staffel 2"},{"sprecher":"Manja Doering","zusatz":"Serie, ab Staffel 3"},{"sprecher":"Anja Stadlober","zusatz":"Filme / TV-Specials, Film 3, 7, 10, 13–14 & 17"},{"sprecher":"Tanja Schmitz","zusatz":"Filme / TV-Specials, Film 7; als Kind"},{"sprecher":"Manja Doering","zusatz":"Filme / TV-Specials, Film 21 & 27"}]},
       {"rolle":"Eri Kisaki","deutsch":[{"sprecher":"Sabine Winterfeldt","zusatz":null}]},
-      {"rolle":"Yukiko Kudo","deutsch":[{"sprecher":"Rita Engelmann","zusatz":"Staffel 1–2"},{"sprecher":"Marina Krogull","zusatz":"ab Staffel 4"},{"sprecher":"Marina Krogull","zusatz":null}]},
-      {"rolle":"Yusaku Kudo","deutsch":[{"sprecher":"Detlef Bierstedt","zusatz":"Staffel 1–2 & 6"},{"sprecher":"Johannes Berenz","zusatz":"Staffel 7"},{"sprecher":"Thomas Petruo","zusatz":"Film 6 & ''Episode ONE''"},{"sprecher":"Jan Kurbjuweit","zusatz":"Film 27"}]},
-      {"rolle":"Yoko Okino","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":"Staffel 1"},{"sprecher":"Maria Sumner","zusatz":"Staffel 2"},{"sprecher":"Magdalena Turba","zusatz":"ab Staffel 4"},{"sprecher":"Bettina Kenney","zusatz":"Folge 358, 434 & 440"}]},
-      {"rolle":"Sumiko Kobayashi","deutsch":[{"sprecher":"Silvia Mißbach","zusatz":null}]},
-      {"rolle":"Azusa Enomoto","deutsch":[{"sprecher":"Svantje Wascher","zusatz":"Staffel 2–3"},{"sprecher":"Bettina Kenney","zusatz":"ab Staffel 5"},{"sprecher":"Katie Pfleghar","zusatz":"Film 16"},{"sprecher":"Bettina Kenney","zusatz":"Film 20, 22 & 28"}]},
-      {"rolle":"Makoto Kyogoku","deutsch":[{"sprecher":"Jan Kurbjuweit","zusatz":"Staffel 2–3 & 7"},{"sprecher":"Andreas Hofer","zusatz":"Staffel 4"},{"sprecher":"Jan Kurbjuweit","zusatz":null}]},
-      {"rolle":"Shizuka Hattori","deutsch":[{"sprecher":"Cornelia Meinhardt","zusatz":"Staffel 3"},{"sprecher":"Denise Gorzelanny","zusatz":"Staffel 4"},{"sprecher":"Cornelia Meinhardt","zusatz":null}]},
-      {"rolle":"Subaru Okiya","deutsch":[{"sprecher":"Sven Gerhardt","zusatz":null}]},
-      {"rolle":"Masumi Sera","deutsch":[{"sprecher":"Esra Vural","zusatz":null}]},
-      {"rolle":"Mary Sera","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":null}]},
-      {"rolle":"Shukichi Haneda","deutsch":[{"sprecher":"René Dawn-Claude","zusatz":null}]},
-      {"rolle":"„Gin“","deutsch":[{"sprecher":"Tobias Kluckert","zusatz":"Staffel 1–3"},{"sprecher":"Jan-David Rönfeldt","zusatz":"ab Staffel 5"},{"sprecher":"Jan-David Rönfeldt","zusatz":null}]},
+      {"rolle":"Yukiko Kudo","deutsch":[{"sprecher":"Rita Engelmann","zusatz":"Serie, Staffel 1–2"},{"sprecher":"Marina Krogull","zusatz":"Serie, ab Staffel 4"},{"sprecher":"Marina Krogull","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Yusaku Kudo","deutsch":[{"sprecher":"Detlef Bierstedt","zusatz":"Serie, Staffel 1–2 & 6"},{"sprecher":"Johannes Berenz","zusatz":"Serie, Staffel 7"},{"sprecher":"Thomas Petruo","zusatz":"Filme / TV-Specials, Film 6 & ''Episode ONE''"},{"sprecher":"Jan Kurbjuweit","zusatz":"Filme / TV-Specials, Film 27"}]},
+      {"rolle":"Yoko Okino","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":"Serie, Staffel 1"},{"sprecher":"Maria Sumner","zusatz":"Serie, Staffel 2"},{"sprecher":"Magdalena Turba","zusatz":"Serie, ab Staffel 4"},{"sprecher":"Bettina Kenney","zusatz":"Serie, Folge 358, 434 & 440"}]},
+      {"rolle":"Sumiko Kobayashi","deutsch":[{"sprecher":"Silvia Mißbach","zusatz":"Serie"}]},
+      {"rolle":"Azusa Enomoto","deutsch":[{"sprecher":"Svantje Wascher","zusatz":"Serie, Staffel 2–3"},{"sprecher":"Bettina Kenney","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Katie Pfleghar","zusatz":"Filme / TV-Specials, Film 16"},{"sprecher":"Bettina Kenney","zusatz":"Filme / TV-Specials, Film 20, 22 & 28"}]},
+      {"rolle":"Makoto Kyogoku","deutsch":[{"sprecher":"Jan Kurbjuweit","zusatz":"Serie, Staffel 2–3 & 7"},{"sprecher":"Andreas Hofer","zusatz":"Serie, Staffel 4"},{"sprecher":"Jan Kurbjuweit","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Shizuka Hattori","deutsch":[{"sprecher":"Cornelia Meinhardt","zusatz":"Serie, Staffel 3"},{"sprecher":"Denise Gorzelanny","zusatz":"Serie, Staffel 4"},{"sprecher":"Cornelia Meinhardt","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Subaru Okiya","deutsch":[{"sprecher":"Sven Gerhardt","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Masumi Sera","deutsch":[{"sprecher":"Esra Vural","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Mary Sera","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Shukichi Haneda","deutsch":[{"sprecher":"René Dawn-Claude","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"„Gin“","deutsch":[{"sprecher":"Tobias Kluckert","zusatz":"Serie, Staffel 1–3"},{"sprecher":"Jan-David Rönfeldt","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Jan-David Rönfeldt","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"„Wodka“","deutsch":[{"sprecher":"Stefan Gossler","zusatz":null}]},
-      {"rolle":"Sharon Vineyard / Chris Vineyard / „Vermouth“","deutsch":[{"sprecher":"Viktoria Voigt","zusatz":"Folge 191–192"},{"sprecher":"Victoria Sturm","zusatz":"Staffel 3–4"},{"sprecher":"''Katharina Koschny''","zusatz":"''(als Sharon Vineyard)''"},{"sprecher":"Melanie Hinze","zusatz":"ab Staffel 5"},{"sprecher":"Victoria Sturm","zusatz":"Film 13"},{"sprecher":"Melanie Hinze","zusatz":"Film 20, 26 & Specials"}]},
-      {"rolle":"„Chianti“","deutsch":[{"sprecher":"Mareile Moeller","zusatz":null},{"sprecher":"Vera Teltz","zusatz":"Film 13"},{"sprecher":"Claudia Gáldy","zusatz":"Film 20 & ''Episode ONE''"},{"sprecher":"Mareile Moeller","zusatz":"Film 26 & ''Das scharlachrote Alibi''"}]},
-      {"rolle":"„Korn“","deutsch":[{"sprecher":"Otto Strecker","zusatz":null},{"sprecher":"Klaus Lochthove","zusatz":"Film 13 & 20"},{"sprecher":"Otto Strecker","zusatz":"Film 26"}]},
-      {"rolle":"Kanenori Waketa / „Rum“","deutsch":[{"sprecher":"Marko Bräutigam","zusatz":null}]},
-      {"rolle":"Shuichi Akai (FBI)","deutsch":[{"sprecher":"Uwe Jellinek","zusatz":"Staffel 3"},{"sprecher":"Tobias Kluckert","zusatz":"Folge 278"},{"sprecher":"Martin Kautz","zusatz":"Staffel 4–5"},{"sprecher":"Bernd Egger","zusatz":"ab Staffel 6"},{"sprecher":"Uwe Jellinek","zusatz":"Film 18, 20 & ''Episode ONE''"},{"sprecher":"Martin Kautz","zusatz":"Film 24 & ''Das scharlachrote Alibi''"},{"sprecher":"Bernd Egger","zusatz":"Film 26"}]},
+      {"rolle":"Sharon Vineyard / Chris Vineyard / „Vermouth“","deutsch":[{"sprecher":"Viktoria Voigt","zusatz":"Serie, Folge 191–192"},{"sprecher":"Victoria Sturm","zusatz":"Serie, Staffel 3–4"},{"sprecher":"''Katharina Koschny''","zusatz":"Serie, ''(als Sharon Vineyard)''"},{"sprecher":"Melanie Hinze","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Victoria Sturm","zusatz":"Filme / TV-Specials, Film 13"},{"sprecher":"Melanie Hinze","zusatz":"Filme / TV-Specials, Film 20, 26 & Specials"}]},
+      {"rolle":"„Chianti“","deutsch":[{"sprecher":"Mareile Moeller","zusatz":"Serie"},{"sprecher":"Vera Teltz","zusatz":"Filme / TV-Specials, Film 13"},{"sprecher":"Claudia Gáldy","zusatz":"Filme / TV-Specials, Film 20 & ''Episode ONE''"},{"sprecher":"Mareile Moeller","zusatz":"Filme / TV-Specials, Film 26 & ''Das scharlachrote Alibi''"}]},
+      {"rolle":"„Korn“","deutsch":[{"sprecher":"Otto Strecker","zusatz":"Serie"},{"sprecher":"Klaus Lochthove","zusatz":"Filme / TV-Specials, Film 13 & 20"},{"sprecher":"Otto Strecker","zusatz":"Filme / TV-Specials, Film 26"}]},
+      {"rolle":"Kanenori Waketa / „Rum“","deutsch":[{"sprecher":"Marko Bräutigam","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Shuichi Akai (FBI)","deutsch":[{"sprecher":"Uwe Jellinek","zusatz":"Serie, Staffel 3"},{"sprecher":"Tobias Kluckert","zusatz":"Serie, Folge 278"},{"sprecher":"Martin Kautz","zusatz":"Serie, Staffel 4–5"},{"sprecher":"Bernd Egger","zusatz":"Serie, ab Staffel 6"},{"sprecher":"Uwe Jellinek","zusatz":"Filme / TV-Specials, Film 18, 20 & ''Episode ONE''"},{"sprecher":"Martin Kautz","zusatz":"Filme / TV-Specials, Film 24 & ''Das scharlachrote Alibi''"},{"sprecher":"Bernd Egger","zusatz":"Filme / TV-Specials, Film 26"}]},
       {"rolle":"Jodie Starling / Jodie Saintemillion (FBI)","deutsch":[{"sprecher":"Victoria Sturm","zusatz":null}]},
-      {"rolle":"James Black (FBI)","deutsch":[{"sprecher":"Frank Glaubrecht","zusatz":"Staffel 4"},{"sprecher":"Dieter Memel","zusatz":"ab Staffel 5"},{"sprecher":"Dieter Memel","zusatz":null}]},
+      {"rolle":"James Black (FBI)","deutsch":[{"sprecher":"Frank Glaubrecht","zusatz":"Serie, Staffel 4"},{"sprecher":"Dieter Memel","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Dieter Memel","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"Hidemi Hondo / Rena Mizunashi / „Kir“ (CIA)","deutsch":[{"sprecher":"Sarah Riedel","zusatz":null}]},
-      {"rolle":"Andre Camel (FBI)","deutsch":[{"sprecher":"Hans-Eckart Eckhardt","zusatz":"Film 18, 20 & 24"},{"sprecher":"Marco Kröger","zusatz":"Film 26 & ''Das scharlachrote Alibi''"}]},
-      {"rolle":"Rei Furuya / Toru Amuro / „Bourbon“","deutsch":[{"sprecher":"Konrad Bösherz","zusatz":null}]},
-      {"rolle":"Yuya Kazami","deutsch":[{"sprecher":"Peter Flechtner","zusatz":null}]},
-      {"rolle":"Hiromitsu Morofushi / „Scotch“","deutsch":[{"sprecher":"Florian Clyde","zusatz":null}]},
+      {"rolle":"Andre Camel (FBI)","deutsch":[{"sprecher":"Hans-Eckart Eckhardt","zusatz":"Filme / TV-Specials, Film 18, 20 & 24"},{"sprecher":"Marco Kröger","zusatz":"Filme / TV-Specials, Film 26 & ''Das scharlachrote Alibi''"}]},
+      {"rolle":"Rei Furuya / Toru Amuro / „Bourbon“","deutsch":[{"sprecher":"Konrad Bösherz","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Yuya Kazami","deutsch":[{"sprecher":"Peter Flechtner","zusatz":"Filme / TV-Specials"}]},
+      {"rolle":"Hiromitsu Morofushi / „Scotch“","deutsch":[{"sprecher":"Florian Clyde","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"Kaito Kuroba / Kaito Kid","deutsch":[{"sprecher":"Julien Haggège","zusatz":null}]},
-      {"rolle":"Ginzo Nakamori","deutsch":[{"sprecher":"Frank-Otto Schenk","zusatz":"Staffel 1"},{"sprecher":"Olaf Reichmann","zusatz":"Staffel 3"},{"sprecher":"Sven Gerhardt","zusatz":"ab Staffel 5"},{"sprecher":"Olaf Reichmann","zusatz":"Film 3, 8 & 10"},{"sprecher":"Sven Gerhardt","zusatz":"Film 14, 19, 23 & 27"}]},
-      {"rolle":"Saguru Hakuba","deutsch":[{"sprecher":"Sebastian Schulz","zusatz":null},{"sprecher":"Konrad Bösherz","zusatz":null}]},
+      {"rolle":"Ginzo Nakamori","deutsch":[{"sprecher":"Frank-Otto Schenk","zusatz":"Serie, Staffel 1"},{"sprecher":"Olaf Reichmann","zusatz":"Serie, Staffel 3"},{"sprecher":"Sven Gerhardt","zusatz":"Serie, ab Staffel 5"},{"sprecher":"Olaf Reichmann","zusatz":"Filme / TV-Specials, Film 3, 8 & 10"},{"sprecher":"Sven Gerhardt","zusatz":"Filme / TV-Specials, Film 14, 19, 23 & 27"}]},
+      {"rolle":"Saguru Hakuba","deutsch":[{"sprecher":"Sebastian Schulz","zusatz":"Serie"},{"sprecher":"Konrad Bösherz","zusatz":"Filme / TV-Specials"}]},
       {"rolle":"Jirokichi Suzuki","deutsch":[{"sprecher":"Kaspar Eichel","zusatz":null}]}
     ] },
-    "Made in Abyss": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Made in Abyss": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Riko","deutsch":[{"sprecher":"Linda Fölster","zusatz":null}]},
       {"rolle":"Reg","deutsch":[{"sprecher":"Laurine Betz","zusatz":null}]},
       {"rolle":"Nanachi","deutsch":[{"sprecher":"Maximiliane Häcke","zusatz":null}]},
@@ -537,21 +544,21 @@
       {"rolle":"Bondrewd","deutsch":[{"sprecher":"Oliver Siebeck","zusatz":null}]},
       {"rolle":"Marulk","deutsch":[{"sprecher":"Jodie Blank","zusatz":null}]}
     ] },
-    "Maken-Ki": { "abgerufen": "2026-12-13", "abschnitt": "Synchronsprecher", "zeilen": [
+    "Maken-Ki": { "abgerufen": "2026-12-22", "abschnitt": "Synchronsprecher", "zeilen": [
       {"rolle":"Haruko Amaya","deutsch":[{"sprecher":"Leslie-Vanessa Lill","zusatz":null}]},
       {"rolle":"Takeru Ōyama","deutsch":[{"sprecher":"Jan Langer","zusatz":null}]},
       {"rolle":"Aki Nijō","deutsch":[{"sprecher":"Friederike Sipp","zusatz":null}]},
       {"rolle":"Inaho Kushiya","deutsch":[{"sprecher":"Lisa Dzyadyk","zusatz":null}]},
       {"rolle":"Akaya Kodai","deutsch":[{"sprecher":"Peter Lehn","zusatz":null}]}
     ] },
-    "Mob Psycho 100": { "abgerufen": "2026-12-13", "abschnitt": "Besetzung und Synchronisation", "zeilen": [
+    "Mob Psycho 100": { "abgerufen": "2026-12-22", "abschnitt": "Besetzung und Synchronisation", "zeilen": [
       {"rolle":"Shigeo Kageyama","deutsch":[{"sprecher":"Manuel Scheuernstuhl","zusatz":null}]},
       {"rolle":"Arataka Reigen","deutsch":[{"sprecher":"Pascal Breuer","zusatz":null}]},
       {"rolle":"Grübchen","deutsch":[{"sprecher":"Thomas Höricht","zusatz":null}]},
       {"rolle":"Ritsu Kageyama","deutsch":[{"sprecher":"Fabian Wittkowski","zusatz":null}]},
       {"rolle":"Teruki Hanazawa","deutsch":[{"sprecher":"Felix Mayer","zusatz":null}]}
     ] },
-    "Shakugan no Shana": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Shakugan no Shana": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"| Shana","deutsch":[{"sprecher":"Samina König","zusatz":null}]},
       {"rolle":"| Yūji Sakai","deutsch":[{"sprecher":"Tim Schwarzmaier","zusatz":null}]},
       {"rolle":"| Alastor","deutsch":[{"sprecher":"Ingo Albrecht","zusatz":null}]},
@@ -559,7 +566,7 @@
       {"rolle":"| Margery Daw","deutsch":[{"sprecher":"Katharina Schwarzmaier","zusatz":null}]},
       {"rolle":"| Marcocias","deutsch":[{"sprecher":"Hanns-Jörg Krumpholz","zusatz":null}]}
     ] },
-    "Mirai Nikki": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Mirai Nikki": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Yukiteru Amano","deutsch":[{"sprecher":"Constantin von Jascheroff","zusatz":null}]},
       {"rolle":"Yuno Gasai","deutsch":[{"sprecher":"Jodie Blank","zusatz":null}]},
       {"rolle":"Deus Ex Machina","deutsch":[{"sprecher":"Torsten Michaelis","zusatz":null}]},
@@ -574,14 +581,14 @@
       {"rolle":"Rea Amano","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":null}]},
       {"rolle":"Aru Akise","deutsch":[{"sprecher":"Carsten Otto","zusatz":null}]}
     ] },
-    "My-HiME": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "My-HiME": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Mai Tokiha","deutsch":[{"sprecher":"Leoni Oeffinger","zusatz":null}]},
       {"rolle":"Mikoto Minagi","deutsch":[{"sprecher":"Sabine Bohlmann","zusatz":null}]},
       {"rolle":"Natsuki Kuga","deutsch":[{"sprecher":"Katharina Schwarzmaier","zusatz":null}]},
       {"rolle":"Nao Yūki","deutsch":[{"sprecher":"Farina Brock","zusatz":null}]},
       {"rolle":"Miyu Greer","deutsch":[{"sprecher":"Melanie Manstein","zusatz":null}]}
     ] },
-    "Junjo Romantica": { "abgerufen": "2026-12-13", "abschnitt": "Synchronsprecher", "zeilen": [
+    "Junjo Romantica": { "abgerufen": "2026-12-22", "abschnitt": "Synchronsprecher", "zeilen": [
       {"rolle":"Misaki Takahashi","deutsch":[{"sprecher":"Ben Küch","zusatz":null}]},
       {"rolle":"Akihiko Usami","deutsch":[{"sprecher":"Tobias Brecklinghaus","zusatz":null}]},
       {"rolle":"Hiroki Kamijō","deutsch":[{"sprecher":"Christopher Kohn","zusatz":null}]},
@@ -590,7 +597,7 @@
       {"rolle":"Shinobu Takatsuki","deutsch":[{"sprecher":"Felix Mayer","zusatz":null}]},
       {"rolle":"Eri Aikawa","deutsch":[{"sprecher":"Dagmar Bittner","zusatz":null}]}
     ] },
-    "Kage no Jitsuryokusha ni Naritakute!": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Kage no Jitsuryokusha ni Naritakute!": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Cid Kagenō/Shadow","deutsch":[{"sprecher":"Benjamin Mereis","zusatz":null}]},
       {"rolle":"Claire Kagenō","deutsch":[{"sprecher":"Friederike Sipp","zusatz":null}]},
       {"rolle":"Alpha","deutsch":[{"sprecher":"Angelina Markiefka","zusatz":null}]},
@@ -604,7 +611,7 @@
       {"rolle":"Rose Oriana","deutsch":[{"sprecher":"Alina Freund","zusatz":null}]},
       {"rolle":"Iris Midgar","deutsch":[{"sprecher":"Maren Rainer","zusatz":null}]}
     ] },
-    "Chūnibyō Demo Koi ga Shitai!": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Chūnibyō Demo Koi ga Shitai!": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Rikka Takanashi","deutsch":[{"sprecher":"Marie Christin Morgenstern","zusatz":null}]},
       {"rolle":"Yūta Togashi","deutsch":[{"sprecher":"Christian Zeiger","zusatz":null}]},
       {"rolle":"Shinka Nibutani","deutsch":[{"sprecher":"Julia Meynen","zusatz":null}]},
@@ -616,7 +623,7 @@
       {"rolle":"Nanase Tsukumo","deutsch":[{"sprecher":"Silvia Mißbach","zusatz":null}]},
       {"rolle":"Satone Shichimiya","deutsch":[{"sprecher":"Jill Schulz","zusatz":null}]}
     ] },
-    "Dungeon ni Deai o Motomeru no wa Machigatteiru Darō ka": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Dungeon ni Deai o Motomeru no wa Machigatteiru Darō ka": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Bell Cranell","deutsch":[{"sprecher":"Patrick Keller","zusatz":"Staffel 1. (2015)"},{"sprecher":"Sam Bauer","zusatz":"OVA-Film (2016)"},{"sprecher":"Sam Bauer","zusatz":"Sword Oratoria (2017)"},{"sprecher":"Maximilian Belle","zusatz":"Film (2019)"},{"sprecher":"Maximilian Belle","zusatz":"Staffel 2. (2019)"},{"sprecher":"Maximilian Belle","zusatz":"Staffel 4. (2022)"}]},
       {"rolle":"Hestia","deutsch":[{"sprecher":"Katrin Heß","zusatz":"Staffel 1. (2015)"},{"sprecher":"Christiane Werk","zusatz":"OVA-Film (2016)"},{"sprecher":"Christiane Werk","zusatz":"Sword Oratoria (2017)"},{"sprecher":"Christiane Werk","zusatz":"Film (2019)"},{"sprecher":"Christiane Werk","zusatz":"Staffel 2. (2019)"},{"sprecher":"Christiane Werk","zusatz":"Staffel 4. (2022)"}]},
       {"rolle":"Aiz Wallenstein","deutsch":[{"sprecher":"Signe Zurmühlen","zusatz":"Staffel 1. (2015)"},{"sprecher":"Carolin Sophie Göbel","zusatz":"OVA-Film (2016)"},{"sprecher":"Carolin Sophie Göbel","zusatz":"Sword Oratoria (2017)"},{"sprecher":"Carolin Sophie Göbel","zusatz":"Film (2019)"},{"sprecher":"Carolin Sophie Göbel","zusatz":"Staffel 2. (2019)"}]},
@@ -635,7 +642,7 @@
       {"rolle":"Hephaistos","deutsch":[{"sprecher":"Milena Karas","zusatz":"Staffel 1. (2015)"},{"sprecher":"Katja Liebing","zusatz":"Staffel 2. (2019)"}]},
       {"rolle":"Ganesha","deutsch":[{"sprecher":"Mathias Kiel","zusatz":"Staffel 1. (2015)"},{"sprecher":"Mathias Kiel","zusatz":"Sword Oratoria (2017)"},{"sprecher":"Mathias Kiel","zusatz":"Staffel 2. (2019)"}]}
     ] },
-    "Fire Force": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Fire Force": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Shinra Kusakabe","deutsch":[{"sprecher":"Dennis Saemann","zusatz":null}]},
       {"rolle":"Akitaru Ōbi","deutsch":[{"sprecher":"Daniel Welbat","zusatz":null}]},
       {"rolle":"Takehisa Hinawa","deutsch":[{"sprecher":"Florian Clyde","zusatz":null}]},
@@ -644,7 +651,7 @@
       {"rolle":"Arthur Boyle","deutsch":[{"sprecher":"Amadeus Strobl","zusatz":null}]},
       {"rolle":"Tamaki Kotatsu","deutsch":[{"sprecher":"Marie Hinze","zusatz":null}]}
     ] },
-    "Given (Manga)": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Given (Manga)": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Mafuyu Sato","deutsch":[{"sprecher":"Nicolás Artajo","zusatz":null}]},
       {"rolle":"Ritsuka Uenoyama","deutsch":[{"sprecher":"Jannik Endemann","zusatz":null}]},
       {"rolle":"Haruki Nakayama","deutsch":[{"sprecher":"Rainer Fritzsche","zusatz":null}]},
@@ -658,7 +665,7 @@
       {"rolle":"Shizusumi Yagi","deutsch":[{"sprecher":"Tim Knauer","zusatz":null}]},
       {"rolle":"Ugetsu Murata","deutsch":[{"sprecher":"Jeffrey Wipprecht","zusatz":null}]}
     ] },
-    "One Piece (Anime)": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "One Piece (Anime)": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"''Erzähler''","deutsch":[{"sprecher":"Reinhard Brock","zusatz":"TV-Synchro, bis Folge 400, Film 1 & 9"},{"sprecher":"Andreas Wilde","zusatz":"TV-Synchro, Folge 401–558 & Specials"},{"sprecher":"Andreas Baum","zusatz":"TV-Synchro, Folge 559–779"},{"sprecher":"Markus Kästle","zusatz":"TV-Synchro, ab Folge 780"},{"sprecher":"Markus Kästle","zusatz":"Netflix-Synchro"}]},
       {"rolle":"Monkey D. Ruffy(Monkey D. Luffy)","deutsch":[{"sprecher":"Daniel Schlauch","zusatz":"TV-Synchro"},{"sprecher":"Daniel Schlauch","zusatz":"Netflix-Synchro"},{"sprecher":"Lara Schmidt","zusatz":"Netflix-Synchro, Kind"}]},
       {"rolle":"Lorenor Zorro(Roronoa Zoro)","deutsch":[{"sprecher":"Philipp Brammer","zusatz":"TV-Synchro, bis Folge 400 & bis Film 11"},{"sprecher":"Uwe Thomsen","zusatz":"TV-Synchro, ab Folge 401 & ab Film 12"},{"sprecher":"Anja Taborsky","zusatz":"TV-Synchro, Kind; ab Folge 1059"},{"sprecher":"Uwe Thomsen","zusatz":"Netflix-Synchro"},{"sprecher":"Angelina Markiefka","zusatz":"Netflix-Synchro, Kind"}]},
@@ -765,14 +772,14 @@
       {"rolle":"Caesar Crown","deutsch":[{"sprecher":"Robinson Reichel","zusatz":"TV-Synchro, Serie"},{"sprecher":"Cyril Geffcken","zusatz":"TV-Synchro, Specials"}]},
       {"rolle":"Vinsmoke Jajji","deutsch":[{"sprecher":"Jacques Breuer","zusatz":"TV-Synchro"}]}
     ] },
-    "Persona 5: The Animation": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Persona 5: The Animation": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Ren Amamiya","deutsch":[{"sprecher":"Felix Mayer","zusatz":null}]},
       {"rolle":"Sojiro Sakura","deutsch":[{"sprecher":"Josef Vossenkuhl","zusatz":null}]},
       {"rolle":"Morgana","deutsch":[{"sprecher":"Rieke Werner","zusatz":null}]},
       {"rolle":"Anne Takamaki","deutsch":[{"sprecher":"Ilena Gwisdalla","zusatz":null}]},
       {"rolle":"Ryūji Sakamoto","deutsch":[{"sprecher":"Julian Manuel","zusatz":null}]}
     ] },
-    "Sengoku Basara": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Sengoku Basara": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Date Masamune","deutsch":[{"sprecher":"Niels Kurvin","zusatz":null}]},
       {"rolle":"Sanada Yukimura","deutsch":[{"sprecher":"Ralph Kretschmar","zusatz":null}]},
       {"rolle":"Maeda Keiji","deutsch":[{"sprecher":"Benno Lehmann","zusatz":null}]},
@@ -785,13 +792,13 @@
       {"rolle":"Matsu Maeda","deutsch":[{"sprecher":"Tabea Börner","zusatz":null}]},
       {"rolle":"Nagamasa Azai","deutsch":[{"sprecher":"Philipp Richter","zusatz":null}]}
     ] },
-    "Yama no Susume": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Yama no Susume": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Aoi","deutsch":[{"sprecher":"Lara Wurmer","zusatz":null}]},
       {"rolle":"Hinata","deutsch":[{"sprecher":"Patricia Strasburger","zusatz":null}]},
       {"rolle":"Kaede","deutsch":[{"sprecher":"Marie-Jeanne Widera","zusatz":null}]},
       {"rolle":"Kokona","deutsch":[{"sprecher":"Lisa Dzyadyk","zusatz":null}]}
     ] },
-    "The Dangers in My Heart": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "The Dangers in My Heart": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Anna Yamada","deutsch":[{"sprecher":"Peggy-Sue Emmler","zusatz":null}]},
       {"rolle":"Kyōtarō Ichikawa","deutsch":[{"sprecher":"Sebastian Fitzner","zusatz":null}]},
       {"rolle":"Honoka Hara","deutsch":[{"sprecher":"Emilia Raschewski","zusatz":null}]},
@@ -806,14 +813,14 @@
       {"rolle":"Kana Ichikawa","deutsch":[{"sprecher":"Jana Dunja Gries","zusatz":null}]},
       {"rolle":"Nikorigawa","deutsch":[{"sprecher":"Vincent Fallow","zusatz":null}]}
     ] },
-    "K Project": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "K Project": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Yashiro Isana","deutsch":[{"sprecher":"Nicolás Artajo","zusatz":null}]},
       {"rolle":"Kurō Yatogami","deutsch":[{"sprecher":"Arne Stephan","zusatz":null}]},
       {"rolle":"Mikoto Suō","deutsch":[{"sprecher":"Tobias Brecklinghaus","zusatz":null}]},
       {"rolle":"Neko","deutsch":[{"sprecher":"Patricia Strasburger","zusatz":null}]},
       {"rolle":"Reisi Munakata","deutsch":[{"sprecher":"Norman Matt","zusatz":null}]}
     ] },
-    "Trinity Seven: 7-nin no Masho Tsukai": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Trinity Seven: 7-nin no Masho Tsukai": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Arata Kasuga","deutsch":[{"sprecher":"Patrick Keller","zusatz":"Anime"}]},
       {"rolle":"Hijiri Kasuga","deutsch":[{"sprecher":"Moira May","zusatz":"Anime"}]},
       {"rolle":"Sora","deutsch":[{"sprecher":"Katrin Heß","zusatz":"Anime"}]},
@@ -827,7 +834,7 @@
       {"rolle":"Selina Sherlock","deutsch":[{"sprecher":"Winnie Brandes","zusatz":"Anime"}]},
       {"rolle":"Schulleiter","deutsch":[{"sprecher":"Markus Haase","zusatz":"Anime"}]}
     ] },
-    "Kaguya-sama: Love is War": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Kaguya-sama: Love is War": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Kaguya Shinomiya","deutsch":[{"sprecher":"Amelie Plaas-Link","zusatz":null}]},
       {"rolle":"Miyuki Shirogane","deutsch":[{"sprecher":"Dirk Petrick","zusatz":null}]},
       {"rolle":"Chika Fujiwara","deutsch":[{"sprecher":"Rieke Werner","zusatz":null}]},
@@ -839,7 +846,7 @@
       {"rolle":"Miko Iino","deutsch":[{"sprecher":"Paulina Bachmann","zusatz":null}]},
       {"rolle":"Erzähler","deutsch":[{"sprecher":"Bernd Egger","zusatz":null}]}
     ] },
-    "The Quintessential Quintuplets": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "The Quintessential Quintuplets": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Fūtarō Uesugi","deutsch":[{"sprecher":"Amadeus Strobl","zusatz":null}]},
       {"rolle":"Ichika Nakano","deutsch":[{"sprecher":"Lisa Braun","zusatz":null}]},
       {"rolle":"Nino Nakano","deutsch":[{"sprecher":"Christina Wöllner","zusatz":null}]},
@@ -849,7 +856,7 @@
       {"rolle":"Raiha Uesugi","deutsch":[{"sprecher":"Saskia Glück","zusatz":null}]},
       {"rolle":"Isanari Uesugi","deutsch":[{"sprecher":"Dirk Bublies","zusatz":null}]}
     ] },
-    "Record of Ragnarok": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Record of Ragnarok": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Brünhild","deutsch":[{"sprecher":"Shandra Schadt","zusatz":null}]},
       {"rolle":"Göll","deutsch":[{"sprecher":"Laura Jenni","zusatz":null}]},
       {"rolle":"Heimdall","deutsch":[{"sprecher":"Benedikt Gutjan","zusatz":null}]},
@@ -865,7 +872,7 @@
       {"rolle":"Heracles","deutsch":[{"sprecher":"Christopher Kussin","zusatz":null}]},
       {"rolle":"Jack the Ripper","deutsch":[{"sprecher":"Christian Weygand","zusatz":null}]}
     ] },
-    "Kusuriya no Hitorigoto": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Kusuriya no Hitorigoto": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Maomao","deutsch":[{"sprecher":"Julia Fölster","zusatz":null}]},
       {"rolle":"Jinshi","deutsch":[{"sprecher":"Malte Meibauer","zusatz":null}]},
       {"rolle":"Kaiser","deutsch":[{"sprecher":"Mike Olsowski","zusatz":null}]},
@@ -887,7 +894,7 @@
       {"rolle":"Basen","deutsch":[{"sprecher":"Janek Schächter","zusatz":null}]},
       {"rolle":"Rakan","deutsch":[{"sprecher":"Robin Borsch","zusatz":null}]}
     ] },
-    "Black Clover": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Black Clover": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Asta","deutsch":[{"sprecher":"Maximilian Artajo","zusatz":null}]},
       {"rolle":"Noelle Silva","deutsch":[{"sprecher":"Jodie Blank","zusatz":null}]},
       {"rolle":"Yuno","deutsch":[{"sprecher":"Jannik Endemann","zusatz":null}]},
@@ -899,7 +906,7 @@
       {"rolle":"Charmy Pappitson","deutsch":[{"sprecher":"Peggy Pollow","zusatz":null}]},
       {"rolle":"Zora Ideale","deutsch":[{"sprecher":"Sebastian Christoph Jacob","zusatz":null}]}
     ] },
-    "Yōjo Senki": { "abgerufen": "2026-12-13", "abschnitt": "Synchronsprecher", "zeilen": [
+    "Yōjo Senki": { "abgerufen": "2026-12-22", "abschnitt": "Synchronsprecher", "zeilen": [
       {"rolle":"Tanya (von) Degretschow / Tanya (von) Degurechaff","deutsch":[{"sprecher":"Mayke Dähn","zusatz":null}]},
       {"rolle":"Viktoriya Ivanovna „Visha“ Serebryakov","deutsch":[{"sprecher":"Katharina von Daake","zusatz":null}]},
       {"rolle":"Hans von Zettour","deutsch":[{"sprecher":"Dirk Hardegen","zusatz":null}]},
@@ -910,7 +917,7 @@
       {"rolle":"Reiner Neumann / Rhiner Neumann","deutsch":[{"sprecher":"Stefan Lehnen","zusatz":null}]},
       {"rolle":"Warren Grantz / Vooren Glanz","deutsch":[{"sprecher":"Arne Hörmann","zusatz":null}]}
     ] },
-    "Dr. Stone": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Dr. Stone": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Senku Ishigami","deutsch":[{"sprecher":"Tim Schwarzmaier","zusatz":null}]},
       {"rolle":"Chrome","deutsch":[{"sprecher":"Julian Tennstedt","zusatz":null}]},
       {"rolle":"Ginro","deutsch":[{"sprecher":"Sebastian Fitzner","zusatz":null}]},
@@ -929,7 +936,7 @@
       {"rolle":"Minami Hokutouzai","deutsch":[{"sprecher":"Giuliana Jakobeit","zusatz":null}]},
       {"rolle":"Ryūsui Nanami","deutsch":[{"sprecher":"René Dawn-Claude","zusatz":null}]}
     ] },
-    "Beyblade Burst": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Beyblade Burst": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Valt Aoi","deutsch":[{"sprecher":"Sebastian Fitzner","zusatz":null}]},
       {"rolle":"Shu Kurenai","deutsch":[{"sprecher":"Bastian Sierich","zusatz":null}]},
       {"rolle":"Daigo Kurogami","deutsch":[{"sprecher":"David Weyl","zusatz":null}]},
@@ -939,7 +946,7 @@
       {"rolle":"Phi","deutsch":[{"sprecher":"Armin Schlagwein","zusatz":null}]},
       {"rolle":"Hoji Konda","deutsch":[{"sprecher":"Christopher Kohn","zusatz":null}]}
     ] },
-    "Blue Box (Manga)": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Blue Box (Manga)": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Taiki Inomata","deutsch":[{"sprecher":"Tom Raczko","zusatz":null}]},
       {"rolle":"Chinatsu Kano","deutsch":[{"sprecher":"Sabrina Schwarz","zusatz":null}]},
       {"rolle":"Hina Chōno","deutsch":[{"sprecher":"Julia Bautz","zusatz":null}]},
@@ -947,27 +954,27 @@
       {"rolle":"Kengo Haryū","deutsch":[{"sprecher":"Konrad Bösherz","zusatz":null}]},
       {"rolle":"Ayame Moriya","deutsch":[{"sprecher":"Enya-Maria Stewen","zusatz":null}]}
     ] },
-    "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechū": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechū": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Arc Lalatoya","deutsch":[{"sprecher":"Julian Tennstedt","zusatz":null}]},
       {"rolle":"Ariane Glenys Maple","deutsch":[{"sprecher":"Moira May","zusatz":null}]},
       {"rolle":"Ponta","deutsch":[{"sprecher":"Ness Gerung","zusatz":null}]},
       {"rolle":"Chiyome","deutsch":[{"sprecher":"Magdalena Höfner","zusatz":null}]},
       {"rolle":"Yuriarna Merol Melissa Rhoden Olav","deutsch":[{"sprecher":"Sabrina Schwarz","zusatz":null}]}
     ] },
-    "Gans im Glück": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
-      {"rolle":"Peng","deutsch":[{"sprecher":"Markus Pfeiffer","zusatz":null},{"sprecher":"Rainer Doering","zusatz":null}]},
-      {"rolle":"Lissy","deutsch":[{"sprecher":"Marcia von Rebay","zusatz":null},{"sprecher":"Olivia Büschken","zusatz":null}]},
-      {"rolle":"Lucky","deutsch":[{"sprecher":"Norman Endres","zusatz":null},{"sprecher":"Patrick Keller","zusatz":null}]},
-      {"rolle":"Banzou","deutsch":[{"sprecher":"Oliver Stritzel","zusatz":null},{"sprecher":"Ingo Albrecht","zusatz":null}]},
-      {"rolle":"Bing","deutsch":[{"sprecher":"Reinhard Scheunemann","zusatz":null},{"sprecher":"Frank Kirschgens","zusatz":null}]},
-      {"rolle":"Carl","deutsch":[{"sprecher":"Thomas Wenke","zusatz":null},{"sprecher":"Klaus-Peter Grap","zusatz":null}]},
-      {"rolle":"Larry","deutsch":[{"sprecher":"Erich Ludwig","zusatz":null},{"sprecher":"Hans-Eckart Eckhardt","zusatz":null}]},
-      {"rolle":"Jingjing","deutsch":[{"sprecher":"Laura Maire","zusatz":null},{"sprecher":"Cathlen Gawlich","zusatz":null}]},
-      {"rolle":"Gustl (Giles)","deutsch":[{"sprecher":"Christian Tramitz","zusatz":null},{"sprecher":"Michael Ernst","zusatz":null}]},
-      {"rolle":"Franzl (Frazier)","deutsch":[{"sprecher":"William Cohn","zusatz":null},{"sprecher":"Dirk Stollberg","zusatz":null}]},
-      {"rolle":"Edna","deutsch":[{"sprecher":"Bettina Redlich","zusatz":null},{"sprecher":"Antje Thiele","zusatz":null}]}
+    "Gans im Glück": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Peng","deutsch":[{"sprecher":"Markus Pfeiffer","zusatz":"Kino"},{"sprecher":"Rainer Doering","zusatz":"Netflix"}]},
+      {"rolle":"Lissy","deutsch":[{"sprecher":"Marcia von Rebay","zusatz":"Kino"},{"sprecher":"Olivia Büschken","zusatz":"Netflix"}]},
+      {"rolle":"Lucky","deutsch":[{"sprecher":"Norman Endres","zusatz":"Kino"},{"sprecher":"Patrick Keller","zusatz":"Netflix"}]},
+      {"rolle":"Banzou","deutsch":[{"sprecher":"Oliver Stritzel","zusatz":"Kino"},{"sprecher":"Ingo Albrecht","zusatz":"Netflix"}]},
+      {"rolle":"Bing","deutsch":[{"sprecher":"Reinhard Scheunemann","zusatz":"Kino"},{"sprecher":"Frank Kirschgens","zusatz":"Netflix"}]},
+      {"rolle":"Carl","deutsch":[{"sprecher":"Thomas Wenke","zusatz":"Kino"},{"sprecher":"Klaus-Peter Grap","zusatz":"Netflix"}]},
+      {"rolle":"Larry","deutsch":[{"sprecher":"Erich Ludwig","zusatz":"Kino"},{"sprecher":"Hans-Eckart Eckhardt","zusatz":"Netflix"}]},
+      {"rolle":"Jingjing","deutsch":[{"sprecher":"Laura Maire","zusatz":"Kino"},{"sprecher":"Cathlen Gawlich","zusatz":"Netflix"}]},
+      {"rolle":"Gustl (Giles)","deutsch":[{"sprecher":"Christian Tramitz","zusatz":"Kino"},{"sprecher":"Michael Ernst","zusatz":"Netflix"}]},
+      {"rolle":"Franzl (Frazier)","deutsch":[{"sprecher":"William Cohn","zusatz":"Kino"},{"sprecher":"Dirk Stollberg","zusatz":"Netflix"}]},
+      {"rolle":"Edna","deutsch":[{"sprecher":"Bettina Redlich","zusatz":"Kino"},{"sprecher":"Antje Thiele","zusatz":"Netflix"}]}
     ] },
-    "Die Legende des Kung Fu Kaninchens": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Die Legende des Kung Fu Kaninchens": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Tutu","deutsch":[{"sprecher":"Tim Knauer","zusatz":null}]},
       {"rolle":"Peony","deutsch":[{"sprecher":"Kristina von Weltzien","zusatz":null}]},
       {"rolle":"Slash","deutsch":[{"sprecher":"Erik Schäffler","zusatz":null}]},
@@ -977,14 +984,16 @@
       {"rolle":"Herzchen","deutsch":[{"sprecher":"Dagmar Dreke","zusatz":null}]},
       {"rolle":"Schnucki","deutsch":[{"sprecher":"Hanns-Jörg Krumpholz","zusatz":null}]}
     ] },
-    "Es war einmal … Entdecker und Erfinder": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Es war einmal … Entdecker und Erfinder": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Maestro","deutsch":[{"sprecher":"Hans-Werner Bussinger","zusatz":null}]},
       {"rolle":"Pierrot","deutsch":[{"sprecher":"Frank Schröder","zusatz":null}]},
       {"rolle":"Pierette","deutsch":[{"sprecher":"Bettina Weiß","zusatz":null}]},
+      {"rolle":"Psi","deutsch":[{"sprecher":"Bianca Krahl","zusatz":null}]},
       {"rolle":"Giftzwerg","deutsch":[{"sprecher":"Wilfried Herbst","zusatz":null}]},
-      {"rolle":"Dickie","deutsch":[{"sprecher":"Jörg Döring","zusatz":null},{"sprecher":"Thomas Petruo ''(eine Episode)''","zusatz":null}]}
+      {"rolle":"Dickie","deutsch":[{"sprecher":"Jörg Döring","zusatz":null},{"sprecher":"Thomas Petruo ''(eine Episode)''","zusatz":null}]},
+      {"rolle":"Dicknase","deutsch":[{"sprecher":"Tilo Schmitz","zusatz":null}]}
     ] },
-    "M.A.S.K.": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "M.A.S.K.": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Miles Mayhem","deutsch":[{"sprecher":"Norbert Gastell","zusatz":"1. Stimme"},{"sprecher":"Manfred Erdmann","zusatz":"2. Stimme"}]},
       {"rolle":"Cliff Dagger","deutsch":[{"sprecher":"Manfred Erdmann","zusatz":"1. Stimme"},{"sprecher":"Gernot Duda","zusatz":"2. Stimme"}]},
       {"rolle":"T-Bob","deutsch":[{"sprecher":"Michael Rüth","zusatz":null}]},
@@ -1005,7 +1014,7 @@
       {"rolle":"Floyd Malloy","deutsch":[{"sprecher":"Michael Christian","zusatz":null}]},
       {"rolle":"Maximus Mayhem","deutsch":[{"sprecher":"Alexander Allerson","zusatz":null}]}
     ] },
-    "Oh! My Goddess": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Oh! My Goddess": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Belldandy","deutsch":[{"sprecher":"Melanie Hinze","zusatz":null}]},
       {"rolle":"Kei'ichi Morisato","deutsch":[{"sprecher":"Robin Kahnmeyer","zusatz":null}]},
       {"rolle":"Urd","deutsch":[{"sprecher":"Diana Borgwardt","zusatz":null}]},
@@ -1014,14 +1023,15 @@
       {"rolle":"Lind","deutsch":[{"sprecher":"Giuliana Jakobeit","zusatz":null}]},
       {"rolle":"Megumi Morisatio","deutsch":[{"sprecher":"Maria Koschny","zusatz":null}]}
     ] },
-    "Shaolin Wuzang": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Shaolin Wuzang": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Hua","deutsch":[{"sprecher":"Katharina Berthold","zusatz":null}]},
       {"rolle":"Tang","deutsch":[{"sprecher":"David Lütgenhorst","zusatz":null}]},
       {"rolle":"Cheng","deutsch":[{"sprecher":"Johannes Wolko","zusatz":null}]}
     ] },
-    "Sword Art Online": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Sword Art Online": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Kazuto „Kirito“ Kirigaya","deutsch":[{"sprecher":"Patrick Keller","zusatz":null}]},
       {"rolle":"Asuna Yūki","deutsch":[{"sprecher":"Denise Monteiro","zusatz":"Staffel 1–2, Film 1–2"}]},
+      {"rolle":"Asuna Yūki","deutsch":[{"sprecher":"Lisa May-Mitsching","zusatz":"Staffel 3, ab Film 3"}]},
       {"rolle":"Akihiko Kayaba","deutsch":[{"sprecher":"Torsten Michaelis","zusatz":null}]},
       {"rolle":"Heathcliff","deutsch":[{"sprecher":"Gilles Karolyi","zusatz":null}]},
       {"rolle":"Suguha „Leafa“ Kirigaya","deutsch":[{"sprecher":"Julia Meynen","zusatz":null}]},
@@ -1030,6 +1040,8 @@
       {"rolle":"Andrew Gilbert „Agil“ Mills","deutsch":[{"sprecher":"Dirk Hardegen","zusatz":null}]},
       {"rolle":"Rika „Lisbeth“ Shinozaki","deutsch":[{"sprecher":"Nina Amerschläger","zusatz":null}]},
       {"rolle":"Keiko „Silica“ Ayano","deutsch":[{"sprecher":"Clara Dolny","zusatz":"1. Stimme"}]},
+      {"rolle":"Keiko „Silica“ Ayano","deutsch":[{"sprecher":"Sarah Madeleine Tusk","zusatz":"2. Stimme"}]},
+      {"rolle":"Keiko „Silica“ Ayano","deutsch":[{"sprecher":"Helen Blaschke","zusatz":"3. Stimme"}]},
       {"rolle":"Nobuyuki „Oberon“ Sugou","deutsch":[{"sprecher":"Peter Lehn","zusatz":null}]},
       {"rolle":"Shino „Sinon“ Asada","deutsch":[{"sprecher":"Jennifer Weiß","zusatz":null}]},
       {"rolle":"Yuuki Konno","deutsch":[{"sprecher":"Nicole Hise","zusatz":null}]},
@@ -1040,17 +1052,17 @@
       {"rolle":"Vassago „PoH“ Cassals","deutsch":[{"sprecher":"Wolfgang Wagner","zusatz":null}]},
       {"rolle":"Gabriel „Subtilizer“ Miller","deutsch":[{"sprecher":"Karlo Hackenberger","zusatz":null}]}
     ] },
-    "Tsuki ga Kirei": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Tsuki ga Kirei": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Kotarō Azumi","deutsch":[{"sprecher":"Daniel Kirchberger","zusatz":null}]},
       {"rolle":"Akane Mizuno","deutsch":[{"sprecher":"Josephine Martz","zusatz":null}]},
       {"rolle":"Chinatsu Nishio","deutsch":[{"sprecher":"Malin Steffen","zusatz":null}]},
       {"rolle":"Takumi Hira","deutsch":[{"sprecher":"Julian-Elias Henneberg","zusatz":null}]}
     ] },
-    "Unterm Wolkenhimmel": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Unterm Wolkenhimmel": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Tenka Kumō","deutsch":[{"sprecher":"Benedikt Gutjan","zusatz":null}]},
       {"rolle":"Soramaru Kumō","deutsch":[{"sprecher":"Felix Mayer","zusatz":null}]}
     ] },
-    "Watashi no Shiawase na Kekkon": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Watashi no Shiawase na Kekkon": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Miyo Saimori","deutsch":[{"sprecher":"Laura Maire","zusatz":null}]},
       {"rolle":"Kiyoka Kudo","deutsch":[{"sprecher":"Patrick Roche","zusatz":null}]},
       {"rolle":"Yurie","deutsch":[{"sprecher":"Alisa-Palmer Stoll","zusatz":null}]},
@@ -1061,7 +1073,7 @@
       {"rolle":"Kanoko Saimori","deutsch":[{"sprecher":"Sonja Reichelt","zusatz":null}]},
       {"rolle":"Shinichi Saimori","deutsch":[{"sprecher":"Stefan Lehnen","zusatz":null}]}
     ] },
-    "Yuna & Stitch": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Yuna & Stitch": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Stitch / Experiment 626","deutsch":[{"sprecher":"James Gardiner","zusatz":null}]},
       {"rolle":"Yuna","deutsch":[{"sprecher":"Luisa Wietzorek","zusatz":null}]},
       {"rolle":"Dr. Jamba Jookiba","deutsch":[{"sprecher":"Roland Hemmo","zusatz":null}]},
@@ -1073,7 +1085,7 @@
       {"rolle":"Sasha","deutsch":[{"sprecher":"Esra Vural","zusatz":null}]},
       {"rolle":"Tigerlily Sakai","deutsch":[{"sprecher":"Nicole Hannak","zusatz":null}]}
     ] },
-    "Z wie Zorro": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Z wie Zorro": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Diego de La Vega/Zorro","deutsch":[{"sprecher":"David Nathan","zusatz":null}]},
       {"rolle":"Lolita Prideaux","deutsch":[{"sprecher":"Melanie Hinze","zusatz":null}]},
       {"rolle":"Bernard/Zorro Jr.","deutsch":[{"sprecher":"Fabian Schwab","zusatz":null}]},
@@ -1088,7 +1100,7 @@
       {"rolle":"Señor Capital","deutsch":[{"sprecher":"Wolf Rüdiger Reutermann","zusatz":null}]},
       {"rolle":"Generalgouverneur","deutsch":[{"sprecher":"Herbert-Günther Schmidtke","zusatz":null}]}
     ] },
-    "AIKa": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "AIKa": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Aika Sumeragi","deutsch":[{"sprecher":"Simone Kloss","zusatz":null}]},
       {"rolle":"B.A. Bandora","deutsch":[{"sprecher":"Stefan Rieger","zusatz":null}]},
       {"rolle":"Gasto Turbolance","deutsch":[{"sprecher":"Bruno Niederprüm","zusatz":null}]},
@@ -1097,19 +1109,24 @@
       {"rolle":"Nena Hagen","deutsch":[{"sprecher":"Adeline Schebesch","zusatz":null}]},
       {"rolle":"Rion Aida","deutsch":[{"sprecher":"Christine Schlembach","zusatz":null}]}
     ] },
-    "Bullet/Bullet": { "abgerufen": "2026-12-13", "abschnitt": "Besetzung und Synchronisation", "zeilen": [
+    "Bullet/Bullet": { "abgerufen": "2026-12-22", "abschnitt": "Besetzung und Synchronisation", "zeilen": [
       {"rolle":"Gear","deutsch":[{"sprecher":"Alexander Merbeth","zusatz":null}]},
+      {"rolle":"Navi","deutsch":[{"sprecher":"Annika Tenter","zusatz":null}]},
       {"rolle":"Shirokuma","deutsch":[{"sprecher":"Tetje Mierendorf","zusatz":null}]},
       {"rolle":"Noah","deutsch":[{"sprecher":"Merete Brettschneider","zusatz":null}]},
       {"rolle":"Qu-0213 Schwester Nosa","deutsch":[{"sprecher":"Emily Seubert","zusatz":null}]},
       {"rolle":"Qu-0213 Schwester Kau","deutsch":[{"sprecher":"Jana Dunja Gries","zusatz":null}]},
       {"rolle":"Qu-0213 Bruder Naka","deutsch":[{"sprecher":"Toni Michael Sattler","zusatz":null}]},
       {"rolle":"Qu-0213 Oma Ay","deutsch":[{"sprecher":"Ulrike Johannson","zusatz":null}]},
+      {"rolle":"Dinner","deutsch":[{"sprecher":"Elisa Pioch","zusatz":null}]},
       {"rolle":"Barrel","deutsch":[{"sprecher":"Vincent Fallow","zusatz":null}]},
       {"rolle":"Brunch","deutsch":[{"sprecher":"Jennifer Böttcher","zusatz":null}]},
+      {"rolle":"Lunch","deutsch":[{"sprecher":"Jennifer Böttcher","zusatz":null}]},
       {"rolle":"Emma","deutsch":[{"sprecher":"Daniela Reidies","zusatz":null}]},
       {"rolle":"Gotcha","deutsch":[{"sprecher":"Tim Kreuer","zusatz":null}]},
+      {"rolle":"Lynn","deutsch":[{"sprecher":"Jannika Jira","zusatz":null}]},
       {"rolle":"Lisa","deutsch":[{"sprecher":"Nina Witt","zusatz":null}]},
+      {"rolle":"Tsuyako","deutsch":[{"sprecher":"Anna Psurek","zusatz":null}]},
       {"rolle":"Mari","deutsch":[{"sprecher":"Jamila Boukhers","zusatz":null}]},
       {"rolle":"Will","deutsch":[{"sprecher":"Flemming Stein","zusatz":null}]},
       {"rolle":"Professor Ching","deutsch":[{"sprecher":"Frank Jordan","zusatz":null}]},
@@ -1125,12 +1142,14 @@
       {"rolle":"Petit","deutsch":[{"sprecher":"Kaya Malin Kröger","zusatz":null}]},
       {"rolle":"Damper","deutsch":[{"sprecher":"Erik Schäffler","zusatz":null}]},
       {"rolle":"Chief","deutsch":[{"sprecher":"Oliver Warsitz","zusatz":null}]},
+      {"rolle":"Yamada Country Club","deutsch":[{"sprecher":"Oliver Warsitz","zusatz":null}]},
+      {"rolle":"DJ TJ","deutsch":[{"sprecher":"Walter Wigand","zusatz":null}]},
       {"rolle":"Crying Man","deutsch":[{"sprecher":"Patrick Bach","zusatz":null}]},
       {"rolle":"Verhandlungsführer","deutsch":[{"sprecher":"Nils Rieke","zusatz":null}]},
       {"rolle":"Vorsitzender","deutsch":[{"sprecher":"Christian Rudolf","zusatz":null}]},
       {"rolle":"Computerstimme","deutsch":[{"sprecher":"Cosima Ertl","zusatz":null}]}
     ] },
-    "Ajin – Demi-Human": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Ajin – Demi-Human": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Kei Nagai","deutsch":[{"sprecher":"Patrick Baehr","zusatz":null}]},
       {"rolle":"Izumi Shimomura","deutsch":[{"sprecher":"Nicole Hannak","zusatz":null}]},
       {"rolle":"Kaito","deutsch":[{"sprecher":"Till Völger","zusatz":null}]},
@@ -1140,7 +1159,7 @@
       {"rolle":"Eriko Nagai","deutsch":[{"sprecher":"Anna Gamburg","zusatz":null}]},
       {"rolle":"Ikuya Ogura","deutsch":[{"sprecher":"Tim Moeseritz","zusatz":null}]}
     ] },
-    "Guǐmì zhī zhǔ": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Guǐmì zhī zhǔ": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Klein Moretti","deutsch":[{"sprecher":"Toni Michael Sattler","zusatz":null}]},
       {"rolle":"Melissa Moretti","deutsch":[{"sprecher":"Sarah Madeleine Tusk","zusatz":null}]},
       {"rolle":"Dunn Smith","deutsch":[{"sprecher":"Achim Buch","zusatz":null}]},
@@ -1149,7 +1168,7 @@
       {"rolle":"Daly Simone","deutsch":[{"sprecher":"Nina Witt","zusatz":null}]},
       {"rolle":"Leonard Mitchell","deutsch":[{"sprecher":"Alexander Merbeth","zusatz":null}]}
     ] },
-    "Code Geass: Lelouch of the Rebellion": { "abgerufen": "2026-12-13", "abschnitt": "Synchronisation", "zeilen": [
+    "Code Geass: Lelouch of the Rebellion": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
       {"rolle":"Lelouch vi Britannia/Lamperouge","deutsch":[{"sprecher":"Nico Sablik","zusatz":null}]},
       {"rolle":"Suzaku Kururugi","deutsch":[{"sprecher":"Konrad Bösherz","zusatz":null}]},
       {"rolle":"C.C.","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":null}]},
@@ -1164,10 +1183,12 @@
       {"rolle":"Kaname Ougi","deutsch":[{"sprecher":"Markus Pfeiffer","zusatz":null}]},
       {"rolle":"Jeremiah Gottwald","deutsch":[{"sprecher":"Marcus Off","zusatz":null}]},
       {"rolle":"Villetta Nu","deutsch":[{"sprecher":"Katrin Zimmermann","zusatz":null}]},
+      {"rolle":"Alicia Lohmeyer","deutsch":[{"sprecher":"Sabine Jaeger","zusatz":null}]},
       {"rolle":"Lloyd Asplund","deutsch":[{"sprecher":"Stefan Staudinger","zusatz":null}]},
       {"rolle":"Cecile Croomy","deutsch":[{"sprecher":"Marie Bierstedt","zusatz":null}]},
       {"rolle":"Kyoshiro Toudou","deutsch":[{"sprecher":"Jaron Löwenberg","zusatz":null}]},
       {"rolle":"Nina Einstein","deutsch":[{"sprecher":"Manja Doering","zusatz":null}]},
+      {"rolle":"Nagisa Chiba","deutsch":[{"sprecher":"Manja Doering","zusatz":null}]},
       {"rolle":"Rakshata Chawla","deutsch":[{"sprecher":"Silvia Mißbach","zusatz":null}]},
       {"rolle":"Diethard Ried","deutsch":[{"sprecher":"Peter Reinhardt","zusatz":null}]},
       {"rolle":"Charles zi Britannia","deutsch":[{"sprecher":"Oliver Stritzel","zusatz":null}]},
@@ -1178,6 +1199,7 @@
       {"rolle":"Euphemia li Britannia","deutsch":[{"sprecher":"Jill Schulz","zusatz":null}]},
       {"rolle":"Odysseus eu Britannia","deutsch":[{"sprecher":"Jan Kurbjuweit","zusatz":null}]},
       {"rolle":"Kaguya Sumeragi","deutsch":[{"sprecher":"Marie-Luise Schramm","zusatz":null}]},
+      {"rolle":"V.V.","deutsch":[{"sprecher":"Marie-Luise Schramm","zusatz":null}]},
       {"rolle":"Andreas Darlton","deutsch":[{"sprecher":"Axel Lutter","zusatz":null}]},
       {"rolle":"Bartley Aspirus","deutsch":[{"sprecher":"Stefan Gossler","zusatz":null}]},
       {"rolle":"Sayoko Shinozaki","deutsch":[{"sprecher":"Heike Beeck","zusatz":null}]},
@@ -1192,6 +1214,162 @@
       {"rolle":"Luciano Bradley","deutsch":[{"sprecher":"Gerald Schaale","zusatz":null}]},
       {"rolle":"Bismarck Waldstein","deutsch":[{"sprecher":"Tilo Schmitz","zusatz":null}]},
       {"rolle":"Kanon Maldini","deutsch":[{"sprecher":"Karlo Hackenberger","zusatz":null}]}
+    ] },
+    "Pororo: The Racing Adventure": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Pororo","deutsch":[{"sprecher":"Esther Brandt","zusatz":null}]},
+      {"rolle":"Eddy","deutsch":[{"sprecher":"Patrick Mölleken","zusatz":null}]},
+      {"rolle":"Petty","deutsch":[{"sprecher":"Christiane Werk","zusatz":null}]}
+    ] },
+    "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Rentarō Aijō","deutsch":[{"sprecher":"Tobias John von Freyend","zusatz":null}]},
+      {"rolle":"Hakari Hanazono","deutsch":[{"sprecher":"Jennifer Weiß","zusatz":"1. Staffel"},{"sprecher":"Lisa Dzyadyk","zusatz":"2. Staffel"}]},
+      {"rolle":"Karane Inda","deutsch":[{"sprecher":"Lea Kalbhenn","zusatz":null}]},
+      {"rolle":"Shizuka Yoshimoto","deutsch":[{"sprecher":"Nina Schatton","zusatz":null}]},
+      {"rolle":"Nano Eiai","deutsch":[{"sprecher":"Birte Baumgardt","zusatz":null}]},
+      {"rolle":"Kusuri Yakuzen","deutsch":[{"sprecher":"Jodie Blank","zusatz":null}]},
+      {"rolle":"Hahari Hanazono","deutsch":[{"sprecher":"Daniela Molina","zusatz":null}]},
+      {"rolle":"Kurumi Haraga","deutsch":[{"sprecher":"Sabrina Schwarz","zusatz":null}]},
+      {"rolle":"Meido Mei","deutsch":[{"sprecher":"Julia Bautz","zusatz":null}]},
+      {"rolle":"Iku Sutō","deutsch":[{"sprecher":"Melinda Rachfahl","zusatz":null}]},
+      {"rolle":"Mimimi Utsukushisugi","deutsch":[{"sprecher":"Franziska Trunte","zusatz":null}]},
+      {"rolle":"Meme Kakure","deutsch":[{"sprecher":"Valentina Bonalana","zusatz":null}]},
+      {"rolle":"Gott der Liebe","deutsch":[{"sprecher":"K. Dieter Klebsch","zusatz":null}]},
+      {"rolle":"Erzähler","deutsch":[{"sprecher":"Frank Schröder","zusatz":null}]}
+    ] },
+    "Seven Deadly Sins": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Meliodas","deutsch":[{"sprecher":"Patrick Bach","zusatz":null}]},
+      {"rolle":"Hawk","deutsch":[{"sprecher":"Daniela Reidies","zusatz":null}]},
+      {"rolle":"Elizabeth Liones","deutsch":[{"sprecher":"Arlette Stanschus (Staffel 1–2, 5, Filme)","zusatz":null},{"sprecher":"Maria Schröder (Staffel 3–4)","zusatz":null}]},
+      {"rolle":"Diane","deutsch":[{"sprecher":"Nadine Schreier","zusatz":null}]},
+      {"rolle":"Ban","deutsch":[{"sprecher":"Rasmus Borowski","zusatz":null}]},
+      {"rolle":"King","deutsch":[{"sprecher":"Tammo Kaulbarsch (Staffel 1–2, 5, ''Prisoners of the Sky'')","zusatz":null},{"sprecher":"Heiko Akrap (Staffel 3–4)","zusatz":null},{"sprecher":"Patrick Stamme (''Cursed by Light'')","zusatz":null}]},
+      {"rolle":"Gowther","deutsch":[{"sprecher":"Jesse Grimm (Staffel 1–3, 5, Filme)","zusatz":null},{"sprecher":"Benno Lehmann (Staffel 4)","zusatz":null}]},
+      {"rolle":"Merlin","deutsch":[{"sprecher":"Kristina von Weltzien (Staffel 1–2, 5, Filme)","zusatz":null},{"sprecher":"Johanna Dost (Staffel 3–4)","zusatz":null}]},
+      {"rolle":"Escanor","deutsch":[{"sprecher":"Daniel Kröhnert (Staffel 3–4)","zusatz":null},{"sprecher":"Tim Grobe (Staffel 5)","zusatz":null},{"sprecher":"Bernd Vollbrecht (''Prisoners of the Sky'', 1. Synchro)","zusatz":null},{"sprecher":"Achim Buch (''Prisoners of the Sky'', 2. Synchro)","zusatz":null}]},
+      {"rolle":"Sennett","deutsch":[{"sprecher":"Franciska Friede","zusatz":null}]},
+      {"rolle":"Elaine","deutsch":[{"sprecher":"Julia Fölster","zusatz":null}]},
+      {"rolle":"Erzähler","deutsch":[{"sprecher":"Wolf Frass","zusatz":null}]},
+      {"rolle":"Arthur Pendragon","deutsch":[{"sprecher":"Flemming Stein","zusatz":null}]},
+      {"rolle":"Dreyfus","deutsch":[{"sprecher":"Holger Mahlich","zusatz":null}]},
+      {"rolle":"Hendrickson","deutsch":[{"sprecher":"Benjamin Plath","zusatz":null}]},
+      {"rolle":"Gilthunder","deutsch":[{"sprecher":"Tobias Schmidt (Synchronsprecher)","zusatz":null}]},
+      {"rolle":"Howzer","deutsch":[{"sprecher":"Martin May","zusatz":null}]},
+      {"rolle":"Griamore","deutsch":[{"sprecher":"Mario Grete","zusatz":null}]},
+      {"rolle":"König Bartra Liones","deutsch":[{"sprecher":"Jürgen Holdorf","zusatz":null}]},
+      {"rolle":"Margaret Liones","deutsch":[{"sprecher":"Tina Eschmann","zusatz":null}]},
+      {"rolle":"Veronica Liones","deutsch":[{"sprecher":"Tanja Schumann","zusatz":null}]},
+      {"rolle":"Zaratras","deutsch":[{"sprecher":"Philipp Wirz","zusatz":null}]},
+      {"rolle":"Vivian","deutsch":[{"sprecher":"Marike Otto","zusatz":null}]},
+      {"rolle":"Jericho","deutsch":[{"sprecher":"Katharina von Keller","zusatz":null}]},
+      {"rolle":"Guila","deutsch":[{"sprecher":"Marion Elskis","zusatz":null}]},
+      {"rolle":"Cain Barzad","deutsch":[{"sprecher":"Manfred Liptow","zusatz":null}]},
+      {"rolle":"Helbram","deutsch":[{"sprecher":"Kai Henrik Möller","zusatz":null}]},
+      {"rolle":"Gustav","deutsch":[{"sprecher":"Johannes Quester","zusatz":null}]},
+      {"rolle":"Golgius","deutsch":[{"sprecher":"Michael Schwager","zusatz":null}]},
+      {"rolle":"Arden","deutsch":[{"sprecher":"Benno Lehmann","zusatz":null}]},
+      {"rolle":"Ruin","deutsch":[{"sprecher":"Thomas Fedrowitz","zusatz":null}]},
+      {"rolle":"Simon","deutsch":[{"sprecher":"Mika Jonathan","zusatz":null}]},
+      {"rolle":"Taizoo","deutsch":[{"sprecher":"Wolfgang Berger","zusatz":null}]},
+      {"rolle":"Jenna","deutsch":[{"sprecher":"Lea Faßbender","zusatz":null}]},
+      {"rolle":"Zaneri","deutsch":[{"sprecher":"Uta Kargel","zusatz":null}]},
+      {"rolle":"Zeal","deutsch":[{"sprecher":"Lino Böttcher","zusatz":null}]},
+      {"rolle":"Zhivago","deutsch":[{"sprecher":"Thomas Nicolai","zusatz":null}]},
+      {"rolle":"Poura","deutsch":[{"sprecher":"Elisabeth Milarch","zusatz":null}]},
+      {"rolle":"Liz","deutsch":[{"sprecher":"Marlen Ulonska","zusatz":null}]},
+      {"rolle":"Gerheade","deutsch":[{"sprecher":"Katja Uhlig","zusatz":null}]},
+      {"rolle":"Freesia","deutsch":[{"sprecher":"Friederike Pöschel","zusatz":null}]},
+      {"rolle":"Slader","deutsch":[{"sprecher":"Walter Wigand","zusatz":null}]},
+      {"rolle":"Matrona","deutsch":[{"sprecher":"Kim Pfeiffer","zusatz":null}]},
+      {"rolle":"Melascula","deutsch":[{"sprecher":"Sarah Alles","zusatz":null}]},
+      {"rolle":"Galand","deutsch":[{"sprecher":"Sven Brieger","zusatz":null}]},
+      {"rolle":"Gloxinia","deutsch":[{"sprecher":"Katharina Kwaschik","zusatz":null}]},
+      {"rolle":"Drole","deutsch":[{"sprecher":"Stefan Plepp","zusatz":null}]},
+      {"rolle":"Grayroad","deutsch":[{"sprecher":"Oliver Rickenbacher","zusatz":null}]},
+      {"rolle":"Derieri","deutsch":[{"sprecher":"Gabi Mak","zusatz":null}]},
+      {"rolle":"Monspeet","deutsch":[{"sprecher":"Felix Isenbügel","zusatz":null}]},
+      {"rolle":"Zeldris","deutsch":[{"sprecher":"Johannes Walenta","zusatz":null}]},
+      {"rolle":"Deathpierce","deutsch":[{"sprecher":"Adam Nümm","zusatz":null}]},
+      {"rolle":"Deldry","deutsch":[{"sprecher":"Yvonne Johna","zusatz":null}]},
+      {"rolle":"Denzel","deutsch":[{"sprecher":"Oliver Trautwein","zusatz":null}]},
+      {"rolle":"Dämonenkönig","deutsch":[{"sprecher":"Benno Lehmann","zusatz":null}]},
+      {"rolle":"Gilfrost","deutsch":[{"sprecher":"Florian Kleine","zusatz":null}]},
+      {"rolle":"Nerobasta","deutsch":[{"sprecher":"Karen Schulz-Vobach","zusatz":null}]}
+    ] },
+    "Bleach (Manga)": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Ichigo Kurosaki","deutsch":[{"sprecher":"Konrad Bösherz","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Felix Mayer","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Rukia Kuchiki","deutsch":[{"sprecher":"Antje von der Ahe","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Leslie-Vanessa Lill","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Orihime Inoue","deutsch":[{"sprecher":"Ilona Otto","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Friederike Sipp","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Isshin Kurosaki","deutsch":[{"sprecher":"Hans Bayer","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Hans Bayer","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Yuzu Kurosaki","deutsch":[{"sprecher":"Katja Liebing","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Kerstin Julia Dietrich","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Masaki Kurosaki","deutsch":[{"sprecher":"Tanja Schumann","zusatz":"1. Synchro, 2008/2018"}]},
+      {"rolle":"Karin Kurosaki","deutsch":[{"sprecher":"Maximiliane Häcke","zusatz":"1. Synchro, 2008/2018, Folge 1–50"},{"sprecher":"Tabea Hilbert","zusatz":"1. Synchro, 2008/2018, Folge 54–55"},{"sprecher":"Mayke Dähn","zusatz":"1. Synchro, 2008/2018, ab Folge 64"},{"sprecher":"Melanie Olbert","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Yasutora Sado","deutsch":[{"sprecher":"Björn Schalla","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Stefan Günther","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Uryū Ishida","deutsch":[{"sprecher":"Markus Pfeiffer","zusatz":"1. Synchro, 2008/2018, bis Folge 53"},{"sprecher":"Arne Stephan","zusatz":"1. Synchro, 2008/2018, ab Folge 54"},{"sprecher":"Philipp Moog","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Renji Abarai","deutsch":[{"sprecher":"David Nathan","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"David Nathan","zusatz":"2. Synchro, 2023/2024, 1. Stimme"},{"sprecher":"Manou Lubowski","zusatz":"2. Synchro, 2023/2024, 2. Stimme"}]},
+      {"rolle":"Marechiyo Omaeda","deutsch":[{"sprecher":"Thomas Balou Martin","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Christoph Jablonka","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Shigekuni Yamamoto-Genryusai","deutsch":[{"sprecher":"Hans-Gerd Kilbinger","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Gudo Hoegel","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Mayuri Kurotsuchi","deutsch":[{"sprecher":"Dieter Maise","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Ole Pfennig","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Shunsui Kyoraku","deutsch":[{"sprecher":"Bernd Vollbrecht","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Jochen Paletschek","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Kisuke Urahara","deutsch":[{"sprecher":"Kim Hasper","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Julian Manuel","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Ururu Tsumugiya","deutsch":[{"sprecher":"Kirstin Hesse","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Lea Kalbhenn","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Jinta Hanakari","deutsch":[{"sprecher":"Patrick Mölleken","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Kevin Iannotta","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Nanao Ise","deutsch":[{"sprecher":"Vanessa Wunsch","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Alexandra Ludwig","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Byakuya Kuchiki","deutsch":[{"sprecher":"Lars Schmidtke","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"René Oltmanns","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Kon","deutsch":[{"sprecher":"David Turba","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Jakob Balogh","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Yoruichi Shihōin","deutsch":[{"sprecher":"Susanne Dobrusskin","zusatz":"1. Synchro, 2008/2018, bis Folge 53"},{"sprecher":"Julia von Tettenborn","zusatz":"1. Synchro, 2008/2018, ab Folge 54"},{"sprecher":"Pia Amofa-Antwi","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Yoruichi Shihōin als Katze","deutsch":[{"sprecher":"Olaf Reitz","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Peter Lehn","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Jūshirō Ukitake","deutsch":[{"sprecher":"Andreas Meese","zusatz":"1. Synchro, 2008/2018, 1. Stimme, Episode 9"},{"sprecher":"Philipp Schepmann","zusatz":"1. Synchro, 2008/2018, 2. Stimme, ab 40"},{"sprecher":"Peter Frerich","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Gin Ichimaru","deutsch":[{"sprecher":"Wanja Gerick","zusatz":"1. Synchro, 2008/2018, Folge 20–63, ab 152"},{"sprecher":"Richard Westerhaus","zusatz":"1. Synchro, 2008/2018, Folge 122–151"},{"sprecher":"Robinson Reichel","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Soifon","deutsch":[{"sprecher":"Gabriele Wienand","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Ilena Gwisdalla","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Neliel Tu Oderschvank","deutsch":[{"sprecher":"Moira May","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Anna Ewelina","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Pesche Guatiche","deutsch":[{"sprecher":"Daniel Berger","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Marcantonio Moschettini","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Dondoschakka Bilstein","deutsch":[{"sprecher":"Sascha von Zembelly","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Uwe Thomsen","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Retsu Unohana","deutsch":[{"sprecher":"Brit Gülland","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Katharina Friedl","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Isane Kotetsu","deutsch":[{"sprecher":"Katja Liebing","zusatz":"1. Synchro, 2008/2018, Folge 45"},{"sprecher":"Daniela Bette-Koch","zusatz":"1. Synchro, 2008/2018, ab Folge 54"}]},
+      {"rolle":"Hiyori Sarugaki","deutsch":[{"sprecher":"Taby Pilgrim","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Zina Laus","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Tōshirō Hitsugaya","deutsch":[{"sprecher":"Dennis Saemann","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Benjamin Mereis","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Rangiku Matsumoto","deutsch":[{"sprecher":"Ilya Welter","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Anja Taborsky","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Kenpachi Zaraki","deutsch":[{"sprecher":"Michael-Che Koch","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Martin Schülke","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Yachiru Kusajishi","deutsch":[{"sprecher":"Rieke Werner","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Amira Leisner","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Ikkaku Madarame","deutsch":[{"sprecher":"René Dawn-Claude","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Philipp Rafferty","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Hanatarō Yamada","deutsch":[{"sprecher":"Dirk Stollberg","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Leonard Rosemann","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Grimmjow Jaegerjaques","deutsch":[{"sprecher":"Tim Knauer","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Tim Knauer","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Szayel Aporro Granz","deutsch":[{"sprecher":"Matthias Kiel","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Pirmin Sedlmeir","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Nnoitra Jiruga","deutsch":[{"sprecher":"Ben Steinhoff","zusatz":"1. Synchro, 2008/2018"}]},
+      {"rolle":"Ulquiorra Cifer","deutsch":[{"sprecher":"Bastian Sierich","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Bastian Sierich","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Katen Kyokotsu","deutsch":[{"sprecher":"Carolin Hartmann","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Tenken","deutsch":[{"sprecher":"Niko Macoulis","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Tensa Zangetsu","deutsch":[{"sprecher":"Julian Bayer","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Zangetsu","deutsch":[{"sprecher":"Patrick Feiter","zusatz":"1. Synchro, 2008/2018, 1. Stimme"},{"sprecher":"Tobias Brecklinghaus","zusatz":"1. Synchro, 2008/2018, 2. Stimme"},{"sprecher":"Gerd Meyer","zusatz":"2. Synchro, 2023/2024"}]},
+      {"rolle":"Sōsuke Aizen","deutsch":[{"sprecher":"Andreas Meese","zusatz":"1. Synchro, 2008/2018"},{"sprecher":"Xiduo Zhao","zusatz":"2. Synchro, 2023/2024"}]}
+    ] },
+    "Strike Witches": { "abgerufen": "2026-12-22", "abschnitt": "Rollen und Synchronisation", "zeilen": [
+      {"rolle":"Yoshika Miyafuji","deutsch":[{"sprecher":"Sarah Tkotsch","zusatz":null}]},
+      {"rolle":"Mio Sakamoto","deutsch":[{"sprecher":"Esra Vural","zusatz":null}]},
+      {"rolle":"Minna-Dietlinde Wilcke","deutsch":[{"sprecher":"Alice Bauer","zusatz":null}]},
+      {"rolle":"Lynette Bishop","deutsch":[{"sprecher":"Saskia Glück","zusatz":null}]},
+      {"rolle":"Perrine-H. Clostermann","deutsch":[{"sprecher":"Julia Meynen","zusatz":null}]},
+      {"rolle":"Erica Hartmann","deutsch":[{"sprecher":"Valentina Bonalana","zusatz":null}]},
+      {"rolle":"Gertrud Barkhorn","deutsch":[{"sprecher":"Anne Düe","zusatz":null}]},
+      {"rolle":"Francesca Lucchini","deutsch":[{"sprecher":"Peggy Pollow","zusatz":null}]},
+      {"rolle":"Charlotte E. Yeager","deutsch":[{"sprecher":"Lea Kalbhenn","zusatz":null}]},
+      {"rolle":"Eila Ilmatar Juutilainen","deutsch":[{"sprecher":"Patrizia Carlucci","zusatz":null}]},
+      {"rolle":"Sanya V. Litvyak","deutsch":[{"sprecher":"Laura Elßel","zusatz":null}]}
+    ] },
+    "Saiki Kusuo no Psi Nan": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Kusuo Saiki","deutsch":[{"sprecher":"Sebastian Kluckert","zusatz":null}]},
+      {"rolle":"Shun Kaido","deutsch":[{"sprecher":"Sebastian Fitzner","zusatz":null}]},
+      {"rolle":"Riki Nendo","deutsch":[{"sprecher":"Dennis Sandmann","zusatz":null}]},
+      {"rolle":"Kokomi Teruhashi","deutsch":[{"sprecher":"Laura Elßel","zusatz":null}]},
+      {"rolle":"Aren Kobuyasu","deutsch":[{"sprecher":"Lasse Dreyer","zusatz":null}]}
+    ] },
+    "Mit Willy Fog zum Mittelpunkt der Erde": { "abgerufen": "2026-12-22", "abschnitt": "Synchronisation", "zeilen": [
+      {"rolle":"Willy Fog","deutsch":[{"sprecher":"Herbert Weicker","zusatz":null}]},
+      {"rolle":"Romy","deutsch":[{"sprecher":"Michaela Degen","zusatz":null}]},
+      {"rolle":"Tico","deutsch":[{"sprecher":"Michael Habeck","zusatz":null}]},
+      {"rolle":"Rigodón","deutsch":[{"sprecher":"Florian Halm","zusatz":null}]},
+      {"rolle":"Transfer","deutsch":[{"sprecher":"Michael Rüth","zusatz":null}]},
+      {"rolle":"Sullivan","deutsch":[{"sprecher":"Holger Schwiers","zusatz":null}]}
     ] }
   }
 }

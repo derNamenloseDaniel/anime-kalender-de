@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 39
+    "2026-12": 41
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1482,7 +1482,7 @@
       "imdbId": "tt31589662",
       "tmdbId": "tv/243875",
       "dienst": "prime",
-      "am": "2026-12-13",
+      "am": "2026-12-21",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -3666,8 +3666,9 @@
       "imdbId": "tt7927936",
       "tmdbId": "tv/76369",
       "dienst": "prime",
-      "am": "2026-10-11",
-      "deutsch": false
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:51663:prime": {
       "art": "removed",
@@ -4917,8 +4918,9 @@
       "imdbId": "tt12248706",
       "tmdbId": "tv/111119",
       "dienst": "prime",
-      "am": "2026-09-26",
-      "deutsch": false
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
     },
     "removed:17377373:prime": {
       "art": "removed",
@@ -5739,7 +5741,7 @@
       "imdbId": "tt27561741",
       "tmdbId": "tv/249753",
       "dienst": "prime",
-      "am": "2026-12-01",
+      "am": "2026-12-19",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -7505,7 +7507,7 @@
       "imdbId": "tt2802850",
       "tmdbId": "tv/60622",
       "dienst": "prime",
-      "am": "2026-12-14",
+      "am": "2026-12-19",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -7588,8 +7590,9 @@
       "imdbId": "tt17060886",
       "tmdbId": "tv/218079",
       "dienst": "prime",
-      "am": "2026-10-11",
-      "deutsch": true
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "new:71025:prime": {
       "art": "new",
@@ -11121,7 +11124,7 @@
       "imdbId": "tt21030032",
       "tmdbId": "tv/203737",
       "dienst": "prime",
-      "am": "2026-11-26",
+      "am": "2026-12-20",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -19649,7 +19652,293 @@
       "am": "2026-12-15",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:3655:prime": {
+      "art": "new",
+      "titel": "You Me Her",
+      "originalTitel": "You Me Her",
+      "imdbId": "tt5179408",
+      "tmdbId": "tv/66008",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:12933:prime": {
+      "art": "new",
+      "titel": "The Miracle",
+      "originalTitel": "Il miracolo",
+      "imdbId": "tt7806456",
+      "tmdbId": "tv/91253",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:8281:prime": {
+      "art": "new",
+      "titel": "Braceface",
+      "originalTitel": "Braceface",
+      "imdbId": "tt0286347",
+      "tmdbId": "tv/1763",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27783635:prime": {
+      "art": "new",
+      "titel": "Galactic Defense Force",
+      "originalTitel": "Galactic Defense Force",
+      "imdbId": "tt43750368",
+      "tmdbId": "tv/343091",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:14227:prime": {
+      "art": "new",
+      "titel": "To Love Ru",
+      "originalTitel": "To LOVEる -とらぶる-",
+      "imdbId": "tt1216222",
+      "tmdbId": "tv/34742",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27081:prime": {
+      "art": "new",
+      "titel": "11eyes",
+      "originalTitel": "イレブンアイズ",
+      "imdbId": "tt1515976",
+      "tmdbId": "tv/44310",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:62426:prime": {
+      "art": "new",
+      "titel": "This Is Me",
+      "originalTitel": "This Is Me",
+      "imdbId": "tt4759942",
+      "tmdbId": "tv/80641",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:79591:prime": {
+      "art": "new",
+      "titel": "Moley",
+      "originalTitel": "Moley",
+      "imdbId": "tt15537894",
+      "tmdbId": "tv/153864",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:71843:prime": {
+      "art": "new",
+      "titel": "Regina auf den Stufen",
+      "originalTitel": "Regina auf den Stufen",
+      "imdbId": "tt0121679",
+      "tmdbId": "tv/40917",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:22944:prime": {
+      "art": "new",
+      "titel": "Bon Voyage",
+      "originalTitel": "Bon Voyage",
+      "imdbId": "tt0870032",
+      "tmdbId": "tv/35417",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:30069:prime": {
+      "art": "removed",
+      "titel": "News of a Kidnapping",
+      "originalTitel": "Noticia de un Secuestro",
+      "imdbId": "tt10345942",
+      "tmdbId": "tv/206637",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23394449:prime": {
+      "art": "removed",
+      "titel": "Silence",
+      "originalTitel": "Silencio",
+      "imdbId": "tt37538765",
+      "tmdbId": "tv/298651",
+      "dienst": "prime",
+      "am": "2026-12-22",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26996:prime": {
+      "art": "removed",
+      "titel": "Tampa Baes",
+      "originalTitel": "Tampa Baes",
+      "imdbId": "tt15076878",
+      "tmdbId": "tv/130702",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:7656:netflix": {
+      "art": "removed",
+      "titel": "2gether: The Series",
+      "originalTitel": "เพราะเราคู่กัน",
+      "imdbId": "tt12048276",
+      "tmdbId": "tv/99631",
+      "dienst": "netflix",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:72479:prime": {
+      "art": "removed",
+      "titel": "Payback: Money and Power",
+      "originalTitel": "법쩐",
+      "imdbId": "tt25403636",
+      "tmdbId": "tv/209751",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:19839369:prime": {
+      "art": "removed",
+      "titel": "The Child Snatcher: Manhunt",
+      "originalTitel": "The Child Snatcher: Manhunt",
+      "imdbId": "tt34319348",
+      "tmdbId": "tv/232258",
+      "dienst": "prime",
+      "am": "2026-12-21",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:27356:netflix": {
+      "art": "removed",
+      "titel": "Reincarnated as a Sword",
+      "originalTitel": "転生したら剣でした",
+      "imdbId": "tt15483602",
+      "tmdbId": "tv/134667",
+      "dienst": "netflix",
+      "am": "2026-12-20",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:25665684:prime": {
+      "art": "removed",
+      "titel": "Alliance",
+      "originalTitel": "अलायन्स",
+      "imdbId": "tt40914930",
+      "tmdbId": "tv/326367",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24866240:prime": {
+      "art": "removed",
+      "titel": "Perfect Glow",
+      "originalTitel": "퍼펙트 글로우",
+      "imdbId": "tt39389441",
+      "tmdbId": "tv/304334",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27264:prime": {
+      "art": "removed",
+      "titel": "Hollywood Houselift with Jeff Lewis",
+      "originalTitel": "Hollywood Houselift with Jeff Lewis",
+      "imdbId": "tt14599926",
+      "tmdbId": "tv/203784",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:24973434:disney": {
+      "art": "removed",
+      "titel": "Paradise: Official Podcast",
+      "originalTitel": "Paradise: Official Podcast",
+      "imdbId": "tt40107344",
+      "tmdbId": "tv/318419",
+      "dienst": "disney",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:23833:prime": {
+      "art": "removed",
+      "titel": "Joint Venture",
+      "originalTitel": "Pico da Neblina",
+      "imdbId": "tt10756754",
+      "tmdbId": "tv/91907",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:135:prime": {
+      "art": "removed",
+      "titel": "American Horror Story",
+      "originalTitel": "American Horror Story",
+      "imdbId": "tt1844624",
+      "tmdbId": "tv/1413",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:52919:prime": {
+      "art": "removed",
+      "titel": "Monster",
+      "originalTitel": "몬스터",
+      "imdbId": "tt5569480",
+      "tmdbId": "tv/65806",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:14075:prime": {
+      "art": "removed",
+      "titel": "LEGO MARVEL Super Heroes: Maximum Overload",
+      "originalTitel": "LEGO MARVEL Super Heroes: Maximum Overload",
+      "imdbId": "tt3331092",
+      "tmdbId": "tv/62576",
+      "dienst": "prime",
+      "am": "2026-12-19",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:4822125:netflix": {
+      "art": "removed",
+      "titel": "The Three Detectives",
+      "originalTitel": "Die drei !!!",
+      "imdbId": "tt21955564",
+      "tmdbId": "tv/229785",
+      "dienst": "netflix",
+      "am": "2026-12-19",
+      "deutsch": true,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-16T04:11:28.029Z"
+  "fetchedAt": "2026-12-22T04:12:22.441Z"
 }

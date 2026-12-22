@@ -5,6 +5,7 @@ import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
+import { AlsOption, PillenOption, type PillenAnbieter } from './sammel-pille.tsx'
 import { SCHILD_KLASSE, STATUS_KLASSE, STATUS_TEXT, istVollDeutsch, schildSichtbar, type SchildArt } from './pille-schild.ts'
 
 /*
@@ -28,8 +29,10 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, vollDeutsch }: {
+export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, vollDeutsch }: {
   name: ReactNode
+  /** Anbieter und Kanal: mehrere Pillen desselben Anbieters in einem Bereich fasst der Kasten zusammen (`sammel-pille.tsx`). */
+  anbieter?: PillenAnbieter
   farbe?: string
   /** Wohin die Pille führt (`pillenZiel`, `shared/pillen-ziel.ts`); ohne Ziel zeigt sie „Link folgt“ und ist kein Link. */
   ziel?: PillenZiel
@@ -51,9 +54,12 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
   breit?: boolean
   /** Deutsch ohne Abweichung (kein sichtbares Schild); der Kasten sagt es im Kopf einmal für alle (`pilleIstVollDeutsch`). */
   vollDeutsch?: boolean
+  /** Deutsch, dem Weg fehlen nur Folgen (keine ohne deutschen Ton); gelesen von `alleDeutsch` (`sammel-pille.tsx`). */
+  deutschTeil?: boolean
 }) {
   const { t } = useLang()
   const raster = useContext(PillenRaster)
+  const alsOption = useContext(AlsOption)
   const fuell = breit || raster
   const href = primeUebersicht(ziel?.url ?? url) || undefined
   /* Ohne Titelseite kein Link und keine Suche (Daniel, 17.12.2026): die Pille sagt „Link folgt“ und reagiert nicht wie ein Link.
@@ -74,6 +80,7 @@ export function Pille({ name, farbe, ziel, url, unten, titel, titelKopf, icon, d
     </span>
   )
   const hinweis = hinweisMitKopf(titelKopf, titel)
+  if (alsOption) return <PillenOption {...{ name, anbieter, ziel, hinweis, unten, status, durchgestrichen, eckKnopf, aktion, fuss }} />
   const kopf = hinweis ? (
     <Tooltip text={hinweis} seite="oben" className={fuell ? 'flex min-w-0 max-w-full flex-1' : 'min-w-0 max-w-full'}>
       {haupt}
@@ -157,9 +164,12 @@ export const KopfSagtOffen = createContext(false)
  * („Deutsche Synchro“, Vorlesen) und `data-beleg` bleiben, der Beleg-Hinweis steht im Tooltip der Pille (`wege-zeilen.tsx`).
  * `teilweise` ist der Bereich der deutschen Folgen („1–155“) einer nur zum Teil deutschen Pille.
  */
-export function DubStatus({ art, beleg, teilweise }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string }) {
+export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string; /** Die übrigen Folgen fehlen dort nur, keine liegt ohne deutschen Ton. */ nurLuecke?: boolean }) {
   const { t } = useLang()
+  const alsOption = useContext(AlsOption)
   const kopfOffen = useContext(KopfSagtOffen)
+  /* Neben den anderen Optionen desselben Anbieters ist der Teilbereich keine Abweichung: die Folgen stehen schlicht da. */
+  if (alsOption && teilweise && nurLuecke && istVollDeutsch(art)) return <b className="font-semibold text-ak-text">{t('detail.folgenBereich', { bereich: teilweise })}</b>
   const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art
   const belegAttr = art === 'belegt' || art === 'jwDeutsch' ? belegArt(art, beleg) : undefined
   if (!schildSichtbar(schild, kopfOffen)) {

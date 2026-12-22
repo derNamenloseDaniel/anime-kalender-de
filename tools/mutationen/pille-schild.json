@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pille.tsx:163 Teilbereich auch an abgeleitetem Deutsch",
+    "name": "pille.tsx:173 Teilbereich auch an abgeleitetem Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = teilweise ? 'teilweise' : art",
-        "zeile": 163
+        "zeile": 173
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pille.tsx:163 Teilbereich wird nie gezeigt",
+    "name": "pille.tsx:173 Teilbereich wird nie gezeigt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = art",
-        "zeile": 163
+        "zeile": 173
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pille.tsx:166 kein Vorlesetext bei voll deutsch",
+    "name": "pille.tsx:176 kein Vorlesetext bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return istVollDeutsch(art) ? <span data-beleg={belegAttr} className=\"sr-only\">",
         "ersetze": "return false ? <span data-beleg={belegAttr} className=\"sr-only\">",
-        "zeile": 166
+        "zeile": 176
       }
     ],
     "tests": [
@@ -210,13 +210,12 @@
     ]
   },
   {
-    "name": "antwort-kasten-teile.tsx:36 Kopf-Satz schon bei einer deutschen Pille",
+    "name": "sammel-pille.tsx: Kopf-Satz schon bei einer deutschen Pille",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
-        "suche": "teil.every(pilleIstVollDeutsch)",
-        "ersetze": "teil.some(pilleIstVollDeutsch)",
-        "zeile": 36
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "return pillen.every((p) => {",
+        "ersetze": "return pillen.some((p) => {"
       }
     ],
     "tests": [
@@ -238,13 +237,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:176 Teilweise zählt für den Kopf als voll",
+    "name": "wege-zeilen.tsx:183 Teilweise zählt für den Kopf als voll",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={istVollDeutsch(art) && !ab && !teil}",
         "ersetze": "vollDeutsch={istVollDeutsch(art) && !ab}",
-        "zeile": 176
+        "zeile": 183
       }
     ],
     "tests": [
@@ -252,13 +251,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:147 Teilbereich nur an Nicht-Deutsch",
+    "name": "wege-zeilen.tsx:150 Teilbereich nur an Nicht-Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = istVollDeutsch(art) ? teilweiseBereich(",
         "ersetze": "const teil = !istVollDeutsch(art) ? teilweiseBereich(",
-        "zeile": 147
+        "zeile": 150
       }
     ],
     "tests": [
@@ -266,13 +265,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:196 Ausgabe ohne Deutsch ohne Schild",
+    "name": "wege-zeilen.tsx:234 Ausgabe ohne Deutsch ohne Schild",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "status={<DubStatus art=\"nurOmu\" />}",
         "ersetze": "status={undefined}",
-        "zeile": 196
+        "zeile": 234
       }
     ],
     "tests": [
@@ -280,13 +279,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:160 Kanal-Pille ohne Kanalnamen",
+    "name": "wege-zeilen.tsx:166 Kanal-Pille ohne Kanalnamen",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "name={<PillenNameText n={pillenName(PLATFORMS[s.platform].name, s.kanal)} />}",
         "ersetze": "name={PLATFORMS[s.platform].name}",
-        "zeile": 160
+        "zeile": 166
       }
     ],
     "tests": [
@@ -322,13 +321,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:149 Aufruf ohne Staffelangabe",
+    "name": "wege-zeilen.tsx:152 Aufruf ohne Staffelangabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "today, t, staffelAngabe: staffelText })",
         "ersetze": "today, t, staffelAngabe: undefined })",
-        "zeile": 149
+        "zeile": 152
       }
     ],
     "tests": [
@@ -336,13 +335,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:149 Aufruf ohne Termine",
+    "name": "wege-zeilen.tsx:152 Aufruf ohne Termine",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "pillenAngabenMitFolge({ title, s, releases, folgenAngabe: teil",
         "ersetze": "pillenAngabenMitFolge({ title, s, releases: [], folgenAngabe: teil",
-        "zeile": 149
+        "zeile": 152
       }
     ],
     "tests": [
@@ -355,13 +354,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:318 Kaufweg: teilweise zählt als voll deutsch",
+    "name": "wege-zeilen.tsx:357 Kaufweg: teilweise zählt als voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "vollDeutsch={deutsch && !teil}",
         "ersetze": "vollDeutsch={deutsch}",
-        "zeile": 318
+        "zeile": 357
       }
     ],
     "tests": [
@@ -369,13 +368,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:314 Kaufweg: Bereich doppelt in der zweiten Zeile",
+    "name": "wege-zeilen.tsx:353 Kaufweg: Bereich doppelt in der zweiten Zeile",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "ranges?.length && !teil",
         "ersetze": "ranges?.length",
-        "zeile": 314
+        "zeile": 353
       }
     ],
     "tests": [
@@ -383,13 +382,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:319 Kaufweg: Schild ohne Bereich",
+    "name": "wege-zeilen.tsx:358 Kaufweg: Schild ohne Bereich",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "<DubStatus art=\"belegt\" teilweise={teil} />",
         "ersetze": "<DubStatus art=\"belegt\" />",
-        "zeile": 319
+        "zeile": 358
       }
     ],
     "tests": [
@@ -397,13 +396,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:305 Kaufweg: Teilbereich nie",
+    "name": "wege-zeilen.tsx:344 Kaufweg: Teilbereich nie",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "const teil = deutsch ? teilweiseBereich(ranges, undefined, false) : undefined",
         "ersetze": "const teil = undefined as string | undefined",
-        "zeile": 305
+        "zeile": 344
       }
     ],
     "tests": [
@@ -411,13 +410,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:149 Aufruf ohne Tag (Doppelung)",
+    "name": "wege-zeilen.tsx:152 Aufruf ohne Tag (Doppelung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe, today, t,",
         "ersetze": "folgenAngabe: teil ? '' : folgenAngabe, t,",
-        "zeile": 149
+        "zeile": 152
       }
     ],
     "tests": [
@@ -430,13 +429,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:149 Folgenangabe fehlt auch bei voll deutsch",
+    "name": "wege-zeilen.tsx:152 Folgenangabe fehlt auch bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe: ''",
-        "zeile": 149
+        "zeile": 152
       }
     ],
     "tests": [
@@ -444,13 +443,13 @@
     ]
   },
   {
-    "name": "wege-zeilen.tsx:149 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
+    "name": "wege-zeilen.tsx:152 zweite Zeile wiederholt den Bereich (einfache Bedingung)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
         "suche": "folgenAngabe: teil ? '' : folgenAngabe",
         "ersetze": "folgenAngabe",
-        "zeile": 149
+        "zeile": 152
       }
     ],
     "tests": [

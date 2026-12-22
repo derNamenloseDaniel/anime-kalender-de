@@ -6,7 +6,7 @@
  */
 import type { Release, Title } from '../shared/types.ts'
 import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
-import { reihenIndex, staffelKette } from './lib/disc-verschiebungen-staffel.ts'
+import { reihenIndex, staffelKette, teilKette } from './lib/disc-verschiebungen-staffel.ts'
 
 let fehler = 0
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
@@ -141,6 +141,16 @@ const artikel = [
   pruefe('Ein Tag außerhalb der Kette bleibt', fremderTag.join() === '2027-01-22', fremderTag)
   const andere = nach([disc('Sakamoto Days: Teil 2 – Vol. 5', 2, '2027-01-29'), disc('Sakamoto Days: Staffel 2 – Vol. 3', 2, '2027-01-29'), disc('Sakamoto Days Extra: Teil 2 – Vol. 3', 2, '2027-01-29')])
   pruefe('Anderer Band, andere Staffel (zählt neu ab Vol. 1), andere Reihe: bleiben', andere.join() === '2027-01-29,2027-01-29,2027-01-29', andere)
+}
+
+/* `teilKette` direkt: Schlüssel rein, Kette raus, ohne den Umweg über Tage und Releases. */
+{
+  const ketten = new Map([['sakamoto days vol. 2', ['zwei']], ['sakamoto days vol. 3', ['drei', 'drei neu']], ['beispiel box 12', ['zwölf']]])
+  const kette = (schluessel: string, vergeben: string[] = []) => teilKette(schluessel, ketten, new Set(vergeben))?.join()
+  pruefe('teilKette: „teil 2 vol. 3" bekommt die ganze Kette von „vol. 3", nicht die von „vol. 2"', kette('sakamoto days teil 2 vol. 3') === 'drei,drei neu', kette('sakamoto days teil 2 vol. 3'))
+  pruefe('teilKette: zweistellige Teile und Boxen', kette('beispiel part 10 box 12') === 'zwölf', kette('beispiel part 10 box 12'))
+  pruefe('teilKette: Name der Zeile vergeben: keine Kette; ein anderer vergebener Name stört nicht', kette('sakamoto days teil 2 vol. 3', ['sakamoto days vol. 3']) === undefined && kette('sakamoto days teil 2 vol. 3', ['sakamoto days vol. 2']) === 'drei,drei neu')
+  pruefe('teilKette: ohne Teil, ohne Band oder mit Zusatz dahinter: keine Kette', ['sakamoto days vol. 3', 'sakamoto days teil 2', 'sakamoto days teil 2 vol. 3 steelbook'].every((s) => kette(s) === undefined))
 }
 
 /* Passen zwei Reihennamen („sailor moon", „sailor moon s"), gilt der längste — in beiden Reihenfolgen. */

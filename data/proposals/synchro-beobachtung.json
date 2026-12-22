@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-22",
+  "stand": "2026-12-21",
   "eintraege": [
     {
       "titel": "Nukitashi: Welcome to Love Island!",
@@ -79,13 +79,6 @@
       "seit": "2026-12-01"
     },
     {
-      "titel": "The Fledgling Demon Lord's Starter Shop",
-      "id": 213497,
-      "anbieter": "unbekannt",
-      "start": "2026-12-31",
-      "seit": "2026-12-07"
-    },
-    {
       "titel": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
       "id": 207782,
       "anbieter": "unbekannt",
@@ -137,6 +130,13 @@
     {
       "titel": "The Diary of a Middle-Aged Sage's Carefree Life in Another World",
       "id": 211258,
+      "anbieter": "unbekannt",
+      "start": "2027-01-04",
+      "seit": "2026-12-07"
+    },
+    {
+      "titel": "The Fledgling Demon Lord's Starter Shop",
+      "id": 213497,
       "anbieter": "unbekannt",
       "start": "2027-01-04",
       "seit": "2026-12-07"

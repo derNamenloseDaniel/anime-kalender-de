@@ -526,3 +526,17 @@
   sources:
     - https://www.anisearch.de/anime/11869
     - https://www.netflix.com/title/81280998
+
+# The Quintessential Quintuplets, Specials (Crunchyroll, 21.07.2026): Der deutsche Katalog führt die Staffel „Specials“ mit vier deutschen Folgen, alle ab
+# 21.07.2026 23:30 (data/crunchyroll-dub.json, Serie GY4PD7Z06, geprüft 21.12.2026). Folge 1 und 2 sind „Absehbare Sommerferien“ (Teil 1 und 2,
+# data/folgentitel-hand.yaml), Folge 3 und 4 gehören zu „Special 2“ (177191). Der Kalender zeigte nur die vierte Folge, daraus wurde „1 Folge“.
+- slug: cr-GY4PD7Z06
+  anilistId: 163327
+  titleDe: "The Quintessential Quintuplets: Absehbare Sommerferien"
+  platform: crunchyroll
+  platformUrl: https://www.crunchyroll.com/de/series/GY4PD7Z06/the-quintessential-quintuplets
+  releaseType: batch
+  schedule: { firstEpisodeDate: "2026-07-21", time: "23:30", firstEpisodeNumber: 1, episodeCount: 2 }
+  sources:
+    - https://www.crunchyroll.com/de/series/GY4PD7Z06/the-quintessential-quintuplets
+    - https://www.crunchyroll.com/de/simulcastcalendar

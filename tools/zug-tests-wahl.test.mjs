@@ -1,17 +1,10 @@
 /**
  * Test zu den reinen Teilen des Tors „zug + PR“: Verweise und Graph (`abhaengigkeits-graph.mjs`), Auswahl und Planung (`zug-tests-wahl.mjs`), der Läufer mit Frist
- * (`zug-tests-lauf.mjs`, Uhr und Start eingespeist) und die beiden Aufrufer (`nacht-merger-zugtests.mjs` im Lauf des Mergers, `pr-nachrechnen.mjs`).
+ * (`zug-tests-lauf.mjs`, Uhr und Start eingespeist) und der Aufruf im Nacht-Merger (`nacht-merger-zugtests.mjs`). Den Handweg prüft `pr-nachrechnen.test.mjs`.
  */
-import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
 import { abhaengige, istPruefung, istQuelle, rueckwaerts, verweise } from './abhaengigkeits-graph.mjs'
 import { JOB_MS, zugTestsFall } from './nacht-merger-zugtests.mjs'
 import { echteWelt } from './nacht-merger-welt.mjs'
-import { ZUG_ABSTAND_JQ } from './pr-nachrechnen-zug.mjs'
-import { main as nachrechnenMain } from './pr-nachrechnen.mjs'
 import { auszug, fahre } from './zug-tests-lauf.mjs'
 import { GEGENPROBE_MS, HOECHSTENS_MS, TESTS_FRIST_MS } from './zug-tests.mjs'
 import { betroffene, planen, pruefungen } from './zug-tests-wahl.mjs'
@@ -125,57 +118,6 @@ const BASIS = 'e'.repeat(40)
   const welt = echteWelt({ gh, git: () => { throw new Error('kein git') }, repo: 'o/r', zeileAus: () => {} })
   gleich('echteWelt: das Tor ist verdrahtet', welt.zugTests({ kopf: KOPF, fremd: false }), { art: 'nachziehen', grund: 'Prüfungen auf zug + PR nicht messbar (geänderte Dateien unlesbar)', zeilen: [] })
   gleich('echteWelt: ein Fork wird als solcher gemeldet', welt.zugTests({ kopf: KOPF, fremd: true }).grund, 'Zweig aus einem Fork: sein Code läuft hier nicht')
-}
-
-// --- Handweg: pr-nachrechnen ------------------------------------------------------------------------------------------------------------------
-const PR = { number: 7, state: 'OPEN', mergeable: 'MERGEABLE', headRefOid: KOPF, headRefName: 'fix/x', baseRefName: 'zug', isDraft: false, labels: [], author: { login: 'x' }, isCrossRepository: false, commits: [], statusCheckRollup: [{ __typename: 'CheckRun', name: 'PR-Prüfkette', status: 'COMPLETED', conclusion: 'SUCCESS', startedAt: '2026-12-05T09:00:00Z', completedAt: '2026-12-05T09:30:00Z' }], comments: [{ author: { login: 'github-actions' }, body: `**Prüfer-Review** für ${KOPF.slice(0, 9)} - Urteil: **ok**`, createdAt: '2026-12-05T10:00:00Z' }] }
-const antwort = (pr) => (args) => {
-  const j = args.join(' ')
-  if (j.startsWith('pr view 7')) return JSON.stringify(pr)
-  if (j.startsWith('pr list')) return '[]'
-  if (j.includes('/compare/zug...')) return `2\n${BASIS}\n1\na.ts`
-  if (j.includes('/compare/')) return '1\nb.ts'
-  if (j.includes('/commits/')) return '2026-12-05T08:00:00Z'
-  throw new Error(`unbekannt: ${j}`)
-}
-const ohneGit = () => { throw new Error('kein git') }
-{
-  const rechne = (u, pr = PR) => {
-    const zeilen = []
-    const gefragt = []
-    const exit = nachrechnenMain(['7'], antwort(pr), (t) => zeilen.push(t), true, ohneGit, u === undefined ? undefined : (kopf, o) => (gefragt.push([kopf, o.fremd]), u))
-    return { exit, zeilen, gefragt }
-  }
-  const rot = rechne({ art: 'rot', grund: 'rot: tools/a.test.ts', zeilen: ['1 von 2'] })
-  gleich('nachrechnen: rot -> Exit 10, Prüfung genannt, kein „frei“', [rot.exit, rot.zeilen], [10, ['PR 7: ZUG-TESTS: 1 von 2', 'PR 7: ZUG-TESTS ROT, nicht mergen: rot: tools/a.test.ts']])
-  gleich('nachrechnen: das Tor bekommt Kopf und Herkunft', [rot.gefragt, rechne({ art: 'frei', zeilen: [] }, { ...PR, isCrossRepository: undefined }).gefragt], [[[KOPF, false]], [[KOPF, true]]])
-  const nach = rechne({ art: 'nachziehen', grund: 'Frist', zeilen: [] })
-  gleich('nachrechnen: nicht messbar -> Exit 6', [nach.exit, nach.zeilen], [6, ['PR 7: ZUG-TESTS, erst zug nachziehen: Frist']])
-  const frei = rechne({ art: 'frei', zeilen: ['2 von 2'] })
-  gleich('nachrechnen: frei -> Exit 0 mit beiden Zeilen', [frei.exit, frei.zeilen.length, frei.zeilen[0], frei.zeilen[1].includes('; frei (')], [0, 2, 'PR 7: ZUG-TESTS: 2 von 2', true])
-  gleich('nachrechnen ohne Tor (Nacht-Merger) -> Exit 0', rechne(undefined).exit, 0)
-  const rotKette = rechne({ art: 'rot', grund: 'x', zeilen: [] }, { ...PR, statusCheckRollup: [{ ...PR.statusCheckRollup[0], conclusion: 'FAILURE' }] })
-  gleich('nachrechnen: ist schon die Kette rot, laufen keine Prüfungen', [rotKette.exit, rotKette.gefragt], [5, []])
-}
-{
-  // Die Befehlszeile bindet das Tor ein: außerhalb eines Repos scheitert git, ohne Tor wäre es Exit 0
-  const ordner = mkdtempSync(join(tmpdir(), 'zug-tests-wahl-'))
-  const tools = dirname(fileURLToPath(import.meta.url))
-  const felder = 'number,state,mergeable,headRefOid,headRefName,comments,commits,baseRefName,isDraft,statusCheckRollup,labels,author,isCrossRepository'
-  const REPO = 'repos/{owner}/{repo}'
-  const daten = {
-    [`pr view 7 --json ${felder}`]: { aus: JSON.stringify(PR) },
-    'pr list --state open --limit 200 --json number,title,body': { aus: '[]' },
-    [`api ${REPO}/commits/${KOPF} --jq .commit.committer.date`]: { aus: '2026-12-05T08:00:00Z' },
-    [`api ${REPO}/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`]: { aus: `2\n${BASIS}\n1\na.ts` },
-    [`api ${REPO}/compare/${BASIS}...zug --jq (.files | length), (.files[] | .filename, (.previous_filename // empty))`]: { aus: '1\nb.ts' },
-  }
-  const env = { ...process.env, ATTRAPPE_DATEN: join(ordner, 'daten.json'), ATTRAPPE_LOG: join(ordner, 'log'), GIT_CEILING_DIRECTORIES: tmpdir() }
-  writeFileSync(env.ATTRAPPE_DATEN, JSON.stringify(daten))
-  writeFileSync(env.ATTRAPPE_LOG, '')
-  const r = spawnSync(process.execPath, ['--import', pathToFileURL(join(tools, 'pr-nachrechnen-mock.mjs')).href, join(tools, 'pr-nachrechnen.mjs'), '7'], { cwd: ordner, encoding: 'utf8', timeout: 60_000, windowsHide: true, env })
-  gleich('Prozess pr-nachrechnen: das Tor läuft (Exit 6 mit Grund)', [r.status, r.stdout.trim(), readFileSync(env.ATTRAPPE_LOG, 'utf8').split('\n').length > 5], [6, 'PR 7: ZUG-TESTS, erst zug nachziehen: Prüfungen auf zug + PR nicht messbar (geänderte Dateien unlesbar)', true])
-  rmSync(ordner, { recursive: true, force: true })
 }
 
 if (fehler > 0) {

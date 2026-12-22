@@ -188,6 +188,29 @@ zugFall('Fahrt-Kopf zug-fahrt von einer Person -> 5', { ...MAIN_PR, headRefName:
   const n = kulisse(zugDaten(MAIN_PR))
   pruefe('nachziehen, Schalter an, main-PR ohne Label: Tor gilt hier nicht (Trockenlauf Exit 1)', nachziehenMainMitSchalter(['--trocken', '7'], n.gh, n.melde, n.warte, true) === 1, n.meldungen)
 }
+// Prüfungen auf zug + PR (`zug-tests.mjs`, 22.12.2026): das Tor ist eingespeist, geprüft wird, was der Handweg aus seinem Urteil macht.
+function mitTor(u, pr = ZUG_PR) {
+  const k = kulisse(zugDaten(pr))
+  const gefragt = []
+  const tor = (kopf, { fremd }) => {
+    gefragt.push([kopf, fremd])
+    return u
+  }
+  const code = mainMitSchalter(['7'], k.gh, k.melde, true, undefined, tor)
+  return { code, m: k.meldungen, gefragt }
+}
+{
+  const rot = mitTor({ art: 'rot', grund: 'rot: tools/a.test.ts', zeilen: ['1 von 2', 'Ende'] })
+  pruefe('Tor rot -> Exit 10, Prüfung genannt, kein „frei“', rot.code === 10 && rot.m.join('|') === 'PR 7: ZUG-TESTS: 1 von 2|PR 7: ZUG-TESTS: Ende|PR 7: ZUG-TESTS ROT, nicht mergen: rot: tools/a.test.ts', rot)
+  const nach = mitTor({ art: 'nachziehen', grund: 'Frist', zeilen: [] })
+  pruefe('Tor nicht messbar -> Exit 6', nach.code === 6 && nach.m.join('|') === 'PR 7: ZUG-TESTS, erst zug nachziehen: Frist', nach)
+  const frei = mitTor({ art: 'frei', zeilen: ['2 von 2'] })
+  pruefe('Tor frei -> Exit 0, Protokollzeile vor der Meldung', frei.code === 0 && frei.m.length === 2 && frei.m[0] === 'PR 7: ZUG-TESTS: 2 von 2' && frei.m[1].includes('; frei ('), frei)
+  const fork = mitTor({ art: 'frei', zeilen: [] }, { ...ZUG_PR, isCrossRepository: undefined })
+  pruefe('Tor bekommt Kopf und Herkunft; unbekannte Herkunft gilt als Fork', JSON.stringify([rot.gefragt, fork.gefragt]) === JSON.stringify([[[KOPF, false]], [[KOPF, true]]]), [rot.gefragt, fork.gefragt])
+  const rotKette = mitTor({ art: 'rot', grund: 'x', zeilen: [] }, { ...ZUG_PR, statusCheckRollup: rollup('FAILURE') })
+  pruefe('Kette schon rot: das Tor wird nicht gefragt', rotKette.code === 5 && rotKette.gefragt.length === 0, rotKette)
+}
 {
   // Abruffehler bei der Kopfzeit: kein stilles Grün, sondern Exit 2 über den FEHLER-Weg.
   const daten = zugDaten(ZUG_PR)
@@ -297,7 +320,8 @@ for (const [name, fehlerText, angestossen] of [['Zeitlimit', 'FEHLER: gh pr clos
 
 // Startlogik als eigener Prozess: echte argv, echtes gh() mit ersetztem execFileSync, echter Exit-Code.
 // Der Prozess erbt den festgelegten Schalter (oben aus); `schalter` legt für einen Lauf eine eigene Stellung fest.
-function prozess(daten, argv, schalter = null) {
+// `cwd` = Arbeitsordner: außerhalb eines Repos scheitert jedes git.
+function prozess(daten, argv, schalter = null, cwd = undefined) {
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-nachrechnen-'))
   const env = { ...process.env, ATTRAPPE_DATEN: path.join(ordner, 'daten.json'), ATTRAPPE_LOG: path.join(ordner, 'log.ndjson') }
   if (schalter !== null) schalterFest(schalter, env)
@@ -305,7 +329,7 @@ function prozess(daten, argv, schalter = null) {
   fs.writeFileSync(env.ATTRAPPE_LOG, '')
   const vorlader = pathToFileURL(fileURLToPath(new URL('./pr-nachrechnen-mock.mjs', import.meta.url))).href
   const skript = fileURLToPath(new URL('./pr-nachrechnen.mjs', import.meta.url))
-  const r = spawnSync(process.execPath, ['--import', vorlader, skript, ...argv], { encoding: 'utf8', windowsHide: true, env, timeout: 60_000 })
+  const r = spawnSync(process.execPath, ['--import', vorlader, skript, ...argv], { encoding: 'utf8', windowsHide: true, env, cwd, timeout: 60_000 })
   const aufrufe = fs.readFileSync(env.ATTRAPPE_LOG, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z))
   fs.rmSync(ordner, { recursive: true, force: true })
   return { status: r.status, aus: r.stdout, err: r.stderr, aufrufe }
@@ -322,6 +346,15 @@ function prozess(daten, argv, schalter = null) {
   pruefe('Prozess: Schalter an, main-PR ohne ausnahme -> Exit 5 mit Tor-Zeile', r.status === 5 && /^PR 7: Sammelzug-Tor: /m.test(r.aus), r)
   const l = prozess(zugDaten({ ...MAIN_PR, labels: [{ name: 'ausnahme' }] }), ['7'], true)
   pruefe('Prozess: Schalter an, main-PR mit ausnahme -> Exit 0', l.status === 0 && /^PR 7: mergebar/m.test(l.aus), l)
+}
+{
+  // Die Befehlszeile bindet das Tor ein: ohne git ist der gemergte Stand nicht messbar (Exit 6); ohne Tor wäre es Exit 0, keine Datei ist gemeinsam.
+  const fern = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-nachrechnen-fern-'))
+  const seit = '(.files | length), (.files[] | .filename, (.previous_filename // empty))'
+  const daten = { ...zugDaten(ZUG_PR), [`api repos/{owner}/{repo}/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`]: { aus: `2\n${BASIS}\n1\na.ts` }, [`api repos/{owner}/{repo}/compare/${BASIS}...zug --jq ${seit}`]: { aus: '1\nb.ts' } }
+  const r = prozess(daten, ['7'], true, fern)
+  fs.rmSync(fern, { recursive: true, force: true })
+  pruefe('Prozess: Zug-PR hinter der Spitze -> das Tor läuft (Exit 6 mit Grund)', r.status === 6 && r.aus.trim() === 'PR 7: ZUG-TESTS, erst zug nachziehen: Prüfungen auf zug + PR nicht messbar (geänderte Dateien unlesbar)', r)
 }
 {
   const r = prozess(antworten({ nr: 1602, pr: { ...PR, number: 1602, mergeable: 'CONFLICTING' } }), ['1602'])

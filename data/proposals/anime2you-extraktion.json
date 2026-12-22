@@ -4201,6 +4201,10 @@
       "vorschlaege": 0,
       "grund": "Abo-Rabatt ohne Anime-Titel"
     },
+    "1088618": {
+      "am": "2026-12-22",
+      "vorschlaege": 2
+    },
     "1088623": {
       "am": "2026-12-22",
       "vorschlaege": 3
@@ -4209,16 +4213,43 @@
       "am": "2026-12-22",
       "vorschlaege": 1
     },
+    "1088668": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Nur japanische Sendetermine, kein Deutschland-Bezug"
+    },
     "1088670": {
       "am": "2026-12-22",
       "vorschlaege": 0,
       "grund": "kein Deutschlandbezug, Simulcast noch offen"
     },
+    "1088679": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088684": {
       "am": "2026-12-22",
       "vorschlaege": 3
     },
+    "1088690": {
+      "am": "2026-12-22",
+      "vorschlaege": 4
+    },
+    "1088709": {
+      "am": "2026-12-22",
+      "vorschlaege": 6
+    },
     "1088724": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1088779": {
+      "am": "2026-12-22",
+      "vorschlaege": 1
+    },
+    "1088823": {
       "am": "2026-12-22",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
@@ -30519,7 +30550,8 @@
       "unsicher": "Zweite, wohl wiederholte Ausstrahlung nach der Erstausstrahlung am Donnerstag.",
       "wochentag": null,
       "warnungen": [
-        "Uhrzeit widerspricht 18:25 (Artikel 1080346) – gegenlesen"
+        "Uhrzeit widerspricht 18:25 (Artikel 1080346) – gegenlesen",
+        "Uhrzeit widerspricht 18:25 (Artikel 1080346), 18:25 (Artikel 1088618) – gegenlesen"
       ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -31135,6 +31167,287 @@
       "artikelId": "1088684",
       "artikel": "Drei Anime-Neuzugänge ab sofort bei ADN verfügbar",
       "quelle": "https://www.anime2you.de/news/1088684/adn-eromanga-sensei-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Das wandelnde Schloss",
+      "zitat": "Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender ProSieben FUN im Rahmen seines großen Ghibli-Marathons am Nikolaustag ausgestrahlt hat, mit deutscher Synchronisation streamen. Hierzu zählen unter anderem die beliebten Klassiker »Das wandelnde Schloss«, »Das Schloss im Himmel« und »Kikis kleiner Lieferservice« sowie »Stimme des Herzens«, »Wie der Wind sich hebt« und »Nausicaä aus dem Tal der Winde«.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088709",
+      "artikel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "quelle": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Das Schloss im Himmel",
+      "zitat": "Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender ProSieben FUN im Rahmen seines großen Ghibli-Marathons am Nikolaustag ausgestrahlt hat, mit deutscher Synchronisation streamen. Hierzu zählen unter anderem die beliebten Klassiker »Das wandelnde Schloss«, »Das Schloss im Himmel« und »Kikis kleiner Lieferservice« sowie »Stimme des Herzens«, »Wie der Wind sich hebt« und »Nausicaä aus dem Tal der Winde«.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088709",
+      "artikel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "quelle": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Kikis kleiner Lieferservice",
+      "zitat": "Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender ProSieben FUN im Rahmen seines großen Ghibli-Marathons am Nikolaustag ausgestrahlt hat, mit deutscher Synchronisation streamen. Hierzu zählen unter anderem die beliebten Klassiker »Das wandelnde Schloss«, »Das Schloss im Himmel« und »Kikis kleiner Lieferservice« sowie »Stimme des Herzens«, »Wie der Wind sich hebt« und »Nausicaä aus dem Tal der Winde«.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088709",
+      "artikel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "quelle": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "zitat": "Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender ProSieben FUN im Rahmen seines großen Ghibli-Marathons am Nikolaustag ausgestrahlt hat, mit deutscher Synchronisation streamen. Hierzu zählen unter anderem die beliebten Klassiker »Das wandelnde Schloss«, »Das Schloss im Himmel« und »Kikis kleiner Lieferservice« sowie »Stimme des Herzens«, »Wie der Wind sich hebt« und »Nausicaä aus dem Tal der Winde«.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088709",
+      "artikel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "quelle": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Wie der Wind sich hebt",
+      "zitat": "Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender ProSieben FUN im Rahmen seines großen Ghibli-Marathons am Nikolaustag ausgestrahlt hat, mit deutscher Synchronisation streamen. Hierzu zählen unter anderem die beliebten Klassiker »Das wandelnde Schloss«, »Das Schloss im Himmel« und »Kikis kleiner Lieferservice« sowie »Stimme des Herzens«, »Wie der Wind sich hebt« und »Nausicaä aus dem Tal der Winde«.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088709",
+      "artikel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "quelle": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Nausicaä aus dem Tal der Winde",
+      "zitat": "Noch bis zum 4. Januar 2027 könnt ihr alle zehn Anime-Filme, die der Pay-TV-Sender ProSieben FUN im Rahmen seines großen Ghibli-Marathons am Nikolaustag ausgestrahlt hat, mit deutscher Synchronisation streamen. Hierzu zählen unter anderem die beliebten Klassiker »Das wandelnde Schloss«, »Das Schloss im Himmel« und »Kikis kleiner Lieferservice« sowie »Stimme des Herzens«, »Wie der Wind sich hebt« und »Nausicaä aus dem Tal der Winde«.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088709",
+      "artikel": "Zwei Prime-Video-Channels bieten zehn Anime-Klassiker auf Deutsch an",
+      "quelle": "https://www.anime2you.de/news/1088709/zehn-anime-klassiker-prime-video-channels/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Das letzte Einhorn",
+      "zitat": "Der Free-TV-Sender RTL ZWEI zeigt »Das letzte Einhorn« am 24. Dezember 2026 um 18:25 Uhr mit deutscher Synchronisation.",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "tv",
+      "datum": "2026-12-24",
+      "uhrzeit": "18:25",
+      "anbieter": null,
+      "sender": "RTL ZWEI",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "Uhrzeit widerspricht 06:45 (Artikel 1088255) – gegenlesen"
+      ],
+      "artikelId": "1088618",
+      "artikel": "Was »Das letzte Einhorn« mit dem legendären Studio Ghibli zu tun hat",
+      "quelle": "https://www.anime2you.de/news/1088618/das-letzte-einhorn-studio-ghibli-verbindung/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Nia Liston: The Merciless Maiden",
+      "zitat": "Die 13. Episode von »Nia Liston: The Merciless Maiden« wird nicht am 29. Dezember 2026, sondern voraussichtlich erst am 5. Januar 2027 im japanischen Fernsehen ausgestrahlt sowie mit deutschen Untertiteln bei ADN im Simulcast gezeigt.",
+      "art": "pause",
+      "sprache": "omu",
+      "plattform": "adn",
+      "datum": "2027-01-05",
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": "Termin laut Artikel nur „voraussichtlich“",
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1088779",
+      "artikel": "»Nia Liston« legt kurze Pause vor Episode 13 ein + Visual",
+      "quelle": "https://www.anime2you.de/news/1088779/nia-liston-pause-vor-episode-13/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "zitat": "»Naruto Shippuden« Verfügbar bis: 31. Dezember 2026 Episoden: 500 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "500 (komplett)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "»Oshi no Ko« Verfügbar bis: 14. Januar 2027 Episoden: 24 (Staffel 1 und 2) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2027-01-14",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (Staffel 1 und 2)",
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Sonic the Hedgehog 3",
+      "zitat": "»Sonic the Hedgehog 3« Verfügbar bis: 31. Dezember 2026 Laufzeit: 110 Minuten Sprache: Deutsch, Englisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2026-12-31",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Starship Troopers: Invasion",
+      "zitat": "Nur noch bis zum 25. Dezember 2026 steht der ungefähr 89-minütige Sci-Fi-Film »Starship Troopers: Invasion« aus dem Jahr 2012 mit deutscher und englischer Sprachausgabe bei Netflix auf Abruf bereit.",
+      "art": "abgang",
+      "sprache": "deutsch",
+      "plattform": "netflix",
+      "datum": "2026-12-25",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1088690",
+      "artikel": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
       "veroeffentlicht": "2026-12-22",
       "gelesenAm": "2026-12-22"
     }

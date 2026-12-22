@@ -7,6 +7,7 @@
  */
 import { expandEvents } from '../shared/logic.ts'
 import { istNurImAngebot, schreibeKatalogRelease } from '../shared/katalog-release.ts'
+import { stapelFolgen } from '../shared/stapel-folgen.ts'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { gezaehlteFolgen } from '../web/src/lib/gesehen.ts'
 import { istZugangAlterFassung, markiereZugangAlterFassung } from './bau/alte-fassung-angebot.ts'
@@ -94,6 +95,8 @@ console.log('\nStapel mit Folgenbereich in „gesehen bis“')
   pruefe('Quintuplets-Specials: zwei Folgen mit Bereich zählen 1–2', gleich(bereich(), [1, 2]), bereich())
   pruefe('ohne genannten Bereich zählt ein Zweier-Stapel nicht', gezaehlt(kachel({ schedule: { firstEpisodeDate: TAG, episodeCount: 2 } })) === undefined)
   pruefe('geschätzte Folgenzahl: der Bereich zählt nicht', bereich({ schedule: { firstEpisodeDate: TAG, firstEpisodeNumber: 1, episodeCount: 2, episodeCountAssumed: true } }) === undefined)
+  const plan = { firstEpisodeDate: TAG, firstEpisodeNumber: 13, episodeCount: 12 }
+  pruefe('stapelFolgen: Stapel mit Startnummer nennt den Bereich, ein Wochentakt nicht', gleich(stapelFolgen('batch', plan), { episodeCount: 12, ersteFolge: 13 }) && gleich(stapelFolgen('weekly', plan), { episodeCount: 12 }))
   const felder = (schedule: Partial<Release['schedule']>, extra: Partial<Release> = {}) => {
     const e = expandEvents(kachel({ schedule: { firstEpisodeDate: TAG, ...schedule }, ...extra }))[0]!
     return [e.episode, e.episodeCount, e.ersteFolge]

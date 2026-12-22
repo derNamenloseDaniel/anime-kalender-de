@@ -144,6 +144,10 @@ erwarte('Probebau fährt etwas anderes', (s) => { s.skripte[BAU] = s.skripte[BAU
 erwarte('Probebau fährt als Basis etwas anderes', (s) => { s.skripte[BAU] = s.skripte[BAU].replace('npm run data:bauprobe-basis}', 'true}') }, /quellen-bauprobe\.sh: Basisbefehl/)
 erwarte('Workflow setzt QUELLEN_BAUBASISBEFEHL', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_BAUBASISBEFEHL: 'true' } }]) }, /neu\.yml: setzt oder nennt einen Schalter/)
 erwarte('Aktion setzt QUELLEN_BAUBASISFRIST', (s) => { aufrufSchritt(s).env.QUELLEN_BAUBASISFRIST = '1' }, /einreichen: setzt oder nennt einen Schalter/)
+// Zurückhalten einzelner Titel (22.12.2026): Frist und Basisverzicht setzt nur tools/quellen-zurueckhalten.sh selbst, nie ein Workflow.
+erwarte('Workflow setzt QUELLEN_ZURUECKFRIST', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_ZURUECKFRIST: '9999' } }]) }, /neu\.yml: setzt oder nennt einen Schalter .*QUELLEN_ZURUECKFRIST/)
+erwarte('Workflow setzt QUELLEN_OHNE_BASIS', (s) => { s.workflows['neu.yml'] = neuerWorkflow([{ run: 'true', env: { QUELLEN_OHNE_BASIS: '1' } }]) }, /neu\.yml: setzt oder nennt einen Schalter .*QUELLEN_OHNE_BASIS/)
+erwarte('Aktion setzt QUELLEN_OHNE_BASIS', (s) => { aufrufSchritt(s).env.QUELLEN_OHNE_BASIS = '1' }, /einreichen: setzt oder nennt einen Schalter/)
 // A1: der Schritt „Probebau vormerken“ in der Aktion (Mutanten des Prüfers: `if: ${{ false }}`, `QUELLEN_BAUPROBE=0`).
 const vormerken = (s) => schritteDerAktion(s).find((x) => x.name === 'Probebau vormerken')
 erwarte('Aktion: Vormerken nie (if false)', (s) => { vormerken(s).if = '${{ false }}' }, /läuft nicht genau bei/)

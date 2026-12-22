@@ -86,7 +86,7 @@ function pruefeSchalter(dokumente) {
   const fehler = []
   for (const [datei, doc] of Object.entries(dokumente)) {
     if (zeichenketten(doc).some((s) => /QUELLEN_(PRUEF|BAU|ZURUECK)\w*(BEFEHL|FRIST)|QUELLEN_OHNE_BASIS|APP_AUTOR/.test(s)))
-      fehler.push(`${datei}: setzt oder nennt einen Schalter der Sammler-Prüfung (QUELLEN_PRUEFBEFEHL, QUELLEN_PRUEFFRIST, QUELLEN_BAUBEFEHL, QUELLEN_BAUFRIST, QUELLEN_BAUBASISBEFEHL, QUELLEN_BAUBASISFRIST, APP_AUTOR)`)
+      fehler.push(`${datei}: setzt oder nennt einen Schalter der Sammler-Prüfung (QUELLEN_PRUEFBEFEHL, QUELLEN_PRUEFFRIST, QUELLEN_BAUBEFEHL, QUELLEN_BAUFRIST, QUELLEN_BAUBASISBEFEHL, QUELLEN_BAUBASISFRIST, QUELLEN_ZURUECKFRIST, QUELLEN_OHNE_BASIS, APP_AUTOR)`)
   }
   return fehler
 }

@@ -12,7 +12,7 @@ import { sperreUmgebung } from './sperre-umgebung.mjs'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const attrappe = mkdtempSync(join(tmpdir(), 'sperre-zusatz-'))
-const ZUSATZ = ['tools/zweig-kategorien.mjs', 'shared']
+const ZUSATZ = ['tools/zweig-kategorien.mjs', 'tools/zweig-kategorien.test', 'shared']
 
 /** Führt `code` im Repo unter der Sperre aus: 'gesperrt', 'frei' oder der fremde Fehler. */
 function lies(code, zusatz = ZUSATZ) {

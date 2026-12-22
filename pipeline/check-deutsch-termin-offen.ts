@@ -120,6 +120,9 @@ pruefe('Gegenprobe: der alte Termin schlägt an, nur er', trotz([richtig[0]!, fa
 pruefe('Gegenprobe läuft im Bau mit', autoReleaseFehler([falsch!], lies([artikel(URL, [alteZeile('Dengeki Daisy', '2027-01-09')])], LESUNGEN)).length === 1)
 pruefe('Gegenprobe: ein Termin von Hand zählt ebenso (Kennung, keine Herkunft)', trotz([{ ...falsch!, automatisch: undefined, herkunft: undefined }]) === 1)
 pruefe('Gegenprobe: ohne Kennung greift der Name aus der Herkunft', trotz([falsch!], [lesung('Dengeki Daisy', ZITAT)]) === 1)
+const staffel2 = { ...falsch!, titleId: 900009, herkunft: 'Automatisch übernommen aus „»Titel B« – Staffel 2".' }
+const titelB = (zusatz: string): OffeneLesung[] => [{ ergebnis: { ...lesung('Titel B', ZITAT).ergebnis!, zusatz } }]
+pruefe('Gegenprobe: Staffel zählt zum Namen, geschütztes Leerzeichen nicht', trotz([staffel2], titelB('Staffel\u00a02')) === 1 && trotz([staffel2], titelB('Staffel 3')) === 0)
 pruefe('Gegenprobe: ein anderer Titel desselben Artikels nicht', trotz([falsch!], [lesung('Dengeki', ZITAT)]) === 0)
 pruefe('Gegenprobe: zweite Quelle ohne offenen Termin lässt ihn stehen', trotz([{ ...falsch!, sources: [URL, ANDERE] }]) === 0)
 pruefe('Gegenprobe: zwei Quellen, beide offen', trotz([{ ...falsch!, sources: [URL, ANDERE] }], [...LESUNGEN, lesung('Dengeki Daisy', ZITAT, ANDERE, 900002)]) === 1)

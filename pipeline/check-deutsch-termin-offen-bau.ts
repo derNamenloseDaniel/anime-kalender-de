@@ -28,7 +28,8 @@ const NAMEN = ['Titel A', 'Dengeki Daisy', 'Titel F']
 const titles = new Map(NAMEN.map((titleDe, i) => [900001 + i, { id: 900001 + i, titleDe, titleRomaji: titleDe, franchiseId: 900001 + i, format: 'TV', jpYear: 2027, streams: [] }]))
 const sammel = NAMEN.map((titel, i) => ({ titel, deutsch: true, woechentlich: false, stream: [], datum: `2027-01-0${7 + i}` }))
 const artikel = { articleTitle: 'Simulcasts', articleUrl: URL, publishedAt: '2026-12-15', category: 'streaming', platforms: ['crunchyroll'], dates: [], dub: 'unklar', sammel }
-const lesung = { titel: 'Dengeki Daisy', zitat: 'Start: 8. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)', quelle: { url: URL, veroeffentlicht: '2026-12-15', leser: 'anime2you-sammel' } }
+/* Geschütztes Leerzeichen wie in der echten Aussage: So fielen sechs der elf Titel zuerst durch. */
+const lesung = { titel: 'Dengeki\u00a0Daisy', zitat: 'Start: 8. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)', quelle: { url: URL, veroeffentlicht: '2026-12-15', leser: 'anime2you-sammel' } }
 writeFileSync(join(vorschlaege, 'anime2you.json'), JSON.stringify({ proposals: [artikel] }))
 
 /** Ein Baulauf mit den gegebenen Aussagen: Termine und Protokollzeilen. */

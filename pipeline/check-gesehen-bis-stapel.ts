@@ -92,6 +92,7 @@ console.log('\nStapel mit Folgenbereich in „gesehen bis“')
   const bereich = (extra: Partial<Release> = {}) => gezaehlt(kachel({ schedule: { firstEpisodeDate: TAG, firstEpisodeNumber: 1, episodeCount: 2 }, ...extra }))
   pruefe('Quintuplets-Specials: zwei Folgen mit Bereich zählen 1–2', gleich(bereich(), [1, 2]), bereich())
   pruefe('ohne genannten Bereich zählt ein Zweier-Stapel nicht', gezaehlt(kachel({ schedule: { firstEpisodeDate: TAG, episodeCount: 2 } })) === undefined)
+  pruefe('geschätzte Folgenzahl: der Bereich zählt nicht', bereich({ schedule: { firstEpisodeDate: TAG, firstEpisodeNumber: 1, episodeCount: 2, episodeCountAssumed: true } }) === undefined)
   const felder = (schedule: Partial<Release['schedule']>, extra: Partial<Release> = {}) => {
     const e = expandEvents(kachel({ schedule: { firstEpisodeDate: TAG, ...schedule }, ...extra }))[0]!
     return [e.episode, e.episodeCount, e.ersteFolge]

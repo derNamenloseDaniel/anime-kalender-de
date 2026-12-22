@@ -53,6 +53,7 @@ export type Termin = {
   katalog?: string
   /** Erste Folge eines Stapels mit genanntem Folgenbereich. */
   ersteFolge?: number
+  episodeCountAssumed?: boolean
   imAngebot?: boolean
   staffelVersatz?: number
   /** Vermerk des Laufs, dass der Termin ausblieb (`istAusgeblieben`). */
@@ -115,11 +116,11 @@ const NICHT_GEZAEHLT = new Set(['tv', 'disc', 'kino', 'unbekannt'])
  * Die Folgen, die dieser Termin in der Zählung von „gesehen bis“ liefert, von–bis; `undefined`, wenn er dort nicht zählt
  * (auch ein ausgebliebener Termin: er erschien nicht, obwohl sein Datum vorbei ist).
  * Ein Katalog-Release (`katalog`, ganze Staffel an einem Tag) liefert alle Folgen auf einmal, ein Film ist Folge 1
- * (wie in `shared/zweitanbieter.ts`). Ein Stapel mit genanntem Bereich (`ersteFolge`, Aoashi 13–24) liefert diesen. „Im Angebot seit“ ohne Katalog-Urteil zählt nicht: das Datum sagt nicht, wann es erschien.
+ * (wie in `shared/zweitanbieter.ts`). Ein Stapel mit genanntem Bereich (`ersteFolge`, Aoashi 13–24) liefert diesen, mit geschätzter Folgenzahl nichts. „Im Angebot seit“ ohne Katalog-Urteil zählt nicht: das Datum sagt nicht, wann es erschien.
  */
 export function gezaehlteFolgen(e: Termin): [von: number, bis: number] | undefined {
   if (e.sichtung || istAusgeblieben(e) || NICHT_GEZAEHLT.has(e.platform)) return undefined
-  if (e.releaseType === 'batch' && e.episodeCount && (e.katalog || (e.ersteFolge && !e.imAngebot))) {
+  if (e.releaseType === 'batch' && e.episodeCount && (e.katalog || (e.ersteFolge && !e.imAngebot && !e.episodeCountAssumed))) {
     const von = folgeInStaffel({ episode: e.episode ?? e.ersteFolge, staffelVersatz: e.staffelVersatz }) ?? 1
     return [von, von + e.episodeCount - 1]
   }

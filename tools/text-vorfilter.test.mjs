@@ -3,8 +3,11 @@
  * für Zeichenketten und Bezeichner liefert, für jede Escape-Art und jeden gewöhnlichen Buchstaben hinter einem Rückstrich.
  */
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import ts from 'typescript'
-import { kannEnthalten } from './text-vorfilter.mjs'
+import * as vorfilter from './text-vorfilter.mjs'
+
+const { kannEnthalten } = vorfilter
 
 /** Nennt eine Zeichenkette oder ein Bezeichner der Quelle den Namen (nach dem Entschlüsseln)? */
 function imBaum(text, name) {
@@ -42,4 +45,8 @@ assert.equal(kannEnthalten('const x = 1', ['Date']), false)
 assert.equal(kannEnthalten(r`const s = 'a\n\tb'`, ['Date']), false, 'Zeilenumbruch und Tabulator schalten den Filter nicht ab')
 assert.equal(kannEnthalten('performance.now()', ['Date', 'performance']), true, 'der zweite Name zählt')
 assert.equal(kannEnthalten('const x = 1', []), false, 'ohne Namen nichts zu finden')
+
+// Die Typdatei (nur für tsc) beschreibt genau die Ausfuhren des Moduls, mit derselben Parameterzahl.
+const typen = [...readFileSync(new URL('./text-vorfilter.d.mts', import.meta.url), 'utf8').matchAll(/^export function (\w+)\(([^)]*)\): (\w+)$/gm)]
+assert.deepEqual(typen.map((m) => [m[1], m[2].split(',').length, m[3]]), Object.entries(vorfilter).map(([name, f]) => [name, f.length, 'boolean']))
 console.log('text-vorfilter: ok')

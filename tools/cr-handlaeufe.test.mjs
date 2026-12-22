@@ -12,6 +12,9 @@ const titel = [weg(900001, 'TV'), weg(900002, 'MOVIE'), weg(900003, 'OVA'), weg(
 const cr = { serien: [{ url: 'https://www.crunchyroll.com/x/900006', seriesId: 'GSERIE' }] }
 const ids = (name, gefragt = []) => wartende(name, titel, cr, gefragt.map((id) => ({ id }))).map((t) => t.id)
 
+const typen = readFileSync(resolve('tools/cr-handlaeufe.d.mts'), 'utf8')
+for (const name of ['wartende', 'wartendeAus', 'wartetText']) assert.match(typen, new RegExp(`export function ${name}\\(`), `Typdatei deklariert ${name}`)
+
 assert.deepEqual(HANDLAEUFE, ['cr-einzelwerke', 'cr-filmbloecke'])
 assert.deepEqual(ids('cr-einzelwerke'), [900002, 900003], 'Einzelwerke: ohne TV, ONA, beurteilte und solche mit Serienkennung')
 assert.deepEqual(ids('cr-filmbloecke'), [900002, 900003, 900006], 'Filmblöcke: auch mit Serienkennung')

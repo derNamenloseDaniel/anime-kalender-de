@@ -14,5 +14,5 @@
   { "name": "Mehrzahl-Text nie", "tests": ["npx tsx pipeline/check-joyn-ablauf.ts"], "aenderungen": [{ "datei": "web/src/components/detail/joyn-ablauf.ts", "suche": "a.mehrere ? 'detail.joynAblaufMehrere'", "ersetze": "false ? 'detail.joynAblaufMehrere'" }] },
   { "name": "Pille zeigt die Warnung nicht", "tests": ["npx tsx pipeline/check-joyn-ablauf.ts"], "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "unten={ablauf ? <>", "ersetze": "unten={false ? <>" }] },
   { "name": "Uhr nicht durchgereicht (echte Uhr)", "tests": ["npx tsx pipeline/check-joyn-ablauf.ts"], "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "joynAblaufZeile(s, t, jetzt ?? jetztBerlin())", "ersetze": "joynAblaufZeile(s, t, jetztBerlin())" }] },
-  { "name": "Fenster nicht durchgereicht", "tests": ["npx tsx pipeline/check-joyn-ablauf.ts"], "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "releaseJePlattform, releases, staffeln, jetzt })", "ersetze": "releaseJePlattform, releases, staffeln })" }] }
+  { "name": "Fenster nicht durchgereicht", "tests": ["npx tsx pipeline/check-joyn-ablauf.ts"], "aenderungen": [{ "datei": "web/src/components/detail/wege-zeilen.tsx", "suche": "dubZeilen, releases, staffeln, jetzt })", "ersetze": "dubZeilen, releases, staffeln })" }] }
 ]

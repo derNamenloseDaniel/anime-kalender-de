@@ -11,9 +11,12 @@ import type { ReactElement, ReactNode } from 'react'
 
 export type Gruppe = 'frei' | 'abo' | 'kauf' | 'tv' | 'unbekannt' | 'offen'
 
+/** Zusatz am Schlüssel der Pille eines angekündigten Teils; sie steht im Bereich ihres Wegs. */
+export const NAECHSTER_TEIL = '|naechster-teil'
+
 /** Die Zugangsgruppe einer Pille, über ihren `key`; unbekannte Pillen sind „sonst". */
 export function gruppeVon(gruppen: Map<string, Gruppe>, p: ReactNode): Gruppe | 'sonst' {
-  return gruppen.get(String((p as ReactElement)?.key ?? '')) ?? 'sonst'
+  return gruppen.get(String((p as ReactElement)?.key ?? '').replace(NAECHSTER_TEIL, '')) ?? 'sonst'
 }
 
 export function sichtbareStreamPillen(stream: ReactNode[], termine: ReactNode[], nochNichts: boolean): ReactNode[] {

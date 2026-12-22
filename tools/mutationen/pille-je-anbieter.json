@@ -1,0 +1,236 @@
+[
+  {
+    "name": "Pillen desselben Anbieters bleiben einzeln",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "if (gleiche.length < 2) return [p]",
+        "ersetze": "if (gleiche.length < 99) return [p]"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "auch ein einzelner Weg wird zur Sammel-Pille",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "if (gleiche.length < 2) return [p]",
+        "ersetze": "if (gleiche.length < 1) return [p]"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Kopf verschweigt „nur mit Kanal“",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/sammel-pille.tsx",
+        "suche": "{einer && <KanalMarke kanal={einer} nur />}",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Kanal-Termin zählt zum Kauf-Weg",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "return dieselbeSeite && !r.kanal",
+        "ersetze": "return dieselbeSeite"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Kauf-Weg bekommt Termine jeder Prime-Seite",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "if (s.zugang === 'kauf') return dieselbeSeite && !r.kanal",
+        "ersetze": "if (s.zugang === 'kauf') return true"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "erschienene Teile begrenzen den Weg nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "if (!da.length || da.length === teile.length) return undefined",
+        "ersetze": "return undefined"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "nach dem letzten Teil bleibt die Einschränkung",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "if (!da.length || da.length === teile.length) return undefined",
+        "ersetze": "if (!da.length) return undefined"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Teil von heute gilt weiter als künftig",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "r.schedule!.firstEpisodeDate! > today)",
+        "ersetze": "r.schedule!.firstEpisodeDate! > '2026-01-01')"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "automatischer Termin setzt den Kanal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/kanal-aus-handtermin.ts",
+        "suche": "!r.automatisch && !r.slug.startsWith('auto-')",
+        "ersetze": "!r.automatisch"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Termin einer anderen Seite setzt den Kanal",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/kanal-aus-handtermin.ts",
+        "suche": " && zurSeite(r, wege[0]!)",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "verschiedene Kanäle setzen den ersten",
+    "aenderungen": [
+      {
+        "datei": "pipeline/bau/kanal-aus-handtermin.ts",
+        "suche": "vonHand(r) && r.kanal === kanal",
+        "ersetze": "vonHand(r)"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Kanal-Termin neben dem Prime-Abo fällt weg",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "return !wege.length || (",
+        "ersetze": "return !wege.length || (false && "
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "vergangener Kanal-Termin bekommt eine Angabe",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": " && merkbareTermine(r, today).length > 0)\n",
+        "ersetze": ")\n"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "Termin des Wegs steht doppelt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/weg-termine.ts",
+        "suche": "!wege.some((s) => termineDesWegs(s, [r]).length) && ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "gleiche Wege: Kanal zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "s.kanal?.toLowerCase() ?? '', ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "gleiche Wege: der abgeleitete bleibt",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "(bisher.dubAbgeleitet && !s.dubAbgeleitet)",
+        "ersetze": "false"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "gleiche Wege: Lücke gilt als alle Folgen",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "if (r.from <= bis + 1) bis",
+        "ersetze": "bis"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  },
+  {
+    "name": "gleiche Wege: Bereich über alle Folgen zählt als Teil",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "!(folgen && bis >= folgen)",
+        "ersetze": "true"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-anbieter.ts"
+    ]
+  }
+]

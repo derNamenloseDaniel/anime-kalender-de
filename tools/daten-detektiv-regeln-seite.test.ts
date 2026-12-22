@@ -37,14 +37,16 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 
 // ---- DD-27: „Alle N Folgen“, aber „gesehen bis“ zählt keine ----
 {
-  const fool = release('fool-night-netflix', 1, { dateMeaning: 'available-from', erstausgabe: true })
+  const fool = release('dangers-s2-netflix', 1, { schedule: { firstEpisodeDate: '2026-11-26' } })
   const r = alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [fool], events: termine([fool]) }))
   assert.equal(r.id, 'DD-27')
-  assert.deepEqual(keys(r), ['1'], 'Erstausgabe als „im Angebot seit“: Kasten sagt Alle 12, der Zähler kennt keine Folge (Fool Night)')
+  assert.deepEqual(keys(r), ['1'], 'Erscheinungsdatum ohne Folgenzahl: Kasten sagt Alle 12, der Zähler kennt keine Folge (The Dangers in My Heart Staffel 2)')
   assert.match(r.treffer[0]!.text, /Alle 12 Folgen/)
   assert.equal(r.geprueft, 1)
   assert.equal(r.treffer[0]!.ort, '/t/t1/')
 
+  const erst = release('devil-may-cry-s2-netflix', 1, { dateMeaning: 'available-from', erstausgabe: true })
+  assert.deepEqual(alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [erst], events: termine([erst]) })).treffer, [], 'erkannte Erstausgabe an einem Tag ist ein Katalog-Release und zählt alle Folgen (Devil May Cry Staffel 2)')
   const mitDatum = release('fool-night-netflix', 1)
   assert.deepEqual(alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [mitDatum], events: termine([mitDatum], [['fool-night-netflix', 'belegt']]) })).treffer, [], 'Erscheinungsdatum mit Katalog-Beleg zählt alle Folgen: kein Fund')
   const altBestand = release('alt-netflix', 1, { dateMeaning: 'available-from' })
@@ -64,12 +66,12 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const aus = termine([fool]).map((e) => ({ ...e, verpasst: {} } as unknown as ReleaseEvent))
   assert.deepEqual(alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [fool], events: aus })).treffer, [], 'ausgebliebener Termin zählt nicht als erschienen')
   /* Grenzen des Tages: genau jetzt (20:30) ist erschienen, eine Minute später nicht. */
-  const um = (uhr: string) => release('fool-night-netflix', 1, { dateMeaning: 'available-from', erstausgabe: true, schedule: { firstEpisodeDate: HEUTE, time: uhr, episodeCount: 12 } })
+  const um = (uhr: string) => release('dangers-s2-netflix', 1, { schedule: { firstEpisodeDate: HEUTE, time: uhr } })
   const genau = um('20:30')
   assert.deepEqual(keys(alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [genau], events: termine([genau]) }))), ['1'], 'Termin heute 20:30, jetzt 20:30: erschienen, nicht gezählt: Fund')
   const spaeter = um('22:00')
   assert.deepEqual(alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [spaeter], events: termine([spaeter]) })).treffer, [], 'Termin heute 22:00, jetzt 20:30: noch nicht erschienen, kein Fund')
-  const ohneUhr = release('fool-night-netflix', 1, { dateMeaning: 'available-from', erstausgabe: true, schedule: { firstEpisodeDate: HEUTE, episodeCount: 12 } })
+  const ohneUhr = release('dangers-s2-netflix', 1, { schedule: { firstEpisodeDate: HEUTE } })
   assert.deepEqual(keys(alleFolgenOhneGesehenBis(bestand({ titles: [titel(1)], releases: [ohneUhr], events: termine([ohneUhr]) }))), ['1'], 'Termin heute ohne Uhrzeit zählt als erschienen (Tag)')
   /* Zwei Releases: der Kasten kann „komplett“ aus dem einen sagen, während der andere ungezählt bleibt. */
   const naechste = release('fool-night-prime', 1, { platform: 'primevideo', platformUrl: 'https://www.amazon.de/gp/video/detail/B0X', dateMeaning: 'available-from', erstausgabe: true, schedule: { firstEpisodeDate: HEUTE, time: '22:00', episodeCount: 12 } })
@@ -148,18 +150,21 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 
 // ---- DD-32: Erstausgabe am selben Tag wie „im Angebot seit“ ----
 {
-  const titles = [titel(1, { deErstausgabe: { von: '2026-11-26', publisher: 'Netflix, Inc.', synchro: true } }), titel(2, { deErstausgabe: { von: '2026-11-25' } }), titel(3), titel(4, { deErstausgabe: { von: '2026-11-26' } }), titel(5, { deErstausgabe: { von: '2026-11-26' } })]
+  const titles = [titel(1, { deErstausgabe: { von: '2026-11-26', publisher: 'Netflix, Inc.', synchro: true } }), titel(2, { deErstausgabe: { von: '2026-11-25' } }), titel(3), titel(4, { deErstausgabe: { von: '2026-11-26' } }), titel(5, { deErstausgabe: { von: '2026-11-26' } }), titel(6, { deErstausgabe: { von: '2026-11-26', bis: '2027-01-28' } }), titel(7, { deErstausgabe: { von: '2026-11-26', bis: '2026-11-26' } })]
   const releases = [
     release('a', 1, { dateMeaning: 'available-from' }),
     release('b', 2, { dateMeaning: 'available-from' }),
     release('c', 3, { dateMeaning: 'available-from' }),
     release('d', 4),
     release('e', 5, { dateMeaning: 'available-from', releaseType: 'weekly' }),
+    release('f', 1, { dateMeaning: 'available-from', erstausgabe: true }),
+    release('g', 6, { dateMeaning: 'available-from' }),
+    release('h', 7, { dateMeaning: 'available-from' }),
   ]
   const r = erstausgabeAmSelbenTag(bestand({ titles, releases }))
   assert.equal(r.id, 'DD-32')
-  assert.deepEqual(keys(r), ['a'], 'nur batch + available-from mit gleichem Tag; anderer Tag, ohne Erstausgabe, mit Erscheinungsdatum und weekly nicht')
-  assert.equal(r.geprueft, 3, 'Nenner: batch-Releases mit available-from')
+  assert.deepEqual(keys(r), ['a', 'h'], 'nur batch + available-from mit gleichem Tag; anderer Tag, ohne Erstausgabe, mit Erscheinungsdatum, weekly, schon erkannte Erstausgabe (f) und Zeitraum (g) nicht')
+  assert.equal(r.geprueft, 6, 'Nenner: batch-Releases mit available-from')
   assert.match(r.treffer[0]!.text, /Netflix, Inc\./)
 }
 

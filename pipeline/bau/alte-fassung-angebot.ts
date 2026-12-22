@@ -7,11 +7,11 @@ const KEIN_STREAM: ReadonlySet<string> = new Set(['tv', 'disc', 'kino', 'unbekan
  * **Ein automatischer Termin ohne Folgenzahl für eine Fassung, die es schon gab, ist „im Angebot seit“** (Issue 7759, DD-27): „Zweite Staffel von
  * »The Dangers in My Heart« bald auf Netflix“ (20.08.2026) nennt den Zugang bei Netflix; die deutsche Fassung erschien laut aniSearch am 21.02.2025.
  * Dieselbe Aussage mit Folgenzahl war schon `available-from` (`zeitplanAusVorschlag`), ohne sie stand das Datum als Erscheinungstag da.
- * Nur abgeschlossene Werke (belegte Folgenzahl): bei einer offenen Reihe kann die Meldung neue Folgen meinen.
+ * Nur abgeschlossene Serien (belegte Folgenzahl ab 2): bei einer offenen Reihe kann die Meldung neue Folgen meinen.
  */
 export function istZugangAlterFassung(r: Release, title: Pick<Title, 'episodes' | 'deErstausgabe'> | undefined): boolean {
   if (!r.automatisch || r.releaseType !== 'batch' || r.dateMeaning || r.sprache || KEIN_STREAM.has(r.platform)) return false
-  if (r.schedule.episodeCount || !title?.episodes || !title.deErstausgabe?.synchro) return false
+  if (r.schedule.episodeCount || (title?.episodes ?? 0) < 2 || !title?.deErstausgabe?.synchro) return false
   const erst = title.deErstausgabe
   const ende = erst.bis ?? erst.von
   return !!ende && ende < r.schedule.firstEpisodeDate

@@ -39,16 +39,16 @@ export interface BelegQuellen {
 const juenger = (a: string | undefined, b: string): string => (a && a > b ? a : b)
 
 /**
- * Zählt ein Beleg mit Deutsch? Eine Kanal-Zeile (`kanalOhneBeleg`) nur, wenn eine Zeile derselben Adresse eine zweite Quelle nennt:
+ * Fehlt einem Ja die Grundlage? Eine Kanal-Zeile (`kanalOhneBeleg`) zählt nur, wenn eine Zeile derselben Adresse eine zweite Quelle nennt:
  * `verschmelze` legt beide zusammen, die Marke der jüngeren Zeile löschte sonst den Beleg der älteren (Touken Ranbu Hanamaru, 22.12.2026).
  */
-const handZaehlt = (c: DubCheck): boolean => c.dub === true && (!c.kanalOhneBeleg || (Boolean(c.zweiteQuelle) && c.kanalMessung !== 'nein'))
+const nurKanalAngabe = (c: DubCheck): boolean => Boolean(c.kanalOhneBeleg) && (!c.zweiteQuelle || c.kanalMessung === 'nein')
 
 /** Die Handbelege mit Deutsch als Nachschlagetabelle. */
 export function handQuelle(checks: readonly DubCheck[]): Map<string, string> {
   const hand = new Map<string, string>()
   for (const c of checks) {
-    if (!handZaehlt(c)) continue
+    if (c.dub !== true || nurKanalAngabe(c)) continue
     const schluessel = c.url ? `${c.anilistId}|${adressKern(c.url)}` : `${c.anilistId}|${c.platform}`
     hand.set(schluessel, juenger(hand.get(schluessel), c.checkedAt))
   }
@@ -108,7 +108,8 @@ export function videoQuelle(titel: Iterable<Title>, offene: Readonly<Record<stri
     if (t.episodes !== 1) continue
     for (const s of t.streams ?? []) {
       const b = s.platform === 'crunchyroll' ? offene[s.url] : undefined
-      if (b?.herkunft === 'video' && b.dub === true && b.geprueftAm) video.set(`${t.id}|${adressKern(s.url)}`, b.geprueftAm)
+      if (b?.herkunft !== 'video' || !b.dub || !b.geprueftAm) continue
+      video.set(`${t.id}|${adressKern(s.url)}`, b.geprueftAm)
     }
   }
   return video

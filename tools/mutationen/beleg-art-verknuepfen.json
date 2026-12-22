@@ -4,8 +4,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/beleg-art.ts",
-        "suche": "(!c.kanalOhneBeleg || (Boolean(c.zweiteQuelle) && c.kanalMessung !== 'nein'))",
-        "ersetze": "!c.kanalOhneBeleg",
+        "suche": "(!c.zweiteQuelle || c.kanalMessung === 'nein')",
+        "ersetze": "true",
         "zeile": 45
       }
     ],
@@ -18,7 +18,7 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/beleg-art.ts",
-        "suche": " && c.kanalMessung !== 'nein')",
+        "suche": " || c.kanalMessung === 'nein')",
         "ersetze": ")",
         "zeile": 45
       }
@@ -88,8 +88,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/beleg-art.ts",
-        "suche": "b?.herkunft === 'video' && b.dub === true",
-        "ersetze": "b?.dub === true",
+        "suche": "b?.herkunft !== 'video' || !b.dub",
+        "ersetze": "!b?.dub",
         "zeile": 111
       }
     ],
@@ -104,7 +104,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "if (seite && !istKanalSeite(m.titleId, seite))",
         "ersetze": "if (seite)",
-        "zeile": 132
+        "zeile": 133
       }
     ],
     "tests": [
@@ -118,7 +118,7 @@
         "datei": "pipeline/bau/beleg-art.ts",
         "suche": "s.platform === 'adn' && q.adn(s.url)",
         "ersetze": "q.adn(s.url)",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -144,8 +144,8 @@
     "aenderungen": [
       {
         "datei": "pipeline/bau/beleg-art-laden.ts",
-        "suche": "archiv).dub === true",
-        "ersetze": "archiv).dub !== false",
+        "suche": "archiv).dub ?? false",
+        "ersetze": "archiv).dub ?? true",
         "zeile": 30
       }
     ],

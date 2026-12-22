@@ -27,7 +27,7 @@ function rohSerieDeutschAm(seriesId: string): string | undefined {
 function adnFuehrtDeutsch(): (url: string) => boolean {
   const archiv = ladeAdnArchiv()
   const ausreisser = ausreisserAusArchiv(ROOT)
-  return (url) => !ausreisser.has(videoIdAusAdresse(url) ?? -1) && beurteileAdnVerweis(url, archiv).dub === true
+  return (url) => !ausreisser.has(videoIdAusAdresse(url) ?? -1) && (beurteileAdnVerweis(url, archiv).dub ?? false)
 }
 
 /** Liest die Quelldateien und schreibt `dubBeleg` an die Wege (`beleg-art.ts`); läuft im Bau vor der Auslieferung, wenn `dub` feststeht. */

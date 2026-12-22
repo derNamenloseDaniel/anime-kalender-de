@@ -8,7 +8,7 @@
 import type { CrSerie } from './lib/crunchyroll-dub.ts'
 import type { CrQuelle } from './lib/crunchyroll-api.ts'
 import { bearbeiteAdresse, vorherDeutsch, type AdressKontext } from './lib/cr-dub-adresse.ts'
-import { serieLesen } from './lib/crunchyroll-lesen.ts'
+import { serieLesen, summeDeutsch } from './lib/crunchyroll-lesen.ts'
 
 const fehler: string[] = []
 let pruefungen = 0
@@ -85,6 +85,7 @@ const lies = (q: CrQuelle, vorher?: number) => serieLesen(q, URL_, SERIE, undefi
 /* Verdrahtung: der Adressweg reicht den bisherigen Stand durch, auch den einer anderen Adresse derselben Serie. */
 const eintrag = (url: string, seriesId: string, ...deutscheZahl: number[]): CrSerie => ({ url, seriesId, geprueftAm: '2026-11-16', staffeln: deutscheZahl.map((d) => ({ name: 'x', folgen: d, kacheln: d, deutsch: d, fremd: 0 })) })
 const bestand = new Map([eintrag('u1', SERIE, 1, 2), eintrag('u2', SERIE, 20, 5), eintrag('u3', SERIE, 4), eintrag('u4', 'GANDERE', 99)].map((s) => [s.url, s]))
+gleich('summeDeutsch: über alle Staffeln, fehlende Zahl zählt 0', [summeDeutsch([{ deutsch: 2 }, {}, { deutsch: 5 }]), summeDeutsch([])], [7, 0])
 gleich('vorherDeutsch: Summe der Staffeln, größter Eintrag der Serie', vorherDeutsch(bestand, SERIE), 25)
 gleich('vorherDeutsch: Serie ohne Eintrag', vorherDeutsch(bestand, 'GNEU'), 0)
 {

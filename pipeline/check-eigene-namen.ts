@@ -1,13 +1,13 @@
 /**
  * Jeder Name, den die Seite anzeigt, wird gefunden (Seiten-Detektiv DD-36, 22.12.2026): Die Kachel deutscht ein („Part 1" → „Teil 1",
  * „Final Season" → „Finale Staffel"), die Suche las nur den gespeicherten Namen und meldete 0 Ergebnisse. Dazu Namen ohne ihre
- * Satzzeichen („Yugioh"). Feste Fixtures, kein Datenbestand. Aufruf: npx tsx pipeline/check-suche-anzeigename.ts
+ * Satzzeichen („Yugioh"). Feste Fixtures, kein Datenbestand. Aufruf: npx tsx pipeline/check-eigene-namen.ts
  */
 import type { Title } from '../shared/types.ts'
 import { EMPTY_FILTERS, filterEvents, filterTitles } from '../web/src/lib/filters.ts'
 import { trifftGenau, type Fundstelle } from '../web/src/lib/search.ts'
 import { passtGenau } from '../web/src/lib/suchhinweis-zaehlen.ts'
-import { eigeneNamen } from '../web/src/lib/titel-namen.ts'
+import { eigeneNamen } from '../web/src/lib/eigene-namen.ts'
 
 const titel = (id: number, namen: Partial<Title>): Title =>
   ({ id, genres: [], keywords: [], streams: [], dubConfidence: 'high', format: 'TV', ...namen }) as unknown as Title

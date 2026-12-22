@@ -1,7 +1,7 @@
 import type { Title } from '@shared/types.ts'
 import { groupByFranchise } from './db-gruppen.ts'
 import { normalize } from './search.ts'
-import { eigeneNamen } from './titel-namen.ts'
+import { eigeneNamen } from './eigene-namen.ts'
 
 /** Treffer, die nur der Schalter „Anime ohne deutsche Synchro“ dazuholt: alle, und davon die mit gleichem Namen. */
 export interface ZusatzTreffer {

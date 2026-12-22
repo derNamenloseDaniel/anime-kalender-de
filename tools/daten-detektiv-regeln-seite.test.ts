@@ -171,10 +171,10 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   assert.match(r.treffer[0]!.text, /Netflix, Inc\./)
 }
 
-// ---- Liste und Lauf: sechs Regeln in fester Reihenfolge, Funde machen den Lauf nicht rot ----
+// ---- Liste und Lauf: feste Reihenfolge (DD-33 bis DD-43 prüft daten-detektiv-regeln-rundgang.test.ts), Funde machen den Lauf nicht rot ----
 {
   const ids = regelnSeite(bestand({})).map((r) => r.id)
-  assert.deepEqual(ids, ['DD-27', 'DD-28', 'DD-29', 'DD-30', 'DD-31', 'DD-32'], 'tools/daten-detektiv/seiten-liste.ts: alle sechs Regeln, in dieser Reihenfolge')
+  assert.deepEqual(ids.slice(0, 6), ['DD-27', 'DD-28', 'DD-29', 'DD-30', 'DD-31', 'DD-32'], 'tools/daten-detektiv/seiten-liste.ts: die ersten sechs Regeln, in dieser Reihenfolge')
   assert.deepEqual([...MESSUNG], ['DD-30'], 'nur DD-30 ist eine reine Messung')
   const lauf = readFileSync(new URL('./seiten-detektiv.ts', import.meta.url), 'utf8')
   assert.match(lauf, /regelnSeite\(b\)/, 'tools/seiten-detektiv.ts rechnet die Liste')

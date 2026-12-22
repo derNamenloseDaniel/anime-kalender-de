@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: "Chaika, die Sargprinzessin: Avenging Battle"
-untertitel: Staffel 2 ist nicht mehr bei Prime Video
-wartetAuf: "Bestandsbau nach diesem PR. Probe: public/data/titles.json, Titel 20719 trägt unter streams keinen Weg primevideo mehr (vorher B07MXMCF4V). Bleibt er stehen, wird der Eintrag gelöscht."
-seit: '2026-12-19'

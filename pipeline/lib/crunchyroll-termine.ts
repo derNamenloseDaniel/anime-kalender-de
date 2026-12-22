@@ -67,7 +67,8 @@ import type { CrSerie, CrStaffel } from './crunchyroll-dub.ts'
 import { titelStaffelNr, zerlege } from './cr-staffel-nummer.ts'
 import { startetImTerminjahr } from './cr-auftakt-wache.ts'
 import { zeitAusWochenprogramm, type WocheBelege } from './cr-zeit-woche.ts'
-import { belegteTitel, eintraegeJeKennung, juengsterStand, teileSammelbloecke } from './cr-sammelblock.ts'
+import { belegteTitel, juengsterAbruf, juengsterStand, teileSammelbloecke } from './cr-sammelblock.ts'
+import { gruppiereJeKennung } from './je-kennung.ts'
 
 /** Ein abgeleiteter deutscher Streaming-Termin für genau einen Titel. */
 export interface CrTermin {
@@ -469,7 +470,7 @@ function datierte(st: CrStaffel): { nummer?: number; laufend?: number; guid: str
 export function alleTermine(serien: CrSerie[], nachUrl: Map<string, Title[]>, jetzt = Date.now(), belege: WocheBelege = {}): CrTermin[] {
   const raus: CrTermin[] = []
   const vereinigt = new Set<string>()
-  const jeKennung = eintraegeJeKennung(serien)
+  const jeKennung = gruppiereJeKennung(serien.filter((s) => s.katalog === 'de'), (s) => s.seriesId)
   const geteilt = new Set<string>()
   for (const [kennung, eintraege] of jeKennung) {
     const termine = termineAusSammelbloecken(eintraege, nachUrl, jetzt)
@@ -502,7 +503,7 @@ export function alleTermine(serien: CrSerie[], nachUrl: Map<string, Title[]>, je
  * jüngsten Abruf und den Titeln aller Adressen. Ein Teil, dessen Tage kein deutscher Verlauf sind, wird verworfen und gezählt (`keinVerlauf`).
  */
 function termineAusSammelbloecken(eintraege: CrSerie[], nachUrl: Map<string, Title[]>, jetzt: number): CrTermin[] | null {
-  const serie = [...eintraege].sort((a, b) => a.geprueftAm.localeCompare(b.geprueftAm)).pop()!
+  const serie = juengsterAbruf(eintraege)!
   const bloecke = (serie.staffeln ?? []).filter((st) => datierte(st).length > 0)
   const paare = teileSammelbloecke(bloecke, belegteTitel(eintraege, nachUrl))
   if (!paare) return null

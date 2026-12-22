@@ -65,17 +65,11 @@ export function teileSammelbloecke(bloecke: CrStaffel[], titel: Title[]): TitelB
   return rest.length ? null : raus
 }
 
-/** Alle deutschen Einträge je Serienkennung (dieselbe Serie steht unter mehreren Adressen). */
-export function eintraegeJeKennung(serien: CrSerie[]): Map<string, CrSerie[]> {
-  const raus = new Map<string, CrSerie[]>()
-  for (const s of serien) {
-    if (!s.seriesId || s.katalog !== 'de') continue
-    const liste = raus.get(s.seriesId)
-    if (liste) liste.push(s)
-    else raus.set(s.seriesId, [s])
-  }
-  return raus
-}
+/** Vergleich nach dem Tag des Abrufs, der jüngste zuletzt. */
+const nachAbruf = (a: CrSerie, b: CrSerie): number => (a.geprueftAm ?? '').localeCompare(b.geprueftAm ?? '')
+
+/** Der jüngste Abruf unter mehreren Einträgen derselben Serie. */
+export const juengsterAbruf = (eintraege: CrSerie[]): CrSerie | undefined => [...eintraege].sort(nachAbruf).pop()
 
 /**
  * Kennt ein jüngerer Abruf derselben Serie alle datierten Folgen dieses Eintrags und mehr, ist der Eintrag überholt und der jüngere gilt.
@@ -85,11 +79,11 @@ export function juengsterStand(serie: CrSerie, eintraege: CrSerie[] = []): CrSer
   const guids = (s: CrSerie) => new Set((s.staffeln ?? []).flatMap((b) => datierte(b).map((f) => f.guid)))
   const alt = guids(serie)
   const ueberholt = (s: CrSerie): boolean => {
-    if (s.geprueftAm <= serie.geprueftAm) return false
+    if (nachAbruf(s, serie) <= 0) return false
     const neu = guids(s)
     return neu.size > alt.size && [...alt].every((g) => neu.has(g))
   }
-  const neuer = eintraege.filter(ueberholt).sort((a, b) => a.geprueftAm.localeCompare(b.geprueftAm)).pop()
+  const neuer = juengsterAbruf(eintraege.filter(ueberholt))
   return neuer ? { ...serie, geprueftAm: neuer.geprueftAm, staffeln: neuer.staffeln } : serie
 }
 

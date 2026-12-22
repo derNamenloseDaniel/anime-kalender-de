@@ -3,8 +3,9 @@
  * Synchro-Start, Simulcast als „Alle Folgen"). Läuft im Bau gegen das ausgelieferte Ergebnis (`13-5-kerndateien.ts`);
  * ein Treffer bricht den Bau ab.
  *
- * Der Wochentakt wird erst je Artikel gesucht, dann je Titel (22.12.2026, Streaming-Guide KW 52): Nennt der Artikel einen Wochentakt,
- * die eigene Zeile des Titels aber keinen, gehört der Takt einem Nachbarn und der Alarm entfällt. Ohne eigene Zeile bleibt der Alarm.
+ * Der Wochentakt wird erst je Artikel gesucht, dann je Titel (22.12.2026, Streaming-Guide KW 52: „Neue Episoden erscheinen wöchentlich“
+ * stand bei »Disney Twisted-Wonderland« und hielt den ganzen Sammel-PR an). Der Alarm entfällt nur, wenn beides belegt ist: Die eigene Zeile
+ * des Titels nennt keinen Wochentakt, und jede Stelle mit Wochentakt nennt einen anderen Titel (`gehoertNachbarn`). Im Zweifel bleibt er.
  */
 import type { Release } from '../../shared/types.ts'
 import { taktDerMeldung, type Vorschlag } from './meldungen.ts'
@@ -28,11 +29,27 @@ function namenDesTermins(r: Release): Set<string> {
   return new Set([kern(r.name), ...(zeile ? [kern(zeile[1]! + zeile[2]!)] : [])])
 }
 
-/** Hat der Titel im Artikel eigene Zeilen, und nennt keine davon einen Wochentakt? */
-function eigeneZeileOhneTakt(r: Release, zeilen: TitelZeile[]): boolean {
+const nenntWochentakt = (text: string): boolean => taktDerMeldung({ articleTitle: text }) === 'woechentlich'
+
+/**
+ * Nennt die Stelle nur andere Titel? Ein Name, der im anderen steckt („Black Clover“ in „Black Clover Second Season“), gilt als derselbe,
+ * auch wenn die Fundstelle mitten im Namen abbricht. Eine Stelle ohne Titel („zwei neue Simulcasts für Winter 2027“) meint alle Titel des
+ * Artikels, außer sie kündigt daneben Katalogtitel an („zwei Katalogtitel und zwei Simulcasts“). Ein Sendeplatz („wöchentlicher Anime-Block“,
+ * »Anime Night«) ist kein Titel und meint alle.
+ */
+function meintAndere(stelle: string, namen: Set<string>): boolean {
+  if (/anime[- ](?:block|night)/i.test(stelle)) return false
+  const genannt = [...stelle.matchAll(/»([^«]+)/g)].map((m) => kern(m[1]!))
+  if (!genannt.length) return /katalogtitel/i.test(stelle)
+  return genannt.every((g) => [...namen].every((n) => !g.includes(n) && !n.includes(g)))
+}
+
+/** Gehört jeder Wochentakt des Artikels einem anderen Titel als dem des Termins? */
+function gehoertNachbarn(r: Release, meldungen: Vorschlag[], zeilen: TitelZeile[]): boolean {
   const namen = namenDesTermins(r)
   const eigene = zeilen.filter((z) => z.url === r.sources[0] && namen.has(kern(z.titel)))
-  return eigene.length > 0 && eigene.every((z) => taktDerMeldung({ articleTitle: z.text }) !== 'woechentlich')
+  if (!eigene.length || eigene.some((z) => nenntWochentakt(z.text))) return false
+  return meldungen.flatMap((v) => [v.articleTitle, ...(v.dates ?? []).map((d) => d.context)]).filter(nenntWochentakt).every((s) => meintAndere(s, namen))
 }
 
 export function autoReleaseWidersprueche(releases: Release[], vorschlaege: Vorschlag[], zeilen: TitelZeile[] = []): string[] {
@@ -50,7 +67,8 @@ export function autoReleaseWidersprueche(releases: Release[], vorschlaege: Vorsc
     if (!r.sprache && !hatHandbelegQuelle(r) && !quellen.some((v) => spracheDerMeldung(v) === 'ja'))
       fehler.push(`"${r.slug}": Quelle sagt keine deutsche Synchro zu, der Termin ist nicht gekennzeichnet (sprache)`)
     const einzel = quellen.filter((v) => !v.dates?.every((d) => d.context === 'Sammelartikel'))
-    if (r.releaseType === 'batch' && !r.schedule.episodeCount && !r.dateMeaning && einzel.some((v) => taktDerMeldung(v) === 'woechentlich') && !eigeneZeileOhneTakt(r, zeilen))
+    const wochentakt = einzel.filter((v) => taktDerMeldung(v) === 'woechentlich')
+    if (r.releaseType === 'batch' && !r.schedule.episodeCount && !r.dateMeaning && wochentakt.length && !gehoertNachbarn(r, wochentakt, zeilen))
       fehler.push(`"${r.slug}": Quelle nennt einen Wochentakt, der Termin steht als „alle Folgen" (batch)`)
   }
   return fehler

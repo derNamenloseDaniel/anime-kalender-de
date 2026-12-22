@@ -7,7 +7,7 @@ const BALKEN: Record<AnteilStufe, string> = { 1: 'bg-ak-anteil-1', 2: 'bg-ak-ant
 
 /**
  * **Die wertvolle Information der Karte** (Daniel, 15.12.2026): wie viele Folgen offen sind („11 Folgen verpasst“), mit Bezug und Anteil
- * („von 24“, Balken), gefärbt nach Stufe (`anteilStufe`). Bedeutung nie nur über Farbe: Zahl, Wort, Balkenlänge; der Vorlesetext nennt Anzahl und Bezug,
+ * („von 7 erschienenen“, Balken), gefärbt nach Stufe (`anteilStufe`). Bedeutung nie nur über Farbe: Zahl, Wort, Balkenlänge; der Vorlesetext nennt Anzahl und Bezug,
  * Balken und Bezug sind dafür stumm. Ohne Bezug (`bezugFolgen`) bleibt die Zahl ohne Balken und ohne Stufenfarbe.
  */
 export function VerpasstMarke({ anzahl, gesamt, erschienen }: { anzahl: number; gesamt?: number; erschienen: number }) {

@@ -2,7 +2,6 @@
  * Seiten-Detektiv, Rundgang vom 22.12.2026: Pillen und Zeilen des Titelpanels gegen Kalender und Kasten (DD-37 bis DD-39, DD-41).
  * Gerechnet mit den Funktionen der Oberfläche (`variantenVon`, `erstausgabeAlsNeuigkeit`, `seitDatumFuerPille`, `kanalQuelle`, `folgenAuskunft`).
  */
-import { erstausgabeAlsNeuigkeit } from '../../web/src/components/detail/antwort-regeln.ts'
 import { seitDatumFuerPille } from '../../web/src/components/detail/chips-regeln.ts'
 import { discAusgabenVon } from '../../web/src/components/detail/disc-ausgaben.ts'
 import { istKommend, variantenVon } from '../../web/src/components/detail/disc-varianten.ts'
@@ -49,7 +48,7 @@ export function erstausgabeNachPille(b: Bestand): Regel {
   let geprueft = 0
   for (const t of b.titles) {
     const releases = s.releasesVon(t.id)
-    if (!erstausgabeAlsNeuigkeit(t, s.heute, releases)) continue
+    if (!s.neuigkeitVon(t)) continue
     geprueft++
     const erst = t.deErstausgabe!.von!
     const frueher = deutscheWege(t).map((w) => ({ w, seit: seitDatumFuerPille(t, w.platform, releases, w.kanal) })).find((x) => x.seit && x.seit < erst)

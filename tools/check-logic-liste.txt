@@ -1225,4 +1225,5 @@ pipeline/check-film-reiter.ts
 pipeline/check-panel-jetzt.ts
 pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
+pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-cours-hinweis.ts

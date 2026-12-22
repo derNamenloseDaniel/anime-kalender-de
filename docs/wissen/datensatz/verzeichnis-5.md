@@ -10,4 +10,5 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Anbieterdaten roh 1:1 speichern, danach umwandeln (Black Clover, Netflix, 20.12.2026)](anbieterdaten-roh-1-zu-1-black-clover-netflix-20-12-2026.md)
 - [Folgenzahl: Quellen-Inventur und AniList-Ablösung (20.12.2026)](folgenzahl-quellen-inventur-und-anilist-abloesung-20-12-2026.md)
 - [Banner je Hauptstaffel: nie ein Bild über Staffeln hinweg (JoJo, 20.12.2026)](banner-je-hauptstaffel-nie-ueber-staffeln-hinweg-20-12-2026.md)
+- [Abo-Wege „deutsch“ ohne Beleg: 149 aufgeteilt (DD-30, 22.12.2026)](abo-deutsch-beleg-verknuepft-22-12-2026.md)
 - [Belegleiter der Folgenzahl: Cours-Aussage statt Pauschale (22.12.2026)](belegleiter-der-folgenzahl-cours-22-12-2026.md)

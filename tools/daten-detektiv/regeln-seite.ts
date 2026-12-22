@@ -7,6 +7,7 @@
 import { berechneAntwort } from '../../web/src/components/detail/antwort-berechnen.ts'
 import { neuesteErschienen } from '../../web/src/lib/gesehen.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
+import { istNurImAngebot } from '../../shared/katalog-release.ts'
 import { istAusgeblieben } from '../../shared/termin-zustand.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
@@ -94,7 +95,7 @@ export function katalogBelegWirktNicht(b: Bestand): Regel {
   const belege = (b.katalogBelege ?? []).filter((e) => e.art !== 'teil' && rel.has(e.slug))
   for (const e of belege) {
     const r = rel.get(e.slug)!
-    if (r.dateMeaning === 'available-from') treffer.push({ schluessel: e.slug, text: `${r.name} (${e.slug}): Katalog-Beleg „${e.art}“ steht in der Handdatei, das Release ist „im Angebot seit“ (available-from), der Beleg wirkt nicht`, ort: `/r/${e.slug}/` })
+    if (istNurImAngebot(r)) treffer.push({ schluessel: e.slug, text: `${r.name} (${e.slug}): Katalog-Beleg „${e.art}“ steht in der Handdatei, das Release ist „im Angebot seit“ (available-from), der Beleg wirkt nicht`, ort: `/r/${e.slug}/` })
   }
   return regel('DD-31', 'Katalog-Beleg wirkt nicht', 'Kachel sagt nicht „Alle N Folgen auf einmal“, obwohl es belegt ist', belege.length, treffer)
 }
@@ -102,6 +103,8 @@ export function katalogBelegWirktNicht(b: Bestand): Regel {
 /**
  * DD-32: Ein `batch`-Release steht als „im Angebot seit“ (`available-from`), und die deutsche Erstausgabe des Titels (`deErstausgabe.von`) fällt auf denselben Tag:
  * der Tag ist dann der Start der deutschen Fassung, nicht nur ein Katalogstempel. Folge: die Folgen zählen weder als erschienen noch als Katalog-Release.
+ * Kein Fund: Der Bau hat den Tag schon als Erstausgabe erkannt (`erstausgabe`), oder die Erstausgabe nennt einen Zeitraum (`bis` nach `von`): dann kamen die
+ * Folgen über Wochen, und der erste Tag ist nicht der Tag aller Folgen.
  * Jeder Fund ist an seiner Quelle zu prüfen (Skill `synchro-belegen`): Starttermin → `dateMeaning` richtigstellen; „ab sofort im Angebot“ → belassen und vermerken.
  */
 export function erstausgabeAmSelbenTag(b: Bestand): Regel {
@@ -111,7 +114,9 @@ export function erstausgabeAmSelbenTag(b: Bestand): Regel {
   for (const r of batch) {
     const t = titel.get(r.titleId)
     const tag = r.schedule?.firstEpisodeDate
-    if (t?.deErstausgabe?.von && tag && t.deErstausgabe.von === tag) treffer.push({ schluessel: r.slug, text: `${r.name} (${r.slug}): „im Angebot seit“ ${tag}, deutsche Erstausgabe am selben Tag${t.deErstausgabe.publisher ? ` (${t.deErstausgabe.publisher})` : ''}`, ort: `/r/${r.slug}/` })
+    const erst = t?.deErstausgabe
+    if (!t || !erst?.von || r.erstausgabe || (erst.bis && erst.bis > erst.von)) continue
+    if (erst.von === tag) treffer.push({ schluessel: r.slug, text: `${r.name} (${r.slug}): „im Angebot seit“ ${tag}, deutsche Erstausgabe am selben Tag${erst.publisher ? ` (${erst.publisher})` : ''}`, ort: `/r/${r.slug}/` })
   }
   return regel('DD-32', 'Im Angebot seit = Tag der deutschen Erstausgabe', 'Folgen zählen nicht als erschienen, obwohl der Tag der Start der deutschen Fassung ist', batch.length, treffer)
 }

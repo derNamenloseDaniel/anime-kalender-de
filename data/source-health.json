@@ -48,10 +48,10 @@
     "leerSeit": "2026-12-07T05:09:22.860Z"
   },
   "link-check": {
-    "lastOk": "2026-12-21T05:20:00.809Z",
-    "lastRun": "2026-12-21T05:20:00.809Z",
-    "lastCount": 400,
-    "gesperrt": false
+    "lastOk": "2026-12-22T19:10:06.469Z",
+    "lastRun": "2026-12-22T19:10:06.469Z",
+    "lastCount": 4,
+    "gesperrt": true
   },
   "tmdb-titles": {
     "lastOk": "2026-12-14T05:04:20.319Z",
@@ -172,8 +172,8 @@
     "lastCount": 5399
   },
   "rtlplus-folgen": {
-    "lastOk": "2026-12-21T05:09:55.265Z",
-    "lastRun": "2026-12-21T05:09:55.265Z",
+    "lastOk": "2026-12-22T19:09:23.120Z",
+    "lastRun": "2026-12-22T19:09:23.120Z",
     "lastCount": 3
   },
   "crunchyroll-woche": {

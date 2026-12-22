@@ -18,6 +18,8 @@
 import type { Vorschlag } from './meldungen.ts'
 import { addDays, weekdayIndex } from '../../shared/time.ts'
 import { fuegeErsteFolgenAn } from './sammel-erste-folgen.ts'
+import { mitTakt, wochentaktVermerke } from './sammel-takt.ts'
+import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 import { istKalenderTag } from './kalender-tag.ts'
 import { folgenbereichDesEintrags } from './folgenbereich-meldung.ts'
 
@@ -27,15 +29,17 @@ export interface SammelEintrag {
   zusatz?: string
   /** ISO-Datum des Starts, wo der Artikel einen Tag nennt. */
   datum?: string
-  /** Wöchentlicher Simulcast. */
+  /** Wöchentlicher Simulcast oder ausdrücklich „wöchentlich“ (`lib/sammel-takt.ts`). */
   woechentlich?: boolean
   /** „Episoden: 13 (komplett)" — alle Folgen an einem Tag. */
   folgen?: number
-  /** „Die ersten N Folgen sind ab sofort auf Deutsch“ — nur Folge 1–N (`lib/sammel-erste-folgen.ts`); schließt `folgen` und den Wochentakt aus. */
+  /** „Die ersten N Folgen sind ab sofort auf Deutsch“ — nur Folge 1–N (`lib/sammel-erste-folgen.ts`), oder „Episoden: 3 von 12“ (`lib/sammel-takt.ts`); schließt `folgen` und den Wochentakt aus. */
   erste?: number
   /** true, wenn `datum` nur der Meldetag („Ab sofort bei Netflix:“) oder der letzte Wochentag davor ist, kein genannter Starttag. */
   datumGeschaetzt?: boolean
   deutsch: boolean
+  /** „Deutsch (Termin offen)“: deutsche Fassung zugesagt, `datum` ist aber nur der Start mit Untertiteln (`lib/deutsch-termin-offen.ts`). */
+  terminOffen?: true
   /** Die Anbieter laut „Stream:" — im Klartext. */
   stream: string[]
 }
@@ -151,6 +155,7 @@ function startOhneKopfTag(feld: { start?: string; simulcast?: string; episoden?:
 export function leseSammelartikel(text: string, veroeffentlicht: string): SammelEintrag[] {
   const zeilen = text.split('\n').map((z) => z.trim()).filter(Boolean)
   const nachTitel = new Map<string, SammelEintrag & { felder: number }>()
+  const vermerke = wochentaktVermerke(zeilen)
   const abSofortListe = zeilen.some((z) => /^Ab sofort(?:\s[^»]{0,40})?:$/i.test(z))
   for (let i = 0; i < zeilen.length; i++) {
     const k = liesKopf(zeilen, i)
@@ -167,7 +172,7 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
       stream: [],
       felder: 0,
     }
-    const feld: { start?: string; simulcast?: string; episoden?: string; bleibt?: boolean } = {}
+    const feld: { start?: string; simulcast?: string; episoden?: string; bleibt?: boolean; hinweise: string[]; sprache?: string } = { hinweise: [] }
     for (let j = i + 1; j < zeilen.length && !liesKopf(zeilen, j); j++) {
       const z = zeilen[j]!
       const f = FELD.exec(z)
@@ -183,15 +188,20 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
         const n = /(\d+)\s*\(komplett\)/.exec(f[2]!)
         if (n) e.folgen = Number(n[1])
       }
-      if (f[1] === 'Sprache') e.deutsch = /\bDeutsch\b/.test(f[2]!)
+      if (f[1] === 'Sprache') {
+        feld.sprache = f[2]
+        e.deutsch = /\bDeutsch\b/.test(f[2]!)
+      }
+      if (f[1] === 'Hinweis') feld.hinweise.push(f[2]!)
       if (f[1] === 'Hinweis' && /entfernt werden/i.test(f[2]!)) feld.bleibt = true
       if (f[1] === 'Hinweis' && /Synchronisation noch nicht bestätigt/i.test(f[2]!)) e.deutsch = false
       if (f[1] === 'Stream') e.stream = f[2]!.split(/,\s*/).filter((s) => !/noch nicht verfügbar/i.test(s))
     }
+    if (e.deutsch && deutschTerminOffen([k.klammer ?? '', feld.sprache ?? '', ...feld.hinweise].join('\n'))) e.terminOffen = true
     if (!e.datum) Object.assign(e, startOhneKopfTag(feld, abSofortListe, veroeffentlicht))
     const schluessel = `${e.titel}|${e.zusatz ?? ''}`
     const alt = nachTitel.get(schluessel)
-    if (!alt || e.felder > alt.felder) nachTitel.set(schluessel, { ...e, ...(alt && !e.datum && alt.datum ? { datum: alt.datum } : {}) })
+    if (!alt || e.felder > alt.felder) nachTitel.set(schluessel, { ...mitTakt(e, feld, vermerke), ...(alt && !e.datum && alt.datum ? { datum: alt.datum } : {}) })
   }
   const liste = [...nachTitel.values()].map(({ felder: _f, ...e }) => e)
   return fuegeErsteFolgenAn(liste, zeilen, zeilen.map((_, i) => liesKopf(zeilen, i)), veroeffentlicht, Object.keys(ANBIETER))
@@ -231,11 +241,12 @@ export function anbieterDesSammelartikels(p: Pick<Vorschlag, 'platforms'>): stri
   return anbieter.length === 1 ? anbieter[0] : undefined
 }
 
-export type SammelVerwurf = 'kein deutscher Ton' | 'kein Starttag' | 'Staffel unklar' | 'kein Anbieter'
+export type SammelVerwurf = 'kein deutscher Ton' | 'deutscher Termin offen' | 'kein Starttag' | 'Staffel unklar' | 'kein Anbieter'
 
 /** Warum ein Eintrag kein Vorschlag wird — oder `undefined`, wenn er einer wird. Eine Quelle für Übernahme und Protokoll. */
 export function sammelVerwurf(e: SammelEintrag, anbieterDesArtikels?: string): SammelVerwurf | undefined {
   if (!e.deutsch) return 'kein deutscher Ton'
+  if (e.terminOffen) return 'deutscher Termin offen'
   if (!e.datum) return 'kein Starttag'
   if (e.zusatz && UNKLARER_TEIL.test(e.zusatz) && !EINZELNER_PART.test(e.zusatz) && !folgenbereichDesEintrags(e)) return 'Staffel unklar'
   return sammelAnbieter(e, anbieterDesArtikels).length ? undefined : 'kein Anbieter'

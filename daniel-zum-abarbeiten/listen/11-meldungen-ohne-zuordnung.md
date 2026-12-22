@@ -9,7 +9,7 @@ Der Vorschlag stammt aus einem Namensvergleich und ist **kein Beleg**:
 gehört die gemeldete Adresse als zusätzlicher Verweis an den Titel; stimmt er
 nicht, gehört die Zeile gestrichen.
 
-Stand: 2026-12-21
+Stand: 2026-12-22
 
 ## Was hier zu tun ist
 
@@ -447,3 +447,6 @@ nicht. Vier Fälle, vier Handgriffe:
 | primevideo | https://www.amazon.de/gp/video/detail/B0D7NMNK24 | Madagascar – Die kleine Wildnis (Madagascar: A Little Wild) — Beleg für Titel 0 (Meldung 27853) nicht geschrieben: Notizseite B0D7NMNK24 gehört einem anderen Titel | dub | [0](https://anilist.co/anime/0) | Seite B0D7NMNK24 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben) |
 | primevideo | https://www.amazon.de/gp/video/detail/B0C7F9NTVC | Psycho-Pass 3 — Staffel 4 in der Reihe nicht zu bestimmen | kein_dub | [Psycho-Pass 3](https://anilist.co/anime/108307) | Seite B0B8JJS62B als Verweis an den Titel von Staffel 4 eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0C7M3RLSF | To Love Ru: Darkness (To Love Ru Darkness) | dub | — | Titel von Hand suchen |
+| disneyplus | https://www.disneyplus.com/browse/entity-b1417e49-48ad-4827-bfd6-94580ecbecd7 | Der freundliche Spider-Man aus der Nachbarschaft — keine Folge der Meldung fällt in die Zielstaffeln | dub | [Der freundliche Spider-Man aus der Nachbarschaft](https://anilist.co/anime/-138503)<br>[Der freundliche Spider-Man aus der Nachbarschaft](https://anilist.co/anime/-138503) | Staffelaufteilung der Seite prüfen |
+| disneyplus | https://www.disneyplus.com/browse/entity-939e4a8f-e1f7-48e5-9426-1f34e0bab1e1 | Hit-Monkey — Staffel 1: Anbieter 10 Folgen, wir 20 (Hit-Monkey); Staffel 2: Anbieter 10 Folgen, wir 20 (Hit-Monkey) | St.1/Flg.1 dub, St.1/Flg.2 dub, St.1/Flg.3 dub, St.1/Flg.4 dub, St.1/Flg.5 dub, St.1/Flg.6 dub, St.1/Flg.7 dub, St.1/Flg.8 dub, St.1/Flg.9 dub, St.1/Flg.10 dub, St.2/Flg.1 kein_dub, St.2/Flg.2 kein_dub, St.2/Flg.3 kein_dub, St.2/Flg.4 kein_dub, St.2/Flg.5 kein_dub, St.2/Flg.6 kein_dub, St.2/Flg.7 kein_dub, St.2/Flg.8 kein_dub, St.2/Flg.9 kein_dub, St.2/Flg.10 kein_dub | [Hit-Monkey](https://anilist.co/anime/-133903)<br>[Hit-Monkey](https://anilist.co/anime/-133903) | Vorschlag bestätigen, dann Adresse eintragen |
+| primevideo | https://www.amazon.de/gp/video/detail/B0D79ZPZTL | Blaze und die Monster-Maschinen (Blaze and the Monster Machines) — Beleg für Titel 0 (Meldung 27870) nicht geschrieben: Notizseite B0D79ZPZTL gehört einem anderen Titel | dub | [0](https://anilist.co/anime/0) | Seite B0D79ZPZTL gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben) |

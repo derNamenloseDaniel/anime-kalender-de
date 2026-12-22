@@ -781,6 +781,9 @@ pipeline/check-saison-karte-chip.ts
 pipeline/check-saison-termin.ts
 pipeline/check-sammel-erste-folgen.ts
 pipeline/check-sammel-part.ts
+pipeline/check-sammel-takt.ts
+pipeline/check-deutsch-termin-offen.ts
+pipeline/check-deutsch-termin-offen-bau.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
 pipeline/check-sammelartikel-bestandsabgleich.ts
@@ -1221,3 +1224,4 @@ pipeline/check-film-reiter.ts
 pipeline/check-panel-jetzt.ts
 pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
+pipeline/check-cours-hinweis.ts

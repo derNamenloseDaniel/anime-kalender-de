@@ -5,6 +5,7 @@
  */
 import { slugify } from './util.ts'
 import { genannteTage } from './anime2you-vorschlag.ts'
+import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 
 export interface Urteil {
@@ -25,6 +26,7 @@ const URTEILE: [(v: GespeicherterVorschlag) => boolean, string][] = [
   [(v) => !TERMIN_ARTEN.includes(v.art), 'Art ist kein Termin (Ankündigung, Pause, Sprachfassung, Abgang)'],
   [(v) => !v.datum, 'kein Tag im Zitat'],
   [(v) => !v.sprache.startsWith('deutsch'), 'deutsche Fassung nicht belegt'],
+  [(v) => deutschTerminOffen(v.zitat), 'deutscher Termin offen: der Tag gehört der Untertitelfassung'],
   [(v) => !v.plattform, 'Anbieter nicht im Datenmodell'],
   [(v) => v.warnungen.some((w) => TERMIN_WARNUNG.test(w)), 'Warnung zu Tag oder Uhrzeit'],
 ]

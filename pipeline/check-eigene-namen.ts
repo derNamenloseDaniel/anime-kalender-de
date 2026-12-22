@@ -13,7 +13,7 @@ const titel = (id: number, namen: Partial<Title>): Title =>
   ({ id, genres: [], keywords: [], streams: [], dubConfidence: 'high', format: 'TV', ...namen }) as unknown as Title
 
 const lupin = titel(900001, { titleDe: 'Lupin III.: Part 1', titleRomaji: 'Lupin Sansei', titleNative: 'ルパン三世' })
-const titan = titel(900002, { titleDe: 'Attack on Titan: Final Season', titleEn: 'Attack on Titan Final Season' })
+const titan = titel(900002, { titleDe: 'Attack on Titan: Final Season', titleEn: 'Attack on Titan Final Season', genres: ['Action'] })
 const orient = titel(900003, { titleEn: 'Orient Cour 2' })
 const yugioh = titel(900004, { titleDe: 'Yu-Gi-Oh! Der Film' })
 const log = titel(900005, { titleDe: 'Magi: The Labyrinth of Magic' })
@@ -38,6 +38,9 @@ pruefe('der gespeicherte Name trifft weiter', [suche('Lupin III. Part 1'), suche
 pruefe('Umschrift und Originalschrift treffen weiter', [suche('Lupin Sansei'), suche('ルパン三世')], [[900001], [900001]])
 pruefe('andere Satzzeichen: „Attack on Titan - Finale Staffel!"', suche('Attack on Titan - Finale Staffel!'), [900002])
 pruefe('ohne Satzzeichen, Wörter vertauscht: „Film Yugioh"', suche('Film Yugioh'), [900004])
+/* Je ein Fall für die zwei Stellen, an denen die Namen in die Suche gehen: Tippfehler liest nur `namen`, Name plus Genre nur `suchfelder`. */
+pruefe('Tippfehler im angezeigten Namen: „Orint Teil 2"', suche('Orint Teil 2'), [900003])
+pruefe('angezeigter Name plus Genre: „Finale Staffel Action"', suche('Finale Staffel Action'), [900002])
 
 const stellen = new Map<string, Fundstelle[]>()
 suche('Finale Staffel', stellen)

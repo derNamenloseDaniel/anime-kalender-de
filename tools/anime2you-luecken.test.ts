@@ -22,6 +22,7 @@ const ergebnis = (titel: string, extra: Record<string, unknown>) =>
     art: 'start',
     plattformen: ['primevideo'],
     deutsch: 'ja',
+    zitat: `»${titel}«`,
     quelle: { url: `https://www.anime2you.de/news/1/${titel}/`, veroeffentlicht: '2026-10-01', leser: 'anime2you-sammel' },
     bestand: { status: 'neu' },
     ...extra,

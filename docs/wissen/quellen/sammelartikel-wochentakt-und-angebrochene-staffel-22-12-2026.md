@@ -8,4 +8,4 @@ Der Leser (`pipeline/lib/sammelartikel.ts`) kannte als Takt nur „Simulcast“.
 
 **Prüfung und Quelle:** `autoReleaseWidersprueche` vergleicht je Artikeladresse, nicht je Titel. Ausgelöst hat hier die Zeile von „Disney Twisted-Wonderland“ aus demselben Artikel; der Alarm stimmte trotzdem.
 
-**Offen:** „Sprache: Japanisch (UT), Deutsch (Termin offen)“ (1086054) liest der Leser als deutschen Start am OmU-Tag; 11 Crunchyroll-Termine im Januar 2027 stehen so als „alle Folgen“.
+**„Deutsch (Termin offen)“** (1086054) ist kein deutscher Start: [eigene Teildatei](sammelartikel-deutsch-termin-offen-22-12-2026.md).

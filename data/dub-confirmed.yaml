@@ -31468,6 +31468,11 @@
   platform: netflix
   url: https://www.netflix.com/title/81144203
   dub: true
+  dubRanges:
+    - from: 1
+      to: 8
+      dub: true
+      checked: [1, 8]
   checkedAt: '2026-10-13'
   note: "Folgen 1–8 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), hi|Hindi, id|Indonesisch, ja|Japanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Das Große Feuer von 1657"
 - anilistId: -126817
@@ -43000,7 +43005,6 @@
   dub: false
   checkedAt: '2026-12-13'
   note: "Tonspuren: 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0BX1M7K82: alle 24 Folgen geprüft, Abos: Prime, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.28dcdb64-3efe-403e-af16-eb617948d933"
-
 # --- Wege zu geschätzten Terminen, 2026-12-14 (Mängel 14175, 20806, 21087, 169754; Quelle Anime2You, Adressen aus JustWatch bzw. Joyn-Seite) ---
 
 - anilistId: 14175
@@ -43049,7 +43053,6 @@
   dub: true
   checkedAt: '2026-12-14'
   note: "Anime2You 08.01.2024 (anime2you.de/news/754200/attack-on-titan-finale-deutsch/): Crunchyroll gab bekannt, dass das Finale „ab sofort auch auf Deutsch zur Verfügung steht“; das 85-Minuten-TV-Special vom 4. November 2023 sei „in der deutschen Sprachfassung“ bei Crunchyroll abrufbar, Synchro VSI Synchron Berlin. Vorankündigung Anime2You 08.12.2023 (anime2you.de/news/746006/attack-on-titan-finale-synchro-termin/): „Final Chapters Special 2“ ab 8. Januar 2024 mit deutscher Synchronisation auf Crunchyroll. Anime2You 14.08.2026 (anime2you.de/news/1041492/attack-on-titan-finale-heute-auf-prosieben-maxx/): alle weiteren Staffeln bei Crunchyroll; deutsche Free-TV-Ausstrahlung auf ProSieben MAXX am 14.08.2026. Aussage der Artikel, die Seite des Anbieters selbst nicht geprüft (Abruf 14.12.2026)."
-
 # --- Kanal-Meldungen mit zweiter Quelle belegt, 2026-12-14 ---
 - anilistId: 146206
   title: "The Saint’s Magic Power Is Omnipotent: Staffel 2"
@@ -43059,7 +43062,6 @@
   checkedAt: '2026-12-14'
   zweiteQuelle: "JustWatch 2026-12-10: Crunchyroll Amazon Channel — Ton en, es, ja, pt"
   note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."
-
 - anilistId: 146206
   title: "The Saint’s Magic Power Is Omnipotent: Staffel 2"
   platform: primevideo
@@ -43068,7 +43070,6 @@
   checkedAt: '2026-12-14'
   zweiteQuelle: "JustWatch 2026-12-10: Crunchyroll Amazon Channel — Ton en, es, ja, pt"
   note: "Zwei Quellen ohne deutschen Ton: die Kanal-Meldung aus der Erweiterung (für sich kein Beleg, siehe CLAUDE.md) und JustWatch mit 1 Angebot(en), deren Tonspuren belegt sind und Deutsch nicht enthalten."
-
 # --- Anime2You-Automatik, 2026-12-15: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 2225
@@ -43077,21 +43078,18 @@
   dub: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Heidi« Episoden: 52 (komplett) Sprache: Deutsch Stream: RTL+“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 2836
   title: "Wickie und die starken Männer"
   platform: rtlplus
   dub: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Wickie und die starken Männer« Episoden: 78 (komplett) Sprache: Deutsch Stream: RTL+“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 21685
   title: "Eromanga Sensei"
   platform: adn
   dub: true
   checkedAt: '2026-12-15'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1084799/streaming-guide-51-2026/ (2026-12-13): „15. Dezember: »Eromanga Sensei« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: ADN“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 # Sprachurteile offen, Lauf N-411 (16.12.2026): Crunchyroll-Schnittstelle (deutscher Katalog, gespeicherter Abruf) und JustWatch-Tonspuren.
 - anilistId: 9617
   title: "K-ON! The Movie"
@@ -43100,7 +43098,6 @@
   dub: true
   checkedAt: '2026-12-14'
   note: "Crunchyroll-Schnittstelle, deutscher Katalog (14.12.2026): Video GG1U2EX49 („K-On! The Movie“, Serie GMTE00102661) mit deutscher Version; Staffel „K-ON! The Movie“ (GYJQC1MX3) 2 von 2 Kacheln deutsch; JustWatch nennt Ton de/ja"
-
 # Weg passt nicht zur Staffel oder zum Titel, Lauf N-737 (19.12.2026).
 # Chaika Staffel 2 (20719): B07MXMCF4V ist die Staffel-2-Seite (Avenging Battle, 10 Folgen; `data/belege-entfernt.yaml`, Eintrag zu 20462). Anime2You nennt die
 # zweite Staffel am 14.08. „ab sofort wieder“ bei Prime Video, am 31.08. unter den bevorstehenden Abgängen und am 29.10. als „erst kürzlich entfernt“; die
@@ -43114,7 +43111,6 @@
   checkedAt: '2026-12-19'
   zweiteQuelle: "Anime2You 2026-10-29: Ab sofort stehen die komplette erste Staffel von »Chaika – Die Sargprinzessin« sowie die zwölfteilige Serie »Waiting in the Summer« mit deutscher Synchronisation auf Abruf zur Verfügung. Die zweite »Chaika«-Staffel wurde erst kürzlich entfernt. — https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/"
   note: "Staffel 2 nicht mehr bei Prime Video: Anime2You 14.08.2026 (…/news/1041419/prime-video-chaika-und-mehr/) „ab sofort wieder“, 31.08.2026 (…/news/1045389/prime-video-entfernt-ragna-crimson-und-mehr/) unter den bevorstehenden Abgängen, 29.10.2026 „erst kürzlich entfernt“; Seite B07MXMCF4V laut Meldung 27458 vom 14.11.2026 gesperrt (10 Folgen)."
-
 # Ohne den Prime-Weg füllt der Bau Titel ohne Weg mit den JustWatch-Angeboten der ganzen Reihe (11-2-2): Crunchyroll-Wege der Staffel 1 mit japanischem Ton
 # kämen an Staffel 2. Crunchyroll führt die Staffel (Avenging Battle, 10 Folgen) im deutschen Katalog ohne deutsche Folge (`data/crunchyroll-dub.json`,
 # Serie GYZX2XE46, Schnittstelle, geprüft 23.11.2026: deutsch 0 von 10). Dort nur Originalton: Verweis entfällt (`dub: false`, Kopf dieser Datei).
@@ -43124,7 +43120,6 @@
   dub: false
   checkedAt: '2026-12-19'
   note: "Crunchyroll-Schnittstelle, deutscher Katalog (23.11.2026): Staffel „Chaika -The Coffin Princess- Avenging Battle“ (GRGG4GQ2R) 10 Folgen, deutsch 0, fremd 0; JustWatch nennt für Crunchyroll nur Ton ja."
-
 # Demon Slayer: Mugen Train (112151): Der Film hat bei RTL+ eine eigene Seite (aniSearch-Verweis, JustWatch-Angebot „RTL+“, Adressprüfung 04.11.2026 HTTP 200). Der Name
 # auf der Seite ist der deutsche Filmtitel; der Nein-Eintrag vom 23.08.2026 (oben zurückgenommen) hatte ihn für „falscher Titel“ gehalten. RTL+ ist rein deutschsprachig.
 - anilistId: 112151
@@ -43168,7 +43163,6 @@
   dub: true
   checkedAt: '2026-12-19'
   note: "RTL+ ist rein deutschsprachig (Daniel, 23.08.2026, Festlegung, keine Messung); die Seite plus.rtl.de/bakugan-armored-alliance-p_10406 war am 16.11.2026 abrufbar (TVSeries „Bakugan: Armored Alliance“, „Deutschsprachige Erstausstrahlung 20. August 2020“, siehe data/verweise-von-hand.yaml); Folgenliste nicht gelesen."
-
 # --- Anime2You-Automatik, 2026-12-19: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 20458
@@ -43177,14 +43171,12 @@
   dub: true
   checkedAt: '2026-12-19'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1086302/prime-video-kaiju-no-8-und-mehr/ (2026-12-16): „»The Irregular at Magic High School« – Staffel 1 Episoden: 26 (komplett) Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 108553
   title: "My Hero Academia: The Movie - Heroes Rising"
   platform: joyn
   dub: true
   checkedAt: '2026-12-19'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087682/joyn-chainsaw-man-und-mehr/ (2026-12-19): „»My Hero Academia: Heroes Rising« Laufzeit: 100 Minuten Sprache: Deutsch Stream: Joyn (kostenlos)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 # --- Sprachurteile offen, Lauf 19.12.2026 (Crunchyroll und Disney+): Wege ohne Sprachbeleg an der Quelle geklärt ---
 # Crunchyroll: deutscher Katalog der Schnittstelle (data/crunchyroll-dub.json, vom Bau gespeicherter Abruf) und JustWatch (data/justwatch-audio.json), je Staffel.
 - anilistId: 20474
@@ -43326,28 +43318,24 @@
   dub: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 1.11 – You Are (Not) Alone.« Laufzeit: 100 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 3784
   title: "Evangelion: 2.22 - You Can (Not) Advance."
   platform: netflix
   dub: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 2.22 – You Can (Not) Advance.« Laufzeit: 112 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 3785
   title: "Evangelion: 3.33 - You Can (Not) Redo."
   platform: netflix
   dub: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 3.33 – You Can (Not) Redo.« Laufzeit: 95 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 3786
   title: "Evangelion: 3.0+1.01 Thrice upon a Time"
   platform: netflix
   dub: true
   checkedAt: '2026-12-20'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/ (2026-12-18): „»Evangelion: 3.0+1.01 – Thrice Upon a Time« Laufzeit: 155 Minuten Sprache: Deutsch, Japanisch (UT)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-20 ---
 
 - anilistId: 158927
@@ -43357,3 +43345,73 @@
   dub: true
   checkedAt: '2026-12-13'
   note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de, ja"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-22 ---
+
+- anilistId: 185213
+  title: "Mobile Suit Gundam GQuuuuuuX"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CY9PY3VC
+  dub: true
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), Türkçe, हिन्दी, ไทย, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CY9PY3VC: alle 12 Folgen geprüft, Abos: Prime, FVOD, zugang=abo, gti=amzn1.dv.gti.5908ba0e-1f0f-4463-ba73-8bf38abb35fd"
+- anilistId: 20806
+  title: "Cross Ange: Rondo of Angel and Dragon"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGP55YLW
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, 日本語, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0CGP55YLW: alle 25 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.62095ce8-3af2-4a8a-8cf2-c0c989791e81 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 60
+  title: "Chrono Crusade"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHP5ZSTK
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CHP5ZSTK: alle 24 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.54b9cb21-1414-91b8-0d65-53858a85cfcb — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 199112
+  title: "There’s No Freaking Way I’ll Be Your Lover! Unless… (Episoden 13-17)"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0F5HDQBTM
+  kanalMessung: nein
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: 日本語 — Amazon-Seite B0F5HDQBTM: alle 17 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.1986ab7e-ec69-4665-ae39-09b83d40887b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-22 ---
+
+- anilistId: 177474
+  title: "Tougen Anki"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CWCQRMBX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CWCQRMBX: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 204650
+  title: "Tougen Anki: Nikko Kegon Falls Arc"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CWCQRMBX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CWCQRMBX: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 177474
+  title: "Tougen Anki"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FCM73RXD
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 204650
+  title: "Tougen Anki: Nikko Kegon Falls Arc"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FCM73RXD
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-21'
+  note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

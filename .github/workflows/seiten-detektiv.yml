@@ -6,7 +6,7 @@ name: Seiten-Detektiv
 # **Funde machen den Lauf nicht rot** (der Bestandsbau ist empfindlich, Issue 7671): Sie stehen im einen Sammel-Issue „Seiten-Detektiv: offene Funde“. Rot wird der Lauf nur,
 # wenn die Rechnung selbst abstürzt. **Offen:** Die Meldung in den Posteingang (`data/meldungen-an-claude.jsonl`, `tools/seiten-detektiv-melden.mjs melden`) braucht einen
 # Push auf `main` und damit das App-Token; dafür muss `tools/app-token-sperre.mjs` (TOKEN_JOBS) den Job erlauben, was ein Mensch entscheidet. Bis dahin hier ohne Token.
-# 08:50 UTC liegt nach dem Tageslauf (04 UTC, höchstens 75 min) und dem aniSearch-Katalog (06 UTC). Wie eine Regel arbeitet und eine neue entsteht:
+# Start über den Cloudflare-Wecker (`shared/weckplan.ts`, 07 UTC); 08:50 UTC ist der Rückfall und liegt nach dem Tageslauf (04 UTC, höchstens 75 min) und dem aniSearch-Katalog (06 UTC). Wie eine Regel arbeitet und eine neue entsteht:
 # docs/wissen/daten-detektiv/seiten-detektiv.md. **Neuer Workflow: PR von Hand mergen.**
 
 on:

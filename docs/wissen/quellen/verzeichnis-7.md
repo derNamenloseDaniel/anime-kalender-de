@@ -29,3 +29,4 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Sendeschema ohne tv.de gemessen: kein Schema trägt eine Schätzung, alle Schemata enden (20.12.2026)](sendeschema-ohne-tv-de-gemessen-nichts-zu-schaetzen-20-12-2026.md)
 - [Ein Crunchyroll-Block trägt oft mehrere unserer Titel: teilen an den Folgenzahlen (22.12.2026)](crunchyroll-block-mit-mehreren-titeln-22-12-2026.md)
 - [Sammelartikel: Wochentakt und angebrochene Staffel, Oshi no Ko bei Joyn (22.12.2026)](sammelartikel-wochentakt-und-angebrochene-staffel-22-12-2026.md)
+- [Sammelartikel: „Deutsch (Termin offen)“ ist kein deutscher Start (22.12.2026)](sammelartikel-deutsch-termin-offen-22-12-2026.md)

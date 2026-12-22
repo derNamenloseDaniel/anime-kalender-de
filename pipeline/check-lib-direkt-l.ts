@@ -45,7 +45,7 @@ pruefe('begannVor: ohne Angabe bei t', !begannVor({ jpYear: 2020 }, {}))
 pruefe('begannVor: ohne Angabe bei beiden', !begannVor({}, {}))
 
 // ---------------------------------------------------------------------------------------------------------------------
-// omuTitelAusKatalog: liest `<out>/ohne-synchro.json`; nur Titel mit `ankuendigung` (egal ob Synchro angekündigt, offen oder keine Angabe), Rest nachgerüstet
+// omuTitelAusKatalog: liest `<out>/ohne-synchro.json`; nur Titel mit `ankuendigung` (Synchro angekündigt oder offen) oder `synchroAnkuendigung` (ohne Tag), Rest nachgerüstet
 // ---------------------------------------------------------------------------------------------------------------------
 const wurzel = mkdtempSync(join(tmpdir(), 'lib-direkt-l-'))
 try {
@@ -61,11 +61,12 @@ try {
       { id: 104, titleEn: 'Ohne Ankündigung' },
       { id: 105, titleEn: 'Auch ohne', ankuendigung: null },
       { id: 106, titleEn: 'Offen Zwei', ankuendigung: ank('offen'), coverImage: 'http://alt.example/c.jpg' },
+      { id: 109, titleEn: 'Ohne Tag', synchroAnkuendigung: { quelle: 'https://example.org/q', stand: '2026-12-15', anbieter: 'Crunchyroll' } },
     ]),
   )
   const raus = omuTitelAusKatalog(katalog)
-  gleich('omuTitelAusKatalog: nur Titel mit Ankündigung, Reihenfolge der Datei', raus.map((t) => t.id), [101, 102, 103, 106])
-  gleich('omuTitelAusKatalog: Synchro angekündigt und offen bleiben beide erhalten (kein Filter auf Synchro)', raus.map((t) => t.ankuendigung?.synchro), ['angekuendigt', 'offen', 'angekuendigt', 'offen'])
+  gleich('omuTitelAusKatalog: nur Titel mit Ankündigung, Reihenfolge der Datei', raus.map((t) => t.id), [101, 102, 103, 106, 109])
+  gleich('omuTitelAusKatalog: Synchro angekündigt und offen bleiben beide erhalten (kein Filter auf Synchro)', raus.map((t) => t.ankuendigung?.synchro), ['angekuendigt', 'offen', 'angekuendigt', 'offen', undefined])
   gleich('omuTitelAusKatalog: Kennung-Slug aus titleEn vor Romaji', raus[0]!.slug, 'show-one-101')
   gleich('omuTitelAusKatalog: Slug aus Romaji mit Umlaut', raus[1]!.slug, 'eigener-slug')
   gleich('omuTitelAusKatalog: Slug ohne Namen aus der Kennung', raus[2]!.slug, '103-103')

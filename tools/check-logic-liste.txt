@@ -782,6 +782,8 @@ pipeline/check-saison-termin.ts
 pipeline/check-sammel-erste-folgen.ts
 pipeline/check-sammel-part.ts
 pipeline/check-sammel-takt.ts
+pipeline/check-deutsch-termin-offen.ts
+pipeline/check-deutsch-termin-offen-bau.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
 pipeline/check-sammelartikel-bestandsabgleich.ts

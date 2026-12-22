@@ -3461,6 +3461,11 @@
       "vorschlaege": 0,
       "grund": "Merch-Kollektion, keine Preisaktion/Termin"
     },
+    "1083795": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Merchandise, US-Webshop ohne Deutschlandbezug"
+    },
     "1083850": {
       "am": "2026-12-13",
       "vorschlaege": 1
@@ -4190,6 +4195,10 @@
       "am": "2026-12-22",
       "vorschlaege": 0,
       "grund": "Abo-Rabatt ohne Anime-Titel"
+    },
+    "1088623": {
+      "am": "2026-12-22",
+      "vorschlaege": 3
     }
   },
   "vorschlaege": [
@@ -30393,7 +30402,9 @@
       "folgen": "Filme 4-6",
       "unsicher": null,
       "wochentag": null,
-      "warnungen": [],
+      "warnungen": [
+        "Uhrzeit widerspricht 07:35 (Artikel 1088623) – gegenlesen"
+      ],
       "artikelId": "1088255",
       "artikel": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
       "quelle": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -30955,6 +30966,52 @@
       "artikel": "Prime-Video-Anime »Tank Chair« erhält zweite Staffel + Teaser",
       "quelle": "https://www.anime2you.de/news/1088329/tank-chair-erhaelt-zweite-staffel/",
       "veroeffentlicht": "2026-12-21",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Beauty Water",
+      "zitat": "Am 25. Dezember 2026 um 22:05 Uhr präsentiert der Sender den südkoreanischen Horrorfilm »Beauty Water« erstmals im deutschen Fernsehen.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": "2026-12-25",
+      "uhrzeit": "22:05",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088623",
+      "artikel": "Ausgerechnet an Weihnachten zeigt ProSieben MAXX einen verstörenden Horrorfilm",
+      "quelle": "https://www.anime2you.de/news/1088623/prosieben-maxx-zeigt-verstoerenden-horrorfilm/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Digimon Adventure tri.",
+      "zitat": "Wer es an Weihnachten etwas weniger verstörend mag, kann bei ProSieben MAXX bereits ab 07:35 Uhr alle sechs Filme der »Digimon Adventure tri.«-Reihe verfolgen. Drei davon sind ebenfalls erstmals im deutschen Fernsehen zu sehen.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": "tv",
+      "datum": null,
+      "uhrzeit": "07:35",
+      "anbieter": null,
+      "sender": "ProSieben MAXX",
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Genauer Tag nur als „Weihnachten“ genannt, nicht als Datum im Zitat; nur drei der sechs Filme sind Erstausstrahlungen.",
+      "wochentag": null,
+      "warnungen": [
+        "Uhrzeit widerspricht 12:45 (Artikel 1088255) – gegenlesen"
+      ],
+      "artikelId": "1088623",
+      "artikel": "Ausgerechnet an Weihnachten zeigt ProSieben MAXX einen verstörenden Horrorfilm",
+      "quelle": "https://www.anime2you.de/news/1088623/prosieben-maxx-zeigt-verstoerenden-horrorfilm/",
+      "veroeffentlicht": "2026-12-22",
       "gelesenAm": "2026-12-22"
     }
   ]

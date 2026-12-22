@@ -3,9 +3,11 @@
  * Zurücksetzen je Dateiform, Zustand und Alarmzeilen, mit festen Werten. Den ganzen Weg fährt `tools/quellen-zurueckhalten.test.mjs`.
  */
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { kennzeichenDesTitels } from './quarantaene-kennzeichen.mjs'
 import { liesMarken, markenZeile } from './quarantaene.mjs'
 import { FORMEN, dateiZurueck, schreibweise, setzeZurueck } from './sammel-eintraege.mjs'
@@ -117,6 +119,11 @@ try {
   assert.match(zeilen[0], /^Sammler hält Titel 900001 zurück, 1\. Lauf in Folge, seit 2026-12-22 \(W\/j\/n\): g1$/)
   assert.match(zeilen[1], /^ALARM Sammler hält Titel 900002 zurück, 2\. Lauf/)
   assert.match(zeilen[2], /^ALARM\? .*b\.json nicht lesbar/)
+  // Verdrahtung: die Wache (`laeufe-aufraeumen --trocken`) druckt sie; ohne gh und ohne Netz.
+  const ohneNetz = 'import cp from "node:child_process";import{syncBuiltinESMExports}from "node:module";cp.execFileSync=()=>{throw new Error("gh weg")};syncBuiltinESMExports();globalThis.fetch=async()=>new Response("{}",{status:500})'
+  const speicher = ['weich', 'schreiblast', 'haenger'].flatMap((n) => [`--${n}-speicher`, join(wo, `${n}.json`)])
+  const wache = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(ohneNetz)}`, fileURLToPath(new URL('./laeufe-aufraeumen.mjs', import.meta.url)), '--trocken', '--wurzel', wo, ...speicher], { encoding: 'utf8', windowsHide: true, timeout: 60_000, env: { ...process.env, LAUF_TOKEN: '' } })
+  for (const z of zeilen) assert.ok(wache.stdout.split('\n').includes(z), `${z}\n---\n${wache.stdout}${wache.stderr}`)
 } finally {
   rmSync(wo, { recursive: true, force: true })
 }

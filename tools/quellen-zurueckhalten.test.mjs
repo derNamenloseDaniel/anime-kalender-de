@@ -56,8 +56,8 @@ function lauf(cwd, befehl, env = {}) {
 }
 
 const alt = (n) => ({ stand: n })
-/** `fund`: Titel → neuer Wert; auf main stehen 900001 bis 900004 mit Stand 0. `vorher`: Zustandsdatei auf main. */
-async function szenario({ fund, vorher, logik = 'true' }) {
+/** `fund`: Titel → neuer Wert; auf main stehen 900001 bis 900004 mit Stand 0. `vorher`: Zustandsdatei auf main; `schreibe`: Schreibweise der Datei. */
+async function szenario({ fund, vorher, logik = 'true', schreibe = JSON.stringify }) {
   const dir = mkdtempSync(join(tmpdir(), 'quellen-zurueckhalten-'))
   try {
     const git = (cwd, ...args) => {
@@ -75,13 +75,13 @@ async function szenario({ fund, vorher, logik = 'true' }) {
     for (const d of KOPIEN) copyFileSync(join(wurzel, 'tools', d), join(repo, 'tools', d))
     copyFileSync(join(wurzel, 'shared/time.ts'), join(repo, 'shared/time.ts'))
     const basis = Object.fromEntries([900001, 900002, 900003, 900004].map((id) => [id, alt(0)]))
-    writeFileSync(join(repo, DATEI), JSON.stringify(basis))
+    writeFileSync(join(repo, DATEI), schreibe(basis))
     if (vorher) writeFileSync(join(repo, ZUSTAND), JSON.stringify(vorher))
     git(repo, 'checkout', '-q', '-b', 'main')
     git(repo, 'add', '-A')
     git(repo, 'commit', '-q', '-m', 'start')
     git(repo, 'push', '-q', 'origin', 'main')
-    writeFileSync(join(repo, DATEI), JSON.stringify({ ...basis, ...fund }))
+    writeFileSync(join(repo, DATEI), schreibe({ ...basis, ...fund }))
     const probe = `node ${join(dir, 'probebau.mjs')}`
     const r = await lauf(repo, 'bash tools/quellen-pr.sh "chore(data): Test"', {
       PATH: `${join(dir, 'bin')}:${process.env.PATH}`,
@@ -108,6 +108,7 @@ async function szenario({ fund, vorher, logik = 'true' }) {
       gemergt: readFileSync(join(dir, 'aufrufe.txt'), 'utf8').includes('pr merge'),
       daten: JSON.parse(git(bare, 'show', `${zweig}:${DATEI}`)),
       zustand: zustand && JSON.parse(zustand),
+      kopfIstZweig: git(repo, 'rev-parse', 'HEAD') === git(bare, 'rev-parse', zweig),
       commits: git(bare, 'rev-list', '--count', `main..${zweig}`).trim(),
       muell: git(bare, 'show', `${zweig}:data/muell.json`),
     }
@@ -127,6 +128,7 @@ function bleibtRot(s, fund, grund) {
   assert.equal(s.status, 0, s.out)
   for (const [id, wert] of Object.entries(fund)) assert.deepEqual(s.daten[id], wert)
   assert.equal(s.zustand, null)
+  assert.equal(s.kopfIstZweig, true, 'der Arbeitsbaum steht wieder auf dem eingereichten Fund')
   assert.match(s.text, grund)
 }
 
@@ -138,7 +140,7 @@ const immer = { 900001: neu({ immer: true }), 900002: neu() }
 const zweiRunden = { 900001: neu({ spaet: true }), 900002: neu({ boese: true }), 900003: neu() }
 const wahl = { 900001: neu(), 900002: neu({ wahl: true }), 900003: neu() }
 const logikRotOhne = `if grep -q '"900002":{"stand":0}' ${DATEI} && grep -q '"900001":{"stand":1}' ${DATEI}; then echo "  - pipeline/x.ts"; exit 1; fi`
-const [einer, alarm, dreiTitel, vierTitel, teilOhne, ohneEintrag, struktur, runden, wieder, bestandsbau, logik] = await Promise.all([
+const [einer, alarm, dreiTitel, vierTitel, teilOhne, ohneEintrag, struktur, runden, wieder, bestandsbau, logik, eigeneForm] = await Promise.all([
   szenario({ fund: gutUndBoese }),
   szenario({ fund: gutUndBoese, vorher: eintrag(1) }),
   szenario({ fund: { ...drei, 900004: neu() } }),
@@ -150,6 +152,7 @@ const [einer, alarm, dreiTitel, vierTitel, teilOhne, ohneEintrag, struktur, rund
   szenario({ fund: { 900001: neu(), 900002: neu() }, vorher: eintrag(3) }),
   szenario({ fund: wahl }),
   szenario({ fund: gutUndBoese, logik: logikRotOhne }),
+  szenario({ fund: gutUndBoese, schreibe: (w) => JSON.stringify(w).replace('{', '{ ') }),
 ])
 
 // Ein Titel strittig: sein alter Stand gilt, der Rest geht durch, der PR nennt und zählt ihn.
@@ -178,6 +181,8 @@ bleibtRot(vierTitel, vier, /zurückhalten ging nicht: 4 Titel betroffen, zurück
 bleibtRot(teilOhne, ohneMarke, /zurückhalten ging nicht: 1 von 2 Befunden nennen keinen eindeutigen Titel/)
 bleibtRot(ohneEintrag, fremd, /zurückhalten ging nicht: der Fund hat an diesen Titeln keinen zuordenbaren Eintrag geändert: 900004/)
 bleibtRot(struktur, immer, /zurückhalten ging nicht: kein Befund nennt einen eindeutigen Titel/)
+// Eine Datei, die sich nicht Zeichen für Zeichen neu schreiben lässt, wird nicht angefasst.
+bleibtRot(eigeneForm, gutUndBoese, /zurückhalten ging nicht: Datei nicht treu zu schreiben: data\/justwatch-audio\.json/)
 // check:logic wird nach dem Zurückhalten erneut gefahren und kann den Fund wieder rot machen.
 bleibtRot(logik, gutUndBoese, /zurückhalten ging nicht: die Datenprüfung ist ohne die Titel rot: {3}- pipeline\/x\.ts/)
 

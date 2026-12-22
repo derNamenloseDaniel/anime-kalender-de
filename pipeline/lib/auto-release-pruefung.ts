@@ -46,8 +46,10 @@ function meintAndere(stelle: string, namen: Set<string>): boolean {
 
 /** Gehört jeder Wochentakt des Artikels einem anderen Titel als dem des Termins? */
 function gehoertNachbarn(r: Release, meldungen: Vorschlag[], zeilen: TitelZeile[]): boolean {
+  const imArtikel = zeilen.filter((z) => z.url === r.sources[0])
+  if (!imArtikel.length) return false
   const namen = namenDesTermins(r)
-  const eigene = zeilen.filter((z) => z.url === r.sources[0] && namen.has(kern(z.titel)))
+  const eigene = imArtikel.filter((z) => namen.has(kern(z.titel)))
   if (!eigene.length || eigene.some((z) => nenntWochentakt(z.text))) return false
   return meldungen.flatMap((v) => [v.articleTitle, ...(v.dates ?? []).map((d) => d.context)]).filter(nenntWochentakt).every((s) => meintAndere(s, namen))
 }

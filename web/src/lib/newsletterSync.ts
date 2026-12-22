@@ -24,7 +24,7 @@ const TOKEN_KEY = 'newsletterSyncToken'
 const BASIS_KEY = 'favoritenAbgleichBasis'
 const ALT_SENT_KEY = 'newsletterSyncSent'
 const MAIL_KEY = 'newsletterMail'
-const WORKER_URL = import.meta.env?.VITE_NEWSLETTER_API ?? ''
+export const WORKER_URL = import.meta.env?.VITE_NEWSLETTER_API ?? ''
 
 /**
  * Der Verbindungszustand als **globaler** Wert, nicht als Einzelabfrage.
@@ -163,7 +163,7 @@ export async function pullFavorites(token: string): Promise<number[]> {
 }
 
 /**
- * Fordert eine Wiederherstellungsmail an.
+ * Fordert die Mail mit dem Code an, der ein Gerät verbindet (`geraet-code.ts`).
  *
  * Die Antwort ist **immer dieselbe**, auch bei unbekannter Adresse — sonst
  * ließe sich damit herausfinden, wer abonniert hat. Der Aufrufer bekommt

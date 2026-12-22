@@ -130,11 +130,11 @@ function DienstAbschnitte() {
         <p className="mt-2">
           Mit dem Newsletter wird auch deine Favoritenliste (AniList-Kennungen) gespeichert und bei
           jeder Änderung abgeglichen; im Browser liegen dafür ein Abgleich-Schlüssel und deine
-          Adresse. Der persönliche Kalender-Feed und die Wiederherstellung per Mail nutzen
+          Adresse. Der persönliche Kalender-Feed und das Verbinden weiterer Geräte nutzen
           denselben Bestand.
         </p>
         <p className="mt-2">
-          Forderst du eine Wiederherstellungsmail an, legt der Dienst deine IP-Adresse zum
+          Forderst du einen Code zum Verbinden an oder gibst ihn ein, legt der Dienst deine IP-Adresse zum
           Missbrauchsschutz (Begrenzung der Anfragen) für bis zu zwei Stunden in der Datenbank ab.
         </p>
       </Abschnitt>

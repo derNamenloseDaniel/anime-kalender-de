@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Versuche je Code unbegrenzt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": "> VERSUCHE_JE_CODE",
+        "ersetze": "> 1e9"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "Versuche je IP unbegrenzt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": "> VERSUCHE_JE_IP",
+        "ersetze": "> 1e9"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "abgelaufener Code gilt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": " || Date.parse(abo.restore_expires) < Date.now()",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "jeder Code gilt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": "if (code !== (await geraetCode(abo.restore_token))) return falsch()",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "Code gilt mehrfach",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": "SET restore_token = NULL, restore_expires = NULL, pref_expires = ?1",
+        "ersetze": "SET pref_expires = ?1"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "Frist des Schlüssels bleibt liegen",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": "restore_expires = NULL, pref_expires = ?1 WHERE",
+        "ersetze": "restore_expires = NULL, pref_ip = COALESCE(pref_ip, ?1) WHERE"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "neuer Code ohne neue Versuche",
+    "aenderungen": [
+      {
+        "datei": "worker/src/abo-routen.ts",
+        "suche": "  await versucheZuruecksetzen(env, row.id)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "Leerzeichen im Code stören",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-verbinden.ts",
+        "suche": ".replace(/\\D/g, '')",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "Code verliert führende Nullen",
+    "aenderungen": [
+      {
+        "datei": "worker/src/geraet-code.ts",
+        "suche": ".padStart(8, '0')",
+        "ersetze": ".slice(1)"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  },
+  {
+    "name": "alter Sync-Link führt ins Leere",
+    "aenderungen": [
+      {
+        "datei": "worker/src/index.ts",
+        "suche": "    case '/restore/confirm':\n    case '/sync':\n",
+        "ersetze": "    case '/restore/confirm':\n"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-geraet-code.test.ts"
+    ]
+  }
+]

@@ -3,7 +3,9 @@ import { type Env } from './env.ts'
 import { json, baseUrl } from './antwort.ts'
 import { schreibeFavoriten, leseFavoriten, ladeKennungen, vereinigeGespeichert, zaehleFavoriten } from './favoriten-kennung.ts'
 import { EMAIL_RE } from './anmelde-schutz.ts'
-import { confirmMail, restoreMail, page } from './templates.ts'
+import { confirmMail, codeMail, page } from './templates.ts'
+import { CODE_MINUTEN, geraetCode } from './geraet-code.ts'
+import { versucheZuruecksetzen } from './geraet-versuche.ts'
 import { sendeUndZaehle } from './mail-zaehler.ts'
 import { fehlerLog } from './werte.ts'
 
@@ -146,7 +148,7 @@ async function sendeBestaetigung(
  * (aufgefallen 14.08.2026, als Daniel fragte, warum sein Browser als „nicht
  * verbunden" gilt — er ist genau so ein Alt-Abo).
  */
-async function sichereSchluessel(env: Env, id: string, vorhanden: string | null | undefined): Promise<string> {
+export async function sichereSchluessel(env: Env, id: string, vorhanden: string | null | undefined): Promise<string> {
   if (vorhanden) return vorhanden
   const neu = crypto.randomUUID()
   await env.DB.prepare('UPDATE subscribers SET pref_token = ?1 WHERE id = ?2').bind(neu, id).run()
@@ -154,14 +156,14 @@ async function sichereSchluessel(env: Env, id: string, vorhanden: string | null 
 }
 
 /** Um wie viel jede Benutzung die Frist des Dauerschlüssels weiterschiebt. */
-const PREF_FRIST_TAGE = 365
+export const PREF_FRIST_TAGE = 365
 
 /**
  * Prüft den Dauerschlüssel und schiebt seine Frist weiter — in einem Zug.
  *
  * Migration 005 hat den `pref_token` aus den Mails geholt; in der Mail steht
  * seither ein eigener Schlüssel mit dreißig Tagen Frist. Der Dauerschlüssel
- * selbst blieb unbefristet, und `handleSync` hängt ihn beim Weiterleiten an die
+ * selbst blieb unbefristet, und `handleRhythmus` hängt ihn beim Weiterleiten an die
  * Adresse (`/#/newsletter?sync=…`) — er liegt damit im Browserverlauf und war
  * dort gültig, solange es das Abo gibt.
  *
@@ -277,62 +279,18 @@ export async function handleRestore(request: Request, env: Env): Promise<Respons
   await env.DB.prepare(
     'UPDATE subscribers SET restore_token = ?1, restore_expires = ?2, restore_sent_at = ?3 WHERE id = ?4',
   )
-    .bind(token, new Date(now.getTime() + 30 * 60_000).toISOString(), now.toISOString(), row.id)
+    .bind(token, new Date(now.getTime() + CODE_MINUTEN * 60_000).toISOString(), now.toISOString(), row.id)
     .run()
 
-  const url = `${baseUrl(request)}/restore/confirm?token=${token}`
+  await versucheZuruecksetzen(env, row.id)
   try {
-    await sendeUndZaehle(env, { to: email, ...restoreMail(url) })
+    await sendeUndZaehle(env, { to: email, ...codeMail(await geraetCode(token)) })
   } catch (err) {
     // Auch ein Fehlschlag beim Versand ändert die Antwort nicht — sonst
     // verriete die Fehlermeldung, dass es die Adresse gibt.
     fehlerLog('Wiederherstellungsmail fehlgeschlagen', err)
   }
   return immerGleich
-}
-
-/**
- * Löst den befristeten Abgleich-Link aus einer Newsletter-Mail ein.
- *
- * Der `pref_token` gilt unbefristet — stünde er in der Mail, könnte jeder, der eine
- * weitergeleitete Mail oder einen Screenshot sah, die gemerkten Titel dauerhaft
- * ändern. Deshalb verlässt der Dauerschlüssel den Server nicht. In der Mail steht
- * ein eigener, nach dreißig Tagen verfallender Schlüssel; erst sein Einlösen
- * übergibt den `pref_token` an den Browser. Anders als beim Wiederherstellen
- * wird er **nicht** sofort entwertet: Dieselbe Mail auf zwei Geräten zu öffnen
- * ist ein normaler Vorgang, kein Angriff.
- */
-export async function handleSync(request: Request, env: Env): Promise<Response> {
-  const token = (new URL(request.url).searchParams.get('token') ?? '').trim()
-  if (!token) return page('Link nicht gültig', 'Dieser Link ist unvollständig.', env.SITE_URL)
-
-  const row = await env.DB.prepare(
-    "SELECT id, pref_token, sync_expires FROM subscribers WHERE sync_token = ?1 AND status = 'active'",
-  )
-    .bind(token)
-    .first<{ id: string; pref_token: string; sync_expires: string | null }>()
-
-  if (!row || !row.sync_expires || Date.parse(row.sync_expires) < Date.now()) {
-    return page(
-      'Link abgelaufen',
-      'Abgleich-Links aus dem Newsletter gelten dreißig Tage. Nimm den Link aus einer neueren Mail — oder fordere auf der Newsletter-Seite unter „Favoriten verloren?" einen neuen an.',
-      env.SITE_URL,
-    )
-  }
-
-  const schluessel = await sichereSchluessel(env, row.id, row.pref_token)
-  /**
-   * Die Frist wird hier **gesetzt**, nicht geprüft.
-   *
-   * Wer diesen Link einlöst, hat gerade Zugriff auf das Postfach nachgewiesen —
-   * den stärksten Nachweis, den dieser Dienst kennt. Ein Dauerschlüssel, der
-   * zwischenzeitlich verfallen war, lebt damit wieder auf; ihn stattdessen
-   * abzulehnen wäre die eine Antwort, die dem Berechtigten nicht hilft.
-   */
-  await env.DB.prepare('UPDATE subscribers SET pref_expires = ?1 WHERE id = ?2')
-    .bind(new Date(Date.now() + PREF_FRIST_TAGE * 86_400_000).toISOString(), row.id)
-    .run()
-  return Response.redirect(`${env.SITE_URL.replace(/\/$/, '')}/#/newsletter?sync=${schluessel}`, 302)
 }
 
 /**
@@ -379,39 +337,6 @@ export async function handleRhythmus(request: Request, env: Env): Promise<Respon
     .bind(auf, new Date(Date.now() + PREF_FRIST_TAGE * 86_400_000).toISOString(), row.id)
     .run()
   return Response.redirect(`${env.SITE_URL.replace(/\/$/, '')}/#/newsletter?sync=${schluessel}`, 302)
-}
-
-/**
- * Der Klick aus der Mail: Einmal-Link einlösen und zurück auf die Seite.
- *
- * Der Schlüssel wird sofort entwertet — ein zweiter Klick, etwa aus dem
- * Verlauf oder von einem Mail-Scanner, führt ins Leere.
- */
-export async function handleRestoreConfirm(request: Request, env: Env): Promise<Response> {
-  const token = new URL(request.url).searchParams.get('token') ?? ''
-  if (!token) return page('Link nicht gültig', 'Dieser Link ist unvollständig.', env.SITE_URL)
-
-  const row = await env.DB.prepare(
-    'SELECT id, pref_token, restore_expires FROM subscribers WHERE restore_token = ?1',
-  )
-    .bind(token)
-    .first<{ id: string; pref_token: string; restore_expires: string | null }>()
-
-  if (!row || !row.restore_expires || Date.parse(row.restore_expires) < Date.now()) {
-    return page(
-      'Link abgelaufen',
-      'Dieser Wiederherstellungslink gilt dreißig Minuten und wurde entweder schon benutzt oder ist abgelaufen. Fordere auf der Newsletter-Seite einen neuen an.',
-      env.SITE_URL,
-    )
-  }
-
-  await env.DB.prepare('UPDATE subscribers SET restore_token = NULL, restore_expires = NULL WHERE id = ?1')
-    .bind(row.id)
-    .run()
-
-  const schluessel = await sichereSchluessel(env, row.id, row.pref_token)
-  const ziel = `${env.SITE_URL.replace(/\/$/, '')}/#/newsletter?sync=${schluessel}&restored=1`
-  return Response.redirect(ziel, 302)
 }
 
 export async function handleConfirm(request: Request, env: Env): Promise<Response> {

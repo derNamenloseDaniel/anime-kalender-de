@@ -481,7 +481,7 @@ export const TEXTE_SPAET = {
   'news.restoreTitle': 'Favoriten auf dieses Gerät holen',
   'news.deviceTitle': 'Dieses Gerät',
   'news.restoreBody':
-    'Gemerkte Titel liegen im Browser. Hast du ein Abo, liegen sie auch bei uns. Wir schicken dir einen Link — danach gleichen sich beide Geräte von selbst ab.',
+    'Hast du den Newsletter schon? Wir schicken dir einen Code. Gib ihn hier ein, danach gleichen sich deine Geräte von selbst ab.',
   'news.restoreConnected': 'Dieser Browser ist mit deinem Abo verbunden.',
   'news.restoreAnyway': 'Weiteres Gerät verbinden',
   'news.unsub': 'Abo beenden',
@@ -489,9 +489,11 @@ export const TEXTE_SPAET = {
   'news.unsubYes': 'Ja, abmelden',
   'news.unsubNo': 'Abbrechen',
   'news.unsubDone': 'Abgemeldet. Deine Adresse ist gelöscht.',
-  'news.restoreSubmit': 'Link anfordern',
-  'news.restoreSent':
-    'Falls für diese Adresse ein Abo besteht, ist eine Mail unterwegs. Der Link darin gilt dreißig Minuten und lässt sich einmal benutzen.',
+  'news.restoreSubmit': 'Code anfordern',
+  'news.codeLabel': 'Code aus der Mail',
+  'news.codeSubmit': 'Verbinden',
+  'news.codeNeu': 'Neuen Code anfordern',
+  'news.restoreSent': 'Falls für diese Adresse ein Abo besteht, ist ein Code unterwegs. Er gilt dreißig Minuten.',
   'news.restoreSafety': 'Die Mail geht nur an das eingetragene Postfach.',
   'news.mergedTitle': '{count} Titel von deinem Abo übernommen',
   'news.mergedBody': 'Nicht gewollt? Häkchen entfernen.',

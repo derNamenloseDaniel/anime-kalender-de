@@ -38,10 +38,10 @@ export function leseStand(ordner, sha) {
   const { roh } = gitOk(ordner, ['cat-file', '--batch'], { input: lesen.map((m) => `${m[1]}\n`).join('') })
   const texte = new Map()
   let von = 0
-  for (const [, blob, pfad] of lesen) {
+  for (const [, , pfad] of lesen) {
     const zeile = roh.indexOf(10, von)
     const laenge = Number(roh.subarray(von, zeile).toString('utf8').split(' ')[2])
-    if (!Number.isInteger(laenge)) throw new Error(`Inhalt von ${pfad} (${blob.slice(0, 9)}) fehlt`)
+    if (!Number.isInteger(laenge)) throw new Error(`Inhalt von ${pfad} fehlt`)
     texte.set(pfad, roh.subarray(zeile + 1, zeile + 1 + laenge).toString('utf8'))
     von = zeile + laenge + 2
   }
@@ -66,8 +66,9 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
   const anlegen = () => {
     const ausKlon = (name) => resolve(git(['rev-parse', '--git-path', name]).trim())
     if (!existsSync(join(ordner, '.git'))) {
-      gitOk(ordner, ['init', '-q'])
-      mkdirSync(join(ordner, '.git', 'info'), { recursive: true })
+      // Ohne Vorlagen: sonst liefen Hooks des Nutzers mit
+      gitOk(ordner, ['-c', 'init.templateDir=', 'init', '-q'])
+      mkdirSync(join(ordner, '.git', 'info'))
       writeFileSync(join(ordner, '.git', 'info', 'exclude'), 'node_modules\n')
       writeFileSync(join(ordner, '.git', 'objects', 'info', 'alternates'), `${ausKlon('objects').replace(/\\/g, '/')}\n`)
     }

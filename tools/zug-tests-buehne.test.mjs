@@ -1,7 +1,7 @@
 /** Test zu `zug-tests-buehne.mjs` mit echtem git und echtem `npm ci` (ohne Pakete, ohne Netz) in Wegwerf-Ordnern: Lesen, Commit-Kopf, Pakete, Fehlertexte. */
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { neueBuehne } from './zug-tests-buehne.mjs'
@@ -59,6 +59,9 @@ try {
   const y = commit(eins, { 'shared/z.ts': 'y\n', 'shared/leer.ts': 'y\n' })
   assert.deepEqual(buehne.zusammen(eins, x, y), { konflikt: ['shared/leer.ts', 'shared/z.ts'] })
 
+  const eigenmaechtig = commit(eins, { '.gitattributes': '* merge=union\n', 'shared/z.ts': 'w\n' })
+  assert.deepEqual(buehne.zusammen(eins, x, eigenmaechtig), { konflikt: ['shared/z.ts'] }, 'Merge-Regeln kommen von zug: ein PR kann seinen Konflikt nicht selbst wegregeln')
+
   assert.throws(() => buehne.lese('0'.repeat(40)), /^Error: git ls-tree Exit 128: fatal: [^\n]+$/, 'git-Fehler nennt Befehl, Exit und nur die erste Zeile')
   const pfad = process.env.PATH
   process.env.PATH = wurzel
@@ -77,6 +80,21 @@ try {
   assert.equal(existsSync(join(ordner, 'node_modules', 'alt')), true, 'gleiche Fassung: nicht neu installiert')
   buehne.stelle(eins)
   assert.equal(existsSync(join(ordner, 'node_modules', 'echt')), true, 'zurück: der installierte Ordner weicht dem Verweis')
+  if (process.platform !== 'win32') {
+    // Ersatz-npm: schreibt auf, was es sieht. Eine .npmrc aus dem PR könnte sonst ein Token an eine fremde Adresse schicken.
+    const bin = join(wurzel, 'bin')
+    mkdirSync(bin)
+    writeFileSync(join(bin, 'npm'), '#!/bin/sh\npwd > npm-sah\nenv >> npm-sah\nmkdir -p node_modules\n')
+    chmodSync(join(bin, 'npm'), 0o755)
+    process.env.PATH = `${bin}:${pfad}`
+    process.env.GH_TOKEN = 'geheim'
+    buehne.zusammen(eins, drei, drei)
+    buehne.stelle(drei)
+    delete process.env.GH_TOKEN
+    process.env.PATH = pfad
+    const sah = readFileSync(join(ordner, 'npm-sah'), 'utf8')
+    assert.equal(sah.includes('PATH=') && !sah.includes('geheim'), true, 'npm sieht kein Token')
+  }
   const kaputt = commit(eins, { 'package-lock.json': '{kaputt' })
   assert.throws(() => {
     buehne.zusammen(eins, kaputt, kaputt)

@@ -99,11 +99,11 @@ function gesperrteQuellen(): SperrListe {
 
 type Termin = { titleId?: number; date?: string; platform?: string }
 
-/** Je Titel der jüngste Termin vor heute; Disc und Kino zählen nicht (`Kontext.letzterTermin`). */
-function letzteTermine(events: Termin[], heute: string): Map<number, string> {
+/** Je Titel der jüngste Termin; Disc und Kino zählen nicht. Titel mit Termin ab heute fängt `kuenftig` vorher ab. */
+function letzteTermine(events: Termin[]): Map<number, string> {
   const je = new Map<number, string>()
   for (const { titleId, date, platform } of events) {
-    if (titleId === undefined || !date || date >= heute || platform === 'disc' || platform === 'kino') continue
+    if (titleId === undefined || !date || platform === 'disc' || platform === 'kino') continue
     if (date > (je.get(titleId) ?? '')) je.set(titleId, date)
   }
   return je
@@ -127,7 +127,7 @@ function baueKontext(titel: Title[], heute: string): Kontext {
     studioOhne: ohneStudioGruende(ladeStudioVonHand()),
     quelleGesperrt: gesperrteQuellen(),
     kuenftig: new Set(events.filter((e) => (e.date ?? '') >= heute).map((e) => e.titleId!)),
-    letzterTermin: letzteTermine(events, heute),
+    letzterTermin: letzteTermine(events),
     releases,
     discTitel: discTitelIds(alle),
     adresseMehrfach: adresseMehrfach(titel),

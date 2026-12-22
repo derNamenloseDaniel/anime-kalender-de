@@ -41,7 +41,7 @@
   },
   {
     "name": "13-12-maengel.ts letzteTermine: nicht verdrahtet",
-    "aenderungen": [{ "datei": "pipeline/bau/13-12-maengel.ts", "suche": "letzterTermin: letzteTermine(events, heute),", "ersetze": "letzterTermin: new Map()," }],
+    "aenderungen": [{ "datei": "pipeline/bau/13-12-maengel.ts", "suche": "letzterTermin: letzteTermine(events),", "ersetze": "letzterTermin: new Map()," }],
     "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
   },
   {

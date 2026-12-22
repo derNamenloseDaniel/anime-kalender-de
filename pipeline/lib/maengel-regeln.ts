@@ -47,7 +47,7 @@ export interface Kontext {
   folgen: (id: number) => FolgenListe | undefined
   /** Titel mit mindestens einem Termin ab heute. */
   kuenftig: Set<number>
-  /** Je Titel der jüngste Termin vor heute aus `events.json`, ohne Disc und Kino (sie sagen nichts über die Folgen). */
+  /** Je Titel der jüngste Termin aus `events.json`, ohne Disc und Kino (sie sagen nichts über die Folgen). */
   letzterTermin: ReadonlyMap<number, string>
   releases: Map<number, Release[]>
   /** Titel mit einem Disc-Termin (`discTitelIds`): der Disc-Kasten ist ein Weg. */

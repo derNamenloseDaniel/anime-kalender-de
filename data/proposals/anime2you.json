@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-22T17:03:47.208Z",
+  "scrapedAt": "2026-12-22T18:02:17.870Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
-    "schon in einem Rubrik-Feed gelesen": 9,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -113,6 +113,23 @@
         {
           "iso": "2027-01-07",
           "context": "ute-Geschenke«-Rabattaktion vor. Nur noch für kurze Zeit Noch bis zum 7. Januar 2027 lassen sich unter anderem […] Der Beitrag Letzte Chan"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix streicht zwei große Anime-Hits und zwei Filme aus dem Programm",
+      "articleUrl": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
+      "publishedAt": "2026-12-22",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-25",
+          "context": "s seinem Programm. Wir fassen zusammen. Vier Abgänge Nur noch bis zum 25. Dezember 2026 steht der ungefähr 89-minütige Sci-Fi-Film »Starship"
         }
       ],
       "dub": "unklar",

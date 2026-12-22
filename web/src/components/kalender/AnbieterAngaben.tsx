@@ -1,6 +1,7 @@
 import { PLATFORMS } from '@shared/types.ts'
 import { folgeGemeinsam, zeitGemeinsam, zeitText, type AnbieterKachel } from '../../lib/anbieter-kachel.ts'
 import type { Translate } from '../../lib/i18n.tsx'
+import { mitHinweis } from '../ui.tsx'
 import { anbieterUndFolge, nurFolge, weitereFolgen } from './Marken.tsx'
 
 /**
@@ -15,11 +16,11 @@ export function AnbieterAngaben({ kachel, t }: { kachel: AnbieterKachel; t: Tran
   const folge = [nurFolge(kachel[0]![0]!, t, kachel[0]), weitereFolgen(kachel[0], t)].filter(Boolean).join(' · ')
   if (folgeEinmal && zeitEinmal) {
     const namen = kachel.map((b) => PLATFORMS[b[0]!.platform].name).join(', ')
-    return <span>{`${namen}${folge ? ` · ${folge}` : ''}`}</span>
+    return mitHinweis(kachel[0]![0]!.zahlHinweis, 'unten', <span>{`${namen}${folge ? ` · ${folge}` : ''}`}</span>)
   }
   return (
     <span className="flex basis-full flex-col gap-0.5">
-      {folgeEinmal && folge && <span>{folge}</span>}
+      {folgeEinmal && folge && mitHinweis(kachel[0]![0]!.zahlHinweis, 'unten', <span>{folge}</span>)}
       {kachel.map((b) => {
         const kopf = b[0]!
         const text = folgeEinmal ? PLATFORMS[kopf.platform].name : [anbieterUndFolge(kopf, t, b), weitereFolgen(b, t)].filter(Boolean).join(' · ')
@@ -27,7 +28,7 @@ export function AnbieterAngaben({ kachel, t }: { kachel: AnbieterKachel; t: Tran
         return (
           <span key={kopf.id} className="flex items-center gap-1.5">
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: PLATFORMS[kopf.platform].color }} />
-            <span>{`${text}${zeit ? ` · ${zeit}` : ''}`}</span>
+            {mitHinweis(folgeEinmal ? undefined : kopf.zahlHinweis, 'unten', <span>{`${text}${zeit ? ` · ${zeit}` : ''}`}</span>)}
           </span>
         )
       })}

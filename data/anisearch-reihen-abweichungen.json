@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-22",
   "deckung": {
     "titel": 20764,
     "mitSeite": 16383,
@@ -17,8 +17,8 @@
     "gemischt": 117
   },
   "hauptbestand": {
-    "titel": 2888,
-    "gleich": 2302,
+    "titel": 2889,
+    "gleich": 2303,
     "fehlen": 328,
     "zusaetzlich": 242,
     "gemischt": 16

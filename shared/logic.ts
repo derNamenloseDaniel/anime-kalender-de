@@ -381,6 +381,7 @@ function terminBasis(release: Release, s: Plan) {
     platform: release.platform,
     ...(release.sender ? { sender: release.sender } : {}), ...(release.sprache === 'offen' || release.sprache === 'erwartet' ? { sprache: release.sprache } : {}),
     ...(release.tvLetzteSichtung && !release.folgenBelegt ? { sichtung: true } : {}), ...(s.episodeCountAssumed ? { episodeCountAssumed: true } : {}),
+    ...(s.zahlHinweis ? { zahlHinweis: s.zahlHinweis } : {}),
     name: release.name,
     estimated: s.estimated,
   }

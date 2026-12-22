@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-22",
   "eintraege": [
     {
       "titel": "Danganronpa 3 – Future & Despair",
@@ -9,6 +9,16 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Blue Eye Samurai",
+      "artikel": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+      "tag": "2027-01-19",
+      "anbieter": [
+        "netflix"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Berserk – Part 2",

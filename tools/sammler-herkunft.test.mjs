@@ -221,7 +221,7 @@ const bau = (cwd, mitProposals = false) => () => {
   const { cwd, basis } = szenario()
   schreibe(cwd, 'data/trailer.json', '{kaputt')
   git(cwd, 'add', 'data/trailer.json')
-  git(cwd, '-c', `user.name=${SAMMLER}`, '-c', 'user.email=x@example.org', 'commit', '-q', '-m', 'kaputt')
+  git(cwd, '-c', `user.name=${SAMMLER}`, '-c', 'user.email=x@example.org', 'commit', '-q', '-m', 'chore(data): kaputt')
   const e = zuruecknehmen({ cwd, basis, schuldige: [20], bauen: bau(cwd), committen: () => true })
   assert.match(e.wahl.grund, /^Datei unlesbar: data\/trailer\.json$/)
   assert.equal(e.dateien.length, 5)
@@ -236,7 +236,7 @@ const bau = (cwd, mitProposals = false) => () => {
   commit(cwd, 'Daniel', 'mensch', { 'pipeline/x.ts': 'x' })
   const keine = zuruecknehmen({ cwd, basis, schuldige: [20], bauen: () => true, committen: () => true })
   assert.deepEqual([keine.art, keine.dateien, keine.wahl], ['nichts', [], null])
-  commit(cwd, SAMMLER, 'gesammelt', { 'data/toggo.json': json({ titel: { 20: 2 } }) })
+  commit(cwd, SAMMLER, 'chore(data): gesammelt', { 'data/toggo.json': json({ titel: { 20: 2 } }) })
   const eine = zuruecknehmen({ cwd, basis, schuldige: [20], bauen: () => true, committen: () => true })
   assert.deepEqual([eine.art, eine.dateien, eine.wahl.art], ['zurueckgenommen', ['data/toggo.json'], 'eng'])
 }

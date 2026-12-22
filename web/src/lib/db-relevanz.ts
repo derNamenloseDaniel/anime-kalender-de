@@ -1,7 +1,8 @@
 import type { Release, ReleaseStatus, Title } from '@shared/types.ts'
 import { releaseStatus, titleStatus } from '@shared/logic.ts'
 import { addDays } from '@shared/time.ts'
-import { erstausgabeVorDisc, ersterDiscTermin } from './erste-disc.ts'
+import { schonErschienen } from '@shared/deutsch-erschienen.ts'
+import { erstausgabeVorDisc, ersterDiscTermin } from '@shared/erste-disc.ts'
 import { markeOhneDoppel, staffelMarken } from './db-staffel-marke.ts'
 
 /**
@@ -78,18 +79,6 @@ function stufeRoh(t: Title, alle: Release[], today: string): Roh {
   const e = t.deErstausgabe
   if (e?.synchro && e.von && e.von <= today && erstausgabeVorDisc(t, alle, today)) return { art: 'bald', ab: ersterDiscTermin(alle) }
   return t.deErstausgabe ? stufeMitErstausgabe(t.deErstausgabe, nichtDisc, today) : stufeOhneErstausgabe(t, alle, nichtDisc, today)
-}
-
-/** Ein Stream, der deutsche Folgen nennt (Bereiche aus dem Crunchyroll-Katalog, Netflix-Tonspuren oder Handbeleg); `dub: true` allein kann eine Ankündigung sein. */
-const hatDeutscheFolgen = (s: NonNullable<Title['streams']>[number]): boolean => s.dub === true && (s.dubRanges ?? []).some((b) => b.dub && b.to >= b.from)
-
-/**
- * Ist die Staffel irgendwo schon erschienen (Daniel, 26.10.2026)? Ein Nicht-TV-Termin mit Start bis heute zählt (auch eine Disc,
- * auch ein Kauf), ebenso ein Stream mit belegten deutschen Folgen; Fernsehen nicht (Wiederholung). Widerlegte Termine fallen weg.
- */
-function schonErschienen(t: Title, alle: Release[], today: string): boolean {
-  if ((t.streams ?? []).some(hatDeutscheFolgen)) return true
-  return alle.some((r) => r.platform !== 'tv' && startVon(r) <= today && releaseStatus(r, today) !== 'unbekannt')
 }
 
 /** Das letzte Ergebnis je Titel samt den Eingaben, aus denen es stammt: `alle` (die Termine des Titels) und `today`. */

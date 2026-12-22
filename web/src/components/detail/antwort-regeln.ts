@@ -5,7 +5,7 @@
 import { anzeigeFolge, istErschienen, istKatalogstartOhneUhrzeit, releaseStatus, zaehltAlsDa } from '@shared/logic.ts'
 import { formatDate, todayIso, weekdayName } from '@shared/time.ts'
 import type { Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
-import { erstausgabeVorDisc } from '../../lib/erste-disc.ts'
+import { erstausgabeVorDisc } from '@shared/erste-disc.ts'
 import type { Antwort } from './antwort-typ.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
 

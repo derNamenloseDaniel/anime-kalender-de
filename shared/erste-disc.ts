@@ -1,4 +1,4 @@
-import type { Release, Title } from '@shared/types.ts'
+import type { Release, Title } from './types.ts'
 
 /**
  * **Der aniSearch-Tag der deutschen Fassung ist veraltet, wenn Band 1 noch aussteht.** Virgin Road: aniSearch 11.04.2026,

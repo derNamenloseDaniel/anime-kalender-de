@@ -6,7 +6,7 @@
 import type { Release, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { erstausgabeNeuigkeitTitel } from '../web/src/components/detail/antwort-regeln.ts'
-import { ersteDiscNochOffen } from '../web/src/lib/erste-disc.ts'
+import { ersteDiscNochOffen } from '../shared/erste-disc.ts'
 import { stufeTitelEin } from '../web/src/lib/db-relevanz.ts'
 
 let fehler = 0

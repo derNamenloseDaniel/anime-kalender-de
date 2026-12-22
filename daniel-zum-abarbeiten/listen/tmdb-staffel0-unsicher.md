@@ -1,6 +1,6 @@
 # TMDB-Staffel 0: unsichere Treffer
 
-Erzeugt von `pipeline/lib/tmdb-staffel0-abruf.ts` (im Plakat-Lauf). 127 Titel sind zugeordnet (`data/tmdb-staffel0.json`), 103 unsicher (diese Liste), 0 ohne Zuordnung, weil zwei Titel dieselbe Folge träfen.
+Erzeugt von `pipeline/lib/tmdb-staffel0-abruf.ts` (im Plakat-Lauf). 127 Titel sind zugeordnet (`data/tmdb-staffel0.json`), 104 unsicher (diese Liste), 0 ohne Zuordnung, weil zwei Titel dieselbe Folge träfen.
 Sicher heißt: Datum höchstens ±1 Tag, Name der Folge gleich (englisch oder japanisch), Länge gleich, einziger Treffer. Die Spalte „Tage“ ist TMDB minus unser japanischer Start.
 
 | Titel | Start | TMDB | Werte | Grund |
@@ -17,6 +17,7 @@ Sicher heißt: Datum höchstens ±1 Tag, Name der Folge gleich (englisch oder ja
 | [Oh! My Goddess Specials](https://anime-kalender.de/#/woche?t=1003) | 2005-09-22 | [tv/912/season/0](https://www.themoviedb.org/tv/912/season/0) Folge 1 | -174 Tage, Länge ±0 min, Name gleich | Name gleich, aber Datum oder Länge tragen nicht |
 | [Wolf's Rain OVA](https://anime-kalender.de/#/woche?t=1023) | 2004-01-23 | [tv/34801/season/0](https://www.themoviedb.org/tv/34801/season/0) Folge 4 | +33 Tage, Länge ±0 min, Name gleich | Name gleich, aber Datum oder Länge tragen nicht |
 | [Cardcaptor Sakura: Leave it to Kero!](https://anime-kalender.de/#/woche?t=1078) | 2000-07-15 | [tv/35790/season/0](https://www.themoviedb.org/tv/35790/season/0) Folge 4 | -366 Tage, Länge ±0 min, Name gleich | Name gleich, aber Datum oder Länge tragen nicht |
+| [.hack//INTERMEZZO](https://anime-kalender.de/#/woche?t=1143) | 2003 | [tv/333800/season/0](https://www.themoviedb.org/tv/333800/season/0) Folge 1 | +86 Tage, Länge ±1 min, Name gleich | Name gleich, aber Datum oder Länge tragen nicht |
 | [Rozen Maiden: Ouvertüre](https://anime-kalender.de/#/woche?t=1719) | 2006-12-23 | [tv/42828/season/0](https://www.themoviedb.org/tv/42828/season/0) Folge 1 | +0 Tage, Länge ±0 min, Name gleich | mehrere Folgen passen |
 | [HeatGuy J Special](https://anime-kalender.de/#/woche?t=1774) | 2003-09-26 | [tv/42731/season/0](https://www.themoviedb.org/tv/42731/season/0) Folge 1 | +0 Tage, Länge ±3 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |
 | [Ikkitousen: Dragon Destiny Sekiheki Onsen Daikessen](https://anime-kalender.de/#/woche?t=2905) | 2007-06-24 | [tv/37584/season/0](https://www.themoviedb.org/tv/37584/season/0) Folge 1 | -2 Tage, Länge ±1 min, Name anders | Datum nah, aber Name oder Länge tragen nicht |

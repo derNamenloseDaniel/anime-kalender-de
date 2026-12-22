@@ -77,6 +77,7 @@ const nichts = (name: string, serien: CrSerie[], alle: Title[]) => {
 }
 const eine = (b: object) => [serie(DM, 'G3KHEV04J', [b])]
 nichts('Summe geht nicht auf (12 + 11 gegen 24)', eine(dmBlock), [dm1, titel(900002, DM, 11, '2023-12-26')])
+nichts('Summe geht nicht auf (12 + 13 gegen 24)', eine(dmBlock), [dm1, titel(900002, DM, 13, '2023-12-26')])
 nichts('ein Titel bleibt übrig (12 + 12 + 1 gegen 24)', eine(dmBlock), [dm1, dm2, titel(900003, DM, 1, '2024-03-01')])
 nichts('verschiedene Reihen teilen keinen Block', eine(dmBlock), [dm1, titel(900002, DM, 12, '2023-12-26', { franchiseId: 900002 })])
 nichts('ohne japanisches Ende keine Reihenfolge', eine(dmBlock), [dm1, titel(900002, DM, 12, undefined, { jpYear: 2023 })])

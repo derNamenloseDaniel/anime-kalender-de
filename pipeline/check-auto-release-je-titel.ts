@@ -76,6 +76,8 @@ pruefe('Claude-Zeile des Katalogtitels: kein Fehler', autoReleaseFehler([termin(
 pruefe('Beauty Water steht nur in aussagen.json: kein Fehler', autoReleaseFehler([termin('Beauty Water')], lies({ ...claude, ...aussagen })).length === 0)
 pruefe('Oshi no Ko steht nur in aussagen.json, wöchentlich: Fehler', autoReleaseFehler([termin('Oshi no Ko', ' – Staffel 1')], lies({ ...claude, ...aussagen })).length === 1)
 pruefe('Zusatz gehört zum Titel: Staffel 2 ist nicht die Zeile von Staffel 1', autoReleaseFehler([termin('Beauty Water', ' – Staffel 2', GUIDE, { name: 'Beauty Water 2' })], lies({ ...claude, ...aussagen })).length === 1)
+const x2 = { 'anime2you-extraktion.json': { vorschlaege: [claude['anime2you-extraktion.json'].vorschlaege[0]] }, 'aussagen.json': { aussagen: [aussage('Durarara!!', 'Staffel 2', '21. Dezember: »Durarara!!« – Staffel 2')] } }
+pruefe('die Zeile von Staffel 2 ist nicht die eigene Zeile von Staffel 1: Fehler bleibt', autoReleaseFehler([termin('Durarara!!')], lies(x2)).length === 1)
 
 if (fehler) {
   console.error(`\n✖ ${fehler} Zusicherung(en) verletzt`)

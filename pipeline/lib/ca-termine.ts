@@ -35,9 +35,11 @@ export function ursacheZahl(r: Release): string {
   const herkunft =
     s.episodeCountSource === 'anisearch'
       ? 'aniSearch führt die Zahl nur vorläufig'
-      : s.episodeCount === 12
-        ? 'zwölf angenommen (Pauschale oder Handschätzung, kein Beleg am Eintrag)'
-        : 'von Hand angenommen, kein Beleg am Eintrag'
+      : s.episodeCountSource === 'cours'
+        ? `aus einer Cours-Aussage abgeleitet (${s.zahlHinweis ?? 'data/curated/cours.yaml'})`
+        : s.episodeCount === 12
+          ? 'zwölf angenommen (Pauschale oder Handschätzung, kein Beleg am Eintrag)'
+          : 'von Hand angenommen, kein Beleg am Eintrag'
   return `${herkunft}; ${belegtBis(r)}. Nachsehen: AniList (episodes, Status), Crunchyroll-Staffel, Netflix-/Prime-Titelseite`
 }
 

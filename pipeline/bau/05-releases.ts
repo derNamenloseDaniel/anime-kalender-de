@@ -37,7 +37,7 @@ export interface ReleaseEingaben {
 
 type KuratierterPlan = NonNullable<CuratedEntry['schedule']>
 
-/** Folgenzahl eines Wochentakt-Eintrags ergänzen: AniList (nur zeitlich passend), dann aniSearch, zuletzt Standardstaffel. */
+/** Folgenzahl eines Wochentakt-Eintrags ergänzen: AniList (nur zeitlich passend), aniSearch, Cours-Aussage, aniSearch vorläufig, zuletzt Standardstaffel. */
 export function ergaenzeFolgenzahl(
   entry: CuratedEntry,
   schedule: Schedule,
@@ -55,10 +55,13 @@ export function ergaenzeFolgenzahl(
       `"${entry.slug}": Folgenzahl von AniList verworfen (Titel von ${jpYear}, Release ${releaseYear})`,
     )
   }
-  mitCoursZahl(schedule, title?.id) // belegte Cours-Aussage schlägt aniSearchs vorläufige Schätzung und die Pauschale 12 (Devils' Crest, 20.12.2026)
   // Zweiter Versuch bei aniSearch, bevor geraten wird.
   const ausAnisearch = schedule.episodeCount ? undefined : anisearchEpisodes(title?.id)
-  if (ausAnisearch) {
+  // Eine Cours-Aussage schlägt aniSearchs vorläufige Schätzung und die Pauschale 12 (Devils' Crest, 20.12.2026), nicht aniSearchs feste Zahl.
+  if (ausAnisearch?.estimated !== false) {
+    mitCoursZahl(schedule, title?.id)
+  }
+  if (ausAnisearch && !schedule.episodeCount) {
     schedule.episodeCount = ausAnisearch.count
     schedule.episodeCountSource = 'anisearch'
     if (ausAnisearch.estimated) schedule.episodeCountAssumed = true

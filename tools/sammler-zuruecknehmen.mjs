@@ -20,12 +20,17 @@ const gueltigerPfad = (p) => p.startsWith('data/') && !p.startsWith('data/cache/
 const RUECKNAHME_BETREFF = 'chore(data): Sammler-Stand zurückgenommen'
 const BAU_BOT = 'github-actions[bot]'
 
+// Die App ist auch Autor gemergter PRs (Squash), deshalb zählt zusätzlich der Betreff der Sammler (gemessen 25.10.–22.12.2026: alle 2201 Sammler-Commits
+// tragen ihn, keiner der 38 gemergten PRs). Anlass 20./22.12.2026: die PRs #7514 und #7722 (Patch Notes) wurden sonst mit zurückgedreht.
+const SAMMLER_BETREFF = /^chore\((data|wache|kennzahlen)\)/
+export const istSammler = (c) => c.autor === SAMMLER && SAMMLER_BETREFF.test(c.betreff ?? '')
+
 /** Ein früherer Rücknahme-Commit dieses Werkzeugs: seine Dateien sind kein Zeichen fremder Arbeit. */
 export const istRuecknahme = (c) => c.autor === BAU_BOT && typeof c.betreff === 'string' && c.betreff.startsWith(RUECKNAHME_BETREFF)
 
 /**
  * Dateien, die in der Spanne nur von Sammler-Commits geändert wurden (sonst ginge fremde Arbeit verloren).
- * Jede nicht gewählte Datei steht mit ihrem Grund in der Antwort: `fremd` (anderer Autor außer Rücknahme), `keinDatenpfad`.
+ * Jede nicht gewählte Datei steht mit ihrem Grund in der Antwort: `fremd` (kein Sammler-Commit und keine Rücknahme), `keinDatenpfad`.
  */
 export function sammlerAuswahl(commits) {
   const sammler = new Set()
@@ -36,7 +41,7 @@ export function sammlerAuswahl(commits) {
       ruecknahmen++
       continue
     }
-    for (const d of c.dateien) (c.autor === SAMMLER ? sammler : fremd).add(d)
+    for (const d of c.dateien) (istSammler(c) ? sammler : fremd).add(d)
   }
   return {
     dateien: [...sammler].filter((d) => gueltigerPfad(d) && !fremd.has(d)).sort(),
@@ -70,7 +75,7 @@ function stelleHer(cwd, ref, datei) {
 }
 
 export function nachricht(commits, dateien) {
-  const shas = commits.filter((c) => c.autor === SAMMLER && c.dateien.some((d) => dateien.includes(d))).map((c) => c.sha.slice(0, 8))
+  const shas = commits.filter((c) => istSammler(c) && c.dateien.some((d) => dateien.includes(d))).map((c) => c.sha.slice(0, 8))
   return `${RUECKNAHME_BETREFF} (${shas.join(', ')})`
 }
 

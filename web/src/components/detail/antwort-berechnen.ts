@@ -239,6 +239,6 @@ export function berechneAntwort({ title, releases: alleReleases, today, jetzt }:
     return fertigAntwort(raus || gesamt, gesamt, vereint.size, alleEvents, today, releases)
   }
   /* Ohne Folgenzahl: Ein erschienener Band sagt nicht, dass alle Folgen da sind. */
-  if (aufDisc) return fertigAntwort(undefined, undefined, 0, alleEvents, today, releases)
+  if (aufDisc) return fertigAntwort(undefined, undefined, 0, [])
   return { art: 'ohne' as const, gesamt }
 }

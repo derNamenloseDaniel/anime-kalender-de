@@ -15,6 +15,7 @@ import { reihenLageVon } from '../web/src/components/detail/reihen-reiter-liste.
 import { statusDerKachel, stufeTitelEin } from '../web/src/lib/db-relevanz.ts'
 import { EMPTY_FILTERS, filterTitles } from '../web/src/lib/filters.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
+import { festeUhr } from '../tools/feste-uhr.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -23,6 +24,8 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
+/* Die echte Uhr steht weit weg vom Stichtag: Wer „heute“ nicht durchreicht, fällt auf. */
+festeUhr('2031-05-05T10:00:00Z')
 const HEUTE = '2026-12-22'
 const titel = (id: number, extra: Partial<Title> = {}) => ({ id, slug: `t-${id}`, titleDe: `Titel ${id}`, format: 'TV', episodes: 12, jpEnd: '2005-10-28', dubConfidence: 'low', genres: [], streams: [], ...extra }) as unknown as Title
 const termin = (titleId: number, platform: string, von: string, extra: Record<string, unknown> = {}) => {
@@ -70,6 +73,9 @@ const burst = titel(900032, { deErstausgabe: seit('2005-05-30', { publisher: 'Pa
 const burstDisc = [termin(900032, 'disc', '2027-02-05')]
 pruefe('„Erschienen“ findet Burst Angel (kein Stream) über die alte Disc', trifft(burst, burstDisc, 'erschienen'))
 pruefe('„TBA“ ausgeschlossen: Burst Angel bleibt, ein Titel mit nur künftiger Disc fällt weg', trifft(burst, burstDisc, 'tba', { ...EMPTY_FILTERS.excluded, statuses: ['tba'] }, false) && !trifft(titel(900033), [termin(900033, 'disc', '2027-02-05')], 'tba', { ...EMPTY_FILTERS.excluded, statuses: ['tba'] }, false))
+const wege = (t: Title, r: Release[], f: Partial<typeof EMPTY_FILTERS>) => filterTitles([t], { releasesByTitle: new Map([[t.id, r]]) } as never, { ...EMPTY_FILTERS, ...f }, HEUTE, new Set()).length === 1
+pruefe('Plattform „Disc“ und „Erschienen“: Burst Angel ja, Evangelion (alte Fassung nur als Stream) nein', wege(burst, burstDisc, { platforms: ['disc'], statuses: ['erschienen'] }) && !wege(evangelion, evaDisc, { platforms: ['disc'], statuses: ['erschienen'] }))
+pruefe('ein Stream erbt „Läuft“ nicht vom Termin eines anderen Anbieters', !wege(titel(900035, { streams: strom({ platform: 'netflix' }) }), [wochen(900035, 'crunchyroll', '2026-12-01', 12)], { platforms: ['netflix'], statuses: ['airing'] }))
 pruefe('laufende Serie mit Stream: „Erschienen“ findet sie nicht', !trifft(titel(900034, { streams: strom() }), [wochen(900034, 'crunchyroll', '2026-12-01', 12)], 'erschienen'))
 
 console.log('\nKachel und Reiter')
@@ -97,11 +103,11 @@ const dt = mitPrime('2026-10-07')
 pruefe('The Detective Is Already Dead Staffel 2: „Läuft jetzt“ ab dem Wochenplan, der Kasten nennt die nächste Folge', dt.art === 'laeuft' && dt.ab === '2026-10-28' && kastenArt(detektivin, [cr, termin(900051, 'primevideo', '2026-10-07')])?.art === 'laeuft', dt)
 pruefe('Abstand 60 Tage: läuft; 61 Tage: der frühere Start ist die erste Fassung', mitPrime('2026-08-29').art === 'laeuft' && mitPrime('2026-08-28').art === 'erschienen', [mitPrime('2026-08-29').art, mitPrime('2026-08-28').art])
 pruefe('Gegenfall: Der frühere Start nennt seine Folgen (Staffel komplett da) → „Schon erschienen“', mitPrime('2026-10-07', { schedule: { episodeCount: 13 } }).art === 'erschienen')
-const fruehWoche = stufeTitelEin(detektivin, [cr, wochen(900051, 'primevideo', '2026-10-07', 2)], HEUTE)
+const fruehWoche = stufeTitelEin(detektivin, [cr, termin(900051, 'primevideo', '2026-10-07', { releaseType: 'weekly', schedule: { lastEpisodeDate: '2026-10-14' } })], HEUTE)
 pruefe('Gegenfall: Der frühere Termin war selbst ein Wochenplan → „Schon erschienen“', fruehWoche.art === 'erschienen', fruehWoche)
 const nurTv = stufeTitelEin(detektivin, [wochen(900051, 'tv', '2026-10-28', 13), termin(900051, 'primevideo', '2026-10-07')], HEUTE)
 pruefe('Gegenfall: danach läuft nur das Fernsehen → „Schon erschienen“', nurTv.art === 'erschienen', nurTv)
-const zweitesPaket = stufeTitelEin(detektivin, [termin(900051, 'crunchyroll', HEUTE), termin(900051, 'primevideo', '2026-10-07')], HEUTE)
+const zweitesPaket = stufeTitelEin(detektivin, [termin(900051, 'crunchyroll', HEUTE), termin(900051, 'primevideo', '2026-12-01')], HEUTE)
 pruefe('Gegenfall: danach nur ein weiteres Paket heute → „Schon erschienen“', zweitesPaket.art === 'erschienen', zweitesPaket)
 const mitMarke = stufeTitelEin(titel(900052, { deErstausgabe: seit('2026-10-07'), streams: strom() }), [{ ...cr, titleId: 900052 }, termin(900052, 'primevideo', '2026-10-07')], HEUTE)
 pruefe('dieselbe Regel mit Erstausgabe laut aniSearch', mitMarke.art === 'laeuft' && mitMarke.ab === '2026-10-28', mitMarke)

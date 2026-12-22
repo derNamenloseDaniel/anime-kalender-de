@@ -6,6 +6,7 @@ import { OUT } from './grundlagen.ts'
 import { schreibeEingabeStand } from '../lib/eingabe-stand.ts'
 import { schreibeReleasesJson } from '../lib/release-ohne-notiz.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
+import type { MarkenBestand } from '../lib/widerspruch-marken.ts'
 import { cartoonsAusReleases } from './cartoon-kern.ts'
 import { auslieferungsInvarianten } from './auslieferung-pruefen.ts'
 import { autoTerminOhneAdresseFehler } from './termin-adresse-waechter.ts'
@@ -57,12 +58,13 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
     `watchLinks` mit eigener Plattform und bleiben unberührt.
   */
   bruecheBeiWiderspruchAb(pruefeInvarianten(releases, events, titles))
-  bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases), ...autoTerminOhneAdresseFehler(releases, titles, ladeRtlKatalog())], warnungen: [] })
-  bruecheBeiWiderspruchAb({ fehler: deutschNurAusSpracheTermin(releases, titles, handJaSchluessel(ladeHandbelege())), warnungen: [] })
+  const bestand = { titles, releases }
+  bruecheBeiWiderspruchAb({ fehler: [...auslieferungsInvarianten(releases), ...releasesAusNurOriginalton(releases, nurOriginaltonAdressen()), ...autoReleaseFehler(releases), ...autoTerminOhneAdresseFehler(releases, titles, ladeRtlKatalog())], warnungen: [] }, bestand)
+  bruecheBeiWiderspruchAb({ fehler: deutschNurAusSpracheTermin(releases, titles, handJaSchluessel(ladeHandbelege())), warnungen: [] }, bestand)
   /* Nirgends eine Suchadresse (Daniel, 17.12.2026); jeder Termin ohne Titelseite steht namentlich im Bericht. */
   const ohneSeite = termineOhneTitelseite(releases, titles)
   log(`[pillen] ${ohneSeite.length} Termine ohne Titelseite (Pille „Link folgt“)`)
-  bruecheBeiWiderspruchAb({ fehler: suchadressenFehler(releases, [...titles.values()]), warnungen: ohneSeite })
+  bruecheBeiWiderspruchAb({ fehler: suchadressenFehler(releases, [...titles.values()]), warnungen: ohneSeite }, bestand)
   schreibeReleasesJson(releases, `${OUT}/releases.json`, writeJson)
   writeJson(`${OUT}/events.json`, events)
 
@@ -136,9 +138,9 @@ function zaehlworteAusDateien(): string[] {
 }
 
 /** Ein Widerspruch im erzeugten Ergebnis bricht den Bau ab — lieber keine frischen Daten als falsche. */
-function bruecheBeiWiderspruchAb({ fehler, warnungen }: { fehler: string[]; warnungen: string[] }): void {
+function bruecheBeiWiderspruchAb({ fehler, warnungen }: { fehler: string[]; warnungen: string[] }, bestand?: MarkenBestand): void {
   for (const w of warnungen) log(`  ⚠ ${w}`)
-  brichAbBeiWiderspruch(fehler, 'Widerspruch/Widersprüche im ausgelieferten Ergebnis — Bau abgebrochen.')
+  brichAbBeiWiderspruch(fehler, 'Widerspruch/Widersprüche im ausgelieferten Ergebnis — Bau abgebrochen.', bestand)
 }
 
 /** Adressen der Anime2You-Meldungen, die nur Originalton nennen — der Grund, wenn eine Ankündigung daraus zurückgezogen wird. */

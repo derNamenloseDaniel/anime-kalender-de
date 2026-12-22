@@ -43,8 +43,8 @@
    {
     "datei": "tools/quarantaene.d.mts",
     "zeile": 10,
-    "suche": "liesMarken(text: string)",
-    "ersetze": "liesMarken(text: string, extra: number)"
+    "suche": "liesMarken(text: string, vorsatz?: string)",
+    "ersetze": "liesMarken(text: string, vorsatz: string, extra: number)"
    }
   ]
  },

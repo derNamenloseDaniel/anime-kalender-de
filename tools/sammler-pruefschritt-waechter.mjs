@@ -85,7 +85,7 @@ export function pruefeBauprobeAktion(aktion, abrufWorkflow) {
 function pruefeSchalter(dokumente) {
   const fehler = []
   for (const [datei, doc] of Object.entries(dokumente)) {
-    if (zeichenketten(doc).some((s) => /QUELLEN_(PRUEF|BAU)\w*(BEFEHL|FRIST)|APP_AUTOR/.test(s)))
+    if (zeichenketten(doc).some((s) => /QUELLEN_(PRUEF|BAU|ZURUECK)\w*(BEFEHL|FRIST)|QUELLEN_OHNE_BASIS|APP_AUTOR/.test(s)))
       fehler.push(`${datei}: setzt oder nennt einen Schalter der Sammler-Prüfung (QUELLEN_PRUEFBEFEHL, QUELLEN_PRUEFFRIST, QUELLEN_BAUBEFEHL, QUELLEN_BAUFRIST, QUELLEN_BAUBASISBEFEHL, QUELLEN_BAUBASISFRIST, APP_AUTOR)`)
   }
   return fehler
@@ -151,11 +151,11 @@ export function pruefeBauprobeSammler(workflows) {
 }
 
 /** Weg 5: Prüffrist und Vergleichsfrist (quellen-pruefen.sh) plus REST_SEKUNDEN passen in den Timeout jedes Jobs, der einreicht. */
-export function pruefeFristen(workflows, pruefenSh, bauSh = '') {
+export function pruefeFristen(workflows, pruefenSh, bauSh = '', zurueckSh = '') {
   const frist = (name) => Number(pruefenSh.match(new RegExp(`^${name}=(\\d+)$`, 'm'))?.[1])
   const pruefung = frist('QUELLEN_PRUEFFRIST_STANDARD') + frist('QUELLEN_BASISFRIST_STANDARD')
-  /* Fund-Bau und Basis-Bau laufen im ungünstigen Fall nacheinander. */
-  const baufrist = Number(bauSh.match(/^QUELLEN_BAUFRIST_STANDARD=(\d+)$/m)?.[1]) + Number(bauSh.match(/^QUELLEN_BAUBASISFRIST_STANDARD=(\d+)$/m)?.[1])
+  /* Fund-Bau, Basis-Bau und das Zurückhalten einzelner Titel laufen im ungünstigen Fall nacheinander. */
+  const baufrist = Number(zurueckSh.match(/^QUELLEN_ZURUECKFRIST_STANDARD=(\d+)$/m)?.[1]) + Number(bauSh.match(/^QUELLEN_BAUFRIST_STANDARD=(\d+)$/m)?.[1]) + Number(bauSh.match(/^QUELLEN_BAUBASISFRIST_STANDARD=(\d+)$/m)?.[1])
   if (!Number.isFinite(pruefung)) return ['quellen-pruefen.sh: QUELLEN_PRUEFFRIST_STANDARD und QUELLEN_BASISFRIST_STANDARD als Zahl erwartet']
   /* Ein Job mit `bauprobe: 'true'` an der Aktion braucht zusätzlich die Baufrist. */
   const mitBau = (job) => (job.steps ?? []).some((s) => usesAlsPfad(s.uses) === EINREICHEN && String(s.with?.bauprobe) === 'true')
@@ -167,7 +167,7 @@ export function pruefeFristen(workflows, pruefenSh, bauSh = '') {
       if (!reicht) continue
       einreicher++
       const sekunden = Number(job['timeout-minutes'] ?? GITHUB_STANDARD_MINUTEN) * 60
-      if (mitBau(job) && !Number.isFinite(baufrist)) return ['quellen-bauprobe.sh: QUELLEN_BAUFRIST_STANDARD als Zahl erwartet']
+      if (mitBau(job) && !Number.isFinite(baufrist)) return ['quellen-bauprobe.sh, quellen-zurueckhalten.sh: QUELLEN_BAUFRIST_STANDARD, QUELLEN_BAUBASISFRIST_STANDARD und QUELLEN_ZURUECKFRIST_STANDARD als Zahl erwartet']
       const noetig = pruefung + (mitBau(job) ? baufrist : 0)
       if (!(sekunden - noetig >= REST_SEKUNDEN))
         fehler.push(`${datei}: Job ${id} (timeout ${sekunden} s) lässt nach Prüfung und Vergleich${mitBau(job) ? ' samt Probebau' : ''} (${noetig} s) weniger als ${REST_SEKUNDEN} s für den Rest — Frist in quellen-pruefen.sh bzw. quellen-bauprobe.sh senken oder Timeout heben`)
@@ -186,7 +186,7 @@ export function pruefeSammler({ workflows, aktionen, skripte }) {
     ...pruefeSchalter({ ...workflows, ...aktionen }),
     ...pruefeSkripte({ prSh: skripte['quellen-pr.sh'], pruefenSh: skripte['quellen-pruefen.sh'], bauSh: skripte['quellen-bauprobe.sh'] }),
     ...pruefeMarke({ mergenSh: skripte['daten-pr-mergen.sh'], daten: workflows['claude-daten-merge.yml'] }),
-    ...pruefeFristen(workflows, skripte['quellen-pruefen.sh'], skripte['quellen-bauprobe.sh']),
+    ...pruefeFristen(workflows, skripte['quellen-pruefen.sh'], skripte['quellen-bauprobe.sh'], skripte['quellen-zurueckhalten.sh']),
     ...pruefeBauprobeSammler(workflows),
   ]
 }

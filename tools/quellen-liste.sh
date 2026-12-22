@@ -336,6 +336,8 @@ QUELLEN=(
   data/cr-zeit-korrekturen.json
   # Posteingang: Meldungen der Läufe an Claude (20.09.2026, Hook posteingang.js).
   data/meldungen-an-claude.jsonl
+  # Je Fund: Titel, deren neuer Stand zurückgehalten ist, und im wievielten Lauf in Folge (tools/sammel-zurueckhalten.mjs, 22.12.2026).
+  data/sammel-zurueckgehalten
   # Folgennummern und deutsche Erstausstrahlung aus den Episodenlisten der de.wikipedia,
   # für die im TV-Programm gesichteten Titel (19.09.2026, `pipeline/fetch-wikipedia-folgen.ts`).
   data/wikipedia-folgen.json

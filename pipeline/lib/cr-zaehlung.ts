@@ -13,6 +13,17 @@ export function slotAufStaffelzaehlung(slot: CrunchyrollEntry, ab: number | unde
   return { ...slot, observations: beobachtungen, earliest: slot.earliest && (slot.earliest.episode && slot.earliest.episode < ab ? undefined : { ...slot.earliest, episode: um(slot.earliest.episode) }) } as CrunchyrollEntry
 }
 
+/**
+ * Ein Handtermin „Stapel“ mit genanntem Folgenbereich sagt selbst, welche Folgen er meint. Teilt sich ein Crunchyroll-Block auf zwei Titel auf
+ * (Quintuplets-Specials: Folge 1–2 und 3–4), gehört die Kachel „Folge 4“ zum anderen Titel und zählt hier nicht als beobachtet.
+ */
+export function slotImStapelBereich(slot: CrunchyrollEntry, releaseType: Release['releaseType'], plan: Partial<Release['schedule']>): CrunchyrollEntry {
+  const { firstEpisodeNumber: von, episodeCount: anzahl } = plan
+  if (releaseType !== 'batch' || !von || !anzahl) return slot
+  const drin = (n: number | undefined) => n === undefined || (n >= von && n < von + anzahl)
+  return { ...slot, observations: (slot.observations ?? []).filter((o) => drin(o.episode)), earliest: drin(slot.earliest?.episode) ? slot.earliest : undefined } as CrunchyrollEntry
+}
+
 const TAGE = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5)
 
 /**

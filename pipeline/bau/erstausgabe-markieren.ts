@@ -62,10 +62,22 @@ export function synchroAmTagGeprueft(release: Release, pruefungen: SynchroPruefu
 }
 
 /**
+ * **Weltweiter Start an einem Tag bei Netflix** (Baki-Dou, 26.02.2026): Netflix ist selbst der deutsche Verlag, aniSearch nennt nur diesen Tag und
+ * keinen Zeitraum, und das Original endet laut AniList am selben Tag. Das ist die Form der Eigenproduktionen, deren Synchro zum Start da ist (wie
+ * `netflixOriginal`); ein OmU-Simulcast läuft über Wochen und hat ein späteres Ende. Disney und Amazon zählen nicht: dort fehlt ein solcher Beleg.
+ */
+export function weltstartAnEinemTag(release: Release, title: Title): boolean {
+  const tag = release.schedule.firstEpisodeDate
+  const bis = title.deErstausgabe?.bis
+  return release.platform === 'netflix' && verlagIstAnbieter(release, title) && (!bis || bis === tag) && title.jpEnd === tag
+}
+
+/**
  * Trägt ein Beleg, dass die Synchro an diesem Tag begann? `deErstausgabe.synchro` allein tut es nicht, es ist nur das „dubbed“-Kennzeichen der
  * deutschen aniSearch-Zeile: 13 von 17 Terminen lagen 0–1 Tage nach dem japanischen Start, dem Tag des OmU-Simulcasts. Ein Beleg ist
  * (a) ein Termin mehr als 30 Tage nach Japan (`istNahAmJapanStart`; fehlt der japanische Starttag, ist es kein Beleg),
- * (b) ein Handbeleg „Premiere“ am Release (`Release.premiere`, Weg Streaming, ohne frühere Ausgabe), (c) eine Netflix-Eigenproduktion oder
+ * (b) ein Handbeleg „Premiere“ am Release (`Release.premiere`, Weg Streaming, ohne frühere Ausgabe), (c) eine Netflix-Eigenproduktion
+ * (`netflixOriginal` oder an ihrer Form erkannt, `weltstartAnEinemTag`) oder
  * (d) der Verlag der Erstausgabe ist der Anbieter selbst und eine Prüfung fand am Katalogtag deutschen Ton (`synchroAmTagGeprueft`).
  */
 function synchroAnDiesemTagBelegt(release: Release, title: Title, pruefungen: SynchroPruefungen): boolean {
@@ -73,7 +85,7 @@ function synchroAnDiesemTagBelegt(release: Release, title: Title, pruefungen: Sy
   const spaeterAlsJapan = jpTag !== undefined && !istNahAmJapanStart(tagMs(release.schedule.firstEpisodeDate), jpTag, title.format)
   const handbeleg = release.premiere?.weg === 'stream' && !release.premiere.vorher
   const eigenerVerlag = verlagIstAnbieter(release, title) && synchroAmTagGeprueft(release, pruefungen)
-  return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || eigenerVerlag
+  return spaeterAlsJapan || handbeleg || (release.platform === 'netflix' && release.netflixOriginal === true) || weltstartAnEinemTag(release, title) || eigenerVerlag
 }
 
 /**

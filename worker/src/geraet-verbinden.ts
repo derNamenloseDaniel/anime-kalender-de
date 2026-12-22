@@ -31,8 +31,13 @@ async function zaehleVersuch(env: Env, key: string): Promise<number> {
  * wird dort eingegeben, wo er gelten soll. Jeder Fehlschlag gibt dieselbe Antwort, sonst verriete sie, welche Adresse ein Abo hat.
  */
 export async function handleGeraetCode(request: Request, env: Env): Promise<Response> {
-  const daten = (await request.json().catch(() => ({}))) as { email?: unknown; code?: unknown }
   const falsch = (): Response => json(env, { error: 'Der Code stimmt nicht oder ist abgelaufen. Fordere einen neuen an.' }, 400)
+  let daten: { email?: unknown; code?: unknown }
+  try {
+    daten = ((await request.json()) ?? {}) as typeof daten
+  } catch {
+    return json(env, { error: 'Ungültige Anfrage' }, 400)
+  }
   const email = String(daten.email ?? '').trim().toLowerCase()
   const code = String(daten.code ?? '').replace(/\D/g, '')
   const ip = request.headers.get('cf-connecting-ip') ?? 'unbekannt'

@@ -3,6 +3,7 @@
 Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [quellen.md](../quellen.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
 
 - [Leser-Aussagen neben Claude: Schatten, Schalter, Abnahme (05.12.2026)](leser-aussagen-neben-claude-schatten-schalter-abnahme-05-12.md)
+- [Stumme Quellen, je Meldung entschieden: Crunchyroll-Leser, ADN-Kalender, CineStar, Handläufe (22.12.2026)](stumme-quellen-22-12-2026-je-meldung-entschieden.md)
 - [Verlustzahlen der Claude-Lesungen gelten nur mit Datenstand (05.12.2026)](verlustzahlen-der-claude-lesungen-gelten-nur-mit-datenstand.md)
 - [Quellen-Frist mit Doppelrolle: `tv-de` still für Alarm und Blocker (05.12.2026)](quellen-frist-mit-doppelrolle-tv-de-still-fuer-alarm-und.md)
 - [06.12.2026 — Anime2You-Disc-Termine fielen aus releases.json (Ursache: Disc-Index als „schon…](06-12-2026-anime2you-disc-termine-fielen-aus-releases-json.md)
@@ -27,4 +28,4 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Prime-Sprache offen: Kanal-Bezugswege erben vom Anbieter, amazon.de aus der Cloud nicht lesbar (19.12.2026)](prime-kanal-bezugswege-erben-vom-anbieter-19-12-2026.md)
 - [JustWatch-Angebote nennen Folgenzahl und Beginn des Angebots, nicht der deutschen Fassung; Inventur der Pillen ohne Angabe (19.12.2026)](justwatch-angebot-zaehlt-folgen-und-datum-des-angebots-nicht-der-synchro.md)
 - [Sendeschema ohne tv.de gemessen: kein Schema trägt eine Schätzung, alle Schemata enden (20.12.2026)](sendeschema-ohne-tv-de-gemessen-nichts-zu-schaetzen-20-12-2026.md)
-- [Stumme Quellen, je Meldung entschieden: Crunchyroll-Leser, ADN-Kalender, CineStar, Handläufe (22.12.2026)](stumme-quellen-22-12-2026-je-meldung-entschieden.md)
+- [Sammelartikel: Wochentakt und angebrochene Staffel, Oshi no Ko bei Joyn (22.12.2026)](sammelartikel-wochentakt-und-angebrochene-staffel-22-12-2026.md)

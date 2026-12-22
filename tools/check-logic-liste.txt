@@ -1224,3 +1224,4 @@ pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
 pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
+pipeline/check-cours-hinweis.ts

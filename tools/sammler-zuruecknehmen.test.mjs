@@ -10,7 +10,7 @@ import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
-import { zuruecknehmen, sammlerDateien, sammlerAuswahl, ausgelassenZeile, SAMMLER } from './sammler-zuruecknehmen.mjs'
+import { zuruecknehmen, nachricht, sammlerDateien, sammlerAuswahl, ausgelassenZeile, SAMMLER } from './sammler-zuruecknehmen.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'szn-'))
@@ -129,15 +129,42 @@ const committen = (ok = true) => (text) => {
 // 2d. Gegenfälle zu 2c: gleicher Betreff von einem Menschen, derselbe Bot mit anderem Betreff (echter Bau) und ohne Betreff bleiben „fremd“.
 {
   const gleich = 'chore(data): Sammler-Stand zurückgenommen (abcd1234)'
-  const sammlerCommit = { autor: SAMMLER, betreff: 'x', dateien: ['data/a.json', 'data/b.json', 'data/c.json'] }
+  const sammlerCommit = { autor: SAMMLER, betreff: 'chore(data): x', dateien: ['data/a.json', 'data/b.json', 'data/c.json'] }
   const auswahl = (c) => sammlerAuswahl([sammlerCommit, { betreff: gleich, ...c }])
   assert.deepEqual(auswahl({ autor: 'github-actions[bot]', dateien: ['data/a.json'] }).dateien, ['data/a.json', 'data/b.json', 'data/c.json'])
   assert.deepEqual(auswahl({ autor: 'Daniel', dateien: ['data/a.json'] }).fremd, ['data/a.json'])
   assert.deepEqual(auswahl({ autor: 'github-actions[bot]', betreff: 'chore(data): Bestand neu gebaut', dateien: ['data/b.json'] }).fremd, ['data/b.json'])
   assert.deepEqual(auswahl({ autor: 'github-actions[bot]', betreff: undefined, dateien: ['data/c.json'] }).fremd, ['data/c.json'])
   // Fremde Änderung außerhalb von data/ steht unter keinDatenpfad, nicht unter fremd.
-  const a = sammlerAuswahl([{ autor: SAMMLER, dateien: ['extension/y.js'] }, { autor: 'Daniel', dateien: ['extension/y.js'] }])
+  const a = sammlerAuswahl([{ autor: SAMMLER, betreff: 'chore(data): x', dateien: ['extension/y.js'] }, { autor: 'Daniel', dateien: ['extension/y.js'] }])
   assert.deepEqual([a.fremd, a.keinDatenpfad], [[], ['extension/y.js']])
+}
+
+// 2e. Gemergter PR mit dem Autor der App (Squash, Anlass 20.12. #7514 und 22.12.2026 #7722) ist kein Sammler-Commit: seine Dateien bleiben, die Nachricht nennt ihn nicht.
+{
+  const { cwd, basis, sammler } = szenario()
+  const pr = commit(cwd, SAMMLER, 'Patch Notes 19.12.: Texte (#7514)', { 'data/pr-text.yaml': 'neu', 'data/zweite-datei.json': '{"stand":"pr"}' })
+  aufrufe.length = 0
+  const e = zuruecknehmen({ cwd, basis, bauen: bauAttrappe(cwd), committen: committen() })
+  assert.equal(e.art, 'zurueckgenommen')
+  assert.deepEqual(e.dateien, ['data/neu-vom-sammler.json', 'data/proposals/anime2you.json'])
+  assert.deepEqual(e.ausgelassen.fremd, ['data/zweite-datei.json'])
+  assert.equal(lies(cwd, 'data/pr-text.yaml'), 'neu')
+  assert.ok(aufrufe[0].includes(sammler.slice(0, 8)) && !aufrufe[0].includes(pr.slice(0, 8)), aufrufe[0])
+}
+
+// 2f. Sammler ist nur App-Autor plus Sammler-Betreff (chore(data|wache|kennzahlen)).
+{
+  const nur = (betreff) => sammlerDateien([{ autor: SAMMLER, betreff, dateien: ['data/a.json'] }])
+  for (const b of ['chore(data): x', 'chore(wache): x', 'chore(kennzahlen): x']) assert.deepEqual(nur(b), ['data/a.json'], b)
+  for (const b of ['fix(bau): x', 'data(sprecher): x', 'Revert "chore(data): x"', undefined]) assert.deepEqual(nur(b), [], String(b))
+  assert.deepEqual(sammlerDateien([{ autor: 'Daniel', betreff: 'chore(data): x', dateien: ['data/a.json'] }]), [])
+  // Die Nachricht nennt nur Sammler-Commits, auch wenn ein PR der App dieselbe Datei trägt.
+  const zwei = [
+    { sha: 'aaaaaaaa1', autor: SAMMLER, betreff: 'chore(data): x', dateien: ['data/a.json'] },
+    { sha: 'bbbbbbbb2', autor: SAMMLER, betreff: 'Texte (#1)', dateien: ['data/a.json'] },
+  ]
+  assert.equal(nachricht(zwei, ['data/a.json']), 'chore(data): Sammler-Stand zurückgenommen (aaaaaaaa)')
 }
 
 // 3. Bleibt der Bau auch ohne den Sammler-Stand rot (Ursache woanders): alles zurück auf HEAD, nichts committet.
@@ -177,7 +204,7 @@ const committen = (ok = true) => (text) => {
 // 6. Reine Auswahlregel: Cache, Nicht-data-Pfade, gemischte Dateien; ein Sammler-Commit, der eine Datei löscht.
 assert.deepEqual(
   sammlerDateien([
-    { autor: SAMMLER, dateien: [['data', 'cache/x.json'].join('/'), 'data/a.json', 'data/b.json', 'public/data/t.json', 'data/dub-confirmed.yaml'] },
+    { autor: SAMMLER, betreff: 'chore(data): x', dateien: [['data', 'cache/x.json'].join('/'), 'data/a.json', 'data/b.json', 'public/data/t.json', 'data/dub-confirmed.yaml'] },
     { autor: 'github-actions[bot]', dateien: ['data/b.json'] },
   ]),
   ['data/a.json', 'data/dub-confirmed.yaml'],

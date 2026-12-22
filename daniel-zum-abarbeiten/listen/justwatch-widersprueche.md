@@ -31,7 +31,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Eyeshield 21 (15) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.19cf9db9-0a2b-4a06-8a65-17bdd83ededa | nein |
 | Monster (19) | Amazon Prime Video | amazon:amzn1.dv.gti.6d44e2fc-2785-4733-b553-29e7eb00ffcd | ja |
 | Berserk (33) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.e0cdf5d7-8221-4dc1-abbe-0766ca4447c8 | ja |
-| Chrono Crusade (60) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d4b9cb21-50af-a221-458b-22ba83c8996c | nein |
+| Chrono Crusade (60) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d4b9cb21-50af-a221-458b-22ba83c8996c | ja |
 | DearS (63) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.9c63d278-8749-47b7-80fa-b63ee53f70a9 | nein |
 | Azumanga Daioh (66) | Amazon Prime Video | amazon:amzn1.dv.gti.cecbe884-926f-44c9-a3b7-3c1aa5ced158 | ja |
 | Fullmetal Alchemist (121) | Amazon Prime Video | amazon:amzn1.dv.gti.b89f69f2-bc16-4c1e-b249-0514d59dc21b | ja |

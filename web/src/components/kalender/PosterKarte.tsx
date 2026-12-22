@@ -9,7 +9,7 @@ import { useShare } from '../../lib/share.ts'
 import { useAbSm } from '../../lib/use-breit.ts'
 import { teilenZiel } from '@shared/teilen.ts'
 import { coverBild, KACHEL_DICHTE } from '../../lib/cover.ts'
-import { FavoriteStar, HideEye, ShareIcon, Tooltip } from '../ui.tsx'
+import { FavoriteStar, HideEye, mitHinweis, ShareIcon, Tooltip } from '../ui.tsx'
 import { anbieterZeile, SpracheMarke, VerpasstMarke, weitereFolgen, ZeitMarke } from './Marken.tsx'
 import { AnbieterAngaben } from './AnbieterAngaben.tsx'
 import { anbieterVerlauf, zeitGemeinsam, type AnbieterKachel } from '../../lib/anbieter-kachel.ts'
@@ -115,7 +115,7 @@ export function Unterzeile(p: PosterKarteProps & { saal: boolean }) {
           <AnbieterAngaben kachel={p.anbieter} t={t} />
         ) : (
           <>
-            <span>{anbieterZeile(p.event, t, p.buendel, p.art)}</span>
+            {mitHinweis(p.event.zahlHinweis, 'unten', <span>{anbieterZeile(p.event, t, p.buendel, p.art)}</span>)}
             {!!p.kanalStart && (
               <span className="rounded bg-ak-akzent/15 px-1 font-semibold whitespace-nowrap text-ak-akzent-text">{t('kal.kanalNeu', { kanal: p.kanalStart })}</span>
             )}

@@ -23,3 +23,36 @@ titel:
     datum: '01.12.2026'
     url: https://natalie.mu/comic/news/700567
     was: "TV in Japan ab 08.01.2027"
+# Rayearth und Vermilion Mask (22.12.2026, vom Dirigenten gelesen): Bei Wikipedia und Anime Corner ist `datum` der Abruftag, die Seiten nennen keinen.
+# 12 je Cour, Rayearth: Japan-Start 07.10.2026 im Wochentakt ergibt Folge 12 am 23.12.2026, der zweite Teil beginnt am 06.01.2027.
+# 12 je Cour, Vermilion Mask: aniSearchs vorläufige Zahl für den laufenden Teil.
+- anilistId: 178868
+  titel: "Magic Knight Rayearth (2026)"
+  art: fortlaufend
+  teile: 2
+  je: 12
+  tv: "Japan: Teil 2 ab 06.01.2027"
+  belege:
+  - name: Wikipedia (englisch)
+    datum: '22.12.2026'
+    url: https://en.wikipedia.org/wiki/Magic_Knight_Rayearth
+    was: "„two consecutive cours“ angekündigt"
+  - name: Anime Corner
+    datum: '22.12.2026'
+    url: https://animecorner.me/magic-knight-rayearth-2026-reveals-cour-2-visual-january-6-premiere/
+    was: "Teil 2 in Japan ab 06.01.2027"
+- anilistId: 195571
+  titel: "The Vermilion Mask"
+  art: geteilt
+  teile: 2
+  je: 12
+  tv: "Japan: Teil 2 ab April 2027"
+  belege:
+  - name: Anime News Network
+    datum: '26.03.2026'
+    url: https://www.animenewsnetwork.com/press-release/2026-03-26/the-vermilion-mask-confirmed-for-two-part-anime-airing-october-2026/.235782
+    was: "zwei Teile angekündigt"
+  - name: Wikipedia (englisch)
+    datum: '22.12.2026'
+    url: https://en.wikipedia.org/wiki/The_Vermilion_Mask
+    was: "„two split cours“, Teil 2 in Japan ab April 2027"

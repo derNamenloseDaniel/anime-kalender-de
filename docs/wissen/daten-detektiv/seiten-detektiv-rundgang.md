@@ -7,7 +7,7 @@ Regeln: `tools/daten-detektiv/regeln-seite-datenbank.ts` (33–36, 40), `regeln-
 **Stand 22.12.2026 (Funde / geprüft) und Ursache im Code:**
 
 - **DD-33** Überschrift gegen Status-Pille der Datenbank: 198 / 2.936. „Schon erschienen“ mit „Termin unbekannt“ (130) oder „TBA“ (67). `titleStatus` (`shared/logic.ts`) nimmt jede angekündigte Neuausgabe als „TBA“ und kennt die deutsche Erstausgabe nicht. Der Statusfilter nutzt dieselbe Funktion.
-- **DD-34** Datenbank-Gruppe gegen Kasten: 5 / 2.936. Drei laufende Serien fehlen unter „Läuft jetzt“ (Ursache wie DD-39), Beyblade X läuft dort und ist im Kasten fertig, „Eris auf Goblinjagd“ ist „Demnächst“ und auf Deutsch da.
+- **DD-34** Datenbank-Gruppe gegen Kasten: 4 / 2.936. Drei laufende Serien fehlen unter „Läuft jetzt“ (Ursache wie DD-39), „Eris auf Goblinjagd“ ist „Demnächst“ und auf Deutsch da. „Fertig“ ohne Gesamtzahl unter „Läuft jetzt“ zählt nicht (Beyblade X, Fehlalarm der ersten Fassung).
 - **DD-35** Kasten „Noch keine deutsche Fassung“ bei Titeln aus der Liste mit deutscher Fassung: 17 / 2.936, fünf mit deutschem Termin (Voltron: sechs DVDs seit 2008). `hatDeutscheSynchro` (`antwort-berechnen.ts`) fragt nicht nach Disc- und Kinoterminen. Bei den zwölf anderen kann auch die Liste falsch sein: an der Quelle prüfen.
 - **DD-36** Suche nach dem Namen der Kachel ohne Treffer: 22 / 2.936. `anzeigeName` deutscht ein („Part 2“ → „Teil 2“, „Final Season“ → „Finale Staffel“), `namen()` in `filters.ts` liest den Rohnamen.
 - **DD-37** Disc im Kalender an einem anderen Tag als im Disc-Reiter: 6 / 79. `disc-varianten.ts` und `disc-ausgaben.ts` zeigen das Datum des aniSearch-Artikels, nicht das des zugeordneten Termins. Bei Lady Oscar und Digimon Frontier verschwindet so eine Neuausgabe hinter der alten.

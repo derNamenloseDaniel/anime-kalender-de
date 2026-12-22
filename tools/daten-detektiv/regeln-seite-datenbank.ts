@@ -41,8 +41,12 @@ export function ueberschriftGegenPille(b: Bestand): Regel {
   return regel('DD-33', 'Datenbank: Überschrift und Status-Pille widersprechen sich', 'Besucher hält einen erschienenen Titel für noch nicht erschienen, der Statusfilter ordnet ihn falsch ein', liste.length, treffer)
 }
 
-/** Passt die Gruppe der Datenbank zur Antwort des Kastens? Antworten ohne deutsche Fassung prüft DD-35. */
+/**
+ * Passt die Gruppe der Datenbank zur Antwort des Kastens? Antworten ohne deutsche Fassung prüft DD-35. „Fertig“ ohne Gesamtzahl („128 Folgen auf Deutsch“,
+ * nicht „Alle N“) behauptet kein Ende und passt zu „Läuft jetzt“ (Beyblade X: RTL+ zeigt wöchentlich neue Folgen; Hinweis am PR 7788).
+ */
 function gruppeWiderspricht(art: RelevanzArt, a: Antwort): boolean {
+  if (art === 'laeuft' && a?.art === 'fertig' && !a.gesamt) return false
   const erschienen = a?.art === 'fertig' || a?.art === 'teilweise' || (a?.art === 'film' && a.hatSynchro)
   if (art === 'erschienen') return a?.art === 'laeuft'
   return (art === 'laeuft' || art === 'bald') && erschienen

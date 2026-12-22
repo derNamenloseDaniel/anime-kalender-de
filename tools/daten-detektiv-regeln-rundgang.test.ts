@@ -68,7 +68,9 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const eris = titel(2, { episodes: 1, format: 'SPECIAL', deErstausgabe: { von: '2027-02-05', synchro: true } })
   const laeuft = titel(3, { jpYear: 2026, jpEnd: '2026-12-30' })
   const fertig = titel(4)
-  const wiederholung = titel(5, { episodes: undefined, deErstausgabe: undefined })
+  const wiederholung = titel(5, { episodes: 3 })
+  /* Beyblade X: läuft bei RTL+ weiter, der Kasten nennt keine Gesamtzahl und damit kein Ende. */
+  const offen = titel(11, { episodes: undefined })
   const kuenftig = titel(6, { streams: [], jpYear: 2027, jpEnd: undefined })
   const film = titel(7, { format: 'MOVIE', episodes: 1, deErstausgabe: { von: '2027-02-05', synchro: true } })
   const teil = titel(8, { deErstausgabe: { von: '2027-02-05', synchro: true }, streams: [weg({ dubRanges: [] })], episodes: 12 })
@@ -76,15 +78,22 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
     woche('d-cr', 1, '2026-10-26'), release('d-prime', 1, '2026-10-05', { platform: 'primevideo', schedule: { firstEpisodeDate: '2026-10-05' } }),
     woche('l-cr', 3, '2026-10-26'),
     woche('w-rtl', 5, '2026-06-05', { platform: 'rtlplus', tvLetzteSichtung: '2026-12-18', schedule: { firstEpisodeDate: '2026-06-05', episodeCount: 3 } }),
+    woche('o-rtl', 11, '2026-06-05', { platform: 'rtlplus', tvLetzteSichtung: '2026-12-18', schedule: { firstEpisodeDate: '2026-06-05', episodeCount: 3, episodeCountAssumed: true, episodeCountNurGesichtet: true } }),
     release('k-cr', 6, '2027-01-04'),
   ]
-  const r = gruppeGegenKasten(bestand({ titles: [detective, eris, laeuft, fertig, wiederholung, kuenftig, film, teil], releases }))
+  const b = bestand({ titles: [detective, eris, laeuft, fertig, wiederholung, kuenftig, film, teil, offen], releases })
+  const ohneZahl = sichtVon(b).antwortVon(offen)
+  assert.ok(ohneZahl?.art === 'fertig', 'Fixture: Kasten „fertig“')
+  /* Der Bau nennt bei Beyblade X keine Gesamtzahl; hier ausdrücklich so gesetzt. */
+  const echt = sichtVon(b).antwortVon
+  sichtVon(b).antwortVon = (t) => (t.id === 11 ? ({ ...ohneZahl, gesamt: undefined } as never) : echt(t))
+  const r = gruppeGegenKasten(b)
   assert.equal(r.id, 'DD-34')
-  assert.deepEqual(keys(r), ['1', '2', '5', '7', '8'], 'laufende Serie unter „Schon erschienen“, erschienene unter „Demnächst“ und „Läuft jetzt“; stimmige Titel nicht')
+  assert.deepEqual(keys(r), ['1', '2', '5', '7', '8'], 'laufende Serie unter „Schon erschienen“, erschienene unter „Demnächst“ und „Läuft jetzt“; stimmige Titel und „fertig“ ohne Gesamtzahl nicht')
   assert.match(r.treffer[0]!.text, /Datenbank „Schon erschienen“, Kasten nennt Folge 10 am 2026-12-28/)
   assert.match(r.treffer[1]!.text, /Datenbank „Demnächst“ \(ab 2027-02-05\), Kasten sagt „auf Deutsch erschienen“/)
   assert.match(r.treffer[2]!.text, /„Läuft jetzt“/)
-  assert.equal(r.geprueft, 8)
+  assert.equal(r.geprueft, 9)
 
   /* Teilweise deutsch und noch „Demnächst“. */
   const halb = titel(9, { episodes: 12, hasVoices: true, streams: [], deErstausgabe: { von: '2027-02-05', synchro: true, teil: true } })

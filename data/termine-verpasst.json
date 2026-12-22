@@ -488,25 +488,8 @@
     "tagGeschaetzt": true,
     "neuErwartet": null,
     "recherche": null,
-    "geprueftAm": "2026-12-22T03:01:56.993Z",
+    "geprueftAm": "2026-12-21T08:01:15.798Z",
     "newsGeprueftAm": "2026-12-21T01:02:23.011Z",
     "rechercheAm": "2026-12-20T11:02:06.424Z"
-  },
-  {
-    "id": "cr-GT00371866@2026-12-21",
-    "slug": "cr-GT00371866",
-    "titleId": 204011,
-    "name": "PSYREN",
-    "platform": "crunchyroll",
-    "episode": 8,
-    "erwartetAm": "2026-12-21T14:30:00.000Z",
-    "bemerktAm": "2026-12-22T03:02:05.318Z",
-    "erschienenAm": null,
-    "verzugStunden": null,
-    "folgenVerfuegbar": 6,
-    "tagGeschaetzt": true,
-    "neuErwartet": null,
-    "recherche": null,
-    "geprueftAm": "2026-12-22T03:01:56.993Z"
   }
 ]

@@ -72,6 +72,7 @@ console.log('Einzelkachel bei Crunchyroll: der Tag aus dem Katalog')
   pruefe('ohne die letzte Folge: nichts', tag(serie(block([...folgen(1, 11), ...folgen(12, 12, '2026-07-22T16:30:00Z')])), 12) === undefined)
   pruefe('durchlaufend gezählter Block (14–26 bei 13 Folgen): nichts', tag(serie(block(folgen(14, 26))), 13) === undefined)
   pruefe('ohne Zeitstempel: nichts', tag(serie(block(folgen(1, 12).map((f) => ({ ...f, verfuegbarAb: '' })))), 12) === undefined)
+  pruefe('Folge ohne Nummer im Block: nichts', tag(serie(block(folgen(1, 12).map((f) => (f.nummer === 1 ? { verfuegbarAb: f.verfuegbarAb } : f) as Folge))), 12) === undefined)
   pruefe('Nummern ab 0: nichts', tag(serie(block(folgen(0, 11))), 12) === undefined)
 
   const s12 = serie(block(folgen(1, 12)))

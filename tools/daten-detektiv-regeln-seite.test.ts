@@ -144,6 +144,8 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const r = katalogBelegWirktNicht(bestand({ releases, katalogBelege: belege }))
   assert.equal(r.id, 'DD-31')
   assert.deepEqual(keys(r), ['a', 'd'], 'Beleg + available-from ist ein Fund; Erscheinungsdatum, Art teil und fehlendes Release nicht')
+  assert.match(r.treffer[0]!.text, /der Beleg wirkt nicht/)
+  assert.equal(r.treffer[0]!.ort, `/r/${r.treffer[0]!.schluessel}/`)
   assert.equal(r.geprueft, 3, 'Nenner: Belege ohne Art teil, deren Release es gibt')
   assert.deepEqual(katalogBelegWirktNicht(bestand({ releases })).treffer, [], 'ohne Handdatei kein Fund')
 }
@@ -164,6 +166,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const r = erstausgabeAmSelbenTag(bestand({ titles, releases }))
   assert.equal(r.id, 'DD-32')
   assert.deepEqual(keys(r), ['a', 'h'], 'nur batch + available-from mit gleichem Tag; anderer Tag, ohne Erstausgabe, mit Erscheinungsdatum, weekly, schon erkannte Erstausgabe (f) und Zeitraum (g) nicht')
+  assert.equal(r.treffer[0]!.ort, '/r/a/')
   assert.equal(r.geprueft, 6, 'Nenner: batch-Releases mit available-from')
   assert.match(r.treffer[0]!.text, /Netflix, Inc\./)
 }

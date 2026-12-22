@@ -15,6 +15,9 @@
  *           Spitze liegen (F176, Daniel 11.12.2026: „prs müssen konfliktfrei und fehlerfrei sein, eine 100% commitspitze ist nicht notwendig“).
  *           Erst zug in den Zweig mergen, dann Kette und Prüfer-ok (bzw. Übernahme-Urteil) am neuen Kopf abwarten; nicht mergen.
  *           Fehlt daneben noch etwas, bleibt es Exit 5 mit allen Gründen.
+ *           Auch, wenn die Prüfungen auf zug + PR nicht vollständig messbar waren (`zug-tests.mjs`, 22.12.2026).
+ *   Exit 10 (22.12.2026): alles frei, aber eine Prüfung ist auf zug + PR rot und auf zug allein grün; die Meldung nennt sie. Nicht mergen: zug in den Zweig
+ *           mergen, beheben, Kette und Urteil am neuen Kopf abwarten.
  *   Exit 4: der letzte Prüfer-Kommentar verlangt „ändern“, danach kam kein Commit (`pr-nachrechnen-pruefer.mjs`): nicht mergen.
  *   Exit 3: ein offener PR trägt „ersetzt PR <PR>“ (`pr-ersetzt.mjs`), vor allen anderen Urteilen, auch bei gemergtem <PR>: nicht mergen.
  *   Exit 2: nicht offen, Konflikt mit main („erst main hineinmergen“, GitHub `mergeable` CONFLICTING), Mergebarkeit noch nicht
@@ -33,7 +36,7 @@ import { ersetzer, ersetztMeldung } from './pr-ersetzt.mjs'
 import { prueferSperre } from './pr-nachrechnen-pruefer.mjs'
 import { compareKennung, diffGleich } from './pr-eigener-diff.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
-import { ZUG_FELDER, gitLokal, zugSperre } from './pr-nachrechnen-zug.mjs'
+import { EXIT_HINTER_ZUG, EXIT_ZUG_TESTS_ROT, ZUG_FELDER, gitLokal, zugSperre } from './pr-nachrechnen-zug.mjs'
 
 const OEFFNEN_VERSUCHE = 3
 /** Warten auf den neu gerechneten Merge-Commit nach dem ersten Wiederöffnen (gemessen 19.10.2026: nach wenigen Sekunden da). */
@@ -80,8 +83,20 @@ function vorpruefung(nummer, gh, melde, zugAktiv) {
 
 const zugMeldung = (nummer) => `PR ${nummer}: Basis ${ZUG}, kein Nachrechnen gegen main (die Fahrt rechnet den ganzen Zug)`
 
-/** Ablauf für einen PR; `gh(args)` ist eingespeist, `melde` schreibt eine Zeile. Rückgabe: Exit-Code (siehe Kopf). Liest nur, schreibt nie. */
-export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv(), git = gitLokal) {
+/** Prüfungen auf zug + PR (`zug-tests.mjs`): 0 = frei, sonst der Exit-Code; Protokollzeilen und Grund gehen an `melde`. */
+function zugTestsExit(pr, melde, zugTests) {
+  const u = zugTests(pr.headRefOid, { fremd: pr.isCrossRepository !== false })
+  for (const z of u.zeilen) melde(`PR ${pr.number}: ZUG-TESTS: ${z}`)
+  if (u.art === 'frei') return 0
+  melde(`PR ${pr.number}: ${u.art === 'rot' ? 'ZUG-TESTS ROT, nicht mergen' : `ZUG-TESTS, erst ${ZUG} nachziehen`}: ${u.grund}`)
+  return u.art === 'rot' ? EXIT_ZUG_TESTS_ROT : EXIT_HINTER_ZUG
+}
+
+/**
+ * Ablauf für einen PR; `gh(args)` ist eingespeist, `melde` schreibt eine Zeile. Rückgabe: Exit-Code (siehe Kopf). Liest nur, schreibt nie.
+ * `zugTests` (Tor aus `zug-tests.mjs`) setzt der Handweg; ohne (null) laufen keine Prüfungen: der Nacht-Merger ruft das Tor selbst, nach den billigen.
+ */
+export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv(), git = gitLokal, zugTests = null) {
   const { exit, pr } = vorpruefung(nummer, gh, melde, zugAktiv)
   if (exit !== undefined) return exit
   const sperre = zugAktiv === true ? zugSperre(pr, gh, git) : null
@@ -90,6 +105,8 @@ export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv(), git = 
     return sperre.exit
   }
   if (istZugPr(pr, zugAktiv)) {
+    const exitTests = zugTests === null ? 0 : zugTestsExit(pr, melde, zugTests)
+    if (exitTests !== 0) return exitTests
     melde(`${zugMeldung(nummer)}; frei (Kette grün, Prüfer-ok, ${ZUG}-Spitze enthalten oder keine Überschneidung)`)
     return 0
   }
@@ -207,12 +224,15 @@ function mitArgumenten(argv, melde, ablauf) {
 }
 
 /** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger); `zugAktiv` setzen Tests fest, sonst gilt der Schalter. */
-export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv(), git = gitLokal) => mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv, git))
+export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv(), git = gitLokal, zugTests = null) =>
+  mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv, git, zugTests))
 
 /** Startlogik für Stapel-PRs (`basis-gemergt-neustart.mjs`). */
 export const nachziehenMain = (argv, ausfuehrer, melde, warte, zugAktiv = leseZugAktiv()) =>
   mitArgumenten(argv, melde, (nummer, trocken) => nachziehen(nummer, ausfuehrer, melde, warte, trocken, zugAktiv))
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  process.exit(main(process.argv.slice(2), gh, (t) => console.log(t)))
+  // Erst hier geladen: der Datenlauf importiert aus dieser Datei nur `istDatenpfad` (logik-beleg, neuversuch-art), das Tor mit seinen zwölf Modulen braucht er nie
+  const { zugTestsTor } = await import(new URL('./zug-tests.mjs', import.meta.url).href)
+  process.exit(main(process.argv.slice(2), gh, (t) => console.log(t), undefined, undefined, zugTestsTor({ gh })))
 }

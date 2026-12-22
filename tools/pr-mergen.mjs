@@ -7,13 +7,17 @@
  * `ready_for_review` startet die Prüfkette neu, und ein Push während des Entwurfs hatte nur übersprungene Jobs. Nach grüner Kette erneut aufrufen.
  * Exit 8 (18.12.2026, PR 7246): für den Kopf läuft oder wartet noch ein Prüfer-Lauf (`pruefer-laeuft.mjs`); Exit 9: der Abruf scheiterte
  * (kein Lauf gilt nicht als Beleg). Nach Ende des Laufs erneut aufrufen.
+ * Exit 10 (22.12.2026, aus `pr-nachrechnen.mjs`): eine Prüfung ist erst zusammen mit zug rot (`zug-tests.mjs`), die Meldung nennt sie; Exit 6 kann auch
+ * heißen, dass diese Prüfungen nicht vollständig messbar waren. Der Aufruf dauert darum bis zu sechs Minuten.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { pruefLaeufeLesen, pruefLaufAmKopf, pruefLaufText } from './pruefer-laeuft.mjs'
+import { HOECHSTENS_MS } from './zug-tests.mjs'
 
 const FRIST_GH_MS = 60000
-const FRIST_NACHRECHNEN_MS = 300000
+/** Tore wie bisher (unter 1 min) plus die Obergrenze der Prüfungen auf zug + PR (`HOECHSTENS_MS` in `zug-tests.mjs`). */
+const FRIST_NACHRECHNEN_MS = 60000 + HOECHSTENS_MS
 export const EXIT_ENTWURF = 7
 export const EXIT_PRUEFER_LAEUFT = 8
 export const EXIT_PRUEFER_ABRUF = 9

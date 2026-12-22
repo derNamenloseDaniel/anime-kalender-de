@@ -38,7 +38,7 @@ const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, ''
 const herkunftsName = (r: Release): string => glatt(/„.+"/.exec(r.herkunft ?? '')?.[0] ?? '')
 
 /** Je Artikel die Titel, deren deutscher Termin dort offen ist: nach Name (`glatt`) und nach Kennung. */
-export function offeneTitel(lesungen: OffeneLesung[]): Map<string, Set<string | number>> {
+function offeneTitel(lesungen: OffeneLesung[]): Map<string, Set<string | number>> {
   const raus = new Map<string, Set<string | number>>()
   for (const { ergebnis: e } of lesungen) {
     if (!e?.zitat || !deutschTerminOffen(e.zitat)) continue
@@ -54,7 +54,7 @@ export function offeneTitel(lesungen: OffeneLesung[]): Map<string, Set<string | 
 const lesungen = (lies: LiesJson): OffeneLesung[] => lies<{ aussagen?: OffeneLesung[] }>('data/proposals/aussagen.json', {}).aussagen ?? []
 
 /** Trägt `terminOffen` an gespeicherten Sammelzeilen nach, die vor dieser Regel gelesen wurden: der Wortlaut steht im Zitat derselben Meldung. */
-export function mitOffenenTerminen(proposals: Vorschlag[], offen: Map<string, Set<string | number>>): Vorschlag[] {
+function mitOffenenTerminen(proposals: Vorschlag[], offen: Map<string, Set<string | number>>): Vorschlag[] {
   return proposals.map((p) => {
     const titel = offen.get(artikelNr(p.articleUrl))
     if (!titel || !p.sammel?.length) return p

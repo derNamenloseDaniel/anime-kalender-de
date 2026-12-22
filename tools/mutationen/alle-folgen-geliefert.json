@@ -20,11 +20,6 @@
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
   },
   {
-    "name": "alle-folgen-geliefert.ts: Disc-Art zählt mit",
-    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "r.releaseType === 'disc' || ", "ersetze": "" }],
-    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
-  },
-  {
     "name": "alle-folgen-geliefert.ts: Disc-Plattform zählt mit",
     "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "r.platform === 'disc' || ", "ersetze": "" }],
     "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]

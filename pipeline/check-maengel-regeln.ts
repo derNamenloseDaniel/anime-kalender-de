@@ -233,8 +233,8 @@ pruefe('termin-fehlt-laufend: ausgebliebene letzte Folge bleibt Treffer, nachger
   fehlt([woche('2026-08-30', { verpasst: { 12: { erwartetAm: '2026-11-15' } } })]) && !fehlt([woche('2026-08-30', { verpasst: { 12: { erwartetAm: '2026-11-15', erschienenAm: '2026-11-15' } } })]))
 pruefe('termin-fehlt-laufend: nur Disc (Art oder Plattform) oder Kino bleibt Treffer', fehlt([stapel(12, { releaseType: 'disc' })]) && fehlt([stapel(12, { platform: 'disc' })]) && fehlt([stapel(12, { platform: 'kino' })]))
 pruefe('termin-fehlt-laufend: Untertitel, offene oder nur erwartete Sprache bleibt Treffer', (['omu', 'offen', 'erwartet'] as const).every((sprache) => fehlt([stapel(12, { sprache })])))
-pruefe('termin-fehlt-laufend: Stapel ohne Folgenzahl oder erst künftig und Wochenplan ohne Folgenzahl bleiben Treffer',
-  fehlt([stapel(undefined)]) && fehlt([stapel(12, {}, { firstEpisodeDate: '2026-11-17' })]) && fehlt([woche('2026-01-01', { episodeCount: undefined })]))
+pruefe('termin-fehlt-laufend: Stapel ohne Folgenzahl (füllt keine Lücke) oder erst künftig, Film und Wochenplan ohne Folgenzahl bleiben Treffer',
+  fehlt([stapel(undefined)]) && fehlt([stapel(undefined), woche('2026-09-06', { episodeCount: 11, firstEpisodeNumber: 2 })]) && fehlt([stapel(1, { releaseType: 'movie' }), woche('2026-09-06', { episodeCount: 11, firstEpisodeNumber: 2 })]) && fehlt([stapel(12, {}, { firstEpisodeDate: '2026-11-17' })]) && fehlt([woche('2026-01-01', { episodeCount: undefined })]))
 pruefe('termin-fehlt-laufend: durchgezählt E13–E24 bei 12 Folgen ist geliefert, E13–E23 und drei Folgen ab 13 nicht',
   !fehlt([woche('2026-08-30', { firstEpisodeNumber: 13 })]) && fehlt([woche('2026-08-30', { firstEpisodeNumber: 13, episodeCount: 11 })]) && fehlt([woche('2026-08-30', { firstEpisodeNumber: 13, episodeCount: 3 })]))
 const tvGezaehlt = (folgenBelegt: boolean) => woche('2026-08-30', { observed: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, '2026-11-01'])) }, { platform: 'tv', tvLetzteSichtung: '2026-11-01', folgenBelegt } as Partial<Release>)

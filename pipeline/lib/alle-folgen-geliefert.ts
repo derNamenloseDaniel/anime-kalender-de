@@ -14,7 +14,7 @@ export function alleFolgenGeliefert(folgen: number | undefined, releases: Releas
   const jetzt = berlinToUtc(heute, '23:59')
   const da = new Set<number>()
   for (const r of releases) {
-    if (r.releaseType === 'disc' || r.platform === 'disc' || r.platform === 'kino' || r.sprache) continue
+    if (r.platform === 'disc' || r.platform === 'kino' || r.sprache) continue
     const { firstEpisodeNumber = 1, episodeCount = 0 } = r.schedule
     const versatz = staffelVersatz(r.schedule, folgen)
     for (const e of expandEvents(r)) {

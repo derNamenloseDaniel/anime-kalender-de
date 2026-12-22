@@ -30,12 +30,12 @@ export interface OffeneLesung {
 }
 type LiesJson = typeof readJson
 
-const artikelNr = (url: string): string => /\/news\/(\d+)/.exec(url)?.[1] ?? url
+const artikelNr = (url: string): string => /\/news\/\d+/.exec(url)?.[0] ?? url
 const name = (titel: string, zusatz?: string): string => `»${titel}«${zusatz ? ` – ${zusatz}` : ''}`
 /** Nur Buchstaben und Ziffern: Die beiden Leser schreiben dieselbe Zeile verschieden („Staffel 2“ mit geschütztem Leerzeichen, 1086054). */
 const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
 /** Der Name der Zeile, aus der ein automatischer Termin entstand (`herkunft`: Automatisch übernommen aus „…".). */
-const herkunftsName = (r: Release): string => glatt(/„(.+)"/.exec(r.herkunft ?? '')?.[1] ?? '')
+const herkunftsName = (r: Release): string => glatt(/„.+"/.exec(r.herkunft ?? '')?.[0] ?? '')
 
 /** Je Artikel die Titel, deren deutscher Termin dort offen ist: nach Name (`glatt`) und nach Kennung. */
 export function offeneTitel(lesungen: OffeneLesung[]): Map<string, Set<string | number>> {
@@ -74,7 +74,7 @@ export function meldungenFuerBau(lies: LiesJson = readJson): Vorschlag[] {
  * **Gegenprobe im Bau: kein deutscher Termin, dessen Quellen den deutschen Termin alle offen nennen.** Eine Quelle, die nichts dazu sagt, lässt den
  * Termin stehen; `sprache` (OmU oder offen) behauptet kein Deutsch.
  */
-export function termineTrotzOffen(releases: Release[], lies: LiesJson = readJson): string[] {
+export function termineTrotzOffen(releases: Release[], lies: LiesJson): string[] {
   const offen = offeneTitel(lesungen(lies))
   return releases
     .filter((r) => !r.sprache && r.sources.length > 0 && r.sources.every((url) => {

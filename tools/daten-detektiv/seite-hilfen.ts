@@ -1,8 +1,9 @@
 /** Gemeinsame Hilfen der Seiten-Detektiv-Regeln (`regeln-seite.ts`, `regeln-seite-reiter.ts`) und ihr Bestand. */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
+import type { DiscAusgabe } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
 
 /** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
@@ -16,6 +17,27 @@ export interface SeitenBestand extends Bestand {
   katalogBelege?: KatalogBelegEintrag[]
   /** Folgenliste eines Titels, `undefined` ohne Datei (Staffel-Reiter). */
   folgenListe?: (titelId: number) => FolgenListeKurz | undefined
+  /** Disc-Ausgaben je Titel (`public/data/disc/*.json`), wie der Disc-Reiter sie lädt. */
+  discAusgaben?: Record<number, DiscAusgabe[]>
+  /** Weitere Namen je Titel, die die Suche kennt (`public/data/synonyme.json`). */
+  synonyme?: Record<number, string[]>
+  /** Der Sammelfeed des Kalender-Abos (`public/data/feeds/all.ics`). */
+  aboFeed?: string
+}
+
+const DATEN = resolve(WURZEL, 'public/data')
+
+const liesText = (pfad: string): string | undefined => (existsSync(resolve(DATEN, pfad)) ? readFileSync(resolve(DATEN, pfad), 'utf8') : undefined)
+
+function liesJson<T>(pfad: string): T | undefined {
+  const text = liesText(pfad)
+  return text === undefined ? undefined : (JSON.parse(text) as T)
+}
+
+function ladeDiscAusgaben(): Record<number, DiscAusgabe[]> {
+  const ordner = resolve(DATEN, 'disc')
+  const dateien = existsSync(ordner) ? readdirSync(ordner).filter((d) => d.endsWith('.json')) : []
+  return Object.assign({}, ...dateien.map((d) => liesJson(`disc/${d}`))) as Record<number, DiscAusgabe[]>
 }
 
 export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
@@ -23,10 +45,10 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     ...ladeBestand(heute),
     jetzt: heute === todayIso() ? new Date() : undefined,
     katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
-    folgenListe: (id) => {
-      const pfad = resolve(WURZEL, `public/data/folgen/${id}.json`)
-      return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as FolgenListeKurz) : undefined
-    },
+    folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
+    discAusgaben: ladeDiscAusgaben(),
+    synonyme: liesJson('synonyme.json'),
+    aboFeed: liesText('feeds/all.ics'),
   }
 }
 

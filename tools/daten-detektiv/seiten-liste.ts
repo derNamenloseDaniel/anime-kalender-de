@@ -2,9 +2,18 @@
 import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
 import type { Regel } from './regel.ts'
 import { aboWegOhneBeleg, alleFolgenOhneGesehenBis, erstausgabeAmSelbenTag, katalogBelegWirktNicht, wegIstSuchadresse } from './regeln-seite.ts'
+import { aboGegenKalender, newsGegenKalender } from './regeln-seite-abo.ts'
+import { gruppeGegenKasten, kachelNenntKeinenStream, kastenVerneint, sucheFindetNameNicht, ueberschriftGegenPille } from './regeln-seite-datenbank.ts'
+import { discZeileGegenKalender, erstausgabeNachPille, kanalVorAnbieter, pilleMehrAlsKasten } from './regeln-seite-panel.ts'
 import { reiterGegenKasten } from './regeln-seite-reiter.ts'
 
 /** Kennungen, die nur messen (Bestandsliste, kein Urteil): sie stehen im Sammel-Issue, lösen aber keine Meldung aus. */
 export const MESSUNG = new Set(['DD-30'])
 
-export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), aboWegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b)]
+/** Rundgang vom 22.12.2026: Datenbank, Panel, Disc, Suche, Abo und News gegeneinander (`docs/wissen/daten-detektiv/seiten-detektiv-rundgang.md`). */
+const regelnRundgang = (b: Bestand): Regel[] => [
+  ueberschriftGegenPille(b), gruppeGegenKasten(b), kastenVerneint(b), sucheFindetNameNicht(b), discZeileGegenKalender(b), erstausgabeNachPille(b),
+  kanalVorAnbieter(b), kachelNenntKeinenStream(b), pilleMehrAlsKasten(b), aboGegenKalender(b), newsGegenKalender(b),
+]
+
+export const regelnSeite = (b: Bestand): Regel[] => [alleFolgenOhneGesehenBis(b), reiterGegenKasten(b), wegIstSuchadresse(b), aboWegOhneBeleg(b), katalogBelegWirktNicht(b), erstausgabeAmSelbenTag(b), ...regelnRundgang(b)]

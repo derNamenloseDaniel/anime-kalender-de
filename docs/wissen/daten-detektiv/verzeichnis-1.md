@@ -17,5 +17,6 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Wochenwache 12.12.2026 (Nachtrag zu 11.12.): Rest nach #6576 (N-299, 13.12.2026)](wochenwache-12-12-2026-nachtrag-zu-11-12-rest-nach-6576-n.md)
 - [Datenbank-Gruppe, Status-Pille und Kasten: DD-33 bis DD-35 aufgelöst (22.12.2026)](gruppe-pille-kasten-22-12-2026.md)
 - [DD-26: Termine der nächsten 14 Tage mit „≈“ (20.12.2026)](dd-26-termine-mit-ca-zeichen-20-12-2026.md)
+- [Seiten-Detektiv: Rundgang durch die Seite, DD-33 bis DD-43 (22.12.2026)](seiten-detektiv-rundgang.md)
 - [Seiten-Detektiv: zwei Anzeigen derselben Tatsache widersprechen sich (21.12.2026)](seiten-detektiv.md)
 - [„Alle N Folgen“ und „gesehen bis“: DD-27 und DD-32 aufgelöst (22.12.2026)](gesehen-bis-und-erstausgabe-22-12-2026.md)

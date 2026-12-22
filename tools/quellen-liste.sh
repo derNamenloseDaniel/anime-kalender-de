@@ -449,3 +449,10 @@ QUELLEN=(
   # Wochenmessung „Freigabe in Runde 1“ (wochen-pruefer.yml, einziger Schreiber, montags)
   tools/kennzahlen/wochen-pruefer.json
 )
+
+# Weitere Anbieterlisten des Baus (pipeline/report-dub-checks.ts schreibt je Anbieter eine): nur die vorhandenen, damit der Commit nicht vor fehlenden warnt.
+# `07-plutotv.md` fehlte hier bis 22.12.2026: Jeder Bestandsbau verlor so den Logik-Beleg für den Deploy (Test tools/quellen-liste-anbieter.test.mjs).
+for anbieter in aniverse paramountplus plutotv wow; do
+  if [ -e "daniel-zum-abarbeiten/listen/07-$anbieter.md" ]; then QUELLEN+=("daniel-zum-abarbeiten/listen/07-$anbieter.md"); fi
+done
+unset anbieter

@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { ohneKommentare } from './pr-nachrechnen-leser.mjs'
+import { OHNE_LESER_WORKFLOWS } from './sperre-umgebung.mjs'
 import { ECHT, JOBS_HOECHSTENS, LAEUFE_HOECHSTENS, ZAEHLT, LETZTER_PRUEFSCHRITT, TEILE, abdruckAusBaum, gueltigkeit, main, pruefenGruen, sucheBeleg } from './workflows-beleg.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
@@ -129,7 +130,16 @@ function repo() {
   for (const datei of [BOT, DATEN + '/titles.json', CACHE]) ok(!ZAEHLT(datei), `${datei} zählt nicht`)
 
   // Die Zusatz-Ausnahme (OHNE_LESER_WORKFLOWS): fest eingetragen, je Eintrag ein Fall; Ordner mit Unterdatei, ähnlicher Name zählt.
-  const ZUSATZ = ['anisearch-raw/1.json', 'crunchyroll-raw/a/b.json', 'crunchyroll-neu.json', 'crunchyroll-woche.json', 'tv-programm.json'].map((n) => ['data', n].join('/'))
+  const ZUSATZ = [
+    'anisearch-raw/1.json', 'crunchyroll-raw/a/b.json', 'crunchyroll-neu.json', 'crunchyroll-woche.json', 'tv-programm.json',
+    // 22.12.2026: gemessen ungelesen (strace über alle Tests) und im Lauf gesperrt (tools/bestand-sperre.cjs, Test sperre-in-tests-alle).
+    'adn-anisearch-offen.json', 'adn-catalog.json', 'adn-katalog-stand.json', 'adn-offen-seit.json', 'adn-raw/1.json.gz', 'anisearch-reihen-abweichungen.json', 'anisearch-sprecher.json',
+    'crunchyroll-woche-belege.json', 'luecken-titel.json', 'maengel.json', 'news-historie.json', 'prime-teilseiten-pruefliste.json', 'proposals/anime2you-extraktion.json', 'proposals/anime2you.json',
+    'proposals/synchro-beobachtung.json', 'quellen-historie.json', 'sprecher-quellen.json', 'termine-verpasst.json', 'urteile.json',
+  ].map((n) => ['data', n].join('/'))
+  for (const datei of ['public/og/kennung.txt', 'daniel-zum-abarbeiten/00-wache.md', 'daniel-zum-abarbeiten/listen/justwatch-widersprueche.md']) ok(!ZAEHLT(datei), `${datei} zählt nicht`)
+  for (const n of ['proposals/neu.json', 'anisearch.json', 'kennungen.json', 'tmdb-staffel0.json']) ok(ZAEHLT(['data', n].join('/')), `data/${n}: gelesen oder unbekannt, zählt`)
+  gleich(OHNE_LESER_WORKFLOWS.length, ZUSATZ.length + 3, 'die Liste hat genau diese Einträge')
   for (const datei of ZUSATZ) ok(!ZAEHLT(datei), `${datei} zählt nicht (kein Leser in check:workflows)`)
   for (const n of ['anisearch-raw.json', 'anisearch-rawx/1.json', 'crunchyroll-neu.jsonl', 'tv-programm.json.bak', 'crunchyroll-rawx']) ok(ZAEHLT(['data', n].join('/')), `data/${n}: ähnlicher Name zählt`)
   ok(ZAEHLT(['tools', ZUSATZ[2]].join('/')), 'Ausnahme gilt nur am Pfadanfang')

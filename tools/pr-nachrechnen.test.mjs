@@ -208,6 +208,8 @@ function mitTor(u, pr = ZUG_PR) {
   pruefe('Tor frei -> Exit 0, Protokollzeile vor der Meldung', frei.code === 0 && frei.m.length === 2 && frei.m[0] === 'PR 7: ZUG-TESTS: 2 von 2' && frei.m[1].includes('; frei ('), frei)
   const fork = mitTor({ art: 'frei', zeilen: [] }, { ...ZUG_PR, isCrossRepository: undefined })
   pruefe('Tor bekommt Kopf und Herkunft; unbekannte Herkunft gilt als Fork', JSON.stringify([rot.gefragt, fork.gefragt]) === JSON.stringify([[[KOPF, false]], [[KOPF, true]]]), [rot.gefragt, fork.gefragt])
+  const ohne = kulisse(zugDaten(ZUG_PR))
+  pruefe('ohne Tor (so ruft der Nacht-Merger) -> Exit 0, eine Zeile', mainMitSchalter(['7'], ohne.gh, ohne.melde, true) === 0 && ohne.meldungen.length === 1, ohne.meldungen)
   const rotKette = mitTor({ art: 'rot', grund: 'x', zeilen: [] }, { ...ZUG_PR, statusCheckRollup: rollup('FAILURE') })
   pruefe('Kette schon rot: das Tor wird nicht gefragt', rotKette.code === 5 && rotKette.gefragt.length === 0, rotKette)
 }
@@ -346,6 +348,23 @@ function prozess(daten, argv, schalter = null, cwd = undefined) {
   pruefe('Prozess: Schalter an, main-PR ohne ausnahme -> Exit 5 mit Tor-Zeile', r.status === 5 && /^PR 7: Sammelzug-Tor: /m.test(r.aus), r)
   const l = prozess(zugDaten({ ...MAIN_PR, labels: [{ name: 'ausnahme' }] }), ['7'], true)
   pruefe('Prozess: Schalter an, main-PR mit ausnahme -> Exit 0', l.status === 0 && /^PR 7: mergebar/m.test(l.aus), l)
+}
+{
+  // Die Befehlszeile rechnet mit dem git ihres Ordners: nur dort steht, dass zug dieselbe Datei geändert hat (die Schnittstelle kennt den Vergleich nicht).
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-nachrechnen-git-'))
+  const env = { ...process.env, GIT_AUTHOR_NAME: 'a', GIT_AUTHOR_EMAIL: 'a@b', GIT_COMMITTER_NAME: 'a', GIT_COMMITTER_EMAIL: 'a@b' }
+  const git = (...args) => spawnSync('git', ['-C', ordner, ...args], { encoding: 'utf8', windowsHide: true, env, timeout: 60_000 }).stdout.trim()
+  git('init', '-q', '-b', 'zug')
+  fs.writeFileSync(path.join(ordner, 'a.ts'), '1')
+  git('add', 'a.ts')
+  git('commit', '-q', '-m', 'basis')
+  const basis = git('rev-parse', 'HEAD')
+  fs.writeFileSync(path.join(ordner, 'a.ts'), '2')
+  git('commit', '-q', '-a', '-m', 'zug weiter')
+  git('remote', 'add', 'origin', ordner)
+  const r = prozess({ ...zugDaten(ZUG_PR), [`api repos/{owner}/{repo}/compare/zug...${KOPF} --jq ${ZUG_ABSTAND_JQ}`]: { aus: `1\n${basis}\n1\na.ts` } }, ['7'], true, ordner)
+  fs.rmSync(ordner, { recursive: true, force: true })
+  pruefe('Prozess: Überschneidung aus dem git des Ordners -> Exit 6 nennt die Datei', r.status === 6 && r.aus.includes('überschneidet sich mit zug in a.ts'), r)
 }
 {
   // Die Befehlszeile bindet das Tor ein: ohne git ist der gemergte Stand nicht messbar (Exit 6); ohne Tor wäre es Exit 0, keine Datei ist gemeinsam.

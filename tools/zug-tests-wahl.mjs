@@ -37,14 +37,14 @@ export function pruefungen(texte) {
   return [...alle.values()]
 }
 
-/** Die Prüfungen aus `liste`, die an beiden Seiten hängen, die nächsten zuerst (Summe der Schritte im Graphen, dann kürzere Dauer, dann Name). */
+/** Die Prüfungen aus `liste`, die an beiden Seiten hängen, die nächsten zuerst (Summe der Schritte im Graphen, dann kürzere Dauer, sonst Reihenfolge der Liste). */
 export function betroffene(liste, zurueck, prPfade, zugPfade) {
   const vomPr = abhaengige(zurueck, prPfade)
   const vomZug = abhaengige(zurueck, zugPfade)
   return liste
     .filter((p) => vomPr.has(p.pfad) && vomZug.has(p.pfad))
     .map((p) => ({ ...p, abstand: vomPr.get(p.pfad) + vomZug.get(p.pfad) }))
-    .sort((a, b) => a.abstand - b.abstand || a.dauer - b.dauer || (a.pfad < b.pfad ? -1 : 1))
+    .sort((a, b) => a.abstand - b.abstand || a.dauer - b.dauer)
 }
 
 /**

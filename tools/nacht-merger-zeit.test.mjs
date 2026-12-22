@@ -163,6 +163,12 @@ pruefe('zeitZeile: ohne Schritt nur die Summe', zeitZeile(8, new Map(), 0) === '
   pruefe('Zug-Tests: rot hält nur #122 auf', r.gemergt.join() === '124,121,123', JSON.stringify([r.gemergt, w.log.zeilen]))
   pruefe('Zug-Tests: gefragt wird nur für PRs auf zug, nach der Ankerprüfung', reihe(w, /^zugtests/) === '121,122,123' && w.log.aufrufe.indexOf('anker 121') < w.log.aufrufe.indexOf('zugtests 121'), JSON.stringify(w.log.aufrufe))
   pruefe('Zug-Tests: #122 nennt die Prüfung und wird nachgezogen', zeilen(w, /^NICHT GEMERGT #122: ZUG-TESTS ROT: tools\/a\.test\.ts$/).length === 1 && zeilen(w, /^NACHGEZOGEN #122:/).length === 1, JSON.stringify(w.log.zeilen))
+  const spaet = welt([aufZug(125)])
+  spaet.offene = () => {
+    spaet.warte(800_001)
+    return [aufZug(125)]
+  }
+  pruefe('Zug-Tests: 800 s nach Laufbeginn reicht die Zeit bis zum Job-Ende nicht, der PR kommt im nächsten Lauf dran', lauf(spaet, { hoechstens: 5 }).gemergt.length === 0 && zeilen(spaet, /^ÜBERSPRUNGEN #125: Zeit bis zum Job-Ende reicht nicht/).length === 1 && reihe(spaet, /^zugtests/) === '', JSON.stringify(spaet.log.zeilen))
   pruefe('Zug-Tests: eigener Schritt in der Zeitzeile', /anker 0\.0 s, zugtests 200\.0 s/.test(zeilen(w, /^ZEIT #121:/)[0]), zeilen(w, /^ZEIT #121:/)[0])
 }
 {

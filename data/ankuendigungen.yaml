@@ -98,8 +98,9 @@ eintraege:
 
 # --- 12.10.2026 (Anime2You-Extraktion): Crunchyroll-Simulcasts 2027 mit Monat. Nur Untertitel genannt, keine Synchro. Ohne Monat (The Boxer, EAT-MAN, Teenage Mercenary, The Remarried Empress, Berserk of Gluttony 2) bleibt es aus: `omuAb` ist Pflicht. ---
 # SSS-Class Revival Hunter: „Der Streaming-Dienst Crunchyroll zeigt die Actionserie ab Januar 2027 im Simulcast." (1059957, 11.10.2026)
+#   Nachtrag 22.12.2026: „Start: 6. Januar 2027 (OmU) · Sprache: Deutsch, Japanisch (UT) · Hinweis: Termin der deutschen Synchronfassung noch offen“ (1086051, 15.12.2026) → angekuendigt.
 # Everyone’s Darling Has a Secret: „Start: April 2027 · Sprache: Japanisch (UT)" (1058606, 09.10.2026; ob Japan-Start oder Simulcast-Start, sagt der Artikel nicht)
-  - { anilistId: 216624, titel: "SSS-Class Revival Hunter", platform: crunchyroll, omuAb: "2027-01", synchro: offen, stand: "2026-10-11", quellen: ["https://www.anime2you.de/news/1059957/sss-class-revival-hunter-neuer-teaser/"] }
+  - { anilistId: 216624, titel: "SSS-Class Revival Hunter", platform: crunchyroll, omuAb: "2027-01-06", synchro: angekuendigt, stand: "2026-12-15", quellen: ["https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/", "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/", "https://www.anime2you.de/news/1059957/sss-class-revival-hunter-neuer-teaser/"] }
   - { anilistId: 217457, titel: "Everyone’s Darling Has a Secret", platform: crunchyroll, omuAb: "2027-04", synchro: offen, stand: "2026-10-09", quellen: ["https://www.anime2you.de/news/1058606/crunchyroll-the-boxer-und-mehr/"] }
 
 # --- 13.10.2026 (Anime2You-Vorschläge, zweite Runde): Netflix-Simulcast Januar 2027. Nur Untertitel genannt, keine Synchro. ---
@@ -108,9 +109,10 @@ eintraege:
 
 # --- 13.10.2026 (Anime2You-Vorschläge, dritte Runde): Crunchyroll-Simulcast Januar 2027. Nur Untertitel genannt, keine Synchro. ---
 # Magical Buffs: „ab dem 4. Januar 2027 in Japan ausgestrahlt“, Crunchyroll zeigt die Serie „im Originalton mit deutschen Untertiteln im Simulcast“ (1058501, 09.10.2026); der Starttag bei Crunchyroll steht nicht im Artikel, darum nur der Monat.
+#   Nachtrag 22.12.2026: „Start: 4. Januar 2027 (OmU) · Sprache: Deutsch, Japanisch (UT) · Hinweis: Termin der deutschen Synchronfassung noch offen“ (1086051, 15.12.2026) → angekuendigt.
 # Red Riding Hood: „ab Januar 2027 im japanischen Fernsehen“, hierzulande „im Originalton mit Untertiteln bei Crunchyroll im Simulcast“, „ein konkreter Termin steht derzeit noch aus“ (1057673, 05.10.2026).
 # Ausgelassen: Go with the Clouds, North-by-Northwest (211538, Netflix): „im Laufe des nächsten Jahres“ — ohne Monat kein Eintrag (`omuAb` verlangt JJJJ-MM).
-  - { anilistId: 209661, titel: "Magical Buffs", platform: crunchyroll, omuAb: "2027-01", synchro: offen, stand: "2026-10-09", quellen: ["https://www.anime2you.de/news/1058501/starttermin-von-magical-buffs/"] }
+  - { anilistId: 209661, titel: "Magical Buffs", platform: crunchyroll, omuAb: "2027-01-04", synchro: angekuendigt, stand: "2026-12-15", quellen: ["https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/", "https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/", "https://www.anime2you.de/news/1058501/starttermin-von-magical-buffs/"] }
   - { anilistId: 214969, titel: "Red Riding Hood: A Detective Story", platform: crunchyroll, omuAb: "2027-01", synchro: offen, stand: "2026-10-05", quellen: ["https://www.anime2you.de/news/1057673/crunchyroll-zeigt-red-riding-hood/"] }
 
 # --- 06.12.2026 (Daniel, ak 26491): STEEL BALL RUN JoJo's Bizarre Adventure 4th–6th STAGE, Netflix, 25.06.2027. ---

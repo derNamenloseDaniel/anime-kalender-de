@@ -2,7 +2,7 @@ import type { Release, ReleaseStatus, Title } from '@shared/types.ts'
 import { releaseStatus, titleStatus } from '@shared/logic.ts'
 import { addDays } from '@shared/time.ts'
 import { schonErschienen } from '@shared/deutsch-erschienen.ts'
-import { erstausgabeVorDisc, ersterDiscTermin } from '@shared/erste-disc.ts'
+import { erstausgabeVorDisc, ersterDiscTermin } from './erste-disc.ts'
 import { markeOhneDoppel, staffelMarken } from './db-staffel-marke.ts'
 
 /**

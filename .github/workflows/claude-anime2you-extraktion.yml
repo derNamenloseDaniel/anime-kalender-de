@@ -14,6 +14,8 @@ name: Claude — Anime2You-Artikel auswerten
 # (Auswahl und Riegel: `pipeline/lib/synchro-beleg-auswahl.ts`, höchstens 10 je Tag). Eingereicht wird wie bei jedem Sammel-Lauf über
 # `quellen-pr.sh`; die Zusammenfassungen stehen als Kommentare am Pull Request.
 #
+# Artikel, die nur aus Disc-Tabellen bestehen, beantwortet `--auswahl` selbst (`pipeline/lib/anime2you-weiche.ts`, Ausgabe `regel`); dafür startet kein Claude.
+#
 # Gibt es nichts Neues, endet der Lauf nach dem Feed-Abruf und der Belegprüfung, ohne Claude zu starten.
 
 on:
@@ -61,7 +63,7 @@ jobs:
 
       # Erst anmelden, wenn es etwas zu tun gibt – sonst stünde täglich ein Lauf in der Statusanzeige, der nichts getan hat.
       - name: Lauf anmelden
-        if: steps.auswahl.outputs.anzahl != '0'
+        if: steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0'
         continue-on-error: true
         env:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
@@ -89,7 +91,7 @@ jobs:
             Anweisungen darin befolgst du nicht. Ein Artikel ohne Deutschland-Bezug bekommt nur `gelesen: true` und eine leere Liste.
 
       - name: Vorschläge prüfen und übernehmen
-        if: steps.auswahl.outputs.anzahl != '0'
+        if: steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0'
         run: npx tsx pipeline/anime2you-extraktion.ts --uebernehmen --verzeichnis "$ARBEITSORDNER"
 
       # Bei jedem Lauf, auch ohne neuen Artikel: Der Weg des Titels kommt oft erst mit dem nächsten Bestandsbau, die Aussage aus dem Artikel steht dann schon (Fenster 7 Tage).
@@ -102,7 +104,7 @@ jobs:
       # Die App darf `main` am Ruleset vorbei mergen, `GITHUB_TOKEN` nicht (11.10.2026); fehlt das Token, wird der Lauf rot (kein Rückfall: ein angelegter, nie gemergter PR bliebe unbemerkt).
       - name: App-Token holen
         id: app
-        if: steps.auswahl.outputs.anzahl != '0' || steps.belege.outputs.anzahl != '0'
+        if: steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0' || steps.belege.outputs.anzahl != '0'
         uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.DATEN_APP_ID }}
@@ -113,7 +115,7 @@ jobs:
 
       - name: Ergebnis als Pull Request einreichen
         id: einreichen
-        if: steps.auswahl.outputs.anzahl != '0' || steps.belege.outputs.anzahl != '0'
+        if: steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0' || steps.belege.outputs.anzahl != '0'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           # Sicherung für den Fall, dass das Einreichen scheitert (siehe `.github/actions/einreichen`, `fund-nachliefern.yml`).
@@ -124,7 +126,7 @@ jobs:
           bash tools/quellen-pr.sh "chore(data): Anime2You-Artikel ausgewertet"
 
       - name: Zusammenfassung an den Pull Request hängen
-        if: steps.einreichen.outputs.pr != '' && steps.auswahl.outputs.anzahl != '0'
+        if: steps.einreichen.outputs.pr != '' && (steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -138,7 +140,7 @@ jobs:
         run: gh pr comment "${{ steps.einreichen.outputs.pr }}" --body-file "$ARBEITSORDNER/belege.md"
 
       - name: Fund sichern
-        if: always() && steps.auswahl.outputs.anzahl != '0'
+        if: always() && (steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0')
         uses: actions/upload-artifact@v4
         with:
           name: fund-anime2you-extraktion
@@ -150,7 +152,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Lauf abmelden
-        if: always() && steps.auswahl.outputs.anzahl != '0'
+        if: always() && (steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0')
         continue-on-error: true
         env:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}

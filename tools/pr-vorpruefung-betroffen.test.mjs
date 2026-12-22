@@ -40,22 +40,26 @@ assert.deepEqual(waechter('pipeline/check-x-bestand.ts'), ['tools/wissen-zeilen.
 assert.deepEqual(waechter('tools/check-bestand-liste.txt'), ['tools/wissen-zeilen.mjs', 'tools/bestand-marken.test.mjs'])
 for (const w of WAECHTER) assert.doesNotThrow(() => readFileSync(resolve(import.meta.dirname, '..', w.skript)), `Wächter ${w.skript} gibt es`)
 
-// Zeitgrenze: nach Ablauf startet nichts mehr, höchstens n zugleich
+// Zeitgrenze (gestellte Uhr in ms): nach Ablauf startet nichts mehr, höchstens n zugleich
+let uhr = 0
 let zugleich = 0
 let hoechstens = 0
 const lauf = async (a, rest) => {
   zugleich++
   hoechstens = Math.max(hoechstens, zugleich)
   assert.ok(rest > 0 && rest <= 60, `Restzeit in Sekunden: ${rest}`)
-  await new Promise((r) => setTimeout(r, 5))
+  await new Promise((r) => setImmediate(r))
+  uhr += 10_000
   zugleich--
   return { ...a, rot: false, offen: false, ende: [] }
 }
 const sechs = Array.from({ length: 6 }, (_, i) => ({ skript: `t${i}`, args: [] }))
-const alle = await fahre(sechs, { bis: performance.now() + 60_000, n: 2, lauf })
+const alle = await fahre(sechs, { bis: 60_000, n: 2, lauf, jetzt: () => uhr })
 assert.deepEqual(alle.map((e) => [e.skript, e.offen]), sechs.map((a) => [a.skript, false]))
 assert.equal(hoechstens, 2)
-assert.deepEqual((await fahre(sechs, { bis: performance.now() + 900, n: 2, lauf })).map((e) => e.offen), sechs.map(() => true), 'unter einer Sekunde Rest: nichts startet')
+uhr = 0
+assert.deepEqual((await fahre(sechs, { bis: 1000, n: 2, lauf, jetzt: () => uhr })).map((e) => e.offen), sechs.map(() => true), 'eine Sekunde Rest: nichts startet')
+assert.deepEqual((await fahre(sechs, { bis: 25_000, n: 1, lauf, jetzt: () => uhr })).map((e) => e.offen), [false, false, false, true, true, true], 'nach Ablauf bleibt der Rest offen')
 
 // Fehlerzeilen vor den letzten Zeilen
 assert.deepEqual(fehlerZeilen(['  ✓ a', 'FEHLER: b', '  ✓ c']), ['FEHLER: b'])
@@ -85,10 +89,10 @@ const schreibe = (dateien) => {
   git('commit', '-q', '-m', 'x')
 }
 const starte = (env = {}) => {
-  const r = spawnSync(process.execPath, [SKRIPT, 'basis', '40'], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, VORPRUEFUNG_TESTS: '', ...env } })
+  const r = spawnSync(process.execPath, [SKRIPT, 'basis', '40'], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, VORPRUEFUNG_TESTS: '', PR_BASIS: 'zug', PR_TEXT: 'x', PR_ZIEL: 'y', ...env } })
   return { status: r.status, aus: r.stdout, fehler: r.stderr }
 }
-const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
+const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nfor (const n of ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL']) if (n in process.env) { console.error('FEHLER: ' + n + ' durchgereicht'); process.exit(1) }\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
 try {
   git('init', '-q', '-b', 'main')
   schreibe({ 'package.json': '{}\n', 'tools/wert.mjs': 'export const wert = 1\n', 'tools/gut.test.mjs': PRUEFT(1), 'tools/fremd.test.mjs': "process.exit(1)\n", 'tools/alt.test.mjs': PRUEFT(5) })

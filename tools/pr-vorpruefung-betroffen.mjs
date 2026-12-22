@@ -27,6 +27,8 @@ import { dauerVon, leseDauern } from './tests-teil.mjs'
 export const HOECHSTENS_S = 20
 /** Schaltet den Lauf ab; gesetzt für die Tests selbst, damit eine getestete Vorprüfung nicht wieder Tests startet. */
 export const AUS = 'VORPRUEFUNG_TESTS'
+/** Eingaben von pr-einreichen.sh: gelten der Vorprüfung, nie den Tests (mit PR_BASIS=zug war extension-version.test falsch rot, 22.12.2026). */
+const EINGABEN = ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL']
 
 /** Feste Wächter: laufen, sobald eine Datei des Diffs auf `wenn` passt (gemessen 22.12.2026: je unter 4 s); `basisAls` nennt die Umgebungsvariable, in der nur dieser Wächter die Basis bekommt. */
 export const WAECHTER = [
@@ -98,14 +100,14 @@ async function starte({ skript, args, basisAls }, ordner, basisSha, umgebung, re
   return { skript, args, rot: e.status !== 0 && !offen, offen, ende: fehlerZeilen(letzteZeilen(e.teile, 400)) }
 }
 
-/** Fährt die Aufträge bis `bis` (ms, `performance.now()`), höchstens `n` zugleich. Ergebnis in Startreihenfolge; nicht gestartete sind `offen`. */
-export async function fahre(auftraege, { bis, n, lauf }) {
+/** Fährt die Aufträge bis `bis` (ms, `performance.now()`), höchstens `n` zugleich. Ergebnis in Startreihenfolge; nicht gestartete sind `offen`. `jetzt` ist die Uhr (austauschbar für Tests). */
+export async function fahre(auftraege, { bis, n, lauf, jetzt = () => performance.now() }) {
   const ergebnisse = auftraege.map((a) => ({ ...a, rot: false, offen: true, ende: [] }))
   let naechster = 0
   const arbeiter = async () => {
-    while (naechster < auftraege.length && bis - performance.now() > 1000) {
+    while (naechster < auftraege.length && bis - jetzt() > 1000) {
       const i = naechster++
-      ergebnisse[i] = await lauf(auftraege[i], (bis - performance.now()) / 1000)
+      ergebnisse[i] = await lauf(auftraege[i], (bis - jetzt()) / 1000)
     }
   }
   await Promise.all(Array.from({ length: n }, arbeiter))
@@ -159,6 +161,7 @@ async function main() {
   const { auftraege, zuLang } = waehle({ dateien, tests: ladeTests(wurzel), dauer: dauerLeser(wurzel), gibtEs: (p) => existsSync(join(wurzel, p)) })
   const temp = tempLauf()
   const env = temp.umgebung({ ...sperreUmgebung(), [AUS]: 'aus' })
+  for (const name of EINGABEN) delete env[name]
   const n = process.env.CLAUDE_CODE_REMOTE === 'true' || process.env.CI === 'true' ? 4 : 1
   const ergebnisse = await fahre(auftraege, { bis, n, lauf: (a, s) => starte(a, wurzel, basisSha, env, s) })
   const basisRot = await rotAufBasis(ergebnisse.filter((e) => e.rot), wurzel, basisSha, env, bis)

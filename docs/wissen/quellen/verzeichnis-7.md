@@ -28,3 +28,4 @@ Teile von `docs/wissen/quellen.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [JustWatch-Angebote nennen Folgenzahl und Beginn des Angebots, nicht der deutschen Fassung; Inventur der Pillen ohne Angabe (19.12.2026)](justwatch-angebot-zaehlt-folgen-und-datum-des-angebots-nicht-der-synchro.md)
 - [Sendeschema ohne tv.de gemessen: kein Schema trägt eine Schätzung, alle Schemata enden (20.12.2026)](sendeschema-ohne-tv-de-gemessen-nichts-zu-schaetzen-20-12-2026.md)
 - [Angekündigte Staffel erbte bei Crunchyroll das Deutsch der älteren (Issue 7764, 22.12.2026)](22-12-2026-angekuendigte-staffel-erbte-deutsch-von-aelterer.md)
+- [Sammelartikel: Wochentakt und angebrochene Staffel, Oshi no Ko bei Joyn (22.12.2026)](sammelartikel-wochentakt-und-angebrochene-staffel-22-12-2026.md)

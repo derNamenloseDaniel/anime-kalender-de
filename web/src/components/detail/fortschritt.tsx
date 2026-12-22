@@ -1,19 +1,25 @@
 import { nowHhMm, todayIso } from '@shared/time.ts'
+import type { Title } from '@shared/types.ts'
 import type { Dataset } from '../../lib/data.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { neuesteErschienen, neuSeitGesehen, useGesehen } from '../../lib/gesehen.ts'
 import { Tooltip } from '../ui.tsx'
+import type { Antwort } from './antwort-typ.ts'
+import { verfuegbareFolgen } from './verfuegbare-folgen.ts'
 
 /**
  * „Gesehen bis Folge n" im Panel eines Favoriten — seit dem 26.09.2026 hier statt im entfallenen
- * Favoriten-Reiter. Gezählt wird bis zur neuesten erschienenen Folge des Kalenders.
+ * Favoriten-Reiter. Gezählt wird bis zur neuesten erschienenen Folge des Kalenders; ohne Termin dort bis zu dem, was der Antwortkasten
+ * als verfügbar nennt (`verfuegbareFolgen`). „N neu“ zählt nur Kalendertermine. Ein Film und eine Einzelfolge bekommen ein Häkchen.
  */
-export function Fortschritt({ data, titelId }: { data: Dataset; titelId: number }) {
+export function Fortschritt({ data, title, antwort }: { data: Dataset; title: Title; antwort: Antwort | undefined }) {
   const { t } = useLang()
-  const [bis, setzen] = useGesehen(titelId)
-  const neueste = neuesteErschienen(data.events, titelId, todayIso(), nowHhMm())
+  const [bis, setzen] = useGesehen(title.id)
+  const imKalender = neuesteErschienen(data.events, title.id, todayIso(), nowHhMm())
+  const neueste = Math.max(imKalender, verfuegbareFolgen(antwort))
   if (!neueste) return null
-  const neu = neuSeitGesehen(bis, neueste)
+  if (neueste === 1 && (title.format === 'MOVIE' || title.episodes === 1)) return <GesehenHaken gesehen={(bis ?? 0) >= 1} setzen={(an) => setzen(an ? 1 : undefined)} />
+  const neu = neuSeitGesehen(bis, imKalender)
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-ak-rand bg-ak-flaeche px-4 py-3 text-t3 text-ak-text">
       <Tooltip text={t('fav.gesehenHinweis', { n: neueste })} seite="unten" ohneTabHalt>
@@ -35,5 +41,15 @@ export function Fortschritt({ data, titelId }: { data: Dataset; titelId: number 
         <span className="rounded-full bg-ak-akzent/15 px-2 py-0.5 text-t4 font-bold text-ak-akzent-text">{t('fav.neuSeit', { n: neu })}</span>
       )}
     </div>
+  )
+}
+
+function GesehenHaken({ gesehen, setzen }: { gesehen: boolean; setzen: (an: boolean) => void }) {
+  const { t } = useLang()
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-ak-rand bg-ak-flaeche px-4 py-2 text-t3 font-semibold text-ak-text">
+      <input type="checkbox" checked={gesehen} onChange={(e) => setzen(e.target.checked)} className="h-4 w-4 shrink-0 accent-ak-akzent" />
+      {t('verpasst.gesehen')}
+    </label>
   )
 }

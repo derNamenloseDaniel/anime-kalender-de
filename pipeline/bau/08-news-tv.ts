@@ -11,6 +11,7 @@ import { discAufGeschwisterUmhaengen } from '../lib/disc-geschwister.ts'
 import type { DiscAusgabe } from '../lib/disc-termin.ts'
 import { aniSearchDatumAnwenden, veroeffentlichungstage } from '../lib/disc-anisearch-datum.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
+import { meldungenFuerBau } from '../lib/deutsch-termin-offen.ts'
 import { schreibeUnzugeordnet, staffelUnklarMelden } from '../lib/sammel-unzugeordnet.ts'
 import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import { schreibeNurOriginalton } from '../lib/nur-originalton-liste.ts'
@@ -38,7 +39,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
 }) {
   // Der letzte Schritt vor der Auswertung, und mit Absicht der letzte: Was aus
   // `data/curated/`, Crunchyroll oder ADN schon da ist, gewinnt gegen den Bot.
-  const rohVorschlaege = readJson<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {})
+  const rohVorschlaege: { proposals?: Vorschlag[] } = { proposals: meldungenFuerBau() }
   const sammelV = vorschlaegeAusAllenSammelartikeln(rohVorschlaege.proposals ?? [])
   const teilVerworfen: string[] = []
   const abgedeckt: Vorschlag[] = []

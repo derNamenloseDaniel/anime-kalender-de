@@ -161,7 +161,10 @@
 - titel: SSS-Class Revival Hunter
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
-  verworfen: Titel 216624 hat schon eine Ankündigung (data/ankuendigungen.yaml)
+  anilistId: 216624
+  anbieter: Crunchyroll
+  zitat: "»SSS-Class Revival Hunter« Start: 6. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen"
+  plattform: crunchyroll
 - titel: Spice and Wolf – Staffel 2
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
@@ -203,7 +206,10 @@
 - titel: "Magical Buffs: The Support Caster is Stronger Than He Realized!"
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"
-  verworfen: Titel 209661 hat schon eine Ankündigung (data/ankuendigungen.yaml)
+  anilistId: 209661
+  anbieter: Crunchyroll
+  zitat: "»Magical Buffs: The Support Caster is Stronger Than He Realized!« Start: 4. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen"
+  plattform: crunchyroll
 - titel: "Mashle: Magic and Muscles – Staffel 3"
   quelle: https://www.anime2you.de/news/1086051/crunchyroll-winter-2027-synchros/
   stand: "2026-12-15"

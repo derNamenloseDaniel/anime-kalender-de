@@ -72,13 +72,13 @@ export function fruehereStaffelMitDeutsch(t: Pick<Title, 'id' | 'franchiseId' | 
 }
 
 /**
- * **Katalogtitel mit angekündigtem Start** (Beerus steht nicht im Hauptbestand, nur in `ohne-synchro.json`).
+ * **Katalogtitel mit angekündigtem Start oder angekündigter Synchro ohne Tag** (Beerus, Sekiro: nur in `ohne-synchro.json`).
  * Die Meldung braucht Name, Cover und Kennung; Cover und Anbieter-Liste werden hier nachgerüstet. Gelesen wird
  * die Datei, die der Bau kurz vorher geschrieben hat.
  */
 export function omuTitelAusKatalog(out: string): Title[] {
   return readJson<Title[]>(`${out}/ohne-synchro.json`, [])
-    .filter((t) => t.ankuendigung)
+    .filter((t) => t.ankuendigung ?? t.synchroAnkuendigung)
     .map((t) => ({
       ...t,
       streams: t.streams ?? [],

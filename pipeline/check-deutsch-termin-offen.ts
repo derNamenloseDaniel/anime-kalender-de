@@ -97,7 +97,7 @@ const lesung = (name: string, zitat: string, url = URL, anilistId?: number): Off
 })
 const ZITAT = '»Dengeki Daisy« (+ Dub)\n»Dengeki Daisy«\nStart: 9. Januar 2027\nSprache: Japanisch (UT), Deutsch (Termin offen)\nStream: Noch nicht verfügbar'
 const DEUTSCH = 'Start: 7. Januar 2027\nSprache: Deutsch, Japanisch (UT)'
-const LESUNGEN = [lesung('Titel A', DEUTSCH, URL, 900001), lesung('Dengeki Daisy', ZITAT, URL, 900002), lesung('Titel F', DEUTSCH, URL, 900003)]
+const LESUNGEN = [lesung('Titel A', DEUTSCH, URL, 900001), lesung('Dengeki Daisy', ZITAT, URL, 900002), lesung('Titel X', ZITAT, URL, 900010), lesung('Titel F', DEUTSCH, URL, 900003)]
 const PROPOSALS = [artikel(URL, [alteZeile('Titel A', '2027-01-07'), alteZeile('Dengeki Daisy', '2027-01-09'), alteZeile('Titel F', '2027-01-10')])]
 const lies = (proposals: Vorschlag[], gelesen: OffeneLesung[]) =>
   ((pfad: string, sonst: unknown) => (pfad.endsWith('/anime2you.json') ? { proposals } : pfad.endsWith('/aussagen.json') ? { aussagen: gelesen } : sonst)) as unknown as typeof readJson
@@ -109,6 +109,8 @@ pruefe('Bau: frisch gelesene Zeile braucht aussagen.json nicht', termine([artike
 const zweite = artikel(ANDERE, [alteZeile('Dengeki Daisy', '2027-02-01')])
 const mitZweiter = termine([...PROPOSALS, zweite], LESUNGEN).find((r) => r.titleId === 900002)
 pruefe('Bau: nennt ein anderer Artikel einen deutschen Tag, steht der Termin mit dieser Quelle', mitZweiter?.schedule.firstEpisodeDate === '2027-02-01' && mitZweiter.sources.join() === ANDERE, mitZweiter)
+/* Ohne `sammel` (Einzelmeldung desselben Artikels) darf nichts brechen. */
+pruefe('Bau: Einzelmeldung ohne Sammelliste läuft durch', meldungenFuerBau(lies([{ ...artikel(URL, []), sammel: undefined }], LESUNGEN)).length === 1)
 pruefe('Bau: Zeile ohne deutschen Ton und Meldung ohne Sammelliste bleiben unverändert', JSON.stringify(meldungenFuerBau(lies([artikel(URL, []), artikel(URL, [{ ...alteZeile('Dengeki Daisy', '2027-01-09'), deutsch: false }])], LESUNGEN))) === JSON.stringify([artikel(URL, []), artikel(URL, [{ ...alteZeile('Dengeki Daisy', '2027-01-09'), deutsch: false }])]))
 pruefe('Bau: fehlende Dateien geben eine leere Liste', meldungenFuerBau(lies([], [])).length === 0)
 

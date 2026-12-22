@@ -42,7 +42,7 @@
   "aenderungen": [
    {
     "datei": "tools/quarantaene.d.mts",
-    "zeile": 10,
+    "zeile": 14,
     "suche": "liesMarken(text: string, vorsatz?: string)",
     "ersetze": "liesMarken(text: string, vorsatz: string, extra: number)"
    }
@@ -56,7 +56,7 @@
   "aenderungen": [
    {
     "datei": "tools/quarantaene.d.mts",
-    "zeile": 11,
+    "zeile": 15,
     "suche": "alt: QuarantaeneEintrag[], marken: QuarantaeneEintrag[]",
     "ersetze": "alt: QuarantaeneEintrag[]"
    }
@@ -70,7 +70,7 @@
   "aenderungen": [
    {
     "datei": "tools/quarantaene.d.mts",
-    "zeile": 13,
+    "zeile": 17,
     "suche": "(env: Record<string, string | undefined>) => string",
     "ersetze": "() => string"
    }
@@ -84,7 +84,7 @@
   "aenderungen": [
    {
     "datei": "tools/quarantaene.d.mts",
-    "zeile": 7,
+    "zeile": 10,
     "suche": "export declare const MARKE: string",
     "ersetze": "export declare function MARKE(): string"
    }
@@ -98,7 +98,7 @@
   "aenderungen": [
    {
     "datei": "tools/quarantaene.mjs",
-    "zeile": 31,
+    "zeile": 33,
     "suche": "export function liesMarken",
     "ersetze": "function liesMarken"
    }

@@ -12,9 +12,9 @@
     "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
   "anisearch": {
-    "lastOk": "2026-12-21T06:16:35.730Z",
-    "lastRun": "2026-12-21T06:16:35.730Z",
-    "lastCount": 9
+    "lastOk": "2026-12-22T04:14:01.375Z",
+    "lastRun": "2026-12-22T04:14:01.375Z",
+    "lastCount": 105
   },
   "adn-catalog": {
     "lastOk": "2026-12-21T05:34:00.044Z",
@@ -199,9 +199,9 @@
     "lastCount": 27
   },
   "anisearch-dubs": {
-    "lastOk": "2026-12-21T04:01:06.232Z",
-    "lastRun": "2026-12-21T04:01:06.232Z",
-    "lastCount": 12001
+    "lastOk": "2026-12-22T04:01:22.360Z",
+    "lastRun": "2026-12-22T04:01:22.360Z",
+    "lastCount": 12002
   },
   "anisearch-eintraege": {
     "lastOk": "2026-12-14T05:17:29.189Z",
@@ -209,9 +209,9 @@
     "lastCount": 400
   },
   "anisearch-zuordnung": {
-    "lastOk": "2026-12-21T04:01:58.143Z",
-    "lastRun": "2026-12-21T04:01:58.143Z",
-    "lastCount": 18576
+    "lastOk": "2026-12-22T04:14:03.110Z",
+    "lastRun": "2026-12-22T04:14:03.110Z",
+    "lastCount": 18580
   },
   "cartoon-reihen": {
     "lastOk": "2026-12-18T04:21:26.406Z",

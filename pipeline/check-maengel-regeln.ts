@@ -45,7 +45,6 @@ const kontext = (ueber: Partial<Kontext> = {}): Kontext => ({
   synopse: () => ({ de: 'Text' }),
   folgen: zwoelfFolgen,
   kuenftig: new Set(),
-  letzterTermin: new Map(),
   releases: new Map(),
   discTitel: new Set(),
   adresseMehrfach: new Map(),
@@ -219,23 +218,38 @@ pruefe('erstausgabe-ohne-weg: Disc-Termin ist ein Weg (#4034)', !arten(gut(1, { 
 pruefe('erstausgabe-ohne-weg: mit Weg kein Treffer', !arten(gut(1, { deErstausgabe: erst })).includes('erstausgabe-ohne-weg'))
 pruefe('termin-fehlt-laufend: Treffer', arten(gut(1, { jpEnd: undefined })).join() === 'termin-fehlt-laufend')
 pruefe('termin-fehlt-laufend: Termin da oder Serie beendet: kein Treffer', arten(gut(1, { jpEnd: undefined }), kontext({ kuenftig: new Set([1]) })).length === 0 && arten(gut(1)).length === 0)
-/* Endtag (HEUTE = 2026-11-16): letzte Folge am Vortag → fertig; älter oder gar keine → Treffer; gestern beendet bleibt still, morgen endend zählt weiter. */
-const amEnde = (jpEnd: string, letzter?: string) => arten(gut(1, { jpEnd }), kontext(letzter ? { letzterTermin: new Map([[1, letzter]]) } : {})).join()
-pruefe('termin-fehlt-laufend: am Endtag mit Termin vom Vortag kein Treffer', amEnde('2026-11-16', '2026-11-15') === '', amEnde('2026-11-16', '2026-11-15'))
-pruefe('termin-fehlt-laufend: am Endtag mit zwei Tage oder eine Woche altem letzten Termin oder ganz ohne: Treffer',
-  ['2026-11-14', '2026-11-09', undefined].every((d) => amEnde('2026-11-16', d) === 'termin-fehlt-laufend'), ['2026-11-14', '2026-11-09', undefined].map((d) => amEnde('2026-11-16', d)))
-pruefe('termin-fehlt-laufend: Ende morgen bleibt Treffer trotz Termin von gestern, Ende gestern ohne jeden Termin bleibt still',
-  amEnde('2026-11-17', '2026-11-15') === 'termin-fehlt-laufend' && amEnde('2026-11-15') === '', [amEnde('2026-11-17', '2026-11-15'), amEnde('2026-11-15')])
-pruefe('termin-fehlt-laufend: ohne Ende hilft ein Termin vom Vortag nicht', arten(gut(1, { jpEnd: undefined }), kontext({ letzterTermin: new Map([[1, '2026-11-15']]) })).join() === 'termin-fehlt-laufend')
+/* Alle Folgen geliefert (HEUTE = 2026-11-16, 12 Folgen): Wochenplan ab `start`, Stapel am 2026-01-01. `fehlt` ist der Treffer der Art. */
+const woche = (start: string, s: Record<string, unknown> = {}, ueber: Partial<Release> = {}) => rel({ releaseType: 'weekly', schedule: { firstEpisodeDate: start, episodeCount: 12, ...s }, ...ueber } as Partial<Release>)
+const stapel = (episodeCount: number | undefined, ueber: Partial<Release> = {}, s: Record<string, unknown> = {}) => rel({ schedule: { firstEpisodeDate: '2026-01-01', episodeCount, ...s }, ...ueber } as Partial<Release>)
+const fehlt = (releases: Release[], ueber: Partial<Title> = {}) => arten(gut(1, { jpEnd: undefined, ...ueber }), mitReleases(...releases)).some((a) => a.startsWith('termin-fehlt-laufend'))
+pruefe('termin-fehlt-laufend: letzte Folge gestern, ohne jpEnd (212888) oder vor jpEnd (189123): kein Treffer', !fehlt([woche('2026-08-30')]) && !fehlt([woche('2026-08-30')], { jpEnd: '2026-12-27' }))
+pruefe('termin-fehlt-laufend: letzte Folge heute zählt, Plan mit 11 von 12 und Folge 12 erst nächste Woche bleiben Treffer', !fehlt([woche('2026-08-31')]) && fehlt([woche('2026-08-30', { episodeCount: 11 })]) && fehlt([woche('2026-09-06')]))
+pruefe('termin-fehlt-laufend: Gesamtzahl unbekannt bleibt Treffer', fehlt([woche('2026-08-30')], { episodes: undefined }) && fehlt([], { episodes: undefined }) && fehlt([]))
+pruefe('termin-fehlt-laufend: Stapel plus Wochenplan ohne Lücke (209872) oder zwei Anbieter je zur Hälfte: kein Treffer',
+  !fehlt([stapel(1), woche('2026-09-06', { episodeCount: 11, firstEpisodeNumber: 2 })]) && !fehlt([stapel(6), woche('2026-09-06', { episodeCount: 6, firstEpisodeNumber: 7 }, { platform: 'crunchyroll' })]))
+pruefe('termin-fehlt-laufend: Lücke davor bleibt Treffer (Folge 6 oder 1 fehlt, Folge 12 da)',
+  fehlt([stapel(5), woche('2026-09-06', { episodeCount: 6, firstEpisodeNumber: 7 })]) && fehlt([woche('2026-09-06', { episodeCount: 11, firstEpisodeNumber: 2 })]))
+pruefe('termin-fehlt-laufend: ausgebliebene letzte Folge bleibt Treffer, nachgereicht nicht',
+  fehlt([woche('2026-08-30', { verpasst: { 12: { erwartetAm: '2026-11-15' } } })]) && !fehlt([woche('2026-08-30', { verpasst: { 12: { erwartetAm: '2026-11-15', erschienenAm: '2026-11-15' } } })]))
+pruefe('termin-fehlt-laufend: nur Disc (Art oder Plattform) oder Kino bleibt Treffer', fehlt([stapel(12, { releaseType: 'disc' })]) && fehlt([stapel(12, { platform: 'disc' })]) && fehlt([stapel(12, { platform: 'kino' })]))
+pruefe('termin-fehlt-laufend: Untertitel, offene oder nur erwartete Sprache bleibt Treffer', (['omu', 'offen', 'erwartet'] as const).every((sprache) => fehlt([stapel(12, { sprache })])))
+pruefe('termin-fehlt-laufend: Stapel ohne Folgenzahl oder erst künftig und Wochenplan ohne Folgenzahl bleiben Treffer',
+  fehlt([stapel(undefined)]) && fehlt([stapel(12, {}, { firstEpisodeDate: '2026-11-17' })]) && fehlt([woche('2026-01-01', { episodeCount: undefined })]))
+pruefe('termin-fehlt-laufend: durchgezählt E13–E24 bei 12 Folgen ist geliefert, E13–E23 und drei Folgen ab 13 nicht',
+  !fehlt([woche('2026-08-30', { firstEpisodeNumber: 13 })]) && fehlt([woche('2026-08-30', { firstEpisodeNumber: 13, episodeCount: 11 })]) && fehlt([woche('2026-08-30', { firstEpisodeNumber: 13, episodeCount: 3 })]))
+const tvGezaehlt = (folgenBelegt: boolean) => woche('2026-08-30', { observed: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, '2026-11-01'])) }, { platform: 'tv', tvLetzteSichtung: '2026-11-01', folgenBelegt } as Partial<Release>)
+pruefe('termin-fehlt-laufend: ungezählte TV-Sichtungen belegen nichts, belegte Folgen schon', fehlt([tvGezaehlt(false)]) && !fehlt([tvGezaehlt(true)]))
 const sichtung = (ueber: Partial<Release> = {}) => rel({ releaseType: 'weekly', tvLetzteSichtung: '2026-11-14', ...ueber })
+/* Nur 6 von 12 Folgen: Sonst wäre alles geliefert und die Art schlüge gar nicht an. */
+const teil = (ueber: Partial<Release> = {}) => stapel(6, ueber)
 pruefe('termin-fehlt-laufend: nur Sichtungen (Beyblade X) schreiben nichts fort: Ausnahme nur-sichtung',
   arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), sichtung({ releaseType: 'batch' }))).join() === 'termin-fehlt-laufend:nur-sichtung')
 pruefe('termin-fehlt-laufend: ein Termin ohne Sichtung daneben und keine Releases bleiben Treffer, ein Disc-Termin ändert nichts',
-  arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), rel({ releaseType: 'weekly' }))).join() === 'termin-fehlt-laufend'
+  arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), teil({ releaseType: 'weekly' }))).join() === 'termin-fehlt-laufend'
   && arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), rel({ releaseType: 'disc', platform: 'disc' }))).join() === 'termin-fehlt-laufend:nur-sichtung'
   && arten(gut(1, { jpEnd: undefined }), mitReleases()).join() === 'termin-fehlt-laufend')
 pruefe('termin-fehlt-laufend: echter Bestand Beyblade X (165159): zwei Sichtungen plus alter Batch (dort Disney+) ohne Sichtung: Ausnahme nur-sichtung',
-  arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), sichtung(), rel({ releaseType: 'batch' }))).join() === 'termin-fehlt-laufend:nur-sichtung')
+  arten(gut(1, { jpEnd: undefined }), mitReleases(sichtung(), sichtung(), teil())).join() === 'termin-fehlt-laufend:nur-sichtung')
 pruefe('sprachurteil-offen: Treffer', arten(gut(1, { streams: [{ platform: 'netflix', url: 'u' }] as Title['streams'] })).join() === 'sprachurteil-offen')
 pruefe('sprachurteil-offen: ein Urteil genügt', !arten(gut(1, { streams: [{ platform: 'netflix', url: 'u', dub: false }, { platform: 'adn', url: 'v' }] as Title['streams'] })).includes('sprachurteil-offen'))
 pruefe('synchro-schwach: Treffer', arten(gut(1, { dubConfidence: 'low' })).join() === 'synchro-schwach')

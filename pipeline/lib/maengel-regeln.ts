@@ -1,10 +1,10 @@
 import { laufzeitAusnahme, wertungAusnahme } from './maengel-wertung.ts'
 import { PLATFORMS, type PlatformId, type Release, type Title } from '../../shared/types.ts'
-import { addDays } from '../../shared/time.ts'
 import { verlagIstAnbieter } from '../../shared/verlag-anbieter.ts'
 import { istSichererTermin } from '../bau/11-7-wege-aus-terminen.ts'
 import { ANISEARCH_ID_BASIS } from '../bau/anisearch-titel.ts'
 import { fehlendes } from '../bau/luecken-titel.ts'
+import { alleFolgenGeliefert } from './alle-folgen-geliefert.ts'
 import { zaehleErstausgabeOhneWeg } from './erstausgabe-ohne-weg.ts'
 import { folgenzahlAusnahme, type FranchiseTeil } from './folgenzahl-erklaerung.ts'
 import { herkunftFremderTitel } from './herkunft-fremder-titel.ts'
@@ -47,8 +47,6 @@ export interface Kontext {
   folgen: (id: number) => FolgenListe | undefined
   /** Titel mit mindestens einem Termin ab heute. */
   kuenftig: Set<number>
-  /** Je Titel der jüngste Termin aus `events.json`, ohne Disc und Kino (sie sagen nichts über die Folgen). */
-  letzterTermin: ReadonlyMap<number, string>
   releases: Map<number, Release[]>
   /** Titel mit einem Disc-Termin (`discTitelIds`): der Disc-Kasten ist ein Weg. */
   discTitel: ReadonlySet<number>
@@ -177,11 +175,8 @@ const belegtesNein = (t: Title, k: Kontext): string | undefined =>
 
 function terminFehltLaufend(t: Title, k: Kontext): boolean {
   if (!(t.format === 'TV' || t.format === 'ONA') || !t.streams?.some((s) => s.dub === true)) return false
-  if (k.kuenftig.has(t.id)) return false
-  if (!t.jpEnd) return true
-  if (t.jpEnd !== k.heute) return t.jpEnd > k.heute
-  /* Am Endtag ist die Serie fertig, wenn die letzte Folge schon am Vortag kam (209872: Ende 20.12., Termin 19.12.); ein älterer letzter Termin lässt einen offen. */
-  return (k.letzterTermin.get(t.id) ?? '') < addDays(k.heute, -1)
+  /* Japans Ende sagt nichts über die deutschen Folgen: Sind alle geliefert, fehlt kein Termin (189123 vor `jpEnd`, 212888 ohne `jpEnd`, 209872 am Endtag). */
+  return (!t.jpEnd || t.jpEnd >= k.heute) && !k.kuenftig.has(t.id) && !alleFolgenGeliefert(t.episodes, k.releases.get(t.id) ?? [], k.heute)
 }
 
 /** Nur Sichtungen schreiben nichts fort (`expandEvents`); nur wöchentliche Releases zählen, ein alter Batch (Disney+) erklärt keinen künftigen Termin. */

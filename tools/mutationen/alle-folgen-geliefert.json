@@ -1,0 +1,67 @@
+[
+  {
+    "name": "maengel-regeln.ts termin-fehlt-laufend: alle geliefert nicht verdrahtet",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": " && !alleFolgenGeliefert(t.episodes, k.releases.get(t.id) ?? [], k.heute)", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: unbekannte Gesamtzahl gilt als geliefert",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "if (!folgen) return false", "ersetze": "if (!folgen) return true" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: nur die letzte Folge zählt (Lücken egal)",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "for (let nr = 1; nr <= folgen; nr++) if", "ersetze": "for (let nr = folgen; nr <= folgen; nr++) if" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: letzte Folge darf fehlen",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "nr <= folgen; nr++", "ersetze": "nr < folgen; nr++" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: Disc-Art zählt mit",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "r.releaseType === 'disc' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: Disc-Plattform zählt mit",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "r.platform === 'disc' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: Kino zählt mit",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "r.platform === 'kino' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: Sprache egal",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": " || r.sprache) continue", "ersetze": ") continue" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: ohne Versatz",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "da.add(nr - versatz)", "ersetze": "da.add(nr)" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: auch künftige Termine",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": " || !istErschienen(e, jetzt)) continue", "ersetze": ") continue" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: ungezählte Sichtung zählt",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "e.sichtung || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: Stapel nicht als Bereich",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "r.releaseType === 'batch' ?", "ersetze": "r.releaseType !== 'batch' ?" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "alle-folgen-geliefert.ts: Stapel ohne Zahl deckt alles",
+    "aenderungen": [{ "datei": "pipeline/lib/alle-folgen-geliefert.ts", "suche": "episodeCount = 0", "ersetze": "episodeCount = 99" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  }
+]

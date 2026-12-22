@@ -1,0 +1,402 @@
+[
+ {
+  "name": "Kontrolle unmutiert",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts",
+   "npx tsx pipeline/check-auf-deutsch-vorstart.ts"
+  ],
+  "aenderungen": []
+ },
+ {
+  "name": "erstausgabeAlsNeuigkeit: alter Fehler, Streamstart ungefragt",
+  "tests": [
+   "npx tsx pipeline/check-auf-deutsch-vorstart.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "web/src/components/detail/antwort-regeln.ts",
+    "suche": "if (stream && stream < von) return false",
+    "ersetze": "if (false) return false",
+    "zeile": 248
+   }
+  ]
+ },
+ {
+  "name": "erstausgabeAlsNeuigkeit: derselbe Tag sperrt",
+  "tests": [
+   "npx tsx pipeline/check-auf-deutsch-vorstart.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "web/src/components/detail/antwort-regeln.ts",
+    "suche": "stream && stream < von",
+    "ersetze": "stream && stream <= von",
+    "zeile": 248
+   }
+  ]
+ },
+ {
+  "name": "erstausgabeAlsNeuigkeit: jeder Streamstart sperrt",
+  "tests": [
+   "npx tsx pipeline/check-auf-deutsch-vorstart.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "web/src/components/detail/antwort-regeln.ts",
+    "suche": "stream && stream < von",
+    "ersetze": "stream",
+    "zeile": 248
+   }
+  ]
+ },
+ {
+  "name": "erstausgabeAlsNeuigkeit: Termine nicht durchgereicht",
+  "tests": [
+   "npx tsx pipeline/check-auf-deutsch-vorstart.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "web/src/components/detail/antwort-regeln.ts",
+    "suche": "fruehesterStreamStart({ streams: title.streams ?? [] }, releases)",
+    "ersetze": "fruehesterStreamStart({ streams: title.streams ?? [] }, [])",
+    "zeile": 247
+   }
+  ]
+ },
+ {
+  "name": "erstausgabeAlsNeuigkeit: Wege nicht durchgereicht",
+  "tests": [
+   "npx tsx pipeline/check-auf-deutsch-vorstart.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "web/src/components/detail/antwort-regeln.ts",
+    "suche": "fruehesterStreamStart({ streams: title.streams ?? [] }, releases)",
+    "ersetze": "fruehesterStreamStart({ streams: [] }, releases)",
+    "zeile": 247
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: derselbe Tag zählt als davor",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "(deutscherStart(q) ?? '') > ab",
+    "ersetze": "(deutscherStart(q) ?? '') >= ab",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: ein späterer Termin genügt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "beimAnbieter.every(",
+    "ersetze": "beimAnbieter.some(",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: ohne Anbieter-Termin auch",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "beimAnbieter.length > 0",
+    "ersetze": "beimAnbieter.length >= 0",
+    "zeile": 26
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: Plattform egal am Kanal-Termin",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "r.platform === 'primevideo' && r.releaseType !== 'disc'",
+    "ersetze": "r.releaseType !== 'disc'",
+    "zeile": 22
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: Disc zählt als Kanal-Start",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "r.platform === 'primevideo' && r.releaseType !== 'disc'",
+    "ersetze": "r.platform === 'primevideo'",
+    "zeile": 22
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: Titel egal",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "q.titleId === r.titleId && ",
+    "ersetze": "",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: Anbieter egal",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "q.platform === anbieter && ",
+    "ersetze": "",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: Disc des Anbieters zählt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "q.releaseType !== 'disc' && ",
+    "ersetze": "",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "istKanalVorSynchro: OmU des Anbieters zählt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": " && q.sprache !== 'omu'",
+    "ersetze": "",
+    "zeile": 25
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: Kennzeichnung egal",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "|| r.sprache ",
+    "ersetze": "",
+    "zeile": 16
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: widerlegt egal",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "|| r.widerlegt ",
+    "ersetze": "",
+    "zeile": 16
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: Katalogtag zählt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "|| r.dateMeaning === 'available-from' ",
+    "ersetze": "",
+    "zeile": 16
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: zweiter Teil zählt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": " || (s?.firstEpisodeNumber ?? 1) > 1",
+    "ersetze": "",
+    "zeile": 16
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: Folge 1 ist schon ein späterer Teil",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "(s?.firstEpisodeNumber ?? 1) > 1",
+    "ersetze": "(s?.firstEpisodeNumber ?? 1) >= 1",
+    "zeile": 16
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: geschätzter Tag zählt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "s?.estimated ? s.observed?.[1] : s?.firstEpisodeDate",
+    "ersetze": "s?.firstEpisodeDate",
+    "zeile": 17
+   }
+  ]
+ },
+ {
+  "name": "deutscherStart: Sichtung von Folge 2 statt 1",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/kanal-vor-synchro.ts",
+    "suche": "s.observed?.[1]",
+    "ersetze": "s.observed?.[2]",
+    "zeile": 17
+   }
+  ]
+ },
+ {
+  "name": "kennzeichneKanalVorSynchro: eigene Kennzeichnung überschrieben",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/kanal-vor-synchro.ts",
+    "suche": "!r.sprache && ",
+    "ersetze": "",
+    "zeile": 11
+   }
+  ]
+ },
+ {
+  "name": "kennzeichneKanalVorSynchro: jeder Termin",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/kanal-vor-synchro.ts",
+    "suche": "!r.sprache && istKanalVorSynchro(r, releases)",
+    "ersetze": "!r.sprache",
+    "zeile": 11
+   }
+  ]
+ },
+ {
+  "name": "kennzeichneKanalVorSynchro: offen statt OmU",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/kanal-vor-synchro.ts",
+    "suche": "r.sprache = 'omu'",
+    "ersetze": "r.sprache = 'offen'",
+    "zeile": 12
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: Kanal-Termin vor der Synchro zählt",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "if (r.sprache === 'omu' && istKanalVorSynchro(r, releases)) continue",
+    "ersetze": "",
+    "zeile": 328
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: jeder OmU-Termin fällt weg",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "r.sprache === 'omu' && istKanalVorSynchro(r, releases)",
+    "ersetze": "r.sprache === 'omu'",
+    "zeile": 328
+   }
+  ]
+ },
+ {
+  "name": "alleTermineGekennzeichnet: auch „offen“ fällt weg",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/lib/pruefung.ts",
+    "suche": "r.sprache === 'omu' && istKanalVorSynchro(r, releases)",
+    "ersetze": "istKanalVorSynchro(r, releases)",
+    "zeile": 328
+   }
+  ]
+ },
+ {
+  "name": "Phase 9: Bauschritt nicht aufgerufen",
+  "tests": [
+   "npx tsx pipeline/check-kanal-vor-synchro.ts"
+  ],
+  "aenderungen": [
+   {
+    "datei": "pipeline/bau/09-synchro.ts",
+    "suche": "  kennzeichneKanalVorSynchro(releases)",
+    "ersetze": "",
+    "zeile": 119
+   }
+  ]
+ }
+]

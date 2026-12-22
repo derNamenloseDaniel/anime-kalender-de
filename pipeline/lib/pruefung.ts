@@ -29,6 +29,7 @@ import { crWegDoppelt } from './cr-doppelter-weg.ts'
 import { deutschBelegtTrotzOffen } from './deutsch-belegt.ts'
 import { veralteteSynchroHinweise } from './veraltete-hinweise.ts'
 import { fuerBesucher, istNurUntertitel } from '../../shared/nur-deutsch.ts'
+import { istKanalVorSynchro } from './kanal-vor-synchro.ts'
 import { joynHinterTv, belegvermerkImHinweis } from './joyn-folgen-aus-tv.ts'
 import { crAbsoluteZaehlungFehler } from './cr-zaehlung.ts'
 import { bannerStaffelFehler } from '../bau/banner-staffel.ts'
@@ -317,10 +318,14 @@ export function geteilteWegeTrotzWiderlegung(releases: Release[], titles: Map<nu
   return fehler
 }
 
-/** Die Schlüssel `titleId|platform`, deren Termine **alle** eine Sprachkennzeichnung (`sprache`: omu/offen) tragen. */
+/**
+ * Die Schlüssel `titleId|platform`, deren Termine **alle** eine Sprachkennzeichnung (`sprache`: omu/offen) tragen. Ein Kanal-Termin vor dem
+ * deutschen Start seines Anbieters (`istKanalVorSynchro`) zählt nicht: Er sagt nur, was vor der Synchro lief.
+ */
 export function alleTermineGekennzeichnet(releases: Release[]): Set<string> {
   const alle = new Map<string, boolean>()
   for (const r of releases) {
+    if (r.sprache === 'omu' && istKanalVorSynchro(r, releases)) continue
     const k = `${r.titleId}|${r.platform}`
     alle.set(k, (alle.get(k) ?? true) && Boolean(r.sprache))
   }

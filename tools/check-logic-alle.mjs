@@ -23,7 +23,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { dauerZeilen, laufePool, NETZ_EXIT, NETZ_PAUSE_S } from './arbeiterpool.mjs'
+import { dauerZeilen, laufePool, NETZ_EXIT, NETZ_PAUSE_S, POOLGROESSE } from './arbeiterpool.mjs'
 import { mitCiAnmeldung, ohneBauVariablen, ohneCiToken, ohneGeheimnisse } from './bau-umgebung.mjs'
 import { historieErgebnis } from './check-logic-historie.mjs'
 import { NODE_SCHALTER, tempoUmgebung, waermeVor } from './lauf-tempo.mjs'
@@ -151,6 +151,8 @@ const warm = mitSperre ? waermeVor(dateien, { wurzel, ordner: join(temp.ordner, 
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,
   alle,
+  // Eine mehr als Kerne: Einige Prüfungen warten nur (die Wartezeit ist ihr Prüfgegenstand), ihr Kern stünde sonst still.
+  n: Math.min(6, POOLGROESSE + 1),
   // Exit 3 = „nicht prüfbar (Netz)“ (tools/tmdb-bilddatum-bestand.mjs): einmal wiederholen; bleibt er, rot mit eigener Zeile (NETZ_WIEDERHOLEN_PAUSE_S nur für Tests).
   wiederholeExit: NETZ_EXIT,
   pauseS: Number(process.env.NETZ_WIEDERHOLEN_PAUSE_S ?? NETZ_PAUSE_S),

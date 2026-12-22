@@ -32,7 +32,7 @@ function enthaelt(stellen: readonly number[], von: number, bis: number): boolean
 export function findeVerschluckte(text: string, dateiname: string): Fund[] {
   const stellen = verdaechtig(text)
   if (stellen.length === 0) return []
-  const quelle = ts.createSourceFile(dateiname, text, ts.ScriptTarget.Latest, true, dateiname.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  const quelle = ts.createSourceFile(dateiname, text, ts.ScriptTarget.Latest, false, dateiname.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const funde: Fund[] = []
   const besuche = (knoten: ts.Node): void => {
     if (knoten.kind === ts.SyntaxKind.EqualsToken) pruefeGleich(knoten)

@@ -71,15 +71,17 @@ function skriptName(pfad) {
 }
 
 const ZERLEGT = new Map()
+// Ein ganzer Lauf aus `\w . -` mit Endung; ohne Punkt ist es kein Dateiname.
+const DATEINAME = /(?<![\w.-])[\w-]*\.[\w.-]+/g
 
 /**
- * Die Wörter eines Textes (längste Läufe aus `\w . -`) und davon die Importpfad-Enden (`/…'`), je Text einmal: Die Wächter fragen jeden Text nach
+ * Die Dateinamen eines Textes (längste Läufe aus `\w . -` mit Punkt) und die Importpfad-Enden (`/…'`), je Text einmal: Die Wächter fragen jeden Text nach
  * tausenden Skripten. Ein Dateiname besteht nur aus diesen Zeichen, steht also genau dann als eigenes Wort da, wenn er einem ganzen Lauf gleicht.
  */
 function zerlege(text) {
   let z = ZERLEGT.get(text)
   if (!z) {
-    z = { woerter: new Set(text.match(/[\w.-]+/g)), importe: new Set(text.match(/(?<=\/)[\w.-]+(?=['"])/g)) }
+    z = { woerter: new Set(text.match(DATEINAME)), importe: new Set(text.match(/(?<=\/)[\w.-]+(?=['"])/g)) }
     ZERLEGT.set(text, z)
   }
   return z

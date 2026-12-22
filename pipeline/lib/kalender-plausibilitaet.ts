@@ -33,7 +33,7 @@ export interface Bestand {
   news: NewsEintrag[]
   /** `data/urteile.json`: `<titleId>|<anbieter>|<folge>` → Urteil der Erweiterungs-Meldungen. */
   urteile: Record<string, { urteil?: string; art?: string }>
-  /** Prime-Kanal-Adressen ohne Beleg (`kanalAdressenOhneBeleg`): dort ist Amazons Sprachangabe kein Beleg. */
+  /** Prime-Kanal-Adressen ohne Beleg (`kanalAdressenOhneUrteil`): dort ist Amazons Sprachangabe kein Beleg. */
   kanal: ReadonlySet<string>
   /** `data/belege-entfernt.yaml`: ein gesperrter Weg trägt kein Urteil (`streicheGesperrteBelege`); fehlt die Liste, sperrt nichts. */
   gesperrt?: readonly BelegEntfernt[]

@@ -1,9 +1,10 @@
 /**
  * Zusicherung zu `pipeline/bau/beleg-art-laden.ts` (Auflage A5 des Prüfers, PR 5802): Der Lader liest die Quelldateien und schreibt `dubBeleg` an die Wege.
  * Kulisse in einem Wegwerf-Ordner (`AK_ROOT`, vor dem Import gesetzt): je ein Handbeleg, ein Crunchyroll-Katalogeintrag, eine Prime-Meldung,
- * eine gesperrte Prime-Meldung und ein Weg aus `motnTon`. Kein Lesen des echten Bestands. Aufruf: `npm run check:logic`.
+ * eine gesperrte Prime-Meldung, ein Weg aus `motnTon`, dazu ADN-Archiv, Crunchyroll-Rohantwort und Crunchyroll-Video. Kein Lesen des echten Bestands. Aufruf: `npm run check:logic`.
  */
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { StreamLink, Title } from '../shared/types.ts'
@@ -23,10 +24,24 @@ mkdirSync(join(daten, 'curated'), { recursive: true })
 const schreibe = (name: string, inhalt: unknown) => writeFileSync(join(daten, name), JSON.stringify(inhalt))
 const PRIME_OFFEN = 'https://www.amazon.de/dp/B0AAAAAAAA'
 const PRIME_GESPERRT = 'https://www.amazon.de/dp/B0CCCCCCCC'
-schreibe('dub-confirmed.yaml', [{ anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12' }])
-schreibe('crunchyroll-dub.json', { scrapedAt: '2026-11-23T00:00:00Z', serien: [{ url: 'http://www.crunchyroll.com/de/x', seriesId: 'SER1', geprueftAm: '2026-11-23', deutschImAngebot: true }] })
+schreibe('dub-confirmed.yaml', [
+  { anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12' },
+  { anilistId: 9, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0GGGGGGGG', dub: true, checkedAt: '2026-09-28', note: 'ACHTUNG: Kanal-Titel' },
+])
+schreibe('crunchyroll-dub.json', { scrapedAt: '2026-11-23T00:00:00Z', serien: [{ url: 'http://www.crunchyroll.com/de/x', seriesId: 'SER1', geprueftAm: '2026-11-23', deutschImAngebot: true }, { url: 'https://www.crunchyroll.com/series/SER2/y', seriesId: 'SER2', geprueftAm: '2026-09-18', deutschImAngebot: false }, { url: 'https://www.crunchyroll.com/series/SER3/z', seriesId: 'SER3', geprueftAm: '2026-09-18', deutschImAngebot: false }] })
+const VIDEO = 'https://www.crunchyroll.com/watch/VID1'
+schreibe('crunchyroll-offene.json', { [VIDEO]: { herkunft: 'video', dub: true, geprueftAm: '2026-12-14' } })
+mkdirSync(join(daten, 'crunchyroll-raw'))
+writeFileSync(join(daten, 'crunchyroll-raw', 'SER2.de.json.gz'), gzipSync(JSON.stringify({ holtAm: '2026-09-17T13:00:00Z', seasons: { items: [{ audio_locale: 'de-DE' }] } })))
+writeFileSync(join(daten, 'crunchyroll-raw', 'SER3.de.json.gz'), 'kaputt')
+/* ADN 655: Staffel 1 deutsch, Staffel 2 nur Untertitel. ADN 700: eine einzelne vde-Folge unter lauter Untertiteln (`adn-ausreisser.ts`). */
+const adnFolge = (id: number, season: string, languages: string[]) => ({ id, season, languages, type: 'EPS', shortNumber: String(id % 100) })
+mkdirSync(join(daten, 'adn-raw'))
+writeFileSync(join(daten, 'adn-raw', '655.json.gz'), gzipSync(JSON.stringify({ showId: 655, videos: [adnFolge(101, '1', ['vde', 'vostde']), adnFolge(102, '1', ['vde']), adnFolge(201, '2', ['vostde'])] })))
+writeFileSync(join(daten, 'adn-raw', '700.json.gz'), gzipSync(JSON.stringify({ showId: 700, videos: [1, 2, 3, 4, 5].map((n) => adnFolge(700 * 100 + n, '1', n === 4 ? ['vde'] : ['vostde'])) })))
 schreibe('prime-zugeordnet.json', {
   [PRIME_OFFEN]: { titleId: 2, asin: 'B0AAAAAAAA', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
+  'https://www.amazon.de/dp/B0HHHHHHHH#1': { titleId: 9, plattform: 'primevideo', seite: 'B0GGGGGGGG', asin: null, folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
   [PRIME_GESPERRT]: { titleId: 3, asin: 'B0CCCCCCCC', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
 })
 schreibe('belege-entfernt.yaml', [{ anilistId: 3, url: PRIME_GESPERRT }])
@@ -35,6 +50,7 @@ const { kennzeichneBelegeAusDateien } = await import('./bau/beleg-art-laden.ts')
 const { motnTonSchluessel } = await import('./lib/belegstaerke.ts')
 
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ zugang: 'abo', dub: true, ...extra }) as StreamLink
+const ADN = 'https://animationdigitalnetwork.com/de/video'
 const MOTN_URL = 'https://www.disneyplus.com/series/x/1'
 const titel = [
   { id: 1, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/1' }), weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/SER1/x' })] },
@@ -42,6 +58,9 @@ const titel = [
   { id: 3, streams: [weg({ platform: 'primevideo', url: PRIME_GESPERRT })] },
   { id: 4, streams: [weg({ platform: 'disneyplus', url: MOTN_URL })] },
   { id: 5, streams: [weg({ platform: 'adn', url: 'https://animationdigitalnetwork.com/x' })] },
+  { id: 6, streams: [weg({ platform: 'adn', url: `${ADN}/655?s=1` }), weg({ platform: 'adn', url: `${ADN}/655?s=2` }), weg({ platform: 'adn', url: `${ADN}/655` }), weg({ platform: 'adn', url: `${ADN}/700-x/70004-folge-4` })] },
+  { id: 7, episodes: 1, streams: [weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/SER2/y' }), weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/SER3/z' }), weg({ platform: 'crunchyroll', url: VIDEO })] },
+  { id: 9, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0GGGGGGGG' })] },
 ] as unknown as Title[]
 const n = kennzeichneBelegeAusDateien(titel, new Set([motnTonSchluessel(4, MOTN_URL)]))
 const beleg = (i: number, j = 0) => titel[i]!.streams[j]!.dubBeleg
@@ -53,7 +72,14 @@ pruefe('Prime-Meldung aus der Meldungsdatei: meldung', beleg(1) === 'meldung', b
 pruefe('gesperrte Prime-Seite (belege-entfernt) zählt nicht: kein Beleg', beleg(2) === undefined, beleg(2))
 pruefe('Weg aus motnTon: tonspur', beleg(3) === 'tonspur', beleg(3))
 pruefe('Weg ohne jede Quelle bleibt ohne Beleg', beleg(4) === undefined, beleg(4))
-pruefe('der Lader zählt die Wege mit Beleg', n === 4, n)
+pruefe('ADN-Staffel, in der jede Folge vde trägt: adn', beleg(5) === 'adn', beleg(5))
+pruefe('ADN-Staffel ohne vde und gemischte Serie ohne Staffel: kein Beleg', beleg(5, 1) === undefined && beleg(5, 2) === undefined, [beleg(5, 1), beleg(5, 2)])
+pruefe('einzelne vde-Folge unter lauter Untertiteln (Ausreißer): kein Beleg', beleg(5, 3) === undefined, beleg(5, 3))
+pruefe('Crunchyroll-Urteil „nein“, Rohantwort mit deutscher Staffel: katalog@Abruftag', beleg(6) === 'katalog@2026-09-17', beleg(6))
+pruefe('unlesbare Rohantwort bricht nicht ab und belegt nichts', beleg(6, 1) === undefined, beleg(6, 1))
+pruefe('Crunchyroll-Video eines Films mit Deutsch: katalog@Prüfdatum', beleg(6, 2) === 'katalog@2026-12-14', beleg(6, 2))
+pruefe('Prime-Kanal ohne zweite Quelle: weder Hand noch Meldung', beleg(7) === undefined, beleg(7))
+pruefe('der Lader zählt die Wege mit Beleg', n === 7, n)
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

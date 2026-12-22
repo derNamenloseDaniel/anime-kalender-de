@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { bericht, fahre, fehlerZeilen, HOECHSTENS_S, nenntDatei, waehle, WAECHTER } from './pr-vorpruefung-betroffen.mjs'
@@ -92,10 +92,11 @@ const starte = (env = {}) => {
   const r = spawnSync(process.execPath, [SKRIPT, 'basis', '40'], { cwd: wurzel, encoding: 'utf8', timeout: 60_000, env: { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, VORPRUEFUNG_TESTS: '', PR_BASIS: 'zug', PR_TEXT: 'x', PR_ZIEL: 'y', ...env } })
   return { status: r.status, aus: r.stdout, fehler: r.stderr }
 }
-const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nfor (const n of ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL']) if (n in process.env) { console.error('FEHLER: ' + n + ' durchgereicht'); process.exit(1) }\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
+const PRUEFT = (soll) => `import { wert } from './wert.mjs'\nfor (const n of ['PR_BASIS', 'PR_TEXT', 'PR_ZIEL', 'PATCHNOTES_BASIS']) if (n in process.env) { console.error('FEHLER: ' + n + ' durchgereicht'); process.exit(1) }\nif (wert !== ${soll}) { console.error('FEHLER: Wert ' + wert); process.exit(1) }\n`
 try {
   git('init', '-q', '-b', 'main')
-  schreibe({ 'package.json': '{}\n', 'tools/wert.mjs': 'export const wert = 1\n', 'tools/gut.test.mjs': PRUEFT(1), 'tools/fremd.test.mjs': "process.exit(1)\n", 'tools/alt.test.mjs': PRUEFT(5) })
+  symlinkSync(resolve(import.meta.dirname, '../node_modules'), join(wurzel, 'node_modules'), 'junction') // tsx für den Wächter in TypeScript
+  schreibe({ '.gitignore': 'node_modules\n', 'package.json': '{}\n', 'tools/wert.mjs': 'export const wert = 1\n', 'tools/gut.test.mjs': PRUEFT(1), 'tools/fremd.test.mjs': "process.exit(1)\n", 'tools/alt.test.mjs': PRUEFT(5) })
   git('branch', 'basis')
   schreibe({ 'tools/wert.mjs': 'export const wert = 2\n' })
   const rot = starte()
@@ -108,9 +109,16 @@ try {
   const gruen = starte()
   assert.equal(gruen.status, 0, gruen.fehler)
   assert.match(gruen.aus, /1 betroffene Prüfungen liefen nicht .*tools\/alt\.test\.mjs/, 'zu lange Prüfung bleibt der Kette')
+  // Der Patch-Notes-Wächter bekommt die Basis (sonst prüft er nichts und endet grün), die anderen Tests nicht (PRUEFT)
+  schreibe({ 'data/patchnotes/a.yaml': 'text: x\n', 'pipeline/check-patchnotes-titel.ts': "const basis: string = String(process.env.PATCHNOTES_BASIS)\nconsole.error('FEHLER: Basis ' + basis)\nprocess.exit(1)\n" })
+  const titel = starte()
+  assert.equal(titel.status, 1, titel.fehler)
+  assert.match(titel.fehler, new RegExp(`Betroffene Prüfung rot: npx tsx pipeline/check-patchnotes-titel\\.ts\n {4}FEHLER: Basis ${git('rev-parse', 'basis').trim()}`))
+  assert.doesNotMatch(titel.fehler, /durchgereicht/, 'nur der Wächter bekommt die Basis')
   assert.equal(git('status', '--porcelain'), '', 'der Lauf lässt nichts im Repo liegen')
   assert.deepEqual(readdirSync(temp).filter((n) => /^(?:vorpruefung-basis|lauf-temp)-/.test(n)), [], 'und keinen Klon im Temp-Ordner')
 } finally {
+  unlinkSync(join(wurzel, 'node_modules')) // erst den Verweis lösen, nie sein Ziel löschen
   rmSync(wurzel, { recursive: true, force: true })
   rmSync(temp, { recursive: true, force: true })
 }

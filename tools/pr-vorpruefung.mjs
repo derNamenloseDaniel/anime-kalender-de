@@ -220,7 +220,7 @@ function betroffen(basisRef) {
   if (process.env[AUS] === 'aus') return { rot: [], gelb: [] }
   const rest = Math.floor(GESAMT_S - performance.now() / 1000)
   if (rest < 5) return { rot: [], gelb: ['Betroffene Prüfungen nicht gefahren: keine Zeit übrig, sie laufen in der Kette.'] }
-  const r = spawnSync(process.execPath, [join(import.meta.dirname, 'pr-vorpruefung-betroffen.mjs'), basisRef, String(rest)], { encoding: 'utf8', windowsHide: true, timeout: (rest + 30) * 1000, maxBuffer: 1 << 28 })
+  const r = spawnSync(process.execPath, [join(import.meta.dirname, 'pr-vorpruefung-betroffen.mjs'), basisRef, String(rest)], { encoding: 'utf8', windowsHide: true, timeout: (rest + 10) * 1000, maxBuffer: 1 << 28 })
   return { rot: r.status === 0 ? [] : [r.stderr.trimEnd() || `Betroffene Prüfungen abgebrochen (${r.error?.message ?? r.signal})`], gelb: r.stdout.split('\n').filter(Boolean) }
 }
 

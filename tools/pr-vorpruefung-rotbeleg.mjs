@@ -17,7 +17,7 @@ const ZUSICHERUNG = /assert|pruefe|ok\(|gleich|erwarte|check\(|fall\(/i
 const ERWEITERT_AB = 2
 
 const STAND = String.raw`(?:basis\w*|zug|main|alte[nrsm]?|vorher|bisherige[nrsm]?|ohne)`
-const ROT = String.raw`(?:rot|rote[nrsm]?|fehl\w*|exit 1|scheitert|bricht)`
+const ROT = String.raw`(?:rot|rote[nrsm]?|fehlschl\w*|schlägt fehl|exit 1|scheitert|bricht)`
 const BASISBELEG = new RegExp(String.raw`\b${STAND}\b[^\n]{0,200}\b${ROT}\b|\b${ROT}\b[^\n]{0,200}\b${STAND}\b`, 'i')
 const MUTANTENBELEG = /muta(?:nt|tion)[^\n]{0,200}\b(?:rot|gefangen|überlebt|überlebende)(?!\p{L})|(?<!\p{L})(?:rot|gefangen|überlebt|überlebende)\b[^\n]{0,200}muta(?:nt|tion)/iu
 

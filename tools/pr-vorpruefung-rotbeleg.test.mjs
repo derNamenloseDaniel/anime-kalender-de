@@ -41,6 +41,8 @@ for (const text of ['Mutationsprobe: 7 Mutanten, alle rot', '25 rot, 0 überlebt
   assert.match(h.gelb[0], /Erweiterter Test tools\/x\.test\.mjs/, 'erweiterter Test: Hinweis')
 }
 assert.equal(rotBeleg({ ...NEU, text: 'Mutanten geplant.\nDer Knopf ist rot.' }).rot.length, 1, 'Mutant und rot in verschiedenen Zeilen sind kein Beleg')
+assert.equal(rotBeleg({ ...NEU, text: 'Ohne Adresse fehlt der Weg.' }).rot.length, 1, '„ohne … fehlt“ ist kein Beleg')
+assert.equal(rotBeleg({ ...NEU, text: 'An der Basis schlägt fehl: Fall 2' }).rot.length, 0, '„schlägt fehl“ zählt als rot')
 assert.equal(rotBeleg({ ...NEU, text: 'Basis ist zug.\nDer Knopf ist rot.' }).rot.length, 1, 'Basis und rot in verschiedenen Zeilen sind kein Beleg')
 assert.deepEqual(testsMitPruefling('A\tpipeline/check-y.ts\nM\tpipeline/lib/y.ts', '', () => "import { y } from './lib/y.ts'"), [{ status: 'A', pfad: 'pipeline/check-y.ts' }], 'check-Dateien sind Tests')
 

@@ -22,7 +22,8 @@ function ankerVon(text) {
     const roh = parseListeText(text)
     if (Array.isArray(roh) && roh.length > 0 && roh.every(Array.isArray)) return []
     liste = normalisiereListe(roh)
-  } catch {
+  } catch (e) {
+    console.warn(`  ! Ankerziel: Mutantenliste nicht lesbar (${e.message}), sie meldet die Ankerprüfung`)
     return []
   }
   return liste.flatMap((m) =>

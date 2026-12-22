@@ -11,6 +11,7 @@
  * Kurzliste); die reine Namensliste am Anfang des Artikels wiederholt nur, was unten ausführlich steht.
  */
 import { anbieterAus, datumAus, konfidenz, zaehle, zeitenAus, type Aussage, type Deutsch, type Verwerfungen } from './aussagen.ts'
+import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 import { aussagenAusTabellen, senderAusUeberschrift } from './aussagen-tabellen.ts'
 
 const KOPF =
@@ -67,7 +68,9 @@ function deutschAus(b: Block): { deutsch: Deutsch; grund: string } {
   const hinweis = b.felder.filter(([f]) => f === 'Hinweis').map(([, v]) => v).join(' ')
   if (/Synchronisation angekündigt/i.test(hinweis)) return { deutsch: 'angekuendigt', grund: 'Hinweis: Synchronisation angekündigt' }
   /* Anime2Yous Spiegel des Crunchyroll-Synchro-Artikels: „Sprache: Deutsch" plus „Termin der deutschen Synchronfassung noch offen" — eine Zusage, kein Start. */
-  if (/Termin der deutschen Synchron\w* noch offen/i.test(hinweis)) return { deutsch: 'angekuendigt', grund: 'Hinweis: Termin der deutschen Synchronfassung noch offen' }
+  if (deutschTerminOffen(hinweis)) return { deutsch: 'angekuendigt', grund: `Hinweis: ${hinweis}` }
+  /* „Sprache: Japanisch (UT), Deutsch (Termin offen)“ (1086054): dieselbe Zusage ohne Tag. */
+  if (sprache && deutschTerminOffen(sprache)) return { deutsch: 'angekuendigt', grund: `Sprache: ${sprache}` }
   if (sprache) return /\bDeutsch\b/.test(sprache) ? { deutsch: 'ja', grund: `Sprache: ${sprache}` } : { deutsch: 'nein', grund: `Sprache: ${sprache}` }
   if (b.klammer) {
     if (/\b(Dub|Synchro)\b/i.test(b.klammer)) return { deutsch: 'ja', grund: `(${b.klammer})` }
@@ -109,7 +112,7 @@ function aussageAus(b: Block, artikel: ArtikelInfo, z?: Verwerfungen): Aussage {
   let datum = tagText ? datumAus(tagText, artikel.veroeffentlicht) : undefined
   if (tagText && !datum) zaehle(z, 'block-datum-nicht-lesbar')
   /* „Start: 26. September 2026 (OmU)": der Tag gehört der Untertitelfassung, nicht der Synchro. */
-  const omu = Boolean(start && /\(OmU\)/i.test(start))
+  const omu = Boolean(start && (/\(OmU\)/i.test(start) || deutschTerminOffen(feld(b, 'Sprache') ?? '')))
   let datumBedeutung: Aussage['datumBedeutung'] = datum ? (omu ? 'omu-start' : 'genannt') : undefined
   if (!datum && (b.sofortImKopf || b.unterSofort)) {
     datum = artikel.veroeffentlicht.slice(0, 10)
@@ -183,8 +186,9 @@ export function aussagenAusAnime2You(
     if (!reich.datum && arm.datum) Object.assign(reich, { datum: arm.datum, datumBedeutung: arm.datumBedeutung })
     reich.gruende = []
     if (reich.deutsch === 'unklar' && arm.deutsch !== 'unklar') reich.deutsch = arm.deutsch
+    /* Kurzliste „(+ Dub)“ gegen „Deutsch (Termin offen)“ ist kein Widerspruch: beides sagt die deutsche Fassung zu, der Block genauer. */
     /* Kurzliste „(Dub + Sub)" gegen Block „Sprache: Japanisch (UT)" (ADN Oktober 2026, Madoka Film 1): der Artikel widerspricht sich — das bleibt unklar, nicht entschieden. */
-    else if (arm.deutsch !== 'unklar' && arm.deutsch !== reich.deutsch) {
+    else if (arm.deutsch !== 'unklar' && arm.deutsch !== reich.deutsch && !(reich.deutsch === 'angekuendigt' && arm.deutsch === 'ja')) {
       reich.deutsch = 'unklar'
       reich.gruende.push(`Artikel widerspricht sich: ${alt.aussage.gruende[0]} gegen ${a.gruende[0]}`)
     }

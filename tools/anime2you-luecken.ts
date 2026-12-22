@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import type { Aussage } from '../pipeline/lib/aussagen.ts'
 import { katalogLaden, releasesLaden, ergebnisseZu, type AusgabeTitel, type BestandRelease, type Ergebnis } from '../pipeline/lib/aussagen-abgleich.ts'
+import { deutschTerminOffen } from '../pipeline/lib/deutsch-termin-offen.ts'
 import type { Katalog } from '../pipeline/lib/aussagen-zuordnung.ts'
 import { ausserhalbVonHand, type Ausserhalb } from '../pipeline/lib/ausserhalb-umfang.ts'
 
@@ -31,7 +32,7 @@ export interface Luecke {
 /** Blöcke mit Deutsch-Zusage und Start, zu denen der Bestand nichts führt (`neu`) oder die sich nicht zuordnen ließen. */
 export function luecken(ergebnisse: Ergebnis[], seit = ''): Luecke[] {
   return ergebnisse
-    .filter((e) => !e.ausserhalb && e.deutsch === 'ja' && e.art === 'start' && e.quelle.veroeffentlicht >= seit)
+    .filter((e) => !e.ausserhalb && e.deutsch === 'ja' && e.art === 'start' && !deutschTerminOffen(e.zitat) && e.quelle.veroeffentlicht >= seit)
     .filter((e) => e.bestand.status === 'neu' || e.bestand.status === 'ohne-zuordnung')
     .map((e) => ({
       status: e.bestand.status as Luecke['status'],

@@ -10,6 +10,7 @@
  */
 import type { Aussage } from './aussagen.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 
 export const LESER_DATEI = 'data/proposals/anime2you-leser-schatten.json'
 export const SCHALTER = 'ANIME2YOU_LESER_SCHARF'
@@ -215,7 +216,7 @@ export function leserFuerBau(aussagen: Aussage[], claude: GespeicherterVorschlag
  */
 export function leserBelegAussagen(aussagen: Aussage[], claude: GespeicherterVorschlag[], scharf: boolean): { vorschlaege: GespeicherterVorschlag[]; anzahl: number } {
   const kandidaten = aussagen
-    .filter((a) => a.quelle.leser.startsWith('anime2you') && a.deutsch === 'ja' && a.art === 'start' && !gegenstueck(a, claude))
+    .filter((a) => a.quelle.leser.startsWith('anime2you') && a.deutsch === 'ja' && a.art === 'start' && !gegenstueck(a, claude) && !deutschTerminOffen(a.zitat))
     .flatMap((a) => {
       const ok = leserVorschlag(a, true)
       return 'v' in ok ? [ok.v] : []

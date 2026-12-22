@@ -10,7 +10,7 @@ import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
-import { zuruecknehmen, sammlerDateien, sammlerAuswahl, ausgelassenZeile, SAMMLER } from './sammler-zuruecknehmen.mjs'
+import { zuruecknehmen, nachricht, sammlerDateien, sammlerAuswahl, ausgelassenZeile, SAMMLER } from './sammler-zuruecknehmen.mjs'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), 'szn-'))
@@ -159,6 +159,12 @@ const committen = (ok = true) => (text) => {
   for (const b of ['chore(data): x', 'chore(wache): x', 'chore(kennzahlen): x']) assert.deepEqual(nur(b), ['data/a.json'], b)
   for (const b of ['fix(bau): x', 'data(sprecher): x', 'Revert "chore(data): x"', undefined]) assert.deepEqual(nur(b), [], String(b))
   assert.deepEqual(sammlerDateien([{ autor: 'Daniel', betreff: 'chore(data): x', dateien: ['data/a.json'] }]), [])
+  // Die Nachricht nennt nur Sammler-Commits, auch wenn ein PR der App dieselbe Datei trägt.
+  const zwei = [
+    { sha: 'aaaaaaaa1', autor: SAMMLER, betreff: 'chore(data): x', dateien: ['data/a.json'] },
+    { sha: 'bbbbbbbb2', autor: SAMMLER, betreff: 'Texte (#1)', dateien: ['data/a.json'] },
+  ]
+  assert.equal(nachricht(zwei, ['data/a.json']), 'chore(data): Sammler-Stand zurückgenommen (aaaaaaaa)')
 }
 
 // 3. Bleibt der Bau auch ohne den Sammler-Stand rot (Ursache woanders): alles zurück auf HEAD, nichts committet.

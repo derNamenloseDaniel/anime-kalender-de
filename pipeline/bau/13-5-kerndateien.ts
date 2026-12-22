@@ -13,7 +13,7 @@ import { autoTerminOhneAdresseFehler } from './termin-adresse-waechter.ts'
 import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
 import { deutschNurAusSpracheTermin, releasesAusNurOriginalton } from '../lib/pruefung.ts'
 import { handJaSchluessel, ladeHandbelege } from '../lib/dub-confirmed.ts'
-import { autoReleaseWidersprueche } from '../lib/auto-release-pruefung.ts'
+import { autoReleaseWidersprueche, type TitelZeile } from '../lib/auto-release-pruefung.ts'
 import { termineTrotzOffen } from '../lib/deutsch-termin-offen.ts'
 import { suchadressenFehler, termineOhneTitelseite } from '../lib/pillen-ziel-fehler.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
@@ -153,5 +153,15 @@ function nurOriginaltonAdressen(): Set<string> {
 export function autoReleaseFehler(releases: Release[], lies: typeof readJson = readJson): string[] {
   const roh = lies<{ proposals?: Vorschlag[] }>('data/proposals/anime2you.json', {}).proposals ?? []
   const claude = lies<{ vorschlaege?: GespeicherterVorschlag[] }>('data/proposals/anime2you-extraktion.json', {}).vorschlaege ?? []
-  return [...autoReleaseWidersprueche(releases, [...roh, ...vorschlaegeAusAllenSammelartikeln(roh), ...claude.map(alsMeldung)]), ...termineTrotzOffen(releases, lies)]
+  const meldungen = [...roh, ...vorschlaegeAusAllenSammelartikeln(roh), ...claude.map(alsMeldung)]
+  return [...autoReleaseWidersprueche(releases, meldungen, titelZeilen(claude, lies)), ...termineTrotzOffen(releases, lies)]
+}
+
+/** Der Wortlaut je Titel und Artikel: aus der Claude-Lesung und aus den Zitaten des Aussagen-Lesers (`aussagen.json`). */
+function titelZeilen(claude: GespeicherterVorschlag[], lies: typeof readJson): TitelZeile[] {
+  const { aussagen = [] } = lies<{ aussagen?: { ergebnis: { quelle: { url: string }; titel: string; zusatz?: string; zitat: string } }[] }>('data/proposals/aussagen.json', {})
+  return [
+    ...claude.map((v) => ({ url: v.quelle, titel: v.titel, text: v.zitat })),
+    ...aussagen.map(({ ergebnis: e }) => ({ url: e.quelle.url, titel: `${e.titel} ${e.zusatz ?? ''}`, text: e.zitat })),
+  ]
 }

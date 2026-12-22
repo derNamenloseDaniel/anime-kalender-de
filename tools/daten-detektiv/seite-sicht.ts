@@ -3,6 +3,7 @@
  * der Titel, wie das Panel ihn bekommt, und die Antwort des Kastens. Die Regeln DD-33 bis DD-43 fragen dieselben Titel; ohne Merker liefe `berechneAntwort` je Regel neu.
  */
 import { berechneAntwort } from '../../web/src/components/detail/antwort-berechnen.ts'
+import { erstausgabeAlsNeuigkeit } from '../../web/src/components/detail/antwort-regeln.ts'
 import { titelMitTerminBereichen } from '../../web/src/components/detail/stream-bereiche.ts'
 import { fuerBesucher } from '../../shared/nur-deutsch.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
@@ -23,6 +24,8 @@ export interface Sicht {
    */
   panelTitel: (t: Title) => Title
   antwortVon: (t: Title) => Antwort
+  /** Meldet das Panel die Erstausgabe als „erstmals auf Deutsch“? */
+  neuigkeitVon: (t: Title) => boolean
 }
 
 /** Merkt sich das Ergebnis je Titel. */
@@ -42,7 +45,8 @@ function baueSicht(b: SeitenBestand): Sicht {
   const releasesVon = (id: number): Release[] => je.get(id) ?? []
   const panelTitel = gemerkt((t) => titelMitTerminBereichen(t, releasesVon(t.id), jetzt) ?? t)
   const antwortVon = gemerkt((t) => berechneAntwort({ title: panelTitel(t), releases: releasesVon(t.id), today: heute, jetzt }))
-  return { jetzt, heute, releases, events: fuerBesucher(b.events), releasesVon, panelTitel, antwortVon }
+  const neuigkeitVon = (t: Title): boolean => erstausgabeAlsNeuigkeit(t, heute, releasesVon(t.id))
+  return { jetzt, heute, releases, events: fuerBesucher(b.events), releasesVon, panelTitel, antwortVon, neuigkeitVon }
 }
 
 const SICHTEN = new WeakMap<SeitenBestand, Sicht>()

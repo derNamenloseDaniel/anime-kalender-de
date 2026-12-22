@@ -52,6 +52,8 @@ const BASIS = {
   'tools/sicht.ts': "import { startTag } from '../shared/pille.ts'\nexport const sicht = () => startTag()\n",
   'tools/alt.test.ts': pruefung("import { sicht } from './sicht.ts'", 'sicht().length > 0'),
   'tools/ohne-bezug.test.mjs': "console.log('ok')\n",
+  // Hängt nur an der Union-Liste, die beide PRs ergänzen: darf nie gewählt werden
+  'tools/liste.test.mjs': `console.log('${LISTE}')\n`,
 }
 /** Wie PR 7788: neue Prüfungen, die die Sicht lesen. */
 const WIE_7788 = {
@@ -106,12 +108,13 @@ const text = (u) => u.zeilen.join('\n')
 
 // --- Der Fall 7788/7795 in beiden Reihenfolgen, einmal davon mit flachem Checkout (Nacht-Merger) ----------------------------------------------
 {
-  const { tor, laeufe, klon } = aufbau(pr7788, pr7795, { flach: true })
+  const { tor, laeufe, klon, buehne } = aufbau(pr7788, pr7795, { flach: true })
   const u = tor(pr7795)
   pruefe('7795 nach 7788: rot, der Grund nennt genau die gebrochene Prüfung', u.art === 'rot' && u.grund === 'auf zug + PR rot, auf zug allein grün: tools/rundgang.test.ts', u)
   pruefe('7795 nach 7788: gelaufen sind nur die zwei Prüfungen, die an beiden PRs hängen, nicht tools/alt.test.ts', laeufe[0]?.pfade.join() === 'tools/rundgang.test.ts,tools/zweite.test.ts', laeufe)
   pruefe('7795 nach 7788: Zählzeile und Fehltext der Prüfung im Protokoll', u.zeilen[0] === '1 von 2 Prüfungen auf zug + PR grün' && text(u).includes('Seite und Kalender nennen verschiedene Tage'), u.zeilen)
   pruefe('7795 nach 7788: erst wiederholt, dann auf zug allein', laeufe.length === 3 && laeufe[1].pfade.join() === 'tools/rundgang.test.ts' && laeufe[0].stand === laeufe[1].stand && laeufe[1].stand !== pr7788 && laeufe[2].stand === pr7788, laeufe)
+  pruefe('flacher Klon: die Bühne kennt seine Grenze (git-Verlauf lesbar)', sh(buehne.ordner, 'rev-list', '--count', 'HEAD') === '1')
   pruefe('der Klon des Aufrufers bleibt unberührt', sh(klon, 'status', '--porcelain') === '' && sh(klon, 'rev-parse', 'HEAD') === pr7788)
 }
 {
@@ -123,9 +126,10 @@ const text = (u) => u.zeilen.join('\n')
 // --- Frei ------------------------------------------------------------------------------------------------------------------------------------
 {
   const harmlos = commit(quelle, basis, 'harmlos', { 'shared/pille.ts': "export const startTag = (): string => 'stream' // gleich\n" })
-  const { tor, laeufe } = aufbau(pr7788, harmlos)
+  const { tor, laeufe, buehne } = aufbau(pr7788, harmlos)
   const u = tor(harmlos)
   pruefe('verträglicher PR an derselben Datei: frei nach einem Durchgang', u.art === 'frei' && laeufe.length === 1 && u.zeilen.join() === '2 von 2 Prüfungen auf zug + PR grün', { u, laeufe })
+  pruefe('erster Elter des gemergten Stands ist zug, der zweite der PR (wie in der Kette, HEAD^1 = Basis)', sh(buehne.ordner, 'rev-parse', 'HEAD^1', 'HEAD^2') === `${pr7788}\n${harmlos}`)
 }
 {
   const fern = commit(quelle, basis, 'fern', { 'tools/ohne-bezug.test.mjs': "console.log('neu')\n", [LISTE]: 'tools/alt.test.ts\ntools/neu.test.ts\n', 'tools/neu.test.ts': 'export {}\n' })

@@ -21,3 +21,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Service Worker lädt nichts vor und meldet sich nach load im Leerlauf an (19.12.2026, PR 7428)](service-worker-meldet-sich-erst-spaeter-an-19-12-2026.md)
 - [Fünf Routen ohne Lighthouse-Messung der Kette: Tabelle und Befund (19.12.2026, N-658)](routen-ohne-lighthouse-messung-19-12-2026.md)
 - [Bauer-Worktrees sofort nach dem Schlussbericht räumen (20.12.2026)](bauer-worktrees-sofort-raeumen-20-12-2026.md)
+- [Vor dem Merge nach zug laufen die Prüfungen, die am PR und an zug hängen (22.12.2026)](pruefungen-auf-zug-plus-pr-vor-dem-merge-22-12-2026.md)

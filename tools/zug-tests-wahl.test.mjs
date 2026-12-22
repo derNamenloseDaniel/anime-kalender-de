@@ -40,7 +40,7 @@ gleich('Pakete, unbekannte Ziele und die Datei selbst zählen nicht', von('tools
 const PFADTEXT = "// siehe tools/c.cjs\n * auch pipeline/lib/p.ts\nconst k = ['h.mjs', 'tools/start.sh'] // und tools/lib.sh\n"
 gleich('Prüfdatei: Repo-Pfad und Nachbarname zählen, Kommentare nicht', von('tools/x.test.mjs', PFADTEXT), ['tools/h.mjs', 'tools/start.sh'])
 gleich('Modul: Pfade im Text zählen nicht', von('tools/n.mjs', PFADTEXT), [])
-gleich('Shell: Aufruf und BASH_SOURCE', von('tools/start.sh', '# tools/c.cjs\nnode tools/h.mjs x\nsource "$(dirname "${BASH_SOURCE[0]}")/lib.sh"\n'), ['tools/h.mjs', 'tools/lib.sh'])
+gleich('Shell: Aufruf und BASH_SOURCE', von('tools/start.sh', '# tools/c.cjs\nnode tools/h.mjs x\nsource $(dirname "${BASH_SOURCE[0]}")/lib.sh\n'), ['tools/h.mjs', 'tools/lib.sh'])
 gleich('Prüfdateien dem Namen nach', ['tools/a.test.ts', '.claude/hooks/a-test.mjs', 'pipeline/check-a.ts', 'tools/attest.mjs', 'pipeline/lib/a.ts'].map(istPruefung), [true, true, true, false, false])
 gleich('Quellen', ['a.ts', 'a.tsx', 'a.mjs', 'a.cjs', 'a.sh', 'a.json', 'a.md'].map(istQuelle), [true, true, true, true, true, false, false])
 
@@ -78,6 +78,7 @@ const GRAPH = new Map([['pr.ts', ['nah', 'fern1', 'nurpr']], ['zug.ts', ['nah', 
 gleich('betroffen ist nur, was an beiden Seiten hängt; nahe zuerst, dann kurze', betroffene([P('fern', 3), P('nurpr'), P('fern-kurz'), P('nurzug'), P('nah', 9)], GRAPH, ['pr.ts'], ['zug.ts']).map((p) => [p.pfad, p.abstand]), [['nah', 2], ['fern-kurz', 4], ['fern', 4]])
 const namen = ({ plan, rest }) => [plan.map((p) => p.pfad), rest.map((p) => p.pfad)]
 gleich('planen: 100 s mal 2 Plätze, 85 % davon; zu lange fällt heraus, kürzere rücken nach', namen(planen([P('a', 85), P('b', 86), P('c', 84), P('d', 2), P('e', 1)], 100, 2)), [['a', 'c', 'e'], ['b', 'd']])
+gleich('planen: länger als die Frist eines Platzes passt nie, auch wenn die Summe reicht', namen(planen([P('a', 86)], 100, 2)), [[], ['a']])
 gleich('planen: genau voll passt', namen(planen([P('a', 85), P('b', 85)], 100, 2)), [['a', 'b'], []])
 
 // --- Läufer mit gemeinsamer Frist --------------------------------------------------------------------------------------------------------------

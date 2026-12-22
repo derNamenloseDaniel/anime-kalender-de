@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2026-12-22T18:02:17.870Z",
+  "scrapedAt": "2026-12-22T19:02:46.023Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 10,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 9,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -130,6 +129,21 @@
         {
           "iso": "2026-12-25",
           "context": "s seinem Programm. Wir fassen zusammen. Vier Abgänge Nur noch bis zum 25. Dezember 2026 steht der ungefähr 89-minütige Sci-Fi-Film »Starship"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Isekai-Webtoon »My Bias is Obsessed with Me« erhält Anime + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1088927/my-bias-is-obsessed-with-me-erhaelt-anime/",
+      "publishedAt": "2026-12-22",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-04",
+          "context": "ner TV-Serie erhält. Ein erstes Visual findet ihr weiter unten. Start im April 2027 Bislang ist lediglich bekannt, dass die Anime-Umsetzung"
         }
       ],
       "dub": "unklar",

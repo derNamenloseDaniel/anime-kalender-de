@@ -164,7 +164,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   const mit = (id: number, streams = [weg(), kanal]) => titel(id, { jpYear: 2026, jpEnd: '2026-12-30', streams })
   const releases = [
     woche('a-cr', 1, '2026-10-26'), prime('a-prime', 1, '2026-10-05'),
-    woche('b-cr', 2, '2026-10-26'), prime('b-prime', 2, '2026-10-26'),
+    release('b-cr-teil-2', 2, '2026-12-07'), woche('b-cr', 2, '2026-10-26'), prime('b-prime', 2, '2026-10-26'),
     woche('c-cr', 3, '2026-10-26'), prime('c-prime', 3, '2026-10-05'),
     disc('d-disc', 4, '2026-12-01'), woche('d-cr', 4, '2026-10-26'), prime('d-prime', 4, '2026-11-02'),
     prime('e-prime', 5, '2026-10-05'),
@@ -228,6 +228,10 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
   assert.deepEqual(sichtVon(mitPlan).panelTitel(laufend).streams[0]!.dubRanges, bereich(1, 12), 'Fixture: Wochenplan ergänzt 1–4 auf 1–12')
   assert.deepEqual(pilleMehrAlsKasten(mitPlan).treffer, [], 'kein Fehlalarm bei Ranma ½ Staffel 3')
   assert.equal(pilleMehrAlsKasten(mitPlan).geprueft, 1)
+  const kasten = sichtVon(mitPlan).antwortVon(laufend)
+  assert.equal(kasten?.art, 'fertig', 'der Kasten rechnet auch für den rohen Titel mit dem ergänzten Bereich: „Alle 12“, nicht „4 von 12“')
+  sichtVon(mitPlan).antwortVon = () => ({ art: 'teilweise', raus: 5, gesamt: 12 }) as never
+  assert.match(pilleMehrAlsKasten(mitPlan).treffer[0]?.text ?? '', /Kasten zählt 5 deutsche Folgen, Pille Crunchyroll „(?:≈ )?Fg\. 1–12“/, 'die Pille zählt den ergänzten Bereich, nicht den rohen (1–4)')
 }
 
 // ---- DD-42: Abo gegen Kalender ----

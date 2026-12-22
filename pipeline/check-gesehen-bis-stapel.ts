@@ -10,9 +10,10 @@ import { istNurImAngebot, schreibeKatalogRelease } from '../shared/katalog-relea
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { gezaehlteFolgen } from '../web/src/lib/gesehen.ts'
 import { istZugangAlterFassung, markiereZugangAlterFassung } from './bau/alte-fassung-angebot.ts'
+import { rolleTermineAusMitKomplettabwurf } from './bau/10-komplettabwurf.ts'
 import { terminiereNeueReleases } from './bau/13-7-angebot-termine.ts'
 import { istErstausgabe, weltstartAnEinemTag } from './bau/erstausgabe-markieren.ts'
-import { berichtigeEinzelkacheln, tagesStapel } from './lib/cr-einzelkachel.ts'
+import { berichtigeEinzelkacheln, istEinzelkachelMitMehrFolgen, tagesStapel } from './lib/cr-einzelkachel.ts'
 import type { CrSerie } from './lib/crunchyroll-dub.ts'
 
 let verletzt = 0
@@ -60,6 +61,7 @@ console.log('Einzelkachel bei Crunchyroll: der Tag aus dem Katalog')
   const tag = (s: CrSerie, n: number) => tagesStapel(s, TAG, n)
   pruefe('zwei Staffeln am selben Tag (Fruits Basket): die Länge des Titels wählt den Block', gleich(tag(serie(block(folgen(1, 25)), block(folgen(1, 13))), 13), { von: 1, bis: 13 }))
   pruefe('zwei Blöcke gleicher Länge: mehrdeutig, nichts', tag(serie(block(folgen(1, 13)), block(folgen(1, 13))), 13) === undefined)
+  pruefe('ein zweiter Block gleicher Länge ist erst halb deutsch: der ganze zählt', gleich(tag(serie(block(folgen(1, 13)), block(folgen(1, 9), 13)), 13), { von: 1, bis: 13 }))
   pruefe('Block noch nicht ganz deutsch: nichts', tag(serie(block(folgen(1, 9), 13)), 13) === undefined)
   pruefe('Block länger als der Titel (Specials 4, Titel 2): nichts', tag(serie(block(folgen(1, 4))), 2) === undefined)
   pruefe('anderer Tag im Katalog: nichts', tag(serie(block(folgen(1, 12, '2026-07-16T16:30:00Z'))), 12) === undefined)
@@ -75,6 +77,7 @@ console.log('Einzelkachel bei Crunchyroll: der Tag aus dem Katalog')
   const s12 = serie(block(folgen(1, 12)))
   const unberuehrt = (name: string, r: Release, t = titel(12)) => pruefe(`bleibt unberührt: ${name}`, nach(s12, r, t).slugs.length === 0, r.schedule)
   unberuehrt('Special mit einer Folge', kachel(), titel(1))
+  pruefe('… ein Special ist keine falsch gezählte Kachel', !istEinzelkachelMitMehrFolgen(kachel(), titel(1)) && istEinzelkachelMitMehrFolgen(kachel(), titel(2)))
   unberuehrt('Titel ohne Folgenzahl', kachel(), titel(undefined))
   unberuehrt('kuratierter Termin', kachel({ slug: 'elaina-crunchyroll' }))
   unberuehrt('„im Angebot seit“', kachel({ dateMeaning: 'available-from' }))
@@ -89,6 +92,15 @@ console.log('\nStapel mit Folgenbereich in „gesehen bis“')
   const bereich = (extra: Partial<Release> = {}) => gezaehlt(kachel({ schedule: { firstEpisodeDate: TAG, firstEpisodeNumber: 1, episodeCount: 2 }, ...extra }))
   pruefe('Quintuplets-Specials: zwei Folgen mit Bereich zählen 1–2', gleich(bereich(), [1, 2]), bereich())
   pruefe('ohne genannten Bereich zählt ein Zweier-Stapel nicht', gezaehlt(kachel({ schedule: { firstEpisodeDate: TAG, episodeCount: 2 } })) === undefined)
+  const felder = (schedule: Partial<Release['schedule']>, extra: Partial<Release> = {}) => {
+    const e = expandEvents(kachel({ schedule: { firstEpisodeDate: TAG, ...schedule }, ...extra }))[0]!
+    return [e.episode, e.episodeCount, e.ersteFolge]
+  }
+  pruefe('Termin: eine Folge mit Nummer trägt die Nummer', gleich(felder({ episodeCount: 1, firstEpisodeNumber: 137 }), [137, undefined, undefined]))
+  pruefe('Termin: mehrere Folgen mit Nummer tragen den Bereich', gleich(felder({ episodeCount: 12, firstEpisodeNumber: 13 }), [undefined, 12, 13]))
+  pruefe('Termin: ohne Nummer nur die Zahl', gleich(felder({ episodeCount: 12 }), [undefined, 12, undefined]))
+  pruefe('Termin: Nummer ohne Zahl nennt keinen Bereich', gleich(felder({ firstEpisodeNumber: 13 }), [undefined, undefined, undefined]))
+  pruefe('Termin: eine Disc nennt keinen Bereich', gleich(felder({ episodeCount: 12, firstEpisodeNumber: 13 }, { platform: 'disc', releaseType: 'disc' }), [undefined, 12, undefined]))
   pruefe('„im Angebot seit“ mit Bereich zählt nicht', bereich({ dateMeaning: 'available-from' }) === undefined)
   pruefe('durchlaufende Zählung: Bereich 13–24 mit Versatz 12 zählt 1–12', gleich(gezaehlteFolgen({ titleId: 1, date: TAG, platform: 'adn', releaseType: 'batch', episodeCount: 12, ersteFolge: 13, staffelVersatz: 12 }), [1, 12]))
 }
@@ -116,8 +128,8 @@ const bakiTitel = (erst: Partial<NonNullable<Title['deErstausgabe']>> = {}, jpEn
   pruefe('Erstausgabe ohne Ende am Release (Devil May Cry Staffel 2) zählt', gleich(gezaehlt(baki({ erstausgabe: true, schedule: { firstEpisodeDate: TAG, episodeCount: 8 } })), [1, 8]))
 
   const events: ReleaseEvent[] = []
-  terminiereNeueReleases({ events, neue: [baki()], alle: [baki()], titles: new Map([[1, bakiTitel()]]), handNein: new Set() })
-  pruefe('der Bauschritt der späten Termine schreibt die Katalog-Marke (abgeleitet, nicht belegt)', events.length === 1 && events[0]!.katalog === 'abgeleitet' && events[0]!.erstausgabe === true, events)
+  const neue = terminiereNeueReleases({ events, neue: [baki()], alle: [baki()], titles: new Map([[1, bakiTitel()]]), handNein: new Set() })
+  pruefe('der Bauschritt der späten Termine schreibt die Katalog-Marke (abgeleitet, nicht belegt)', neue.length === 1 && events.length === 1 && events[0]!.katalog === 'abgeleitet' && events[0]!.erstausgabe === true, events)
 }
 
 console.log('\nZugang einer älteren deutschen Fassung')
@@ -126,6 +138,9 @@ console.log('\nZugang einer älteren deutschen Fassung')
   const alt = (erst: Partial<NonNullable<Title['deErstausgabe']>> = {}, episodes: number | undefined = 13): Title => titel(episodes, { deErstausgabe: { von: '2025-02-21', publisher: 'peppermint anime GmbH', synchro: true, ...erst } } as Partial<Title>)
   const r = auto()
   pruefe('The Dangers in My Heart Staffel 2: „im Angebot seit“', gleich(markiereZugangAlterFassung([r], new Map([[1, alt()]])), ['auto-1-netflix']) && r.dateMeaning === 'available-from', r)
+  const imBau = auto()
+  rolleTermineAusMitKomplettabwurf({ releases: [imBau], titles: new Map([[1, alt()]]) } as unknown as Parameters<typeof rolleTermineAusMitKomplettabwurf>[0], { rolle: (() => undefined) as never, handNein: () => new Set(), pruefungen: () => new Map(), tmdb: {} })
+  pruefe('der Bauschritt vor den Terminen setzt es', imBau.dateMeaning === 'available-from', imBau)
   const nein = (name: string, rel: Release, t: Title | undefined) => pruefe(`bleibt Erscheinungsdatum: ${name}`, !istZugangAlterFassung(rel, t))
   nein('deutsche Fassung erst an diesem Tag', auto(), alt({ von: '2026-08-20' }))
   nein('Fassung läuft an diesem Tag noch', auto(), alt({ bis: '2026-08-20' }))

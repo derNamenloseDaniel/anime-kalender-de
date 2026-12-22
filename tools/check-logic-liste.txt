@@ -1220,6 +1220,7 @@ pipeline/check-prime-roh-ohne-nummer.ts
 pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-pille-schild.ts
+pipeline/check-pille-je-anbieter.ts
 pipeline/check-cours-teile.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts
@@ -1227,6 +1228,8 @@ pipeline/check-film-reiter.ts
 pipeline/check-panel-jetzt.ts
 pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
+pipeline/check-cr-sammelblock.ts
+pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 pipeline/check-gesehen-bis-stapel.ts

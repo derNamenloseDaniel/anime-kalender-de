@@ -149,5 +149,3 @@ if (verletzt) {
   process.exit(1)
 }
 console.log('\ncheck-termin-offen-karte: ok (Karte, Anbieter einmal, Knopf bis onToggleFavorite im DetailPanel, Gegenfälle ohne Karte)')
-// Alles ist geprüft; ohne Ende hielten offene Zeitgeber der App (Neuversuche beim Laden) den Prozess noch drei bis fünf Sekunden offen.
-process.exit(0)

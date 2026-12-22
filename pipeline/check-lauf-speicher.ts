@@ -87,6 +87,10 @@ try {
   writeFileSync(join(speicher, `${datei}.arbeit`), '2147483646')
   neuGelesen('Sperre eines toten Prozesses hält nicht auf', () => undefined, archiv, 'verwaist')
 
+  // Wer nicht selbst sperrt (Prozess in der Sperre tot), entfernt auch keine fremde Sperre: ein dritter Prozess könnte sie inzwischen neu gesetzt haben.
+  const [fremd] = readdirSync(speicher).filter((n) => n.startsWith('verwaist-') && n.endsWith('.arbeit'))
+  pruefe('eine fremde Sperre bleibt stehen', fremd === `${datei}.arbeit`, readdirSync(speicher))
+
   // Ein Fehler beim Lesen kommt an und lässt nichts zurück.
   let fehlertext = ''
   try {

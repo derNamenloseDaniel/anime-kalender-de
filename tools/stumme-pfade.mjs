@@ -16,7 +16,6 @@ import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { NODE_SCHALTER } from './lauf-tempo.mjs'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
 
 const REPO = resolve(import.meta.dirname, '..')
@@ -34,77 +33,20 @@ function existiert(wurzel, ordner) {
   }
 }
 
-const CODE = /\.(ts|tsx|mts|cts|mjs|cjs|js)$/
-export const VORFILTER_AB = 200
-
-/**
- * Kann eine der Regeln anschlagen? Jede braucht das Wort `catch` (auch als Escape geschrieben) oder, für `no-empty`, einen leeren Block außerhalb eines
- * Funktionsrumpfs bzw. ein leeres `switch`. Liest TypeScript die Datei nicht fehlerfrei, urteilt ESLint: Ein Parsefehler zählt nie als 0.
- */
-export function kannAnschlagen(ts, pfad, text) {
-  if (/catch|\\[ux]/.test(text)) return true
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, false)
-  if (sf.parseDiagnostics.length > 0) return true
-  const leer = (n, eltern) =>
-    (ts.isBlock(n) && n.statements.length === 0 && !ts.isFunctionLike(eltern)) ||
-    (ts.isCaseBlock(n) && n.clauses.length === 0) ||
-    ts.forEachChild(n, (kind) => leer(kind, n)) === true
-  return leer(sf, undefined)
-}
-
-/** Codedateien unter `ordner` (relativ zur Wurzel), ohne `node_modules` wie bei ESLint. */
-function codeDateien(wurzel, ordner) {
-  return readdirSync(join(wurzel, ordner), { withFileTypes: true }).flatMap((e) => {
-    const pfad = `${ordner}/${e.name}`
-    if (e.isDirectory()) return e.name === 'node_modules' ? [] : codeDateien(wurzel, pfad)
-    return CODE.test(e.name) ? [pfad] : []
-  })
-}
-
-/**
- * Die Dateien, die ESLint sehen muss (gemessen 22.12.2026: gut 700 von 4268).
- * Unter `VORFILTER_AB` Dateien gehen alle an ESLint: Der Vorfilter spart erst im ganzen Repo mehr, als das Laden von TypeScript kostet.
- */
-async function fuerEslint(texte) {
-  if (texte.length < VORFILTER_AB) return texte.map(([pfad]) => pfad)
-  const { default: ts } = await import('typescript')
-  return texte.filter(([pfad, text]) => kannAnschlagen(ts, pfad, text)).map(([pfad]) => pfad)
-}
-
-/** Dateilisten, die auf eine Befehlszeile passen (Windows: 32.767 Zeichen). */
-function stapel(dateien, hoechstens = 24_000) {
-  const alle = []
-  let laenge = Infinity
-  for (const d of dateien) {
-    if (laenge + d.length + 1 > hoechstens) {
-      alle.push([])
-      laenge = 0
-    }
-    alle.at(-1).push(d)
-    laenge += d.length + 1
-  }
-  return alle
-}
-
-function eslintLauf(wurzel, konfig, dateien) {
+/** Fundstellen im Code je Datei: `{ 'pfad': ['zeile regel', …] }`. Ein Parsefehler bricht den Lauf ab, er zählt nicht als 0. */
+export function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js')) {
   const eslint = join(REPO, 'node_modules/eslint/bin/eslint.js')
-  const lauf = spawnSync(process.execPath, [...NODE_SCHALTER, eslint, '-c', konfig, '-f', 'json', ...dateien], {
+  const ordner = ['pipeline', 'tools', 'worker', 'shared'].filter((o) => existiert(wurzel, o))
+  if (!ordner.length) return {}
+  const lauf = spawnSync(process.execPath, [eslint, '-c', konfig, '-f', 'json', ...ordner], {
     cwd: wurzel,
     encoding: 'utf8',
     maxBuffer: 1 << 28,
     timeout: 300_000,
   })
   if (lauf.status > 1 || !lauf.stdout) throw new Error(`eslint lief nicht durch: ${lauf.stderr || lauf.status}`)
-  return JSON.parse(lauf.stdout)
-}
-
-/** Fundstellen im Code je Datei: `{ 'pfad': ['zeile regel', …] }`. Ein Parsefehler bricht den Lauf ab, er zählt nicht als 0. */
-export async function codeFunde(wurzel, konfig = join(REPO, 'eslint.stumm.config.js')) {
-  const ordner = ['pipeline', 'tools', 'worker', 'shared'].filter((o) => existiert(wurzel, o))
-  const texte = ordner.flatMap((o) => codeDateien(wurzel, o)).map((p) => [p, readFileSync(join(wurzel, p), 'utf8')])
-  const verdacht = await fuerEslint(texte)
   const funde = {}
-  for (const datei of stapel(verdacht).flatMap((s) => eslintLauf(wurzel, konfig, s))) {
+  for (const datei of JSON.parse(lauf.stdout)) {
     const pfad = relative(wurzel, datei.filePath).replaceAll('\\', '/')
     for (const m of datei.messages) {
       if (m.fatal) throw new Error(`${pfad}:${m.line} nicht lesbar: ${m.message}`)
@@ -214,10 +156,10 @@ function angehobeneGrenzen(erlaubt) {
   return angehoben(erlaubt, basis.grenzen)
 }
 
-async function main() {
+function main() {
   const wurzel = argument('--wurzel', REPO)
   const grenzDatei = argument('--grenzen', join(REPO, 'tools/stumme-pfade-grenzen.json'))
-  const funde = { code: await codeFunde(wurzel, argument('--konfig', undefined)), workflows: workflowFunde(wurzel) }
+  const funde = { code: codeFunde(wurzel, argument('--konfig', undefined)), workflows: workflowFunde(wurzel) }
   const ist = { code: zahlen(funde.code), workflows: zahlen(funde.workflows) }
 
   if (process.argv.includes('--liste')) {
@@ -255,4 +197,4 @@ async function main() {
   return 0
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(await main())
+if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main())

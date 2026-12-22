@@ -157,5 +157,3 @@ if (verletzt) {
   process.exit(1)
 }
 console.log('check-sw-install-spaet: grün')
-// Alles ist geprüft; ohne Ende hielten offene Zeitgeber der App (Neuversuche beim Laden) den Prozess noch drei bis fünf Sekunden offen.
-process.exit(0)

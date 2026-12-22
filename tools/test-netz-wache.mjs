@@ -15,6 +15,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
+import { kannEnthalten } from './text-vorfilter.mjs'
 
 /* Pfad -> Grund: Dateien, die absichtlich online gehen. Eigene Datei mit „ausnahmen“ im Namen, damit die
  * skript-aufrufer-wache die Pfade als Daten liest und nicht als Aufrufer zählt (sonst fällt jede Ausnahme dort durch). */
@@ -90,9 +91,6 @@ function istSperrRoute(k, sperrer) {
   return EMPFAENGER.test(empfaenger) && istAllesMuster(k.arguments[0]) && handlerSperrt(k.arguments[1], sperrer)
 }
 
-// Ohne den Namen eines Starters im Text kann keiner gerufen werden (Escape-Schreibweisen gehen immer durch den Syntaxbaum).
-const STARTER_IM_TEXT = new RegExp(`${[...STARTER].join('|')}|\\\\[ux]`)
-
 /** { startet, abgesichert } aus dem Syntaxbaum — Kommentare und Zeichenketten zählen nicht. */
 export function untersuche(text, name = 'x.ts') {
   const quelle = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true)
@@ -138,7 +136,8 @@ export function pruefe(wurzel, ausnahmen = AUSNAHMEN) {
     for (const datei of liste) {
       const rel = relative(wurzel, datei).split('\\').join('/')
       const text = readFileSync(datei, 'utf8')
-      if (!STARTER_IM_TEXT.test(text)) continue
+      // Ohne den Namen eines Starters im Text kann keiner gerufen werden.
+      if (!kannEnthalten(text, [...STARTER])) continue
       const u = untersuche(text, rel)
       if (!u.startet) continue
       browser++

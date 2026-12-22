@@ -86,7 +86,7 @@ try {
   assert.deepEqual(funde('const x = [Date.now(), new Date()]\n'), ['a.test.ts:1', 'a.test.ts:1'], 'zwei Vorkommen in einer Zeile zählen zweimal')
 
   assert.deepEqual(funde('const x = <b>{Date.now()}</b>\n', 'a.test.tsx'), ['a.test.tsx:1'], 'JSX in .tsx')
-  for (const form of ['new D\\u0061te()', "globalThis['D\\x61te'].now()", 'todayI\\u0073o()', 'perform\\u0061nce.now()']) {
+  for (const form of ['new D\\u0061te()', "globalThis['D\\x61te'].now()", "globalThis['D\\ate'].now()", 'todayI\\u0073o()', 'perform\\u0061nce.now()']) {
     assert.deepEqual(funde(`const x = 1\nconst t = ${form}\n`), ['a.test.ts:2'], `der Textfilter übersieht keine Escape-Schreibweise: ${form}`)
   }
   assert.deepEqual(funde('const x = <b>{Date.now()}</b>\n', 'a.test.jsx'), ['a.test.jsx:1'], 'JSX in .jsx')

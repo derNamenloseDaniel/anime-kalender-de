@@ -20,7 +20,8 @@ function einmalJeLauf<T>(name: string, schluessel: () => string, lies: () => T):
   mkdirSync(speicher, { recursive: true })
   const ziel = join(speicher, `${name}-${schluessel()}.v8`)
   const sperre = `${ziel}.arbeit`
-  if (!existsSync(ziel) && !belege(sperre)) warteAuf(ziel, sperre)
+  const eigene = !existsSync(ziel) && belege(sperre)
+  if (!eigene && !existsSync(ziel)) warteAuf(ziel, sperre)
   if (existsSync(ziel)) return deserialize(readFileSync(ziel)) as T
   try {
     const auszug = lies()
@@ -29,7 +30,7 @@ function einmalJeLauf<T>(name: string, schluessel: () => string, lies: () => T):
     renameSync(zwischen, ziel)
     return auszug
   } finally {
-    rmSync(sperre, { force: true })
+    if (eigene) rmSync(sperre, { force: true })
   }
 }
 

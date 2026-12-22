@@ -33,6 +33,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
+import { kannEnthalten } from './text-vorfilter.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const TESTNAME = /\.test\.(ts|mts|cts|tsx|js|mjs|cjs|jsx)$/
@@ -167,13 +168,11 @@ function ausnahmeZeilen(sf, text, grund) {
   return zeilen
 }
 
-// Eine Schreibweise mit Escape (`D\u0061te`) sieht kein Textfilter: solche Dateien werden immer geparst.
-const ESCAPE = String.raw`\\[ux]`
 /** Ohne einen dieser Namen im Text findet die Regel nichts, der Syntaxbaum entfällt (22.12.2026: 41 s → siehe PR „Datenprüfungen wieder schneller“). */
 const VORFILTER = new Map([
-  [liestUhr, new RegExp(`Date|${ESCAPE}`)],
-  [liestUhrIndirekt, new RegExp(`todayIso|nowHhMm|${ESCAPE}`)],
-  [misstLaufzeit, new RegExp(`performance|hrtime|${ESCAPE}`)],
+  [liestUhr, ['Date']],
+  [liestUhrIndirekt, [...ZEIT_HELFER]],
+  [misstLaufzeit, ['performance', 'hrtime']],
 ])
 
 let zuletzt = { pfad: '', text: '', sf: undefined }
@@ -185,7 +184,8 @@ function syntaxbaum(pfad, text) {
 
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
 export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
-  if (VORFILTER.get(liest)?.test(text) === false) return []
+  const namen = VORFILTER.get(liest)
+  if (namen && !kannEnthalten(text, namen)) return []
   const sf = syntaxbaum(pfad, text)
   const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
@@ -271,12 +271,9 @@ function laesstUhrWeg(n, vorgaben, eigene) {
   return pos !== undefined && n.arguments.length <= pos && !n.arguments.some(ts.isSpreadElement)
 }
 
-/** Steht einer der Namen im Text (oder eine Escape-Schreibweise)? Sonst ruft die Datei keinen, der Syntaxbaum entfällt. */
-const nenntEinen = (text, namen) => namen.some((n) => text.includes(n)) || /\\[ux]/.test(text)
-
 /** Aufrufe in einer Testdatei, die das Uhr-Argument weglassen; ein lokal neu definierter Name zählt nicht. */
 export function stellenOhneUhrArgument(pfad, text, vorgaben) {
-  if (!nenntEinen(text, [...vorgaben].filter(([, pos]) => pos >= 0).map(([name]) => name))) return []
+  if (!kannEnthalten(text, [...vorgaben].filter(([, pos]) => pos >= 0).map(([name]) => name))) return []
   const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
   return stellenInQuelle(pfad, text, (n) => laesstUhrWeg(n, vorgaben, eigene))
 }
@@ -412,7 +409,7 @@ function istExportiert(anweisung) {
 
 /** Namen der Funktionen auf oberster Ebene mit `export` und einem Parameter mit Uhr-Vorgabe (`function f(x, jetzt = new Date())`, `export const f = (jetzt = Date.now()) => …`). */
 export function exportierteUhrVorgaben(pfad, text) {
-  if (!/Date|todayIso|nowHhMm|\\[ux]/.test(text)) return []
+  if (!kannEnthalten(text, ['Date', ...ZEIT_HELFER])) return []
   const sf = syntaxbaum(pfad, text)
   const mitUhr = (fn) => fn.parameters.some((p) => p.initializer !== undefined && istUhrWert(p.initializer))
   const namen = []
@@ -517,7 +514,7 @@ export function internVorgaben(definitionen) {
 
 /** Aufrufe `f(…)`/`x.f(…)` der Namen in einer Quelle (unabhängig von der Argumentzahl); ein lokal definierter Name zählt nicht. */
 export function stellenInternAufruf(pfad, text, namen) {
-  if (!nenntEinen(text, [...namen])) return []
+  if (!kannEnthalten(text, [...namen])) return []
   const eigene = new Set(funktionen(pfad, text).map((f) => f.name))
   const gesucht = new Set([...namen].filter((n) => !eigene.has(n)))
   return stellenInQuelle(pfad, text, (n) => ruftAuf(n, gesucht))
@@ -533,8 +530,7 @@ export function fundstellenIntern(quelle) {
   const eigene = [...texte].filter(([p]) => angebot(p)).flatMap(lies)
   // Nur ein dort exportierter Name mit Uhr im Rumpf kann zählen; andere Dateien zählen als Definition nur, wenn sie einen solchen Namen nennen.
   const kandidaten = [...new Set(eigene.filter((d) => d.exportiert && d.intern).map((d) => d.name))]
-  const nennt = (t) => kandidaten.some((k) => t.includes(k)) || /\\[ux]/.test(t)
-  const fremde = [...texte].filter(([p, t]) => !angebot(p) && nennt(t)).flatMap(lies)
+  const fremde = [...texte].filter(([p, t]) => !angebot(p) && kannEnthalten(t, kandidaten)).flatMap(lies)
   const namen = internVorgaben([...eigene, ...fremde])
   return [...texte].filter(([p]) => /^pipeline\//.test(p)).flatMap(([p, t]) => stellenInternAufruf(p, t, namen))
 }

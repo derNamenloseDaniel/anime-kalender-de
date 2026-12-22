@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ts from 'typescript'
+import { kannEnthalten } from '../tools/text-vorfilter.mjs'
 
 const NENNT_DATEI = /prime-zugeordnet/
 
@@ -34,8 +35,7 @@ function scriptArt(pfad: string): ts.ScriptKind {
 
 /** Die Zeichenketten-Texte einer Quelle, in denen der Dateiname vorkommt. */
 export function nenntDatei(pfad: string, text: string): string[] {
-  // Ohne „zugeordnet“ im Rohtext nennt ihn keine Zeichenkette; Dateien mit Escape-Schreibweisen oder Zeilenfortsetzung werden immer geparst.
-  if (!/zugeordnet|\\[ux0-7\r\n]/.test(text)) return []
+  if (!kannEnthalten(text, ['prime-zugeordnet'])) return []
   const art = scriptArt(pfad)
   const baum = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true, art)
   const funde: string[] = []

@@ -525,8 +525,9 @@ function termineAusSammelbloecken(eintraege: CrSerie[], nachUrl: Map<string, Tit
  * Dann ist der früheste Tag nicht der Start.
  */
 function keinVerlauf(t: CrTermin, titel: Title): string | undefined {
-  const tage = Object.entries(t.beobachtet).sort(([a], [b]) => Number(a) - Number(b)).map(([, tag]) => tag)
-  if (tage.some((tag, i) => i > 0 && tag < tage[i - 1]!)) return 'Folgentage laufen rückwärts'
+  /* Die Schlüssel sind Folgennummern, also schon aufsteigend. */
+  const tage = Object.values(t.beobachtet)
+  if (tage.slice(1).some((tag, i) => tag < tage[i]!)) return 'Folgentage laufen rückwärts'
   const letzte = t.lastEpisodeDate
   return letzte && letzte !== t.firstEpisodeDate && titel.jpEnd && Math.abs(tageDazwischen(letzte, titel.jpEnd)) <= 1 ? 'Katalogdatum ist das japanische Sendedatum' : undefined
 }

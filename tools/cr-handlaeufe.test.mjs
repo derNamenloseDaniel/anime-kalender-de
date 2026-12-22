@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { HANDLAEUFE, wartende, wartendeAus, wartetText } from './cr-handlaeufe.mjs'
+import { LEERE_BEKANNTE_WARNUNGEN } from './test-umgebung.mjs'
 import { eskalationsZeilen } from './wache-eskalation.mjs'
 
 const weg = (id, format, dub) => ({ id, titleDe: `Titel ${id}`, format, streams: [{ platform: 'crunchyroll', url: `https://www.crunchyroll.com/x/${id}`, ...(dub === undefined ? {} : { dub }) }] })
@@ -64,7 +65,7 @@ try {
 
   /* Der echte Aufrufer liest dieselbe Wurzel. */
   const stub = 'data:text/javascript,import cp from "node:child_process";import{syncBuiltinESMExports}from "node:module";cp.execFileSync=()=>{throw new Error("gh?")};syncBuiltinESMExports();globalThis.fetch=async()=>new Response("{}",{status:500})'
-  const auf = spawnSync(process.execPath, ['--import', stub, resolve('tools/laeufe-aufraeumen.mjs'), '--trocken', '--gesundheit', join(wurzel, DATEN, GESUND), '--wurzel', wurzel, '--schreiblast-speicher', join(wurzel, 'last')], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '' }, timeout: 60_000, windowsHide: true })
+  const auf = spawnSync(process.execPath, ['--import', stub, resolve('tools/laeufe-aufraeumen.mjs'), '--trocken', '--gesundheit', join(wurzel, DATEN, GESUND), '--wurzel', wurzel, '--schreiblast-speicher', join(wurzel, 'last')], { encoding: 'utf8', env: { ...process.env, LAUF_TOKEN: '', BEKANNTE_WARNUNGEN_DATEI: LEERE_BEKANNTE_WARNUNGEN }, timeout: 60_000, windowsHide: true })
   assert.match(auf.stdout, /^ALARM Quelle cr-filmbloecke seit /m, auf.stderr)
   assert.doesNotMatch(auf.stdout, /ALARM Quelle cr-einzelwerke/)
 } finally {

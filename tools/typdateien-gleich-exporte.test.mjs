@@ -32,6 +32,7 @@ const PAARE = [
   },
   { name: 'pruef-schaltung', typdatei: 'tools/pruef-schaltung.d.mts', undeklariert: [] },
   { name: 'quarantaene', typdatei: 'tools/quarantaene.d.mts', undeklariert: [] },
+  { name: 'quarantaene-kennzeichen', typdatei: 'tools/quarantaene-kennzeichen.d.mts', undeklariert: [] },
   { name: 'quellen-fristen', typdatei: 'tools/quellen-fristen.d.mts', undeklariert: [] },
   { name: 'quellen-leer', typdatei: 'tools/quellen-leer.d.mts', undeklariert: [] },
   { name: 'streaming-weg-zaehlen', typdatei: 'tools/streaming-weg-zaehlen.d.mts', undeklariert: [] },

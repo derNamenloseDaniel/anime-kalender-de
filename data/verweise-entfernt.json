@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-22T19:45:16.919Z",
+  "stand": "2026-12-22T21:31:41.183Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -6379,7 +6379,7 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-22",
-      "letzterWeg": false
+      "letzterWeg": true
     },
     {
       "titleId": 105334,
@@ -6390,7 +6390,7 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-22",
-      "letzterWeg": false
+      "letzterWeg": true
     },
     {
       "titleId": 107371,
@@ -7983,6 +7983,39 @@
       "url": "https://www.netflix.com/title/80987039",
       "seriesId": null,
       "grund": "der Anbieter führt 23 + 25 Folgen, und die belegten Titel füllen sie exakt — für 1 weitere ist dort kein Platz",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-22",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 3092,
+      "titel": "Junjo Romantica",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/series/GRMGM57VR/junjo-romantica",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-22",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 4814,
+      "titel": "Junjo Romantica 2",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/series/GRMGM57VR/junjo-romantica",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-22",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 204650,
+      "titel": "Tougen Anki: Nikko Kegon Falls Arc",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/series/GP5HJ84D2/tougen-anki",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-22",
       "letzterWeg": false

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hinweis": "Schattenprotokoll der Leser-Aussagen gegen Claude (Schalter ANIME2YOU_LESER_SCHARF, Vorgabe aus). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < 3 % an 14 Tagen in Folge bei mindestens 20 Paaren. Ein Lauf je Tag, der letzte des Tages gilt.",
+  "hinweis": "Schattenprotokoll der Leser-Aussagen gegen Claude (scharf: disc; ANIME2YOU_LESER_SCHARF=0 schaltet ab). Quote = abweichend / verglichen (Paare mit Gegenstück bei Claude); Abnahme: Quote < 3 % an 14 Tagen in Folge bei mindestens 20 Paaren. Ein Lauf je Tag, der letzte des Tages gilt.",
   "tageUnterGrenze": 18,
   "abnahmeErfuellt": true,
   "laeufe": [
@@ -6623,7 +6623,7 @@
       "gleich": 216,
       "abweichend": 3,
       "nurLeser": 125,
-      "nurClaude": 46,
+      "nurClaude": 45,
       "quote": 0.0137,
       "belastbar": 112,
       "widerspruch": 1,
@@ -7005,7 +7005,7 @@
           "tag": "2026-12-08"
         }
       ],
-      "faelleGekappt": 114
+      "faelleGekappt": 113
     }
   ]
 }

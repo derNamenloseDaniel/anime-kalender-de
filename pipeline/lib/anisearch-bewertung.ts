@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { ARCHIV_SEITEN } from './anisearch-relationen.ts'
+import { ausArchiv } from './archiv-zwischenspeicher.ts'
 import { SCHLAGWORT_LISTE, SCHLAGWORT_MAX } from '../../shared/schlagworte.ts'
 
 /**
@@ -42,10 +43,17 @@ export function parseSchlagworte(html: string): string[] {
 }
 
 let alle: Map<number, SeitenBewertung> | undefined
+const PARSER = [new URL(import.meta.url), new URL('../../shared/schlagworte.ts', import.meta.url)]
 
 /** Bewertung und Schlagworte aller Archivseiten, einmal je Prozess gelesen (≈ 5 s für 17.500 Seiten, 11.10.2026). */
 export function ladeBewertungen(dir = ARCHIV_SEITEN): Map<number, SeitenBewertung> {
   if (alle && dir === ARCHIV_SEITEN) return alle
+  const karte = ausArchiv('bewertungen', dir, PARSER, () => liesBewertungen(dir))
+  if (dir === ARCHIV_SEITEN) alle = karte
+  return karte
+}
+
+function liesBewertungen(dir: string): Map<number, SeitenBewertung> {
   const karte = new Map<number, SeitenBewertung>()
   for (const datei of existsSync(dir) ? readdirSync(dir) : []) {
     const id = Number(datei.replace('.html.gz', ''))
@@ -53,6 +61,5 @@ export function ladeBewertungen(dir = ARCHIV_SEITEN): Map<number, SeitenBewertun
     const html = gunzipSync(readFileSync(`${dir}/${datei}`)).toString('utf8')
     karte.set(id, { klarwert: parseKlarwert(html), stimmen: parseStimmen(html), schlagworte: parseSchlagworte(html) })
   }
-  if (dir === ARCHIV_SEITEN) alle = karte
   return karte
 }

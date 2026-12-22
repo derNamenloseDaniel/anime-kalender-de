@@ -31,6 +31,8 @@ export function fristNamen(text: string): string[] {
 
 /** Erste Argumente aller `recordSource(…)`-Aufrufe; Nicht-Zeichenketten als '?'. */
 export function schreiberNamen(text: string): string[] {
+  // Ohne den Namen im Text ruft ihn niemand; Dateien mit Escape-Schreibweisen werden immer geparst.
+  if (!/recordSource|\\[ux]/.test(text)) return []
   const namen: string[] = []
   const besuche = (n: ts.Node): void => {
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'recordSource') {

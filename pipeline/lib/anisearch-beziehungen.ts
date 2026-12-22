@@ -1,12 +1,22 @@
 import { existsSync, readdirSync } from 'node:fs'
 import type { Kante, Namen } from '../bau/anisearch-reihen.ts'
 import { ARCHIV_SEITEN, leseSeite } from './anisearch-relationen.ts'
+import { ausArchiv } from './archiv-zwischenspeicher.ts'
 
-let beziehungen: { kanten: Kante[]; namen: Namen; mitSeite: Set<number> } | undefined
+type Beziehungen = { kanten: Kante[]; namen: Namen; mitSeite: Set<number> }
+
+let beziehungen: Beziehungen | undefined
+const PARSER = [new URL(import.meta.url), new URL('./anisearch-relationen.ts', import.meta.url)]
 
 /** Kanten (nur Anime) und Namen aller Archivseiten; `mitSeite` sind die Kennungen, deren Seite da ist. Einmal je Prozess gelesen (≈ 5 s). */
-export function ladeBeziehungen(dir = ARCHIV_SEITEN): { kanten: Kante[]; namen: Namen; mitSeite: Set<number> } {
+export function ladeBeziehungen(dir = ARCHIV_SEITEN): Beziehungen {
   if (beziehungen && dir === ARCHIV_SEITEN) return beziehungen
+  const ergebnis = ausArchiv('beziehungen', dir, PARSER, () => liesBeziehungen(dir))
+  if (dir === ARCHIV_SEITEN) beziehungen = ergebnis
+  return ergebnis
+}
+
+function liesBeziehungen(dir: string): Beziehungen {
   const [kanten, namen, mitSeite]: [Kante[], Namen, Set<number>] = [[], new Map(), new Set()]
   const merke = (id: number, name: string): void => {
     if (name && !(namen.get(id) ?? []).includes(name)) namen.set(id, [...(namen.get(id) ?? []), name])
@@ -22,7 +32,5 @@ export function ladeBeziehungen(dir = ARCHIV_SEITEN): { kanten: Kante[]; namen: 
       kanten.push({ a: id, b: r.id, art: r.art })
     }
   }
-  const ergebnis = { kanten, namen, mitSeite }
-  if (dir === ARCHIV_SEITEN) beziehungen = ergebnis
-  return ergebnis
+  return { kanten, namen, mitSeite }
 }

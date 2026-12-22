@@ -151,6 +151,7 @@ function misstLaufzeit(n) {
 /** Zeilen (1-basiert) mit einem Kommentar nach dem Muster `grund` (Vorgabe `uhr-echt: <Grund>`): Kommentare hängen als Trivia an einem Token, nie in einem String. */
 function ausnahmeZeilen(sf, text, grund) {
   const zeilen = new Set()
+  if (!grund.test(text)) return zeilen
   // Hinter dem Ende von Knoten und Token: ein Kommentar derselben Zeile ist immer Trailing-Trivia des Tokens davor.
   const kommentare = (pos) => ts.getTrailingCommentRanges(text, pos) ?? []
   const besuche = (n) => {
@@ -166,9 +167,26 @@ function ausnahmeZeilen(sf, text, grund) {
   return zeilen
 }
 
+// Eine Schreibweise mit Escape (`D\u0061te`) sieht kein Textfilter: solche Dateien werden immer geparst.
+const ESCAPE = String.raw`\\[ux]`
+/** Ohne einen dieser Namen im Text findet die Regel nichts, der Syntaxbaum entfällt (22.12.2026: 41 s → siehe PR „Datenprüfungen wieder schneller“). */
+const VORFILTER = new Map([
+  [liestUhr, new RegExp(`Date|${ESCAPE}`)],
+  [liestUhrIndirekt, new RegExp(`todayIso|nowHhMm|${ESCAPE}`)],
+  [misstLaufzeit, new RegExp(`performance|hrtime|${ESCAPE}`)],
+])
+
+let zuletzt = { pfad: '', text: '', sf: undefined }
+/** Syntaxbaum einer Quelle; der letzte bleibt liegen, weil mehrere Regeln nacheinander dieselbe Datei lesen. */
+function syntaxbaum(pfad, text) {
+  if (zuletzt.pfad !== pfad || zuletzt.text !== text) zuletzt = { pfad, text, sf: ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true) }
+  return zuletzt.sf
+}
+
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen; `liest` entscheidet je Knoten (Vorgabe: direkte Uhr). */
 export function stellenInQuelle(pfad, text, liest = liestUhr, grund = GRUND) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  if (VORFILTER.get(liest)?.test(text) === false) return []
+  const sf = syntaxbaum(pfad, text)
   const frei = ausnahmeZeilen(sf, text, grund)
   const funde = []
   const besuche = (n) => {
@@ -213,13 +231,19 @@ function funktionsName(fn) {
   return undefined
 }
 
+// Je Datei einmal gelesen: Vorgaben, Pipeline und Rumpf fragen dieselben Quellen ab.
+const FUNKTIONEN = new Map()
+
 /**
  * Funktionen mit Rumpf und Name samt Position des ersten Parameters mit Uhr-Vorgabe (`jetzt = new Date()`), sonst -1.
  * Destrukturierte Optionen (`{ jetzt = Date.now() } = {}`) bleiben außen vor: dort gibt es keine feste Argumentposition.
  */
 export function funktionen(pfad, text) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const bekannt = FUNKTIONEN.get(pfad)
+  if (bekannt?.text === text) return bekannt.funde
+  const sf = syntaxbaum(pfad, text)
   const funde = []
+  FUNKTIONEN.set(pfad, { text, funde })
   const besuche = (n) => {
     const name = FUNKTION(n) && n.body ? funktionsName(n) : undefined
     if (name) funde.push({ name, pos: n.parameters.findIndex((p) => p.initializer !== undefined && istUhrWert(p.initializer)) })
@@ -384,7 +408,8 @@ function istExportiert(anweisung) {
 
 /** Namen der Funktionen auf oberster Ebene mit `export` und einem Parameter mit Uhr-Vorgabe (`function f(x, jetzt = new Date())`, `export const f = (jetzt = Date.now()) => …`). */
 export function exportierteUhrVorgaben(pfad, text) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  if (!/Date|todayIso|nowHhMm|\\[ux]/.test(text)) return []
+  const sf = syntaxbaum(pfad, text)
   const mitUhr = (fn) => fn.parameters.some((p) => p.initializer !== undefined && istUhrWert(p.initializer))
   const namen = []
   for (const a of sf.statements) {
@@ -458,7 +483,7 @@ function hatUhrVorgabe(fn) {
 
 /** Alle benannten Funktionen mit Rumpf: Name, ob die Uhr im Rumpf gelesen wird (ohne Vorgabe-Parameter), ob oberste Ebene mit `export`. */
 export function uhrImRumpf(pfad, text) {
-  const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
+  const sf = syntaxbaum(pfad, text)
   const funde = []
   const oben = new Set()
   for (const a of sf.statements) {
@@ -498,9 +523,14 @@ export function fundstellenIntern(quelle) {
   const git = execFileSync('git', ['-C', quelle, 'ls-files', '-z'], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28 }).split('\0')
   const quellen = git.filter((p) => QUELLNAME.test(p) && !TESTNAME.test(p))
   const texte = new Map(quellen.map((p) => [p, readFileSync(join(quelle, p), 'utf8')]))
-  const definitionen = []
-  for (const [p, t] of texte) definitionen.push(...uhrImRumpf(p, t).map((d) => ({ ...d, pfad: p })))
-  const namen = internVorgaben(definitionen)
+  const lies = ([p, t]) => uhrImRumpf(p, t).map((d) => ({ ...d, pfad: p }))
+  const angebot = (p) => /^(web\/src|shared)\//.test(p)
+  const eigene = [...texte].filter(([p]) => angebot(p)).flatMap(lies)
+  // Nur ein dort exportierter Name mit Uhr im Rumpf kann zählen; andere Dateien zählen als Definition nur, wenn sie einen solchen Namen nennen.
+  const kandidaten = [...new Set(eigene.filter((d) => d.exportiert && d.intern).map((d) => d.name))]
+  const nennt = (t) => kandidaten.some((k) => t.includes(k)) || /\\[ux]/.test(t)
+  const fremde = [...texte].filter(([p, t]) => !angebot(p) && nennt(t)).flatMap(lies)
+  const namen = internVorgaben([...eigene, ...fremde])
   return [...texte].filter(([p]) => /^pipeline\//.test(p)).flatMap(([p, t]) => stellenInternAufruf(p, t, namen))
 }
 

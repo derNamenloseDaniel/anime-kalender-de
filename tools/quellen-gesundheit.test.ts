@@ -9,6 +9,8 @@ import { fristNamen, ohneSchreiber, schreiberNamen } from '../pipeline/lib/quell
 import { fortschritt, meldeLinkCheckZwischenstand, pauseMitStand } from '../pipeline/lib/link-check-gesundheit.ts'
 
 /* --- Syntaxbaum-Leser --- */
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const fristen = fristNamen(`
   // FRISTEN = { 'kommentar': 1 }
   const ANDERE = { 'nein': 1 }

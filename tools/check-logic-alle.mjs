@@ -22,10 +22,11 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dauerZeilen, laufePool, NETZ_EXIT, NETZ_PAUSE_S } from './arbeiterpool.mjs'
 import { mitCiAnmeldung, ohneBauVariablen, ohneCiToken, ohneGeheimnisse } from './bau-umgebung.mjs'
 import { historieErgebnis } from './check-logic-historie.mjs'
+import { tempoUmgebung, waermeVor } from './lauf-tempo.mjs'
 import { pruefeVollstaendig } from './check-logic-vollstaendig.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { vorladeBasis } from './pr-basis.mjs'
@@ -42,7 +43,8 @@ if (process.argv.includes('--help') || process.argv.includes('-h')) {
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const wurzel = join(tools, '..')
-const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
+// Der Lader direkt statt `tsx/cli`: Das CLI startet je Prüfung einen zweiten Node-Prozess (gemessen 22.12.2026: rund 60 ms je Prüfung, bei 1210 Prüfungen gut 70 s).
+const tsx = pathToFileURL(createRequire(join(wurzel, 'package.json')).resolve('tsx')).href
 const teil = leseTeil(process.argv)
 const [listeArg = 'tools/check-logic-liste.txt', name = 'check:logic'] = process.argv.slice(2).filter((a, i, alle) => !a.startsWith('--') && alle[i - 1] !== '--teil')
 const mitSperre = name === 'check:logic'
@@ -122,14 +124,17 @@ const ausnahmen = ladeAusnahmen(alleDateien)
 const temp = tempLauf()
 const spurOrdner = mkdtempSync(join(tmpdir(), 'bestand-spur-'))
 
+// Nur check:logic: check:bestand läuft nach dem Bau und liest den echten Bestand.
+const tempo = mitSperre ? tempoUmgebung(temp.ordner) : {}
+
 /** Ein Auftrag je Prüfung; die Spur-Datei ist je Prüfung eigen, weil Prüfungen gleichzeitig laufen. */
 const auftraege = dateien.map((datei, i) => {
   const spurDatei = join(spurOrdner, `spur-${i}.txt`)
   return {
     befehl: process.execPath,
-    args: [tsx, datei],
+    args: ['--import', tsx, datei],
     cwd: wurzel,
-    env: temp.umgebung(umgebung(datei, ausnahmen.get(datei), spurDatei)),
+    env: { ...temp.umgebung(umgebung(datei, ausnahmen.get(datei), spurDatei)), ...tempo },
     nachher: () => (ausnahmen.has(datei) ? pruefeAusnahmeGenutzt(ausnahmen.get(datei), spurDatei) : null),
   }
 })
@@ -139,6 +144,9 @@ const geladeneBasis = vorladeBasis(gitInWurzel, process.env)
 if (geladeneBasis) console.log(`${name}: PR-Basis ${geladeneBasis.slice(0, 7)} vor den parallelen Prüfungen geladen.`)
 // PR nach zug: die Ratschen messen zusätzlich gegen die Grenzdateien auf origin/main (tools/ratsche-main.mjs); einmal laden statt sechsmal parallel.
 if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${name}: main für die Ratschen-Grenzen geladen (origin/main oder refs/ratsche/main).`)
+
+// Neben den ersten (langen) Prüfungen her, der Lauf wartet nicht darauf.
+const warm = mitSperre ? waermeVor(dateien, { wurzel, ordner: join(temp.ordner, 'vorwaermen'), lader: tsx, env: { ...temp.umgebung(umgebung('')), ...tempo } }) : null
 
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,
@@ -152,6 +160,7 @@ const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   // N-207: Eine grüne Prüfung ohne eigene Ergebniszeile bekäme im Kettenlog-Auszug (tools/pr-kettenlog.mjs) gar keine Zeile.
   stummZeile: (i) => `[${name} ${i + 1}/${dateien.length}] ${dateien[i]}: ok (Prüfung druckte keine eigene Ergebniszeile)`,
 })
+await warm
 rmSync(spurOrdner, { recursive: true, force: true })
 // Nur in der CI: Spitzenreiter der Laufzeit (Sammler-PRs brechen bei zu langer Prüfung ab, tools/quellen-pruefen.sh).
 if (process.env.CI === 'true') for (const z of dauerZeilen(dateien, sekunden)) console.log(`${name} Dauer: ${z}`)

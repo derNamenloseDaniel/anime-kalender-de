@@ -138,8 +138,12 @@ function merkeBindung(n, bind) {
   bind.merke(name.text, art, bereich)
 }
 
+// Jeder Fund braucht `toISOString` oder `toJSON` im Text; Dateien mit Escape-Schreibweisen werden immer geparst.
+const ISO_IM_TEXT = new RegExp(`${[...KOPF_ISO].join('|')}|\\\\[ux]`)
+
 /** Fundstellen `pfad:zeile` einer Quelle, eine je Vorkommen. */
 export function stellenInQuelle(pfad, text) {
+  if (!ISO_IM_TEXT.test(text)) return []
   const sf = ts.createSourceFile(pfad, text, ts.ScriptTarget.Latest, true)
   const bind = neueBindungen()
   const funde = []

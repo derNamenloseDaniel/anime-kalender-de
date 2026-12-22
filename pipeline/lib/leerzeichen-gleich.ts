@@ -7,6 +7,22 @@ export interface Fund {
   zeichen: '=' | ','
 }
 
+/** Positionen von `=` hinter Leerraum bzw. `,`, denen kein Leerraum folgt (auch in Zeichenketten und Kommentaren), aufsteigend. */
+function verdaechtig(text: string): number[] {
+  return [...text.matchAll(/(?<=\s)=(?=\S)|,(?=[^\s)\]}>])/g)].map((m) => m.index)
+}
+
+/** Liegt eine der aufsteigenden Stellen in [von, bis)? */
+function enthaelt(stellen: readonly number[], von: number, bis: number): boolean {
+  let [a, b] = [0, stellen.length]
+  while (a < b) {
+    const m = (a + b) >> 1
+    if (stellen[m]! < von) a = m + 1
+    else b = m
+  }
+  return a < stellen.length && stellen[a]! < bis
+}
+
 /**
  * Findet jedes `=` (Zuweisung, Deklaration, Standardwert), vor dem Leerraum steht und nach dem keiner folgt
  * („const x =y“, PR 2194), und jedes `,` ohne folgenden Leerraum („f(a,b)“, PR 2360). Der Syntaxbaum grenzt
@@ -14,12 +30,15 @@ export interface Fund {
  * `a="x"` haben keinen Leerraum davor; `<div a ="1"/>` wird gemeldet. Ein Komma vor einer schließenden Klammer (`[1,]`) bleibt frei.
  */
 export function findeVerschluckte(text: string, dateiname: string): Fund[] {
+  const stellen = verdaechtig(text)
+  if (stellen.length === 0) return []
   const quelle = ts.createSourceFile(dateiname, text, ts.ScriptTarget.Latest, true, dateiname.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const funde: Fund[] = []
   const besuche = (knoten: ts.Node): void => {
     if (knoten.kind === ts.SyntaxKind.EqualsToken) pruefeGleich(knoten)
     if (knoten.kind === ts.SyntaxKind.CommaToken) pruefeKomma(knoten)
-    for (const kind of knoten.getChildren(quelle)) besuche(kind)
+    // Ein Token meldet nur an einer verdächtigen Stelle: Äste ohne eine solche bleiben zu.
+    for (const kind of knoten.getChildren(quelle)) if (enthaelt(stellen, kind.pos, kind.end)) besuche(kind)
   }
   const melde = (start: number, zeichen: Fund['zeichen']): void => {
     const zeile = quelle.getLineAndCharacterOfPosition(start).line

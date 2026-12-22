@@ -1,0 +1,62 @@
+[
+  {
+    "name": "maengel-regeln.ts Endtag: alte Regel (am Endtag immer offen)",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "return (k.letzterTermin.get(t.id) ?? '') < addDays(k.heute, -1)", "ersetze": "return true" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts Endtag: Vortag zählt nicht (< → <=)",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "< addDays(k.heute, -1)", "ersetze": "<= addDays(k.heute, -1)" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts Endtag: Grenze zwei Tage statt einem",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "addDays(k.heute, -1)", "ersetze": "addDays(k.heute, -2)" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts Endtag: ohne jeden Termin als fertig",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "k.letzterTermin.get(t.id) ?? ''", "ersetze": "k.letzterTermin.get(t.id) ?? '9999'" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts Endtag: Weiche gilt für jeden anderen Tag",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "t.jpEnd !== k.heute", "ersetze": "t.jpEnd === k.heute" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts Endtag: Ende vergangen statt künftig",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "return t.jpEnd > k.heute", "ersetze": "return t.jpEnd < k.heute" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts termin-fehlt-laufend: ohne Ende kein Treffer",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (!t.jpEnd) return true", "ersetze": "if (!t.jpEnd) return false" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "maengel-regeln.ts termin-fehlt-laufend: künftiger Termin zählt nicht",
+    "aenderungen": [{ "datei": "pipeline/lib/maengel-regeln.ts", "suche": "if (k.kuenftig.has(t.id)) return false", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-regeln.ts"]
+  },
+  {
+    "name": "13-12-maengel.ts letzteTermine: nicht verdrahtet",
+    "aenderungen": [{ "datei": "pipeline/bau/13-12-maengel.ts", "suche": "letzterTermin: letzteTermine(events, heute),", "ersetze": "letzterTermin: new Map()," }],
+    "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
+  },
+  {
+    "name": "13-12-maengel.ts letzteTermine: Disc zählt mit",
+    "aenderungen": [{ "datei": "pipeline/bau/13-12-maengel.ts", "suche": "platform === 'disc' || ", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
+  },
+  {
+    "name": "13-12-maengel.ts letzteTermine: Kino zählt mit",
+    "aenderungen": [{ "datei": "pipeline/bau/13-12-maengel.ts", "suche": " || platform === 'kino'", "ersetze": "" }],
+    "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
+  },
+  {
+    "name": "13-12-maengel.ts letzteTermine: letzter Eintrag der Datei statt jüngster",
+    "aenderungen": [{ "datei": "pipeline/bau/13-12-maengel.ts", "suche": "if (date > (je.get(titleId) ?? '')) je.set(titleId, date)", "ersetze": "je.set(titleId, date)" }],
+    "tests": ["npx tsx pipeline/check-maengel-bau-lauf.ts"]
+  }
+]

@@ -5,6 +5,7 @@ import { istAusgeblieben, istKatalogstartOhneUhrzeit, markiereOhneSichtung, term
 import { erstesFreiesDatum, folgeNachOriginal } from './synchro-original.ts'
 import { istNurUntertitel } from './nur-deutsch.ts'
 import { staffelVersatz } from './staffel-versatz.ts'
+import { stapelFolgen } from './stapel-folgen.ts'
 
 /** Berliner Kalendertag eines Vermerk-Zeitpunkts (`erwartetAm`, `neuErwartet` sind UTC). */
 const vermerkTag = (zeitpunkt: string): string => toIsoDate(new Date(zeitpunkt))
@@ -358,15 +359,6 @@ function uhrzeitAusPlan(s: NonNullable<Release['schedule']>) {
 /** Die Folgenzahl am Termin; steht sie nur für die letzte gesichtete Folge, gibt es keinen Nenner. */
 function gesamtzahl(s: NonNullable<Release['schedule']>, letzte: number): { episodeCount?: number } {
   return s.episodeCountNurGesichtet ? {} : { episodeCount: letzte }
-}
-
-/**
- * Ein Stapel mit genau einer Folge und belegter Folgennummer ist eine Folge, keine Staffel: der Termin trägt die Nummer statt „1 Folge“
- * (Horizonte Staffel 4 bei RTL+ stand als „Neu bei RTL+“ ohne Folge im Kalender, 21.11.2026). Ein Takt folgt daraus nicht.
- */
-function stapelFolgen(art: Release['releaseType'], s: NonNullable<Release['schedule']>): { episode?: number; episodeCount?: number; ersteFolge?: number } {
-  if (art !== 'batch' || !s.episodeCount || !s.firstEpisodeNumber) return { episodeCount: s.episodeCount }
-  return s.episodeCount === 1 ? { episode: s.firstEpisodeNumber } : { episodeCount: s.episodeCount, ersteFolge: s.firstEpisodeNumber }
 }
 
 type Plan = NonNullable<Release['schedule']>

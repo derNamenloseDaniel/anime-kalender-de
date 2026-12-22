@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-21T05:21:33.466Z",
+  "scrapedAt": "2026-12-22T19:22:13.508Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
       "seriesId": "GYK541EPR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -126,7 +126,7 @@
       "seriesId": "GY8VJW08Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -145,7 +145,7 @@
       "seriesId": "GRP8DNZ1R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -173,7 +173,7 @@
       "seriesId": "GRVDN485R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -181,7 +181,7 @@
       "seriesId": "GR19X2G26",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -189,7 +189,7 @@
       "seriesId": "GR09X52WR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -197,7 +197,7 @@
       "seriesId": "GRZXDKNVY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -205,7 +205,7 @@
       "seriesId": "GYMGPXKVY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -716,7 +716,7 @@
       "seriesId": "GRDQNE7GY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -725,7 +725,7 @@
       "seriesId": "G649PJ0JY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -993,7 +993,7 @@
       "seriesId": "GYZXDQQ36",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -1001,7 +1001,7 @@
       "seriesId": "GR5VXQ8PR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -1047,7 +1047,7 @@
       "seriesId": "GYNVQ5PZR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -1056,7 +1056,7 @@
       "seriesId": "G6JQXP48R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -2344,7 +2344,7 @@
       "seriesId": "GYGG99WDY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -2823,7 +2823,7 @@
       "seriesId": "G64PVJGWR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -2831,7 +2831,7 @@
       "seriesId": "GYVNXMVP6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -3004,7 +3004,7 @@
       "seriesId": "GRZXD528Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -3116,7 +3116,7 @@
       "seriesId": "GRGG58V1R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -3135,7 +3135,7 @@
       "seriesId": "G6NQX5GZ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -3143,7 +3143,7 @@
       "seriesId": "GY19X1M9R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -3352,7 +3352,7 @@
       "seriesId": "GYGG92K7Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -3360,7 +3360,7 @@
       "seriesId": "GRQ40V31Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -3368,7 +3368,7 @@
       "seriesId": "GRE5KGN36",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -4860,7 +4860,7 @@
       "seriesId": "GYNQ3N8ZY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -4868,7 +4868,7 @@
       "seriesId": "GRJQ04Z3Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5520,7 +5520,7 @@
       "seriesId": "GR2PQ9K0R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5528,7 +5528,7 @@
       "seriesId": "GRGGPG93R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5629,7 +5629,7 @@
       "seriesId": "GR5V1JKGR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -5648,7 +5648,7 @@
       "seriesId": "G6MG10376",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5656,7 +5656,7 @@
       "seriesId": "G6P8918Q6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5664,7 +5664,7 @@
       "seriesId": "GRVN7ZW3Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -5683,7 +5683,7 @@
       "seriesId": "GYQ4MKDZ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -5801,7 +5801,7 @@
       "seriesId": "GR3VK50W6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5809,7 +5809,7 @@
       "seriesId": "GRDQNDVZY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -5817,7 +5817,7 @@
       "seriesId": "GR19N7DV6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -6271,7 +6271,7 @@
       "seriesId": "GRVN4W13Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -6290,7 +6290,7 @@
       "seriesId": "GR097JN7R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -7262,7 +7262,7 @@
       "seriesId": "GR79PWJ16",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -7281,7 +7281,7 @@
       "seriesId": "GRE51QMX6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -7289,7 +7289,7 @@
       "seriesId": "GJ0H7Q5X9",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -9154,7 +9154,7 @@
       "seriesId": "GY8VXP2JY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -9173,7 +9173,7 @@
       "seriesId": "G6K51X9GY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -9192,16 +9192,16 @@
       "seriesId": "G68V4NDJ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
           "name": "Junji Ito Collection",
           "staffelId": "GYZXEMJ96",
-          "folgen": 14,
+          "folgen": 13,
           "kacheln": 14,
           "deutsch": 0,
-          "fremd": 14,
+          "fremd": 13,
           "deutscheFassung": false
         }
       ]
@@ -9211,7 +9211,7 @@
       "seriesId": "GYJQVX726",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -9332,7 +9332,7 @@
       "seriesId": "GY5VEEK5Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -9537,7 +9537,7 @@
       "seriesId": "GY5VGNM0Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -9556,7 +9556,7 @@
       "seriesId": "G65VXM1P6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -9649,7 +9649,7 @@
       "seriesId": "GYNQPV08Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -9657,7 +9657,7 @@
       "seriesId": "GYX08020R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -9866,7 +9866,7 @@
       "seriesId": "GYWEK9KNY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -9874,7 +9874,7 @@
       "seriesId": "G62P48X56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -9990,7 +9990,7 @@
       "seriesId": "G3KHEVPWE",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -10242,7 +10242,7 @@
       "seriesId": "GY09XN14Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -10629,7 +10629,7 @@
       "seriesId": "GR4PVJ1WY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -11376,7 +11376,7 @@
       "seriesId": "G675N15MR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -12615,7 +12615,7 @@
       "seriesId": "G609E9EW6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -12634,15 +12634,16 @@
       "seriesId": "GR19NK216",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/nyanko-days",
       "seriesId": "G6P83KDJ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -12661,7 +12662,7 @@
       "seriesId": "GRMG8ZQZR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -12869,7 +12870,7 @@
       "seriesId": "G69PZ5PDY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -12877,8 +12878,9 @@
       "seriesId": "GYNVHNP0X",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/pandorahearts",
@@ -13056,7 +13058,7 @@
       "seriesId": "GRGGP17PR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -13363,7 +13365,7 @@
       "seriesId": "G6X0J185Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -13382,7 +13384,7 @@
       "seriesId": "GR49MWD06",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -13390,7 +13392,7 @@
       "seriesId": "G6QWDD096",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -13511,7 +13513,7 @@
       "seriesId": "GRNQ13VQR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -14426,7 +14428,7 @@
       "seriesId": "G6P8DM3Q6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -14656,7 +14658,7 @@
       "seriesId": "GYX019NPR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -14664,7 +14666,7 @@
       "seriesId": "G63V729XY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -14683,7 +14685,7 @@
       "seriesId": "G62P4MG76",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -14795,7 +14797,7 @@
       "seriesId": "G65VGXVQ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17340,7 +17342,7 @@
       "seriesId": "GY8VXQX8Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -17348,7 +17350,7 @@
       "seriesId": "GRVNPEQWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -17356,7 +17358,7 @@
       "seriesId": "GRMGDGZVR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17375,7 +17377,7 @@
       "seriesId": "G68VXG3G6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17394,15 +17396,16 @@
       "seriesId": "G67570P3R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/touken-ranbu-hanamaru",
       "seriesId": "GY5VEEK5Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17421,7 +17424,7 @@
       "seriesId": "G60914JM6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17440,7 +17443,7 @@
       "seriesId": "G63VK38ZY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -17448,7 +17451,7 @@
       "seriesId": "G1XHJVWXG",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17691,7 +17694,7 @@
       "seriesId": "G63V7KN9Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -17699,11 +17702,11 @@
       "seriesId": "G6P8DV7V6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
-          "name": "Yu-Gi-Oh! (Original Japanese Version)",
+          "name": "Season 1",
           "staffelId": "GR9P35GV6",
           "folgen": 49,
           "kacheln": 49,
@@ -17712,7 +17715,7 @@
           "deutscheFassung": false
         },
         {
-          "name": "Yu-Gi-Oh! Season 1 (Subtitled)",
+          "name": "Season 2",
           "staffelId": "GRW43P73Y",
           "folgen": 48,
           "kacheln": 48,
@@ -17721,7 +17724,7 @@
           "deutscheFassung": false
         },
         {
-          "name": "Yu-Gi-Oh! Season 1 (Subtitled)",
+          "name": "Season 3",
           "staffelId": "GS00115359JAJP",
           "folgen": 47,
           "kacheln": 47,
@@ -17730,7 +17733,7 @@
           "deutscheFassung": false
         },
         {
-          "name": "Yu-Gi-Oh! Season 1 (Subtitled)",
+          "name": "Season 4",
           "staffelId": "GS00115360JAJP",
           "folgen": 40,
           "kacheln": 40,
@@ -17739,12 +17742,21 @@
           "deutscheFassung": false
         },
         {
-          "name": "Yu-Gi-Oh! Season 1 (Subtitled)",
+          "name": "Season 5",
           "staffelId": "GS00115361JAJP",
           "folgen": 40,
           "kacheln": 40,
           "deutsch": 0,
           "fremd": 40,
+          "deutscheFassung": false
+        },
+        {
+          "name": "Capsule Monsters",
+          "staffelId": "GS00389376ENUS",
+          "folgen": 12,
+          "kacheln": 12,
+          "deutsch": 0,
+          "fremd": 12,
           "deutscheFassung": false
         }
       ]
@@ -17754,7 +17766,7 @@
       "seriesId": "G62P107J6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17782,11 +17794,11 @@
       "seriesId": "GY8V1ED9Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
-          "name": "Yu-Gi-Oh! GX Season 1 (English Dub)",
+          "name": "Season 1 (Original Japanese Version)",
           "staffelId": "GRJQVGPVY",
           "folgen": 52,
           "kacheln": 52,
@@ -17795,7 +17807,7 @@
           "deutscheFassung": false
         },
         {
-          "name": "Yu-Gi-Oh! GX Season 2 (English Dub)",
+          "name": "Season 2 (Original Japanese Version)",
           "staffelId": "GS00116619JAJP",
           "folgen": 52,
           "kacheln": 52,
@@ -17804,7 +17816,7 @@
           "deutscheFassung": false
         },
         {
-          "name": "Yu-Gi-Oh! GX Season 3 (English Dub)",
+          "name": "Season 3 (Original Japanese Version)",
           "staffelId": "GS00116620ENUS",
           "folgen": 1,
           "kacheln": 1,
@@ -17967,7 +17979,7 @@
       "seriesId": "GXJHM3P19",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -17986,7 +17998,7 @@
       "seriesId": "GRE5KE7P6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -18189,7 +18201,7 @@
       "seriesId": "G4PH0WXD1",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -18383,7 +18395,7 @@
       "seriesId": "G6QWDD096",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -18837,7 +18849,7 @@
       "seriesId": "G6WEK0026",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -20906,7 +20918,7 @@
       "seriesId": "GR75Z5KKY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -20914,7 +20926,7 @@
       "seriesId": "GRGGJWD2R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -20922,7 +20934,7 @@
       "seriesId": "GRMGDGZVR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -20941,7 +20953,7 @@
       "seriesId": "GRW4DXNEY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -22566,8 +22578,9 @@
       "seriesId": "G6DQN4K8R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/armed-girls-machiavellism/episode-13-799297?ssid=385722",
@@ -22673,19 +22686,20 @@
       "seriesId": "GVDHX8JD2",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/beautiful-bones-sakurakos-investigation-",
       "seriesId": "G6WE21DG6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
-          "name": "Beautiful Bones - Sakurako's Investigation: Season 1",
+          "name": "Beautiful Bones -Sakurako's Investigation-",
           "staffelId": "G6GG98116",
           "folgen": 12,
           "kacheln": 12,
@@ -22772,7 +22786,7 @@
     {
       "url": "https://www.crunchyroll.com/beauty-water/beauty-water-unbekannt-859030",
       "quelle": "api",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "404 - Seite nicht gefunden"
     },
@@ -22930,7 +22944,7 @@
       "seriesId": "GRE5K3NQ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -22958,7 +22972,7 @@
       "seriesId": "GRVNZK5PY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -22995,7 +23009,7 @@
       "seriesId": "GRVNZK5PY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23032,7 +23046,7 @@
       "seriesId": "G649J4XPY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23069,7 +23083,7 @@
       "seriesId": "GYG5NDJDY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23077,15 +23091,16 @@
       "seriesId": "GY8VXXP4Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/aesthetica-of-a-rogue-hero",
       "seriesId": "GRP8ZQP1R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23093,7 +23108,7 @@
       "seriesId": "G5PHNMW59",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23112,7 +23127,7 @@
       "seriesId": "GRQWJWPGR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23120,7 +23135,7 @@
       "seriesId": "GKEH2G440",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23128,7 +23143,7 @@
       "seriesId": "GRWE8K5MR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23147,7 +23162,7 @@
       "seriesId": "GY49PW7QR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23396,7 +23411,7 @@
       "seriesId": "G5PHNMW9N",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23415,7 +23430,7 @@
       "seriesId": "GT00378122",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23434,7 +23449,7 @@
       "seriesId": "GR9PXZ3J6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23442,7 +23457,7 @@
       "seriesId": "GDKHZEDPM",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -23480,15 +23495,16 @@
       "seriesId": "G60X4P8GR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/astra-lost-in-space",
       "seriesId": "GMEHMEWZM",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -23999,7 +24015,7 @@
       "seriesId": "G69PXP1EY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -24054,7 +24070,7 @@
       "seriesId": "G65V1GV06",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -24062,15 +24078,16 @@
       "seriesId": "GRGGZD4WR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/big-fish-begonia",
       "seriesId": "GQWH0MP82",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -24078,15 +24095,16 @@
       "seriesId": "GG5H5X0K0",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/black-blood-brothers",
       "seriesId": "GYX05GE8R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -24297,7 +24315,7 @@
       "seriesId": "GYWEQW20Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -24316,7 +24334,7 @@
       "seriesId": "GYWEQW20Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -24335,8 +24353,9 @@
       "seriesId": "GRK5Z4P96",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/blackfox",
@@ -24472,7 +24491,7 @@
       "seriesId": "GYJ0J3M06",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -24480,7 +24499,7 @@
       "seriesId": "GR5VXQ8PR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -24574,7 +24593,7 @@
       "seriesId": "GRK5VPPW6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -24582,7 +24601,7 @@
       "seriesId": "GP5HJ85ED",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -24610,15 +24629,16 @@
       "seriesId": "GY1XKZ37Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/case-file-n221-kabukicho",
       "seriesId": "GG5H5X35K",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -25146,7 +25166,7 @@
       "seriesId": "GYZX2XE46",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -25174,23 +25194,25 @@
       "seriesId": "G69PZV9VY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/chobits",
       "seriesId": "G9VHN97K8",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/chrono-crusade",
       "seriesId": "GYGGXP7EY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -25198,7 +25220,7 @@
       "seriesId": "G6P5M4156",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -25584,8 +25606,9 @@
       "seriesId": "GRMEKVG8Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/code-geass",
@@ -26017,7 +26040,7 @@
       "seriesId": "GJ0H7Q8W3",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26025,7 +26048,7 @@
       "seriesId": "G4PH0WZ5E",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26033,15 +26056,16 @@
       "seriesId": "GKEH2GQJ5",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/coyote-ragtime-show",
       "seriesId": "GYX0DW78R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26049,7 +26073,7 @@
       "seriesId": "G6QWGNN76",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26057,7 +26081,7 @@
       "seriesId": "GR3V5EK46",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26065,7 +26089,7 @@
       "seriesId": "GR75N43MY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26073,7 +26097,7 @@
       "seriesId": "G61X24PZ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -26092,7 +26116,7 @@
       "seriesId": "GYEX5E1G6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26100,7 +26124,7 @@
       "seriesId": "GRX02EZ06",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26108,8 +26132,9 @@
       "seriesId": "G6GGXKNE6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/deca-dence",
@@ -26606,7 +26631,7 @@
       "seriesId": "GYVNPX3D6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26614,7 +26639,7 @@
       "seriesId": "G609GE8M6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -26660,7 +26685,7 @@
       "seriesId": "GVDHX83V7",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -26688,15 +26713,16 @@
       "seriesId": "GR1XHVEZQ",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/digimon-adventure-tri",
       "seriesId": "G6NQX5GZ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26797,7 +26823,7 @@
       "seriesId": "GYZXDZGX6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -26898,7 +26924,7 @@
       "seriesId": "G679D84KY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -26907,7 +26933,7 @@
           "folgen": 12,
           "kacheln": 12,
           "deutsch": 0,
-          "fremd": 11,
+          "fremd": 12,
           "deutscheFassung": false
         }
       ]
@@ -27093,8 +27119,9 @@
       "seriesId": "G5PHNM77K",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/dr-stone",
@@ -27802,7 +27829,7 @@
       "seriesId": "GYXM79M56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -27821,7 +27848,7 @@
       "seriesId": "G63V7VN4Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -27840,7 +27867,7 @@
       "seriesId": "GY8DDD58Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -27848,7 +27875,7 @@
       "seriesId": "G4PH0WEZP",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -27856,7 +27883,7 @@
       "seriesId": "GYW4455K6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -27878,7 +27905,7 @@
       "seriesId": "GYQ42D876",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -29383,7 +29410,7 @@
       "seriesId": "GR24JZ886",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -30424,7 +30451,7 @@
       "seriesId": "GRDQV2VWY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -30535,7 +30562,7 @@
       "seriesId": "GRDQE71GY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -30922,7 +30949,7 @@
       "seriesId": "G6VN78NXR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -30930,8 +30957,9 @@
       "seriesId": "G65VQD2D6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/fushigi-yugi-ova",
@@ -30957,7 +30985,7 @@
       "seriesId": "G68DVV2G6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -31115,7 +31143,7 @@
       "seriesId": "G9VHN9P7W",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -31134,7 +31162,7 @@
       "seriesId": "G6VDMN306",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -31588,15 +31616,16 @@
       "seriesId": "GYJQGMNX6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/gosick",
       "seriesId": "GYG5GW91Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -31604,7 +31633,7 @@
       "seriesId": "GZJH3D0N5",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -31612,15 +31641,16 @@
       "seriesId": "GY197VD9R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/gunslinger-girl",
       "seriesId": "GYZX14J96",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -31628,7 +31658,7 @@
       "seriesId": "GR9P7JMV6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -31647,7 +31677,7 @@
       "seriesId": "GYX0PN4MR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -31655,8 +31685,9 @@
       "seriesId": "G79H23XN2",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/haikyu",
@@ -34311,15 +34342,16 @@
       "seriesId": "GR9PVW336",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/heat-guy-j",
       "seriesId": "GR75391ZY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -34327,7 +34359,7 @@
       "seriesId": "GR79V3VN6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -34335,7 +34367,7 @@
       "seriesId": "G649DPXQY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -34343,7 +34375,7 @@
       "seriesId": "GYWEQ4Q3Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -34543,7 +34575,7 @@
       "seriesId": "G4PH0WXEM",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -34580,7 +34612,7 @@
       "seriesId": "G9VHN9P43",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -34768,7 +34800,7 @@
       "seriesId": "G1XHJV3MV",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -35038,15 +35070,16 @@
       "seriesId": "G6P585256",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/id-invaded",
       "seriesId": "G79H230GE",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -35270,7 +35303,7 @@
       "seriesId": "G6Q9GGE26",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -35539,7 +35572,7 @@
       "seriesId": "G9VHN9PDW",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -35685,7 +35718,7 @@
       "seriesId": "G6NQ3DZX6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -35693,7 +35726,7 @@
       "seriesId": "GR8DN7N7R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -36765,7 +36798,7 @@
       "seriesId": "GRDV0019R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -37177,7 +37210,7 @@
     {
       "url": "https://www.crunchyroll.com/de/jungle-emperor-leo",
       "quelle": "api",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     {
@@ -37185,16 +37218,16 @@
       "seriesId": "G68V4NDJ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
           "name": "Junji Ito Collection",
           "staffelId": "GYZXEMJ96",
-          "folgen": 14,
+          "folgen": 13,
           "kacheln": 14,
           "deutsch": 0,
-          "fremd": 14,
+          "fremd": 13,
           "deutscheFassung": false
         }
       ]
@@ -37240,7 +37273,7 @@
       "seriesId": "G68D2DQW6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -37707,7 +37740,7 @@
       "seriesId": "GRE5KE7P6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -37715,7 +37748,7 @@
       "seriesId": "GZJH3D0VK",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -37723,7 +37756,7 @@
       "seriesId": "GEXH3W859",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -38409,7 +38442,7 @@
       "seriesId": "G62P48X56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -38417,7 +38450,7 @@
       "seriesId": "G62P48X56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -38425,7 +38458,7 @@
       "seriesId": "G62P48X56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -38433,7 +38466,7 @@
       "seriesId": "G62P48X56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -38441,7 +38474,7 @@
       "seriesId": "G62P48X56",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -39619,7 +39652,7 @@
       "seriesId": "G8DHV79M5",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -39809,7 +39842,7 @@
       "seriesId": "GW4HM750E",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -39970,7 +40003,7 @@
       "seriesId": "GR4PX80WY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -40937,7 +40970,7 @@
       "seriesId": "G63KKJVW6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -40945,7 +40978,7 @@
       "seriesId": "G24H1N3MP",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -44364,7 +44397,7 @@
       "seriesId": "GR9VG8KE6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45352,7 +45385,7 @@
       "seriesId": "G69PZ5PDY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45360,7 +45393,7 @@
       "seriesId": "G5PHNMW8E",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45760,15 +45793,16 @@
       "seriesId": "G60XNWQVR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/phoenix",
       "seriesId": "G64PE3D0R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45776,7 +45810,7 @@
       "seriesId": "G63VX0WXY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45784,7 +45818,7 @@
       "seriesId": "G5PHNM7M1",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45792,7 +45826,7 @@
       "seriesId": "G6GGZQ5W6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -45800,8 +45834,9 @@
       "seriesId": "GMEHME59W",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/psycho-pass",
@@ -46230,15 +46265,16 @@
       "seriesId": "G65V4P4K6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "404 - Seite nicht gefunden"
     },
     {
       "url": "https://www.crunchyroll.com/de/pumpkin-scissors",
       "seriesId": "G675N0DZR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -46246,7 +46282,7 @@
       "seriesId": "G65V1MND6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48094,7 +48130,7 @@
       "seriesId": "GRK52WP96",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48139,7 +48175,7 @@
       "seriesId": "GYZXG2146",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48175,8 +48211,9 @@
       "seriesId": "G6ZXM399R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/saga-of-tanya-the-evil",
@@ -48394,15 +48431,16 @@
       "seriesId": "GYJ0X8Q26",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/samurai-7",
       "seriesId": "G6DK0K8KR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48410,7 +48448,7 @@
       "seriesId": "GRE5M12P6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48418,7 +48456,7 @@
       "seriesId": "GP5HJ8EPW",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48426,15 +48464,16 @@
       "seriesId": "GDKHZEP41",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://www.crunchyroll.com/de/scrapped-princess",
       "seriesId": "G63VXDXNY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -48758,7 +48797,7 @@
       "seriesId": "G0XHWM1JP",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -49126,7 +49165,7 @@
       "seriesId": "G0XHWM52V",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -49291,7 +49330,7 @@
       "seriesId": "G0XHWM577",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -49299,7 +49338,7 @@
       "seriesId": "G1XHJV08M",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -49768,7 +49807,7 @@
       "seriesId": "G1XHJV3P3",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -50300,7 +50339,7 @@
       "seriesId": "G24H1NJQ2",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -51953,7 +51992,7 @@
       "seriesId": "G4PH0WJ7Z",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -147627,7 +147666,7 @@
       "seriesId": "GRE5K3NQ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147636,7 +147675,7 @@
       "seriesId": "G649GP1JY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147654,7 +147693,7 @@
       "seriesId": "GRWE20Z3R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "404 - Seite nicht gefunden"
     },
@@ -147663,7 +147702,7 @@
       "seriesId": "GYDQN15K6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147672,7 +147711,7 @@
       "seriesId": "GYK5X1NGR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147681,7 +147720,7 @@
       "seriesId": "G6758GW4R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147690,7 +147729,7 @@
       "seriesId": "GRDQV79DY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147699,7 +147738,7 @@
       "seriesId": "GRGG9PN7R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
@@ -147708,7 +147747,7 @@
       "seriesId": "G649G581Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -147727,14 +147766,14 @@
       "seriesId": "GRQ49W9GY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/hamatora",
       "quelle": "api",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "404 - Seite nicht gefunden"
     },
@@ -147923,7 +147962,7 @@
     {
       "url": "http://www.crunchyroll.com/de/kite-liberator",
       "quelle": "api",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "404 - Seite nicht gefunden"
     },
@@ -147968,7 +148007,7 @@
       "seriesId": "GYNQJ8GXY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -148014,64 +148053,72 @@
       "seriesId": "GRVN3JJ0Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/orange",
       "seriesId": "GRVNXW75Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/relife",
       "seriesId": "GY5VE008Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/rokka",
       "seriesId": "GRVNEXKXY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/samurai-pizza-cats",
       "seriesId": "GYE5KDZPR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/school-live",
       "seriesId": "G609GQ4P6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/shamanic-princess",
       "seriesId": "GYDQV3D96",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/sherlock-hound",
       "seriesId": "GYX0JEW3R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/sin-the-movie",
@@ -148084,8 +148131,9 @@
       "seriesId": "GY759JK36",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/sound-euphonium",
@@ -148224,7 +148272,7 @@
       "seriesId": "GRNQPEGWR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -148237,7 +148285,7 @@
           "deutscheFassung": false
         },
         {
-          "name": "Season 01 (Uncensored Version)",
+          "name": "Season 1 (Uncensored Version)",
           "staffelId": "GY8V18EWY",
           "folgen": 13,
           "kacheln": 13,
@@ -148250,7 +148298,7 @@
     {
       "url": "http://www.crunchyroll.com/de/the-knight-in-the-area",
       "quelle": "api",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "nichtVerfuegbar": true,
       "fehler": "404 - Seite nicht gefunden"
     },
@@ -148259,55 +148307,61 @@
       "seriesId": "G619QQK7Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/to-love-ru",
       "seriesId": "GY2PE557Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/to-love-ru-darkness",
       "seriesId": "GRZXD91VY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/toradora",
       "seriesId": "G6P8PXJW6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/triage-x",
       "seriesId": "GY190XZER",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/tsukigakirei",
       "seriesId": "G6X0QPK8Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/twocar",
       "seriesId": "GY2PQNPMY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -148315,23 +148369,25 @@
       "seriesId": "GRZX4G03Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "http://www.crunchyroll.com/de/yuuna-and-the-haunted-hot-springs",
       "seriesId": "G68DV8D46",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
-      "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
+      "geprueftAm": "2026-12-22",
+      "nichtVerfuegbar": true,
+      "fehler": "Leider sind die Videos dieser Serie nicht mehr verfügbar."
     },
     {
       "url": "https://beta.crunchyroll.com/de/series/G6DQN9KGR/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon",
       "seriesId": "G6DQN9KGR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150059,7 +150115,7 @@
       "seriesId": "GR5VXQ8PR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150197,7 +150253,7 @@
       "seriesId": "GR5VXQ8PR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150243,7 +150299,7 @@
       "seriesId": "G63V7VN4Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150281,7 +150337,7 @@
       "seriesId": "GR9P7JMV6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150354,7 +150410,7 @@
       "seriesId": "G6K51X9GY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150392,16 +150448,16 @@
       "seriesId": "G68V4NDJ6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
           "name": "Junji Ito Collection",
           "staffelId": "GYZXEMJ96",
-          "folgen": 14,
+          "folgen": 13,
           "kacheln": 14,
           "deutsch": 0,
-          "fremd": 14,
+          "fremd": 13,
           "deutscheFassung": false
         }
       ]
@@ -150428,7 +150484,7 @@
     {
       "url": "http://www.crunchyroll.com/mobile-suit-gundam-wing-endless-waltz/mobile-suit-gundam-wing-endless-waltz-gundam-wing-endless-waltz-732801",
       "quelle": "api",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     {
@@ -150493,7 +150549,7 @@
       "seriesId": "G63V729XY",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150512,7 +150568,7 @@
       "seriesId": "G68VXG3G6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150531,7 +150587,7 @@
       "seriesId": "G60914JM6",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150615,7 +150671,7 @@
       "seriesId": "G5PHNMW59",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150634,7 +150690,7 @@
       "seriesId": "GRWE8K5MR",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150653,7 +150709,7 @@
       "seriesId": "G5PHNMW9N",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150771,7 +150827,7 @@
       "seriesId": "GDKHZEDPM",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150790,7 +150846,7 @@
       "seriesId": "GYWEQW20Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150809,7 +150865,7 @@
       "seriesId": "GXJHM3P19",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -150828,7 +150884,7 @@
       "seriesId": "GP5HJ85ED",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -165364,7 +165420,7 @@
       "seriesId": "GYGGPD73Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -165372,7 +165428,7 @@
       "seriesId": "GRVDN485R",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-22",
       "fehler": "Content-API kennt keine Staffel zu dieser Kennung"
     },
     {
@@ -166281,7 +166337,7 @@
       "seriesId": "GR75Q020Y",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-11-23",
+      "geprueftAm": "2026-12-22",
       "deutschImAngebot": false,
       "staffeln": [
         {
@@ -166341,8 +166397,8 @@
         {
           "name": "Season 7",
           "staffelId": "GS00363312JAJP",
-          "folgen": 29,
-          "kacheln": 29,
+          "folgen": 30,
+          "kacheln": 30,
           "deutsch": 0,
           "fremd": 0,
           "deutscheFassung": false

@@ -16,3 +16,5 @@ Punkte es noch anfassen (Skill `neue-prompts-einordnen`).
 **Beginnt Daniel mit „Diskussion:“, wird nur besprochen; markiert er einen Absatz mit „[discuss]“, gilt das nur für diesen Absatz, unmarkierte Teile derselben Nachricht sind Auftrag (15.11.2026)** — kein Task, kein Agent, kein Eintrag, bis er „machen“ sagt (26.10.2026); ebenso, wenn er nach meiner Meinung fragt („oder was denkst du“) — erst Meinung, dann auf „machen“ warten (12.11.2026). **Eine Warum-Frage ist eine Frage, kein Auftrag** — außer die Antwort braucht Datenanalyse oder es sieht nach einem Fehler aus: dann Task, Queue, delegieren (Daniel, 11.10.2026). Antworten, nicht umbauen — außer etwas ist
 nachweislich kaputt; ein naheliegender Umbau steht als ein Satz am Ende. „Ja, aber erklär …" ist
 erst nach der Erklärung ein Ja.
+
+**Beantworteter F-Punkt zuerst weg (Daniel, 22.12.2026, F188):** Der erste Werkzeugaufruf räumt Jetzt-Datei (nach `jetzt/archiv/`) und Zeile in `stand.md` weg, dann `sync.mjs hoch`; erst danach die Aktion, auch mitten in anderer Arbeit.

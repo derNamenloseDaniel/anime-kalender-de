@@ -3,6 +3,7 @@ import { type Title, type Release } from '../../shared/types.ts'
 import { amazonAdresseRichten } from '../lib/amazon-adresse.ts'
 import { ladeTrailerHand } from '../lib/trailer-hand.ts'
 import { richtePrimeWege } from './13-1-prime-richten.ts'
+import { kanalAusHandtermin } from './kanal-aus-handtermin.ts'
 import { richteTerminAdressen } from './13-1-termin-adressen.ts'
 import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
 import { kanaeleJeSeite } from './13-1-prime-kanal-abos.ts'
@@ -87,6 +88,8 @@ export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdre
 
   setzeJoynFenster(allTitles, releases)
   let gerichtet = richtePrimeWege(allTitles, kanalJeAdresse)
+  const ausTermin = kanalAusHandtermin(allTitles, releases)
+  if (ausTermin.length) log(`${ausTermin.length} Prime-Wege tragen den Kanal ihrer Handtermine: ${ausTermin.join(', ')}`)
   const amazon = richteAmazonWege(allTitles)
   gerichtet += amazon.gerichtet
   const kanalBenannt = amazon.kanalBenannt

@@ -20,8 +20,8 @@
     "tests": ["npx tsx pipeline/check-cours-teile.ts"]
   },
   {
-    "name": "shared/cours.ts:30 geteilter Cours sagt „ohne Pause“",
-    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "c.art === 'geteilt' ?", "ersetze": "c.art !== 'geteilt' ?", "zeile": 30 }],
+    "name": "shared/cours.ts:40 geteilter Cours sagt „ohne Pause“",
+    "aenderungen": [{ "datei": "shared/cours.ts", "suche": "c.art === 'geteilt' ?", "ersetze": "c.art !== 'geteilt' ?", "zeile": 40 }],
     "tests": ["npx tsx pipeline/check-cours-teile.ts"]
   },
   {

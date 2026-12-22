@@ -10,12 +10,32 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { main } from './uhr-in-tests.mjs'
 
 const tools = dirname(fileURLToPath(import.meta.url))
 const werkzeug = join(tools, 'uhr-in-tests.mjs')
 const ordner = mkdtempSync(join(tmpdir(), 'uhr-in-tests-'))
 
-const lauf = (quelle, grenzen, ...optionen) => spawnSync(process.execPath, [werkzeug, '--quelle', quelle, '--grenzen', grenzen, ...optionen], { encoding: 'utf8', windowsHide: true })
+const prozess = (quelle, grenzen, ...optionen) => spawnSync(process.execPath, [werkzeug, '--quelle', quelle, '--grenzen', grenzen, ...optionen], { encoding: 'utf8', windowsHide: true, timeout: 60_000 })
+
+/**
+ * Derselbe Aufruf im eigenen Prozess (22.12.2026): `main()` liest `process.argv` und liefert den Exit-Code. Ein Kind je Fall lud jedes Mal Node und
+ * TypeScript neu; der Test hielt damit im Deploy den längsten Teil von `check:workflows` auf. Die Kommandozeile selbst prüfen die Fälle mit `prozess`.
+ */
+function lauf(quelle, grenzen, ...optionen) {
+  const vorher = { argv: process.argv, log: console.log, error: console.error }
+  const ausgabe = { stdout: '', stderr: '' }
+  process.argv = [process.execPath, werkzeug, '--quelle', quelle, '--grenzen', grenzen, ...optionen]
+  console.log = (text) => { ausgabe.stdout += `${text}\n` }
+  console.error = (text) => { ausgabe.stderr += `${text}\n` }
+  try {
+    return { status: main(), ...ausgabe }
+  } finally {
+    process.argv = vorher.argv
+    console.log = vorher.log
+    console.error = vorher.error
+  }
+}
 const git = (wurzel, ...args) => spawnSync('git', ['-C', wurzel, ...args], { encoding: 'utf8', windowsHide: true })
 
 function schreibe(wurzel, dateien) {
@@ -200,6 +220,11 @@ try {
   assert.equal(lauf(baum('grund', grund), grenzen(1)).status, 0, 'genau an der Grenze grün')
   assert.equal(lauf(baum('grund', grund), grenzen(2)).status, 0, 'unter der Grenze grün')
   assert.equal(lauf(baum('grund', grund), grenzen(0)).status, 1, 'ein Vorkommen über der Grenze rot')
+  // Die Kommandozeile als echter Prozess: gleicher Exit-Code und gleiche Ausgabe wie `main()` im eigenen Prozess, grün, rot und mit --liste.
+  for (const [n, soll, ...optionen] of [[1, 0], [0, 1], [99, 0, '--liste']]) {
+    const kind = prozess(baum('grund', grund), grenzen(n), ...optionen)
+    assert.deepEqual([kind.status, kind.stdout, kind.stderr], [soll, ...['stdout', 'stderr'].map((k) => lauf(baum('grund', grund), grenzen(n), ...optionen)[k])], `Prozess wie main(): Grenze ${n} ${optionen}`)
+  }
   const kaputt = join(ordner, 'kaputt.json')
   writeFileSync(kaputt, '{}')
   assert.equal(lauf(baum('grund', grund), kaputt).status, 1, 'Grenzdatei ohne Zahl: rot statt stillschweigend 0')

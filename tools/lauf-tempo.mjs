@@ -9,14 +9,20 @@ import { pathToFileURL } from 'node:url'
 
 /**
  * - `NODE_COMPILE_CACHE`: Node legt den Bytecode geladener Module ab; der nächste Prozess übersetzt sie nicht neu.
- * - `AK_ARCHIV_SPEICHER`: Auszug aus den 17.590 Archivseiten von aniSearch (pipeline/lib/archiv-zwischenspeicher.ts).
+ * - `AK_LAUF_SPEICHER`: Auszüge aus den 17.590 Archivseiten von aniSearch und große YAML-Dateien (pipeline/lib/lauf-speicher.ts).
  * - `AK_PAUSE_HOECHSTENS_MS`: Die Höflichkeitspausen der Sammler (`sleep`, pipeline/lib/util.ts) laufen in Prüfungen gegen Attrappen, niemand wird geschont.
  */
 export const tempoUmgebung = (ordner) => ({
   NODE_COMPILE_CACHE: join(ordner, 'node-compile-cache'),
-  AK_ARCHIV_SPEICHER: join(ordner, 'archiv-speicher'),
+  AK_LAUF_SPEICHER: join(ordner, 'lauf-speicher'),
   AK_PAUSE_HOECHSTENS_MS: '5',
 })
+
+/**
+ * Jungspeicher von V8 gleich groß statt ab 1 MB wachsend: weniger Müllsammlungen beim Lesen großer Dateien (gemessen 22.12.2026: 12 bis 15 % weniger
+ * CPU-Zeit bei den langen Prüfungen, kurze unverändert). In `NODE_OPTIONS` erlaubt Node den Schalter nicht, darum als Argument.
+ */
+export const NODE_SCHALTER = ['--min-semi-space-size=16', '--max-semi-space-size=32']
 
 /** Unter dieser Zahl lohnt das Vorwärmen nicht (Einzelläufe, Kulissen der Tests). */
 export const VORWAERMEN_AB = 50
@@ -42,7 +48,7 @@ export function waermeVor(dateien, { wurzel, ordner, lader, env }) {
   writeFileSync(leer, 'export {}\n')
   writeFileSync(alle, sammelimport(dateien, wurzel, leer))
   return new Promise((fertig) => {
-    const kind = spawn(process.execPath, ['--import', lader, alle], { cwd: wurzel, env, stdio: 'ignore', timeout: FRIST_MS, killSignal: 'SIGKILL', windowsHide: true })
+    const kind = spawn(process.execPath, [...NODE_SCHALTER, '--import', lader, alle], { cwd: wurzel, env, stdio: 'ignore', timeout: FRIST_MS, killSignal: 'SIGKILL', windowsHide: true })
     kind.on('error', () => fertig())
     kind.on('close', () => fertig())
   })

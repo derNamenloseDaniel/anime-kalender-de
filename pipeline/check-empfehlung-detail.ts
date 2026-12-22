@@ -99,3 +99,5 @@ if (verletzt > 0) {
   process.exit(1)
 }
 console.log('\nEmpfehlung (Detail): Handlung ganz und zuletzt, Kopf ohne Zeiger, nur der Zurück-Knopf in Ordnung')
+// Alles ist geprüft; ohne Ende hielten offene Zeitgeber der App (Neuversuche beim Laden) den Prozess noch drei bis fünf Sekunden offen.
+process.exit(0)

@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { NODE_SCHALTER } from './lauf-tempo.mjs'
 import { ratscheExit, wirksamOderNull } from './ratsche-main.mjs'
 
 const REPO = resolve(import.meta.dirname, '..')
@@ -89,7 +90,7 @@ function stapel(dateien, hoechstens = 24_000) {
 
 function eslintLauf(wurzel, konfig, dateien) {
   const eslint = join(REPO, 'node_modules/eslint/bin/eslint.js')
-  const lauf = spawnSync(process.execPath, [eslint, '-c', konfig, '-f', 'json', ...dateien], {
+  const lauf = spawnSync(process.execPath, [...NODE_SCHALTER, eslint, '-c', konfig, '-f', 'json', ...dateien], {
     cwd: wurzel,
     encoding: 'utf8',
     maxBuffer: 1 << 28,

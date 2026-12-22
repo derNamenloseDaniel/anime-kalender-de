@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import type { Kante, Namen } from '../bau/anisearch-reihen.ts'
 import { ARCHIV_SEITEN, leseSeite } from './anisearch-relationen.ts'
-import { ausArchiv } from './archiv-zwischenspeicher.ts'
+import { ausArchiv } from './lauf-speicher.ts'
 
 type Beziehungen = { kanten: Kante[]; namen: Namen; mitSeite: Set<number> }
 

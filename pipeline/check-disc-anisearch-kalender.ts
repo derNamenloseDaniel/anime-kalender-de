@@ -92,3 +92,5 @@ if (verletzt) {
   process.exit(1)
 }
 console.log('check-disc-anisearch-kalender: alle Zusicherungen erfüllt')
+// Alles ist geprüft; ohne Ende hielten offene Zeitgeber der App (Neuversuche beim Laden) den Prozess noch drei bis fünf Sekunden offen.
+process.exit(0)

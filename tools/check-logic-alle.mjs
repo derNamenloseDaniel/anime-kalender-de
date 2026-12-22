@@ -26,7 +26,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dauerZeilen, laufePool, NETZ_EXIT, NETZ_PAUSE_S } from './arbeiterpool.mjs'
 import { mitCiAnmeldung, ohneBauVariablen, ohneCiToken, ohneGeheimnisse } from './bau-umgebung.mjs'
 import { historieErgebnis } from './check-logic-historie.mjs'
-import { tempoUmgebung, waermeVor } from './lauf-tempo.mjs'
+import { NODE_SCHALTER, tempoUmgebung, waermeVor } from './lauf-tempo.mjs'
 import { pruefeVollstaendig } from './check-logic-vollstaendig.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { vorladeBasis } from './pr-basis.mjs'
@@ -132,7 +132,7 @@ const auftraege = dateien.map((datei, i) => {
   const spurDatei = join(spurOrdner, `spur-${i}.txt`)
   return {
     befehl: process.execPath,
-    args: ['--import', tsx, datei],
+    args: [...NODE_SCHALTER, '--import', tsx, datei],
     cwd: wurzel,
     env: { ...temp.umgebung(umgebung(datei, ausnahmen.get(datei), spurDatei)), ...tempo },
     nachher: () => (ausnahmen.has(datei) ? pruefeAusnahmeGenutzt(ausnahmen.get(datei), spurDatei) : null),

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { ARCHIV_SEITEN } from './anisearch-relationen.ts'
-import { ausArchiv } from './archiv-zwischenspeicher.ts'
+import { ausArchiv } from './lauf-speicher.ts'
 import { SCHLAGWORT_LISTE, SCHLAGWORT_MAX } from '../../shared/schlagworte.ts'
 
 /**

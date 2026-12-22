@@ -1,5 +1,5 @@
 /**
- * Zwei Bremsen von tsx in Läufen mit vielen Prozessen (22.12.2026). Geladen per `NODE_OPTIONS=--require` über tools/sperre-umgebung.mjs, also nur in
+ * Drei Bremsen beim Start in Läufen mit vielen Prozessen (22.12.2026). Geladen per `NODE_OPTIONS=--require` über tools/sperre-umgebung.mjs, also nur in
  * check:logic und tests-alle samt deren Unterprozessen. Nur Tempo: Ohne diese Datei laufen dieselben Programme mit demselben Ergebnis.
  */
 const fs = require('node:fs')
@@ -39,7 +39,9 @@ fs.promises.unlink = async function (ziel) {
 const CLI = /[\\/]node_modules[\\/]tsx[\\/]dist[\\/]cli\.mjs$/
 const [, start = '', skript = ''] = process.argv
 
-if (registerHooks && CLI.test(start) && skript && !skript.startsWith('-')) {
+const direktStart = CLI.test(start) && skript !== '' && !skript.startsWith('-')
+
+if (registerHooks && direktStart) {
   const cli = pathToFileURL(fs.realpathSync(start)).href
   const direkt = `
     import './loader.mjs'
@@ -51,5 +53,22 @@ if (registerHooks && CLI.test(start) && skript && !skript.startsWith('-')) {
   `
   registerHooks({
     load: (url, kontext, weiter) => (url === cli ? { format: 'module', source: direkt, shortCircuit: true } : weiter(url, kontext)),
+  })
+}
+
+/*
+ * 3. `import ts from 'typescript'`: Vor dem Laden durchsucht Node die 9 MB nach Exportnamen (gemessen: 780 statt 390 ms je Prozess). Alle Aufrufer nehmen nur
+ * den Standardexport; der Import bekommt darum ein Modul, das genau ihn über `require` weiterreicht. `require('typescript')` selbst bleibt unberührt.
+ * Nur in Prozessen mit tsx-Lader: Der setzt selbst `registerHooks`. In reinem Node bräche ein Haken jedes Skript, das `module.register` nutzt
+ * (Node 22: „loadSync is not a function“, tools/datenqualitaet-messen.mjs).
+ */
+const mitTsx = direktStart || process.execArgv.some((a) => a === 'tsx' || /[\\/]node_modules[\\/]tsx[\\/]/.test(a))
+const TYPESCRIPT = /\/node_modules\/typescript\/lib\/typescript\.js$/
+if (registerHooks && mitTsx) {
+  registerHooks({
+    load(url, kontext, weiter) {
+      if (!TYPESCRIPT.test(url) || !kontext.conditions?.includes('import')) return weiter(url, kontext)
+      return { format: 'module', source: "import { createRequire } from 'node:module'\nexport default createRequire(import.meta.url)('./typescript.js')\n", shortCircuit: true }
+    },
   })
 }

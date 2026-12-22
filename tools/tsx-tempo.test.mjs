@@ -72,6 +72,32 @@ if (art === 'sieben') process.exit(7)
   assert.equal(eltern(['skript.ts']), process.pid, 'mit Vorlader läuft das Skript ohne zweiten Prozess')
   assert.notEqual(eltern(['--no-warnings', 'skript.ts']), process.pid, 'mit einem Schalter übernimmt das echte CLI')
 
+  // --- typescript: derselbe Standardexport mit und ohne Vorlader, auch neben `require`.
+  const tsProbe = join(wurzel, 'node_modules', '.tsx-tempo-probe.mjs')
+  writeFileSync(tsProbe, `import { createRequire } from 'node:module'
+import ts from 'typescript'
+const cjs = createRequire(import.meta.url)('typescript')
+console.log(ts.version, ts === cjs, Object.keys(ts).length, ts.createSourceFile('a.ts', 'const a = 1', 99).statements.length)
+`)
+  try {
+    const [ohne, mit] = ['', `--require ${vorlader}`].map((NODE_OPTIONS) => spawnSync(process.execPath, ['--import', lader, tsProbe], { ...FRIST, env: { ...process.env, NODE_OPTIONS } }))
+    assert.equal(mit.status, 0, mit.stderr)
+    assert.equal(mit.stdout, ohne.stdout, 'typescript: gleiche Fassung, gleiches Objekt wie require, gleiche Namen')
+    assert.match(mit.stdout, / true \d+ 1\n$/)
+  } finally {
+    rmSync(tsProbe, { force: true })
+  }
+
+  // --- Reines Node: ein Skript mit `module.register` läuft unter dem Vorlader weiter (im selben Prozess darf dann kein `registerHooks` aktiv sein).
+  const register = join(ordner, 'register.mjs')
+  writeFileSync(join(ordner, 'ziel.mjs'), 'export const wert = 5\n')
+  writeFileSync(register, `import { register } from 'node:module'
+register('data:text/javascript,' + encodeURIComponent("export async function resolve(s, k, n) { return n(s === 'alias' ? './ziel.mjs' : s, k) }"))
+console.log((await import('alias')).wert)
+`)
+  const mitRegister = spawnSync(process.execPath, ['--require', vorlader, register], FRIST)
+  assert.equal(mitRegister.stdout, '5\n', mitRegister.stderr)
+
   // --- Vorwärmen: alles übersetzt, nichts ausgeführt, unter der Schwelle gar nichts.
   const lauf = join(ordner, 'lauf')
   mkdirSync(lauf)

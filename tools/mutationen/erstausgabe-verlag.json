@@ -1718,13 +1718,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:221 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:222 Parameter am Aufrufort entfernt existsSync (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "existsSync(DATEI)",
         "ersetze": "existsSync()",
-        "zeile": 221
+        "zeile": 222
       }
     ],
     "tests": [
@@ -1748,13 +1748,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:222 Argumente getauscht readFileSync",
+    "name": "pipeline/lib/dub-confirmed.ts:223 Argumente getauscht readFileSync",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync('utf8', DATEI)",
-        "zeile": 222
+        "zeile": 223
       }
     ],
     "tests": [
@@ -1763,13 +1763,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:222 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+    "name": "pipeline/lib/dub-confirmed.ts:223 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync('utf8')",
-        "zeile": 222
+        "zeile": 223
       }
     ],
     "tests": [
@@ -1778,13 +1778,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:222 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+    "name": "pipeline/lib/dub-confirmed.ts:223 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync(DATEI)",
-        "zeile": 222
+        "zeile": 223
       }
     ],
     "tests": [
@@ -1793,13 +1793,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:223 Anweisung → if (false)",
+    "name": "pipeline/lib/dub-confirmed.ts:224 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "return Array.isArray(raw) ? (raw as DubCheck[]) : []",
         "ersetze": "{ if (false) return Array.isArray(raw) ? (raw as DubCheck[]) : [] }",
-        "zeile": 223
+        "zeile": 224
       }
     ],
     "tests": [
@@ -1808,13 +1808,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:223 ?: Zweige vertauscht",
+    "name": "pipeline/lib/dub-confirmed.ts:224 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "Array.isArray(raw) ? (raw as DubCheck[]) : []",
         "ersetze": "Array.isArray(raw) ? [] : (raw as DubCheck[])",
-        "zeile": 223
+        "zeile": 224
       }
     ],
     "tests": [
@@ -1823,13 +1823,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:223 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:224 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "Array.isArray(raw)",
         "ersetze": "Array.isArray()",
-        "zeile": 223
+        "zeile": 224
       }
     ],
     "tests": [

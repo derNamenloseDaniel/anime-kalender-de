@@ -4,7 +4,8 @@
  */
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { deutschErschienen, discOderKinoErschienen, erstausgabeVorbei } from '../shared/deutsch-erschienen.ts'
+import { deutschErschienen, discOderKinoErschienen, erstausgabeVorbei, schonErschienen } from '../shared/deutsch-erschienen.ts'
+import { ersterDiscTermin, erstausgabeVorDisc, hatDeutschenStream } from '../shared/erste-disc.ts'
 import { titleStatus } from '../shared/logic.ts'
 import { berlinToUtc } from '../shared/time.ts'
 import type { Release, ReleaseStatus, Title } from '../shared/types.ts'
@@ -65,6 +66,11 @@ paar('kein Termin, keine Erstausgabe', titel(900018), [], 'unbekannt', 'unbekann
 pruefe('Erstausgabe ohne Synchro-Marke und ohne Sprechrollen ist keine deutsche Fassung', !erstausgabeVorbei(titel(900019, { deErstausgabe: { von: '2008-08-04' } as Title['deErstausgabe'] }), [], HEUTE))
 pruefe('Erstausgabe läuft noch bis heute: nicht vorbei, bis gestern: vorbei', !erstausgabeVorbei(titel(900020, { deErstausgabe: seit('2026-10-01', { bis: HEUTE }) }), [], HEUTE) && erstausgabeVorbei(titel(900020, { deErstausgabe: seit('2026-10-01', { bis: '2026-12-21' }) }), [], HEUTE))
 pruefe('Termin heute zählt als begonnen, morgen nicht', deutschErschienen(titel(900021), [termin(900021, 'disc', HEUTE)], HEUTE) && !deutschErschienen(titel(900021), [termin(900021, 'disc', '2026-12-23')], HEUTE))
+const vol1 = [termin(900024, 'disc', '2027-03-05', { name: 'T – Vol. 2' }), termin(900024, 'disc', '2027-02-05', { name: 'T – Vol. 1' }), termin(900024, 'kino', '2027-01-05')]
+pruefe('schonErschienen: Disc heute ja, morgen nein, Fernsehen nein', schonErschienen(titel(900024), [termin(900024, 'disc', HEUTE)], HEUTE) && !schonErschienen(titel(900024), vol1, HEUTE) && !schonErschienen(titel(900024), [termin(900024, 'tv', '2026-01-10')], HEUTE))
+pruefe('erstausgabeVorDisc: Vol. 1 steht aus ja; nein mit deutschem Stream oder früherem Kinotermin', erstausgabeVorDisc(titel(900024), vol1, HEUTE) && !erstausgabeVorDisc(titel(900024, { streams: strom() }), vol1, HEUTE) && !erstausgabeVorDisc(titel(900024), [...vol1, termin(900024, 'kino', HEUTE)], HEUTE))
+pruefe('ersterDiscTermin: der früheste Band, nicht der Kinotermin; ohne Disc leer', ersterDiscTermin(vol1) === '2027-02-05' && ersterDiscTermin([]) === '', ersterDiscTermin(vol1))
+pruefe('hatDeutschenStream: nur dub true, auch angenommen; ohne Titel nein', hatDeutschenStream(titel(1, { streams: strom({ dubAbgeleitet: 'joyn-pauschal' }) })) && !hatDeutschenStream(titel(1, { streams: strom({ dub: false }) })) && !hatDeutschenStream(undefined))
 pruefe('ohne Titel bleibt ein künftiger Termin „TBA“', titleStatus([termin(900022, 'crunchyroll', '2026-01-10'), termin(900022, 'disc', '2027-02-05')], HEUTE) === 'tba')
 
 console.log('\nDatenbank: Statusfilter findet, was die Pille sagt')

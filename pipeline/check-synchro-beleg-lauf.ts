@@ -147,12 +147,12 @@ const appToken = platz((s) => s.id === 'app')
 const einreichen = platz((s) => s.id === 'einreichen')
 pruefe('Workflow: Schritt „belege“ ruft --belege mit dem Arbeitsordner, ohne if (jeder Lauf)', belegeSchritt >= 0 && schritte[belegeSchritt]!.run === 'npx tsx pipeline/anime2you-extraktion.ts --belege --verzeichnis "$ARBEITSORDNER"' && schritte[belegeSchritt]!.if === undefined, schritte[belegeSchritt])
 pruefe('Workflow: Reihenfolge übernehmen, belege, App-Token, einreichen', uebernehmen >= 0 && uebernehmen < belegeSchritt && belegeSchritt < appToken && appToken < einreichen, [uebernehmen, belegeSchritt, appToken, einreichen])
-const ODER = "steps.auswahl.outputs.anzahl != '0' || steps.belege.outputs.anzahl != '0'"
+const ODER = "steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0' || steps.belege.outputs.anzahl != '0'"
 pruefe('Workflow: App-Token und Einreichen laufen bei neuen Artikeln oder neuen Belegen', schritte[appToken]!.if === ODER && schritte[einreichen]!.if === ODER, [schritte[appToken]!.if, schritte[einreichen]!.if])
 const kommentare = schritte.filter((s) => (s.run ?? '').startsWith('gh pr comment'))
 pruefe('Workflow: Zusammenfassung nur mit neuen Artikeln, Belegkommentar nur mit Belegen, beide mit PR',
   kommentare.length === 2 &&
-    kommentare[0]!.if === "steps.einreichen.outputs.pr != '' && steps.auswahl.outputs.anzahl != '0'" &&
+    kommentare[0]!.if === "steps.einreichen.outputs.pr != '' && (steps.auswahl.outputs.anzahl != '0' || steps.auswahl.outputs.regel != '0')" &&
     kommentare[0]!.run!.includes('zusammenfassung.md') &&
     kommentare[1]!.if === "steps.einreichen.outputs.pr != '' && steps.belege.outputs.anzahl != '0'" &&
     kommentare[1]!.run!.includes('belege.md'),

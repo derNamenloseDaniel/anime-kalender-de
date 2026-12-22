@@ -14,14 +14,14 @@ import type { Release, Title } from '../../shared/types.ts'
  * Belastbare Claude-Vorschläge als automatische Termine (`lib/anime2you-uebernahme.ts`), von Phase 08 hinter den Feed-Meldungen aufgerufen: was dort oder
  * von Hand schon steht, gewinnt. Die Verluste (kein Titel, mehrdeutig, Handeintrag gewinnt, Riegel …) gehen mit Grund nach `data/proposals/nicht-zugeordnet.json`.
  *
- * Die Leser-Aussagen (`data/proposals/aussagen.json`, `lib/anime2you-leser.ts`) laufen mit: ohne `ANIME2YOU_LESER_SCHARF` nur als Schattenzeile (`leser`,
- * Phase 08 schreibt sie über `schreibeLeserSchatten`), der Bau bleibt gleich; scharf werden sie wie Claudes Vorschläge übernommen.
+ * Die Leser-Aussagen (`data/proposals/aussagen.json`, `lib/anime2you-leser.ts`) laufen mit: die scharfen Arten (`leserScharf`) werden wie
+ * Claudes Vorschläge übernommen, alle übrigen stehen nur in der Schattenzeile (`leser`, Phase 08 schreibt sie über `schreibeLeserSchatten`).
  */
 export function termineAusClaude(
   titles: Map<number, Title>,
   vorhanden: Release[],
   lies: typeof readJson = readJson,
-  scharf: boolean = leserScharf(),
+  scharf: ReturnType<typeof leserScharf> = leserScharf(),
 ): { releases: Release[]; nichtZugeordnet: NichtZugeordnet[]; leser: LeserLauf } {
   const bestand = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
   const roh = lies<{ aussagen?: LeserEintrag[] }>('data/proposals/aussagen.json', {}).aussagen
@@ -29,7 +29,7 @@ export function termineAusClaude(
   const heute = todayIso()
   const leser = schattenLauf(heute, aussagen, bestand.vorschlaege)
   log(leserZeile(leser, scharf))
-  const bau = scharf ? leserFuerBau(aussagen, bestand.vorschlaege) : undefined
+  const bau = scharf.size ? leserFuerBau(aussagen, bestand.vorschlaege, scharf) : undefined
   if (bau) log(`Leser scharf: ${Object.entries(bau.gezaehlt).map(([k, n]) => `${k} ${n}`).join(', ') || 'nichts'}`)
   const erg = uebernahmeAus({
     vorschlaege: bau ? [...bestand.vorschlaege.filter((v) => !bau.gesperrt.has(v)), ...bau.neu] : bestand.vorschlaege,

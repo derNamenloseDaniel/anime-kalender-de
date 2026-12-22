@@ -4213,6 +4213,20 @@
       "am": "2026-12-22",
       "vorschlaege": 0,
       "grund": "kein Deutschlandbezug, Simulcast noch offen"
+    },
+    "1088684": {
+      "am": "2026-12-22",
+      "vorschlaege": 3
+    },
+    "1088724": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1088828": {
+      "am": "2026-12-22",
+      "vorschlaege": 0,
+      "grund": "Live-Action, keine Animation"
     }
   },
   "vorschlaege": [
@@ -31049,6 +31063,78 @@
       "artikelId": "1088662",
       "artikel": "Crunchyroll bringt verschwundene »Demon Slayer«-Synchro zurück",
       "quelle": "https://www.anime2you.de/news/1088662/crunchyroll-bringt-demon-slayer-synchro-zurueck/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Durarara!!",
+      "zitat": "»Durarara!!« Episoden: 26 (inklusive Specials) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "adn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "26",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ADN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „adn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088684",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei ADN verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088684/adn-eromanga-sensei-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Durarara!! x2",
+      "zitat": "»Durarara!! x2« Episoden: 39 (inklusive Specials) Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "adn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "39",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ADN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „adn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088684",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei ADN verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088684/adn-eromanga-sensei-und-mehr/",
+      "veroeffentlicht": "2026-12-22",
+      "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "Eromanga Sensei",
+      "zitat": "»Eromanga Sensei« Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "adn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „ADN“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „adn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1088684",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei ADN verfügbar",
+      "quelle": "https://www.anime2you.de/news/1088684/adn-eromanga-sensei-und-mehr/",
       "veroeffentlicht": "2026-12-22",
       "gelesenAm": "2026-12-22"
     }

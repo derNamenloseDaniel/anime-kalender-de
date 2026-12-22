@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs'
 import type { StreamLink, Title } from '../shared/types.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
 import { motnTonSchluessel } from './lib/belegstaerke.ts'
-import { belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, type BelegQuellen } from './bau/beleg-art.ts'
+import { ohneKanalSprache } from './lib/kanal-titel.ts'
+import { verschmelze } from './lib/dub-confirmed.ts'
+import { belegArtenVon, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, rohStaffelDeutschAm, videoQuelle, type BelegQuellen } from './bau/beleg-art.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -17,7 +19,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const check = (extra: Partial<DubCheck>): DubCheck => ({ anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12', ...extra }) as DubCheck
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'netflix', url: 'https://www.netflix.com/title/80001305', dub: true, zugang: 'abo', ...extra }) as StreamLink
-const leer: BelegQuellen = { hand: new Map(), katalog: new Map(), meldung: new Set(), motnTon: new Set() }
+const leer: BelegQuellen = { hand: new Map(), katalog: new Map(), video: new Map(), adn: () => false, meldung: new Set(), motnTon: new Set() }
 const mit = (q: Partial<BelegQuellen>): BelegQuellen => ({ ...leer, ...q })
 
 console.log('\nHandbeleg:')
@@ -42,6 +44,16 @@ const handSeite = handQuelle([check({ platform: 'primevideo', url: 'https://www.
 pruefe('Beleg an der Seitenadresse (url ist die gti-Adresse): trifft nur über `seite`', belegArtenVon(1, gti, mit({ hand: handSeite })).join() === 'hand@2026-11-12' && belegArtenVon(1, { ...gti, seite: undefined }, mit({ hand: handSeite })).length === 0)
 pruefe('Handbeleg mit Nein oder ohne Kanal-Beleg zählt nicht', belegArtenVon(1, weg({}), mit({ hand: handQuelle([check({ dub: false }), check({ kanalOhneBeleg: true } as Partial<DubCheck>)]) })).length === 0)
 
+/* Die ältere Zeile nennt eine zweite Quelle, die jüngere Kanal-Zeile keine (Touken Ranbu Hanamaru): verschmolzen bleibt der Beleg. */
+const KANAL_URL = 'https://www.amazon.de/gp/video/detail/B0AAAAAAAA'
+const kanalZeile = (extra: Partial<DubCheck>) => ohneKanalSprache(check({ platform: 'primevideo', url: KANAL_URL, note: 'ACHTUNG: Kanal-Titel', ...extra }))
+const kanalWeg = weg({ platform: 'primevideo', url: KANAL_URL })
+const belegt = kanalZeile({ checkedAt: '2026-09-15', zweiteQuelle: 'JustWatch: Ton de, ja' })
+const nurKanal = kanalZeile({ checkedAt: '2026-11-26', kanalMessung: 'ja' })
+pruefe('Kanal-Zeile nach einer Zeile mit zweiter Quelle: der Beleg bleibt', belegArtenVon(1, kanalWeg, mit({ hand: handQuelle([verschmelze(belegt, nurKanal)]) })).join() === 'hand@2026-11-26')
+pruefe('nur Kanal-Zeilen ohne zweite Quelle: kein Beleg', belegArtenVon(1, kanalWeg, mit({ hand: handQuelle([verschmelze(nurKanal, nurKanal)]) })).length === 0)
+pruefe('jüngere Kanal-Messung ohne Deutsch: kein Beleg trotz zweiter Quelle', handQuelle([check({ kanalOhneBeleg: true, zweiteQuelle: 'JustWatch', kanalMessung: 'nein' })]).size === 0)
+
 console.log('\nCrunchyroll-Katalog:')
 const cr = weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/GYK541EPR/a-place' })
 const katalog = katalogQuelle([{ url: 'http://www.crunchyroll.com/de/a-place', seriesId: 'GYK541EPR', geprueftAm: '2026-11-23', deutschImAngebot: true }])
@@ -60,6 +72,44 @@ const nurZweite = weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.c
 pruefe('zwei Adressen einer Serie: auch die zweite trägt den Beleg (beide Reihenfolgen)', [[erste, zweite], [zweite, erste]].every((l) => belegArtenVon(1, nurZweite, mit({ katalog: katalogQuelle(l) })).join() === 'katalog@2026-11-23'))
 const alteAdresse = 'crunchyroll.com/series/gyk541epr/a-place'
 pruefe('mehrere Katalog-Kandidaten: das jüngste Datum', belegArtenVon(1, cr, mit({ katalog: new Map([[alteAdresse, '2026-10-01'], ['serie:gyk541epr', '2026-11-23']]) }))[0] === 'katalog@2026-11-23' && belegArtenVon(1, cr, mit({ katalog: new Map([[alteAdresse, '2026-11-23'], ['serie:gyk541epr', '2026-10-01']]) }))[0] === 'katalog@2026-11-23')
+const FILM = 'crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-3'
+const mitUndOhneDe = [[`https://www.${FILM}`, `https://www.${FILM.replace('.com/', '.com/de/')}`], [`https://www.${FILM.replace('.com/', '.com/de/')}`, `https://www.${FILM}`]] as const
+for (const [imKatalog, amWeg] of mitUndOhneDe) {
+  for (const seriesId of ['SER9', undefined]) {
+    pruefe(`Katalog ${imKatalog.includes('/de/') ? 'mit' : 'ohne'} „/de/“, Weg umgekehrt, ${seriesId ? 'mit' : 'ohne'} Serienkennung: derselbe Beleg`, belegArtenVon(1, weg({ platform: 'crunchyroll', url: amWeg }), mit({ katalog: katalogQuelle([{ url: imKatalog, seriesId, geprueftAm: '2026-09-06', deutschImAngebot: true }]) })).join() === 'katalog@2026-09-06')
+  }
+}
+pruefe('Katalog-Beleg auch über `seite`, wenn die Adresse eine andere ist', belegArtenVon(1, weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/watch/X', seite: `https://www.${FILM}` }), mit({ katalog: katalogQuelle([{ url: `https://www.${FILM}`, geprueftAm: '2026-09-06', deutschImAngebot: true }]) })).join() === 'katalog@2026-09-06')
+pruefe('ein Weg ohne `seite` trifft keinen Katalog-Eintrag ohne Adresse', belegArtenVon(1, weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/watch/X' }), mit({ katalog: katalogQuelle([{ url: '', geprueftAm: '2026-09-06', deutschImAngebot: true }]) })).length === 0)
+pruefe('ohne Serienkennung: Nein und Ja ohne Abrufdatum belegen nichts', katalogQuelle([{ url: `https://www.${FILM}`, geprueftAm: '2026-09-06', deutschImAngebot: false }, { url: `https://www.${FILM}`, deutschImAngebot: true }]).size === 0)
+pruefe('älteres Ja einer Serie mit jüngerem Nein bleibt auch unter seiner Adresse ohne Eintrag', katalogQuelle([alt, neuNein]).size === 0)
+/* Eine Fassung, die nur auf Deutsch vorliegt, hat keine `versions`: das Urteil sagt „nein“, die Rohstaffel nennt de-DE (Saber Rider, GQWH0M1EX). */
+const roh = (audio: string[]) => ({ holtAm: '2026-09-17T13:13:33.025Z', seasons: { items: [{ audio_locale: 'ja-JP', audio_locales: ['ja-JP'] }, { audio_locale: audio[0], audio_locales: audio }] } })
+pruefe('Rohstaffel mit de-DE: Abruftag, ohne de-DE oder ohne Staffeln keiner', rohStaffelDeutschAm(roh(['de-DE'])) === '2026-09-17' && rohStaffelDeutschAm(roh(['en-US'])) === undefined && rohStaffelDeutschAm({ holtAm: '2026-12-21', seasons: {} }) === undefined && rohStaffelDeutschAm(undefined) === undefined)
+pruefe('Rohstaffel: de-DE nur in audio_locales oder nur in audio_locale zählt', rohStaffelDeutschAm(roh(['ja-JP', 'de-DE'])) === '2026-09-17' && rohStaffelDeutschAm({ holtAm: '2026-09-17', seasons: { items: [{ audio_locale: 'de-DE' }] } }) === '2026-09-17')
+const gefragt: string[] = []
+const fragt = (tag: string | undefined) => (id: string) => (gefragt.push(id), tag)
+pruefe('Urteil „nein“, Rohstaffel deutsch: katalog@Abruftag der Rohantwort', belegArtenVon(1, cr, mit({ katalog: katalogQuelle([alt, neuNein], fragt('2026-11-24')) })).join() === 'katalog@2026-11-24' && gefragt.join() === 'GYK541EPR')
+pruefe('Urteil „nein“, Rohstaffel ohne Deutsch: nichts', katalogQuelle([neuNein], fragt(undefined)).size === 0)
+gefragt.length = 0
+pruefe('Urteil „ja“ oder ohne Urteil (Fehler): die Rohantwort wird nicht gefragt', katalogQuelle([neuJa], fragt('2026-01-01')).get('serie:gyk541epr') === '2026-11-23' && katalogQuelle([{ ...neuJa, deutschImAngebot: undefined }], fragt('2026-01-01')).size === 0 && !gefragt.length)
+
+console.log('\nCrunchyroll-Video:')
+const VIDEO = 'https://www.crunchyroll.com/watch/G9DUEPQM4'
+const film = (extra: Partial<Title> = {}) => [{ id: 1, episodes: 1, streams: [weg({ platform: 'crunchyroll', url: VIDEO })], ...extra }] as unknown as Title[]
+const befund = { [VIDEO]: { herkunft: 'video', dub: true, geprueftAm: '2026-12-14' } }
+const alsBeleg = (t: Title[], o: Parameters<typeof videoQuelle>[1]) => belegArtenVon(1, t[0]!.streams[0]!, mit({ video: videoQuelle(t, o) })).join()
+pruefe('Film, dessen Video Deutsch führt: katalog@Prüfdatum', alsBeleg(film(), befund) === 'katalog@2026-12-14')
+pruefe('Serie an einer Folgenadresse: kein Beleg (die Folge kann aus Staffel 1 sein)', alsBeleg(film({ episodes: 12 }), befund) === '')
+pruefe('Video ohne Deutsch, andere Herkunft oder ohne Prüfdatum: kein Beleg', [{ dub: false }, { herkunft: 'katalog' }, { geprueftAm: undefined }].every((x) => alsBeleg(film(), { [VIDEO]: { ...befund[VIDEO], ...x } }) === ''))
+
+console.log('\nADN:')
+const adnWeg = weg({ platform: 'adn', url: 'https://animationdigitalnetwork.com/de/video/655?s=1' })
+pruefe('ADN führt die Folgen deutsch: adn (ohne Datum)', belegArtenVon(1, adnWeg, mit({ adn: (u) => u === adnWeg.url })).join() === 'adn')
+pruefe('ADN-Archiv ohne Ja: nichts', belegArtenVon(1, adnWeg, mit({})).length === 0)
+pruefe('das ADN-Archiv gilt nur für ADN-Wege', belegArtenVon(1, weg({}), mit({ adn: () => true })).length === 0)
+pruefe('Handbeleg geht vor ADN-Archiv', belegArtenVon(1, adnWeg, mit({ adn: () => true, hand: handQuelle([check({ platform: 'adn' })]) }))[0] === 'hand@2026-11-12')
+
 pruefe('Katalog gilt nur für Crunchyroll', belegArtenVon(1, weg({ url: 'https://www.crunchyroll.com/series/GYK541EPR/x' }), mit({ katalog })).length === 0)
 pruefe('Handbeleg geht vor Katalog (Reihenfolge = Stärke)', belegArtenVon(1, { ...cr }, mit({ katalog, hand: handQuelle([check({ platform: 'crunchyroll' })]) })).join() === 'hand@2026-11-12,katalog@2026-11-23')
 
@@ -70,7 +120,14 @@ pruefe('Prime-Seite mit Deutsch in der Meldung: meldung', belegArtenVon(1, prime
 const nurAsin = meldungQuelle({ 'https://www.amazon.de/dp/B0AAAAAAAA': { titleId: 1, asin: 'B0BBBBBBBB', folgen: [{ sprachen: ['Deutsch'] }] } })
 pruefe('Meldung trifft auch über die ASIN, wenn die Adresse eine andere ist', belegArtenVon(1, weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0BBBBBBBB' }), mit({ meldung: nurAsin })).join() === 'meldung')
 pruefe('Meldung ohne Deutsch: nichts', belegArtenVon(1, prime, mit({ meldung: meldungQuelle({ 'https://www.amazon.de/dp/B0C93YWD34': { titleId: 1, folgen: [{ sprachen: ['日本語'] }] } }) })).length === 0)
-pruefe('Meldung gilt nur für Prime', belegArtenVon(1, weg({ url: 'https://www.amazon.de/dp/B0C93YWD34' }), mit({ meldung })).length === 0)
+pruefe('Meldung gilt nur für den gemeldeten Anbieter', belegArtenVon(1, weg({ url: 'https://www.amazon.de/dp/B0C93YWD34' }), mit({ meldung })).length === 0)
+const DISNEY = 'https://www.disneyplus.com/de-de/browse/entity-ac689bea'
+const disney = (sprachen: string[]) => belegArtenVon(1, weg({ platform: 'disneyplus', url: DISNEY }), mit({ meldung: meldungQuelle({ [DISNEY]: { titleId: 1, plattform: 'disneyplus', folgen: [{ sprachen }] } }) })).join()
+pruefe('Disney+-Seite mit „de“ in der Meldung: meldung; ohne „de“ nichts', disney(['de', 'ja']) === 'meldung' && disney(['en', 'ja']) === '')
+const gelesen = { 'https://www.amazon.de/dp/B0AAAAAAAA#1': { titleId: 1, plattform: 'primevideo', seite: 'B0CCCCCCCC', asin: 'B0BBBBBBBB', folgen: [{ sprachen: ['Deutsch'] }] } }
+const staffelSeite = weg({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0CCCCCCCC' })
+pruefe('Meldung einer Sammelseite trifft die gelesene Staffelseite', belegArtenVon(1, staffelSeite, mit({ meldung: meldungQuelle(gelesen) })).join() === 'meldung')
+pruefe('die gelesene Seite zählt nicht auf einem Prime-Kanal', belegArtenVon(1, staffelSeite, mit({ meldung: meldungQuelle(gelesen, (id, kern) => id === 1 && kern === 'amazon:b0cccccccc') })).length === 0)
 pruefe('Tonspur nur der API: tonspur', belegArtenVon(1, weg({}), mit({ motnTon: new Set([motnTonSchluessel(1, weg({}).url)]) })).join() === 'tonspur')
 
 console.log('\nWer nichts bekommt:')

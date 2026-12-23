@@ -222,6 +222,7 @@ pipeline/check-cr-film-wege.ts
 pipeline/check-cr-staffeln-abruf.ts
 pipeline/check-cr-folgenzahl-untergrenze.ts
 pipeline/check-cr-folgestaffel.ts
+pipeline/check-cr-deutscher-block.ts
 pipeline/check-cr-frisch.ts
 pipeline/check-cr-ja-deckung.ts
 pipeline/check-cr-kalender-auswahl.ts
@@ -882,6 +883,7 @@ pipeline/check-stumme-quellen.ts
 pipeline/check-such-chip.ts
 pipeline/check-suchadressen-endzustand.ts
 pipeline/check-suchadressen-entfernen.ts
+pipeline/check-eigene-namen.ts
 pipeline/check-suche-staffel-angabe.ts
 pipeline/check-suchfeld-arten.ts
 pipeline/check-suchhinweis-bereich.ts
@@ -1220,6 +1222,7 @@ pipeline/check-prime-roh-ohne-nummer.ts
 pipeline/check-anbieter-umwandeln-luecken.ts
 pipeline/check-anbieter-luecken-bericht.ts
 pipeline/check-pille-schild.ts
+pipeline/check-pille-je-anbieter.ts
 pipeline/check-cours-teile.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts
@@ -1227,7 +1230,12 @@ pipeline/check-film-reiter.ts
 pipeline/check-panel-jetzt.ts
 pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts
+pipeline/check-lauf-speicher.ts
+pipeline/check-cr-sammelblock.ts
+pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-seite-laden.test.ts
+tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
+pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts

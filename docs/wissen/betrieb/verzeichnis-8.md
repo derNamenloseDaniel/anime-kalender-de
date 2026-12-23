@@ -22,3 +22,4 @@ Teile von `docs/wissen/betrieb.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Fünf Routen ohne Lighthouse-Messung der Kette: Tabelle und Befund (19.12.2026, N-658)](routen-ohne-lighthouse-messung-19-12-2026.md)
 - [Vorprüfung fängt die häufigsten Prüfer-Auflagen vor dem Push (22.12.2026)](vorpruefung-haeufigste-auflagen-22-12-2026.md)
 - [Bauer-Worktrees sofort nach dem Schlussbericht räumen (20.12.2026)](bauer-worktrees-sofort-raeumen-20-12-2026.md)
+- [`check:logic` auf die Hälfte: was je Lauf statt je Prozess entsteht (22.12.2026)](check-logic-tempo-22-12-2026.md)

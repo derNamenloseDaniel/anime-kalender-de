@@ -17,6 +17,8 @@ const faelle: [string, { pfad: string; text: string }, number][] = [
   ['Type-Assertion <any> in .ts', { pfad: 'tools/x.ts', text: `const a = <any>y\nJSON.parse(readFileSync('data/${NAME}', 'utf8'))` }, 1],
   ['Type-Assertion <any> in .mjs', { pfad: 'tools/x.mjs', text: `const a = <any>y\nJSON.parse(readFileSync('data/${NAME}', 'utf8'))` }, 1],
   ['JSX in .tsx', { pfad: 'web/x.tsx', text: `const a = <div>{lies('data/${NAME}')}</div>` }, 1],
+  ['Rückstrich mitten im Namen', { pfad: 'pipeline/x.ts', text: "lies('data/prime-zuge\\ordnet.json')" }, 1],
+  ['Name mit \\x geschrieben', { pfad: 'pipeline/x.ts', text: "lies('data/prime\\x2dzugeordnet.json')" }, 1],
   ['Kommentar ist frei', { pfad: 'pipeline/x.ts', text: `// liest data/${NAME}\n/** ${NAME} */\nconst a = 1` }, 0],
   ['prime-unzugeordnet.json ist ein anderes Ziel', { pfad: 'pipeline/x.ts', text: `lies('data/prime-unzugeordnet.json')` }, 0],
   ['nicht-zugeordnet.json ist ein anderes Ziel', { pfad: 'pipeline/x.ts', text: `lies('data/proposals/nicht-zugeordnet.json')` }, 0],

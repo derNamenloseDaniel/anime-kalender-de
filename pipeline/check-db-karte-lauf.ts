@@ -10,6 +10,7 @@ ignoriereCss()
 const { DbKarte } = await import('../web/src/components/db-karte.tsx')
 const { ordneListe } = await import('../web/src/lib/db-liste.ts')
 const { DbRaster } = await import('../web/src/components/db-bedienung.tsx')
+const { emptyLists } = await import('../web/src/lib/filters.ts')
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -72,6 +73,24 @@ console.log('\nDbKarte läuft wirklich: Klick öffnet die Staffel der Kachel')
   pruefe('Reihe mit einer Staffel: nur „ab 30.10.", kein „Staffel"-Zusatz', text().includes('ab 30.10.') && !text().includes('· ab'), text())
   await zeige({ gruppe: 'bald' })
   pruefe('„Demnächst" ohne Startdatum: keine Pille, kein Absturz', !text().includes('ab '), text())
+}
+console.log('\nAnbieter auf der Kachel (DD-40): der deutsche Stream vor dem Disc-Termin')
+{
+  const mitStream = { id: 900075, titleDe: 'Disc und Stream', format: 'TV', streams: [{ platform: 'netflix', dub: true }] } as unknown as Title
+  const disc = { titleId: 900075, platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: '2026-11-15' } } as unknown as Release
+  const termine = { releasesByTitle: new Map([[900075, [disc]]]) } as never
+  const mit = async (ausgeschlossen?: ReturnType<typeof emptyLists>) => {
+    await act(async () => wurzel.render(h(DbKarte, { main: mitStream, members: [mitStream], ...gemeinsam([]), data: termine, ausgeschlossen })))
+    return text()
+  }
+  const ohneFilter = await mit()
+  pruefe('ohne Ausschlüsse steht Netflix da, nicht die Disc', ohneFilter.includes('Netflix') && !ohneFilter.includes('DVD'), ohneFilter)
+  const leer = await mit(emptyLists())
+  pruefe('ebenso mit leeren Ausschlüssen', leer.includes('Netflix') && !leer.includes('DVD'), leer)
+  const ohneNetflix = await mit({ ...emptyLists(), platforms: ['netflix'] })
+  pruefe('„Netflix aus": die Disc steht da', ohneNetflix.includes('DVD') && !ohneNetflix.includes('Netflix'), ohneNetflix)
+  const allesAus = await mit({ ...emptyLists(), platforms: ['netflix', 'disc'] })
+  pruefe('alle Wege ausgeschlossen: die Kachel nennt weiter den Stream', allesAus.includes('Netflix'), allesAus)
 }
 console.log('\nAngekündigte Synchro ohne deutsche Folge (F71): Streifen und Abzeichen zugleich')
 {

@@ -1,6 +1,6 @@
 /**
  * Seiten-Detektiv (21.12.2026): rechnet jede abgeleitete Anzeige der Seite mit den Funktionen der Oberfläche und hält zwei Anzeigen derselben Tatsache
- * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-50). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
+ * gegeneinander (`tools/daten-detektiv/regeln-seite*.ts`, DD-27 bis DD-56). Liest `public/data` und `data/`, schreibt nur die Ergebnisdatei.
  * Funde, die `data/detektiv-bekannt.json` entscheidet (`SEITEN_MIT_ENTSCHEID`), zählen bis zum Ablauf nicht mit.
  * Endet mit Exit 0, auch bei Funden: Funde sind Meldungen (`tools/seiten-detektiv-melden.mjs`), kein Rot; nur ein Absturz macht den Lauf rot.
  *

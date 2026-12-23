@@ -1,5 +1,5 @@
 /**
- * DD-50 (Issue 7938): Eine Meldung sagt „neu“ oder „endlich“, die Geschichte des Titels belegt aber einen früheren deutschen Stream.
+ * DD-56 (Issue 7938): Eine Meldung sagt „neu“ oder „endlich“, die Geschichte des Titels belegt aber einen früheren deutschen Stream.
  * Hält `news.json` gegen `geschichte.json`; das Urteil ist dasselbe, mit dem der Bau die Meldung berichtigt (`lib/titel-geschichte.ts`).
  */
 import { fruehererStreamBelegt, sagtErstmals } from '../../pipeline/lib/titel-geschichte.ts'
@@ -25,5 +25,5 @@ export function erstmalsTrotzGeschichte(b: Bestand): Regel {
         ...(t ? { ort: `/t/${t.slug}/` } : {}),
       })
     }
-  return regel('DD-50', 'Meldung sagt „neu“ trotz früherem deutschem Stream', 'Besucher liest „erstmals“ oder „endlich“ zu etwas, das es schon gab', geprueft, treffer)
+  return regel('DD-56', 'Meldung sagt „neu“ trotz früherem deutschem Stream', 'Besucher liest „erstmals“ oder „endlich“ zu etwas, das es schon gab', geprueft, treffer)
 }

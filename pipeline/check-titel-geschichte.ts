@@ -123,10 +123,10 @@ pruefe('Abgang ohne genauen Tag', html([{ ...abgang, spaetestens: true }]).inclu
 const fuenf = html([...liste, { ...abgang, am: '2020-01-01' }])
 pruefe('der fünfte steht hinter „mehr“', !fuenf.includes('Nicht mehr bei Netflix') && fuenf.includes('Alle 5 Meldungen'))
 
-console.log('\nSeiten-Detektiv DD-50')
+console.log('\nSeiten-Detektiv DD-56')
 const bestandVon = (m: NewsMeldung, g = geschichten) => ({ titles: [{ id: 7, slug: 't-7', titleDe: 'Sieben' }], news: [eintrag(m)], geschichten: g }) as never
 const fund = erstmalsTrotzGeschichte(bestandVon(mitJahren))
-pruefe('„Nach N Jahren“ trotz früherem Stream ist ein Fund', fund.id === 'DD-50' && fund.geprueft === 1 && fund.treffer.length === 1 && fund.treffer[0]!.ort === '/t/t-7/' && fund.treffer[0]!.text.startsWith('Sieben'))
+pruefe('„Nach N Jahren“ trotz früherem Stream ist ein Fund', fund.id === 'DD-56' && fund.geprueft === 1 && fund.treffer.length === 1 && fund.treffer[0]!.ort === '/t/t-7/' && fund.treffer[0]!.text.startsWith('Sieben'))
 pruefe('ohne Geschichte kein Fund', erstmalsTrotzGeschichte(bestandVon(mitJahren, {})).treffer.length === 0)
 pruefe('berichtigte Meldung zählt nicht', erstmalsTrotzGeschichte(bestandVon(nach(mitJahren))).geprueft === 0)
 

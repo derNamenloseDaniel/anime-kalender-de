@@ -53,6 +53,7 @@ const FAELLE: Fall[] = [
   { name: 'Vorgänger ohne Disc-Liste: kein „seit“', discs: [disc('Vol. 3/4', '2021-10-21', 'D')], vor: {}, von: undefined },
   { name: 'Vorgänger führt den Band selbst (Zugabe auf Vol. 2/2): kein „seit“', discs: [disc('Vol. 2/2', '2026-08-28', 'E')], vor: { discs: [disc('Vol. 1/2', '2026-07-17', 'E'), disc('Vol. 2/2', '2026-08-28', 'E')] }, von: undefined },
   { name: 'die Bände davor gehören einem späteren Titel: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'F')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'F')], japan: '05.04.2018' }, von: undefined },
+  { name: 'die Bände davor gehören einem Titel mit demselben Starttag: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'K')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'K')], japan: '05.04.2017' }, von: undefined },
   { name: 'Vorgänger ohne bekannten Japan-Start: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'G')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'G')], japan: '?' }, von: undefined },
   { name: 'Vorgänger mit anderer Bandzahl (1/3 gegen 2/2): kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'H')], vor: { discs: [disc('Box 1/3', '2024-12-06', 'H')] }, von: undefined },
   { name: 'Vorgänger mit anderem Reihennamen: kein „seit“', discs: [disc('Box 2/2', '2025-02-07', 'I')], vor: { discs: [disc('Box 1/2', '2024-12-06', 'I Extra')] }, von: undefined },
@@ -84,6 +85,9 @@ const spaet = discBeginn([disc('Vol. 10', '2023-06-22'), disc('Vol. 09', '2023-0
 pruefe('Regel direkt: frühester Tag, nicht als Beginn belegt', spaet?.tag === '2023-04-20' && spaet.belegt === false, spaet)
 const reihen = discReihen({ 1: [disc('Vol. 1/3: Limited', ''), disc('Vol. 2/3', '')], 2: [disc('Vol. 3/3', '')] })
 pruefe('Regel direkt: Vol. 3/3 schließt an Titel 1 an, ohne dessen Vorgängerschaft nicht', vorgaengerReichtHeran(disc('Vol. 3/3', ''), reihen, (t) => t === '1') && !vorgaengerReichtHeran(disc('Vol. 3/3', ''), reihen, () => false))
+const schliesst = (davor: string[], band: string): boolean => vorgaengerReichtHeran(disc(band, ''), discReihen({ 1: davor.map((k) => disc(k, '')) }), () => true)
+pruefe('Regel direkt: Vol. 1 und 3 vor Vol. 3 haben eine Lücke, Vol. 0 und 1 auch', !schliesst(['Vol. 1/4', 'Vol. 3/4'], 'Vol. 3/4') && !schliesst(['Vol. 0/4', 'Vol. 1/4'], 'Vol. 3/4'))
+pruefe('Regel direkt: die letzte Bandangabe zählt („Teil 2 - Vol. 3/4“)', schliesst(['Teil 2 - Vol. 1/4', 'Teil 2 - Vol. 2/4'], 'Teil 2 - Vol. 3/4'))
 pruefe('Regel direkt: eine Ausgabe ohne Bandnummer schließt an nichts an', !vorgaengerReichtHeran({ edition: 'Der Film' }, reihen, () => true))
 
 try {
@@ -99,7 +103,7 @@ try {
     console.log = echt
   }
   const zahlen = meldungen.join(' ').match(/\d+ (?=deutsche|vor|Simulcast|durch|ohne Tag)/g)?.map(Number)
-  pruefe('die Baumeldung zählt: 31 übernommen, 0 vor Japan, 0 Simulcast, 9 aus der Disc-Liste, 19 ohne Tag', JSON.stringify(zahlen) === '[31,0,0,9,19]', meldungen)
+  pruefe('die Baumeldung zählt: 32 übernommen, 0 vor Japan, 0 Simulcast, 9 aus der Disc-Liste, 20 ohne Tag', JSON.stringify(zahlen) === '[32,0,0,9,20]', meldungen)
   ergaenzeErstausgabeAusWikiUndHand({ titles: titles as never })
   FAELLE.forEach((f, i) => {
     const e = (titles.get(kennung(i)) as unknown as { deErstausgabe?: Erstausgabe }).deErstausgabe

@@ -5,6 +5,8 @@
 import { berechneAntwort } from '../../web/src/components/detail/antwort-berechnen.ts'
 import { erstausgabeAlsNeuigkeit } from '../../web/src/components/detail/antwort-regeln.ts'
 import { titelMitTerminBereichen } from '../../web/src/components/detail/stream-bereiche.ts'
+import { EMPTY_FILTERS, filterTitles } from '../../web/src/lib/filters.ts'
+import { kartenPlattform } from '../../web/src/lib/wege-filter.ts'
 import { fuerBesucher } from '../../shared/nur-deutsch.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { jeTitel, jetztVon, tagUndUhr, type SeitenBestand } from './seite-hilfen.ts'
@@ -26,6 +28,10 @@ export interface Sicht {
   antwortVon: (t: Title) => Antwort
   /** Meldet das Panel die Erstausgabe als „erstmals auf Deutsch“? */
   neuigkeitVon: (t: Title) => boolean
+  /** Findet die Suche der Datenbank den Titel unter diesem Namen? */
+  sucheFindet: (t: Title, name: string) => boolean
+  /** Der Anbieter, den die Kachel nennt. */
+  kachelPlattform: (t: Title) => ReturnType<typeof kartenPlattform>
 }
 
 /** Merkt sich das Ergebnis je Titel. */
@@ -46,7 +52,10 @@ function baueSicht(b: SeitenBestand): Sicht {
   const panelTitel = gemerkt((t) => titelMitTerminBereichen(t, releasesVon(t.id), jetzt) ?? t)
   const antwortVon = gemerkt((t) => berechneAntwort({ title: panelTitel(t), releases: releasesVon(t.id), today: heute, jetzt }))
   const neuigkeitVon = (t: Title): boolean => erstausgabeAlsNeuigkeit(t, heute, releasesVon(t.id))
-  return { jetzt, heute, releases, events: fuerBesucher(b.events), releasesVon, panelTitel, antwortVon, neuigkeitVon }
+  const ohneReleases = { releasesByTitle: new Map() } as never
+  const sucheFindet = (t: Title, name: string): boolean => filterTitles([t], ohneReleases, { ...EMPTY_FILTERS, search: name }, heute, new Set()).length > 0
+  const kachelPlattform: Sicht['kachelPlattform'] = (t) => kartenPlattform(t, releasesVon(t.id), EMPTY_FILTERS.excluded)
+  return { jetzt, heute, releases, events: fuerBesucher(b.events), releasesVon, panelTitel, antwortVon, neuigkeitVon, sucheFindet, kachelPlattform }
 }
 
 const SICHTEN = new WeakMap<SeitenBestand, Sicht>()

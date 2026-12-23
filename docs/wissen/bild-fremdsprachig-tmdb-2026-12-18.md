@@ -2,7 +2,7 @@
 
 ## Aufschlüsselung der 170 offenen Fälle (18.12.2026)
 
-Messung des Nacht-Laufs vom 18.12.2026 auf `zug`: `node tools/maengel.mjs` (170 offen, 689 Ausnahme), dazu `data/tmdb-poster.json`, `data/tmdb-banner.json`, `data/tmdb-titles.json`, `data/tmdb-poster-grund.json` und `public/data/franchises.json`. Die Gruppen entstehen aus den vier Zweigen von `fremdeBilder` (`pipeline/lib/bild-sprache.ts:32-46`); die Regel steht in `pipeline/lib/maengel-regeln.ts:208`, ihre Bildbestände verdrahtet `pipeline/bau/13-12-maengel.ts:49-63`. Zwei Zahlen stammen aus Abrufen bei `api.themoviedb.org` (nie von der Webseite).
+Messung des Nacht-Laufs vom 18.12.2026 auf `zug`: `node tools/maengel.mjs` (170 offen, 689 Ausnahme), dazu `data/tmdb-poster.json`, `data/tmdb-banner.json`, `data/tmdb-titles.json`, `data/tmdb-poster-grund.json` und `public/data/franchises.json`. Die Gruppen entstehen aus den vier Zweigen von `fremdeBilder` (`pipeline/lib/bild-sprache.ts:32-46`); die Regel steht in `pipeline/lib/maengel-regeln.ts`, ihre Bildbestände verdrahtet `pipeline/bau/13-12-maengel.ts:49-63`. Zwei Zahlen stammen aus Abrufen bei `api.themoviedb.org` (nie von der Webseite).
 
 | Gruppe | Fälle | Ursache |
 |---|---|---|

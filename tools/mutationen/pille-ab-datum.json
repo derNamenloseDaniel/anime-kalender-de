@@ -5474,13 +5474,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:460 Parameter am Aufrufort entfernt (t.watchLinks ?? []).some (1. von 1)",
+    "name": "web/src/lib/filters.ts:456 Parameter am Aufrufort entfernt (t.watchLinks ?? []).some (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "(t.watchLinks ?? []).some((w) => w.kind === 'stream' && !istVorschauFolge(w))",
         "ersetze": "(t.watchLinks ?? []).some()",
-        "zeile": 460
+        "zeile": 456
       }
     ],
     "tests": [
@@ -5492,13 +5492,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:460 && → ||",
+    "name": "web/src/lib/filters.ts:456 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "w.kind === 'stream' && !istVorschauFolge(w)",
         "ersetze": "w.kind === 'stream' || !istVorschauFolge(w)",
-        "zeile": 460
+        "zeile": 456
       }
     ],
     "tests": [
@@ -5510,13 +5510,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:460 === → !==",
+    "name": "web/src/lib/filters.ts:456 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "w.kind === 'stream'",
         "ersetze": "w.kind !== 'stream'",
-        "zeile": 460
+        "zeile": 456
       }
     ],
     "tests": [
@@ -5528,13 +5528,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:460 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/lib/filters.ts:456 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "istVorschauFolge(w)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 460
+        "zeile": 456
       }
     ],
     "tests": [

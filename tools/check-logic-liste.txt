@@ -883,6 +883,7 @@ pipeline/check-stumme-quellen.ts
 pipeline/check-such-chip.ts
 pipeline/check-suchadressen-endzustand.ts
 pipeline/check-suchadressen-entfernen.ts
+pipeline/check-eigene-namen.ts
 pipeline/check-suche-staffel-angabe.ts
 pipeline/check-suchfeld-arten.ts
 pipeline/check-suchhinweis-bereich.ts
@@ -1235,5 +1236,7 @@ pipeline/check-cr-sammelblock.ts
 pipeline/check-auto-release-je-titel.ts
 tools/daten-detektiv-regeln-rundgang.test.ts
 tools/daten-detektiv-seite-laden.test.ts
+tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
+pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts

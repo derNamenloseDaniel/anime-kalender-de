@@ -80,6 +80,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
       <UnterDerAntwort
         data={p.data}
         title={title}
+        antwort={a.antwort}
         favorites={favorites}
         handlung={<HandlungAbschnitt plot={p.plot} t={t} plotOffen={s.plotOffen} setPlotOffen={s.setPlotOffen} />}
         reihe={

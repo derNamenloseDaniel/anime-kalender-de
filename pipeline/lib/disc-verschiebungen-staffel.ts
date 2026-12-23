@@ -2,6 +2,7 @@
  * Disc-Verschiebungen über die Staffelnummer: „Sailor Moon – Staffel 3" im Anime2You-Artikel ist bei uns
  * (und bei aniSearch) „Sailor Moon S". Der Name allein führt nicht hin (`disc-verschiebungen.ts`), die
  * Nummer der Staffel in ihrer Reihe schon — aber nur, wo zwei unabhängige Zählweisen sie gleich nennen.
+ * Dazu Bände, die eine Reihe über ihre Teile durchzählt („Sakamoto Days: Teil 2 – Vol. 3", `teilKette`).
  */
 import type { Title } from '../../shared/types.ts'
 import { anzeigeName, zaehlgruppeVon } from '../../shared/titles.ts'
@@ -12,6 +13,20 @@ import { staffelnDesFranchise } from './adn.ts'
 
 /** „Reihenname staffel N" am Ende eines `discSchluessel()`; Zusätze wie „vol. 2" passen nicht. */
 const STAFFEL_SCHLUESSEL = /^(.+) staffel (\d+)$/
+
+/** „Reihenname teil N vol. M" in einem `discSchluessel()`. Nur Teile: Eine Staffel zählt ihre Bände wieder ab 1. */
+const TEIL_SCHLUESSEL = /^(.+) (?:teil|part|cour) \d+ ((?:vol\.|box) \d+)$/
+
+/**
+ * Die Kette zu „<Reihe> Vol. M", die ein Eintrag „<Reihe>: Teil N – Vol. M" meint: Die Bände laufen über die Teile einer Staffel durch
+ * („Vol. 3/4" liegt in Teil 2), die Meldung nennt den Teil nicht. Führt schon eine Disc den Namen der Zeile, gehört die Kette ihr.
+ */
+export function teilKette<K>(nameSchluessel: string, nachName: Map<string, K[]>, discNamen: Set<string>): K[] | undefined {
+  const m = TEIL_SCHLUESSEL.exec(nameSchluessel)
+  if (!m) return undefined
+  const ohneTeil = `${m[1]} ${m[2]}`
+  return discNamen.has(ohneTeil) ? undefined : nachName.get(ohneTeil)
+}
 
 /** Alle Titel je Reihe (`franchiseId`), einmal je Bau. */
 export function reihenIndex(titel: Iterable<Title>): Map<number, Title[]> {

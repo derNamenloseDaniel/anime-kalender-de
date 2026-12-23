@@ -29,7 +29,7 @@ declare module './types.ts' {
 
 const KEIN_STREAMING = new Set<PlatformId>(['tv', 'disc', 'kino', 'unbekannt'])
 
-export const istStreaming = (e: ReleaseEvent): boolean => !KEIN_STREAMING.has(e.platform) && e.releaseType !== 'disc'
+export const istStreaming = (e: Pick<ReleaseEvent, 'platform' | 'releaseType'>): boolean => !KEIN_STREAMING.has(e.platform) && e.releaseType !== 'disc'
 
 const tage = (von: string, bis: string): number => (Date.parse(bis) - Date.parse(von)) / 864e5
 

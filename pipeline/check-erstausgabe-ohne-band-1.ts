@@ -7,6 +7,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { discBeginn, istReihenbeginn } from './lib/disc-beginn.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'erstausgabe-ohne-band-1-'))
 process.env.AK_ROOT = wurzel
@@ -63,6 +64,11 @@ function schreibeKulisse(): void {
   writeFileSync(join(wurzel, 'data', 'anisearch-ids-hand.yaml'), '')
   writeFileSync(join(wurzel, 'data', 'anisearch-dubs.json'), je((f) => (f.teil ? 'c' : 'd')))
 }
+
+pruefe('Regel direkt: Vol. 09 ist kein Beginn, Vol. 01 und eine Ausgabe ohne Nummer schon', !istReihenbeginn(disc('Vol. 09', '')) && istReihenbeginn(disc('Vol. 01', '')) && istReihenbeginn({ edition: 'Der Film' }))
+pruefe('Regel direkt: leere Liste und Liste ohne Tag ergeben nichts', discBeginn([]) === undefined && discBeginn([disc('Vol. 01', '')]) === undefined)
+const spaet = discBeginn([disc('Vol. 10', '2023-06-22'), disc('Vol. 09', '2023-04-20')])
+pruefe('Regel direkt: frühester Tag, nicht als Beginn belegt', spaet?.tag === '2023-04-20' && spaet.belegt === false, spaet)
 
 try {
   schreibeKulisse()

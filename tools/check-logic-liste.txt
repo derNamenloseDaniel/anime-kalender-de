@@ -289,6 +289,8 @@ pipeline/check-disc-uebersicht-teile.ts
 pipeline/check-disc-oger-termin.ts
 pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
+pipeline/check-disc-shop-termin.ts
+pipeline/check-disc-verschiebung-titelname.ts
 pipeline/check-disc-zuordnung.ts
 pipeline/check-disney-gesamtnummer.ts
 pipeline/check-disney-staffel-nein.ts

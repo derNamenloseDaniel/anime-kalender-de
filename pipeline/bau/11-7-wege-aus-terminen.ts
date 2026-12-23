@@ -9,6 +9,8 @@ import { type DubCheck, adressKern, dubKey } from '../lib/dub-confirmed.ts'
 import { istSammelKern } from '../../shared/adresse-kern.ts'
 import { baueNeinGilt } from '../lib/maengel-nein.ts'
 import { brichAbBeiWiderspruch } from '../lib/bau-widerspruch.ts'
+import { ausAdnFolgenliste } from './adn-sprache-offen.ts'
+import { todayIso } from '../../shared/time.ts'
 
 /** Der Handbeleg-Leser des Baus (`09-1-belege.ts`). */
 type BelegFuer = (titleId: number, plattform: PlatformId, url?: string, anzahlWege?: number) => DubCheck | undefined
@@ -84,6 +86,10 @@ function jaNachNein(belege: Parameters<typeof baueNeinGilt>[0], k: string): bool
   return eigene.some((b) => tonAusBeleg(b).dub !== undefined && (b.checkedAt ?? '') > neinAm) // Ja-Beleg wie in tonAusBeleg gelesen, keine eigene dub-Lesestelle
 }
 
+/** ADNs eigene Folgenliste ist am begonnenen Termin ein Tonbeleg, alles andere nicht. */
+const adnTon = (r: Release): { dub: true } | undefined =>
+  r.platform === 'adn' && ausAdnFolgenliste(r) && r.schedule.firstEpisodeDate <= todayIso() ? { dub: true } : undefined
+
 /** Ein Handbeleg „deutsch" bringt Urteil und Folgenbereiche mit; ohne ihn bleibt der Ton offen, und die Herkunft ist der Termin. */
 function tonAusBeleg(beleg: Pick<DubCheck, 'dub' | 'dubRanges'> | undefined): Pick<StreamLink, 'dub' | 'dubRanges' | 'herkunft'> {
   if (beleg?.dub !== true) return { herkunft: 'termin' }
@@ -134,7 +140,7 @@ export function ergaenzeWegeAusTerminen({ titles, releases, istTot, verweiseEntf
       handNein.add(schluessel)
       continue
     }
-    const weg: StreamLink = { platform: r.platform, url, ...tonAusBeleg(beleg), zugang: wegZugang(r.platform, url) }
+    const weg: StreamLink = { platform: r.platform, url, ...(beleg?.dub === true ? tonAusBeleg(beleg) : (adnTon(r) ?? tonAusBeleg(beleg))), zugang: wegZugang(r.platform, url) }
     if (r.kanal) weg.kanal = r.kanal
     neu.set(schluessel, { titel, weg })
     termine.set(schluessel, r.platformUrl)

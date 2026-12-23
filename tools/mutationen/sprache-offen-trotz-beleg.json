@@ -1,6 +1,6 @@
 [
   { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["npx tsx pipeline/check-adn-kuratiert-ton.ts", "npx tsx pipeline/check-deutsch-belegt-klaeren.ts"] },
-  { "name": "alte Fehlerzeile: ohne Staffel kein Schluss", "datei": "pipeline/bau/adn-kuratiert-ton.ts", "suche": "staffelDesTermins(release) ?? (show && ersteStaffelBeiGleichemNamen(titel, show))", "ersetze": "staffelDesTermins(release)", "tests": ["npx tsx pipeline/check-adn-kuratiert-ton.ts"] },
+  { "name": "alte Fehlerzeile: ohne Staffel kein Schluss", "datei": "pipeline/bau/adn-kuratiert-ton.ts", "suche": "genannt ?? (show && ersteStaffelBeiGleichemNamen(titel, show))", "ersetze": "genannt", "tests": ["npx tsx pipeline/check-adn-kuratiert-ton.ts"] },
   { "name": "ohne Staffel: Namensvergleich weg", "datei": "pipeline/bau/adn-kuratiert-ton.ts", "suche": "n && serie.has(normSchluessel(n))", "ersetze": "true", "tests": ["npx tsx pipeline/check-adn-kuratiert-ton.ts"] },
   { "name": "ohne Staffel: zweite statt erste", "datei": "pipeline/bau/adn-kuratiert-ton.ts", "suche": "? '1' : undefined", "ersetze": "? '2' : undefined", "tests": ["npx tsx pipeline/check-adn-kuratiert-ton.ts"] },
   { "name": "Originaltitel der Serie zählt nicht", "datei": "pipeline/bau/adn-kuratiert-ton.ts", "suche": "[show.title, show.originalTitle]", "ersetze": "[show.title]", "tests": ["npx tsx pipeline/check-adn-kuratiert-ton.ts"] },

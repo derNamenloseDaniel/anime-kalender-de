@@ -3,6 +3,8 @@
  * gibt dem Titel einen ADN-Weg mit `dub: true`. Ohne das blieb der Weg bei „Ton offen“ (Weg aus einem Termin), obwohl alle 23 Folgen `vde` tragen.
  */
 import { adnShowsAusKalenderUndKatalog, belegeTonKuratierterAdnTermine } from './bau/adn-kuratiert-ton.ts'
+import { ergaenzeWegeAusTerminen } from './bau/11-7-wege-aus-terminen.ts'
+import { ADN_CALENDAR_URL, adnKatalogUrl } from './bau/grundlagen.ts'
 import type { AdnData, AdnShow } from './lib/adn.ts'
 import type { Release, Title } from '../shared/types.ts'
 
@@ -63,8 +65,30 @@ console.log('\nHandtermin ohne Staffel (Durarara!!, 23.12.2026):')
   const benannt = (extra: Partial<Title>): Title => ({ id: 1, streams: [], ...extra }) as unknown as Title
   const serie = (staffel = '1', name = 'DURARARA!!') => ({ ...show(1423, ['2026-10-08'], staffel), title: name, originalTitle: 'Durarara!!' }) as AdnShow
   const ohne = (extra: Partial<Release> = {}) => termin({ slug: 'auto-1-adn', ...extra })
-  const de = lauf(ohne(), [benannt({ titleDe: 'Durarara!!' })], [serie()])
-  pruefe('Name gleich Serie, Staffel 1 hat vde am Starttag: Weg ohne Folgenbereich', de.n === 1 && de.karte.get(1)!.streams[0]!.dub === true && !de.karte.get(1)!.streams[0]!.dubRanges)
+  const termin1 = ohne({ sources: ['https://a/'] })
+  const de = lauf(termin1, [benannt({ titleDe: 'Durarara!!' })], [serie()])
+  pruefe('Name gleich Serie, Staffel 1 hat vde am Starttag: belegt', de.n === 1)
+  pruefe('ohne Staffel kein Weg so früh (Händler-Links gehen nur an Titel ohne Weg, Angel Beats!)', de.karte.get(1)!.streams.length === 0, de.karte.get(1)!.streams)
+  pruefe('die Folgenliste steht als Quelle dazu', termin1.sources.join() === `https://a/,${ADN_CALENDAR_URL}`, termin1.sources)
+  const ausKatalog = ohne()
+  lauf(ausKatalog, [benannt({ titleDe: 'Durarara!!' })], [{ ...serie(), fromCatalog: true }])
+  pruefe('aus dem Katalog: die Katalog-Folgenliste als Quelle', ausKatalog.sources?.join() === adnKatalogUrl(1423), ausKatalog.sources)
+  const schonWeg = ohne()
+  pruefe('ein vorhandener Weg hindert den Beleg am Termin nicht', lauf(schonWeg, [benannt({ titleDe: 'Durarara!!', streams: [{ platform: 'adn', url: 'https://x/' }] })], [serie()]).n === 1 && !!schonWeg.sources?.length)
+
+  const weg = (r: Release, beleg?: object) => {
+    const titles = new Map([[1, benannt({ titleDe: 'Durarara!!' })]])
+    ergaenzeWegeAusTerminen({ titles, releases: [r], istTot: () => false, verweiseEntfernt: [], belegFuer: () => beleg as never })
+    return titles.get(1)!.streams[0]
+  }
+  const sicher = (datum: string, quelle: string, platform = 'adn') => termin({ platform: platform as never, sources: [quelle], schedule: { firstEpisodeDate: datum } as never })
+  const zuletzt = weg(sicher('2026-10-08', ADN_CALENDAR_URL))
+  pruefe('der Weg entsteht am Ende mit dub: true, ohne Folgenbereich und ohne Herkunft Termin', zuletzt?.dub === true && !zuletzt.dubRanges && !zuletzt.herkunft, zuletzt)
+  pruefe('Katalog-Quelle genügt ebenso', weg(sicher('2026-10-08', adnKatalogUrl(1423)))?.dub === true)
+  pruefe('andere Quelle: Ton offen', weg(sicher('2026-10-08', 'https://a/'))?.dub === undefined)
+  pruefe('künftiger Termin: Ton offen', weg(sicher('2999-01-01', ADN_CALENDAR_URL))?.dub === undefined)
+  pruefe('anderer Anbieter: Ton offen', weg(sicher('2026-10-08', ADN_CALENDAR_URL, 'netflix'))?.dub === undefined)
+  pruefe('Handbeleg mit Bereichen geht vor', !!weg(sicher('2026-10-08', ADN_CALENDAR_URL), { dub: true, dubRanges: [{ from: 1, to: 2, dub: true }] })?.dubRanges)
   pruefe('englischer Name genügt', lauf(ohne(), [benannt({ titleEn: 'durarara' })], [serie()]).n === 1)
   pruefe('Romaji-Name genügt, Originaltitel der Serie zählt', lauf(ohne(), [benannt({ titleRomaji: 'Durarara!!' })], [serie('1', 'x')]).n === 1)
   pruefe('anderer Name (Folgestaffel): nichts', lauf(ohne(), [benannt({ titleDe: 'Durarara!! x2' })], [serie()]).n === 0)

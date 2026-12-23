@@ -1,6 +1,7 @@
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 import { type AdnData, type AdnShow } from '../lib/adn.ts'
 import { normSchluessel } from '../lib/util.ts'
+import { ADN_CALENDAR_URL, adnKatalogUrl } from './grundlagen.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 
 const SERIE_IN_ADRESSE = /\/de\/video\/(\d+)(?:[-/?#]|$)/
@@ -33,7 +34,10 @@ function staffelDesTermins(release: Release): string | undefined {
  * dann erst als „Weg aus einem Termin“ ohne Tonurteil (`11-7-wege-aus-terminen.ts`), obwohl `vde` an allen 23 Folgen im eigenen Archiv steht.
  * Hier bekommt der Titel den ADN-Weg mit `dub: true`: nur wenn eine Folge **derselben ADN-Staffel** (die Kennung ist ein Franchise) mit `vde` auf den Starttag des Termins fällt und dieser Tag nicht in der
  * Zukunft liegt (ein angekündigter Termin ist keine verfügbare Fassung) — so wie bei den ADN-eigenen Terminen. Ein vorhandener ADN-Weg bleibt unberührt.
- * Gibt zurück, wie viele Wege entstanden sind.
+ *
+ * **Ohne Staffel am Termin entsteht hier kein Weg** (23.12.2026): Händler- und Kanal-Links gehen nur an Titel ohne Weg (Angel Beats! verlor Videobuster).
+ * Der Termin bekommt ADNs Folgenliste als Quelle; den Weg legt `11-7-wege-aus-terminen.ts` wie bisher zuletzt an, dann mit `dub: true`.
+ * Gibt zurück, wie viele Termine belegt sind.
  */
 export function belegeTonKuratierterAdnTermine(releases: Release[], titles: Map<number, Title>, shows: AdnShow[], heute: string): number {
   let belegt = 0
@@ -42,10 +46,16 @@ export function belegeTonKuratierterAdnTermine(releases: Release[], titles: Map<
     const kennung = serienKennung(release)
     const tag = release.schedule.firstEpisodeDate
     if (release.platform !== 'adn' || !titel || kennung === undefined || tag > heute) continue
-    if (titel.streams.some((s) => s.platform === 'adn')) continue
     const show = shows.find((s) => s.showId === kennung)
-    const staffel = staffelDesTermins(release) ?? (show && ersteStaffelBeiGleichemNamen(titel, show))
+    const genannt = staffelDesTermins(release)
+    const staffel = genannt ?? (show && ersteStaffelBeiGleichemNamen(titel, show))
     if (!staffel || !show?.episodes.some((e) => e.date === tag && e.season === staffel)) continue
+    if (!genannt) {
+      release.sources = [...(release.sources ?? []), show.fromCatalog ? adnKatalogUrl(kennung) : ADN_CALENDAR_URL]
+      belegt++
+      continue
+    }
+    if (titel.streams.some((s) => s.platform === 'adn')) continue
     const url = release.platformUrl && !istKeineTitelseite(release.platformUrl) ? release.platformUrl : show.url
     titel.streams.push({ platform: 'adn', url, dub: true })
     belegt++

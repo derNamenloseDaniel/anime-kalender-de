@@ -8,6 +8,7 @@ import { beurteileMitTeilDeutsch } from '../lib/cr-teil-deutsch.ts'
 import { vorDemStart } from '../lib/crunchyroll-vollstaendig.ts'
 import { beurteileAdnVerweis, type AdnArchiv } from '../lib/adn-sprachen.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
+import { namensverzeichnis, nurFremdeBloecke, type Namensverzeichnis } from '../lib/cr-fremde-serie.ts'
 
 type Stream = Title['streams'][number]
 type BelegFuer = (titleId: number, plattform: PlatformId, url?: string, anzahlWege?: number) => DubCheck | undefined
@@ -37,7 +38,7 @@ function wendeHandbelegAn(title: Title, stream: Stream, belegFuer: BelegFuer): b
   return true
 }
 
-function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: Record<string, OffenerBefund>, crSerienJeKennung: Map<string, CrSerie[]>, crNachUrl: Map<string, CrSerie>): void {
+function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: Record<string, OffenerBefund>, crSerienJeKennung: Map<string, CrSerie[]>, crNachUrl: Map<string, CrSerie>, namen: Namensverzeichnis): void {
   /**
    * **Auch `crunchyroll-offene.json` gehört hierher — sonst bleibt das
    * Urteil im Bestand liegen.**
@@ -69,7 +70,7 @@ function beurteileCrunchyrollWeg(title: Title, stream: Stream, crOffeneBefunde: 
     return
   }
   for (const urteil of beurteileMitTeilDeutsch(serie, [title])) {
-    if (urteil.titleId !== title.id) continue
+    if (urteil.titleId !== title.id || (urteil.dub && nurFremdeBloecke(serie.staffeln, title, namen))) continue
     stream.dub = urteil.dub
     if (urteil.dubRanges) stream.dubRanges = urteil.dubRanges
   }
@@ -95,7 +96,7 @@ function beurteileAdnWeg(title: Title, stream: Stream, adnArchiv: AdnArchiv, adn
   if (befund.dub !== undefined) stream.dub = befund.dub
 }
 
-export function beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen }: {
+export function beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen, namen = new Map() }: {
   title: Title
   belegFuer: BelegFuer
   crOffeneBefunde: Record<string, OffenerBefund>
@@ -103,11 +104,13 @@ export function beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSeri
   crNachUrl: Map<string, CrSerie>
   adnArchiv: AdnArchiv
   adnStreamSchaerfen: AdnSchaerfen
+  /** Alle Titel nach Namen; ohne Angabe gilt kein Block als fremd. */
+  namen?: Namensverzeichnis
 }) {
   for (const stream of title.streams) {
     if (stream.dub !== undefined) continue
     if (wendeHandbelegAn(title, stream, belegFuer)) continue
-    if (stream.platform === 'crunchyroll') beurteileCrunchyrollWeg(title, stream, crOffeneBefunde, crSerienJeKennung, crNachUrl)
+    if (stream.platform === 'crunchyroll') beurteileCrunchyrollWeg(title, stream, crOffeneBefunde, crSerienJeKennung, crNachUrl, namen)
     else if (stream.platform === 'adn' && adnArchiv.serien.size) beurteileAdnWeg(title, stream, adnArchiv, adnStreamSchaerfen)
   }
 }
@@ -140,8 +143,9 @@ export function bewerteErgaenzteWegeNach({ crDub, titles, belegFuer, crOffeneBef
   let nachJa = 0
   let nachNein = 0
   const regionGesperrt = regionGesperrteWege(ladeHandbelege())
+  const namen = namensverzeichnis(titles.values())
   for (const title of titles.values()) {
-    beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen })
+    beurteileFrischeWege({ title, belegFuer, crOffeneBefunde, crSerienJeKennung, crNachUrl, adnArchiv, adnStreamSchaerfen, namen })
     /*
       **Ein Nein entfernt den Verweis — auch hier unten.**
 

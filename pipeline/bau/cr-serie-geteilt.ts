@@ -179,30 +179,16 @@ export function staffelNameStimmt(staffelName: string, titel: Title): boolean {
  * **Eine Folgenzahl allein bestätigt nichts** (Daniel, 07.10.2026: „es muss eindeutig bestätigt werden"): Erst der Staffelname im Namen des Titels macht aus der
  * Zählgleichheit eine Zuordnung. Fehlt er irgendwo (Crunchyroll nennt „Tsubasa Chronicle", wir „Tsubasa RESERVoir CHRoNiCLE"), geht die Rechnung nicht auf und alles
  * bleibt, wie es ist. Ebenso, wo Crunchyroll zusammenfasst, was AniList trennt (Haikyu, Tokyo Ghoul).
+ *
+ * **Passen mehrere, entscheidet der genaue Name** (23.12.2026): „Code Geass: Lelouch of the Rebellion“ (25 Folgen) steckt auch im Namen von „R2“ (25 Folgen).
+ * Die Rechnung brach daran ab, und fünf Titel ohne eigene Staffel dort (Rozé, die drei Filme, ein Picture Drama) behielten „deutsch bei Crunchyroll“.
  */
 export function entferneFremdeNachStaffeln(titles: Map<number, Title>, kennungVon: KennungVon, staffeln: Map<string, CrStaffel[]> = crStaffeln()): number {
-  const anSerie = new Map<string, Title[]>()
-  for (const t of titles.values()) {
-    const s = t.streams.find((x) => x.platform === 'crunchyroll')
-    const kennung = s && kennungVon(s.url)
-    if (kennung && staffeln.has(kennung)) anSerie.set(kennung, [...(anSerie.get(kennung) ?? []), t])
-  }
   let weg = 0
-  for (const [kennung, ts] of anSerie) {
+  for (const [kennung, ts] of titelAnSerien(titles, kennungVon, staffeln)) {
     if (ts.length < 2) continue
-    const frei = new Set(ts)
-    const zugeordnet = new Set<Title>()
-    let aufgeht = true
-    for (const st of staffeln.get(kennung)!) {
-      const kandidaten = [...frei].filter((t) => t.episodes === st.folgen && staffelNameStimmt(st.name, t))
-      if (kandidaten.length !== 1) {
-        aufgeht = false
-        break
-      }
-      zugeordnet.add(kandidaten[0]!)
-      frei.delete(kandidaten[0]!)
-    }
-    if (!aufgeht) continue
+    const zugeordnet = titelDerStaffeln(ts, staffeln.get(kennung)!)
+    if (!zugeordnet) continue
     for (const t of ts) {
       if (zugeordnet.has(t)) continue
       t.streams = t.streams.filter((x) => !(x.platform === 'crunchyroll' && kennungVon(x.url) === kennung))
@@ -210,4 +196,44 @@ export function entferneFremdeNachStaffeln(titles: Map<number, Title>, kennungVo
     }
   }
   return weg
+}
+
+/** Die Titel je Serienkennung, soweit deren Staffeln bekannt sind. */
+function titelAnSerien(titles: Map<number, Title>, kennungVon: KennungVon, staffeln: Map<string, CrStaffel[]>): Map<string, Title[]> {
+  const anSerie = new Map<string, Title[]>()
+  for (const t of titles.values()) {
+    const s = t.streams.find((x) => x.platform === 'crunchyroll')
+    const kennung = s && kennungVon(s.url)
+    if (kennung && staffeln.has(kennung)) anSerie.set(kennung, [...(anSerie.get(kennung) ?? []), t])
+  }
+  return anSerie
+}
+
+/** Trägt der Titel genau den Namen der Staffel, ohne ein Wort mehr? */
+function heisstGenauSo(staffelName: string, titel: Title): boolean {
+  const name = (text: string | undefined): string => [...new Set(woerterVon(text))].sort().join(' ')
+  return [titel.titleEn, titel.titleRomaji, titel.titleDe].some((n) => name(n) === name(staffelName))
+}
+
+/**
+ * Serien, deren Staffeln alle vergeben sind, mit ihren Titeln. Die Katalog-Runde (`09-6-2-cr-katalog.ts`) legt an sie keinen weiteren Weg an:
+ * „Code Geass: Rozé of the Recapture“ beginnt mit „Code Geass“ und bekam sonst die Serie zurück, aus der sie eben entfernt wurde.
+ */
+export function vergebeneSerien(titles: Map<number, Title>, kennungVon: KennungVon, staffeln: Map<string, CrStaffel[]> = crStaffeln()): Set<string> {
+  const an = [...titelAnSerien(titles, kennungVon, staffeln)]
+  return new Set(an.filter(([kennung, ts]) => ts.length > 1 && titelDerStaffeln(ts, staffeln.get(kennung)!)?.size === ts.length).map(([kennung]) => kennung))
+}
+
+/** Die Titel, denen die Staffeln gehören; `undefined`, sobald eine Staffel keinen oder mehrere Kandidaten hat. */
+function titelDerStaffeln(ts: Title[], staffeln: CrStaffel[]): Set<Title> | undefined {
+  const frei = new Set(ts)
+  const zugeordnet = new Set<Title>()
+  for (const st of staffeln) {
+    const passende = [...frei].filter((t) => t.episodes === st.folgen && staffelNameStimmt(st.name, t))
+    const kandidaten = passende.length > 1 ? passende.filter((t) => heisstGenauSo(st.name, t)) : passende
+    if (kandidaten.length !== 1) return undefined
+    zugeordnet.add(kandidaten[0]!)
+    frei.delete(kandidaten[0]!)
+  }
+  return zugeordnet
 }

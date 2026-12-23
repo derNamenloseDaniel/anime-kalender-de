@@ -1,24 +1,5 @@
 {
  "kennungen": {
-  "6": {
-   "seriesId": "GXJHM3PK5",
-   "crTitel": "TRIGUN STAMPEDE",
-   "sprachen": [
-    "fr-FR",
-    "de-DE",
-    "pt-BR",
-    "ru-RU",
-    "ja-JP",
-    "es-419",
-    "en-US"
-   ],
-   "folgen": 24,
-   "staffeln": 2,
-   "punkte": 1,
-   "unserTitel": "Trigun",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/trigun"
-  },
   "21": {
    "seriesId": "GRMG8ZQZR",
    "crTitel": "One Piece",
@@ -58,45 +39,6 @@
    "unserTitel": "Black Cat",
    "url": "https://www.crunchyroll.com/black-cat",
    "gesuchtAm": "2026-09-06"
-  },
-  "207": {
-   "seriesId": "GYJQXM056",
-   "crTitel": "Record of Grancrest War",
-   "sprachen": [
-    "de-DE"
-   ],
-   "folgen": 25,
-   "staffeln": 1,
-   "punkte": 2,
-   "unserTitel": "Record of Lodoss War",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/record-of-lodoss-war"
-  },
-  "223": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 3,
-   "unserTitel": "Dragon Ball",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/dragon-ball"
-  },
-  "225": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 2,
-   "unserTitel": "Dragon Ball GT",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/dragon-ball-gt"
   },
   "235": {
    "seriesId": "GW4HM7NV3",
@@ -154,84 +96,36 @@
    "gesuchtAm": "2026-09-06"
   },
   "779": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Der tickende Wolkenkratzer",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-1-der-tickende-wolkenkratzer-unbekannt-810163"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-1-der-tickende-wolkenkratzer-unbekannt-810163",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 1 - Der tickende Wolkenkratzer"
   },
   "780": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Das 14. Ziel",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-2-das-14-ziel-unbekannt-810165"
-  },
-  "813": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 2,
-   "unserTitel": "Dragon Ball Z",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/dragon-ball-z"
-  },
-  "896": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 1,
-   "unserTitel": "Dragon Ball Z: Die Entscheidungsschlacht",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/series/GMTE00002912/dragon-ball-z-the-tree-of-might"
-  },
-  "905": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 1,
-   "unserTitel": "Dragon Ball Z: Die Fusion",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/series/GMTE00002909/dragon-ball-z-fusion-reborn"
-  },
-  "906": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 1,
-   "unserTitel": "Dragon Ball Z: Drachenfaust",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/series/GMTE00002910/dragon-ball-z-wrath-of-the-dragon"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-2-das-14-ziel-unbekannt-810165",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 2 - Das 14. Ziel"
   },
   "1140": {
    "seriesId": "GMTE00002351",
@@ -274,32 +168,36 @@
    "gesuchtAm": "2026-09-06"
   },
   "1364": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Detektiv Conan: Countdown zum Himmel",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-5-countdown-zum-himmel-unbekannt-810169?ssid=398572"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-5-countdown-zum-himmel-unbekannt-810169?ssid=398572",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 5 - Countdown zum Himmel"
   },
   "1365": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Detektiv Conan: Das Phantom der Baker Street",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-6-das-phantom-der-baker-street-unbekannt-810184?ssid=398574"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-6-das-phantom-der-baker-street-unbekannt-810184?ssid=398574",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 6 - Das Phantom der Baker Street"
   },
   "1374": {
    "seriesId": "GR9P7JMV6",
@@ -316,46 +214,52 @@
    "gesuchtAm": "2026-09-06"
   },
   "1417": {
-   "seriesId": "G1XHJVXGN",
-   "crTitel": "LUPIN III. Movies",
+   "seriesId": "GJ0H7QM3K",
+   "crTitel": "LUPIN III. – TV Special Collection",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Lupin III: Der goldene Drache",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/lupin-the-3rd-tv-specials/lupin-iii-tv-special-brenne-zantetsuken-der-goldene-drache-unbekannt-813890?ssid=407178"
+   "url": "https://www.crunchyroll.com/lupin-the-3rd-tv-specials/lupin-iii-tv-special-brenne-zantetsuken-der-goldene-drache-unbekannt-813890?ssid=407178",
+   "vonHand": "2026-12-23",
+   "block": "LUPIN III. TV Special: Brenne Zantetsuken! Der Goldene Drache"
   },
   "1436": {
-   "seriesId": "G1XHJVXGN",
-   "crTitel": "LUPIN III. Movies",
+   "seriesId": "GJ0H7QM3K",
+   "crTitel": "LUPIN III. – TV Special Collection",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Lupin III: Der Diamant der Dämmerung",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/lupin-the-3rd-tv-specials/lupin-iii-tv-special-das-geheimnis-des-twilight-gemini-der-diamant-der-dmmerung-unbekannt-813886?ssid=407187"
+   "url": "https://www.crunchyroll.com/lupin-the-3rd-tv-specials/lupin-iii-tv-special-das-geheimnis-des-twilight-gemini-der-diamant-der-dmmerung-unbekannt-813886?ssid=407187",
+   "vonHand": "2026-12-23",
+   "block": "LUPIN III. TV Special: Das Geheimnis des „Twilight Gemini“ - Der Diamant der Dämmerung"
   },
   "1438": {
-   "seriesId": "G1XHJVXGN",
-   "crTitel": "LUPIN III. Movies",
+   "seriesId": "GJ0H7QM3K",
+   "crTitel": "LUPIN III. – TV Special Collection",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Lupin III: Der Höllentrip",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/lupin-the-3rd-tv-specials/lupin-iii-tv-special-mordbefehl-an-lupin-der-hllentrip-unbekannt-813888?ssid=407176"
+   "url": "https://www.crunchyroll.com/lupin-the-3rd-tv-specials/lupin-iii-tv-special-mordbefehl-an-lupin-der-hllentrip-unbekannt-813888?ssid=407176",
+   "vonHand": "2026-12-23",
+   "block": "LUPIN III. TV Special: Mordbefehl an Lupin - Der Höllentrip"
   },
   "1535": {
    "seriesId": "G6QWD3EE6",
@@ -415,24 +319,6 @@
    "url": "https://www.crunchyroll.com/watch/G619ZW5EY/the-distant-cat",
    "gesuchtAm": "2026-09-06"
   },
-  "2966": {
-   "seriesId": "G1XHJV08M",
-   "crTitel": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
-   "sprachen": [
-    "es-419",
-    "pt-BR",
-    "de-DE",
-    "ja-JP",
-    "fr-FR",
-    "en-US"
-   ],
-   "folgen": 25,
-   "staffeln": 1,
-   "punkte": 5,
-   "unserTitel": "Spice and Wolf",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/spice-and-wolf"
-  },
   "4081": {
    "seriesId": "GRE5XQJV6",
    "crTitel": "Natsume's Book of Friends",
@@ -448,18 +334,20 @@
    "gesuchtAm": "2026-09-06"
   },
   "4447": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Detektiv Conan: Die Partitur des Grauens",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-12-die-partitur-des-grauens-unbekannt-811393?ssid=400590"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-12-die-partitur-des-grauens-unbekannt-811393?ssid=400590",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 12 - Die Partitur des Grauens"
   },
   "4970": {
    "seriesId": "G5PHNMW59",
@@ -488,55 +376,21 @@
    "url": "https://www.crunchyroll.com/series/GRE5XQJV6/natsumes-book-of-friends",
    "gesuchtAm": "2026-09-06"
   },
-  "5341": {
-   "seriesId": "G1XHJV08M",
-   "crTitel": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
-   "sprachen": [
-    "es-419",
-    "pt-BR",
-    "de-DE",
-    "ja-JP",
-    "fr-FR",
-    "en-US"
-   ],
-   "folgen": 25,
-   "staffeln": 1,
-   "punkte": 4,
-   "unserTitel": "Spice and Wolf II",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/spice-and-wolf"
-  },
-  "6007": {
-   "seriesId": "G1XHJV08M",
-   "crTitel": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
-   "sprachen": [
-    "es-419",
-    "pt-BR",
-    "de-DE",
-    "ja-JP",
-    "fr-FR",
-    "en-US"
-   ],
-   "folgen": 25,
-   "staffeln": 1,
-   "punkte": 4,
-   "unserTitel": "Spice and Wolf OVA",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/spice-and-wolf"
-  },
   "6115": {
-   "seriesId": "GJ0H7QM3K",
-   "crTitel": "LUPIN III. – TV Special Collection",
+   "seriesId": "GW4HM7NV3",
+   "crTitel": "Detektiv Conan",
    "sprachen": [
-    "de-DE",
-    "ja-JP"
+    "ja-JP",
+    "de-DE"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Lupin III. vs Detektiv Conan: The Special",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan/detektiv-conan-tv-special-lupin-iii-vs-detektiv-conan-unbekannt-812798?ssid=404716"
+   "url": "https://www.crunchyroll.com/detektiv-conan/detektiv-conan-tv-special-lupin-iii-vs-detektiv-conan-unbekannt-812798?ssid=404716",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan TV Special - LUPIN III. VS. Detektiv Conan"
   },
   "6381": {
    "seriesId": "GYEXXWD36",
@@ -578,19 +432,6 @@
    "gesuchtAm": "2026-08-26",
    "url": "https://www.crunchyroll.com/k-on/episode-14-807608?ssid=394401"
   },
-  "9253": {
-   "seriesId": "GYW4D15K6",
-   "crTitel": "Steins;Gate 0",
-   "sprachen": [
-    "de-DE"
-   ],
-   "folgen": 24,
-   "staffeln": 1,
-   "punkte": 3,
-   "unserTitel": "Steins;Gate",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/steinsgate"
-  },
   "9734": {
    "seriesId": "GXJHM3N2E",
    "crTitel": "K-ON!",
@@ -605,92 +446,53 @@
    "gesuchtAm": "2026-08-26",
    "url": "https://www.crunchyroll.com/k-on/episode-27-809423?ssid=397229"
   },
-  "9756": {
-   "seriesId": "G6QWDD096",
-   "crTitel": "Magia Record: Puella Magi Madoka Magica Side Story",
-   "sprachen": [
-    "pt-BR",
-    "en-US",
-    "ja-JP",
-    "es-419"
-   ],
-   "folgen": 26,
-   "staffeln": 3,
-   "punkte": 4,
-   "unserTitel": "Puella Magi Madoka Magica",
-   "gesuchtAm": "2026-08-26",
-   "url": "http://www.crunchyroll.com/de/puella-magi-madoka-magica"
-  },
   "9963": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Detektiv Conan: Die 15 Minuten der Stille",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-15-die-15-minuten-der-stille-unbekannt-811397?ssid=400596"
-  },
-  "11061": {
-   "seriesId": "GJ0H7Q5X9",
-   "crTitel": "The Fire Hunter",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 1,
-   "unserTitel": "Hunter × Hunter",
-   "gesuchtAm": "2026-08-26",
-   "url": "http://www.crunchyroll.com/de/hunter-x-hunter"
-  },
-  "11763": {
-   "seriesId": "G1XHJVWXG",
-   "crTitel": "The Reincarnation Of The Strongest Exorcist In Another World",
-   "sprachen": [
-    "hi-IN",
-    "ja-JP",
-    "fr-FR",
-    "en-US"
-   ],
-   "folgen": 13,
-   "staffeln": 1,
-   "punkte": 1,
-   "unserTitel": "Wanna Be the Strongest in the World!",
-   "gesuchtAm": "2026-08-26",
-   "url": "http://www.crunchyroll.com/de/wanna-be-the-strongest-in-the-world"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-15-die-15-minuten-der-stille-unbekannt-811397?ssid=400596",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 15 - Die 15 Minuten der Stille"
   },
   "12049": {
-   "seriesId": "G6DQDD3WR",
-   "crTitel": "Fairy Tail",
+   "seriesId": "G4PH0WMN7",
+   "crTitel": "Fairy Tail Movies",
    "sprachen": [
     "ja-JP",
     "de-DE"
    ],
-   "folgen": 329,
-   "staffeln": 3,
+   "folgen": 1,
+   "staffeln": 1,
    "punkte": 1,
    "unserTitel": "Fairy Tail: The Movie - Phoenix Priestess",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/fairy-tail-movies/fairy-tail-the-movie-phoenix-princess-unbekannt-821316?ssid=422327"
+   "url": "https://www.crunchyroll.com/fairy-tail-movies/fairy-tail-the-movie-phoenix-princess-unbekannt-821316?ssid=422327",
+   "vonHand": "2026-12-23",
+   "block": "Fairy Tail Movie 1 - Phoenix Priestess"
   },
   "12117": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Der 11. Stürmer",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-16-der-11-strmer-unbekannt-811399?ssid=400598"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-16-der-11-strmer-unbekannt-811399?ssid=400598",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 16 - Der 11. Stürmer"
   },
   "12477": {
    "seriesId": "G4PH0W3ZZ",
@@ -707,18 +509,20 @@
    "url": "https://www.crunchyroll.com/watch/GK9U31019/"
   },
   "14735": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Detektiv Conan: Detektiv auf hoher See",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-17-detektiv-auf-hoher-see-unbekannt-812230?ssid=402659"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-17-detektiv-auf-hoher-see-unbekannt-812230?ssid=402659",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 17 - Detektiv auf hoher See"
   },
   "14813": {
    "seriesId": "GYNQJ8GXY",
@@ -910,19 +714,6 @@
    "gesuchtAm": "2026-08-26",
    "url": "https://www.crunchyroll.com/watch/GK9U3Z4XE/"
   },
-  "21057": {
-   "seriesId": "G68DVV2G6",
-   "crTitel": "Pandora in the Crimson Shell Ghost Urn",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 0,
-   "staffeln": 0,
-   "punkte": 1,
-   "unserTitel": "Ghost in the Shell: The New Movie",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise"
-  },
   "21140": {
    "seriesId": "GKEH2GQDG",
    "crTitel": "Typhoon Noruda",
@@ -936,19 +727,6 @@
    "unserTitel": "Typhoon Noruda",
    "gesuchtAm": "2026-08-26",
    "url": "https://www.crunchyroll.com/typhoon-noruda/typhoon-noruda-unbekannt-859032"
-  },
-  "21175": {
-   "seriesId": "GG5H5XQ35",
-   "crTitel": "Dragon Ball DAIMA",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 20,
-   "staffeln": 1,
-   "punkte": 2,
-   "unserTitel": "Dragon Ball Super",
-   "gesuchtAm": "2026-08-26",
-   "url": "http://www.crunchyroll.com/de/dragon-ball-super"
   },
   "21190": {
    "seriesId": "G68VXG3G6",
@@ -1029,19 +807,6 @@
    "gesuchtAm": "2026-08-26",
    "url": "https://www.crunchyroll.com/watch/GPWU8KM42/the-shadow-that-snuck-up-too-close"
   },
-  "21584": {
-   "seriesId": "G3KHEVPWE",
-   "crTitel": "Love Live! Superstar!!",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 36,
-   "staffeln": 3,
-   "punkte": 2,
-   "unserTitel": "Love Live! Sunshine!!",
-   "gesuchtAm": "2026-08-26",
-   "url": "http://www.crunchyroll.com/de/love-live-sunshine"
-  },
   "21679": {
    "seriesId": "GR5VXQ8PR",
    "crTitel": "Bungo Stray Dogs",
@@ -1072,19 +837,6 @@
    "unserTitel": "Küss ihn, nicht mich!",
    "url": "https://www.crunchyroll.com/kiss-him-not-me",
    "gesuchtAm": "2026-09-06"
-  },
-  "21742": {
-   "seriesId": "GY5VEEK5Y",
-   "crTitel": "Touken Ranbu - Hanamaru",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 27,
-   "staffeln": 3,
-   "punkte": 2,
-   "unserTitel": "Katsugeki: Touken Ranbu",
-   "gesuchtAm": "2026-08-26",
-   "url": "http://www.crunchyroll.com/de/katsugeki-touken-ranbu"
   },
   "21791": {
    "seriesId": "GR5VXQ8PR",
@@ -1174,18 +926,20 @@
    "gesuchtAm": "2026-09-06"
   },
   "98222": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Der purpurrote Liebesbrief",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-21-der-purpurrote-liebesbrief-unbekannt-812236?ssid=402669"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-21-der-purpurrote-liebesbrief-unbekannt-812236?ssid=402669",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 21 - Der purpurrote Liebesbrief"
   },
   "98384": {
    "seriesId": "GR5VXQ8PR",
@@ -1303,31 +1057,20 @@
    "gesuchtAm": "2026-09-06"
   },
   "100653": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Zero der Vollstrecker",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-22-zero-der-vollstrecker-unbekannt-812237?ssid=402670"
-  },
-  "100668": {
-   "seriesId": "GT00378122",
-   "crTitel": "The World's Strongest Rearguard",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 8,
-   "staffeln": 1,
-   "punkte": 2,
-   "unserTitel": "Arifureta: From Commonplace to World’s Strongest",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-22-zero-der-vollstrecker-unbekannt-812237?ssid=402670",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 22 - Zero der Vollstrecker"
   },
   "100749": {
    "seriesId": "GG5H5XQWP",
@@ -1419,32 +1162,36 @@
    "gesuchtAm": "2026-09-06"
   },
   "106206": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Die stahlblaue Faust",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-23-die-stahlblaue-faust-unbekannt-857862"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-23-die-stahlblaue-faust-unbekannt-857862",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 23 - Die stahlblaue Faust"
   },
   "107313": {
-   "seriesId": "GY795JDZR",
-   "crTitel": "LUPIN III. - The Woman Called Fujiko Mine",
+   "seriesId": "G1XHJVXGN",
+   "crTitel": "LUPIN III. Movies",
    "sprachen": [
-    "de-DE",
-    "ja-JP"
+    "ja-JP",
+    "de-DE"
    ],
-   "folgen": 13,
-   "staffeln": 1,
+   "folgen": 0,
+   "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Lupin III.: Fujiko Mines Lüge",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/lupin-the-3rd-movies/fujiko-mines-lge-unbekannt-822260?ssid=424587"
+   "url": "https://www.crunchyroll.com/lupin-the-3rd-movies/fujiko-mines-lge-unbekannt-822260?ssid=424587",
+   "vonHand": "2026-12-23",
+   "block": "LUPIN III. - Fujiko Mines Lüge (Takeshi Koike OVA 3)"
   },
   "108241": {
    "seriesId": "G9VHN9P7W",
@@ -1653,18 +1400,20 @@
    "gesuchtAm": "2026-09-06"
   },
   "113653": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Die scharlachrote Kugel",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-24-die-scharlachrote-kugel-unbekannt-867288"
+   "url": "https://www.crunchyroll.com/detektiv-conan-movies/detektiv-conan-film-24-die-scharlachrote-kugel-unbekannt-867288",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 24 - Die scharlachrote Kugel"
   },
   "114340": {
    "seriesId": "GQWH0M990",
@@ -1878,18 +1627,20 @@
    "gesuchtAm": "2026-09-06"
   },
   "142219": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 2,
    "unserTitel": "Detektiv Conan: Die Halloween-Braut",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/watch/G4VUQVNJ8/"
+   "url": "https://www.crunchyroll.com/watch/G4VUQVNJ8/",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 25 - Die Halloween Braut"
   },
   "145740": {
    "seriesId": "GW4HM7WWV",
@@ -1903,19 +1654,6 @@
    "unserTitel": "Grisaia Phantom Trigger",
    "url": "https://www.crunchyroll.com/series/GW4HM7WWV/grisaia-phantom-trigger",
    "gesuchtAm": "2026-09-06"
-  },
-  "154473": {
-   "seriesId": "GT00378122",
-   "crTitel": "The World's Strongest Rearguard",
-   "sprachen": [
-    "ja-JP"
-   ],
-   "folgen": 8,
-   "staffeln": 1,
-   "punkte": 2,
-   "unserTitel": "Arifureta: From Commonplace to World’s Strongest",
-   "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/de/series/G4PH0WXD1/arifureta-from-commonplace-to-worlds-strongest"
   },
   "154965": {
    "seriesId": "GNVHKNPQ7",
@@ -1949,18 +1687,20 @@
    "gesuchtAm": "2026-09-06"
   },
   "156841": {
-   "seriesId": "GW4HM7NV3",
-   "crTitel": "Detektiv Conan",
+   "seriesId": "GVDHX8DWX",
+   "crTitel": "Detektiv Conan Movies",
    "sprachen": [
-    "ja-JP",
-    "de-DE"
+    "de-DE",
+    "ja-JP"
    ],
    "folgen": 0,
    "staffeln": 0,
    "punkte": 1,
    "unserTitel": "Detektiv Conan: Das schwarze U-Boot",
    "gesuchtAm": "2026-08-26",
-   "url": "https://www.crunchyroll.com/watch/GJWUQN11K/"
+   "url": "https://www.crunchyroll.com/watch/GJWUQN11K/",
+   "vonHand": "2026-12-23",
+   "block": "Detektiv Conan Film 26 - Das schwarze U-Boot"
   },
   "161474": {
    "seriesId": "GYW4MG9G6",

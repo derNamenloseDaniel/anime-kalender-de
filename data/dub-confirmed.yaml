@@ -43435,13 +43435,3 @@
   kanalMessung: ja
   checkedAt: '2026-12-21'
   note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCM73RXD: alle 24 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.7064cf21-bfbb-4389-95ad-085b3a2f71e7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
-# The Irregular, Staffel 2 (Issue 7911): die von Anime2You verlinkte Prime-Seite, am 23.12.2026 angesehen. Die ältere Adresse B0CH5BXKFX verliert
-# ihren Weg an der Linkprüfung „region“ (nur Folgen 1, 2 und 5 gesperrt). Deutscher Ton laut JustWatch (Staffel 2: Prime-Abo `de`).
-- anilistId: 112300
-  title: "Mahouka Koukou no Rettousei: Raihousha-hen"
-  platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0DPZW2L8B
-  dub: true
-  checkedAt: '2026-12-23'
-  note: "Seite B0DPZW2L8B (Staffel 2, 13 Folgen): in Prime enthalten, Crunchyroll-Kanal, Kauf; kein Aniverse. Deutscher Ton laut JustWatch, Folgen nicht einzeln angespielt (Issue 7911)"

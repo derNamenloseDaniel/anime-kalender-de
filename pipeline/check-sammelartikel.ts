@@ -183,6 +183,7 @@ for (const [koepfe, deutsch] of [[nurOmu, false], [mitTon, true]] as const) {
   for (const kopf of koepfe) {
     assert.equal(leseSammelartikel(zeilenZu(kopf).join('\n'), '2026-12-09')[0]!.deutsch, deutsch, `Sammelleser: ${kopf}`)
     assert.equal(aussagenAusAnime2You(zeilenZu(kopf), artikel)[0]!.deutsch, deutsch ? 'ja' : 'nein', `Aussagenleser: ${kopf}`)
+    assert.equal(aussagenAusAnime2You(zeilenZu(kopf), artikel)[0]!.gruende[0], deutsch ? 'Sprache: Deutsch, Japanisch (UT)' : '(OmU) im Kopf', kopf)
   }
 }
 

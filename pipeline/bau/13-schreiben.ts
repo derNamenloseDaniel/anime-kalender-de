@@ -13,6 +13,7 @@ import { schreibeWorkerTermine } from './13-9-worker-termine.ts'
 import { schreibePatchnotes } from './13-9-patchnotes.ts'
 import { ergaenzeErstausgabeAngebot } from './13-7-erstausgabe-angebot.ts'
 import { ergaenzeAngebotTermine } from './13-7-angebot-termine.ts'
+import { streicheKuenftigeErstausgabeImBau } from './erstausgabe-trotz-deutsch.ts'
 import { ergaenzeErwartetTermine } from './13-8-erwartet-termine.ts'
 import { todayIso } from '../../shared/time.ts'
 import { schreibeZusatzdateien } from './13-4-zusatzdateien.ts'
@@ -101,6 +102,7 @@ export function schreibeDatensatz({
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   streicheGesperrteBelegeImBau(allTitles)
+  streicheKuenftigeErstausgabeImBau(allTitles)
   entferneUeberholteHinweise(allTitles)
   markiereNummernspruengeImBau(allTitles)
 

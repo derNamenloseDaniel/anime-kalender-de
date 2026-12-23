@@ -128,3 +128,12 @@ test('kurzThema: höchstens drei Wörter bis zum ersten Satzzeichen, ohne PR-Num
   expect(kurzThema('Liste von 12')).toBe('Liste')
   expect(kurzThema('Kurz')).toBe('Kurz')
 })
+
+test('Kurzthema ist nie leer: Titel beginnt mit Zitat, Klammer oder besteht nur aus Nummern', () => {
+  expect(kurzThema('fix(erstausgabe): „Auf Deutsch seit“ nicht aus einem späten Disc-Band')).toBe('Auf Deutsch seit')
+  expect(kurzThema('"Gesehen" fehlt im Panel')).toBe('Gesehen')
+  expect(kurzThema('fix: (Nachtrag) Kalender leer')).toBe('Nachtrag')
+  expect(kurzThema('13 Titel „ohne Weg“')).toBe('Titel')
+  expect(kurzThema('fix: Halt „zug“ bleibt')).toBe('Halt')
+  expect(kurzThema('#7877')).toBe('#7877')
+})

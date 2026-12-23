@@ -66,6 +66,9 @@ assert.equal(betroffen(['docs/a.md', 'tools/c.mjs', 'data/x.yaml'], liste), true
     '    steps:',
     '      - run: npm run build',
     '      - run: npm test',
+    '  aussehen-bau:',
+    '    steps:',
+    '      - run: npm run nur-im-bau',
     '  sammel:',
     '    steps:',
     '      - run: npm run check:worker',
@@ -101,6 +104,7 @@ assert.equal(betroffen(['docs/a.md', 'tools/c.mjs', 'data/x.yaml'], liste), true
   // Skript des Aussehen-Jobs oder seiner Kette geändert: 1
   assert.equal(lauf(mitSkript('check:lighthouse', 'node tools/lighthouse-messen.mjs --n 5')), 'aussehen=1', 'check:lighthouse geändert')
   assert.equal(lauf(mitSkript('build', 'vite build')), 'aussehen=1', 'build (Schritt des Jobs) geändert')
+  assert.equal(lauf(mitSkript('nur-im-bau', 'vite build')), 'aussehen=1', 'Skript, das nur der gemeinsame Baujob aufruft')
   assert.equal(lauf(mitSkript('check:panel-teile', 'node tools/a.mjs')), 'aussehen=1', 'Glied der Kette geändert')
   assert.equal(lauf(mitSkript('check:tief', 'node tools/b2.mjs')), 'aussehen=1', 'Skript am Ende der Kette geändert')
   assert.equal(lauf(ohneSkript('check:tief')), 'aussehen=1', 'Skript der Kette entfernt')
@@ -120,7 +124,7 @@ assert.equal(betroffen(['docs/a.md', 'tools/c.mjs', 'data/x.yaml'], liste), true
   assert.equal(lauf(mitSkript('postinstall', 'node tools/v.mjs'), 'package.json\n', mitSkript('postinstall', 'node tools/v.mjs')), 'aussehen=0', 'Install-Hook unverändert: nichts')
   assert.deepEqual(INSTALL_HOOKS, ['preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'prepare', 'postprepare'], 'Liste der Install-Hooks von npm ci')
   // die Bausteine beim Namen: Menge des Jobs aus Workflow und Skripten, Urteil auch ohne das Drumherum
-  assert.deepEqual([...aussehenSkripte(workflow, skripte)].sort(), ['build', 'check:lighthouse', 'check:panel', 'check:panel-teile', 'check:tief', 'test'], 'Menge: Ziele, Ketten, kein fremder Job, kein Kommentar')
+  assert.deepEqual([...aussehenSkripte(workflow, skripte)].sort(), ['build', 'check:lighthouse', 'check:panel', 'check:panel-teile', 'check:tief', 'nur-im-bau', 'test'], 'Menge: Ziele, Ketten, kein fremder Job, kein Kommentar')
   const mitHooks = aussehenSkripte(workflow, { ...skripte, prebuild: 'x', postbuild: 'y', prefremd: 'z' })
   assert.deepEqual([mitHooks.has('prebuild'), mitHooks.has('postbuild'), mitHooks.has('prefremd')], [true, true, false], 'Hooks genutzter Skripte gehören zur Menge')
   assert.equal(aussehenSkripte('jobs:\n  scope:\n    steps: []\n', skripte).size, 0, 'ohne Aussehen-Job leer')

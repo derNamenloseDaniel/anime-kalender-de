@@ -3215,6 +3215,11 @@
       "am": "2026-12-08",
       "vorschlaege": 0
     },
+    "1082356": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Müsli nur in den USA erhältlich, kein Deutschland-Bezug"
+    },
     "1082364": {
       "am": "2026-12-08",
       "vorschlaege": 2
@@ -3824,6 +3829,10 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1086234": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
     "1086244": {
       "am": "2026-12-17",
       "vorschlaege": 1
@@ -4217,6 +4226,10 @@
       "am": "2026-12-22",
       "vorschlaege": 1
     },
+    "1088664": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
     "1088668": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4272,6 +4285,29 @@
       "am": "2026-12-22",
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin"
+    },
+    "1088964": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "Pause betrifft nur japanische TV-Ausstrahlung, kein Deutschland-Bezug"
+    },
+    "1088969": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
+    },
+    "1088981": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, kein Simulcast bestätigt"
+    },
+    "1089010": {
+      "am": "2026-12-23",
+      "vorschlaege": 1
+    },
+    "1089055": {
+      "am": "2026-12-23",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -31464,6 +31500,90 @@
       "quelle": "https://www.anime2you.de/news/1088690/netflix-entfernt-oshi-no-ko-und-mehr/",
       "veroeffentlicht": "2026-12-22",
       "gelesenAm": "2026-12-22"
+    },
+    {
+      "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
+      "zitat": "»The Diary of a Middle-Aged Sage’s Carefree Life in Another World« umfasst demnach 13 Episoden, die ab dem 4. Januar 2027 in Japan ausgestrahlt und hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt werden.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-04",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [],
+      "artikelId": "1089010",
+      "artikel": "Episodenanzahl von »The Diary of a Middle-Aged Sage’s Carefree Life in Another World«",
+      "quelle": "https://www.anime2you.de/news/1089010/middle-aged-sages-carefree-life-episodenanzahl/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Kagurabachi",
+      "zitat": "Derzeit arbeitet das Studio an der Anime-Umsetzung des Action-Manga »Kagurabachi«, die ab dem 3. April 2027 im japanischen Fernsehen ausgestrahlt und hierzulande bei Crunchyroll mit deutschen Untertiteln im Simulcast zu sehen sein wird.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": "2027-04-03",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Samstag",
+      "warnungen": [],
+      "artikelId": "1088664",
+      "artikel": "Verlust stark gestiegen: »Kagurabachi«-Studio schreibt erneut rote Zahlen",
+      "quelle": "https://www.anime2you.de/news/1088664/kagurabachi-studio-schreibt-rote-zahlen/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "zitat": "Die achtteilige Serie wird hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der genannte Starttermin (6. Januar 2027) wird im Artikel nur für das japanische Fernsehen genannt, nicht ausdrücklich für den Crunchyroll-Simulcast.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089055",
+      "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "zitat": "Eine deutsche Synchronfassung wurde ebenfalls bereits angekündigt, hat allerdings noch keinen Termin.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089055",
+      "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
     }
   ]
 }

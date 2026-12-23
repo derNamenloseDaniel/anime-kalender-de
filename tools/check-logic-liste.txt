@@ -338,6 +338,7 @@ pipeline/check-erscheint-erst.ts
 pipeline/check-erstausgabe-entscheidungen.ts
 pipeline/check-erstausgabe-laufzeit.ts
 pipeline/check-erstausgabe-ohne-weg.ts
+pipeline/check-erstausgabe-ohne-band-1.ts
 pipeline/check-erstausgabe-ankuendigung.ts
 pipeline/check-erstausgabe.ts
 pipeline/check-erwartet-wort.ts
@@ -1251,6 +1252,9 @@ pipeline/check-gesehen-abgleich.ts
 pipeline/check-gesehen-verdrahtung.ts
 pipeline/check-gesehen-feld.ts
 pipeline/check-cours-hinweis.ts
+pipeline/check-erstausgabe-trotz-deutsch.ts
+pipeline/check-news-verschoben.ts
 pipeline/check-widerspruch-marken.ts
 pipeline/check-cr-fremde-serie.ts
 tools/geraet-code-seite.test.ts
+pipeline/check-cr-folge-staffel.ts

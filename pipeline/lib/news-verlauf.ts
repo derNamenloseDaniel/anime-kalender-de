@@ -167,6 +167,16 @@ export function pflegeTerminverlauf({
 }
 
 /**
+ * **Dieselbe Aussage unter einem anderen Release ist kein Rückzug.** Bekommt ein Termin eine neue Kennung (Handeintrag löst den automatischen ab,
+ * Disc-Ausgabe zusammengelegt), stehen Titel, Anbieter und Tag weiter da; „zurückgezogen“ daneben wäre falsch (23.12.2026: 16 von 49 Meldungen).
+ * Nur Terminaussagen: Takt, Rhythmus, Verspätung sagen mehr als den Tag.
+ */
+function terminAussage(titelId: number, platform: PlatformId | undefined, art: NewsArt, datum: string | undefined): string {
+  const termin = art === 'angekuendigt' || art === 'nachgetragen' || art === 'disc'
+  return termin && platform ? `${titelId}|${platform}|${tag(datum)}` : ''
+}
+
+/**
  * **Die Kette ausliefern.** Jede abgelöste Fassung zeigt auf die nächste
  * Meldung derselben Art — bei der letzten auf den geltenden Stand, sonst auf
  * „zurückgezogen". Altes jenseits des Fensters fällt aus dem Gedächtnis.
@@ -189,6 +199,8 @@ function verlaufsKette({
   nurOriginalton: ReadonlySet<string>
 }): DatiertNews[] {
   const raus: DatiertNews[] = []
+  const geltend = new Set([...jetztProRelease.values()].flat().map((n) => terminAussage(n.titel.id, n.platform, n.art, n.datum)))
+  geltend.delete('')
   for (const [release, kette] of Object.entries(vergangen)) {
     const aktuell = jetztProRelease.get(release) ?? []
     for (let i = 0; i < kette.length; i++) {
@@ -199,6 +211,7 @@ function verlaufsKette({
         ({ id: alt.titelId, franchiseId: alt.wurzel, titleDe: alt.name, coverImage: alt.cover } as unknown as Title)
       /* Takt-Meldungen sind je Tag eigene Aussagen: eine andere Takt-Meldung löst sie nicht ab. */
       const nachfolger = alt.art === 'takt' ? undefined : (kette.slice(i + 1).find((k) => k.art === alt.art) ?? aktuell.find((n) => n.art === alt.art))
+      if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, alt.art, alt.datum))) continue
       raus.push({
         art: alt.art,
         platform: alt.platform,

@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { StreamLink, Title } from '../shared/types.ts'
+import type { Release, StreamLink, Title } from '../shared/types.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -27,6 +27,7 @@ const PRIME_GESPERRT = 'https://www.amazon.de/dp/B0CCCCCCCC'
 schreibe('dub-confirmed.yaml', [
   { anilistId: 1, platform: 'netflix', dub: true, checkedAt: '2026-11-12' },
   { anilistId: 9, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0GGGGGGGG', dub: true, checkedAt: '2026-09-28', note: 'ACHTUNG: Kanal-Titel' },
+  { anilistId: 12, platform: 'primevideo', url: 'https://www.amazon.de/dp/B0EEEEEEEE', dub: true, checkedAt: '2026-09-28' },
 ])
 schreibe('crunchyroll-dub.json', { scrapedAt: '2026-11-23T00:00:00Z', serien: [{ url: 'http://www.crunchyroll.com/de/x', seriesId: 'SER1', geprueftAm: '2026-11-23', deutschImAngebot: true }, { url: 'https://www.crunchyroll.com/series/SER2/y', seriesId: 'SER2', geprueftAm: '2026-09-18', deutschImAngebot: false }, { url: 'https://www.crunchyroll.com/series/SER3/z', seriesId: 'SER3', geprueftAm: '2026-09-18', deutschImAngebot: false }] })
 const VIDEO = 'https://www.crunchyroll.com/watch/VID1'
@@ -45,6 +46,8 @@ schreibe('prime-zugeordnet.json', {
   [PRIME_GESPERRT]: { titleId: 3, asin: 'B0CCCCCCCC', folgen: [{ unsere: 1, sprachen: ['Deutsch'] }] },
 })
 schreibe('belege-entfernt.yaml', [{ anilistId: 3, url: PRIME_GESPERRT }])
+schreibe('urteile.json', { '10|netflix|1': { urteil: 'deutsch', art: 'gemessen' } })
+schreibe('anbieter-roh.json', { netflix: { '10': { folgen: { '1': { ton: 'gemessen', b: 'dub' } } } } })
 
 const { kennzeichneBelegeAusDateien } = await import('./bau/beleg-art-laden.ts')
 const { motnTonSchluessel } = await import('./lib/belegstaerke.ts')
@@ -61,8 +64,13 @@ const titel = [
   { id: 6, streams: [weg({ platform: 'adn', url: `${ADN}/655?s=1` }), weg({ platform: 'adn', url: `${ADN}/655?s=2` }), weg({ platform: 'adn', url: `${ADN}/655` }), weg({ platform: 'adn', url: `${ADN}/700-x/70004-folge-4` })] },
   { id: 7, episodes: 1, streams: [weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/SER2/y' }), weg({ platform: 'crunchyroll', url: 'https://www.crunchyroll.com/series/SER3/z' }), weg({ platform: 'crunchyroll', url: VIDEO })] },
   { id: 9, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0GGGGGGGG' })] },
+  /* Netflix: 10 hat ein gemessenes Urteil und eine gemessene Staffelliste, 11 ist eine Eigenproduktion mit Synchro, 12 nur ein Ja an einer anderen Prime-Seite. */
+  { id: 10, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/10' })] },
+  { id: 11, deErstausgabe: { synchro: true }, streams: [weg({ platform: 'netflix', url: 'https://www.netflix.com/title/11' })] },
+  { id: 12, streams: [weg({ platform: 'primevideo', url: 'https://www.amazon.de/dp/B0DDDDDDDD' })] },
 ] as unknown as Title[]
-const n = kennzeichneBelegeAusDateien(titel, new Set([motnTonSchluessel(4, MOTN_URL)]))
+const releases = [{ titleId: 11, platform: 'netflix', netflixOriginal: true }] as unknown as Release[]
+const n = kennzeichneBelegeAusDateien(titel, new Set([motnTonSchluessel(4, MOTN_URL)]), releases)
 const beleg = (i: number, j = 0) => titel[i]!.streams[j]!.dubBeleg
 
 console.log('\nLader mit Kulisse:')
@@ -79,7 +87,10 @@ pruefe('Crunchyroll-Urteil „nein“, Rohantwort mit deutscher Staffel: katalog
 pruefe('unlesbare Rohantwort bricht nicht ab und belegt nichts', beleg(6, 1) === undefined, beleg(6, 1))
 pruefe('Crunchyroll-Video eines Films mit Deutsch: katalog@Prüfdatum', beleg(6, 2) === 'katalog@2026-12-14', beleg(6, 2))
 pruefe('Prime-Kanal ohne zweite Quelle: weder Hand noch Meldung', beleg(7) === undefined, beleg(7))
-pruefe('der Lader zählt die Wege mit Beleg', n === 7, n)
+pruefe('Netflix-Staffelliste mit gemessenem Urteil (urteile, anbieter-roh): meldung', beleg(8) === 'meldung', beleg(8))
+pruefe('Netflix-Eigenproduktion aus den Terminen: netflix-eigen', beleg(9) === 'netflix-eigen', beleg(9))
+pruefe('Ja an anderer Prime-Seite aus der Handdatei: anderswo', beleg(10) === 'anderswo', beleg(10))
+pruefe('der Lader zählt die Wege mit Beleg, Kennzeichen zählen nicht', n === 8, n)
 
 if (verletzt) {
   console.error(`\n✖ ${verletzt} Zusicherung(en) verletzt`)

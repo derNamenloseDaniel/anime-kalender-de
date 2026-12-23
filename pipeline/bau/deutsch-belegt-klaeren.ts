@@ -3,7 +3,7 @@ import { spracheDerMeldung } from '../lib/sprachbefund.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { quellenName, type Vorschlag } from '../lib/meldungen.ts'
 import type { DubCheck } from '../lib/dub-confirmed.ts'
-import { handbelegFuer, istDeutschBelegt, istSprachNotiz, kennung, netflixOriginalMitSynchro, quelleAusHandbeleg } from '../lib/deutsch-belegt.ts'
+import { anbieterJaTrotzOffen, handbelegFuer, istDeutschBelegt, istSprachNotiz, kennung, netflixOriginalMitSynchro, quelleAusHandbeleg } from '../lib/deutsch-belegt.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 
 /** Adressen der Anime2You-Meldungen (Einzel- und Sammelartikel), die eine deutsche Synchro zusagen. */
@@ -27,6 +27,7 @@ function belegAnhaengen(r: Release, beleg: DubCheck, heute: string): void {
  * Räumt `sprache: 'offen'` und die Hinweise aus `SPRACH_NOTIZEN` ab; Termine mit `sprache: 'omu'` bleiben, ebenso jeder andere Hinweistext.
  * **Ein automatischer Termin behält „Synchro offen“, wo weder seine Quelle eine deutsche Synchro zusagt noch ein Handbeleg** (`data/dub-confirmed.yaml`,
  * gleicher Anbieter, passende Adresse) vorliegt (`autoReleaseWidersprueche`: nichts behaupten, was nicht belegt ist): dort genügt der Weg am Titel nicht.
+ * Ein fälliger Handtermin ist auch geklärt, wenn der Anbieter Deutsch an anderer Adresse belegt führt (`anbieterJaTrotzOffen`).
  * Mit Handbeleg (27.11.2026, Fool Night 213457) wird der Termin geklärt und führt den Beleg als Quelle.
  * Setzt außerdem den Weg einer Netflix-Eigenproduktion auf `dub: true`, wo er nur geteilt, aber nicht belegt war. Läuft vor den Ereignissen (Phase 10).
  */
@@ -39,7 +40,8 @@ export function klaereDeutschBelegteTermine(releases: Release[], titles: Map<num
       const weg = title.streams.find((s) => s.platform === 'netflix' && s.dub === undefined && (!r.platformUrl || kennung(s.url) === kennung(r.platformUrl)))
       if (weg) weg.dub = true
     }
-    if (r.sprache === 'omu' || !istDeutschBelegt(r, title) || (r.sprache !== 'offen' && !istSprachNotiz(r))) continue
+    const belegt = istDeutschBelegt(r, title) || anbieterJaTrotzOffen(r, title, handbelege, heute)
+    if (r.sprache === 'omu' || !belegt || (r.sprache !== 'offen' && !istSprachNotiz(r))) continue
     if (r.automatisch && !zusagen.has(r.sources[0] ?? '')) {
       const beleg = handbelegFuer(r, handbelege)
       if (!beleg) continue

@@ -10,6 +10,23 @@ export function belegterWeg(r: Release, title: Title): StreamLink | undefined {
   return title.streams.find((s) => s.platform === r.platform && s.dub === true && !s.dubAbgeleitet && (!r.platformUrl || kennung(s.url) === kennung(r.platformUrl)))
 }
 
+/** Deckt der Weg den ganzen Titel: ohne Bereiche, oder jede Folge liegt in einem deutschen Bereich. */
+const ganzDeutsch = (s: StreamLink, folgen: number | undefined): boolean =>
+  !s.dubRanges?.length || (!!folgen && Array.from({ length: folgen }, (_, i) => i + 1).every((n) => s.dubRanges!.some((b) => b.dub && b.from <= n && n <= b.to)))
+
+/**
+ * **Ein fälliger Handtermin ist nicht „offen“, wenn der Anbieter Deutsch belegt führt, auch an anderer Adresse** (23.12.2026, Demon Slayer Mugen Train:
+ * Amazon hat je Staffel mehrere Kennungen). Gilt nicht für automatische Termine, Discs, Zukunft, abgeleitete oder teilweise Spuren und nicht,
+ * wenn ein Handbeleg die Adresse des Termins verneint.
+ */
+export function anbieterJaTrotzOffen(r: Release, title: Title, belege: DubCheck[], heute: string): boolean {
+  if (r.sprache !== 'offen' || r.automatisch || r.releaseType === 'disc' || r.schedule.firstEpisodeDate > heute) return false
+  const verneint = belege.some(
+    (b) => b.anilistId === r.titleId && b.platform === r.platform && (b.dub === false || b.available === false) && !!b.url && kennung(b.url) === kennung(r.platformUrl),
+  )
+  return !verneint && title.streams.some((s) => s.platform === r.platform && s.dub === true && !s.dubAbgeleitet && ganzDeutsch(s, title.episodes))
+}
+
 /** Beginn des `sagt`-Texts der Quelle, die einen Handbeleg am Termin sichtbar macht (`quelleAusHandbeleg`). */
 export const HANDBELEG_SAGT = 'Deutscher Ton am Anbieter gemessen'
 

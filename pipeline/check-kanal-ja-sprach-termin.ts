@@ -63,8 +63,9 @@ const hashiraTermine = [termin(166240, 'offen'), termin(166240, 'offen')]
 
 /* 145139 Swordsmith Village: Kanal Aniverse (erbt nie), das Ja kommt nur aus der Rohmeldung. */
 {
-  const prime = rohWeg(145139, 'B0FD7YTKWK', DE)
-  const t = titel(145139, [prime], [bezug('Amazon Prime (Aniverse)', 'B0FD7YTKWK')])
+  /* Erfundene Adresse: an der echten steht seit dem 23.12.2026 ein Hand-Ja mit zweiter Quelle, das der Bau durchreicht. */
+  const prime = rohWeg(145139, 'B0ERFUNDEN', DE)
+  const t = titel(145139, [prime], [bezug('Amazon Prime (Aniverse)', 'B0ERFUNDEN')])
   const widerspruch = baue([t], [termin(145139, 'offen')])
   pruefe('145139 Rohmeldung an Kanal Aniverse: kein „deutsch", kein Widerspruch', prime.dub === undefined && widerspruch.length === 0, { prime, widerspruch })
 }

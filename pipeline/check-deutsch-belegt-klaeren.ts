@@ -5,7 +5,7 @@
 import { klaereDeutschBelegteTermine } from './bau/deutsch-belegt-klaeren.ts'
 import { autoReleaseWidersprueche } from './lib/auto-release-pruefung.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
-import { deutschBelegtTrotzOffen } from './lib/deutsch-belegt.ts'
+import { anbieterJaTrotzOffen, deutschBelegtTrotzOffen } from './lib/deutsch-belegt.ts'
 import { SPRACH_NOTIZEN } from './lib/meldungen.ts'
 import { schlussFehler } from './lib/pruefung.ts'
 import type { Release, Title } from '../shared/types.ts'
@@ -97,6 +97,32 @@ console.log('\nAutomatischer Termin mit Handbeleg (Fool Night 213457):')
   pruefe('Handbeleg mit dub:false zählt nicht', lauf2(termin(), belegt, [{ ...beleg, dub: false }]).length === 0)
   const ohneAdresse = termin({ platformUrl: undefined })
   pruefe('Termin ohne Adresse: Beleg des Anbieters genügt, Adresse aus dem Beleg', lauf2(ohneAdresse, belegt, [beleg]).length === 1 && ohneAdresse.sources.includes(NETFLIX))
+}
+
+console.log('\nHandtermin „offen“, Anbieter führt Deutsch an anderer Adresse (Mugen Train, 23.12.2026):')
+{
+  const ANDERE = 'https://www.netflix.com/title/2'
+  const hand = (extra: Partial<Release> = {}) => termin({ automatisch: undefined, ...extra })
+  const weg = (extra: object = {}, folgen?: number) => titel([{ platform: 'netflix', url: ANDERE, dub: true, ...extra } as never], { episodes: folgen })
+  const geht = (r: Release, t: Title, b: DubCheck[] = []) => klaereDeutschBelegteTermine([r], new Map([[7, t]]), new Set(), b, HEUTE).length === 1
+  const r = hand()
+  pruefe('geklärt, „offen“ und Hinweis fallen weg', geht(r, weg()) && r.sprache === undefined && r.hinweis === undefined, r)
+  pruefe('anbieterJaTrotzOffen: Ja nur für den fälligen Handtermin „offen“', anbieterJaTrotzOffen(hand(), weg(), [], HEUTE) && !anbieterJaTrotzOffen(termin(), weg(), [], HEUTE))
+  pruefe('Starttag heute zählt', geht(hand({ schedule: { firstEpisodeDate: HEUTE } as never }), weg()))
+  pruefe('Starttag in der Zukunft bleibt offen', !geht(hand({ schedule: { firstEpisodeDate: '2026-11-28' } as never }), weg()))
+  pruefe('automatischer Termin bleibt offen', !geht(termin(), weg(), []))
+  pruefe('Disc bleibt', !geht(hand({ releaseType: 'disc' }), weg()))
+  pruefe('ohne „offen“ bleibt der eigene Hinweis', !geht(hand({ sprache: undefined }), weg()))
+  pruefe('abgeleitete Spur zählt nicht', !geht(hand(), weg({ dubAbgeleitet: 'kanal-erbt' })))
+  pruefe('Weg ohne Ja zählt nicht', !geht(hand(), weg({ dub: undefined })))
+  pruefe('anderer Anbieter zählt nicht', !geht(hand(), weg({ platform: 'primevideo' })))
+  pruefe('alle Folgen in deutschen Bereichen: geklärt', geht(hand(), weg({ dubRanges: [{ from: 1, to: 2, dub: true }, { from: 3, to: 4, dub: true }] }, 4)))
+  pruefe('Lücke in den Bereichen: offen', !geht(hand(), weg({ dubRanges: [{ from: 1, to: 2, dub: true }, { from: 3, to: 4, dub: false }] }, 4)))
+  pruefe('Bereiche ohne Folgenzahl: offen', !geht(hand(), weg({ dubRanges: [{ from: 1, to: 2, dub: true }] })))
+  const nein: DubCheck = { anilistId: 7, platform: 'netflix', url: NETFLIX, dub: false, checkedAt: '2026-11-26' }
+  pruefe('Nein an der Adresse des Termins: offen', !geht(hand(), weg(), [nein]))
+  pruefe('„nicht verfügbar“ an der Adresse: offen', !geht(hand(), weg(), [{ ...nein, dub: undefined, available: false }]))
+  pruefe('Nein bei anderem Titel, Anbieter oder an anderer Adresse stört nicht', geht(hand(), weg(), [{ ...nein, anilistId: 8 }, { ...nein, platform: 'primevideo' }, { ...nein, url: ANDERE }, { ...nein, url: undefined }]))
 }
 
 console.log('\nWächter:')

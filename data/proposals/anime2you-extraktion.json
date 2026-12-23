@@ -4291,9 +4291,23 @@
       "vorschlaege": 0,
       "grund": "Pause betrifft nur japanische TV-Ausstrahlung, kein Deutschland-Bezug"
     },
+    "1088969": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanische Ankündigung, kein Deutschland-Bezug"
+    },
+    "1088981": {
+      "am": "2026-12-23",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, kein Simulcast bestätigt"
+    },
     "1089010": {
       "am": "2026-12-23",
       "vorschlaege": 1
+    },
+    "1089055": {
+      "am": "2026-12-23",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -31526,6 +31540,48 @@
       "artikelId": "1088664",
       "artikel": "Verlust stark gestiegen: »Kagurabachi«-Studio schreibt erneut rote Zahlen",
       "quelle": "https://www.anime2you.de/news/1088664/kagurabachi-studio-schreibt-rote-zahlen/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "zitat": "Die achtteilige Serie wird hierzulande bei Crunchyroll im Originalton mit deutschen Untertiteln im Simulcast gezeigt.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Der genannte Starttermin (6. Januar 2027) wird im Artikel nur für das japanische Fernsehen genannt, nicht ausdrücklich für den Crunchyroll-Simulcast.",
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089055",
+      "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
+      "veroeffentlicht": "2026-12-23",
+      "gelesenAm": "2026-12-23"
+    },
+    {
+      "titel": "Sekiro: No Defeat",
+      "zitat": "Eine deutsche Synchronfassung wurde ebenfalls bereits angekündigt, hat allerdings noch keinen Termin.",
+      "art": "sprachfassung",
+      "sprache": "deutsch",
+      "plattform": null,
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1089055",
+      "artikel": "Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer",
+      "quelle": "https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/",
       "veroeffentlicht": "2026-12-23",
       "gelesenAm": "2026-12-23"
     }

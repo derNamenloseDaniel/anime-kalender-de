@@ -132,7 +132,7 @@ export const ERZEUGTE_DATEIEN = [
   'youtube-kauf.json',
 ]
 /** Ordner mit reinen Rohdaten und Vorschlägen der Sammler. */
-export const ERZEUGTE_ORDNER = ['data/adn-raw/', 'data/anisearch-folgen-raw/', 'data/anisearch-raw/', 'data/anisearch-sprecher-raw/', 'data/ann-raw/', 'data/crunchyroll-raw/', 'data/motn-raw/', 'data/proposals/']
+export const ERZEUGTE_ORDNER = ['data/adn-raw/', 'data/anisearch-folgen-raw/', 'data/anisearch-raw/', 'data/anisearch-sprecher-raw/', 'data/ann-raw/', 'data/crunchyroll-raw/', 'data/motn-raw/', 'data/proposals/', 'data/sammel-zurueckgehalten/']
 
 export const erzeugteDatei = (datei) => ERZEUGTE_ORDNER.some((o) => datei.startsWith(o)) || (datei.startsWith('data/') && ERZEUGTE_DATEIEN.includes(datei.slice(5)))
 

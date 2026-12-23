@@ -15,6 +15,8 @@ import type { Title } from '../shared/types.ts'
 const kulisse = mkdtempSync(join(tmpdir(), 'lib-cr-trailer-'))
 process.env.AK_ROOT = kulisse
 const echteUhr = festeUhr('2026-11-18T10:00:00Z')
+// Diese Prüfung vergleicht die Länge der Pausen: ohne die Kürzung von check:logic (tools/lauf-tempo.mjs).
+delete process.env.AK_PAUSE_HOECHSTENS_MS
 const echterTimeout = globalThis.setTimeout
 const schlaf: number[] = []
 globalThis.setTimeout = ((f: () => void, ms?: number) => {

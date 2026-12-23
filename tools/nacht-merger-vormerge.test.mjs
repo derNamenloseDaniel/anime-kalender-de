@@ -95,6 +95,7 @@ function welt(prs, o = {}) {
       if (a instanceof Error) throw a
       return a
     },
+    zugTests: () => ({ art: 'frei', zeilen: [] }),
     bauCommittet: () => (o.bauFolge !== undefined ? (o.bauFolge.shift() ?? false) : o.bau === true),
     bestandRot: () => false,
     merge: (p) => {

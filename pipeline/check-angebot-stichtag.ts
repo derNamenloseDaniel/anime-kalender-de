@@ -30,10 +30,16 @@ console.log('\nErfassungsstichtag (MOTN-Archiv in data/motn.json):')
 {
   const motn = JSON.parse(readFileSync(new URL('../data/motn.json', import.meta.url), 'utf8')) as { shows?: Record<string, { dienste?: Record<string, { seit?: string }> }> }
   const st = erfassungsStichtage(Object.values(motn.shows ?? {}))
-  pruefe('Crunchyroll 31.03.2026 (Erfassungswelle, 234 Titel) ist ein Stichtag', st.has(stichtagSchluessel('crunchyroll', '2026-03-31')), [...st].slice(0, 5))
-  pruefe('Crunchyroll 08.01.2026 (29 Titel) ist ein Stichtag', st.has(stichtagSchluessel('crunchyroll', '2026-01-08')))
-  pruefe('Netflix 05.03.2024 (14 Titel) ist ein Stichtag', st.has(stichtagSchluessel('netflix', '2024-03-05')))
-  pruefe('Disney+ 25.09.2024 und Prime Video 29.12.2025 (je 10 Titel) sind keine', !st.has(stichtagSchluessel('disneyplus', '2024-09-25')) && !st.has(stichtagSchluessel('primevideo', '2025-12-29')))
+  /*
+    Kein fester Anbietertag (23.12.2026): `fetch-motn.ts` ersetzt den Eintrag einer Serie, verlässt sie den Anbieter, sinkt die Zahl des Tages
+    (Netflix 05.03.2024 lag mit 14 nur zwei über der Schwelle). Eigene Zählung als Gegenstück, die Schwelle 12 steht hier als Zahl.
+  */
+  const gruppen = Object.values(motn.shows ?? {}).flatMap((s) => Object.entries(s.dienste ?? {}).flatMap(([anbieter, d]) => (d.seit ? [`${anbieter}|${d.seit}`] : [])))
+  const anzahl = new Map<string, number>()
+  for (const g of gruppen) anzahl.set(g, (anzahl.get(g) ?? 0) + 1)
+  const soll = [...anzahl].filter(([, n]) => n >= 12).map(([g]) => g).sort()
+  if (!soll.length) console.log('  ⚠ WARNUNG Erfassungsstichtag: kein Anbietertag mit 12 Titeln in data/motn.json, nur die Kunstfälle haben geprüft')
+  pruefe(`Stichtage sind genau die Anbietertage mit mindestens 12 Titeln (${soll.length} von ${anzahl.size})`, [...st].sort().join() === soll.join(), { gefunden: [...st].sort(), soll })
 }
 
 if (verletzt) {

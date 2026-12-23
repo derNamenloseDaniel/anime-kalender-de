@@ -2,7 +2,8 @@
  * Zusicherung: **Die Kanal-Gegenprobe wirft Klammerzusätze aus dem Abo-Namen** (22.09.2026, „Abos: crunchyrollde (Meldung 4738)").
  * Als Lauf der Funktion, die `kanal-gegenprobe.ts` aufruft — ersetzt die Quelltext-Zusicherung in `check-logic.ts`.
  */
-import { kanalNamen } from './lib/kanal-namen.ts'
+import { kanalNameVon } from './lib/amazon-adresse.ts'
+import { aboKennungen, kanalNamen } from './lib/kanal-namen.ts'
 
 const fehler: string[] = []
 let pruefungen = 0
@@ -19,6 +20,11 @@ erwarte('Zusatz nach der Liste endet an Gedankenstrich', kanalNamen('Abos: netfl
 erwarte('prime und „keine angabe“ zählen nicht', kanalNamen('Abos: prime, Keine Angabe, ADN'), ['adn'])
 erwarte('ohne Abos-Teil leer', kanalNamen('Sonstige Notiz'), [])
 erwarte('ohne Notiz leer', kanalNamen(undefined), [])
+
+erwarte('Kennungen: „prime“ und die Endung „de“ bleiben, Zusatz und „keine Angabe“ fallen weg', aboKennungen('Abos: Prime, aniversede (Meldung 4738), Keine Angabe, rtlde, zugang=abo'), ['prime', 'aniversede', 'rtlde'])
+erwarte('Kennungen ohne Notiz leer', aboKennungen(undefined), [])
+erwarte('Anzeigename zur Kennung', ['aniversede', 'crunchyrollde'].map(kanalNameVon), ['Aniverse', 'Crunchyroll'])
+erwarte('unbekannte Kennung ohne Namen', ['gibtesnicht', 'constructor'].map((k) => kanalNameVon(k) === undefined), [true, true])
 
 if (fehler.length) {
   console.error(`FEHL check-kanal-namen:\n  ${fehler.join('\n  ')}`)

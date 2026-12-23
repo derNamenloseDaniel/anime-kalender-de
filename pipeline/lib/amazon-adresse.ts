@@ -112,7 +112,7 @@ const KANAL_NAMEN: Record<string, string> = {
 }
 
 /** Anzeigename eines Kanals zu seiner Kennung („rtlde“ → „RTL+“); unbekannt = `undefined`. */
-export const kanalNameVon = (kennung: string): string | undefined => KANAL_NAMEN[kennung]
+export const kanalNameVon = (kennung: string): string | undefined => (Object.hasOwn(KANAL_NAMEN, kennung) ? KANAL_NAMEN[kennung] : undefined)
 
 export function kanalAusNotiz(notiz: string | null | undefined): string | undefined {
   const abos = /Abos: ([^—"]+)/.exec(notiz ?? '')?.[1]

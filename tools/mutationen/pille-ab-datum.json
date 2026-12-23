@@ -4932,7 +4932,7 @@
     ]
   },
       {
-    "name": "web/src/components/detail/wege-zeilen.tsx:139 Objekt-Eigenschaft entfernt s",
+    "name": "web/src/components/detail/wege-zeilen.tsx:138 Objekt-Eigenschaft entfernt s",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -4951,7 +4951,7 @@
     ]
   },
             {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argumente getauscht staffelAngabe",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argumente getauscht staffelAngabe",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -4971,7 +4971,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Parameter am Aufrufort entfernt staffelAngabe (1. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Parameter am Aufrufort entfernt staffelAngabe (1. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -4991,7 +4991,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Parameter am Aufrufort entfernt staffelAngabe (2. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Parameter am Aufrufort entfernt staffelAngabe (2. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5011,7 +5011,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Parameter am Aufrufort entfernt staffelAngabe (3. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Parameter am Aufrufort entfernt staffelAngabe (3. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5031,7 +5031,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Parameter am Aufrufort entfernt staffelAngabe (4. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Parameter am Aufrufort entfernt staffelAngabe (4. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5051,7 +5051,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Parameter am Aufrufort entfernt staffelAngabe (5. von 5)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Parameter am Aufrufort entfernt staffelAngabe (5. von 5)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5071,7 +5071,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5091,7 +5091,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5111,7 +5111,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5131,7 +5131,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5151,7 +5151,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (3. durch 4.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (3. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5171,7 +5171,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (4. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (4. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5190,7 +5190,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (4. durch 5.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (4. durch 5.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5210,7 +5210,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:151 Argument → Nachbar staffelAngabe (5. durch 4.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:150 Argument → Nachbar staffelAngabe (5. durch 4.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5230,7 +5230,7 @@
     ]
   },
     {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Argumente getauscht streamStatus",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Argumente getauscht streamStatus",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5248,7 +5248,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Parameter am Aufrufort entfernt streamStatus (1. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5266,7 +5266,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Parameter am Aufrufort entfernt streamStatus (2. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5284,7 +5284,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Parameter am Aufrufort entfernt streamStatus (3. von 3)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5303,7 +5303,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Argument → Nachbar streamStatus (1. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Argument → Nachbar streamStatus (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5322,7 +5322,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Argument → Nachbar streamStatus (2. durch 1.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Argument → Nachbar streamStatus (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5340,7 +5340,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Argument → Nachbar streamStatus (2. durch 3.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Argument → Nachbar streamStatus (2. durch 3.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5358,7 +5358,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:148 Argument → Nachbar streamStatus (3. durch 2.)",
+    "name": "web/src/components/detail/wege-zeilen.tsx:147 Argument → Nachbar streamStatus (3. durch 2.)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5378,7 +5378,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:153 Objekt-Eigenschaft entfernt herkunft",
+    "name": "web/src/components/detail/wege-zeilen.tsx:152 Objekt-Eigenschaft entfernt herkunft",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5398,7 +5398,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:153 Objekt-Eigenschaft entfernt stand",
+    "name": "web/src/components/detail/wege-zeilen.tsx:152 Objekt-Eigenschaft entfernt stand",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5417,7 +5417,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:153 ?: Zweige vertauscht",
+    "name": "web/src/components/detail/wege-zeilen.tsx:152 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5436,7 +5436,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:153 === → !==",
+    "name": "web/src/components/detail/wege-zeilen.tsx:152 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",
@@ -5455,7 +5455,7 @@
     ]
   },
   {
-    "name": "web/src/components/detail/wege-zeilen.tsx:153 Objekt-Eigenschaft entfernt beleg",
+    "name": "web/src/components/detail/wege-zeilen.tsx:152 Objekt-Eigenschaft entfernt beleg",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/wege-zeilen.tsx",

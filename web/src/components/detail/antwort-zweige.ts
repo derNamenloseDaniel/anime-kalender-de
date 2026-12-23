@@ -1,4 +1,4 @@
-import { istBelegtAbgeschlossen, deutschBegonnen, fertigAntwort, gesamtGeschaetzt } from './antwort-regeln.ts'
+import { istBelegtAbgeschlossen, deutschBegonnen, fertigAntwort, gesamtGeschaetzt, ohneWiederholungen } from './antwort-regeln.ts'
 import { expandEvents, istErschienen, istAusgeblieben } from '@shared/logic.ts'
 import { istFaellig } from '@shared/ausbleiben-plan.ts'
 import { bandAngaben } from './antwort-vorstart.ts'
@@ -94,7 +94,7 @@ export function kuenftigeAntwort({ kuenftig, hatSynchro, title, raus, today, rel
 }) {
   const n = kuenftig[0]!
   /* Ein abgeschlossenes, vollständig deutsches Werk bleibt „fertig" (`antwort-regeln.ts`). */
-  if (istBelegtAbgeschlossen(hatSynchro && deutschBegonnen(title, raus, today, releases), vollstaendig, abgeschlossenFuerKasten, alleEvents, jetzt)) {
+  if (istBelegtAbgeschlossen(hatSynchro && deutschBegonnen(title, raus, today, releases), vollstaendig, abgeschlossenFuerKasten, ohneWiederholungen(title, alleEvents, gesamt), jetzt)) {
     return fertigAntwort(raus || gesamt, gesamt, vereint.size, alleEvents, today, releases)
   }
   /*

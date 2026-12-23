@@ -98,10 +98,10 @@ export function discKaufweg(b: Bestand): Regel {
   return regel('DD-16', 'Disc ohne Produktseite als Kaufweg', '„Kaufen" führt ins Leere oder auf eine Suche', geprueft, t)
 }
 
-/** DD-17: News-Meldungen, deren Release oder Titel es im Bestand nicht mehr gibt. */
+/** DD-17: News-Meldungen, deren Release oder Titel es nicht mehr gibt. Titel aus `ohne-synchro.json` gibt es: das Panel lädt sie nach (`ladeTitelBestand`). */
 export function newsVerweise(b: Bestand): Regel {
   const slugs = new Set(b.releases.map((r) => r.slug))
-  const ids = new Set([...b.titles, ...b.cartoons].map((t) => t.id))
+  const ids = new Set([...b.titles, ...b.cartoons, ...b.ohneSynchro].map((t) => t.id))
   const treffer: Treffer[] = []
   let geprueft = 0
   for (const n of b.news) for (const m of n.meldungen) {

@@ -5,6 +5,7 @@ import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipel
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
 import type { DiscAusgabe } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
+import type { AussageKurz } from './regeln-seite-rueckkehr.ts'
 
 /** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
 export interface FolgenListeKurz { f: [nr: number, titel: string, minuten?: number][]; de: [number, number][]; s?: [number, number, number?][]; sn?: Record<string, string>; c?: unknown }
@@ -23,6 +24,8 @@ export interface SeitenBestand extends Bestand {
   synonyme?: Record<number, string[]>
   /** Der Sammelfeed des Kalender-Abos (`public/data/feeds/all.ics`). */
   aboFeed?: string
+  /** Der Aussagen-Speicher (`data/proposals/aussagen.json`): Zitat je Meldung. */
+  aussagen?: AussageKurz[]
 }
 
 const DATEN = resolve(WURZEL, 'public/data')
@@ -49,6 +52,7 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     discAusgaben: ladeDiscAusgaben(),
     synonyme: liesJson('synonyme.json'),
     aboFeed: liesText('feeds/all.ics'),
+    aussagen: (JSON.parse(readFileSync(resolve(WURZEL, 'data/proposals/aussagen.json'), 'utf8')) as { aussagen: AussageKurz[] }).aussagen,
   }
 }
 

@@ -9,6 +9,7 @@ import { fasseFolgenZusammen } from './ics-folgen.ts'
 import { zeitGeschaetzt } from './zeit-text.ts'
 import { fuerBesucher } from './nur-deutsch.ts'
 import { SLOGAN } from './marke.ts'
+import { angebotsWort } from './im-angebot.ts'
 
 const PRODID = '-//anime-kalender-de//Anime-Kalender DE//DE'
 
@@ -76,6 +77,7 @@ export const SPRACHE_HINWEIS = {
 } as const
 
 /** Ein Katalogdatum sagt, seit wann der Anbieter den Titel führt, nicht wann die deutsche Fassung erschien. */
+export const RUECKKEHR_HINWEIS = 'War schon einmal im Angebot und ist jetzt zurück.'
 export const IM_ANGEBOT_FILM_HINWEIS = 'Der Film ist ab diesem Tag im Angebot.'
 export const IM_ANGEBOT_HINWEIS = 'Im Angebot seit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.'
 
@@ -101,7 +103,7 @@ export function eventSummary(ev: ReleaseEvent, bis?: number): string {
 /** Bei „Im Angebot seit“ sagt der Titel schon „neu bei <Anbieter>“, dort entfällt die zweite Nennung. */
 function summaryOhneMarke(ev: ReleaseEvent, bis?: number): string {
   const text = summaryBasis(ev, bis)
-  return (ev.zweitanbieter && !ev.imAngebot) || (ev.wiederholung && ev.imAngebot) ? `${text} (neu bei ${anbieterName(ev.platform, ev.sender)})` : text
+  return (ev.zweitanbieter && !ev.imAngebot) || (ev.wiederholung && ev.imAngebot) ? `${text} (${angebotsWort(ev).toLowerCase()} bei ${anbieterName(ev.platform, ev.sender)})` : text
 }
 
 function summaryBasis(ev: ReleaseEvent, bis?: number): string {
@@ -117,7 +119,7 @@ function summaryBasis(ev: ReleaseEvent, bis?: number): string {
     return `${vorn}${ev.name} – Folge ${ev.episode}${bis ? `–${bis}` : ''}${ev.episodeCount ? `/${ev.episodeCountAssumed ? '≈' : ''}${ev.episodeCount}` : ''}`
   }
   if (ev.releaseType === 'disc') return `${ev.name} (${type.short})`
-  if (ev.imAngebot) return `${ev.name} (neu bei ${anbieterName(ev.platform, ev.sender)})`
+  if (ev.imAngebot) return `${ev.name} (${angebotsWort(ev).toLowerCase()} bei ${anbieterName(ev.platform, ev.sender)})`
   if (ev.erstausgabe) return `${ev.name} (Erstveröffentlichung bei ${anbieterName(ev.platform, ev.sender)})`
   return ev.name
 }
@@ -128,12 +130,13 @@ export function eventDescription(ev: ReleaseEvent, opts: IcsOptions = {}): strin
     // „Simuldub“ im Namen der Art behauptet eine Synchro; bei gesetzter Sprache (offen) gilt die Kurzform.
     `Release-Art: ${ev.sprache ? RELEASE_TYPES[ev.releaseType].short : RELEASE_TYPES[ev.releaseType].name}`,
   ]
-  if (ev.imAngebot) lines.push(ev.releaseType === 'movie' ? IM_ANGEBOT_FILM_HINWEIS : IM_ANGEBOT_HINWEIS)
+  if (ev.rueckkehr) lines.push(RUECKKEHR_HINWEIS)
+  else if (ev.imAngebot) lines.push(ev.releaseType === 'movie' ? IM_ANGEBOT_FILM_HINWEIS : IM_ANGEBOT_HINWEIS)
   if (ev.erstausgabe) lines.push(ERSTAUSGABE_HINWEIS)
   if (ev.sprache) lines.push(SPRACHE_HINWEIS[ev.sprache])
   if (ev.zweitanbieter) lines.push(zweitanbieterHinweis(ev.zweitanbieter))
   if (ev.streamingVorher) lines.push(streamingVorherHinweis(ev.streamingVorher))
-  if (ev.premiere || ev.tvPremiere) lines.push(premiereHinweis(ev.platform, ev.premiereVorher))
+  if (ev.premiere || ev.tvPremiere) lines.push(premiereHinweis(ev.platform, ev.premiereVorher, ev.premiereVorherDatum))
   if (ev.quelle) lines.push(`Quelle: ${ev.quelle}`)
   if (ev.zahlHinweis) lines.push(`Folgenzahl geschätzt: ${ev.zahlHinweis}.`)
   if (!ev.time) lines.push('Uhrzeit noch nicht bestätigt.')

@@ -69,6 +69,8 @@ export interface Vorschlag {
   woechentlich?: boolean
   /** Der Prime-Zusatzkanal, den der Artikel nennt (z. B. Aniverse). */
   kanal?: string
+  /** Der Artikel nennt die „Rückkehr ins Programm“ (`SammelEintrag.rueckkehr`). */
+  rueckkehr?: true
   /** Die gelesenen Einträge, wenn der Vorschlag selbst ein Sammelartikel ist. */
   sammel?: SammelEintrag[]
 }
@@ -492,6 +494,7 @@ function releaseAusMeldung(v: Vorschlag, treffer: Title, platform: string, tag: 
     year: Number(tag.slice(0, 4)),
     herkunft: `Automatisch übernommen aus „${v.articleTitle}".`,
     automatisch: true,
+    ...(v.rueckkehr ? { rueckkehr: true as const } : {}),
     sources: [v.articleUrl],
     quellen: [quelle],
   }

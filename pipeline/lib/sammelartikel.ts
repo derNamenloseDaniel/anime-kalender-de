@@ -40,6 +40,8 @@ export interface SammelEintrag {
   deutsch: boolean
   /** „Deutsch (Termin offen)“: deutsche Fassung zugesagt, `datum` ist aber nur der Start mit Untertiteln (`lib/deutsch-termin-offen.ts`). */
   terminOffen?: true
+  /** „Hinweis: Rückkehr ins Programm“: Der Anbieter führte den Titel schon einmal. */
+  rueckkehr?: true
   /** Die Anbieter laut „Stream:" — im Klartext. */
   stream: string[]
 }
@@ -99,6 +101,8 @@ interface Kopf {
   klammer?: string
 }
 
+/** „Rückkehr ins Programm“ (aniverse) oder „… aus dem Crunchyroll-Katalog entfernt und sind nun wieder verfügbar“: 66 Sammelartikel gelesen am 23.12.2026, keine dritte Form. */
+const RUECKKEHR = /^Rückkehr ins Programm|\bentfernt\b.*\bwieder verfügbar\b/i
 /** Eintragsfelder unter der Kopfzeile. */
 const FELD = /^(Simulcast|Episoden|Sprache|Stream|Hinweis|Start|Laufzeit):\s*(.+)$/
 /** Kopfzeile ohne Tag: nur „»Titel« – Zusatz“ — sie zählt erst, wenn gleich darunter ein Feld folgt (die Titelliste oben im Artikel hat keins). */
@@ -194,6 +198,7 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
       }
       if (f[1] === 'Hinweis') feld.hinweise.push(f[2]!)
       if (f[1] === 'Hinweis' && /entfernt werden/i.test(f[2]!)) feld.bleibt = true
+      if (f[1] === 'Hinweis' && RUECKKEHR.test(f[2]!)) e.rueckkehr = true
       if (f[1] === 'Hinweis' && /Synchronisation noch nicht bestätigt/i.test(f[2]!)) e.deutsch = false
       if (f[1] === 'Stream') e.stream = f[2]!.split(/,\s*/).filter((s) => !/noch nicht verfügbar/i.test(s))
     }
@@ -317,6 +322,7 @@ export function vorschlaegeAusSammelartikel(
       /* Ausdrücklich auch `false`: Ein Eintrag ohne „Simulcast“-Zeile ist kein Wochenstart (`zeitplanAusVorschlag`). */
       woechentlich: Boolean(e.woechentlich),
       ...(kanalDesVorschlags ? { kanal: kanalDesVorschlags } : {}),
+      ...(e.rueckkehr ? { rueckkehr: true as const } : {}),
     })
   }
   return raus

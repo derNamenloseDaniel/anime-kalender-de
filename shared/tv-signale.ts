@@ -161,7 +161,7 @@ function woechentlich(e: ReleaseEvent, data: MitReleases): Release | undefined {
  */
 export function istStaffelstart(e: ReleaseEvent, data: MitReleases): boolean {
   const release = woechentlich(e, data)
-  return !!release && !e.wiederholung && e.episode === (release.schedule?.firstEpisodeNumber ?? 1) && !hatFruehereFolgen(release, data.releaseBySlug)
+  return !!release && !e.wiederholung && !e.rueckkehr && e.episode === (release.schedule?.firstEpisodeNumber ?? 1) && !hatFruehereFolgen(release, data.releaseBySlug)
 }
 
 const releasesJeTitelUndAnbieter = new WeakMap<Map<string, Release>, { groesse: number; index: Map<string, Release[]> }>()

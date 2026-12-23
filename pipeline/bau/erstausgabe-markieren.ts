@@ -101,6 +101,7 @@ export function istErstausgabe(
   handNein: ReadonlySet<string>,
   pruefungen: SynchroPruefungen = KEINE_PRUEFUNGEN,
 ): boolean {
+  if (release.rueckkehr) return false
   if (release.dateMeaning !== 'available-from' || release.platform === 'disc' || release.platform === 'tv') return false
   const erst = title?.deErstausgabe
   if (!title || !erst?.synchro || erst.von !== release.schedule.firstEpisodeDate) return false

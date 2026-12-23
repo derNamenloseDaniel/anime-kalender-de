@@ -298,6 +298,7 @@ export function expandEvents(release: Release): ReleaseEvent[] {
   if (release.dateMeaning === 'available-from') for (const e of termine) e[release.erstausgabe ? 'erstausgabe' : 'imAngebot'] = true
   /* Ein Film, der an einem Tag bei einem Streaming-Anbieter erscheint, ist dort „Neu bei <Anbieter>“ (20.12.2026, MHA „Heroes Rising“ bei Joyn: nur „Joyn“ ohne Fahne). Kino, Disc, TV unberührt. */
   else if (release.releaseType === 'movie' && !release.erstausgabe && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e.imAngebot = true
+  if (release.rueckkehr && termine[0] && !KEIN_STREAMING_FILM.has(release.platform)) Object.assign(termine[0], { rueckkehr: true, imAngebot: true })
   if (release.platform !== 'netflix' || !release.netflixOriginal) return termine
   return termine.map((e) => (e.time ? e : { ...e, time: utcZeitInBerlin(e.date, NETFLIX_UHRZEIT_UTC), timeEstimated: true }))
 }

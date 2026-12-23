@@ -70,6 +70,8 @@ export const TEXTE_KALENDER = {
   'kal.finale': 'Staffelfinale',
   'kal.katalog': 'Katalog-Release',
   'kal.imAngebot': 'Neu bei {anbieter}',
+  'kal.wieder': 'Wieder bei {anbieter}',
+  'kal.wiederHinweis': 'War schon einmal im Angebot und ist jetzt zurück.',
   'kal.imAngebotHinweis': 'Im Angebot seit diesem Tag – nicht der Erscheinungstag der deutschen Fassung.',
   'kal.imAngebotFilmHinweis': 'Der Film ist ab diesem Tag im Angebot.',
   /* Mit Trennstelle (U+00AD): das lange Wort passt sonst nicht in die schmale Kachel und würde abgeschnitten. */

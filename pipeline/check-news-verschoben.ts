@@ -4,6 +4,7 @@
  */
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { baueNews } from './lib/news.ts'
+import { verschobeneDiscs } from './lib/news-verschoben.ts'
 import { pflegeTerminverlauf, type DatiertNews, type TerminVerlauf } from './lib/news-verlauf.ts'
 import type { NewsArt, PlatformId, Release, Title } from '../shared/types.ts'
 
@@ -91,5 +92,8 @@ const news = baueNews([{ id: 900040, titleDe: 'T900040', streams: [] } as unknow
 uhrZurueck()
 const alt = news.flatMap((e) => e.meldungen).find((m) => m.release === 'auto-900040')
 pruefe('baueNews: die alte Meldung zeigt „verschoben“', alt?.ersetzt?.release === 'vol1-900040' && !alt.zurueckgezogen, news)
+
+const finde = verschobeneDiscs([vol1(900050)])
+pruefe('Suche direkt: nur der belegte alte Tag findet ein Ziel', finde(900050, ALT)?.datum === NEU && finde(900050, '2026-11-20') === undefined)
 
 if (fehler) process.exit(1)

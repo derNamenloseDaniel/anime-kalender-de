@@ -140,7 +140,11 @@ mkdirSync('aus', { recursive: true })
 const lies = (p) => (existsSync(p) ? readFileSync(p, 'utf8').split(/\\s+/).filter(Boolean) : [])
 const ids = process.env.BAU_QUARANTAENE ? JSON.parse(readFileSync(process.env.BAU_QUARANTAENE, 'utf8')).map((e) => String(e.titleId)) : []
 if (ids.length) appendFileSync(${SPUR_JS}, 'ohne:' + ids.join(',') + '\\n')
-if (ids.length && existsSync('q-kaputt')) process.exit(1)
+if (ids.length && existsSync('q-kaputt')) {
+  // Wie der echte Bau (pipeline/lib/bau-widerspruch.ts): Der Abbruch nennt einen weiteren Titel mit Marke.
+  console.log('QUARANTAENE ' + JSON.stringify({ titleId: 88, pruefung: 'bau-widerspruch', grund: 'Kulisse' }))
+  process.exit(1)
+}
 const roh = existsSync('ist-pr') ? [...lies('pr-rot.txt'), ...(ids.length ? lies('pr-nach.txt') : [])] : lies('bau-rot.txt')
 writeFileSync('aus/rot.txt', roh.filter((n) => !ids.includes(n.split('@')[1])).join('\\n'))
 `,
@@ -345,6 +349,13 @@ try {
   assert.deepEqual(e.ohne, ['77'], 'der Neubau läuft genau ohne Titel 77')
   assert.match(e.aus, /::warning::Der Bestandsbau stellt nach dem Merge zurück \(Titel-Quarantäne\).*: 1 Titel zurückgestellt: 77 \(pruef\/b\.mjs\)$/m)
   assert.doesNotMatch(e.aus, /::error::/)
+  // Für den Sammler steht je Titel eine Zeile mit seinen Adressen und Namen; gelesen vor dem Neubau, der `public/data` ohne den Titel schreibt.
+  assert.match(e.aus, /^QUARANTAENE-WAHL \{"titleId":77,"pruefung":"pruef\/b\.mjs","grund":"Kulisse","adressen":\{\},"namen":\[\]\}$/m)
+  schreibe('public/data/titles.json', JSON.stringify([{ id: 77, titleRomaji: 'Sieben', streams: [{ url: 'https://a.example/77' }] }]))
+  schreibe('public/data/releases.json', JSON.stringify([{ titleId: 77, sources: ['https://b.example/77'] }, { titleId: 5, sources: ['https://b.example/77'] }]))
+  schreibe('.gitignore', readFileSync(join(k, '.gitignore'), 'utf8') + 'public/\n')
+  e = fall({ prRot: ['pruef/b.mjs@77'] })
+  assert.match(e.aus, /^QUARANTAENE-WAHL .*"adressen":\{"https:\/\/a\.example\/77":0,"https:\/\/b\.example\/77":1\},"namen":\["Sieben"\]\}$/m)
   // Zwei Titel in zwei Prüfungen, höchstens drei: beide zusammen zurückgestellt (Obergrenze genau 3 gilt noch).
   e = fall({ prRot: ['pruef/b.mjs@1', 'pruef/b.mjs@2', 'check:r2@3'] })
   assert.equal(e.status, 0, e.aus)
@@ -375,9 +386,10 @@ try {
   e = fall({ bauRot: ['pruef/a.mjs@5', 'pruef/a.mjs@6', 'pruef/a.mjs@7', 'pruef/a.mjs@8'], prRot: ['pruef/a.mjs@5', 'pruef/a.mjs@6', 'pruef/a.mjs@7', 'pruef/a.mjs@8', 'pruef/b.mjs@77'] })
   assert.equal(e.status, 0, e.aus)
   assert.deepEqual(e.ohne, ['77'])
-  // Scheitert der Neubau ohne die Titel, bleibt der PR rot.
+  // Scheitert der Neubau ohne die Titel, bleibt der PR rot, auch wenn der Abbruch einen weiteren Titel nennt: Der Bestandsbau gibt dort auf.
   e = fall({ prRot: ['pruef/b.mjs@77'], bauKaputtMitQuarantaene: true })
   assert.equal(e.status, 1, e.aus)
+  assert.deepEqual(e.ohne, ['77'])
   assert.match(e.aus, /keine Quarantäne: die Fehler tragen keine neue Titel-Kennung/)
   // Netz (Exit 3, keine Zeile „VERSTÖSSE“): Netz kurz weg (3, dann 0) → genau eine Wiederholung, grün, keine Gegenprobe; zwei Prüfungen je Rolle.
   e = fall({ netz: ['check:r1=3,0', 'check:r3=3,0'] })

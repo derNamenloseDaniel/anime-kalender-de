@@ -59,15 +59,24 @@ quellen_verstoss_zeilen() {
   if [ "$gesamt" -gt 20 ]; then echo "… und $((gesamt - 20)) weitere ✖-Zeilen im Job-Log"; fi
 }
 
+# Titel hinter dem Ergebnis nach $ZURUECK_ORDNER/titel.json ($1 = Protokoll, $2 = gruen|rot); ohne ZURUECK_ORDNER geschieht nichts. Leser: tools/quellen-zurueckhalten.sh.
+quellen_titel_merken() {
+  [ -n "${ZURUECK_ORDNER:-}" ] || return 0
+  node tools/sammel-zurueckhalten.mjs titel "$1" "$2" "$ZURUECK_ORDNER" > "$ZURUECK_ORDNER/warum-nicht.txt" ||
+    echo "Kein einzelner Titel zum Zurückhalten: $(head -1 "$ZURUECK_ORDNER/warum-nicht.txt")" >&2
+}
+
 quellen_bauprobe() {
   local protokoll status=0 basis=0
   protokoll="$(mktemp)"
+  if [ -n "${ZURUECK_ORDNER:-}" ]; then rm -f "$ZURUECK_ORDNER/titel.json"; fi
   CI=true timeout "${QUELLEN_BAUFRIST:-$QUELLEN_BAUFRIST_STANDARD}" \
     env -u GH_TOKEN -u GITHUB_TOKEN bash -c "${QUELLEN_BAUBEFEHL:-npm run data:bauprobe}" > "$protokoll" 2>&1 || status=$?
   cat "$protokoll" >&2
   git reset --hard HEAD --quiet
   git clean -fdq -- public
   if [ "$status" = 0 ]; then
+    quellen_titel_merken "$protokoll" gruen
     rm -f "$protokoll"
     return 0
   fi
@@ -82,7 +91,8 @@ quellen_bauprobe() {
     rm -f "$protokoll"
     return 1
   fi
-  quellen_bauprobe_basis || basis=$?
+  # Beim erneuten Probebau (tools/quellen-zurueckhalten.sh) steht fest, dass main grün ist.
+  if [ "${QUELLEN_OHNE_BASIS:-}" != 1 ]; then quellen_bauprobe_basis || basis=$?; fi
   if [ "$basis" = 1 ]; then
     echo "::warning title=main ist schon rot::Der Bau scheitert auch auf main (HEAD^1); der Fund bringt keinen neuen Bauabbruch und wird wie bisher eingereicht." >&2
     rm -f "$protokoll"
@@ -90,7 +100,8 @@ quellen_bauprobe() {
   fi
   echo "Der Probebau (Datensatz bauen, Bestandsprüfungen) endete mit Exit $status:"
   quellen_verstoss_zeilen "$protokoll" || echo "(✖-Zeilen nicht lesbar: grep Exit $?)"
-  grep -v "✖" "$protokoll" | tail -n 8
+  grep -vE '✖|^QUARANTAENE' "$protokoll" | tail -n 8
+  quellen_titel_merken "$protokoll" rot
   rm -f "$protokoll"
   return 1
 }

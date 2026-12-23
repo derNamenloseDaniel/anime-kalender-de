@@ -49,8 +49,8 @@ jobs:
   sammeln:
     needs: anmelden
     runs-on: ubuntu-latest
-    # Gemessen 13 bis 22 Minuten ohne aniSearch; 60 sind reichlich. Läuft es darüber hinaus, ist der nächste Lauf der bessere Weg — die Abrufe sind idempotent.
-    timeout-minutes: 60
+    # Gemessen 13 bis 22 Minuten ohne aniSearch; 60 waren reichlich; 75 seit 22.12.2026, damit das Zurückhalten einzelner Titel (bis 25 min, `tools/quellen-zurueckhalten.sh`) hineinpasst. Läuft es darüber hinaus, ist der nächste Lauf der bessere Weg — die Abrufe sind idempotent.
+    timeout-minutes: 75
     # Ein Schreiber an `data/justwatch-audio.json` zur Zeit: der Wochenlauf (Job `tmdb` in refresh-weekly.yml) trägt dieselbe Gruppe (`tools/justwatch-schreiber.test.mjs`).
     concurrency:
       group: justwatch-datei
